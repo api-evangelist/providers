@@ -1,19 +1,17 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -24,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,18 +39,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
-  human_in_the_loop: 0
+- acting_count: 44
+  human_in_the_loop: 3
   name: Amazon Organizations Agentic Access
-  operation_count: 1
+  operation_count: 63
   slug: amazon-organizations-agentic-access
-  summary_line: 1 operation · 1 acting
-api_count: 1
+  summary_line: 63 operations · 44 acting · 3 human-in-the-loop
+api_count: 9
 apis:
 - baseURL: https://organizations.amazonaws.com
   baseurl_source: declared
@@ -115,7 +117,7 @@ arazzos:
 - description: Create an organization and assert that it came back with the requested feature set.
   name: Amazon Organizations Verify Organization Feature Set
   slug: amazon-organizations-verify-organization-feature-set-workflow
-artifact_total: 45
+artifact_total: 88
 collections:
 - collection_type: postman
   name: Amazon Organizations AWS Organizations API
@@ -127,6 +129,101 @@ collections:
   name: Amazon Organizations AWS Organizations API
   slug: open-amazon-organizations
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/rules/amazon-organizations-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-organizations-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/rules/amazon-organizations-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-organizations-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/rules/amazon-organizations-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-organizations-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/vocabulary/amazon-organizations-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-organizations-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/data-model/amazon-organizations-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-organizations-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-organizations/changelog/amazon-organizations-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-organizations-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/errors/amazon-organizations-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-organizations-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/errors/amazon-organizations-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-organizations-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-organizations/conformance/amazon-organizations-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-organizations-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-organizations/llms/amazon-organizations-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-organizations-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-organizations/mcp/amazon-organizations-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-organizations-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-organizations/well-known/amazon-organizations-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-organizations-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-organizations/well-known/amazon-organizations-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-organizations-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-organizations/hosts/amazon-organizations-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-organizations-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-organizations/vendors/amazon-organizations-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-organizations-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/organizations/index.html
 - group: other
   href: https://artifacts.apis.io/amazon-organizations/capabilities/amazon-organizations-capability-edges.yml
   title: ''
@@ -246,10 +343,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.aws.amazon.com/organizations/
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://aws.amazon.com/organizations/pricing/
 - group: start
   title: ''
   type: GettingStarted
@@ -323,6 +416,31 @@ common:
   title: Openapi Policy
   type: JSONSchema
   url: json-schema/openapi-policy-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-organizations/terms/amazon-organizations-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-organizations-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-organizations/privacy/amazon-organizations-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-organizations-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-organizations/compliance/amazon-organizations-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-organizations-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-organizations/eligibility/amazon-organizations-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-organizations-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-organizations/ai-preferences/amazon-organizations-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-organizations-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Organizations is an account management service that enables you to consolidate multiple AWS accounts into an organization that you create and centrally manage.
 examples:
@@ -342,18 +460,141 @@ examples:
   name: Openapi Policy Example
   slug: openapi-policy-example
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Amazon Organizations Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: amazon-organizations-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AttachPolicyRequest
+  property_count: 2
+  slug: amazon-organizations-attach-policy-request
+- name: CancelHandshakeRequest
+  property_count: 1
+  slug: amazon-organizations-cancel-handshake-request
+- name: CreateAccountRequest
+  property_count: 5
+  slug: amazon-organizations-create-account-request
+- name: CreateGovCloudAccountRequest
+  property_count: 5
+  slug: amazon-organizations-create-gov-cloud-account-request
+- name: CreateOrganizationalUnitRequest
+  property_count: 3
+  slug: amazon-organizations-create-organizational-unit-request
+- name: CreatePolicyRequest
+  property_count: 5
+  slug: amazon-organizations-create-policy-request
+- name: DeleteOrganizationalUnitRequest
+  property_count: 1
+  slug: amazon-organizations-delete-organizational-unit-request
+- name: DeregisterDelegatedAdministratorRequest
+  property_count: 2
+  slug: amazon-organizations-deregister-delegated-administrator-request
+- name: DescribeHandshakeRequest
+  property_count: 1
+  slug: amazon-organizations-describe-handshake-request
+- name: DescribeOrganizationalUnitRequest
+  property_count: 1
+  slug: amazon-organizations-describe-organizational-unit-request
+- name: DescribeResourcePolicyResponse
+  property_count: 1
+  slug: amazon-organizations-describe-resource-policy-response
+- name: DetachPolicyRequest
+  property_count: 2
+  slug: amazon-organizations-detach-policy-request
+- name: DisableAWSServiceAccessRequest
+  property_count: 1
+  slug: amazon-organizations-disable-awsservice-access-request
+- name: EnableAWSServiceAccessRequest
+  property_count: 1
+  slug: amazon-organizations-enable-awsservice-access-request
+- name: InviteOrganizationToTransferResponsibilityRequest
+  property_count: 6
+  slug: amazon-organizations-invite-organization-to-transfer-responsibility-request
+- name: ListAccountsForParentRequest
+  property_count: 3
+  slug: amazon-organizations-list-accounts-for-parent-request
+- name: ListAccountsForParentResponse
+  property_count: 2
+  slug: amazon-organizations-list-accounts-for-parent-response
+- name: ListAccountsResponse
+  property_count: 2
+  slug: amazon-organizations-list-accounts-response
+- name: ListAccountsWithInvalidEffectivePolicyRequest
+  property_count: 3
+  slug: amazon-organizations-list-accounts-with-invalid-effective-policy-request
+- name: ListAccountsWithInvalidEffectivePolicyResponse
+  property_count: 3
+  slug: amazon-organizations-list-accounts-with-invalid-effective-policy-response
+- name: ListAWSServiceAccessForOrganizationRequest
+  property_count: 2
+  slug: amazon-organizations-list-awsservice-access-for-organization-request
+- name: ListAWSServiceAccessForOrganizationResponse
+  property_count: 2
+  slug: amazon-organizations-list-awsservice-access-for-organization-response
+- name: ListChildrenRequest
+  property_count: 4
+  slug: amazon-organizations-list-children-request
+- name: ListDelegatedAdministratorsRequest
+  property_count: 3
+  slug: amazon-organizations-list-delegated-administrators-request
+- name: ListDelegatedAdministratorsResponse
+  property_count: 2
+  slug: amazon-organizations-list-delegated-administrators-response
+- name: ListEffectivePolicyValidationErrorsRequest
+  property_count: 4
+  slug: amazon-organizations-list-effective-policy-validation-errors-request
+- name: ListEffectivePolicyValidationErrorsResponse
+  property_count: 6
+  slug: amazon-organizations-list-effective-policy-validation-errors-response
+- name: ListHandshakesForAccountRequest
+  property_count: 3
+  slug: amazon-organizations-list-handshakes-for-account-request
+- name: ListHandshakesForAccountResponse
+  property_count: 2
+  slug: amazon-organizations-list-handshakes-for-account-response
+- name: ListHandshakesForOrganizationRequest
+  property_count: 3
+  slug: amazon-organizations-list-handshakes-for-organization-request
+- name: ListHandshakesForOrganizationResponse
+  property_count: 2
+  slug: amazon-organizations-list-handshakes-for-organization-response
+- name: ListOrganizationalUnitsForParentRequest
+  property_count: 3
+  slug: amazon-organizations-list-organizational-units-for-parent-request
+- name: ListOrganizationalUnitsForParentResponse
+  property_count: 2
+  slug: amazon-organizations-list-organizational-units-for-parent-response
+- name: ListPoliciesForTargetRequest
+  property_count: 4
+  slug: amazon-organizations-list-policies-for-target-request
+- name: ListPoliciesRequest
+  property_count: 3
+  slug: amazon-organizations-list-policies-request
+- name: MoveAccountRequest
+  property_count: 3
+  slug: amazon-organizations-move-account-request
+- name: PutResourcePolicyRequest
+  property_count: 2
+  slug: amazon-organizations-put-resource-policy-request
+- name: PutResourcePolicyResponse
+  property_count: 1
+  slug: amazon-organizations-put-resource-policy-response
+- name: RegisterDelegatedAdministratorRequest
+  property_count: 2
+  slug: amazon-organizations-register-delegated-administrator-request
 - name: AWS Organizations Definition
   property_count: 11
   slug: amazon-organizations
+- name: UpdateOrganizationalUnitRequest
+  property_count: 2
+  slug: amazon-organizations-update-organizational-unit-request
+- name: UpdatePolicyRequest
+  property_count: 4
+  slug: amazon-organizations-update-policy-request
 - name: Account
   property_count: 7
   slug: openapi-account
@@ -392,24 +633,28 @@ jsonld:
   property_count: 14
   slug: amazon-organizations-openapi-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Amazon Organizations MCP
+  slug: amazon-organizations-mcp
 modified: '2026-09-16'
 name: Amazon Organizations
 nav: Providers
 network: true
-overview: 'Amazon Organizations publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organizations Account API, Organizations Aws Service Access API, and 7 more. Tagged areas include Account Management, Amazon Web Services, Consolidated Billing, Governance, and Multi-Account.
+overview: 'Amazon Organizations is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including Organizations Account API, Organizations Aws Service Access API, and 7 more. Tagged areas include Account Management, Amazon Web Services, Consolidated Billing, Governance, and Multi-Account.
 
 
-  The Amazon Organizations catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon Organizations catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Organizations'' developer surface includes authentication, engineering blog, support, developer console, documentation, pricing, getting-started guide, and 36 more developer resources.'
+  Amazon Organizations'' developer surface includes changelog, signup flow, API reference, authentication, engineering blog, support, developer console, and 60 more developer resources.'
 plans:
 - name: Amazon Organizations Plans Pricing
-  plan_count: 3
+  plan_count: 1
   slug: amazon-organizations-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
-- limit_count: 5
+- limit_count: 9
   name: Amazon Organizations Rate Limits
   slug: amazon-organizations-rate-limits
 rules:
@@ -425,6 +670,18 @@ rules:
     warn: 5
   slug: amazon-organizations-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Amazon Organizations API Rules
+  rule_count: 66
+  severity_counts:
+    error: 64
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-organizations-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -437,39 +694,58 @@ rules:
     warn: 14
   slug: amazon-organizations-spectral-rules
 score:
-  band: strong
-  composite: 56.1
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.01
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 60.4
-    catalog_earned_first_party: 0.0
-    catalog_gap: 54.6
+    artifact_dirs: 44
+    catalog_earned: 81.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 57.9
-    contract_governance: 27.3
-    contract_quality: 68.7
-    developer_ergonomics: 63.1
-    discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 54.9
+    access_clarity: 74.5
+    contract_governance: 31.8
+    contract_quality: 80.1
+    developer_ergonomics: 72.6
+    discoverability: 80.0
+    operational_transparency: 57.1
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.9
-      total: 9
+      marker_coverage: 90.0
+      total: 10
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

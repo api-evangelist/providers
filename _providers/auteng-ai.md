@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,28 +25,33 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://x402.auteng.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: 'auteng-ai core API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: auteng-ai core API
   slug: core-api
@@ -72,6 +77,11 @@ apis:
   slug: software-api
 artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/auteng-ai/mcp/auteng-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/auteng-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/auteng-ai/plans/auteng-ai-plans-pricing.yml
   title: ''
@@ -173,6 +183,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://auteng.ai/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/auteng-ai/terms/auteng-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auteng-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auteng-ai/privacy/auteng-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auteng-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auteng-ai/eligibility/auteng-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auteng-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/auteng-ai/ai-preferences/auteng-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/auteng-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/auteng-ai/data-license/auteng-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auteng-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: API specification URLs return 403 Access Denied, indicating the contract is behind an authentication wall.
@@ -232,15 +267,15 @@ overview: 'auteng-ai is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The auteng-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  auteng-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 15 more developer resources.'
+  auteng-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 21 more developer resources.'
 plans:
-- name: Auteng Ai Plans Pricing
+- name: auteng-ai Plans Pricing
   plan_count: 2
   slug: auteng-ai-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Auteng Ai Rate Limits
+  name: auteng-ai Rate Limits
   slug: auteng-ai-rate-limits
 rules:
 - authorship: generated
@@ -256,27 +291,38 @@ rules:
     warn: 0
   slug: auteng-ai-rules
 scopes:
-- name: Auteng Ai Scopes
+- name: auteng-ai Scopes
   scope_count: 0
   slug: auteng-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 41.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.43
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 73.0
     catalog_earned_first_party: 8.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 33.3
-    contract_quality: 28.4
-    developer_ergonomics: 28.6
-    discoverability: 78.6
+    contract_quality: 28.3
+    developer_ergonomics: 45.2
+    discoverability: 80.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -284,7 +330,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.0
+  previous_composite: 43.4
   provenance:
     conformance: first-party
     contracts:
@@ -292,27 +338,28 @@ score:
       derived: 4
       marker_coverage: 100.0
       total: 4
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/auteng-ai/auteng-ai-2026-11-03T121400.png
 security:
 - kind: authentication
-  name: Auteng Ai Authentication
+  name: auteng-ai Authentication
   slug: auteng-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Auteng Ai Domain Security
+  name: auteng-ai Domain Security
   slug: auteng-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: auteng-ai

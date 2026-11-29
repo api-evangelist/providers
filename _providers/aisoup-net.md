@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Aisoup Net Agentic Access
+  name: aisoup-net Agentic Access
   operation_count: 22
   slug: aisoup-net-agentic-access
   summary_line: 22 operations · 13 acting
@@ -66,6 +70,7 @@ apis:
   slug: aisoup-net-contractor-check-api
 - baseURL: https://api.aisoup.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The discovery API from aisoup-net — 1 operation(s) for discovery.
   name: aisoup-net Discovery API
   slug: aisoup-net-discovery-api
@@ -81,6 +86,7 @@ apis:
   slug: aisoup-net-photo-scout-api
 - baseURL: https://api.aisoup.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The status API from aisoup-net — 3 operation(s) for status.
   name: aisoup-net Status API
   slug: aisoup-net-status-api
@@ -207,14 +213,14 @@ modified: '2026-10-29'
 name: aisoup-net
 nav: Providers
 network: true
-overview: 'aisoup-net publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commerce API, Contact API, Contractor Check API, and 7 more. Tagged areas include Artificial Intelligence, Agents, Platform, Workflows, and LLM.
+overview: 'aisoup-net publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Commerce API, Contact API, Contractor Check API, and 7 more. Tagged areas include Artificial Intelligence, Agents, Platform, Workflows, and LLM.
 
 
   The aisoup-net catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   aisoup-net''s developer surface includes documentation, API reference, and 15 more developer resources.'
-random_paper: 21
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -230,29 +236,46 @@ rules:
   slug: aisoup-net-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.0
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.7
-    developer_ergonomics: 14.8
+    contract_quality: 62.7
+    developer_ergonomics: 23.1
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 29.3
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -278,7 +301,7 @@ score:
 screenshot: https://apis.io/screenshots/aisoup-net/aisoup-net-2026-11-03T120540.png
 security:
 - kind: domain-security
-  name: Aisoup Net Domain Security
+  name: aisoup-net Domain Security
   slug: aisoup-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

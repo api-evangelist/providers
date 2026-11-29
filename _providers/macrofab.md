@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -113,6 +117,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/macrofab-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/macrofab/terms/macrofab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/macrofab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/macrofab/privacy/macrofab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/macrofab-privacy-policy.yml
 created: '2026-07-17'
 description: 'MacroFab is a US-based electronics manufacturing services (EMS) company operating a digital manufacturing platform for PCB assembly, from prototype to production. Its platform is powered by FabIQ, a manufacturing AI that automates instant quoting, component sourcing, and supply-chain intelligence: engineers upload design files (Gerbers, ODB++, native EDA formats) and receive itemized quotes with live BOM pricing against distributor inventory, component alternate suggestions, tariff impact analysis, consigned inventory management, and real-time order tracking. Founded in 2013 and headquartered in Houston, TX, MacroFab runs ITAR-registered, ISO 9001:2015 certified, DPAS-rated US manufacturing lines serving industrial, defense, autonomous systems, and test-and-measurement customers. The customer platform (factory.macrofab.com) is authenticated via OpenID Connect / OAuth2; MacroFab does not publish an open API specification.'
 image: https://www.macrofab.com/
@@ -124,18 +138,29 @@ network: true
 overview: 'MacroFab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hardware, Electronics Manufacturing, PCB Assembly, and Contract Manufacturing.
 
 
-  MacroFab''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 11 more developer resources.'
-random_paper: 11
+  MacroFab''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 13 more developer resources.'
+random_paper: 21
 scopes:
-- name: Macrofab Scopes
+- name: MacroFab Scopes
   scope_count: 2
   slug: macrofab-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: emerging
   composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 20.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.24
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -143,12 +168,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 30.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -162,9 +187,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +198,11 @@ score:
 screenshot: https://apis.io/screenshots/macrofab/macrofab-2026-07-25T225819.png
 security:
 - kind: authentication
-  name: Macrofab Authentication
+  name: MacroFab Authentication
   slug: macrofab-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Macrofab Domain Security
+  name: MacroFab Domain Security
   slug: macrofab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: macrofab

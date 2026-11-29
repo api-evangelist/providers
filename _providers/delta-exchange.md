@@ -22,43 +22,43 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: false
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
   name: Delta Exchange Agentic Access
-  operation_count: 50
+  operation_count: 53
   slug: delta-exchange-agentic-access
-  summary_line: 50 operations · 20 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 53 operations · 20 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - description: 'Official Delta Exchange MCP server (Python, published on PyPI as delta-exchange-mcp and run locally with uvx) exposing market data, account and trading tools over the Delta Exchange India API; market '
   name: Delta Exchange MCP Server
   slug: delta-exchange-mcp
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
-  description: Account level settings
-  name: Delta Exchange Account API
-  slug: delta-exchange-account-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
+  conformant_ops: 0
   description: Get Asset List
   name: Delta Exchange Assets API
   slug: delta-exchange-assets-api
@@ -67,21 +67,6 @@ apis:
   description: The Heartbeat Management API from Delta Exchange — 2 operation(s) for heartbeat management.
   name: Delta Exchange Heartbeat Management API
   slug: delta-exchange-heartbeat-management-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
-  description: The Historical OHLC Candles/Sparklines API from Delta Exchange — 2 operation(s) for historical ohlc candles/sparklines.
-  name: Delta Exchange Historical OHLC Candles/Sparklines API
-  slug: delta-exchange-historical-ohlc-candles-sparklines-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
-  description: Get Indices List
-  name: Delta Exchange Indices API
-  slug: delta-exchange-indices-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
-  description: Market maker protection
-  name: Delta Exchange MMP API
-  slug: delta-exchange-mmp-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
   description: L2Orderbook
@@ -104,26 +89,6 @@ apis:
   slug: delta-exchange-products-api
 - baseURL: https://api.india.delta.exchange/v2
   baseurl_source: declared
-  description: The Settlement Prices API from Delta Exchange — 1 operation(s) for settlement prices.
-  name: Delta Exchange Settlement Prices API
-  slug: delta-exchange-settlement-prices-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
-  description: Get Volume Stats
-  name: Delta Exchange Stats API
-  slug: delta-exchange-stats-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
-  description: Get Orders History, Get Fill History
-  name: Delta Exchange Trade History API
-  slug: delta-exchange-tradehistory-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
-  description: Get Trades of a contract
-  name: Delta Exchange Trades API
-  slug: delta-exchange-trades-api
-- baseURL: https://api.india.delta.exchange/v2
-  baseurl_source: declared
   description: Get balances, Get transaction history
   name: Delta Exchange Wallet API
   slug: delta-exchange-wallet-api
@@ -137,8 +102,13 @@ apis:
   description: Get Orders History, Get Fill History
   name: Delta Exchange Trade History API
   slug: delta-exchange-trade-history-api
-artifact_total: 27
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/delta-exchange/capabilities/delta-exchange-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/delta-exchange-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/delta-exchange/skills/_index.yml
   title: ''
@@ -325,6 +295,26 @@ common:
   title: ''
   type: X
   url: https://x.com/Delta_Exchange
+- group: commercial
+  href: https://artifacts.apis.io/delta-exchange/terms/delta-exchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delta-exchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/delta-exchange/privacy/delta-exchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/delta-exchange-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/delta-exchange/eligibility/delta-exchange-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/delta-exchange-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/delta-exchange/data-license/delta-exchange-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delta-exchange-data-license.yml
 created: '2026-10-13'
 description: Delta Exchange is a derivatives-focused crypto exchange; Delta Exchange India (operated by Excelium Technologies Private Limited, FIU-registered) offers INR-settled perpetual futures, BTC and ETH call and put options and spot markets. It publishes a Swagger 2.0 REST API v2 (api.india.delta.exchange), WebSocket market and account feeds, a demo/testnet environment, official Python and Node REST clients, and an official local MCP server (delta-exchange-mcp on PyPI).
 image: https://static.delta.exchange/seo/india/delta_twitter_og_img.jpg
@@ -337,14 +327,14 @@ modified: '2026-10-13'
 name: Delta Exchange
 nav: Providers
 network: true
-overview: 'Delta Exchange publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assets API, Heartbeat Management API, and 15 more. Tagged areas include Company, Cryptocurrency, Crypto Exchanges, Derivatives, and Trading.
+overview: 'Delta Exchange publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Assets API, Heartbeat Management API, Orderbook API, and 7 more. Tagged areas include Company, Cryptocurrency, Crypto Exchanges, Derivatives, and Trading.
 
 
   The Delta Exchange catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Delta Exchange''s developer surface includes sandbox, authentication, documentation, engineering blog, support, pricing, and 34 more developer resources.'
-random_paper: 10
+  Delta Exchange''s developer surface includes sandbox, authentication, documentation, engineering blog, support, pricing, and 39 more developer resources.'
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: Delta Exchange Rate Limits
@@ -364,23 +354,46 @@ rules:
   slug: delta-exchange-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.25
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 44.6
-    developer_ergonomics: 41.1
-    discoverability: 72.5
-    operational_transparency: 60.5
-  previous_composite: 51.0
+    contract_quality: 47.8
+    developer_ergonomics: 54.2
+    discoverability: 83.3
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -388,7 +401,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 34
+      total: 26
     mcp: first-party
     skills: derived
   regulatory:
@@ -396,10 +409,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

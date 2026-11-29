@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -122,6 +126,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/recapped-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/recapped/terms/recapped-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recapped-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recapped/privacy/recapped-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recapped-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recapped/compliance/recapped-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/recapped-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/recapped/eligibility/recapped-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recapped-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/recapped/data-license/recapped-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/recapped-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: RecappED shipped an end-user sales-room product with no developer program at all — api.recapped.io, docs.recapped.io and developer.recapped.io have no DNS record, /llms.txt and every /.well-known/ path 404 on www.recapped.io, and the company announced on 2026-07-31 that it is shutting down; the only machine-oriented document it publishes is the customer data-export schema in github.com/Recapped/customer-offboarding-docs.
@@ -148,21 +177,21 @@ network: true
 overview: 'RecappED is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Sales Enablement, Digital Sales Room, and Customer Onboarding.
 
 
-  RecappED''s developer surface includes pricing, signup flow, support, engineering blog, and 14 more developer resources.'
+  RecappED''s developer surface includes pricing, signup flow, support, engineering blog, and 19 more developer resources.'
 plans:
-- name: Recapped Plans Pricing
+- name: RecappED Plans Pricing
   plan_count: 7
   slug: recapped-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Recapped Rate Limits
+  name: RecappED Rate Limits
   slug: recapped-rate-limits
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -191,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +231,11 @@ score:
 screenshot: https://apis.io/screenshots/recapped/recapped-2026-09-02T153038.png
 security:
 - kind: domain-security
-  name: Recapped Domain Security
+  name: RecappED Domain Security
   slug: recapped-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Recapped Trust Center
+  name: RecappED Trust Center
   slug: recapped-trust-center
   summary_line: SOC 2, GDPR
 slug: recapped

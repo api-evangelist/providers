@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,26 @@ common:
   title: ''
   type: Website
   url: https://www.ambyint.com/
+- group: commercial
+  href: https://artifacts.apis.io/ambyint/terms/ambyint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ambyint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ambyint/privacy/ambyint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ambyint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ambyint/eligibility/ambyint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ambyint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ambyint/ai-preferences/ambyint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ambyint-ai-preferences.yml
 created: '2026-09-24'
 description: Ambyint provides AI‑powered production optimization solutions for the oil and gas industry. Their platform uses machine learning to continuously improve well performance, offering tools such as rod‑lift, plunger‑lift, and gas‑lift optimization, as well as ESP management. The company aims to maximize output while reducing operational costs through autonomous set‑point management and predictive maintenance.
 image: https://www.ambyint.com/hubfs/Ambyint%20Hero%20Image-v1-1.png
@@ -94,27 +118,38 @@ network: true
 overview: 'Ambyint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Production Optimization, Artificial Lift, Oil and Gas, Artificial Intelligence, and Autonomous Setpoint Management.
 
 
-  Ambyint''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 12
+  Ambyint''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 2
 score:
   band: minimal
-  composite: 6.4
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 13.2
+      score: 6.2
+      weight: 0.15
+    base: 11.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.39
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 49.1
+    developer_ergonomics: 2.4
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 10.4
   provenance:
     mcp: unknown
   regulatory:
@@ -122,9 +157,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 7.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

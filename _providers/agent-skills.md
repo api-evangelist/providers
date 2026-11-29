@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Anthropic Tool Use API allows AI agents built on Claude to call client-defined functions or Anthropic-provided server tools such as web search, code execution, and web fetch. Tools are declared in
@@ -222,7 +226,7 @@ plans:
 - name: Agent Skills Plans Pricing
   plan_count: 3
   slug: agent-skills-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Agent Skills Rate Limits
@@ -241,7 +245,23 @@ rules:
   slug: agent-skills-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 3.98
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 25.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.67
   coverage:
     artifact_dirs: 14
     catalog_earned: 64.8
@@ -251,24 +271,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 31.0
     discoverability: 71.4
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 28.2
+  previous_composite: 27.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

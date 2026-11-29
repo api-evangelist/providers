@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://prodapi.omniful.com
@@ -422,12 +426,37 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/omniful-inc-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/omniful-inc/terms/omniful-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/omniful-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/omniful-inc/privacy/omniful-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/omniful-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/omniful-inc/eligibility/omniful-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/omniful-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/omniful-inc/ai-preferences/omniful-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/omniful-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/omniful-inc/data-license/omniful-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/omniful-inc-data-license.yml
 created: '2026-07-17'
 description: Omniful is an AI-powered unified supply chain and fulfillment platform that consolidates order management (OMS), warehouse management (WMS), transportation management (TMS), inventory, point of sale, and returns into a single intelligent system for retailers, e-commerce businesses, logistics providers, and enterprises. The platform offers plug-and-play integrations with sales channels, marketplaces, and ERPs, multi-location and multi-brand operation support, and a set of public Integration APIs (seller/sales-channel, tenant, and TMS) with bearer-token authentication and webhook event subscriptions, documented as a public Postman collection at docs.omniful.tech. Omniful is a 500 Global portfolio company operating primarily across the MENA region.
 finops:
 - has_sources: true
   method: derived
-  name: Omniful Inc Finops
+  name: Omniful Finops
   primary_unit: ''
   service_category: ''
   slug: omniful-inc-finops
@@ -438,18 +467,18 @@ modified: '2026-07-20'
 name: Omniful
 nav: Providers
 network: true
-overview: 'Omniful publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Omniful, Inc. Background Jobs API, Omniful, Inc. Billing API, Omniful, Inc. Courier Partners API, and 31 more. Tagged areas include Company, Supply Chain, Fulfillment, Order Management, and Warehouse Management.
+overview: 'Omniful publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Omniful, Inc. Background Jobs API, Omniful, Inc. Billing API, Omniful, Inc. Courier Partners API, and 31 more. Tagged areas include Company, Supply Chain, Fulfillment, Order Management, and Warehouse Management.
 
 
   The Omniful catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Omniful''s developer surface includes documentation, API reference, authentication, engineering blog, support, pricing, and 17 more developer resources.'
+  Omniful''s developer surface includes documentation, API reference, authentication, engineering blog, support, pricing, and 22 more developer resources.'
 plans:
-- name: Omniful Inc Plans Pricing
+- name: Omniful Plans Pricing
   plan_count: 0
   slug: omniful-inc-plans-pricing
-random_paper: 17
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -465,9 +494,26 @@ rules:
   slug: omniful-inc-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.12
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -475,13 +521,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 13.6
     contract_quality: 53.9
     developer_ergonomics: 34.5
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 41.3
+    operational_transparency: 26.2
+  previous_composite: 42.1
   provenance:
     contracts:
       callable: 100.0
@@ -494,9 +540,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -504,11 +550,11 @@ score:
 screenshot: https://apis.io/screenshots/omniful-inc/omniful-inc-2026-08-07T190155.png
 security:
 - kind: authentication
-  name: Omniful Inc Authentication
+  name: Omniful Authentication
   slug: omniful-inc-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Omniful Inc Domain Security
+  name: Omniful Domain Security
   slug: omniful-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: omniful-inc

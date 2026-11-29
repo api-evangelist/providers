@@ -15,7 +15,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.2
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 219
   human_in_the_loop: 1
-  name: 3Gpp Agentic Access
+  name: 3GPP Agentic Access
   operation_count: 335
   slug: 3gpp-agentic-access
   summary_line: 335 operations · 219 acting · 1 human-in-the-loop
@@ -1287,6 +1290,21 @@ common:
   title: ''
   type: GettingStarted
   url: https://forge.3gpp.org/rep/all/5G_APIs/-/blob/REL-20/README.md
+- group: commercial
+  href: https://artifacts.apis.io/3gpp/terms/3gpp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/3gpp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/3gpp/privacy/3gpp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3gpp-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/3gpp/data-license/3gpp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/3gpp-data-license.yml
 created: '2026-07-25'
 description: '3GPP (the 3rd Generation Partnership Project) is the global standards partnership that writes the technical specifications for mobile networks — GSM, UMTS, LTE, 5G and the ongoing 6G work — through seven regional Organizational Partners (ARIB, ATIS, CCSA, ETSI, TSDSI, TTA and TTC) and a membership of operators, vendors and chipset makers. It is not a service provider and sells nothing to developers; it sits at the very top of the telecom value chain, defining the network functions that every mobile operator on earth deploys and that every CPaaS aggregator ultimately resells. Its API posture is unusually open for a standards body: all 3GPP specifications are published free of charge with no membership or login, and since Release 15 the RESTful Service-Based Architecture, the SCEF/NEF northbound exposure APIs and the SA5 management services have been published as machine-readable OpenAPI 3.0 YAML in a public GitLab instance at forge.3gpp.org. What 3GPP does not run is a developer
   programme — there is no portal, no key, no sandbox and no callable endpoint; the specifications describe interfaces that operators instantiate, and the developer-facing abstraction over them is CAMARA and GSMA Open Gateway, not 3GPP itself.'
@@ -1296,14 +1314,14 @@ modified: '2026-09-16'
 name: 3GPP
 nav: Providers
 network: true
-overview: '3GPP publishes 144 API contracts indexed on the [APIs.io](https://apis.io/) network, including 5GLAN Parameters Provision Subscriptions API, Access Control Policy List (Collection) API, Activation Management API, and 141 more. Tagged areas include Telecommunications, Global, Standards, Standards Body, and Network APIs.
+overview: '3GPP publishes 116 API contracts, indexed on the [APIs.io](https://apis.io/) network as 144 APIs, including 5GLAN Parameters Provision Subscriptions API, Access Control Policy List (Collection) API, Activation Management API, and 141 more. Tagged areas include Telecommunications, Global, Standards, Standards Body, and Network APIs.
 
 
   The 3GPP catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  3GPP''s developer surface includes authentication, documentation, developer portal, tooling, engineering blog, changelog, support, and 29 more developer resources.'
-random_paper: 18
+  3GPP''s developer surface includes authentication, documentation, developer portal, tooling, engineering blog, changelog, support, and 32 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -1318,15 +1336,32 @@ rules:
     warn: 14
   slug: 3gpp-rules
 scopes:
-- name: 3Gpp Scopes
+- name: 3GPP Scopes
   scope_count: 6
   slug: 3gpp-scopes
   summary_line: 6 scopes · clientCredentials
 score:
   band: developing
-  composite: 48.0
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.2
+      facet: regulatory
+      mean: 20.4
+      score: 41.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 42.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.2
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -1334,18 +1369,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 50.7
+    contract_quality: 50.8
     developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 48.0
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1362,8 +1397,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 41.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1371,15 +1406,15 @@ score:
 screenshot: https://apis.io/screenshots/3gpp/3gpp-2026-08-07T160703.png
 security:
 - kind: authentication
-  name: 3Gpp Authentication
+  name: 3GPP Authentication
   slug: 3gpp-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: 3Gpp Domain Security
+  name: 3GPP Domain Security
   slug: 3gpp-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: 3Gpp Vulnerability Disclosure
+  name: 3GPP Vulnerability Disclosure
   slug: 3gpp-vulnerability-disclosure
   summary_line: disclosure policy published
 skill_count: 4

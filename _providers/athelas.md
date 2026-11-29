@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -237,6 +241,31 @@ common:
   title: ''
   type: Support
   url: https://athelas.readme.io/discuss
+- group: commercial
+  href: https://artifacts.apis.io/athelas/terms/athelas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/athelas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/athelas/compliance/athelas-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/athelas-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/athelas/eligibility/athelas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/athelas-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/athelas/ai-preferences/athelas-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/athelas-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/athelas/data-license/athelas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/athelas-data-license.yml
 created: '2026-07-17'
 description: 'Athelas (Commure d/b/a Athelas) is a healthcare technology company building AI-powered infrastructure for provider organizations, spanning remote patient monitoring (RPM), an AI-native EHR ("Air"), ambient AI scribing, and revenue cycle management (RCM / "Insights"). Its developer surface exposes two public APIs: the Athelas Enterprise RPM API (Bearer-token REST over api.athelas.com/enterprise/v1) for enrolling patients, managing sites and prescribers, shipping cellular-connected monitoring devices, and streaming device test results via webhook; and the Commure EHR FHIR API, an ONC (g)(10)-certified, US Core 6.1.0-compliant FHIR R4B server secured with SMART on FHIR v2 / OAuth2 for third-party app integrations with Air. Backed by General Catalyst and Initialized Capital; Athelas and Commure merged to form a multi-billion-dollar healthcare infrastructure company.'
 image: https://www.athelas.com/favicon.ico
@@ -245,14 +274,14 @@ modified: '2026-07-18'
 name: Athelas
 nav: Providers
 network: true
-overview: 'Athelas publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Patients API, Prescribers API, and 3 more. Tagged areas include Company, Healthcare, Remote Patient Monitoring, Electronic Health Records, and FHIR.
+overview: 'Athelas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Patients API, Prescribers API, and 3 more. Tagged areas include Company, Healthcare, Remote Patient Monitoring, Electronic Health Records, and FHIR.
 
 
   The Athelas catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Athelas'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 23 more developer resources.'
-random_paper: 18
+  Athelas'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 28 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -272,24 +301,41 @@ scopes:
   slug: athelas-scopes
   summary_line: 31 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.25
+      facet: regulatory
+      mean: 12.1
+      score: 47.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.74
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 58.2
+    contract_quality: 60.0
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 49.3
+    operational_transparency: 35.7
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -309,9 +355,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 51.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 47.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

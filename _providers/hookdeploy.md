@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 16.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.hookdeploy.dev
@@ -174,6 +178,36 @@ common:
   title: ''
   type: Support
   url: https://hookdeploy.dev/support
+- group: commercial
+  href: https://artifacts.apis.io/hookdeploy/terms/hookdeploy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hookdeploy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeploy/privacy/hookdeploy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hookdeploy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeploy/compliance/hookdeploy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hookdeploy-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hookdeploy/eligibility/hookdeploy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hookdeploy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hookdeploy/ai-preferences/hookdeploy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hookdeploy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hookdeploy/data-license/hookdeploy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hookdeploy-data-license.yml
 coverage:
   checked: '2026-10-18'
   detail: No OpenAPI/AsyncAPI/GraphQL spec found at the API host; attempts returned 404.
@@ -214,18 +248,18 @@ modified: '2026-10-17'
 name: HookDeploy
 nav: Providers
 network: true
-overview: 'HookDeploy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Webhook, PrivateInfrastructure, Security, Integration, and Developer Tools.
+overview: 'HookDeploy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Webhook, Private Infrastructure, Security, Integration, and Developer Tools.
 
 
   The HookDeploy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HookDeploy''s developer surface includes CLI, authentication, changelog, getting-started guide, documentation, API reference, pricing, and 21 more developer resources.'
+  HookDeploy''s developer surface includes CLI, authentication, changelog, getting-started guide, documentation, API reference, pricing, and 27 more developer resources.'
 plans:
-- name: Hookdeploy Plans Pricing
+- name: HookDeploy Plans Pricing
   plan_count: 5
   slug: hookdeploy-plans-pricing
-random_paper: 6
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -240,24 +274,35 @@ rules:
     warn: 1
   slug: hookdeploy-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 48.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.36
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 36.9
+    contract_quality: 24.2
+    developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 19.7
-  previous_composite: 49.6
+    operational_transparency: 35.7
+  previous_composite: 50.4
   provenance:
     conformance: derived
     contracts:
@@ -271,31 +316,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/hookdeploy/hookdeploy-2026-11-03T133445.png
 security:
 - kind: authentication
-  name: Hookdeploy Authentication
+  name: HookDeploy Authentication
   slug: hookdeploy-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hookdeploy Domain Security
+  name: HookDeploy Domain Security
   slug: hookdeploy-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Hookdeploy Trust Center
+  name: HookDeploy Trust Center
   slug: hookdeploy-trust-center
   summary_line: SOC 2
 slug: hookdeploy
 tags:
 - Webhook
-- PrivateInfrastructure
+- Private Infrastructure
 - Security
 - Integration
 - Developer Tools

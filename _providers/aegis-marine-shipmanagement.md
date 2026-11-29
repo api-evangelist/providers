@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Aegis Marine Shipmanagement website at aegisships.com: the route index of the site''s content management system, catalogued as one site surface rather tha'
@@ -156,6 +160,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aegis-marine-shipmanagement-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aegis-marine-shipmanagement/terms/aegis-marine-shipmanagement-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aegis-marine-shipmanagement-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aegis-marine-shipmanagement/privacy/aegis-marine-shipmanagement-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aegis-marine-shipmanagement-privacy-policy.yml
 coverage:
   checked: '2026-09-09'
   detail: Aegis Marine Shipmanagement is a Georgetown, Guyana ship manager whose product is crude oil and LNG vessel operation under commercial contract, not software; every artifact in this repo was derived by API Evangelist from the WordPress core REST API behind its 2019-era marketing site, because the company itself publishes no OpenAPI, developer portal, SDK, changelog, status page or /.well-known/ document on any host.
@@ -190,40 +204,51 @@ network: true
 overview: 'Aegis Marine Shipmanagement publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Shipping, Ship Management, Maritime, and Marine Transportation.
 
 
-  Aegis Marine Shipmanagement''s developer surface includes authentication, code examples, and 21 more developer resources.'
+  Aegis Marine Shipmanagement''s developer surface includes authentication, code examples, and 23 more developer resources.'
 plans:
 - name: Aegis Marine Shipmanagement Plans Pricing
   plan_count: 0
   slug: aegis-marine-shipmanagement-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Aegis Marine Shipmanagement Rate Limits
   slug: aegis-marine-shipmanagement-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 20.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.84
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 6.5
-    developer_ergonomics: 18.5
-    discoverability: 65.2
+    contract_quality: 7.8
+    developer_ergonomics: 23.2
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - guyana
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.3
+  previous_composite: 20.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -233,9 +258,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

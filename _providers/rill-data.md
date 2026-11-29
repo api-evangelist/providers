@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.rilldata.com
@@ -186,6 +190,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rill-data-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/rill-data/privacy/rill-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rill-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rill-data/compliance/rill-data-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rill-data-compliance.yml
 created: '2026-07-17'
 description: Rill Data builds Rill, an operational business-intelligence tool for fast, exploratory dashboards on large event and time-series data. Developers connect data sources, model last-mile transformations in SQL/YAML, define a governed metrics layer, and publish interactive dashboards — locally with the free Rill Developer app or hosted on Rill Cloud. Rill is open source (Go/TypeScript) and exposes a Protobuf-defined admin API over gRPC/Connect and JSON/HTTP at api.rilldata.com, a first-party CLI, embeddable dashboards, custom data APIs, and an official hosted Model Context Protocol (MCP) server that lets LLMs query its governed metrics views. Rill Data is a portfolio company of Bloomberg Beta, DCVC, and Sierra Ventures.
 finops:
@@ -212,7 +226,7 @@ overview: 'Rill Data publishes 1 API contract indexed on the [APIs.io](https://a
   The Rill Data catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rill Data''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 22 more developer resources.'
+  Rill Data''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
 plans:
 - name: Rill Data Plans Pricing
   plan_count: 3
@@ -220,7 +234,7 @@ plans:
 - name: Rill Data Price Estimates
   plan_count: 0
   slug: rill-data-price-estimates
-random_paper: 2
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -241,9 +255,26 @@ scopes:
   summary_line: 1 scope · authorizationCode/deviceCode
 score:
   band: strong
-  composite: 55.6
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.22
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -251,13 +282,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 70.2
     contract_governance: 31.8
-    contract_quality: 38.9
+    contract_quality: 47.7
     developer_ergonomics: 66.1
     discoverability: 68.3
-    operational_transparency: 34.2
-  previous_composite: 55.6
+    operational_transparency: 38.1
+  previous_composite: 56.2
   provenance:
     conformance: first-party
     contracts:
@@ -272,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

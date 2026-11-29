@@ -15,37 +15,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Quandl Agentic Access
+  name: Quandl (Nasdaq Data Link) Agentic Access
   operation_count: 6
   slug: quandl-agentic-access
   summary_line: 6 operations
@@ -180,7 +184,7 @@ description: Nasdaq Data Link (formerly Quandl) provides REST and streaming APIs
 finops:
 - has_sources: true
   method: generated
-  name: Quandl Finops
+  name: Quandl (Nasdaq Data Link) Finops
   primary_unit: ''
   service_category: Market Data
   slug: quandl-finops
@@ -200,7 +204,7 @@ modified: '2026-05-19'
 name: Quandl (Nasdaq Data Link)
 nav: Providers
 network: true
-overview: 'Quandl (Nasdaq Data Link) publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Databases API, Datasets API, Tables API, and 2 more. Tagged areas include Finance, Market Data, Economic Data, Time Series, and Streaming.
+overview: 'Quandl (Nasdaq Data Link) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Databases API, Datasets API, Tables API, and 2 more. Tagged areas include Finance, Market Data, Economic Data, Time Series, and Streaming.
 
 
   The Quandl (Nasdaq Data Link) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -208,13 +212,13 @@ overview: 'Quandl (Nasdaq Data Link) publishes 5 API contracts indexed on the [A
 
   Quandl (Nasdaq Data Link)''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, and 15 more developer resources.'
 plans:
-- name: Quandl Plans Pricing
+- name: Quandl (Nasdaq Data Link) Plans Pricing
   plan_count: 1
   slug: quandl-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Quandl Rate Limits
+  name: Quandl (Nasdaq Data Link) Rate Limits
   slug: quandl-rate-limits
 rules:
 - authorship: generated
@@ -230,7 +234,18 @@ rules:
   slug: quandl-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    base: 34.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.12
   coverage:
     artifact_dirs: 15
     catalog_earned: 47.3
@@ -238,15 +253,15 @@ score:
     catalog_gap: 67.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 55.6
+    contract_quality: 63.5
     developer_ergonomics: 50.0
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 35.5
+    operational_transparency: 9.5
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +274,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -270,11 +285,11 @@ score:
 screenshot: https://apis.io/screenshots/quandl/quandl-2026-06-20T192403.png
 security:
 - kind: authentication
-  name: Quandl Authentication
+  name: Quandl (Nasdaq Data Link) Authentication
   slug: quandl-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Quandl Domain Security
+  name: Quandl (Nasdaq Data Link) Domain Security
   slug: quandl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: quandl

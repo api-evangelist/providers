@@ -4,6 +4,6 @@ layout: provider
 name: boycott-israeli-consumer-goods-dataset
 nav: Providers
 network: true
-random_paper: 15
+random_paper: 7
 slug: boycott-israeli-consumer-goods-dataset
 ---

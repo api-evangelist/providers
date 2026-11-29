@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 261
-  human_in_the_loop: 5
+  human_in_the_loop: 4
   name: Tricentis Agentic Access
   operation_count: 507
   slug: tricentis-agentic-access
-  summary_line: 507 operations · 261 acting · 5 human-in-the-loop
+  summary_line: 507 operations · 261 acting · 4 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://dataexport-0.qtestnet.com/uta/api/v1
@@ -187,8 +191,8 @@ apis:
     question: How do I kick off automated test runs on an agent right away?
   phrasing_ops: 2
   slug: tricentis-automation-job-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The bridgerequirementsetlinks API from Tricentis — 2 operation(s) for bridgerequirementsetlinks.
   name: Tricentis Bridgerequirementsetlinks API
   phrasing_intents:
@@ -222,8 +226,8 @@ apis:
     question: Can I delete a build from a release?
   phrasing_ops: 5
   slug: tricentis-build-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The builds API from Tricentis — 2 operation(s) for builds.
   name: Tricentis Builds API
   phrasing_intents:
@@ -351,8 +355,8 @@ apis:
     question: Can I edit a comment on a defect?
   phrasing_ops: 9
   slug: tricentis-defect-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The defects API from Tricentis — 4 operation(s) for defects.
   name: Tricentis Defects API
   phrasing_intents:
@@ -370,8 +374,8 @@ apis:
     question: Can I link a Jira issue that already exists to a test run?
   phrasing_ops: 4
   slug: tricentis-defects-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The defecttestrunlogs API from Tricentis — 2 operation(s) for defecttestrunlogs.
   name: Tricentis Defecttestrunlogs API
   phrasing_intents:
@@ -421,8 +425,8 @@ apis:
     question: What was the outcome of one Pulse action execution?
   phrasing_ops: 2
   slug: tricentis-execution-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The executionsummaries API from Tricentis — 2 operation(s) for executionsummaries.
   name: Tricentis Executionsummaries API
   phrasing_intents:
@@ -465,8 +469,8 @@ apis:
     question: Can I change the label or color of one option in a site-level field?
   phrasing_ops: 18
   slug: tricentis-field-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The folderhierarchies API from Tricentis — 2 operation(s) for folderhierarchies.
   name: Tricentis Folderhierarchies API
   phrasing_intents:
@@ -478,8 +482,8 @@ apis:
     question: What does the folder tree of one project look like?
   phrasing_ops: 2
   slug: tricentis-folderhierarchies-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The folders API from Tricentis — 4 operation(s) for folders.
   name: Tricentis Folders API
   phrasing_intents:
@@ -567,8 +571,8 @@ apis:
     question: How can I map a new Jira issue type to qTest defects?
   phrasing_ops: 21
   slug: tricentis-integration-settings-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The latestrunlogs API from Tricentis — 2 operation(s) for latestrunlogs.
   name: Tricentis Latestrunlogs API
   phrasing_intents:
@@ -580,8 +584,8 @@ apis:
     question: How can I read one latest run log by its run log id?
   phrasing_ops: 2
   slug: tricentis-latestrunlogs-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The latesttestrunstatuses API from Tricentis — 2 operation(s) for latesttestrunstatuses.
   name: Tricentis Latesttestrunstatuses API
   phrasing_intents:
@@ -712,8 +716,8 @@ apis:
     question: What projects exist in qTest Pulse?
   phrasing_ops: 9
   slug: tricentis-project-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The projects API from Tricentis — 3 operation(s) for projects.
   name: Tricentis Projects API
   phrasing_intents:
@@ -750,8 +754,8 @@ apis:
     question: How do I delete a release?
   phrasing_ops: 5
   slug: tricentis-release-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The releases API from Tricentis — 2 operation(s) for releases.
   name: Tricentis Releases API
   phrasing_intents:
@@ -794,8 +798,8 @@ apis:
     question: How do I remove a comment from a requirement?
   phrasing_ops: 13
   slug: tricentis-requirement-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The requirementreleases API from Tricentis — 2 operation(s) for requirementreleases.
   name: Tricentis Requirementreleases API
   phrasing_intents:
@@ -807,8 +811,8 @@ apis:
     question: How do I see requirement release links for one project?
   phrasing_ops: 2
   slug: tricentis-requirementreleases-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The requirements API from Tricentis — 5 operation(s) for requirements.
   name: Tricentis Requirements API
   phrasing_intents:
@@ -829,8 +833,8 @@ apis:
     question: Can I link a requirement issue that already exists to a test case?
   phrasing_ops: 5
   slug: tricentis-requirements-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The requirementsets API from Tricentis — 2 operation(s) for requirementsets.
   name: Tricentis Requirementsets API
   phrasing_intents:
@@ -842,8 +846,8 @@ apis:
     question: How do I read one requirement set by its key?
   phrasing_ops: 2
   slug: tricentis-requirementsets-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The requirementtestcases API from Tricentis — 2 operation(s) for requirementtestcases.
   name: Tricentis Requirementtestcases API
   phrasing_intents:
@@ -1299,8 +1303,8 @@ apis:
     question: Can I delete a test suite I no longer need?
   phrasing_ops: 5
   slug: tricentis-test-suite-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The testrunlogs API from Tricentis — 2 operation(s) for testrunlogs.
   name: Tricentis Testrunlogs API
   phrasing_intents:
@@ -1464,8 +1468,8 @@ apis:
     question: How do I change the profile of several users inside a single project?
   phrasing_ops: 5
   slug: tricentis-user-profile-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The users API from Tricentis — 2 operation(s) for users.
   name: Tricentis Users API
   phrasing_intents:
@@ -2021,8 +2025,8 @@ apis:
     question: What gets lost when I delete a workspace?
   phrasing_ops: 7
   slug: tricentis-workspaces-api
-- baseURL: https://apitryout.qtestnet.com/
-  baseurl_source: declared
+- baseURL: https://u8.analytics.api.tricentis.com/odata/v4/38549
+  baseurl_source: contract
   description: The Test Suites API from Tricentis — 2 operation(s) for test suites.
   name: Tricentis Test Suites API
   phrasing_intents:
@@ -2553,6 +2557,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/tricentis-qtest-manager-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/tricentis/compliance/tricentis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tricentis-compliance.yml
 created: '2026-08-02'
 description: Tricentis is an enterprise continuous testing and quality engineering company, founded in Austria in 2007 and headquartered in Vienna with US operations in Austin, Texas. Its platform spans model-based UI and API test automation (Tosca, Tosca Cloud), AI-driven test management (qTest), performance testing (NeoLoad), Jira-native test management (Tricentis Test Management for Jira), SAP change impact analysis (LiveCompare), data and ETL validation (Data Integrity), regulated-industry validation (Vera), and quality analytics. Tricentis exposes machine-readable REST contracts for qTest Manager, Parameters, Pulse, Scenario, Sessions, Data Export and Analytics, for NeoLoad Web, and for Tricentis Test Management for Jira, and it was among the first enterprise quality-engineering vendors to ship remote Model Context Protocol (MCP) servers plus an open-source, Apache-2.0 catalog of agent skills for driving Tosca and qTest from AI coding assistants.
 finops:
@@ -2573,18 +2582,18 @@ modified: '2026-10-06'
 name: Tricentis
 nav: Providers
 network: true
-overview: 'Tricentis publishes 100 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Files API, Action API, Administration of users API, and 97 more. Tagged areas include Company, Testing, Test Automation, Quality Engineering, and Test Management.
+overview: 'Tricentis publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 100 APIs, including Access Files API, Action API, Administration of users API, and 97 more. Tagged areas include Company, Testing, Test Automation, Quality Engineering, and Test Management.
 
 
   The Tricentis catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tricentis'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 38 more developer resources.'
+  Tricentis'' developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 39 more developer resources.'
 plans:
 - name: Tricentis Plans Pricing
   plan_count: 0
   slug: tricentis-plans-pricing
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -2605,22 +2614,39 @@ scopes:
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 70.5
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 60.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.86
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 58.7
     developer_ergonomics: 85.7
     discoverability: 80.0
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2629,7 +2655,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 70.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2646,8 +2678,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.3
-  scored_at: '2026-11-06'
+  score: 9.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -57,6 +61,11 @@ apis:
   slug: marsello-loyalty-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/marsello/capabilities/marsello-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/marsello-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/marsello/plans/marsello-plans-pricing.yml
   title: ''
@@ -135,6 +144,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.marsello.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/marsello/terms/marsello-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marsello-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marsello/privacy/marsello-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/marsello-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/marsello/eligibility/marsello-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marsello-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/marsello/ai-preferences/marsello-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/marsello-ai-preferences.yml
 coverage:
   checked: '2026-10-28'
   detail: API reference pages are rendered via JavaScript and no machine‑readable spec was found.
@@ -174,18 +203,18 @@ modified: '2026-10-27'
 name: Marsello
 nav: Providers
 network: true
-overview: 'Marsello publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Loyalty, Marketing, Retail, and Hospitality.
+overview: 'Marsello publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Loyalty, Marketing, Retail, and Hospitality.
 
 
   The Marsello catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Marsello''s developer surface includes support, documentation, API reference, getting-started guide, engineering blog, pricing, and 12 more developer resources.'
+  Marsello''s developer surface includes support, documentation, API reference, getting-started guide, engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Marsello Plans Pricing
   plan_count: 3
   slug: marsello-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Marsello Rate Limits
@@ -209,24 +238,41 @@ scopes:
   slug: marsello-scopes
   summary_line: 2 scopes
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 42.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.45
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 60.5
     catalog_earned_first_party: 12.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 20.7
-    developer_ergonomics: 17.9
+    contract_quality: 24.6
+    developer_ergonomics: 35.7
     discoverability: 58.9
-    operational_transparency: 7.9
-  previous_composite: 49.5
+    operational_transparency: 14.3
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -248,10 +294,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

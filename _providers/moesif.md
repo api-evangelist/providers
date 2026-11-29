@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
@@ -127,6 +131,7 @@ apis:
   slug: moesif-users-api
 - baseURL: https://api.moesif.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Workspaces API from Moesif — 8 operation(s) for workspaces.
   name: Moesif Workspaces API
   slug: moesif-workspaces-api
@@ -440,6 +445,31 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/moesif-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/moesif/terms/moesif-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moesif-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moesif/privacy/moesif-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moesif-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moesif/eligibility/moesif-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moesif-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moesif/ai-preferences/moesif-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moesif-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moesif/data-license/moesif-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moesif-data-license.yml
 created: '2025-01-08'
 description: Moesif is an API analytics, monitoring, monetization, and governance platform for API and AI product teams. The platform unifies API observability (analytics, logs, metrics, traces via OpenTelemetry), usage-based monetization (billing meters, product catalog, prepaid credits, Stripe integration), quotas and governance (rate limiting, contract enforcement), and customer-experience tooling (behavioral cohorts, emails, embedded metrics, developer portal). Moesif has expanded into AI agent and LLM analytics with usage-based billing for AI apps, GenAI-powered "Ask AI" analytics queries, and content monetization for LLM training.
 finops:
@@ -562,13 +592,13 @@ modified: '2026-05-22'
 name: Moesif
 nav: Providers
 network: true
-overview: 'Moesif publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Balance Transactions API, Billing Meters API, and 13 more. Tagged areas include Analytics, Monitoring, Monetization, Governance, and Observability.
+overview: 'Moesif publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Applications API, Balance Transactions API, Billing Meters API, and 13 more. Tagged areas include Analytics, Monitoring, Monetization, Governance, and Observability.
 
 
   The Moesif catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Moesif''s developer surface includes support, authentication, documentation, API reference, pricing, signup flow, getting-started guide, and 53 more developer resources.'
+  Moesif''s developer surface includes support, authentication, documentation, API reference, pricing, signup flow, getting-started guide, and 58 more developer resources.'
 plans:
 - name: Moesif Plans Pricing
   plan_count: 3
@@ -600,24 +630,41 @@ scopes:
   slug: moesif-scopes
   summary_line: 71 scopes · password
 score:
-  band: strong
-  composite: 63.3
+  band: exemplar
+  composite: 74.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 67.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.63
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 83.0
     contract_governance: 33.3
-    contract_quality: 63.4
-    developer_ergonomics: 62.5
-    discoverability: 75.8
-    operational_transparency: 23.7
-  previous_composite: 68.2
+    contract_quality: 75.2
+    developer_ergonomics: 75.6
+    discoverability: 76.7
+    operational_transparency: 40.5
+  previous_composite: 74.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -639,9 +686,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

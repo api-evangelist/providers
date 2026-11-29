@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: mqtts://mqtt.aedifion.io:8883
@@ -314,6 +318,16 @@ common:
   title: ''
   type: Components
   url: components/aedifion-components.yml
+- group: other
+  href: https://artifacts.apis.io/aedifion/privacy/aedifion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aedifion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aedifion/compliance/aedifion-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aedifion-compliance.yml
 created: '2026-09-09'
 description: aedifion GmbH is a Cologne-based PropTech founded in 2017 that operates a vendor-neutral, patented cloud platform for the optimized operation of non-residential buildings. The platform ingests real-time operating data from all building trades via plug-and-play edge devices, applies analytics and AI to detect faults and inefficiencies, and autonomously controls HVAC and building services based on weather forecasts, occupancy and electricity prices - cutting energy use, CO2 emissions and operating costs by up to 40% without structural retrofits. Products span aedifion.io (connectivity and monitoring), aedifion.analytics, aedifion.controls, aedifion.dynamics (demand-side management) and aedifion.smartkit. Developers get a documented HTTP API (OpenAPI 3.0, 208 operations across projects, datapoints, timeseries, analytics, controls, alerts and tasks), an MQTT broker and a Kafka interface for streaming building telemetry. The company serves owners, operators and asset managers of
   commercial real estate and supports decarbonization, ESG reporting and DGNB, ISO 50001 and GEG certification.
@@ -331,18 +345,18 @@ modified: '2026-10-06'
 name: Aedifion
 nav: Providers
 network: true
-overview: 'Aedifion publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including MQTT API, AI API, Alert API, and 11 more. Tagged areas include Building Automation, Smart Buildings, Energy Management, IoT, and Real Estate.
+overview: 'Aedifion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including MQTT API, AI API, Alert API, and 11 more. Tagged areas include Building Automation, Smart Buildings, Energy Management, IoT, and Real Estate.
 
 
   The Aedifion catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Aedifion''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 35 more developer resources.'
+  Aedifion''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 37 more developer resources.'
 plans:
 - name: Aedifion Plans Pricing
   plan_count: 0
   slug: aedifion-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Aedifion Rate Limits
@@ -367,9 +381,26 @@ scopes:
   summary_line: 13 scopes · implicit/authorizationCode/password/clientCredentials
 score:
   band: strong
-  composite: 60.0
+  composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.29
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -377,12 +408,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 59.2
+    contract_quality: 67.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 63.2
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -391,7 +422,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 60.0
+  previous_composite: 62.3
   provenance:
     conformance: first-party
     contracts:
@@ -406,9 +437,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

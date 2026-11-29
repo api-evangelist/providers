@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,36 +37,87 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Esendex Agentic Access
   operation_count: 16
   slug: esendex-agentic-access
-  summary_line: 16 operations · 10 acting · 2 human-in-the-loop
+  summary_line: 16 operations · 10 acting
 api_count: 1
 apis:
 - baseURL: https://api.esendex.com
   baseurl_source: declared
   description: The Credential Management API from Esendex — 6 operation(s) for credential management.
   name: Esendex Credential Management API
+  phrasing_intents:
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesUpdateCredentialUpdateCredentialEndpoint
+    intent: Upgrade a credential
+    question: How do I set a credential to upgrade on a certain date?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesGetCredentialsSingleGetCredentialEndpoint
+    intent: Get one credential
+    question: How do I look up a single credential by ID?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesDeleteCredentialDeleteCredentialEndpoint
+    intent: Delete a credential
+    question: How do I delete a credential?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesGetSessionsGetSessionsEndpoint
+    intent: List a credential's sessions
+    question: Which sessions are open for a credential?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesDeleteSessionsDeleteSessionsEndpoint
+    intent: Close all sessions for a credential
+    question: How do I close every session for a credential?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesCreateSessionsCreateSessionsEndpoint
+    intent: Create sessions for a credential
+    question: How do I open new sessions for a credential?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesGetCredentialsManyGetCredentialsEndpoint
+    intent: List credentials
+    question: Which credentials exist for a user?
+  - id: TitanAPIAuthServiceEmulationFrameworkCredentialManagementUseCasesCreateCredentialCreateCredentialEndpoint
+    intent: Create a credential
+    question: How do I create a credential for a user?
+  phrasing_ops: 11
   slug: esendex-credential-management-api
 - baseURL: https://api.esendex.com
   baseurl_source: declared
   description: The Message Dispatcher API from Esendex — 2 operation(s) for message dispatcher.
   name: Esendex Message Dispatcher API
+  phrasing_intents:
+  - id: TitanCustomerUpgradesEmulationEsendexUseCasesSendMessageApiEsendexSendMessageV10Endpoint
+    intent: Send a message via v1.0
+    question: How do I send a text message through the v1.0 message dispatcher?
+  - id: TitanCustomerUpgradesEmulationEsendexUseCasesSendMessageApiEsendexSendMessageV11Endpoint
+    intent: Send a message via v1.1
+    question: Can I send a message through the v1.1 dispatcher with retries?
+  phrasing_ops: 2
   slug: esendex-message-dispatcher-api
 - baseURL: https://api.esendex.com
   baseurl_source: declared
   description: The Message Headers API from Esendex — 3 operation(s) for message headers.
   name: Esendex Message Headers API
+  phrasing_intents:
+  - id: TitanCustomerUpgradesEmulationEsendexUseCasesGetMessageBodyApiEsendexGetMessageBodyEndpoint
+    intent: Get the body of a message header
+    question: How do I read the body of a message header in the emulation API?
+  - id: TitanCustomerUpgradesEmulationEsendexUseCasesGetMessageApiEsendexGetMessageEndpoint
+    intent: Get a message header
+    question: How do I look up a message header by ID in the emulation API?
+  - id: TitanCustomerUpgradesEmulationEsendexUseCasesGetAllMessagesApiEsendexGetAllMessagesEndpoint
+    intent: List message headers
+    question: How do I list message headers in the emulation API?
+  phrasing_ops: 3
   slug: esendex-message-headers-api
 artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/esendex/capabilities/esendex-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/esendex-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/esendex/agentic-access/esendex-agentic-access.yml
   title: ''
@@ -201,14 +255,14 @@ modified: '2026-10-13'
 name: Esendex
 nav: Providers
 network: true
-overview: 'Esendex publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Credential Management API, Message Dispatcher API, and Message Headers API. Tagged areas include SMS, Messaging, Communications, and Business.
+overview: 'Esendex publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Credential Management API, Message Dispatcher API, and Message Headers API. Tagged areas include SMS, Messaging, Communications, and Business.
 
 
   The Esendex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Esendex''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 16 more developer resources.'
-random_paper: 4
+  Esendex''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 17 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -224,22 +278,39 @@ rules:
   slug: esendex-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.69
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 59.9
-    developer_ergonomics: 43.5
+    contract_quality: 65.2
+    developer_ergonomics: 66.1
     discoverability: 53.6
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   previous_composite: 38.7
   provenance:
     agentic_access: derived
@@ -256,10 +327,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

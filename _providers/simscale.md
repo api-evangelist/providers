@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Simscale Agentic Access
+  name: SimScale Agentic Access
   operation_count: 21
   slug: simscale-agentic-access
   summary_line: 21 operations · 10 acting
@@ -196,15 +200,15 @@ created: '2026-05-02'
 description: SimScale is a cloud-based computer-aided engineering (CAE) platform offering computational fluid dynamics (CFD), finite element analysis (FEA), and thermal simulation capabilities. The SimScale REST API enables programmatic project management, geometry upload, mesh generation, simulation setup and execution, and results extraction for engineering automation workflows.
 examples:
 - key_count: 4
-  name: Simscale Create Project Example
+  name: SimScale Create Project Example
   slug: simscale-create-project-example
 - key_count: 4
-  name: Simscale Create Simulation Run Example
+  name: SimScale Create Simulation Run Example
   slug: simscale-create-simulation-run-example
 finops:
 - has_sources: false
   method: generated
-  name: Simscale Finops
+  name: SimScale Finops
   primary_unit: request
   service_category: API
   slug: simscale-finops
@@ -218,7 +222,7 @@ json_schemas:
   property_count: 7
   slug: simscale-simulation
 json_structures:
-- name: Simscale Project Structure
+- name: SimScale Project Structure
   property_count: 0
   slug: simscale-project-structure
 jsonld:
@@ -231,7 +235,7 @@ modified: '2026-05-02'
 name: SimScale
 nav: Providers
 network: true
-overview: 'SimScale publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Geometry API, Mesh Operations API, Projects API, and 4 more. Tagged areas include CAE, CFD, FEA, Simulation, and Engineering.
+overview: 'SimScale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Geometry API, Mesh Operations API, Projects API, and 4 more. Tagged areas include CAE, CFD, FEA, Simulation, and Engineering.
 
 
   The SimScale catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -239,13 +243,13 @@ overview: 'SimScale publishes 7 API contracts indexed on the [APIs.io](https://a
 
   SimScale''s developer surface includes authentication, engineering blog, documentation, pricing, and 14 more developer resources.'
 plans:
-- name: Simscale Plans Pricing
+- name: SimScale Plans Pricing
   plan_count: 3
   slug: simscale-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Simscale Rate Limits
+  name: SimScale Rate Limits
   slug: simscale-rate-limits
 rules:
 - authorship: generated
@@ -273,7 +277,24 @@ rules:
   slug: simscale-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.91
   coverage:
     artifact_dirs: 20
     catalog_earned: 55.5
@@ -283,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 57.3
+    contract_quality: 62.4
     developer_ergonomics: 34.5
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 36.3
+    operational_transparency: 21.4
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -303,8 +324,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,15 +333,15 @@ score:
 screenshot: https://apis.io/screenshots/simscale/simscale-2026-06-20T193939.png
 security:
 - kind: authentication
-  name: Simscale Authentication
+  name: SimScale Authentication
   slug: simscale-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Simscale Domain Security
+  name: SimScale Domain Security
   slug: simscale-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Simscale Vulnerability Disclosure
+  name: SimScale Vulnerability Disclosure
   slug: simscale-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
 slug: simscale

@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Bankcodelookup Com Agentic Access
+  name: Bank Code Lookup Agentic Access
   operation_count: 12
   slug: bankcodelookup-com-agentic-access
   summary_line: 12 operations · 10 acting
@@ -59,6 +31,7 @@ apis:
   slug: bankcodelookup-com-enquiry-api
 - baseURL: https://bankcodelookup.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Bank Code Lookup — 1 operation(s) for mcp.
   name: Bank Code Lookup MCP API
   slug: bankcodelookup-com-mcp-api
@@ -168,6 +141,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bankcodelookup.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/bankcodelookup-com/terms/bankcodelookup-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankcodelookup-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankcodelookup-com/privacy/bankcodelookup-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankcodelookup-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/bankcodelookup-com/data-license/bankcodelookup-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bankcodelookup-com-data-license.yml
 created: '2026-11-02'
 description: Bank Code Lookup provides UK and US bank identifiers read directly from banks' own published pages. Covering 14 banks, it offers sort codes, SWIFT/BIC codes, IBAN formats and ABA routing numbers, each quoted verbatim with source and date. The service lets users look up codes, verify account numbers, and access detailed guides on bank identification.
 image: https://bankcodelookup.com/og.png
@@ -176,18 +164,18 @@ mcp_servers:
 - description: Remote MCP server at bankcodelookup.com.
   name: Bank Code Lookup MCP Server
   slug: bankcodelookup-com-mcp-yml
-modified: '2026-11-02'
+modified: '2026-11-09'
 name: Bank Code Lookup
 nav: Providers
 network: true
-overview: 'Bank Code Lookup publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API, Enquiry API, and MCP API. Tagged areas include Banking, Finance, Lookup, and Codes.
+overview: 'Bank Code Lookup publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Dataset API, Enquiry API, and MCP API. Tagged areas include Banking, Finance, Lookup, and Codes.
 
 
   The Bank Code Lookup catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bank Code Lookup''s developer surface includes authentication, getting-started guide, support, and 19 more developer resources.'
-random_paper: 5
+  Bank Code Lookup''s developer surface includes authentication, getting-started guide, support, and 22 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -201,59 +189,17 @@ rules:
     info: 4
     warn: 6
   slug: bankcodelookup-com-rules
-score:
-  band: thin
-  composite: 28.8
-  coverage:
-    artifact_dirs: 21
-    catalog_earned: 37.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 77.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 26.7
-    discoverability: 56.7
-    operational_transparency: 5.3
-  previous_composite: 34.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Banking & Open Finance
-    regime_id: banking_open_finance
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Bankcodelookup Com Authentication
+  name: Bank Code Lookup Authentication
   slug: bankcodelookup-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bankcodelookup Com Domain Security
+  name: Bank Code Lookup Domain Security
   slug: bankcodelookup-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Bankcodelookup Com Vulnerability Disclosure
+  name: Bank Code Lookup Vulnerability Disclosure
   slug: bankcodelookup-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

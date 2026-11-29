@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 1
@@ -436,6 +440,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/figment-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/figment/compliance/figment-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/figment-compliance.yml
 created: '2026-08-04'
 description: 'Figment is an institutional staking infrastructure provider that runs validators and staking services across 40+ proof-of-stake networks for asset managers, exchanges, custodians, wallets, banks and protocol foundations. Its developer surface is a single REST API at api.figment.io that abstracts network-specific staking mechanics behind one contract: build ready-to-sign staking, delegation, undelegation, withdrawal, exit, compound and consolidation transactions; broadcast them; and read back stakes, validators, activities, balances, rewards, reward rates, statements and portfolio data. Coverage includes Ethereum (including Pectra 0x02 compounding validators and Figment Validator Vaults), Solana, Cardano, Cosmos, Osmosis, Injective, NEAR, Polkadot, Polygon, Avalanche, Sui, Aptos, Vaulta, OpenTrade stablecoin yield vaults, and an x402 payment facilitator. Figment also publishes Elements, a React component library for embeddable staking widgets, and a documentation MCP server
   for agents.'
@@ -449,14 +458,14 @@ modified: '2026-08-04'
 name: Figment
 nav: Providers
 network: true
-overview: 'Figment publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Aptos API, Avalanche API, and 22 more. Tagged areas include Staking, Blockchain, Digital Assets, Proof of Stake, and Validator.
+overview: 'Figment publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Addresses API, Aptos API, Avalanche API, and 22 more. Tagged areas include Staking, Blockchain, Digital Assets, Proof of Stake, and Validator.
 
 
   The Figment catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Figment''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
-random_paper: 2
+  Figment''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 35 more developer resources.'
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Figment Rate Limits
@@ -476,9 +485,26 @@ rules:
   slug: figment-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.02
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -486,13 +512,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 43.5
+    contract_quality: 49.4
     developer_ergonomics: 54.2
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 50.8
+    operational_transparency: 42.9
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -509,8 +535,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -553,7 +579,7 @@ tags:
 - Proof of Stake
 - Validator
 - Institutional Finance
-- rewards-reporting
+- Rewards Reporting
 - Ethereum
 - Solana
 - Web3 Infrastructure

@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The AimDK protocol is AgiBot's first-party Protocol Buffers definition of its robots' interfaces, published as the aimrt_protocol repository of Link-U OS. It defines 33 gRPC services and 175 RPCs acro
@@ -220,13 +224,38 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/agibot/terms/agibot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agibot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agibot/privacy/agibot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agibot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agibot/eligibility/agibot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agibot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agibot/ai-preferences/agibot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agibot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agibot/data-license/agibot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agibot-data-license.yml
 created: '2026-08-06'
 description: 'AgiBot (AGIBOT Innovation (Shanghai) Technology Co., Ltd., known in Chinese as Zhiyuan Robotics / 智元机器人) is a Shanghai-based embodied-intelligence company founded in 2023 that designs and mass-produces humanoid and wheeled service robots — the Expedition A2/A3 full-size humanoids, the X1/X2 open-source bipeds, the Genie G1/G2 and D1 series, the C5, and the OmniHand dexterous hands. Its developer surface is not a public web API but a robotics contract stack: AimRT, an in-house C++20 runtime and middleware compatible with ROS 2, gRPC, HTTP, MQTT, Zenoh and Iceoryx; Link-U OS, an open-source embodied operating system; and the AimDK protocol, a first-party Protocol Buffers definition of the robot itself — hardware abstraction (hands, arms, audio, lights, neck, battery management, cameras, temperature, emergency stop), motion control, kinematics, force control, teleoperation and a health-and-diagnostics service. AgiBot also publishes the AgiBot World dataset, the Genie Sim simulation
   platform, and runs an online store that implements the Universal Commerce Protocol with a live hosted MCP endpoint for agent-driven purchasing.'
 finops:
 - has_sources: true
   method: derived
-  name: Agibot Finops
+  name: AgiBot Finops
   primary_unit: robot
   service_category: ''
   slug: agibot-finops
@@ -244,26 +273,37 @@ network: true
 overview: 'AgiBot is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Humanoid Robots, Embodied AI, and Artificial Intelligence.
 
 
-  AgiBot''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 28 more developer resources.'
+  AgiBot''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 33 more developer resources.'
 plans:
-- name: Agibot Plans Pricing
+- name: AgiBot Plans Pricing
   plan_count: 7
   slug: agibot-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Agibot Rate Limits
+  name: AgiBot Rate Limits
   slug: agibot-rate-limits
 scopes:
-- name: Agibot Scopes
+- name: AgiBot Scopes
   scope_count: 4
   slug: agibot-scopes
   summary_line: 4 scopes · authorization_code/refresh_token/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: strong
-  composite: 55.0
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 54.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.44
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 50.0
     catalog_earned_first_party: 12.0
     catalog_gap: 65.0
@@ -271,12 +311,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 4.5
-    contract_quality: 30.5
+    contract_quality: 36.3
     developer_ergonomics: 80.4
     discoverability: 71.7
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,7 +324,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 55.0
+  previous_composite: 57.4
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -295,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -305,15 +345,15 @@ score:
 screenshot: https://apis.io/screenshots/agibot/agibot-2026-08-07T161032.png
 security:
 - kind: authentication
-  name: Agibot Authentication
+  name: AgiBot Authentication
   slug: agibot-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agibot Domain Security
+  name: AgiBot Domain Security
   slug: agibot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agibot Vulnerability Disclosure
+  name: AgiBot Vulnerability Disclosure
   slug: agibot-vulnerability-disclosure
   summary_line: contact published
 skill_count: 2

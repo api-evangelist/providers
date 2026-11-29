@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 16
   human_in_the_loop: 0
   name: Colissimo Agentic Access
-  operation_count: 12
+  operation_count: 24
   slug: colissimo-agentic-access
-  summary_line: 12 operations · 8 acting
+  summary_line: 24 operations · 16 acting
 api_count: 4
 apis:
 - description: Colissimo's delivery-choice / pickup point web service (SOAP) - find pickup and drop-off points by address, coordinates, identifier or token for display in a checkout.
@@ -53,24 +57,103 @@ apis:
   baseurl_source: declared
   description: The Description et exemples des méthodes du WS SLS API from Colissimo — 9 operation(s) for description et exemples des méthodes du ws sls.
   name: Colissimo Description et exemples des méthodes du WS SLS API
+  phrasing_intents:
+  - id: checkGenerateLabel_1
+    intent: Check label data without printing
+    question: Can I validate a label's data before printing it?
+  - id: generateLabel_1
+    intent: Generate a shipping label
+    question: How do I generate a Colissimo shipping label for a parcel?
+  - id: getLabel_1
+    intent: Get a shipping label
+    question: Can I reprint an existing shipping label?
+  - id: generateCN23_1
+    intent: Generate a CN23 customs form
+    question: How do I generate the CN23 customs form for a parcel?
+  - id: getListMailBoxPickingDates_2
+    intent: Check mailbox pickup eligibility
+    question: Is my address eligible for a mail-box pickup tomorrow?
+  - id: generateBordereauByParcelsNumbers_1
+    intent: Generate a bordereau for parcels
+    question: Can I generate a bordereau for several parcels at once?
+  - id: generateToken_1
+    intent: Generate a label printing token
+    question: Can I get a token to print a label later?
+  - id: getProductInter_1
+    intent: Get return options for international parcels
+    question: Which return options are available for a parcel to a given country?
+  phrasing_ops: 9
   slug: colissimo-description-et-exemples-des-m-thodes-du-ws-sls-api
 - baseURL: https://ws.colissimo.fr/sls-ws/SlsServiceWSRest/2.0
   baseurl_source: declared
   description: The Génération de bordereau de dépot API from Colissimo — 3 operation(s) for génération de bordereau de dépot.
   name: Colissimo Génération de bordereau de dépot API
+  phrasing_intents:
+  - id: checkInfoPlanPickup_1
+    intent: Check a parcel's pickup plan
+    question: Is a parcel ready to be picked up on a given date?
+  - id: getListMailBoxPickingDates
+    intent: List pickup dates for a sender
+    question: Which dates can a sender schedule a pickup?
+  - id: planPickup_1
+    intent: Schedule a parcel pickup
+    question: How do I schedule a pickup for a parcel?
+  phrasing_ops: 3
   slug: colissimo-g-n-ration-de-bordereau-de-d-pot-api
 - baseURL: https://ws.colissimo.fr/sls-ws/SlsServiceWSRest/2.0
   baseurl_source: declared
   description: 'The SlsInternalService : Services destinés aux applications internes API from Colissimo — 3 operation(s) for slsinternalservice : services destinés aux applications internes.'
   name: 'Colissimo SlsInternalService : Services destinés aux applications internes API'
+  phrasing_intents:
+  - id: checkInfoPlanPickup_1
+    intent: Check a mailbox pickup date for a parcel
+    question: Can I check which mailbox pickup date is available for a parcel?
+  - id: getListMailBoxPickingDates
+    intent: List mailbox pickup dates for a sender
+    question: Which mailbox pickup dates are available for a sender?
+  - id: planPickup_1
+    intent: Plan a mailbox pickup for a parcel
+    question: How do I schedule a mailbox pickup for a parcel?
+  phrasing_ops: 3
   slug: colissimo-slsinternalservice-services-destin-s-aux-applications-internes-api
 - baseURL: https://ws.colissimo.fr/sls-ws/SlsServiceWSRest/2.0
   baseurl_source: declared
   description: 'The SlsServiceWS : documentation API from Colissimo — 9 operation(s) for slsservicews : documentation.'
   name: 'Colissimo SlsServiceWS : documentation API'
+  phrasing_intents:
+  - id: checkGenerateLabel_1
+    intent: Check label data without printing
+    question: Can I validate a shipping label's address and customs fields before printing it?
+  - id: generateLabel_1
+    intent: Create a shipping label
+    question: How do I create a shipping label for a parcel?
+  - id: getLabel_1
+    intent: Get a previously created label
+    question: Can I reprint a label I already created?
+  - id: generateCN23_1
+    intent: Generate a CN23 customs form
+    question: How do I generate a customs form for an international shipment?
+  - id: getListMailBoxPickingDates_2
+    intent: Check mailbox pickup eligibility
+    question: Is an address eligible for a mailbox pickup tomorrow?
+  - id: generateBordereauByParcelsNumbers_1
+    intent: Generate a bordereau for parcels
+    question: Can I create a bordereau for several parcels?
+  - id: generateToken_1
+    intent: Generate a token for reprinting return labels
+    question: How do I secure a return label so it can be reprinted at a post office?
+  - id: getProductInter_1
+    intent: Get return options for an international shipment
+    question: What return options are available for an international shipment?
+  phrasing_ops: 9
   slug: colissimo-slsservicews-documentation-api
 artifact_total: 17
 common:
+- group: other
+  href: https://artifacts.apis.io/colissimo/capabilities/colissimo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/colissimo-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/colissimo/skills/_index.yml
   title: ''
@@ -201,14 +284,14 @@ modified: '2026-10-13'
 name: Colissimo
 nav: Providers
 network: true
-overview: 'Colissimo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Description et exemples des méthodes du WS SLS API, Génération de bordereau de dépot API, SlsInternalService : Services destinés aux applications internes API, and 2 more. Tagged areas include Company, Shipping, Logistics, Parcel, and Labels.
+overview: 'Colissimo publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Description et exemples des méthodes du WS SLS API, Génération de bordereau de dépot API, SlsInternalService : Services destinés aux applications internes API, and 2 more. Tagged areas include Company, Shipping, Logistics, Parcel, and Labels.
 
 
   The Colissimo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Colissimo''s developer surface includes documentation, support, and 19 more developer resources.'
-random_paper: 18
+  Colissimo''s developer surface includes documentation, support, and 20 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -224,22 +307,39 @@ rules:
   slug: colissimo-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 53.7
-    developer_ergonomics: 20.8
+    contract_quality: 54.1
+    developer_ergonomics: 32.7
     discoverability: 71.4
-    operational_transparency: 13.2
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,14 +348,14 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 34.4
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 50.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 4
     mcp: derived
     skills: derived
@@ -264,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

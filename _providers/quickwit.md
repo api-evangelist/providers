@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -195,6 +199,16 @@ common:
   title: ''
   type: FinOps
   url: finops/quickwit-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/quickwit/terms/quickwit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quickwit-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/quickwit/data-license/quickwit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quickwit-data-license.yml
 created: '2026-06-13'
 description: Cloud-native search engine for log management and full-text search with a REST API for indexing documents, running queries, and managing search indexes at petabyte scale. Quickwit decouples compute from storage, enabling sub-second search and analytics directly on cloud object storage (S3, GCS, Azure Blob). It is open-source (Apache 2.0), written in Rust, and supports OpenTelemetry, Jaeger tracing, and an Elasticsearch-compatible API. Quickwit joined Datadog in January 2025.
 finops:
@@ -211,18 +225,18 @@ modified: '2026-06-13'
 name: Quickwit
 nav: Providers
 network: true
-overview: 'Quickwit publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster API, Delete Tasks API, Index Templates API, and 4 more. Tagged areas include Search, Log Management, Observability, Full-Text Search, and Cloud-Native.
+overview: 'Quickwit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Cluster API, Delete Tasks API, Index Templates API, and 4 more. Tagged areas include Search, Log Management, Observability, Full-Text Search, and Cloud-Native.
 
 
   The Quickwit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Quickwit''s developer surface includes documentation, engineering blog, YouTube channel, pricing, and 17 more developer resources.'
+  Quickwit''s developer surface includes documentation, engineering blog, YouTube channel, pricing, and 19 more developer resources.'
 plans:
 - name: Quickwit Plans Pricing
   plan_count: 1
   slug: quickwit-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Quickwit Rate Limits
@@ -241,10 +255,32 @@ rules:
     warn: 2
   slug: quickwit-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 6.64
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 33.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -252,16 +288,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 46.2
+    contract_quality: 54.3
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 37.3
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -275,8 +311,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

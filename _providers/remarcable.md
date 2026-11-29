@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/remarcable-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/remarcable/terms/remarcable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/remarcable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/remarcable/privacy/remarcable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/remarcable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/remarcable/eligibility/remarcable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/remarcable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/remarcable/ai-preferences/remarcable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/remarcable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/remarcable/data-license/remarcable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/remarcable-data-license.yml
 created: '2026-07-17'
 description: Remarcable is an AI-powered procurement and materials-management platform built for MEP (mechanical, electrical, plumbing) trade contractors, distributors, and construction teams. It unifies purchasing, purchase-order and invoice processing, inventory and warehouse visibility, prefabrication workflows, and tool/equipment crib management into a single system, with AI-assisted smart search, document OCR, field note-to-order conversion, and invoice verification. Remarcable connects to accounting and ERP systems (QuickBooks Desktop and Online, Sage 50/100/300, Acumatica, Viewpoint Spectrum/Vista, Foundation, Procore, and more) plus supplier catalogs to automate data entry and reduce errors. The company reports 30,000+ active users and over $900M in monthly material purchases processed, is SOC 2 certified, and raised a $15M Series A led by Insight Partners. Remarcable does not currently publish a public developer API or SDK program; its integration surface is delivered through pre-built
   ERP and supplier connectors.
@@ -103,13 +132,24 @@ network: true
 overview: 'Remarcable is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Procurement, Materials Management, and Supply Chain.
 
 
-  Remarcable''s developer surface includes signup flow, pricing, support, engineering blog, and 8 more developer resources.'
-random_paper: 6
+  Remarcable''s developer surface includes signup flow, pricing, support, engineering blog, and 13 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 17.0
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.24
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,21 +157,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 17.0
+  previous_composite: 17.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

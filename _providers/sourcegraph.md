@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.7
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Versioned external REST API introduced in Sourcegraph 7.0 and intended as the stable integration surface going forward. Each Sourcegraph instance exposes its own /api-reference path where the live Ope
@@ -174,6 +178,11 @@ common:
   title: ''
   type: Support
   url: https://sourcegraph.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/sourcegraph/data-license/sourcegraph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sourcegraph-data-license.yml
 created: '2026-05-23'
 description: Sourcegraph is a code intelligence platform that lets developers and AI agents search, navigate, understand, and modify code across very large, multi-repo codebases. The platform pairs classic code search and code intelligence (jump-to-definition, references, batch changes) with AI products — Cody (in-IDE AI coding assistant), Amp (frontier coding agent with its own CLI and plugin system), and Deep Search (a natural-language code research agent). Sourcegraph instances expose a versioned external REST API introduced in v7.0, a streaming search API, an analytics API, webhooks, an MCP server, and the historical GraphQL API kept available for migration. The src CLI is the long-standing command-line client.
 features:
@@ -231,21 +240,37 @@ network: true
 overview: 'Sourcegraph is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Code Intelligence, Code Search, Cody, AMP, and AI Coding Agents.
 
 
-  Sourcegraph''s developer surface includes developer portal, documentation, API reference, engineering blog, CLI, pricing, support, and 17 more developer resources.'
+  Sourcegraph''s developer surface includes developer portal, documentation, API reference, engineering blog, CLI, pricing, support, and 18 more developer resources.'
 plans:
 - name: Sourcegraph Plans Pricing
   plan_count: 1
   slug: sourcegraph-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Sourcegraph Rate Limits
   slug: sourcegraph-rate-limits
 score:
   band: emerging
-  composite: 26.0
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: -0.02
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 25.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.46
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -253,24 +278,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 61.7
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 26.0
+  previous_composite: 25.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

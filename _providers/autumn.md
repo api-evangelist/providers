@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Autumn provides an open-source billing API built on top of Stripe, offering usage‑based billing, credits, entitlements, and subscription management.
@@ -128,6 +132,11 @@ common:
   title: ''
   type: Pricing
   url: https://useautumn.com/pricing
+- group: other
+  href: https://artifacts.apis.io/autumn/privacy/autumn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/autumn-privacy-policy.yml
 coverage:
   checked: '2026-10-26'
   detail: OpenAPI spec at https://api.useautumn.com/openapi.json requires authentication, returning 401.
@@ -147,36 +156,48 @@ network: true
 overview: 'Autumn (autumn-js, billing) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Billing, Open Source, Stripe, and AI-Startups.
 
 
-  Autumn (autumn-js, billing)''s developer surface includes getting-started guide, changelog, documentation, API reference, engineering blog, pricing, and 13 more developer resources.'
-random_paper: 18
+  Autumn (autumn-js, billing)''s developer surface includes getting-started guide, changelog, documentation, API reference, engineering blog, pricing, and 14 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 18.4
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 26.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.88
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 27.4
+    developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 27.3
+    operational_transparency: 42.9
+  previous_composite: 25.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -184,7 +205,7 @@ score:
 screenshot: https://apis.io/screenshots/autumn/autumn-2026-11-03T121421.png
 security:
 - kind: domain-security
-  name: Autumn Domain Security
+  name: Autumn (autumn-js, billing) Domain Security
   slug: autumn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: autumn

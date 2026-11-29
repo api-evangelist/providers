@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Advanceai Agentic Access
+  name: ADVANCE.AI Agentic Access
   operation_count: 9
   slug: advanceai-agentic-access
   summary_line: 9 operations · 5 acting
@@ -65,6 +69,7 @@ apis:
   slug: advanceai-face-comparison-api
 - baseURL: https://api.advance.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Liveness session licensing, result retrieval, video evidence and PII data retention.
   name: ADVANCE.AI Liveness Detection API
   slug: advanceai-liveness-detection-api
@@ -214,6 +219,21 @@ common:
   title: ''
   type: Overlay
   url: overlays/advanceai-open-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/advanceai/terms/advanceai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advanceai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advanceai/privacy/advanceai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advanceai-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/advanceai/data-license/advanceai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advanceai-data-license.yml
 created: '2026-09-07'
 description: 'ADVANCE.AI is the digital identity verification, KYC/KYB, AML, compliance and risk-management business unit of Advance Intelligence Group, headquartered in Singapore and founded in 2016. Its AdvanGuard product line covers identity verification, document verification, face authentication and Know Your Business checks for banking and financial services, fintech, crypto, payments, e-commerce and the sharing economy, with a strong footprint across Southeast Asia and other emerging markets. ADVANCE.AI publishes a public Open API at api.advance.ai documented at doc.advance.ai — token authentication, Global Document Verification with OCR field extraction and ID forgery detection, face comparison, and liveness detection with video evidence and PII data retention — plus first-party Android and iOS capture SDKs distributed from its own Maven and object-storage endpoints. Onboarding is sales-led: there is no self-service sign-up and no published pricing, and platform access keys are issued
   through the Websaas platform.'
@@ -223,21 +243,21 @@ modified: '2026-10-06'
 name: ADVANCE.AI
 nav: Providers
 network: true
-overview: 'ADVANCE.AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Document Verification API, Face Comparison API, and 1 more. Tagged areas include Company, Identity Verification, KYC, KYB, and AML.
+overview: 'ADVANCE.AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Document Verification API, Face Comparison API, and 1 more. Tagged areas include Company, Identity Verification, KYC, KYB, and AML.
 
 
   The ADVANCE.AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ADVANCE.AI''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
+  ADVANCE.AI''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 28 more developer resources.'
 plans:
-- name: Advanceai Plans Pricing
+- name: ADVANCE.AI Plans Pricing
   plan_count: 0
   slug: advanceai-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Advanceai Rate Limits
+  name: ADVANCE.AI Rate Limits
   slug: advanceai-rate-limits
 rules:
 - authorship: generated
@@ -254,9 +274,26 @@ rules:
   slug: advanceai-rules
 score:
   band: thin
-  composite: 36.5
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 17.9
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.79
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -264,12 +301,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 14.3
+    contract_quality: 16.1
     developer_ergonomics: 44.6
     discoverability: 66.1
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +314,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 36.5
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -294,8 +331,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -303,19 +340,19 @@ score:
 screenshot: https://apis.io/screenshots/advanceai/advanceai-2026-10-11T092842.png
 security:
 - kind: authentication
-  name: Advanceai Authentication
+  name: ADVANCE.AI Authentication
   slug: advanceai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Advanceai Domain Security
+  name: ADVANCE.AI Domain Security
   slug: advanceai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Advanceai Vulnerability Disclosure
+  name: ADVANCE.AI Vulnerability Disclosure
   slug: advanceai-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Advanceai Trust Center
+  name: ADVANCE.AI Trust Center
   slug: advanceai-trust-center
   summary_line: trust center published
 skill_count: 4

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,21 @@ common:
   title: ''
   type: Contact
   url: https://onedata.ai/contact/
+- group: commercial
+  href: https://artifacts.apis.io/one-data/terms/one-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/one-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/one-data/privacy/one-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/one-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/one-data/compliance/one-data-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/one-data-compliance.yml
 created: '2026-07-17'
 description: One Data is a German enterprise software company (onedata.ai, formerly onedata.de) whose AI-native platform transforms legacy and fragmented enterprise data into trusted, governed, AI-ready data products. Its capabilities span metadata management, data quality assurance, data-product lifecycle management, SAP BW migration optimization, process-mining foundations, and sovereign data management for public-sector organizations. One Data is certified to ISO 27001:2022, ISO 9001:2015, and TISAX, and is a portfolio company of HV Capital. As of this enrichment pass One Data publishes no public developer API, OpenAPI definition, developer portal, or GitHub organization — its customer portal and documentation are authentication-gated.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/one-data.png
@@ -89,13 +108,24 @@ network: true
 overview: 'One Data is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Enterprise Software, Data Management, Data Governance, and Data Quality.
 
 
-  One Data''s developer surface includes support, engineering blog, and 7 more developer resources.'
-random_paper: 9
+  One Data''s developer surface includes support, engineering blog, and 10 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 15.5
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 16.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.76
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,11 +133,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -117,7 +147,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 15.5
+  previous_composite: 16.8
   provenance:
     conformance: first-party
   regulatory:
@@ -125,9 +155,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

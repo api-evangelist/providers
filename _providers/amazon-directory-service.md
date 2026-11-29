@@ -7,11 +7,12 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
+- acting_count: 76
   human_in_the_loop: 7
   name: Amazon Directory Service Agentic Access
-  operation_count: 67
+  operation_count: 84
   slug: amazon-directory-service-agentic-access
-  summary_line: 67 operations · 60 acting · 7 human-in-the-loop
-api_count: 1
+  summary_line: 84 operations · 76 acting · 7 human-in-the-loop
+api_count: 8
 apis:
 - baseURL: https://ds.amazonaws.com
   baseurl_source: declared
@@ -72,7 +77,22 @@ apis:
   description: The Directory Service Operations API from Amazon Directory Service — 3 operation(s) for directory service operations.
   name: Amazon Directory Service Directory Service Operations API
   slug: amazon-directory-service-operations-api
-artifact_total: 238
+- baseURL: https://ds.amazonaws.com
+  baseurl_source: declared
+  description: The Directory Service Groupmemberships API from Amazon Directory Service — 4 operation(s) for directory service groupmemberships.
+  name: Amazon Directory Service Directory Service Groupmemberships API
+  slug: amazon-directory-service-groupmemberships-api
+- baseURL: https://ds.amazonaws.com
+  baseurl_source: declared
+  description: The Directory Service Groups API from Amazon Directory Service — 6 operation(s) for directory service groups.
+  name: Amazon Directory Service Directory Service Groups API
+  slug: amazon-directory-service-groups-api
+- baseURL: https://ds.amazonaws.com
+  baseurl_source: declared
+  description: The Directory Service Users API from Amazon Directory Service — 7 operation(s) for directory service users.
+  name: Amazon Directory Service Directory Service Users API
+  slug: amazon-directory-service-users-api
+artifact_total: 290
 collections:
 - collection_type: postman
   name: 'AWS Directory Service #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory API'
@@ -477,6 +497,117 @@ collections:
   name: 'AWS Directory Service #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory #X Amz Target=DirectoryService 20150416.AcceptSharedDirectory #X Amz Target=DirectoryService 20150416.VerifyTrust API'
   slug: open-amazon-directory-service-x-amz-target-directoryservice-20150416-verifytrust-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/rules/amazon-directory-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-directory-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/rules/amazon-directory-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-directory-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/rules/amazon-directory-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-directory-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/json-ld/amazon-directory-service-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-directory-service-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/vocabulary/amazon-directory-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-directory-service-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/data-model/amazon-directory-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-directory-service-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-directory-service/cli/amazon-directory-service-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-directory-service-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/conventions/amazon-directory-service-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-directory-service-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/conventions/amazon-directory-service-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-directory-service-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/lifecycle/amazon-directory-service-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-directory-service-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/errors/amazon-directory-service-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-directory-service-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-directory-service/conformance/amazon-directory-service-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-directory-service-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-directory-service/llms/amazon-directory-service-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-directory-service-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-directory-service/well-known/amazon-directory-service-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-directory-service-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-directory-service/well-known/amazon-directory-service-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-directory-service-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-directory-service/hosts/amazon-directory-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-directory-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-directory-service/vendors/amazon-directory-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-directory-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-directory-service/packages/amazon-directory-service-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-directory-service-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-directory-service/packages/amazon-directory-service-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-directory-service-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: operate
   href: https://artifacts.apis.io/amazon-directory-service/rate-limits/amazon-directory-service-rate-limits.yml
   title: ''
@@ -582,14 +713,31 @@ common:
   title: ''
   type: Contact
   url: https://aws.amazon.com/contact-us/
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-directory-service/terms/amazon-directory-service-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-directory-service/refs/heads/main/rules/amazon-directory-service-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-directory-service-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-directory-service/privacy/amazon-directory-service-privacy-policy.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-directory-service/refs/heads/main/vocabulary/amazon-directory-service-vocabulary.yaml
+  type: DataProcessing
+  url: privacy/amazon-directory-service-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-directory-service/compliance/amazon-directory-service-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-directory-service-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-directory-service/eligibility/amazon-directory-service-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-directory-service-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-directory-service/ai-preferences/amazon-directory-service-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-directory-service-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Directory Service for Microsoft Active Directory, also known as AWS Managed Microsoft AD, enables your directory-aware workloads and AWS resources to use managed Active Directory in AWS. It provides a fully managed, highly available Microsoft Active Directory in the AWS Cloud, with features including trust relationships, domain controllers, LDAPS, and multi-account sharing.
 examples:
@@ -691,6 +839,12 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-directory-service.png
 json_schemas:
+- name: AddGroupMemberRequest
+  property_count: 5
+  slug: amazon-directory-service-add-group-member-request
+- name: AddIpRoutesRequest
+  property_count: 3
+  slug: amazon-directory-service-add-ip-routes-request
 - name: Certificate
   property_count: 8
   slug: amazon-directory-service-certificate
@@ -703,6 +857,66 @@ json_schemas:
 - name: ConditionalForwarder
   property_count: 3
   slug: amazon-directory-service-conditional-forwarder
+- name: ConnectDirectoryRequest
+  property_count: 8
+  slug: amazon-directory-service-connect-directory-request
+- name: CreateDirectoryRequest
+  property_count: 8
+  slug: amazon-directory-service-create-directory-request
+- name: CreateGroupRequest
+  property_count: 6
+  slug: amazon-directory-service-create-group-request
+- name: CreateHybridADRequest
+  property_count: 3
+  slug: amazon-directory-service-create-hybrid-adrequest
+- name: CreateMicrosoftADRequest
+  property_count: 8
+  slug: amazon-directory-service-create-microsoft-adrequest
+- name: CreateTrustRequest
+  property_count: 8
+  slug: amazon-directory-service-create-trust-request
+- name: CreateUserRequest
+  property_count: 7
+  slug: amazon-directory-service-create-user-request
+- name: DeleteADAssessmentRequest
+  property_count: 1
+  slug: amazon-directory-service-delete-adassessment-request
+- name: DeleteGroupRequest
+  property_count: 3
+  slug: amazon-directory-service-delete-group-request
+- name: DeleteUserRequest
+  property_count: 3
+  slug: amazon-directory-service-delete-user-request
+- name: DescribeADAssessmentResult
+  property_count: 2
+  slug: amazon-directory-service-describe-adassessment-result
+- name: DescribeCAEnrollmentPolicyRequest
+  property_count: 1
+  slug: amazon-directory-service-describe-caenrollment-policy-request
+- name: DescribeCAEnrollmentPolicyResult
+  property_count: 5
+  slug: amazon-directory-service-describe-caenrollment-policy-result
+- name: DescribeDirectoryDataAccessRequest
+  property_count: 1
+  slug: amazon-directory-service-describe-directory-data-access-request
+- name: DescribeDirectoryDataAccessResult
+  property_count: 1
+  slug: amazon-directory-service-describe-directory-data-access-result
+- name: DescribeGroupRequest
+  property_count: 4
+  slug: amazon-directory-service-describe-group-request
+- name: DescribeGroupResult
+  property_count: 8
+  slug: amazon-directory-service-describe-group-result
+- name: DescribeHybridADUpdateRequest
+  property_count: 3
+  slug: amazon-directory-service-describe-hybrid-adupdate-request
+- name: DescribeHybridADUpdateResult
+  property_count: 2
+  slug: amazon-directory-service-describe-hybrid-adupdate-result
+- name: DescribeUserResult
+  property_count: 11
+  slug: amazon-directory-service-describe-user-result
 - name: DirectoryConfigurationStatus
   property_count: 0
   slug: amazon-directory-service-directory-configuration-status
@@ -724,6 +938,36 @@ json_schemas:
 - name: DirectoryVpcSettings
   property_count: 2
   slug: amazon-directory-service-directory-vpc-settings
+- name: DisableCAEnrollmentPolicyRequest
+  property_count: 1
+  slug: amazon-directory-service-disable-caenrollment-policy-request
+- name: DisableCAEnrollmentPolicyResult
+  property_count: 0
+  slug: amazon-directory-service-disable-caenrollment-policy-result
+- name: DisableDirectoryDataAccessRequest
+  property_count: 1
+  slug: amazon-directory-service-disable-directory-data-access-request
+- name: DisableDirectoryDataAccessResult
+  property_count: 0
+  slug: amazon-directory-service-disable-directory-data-access-result
+- name: DisableSsoRequest
+  property_count: 3
+  slug: amazon-directory-service-disable-sso-request
+- name: DisableUserRequest
+  property_count: 3
+  slug: amazon-directory-service-disable-user-request
+- name: EnableCAEnrollmentPolicyRequest
+  property_count: 2
+  slug: amazon-directory-service-enable-caenrollment-policy-request
+- name: EnableCAEnrollmentPolicyResult
+  property_count: 0
+  slug: amazon-directory-service-enable-caenrollment-policy-result
+- name: EnableDirectoryDataAccessRequest
+  property_count: 1
+  slug: amazon-directory-service-enable-directory-data-access-request
+- name: EnableDirectoryDataAccessResult
+  property_count: 0
+  slug: amazon-directory-service-enable-directory-data-access-result
 - name: EventTopic
   property_count: 5
   slug: amazon-directory-service-event-topic
@@ -736,6 +980,24 @@ json_schemas:
 - name: LDAPSSettingInfo
   property_count: 3
   slug: amazon-directory-service-ldaps-setting-info
+- name: ListADAssessmentsRequest
+  property_count: 3
+  slug: amazon-directory-service-list-adassessments-request
+- name: ListADAssessmentsResult
+  property_count: 2
+  slug: amazon-directory-service-list-adassessments-result
+- name: ListGroupMembersRequest
+  property_count: 6
+  slug: amazon-directory-service-list-group-members-request
+- name: ListGroupMembersResult
+  property_count: 5
+  slug: amazon-directory-service-list-group-members-result
+- name: ListGroupsForMemberRequest
+  property_count: 6
+  slug: amazon-directory-service-list-groups-for-member-request
+- name: ListGroupsForMemberResult
+  property_count: 5
+  slug: amazon-directory-service-list-groups-for-member-result
 - name: LogSubscription
   property_count: 3
   slug: amazon-directory-service-log-subscription
@@ -751,9 +1013,21 @@ json_schemas:
 - name: RegionDescription
   property_count: 9
   slug: amazon-directory-service-region-description
+- name: RemoveGroupMemberRequest
+  property_count: 5
+  slug: amazon-directory-service-remove-group-member-request
 - name: SchemaExtensionInfo
   property_count: 7
   slug: amazon-directory-service-schema-extension-info
+- name: SearchGroupsRequest
+  property_count: 6
+  slug: amazon-directory-service-search-groups-request
+- name: SearchUsersRequest
+  property_count: 6
+  slug: amazon-directory-service-search-users-request
+- name: ShareDirectoryRequest
+  property_count: 4
+  slug: amazon-directory-service-share-directory-request
 - name: SharedDirectory
   property_count: 9
   slug: amazon-directory-service-shared-directory
@@ -763,12 +1037,30 @@ json_schemas:
 - name: Snapshot
   property_count: 6
   slug: amazon-directory-service-snapshot
+- name: StartADAssessmentRequest
+  property_count: 2
+  slug: amazon-directory-service-start-adassessment-request
+- name: StartADAssessmentResult
+  property_count: 1
+  slug: amazon-directory-service-start-adassessment-result
 - name: Tag
   property_count: 2
   slug: amazon-directory-service-tag
 - name: Trust
   property_count: 11
   slug: amazon-directory-service-trust
+- name: UpdateGroupRequest
+  property_count: 7
+  slug: amazon-directory-service-update-group-request
+- name: UpdateHybridADRequest
+  property_count: 3
+  slug: amazon-directory-service-update-hybrid-adrequest
+- name: UpdateHybridADResult
+  property_count: 2
+  slug: amazon-directory-service-update-hybrid-adresult
+- name: UpdateUserRequest
+  property_count: 8
+  slug: amazon-directory-service-update-user-request
 json_structures:
 - name: Amazon Directory Service Certificate Structure
   property_count: 8
@@ -858,20 +1150,20 @@ modified: '2026-05-19'
 name: Amazon Directory Service
 nav: Providers
 network: true
-overview: 'Amazon Directory Service publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS Directory Service API, Directory Service Ad Assessment API, Directory Service Ca Enrollment Policy API, and 2 more. Tagged areas include Active Directory, Authentication, Amazon Web Services, Directory Services, and Identity and Access Management.
+overview: 'Amazon Directory Service is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including AWS Directory Service API, Directory Service Ad Assessment API, Directory Service Ca Enrollment Policy API, and 5 more. Tagged areas include Active Directory, Authentication, Amazon Web Services, Directory Services, and Identity and Access Management.
 
 
-  The Amazon Directory Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Directory Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Directory Service''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 19 more developer resources.'
+  Amazon Directory Service''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 45 more developer resources.'
 plans:
 - name: Amazon Directory Service Plans Pricing
   plan_count: 0
   slug: amazon-directory-service-plans-pricing
-random_paper: 22
+random_paper: 0
 rate_limits:
-- limit_count: 5
+- limit_count: 11
   name: Amazon Directory Service Rate Limits
   slug: amazon-directory-service-rate-limits
 rules:
@@ -887,6 +1179,18 @@ rules:
     warn: 4
   slug: amazon-directory-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon Directory Service API Rules
+  rule_count: 63
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 2
+    warn: 2
+  slug: amazon-directory-service-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -899,39 +1203,58 @@ rules:
     warn: 8
   slug: amazon-directory-service-spectral-rules
 score:
-  band: developing
-  composite: 53.4
+  band: exemplar
+  composite: 71.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.56
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 60.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    artifact_dirs: 45
+    catalog_earned: 81.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 40.8
-    contract_governance: 27.3
-    contract_quality: 63.8
-    developer_ergonomics: 61.4
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 52.6
+    access_clarity: 66.0
+    contract_governance: 31.8
+    contract_quality: 82.2
+    developer_ergonomics: 75.7
+    discoverability: 91.1
+    operational_transparency: 57.1
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 80.0
-      total: 5
+      marker_coverage: 88.9
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

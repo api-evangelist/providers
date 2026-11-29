@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The REST-compliant, microservices-based API of ModelOp Center. It exposes the governance inventory (StoredModel entities — Use Cases and Model Implementations), snapshots (immutable model versions), a
@@ -138,6 +142,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/modelop-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/modelop/privacy/modelop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modelop-privacy-policy.yml
 created: '2026-08-25'
 description: ModelOp is enterprise software for governing and operationalizing artificial intelligence at scale. Founded as Open Data Group and headquartered in Chicago, Illinois, it sells an "AI system of record" — the Enterprise AI Command Center, powered by the ModelOp AI Delivery Engine (MADE) and delivered as ModelOp Center — that lets large regulated organizations inventory every AI asset, automate the model lifecycle from intake through retirement, enforce governance and regulatory policy, and report on cost, risk and ROI across traditional machine learning, generative AI and agentic AI. The platform is customer-deployed (Helm chart on Kubernetes) with a REST-compliant microservices architecture, a `moc` CLI, OAuth 2.0/OIDC authentication against the enterprise's own identity provider, and 50+ integrations spanning cloud, AI/ML platforms, data, BI, GRC, ITSM and security systems. Because ModelOp Center runs inside the customer's own infrastructure, its Swagger UI and OpenAPI document
   are served only from a customer instance and are not published at any public URL.
@@ -153,21 +162,32 @@ overview: 'ModelOp is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The ModelOp catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ModelOp''s developer surface includes documentation, getting-started guide, support, engineering blog, CLI, authentication, changelog, and 12 more developer resources.'
+  ModelOp''s developer surface includes documentation, getting-started guide, support, engineering blog, CLI, authentication, changelog, and 13 more developer resources.'
 plans:
-- name: Modelop Plans Pricing
+- name: ModelOp Plans Pricing
   plan_count: 0
   slug: modelop-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Modelop Rate Limits
+  name: ModelOp Rate Limits
   slug: modelop-rate-limits
 score:
   band: thin
-  composite: 33.9
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 33.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.58
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,12 +195,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -188,7 +208,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.9
+  previous_composite: 33.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -197,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -208,11 +228,11 @@ score:
 screenshot: https://apis.io/screenshots/modelop/modelop-2026-09-02T150603.png
 security:
 - kind: authentication
-  name: Modelop Authentication
+  name: ModelOp Authentication
   slug: modelop-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Modelop Domain Security
+  name: ModelOp Domain Security
   slug: modelop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: modelop

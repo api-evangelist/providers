@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Read-only REST API for exporting Cast.app campaign performance data — per-campaign engagement summaries, paged engagement events (delivered / view / play / action / feedback) with contact and device d
@@ -182,6 +186,31 @@ common:
   title: ''
   type: SLA
   url: https://school.cast.app/security-docs/service-level-agreement/
+- group: commercial
+  href: https://artifacts.apis.io/cast-corporation/terms/cast-corporation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cast-corporation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cast-corporation/compliance/cast-corporation-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cast-corporation-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cast-corporation/eligibility/cast-corporation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cast-corporation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cast-corporation/ai-preferences/cast-corporation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cast-corporation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cast-corporation/data-license/cast-corporation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cast-corporation-data-license.yml
 created: '2026-07-17'
 description: 'Cast Corporation (Cast.app) is an AI-agent platform that automates customer success and post-sales revenue operations for B2B SaaS and technology companies. Its autonomous "digital CSM" agents deliver personalized business reviews, grounded answers, onboarding, usage adoption, churn reduction, renewal influence, and referral workflows across email, in-app, and chat in 17 languages. Cast positions itself as an autopilot layer over an existing stack, connecting natively to 60+ systems including Salesforce, HubSpot, Gainsight, Totango, and data warehouses, with customers such as Pure Storage, HPE, and Aruba Networks. Backed by Techstars, Array Ventures, Soma Capital, New York Venture Partners, Leonis Capital, and Comcast NBCUniversal LiftLabs. Cast publishes two documented REST surfaces: a Cast Analytics API for exporting campaign engagement events and summaries, and an In-app Delivery API plus embeddable loader for minting personalized presentation permalinks inside a customer''s
   own web app. Both are documented in prose only — Cast publishes no OpenAPI, AsyncAPI, GraphQL SDL, or Postman collection.'
@@ -205,7 +234,7 @@ overview: 'Cast Corporation is listed with 2 APIs on the [APIs.io](https://apis.
   The Cast Corporation catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cast Corporation''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 22 more developer resources.'
+  Cast Corporation''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 27 more developer resources.'
 plans:
 - name: Cast Corporation Plans Pricing
   plan_count: 2
@@ -213,16 +242,27 @@ plans:
 - name: Cast Corporation Price Estimates
   plan_count: 0
   slug: cast-corporation-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Cast Corporation Rate Limits
   slug: cast-corporation-rate-limits
 score:
   band: developing
-  composite: 48.5
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 48.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.21
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -230,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 61.9
+    developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 48.5
+    operational_transparency: 16.7
+  previous_composite: 49.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -249,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.zo.computer
   baseurl_source: spec
+  conformant_ops: 2
   description: The AI API from Zocomputer — 3 operation(s) for ai.
   name: Zocomputer AI API
   slug: zocomputer-ai-api
@@ -76,11 +81,11 @@ modified: '2026-07-17'
 name: Zocomputer
 nav: Providers
 network: true
-overview: 'Zocomputer publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: AI API and Personas API. Tagged areas include Company.
+overview: 'Zocomputer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: AI API and Personas API. Tagged areas include Company.
 
 
   The Zocomputer catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 8
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -96,9 +101,26 @@ rules:
   slug: zocomputer-rules
 score:
   band: emerging
-  composite: 18.3
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 20.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.73
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 26.5
     catalog_earned_first_party: 0.0
     catalog_gap: 88.5
@@ -108,17 +130,17 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 47.4
+    contract_quality: 53.7
     developer_ergonomics: 0.0
     discoverability: 46.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-  previous_composite: 18.3
+  previous_composite: 19.7
   provenance:
     contracts:
       callable: 100.0
@@ -131,8 +153,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

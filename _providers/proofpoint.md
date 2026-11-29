@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 8.4
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: 'The TAP v2 API exposes the Threat Insight Dashboard to machines: SIEM event download (blocked/permitted clicks, blocked/delivered messages, issues, all), campaign identifiers and detail, forensic evid'
@@ -191,6 +195,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/proofpoint-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/proofpoint/terms/proofpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/proofpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/proofpoint/privacy/proofpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/proofpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/proofpoint/compliance/proofpoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/proofpoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/proofpoint/eligibility/proofpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/proofpoint-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/proofpoint/data-license/proofpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/proofpoint-data-license.yml
 created: '2026-09-13'
 description: 'Proofpoint is an enterprise cybersecurity company focused on human-centric security — email and collaboration security, data loss prevention, insider threat management, digital communications governance, security awareness training and threat intelligence. Its public API surface is substantial but gateway-shaped rather than developer-portal-shaped: the Targeted Attack Protection (TAP) v2 API, the Threat Protection dashboard Reports API, the Emerging Threats (ET) Intelligence Query API, the ZenGuide / Security Awareness Training Results API, the Secure Email Relay email submission API, the Proofpoint Essentials SIEM API and the Proofpoint on Demand (PoD) log stream. Every one of them is documented in public HTML and every one of them is credential-gated at runtime; Proofpoint publishes no OpenAPI, AsyncAPI, GraphQL or MCP contract for any of them.'
 finops:
@@ -210,21 +239,32 @@ network: true
 overview: 'Proofpoint is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Security, Cybersecurity, Email Security, Threat Intelligence, and Data Loss Prevention.
 
 
-  Proofpoint''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, and 22 more developer resources.'
+  Proofpoint''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, and 27 more developer resources.'
 plans:
 - name: Proofpoint Plans Pricing
   plan_count: 0
   slug: proofpoint-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 14
   name: Proofpoint Rate Limits
   slug: proofpoint-rate-limits
 score:
   band: developing
-  composite: 40.1
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 38.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.31
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -232,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 71.4
-    operational_transparency: 44.7
-  previous_composite: 40.1
+    operational_transparency: 42.9
+  previous_composite: 41.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -248,8 +288,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

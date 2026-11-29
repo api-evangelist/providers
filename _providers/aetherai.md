@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live, anonymous Model Context Protocol endpoint served from aetherAI's own host. It exposes nine tools over JSON-RPC 2.0 (streamable HTTP) for reading business details, searching site content, brows
@@ -128,6 +132,11 @@ common:
   title: ''
   type: InvestorRelations
   url: https://www.aetherai.com/investorpage
+- group: other
+  href: https://artifacts.apis.io/aetherai/privacy/aetherai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aetherai-privacy-policy.yml
 coverage:
   checked: '2026-09-12'
   detail: aetherAI sells FDA-cleared digital-pathology software (aetherSlide, aetherWeb, Hema, Endo, Ortho) only as an end-user clinical product — there is no developer program, no developer portal, no OpenAPI and no API documentation on any host, and the DPAI application at demo.aetherai.com is a login-walled single-page app whose /api/, /openapi.json and /api/schema/ paths all return 404 to an anonymous client; the only callable public endpoint is the Wix platform's site MCP at www.aetherai.com/_api/mcp, which serves marketing-site content rather than any clinical product.
@@ -160,21 +169,32 @@ network: true
 overview: 'aetherAI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Digital Pathology, Medical Imaging, Artificial Intelligence, and Diagnostics.
 
 
-  aetherAI''s developer surface includes authentication, engineering blog, support, and 15 more developer resources.'
+  aetherAI''s developer surface includes authentication, engineering blog, support, and 16 more developer resources.'
 plans:
-- name: Aetherai Plans Pricing
+- name: aetherAI Plans Pricing
   plan_count: 0
   slug: aetherai-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Aetherai Rate Limits
+  name: aetherAI Rate Limits
   slug: aetherai-rate-limits
 score:
   band: emerging
-  composite: 19.9
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.39
+      facet: regulatory
+      mean: 12.1
+      score: 14.7
+      weight: 0.15
+    base: 20.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.46
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -182,12 +202,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +215,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 19.9
+  previous_composite: 20.5
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -204,9 +224,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -215,11 +235,11 @@ score:
 screenshot: https://apis.io/screenshots/aetherai/aetherai-2026-10-11T093004.png
 security:
 - kind: authentication
-  name: Aetherai Authentication
+  name: aetherAI Authentication
   slug: aetherai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Aetherai Domain Security
+  name: aetherAI Domain Security
   slug: aetherai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aetherai

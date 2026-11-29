@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://docs.waf.chaitin.com
@@ -4611,14 +4615,14 @@ modified: '2026-07-18'
 name: Chaitin Tech
 nav: Providers
 network: true
-overview: 'Chaitin Tech publishes 556 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, account/staff_devices/{staff_id}/add API, account/staff_devices/{staff_id}/remove API, and 553 more. Tagged areas include Security, Web Application Firewall, WAF, Cybersecurity, and API Security.
+overview: 'Chaitin Tech publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 556 APIs, including Account API, account/staff_devices/{staff_id}/add API, account/staff_devices/{staff_id}/remove API, and 553 more. Tagged areas include Security, Web Application Firewall, WAF, Cybersecurity, and API Security.
 
 
   The Chaitin Tech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Chaitin Tech''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 17 more developer resources.'
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -4635,8 +4639,25 @@ rules:
 score:
   band: thin
   composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 36.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.08
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -4646,10 +4667,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 35.0
+    contract_quality: 38.1
     developer_ergonomics: 71.4
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -4670,9 +4691,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4680,11 +4701,11 @@ score:
 screenshot: https://apis.io/screenshots/chaitin/chaitin-2026-07-25T205025.png
 security:
 - kind: authentication
-  name: Chaitin Authentication
+  name: Chaitin Tech Authentication
   slug: chaitin-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Chaitin Domain Security
+  name: Chaitin Tech Domain Security
   slug: chaitin-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 1

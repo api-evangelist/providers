@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 10
-  name: Systemd Agentic Access
+  name: systemd Agentic Access
   operation_count: 100
   slug: systemd-agentic-access
   summary_line: 100 operations · 73 acting · 10 human-in-the-loop
@@ -524,7 +528,7 @@ json_schemas:
   property_count: 19
   slug: varlink-user-record
 json_structures:
-- name: Systemd Structure
+- name: systemd Structure
   property_count: 1
   slug: systemd-structure
 jsonld:
@@ -537,14 +541,14 @@ modified: '2026-05-23'
 name: systemd
 nav: Providers
 network: true
-overview: 'systemd publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boot API, Cache API, Cgroups API, and 31 more. Tagged areas include Boot, Cgroups, Containers, D-Bus, and Init.
+overview: 'systemd publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Boot API, Cache API, Cgroups API, and 31 more. Tagged areas include Boot, Cgroups, Containers, D-Bus, and Init.
 
 
   The systemd catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
   systemd''s developer surface includes documentation, release notes, changelog, tooling, and 38 more developer resources.'
-random_paper: 9
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -571,9 +575,31 @@ rules:
   slug: systemd-rules
 score:
   band: thin
-  composite: 30.2
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 3.56
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.71
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -583,14 +609,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 45.0
+    contract_quality: 51.0
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 30.2
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -603,9 +629,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -613,7 +639,7 @@ score:
 screenshot: https://apis.io/screenshots/systemd/systemd-2026-06-20T194839.png
 security:
 - kind: domain-security
-  name: Systemd Domain Security
+  name: systemd Domain Security
   slug: systemd-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: systemd

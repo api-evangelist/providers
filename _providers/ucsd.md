@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Ucsd Agentic Access
+  name: University of California, San Diego Agentic Access
   operation_count: 28
   slug: ucsd-agentic-access
   summary_line: 28 operations · 14 acting
@@ -90,13 +94,15 @@ apis:
 - description: UC San Diego Library mints DOIs for its Digital Collections under DataCite repository account CDL.UCSD ("UC San Diego", registered 2012), prefix 10.6075. 22,934 DOIs resolve to library.ucsd.edu/dc lan
   name: UC San Diego DOI registration (DataCite / California Digital Library)
   slug: datacite-doi-registration
-- baseURL: https://tritonai-api.ucsd.edu
-  baseurl_source: declared
+- baseURL: https://library.ucsd.edu
+  baseurl_source: contract
+  conformant_ops: 2
   description: Retrieval of a single digital object or assembled collection record.
   name: University of California, San Diego Objects API
   slug: ucsd-objects-api
-- baseURL: https://tritonai-api.ucsd.edu
-  baseurl_source: declared
+- baseURL: https://library.ucsd.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Faceted search across publicly discoverable digital objects and collections.
   name: University of California, San Diego Search API
   slug: ucsd-search-api
@@ -270,23 +276,48 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucsd/terms/ucsd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ucsd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ucsd/privacy/ucsd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ucsd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ucsd/eligibility/ucsd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ucsd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ucsd/ai-preferences/ucsd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ucsd-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ucsd/data-license/ucsd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ucsd-data-license.yml
 created: '2026-06-03'
 description: 'University of California, San Diego is a public research university in La Jolla, California, and a campus of the University of California system. Its programmable footprint is real but almost entirely inward-facing, and the honest summary is that UC San Diego operates infrastructure rather than publishing products. Four surfaces are genuinely institution-operated: TritonAI, an OpenAI-compatible LLM gateway running on the campus Data Science and Machine Learning Platform at tritonai-api.ucsd.edu, which publishes a live OpenAPI document and a SCIM 2.0 provisioning surface; a WSO2 API Manager 4.1.0 gateway at api.ucsd.edu whose catalogue is closed to anonymous clients; a Shibboleth identity provider registered in InCommon as urn:mace:incommon:ucsd.edu, whose SAML metadata is the one fully public machine-readable contract the institution has; and the Library Digital Collections, a locally developed Fedora/Solr repository that answers undocumented but live JSON at library.ucsd.edu/dc.
   What is NOT UC San Diego''s own engineering is the campus API portal — collab.ucsd.edu redirects to an Atlassian Confluence Cloud tenant — and the DOI registration behind the repository, which runs on a California Digital Library DataCite account. There is no open, self-service, externally documented API; every campus API requires a UC San Diego Single Sign-On account or an issued credential, and the institution says so plainly.'
 examples:
 - key_count: 3
-  name: Ucsd Chat Completion Example
+  name: University of California, San Diego Chat Completion Example
   slug: ucsd-chat-completion-example
 - key_count: 3
-  name: Ucsd Embeddings Example
+  name: University of California, San Diego Embeddings Example
   slug: ucsd-embeddings-example
 - key_count: 3
-  name: Ucsd Library Dc Search Example
+  name: University of California, San Diego Library Dc Search Example
   slug: ucsd-library-dc-search-example
 finops:
 - has_sources: true
   method: generated
-  name: Ucsd Finops
+  name: University of California, San Diego Finops
   primary_unit: ''
   service_category: Education
   slug: ucsd-finops
@@ -300,10 +331,10 @@ json_schemas:
   property_count: 3
   slug: ucsd-embedding-request
 json_structures:
-- name: Ucsd Chat Completion Structure
+- name: University of California, San Diego Chat Completion Structure
   property_count: 7
   slug: ucsd-chat-completion-structure
-- name: Ucsd Embedding Structure
+- name: University of California, San Diego Embedding Structure
   property_count: 3
   slug: ucsd-embedding-structure
 jsonld:
@@ -316,21 +347,21 @@ modified: '2026-08-19'
 name: University of California, San Diego
 nav: Providers
 network: true
-overview: 'University of California, San Diego publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including TritonAI Developer API — completions, TritonAI Developer API — embeddings, TritonAI Developer API — models, and 10 more. Tagged areas include Education, Higher Education, University, Public Research University, and UC System.
+overview: 'University of California, San Diego publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including TritonAI Developer API — completions, TritonAI Developer API — embeddings, TritonAI Developer API — models, and 10 more. Tagged areas include Education, Higher Education, University, Public Research University, and UC System.
 
 
   The University of California, San Diego catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of California, San Diego''s developer surface includes documentation, API reference, GitHub presence, status page, support, engineering blog, authentication, and 26 more developer resources.'
+  University of California, San Diego''s developer surface includes documentation, API reference, GitHub presence, status page, support, engineering blog, authentication, and 31 more developer resources.'
 plans:
-- name: Ucsd Plans Pricing
+- name: University of California, San Diego Plans Pricing
   plan_count: 2
   slug: ucsd-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Ucsd Rate Limits
+  name: University of California, San Diego Rate Limits
   slug: ucsd-rate-limits
 rules:
 - authorship: generated
@@ -356,15 +387,32 @@ rules:
     warn: 3
   slug: ucsd-rules
 scopes:
-- name: Ucsd Scopes
+- name: University of California, San Diego Scopes
   scope_count: 0
   slug: ucsd-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.0
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 18.4
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 43.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
@@ -372,12 +420,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 9.8
-    contract_quality: 60.6
+    contract_quality: 65.8
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -385,7 +433,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -399,9 +453,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -409,11 +463,11 @@ score:
 screenshot: https://apis.io/screenshots/ucsd/ucsd-2026-06-20T195946.png
 security:
 - kind: authentication
-  name: Ucsd Authentication
+  name: University of California, San Diego Authentication
   slug: ucsd-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ucsd Domain Security
+  name: University of California, San Diego Domain Security
   slug: ucsd-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: ucsd

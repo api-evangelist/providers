@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Istreamplanet Agentic Access
+  name: iStreamPlanet Agentic Access
   operation_count: 73
   slug: istreamplanet-agentic-access
   summary_line: 73 operations · 29 acting
@@ -101,8 +105,13 @@ apis:
   description: The Transcoder Telemetry API from iStreamPlanet — 5 operation(s) for transcoder telemetry.
   name: iStreamPlanet Transcoder Telemetry API
   slug: istreamplanet-transcoder-telemetry-api
-artifact_total: 28
+artifact_total: 44
 common:
+- group: other
+  href: https://artifacts.apis.io/istreamplanet/capabilities/istreamplanet-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/istreamplanet-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/istreamplanet/agentic-access/istreamplanet-agentic-access.yml
   title: ''
@@ -228,24 +237,72 @@ created: '2026-10-09'
 description: iStreamPlanet was a Las Vegas-based live video streaming company, founded in 2000, whose cloud-based Aventus live video workflow platform delivered live events and linear channels over the internet to multiple platforms and devices. Turner Broadcasting took a majority stake in 2015; the company later sat under WarnerMedia and then Warner Bros. Discovery, which shut it down in August 2023. Its open-source arm, iStreamPlanet Labs (github.com/istreamlabs), publishes Apache 2.0 projects including the rest-api-lint Spectral ruleset.
 image: https://avatars.githubusercontent.com/u/30184888?v=4
 json_schemas:
+- name: ChannelCostReport
+  property_count: 10
+  slug: istreamplanet-channel-cost-report
 - name: Channel
   property_count: 19
   slug: istreamplanet-channel
+- name: ChannelTimelineEntry
+  property_count: 7
+  slug: istreamplanet-channel-timeline-entry
+- name: DeprecatedGetClipResponseBody
+  property_count: 9
+  slug: istreamplanet-deprecated-get-clip-response-body
+- name: DeprecatedGetProgramResponseBody
+  property_count: 10
+  slug: istreamplanet-deprecated-get-program-response-body
+- name: DeprecatedGetProgramTimeResponseBody
+  property_count: 4
+  slug: istreamplanet-deprecated-get-program-time-response-body
+- name: DeprecatedListClipsResponseBody
+  property_count: 8
+  slug: istreamplanet-deprecated-list-clips-response-body
+- name: DeprecatedListVODsResponseBody
+  property_count: 9
+  slug: istreamplanet-deprecated-list-vods-response-body
+- name: DeprecatedMakeMP4ResponseBody
+  property_count: 2
+  slug: istreamplanet-deprecated-make-mp4-response-body
 - name: GenericSignal
   property_count: 10
   slug: istreamplanet-generic-signal
+- name: GetChannelCostReportResponseBody
+  property_count: 11
+  slug: istreamplanet-get-channel-cost-report-response-body
 - name: GetSourcePreviewStreamResponseBody
   property_count: 7
   slug: istreamplanet-get-source-preview-stream-response-body
 - name: GetTaskResponseBody
   property_count: 16
   slug: istreamplanet-get-task-response-body
+- name: ListContentSegmentHistoryResponseBody
+  property_count: 2
+  slug: istreamplanet-list-content-segment-history-response-body
+- name: ListRawSCTEHistoryByChannelResponseBody
+  property_count: 2
+  slug: istreamplanet-list-raw-sctehistory-by-channel-response-body
+- name: ListRawSCTEHistoryResponseBody
+  property_count: 2
+  slug: istreamplanet-list-raw-sctehistory-response-body
+- name: OrgSummary
+  property_count: 2
+  slug: istreamplanet-org-summary
 - name: PutChannelRequestBody
   property_count: 19
   slug: istreamplanet-put-channel-request-body
 - name: Segment
   property_count: 8
   slug: istreamplanet-segment
+- name: SourceDetail
+  property_count: 4
+  slug: istreamplanet-source-detail
+- name: SourceSummary
+  property_count: 3
+  slug: istreamplanet-source-summary
+- name: Summary
+  property_count: 8
+  slug: istreamplanet-summary
 jsonld:
 - class_count: 120
   name: Istreamplanet Context
@@ -256,21 +313,21 @@ modified: '2026-10-09'
 name: iStreamPlanet
 nav: Providers
 network: true
-overview: 'iStreamPlanet publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Operations for Organization API, Available Sources API, Channel Operations for Organization API, and 7 more. Tagged areas include Company, Video Streaming, Live Streaming, Media, and Cloud Video.
+overview: 'iStreamPlanet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Audit Operations for Organization API, Available Sources API, Channel Operations for Organization API, and 7 more. Tagged areas include Company, Video Streaming, Live Streaming, Media, and Cloud Video.
 
 
   The iStreamPlanet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  iStreamPlanet''s developer surface includes CLI, authentication, and 23 more developer resources.'
+  iStreamPlanet''s developer surface includes CLI, authentication, and 24 more developer resources.'
 plans:
-- name: Istreamplanet Plans Pricing
+- name: iStreamPlanet Plans Pricing
   plan_count: 0
   slug: istreamplanet-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Istreamplanet Rate Limits
+  name: iStreamPlanet Rate Limits
   slug: istreamplanet-rate-limits
 rules:
 - authorship: provider
@@ -298,28 +355,45 @@ rules:
     warn: 1
   slug: istreamplanet-rules
 scopes:
-- name: Istreamplanet Scopes
+- name: iStreamPlanet Scopes
   scope_count: 2
   slug: istreamplanet-scopes
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 45.9
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 44.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.17
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 76.3
     catalog_earned_first_party: 18.0
     catalog_gap: 38.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 76.5
-    contract_quality: 69.3
-    developer_ergonomics: 32.7
+    contract_quality: 77.3
+    developer_ergonomics: 37.5
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -327,14 +401,14 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.8
+  previous_composite: 48.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 10
     mcp: derived
     skills: derived
@@ -343,20 +417,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 38.9
 security:
 - kind: authentication
-  name: Istreamplanet Authentication
+  name: iStreamPlanet Authentication
   slug: istreamplanet-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Istreamplanet Domain Security
+  name: iStreamPlanet Domain Security
   slug: istreamplanet-domain-security
   summary_line: no transport/DNS hardening detected
 skill_count: 3

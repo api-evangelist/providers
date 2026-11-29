@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: na
-    spec_presence: true
+    spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -47,33 +51,41 @@ agentic_access:
   slug: amazon-app-studio-agentic-access
   summary_line: 2 operations
 api_count: 1
-apis:
-- baseURL: https://appstudio.amazonaws.com
-  baseurl_source: declared
-  description: The Apps API from Amazon App Studio — 2 operation(s) for apps.
-  name: Amazon App Studio Apps API
-  slug: amazon-app-studio-apps-api
-artifact_total: 35
+artifact_total: 21
 collections:
 - collection_type: open
   name: Amazon App Studio Apps API
   slug: open-amazon-app-studio-apps-api
 common:
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/AmazonAppDev
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
-  href: https://artifacts.apis.io/amazon-app-studio/plans/amazon-app-studio-plans-pricing.yml
+  href: https://artifacts.apis.io/amazon-app-studio/finops/amazon-app-studio-finops.yml
   title: ''
-  type: Plans
-  url: plans/amazon-app-studio-plans-pricing.yml
-- group: other
-  href: https://artifacts.apis.io/amazon-app-studio/overlays/amazon-app-studio-openapi-overlay.yaml
+  type: FinOps
+  url: finops/amazon-app-studio-finops.yml
+- group: auth
   title: ''
-  type: Overlay
-  url: overlays/amazon-app-studio-openapi-overlay.yaml
-- group: agent
-  href: https://artifacts.apis.io/amazon-app-studio/agentic-access/amazon-app-studio-agentic-access.yml
-  title: ''
-  type: AgenticAccess
-  url: agentic-access/amazon-app-studio-agentic-access.yml
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
 - group: auth
   href: https://artifacts.apis.io/amazon-app-studio/security/amazon-app-studio-trust-center.yml
   title: ''
@@ -89,15 +101,65 @@ common:
   title: ''
   type: DomainSecurity
   url: security/amazon-app-studio-domain-security.yml
-- group: auth
-  href: https://artifacts.apis.io/amazon-app-studio/authentication/amazon-app-studio-authentication.yml
+- group: operate
   title: ''
-  type: Authentication
-  url: authentication/amazon-app-studio-authentication.yml
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-app-studio/lifecycle/amazon-app-studio-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-app-studio-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-app-studio/llms/amazon-app-studio-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-app-studio-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-app-studio/well-known/amazon-app-studio-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-app-studio-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-app-studio/well-known/amazon-app-studio-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-app-studio-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-app-studio/hosts/amazon-app-studio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-app-studio-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-app-studio/vendors/amazon-app-studio-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-app-studio-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://aws.amazon.com/trust-center/?nc2=h_dsc_aa_trc
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
 - group: start
   title: ''
-  type: Portal
-  url: https://aws.amazon.com/
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-app-studio/plans/amazon-app-studio-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-app-studio-plans-pricing.yml
 - group: company
   title: ''
   type: Website
@@ -105,86 +167,45 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://docs.aws.amazon.com/app-studio/
+  url: https://docs.aws.amazon.com/appstudio/latest/userguide/welcome.html
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/app-studio/pricing/
+- group: operate
+  title: ''
+  type: FAQ
+  url: https://aws.amazon.com/app-studio/faqs/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.aws.amazon.com/appstudio/latest/userguide/doc-history.md
+- group: operate
+  title: ''
+  type: RateLimits
+  url: https://docs.aws.amazon.com/appstudio/latest/userguide/quotas.md
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://docs.aws.amazon.com/appstudio/latest/userguide/llms.txt
 - group: commercial
   title: ''
   type: TermsOfService
   url: https://aws.amazon.com/service-terms/
-- group: commercial
-  title: ''
-  type: PrivacyPolicy
-  url: https://aws.amazon.com/privacy/
-- group: operate
-  title: ''
-  type: Support
-  url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/aws
-- group: start
-  title: ''
-  type: Console
-  url: https://us-east-1.console.aws.amazon.com/appstudio/
-- group: start
-  title: ''
-  type: SignUp
-  url: https://signin.aws.amazon.com/signup?request_type=register
-- group: operate
-  title: ''
-  type: Status
-  url: https://health.aws.amazon.com/health/status
-- group: design
-  href: https://artifacts.apis.io/amazon-app-studio/rules/amazon-app-studio-spectral-rules.yml
-  title: ''
-  type: SpectralRules
-  url: rules/amazon-app-studio-spectral-rules.yml
-- group: design
-  href: https://artifacts.apis.io/amazon-app-studio/vocabulary/amazon-app-studio-vocabulary.yaml
-  title: ''
-  type: Vocabulary
-  url: vocabulary/amazon-app-studio-vocabulary.yaml
-- group: agent
-  href: https://artifacts.apis.io/amazon-app-studio/llms/amazon-app-studio-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/amazon-app-studio-llms.txt
-- group: agent
-  href: https://artifacts.apis.io/amazon-app-studio/well-known/amazon-app-studio-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/amazon-app-studio-well-known.yml
-- group: auth
-  href: https://artifacts.apis.io/amazon-app-studio/well-known/amazon-app-studio-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/amazon-app-studio-security.txt
-- group: agent
-  href: https://artifacts.apis.io/amazon-app-studio/mcp/amazon-app-studio-mcp.yml
-  title: ''
-  type: X-MCPServerCandidate
-  url: mcp/amazon-app-studio-mcp.yml
-- group: design
-  href: https://artifacts.apis.io/amazon-app-studio/conformance/amazon-app-studio-conformance.yml
-  title: ''
-  type: Conformance
-  url: conformance/amazon-app-studio-conformance.yml
-- group: design
-  href: https://artifacts.apis.io/amazon-app-studio/errors/amazon-app-studio-problem-types.yml
-  title: ''
-  type: ErrorCatalog
-  url: errors/amazon-app-studio-problem-types.yml
-- group: design
-  href: https://artifacts.apis.io/amazon-app-studio/lifecycle/amazon-app-studio-lifecycle.yml
-  title: ''
-  type: Lifecycle
-  url: lifecycle/amazon-app-studio-lifecycle.yml
+coverage:
+  checked: '2026-11-11'
+  detail: AWS publishes no API, SDK client or Smithy model for App Studio (absent from aws/api-models-aws; the prior OpenAPI for appstudio.amazonaws.com was a fabrication and was removed) - the service is console-only.
+  evidence:
+  - status: 200
+    url: https://docs.aws.amazon.com/appstudio/latest/userguide/welcome.html
+  - status: 404
+    url: https://docs.aws.amazon.com/app-studio/latest/APIReference/Welcome.html
+  - status: 404
+    url: https://docs.aws.amazon.com/cli/latest/reference/appstudio/index.html
+  reason: no-developer-program
+  state: none
 created: '2026-03-16'
-description: Amazon App Studio is a generative AI-powered low-code application builder that enables business users to create internal applications without requiring extensive coding knowledge. Built on AWS infrastructure, App Studio integrates with AWS data sources and services to enable rapid development of enterprise business tools.
+description: Amazon App Studio (AWS App Studio) is a generative AI-powered low-code service from Amazon Web Services that lets technical business users build and deploy secure internal business applications from natural-language prompts, connecting them to AWS data sources and third-party APIs through connectors. It is operated through the App Studio console; AWS publishes no public API, SDK client or Smithy model for the service itself.
 examples:
 - key_count: 6
   name: Amazon App Studio App Example
@@ -195,17 +216,6 @@ examples:
 - key_count: 2
   name: Amazon App Studio Listappsresponse Example
   slug: amazon-app-studio-listappsresponse-example
-features:
-- description: Use natural language prompts to generate application layouts, data models, and logic with Amazon Q assistance.
-  name: Generative AI Application Builder
-- description: Build internal business applications using drag-and-drop components without writing code.
-  name: No-Code Application Development
-- description: Connect applications to AWS DynamoDB, Aurora, S3, and other data sources with built-in connectors.
-  name: AWS Data Source Integration
-- description: Configure fine-grained access permissions for application users using AWS IAM Identity Center.
-  name: Role-Based Access Control
-- description: Deploy internal applications with a single click and share with team members using AWS access controls.
-  name: One-Click Deployment
 finops:
 - has_sources: true
   method: derived
@@ -215,15 +225,6 @@ finops:
   slug: amazon-app-studio-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-app-studio.png
-integrations:
-- description: Connect App Studio applications to DynamoDB for serverless NoSQL data storage and retrieval.
-  name: Amazon DynamoDB
-- description: Use Aurora as a relational database backend for App Studio applications requiring structured data.
-  name: Amazon Aurora
-- description: Manage user access to App Studio applications using IAM Identity Center for single sign-on.
-  name: AWS IAM Identity Center
-- description: Leverage Amazon Q generative AI capabilities within App Studio for AI-assisted application development.
-  name: Amazon Q
 json_schemas:
 - name: App
   property_count: 6
@@ -250,17 +251,17 @@ jsonld:
   property_count: 6
   slug: amazon-app-studio-context
 layout: provider
-modified: '2026-06-20'
+modified: '2026-11-11'
 name: Amazon App Studio
 nav: Providers
 network: true
-overview: 'Amazon App Studio publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Apps API. Tagged areas include Amazon Web Services, Generative AI, Internal Tools, Low-Code, and No-Code.
+overview: 'Amazon App Studio publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Amazon Web Services, Application Development, Generative AI, Internal Tools, and Low-Code.
 
 
   The Amazon App Studio catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon App Studio''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 20 more developer resources.'
+  Amazon App Studio''s developer surface includes getting-started guide, sandbox, support, signup flow, documentation, pricing, FAQ, and 24 more developer resources.'
 plans:
 - name: Amazon App Studio Plans Pricing
   plan_count: 2
@@ -268,7 +269,7 @@ plans:
 - name: Amazon App Studio Price Estimates
   plan_count: 0
   slug: amazon-app-studio-price-estimates
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -295,23 +296,34 @@ rules:
   slug: amazon-app-studio-spectral-rules
 score:
   band: developing
-  composite: 53.5
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 17.9
+      score: 27.3
+      weight: 0.15
+    base: 38.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.78
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 71.0
+    artifact_dirs: 33
+    catalog_earned: 47.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.0
+    catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 81.6
-    contract_governance: 31.8
-    contract_quality: 59.7
-    developer_ergonomics: 35.7
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 52.6
+    access_clarity: 72.3
+    contract_governance: 18.2
+    contract_quality: 15.1
+    developer_ergonomics: 33.3
+    discoverability: 57.1
+    operational_transparency: 42.9
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,9 +338,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -355,18 +367,10 @@ security:
 slug: amazon-app-studio
 tags:
 - Amazon Web Services
+- Application Development
 - Generative AI
 - Internal Tools
 - Low-Code
 - No-Code
-use_cases:
-- description: Build inventory management, employee onboarding, and operational dashboards for internal business use.
-  name: Internal Business Tools
-- description: Create forms and data entry tools connected to existing databases for field operations and back-office teams.
-  name: Data Entry Applications
-- description: Automate approval workflows, task management, and process tracking with connected business logic.
-  name: Workflow Automation
-- description: Build IT request portals, asset management tools, and helpdesk applications for internal teams.
-  name: IT Self-Service Portals
 website: https://aws.amazon.com/app-studio/
 ---

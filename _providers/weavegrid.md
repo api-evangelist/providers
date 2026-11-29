@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WeaveGrid markets a partner API that lets aggregators, OEMs and device manufacturers align their software stack with electric utilities and participate in WeaveGrid-operated grid programs. The product
@@ -91,6 +95,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/weavegrid-llms.txt
+- group: other
+  href: https://artifacts.apis.io/weavegrid/privacy/weavegrid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weavegrid-privacy-policy.yml
 coverage:
   checked: '2026-09-04'
   detail: 'WeaveGrid markets a partner API for aggregators on its partners page but publishes no reference or portal — the only route is the "Become a partner" contact form — and the FastAPI app on api.weavegrid.com keeps its own auto-generated OpenAPI document at /openapi.json and its Swagger UI at /docs behind an HTTP 401 "WWW-Authenticate: Basic" challenge, so the machine-readable contract provably exists and is simply not published.'
@@ -117,21 +126,32 @@ network: true
 overview: 'WeaveGrid is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Electric Utilities, Electric Vehicles, EV Charging, and Smart Grid.
 
 
-  WeaveGrid''s developer surface includes engineering blog, support, and 8 more developer resources.'
+  WeaveGrid''s developer surface includes engineering blog, support, and 9 more developer resources.'
 plans:
-- name: Weavegrid Plans Pricing
+- name: WeaveGrid Plans Pricing
   plan_count: 0
   slug: weavegrid-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Weavegrid Rate Limits
+  name: WeaveGrid Rate Limits
   slug: weavegrid-rate-limits
 score:
   band: emerging
-  composite: 14.9
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.75
+      facet: regulatory
+      mean: 13.2
+      score: 8.2
+      weight: 0.15
+    base: 16.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.67
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -139,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 14.9
+    operational_transparency: 4.8
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +183,11 @@ score:
 screenshot: https://apis.io/screenshots/weavegrid/weavegrid-2026-10-11T194619.png
 security:
 - kind: authentication
-  name: Weavegrid Authentication
+  name: WeaveGrid Authentication
   slug: weavegrid-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Weavegrid Domain Security
+  name: WeaveGrid Domain Security
   slug: weavegrid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: weavegrid

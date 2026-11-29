@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -120,6 +124,31 @@ common:
   title: ''
   type: Contact
   url: https://www.skylight.io/contact
+- group: commercial
+  href: https://artifacts.apis.io/skylight/terms/skylight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skylight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skylight/privacy/skylight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skylight-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skylight/eligibility/skylight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skylight-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/skylight/ai-preferences/skylight-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/skylight-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/skylight/data-license/skylight-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skylight-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Documentation pages are served as JavaScript shells requiring a browser to render.
@@ -138,31 +167,42 @@ network: true
 overview: 'Skylight is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Performance, Ruby, Ruby on Rails, Monitoring, and Profiling.
 
 
-  Skylight''s developer surface includes documentation, engineering blog, pricing, support, signup flow, and 13 more developer resources.'
+  Skylight''s developer surface includes documentation, engineering blog, pricing, support, signup flow, and 18 more developer resources.'
 plans:
 - name: Skylight Plans Pricing
   plan_count: 2
   slug: skylight-plans-pricing
-random_paper: 15
+random_paper: 21
 score:
-  band: emerging
-  composite: 17.8
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 27.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.8
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 33.0
     catalog_earned_first_party: 8.0
     catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
-    discoverability: 44.6
-    operational_transparency: 18.4
-  previous_composite: 25.6
+    developer_ergonomics: 23.8
+    discoverability: 55.4
+    operational_transparency: 23.8
+  previous_composite: 26.8
   provenance:
     mcp: derived
   regulatory:
@@ -170,10 +210,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

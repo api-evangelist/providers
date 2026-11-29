@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: FHIR-native integration gateway from Telstra Health that provides a single, standardized interface for approved technology partners to exchange data with MedicalDirector Helix cloud general-practice p
@@ -99,6 +103,26 @@ common:
   title: ''
   type: SignUp
   url: https://www.telstrahealth.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/medical-director/terms/medical-director-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/medical-director-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/medical-director/privacy/medical-director-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medical-director-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/medical-director/eligibility/medical-director-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/medical-director-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/medical-director/data-license/medical-director-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/medical-director-data-license.yml
 created: '2026-07-24'
 description: 'MedicalDirector is an Australian clinical and practice-management software provider, owned by Telstra Health, that has served general practices, specialists, and day hospitals across Australia for more than 25 years. Its product family includes Helix (a cloud-based combined clinical and practice-management system), Clinical and Pracsoft (on-premise clinical and practice-management software), Bluechip (specialist practice management), and Day Surgery. Alongside Best Practice, MedicalDirector is one half of the dominant Australian GP-software duopoly. Its programmatic surface is delivered through Telstra Health Smart API+, a FHIR-native integration gateway that lets approved technology partners exchange data with MedicalDirector Helix (and, on a case-by-case basis, MedicalDirector Clinical) without bespoke, platform-specific integrations. Smart API+ is a gated, partner-onboarded API: it is publicly announced and described but has no self-serve public developer portal, and no
   FHIR CapabilityStatement or OpenAPI is published anonymously. Access is granted through a partner agreement, and the underlying FHIR version and SMART-on-FHIR auth specifics are not disclosed on public pages.'
@@ -111,13 +135,24 @@ network: true
 overview: 'MedicalDirector is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, Australia, Electronic Health Records, FHIR, and Interoperability.
 
 
-  MedicalDirector''s developer surface includes documentation, engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 16
+  MedicalDirector''s developer surface includes documentation, engineering blog, support, signup flow, and 13 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 24.3
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.06
+      facet: regulatory
+      mean: 12.1
+      score: 25.8
+      weight: 0.15
+    base: 23.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.18
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -125,12 +160,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -138,7 +173,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 24.3
+  previous_composite: 25.2
   provenance:
     conformance: first-party
   regulatory:
@@ -147,8 +182,8 @@ score:
     regime: Health
     regime_id: health
     score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +192,7 @@ score:
 screenshot: https://apis.io/screenshots/medical-director/medical-director-2026-08-07T172351.png
 security:
 - kind: domain-security
-  name: Medical Director Domain Security
+  name: MedicalDirector Domain Security
   slug: medical-director-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: medical-director

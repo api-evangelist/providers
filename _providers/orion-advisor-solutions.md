@@ -18,18 +18,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,10 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2425
+  human_in_the_loop: 49
+  name: Orion Advisor Solutions Agentic Access
+  operation_count: 5460
+  slug: orion-advisor-solutions-agentic-access
+  summary_line: 5460 operations · 2425 acting · 49 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.orionadvisor.com/api/v1
@@ -2908,22 +2919,107 @@ apis:
   description: The ValidateImport/Echo API from Orion Advisor Solutions — 1 operation(s) for validateimport/echo.
   name: Orion Advisor Solutions Validate Import/Echo API
   slug: orion-advisor-solutions-validateimport-echo-api
-artifact_total: 585
+- baseURL: https://api.orionadvisor.com/api
+  baseurl_source: declared
+  description: The Billing/Cloud API from Orion Advisor Solutions — 3 operation(s) for billing/cloud.
+  name: Orion Advisor Solutions Billing/Cloud API
+  slug: orion-advisor-solutions-billing-cloud-api
+- baseURL: https://api.orionadvisor.com/api
+  baseurl_source: declared
+  description: The Confirm/ReconCases API from Orion Advisor Solutions — 1 operation(s) for confirm/reconcases.
+  name: Orion Advisor Solutions Confirm/Recon Cases API
+  slug: orion-advisor-solutions-confirm-reconcases-api
+- baseURL: https://api.orionadvisor.com/api
+  baseurl_source: declared
+  description: The Reporting/Income API from Orion Advisor Solutions — 1 operation(s) for reporting/income.
+  name: Orion Advisor Solutions Reporting/Income API
+  slug: orion-advisor-solutions-reporting-income-api
+- baseURL: https://api.orionadvisor.com/api
+  baseurl_source: declared
+  description: The Utility/GridExport API from Orion Advisor Solutions — 3 operation(s) for utility/gridexport.
+  name: Orion Advisor Solutions Utility/Grid Export API
+  slug: orion-advisor-solutions-utility-gridexport-api
+artifact_total: 821
 asyncapis:
 - description: ''
   name: Orion Advisor Solutions Webhooks
   slug: orion-advisor-solutions-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/orion-advisor-solutions/agentic-access/orion-advisor-solutions-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/orion-advisor-solutions-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/orion-advisor-solutions/finops/orion-advisor-solutions-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/orion-advisor-solutions-finops.yml
+- group: design
+  href: https://artifacts.apis.io/orion-advisor-solutions/rules/orion-advisor-solutions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/orion-advisor-solutions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/orion-advisor-solutions/json-ld/orion-advisor-solutions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/orion-advisor-solutions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/orion-advisor-solutions/vocabulary/orion-advisor-solutions-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/orion-advisor-solutions-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/orion-advisor-solutions/changelog/orion-advisor-solutions-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/orion-advisor-solutions-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/orion-advisor-solutions/security/orion-advisor-solutions-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/orion-advisor-solutions-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/orion-advisor-solutions/overlays/orion-advisor-solutions-portfolio-accounts-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/orion-advisor-solutions-portfolio-accounts-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/orion-advisor-solutions/mcp/orion-advisor-solutions-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/orion-advisor-solutions-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/orion-advisor-solutions/mcp/orion-advisor-solutions-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/orion-advisor-solutions-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/orion-advisor-solutions/hosts/orion-advisor-solutions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/orion-advisor-solutions-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/orion-advisor-solutions/integrations/orion-advisor-solutions-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/orion-advisor-solutions-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/orion-advisor-solutions/vendors/orion-advisor-solutions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/orion-advisor-solutions-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/orion-advisor-solutions/packages/orion-advisor-solutions-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/orion-advisor-solutions-packages.yml
 - group: other
   href: https://artifacts.apis.io/orion-advisor-solutions/capabilities/orion-advisor-solutions-capability-edges.yml
   title: ''
   type: CapabilityMap
   url: capabilities/orion-advisor-solutions-capability-edges.yml
-- group: other
-  href: https://artifacts.apis.io/orion-advisor-solutions/overlays/orion-advisor-solutions-orion-connect-overlay.yaml
-  title: ''
-  type: Overlay
-  url: overlays/orion-advisor-solutions-orion-connect-overlay.yaml
 - group: auth
   href: https://artifacts.apis.io/orion-advisor-solutions/security/orion-advisor-solutions-domain-security.yml
   title: ''
@@ -2938,6 +3034,18 @@ common:
   title: ''
   type: Website
   url: https://orion.com
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://orion.com/plans-orion-trading-software
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://orion.com/orion-release-highlights
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://orion.com/news
 - group: start
   title: ''
   type: DeveloperPortal
@@ -3042,8 +3150,33 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/orion-advisor-solutions-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/orion-advisor-solutions/terms/orion-advisor-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orion-advisor-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orion-advisor-solutions/privacy/orion-advisor-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orion-advisor-solutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orion-advisor-solutions/eligibility/orion-advisor-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orion-advisor-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/orion-advisor-solutions/ai-preferences/orion-advisor-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/orion-advisor-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/orion-advisor-solutions/data-license/orion-advisor-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orion-advisor-solutions-data-license.yml
 created: '2026-09-10'
-description: US wealth-tech provider offering an open REST API framework for financial advisors and RIAs, covering portfolio accounting (Orion Connect), trading/rebalancing (Eclipse), billing, reporting, planning, risk, and client engagement. API access is credential-gated and provisioned to partners on request.
+description: Orion Advisor Solutions, Inc. (orion.com) is a US wealth-tech provider whose two integrated divisions, Orion Advisor Technology and Orion Wealth Management, serve financial advisors and RIAs. It offers an open REST API framework (Orion Connect) covering portfolio accounting, trading/rebalancing (Eclipse), billing, reporting, planning, risk, and client engagement. API access is credential-gated and provisioned to partners on request through the Orion Developers Portal.
 finops:
 - has_sources: true
   method: derived
@@ -3052,18 +3185,713 @@ finops:
   service_category: ''
   slug: orion-advisor-solutions-finops
   template: false
+image: https://orion.com/themes/custom/themekit/logo.svg
+json_schemas:
+- name: Hangfire.Console.Monitoring.LineDto
+  property_count: 3
+  slug: orion-advisor-solutions-hangfire-console-monitoring-line-dto
+- name: OAS.DataModel.Billing.BillAccountItem
+  property_count: 52
+  slug: orion-advisor-solutions-oas-data-model-billing-bill-account-item
+- name: OAS.DataModel.Billing.BillAccountStatus
+  property_count: 3
+  slug: orion-advisor-solutions-oas-data-model-billing-bill-account-status
+- name: OAS.DataModel.Billing.BillComboForHousehold
+  property_count: 3
+  slug: orion-advisor-solutions-oas-data-model-billing-bill-combo-for-household
+- name: OAS.DataModel.Billing.BillCompareDashboardCounts
+  property_count: 8
+  slug: orion-advisor-solutions-oas-data-model-billing-bill-compare-dashboard-counts
+- name: OAS.DataModel.Billing.BillCompareDashboard
+  property_count: 3
+  slug: orion-advisor-solutions-oas-data-model-billing-bill-compare-dashboard
+- name: OAS.DataModel.Billing.BillPayoutDashboardPaymentListDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-data-model-billing-bill-payout-dashboard-payment-list-dto
+- name: OAS.DataModel.Billing.FeeHierarchyEstimate
+  property_count: 9
+  slug: orion-advisor-solutions-oas-data-model-billing-fee-hierarchy-estimate
+- name: OAS.DataModel.Billing.FinalBillInstanceItem
+  property_count: 10
+  slug: orion-advisor-solutions-oas-data-model-billing-final-bill-instance-item
+- name: OAS.DataModel.Billing.FinalBillInstance
+  property_count: 11
+  slug: orion-advisor-solutions-oas-data-model-billing-final-bill-instance
+- name: OAS.DataModel.Compliance.AuditTestResultRow
+  property_count: 20
+  slug: orion-advisor-solutions-oas-data-model-compliance-audit-test-result-row
+- name: OAS.DataModel.Confirm.CorpAction.CorpActionProcessing
+  property_count: 17
+  slug: orion-advisor-solutions-oas-data-model-confirm-corp-action-corp-action-processing
+- name: OAS.DataModel.Confirm.DownloadSubFormatSchedulerDefaultKey
+  property_count: 3
+  slug: orion-advisor-solutions-oas-data-model-confirm-download-sub-format-scheduler-default-key
+- name: OAS.DataModel.Confirm.PlanningName
+  property_count: 21
+  slug: orion-advisor-solutions-oas-data-model-confirm-planning-name
+- name: OAS.DataModel.Confirm.PlanningPosition
+  property_count: 12
+  slug: orion-advisor-solutions-oas-data-model-confirm-planning-position
+- name: OAS.DataModel.Confirm.PlanningTransaction
+  property_count: 17
+  slug: orion-advisor-solutions-oas-data-model-confirm-planning-transaction
+- name: OAS.DataModel.FeatureFlagInputParameter
+  property_count: 2
+  slug: orion-advisor-solutions-oas-data-model-feature-flag-input-parameter
+- name: OAS.DataModel.Portfolio.AdvisorBlob
+  property_count: 16
+  slug: orion-advisor-solutions-oas-data-model-portfolio-advisor-blob
+- name: OAS.DataModel.Security.NewUserDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-data-model-security-new-user-dto
+- name: OAS.DataModel.Security.UserDetailIntegration
+  property_count: 4
+  slug: orion-advisor-solutions-oas-data-model-security-user-detail-integration
+- name: OAS.DataModel.SimpleEntity
+  property_count: 2
+  slug: orion-advisor-solutions-oas-data-model-simple-entity
+- name: OAS.DataModel.Trading.FeeExcludedAsset
+  property_count: 3
+  slug: orion-advisor-solutions-oas-data-model-trading-fee-excluded-asset
+- name: OAS.DataModel.Trading.TransactionSleeveCashflow
+  property_count: 5
+  slug: orion-advisor-solutions-oas-data-model-trading-transaction-sleeve-cashflow
+- name: OAS.DataProcess.DTO.Compliance.ADVConsolidatedDetailDto
+  property_count: 43
+  slug: orion-advisor-solutions-oas-data-process-dto-compliance-advconsolidated-detail-dto
+- name: OAS.Integrations.Eclipse.Model.EclipseCashFundingResponse
+  property_count: 15
+  slug: orion-advisor-solutions-oas-integrations-eclipse-model-eclipse-cash-funding-response
+- name: OAS.WebApi.Domains.Compliance.DiscloseController.AdvDetailUpdateDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-domains-compliance-disclose-controller-adv-detail-update-dto
+- name: OAS.WebApi.DTO.Authorization.ALClientDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-authorization-alclient-dto
+- name: OAS.WebApi.DTO.Authorization.ServiceTeamDto
+  property_count: 10
+  slug: orion-advisor-solutions-oas-web-api-dto-authorization-service-team-dto
+- name: OAS.WebApi.DTO.Billing.AdvisoryFeeReportBlobDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-advisory-fee-report-blob-dto
+- name: OAS.WebApi.DTO.Billing.AuditFileBlobDto
+  property_count: 11
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-audit-file-blob-dto
+- name: OAS.WebApi.DTO.Billing.AutomateCashflowSettingDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-automate-cashflow-setting-dto
+- name: OAS.WebApi.DTO.Billing.BillAccountBaseDto
+  property_count: 46
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-account-base-dto
+- name: OAS.WebApi.DTO.Billing.BillAccountDto
+  property_count: 66
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-account-dto
+- name: OAS.WebApi.DTO.Billing.BillAccountGridDto
+  property_count: 48
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-account-grid-dto
+- name: OAS.WebApi.DTO.Billing.BillAccountRecurringAdjustmentDto
+  property_count: 27
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-account-recurring-adjustment-dto
+- name: OAS.WebApi.DTO.Billing.BillAccountSummaryDto
+  property_count: 21
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-account-summary-dto
+- name: OAS.WebApi.DTO.Billing.BillAdjustmentTypeDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-adjustment-type-dto
+- name: OAS.WebApi.DTO.Billing.BillAdjustmentTypeHistoryDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-adjustment-type-history-dto
+- name: OAS.WebApi.DTO.Billing.BillAssetDto
+  property_count: 29
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-asset-dto
+- name: OAS.WebApi.DTO.Billing.BillAssetItemDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-asset-item-dto
+- name: OAS.WebApi.DTO.Billing.BillAssignedSchedulesDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-assigned-schedules-dto
+- name: OAS.WebApi.DTO.Billing.BillClientGridDto
+  property_count: 23
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-client-grid-dto
+- name: OAS.WebApi.DTO.Billing.BillCompareNoteDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-compare-note-dto
+- name: OAS.WebApi.DTO.Billing.BillCompareTypeDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-compare-type-dto
+- name: OAS.WebApi.DTO.Billing.BillDataDto
+  property_count: 33
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-data-dto
+- name: OAS.WebApi.DTO.Billing.BillDto
+  property_count: 21
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-dto
+- name: OAS.WebApi.DTO.Billing.BillEntityAuditDto
+  property_count: 16
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-entity-audit-dto
+- name: OAS.WebApi.DTO.Billing.BillEntityDto
+  property_count: 16
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-entity-dto
+- name: OAS.WebApi.DTO.Billing.BillFeeCollectDetailCountDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-fee-collect-detail-count-dto
+- name: OAS.WebApi.DTO.Billing.BillFeeCollectDetailDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-fee-collect-detail-dto
+- name: OAS.WebApi.DTO.Billing.BillFeeCollectDetailPaymentCountDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-fee-collect-detail-payment-count-dto
+- name: OAS.WebApi.DTO.Billing.BillFeeCollectGeneratorDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-fee-collect-generator-dto
+- name: OAS.WebApi.DTO.Billing.BillFeeCollectInstanceDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-fee-collect-instance-dto
+- name: OAS.WebApi.DTO.Billing.BillGeneratorInfoDto
+  property_count: 18
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-generator-info-dto
+- name: OAS.WebApi.DTO.Billing.BillHouseholdSummaryDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-household-summary-dto
+- name: OAS.WebApi.DTO.Billing.BillInstanceClientDto
+  property_count: 24
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-instance-client-dto
+- name: OAS.WebApi.DTO.Billing.BillInstanceDto
+  property_count: 21
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-instance-dto
+- name: OAS.WebApi.DTO.Billing.BillLogDto
+  property_count: 1
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-log-dto
+- name: OAS.WebApi.DTO.Billing.BillPayMethodDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-pay-method-dto
+- name: OAS.WebApi.DTO.Billing.BillPaymentDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-payment-dto
+- name: OAS.WebApi.DTO.Billing.BillPayoutDashboardPaymentDto
+  property_count: 16
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-payout-dashboard-payment-dto
+- name: OAS.WebApi.DTO.Billing.BillPaysForAccountValidateDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-pays-for-account-validate-dto
+- name: OAS.WebApi.DTO.Billing.BillProductDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-product-dto
+- name: OAS.WebApi.DTO.Billing.BillProductGroupDetailDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-product-group-detail-dto
+- name: OAS.WebApi.DTO.Billing.BillProductGroupDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-product-group-dto
+- name: OAS.WebApi.DTO.Billing.BillScheduleDetailHistoryDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-schedule-detail-history-dto
+- name: OAS.WebApi.DTO.Billing.BillScheduleDto
+  property_count: 20
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-schedule-dto
+- name: OAS.WebApi.DTO.Billing.BillScheduleElementBrokerDealerRestrictionDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-schedule-element-broker-dealer-restriction-dto
+- name: OAS.WebApi.DTO.Billing.BillScheduleFullDto
+  property_count: 24
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-schedule-full-dto
+- name: OAS.WebApi.DTO.Billing.BillScheduleHistoryDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-schedule-history-dto
+- name: OAS.WebApi.DTO.Billing.BillTransactionDto
+  property_count: 37
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-transaction-dto
+- name: OAS.WebApi.DTO.Billing.BillTransmitMethodDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-bill-transmit-method-dto
+- name: OAS.WebApi.DTO.Billing.BillingAccountCountsDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-billing-account-counts-dto
+- name: OAS.WebApi.DTO.Billing.BillingCompareDto
+  property_count: 38
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-billing-compare-dto
+- name: OAS.WebApi.DTO.Billing.BillingCompareEnhancedDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-billing-compare-enhanced-dto
+- name: OAS.WebApi.DTO.Billing.BillingEngineStatusDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-billing-engine-status-dto
+- name: OAS.WebApi.DTO.Billing.BillingEntitySearchItemDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-billing-entity-search-item-dto
+- name: OAS.WebApi.DTO.Billing.BillingSummaryDto
+  property_count: 27
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-billing-summary-dto
+- name: OAS.WebApi.DTO.Billing.CancellationFeeAdjustmentDefaultDto
+  property_count: 15
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-cancellation-fee-adjustment-default-dto
+- name: OAS.WebApi.DTO.Billing.CancellationFeeAdjustmentDefaultHistoryDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-cancellation-fee-adjustment-default-history-dto
+- name: OAS.WebApi.DTO.Billing.CashFundingGridDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-cash-funding-grid-dto
+- name: OAS.WebApi.DTO.Billing.ClsBillingWizardDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-cls-billing-wizard-dto
+- name: OAS.WebApi.DTO.Billing.CreateBillFeeFilesDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-create-bill-fee-files-dto
+- name: OAS.WebApi.DTO.Billing.FeeHierarchyConsolidationAuditDto
+  property_count: 17
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-fee-hierarchy-consolidation-audit-dto
+- name: OAS.WebApi.DTO.Billing.FeeHierarchyConsolidationDto
+  property_count: 23
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-fee-hierarchy-consolidation-dto
+- name: OAS.WebApi.DTO.Billing.FeeHierarchyTopLevelDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-fee-hierarchy-top-level-dto
+- name: OAS.WebApi.DTO.Billing.FeeHierarchyValidationDto
+  property_count: 13
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-fee-hierarchy-validation-dto
+- name: OAS.WebApi.DTO.Billing.FeeHierarchyVerboseDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-fee-hierarchy-verbose-dto
+- name: OAS.WebApi.DTO.Billing.FeeTypeDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-fee-type-dto
+- name: OAS.WebApi.DTO.Billing.FinalBillInstanceDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-final-bill-instance-dto
+- name: OAS.WebApi.DTO.Billing.FinalBillInstanceItemAccountDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-final-bill-instance-item-account-dto
+- name: OAS.WebApi.DTO.Billing.FinancialPlanningFeeDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-financial-planning-fee-dto
+- name: OAS.WebApi.DTO.Billing.HouseholdExclusionDto
+  property_count: 11
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-household-exclusion-dto
+- name: OAS.WebApi.DTO.Billing.IndirectManagementFeeAdjustmentDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-indirect-management-fee-adjustment-dto
+- name: OAS.WebApi.DTO.Billing.IndirectScriptDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-indirect-script-dto
+- name: OAS.WebApi.DTO.Billing.InvoiceDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-invoice-dto
+- name: OAS.WebApi.DTO.Billing.ManagementFeesNotPostedDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-management-fees-not-posted-dto
+- name: OAS.WebApi.DTO.Billing.ManualReportFileUploadDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-manual-report-file-upload-dto
+- name: OAS.WebApi.DTO.Billing.MasterPayoutScheduleDetailHistoryDto
+  property_count: 10
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-master-payout-schedule-detail-history-dto
+- name: OAS.WebApi.DTO.Billing.MasterPayoutScheduleDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-master-payout-schedule-dto
+- name: OAS.WebApi.DTO.Billing.MasterPayoutScheduleFullDto
+  property_count: 10
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-master-payout-schedule-full-dto
+- name: OAS.WebApi.DTO.Billing.MasterPayoutScheduleHistoryDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-master-payout-schedule-history-dto
+- name: OAS.WebApi.DTO.Billing.MockBillInfoDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-mock-bill-info-dto
+- name: OAS.WebApi.DTO.Billing.PartialExclusionValidationDto
+  property_count: 32
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-partial-exclusion-validation-dto
+- name: OAS.WebApi.DTO.Billing.PayForAccountValidationDto
+  property_count: 36
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-pay-for-account-validation-dto
+- name: OAS.WebApi.DTO.Billing.PayableItemAdjustmentDto
+  property_count: 16
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-payable-item-adjustment-dto
+- name: OAS.WebApi.DTO.Billing.PayableSummaryDto
+  property_count: 61
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-payable-summary-dto
+- name: OAS.WebApi.DTO.Billing.PayeeDto
+  property_count: 28
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-payee-dto
+- name: OAS.WebApi.DTO.Billing.PayoutDashboardDto
+  property_count: 32
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-payout-dashboard-dto
+- name: OAS.WebApi.DTO.Billing.PostAuditDataDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-post-audit-data-dto
+- name: OAS.WebApi.DTO.Billing.PostPaymentBatchDto
+  property_count: 10
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-post-payment-batch-dto
+- name: OAS.WebApi.DTO.Billing.PostPaymentsDto
+  property_count: 29
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-post-payments-dto
+- name: OAS.WebApi.DTO.Billing.PostedPaymentDto
+  property_count: 21
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-posted-payment-dto
+- name: OAS.WebApi.DTO.Billing.PostedPaymentReportDTO
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-posted-payment-report-dto
+- name: OAS.WebApi.DTO.Billing.ReceiveableSummaryDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-receiveable-summary-dto
+- name: OAS.WebApi.DTO.Billing.ReferralPaymentBatchDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-referral-payment-batch-dto
+- name: OAS.WebApi.DTO.Billing.ReferralPaymentBatchFullDto
+  property_count: 10
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-referral-payment-batch-full-dto
+- name: OAS.WebApi.DTO.Billing.ReferralPaymentDto
+  property_count: 24
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-referral-payment-dto
+- name: OAS.WebApi.DTO.Billing.ReferralPayoutDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-referral-payout-dto
+- name: OAS.WebApi.DTO.Billing.RelatedBillingClientDto
+  property_count: 18
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-related-billing-client-dto
+- name: OAS.WebApi.DTO.Billing.RevenuePayoutDetailDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-revenue-payout-detail-dto
+- name: OAS.WebApi.DTO.Billing.RevenuePayoutDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-revenue-payout-dto
+- name: OAS.WebApi.DTO.Billing.RevenuePayoutPaymentDto
+  property_count: 15
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-revenue-payout-payment-dto
+- name: OAS.WebApi.DTO.Billing.SecurityClassExclusionDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-security-class-exclusion-dto
+- name: OAS.WebApi.DTO.Billing.SimpleBillClientStatus
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-simple-bill-client-status
+- name: OAS.WebApi.DTO.Billing.SimpleBillingEntityDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-simple-billing-entity-dto
+- name: OAS.WebApi.DTO.Billing.SimpleInvoiceDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-simple-invoice-dto
+- name: OAS.WebApi.DTO.Billing.SimpleMasterPayoutScheduleDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-simple-master-payout-schedule-dto
+- name: OAS.WebApi.DTO.Billing.SimplePayMethodDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-simple-pay-method-dto
+- name: OAS.WebApi.DTO.Billing.SimplePayeeDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-simple-payee-dto
+- name: OAS.WebApi.DTO.Billing.UndoPostedPaymentRequestDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-billing-undo-posted-payment-request-dto
+- name: OAS.WebApi.DTO.Blogging.BlogDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-blog-dto
+- name: OAS.WebApi.DTO.Blogging.EmailDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-email-dto
+- name: OAS.WebApi.DTO.Blogging.EmailListDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-email-list-dto
+- name: OAS.WebApi.DTO.Blogging.NewEmailDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-new-email-dto
+- name: OAS.WebApi.DTO.Blogging.NewsFeedCompilationDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-news-feed-compilation-dto
+- name: OAS.WebApi.DTO.Blogging.NewsFeedTypeCountDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-news-feed-type-count-dto
+- name: OAS.WebApi.DTO.Blogging.NewsfeedAdvisorMaterialDto
+  property_count: 18
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-newsfeed-advisor-material-dto
+- name: OAS.WebApi.DTO.Blogging.NewsfeedDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-newsfeed-dto
+- name: OAS.WebApi.DTO.Blogging.NewsfeedPostGridDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-newsfeed-post-grid-dto
+- name: OAS.WebApi.DTO.Blogging.RecipientDto
+  property_count: 11
+  slug: orion-advisor-solutions-oas-web-api-dto-blogging-recipient-dto
+- name: OAS.WebApi.DTO.Compliance.AuditDefaultRequestCategoryDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-default-request-category-dto
+- name: OAS.WebApi.DTO.Compliance.AuditDefaultRequestItemDto
+  property_count: 10
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-default-request-item-dto
+- name: OAS.WebApi.DTO.Compliance.AuditRequestDto
+  property_count: 12
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-request-dto
+- name: OAS.WebApi.DTO.Compliance.AuditRequestItemDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-request-item-dto
+- name: OAS.WebApi.DTO.Compliance.AuditTestExceptionResultRowDto
+  property_count: 24
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-test-exception-result-row-dto
+- name: OAS.WebApi.DTO.Compliance.AuditTestResultDto
+  property_count: 22
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-test-result-dto
+- name: OAS.WebApi.DTO.Compliance.AuditTestScheduleDto
+  property_count: 27
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-test-schedule-dto
+- name: OAS.WebApi.DTO.Compliance.AuditTestTemplateDto
+  property_count: 21
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-audit-test-template-dto
+- name: OAS.WebApi.DTO.Compliance.CompassDashboardInformDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-compass-dashboard-inform-dto
+- name: OAS.WebApi.DTO.Compliance.CompassDashboardTestsDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-compass-dashboard-tests-dto
+- name: OAS.WebApi.DTO.Compliance.CompassDashboardVerifyDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-compass-dashboard-verify-dto
+- name: OAS.WebApi.DTO.Compliance.CompassDashboardWidgetDto
+  property_count: 1
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-compass-dashboard-widget-dto
+- name: OAS.WebApi.DTO.Compliance.ComplianceFilterDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-compliance-filter-dto
+- name: OAS.WebApi.DTO.Compliance.DashboardRiskTileDto
+  property_count: 6
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-dashboard-risk-tile-dto
+- name: OAS.WebApi.DTO.Compliance.DiscloseAdvAumDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-disclose-adv-aum-dto
+- name: OAS.WebApi.DTO.Compliance.DiscloseAdvCustodyDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-disclose-adv-custody-dto
+- name: OAS.WebApi.DTO.Compliance.DiscloseAdvSloaDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-disclose-adv-sloa-dto
+- name: OAS.WebApi.DTO.Compliance.InformHoldingForBccDto
+  property_count: 13
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-holding-for-bcc-dto
+- name: OAS.WebApi.DTO.Compliance.Inform.InformEmailTemplateDto
+  property_count: 7
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-inform-email-template-dto
+- name: OAS.WebApi.DTO.Compliance.Inform.InformTestEmailDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-inform-test-email-dto
+- name: OAS.WebApi.DTO.Compliance.InformMonitoredProductAuditDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-monitored-product-audit-dto
+- name: OAS.WebApi.DTO.Compliance.InformMonitoredProductDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-monitored-product-dto
+- name: OAS.WebApi.DTO.Compliance.InformMonitoredProductImportRowDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-monitored-product-import-row-dto
+- name: OAS.WebApi.DTO.Compliance.InformPreClearanceDto
+  property_count: 38
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-inform-pre-clearance-dto
+- name: OAS.WebApi.DTO.Compliance.NonRegisteredStatesDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-non-registered-states-dto
+- name: OAS.WebApi.DTO.Compliance.ReportPdfArchiveDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-report-pdf-archive-dto
+- name: OAS.WebApi.DTO.Compliance.RiskAccountAlertDashboardDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-risk-account-alert-dashboard-dto
+- name: OAS.WebApi.DTO.Compliance.RiskAlertSettingDto
+  property_count: 11
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-risk-alert-setting-dto
+- name: OAS.WebApi.DTO.Compliance.RiskToleranceDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-risk-tolerance-dto
+- name: OAS.WebApi.DTO.Compliance.ValidateMonitoredProductImportRowDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-compliance-validate-monitored-product-import-row-dto
+- name: OAS.WebApi.DTO.Confirm.ABConfirmCompareDifferenceDto
+  property_count: 15
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-abconfirm-compare-difference-dto
+- name: OAS.WebApi.DTO.Confirm.AccountMerge.AccountMergeBatchDetailUpdateDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-account-merge-account-merge-batch-detail-update-dto
+- name: OAS.WebApi.DTO.Confirm.AccountRestore.AccountRestoreBatchStatusDetailDto
+  property_count: 16
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-account-restore-account-restore-batch-status-detail-dto
+- name: OAS.WebApi.DTO.Confirm.AccountRestore.AccountRestoreSimpleDto
+  property_count: 15
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-account-restore-account-restore-simple-dto
+- name: OAS.WebApi.DTO.Confirm.AccountRestore.AccountRestoreSummaryDto
+  property_count: 5
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-account-restore-account-restore-summary-dto
+- name: OAS.WebApi.DTO.Confirm.AccountRestore.RestoreAccountDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-account-restore-restore-account-dto
+- name: OAS.WebApi.DTO.Confirm.AggregatorDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-aggregator-dto
+- name: OAS.WebApi.DTO.Confirm.AggregatorIdTokenDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-aggregator-id-token-dto
+- name: OAS.WebApi.DTO.Confirm.AggregatorTokenResponseDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-aggregator-token-response-dto
+- name: OAS.WebApi.DTO.Confirm.Alternative.AIPAssetReviewCompareDto
+  property_count: 42
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-alternative-aipasset-review-compare-dto
+- name: OAS.WebApi.DTO.Confirm.Alternative.AIPAssetReviewDto
+  property_count: 18
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-alternative-aipasset-review-dto
+- name: OAS.WebApi.DTO.Confirm.Alternative.AIPAssetReviewIngestResultDto
+  property_count: 20
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-alternative-aipasset-review-ingest-result-dto
+- name: OAS.WebApi.DTO.Confirm.Alternative.AssetValuationDto
+  property_count: 54
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-alternative-asset-valuation-dto
+- name: OAS.WebApi.DTO.Confirm.Alternative.AssetVerboseValidationDto
+  property_count: 20
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-alternative-asset-verbose-validation-dto
+- name: OAS.WebApi.DTO.Confirm.Alternative.TransactionAlternativeValidationDto
+  property_count: 66
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-alternative-transaction-alternative-validation-dto
+- name: OAS.WebApi.DTO.Confirm.CorpAction.CorpActionProcessingStatusDto
+  property_count: 36
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-corp-action-corp-action-processing-status-dto
+- name: OAS.WebApi.DTO.Confirm.CorpAction.CorpActionProcessingTaskDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-corp-action-corp-action-processing-task-dto
+- name: OAS.WebApi.DTO.Confirm.CorpAction.CorpActionTransactionV2Dto
+  property_count: 30
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-corp-action-corp-action-transaction-v2-dto
+- name: OAS.WebApi.DTO.Confirm.CorpAction.CorporateActionProcessingDetailDto
+  property_count: 55
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-corp-action-corporate-action-processing-detail-dto
+- name: OAS.WebApi.DTO.Confirm.CorpAction.CorporateActionProcessingDto
+  property_count: 16
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-corp-action-corporate-action-processing-dto
+- name: OAS.WebApi.DTO.Confirm.CustomImportDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-custom-import-dto
+- name: OAS.WebApi.DTO.Confirm.CustomImportFileDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-custom-import-file-dto
+- name: OAS.WebApi.DTO.Confirm.DataQueryEntityExcludeDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-data-query-entity-exclude-dto
+- name: OAS.WebApi.DTO.Confirm.DatabaseBackupFileRestoreHistoryDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-database-backup-file-restore-history-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFileDetailDto
+  property_count: 19
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-file-detail-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFileDto
+  property_count: 14
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-file-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFileImportFileDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-file-import-file-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFileImportFilesMultiDownloadSourceDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-file-import-files-multi-download-source-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFileImportMultiFileDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-file-import-multi-file-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFormatDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-format-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFormatMarkupDto
+  property_count: 1
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-format-markup-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFormatRectypeDto
+  property_count: 1
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-format-rectype-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFormatSourceDefaultDto
+  property_count: 77
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-format-source-default-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadFormatVerboseDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-format-verbose-dto
+- name: OAS.WebApi.DTO.Confirm.DownloadSubFormatSchedulerDefaultDto
+  property_count: 46
+  slug: orion-advisor-solutions-oas-web-api-dto-confirm-download-sub-format-scheduler-default-dto
+- name: OAS.WebApi.DTO.Portfolio.AccountDto
+  property_count: 99
+  slug: orion-advisor-solutions-oas-web-api-dto-portfolio-account-dto
+- name: OAS.WebApi.DTO.Portfolio.AccountVerboseValidationDto
+  property_count: 35
+  slug: orion-advisor-solutions-oas-web-api-dto-portfolio-account-verbose-validation-dto
+- name: OAS.WebApi.DTO.Portfolio.BillAccountItemDto
+  property_count: 48
+  slug: orion-advisor-solutions-oas-web-api-dto-portfolio-bill-account-item-dto
+- name: OAS.WebApi.DTO.Portfolio.BlobBaseDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-portfolio-blob-base-dto
+- name: OAS.WebApi.DTO.Portfolio.RelatedHouseholdValidationDto
+  property_count: 28
+  slug: orion-advisor-solutions-oas-web-api-dto-portfolio-related-household-validation-dto
+- name: OAS.WebApi.DTO.Portfolio.UpdateSsnDto
+  property_count: 2
+  slug: orion-advisor-solutions-oas-web-api-dto-portfolio-update-ssn-dto
+- name: OAS.WebApi.DTO.Reporting.Custom.CustomReportFullDto
+  property_count: 26
+  slug: orion-advisor-solutions-oas-web-api-dto-reporting-custom-custom-report-full-dto
+- name: OAS.WebApi.DTO.Reporting.RepPayableSummaryDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-reporting-rep-payable-summary-dto
+- name: OAS.WebApi.DTO.Reporting.RepPayableSummaryParamsDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-reporting-rep-payable-summary-params-dto
+- name: OAS.WebApi.DTO.Security.DatabaseDto
+  property_count: 9
+  slug: orion-advisor-solutions-oas-web-api-dto-security-database-dto
+- name: OAS.WebApi.DTO.Security.RightDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-security-right-dto
+- name: OAS.WebApi.DTO.Security.UserDetailDto
+  property_count: 13
+  slug: orion-advisor-solutions-oas-web-api-dto-security-user-detail-dto
+- name: OAS.WebApi.DTO.Security.UserInfoDetailsDto
+  property_count: 25
+  slug: orion-advisor-solutions-oas-web-api-dto-security-user-info-details-dto
+- name: OAS.WebApi.DTO.Security.UserProfileDto
+  property_count: 28
+  slug: orion-advisor-solutions-oas-web-api-dto-security-user-profile-dto
+- name: OAS.WebApi.DTO.SimpleEntityCheckedDto
+  property_count: 3
+  slug: orion-advisor-solutions-oas-web-api-dto-simple-entity-checked-dto
+- name: OAS.WebApi.DTO.Trading.TradeFileDto
+  property_count: 11
+  slug: orion-advisor-solutions-oas-web-api-dto-trading-trade-file-dto
+- name: OAS.WebApi.DTO.Trading.TransactionTypeDto
+  property_count: 4
+  slug: orion-advisor-solutions-oas-web-api-dto-trading-transaction-type-dto
+- name: OAS.WebApi.DTO.Utility.BatchProcessingDto
+  property_count: 17
+  slug: orion-advisor-solutions-oas-web-api-dto-utility-batch-processing-dto
+- name: OAS.WebApi.DTO.Utility.FileImportDto
+  property_count: 8
+  slug: orion-advisor-solutions-oas-web-api-dto-utility-file-import-dto
+- name: OAS.WebApi.DTO.ValidateImport.ValidateFileImportDto
+  property_count: 1
+  slug: orion-advisor-solutions-oas-web-api-dto-validate-import-validate-file-import-dto
+- name: OAT.Integrations.Schwab.SII.Dto.SchwabSIIUploadFileDto
+  property_count: 4
+  slug: orion-advisor-solutions-oat-integrations-schwab-sii-dto-schwab-siiupload-file-dto
+- name: OAT.Utilities.Email.EmailResult
+  property_count: 2
+  slug: orion-advisor-solutions-oat-utilities-email-email-result
+jsonld:
+- class_count: 120
+  name: Orion Advisor Solutions Context
+  property_count: 767
+  slug: orion-advisor-solutions-context
 layout: provider
-modified: '2026-09-10'
+mcp_servers:
+- description: Remote MCP server at gateway.oriondenali.ai over streamable HTTP requiring OAuth; 19 tools listed.
+  name: Orion Advisor Solutions (Orion connector for Claude)
+  slug: orion-advisor-solutions-orion-connector-for-claude
+modified: '2026-11-11'
 name: Orion Advisor Solutions
 nav: Providers
 network: true
-overview: 'Orion Advisor Solutions publishes 573 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advisor Trading/Buy Sell API, Advisor Trading/Core API, Advisor Trading/Instances API, and 570 more. Tagged areas include Wealth Management, Fintech, Financial Advisors, portfolio-accounting, and trading-rebalancing.
+overview: 'Orion Advisor Solutions publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 577 APIs, including Advisor Trading/Buy Sell API, Advisor Trading/Core API, Advisor Trading/Instances API, and 574 more. Tagged areas include Wealth Management, Fintech, Financial Advisors, Portfolio Accounting, and Trading Rebalancing.
 
 
-  The Orion Advisor Solutions catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Orion Advisor Solutions catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Orion Advisor Solutions'' developer surface includes authentication, signup flow, support, engineering blog, sandbox, and 23 more developer resources.'
+  Orion Advisor Solutions'' developer surface includes changelog, authentication, pricing, signup flow, support, engineering blog, sandbox, and 42 more developer resources.'
 plans:
 - name: Orion Advisor Solutions Plans Pricing
   plan_count: 6
@@ -3071,60 +3899,78 @@ plans:
 - name: Orion Advisor Solutions Price Estimates
   plan_count: 0
   slug: orion-advisor-solutions-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Orion Advisor Solutions Rate Limits
   slug: orion-advisor-solutions-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 90
+  effective_rule_count: 91
   extends:
   - spectral:oas
   name: Orion Advisor Solutions API Rules
-  rule_count: 49
+  rule_count: 50
   severity_counts:
-    error: 38
+    error: 39
     hint: 0
     info: 2
     warn: 9
   slug: orion-advisor-solutions-rules
 score:
-  band: strong
-  composite: 63.6
+  band: exemplar
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 65.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.77
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 54.5
+    artifact_dirs: 45
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
-    contract_governance: 18.2
-    contract_quality: 49.5
-    developer_ergonomics: 66.1
-    discoverability: 69.6
-    operational_transparency: 26.3
-  previous_composite: 63.6
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 63.0
+    developer_ergonomics: 73.2
+    discoverability: 76.7
+    operational_transparency: 40.5
+  previous_composite: 71.8
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 573
-    mcp: derived
+      total: 577
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3143,21 +3989,23 @@ security:
   name: Orion Advisor Solutions Trust Center
   slug: orion-advisor-solutions-trust-center
   summary_line: SOC 1 Type 1, SOC 1 Type 2, SOC 2 Type 2, ISO/IEC 27001:2022, ISO/IEC 42001:2023
-skill_count: 3
+skill_count: 4
 skills:
-- name: Add portfolio transactions
+- name: add-portfolio-transactions
   slug: orion-advisor-solutions-add-portfolio-transactions
-- name: Authenticate and read Orion portfolio data
+- name: authenticate-and-list-portfolio
   slug: orion-advisor-solutions-authenticate-and-list-portfolio
-- name: Register a Fuse integration and work notifications
+- name: fuse-notifications
   slug: orion-advisor-solutions-fuse-notifications
+- name: household-meeting-prep
+  slug: orion-advisor-solutions-household-meeting-prep
 slug: orion-advisor-solutions
 tags:
 - Wealth Management
 - Fintech
 - Financial Advisors
-- portfolio-accounting
-- trading-rebalancing
+- Portfolio Accounting
+- Trading Rebalancing
 - Financial Planning
 - Billing
 - Reporting

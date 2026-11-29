@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 3
@@ -396,6 +400,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/screenpipe/terms/screenpipe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/screenpipe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/screenpipe/privacy/screenpipe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/screenpipe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/screenpipe/compliance/screenpipe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/screenpipe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/screenpipe/eligibility/screenpipe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/screenpipe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/screenpipe/ai-preferences/screenpipe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/screenpipe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/screenpipe/data-license/screenpipe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/screenpipe-data-license.yml
 created: '2026-07-17'
 description: Screenpipe is a local-first, source-available desktop application (by Mediar AI, Y Combinator S26) that continuously captures everything you see, say, and hear on your computer, reads on-screen text through OS accessibility APIs with an OCR fallback, transcribes system and microphone audio with local Whisper by default (or, when the user selects one in settings, with a cloud engine such as Deepgram or screenpipe-cloud, or an OpenAI-compatible transcription endpoint; audio leaves the device only when a remote engine is selected), and stores it all in a local SQLite database as a private, searchable memory. It exposes a full local REST API at http://localhost:3030 (71 operations across search, frames, audio, meetings, memories, speakers, tags, vault, cloud sync, cloud archive, and data retention) and ships as an MCP server so agents like Claude, Cursor, Codex, and Cline can query screen history and meeting transcripts. Automations are built as "pipes" — scheduled AI agents written
   in plain markdown. It is positioned as a local-first alternative to Rewind.ai, Microsoft Recall, and cloud meeting bots.
@@ -591,13 +625,13 @@ modified: '2026-07-21'
 name: Screenpipe
 nav: Providers
 network: true
-overview: 'Screenpipe publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Audio API, Cloud Archive API, and 15 more. Tagged areas include Company, Screen Recording, Screen Memory, Audio Transcription, and Meeting Intelligence.
+overview: 'Screenpipe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Activity API, Audio API, Cloud Archive API, and 15 more. Tagged areas include Company, Screen Recording, Screen Memory, Audio Transcription, and Meeting Intelligence.
 
 
   The Screenpipe catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Screenpipe''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, changelog, pricing, and 36 more developer resources.'
+  Screenpipe''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, changelog, pricing, and 42 more developer resources.'
 plans:
 - name: Screenpipe Plans Pricing
   plan_count: 3
@@ -605,7 +639,7 @@ plans:
 - name: Screenpipe Price Estimates
   plan_count: 0
   slug: screenpipe-price-estimates
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -621,23 +655,40 @@ rules:
   slug: screenpipe-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.07
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.0
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 54.0
-    developer_ergonomics: 72.0
-    discoverability: 65.2
-    operational_transparency: 36.8
-  previous_composite: 62.5
+    contract_quality: 58.8
+    developer_ergonomics: 73.2
+    discoverability: 66.1
+    operational_transparency: 35.7
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -661,9 +712,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

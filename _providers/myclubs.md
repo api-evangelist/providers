@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.myclubs.com/at/en/data-protection/
+- group: commercial
+  href: https://artifacts.apis.io/myclubs/terms/myclubs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/myclubs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/myclubs/privacy/myclubs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/myclubs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/myclubs/eligibility/myclubs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/myclubs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/myclubs/data-license/myclubs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/myclubs-data-license.yml
 created: '2026-07-17'
 description: Myclubs is a Vienna- and Zurich-based digital sports membership company, founded in 2014 by Tobias Homberger, that gives members flexible access to a network of more than 1,200 sports and fitness providers across Austria and Switzerland through a single subscription. One membership covers over 35 sport and activity types and more than 10,000 bookable workouts per week, from gyms and yoga studios to tennis, boxing and cross training. Myclubs also runs a corporate fitness program used by over 300 employers as an employee benefit. The company was acquired by Urban Sports Club in August 2024 and is a portfolio company of Speedinvest. Myclubs is a consumer-facing membership brand and does not publish a public developer portal, API documentation, or machine-readable API specification.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/myclubs.png
@@ -84,13 +108,24 @@ network: true
 overview: 'Myclubs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fitness, Sports, Membership, and Wellness.
 
 
-  Myclubs'' developer surface includes engineering blog, pricing, support, and 5 more developer resources.'
-random_paper: 23
+  Myclubs'' developer surface includes engineering blog, pricing, support, and 9 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 12.4
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 13.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.03
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +133,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -112,15 +147,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 12.4
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

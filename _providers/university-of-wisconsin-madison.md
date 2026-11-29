@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - baseURL: https://api.wisc.edu
@@ -77,8 +81,8 @@ apis:
   description: The affiliations API from University of Wisconsin-Madison — 1 operation(s) for affiliations.
   name: University of Wisconsin-Madison Affiliations API
   slug: university-of-wisconsin-madison-affiliations-api
-- baseURL: https://api.wisc.edu
-  baseurl_source: declared
+- baseURL: https://public.enroll.wisc.edu/api/search/v1
+  baseurl_source: contract
   description: The Aggregate API from University of Wisconsin-Madison — 1 operation(s) for aggregate.
   name: University of Wisconsin-Madison Aggregate API
   slug: university-of-wisconsin-madison-aggregate-api
@@ -202,8 +206,8 @@ apis:
   description: The Supervisory Organizations API from University of Wisconsin-Madison — 2 operation(s) for supervisory organizations.
   name: University of Wisconsin-Madison Supervisory Organizations API
   slug: university-of-wisconsin-madison-supervisory-organizations-api
-- baseURL: https://api.wisc.edu
-  baseurl_source: declared
+- baseURL: https://public.enroll.wisc.edu/api/search/v1
+  baseurl_source: contract
   description: The Terms API from University of Wisconsin-Madison — 1 operation(s) for terms.
   name: University of Wisconsin-Madison Terms API
   slug: university-of-wisconsin-madison-terms-api
@@ -212,8 +216,8 @@ apis:
   description: The Token API from University of Wisconsin-Madison — 1 operation(s) for token.
   name: University of Wisconsin-Madison Token API
   slug: university-of-wisconsin-madison-token-api
-- baseURL: https://api.wisc.edu
-  baseurl_source: declared
+- baseURL: https://public.enroll.wisc.edu/api/search/v1
+  baseurl_source: contract
   description: The UW Madison Public Course Search API API from University of Wisconsin-Madison — 1 operation(s) for uw madison public course search api.
   name: University of Wisconsin-Madison UW Madison Public Course Search API
   slug: university-of-wisconsin-madison-uw-madison-public-course-search-api-api
@@ -398,23 +402,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-wisconsin-madison/privacy/university-of-wisconsin-madison-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-wisconsin-madison-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Wisconsin-Madison is a public land-grant research university in Madison, Wisconsin, and one of the very few institutions in this cohort that genuinely operates an API program of its own rather than pointing at a vendor''s. Its Division of Information Technology (DoIT) runs a formal API Program on a UW-owned Google Apigee organization (doit-ipt-apigee-prod-ce29), fronted by a public developer portal at developer.wisc.edu, and publishes eleven OpenAPI 3.0 contracts — 245 operations across Person, HR, Manifest (Grouper groups), Finance, Locations, Enterprise Billing and OAuth — every one of them served from api.wisc.edu or mock.api.wisc.edu with a wisc.edu contact. Nothing in this repository is a vendor contract running under the institution''s name: there is no Figshare, Pure, Ex Libris, Dataverse or Symplectic surface attributed here. Beyond the gateway, UW-Madison operates a fully public unauthenticated course-search API at public.enroll.wisc.edu, its own
   Shibboleth identity provider at login.wisc.edu speaking both SAML 2.0 and OpenID Connect, and a live OAI-PMH 2.0 endpoint for the MINDS@UW institutional repository. The honest limits: production access is gated behind a manual institutional approval per API product and is effectively closed to anyone without a UW NetID, the estate declares zero OAuth scopes, no contract carries a license or terms of service, and the developer portal is a client-rendered single-page app that returns an identical 2,138-byte shell for every URL — including ones that do not exist. Learning management runs on a Canvas tenant, recorded here as a tenant relationship and not as UW-Madison engineering.'
 examples:
 - key_count: 4
-  name: University Of Wisconsin Madison Course Search Aggregate Example
+  name: University of Wisconsin-Madison Course Search Aggregate Example
   slug: university-of-wisconsin-madison-course-search-aggregate-example
 - key_count: 3
-  name: University Of Wisconsin Madison Course Search Search Example
+  name: University of Wisconsin-Madison Course Search Search Example
   slug: university-of-wisconsin-madison-course-search-search-example
 - key_count: 3
-  name: University Of Wisconsin Madison Course Search Terms Example
+  name: University of Wisconsin-Madison Course Search Terms Example
   slug: university-of-wisconsin-madison-course-search-terms-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Wisconsin Madison Finops
+  name: University of Wisconsin-Madison Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-wisconsin-madison-finops
@@ -464,21 +473,21 @@ modified: '2026-10-06'
 name: University of Wisconsin-Madison
 nav: Providers
 network: true
-overview: 'University of Wisconsin-Madison publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Locations API, Academic Units API, Academic Appointments API, and 39 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
+overview: 'University of Wisconsin-Madison publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Locations API, Academic Units API, Academic Appointments API, and 39 more. Tagged areas include University, Higher Education, Education, Public Research University, and United States.
 
 
   The University of Wisconsin-Madison catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Wisconsin-Madison''s developer surface includes documentation, authentication, status page, support, engineering blog, and 30 more developer resources.'
+  University of Wisconsin-Madison''s developer surface includes documentation, authentication, status page, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: University Of Wisconsin Madison Plans Pricing
+- name: University of Wisconsin-Madison Plans Pricing
   plan_count: 2
   slug: university-of-wisconsin-madison-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: University Of Wisconsin Madison Rate Limits
+  name: University of Wisconsin-Madison Rate Limits
   slug: university-of-wisconsin-madison-rate-limits
 rules:
 - authorship: derived
@@ -493,28 +502,45 @@ rules:
     warn: 5
   slug: university-of-wisconsin-madison-rules
 scopes:
-- name: University Of Wisconsin Madison Scopes
+- name: University of Wisconsin-Madison Scopes
   scope_count: 0
   slug: university-of-wisconsin-madison-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
   composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 18.4
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 58.9
+    contract_quality: 64.3
     developer_ergonomics: 35.7
     discoverability: 53.6
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -522,7 +548,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.8
   provenance:
     conformance: first-party
     contracts:
@@ -535,9 +567,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -545,11 +577,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-wisconsin-madison/university-of-wisconsin-madison-2026-06-20T200421.png
 security:
 - kind: authentication
-  name: University Of Wisconsin Madison Authentication
+  name: University of Wisconsin-Madison Authentication
   slug: university-of-wisconsin-madison-authentication
   summary_line: oauth2 · 3 schemes
 - kind: domain-security
-  name: University Of Wisconsin Madison Domain Security
+  name: University of Wisconsin-Madison Domain Security
   slug: university-of-wisconsin-madison-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: university-of-wisconsin-madison

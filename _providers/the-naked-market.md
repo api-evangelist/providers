@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -114,7 +118,18 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 13.2
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 11.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.31
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -137,7 +152,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.2
+  previous_composite: 12.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -146,9 +161,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

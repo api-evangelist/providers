@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Allbirds's agent-facing commerce API, implemented via the Shopify Universal Commerce Protocol (UCP) over MCP. Agents can search the catalog, manage a cart, read store policies/FAQs, and drive a buyer-
@@ -101,6 +105,31 @@ common:
   title: ''
   type: Blog
   url: https://www.allbirds.com/blogs/news
+- group: commercial
+  href: https://artifacts.apis.io/allbirds/terms/allbirds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allbirds-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allbirds/privacy/allbirds-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allbirds-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allbirds/eligibility/allbirds-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allbirds-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/allbirds/ai-preferences/allbirds-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allbirds-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allbirds/data-license/allbirds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allbirds-data-license.yml
 created: '2026-07-17'
 description: 'Allbirds is a sustainability-focused footwear and apparel brand known for its wool and tree-fiber shoes, selling direct-to-consumer through its Shopify-powered online store at allbirds.com. It was surfaced as a portfolio company of Addition and added to the API Evangelist network. While Allbirds publishes no traditional developer program, its storefront exposes a real agent-commerce surface: a live Shopify Universal Commerce Protocol (UCP) MCP server for catalog search, cart, and checkout; OpenID Connect / OAuth 2.0 Customer Accounts authentication; and an /llms.txt agent-instructions document. This profile captures that agent-native commerce and authentication surface.'
 image: https://www.allbirds.com/cdn/shop/files/Allbirds_Logo.png
@@ -116,8 +145,8 @@ network: true
 overview: 'Allbirds is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Footwear.
 
 
-  Allbirds'' developer surface includes authentication, support, engineering blog, and 9 more developer resources.'
-random_paper: 5
+  Allbirds'' developer surface includes authentication, support, engineering blog, and 14 more developer resources.'
+random_paper: 13
 scopes:
 - name: Allbirds Scopes
   scope_count: 4
@@ -125,9 +154,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 20.6
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 19.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.86
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -135,13 +175,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 20.6
+  previous_composite: 21.9
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -150,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

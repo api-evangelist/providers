@@ -9,7 +9,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -18,24 +18,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -86,6 +90,11 @@ apis:
   slug: baloise-vms-api
 artifact_total: 21
 common:
+- group: other
+  href: https://artifacts.apis.io/baloise/capabilities/baloise-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/baloise-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/baloise/vendors/baloise-vendors.yml
   title: ''
@@ -214,18 +223,18 @@ modified: '2026-10-09'
 name: Baloise
 nav: Providers
 network: true
-overview: 'Baloise publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contracts API, DB API, Documents API, and 6 more. Tagged areas include Company, Insurance, Financial Services, Switzerland, and Open Source.
+overview: 'Baloise publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Contracts API, DB API, Documents API, and 6 more. Tagged areas include Company, Insurance, Financial Services, Switzerland, and Open Source.
 
 
   The Baloise catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Baloise''s developer surface includes CLI and 21 more developer resources.'
+  Baloise''s developer surface includes CLI and 22 more developer resources.'
 plans:
 - name: Baloise Plans Pricing
   plan_count: 0
   slug: baloise-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Baloise Rate Limits
@@ -244,10 +253,27 @@ rules:
     warn: 1
   slug: baloise-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.83
+      facet: regulatory
+      mean: 16.6
+      score: 4.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.28
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
@@ -257,10 +283,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 57.0
+    contract_quality: 61.5
     developer_ergonomics: 16.1
-    discoverability: 62.5
-    operational_transparency: 2.6
+    discoverability: 69.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -269,14 +295,14 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 24.2
+  previous_composite: 26.3
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 33.3
+      marker_coverage: 0.0
       total: 9
     mcp: derived
     skills: derived
@@ -286,8 +312,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 4.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

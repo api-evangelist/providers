@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 350
-  human_in_the_loop: 61
+  human_in_the_loop: 18
   name: Certifyos Agentic Access
   operation_count: 520
   slug: certifyos-agentic-access
-  summary_line: 520 operations · 350 acting · 61 human-in-the-loop
+  summary_line: 520 operations · 350 acting · 18 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api-service.certifyos.com
@@ -705,6 +709,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/certifyos/compliance/certifyos-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/certifyos-compliance.yml
 created: '2026-07-17'
 description: 'Certify (operating as CertifyOS, certifyos.com) is a New York-based healthcare provider data platform that automates the end-to-end provider network management lifecycle: credentialing, licensing, payer enrollment, compliance monitoring, and roster management. Founded in 2020 by CEO Anshul Rathi, the company describes itself as API-first and UI-agnostic, connecting directly to hundreds of primary sources for real-time primary source verification (PSV) and exposing verified provider data to downstream systems through REST APIs, webhooks, and bulk exports. Its public developer surface — the Certify ProviderHub API — is documented on a Redocly-hosted docs site and backed by three published OpenAPI documents covering 520 operations across practitioner, facility, credentialing-workflow, monitoring, roster, contract, network, and tenant/role administration. The company also publishes ~95 first-party JSON Schemas at stable canonical URLs on schemas.certifyos.com. Customers are payers,
   health systems, multi-state provider groups, and digital-health companies. Backed by General Catalyst, Transformation Capital, Upfront Ventures, and SemperVirens; total disclosed funding $70.45M through a $40M Series B in June 2025.'
@@ -1315,18 +1324,18 @@ modified: '2026-08-08'
 name: Certifyos
 nav: Providers
 network: true
-overview: 'Certifyos publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address Standardization API, Auth API, Contracts API, and 58 more. Tagged areas include Company, Healthcare, Provider Data, Credentialing, and Licensing.
+overview: 'Certifyos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Address Standardization API, Auth API, Contracts API, and 58 more. Tagged areas include Company, Healthcare, Provider Data, Credentialing, and Licensing.
 
 
   The Certifyos catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Certifyos'' developer surface includes getting-started guide, sandbox, support, engineering blog, authentication, and 31 more developer resources.'
+  Certifyos'' developer surface includes getting-started guide, sandbox, support, engineering blog, authentication, and 32 more developer resources.'
 plans:
 - name: Certifyos Plans Pricing
   plan_count: 0
   slug: certifyos-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Certifyos Rate Limits
@@ -1346,22 +1355,39 @@ rules:
   slug: certifyos-rules
 score:
   band: strong
-  composite: 61.6
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.51
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 75.0
-    developer_ergonomics: 60.1
-    discoverability: 75.8
-    operational_transparency: 36.8
+    contract_quality: 77.3
+    developer_ergonomics: 66.1
+    discoverability: 86.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1369,7 +1395,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.2
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1386,8 +1412,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

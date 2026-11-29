@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,21 @@ common:
   title: ''
   type: IncidentNotification
   url: https://www.airwave.us/terms.html
+- group: commercial
+  href: https://artifacts.apis.io/airwave/terms/airwave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airwave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airwave/privacy/airwave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airwave-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airwave/eligibility/airwave-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airwave-eligibility.yml
 coverage:
   checked: '2026-09-19'
   detail: The pricing page lists "API integrations — ERP, CRM, CMMS" and "Access to Airwave Glasses SDK" only inside the custom-priced Video Intelligence tier behind a "Talk to us" demo form; the site has no developer, docs or API page (each 302s to /404.html), and the Wavelength backend hosts the public app bundle names (coreapi.wvlnth.net) serve no OpenAPI, docs or discovery document.
@@ -106,17 +125,28 @@ network: true
 overview: 'Airwave is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Field Service Management, Smart Glasses, Wearables, and Computer Vision.
 
 
-  Airwave''s developer surface includes pricing, support, and 7 more developer resources.'
+  Airwave''s developer surface includes pricing, support, and 10 more developer resources.'
 plans:
 - name: Airwave Plans Pricing
   plan_count: 3
   slug: airwave-plans-pricing
-random_paper: 7
+random_paper: 23
 score:
   band: emerging
-  composite: 18.2
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 17.9
+      score: 10.9
+      weight: 0.15
+    base: 18.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.07
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -124,21 +154,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 18.2
+  previous_composite: 17.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

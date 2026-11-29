@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 68.9
-  scored_at: '2026-11-06'
+  score: 68.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 18
+- acting_count: 11
   human_in_the_loop: 0
-  name: Machinelibrary Ai Agentic Access
-  operation_count: 42
+  name: Space Frontiers Agentic Access
+  operation_count: 24
   slug: machinelibrary-ai-agentic-access
-  summary_line: 42 operations · 18 acting
+  summary_line: 24 operations · 11 acting
 api_count: 1
 apis:
 - description: 'Hosted Streamable-HTTP MCP server at https://mcp.machinelibrary.ai (legacy https://mcp.spacefrontiers.org still served) exposing nine machinelibrary_* tools: four read-only, idempotent retrieval tools'
@@ -94,6 +98,11 @@ apis:
   slug: machinelibrary-ai-conversations-api
 artifact_total: 38
 common:
+- group: other
+  href: https://artifacts.apis.io/machinelibrary-ai/capabilities/machinelibrary-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/machinelibrary-ai-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -329,13 +338,28 @@ common:
   title: ''
   type: Protobuf
   url: grpc/machinelibrary-ai-hermes.proto
+- group: commercial
+  href: https://artifacts.apis.io/machinelibrary-ai/terms/machinelibrary-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/machinelibrary-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/machinelibrary-ai/privacy/machinelibrary-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/machinelibrary-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/machinelibrary-ai/eligibility/machinelibrary-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/machinelibrary-ai-eligibility.yml
 created: '2026-09-19'
 description: 'Space Frontiers is a Wyoming corporation whose search and AI product, Machine Library (formerly Space Frontiers search, moved to machinelibrary.ai on 2026-09-12), is a full-text retrieval API and hosted MCP server over a corpus the provider describes as multi-billion documents: peer-reviewed papers (CrossRef, PubMed, arXiv), books, USPTO patents, Wikipedia, technical standards, YouTube transcripts, and live Reddit, Telegram and Discord posts. It is built for AI agents doing literature review, fact-checking, citation walking and grounded research synthesis, returning compact reranked hits with canonical source URIs (DOI, arXiv, PMID, ISBN) and token-bounded full text. Three surfaces share one account and API key: a REST API at api.machinelibrary.ai (OpenAPI 3.1, pay-as-you-go), a Streamable-HTTP MCP server at mcp.machinelibrary.ai (OAuth 2.1 with PKCE and RFC 7591 dynamic registration against the issuer api.machinelibrary.ai, scope search, or a Bearer API key), and an A2A agent
   at machinelibrary.ai/a2a. It also ships a PDF/EPUB/DJVU-to-Markdown recognition API and Stripe-settled prepaid credit packages for agents (ACP checkout, MPP top-up). The company also publishes Hermes, an open-source Rust search engine with a gRPC contract and Python/TypeScript clients.'
 finops:
 - has_sources: true
   method: derived
-  name: Machinelibrary Ai Finops
+  name: Space Frontiers Finops
   primary_unit: ''
   service_category: ''
   slug: machinelibrary-ai-finops
@@ -392,21 +416,21 @@ modified: '2026-10-06'
 name: Space Frontiers
 nav: Providers
 network: true
-overview: 'Space Frontiers publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Payments API, Raw document downloads API, and 6 more. Tagged areas include Research, Scholarly Search, Full-Text Search, Retrieval, and RAG.
+overview: 'Space Frontiers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Documents API, Payments API, Raw document downloads API, and 6 more. Tagged areas include Research, Scholarly Search, Full-Text Search, Retrieval, and RAG.
 
 
   The Space Frontiers catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Space Frontiers'' developer surface includes changelog, documentation, API reference, getting-started guide, pricing, support, signup flow, and 44 more developer resources.'
+  Space Frontiers'' developer surface includes changelog, documentation, API reference, getting-started guide, pricing, support, signup flow, and 48 more developer resources.'
 plans:
-- name: Machinelibrary Ai Plans Pricing
+- name: Space Frontiers Plans Pricing
   plan_count: 2
   slug: machinelibrary-ai-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Machinelibrary Ai Rate Limits
+  name: Space Frontiers Rate Limits
   slug: machinelibrary-ai-rate-limits
 rules:
 - authorship: generated
@@ -422,29 +446,46 @@ rules:
     warn: 5
   slug: machinelibrary-ai-rules
 scopes:
-- name: Machinelibrary Ai Scopes
+- name: Space Frontiers Scopes
   scope_count: 1
   slug: machinelibrary-ai-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 62.7
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.2
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 43
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 72.9
+    contract_quality: 81.5
     developer_ergonomics: 59.5
-    discoverability: 77.5
-    operational_transparency: 36.8
-  previous_composite: 63.7
+    discoverability: 78.3
+    operational_transparency: 50.0
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -461,8 +502,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -470,15 +511,15 @@ score:
 screenshot: https://apis.io/screenshots/machinelibrary-ai/machinelibrary-ai-2026-10-11T110631.png
 security:
 - kind: authentication
-  name: Machinelibrary Ai Authentication
+  name: Space Frontiers Authentication
   slug: machinelibrary-ai-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Machinelibrary Ai Domain Security
+  name: Space Frontiers Domain Security
   slug: machinelibrary-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Machinelibrary Ai Vulnerability Disclosure
+  name: Space Frontiers Vulnerability Disclosure
   slug: machinelibrary-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6

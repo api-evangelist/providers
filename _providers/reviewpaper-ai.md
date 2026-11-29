@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read‑only MCP server provides tools for AI agents to access venue review forms, deadlines, LLM policies, and other data.
@@ -49,6 +53,11 @@ apis:
   slug: reviewpaper-ai-api
 artifact_total: 5
 common:
+- group: agent
+  href: https://artifacts.apis.io/reviewpaper-ai/mcp/reviewpaper-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/reviewpaper-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/reviewpaper-ai/plans/reviewpaper-ai-plans-pricing.yml
   title: ''
@@ -116,6 +125,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/reviewpaper-ai
+- group: commercial
+  href: https://artifacts.apis.io/reviewpaper-ai/terms/reviewpaper-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reviewpaper-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reviewpaper-ai/privacy/reviewpaper-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reviewpaper-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reviewpaper-ai/eligibility/reviewpaper-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reviewpaper-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reviewpaper-ai/ai-preferences/reviewpaper-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reviewpaper-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reviewpaper-ai/data-license/reviewpaper-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reviewpaper-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Developer portal provides only a read‑only MCP server with no OpenAPI, GraphQL, or other machine‑readable contract.
@@ -139,31 +173,42 @@ network: true
 overview: 'reviewpaper-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Peer Review, Academic, Natural Language Processing, and Research Tools.
 
 
-  reviewpaper-ai''s developer surface includes documentation, getting-started guide, pricing, and 12 more developer resources.'
+  reviewpaper-ai''s developer surface includes documentation, getting-started guide, pricing, and 18 more developer resources.'
 plans:
-- name: Reviewpaper Ai Plans Pricing
+- name: reviewpaper-ai Plans Pricing
   plan_count: 3
   slug: reviewpaper-ai-plans-pricing
-random_paper: 1
+random_paper: 11
 score:
-  band: emerging
-  composite: 21.3
+  band: thin
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 29.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.22
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 28.8
+    developer_ergonomics: 21.4
+    discoverability: 66.7
+    operational_transparency: 4.8
+  previous_composite: 28.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -176,10 +221,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -187,11 +232,11 @@ score:
 screenshot: https://apis.io/screenshots/reviewpaper-ai/reviewpaper-ai-2026-11-03T142230.png
 security:
 - kind: authentication
-  name: Reviewpaper Ai Authentication
+  name: reviewpaper-ai Authentication
   slug: reviewpaper-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Reviewpaper Ai Domain Security
+  name: reviewpaper-ai Domain Security
   slug: reviewpaper-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: reviewpaper-ai

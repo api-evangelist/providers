@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
-  name: Blueconic Agentic Access
+  name: BlueConic Agentic Access
   operation_count: 64
   slug: blueconic-agentic-access
   summary_line: 64 operations · 17 acting · 1 human-in-the-loop
@@ -785,6 +789,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.blueconic.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/blueconic/terms/blueconic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blueconic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blueconic/privacy/blueconic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blueconic-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/blueconic/deprecation/blueconic-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/blueconic-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blueconic/compliance/blueconic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blueconic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/blueconic/eligibility/blueconic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blueconic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blueconic/ai-preferences/blueconic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blueconic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blueconic/data-license/blueconic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blueconic-data-license.yml
 created: '2026-06-13'
 description: BlueConic is a customer data platform (CDP) with a REST API for managing unified customer profiles, lifecycle stages, segments, connections, and permissions-based data activation. The API provides OAuth 2.0-secured access to visitor profiles, segments, interactions, and audit events via an OpenAPI-compliant interface.
 examples:
@@ -992,7 +1031,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Blueconic Finops
+  name: BlueConic Finops
   primary_unit: ''
   service_category: ''
   slug: blueconic-finops
@@ -1091,21 +1130,21 @@ modified: '2026-08-13'
 name: BlueConic
 nav: Providers
 network: true
-overview: 'BlueConic publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Events API, Channels API, Connections API, and 25 more. Tagged areas include Customer Data Platform, CDP, Customer Profiles, Segments, and Data Activation.
+overview: 'BlueConic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Audit Events API, Channels API, Connections API, and 25 more. Tagged areas include Customer Data Platform, CDP, Customer Profiles, Segments, and Data Activation.
 
 
   The BlueConic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BlueConic''s developer surface includes authentication, documentation, engineering blog, pricing, support, changelog, sandbox, and 48 more developer resources.'
+  BlueConic''s developer surface includes authentication, documentation, engineering blog, pricing, support, changelog, sandbox, and 55 more developer resources.'
 plans:
-- name: Blueconic Plans Pricing
+- name: BlueConic Plans Pricing
   plan_count: 0
   slug: blueconic-plans-pricing
 random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Blueconic Rate Limits
+  name: BlueConic Rate Limits
   slug: blueconic-rate-limits
 rules:
 - authorship: generated
@@ -1120,29 +1159,46 @@ rules:
     warn: 3
   slug: blueconic-jsonschema-spectral-rules
 scopes:
-- name: Blueconic Scopes
+- name: BlueConic Scopes
   scope_count: 27
   slug: blueconic-scopes
   summary_line: 27 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 68.6
+  composite: 68.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.41
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 46
     catalog_earned: 61.5
     catalog_earned_first_party: 12.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 66.6
+    contract_quality: 66.8
     developer_ergonomics: 78.6
     discoverability: 68.3
-    operational_transparency: 94.7
-  previous_composite: 67.4
+    operational_transparency: 90.5
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1159,8 +1215,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1168,19 +1224,19 @@ score:
 screenshot: https://apis.io/screenshots/blueconic/blueconic-2026-06-20T173532.png
 security:
 - kind: authentication
-  name: Blueconic Authentication
+  name: BlueConic Authentication
   slug: blueconic-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Blueconic Domain Security
+  name: BlueConic Domain Security
   slug: blueconic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Blueconic Vulnerability Disclosure
+  name: BlueConic Vulnerability Disclosure
   slug: blueconic-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Blueconic Trust Center
+  name: BlueConic Trust Center
   slug: blueconic-trust-center
   summary_line: SOC 2 Type 2, TRUSTe Verified Privacy Seal, TRUSTe Verified International Privacy Seal, EU-U.S. Data Privacy Framework (incl. UK Extension and Swiss-U.S. DPF)
 skill_count: 5

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 34
+- acting_count: 33
   human_in_the_loop: 1
   name: Ocrolus Agentic Access
   operation_count: 82
   slug: ocrolus-agentic-access
-  summary_line: 82 operations · 34 acting · 1 human-in-the-loop
+  summary_line: 82 operations · 33 acting · 1 human-in-the-loop
 api_count: 14
 apis:
 - baseURL: https://api.ocrolus.com
@@ -59,6 +63,7 @@ apis:
   slug: ocrolus-book-commands-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The Book Queries API from Ocrolus — 5 operation(s) for book queries.
   name: Ocrolus Book Queries API
   slug: ocrolus-book-queries-api
@@ -74,6 +79,7 @@ apis:
   slug: ocrolus-business-verification-deprecated-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The Capture API from Ocrolus — 7 operation(s) for capture.
   name: Ocrolus Capture API
   slug: ocrolus-capture-api
@@ -89,6 +95,7 @@ apis:
   slug: ocrolus-detect-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Encore API from Ocrolus — 5 operation(s) for encore.
   name: Ocrolus Encore API
   slug: ocrolus-encore-api
@@ -104,31 +111,36 @@ apis:
   slug: ocrolus-income-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Legacy Cash Flow Analytics (Deprecated) API from Ocrolus — 4 operation(s) for legacy cash flow analytics (deprecated).
   name: Ocrolus Legacy Cash Flow Analytics (Deprecated) API
   slug: ocrolus-legacy-cash-flow-analytics-deprecated-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Org Level Webhooks API from Ocrolus — 8 operation(s) for org level webhooks.
   name: Ocrolus Org Level Webhooks API
   slug: ocrolus-org-level-webhooks-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Tag Management API from Ocrolus — 4 operation(s) for tag management.
   name: Ocrolus Tag Management API
   slug: ocrolus-tag-management-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The User management API from Ocrolus — 2 operation(s) for user management.
   name: Ocrolus User management API
   slug: ocrolus-user-management-api
 - baseURL: https://api.ocrolus.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Webhooks API from Ocrolus — 4 operation(s) for webhooks.
   name: Ocrolus Webhooks API
   slug: ocrolus-webhooks-api
-- baseURL: https://api.ocrolus.com
-  baseurl_source: declared
+- baseURL: https://auth.ocrolus.com
+  baseurl_source: contract
   description: The Oauth API from Ocrolus — 1 operation(s) for oauth.
   name: Ocrolus OAUTH API
   slug: ocrolus-oauth-api
@@ -455,6 +467,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/ocrolus-user-management-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ocrolus/terms/ocrolus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ocrolus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ocrolus/privacy/ocrolus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ocrolus-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/ocrolus/deprecation/ocrolus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/ocrolus-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ocrolus/eligibility/ocrolus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ocrolus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ocrolus/ai-preferences/ocrolus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ocrolus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ocrolus/data-license/ocrolus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ocrolus-data-license.yml
 created: '2026-07-17'
 description: 'Ocrolus is a fintech document-automation and analytics platform that helps lenders analyze financial documents - bank statements, pay stubs, tax forms and more - with high accuracy. Its API covers Classify, Capture, Detect and Analyze: document classification and data extraction, fraud and authenticity detection, cash-flow analytics, income calculation for mortgage and SMB/consumer lending, business verification, tag management and webhooks. Authentication is OAuth 2.0 client credentials issuing JWT access tokens, over a REST API at api.ocrolus.com.'
 image: https://www.ocrolus.com/wp-content/uploads/2025/10/social-home-page.jpg
@@ -463,14 +505,14 @@ modified: '2026-10-06'
 name: Ocrolus
 nav: Providers
 network: true
-overview: 'Ocrolus publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Book Commands API, Book Queries API, Business history API, and 13 more. Tagged areas include Company, Fintech, Document Automation, Lending, and Underwriting.
+overview: 'Ocrolus publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Book Commands API, Book Queries API, Business history API, and 13 more. Tagged areas include Company, Fintech, Document Automation, Lending, and Underwriting.
 
 
   The Ocrolus catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ocrolus'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 41 more developer resources.'
-random_paper: 7
+  Ocrolus'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 47 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Ocrolus Rate Limits
@@ -490,23 +532,46 @@ rules:
   slug: ocrolus-rules
 score:
   band: strong
-  composite: 61.4
+  composite: 62.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 16.6
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 60.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.37
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 56.0
+    contract_quality: 56.1
     developer_ergonomics: 63.7
     discoverability: 78.6
-    operational_transparency: 81.6
-  previous_composite: 55.5
+    operational_transparency: 81.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -531,9 +596,9 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

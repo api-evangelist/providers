@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
-    mcp_server: documented
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Capslane Com Agentic Access
+  name: capslane-com Agentic Access
   operation_count: 3
   slug: capslane-com-agentic-access
   summary_line: 3 operations
@@ -56,7 +60,7 @@ apis:
   description: YouTube transcript extraction and generation
   name: capslane-com Transcript API
   slug: capslane-com-transcript-api
-artifact_total: 6
+artifact_total: 7
 common:
 - group: agent
   href: https://artifacts.apis.io/capslane-com/agentic-access/capslane-com-agentic-access.yml
@@ -148,6 +152,26 @@ common:
   title: ''
   type: SignUp
   url: https://capslane.com/auth/login
+- group: commercial
+  href: https://artifacts.apis.io/capslane-com/terms/capslane-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capslane-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capslane-com/privacy/capslane-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capslane-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capslane-com/eligibility/capslane-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capslane-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/capslane-com/ai-preferences/capslane-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/capslane-com-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -161,6 +185,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Capslane provides a YouTube Transcript API that offers reliable fallback using AI to generate transcripts when captions are missing. It supports retrieving captions from public YouTube videos, automatic caption generation, and delivers results with timestamps, language selection, and structured segments. The service includes asynchronous job handling for longer videos, quota management, and a free tier of 50 requests. Documentation, integrations, pricing, and a playground are available on the site.
+finops:
+- has_sources: true
+  method: derived
+  name: capslane-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: capslane-com-finops
+  template: false
 image: https://capslane.com/og-capslane.png
 layout: provider
 modified: '2026-10-30'
@@ -173,12 +205,12 @@ overview: 'capslane-com publishes 1 API contract indexed on the [APIs.io](https:
   The capslane-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  capslane-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 13 more developer resources.'
+  capslane-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 17 more developer resources.'
 plans:
-- name: Capslane Com Plans Pricing
+- name: capslane-com Plans Pricing
   plan_count: 4
   slug: capslane-com-plans-pricing
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -194,23 +226,40 @@ rules:
   slug: capslane-com-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 50.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.07
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 49.8
+    artifact_dirs: 27
+    catalog_earned: 52.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 65.3
+    catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 50.2
-    developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 50.4
+    contract_quality: 54.7
+    developer_ergonomics: 40.5
+    discoverability: 64.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -225,22 +274,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/capslane-com/capslane-com-2026-11-03T123216.png
 security:
 - kind: authentication
-  name: Capslane Com Authentication
+  name: capslane-com Authentication
   slug: capslane-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Capslane Com Domain Security
+  name: capslane-com Domain Security
   slug: capslane-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: capslane-com

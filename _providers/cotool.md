@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cotool-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cotool/privacy/cotool-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cotool-privacy-policy.yml
 created: '2026-07-17'
 description: Cotool is an AI platform for the defensive security "blue team" — AI agents that scale detection, response, and threat hunting across an organization's security stack. Its three products, Detect, Respond, and Hunt, let teams author detections from natural-language descriptions, automate alert response and playbook execution with human-in-the-loop controls, and monitor threat intelligence for relevance and coverage gaps. Cotool's stated mission is to "scale defensive security with tokens," giving defenders machine-speed operational advantages instead of being limited by headcount, improving coverage and cutting mean-time-to-respond (MTTR). Cotool is a San Francisco company backed by Andreessen Horowitz (a16z), Y Combinator, WndrCo, and Homebrew. As of this profile it publishes a product and marketing site only — no public API, developer documentation, SDK, or MCP server was found.
 image: https://www.cotool.ai/images/og.jpg
@@ -98,13 +107,24 @@ network: true
 overview: 'Cotool is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Cybersecurity, Security Operations, and Threat Detection.
 
 
-  Cotool''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 8
+  Cotool''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 6
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 10.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.4
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,13 +132,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 9.4
   provenance:
     mcp: first-party
   regulatory:
@@ -126,9 +146,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

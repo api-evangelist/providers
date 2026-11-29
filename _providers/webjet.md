@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
@@ -486,6 +490,36 @@ common:
   title: ''
   type: Website
   url: https://www.airportrentals.com/
+- group: commercial
+  href: https://artifacts.apis.io/webjet/terms/webjet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webjet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webjet/privacy/webjet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webjet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webjet/compliance/webjet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/webjet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/webjet/eligibility/webjet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webjet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/webjet/ai-preferences/webjet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/webjet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/webjet/data-license/webjet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webjet-data-license.yml
 created: '2026-07-28'
 description: 'Webjet Group Limited (ASX: WJL) is the Australian consumer travel company created when Webjet Limited demerged in September 2024 — the B2C half, while the B2B WebBeds bed bank went to Web Travel Group (ASX: WEB). It operates Webjet OTA (webjet.com.au / webjet.co.nz), which the company describes as the number one online travel agency position in Australia and New Zealand; the GoSee vehicle-rental brands Airport Rentals and Motorhome Republic; and Trip Ninja, a travel-technology business selling flight-construction software to other travel platforms. Webjet sits downstream of airline distribution — it resells airline content sourced through GDS and NDC connections rather than owning inventory, and holds ATIA/ATAS accreditation A17325 with an IATA accredited agent entity (Webjet Marketing). Its API posture is honestly lopsided: the consumer brands publish no developer documentation and no public API at all (developer/api/docs subdomains do not resolve; www.webjet.com.au returns
   403 to non-browser clients), while the group''s only public API surface is Trip Ninja''s: the SmartFlights developer hub at devhub.tripninja.io, with eleven OpenAPI 3.0.0 documents rendered in-page, plus six further OpenAPI 3.0.0 documents published in Trip Ninja''s own GitHub organisation (trip-ninja-inc/trip_ninja_api_docs) covering flights core, pricing/booking/ ticketing, hotels, MSDP dynamic packaging and the v2 legacy surface. Seventeen specifications in all, and two Apache-2.0 client libraries on PyPI and NuGet. Docs are freely readable but access is zero self-serve: production use requires a commercial agreement, Trip Ninja-issued admin panel credentials, IP allow-listing and a certification pass, every API host returns 403 to a non-allow-listed IP, and no data-export operation is published.'
@@ -494,13 +528,13 @@ modified: '2026-10-06'
 name: Webjet
 nav: Providers
 network: true
-overview: 'Webjet publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Trip Ninja DataStream API, Book API, Booking API, and 16 more. Tagged areas include Travel, Australia, OTA, Aviation, and Booking.
+overview: 'Webjet publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Trip Ninja DataStream API, Book API, Booking API, and 16 more. Tagged areas include Travel, Australia, OTA, Aviation, and Booking.
 
 
   The Webjet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Webjet''s developer surface includes authentication, sandbox, API reference, getting-started guide, pricing, engineering blog, documentation, and 56 more developer resources.'
+  Webjet''s developer surface includes authentication, sandbox, API reference, getting-started guide, pricing, engineering blog, documentation, and 62 more developer resources.'
 random_paper: 17
 rate_limits:
 - limit_count: 1
@@ -520,10 +554,27 @@ rules:
     warn: 7
   slug: webjet-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.36
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 45.5
     catalog_earned_first_party: 8.0
     catalog_gap: 69.5
@@ -531,12 +582,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 45.6
+    contract_quality: 49.6
     developer_ergonomics: 35.1
     discoverability: 58.9
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -545,7 +596,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 38.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -561,9 +618,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

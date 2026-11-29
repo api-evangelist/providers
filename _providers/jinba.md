@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -64,6 +68,7 @@ apis:
   slug: jinba-execution-api
 - baseURL: https://toolbox-api.jinba.dev/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Explore API from Jinba — 2 operation(s) for explore.
   name: Jinba Explore API
   slug: jinba-explore-api
@@ -297,6 +302,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/jinba/compliance/jinba-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jinba-compliance.yml
 created: '2026-07-17'
 description: Jinba is an enterprise-grade platform for building, running, and deploying AI-powered workflows and agents using natural language. Business teams describe a process in plain language, refine it in a visual graph editor or a YAML manifest, and deploy it to production as an API or an MCP server. The product spans Jinba Flow (the workflow builder), Jinba App / App Neo (the execution and agent environment), and Jinba Toolbox (a centralized tool management and execution platform for AI agents that runs tools in isolated E2B or Daytona sandboxes). For developers, Jinba exposes two REST APIs — the Flow External API for invoking published workflows synchronously or asynchronously, and the Toolbox API for managing organizations, toolsets, tools, versions, runs, webhooks, and API keys — plus a TypeScript SDK, native Model Context Protocol (MCP) endpoints, webhooks with HMAC-signed payloads, and RFC 9457 error semantics. Jinba is SOC 2 Type 2 audited, supports SSO and RBAC, and offers
   on-premises or private-cloud (AWS/GCP/Azure) deployment. Founded by Shoya Matsumori and Takuya Norisugi; Y Combinator (Winter 2026).
@@ -310,14 +320,14 @@ modified: '2026-07-19'
 name: Jinba
 nav: Providers
 network: true
-overview: 'Jinba publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Credits API, Execution API, and 11 more. Tagged areas include Company, Artificial Intelligence, Agents, Workflow Automation, and Enterprise.
+overview: 'Jinba publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including API Keys API, Credits API, Execution API, and 11 more. Tagged areas include Company, Artificial Intelligence, Agents, Workflow Automation, and Enterprise.
 
 
   The Jinba catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Jinba''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, authentication, and 22 more developer resources.'
-random_paper: 12
+  Jinba''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, authentication, and 23 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -333,9 +343,26 @@ rules:
   slug: jinba-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -343,13 +370,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 24.4
+    contract_quality: 24.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 45.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -365,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

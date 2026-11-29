@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 1
@@ -497,6 +501,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dell-servers-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/dell-servers/terms/dell-servers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dell-servers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dell-servers/privacy/dell-servers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dell-servers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dell-servers/eligibility/dell-servers-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dell-servers-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dell-servers/ai-preferences/dell-servers-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dell-servers-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dell-servers/data-license/dell-servers-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dell-servers-data-license.yml
 created: '2024-01-01'
 description: APIs for managing and monitoring Dell PowerEdge servers and infrastructure, including the iDRAC Redfish out-of-band management interface, OpenManage Enterprise centralized console and its modular, power, support, and VMware integrations, telemetry streaming, the Lifecycle Controller, RACADM, and the legacy WSMan interface.
 finops:
@@ -595,18 +624,18 @@ modified: '2026-10-06'
 name: Dell Servers
 nav: Providers
 network: true
-overview: 'Dell Servers publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Alerts API, Application Settings API, and 24 more. Tagged areas include Hardware, Infrastructure, Management, Monitoring, and Servers.
+overview: 'Dell Servers publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Accounts API, Alerts API, Application Settings API, and 24 more. Tagged areas include Hardware, Infrastructure, Management, Monitoring, and Servers.
 
 
   The Dell Servers catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Dell Servers'' developer surface includes engineering blog, authentication, developer portal, getting-started guide, documentation, support, GitHub presence, and 38 more developer resources.'
+  Dell Servers'' developer surface includes engineering blog, authentication, developer portal, getting-started guide, documentation, support, GitHub presence, and 43 more developer resources.'
 plans:
 - name: Dell Servers Plans Pricing
   plan_count: 3
   slug: dell-servers-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Dell Servers Rate Limits
@@ -649,26 +678,48 @@ rules:
   slug: dell-servers-openmanage-enterprise-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: -2.28
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.51
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 58.8
-    developer_ergonomics: 56.0
-    discoverability: 57.1
-    operational_transparency: 23.7
+    contract_quality: 66.0
+    developer_ergonomics: 53.6
+    discoverability: 64.3
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 42.9
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     contracts:
@@ -682,8 +733,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

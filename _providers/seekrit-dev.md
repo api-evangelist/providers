@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: REST API for Seekrit secret management.
@@ -193,6 +197,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://seekrit.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/seekrit-dev/terms/seekrit-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seekrit-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seekrit-dev/privacy/seekrit-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seekrit-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seekrit-dev/eligibility/seekrit-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seekrit-dev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/seekrit-dev/data-license/seekrit-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seekrit-dev-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: The provider's documentation lists API endpoints but no public OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -281,8 +305,8 @@ overview: 'seekrit-dev is listed with 4 APIs on the [APIs.io](https://apis.io/) 
   The seekrit-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  seekrit-dev''s developer surface includes CLI, API reference, getting-started guide, documentation, pricing, engineering blog, and 23 more developer resources.'
-random_paper: 19
+  seekrit-dev''s developer surface includes CLI, API reference, getting-started guide, documentation, pricing, engineering blog, and 27 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -297,30 +321,41 @@ rules:
     warn: 2
   slug: seekrit-dev-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 42.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.75
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 25.0
-    developer_ergonomics: 36.2
-    discoverability: 80.0
-    operational_transparency: 13.2
+    contract_quality: 27.2
+    developer_ergonomics: 51.7
+    discoverability: 90.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.7
+  previous_composite: 45.7
   provenance:
     conformance: derived
     contracts:
@@ -335,27 +370,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/seekrit-dev/seekrit-dev-2026-11-03T142952.png
 security:
 - kind: domain-security
-  name: Seekrit Dev Domain Security
+  name: seekrit-dev Domain Security
   slug: seekrit-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Seekrit Dev Vulnerability Disclosure
+  name: seekrit-dev Vulnerability Disclosure
   slug: seekrit-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Seekrit Dev Trust Center
+  name: seekrit-dev Trust Center
   slug: seekrit-dev-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2
 slug: seekrit-dev
 tags:
 - Company

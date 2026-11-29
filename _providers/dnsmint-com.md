@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DNSMint turns an IP address into a stable hostname on a domain we operate, served by our authoritative DNS.
@@ -50,7 +53,7 @@ apis:
   description: DNSMint turns an IP address into a stable hostname on a domain we operate, served by our authoritative DNS. Register an IP with one call, point your ACME client at the hostname, and update the IP when
   name: DNSMint API API
   slug: dnsmint-api-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: design
   href: https://artifacts.apis.io/dnsmint-com/rules/dnsmint-com-rules.yml
@@ -188,6 +191,14 @@ common:
   url: https://dnsmint.com/
 created: '2026-11-05'
 description: DNSMint provides programmable DNS identities for machines, agents, and infrastructure. Your agent mints its own HTTPS endpoint on a dedicated domain with a single API call, eliminating the need for a registrar, zone configuration, or human intervention. This service enables automated, secure, and scalable DNS management for cloud-native applications and IoT devices, simplifying network operations and enhancing reliability.
+finops:
+- has_sources: true
+  method: derived
+  name: DNSMint Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dnsmint-com-finops
+  template: false
 image: https://dnsmint.com/og.png
 json_schemas:
 - name: CreateHostnameRequest
@@ -222,7 +233,7 @@ modified: '2026-11-05'
 name: DNSMint
 nav: Providers
 network: true
-overview: 'DNSMint publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include DNS, Automation, Infrastructure, and Cloud.
+overview: 'DNSMint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include DNS, Automation, Infrastructure, and Cloud.
 
 
   The DNSMint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -230,10 +241,10 @@ overview: 'DNSMint publishes 2 API contracts indexed on the [APIs.io](https://ap
 
   DNSMint''s developer surface includes changelog, authentication, pricing, getting-started guide, API reference, and 24 more developer resources.'
 plans:
-- name: Dnsmint Com Plans Pricing
+- name: DNSMint Plans Pricing
   plan_count: 2
   slug: dnsmint-com-plans-pricing
-random_paper: 1
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -249,21 +260,40 @@ rules:
   slug: dnsmint-com-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.3
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 65.8
+    artifact_dirs: 26
+    catalog_earned: 68.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 50.7
+    contract_quality: 60.3
     developer_ergonomics: 31.0
-    discoverability: 56.7
-    operational_transparency: 47.4
+    discoverability: 76.7
+    operational_transparency: 42.9
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -273,23 +303,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Dnsmint Com Authentication
+  name: DNSMint Authentication
   slug: dnsmint-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dnsmint Com Domain Security
+  name: DNSMint Domain Security
   slug: dnsmint-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dnsmint Com Vulnerability Disclosure
+  name: DNSMint Vulnerability Disclosure
   slug: dnsmint-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dnsmint-com

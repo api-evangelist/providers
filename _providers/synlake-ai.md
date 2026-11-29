@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 2
   human_in_the_loop: 0
-  name: Synlake Ai Agentic Access
-  operation_count: 16
+  name: synlake-ai Agentic Access
+  operation_count: 8
   slug: synlake-ai-agentic-access
-  summary_line: 16 operations · 8 acting
+  summary_line: 8 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.synlake.ai/api/v1
@@ -74,11 +79,17 @@ apis:
   slug: synlake-ai-infrastructure-api
 - baseURL: https://api.synlake.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Health and status
   name: synlake-ai System API
   slug: synlake-ai-system-api
-artifact_total: 21
+artifact_total: 24
 common:
+- group: agent
+  href: https://artifacts.apis.io/synlake-ai/mcp/synlake-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/synlake-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/synlake-ai/agentic-access/synlake-ai-agentic-access.yml
   title: ''
@@ -187,6 +198,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://synlake.ai/docs/quickstart.html
+- group: commercial
+  href: https://artifacts.apis.io/synlake-ai/terms/synlake-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/synlake-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/synlake-ai/privacy/synlake-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/synlake-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/synlake-ai/eligibility/synlake-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/synlake-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/synlake-ai/ai-preferences/synlake-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/synlake-ai-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -215,9 +246,18 @@ json_schemas:
 - name: EstimateResponse
   property_count: 8
   slug: synlake-ai-estimate-response
+- name: HealthResponse
+  property_count: 4
+  slug: synlake-ai-health-response
+- name: ProvidersResponse
+  property_count: 1
+  slug: synlake-ai-providers-response
 - name: QueryRequest
   property_count: 4
   slug: synlake-ai-query-request
+- name: RegisterResponse
+  property_count: 5
+  slug: synlake-ai-register-response
 - name: UsageResponse
   property_count: 9
   slug: synlake-ai-usage-response
@@ -234,14 +274,14 @@ modified: '2026-10-30'
 name: synlake-ai
 nav: Providers
 network: true
-overview: 'synlake-ai publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Billing API, Catalog API, and 3 more. Tagged areas include Company, Data Infrastructure, AI Agents, Cloud, and Terraform.
+overview: 'synlake-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Billing API, Catalog API, and 3 more. Tagged areas include Company, Data Infrastructure, AI Agents, Cloud, and Terraform.
 
 
   The synlake-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  synlake-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, and 19 more developer resources.'
-random_paper: 22
+  synlake-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, and 24 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -256,35 +296,52 @@ rules:
     warn: 1
   slug: synlake-ai-rules
 scopes:
-- name: Synlake Ai Scopes
+- name: synlake-ai Scopes
   scope_count: 0
   slug: synlake-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.66
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 39.8
-    discoverability: 73.2
-    operational_transparency: 2.6
+    contract_quality: 71.4
+    developer_ergonomics: 54.0
+    discoverability: 75.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.1
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,28 +350,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 6
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/synlake-ai/synlake-ai-2026-11-03T144244.png
 security:
 - kind: authentication
-  name: Synlake Ai Authentication
+  name: synlake-ai Authentication
   slug: synlake-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Synlake Ai Domain Security
+  name: synlake-ai Domain Security
   slug: synlake-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

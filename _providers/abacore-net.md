@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
-  name: Abacore Net Agentic Access
+  name: Abacore Agentic Access
   operation_count: 43
   slug: abacore-net-agentic-access
   summary_line: 43 operations · 21 acting · 2 human-in-the-loop
@@ -207,6 +211,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Abacore
+- group: other
+  href: https://artifacts.apis.io/abacore-net/privacy/abacore-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abacore-net-privacy-policy.yml
 created: '2026-10-31'
 description: Abacore delivers innovative digital solutions across AI, machine learning, cybersecurity, blockchain, IoT, and data center services. Based in Berlin, the company focuses on secure, intelligent, and scalable technologies for enterprises and governments, offering penetration testing, SOC implementation, smart contract development, decentralized finance, e‑government platforms, smart city IoT networks, and energy‑efficient data center design. Their mission is to drive digital transformation and build the future of connected, trustworthy systems.
 image: https://abacore.net/images/152x152/19747020/WhatsAppImage2025-10-06at21.53.13-kDYX7aoEBwS_bSI-0H0oAQ-jM5Ppz40D_CgINCQQzDDKA.png
@@ -220,14 +229,14 @@ modified: '2026-10-31'
 name: Abacore
 nav: Providers
 network: true
-overview: 'Abacore publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abacore Workspace API, AI API, Cabinet API, and 13 more. Tagged areas include Artificial Intelligence, Cybersecurity, Blockchain, IoT, and Data Center.
+overview: 'Abacore publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Abacore Workspace API, AI API, Cabinet API, and 13 more. Tagged areas include Artificial Intelligence, Cybersecurity, Blockchain, IoT, and Data Center.
 
 
   The Abacore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Abacore''s developer surface includes pricing and 15 more developer resources.'
-random_paper: 9
+  Abacore''s developer surface includes pricing and 16 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -242,28 +251,45 @@ rules:
     warn: 0
   slug: abacore-net-rules
 scopes:
-- name: Abacore Net Scopes
+- name: Abacore Scopes
   scope_count: 0
   slug: abacore-net-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.44
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 19.7
-    contract_quality: 37.5
+    contract_quality: 42.9
     developer_ergonomics: 6.4
-    discoverability: 66.1
-    operational_transparency: 2.6
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +298,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 28.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,21 +320,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Abacore Net Authentication
+  name: Abacore Authentication
   slug: abacore-net-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Abacore Net Domain Security
+  name: Abacore Domain Security
   slug: abacore-net-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

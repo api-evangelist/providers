@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 api_count: 21
 apis:
 - description: The CALC Labor Ceiling Rates tool is a pricing research tool located on buy.gsa.gov to support government acquisition professionals in services pricing business intelligence.
@@ -750,6 +754,21 @@ common:
   title: ''
   type: FinOps
   url: finops/general-services-administration-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/general-services-administration/terms/general-services-administration-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/general-services-administration-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/general-services-administration/privacy/general-services-administration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/general-services-administration-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/general-services-administration/data-license/general-services-administration-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/general-services-administration-data-license.yml
 created: '2024-12-03'
 description: The General Services Administration (GSA) provides workplaces by constructing, managing, and preserving government buildings and by leasing and managing commercial real estate. GSA acquisition solutions offer private sector professional services, equipment, supplies, and IT to government organizations and the military. GSA also promotes management best practices and efficient government operations through the development of governmentwide policies, including a broad portfolio of public APIs.
 finops:
@@ -770,18 +789,18 @@ modified: '2026-09-12'
 name: General Services Administration
 nav: Providers
 network: true
-overview: 'General Services Administration publishes 89 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action API, Admin API, Admin Group API, and 86 more. Tagged areas include Federal Government, Procurement, Acquisition, Open Data, and Government.
+overview: 'General Services Administration publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 89 APIs, including Action API, Admin API, Admin Group API, and 86 more. Tagged areas include Federal Government, Procurement, Acquisition, Open Data, and Government.
 
 
   The General Services Administration catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  General Services Administration''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 51 more developer resources.'
+  General Services Administration''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: General Services Administration Plans Pricing
   plan_count: 1
   slug: general-services-administration-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 8
   name: General Services Administration Rate Limits
@@ -801,9 +820,26 @@ rules:
   slug: general-services-administration-rules
 score:
   band: strong
-  composite: 58.1
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.3
+      facet: regulatory
+      mean: 13.3
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.41
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
@@ -811,18 +847,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 47.2
+    contract_quality: 51.4
     developer_ergonomics: 66.1
     discoverability: 61.7
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 58.1
+  previous_composite: 58.4
   provenance:
     conformance: first-party
     contracts:
@@ -838,8 +874,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

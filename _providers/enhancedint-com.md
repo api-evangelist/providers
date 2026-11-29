@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Enhancedint Com Agentic Access
+  name: enhancedint-com Agentic Access
   operation_count: 7
   slug: enhancedint-com-agentic-access
   summary_line: 7 operations · 4 acting
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://book.enhancedint.com/enhanced-intelligence
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent API from enhancedint-com — 6 operation(s) for agent.
   name: enhancedint-com Agent API
   slug: enhancedint-com-agent-api
@@ -60,6 +65,11 @@ apis:
   slug: enhancedint-com-mcp-api
 artifact_total: 8
 common:
+- group: agent
+  href: https://artifacts.apis.io/enhancedint-com/mcp/enhancedint-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/enhancedint-com-hosted-mcp.yml
 - group: auth
   title: ''
   type: Security
@@ -172,6 +182,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.enhancedint.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/enhancedint-com/terms/enhancedint-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enhancedint-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enhancedint-com/privacy/enhancedint-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enhancedint-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enhancedint-com/eligibility/enhancedint-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enhancedint-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/enhancedint-com/ai-preferences/enhancedint-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/enhancedint-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/enhancedint-com/data-license/enhancedint-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enhancedint-com-data-license.yml
 created: '2026-10-29'
 description: Enhanced Intelligence provides AI-powered websites and receptionist services for local businesses, enabling automated booking, pricing display, and phone call handling. Their platform integrates a Cortex app that consolidates client information, scheduling, and invoicing, while AI agents answer calls and guide customers through services. The company showcases case studies across industries such as mobile detailing and dog training, emphasizing AI-driven customer engagement and streamlined operations.
 image: https://www.enhancedint.com/og-image.png
@@ -180,14 +215,14 @@ modified: '2026-10-29'
 name: enhancedint-com
 nav: Providers
 network: true
-overview: 'enhancedint-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Agent API and MCP API. Tagged areas include Artificial Intelligence, Websites, Receptionist, Booking, and Local Business.
+overview: 'enhancedint-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Agent API and MCP API. Tagged areas include Artificial Intelligence, Websites, Receptionist, Booking, and Local Business.
 
 
   The enhancedint-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  enhancedint-com''s developer surface includes authentication, API reference, getting-started guide, support, engineering blog, and 19 more developer resources.'
-random_paper: 5
+  enhancedint-com''s developer surface includes authentication, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -202,30 +237,47 @@ rules:
     warn: 1
   slug: enhancedint-com-rules
 score:
-  band: thin
-  composite: 33.1
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 47.7
-    developer_ergonomics: 26.8
-    discoverability: 73.2
-    operational_transparency: 5.3
+    contract_quality: 53.7
+    developer_ergonomics: 39.9
+    discoverability: 85.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.0
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -234,32 +286,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/enhancedint-com/enhancedint-com-2026-11-03T131652.png
 security:
 - kind: authentication
-  name: Enhancedint Com Authentication
+  name: enhancedint-com Authentication
   slug: enhancedint-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Enhancedint Com Domain Security
+  name: enhancedint-com Domain Security
   slug: enhancedint-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Enhancedint Com Vulnerability Disclosure
+  name: enhancedint-com Vulnerability Disclosure
   slug: enhancedint-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

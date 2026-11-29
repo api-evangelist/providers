@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -157,10 +161,21 @@ overview: 'AI Arena is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   AI Arena''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, changelog, authentication, and 15 more developer resources.'
-random_paper: 22
+random_paper: 12
 score:
   band: thin
-  composite: 33.7
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 33.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.64
   coverage:
     artifact_dirs: 17
     catalog_earned: 27.0
@@ -172,11 +187,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 66.7
     discoverability: 58.3
-    operational_transparency: 42.1
-  previous_composite: 33.7
+    operational_transparency: 40.5
+  previous_composite: 34.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -186,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,15 +211,15 @@ score:
 screenshot: https://apis.io/screenshots/ai-arena/ai-arena-2026-07-25T195331.png
 security:
 - kind: authentication
-  name: Ai Arena Authentication
+  name: AI Arena Authentication
   slug: ai-arena-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Ai Arena Domain Security
+  name: AI Arena Domain Security
   slug: ai-arena-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ai Arena Vulnerability Disclosure
+  name: AI Arena Vulnerability Disclosure
   slug: ai-arena-vulnerability-disclosure
   summary_line: contact published
 slug: ai-arena

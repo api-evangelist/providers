@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read‑only public API for searching eSIM plans and retrieving catalog data.
@@ -44,6 +48,7 @@ apis:
   slug: aerocell-api
 - baseURL: https://aerocell.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Live country and multi-country travel eSIM searches from AeroCell (aerocell.app). Public and credential-free. Shared business logic with https://aerocell.app/mcp (Streamable HTTP). Purchases remain on
   name: 'AeroCell: Affordable eSIMs — Read-only API API'
   slug: aerocell-affordable-esims-read-only-api-api
@@ -146,6 +151,31 @@ common:
   title: ''
   type: Pricing
   url: https://aerocell.app/plans
+- group: commercial
+  href: https://artifacts.apis.io/aerocell-app/terms/aerocell-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aerocell-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aerocell-app/privacy/aerocell-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aerocell-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aerocell-app/eligibility/aerocell-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aerocell-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aerocell-app/ai-preferences/aerocell-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aerocell-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aerocell-app/data-license/aerocell-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aerocell-app-data-license.yml
 created: '2026-10-31'
 description: AeroCell provides affordable eSIM data plans for international travelers, covering over 190 countries. The service offers a digital catalogue of prepaid, data‑only eSIM plans with clear pricing, allowances, and validity periods. Users can compare plans, purchase, and instantly activate eSIMs on compatible devices without needing a physical SIM. AeroCell’s platform includes detailed methodology, support resources, and a blog with travel connectivity guides.
 image: https://aerocell.app/og-image
@@ -179,14 +209,14 @@ modified: '2026-10-31'
 name: AeroCell
 nav: Providers
 network: true
-overview: 'AeroCell publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including AeroCell: Affordable eSIMs — Read-only API API, and 1 more. Tagged areas include Travel, eSIM, Mobile Data, International, and Connectivity.
+overview: 'AeroCell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including AeroCell: Affordable eSIMs — Read-only API API, and 1 more. Tagged areas include Travel, eSIM, Mobile Data, International, and Connectivity.
 
 
   The AeroCell catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AeroCell''s developer surface includes documentation, engineering blog, support, pricing, and 17 more developer resources.'
-random_paper: 5
+  AeroCell''s developer surface includes documentation, engineering blog, support, pricing, and 22 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -202,28 +232,45 @@ rules:
   slug: aerocell-app-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 20.4
+      score: 10.8
+      weight: 0.15
+    base: 39.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.7
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 10.1
-    discoverability: 65.0
+    contract_quality: 60.3
+    developer_ergonomics: 18.5
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 33.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -233,17 +280,17 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Aerocell App Domain Security
+  name: AeroCell Domain Security
   slug: aerocell-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

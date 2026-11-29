@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 154
-  human_in_the_loop: 11
-  name: Arcnm Io Agentic Access
+- acting_count: 152
+  human_in_the_loop: 8
+  name: ARCNM Agentic Access
   operation_count: 245
   slug: arcnm-io-agentic-access
-  summary_line: 245 operations · 154 acting · 11 human-in-the-loop
+  summary_line: 245 operations · 152 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.arcnm.io/api/v1
@@ -134,8 +138,13 @@ apis:
   description: The uploads API from ARCNM — 10 operation(s) for uploads.
   name: ARCNM Uploads API
   slug: arcnm-io-uploads-api
-artifact_total: 31
+artifact_total: 91
 common:
+- group: other
+  href: https://artifacts.apis.io/arcnm-io/capabilities/arcnm-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/arcnm-io-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/arcnm-io/well-known/arcnm-io-n8n-security.txt
   title: ''
@@ -210,11 +219,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/arcnm-io-omr-security.txt
-- group: auth
-  href: https://artifacts.apis.io/arcnm-io/well-known/arcnm-io-chatgpt-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/arcnm-io-chatgpt-security.txt
 - group: agent
   href: https://artifacts.apis.io/arcnm-io/well-known/arcnm-io-well-known.yml
   title: ''
@@ -284,10 +288,41 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/arcnm
+- group: commercial
+  href: https://artifacts.apis.io/arcnm-io/terms/arcnm-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arcnm-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arcnm-io/privacy/arcnm-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arcnm-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arcnm-io/eligibility/arcnm-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arcnm-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arcnm-io/ai-preferences/arcnm-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arcnm-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arcnm-io/data-license/arcnm-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arcnm-io-data-license.yml
 created: '2026-11-01'
 description: ARCNM (legal name rattle mng GmbH) provides physics‑first should‑cost calculations for manufactured parts. By uploading a STEP model or CAD drawing the service extracts features, simulates process planning, and returns detailed cost breakdowns across lot sizes. It combines physics‑based manufacturing simulation with AI‑driven drawing interpretation, delivering auditable cost data for CNC milling, turning, sheet‑metal, additive manufacturing and more. The platform offers a REST API and MCP server for integration with ERP, PLM, and quoting workflows.
 image: https://arcnm.io/web-app-manifest-512x512.png
 json_schemas:
+- name: MessageResponse
+  property_count: 1
+  slug: arcnm-io-app-routes-subcontractors-message-response
+- name: Body_datasets-upload_dataset
+  property_count: 1
+  slug: arcnm-io-body-datasets-upload-dataset
 - name: CalculationCreate
   property_count: 20
   slug: arcnm-io-calculation-create
@@ -297,15 +332,189 @@ json_schemas:
 - name: CalculationTuningUpdate
   property_count: 34
   slug: arcnm-io-calculation-tuning-update
+- name: CalibrationEnvironmentReportResult
+  property_count: 8
+  slug: arcnm-io-calibration-environment-report-result
+- name: CalibrationImportCreate
+  property_count: 4
+  slug: arcnm-io-calibration-import-create
+- name: CalibrationImportCreated
+  property_count: 13
+  slug: arcnm-io-calibration-import-created
+- name: CalibrationImportPriceResult
+  property_count: 9
+  slug: arcnm-io-calibration-import-price-result
+- name: CalibrationImportStatusPublic
+  property_count: 12
+  slug: arcnm-io-calibration-import-status-public
+- name: CalibrationResult
+  property_count: 41
+  slug: arcnm-io-calibration-result
+- name: CuttingToolCreate
+  property_count: 14
+  slug: arcnm-io-cutting-tool-create
+- name: CuttingToolPublic
+  property_count: 25
+  slug: arcnm-io-cutting-tool-public
+- name: DatasetAttach
+  property_count: 4
+  slug: arcnm-io-dataset-attach
+- name: DetachMessage
+  property_count: 1
+  slug: arcnm-io-detach-message
+- name: DrawingUrl
+  property_count: 3
+  slug: arcnm-io-drawing-url
 - name: EnvironmentDetail
   property_count: 45
   slug: arcnm-io-environment-detail
 - name: EnvironmentEconomicsUpdate
   property_count: 24
   slug: arcnm-io-environment-economics-update
+- name: FacesUrl
+  property_count: 3
+  slug: arcnm-io-faces-url
+- name: FolderSummaryPublic
+  property_count: 9
+  slug: arcnm-io-folder-summary-public
+- name: ImportReportPublic
+  property_count: 8
+  slug: arcnm-io-import-report-public
+- name: LibraryEntryPublic
+  property_count: 15
+  slug: arcnm-io-library-entry-public
+- name: LibraryEntryUpdate
+  property_count: 9
+  slug: arcnm-io-library-entry-update
+- name: LibraryUsageRow
+  property_count: 2
+  slug: arcnm-io-library-usage-row
+- name: MachineImportRequest
+  property_count: 2
+  slug: arcnm-io-machine-import-request
+- name: MachineLibraryEntryCreate
+  property_count: 12
+  slug: arcnm-io-machine-library-entry-create
+- name: MachinePatch
+  property_count: 9
+  slug: arcnm-io-machine-patch
+- name: MachinePublic
+  property_count: 17
+  slug: arcnm-io-machine-public
+- name: MachineUsage
+  property_count: 3
+  slug: arcnm-io-machine-usage
+- name: MaterialGradePublic
+  property_count: 18
+  slug: arcnm-io-material-grade-public
+- name: MovePartsRequest
+  property_count: 2
+  slug: arcnm-io-move-parts-request
+- name: MovePartsResult
+  property_count: 3
+  slug: arcnm-io-move-parts-result
+- name: NestLayoutCheck
+  property_count: 10
+  slug: arcnm-io-nest-layout-check
+- name: NestRevisionDetail
+  property_count: 12
+  slug: arcnm-io-nest-revision-detail
+- name: NestRunDetail
+  property_count: 26
+  slug: arcnm-io-nest-run-detail
+- name: NestRunSummary
+  property_count: 19
+  slug: arcnm-io-nest-run-summary
+- name: NestSavingsTotal
+  property_count: 12
+  slug: arcnm-io-nest-savings-total
+- name: NestingPotential
+  property_count: 9
+  slug: arcnm-io-nesting-potential
+- name: OrgMaterialGradeCreate
+  property_count: 7
+  slug: arcnm-io-org-material-grade-create
+- name: OrgMaterialGradeUpdate
+  property_count: 6
+  slug: arcnm-io-org-material-grade-update
+- name: OrgMaterialOverridePublic
+  property_count: 10
+  slug: arcnm-io-org-material-override-public
+- name: PartCreate
+  property_count: 11
+  slug: arcnm-io-part-create
+- name: PartFolderCreate
+  property_count: 2
+  slug: arcnm-io-part-folder-create
+- name: PartFolderPublic
+  property_count: 6
+  slug: arcnm-io-part-folder-public
+- name: PartFolderUpdate
+  property_count: 2
+  slug: arcnm-io-part-folder-update
+- name: PartPreviewUrl
+  property_count: 5
+  slug: arcnm-io-part-preview-url
+- name: PartPublic
+  property_count: 15
+  slug: arcnm-io-part-public
+- name: PartRevisionDatasetPublic
+  property_count: 11
+  slug: arcnm-io-part-revision-dataset-public
+- name: PartRevisionDatasetUpdate
+  property_count: 2
+  slug: arcnm-io-part-revision-dataset-update
+- name: PartRevisionPublic
+  property_count: 7
+  slug: arcnm-io-part-revision-public
+- name: PartUpdate
+  property_count: 10
+  slug: arcnm-io-part-update
+- name: PartsListPublic
+  property_count: 5
+  slug: arcnm-io-parts-list-public
+- name: PresetSuppressionRequest
+  property_count: 1
+  slug: arcnm-io-preset-suppression-request
+- name: RateCalculatorResult
+  property_count: 10
+  slug: arcnm-io-rate-calculator-result
+- name: RemnantCreate
+  property_count: 7
+  slug: arcnm-io-remnant-create
+- name: RemnantPublic
+  property_count: 13
+  slug: arcnm-io-remnant-public
+- name: RemnantScrap
+  property_count: 1
+  slug: arcnm-io-remnant-scrap
+- name: StockFormatPublic
+  property_count: 17
+  slug: arcnm-io-stock-format-public
+- name: SubcontractorCreate
+  property_count: 6
+  slug: arcnm-io-subcontractor-create
+- name: SubcontractorPublic
+  property_count: 11
+  slug: arcnm-io-subcontractor-public
+- name: SubcontractorUpdate
+  property_count: 6
+  slug: arcnm-io-subcontractor-update
+- name: ToolCatalogueItemPublic
+  property_count: 22
+  slug: arcnm-io-tool-catalogue-item-public
+- name: ToolImportRequest
+  property_count: 2
+  slug: arcnm-io-tool-import-request
 - name: UploadAndQuoteJSON
   property_count: 30
   slug: arcnm-io-upload-and-quote-json
+- name: VDI3258Inputs
+  property_count: 16
+  slug: arcnm-io-vdi3258-inputs
+- name: WorkpieceMaterialGroupPublic
+  property_count: 11
+  slug: arcnm-io-workpiece-material-group-public
 jsonld:
 - class_count: 120
   name: Arcnm Io Context
@@ -316,17 +525,17 @@ modified: '2026-11-01'
 name: ARCNM
 nav: Providers
 network: true
-overview: 'ARCNM publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calculations API, Calibration API, Datasets API, and 14 more. Tagged areas include Manufacturing, Costing, CAD, and Engineering.
+overview: 'ARCNM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Calculations API, Calibration API, Datasets API, and 14 more. Tagged areas include Manufacturing, Costing, CAD, and Engineering.
 
 
   The ARCNM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ARCNM''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
-random_paper: 22
+  ARCNM''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, pricing, and 30 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 4
-  name: Arcnm Io Rate Limits
+  name: ARCNM Rate Limits
   slug: arcnm-io-rate-limits
 rules:
 - authorship: generated
@@ -342,29 +551,52 @@ rules:
     warn: 10
   slug: arcnm-io-rules
 scopes:
-- name: Arcnm Io Scopes
+- name: ARCNM Scopes
   scope_count: 0
   slug: arcnm-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 42.8
+  band: exemplar
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 53.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.64
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 52.8
-    developer_ergonomics: 42.1
-    discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 53.6
+    contract_quality: 61.6
+    developer_ergonomics: 61.2
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,25 +612,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 100.0
 security:
 - kind: authentication
-  name: Arcnm Io Authentication
+  name: ARCNM Authentication
   slug: arcnm-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Arcnm Io Domain Security
+  name: ARCNM Domain Security
   slug: arcnm-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arcnm Io Vulnerability Disclosure
+  name: ARCNM Vulnerability Disclosure
   slug: arcnm-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: arcnm-io

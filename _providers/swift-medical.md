@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/swift-medical-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/swift-medical/privacy/swift-medical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/swift-medical-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/swift-medical/compliance/swift-medical-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/swift-medical-compliance.yml
 created: '2026-07-17'
 description: Swift Medical develops AI-powered wound and skin care management software for healthcare organizations across acute, post-acute, home health, and hospice settings. Its flagship Skin & Wound app captures calibrated wound images on mobile devices, applies computer-vision tissue analytics and auto-tracing to measure and classify wounds, and coordinates care through longitudinal documentation backed by the company's database of more than 32 million wound images. The platform emphasizes secure, compliant handling of protected health information (SOC 2 Type 2, encryption in transit and at rest, role-based access, MFA) and single sign-on via Okta and Microsoft. Swift Medical does not currently publish a public developer API or developer portal; integration is handled through direct engagement and enterprise SSO/EHR arrangements. This profile was surfaced as a portfolio company of DCVC and enriched by the API Evangelist pipeline.
 image: https://swiftmedical.com/wp-content/themes/swift-medical/assets/img/logo.svg
@@ -89,13 +103,24 @@ network: true
 overview: 'Swift Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Wound Care, and Medical Imaging.
 
 
-  Swift Medical''s developer surface includes engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 1
+  Swift Medical''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 15.5
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 12.1
+      score: 10.3
+      weight: 0.15
+    base: 15.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.58
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,13 +128,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 15.5
+    operational_transparency: 4.8
+  previous_composite: 15.6
   provenance:
     conformance: first-party
   regulatory:
@@ -117,9 +142,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

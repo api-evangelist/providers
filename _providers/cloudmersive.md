@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 0
+- acting_count: 534
+  human_in_the_loop: 4
   name: Cloudmersive Agentic Access
-  operation_count: 13
+  operation_count: 644
   slug: cloudmersive-agentic-access
-  summary_line: 13 operations · 12 acting
+  summary_line: 644 operations · 534 acting · 4 human-in-the-loop
 api_count: 20
 apis:
 - baseURL: https://api.cloudmersive.com
@@ -329,11 +333,6 @@ apis:
   slug: cloudmersive-postaggerstring-api
 - baseURL: https://api.cloudmersive.com
   baseurl_source: declared
-  description: 'Recognize operations of the Cloudmersive Image Recognition and Processing API — 11 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header (merged with the same '
-  name: Cloudmersive Recognize API
-  slug: cloudmersive-recognize-api
-- baseURL: https://api.cloudmersive.com
-  baseurl_source: declared
   description: Redact operations of the Cloudmersive Data Loss Prevention (DLP) API — 6 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header. One Cloudmersive API key grants
   name: Cloudmersive Redact API
   slug: cloudmersive-redact-api
@@ -367,8 +366,8 @@ apis:
   description: Segmentation operations of the Cloudmersive Natural Language Processing (NLP) API v2 — 2 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header. One Cloudmersiv
   name: Cloudmersive Segmentation API
   slug: cloudmersive-segmentation-api
-- baseURL: https://api.cloudmersive.com
-  baseurl_source: declared
+- baseURL: https://node24.cloudmersive.com
+  baseurl_source: contract
   description: Spam Detection operations of the Cloudmersive Spam Detection API — 5 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header. One Cloudmersive API key grants acc
   name: Cloudmersive Spam Detection API
   slug: cloudmersive-spamdetection-api
@@ -382,11 +381,6 @@ apis:
   description: 'Split Document operations of the Cloudmersive Document and Data Conversion API — 9 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header. One Cloudmersive API '
   name: Cloudmersive Split Document API
   slug: cloudmersive-splitdocument-api
-- baseURL: https://api.cloudmersive.com
-  baseurl_source: declared
-  description: 'Tasks Batch Job operations of the Cloudmersive Data Loss Prevention (DLP) API — 20 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header (merged with the same '
-  name: Cloudmersive Tasks Batch Job API
-  slug: cloudmersive-tasksbatchjob-api
 - baseURL: https://api.cloudmersive.com
   baseurl_source: declared
   description: Text Generation operations of the Cloudmersive Image Recognition and Processing API — 1 operation(s) served from https://api.cloudmersive.com and authenticated with the Apikey header. One Cloudmersive
@@ -462,11 +456,21 @@ apis:
   description: The Phone Number API from Cloudmersive — 1 operation(s) for phone number.
   name: Cloudmersive Phone Number API
   slug: cloudmersive-phone-number-api
+- baseURL: https://api.cloudmersive.com
+  baseurl_source: declared
+  description: The Recognize API from Cloudmersive — 11 operation(s) for recognize.
+  name: Cloudmersive Recognize API
+  slug: cloudmersive-recognize-api
 - baseURL: https://testapi.cloudmersive.com
   baseurl_source: declared
   description: The Spell Check API from Cloudmersive — 8 operation(s) for spell check.
   name: Cloudmersive Spell Check API
   slug: cloudmersive-spell-check-api
+- baseURL: https://api.cloudmersive.com
+  baseurl_source: declared
+  description: The TasksBatchJob API from Cloudmersive — 20 operation(s) for tasksbatchjob.
+  name: Cloudmersive Tasks Batch Job API
+  slug: cloudmersive-tasksbatchjob-api
 artifact_total: 349
 collections:
 - collection_type: open
@@ -673,15 +677,35 @@ common:
   title: ''
   type: DataResidency
   url: https://cloudmersive.com/regions
+- group: commercial
+  href: https://artifacts.apis.io/cloudmersive/terms/cloudmersive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudmersive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudmersive/privacy/cloudmersive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudmersive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudmersive/eligibility/cloudmersive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudmersive-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudmersive/data-license/cloudmersive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudmersive-data-license.yml
 created: '2024-11-13'
 description: Cloudmersive, LLC (Pleasanton, California) sells a portfolio of stateless utility APIs — virus and multi-threat scanning, content disarm and reconstruction (CDR), spam, phishing and fraud detection, data loss prevention (DLP), document and data conversion (320 operations), Document AI, OCR, image recognition, NLP (v1 and v2), speech, video, barcode, validation, currency and security threat detection — all served from https://api.cloudmersive.com behind a single Apikey header, with one API key covering every API. Every API publishes a Swagger 2.0 document through the api-console.cloudmersive.com Swagger UI (21 listed) and stable URLs on api.cloudmersive.com; SDKs are published to npm, PyPI, NuGet, RubyGems, Packagist, JitPack and GitHub (Apex, Go, C++), with Zapier, Power Automate, Logic Apps, Mendix, MuleSoft and Drupal connectors. The free tier is 600 calls a month with no expiration; paid tiers run from $19.99 to $499.99 a month plus managed single-tenant instances and a self-hosted
   Private Cloud.
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Cloudmersive Finops
-  primary_unit: subscription-month
-  service_category: Developer Tools / API
+  primary_unit: subscription
+  service_category: ''
   slug: cloudmersive-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cloudmersive.png
@@ -1450,18 +1474,18 @@ modified: '2026-11-05'
 name: Cloudmersive
 nav: Providers
 network: true
-overview: 'Cloudmersive publishes 83 API contracts indexed on the [APIs.io](https://apis.io/) network, including Image Ocr API, Pdf Ocr API, Preprocessing API, and 80 more. Tagged areas include Barcodes, Conversion, Documents, Image Recognition, and Natural-Language.
+overview: 'Cloudmersive publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 83 APIs, including Image Ocr API, Pdf Ocr API, Preprocessing API, and 80 more. Tagged areas include Barcodes, Conversion, Documents, Image Recognition, and Natural-Language.
 
 
   The Cloudmersive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cloudmersive''s developer surface includes changelog, authentication, developer console, API reference, documentation, engineering blog, pricing, and 36 more developer resources.'
+  Cloudmersive''s developer surface includes changelog, authentication, developer console, API reference, documentation, engineering blog, pricing, and 40 more developer resources.'
 plans:
 - name: Cloudmersive Plans Pricing
   plan_count: 12
   slug: cloudmersive-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 25
   name: Cloudmersive Rate Limits
@@ -1481,30 +1505,53 @@ rules:
   slug: cloudmersive-rules
 score:
   band: strong
-  composite: 66.2
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.07
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 34.3
+  delta: -0.9
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 33.3
-    contract_quality: 56.5
+    contract_quality: 57.0
     developer_ergonomics: 66.1
     discoverability: 62.5
-    operational_transparency: 76.3
-  previous_composite: 31.9
+    operational_transparency: 71.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 87.1
+      callable: 83.3
       derived: 0
-      marker_coverage: 90.8
+      marker_coverage: 0.0
       total: 87
     mcp: derived
     skills: derived
@@ -1514,9 +1561,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

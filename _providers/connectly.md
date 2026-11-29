@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -179,6 +183,31 @@ common:
   title: ''
   type: Website
   url: https://www.connectly.ai
+- group: commercial
+  href: https://artifacts.apis.io/connectly/terms/connectly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/connectly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/connectly/privacy/connectly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/connectly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/connectly/compliance/connectly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/connectly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/connectly/eligibility/connectly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/connectly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/connectly/data-license/connectly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/connectly-data-license.yml
 coverage:
   checked: '2026-10-10'
   detail: Connectly provides public documentation but no machine‑readable OpenAPI, GraphQL, AsyncAPI, or other contract was found.
@@ -233,12 +262,12 @@ overview: 'Connectly is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Connectly catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Connectly''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
+  Connectly''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, documentation, and 25 more developer resources.'
 plans:
 - name: Connectly Plans Pricing
   plan_count: 1
   slug: connectly-plans-pricing
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -253,24 +282,41 @@ rules:
     warn: 1
   slug: connectly-rules
 score:
-  band: thin
-  composite: 35.7
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.07
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 34.1
-    developer_ergonomics: 31.0
+    contract_quality: 35.1
+    developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 44.1
+    operational_transparency: 7.1
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -289,10 +335,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

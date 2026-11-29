@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Mytomorrows Agentic Access
+  name: myTomorrows Agentic Access
   operation_count: 42
   slug: mytomorrows-agentic-access
   summary_line: 42 operations · 31 acting
@@ -223,6 +227,26 @@ common:
   title: ''
   type: SignUp
   url: https://mytomorrows.com/enterprise/api-beta-program/
+- group: commercial
+  href: https://artifacts.apis.io/mytomorrows/terms/mytomorrows-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mytomorrows-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mytomorrows/privacy/mytomorrows-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mytomorrows-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mytomorrows/eligibility/mytomorrows-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mytomorrows-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mytomorrows/data-license/mytomorrows-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mytomorrows-data-license.yml
 created: '2026-07-17'
 description: myTomorrows is a healthcare technology platform that helps patients and healthcare professionals discover and access clinical trials and expanded-access (pre-approval) treatment options, and helps biopharma companies run and manage expanded-access programs (EAPs), collect real-world data, and recruit trial patients. Founded in 2012 by Dr. Ronald Brus, the company operates in roughly 50 countries. Its Trial Search AI product is backed by a FastAPI "Enterprise Search API" that generates Trial Search Reports (TSR), resolves conditions, and searches studies. This profile was surfaced as a portfolio company of Balderton Capital and enriched by the API Evangelist pipeline from a harvested OpenAPI and public trust surface.
 image: https://mytomorrows.com/favicon.png
@@ -231,13 +255,13 @@ modified: '2026-07-20'
 name: myTomorrows
 nav: Providers
 network: true
-overview: 'myTomorrows publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Legacy GraphQL Proxy API, Public API, System API, and 9 more. Tagged areas include Company, Healthcare, Clinical Trials, Expanded Access, and Pharmaceuticals.
+overview: 'myTomorrows publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Legacy GraphQL Proxy API, Public API, System API, and 9 more. Tagged areas include Company, Healthcare, Clinical Trials, Expanded Access, and Pharmaceuticals.
 
 
   The myTomorrows catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  myTomorrows'' developer surface includes engineering blog, signup flow, and 20 more developer resources.'
+  myTomorrows'' developer surface includes engineering blog, signup flow, and 24 more developer resources.'
 random_paper: 2
 rules:
 - authorship: generated
@@ -254,23 +278,40 @@ rules:
   slug: mytomorrows-rules
 score:
   band: thin
-  composite: 37.5
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.23
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 40.2
+    contract_quality: 46.0
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 36.5
+    operational_transparency: 4.8
+  previous_composite: 39.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +333,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/mytomorrows/mytomorrows-2026-08-07T184546.png
 security:
 - kind: domain-security
-  name: Mytomorrows Domain Security
+  name: myTomorrows Domain Security
   slug: mytomorrows-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mytomorrows Trust Center
+  name: myTomorrows Trust Center
   slug: mytomorrows-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR
 skill_count: 1

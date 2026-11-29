@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -427,7 +431,7 @@ modified: '2026-06-13'
 name: Orbit
 nav: Providers
 network: true
-overview: 'Orbit publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Activity Types API, Members API, and 6 more. Tagged areas include Developer Relations, Community Intelligence, DevRel, Community Management, and Member Tracking.
+overview: 'Orbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Activities API, Activity Types API, Members API, and 6 more. Tagged areas include Developer Relations, Community Intelligence, Dev Rel, Community Management, and Member Tracking.
 
 
   The Orbit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -438,7 +442,7 @@ plans:
 - name: Orbit Plans Pricing
   plan_count: 3
   slug: orbit-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Orbit Rate Limits
@@ -505,9 +509,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -536,7 +540,7 @@ slug: orbit
 tags:
 - Developer Relations
 - Community Intelligence
-- DevRel
+- Dev Rel
 - Community Management
 - Member Tracking
 - Community Analytics

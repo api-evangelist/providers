@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -64,31 +68,64 @@ apis:
   baseurl_source: declared
   description: The CDR by Customer Message Id API from Tata Communications — 1 operation(s) for cdr by customer message id.
   name: Tata Communications CDR by Customer Message Id API
+  phrasing_intents:
+  - id: cdr_by_messageId
+    intent: Get message logs for a message ID
+    question: What was the delivery status of the message my customer sent?
+  phrasing_ops: 1
   slug: tata-communications-cdr-by-customer-message-id-api
 - baseURL: https://move-external-apim-prod.azure-api.net
   baseurl_source: declared
   description: The Destination API from Tata Communications — 1 operation(s) for destination.
   name: Tata Communications Destination API
+  phrasing_intents:
+  - id: getdestination
+    intent: Look up a mobile network destination
+    question: Which MCC and MNC combinations can I send to?
+  phrasing_ops: 1
   slug: tata-communications-destination-api
 - baseURL: https://move-external-apim-prod.azure-api.net
   baseurl_source: declared
   description: The Number Intelligence API from Tata Communications — 2 operation(s) for number intelligence.
   name: Tata Communications Number Intelligence API
+  phrasing_intents:
+  - id: numberLookupDetails
+    intent: Look up routing details for a number
+    question: Is a given number a mobile or fixed line?
+  - id: numberLookupRecords
+    intent: List my number lookup history
+    question: What numbers have I looked up in the last 180 days?
+  phrasing_ops: 2
   slug: tata-communications-number-intelligence-api
 - baseURL: https://move-external-apim-prod.azure-api.net
   baseurl_source: declared
   description: The Report API from Tata Communications — 1 operation(s) for report.
   name: Tata Communications Report API
+  phrasing_intents:
+  - id: getreport
+    intent: Get an account administration report
+    question: How do I pull the account administration report for an account?
+  phrasing_ops: 1
   slug: tata-communications-report-api
 - baseURL: https://move-external-apim-prod.azure-api.net
   baseurl_source: declared
   description: The TOP 25 CDR by account Id & Time Frame API from Tata Communications — 1 operation(s) for top 25 cdr by account id & time frame.
   name: Tata Communications TOP 25 CDR by account Id & Time Frame API
+  phrasing_intents:
+  - id: top_25_cdr
+    intent: Get the top 25 CDRs for an account
+    question: What was the top 25 most expensive SMS messages for my account last month?
+  phrasing_ops: 1
   slug: tata-communications-top-25-cdr-by-account-id-time-frame-api
 - baseURL: https://move-external-apim-prod.azure-api.net
   baseurl_source: declared
   description: The Sender ID API from Tata Communications — 1 operation(s) for sender id.
   name: Tata Communications Sender ID API
+  phrasing_intents:
+  - id: postsenderId
+    intent: Register a sender ID
+    question: How do I register my sender ID with the Mobile Messaging Exchange?
+  phrasing_ops: 1
   slug: tata-communications-sender-id-api
 artifact_total: 26
 asyncapis:
@@ -328,6 +365,36 @@ common:
   title: ''
   type: Login
   url: https://developer.tatacommunications.com/login
+- group: commercial
+  href: https://artifacts.apis.io/tata-communications/terms/tata-communications-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tata-communications-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tata-communications/privacy/tata-communications-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tata-communications-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tata-communications/compliance/tata-communications-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tata-communications-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tata-communications/eligibility/tata-communications-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tata-communications-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tata-communications/ai-preferences/tata-communications-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tata-communications-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tata-communications/data-license/tata-communications-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tata-communications-data-license.yml
 coverage:
   detail: API specifications are gated behind sign‑in on the MOVE Azure API Management portal.
   evidence:
@@ -364,18 +431,18 @@ modified: '2026-10-06'
 name: Tata Communications
 nav: Providers
 network: true
-overview: 'Tata Communications publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including CDR by Customer Message Id API, Destination API, Number Intelligence API, and 6 more. Tagged areas include Telecommunications, India, Wholesale Carrier, CPaaS, and Messaging.
+overview: 'Tata Communications publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including CDR by Customer Message Id API, Destination API, Number Intelligence API, and 6 more. Tagged areas include Telecommunications, India, Wholesale Carrier, CPaaS, and Messaging.
 
 
   The Tata Communications catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Tata Communications'' developer surface includes changelog, getting-started guide, authentication, code examples, sandbox, documentation, signup flow, and 42 more developer resources.'
+  Tata Communications'' developer surface includes changelog, getting-started guide, authentication, code examples, sandbox, documentation, signup flow, and 48 more developer resources.'
 plans:
 - name: Tata Communications Plans Pricing
   plan_count: 0
   slug: tata-communications-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -390,23 +457,40 @@ rules:
     warn: 1
   slug: tata-communications-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.45
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 59.2
     catalog_earned_first_party: 0.0
     catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 50.8
-    developer_ergonomics: 60.1
-    discoverability: 80.4
-    operational_transparency: 23.7
+    contract_quality: 51.0
+    developer_ergonomics: 66.1
+    discoverability: 82.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -414,7 +498,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 56.0
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -431,8 +515,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

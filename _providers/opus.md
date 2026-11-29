@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
-  human_in_the_loop: 13
+  human_in_the_loop: 0
   name: Opus Agentic Access
   operation_count: 22
   slug: opus-agentic-access
-  summary_line: 22 operations · 13 acting · 13 human-in-the-loop
+  summary_line: 22 operations · 13 acting
 api_count: 1
 apis:
 - baseURL: https://api.opus.pro
@@ -329,6 +333,31 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/opus-ai-catalog.yml
+- group: commercial
+  href: https://artifacts.apis.io/opus/terms/opus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opus/privacy/opus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opus/eligibility/opus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opus/ai-preferences/opus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/opus/data-license/opus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opus-data-license.yml
 created: '2026-07-17'
 description: OpusClip (Opus) is an AI video platform that turns long-form videos into short-form, viral clips and publishes them to social platforms. The OpusClip API lets developers submit a source video by URL or upload, create a clipping project, tune curation/import/render preferences, apply brand templates, retrieve exportable clips and transcripts, organize clips into collections, run censor and generative thumbnail jobs, and generate, publish, or schedule social posts to connected accounts. The API is REST over JSON at https://api.opus.pro, authenticated with a bearer API key, with HMAC-signed webhooks, page-based pagination, and a hosted MCP server plus an Agent Skill for agent-native access. API access is available on the Pro (Beta), Max, and Business plans.
 finops:
@@ -349,13 +378,13 @@ modified: '2026-07-20'
 name: Opus
 nav: Providers
 network: true
-overview: 'Opus publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand Templates API, Censor Jobs API, Clip Project API, and 6 more. Tagged areas include Company, Frontier Tech, Video, Artificial Intelligence, and Video Editing.
+overview: 'Opus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Brand Templates API, Censor Jobs API, Clip Project API, and 6 more. Tagged areas include Company, Frontier Tech, Video, Artificial Intelligence, and Video Editing.
 
 
   The Opus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Opus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
+  Opus'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Opus Plans Pricing
   plan_count: 4
@@ -363,7 +392,7 @@ plans:
 - name: Opus Price Estimates
   plan_count: 0
   slug: opus-price-estimates
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -379,9 +408,26 @@ rules:
   slug: opus-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.7
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -389,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 44.0
+    contract_quality: 45.3
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 57.3
+    operational_transparency: 33.3
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,8 +462,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

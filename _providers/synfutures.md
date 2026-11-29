@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
-  name: Synfutures Agentic Access
+  name: SynFutures Agentic Access
   operation_count: 43
   slug: synfutures-agentic-access
   summary_line: 43 operations · 22 acting · 1 human-in-the-loop
@@ -99,6 +103,11 @@ collections:
   name: SynFutures RWA Trading Cash Stock API
   slug: open-synfutures-stock-api
 common:
+- group: other
+  href: https://artifacts.apis.io/synfutures/capabilities/synfutures-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/synfutures-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -214,17 +223,17 @@ modified: '2026-10-06'
 name: SynFutures
 nav: Providers
 network: true
-overview: 'SynFutures publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cash API, Market Data API, One Click API, and 3 more. Tagged areas include Company, Cryptocurrency, DeFi, Trading, and Derivatives.
+overview: 'SynFutures publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Cash API, Market Data API, One Click API, and 3 more. Tagged areas include Company, Cryptocurrency, DeFi, Trading, and Derivatives.
 
 
   The SynFutures catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SynFutures'' developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, and 18 more developer resources.'
-random_paper: 0
+  SynFutures'' developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, and 19 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Synfutures Rate Limits
+  name: SynFutures Rate Limits
   slug: synfutures-rate-limits
 rules:
 - authorship: generated
@@ -241,9 +250,26 @@ rules:
   slug: synfutures-rules
 score:
   band: thin
-  composite: 34.5
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.44
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -253,11 +279,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 46.5
+    contract_quality: 53.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 34.5
+    operational_transparency: 23.8
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -273,9 +299,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -283,11 +309,11 @@ score:
 screenshot: https://apis.io/screenshots/synfutures/synfutures-2026-09-02T161503.png
 security:
 - kind: authentication
-  name: Synfutures Authentication
+  name: SynFutures Authentication
   slug: synfutures-authentication
   summary_line: apiKey/hmac · 6 schemes
 - kind: domain-security
-  name: Synfutures Domain Security
+  name: SynFutures Domain Security
   slug: synfutures-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

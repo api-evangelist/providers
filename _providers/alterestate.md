@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://secure.alterestate.com/api/v1
@@ -60,6 +64,7 @@ apis:
   slug: alterestate-leads-api
 - baseURL: https://secure.alterestate.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Cities, sectors and provinces
   name: AlterEstate Locations API
   slug: alterestate-locations-api
@@ -204,6 +209,31 @@ common:
   title: ''
   type: Website
   url: https://alterestate.com
+- group: commercial
+  href: https://artifacts.apis.io/alterestate/terms/alterestate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alterestate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alterestate/privacy/alterestate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alterestate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alterestate/eligibility/alterestate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alterestate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alterestate/ai-preferences/alterestate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alterestate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alterestate/data-license/alterestate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alterestate-data-license.yml
 created: '2026-07-17'
 description: AlterEstate is the leading real-estate CRM SaaS for agents across Latin America, serving more than 5,000 agents in seven countries. Its platform centralizes leads, properties and sales in a visual funnel and adds a WhatsApp-integrated AI assistant (Brik), a no-code website builder, a unified inbox, an inter-agency inventory network, and a marketing hub. AlterEstate exposes a public REST API at secure.alterestate.com/api/v1 covering property listings (with backend currency conversion across USD, DOP, MXN, COP, CRC, GTQ and PEN), project developments (buildings and units), agents, geographic locations, and inbound lead submission, plus an OAuth-protected hosted MCP server for agentic access. Backed by 500 Global.
 image: https://alterestate.com/favicon.ico
@@ -216,18 +246,18 @@ modified: '2026-07-17'
 name: AlterEstate
 nav: Providers
 network: true
-overview: 'AlterEstate publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Developments API, Leads API, and 2 more. Tagged areas include Company, Real Estate, CRM, Property Management, and Lead Management.
+overview: 'AlterEstate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agents API, Developments API, Leads API, and 2 more. Tagged areas include Company, Real Estate, CRM, Property Management, and Lead Management.
 
 
   The AlterEstate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AlterEstate''s developer surface includes documentation, API reference, authentication, engineering blog, support, pricing, signup flow, and 19 more developer resources.'
+  AlterEstate''s developer surface includes documentation, API reference, authentication, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
 plans:
-- name: Alterestate Plans Pricing
+- name: AlterEstate Plans Pricing
   plan_count: 2
   slug: alterestate-plans-pricing
-random_paper: 6
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -242,15 +272,32 @@ rules:
     warn: 1
   slug: alterestate-rules
 scopes:
-- name: Alterestate Scopes
+- name: AlterEstate Scopes
   scope_count: 1
   slug: alterestate-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 38.6
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.86
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -258,9 +305,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 13.9
+    contract_quality: 15.7
     developer_ergonomics: 58.9
     discoverability: 75.0
     operational_transparency: 0.0
@@ -269,7 +316,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 38.6
+  previous_composite: 37.9
   provenance:
     conformance: derived
     contracts:
@@ -284,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -294,11 +341,11 @@ score:
 screenshot: https://apis.io/screenshots/alterestate/alterestate-2026-07-25T195823.png
 security:
 - kind: authentication
-  name: Alterestate Authentication
+  name: AlterEstate Authentication
   slug: alterestate-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Alterestate Domain Security
+  name: AlterEstate Domain Security
   slug: alterestate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

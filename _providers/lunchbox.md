@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,48 +41,172 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 53
+- acting_count: 52
   human_in_the_loop: 1
   name: Lunchbox Agentic Access
   operation_count: 102
   slug: lunchbox-agentic-access
-  summary_line: 102 operations · 53 acting · 1 human-in-the-loop
+  summary_line: 102 operations · 52 acting · 1 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://{chain_name}.lunchbox.io/api/v2
   baseurl_source: declared
   description: Guest account registration, authentication, and profile management.
   name: Lunchbox Customer API
+  phrasing_intents:
+  - id: loginCustomer
+    intent: Log in a customer
+    question: How do I log a customer in with their username and password?
+  - id: registerCustomer
+    intent: Register a new customer
+    question: How do I sign up a new customer with an email and password?
+  - id: logoutCustomer
+    intent: Log out the current customer
+    question: How do I log a customer out of their account?
+  - id: loginGuest
+    intent: Log in as a guest
+    question: Can a guest order without logging in?
+  - id: loginByForeignAuth
+    intent: Log in with a foreign auth provider
+    question: Can a customer sign in with their social or third-party account?
+  - id: customerPassword
+    intent: Request or reset a customer password
+    question: How do I request a password reset for a customer?
+  - id: sendVerifyPhone
+    intent: Send a phone verification code
+    question: How do I send a verification code to a customer's phone?
+  - id: verifyPhone
+    intent: Verify a customer's phone number
+    question: How do I confirm a customer's phone number with the code they received?
+  phrasing_ops: 39
   slug: lunchbox-customer-api
 - baseURL: https://{chain_name}.lunchbox.io/api/v2
   baseurl_source: declared
   description: Reference data such as contact, countries, and states.
   name: Lunchbox Misc API
+  phrasing_intents:
+  - id: getContact
+    intent: Get my contact info
+    question: What contact details are on file for my Lunchbox account?
+  - id: submitContact
+    intent: Send a contact message
+    question: How do I send a message to Lunchbox support?
+  - id: listCountries
+    intent: List countries
+    question: Which countries does Lunchbox support?
+  - id: listStates
+    intent: List states
+    question: Which US states are in the Lunchbox state list?
+  phrasing_ops: 4
   slug: lunchbox-misc-api
 - baseURL: https://{chain_name}.lunchbox.io/api/v2
   baseurl_source: declared
   description: Order creation, item management, discounts, payments, and group orders.
   name: Lunchbox Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place a new lunch order
+    question: How do I place a new lunch order for a customer?
+  - id: getOrder
+    intent: Get an order
+    question: What items are in a particular lunch order?
+  - id: updateOrder
+    intent: Update an order
+    question: Can I change an order after it's placed?
+  - id: deleteOrder
+    intent: Delete an order
+    question: How do I cancel an order?
+  - id: addOrderItem
+    intent: Add items to an order
+    question: How do I add a sandwich to an order?
+  - id: deleteOrderItem
+    intent: Remove an item from an order
+    question: How do I take an item off an order?
+  - id: applyDiscount
+    intent: Apply a discount to an order
+    question: How do I apply a discount to a lunch order?
+  - id: removeDiscount
+    intent: Remove a discount from an order
+    question: How do I take a discount off an order?
+  phrasing_ops: 30
   slug: lunchbox-orders-api
 - baseURL: https://{chain_name}.lunchbox.io/api/v2
   baseurl_source: declared
   description: Configure store service types.
   name: Lunchbox Service Types API
+  phrasing_intents:
+  - id: updateServiceTypeConfig
+    intent: Update a store's service type configuration
+    question: How do I change the base prep time for a service type at a store?
+  phrasing_ops: 1
   slug: lunchbox-service-types-api
 - baseURL: https://{chain_name}.lunchbox.io/api/v2
   baseurl_source: declared
   description: Store configuration, hours, menus, and discounts.
   name: Lunchbox Stores API
+  phrasing_intents:
+  - id: getChainConfiguration
+    intent: Get the chain-wide store configuration
+    question: What are the chain-wide settings for all stores?
+  - id: getStore
+    intent: Get one store's information
+    question: How do I look up a single store's details?
+  - id: getStoreHours
+    intent: Get a store's hours
+    question: What are the hours for a specific store?
+  - id: getStorePaymentMethods
+    intent: List a store's payment methods
+    question: Which payment methods does a store accept?
+  - id: getStoreDeliveryInfo
+    intent: Get a store's delivery info
+    question: What delivery options does a store offer?
+  - id: getStoreMenus
+    intent: List a store's menus
+    question: Which menus does a store have?
+  - id: getMenuCategories
+    intent: List categories in a store menu
+    question: What categories make up a store's menu?
+  - id: getCategoryItems
+    intent: List items in a menu category
+    question: Which items are in a category of a store's menu?
+  phrasing_ops: 20
   slug: lunchbox-stores-api
 - baseURL: https://{chain_name}.lunchbox.io/api/v2
   baseurl_source: declared
   description: Create, search, retrieve, update, validate, confirm, refund, and adjust loyalty user wallets.
   name: Lunchbox User Wallet API
+  phrasing_intents:
+  - id: createUserWallet
+    intent: Create a loyalty wallet for a customer
+    question: How do I create a loyalty wallet for a new customer?
+  - id: searchUserWallets
+    intent: Find loyalty wallets by email
+    question: Which loyalty wallets belong to a given email address?
+  - id: getUserWallet
+    intent: Get a loyalty wallet
+    question: What is the current balance of a loyalty wallet?
+  - id: updateUserWallet
+    intent: Update a loyalty wallet's contact details
+    question: Can I change a loyalty wallet holder's phone number?
+  - id: confirmUserWallet
+    intent: Confirm a loyalty wallet transaction
+    question: How do I confirm a loyalty transaction once it's been validated?
+  - id: validateUserWallet
+    intent: Validate a loyalty wallet transaction
+    question: How do I check a loyalty transaction before confirming it?
+  - id: refundUserWallet
+    intent: Refund a loyalty wallet transaction
+    question: How do I refund a loyalty transaction?
+  - id: adjustUserWallet
+    intent: Adjust a loyalty wallet balance
+    question: Can I add or remove loyalty points from a wallet?
+  phrasing_ops: 8
   slug: lunchbox-user-wallet-api
 artifact_total: 127
 collections:
@@ -532,7 +659,7 @@ modified: '2026-10-06'
 name: Lunchbox
 nav: Providers
 network: true
-overview: 'Lunchbox publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customer API, Misc API, Orders API, and 3 more. Tagged areas include Restaurant, Online Ordering, Guest Engagement, Catering, and Menus.
+overview: 'Lunchbox publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Customer API, Misc API, Orders API, and 3 more. Tagged areas include Restaurant, Online Ordering, Guest Engagement, Catering, and Menus.
 
 
   The Lunchbox catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -543,7 +670,7 @@ plans:
 - name: Lunchbox Plans Pricing
   plan_count: 2
   slug: lunchbox-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Lunchbox Rate Limits
@@ -574,9 +701,26 @@ rules:
   slug: lunchbox-spectral-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -584,13 +728,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 27.3
-    contract_quality: 54.1
+    contract_quality: 58.9
     developer_ergonomics: 48.8
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 36.7
+    operational_transparency: 11.9
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     contracts:
@@ -603,9 +747,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

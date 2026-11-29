@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 91.8
-  scored_at: '2026-11-06'
+  score: 90.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 56
@@ -821,6 +825,31 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/xquik-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/xquik-api/terms/xquik-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xquik-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xquik-api/privacy/xquik-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xquik-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xquik-api/eligibility/xquik-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xquik-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xquik-api/ai-preferences/xquik-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xquik-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xquik-api/data-license/xquik-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xquik-api-data-license.yml
 created: '2026-04-14'
 description: Xquik is an independent third-party X data and automation platform. It provides public data reads, connected-account write actions, monitoring, signed webhooks, exports, hosted MCP servers, OAuth 2.1, API keys, 8 SDKs, a CLI, Agent Skills, and an OpenAPI 3.1 contract. Not affiliated with X Corp.
 finops:
@@ -856,21 +885,21 @@ modified: '2026-08-13'
 name: Xquik
 nav: Providers
 network: true
-overview: 'Xquik publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Articles API, and 19 more. Tagged areas include social-media-data, X / Twitter, Social Listening, Data Extraction, and Automation.
+overview: 'Xquik publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account API, API Keys API, Articles API, and 19 more. Tagged areas include Social Media Data, X / Twitter, Social Listening, Data Extraction, and Automation.
 
 
   The Xquik catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Xquik''s developer surface includes authentication, documentation, API reference, getting-started guide, SDKs, CLI, sandbox, and 62 more developer resources.'
+  Xquik''s developer surface includes authentication, documentation, API reference, getting-started guide, SDKs, CLI, sandbox, and 67 more developer resources.'
 plans:
-- name: Xquik Api Price Estimates
+- name: Xquik Price Estimates
   plan_count: 0
   slug: xquik-api-price-estimates
 - name: Xquik Plans
   plan_count: 7
   slug: xquik-plans
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 7
   name: Xquik Rate Limits
@@ -894,23 +923,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 79.6
+  composite: 79.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.28
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 47
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 70.2
     contract_governance: 45.5
-    contract_quality: 72.4
+    contract_quality: 75.1
     developer_ergonomics: 94.0
-    discoverability: 91.7
-    operational_transparency: 81.6
-  previous_composite: 78.2
+    discoverability: 85.0
+    operational_transparency: 76.2
+  previous_composite: 79.3
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -927,8 +973,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -936,15 +982,15 @@ score:
 screenshot: https://apis.io/screenshots/xquik-api/xquik-api-2026-08-17T075407.png
 security:
 - kind: authentication
-  name: Xquik Api Authentication
+  name: Xquik Authentication
   slug: xquik-api-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Xquik Api Domain Security
+  name: Xquik Domain Security
   slug: xquik-api-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Xquik Api Vulnerability Disclosure
+  name: Xquik Vulnerability Disclosure
   slug: xquik-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -955,7 +1001,7 @@ skills:
   slug: xquik-skill
 slug: xquik-api
 tags:
-- social-media-data
+- Social Media Data
 - X / Twitter
 - Social Listening
 - Data Extraction

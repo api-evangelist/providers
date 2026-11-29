@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Aspentech Agentic Access
+  name: AspenTech Agentic Access
   operation_count: 6
   slug: aspentech-agentic-access
   summary_line: 6 operations · 4 acting
@@ -92,6 +96,11 @@ collections:
   name: AspenTech Inmation Web Data System API
   slug: open-aspentech-system-api
 common:
+- group: other
+  href: https://artifacts.apis.io/aspentech/capabilities/aspentech-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aspentech-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/aspentech/plans/aspentech-plans-pricing.yml
   title: ''
@@ -185,7 +194,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Aspentech Finops
+  name: AspenTech Finops
   primary_unit: ''
   service_category: Industrial Software / Process Optimization
   slug: aspentech-finops
@@ -205,21 +214,21 @@ modified: '2026-10-06'
 name: AspenTech
 nav: Providers
 network: true
-overview: 'AspenTech publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Historical API, Items API, and 3 more. Tagged areas include Industrial IoT, Process Optimization, Manufacturing, Energy, and Chemicals.
+overview: 'AspenTech publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Data API, Historical API, Items API, and 3 more. Tagged areas include Industrial IoT, Process Optimization, Manufacturing, Energy, and Chemicals.
 
 
   The AspenTech catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AspenTech''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, support, and 11 more developer resources.'
+  AspenTech''s developer surface includes engineering blog, authentication, developer portal, documentation, getting-started guide, support, and 12 more developer resources.'
 plans:
-- name: Aspentech Plans Pricing
+- name: AspenTech Plans Pricing
   plan_count: 1
   slug: aspentech-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Aspentech Rate Limits
+  name: AspenTech Rate Limits
   slug: aspentech-rate-limits
 rules:
 - authorship: generated
@@ -235,9 +244,26 @@ rules:
   slug: aspentech-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.12
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 54.7
     catalog_earned_first_party: 0.0
     catalog_gap: 60.4
@@ -245,13 +271,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 53.9
+    contract_quality: 60.6
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 31.4
+    operational_transparency: 4.8
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     contracts:
@@ -264,9 +290,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -274,11 +300,11 @@ score:
 screenshot: https://apis.io/screenshots/aspentech/aspentech-2026-06-20T172502.png
 security:
 - kind: authentication
-  name: Aspentech Authentication
+  name: AspenTech Authentication
   slug: aspentech-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Aspentech Domain Security
+  name: AspenTech Domain Security
   slug: aspentech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aspentech

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 8
-  name: 100Ms Live Agentic Access
+  name: 100ms Agentic Access
   operation_count: 63
   slug: 100ms-live-agentic-access
   summary_line: 63 operations · 34 acting · 8 human-in-the-loop
@@ -344,22 +348,27 @@ common:
   title: ''
   type: SpectralRules
   url: rules/100ms-live-rules.yml
+- group: other
+  href: https://artifacts.apis.io/100ms-live/compliance/100ms-live-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/100ms-live-compliance.yml
 created: '2026-05-25'
 description: 100ms is a live video and audio infrastructure company headquartered in Bengaluru, India that provides developer SDKs and a REST control plane for embedding video conferencing, interactive live streaming (HLS), RTMP ingest/egress, recording, real-time chat/messaging, polls, whiteboard, and AI-powered transcription into applications. The company was acquired by Disney+ Hotstar (JioCinema/JioHotstar) in 2023 and continues to operate as an independent commercial SaaS — the same infrastructure powering some of the largest live cricket audiences in the world (IPL on JioCinema/Hotstar). The platform exposes a single Server-Side REST API at api.100ms.live/v2 plus client SDKs for Web (JavaScript/React), iOS (Swift), Android (Kotlin), React Native, Flutter, and a Node.js server SDK, with public OpenAPI specs generated from the docs and a Postman collection.
 examples:
 - key_count: 2
-  name: 100Ms Live Create Room Example
+  name: 100ms Create Room Example
   slug: 100ms-live-create-room-example
 - key_count: 2
-  name: 100Ms Live Start Live Stream Example
+  name: 100ms Start Live Stream Example
   slug: 100ms-live-start-live-stream-example
 - key_count: 2
-  name: 100Ms Live Webhook Session Open Example
+  name: 100ms Webhook Session Open Example
   slug: 100ms-live-webhook-session-open-example
 finops:
 - has_sources: true
   method: derived
-  name: 100Ms Live Finops
+  name: 100ms Finops
   primary_unit: minute
   service_category: ''
   slug: 100ms-live-finops
@@ -376,7 +385,7 @@ json_schemas:
   property_count: 5
   slug: 100ms-live-webhook-event
 json_structures:
-- name: 100Ms Live Room Structure
+- name: 100ms Room Structure
   property_count: 0
   slug: 100ms-live-room-structure
 jsonld:
@@ -389,24 +398,24 @@ modified: '2026-05-25'
 name: 100ms
 nav: Providers
 network: true
-overview: '100ms publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Active Rooms API, Analytics API, External Streams API, and 9 more. Tagged areas include Live Streaming, Video Conferencing, WebRTC, HLS, and RTMP.
+overview: '100ms publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Active Rooms API, Analytics API, External Streams API, and 9 more. Tagged areas include Live Streaming, Video Conferencing, WebRTC, HLS, and RTMP.
 
 
   The 100ms catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  100ms'' developer surface includes authentication, developer portal, documentation, signup flow, pricing, GitHub presence, engineering blog, and 28 more developer resources.'
+  100ms'' developer surface includes authentication, developer portal, documentation, signup flow, pricing, GitHub presence, engineering blog, and 29 more developer resources.'
 plans:
-- name: 100Ms Live Plans Pricing
+- name: 100ms Plans Pricing
   plan_count: 18
   slug: 100ms-live-plans-pricing
-- name: 100Ms Live Price Estimates
+- name: 100ms Price Estimates
   plan_count: 0
   slug: 100ms-live-price-estimates
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: 100Ms Live Rate Limits
+  name: 100ms Rate Limits
   slug: 100ms-live-rate-limits
 rules:
 - authorship: generated
@@ -434,9 +443,26 @@ rules:
   slug: 100ms-live-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 53.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
@@ -444,12 +470,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 54.4
+    contract_quality: 61.3
     developer_ergonomics: 54.8
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -457,7 +483,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 57.2
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     contracts:
@@ -471,8 +497,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -480,19 +506,19 @@ score:
 screenshot: https://apis.io/screenshots/100ms-live/100ms-live-2026-06-20T162232.png
 security:
 - kind: authentication
-  name: 100Ms Live Authentication
+  name: 100ms Authentication
   slug: 100ms-live-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: 100Ms Live Domain Security
+  name: 100ms Domain Security
   slug: 100ms-live-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 100Ms Live Vulnerability Disclosure
+  name: 100ms Vulnerability Disclosure
   slug: 100ms-live-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: 100Ms Live Trust Center
+  name: 100ms Trust Center
   slug: 100ms-live-trust-center
   summary_line: SOC 2, HIPAA
 slug: 100ms-live

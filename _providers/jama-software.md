@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://{tenant}.jamacloud.com/rest/v1
@@ -225,6 +229,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/jama-software-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/jama-software/privacy/jama-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jama-software-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jama-software/compliance/jama-software-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jama-software-compliance.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -278,12 +292,12 @@ overview: 'Jama Software is listed with 1 API on the [APIs.io](https://apis.io/)
   The Jama Software catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Jama Software''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 32 more developer resources.'
+  Jama Software''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Jama Software Plans Pricing
   plan_count: 0
   slug: jama-software-plans-pricing
-random_paper: 9
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -299,28 +313,39 @@ rules:
   slug: jama-software-rules
 score:
   band: developing
-  composite: 48.0
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 47.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.14
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 33.3
-    contract_quality: 28.0
+    contract_quality: 30.1
     developer_ergonomics: 66.1
-    discoverability: 75.0
-    operational_transparency: 42.1
+    discoverability: 76.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 48.2
+  previous_composite: 48.1
   provenance:
     conformance: first-party
     contracts:
@@ -339,13 +364,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/jama-software/jama-software-2026-07-25T223048.png
 security:
 - kind: authentication

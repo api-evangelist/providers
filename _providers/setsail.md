@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -111,6 +115,11 @@ common:
   title: ''
   type: Plans
   url: plans/setsail-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/setsail/compliance/setsail-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/setsail-compliance.yml
 coverage:
   checked: '2026-08-13'
   detail: SetSail ships only an end-user product — the sole SetSail-served HTTP API is the private backend of its own customer app at https://app.setsail.co/api/, which answers {"error":"Authentication Error"} with HTTP 401 on every path including /api/openapi.json, and none of the 365 URLs in the sitemap or the 104 public FAQ/knowledge-base pages is a developer portal, API reference or spec (they describe only the CRM, email and calendar APIs SetSail consumes).
@@ -136,21 +145,32 @@ network: true
 overview: 'SetSail is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Revenue Operations, Sales Intelligence, and Artificial Intelligence.
 
 
-  SetSail''s developer surface includes engineering blog, support, and 14 more developer resources.'
+  SetSail''s developer surface includes engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Setsail Plans Pricing
+- name: SetSail Plans Pricing
   plan_count: 0
   slug: setsail-plans-pricing
-random_paper: 13
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Setsail Rate Limits
+  name: SetSail Rate Limits
   slug: setsail-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 18.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.43
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -158,13 +178,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 20.3
+    operational_transparency: 9.5
+  previous_composite: 20.4
   provenance:
     conformance: first-party
   regulatory:
@@ -179,8 +199,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,11 +209,11 @@ score:
 screenshot: https://apis.io/screenshots/setsail/setsail-2026-09-02T155027.png
 security:
 - kind: domain-security
-  name: Setsail Domain Security
+  name: SetSail Domain Security
   slug: setsail-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Setsail Vulnerability Disclosure
+  name: SetSail Vulnerability Disclosure
   slug: setsail-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: setsail

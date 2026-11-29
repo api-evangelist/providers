@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -36,14 +39,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api.prod.upland.me/developers-api
   baseurl_source: declared
+  conformant_ops: 1
   description: The accounts API from Upland — 9 operation(s) for accounts.
   name: Upland Accounts API
   slug: upland-accounts-api
@@ -79,6 +84,7 @@ apis:
   slug: upland-generic-api
 - baseURL: https://api.prod.upland.me/developers-api
   baseurl_source: declared
+  conformant_ops: 3
   description: The history API from Upland — 12 operation(s) for history.
   name: Upland History API
   slug: upland-history-api
@@ -104,16 +110,19 @@ apis:
   slug: upland-state-api
 - baseURL: https://api.prod.upland.me/developers-api
   baseurl_source: declared
+  conformant_ops: 2
   description: The stats API from Upland — 4 operation(s) for stats.
   name: Upland Stats API
   slug: upland-stats-api
 - baseURL: https://api.prod.upland.me/developers-api
   baseurl_source: declared
+  conformant_ops: 0
   description: The status API from Upland — 2 operation(s) for status.
   name: Upland Status API
   slug: upland-status-api
 - baseURL: https://api.prod.upland.me/developers-api
   baseurl_source: declared
+  conformant_ops: 1
   description: The system API from Upland — 2 operation(s) for system.
   name: Upland System API
   slug: upland-system-api
@@ -258,6 +267,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/upland-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/upland/privacy/upland-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upland-privacy-policy.yml
 created: '2026-09-02'
 description: 'Upland (Uplandme, Inc.) is a San Francisco-based Web3 metaverse company that maps virtual property onto real-world addresses, letting players buy, sell, trade and build on tokenized parcels of real cities using its in-world currency UPX and the SPARKLET token. Upland runs a public third-party Developer Program: the Upland Developers API is a documented REST contract (OpenAPI 3.0, 46 operations across Authentication, Upland User, Escrow Containers, Tournaments, Dev Shops, Application Usage and generic read-only endpoints) that lets an approved application map its own users to Upland user IDs, read a player''s profile, balances, properties and NFTs, place player assets into an application-scoped escrow container, run Rumble tournaments with UPX entry fees and prize distribution, and receive eighteen documented webhook notifications. A parallel sandbox environment mirrors production. Upland also operates its own Antelope (Leap 5.0.3) appchain, whose chain RPC and Hyperion full-history
   API are publicly callable and documented.'
@@ -275,13 +289,13 @@ modified: '2026-09-02'
 name: Upland
 nav: Providers
 network: true
-overview: 'Upland publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Application Usage API, Authentication API, and 14 more. Tagged areas include Metaverse, Web3, Gaming, Blockchain, and NFT.
+overview: 'Upland publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Application Usage API, Authentication API, and 14 more. Tagged areas include Metaverse, Web3, Gaming, Blockchain, and NFT.
 
 
   The Upland catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Upland''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, changelog, and 20 more developer resources.'
+  Upland''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, changelog, and 21 more developer resources.'
 plans:
 - name: Upland Plans Pricing
   plan_count: 0
@@ -306,9 +320,26 @@ rules:
   slug: upland-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 40.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.17
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -316,12 +347,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 49.1
+    contract_quality: 49.7
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +360,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.2
+  previous_composite: 40.2
   provenance:
     conformance: derived
     contracts:
@@ -344,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

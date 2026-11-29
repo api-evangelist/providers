@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Wundergraph Agentic Access
+  name: WunderGraph Agentic Access
   operation_count: 38
   slug: wundergraph-agentic-access
   summary_line: 38 operations · 24 acting
@@ -341,6 +345,31 @@ common:
   title: ''
   type: SDK
   url: https://cosmo-docs.wundergraph.com/connect-rpc/produce-generate-distribute-sdks
+- group: commercial
+  href: https://artifacts.apis.io/wundergraph/terms/wundergraph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wundergraph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wundergraph/privacy/wundergraph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wundergraph-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wundergraph/compliance/wundergraph-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wundergraph-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wundergraph/eligibility/wundergraph-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wundergraph-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wundergraph/data-license/wundergraph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wundergraph-data-license.yml
 created: '2025-06-05T00:00:00.000Z'
 description: Full Lifecycle API Management for (Federated) GraphQL. Schema Registry, composition checks, analytics, metrics, tracing and routing. Deploy 100% on-prem or use our Managed Service. Apache 2.0 licensed, no vendor-lock.
 features:
@@ -374,7 +403,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Wundergraph Finops
+  name: WunderGraph Finops
   primary_unit: subscription
   service_category: ''
   slug: wundergraph-finops
@@ -435,18 +464,18 @@ overview: 'WunderGraph is listed with 11 APIs on the [APIs.io](https://apis.io/)
   The WunderGraph catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WunderGraph''s developer surface includes changelog, authentication, pricing, engineering blog, CLI, support, documentation, and 33 more developer resources.'
+  WunderGraph''s developer surface includes changelog, authentication, pricing, engineering blog, CLI, support, documentation, and 38 more developer resources.'
 plans:
-- name: Wundergraph Plans Pricing
+- name: WunderGraph Plans Pricing
   plan_count: 4
   slug: wundergraph-plans-pricing
-- name: Wundergraph Price Estimates
+- name: WunderGraph Price Estimates
   plan_count: 0
   slug: wundergraph-price-estimates
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Wundergraph Rate Limits
+  name: WunderGraph Rate Limits
   slug: wundergraph-rate-limits
 rules:
 - authorship: generated
@@ -462,9 +491,26 @@ rules:
   slug: wundergraph-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.58
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 73.3
     catalog_earned_first_party: 12.0
     catalog_gap: 41.8
@@ -472,13 +518,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 9.8
-    contract_quality: 30.7
+    contract_quality: 32.1
     developer_ergonomics: 62.4
     discoverability: 68.3
-    operational_transparency: 63.2
-  previous_composite: 57.8
+    operational_transparency: 61.9
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     contracts:
@@ -493,8 +539,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -502,15 +548,15 @@ score:
 screenshot: https://apis.io/screenshots/wundergraph/wundergraph-2026-06-20T201655.png
 security:
 - kind: authentication
-  name: Wundergraph Authentication
+  name: WunderGraph Authentication
   slug: wundergraph-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Wundergraph Cloud Domain Security
+  name: WunderGraph Cloud Domain Security
   slug: wundergraph-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: domain-security
-  name: Wundergraph Domain Security
+  name: WunderGraph Domain Security
   slug: wundergraph-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

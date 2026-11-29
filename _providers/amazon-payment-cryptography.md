@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,38 +16,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
-  human_in_the_loop: 13
+- acting_count: 21
+  human_in_the_loop: 14
   name: Amazon Payment Cryptography Agentic Access
-  operation_count: 20
+  operation_count: 32
   slug: amazon-payment-cryptography-agentic-access
-  summary_line: 20 operations · 13 acting · 13 human-in-the-loop
-api_count: 1
+  summary_line: 32 operations · 21 acting · 14 human-in-the-loop
+api_count: 5
 apis:
 - baseURL: https://controlplane.payment-cryptography.amazonaws.com
   baseurl_source: declared
@@ -58,7 +63,7 @@ apis:
   description: The Payment Cryptography Default Key Replication Region API from Amazon Payment Cryptography — 3 operation(s) for payment cryptography default key replication region.
   name: Amazon Payment Cryptography Payment Cryptography Default Key Replication Region API
   slug: amazon-payment-cryptography-default-key-replication-region-api
-- baseURL: https://controlplane.payment-cryptography.amazonaws.com
+- baseURL: https://dataplane.payment-cryptography.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Payment Cryptography Operations API from Amazon Payment Cryptography — 6 operation(s) for payment cryptography operations.
   name: Amazon Payment Cryptography Payment Cryptography Operations API
@@ -68,7 +73,12 @@ apis:
   description: The Payment Cryptography Resource Policy API from Amazon Payment Cryptography — 3 operation(s) for payment cryptography resource policy.
   name: Amazon Payment Cryptography Payment Cryptography Resource Policy API
   slug: amazon-payment-cryptography-resource-policy-api
-artifact_total: 340
+- baseURL: https://dataplane.payment-cryptography.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Payment Cryptography Pindata API from Amazon Payment Cryptography — 3 operation(s) for payment cryptography pindata.
+  name: Amazon Payment Cryptography Payment Cryptography Pindata API
+  slug: amazon-payment-cryptography-pindata-api
+artifact_total: 376
 collections:
 - collection_type: postman
   name: 'Payment Cryptography Control Plane #X Amz Target=PaymentCryptographyControlPlane.CreateAlias #X Amz Target=PaymentCryptographyControlPlane.CreateAlias #X Amz Target=PaymentCryptographyControlPlane.CreateAlias API'
@@ -194,6 +204,117 @@ collections:
   name: Payment Cryptography Control Plane
   slug: open-amazon-payment-cryptography
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/rules/amazon-payment-cryptography-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-payment-cryptography-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/rules/amazon-payment-cryptography-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-payment-cryptography-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/rules/amazon-payment-cryptography-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-payment-cryptography-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/json-ld/amazon-payment-cryptography-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-payment-cryptography-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/vocabulary/amazon-payment-cryptography-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-payment-cryptography-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-payment-cryptography/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/data-model/amazon-payment-cryptography-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-payment-cryptography-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-payment-cryptography/changelog/amazon-payment-cryptography-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-payment-cryptography-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/conventions/amazon-payment-cryptography-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-payment-cryptography-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/lifecycle/amazon-payment-cryptography-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-payment-cryptography-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/errors/amazon-payment-cryptography-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-payment-cryptography-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-payment-cryptography/conformance/amazon-payment-cryptography-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-payment-cryptography-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-payment-cryptography/llms/amazon-payment-cryptography-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-payment-cryptography-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-payment-cryptography/well-known/amazon-payment-cryptography-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-payment-cryptography-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-payment-cryptography/well-known/amazon-payment-cryptography-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-payment-cryptography-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-payment-cryptography/hosts/amazon-payment-cryptography-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-payment-cryptography-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-payment-cryptography/vendors/amazon-payment-cryptography-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-payment-cryptography-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-payment-cryptography/packages/amazon-payment-cryptography-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-payment-cryptography-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-payment-cryptography/packages/amazon-payment-cryptography-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-payment-cryptography-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-payment-cryptography/plans/amazon-payment-cryptography-plans-pricing.yml
   title: ''
@@ -267,10 +388,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/industries/financial-services/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -335,6 +452,11 @@ common:
   title: Openapi Boolean
   type: JSONSchema
   url: json-schema/openapi-boolean-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-payment-cryptography/terms/amazon-payment-cryptography-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-payment-cryptography-terms-of-service.yml
 created: '2026-03-16'
 description: AWS Payment Cryptography is a managed service that makes it easy to build and maintain payment processing applications by providing cloud-based cryptographic capabilities. It enables you to perform cryptographic operations required by payment card industry standards without managing hardware security modules.
 examples:
@@ -624,6 +746,96 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-payment-cryptography.png
 json_schemas:
+- name: CreateKeyInput
+  property_count: 7
+  slug: amazon-payment-cryptography-create-key-input
+- name: DeleteResourcePolicyInput
+  property_count: 1
+  slug: amazon-payment-cryptography-delete-resource-policy-input
+- name: DeleteResourcePolicyOutput
+  property_count: 0
+  slug: amazon-payment-cryptography-delete-resource-policy-output
+- name: DisableDefaultKeyReplicationRegionsInput
+  property_count: 1
+  slug: amazon-payment-cryptography-disable-default-key-replication-regions-input
+- name: DisableDefaultKeyReplicationRegionsOutput
+  property_count: 1
+  slug: amazon-payment-cryptography-disable-default-key-replication-regions-output
+- name: EnableDefaultKeyReplicationRegionsInput
+  property_count: 1
+  slug: amazon-payment-cryptography-enable-default-key-replication-regions-input
+- name: EnableDefaultKeyReplicationRegionsOutput
+  property_count: 1
+  slug: amazon-payment-cryptography-enable-default-key-replication-regions-output
+- name: EncryptDataInput
+  property_count: 4
+  slug: amazon-payment-cryptography-encrypt-data-input
+- name: GenerateAuthRequestCryptogramInput
+  property_count: 4
+  slug: amazon-payment-cryptography-generate-auth-request-cryptogram-input
+- name: GenerateMacEmvPinChangeInput
+  property_count: 7
+  slug: amazon-payment-cryptography-generate-mac-emv-pin-change-input
+- name: GenerateMacEmvPinChangeOutput
+  property_count: 9
+  slug: amazon-payment-cryptography-generate-mac-emv-pin-change-output
+- name: GeneratePinDataInput
+  property_count: 7
+  slug: amazon-payment-cryptography-generate-pin-data-input
+- name: GeneratePinDataOutput
+  property_count: 6
+  slug: amazon-payment-cryptography-generate-pin-data-output
+- name: GetDefaultKeyReplicationRegionsInput
+  property_count: 0
+  slug: amazon-payment-cryptography-get-default-key-replication-regions-input
+- name: GetDefaultKeyReplicationRegionsOutput
+  property_count: 1
+  slug: amazon-payment-cryptography-get-default-key-replication-regions-output
+- name: GetParametersForExportInput
+  property_count: 3
+  slug: amazon-payment-cryptography-get-parameters-for-export-input
+- name: GetParametersForExportOutput
+  property_count: 5
+  slug: amazon-payment-cryptography-get-parameters-for-export-output
+- name: GetParametersForImportInput
+  property_count: 3
+  slug: amazon-payment-cryptography-get-parameters-for-import-input
+- name: GetParametersForImportOutput
+  property_count: 5
+  slug: amazon-payment-cryptography-get-parameters-for-import-output
+- name: GetResourcePolicyInput
+  property_count: 1
+  slug: amazon-payment-cryptography-get-resource-policy-input
+- name: GetResourcePolicyOutput
+  property_count: 2
+  slug: amazon-payment-cryptography-get-resource-policy-output
+- name: ImportKeyInput
+  property_count: 6
+  slug: amazon-payment-cryptography-import-key-input
+- name: PutResourcePolicyInput
+  property_count: 2
+  slug: amazon-payment-cryptography-put-resource-policy-input
+- name: PutResourcePolicyOutput
+  property_count: 2
+  slug: amazon-payment-cryptography-put-resource-policy-output
+- name: ReEncryptDataInput
+  property_count: 7
+  slug: amazon-payment-cryptography-re-encrypt-data-input
+- name: TranslatePinDataInput
+  property_count: 10
+  slug: amazon-payment-cryptography-translate-pin-data-input
+- name: TranslatePinDataOutput
+  property_count: 3
+  slug: amazon-payment-cryptography-translate-pin-data-output
+- name: VerifyAuthRequestCryptogramInput
+  property_count: 6
+  slug: amazon-payment-cryptography-verify-auth-request-cryptogram-input
+- name: VerifyPinDataInput
+  property_count: 9
+  slug: amazon-payment-cryptography-verify-pin-data-input
+- name: VerifyPinDataOutput
+  property_count: 4
+  slug: amazon-payment-cryptography-verify-pin-data-output
 - name: AccessDeniedException
   property_count: 0
   slug: openapi-access-denied-exception
@@ -1202,6 +1414,10 @@ json_structures:
   property_count: 3
   slug: openapi-wrapped-key-structure
 jsonld:
+- class_count: 120
+  name: Amazon Payment Cryptography Context
+  property_count: 167
+  slug: amazon-payment-cryptography-context
 - class_count: 71
   name: Amazon Payment Cryptography Openapi Context
   property_count: 66
@@ -1211,13 +1427,13 @@ modified: '2026-05-19'
 name: Amazon Payment Cryptography
 nav: Providers
 network: true
-overview: 'Amazon Payment Cryptography publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Payment Cryptography Control Plane API, Payment Cryptography Default Key Replication Region API, Payment Cryptography Operations API, and 1 more. Tagged areas include Amazon Web Services, Cryptography, Financial Services, Payment Processing, and PCI.
+overview: 'Amazon Payment Cryptography is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Payment Cryptography Control Plane API, Payment Cryptography Default Key Replication Region API, Payment Cryptography Operations API, and 2 more. Tagged areas include Amazon Web Services, Cryptography, Financial Services, Payment Processing, and PCI.
 
 
-  The Amazon Payment Cryptography catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Payment Cryptography catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Payment Cryptography''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 24 more developer resources.'
+  Amazon Payment Cryptography''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, developer console, and 47 more developer resources.'
 plans:
 - name: Amazon Payment Cryptography Plans Pricing
   plan_count: 3
@@ -1240,6 +1456,18 @@ rules:
     warn: 4
   slug: amazon-payment-cryptography-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Amazon Payment Cryptography API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-payment-cryptography-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -1252,39 +1480,59 @@ rules:
     warn: 14
   slug: amazon-payment-cryptography-spectral-rules
 score:
-  band: strong
-  composite: 60.0
+  band: exemplar
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.49
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 42
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 63.5
-    developer_ergonomics: 56.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 58.1
+    access_clarity: 85.1
+    contract_governance: 31.8
+    contract_quality: 80.4
+    developer_ergonomics: 64.9
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 83.3
+      total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1307,6 +1555,14 @@ security:
   name: Amazon Payment Cryptography Trust Center
   slug: amazon-payment-cryptography-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 3
+skills:
+- name: import-export-keys
+  slug: amazon-payment-cryptography-import-export-keys
+- name: manage-key-lifecycle
+  slug: amazon-payment-cryptography-manage-key-lifecycle
+- name: pin-and-card-verification
+  slug: amazon-payment-cryptography-pin-and-card-verification
 slug: amazon-payment-cryptography
 tags:
 - Amazon Web Services

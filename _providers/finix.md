@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -503,6 +507,21 @@ common:
   title: ''
   type: APIReference
   url: https://finix.com/docs/api
+- group: commercial
+  href: https://artifacts.apis.io/finix/terms/finix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finix/privacy/finix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finix/eligibility/finix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finix-eligibility.yml
 created: '2026-07-17'
 description: Finix is a full-stack payments technology provider that lets software platforms, marketplaces, and merchants accept and send payments online and in person. The Finix API is a HAL/HATEOAS REST API (HTTP Basic authentication per RFC 7617, date-based Finix-Version header, cursor pagination, idempotency_id) covering Identities, Merchants, Payment Instruments, Authorizations, Transfers, Settlements, Disputes, Fee Profiles, Verifications, Onboarding Forms, Devices, Balance Transfers, Split Transfers, and Webhooks, plus low-code Checkout, Payment Links, Subscriptions, and Payouts. It is Level 1 PCI DSS certified with finix.js browser tokenization, native iOS/Android SDKs, and official Python, Node.js, Java, and PHP client libraries. This profile was enriched from Finix's own public developer surface.
 finops:
@@ -523,18 +542,18 @@ modified: '2026-07-19'
 name: Finix
 nav: Providers
 network: true
-overview: 'Finix publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations API, Balance Transfers API, Compliance Forms API, and 16 more. Tagged areas include Company, Fintech, Payments, Payment Processing, and Payment Facilitation.
+overview: 'Finix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Authorizations API, Balance Transfers API, Compliance Forms API, and 16 more. Tagged areas include Company, Fintech, Payments, Payment Processing, and Payment Facilitation.
 
 
   The Finix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Finix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Finix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 45 more developer resources.'
 plans:
 - name: Finix Plans Pricing
   plan_count: 0
   slug: finix-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Finix Rate Limits
@@ -554,9 +573,26 @@ rules:
   slug: finix-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 19.5
+      score: 44.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.53
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -564,18 +600,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 57.0
+    contract_quality: 59.4
     developer_ergonomics: 74.4
     discoverability: 71.7
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.5
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -592,8 +628,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 44.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

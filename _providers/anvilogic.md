@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Anvilogic MCP Server is the platform's Model Context Protocol surface, letting AI agents and MCP clients call Anvilogic platform tools against a customer's security graph, detections, searches, an
@@ -171,6 +175,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/anvilogic_stock/
+- group: commercial
+  href: https://artifacts.apis.io/anvilogic/terms/anvilogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anvilogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anvilogic/privacy/anvilogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anvilogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anvilogic/compliance/anvilogic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anvilogic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anvilogic/eligibility/anvilogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anvilogic-eligibility.yml
 created: '2026-07-31'
 description: Anvilogic is an Agentic SecOps platform founded in 2019 by former SOC practitioners. It runs AI automation across the security operations lifecycle — onboarding, federated search, detection engineering, and triage & investigation — on top of the SIEMs, data lakes, and storage services a security team already operates, without requiring data migration. An AI Operating System coordinates task-scoped agents over an enterprise security graph, and Blueprints chains those agents into repeatable, human-approved workflows. The platform integrates with Splunk, Snowflake, Databricks, Microsoft Sentinel, Elastic, CrowdStrike, Amazon S3, and dozens of EDR, SOAR, and workflow tools. Anvilogic exposes an OAuth 2.1 protected Model Context Protocol (MCP) server so agents and customer-configured MCP connectors can call platform tools directly.
 image: https://cdn.prod.website-files.com/6a4cfd0a31bb60a376cd1ee9/6a68af2d3deeaa9baf085208_anvilogic-og-1c-1200x630.png
@@ -186,7 +210,7 @@ network: true
 overview: 'Anvilogic is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Security Operations, and Detection Engineering.
 
 
-  Anvilogic''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, pricing, support, authentication, and 20 more developer resources.'
+  Anvilogic''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, pricing, support, authentication, and 24 more developer resources.'
 plans:
 - name: Anvilogic Plans Pricing
   plan_count: 10
@@ -194,9 +218,20 @@ plans:
 random_paper: 20
 score:
   band: thin
-  composite: 38.7
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 37.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.6
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -204,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 38.7
+    operational_transparency: 16.7
+  previous_composite: 38.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

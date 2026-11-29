@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Datafy Data API is a beta JSON-over-HTTP reporting API that returns aggregated visitation analytics for a destination. It is RPC-shaped rather than resource-shaped: three fixed endpoints, with the'
@@ -157,6 +161,11 @@ common:
   title: ''
   type: PrivacyMetrics
   url: https://www.datafy.com/ccpa-metrics
+- group: other
+  href: https://artifacts.apis.io/datafy/privacy/datafy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datafy-privacy-policy.yml
 created: '2026-07-17'
 description: Datafy is a location-analytics and advertising platform, founded in 2018 and headquartered in Ogden, Utah, that helps destinations and communities turn visitation, spending, and behavioral signals into marketing decisions. It serves travel and tourism boards, attractions, downtowns, retail partners, and civic organizations with three core offerings — data analytics, targeted advertising, and real-world attribution — alongside Tally, a hardware attendance-measurement sensor. Datafy does publish a public API reference at https://www.datafy.com/docs covering the Datafy Data API, a self-described beta JSON-over-HTTP reporting API at api.datafy.com with three endpoints (data, options, progress), authenticated by a 30-day portal-issued bearer JWT that a customer-experience representative must unlock before the API Access page becomes visible. No OpenAPI, SDK, package, or self-service signup is published, and the company's widest developer-touching surface is its per-customer measurement
   tag family — website pixel, 1x1 media impression pixels, and click tags. The company reports 500+ clients and holds a SOC 2 Type II certification from A-LIGN.
@@ -169,7 +178,7 @@ network: true
 overview: 'Datafy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Advertising, Location Intelligence, and Attribution.
 
 
-  Datafy''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 18 more developer resources.'
+  Datafy''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 19 more developer resources.'
 plans:
 - name: Datafy Plans Pricing
   plan_count: 0
@@ -181,9 +190,20 @@ rate_limits:
   slug: datafy-rate-limits
 score:
   band: thin
-  composite: 27.7
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 26.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.36
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -191,7 +211,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
@@ -204,7 +224,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.7
+  previous_composite: 27.4
   provenance:
     conformance: first-party
   regulatory:
@@ -218,9 +238,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

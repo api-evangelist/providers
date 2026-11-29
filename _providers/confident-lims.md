@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Confident Lims Agentic Access
+  name: Confident LIMS Agentic Access
   operation_count: 45
   slug: confident-lims-agentic-access
   summary_line: 45 operations · 17 acting
@@ -164,6 +168,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/confident-lims-clients-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/confident-lims/terms/confident-lims-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/confident-lims-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/confident-lims/privacy/confident-lims-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/confident-lims-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/confident-lims/eligibility/confident-lims-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/confident-lims-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/confident-lims/ai-preferences/confident-lims-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/confident-lims-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/confident-lims/data-license/confident-lims-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/confident-lims-data-license.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -292,7 +321,7 @@ description: Confident LIMS (CC Software LLC, formerly Confident Cannabis, found
 finops:
 - has_sources: true
   method: derived
-  name: Confident Lims Finops
+  name: Confident LIMS Finops
   primary_unit: tier fee / month
   service_category: ''
   slug: confident-lims-finops
@@ -303,21 +332,21 @@ modified: '2026-07-18'
 name: Confident LIMS
 nav: Providers
 network: true
-overview: 'Confident LIMS publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client Info API, Clients API, Lab Info API, and 7 more. Tagged areas include Company, LIMS, Laboratory Information Management, Analytical Testing, and Cannabis Testing.
+overview: 'Confident LIMS publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Client Info API, Clients API, Lab Info API, and 7 more. Tagged areas include Company, LIMS, Laboratory Information Management, Analytical Testing, and Cannabis Testing.
 
 
   The Confident LIMS catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Confident LIMS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Confident LIMS''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Confident Lims Plans Pricing
+- name: Confident LIMS Plans Pricing
   plan_count: 24
   slug: confident-lims-plans-pricing
-- name: Confident Lims Price Estimates
+- name: Confident LIMS Price Estimates
   plan_count: 0
   slug: confident-lims-price-estimates
-random_paper: 20
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -333,23 +362,40 @@ rules:
   slug: confident-lims-rules
 score:
   band: developing
-  composite: 53.8
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.81
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.2
+    contract_quality: 63.0
     developer_ergonomics: 32.7
     discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 56.4
+    operational_transparency: 11.9
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -365,9 +411,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -375,11 +421,11 @@ score:
 screenshot: https://apis.io/screenshots/confident-lims/confident-lims-2026-07-25T210248.png
 security:
 - kind: authentication
-  name: Confident Lims Authentication
+  name: Confident LIMS Authentication
   slug: confident-lims-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Confident Lims Domain Security
+  name: Confident LIMS Domain Security
   slug: confident-lims-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

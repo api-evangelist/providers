@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Open Meteo Agentic Access
+  name: Open-Meteo Agentic Access
   operation_count: 9
   slug: open-meteo-agentic-access
   summary_line: 9 operations
@@ -57,46 +61,91 @@ apis:
   baseurl_source: declared
   description: The Air Quality APIs API from Open-Meteo — 1 operation(s) for air quality apis.
   name: Open-Meteo Air Quality APIs API
+  phrasing_intents:
+  - id: getV1AirQuality
+    intent: Get hourly air quality forecasts
+    question: What is the current PM2.5 and ozone level for a location?
+  phrasing_ops: 1
   slug: open-meteo-air-quality-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Climate Change APIs API from Open-Meteo — 1 operation(s) for climate change apis.
   name: Open-Meteo Climate Change APIs API
+  phrasing_intents:
+  - id: getV1Climate
+    intent: Get daily climate data for a location
+    question: What daily temperature and precipitation did a location see historically and into the future?
+  phrasing_ops: 1
   slug: open-meteo-climate-change-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Elevation API API from Open-Meteo — 1 operation(s) for elevation api.
   name: Open-Meteo Elevation API
+  phrasing_intents:
+  - id: getV1Elevation
+    intent: Get terrain elevation for coordinates
+    question: What is the elevation of a point on the terrain?
+  phrasing_ops: 1
   slug: open-meteo-elevation-api-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Ensemble Forecast APIs API from Open-Meteo — 1 operation(s) for ensemble forecast apis.
   name: Open-Meteo Ensemble Forecast APIs API
+  phrasing_intents:
+  - id: getV1Ensemble
+    intent: Get an ensemble weather forecast
+    question: Can I get probabilistic weather forecasts from several models for a location?
+  phrasing_ops: 1
   slug: open-meteo-ensemble-forecast-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Flood APIs API from Open-Meteo — 1 operation(s) for flood apis.
   name: Open-Meteo Flood APIs API
+  phrasing_intents:
+  - id: getV1Flood
+    intent: Get a river discharge forecast
+    question: What is the forecasted river discharge for a location?
+  phrasing_ops: 1
   slug: open-meteo-flood-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Historical Weather APIs API from Open-Meteo — 1 operation(s) for historical weather apis.
   name: Open-Meteo Historical Weather APIs API
+  phrasing_intents:
+  - id: getV1Archive
+    intent: Get historical weather for a location
+    question: What was the weather like at a location over a past date range?
+  phrasing_ops: 1
   slug: open-meteo-historical-weather-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Marine Weather APIs API from Open-Meteo — 1 operation(s) for marine weather apis.
   name: Open-Meteo Marine Weather APIs API
+  phrasing_intents:
+  - id: getV1Marine
+    intent: Get hourly marine weather forecasts
+    question: What wave height, direction and period does the ocean have at a coastal location?
+  phrasing_ops: 1
   slug: open-meteo-marine-weather-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Seasonal Forecast APIs API from Open-Meteo — 1 operation(s) for seasonal forecast apis.
   name: Open-Meteo Seasonal Forecast APIs API
+  phrasing_intents:
+  - id: getV1Seasonal
+    intent: Get a seasonal weather forecast
+    question: Can I get a seasonal forecast for a location up to 9 months ahead?
+  phrasing_ops: 1
   slug: open-meteo-seasonal-forecast-apis-api
 - baseURL: https://api.open-meteo.com
   baseurl_source: declared
   description: The Weather Forecast APIs API from Open-Meteo — 1 operation(s) for weather forecast apis.
   name: Open-Meteo Weather Forecast APIs API
+  phrasing_intents:
+  - id: getV1Forecast
+    intent: Get a weather forecast for a location
+    question: What will the weather be like in Paris over the next week?
+  phrasing_ops: 1
   slug: open-meteo-weather-forecast-apis-api
 artifact_total: 33
 collections:
@@ -128,6 +177,11 @@ collections:
   name: Open-Meteo Air Quality Air Quality APIs Weather Forecast APIs API
   slug: open-open-meteo-weather-forecast-apis-api
 common:
+- group: other
+  href: https://artifacts.apis.io/open-meteo/capabilities/open-meteo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/open-meteo-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/open-meteo/agentic-access/open-meteo-agentic-access.yml
   title: ''
@@ -186,21 +240,21 @@ description: Open-Meteo is an open-source weather API that provides free global 
   is open-source under the AGPLv3 license and can be self-hosted, while the underlying weather data is released under CC BY 4.0.
 examples:
 - key_count: 9
-  name: Open Meteo Air Quality Example
+  name: Open-Meteo Air Quality Example
   slug: open-meteo-air-quality-example
 - key_count: 1
-  name: Open Meteo Elevation Example
+  name: Open-Meteo Elevation Example
   slug: open-meteo-elevation-example
 - key_count: 2
-  name: Open Meteo Geocoding Example
+  name: Open-Meteo Geocoding Example
   slug: open-meteo-geocoding-example
 - key_count: 9
-  name: Open Meteo Weather Forecast Example
+  name: Open-Meteo Weather Forecast Example
   slug: open-meteo-weather-forecast-example
 finops:
 - has_sources: false
   method: generated
-  name: Open Meteo Finops
+  name: Open-Meteo Finops
   primary_unit: ''
   service_category: ''
   slug: open-meteo-finops
@@ -226,21 +280,21 @@ modified: '2026-09-16'
 name: Open-Meteo
 nav: Providers
 network: true
-overview: 'Open-Meteo publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Air Quality APIs API, Climate Change APIs API, Elevation API, and 7 more. Tagged areas include Weather, Forecast, Historical Weather, Air Quality, and Marine.
+overview: 'Open-Meteo publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Air Quality APIs API, Climate Change APIs API, Elevation API, and 7 more. Tagged areas include Weather, Forecast, Historical Weather, Air Quality, and Marine.
 
 
   The Open-Meteo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Open-Meteo''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
+  Open-Meteo''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Open Meteo Plans Pricing
+- name: Open-Meteo Plans Pricing
   plan_count: 4
   slug: open-meteo-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Open Meteo Rate Limits
+  name: Open-Meteo Rate Limits
   slug: open-meteo-rate-limits
 rules:
 - authorship: generated
@@ -256,9 +310,20 @@ rules:
   slug: open-meteo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 30.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.38
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 60.3
     catalog_earned_first_party: 0.0
     catalog_gap: 54.8
@@ -266,13 +331,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 48.5
+    contract_quality: 52.8
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 29.6
+    operational_transparency: 31.0
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -296,7 +361,7 @@ score:
 screenshot: https://apis.io/screenshots/open-meteo/open-meteo-2026-06-20T190840.png
 security:
 - kind: domain-security
-  name: Open Meteo Domain Security
+  name: Open-Meteo Domain Security
   slug: open-meteo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: open-meteo

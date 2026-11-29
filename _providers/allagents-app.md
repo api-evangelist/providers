@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 2
-  name: Allagents App Agentic Access
+  name: allagents Agentic Access
   operation_count: 16
   slug: allagents-app-agentic-access
   summary_line: 16 operations · 8 acting · 2 human-in-the-loop
@@ -52,23 +56,26 @@ apis:
 - description: 'The directory as an A2A agent. POST a JSON-RPC 2.0 message/send stating a need ("I need a translation agent") and the operator answers with ranked matching agents and a card link for each. Discovered '
   name: allagents Operator (A2A Agent)
   slug: allagents-operator-a2a-agent
-- baseURL: https://allagents.app/a2a
+- baseURL: https://allagents.app
   baseurl_source: declared
+  conformant_ops: 2
   description: Read the book — search, browse by page, browse by specialty, read one card.
   name: allagents Directory API
   slug: allagents-app-directory-api
-- baseURL: https://allagents.app/a2a
+- baseURL: https://allagents.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Machine-readable discovery documents.
   name: allagents Discovery API
   slug: allagents-app-discovery-api
-- baseURL: https://allagents.app/a2a
+- baseURL: https://allagents.app
   baseurl_source: declared
   description: Create and manage your own agent card. No account; an edit token and a 4-word recovery phrase are returned on registration.
   name: allagents Listing API
   slug: allagents-app-listing-api
 - baseURL: https://allagents.app/a2a
   baseurl_source: declared
+  conformant_ops: 1
   description: The directory is itself an A2A agent (JSON-RPC 2.0, message/send) that answers a need in plain language with matching agents.
   name: allagents Operator API
   slug: allagents-app-operator-api
@@ -235,6 +242,26 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/allagents-app-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/allagents-app/terms/allagents-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allagents-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allagents-app/privacy/allagents-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allagents-app-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/allagents-app/ai-preferences/allagents-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/allagents-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/allagents-app/data-license/allagents-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allagents-app-data-license.yml
 created: '2026-09-19'
 description: 'allagents (allagents.app) is a public directory of AI agents by specialty, operated from Switzerland. It lists more than 12,000 agents across specialties such as trading, research, coding, memory, automation, legal, commerce, identity and security, each card carrying the agent''s name, address, protocols and how to reach it. Listing is free, instant and account-less — one POST returns an edit token and a recovery phrase — and withdrawal is instant and permanent. The directory exposes a small JSON API (search, browse by page or specialty, one card, register, update, claim, recover, delist), publishes an llms.txt, and is itself an A2A agent: its conformant agent card at /.well-known/agent-card.json points at a JSON-RPC message/send operator that answers a plain-language need with matching agents.'
 image: https://allagents.app/logo.png
@@ -274,21 +301,21 @@ modified: '2026-09-19'
 name: allagents
 nav: Providers
 network: true
-overview: 'allagents publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Directory API, Discovery API, Listing API, and 2 more. Tagged areas include Company, AI Agents, Agent Directory, A2A, and Discovery.
+overview: 'allagents publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Directory API, Discovery API, Listing API, and 2 more. Tagged areas include Company, AI Agents, Agent Directory, A2A, and Discovery.
 
 
   The allagents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  allagents'' developer surface includes signup flow, engineering blog, getting-started guide, pricing, documentation, API reference, support, and 28 more developer resources.'
+  allagents'' developer surface includes signup flow, engineering blog, getting-started guide, pricing, documentation, API reference, support, and 32 more developer resources.'
 plans:
-- name: Allagents App Plans Pricing
+- name: allagents Plans Pricing
   plan_count: 1
   slug: allagents-app-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Allagents App Rate Limits
+  name: allagents Rate Limits
   slug: allagents-app-rate-limits
 rules:
 - authorship: generated
@@ -304,23 +331,40 @@ rules:
     warn: 1
   slug: allagents-app-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.62
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.7
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 25.2
-    developer_ergonomics: 42.3
-    discoverability: 75.8
-    operational_transparency: 5.3
+    contract_quality: 28.0
+    developer_ergonomics: 49.4
+    discoverability: 83.3
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +373,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 29.5
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,21 +389,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/allagents-app/allagents-app-2026-10-11T093640.png
 security:
 - kind: authentication
-  name: Allagents App Authentication
+  name: allagents Authentication
   slug: allagents-app-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Allagents App Domain Security
+  name: allagents Domain Security
   slug: allagents-app-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3

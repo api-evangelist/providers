@@ -12,37 +12,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Learnworlds Agentic Access
+  name: LearnWorlds Agentic Access
   operation_count: 18
   slug: learnworlds-agentic-access
   summary_line: 18 operations · 8 acting
@@ -179,7 +184,7 @@ description: LearnWorlds is an online course and learning management (LMS) platf
 finops:
 - has_sources: true
   method: generated
-  name: Learnworlds Finops
+  name: LearnWorlds Finops
   primary_unit: ''
   service_category: Education and Learning Management
   slug: learnworlds-finops
@@ -190,7 +195,7 @@ modified: '2026-10-06'
 name: LearnWorlds
 nav: Providers
 network: true
-overview: 'LearnWorlds publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Courses API, Enrollments API, Payments API, and 4 more. Tagged areas include Online Courses, LMS, E-Learning, Education, and Course Platform.
+overview: 'LearnWorlds publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Courses API, Enrollments API, Payments API, and 4 more. Tagged areas include Online Courses, LMS, E-Learning, Education, and Course Platform.
 
 
   The LearnWorlds catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -198,13 +203,13 @@ overview: 'LearnWorlds publishes 7 API contracts indexed on the [APIs.io](https:
 
   LearnWorlds'' developer surface includes pricing, authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Learnworlds Plans Pricing
+- name: LearnWorlds Plans Pricing
   plan_count: 7
   slug: learnworlds-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Learnworlds Rate Limits
+  name: LearnWorlds Rate Limits
   slug: learnworlds-rate-limits
 rules:
 - authorship: generated
@@ -220,13 +225,30 @@ rules:
     warn: 2
   slug: learnworlds-rules
 scopes:
-- name: Learnworlds Scopes
+- name: LearnWorlds Scopes
   scope_count: 0
   slug: learnworlds-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 31.1
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.4
+      facet: regulatory
+      mean: 18.4
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.0
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.5
@@ -234,15 +256,15 @@ score:
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 48.5
+    contract_quality: 55.5
     developer_ergonomics: 14.3
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 32.1
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +277,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -265,11 +287,11 @@ score:
 screenshot: https://apis.io/screenshots/learnworlds/learnworlds-2026-07-25T224802.png
 security:
 - kind: authentication
-  name: Learnworlds Authentication
+  name: LearnWorlds Authentication
   slug: learnworlds-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Learnworlds Domain Security
+  name: LearnWorlds Domain Security
   slug: learnworlds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: learnworlds

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Atly provides place recommendation API accessed via MCP tools endpoint.
@@ -113,6 +117,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.atly.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/atly-com/terms/atly-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atly-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atly-com/privacy/atly-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atly-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/atly-com/eligibility/atly-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/atly-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/atly-com/ai-preferences/atly-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/atly-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/atly-com/data-license/atly-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atly-com-data-license.yml
 created: '2026-11-01'
 description: Atly provides context‑aware place recommendations, turning fragmented local signals into structured, explainable place intelligence. Users can specify intents such as "quiet café for work" or "dog‑friendly spot" and receive ranked matches with scores and reasons. The platform powers personal discovery today and enables partners—travel, hospitality, and marketplace services—to embed intelligent location insights into their products. Atly’s API offers place scoring, intent parsing, and rich attribute data, supporting AI assistants, travel planners, and location‑based applications.
 image: https://www.atly.com/top/images/logos/logo-blue.svg
@@ -128,32 +157,49 @@ network: true
 overview: 'Atly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Location, Recommendations, Artificial Intelligence, Mapping, and Personalization.
 
 
-  Atly''s developer surface includes engineering blog and 13 more developer resources.'
-random_paper: 14
+  Atly''s developer surface includes engineering blog and 18 more developer resources.'
+random_paper: 0
 scopes:
-- name: Atly Com Scopes
+- name: Atly Scopes
   scope_count: 0
   slug: atly-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 18.4
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 22.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.56
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 24.0
-    developer_ergonomics: 1.2
-    discoverability: 65.8
-    operational_transparency: 10.5
-  previous_composite: 21.4
+    contract_quality: 28.6
+    developer_ergonomics: 2.4
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.6
   provenance:
     conformance: unknown
     mcp: derived
@@ -162,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,15 +218,15 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Atly Com Authentication
+  name: Atly Authentication
   slug: atly-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Atly Com Domain Security
+  name: Atly Domain Security
   slug: atly-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Atly Com Vulnerability Disclosure
+  name: Atly Vulnerability Disclosure
   slug: atly-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: atly-com

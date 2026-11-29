@@ -1,13 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Enterprise
+  confidence: high
+  label: No public API program
   onboarding: unknown
-  pricing: enterprise
+  pricing: unknown
   public: false
   source:
-  - plans
-  - security
+  - llms.txt
+  - dns
   trial: false
   try_now: false
 agent_readiness:
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Machine-readable filing data for SouthState Bank Corporation is available from the U.S. Securities and Exchange Commission, not from the company. The SEC EDGAR submissions API returns the full filing '
@@ -94,6 +98,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/south-state-bank
+- group: commercial
+  href: https://artifacts.apis.io/south-state-corporation/terms/south-state-corporation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/south-state-corporation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/south-state-corporation/privacy/south-state-corporation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/south-state-corporation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/south-state-corporation/eligibility/south-state-corporation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/south-state-corporation-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/south-state-corporation/data-license/south-state-corporation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/south-state-corporation-data-license.yml
 coverage:
   checked: '2026-09-17'
   detail: SouthState ships end-user and treasury banking software only — the developer.southstatebank.com and api.southstatebank.com hosts do not resolve in DNS, and the bank's own llms.txt (200, curated from its sitemap on 2026-08-24) lists no API, developer, or integration page anywhere on www.southstatebank.com.
@@ -113,7 +137,7 @@ description: 'South State Corporation — now SouthState Bank Corporation (NYSE:
 finops:
 - has_sources: true
   method: generated
-  name: South State Corporation Finops
+  name: South State Finops
   primary_unit: ''
   service_category: Regional Banking
   slug: south-state-corporation-finops
@@ -127,21 +151,32 @@ network: true
 overview: 'South State is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, Regional Bank, Treasury Management, and Fortune 1000.
 
 
-  South State''s developer surface includes support and 10 more developer resources.'
+  South State''s developer surface includes support and 14 more developer resources.'
 plans:
-- name: South State Corporation Plans Pricing
+- name: South State Plans Pricing
   plan_count: 1
   slug: south-state-corporation-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: South State Corporation Rate Limits
+  name: South State Rate Limits
   slug: south-state-corporation-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 19.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.91
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -149,21 +184,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 16.1
+    operational_transparency: 4.8
+  previous_composite: 16.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,7 +208,7 @@ score:
 screenshot: https://apis.io/screenshots/south-state-corporation/south-state-corporation-2026-06-20T194228.png
 security:
 - kind: domain-security
-  name: South State Corporation Domain Security
+  name: South State Domain Security
   slug: south-state-corporation-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: south-state-corporation

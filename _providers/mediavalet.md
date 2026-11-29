@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 164
+- acting_count: 157
   human_in_the_loop: 1
-  name: Mediavalet Agentic Access
+  name: MediaValet Agentic Access
   operation_count: 312
   slug: mediavalet-agentic-access
-  summary_line: 312 operations · 164 acting · 1 human-in-the-loop
+  summary_line: 312 operations · 157 acting · 1 human-in-the-loop
 api_count: 11
 apis:
 - baseURL: https://api.mediavalet.com
@@ -499,13 +503,43 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/mediavalet
+- group: commercial
+  href: https://artifacts.apis.io/mediavalet/terms/mediavalet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mediavalet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mediavalet/privacy/mediavalet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mediavalet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mediavalet/compliance/mediavalet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mediavalet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mediavalet/eligibility/mediavalet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mediavalet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mediavalet/ai-preferences/mediavalet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mediavalet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mediavalet/data-license/mediavalet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mediavalet-data-license.yml
 created: '2026-07-05'
 description: MediaValet is a cloud-native, Microsoft Azure-based digital asset management (DAM) platform for storing, organizing, governing, sharing and distributing an organization's images, videos, documents and other brand, campaign and product assets. Its Open API is a RESTful, JSON, hypermedia-driven service at https://api.mediavalet.com, fronted by Azure API Management and secured with BOTH an OAuth 2.0 / OpenID Connect bearer token (issuer https://iam.mediavalet.com) and a per-account Ocp-Apim-Subscription-Key. The published surface runs to 312 operations across 29 resources - assets, categories, attributes, keywords, uploads, users, user groups, branded portals, lightboxes, direct/CDN links, downloads, sharing, crops, persons, saved searches, reports, notifications, organizational units and third-party integrations - plus SkyHOOK, an event service that delivers CloudEvents 1.0 messages to a webhook or a private Azure Event Grid instance. API versions are selected per request with
   the x-mv-api-version header (1.0 default, 1.1, 1.2). MediaValet publishes no OpenAPI; its machine-readable contract is a Postman Collection v2.1.0 at docs.mediavalet.com, from which the definitions in this repo are derived. Access requires an existing MediaValet subscription and an approved Developer Portal account.
 finops:
 - has_sources: true
   method: derived
-  name: Mediavalet Finops
+  name: MediaValet Finops
   primary_unit: ''
   service_category: ''
   slug: mediavalet-finops
@@ -516,21 +550,21 @@ modified: '2026-10-06'
 name: MediaValet
 nav: Providers
 network: true
-overview: 'MediaValet publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Categories API, Users API, and 26 more. Tagged areas include Digital Asset Management, Media, Assets, Content, and Marketing.
+overview: 'MediaValet publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Assets API, Categories API, Users API, and 26 more. Tagged areas include Digital Asset Management, Media, Assets, Content, and Marketing.
 
 
   The MediaValet catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MediaValet''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, signup flow, and 38 more developer resources.'
+  MediaValet''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, signup flow, and 44 more developer resources.'
 plans:
-- name: Mediavalet Plans Pricing
+- name: MediaValet Plans Pricing
   plan_count: 0
   slug: mediavalet-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Mediavalet Rate Limits
+  name: MediaValet Rate Limits
   slug: mediavalet-rate-limits
 rules:
 - authorship: generated
@@ -546,15 +580,32 @@ rules:
     warn: 7
   slug: mediavalet-rules
 scopes:
-- name: Mediavalet Scopes
+- name: MediaValet Scopes
   scope_count: 7
   slug: mediavalet-scopes
   summary_line: 7 scopes · authorizationCode/clientCredentials/password
 score:
   band: strong
-  composite: 57.6
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.15
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -562,13 +613,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 31.8
     contract_quality: 58.9
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 57.6
+    operational_transparency: 33.3
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -584,9 +635,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -594,15 +645,15 @@ score:
 screenshot: https://apis.io/screenshots/mediavalet/mediavalet-2026-08-07T172338.png
 security:
 - kind: authentication
-  name: Mediavalet Authentication
+  name: MediaValet Authentication
   slug: mediavalet-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Mediavalet Domain Security
+  name: MediaValet Domain Security
   slug: mediavalet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mediavalet Trust Center
+  name: MediaValet Trust Center
   slug: mediavalet-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 5

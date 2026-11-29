@@ -1,0 +1,192 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for KRTR platform providing venture diligence and founder development services.
+  name: KRTR API
+  slug: api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/krtr-ai/plans/krtr-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/krtr-ai-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/krtr-ai/well-known/krtr-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/krtr-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/krtr-ai/hosts/krtr-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/krtr-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/krtr-ai/vendors/krtr-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/krtr-ai-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://krtr.ai/auth/signin
+- group: other
+  title: ''
+  type: Leadership
+  url: https://krtr.ai/team
+- group: auth
+  href: https://artifacts.apis.io/krtr-ai/security/krtr-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/krtr-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://krtr.ai/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://krtr.ai/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://krtr.ai/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://krtr.ai/terms
+coverage:
+  checked: '2026-11-14'
+  detail: Provider documentation is HTML only and no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://krtr.ai/
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-14'
+description: KRTR is the collective-intelligence AI operating system for venture diligence and founder development. One platform, both sides of the table. Founders see their deck the way a VC will before they send it; investors screen every deck through their own thesis. The platform enables deal flow, investment intelligence, and founder growth with AI assistance.
+image: https://firebasestorage.googleapis.com/v0/b/krtr-ai.firebasestorage.app/o/platform%2Fframes%2Fs8-network-effect.png?alt=media
+layout: provider
+modified: '2026-11-14'
+name: KRTR
+nav: Providers
+network: true
+overview: 'KRTR is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Venture Capital, Deal Flow, Investment Intelligence, Artificial Intelligence, and Workspace.
+
+
+  KRTR''s developer surface includes pricing and 10 more developer resources.'
+plans:
+- name: KRTR Plans Pricing
+  plan_count: 3
+  slug: krtr-ai-plans-pricing
+random_paper: 22
+score:
+  band: emerging
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 18.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.87
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 58.9
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 17.9
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: KRTR Domain Security
+  slug: krtr-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: krtr-ai
+tags:
+- Venture Capital
+- Deal Flow
+- Investment Intelligence
+- Artificial Intelligence
+- Workspace
+- Portfolio Tracking
+- Peer Review
+website: https://krtr.ai/
+---

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 54.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Ezoic Agentic Access
+  name: ezoic Agentic Access
   operation_count: 19
   slug: ezoic-agentic-access
   summary_line: 19 operations · 7 acting
@@ -72,23 +76,23 @@ apis:
   description: The CDN REST API clears and purges cached content on the Ezoic CDN — a single URL, a batch of URLs in groups of 100, a comma-separated set of surrogate keys, or a whole domain — plus a ping liveness c
   name: ezoic CDN API
   slug: ezoic-cdn-api
-- baseURL: https://api-gateway.ezoic.com/subscriptions/v1
-  baseurl_source: declared
+- baseURL: https://api-gateway.ezoic.com
+  baseurl_source: contract
   description: Pulling report data and ad-hoc custom data.
   name: ezoic Data API
   slug: ezoic-data-api
-- baseURL: https://api-gateway.ezoic.com/subscriptions/v1
-  baseurl_source: declared
+- baseURL: https://api-gateway.ezoic.com
+  baseurl_source: contract
   description: Multifilters and multifilter types used to build segments.
   name: ezoic Filters API
   slug: ezoic-filters-api
-- baseURL: https://api-gateway.ezoic.com/subscriptions/v1
-  baseurl_source: declared
+- baseURL: https://api-gateway.ezoic.com
+  baseurl_source: contract
   description: Predefined and custom report definitions.
   name: ezoic Reports API
   slug: ezoic-reports-api
-- baseURL: https://api-gateway.ezoic.com/subscriptions/v1
-  baseurl_source: declared
+- baseURL: https://api-gateway.ezoic.com
+  baseurl_source: contract
   description: Segments that split report data into categories.
   name: ezoic Segments API
   slug: ezoic-segments-api
@@ -297,13 +301,38 @@ common:
   title: ''
   type: Website
   url: https://www.ezoic.com/
+- group: commercial
+  href: https://artifacts.apis.io/ezoic/terms/ezoic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ezoic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ezoic/privacy/ezoic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ezoic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ezoic/eligibility/ezoic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ezoic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ezoic/ai-preferences/ezoic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ezoic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ezoic/data-license/ezoic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ezoic-data-license.yml
 created: '2026-07-17'
 description: 'Ezoic is a website monetization and audience-growth platform for publishers, and a performance advertising marketplace for brands. Publishers integrate EzoicAds (via JavaScript, mobile SDKs for Android/iOS/Flutter/React Native/Unity, or framework SDKs for Angular/React/Vue) to run native, sticky, video, anchor, rewarded, and interstitial ad formats across 5,000+ premium sites. Beyond ads, Ezoic offers first-party Identity (ezID), Visitor Accounts (ezAuth), Ezoic Subscriptions (paywalls, donations, and a server-to-server REST API for verifying reader access), a Web Games ad SDK, and Custom Events into its Big Data Analytics platform. Its developer surface is a single API gateway (api-gateway.ezoic.com) fronting three services enabled individually from the dashboard and sharing one developerKey — Big Data Analytics for reports, segments and custom data; CDN for cache clearing and purging; and Subscriptions for server-side reader entitlement checks. Ezoic also runs three hosted
   MCP servers: a read-only Analytics server over OAuth, an anonymous Setup Assistant listed in the official MCP Registry as com.ezoic/setup, and an OAuth-gated endpoint on bidsystem.ai, its performance advertising platform for brands.'
 finops:
 - has_sources: true
   method: derived
-  name: Ezoic Finops
+  name: ezoic Finops
   primary_unit: ''
   service_category: ''
   slug: ezoic-finops
@@ -318,21 +347,21 @@ modified: '2026-08-13'
 name: ezoic
 nav: Providers
 network: true
-overview: 'ezoic publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Products API, Purchases API, and 5 more. Tagged areas include Company, Advertising, AdTech, Publisher Monetization, and Analytics.
+overview: 'ezoic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Access API, Products API, Purchases API, and 5 more. Tagged areas include Company, Advertising, AdTech, Publisher Monetization, and Analytics.
 
 
   The ezoic catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ezoic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
+  ezoic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
-- name: Ezoic Plans Pricing
+- name: ezoic Plans Pricing
   plan_count: 2
   slug: ezoic-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Ezoic Rate Limits
+  name: ezoic Rate Limits
   slug: ezoic-rate-limits
 rules:
 - authorship: generated
@@ -348,29 +377,52 @@ rules:
     warn: 1
   slug: ezoic-rules
 scopes:
-- name: Ezoic Scopes
+- name: ezoic Scopes
   scope_count: 2
   slug: ezoic-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 53.2
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.03
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 29.3
+    contract_quality: 33.4
     developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 52.7
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,8 +439,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -396,15 +448,15 @@ score:
 screenshot: https://apis.io/screenshots/ezoic/ezoic-2026-07-25T214052.png
 security:
 - kind: authentication
-  name: Ezoic Authentication
+  name: ezoic Authentication
   slug: ezoic-authentication
   summary_line: apiKey/oauth2 · 6 schemes
 - kind: domain-security
-  name: Ezoic Domain Security
+  name: ezoic Domain Security
   slug: ezoic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ezoic Vulnerability Disclosure
+  name: ezoic Vulnerability Disclosure
   slug: ezoic-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 4

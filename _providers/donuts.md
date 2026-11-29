@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'HTTP Reports API for accredited registrars: retrieves weekly domain and billing report files (CSV, gzip-compressed) from the Identity Digital registry. Authenticated with registrar login credentials o'
@@ -82,6 +86,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.identity.digital/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/donuts/terms/donuts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/donuts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/donuts/privacy/donuts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/donuts-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/donuts/ai-preferences/donuts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/donuts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/donuts/data-license/donuts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/donuts-data-license.yml
 created: '2026-07-17'
 description: 'Donuts (now operating as Identity Digital, following the 2022 merger of Donuts Inc. and Afilias) runs the world''s largest portfolio of new generic top-level domains (gTLDs) — more than 280 extensions such as .email, .guru, .social, .live, and .restaurant. As a wholesale domain registry it provides DNS infrastructure, domain-name security, premium-domain services, and rights-protection tooling to the accredited registrars and resellers who sell domains to end customers. Its programmatic surface is registry-oriented and partner-facing: an EPP (Extensible Provisioning Protocol) interface for domain provisioning, a HTTP Reports API that delivers weekly domain and billing report files (CSV.gz over HTTP basic auth), and a Registrar Portal. There is no public REST/OpenAPI developer surface.'
 image: https://cdn.prod.website-files.com/643d4b3fc3e02d37e33dd7d5/64931155928ec2e64df108cf_img_opengraph.jpg
@@ -93,13 +117,24 @@ network: true
 overview: 'Donuts is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Domains, DNS, and Domain Registry.
 
 
-  Donuts'' developer surface includes documentation, API reference, support, engineering blog, and 5 more developer resources.'
-random_paper: 21
+  Donuts'' developer surface includes documentation, API reference, support, engineering blog, and 9 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 16.2
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 19.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.86
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 16.2
+  previous_composite: 17.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

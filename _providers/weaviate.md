@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 3
@@ -55,111 +59,386 @@ apis:
   baseurl_source: spec
   description: The authz API from Weaviate — 16 operation(s) for authz.
   name: Weaviate Authz API
+  phrasing_intents:
+  - id: getRoles
+    intent: List all roles and their permissions
+    question: Which roles exist in Weaviate and what permissions do they have?
+  - id: createRole
+    intent: Create a role with permissions
+    question: How do I define a new role with specific permissions?
+  - id: addPermissions
+    intent: Add permissions to an existing role
+    question: Can I grant a role more permissions without touching its existing ones?
+  - id: removePermissions
+    intent: Revoke permissions from a role
+    question: Can I take away permissions from a role?
+  - id: getRole
+    intent: Get a role's permissions
+    question: What permissions does a specific role have?
+  - id: deleteRole
+    intent: Delete a role
+    question: How do I remove a role from the authz system?
+  - id: hasPermission
+    intent: Check whether a role has a permission
+    question: Does a role have permission to read a collection?
+  - id: getUsersForRoleDeprecated
+    intent: List users assigned to a role (deprecated)
+    question: Which users have a given role, using the older endpoint?
+  phrasing_ops: 18
   slug: weaviate-authz-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The backups API from Weaviate — 3 operation(s) for backups.
   name: Weaviate Backups API
+  phrasing_intents:
+  - id: backups.create
+    intent: Create a backup of collections
+    question: How do I back up my Weaviate collections to Google Cloud Storage?
+  - id: backups.list
+    intent: List backups on a storage backend
+    question: Which backups have been created on my filesystem storage?
+  - id: backups.create.status
+    intent: Check a backup creation's status
+    question: Is my backup still being created?
+  - id: backups.cancel
+    intent: Cancel a backup creation
+    question: How do I stop a backup that is still in progress?
+  - id: backups.restore
+    intent: Restore collections from a backup
+    question: How do I restore a collection from a backup on S3?
+  - id: backups.restore.status
+    intent: Check a backup restoration
+    question: Has my backup finished restoring?
+  - id: backups.restore.cancel
+    intent: Cancel a backup restoration
+    question: How do I stop a restore that is still in progress?
+  phrasing_ops: 7
   slug: weaviate-backups-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The batch API from Weaviate — 2 operation(s) for batch.
   name: Weaviate Batch API
+  phrasing_intents:
+  - id: batch.objects.create
+    intent: Create several data objects in one request
+    question: How do I register many data objects in a single batch request?
+  - id: batch.objects.delete
+    intent: Delete many objects matching a filter
+    question: How do I delete all objects matching a filter in one request?
+  - id: batch.references.create
+    intent: Create cross-references in bulk
+    question: How do I create many cross-references between items at once?
+  phrasing_ops: 3
   slug: weaviate-batch-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The classifications API from Weaviate — 2 operation(s) for classifications.
   name: Weaviate Classifications API
+  phrasing_intents:
+  - id: classifications.post
+    intent: Start a background classification
+    question: How do I kick off a text classification on a collection in the background?
+  - id: classifications.get
+    intent: Get a classification task's status
+    question: Has my background classification finished yet?
+  phrasing_ops: 2
   slug: weaviate-classifications-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The cluster API from Weaviate — 1 operation(s) for cluster.
   name: Weaviate Cluster API
+  phrasing_intents:
+  - id: cluster.get.statistics
+    intent: Get Raft cluster statistics
+    question: How is Raft doing across my Weaviate cluster?
+  phrasing_ops: 1
   slug: weaviate-cluster-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The discovery API from Weaviate — 1 operation(s) for discovery.
   name: Weaviate Discovery API
+  phrasing_intents:
+  - id: getWellKnownOpenidConfiguration
+    intent: Get OpenID Connect discovery information
+    question: Where can I find the OpenID Connect issuer and scopes for Weaviate?
+  phrasing_ops: 1
   slug: weaviate-discovery-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The distributedTasks API from Weaviate — 1 operation(s) for distributedtasks.
   name: Weaviate Distributed Tasks API
+  phrasing_intents:
+  - id: distributedTasks.get
+    intent: List distributed tasks in the cluster
+    question: What distributed tasks are running across my Weaviate cluster?
+  phrasing_ops: 1
   slug: weaviate-distributedtasks-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The export API from Weaviate — 2 operation(s) for export.
   name: Weaviate Export API
+  phrasing_intents:
+  - id: export.create
+    intent: Start a data export to a backend
+    question: How do I export my Weaviate data to S3 or GCS?
+  - id: export.status
+    intent: Check an export's progress
+    question: Has my export finished yet?
+  - id: export.cancel
+    intent: Cancel an export
+    question: How do I stop an export that's still running?
+  phrasing_ops: 3
   slug: weaviate-export-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The mcp API from Weaviate — 1 operation(s) for mcp.
   name: Weaviate MCP API
+  phrasing_intents:
+  - id: mcp.post
+    intent: Send JSON-RPC requests to the MCP endpoint
+    question: How do I discover and invoke tools through MCP?
+  - id: mcp.get
+    intent: Open an MCP stream for server-sent events
+    question: How do I open a server-sent event stream for MCP?
+  - id: mcp.delete
+    intent: Terminate an MCP session
+    question: How do I end an MCP session?
+  phrasing_ops: 3
   slug: weaviate-mcp-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The meta API from Weaviate — 1 operation(s) for meta.
   name: Weaviate Meta API
+  phrasing_intents:
+  - id: meta.get
+    intent: Get instance metadata
+    question: Which version of Weaviate is my instance running?
+  phrasing_ops: 1
   slug: weaviate-meta-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The namespaces API from Weaviate — 2 operation(s) for namespaces.
   name: Weaviate Namespaces API
+  phrasing_intents:
+  - id: listNamespaces
+    intent: List cluster-level namespaces
+    question: Which cluster-level namespaces exist in my Weaviate cluster?
+  - id: createNamespace
+    intent: Create a cluster-level namespace
+    question: How do I create a new cluster-level namespace?
+  - id: getNamespace
+    intent: Get a cluster-level namespace
+    question: What are the details of a specific namespace?
+  - id: deleteNamespace
+    intent: Delete a cluster-level namespace
+    question: How do I hard-delete a namespace?
+  phrasing_ops: 4
   slug: weaviate-namespaces-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The nodes API from Weaviate — 2 operation(s) for nodes.
   name: Weaviate Nodes API
+  phrasing_intents:
+  - id: nodes.get
+    intent: Get status for all nodes
+    question: How do I check the status of every node in my cluster?
+  - id: nodes.get.class
+    intent: Get node status for a collection
+    question: Which nodes host shards for a particular collection?
+  phrasing_ops: 2
   slug: weaviate-nodes-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The objects API from Weaviate — 7 operation(s) for objects.
   name: Weaviate Objects API
+  phrasing_intents:
+  - id: objects.list
+    intent: List data objects in a collection
+    question: How do I list all the objects stored in a Weaviate collection?
+  - id: objects.create
+    intent: Create a data object in a collection
+    question: How do I add a new record to a Weaviate collection as a single object?
+  - id: objects.delete
+    intent: Delete an object by UUID (legacy)
+    question: Is there a deprecated endpoint that deletes an object by UUID?
+  - id: objects.get
+    intent: Get an object by UUID (legacy)
+    question: Is there a deprecated endpoint that fetches an object by its UUID without the class name?
+  - id: objects.patch
+    intent: Patch an object by UUID (legacy)
+    question: Is there a deprecated endpoint that patches an object by UUID?
+  - id: objects.update
+    intent: Replace an object by UUID (legacy)
+    question: Is there a deprecated endpoint that overwrites an object's properties by UUID?
+  - id: objects.head
+    intent: Check an object exists by UUID (legacy)
+    question: Is there a deprecated endpoint that checks an object exists by UUID?
+  - id: objects.class.get
+    intent: Get an object by collection and UUID
+    question: How do I fetch an object when I know both its collection and UUID?
+  phrasing_ops: 21
   slug: weaviate-objects-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The oidc API from Weaviate — 1 operation(s) for oidc.
   name: Weaviate Oidc API
+  phrasing_intents:
+  - id: getWellKnownOpenidConfiguration
+    intent: Get the OIDC discovery document
+    question: Where is the OpenID Connect discovery document for Weaviate?
+  phrasing_ops: 1
   slug: weaviate-oidc-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The references API from Weaviate — 1 operation(s) for references.
   name: Weaviate References API
+  phrasing_intents:
+  - id: batch.references.create
+    intent: Create cross-references in bulk
+    question: How do I link items in different collections by reference in one batch?
+  phrasing_ops: 1
   slug: weaviate-references-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The replication API from Weaviate — 7 operation(s) for replication.
   name: Weaviate Replication API
+  phrasing_intents:
+  - id: replicate
+    intent: Move or copy a shard replica
+    question: How do I move a shard replica from one node to another?
+  - id: deleteAllReplications
+    intent: Delete all replication operations
+    question: How do I clear every replication operation across all collections and nodes?
+  - id: forceDeleteReplications
+    intent: Force-delete a replication operation
+    question: Can I force-delete a replication operation that is stuck in a bad state?
+  - id: replicationDetails
+    intent: Get a replication operation's status
+    question: What is the current status of a shard replication operation?
+  - id: deleteReplication
+    intent: Delete a replication operation
+    question: How do I remove a replication operation that is still active?
+  - id: listReplication
+    intent: List replication operations
+    question: Which replication operations are currently registered?
+  - id: cancelReplication
+    intent: Cancel an active replication operation
+    question: How do I stop a shard replication that is in progress?
+  - id: getCollectionShardingState
+    intent: Get replica locations for a collection
+    question: Where are the replicas of each shard in a collection located?
+  phrasing_ops: 10
   slug: weaviate-replication-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The schema API from Weaviate — 12 operation(s) for schema.
   name: Weaviate Schema API
+  phrasing_intents:
+  - id: schema.dump
+    intent: Dump the full schema
+    question: What does my Weaviate schema look like right now?
+  - id: schema.objects.create
+    intent: Create a collection
+    question: How do I define a new collection with its own vectorizer and properties?
+  - id: schema.objects.get
+    intent: Get a collection's definition
+    question: What properties and vectorizer does a collection have?
+  - id: schema.objects.delete
+    intent: Delete a collection and its data
+    question: Does deleting a collection also remove all the data stored in it?
+  - id: schema.objects.update
+    intent: Update a collection's settings
+    question: How do I change the sharding or replication settings of an existing collection?
+  - id: schema.objects.properties.add
+    intent: Add a property to a collection
+    question: How do I add a new property to an existing collection?
+  - id: schema.objects.properties.delete
+    intent: Delete a property's inverted index
+    question: How do I remove the inverted index from a property?
+  - id: schema.objects.properties.tokenize
+    intent: Tokenize text with a property's settings
+    question: How does a property tokenize text so I can test it?
+  phrasing_ops: 22
   slug: weaviate-schema-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The tokenize API from Weaviate — 1 operation(s) for tokenize.
   name: Weaviate Tokenize API
+  phrasing_intents:
+  - id: tokenize
+    intent: Tokenize text with a method
+    question: How do I see how a piece of text gets split into tokens?
+  phrasing_ops: 1
   slug: weaviate-tokenize-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The users API from Weaviate — 6 operation(s) for users.
   name: Weaviate Users API
+  phrasing_intents:
+  - id: getOwnInfo
+    intent: Get my own user info
+    question: Which roles am I assigned in Weaviate?
+  - id: listAllUsers
+    intent: List all database users
+    question: Who are all the database users in my cluster?
+  - id: getUserInfo
+    intent: Get a database user's info
+    question: What roles and status does a specific database user have?
+  - id: createUser
+    intent: Create a database user
+    question: How do I create a new database user with an API key?
+  - id: deleteUser
+    intent: Delete a database user
+    question: How do I delete a database user?
+  - id: rotateUserApiKey
+    intent: Rotate a database user's API key
+    question: How do I rotate a database user's API key?
+  - id: activateUser
+    intent: Activate a deactivated database user
+    question: How do I reactivate a database user I deactivated?
+  - id: deactivateUser
+    intent: Deactivate a database user
+    question: How do I deactivate a database user?
+  phrasing_ops: 8
   slug: weaviate-users-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The Weaviate REST API API from Weaviate — 1 operation(s) for weaviate rest api.
   name: Weaviate REST API
+  phrasing_intents:
+  - id: weaviate.root
+    intent: List Weaviate's REST API endpoints
+    question: Which endpoints does the Weaviate REST API support?
+  phrasing_ops: 1
   slug: weaviate-weaviate-rest-api-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The .well Known API from Weaviate — 3 operation(s) for .well known.
   name: Weaviate .well Known API
+  phrasing_intents:
+  - id: weaviate.wellknown.liveness
+    intent: Check Weaviate liveness
+    question: Is my Weaviate instance up and responding to basic requests?
+  - id: weaviate.wellknown.readiness
+    intent: Check Weaviate readiness
+    question: Has Weaviate finished starting up and is ready for queries?
+  - id: getWellKnownOpenidConfiguration
+    intent: Get Weaviate's OIDC discovery
+    question: Where is the OpenID Connect issuer URL for my Weaviate instance?
+  phrasing_ops: 3
   slug: weaviate-well-known-api
 - baseURL: http://localhost:8080
   baseurl_source: spec
   description: The Graph QL API from Weaviate — 2 operation(s) for graph ql.
   name: Weaviate Graph QL API
+  phrasing_intents:
+  - id: graphql.post
+    intent: Run a single GraphQL query
+    question: How do I query Weaviate with a single GraphQL document?
+  - id: graphql.batch
+    intent: Run several GraphQL queries in one request
+    question: Can I send multiple GraphQL queries in a single request?
+  phrasing_ops: 2
   slug: weaviate-graph-ql-api
 artifact_total: 505
 collections:
@@ -441,6 +720,21 @@ common:
   title: ''
   type: LlmsText
   url: https://weaviate.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/weaviate/terms/weaviate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weaviate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weaviate/eligibility/weaviate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weaviate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/weaviate/data-license/weaviate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weaviate-data-license.yml
 created: '2024-06-18'
 description: Weaviate is an open-source, AI-native vector database that enables developers to build semantic search and AI-powered applications. It stores data as vector embeddings alongside structured properties, enabling lightning-fast similarity search using HNSW or flat indexes. Weaviate supports multi-tenancy, automatic vectorization via configurable modules, GraphQL and REST APIs, and enterprise features including authentication, authorization, backups, and replication.
 examples:
@@ -1699,13 +1993,13 @@ modified: '2026-09-16'
 name: Weaviate
 nav: Providers
 network: true
-overview: 'Weaviate publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authz API, Backups API, Batch API, and 19 more. Tagged areas include Vector Search, Artificial Intelligence, Machine Learning, Semantic Search, and Open Source.
+overview: 'Weaviate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Authz API, Backups API, Batch API, and 19 more. Tagged areas include Vector Search, Artificial Intelligence, Machine Learning, Semantic Search, and Open Source.
 
 
   The Weaviate catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Weaviate''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, changelog, support, and 26 more developer resources.'
+  Weaviate''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, changelog, support, and 29 more developer resources.'
 plans:
 - name: Weaviate Plans Pricing
   plan_count: 7
@@ -1713,7 +2007,7 @@ plans:
 - name: Weaviate Price Estimates
   plan_count: 0
   slug: weaviate-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Weaviate Rate Limits
@@ -1744,9 +2038,26 @@ rules:
   slug: weaviate-spectral-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.18
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -1754,13 +2065,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 63.8
     contract_governance: 27.3
-    contract_quality: 50.9
+    contract_quality: 55.5
     developer_ergonomics: 48.1
     discoverability: 63.3
-    operational_transparency: 39.5
-  previous_composite: 52.4
+    operational_transparency: 35.7
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1774,8 +2085,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

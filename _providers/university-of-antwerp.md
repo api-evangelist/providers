@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The university's federated login, published as a SAML 2.0 EntityDescriptor at https://idpx.ua.ac.be/idp/shibboleth (HTTP 200, application/xml, 16,305 bytes). Declares four SingleSignOnService bindings
@@ -165,13 +169,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-antwerp/terms/university-of-antwerp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-antwerp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-antwerp/privacy/university-of-antwerp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-antwerp-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-antwerp/data-license/university-of-antwerp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-antwerp-data-license.yml
 created: '2026-06-03'
 description: 'The University of Antwerp (Universiteit Antwerpen) is a public research university in Antwerp, Belgium. Unusually for this cohort it is a producer as well as a buyer: the library and archive department builds Wander — the platform that began in 1998 as Brocade — and hosts it on the university''s own infrastructure, so a vendor-looking domain (go.wander.be) resolves to 143.169.239.17 inside inetnum 143.169.0.0/16, netname UA, org "Universiteit Antwerpen" (RIPE). Other Flemish institutions are its tenants, not the other way round. Two institution-operated machine-readable surfaces were verified live in September 2026, both in that same address space. The Institutional Repository University of Antwerp (IRUA) serves a complete OAI-PMH 2.0 interface at repository.uantwerpen.be with six metadata formats (including CERIF 1.5, MARC 21 and Flemish VABB-SHW and FWO MODS profiles), four harvesting sets, ORCID iDs usable as set specifications, and deletedRecord=persistent. The Shibboleth
   identity provider publishes a signed SAML 2.0 EntityDescriptor at the legacy entityID https://idpx.ua.ac.be/idp/shibboleth, registered in the Belnet R&E Federation since 2012 and interfederated into eduGAIN; it is the strongest contract in this profile, it is institution-run on institution hardware, and the June 2026 pass missed it entirely. What the university does NOT operate is equally clear and is stated rather than padded: there is no developer portal, no API key programme, no open data portal (data.uantwerpen.be and api.uantwerpen.be do not resolve), no OpenAPI or AsyncAPI of its own, and no machine-readable course catalog — the programme catalog is HTML only. The learning management system is Anthology''s Blackboard running as a tenant on blackboard.uantwerpen.be, whose REST API answers on the university''s hostname but is Anthology''s contract, not the university''s. DOIs are registered through Crossref (member 29262); there is no DataCite membership.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Antwerp Finops
+  name: University of Antwerp Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-antwerp-finops
@@ -193,15 +212,15 @@ overview: 'University of Antwerp publishes 1 API contract indexed on the [APIs.i
   The University of Antwerp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Antwerp''s developer surface includes authentication, GitHub presence, engineering blog, YouTube channel, and 18 more developer resources.'
+  University of Antwerp''s developer surface includes authentication, GitHub presence, engineering blog, YouTube channel, and 21 more developer resources.'
 plans:
-- name: University Of Antwerp Plans Pricing
+- name: University of Antwerp Plans Pricing
   plan_count: 2
   slug: university-of-antwerp-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: University Of Antwerp Rate Limits
+  name: University of Antwerp Rate Limits
   slug: university-of-antwerp-rate-limits
 rules:
 - authorship: generated
@@ -218,9 +237,20 @@ rules:
   slug: university-of-antwerp-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 28.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 56.5
     catalog_earned_first_party: 5.0
     catalog_gap: 58.5
@@ -228,12 +258,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 28.8
-    contract_quality: 24.7
+    contract_quality: 27.4
     developer_ergonomics: 23.8
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -242,7 +272,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 27.6
+  previous_composite: 28.4
   provenance:
     conformance: first-party
     contracts:
@@ -255,9 +285,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -266,11 +296,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-antwerp/university-of-antwerp-2026-06-20T200126.png
 security:
 - kind: authentication
-  name: University Of Antwerp Authentication
+  name: University of Antwerp Authentication
   slug: university-of-antwerp-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: University Of Antwerp Domain Security
+  name: University of Antwerp Domain Security
   slug: university-of-antwerp-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: university-of-antwerp

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/assembleagents
+- group: commercial
+  href: https://artifacts.apis.io/assemble/terms/assemble-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/assemble-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/assemble/privacy/assemble-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/assemble-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/assemble/eligibility/assemble-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/assemble-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/assemble/ai-preferences/assemble-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/assemble-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/assemble/data-license/assemble-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/assemble-data-license.yml
 created: '2026-07-17'
 description: Assemble builds autonomous AI agents that help enterprise IT and business-systems teams automate development work inside core platforms such as Salesforce, SAP, Workday, and NetSuite. The agents scope changes across integrated ERP, CRM, and HRIS systems, understand cross-system dependencies, implement and validate modifications, and keep a complete audit trail so teams can review agent work, approve modifications, and revert individual changes or restore a system to a prior state. Assemble is a Y Combinator (Summer 2026) company targeting IT and business-systems teams managing complex enterprise transformations. This profile was added to the API Evangelist network as a portfolio-lead stub; as of this enrichment pass the company publishes no public developer API, documentation, or OpenAPI, so only its verified public identity and website properties are captured.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/assemble.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Assemble is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Enterprise Software, and IT Automation.
 
 
-  Assemble''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 4
+  Assemble''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 12
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 18.8
+      score: 7.3
+      weight: 0.15
+    base: 14.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.04
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.8
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

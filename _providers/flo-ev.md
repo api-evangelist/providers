@@ -1,14 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: No public developer program - partner/commercial integration only
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - authentication
-  - scopes
-  - security
+  - website
   trial: false
   try_now: false
 agent_readiness:
@@ -21,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The only live, anonymously callable machine-readable surface in FLO's estate. FLO's hardware and accessories store runs on Shopify, and that platform serves a Model Context Protocol server at https://
@@ -181,6 +183,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/floevcharging/lint-configurations/blob/295a04f23c35acde97ad94433c898329d0f8fc67/spectral/spectral-public.yml
+- group: commercial
+  href: https://artifacts.apis.io/flo-ev/terms/flo-ev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flo-ev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flo-ev/privacy/flo-ev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flo-ev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flo-ev/eligibility/flo-ev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flo-ev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flo-ev/ai-preferences/flo-ev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flo-ev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flo-ev/data-license/flo-ev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flo-ev-data-license.yml
 created: '2026-07-27'
 description: 'FLO is a Quebec City headquartered electric vehicle charging company, founded in 2009 as AddEnergie (addenergie.com now redirects to flo.com), that designs and manufactures its own Level 2 and DC fast charging hardware and operates one of the largest public charging networks in North America. FLO sits on the demand side of the electricity value chain rather than inside the regulated utility layer: it is a charge point operator and e-mobility service provider, not a distributor, transmitter or retailer, so Canada''s energy-data obligations do not reach it. Ontario''s Green Button regulation binds Ontario electricity and natural gas utilities, and Australia''s Consumer Data Right for energy is a different jurisdiction entirely; neither applies to FLO, and FLO publishes no consumer energy data API of any kind. Its API posture is closed and partner-mediated. flo.com has no developer subdomain and no published API reference: developer.flo.com, developers.flo.com, api.flo.com, docs.flo.com
   and data.flo.com all fail to resolve, and /developers, /api, /openapi.json, /swagger.json and /api-docs all return 404. FLO does name real interoperability standards on its own pages - OCPP 1.6J on the station-to-network side, OCPI for roaming with partner networks, and OpenADR 2.0 alongside "FLO''s flexible API" for utility demand response and smart grid integration - but each of those is reached through a commercial agreement rather than a signup form. Customer charging and session data is reachable only by the account holder through the account.flo.com login, and FLO publishes no open market, grid or station-location data feed under its own name. A second enrichment round in July 2026 did find live machine-readable surfaces on flo.com hosts, but all of them are platform-provided rather than FLO-authored: a Shopify storefront MCP server with five tools at store.flo.com/api/mcp plus public products.json and collections.json feeds, RFC 8414/9728 and OIDC discovery documents on store.flo.com,
@@ -201,8 +228,8 @@ overview: 'FLO is listed with 1 API on the [APIs.io](https://apis.io/) network. 
   The FLO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FLO''s developer surface includes authentication, engineering blog, support, documentation, and 27 more developer resources.'
-random_paper: 9
+  FLO''s developer surface includes authentication, engineering blog, support, documentation, and 32 more developer resources.'
+random_paper: 13
 rules:
 - authorship: provider
   effective_rule_count: 68
@@ -219,15 +246,26 @@ rules:
     warn: 0
   slug: flo-ev-lint-configurations-spectral-rules
 scopes:
-- name: Flo Ev Scopes
+- name: FLO Scopes
   scope_count: 38
   slug: flo-ev-scopes
   summary_line: 38 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.9
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 27.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.8
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 42.0
     catalog_earned_first_party: 5.0
     catalog_gap: 73.0
@@ -235,7 +273,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 33.3
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -248,7 +286,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.9
+  previous_composite: 29.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -258,9 +296,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -269,15 +307,15 @@ score:
 screenshot: https://apis.io/screenshots/flo-ev/flo-ev-2026-08-07T165350.png
 security:
 - kind: authentication
-  name: Flo Ev Authentication
+  name: FLO Authentication
   slug: flo-ev-authentication
   summary_line: openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Flo Ev Domain Security
+  name: FLO Domain Security
   slug: flo-ev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Flo Ev Trust Center
+  name: FLO Trust Center
   slug: flo-ev-trust-center
   summary_line: SOC 2 Type 2, SOC 2 Type 1, PCI DSS
 skill_count: 1

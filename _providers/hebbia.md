@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Matrix is Hebbia''s flagship AI workspace for reasoning across unstructured enterprise documents at scale. It runs spreadsheet-style queries (rows and columns) over very large document sets to extract '
@@ -105,6 +109,16 @@ common:
   title: ''
   type: Careers
   url: https://www.hebbia.com/careers
+- group: other
+  href: https://artifacts.apis.io/hebbia/privacy/hebbia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hebbia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hebbia/compliance/hebbia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hebbia-compliance.yml
 created: '2026-05-23'
 description: Hebbia provides institutional-grade AI for finance and high-stakes enterprise work, centered on its Matrix product that reasons across massive volumes of unstructured documents. The platform connects to enterprise data sources such as Snowflake, AWS S3, SharePoint, Box, Dropbox, and Egnyte, and financial data providers including FactSet, S&P Capital IQ, PitchBook, Guidepoint, and Thirdbridge. Hebbia is a sales-led enterprise product without a fully public developer portal; API and integration access is granted to customers through their account team.
 finops:
@@ -124,21 +138,32 @@ network: true
 overview: 'Hebbia is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Document AI, Due Diligence, Enterprise Search, and Financial Services.
 
 
-  Hebbia''s developer surface includes engineering blog, support, and 11 more developer resources.'
+  Hebbia''s developer surface includes engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Hebbia Plans Pricing
   plan_count: 1
   slug: hebbia-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Hebbia Rate Limits
   slug: hebbia-rate-limits
 score:
   band: emerging
-  composite: 13.4
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 17.9
+      score: 8.2
+      weight: 0.15
+    base: 14.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.8
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -146,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 13.4
+    operational_transparency: 4.8
+  previous_composite: 12.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

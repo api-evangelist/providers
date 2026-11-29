@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The GeniusAPI Suite is Claim Genius''s REST integration layer over its AI vehicle-inspection products. Documented flow: generate a JWT via /api/auth/token using an API ID and secret, upload JPG/PNG/MP4'
@@ -109,6 +113,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/claim-genius-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/claim-genius/terms/claim-genius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/claim-genius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/claim-genius/privacy/claim-genius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/claim-genius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/claim-genius/compliance/claim-genius-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/claim-genius-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/claim-genius/eligibility/claim-genius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/claim-genius-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/claim-genius/ai-preferences/claim-genius-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/claim-genius-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/claim-genius/data-license/claim-genius-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/claim-genius-data-license.yml
 coverage:
   checked: '2026-08-09'
   detail: The GeniusAPI page names real endpoints (/api/auth/token, /api/file/upload, /api/pipelines/{pipelineName}, /api/pipeline/requests/{requestId}) and advertises an OpenAPI 3.0 spec, but the only route to the reference is "Contact us at contactus@claimgenius.com to request developer access and documentation" — and the developer hub Claim Genius has actually provisioned, claimgenius.readme.io, answers HTTP 401 with a password form (a non-existent ReadMe subdomain returns 404, so the hub is real and deliberately closed).
@@ -134,27 +168,38 @@ network: true
 overview: 'Claim Genius is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Insurance Claims, Insurance Underwriting, Artificial Intelligence, and Computer Vision.
 
 
-  Claim Genius'' developer surface includes support, engineering blog, authentication, and 11 more developer resources.'
-random_paper: 14
+  Claim Genius'' developer surface includes support, engineering blog, authentication, and 17 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 18.7
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 16.6
+      score: 19.7
+      weight: 0.15
+    base: 20.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.4
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.4
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 57.1
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 21.4
   provenance:
     conformance: first-party
   regulatory:
@@ -162,10 +207,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

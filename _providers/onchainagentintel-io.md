@@ -17,6 +17,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: true
@@ -25,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: quarter
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Free, anonymous remote Model Context Protocol server at https://api.onchainagentintel.io/mcp (Streamable HTTP, protocol version 2025-06-18, serverInfo agent-zero-intel 1.8.0). tools/list answers witho
@@ -58,6 +63,7 @@ apis:
   slug: onchainagentintel-io-paid-x402-api
 - baseURL: https://api.onchainagentintel.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Free endpoints — no payment, no auth.
   name: Agent Zero Public API
   slug: onchainagentintel-io-public-api
@@ -154,7 +160,7 @@ description: 'Agent Zero (On-Chain Agent Intel, onchainagentintel.io) is an agen
 finops:
 - has_sources: true
   method: derived
-  name: Onchainagentintel Io Finops
+  name: Agent Zero Finops
   primary_unit: call
   service_category: ''
   slug: onchainagentintel-io-finops
@@ -169,7 +175,7 @@ modified: '2026-09-19'
 name: Agent Zero
 nav: Providers
 network: true
-overview: 'Agent Zero publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Paid X402 API, Public API, and 2 more. Tagged areas include Agents, Agent Intelligence, ERC-8004, x402, and Agentic Commerce.
+overview: 'Agent Zero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Paid X402 API, Public API, and 2 more. Tagged areas include Agents, Agent Intelligence, ERC-8004, x402, and Agentic Commerce.
 
 
   The Agent Zero catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -177,13 +183,13 @@ overview: 'Agent Zero publishes 4 API contracts indexed on the [APIs.io](https:/
 
   Agent Zero''s developer surface includes documentation, API reference, pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Onchainagentintel Io Plans Pricing
+- name: Agent Zero Plans Pricing
   plan_count: 11
   slug: onchainagentintel-io-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Onchainagentintel Io Rate Limits
+  name: Agent Zero Rate Limits
   slug: onchainagentintel-io-rate-limits
 rules:
 - authorship: generated
@@ -200,23 +206,40 @@ rules:
   slug: onchainagentintel-io-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.34
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 51.3
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 52.8
-    developer_ergonomics: 31.0
+    contract_quality: 61.2
+    developer_ergonomics: 50.0
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 47.4
+    operational_transparency: 14.3
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     contracts:
@@ -231,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -241,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/onchainagentintel-io/onchainagentintel-io-2026-10-11T111850.png
 security:
 - kind: authentication
-  name: Onchainagentintel Io Authentication
+  name: Agent Zero Authentication
   slug: onchainagentintel-io-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Onchainagentintel Io Domain Security
+  name: Agent Zero Domain Security
   slug: onchainagentintel-io-domain-security
   summary_line: TLSv1.3
 skill_count: 3

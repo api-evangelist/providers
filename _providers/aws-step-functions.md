@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,45 +11,51 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 32
   human_in_the_loop: 1
-  name: Aws Step Functions Agentic Access
-  operation_count: 27
+  name: AWS Step Functions Agentic Access
+  operation_count: 43
   slug: aws-step-functions-agentic-access
-  summary_line: 27 operations · 20 acting · 1 human-in-the-loop
-api_count: 10
+  summary_line: 43 operations · 32 acting · 1 human-in-the-loop
+api_count: 9
 apis:
 - baseURL: https://states.{region}.amazonaws.com
   baseurl_source: declared
@@ -96,7 +102,7 @@ apis:
   description: The Step Functions Operations API from AWS Step Functions — 3 operation(s) for step functions operations.
   name: AWS Step Functions Step Functions Operations API
   slug: aws-step-functions-operations-api
-artifact_total: 607
+artifact_total: 642
 collections:
 - collection_type: postman
   name: 'AWS Step Functions #X Amz Target=AWSStepFunctions.CreateActivity #X Amz Target=AWSStepFunctions.CreateActivity #X Amz Target=AWSStepFunctions.CreateActivity API'
@@ -258,6 +264,163 @@ collections:
   name: AWS Step Functions
   slug: open-aws-step-functions
 common:
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/rules/aws-step-functions-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-step-functions-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/rules/aws-step-functions-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-step-functions-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/rules/aws-step-functions-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-step-functions-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/json-ld/aws-step-functions-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-step-functions-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/vocabulary/aws-step-functions-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aws-step-functions-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-step-functions/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/data-model/aws-step-functions-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aws-step-functions-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/aws-step-functions/cli/aws-step-functions-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aws-step-functions-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/aws-step-functions/changelog/aws-step-functions-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/aws-step-functions-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/conventions/aws-step-functions-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/aws-step-functions-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/conventions/aws-step-functions-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/aws-step-functions-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/aws-step-functions/sandbox/aws-step-functions-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/aws-step-functions-sandbox.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/lifecycle/aws-step-functions-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/aws-step-functions-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/errors/aws-step-functions-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aws-step-functions-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/errors/aws-step-functions-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aws-step-functions-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aws-step-functions/conformance/aws-step-functions-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aws-step-functions-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-step-functions/llms/aws-step-functions-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aws-step-functions-llms.txt
+- group: build
+  href: https://artifacts.apis.io/aws-step-functions/mcp/aws-step-functions-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/aws-step-functions-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-step-functions/mcp/aws-step-functions-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/aws-step-functions-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/aws-step-functions/well-known/aws-step-functions-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-step-functions-security.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-step-functions/well-known/aws-step-functions-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aws-step-functions-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aws-step-functions/hosts/aws-step-functions-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aws-step-functions-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aws-step-functions/vendors/aws-step-functions-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aws-step-functions-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aws-step-functions/packages/aws-step-functions-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/aws-step-functions-packages.yml
+- group: build
+  href: https://artifacts.apis.io/aws-step-functions/packages/aws-step-functions-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aws-step-functions-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
 - group: commercial
   href: https://artifacts.apis.io/aws-step-functions/plans/aws-step-functions-plans-pricing.yml
   title: ''
@@ -273,11 +436,6 @@ common:
   title: ''
   type: FinOps
   url: finops/aws-step-functions-finops.yml
-- group: other
-  href: https://artifacts.apis.io/aws-step-functions/capabilities/aws-step-functions-capability-edges.yml
-  title: ''
-  type: CapabilityMap
-  url: capabilities/aws-step-functions-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -337,10 +495,6 @@ common:
   url: https://aws.amazon.com/blogs/compute/category/application-services/aws-step-functions/
 - group: operate
   title: ''
-  type: ChangeLog
-  url: https://aws.amazon.com/releasenotes/aws-step-functions/
-- group: operate
-  title: ''
   type: StatusPage
   url: https://health.aws.amazon.com/health/status
 - group: design
@@ -353,6 +507,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/aws-step-functions-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/aws-step-functions/terms/aws-step-functions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aws-step-functions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aws-step-functions/privacy/aws-step-functions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aws-step-functions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aws-step-functions/compliance/aws-step-functions-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aws-step-functions-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aws-step-functions/eligibility/aws-step-functions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aws-step-functions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aws-step-functions/ai-preferences/aws-step-functions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aws-step-functions-ai-preferences.yml
 created: '2026-03-27'
 description: AWS Step Functions is a serverless orchestration service that lets you coordinate distributed applications and microservices using visual workflows, integrating with AWS services and supporting error handling and retries.
 examples:
@@ -899,13 +1078,106 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Aws Step Functions Finops
+  name: AWS Step Functions Finops
   primary_unit: gb-hour
   service_category: ''
   slug: aws-step-functions-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-step-functions.png
 json_schemas:
+- name: CreateStateMachineAliasInput
+  property_count: 3
+  slug: aws-step-functions-create-state-machine-alias-input
+- name: CreateStateMachineAliasOutput
+  property_count: 2
+  slug: aws-step-functions-create-state-machine-alias-output
+- name: CreateStateMachineInput
+  property_count: 10
+  slug: aws-step-functions-create-state-machine-input
+- name: DeleteStateMachineAliasInput
+  property_count: 1
+  slug: aws-step-functions-delete-state-machine-alias-input
+- name: DeleteStateMachineAliasOutput
+  property_count: 0
+  slug: aws-step-functions-delete-state-machine-alias-output
+- name: DeleteStateMachineVersionInput
+  property_count: 1
+  slug: aws-step-functions-delete-state-machine-version-input
+- name: DeleteStateMachineVersionOutput
+  property_count: 0
+  slug: aws-step-functions-delete-state-machine-version-output
+- name: DescribeExecutionOutput
+  property_count: 20
+  slug: aws-step-functions-describe-execution-output
+- name: DescribeStateMachineAliasInput
+  property_count: 1
+  slug: aws-step-functions-describe-state-machine-alias-input
+- name: DescribeStateMachineAliasOutput
+  property_count: 6
+  slug: aws-step-functions-describe-state-machine-alias-output
+- name: DescribeStateMachineForExecutionOutput
+  property_count: 12
+  slug: aws-step-functions-describe-state-machine-for-execution-output
+- name: DescribeStateMachineInput
+  property_count: 2
+  slug: aws-step-functions-describe-state-machine-input
+- name: DescribeStateMachineOutput
+  property_count: 14
+  slug: aws-step-functions-describe-state-machine-output
+- name: ListExecutionsInput
+  property_count: 6
+  slug: aws-step-functions-list-executions-input
+- name: ListStateMachineAliasesInput
+  property_count: 3
+  slug: aws-step-functions-list-state-machine-aliases-input
+- name: ListStateMachineAliasesOutput
+  property_count: 2
+  slug: aws-step-functions-list-state-machine-aliases-output
+- name: ListStateMachineVersionsInput
+  property_count: 3
+  slug: aws-step-functions-list-state-machine-versions-input
+- name: ListStateMachineVersionsOutput
+  property_count: 2
+  slug: aws-step-functions-list-state-machine-versions-output
+- name: ListStateMachinesInput
+  property_count: 2
+  slug: aws-step-functions-list-state-machines-input
+- name: PublishStateMachineVersionInput
+  property_count: 3
+  slug: aws-step-functions-publish-state-machine-version-input
+- name: PublishStateMachineVersionOutput
+  property_count: 2
+  slug: aws-step-functions-publish-state-machine-version-output
+- name: RedriveExecutionInput
+  property_count: 2
+  slug: aws-step-functions-redrive-execution-input
+- name: StartExecutionInput
+  property_count: 4
+  slug: aws-step-functions-start-execution-input
+- name: StartSyncExecutionOutput
+  property_count: 14
+  slug: aws-step-functions-start-sync-execution-output
+- name: TestStateInput
+  property_count: 10
+  slug: aws-step-functions-test-state-input
+- name: TestStateOutput
+  property_count: 6
+  slug: aws-step-functions-test-state-output
+- name: UpdateStateMachineAliasInput
+  property_count: 3
+  slug: aws-step-functions-update-state-machine-alias-input
+- name: UpdateStateMachineAliasOutput
+  property_count: 1
+  slug: aws-step-functions-update-state-machine-alias-output
+- name: UpdateStateMachineInput
+  property_count: 8
+  slug: aws-step-functions-update-state-machine-input
+- name: ValidateStateMachineDefinitionInput
+  property_count: 4
+  slug: aws-step-functions-validate-state-machine-definition-input
+- name: ValidateStateMachineDefinitionOutput
+  property_count: 3
+  slug: aws-step-functions-validate-state-machine-definition-output
 - name: ActivityDoesNotExist
   property_count: 0
   slug: step-functions-activitydoesnotexist
@@ -1951,25 +2223,29 @@ jsonld:
   property_count: 0
   slug: aws-step-functions-context
 layout: provider
-modified: '2026-05-19'
+mcp_servers:
+- description: AWS Labs MCP server that selects state machines (by prefix, list or tag) and exposes each as an MCP tool, optionally validating input against EventBridge Schema Registry schemas.
+  name: AWS Step Functions Tool MCP Server
+  slug: aws-step-functions-tool-mcp-server
+modified: '2026-11-11'
 name: AWS Step Functions
 nav: Providers
 network: true
-overview: 'AWS Step Functions publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including State Machines API, AWS Step Functions API, AWS Step Functions #X Amz Target=AWSStepFunctions.CreateStat… API, and 6 more. Tagged areas include Amazon Web Services, iPaaS, Orchestration, and Serverless.
+overview: 'AWS Step Functions is listed with 9 APIs on the [APIs.io](https://apis.io/) network, including State Machines API, AWS Step Functions API, AWS Step Functions #X Amz Target=AWSStepFunctions.CreateStat… API, and 6 more. Tagged areas include Amazon Web Services, iPaaS, Orchestration, Serverless, and Workflows.
 
 
-  The AWS Step Functions catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The AWS Step Functions catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  AWS Step Functions'' developer surface includes authentication, documentation, support, pricing, engineering blog, changelog, and 15 more developer resources.'
+  AWS Step Functions'' developer surface includes CLI, changelog, sandbox, signup flow, getting-started guide, authentication, documentation, and 50 more developer resources.'
 plans:
-- name: Aws Step Functions Plans Pricing
+- name: AWS Step Functions Plans Pricing
   plan_count: 7
   slug: aws-step-functions-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
-- limit_count: 5
-  name: Aws Step Functions Rate Limits
+- limit_count: 75
+  name: AWS Step Functions Rate Limits
   slug: aws-step-functions-rate-limits
 rules:
 - authorship: generated
@@ -1984,6 +2260,18 @@ rules:
     warn: 3
   slug: aws-step-functions-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: AWS Step Functions API Rules
+  rule_count: 65
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 1
+  slug: aws-step-functions-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -1996,39 +2284,59 @@ rules:
     warn: 10
   slug: aws-step-functions-spectral-rules
 score:
-  band: strong
-  composite: 56.9
+  band: exemplar
+  composite: 77.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.22
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 70.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    artifact_dirs: 47
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
-    contract_governance: 27.3
-    contract_quality: 60.1
-    developer_ergonomics: 48.8
-    discoverability: 62.5
-    operational_transparency: 34.2
-  previous_composite: 57.0
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 75.8
+    developer_ergonomics: 81.5
+    discoverability: 88.3
+    operational_transparency: 57.1
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 11.1
-      total: 9
+      marker_coverage: 47.4
+      total: 19
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2036,27 +2344,35 @@ score:
 screenshot: https://apis.io/screenshots/aws-step-functions/aws-step-functions-2026-06-20T172818.png
 security:
 - kind: authentication
-  name: Aws Step Functions Authentication
+  name: AWS Step Functions Authentication
   slug: aws-step-functions-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aws Step Functions Domain Security
+  name: AWS Step Functions Domain Security
   slug: aws-step-functions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aws Step Functions Vulnerability Disclosure
+  name: AWS Step Functions Vulnerability Disclosure
   slug: aws-step-functions-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aws Step Functions Trust Center
+  name: AWS Step Functions Trust Center
   slug: aws-step-functions-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: deploy-a-state-machine
+  slug: aws-step-functions-deploy-a-state-machine
+- name: run-a-workflow
+  slug: aws-step-functions-run-a-workflow
 slug: aws-step-functions
 tags:
 - Amazon Web Services
 - iPaaS
 - Orchestration
 - Serverless
+- Workflows
+- State Machines
 use_cases:
 - description: Coordinate multiple microservices in a reliable, fault-tolerant workflow.
   name: Microservice Orchestration

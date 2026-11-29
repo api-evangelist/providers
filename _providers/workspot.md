@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 49.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HMAC-SHA256 authenticated REST API for fetching Workspot Control event data — end-user and administrator actions — into Splunk or any other SIEM. Uses a submit/poll/fetch flow with checkpoint-based in
@@ -217,6 +221,31 @@ common:
   title: ''
   type: ServiceLevelAgreement
   url: https://www.workspot.com/legal/cloudslac/
+- group: commercial
+  href: https://artifacts.apis.io/workspot/terms/workspot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workspot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workspot/privacy/workspot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workspot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workspot/compliance/workspot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workspot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/workspot/eligibility/workspot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workspot-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/workspot/data-license/workspot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workspot-data-license.yml
 created: '2026-09-04'
 description: Workspot is a cloud-native virtual desktop infrastructure (VDI) and Cloud PC provider delivering Desktop-as-a-Service through its Workspot Control SaaS plane and the Workspot Desktop Control Fabric, a globally distributed architecture that provisions and manages Windows desktops and published applications across Microsoft Azure, Google Cloud and Amazon WorkSpaces Core. Workspot publishes a Workspot Control REST API for IT service management, automation and scripting tools — 105 operations covering desktop pools, desktops, users, groups, templates, application bundles, cloud app server pools, RD gateway clusters, licenses and usage reporting — plus a separate HMAC-authenticated SIEM/Splunk events API for streaming admin and end-user event data into security tooling. It serves regulated and design-heavy industries including finance, legal, healthcare, manufacturing, life sciences, construction, retail and education.
 finops:
@@ -237,18 +266,18 @@ modified: '2026-09-16'
 name: Workspot
 nav: Providers
 network: true
-overview: 'Workspot publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including APIs API, and 1 more. Tagged areas include Virtual Desktop Infrastructure, Desktop as a Service, Cloud PC, End User Computing, and Cloud Infrastructure.
+overview: 'Workspot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including APIs API, and 1 more. Tagged areas include Virtual Desktop Infrastructure, Desktop as a Service, Cloud PC, End User Computing, and Cloud Infrastructure.
 
 
   The Workspot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Workspot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 28 more developer resources.'
+  Workspot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 33 more developer resources.'
 plans:
 - name: Workspot Plans Pricing
   plan_count: 0
   slug: workspot-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 2
   name: Workspot Rate Limits
@@ -268,23 +297,40 @@ rules:
   slug: workspot-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.66
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 61.7
+    contract_quality: 63.6
     developer_ergonomics: 49.4
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 55.7
+    operational_transparency: 52.4
+  previous_composite: 57.7
   provenance:
     conformance: first-party
     contracts:
@@ -303,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

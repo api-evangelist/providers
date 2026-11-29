@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: TikTok
   url: https://www.tiktok.com/@earthaiexplore
+- group: commercial
+  href: https://artifacts.apis.io/earth-ai/terms/earth-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/earth-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/earth-ai/privacy/earth-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/earth-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/earth-ai/eligibility/earth-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/earth-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/earth-ai/ai-preferences/earth-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/earth-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/earth-ai/data-license/earth-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/earth-ai-data-license.yml
 created: '2026-07-17'
 description: 'Earth AI is a vertically integrated, AI-powered mineral exploration company that discovers, develops, and owns critical mineral mines for the emerging hardware economy — data centers, humanoid robots, eVTOL aircraft, fusion energy, space, and defense. Its proprietary predictive model, MTP, is trained on roughly 400 million geological sites to identify the source rocks of new mineral deposits and dramatically compress traditional exploration timelines. The company vertically integrates the search for critical minerals: it predicts targets with AI, acquires mineral rights, and drills to prove and own the resource. Earth AI is backed by DCVC and has been profiled by TechCrunch, Business Insider, and The Generalist''s Future 50. This profile is maintained in the API Evangelist network; Earth AI does not currently publish a public developer API, SDKs, or API documentation.'
 image: https://images.prismic.io/earth-ai-static/aixXh6lQnVZVETX4_EAI_Ground_01.png?auto=format,compress&rect=0,36,1920,1008&w=1200&h=630
@@ -88,13 +117,24 @@ network: true
 overview: 'Earth AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Critical Minerals, Mineral Exploration, and Mining.
 
 
-  Earth AI''s developer surface includes YouTube channel and 8 more developer resources.'
-random_paper: 11
+  Earth AI''s developer surface includes YouTube channel and 13 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 8.7
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 11.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.03
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.7
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/earth-ai/earth-ai-2026-07-25T212704.png
 security:
 - kind: domain-security
-  name: Earth Ai Domain Security
+  name: Earth AI Domain Security
   slug: earth-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: earth-ai

@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.0
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public API for RiverScript, providing endpoints for transcript management and other features.
@@ -133,6 +136,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://riverscript.com/docs/introduction/what-is-riverscript
+- group: commercial
+  href: https://artifacts.apis.io/riverscript-com/terms/riverscript-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riverscript-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riverscript-com/privacy/riverscript-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riverscript-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/riverscript-com/eligibility/riverscript-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riverscript-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/riverscript-com/ai-preferences/riverscript-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/riverscript-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/riverscript-com/data-license/riverscript-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riverscript-com-data-license.yml
 created: '2026-10-30'
 description: RiverScript is an AI-powered platform that provides audio and video transcription, translation, and subtitle generation. It supports live audio capture from a computer and file uploads up to 50 GB. The service enables developers to integrate speech‑to‑text capabilities into applications for lectures, meetings, podcasts, and media production, offering a comprehensive, all‑in‑one solution for converting speech to text.
 image: https://riverscript.com/og/landing.png
@@ -166,15 +194,15 @@ overview: 'riverscript-com is listed with 2 APIs on the [APIs.io](https://apis.i
   The riverscript-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  riverscript-com''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 14 more developer resources.'
+  riverscript-com''s developer surface includes authentication, documentation, engineering blog, getting-started guide, and 19 more developer resources.'
 plans:
-- name: Riverscript Com Plans Pricing
+- name: riverscript-com Plans Pricing
   plan_count: 0
   slug: riverscript-com-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Riverscript Com Rate Limits
+  name: riverscript-com Rate Limits
   slug: riverscript-com-rate-limits
 rules:
 - authorship: generated
@@ -190,29 +218,40 @@ rules:
     warn: 1
   slug: riverscript-com-rules
 scopes:
-- name: Riverscript Com Scopes
+- name: riverscript-com Scopes
   scope_count: 0
   slug: riverscript-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 23.7
+  band: thin
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 28.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 23.8
+    contract_quality: 24.6
+    developer_ergonomics: 35.7
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 28.7
+  previous_composite: 30.7
   provenance:
     conformance: derived
     contracts:
@@ -226,22 +265,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/riverscript-com/riverscript-com-2026-11-03T142327.png
 security:
 - kind: authentication
-  name: Riverscript Com Authentication
+  name: riverscript-com Authentication
   slug: riverscript-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Riverscript Com Domain Security
+  name: riverscript-com Domain Security
   slug: riverscript-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: riverscript-com

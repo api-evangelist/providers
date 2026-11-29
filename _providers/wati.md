@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Wati Agentic Access
+  name: WATI Agentic Access
   operation_count: 4
   slug: wati-agentic-access
   summary_line: 4 operations · 2 acting
@@ -146,6 +150,11 @@ common:
   title: ''
   type: Blog
   url: https://www.wati.io/feed/
+- group: other
+  href: https://artifacts.apis.io/wati/compliance/wati-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wati-compliance.yml
 created: '2026-05-11'
 description: WATI is an official WhatsApp Business Platform that provides a shared team inbox, no-code chatbot builder, broadcast campaigns, and CRM integrations for businesses communicating with customers over WhatsApp. The platform offers a tenant-scoped REST API for sending template and session messages, managing contacts, and integrating with external systems. WATI APIs use Bearer token authentication tied to each customer's WATI workspace.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/wati.png
@@ -161,14 +170,14 @@ modified: '2026-05-19'
 name: WATI
 nav: Providers
 network: true
-overview: 'WATI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contacts API, Messages API, Templates API, and 1 more. Tagged areas include WhatsApp, Messaging, Customer Engagement, Chatbots, and Business Communication.
+overview: 'WATI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Contacts API, Messages API, Templates API, and 1 more. Tagged areas include WhatsApp, Messaging, Customer Engagement, Chatbots, and Business Communication.
 
 
   The WATI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  WATI''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 9 more developer resources.'
-random_paper: 5
+  WATI''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 10 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -184,23 +193,40 @@ rules:
   slug: wati-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 17.9
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 28.6
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 31.7
+    operational_transparency: 4.8
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -214,9 +240,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -224,15 +250,15 @@ score:
 screenshot: https://apis.io/screenshots/wati/wati-2026-06-20T201254.png
 security:
 - kind: authentication
-  name: Wati Authentication
+  name: WATI Authentication
   slug: wati-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wati Domain Security
+  name: WATI Domain Security
   slug: wati-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Wati Trust Center
+  name: WATI Trust Center
   slug: wati-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: wati

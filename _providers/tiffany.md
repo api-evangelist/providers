@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Tiffany & Co.'s direct-to-consumer e-commerce platform at tiffany.com, enabling online browsing, customization, and purchase of jewelry, watches, accessories, and home items. The platform supports pro
@@ -124,15 +128,15 @@ created: '2024'
 description: Tiffany & Co. is a global luxury jeweler and specialty retailer founded in 1837, acquired by LVMH in 2021. The company designs, manufactures, and sells jewelry, watches, fragrances, and accessories under the Tiffany brand across over 300 stores worldwide and a robust e-commerce platform. Tiffany operates a B2B corporate gifting platform and retail e-commerce site with back-end order management integration. The company does not currently offer a public developer API or partner developer program; integration is available through their corporate gifting portal and select enterprise channels.
 examples:
 - key_count: 14
-  name: Tiffany Corporate Order Example
+  name: Tiffany & Co. Corporate Order Example
   slug: tiffany-corporate-order-example
 - key_count: 18
-  name: Tiffany Product Example
+  name: Tiffany & Co. Product Example
   slug: tiffany-product-example
 finops:
 - has_sources: false
   method: generated
-  name: Tiffany Finops
+  name: Tiffany & Co. Finops
   primary_unit: request
   service_category: API
   slug: tiffany-finops
@@ -146,7 +150,7 @@ json_schemas:
   property_count: 17
   slug: tiffany-product
 json_structures:
-- name: Tiffany Product Structure
+- name: Tiffany & Co. Product Structure
   property_count: 0
   slug: tiffany-product-structure
 jsonld:
@@ -167,7 +171,7 @@ overview: 'Tiffany & Co. is listed with 1 API on the [APIs.io](https://apis.io/)
 
   Tiffany & Co.''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
-- name: Tiffany Plans Pricing
+- name: Tiffany & Co. Plans Pricing
   plan_count: 3
   slug: tiffany-plans-pricing
 press:
@@ -186,10 +190,10 @@ press:
 - date: ''
   title: Disclaimer missing on likely AI-generated Tom Tiffany ...
   url: https://isthmus.com/news/news/disclaimer-missing-on-likely-ai-generated-tom-tiffany-campaign-ad/
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Tiffany Rate Limits
+  name: Tiffany & Co. Rate Limits
   slug: tiffany-rate-limits
 rules:
 - authorship: generated
@@ -205,7 +209,18 @@ rules:
   slug: tiffany-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 20.3
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.88
   coverage:
     artifact_dirs: 17
     catalog_earned: 52.3
@@ -215,21 +230,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 20.3
+    operational_transparency: 7.1
+  previous_composite: 18.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,7 +254,7 @@ score:
 screenshot: https://apis.io/screenshots/tiffany/tiffany-2026-06-20T195341.png
 security:
 - kind: domain-security
-  name: Tiffany Domain Security
+  name: Tiffany & Co. Domain Security
   slug: tiffany-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: tiffany

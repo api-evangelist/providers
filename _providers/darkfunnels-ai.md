@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DarkFunnels provides a WhatsApp AI sales‑agent platform; the documentation is markdown and does not expose a machine‑readable API specification.
@@ -131,6 +135,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/darkfunnels-ai
+- group: commercial
+  href: https://artifacts.apis.io/darkfunnels-ai/terms/darkfunnels-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/darkfunnels-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/darkfunnels-ai/privacy/darkfunnels-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/darkfunnels-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/darkfunnels-ai/eligibility/darkfunnels-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/darkfunnels-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/darkfunnels-ai/ai-preferences/darkfunnels-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/darkfunnels-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/darkfunnels-ai/data-license/darkfunnels-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/darkfunnels-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation is provided as markdown pages without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -154,34 +183,45 @@ network: true
 overview: 'darkfunnels-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, WhatsApp, Sales Automation, Peru, and Automation.
 
 
-  darkfunnels-ai''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, and 14 more developer resources.'
+  darkfunnels-ai''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, and 19 more developer resources.'
 plans:
-- name: Darkfunnels Ai Plans Pricing
+- name: darkfunnels-ai Plans Pricing
   plan_count: 2
   slug: darkfunnels-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Darkfunnels Ai Rate Limits
+  name: darkfunnels-ai Rate Limits
   slug: darkfunnels-ai-rate-limits
 score:
-  band: emerging
-  composite: 23.3
+  band: thin
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.4
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 35.7
     discoverability: 66.7
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +235,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.2
+  previous_composite: 31.4
   provenance:
     mcp: first-party
   regulatory:
@@ -203,10 +243,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -214,7 +254,7 @@ score:
 screenshot: https://apis.io/screenshots/darkfunnels-ai/darkfunnels-ai-2026-11-03T130109.png
 security:
 - kind: domain-security
-  name: Darkfunnels Ai Domain Security
+  name: darkfunnels-ai Domain Security
   slug: darkfunnels-ai-domain-security
   summary_line: TLSv1.3
 slug: darkfunnels-ai

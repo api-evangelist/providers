@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'UTP federates identity through its own Microsoft Entra ID tenant rather than a Shibboleth IdP. Both the SAML 2.0 federation metadata (IDPSSODescriptor, HTTP-POST and HTTP-Redirect SingleSignOnService '
@@ -57,13 +61,13 @@ apis:
 - description: UTP's OpenLearning deployment, used for open and online course delivery alongside Moodle. No institution-published machine-readable descriptor was found on the host; the relationship is recorded so th
   name: uLearn+ (OpenLearning tenancy)
   slug: ulearnplus-openlearning
-- baseURL: https://utpedia.utp.edu.my
-  baseurl_source: declared
+- baseURL: https://scholars.utp.edu.my
+  baseurl_source: contract
   description: The Discovery API from Universiti Teknologi PETRONAS — 4 operation(s) for discovery.
   name: Universiti Teknologi PETRONAS Discovery API
   slug: universiti-teknologi-petronas-discovery-api
-- baseURL: https://utpedia.utp.edu.my
-  baseurl_source: declared
+- baseURL: https://scholars.utp.edu.my
+  baseurl_source: contract
   description: The EPrints REST API from Universiti Teknologi PETRONAS — 4 operation(s) for eprints rest.
   name: Universiti Teknologi PETRONAS EPrints REST API
   slug: universiti-teknologi-petronas-eprints-rest-api
@@ -72,8 +76,8 @@ apis:
   description: Per-record export in a named format.
   name: Universiti Teknologi PETRONAS Export API
   slug: universiti-teknologi-petronas-export-api
-- baseURL: https://utpedia.utp.edu.my
-  baseurl_source: declared
+- baseURL: https://scholars.utp.edu.my
+  baseurl_source: contract
   description: The OAI-PMH API from Universiti Teknologi PETRONAS — 1 operation(s) for oai-pmh.
   name: Universiti Teknologi PETRONAS OAI PMH API
   slug: universiti-teknologi-petronas-oai-pmh-api
@@ -169,7 +173,7 @@ description: 'Universiti Teknologi PETRONAS (UTP) is a private research universi
 finops:
 - has_sources: true
   method: generated
-  name: Universiti Teknologi Petronas Finops
+  name: Universiti Teknologi PETRONAS Finops
   primary_unit: ''
   service_category: Education
   slug: universiti-teknologi-petronas-finops
@@ -189,7 +193,7 @@ modified: '2026-09-16'
 name: Universiti Teknologi PETRONAS
 nav: Providers
 network: true
-overview: 'Universiti Teknologi PETRONAS publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, EPrints REST API, Export API, and 7 more. Tagged areas include University, Higher Education, Education, Malaysia, and Private Research University.
+overview: 'Universiti Teknologi PETRONAS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Discovery API, EPrints REST API, Export API, and 7 more. Tagged areas include University, Higher Education, Education, Malaysia, and Private Research University.
 
 
   The Universiti Teknologi PETRONAS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -197,13 +201,13 @@ overview: 'Universiti Teknologi PETRONAS publishes 10 API contracts indexed on t
 
   Universiti Teknologi PETRONAS''s developer surface includes code examples, authentication, and 16 more developer resources.'
 plans:
-- name: Universiti Teknologi Petronas Plans Pricing
+- name: Universiti Teknologi PETRONAS Plans Pricing
   plan_count: 2
   slug: universiti-teknologi-petronas-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Universiti Teknologi Petronas Rate Limits
+  name: Universiti Teknologi PETRONAS Rate Limits
   slug: universiti-teknologi-petronas-rate-limits
 rules:
 - authorship: generated
@@ -220,7 +224,18 @@ rules:
   slug: universiti-teknologi-petronas-rules
 score:
   band: emerging
-  composite: 19.2
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 20.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.95
   coverage:
     artifact_dirs: 17
     catalog_earned: 50.0
@@ -230,12 +245,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 22.8
+    contract_quality: 25.5
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +258,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 19.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 19.0
   provenance:
     conformance: first-party
     contracts:
@@ -256,9 +277,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -267,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/universiti-teknologi-petronas/universiti-teknologi-petronas-2026-06-20T200138.png
 security:
 - kind: authentication
-  name: Universiti Teknologi Petronas Authentication
+  name: Universiti Teknologi PETRONAS Authentication
   slug: universiti-teknologi-petronas-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Universiti Teknologi Petronas Domain Security
+  name: Universiti Teknologi PETRONAS Domain Security
   slug: universiti-teknologi-petronas-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: universiti-teknologi-petronas

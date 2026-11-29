@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 9
   human_in_the_loop: 0
-  name: Adapt Io Agentic Access
-  operation_count: 4
+  name: Adapt Agentic Access
+  operation_count: 24
   slug: adapt-io-agentic-access
-  summary_line: 4 operations · 2 acting
+  summary_line: 24 operations · 9 acting
 api_count: 1
 apis:
 - baseURL: https://api.adapt.io/v3
@@ -327,6 +331,21 @@ common:
   title: ''
   type: Partners
   url: https://www.adapt.io/adapt-partnership
+- group: commercial
+  href: https://artifacts.apis.io/adapt-io/terms/adapt-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adapt-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adapt-io/privacy/adapt-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adapt-io-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/adapt-io/ai-preferences/adapt-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adapt-io-ai-preferences.yml
 created: '2026-05-25'
 description: Adapt (adapt.io) is a B2B lead intelligence and sales acceleration platform that provides a database of 250M+ verified business contacts, 16M+ decision makers, and 12M+ company profiles, refreshed at roughly 5M records per day. Adapt sells the data three ways — through a web Prospector for list building and ABM, a LinkedIn/website Chrome extension for in-context contact discovery, and a public REST API for programmatic search, enrichment, and contact purchase. The Prospect API exposes four operations (contact search, company search, contact enrichment, and contact purchase / fetch) with 50+ firmographic, technographic, and demographic attributes per record, header- based authentication via account email + API key, and a 250 requests-per- minute rate limit. Pricing is published for self-serve Free, Starter ($49/mo) and Basic ($99/mo) tiers; API access is gated to the custom enterprise plan with negotiated email, phone, and enrichment credit allotments. Adapt is primarily used
   by sales, marketing, and RevOps teams for outbound campaigns, CRM enrichment, lead scoring, ICP list building, and data hygiene, with CRM exports to Salesforce, HubSpot, Pipedrive, Zoho, Outreach, and Salesgear.
@@ -355,7 +374,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Adapt Io Finops
+  name: Adapt Finops
   primary_unit: subscription
   service_category: ''
   slug: adapt-io-finops
@@ -378,24 +397,24 @@ modified: '2026-08-13'
 name: Adapt
 nav: Providers
 network: true
-overview: 'Adapt publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Company API, Contact API, and 6 more. Tagged areas include B2B Data, Contact Data, Company Data, Lead Intelligence, and Sales Intelligence.
+overview: 'Adapt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Account API, Company API, Contact API, and 6 more. Tagged areas include B2B Data, Contact Data, Company Data, Lead Intelligence, and Sales Intelligence.
 
 
   The Adapt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Adapt''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 38 more developer resources.'
+  Adapt''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 41 more developer resources.'
 plans:
-- name: Adapt Io Plans Pricing
+- name: Adapt Plans Pricing
   plan_count: 4
   slug: adapt-io-plans-pricing
-- name: Adapt Io Price Estimates
+- name: Adapt Price Estimates
   plan_count: 0
   slug: adapt-io-price-estimates
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Adapt Io Rate Limits
+  name: Adapt Rate Limits
   slug: adapt-io-rate-limits
 rules:
 - authorship: generated
@@ -410,24 +429,41 @@ rules:
     warn: 3
   slug: adapt-io-jsonschema-spectral-rules
 score:
-  band: strong
-  composite: 54.6
+  band: developing
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.41
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 77.3
     catalog_earned_first_party: 20.0
     catalog_gap: 37.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 14.4
-    contract_quality: 53.4
+    contract_quality: 53.6
     developer_ergonomics: 63.2
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 53.9
+    operational_transparency: 19.0
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -443,9 +479,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -453,11 +489,11 @@ score:
 screenshot: https://apis.io/screenshots/adapt-io/adapt-io-2026-06-20T164545.png
 security:
 - kind: authentication
-  name: Adapt Io Authentication
+  name: Adapt Authentication
   slug: adapt-io-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Adapt Io Domain Security
+  name: Adapt Domain Security
   slug: adapt-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

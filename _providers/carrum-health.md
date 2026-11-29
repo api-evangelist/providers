@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The internet-facing REST services that power the Carrum Health member application (my.carrumhealth.com): core-service (accounts, episodes, profiles), care-service, message-service, price-service and u'
@@ -145,6 +149,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/carrum-health-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/carrum-health/terms/carrum-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carrum-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carrum-health/privacy/carrum-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carrum-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carrum-health/compliance/carrum-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/carrum-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/carrum-health/eligibility/carrum-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carrum-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carrum-health/ai-preferences/carrum-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carrum-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carrum-health/data-license/carrum-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carrum-health-data-license.yml
 created: '2026-08-01'
 description: 'Carrum Health operates a value-based Centers of Excellence (COE) platform that connects self-insured employers and their members with a curated national network of surgical, cancer and substance-use-care providers under upfront bundled payments. Founded in 2014, the company pairs a member-facing mobile and web application with a care-navigation team so members are guided through the full episode of care with no deductibles, co-pays or surprise bills, and a 30-day warranty on each procedure. Carrum sells to employers and benefits consultants and integrates with health plans, TPAs and point-solution partners such as Hinge Health, Sword Health, AccessHope, Teladoc and Accolade. Carrum publishes no public developer program: there is no public API portal, OpenAPI definition, SDK or documentation host. The platform is backed by a set of internet-facing REST services (core, care, message, price and upload) discovered in the public member-application bundle, each of which serves an
   HTTP Basic-gated /api-docs surface, and core-service publishes an A2A agent registry at /.well-known/agents.json that is currently empty.'
@@ -161,13 +195,24 @@ network: true
 overview: 'Carrum Health is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Benefits, Centers of Excellence, and Value-Based Care.
 
 
-  Carrum Health''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
-random_paper: 5
+  Carrum Health''s developer surface includes engineering blog, support, authentication, and 26 more developer resources.'
+random_paper: 25
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    base: 26.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.2
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 75.8
-    operational_transparency: 2.6
-  previous_composite: 24.3
+    discoverability: 76.7
+    operational_transparency: 4.8
+  previous_composite: 27.2
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -196,9 +241,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

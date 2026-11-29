@@ -24,33 +24,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 11
   human_in_the_loop: 0
-  name: Hostdefi Agentic Access
-  operation_count: 32
+  name: HostDeFi Agentic Access
+  operation_count: 33
   slug: hostdefi-agentic-access
-  summary_line: 32 operations · 10 acting
+  summary_line: 33 operations · 11 acting
 api_count: 1
 apis:
 - baseURL: https://hostdefi.com/api
@@ -65,6 +69,7 @@ apis:
   slug: hostdefi-analyze-token-api
 - baseURL: https://hostdefi.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from HostDeFi — 1 operation(s) for health.
   name: HostDeFi Health API
   slug: hostdefi-health-api
@@ -85,11 +90,60 @@ apis:
   slug: hostdefi-usage-api
 - baseURL: https://hostdefi.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Pay-per-call lane for AI agents (x402 protocol): no key, no account - pay USDC per request and get the same A+-F Safety Read. Free tier and API-key plans are unchanged and remain the better per-call p'
   name: HostDeFi x402 (machine-payable) API
   slug: hostdefi-x402-machine-payable-api
-artifact_total: 20
+artifact_total: 24
 common:
+- group: design
+  href: https://artifacts.apis.io/hostdefi/conventions/hostdefi-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/hostdefi-conventions.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hostdefi.com/guides/privacy-coins-vs-privacy-middleware/
+- group: commercial
+  href: https://artifacts.apis.io/hostdefi/finops/hostdefi-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/hostdefi-finops.yml
+- group: design
+  href: https://artifacts.apis.io/hostdefi/rules/hostdefi-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/hostdefi-rules.yml
+- group: design
+  href: https://artifacts.apis.io/hostdefi/json-ld/hostdefi-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/hostdefi-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/hostdefi/vocabulary/hostdefi-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/hostdefi-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/hostdefi/hosts/hostdefi-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hostdefi-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/hostdefi/integrations/hostdefi-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/hostdefi-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/hostdefi/vendors/hostdefi-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hostdefi-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://hostdefi.com/llms.txt
 - group: other
   href: https://artifacts.apis.io/hostdefi/capabilities/hostdefi-capability-edges.yml
   title: ''
@@ -138,6 +192,22 @@ common:
   title: ''
   type: Website
   url: https://hostdefi.com
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://hostdefi.com/docs/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://hostdefi.com/get-started
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hostdefi.com/terms/
+- group: start
+  title: ''
+  type: Login
+  url: https://app.hostdefi.com/
 - group: start
   title: ''
   type: DeveloperPortal
@@ -191,11 +261,6 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/hostdefi-rate-limits.yml
-- group: build
-  href: https://artifacts.apis.io/hostdefi/packages/hostdefi-packages.yml
-  title: ''
-  type: Packages
-  url: packages/hostdefi-packages.yml
 - group: design
   href: https://artifacts.apis.io/hostdefi/data-model/hostdefi-data-model.yml
   title: ''
@@ -219,44 +284,69 @@ common:
   title: ''
   type: Support
   url: https://t.me/hostdefiapps
+- group: commercial
+  href: https://artifacts.apis.io/hostdefi/terms/hostdefi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hostdefi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hostdefi/eligibility/hostdefi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hostdefi-eligibility.yml
 created: '2026-08-21'
 description: 'HostDeFi is a non-custodial Solana token-risk service that scans a mint before a purchase — mint and freeze authority state, liquidity depth and lock status, holder concentration, dangerous Token-2022 extensions, sell simulation and contract flags. The public contract is an OpenAPI 3.1 document of 32 operations served from hostdefi.com/api with API-key authentication. HostDeFi also exposes an x402 machine-payment surface: an authority quick-check endpoint that returns HTTP 402 with a signed payment challenge, priced in USDC and payable on either Solana or Base, so an agent can buy a single check without an account.'
 finops:
 - has_sources: true
   method: derived
-  name: Hostdefi Finops
+  name: HostDeFi Finops
   primary_unit: call
   service_category: ''
   slug: hostdefi-finops
   template: false
 image: https://hostdefi.com/logo512.png
+json_schemas:
+- name: BatchItemError
+  property_count: 3
+  slug: hostdefi-batch-item-error
+- name: V1ErrorBody
+  property_count: 5
+  slug: hostdefi-v1-error-body
+- name: Verdict
+  property_count: 5
+  slug: hostdefi-verdict
+jsonld:
+- class_count: 11
+  name: Hostdefi Context
+  property_count: 59
+  slug: hostdefi-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at hostdefi.com over HTTP; 15 tools listed.
   name: HostDeFi MCP Server
   slug: hostdefi
-modified: '2026-10-06'
+modified: '2026-11-25'
 name: HostDeFi
 nav: Providers
 network: true
-overview: 'HostDeFi publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Token Risk API, Analyze Token API, Health API, and 4 more. Tagged areas include Solana, Token Risk, DeFi, rug pull, and x402.
+overview: 'HostDeFi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Token Risk API, Analyze Token API, Health API, and 4 more. Tagged areas include Solana, Token Risk, DeFi, Rug Pull, and x402.
 
 
-  The HostDeFi catalog on APIs.io includes 1 Spectral governance ruleset.
+  The HostDeFi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HostDeFi''s developer surface includes authentication, pricing, support, and 24 more developer resources.'
+  HostDeFi''s developer surface includes API reference, authentication, documentation, getting-started guide, pricing, support, and 36 more developer resources.'
 plans:
-- name: Hostdefi Plans Pricing
+- name: HostDeFi Plans Pricing
   plan_count: 15
   slug: hostdefi-plans-pricing
-- name: Hostdefi Price Estimates
+- name: HostDeFi Price Estimates
   plan_count: 0
   slug: hostdefi-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Hostdefi Rate Limits
+  name: HostDeFi Rate Limits
   slug: hostdefi-rate-limits
 rules:
 - authorship: generated
@@ -272,31 +362,48 @@ rules:
     warn: 6
   slug: hostdefi-rules
 score:
-  band: developing
-  composite: 48.7
+  band: strong
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.75
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 68.5
+    artifact_dirs: 39
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 18.2
-    contract_quality: 56.9
-    developer_ergonomics: 44.6
-    discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 47.3
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 72.8
+    developer_ergonomics: 56.5
+    discoverability: 81.7
+    operational_transparency: 38.1
+  previous_composite: 61.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 7
     mcp: first-party
     skills: derived
@@ -305,9 +412,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,31 +422,31 @@ score:
 screenshot: https://apis.io/screenshots/hostdefi/hostdefi-2026-09-02T145742.png
 security:
 - kind: authentication
-  name: Hostdefi Authentication
+  name: HostDeFi Authentication
   slug: hostdefi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Hostdefi Domain Security
+  name: HostDeFi Domain Security
   slug: hostdefi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hostdefi Vulnerability Disclosure
+  name: HostDeFi Vulnerability Disclosure
   slug: hostdefi-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
 skills:
-- name: Buy an API key with SOL and track quota
+- name: buy-an-api-key-with-sol-and-track-quota
   slug: hostdefi-buy-key-with-sol
-- name: Scan a token for safety, free
+- name: scan-a-token-for-safety-free
   slug: hostdefi-free-token-safety-scan
-- name: Pay per call with x402
+- name: pay-per-call-with-x402
   slug: hostdefi-x402-pay-per-call
 slug: hostdefi
 tags:
 - Solana
 - Token Risk
 - DeFi
-- rug pull
+- Rug Pull
 - x402
 - A2A
 website: https://hostdefi.com

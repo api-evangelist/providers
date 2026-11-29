@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -289,6 +293,11 @@ common:
   title: ''
   type: Recognition
   url: ''
+- group: other
+  href: https://artifacts.apis.io/hostaway/privacy/hostaway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hostaway-privacy-policy.yml
 created: '2026-05-25'
 description: Hostaway is an AI-powered vacation rental management platform that consolidates property management, channel management, direct booking, guest messaging, automation, and revenue optimization for short-term rental operators. The platform connects to Airbnb, Vrbo, Booking.com, Expedia, Google Vacation Rentals, and Marriott Homes & Villas, and exposes a documented OAuth 2.0 public REST API at https://api.hostaway.com/v1 covering listings, reservations, calendar, messaging, finance, tasks, custom fields, guest payments, and unified webhooks. Pricing is quote-based; a free product demo is available. The Hostaway Marketplace contains 100+ integrated vendors spanning revenue management, operations, smart locks, payments, and accounting.
 features:
@@ -349,12 +358,12 @@ overview: 'Hostaway is listed with 16 APIs on the [APIs.io](https://apis.io/) ne
   The Hostaway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hostaway''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, getting-started guide, engineering blog, and 23 more developer resources.'
+  Hostaway''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, getting-started guide, engineering blog, and 24 more developer resources.'
 plans:
 - name: Hostaway Plans Pricing
   plan_count: 2
   slug: hostaway-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Hostaway Rate Limits
@@ -378,9 +387,26 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 46.8
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 55.7
     catalog_earned_first_party: 0.0
     catalog_gap: 59.4
@@ -388,13 +414,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 9.8
-    contract_quality: 56.0
+    contract_quality: 66.4
     developer_ergonomics: 51.2
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 46.8
+    discoverability: 69.6
+    operational_transparency: 9.5
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     contracts:
@@ -407,9 +433,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

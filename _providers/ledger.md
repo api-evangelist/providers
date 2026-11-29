@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 42.6
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Bi-directional JSON-RPC 2.0 interface between a Live App (dApp) and a wallet implementing the Wallet API Server, such as Ledger Wallet. Currency-agnostic modules for accounts, currencies, transactions
@@ -255,6 +259,11 @@ asyncapis:
   slug: ledger-exchange-webhooks
 common:
 - group: other
+  href: https://artifacts.apis.io/ledger/capabilities/ledger-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ledger-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/ledger/overlays/ledger-swap-provider-overlay.yaml
   title: ''
   type: Overlay
@@ -452,6 +461,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/ledger-exchange-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/ledger/terms/ledger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ledger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ledger/privacy/ledger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ledger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ledger/compliance/ledger-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ledger-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ledger/eligibility/ledger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ledger-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ledger/data-license/ledger-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ledger-data-license.yml
 created: '2026-08-25'
 description: 'Ledger SAS is the Paris-headquartered maker of the Ledger hardware signer family (Nano, Flex, Stax) and the surrounding self-custody and institutional-custody platform. Its developer surface spans five distinct programs: the Ledger Wallet exchange-provider APIs (Swap, Buy, Sell, Earn and Card OpenAPI contracts an exchange partner implements so its service appears natively inside Ledger Wallet), the Ledger Enterprise "Vault API" for institutional custody — accounts, transactions, governance requests, whitelists, entities, staking, compliance digests and reporting/notification webhooks — the Ledger Enterprise Multisig transaction service for Ledger-secured Safe smart accounts, the Wallet API (a bi-directional JSON-RPC 2.0 bridge that lets a Live App talk to a Ledger signer), and the Device Management Kit plus Clear Signing stack for building native device apps and clear-signed transactions. Ledger also publishes an unusually complete agent surface for a hardware company: an RFC
   9727 /.well-known/api-catalog, an llms.txt on the developer portal, and first-party Agent Skills for coding agents and the Ledger Wallet CLI.'
@@ -469,13 +503,13 @@ modified: '2026-08-25'
 name: Ledger
 nav: Providers
 network: true
-overview: 'Ledger publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Buy Redirect API, and 39 more. Tagged areas include Ledger, Cryptocurrency, Digital Assets, Hardware Wallet, and Self-Custody.
+overview: 'Ledger publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Accounts API, Authentication API, Buy Redirect API, and 39 more. Tagged areas include Ledger, Cryptocurrency, Digital Assets, Hardware Wallet, and Self-Custody.
 
 
   The Ledger catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ledger''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 36 more developer resources.'
+  Ledger''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 42 more developer resources.'
 plans:
 - name: Ledger Plans Pricing
   plan_count: 0
@@ -500,22 +534,39 @@ rules:
   slug: ledger-rules
 score:
   band: strong
-  composite: 61.0
+  composite: 63.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.3
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 57.0
+    contract_quality: 57.8
     developer_ergonomics: 85.7
     discoverability: 69.6
-    operational_transparency: 81.6
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -524,7 +575,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 60.6
+  previous_composite: 63.3
   provenance:
     conformance: derived
     contracts:
@@ -540,8 +591,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -581,7 +632,7 @@ tags:
 - Digital Assets
 - Hardware Wallet
 - Self-Custody
-- institutional-custody
+- Institutional Custody
 - Blockchain
 - Payments
 - Staking

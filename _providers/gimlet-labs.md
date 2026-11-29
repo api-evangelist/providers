@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/gimlet-labs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/gimlet-labs/terms/gimlet-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gimlet-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gimlet-labs/privacy/gimlet-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gimlet-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gimlet-labs/compliance/gimlet-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gimlet-labs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gimlet-labs/eligibility/gimlet-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gimlet-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gimlet-labs/ai-preferences/gimlet-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gimlet-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gimlet-labs/data-license/gimlet-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gimlet-labs-data-license.yml
 created: '2026-07-17'
 description: Gimlet Labs is an applied research lab building high-performance AI infrastructure — inference systems, schedulers, and compilers optimized for agentic and multimodal AI workloads across heterogeneous hardware. Its products include Gimlet Cloud, an agent-native serverless managed inference cloud for deploying single- and multi-agent systems that combine LLMs, multimodal and diffusion models, code sandboxes, web search, and custom data sources with automatic scaling; and kforge, a tool that autonomously generates optimized low-level PyTorch kernels across CUDA, ROCm, and Metal backends (NVIDIA, AMD, Intel, Apple) without manual kernel writing. The lab's research spans autonomous kernel generation, SLA-aware scheduling of multi-stage agent workloads across datacenters, edge/cloud workload partitioning, an MLIR-based universal AI compiler, headless DPU/accelerator hardware architectures, and cost-aware optimization for multitenant environments. Gimlet Labs is backed by Menlo Ventures.
   As of mid-2026 the developer surface is largely pre-launch, with a waitlist and access-gated documentation; no public OpenAPI, SDKs, or MCP server were found during enrichment.
@@ -111,13 +145,24 @@ network: true
 overview: 'Gimlet Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Infrastructure, Machine Learning, and Inference.
 
 
-  Gimlet Labs'' developer surface includes documentation, engineering blog, support, and 11 more developer resources.'
-random_paper: 1
+  Gimlet Labs'' developer surface includes documentation, engineering blog, support, and 17 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 16.6
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 18.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.44
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 16.6
+    operational_transparency: 14.3
+  previous_composite: 19.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

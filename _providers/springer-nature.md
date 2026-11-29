@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -54,15 +58,31 @@ apis:
 - description: Premium full-text API providing content retrieval for licensed Springer Nature publications including text and data mining (TDM) capabilities. Requires institutional or premium API access. Returns XML
   name: Springer Nature Full Text API
   slug: springer-nature-fulltext-api
-- baseURL: https://api.springernature.com/meta/v2
-  baseurl_source: declared
+- baseURL: https://api.springernature.com/openaccess
+  baseurl_source: contract
   description: The Open Access API from Springer Nature — 2 operation(s) for open access.
   name: Springer Nature Open Access API
+  phrasing_intents:
+  - id: searchOpenAccess
+    intent: Search open access publications
+    question: How do I find open access articles on a topic?
+  - id: searchOpenAccessJats
+    intent: Get open access metadata as JATS XML
+    question: Can I get open access article metadata in JATS XML format?
+  phrasing_ops: 2
   slug: springer-nature-open-access-api
 - baseURL: https://api.springernature.com/meta/v2
   baseurl_source: declared
   description: The Search API from Springer Nature — 2 operation(s) for search.
   name: Springer Nature Search API
+  phrasing_intents:
+  - id: searchMetadata
+    intent: Search Springer Nature publication metadata
+    question: Can I search Springer Nature publications by keyword and get abstracts back?
+  - id: searchMetadataPam
+    intent: Search metadata in PAM format
+    question: Is there a PAM-formatted output for publication metadata?
+  phrasing_ops: 2
   slug: springer-nature-search-api
 artifact_total: 21
 collections:
@@ -181,7 +201,7 @@ modified: '2026-05-19'
 name: Springer Nature
 nav: Providers
 network: true
-overview: 'Springer Nature publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open Access API, Search API, and 2 more. Tagged areas include Scholarly Publishing, Open Access, Research, Scholarly Content, and Publishing.
+overview: 'Springer Nature publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Open Access API, Search API, and 2 more. Tagged areas include Scholarly Publishing, Open Access, Research, Scholarly Content, and Publishing.
 
 
   The Springer Nature catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -223,9 +243,20 @@ rules:
   slug: springer-nature-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 37.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.2
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -233,13 +264,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 58.6
+    contract_quality: 63.8
     developer_ergonomics: 45.2
     discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 36.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     contracts:
@@ -252,9 +289,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

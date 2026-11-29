@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 61.5
-  scored_at: '2026-11-06'
+  score: 63.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Jithox Com Agentic Access
+  name: jithox-com Agentic Access
   operation_count: 5
   slug: jithox-com-agentic-access
   summary_line: 5 operations · 4 acting
@@ -52,28 +56,53 @@ apis:
   baseurl_source: declared
   description: The Iban API from jithox-com — 1 operation(s) for iban.
   name: jithox-com Iban API
+  phrasing_intents:
+  - id: verifyIban
+    intent: Check an IBAN's structure and check digits
+    question: Is this IBAN valid according to ISO 13616?
+  phrasing_ops: 1
   slug: jithox-com-iban-api
 - baseURL: https://jithox.com
   baseurl_source: declared
   description: The Invoice API from jithox-com — 1 operation(s) for invoice.
   name: jithox-com Invoice API
+  phrasing_intents:
+  - id: reviewInvoice
+    intent: Check an invoice before it is sent or paid
+    question: Can I check an invoice for Peppol, VAT and IBAN errors before sending it?
+  phrasing_ops: 1
   slug: jithox-com-invoice-api
 - baseURL: https://jithox.com
   baseurl_source: declared
   description: The Payment API from jithox-com — 1 operation(s) for payment.
   name: jithox-com Payment API
+  phrasing_intents:
+  - id: preflightPayment
+    intent: Check a payment before it is made
+    question: Can I check whether a payment matches what the customer approved?
+  phrasing_ops: 1
   slug: jithox-com-payment-api
 - baseURL: https://jithox.com
   baseurl_source: declared
   description: The Peppol API from jithox-com — 1 operation(s) for peppol.
   name: jithox-com Peppol API
+  phrasing_intents:
+  - id: lookupPeppolParticipant
+    intent: Check if a customer can receive a Peppol invoice
+    question: Can I check whether a customer's VAT number is valid for Peppol invoicing?
+  phrasing_ops: 1
   slug: jithox-com-peppol-api
 - baseURL: https://jithox.com
   baseurl_source: declared
   description: The Vat API from jithox-com — 1 operation(s) for vat.
   name: jithox-com Vat API
+  phrasing_intents:
+  - id: verifyVat
+    intent: Check EU VAT numbers against VIES
+    question: How do I verify a customer's EU VAT number?
+  phrasing_ops: 1
   slug: jithox-com-vat-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/jithox-com/agentic-access/jithox-com-agentic-access.yml
@@ -240,8 +269,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://jithox.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/jithox-com/terms/jithox-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jithox-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jithox-com/privacy/jithox-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jithox-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jithox-com/eligibility/jithox-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jithox-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jithox-com/ai-preferences/jithox-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jithox-com-ai-preferences.yml
 created: '2026-10-29'
 description: Jithox provides practical AI-powered products and tools aimed at automating back‑office tasks, offering both free and paid services. Their platform includes a catalog of AI tasks such as bank‑detail change checks and invoice reviews, with clear pricing and a developer portal for integration. The company emphasizes transparency with accessible documentation, trust resources, and a focus on practical AI applications for businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: jithox-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: jithox-com-finops
+  template: true
 image: https://jithox.com/opengraph-image.png
 json_schemas:
 - name: InvoiceReviewResponse
@@ -272,18 +329,18 @@ modified: '2026-10-29'
 name: jithox-com
 nav: Providers
 network: true
-overview: 'jithox-com publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Iban API, Invoice API, Payment API, and 2 more. Tagged areas include Company, Artificial Intelligence, Automation, Back Office, and Tools.
+overview: 'jithox-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Iban API, Invoice API, Payment API, and 2 more. Tagged areas include Company, Artificial Intelligence, Automation, Back Office, and Tools.
 
 
   The jithox-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  jithox-com''s developer surface includes CLI, authentication, signup flow, sandbox, changelog, engineering blog, API reference, and 29 more developer resources.'
+  jithox-com''s developer surface includes CLI, authentication, signup flow, sandbox, changelog, engineering blog, API reference, and 33 more developer resources.'
 plans:
-- name: Jithox Com Plans Pricing
+- name: jithox-com Plans Pricing
   plan_count: 5
   slug: jithox-com-plans-pricing
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -298,30 +355,47 @@ rules:
     warn: 1
   slug: jithox-com-rules
 score:
-  band: developing
-  composite: 52.7
+  band: exemplar
+  composite: 68.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.97
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 34
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.7
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 69.0
-    developer_ergonomics: 42.9
-    discoverability: 73.2
-    operational_transparency: 21.1
+    contract_quality: 77.1
+    developer_ergonomics: 66.7
+    discoverability: 83.9
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 66.4
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,31 +410,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/jithox-com/jithox-com-2026-11-03T134148.png
 security:
 - kind: authentication
-  name: Jithox Com Authentication
+  name: jithox-com Authentication
   slug: jithox-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Jithox Com Domain Security
+  name: jithox-com Domain Security
   slug: jithox-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jithox Com Vulnerability Disclosure
+  name: jithox-com Vulnerability Disclosure
   slug: jithox-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Jithox Com Trust Center
+  name: jithox-com Trust Center
   slug: jithox-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: jithox-com
 tags:
 - Company

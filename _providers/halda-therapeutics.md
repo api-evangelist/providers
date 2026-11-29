@@ -24,7 +24,7 @@ name: Halda Therapeutics
 nav: Providers
 network: true
 overview: Halda Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Oncology, and Cancer Therapeutics.
-random_paper: 0
+random_paper: 2
 slug: halda-therapeutics
 tags:
 - Company

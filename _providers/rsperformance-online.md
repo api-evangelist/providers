@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -22,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rsperformance Online Agentic Access
+  name: RS Performance Agentic Access
   operation_count: 3
   slug: rsperformance-online-agentic-access
   summary_line: 3 operations
@@ -255,7 +258,7 @@ description: 'RS Performance Sp. z o.o. is a single-location automotive diagnost
 finops:
 - has_sources: true
   method: derived
-  name: Rsperformance Online Finops
+  name: RS Performance Finops
   primary_unit: ''
   service_category: ''
   slug: rsperformance-online-finops
@@ -270,7 +273,7 @@ modified: '2026-09-19'
 name: RS Performance
 nav: Providers
 network: true
-overview: 'RS Performance publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, .well Known API, and 2 more. Tagged areas include Automotive, Auto Repair, Vehicle Diagnostics, OBD-II, and Fault Codes.
+overview: 'RS Performance publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Search API, .well Known API, and 2 more. Tagged areas include Automotive, Auto Repair, Vehicle Diagnostics, OBD-II, and Fault Codes.
 
 
   The RS Performance catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -278,13 +281,13 @@ overview: 'RS Performance publishes 4 API contracts indexed on the [APIs.io](htt
 
   RS Performance''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, FAQ, authentication, and 33 more developer resources.'
 plans:
-- name: Rsperformance Online Plans Pricing
+- name: RS Performance Plans Pricing
   plan_count: 0
   slug: rsperformance-online-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Rsperformance Online Rate Limits
+  name: RS Performance Rate Limits
   slug: rsperformance-online-rate-limits
 rules:
 - authorship: generated
@@ -300,23 +303,34 @@ rules:
     warn: 1
   slug: rsperformance-online-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    base: 42.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.7
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 31.8
-    contract_quality: 49.7
-    developer_ergonomics: 31.5
-    discoverability: 66.7
-    operational_transparency: 42.1
+    contract_quality: 56.3
+    developer_ergonomics: 47.0
+    discoverability: 76.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -325,7 +339,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 43.3
+  previous_composite: 45.7
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -341,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -352,15 +366,15 @@ score:
 screenshot: https://apis.io/screenshots/rsperformance-online/rsperformance-online-2026-10-11T125440.png
 security:
 - kind: authentication
-  name: Rsperformance Online Authentication
+  name: RS Performance Authentication
   slug: rsperformance-online-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Rsperformance Online Domain Security
+  name: RS Performance Domain Security
   slug: rsperformance-online-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rsperformance Online Vulnerability Disclosure
+  name: RS Performance Vulnerability Disclosure
   slug: rsperformance-online-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

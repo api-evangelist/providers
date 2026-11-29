@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 89
+- acting_count: 87
   human_in_the_loop: 0
   name: Dow Jones Agentic Access
   operation_count: 218
   slug: dow-jones-agentic-access
-  summary_line: 218 operations · 89 acting
+  summary_line: 218 operations · 87 acting
 api_count: 17
 apis:
 - description: Snapshots, Streams, Time Series, and Explain endpoints for bulk and streaming access to the Factiva news archive (33,000+ sources). Streams delivers events over Google Cloud Pub/Sub subscriptions. Aut
@@ -153,18 +157,18 @@ apis:
   description: The Excel Export API allows clients to create Excel spreadsheets containing client screening results and evidence.
   name: Dow Jones Excel Export API
   slug: dow-jones-excel-export-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The Field API from Dow Jones — 2 operation(s) for field.
   name: Dow Jones Field API
   slug: dow-jones-field-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The File API from Dow Jones — 2 operation(s) for file.
   name: Dow Jones File API
   slug: dow-jones-file-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The Group API from Dow Jones — 1 operation(s) for group.
   name: Dow Jones Group API
   slug: dow-jones-group-api
@@ -183,8 +187,8 @@ apis:
   description: The IPO Calendar Taxonomy API from Dow Jones — 4 operation(s) for ipo calendar taxonomy.
   name: Dow Jones IPO Calendar Taxonomy API
   slug: dow-jones-ipo-calendar-taxonomy-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The List API from Dow Jones — 2 operation(s) for list.
   name: Dow Jones List API
   slug: dow-jones-list-api
@@ -203,8 +207,8 @@ apis:
   description: The PDF Export API allows clients to create PDF documents of Alerts, Assessments and Searches.
   name: Dow Jones PDF Export API
   slug: dow-jones-pdf-export-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The Process API from Dow Jones — 1 operation(s) for process.
   name: Dow Jones Process API
   slug: dow-jones-process-api
@@ -243,18 +247,18 @@ apis:
   description: The Search API allows clients to run ad-hoc, low-latency searches. Results from searches are not persisted in the system.
   name: Dow Jones Search API
   slug: dow-jones-search-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The ThirdPartyProperties API from Dow Jones — 3 operation(s) for thirdpartyproperties.
   name: Dow Jones Third Party Properties API
   slug: dow-jones-thirdpartyproperties-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The ThirdPartyScreening API from Dow Jones — 2 operation(s) for thirdpartyscreening.
   name: Dow Jones Third Party Screening API
   slug: dow-jones-thirdpartyscreening-api
-- baseURL: https://api.dowjones.com
-  baseurl_source: declared
+- baseURL: https://api-thirdparty.riskcenter.dowjones.com
+  baseurl_source: contract
   description: The ThirdPartyScreeningTypes API from Dow Jones — 2 operation(s) for thirdpartyscreeningtypes.
   name: Dow Jones Third Party Screening Types API
   slug: dow-jones-thirdpartyscreeningtypes-api
@@ -617,6 +621,16 @@ common:
   title: ''
   type: Compliance
   url: security/dow-jones-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/dow-jones/privacy/dow-jones-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dow-jones-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dow-jones/compliance/dow-jones-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dow-jones-compliance.yml
 created: '2026-05-05'
 description: Dow Jones is a financial news and information company, publisher of The Wall Street Journal, Barron's, MarketWatch, and Dow Jones Newswires, and operator of the Factiva news archive and the Risk & Compliance data business. Its Developer Platform (developer.dowjones.com) publishes REST APIs for entity screening and monitoring, third-party risk, due-diligence reports, risk profile search, and news content (Newswires real-time search, top stories, calendars, newsletters), secured by the Dow Jones Identity Service (OAuth 2.0 / OIDC) or Factiva user keys.
 finops:
@@ -633,18 +647,18 @@ modified: '2026-08-13'
 name: Dow Jones
 nav: Providers
 network: true
-overview: 'Dow Jones publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert API, Alert Export API, Articles API, and 46 more. Tagged areas include Finance, Market Data, News, Publishing, and Risk and Compliance.
+overview: 'Dow Jones publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Alert API, Alert Export API, Articles API, and 46 more. Tagged areas include Finance, Market Data, News, Publishing, and Risk and Compliance.
 
 
   The Dow Jones catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dow Jones'' developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 50 more developer resources.'
+  Dow Jones'' developer surface includes documentation, API reference, getting-started guide, support, signup flow, engineering blog, authentication, and 52 more developer resources.'
 plans:
 - name: Dow Jones Plans Pricing
   plan_count: 0
   slug: dow-jones-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Dow Jones Rate Limits
@@ -669,9 +683,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode/implicit/password/jwt-bearer/refresh_token
 score:
   band: strong
-  composite: 64.9
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.6
+      score: 44.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.38
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -679,18 +710,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 58.4
+    contract_quality: 58.3
     developer_ergonomics: 75.6
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -707,8 +744,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 44.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

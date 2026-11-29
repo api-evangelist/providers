@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,32 +35,48 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
+  href: https://artifacts.apis.io/apteligent/hosts/apteligent-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/apteligent-hosts.yml
+- group: other
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/vmware/
+coverage:
+  checked: '2026-11-25'
+  detail: apteligent.com no longer resolves and www.apteligent.com 301-redirects to a VMware Workspace ONE Intelligence product page; the product lives on under successor Omnissa.
+  evidence:
+  - status: 301
+    url: https://www.apteligent.com/
+  - status: 0
+    url: https://apteligent.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: 'Apteligent (originally Crittercism, founded 2011 by Andrew Levy, Robert Kwok, and Jeeyun Kim, rebranded to Apteligent in 2016) was a mobile application performance management platform that provided real-time crash reporting, diagnostics, service monitoring, and user-engagement analytics across iOS, Android, hybrid, and HTML5 apps. Backed by GV (Google Ventures), Opus Capital, and Shasta Ventures (~$48.7M raised), the company was acquired by VMware on 2017-05-15 and folded into the Workspace ONE digital-workspace platform. Following VMware''s 2024 end-user-computing spin-off, the technology now ships under the Omnissa Intelligence brand. The independent Apteligent developer surface has been retired: apteligent.com no longer resolves at the apex and www.apteligent.com 301-redirects to omnissa.com; there is no live standalone API, documentation, or developer portal to enrich.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/apteligent.png
 layout: provider
-modified: '2026-09-15'
+modified: '2026-11-25'
 name: Apteligent
 nav: Providers
 network: true
 overview: Apteligent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Mobile, Application Performance Monitoring, and Crash Reporting.
-random_paper: 13
+random_paper: 3
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,14 +100,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

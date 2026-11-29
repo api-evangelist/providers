@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -115,6 +119,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/genies-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/genies/terms/genies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/genies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/genies/privacy/genies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/genies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/genies/eligibility/genies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/genies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/genies/ai-preferences/genies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/genies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/genies/data-license/genies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/genies-data-license.yml
 created: '2026-07-17'
 description: Genies is an AI avatar and digital-identity company that powers the visual and embodiment layer for AI. Founded in 2017 and headquartered in West Hollywood / Venice, California, Genies builds high-fidelity, fully customizable 3D avatars and "Smart Avatars" — LLM- and behavior-driven digital characters that can act, react, converse, and persist across games, apps, and XR experiences. For developers, Genies ships a Unity-based Avatar SDK (C#) with avatar loading, a customization API for wearables/hair/makeup/tattoos, and asset pre-caching, supporting iOS, Android, Windows Standalone, and VR. Developers register a project in the Genies Developer Hub to obtain API keys used by the SDK. Backed by Bond Capital, Multicoin Capital, and Trinity Ventures.
 image: https://framerusercontent.com/images/B6Xe2D13MmMxugDCl7CzDwFeKc.png
@@ -126,13 +155,24 @@ network: true
 overview: 'Genies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Avatars, Digital Identity, and Artificial Intelligence.
 
 
-  Genies'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 10 more developer resources.'
+  Genies'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 15 more developer resources.'
 random_paper: 11
 score:
   band: emerging
-  composite: 22.6
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 24.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.03
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,21 +180,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 22.6
+    operational_transparency: 19.0
+  previous_composite: 24.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

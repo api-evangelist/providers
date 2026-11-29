@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API reference for SealGate authentication platform.
@@ -51,6 +55,7 @@ apis:
   slug: sealgate-api
 - baseURL: https://app.sealgate.jp
   baseurl_source: declared
+  conformant_ops: 0
   description: 'sealgate-jp API as documented publicly: 23 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: sealgate-jp API
   slug: sealgate-jp-api
@@ -179,6 +184,21 @@ common:
   title: ''
   type: Support
   url: https://sealgate.jp/contact
+- group: commercial
+  href: https://artifacts.apis.io/sealgate-jp/terms/sealgate-jp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sealgate-jp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sealgate-jp/privacy/sealgate-jp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sealgate-jp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sealgate-jp/eligibility/sealgate-jp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sealgate-jp-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages are rendered via JavaScript and provide no machine‑readable OpenAPI/AsyncAPI spec.
@@ -229,15 +249,15 @@ overview: 'sealgate-jp is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The sealgate-jp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sealgate-jp''s developer surface includes authentication, signup flow, documentation, engineering blog, support, and 21 more developer resources.'
+  sealgate-jp''s developer surface includes authentication, signup flow, documentation, engineering blog, support, and 24 more developer resources.'
 plans:
-- name: Sealgate Jp Plans Pricing
+- name: sealgate-jp Plans Pricing
   plan_count: 5
   slug: sealgate-jp-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Sealgate Jp Rate Limits
+  name: sealgate-jp Rate Limits
   slug: sealgate-jp-rate-limits
 rules:
 - authorship: generated
@@ -253,23 +273,34 @@ rules:
     warn: 0
   slug: sealgate-jp-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 42.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.31
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 33.3
-    contract_quality: 26.0
-    developer_ergonomics: 33.8
-    discoverability: 56.7
-    operational_transparency: 31.6
+    contract_quality: 28.9
+    developer_ergonomics: 42.1
+    discoverability: 66.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,6 +308,12 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 43.3
   provenance:
     conformance: first-party
@@ -292,10 +329,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -303,11 +340,11 @@ score:
 screenshot: https://apis.io/screenshots/sealgate-jp/sealgate-jp-2026-11-03T142902.png
 security:
 - kind: authentication
-  name: Sealgate Jp Authentication
+  name: sealgate-jp Authentication
   slug: sealgate-jp-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sealgate Jp Domain Security
+  name: sealgate-jp Domain Security
   slug: sealgate-jp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

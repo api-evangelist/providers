@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Fatora's REST API for hosted-checkout payment collection, card tokenization, refunds and payment verification, plus CRUD over invoices, clients and products and AI content helpers. Payment endpoints a
@@ -161,6 +165,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://fatora.io/en/privacy-en/
+- group: commercial
+  href: https://artifacts.apis.io/fatora/terms/fatora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fatora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fatora/privacy/fatora-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fatora-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fatora/compliance/fatora-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fatora-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fatora/eligibility/fatora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fatora-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fatora/ai-preferences/fatora-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fatora-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fatora/data-license/fatora-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fatora-data-license.yml
 created: '2026-07-17'
 description: Fatora is a Qatar-based online invoicing and payment platform operated by MaktApp, serving more than 120,000 merchants across Arabic-speaking markets in the Gulf and wider MENA region. It combines professional invoicing, a hosted online store, POS/cashier tooling, WhatsApp/SMS/email payment links, and a card payment gateway (routing through processors such as Stripe, TAP and TESS) behind a single merchant account. Fatora publishes a REST API at api.fatora.io/v1 for programmatic checkout, tokenization, refunds and payment verification, plus full CRUD over invoices, clients and products, and AI helpers for product content. First-party SDKs are provided for PHP, Laravel, .NET, JavaScript, React, iOS, Android and Ionic, alongside ready-made plugins for WooCommerce, Magento, OpenCart, PrestaShop, Shopify and Wix. This profile was enriched from Fatora's public developer surface.
 image: https://fatora.io/assets/img/logo/fatora-logo.png
@@ -172,13 +206,24 @@ network: true
 overview: 'Fatora is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Invoicing, Payment Gateway, E-Commerce, and Billing.
 
 
-  Fatora''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, pricing, signup flow, and 19 more developer resources.'
+  Fatora''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, pricing, signup flow, and 25 more developer resources.'
 random_paper: 13
 score:
   band: thin
-  composite: 34.5
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 35.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.47
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -200,15 +245,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 34.5
+  previous_composite: 35.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: Server-side JSON API for the Learnosity platform. Endpoint families cover Item bank content (Items, Questions, Features, Activities, Tags, Pools, Templates, Workflows), learner sessions and responses,
@@ -81,6 +85,11 @@ apis:
   slug: feedback-aide
 artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/learnosity/mcp/learnosity-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/learnosity-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/learnosity/plans/learnosity-plans-pricing.yml
   title: ''
@@ -272,6 +281,26 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/learnosity-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/learnosity/terms/learnosity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/learnosity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/learnosity/privacy/learnosity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/learnosity-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/learnosity/deprecation/learnosity-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/learnosity-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/learnosity/compliance/learnosity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/learnosity-compliance.yml
 created: '2026-07-17'
 description: 'Learnosity is an Irish-founded assessment infrastructure company whose APIs are embedded into other companies'' learning products rather than sold as a finished platform. The surface is split in two: a family of versioned client-side JavaScript APIs - Items, Assess, Questions, Question Editor, Author, Author Aide, Annotations, Events, Reports, Grading, Rubric Editor and Feedback Aide - that render assessment, authoring, grading and reporting experiences inside a host application, and a server-side Data API for Item bank content, learner sessions, responses, scoring, jobs, reports and consumer administration. Learnosity is explicitly not a REST API: every Data API call is an HTTP POST whose operation is chosen by an `action` parameter, and every request across every API carries an HMAC-SHA256 signed `security` object generated server-side by one of six official SDKs. Versions ship on a dated Long Term Support train (vYYYY.X.LTS) pinned in the URL, with regional endpoints in
   Virginia, Dublin, Sydney, California and Oregon.'
@@ -292,21 +321,32 @@ network: true
 overview: 'Learnosity is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Assessment, EdTech, Learning, and Analytics.
 
 
-  Learnosity''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
+  Learnosity''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 41 more developer resources.'
 plans:
 - name: Learnosity Plans Pricing
   plan_count: 3
   slug: learnosity-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 15
   name: Learnosity Rate Limits
   slug: learnosity-rate-limits
 score:
   band: strong
-  composite: 57.5
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.15
+      facet: regulatory
+      mean: 18.4
+      score: 32.7
+      weight: 0.15
+    base: 54.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -314,16 +354,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 71.4
-    discoverability: 78.6
-    operational_transparency: 84.2
-  previous_composite: 57.5
+    discoverability: 80.0
+    operational_transparency: 83.3
+  previous_composite: 56.8
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     jurisdictions:
@@ -334,8 +374,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

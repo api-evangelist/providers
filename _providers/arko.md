@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 8
 common:
@@ -70,6 +74,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/arko-llms.txt
+- group: other
+  href: https://artifacts.apis.io/arko/privacy/arko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arko-privacy-policy.yml
 coverage:
   checked: '2026-09-18'
   detail: ARKO Corp is a convenience-store operator and fuel wholesaler whose entire public web presence is an investor-relations site, a WordPress subsidiary site and a loyalty-app marketing page; every /.well-known/ discovery path, /openapi.json, /swagger.json, /api-docs and /llms.txt returned 404 on arkocorp.com, gpminvestments.com, fasrewards.com and arkopetroleum.com, no developer subdomain resolves (the two wildcard-DNS domains serve the marketing page or a bare 404 on api./developer.), and the only machine-readable endpoint anywhere is the stock WordPress /wp-json discovery document on gpminvestments.com.
@@ -110,13 +119,24 @@ network: true
 overview: 'ARKO is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Convenience Stores, Fleet Fueling, Fuel, Petroleum, and Retail.
 
 
-  ARKO''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 21
+  ARKO''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
+random_paper: 13
 score:
   band: minimal
-  composite: 9.2
+  composite: 8.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 10.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.8
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,21 +144,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.2
+  previous_composite: 8.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,7 +168,7 @@ score:
 screenshot: https://apis.io/screenshots/arko/arko-2026-06-20T172433.png
 security:
 - kind: domain-security
-  name: Arko Domain Security
+  name: ARKO Domain Security
   slug: arko-domain-security
   summary_line: TLSv1.3
 slug: arko

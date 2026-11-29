@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.unitlab.ai
@@ -54,7 +58,7 @@ apis:
   description: Annotation projects
   name: Unitlab AI Projects API
   slug: unitlab-ai-projects-api
-artifact_total: 10
+artifact_total: 11
 collections:
 - collection_type: open
   name: Unitlab SDK Datasets API
@@ -188,13 +192,21 @@ common:
   url: skills/_index.yml
 created: '2026-07-17'
 description: Unitlab AI is an enterprise multimodal data annotation platform for AI teams, providing a unified workspace to label images, video, audio, text, documents, and medical (DICOM/NIfTI) data with AI-assisted auto-labeling (including Segment Anything), human review workflows, dataset versioning and releases, and bring-your-own-model integration. Programmatic access comes through the Unitlab SDK API at api.unitlab.ai, consumed by the official `unitlab` Python SDK and CLI on PyPI, authenticated with API keys. Backed by 500 Global.
+finops:
+- has_sources: true
+  method: derived
+  name: Unitlab AI Finops
+  primary_unit: seat
+  service_category: ''
+  slug: unitlab-ai-finops
+  template: false
 image: https://unitlab-storage.s3.us-east-2.amazonaws.com/Logo.png
 layout: provider
 modified: '2026-10-06'
 name: Unitlab AI
 nav: Providers
 network: true
-overview: 'Unitlab AI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Datasets API and Projects API. Tagged areas include Company, Data Annotation, Machine Learning, Computer Vision, and Datasets.
+overview: 'Unitlab AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Datasets API and Projects API. Tagged areas include Company, Data Annotation, Machine Learning, Computer Vision, and Datasets.
 
 
   The Unitlab AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -202,10 +214,10 @@ overview: 'Unitlab AI publishes 2 API contracts indexed on the [APIs.io](https:/
 
   Unitlab AI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 20 more developer resources.'
 plans:
-- name: Unitlab Ai Plans Pricing
+- name: Unitlab AI Plans Pricing
   plan_count: 6
   slug: unitlab-ai-plans-pricing
-random_paper: 14
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -220,24 +232,41 @@ rules:
     warn: 1
   slug: unitlab-ai-rules
 score:
-  band: developing
-  composite: 39.5
+  band: thin
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.81
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 53.5
+    artifact_dirs: 30
+    catalog_earned: 56.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.2
   facets:
-    access_clarity: 69.7
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 13.9
+    contract_quality: 15.2
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 39.5
+    operational_transparency: 4.8
+  previous_composite: 35.6
   provenance:
     conformance: derived
     contracts:
@@ -252,9 +281,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -262,11 +291,11 @@ score:
 screenshot: https://apis.io/screenshots/unitlab-ai/unitlab-ai-2026-08-17T082617.png
 security:
 - kind: authentication
-  name: Unitlab Ai Authentication
+  name: Unitlab AI Authentication
   slug: unitlab-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Unitlab Ai Domain Security
+  name: Unitlab AI Domain Security
   slug: unitlab-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

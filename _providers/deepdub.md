@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,21 +39,22 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 16
   human_in_the_loop: 0
   name: Deepdub Agentic Access
-  operation_count: 24
+  operation_count: 25
   slug: deepdub-agentic-access
-  summary_line: 24 operations · 15 acting
+  summary_line: 25 operations · 16 acting
 api_count: 2
 apis:
-- baseURL: https://restapi.deepdub.ai/api/v1
-  baseurl_source: declared
+- baseURL: https://dubbing.deepdub.app
+  baseurl_source: contract
   description: The Dubbing API from Deepdub — 4 operation(s) for dubbing.
   name: Deepdub Dubbing API
   slug: deepdub-dubbing-api
@@ -84,8 +88,8 @@ apis:
   description: The Voice API from Deepdub — 2 operation(s) for voice.
   name: Deepdub Voice API
   slug: deepdub-voice-api
-- baseURL: https://restapi.deepdub.ai/api/v1
-  baseurl_source: declared
+- baseURL: https://dubbing.deepdub.app
+  baseurl_source: contract
   description: The Provenance API from Deepdub — 1 operation(s) for provenance.
   name: Deepdub Provenance API
   slug: deepdub-provenance-api
@@ -265,6 +269,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/deepdub-managed-dub-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/deepdub/terms/deepdub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepdub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepdub/privacy/deepdub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepdub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepdub/eligibility/deepdub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepdub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepdub/ai-preferences/deepdub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepdub-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepdub/data-license/deepdub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepdub-data-license.yml
 created: '2026-07-17'
 description: 'Deepdub is an AI dubbing, voice-cloning, and text-to-speech company that turns content into natural, emotionally adaptive speech across 100+ languages. Its platform powers media dubbing for studios such as Paramount, Netflix, and Prime Video, real-time AI voice agents (~125ms latency), video localization, live broadcast, and voice cloning. Deepdub exposes a developer platform: a REST Text-to-Speech API (restapi.deepdub.ai) covering TTS generation, a voice bank, gender detection, usage, and issue tracking; a Managed Dubbing API (dubbing.deepdub.app) for end-to-end video dubbing jobs; and a WebSocket streaming API for real-time audio. Authentication is via an x-api-key header, with Python and Node.js SDKs, published OpenAPI specs, and agent files (AGENTS.md, Cursor skill). Deepdub is backed by Insight Partners.'
 finops:
@@ -281,18 +310,18 @@ modified: '2026-07-18'
 name: Deepdub
 nav: Providers
 network: true
-overview: 'Deepdub publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dubbing API, Gender Detection API, Infrastructure API, and 5 more. Tagged areas include Company, Voice, Text-to-Speech, Dubbing, and Localization.
+overview: 'Deepdub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Dubbing API, Gender Detection API, Infrastructure API, and 5 more. Tagged areas include Company, Voice, Text-to-Speech, Dubbing, and Localization.
 
 
   The Deepdub catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deepdub''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 26 more developer resources.'
+  Deepdub''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, signup flow, and 31 more developer resources.'
 plans:
 - name: Deepdub Plans Pricing
   plan_count: 0
   slug: deepdub-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Deepdub Rate Limits
@@ -312,23 +341,46 @@ rules:
   slug: deepdub-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.16
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 60.3
+    contract_quality: 65.7
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 49.5
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -344,9 +396,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

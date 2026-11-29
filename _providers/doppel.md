@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.doppel.com/v1
@@ -276,6 +280,36 @@ common:
   title: ''
   type: Documentation
   url: https://www.doppel.com/docs/jira-integration
+- group: commercial
+  href: https://artifacts.apis.io/doppel/terms/doppel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doppel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doppel/privacy/doppel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doppel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doppel/compliance/doppel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/doppel-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/doppel/eligibility/doppel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doppel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doppel/ai-preferences/doppel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doppel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doppel/data-license/doppel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doppel-data-license.yml
 created: '2026-07-17'
 description: Doppel is an AI-native social engineering defense platform that protects brands, executives, and employees from AI-powered impersonation, phishing, fraud, and account takeover across domains, social media, ads, messaging apps, app stores, crypto surfaces, and the dark web. Its real-time Threat Graph correlates signals to detect and dismantle attacker infrastructure, unifying Digital Risk Protection, Human Risk Management, and Email Security. Doppel exposes a REST API (https://api.doppel.com/v1) for Brand Protection alerts, URL scanning, reports, protected assets, and phishing-simulation campaigns, plus webhooks for real-time events. Backed by a16z and Bessemer Venture Partners.
 image: https://prod-cms.doppel.com/sites/default/files/2025-11/Open_Graph_Image_0.png
@@ -284,13 +318,13 @@ modified: '2026-10-06'
 name: Doppel
 nav: Providers
 network: true
-overview: 'Doppel publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Brands API, Hrm API, and 8 more. Tagged areas include Company, Security, Cybersecurity, Digital Risk Protection, and Social Engineering Defense.
+overview: 'Doppel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Alerts API, Brands API, Hrm API, and 8 more. Tagged areas include Company, Security, Cybersecurity, Digital Risk Protection, and Social Engineering Defense.
 
 
   The Doppel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Doppel''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 27 more developer resources.'
+  Doppel''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, changelog, and 33 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -306,24 +340,41 @@ rules:
     warn: 8
   slug: doppel-rules
 score:
-  band: developing
-  composite: 50.0
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.1
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 60.2
-    developer_ergonomics: 51.8
+    contract_quality: 63.2
+    developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 48.2
+    operational_transparency: 35.7
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -343,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

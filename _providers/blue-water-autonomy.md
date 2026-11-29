@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/blue-water-autonomy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/blue-water-autonomy/terms/blue-water-autonomy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blue-water-autonomy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blue-water-autonomy/privacy/blue-water-autonomy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blue-water-autonomy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blue-water-autonomy/eligibility/blue-water-autonomy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blue-water-autonomy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blue-water-autonomy/ai-preferences/blue-water-autonomy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blue-water-autonomy-ai-preferences.yml
 created: '2026-07-17'
 description: Blue Water Autonomy is a Boston-based defense technology company building autonomous warships for open-ocean operations, with the goal of revitalizing U.S. shipbuilding through scalable, reliable, uncrewed naval vessels. Founded in 2025 by Rylan Hamilton (ex-U.S. Navy officer and founder of 6 River Systems), Scott N. Miller (ocean engineer and early iRobot engineer), and Austin Gray (former Navy intelligence officer), the company unveiled its 190-foot Liberty Class autonomous ship platform for the U.S. Navy in February 2026. Backed by a $50M Series A led by GV, Blue Water Autonomy operates from offices in Boston MA, Washington DC, Morgan City LA, and San Diego CA. This is a company profile in the API Evangelist network; the company publishes no public API, developer portal, or SDK surface as of this enrichment pass.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/blue-water-autonomy.png
@@ -92,13 +116,24 @@ network: true
 overview: 'Blue Water Autonomy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Frontier Tech, Defense, Autonomous Systems, and Maritime.
 
 
-  Blue Water Autonomy''s developer surface includes engineering blog, support, YouTube channel, and 7 more developer resources.'
-random_paper: 9
+  Blue Water Autonomy''s developer surface includes engineering blog, support, YouTube channel, and 11 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.29
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,11 +141,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -119,15 +154,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

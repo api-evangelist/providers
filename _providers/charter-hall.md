@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -116,6 +120,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UChb4XB4nYcN18j4RmMfyUjQ
+- group: commercial
+  href: https://artifacts.apis.io/charter-hall/terms/charter-hall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/charter-hall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/charter-hall/privacy/charter-hall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/charter-hall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/charter-hall/eligibility/charter-hall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/charter-hall-eligibility.yml
 created: '2026-10-21'
 description: 'Charter Hall (Charter Hall Group, ASX:CHC) describes itself as Australia''s leading diversified property funds manager, with more than $94 billion in funds under management after 35 years of investing in, managing and developing office, industrial and logistics, retail and social infrastructure property. It manages listed REITs (Charter Hall Retail REIT, Long WALE REIT, Social Infrastructure REIT), unlisted direct and wholesale property funds, and runs an online Investor Portal for applications and investor access. No public developer API, API documentation or developer portal was found on its own sites. Surfaced via the API Evangelist harvest backlog (source: australia-apidays-2026).'
 image: https://www.charterhall.com.au/images/librariesprovider2/property-images/hero/office-hero/1-lonsdale-street/wesley-place.jpg
@@ -127,25 +146,36 @@ network: true
 overview: 'Charter Hall is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Property Funds Management, REIT, and Investment Management.
 
 
-  Charter Hall''s developer surface includes support, FAQ, engineering blog, YouTube channel, and 14 more developer resources.'
-random_paper: 7
+  Charter Hall''s developer surface includes support, FAQ, engineering blog, YouTube channel, and 17 more developer resources.'
+random_paper: 11
 score:
-  band: minimal
-  composite: 9.2
+  band: emerging
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 14.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.05
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 50.0
+    developer_ergonomics: 7.1
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -168,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -51,23 +56,23 @@ apis:
 - description: Storyblok emits webhook events when content actions occur in a space such as story publication, unpublication, deletion, asset upload, and pipeline stage transitions. AsyncAPI specification for webhoo
   name: Storyblok Webhooks
   slug: storyblok-webhooks
-- baseURL: https://api.storyblok.com/v2/cdn
-  baseurl_source: declared
+- baseURL: https://mapi.storyblok.com/v1
+  baseurl_source: contract
   description: Assets are files stored in Storyblok's asset library, including images, documents, and other media. The Management API allows uploading, tagging, and organizing assets.
   name: Storyblok Assets API
   slug: storyblok-assets-api
-- baseURL: https://api.storyblok.com/v2/cdn
-  baseurl_source: declared
+- baseURL: https://mapi.storyblok.com/v1
+  baseurl_source: contract
   description: Collaborators are users invited to a Storyblok space with specific roles and permissions. The Management API allows adding, updating, and removing collaborators.
   name: Storyblok Collaborators API
   slug: storyblok-collaborators-api
-- baseURL: https://api.storyblok.com/v2/cdn
-  baseurl_source: declared
+- baseURL: https://mapi.storyblok.com/v1
+  baseurl_source: contract
   description: Components define the schema and field structure for story content. This includes managing component definitions, field types, and component groups.
   name: Storyblok Components API
   slug: storyblok-components-api
-- baseURL: https://api.storyblok.com/v2/cdn
-  baseurl_source: declared
+- baseURL: https://img2.storyblok.com
+  baseurl_source: contract
   description: URL-based image transformation operations applied by constructing a specific path structure following the base asset URL. All operations require the /m/ path segment prefix.
   name: Storyblok Image Transformation API
   slug: storyblok-image-transformation-api
@@ -76,8 +81,8 @@ apis:
   description: The links endpoint returns a flat or tree-structured list of all story URLs in a space, suitable for navigation generation and sitemap building.
   name: Storyblok Links API
   slug: storyblok-links-api
-- baseURL: https://api.storyblok.com/v2/cdn
-  baseurl_source: declared
+- baseURL: https://mapi.storyblok.com/v1
+  baseurl_source: contract
   description: Spaces are the top-level containers in Storyblok. Each space has its own content, components, assets, and settings. The spaces endpoint allows retrieval and management of space metadata and configurat
   name: Storyblok Spaces API
   slug: storyblok-spaces-api
@@ -91,8 +96,8 @@ apis:
   description: The Tags API from Storyblok — 1 operation(s) for tags.
   name: Storyblok Tags API
   slug: storyblok-tags-api
-- baseURL: https://api.storyblok.com/v2/cdn
-  baseurl_source: declared
+- baseURL: https://mapi.storyblok.com/v1
+  baseurl_source: contract
   description: Webhooks allow external services to be notified when events occur in a Storyblok space, such as story publication or asset upload. The Management API provides full CRUD operations for webhook configur
   name: Storyblok Webhooks API
   slug: storyblok-webhooks-api
@@ -447,6 +452,16 @@ common:
   title: ''
   type: SDKs
   url: https://www.storyblok.com/technologies
+- group: other
+  href: https://artifacts.apis.io/storyblok/privacy/storyblok-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/storyblok-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/storyblok/compliance/storyblok-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/storyblok-compliance.yml
 created: '2026-05-02'
 description: Storyblok is a headless content management system (CMS) with a visual editor that enables developers and content editors to collaboratively build and manage digital experiences. It provides APIs for content delivery, content management, image optimization, and webhook-based event notifications. Storyblok supports composable content through reusable components, multi-language content, and multi-site management with real-time collaboration features.
 examples:
@@ -500,13 +515,13 @@ modified: '2026-06-20'
 name: Storyblok
 nav: Providers
 network: true
-overview: 'Storyblok publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Assets API, Collaborators API, and 8 more. Tagged areas include CMS, Content Delivery, Content Management, Headless CMS, and Image Optimization.
+overview: 'Storyblok publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Webhooks, Assets API, Collaborators API, and 8 more. Tagged areas include CMS, Content Delivery, Content Management, Headless CMS, and Image Optimization.
 
 
   The Storyblok catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Storyblok''s developer surface includes changelog, CLI, authentication, developer portal, documentation, pricing, engineering blog, and 44 more developer resources.'
+  Storyblok''s developer surface includes changelog, CLI, authentication, developer portal, documentation, pricing, engineering blog, and 46 more developer resources.'
 plans:
 - name: Storyblok Plans Pricing
   plan_count: 7
@@ -514,7 +529,7 @@ plans:
 - name: Storyblok Price Estimates
   plan_count: 0
   slug: storyblok-price-estimates
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 6
   name: Storyblok Rate Limits
@@ -558,8 +573,25 @@ rules:
 score:
   band: strong
   composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.89
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 65.5
     catalog_earned_first_party: 12.0
     catalog_gap: 49.5
@@ -567,12 +599,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 64.6
+    contract_quality: 67.8
     developer_ergonomics: 48.8
     discoverability: 71.7
-    operational_transparency: 36.8
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 55.9
   provenance:
     agentic_access: derived
@@ -592,9 +630,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

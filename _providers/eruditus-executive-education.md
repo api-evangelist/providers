@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Eruditus Executive Education Agentic Access
+  name: Eruditus Agentic Access
   operation_count: 4
   slug: eruditus-executive-education-agentic-access
   summary_line: 4 operations · 1 acting
@@ -200,6 +204,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/eruditus-executive-education-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/eruditus-executive-education/terms/eruditus-executive-education-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eruditus-executive-education-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eruditus-executive-education/eligibility/eruditus-executive-education-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eruditus-executive-education-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eruditus-executive-education/ai-preferences/eruditus-executive-education-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eruditus-executive-education-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eruditus-executive-education/data-license/eruditus-executive-education-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eruditus-executive-education-data-license.yml
 created: '2026-08-04'
 description: 'Eruditus (Eruditus Group) is an online executive-education company founded in 2010 by Ashwin Damera and Chaitanya Kalipatnapu and headquartered in Singapore, operating consumer and enterprise learning under the Eruditus and Emeritus brands. It partners with more than 80 top-tier universities — including MIT, Harvard, Columbia, Wharton, Cambridge, INSEAD, IIM, NUS and HKUST — to deliver senior executive programs, professional certificates, short courses and degree programs to more than 350,000 learners across 80+ countries. Its public API surface is a small partner-facing REST estate documented at emeritus-tech.github.io/emeritus-api-docs: a Leads API for submitting B2C and B2B enrollment inquiries, and a Programs API exposing programs, partner schools and landing page templates. Both are token-authenticated with Emeritus-issued keys and offer separate staging and production environments.'
 image: https://s44783.pcdn.co/wp-content/uploads/2020/12/emeritus-logo-1200-675.jpg.optimal.jpg
@@ -214,8 +238,8 @@ overview: 'Eruditus is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The Eruditus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eruditus'' developer surface includes documentation, getting-started guide, engineering blog, support, authentication, sandbox, and 23 more developer resources.'
-random_paper: 5
+  Eruditus'' developer surface includes documentation, getting-started guide, engineering blog, support, authentication, sandbox, and 27 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -231,9 +255,26 @@ rules:
   slug: eruditus-executive-education-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.5
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -241,12 +282,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 15.2
+    contract_quality: 18.1
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -254,7 +295,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 34.9
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,8 +312,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -280,15 +321,15 @@ score:
 screenshot: https://apis.io/screenshots/eruditus-executive-education/eruditus-executive-education-2026-08-07T165004.png
 security:
 - kind: authentication
-  name: Eruditus Executive Education Authentication
+  name: Eruditus Authentication
   slug: eruditus-executive-education-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Eruditus Executive Education Domain Security
+  name: Eruditus Domain Security
   slug: eruditus-executive-education-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Eruditus Executive Education Vulnerability Disclosure
+  name: Eruditus Vulnerability Disclosure
   slug: eruditus-executive-education-vulnerability-disclosure
   summary_line: contact published
 skill_count: 3

@@ -16,32 +16,37 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -112,7 +117,7 @@ apis:
   description: Users represent the people in your workspace. With these APIs, you can retrieve user profile information.
   name: Felt Users API
   slug: felt-users-api
-artifact_total: 44
+artifact_total: 58
 collections:
 - collection_type: open
   name: Felt Comments API
@@ -234,6 +239,11 @@ common:
   title: ''
   type: BlogRSS
   url: https://felt.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/felt/compliance/felt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/felt-compliance.yml
 created: '2026-06-12'
 description: Felt is a collaborative mapping platform with a REST API for creating and managing maps, layers, elements, and sharing settings programmatically. The Enterprise-tier REST API and JavaScript SDK enable developers to build custom mapping applications, automate geospatial workflows, embed maps, and integrate with data pipelines using Bearer token authentication against the https://felt.com/api/v2 base URL.
 examples:
@@ -250,9 +260,42 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/felt.png
 json_schemas:
+- name: AddSourceLayerAccepted
+  property_count: 2
+  slug: felt-add-source-layer-accepted
+- name: AddSourceLayerParams
+  property_count: 0
+  slug: felt-add-source-layer-params
+- name: CommentExport
+  property_count: 0
+  slug: felt-comment-export
+- name: CommentResolved
+  property_count: 1
+  slug: felt-comment-resolved
+- name: CustomExportParams
+  property_count: 3
+  slug: felt-custom-export-params
+- name: CustomExportRequestStatus
+  property_count: 4
+  slug: felt-custom-export-request-status
+- name: CustomExportResponse
+  property_count: 2
+  slug: felt-custom-export-response
+- name: ElementGroupList
+  property_count: 0
+  slug: felt-element-group-list
+- name: ElementGroupParamsList
+  property_count: 0
+  slug: felt-element-group-params-list
 - name: EmbedToken
   property_count: 2
   slug: felt-embedtoken
+- name: ExportLink
+  property_count: 1
+  slug: felt-export-link
+- name: GeoJSON
+  property_count: 2
+  slug: felt-geo-json
 - name: Layer
   property_count: 23
   slug: felt-layer
@@ -268,6 +311,15 @@ json_schemas:
 - name: Source
   property_count: 13
   slug: felt-source
+- name: UploadLayerParams
+  property_count: 7
+  slug: felt-upload-layer-params
+- name: UploadResponse
+  property_count: 5
+  slug: felt-upload-response
+- name: User
+  property_count: 3
+  slug: felt-user
 - name: User
   property_count: 3
   slug: felt-user
@@ -285,13 +337,13 @@ modified: '2026-06-12'
 name: Felt
 nav: Providers
 network: true
-overview: 'Felt publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Elements API, Embed Tokens API, and 10 more. Tagged areas include Maps, GIS, Geospatial, Collaborative, and Mapping.
+overview: 'Felt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Comments API, Elements API, Embed Tokens API, and 10 more. Tagged areas include Maps, GIS, Geospatial, Collaborative, and Mapping.
 
 
   The Felt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Felt''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 14 more developer resources.'
+  Felt''s developer surface includes authentication, documentation, GitHub presence, engineering blog, pricing, and 15 more developer resources.'
 plans:
 - name: Felt Plans Pricing
   plan_count: 7
@@ -299,7 +351,7 @@ plans:
 - name: Felt Price Estimates
   plan_count: 0
   slug: felt-price-estimates
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Felt Rate Limits
@@ -318,9 +370,26 @@ rules:
   slug: felt-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -328,13 +397,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 65.7
+    contract_quality: 77.9
     developer_ergonomics: 32.1
     discoverability: 60.0
-    operational_transparency: 23.7
-  previous_composite: 49.4
+    operational_transparency: 21.4
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     contracts:
@@ -349,8 +418,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

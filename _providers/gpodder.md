@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,14 +36,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://gpodder.net
   baseurl_source: declared
+  conformant_ops: 0
   description: 'gpodder.net API as documented publicly: 18 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
   name: gpodder.net API
   slug: gpodder-api
@@ -156,7 +161,7 @@ overview: 'gpodder.net is listed with 1 API on the [APIs.io](https://apis.io/) n
 
 
   gpodder.net''s developer surface includes documentation, API reference, and 12 more developer resources.'
-random_paper: 21
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -172,23 +177,34 @@ rules:
   slug: gpodder-rules
 score:
   band: emerging
-  composite: 16.5
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 20.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.45
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 24.8
-    developer_ergonomics: 8.3
+    contract_quality: 27.6
+    developer_ergonomics: 16.7
     discoverability: 53.6
-    operational_transparency: 5.3
-  previous_composite: 20.4
+    operational_transparency: 4.8
+  previous_composite: 19.5
   provenance:
     conformance: derived
     contracts:
@@ -202,17 +218,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/gpodder/gpodder-2026-11-03T132954.png
 security:
 - kind: domain-security
-  name: Gpodder Domain Security
+  name: gpodder.net Domain Security
   slug: gpodder-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: gpodder

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 51.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 26
   human_in_the_loop: 0
-  name: Honeybook Agentic Access
-  operation_count: 25
+  name: HoneyBook Agentic Access
+  operation_count: 39
   slug: honeybook-agentic-access
-  summary_line: 25 operations · 10 acting
+  summary_line: 39 operations · 26 acting
 api_count: 1
 apis:
 - baseURL: https://api.honeybook.com/v1
@@ -168,7 +172,7 @@ description: HoneyBook is an all-in-one clientflow management platform for indep
 finops:
 - has_sources: true
   method: generated
-  name: Honeybook Finops
+  name: HoneyBook Finops
   primary_unit: ''
   service_category: Business Applications - Clientflow / CRM
   slug: honeybook-finops
@@ -183,7 +187,7 @@ modified: '2026-07-04'
 name: HoneyBook
 nav: Providers
 network: true
-overview: 'HoneyBook publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Projects API, Contacts API, Pipeline API, and 1 more. Tagged areas include CRM, Clientflow, Proposals, Contracts, and Invoicing.
+overview: 'HoneyBook publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Projects API, Contacts API, Pipeline API, and 1 more. Tagged areas include CRM, Clientflow, Proposals, Contracts, and Invoicing.
 
 
   The HoneyBook catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -191,13 +195,13 @@ overview: 'HoneyBook publishes 4 API contracts indexed on the [APIs.io](https://
 
   HoneyBook''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Honeybook Plans Pricing
+- name: HoneyBook Plans Pricing
   plan_count: 4
   slug: honeybook-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Honeybook Rate Limits
+  name: HoneyBook Rate Limits
   slug: honeybook-rate-limits
 rules:
 - authorship: generated
@@ -213,13 +217,30 @@ rules:
     warn: 5
   slug: honeybook-rules
 scopes:
-- name: Honeybook Scopes
+- name: HoneyBook Scopes
   scope_count: 14
   slug: honeybook-scopes
   summary_line: 14 scopes · authorizationCode
 score:
   band: emerging
-  composite: 24.0
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 19.5
+      score: 14.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.56
   coverage:
     artifact_dirs: 21
     catalog_earned: 47.5
@@ -227,15 +248,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 34.2
+    contract_quality: 37.3
     developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 23.6
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 24.6
   provenance:
     agentic_access: derived
     contracts:
@@ -249,9 +270,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -259,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/honeybook/honeybook-2026-07-25T221358.png
 security:
 - kind: authentication
-  name: Honeybook Authentication
+  name: HoneyBook Authentication
   slug: honeybook-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Honeybook Domain Security
+  name: HoneyBook Domain Security
   slug: honeybook-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: honeybook

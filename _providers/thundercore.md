@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Ethereum-compatible JSON-RPC 2.0 API for the ThunderCore mainnet (chain ID 108, TT gas token). Supports the standard eth_/net_/web3_ method surface over HTTPS, with WebSocket endpoints for subscriptio
@@ -188,16 +192,27 @@ overview: 'ThunderCore is listed with 4 APIs on the [APIs.io](https://apis.io/) 
 
 
   ThunderCore''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 18 more developer resources.'
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Thundercore Rate Limits
+  name: ThunderCore Rate Limits
   slug: thundercore-rate-limits
 score:
   band: developing
-  composite: 40.8
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 39.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.36
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -205,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 76.2
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 40.8
+    operational_transparency: 33.3
+  previous_composite: 39.4
   provenance:
     conformance: derived
     mcp: derived
@@ -220,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -231,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/thundercore/thundercore-2026-08-17T082355.png
 security:
 - kind: authentication
-  name: Thundercore Authentication
+  name: ThunderCore Authentication
   slug: thundercore-authentication
   summary_line: none/cryptographic-signature · 3 schemes
 - kind: domain-security
-  name: Thundercore Domain Security
+  name: ThunderCore Domain Security
   slug: thundercore-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: thundercore

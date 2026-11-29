@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cloudwalk Agentic Access
+  name: CloudWalk Agentic Access
   operation_count: 2
   slug: cloudwalk-agentic-access
   summary_line: 2 operations · 2 acting
@@ -244,13 +248,38 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudwalk/terms/cloudwalk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudwalk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudwalk/privacy/cloudwalk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudwalk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudwalk/eligibility/cloudwalk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudwalk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudwalk/ai-preferences/cloudwalk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudwalk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudwalk/data-license/cloudwalk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudwalk-data-license.yml
 created: '2026-08-01'
 description: 'CloudWalk, Inc. is a Sunnyvale- and São Paulo-based payments and financial-infrastructure company that builds an AI-native transaction layer for small businesses. It operates three consumer-facing brands: InfinitePay, its Brazilian acquirer and digital-banking platform (card machines, Tap to Pay, hosted checkout, payment links, Pix, PJ accounts, credit and CDB); JIM, a phone-as-POS operating system for self-employed workers in the United States; and Pierre, a personal-finance intelligence product built on Brazilian Open Finance. Its public developer surface is deliberately small and integration-shaped rather than platform-shaped: an Integrated Checkout REST API on api.checkout.infinitepay.io that creates hosted payment links and checks their status, an approved-payment webhook, and an InfiniteTap deeplink contract that hands a Tap-to-Pay transaction from a third-party POS app to the InfinitePay mobile app and back. CloudWalk publishes no OpenAPI, no machine-readable discovery
   documents and no MCP or agent surface. The legal entity behind InfinitePay is CLOUDWALK INSTITUIÇÃO DE PAGAMENTO E SERVIÇOS LTDA (CNPJ 18.189.547/0001-42), a Brazilian payment institution supervised by the Banco Central do Brasil.'
 finops:
 - has_sources: true
   method: derived
-  name: Cloudwalk Finops
+  name: CloudWalk Finops
   primary_unit: por venda
   service_category: ''
   slug: cloudwalk-finops
@@ -261,18 +290,18 @@ modified: '2026-08-01'
 name: CloudWalk
 nav: Providers
 network: true
-overview: 'CloudWalk publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Checkout Links API, InfinitePay Checkout API, and Payments API. Tagged areas include Company, Payments, Financial Services, Fintech, and Checkout.
+overview: 'CloudWalk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Checkout Links API, InfinitePay Checkout API, and Payments API. Tagged areas include Company, Payments, Financial Services, Fintech, and Checkout.
 
 
   The CloudWalk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CloudWalk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  CloudWalk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Cloudwalk Plans Pricing
+- name: CloudWalk Plans Pricing
   plan_count: 7
   slug: cloudwalk-plans-pricing
-random_paper: 6
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -288,9 +317,26 @@ rules:
   slug: cloudwalk-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.22
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -298,12 +344,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 57.2
+    contract_quality: 59.0
     developer_ergonomics: 66.1
-    discoverability: 74.1
-    operational_transparency: 36.8
+    discoverability: 75.0
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -311,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 58.9
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,8 +374,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -337,15 +383,15 @@ score:
 screenshot: https://apis.io/screenshots/cloudwalk/cloudwalk-2026-08-07T163513.png
 security:
 - kind: authentication
-  name: Cloudwalk Authentication
+  name: CloudWalk Authentication
   slug: cloudwalk-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Cloudwalk Domain Security
+  name: CloudWalk Domain Security
   slug: cloudwalk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudwalk Vulnerability Disclosure
+  name: CloudWalk Vulnerability Disclosure
   slug: cloudwalk-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public GraphQL API for programmatically querying Font Awesome releases, searching icons and their metadata (family-styles, unicode, aliases, SVG path data), and — with an access token — reading accoun
@@ -187,6 +191,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://fontawesome.com/license
+- group: commercial
+  href: https://artifacts.apis.io/font-awesome/terms/font-awesome-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/font-awesome-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/font-awesome/privacy/font-awesome-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/font-awesome-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/font-awesome/eligibility/font-awesome-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/font-awesome-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/font-awesome/data-license/font-awesome-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/font-awesome-data-license.yml
 created: '2026-07-17'
 description: Font Awesome is the web's most popular icon library and toolkit, providing thousands of SVG, font, and CSS icons across multiple styles and families for web, desktop, and mobile projects. Beyond the icon sets and framework components (React, Vue, Angular, Ember, Svelte, React Native, WordPress), Font Awesome operates a public GraphQL API at api.fontawesome.com that lets developers programmatically query releases, search icons and their metadata, resolve family-styles and unicode values, and — with an authenticated access token — read account Kits, entitlements, and download subsets. The API uses a token-exchange endpoint that resolves an account API token into a short-lived bearer access token scoped by permission (public, kits_read, svg_icons_free, svg_icons_pro, and more). Font Awesome also ships a first-party `fa` CLI and official AI agent skills for icon discovery and setup.
 finops:
@@ -206,7 +230,7 @@ network: true
 overview: 'Font Awesome is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Icons, SVG, Fonts, Web Design, and Developer Tools.
 
 
-  Font Awesome''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 23 more developer resources.'
+  Font Awesome''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, engineering blog, and 27 more developer resources.'
 plans:
 - name: Font Awesome Plans Pricing
   plan_count: 5
@@ -214,17 +238,28 @@ plans:
 - name: Font Awesome Price Estimates
   plan_count: 0
   slug: font-awesome-price-estimates
-random_paper: 13
+random_paper: 15
 scopes:
 - name: Font Awesome Scopes
   scope_count: 8
   slug: font-awesome-scopes
   summary_line: 8 scopes
 score:
-  band: developing
-  composite: 53.7
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 53.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.01
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -232,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 4.5
-    contract_quality: 39.4
+    contract_quality: 45.1
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 53.7
+    operational_transparency: 19.0
+  previous_composite: 55.0
   provenance:
     conformance: derived
     mcp: derived
@@ -248,9 +283,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The BAXUS backend service (NestJS) that powers the marketplace and BoozApp: bottle and listing search, marketplace listings, and user "bar" collections. Undocumented public/read endpoints are evidence'
@@ -80,6 +84,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/baxus-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/baxus/terms/baxus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/baxus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/baxus/privacy/baxus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/baxus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/baxus/eligibility/baxus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/baxus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/baxus/ai-preferences/baxus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/baxus-ai-preferences.yml
 created: '2026-07-17'
 description: BAXUS is a peer-to-peer marketplace for buying, selling, trading, and storing fine and rare wine and spirits, built on the Solana blockchain. Founded in 2021 by Tzvi Wiesel and based in Woodland Park, New Jersey, BAXUS authenticates physical bottles and holds them in climate-controlled vaults, then tokenizes each as an NFT that serves as a digital certificate of ownership and provenance. Beyond the marketplace and Vault, BAXUS operates the BoozApp collection app, an open-source AI whiskey sommelier agent (BOB), and Whisky-Goggles AI bottle recognition. Its backend API at services.baxus.co powers bottle search, marketplace listings, and user bar collections. Backed by Multicoin Capital.
 image: https://www.baxus.co/assets/icons/baxus_gold.svg
@@ -89,16 +113,27 @@ name: Baxus
 nav: Providers
 network: true
 overview: Baxus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Blockchain, Solana, and NFT.
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Baxus Rate Limits
   slug: baxus-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 18.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.4
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -106,12 +141,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -119,15 +154,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.7
+  previous_composite: 17.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

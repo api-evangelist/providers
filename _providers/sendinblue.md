@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.0
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A service that provides solutions relating to marketing and/or transactional email and/or SMS
@@ -74,7 +78,7 @@ overview: 'Sendinblue is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   The Sendinblue catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.'
-random_paper: 9
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 35
@@ -90,7 +94,18 @@ rules:
   slug: sendinblue-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 15.6
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 16.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.69
   coverage:
     artifact_dirs: 6
     catalog_earned: 25.8
@@ -106,15 +121,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 46.4
     operational_transparency: 0.0
-  previous_composite: 15.6
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

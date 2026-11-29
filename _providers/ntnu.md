@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: 'NTNU runs its own Open Journal Systems installation, "NTNU Open Access Journals", on its own registrable domain at www.ntnu.no/ojs, publishing sixteen journals including Nordic Journal of Science and '
@@ -154,6 +158,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: docs
+  href: https://artifacts.apis.io/ntnu/ai-preferences/ntnu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ntnu-ai-preferences.yml
 coverage:
   checked: '2026-08-30'
   detail: 'NTNU publishes no API contract of its own — no OpenAPI, AsyncAPI, GraphQL schema, llms.txt or developer portal exists on any NTNU host (www.ntnu.no/llms.txt 404, developer.ntnu.no does not resolve). It does operate a real API gateway at api.ntnu.no, but every path on it, including /docs, /openapi.json and /status, redirects to Feide OAuth and serves the same account-chooser page, so no contract, scope list or reference could be read without an institutional account. The one institution-operated surface that is openly callable is the OAI-PMH interface of NTNU Open Access Journals at www.ntnu.no/ojs, which was fully probed and is recorded as an API. All remaining programmable footprint is tenant: DataverseNO (UiT), Cristin and NVA (Sikt), TP (educloud.no) and Feide (Sikt). This profile is thin because NTNU''s own API surface is behind a national identity federation, not because it was unreachable.'
@@ -190,7 +199,7 @@ description: 'The Norwegian University of Science and Technology (NTNU) is Norwa
 finops:
 - has_sources: true
   method: generated
-  name: Ntnu Finops
+  name: Norwegian University of Science and Technology Finops
   primary_unit: ''
   service_category: Education
   slug: ntnu-finops
@@ -204,21 +213,32 @@ network: true
 overview: 'Norwegian University of Science and Technology is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Higher Education, University, Research, and Research Data.
 
 
-  Norwegian University of Science and Technology''s developer surface includes engineering blog, authentication, and 19 more developer resources.'
+  Norwegian University of Science and Technology''s developer surface includes engineering blog, authentication, and 20 more developer resources.'
 plans:
-- name: Ntnu Plans Pricing
+- name: Norwegian University of Science and Technology Plans Pricing
   plan_count: 2
   slug: ntnu-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Ntnu Rate Limits
+  name: Norwegian University of Science and Technology Rate Limits
   slug: ntnu-rate-limits
 score:
   band: emerging
-  composite: 21.5
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 20.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -226,12 +246,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 23.8
     discoverability: 82.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +260,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 21.5
+  previous_composite: 22.0
   provenance:
     conformance: first-party
   regulatory:
@@ -249,8 +269,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,11 +279,11 @@ score:
 screenshot: https://apis.io/screenshots/ntnu/ntnu-2026-06-20T190500.png
 security:
 - kind: domain-security
-  name: Ntnu Domain Security
+  name: Norwegian University of Science and Technology Domain Security
   slug: ntnu-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Ntnu Vulnerability Disclosure
+  name: Norwegian University of Science and Technology Vulnerability Disclosure
   slug: ntnu-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ntnu

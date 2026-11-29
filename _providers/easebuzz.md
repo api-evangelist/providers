@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST payment gateway API to initiate transactions, verify transaction status, and process refunds across 150+ payment options (cards, UPI, net banking, wallets, EMI). Requests are authenticated with a
@@ -140,6 +144,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/easebuzz-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/easebuzz/terms/easebuzz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/easebuzz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/easebuzz/privacy/easebuzz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/easebuzz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/easebuzz/compliance/easebuzz-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/easebuzz-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/easebuzz/eligibility/easebuzz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/easebuzz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/easebuzz/ai-preferences/easebuzz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/easebuzz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/easebuzz/data-license/easebuzz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/easebuzz-data-license.yml
 created: '2026-07-17'
 description: Easebuzz is an Indian payments and financial-technology platform providing Software-as-a-Service embedded with payments infrastructure for businesses across India. Its products include a payment gateway supporting 150+ payment options (cards, UPI, net banking, wallets, EMI, BNPL), payment links, and in-store POS; collections products such as EasyCollect subscriptions, InstaCollect virtual accounts, Slices payment splitting and FeesBuzz fee collection; Wire payouts over NEFT, RTGS, IMPS and UPI with vendor and tax payments; sub-merchant management for platforms and marketplaces; Easebuzz Neo connected banking APIs; and SaaS tools including SmartBilling, Teller, Forms and Webstore. Developers integrate through REST APIs authenticated with a merchant key, salt and SHA-512 request hash, backed by official SDKs and e-commerce plugins across web and mobile platforms.
 image: https://ebz-static.s3.ap-south-1.amazonaws.com/easebuzz-static/easebuzz_technology_solutions.png
@@ -151,13 +185,24 @@ network: true
 overview: 'Easebuzz is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Payments, Payment Gateway, and Payouts.
 
 
-  Easebuzz''s developer surface includes documentation, API reference, signup flow, support, engineering blog, pricing, authentication, and 14 more developer resources.'
-random_paper: 9
+  Easebuzz''s developer surface includes documentation, API reference, signup flow, support, engineering blog, pricing, authentication, and 20 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 34.4
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    base: 34.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.73
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -165,12 +210,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -178,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 34.4
+  previous_composite: 35.7
   provenance:
     conformance: first-party
   regulatory:
@@ -186,9 +231,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

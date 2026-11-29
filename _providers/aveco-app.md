@@ -21,33 +21,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.7
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 952
+- acting_count: 950
   human_in_the_loop: 29
-  name: Aveco App Agentic Access
+  name: Aveco Agentic Access
   operation_count: 1543
   slug: aveco-app-agentic-access
-  summary_line: 1543 operations · 952 acting · 29 human-in-the-loop
+  summary_line: 1543 operations · 950 acting · 29 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://my.aveco.app
@@ -490,7 +494,7 @@ apis:
   description: The Wrapped API from Aveco — 5 operation(s) for wrapped.
   name: Aveco Wrapped API
   slug: aveco-app-wrapped-api
-artifact_total: 107
+artifact_total: 167
 common:
 - group: agent
   href: https://artifacts.apis.io/aveco-app/agentic-access/aveco-app-agentic-access.yml
@@ -624,6 +628,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://aveco.app/en/tools
+- group: commercial
+  href: https://artifacts.apis.io/aveco-app/terms/aveco-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aveco-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aveco-app/privacy/aveco-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aveco-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aveco-app/eligibility/aveco-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aveco-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aveco-app/ai-preferences/aveco-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aveco-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aveco-app/data-license/aveco-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aveco-app-data-license.yml
 created: '2026-11-02'
 description: 'Aveco finds the people who need your offer, writes to and calls them by email, in messengers and by phone, helps you reply, and creates deals on its own. No subscriptions: you pay for contacts you work with.'
 image: https://aveco.app/en/opengraph-image-1t30ir.png?91511b0ebd7158fb
@@ -631,12 +660,90 @@ json_schemas:
 - name: AgentUpdateBody
   property_count: 24
   slug: aveco-app-agent-update-body
+- name: GenerateDraftBody
+  property_count: 1
+  slug: aveco-app-aveco-webapp-routes-data-collection-generate-draft-body
+- name: GraphSaveBody
+  property_count: 2
+  slug: aveco-app-aveco-webapp-routes-data-collection-graph-save-body
+- name: RunBody
+  property_count: 4
+  slug: aveco-app-aveco-webapp-routes-data-enrich-run-body
+- name: PurchaseBody
+  property_count: 7
+  slug: aveco-app-aveco-webapp-routes-domains-purchase-body
+- name: SettingsBody
+  property_count: 6
+  slug: aveco-app-aveco-webapp-routes-domains-settings-body
+- name: Body_account_avatar_upload_api_account_avatar_post
+  property_count: 1
+  slug: aveco-app-body-account-avatar-upload-api-account-avatar-post
+- name: Body_affiliate_balance_convert_api_affiliate_balance_convert_post
+  property_count: 1
+  slug: aveco-app-body-affiliate-balance-convert-api-affiliate-balance-convert-post
+- name: Body_affiliate_links_create_api_affiliate_links_post
+  property_count: 2
+  slug: aveco-app-body-affiliate-links-create-api-affiliate-links-post
+- name: Body_affiliate_links_rename_api_affiliate_links__link_id__rename_post
+  property_count: 1
+  slug: aveco-app-body-affiliate-links-rename-api-affiliate-links-link-id-rename-post
+- name: Body_affiliate_links_toggle_api_affiliate_links__link_id__toggle_post
+  property_count: 1
+  slug: aveco-app-body-affiliate-links-toggle-api-affiliate-links-link-id-toggle-post
+- name: Body_affiliate_withdrawals_create_api_affiliate_withdrawals_post
+  property_count: 4
+  slug: aveco-app-body-affiliate-withdrawals-create-api-affiliate-withdrawals-post
+- name: Body_billing_enterprise_lead_api_billing_enterprise_lead_post
+  property_count: 6
+  slug: aveco-app-body-billing-enterprise-lead-api-billing-enterprise-lead-post
+- name: Body_billing_wallet_precheck_api_billing_wallet_precheck_post
+  property_count: 3
+  slug: aveco-app-body-billing-wallet-precheck-api-billing-wallet-precheck-post
+- name: Body_billing_wallet_set_auto_recharge_api_billing_wallet_auto_recharge_post
+  property_count: 4
+  slug: aveco-app-body-billing-wallet-set-auto-recharge-api-billing-wallet-auto-recharge-post
+- name: Body_billing_wallet_topup_api_billing_wallet_topup_post
+  property_count: 2
+  slug: aveco-app-body-billing-wallet-topup-api-billing-wallet-topup-post
+- name: Body_billing_wallet_transfer_api_billing_wallet_transfer_post
+  property_count: 4
+  slug: aveco-app-body-billing-wallet-transfer-api-billing-wallet-transfer-post
 - name: Body_contacts_b2b_catalog_save_base_from_filter_api_contacts_b2b_catalog_bases_save_from_filter_post
   property_count: 25
   slug: aveco-app-body-contacts-b2b-catalog-save-base-from-filter-api-contacts-b2b-catalog-bases-save-from-filter-post
+- name: Body_create_discount_code_api_admin_discounts_post
+  property_count: 6
+  slug: aveco-app-body-create-discount-code-api-admin-discounts-post
+- name: Body_email_mailbox_create_api_infrastructure_email_mailboxes_create_post
+  property_count: 24
+  slug: aveco-app-body-email-mailbox-create-api-infrastructure-email-mailboxes-create-post
+- name: Body_email_mailbox_update_api_infrastructure_email_mailboxes__mailbox_id__update_post
+  property_count: 23
+  slug: aveco-app-body-email-mailbox-update-api-infrastructure-email-mailboxes-mailbox-id-update-post
+- name: Body_forgot_password_post_forgot_password_post
+  property_count: 1
+  slug: aveco-app-body-forgot-password-post-forgot-password-post
+- name: Body_infra_packages_checkout_api_infra_packages_checkout_post
+  property_count: 6
+  slug: aveco-app-body-infra-packages-checkout-api-infra-packages-checkout-post
+- name: Body_infra_packages_renew_checkout_api_infra_packages__order_id__renew_checkout_post
+  property_count: 1
+  slug: aveco-app-body-infra-packages-renew-checkout-api-infra-packages-order-id-renew-checkout-post
+- name: Body_infrastructure_email_domain_update_api_infrastructure_email_domains__domain_id__update_post
+  property_count: 10
+  slug: aveco-app-body-infrastructure-email-domain-update-api-infrastructure-email-domains-domain-id-update-post
 - name: Body_outreach_telegram_b2b_campaign_update_outreach_telegram_b2b_campaign__campaign_id__update_post
   property_count: 49
   slug: aveco-app-body-outreach-telegram-b2b-campaign-update-outreach-telegram-b2b-campaign-campaign-id-update-post
+- name: Body_preview_newsletter_api_admin_newsletter_preview_post
+  property_count: 3
+  slug: aveco-app-body-preview-newsletter-api-admin-newsletter-preview-post
+- name: Body_send_newsletter_api_admin_newsletter_send_post
+  property_count: 3
+  slug: aveco-app-body-send-newsletter-api-admin-newsletter-send-post
+- name: Body_transcribe_speech_api_eva_speech_transcribe_post
+  property_count: 2
+  slug: aveco-app-body-transcribe-speech-api-eva-speech-transcribe-post
 - name: Body_update_max_campaign_api_outreach_max_campaigns__campaign_id__update_post
   property_count: 24
   slug: aveco-app-body-update-max-campaign-api-outreach-max-campaigns-campaign-id-update-post
@@ -646,6 +753,108 @@ json_schemas:
 - name: Body_update_whatsapp_campaign_api_outreach_whatsapp_campaigns__campaign_id__update_post
   property_count: 24
   slug: aveco-app-body-update-whatsapp-campaign-api-outreach-whatsapp-campaigns-campaign-id-update-post
+- name: ChainCreateBody
+  property_count: 3
+  slug: aveco-app-chain-create-body
+- name: CodeBody
+  property_count: 1
+  slug: aveco-app-code-body
+- name: ConfigBody
+  property_count: 3
+  slug: aveco-app-config-body
+- name: ConsentBody
+  property_count: 7
+  slug: aveco-app-consent-body
+- name: ContactBody
+  property_count: 11
+  slug: aveco-app-contact-body
+- name: CreateConversationBody
+  property_count: 3
+  slug: aveco-app-create-conversation-body
+- name: DeletionRequestBody
+  property_count: 2
+  slug: aveco-app-deletion-request-body
+- name: DeletionVerifyBody
+  property_count: 1
+  slug: aveco-app-deletion-verify-body
+- name: DirectoryImportBody
+  property_count: 5
+  slug: aveco-app-directory-import-body
+- name: DsarActionBody
+  property_count: 4
+  slug: aveco-app-dsar-action-body
+- name: DsarIntakeBody
+  property_count: 5
+  slug: aveco-app-dsar-intake-body
+- name: EmailBody
+  property_count: 3
+  slug: aveco-app-email-body
+- name: EmailTemplateBody
+  property_count: 6
+  slug: aveco-app-email-template-body
+- name: FindPlanBody
+  property_count: 7
+  slug: aveco-app-find-plan-body
+- name: HandoffBody
+  property_count: 2
+  slug: aveco-app-handoff-body
+- name: HireBody
+  property_count: 20
+  slug: aveco-app-hire-body
+- name: ImportBody
+  property_count: 3
+  slug: aveco-app-import-body
+- name: LiftBody
+  property_count: 2
+  slug: aveco-app-lift-body
+- name: PasswordBody
+  property_count: 2
+  slug: aveco-app-password-body
+- name: PersonRunBody
+  property_count: 1
+  slug: aveco-app-person-run-body
+- name: PoolPurchaseBody
+  property_count: 6
+  slug: aveco-app-pool-purchase-body
+- name: PostMessageBody
+  property_count: 3
+  slug: aveco-app-post-message-body
+- name: ProfileBody
+  property_count: 2
+  slug: aveco-app-profile-body
+- name: ProjectLimitsBody
+  property_count: 2
+  slug: aveco-app-project-limits-body
+- name: ReassignAiRepBody
+  property_count: 1
+  slug: aveco-app-reassign-ai-rep-body
+- name: RecordBody
+  property_count: 6
+  slug: aveco-app-record-body
+- name: RequestUpdateBody
+  property_count: 5
+  slug: aveco-app-request-update-body
+- name: SubmitRequestBody
+  property_count: 1
+  slug: aveco-app-submit-request-body
+- name: SuppressionAddBody
+  property_count: 7
+  slug: aveco-app-suppression-add-body
+- name: SynthesizeBody
+  property_count: 2
+  slug: aveco-app-synthesize-body
+- name: TransferTerritoryBody
+  property_count: 1
+  slug: aveco-app-transfer-territory-body
+- name: UpdateConversationBody
+  property_count: 2
+  slug: aveco-app-update-conversation-body
+- name: VoicePersonaUpdateBody
+  property_count: 4
+  slug: aveco-app-voice-persona-update-body
+- name: VoiceSampleBody
+  property_count: 2
+  slug: aveco-app-voice-sample-body
 jsonld:
 - class_count: 120
   name: Aveco App Context
@@ -656,21 +865,21 @@ modified: '2026-11-02'
 name: Aveco
 nav: Providers
 network: true
-overview: 'Aveco publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin Email API, Affiliate API, and 85 more. Tagged areas include Company, Sales, Automation, Lead Generation, and CRM.
+overview: 'Aveco publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 88 APIs, including Account API, Admin Email API, Affiliate API, and 85 more. Tagged areas include Company, Sales, Automation, Lead Generation, and CRM.
 
 
   The Aveco catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aveco''s developer surface includes documentation, engineering blog, support, pricing, getting-started guide, signup flow, and 23 more developer resources.'
+  Aveco''s developer surface includes documentation, engineering blog, support, pricing, getting-started guide, signup flow, and 28 more developer resources.'
 plans:
-- name: Aveco App Plans Pricing
+- name: Aveco Plans Pricing
   plan_count: 0
   slug: aveco-app-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Aveco App Rate Limits
+  name: Aveco Rate Limits
   slug: aveco-app-rate-limits
 rules:
 - authorship: generated
@@ -686,29 +895,52 @@ rules:
     warn: 4
   slug: aveco-app-rules
 scopes:
-- name: Aveco App Scopes
+- name: Aveco Scopes
   scope_count: 0
   slug: aveco-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.6
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 48.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.21
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 50.8
-    developer_ergonomics: 25.5
-    discoverability: 66.1
-    operational_transparency: 9.2
-  previous_composite: 49.8
+    contract_quality: 52.9
+    developer_ergonomics: 44.5
+    discoverability: 83.9
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -724,31 +956,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
-  name: Aveco App Authentication
+  name: Aveco Authentication
   slug: aveco-app-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aveco App Domain Security
+  name: Aveco Domain Security
   slug: aveco-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aveco App Vulnerability Disclosure
+  name: Aveco Vulnerability Disclosure
   slug: aveco-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aveco App Trust Center
+  name: Aveco Trust Center
   slug: aveco-app-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 3
 skills:
 - name: jobs

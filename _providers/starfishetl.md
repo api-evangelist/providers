@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Technology Advisors API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-21); not the provider''s own document.'
@@ -114,6 +118,16 @@ common:
   title: ''
   type: Blog
   url: https://www.starfishetl.com/blog
+- group: other
+  href: https://artifacts.apis.io/starfishetl/privacy/starfishetl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/starfishetl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/starfishetl/compliance/starfishetl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/starfishetl-compliance.yml
 coverage:
   checked: '2026-10-21'
   detail: The provider's documentation pages contain no machine‑readable OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -151,12 +165,12 @@ overview: 'Technology Advisors is listed with 1 API on the [APIs.io](https://api
   The Technology Advisors catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Technology Advisors'' developer surface includes support, pricing, engineering blog, and 12 more developer resources.'
+  Technology Advisors'' developer surface includes support, pricing, engineering blog, and 14 more developer resources.'
 plans:
-- name: Starfishetl Plans Pricing
+- name: Technology Advisors Plans Pricing
   plan_count: 5
   slug: starfishetl-plans-pricing
-random_paper: 17
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -171,24 +185,35 @@ rules:
     warn: 1
   slug: starfishetl-rules
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 27.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.52
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 61.8
     catalog_earned_first_party: 12.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 19.9
-    developer_ergonomics: 3.6
+    contract_quality: 22.2
+    developer_ergonomics: 7.1
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 28.0
+  previous_composite: 27.5
   provenance:
     conformance: derived
     contracts:
@@ -202,21 +227,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/starfishetl/starfishetl-2026-11-03T143735.png
 security:
 - kind: domain-security
-  name: Starfishetl Domain Security
+  name: Technology Advisors Domain Security
   slug: starfishetl-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 - kind: trust-center
-  name: Starfishetl Trust Center
+  name: Technology Advisors Trust Center
   slug: starfishetl-trust-center
   summary_line: GDPR
 slug: starfishetl

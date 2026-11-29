@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Qloo Com Agentic Access
+  name: Qloo Agentic Access
   operation_count: 10
   slug: qloo-com-agentic-access
   summary_line: 10 operations
@@ -185,6 +189,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/qloo/workspace
+- group: commercial
+  href: https://artifacts.apis.io/qloo-com/terms/qloo-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qloo-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qloo-com/privacy/qloo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qloo-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qloo-com/eligibility/qloo-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qloo-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qloo-com/ai-preferences/qloo-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qloo-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qloo-com/data-license/qloo-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qloo-com-data-license.yml
 coverage:
   checked: '2026-10-21'
   detail: Docs at https://docs.qloo.com/reference provide API information but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts are available.
@@ -200,14 +229,14 @@ modified: '2026-10-21'
 name: Qloo
 nav: Providers
 network: true
-overview: 'Qloo publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, Audiences API, Entities API, and 6 more. Tagged areas include Company, Artificial Intelligence, Cultural-Intelligence, Data Analytics, and Personalization.
+overview: 'Qloo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analysis API, Audiences API, Entities API, and 6 more. Tagged areas include Company, Artificial Intelligence, Cultural-Intelligence, Data Analytics, and Personalization.
 
 
   The Qloo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qloo''s developer surface includes getting-started guide, authentication, documentation, API reference, support, and 16 more developer resources.'
-random_paper: 15
+  Qloo''s developer surface includes getting-started guide, authentication, documentation, API reference, support, and 21 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -222,24 +251,35 @@ rules:
     warn: 3
   slug: qloo-com-rules
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.26
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 56.7
-    developer_ergonomics: 35.7
-    discoverability: 54.5
-    operational_transparency: 10.5
-  previous_composite: 40.9
+    contract_quality: 64.0
+    developer_ergonomics: 59.5
+    discoverability: 55.4
+    operational_transparency: 19.0
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,10 +294,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -265,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/qloo-com/qloo-com-2026-11-03T141750.png
 security:
 - kind: authentication
-  name: Qloo Com Authentication
+  name: Qloo Authentication
   slug: qloo-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Qloo Com Domain Security
+  name: Qloo Domain Security
   slug: qloo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: qloo-com

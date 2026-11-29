@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -58,41 +62,156 @@ apis:
   baseurl_source: declared
   description: The Connections API from Fivetran — 7 operation(s) for connections.
   name: Fivetran Connections API
+  phrasing_intents:
+  - id: listConnections
+    intent: List data connections
+    question: Which data connections have I set up in Fivetran?
+  - id: createConnection
+    intent: Create a data connection
+    question: How do I set up a new data connection to a warehouse?
+  - id: getConnection
+    intent: Get a data connection
+    question: What are the settings of one data connection?
+  - id: updateConnection
+    intent: Pause or resume a connection
+    question: How do I pause a connection without deleting it?
+  - id: deleteConnection
+    intent: Delete a data connection
+    question: How do I remove a connection I no longer need?
+  - id: syncConnection
+    intent: Trigger an incremental sync
+    question: How do I force a fresh incremental sync of a connection?
+  - id: resyncConnection
+    intent: Re-sync a connection from scratch
+    question: How do I re-sync a connection from the beginning?
+  - id: testConnection
+    intent: Run setup validation tests
+    question: How do I check that my connection credentials are valid before syncing?
+  phrasing_ops: 11
   slug: fivetran-connections-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Destinations API from Fivetran — 2 operation(s) for destinations.
   name: Fivetran Destinations API
+  phrasing_intents:
+  - id: createDestination
+    intent: Create a warehouse destination
+    question: How do I create a new warehouse destination for my data?
+  - id: getDestination
+    intent: Get a destination
+    question: What region and time zone is a destination configured with?
+  - id: updateDestination
+    intent: Modify a destination
+    question: Can I change the time zone of an existing destination?
+  - id: deleteDestination
+    intent: Delete a destination
+    question: How do I remove a warehouse destination?
+  phrasing_ops: 4
   slug: fivetran-destinations-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Groups API from Fivetran — 2 operation(s) for groups.
   name: Fivetran Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List user groups
+    question: Which user groups exist in my Fivetran account?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new group of users?
+  - id: getGroup
+    intent: Retrieve a user group
+    question: What are the details of one user group?
+  - id: updateGroup
+    intent: Modify a user group
+    question: Can I change the settings of an existing group?
+  - id: deleteGroup
+    intent: Delete a user group
+    question: How do I remove a group I no longer need?
+  phrasing_ops: 5
   slug: fivetran-groups-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Metadata API from Fivetran — 1 operation(s) for metadata.
   name: Fivetran Metadata API
+  phrasing_intents:
+  - id: listConnectorTypes
+    intent: List supported connector types
+    question: Which connector types does Fivetran support?
+  phrasing_ops: 1
   slug: fivetran-metadata-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Roles API from Fivetran — 1 operation(s) for roles.
   name: Fivetran Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles
+    question: What roles are available in Fivetran?
+  phrasing_ops: 1
   slug: fivetran-roles-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Teams API from Fivetran — 1 operation(s) for teams.
   name: Fivetran Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams
+    question: Which teams exist in my Fivetran account?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team for my users?
+  phrasing_ops: 2
   slug: fivetran-teams-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Users API from Fivetran — 2 operation(s) for users.
   name: Fivetran Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the account
+    question: Who are the users in my Fivetran account?
+  - id: inviteUser
+    intent: Invite a user to the account
+    question: How do I invite a new person to my Fivetran account?
+  - id: getUser
+    intent: Retrieve a user
+    question: What role and status does a specific user have?
+  - id: updateUser
+    intent: Change a user's role or details
+    question: How do I change a user's role?
+  - id: deleteUser
+    intent: Remove a user from the account
+    question: How do I remove a user from my account?
+  phrasing_ops: 5
   slug: fivetran-users-api
 - baseURL: https://api.fivetran.com/v1
   baseurl_source: declared
   description: The Webhooks API from Fivetran — 5 operation(s) for webhooks.
   name: Fivetran Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my account?
+  - id: createAccountWebhook
+    intent: Create an account-level webhook
+    question: How do I send Fivetran events to a URL for my whole account?
+  - id: createGroupWebhook
+    intent: Create a group-level webhook
+    question: Can I get events delivered to a URL for just one group?
+  - id: getWebhook
+    intent: Retrieve a webhook
+    question: What URL and events does a particular webhook use?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL or events of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: Can I test that a webhook URL is receiving events?
+  phrasing_ops: 7
   slug: fivetran-webhooks-api
 artifact_total: 47
 collections:
@@ -124,6 +243,11 @@ collections:
   name: Fivetran REST API
   slug: open-fivetran
 common:
+- group: other
+  href: https://artifacts.apis.io/fivetran/capabilities/fivetran-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/fivetran-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/fivetran/plans/fivetran-plans-pricing.yml
   title: ''
@@ -232,18 +356,18 @@ modified: '2026-05-19'
 name: Fivetran
 nav: Providers
 network: true
-overview: 'Fivetran publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connections API, Destinations API, Groups API, and 6 more. Tagged areas include Connectors, Data Integration, Data Pipeline, ETL, and Software-as-a-Service.
+overview: 'Fivetran publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Connections API, Destinations API, Groups API, and 6 more. Tagged areas include Connectors, Data Integration, Data Pipeline, ETL, and Software-as-a-Service.
 
 
   The Fivetran catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fivetran''s developer surface includes authentication, documentation, engineering blog, and 13 more developer resources.'
+  Fivetran''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
 plans:
 - name: Fivetran Plans Pricing
   plan_count: 4
   slug: fivetran-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 3
   name: Fivetran Rate Limits
@@ -263,9 +387,26 @@ rules:
   slug: fivetran-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.82
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -273,13 +414,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 37.5
-    discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 34.6
+    discoverability: 83.9
+    operational_transparency: 21.4
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,9 +436,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

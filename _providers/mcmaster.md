@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: McMaster University Libraries' institutional repository of theses, dissertations and open-access research outputs. DSpace 8.2, self-hosted, holding 26,361 items with an earliest datestamp of 2014-06-1
@@ -62,21 +66,29 @@ apis:
   slug: ror
 - baseURL: https://experts.mcmaster.ca
   baseurl_source: declared
+  conformant_ops: 0
   description: Researcher and staff directory records.
   name: McMaster University People API
   slug: mcmaster-people-api
 - baseURL: https://experts.mcmaster.ca
   baseurl_source: declared
+  conformant_ops: 0
   description: Scholarly works attributed to McMaster researchers.
   name: McMaster University Publications API
   slug: mcmaster-publications-api
 - baseURL: https://experts.mcmaster.ca
   baseurl_source: declared
+  conformant_ops: 0
   description: Cross-entity keyword search over people, groups, labels and publications.
   name: McMaster University Search API
   slug: mcmaster-search-api
 artifact_total: 20
 common:
+- group: other
+  href: https://artifacts.apis.io/mcmaster/capabilities/mcmaster-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mcmaster-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -206,13 +218,18 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/mcmaster-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/mcmaster/privacy/mcmaster-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcmaster-privacy-policy.yml
 created: '2026-06-03'
 description: 'McMaster University is a public research university in Hamilton, Ontario, Canada. Its programmable footprint is small but genuinely its own, and it is larger than a June 2026 pass concluded. McMaster operates an undocumented but fully public JSON API behind McMaster Experts, its researcher and expertise discovery gateway at experts.mcmaster.ca — a bespoke application, not a vendor research-information system — answering anonymously across 7,301 directory records and 273,828 scholarly works. It self-hosts MacSphere, a DSpace 8.2 institutional repository of 26,361 items with a conformant OAI-PMH 2.0 interface on its own domain. It operates its own Shibboleth Identity Provider, published into eduGAIN through the Canadian Access Federation, which is the strongest machine-readable surface most universities have and the one this cohort was most completely missing. It runs a central Azure API Management developer portal at developer.api.mcmaster.ca, but that portal is gated behind
   MacID sign-in and a registration step: neither the API catalog nor the product list can be read without an institutional account, so the size of McMaster''s actual internal API estate is unknown from outside. Beyond what it operates, McMaster holds real relationships on platforms it does not run — a named collection on the Borealis Dataverse, DataCite provider registration, and Crossref membership under McMaster University Library''s own DOI prefix. Those are facts about McMaster; the contracts belong to the platforms. McMaster publishes no status page, no llms.txt, no security.txt, no API terms of use and no rate-limit statement, and its course catalog exists only as a human surface on a Modern Campus deployment with no API.'
 finops:
 - has_sources: true
   method: generated
-  name: Mcmaster Finops
+  name: McMaster University Finops
   primary_unit: ''
   service_category: Education
   slug: mcmaster-finops
@@ -236,21 +253,21 @@ modified: '2026-10-06'
 name: McMaster University
 nav: Providers
 network: true
-overview: 'McMaster University publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including People API, Publications API, Search API, and 7 more. Tagged areas include University, Higher Education, Education, Canada, and Ontario.
+overview: 'McMaster University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including People API, Publications API, Search API, and 7 more. Tagged areas include University, Higher Education, Education, Canada, and Ontario.
 
 
   The McMaster University catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  McMaster University''s developer surface includes API reference, code examples, authentication, and 25 more developer resources.'
+  McMaster University''s developer surface includes API reference, code examples, authentication, and 27 more developer resources.'
 plans:
-- name: Mcmaster Plans Pricing
+- name: McMaster University Plans Pricing
   plan_count: 2
   slug: mcmaster-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Mcmaster Rate Limits
+  name: McMaster University Rate Limits
   slug: mcmaster-rate-limits
 rules:
 - authorship: derived
@@ -266,28 +283,39 @@ rules:
     warn: 2
   slug: mcmaster-experts-rules
 scopes:
-- name: Mcmaster Scopes
+- name: McMaster University Scopes
   scope_count: 0
   slug: mcmaster-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.3
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 37.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.44
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 15.2
-    contract_quality: 61.7
+    contract_quality: 70.0
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,7 +323,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.1
+  previous_composite: 38.4
   provenance:
     conformance: derived
     contracts:
@@ -308,9 +336,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -319,11 +347,11 @@ score:
 screenshot: https://apis.io/screenshots/mcmaster/mcmaster-2026-06-20T185102.png
 security:
 - kind: authentication
-  name: Mcmaster Authentication
+  name: McMaster University Authentication
   slug: mcmaster-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Mcmaster Domain Security
+  name: McMaster University Domain Security
   slug: mcmaster-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: mcmaster
@@ -333,7 +361,6 @@ tags:
 - Education
 - Canada
 - Ontario
-- U15 Group of Canadian Research Universities
 - Research
 - Research Data
 - Research Repository

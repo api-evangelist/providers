@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -64,6 +68,7 @@ apis:
   slug: extend-contracts-api
 - baseURL: https://api.helloextend.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Leads API from Extend — 3 operation(s) for leads.
   name: Extend Leads API
   slug: extend-leads-api
@@ -118,6 +123,11 @@ asyncapis:
   name: Extend Webhooks
   slug: extend-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/extend/capabilities/extend-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/extend-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/extend/agentic-access/extend-agentic-access.yml
   title: ''
@@ -284,6 +294,31 @@ common:
   title: ''
   type: SDKs
   url: packages/extend-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/extend/terms/extend-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/extend-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/extend/privacy/extend-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/extend-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/extend/eligibility/extend-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/extend-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/extend/ai-preferences/extend-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/extend-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/extend/data-license/extend-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/extend-data-license.yml
 created: '2026-07-17'
 description: Extend is a product and shipping protection platform for merchants and ecommerce brands. Its API lets merchants surface extended-warranty and shipping-protection offers at checkout and post-purchase, create and manage protection contracts, process orders and line items, file and track claims, and manage service orders, refunds, and leads. Extend provides separate demo (sandbox) and production environments, header-based date versioning, OAuth2 client-credentials authentication with short-lived access tokens, idempotency keys on writes, and webhooks for claim and service-order status changes, alongside client-side SDKs and prebuilt commerce-platform integrations for Shopify, BigCommerce, Magento, WooCommerce, and Salesforce Commerce Cloud.
 image: https://avatars.githubusercontent.com/u/46018312?v=4
@@ -292,14 +327,14 @@ modified: '2026-07-19'
 name: Extend
 nav: Providers
 network: true
-overview: 'Extend publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Claims Management API, Contracts API, Leads API, and 10 more. Tagged areas include Company, Consumer, Product Protection, Extended Warranty, and Shipping Protection.
+overview: 'Extend publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Claims Management API, Contracts API, Leads API, and 10 more. Tagged areas include Company, Consumer, Product Protection, Extended Warranty, and Shipping Protection.
 
 
   The Extend catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Extend''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 29 more developer resources.'
-random_paper: 0
+  Extend''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 35 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -315,23 +350,40 @@ rules:
   slug: extend-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.44
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 45.8
     catalog_earned_first_party: 0.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 60.2
+    contract_quality: 60.4
     developer_ergonomics: 71.4
-    discoverability: 79.5
-    operational_transparency: 50.0
-  previous_composite: 48.7
+    discoverability: 80.4
+    operational_transparency: 52.4
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -346,10 +398,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -102,6 +106,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/finrep-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/finrep/terms/finrep-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finrep-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finrep/privacy/finrep-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finrep-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finrep/compliance/finrep-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/finrep-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/finrep/eligibility/finrep-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finrep-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/finrep/ai-preferences/finrep-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/finrep-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/finrep/data-license/finrep-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finrep-data-license.yml
 created: '2026-07-17'
 description: Finrep is an AI-powered financial reporting intelligence platform for the office of the CFO. It helps SEC reporting, technical accounting, legal counsel, investor relations, disclosure committee, internal audit, tax, and ESG teams research, benchmark, validate, and draft SEC disclosures grounded in EDGAR filings, authoritative accounting guidance (ASC/IFRS), and IR materials — with every answer traceable to inspectable source documents. Finrep ships 40+ purpose-built CFO-office workflows spanning comment-letter analysis, disclosure drafting, Section 16 filing, and peer benchmarking, and can deploy on-premises or in a private cloud. Backed by Accel.
 image: https://cdn.finrep.ai/assets/finrep-web/assets/images/og-image.png
@@ -117,7 +151,7 @@ network: true
 overview: 'Finrep is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Financial Reporting, SEC Filings, and Accounting.
 
 
-  Finrep''s developer surface includes documentation, engineering blog, pricing, signup flow, and 10 more developer resources.'
+  Finrep''s developer surface includes documentation, engineering blog, pricing, signup flow, and 16 more developer resources.'
 plans:
 - name: Finrep Plans Pricing
   plan_count: 1
@@ -125,9 +159,20 @@ plans:
 random_paper: 20
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 20.6
+      score: 16.4
+      weight: 0.15
+    base: 23.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.48
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -135,13 +180,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 22.0
+  previous_composite: 22.5
   provenance:
     mcp: first-party
   regulatory:
@@ -149,9 +194,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

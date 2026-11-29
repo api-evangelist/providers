@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Artera's outbound SMS API, marketed to health systems and Artera Marketplace vendors as the SendMessage API. It sends real-time text messages to patients from the health system's trusted Artera number
@@ -201,6 +205,26 @@ common:
   title: ''
   type: TechnicalSpecifications
   url: https://knowledge.artera.io/en_US/technical-specifications/1239793-technical-specifications
+- group: commercial
+  href: https://artifacts.apis.io/artera/terms/artera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artera/privacy/artera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artera/compliance/artera-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artera-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/artera/eligibility/artera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artera-eligibility.yml
 coverage:
   checked: '2026-08-15'
   detail: Artera runs a real API program — a Messaging API (MAPI) and an Extended Data API, both named in its public knowledge base and monitored as "SendMessage API" on its status page — but every specification sits behind account registration at apidocs.artera.io, whose own TLS certificate expired 2026-01-27, so the documented portal link fails certificate validation and only resolves over plain http to an SPA that returns the same HTML shell for /openapi.json as for every other path.
@@ -239,7 +263,7 @@ overview: 'Artera is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Artera catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Artera''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, release notes, and 26 more developer resources.'
+  Artera''s developer surface includes engineering blog, support, documentation, API reference, getting-started guide, changelog, release notes, and 30 more developer resources.'
 plans:
 - name: Artera Plans Pricing
   plan_count: 0
@@ -251,9 +275,20 @@ rate_limits:
   slug: artera-rate-limits
 score:
   band: developing
-  composite: 50.4
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 48.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.73
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -261,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 56.0
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 50.4
+    operational_transparency: 52.4
+  previous_composite: 50.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -285,8 +320,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

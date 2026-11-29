@@ -17,27 +17,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Use your own applicant tracking or HR application to send candidate hire information to Insperity Premier Onboarding. One published operation, POST /public/Employee/Onboarding/v2, which accepts a call
@@ -150,6 +154,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/insperity-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/insperity/privacy/insperity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insperity-privacy-policy.yml
 created: '2026-04-28'
 description: 'Insperity is a professional employer organization (PEO) headquartered in Kingwood, Texas that provides human resources and business performance solutions to small and medium-sized businesses, including payroll processing, employee benefits, workers'' compensation, HR compliance and the Insperity Premier HR technology platform. Insperity Premier exposes a REST Public API at https://api.insperity.com/public organized into four categories — Onboarding, Payroll & Tax, HRIS and Core — covering 45 publicly listed operations that let a client''s applicant tracking system, HRIS or payroll application send new-hire records, submit employee change events, retrieve post-payroll general ledger data, and read the company-scoped reference code lists those writes must resolve against. Access is not self-service: a key is issued per customer by an Insperity Integration Specialist after an API Terms of Use Agreement is signed, requests must originate from allow-listed IP addresses, and the
   developer portal''s Swagger documents require a Premier account.'
@@ -162,7 +171,7 @@ network: true
 overview: 'Insperity is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 1000, Human Resources, Payroll, Benefits, and HRIS.
 
 
-  Insperity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 14 more developer resources.'
+  Insperity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 15 more developer resources.'
 plans:
 - name: Insperity Plans Pricing
   plan_count: 0
@@ -183,16 +192,27 @@ press:
 - date: ''
   title: Workday and Insperity Announce Exclusive Strategic ...
   url: https://newsroom.workday.com/2024-02-08-Workday-and-Insperity-Announce-Exclusive-Strategic-Partnership-to-Provide-Best-in-Class-HR-Service-and-Technology-to-Small-and-Midsize-Businesses
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Insperity Rate Limits
   slug: insperity-rate-limits
 score:
   band: emerging
-  composite: 14.3
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.62
+      facet: regulatory
+      mean: 18.8
+      score: 14.7
+      weight: 0.15
+    base: 15.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.63
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -200,11 +220,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 71.4
+    discoverability: 78.6
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -213,7 +233,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.3
+  previous_composite: 14.6
   provenance:
     conformance: derived
     mcp: derived
@@ -222,9 +242,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

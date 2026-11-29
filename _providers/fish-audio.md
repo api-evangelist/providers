@@ -25,57 +25,92 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 51.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 33
   human_in_the_loop: 0
   name: Fish Audio Agentic Access
-  operation_count: 10
+  operation_count: 63
   slug: fish-audio-agentic-access
-  summary_line: 10 operations · 6 acting
-api_count: 2
+  summary_line: 63 operations · 33 acting
+api_count: 1
 apis:
 - description: The Fish Audio API provides RESTful access to text-to-speech, speech-to-text, voice cloning, and voice management capabilities backed by the Fish Audio S2-Pro model. Endpoints support streaming low-la
   name: Fish Audio API
   slug: fish-audio-api
 - baseURL: https://api.fish.audio
   baseurl_source: declared
-  description: The Asr API from Fish Audio — 1 operation(s) for asr.
-  name: Fish Audio Asr API
-  slug: fish-audio-asr-api
-- baseURL: https://api.fish.audio
-  baseurl_source: declared
+  conformant_ops: 0
   description: The Model API from Fish Audio — 2 operation(s) for model.
   name: Fish Audio Model API
   slug: fish-audio-model-api
 - baseURL: https://api.fish.audio
   baseurl_source: declared
-  description: The Tts API from Fish Audio — 2 operation(s) for tts.
-  name: Fish Audio Tts API
-  slug: fish-audio-tts-api
-- baseURL: https://api.fish.audio
-  baseurl_source: declared
   description: The Wallet API from Fish Audio — 2 operation(s) for wallet.
   name: Fish Audio Wallet API
   slug: fish-audio-wallet-api
-artifact_total: 18
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Agent Sessions API from Fish Audio — 4 operation(s) for agent sessions.
+  name: Fish Audio Agent Sessions API
+  slug: fish-audio-agent-sessions-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Agent Tests API from Fish Audio — 9 operation(s) for agent tests.
+  name: Fish Audio Agent Tests API
+  slug: fish-audio-agent-tests-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Agent Tools API from Fish Audio — 3 operation(s) for agent tools.
+  name: Fish Audio Agent Tools API
+  slug: fish-audio-agent-tools-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Agents API from Fish Audio — 7 operation(s) for agents.
+  name: Fish Audio Agents API
+  slug: fish-audio-agents-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Knowledge Sources API from Fish Audio — 3 operation(s) for knowledge sources.
+  name: Fish Audio Knowledge Sources API
+  slug: fish-audio-knowledge-sources-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The OpenAPI v1 API from Fish Audio — 5 operation(s) for openapi v1.
+  name: Fish Audio OpenAPI v1 API
+  slug: fish-audio-openapi-v1-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Phone Calls API from Fish Audio — 1 operation(s) for phone calls.
+  name: Fish Audio Phone Calls API
+  slug: fish-audio-phone-calls-api
+- baseURL: https://api.fish.audio
+  baseurl_source: declared
+  description: The Phone Numbers API from Fish Audio — 3 operation(s) for phone numbers.
+  name: Fish Audio Phone Numbers API
+  slug: fish-audio-phone-numbers-api
+artifact_total: 24
 collections:
 - collection_type: open
   name: Fish Audio Asr API
@@ -192,7 +227,7 @@ modified: '2026-10-06'
 name: Fish Audio
 nav: Providers
 network: true
-overview: 'Fish Audio publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asr API, Model API, Tts API, and 2 more. Tagged areas include Voice, Text-to-Speech, Speech-to-Text, Voice Cloning, and Audio.
+overview: 'Fish Audio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Model API, Wallet API, Agent Sessions API, and 8 more. Tagged areas include Voice, Text-to-Speech, Speech-to-Text, Voice Cloning, and Audio.
 
 
   The Fish Audio catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -203,7 +238,7 @@ plans:
 - name: Fish Audio Plans Pricing
   plan_count: 1
   slug: fish-audio-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Fish Audio Rate Limits
@@ -223,7 +258,24 @@ rules:
   slug: fish-audio-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.89
+      facet: regulatory
+      mean: 17.9
+      score: 5.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.91
   coverage:
     artifact_dirs: 20
     catalog_earned: 45.5
@@ -231,31 +283,37 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 52.3
-    developer_ergonomics: 48.8
+    contract_quality: 59.2
+    developer_ergonomics: 52.4
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 31.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 70.6
-      total: 17
+      marker_coverage: 0.0
+      total: 15
     mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

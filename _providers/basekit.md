@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Partner-facing REST API to provision and manage brands, users, packages, sites, custom domains, SSL certificates and webhook subscriptions on the BaseKit platform. HTTP Basic auth (recommended) or OAu
@@ -147,6 +151,26 @@ common:
   title: ''
   type: Website
   url: https://www.basekit.com
+- group: commercial
+  href: https://artifacts.apis.io/basekit/terms/basekit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/basekit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/basekit/privacy/basekit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/basekit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/basekit/eligibility/basekit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/basekit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/basekit/ai-preferences/basekit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/basekit-ai-preferences.yml
 created: '2026-07-17'
 description: BaseKit is a white-label SaaS platform that lets partners — web hosting companies, telcos, banks, SaaS providers and resellers — offer website building, online stores and bookings to small businesses under their own brand. Its products are BaseKit Site (website builder), BaseKit Store (e-commerce) and BaseKit Bookings (appointment scheduling), deployed SaaS or on-premise across 60+ partners in 40 markets. Partners provision and manage end users through the BaseKit REST API, which exposes brands, users, packages, sites, domains, SSL certificates and webhook subscriptions. BaseKit was surfaced as a Seedcamp portfolio company and enriched from its public developer surface at apidocs.basekit.com.
 image: https://dqmeprwm.cdn.imgeng.in/wp-content/themes/basekit/assets/favicon/apple-touch-icon.png
@@ -161,13 +185,24 @@ overview: 'Basekit is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Basekit catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Basekit''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 16 more developer resources.'
-random_paper: 19
+  Basekit''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 20 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 38.7
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 38.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.17
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 38.7
+    operational_transparency: 19.0
+  previous_composite: 39.2
   provenance:
     conformance: derived
   regulatory:
@@ -189,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

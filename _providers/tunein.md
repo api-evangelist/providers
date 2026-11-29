@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The TuneIn Platform API is a partner-facing REST API (OAuth 2.0) for embedding TuneIn''s full audio service into third-party devices and ecosystems. It exposes endpoints for categories, user profiles, '
@@ -53,8 +57,8 @@ apis:
   description: The Describe.ashx API from TuneIn — 1 operation(s) for describe.ashx.
   name: TuneIn Describe.ashx API
   slug: tunein-describe-ashx-api
-- baseURL: https://opml.radiotime.com
-  baseurl_source: declared
+- baseURL: http://air.radiotime.com
+  baseurl_source: contract
   description: The Playing.ashx API from TuneIn — 1 operation(s) for playing.ashx.
   name: TuneIn Playing.ashx API
   slug: tunein-playing-ashx-api
@@ -148,7 +152,7 @@ modified: '2026-10-06'
 name: TuneIn
 nav: Providers
 network: true
-overview: 'TuneIn publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Browse.ashx API, Describe.ashx API, Playing.ashx API, and 3 more. Tagged areas include Radio, Internet Radio, Podcasts, Streaming Audio, and Sports Audio.
+overview: 'TuneIn publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Browse.ashx API, Describe.ashx API, Playing.ashx API, and 3 more. Tagged areas include Radio, Internet Radio, Podcasts, Streaming Audio, and Sports Audio.
 
 
   The TuneIn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -159,7 +163,7 @@ plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -179,9 +183,20 @@ rules:
   slug: tunein-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 27.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.45
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
@@ -189,13 +204,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.8
+    contract_quality: 54.2
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 26.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.4
   provenance:
     contracts:
       callable: 100.0
@@ -207,9 +228,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,7 +239,7 @@ score:
 screenshot: https://apis.io/screenshots/tunein/tunein-2026-06-20T195830.png
 security:
 - kind: domain-security
-  name: Tunein Domain Security
+  name: TuneIn Domain Security
   slug: tunein-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tunein

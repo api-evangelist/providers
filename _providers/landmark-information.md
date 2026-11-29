@@ -1,16 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid · Commercial onboarding required · Public documentation
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - documentation
   - authentication
-  - rate-limits
-  - security
-  - sandbox
-  trial: false
+  trial: true
   try_now: false
 agent_readiness:
   band: agent-ready
@@ -23,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 48.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 1
-  name: Landmark Information Agentic Access
+  name: Landmark Information Group Agentic Access
   operation_count: 51
   slug: landmark-information-agentic-access
   summary_line: 51 operations · 32 acting · 1 human-in-the-loop
@@ -56,28 +58,28 @@ apis:
 - description: On-demand raster mapping tile service delivered against the Open Geospatial Consortium Web Map Tile Service (OGC WMTS) standard, with 20 zoom levels spanning Ordnance Survey MasterMap through national
   name: Landmark Geodata Web Map Tile Service (WMTS)
   slug: landmark-geodata-web-map-tile-service
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com
+  baseurl_source: contract
   description: Read a vault's audit history.
   name: Landmark Information Group Activities API
   slug: landmark-information-activities-api
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com/conveyances
+  baseurl_source: contract
   description: 'Once you instruct a quote it becomes a case. If you''re the conveyancer, these are the cases assigned to you: you work them through to completion and post updates as you go. If you''re the introducer, t'
   name: Landmark Information Group Cases API
   slug: landmark-information-cases-api
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com
+  baseurl_source: contract
   description: Create a vault and manage its details and recipients.
   name: Landmark Information Group Document Vaults API
   slug: landmark-information-document-vaults-api
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com
+  baseurl_source: contract
   description: Add and remove the files held in a vault.
   name: Landmark Information Group Documents API
   slug: landmark-information-documents-api
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com/valuation-spn/milestones/callbacks
+  baseurl_source: contract
   description: Operations to manage callback configurations for transaction milestone notifications
   name: Landmark Information Group Milestones API
   slug: landmark-information-milestones-api
@@ -86,13 +88,13 @@ apis:
   description: Operations to create and receive order results.
   name: Landmark Information Group Order Experience API
   slug: landmark-information-order-experience-api-api
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com/conveyances
+  baseurl_source: contract
   description: Quotes are where a job begins. You build a quote for your client's transaction, get back the panel conveyancers available to you with their pricing, and instruct one of them to turn the quote into a l
   name: Landmark Information Group Quotes API
   slug: landmark-information-quotes-api
-- baseURL: https://api.landmarkcloudservices.com/connect
-  baseurl_source: declared
+- baseURL: https://api.landmarkcloudservices.com
+  baseurl_source: contract
   description: APIs for tracking asynchronous request status
   name: Landmark Information Group Transaction Requests API
   slug: landmark-information-transaction-requests-api
@@ -341,6 +343,26 @@ common:
   title: ''
   type: Partners
   url: https://www.landmark.co.uk/partners-suppliers/
+- group: commercial
+  href: https://artifacts.apis.io/landmark-information/terms/landmark-information-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/landmark-information-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/landmark-information/privacy/landmark-information-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/landmark-information-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/landmark-information/eligibility/landmark-information-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/landmark-information-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/landmark-information/data-license/landmark-information-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/landmark-information-data-license.yml
 created: '2026-07-26'
 description: 'Landmark Information Group is a United Kingdom property and land data business, part of Daily Mail and General Trust (DMGT), that sits in the middle of the UK residential and commercial property transaction rather than at the listing end of it. Founded in 1995 and headquartered in Exeter, it aggregates 700+ datasets from nearly 400 suppliers — Ordnance Survey mapping and AddressBase/UPRN addressing, environmental and flood and mining risk, historical maps, planning applications, and Barbour ABI project data — and sells them as conveyancing search reports (SearchFlow, Envirocheck, RiskView, SiteSolutions), estate agency compliance and material information products (LandmarkAgent, Metropix floor plans), case management software for property lawyers (Optimus, Intelliworks, Ochresoft, Vantage), and lender/surveyor valuation infrastructure (Secure Panel Network SPN and SPN+, Q-Guard). The UK has no MLS and no RESO equivalent — residential listings are controlled by the Rightmove/Zoopla
   duopoly and reached through agency CRMs — so Landmark is not a listings company; it is the transaction-data and workflow layer beneath conveyancers, lenders, surveyors, and agents. Its API posture is unusually honest for this sector: Landmark runs a genuinely public, un-gated API documentation portal at landmarkcloudservices.com that publishes full OpenAPI 3.x contracts for its Compliance/Order, Conveyancing, Intelliworks, Document Vault, and Milestone Notification APIs, plus a public HTML technical pack for the Barbour ABI-powered Planning API. Reading the contracts is open to anyone; calling them is not. Every API is OAuth 2.0 client-credentials against Landmark''s Auth0 tenant with a client ID and secret issued only after a commercial account is onboarded ("your Landmark contact will confirm what''s available to you"), and the Planning API requires a paid subscription or pay-as-you-go agreement plus an API key issued by Landmark. There is no RESO Web API certification, no RESO Data
@@ -351,17 +373,17 @@ modified: '2026-07-26'
 name: Landmark Information Group
 nav: Providers
 network: true
-overview: 'Landmark Information Group publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Cases API, Document Vaults API, and 7 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Data, and Conveyancing.
+overview: 'Landmark Information Group publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Activities API, Cases API, Document Vaults API, and 7 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Data, and Conveyancing.
 
 
   The Landmark Information Group catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Landmark Information Group''s developer surface includes API reference, getting-started guide, support, changelog, sandbox, authentication, documentation, and 38 more developer resources.'
-random_paper: 13
+  Landmark Information Group''s developer surface includes API reference, getting-started guide, support, changelog, sandbox, authentication, documentation, and 42 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Landmark Information Rate Limits
+  name: Landmark Information Group Rate Limits
   slug: landmark-information-rate-limits
 rules:
 - authorship: generated
@@ -377,15 +399,32 @@ rules:
     warn: 12
   slug: landmark-information-rules
 scopes:
-- name: Landmark Information Scopes
+- name: Landmark Information Group Scopes
   scope_count: 0
   slug: landmark-information-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 54.1
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.52
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
@@ -393,12 +432,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 60.1
+    contract_quality: 61.6
     developer_ergonomics: 66.1
     discoverability: 62.5
-    operational_transparency: 47.4
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -407,7 +446,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 54.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -423,9 +468,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -433,11 +478,11 @@ score:
 screenshot: https://apis.io/screenshots/landmark-information/landmark-information-2026-08-07T171441.png
 security:
 - kind: authentication
-  name: Landmark Information Authentication
+  name: Landmark Information Group Authentication
   slug: landmark-information-authentication
   summary_line: http/oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Landmark Information Domain Security
+  name: Landmark Information Group Domain Security
   slug: landmark-information-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

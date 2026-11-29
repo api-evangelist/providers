@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 46
   human_in_the_loop: 0
-  name: Calculate Co Nz Agentic Access
+  name: Calculate.co.nz Agentic Access
   operation_count: 52
   slug: calculate-co-nz-agentic-access
   summary_line: 52 operations · 46 acting
@@ -60,15 +64,17 @@ apis:
   slug: calculate-co-nz-discovery-api
 - baseURL: https://api.calculate.co.nz
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Current, dated, sourced New Zealand statutory rates: tax brackets, ACC, student loan, KiwiSaver, benefits. Maintained on a review calendar tied to when each figure actually changes, and consumed by th'
   name: Calculate.co.nz Reference data API
   slug: calculate-co-nz-reference-data-api
 - baseURL: https://api.calculate.co.nz
   baseurl_source: declared
+  conformant_ops: 0
   description: Liveness and the state of the search index.
   name: Calculate.co.nz Service API
   slug: calculate-co-nz-service-api
-artifact_total: 18
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/calculate-co-nz/agentic-access/calculate-co-nz-agentic-access.yml
@@ -200,8 +206,36 @@ common:
   title: ''
   type: About
   url: https://www.calculate.co.nz/about-us.php
+- group: commercial
+  href: https://artifacts.apis.io/calculate-co-nz/terms/calculate-co-nz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/calculate-co-nz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/calculate-co-nz/privacy/calculate-co-nz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/calculate-co-nz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/calculate-co-nz/eligibility/calculate-co-nz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/calculate-co-nz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/calculate-co-nz/data-license/calculate-co-nz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/calculate-co-nz-data-license.yml
 created: '2026-11-03'
 description: Calculate.co.nz provides New Zealand’s most comprehensive free collection of online calculators and financial literacy guides. It offers over 2,490 NZ‑specific calculators covering tax, GST, KiwiSaver, mortgages, insurance and more, plus 433 plain‑English guides and 31 learning pathways. Independent, no sign‑up required, and trusted by over two million Kiwis since 2019.
+finops:
+- has_sources: true
+  method: derived
+  name: Calculate.co.nz Finops
+  primary_unit: seat
+  service_category: ''
+  slug: calculate-co-nz-finops
+  template: false
 image: https://www.calculate.co.nz/calculate_logo.png
 json_schemas:
 - name: ElectricityCostResponse
@@ -210,6 +244,12 @@ json_schemas:
 - name: FinalPayRequest
   property_count: 16
   slug: calculate-co-nz-final-pay-request
+- name: FindCalculatorRequest
+  property_count: 3
+  slug: calculate-co-nz-find-calculator-request
+- name: FindCalculatorResponse
+  property_count: 6
+  slug: calculate-co-nz-find-calculator-response
 - name: HolidayPayRequest
   property_count: 24
   slug: calculate-co-nz-holiday-pay-request
@@ -222,6 +262,12 @@ json_schemas:
 - name: NceaRankScoreResponse
   property_count: 2
   slug: calculate-co-nz-ncea-rank-score-response
+- name: RateRecord
+  property_count: 10
+  slug: calculate-co-nz-rate-record
+- name: RatesResponse
+  property_count: 8
+  slug: calculate-co-nz-rates-response
 jsonld:
 - class_count: 120
   name: Calculate Co Nz Context
@@ -232,18 +278,18 @@ modified: '2026-11-03'
 name: Calculate.co.nz
 nav: Providers
 network: true
-overview: 'Calculate.co.nz publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calculators API, Discovery API, Reference data API, and 1 more. Tagged areas include Company, Finance, Calculators, New Zealand, and Free.
+overview: 'Calculate.co.nz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Calculators API, Discovery API, Reference data API, and 1 more. Tagged areas include Company, Finance, Calculators, New Zealand, and Free.
 
 
   The Calculate.co.nz catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Calculate.co.nz''s developer surface includes pricing, API reference, authentication, documentation, getting-started guide, and 23 more developer resources.'
+  Calculate.co.nz''s developer surface includes pricing, API reference, authentication, documentation, getting-started guide, and 27 more developer resources.'
 plans:
-- name: Calculate Co Nz Plans Pricing
+- name: Calculate.co.nz Plans Pricing
   plan_count: 6
   slug: calculate-co-nz-plans-pricing
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -258,22 +304,54 @@ rules:
     warn: 6
   slug: calculate-co-nz-rules
 score:
-  band: developing
-  composite: 43.5
+  band: strong
+  composite: 56.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.38
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 74.8
+    artifact_dirs: 32
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 65.3
-    developer_ergonomics: 32.7
-    discoverability: 66.1
-    operational_transparency: 5.3
+    contract_quality: 74.5
+    developer_ergonomics: 51.8
+    discoverability: 83.9
+    operational_transparency: 9.5
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - new-zealand
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - anz
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,24 +367,24 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Calculate Co Nz Authentication
+  name: Calculate.co.nz Authentication
   slug: calculate-co-nz-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Calculate Co Nz Domain Security
+  name: Calculate.co.nz Domain Security
   slug: calculate-co-nz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Calculate Co Nz Vulnerability Disclosure
+  name: Calculate.co.nz Vulnerability Disclosure
   slug: calculate-co-nz-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

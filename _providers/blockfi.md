@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,6 +100,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/blockfi-llms.txt
+- group: other
+  href: https://artifacts.apis.io/blockfi/privacy/blockfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blockfi-privacy-policy.yml
 coverage:
   checked: '2026-08-07'
   detail: BlockFi is a Chapter 11 wind-down estate, not an operating company - blockfi.com is a noindex WordPress notice site whose newest post is a 2025 distribution deadline, the historical api.blockfi.com host and every other developer, docs and app subdomain have been removed from DNS, and the company GitHub organization returns zero public repositories.
@@ -128,13 +137,13 @@ network: true
 overview: 'BlockFi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Digital Assets, Crypto Lending, and Financial Services.
 
 
-  BlockFi''s developer surface includes engineering blog, support, and 11 more developer resources.'
-random_paper: 10
+  BlockFi''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 2
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -164,9 +173,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +184,7 @@ score:
 screenshot: https://apis.io/screenshots/blockfi/blockfi-2026-08-07T162629.png
 security:
 - kind: domain-security
-  name: Blockfi Domain Security
+  name: BlockFi Domain Security
   slug: blockfi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: blockfi

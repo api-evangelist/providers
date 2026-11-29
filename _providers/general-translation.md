@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,43 +43,138 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
+- acting_count: 30
   human_in_the_loop: 0
   name: General Translation Agentic Access
-  operation_count: 21
+  operation_count: 48
   slug: general-translation-agentic-access
-  summary_line: 21 operations · 12 acting
+  summary_line: 48 operations · 30 acting
 api_count: 1
 apis:
 - baseURL: https://api2.gtx.dev
   baseurl_source: declared
   description: Generate translation context such as glossaries and instructions.
   name: General Translation Context API
+  phrasing_intents:
+  - id: generateProjectContext
+    intent: Generate translation context for a project
+    question: How do I generate glossaries and translation instructions for a new project?
+  phrasing_ops: 1
   slug: general-translation-context-api
 - baseURL: https://api2.gtx.dev
   baseurl_source: declared
   description: Upload, download, publish, move, and inspect project files.
   name: General Translation Files API
+  phrasing_intents:
+  - id: getTranslationStatus
+    intent: Get translation progress per locale for a file
+    question: How far along is each locale's translation of a specific source file?
+  - id: submitUserEditDiffs
+    intent: Overwrite translations with user edits
+    question: How do I push my own translated content back into the project?
+  - id: processFileMoves
+    intent: Move or rename source files
+    question: How do I rename a source file and carry its translations along?
+  - id: getOrphanedFiles
+    intent: Find files on a branch not in a list
+    question: Which files on a branch are no longer referenced in my file list?
+  - id: getFileInfo
+    intent: Get metadata for source and translated files
+    question: What are the details of a source file and its translations?
+  - id: downloadFiles
+    intent: Download up to 100 source or translated files
+    question: How do I download many source or translated files in one request?
+  - id: downloadFile
+    intent: Download a single source or translated file
+    question: How do I download one source file for a specific locale?
+  - id: publishFiles
+    intent: Publish or unpublish translated files to the CDN
+    question: How do I publish translated files so they go live?
+  phrasing_ops: 10
   slug: general-translation-files-api
 - baseURL: https://api2.gtx.dev
   baseurl_source: declared
   description: Read and update project information.
   name: General Translation Project API
+  phrasing_intents:
+  - id: getProjectInfo
+    intent: Get a translation project's details
+    question: What locales does a translation project support and is auto-approval on?
+  - id: updateProjectInfo
+    intent: Change a translation project's default locale or CDN
+    question: Can I change the default locale of a translation project?
+  - id: getBranchInfo
+    intent: Get information about a project's branches
+    question: What are the default and named branches of a translation project?
+  - id: createBranch
+    intent: Create a new branch or rename the default branch
+    question: How do I create a new branch in a translation project?
+  - id: createTag
+    intent: Create or update a tag on file versions
+    question: Can I tag a set of file versions with a message?
+  - id: uploadAssets
+    intent: Upload OpenType or TrueType fonts for Lottie translations
+    question: How do I upload Lottie fonts for translations?
+  - id: createProjectApiKey
+    intent: Create a project API key
+    question: How do I generate a new API key for a translation project?
+  - id: listProjects
+    intent: List translation projects
+    question: Which translation projects am I a member of?
+  phrasing_ops: 10
   slug: general-translation-project-api
 - baseURL: https://api2.gtx.dev
   baseurl_source: declared
   description: Translate content at runtime and queue files for translation.
   name: General Translation API
+  phrasing_intents:
+  - id: getTranslationJobInfo
+    intent: Check translation job status
+    question: How do I check whether my translation jobs have finished?
+  - id: enqueueFileTranslations
+    intent: Queue files for translation
+    question: How do I send uploaded source files to be translated in the background?
+  - id: translate
+    intent: Translate text at runtime
+    question: Can I translate strings or Markdown documents on the fly without queuing them?
+  phrasing_ops: 3
   slug: general-translation-translation-api
 - baseURL: https://api2.gtx.dev
   baseurl_source: declared
   description: Manage context groups, glossary terms, custom prompts, and project assignments.
   name: General Translation Context Management API
+  phrasing_intents:
+  - id: listProjectContextGroups
+    intent: List a project's context groups
+    question: Which context groups are assigned to my project?
+  - id: getProjectContextGroup
+    intent: Get one context group on a project
+    question: What priority does a specific context group have on my project?
+  - id: assignContextGroup
+    intent: Assign a context group to a project
+    question: How do I assign a context group to one of my projects?
+  - id: unassignContextGroup
+    intent: Remove a context group from a project
+    question: How do I take a context group off a project?
+  - id: reorderContextGroup
+    intent: Move a context group in a project
+    question: Can I change the priority order of context groups on a project?
+  - id: listContextGroups
+    intent: List an organization's context groups
+    question: What context groups exist across my organization?
+  - id: createContextGroup
+    intent: Create an empty context group
+    question: How do I create a new context group for my organization?
+  - id: getContextGroup
+    intent: Get a context group's name
+    question: What is the name of a given context group?
+  phrasing_ops: 24
   slug: general-translation-context-management-api
 artifact_total: 30
 asyncapis:
@@ -305,6 +403,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/general-translation-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/general-translation/terms/general-translation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/general-translation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/general-translation/privacy/general-translation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/general-translation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/general-translation/compliance/general-translation-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/general-translation-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/general-translation/eligibility/general-translation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/general-translation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/general-translation/ai-preferences/general-translation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/general-translation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/general-translation/data-license/general-translation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/general-translation-data-license.yml
 created: '2026-07-17'
 description: General Translation is an end-to-end internationalization (i18n) and localization platform for developers, backed by a16z. It combines open-source i18n libraries for React, Next.js, React Native, Node.js, and Python with an AI-powered translation API, a context platform (glossaries and translation instructions), and Locadex, an AI coding agent that internationalizes source code and opens pull requests. The public REST API (api2.gtx.dev, plus the runtime host runtime2.gtx.dev) uploads source files, queues and downloads translations, manages branches and tags, reads project and job status, and translates content at runtime. It is used by developer-first teams including Cursor, Windsurf, Ramp, Mintlify, and ClickHouse.
 finops:
@@ -321,18 +449,18 @@ modified: '2026-10-06'
 name: General Translation
 nav: Providers
 network: true
-overview: 'General Translation publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Context API, Files API, Project API, and 2 more. Tagged areas include Company, Internationalization, Localization, Translation, and Developer Tools.
+overview: 'General Translation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Context API, Files API, Project API, and 2 more. Tagged areas include Company, Internationalization, Localization, Translation, and Developer Tools.
 
 
   The General Translation catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  General Translation''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 32 more developer resources.'
+  General Translation''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: General Translation Plans Pricing
   plan_count: 2
   slug: general-translation-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: General Translation Rate Limits
@@ -352,23 +480,40 @@ rules:
   slug: general-translation-rules
 score:
   band: exemplar
-  composite: 76.0
+  composite: 75.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 69.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.74
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 61.7
+    contract_quality: 63.6
     developer_ergonomics: 81.5
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 75.4
+    operational_transparency: 69.0
+  previous_composite: 75.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -388,9 +533,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

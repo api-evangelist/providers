@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 16.4
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Connect AI clients to four free, deterministic cleaning calculators for home cost, office cost, staffing and chemical usage.
@@ -123,6 +127,26 @@ common:
   title: ''
   type: Website
   url: https://11fgb.com/
+- group: commercial
+  href: https://artifacts.apis.io/11fgb-com/terms/11fgb-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/11fgb-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/11fgb-com/privacy/11fgb-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/11fgb-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/11fgb-com/eligibility/11fgb-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/11fgb-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/11fgb-com/ai-preferences/11fgb-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/11fgb-com-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: No machine-readable API specification was found after exhaustive probing of known spec endpoints.
@@ -158,8 +182,8 @@ overview: 'Eleven Friends of Grumpy Brush Cleaning is listed with 2 APIs on the 
   The Eleven Friends of Grumpy Brush Cleaning catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Eleven Friends of Grumpy Brush Cleaning''s developer surface includes support and 14 more developer resources.'
-random_paper: 21
+  Eleven Friends of Grumpy Brush Cleaning''s developer surface includes support and 18 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -174,29 +198,46 @@ rules:
     warn: 1
   slug: 11fgb-com-rules
 scopes:
-- name: 11Fgb Com Scopes
+- name: Eleven Friends of Grumpy Brush Cleaning Scopes
   scope_count: 0
   slug: 11fgb-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.7
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 23.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.22
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 17.8
-    developer_ergonomics: 7.1
-    discoverability: 56.7
+    contract_quality: 19.9
+    developer_ergonomics: 14.3
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 21.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.2
   provenance:
     conformance: derived
     contracts:
@@ -210,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -220,11 +261,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: 11Fgb Com Authentication
+  name: Eleven Friends of Grumpy Brush Cleaning Authentication
   slug: 11fgb-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 11Fgb Com Domain Security
+  name: Eleven Friends of Grumpy Brush Cleaning Domain Security
   slug: 11fgb-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: 11fgb-com

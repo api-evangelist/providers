@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The tldraw SDK is a React component library for embedding an infinite canvas with drawing tools, shapes, text, arrows, selection, accessibility, and theming. Used in production by Google, Shopify, Cli
@@ -116,12 +120,22 @@ common:
   title: ''
   type: Blog
   url: https://tldraw.substack.com/feed
+- group: commercial
+  href: https://artifacts.apis.io/tldraw/terms/tldraw-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tldraw-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/tldraw/data-license/tldraw-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tldraw-data-license.yml
 created: '2026-05-08'
 description: tldraw is an infinite-canvas SDK for building whiteboard and canvas applications. The primary distribution is the `tldraw` React component package; tldraw also offers a multiplayer sync server. License is the tldraw SDK License (free with watermark for small businesses; paid commercial license to remove watermark).
 finops:
 - has_sources: true
   method: generated
-  name: Tldraw Finops
+  name: tldraw Finops
   primary_unit: ''
   service_category: Collaboration
   slug: tldraw-finops
@@ -135,21 +149,32 @@ network: true
 overview: 'tldraw is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Whiteboard, SDK, Canvas, React, and Multiplayer.
 
 
-  tldraw''s developer surface includes developer portal, engineering blog, and 14 more developer resources.'
+  tldraw''s developer surface includes developer portal, engineering blog, and 16 more developer resources.'
 plans:
-- name: Tldraw Plans Pricing
+- name: tldraw Plans Pricing
   plan_count: 1
   slug: tldraw-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Tldraw Rate Limits
+  name: tldraw Rate Limits
   slug: tldraw-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 18.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.67
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -157,21 +182,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 16.1
+    operational_transparency: 33.3
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,7 +206,7 @@ score:
 screenshot: https://apis.io/screenshots/tldraw/tldraw-2026-06-20T195423.png
 security:
 - kind: domain-security
-  name: Tldraw Domain Security
+  name: tldraw Domain Security
   slug: tldraw-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tldraw

@@ -10,34 +10,37 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://{historian-web-client-host}/historian-rest-api/v1
@@ -295,6 +298,31 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/gevernova
+- group: commercial
+  href: https://artifacts.apis.io/ge-vernova/terms/ge-vernova-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ge-vernova-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ge-vernova/privacy/ge-vernova-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ge-vernova-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ge-vernova/compliance/ge-vernova-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ge-vernova-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ge-vernova/eligibility/ge-vernova-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ge-vernova-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ge-vernova/data-license/ge-vernova-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ge-vernova-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -311,7 +339,7 @@ description: 'GE Vernova is accelerating the path to more reliable, affordable, 
 finops:
 - has_sources: true
   method: derived
-  name: Ge Vernova Finops
+  name: GE Vernova Finops
   primary_unit: ''
   service_category: ''
   slug: ge-vernova-finops
@@ -352,15 +380,15 @@ overview: 'GE Vernova is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The GE Vernova catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GE Vernova''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 46 more developer resources.'
+  GE Vernova''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 51 more developer resources.'
 plans:
-- name: Ge Vernova Plans Pricing
+- name: GE Vernova Plans Pricing
   plan_count: 0
   slug: ge-vernova-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Ge Vernova Rate Limits
+  name: GE Vernova Rate Limits
   slug: ge-vernova-rate-limits
 rules:
 - authorship: generated
@@ -376,15 +404,26 @@ rules:
     warn: 1
   slug: ge-vernova-rules
 scopes:
-- name: Ge Vernova Scopes
+- name: GE Vernova Scopes
   scope_count: 27
   slug: ge-vernova-scopes
   summary_line: 27 scopes · password/clientCredentials
 score:
   band: developing
-  composite: 44.9
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.53
+      facet: regulatory
+      mean: 13.2
+      score: 43.4
+      weight: 0.15
+    base: 43.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.72
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
@@ -392,18 +431,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 33.0
+    contract_quality: 33.4
     developer_ergonomics: 54.8
-    discoverability: 73.2
-    operational_transparency: 34.2
+    discoverability: 75.0
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.9
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     contracts:
@@ -418,28 +457,29 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 43.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ge-vernova/ge-vernova-2026-06-20T181707.png
 security:
 - kind: authentication
-  name: Ge Vernova Authentication
+  name: GE Vernova Authentication
   slug: ge-vernova-authentication
   summary_line: oauth2/http/custom-token · 4 schemes
 - kind: domain-security
-  name: Ge Vernova Domain Security
+  name: GE Vernova Domain Security
   slug: ge-vernova-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ge Vernova Vulnerability Disclosure
+  name: GE Vernova Vulnerability Disclosure
   slug: ge-vernova-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Ge Vernova Trust Center
+  name: GE Vernova Trust Center
   slug: ge-vernova-trust-center
   summary_line: ISO 27001, ISO 27017, ISO 27018, ISO 27701, ISO 9001, IEC 62443-4-1, SOC 3, SOC 3 Type 2
 slug: ge-vernova

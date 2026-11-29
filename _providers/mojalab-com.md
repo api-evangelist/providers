@@ -1,0 +1,164 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 4.8
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/mojalab-com/llms/mojalab-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mojalab-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mojalab-com/well-known/mojalab-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mojalab-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mojalab-com/hosts/mojalab-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mojalab-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mojalab-com/vendors/mojalab-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mojalab-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://mojalab.com/signin/
+- group: auth
+  href: https://artifacts.apis.io/mojalab-com/security/mojalab-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mojalab-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://mojalab.com/
+- group: company
+  title: ''
+  type: About
+  url: https://mojalab.com/about/
+- group: other
+  title: ''
+  type: RSS
+  url: https://mojalab.com/rss/
+coverage:
+  checked: '2026-11-19'
+  detail: The site provides HTML docs but no OpenAPI, GraphQL, or other machine‑readable contract was found.
+  evidence:
+  - status: 200
+    url: https://mojalab.com
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: MojaLab is a hub for tutorials, guides, and examples on coding, AI, and system administration. It provides easy-to-follow tech learning resources, sharing knowledge through articles, videos, and community contributions, helping developers and sysadmins stay up-to-date with modern technologies and best practices.
+image: https://mojalab.com/assets/images/mojalab-og.png
+layout: provider
+modified: '2026-11-19'
+name: MojaLab
+nav: Providers
+network: true
+overview: MojaLab is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tutorials, Artificial Intelligence, System Administration, and Coding.
+random_paper: 24
+score:
+  band: minimal
+  composite: 6.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 8.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.47
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 10.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 66.1
+    operational_transparency: 0.0
+  previous_composite: 6.5
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: MojaLab Domain Security
+  slug: mojalab-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: mojalab-com
+tags:
+- Company
+- Tutorials
+- Artificial Intelligence
+- System Administration
+- Coding
+website: https://mojalab.com/
+---

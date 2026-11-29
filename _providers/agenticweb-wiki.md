@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agenticweb Wiki Agentic Access
+  name: agenticweb-wiki Agentic Access
   operation_count: 11
   slug: agenticweb-wiki-agentic-access
   summary_line: 11 operations
@@ -170,6 +174,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Belgravia-Labs
+- group: commercial
+  href: https://artifacts.apis.io/agenticweb-wiki/terms/agenticweb-wiki-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agenticweb-wiki-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agenticweb-wiki/privacy/agenticweb-wiki-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agenticweb-wiki-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/agenticweb-wiki/ai-preferences/agenticweb-wiki-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agenticweb-wiki-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agenticweb-wiki/data-license/agenticweb-wiki-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agenticweb-wiki-data-license.yml
 created: '2026-11-01'
 description: 'agenticweb.wiki is a reference for the standards that let software agents use the web: how an agent finds what a site offers, proves who it is, learns what it may do, reads, acts, coordinates, pays, presents, and is held to account. It provides a wiki of 132 standards across nine steps (discover, identify, permit, read, act, coordinate, pay, present, account), each article written from the primary specification with numbered references. The site also offers a live Model Context Protocol (MCP) probe that returns what a domain publishes for agents, and publishes data in markdown, JSON, and Open Knowledge Format bundles.'
 image: https://agenticweb.wiki/static/brand/og.jpg
@@ -188,8 +212,8 @@ overview: 'agenticweb-wiki is listed with 1 API on the [APIs.io](https://apis.io
   The agenticweb-wiki catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  agenticweb-wiki''s developer surface includes changelog, API reference, and 23 more developer resources.'
-random_paper: 18
+  agenticweb-wiki''s developer surface includes changelog, API reference, and 27 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 46
@@ -204,29 +228,46 @@ rules:
     warn: 1
   slug: agenticweb-wiki-rules
 scopes:
-- name: Agenticweb Wiki Scopes
+- name: agenticweb-wiki Scopes
   scope_count: 0
   slug: agenticweb-wiki-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 19.6
+  band: thin
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 26.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.82
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 12.4
-    discoverability: 65.8
-    operational_transparency: 23.7
-  previous_composite: 26.7
+    developer_ergonomics: 18.3
+    discoverability: 86.7
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -237,25 +278,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Agenticweb Wiki Authentication
+  name: agenticweb-wiki Authentication
   slug: agenticweb-wiki-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agenticweb Wiki Domain Security
+  name: agenticweb-wiki Domain Security
   slug: agenticweb-wiki-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Agenticweb Wiki Vulnerability Disclosure
+  name: agenticweb-wiki Vulnerability Disclosure
   slug: agenticweb-wiki-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agenticweb-wiki

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://ask.recipes/terms
+- group: commercial
+  href: https://artifacts.apis.io/ask-recipes/terms/ask-recipes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ask-recipes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ask-recipes/privacy/ask-recipes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ask-recipes-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ask-recipes/eligibility/ask-recipes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ask-recipes-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ask-recipes/ai-preferences/ask-recipes-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ask-recipes-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ask-recipes/data-license/ask-recipes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ask-recipes-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation pages exist but no machine-readable API contract was found.
@@ -107,34 +136,51 @@ modified: '2026-11-01'
 name: Ask Recipes
 nav: Providers
 network: true
-overview: 'Ask Recipes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI cooking assistant and Recipe Search.
+overview: 'Ask Recipes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI Cooking Assistant and Recipe Search.
 
 
-  Ask Recipes'' developer surface includes documentation and 10 more developer resources.'
+  Ask Recipes'' developer surface includes documentation and 15 more developer resources.'
 plans:
 - name: Ask Recipes Plans Pricing
   plan_count: 1
   slug: ask-recipes-plans-pricing
-random_paper: 7
+random_paper: 19
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 15.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.22
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 25.0
     catalog_earned_first_party: 8.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 30.4
+    developer_ergonomics: 9.5
+    discoverability: 37.5
     operational_transparency: 0.0
-  previous_composite: 14.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 15.2
   provenance:
     mcp: derived
   regulatory:
@@ -142,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +203,7 @@ security:
   summary_line: TLSv1.3 · DMARC
 slug: ask-recipes
 tags:
-- AI cooking assistant
+- AI Cooking Assistant
 - Recipe Search
 website: https://ask.recipes/
 ---

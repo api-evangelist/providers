@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -99,6 +103,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kodable-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kodable/terms/kodable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kodable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kodable/privacy/kodable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kodable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kodable/eligibility/kodable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kodable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kodable/ai-preferences/kodable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kodable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kodable/data-license/kodable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kodable-data-license.yml
 created: '2026-07-17'
 description: Kodable is a San Diego, California based educational technology company that makes self-guided coding, computer science, and digital literacy games for elementary school students in grades K-5. Its product line includes Kodable Basics (an introduction to programming concepts for pre-readers), Kodable Creator (game design and coding with AI-assisted tutoring), Kodable Typing (keyboarding practice), and Bug World (JavaScript and object-oriented programming). Kodable sells to elementary schools and districts as well as directly to parents, pairing the student games with a teacher dashboard, K-5 curriculum, lesson plans, and professional development. The company is a Student Privacy Pledge signatory and a member of the Student Data Privacy Consortium, and publishes a privacy center covering COPPA, its EULA, terms of service, and district Data Privacy Agreement review. Kodable was surfaced as a 500 Global portfolio company. As of this enrichment pass Kodable publishes no public API,
   developer portal, SDKs, or machine-readable API artifacts - it is a consumer and school facing application rather than an API provider.
@@ -111,13 +140,24 @@ network: true
 overview: 'Kodable is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, K-12, and Learning.
 
 
-  Kodable''s developer surface includes signup flow, pricing, support, engineering blog, and 10 more developer resources.'
-random_paper: 2
+  Kodable''s developer surface includes signup flow, pricing, support, engineering blog, and 15 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 20.4
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 18.4
+      score: 17.6
+      weight: 0.15
+    base: 20.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.5
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,13 +165,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 20.4
+  previous_composite: 20.5
   provenance:
     conformance: first-party
   regulatory:
@@ -139,9 +179,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

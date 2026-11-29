@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 1
-  name: University Of Edinburgh Agentic Access
+  name: University of Edinburgh Agentic Access
   operation_count: 14
   slug: university-of-edinburgh-agentic-access
   summary_line: 14 operations · 1 human-in-the-loop
@@ -63,8 +67,9 @@ apis:
 - description: DiscoverEd is the University Library's discovery layer, an Ex Libris Primo tenancy on an Edinburgh subdomain. The holdings are Edinburgh's; the search API is Ex Libris's product and is not saved under
   name: DiscoverEd Library Discovery (Ex Libris Primo) — tenant
   slug: discovered-primo
-- baseURL: https://datashare.ed.ac.uk/server/api
-  baseurl_source: declared
+- baseURL: https://catalogue.eidf.ac.uk/api/3/action
+  baseurl_source: contract
+  conformant_ops: 4
   description: Read actions on the EIDF Data Catalogue
   name: University of Edinburgh Catalogue API
   slug: university-of-edinburgh-catalogue-api
@@ -75,6 +80,7 @@ apis:
   slug: university-of-edinburgh-oai-pmh-api
 - baseURL: https://datashare.ed.ac.uk/server/api
   baseurl_source: declared
+  conformant_ops: 4
   description: Service root, communities, collections and discovery for Edinburgh DataShare
   name: University of Edinburgh Repository API
   slug: university-of-edinburgh-repository-api
@@ -212,32 +218,37 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-edinburgh/terms/university-of-edinburgh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-edinburgh-terms-of-service.yml
 created: '2026-06-03'
 description: 'The University of Edinburgh is a public research university in Scotland, founded in 1582, a member of the Russell Group and ranked #19 in the QS World University Rankings. Its programmable footprint is real but narrow, and it is not where the catalog previously said it was. Re-profiled on 2026-08-19 against the operator axis, the institution genuinely operates: two DSpace 8.3 research repositories on its own domain (Edinburgh DataShare and the Edinburgh Research Archive) each with a REST API and an OAI-PMH 2.0 endpoint minting DataCite DOIs under the University prefix 10.7488; a Shibboleth Identity Provider publishing SAML 2.0 metadata unauthenticated; a CKAN 2.11.3 open-data catalogue for the Edinburgh International Data Facility; and ELM (Edinburgh Language Models), an OpenAI-compatible generative-AI gateway that EDINA operates for UK tertiary education — the one surface here where Edinburgh is clearly a producer rather than a buyer. An Enterprise API programme runs on a
   WSO2 Choreo gateway at api.ed.ac.uk, which is live but exposes no public route, catalogue or developer portal, and whose own public project pages returned HTTP 500 on every probe. The library discovery layer (Ex Libris Primo) and the research information system (Elsevier Pure) are vendor platforms recorded here as tenant relationships, not as Edinburgh contracts. This profile is deliberately smaller than the June 2026 one: the seven OpenAPI documents previously held for this institution described the DSpace 6 legacy /rest API, which is retired and now returns 404.'
 examples:
 - key_count: 2
-  name: University Of Edinburgh Datashare 401 Example
+  name: University of Edinburgh Datashare 401 Example
   slug: university-of-edinburgh-datashare-401-example
 - key_count: 2
-  name: University Of Edinburgh Datashare Collections Example
+  name: University of Edinburgh Datashare Collections Example
   slug: university-of-edinburgh-datashare-collections-example
 - key_count: 2
-  name: University Of Edinburgh Datashare Communities Example
+  name: University of Edinburgh Datashare Communities Example
   slug: university-of-edinburgh-datashare-communities-example
 - key_count: 2
-  name: University Of Edinburgh Datashare Root Example
+  name: University of Edinburgh Datashare Root Example
   slug: university-of-edinburgh-datashare-root-example
 - key_count: 2
-  name: University Of Edinburgh Eidf Package Show Example
+  name: University of Edinburgh Eidf Package Show Example
   slug: university-of-edinburgh-eidf-package-show-example
 - key_count: 2
-  name: University Of Edinburgh Era Communities Example
+  name: University of Edinburgh Era Communities Example
   slug: university-of-edinburgh-era-communities-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Edinburgh Finops
+  name: University of Edinburgh Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-edinburgh-finops
@@ -260,21 +271,21 @@ modified: '2026-08-19'
 name: University of Edinburgh
 nav: Providers
 network: true
-overview: 'University of Edinburgh publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including ELM — Edinburgh Language Models API, Catalogue API, OAI PMH API, and 5 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Scotland.
+overview: 'University of Edinburgh publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including ELM — Edinburgh Language Models API, Catalogue API, OAI PMH API, and 5 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Scotland.
 
 
   The University of Edinburgh catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Edinburgh''s developer surface includes documentation, GitHub presence, support, engineering blog, authentication, and 25 more developer resources.'
+  University of Edinburgh''s developer surface includes documentation, GitHub presence, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Edinburgh Plans Pricing
+- name: University of Edinburgh Plans Pricing
   plan_count: 2
   slug: university-of-edinburgh-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: University Of Edinburgh Rate Limits
+  name: University of Edinburgh Rate Limits
   slug: university-of-edinburgh-rate-limits
 rules:
 - authorship: derived
@@ -301,13 +312,30 @@ rules:
     warn: 4
   slug: university-of-edinburgh-rules
 scopes:
-- name: University Of Edinburgh Scopes
+- name: University of Edinburgh Scopes
   scope_count: 0
   slug: university-of-edinburgh-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.0
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 18.4
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.08
   coverage:
     artifact_dirs: 25
     catalog_earned: 51.0
@@ -315,14 +343,14 @@ score:
     catalog_gap: 64.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 53.8
+    contract_quality: 58.6
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +359,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -345,9 +379,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -355,11 +389,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-edinburgh/university-of-edinburgh-2026-06-20T200145.png
 security:
 - kind: authentication
-  name: University Of Edinburgh Authentication
+  name: University of Edinburgh Authentication
   slug: university-of-edinburgh-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Edinburgh Domain Security
+  name: University of Edinburgh Domain Security
   slug: university-of-edinburgh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-edinburgh

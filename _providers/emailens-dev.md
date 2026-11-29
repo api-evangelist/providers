@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Complete reference for the Emailens REST API, preview emails, manage API keys, audit domains, and create share links.
@@ -54,7 +58,7 @@ apis:
   description: 'emailens-dev API as documented publicly: 17 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: emailens-dev API
   slug: emailens-dev-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: operate
   href: https://artifacts.apis.io/emailens-dev/rate-limits/emailens-dev-rate-limits.yml
@@ -232,6 +236,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Emailens provides a SaaS platform that lets users preview how their HTML emails render across 21 major inboxes, including Gmail, Outlook, and dark mode variations, before sending. It offers a free forever tier and paid plans starting at $9/month, with tools for fixing broken CSS, testing email designs, and accessing an open‑source email CSS engine. The service includes comprehensive documentation, guides, a blog, and public APIs for integration, and its codebase is hosted on GitHub.
+finops:
+- has_sources: true
+  method: derived
+  name: emailens-dev Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: emailens-dev-finops
+  template: false
 image: https://emailens.dev/opengraph-image
 json_schemas:
 - name: PostApiDeliverabilityResponse
@@ -274,13 +286,13 @@ overview: 'emailens-dev is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
   emailens-dev''s developer surface includes CLI, authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, and 29 more developer resources.'
 plans:
-- name: Emailens Dev Plans Pricing
+- name: emailens-dev Plans Pricing
   plan_count: 3
   slug: emailens-dev-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 6
-  name: Emailens Dev Rate Limits
+  name: emailens-dev Rate Limits
   slug: emailens-dev-rate-limits
 rules:
 - authorship: generated
@@ -296,29 +308,46 @@ rules:
     warn: 1
   slug: emailens-dev-rules
 scopes:
-- name: Emailens Dev Scopes
+- name: emailens-dev Scopes
   scope_count: 0
   slug: emailens-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.7
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 53.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.65
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 86.8
+    artifact_dirs: 33
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 45.2
-    discoverability: 65.8
-    operational_transparency: 39.5
-  previous_composite: 57.8
+    contract_quality: 28.9
+    developer_ergonomics: 64.3
+    discoverability: 86.7
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.4
   provenance:
     conformance: derived
     contracts:
@@ -332,29 +361,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Emailens Dev Authentication
+  name: emailens-dev Authentication
   slug: emailens-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Emailens Dev Domain Security
+  name: emailens-dev Domain Security
   slug: emailens-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Emailens Dev Vulnerability Disclosure
+  name: emailens-dev Vulnerability Disclosure
   slug: emailens-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Emailens Dev Trust Center
+  name: emailens-dev Trust Center
   slug: emailens-dev-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: emailens-dev

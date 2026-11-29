@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 117
-  human_in_the_loop: 76
+  human_in_the_loop: 1
   name: Emburse Agentic Access
   operation_count: 213
   slug: emburse-agentic-access
-  summary_line: 213 operations · 117 acting · 76 human-in-the-loop
+  summary_line: 213 operations · 117 acting · 1 human-in-the-loop
 api_count: 13
 apis:
 - description: REST API for Emburse Professional (formerly Certify) supporting push/pull of users, departments, categories, expense reports, expense lines, receipt data, and invoices. Base URL is https://api.certify
@@ -186,6 +190,7 @@ apis:
   slug: emburse-members-api
 - baseURL: https://api.emburse.com/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Merchant Categories API from Emburse — 1 operation(s) for merchant categories.
   name: Emburse Merchant Categories API
   slug: emburse-merchant-categories-api
@@ -194,18 +199,18 @@ apis:
   description: Post payments
   name: Emburse Paid Expense Controller API
   slug: emburse-paid-expense-controller-api
-- baseURL: https://api.emburse.com/v1/
-  baseurl_source: declared
+- baseURL: http://hades.pool
+  baseurl_source: contract
   description: Person Controller v2
   name: Emburse Person Controller V2 API
   slug: emburse-person-controller-v2-api
-- baseURL: https://api.emburse.com/v1/
-  baseurl_source: declared
+- baseURL: http://hades.pool
+  baseurl_source: contract
   description: Person Controller v3
   name: Emburse Person Controller V3 API
   slug: emburse-person-controller-v3-api
-- baseURL: https://api.emburse.com/v1/
-  baseurl_source: declared
+- baseURL: http://hades.pool
+  baseurl_source: contract
   description: Person Web Services
   name: Emburse Person Controller V4 API
   slug: emburse-person-controller-v4-api
@@ -249,8 +254,8 @@ apis:
   description: Retrieve information concerning returned payments
   name: Emburse Returned Payments Controller API
   slug: emburse-returned-payments-controller-api
-- baseURL: https://api.emburse.com/v1/
-  baseurl_source: declared
+- baseURL: http://hades.pool
+  baseurl_source: contract
   description: Sap Person Controller
   name: Emburse Sap Person Controller API
   slug: emburse-sap-person-controller-api
@@ -269,8 +274,8 @@ apis:
   description: The Transactions API from Emburse — 2 operation(s) for transactions.
   name: Emburse Transactions API
   slug: emburse-transactions-api
-- baseURL: https://api.emburse.com/v1/
-  baseurl_source: declared
+- baseURL: http://hades.pool
+  baseurl_source: contract
   description: The /v1/contacts API from Emburse — 1 operation(s) for /v1/contacts.
   name: Emburse /v1/contacts API
   slug: emburse-v1-contacts-api
@@ -551,7 +556,7 @@ modified: '2026-09-16'
 name: Emburse
 nav: Providers
 network: true
-overview: 'Emburse publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Allocation API Controller V 1 API, Allocation API Controller V 2 API, and 45 more. Tagged areas include Expense Management, AP Automation, Corporate Cards, Virtual Cards, and Receipt Capture.
+overview: 'Emburse publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts API, Allocation API Controller V 1 API, Allocation API Controller V 2 API, and 45 more. Tagged areas include Expense Management, AP Automation, Corporate Cards, Virtual Cards, and Receipt Capture.
 
 
   The Emburse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -562,7 +567,7 @@ plans:
 - name: Emburse Plans Pricing
   plan_count: 7
   slug: emburse-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Emburse Rate Limits
@@ -581,9 +586,26 @@ rules:
   slug: emburse-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.3
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 19.5
+      score: 20.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 35.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.08
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
@@ -591,19 +613,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 53.8
+    contract_quality: 63.2
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 35.3
+    discoverability: 78.6
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 89.1
-      derived: 5
-      marker_coverage: 10.9
+      derived: 0
+      marker_coverage: 0.0
       total: 46
   regulatory:
     applies: true
@@ -611,8 +639,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

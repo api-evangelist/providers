@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The production GraphQL API behind the Wellth member mobile app and the Wellth internal dashboard. Confirmed live at https://api.wellthapp.com/graphql: the endpoint is an Apollo Server deployment (stac'
@@ -115,6 +119,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wellth-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/wellth/terms/wellth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wellth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wellth/privacy/wellth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wellth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wellth/compliance/wellth-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wellth-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wellth/eligibility/wellth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wellth-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wellth/data-license/wellth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wellth-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: Wellth runs a real production GraphQL API at api.wellthapp.com/graphql — its own status page lists a "Wellth API" component — but Apollo Server introspection is disabled in production (INTROSPECTION_DISABLED), there is no developer portal or reference documentation anywhere on wellthapp.com, and every other path on the API host answers 200 with the plain-text stub "Please use the /graphql route for access to useful data", so no schema, operation list or auth model can be read by any anonymous machine.
@@ -140,13 +169,24 @@ network: true
 overview: 'Wellth is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Digital Health, and Medication Adherence.
 
 
-  Wellth''s developer surface includes engineering blog, support, and 14 more developer resources.'
-random_paper: 8
+  Wellth''s developer surface includes engineering blog, support, and 19 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 19.4
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 20.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.06
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -154,13 +194,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 19.4
+    operational_transparency: 19.0
+  previous_composite: 21.1
   provenance:
     conformance: first-party
   regulatory:
@@ -174,9 +214,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

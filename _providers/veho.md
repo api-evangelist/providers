@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -52,41 +56,136 @@ apis:
   baseurl_source: declared
   description: Labels
   name: Veho Labels API
+  phrasing_intents:
+  - id: getPackageLabel
+    intent: Download a package shipping label
+    question: Can I download the shipping label for a package?
+  phrasing_ops: 1
   slug: veho-labels-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
   description: Manifests
   name: Veho Manifests API
+  phrasing_intents:
+  - id: postManifestsAsync
+    intent: Notify Veho to inject packages on a date
+    question: How do I tell Veho to inject packages on a specific date?
+  - id: postManifestsSync
+    intent: Set packages' dispatch date
+    question: How do I set the dispatch date on packages I already have?
+  phrasing_ops: 2
   slug: veho-manifests-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
   description: Merchants
   name: Veho Merchants API
+  phrasing_intents:
+  - id: createMerchants
+    intent: Create a merchant for my 3PL account
+    question: How do I register a new merchant I ship for on behalf of?
+  - id: getMerchants
+    intent: List merchants on my account
+    question: Which merchants are registered under my 3PL account?
+  - id: updateMerchants
+    intent: Update a merchant on my account
+    question: Can I change the name of a merchant I already registered?
+  - id: deleteMerchant
+    intent: Delete a merchant from my account
+    question: How do I remove a merchant I no longer ship for?
+  phrasing_ops: 4
   slug: veho-merchants-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
   description: Orders
   name: Veho Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order to ship
+    question: How do I tell Veho about a package I've fulfilled so it can print a shipping label?
+  - id: findOrders
+    intent: Find an order by external ID
+    question: How do I look up an order I created earlier using my own order ID?
+  - id: getOrderById
+    intent: Get an order and its packages
+    question: How do I see the packages and tracking for an order?
+  - id: updateOrder
+    intent: Update an order's delivery instructions
+    question: Can I change the delivery instructions on an order after it's created?
+  - id: cancelOrder
+    intent: Cancel an order by ID
+    question: How do I cancel an order I no longer need to ship?
+  - id: cancelOrderById
+    intent: Cancel an order by barcode
+    question: Can I cancel an order using its barcode instead of its order ID?
+  phrasing_ops: 6
   slug: veho-orders-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
   description: Packages
   name: Veho Packages API
+  phrasing_intents:
+  - id: getPackageById
+    intent: Get a package's details by ID
+    question: How do I see all the details of a package I already created?
+  - id: getPackageTrackingInformation
+    intent: Track a package by any identifier
+    question: How do I track a package when I only have its barcode or external ID?
+  - id: getPackagesByBarcode
+    intent: Get packages by barcode
+    question: How do I find the package that has a particular barcode?
+  phrasing_ops: 3
   slug: veho-packages-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
   description: Quotes
   name: Veho Quotes API
+  phrasing_intents:
+  - id: createSimpleQuote
+    intent: Get a rate and transit time for a package
+    question: How much will it cost to ship a package from one zip to another?
+  phrasing_ops: 1
   slug: veho-quotes-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
   description: Webhooks
   name: Veho Webhooks API
+  phrasing_intents:
+  - id: getWebhookConfigurations
+    intent: List webhook configurations
+    question: Which webhook endpoints are set up for my account?
+  - id: addWebhookConfiguration
+    intent: Add a webhook endpoint
+    question: How do I get package events pushed to my own endpoint?
+  - id: findWebhookConfigurationById
+    intent: Get a webhook configuration
+    question: What endpoint and events does one webhook configuration use?
+  - id: updateWebhookConfigurationById
+    intent: Update a webhook configuration
+    question: How do I change the endpoint of an existing webhook?
+  - id: deleteWebhookConfigurationById
+    intent: Delete a webhook configuration
+    question: How do I stop a webhook from receiving events?
+  - id: getWebhookEvents
+    intent: List webhook events
+    question: Which webhook events failed to reach my endpoint?
+  - id: getWebhookEventsById
+    intent: Get a webhook event
+    question: What happened in a specific webhook event?
+  - id: replayWebhookEvents
+    intent: Replay failed webhook events
+    question: How do I resend webhook events that failed to deliver?
+  phrasing_ops: 8
   slug: veho-webhooks-api
 - baseURL: https://api.shipveho.com/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Serviceable Zips
   name: Veho Zips API
+  phrasing_intents:
+  - id: getServiceableZips
+    intent: List ZIP codes Veho ships to
+    question: Which ZIP codes can I ship to with Veho?
+  phrasing_ops: 1
   slug: veho-zips-api
 artifact_total: 36
 asyncapis:
@@ -272,6 +371,16 @@ common:
   title: ''
   type: Authentication
   url: authentication/veho-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/veho/compliance/veho-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/veho-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/veho/privacy/veho-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/veho-privacy-policy.yml
 created: '2026-07-17'
 description: Veho is a US last-mile delivery and returns carrier built for e-commerce brands, pairing a crowdsourced driver network with purpose-built logistics software. The Veho API (Version 2) is a REST/JSON API for shippers and 3PLs to create delivery orders, manage packages and shipping labels (PDF/PNG/ZPL), quote rates, check serviceable ZIP codes, manage merchants under a client account, and subscribe to 22 package milestone webhook event types, with a full sandbox environment and bulk manifest uploads over S3 or SFTP.
 image: https://cdn.prod.website-files.com/64a643946cb644441bae82c9/64a652f0e51e8362078cfd2e_Group%2055.svg
@@ -305,14 +414,14 @@ modified: '2026-07-21'
 name: Veho
 nav: Providers
 network: true
-overview: 'Veho publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Labels API, Manifests API, Merchants API, and 5 more. Tagged areas include Company, Logistics, Shipping, Last Mile Delivery, and Package Tracking.
+overview: 'Veho publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Labels API, Manifests API, Merchants API, and 5 more. Tagged areas include Company, Logistics, Shipping, Last Mile Delivery, and Package Tracking.
 
 
   The Veho catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Veho''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, sandbox, and 26 more developer resources.'
-random_paper: 2
+  Veho''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, sandbox, and 28 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -328,9 +437,26 @@ rules:
   slug: veho-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.21
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -338,13 +464,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 63.4
+    contract_quality: 64.9
     developer_ergonomics: 66.1
     discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 57.8
+    operational_transparency: 42.9
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -361,8 +487,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

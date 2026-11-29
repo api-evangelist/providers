@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,13 +38,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 11.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/neoninnovationlab-com/mcp/neoninnovationlab-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/neoninnovationlab-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/neoninnovationlab-com/plans/neoninnovationlab-com-plans-pricing.yml
   title: ''
@@ -106,6 +115,21 @@ common:
   title: ''
   type: Support
   url: https://neoninnovationlab.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/neoninnovationlab-com/terms/neoninnovationlab-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neoninnovationlab-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neoninnovationlab-com/privacy/neoninnovationlab-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neoninnovationlab-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/neoninnovationlab-com/eligibility/neoninnovationlab-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neoninnovationlab-com-eligibility.yml
 coverage:
   checked: '2026-10-29'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable spec found at standard endpoints on the provider's hosts.
@@ -125,29 +149,40 @@ network: true
 overview: 'neoninnovationlab-com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software Development, Mobile App, AI Tools, and United Arab Emirates.
 
 
-  neoninnovationlab-com''s developer surface includes sandbox, engineering blog, support, and 11 more developer resources.'
+  neoninnovationlab-com''s developer surface includes sandbox, engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Neoninnovationlab Com Plans Pricing
+- name: neoninnovationlab-com Plans Pricing
   plan_count: 14
   slug: neoninnovationlab-com-plans-pricing
 random_paper: 8
 score:
   band: emerging
-  composite: 18.0
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 21.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.53
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 55.4
+    developer_ergonomics: 14.3
+    discoverability: 58.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -163,18 +198,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 22.6
+  previous_composite: 21.5
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,11 +218,11 @@ score:
 screenshot: https://apis.io/screenshots/neoninnovationlab-com/neoninnovationlab-com-2026-11-03T140101.png
 security:
 - kind: domain-security
-  name: Neoninnovationlab Com Domain Security
+  name: neoninnovationlab-com Domain Security
   slug: neoninnovationlab-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Neoninnovationlab Com Trust Center
+  name: neoninnovationlab-com Trust Center
   slug: neoninnovationlab-com-trust-center
   summary_line: SOC 2, GDPR
 slug: neoninnovationlab-com

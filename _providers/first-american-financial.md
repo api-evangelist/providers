@@ -18,26 +18,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 18
 apis:
 - baseURL: https://settlement.stageapi.firstam.com
@@ -45,28 +49,28 @@ apis:
   description: The Employees API from First American Financial — 2 operation(s) for employees.
   name: First American Financial Employees API
   slug: first-american-financial-employees-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api-w2.firstam.io/v1
+  baseurl_source: contract
   description: The Get NMLS data by NMLS ID API from First American Financial — 3 operation(s) for get nmls data by nmls id.
   name: First American Financial Get NMLS data by NMLS ID API
   slug: first-american-financial-get-nmls-data-by-nmls-id-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api-w2.firstam.io/v1
+  baseurl_source: contract
   description: The Get Response API from First American Financial — 9 operation(s) for get response.
   name: First American Financial Get Response API
   slug: first-american-financial-get-response-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The GetIdentityResponseBase API from First American Financial — 1 operation(s) for getidentityresponsebase.
   name: First American Financial Get Identity Response Base API
   slug: first-american-financial-getidentityresponsebase-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api-w2.firstam.io/v1
+  baseurl_source: contract
   description: The GetOwnershipResponse API from First American Financial — 8 operation(s) for getownershipresponse.
   name: First American Financial Get Ownership Response API
   slug: first-american-financial-getownershipresponse-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The GetReversePhoneResponse API from First American Financial — 1 operation(s) for getreversephoneresponse.
   name: First American Financial Get Reverse Phone Response API
   slug: first-american-financial-getreversephoneresponse-api
@@ -80,8 +84,8 @@ apis:
   description: The Offices API from First American Financial — 1 operation(s) for offices.
   name: First American Financial Offices API
   slug: first-american-financial-offices-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1/clearsearch
+  baseurl_source: contract
   description: The order API from First American Financial — 1 operation(s) for order.
   name: First American Financial Order API
   slug: first-american-financial-order-api
@@ -90,63 +94,63 @@ apis:
   description: The Orders API from First American Financial — 4 operation(s) for orders.
   name: First American Financial Orders API
   slug: first-american-financial-orders-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1/clearsearch
+  baseurl_source: contract
   description: The report API from First American Financial — 1 operation(s) for report.
   name: First American Financial Report API
   slug: first-american-financial-report-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The Request API from First American Financial — 21 operation(s) for request.
   name: First American Financial Request API
   slug: first-american-financial-request-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The Request FEMA API from First American Financial — 1 operation(s) for request fema.
   name: First American Financial Request FEMA API
   slug: first-american-financial-request-fema-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The Request Listing Data API from First American Financial — 3 operation(s) for request listing data.
   name: First American Financial Request Listing Data API
   slug: first-american-financial-request-listing-data-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://solutions.dgw.firstam.io/v1
+  baseurl_source: contract
   description: The Request Occupancy API from First American Financial — 3 operation(s) for request occupancy.
   name: First American Financial Request Occupancy API
   slug: first-american-financial-request-occupancy-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The Request Property API from First American Financial — 3 operation(s) for request property.
   name: First American Financial Request Property API
   slug: first-american-financial-request-property-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The Request Property HOA API from First American Financial — 1 operation(s) for request property hoa.
   name: First American Financial Request Property HOA API
   slug: first-american-financial-request-property-hoa-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The RequestIdentity API from First American Financial — 4 operation(s) for requestidentity.
   name: First American Financial Request Identity API
   slug: first-american-financial-requestidentity-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api-w2.firstam.io/v1
+  baseurl_source: contract
   description: The RequestOwnership API from First American Financial — 8 operation(s) for requestownership.
   name: First American Financial Request Ownership API
   slug: first-american-financial-requestownership-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1
+  baseurl_source: contract
   description: The RequestReversePhone API from First American Financial — 1 operation(s) for requestreversephone.
   name: First American Financial Request Reverse Phone API
   slug: first-american-financial-requestreversephone-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api-w2.firstam.io/v1
+  baseurl_source: contract
   description: The Search NMLS data API from First American Financial — 3 operation(s) for search nmls data.
   name: First American Financial Search NMLS data API
   slug: first-american-financial-search-nmls-data-api
-- baseURL: https://settlement.stageapi.firstam.com
-  baseurl_source: declared
+- baseURL: https://api.firstam.io/v1/clearsearch
+  baseurl_source: contract
   description: The status API from First American Financial — 1 operation(s) for status.
   name: First American Financial Status API
   slug: first-american-financial-status-api
@@ -374,6 +378,26 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/first-american-financial-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/first-american-financial/terms/first-american-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/first-american-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/first-american-financial/privacy/first-american-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/first-american-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/first-american-financial/eligibility/first-american-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/first-american-financial-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/first-american-financial/data-license/first-american-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/first-american-financial-data-license.yml
 created: '2025-03-01'
 description: 'First American Financial Corporation (NYSE: FAF) is a leading provider of title insurance, settlement services, property data and risk solutions for real estate and mortgage transactions, and one of the largest title insurance underwriters in the United States. Its public API surface is the Digital Gateway (developer.firstam.io), a 3scale-managed developer portal operated by First American Mortgage Solutions and First American Data & Analytics, which publishes 16 machine-readable specifications covering 93 operations: title and escrow order management with a 21-event webhook catalogue, nationwide property and ownership data, occupancy, identity and SSN verification, bankruptcy, IRS 4506-C tax transcripts, reverse phone and address search, SCRA military-service checks, liens and judgments in separate FCRA and non-FCRA contracts, OFAC and agency watchlist screening, and NMLS license verification. A second, separate request-access portal at developer.firstam.com fronts the same
   title and settlement integration. Access to every API is approval-gated: an administrator reviews each account, credentials are issued per App as an App ID and App Key pair, and production access additionally requires the First American relationship team and may require a contract or SOW.'
@@ -391,13 +415,13 @@ modified: '2026-09-09'
 name: First American Financial
 nav: Providers
 network: true
-overview: 'First American Financial publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Employees API, Get NMLS data by NMLS ID API, Get Response API, and 20 more. Tagged areas include Title Insurance, Real Estate, Settlement Services, Financial Services, and Mortgage.
+overview: 'First American Financial publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Employees API, Get NMLS data by NMLS ID API, Get Response API, and 20 more. Tagged areas include Title Insurance, Real Estate, Settlement Services, Financial Services, and Mortgage.
 
 
   The First American Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  First American Financial''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 38 more developer resources.'
+  First American Financial''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 42 more developer resources.'
 plans:
 - name: First American Financial Plans Pricing
   plan_count: 0
@@ -418,7 +442,7 @@ press:
 - date: ''
   title: Patents for artificial intelligence-driven analysis of property ...
   url: https://www.firstam.com/news/2021/faf-patents-ai-automated-title-production-20211201.html
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: First American Financial Rate Limits
@@ -438,9 +462,26 @@ rules:
   slug: first-american-financial-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 16.6
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.84
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -448,18 +489,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 51.7
+    contract_quality: 53.4
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.8
   provenance:
     conformance: derived
     contracts:
@@ -474,9 +521,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

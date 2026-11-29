@@ -17,16 +17,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Bearer-token cloud service backing the Deltakit SDK. Exposes the compute-heavy and proprietary parts of the QEC workflow that do not run locally: leakage noise generation and simulation, decoding with'
@@ -182,6 +186,21 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://www.hiive.com/securities/riverlane-stock
+- group: commercial
+  href: https://artifacts.apis.io/riverlane/terms/riverlane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riverlane-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riverlane/privacy/riverlane-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riverlane-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/riverlane/data-license/riverlane-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riverlane-data-license.yml
 created: '2026-08-05'
 description: 'Riverlane is a Cambridge (UK) quantum computing company building the quantum error correction (QEC) stack. Its two product lines are Deltaflow — a real-time QEC system covering qubit data readout, decoding, logical operations and orchestration, running error correction on up to 250 physical qubits with the proprietary Local Clustering Decoder — and Deltakit, an Apache-2.0 open-source Python SDK for designing, generating, simulating, decoding and analysing QEC experiments. The public developer surface is the Deltakit cloud service at https://deltakit.riverlane.com/proxy, a bearer-token API with two coexisting versions: a GraphQL endpoint (/api/graphql, API v1) and an asynchronous task REST API (/api/v2/tasks/add|get|kill, API v2). Both front Riverlane''s proprietary decoders (Ambiguity Clustering, Local Clustering, Collision Clustering), leakage-aware decoding and simulation, iSWAP native-gate circuit generation, and stability-experiment generation. Riverlane publishes no OpenAPI
   or AsyncAPI document; the machine-readable contract is the open-source client library at github.com/Deltakit/deltakit, which is where every endpoint recorded in this profile was read from.'
@@ -194,13 +213,29 @@ network: true
 overview: 'Riverlane is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Quantum Computing, Quantum Error Correction, Decoder, Scientific Computing, and Python SDK.
 
 
-  Riverlane''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 24 more developer resources.'
-random_paper: 8
+  Riverlane''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 27 more developer resources.'
+random_paper: 6
 score:
   band: thin
-  composite: 33.4
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: base
+      contribution: 3.58
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 29.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.5
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -208,16 +243,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 33.4
+  previous_composite: 34.5
   provenance:
     conformance: derived
   regulatory:
@@ -226,8 +261,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

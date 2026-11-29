@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 2
-  name: Cipherowl Agentic Access
+  name: CipherOwl Agentic Access
   operation_count: 16
   slug: cipherowl-agentic-access
   summary_line: 16 operations · 4 acting · 2 human-in-the-loop
@@ -237,12 +241,42 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/cipherowl-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/cipherowl/terms/cipherowl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cipherowl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cipherowl/privacy/cipherowl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cipherowl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cipherowl/compliance/cipherowl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cipherowl-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cipherowl/eligibility/cipherowl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cipherowl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cipherowl/ai-preferences/cipherowl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cipherowl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cipherowl/data-license/cipherowl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cipherowl-data-license.yml
 created: '2026-07-17'
 description: 'CipherOwl provides AI-powered security and compliance for institutional stablecoins and digital assets. Its Screening, Risk & Reporting (SRR) API turns a blockchain address into a compliance decision: real-time sanctions and risk screening, deterministic 0-100 risk scoring, categorized risk breakdowns, path-level exposure evidence (including cross-chain), and analyst-ready risk assessment, SAR, and risk-flow-graph reports across Bitcoin, EVM, Tron, Solana, XRP and more. The platform also offers an Onchain balance service and a Private Data override service, an OwlTrace research experience, a Strix AI investigation agent, and a first-party CLI (cipherowl-sr3) that doubles as a Model Context Protocol server. Authentication is OAuth 2.0 client-credentials.'
 finops:
 - has_sources: true
   method: derived
-  name: Cipherowl Finops
+  name: CipherOwl Finops
   primary_unit: credits
   service_category: ''
   slug: cipherowl-finops
@@ -257,21 +291,21 @@ modified: '2026-09-16'
 name: CipherOwl
 nav: Providers
 network: true
-overview: 'CipherOwl publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Onchain Service API, Private Data API, and SRR API. Tagged areas include Blockchain, Compliance, Cryptocurrency, Security, and Risk Management.
+overview: 'CipherOwl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Onchain Service API, Private Data API, and SRR API. Tagged areas include Blockchain, Compliance, Cryptocurrency, Security, and Risk Management.
 
 
   The CipherOwl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CipherOwl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  CipherOwl''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
 plans:
-- name: Cipherowl Plans Pricing
+- name: CipherOwl Plans Pricing
   plan_count: 5
   slug: cipherowl-plans-pricing
-- name: Cipherowl Price Estimates
+- name: CipherOwl Price Estimates
   plan_count: 0
   slug: cipherowl-price-estimates
-random_paper: 13
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -286,24 +320,41 @@ rules:
     warn: 4
   slug: cipherowl-rules
 score:
-  band: strong
-  composite: 65.1
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 45.9
+    contract_quality: 51.8
     developer_ergonomics: 55.4
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 64.4
+    operational_transparency: 42.9
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -320,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,19 +380,19 @@ score:
 screenshot: https://apis.io/screenshots/cipherowl/cipherowl-2026-07-25T205400.png
 security:
 - kind: authentication
-  name: Cipherowl Authentication
+  name: CipherOwl Authentication
   slug: cipherowl-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cipherowl Domain Security
+  name: CipherOwl Domain Security
   slug: cipherowl-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Cipherowl Vulnerability Disclosure
+  name: CipherOwl Vulnerability Disclosure
   slug: cipherowl-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cipherowl Trust Center
+  name: CipherOwl Trust Center
   slug: cipherowl-trust-center
   summary_line: SOC 2 Type II
 skill_count: 4

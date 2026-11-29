@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the MOMA Therapeutics website at momatx.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate '
@@ -173,6 +177,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/moma-therapeutics/terms/moma-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moma-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moma-therapeutics/privacy/moma-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moma-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moma-therapeutics/eligibility/moma-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moma-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/moma-therapeutics/data-license/moma-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moma-therapeutics-data-license.yml
 created: '2026-08-26'
 description: 'MOMA Therapeutics is a Cambridge, Massachusetts drug-discovery company founded in 2020 that builds precision medicines against molecular machines — the highly dynamic proteins that convert chemical energy stored in cells into regulatory work such as protein transport, DNA repair and degradation, and whose constant conformational shape-shifting has historically made them undruggable. Its proprietary KNOMATIC platform combines advanced structural frameworks and functional-genomics target validation with high-throughput fragment and DNA-encoded-library screening, CRISPR gene editing, artificial intelligence for detecting dynamic conformational patterns, and machine-learning lead optimisation, all built against a continually expanding structure-function knowledge base. The company launched in April 2020 with an $86 million Series A led by Third Rock Ventures, added a $150 million Series B in May 2022, and has taken two wholly owned oncology assets into the clinic: MOMA-313, a selective
   inhibitor of the polymerase theta (Polθ) helicase domain for homologous- recombination-deficient tumours, which entered Phase 1 in August 2024; and MOMA-341, a potent and selective WRN helicase inhibitor for microsatellite-unstable and TA-repeat-expanded tumours, which dosed its first Phase 1 patient in July 2025. It also runs a five-year discovery collaboration with Roche announced in January 2024, an oncology collaboration and licence agreement with Bayer signed in October 2024, and an exclusive licence for a selective PARP1 inhibitor announced in January 2025. MOMA Therapeutics runs no developer program and publishes no product API, developer portal, API reference or machine-readable specification. The only machine-readable surface reachable without credentials is the WordPress REST content API behind momatx.com, catalogued here.'
@@ -185,35 +209,46 @@ network: true
 overview: 'MOMA Therapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Drug Discovery, and Oncology.
 
 
-  MOMA Therapeutics'' developer surface includes product news, engineering blog, YouTube channel, authentication, and 24 more developer resources.'
+  MOMA Therapeutics'' developer surface includes product news, engineering blog, YouTube channel, authentication, and 28 more developer resources.'
 plans:
-- name: Moma Therapeutics Plans Pricing
+- name: MOMA Therapeutics Plans Pricing
   plan_count: 0
   slug: moma-therapeutics-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Moma Therapeutics Rate Limits
+  name: MOMA Therapeutics Rate Limits
   slug: moma-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 17.3
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.29
+      facet: regulatory
+      mean: 12.1
+      score: 14.0
+      weight: 0.15
+    base: 19.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.44
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 20.8
-    discoverability: 58.0
+    developer_ergonomics: 25.6
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 18.3
+  previous_composite: 19.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -223,9 +258,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -234,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/moma-therapeutics/moma-therapeutics-2026-09-02T150619.png
 security:
 - kind: authentication
-  name: Moma Therapeutics Authentication
+  name: MOMA Therapeutics Authentication
   slug: moma-therapeutics-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Moma Therapeutics Domain Security
+  name: MOMA Therapeutics Domain Security
   slug: moma-therapeutics-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
@@ -260,6 +295,6 @@ tags:
 - Life Sciences
 - Structural Biology
 - Machine Learning
-- content-api
+- Content API
 website: https://momatx.com/
 ---

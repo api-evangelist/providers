@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 229
+- acting_count: 228
   human_in_the_loop: 2
   name: 1Fort Agentic Access
   operation_count: 574
   slug: 1fort-agentic-access
-  summary_line: 574 operations · 229 acting · 2 human-in-the-loop
+  summary_line: 574 operations · 228 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.1fort.com/apis/
@@ -940,6 +944,31 @@ common:
   title: ''
   type: Partners
   url: https://1fort.ai/partners
+- group: commercial
+  href: https://artifacts.apis.io/1fort/terms/1fort-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1fort-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1fort/privacy/1fort-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1fort-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1fort/eligibility/1fort-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1fort-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/1fort/ai-preferences/1fort-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/1fort-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/1fort/data-license/1fort-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/1fort-data-license.yml
 created: '2026-08-05'
 description: 1Fort is a New York City based insurtech platform that automates the commercial insurance workflow for brokers and agencies. Its AI "copilot" autofills submissions across 300+ coverages, quotes direct and wholesale markets, generates white-labeled proposals with side-by-side coverage comparisons and cross-sell recommendations, then processes binders, invoicing, premium finance, payments and payables through to ongoing policy servicing. Coverage lines span cyber, technology errors and omissions, professional liability, management liability, general liability and workers compensation. The platform runs on AWS, holds SOC 2 Type II, HIPAA and CCPA attestations, and exposes a large REST API at api.1fort.com whose Swagger 2.0 definition is published publicly at /api-docs — 574 operations across broker, application, quote, market, billing, checkout, storefront and Email AI Agent surfaces, plus inbound webhook receivers for Stripe, Ascend, Herald, Gmail and Office 365.
 finops:
@@ -956,13 +985,13 @@ modified: '2026-08-05'
 name: 1Fort
 nav: Providers
 network: true
-overview: '1Fort publishes 89 API contracts indexed on the [APIs.io](https://apis.io/) network, including agent_runtime (v2) API, Analytics API, application: applications API, and 86 more. Tagged areas include Insurance, Insurtech, Commercial Insurance, Cyber Insurance, and Insurance Broker.
+overview: '1Fort publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 89 APIs, including agent_runtime (v2) API, Analytics API, application: applications API, and 86 more. Tagged areas include Insurance, Insurtech, Commercial Insurance, Cyber Insurance, and Insurance Broker.
 
 
   The 1Fort catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  1Fort''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 31 more developer resources.'
+  1Fort''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 36 more developer resources.'
 plans:
 - name: 1Fort Plans Pricing
   plan_count: 6
@@ -970,7 +999,7 @@ plans:
 - name: 1Fort Price Estimates
   plan_count: 0
   slug: 1fort-price-estimates
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 4
   name: 1Fort Rate Limits
@@ -989,10 +1018,27 @@ rules:
     warn: 13
   slug: 1fort-rules
 score:
-  band: exemplar
-  composite: 67.8
+  band: strong
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.93
+      facet: regulatory
+      mean: 16.6
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 57.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.28
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -1000,13 +1046,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
     contract_quality: 56.7
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 67.8
+    operational_transparency: 45.2
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1023,8 +1069,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1066,7 +1112,7 @@ tags:
 - Insurance Broker
 - Quoting
 - Policy Management
-- premium-finance
+- Premium Finance
 - Payments
 - Workflow Automation
 - Artificial Intelligence

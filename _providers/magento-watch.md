@@ -17,30 +17,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Magento Watch Agentic Access
+  name: magento-watch Agentic Access
   operation_count: 22
   slug: magento-watch-agentic-access
   summary_line: 22 operations
@@ -51,21 +55,25 @@ apis:
   slug: magento-lifecycle-api
 - baseURL: https://magento.watch
   baseurl_source: declared
+  conformant_ops: 1
   description: Service metadata
   name: magento-watch Meta API
   slug: magento-watch-meta-api
 - baseURL: https://magento.watch
   baseurl_source: declared
+  conformant_ops: 2
   description: Adobe Quality Patches Tool patches with resolved applicability
   name: magento-watch Patches API
   slug: magento-watch-patches-api
 - baseURL: https://magento.watch
   baseurl_source: declared
+  conformant_ops: 2
   description: Security bulletin lookups
   name: magento-watch Security API
   slug: magento-watch-security-api
 - baseURL: https://magento.watch
   baseurl_source: declared
+  conformant_ops: 2
   description: Community fixes merged upstream, not yet in a release line; not Adobe Quality Patches
   name: magento-watch Upstream Fixes API
   slug: magento-watch-upstream-fixes-api
@@ -171,14 +179,14 @@ modified: '2026-10-30'
 name: magento-watch
 nav: Providers
 network: true
-overview: 'magento-watch publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Meta API, Patches API, Security API, and 3 more. Tagged areas include Company, Magento, Lifecycle, and Open Source.
+overview: 'magento-watch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Meta API, Patches API, Security API, and 3 more. Tagged areas include Company, Magento, Lifecycle, and Open Source.
 
 
   The magento-watch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   magento-watch''s developer surface includes changelog and 16 more developer resources.'
-random_paper: 7
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -193,24 +201,35 @@ rules:
     warn: 1
   slug: magento-watch-rules
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 28.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.2
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 48.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.3
-    catalog_max: 115.0
+    catalog_gap: 51.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.9
+    contract_quality: 62.9
     developer_ergonomics: 0.0
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 26.9
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -226,21 +245,21 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/magento-watch/magento-watch-2026-11-03T135217.png
 security:
 - kind: domain-security
-  name: Magento Watch Domain Security
+  name: magento-watch Domain Security
   slug: magento-watch-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Magento Watch Vulnerability Disclosure
+  name: magento-watch Vulnerability Disclosure
   slug: magento-watch-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: magento-watch

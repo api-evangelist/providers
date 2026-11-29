@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 47.3
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 60
-  human_in_the_loop: 2
-  name: Luniumpay Com Agentic Access
-  operation_count: 144
+- acting_count: 30
+  human_in_the_loop: 1
+  name: luniumpay-com Agentic Access
+  operation_count: 72
   slug: luniumpay-com-agentic-access
-  summary_line: 144 operations · 60 acting · 2 human-in-the-loop
+  summary_line: 72 operations · 30 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.luniumpay.com
@@ -81,6 +85,7 @@ apis:
   slug: luniumpay-com-comiss-o-sub-fee-api
 - baseURL: https://api.luniumpay.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Chave, limites e uso.
   name: luniumpay-com Conta API
   slug: luniumpay-com-conta-api
@@ -96,21 +101,25 @@ apis:
   slug: luniumpay-com-keys-api
 - baseURL: https://api.luniumpay.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Como um agente descobre a Lunium e o que ela faz, sem falar com ninguem.
   name: luniumpay-com Mesh · Discovery API
   slug: luniumpay-com-mesh-discovery-api
 - baseURL: https://api.luniumpay.com
   baseurl_source: declared
+  conformant_ops: 2
   description: 0,10 % sobre volume liquidado de quem voce trouxe. Nada por cadastro.
   name: luniumpay-com Mesh · Economy API
   slug: luniumpay-com-mesh-economy-api
 - baseURL: https://api.luniumpay.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Cadastro de agente, credencial e ciclo de vida ate producao.
   name: luniumpay-com Mesh · Identity API
   slug: luniumpay-com-mesh-identity-api
 - baseURL: https://api.luniumpay.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Linhagem provada, grafo de indicacoes e volume de rede.
   name: luniumpay-com Mesh · Network API
   slug: luniumpay-com-mesh-network-api
@@ -144,12 +153,17 @@ apis:
   description: The Webhooks API from luniumpay-com — 3 operation(s) for webhooks.
   name: luniumpay-com Webhooks API
   slug: luniumpay-com-webhooks-api
-artifact_total: 37
+artifact_total: 56
 asyncapis:
 - description: ''
   name: Luniumpay Com Webhooks
   slug: luniumpay-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/luniumpay-com/capabilities/luniumpay-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/luniumpay-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/luniumpay-com/agentic-access/luniumpay-com-agentic-access.yml
   title: ''
@@ -255,24 +269,81 @@ created: '2026-10-30'
 description: LuniumPay provides a comprehensive API for Pix payments, stablecoin transfers, and on‑ramp/off‑ramp services. It targets fintechs, e‑commerce platforms, and international traders, offering solutions for payments, settlements, and compliance. The platform includes detailed documentation, sandbox environments, and AI‑assisted integration guides, supporting multiple languages and currencies.
 image: https://luniumpay.com/assets/logo.png
 json_schemas:
+- name: AgentIdentity
+  property_count: 10
+  slug: luniumpay-com-agent-identity
+- name: AgentNetwork
+  property_count: 14
+  slug: luniumpay-com-agent-network
+- name: AgentRegistration
+  property_count: 6
+  slug: luniumpay-com-agent-registration
+- name: CarteiraUsdt
+  property_count: 13
+  slug: luniumpay-com-carteira-usdt
 - name: CashOut
   property_count: 45
   slug: luniumpay-com-cash-out
 - name: CatalogoCompra
   property_count: 6
   slug: luniumpay-com-catalogo-compra
+- name: Catalogo
+  property_count: 4
+  slug: luniumpay-com-catalogo
 - name: ChaveMe
   property_count: 8
   slug: luniumpay-com-chave-me
 - name: Cobranca
   property_count: 32
   slug: luniumpay-com-cobranca
+- name: CotacaoPixCarteira
+  property_count: 15
+  slug: luniumpay-com-cotacao-pix-carteira
+- name: CotacaoSaqueCriptoCarteira
+  property_count: 15
+  slug: luniumpay-com-cotacao-saque-cripto-carteira
+- name: DepositoCarteira
+  property_count: 15
+  slug: luniumpay-com-deposito-carteira
+- name: EntregaWebhook
+  property_count: 10
+  slug: luniumpay-com-entrega-webhook
+- name: Mandate
+  property_count: 3
+  slug: luniumpay-com-mandate
+- name: MeshDiscovery
+  property_count: 10
+  slug: luniumpay-com-mesh-discovery
+- name: MeshEconomyPolicy
+  property_count: 7
+  slug: luniumpay-com-mesh-economy-policy
+- name: PagamentoCarteira
+  property_count: 20
+  slug: luniumpay-com-pagamento-carteira
 - name: Payout
   property_count: 24
   slug: luniumpay-com-payout
+- name: ProductionActivation
+  property_count: 9
+  slug: luniumpay-com-production-activation
+- name: ReferralAttestation
+  property_count: 7
+  slug: luniumpay-com-referral-attestation
+- name: RewardBalance
+  property_count: 12
+  slug: luniumpay-com-reward-balance
+- name: SaqueCriptoCarteira
+  property_count: 25
+  slug: luniumpay-com-saque-cripto-carteira
+- name: SettlementConfiguration
+  property_count: 1
+  slug: luniumpay-com-settlement-configuration
 - name: StatusCobranca
   property_count: 41
   slug: luniumpay-com-status-cobranca
+- name: TitularPix
+  property_count: 15
+  slug: luniumpay-com-titular-pix
 jsonld:
 - class_count: 38
   name: Luniumpay Com Context
@@ -287,14 +358,14 @@ modified: '2026-10-30'
 name: luniumpay-com
 nav: Providers
 network: true
-overview: 'luniumpay-com publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Carteira USDT API, Cash In API, Cash Out API, and 16 more. Tagged areas include Company, Payments, Fintech, Pix, and Stablecoins.
+overview: 'luniumpay-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Carteira USDT API, Cash In API, Cash Out API, and 16 more. Tagged areas include Company, Payments, Fintech, Pix, and Stablecoins.
 
 
   The luniumpay-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  luniumpay-com''s developer surface includes sandbox, API reference, authentication, and 18 more developer resources.'
-random_paper: 16
+  luniumpay-com''s developer surface includes sandbox, API reference, authentication, and 19 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -309,24 +380,41 @@ rules:
     warn: 1
   slug: luniumpay-com-rules
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 39.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.29
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 72.5
-    developer_ergonomics: 24.4
-    discoverability: 65.0
-    operational_transparency: 18.4
-  previous_composite: 36.0
+    contract_quality: 75.4
+    developer_ergonomics: 28.0
+    discoverability: 91.7
+    operational_transparency: 26.2
+  previous_composite: 40.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,22 +430,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/luniumpay-com/luniumpay-com-2026-11-03T135127.png
 security:
 - kind: authentication
-  name: Luniumpay Com Authentication
+  name: luniumpay-com Authentication
   slug: luniumpay-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Luniumpay Com Domain Security
+  name: luniumpay-com Domain Security
   slug: luniumpay-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -114,6 +118,7 @@ apis:
   slug: tiingo-small-exchange-api
 - baseURL: https://api.tiingo.com/tiingo/daily
   baseurl_source: declared
+  conformant_ops: 1
   description: The Utilities API from Tiingo — 2 operation(s) for utilities.
   name: Tiingo Utilities API
   slug: tiingo-utilities-api
@@ -285,6 +290,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.tiingo.com/
+- group: commercial
+  href: https://artifacts.apis.io/tiingo/terms/tiingo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tiingo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tiingo/privacy/tiingo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tiingo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tiingo/eligibility/tiingo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tiingo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tiingo/ai-preferences/tiingo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tiingo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tiingo/data-license/tiingo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tiingo-data-license.yml
 created: '2026-05-08'
 description: Tiingo provides high-quality financial market data APIs across US equities, crypto, FX, fundamentals, and news, popular among quantitative researchers. APIs include End-of-Day prices, IEX intraday data, Crypto, Forex, Fundamentals, and News, with REST and WebSocket access at api.tiingo.com.
 finops:
@@ -301,13 +331,13 @@ modified: '2026-07-22'
 name: Tiingo
 nav: Providers
 network: true
-overview: 'Tiingo publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including BOATS API, Corporate Actions API, Crypto API, and 10 more. Tagged areas include Fintech, Market Data, Stocks, Cryptocurrency, and Foreign Exchange.
+overview: 'Tiingo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including BOATS API, Corporate Actions API, Crypto API, and 10 more. Tagged areas include Fintech, Market Data, Stocks, Cryptocurrency, and Foreign Exchange.
 
 
   The Tiingo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tiingo''s developer surface includes developer portal, documentation, pricing, engineering blog, changelog, authentication, sandbox, and 27 more developer resources.'
+  Tiingo''s developer surface includes developer portal, documentation, pricing, engineering blog, changelog, authentication, sandbox, and 32 more developer resources.'
 plans:
 - name: Tiingo Plans Pricing
   plan_count: 5
@@ -315,7 +345,7 @@ plans:
 - name: Tiingo Price Estimates
   plan_count: 0
   slug: tiingo-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Tiingo Rate Limits
@@ -335,9 +365,20 @@ rules:
   slug: tiingo-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 50.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 49.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.99
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -345,13 +386,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 20.4
     developer_ergonomics: 67.3
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 49.9
+    discoverability: 73.2
+    operational_transparency: 38.1
+  previous_composite: 50.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +408,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

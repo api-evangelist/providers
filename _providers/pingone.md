@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Pingone Agentic Access
+  name: PingOne Agentic Access
   operation_count: 17
   slug: pingone-agentic-access
   summary_line: 17 operations · 11 acting
@@ -161,6 +165,11 @@ common:
   title: ''
   type: Blog
   url: https://www.pingidentity.com/en/resources/blog.html
+- group: other
+  href: https://artifacts.apis.io/pingone/compliance/pingone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pingone-compliance.yml
 created: '2026-05-11'
 description: PingOne is Ping Identity's cloud-based identity and access management platform providing authentication, authorization, single sign-on, MFA, identity verification, risk evaluation, and user lifecycle management for workforce and customer identities. The platform unifies Ping Identity capabilities into a multi-region cloud service across the US, EU, Canada, and Asia-Pacific. PingOne exposes a comprehensive REST Platform API secured with OAuth 2.0 access tokens issued by its authentication service.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pingone.png
@@ -169,14 +178,14 @@ modified: '2026-09-16'
 name: PingOne
 nav: Providers
 network: true
-overview: 'PingOne publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Platform API, Applications API, Authentication API, and 4 more. Tagged areas include Identity, Authentication, Authorization, SSO, and Multi-Factor Authentication.
+overview: 'PingOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Platform API, Applications API, Authentication API, and 4 more. Tagged areas include Identity, Authentication, Authorization, SSO, and Multi-Factor Authentication.
 
 
   The PingOne catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PingOne''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 9 more developer resources.'
-random_paper: 8
+  PingOne''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 10 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -192,9 +201,26 @@ rules:
   slug: pingone-rules
 score:
   band: thin
-  composite: 36.7
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.75
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -202,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 49.4
+    contract_quality: 55.8
     developer_ergonomics: 38.1
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 36.7
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
@@ -222,8 +248,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -231,19 +257,19 @@ score:
 screenshot: https://apis.io/screenshots/pingone/pingone-2026-06-20T191715.png
 security:
 - kind: authentication
-  name: Pingone Authentication
+  name: PingOne Authentication
   slug: pingone-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pingone Domain Security
+  name: PingOne Domain Security
   slug: pingone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pingone Vulnerability Disclosure
+  name: PingOne Vulnerability Disclosure
   slug: pingone-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Pingone Trust Center
+  name: PingOne Trust Center
   slug: pingone-trust-center
   summary_line: SOC 2, ISO 27001
 slug: pingone

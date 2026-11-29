@@ -24,35 +24,39 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Yale Agentic Access
+  name: Yale University Agentic Access
   operation_count: 13
   slug: yale-agentic-access
   summary_line: 13 operations
 api_count: 4
 apis:
-- baseURL: https://lux.collections.yale.edu
-  baseurl_source: declared
+- baseURL: https://dataverse.yale.edu
+  baseurl_source: contract
   description: 'Search and discovery across LUX scopes, returning Linked Art OrderedCollectionPage documents in JSON-LD. LUX is Yale''s own platform: the frontend, middle tier, Varnish cache, MarkLogic backend and dat'
   name: LUX Collections Discovery — Search API
   slug: yale-search-api
@@ -73,6 +77,7 @@ apis:
   slug: yale-related-api
 - baseURL: https://lux.collections.yale.edu
   baseurl_source: declared
+  conformant_ops: 1
   description: Advanced-search configuration metadata for LUX, describing searchable terms by scope, search options and stop words. Verified 200 returning 43,502 bytes of JSON on 2026-08-19.
   name: LUX Collections Discovery — Configuration API
   slug: yale-configuration-api
@@ -91,18 +96,19 @@ apis:
 - description: Yale Course Search (courses.yale.edu) and the Yale University Publications bulletin (catalog.yale.edu) are the institution's public course-catalog surfaces. Both are Leepfrog CourseLeaf tenancies — co
   name: Yale Course Search and University Publications (CourseLeaf tenancy)
   slug: course-catalog
-- baseURL: https://lux.collections.yale.edu
-  baseurl_source: declared
+- baseURL: https://auth.yale.edu
+  baseurl_source: contract
   description: SAML 2.0 entity metadata
   name: Yale University Federation API
   slug: yale-federation-api
-- baseURL: https://lux.collections.yale.edu
-  baseurl_source: declared
+- baseURL: https://collections.library.yale.edu
+  baseurl_source: contract
   description: IIIF Presentation 3.0 manifests for digitized objects
   name: Yale University IIIF API
   slug: yale-iiif-api
-- baseURL: https://lux.collections.yale.edu
-  baseurl_source: declared
+- baseURL: https://dataverse.yale.edu
+  baseurl_source: contract
+  conformant_ops: 3
   description: Deployment identity, version and metrics
   name: Yale University Info API
   slug: yale-info-api
@@ -264,36 +270,41 @@ common:
   title: ''
   type: x-conformance
   url: conformance/yale-domain-standards.yml
+- group: other
+  href: https://artifacts.apis.io/yale/privacy/yale-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yale-privacy-policy.yml
 created: '2026-06-03'
 description: 'Yale University is a private Ivy League research university in New Haven, Connecticut, United States, ranked #16 in the QS World University Rankings. Its programmable footprint is real but sharply bifurcated, and it is one of the few institutions in this cohort that operates its own contracts rather than only buying them. On the open side Yale runs LUX (lux.collections.yale.edu), a cross-collection discovery platform serving Linked Art JSON-LD over more than 41 million cultural-heritage records, built and published openly by Yale''s own project-lux engineering organization; Yale Dataverse (dataverse.yale.edu), a self-hosted research-data repository on Yale''s own AWS infrastructure minting DOIs under Yale''s own DataCite prefix 10.60600; IIIF Presentation 3.0 manifests from Yale University Library Digital Collections; and a signed SAML 2.0 Shibboleth identity-provider metadata document registered in InCommon. All four were probed live and answer anonymously. On the closed side,
   developers.yale.edu is a genuine institution-operated developer portal documenting eleven Enterprise (SOA) services and four Portal APIs — Buildings, Courses, Course Subjects, GatewayServiceMetrics — but Yale''s own pages describe these as internal and private: the SOA tier uses basic authentication via a provisioned service account, and a Portal API key can only be requested by someone holding a valid Yale NetID. The gateway at gw.its.yale.edu is live and answers an anonymous call with "Invalid API Key", so the surface exists and is simply not open. An earlier profile of this repository described the Courses Web Service as returning "public information"; that is corrected here. Two further surfaces carry Yale''s name but not Yale''s engineering and are recorded as tenant relationships rather than as Yale contracts: EliScholar (elischolar.library.yale.edu), whose OAI-PMH endpoint is live but whose Identify response gives an Elsevier bepress Digital Commons admin contact, and the course
   catalog at courses.yale.edu / catalog.yale.edu, which is a Leepfrog CourseLeaf tenancy. Yale publishes no open-data portal, no llms.txt and no security.txt.'
 examples:
 - key_count: 2
-  name: Yale Dataverse Info Version Example
+  name: Yale University Dataverse Info Version Example
   slug: yale-dataverse-info-version-example
 - key_count: 2
-  name: Yale Dataverse Metrics Datasets Example
+  name: Yale University Dataverse Metrics Datasets Example
   slug: yale-dataverse-metrics-datasets-example
 - key_count: 2
-  name: Yale Dataverse Search Example
+  name: Yale University Dataverse Search Example
   slug: yale-dataverse-search-example
 - key_count: 2
-  name: Yale Getdocument Example
+  name: Yale University Getdocument Example
   slug: yale-getDocument-example
 - key_count: 15
-  name: Yale Iiif Manifest Example
+  name: Yale University Iiif Manifest Example
   slug: yale-iiif-manifest-example
 - key_count: 2
-  name: Yale Search Example
+  name: Yale University Search Example
   slug: yale-search-example
 - key_count: 2
-  name: Yale Searchestimate Example
+  name: Yale University Searchestimate Example
   slug: yale-searchEstimate-example
 finops:
 - has_sources: true
   method: generated
-  name: Yale Finops
+  name: Yale University Finops
   primary_unit: ''
   service_category: Education
   slug: yale-finops
@@ -310,10 +321,10 @@ json_schemas:
   property_count: 7
   slug: yale-orderedcollectionpage
 json_structures:
-- name: Yale Linkedartentity Structure
+- name: Yale University Linkedartentity Structure
   property_count: 13
   slug: yale-linkedartentity-structure
-- name: Yale Orderedcollectionpage Structure
+- name: Yale University Orderedcollectionpage Structure
   property_count: 7
   slug: yale-orderedcollectionpage-structure
 jsonld:
@@ -326,21 +337,21 @@ modified: '2026-08-19'
 name: Yale University
 nav: Providers
 network: true
-overview: 'Yale University publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including LUX Collections Discovery — Search API, LUX Collections Discovery — Documents API, LUX Collections Discovery — Facets API, and 10 more. Tagged areas include University, Higher Education, Education, United States, and Ivy League.
+overview: 'Yale University publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including LUX Collections Discovery — Search API, LUX Collections Discovery — Documents API, LUX Collections Discovery — Facets API, and 10 more. Tagged areas include University, Higher Education, Education, United States, and Ivy League.
 
 
   The Yale University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Yale University''s developer surface includes documentation, API reference, support, GitHub presence, engineering blog, and 27 more developer resources.'
+  Yale University''s developer surface includes documentation, API reference, support, GitHub presence, engineering blog, and 28 more developer resources.'
 plans:
-- name: Yale Plans Pricing
+- name: Yale University Plans Pricing
   plan_count: 2
   slug: yale-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Yale Rate Limits
+  name: Yale University Rate Limits
   slug: yale-rate-limits
 rules:
 - authorship: generated
@@ -366,15 +377,26 @@ rules:
     warn: 3
   slug: yale-rules
 scopes:
-- name: Yale Scopes
+- name: Yale University Scopes
   scope_count: 0
   slug: yale-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.8
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 18.4
+      score: 22.5
+      weight: 0.15
+    base: 37.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.88
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -382,12 +404,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 53.1
+    contract_quality: 58.8
     developer_ergonomics: 33.3
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -395,7 +417,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -409,9 +437,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -420,11 +448,11 @@ score:
 screenshot: https://apis.io/screenshots/yale/yale-2026-06-20T201720.png
 security:
 - kind: authentication
-  name: Yale Authentication
+  name: Yale University Authentication
   slug: yale-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Yale Domain Security
+  name: Yale University Domain Security
   slug: yale-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: yale

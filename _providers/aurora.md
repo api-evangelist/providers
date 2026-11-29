@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Ethereum-compatible JSON-RPC 2.0 API for the Aurora EVM network of virtual chains on NEAR. Exposes the standard eth_* method set over HTTPS (and WebSocket subscriptions) on public mainnet and testnet '
@@ -184,6 +188,31 @@ common:
   title: ''
   type: Security
   url: security/aurora-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/aurora/terms/aurora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aurora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aurora/privacy/aurora-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aurora-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aurora/eligibility/aurora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aurora-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aurora/ai-preferences/aurora-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aurora-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aurora/data-license/aurora-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aurora-data-license.yml
 coverage:
   detail: Aurora documents an Ethereum-compatible JSON-RPC surface at doc.aurora.dev (mainnet.aurora.dev answers eth_chainId with 200) but publishes no OpenRPC or OpenAPI contract, and doc.aurora.dev/llms.txt returns 404.
   evidence:
@@ -204,27 +233,38 @@ network: true
 overview: 'Aurora is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, EVM, Web3, and JSON-RPC.
 
 
-  Aurora''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, authentication, sandbox, and 23 more developer resources.'
-random_paper: 2
+  Aurora''s developer surface includes documentation, getting-started guide, engineering blog, support, CLI, authentication, sandbox, and 28 more developer resources.'
+random_paper: 0
 score:
   band: thin
-  composite: 29.9
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 32.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 32.6
+    operational_transparency: 47.6
+  previous_composite: 35.1
   provenance:
     conformance: derived
   regulatory:
@@ -232,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

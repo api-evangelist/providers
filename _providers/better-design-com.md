@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Better Design UI component service
@@ -156,6 +160,31 @@ common:
   title: ''
   type: Contact
   url: https://better-design.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/better-design-com/terms/better-design-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/better-design-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/better-design-com/privacy/better-design-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/better-design-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/better-design-com/eligibility/better-design-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/better-design-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/better-design-com/ai-preferences/better-design-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/better-design-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/better-design-com/data-license/better-design-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/better-design-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation is available but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec is published.
@@ -175,38 +204,57 @@ network: true
 overview: 'Better Design is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Design, Artificial Intelligence, Components, MCP, and UI.
 
 
-  Better Design''s developer surface includes CLI, changelog, getting-started guide, documentation, pricing, engineering blog, support, and 17 more developer resources.'
+  Better Design''s developer surface includes CLI, changelog, getting-started guide, documentation, pricing, engineering blog, support, and 22 more developer resources.'
 plans:
-- name: Better Design Com Plans Pricing
+- name: Better Design Plans Pricing
   plan_count: 3
   slug: better-design-com-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Better Design Com Rate Limits
+  name: Better Design Rate Limits
   slug: better-design-com-rate-limits
 scopes:
-- name: Better Design Com Scopes
+- name: Better Design Scopes
   scope_count: 0
   slug: better-design-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.4
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 38.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 57.1
-    operational_transparency: 36.8
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.0
   provenance:
     conformance: unknown
     mcp: unknown
@@ -215,30 +263,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Better Design Com Authentication
+  name: Better Design Authentication
   slug: better-design-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Better Design Com Domain Security
+  name: Better Design Domain Security
   slug: better-design-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Better Design Com Vulnerability Disclosure
+  name: Better Design Vulnerability Disclosure
   slug: better-design-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Better Design Com Trust Center
+  name: Better Design Trust Center
   slug: better-design-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: better-design-com
 tags:
 - Design

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/city-national-bank
+- group: other
+  href: https://artifacts.apis.io/city-national-bank/eligibility/city-national-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/city-national-bank-eligibility.yml
 created: '2026-07-23'
 description: 'City National Bank is a national bank chartered in the United States and a wholly owned subsidiary of Royal Bank of Canada (RBC) since 2015, headquartered in Los Angeles, California and known historically as "the bank to the stars" for its deep roots in the entertainment industry. With roughly $98 billion in assets, it is an FDIC-insured, super-regional institution offering personal, business, and private banking, wealth management, treasury management, and capital markets services, with industry expertise across entertainment, healthcare, real estate, technology, and law. City National operates as CN Bank in Florida. It runs NO first-party public developer portal or documented public API: developer.cnb.com and developers.cnb.com do not resolve and api.cnb.com returns 404. Consistent with the voluntary, fragmented US open-finance model, consumer-permissioned account data is reached through third-party aggregators (Plaid, MX, Finicity, Akoya) rather than a direct City National
   API. As a covered depository institution it falls under the emerging CFPB Section 1033 Personal Financial Data Rights rule, but no City-National-specific 1033 or FDX participation posture is publicly documented. Its Canadian parent RBC runs a separate developer portal (developer.rbc.com) under a different charter that does not expose City National Bank APIs.'
@@ -103,13 +112,24 @@ network: true
 overview: 'City National Bank is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Super-Regional Bank, and National Bank.
 
 
-  City National Bank''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 21
+  City National Bank''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 13.1
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 20.4
+      score: 15.7
+      weight: 0.15
+    base: 14.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -117,12 +137,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -130,15 +150,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.1
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

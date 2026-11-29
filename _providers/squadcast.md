@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -55,16 +59,52 @@ apis:
   baseurl_source: declared
   description: Token exchange endpoints
   name: Squadcast Authentication API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Exchange a refresh token for an access token
+    question: How do I get a bearer access token for the Squadcast API?
+  phrasing_ops: 1
   slug: squadcast-authentication-api
 - baseURL: https://api.squadcast.com
   baseurl_source: declared
   description: Incident lifecycle and bulk operations
   name: Squadcast Incidents API
+  phrasing_intents:
+  - id: getIncidentById
+    intent: Get an incident's details
+    question: What happened in a particular incident?
+  - id: acknowledgeIncident
+    intent: Acknowledge an incident
+    question: How do I acknowledge an incident I've been paged on?
+  - id: resolveIncident
+    intent: Resolve an incident
+    question: How do I close an incident and record why?
+  - id: listIncidentEvents
+    intent: List an incident's event timeline
+    question: What has happened on an incident so far?
+  - id: reassignIncident
+    intent: Reassign an incident
+    question: How do I hand an incident off to someone else?
+  - id: updateIncidentPriority
+    intent: Change an incident's priority
+    question: How do I raise or lower the priority of one incident?
+  - id: bulkAcknowledgeIncidents
+    intent: Acknowledge many incidents at once
+    question: Can I acknowledge up to 100 incidents in one call?
+  - id: bulkResolveIncidents
+    intent: Resolve many incidents at once
+    question: Can I resolve up to 100 incidents in a single request?
+  phrasing_ops: 11
   slug: squadcast-incidents-api
 - baseURL: https://api.squadcast.com
   baseurl_source: declared
   description: Incident creation request status
   name: Squadcast Requests API
+  phrasing_intents:
+  - id: getRequestStatus
+    intent: Check incident creation request status
+    question: Has my incident creation request been processed yet?
+  phrasing_ops: 1
   slug: squadcast-requests-api
 artifact_total: 12
 collections:
@@ -137,14 +177,14 @@ modified: '2026-05-11'
 name: Squadcast
 nav: Providers
 network: true
-overview: 'Squadcast publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Incidents API, Requests API, and 1 more. Tagged areas include Incident Response, On-Call Management, DevOps, SRE, and Alerting.
+overview: 'Squadcast publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, Incidents API, Requests API, and 1 more. Tagged areas include Incident Response, On-Call Management, DevOps, SRE, and Alerting.
 
 
   The Squadcast catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Squadcast''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 6 more developer resources.'
-random_paper: 9
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -160,9 +200,26 @@ rules:
   slug: squadcast-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.23
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -170,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 49.8
+    contract_quality: 56.2
     developer_ergonomics: 17.9
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 28.1
+    operational_transparency: 4.8
+  previous_composite: 28.2
   provenance:
     agentic_access: derived
     contracts:
@@ -189,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

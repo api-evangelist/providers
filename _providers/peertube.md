@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 191
   human_in_the_loop: 4
-  name: Peertube Agentic Access
+  name: PeerTube Agentic Access
   operation_count: 324
   slug: peertube-agentic-access
   summary_line: 324 operations · 191 acting · 4 human-in-the-loop
@@ -55,116 +59,512 @@ apis:
   baseurl_source: declared
   description: Abuses deal with reports of local or remote videos/comments/accounts alike.
   name: PeerTube Abuses API
+  phrasing_intents:
+  - id: getMyAbuses
+    intent: List the reports I filed
+    question: Which content reports have I filed myself?
+  - id: getAbuses
+    intent: List all reported abuses
+    question: Which videos, comments or accounts have been reported for abuse?
+  - id: postApiV1Abuses
+    intent: Report a video, comment or account for abuse
+    question: How do I report a video for copyright infringement?
+  - id: putApiV1AbusesByAbuseId
+    intent: Update an abuse report
+    question: Can I change the state of an abuse report?
+  - id: deleteApiV1AbusesByAbuseId
+    intent: Delete an abuse report
+    question: Can I delete an abuse report I filed by mistake?
+  - id: getApiV1AbusesByAbuseIdMessages
+    intent: List messages on an abuse report
+    question: What messages have been exchanged on an abuse report?
+  - id: postApiV1AbusesByAbuseIdMessages
+    intent: Add a message to an abuse report
+    question: How do I send a message to the moderation team about a report?
+  - id: deleteApiV1AbusesByAbuseIdMessagesByAbuseMessageId
+    intent: Delete a message on an abuse report
+    question: Can I delete a message I posted on an abuse report?
+  phrasing_ops: 8
   slug: peertube-abuses-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Account Blocklist API from PeerTube — 5 operation(s) for account blocklist.
   name: PeerTube Account Blocklist API
+  phrasing_intents:
+  - id: getApiV1BlocklistStatus
+    intent: Check whether accounts or hosts are blocked
+    question: Is a particular account or server on my blocklist?
+  - id: getMyBlockedAccounts
+    intent: List accounts I have blocked
+    question: Which accounts have I blocked?
+  - id: blockAccount
+    intent: Block an account
+    question: How do I block a user account?
+  - id: unblockAccount
+    intent: Unblock an account
+    question: How do I unblock a user account?
+  - id: getMyBlockedServers
+    intent: List servers I have blocked
+    question: Which servers have I blocked?
+  - id: blockServer
+    intent: Block a server
+    question: How do I block a server?
+  - id: unblockServer
+    intent: Unblock a server
+    question: How do I unblock a server?
+  phrasing_ops: 7
   slug: peertube-account-blocklist-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Accounts encompass remote accounts discovered across the federation, and correspond to the main Actor, along with video channels a user can create, which are also Actors. When a comment is posted, it '
   name: PeerTube Accounts API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get a PeerTube account
+    question: How do I look up a PeerTube user by handle?
+  - id: getAccountVideos
+    intent: List videos from an account
+    question: How do I see all the videos a PeerTube user has uploaded?
+  - id: getAccountFollowers
+    intent: List followers of an account
+    question: Who follows a particular PeerTube user?
+  - id: getAccounts
+    intent: List PeerTube accounts
+    question: How do I find PeerTube accounts by username?
+  - id: getApiV1AccountsByNameVideoPlaylists
+    intent: List an account's playlists
+    question: What playlists has a PeerTube user created?
+  - id: getApiV1AccountsByNameVideoChannels
+    intent: List an account's video channels
+    question: Which video channels does a PeerTube user have?
+  - id: getApiV1AccountsByNameVideoChannelSyncs
+    intent: List an account's video channel syncs
+    question: How do I see the video channel syncs of a PeerTube user?
+  - id: getApiV1AccountsByNameRatings
+    intent: List ratings of an account
+    question: What ratings has a PeerTube user received?
+  phrasing_ops: 8
   slug: peertube-accounts-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Automatic tags set on objects (like comments or videos) by specific rules (external link, watched words, etc.)
   name: PeerTube Automatic Tags API
+  phrasing_intents:
+  - id: getApiV1AutomaticTagsPoliciesAccountsByAccountNameComments
+    intent: Get an account's auto tag policies on comments
+    question: Which auto tags does a community account apply to comments?
+  - id: putApiV1AutomaticTagsPoliciesAccountsByAccountNameComments
+    intent: Update an account's auto tag policy on comments
+    question: How do I change which tags auto-review an account's comments?
+  - id: getApiV1AutomaticTagsAccountsByAccountNameAvailable
+    intent: List an account's available auto tags
+    question: Which auto tags can I use on an account's videos?
+  - id: getApiV1AutomaticTagsServerAvailable
+    intent: List the server's available auto tags
+    question: Which auto tags does the server offer for videos?
+  phrasing_ops: 4
   slug: peertube-automatic-tags-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with synchronizing PeerTube user's channel with channels of other platforms
   name: PeerTube Channels Sync API
+  phrasing_intents:
+  - id: postApiV1VideoChannelsByChannelHandleImportVideos
+    intent: Import videos from a remote channel
+    question: How do I pull a remote YouTube channel into my PeerTube channel?
+  - id: addVideoChannelSync
+    intent: Create a channel synchronization
+    question: How do I set up a channel sync for a remote channel?
+  - id: delVideoChannelSync
+    intent: Delete a channel synchronization
+    question: How do I stop a channel sync I no longer need?
+  - id: triggerVideoChannelSync
+    intent: Run a channel synchronization job
+    question: How do I kick off a channel sync right now?
+  - id: getApiV1AccountsByNameVideoChannelSyncs
+    intent: List a user's channel synchronizations
+    question: Which channel synchronizations does a user have?
+  phrasing_ops: 5
   slug: peertube-channels-sync-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Configuration of the web client.
   name: PeerTube Client Config API
+  phrasing_intents:
+  - id: updateClientLanguage
+    intent: Set the client language cookie
+    question: How do I make PeerTube load the web interface in a different language?
+  - id: updateClientInterfaceLanguage
+    intent: Set the interface language cookie
+    question: Can I change the web interface language for the next visit?
+  phrasing_ops: 2
   slug: peertube-client-config-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Each server exposes public information regarding supported videos and options.
   name: PeerTube Config API
+  phrasing_intents:
+  - id: getConfig
+    intent: Get the public instance configuration
+    question: What public settings does my PeerTube instance use?
+  - id: getAbout
+    intent: Get the instance About page
+    question: What does the instance About page say?
+  - id: getCustomConfig
+    intent: Get the runtime instance configuration
+    question: What runtime settings are currently applied to my instance?
+  - id: putCustomConfig
+    intent: Set the runtime instance configuration
+    question: How do I change the runtime settings of my instance?
+  - id: delCustomConfig
+    intent: Reset the runtime instance configuration
+    question: How do I reset the instance's runtime configuration to defaults?
+  - id: postApiV1ConfigInstanceBannerPick
+    intent: Set the instance banner image
+    question: How do I upload a banner image for my instance?
+  - id: deleteApiV1ConfigInstanceBanner
+    intent: Remove the instance banner
+    question: How do I clear the instance banner?
+  - id: postApiV1ConfigInstanceAvatarPick
+    intent: Set the instance avatar
+    question: How do I upload a new avatar for my instance?
+  phrasing_ops: 11
   slug: peertube-config-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Send a message to the instance administrators.
   name: PeerTube Contact API
+  phrasing_intents:
+  - id: contactAdministrator
+    intent: Contact the instance administrators
+    question: How do I report a problem to the administrators of a PeerTube instance?
+  phrasing_ops: 1
   slug: peertube-contact-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Administrative debug endpoints.
   name: PeerTube Debug API
+  phrasing_intents:
+  - id: getDebug
+    intent: Get internal debug information
+    question: What internal debug information does the server expose to admins?
+  - id: runDebugCommand
+    intent: Run an internal debug command
+    question: Can I run an internal debug command on the server?
+  phrasing_ops: 2
   slug: peertube-debug-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Get and update the custom homepage
   name: PeerTube Homepage API
+  phrasing_intents:
+  - id: getApiV1CustomPagesHomepageInstance
+    intent: Get the instance homepage content
+    question: What custom HTML is shown on my instance's homepage?
+  - id: putApiV1CustomPagesHomepageInstance
+    intent: Set the instance homepage content
+    question: How do I change the text shown on my instance's homepage?
+  phrasing_ops: 2
   slug: peertube-homepage-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Managing servers which the instance interacts with is crucial to the concept of federation in PeerTube and external video indexation. The PeerTube server then deals with inter-server ActivityPub opera
   name: PeerTube Instance Follows API
+  phrasing_intents:
+  - id: getApiV1ServerFollowers
+    intent: List instances following this server
+    question: Which PeerTube instances follow my server?
+  - id: deleteApiV1ServerFollowersByHandle
+    intent: Remove a follower from this server
+    question: How do I remove a follower I already accepted?
+  - id: postApiV1ServerFollowersByHandleReject
+    intent: Reject a pending follower
+    question: How do I reject a follower that hasn't been accepted yet?
+  - id: postApiV1ServerFollowersByHandleAccept
+    intent: Accept a pending follower
+    question: How do I accept a follower that is still pending?
+  - id: getApiV1ServerFollowing
+    intent: List instances this server follows
+    question: Which instances does my server follow?
+  - id: postApiV1ServerFollowing
+    intent: Follow instances, channels or accounts
+    question: How do I follow a PeerTube instance or channel?
+  - id: deleteApiV1ServerFollowingByHostOrHandle
+    intent: Unfollow an instance, channel or account
+    question: How do I unfollow a PeerTube instance I started following?
+  phrasing_ops: 7
   slug: peertube-instance-follows-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Redundancy is part of the inter-server solidarity that PeerTube fosters. Manage the list of instances you wish to help by seeding their videos according to the policy of video selection of your choice
   name: PeerTube Instance Redundancy API
+  phrasing_intents:
+  - id: putApiV1ServerRedundancyByHost
+    intent: Allow or block mirroring of a server
+    question: Can I stop other servers from mirroring my videos?
+  phrasing_ops: 1
   slug: peertube-instance-redundancy-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Jobs are long-running tasks enqueued and processed by the instance itself. No additional worker registration is currently available.
   name: PeerTube Job API
+  phrasing_intents:
+  - id: postApiV1JobsPause
+    intent: Pause the job queue
+    question: How do I stop all pending jobs on my PeerTube instance?
+  - id: postApiV1JobsResume
+    intent: Resume the job queue
+    question: How do I restart the job queue after pausing it?
+  - id: getJobs
+    intent: List instance jobs by state
+    question: Which jobs are still running on my instance?
+  phrasing_ops: 3
   slug: peertube-job-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: The Live Videos API from PeerTube — 4 operation(s) for live videos.
   name: PeerTube Live Videos API
+  phrasing_intents:
+  - id: addLive
+    intent: Start a live stream
+    question: How do I start a live stream on PeerTube?
+  - id: getLiveId
+    intent: Get a live stream's details
+    question: Is a particular live stream currently live?
+  - id: updateLiveId
+    intent: Update a live video stream
+    question: How do I change the replay setting of a live video?
+  - id: getApiV1VideosLiveByIdSessions
+    intent: List sessions of a live
+    question: Which sessions have been recorded for a live stream?
+  - id: getApiV1VideosByIdLiveSession
+    intent: Get the live session behind a replay
+    question: Which live session produced a replay video?
+  phrasing_ops: 5
   slug: peertube-live-videos-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with client, server and audit logs.
   name: PeerTube Logs API
+  phrasing_intents:
+  - id: sendClientLog
+    intent: Send a client-side log
+    question: How do I report a client-side error from the web interface?
+  - id: getInstanceLogs
+    intent: Get server logs
+    question: Where can I see the server logs of my PeerTube instance?
+  - id: getInstanceAuditLogs
+    intent: Get audit logs
+    question: Who changed settings on my instance and when?
+  phrasing_ops: 3
   slug: peertube-logs-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations related to your watch history.
   name: PeerTube My History API
+  phrasing_intents:
+  - id: getApiV1UsersMeHistoryVideos
+    intent: List my watched videos history
+    question: What videos have I watched recently on PeerTube?
+  - id: deleteApiV1UsersMeHistoryVideosByVideoIdOrUUID
+    intent: Remove one video from my history
+    question: How do I clear a single video from my watch history?
+  - id: postApiV1UsersMeHistoryVideosRemove
+    intent: Clear my video history
+    question: How do I clear all of my watched videos history?
+  phrasing_ops: 3
   slug: peertube-my-history-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Notifications following new videos, follows or reports. They allow you to keep track of the interactions and overall important information that concerns you. You MAY set per-notification type delivery
   name: PeerTube My Notifications API
+  phrasing_intents:
+  - id: getApiV1UsersMeNotifications
+    intent: List my notifications
+    question: What notifications have I received on PeerTube?
+  - id: postApiV1UsersMeNotificationsRead
+    intent: Mark notifications as read
+    question: How do I mark specific notifications as read?
+  - id: postApiV1UsersMeNotificationsReadAll
+    intent: Mark all my notifications as read
+    question: Can I mark every notification as read in one call?
+  - id: putApiV1UsersMeNotificationSettings
+    intent: Update my notification settings
+    question: How do I get notifications when a new video comes from someone I follow?
+  phrasing_ops: 4
   slug: peertube-my-notifications-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations related to your subscriptions to video channels, their new videos, and how to keep up to date with their latest publications!
   name: PeerTube My Subscriptions API
+  phrasing_intents:
+  - id: getApiV1UsersMeSubscriptions
+    intent: List my subscriptions
+    question: Which channels am I subscribed to?
+  - id: postApiV1UsersMeSubscriptions
+    intent: Subscribe to a channel
+    question: How do I follow a new channel?
+  - id: getApiV1UsersMeSubscriptionsExist
+    intent: Check if I'm subscribed to channels
+    question: Am I already subscribed to these channels?
+  - id: getApiV1UsersMeSubscriptionsVideos
+    intent: List videos from my subscribed channels
+    question: Which videos are new from the channels I subscribe to?
+  - id: getApiV1UsersMeSubscriptionsBySubscriptionHandle
+    intent: Get one of my subscriptions
+    question: How do I look up a single subscription by handle?
+  - id: deleteApiV1UsersMeSubscriptionsBySubscriptionHandle
+    intent: Unsubscribe from a channel
+    question: How do I stop following a channel?
+  phrasing_ops: 6
   slug: peertube-my-subscriptions-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations related to your own User, when logged-in.
   name: PeerTube My User API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get my account information
+    question: What email and display name are on my PeerTube account?
+  - id: putUserInfo
+    intent: Update my account settings
+    question: How do I change my account's display name?
+  - id: deleteMe
+    intent: Delete my account
+    question: How do I permanently delete my account and all its data?
+  - id: getApiV1UsersMeVideosImports
+    intent: List my video imports
+    question: Which videos have I imported to my account?
+  - id: getApiV1UsersMeVideoQuotaUsed
+    intent: Check my video quota usage
+    question: How much video quota have I used?
+  - id: getApiV1UsersMeVideosByVideoIdOrUUIDRating
+    intent: Get my rating on a video
+    question: What rating did I give a particular video?
+  - id: getApiV1UsersMeVideos
+    intent: List my videos
+    question: Which videos have I uploaded to my account?
+  - id: postApiV1UsersMeNewFeatureInfoRead
+    intent: Mark a new feature info as read
+    question: How do I mark a new feature info as read?
+  phrasing_ops: 11
   slug: peertube-my-user-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: The Ownership Change API from PeerTube — 12 operation(s) for ownership change.
   name: PeerTube Ownership Change API
+  phrasing_intents:
+  - id: getApiV1VideosOwnership
+    intent: List video ownership change requests
+    question: Which videos have ownership change requests sent by my channels?
+  - id: postApiV1VideosOwnershipByIdAccept
+    intent: Accept a video ownership request
+    question: How do I accept an ownership change request for a video?
+  - id: postApiV1VideosOwnershipByIdRefuse
+    intent: Refuse a video ownership request
+    question: Can I turn down a video ownership request?
+  - id: deleteApiV1VideosOwnershipById
+    intent: Delete a video ownership request
+    question: Can I delete a video ownership change request I sent?
+  - id: getApiV1VideosByVideoIdOrUUIDOwnership
+    intent: List ownership requests for a video
+    question: What ownership requests exist for a specific video?
+  - id: postApiV1VideosByVideoIdOrUUIDGiveOwnership
+    intent: Request video ownership change
+    question: How do I hand over a video to another user?
+  - id: getApiV1VideoChannelsOwnership
+    intent: List channel ownership change requests
+    question: Which channel ownership requests have been sent by my channels?
+  - id: postApiV1VideoChannelsOwnershipByIdAccept
+    intent: Accept a channel ownership request
+    question: How do I accept a channel ownership change request?
+  phrasing_ops: 12
   slug: peertube-ownership-change-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with video player settings for videos and channels.
   name: PeerTube Player Settings API
+  phrasing_intents:
+  - id: getVideoPlayerSettings
+    intent: Get a video's player settings
+    question: What player theme and settings does a specific video use?
+  - id: updateVideoPlayerSettings
+    intent: Set a video's player theme
+    question: How do I change the player theme for one video?
+  - id: getChannelPlayerSettings
+    intent: Get a channel's player settings
+    question: What player theme and settings does a channel use?
+  - id: updateChannelPlayerSettings
+    intent: Set a channel's default player theme
+    question: How do I make all videos on a channel use a particular theme?
+  phrasing_ops: 4
   slug: peertube-player-settings-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Managing plugins installed from a local path or from NPM, or search for new ones.
   name: PeerTube Plugins API
+  phrasing_intents:
+  - id: getPlugins
+    intent: List installed plugins
+    question: Which plugins are installed on my PeerTube instance?
+  - id: getAvailablePlugins
+    intent: List plugins available to install
+    question: Which plugins are available to install on my PeerTube instance?
+  - id: addPlugin
+    intent: Install a plugin
+    question: How do I install a new plugin on PeerTube?
+  - id: updatePlugin
+    intent: Update installed plugins
+    question: How do I update all my installed plugins to their latest versions?
+  - id: uninstallPlugin
+    intent: Uninstall a plugin
+    question: How do I remove a plugin from my PeerTube instance?
+  - id: getPlugin
+    intent: Get an installed plugin's details
+    question: What are the details of a specific installed plugin?
+  - id: putApiV1PluginsByNpmNameSettings
+    intent: Set a plugin's settings
+    question: How do I change a plugin's settings on my instance?
+  - id: getApiV1PluginsByNpmNamePublicSettings
+    intent: Get a plugin's public settings
+    question: What public settings does a plugin expose?
+  phrasing_ops: 9
   slug: peertube-plugins-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: As a visitor, you can use this API to open an account (if registrations are open on that PeerTube instance). As an admin, you should use the dedicated [User creation API](#operation/addUser) instead.
   name: PeerTube Register API
+  phrasing_intents:
+  - id: resendEmailToVerifyUser
+    intent: Resend the user's email verification link
+    question: How do I send a new verification email to a user who lost theirs?
+  - id: resendEmailToVerifyRegistration
+    intent: Resend the registration verification link
+    question: Can I resend the verification email for a registration request?
+  - id: verifyUser
+    intent: Verify a user's email address
+    question: How do I confirm a user's email address after they register?
+  - id: verifyRegistrationEmail
+    intent: Verify a registration request email
+    question: How do I confirm the email address a new user gave when requesting registration?
+  - id: registerUser
+    intent: Create a user account directly
+    question: How do I sign up a user directly on the instance without approval?
+  - id: requestRegistration
+    intent: Request registration on an approval-required instance
+    question: How do I request registration on an instance that requires approval?
+  - id: acceptRegistration
+    intent: Approve a registration request
+    question: How do I accept a pending registration request?
+  - id: rejectRegistration
+    intent: Reject a registration request
+    question: How do I turn down a registration request?
+  phrasing_ops: 10
   slug: peertube-register-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
@@ -175,151 +575,616 @@ apis:
   baseurl_source: declared
   description: Manage runner registration tokens.
   name: PeerTube Runner Registration Token API
+  phrasing_intents:
+  - id: postApiV1RunnersRegistrationTokensGenerate
+    intent: Generate a runner registration token
+    question: How do I generate a token for a new runner to register?
+  - id: deleteApiV1RunnersRegistrationTokensByRegistrationTokenId
+    intent: Remove a runner registration token
+    question: What happens to runners that used a registration token I remove?
+  - id: getApiV1RunnersRegistrationTokens
+    intent: List runner registration tokens
+    question: Which registration tokens are still valid for runners?
+  phrasing_ops: 3
   slug: peertube-runner-registration-token-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Register, list and remove remote runners.
   name: PeerTube Runners API
+  phrasing_intents:
+  - id: postApiV1RunnersRegister
+    intent: Register a new PeerTube runner
+    question: How does a new PeerTube runner register itself?
+  - id: postApiV1RunnersUnregister
+    intent: Unregister a PeerTube runner
+    question: How does a runner unregister itself?
+  - id: deleteApiV1RunnersByRunnerId
+    intent: Delete a PeerTube runner
+    question: How do I delete a runner from the server?
+  - id: getApiV1Runners
+    intent: List PeerTube runners
+    question: Which runners are registered?
+  phrasing_ops: 4
   slug: peertube-runners-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: The search helps to find _videos_ or _channels_ from within the instance and beyond. Videos from other instances federated by the instance (that is, instances followed by the instance) can be found vi
   name: PeerTube Search API
+  phrasing_intents:
+  - id: searchVideos
+    intent: Search videos
+    question: How do I find videos about a given topic on PeerTube?
+  - id: searchChannels
+    intent: Search channels
+    question: How do I find a PeerTube channel by handle?
+  - id: searchPlaylists
+    intent: Search playlists
+    question: How do I find a playlist by name?
+  phrasing_ops: 3
   slug: peertube-search-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Server Blocklist API from PeerTube — 5 operation(s) for server blocklist.
   name: PeerTube Server Blocklist API
+  phrasing_intents:
+  - id: getApiV1BlocklistStatus
+    intent: Check whether accounts or hosts are blocked
+    question: Is a particular account blocked on my PeerTube server?
+  - id: getApiV1ServerBlocklistAccounts
+    intent: List accounts blocked by the server
+    question: Which accounts has my server blocked?
+  - id: postApiV1ServerBlocklistAccounts
+    intent: Block an account on the server
+    question: How do I block a spam account on my server?
+  - id: deleteApiV1ServerBlocklistAccountsByAccountName
+    intent: Unblock an account on the server
+    question: How do I unblock an account I blocked by mistake?
+  - id: getApiV1ServerBlocklistServers
+    intent: List servers blocked by the server
+    question: Which remote servers has my server blocked?
+  - id: postApiV1ServerBlocklistServers
+    intent: Add a server to the blocklist
+    question: How do I block a federated server from my PeerTube instance?
+  - id: deleteApiV1ServerBlocklistServersByHost
+    intent: Remove a server from the blocklist
+    question: How do I allow a server back on my PeerTube instance?
+  phrasing_ops: 7
   slug: peertube-server-blocklist-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Sessions deal with access tokens over time. Only __one session token can currently be used at a time__.
   name: PeerTube Session API
+  phrasing_intents:
+  - id: getOAuthClient
+    intent: Get the local OAuth client credentials
+    question: Where do I get the client ID and secret needed to log in to PeerTube?
+  - id: getOAuthToken
+    intent: Log in and get access and refresh tokens
+    question: How do I exchange my client credentials for an access token?
+  - id: revokeOAuthToken
+    intent: Log out and end the current session
+    question: How do I log out and destroy my current session?
+  - id: getApiV1UsersByIdTokenSessions
+    intent: List a user's token sessions
+    question: Which sessions are still active for a user?
+  - id: getApiV1UsersByIdTokenSessionsByTokenSessionIdRevoke
+    intent: Revoke one of a user's token sessions
+    question: How do I revoke a single session of a user?
+  phrasing_ops: 5
   slug: peertube-session-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: The Static Video Files API from PeerTube — 4 operation(s) for static video files.
   name: PeerTube Static Video Files API
+  phrasing_intents:
+  - id: getStaticWebVideosByFilename
+    intent: Download a public web video file
+    question: How do I download a public web video file by its filename?
+  - id: getStaticWebVideosPrivateByFilename
+    intent: Download a private web video file
+    question: How do I download a private web video file?
+  - id: getStaticStreamingPlaylistsHlsByFilename
+    intent: Download a public HLS playlist
+    question: How do I download a public HLS playlist by filename?
+  - id: getStaticStreamingPlaylistsHlsPrivateByFilename
+    intent: Download a private HLS playlist
+    question: How do I download a private HLS playlist?
+  phrasing_ops: 4
   slug: peertube-static-video-files-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Statistics
   name: PeerTube Stats API
+  phrasing_intents:
+  - id: getInstanceStats
+    intent: Get public instance statistics
+    question: What are my instance's public statistics?
+  - id: postApiV1MetricsPlayback
+    intent: Record video playback performance metrics
+    question: How can I report how many times a video's buffer stalled during a playback session?
+  phrasing_ops: 2
   slug: peertube-stats-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: To create an archive of user data.
   name: PeerTube User Exports API
+  phrasing_intents:
+  - id: requestUserExport
+    intent: Request an export of my user data
+    question: How do I get a copy of all my user data from PeerTube?
+  - id: listUserExports
+    intent: List my user data exports
+    question: Which data exports have I requested?
+  - id: deleteUserExport
+    intent: Delete a user data export
+    question: How do I remove an old data export I requested?
+  phrasing_ops: 3
   slug: peertube-user-exports-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: To import an archive of user data.
   name: PeerTube User Imports API
+  phrasing_intents:
+  - id: userImportResumableInit
+    intent: Initialize a resumable user import
+    question: How do I start a resumable user import for a user?
+  - id: userImportResumable
+    intent: Upload a chunk of a resumable user import
+    question: How do I resume a user import that was paused?
+  - id: userImportResumableCancel
+    intent: Cancel a resumable user import
+    question: How do I cancel a resumable user import?
+  - id: getLatestUserImport
+    intent: Get the latest user import
+    question: What was the result of the most recent user import?
+  phrasing_ops: 4
   slug: peertube-user-imports-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Using some features of PeerTube require authentication, for which User provide different levels of permission as well as associated user information. Each user has a corresponding local Account for fe
   name: PeerTube Users API
+  phrasing_intents:
+  - id: addUser
+    intent: Create a user
+    question: How do I create a new user account with a username and password?
+  - id: getUsers
+    intent: List users
+    question: Which users are blocked or banned on my PeerTube instance?
+  - id: delUser
+    intent: Delete a user
+    question: How do I delete a user account?
+  - id: getUser
+    intent: Get a user
+    question: What are the details of a specific user?
+  - id: putUser
+    intent: Update a user
+    question: How do I change a user's email or password?
+  - id: postApiV1UsersByIdBlock
+    intent: Block a user
+    question: How do I prevent a user from logging in and interacting with my instance?
+  - id: postApiV1UsersByIdUnblock
+    intent: Unblock a user
+    question: How do I allow a previously blocked user to log in again?
+  - id: resendEmailToVerifyUser
+    intent: Resend a user verification email
+    question: How do I resend the email a new user needs to verify their account?
+  phrasing_ops: 14
   slug: peertube-users-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with listing, uploading, fetching or modifying videos.
   name: PeerTube Video API
+  phrasing_intents:
+  - id: getAccountVideos
+    intent: List videos from an account
+    question: How do I list all videos posted by a specific PeerTube user?
+  - id: requestVideoToken
+    intent: Request a short-lived token for a video
+    question: How do I get a temporary token to download a private video?
+  - id: postApiV1VideosByIdStudioEdit
+    intent: Start a video editing task
+    question: How do I cut or add an intro to a video with the studio editor?
+  - id: getVideos
+    intent: List videos across the instance
+    question: How do I search the whole PeerTube instance for videos?
+  - id: getCategories
+    intent: List video categories
+    question: What categories can videos be filed under?
+  - id: getLicences
+    intent: List video licences
+    question: Which licences can videos be released under?
+  - id: getLanguages
+    intent: List video languages
+    question: What languages can videos be tagged with?
+  - id: getVideoPrivacyPolicies
+    intent: List video privacy policies
+    question: What privacy settings can videos have?
+  phrasing_ops: 27
   slug: peertube-video-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with blocking videos (removing them from view and preventing interactions).
   name: PeerTube Video Blocks API
+  phrasing_intents:
+  - id: addVideoBlock
+    intent: Block a video
+    question: How do I block a video from a specific channel?
+  - id: delVideoBlock
+    intent: Unblock a video
+    question: How do I unblock a video I blacklisted?
+  - id: getVideoBlocks
+    intent: List blocked videos
+    question: Which videos are currently blocked on my instance?
+  phrasing_ops: 3
   slug: peertube-video-blocks-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with listing, adding and removing closed captions of a video.
   name: PeerTube Video Captions API
+  phrasing_intents:
+  - id: getVideoCaptions
+    intent: List a video's captions
+    question: Which captions are available for a video?
+  - id: generateVideoCaption
+    intent: Generate captions for a video
+    question: Can PeerTube auto-generate captions for a video?
+  - id: addVideoCaption
+    intent: Add or replace a video caption
+    question: How do I upload a caption file for a video?
+  - id: delVideoCaption
+    intent: Delete a video caption
+    question: How do I remove a caption from a video?
+  phrasing_ops: 4
   slug: peertube-video-captions-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with the creation, modification and listing of videos within a channel.
   name: PeerTube Video Channels API
+  phrasing_intents:
+  - id: getVideoChannels
+    intent: List video channels
+    question: Which video channels exist on PeerTube?
+  - id: addVideoChannel
+    intent: Create a video channel
+    question: How do I create a new video channel?
+  - id: getVideoChannel
+    intent: Get a video channel
+    question: What are the details of one video channel?
+  - id: putVideoChannel
+    intent: Update a video channel
+    question: How do I rename or edit a video channel?
+  - id: delVideoChannel
+    intent: Delete a video channel
+    question: How do I delete a video channel?
+  - id: getVideoChannelVideos
+    intent: List a channel's videos
+    question: What videos does a channel have?
+  - id: listVideoChannelActivities
+    intent: List a channel's activity feed
+    question: What has happened on a channel recently?
+  - id: getApiV1VideoChannelsByChannelHandleVideoPlaylists
+    intent: List a channel's playlists
+    question: Which playlists belong to a channel?
+  phrasing_ops: 23
   slug: peertube-video-channels-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with managing chapters of a video.
   name: PeerTube Video Chapters API
+  phrasing_intents:
+  - id: getVideoChapters
+    intent: List a video's chapters
+    question: What chapters are set on a video?
+  - id: replaceVideoChapters
+    intent: Replace a video's chapters
+    question: How do I overwrite all chapters on a video?
+  phrasing_ops: 2
   slug: peertube-video-chapters-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: 'Operations dealing with comments to a video. Comments are organized in threads: adding a comment in response to the video starts a thread, adding a reply to a comment adds it to its root comment threa'
   name: PeerTube Video Comments API
+  phrasing_intents:
+  - id: getApiV1UsersMeVideosComments
+    intent: List comments on my videos
+    question: Which comments have I posted on my own videos?
+  - id: getApiV1VideosByIdCommentThreads
+    intent: List comment threads on a video
+    question: How do I get the comment threads on a specific video?
+  - id: postApiV1VideosByIdCommentThreads
+    intent: Start a comment thread on a video
+    question: How do I start a new discussion thread on a video?
+  - id: getApiV1VideosByIdCommentThreadsByThreadId
+    intent: Get one comment thread
+    question: How do I read a single comment thread on a video?
+  - id: getApiV1VideosComments
+    intent: List comments across the instance
+    question: What comments have been posted across the whole PeerTube instance?
+  - id: postApiV1VideosByIdCommentsByCommentId
+    intent: Reply to a comment thread
+    question: How do I reply to a comment on a video?
+  - id: deleteApiV1VideosByIdCommentsByCommentId
+    intent: Delete a comment or reply
+    question: How do I delete a comment or reply on a video?
+  - id: postApiV1VideosByIdCommentsByCommentIdApprove
+    intent: Approve a comment awaiting review
+    question: How do I approve a comment that is held for review?
+  phrasing_ops: 8
   slug: peertube-video-comments-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Download video files
   name: PeerTube Video Download API
+  phrasing_intents:
+  - id: getDownloadVideosGenerateByVideoIdOrUUID
+    intent: Generate a downloadable video file
+    question: How do I download a video file from PeerTube as a single MP4?
+  phrasing_ops: 1
   slug: peertube-video-download-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: The Video Embed Privacy API from PeerTube — 2 operation(s) for video embed privacy.
   name: PeerTube Video Embed Privacy API
+  phrasing_intents:
+  - id: getVideoEmbedPrivacy
+    intent: Get a video's embed privacy policy
+    question: Can I check which domains are allowed to embed a video?
+  - id: updateVideoEmbedPrivacy
+    intent: Set a video's embed privacy policy
+    question: How do I stop all domains from embedding a video?
+  - id: isVideoEmbedOnDomainAllowed
+    intent: Check if a video can be embedded on a domain
+    question: Is embedding the video on my site allowed?
+  phrasing_ops: 3
   slug: peertube-video-embed-privacy-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Server syndication feeds of videos
   name: PeerTube Video Feeds API
+  phrasing_intents:
+  - id: getSyndicatedComments
+    intent: Subscribe to comments on videos
+    question: Can I get RSS of comments on a single video?
+  - id: getSyndicatedVideos
+    intent: Subscribe to videos from accounts or channels
+    question: Can I get an RSS feed of videos from a specific account?
+  - id: getSyndicatedSubscriptionVideos
+    intent: Subscribe to videos from my subscriptions
+    question: Can I get a feed of videos from the channels I subscribe to?
+  - id: getVideosPodcastFeed
+    intent: Get a podcast feed of a video channel
+    question: Can I get an XML podcast feed of a video channel's videos?
+  phrasing_ops: 4
   slug: peertube-video-feeds-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations on video files
   name: PeerTube Video Files API
+  phrasing_intents:
+  - id: delVideoHLS
+    intent: Delete a video's HLS files
+    question: How do I remove the HLS files from a video?
+  - id: delVideoWebVideos
+    intent: Delete a video's web video files
+    question: How do I delete the web video files of a video?
+  phrasing_ops: 2
   slug: peertube-video-files-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with listing, adding and removing video imports.
   name: PeerTube Video Imports API
+  phrasing_intents:
+  - id: importVideo
+    intent: Import a video from a torrent or magnet link
+    question: How do I import a torrent or magnet link into PeerTube?
+  - id: postApiV1VideosImportsByIdCancel
+    intent: Cancel a pending video import
+    question: How do I cancel a video import that is still pending?
+  - id: postApiV1VideosImportsByIdRetry
+    intent: Retry a failed video import
+    question: How do I retry a video import that failed?
+  - id: deleteApiV1VideosImportsById
+    intent: Delete an ended video import
+    question: How do I clean up an import that has already finished?
+  phrasing_ops: 4
   slug: peertube-video-imports-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: PeerTube instances can mirror videos from one another, and help distribute some videos. For importing videos as your own, refer to [video imports](#operation/importVideo).
   name: PeerTube Video Mirroring API
+  phrasing_intents:
+  - id: getMirroredVideos
+    intent: List videos being mirrored
+    question: Which videos are currently being mirrored to other servers?
+  - id: putMirroredVideo
+    intent: Mirror a video to another server
+    question: How do I mirror a video to another server?
+  - id: delMirroredVideo
+    intent: Delete a mirror of a video
+    question: How do I stop mirroring a video?
+  phrasing_ops: 3
   slug: peertube-video-mirroring-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations on video passwords.
   name: PeerTube Video Passwords API
+  phrasing_intents:
+  - id: listVideoPasswords
+    intent: List passwords set on a video
+    question: Which passwords are set on a private video?
+  - id: updateVideoPasswordList
+    intent: Replace all passwords on a video
+    question: How do I overwrite every password on a video at once?
+  - id: addVideoPassword
+    intent: Add one password to a video
+    question: How do I add a single password to a video?
+  - id: removeVideoPassword
+    intent: Remove a password from a video
+    question: How do I remove one password from a video?
+  phrasing_ops: 4
   slug: peertube-video-passwords-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Operations dealing with playlists of videos. Playlists are bound to users and/or channels.
   name: PeerTube Video Playlists API
+  phrasing_intents:
+  - id: getApiV1VideoChannelsByChannelHandleVideoPlaylists
+    intent: List a channel's playlists
+    question: What playlists does a particular video channel have?
+  - id: reorderVideoPlaylistsOfChannel
+    intent: Reorder a channel's playlists
+    question: How do I change the order of playlists on a video channel?
+  - id: getPlaylistPrivacyPolicies
+    intent: List playlist privacy policies
+    question: What privacy settings can a video playlist have?
+  - id: getPlaylists
+    intent: List video playlists
+    question: Which video playlists exist across the instance?
+  - id: addPlaylist
+    intent: Create a video playlist
+    question: How do I create a new playlist for my videos?
+  - id: getApiV1VideoPlaylistsByPlaylistId
+    intent: Get a video playlist
+    question: What are the details of one playlist?
+  - id: putApiV1VideoPlaylistsByPlaylistId
+    intent: Update a video playlist
+    question: How do I rename or change the privacy of an existing playlist?
+  - id: deleteApiV1VideoPlaylistsByPlaylistId
+    intent: Delete a video playlist
+    question: How do I delete a playlist I no longer need?
+  phrasing_ops: 16
   slug: peertube-video-playlists-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Like/dislike a video.
   name: PeerTube Video Rates API
+  phrasing_intents:
+  - id: getApiV1UsersMeVideosByVideoIdOrUUIDRating
+    intent: Get my rating on a video
+    question: What rating have I given to a video on my account?
+  - id: putApiV1VideosByIdRate
+    intent: Like or dislike a video
+    question: How do I like or dislike a video on PeerTube?
+  phrasing_ops: 2
   slug: peertube-video-rates-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Video statistics
   name: PeerTube Video Stats API
+  phrasing_intents:
+  - id: getApiV1VideosByIdStatsOverall
+    intent: Get a video's overall stats
+    question: How many views and plays has a video had overall?
+  - id: getApiV1VideosByIdStatsUserAgent
+    intent: Get a video's user-agent stats
+    question: Which browsers and devices have played a video?
+  - id: getApiV1VideosByIdStatsRetention
+    intent: Get a video's retention curve
+    question: How much of a video do viewers typically watch?
+  - id: getApiV1VideosByIdStatsTimeseriesByMetric
+    intent: Get a video's stats over time
+    question: How has a video's view count changed day by day?
+  phrasing_ops: 4
   slug: peertube-video-stats-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Video transcoding related operations
   name: PeerTube Video Transcoding API
+  phrasing_intents:
+  - id: postApiV1VideosByIdStudioEdit
+    intent: Create a studio editing task
+    question: How do I cut or add an intro to a video in PeerTube?
+  - id: createVideoTranscoding
+    intent: Transcode a video
+    question: How do I transcode a video for playback on different devices?
+  phrasing_ops: 2
   slug: peertube-video-transcoding-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: 'Operations dealing with adding video or audio. PeerTube supports two upload modes, and three import modes. ### Upload - [_legacy_](#operation/uploadLegacy), where the video file is sent in a single re'
   name: PeerTube Video Upload API
+  phrasing_intents:
+  - id: uploadLegacy
+    intent: Upload a video in one request
+    question: How do I upload a video to PeerTube in a single request?
+  - id: uploadResumableInit
+    intent: Initialize a resumable video upload
+    question: How do I start a resumable upload of a large video?
+  - id: uploadResumable
+    intent: Send a chunk of a resumable video upload
+    question: How do I resume a video upload that was interrupted?
+  - id: uploadResumableCancel
+    intent: Cancel a resumable video upload
+    question: How do I cancel a resumable video upload before it finishes?
+  - id: importVideo
+    intent: Import a video by URL
+    question: How do I import a video from a magnet link or HTTP URL?
+  - id: replaceVideoSourceResumableInit
+    intent: Replace a video with a resumable upload
+    question: How do I resume replacing a video's source file after an interruption?
+  - id: replaceVideoSourceResumable
+    intent: Send a chunk of a resumable video replacement
+    question: How do I replace a video's source file in chunks?
+  - id: replaceVideoSourceResumableCancel
+    intent: Cancel a resumable video replacement
+    question: How do I cancel a resumable replacement of a video's source?
+  phrasing_ops: 8
   slug: peertube-video-upload-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: The Videos API from PeerTube — 4 operation(s) for videos.
   name: PeerTube Videos API
+  phrasing_intents:
+  - id: getApiV1UsersMeVideosImports
+    intent: List my video import jobs
+    question: Which videos have I imported into PeerTube?
+  - id: getApiV1UsersMeVideos
+    intent: List my videos
+    question: What videos have I uploaded to PeerTube?
+  - id: getApiV1UsersMeSubscriptionsVideos
+    intent: List videos from channels I subscribe to
+    question: What videos have been posted on channels I follow?
+  - id: getVideoPlaylistVideos
+    intent: List the videos in a playlist
+    question: What videos are in a particular playlist?
+  - id: addVideoPlaylistVideo
+    intent: Add a video to a playlist
+    question: How do I add a video to a playlist?
+  phrasing_ops: 5
   slug: peertube-videos-api
 - baseURL: https://{instance}/api/v1
   baseurl_source: declared
   description: Manage list of watched words to detect patterns on objects (like comments of videos)
   name: PeerTube Watched Words API
+  phrasing_intents:
+  - id: getApiV1WatchedWordsAccountsByAccountNameLists
+    intent: List an account's watched words
+    question: Which words is a specific user account watching?
+  - id: postApiV1WatchedWordsAccountsByAccountNameLists
+    intent: Add watched words for an account
+    question: How do I add a new watched-words list for a user account?
+  - id: putApiV1WatchedWordsAccountsByAccountNameListsByListId
+    intent: Update an account's watched-words list
+    question: Can I change the words in an existing watched-words list for an account?
+  - id: deleteApiV1WatchedWordsAccountsByAccountNameListsByListId
+    intent: Delete an account's watched-words list
+    question: How do I remove a watched-words list from a user account?
+  - id: getApiV1WatchedWordsServerLists
+    intent: List server-wide watched words
+    question: What words is the whole server watching?
+  - id: postApiV1WatchedWordsServerLists
+    intent: Add a server-wide watched-words list
+    question: How do I add a watched-words list that applies to the whole server?
+  - id: putApiV1WatchedWordsServerListsByListId
+    intent: Update a server-wide watched-words list
+    question: Can I change the words in a global watched-words list?
+  - id: deleteApiV1WatchedWordsServerListsByListId
+    intent: Delete a server-wide watched-words list
+    question: How do I remove a watched-words list from the whole server?
+  phrasing_ops: 8
   slug: peertube-watched-words-api
 artifact_total: 578
 collections:
@@ -566,6 +1431,11 @@ common:
   title: ''
   type: OpenSource
   url: https://github.com/Chocobozzz/PeerTube
+- group: commercial
+  href: https://artifacts.apis.io/peertube/data-license/peertube-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/peertube-data-license.yml
 description: PeerTube is a free, decentralized, and federated video hosting platform developed by Framasoft as an open-source alternative to centralized video services like YouTube. It enables anyone to self-host a video platform that federates with other instances via ActivityPub, forming a global network of over 1,600 platforms hosting more than one million videos. The REST API supports video uploading and management, channel and playlist operations, live streaming, search and discovery across federated nodes, content moderation, plugin management, and distributed transcoding via remote runner jobs.
 examples:
 - key_count: 9
@@ -1971,18 +2841,18 @@ modified: '2026-06-13'
 name: PeerTube
 nav: Providers
 network: true
-overview: 'PeerTube publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abuses API, Account Blocklist API, Accounts API, and 51 more. Tagged areas include Video, Decentralized, Federation, Open Source, and ActivityPub.
+overview: 'PeerTube publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Abuses API, Account Blocklist API, Accounts API, and 51 more. Tagged areas include Video, Decentralized, Federation, Open Source, and ActivityPub.
 
 
   The PeerTube catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PeerTube''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 14 more developer resources.'
+  PeerTube''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 15 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -2000,15 +2870,32 @@ rules:
     warn: 3
   slug: peertube-jsonschema-spectral-rules
 scopes:
-- name: Peertube Scopes
+- name: PeerTube Scopes
   scope_count: 3
   slug: peertube-scopes
   summary_line: 3 scopes · password
 score:
   band: thin
-  composite: 30.8
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.37
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -2016,13 +2903,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 52.5
+    contract_quality: 57.7
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 30.8
+    operational_transparency: 4.8
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -2035,9 +2922,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2045,11 +2932,11 @@ score:
 screenshot: https://apis.io/screenshots/peertube/peertube-2026-06-20T191525.png
 security:
 - kind: authentication
-  name: Peertube Authentication
+  name: PeerTube Authentication
   slug: peertube-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Peertube Domain Security
+  name: PeerTube Domain Security
   slug: peertube-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: peertube

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Booksy Public API is a partner-facing REST API for managing Booksy businesses and their booking data. It is organized around resource-oriented URLs, returns JSON, uses standard HTTP verbs and stat
@@ -169,6 +173,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/booksy-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/booksy/terms/booksy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/booksy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/booksy/privacy/booksy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/booksy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/booksy/compliance/booksy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/booksy-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/booksy/eligibility/booksy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/booksy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/booksy/ai-preferences/booksy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/booksy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/booksy/data-license/booksy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/booksy-data-license.yml
 created: '2026-07-31'
 description: Booksy is a beauty, wellness and health services platform that pairs a consumer appointment marketplace (booksy.com) with Booksy Biz, a subscription business-management application for salons, barbershops, spas, nail studios, tattoo artists, massage therapists and other independent service providers. The platform covers online booking, calendar and staff scheduling, client records, inventory, no-show protection, digital loyalty cards, marketing tools such as Boost, reviews, and integrated card payments including a Booksy Card Reader and Tap to Pay. Booksy also operates the Booksy Public API, a partner-facing REST API documented at docs.booksy.com that exposes businesses, business categories and amenities, business and staff schedules, resources (staff and appliances), services, service variants, service categories, service and staff photos, consent forms, customers, appointments and appointment status transitions, appointment consents, reviews and review statistics, plus an
   appointment webhook. The API is versioned through an Accept header, authenticates with partner-issued RSA key pairs exchanged for short-lived JWT access tokens, and is served per country from https://<country_code>.booksy.com/public-api/<country_code>/.
@@ -192,7 +226,7 @@ overview: 'Booksy is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Booksy catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Booksy''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, changelog, and 19 more developer resources.'
+  Booksy''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, changelog, and 25 more developer resources.'
 plans:
 - name: Booksy Plans
   plan_count: 10
@@ -200,16 +234,27 @@ plans:
 - name: Booksy Price Estimates
   plan_count: 0
   slug: booksy-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Booksy Rate Limits
   slug: booksy-rate-limits
 score:
   band: developing
-  composite: 52.9
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    base: 51.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.6
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -217,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 39.3
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 52.9
+    operational_transparency: 54.8
+  previous_composite: 51.6
   provenance:
     conformance: derived
   regulatory:
@@ -231,9 +276,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 2
-  name: Phoenix Agentic Access
+  name: Arize Phoenix Agentic Access
   operation_count: 84
   slug: phoenix-agentic-access
   summary_line: 84 operations · 43 acting · 2 human-in-the-loop
@@ -132,7 +136,7 @@ apis:
   description: The Oauth2 API from Arize Phoenix — 2 operation(s) for oauth2.
   name: Arize Phoenix Oauth2 API
   slug: phoenix-oauth2-api
-artifact_total: 55
+artifact_total: 76
 collections:
 - collection_type: open
   name: Arize-Phoenix REST annotation_configs API
@@ -248,21 +252,21 @@ created: '2026-06-13'
 description: Arize Phoenix is an open-source AI observability and evaluation platform built on OpenTelemetry, enabling developers to trace, evaluate, and debug LLM applications in production or locally. Phoenix exposes a REST API for programmatically ingesting spans and traces, managing datasets, running experiments, submitting annotations, and querying evaluation results. The platform supports a wide range of LLM frameworks including LangChain, LlamaIndex, OpenAI, Anthropic, and CrewAI through auto-instrumentation. Phoenix can be self-hosted in a single command or used as a managed cloud service (Arize AX), with authentication via API keys and OAuth2/OIDC for enterprise deployments.
 examples:
 - key_count: 1
-  name: Phoenix Annotate Spans Example
+  name: Arize Phoenix Annotate Spans Example
   slug: phoenix-annotate-spans-example
 - key_count: 0
-  name: Phoenix Create Experiment Example
+  name: Arize Phoenix Create Experiment Example
   slug: phoenix-create-experiment-example
 - key_count: 1
-  name: Phoenix Create Project Example
+  name: Arize Phoenix Create Project Example
   slug: phoenix-create-project-example
 - key_count: 1
-  name: Phoenix Create Span Example
+  name: Arize Phoenix Create Span Example
   slug: phoenix-create-span-example
 finops:
 - has_sources: false
   method: generated
-  name: Phoenix Finops
+  name: Arize Phoenix Finops
   primary_unit: ''
   service_category: ''
   slug: phoenix-finops
@@ -278,27 +282,90 @@ json_schemas:
 - name: AnnotationResult
   property_count: 3
   slug: phoenix-annotationresult
+- name: ChatRequest
+  property_count: 0
+  slug: phoenix-chat-request
+- name: CreateAnnotationConfigData
+  property_count: 0
+  slug: phoenix-create-annotation-config-data
+- name: CreateAnnotationConfigResponseBody
+  property_count: 1
+  slug: phoenix-create-annotation-config-response-body
+- name: CreatePromptRequestBody
+  property_count: 2
+  slug: phoenix-create-prompt-request-body
+- name: CreatePromptResponseBody
+  property_count: 1
+  slug: phoenix-create-prompt-response-body
+- name: CreateUserRequestBody
+  property_count: 2
+  slug: phoenix-create-user-request-body
+- name: CreateUserResponseBody
+  property_count: 1
+  slug: phoenix-create-user-response-body
 - name: Dataset
   property_count: 7
   slug: phoenix-dataset
 - name: DatasetVersion
   property_count: 4
   slug: phoenix-datasetversion
+- name: DeleteAnnotationConfigResponseBody
+  property_count: 1
+  slug: phoenix-delete-annotation-config-response-body
 - name: Experiment
   property_count: 14
   slug: phoenix-experiment
 - name: ExperimentRun
   property_count: 9
   slug: phoenix-experimentrun
+- name: GetAnnotationConfigResponseBody
+  property_count: 1
+  slug: phoenix-get-annotation-config-response-body
+- name: GetAnnotationConfigsResponseBody
+  property_count: 2
+  slug: phoenix-get-annotation-configs-response-body
+- name: GetPromptVersionTagsResponseBody
+  property_count: 2
+  slug: phoenix-get-prompt-version-tags-response-body
+- name: GetPromptVersionsResponseBody
+  property_count: 2
+  slug: phoenix-get-prompt-versions-response-body
+- name: GetPromptsResponseBody
+  property_count: 2
+  slug: phoenix-get-prompts-response-body
+- name: GetUsersResponseBody
+  property_count: 2
+  slug: phoenix-get-users-response-body
+- name: GetViewerResponseBody
+  property_count: 1
+  slug: phoenix-get-viewer-response-body
 - name: Project
   property_count: 3
   slug: phoenix-project
+- name: PromptVersionTagData
+  property_count: 2
+  slug: phoenix-prompt-version-tag-data
+- name: ResponseBody[UpsertOrDeleteSecretsResult]
+  property_count: 1
+  slug: phoenix-response-body-upsert-or-delete-secrets-result
 - name: Span
   property_count: 11
   slug: phoenix-span
 - name: SpanAnnotation
   property_count: 11
   slug: phoenix-spanannotation
+- name: _SummarizeRequest
+  property_count: 4
+  slug: phoenix-summarize-request
+- name: _SummarizeResponse
+  property_count: 1
+  slug: phoenix-summarize-response
+- name: UpdateAnnotationConfigResponseBody
+  property_count: 1
+  slug: phoenix-update-annotation-config-response-body
+- name: UpsertOrDeleteSecretsRequest
+  property_count: 1
+  slug: phoenix-upsert-or-delete-secrets-request
 jsonld:
 - class_count: 17
   name: Phoenix Context
@@ -309,7 +376,7 @@ modified: '2026-06-13'
 name: Arize Phoenix
 nav: Providers
 network: true
-overview: 'Arize Phoenix publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotation Configs API, Annotations API, Arize Phoenix Version API, and 14 more. Tagged areas include LLM Observability, AI Evaluation, OpenTelemetry, Tracing, and LLMOps.
+overview: 'Arize Phoenix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Annotation Configs API, Annotations API, Arize Phoenix Version API, and 14 more. Tagged areas include LLM Observability, AI Evaluation, OpenTelemetry, Tracing, and LLMOps.
 
 
   The Arize Phoenix catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -317,13 +384,13 @@ overview: 'Arize Phoenix publishes 17 API contracts indexed on the [APIs.io](htt
 
   Arize Phoenix''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Phoenix Plans Pricing
+- name: Arize Phoenix Plans Pricing
   plan_count: 5
   slug: phoenix-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Phoenix Rate Limits
+  name: Arize Phoenix Rate Limits
   slug: phoenix-rate-limits
 rules:
 - authorship: generated
@@ -339,7 +406,24 @@ rules:
   slug: phoenix-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 31.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.17
   coverage:
     artifact_dirs: 18
     catalog_earned: 70.8
@@ -349,13 +433,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 51.5
+    contract_quality: 56.1
     developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 32.1
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -368,9 +452,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -378,7 +462,7 @@ score:
 screenshot: https://apis.io/screenshots/phoenix/phoenix-2026-06-20T191644.png
 security:
 - kind: domain-security
-  name: Phoenix Domain Security
+  name: Arize Phoenix Domain Security
   slug: phoenix-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: phoenix

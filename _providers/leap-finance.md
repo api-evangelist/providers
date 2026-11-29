@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -135,6 +139,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/leap-finance-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/leap-finance/terms/leap-finance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leap-finance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leap-finance/privacy/leap-finance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leap-finance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leap-finance/eligibility/leap-finance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leap-finance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leap-finance/ai-preferences/leap-finance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leap-finance-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leap-finance/data-license/leap-finance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leap-finance-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: Leap Finance Inc. is a direct-to-consumer education lender with no developer program of any kind — no docs.* or developer.* host resolves for either leapfinance.com or leapscholar.com, and the only reachable API host, api.leapscholar.com, is a private application backend that answers every unauthenticated request with a bare HTTP 403 or a Spring Boot path-variable conversion error.
@@ -162,12 +191,12 @@ network: true
 overview: 'Leap Finance is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Lending, Student Loans, and Education Finance.
 
 
-  Leap Finance''s developer surface includes support, signup flow, engineering blog, authentication, and 16 more developer resources.'
+  Leap Finance''s developer surface includes support, signup flow, engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Leap Finance Plans Pricing
   plan_count: 0
   slug: leap-finance-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Leap Finance Rate Limits
@@ -179,9 +208,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 21.1
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 20.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.17
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -189,12 +229,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,7 +242,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 21.1
+  previous_composite: 22.2
   provenance:
     conformance: first-party
   regulatory:
@@ -210,9 +250,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

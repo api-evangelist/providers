@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 49.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 3
   human_in_the_loop: 0
   name: Chartmetric Agentic Access
-  operation_count: 26
+  operation_count: 155
   slug: chartmetric-agentic-access
-  summary_line: 26 operations · 1 acting
+  summary_line: 155 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://api.chartmetric.com/api
@@ -239,7 +243,7 @@ modified: '2026-06-21'
 name: Chartmetric
 nav: Providers
 network: true
-overview: 'Chartmetric publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charts API, Search API, Album API, and 14 more. Tagged areas include Music, Analytics, Artist Intelligence, Streaming, and Charts.
+overview: 'Chartmetric publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Charts API, Search API, Album API, and 14 more. Tagged areas include Music, Analytics, Artist Intelligence, Streaming, and Charts.
 
 
   The Chartmetric catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -250,7 +254,7 @@ plans:
 - name: Chartmetric Plans Pricing
   plan_count: 4
   slug: chartmetric-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Chartmetric Rate Limits
@@ -270,7 +274,24 @@ rules:
   slug: chartmetric-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.99
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.5
@@ -278,15 +299,15 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 52.0
+    contract_quality: 58.8
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 28.7
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 31.0
   provenance:
     agentic_access: derived
     contracts:
@@ -300,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

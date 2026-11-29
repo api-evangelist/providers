@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 77
-  human_in_the_loop: 5
+- acting_count: 72
+  human_in_the_loop: 4
   name: Moment Agentic Access
-  operation_count: 157
+  operation_count: 153
   slug: moment-agentic-access
-  summary_line: 157 operations · 77 acting · 5 human-in-the-loop
+  summary_line: 153 operations · 72 acting · 4 human-in-the-loop
 api_count: 19
 apis:
 - description: REST and WebSocket API for fixed-income reference data, evaluated pricing, order books, analytics, order/RFQ execution, and portfolio optimization.
@@ -271,12 +275,17 @@ apis:
   description: The Orderbook API from Moment — 2 operation(s) for orderbook.
   name: Moment Orderbook API
   slug: moment-orderbook-api
-artifact_total: 114
+artifact_total: 124
 asyncapis:
 - description: ''
   name: Moment Realtime Webhooks
   slug: moment-realtime-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/moment/capabilities/moment-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/moment-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/moment/agentic-access/moment-agentic-access.yml
   title: ''
@@ -419,6 +428,11 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/moment-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/moment/compliance/moment-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moment-compliance.yml
 created: '2026-07-17'
 description: Moment is the AI operating system for investment management and the fixed-income infrastructure that powers bond data, pricing, and trading for digital wealth platforms, RIAs, and brokerages. Through simple REST and WebSocket APIs it delivers institutional-grade reference data on 500,000+ (1M+ global) fixed-income securities — corporates, treasuries, agencies, municipals, CDs, ABS/MBS and structured products — plus real-time and historical evaluated pricing, live top-of-order-book and full order books, and advanced analytics (yield conversion, markups, duration, spreads, liquidity scores, implied default). Its execution management system covers orders, RFQs, smart order routing, allocations, block trades, corporate actions, portfolio optimization, model and asset-allocation management, and account, risk-control, and cash-raise operations. Moment works with wealth firms overseeing more than $10 trillion in assets across 60,000+ advisors.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/moment.png
@@ -465,6 +479,15 @@ json_schemas:
 - name: CentAmount
   property_count: 0
   slug: moment-cent-amount
+- name: ControlRef
+  property_count: 1
+  slug: moment-control-ref
+- name: ControlResponse
+  property_count: 21
+  slug: moment-control-response
+- name: ControlSpec
+  property_count: 7
+  slug: moment-control-spec
 - name: CorporateActionDetailResponse
   property_count: 1
   slug: moment-corporate-action-detail-response
@@ -477,6 +500,15 @@ json_schemas:
 - name: CreateRFQ
   property_count: 17
   slug: moment-create-rfq
+- name: CreateRFQListResponse
+  property_count: 2
+  slug: moment-create-rfqlist-response
+- name: CreateRFQList
+  property_count: 12
+  slug: moment-create-rfqlist
+- name: CreateRFQResponse
+  property_count: 1
+  slug: moment-create-rfqresponse
 - name: Current Holdings
   property_count: 0
   slug: moment-current-holdings
@@ -486,6 +518,9 @@ json_schemas:
 - name: Customizations
   property_count: 1
   slug: moment-customizations
+- name: DailySummariesPage
+  property_count: 4
+  slug: moment-daily-summaries-page
 - name: Event Data
   property_count: 0
   slug: moment-event-data
@@ -513,6 +548,9 @@ json_schemas:
 - name: FullOrderBookResponse
   property_count: 3
   slug: moment-full-order-book-response
+- name: GetRFQResponse
+  property_count: 24
+  slug: moment-get-rfqresponse
 - name: HydratedQuote
   property_count: 8
   slug: moment-hydrated-quote
@@ -525,6 +563,9 @@ json_schemas:
 - name: IPAllowlistResponse
   property_count: 1
   slug: moment-ipallowlist-response
+- name: ListResponse
+  property_count: 1
+  slug: moment-list-response
 - name: LiveInventoryRequest
   property_count: 17
   slug: moment-live-inventory-request
@@ -594,6 +635,9 @@ json_schemas:
 - name: ReplacementCandidatesRequest
   property_count: 7
   slug: moment-replacement-candidates-request
+- name: TransactionsPage
+  property_count: 4
+  slug: moment-transactions-page
 - name: UpdateFilterListRequest
   property_count: 1
   slug: moment-update-filter-list-request
@@ -613,14 +657,14 @@ modified: '2026-07-20'
 name: Moment
 nav: Providers
 network: true
-overview: 'Moment publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Filter Lists API, Models API, Orders API, and 42 more. Tagged areas include Company, Fixed Income, Bonds, Trading, and Market Data.
+overview: 'Moment publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Filter Lists API, Models API, Orders API, and 42 more. Tagged areas include Company, Fixed Income, Bonds, Trading, and Market Data.
 
 
   The Moment catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Moment''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 24 more developer resources.'
-random_paper: 8
+  Moment''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 26 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -636,23 +680,40 @@ rules:
   slug: moment-rules
 score:
   band: developing
-  composite: 46.5
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 20.6
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 44.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.85
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 3.9
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 72.4
+    contract_quality: 73.1
     developer_ergonomics: 50.6
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 45.2
+    operational_transparency: 26.2
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -668,9 +729,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

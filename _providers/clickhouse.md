@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-06'
+  score: 58.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 81
+- acting_count: 88
   human_in_the_loop: 1
-  name: Clickhouse Agentic Access
-  operation_count: 153
+  name: ClickHouse Agentic Access
+  operation_count: 169
   slug: clickhouse-agentic-access
-  summary_line: 153 operations · 81 acting · 1 human-in-the-loop
-api_count: 3
+  summary_line: 169 operations · 88 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - description: HTTP interface (default port 8123, HTTPS 8443) for executing SQL queries against ClickHouse. Supports SELECT via GET, mutations via POST, multiple output formats (JSON, CSV, XML, TabSeparated), and au
   name: ClickHouse HTTP Interface
@@ -444,21 +448,77 @@ apis:
   baseurl_source: declared
   description: The Notifications API from ClickHouse — 2 operation(s) for notifications.
   name: ClickHouse Notifications API
+  phrasing_intents:
+  - id: notificationGetList
+    intent: List organization notifications
+    question: What notifications has my organization received recently?
+  - id: notificationTypesGetList
+    intent: List notification types for an organization
+    question: Which notification types can my organization receive?
+  phrasing_ops: 2
   slug: clickhouse-notifications-api
 - baseURL: https://api.clickhouse.cloud
   baseurl_source: declared
   description: The Query API endpoints API from ClickHouse — 2 operation(s) for query api endpoints.
   name: ClickHouse Query API endpoints API
+  phrasing_intents:
+  - id: queryApiEndpointList
+    intent: List Query API endpoints on a service
+    question: Which Query API endpoints are active on my ClickHouse Cloud service?
+  - id: queryApiEndpointCreate
+    intent: Create a Query API endpoint
+    question: How do I expose a SQL query as a Query API endpoint?
+  - id: queryApiEndpointDelete
+    intent: Delete a Query API endpoint
+    question: How do I remove a Query API endpoint from a service?
+  - id: queryApiEndpointGet
+    intent: Get a Query API endpoint
+    question: What SQL and roles does a particular Query API endpoint use?
+  - id: queryApiEndpointUpdate
+    intent: Update a Query API endpoint
+    question: How do I change the SQL a Query API endpoint runs?
+  phrasing_ops: 5
   slug: clickhouse-query-api-endpoints-api
 - baseURL: https://api.clickhouse.cloud
   baseurl_source: declared
   description: The Saved queries API from ClickHouse — 2 operation(s) for saved queries.
   name: ClickHouse Saved queries API
+  phrasing_intents:
+  - id: savedQueryList
+    intent: List saved queries
+    question: Which saved queries have I saved on this service?
+  - id: savedQueryCreate
+    intent: Save a SQL query
+    question: How do I save a SQL query so I can run it again later?
+  - id: savedQueryDelete
+    intent: Delete a saved query
+    question: How do I delete a saved query?
+  - id: savedQueryGet
+    intent: Get a saved query
+    question: What SQL is stored in one of my saved queries?
+  - id: savedQueryUpdate
+    intent: Update a saved query
+    question: Can I change the SQL in a saved query?
+  phrasing_ops: 5
   slug: clickhouse-saved-queries-api
 - baseURL: https://api.clickhouse.cloud
   baseurl_source: declared
   description: The Snapshot API from ClickHouse — 3 operation(s) for snapshot.
   name: ClickHouse Snapshot API
+  phrasing_intents:
+  - id: snapshotGetList
+    intent: List a service's snapshots
+    question: What snapshots exist for my ClickHouse service?
+  - id: snapshotGet
+    intent: Get a snapshot
+    question: How do I check the status of one snapshot?
+  - id: snapshotConfigurationGet
+    intent: Get a service's snapshot settings
+    question: Is scheduled snapshotting turned on for my service?
+  - id: snapshotConfigurationUpdate
+    intent: Update a service's snapshot settings
+    question: Can I turn scheduled snapshots on for my service?
+  phrasing_ops: 4
   slug: clickhouse-snapshot-api
 artifact_total: 61
 asyncapis:
@@ -752,12 +812,32 @@ common:
   title: ''
   type: Playground
   url: https://sql.clickhouse.com
+- group: commercial
+  href: https://artifacts.apis.io/clickhouse/terms/clickhouse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clickhouse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clickhouse/privacy/clickhouse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clickhouse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clickhouse/eligibility/clickhouse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clickhouse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clickhouse/data-license/clickhouse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clickhouse-data-license.yml
 created: '2024-01-01'
 description: ClickHouse is a fast open-source column-oriented database management system that enables real-time analytical reporting using SQL. ClickHouse exposes multiple interfaces - an HTTP interface for SQL queries, native TCP, MySQL and PostgreSQL wire-compatible interfaces, and a gRPC interface - and the ClickHouse Cloud management plane offers a public OpenAPI-described REST API for provisioning and managing services, organizations, members, API keys, backups, and private endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Clickhouse Finops
+  name: ClickHouse Finops
   primary_unit: compute unit / hr
   service_category: ''
   slug: clickhouse-finops
@@ -777,24 +857,24 @@ modified: '2026-09-16'
 name: ClickHouse
 nav: Providers
 network: true
-overview: 'ClickHouse publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including HTTP Interface API, Ping API, Play API, and 22 more. Tagged areas include ClickHouse, Analytics, Cloud Database, Column-Oriented, and Database.
+overview: 'ClickHouse publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including HTTP Interface API, Ping API, Play API, and 22 more. Tagged areas include ClickHouse, Analytics, Cloud Database, Column-Oriented, and Database.
 
 
   The ClickHouse catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  ClickHouse''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, engineering blog, pricing, support, and 48 more developer resources.'
+  ClickHouse''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, engineering blog, pricing, support, and 52 more developer resources.'
 plans:
-- name: Clickhouse Plans Pricing
+- name: ClickHouse Plans Pricing
   plan_count: 5
   slug: clickhouse-plans-pricing
-- name: Clickhouse Price Estimates
+- name: ClickHouse Price Estimates
   plan_count: 0
   slug: clickhouse-price-estimates
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Clickhouse Rate Limits
+  name: ClickHouse Rate Limits
   slug: clickhouse-rate-limits
 rules:
 - authorship: generated
@@ -822,28 +902,51 @@ rules:
     warn: 5
   slug: clickhouse-rules
 scopes:
-- name: Clickhouse Scopes
+- name: ClickHouse Scopes
   scope_count: 5
   slug: clickhouse-scopes
   summary_line: 5 scopes
 score:
   band: exemplar
   composite: 76.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 68.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.87
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 66.8
+    artifact_dirs: 46
+    catalog_earned: 63.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 48.3
+    catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 15.9
-    contract_quality: 61.9
-    developer_ergonomics: 83.3
-    discoverability: 71.7
-    operational_transparency: 73.7
+    contract_quality: 63.7
+    developer_ergonomics: 86.9
+    discoverability: 66.7
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 76.9
   provenance:
     agentic_access: derived
@@ -861,8 +964,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -870,19 +973,19 @@ score:
 screenshot: https://apis.io/screenshots/clickhouse/clickhouse-2026-06-20T174515.png
 security:
 - kind: authentication
-  name: Clickhouse Authentication
+  name: ClickHouse Authentication
   slug: clickhouse-authentication
   summary_line: http/apiKey/oauth2 · 0 schemes
 - kind: domain-security
-  name: Clickhouse Domain Security
+  name: ClickHouse Domain Security
   slug: clickhouse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clickhouse Vulnerability Disclosure
+  name: ClickHouse Vulnerability Disclosure
   slug: clickhouse-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Clickhouse Trust Center
+  name: ClickHouse Trust Center
   slug: clickhouse-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 skill_count: 11

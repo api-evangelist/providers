@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
   name: Cofactr Agentic Access
-  operation_count: 4
+  operation_count: 3
   slug: cofactr-agentic-access
-  summary_line: 4 operations · 1 acting
+  summary_line: 3 operations · 1 acting
 api_count: 1
 apis:
 - description: 'REST API for the Cofactr platform: BOMs, purchase orders, kits, invoices, and inventory, scoped per organization via org_id, with outbound webhooks for created/updated events.'
@@ -125,11 +129,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/cofactr-authentication.yml
-- group: docs
-  href: https://artifacts.apis.io/cofactr/openapi/_original/cofactr-knowledge-graph-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/cofactr-knowledge-graph-openapi-original.json
 - group: other
   href: https://artifacts.apis.io/cofactr/overlays/cofactr-knowledge-graph-overlay.yaml
   title: ''
@@ -224,6 +223,31 @@ common:
   title: ''
   type: Security
   url: https://www.cofactr.com/cofactrs-bug-bounty
+- group: commercial
+  href: https://artifacts.apis.io/cofactr/terms/cofactr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cofactr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cofactr/privacy/cofactr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cofactr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cofactr/eligibility/cofactr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cofactr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cofactr/ai-preferences/cofactr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cofactr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cofactr/data-license/cofactr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cofactr-data-license.yml
 created: '2026-07-17'
 description: 'Cofactr provides electronics supply chain infrastructure for hardware manufacturers — component intelligence, procurement execution, and ITAR-registered warehousing and kitting — so teams avoid shortages and production delays with full traceability. Its developer surface exposes two REST APIs: the Knowledge Graph (Component Cloud) API for searching parts, offers, pricing, and specs, and the Platform API for BOMs, purchase orders, kits, invoices, and inventory, plus outbound webhooks and integrations with NetSuite, SAP, Arena, Altium 365, QuickBooks, and more.'
 image: https://cdn.sanity.io/images/fdrwu6gi/production/4ecf7716c98de655cbae16fedb06c8142e446975-600x592.jpg?w=1200&fm=webp
@@ -232,14 +256,14 @@ modified: '2026-07-18'
 name: Cofactr
 nav: Providers
 network: true
-overview: 'Cofactr publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Products API, and 1 more. Tagged areas include Company, Physical AI, Component Intelligence, Electronics, and Supply Chain.
+overview: 'Cofactr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Batch API, Products API, and 1 more. Tagged areas include Company, Physical AI, Component Intelligence, Electronics, and Supply Chain.
 
 
   The Cofactr catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cofactr''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 24 more developer resources.'
-random_paper: 18
+  Cofactr''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 28 more developer resources.'
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Cofactr Rate Limits
@@ -259,23 +283,40 @@ rules:
   slug: cofactr-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.77
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 63.5
+    contract_quality: 65.4
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 47.4
+    operational_transparency: 21.4
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,8 +333,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

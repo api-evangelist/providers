@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The SOPS decrypt Go package provides programmatic access to SOPS-encrypted files from Go applications. It supports decryption of YAML, JSON, ENV, INI, and binary formats using configured key managemen
@@ -125,16 +129,26 @@ common:
   title: ''
   type: Security
   url: https://github.com/getsops/sops/blob/main/SECURITY.md
+- group: commercial
+  href: https://artifacts.apis.io/sops/terms/sops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sops-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/sops/data-license/sops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sops-data-license.yml
 created: '2025'
 description: SOPS (Secrets OPerationS) is a CNCF Sandbox encrypted file editor that supports YAML, JSON, ENV, INI, and binary formats. SOPS encrypts file values while leaving keys in cleartext, enabling secure storage of secrets in version control systems. Supports AWS KMS, GCP KMS, Azure Key Vault, HuaweiCloud KMS, age, and PGP for key management. Originally created at Mozilla and donated to the CNCF in 2023.
 examples:
 - key_count: 8
-  name: Sops Encrypt File Example
+  name: SOPS Encrypt File Example
   slug: sops-encrypt-file-example
 finops:
 - has_sources: false
   method: generated
-  name: Sops Finops
+  name: SOPS Finops
   primary_unit: request
   service_category: API
   slug: sops-finops
@@ -145,7 +159,7 @@ json_schemas:
   property_count: 1
   slug: sops-encrypted-file
 json_structures:
-- name: Sops Config Structure
+- name: SOPS Config Structure
   property_count: 0
   slug: sops-config-structure
 jsonld:
@@ -164,15 +178,15 @@ overview: 'SOPS is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The SOPS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SOPS''s developer surface includes documentation, release notes, changelog, engineering blog, and 15 more developer resources.'
+  SOPS''s developer surface includes documentation, release notes, changelog, engineering blog, and 17 more developer resources.'
 plans:
-- name: Sops Plans Pricing
+- name: SOPS Plans Pricing
   plan_count: 3
   slug: sops-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Sops Rate Limits
+  name: SOPS Rate Limits
   slug: sops-rate-limits
 rules:
 - authorship: generated
@@ -188,9 +202,25 @@ rules:
   slug: sops-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 21.8
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 4.62
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 18.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.8
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -198,24 +228,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 21.8
+  previous_composite: 22.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -224,7 +255,7 @@ score:
 screenshot: https://apis.io/screenshots/sops/sops-2026-06-20T194211.png
 security:
 - kind: domain-security
-  name: Sops Domain Security
+  name: SOPS Domain Security
   slug: sops-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: sops

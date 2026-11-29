@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.matik.io/api/1.0/
@@ -203,6 +207,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/matik/terms/matik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matik/privacy/matik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matik/compliance/matik-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/matik-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/matik/eligibility/matik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/matik-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/matik/ai-preferences/matik-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/matik-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/matik/data-license/matik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/matik-data-license.yml
 created: '2026-07-17'
 description: Matik is a data-driven content automation platform that generates personalized presentations, documents, spreadsheets, reports, and emails directly from connected data sources — BI tools, CRMs, data warehouses, spreadsheets, and REST APIs. Teams in Sales, Customer Success, and Revenue Operations use templates with dynamic content, conditional logic, and AI-generated narratives to produce on-brand content at scale across Google Slides, PowerPoint, PDF, and email. Matik exposes a REST External API (OAuth 2.0) covering templates, presentations, dynamic content, data sources, bulk generation, analytics, webhooks, and AI query building, plus a beta MCP server for agent-driven content generation.
 finops:
@@ -229,12 +263,12 @@ overview: 'Matik is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Matik catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Matik''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 26 more developer resources.'
+  Matik''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 32 more developer resources.'
 plans:
 - name: Matik Plans Pricing
   plan_count: 0
   slug: matik-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Matik Rate Limits
@@ -246,9 +280,20 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.5
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 47.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.54
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -256,13 +301,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 63.7
     discoverability: 71.7
-    operational_transparency: 26.3
-  previous_composite: 48.5
+    operational_transparency: 26.2
+  previous_composite: 49.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -276,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

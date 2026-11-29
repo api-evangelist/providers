@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: xCBL 4.0 is a royalty-free library of XML business documents and reusable components for business-to-business e-commerce, published by Commerce One and still distributed from xcbl.org. It is a documen
@@ -117,6 +121,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/commerce-one-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/commerce-one/terms/commerce-one-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/commerce-one-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/commerce-one/eligibility/commerce-one-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/commerce-one-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/commerce-one/data-license/commerce-one-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/commerce-one-data-license.yml
 created: '2026-07-17'
 description: Commerce One, Inc. was a Pleasanton, California B2B e-commerce software company and one of the defining names of the dot-com era, running the MarketSite marketplace and the Global Trading Web trading network. Founded in 1994 as DistriVision and renamed Commerce One in 1997, it went public in July 1999 and peaked in 2000 at a $21.5B market capitalization on $401M of revenue. It filed for bankruptcy in October 2004; its patent portfolio went to Novell subsidiary JGR Acquisitions and the Commerce One name to Perfect Commerce in 2006. The company no longer operates and has no live API or developer portal. What survives, and what this profile documents, is xCBL — the XML Common Business Library — a royalty-free library of 44 XML business documents across 9 namespaces, still published and downloadable from xcbl.org. Commerce One also created SOX, the schema language that influenced W3C XML Schema and JAXB.
 image: http://xcbl.org/images/xCBLtop.gif
@@ -128,13 +147,13 @@ network: true
 overview: 'Commerce One is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, B2B, E-Commerce, Procurement, and Supply Chain.
 
 
-  Commerce One''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, code examples, changelog, and 9 more developer resources.'
-random_paper: 10
+  Commerce One''s developer surface includes documentation, API reference, getting-started guide, support, FAQ, code examples, changelog, and 12 more developer resources.'
+random_paper: 14
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 42.0
     catalog_earned_first_party: 5.0
     catalog_gap: 73.0
@@ -157,9 +176,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

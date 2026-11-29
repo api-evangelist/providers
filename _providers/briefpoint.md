@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Briefpoint provides AI‑powered legal discovery automation APIs as described on their developer portal.
@@ -104,6 +108,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://briefpoint.ai/terms-and-conditions/
+- group: commercial
+  href: https://artifacts.apis.io/briefpoint/terms/briefpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/briefpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/briefpoint/privacy/briefpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/briefpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/briefpoint/eligibility/briefpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/briefpoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/briefpoint/ai-preferences/briefpoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/briefpoint-ai-preferences.yml
 coverage:
   checked: '2026-10-28'
   detail: Briefpoint website and developer portal return HTML pages but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files were found.
@@ -131,28 +155,39 @@ network: true
 overview: 'Briefpoint publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Legal Tech, Artificial Intelligence, Discovery, Document Automation, and Litigation.
 
 
-  Briefpoint''s developer surface includes support, engineering blog, pricing, and 10 more developer resources.'
+  Briefpoint''s developer surface includes support, engineering blog, pricing, and 14 more developer resources.'
 plans:
 - name: Briefpoint Plans Pricing
   plan_count: 1
   slug: briefpoint-plans-pricing
-random_paper: 18
+random_paper: 8
 score:
   band: emerging
-  composite: 15.2
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 19.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.35
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 60.0
     operational_transparency: 0.0
   needs_work:
@@ -161,7 +196,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.6
+  previous_composite: 19.3
   provenance:
     conformance: derived
     mcp: first-party
@@ -170,9 +205,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Part of Cuscal's CMS REST API family for card issuers. Enables instant digital card issuance and provisioning of cards into mobile and digital wallets (the 'Pays') for online and in-store transactions
@@ -48,7 +52,7 @@ apis:
 - description: CMS REST API providing self-service PIN set and change functionality that issuers can embed in mobile payment apps, removing reliance on PIN mailers. Documented on the Cuscal Developer Hub; full refer
   name: Cuscal PIN Services API
   slug: cuscal-pin-services-api
-artifact_total: 8
+artifact_total: 7
 asyncapis:
 - description: ''
   name: Cuscal Webhooks
@@ -141,15 +145,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/cuscal-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/cuscal/terms/cuscal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cuscal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cuscal/privacy/cuscal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cuscal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cuscal/eligibility/cuscal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cuscal-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cuscal/data-license/cuscal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cuscal-data-license.yml
 created: '2026-07-24'
 description: 'Cuscal Limited is Australia''s largest independent provider of payments and regulated data services outside the Big Four banks, founded in 1966 and listed on the ASX (ticker CCL). An Authorised Deposit-taking Institution regulated by APRA and ASIC, Cuscal supplies the connectivity and processing layer beneath hundreds of banks, mutuals, credit unions, fintechs, non-bank lenders and corporates - carrying scheme card issuing and acquiring, the New Payments Platform (NPP) with PayID and PayTo, Direct Entry, BPAY, RTGS, ATM services, AI-driven fraud monitoring, and Consumer Data Right (open banking) data-holder and accredited-data-recipient services. Its acquisitions of Indue and the Paymark/Strategic Payments Services businesses broadened its issuer-processor and acquiring reach. Cuscal''s API posture is B2B and relationship-gated: it runs a public-facing Developer Hub (ReadMe-hosted) documenting CMS REST APIs for card issuing, card controls and PIN services with webhook notifications,
   but the full reference and any machine-readable OpenAPI definitions sit behind client onboarding rather than open self-serve signup.'
 image: https://www.cuscal.com/wp-content/uploads/2025/04/cuscal-logo.svg
 layout: provider
-mcp_servers:
-- description: Remote MCP server at www.developerhub.cuscal.com.au.
-  name: Cuscal Developer Hub MCP (gated)
-  slug: cuscal-developer-hub-mcp-gated
 modified: '2026-10-21'
 name: Cuscal
 nav: Providers
@@ -160,7 +180,7 @@ overview: 'Cuscal is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Cuscal catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cuscal''s developer surface includes documentation, developer portal, engineering blog, support, and 16 more developer resources.'
+  Cuscal''s developer surface includes documentation, developer portal, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Cuscal Plans Pricing
   plan_count: 0
@@ -172,22 +192,33 @@ rate_limits:
   slug: cuscal-rate-limits
 score:
   band: thin
-  composite: 28.7
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.19
+      facet: regulatory
+      mean: 19.5
+      score: 11.6
+      weight: 0.15
+    base: 30.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.56
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 23.8
     discoverability: 71.7
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +226,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 30.4
+  previous_composite: 29.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -204,9 +235,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

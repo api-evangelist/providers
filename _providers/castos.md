@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 4.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Castos API allows managing podcasts, episodes, and private subscribers.
@@ -127,6 +131,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://castos.com/how-to-start-a-podcast/
+- group: commercial
+  href: https://artifacts.apis.io/castos/terms/castos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/castos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/castos/privacy/castos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/castos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/castos/eligibility/castos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/castos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/castos/ai-preferences/castos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/castos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/castos/data-license/castos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/castos-data-license.yml
 created: '2026-10-28'
 description: Castos provides podcast hosting and publishing services, offering tools for creators to launch, grow, and monetize their shows. Their platform includes podcast hosting, hybrid and private podcasting solutions, YouTube republishing, analytics, customizable websites, transcription, AI assistance, and mobile apps. Castos serves businesses, agencies, churches, universities, and nonprofits, with features like commerce, advertising, and enterprise solutions.
 image: https://images-cdn.castos.com/2026/10/castos-default-og.webp
@@ -138,37 +167,48 @@ network: true
 overview: 'Castos is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Podcasts, Hosting, Media, Analytics, and Enterprise.
 
 
-  Castos'' developer surface includes documentation, API reference, engineering blog, pricing, support, getting-started guide, and 13 more developer resources.'
+  Castos'' developer surface includes documentation, API reference, engineering blog, pricing, support, getting-started guide, and 18 more developer resources.'
 plans:
 - name: Castos Plans Pricing
   plan_count: 4
   slug: castos-plans-pricing
-random_paper: 5
+random_paper: 3
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 34.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.81
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 74.1
-    operational_transparency: 7.9
+    developer_ergonomics: 35.7
+    discoverability: 85.7
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.1
+  previous_composite: 33.8
   provenance:
     mcp: unknown
   regulatory:
@@ -176,10 +216,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

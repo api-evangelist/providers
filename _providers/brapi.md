@@ -17,34 +17,38 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 59.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Brapi Agentic Access
-  operation_count: 20
+  name: brapi Agentic Access
+  operation_count: 102
   slug: brapi-agentic-access
-  summary_line: 20 operations
+  summary_line: 102 operations
 api_count: 1
 apis:
 - description: Access structured financial statement data for Brazilian listed companies including balance sheets (BP), income statements (DRE), cash flow (DFC), and value added statements (DVA). Historical data ava
@@ -99,6 +103,7 @@ apis:
   slug: brapi-taxa-basica-de-juros-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
+  conformant_ops: 11
   description: The Ações API from brapi — 12 operation(s) for ações.
   name: brapi Ações API
   slug: brapi-a-es-api
@@ -114,6 +119,7 @@ apis:
   slug: brapi-conta-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
+  conformant_ops: 1
   description: Consulte informações detalhadas sobre ações, BDRs, ETFs e índices brasileiros. Obtenha preços em tempo real, dados fundamentalistas, históricos e dividendos.
   name: brapi Cotações API
   slug: brapi-cota-es-api
@@ -124,6 +130,7 @@ apis:
   slug: brapi-fundos-api
 - baseURL: https://brapi.dev
   baseurl_source: spec
+  conformant_ops: 1
   description: 'Acesse dados completos de FIIs: cotações, indicadores fundamentalistas (P/VP, DY), relatórios gerenciais e histórico de proventos.'
   name: brapi Fundos Imobiliários API
   slug: brapi-fundos-imobili-rios-api
@@ -266,7 +273,7 @@ description: brapi.dev is a Brazilian financial data REST API aggregating public
 finops:
 - has_sources: false
   method: generated
-  name: Brapi Finops
+  name: brapi Finops
   primary_unit: request
   service_category: API
   slug: brapi-finops
@@ -281,7 +288,7 @@ modified: '2026-05-19'
 name: brapi
 nav: Providers
 network: true
-overview: 'brapi publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Criptomoedas API, Fiis API, Inflacao API, and 23 more. Tagged areas include Finance, Brazilian Financial Data, Stock Market, Investment, and Economic Indicators.
+overview: 'brapi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Criptomoedas API, Fiis API, Inflacao API, and 23 more. Tagged areas include Finance, Brazilian Financial Data, Stock Market, Investment, and Economic Indicators.
 
 
   The brapi catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -289,13 +296,13 @@ overview: 'brapi publishes 26 API contracts indexed on the [APIs.io](https://api
 
   brapi''s developer surface includes documentation, pricing, authentication, signup flow, engineering blog, and 10 more developer resources.'
 plans:
-- name: Brapi Plans Pricing
+- name: brapi Plans Pricing
   plan_count: 3
   slug: brapi-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Brapi Rate Limits
+  name: brapi Rate Limits
   slug: brapi-rate-limits
 rules:
 - authorship: generated
@@ -312,28 +319,39 @@ rules:
   slug: brapi-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 35.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.04
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 51.8
+    contract_quality: 58.9
     developer_ergonomics: 23.8
     discoverability: 66.7
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - brazil
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 34.6
+  previous_composite: 36.0
   provenance:
     agentic_access: derived
     contracts:
@@ -348,8 +366,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -358,11 +376,11 @@ score:
 screenshot: https://apis.io/screenshots/brapi/brapi-2026-06-20T173642.png
 security:
 - kind: domain-security
-  name: Brapi Domain Security
+  name: brapi Domain Security
   slug: brapi-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Brapi Vulnerability Disclosure
+  name: brapi Vulnerability Disclosure
   slug: brapi-vulnerability-disclosure
   summary_line: no policy recorded
 slug: brapi

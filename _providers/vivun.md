@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -70,6 +74,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/vivun-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/vivun/terms/vivun-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vivun-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vivun/privacy/vivun-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vivun-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vivun/eligibility/vivun-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vivun-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vivun/ai-preferences/vivun-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vivun-ai-preferences.yml
 created: '2026-07-17'
 description: Vivun is a B2B software company building AI teammates for revenue and sales teams using structured reasoning. Its flagship product, Hero, is an AI teammate built to help sellers win, and it pioneered the PreSales management category with tooling for sales engineering teams. Vivun also promotes a Sales Reasoning Model (SRM) and Agent Intelligence approach. The company is venture-backed by Accel and Menlo Ventures. As of this profile Vivun exposes a public product and trust surface (website, blog, resources, trust center) but does not publish a public developer API, developer portal, or OpenAPI specification; this record captures its verified security, compliance, and web identity for the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vivun.png
@@ -81,13 +105,24 @@ network: true
 overview: 'Vivun is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, B2B, Sales, Artificial Intelligence, and Presales.
 
 
-  Vivun''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 16
+  Vivun''s developer surface includes engineering blog and 10 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 14.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.05
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 14.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

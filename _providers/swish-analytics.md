@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.swishanalytics.com
@@ -228,7 +232,7 @@ modified: '2026-07-21'
 name: Swish Analytics
 nav: Providers
 network: true
-overview: 'Swish Analytics publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including ATP Tennis API, Bet Request API, MLB API, and 7 more. Tagged areas include Company, Sports, Sports Betting, Sportsbook, and Analytics.
+overview: 'Swish Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including ATP Tennis API, Bet Request API, MLB API, and 7 more. Tagged areas include Company, Sports, Sports Betting, Sportsbook, and Analytics.
 
 
   The Swish Analytics catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -251,9 +255,20 @@ rules:
   slug: swish-analytics-rules
 score:
   band: emerging
-  composite: 17.9
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 18.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.82
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 46.5
     catalog_earned_first_party: 5.0
     catalog_gap: 68.5
@@ -263,11 +278,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 33.3
-    contract_quality: 13.9
+    contract_quality: 15.6
     developer_ergonomics: 13.7
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 17.9
+    operational_transparency: 4.8
+  previous_composite: 17.8
   provenance:
     conformance: derived
     contracts:
@@ -282,9 +297,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

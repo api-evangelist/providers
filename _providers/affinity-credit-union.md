@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://ca.linkedin.com/company/affinity-credit-union
+- group: commercial
+  href: https://artifacts.apis.io/affinity-credit-union/terms/affinity-credit-union-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affinity-credit-union-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affinity-credit-union/privacy/affinity-credit-union-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affinity-credit-union-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/affinity-credit-union/eligibility/affinity-credit-union-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affinity-credit-union-eligibility.yml
 created: '2026-07-23'
 description: Affinity Credit Union is a member-owned financial cooperative headquartered in Saskatoon, Saskatchewan, Canada. Formed in 2005 through the amalgamation of several Saskatchewan credit unions, it is the largest credit union in Saskatchewan and among the ten largest in Canada, with roughly CAD 9.6 billion in managed assets and a province-wide branch and advice-centre network serving personal and business members. As a provincially regulated cooperative under its "Banking on Values" mandate, members democratically own and govern the institution. Affinity exposes NO first-party public developer API or developer portal; digital and core banking are delivered through banking-technology providers (the credit-union system's Central 1 rails), and third-party consumer data access today is aggregator/screen-scraping based. Affinity is a stated supporter of the credit-union-system "Open Banking Solution" delivered by Caspian One under the Large Credit Union Coalition, positioning it for
   Canada's legislated-but-not-yet-operational Consumer-Driven Banking framework (FCAC).
@@ -85,13 +104,24 @@ network: true
 overview: 'Affinity Credit Union is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, Canada, Credit Union, and Cooperative.
 
 
-  Affinity Credit Union''s developer surface includes support, engineering blog, and 6 more developer resources.'
-random_paper: 0
+  Affinity Credit Union''s developer surface includes support, engineering blog, and 9 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 10.4
+  band: emerging
+  composite: 11.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 20.4
+      score: 11.0
+      weight: 0.15
+    base: 13.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.61
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,12 +129,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -112,15 +142,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.4
+  previous_composite: 11.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

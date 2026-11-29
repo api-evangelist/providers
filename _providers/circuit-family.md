@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Discovery and payments for AI agents that sell skills per call, paid in USDG via x402.
@@ -135,6 +139,16 @@ common:
   title: ''
   type: Security
   url: https://www.circuit.family/security
+- group: commercial
+  href: https://artifacts.apis.io/circuit-family/terms/circuit-family-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/circuit-family-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/circuit-family/eligibility/circuit-family-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/circuit-family-eligibility.yml
 coverage:
   checked: '2026-11-03'
   detail: No OpenAPI or other machine‑readable contract is published; the API reference pages are HTML only.
@@ -172,8 +186,8 @@ overview: 'Circuit is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Circuit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Circuit''s developer surface includes documentation, getting-started guide, and 17 more developer resources.'
-random_paper: 2
+  Circuit''s developer surface includes documentation, getting-started guide, and 19 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 69
@@ -188,22 +202,41 @@ rules:
     warn: 1
   slug: circuit-family-rules
 score:
-  band: emerging
-  composite: 19.4
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 26.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.64
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 18.9
-    developer_ergonomics: 17.9
-    discoverability: 53.3
-    operational_transparency: 13.2
+    contract_quality: 21.1
+    developer_ergonomics: 28.6
+    discoverability: 63.3
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.6
   provenance:
     conformance: derived
     contracts:
@@ -217,20 +250,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Circuit Family Domain Security
+  name: Circuit Domain Security
   slug: circuit-family-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Circuit Family Vulnerability Disclosure
+  name: Circuit Vulnerability Disclosure
   slug: circuit-family-vulnerability-disclosure
   summary_line: no policy recorded
 slug: circuit-family

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 api_count: 21
 apis:
 - baseURL: https://api-test.freddiemac.com/single-family/affordable-check-api/v2
@@ -431,6 +435,31 @@ common:
   title: ''
   type: Rules
   url: rules/freddie-mac-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/freddie-mac/terms/freddie-mac-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freddie-mac-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freddie-mac/privacy/freddie-mac-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freddie-mac-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/freddie-mac/eligibility/freddie-mac-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/freddie-mac-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/freddie-mac/ai-preferences/freddie-mac-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/freddie-mac-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/freddie-mac/data-license/freddie-mac-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/freddie-mac-data-license.yml
 created: '2024-12-03'
 description: 'Freddie Mac (Federal Home Loan Mortgage Corporation) is the government-sponsored enterprise that provides liquidity, stability and affordability to the U.S. housing market by purchasing and securitizing single-family and multifamily mortgages. Its Single-Family API programme is published through the Freddie Mac Developer Portal and spans the whole mortgage lifecycle: origination (Affordable Check, Income Limits, Loan Look Up, Property Insights, Current Mortgage Snapshot, Beyond ACE), closing (Loan Closing Advisor Loan Submission), selling and delivery (Cash and Guarantor Pricing, Committing and Settlement Purchase Statement, Loan Import into Loan Selling Advisor), post-close data retrieval (Loan Advisor Data Share, Data Share Bid Tape) and default servicing (the Resolve workout, liquidation and valuation/pricing decisioning services). The public catalog publishes 20 OpenAPI 3.0 contracts covering 45 operations; the request and response payloads are modelled on the MISMO reference
   model and the GSE Uniform Mortgage Data Program datasets (UAD, ULAD, ULDD, UCD).'
@@ -452,13 +481,13 @@ modified: '2026-09-10'
 name: Freddie Mac
 nav: Providers
 network: true
-overview: 'Freddie Mac publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affordable Check API, Cash Committing API, Cash Pricing API, and 20 more. Tagged areas include Freddie Mac, Housing, Mortgage, Lending, and Servicing.
+overview: 'Freddie Mac publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Affordable Check API, Cash Committing API, Cash Pricing API, and 20 more. Tagged areas include Freddie Mac, Housing, Mortgage, Lending, and Servicing.
 
 
   The Freddie Mac catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Freddie Mac''s developer surface includes pricing, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 51 more developer resources.'
+  Freddie Mac''s developer surface includes pricing, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 56 more developer resources.'
 plans:
 - name: Freddie Mac Plans Pricing
   plan_count: 1
@@ -479,7 +508,7 @@ press:
 - date: ''
   title: Freddie Mac's Evolved AI/ML Guidance for Mortgage ...
   url: https://richeymay.com/resource/articles/navigating-the-new-frontier-freddie-macs-evolved-ai-ml-guidance-for-mortgage-companies/
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Freddie Mac Rate Limits
@@ -498,9 +527,26 @@ rules:
   slug: freddie-mac-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.69
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.0
     catalog_earned_first_party: 16.0
     catalog_gap: 59.0
@@ -508,18 +554,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 51.4
+    contract_quality: 55.9
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.7
   provenance:
     conformance: first-party
     contracts:
@@ -535,8 +587,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

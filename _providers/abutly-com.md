@@ -13,38 +13,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Abutly Com Agentic Access
+  name: abutly-com Agentic Access
   operation_count: 18
   slug: abutly-com-agentic-access
   summary_line: 18 operations · 14 acting
@@ -57,6 +29,7 @@ apis:
   slug: abutly-com-dataset-api
 - baseURL: https://abutly.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from abutly-com — 1 operation(s) for mcp.
   name: abutly-com MCP API
   slug: abutly-com-mcp-api
@@ -171,6 +144,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://abutly.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/abutly-com/terms/abutly-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abutly-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abutly-com/privacy/abutly-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abutly-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abutly-com/eligibility/abutly-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abutly-com-eligibility.yml
 created: '2026-10-29'
 description: 'Abutly is software for the building owner, small builder or party wall surveyor in England and Wales working under the Party Wall etc. Act 1996: free worksheets that count the notice dates for a party structure notice, a line of junction notice and an adjacent excavation notice, size the award and the schedule of condition from the rooms being recorded, and work the surveyor cost of the job, all with no account; and Abutly Pro, which keeps each address as a record with its notices, its award, its schedule of condition and the dates they were served. It covers party wall paperwork only. It does not find, list, rate or recommend a surveyor, it gives no legal advice, it does not reproduce the Act, and it does not serve Scotland or Northern Ireland.'
 image: https://abutly.com/og.png
@@ -179,18 +167,18 @@ mcp_servers:
 - description: Remote MCP server at abutly.com.
   name: abutly-com MCP Server
   slug: abutly-com-mcp-yml
-modified: '2026-10-29'
+modified: '2026-11-09'
 name: abutly-com
 nav: Providers
 network: true
-overview: 'abutly-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API and MCP API. Tagged areas include Company, Construction, Legal Tech, PartyWall, and United Kingdom.
+overview: 'abutly-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dataset API and MCP API. Tagged areas include Company, Construction, Legal Tech, Party Wall, and United Kingdom.
 
 
   The abutly-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  abutly-com''s developer surface includes authentication, support, pricing, and 20 more developer resources.'
-random_paper: 13
+  abutly-com''s developer surface includes authentication, support, pricing, and 23 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -204,73 +192,18 @@ rules:
     info: 1
     warn: 1
   slug: abutly-com-rules
-score:
-  band: thin
-  composite: 30.1
-  coverage:
-    artifact_dirs: 16
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
-  facets:
-    access_clarity: 15.8
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 16.1
-    discoverability: 75.0
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-kingdom
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - europe
-    - united-kingdom-ireland
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 35.0
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
-  upsert:
-    applies: true
-    score: 0.0
 screenshot: https://apis.io/screenshots/abutly-com/abutly-com-2026-11-03T120151.png
 security:
 - kind: authentication
-  name: Abutly Com Authentication
+  name: abutly-com Authentication
   slug: abutly-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Abutly Com Domain Security
+  name: abutly-com Domain Security
   slug: abutly-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Abutly Com Vulnerability Disclosure
+  name: abutly-com Vulnerability Disclosure
   slug: abutly-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -282,7 +215,7 @@ tags:
 - Company
 - Construction
 - Legal Tech
-- PartyWall
+- Party Wall
 - United Kingdom
 website: https://abutly.com/
 ---

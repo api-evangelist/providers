@@ -19,7 +19,7 @@ name: Koan
 nav: Providers
 network: true
 overview: Koan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, OKRs, Goal Management, Performance Management, and Productivity.
-random_paper: 17
+random_paper: 9
 slug: koan
 tags:
 - Company

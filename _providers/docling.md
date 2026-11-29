@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -91,21 +95,56 @@ apis:
   baseurl_source: spec
   description: Asynchronous conversion submission.
   name: Docling Async API
+  phrasing_intents:
+  - id: convertSourceAsync
+    intent: Submit a URL-based conversion job
+    question: How do I convert a document from a URL asynchronously?
+  - id: convertFileAsync
+    intent: Convert an uploaded file asynchronously
+    question: How do I convert an uploaded PDF or image file asynchronously?
+  phrasing_ops: 2
   slug: docling-async-api
 - baseURL: file:///usr/local/bin
   baseurl_source: spec
   description: Document conversion operations.
   name: Docling Convert API
+  phrasing_intents:
+  - id: cliConvert
+    intent: Convert a document to another format
+    question: How do I convert a PDF to Markdown using the Docling CLI?
+  - id: convertSource
+    intent: Convert documents from URLs or base64
+    question: How do I turn a PDF hosted on a website into a plain text document?
+  - id: convertFile
+    intent: Convert uploaded documents
+    question: How do I convert documents I upload as form data?
+  phrasing_ops: 3
   slug: docling-convert-api
 - baseURL: http://localhost:5001
   baseurl_source: spec
   description: Health and metadata.
   name: Docling System API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check Docling Serve health
+    question: Is Docling Serve up and ready?
+  - id: getOpenApiSpec
+    intent: Get the running Docling Serve OpenAPI spec
+    question: Where can I get the live OpenAPI spec for this Docling Serve instance?
+  phrasing_ops: 2
   slug: docling-system-api
 - baseURL: http://localhost:5001
   baseurl_source: spec
   description: Task status, results, and streaming.
   name: Docling Tasks API
+  phrasing_intents:
+  - id: pollTaskStatus
+    intent: Check an asynchronous conversion task
+    question: Has my document conversion task finished yet?
+  - id: getTaskResult
+    intent: Get a completed conversion task's result
+    question: Where do I get the parsed document once my conversion task is done?
+  phrasing_ops: 2
   slug: docling-tasks-api
 artifact_total: 53
 collections:
@@ -128,6 +167,11 @@ collections:
   name: Docling CLI as REST Async Tasks API
   slug: open-docling-tasks-api
 common:
+- group: other
+  href: https://artifacts.apis.io/docling/capabilities/docling-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/docling-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -307,14 +351,14 @@ modified: '2026-09-16'
 name: Docling
 nav: Providers
 network: true
-overview: 'Docling publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Async API, Convert API, System API, and 15 more. Tagged areas include Documents, Parsing, PDF, OCR, and Layout.
+overview: 'Docling publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Async API, Convert API, System API, and 15 more. Tagged areas include Documents, Parsing, PDF, OCR, and Layout.
 
 
   The Docling catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Docling''s developer surface includes developer portal, documentation, getting-started guide, CLI, release notes, changelog, engineering blog, and 24 more developer resources.'
-random_paper: 16
+  Docling''s developer surface includes developer portal, documentation, getting-started guide, CLI, release notes, changelog, engineering blog, and 25 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -340,10 +384,32 @@ rules:
     warn: 5
   slug: docling-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: base
+      contribution: 2.63
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.45
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -353,14 +419,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 54.3
+    contract_quality: 61.1
     developer_ergonomics: 61.9
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 38.0
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -374,8 +440,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

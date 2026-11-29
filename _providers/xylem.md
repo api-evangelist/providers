@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -77,7 +81,7 @@ apis:
   description: The SerialCard API from Xylem — 3 operation(s) for serialcard.
   name: Xylem Serial Card API
   slug: xylem-serialcard-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: other
   href: https://artifacts.apis.io/xylem/capabilities/xylem-capability-edges.yml
@@ -229,21 +233,49 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/xylem-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/xylem/terms/xylem-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xylem-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xylem/privacy/xylem-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xylem-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xylem/eligibility/xylem-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xylem-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/xylem/data-license/xylem-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xylem-data-license.yml
 created: '2026-03-21'
 description: 'Xylem Inc. (NYSE: XYL) is a global water technology company that moves, treats, analyzes, monitors and returns water to the environment across the full water cycle. Its brands include Sensus smart metering and AMI networks, Xylem Vue utility operations software built with Idrica''s GoAigua platform, YSI water quality instrumentation, HYPACK hydrographic survey software, and the Flygt, Godwin, WEDECO and Aanderaa product lines. Xylem operates live, first-party API hosts for Xylem Cloud, the Xylem Vue services and its product selector, but publishes no API contract, developer portal or reference for any of them; the one machine-readable document it serves anonymously is the OpenID Connect discovery metadata for the Xylem Cloud identity realm.'
+finops:
+- has_sources: true
+  method: derived
+  name: Xylem Finops
+  primary_unit: ''
+  service_category: ''
+  slug: xylem-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/xylem.png
 layout: provider
 modified: '2026-09-04'
 name: Xylem
 nav: Providers
 network: true
-overview: 'Xylem publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Doc View API, Infor API, MES API, and 3 more. Tagged areas include Fortune 1000, Water, Water Technology, Utilities, and Smart Metering.
+overview: 'Xylem publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Doc View API, Infor API, MES API, and 3 more. Tagged areas include Fortune 1000, Water, Water Technology, Utilities, and Smart Metering.
 
 
   The Xylem catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Xylem''s developer surface includes engineering blog, support, authentication, and 29 more developer resources.'
+  Xylem''s developer surface includes engineering blog, support, authentication, and 33 more developer resources.'
 plans:
 - name: Xylem Plans Pricing
   plan_count: 0
@@ -264,7 +296,7 @@ press:
 - date: ''
   title: '99.1'
   url: https://www.sec.gov/Archives/edgar/data/1524472/000152447226000065/xyl04282026ex991.htm
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Xylem Rate Limits
@@ -289,23 +321,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.9
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.15
+      facet: regulatory
+      mean: 13.2
+      score: 47.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.45
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 40.5
-    developer_ergonomics: 25.6
-    discoverability: 67.9
-    operational_transparency: 34.2
-  previous_composite: 44.0
+    contract_quality: 44.1
+    developer_ergonomics: 30.4
+    discoverability: 69.6
+    operational_transparency: 31.0
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -322,8 +371,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 47.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

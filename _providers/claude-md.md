@@ -72,7 +72,7 @@ overview: 'CLAUDE.md is profiled on the [APIs.io](https://apis.io/) network. Tag
 
 
   CLAUDE.md''s developer surface includes engineering blog, documentation, tooling, and 7 more developer resources.'
-random_paper: 12
+random_paper: 18
 screenshot: https://apis.io/screenshots/claude-md/claude-md-2026-06-20T174448.png
 slug: claude-md
 tags:

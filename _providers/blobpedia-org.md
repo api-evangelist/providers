@@ -18,30 +18,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Blobpedia Org Agentic Access
+  name: BLOBPEDIA Agentic Access
   operation_count: 36
   slug: blobpedia-org-agentic-access
   summary_line: 36 operations · 1 acting
@@ -52,41 +56,49 @@ apis:
   slug: blobpedia-rest-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Search popularity, CSP violations
   name: BLOBPEDIA Analytics API
   slug: blobpedia-org-analytics-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Celestia Improvement Proposals
   name: BLOBPEDIA CIPs API
   slug: blobpedia-org-cips-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 2
   description: Activity stream, sources catalog
   name: BLOBPEDIA Discovery API
   slug: blobpedia-org-discovery-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Forum, GitHub Discussions
   name: BLOBPEDIA Discussions API
   slug: blobpedia-org-discussions-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 0
   description: docs.celestia.org pages, whitepapers
   name: BLOBPEDIA Documentation API
   slug: blobpedia-org-documentation-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Issues, PRs, releases, repos
   name: BLOBPEDIA GitHub API
   slug: blobpedia-org-github-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 0
   description: API self-description
   name: BLOBPEDIA Meta API
   slug: blobpedia-org-meta-api
 - baseURL: https://blobpedia.org
   baseurl_source: declared
+  conformant_ops: 0
   description: On-chain state, market data, stats
   name: BLOBPEDIA Network API
   slug: blobpedia-org-network-api
@@ -217,6 +229,26 @@ common:
   title: ''
   type: Website
   url: https://blobpedia.org/
+- group: commercial
+  href: https://artifacts.apis.io/blobpedia-org/terms/blobpedia-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blobpedia-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blobpedia-org/privacy/blobpedia-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blobpedia-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blobpedia-org/eligibility/blobpedia-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blobpedia-org-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blobpedia-org/data-license/blobpedia-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blobpedia-org-data-license.yml
 created: '2026-11-02'
 description: BLOBPEDIA is the central knowledge hub for the Celestia ecosystem, providing indexed, searchable CIPs, documentation, whitepapers, discussions and ecosystem activity. It offers a unified full‑text search across the modular data‑availability layer and node documentation, serving developers and community members.
 image: https://blobpedia.org/opengraph-image?f92c5701a536284a
@@ -230,14 +262,14 @@ modified: '2026-11-02'
 name: BLOBPEDIA
 nav: Providers
 network: true
-overview: 'BLOBPEDIA publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, CIPs API, Discovery API, and 7 more. Tagged areas include Company, Celestia, Knowledge Hub, Documentation, and Community.
+overview: 'BLOBPEDIA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Analytics API, CIPs API, Discovery API, and 7 more. Tagged areas include Company, Celestia, Knowledge Hub, Documentation, and Community.
 
 
   The BLOBPEDIA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BLOBPEDIA''s developer surface includes CLI, authentication, documentation, changelog, engineering blog, getting-started guide, API reference, and 19 more developer resources.'
-random_paper: 7
+  BLOBPEDIA''s developer surface includes CLI, authentication, documentation, changelog, engineering blog, getting-started guide, API reference, and 23 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -252,22 +284,47 @@ rules:
     warn: 4
   slug: blobpedia-org-rules
 score:
-  band: thin
-  composite: 33.9
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.75
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 47.6
-    developer_ergonomics: 34.5
-    discoverability: 66.1
-    operational_transparency: 15.8
+    contract_quality: 53.8
+    developer_ergonomics: 50.0
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -282,24 +339,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Blobpedia Org Authentication
+  name: BLOBPEDIA Authentication
   slug: blobpedia-org-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Blobpedia Org Domain Security
+  name: BLOBPEDIA Domain Security
   slug: blobpedia-org-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Blobpedia Org Vulnerability Disclosure
+  name: BLOBPEDIA Vulnerability Disclosure
   slug: blobpedia-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: blobpedia-org

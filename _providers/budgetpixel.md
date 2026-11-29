@@ -27,25 +27,29 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.0
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 61.1
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: First-party hosted remote Model Context Protocol server (streamable HTTP, protocol 2025-06-18) giving agents 12 tools to generate images, video, music and sound effects on the signed-in account, upsca
   name: BudgetPixel MCP Server
@@ -361,12 +365,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/budgetpixel-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/budgetpixel/terms/budgetpixel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/budgetpixel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/budgetpixel/privacy/budgetpixel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/budgetpixel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/budgetpixel/eligibility/budgetpixel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/budgetpixel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/budgetpixel/ai-preferences/budgetpixel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/budgetpixel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/budgetpixel/data-license/budgetpixel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/budgetpixel-data-license.yml
 created: '2026-08-28'
 description: 'BudgetPixel is an AI creative platform offering credit-based access to 70+ generative media models for image, video, music and sound-effect generation, plus upscaling, lip sync, motion control, format conversion and content moderation. Alongside a free design-studio canvas, LoRA training and a public community feed, it ships a unified developer surface: a 74-operation OpenAPI 3.1 REST API at api.budgetpixel.com/v1 (private beta, bearer bpx_live_* keys, Premium/Pro/Ultra plans) with an asynchronous create-then-poll job model and a POST /v1/cost endpoint that quotes the exact credit charge before you commit; a first-party remote MCP server at mcp.budgetpixel.com/mcp exposing 12 tools over streamable HTTP with OAuth 2.1 + PKCE and Google SSO; an A2A agent card and a published Agent Skill; and llms.txt indexes. One credit balance, one set of conventions, and identical published prices across every surface.'
 finops:
 - has_sources: true
   method: derived
-  name: Budgetpixel Finops
+  name: BudgetPixel Finops
   primary_unit: ''
   service_category: ''
   slug: budgetpixel-finops
@@ -384,21 +413,21 @@ modified: '2026-08-28'
 name: BudgetPixel
 nav: Providers
 network: true
-overview: 'BudgetPixel publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alibaba API, Audios API, and 30 more. Tagged areas include Generative AI, AI Image Generation, AI Video Generation, AI Music Generation, and Audio Generation.
+overview: 'BudgetPixel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Account API, Alibaba API, Audios API, and 30 more. Tagged areas include Generative AI, AI Image Generation, AI Video Generation, AI Music Generation, and Audio Generation.
 
 
   The BudgetPixel catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BudgetPixel''s developer surface includes documentation, API reference, getting-started guide, pricing, support, engineering blog, authentication, and 26 more developer resources.'
+  BudgetPixel''s developer surface includes documentation, API reference, getting-started guide, pricing, support, engineering blog, authentication, and 31 more developer resources.'
 plans:
-- name: Budgetpixel Plans Pricing
+- name: BudgetPixel Plans Pricing
   plan_count: 6
   slug: budgetpixel-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Budgetpixel Rate Limits
+  name: BudgetPixel Rate Limits
   slug: budgetpixel-rate-limits
 rules:
 - authorship: generated
@@ -414,29 +443,52 @@ rules:
     warn: 8
   slug: budgetpixel-rules
 scopes:
-- name: Budgetpixel Scopes
+- name: BudgetPixel Scopes
   scope_count: 2
   slug: budgetpixel-scopes
   summary_line: 2 scopes · authorization_code
 score:
   band: strong
-  composite: 55.8
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.32
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 52.8
+    contract_quality: 64.2
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 55.6
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.3
   provenance:
     conformance: first-party
     contracts:
@@ -451,9 +503,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -461,11 +513,11 @@ score:
 screenshot: https://apis.io/screenshots/budgetpixel/budgetpixel-2026-09-02T144959.png
 security:
 - kind: authentication
-  name: Budgetpixel Authentication
+  name: BudgetPixel Authentication
   slug: budgetpixel-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Budgetpixel Domain Security
+  name: BudgetPixel Domain Security
   slug: budgetpixel-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 3
@@ -494,7 +546,7 @@ tags:
 - Video Models
 - Music/Audio Generation
 - Generative Media
-- Llms.txt
+- llms.txt
 - Media Processing
 - Image Generation
 - Video Generation

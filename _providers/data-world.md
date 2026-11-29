@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 0
-  name: Data World Agentic Access
+  name: data.world Agentic Access
   operation_count: 191
   slug: data-world-agentic-access
   summary_line: 191 operations · 116 acting
@@ -409,6 +413,26 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/data-world/refs/heads/main/finops/finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/data-world/terms/data-world-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/data-world-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/data-world/eligibility/data-world-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/data-world-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/data-world/ai-preferences/data-world-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/data-world-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/data-world/data-license/data-world-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/data-world-data-license.yml
 created: '2026-06-13'
 description: Collaborative data catalog platform with REST APIs for accessing public and private datasets, running SQL and SPARQL queries, managing metadata, and integrating data across projects and organizations. Provides enterprise data governance, lineage, and business glossary capabilities.
 examples:
@@ -446,18 +470,18 @@ modified: '2026-06-13'
 name: data.world
 nav: Providers
 network: true
-overview: 'data.world publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including catalog relationships API, catalog resources API, Connections API, and 34 more. Tagged areas include Data Catalog, Data Governance, Metadata Management, SPARQL, and SQL.
+overview: 'data.world publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including catalog relationships API, catalog resources API, Connections API, and 34 more. Tagged areas include Data Catalog, Data Governance, Metadata Management, SPARQL, and SQL.
 
 
   The data.world catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  data.world''s developer surface includes authentication, developer portal, documentation, changelog, status page, support, engineering blog, and 15 more developer resources.'
+  data.world''s developer surface includes authentication, developer portal, documentation, changelog, status page, support, engineering blog, and 19 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 3
   name: Rate Limits
@@ -476,23 +500,40 @@ rules:
   slug: data-world-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 44.4
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 13.3
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 42.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.96
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 51.5
+    contract_quality: 53.6
     developer_ergonomics: 64.3
     discoverability: 68.3
-    operational_transparency: 15.8
-  previous_composite: 42.0
+    operational_transparency: 14.3
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     contracts:
@@ -506,9 +547,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -516,15 +557,15 @@ score:
 screenshot: https://apis.io/screenshots/data-world/data-world-2026-06-20T175628.png
 security:
 - kind: authentication
-  name: Data World Authentication
+  name: data.world Authentication
   slug: data-world-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Data World Domain Security
+  name: data.world Domain Security
   slug: data-world-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Data World Trust Center
+  name: data.world Trust Center
   slug: data-world-trust-center
   summary_line: SOC 2, ISO 27001
 slug: data-world

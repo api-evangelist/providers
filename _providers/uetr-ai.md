@@ -4,9 +4,9 @@ access_model:
   gated: none
   gated_source:
   - onboarding
-  label: Paid · Self-serve signup
+  label: Freemium · Self-serve signup
   onboarding: self-serve
-  pricing: paid
+  pricing: freemium
   public: false
   source:
   - plans
@@ -14,7 +14,7 @@ access_model:
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -24,30 +24,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 62.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Uetr Ai Agentic Access
+  name: uetr.ai - UETR and SWIFT Payment Tracking Agentic Access
   operation_count: 33
   slug: uetr-ai-agentic-access
   summary_line: 33 operations · 19 acting
@@ -86,12 +90,17 @@ apis:
   description: The Webhooks API from SWIFT UETR Tracker — 6 operation(s) for webhooks.
   name: SWIFT UETR Tracker Webhooks API
   slug: uetr-ai-webhooks-api
-artifact_total: 19
+artifact_total: 20
 asyncapis:
 - description: ''
   name: Uetr Ai Webhooks
   slug: uetr-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/uetr-ai/capabilities/uetr-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/uetr-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/uetr-ai/agentic-access/uetr-ai-agentic-access.yml
   title: ''
@@ -233,8 +242,20 @@ common:
   title: ''
   type: Documentation
   url: https://uetr.ai/docs/api
+- group: operate
+  title: ''
+  type: Support
+  url: https://uetr.ai/contact
 created: '2026-11-05'
-description: UETR.ai provides a SWIFT payment tracking service that allows financial institutions and businesses to monitor the status of international wire transfers using the Unique End-to-Transaction Reference (UETR). The platform offers real‑time visibility into GPI payment progress, detailed transaction metadata, and alerts for delays or issues. It includes a RESTful API for creating, querying, and managing transfer records, as well as webhook notifications for status changes. Documentation, pricing, and support resources are publicly available.
+description: Track international bank transfers by UETR, read available bank-reported status, and receive signed webhooks when a check detects a status change. Use the REST API in your own systems or connect an AI app through the uetr.ai MCP server.
+finops:
+- has_sources: true
+  method: derived
+  name: uetr.ai - UETR and SWIFT Payment Tracking Finops
+  primary_unit: ''
+  service_category: ''
+  slug: uetr-ai-finops
+  template: true
 image: https://img.uetr.ai/diagrams/how-to-track-swift-transfer-by-uetr-og.png
 jsonld:
 - class_count: 1
@@ -242,32 +263,32 @@ jsonld:
   property_count: 11
   slug: uetr-ai-context
 layout: provider
-modified: '2026-11-05'
-name: SWIFT UETR Tracker
+modified: '2026-11-11'
+name: uetr.ai - UETR and SWIFT Payment Tracking
 nav: Providers
 network: true
-overview: 'SWIFT UETR Tracker publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Owner confirmation API, Payment records API, and 4 more. Tagged areas include Payments, SWIFT, Tracking, and Financial Services.
+overview: 'uetr.ai - UETR and SWIFT Payment Tracking publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including SWIFT UETR Tracker Account API, SWIFT UETR Tracker Owner confirmation API, SWIFT UETR Tracker Payment records API, and 4 more. Tagged areas include Payments, SWIFT, Tracking, and Financial Services.
 
 
-  The SWIFT UETR Tracker catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The uetr.ai - UETR and SWIFT Payment Tracking catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SWIFT UETR Tracker''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, and 25 more developer resources.'
+  uetr.ai - UETR and SWIFT Payment Tracking''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, support, and 26 more developer resources.'
 plans:
-- name: Uetr Ai Plans Pricing
-  plan_count: 3
+- name: uetr.ai - UETR and SWIFT Payment Tracking Plans Pricing
+  plan_count: 4
   slug: uetr-ai-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 9
-  name: Uetr Ai Rate Limits
+  name: uetr.ai - UETR and SWIFT Payment Tracking Rate Limits
   slug: uetr-ai-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 105
   extends:
   - spectral:oas
-  name: SWIFT UETR Tracker API Rules
+  name: uetr.ai - UETR and SWIFT Payment Tracking API Rules
   rule_count: 64
   severity_counts:
     error: 59
@@ -277,21 +298,46 @@ rules:
   slug: uetr-ai-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 55.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.33
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 69.8
     catalog_earned_first_party: 24.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 35.1
-    discoverability: 57.1
-    operational_transparency: 65.8
+    contract_quality: 70.9
+    developer_ergonomics: 39.9
+    discoverability: 75.0
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,23 +354,23 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Uetr Ai Authentication
+  name: uetr.ai - UETR and SWIFT Payment Tracking Authentication
   slug: uetr-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Uetr Ai Domain Security
+  name: uetr.ai - UETR and SWIFT Payment Tracking Domain Security
   slug: uetr-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Uetr Ai Vulnerability Disclosure
+  name: uetr.ai - UETR and SWIFT Payment Tracking Vulnerability Disclosure
   slug: uetr-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

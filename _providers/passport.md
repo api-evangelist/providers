@@ -12,33 +12,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.passportshipping.com/v3
@@ -236,6 +241,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/passport/terms/passport-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/passport-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/passport/privacy/passport-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/passport-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/passport/compliance/passport-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/passport-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/passport/eligibility/passport-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/passport-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/passport/ai-preferences/passport-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/passport-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/passport/data-license/passport-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/passport-data-license.yml
 created: '2026-08-04'
 description: Passport (Passport Global, Inc.) is a cross-border ecommerce logistics and compliance platform founded in 2017 that helps direct-to-consumer brands sell and ship internationally to 190+ markets. The company combines its own international parcel network (Passport Shipping) with in-country enablement, marketplace management, trade and fiscal compliance, seller/merchant-of-record services, duty drawback, and returns. Its public REST API — the Passport Global API, currently version 3.15 — exposes landed-cost rating, shipping label generation and voiding, order submission and management, cart-level duty and tax quoting, currency-converted product pricing, and a tax-and-duty calculator, authenticated with an X-Access-Token API key issued by the Passport onboarding team.
 image: https://passportglobal.com/wp-content/uploads/2024/12/passport-international-shipping-compliance-localization.png
@@ -244,14 +279,14 @@ modified: '2026-08-04'
 name: Passport
 nav: Providers
 network: true
-overview: 'Passport publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cart API, Order API, Product Price API, and 5 more. Tagged areas include Company, Shipping, Logistics, Cross-border eCommerce, and International Shipping.
+overview: 'Passport publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Cart API, Order API, Product Price API, and 5 more. Tagged areas include Company, Shipping, Logistics, Cross-border eCommerce, and International Shipping.
 
 
   The Passport catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Passport''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 21 more developer resources.'
-random_paper: 4
+  Passport''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -267,23 +302,40 @@ rules:
   slug: passport-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.71
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 52.1
+    contract_quality: 57.1
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 44.8
+    operational_transparency: 21.4
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     contracts:
@@ -298,9 +350,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -332,7 +384,7 @@ tags:
 - International Shipping
 - Customs Compliance
 - Landed Cost
-- duties-and-taxes
+- Duties and Taxes
 - Parcel Delivery
 - E-Commerce
 - Merchant of Record

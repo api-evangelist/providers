@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - baseURL: https://platform.modulate.ai
@@ -297,6 +301,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/modulate/privacy/modulate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modulate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modulate/compliance/modulate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/modulate-compliance.yml
 created: '2026-07-17'
 description: Modulate is a voice AI company based in Cambridge, Massachusetts, building audio-native voice intelligence for trust, safety, and conversation understanding. Its Velma-2 platform exposes a suite of REST (batch) and WebSocket (streaming) model APIs — multilingual and English speech-to-text transcription with speaker diarization, deepfake (synthetic voice) detection, emotion and accent detection, PII/PHI tagging and redaction, language detection, and music/speech and AI-music detection — alongside Velma conversation analysis (behaviors, topics, sentiment, participant roles) and the ToxMod voice-safety product for gaming and social platforms. Authentication is via an X-API-Key header (an api_key query parameter for WebSocket streams), billed per hour of audio processed. Backed by Sierra Ventures.
 finops:
@@ -319,7 +333,7 @@ overview: 'Modulate publishes 11 API contracts indexed on the [APIs.io](https://
   The Modulate catalog on APIs.io includes 7 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Modulate''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
+  Modulate''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
 plans:
 - name: Modulate Plans Pricing
   plan_count: 18
@@ -327,7 +341,7 @@ plans:
 - name: Modulate Price Estimates
   plan_count: 0
   slug: modulate-price-estimates
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 3
   name: Modulate Rate Limits
@@ -347,9 +361,26 @@ rules:
   slug: modulate-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 17.9
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.2
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -357,12 +388,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 59.5
+    contract_quality: 61.3
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -370,7 +401,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 64.8
+  previous_composite: 62.2
   provenance:
     conformance: first-party
     contracts:
@@ -389,9 +420,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HappyCo's gRPC API for property inspections, reports, templates, accounts, users, partner account provisioning, assets, folders, and streaming events.
@@ -184,12 +188,42 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/happyco/terms/happyco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/happyco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/happyco/privacy/happyco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/happyco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/happyco/compliance/happyco-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/happyco-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/happyco/eligibility/happyco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/happyco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/happyco/ai-preferences/happyco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/happyco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/happyco/data-license/happyco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/happyco-data-license.yml
 created: '2026-07-17'
 description: HappyCo is a PropTech company (founded 2011, San Diego) whose real-time multifamily operations platform powers property inspections, AI-led maintenance, centralized maintenance, and asset performance for nearly 4 million units globally. Its developer-facing Happy API is a high-performance gRPC API (grpc.happyco.com) exposing inspection, report, template, account, account-provisioning (Partner API), asset, and folder services, plus server-streaming event notifications and a flexible MyID/IntegrationID system. Generated client libraries are published for Ruby, Go, and Java, and the platform integrates with major property-management systems (Yardi, RealPage, Entrata, MRI, ResMan, AppFolio, Buildium).
 finops:
 - has_sources: true
   method: derived
-  name: Happyco Finops
+  name: HappyCo Finops
   primary_unit: ''
   service_category: ''
   slug: happyco-finops
@@ -206,17 +240,28 @@ overview: 'HappyCo is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The HappyCo catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  HappyCo''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 23 more developer resources.'
+  HappyCo''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 29 more developer resources.'
 plans:
-- name: Happyco Plans Pricing
+- name: HappyCo Plans Pricing
   plan_count: 0
   slug: happyco-plans-pricing
-random_paper: 12
+random_paper: 2
 score:
   band: developing
-  composite: 46.1
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 45.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.74
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -224,13 +269,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 46.1
+    operational_transparency: 26.2
+  previous_composite: 46.7
   provenance:
     conformance: derived
     mcp: derived
@@ -240,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,15 +296,15 @@ score:
 screenshot: https://apis.io/screenshots/happyco/happyco-2026-07-25T220650.png
 security:
 - kind: authentication
-  name: Happyco Authentication
+  name: HappyCo Authentication
   slug: happyco-authentication
   summary_line: http-basic · 1 scheme
 - kind: domain-security
-  name: Happyco Domain Security
+  name: HappyCo Domain Security
   slug: happyco-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Happyco Trust Center
+  name: HappyCo Trust Center
   slug: happyco-trust-center
   summary_line: SOC 2 Type II
 skill_count: 3

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Gte Agentic Access
+  name: GTE Agentic Access
   operation_count: 18
   slug: gte-agentic-access
   summary_line: 18 operations · 1 acting
@@ -99,6 +103,11 @@ collections:
   name: GTE Exchange Users API
   slug: open-gte-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gte/capabilities/gte-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gte-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/gte/security/gte-domain-security.yml
   title: ''
@@ -227,13 +236,13 @@ modified: '2026-07-19'
 name: GTE
 nav: Providers
 network: true
-overview: 'GTE publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exchange API, Health API, Info API, and 3 more. Tagged areas include Company, Crypto Defi, Decentralized Exchange, Trading, and Market Data.
+overview: 'GTE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Exchange API, Health API, Info API, and 3 more. Tagged areas include Company, Crypto Defi, Decentralized Exchange, Trading, and Market Data.
 
 
   The GTE catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GTE''s developer surface includes documentation, authentication, sandbox, engineering blog, support, signup flow, and 20 more developer resources.'
+  GTE''s developer surface includes documentation, authentication, sandbox, engineering blog, support, signup flow, and 21 more developer resources.'
 random_paper: 8
 rules:
 - authorship: generated
@@ -250,9 +259,26 @@ rules:
   slug: gte-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -260,13 +286,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 37.0
+    contract_quality: 40.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.1
+    operational_transparency: 4.8
+  previous_composite: 31.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -282,9 +308,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -292,11 +318,11 @@ score:
 screenshot: https://apis.io/screenshots/gte/gte-2026-07-25T220408.png
 security:
 - kind: authentication
-  name: Gte Authentication
+  name: GTE Authentication
   slug: gte-authentication
   summary_line: signature · 0 schemes
 - kind: domain-security
-  name: Gte Domain Security
+  name: GTE Domain Security
   slug: gte-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

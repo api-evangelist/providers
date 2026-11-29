@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 5.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Run deployed WordApps programmatically. Each published WordApp exposes a run endpoint (POST /api/released-app/{app_id}/run) that accepts a JSON body of named inputs (text, image, audio) plus a semanti
@@ -121,6 +125,31 @@ common:
   title: ''
   type: Login
   url: https://app.wordware.ai
+- group: commercial
+  href: https://artifacts.apis.io/wordware/terms/wordware-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wordware-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wordware/privacy/wordware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wordware-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wordware/eligibility/wordware-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wordware-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wordware/ai-preferences/wordware-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wordware-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wordware/data-license/wordware-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wordware-data-license.yml
 created: '2026-07-17'
 description: Wordware is a San Francisco AI company (YC S23, backed by Felicis and Spark Capital) that built a web-hosted IDE for building AI agents and LLM applications with natural language "flows". Every flow can be deployed as a standalone WordApp that is simultaneously a web app and a streaming REST API, authenticated with bearer API keys and versioned with a simplified major.minor scheme. In 2026 the company pivoted its flagship product to Sauna, a proactive AI assistant, while the Wordware V1 platform and its WordApps API remain available at app.wordware.ai.
 image: https://github.com/wordware-ai.png
@@ -136,13 +165,24 @@ network: true
 overview: 'Wordware is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, AI Agents, LLM, Prompt Engineering, and Workflow Automation.
 
 
-  Wordware''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 12 more developer resources.'
-random_paper: 11
+  Wordware''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 17 more developer resources.'
+random_paper: 17
 score:
-  band: emerging
-  composite: 23.7
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 25.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.22
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -150,13 +190,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 23.7
+    operational_transparency: 4.8
+  previous_composite: 26.2
   provenance:
     conformance: derived
     mcp: third-party
@@ -165,9 +205,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 104
+- acting_count: 103
   human_in_the_loop: 0
   name: Happyrobot Agentic Access
-  operation_count: 215
+  operation_count: 213
   slug: happyrobot-agentic-access
-  summary_line: 215 operations · 104 acting
+  summary_line: 213 operations · 103 acting
 api_count: 2
 apis:
 - description: Happyrobot's first-party remote MCP server for building and governing workflows — 26 published tools plus 5 MCP prompts, served over Streamable HTTP and protected by OAuth 2.0 (scope mcp:full, RFC 972
@@ -89,8 +93,8 @@ apis:
   description: The Audits API from Happyrobot — 8 operation(s) for audits.
   name: Happyrobot Audits API
   slug: happyrobot-audits-api
-- baseURL: https://platform.happyrobot.ai/api/v2
-  baseurl_source: declared
+- baseURL: https://platform.happyrobot.ai/api/v1
+  baseurl_source: contract
   description: The Billing API from Happyrobot — 4 operation(s) for billing.
   name: Happyrobot Billing API
   slug: happyrobot-billing-api
@@ -124,8 +128,8 @@ apis:
   description: The Integrations API from Happyrobot — 4 operation(s) for integrations.
   name: Happyrobot Integrations API
   slug: happyrobot-integrations-api
-- baseURL: https://platform.happyrobot.ai/api/v2
-  baseurl_source: declared
+- baseURL: https://platform.happyrobot.ai/api/v1
+  baseurl_source: contract
   description: The Issues API from Happyrobot — 3 operation(s) for issues.
   name: Happyrobot Issues API
   slug: happyrobot-issues-api
@@ -164,8 +168,8 @@ apis:
   description: The Realtime API from Happyrobot — 1 operation(s) for realtime.
   name: Happyrobot Realtime API
   slug: happyrobot-realtime-api
-- baseURL: https://platform.happyrobot.ai/api/v2
-  baseurl_source: declared
+- baseURL: https://platform.happyrobot.ai/api/v1
+  baseurl_source: contract
   description: The Runs API from Happyrobot — 12 operation(s) for runs.
   name: Happyrobot Runs API
   slug: happyrobot-runs-api
@@ -194,8 +198,8 @@ apis:
   description: The Use Cases API from Happyrobot — 1 operation(s) for use cases.
   name: Happyrobot Use Cases API
   slug: happyrobot-use-cases-api
-- baseURL: https://platform.happyrobot.ai/api/v2
-  baseurl_source: declared
+- baseURL: https://platform.happyrobot.ai/api/v1
+  baseurl_source: contract
   description: The Versions API from Happyrobot — 16 operation(s) for versions.
   name: Happyrobot Versions API
   slug: happyrobot-versions-api
@@ -429,6 +433,11 @@ common:
   title: ''
   type: MCPServer
   url: https://mcp.platform.happyrobot.ai/workflows/mcp
+- group: other
+  href: https://artifacts.apis.io/happyrobot/compliance/happyrobot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/happyrobot-compliance.yml
 created: '2026-08-01'
 description: HappyRobot is an AI orchestration platform — "the AI operating system for the real economy" — that lets enterprises build, govern and deploy AI agents ("AI workers") into operational workflows across logistics, freight brokerage, 3PL, utilities, airlines, finance, insurance, manufacturing, retail and telecom. Agents place and answer phone calls, send and receive email, SMS, WhatsApp and chat, read and write to TMS/ERP systems, and execute multi-step workflows built as node graphs in a visual builder. The Happyrobot Public API (v2) exposes 205 operations across 32 resource families — workflows, versions and nodes, runs, sessions and messages, contacts and memories, knowledge bases, phone numbers and SIP trunks, integrations, chat and voice tokens, signals, billing, plus a full agent-governance surface (audits, northstars, custom evals, adversarial tests and suites). Authentication is a bearer API key scoped to an organization and an environment; the platform additionally runs
   an Auth0 OIDC tenant for human sign-in and an OAuth 2.0 authorization server for its MCP surface.
@@ -445,14 +454,14 @@ modified: '2026-08-01'
 name: Happyrobot
 nav: Providers
 network: true
-overview: 'Happyrobot publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adversarial Suites API, Adversarial Tests API, API Keys API, and 32 more. Tagged areas include AI Agents, Agent Orchestration, Voice AI, Conversational AI, and Logistics.
+overview: 'Happyrobot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Adversarial Suites API, Adversarial Tests API, API Keys API, and 32 more. Tagged areas include AI Agents, Agent Orchestration, Voice AI, Conversational AI, and Logistics.
 
 
   The Happyrobot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Happyrobot''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 36 more developer resources.'
-random_paper: 16
+  Happyrobot''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 37 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -474,8 +483,25 @@ scopes:
 score:
   band: developing
   composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.08
+      facet: regulatory
+      mean: 17.9
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 43.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.94
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -483,12 +509,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 33.0
     contract_governance: 31.8
-    contract_quality: 55.4
+    contract_quality: 55.5
     developer_ergonomics: 35.1
     discoverability: 75.0
-    operational_transparency: 31.6
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 47.9
   provenance:
     agentic_access: derived
@@ -506,8 +538,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

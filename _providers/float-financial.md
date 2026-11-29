@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.floatfinancial.com
@@ -103,6 +107,7 @@ apis:
   slug: float-financial-gl-codes-api
 - baseURL: https://api.floatfinancial.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Meta API from Float Financial — 1 operation(s) for meta.
   name: Float Financial Meta API
   slug: float-financial-meta-api
@@ -324,6 +329,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/float-financial-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/float-financial/terms/float-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/float-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/float-financial/privacy/float-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/float-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/float-financial/compliance/float-financial-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/float-financial-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/float-financial/eligibility/float-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/float-financial-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/float-financial/data-license/float-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/float-financial-data-license.yml
 created: '2026-08-16'
 description: Float Financial Solutions Inc. is a Toronto-based Canadian business finance platform combining corporate charge cards, high-yield business accounts, expense management, accounts payable / bill pay, employee reimbursements and multi-currency FX into one spend management product for Canadian companies. Founded in 2019 and used by thousands of Canadian businesses, Float publishes a REST "Float Public API" at api.floatfinancial.com that exposes card and account transactions, cards and card limits, bills and bill attachments, payments, reimbursements, receipts, vendors, GL codes, tax codes and components, custom fields, subsidiaries, teams, users, approval and submission policies, accounting connections and webhook subscriptions — designed primarily for finance teams building custom accounting/ERP integrations where Float's packaged QuickBooks Online, Xero and NetSuite connectors do not fit.
 finops:
@@ -340,13 +370,13 @@ modified: '2026-08-16'
 name: Float Financial
 nav: Providers
 network: true
-overview: 'Float Financial publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Transactions API, Accounting Connections API, Accounts API, and 20 more. Tagged areas include Spend Management, Corporate Cards, Expense Management, Accounts Payable, and Bill Pay.
+overview: 'Float Financial publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account Transactions API, Accounting Connections API, Accounts API, and 20 more. Tagged areas include Spend Management, Corporate Cards, Expense Management, Accounts Payable, and Bill Pay.
 
 
   The Float Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Float Financial''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  Float Financial''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
 - name: Float Financial Plans Pricing
   plan_count: 3
@@ -354,7 +384,7 @@ plans:
 - name: Float Financial Price Estimates
   plan_count: 0
   slug: float-financial-price-estimates
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Float Financial Rate Limits
@@ -374,9 +404,26 @@ rules:
   slug: float-financial-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 57.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.2
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -384,12 +431,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 57.2
+    contract_quality: 59.0
     developer_ergonomics: 45.8
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -397,7 +444,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 63.1
+  previous_composite: 62.2
   provenance:
     conformance: first-party
     contracts:
@@ -413,8 +460,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

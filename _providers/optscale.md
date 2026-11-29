@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Optscale Agentic Access
+  name: OptScale Agentic Access
   operation_count: 16
   slug: optscale-agentic-access
   summary_line: 16 operations · 6 acting
@@ -217,7 +221,7 @@ description: OptScale is an open-source FinOps and cloud cost optimization platf
 finops:
 - has_sources: false
   method: generated
-  name: Optscale Finops
+  name: OptScale Finops
   primary_unit: request
   service_category: API
   slug: optscale-finops
@@ -228,7 +232,7 @@ modified: '2026-05-19'
 name: OptScale
 nav: Providers
 network: true
-overview: 'OptScale publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Cloud Accounts API, Employees API, and 6 more. Tagged areas include FinOps, Cost Optimization, Cloud, Kubernetes, and Open Source.
+overview: 'OptScale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, Cloud Accounts API, Employees API, and 6 more. Tagged areas include FinOps, Cost Optimization, Cloud, Kubernetes, and Open Source.
 
 
   The OptScale catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -236,13 +240,13 @@ overview: 'OptScale publishes 9 API contracts indexed on the [APIs.io](https://a
 
   OptScale''s developer surface includes authentication, documentation, engineering blog, and 16 more developer resources.'
 plans:
-- name: Optscale Plans Pricing
+- name: OptScale Plans Pricing
   plan_count: 3
   slug: optscale-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Optscale Rate Limits
+  name: OptScale Rate Limits
   slug: optscale-rate-limits
 rules:
 - authorship: generated
@@ -259,7 +263,29 @@ rules:
   slug: optscale-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: 6.69
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.61
   coverage:
     artifact_dirs: 17
     catalog_earned: 42.5
@@ -269,16 +295,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 48.0
     developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 37.7
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     contracts:
@@ -292,8 +318,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/optscale/optscale-2026-06-20T191116.png
 security:
 - kind: authentication
-  name: Optscale Authentication
+  name: OptScale Authentication
   slug: optscale-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Optscale Domain Security
+  name: OptScale Domain Security
   slug: optscale-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: optscale

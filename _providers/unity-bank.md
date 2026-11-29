@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -218,6 +222,11 @@ common:
   title: ''
   type: Support
   url: https://www.unitybank.com.au/talk-to-us/contact-us/
+- group: other
+  href: https://artifacts.apis.io/unity-bank/privacy/unity-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unity-bank-privacy-policy.yml
 created: '2026-07-20'
 description: Unity Bank Limited (ABN 72 087 650 637, AFSL & Australian Credit Licence 238311, BSB 659 000) is an Australian member-owned mutual bank that consolidated the Unity Bank and Reliance Bank brands under a single Unity Bank identity. As an authorised deposit-taking institution (ADI) it offers transaction and savings accounts, term deposits, home loans, personal loans, credit cards, business banking, and wealth services to its members across Australia. Under the Australian Consumer Data Right (CDR / open banking), Unity Bank exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the DSB Consumer Data Standards, served on a shared CDR platform (ibank.gcmutualbank.com.au) and documented on the bank's public APIs page. Broader consumer data sharing follows the CDR Accredited Data Recipient (ADR) model and is out of scope of the public PRD surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/unity-bank.png
@@ -226,18 +235,18 @@ modified: '2026-07-21'
 name: Unity Bank
 nav: Providers
 network: true
-overview: 'Unity Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'Unity Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The Unity Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Unity Bank''s developer surface includes authentication, developer portal, documentation, engineering blog, pricing, support, and 18 more developer resources.'
+  Unity Bank''s developer surface includes authentication, developer portal, documentation, engineering blog, pricing, support, and 19 more developer resources.'
 plans:
 - name: Unity Bank Plans Pricing
   plan_count: 0
   slug: unity-bank-plans-pricing
-random_paper: 18
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -258,9 +267,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.6
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    base: 37.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.15
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -268,12 +288,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -281,7 +301,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 38.6
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,13 +317,14 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/unity-bank/unity-bank-2026-07-21T114754.png
 security:
 - kind: authentication

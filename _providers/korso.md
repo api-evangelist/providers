@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -171,6 +175,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://korsoai.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/korso/terms/korso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/korso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/korso/privacy/korso-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/korso-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/korso/eligibility/korso-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/korso-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/korso/ai-preferences/korso-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/korso-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/korso/data-license/korso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/korso-data-license.yml
 created: '2026-07-17'
 description: 'Korso is a Los Angeles based company (Y Combinator Spring 2026) building tooling for the next generation of software. Its flagship open source product, Shepherd, is a coordination layer for AI coding agents: a Fastify + Postgres hub, a published stdio Model Context Protocol server (@korso/shepherd on npm), a shared zod wire contract, and a React dashboard (@korso/shepherd-ui). Shepherd lets a fleet of agents working across sessions, worktrees, and team members claim files, release claims, broadcast announcements, and refresh a shared workspace landscape so they stop producing merge conflicts and overwriting each other. The MCP surface exposes seven documented tools (work, done, announce, sync, link, unlink, decline). Korso also runs a beta Trading API over its own quantitative trading desk and Korso Research, an AI-native research workspace.'
 image: https://korsoai.com/docs/favicon.svg
@@ -186,13 +215,24 @@ network: true
 overview: 'Korso is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Agents, MCP, and Developer Tools.
 
 
-  Korso''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, signup flow, and 22 more developer resources.'
-random_paper: 6
+  Korso''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, signup flow, and 27 more developer resources.'
+random_paper: 12
 score:
   band: thin
-  composite: 30.4
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.53
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -200,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 63.7
     discoverability: 55.4
-    operational_transparency: 28.9
-  previous_composite: 30.4
+    operational_transparency: 28.6
+  previous_composite: 32.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -217,8 +257,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

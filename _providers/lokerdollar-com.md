@@ -1,0 +1,233 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: documented
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 4.6
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/lokerdollar-com/plans/lokerdollar-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/lokerdollar-com-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/lokerdollar-com/changelog/lokerdollar-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/lokerdollar-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/lokerdollar-com/conformance/lokerdollar-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/lokerdollar-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/lokerdollar-com/llms/lokerdollar-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/lokerdollar-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/lokerdollar-com/well-known/lokerdollar-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/lokerdollar-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/lokerdollar-com/hosts/lokerdollar-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/lokerdollar-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/lokerdollar-com/vendors/lokerdollar-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/lokerdollar-com-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://lokerdollar.com/id/security
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://lokerdollar.com/id/press
+- group: start
+  title: ''
+  type: Login
+  url: https://lokerdollar.com/id/login
+- group: other
+  title: ''
+  type: Leadership
+  url: https://lokerdollar.com/id/jobs/skill/leadership
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://lokerdollar.com/id/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://lokerdollar.com/id/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://lokerdollar.com/en/glossary/onboarding
+- group: auth
+  href: https://artifacts.apis.io/lokerdollar-com/security/lokerdollar-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/lokerdollar-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/lokerdollar-com/security/lokerdollar-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/lokerdollar-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://lokerdollar.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://lokerdollar.com/id/developers
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://lokerdollar.com/id/pricing
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://lokerdollar.com/id/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://lokerdollar.com/id/terms
+created: '2026-11-17'
+description: Loker Dollar is an Indonesian platform that aggregates remote job listings, offering AI‑enhanced search, salary guides, and tools for both job seekers and employers. It provides a marketplace for remote talent, detailed salary data, and AI‑driven recruitment assistance, serving the Indonesian remote‑work ecosystem.
+image: https://lokerdollar.com/og-image.png
+layout: provider
+modified: '2026-11-17'
+name: Loker Dollar
+nav: Providers
+network: true
+overview: 'Loker Dollar is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Remote Jobs, Artificial Intelligence, Indonesia, Job Marketplace, and Salary Data.
+
+
+  Loker Dollar''s developer surface includes changelog, engineering blog, getting-started guide, documentation, pricing, and 16 more developer resources.'
+plans:
+- name: Loker Dollar Plans Pricing
+  plan_count: 3
+  slug: lokerdollar-com-plans-pricing
+random_paper: 9
+score:
+  band: thin
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 27.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.83
+  coverage:
+    artifact_dirs: 12
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 4.5
+    contract_quality: 0.0
+    developer_ergonomics: 23.8
+    discoverability: 69.6
+    operational_transparency: 23.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - indonesia
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - southeast-asia
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.8
+  provenance:
+    conformance: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Loker Dollar Domain Security
+  slug: lokerdollar-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Loker Dollar Vulnerability Disclosure
+  slug: lokerdollar-com-vulnerability-disclosure
+  summary_line: no policy recorded
+slug: lokerdollar-com
+tags:
+- Remote Jobs
+- Artificial Intelligence
+- Indonesia
+- Job Marketplace
+- Salary Data
+website: https://lokerdollar.com/
+---

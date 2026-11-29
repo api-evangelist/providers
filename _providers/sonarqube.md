@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Sonarqube Agentic Access
+  name: SonarQube Agentic Access
   operation_count: 11
   slug: sonarqube-agentic-access
   summary_line: 11 operations · 2 acting
@@ -86,7 +90,7 @@ apis:
   description: User account management
   name: SonarQube Users API
   slug: sonarqube-users-api
-artifact_total: 37
+artifact_total: 42
 asyncapis:
 - description: ''
   name: Sonarqube Webhooks
@@ -526,28 +530,61 @@ common:
   title: ''
   type: Documentation
   url: https://docs.sonarsource.com/sonarqube-cli/
+- group: commercial
+  href: https://artifacts.apis.io/sonarqube/terms/sonarqube-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sonarqube-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sonarqube/privacy/sonarqube-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sonarqube-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/sonarqube/deprecation/sonarqube-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/sonarqube-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sonarqube/compliance/sonarqube-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sonarqube-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sonarqube/eligibility/sonarqube-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sonarqube-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sonarqube/data-license/sonarqube-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sonarqube-data-license.yml
 created: '2026-03-16'
 description: SonarQube is SonarSource's code quality and code security platform, shipped as the self-managed SonarQube Server (Community Build, Developer, Enterprise and Data Center editions), the hosted SonarQube Cloud, SonarQube for IDE and the SonarQube CLI. Every SonarQube Server instance exposes the Web API at <instance>/api (and the newer Web API v2 at /api/v2) for projects, issues, measures, quality gates, rules, users, webhooks and system administration, documented inside the instance and described by protobuf message contracts in the open-source sonar-ws module. SonarSource also publishes an official MCP server (self-hosted container, a Server-hosted extension at <instance>/mcp, and a Sonar-hosted OAuth endpoint for SonarQube Cloud).
 examples:
 - key_count: 1
-  name: Sonarqube Component Measures Example
+  name: SonarQube Component Measures Example
   slug: sonarqube-component-measures-example
 - key_count: 1
-  name: Sonarqube Quality Gate Status Example
+  name: SonarQube Quality Gate Status Example
   slug: sonarqube-quality-gate-status-example
 - key_count: 3
-  name: Sonarqube Search Issues Example
+  name: SonarQube Search Issues Example
   slug: sonarqube-search-issues-example
 finops:
-- has_sources: false
-  method: generated
-  name: Sonarqube Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: SonarQube Finops
+  primary_unit: ''
+  service_category: ''
   slug: sonarqube-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sonarqube.png
 json_schemas:
+- name: ComponentMeasuresResponse
+  property_count: 1
+  slug: sonarqube-component-measures-response
 - name: Issue
   property_count: 21
   slug: sonarqube-issue
@@ -557,8 +594,20 @@ json_schemas:
 - name: QualityGate
   property_count: 5
   slug: sonarqube-quality-gate
+- name: RuleSearchResponse
+  property_count: 4
+  slug: sonarqube-rule-search-response
+- name: SystemHealth
+  property_count: 3
+  slug: sonarqube-system-health
+- name: SystemStatus
+  property_count: 3
+  slug: sonarqube-system-status
+- name: UserSearchResponse
+  property_count: 2
+  slug: sonarqube-user-search-response
 json_structures:
-- name: Sonarqube Web Api Structure
+- name: SonarQube Web Api Structure
   property_count: 0
   slug: sonarqube-web-api-structure
 jsonld:
@@ -578,21 +627,21 @@ modified: '2026-11-05'
 name: SonarQube
 nav: Providers
 network: true
-overview: 'SonarQube publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Issues API, Measures API, Projects API, and 4 more. Tagged areas include Code Quality, Developer Tools, DevOps, Security, and Static Analysis.
+overview: 'SonarQube publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Issues API, Measures API, Projects API, and 4 more. Tagged areas include Code Quality, Developer Tools, DevOps, Security, and Static Analysis.
 
 
   The SonarQube catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  SonarQube''s developer surface includes CLI, changelog, authentication, developer portal, documentation, engineering blog, support, and 82 more developer resources.'
+  SonarQube''s developer surface includes CLI, changelog, authentication, developer portal, documentation, engineering blog, support, and 88 more developer resources.'
 plans:
-- name: Sonarqube Plans Pricing
+- name: SonarQube Plans Pricing
   plan_count: 3
   slug: sonarqube-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Sonarqube Rate Limits
+  name: SonarQube Rate Limits
   slug: sonarqube-rate-limits
 rules:
 - authorship: generated
@@ -618,24 +667,41 @@ rules:
     warn: 4
   slug: sonarqube-rules
 score:
-  band: strong
-  composite: 64.3
+  band: exemplar
+  composite: 73.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.15
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 50
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 29.7
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 68.7
+    contract_quality: 70.5
     developer_ergonomics: 74.4
-    discoverability: 58.3
-    operational_transparency: 57.9
-  previous_composite: 34.6
+    discoverability: 78.3
+    operational_transparency: 66.7
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -651,25 +717,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sonarqube/sonarqube-2026-06-20T194159.png
 security:
 - kind: authentication
-  name: Sonarqube Authentication
+  name: SonarQube Authentication
   slug: sonarqube-authentication
   summary_line: http/apiKey · 3 schemes
 - kind: domain-security
-  name: Sonarqube Domain Security
+  name: SonarQube Domain Security
   slug: sonarqube-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Sonarqube Trust Center
+  name: SonarQube Trust Center
   slug: sonarqube-trust-center
   summary_line: SOC 2 Type II, ISO/IEC 27001:2022, ISO/IEC 27018:2019, CSA STAR Level 1, PCI DSS SAQ-A
 skill_count: 3

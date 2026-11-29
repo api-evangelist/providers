@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 3
   human_in_the_loop: 0
   name: Airstack Agentic Access
   operation_count: 27
   slug: airstack-agentic-access
-  summary_line: 27 operations · 5 acting
+  summary_line: 27 operations · 3 acting
 api_count: 2
 apis:
 - description: The primary Airstack API offering composable GraphQL queries across on-chain and off-chain Web3 data. Query NFT balances, token transfers, wallet identities, ENS names, POAP badges, and social graph d
@@ -249,14 +253,14 @@ modified: '2026-09-16'
 name: Airstack
 nav: Providers
 network: true
-overview: 'Airstack publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Casts API, HubEvents API, Links API, and 11 more. Tagged areas include Web3, Blockchain, GraphQL, NFT, and Tokens.
+overview: 'Airstack publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Casts API, HubEvents API, Links API, and 11 more. Tagged areas include Web3, Blockchain, GraphQL, NFT, and Tokens.
 
 
   The Airstack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Airstack''s developer surface includes authentication, GitHub presence, engineering blog, and 15 more developer resources.'
-random_paper: 10
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -271,9 +275,26 @@ rules:
   slug: airstack-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.86
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 44.8
     catalog_earned_first_party: 0.0
     catalog_gap: 70.3
@@ -283,11 +304,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 47.6
+    contract_quality: 51.3
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 27.8
+    operational_transparency: 4.8
+  previous_composite: 27.9
   provenance:
     agentic_access: derived
     contracts:
@@ -300,9 +321,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

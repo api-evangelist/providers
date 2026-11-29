@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -57,6 +61,7 @@ apis:
   slug: backpack-account-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
+  conformant_ops: 1
   description: Assets and collateral data.
   name: Backpack Assets API
   slug: backpack-assets-api
@@ -67,6 +72,7 @@ apis:
   slug: backpack-borrow-lend-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
+  conformant_ops: 2
   description: Borrowing and lending.
   name: Backpack Borrow Lend Markets API
   slug: backpack-borrow-lend-markets-api
@@ -77,6 +83,7 @@ apis:
   slug: backpack-capital-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
+  conformant_ops: 5
   description: Public market data.
   name: Backpack Markets API
   slug: backpack-markets-api
@@ -102,6 +109,7 @@ apis:
   slug: backpack-strategy-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
+  conformant_ops: 1
   description: Exchange system status.
   name: Backpack System API
   slug: backpack-system-api
@@ -112,6 +120,7 @@ apis:
   slug: backpack-trades-api
 - baseURL: https://api.backpack.exchange
   baseurl_source: declared
+  conformant_ops: 1
   description: Vault data.
   name: Backpack Vaults API
   slug: backpack-vaults-api
@@ -200,6 +209,11 @@ collections:
   name: Backpack Exchange Account Withdrawal Delays API
   slug: open-backpack-withdrawal-delays-api
 common:
+- group: other
+  href: https://artifacts.apis.io/backpack/capabilities/backpack-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/backpack-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -477,18 +491,18 @@ modified: '2026-05-24'
 name: Backpack
 nav: Providers
 network: true
-overview: 'Backpack publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Assets API, Borrow Lend API, and 12 more. Tagged areas include Cryptocurrency, Exchange, Wallets, Trading, and Perpetuals.
+overview: 'Backpack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account API, Assets API, Borrow Lend API, and 12 more. Tagged areas include Cryptocurrency, Exchange, Wallets, Trading, and Perpetuals.
 
 
   The Backpack catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Backpack''s developer surface includes developer portal, documentation, signup flow, engineering blog, support, FAQ, authentication, and 37 more developer resources.'
+  Backpack''s developer surface includes developer portal, documentation, signup flow, engineering blog, support, FAQ, authentication, and 38 more developer resources.'
 plans:
 - name: Backpack Plans Pricing
   plan_count: 5
   slug: backpack-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Backpack Rate Limits
@@ -532,8 +546,30 @@ rules:
 score:
   band: developing
   composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: base
+      contribution: 1.62
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.65
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -541,12 +577,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
     contract_quality: 70.3
     developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 36.8
+    discoverability: 64.3
+    operational_transparency: 40.5
   open_source:
     applies: true
     score: 60.0
@@ -564,8 +600,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

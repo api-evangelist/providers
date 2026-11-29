@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Planhat's REST API for reading and writing every core Customer Platform object — companies, end users, licenses, conversations, notes, tasks, opportunities, deals, sales, invoices, assets, issues, tic
@@ -197,6 +201,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/planhat-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/planhat/terms/planhat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/planhat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/planhat/privacy/planhat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/planhat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/planhat/eligibility/planhat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/planhat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/planhat/ai-preferences/planhat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/planhat-ai-preferences.yml
 created: '2026-07-17'
 description: Planhat is a Customer Platform that unifies customer success, product usage, revenue and post-sales operations for B2B SaaS companies. It centralizes companies, end users, licenses, conversations, NPS, health scores and time-series usage metrics, then drives playbooks, automations and revenue workflows on top of that data. Planhat exposes a REST API (api.planhat.com), a separate high-throughput analytics/tracking endpoint (analytics.planhat.com), bulk upsert, an OAuth authorization server, and a remote MCP server (api.planhat.com/v1/mcp) for AI agents. Backed by Creandum and added to the API Evangelist network; this profile was enriched from Planhat's public developer surface.
 finops:
@@ -223,21 +247,32 @@ overview: 'Planhat is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Planhat catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Planhat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 24 more developer resources.'
+  Planhat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 28 more developer resources.'
 plans:
 - name: Planhat Plans Pricing
   plan_count: 1
   slug: planhat-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Planhat Rate Limits
   slug: planhat-rate-limits
 score:
   band: strong
-  composite: 57.2
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 53.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.59
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -245,13 +280,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 61.9
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 57.2
+    operational_transparency: 73.8
+  previous_composite: 54.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

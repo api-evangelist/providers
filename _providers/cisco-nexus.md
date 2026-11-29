@@ -12,37 +12,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 2
-  name: Cisco Nexus Agentic Access
+  name: Cisco Nexus Dashboard Agentic Access
   operation_count: 18
   slug: cisco-nexus-agentic-access
   summary_line: 18 operations · 9 acting · 2 human-in-the-loop
@@ -106,7 +110,7 @@ apis:
   description: VLAN bridge domain management using the l2BD managed object class (DN sys/bd/bd-[vlan-id]) and SVI interface configuration using sviIf
   name: Cisco Nexus Dashboard VLANs API
   slug: cisco-nexus-vlans-api
-artifact_total: 170
+artifact_total: 190
 collections:
 - collection_type: open
   name: Cisco NX-API REST Authentication API
@@ -127,6 +131,91 @@ collections:
   name: Cisco NX-API REST Authentication VLANs API
   slug: open-cisco-nexus-vlans-api
 common:
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/rules/cisco-nexus-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-nexus-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/rules/cisco-nexus-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-nexus-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/rules/cisco-nexus-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-nexus-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/json-ld/cisco-nexus-nxapi-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-nexus-nxapi-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/json-ld/cisco-nexus-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-nexus-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/vocabulary/cisco-nexus-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-nexus-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/cisco-nexus/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/data-model/cisco-nexus-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cisco-nexus-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/conventions/cisco-nexus-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cisco-nexus-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/errors/cisco-nexus-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cisco-nexus-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-nexus/conformance/cisco-nexus-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cisco-nexus-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cisco-nexus/llms/cisco-nexus-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cisco-nexus-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/cisco-nexus/well-known/cisco-nexus-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/cisco-nexus-security.txt
+- group: agent
+  href: https://artifacts.apis.io/cisco-nexus/well-known/cisco-nexus-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/cisco-nexus-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-nexus/hosts/cisco-nexus-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-nexus-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-nexus/vendors/cisco-nexus-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-nexus-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/cisco-nexus/packages/cisco-nexus-packages.yml
+  title: ''
+  type: Packages
+  url: packages/cisco-nexus-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/cisco-nexus/plans/cisco-nexus-plans-pricing.yml
   title: ''
@@ -210,106 +299,106 @@ created: '2024'
 description: APIs for managing and monitoring Cisco Nexus data center switches and network infrastructure.
 examples:
 - key_count: 6
-  name: Cisco Nexus Authenticateuser Example
+  name: Cisco Nexus Dashboard Authenticateuser Example
   slug: cisco-nexus-authenticateuser-example
 - key_count: 6
-  name: Cisco Nexus Configurefeatures Example
+  name: Cisco Nexus Dashboard Configurefeatures Example
   slug: cisco-nexus-configurefeatures-example
 - key_count: 6
-  name: Cisco Nexus Configurephysicalinterface Example
+  name: Cisco Nexus Dashboard Configurephysicalinterface Example
   slug: cisco-nexus-configurephysicalinterface-example
 - key_count: 6
-  name: Cisco Nexus Configurestaticroute Example
+  name: Cisco Nexus Dashboard Configurestaticroute Example
   slug: cisco-nexus-configurestaticroute-example
 - key_count: 6
-  name: Cisco Nexus Configuresviinterface Example
+  name: Cisco Nexus Dashboard Configuresviinterface Example
   slug: cisco-nexus-configuresviinterface-example
 - key_count: 6
-  name: Cisco Nexus Createvlan Example
+  name: Cisco Nexus Dashboard Createvlan Example
   slug: cisco-nexus-createvlan-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Aaa Login Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Aaa Login Response Example
   slug: cisco-nexus-nxapi-rest-aaa-login-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Bd Entity Payload Example
+  name: Cisco Nexus Dashboard Nxapi Rest Bd Entity Payload Example
   slug: cisco-nexus-nxapi-rest-bd-entity-payload-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Bgp Dom Example
+  name: Cisco Nexus Dashboard Nxapi Rest Bgp Dom Example
   slug: cisco-nexus-nxapi-rest-bgp-dom-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Bgp Entity Example
+  name: Cisco Nexus Dashboard Nxapi Rest Bgp Entity Example
   slug: cisco-nexus-nxapi-rest-bgp-entity-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Bgp Entity Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Bgp Entity Response Example
   slug: cisco-nexus-nxapi-rest-bgp-entity-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Bgp Inst Example
+  name: Cisco Nexus Dashboard Nxapi Rest Bgp Inst Example
   slug: cisco-nexus-nxapi-rest-bgp-inst-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Bgp Peer Example
+  name: Cisco Nexus Dashboard Nxapi Rest Bgp Peer Example
   slug: cisco-nexus-nxapi-rest-bgp-peer-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Error Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Error Response Example
   slug: cisco-nexus-nxapi-rest-error-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Fm Entity Payload Example
+  name: Cisco Nexus Dashboard Nxapi Rest Fm Entity Payload Example
   slug: cisco-nexus-nxapi-rest-fm-entity-payload-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Im Data Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Im Data Response Example
   slug: cisco-nexus-nxapi-rest-im-data-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Interface Entity Payload Example
+  name: Cisco Nexus Dashboard Nxapi Rest Interface Entity Payload Example
   slug: cisco-nexus-nxapi-rest-interface-entity-payload-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Ipv4 Inst Payload Example
+  name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Inst Payload Example
   slug: cisco-nexus-nxapi-rest-ipv4-inst-payload-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Ipv4 Nexthop Example
+  name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Nexthop Example
   slug: cisco-nexus-nxapi-rest-ipv4-nexthop-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Ipv4 Route Example
+  name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Route Example
   slug: cisco-nexus-nxapi-rest-ipv4-route-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Ipv4 Route List Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Route List Response Example
   slug: cisco-nexus-nxapi-rest-ipv4-route-list-response-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Ipv4 Route Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Route Response Example
   slug: cisco-nexus-nxapi-rest-ipv4-route-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest L1 Phys If Example
+  name: Cisco Nexus Dashboard Nxapi Rest L1 Phys If Example
   slug: cisco-nexus-nxapi-rest-l1-phys-if-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest L2 Bd Example
+  name: Cisco Nexus Dashboard Nxapi Rest L2 Bd Example
   slug: cisco-nexus-nxapi-rest-l2-bd-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Physical Interface List Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Physical Interface List Response Example
   slug: cisco-nexus-nxapi-rest-physical-interface-list-response-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Physical Interface Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Physical Interface Response Example
   slug: cisco-nexus-nxapi-rest-physical-interface-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Svi If Example
+  name: Cisco Nexus Dashboard Nxapi Rest Svi If Example
   slug: cisco-nexus-nxapi-rest-svi-if-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Svi If Payload Example
+  name: Cisco Nexus Dashboard Nxapi Rest Svi If Payload Example
   slug: cisco-nexus-nxapi-rest-svi-if-payload-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Svi Interface Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Svi Interface Response Example
   slug: cisco-nexus-nxapi-rest-svi-interface-response-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Top System Example
+  name: Cisco Nexus Dashboard Nxapi Rest Top System Example
   slug: cisco-nexus-nxapi-rest-top-system-example
 - key_count: 1
-  name: Cisco Nexus Nxapi Rest Top System Payload Example
+  name: Cisco Nexus Dashboard Nxapi Rest Top System Payload Example
   slug: cisco-nexus-nxapi-rest-top-system-payload-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Top System Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Top System Response Example
   slug: cisco-nexus-nxapi-rest-top-system-response-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Vlan Bridge Domain List Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Vlan Bridge Domain List Response Example
   slug: cisco-nexus-nxapi-rest-vlan-bridge-domain-list-response-example
 - key_count: 2
-  name: Cisco Nexus Nxapi Rest Vlan Bridge Domain Response Example
+  name: Cisco Nexus Dashboard Nxapi Rest Vlan Bridge Domain Response Example
   slug: cisco-nexus-nxapi-rest-vlan-bridge-domain-response-example
 features:
 - description: RESTful access to the NX-OS Data Management Engine object model for switch configuration and operational state through managed objects.
@@ -331,7 +420,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Cisco Nexus Finops
+  name: Cisco Nexus Dashboard Finops
   primary_unit: ''
   service_category: Data Center Networking
   slug: cisco-nexus-finops
@@ -351,10 +440,19 @@ integrations:
 json_schemas:
 - name: AaaLoginResponse
   property_count: 2
+  slug: cisco-nexus-aaa-login-response
+- name: AaaLoginResponse
+  property_count: 2
   slug: cisco-nexus-aaaloginresponse
 - name: BdEntityPayload
   property_count: 1
+  slug: cisco-nexus-bd-entity-payload
+- name: BdEntityPayload
+  property_count: 1
   slug: cisco-nexus-bdentitypayload
+- name: BgpEntityResponse
+  property_count: 2
+  slug: cisco-nexus-bgp-entity-response
 - name: BgpDom
   property_count: 1
   slug: cisco-nexus-bgpdom
@@ -375,16 +473,34 @@ json_schemas:
   slug: cisco-nexus-errorresponse
 - name: FmEntityPayload
   property_count: 1
+  slug: cisco-nexus-fm-entity-payload
+- name: FmEntityPayload
+  property_count: 1
   slug: cisco-nexus-fmentitypayload
 - name: ImDataResponse
   property_count: 2
+  slug: cisco-nexus-im-data-response
+- name: ImDataResponse
+  property_count: 2
   slug: cisco-nexus-imdataresponse
+- name: InterfaceEntityPayload
+  property_count: 1
+  slug: cisco-nexus-interface-entity-payload
 - name: Cisco Nexus NX-API REST Interface Schema
   property_count: 0
   slug: cisco-nexus-interface
 - name: InterfaceEntityPayload
   property_count: 1
   slug: cisco-nexus-interfaceentitypayload
+- name: Ipv4InstPayload
+  property_count: 1
+  slug: cisco-nexus-ipv4-inst-payload
+- name: Ipv4RouteListResponse
+  property_count: 2
+  slug: cisco-nexus-ipv4-route-list-response
+- name: Ipv4RouteResponse
+  property_count: 2
+  slug: cisco-nexus-ipv4-route-response
 - name: Ipv4InstPayload
   property_count: 1
   slug: cisco-nexus-ipv4instpayload
@@ -492,10 +608,22 @@ json_schemas:
   slug: cisco-nexus-nxapi-rest-vlan-bridge-domain-response
 - name: PhysicalInterfaceListResponse
   property_count: 2
+  slug: cisco-nexus-physical-interface-list-response
+- name: PhysicalInterfaceResponse
+  property_count: 2
+  slug: cisco-nexus-physical-interface-response
+- name: PhysicalInterfaceListResponse
+  property_count: 2
   slug: cisco-nexus-physicalinterfacelistresponse
 - name: PhysicalInterfaceResponse
   property_count: 2
   slug: cisco-nexus-physicalinterfaceresponse
+- name: SviIfPayload
+  property_count: 1
+  slug: cisco-nexus-svi-if-payload
+- name: SviInterfaceResponse
+  property_count: 2
+  slug: cisco-nexus-svi-interface-response
 - name: SviIf
   property_count: 1
   slug: cisco-nexus-sviif
@@ -505,6 +633,12 @@ json_schemas:
 - name: SviInterfaceResponse
   property_count: 2
   slug: cisco-nexus-sviinterfaceresponse
+- name: TopSystemPayload
+  property_count: 1
+  slug: cisco-nexus-top-system-payload
+- name: TopSystemResponse
+  property_count: 2
+  slug: cisco-nexus-top-system-response
 - name: TopSystem
   property_count: 1
   slug: cisco-nexus-topsystem
@@ -516,96 +650,102 @@ json_schemas:
   slug: cisco-nexus-topsystemresponse
 - name: VlanBridgeDomainListResponse
   property_count: 2
+  slug: cisco-nexus-vlan-bridge-domain-list-response
+- name: VlanBridgeDomainResponse
+  property_count: 2
+  slug: cisco-nexus-vlan-bridge-domain-response
+- name: VlanBridgeDomainListResponse
+  property_count: 2
   slug: cisco-nexus-vlanbridgedomainlistresponse
 - name: VlanBridgeDomainResponse
   property_count: 2
   slug: cisco-nexus-vlanbridgedomainresponse
 json_structures:
-- name: Cisco Nexus Nxapi Rest Aaa Login Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Aaa Login Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-aaa-login-response-structure
-- name: Cisco Nexus Nxapi Rest Bd Entity Payload Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Bd Entity Payload Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-bd-entity-payload-structure
-- name: Cisco Nexus Nxapi Rest Bgp Dom Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Bgp Dom Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-bgp-dom-structure
-- name: Cisco Nexus Nxapi Rest Bgp Entity Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Bgp Entity Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-bgp-entity-response-structure
-- name: Cisco Nexus Nxapi Rest Bgp Entity Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Bgp Entity Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-bgp-entity-structure
-- name: Cisco Nexus Nxapi Rest Bgp Inst Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Bgp Inst Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-bgp-inst-structure
-- name: Cisco Nexus Nxapi Rest Bgp Peer Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Bgp Peer Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-bgp-peer-structure
-- name: Cisco Nexus Nxapi Rest Error Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Error Response Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-error-response-structure
-- name: Cisco Nexus Nxapi Rest Fm Entity Payload Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Fm Entity Payload Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-fm-entity-payload-structure
-- name: Cisco Nexus Nxapi Rest Im Data Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Im Data Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-im-data-response-structure
-- name: Cisco Nexus Nxapi Rest Interface Entity Payload Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Interface Entity Payload Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-interface-entity-payload-structure
-- name: Cisco Nexus Nxapi Rest Ipv4 Inst Payload Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Inst Payload Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-ipv4-inst-payload-structure
-- name: Cisco Nexus Nxapi Rest Ipv4 Nexthop Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Nexthop Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-ipv4-nexthop-structure
-- name: Cisco Nexus Nxapi Rest Ipv4 Route List Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Route List Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-ipv4-route-list-response-structure
-- name: Cisco Nexus Nxapi Rest Ipv4 Route Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Route Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-ipv4-route-response-structure
-- name: Cisco Nexus Nxapi Rest Ipv4 Route Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Ipv4 Route Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-ipv4-route-structure
-- name: Cisco Nexus Nxapi Rest L1 Phys If Structure
+- name: Cisco Nexus Dashboard Nxapi Rest L1 Phys If Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-l1-phys-if-structure
-- name: Cisco Nexus Nxapi Rest L2 Bd Structure
+- name: Cisco Nexus Dashboard Nxapi Rest L2 Bd Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-l2-bd-structure
-- name: Cisco Nexus Nxapi Rest Physical Interface List Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Physical Interface List Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-physical-interface-list-response-structure
-- name: Cisco Nexus Nxapi Rest Physical Interface Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Physical Interface Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-physical-interface-response-structure
-- name: Cisco Nexus Nxapi Rest Svi If Payload Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Svi If Payload Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-svi-if-payload-structure
-- name: Cisco Nexus Nxapi Rest Svi If Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Svi If Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-svi-if-structure
-- name: Cisco Nexus Nxapi Rest Svi Interface Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Svi Interface Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-svi-interface-response-structure
-- name: Cisco Nexus Nxapi Rest Top System Payload Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Top System Payload Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-top-system-payload-structure
-- name: Cisco Nexus Nxapi Rest Top System Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Top System Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-top-system-response-structure
-- name: Cisco Nexus Nxapi Rest Top System Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Top System Structure
   property_count: 1
   slug: cisco-nexus-nxapi-rest-top-system-structure
-- name: Cisco Nexus Nxapi Rest Vlan Bridge Domain List Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Vlan Bridge Domain List Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-vlan-bridge-domain-list-response-structure
-- name: Cisco Nexus Nxapi Rest Vlan Bridge Domain Response Structure
+- name: Cisco Nexus Dashboard Nxapi Rest Vlan Bridge Domain Response Structure
   property_count: 2
   slug: cisco-nexus-nxapi-rest-vlan-bridge-domain-response-structure
-- name: Cisco Nexus Structure
+- name: Cisco Nexus Dashboard Structure
   property_count: 0
   slug: cisco-nexus-structure
 jsonld:
@@ -622,21 +762,21 @@ modified: '2026-08-19'
 name: Cisco Nexus Dashboard
 nav: Providers
 network: true
-overview: 'Cisco Nexus Dashboard publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Interfaces API, Routing API, and 13 more. Tagged areas include Data Center, Infrastructure, Network Automation, Networking, and SDN.
+overview: 'Cisco Nexus Dashboard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authentication API, Interfaces API, Routing API, and 13 more. Tagged areas include Data Center, Infrastructure, Network Automation, Networking, and SDN.
 
 
-  The Cisco Nexus Dashboard catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Cisco Nexus Dashboard catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Cisco Nexus Dashboard''s developer surface includes authentication, engineering blog, training material, sandbox, support, code examples, and 12 more developer resources.'
+  Cisco Nexus Dashboard''s developer surface includes authentication, engineering blog, training material, sandbox, support, code examples, and 29 more developer resources.'
 plans:
-- name: Cisco Nexus Plans Pricing
+- name: Cisco Nexus Dashboard Plans Pricing
   plan_count: 1
   slug: cisco-nexus-plans-pricing
-random_paper: 9
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Cisco Nexus Rate Limits
+  name: Cisco Nexus Dashboard Rate Limits
   slug: cisco-nexus-rate-limits
 rules:
 - authorship: generated
@@ -651,6 +791,18 @@ rules:
     warn: 4
   slug: cisco-nexus-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Cisco Nexus Dashboard API Rules
+  rule_count: 72
+  severity_counts:
+    error: 70
+    hint: 0
+    info: 1
+    warn: 1
+  slug: cisco-nexus-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -664,38 +816,58 @@ rules:
   slug: cisco-nexus-spectral-rules
 score:
   band: developing
-  composite: 40.3
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.77
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 49.5
+    artifact_dirs: 35
+    catalog_earned: 63.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 65.5
+    catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 4.6
   facets:
-    access_clarity: 5.3
-    contract_governance: 13.6
-    contract_quality: 58.4
-    developer_ergonomics: 67.9
-    discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 39.2
+    access_clarity: 4.3
+    contract_governance: 31.8
+    contract_quality: 74.0
+    developer_ergonomics: 69.6
+    discoverability: 75.0
+    operational_transparency: 35.7
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -703,13 +875,19 @@ score:
 screenshot: https://apis.io/screenshots/cisco-nexus/cisco-nexus-2026-06-20T174359.png
 security:
 - kind: authentication
-  name: Cisco Nexus Authentication
+  name: Cisco Nexus Dashboard Authentication
   slug: cisco-nexus-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cisco Nexus Domain Security
+  name: Cisco Nexus Dashboard Domain Security
   slug: cisco-nexus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: cisco-nexus-inspect-interfaces
+  slug: cisco-nexus-inspect-interfaces
+- name: cisco-nexus-manage-vlans
+  slug: cisco-nexus-manage-vlans
 slug: cisco-nexus
 tags:
 - Data Center

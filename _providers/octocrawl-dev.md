@@ -12,7 +12,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Octocrawl REST API for scraping, mapping, crawling and batch jobs.
@@ -46,6 +51,7 @@ apis:
   slug: octocrawl-api
 - baseURL: https://api.octocrawl.dev
   baseurl_source: declared
+  conformant_ops: 1
   description: 'octocrawl-dev API as documented publicly: 31 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: octocrawl-dev API
   slug: octocrawl-dev-api
@@ -191,6 +197,31 @@ common:
   title: ''
   type: Website
   url: https://octocrawl.dev/
+- group: commercial
+  href: https://artifacts.apis.io/octocrawl-dev/terms/octocrawl-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/octocrawl-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/octocrawl-dev/privacy/octocrawl-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/octocrawl-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/octocrawl-dev/eligibility/octocrawl-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/octocrawl-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/octocrawl-dev/ai-preferences/octocrawl-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/octocrawl-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/octocrawl-dev/data-license/octocrawl-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/octocrawl-dev-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI or other machine-readable contract found despite probing known spec URLs on the API host.
@@ -241,15 +272,15 @@ overview: 'octocrawl-dev is listed with 2 APIs on the [APIs.io](https://apis.io/
   The octocrawl-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  octocrawl-dev''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, and 24 more developer resources.'
+  octocrawl-dev''s developer surface includes CLI, changelog, authentication, documentation, engineering blog, API reference, and 29 more developer resources.'
 plans:
-- name: Octocrawl Dev Plans Pricing
+- name: octocrawl-dev Plans Pricing
   plan_count: 0
   slug: octocrawl-dev-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Octocrawl Dev Rate Limits
+  name: octocrawl-dev Rate Limits
   slug: octocrawl-dev-rate-limits
 rules:
 - authorship: generated
@@ -265,29 +296,46 @@ rules:
     warn: 1
   slug: octocrawl-dev-rules
 scopes:
-- name: Octocrawl Dev Scopes
+- name: octocrawl-dev Scopes
   scope_count: 0
   slug: octocrawl-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.9
+  band: developing
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 43.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.7
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 46.9
-    discoverability: 65.0
-    operational_transparency: 39.5
-  previous_composite: 43.8
+    contract_quality: 28.9
+    developer_ergonomics: 61.2
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.7
   provenance:
     conformance: derived
     contracts:
@@ -302,10 +350,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -313,11 +361,11 @@ score:
 screenshot: https://apis.io/screenshots/octocrawl-dev/octocrawl-dev-2026-11-03T140428.png
 security:
 - kind: authentication
-  name: Octocrawl Dev Authentication
+  name: octocrawl-dev Authentication
   slug: octocrawl-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Octocrawl Dev Domain Security
+  name: octocrawl-dev Domain Security
   slug: octocrawl-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: octocrawl-dev

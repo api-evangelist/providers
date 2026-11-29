@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-06'
+  score: 57.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
-  name: Depixapp Com Agentic Access
+  name: DePix App Agentic Access
   operation_count: 48
   slug: depixapp-com-agentic-access
   summary_line: 48 operations · 25 acting · 2 human-in-the-loop
@@ -61,6 +65,7 @@ apis:
   slug: depixapp-com-account-api
 - baseURL: https://api.depixapp.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent self-onboarding (keypair-signed). Registration requires an operator token (anti-farm anchor).
   name: DePix App Agents API
   slug: depixapp-com-agents-api
@@ -76,6 +81,7 @@ apis:
   slug: depixapp-com-merchant-api
 - baseURL: https://api.depixapp.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service metadata.
   name: DePix App Meta API
   slug: depixapp-com-meta-api
@@ -99,12 +105,17 @@ apis:
   description: The support API from DePix App — 6 operation(s) for support.
   name: DePix App Support API
   slug: depixapp-com-support-api
-artifact_total: 31
+artifact_total: 49
 asyncapis:
 - description: ''
   name: Depixapp Com Webhooks
   slug: depixapp-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/depixapp-com/capabilities/depixapp-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/depixapp-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/depixapp-com/agentic-access/depixapp-com-agentic-access.yml
   title: ''
@@ -321,8 +332,41 @@ common:
   title: ''
   type: About
   url: https://depixapp.com/blog/about/
+- group: commercial
+  href: https://artifacts.apis.io/depixapp-com/terms/depixapp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/depixapp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/depixapp-com/privacy/depixapp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/depixapp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/depixapp-com/eligibility/depixapp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/depixapp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/depixapp-com/ai-preferences/depixapp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/depixapp-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/depixapp-com/data-license/depixapp-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/depixapp-com-data-license.yml
 created: '2026-11-05'
 description: DePix App is a Brazilian non-custodial Pix payment gateway built on the Liquid Network. Merchants and individuals accept ordinary Pix payments and receive DePix, a BRL-pegged stablecoin (1 DePix = 1 real), into their own wallet. A REST API with API-key auth (sandbox sk_test_ keys) covers checkouts, products, dated charges, BRL on-ramp to DePix and off-ramp to Pix, alongside a BTCPay Server plugin and an MCP server (@depixapp/mcp) for AI agents. The site is Portuguese-first (pt_BR) with an English version.
+finops:
+- has_sources: true
+  method: derived
+  name: DePix App Finops
+  primary_unit: ''
+  service_category: ''
+  slug: depixapp-com-finops
+  template: true
 image: https://depixapp.com/social-preview.png
 json_schemas:
 - name: AgentRegisterResponse
@@ -334,15 +378,66 @@ json_schemas:
 - name: CheckoutListResponse
   property_count: 4
   slug: depixapp-com-checkout-list-response
+- name: FeaturedResponse
+  property_count: 2
+  slug: depixapp-com-featured-response
+- name: HealthResponse
+  property_count: 5
+  slug: depixapp-com-health-response
 - name: MerchantCheckoutRequest
   property_count: 6
   slug: depixapp-com-merchant-checkout-request
+- name: MerchantUpdateRequest
+  property_count: 5
+  slug: depixapp-com-merchant-update-request
+- name: MerchantUpdateResponse
+  property_count: 2
+  slug: depixapp-com-merchant-update-response
+- name: ProductCheckoutsResponse
+  property_count: 4
+  slug: depixapp-com-product-checkouts-response
+- name: ProductCreateRequest
+  property_count: 14
+  slug: depixapp-com-product-create-request
+- name: ProductCreateResponse
+  property_count: 1
+  slug: depixapp-com-product-create-response
+- name: ProductGetResponse
+  property_count: 2
+  slug: depixapp-com-product-get-response
+- name: ProductUpdateRequest
+  property_count: 13
+  slug: depixapp-com-product-update-request
+- name: TicketAttachmentRequest
+  property_count: 4
+  slug: depixapp-com-ticket-attachment-request
+- name: TicketCreateRequest
+  property_count: 3
+  slug: depixapp-com-ticket-create-request
+- name: TicketGetResponse
+  property_count: 2
+  slug: depixapp-com-ticket-get-response
+- name: TicketListResponse
+  property_count: 4
+  slug: depixapp-com-ticket-list-response
+- name: TicketMessageRequest
+  property_count: 1
+  slug: depixapp-com-ticket-message-request
+- name: TicketMessageResponse
+  property_count: 2
+  slug: depixapp-com-ticket-message-response
 - name: VaultStatusResponse
   property_count: 9
   slug: depixapp-com-vault-status-response
 - name: VerificationStatusResponse
   property_count: 13
   slug: depixapp-com-verification-status-response
+- name: WebhookLogDetailResponse
+  property_count: 1
+  slug: depixapp-com-webhook-log-detail-response
+- name: WebhookLogListResponse
+  property_count: 1
+  slug: depixapp-com-webhook-log-list-response
 jsonld:
 - class_count: 68
   name: Depixapp Com Context
@@ -357,21 +452,21 @@ modified: '2026-11-05'
 name: DePix App
 nav: Providers
 network: true
-overview: 'DePix App publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, Checkouts API, and 7 more. Tagged areas include Company, Payments, Pix, Stablecoins, and Cryptocurrency.
+overview: 'DePix App publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Agents API, Checkouts API, and 7 more. Tagged areas include Company, Payments, Pix, Stablecoins, and Cryptocurrency.
 
 
   The DePix App catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DePix App''s developer surface includes CLI, sandbox, authentication, documentation, engineering blog, signup flow, and 39 more developer resources.'
+  DePix App''s developer surface includes CLI, sandbox, authentication, documentation, engineering blog, signup flow, and 45 more developer resources.'
 plans:
-- name: Depixapp Com Plans Pricing
+- name: DePix App Plans Pricing
   plan_count: 3
   slug: depixapp-com-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 37
-  name: Depixapp Com Rate Limits
+  name: DePix App Rate Limits
   slug: depixapp-com-rate-limits
 rules:
 - authorship: generated
@@ -387,27 +482,59 @@ rules:
     warn: 9
   slug: depixapp-com-rules
 scopes:
-- name: Depixapp Com Scopes
+- name: DePix App Scopes
   scope_count: 4
   slug: depixapp-com-scopes
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 63.3
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.93
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 46
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 76.2
+    contract_quality: 78.0
     developer_ergonomics: 56.5
-    discoverability: 65.0
-    operational_transparency: 50.0
+    discoverability: 85.0
+    operational_transparency: 45.2
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - brazil
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - latin-america
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -424,23 +551,23 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Depixapp Com Authentication
+  name: DePix App Authentication
   slug: depixapp-com-authentication
   summary_line: http/signed-request · 3 schemes
 - kind: domain-security
-  name: Depixapp Com Domain Security
+  name: DePix App Domain Security
   slug: depixapp-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Depixapp Com Vulnerability Disclosure
+  name: DePix App Vulnerability Disclosure
   slug: depixapp-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

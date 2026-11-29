@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Gamebeast platform surface consumed through the engine SDKs (Roblox/Luau, Unity/C#) and a JS/TS backend SDK, plus a server-to-server key surface for analytics, query, GDPR deletion, and marker met
@@ -141,6 +145,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gamebeast-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gamebeast/terms/gamebeast-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gamebeast-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gamebeast/privacy/gamebeast-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gamebeast-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/gamebeast/data-license/gamebeast-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gamebeast-data-license.yml
 created: '2026-07-17'
 description: Gamebeast is an AI-first intelligence platform for game studios that unifies analytics, A/B testing, LiveOps, remote configuration, player sentiment analysis, and marketing attribution across Roblox, Unity, Unreal, and custom engines. Studios instrument their game once with a single SDK and use engagement markers, experiments, cohorts, funnels, retention, heatmaps, and a Query Builder to understand player behavior and ship data-driven updates, with an autonomous AI assistant on top.
 image: https://gamebeast.gg/og-image.png
@@ -152,13 +171,24 @@ network: true
 overview: 'Gamebeast is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Gaming, Game Development, and LiveOps.
 
 
-  Gamebeast''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 15 more developer resources.'
+  Gamebeast''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 18 more developer resources.'
 random_paper: 1
 score:
   band: thin
-  composite: 30.6
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 30.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.68
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -166,21 +196,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 30.6
+    operational_transparency: 33.3
+  previous_composite: 30.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Ace Hardware Affiliate Program allows digital publishers, bloggers, and content creators to earn commissions by referring customers to acehardware.com. The program is managed through Impact's affi
@@ -138,6 +142,31 @@ common:
   title: Ace Hardware Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/ace-hardware/refs/heads/main/vocabulary/ace-hardware-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ace-hardware/terms/ace-hardware-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ace-hardware-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ace-hardware/privacy/ace-hardware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ace-hardware-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ace-hardware/eligibility/ace-hardware-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ace-hardware-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ace-hardware/ai-preferences/ace-hardware-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ace-hardware-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ace-hardware/data-license/ace-hardware-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ace-hardware-data-license.yml
 created: '2025-01-01'
 description: Ace Hardware is a retailer-owned hardware cooperative operating thousands of independently owned stores worldwide that sell hardware, tools, paint, lawn and garden, and home improvement products. As a cooperative, Ace Hardware provides vendor integration through EDI standards and an affiliate program for digital publishers to earn commissions on online sales at acehardware.com.
 examples:
@@ -208,12 +237,12 @@ overview: 'Ace Hardware is listed with 3 APIs on the [APIs.io](https://apis.io/)
   The Ace Hardware catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ace Hardware''s developer surface includes authentication, support, engineering blog, product news, and 15 more developer resources.'
+  Ace Hardware''s developer surface includes authentication, support, engineering blog, product news, and 20 more developer resources.'
 plans:
 - name: Ace Hardware Plans Pricing
   plan_count: 0
   slug: ace-hardware-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Ace Hardware Rate Limits
@@ -232,9 +261,20 @@ rules:
   slug: ace-hardware-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 29.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
@@ -242,13 +282,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 41.7
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 35.7
-    discoverability: 70.5
+    discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 28.8
+  previous_composite: 30.4
   provenance:
     conformance: first-party
   regulatory:
@@ -256,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

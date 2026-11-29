@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Developer portal for Tawk.to offering JavaScript API integration and documentation.
@@ -141,6 +145,16 @@ common:
   title: ''
   type: Support
   url: https://help.tawk.to/
+- group: commercial
+  href: https://artifacts.apis.io/tawk-to/terms/tawk-to-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tawk-to-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tawk-to/eligibility/tawk-to-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tawk-to-eligibility.yml
 coverage:
   checked: '2026-10-27'
   detail: Developer portal loads content via JavaScript and provides no machine‑readable OpenAPI spec.
@@ -157,48 +171,60 @@ modified: '2026-10-27'
 name: Tawk.to
 nav: Providers
 network: true
-overview: 'Tawk.to is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Live Chat, Customer Service, FreeSoftware, and Developer Tools.
+overview: 'Tawk.to is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Live Chat, Customer Service, Free Software, and Developer Tools.
 
 
   The Tawk.to catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tawk.to''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, and 15 more developer resources.'
-random_paper: 15
+  Tawk.to''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, support, and 17 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 26.2
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 37.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.26
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 39.0
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 23.7
+    developer_ergonomics: 52.4
+    discoverability: 75.0
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.2
+  previous_composite: 36.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/tawk-to/tawk-to-2026-11-03T144329.png
 security:
 - kind: domain-security
-  name: Tawk To Domain Security
+  name: Tawk.to Domain Security
   slug: tawk-to-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tawk-to
@@ -214,7 +240,7 @@ tags:
 - Company
 - Live Chat
 - Customer Service
-- FreeSoftware
+- Free Software
 - Developer Tools
 website: https://tawk.to/
 ---

@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
-  human_in_the_loop: 5
+  human_in_the_loop: 0
   name: Capchase Agentic Access
   operation_count: 9
   slug: capchase-agentic-access
-  summary_line: 9 operations · 5 acting · 5 human-in-the-loop
+  summary_line: 9 operations · 5 acting
 api_count: 1
 apis:
 - baseURL: https://universe.capchase.com/api/v2
@@ -63,6 +67,11 @@ collections:
   name: Capchase Pay API
   slug: open-capchase-pay-api
 common:
+- group: other
+  href: https://artifacts.apis.io/capchase/capabilities/capchase-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/capchase-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -165,6 +174,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/capchase-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/capchase/terms/capchase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capchase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capchase/privacy/capchase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capchase-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/capchase/deprecation/capchase-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/capchase-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capchase/compliance/capchase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/capchase-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/capchase/eligibility/capchase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capchase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/capchase/ai-preferences/capchase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/capchase-ai-preferences.yml
 created: '2026-07-17'
 description: 'Capchase provides embedded financing and B2B payment infrastructure for software and hardware vendors. Its Capchase Pay API lets vendors offer buyers flexible installment payment terms at checkout while the vendor is paid the full contract value upfront. Vendors create buyer companies, run automated KYB/underwriting qualification, create subscriptions that generate hosted payment links, list and retrieve subscription status, and pull instalment receipts. The v2 REST API is served from universe.capchase.com, uses HTTP Basic authentication (clientId / clientSecret), ships a Playground environment, and is documented on a ReadMe developer portal with an OpenAPI reference and an AI-agent llms.txt index. Sector: fintech; backed by QED Investors.'
 image: https://cdn.prod.website-files.com/6146543ab50f167ae088b201/61701898ec2756274d6e8665_256px.png
@@ -179,8 +218,8 @@ overview: 'Capchase publishes 1 API contract indexed on the [APIs.io](https://ap
   The Capchase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Capchase''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, sandbox, and 16 more developer resources.'
-random_paper: 8
+  Capchase''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, sandbox, and 23 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -196,23 +235,40 @@ rules:
   slug: capchase-rules
 score:
   band: developing
-  composite: 44.7
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.27
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 47.1
+    contract_quality: 52.2
     developer_ergonomics: 55.4
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 42.5
+    operational_transparency: 16.7
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -232,9 +288,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

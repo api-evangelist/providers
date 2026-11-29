@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -38,21 +41,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.5
-  scored_at: '2026-11-06'
+  score: 57.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 483
-  human_in_the_loop: 2
+- acting_count: 277
+  human_in_the_loop: 0
   name: Stripe Agentic Access
-  operation_count: 910
+  operation_count: 518
   slug: stripe-agentic-access
-  summary_line: 910 operations · 483 acting · 2 human-in-the-loop
+  summary_line: 518 operations · 277 acting
 api_count: 47
 apis:
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: This is an object representing a Stripe account. You can retrieve it to see properties on the account like its current requirements or if the account is enabled to make live charges or receive payouts
   name: Stripe Accounts API
   phrasing_intents:
@@ -66,6 +71,7 @@ apis:
   slug: stripe-accounts-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 3
   description: This is an object representing your Stripe balance. You can retrieve it to see the balance currently on your Stripe account. You can also retrieve the balance history, which contains a list of transac
   name: Stripe Balance API
   phrasing_intents:
@@ -82,6 +88,7 @@ apis:
   slug: stripe-balance-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: 'The Charge object represents a single attempt to move money into your Stripe account. PaymentIntent confirmation is the most common way to create Charges, but transferring money to a different Stripe '
   name: Stripe Charges API
   phrasing_intents:
@@ -113,6 +120,7 @@ apis:
   slug: stripe-charges-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: Checkout is a low-code payment integration that creates a customizable form for collecting payments. You can embed Checkout directly in your website or redirect customers to a Stripe-hosted payment pa
   name: Stripe Checkout API
   phrasing_intents:
@@ -135,6 +143,7 @@ apis:
   slug: stripe-checkout-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Stripe Climate is the easiest way to help promising permanent carbon removal technologies launch and scale. Join a growing group of ambitious businesses that are changing the course of carbon removal.
   name: Stripe Climate API
   phrasing_intents:
@@ -166,6 +175,7 @@ apis:
   slug: stripe-climate-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 5
   description: 'A coupon contains information about a percent-off or amount-off discount you might want to apply to a customer. Coupons may be applied to subscriptions, invoices, checkout sessions, quotes, and more. '
   name: Stripe Coupons API
   phrasing_intents:
@@ -188,6 +198,7 @@ apis:
   slug: stripe-coupons-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Issue a credit note to adjust an invoice's amount after the invoice is finalized.
   name: Stripe Credit Notes API
   phrasing_intents:
@@ -219,6 +230,7 @@ apis:
   slug: stripe-credit-notes-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: This object represents a customer of your business. Use it to create recurring charges and track payments that belong to the same customer.
   name: Stripe Customers API
   phrasing_intents:
@@ -250,6 +262,7 @@ apis:
   slug: stripe-customers-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: A dispute occurs when a customer questions your charge with their card issuer. When this happens, you have the opportunity to respond to the dispute with evidence that shows that the charge is legitim
   name: Stripe Disputes API
   phrasing_intents:
@@ -282,6 +295,7 @@ apis:
   slug: stripe-ephemeral-keys-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: Events are our way of letting you know when something interesting happens in your account. When an interesting event occurs, we create a new Event object.
   name: Stripe Events API
   phrasing_intents:
@@ -308,6 +322,7 @@ apis:
   slug: stripe-exchange-rates-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: 'This object represents files hosted on Stripe''s servers. You can upload files with the create file request (for example, when uploading dispute evidence). Stripe also creates files independently (for '
   name: Stripe Files API
   phrasing_intents:
@@ -324,6 +339,7 @@ apis:
   slug: stripe-files-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: 'Financial Connections lets your users securely share their financial data by linking their financial accounts to your business. Use Financial Connections to access user-permissioned account data such '
   name: Stripe Financial Connections API
   phrasing_intents:
@@ -355,6 +371,7 @@ apis:
   slug: stripe-financial-connections-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: Use Stripe Identity to confirm the identity of global users to prevent fraud, streamline risk operations, and increase trust and safety.
   name: Stripe Identity API
   phrasing_intents:
@@ -430,6 +447,7 @@ apis:
   slug: stripe-issuing-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: A PaymentIntent guides you through the process of collecting a payment from your customer. We recommend that you create exactly one PaymentIntent for each order or customer session in your system. You
   name: Stripe Payment Intents API
   phrasing_intents:
@@ -461,6 +479,7 @@ apis:
   slug: stripe-payment-intents-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: 'A payment link is a shareable URL that will take your customers to a hosted payment page. A payment link can be shared and used multiple times. When a customer opens a payment link it will open a new '
   name: Stripe Payment Links API
   phrasing_intents:
@@ -483,6 +502,7 @@ apis:
   slug: stripe-payment-links-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: 'A Payout object is created when you receive funds from Stripe, or when you initiate a payout to either a bank account or debit card of a connected Stripe account. You can retrieve individual payouts, '
   name: Stripe Payouts API
   phrasing_intents:
@@ -508,6 +528,7 @@ apis:
   slug: stripe-payouts-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: You can now model subscriptions more flexibly using the Prices API. It replaces the Plans API and is backwards compatible to simplify your migration.
   name: Stripe Plans API
   phrasing_intents:
@@ -530,6 +551,7 @@ apis:
   slug: stripe-plans-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: 'Prices define the unit cost, currency, and (optional) billing cycle for both recurring and one-time purchases of products. Products help you track inventory or provisioning, and prices help you track '
   name: Stripe Prices API
   phrasing_intents:
@@ -552,6 +574,7 @@ apis:
   slug: stripe-prices-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Products describe the specific goods or services you offer to your customers. For example, you might offer a Standard and Premium version of your goods or service; each version would be a separate Pro
   name: Stripe Products API
   phrasing_intents:
@@ -577,6 +600,7 @@ apis:
   slug: stripe-products-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: A Promotion Code represents a customer-redeemable code for a coupon. It can be used to create multiple codes for a single coupon.
   name: Stripe Promotion Codes API
   phrasing_intents:
@@ -596,6 +620,7 @@ apis:
   slug: stripe-promotion-codes-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: A Quote is a way to model prices that you'd like to provide to a customer. Once accepted, it will automatically create an invoice, subscription or subscription schedule.
   name: Stripe Quotes API
   phrasing_intents:
@@ -627,6 +652,7 @@ apis:
   slug: stripe-quotes-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: Stripe Radar provides real-time fraud protection and requires no additional development time. Fraud professionals can add Radar for Fraud Teams to customize protection and get deeper insights.
   name: Stripe Radar API
   phrasing_intents:
@@ -658,6 +684,7 @@ apis:
   slug: stripe-radar-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Refund objects allow you to refund a previously created charge that isn't refunded yet. Funds are refunded to the credit or debit card that's initially charged.
   name: Stripe Refunds API
   phrasing_intents:
@@ -680,6 +707,7 @@ apis:
   slug: stripe-refunds-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: The financial reports in the Dashboard provide downloadable reports in CSV format for a variety of accounting and reconciliation tasks. These reports are also available through the API, so you can sch
   name: Stripe Reporting API
   phrasing_intents:
@@ -702,6 +730,7 @@ apis:
   slug: stripe-reporting-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Reviews can be used to supplement automated fraud detection with human expertise.
   name: Stripe Reviews API
   phrasing_intents:
@@ -718,6 +747,7 @@ apis:
   slug: stripe-reviews-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Shipping rates describe the price of shipping presented to your customers and applied to a purchase.
   name: Stripe Shipping Rates API
   phrasing_intents:
@@ -778,6 +808,7 @@ apis:
   slug: stripe-sources-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: Automate sales tax, VAT, and GST compliance on all your transactions-low or no code integrations available.
   name: Stripe Tax API
   phrasing_intents:
@@ -809,6 +840,7 @@ apis:
   slug: stripe-tax-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 3
   description: Use Stripe Terminal to accept in-person payments and extend Stripe payments to your point of sale.
   name: Stripe Terminal API
   phrasing_intents:
@@ -840,6 +872,7 @@ apis:
   slug: stripe-terminal-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Stripe provides a number of resources for testing your integration. Make sure to test the following use cases before launch, and use our Postman collection to make the testing process simpler.
   name: Stripe Test Helpers API
   slug: stripe-test-helpers-api
@@ -858,6 +891,7 @@ apis:
   slug: stripe-tokens-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: A Transfer object is created when you move funds between Stripe accounts as part of Connect.
   name: Stripe Transfers API
   phrasing_intents:
@@ -920,6 +954,7 @@ apis:
   slug: stripe-treasury-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Entitlements enable you to map the features of your internal service to Stripe products. After you map your features, Stripe notifies you about when to provision or de-provision access according to yo
   name: Stripe Entitlements API
   phrasing_intents:
@@ -945,6 +980,7 @@ apis:
   slug: stripe-entitlements-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Vault and Forward API allows you to tokenize and store card details in Stripes PCI-compliant vault and forward that data to supported third-party processors or endpoints.
   name: Stripe Forwarding API
   phrasing_intents:
@@ -977,6 +1013,7 @@ apis:
   slug: stripe-crypto-onramp-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Meters specify how to aggregate meter events over a billing period for usage-based pricing. Meter events represent customer actions and support up to 10,000 events per second via the V2 meter event st
   name: Stripe Billing Meters API
   phrasing_intents:
@@ -1008,6 +1045,7 @@ apis:
   slug: stripe-billing-meters-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: Payment method configurations allow you to configure which payment methods are available to your customers during checkout. Manage payment method availability across multiple Connect accounts.
   name: Stripe Payment Method Configurations API
   phrasing_intents:
@@ -1027,6 +1065,7 @@ apis:
   slug: stripe-payment-method-configurations-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Account API from Stripe — 12 operation(s) for account.
   name: Stripe Account API
   phrasing_intents:
@@ -1058,6 +1097,7 @@ apis:
   slug: stripe-account-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Apple API from Stripe — 2 operation(s) for apple.
   name: Stripe Apple API
   phrasing_intents:
@@ -1077,6 +1117,7 @@ apis:
   slug: stripe-apple-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Applications API from Stripe — 8 operation(s) for applications.
   name: Stripe Applications API
   phrasing_intents:
@@ -1108,6 +1149,7 @@ apis:
   slug: stripe-applications-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: The Balance Transactions API from Stripe — 2 operation(s) for balance transactions.
   name: Stripe Balance Transactions API
   phrasing_intents:
@@ -1121,6 +1163,7 @@ apis:
   slug: stripe-balance-transactions-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Billing Portal API from Stripe — 3 operation(s) for billing portal.
   name: Stripe Billing Portal API
   phrasing_intents:
@@ -1166,6 +1209,7 @@ apis:
   slug: stripe-capability-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Country Specs API from Stripe — 2 operation(s) for country specs.
   name: Stripe Country Specs API
   phrasing_intents:
@@ -1224,6 +1268,7 @@ apis:
   slug: stripe-get-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 0
   description: The Invoices API from Stripe — 12 operation(s) for invoices.
   name: Stripe Invoices API
   phrasing_intents:
@@ -1303,6 +1348,7 @@ apis:
   slug: stripe-lists-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Payment Method Domains API from Stripe — 3 operation(s) for payment method domains.
   name: Stripe Payment Method Domains API
   phrasing_intents:
@@ -1325,6 +1371,7 @@ apis:
   slug: stripe-payment-method-domains-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Payment Methods API from Stripe — 4 operation(s) for payment methods.
   name: Stripe Payment Methods API
   phrasing_intents:
@@ -1379,6 +1426,7 @@ apis:
   slug: stripe-setup-attempts-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Setup Intents API from Stripe — 6 operation(s) for setup intents.
   name: Stripe Setup Intents API
   phrasing_intents:
@@ -1435,6 +1483,7 @@ apis:
   slug: stripe-subscription-items-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Subscription Schedules API from Stripe — 4 operation(s) for subscription schedules.
   name: Stripe Subscription Schedules API
   phrasing_intents:
@@ -1460,6 +1509,7 @@ apis:
   slug: stripe-subscription-schedules-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Subscriptions API from Stripe — 8 operation(s) for subscriptions.
   name: Stripe Subscriptions API
   phrasing_intents:
@@ -1491,6 +1541,7 @@ apis:
   slug: stripe-subscriptions-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: The Tax Codes API from Stripe — 2 operation(s) for tax codes.
   name: Stripe Tax Codes API
   phrasing_intents:
@@ -1504,6 +1555,7 @@ apis:
   slug: stripe-tax-codes-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Tax Rates API from Stripe — 2 operation(s) for tax rates.
   name: Stripe Tax Rates API
   phrasing_intents:
@@ -1523,6 +1575,7 @@ apis:
   slug: stripe-tax-rates-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 5
   description: The Webhook Endpoints API from Stripe — 2 operation(s) for webhook endpoints.
   name: Stripe Webhook Endpoints API
   phrasing_intents:
@@ -1545,13 +1598,49 @@ apis:
   slug: stripe-webhook-endpoints-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 2
   description: The Invoice Items API from Stripe — 2 operation(s) for invoice items.
   name: Stripe Invoice Items API
+  phrasing_intents:
+  - id: GetInvoiceitems
+    intent: List invoice items
+    question: Which charges are sitting on a customer's draft invoice?
+  - id: PostInvoiceitems
+    intent: Add an item to a draft invoice
+    question: How do I add a one-time charge to a customer's next invoice?
+  - id: DeleteInvoiceitemsInvoiceitem
+    intent: Remove an invoice item from a draft invoice
+    question: How do I remove a charge from a draft invoice before it's sent?
+  - id: GetInvoiceitemsInvoiceitem
+    intent: Get an invoice item
+    question: What amount and description does a specific invoice item have?
+  - id: PostInvoiceitemsInvoiceitem
+    intent: Update an invoice item on a draft invoice
+    question: How do I change the amount of an invoice item that hasn't been billed yet?
+  phrasing_ops: 5
   slug: stripe-invoice-items-api
 - baseURL: https://api.stripe.com/
   baseurl_source: spec
+  conformant_ops: 1
   description: The Top Ups API from Stripe — 3 operation(s) for top ups.
   name: Stripe Top Ups API
+  phrasing_intents:
+  - id: GetTopups
+    intent: List balance top-ups
+    question: Which top-ups have I made to my account balance?
+  - id: PostTopups
+    intent: Top up my account balance
+    question: How do I add money to my Stripe account balance?
+  - id: GetTopupsTopup
+    intent: Get a top-up
+    question: What are the details of one top-up I made?
+  - id: PostTopupsTopup
+    intent: Update a top-up's metadata
+    question: Can I change the description on a top-up I already made?
+  - id: PostTopupsTopupCancel
+    intent: Cancel a pending top-up
+    question: Can I cancel a top-up that hasn't gone through yet?
+  phrasing_ops: 5
   slug: stripe-top-ups-api
 arazzos:
 - description: Add an item to a subscription, then update its quantity.
@@ -2994,6 +3083,41 @@ common:
   title: ''
   type: AgentSkills
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/stripe/terms/stripe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stripe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stripe/privacy/stripe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stripe-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/stripe/deprecation/stripe-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/stripe-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stripe/compliance/stripe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stripe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stripe/eligibility/stripe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stripe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stripe/ai-preferences/stripe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stripe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stripe/data-license/stripe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stripe-data-license.yml
 created: 2024/04/14
 description: Online payment processing for internet businesses. Stripe is a suite of payment APIs that powers commerce for online businesses of all sizes.
 examples:
@@ -3620,13 +3744,13 @@ modified: '2026-09-16'
 name: Stripe
 nav: Providers
 network: true
-overview: 'Stripe publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Balance API, Charges API, and 68 more. Tagged areas include Commerce, Financial Services, Fintech, Payments, and T1.
+overview: 'Stripe publishes 47 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Accounts API, Balance API, Charges API, and 68 more. Tagged areas include Commerce, Financial Services, Fintech, Payments, and T1.
 
 
   The Stripe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Stripe''s developer surface includes pricing, authentication, sandbox, changelog, CLI, signup flow, developer portal, and 141 more developer resources.'
+  Stripe''s developer surface includes pricing, authentication, sandbox, changelog, CLI, signup flow, developer portal, and 148 more developer resources.'
 plans:
 - name: Stripe Plans Pricing
   plan_count: 48
@@ -3634,7 +3758,7 @@ plans:
 - name: Stripe Price Estimates
   plan_count: 0
   slug: stripe-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 16
   name: Stripe Rate Limits
@@ -3682,28 +3806,45 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 81.5
+  composite: 82.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.12
+      facet: regulatory
+      mean: 19.5
+      score: 53.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 77.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.04
   coverage:
-    artifact_dirs: 45
+    artifact_dirs: 56
     catalog_earned: 71.8
     catalog_earned_first_party: 24.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 100.0
     contract_governance: 22.0
     contract_quality: 72.1
     developer_ergonomics: 94.6
-    discoverability: 55.8
-    operational_transparency: 100.0
+    discoverability: 56.7
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 82.7
+  previous_composite: 82.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3724,8 +3865,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 53.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

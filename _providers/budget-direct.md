@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -134,6 +138,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/budget-direct-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/budget-direct/terms/budget-direct-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/budget-direct-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/budget-direct/eligibility/budget-direct-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/budget-direct-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/budget-direct/ai-preferences/budget-direct-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/budget-direct-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/budget-direct/data-license/budget-direct-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/budget-direct-data-license.yml
 created: '2026-07-25'
 description: 'Budget Direct is one of Australia''s largest direct-to-consumer general insurance brands, operated from Toowong, Queensland by Auto & General Services Pty Ltd (ABN 61 003 617 909) with general insurance products issued by Auto & General Insurance Company Limited (ABN 42 111 586 353), an APRA-authorised insurer. The brand sells car, home and contents, motorcycle, travel, pet and life insurance plus roadside assistance direct to Australian consumers online and by phone, with life cover underwritten by NobleOak Life Limited and travel cover by Zurich Australian Insurance Limited. Its parent, Auto & General, also white-labels personal lines through distribution partners including Qantas, Coles Insurance, ING and Oceania Insurance. Budget Direct publishes NO public self-serve developer portal and NO public API. Every candidate developer host was probed on 2026-07-25 — developer., developers., docs., api., partners., portal., broker., sandbox. and apis.budgetdirect.com.au all fail
   DNS resolution, and /developers, /developer, /api, /partners and /integrations all return HTTP 404 — while the full 738-URL sitemap contains no developer, API or integration page. Quote, bind, issue and claim (FNOL) exist only as consumer web journeys and a logged-in existing-customer self-service area; there is no documented machine surface for any of them. The parent domain does carry an Apigee gateway hostname (api.autogeneral.com.au, CNAME to autogeneral-prod.apigee.net, preconnect-hinted by the consumer site) but it is first-party and undocumented, with no developer portal, no OpenAPI, no ACORD/AL3 reference anywhere on either site, and partner integration handled as private commercial arrangements through Auto & General. This record is an honest stub: an APRA-regulated Australian carrier with no public API surface. The only machine-readable documents it serves are an RFC 9116 /.well-known/security.txt pointing at Auto & General''s published external vulnerability disclosure policy,
@@ -147,13 +171,24 @@ network: true
 overview: 'Budget Direct is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Property and Casualty, Direct to Consumer Insurance, and Auto Insurance.
 
 
-  Budget Direct''s developer surface includes support and 20 more developer resources.'
-random_paper: 19
+  Budget Direct''s developer surface includes support and 24 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 18.3
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.45
+      facet: regulatory
+      mean: 16.6
+      score: 26.3
+      weight: 0.15
+    base: 18.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.4
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,12 +196,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 49.1
-    operational_transparency: 13.2
+    discoverability: 50.0
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -174,7 +209,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 18.3
+  previous_composite: 20.4
   provenance:
     conformance: first-party
   regulatory:
@@ -183,8 +218,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

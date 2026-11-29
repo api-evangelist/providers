@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AI‑driven accounting automation API (details not publicly documented).
@@ -164,27 +168,40 @@ overview: 'DeepLedger is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   DeepLedger''s developer surface includes getting-started guide, authentication, changelog, pricing, support, engineering blog, and 15 more developer resources.'
 plans:
-- name: Deepledger Ai Plans Pricing
+- name: DeepLedger Plans Pricing
   plan_count: 2
   slug: deepledger-ai-plans-pricing
-random_paper: 16
+random_paper: 14
 score:
   band: thin
-  composite: 30.6
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 27.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.66
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 31.0
-    discoverability: 58.3
-    operational_transparency: 31.6
+    discoverability: 68.3
+    operational_transparency: 28.6
+  previous_composite: 28.7
   provenance:
     mcp: first-party
   regulatory:
@@ -193,23 +210,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Deepledger Ai Authentication
+  name: DeepLedger Authentication
   slug: deepledger-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Deepledger Ai Domain Security
+  name: DeepLedger Domain Security
   slug: deepledger-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Deepledger Ai Vulnerability Disclosure
+  name: DeepLedger Vulnerability Disclosure
   slug: deepledger-ai-vulnerability-disclosure
   summary_line: no policy recorded
 slug: deepledger-ai

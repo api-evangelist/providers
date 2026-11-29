@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Wintrust's commercial "API banking" for treasury clients. Rather than a documented REST API, Wintrust connects business customers directly to its secure file transfer protocol (SFTP) for account balan
@@ -98,6 +102,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/wintrust-financial-corporation
+- group: other
+  href: https://artifacts.apis.io/wintrust-financial/privacy/wintrust-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wintrust-financial-privacy-policy.yml
 created: '2026-04-19'
 description: Wintrust Financial Corporation is a Rosemont, Illinois-based financial holding company operating a network of chartered community banks (Wintrust Bank, N.A. and its affiliates) primarily across Illinois, Wisconsin, Indiana and Florida, plus specialty lending, wealth management and mortgage businesses. Wintrust does not publish a first-party public developer portal or downloadable API specifications; its programmatic surface is delivered through commercial treasury management. Wintrust describes "API banking" that connects businesses directly to its secure file transfer protocol (SFTP) for account balance and activity reporting, payment files (Positive Pay, ACH, wires, EDI, lockbox) and data-format translation (NACHA, EDI 820, BAI2). Consumer and small-business account data is reachable to third parties through open-banking aggregators — Plaid is the confirmed aggregator supporting Wintrust / iBusinessBanking access.
 finops:
@@ -117,7 +126,7 @@ network: true
 overview: 'Wintrust Financial is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, Treasury Management, Commercial Banking, and Open Banking.
 
 
-  Wintrust Financial''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
+  Wintrust Financial''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Wintrust Financial Plans Pricing
   plan_count: 1
@@ -129,9 +138,20 @@ rate_limits:
   slug: wintrust-financial-rate-limits
 score:
   band: minimal
-  composite: 10.4
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.24
+      facet: regulatory
+      mean: 20.4
+      score: 5.5
+      weight: 0.15
+    base: 12.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.06
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -139,12 +159,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 10.7
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -152,7 +172,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.4
+  previous_composite: 10.1
   provenance:
     conformance: derived
   regulatory:
@@ -160,9 +180,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 10.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

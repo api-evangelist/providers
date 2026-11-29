@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.gojitsu.com
@@ -255,16 +259,16 @@ created: '2026-08-06'
 description: AxleHire is a US last-mile delivery carrier founded in 2015 that rebranded as Jitsu in April 2024 and now operates at gojitsu.com. It runs an asset-light, gig-driver network with a proprietary routing and tracking platform serving e-commerce, meal-kit and subscription-box shippers across 23 of the 25 largest US metros, seven days a week. The Jitsu REST API (v3) lets shippers submit shipments, retrieve ZPL/PNG/PDF labels, manage parcels, cancel and re-window deliveries, pull rating estimates and proof-of-delivery, and read the full tracking event history. A documented webhook surface pushes ~33 lifecycle events — planning, inbound scan, outbound pickup/dropoff, proof-of-delivery and exceptions — to a registered endpoint. Jitsu publishes an OpenAPI 3.0.1 contract, nine first-party SDKs, a staging environment with a lifecycle simulation API, and a public status page.
 examples:
 - key_count: 8
-  name: Axlehire Retrieve Shipment Example
+  name: AxleHire (Jitsu) Retrieve Shipment Example
   slug: axlehire-retrieve-shipment-example
 - key_count: 9
-  name: Axlehire Shipment Label Example
+  name: AxleHire (Jitsu) Shipment Label Example
   slug: axlehire-shipment-label-example
 - key_count: 9
-  name: Axlehire Submit Shipment Example
+  name: AxleHire (Jitsu) Submit Shipment Example
   slug: axlehire-submit-shipment-example
 - key_count: 8
-  name: Axlehire Tracking Events Example
+  name: AxleHire (Jitsu) Tracking Events Example
   slug: axlehire-tracking-events-example
 image: https://docs.gojitsu.com/static/images/logo-jitsu.svg
 layout: provider
@@ -272,17 +276,17 @@ modified: '2026-10-06'
 name: AxleHire (Jitsu)
 nav: Providers
 network: true
-overview: 'AxleHire (Jitsu) publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assignment Information API, Driver Information API, Partner Information API, and 2 more. Tagged areas include Company, Logistics, Last Mile Delivery, Shipping, and Parcel.
+overview: 'AxleHire (Jitsu) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Assignment Information API, Driver Information API, Partner Information API, and 2 more. Tagged areas include Company, Logistics, Last Mile Delivery, Shipping, and Parcel.
 
 
   The AxleHire (Jitsu) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   AxleHire (Jitsu)''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, support, engineering blog, and 28 more developer resources.'
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Axlehire Rate Limits
+  name: AxleHire (Jitsu) Rate Limits
   slug: axlehire-rate-limits
 rules:
 - authorship: generated
@@ -299,9 +303,26 @@ rules:
   slug: axlehire-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.6
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -309,13 +330,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 60.9
+    contract_quality: 61.0
     developer_ergonomics: 35.1
     discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 50.9
+    operational_transparency: 50.0
+  previous_composite: 49.6
   provenance:
     conformance: first-party
     contracts:
@@ -330,8 +351,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -339,19 +360,19 @@ score:
 screenshot: https://apis.io/screenshots/axlehire/axlehire-2026-08-07T162043.png
 security:
 - kind: authentication
-  name: Axlehire Authentication
+  name: AxleHire (Jitsu) Authentication
   slug: axlehire-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Axlehire Domain Security
+  name: AxleHire (Jitsu) Domain Security
   slug: axlehire-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Axlehire Vulnerability Disclosure
+  name: AxleHire (Jitsu) Vulnerability Disclosure
   slug: axlehire-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Axlehire Trust Center
+  name: AxleHire (Jitsu) Trust Center
   slug: axlehire-trust-center
   summary_line: SOC 2 Type 2
 skill_count: 5

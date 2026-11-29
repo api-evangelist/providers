@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 358
-  human_in_the_loop: 358
+- acting_count: 338
+  human_in_the_loop: 4
   name: Sweep Agentic Access
   operation_count: 698
   slug: sweep-agentic-access
-  summary_line: 698 operations · 358 acting · 358 human-in-the-loop
+  summary_line: 698 operations · 338 acting · 4 human-in-the-loop
 api_count: 2
 apis:
 - description: Sweep's official hosted Model Context Protocol server — a remote SSE endpoint at https://sweepmcp.com/sse that connects a Sweep-governed view of Salesforce and connected enterprise systems to MCP clie
@@ -213,6 +217,7 @@ apis:
   slug: sweep-graph-db-api
 - baseURL: https://api.sweep.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Sweep — 1 operation(s) for health.
   name: Sweep Health API
   slug: sweep-health-api
@@ -273,6 +278,7 @@ apis:
   slug: sweep-projects-api
 - baseURL: https://api.sweep.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Python API from Sweep — 1 operation(s) for python.
   name: Sweep Python API
   slug: sweep-python-api
@@ -551,6 +557,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/sweep-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/sweep/terms/sweep-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sweep-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sweep/privacy/sweep-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sweep-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sweep/compliance/sweep-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sweep-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sweep/eligibility/sweep-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sweep-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sweep/ai-preferences/sweep-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sweep-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sweep/data-license/sweep-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sweep-data-license.yml
 created: '2026-07-17'
 description: Sweep is the agentic layer for enterprise systems. By connecting to platforms like Salesforce, Snowflake, ServiceNow, and HubSpot, Sweep reads live metadata and gives AI agents the context they need to understand, plan, and govern changes safely across complex systems. It unifies discovery, design, and build into one continuous workflow — auto-generating living documentation of every flow, field, and rule; visualizing end-to-end business processes; running metadata agents that audit and optimize org configuration; and shipping Salesforce automations, lead routing, alerts, and deduplication without custom code. Sweep also publishes an official Model Context Protocol (MCP) server that connects Salesforce context to AI assistants such as Claude and ChatGPT. Sweep is backed by Bessemer Venture Partners, Homebrew, and Insight Partners.
 finops:
@@ -571,13 +607,13 @@ modified: '2026-09-16'
 name: Sweep
 nav: Providers
 network: true
-overview: 'Sweep publishes 70 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Selection API, Agentic Features API, Ai Agents API, and 67 more. Tagged areas include Company, Cloud, Salesforce, Revenue Operations, and Metadata.
+overview: 'Sweep publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 70 APIs, including Account Selection API, Agentic Features API, Ai Agents API, and 67 more. Tagged areas include Company, Cloud, Salesforce, Revenue Operations, and Metadata.
 
 
   The Sweep catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sweep''s developer surface includes engineering blog, pricing, support, documentation, getting-started guide, API reference, authentication, and 24 more developer resources.'
+  Sweep''s developer surface includes engineering blog, pricing, support, documentation, getting-started guide, API reference, authentication, and 30 more developer resources.'
 plans:
 - name: Sweep Plans Pricing
   plan_count: 13
@@ -585,7 +621,7 @@ plans:
 - name: Sweep Price Estimates
   plan_count: 0
   slug: sweep-price-estimates
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Sweep Rate Limits
@@ -605,9 +641,26 @@ rules:
   slug: sweep-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.69
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -615,13 +668,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 48.1
+    contract_quality: 48.2
     developer_ergonomics: 49.4
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 55.2
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -637,9 +690,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

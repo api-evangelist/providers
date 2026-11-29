@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Predictive price-assurance API that optimizes fares across EDIFACT, NDC, GDS, aggregators, and low-cost carriers, applying margin protection at both the search and post-booking stages.
@@ -96,6 +100,26 @@ common:
   title: ''
   type: MCPServer
   url: mcp/wenrix-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/wenrix/terms/wenrix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wenrix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wenrix/privacy/wenrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wenrix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wenrix/eligibility/wenrix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wenrix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wenrix/data-license/wenrix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wenrix-data-license.yml
 created: '2026-07-17'
 description: 'Wenrix is an AI infrastructure company for the travel industry, providing embedded AI that helps Online Travel Agencies (OTAs) and Travel Management Companies (TMCs) drive revenue and operational efficiency from search through post-trip servicing. Founded in 2017 and backed by Insight Partners, Wenrix processes roughly $12 billion in annual air volume across 60+ global OTAs and TMCs. Its platform is delivered as three API-first products: FareSight, a predictive price-assurance engine that optimizes pricing across EDIFACT, NDC, GDS, aggregators, and low-cost carriers at both search and post-booking stages; FlexEngine, a flight-flexibility solution offering short- and long-term flexibility, refund guarantees, and price-lock through a single API; and DeepFlow, a post-booking servicing automation layer that automates cancellations, refunds, and changes at 93%+ automation rates and is available as either an API or an MCP (Model Context Protocol) Server. Wenrix operates from offices
   in Tel Aviv, New York, and Barcelona.'
@@ -112,13 +136,24 @@ network: true
 overview: 'Wenrix is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Airlines, Booking, and Artificial Intelligence.
 
 
-  Wenrix''s developer surface includes documentation, engineering blog, signup flow, and 8 more developer resources.'
-random_paper: 21
+  Wenrix''s developer surface includes documentation, engineering blog, signup flow, and 12 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 14.5
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 16.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.23
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -126,13 +161,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 35.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 14.5
+  previous_composite: 15.2
   provenance:
     mcp: first-party
   regulatory:
@@ -140,9 +175,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

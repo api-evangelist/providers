@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 100
+- acting_count: 99
   human_in_the_loop: 0
   name: Evrotrust Agentic Access
   operation_count: 104
   slug: evrotrust-agentic-access
-  summary_line: 104 operations · 100 acting
+  summary_line: 104 operations · 99 acting
 api_count: 1
 apis:
 - baseURL: https://v.evrotrust.com/vendor
@@ -294,8 +298,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://evrotrust.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/evrotrust/terms/evrotrust-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/evrotrust-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/evrotrust/privacy/evrotrust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/evrotrust-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/evrotrust/compliance/evrotrust-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/evrotrust-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/evrotrust/data-license/evrotrust-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/evrotrust-data-license.yml
 created: '2026-10-18'
 description: Evrotrust is a European qualified trust service provider (QTSP) under eIDAS offering remote qualified electronic signatures (QES), an EU-notified electronic identification (eID) scheme for KYC/AML-compliant customer verification, electronic timestamps, electronic registered delivery and free validation of electronic signatures and seals. It serves financial services, public sector, telecom, insurance, healthcare, education and iGaming, and publishes developer documentation, an API reference and a Web SDK at docs.evrotrust.com.
+finops:
+- has_sources: true
+  method: derived
+  name: Evrotrust Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: evrotrust-finops
+  template: false
 image: https://files.readme.io/554d7570aaad6a49e760e45fd3cfccc325344adc4616c9fa0d3e36edfd34439b-evrotrust-logo.svg
 json_schemas:
 - name: DataDocumentGroupOfflineReady
@@ -319,26 +351,22 @@ jsonld:
   property_count: 5
   slug: evrotrust-context
 layout: provider
-mcp_servers:
-- description: Remote MCP server at docs.evrotrust.com.
-  name: Evrotrust documentation MCP endpoint
-  slug: evrotrust-documentation-mcp-endpoint
 modified: '2026-10-18'
 name: Evrotrust
 nav: Providers
 network: true
-overview: 'Evrotrust publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including All Signing API, E Authentication API, E Delivery API, and 7 more. Tagged areas include Company, Trust Services, E-Signature, Digital Identity, and eIDAS.
+overview: 'Evrotrust publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including All Signing API, E Authentication API, E Delivery API, and 7 more. Tagged areas include Company, Trust Services, E-Signature, Digital Identity, and eIDAS.
 
 
   The Evrotrust catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Evrotrust''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
+  Evrotrust''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: Evrotrust Plans Pricing
   plan_count: 4
   slug: evrotrust-plans-pricing
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Evrotrust Rate Limits
@@ -357,30 +385,47 @@ rules:
     warn: 7
   slug: evrotrust-rules
 score:
-  band: developing
-  composite: 52.9
+  band: exemplar
+  composite: 67.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.03
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 71.8
+    artifact_dirs: 43
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 1.2
   facets:
-    access_clarity: 52.6
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 60.9
-    developer_ergonomics: 50.6
-    discoverability: 75.0
-    operational_transparency: 36.8
+    contract_quality: 65.7
+    developer_ergonomics: 73.2
+    discoverability: 85.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.7
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -402,10 +447,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

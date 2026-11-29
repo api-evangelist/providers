@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The one public, callable API MAI publishes. A single unauthenticated write-only endpoint, POST /api/collect, that ingests first-party commerce events from a merchant's storefront — product views, cart
@@ -161,6 +165,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mai/terms/mai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mai/privacy/mai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mai/eligibility/mai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mai/ai-preferences/mai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mai/data-license/mai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mai-data-license.yml
 created: '2026-07-17'
 description: 'MAI is an AI performance-marketing platform that runs autonomous AI agents to create, monitor, and optimize digital advertising campaigns 24/7 on behalf of brands. Founded in December 2024 by former Google Ads and Instacart engineering leaders, MAI natively connects to a company''s advertising accounts and first-party data to deliver real-time performance analysis, attribution modeling, cross-channel budget allocation, automated campaign creation, and bid optimization. Its agents currently manage millions of dollars of Google Ads spend each month for e-commerce and consumer brands. MAI raised a $25M seed round led by Kleiner Perkins with participation from Gaorong Ventures and UpHonest Capital. MAI is delivered mainly as a managed SaaS product and as a Shopify app, and it has no general-purpose developer platform — no developer portal, API reference, OpenAPI, GraphQL or MCP server. It does publish one public, callable API: the MAI Pixel Event Collection endpoint at https://pixel.mai.co/api/collect,
   which ingests first-party commerce events from a merchant storefront so MAI''s agents can attribute ad spend to revenue. Its contract is published not as a specification but as first-party TypeScript declarations inside MAI''s MIT-licensed @mai-co/pixel SDK on npm.'
@@ -177,35 +206,46 @@ network: true
 overview: 'MAI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Marketing, Advertising, and Performance Marketing.
 
 
-  MAI''s developer surface includes pricing, signup flow, FAQ, support, authentication, and 21 more developer resources.'
+  MAI''s developer surface includes pricing, signup flow, FAQ, support, authentication, and 26 more developer resources.'
 plans:
-- name: Mai Plans Pricing
+- name: MAI Plans Pricing
   plan_count: 2
   slug: mai-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Mai Rate Limits
+  name: MAI Rate Limits
   slug: mai-rate-limits
 score:
   band: thin
-  composite: 29.5
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 28.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.15
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 46.5
     catalog_earned_first_party: 8.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 0.0
-    contract_quality: 2.0
+    contract_quality: 2.4
     developer_ergonomics: 33.3
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 24.4
+    operational_transparency: 4.8
+  previous_composite: 29.2
   provenance:
     conformance: derived
   regulatory:
@@ -213,10 +253,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -224,15 +264,15 @@ score:
 screenshot: https://apis.io/screenshots/mai/mai-2026-07-25T225907.png
 security:
 - kind: authentication
-  name: Mai Authentication
+  name: MAI Authentication
   slug: mai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Mai Domain Security
+  name: MAI Domain Security
   slug: mai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Mai Trust Center
+  name: MAI Trust Center
   slug: mai-trust-center
   summary_line: trust center published
 slug: mai

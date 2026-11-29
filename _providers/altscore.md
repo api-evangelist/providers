@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Alternative-data aggregation for credit underwriting and scoring. Aggregates over 50 data sources into on-demand data requests that feed borrower enrichment and decisioning.
@@ -197,12 +201,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/altscore-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/altscore/terms/altscore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altscore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altscore/privacy/altscore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altscore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altscore/compliance/altscore-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/altscore-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/altscore/eligibility/altscore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altscore-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/altscore/data-license/altscore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/altscore-data-license.yml
 created: '2026-07-17'
 description: 'AltScore is a B2B credit infrastructure platform for Latin America — the "Rails of Lending" that lets any company build, embed, and deploy credit products in weeks instead of years. Its API surface spans three products: AltData, an aggregation layer over 50+ alternative and traditional data sources for underwriting and scoring; Borrower Central, an onboarding, KYC/KYB, identity, document, and workflow/decisioning engine; and a Credit Management System for the full loan lifecycle — disbursements, credit accounts, debts, payment orders, and DPAs. Access is through first-party Python and TypeScript SDKs, a Go CLI, and a Frontegg-backed OAuth/OIDC identity layer, with a dedicated sandbox environment and an in-production test mode (isTest) for UAT.'
 finops:
 - has_sources: true
   method: derived
-  name: Altscore Finops
+  name: AltScore Finops
   primary_unit: query
   service_category: ''
   slug: altscore-finops
@@ -219,25 +248,36 @@ overview: 'AltScore is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The AltScore catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  AltScore''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, sandbox, and 23 more developer resources.'
+  AltScore''s developer surface includes documentation, API reference, engineering blog, support, CLI, authentication, sandbox, and 28 more developer resources.'
 plans:
-- name: Altscore Plans Pricing
+- name: AltScore Plans Pricing
   plan_count: 3
   slug: altscore-plans-pricing
-- name: Altscore Price Estimates
+- name: AltScore Price Estimates
   plan_count: 0
   slug: altscore-price-estimates
-random_paper: 21
+random_paper: 3
 scopes:
-- name: Altscore Scopes
+- name: AltScore Scopes
   scope_count: 3
   slug: altscore-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 55.8
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    base: 52.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.71
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -245,18 +285,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 78.6
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 55.8
+  previous_composite: 55.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -266,9 +306,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -277,15 +317,15 @@ score:
 screenshot: https://apis.io/screenshots/altscore/altscore-2026-07-25T195844.png
 security:
 - kind: authentication
-  name: Altscore Authentication
+  name: AltScore Authentication
   slug: altscore-authentication
   summary_line: oauth2/apiKey/http · 5 schemes
 - kind: domain-security
-  name: Altscore Domain Security
+  name: AltScore Domain Security
   slug: altscore-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Altscore Trust Center
+  name: AltScore Trust Center
   slug: altscore-trust-center
   summary_line: ISO 27001:2022, SOC 2
 skill_count: 1

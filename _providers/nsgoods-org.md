@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: conformant
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Nsgoods Org Agentic Access
+  name: nsgoods-org Agentic Access
   operation_count: 8
   slug: nsgoods-org-agentic-access
   summary_line: 8 operations · 1 acting
@@ -49,16 +53,23 @@ api_count: 1
 apis:
 - baseURL: https://payable.nsgoods.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from nsgoods-org — 1 operation(s) for health.
   name: nsgoods-org Health API
   slug: nsgoods-org-health-api
 - baseURL: https://payable.nsgoods.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Payable API from nsgoods-org — 7 operation(s) for payable.
   name: nsgoods-org Payable API
   slug: nsgoods-org-payable-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/nsgoods-org/mcp/nsgoods-org-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/nsgoods-org-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/nsgoods-org/agentic-access/nsgoods-org-agentic-access.yml
   title: ''
@@ -148,6 +159,26 @@ common:
   title: ''
   type: Documentation
   url: https://x402.nsgoods.org/
+- group: commercial
+  href: https://artifacts.apis.io/nsgoods-org/terms/nsgoods-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nsgoods-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nsgoods-org/privacy/nsgoods-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nsgoods-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nsgoods-org/eligibility/nsgoods-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nsgoods-org-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nsgoods-org/data-license/nsgoods-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nsgoods-org-data-license.yml
 created: '2026-10-30'
 description: nsgoods provides a suite of twelve x402 pay‑per‑call APIs for AI agents on Base and Solana, offering services such as crypto signals, market regimes, and data provenance. The platform delivers provable, signed responses, integrates with on‑chain verification, and supports free previews for each service. It targets AI agents needing reliable, verifiable financial and data signals, leveraging blockchain‑backed guarantees and transparent proof mechanisms.
 json_schemas:
@@ -167,14 +198,14 @@ modified: '2026-10-30'
 name: nsgoods-org
 nav: Providers
 network: true
-overview: 'nsgoods-org publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API and Payable API. Tagged areas include Artificial Intelligence, Finance, Blockchain, Data, and Services.
+overview: 'nsgoods-org publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Health API and Payable API. Tagged areas include Artificial Intelligence, Finance, Blockchain, Data, and Services.
 
 
   The nsgoods-org catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  nsgoods-org''s developer surface includes authentication, documentation, and 17 more developer resources.'
-random_paper: 10
+  nsgoods-org''s developer surface includes authentication, documentation, and 22 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -189,22 +220,39 @@ rules:
     warn: 1
   slug: nsgoods-org-rules
 score:
-  band: thin
-  composite: 30.4
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.45
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 53.5
-    developer_ergonomics: 21.4
-    discoverability: 69.6
+    contract_quality: 63.6
+    developer_ergonomics: 31.0
+    discoverability: 81.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -212,7 +260,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.1
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,27 +269,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 2
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/nsgoods-org/nsgoods-org-2026-11-03T140407.png
 security:
 - kind: authentication
-  name: Nsgoods Org Authentication
+  name: nsgoods-org Authentication
   slug: nsgoods-org-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Nsgoods Org Domain Security
+  name: nsgoods-org Domain Security
   slug: nsgoods-org-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: nsgoods-org

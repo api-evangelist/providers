@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 183
   human_in_the_loop: 4
-  name: Al Farabi Kazakh National University Agentic Access
+  name: Al-Farabi Kazakh National University Agentic Access
   operation_count: 400
   slug: al-farabi-kazakh-national-university-agentic-access
   summary_line: 400 operations · 183 acting · 4 human-in-the-loop
@@ -540,18 +544,18 @@ description: 'Al-Farabi Kazakh National University (KazNU) is Kazakhstan''s lead
   and a Crossref membership under its own DOI prefix 10.26577. What KazNU does not have is a developer program: there is no developer portal, no published authentication guide, no rate-limit or terms-of-use document for the APIs, no SDKs, and no identity-federation metadata — Kazakhstan has no eduGAIN-participating federation. The main www.kaznu.kz site has additionally been serving an expired TLS certificate since May 2026. The programmable footprint here is real but accidental: it is what the software they installed happens to expose, published without any surrounding developer contract.'
 examples:
 - key_count: 2
-  name: Al Farabi Kazakh National University Create Enrollment Example
+  name: Al-Farabi Kazakh National University Create Enrollment Example
   slug: al-farabi-kazakh-national-university-create-enrollment-example
 - key_count: 2
-  name: Al Farabi Kazakh National University Get Bookmark Example
+  name: Al-Farabi Kazakh National University Get Bookmark Example
   slug: al-farabi-kazakh-national-university-get-bookmark-example
 - key_count: 2
-  name: Al Farabi Kazakh National University List Courses Example
+  name: Al-Farabi Kazakh National University List Courses Example
   slug: al-farabi-kazakh-national-university-list-courses-example
 finops:
 - has_sources: true
   method: generated
-  name: Al Farabi Kazakh National University Finops
+  name: Al-Farabi Kazakh National University Finops
   primary_unit: ''
   service_category: Education
   slug: al-farabi-kazakh-national-university-finops
@@ -571,16 +575,16 @@ json_schemas:
   property_count: 19
   slug: al-farabi-kazakh-national-university-course
 json_structures:
-- name: Al Farabi Kazakh National University Bookmark Structure
+- name: Al-Farabi Kazakh National University Bookmark Structure
   property_count: 5
   slug: al-farabi-kazakh-national-university-bookmark-structure
-- name: Al Farabi Kazakh National University Course Enrollment Structure
+- name: Al-Farabi Kazakh National University Course Enrollment Structure
   property_count: 5
   slug: al-farabi-kazakh-national-university-course-enrollment-structure
-- name: Al Farabi Kazakh National University Course Grade Structure
+- name: Al-Farabi Kazakh National University Course Grade Structure
   property_count: 3
   slug: al-farabi-kazakh-national-university-course-grade-structure
-- name: Al Farabi Kazakh National University Course Structure
+- name: Al-Farabi Kazakh National University Course Structure
   property_count: 19
   slug: al-farabi-kazakh-national-university-course-structure
 jsonld:
@@ -593,7 +597,7 @@ modified: '2026-09-01'
 name: Al-Farabi Kazakh National University
 nav: Providers
 network: true
-overview: 'Al-Farabi Kazakh National University publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Bookmarks API, Certificates API, and 48 more. Tagged areas include Education, Higher Education, University, Research, and Library.
+overview: 'Al-Farabi Kazakh National University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Agreements API, Bookmarks API, Certificates API, and 48 more. Tagged areas include Education, Higher Education, University, Research, and Library.
 
 
   The Al-Farabi Kazakh National University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -601,13 +605,13 @@ overview: 'Al-Farabi Kazakh National University publishes 51 API contracts index
 
   Al-Farabi Kazakh National University''s developer surface includes authentication, API reference, support, and 18 more developer resources.'
 plans:
-- name: Al Farabi Kazakh National University Plans Pricing
+- name: Al-Farabi Kazakh National University Plans Pricing
   plan_count: 2
   slug: al-farabi-kazakh-national-university-plans-pricing
-random_paper: 8
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Al Farabi Kazakh National University Rate Limits
+  name: Al-Farabi Kazakh National University Rate Limits
   slug: al-farabi-kazakh-national-university-rate-limits
 rules:
 - authorship: generated
@@ -634,7 +638,24 @@ rules:
   slug: al-farabi-kazakh-national-university-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 30.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.93
   coverage:
     artifact_dirs: 20
     catalog_earned: 49.3
@@ -644,18 +665,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 52.3
+    contract_quality: 56.8
     developer_ergonomics: 22.6
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - kazakhstan
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 33.4
+  previous_composite: 32.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -669,9 +690,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -679,11 +700,11 @@ score:
 screenshot: https://apis.io/screenshots/al-farabi-kazakh-national-university/al-farabi-kazakh-national-university-2026-06-20T171458.png
 security:
 - kind: authentication
-  name: Al Farabi Kazakh National University Authentication
+  name: Al-Farabi Kazakh National University Authentication
   slug: al-farabi-kazakh-national-university-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Al Farabi Kazakh National University Domain Security
+  name: Al-Farabi Kazakh National University Domain Security
   slug: al-farabi-kazakh-national-university-domain-security
   summary_line: no transport/DNS hardening detected
 slug: al-farabi-kazakh-national-university

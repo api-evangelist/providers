@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MCP server that turns natural‑language prompts into 3D content.
@@ -128,6 +132,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://3dcms.info/privacy
+- group: commercial
+  href: https://artifacts.apis.io/3dcms-info/terms/3dcms-info-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/3dcms-info-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/3dcms-info/privacy/3dcms-info-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/3dcms-info-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/3dcms-info/eligibility/3dcms-info-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/3dcms-info-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/3dcms-info/data-license/3dcms-info-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/3dcms-info-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: MCP endpoint requires a Bearer token, preventing contract retrieval.
@@ -151,31 +175,48 @@ network: true
 overview: '3dCMS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include 3D, Website Builder, No-Code, Artificial Intelligence, and MCP.
 
 
-  3dCMS''s developer surface includes documentation, getting-started guide, support, pricing, and 14 more developer resources.'
+  3dCMS''s developer surface includes documentation, getting-started guide, support, pricing, and 18 more developer resources.'
 plans:
-- name: 3Dcms Info Plans Pricing
+- name: 3dCMS Plans Pricing
   plan_count: 4
   slug: 3dcms-info-plans-pricing
 random_paper: 11
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 27.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.01
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 27.0
+    developer_ergonomics: 26.2
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.0
   provenance:
     mcp: first-party
   regulatory:
@@ -183,21 +224,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: 3Dcms Info Domain Security
+  name: 3dCMS Domain Security
   slug: 3dcms-info-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 3Dcms Info Vulnerability Disclosure
+  name: 3dCMS Vulnerability Disclosure
   slug: 3dcms-info-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: 3dcms-info

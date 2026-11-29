@@ -18,16 +18,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -204,6 +208,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/vestaron-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vestaron/terms/vestaron-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vestaron-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vestaron/privacy/vestaron-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vestaron-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vestaron/eligibility/vestaron-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vestaron-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vestaron/ai-preferences/vestaron-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vestaron-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vestaron/data-license/vestaron-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vestaron-data-license.yml
 created: '2026-08-05'
 description: Vestaron is an agricultural biotechnology company founded in 2005 and headquartered in Kalamazoo, Michigan, that develops peptide-based bioinsecticides derived from the venom of spiders and other venomous species. Its peptides deliver insecticidal modes of action that had never before been used for insect control — SPEAR, the first commercialised active ingredient, introduced IRAC Group 32, the first new neuromuscular mode of action since the diamides — and are effective on lepidopteran and sucking pests while remaining gentle on pollinators and beneficial insects. The commercial portfolio is SPEAR LEP, SPEAR RC, SPEAR T, BASIN FLEX, LEPROTEC and LEPROTEC WG, manufactured in partnership with ADM. The company has won the Crop Science Award and an EPA Green Chemistry Challenge award, and in 2024 became the first agriculture and food company inducted into the Global CleanTech 100 Hall of Fame. Vestaron publishes no developer program, no product API and no API documentation. The
   only machine-readable surfaces on vestaron.com are the WordPress REST content API (wp/v2), which is anonymously readable and serves the corporate newsroom, product and company pages and media library, and an OAuth-gated Model Context Protocol endpoint advertised through RFC 8414 and RFC 9728 metadata.
@@ -220,8 +249,8 @@ network: true
 overview: 'Vestaron is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, AgTech, Biotechnology, and Crop Protection.
 
 
-  Vestaron''s developer surface includes product news, support, legal docs, YouTube channel, authentication, code examples, and 27 more developer resources.'
-random_paper: 18
+  Vestaron''s developer surface includes product news, support, legal docs, YouTube channel, authentication, code examples, and 32 more developer resources.'
+random_paper: 24
 scopes:
 - name: Vestaron Scopes
   scope_count: 1
@@ -229,21 +258,32 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 22.1
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 22.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 7.3
-    developer_ergonomics: 23.2
-    discoverability: 60.8
+    contract_quality: 8.7
+    developer_ergonomics: 28.0
+    discoverability: 61.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -252,7 +292,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.0
+  previous_composite: 24.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -268,9 +308,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

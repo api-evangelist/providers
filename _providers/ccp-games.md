@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Ccp Games Agentic Access
+  name: CCP Games Agentic Access
   operation_count: 197
   slug: ccp-games-agentic-access
   summary_line: 197 operations · 30 acting
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 2
   description: The Alliance API from CCP Games — 4 operation(s) for alliance.
   name: CCP Games Alliance API
   slug: ccp-games-alliance-api
@@ -88,16 +93,19 @@ apis:
   slug: ccp-games-contracts-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Corporation API from CCP Games — 22 operation(s) for corporation.
   name: CCP Games Corporation API
   slug: ccp-games-corporation-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dogma API from CCP Games — 5 operation(s) for dogma.
   name: CCP Games Dogma API
   slug: ccp-games-dogma-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 6
   description: The Faction Warfare API from CCP Games — 8 operation(s) for faction warfare.
   name: CCP Games Faction Warfare API
   slug: ccp-games-faction-warfare-api
@@ -113,16 +121,19 @@ apis:
   slug: ccp-games-fleets-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Incursions API from CCP Games — 1 operation(s) for incursions.
   name: CCP Games Incursions API
   slug: ccp-games-incursions-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 2
   description: The Industry API from CCP Games — 8 operation(s) for industry.
   name: CCP Games Industry API
   slug: ccp-games-industry-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Insurance API from CCP Games — 1 operation(s) for insurance.
   name: CCP Games Insurance API
   slug: ccp-games-insurance-api
@@ -148,11 +159,13 @@ apis:
   slug: ccp-games-mail-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Market API from CCP Games — 11 operation(s) for market.
   name: CCP Games Market API
   slug: ccp-games-market-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 2
   description: The Meta API from CCP Games — 2 operation(s) for meta.
   name: CCP Games Meta API
   slug: ccp-games-meta-api
@@ -178,16 +191,19 @@ apis:
   slug: ccp-games-skills-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 3
   description: The Sovereignty API from CCP Games — 3 operation(s) for sovereignty.
   name: CCP Games Sovereignty API
   slug: ccp-games-sovereignty-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from CCP Games — 1 operation(s) for status.
   name: CCP Games Status API
   slug: ccp-games-status-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 5
   description: The Universe API from CCP Games — 30 operation(s) for universe.
   name: CCP Games Universe API
   slug: ccp-games-universe-api
@@ -203,6 +219,7 @@ apis:
   slug: ccp-games-wallet-api
 - baseURL: https://esi.evetech.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Wars API from CCP Games — 3 operation(s) for wars.
   name: CCP Games Wars API
   slug: ccp-games-wars-api
@@ -450,6 +467,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://developers.eveonline.com/license-agreement
+- group: commercial
+  href: https://artifacts.apis.io/ccp-games/terms/ccp-games-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ccp-games-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ccp-games/eligibility/ccp-games-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ccp-games-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ccp-games/data-license/ccp-games-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ccp-games-data-license.yml
 created: '2026-07-17'
 description: 'CCP Games is the Reykjavik-based studio behind EVE Online, the long-running single-shard massively multiplayer space sandbox. CCP operates one of the most mature third-party developer programs in gaming through the EVE Swagger Interface (ESI) - a public, versioned REST API that exposes character, corporation, alliance, market, industry, universe, and fleet data from the live Tranquility server. ESI is secured with EVE SSO (OAuth 2.0 / OpenID Connect on login.eveonline.com) using fine-grained per-scope consent, and is governed by a free third-party Developer License Agreement. This profile enriches the CCP Games entry with the real ESI API surface: its OpenAPI 3.1 description, authentication and OAuth scope model, error and error-limit conventions, lifecycle/deprecation posture, and agent-readiness artifacts.'
 image: https://developers.eveonline.com/favicon.ico
@@ -644,14 +676,14 @@ modified: '2026-10-06'
 name: CCP Games
 nav: Providers
 network: true
-overview: 'CCP Games publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alliance API, Assets API, Calendar API, and 28 more. Tagged areas include Company, Gaming, Games, MMO, and EVE Online.
+overview: 'CCP Games publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Alliance API, Assets API, Calendar API, and 28 more. Tagged areas include Company, Gaming, Games, MMO, and EVE Online.
 
 
   The CCP Games catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CCP Games'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
-random_paper: 16
+  CCP Games'' developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -666,35 +698,52 @@ rules:
     warn: 9
   slug: ccp-games-rules
 scopes:
-- name: Ccp Games Scopes
+- name: CCP Games Scopes
   scope_count: 70
   slug: ccp-games-scopes
   summary_line: 70 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.0
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.0
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 61.0
+    contract_quality: 74.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 45.1
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -711,8 +760,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -720,15 +769,15 @@ score:
 screenshot: https://apis.io/screenshots/ccp-games/ccp-games-2026-07-25T204826.png
 security:
 - kind: authentication
-  name: Ccp Games Authentication
+  name: CCP Games Authentication
   slug: ccp-games-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Ccp Games Domain Security
+  name: CCP Games Domain Security
   slug: ccp-games-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ccp Games Vulnerability Disclosure
+  name: CCP Games Vulnerability Disclosure
   slug: ccp-games-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

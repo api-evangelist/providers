@@ -11,23 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +37,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 67.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 47
-  human_in_the_loop: 8
-  name: Leadmagic Io Agentic Access
-  operation_count: 90
+- acting_count: 45
+  human_in_the_loop: 7
+  name: leadmagic-io Agentic Access
+  operation_count: 92
   slug: leadmagic-io-agentic-access
-  summary_line: 90 operations · 47 acting · 8 human-in-the-loop
+  summary_line: 92 operations · 45 acting · 7 human-in-the-loop
 api_count: 2
 apis:
 - description: LeadMagic provides a B2B data enrichment API that transforms incomplete lead information into verified work emails, mobile numbers, company data, and buying signals. The platform offers email validati
@@ -68,6 +71,7 @@ apis:
   slug: leadmagic-io-batch-api
 - baseURL: https://api.leadmagic.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Submit and manage bulk enrichment jobs for processing CSV files at scale
   name: leadmagic-io Bulk Jobs API
   slug: leadmagic-io-bulk-jobs-api
@@ -96,8 +100,13 @@ apis:
   description: Find and validate contact information for individuals
   name: leadmagic-io People Enrichment API
   slug: leadmagic-io-people-enrichment-api
-artifact_total: 29
+artifact_total: 30
 common:
+- group: agent
+  href: https://artifacts.apis.io/leadmagic-io/mcp/leadmagic-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/leadmagic-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/leadmagic-io/agentic-access/leadmagic-io-agentic-access.yml
   title: ''
@@ -253,6 +262,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://leadmagic.io/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/leadmagic-io/terms/leadmagic-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadmagic-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadmagic-io/privacy/leadmagic-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadmagic-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadmagic-io/eligibility/leadmagic-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadmagic-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leadmagic-io/ai-preferences/leadmagic-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leadmagic-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadmagic-io/data-license/leadmagic-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leadmagic-io-data-license.yml
 created: '2026-10-30'
 description: LeadMagic provides a B2B data enrichment API that transforms incomplete lead information into verified work emails, mobile numbers, company data, and buying signals. The platform offers email validation, email finding, profile search, company intelligence, and other enrichment services to help sales teams improve outreach. It operates via a RESTful API hosted at https://api.leadmagic.io, with comprehensive documentation at https://leadmagic.io/docs/v1/introduction. The service emphasizes accuracy, real-time verification, and flexible pricing plans, and includes rate-limit guidelines and support contact.
 image: https://leadmagic.io/logo/icon.svg
@@ -266,6 +300,9 @@ json_schemas:
 - name: BulkSubmissionResponse
   property_count: 19
   slug: leadmagic-io-bulk-submission-response
+- name: EmployeeFinderMessages
+  property_count: 0
+  slug: leadmagic-io-employee-finder-messages
 - name: JobDetailResponse
   property_count: 23
   slug: leadmagic-io-job-detail-response
@@ -285,21 +322,21 @@ modified: '2026-10-30'
 name: leadmagic-io
 nav: Providers
 network: true
-overview: 'leadmagic-io publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads Data API, Analytics API, Batch API, and 7 more. Tagged areas include B2B, Data Enrichment, Lead Generation, Email Verification, and Company Intelligence.
+overview: 'leadmagic-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Ads Data API, Analytics API, Batch API, and 7 more. Tagged areas include B2B, Data Enrichment, Lead Generation, Email Verification, and Company Intelligence.
 
 
   The leadmagic-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  leadmagic-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  leadmagic-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
 plans:
-- name: Leadmagic Io Plans Pricing
+- name: leadmagic-io Plans Pricing
   plan_count: 0
   slug: leadmagic-io-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Leadmagic Io Rate Limits
+  name: leadmagic-io Rate Limits
   slug: leadmagic-io-rate-limits
 rules:
 - authorship: generated
@@ -315,35 +352,52 @@ rules:
     warn: 2
   slug: leadmagic-io-rules
 scopes:
-- name: Leadmagic Io Scopes
+- name: leadmagic-io Scopes
   scope_count: 0
   slug: leadmagic-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 47.1
+  band: strong
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.86
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 67.0
-    developer_ergonomics: 43.3
-    discoverability: 73.2
-    operational_transparency: 15.8
+    contract_quality: 74.9
+    developer_ergonomics: 63.6
+    discoverability: 85.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 59.4
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,36 +406,36 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 9
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/leadmagic-io/leadmagic-io-2026-11-03T134748.png
 security:
 - kind: authentication
-  name: Leadmagic Io Authentication
+  name: leadmagic-io Authentication
   slug: leadmagic-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Leadmagic Io Domain Security
+  name: leadmagic-io Domain Security
   slug: leadmagic-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Leadmagic Io Vulnerability Disclosure
+  name: leadmagic-io Vulnerability Disclosure
   slug: leadmagic-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Leadmagic Io Trust Center
+  name: leadmagic-io Trust Center
   slug: leadmagic-io-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 3

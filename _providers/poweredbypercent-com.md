@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 15.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Percent API as documented publicly: 40 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
@@ -155,6 +159,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/poweredbypercent-com-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/poweredbypercent-com/privacy/poweredbypercent-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/poweredbypercent-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/poweredbypercent-com/compliance/poweredbypercent-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/poweredbypercent-com-compliance.yml
 created: '2026-10-24'
 description: Percent is a venture‑backed startup listed in the API Evangelist harvest backlog, identified as a portfolio company of General Catalyst. Public information about its products, services, or API offerings is limited. The company appears to be associated with the Goodstack platform, as the domain poweredbypercent.com redirects to Goodstack.io, which does not appear to be owned by Percent. No dedicated website or API documentation could be verified.
 image: https://goodstack.io/images/og-image.jpg
@@ -193,8 +207,8 @@ overview: 'Percent is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Percent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Percent''s developer surface includes changelog, sandbox, pricing, engineering blog, documentation, API reference, and 18 more developer resources.'
-random_paper: 6
+  Percent''s developer surface includes changelog, sandbox, pricing, engineering blog, documentation, API reference, and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -210,29 +224,40 @@ rules:
   slug: poweredbypercent-com-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 33.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 49.8
     catalog_earned_first_party: 0.0
     catalog_gap: 65.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 20.2
-    discoverability: 55.4
-    operational_transparency: 39.5
+    contract_quality: 23.2
+    developer_ergonomics: 26.2
+    discoverability: 66.1
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.3
+  previous_composite: 34.2
   provenance:
     conformance: derived
     contracts:
@@ -246,21 +271,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/poweredbypercent-com/poweredbypercent-com-2026-11-03T141427.png
 security:
 - kind: domain-security
-  name: Poweredbypercent Com Domain Security
+  name: Percent Domain Security
   slug: poweredbypercent-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Poweredbypercent Com Trust Center
+  name: Percent Trust Center
   slug: poweredbypercent-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: poweredbypercent-com

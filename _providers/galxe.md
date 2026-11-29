@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Galxe's public GraphQL API for building web3 experiences — query credentials and eligibility, quests, spaces, loyalty-points leaderboards, and Starboard social/onchain influence metrics, and push cred
@@ -188,6 +192,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/galxe-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/galxe/terms/galxe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/galxe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/galxe/privacy/galxe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/galxe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/galxe/eligibility/galxe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/galxe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/galxe/ai-preferences/galxe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/galxe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/galxe/data-license/galxe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/galxe-data-license.yml
 created: '2026-07-17'
 description: Galxe is a decentralized super app and one of web3's largest onchain distribution platforms, serving 14M+ Galxe ID users across a product suite of Quest, Passport, Score, Compass, and the Galxe Identity Protocol. For developers, Galxe exposes a public Integration GraphQL API (https://graphigo-business.prd.galaxy.eco/query) to query credentials, quests, spaces, loyalty-points leaderboards, and Starboard social metrics, plus a Credential API for pushing eligibility data, "Sign in with Galxe" OAuth 2.0 for identity, and a TypeScript SDK for the zero-knowledge Galxe Identity Protocol. API access uses a dashboard-issued access-token header with per-second rate limits and monthly quotas. Originally surfaced as a portfolio company of Multicoin Capital and enriched from Galxe's public developer documentation.
 finops:
@@ -207,12 +236,12 @@ network: true
 overview: 'Galxe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Digital Identity, Credentials, and Quests.
 
 
-  Galxe''s developer surface includes pricing, engineering blog, documentation, API reference, getting-started guide, support, signup flow, and 23 more developer resources.'
+  Galxe''s developer surface includes pricing, engineering blog, documentation, API reference, getting-started guide, support, signup flow, and 28 more developer resources.'
 plans:
 - name: Galxe Plans
   plan_count: 2
   slug: galxe-plans
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Galxe Rate Limits
@@ -224,23 +253,34 @@ scopes:
   summary_line: 12 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.2
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 39.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.15
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 41.3
+    operational_transparency: 38.1
+  previous_composite: 41.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -250,9 +290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -109,6 +113,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hireology-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/hireology/terms/hireology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hireology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hireology/privacy/hireology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hireology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hireology/compliance/hireology-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hireology-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hireology/eligibility/hireology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hireology-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hireology/data-license/hireology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hireology-data-license.yml
 created: '2026-07-17'
 description: Hireology is a purpose-built applicant tracking system (ATS) and hiring platform for multi-location, high-volume employers, with deep specialization in retail automotive, healthcare (including long-term and home care), and hospitality. The platform spans the full hiring lifecycle — candidate sourcing and job distribution, applicant engagement and texting, structured screening and skills assessments, interview and evaluation workflows, hiring decisions, and onboarding handoff — plus reporting and analytics that help operators hire consistently, faster, and at scale across locations. Hireology integrates with payroll, HRIS, background-check, scheduling, and job-board partners such as ADP, UKG, BambooHR, Indeed, CDK, Dealertrack, and Accurate. It maintains a SOC 2 Type II program and a public Trust Center. Hireology does not publish a public developer API portal or OpenAPI specification; integrations are delivered through named partner connectors. It was surfaced through the API
   Evangelist network as a portfolio company of Bain Capital Ventures.
@@ -121,13 +150,24 @@ network: true
 overview: 'Hireology is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Applicant Tracking, Recruiting, and Hiring.
 
 
-  Hireology''s developer surface includes engineering blog, pricing, signup flow, support, and 12 more developer resources.'
-random_paper: 18
+  Hireology''s developer surface includes engineering blog, pricing, signup flow, support, and 17 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 19.8
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 20.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.5
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -135,21 +175,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 19.8
+    operational_transparency: 4.8
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

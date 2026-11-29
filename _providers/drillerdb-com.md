@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-06'
+  score: 52.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Drillerdb Com Agentic Access
+  name: DrillerDB Agentic Access
   operation_count: 20
   slug: drillerdb-com-agentic-access
   summary_line: 20 operations · 1 acting
@@ -115,7 +119,7 @@ apis:
   description: app.drillerdb.com/api/v1 work orders (X-API-Key)
   name: DrillerDB Work Orders API
   slug: drillerdb-com-work-orders-api
-artifact_total: 27
+artifact_total: 40
 common:
 - group: agent
   href: https://artifacts.apis.io/drillerdb-com/agentic-access/drillerdb-com-agentic-access.yml
@@ -267,11 +271,40 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: Water well drilling and pump service software offering quotes, scheduling, well logs, state well reports, job maps, and invoicing. DrillerDB provides a professional plan for drillers to manage projects, track data, and streamline operations. Book a free demo to explore features and improve drilling efficiency.
+finops:
+- has_sources: true
+  method: derived
+  name: DrillerDB Finops
+  primary_unit: seat
+  service_category: ''
+  slug: drillerdb-com-finops
+  template: false
 image: https://drillerdb.com/drillerdb-images/drillingRigOverlay2.jpg
 json_schemas:
+- name: ContactListResponse
+  property_count: 3
+  slug: drillerdb-com-contact-list-response
+- name: ContactResponse
+  property_count: 3
+  slug: drillerdb-com-contact-response
 - name: DrillerLicenseLookupResponse
   property_count: 3
   slug: drillerdb-com-driller-license-lookup-response
+- name: EquipmentListResponse
+  property_count: 3
+  slug: drillerdb-com-equipment-list-response
+- name: EquipmentResponse
+  property_count: 3
+  slug: drillerdb-com-equipment-response
+- name: InventoryItemListResponse
+  property_count: 3
+  slug: drillerdb-com-inventory-item-list-response
+- name: InventoryItemResponse
+  property_count: 3
+  slug: drillerdb-com-inventory-item-response
+- name: InvoiceListResponse
+  property_count: 3
+  slug: drillerdb-com-invoice-list-response
 - name: JsonRpcRequest
   property_count: 4
   slug: drillerdb-com-json-rpc-request
@@ -281,12 +314,27 @@ json_schemas:
 - name: PlatformStats
   property_count: 4
   slug: drillerdb-com-platform-stats
+- name: ProjectListResponse
+  property_count: 3
+  slug: drillerdb-com-project-list-response
+- name: ProjectResponse
+  property_count: 3
+  slug: drillerdb-com-project-response
 - name: WellDepthInsufficientData
   property_count: 4
   slug: drillerdb-com-well-depth-insufficient-data
 - name: WellDepthResult
   property_count: 18
   slug: drillerdb-com-well-depth-result
+- name: WorkOrderListResponse
+  property_count: 3
+  slug: drillerdb-com-work-order-list-response
+- name: WorkOrderResponse
+  property_count: 3
+  slug: drillerdb-com-work-order-response
+- name: ZipPoint
+  property_count: 4
+  slug: drillerdb-com-zip-point
 jsonld:
 - class_count: 44
   name: Drillerdb Com Context
@@ -297,7 +345,7 @@ modified: '2026-11-05'
 name: DrillerDB
 nav: Providers
 network: true
-overview: 'DrillerDB publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conferences API, Contacts API, Documentation API, and 10 more. Tagged areas include Water Well, DrillingSoftware, PumpService, Project Management, and Software-as-a-Service.
+overview: 'DrillerDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Conferences API, Contacts API, Documentation API, and 10 more. Tagged areas include Water Well, Drilling Software, Pump Service, Project Management, and Software-as-a-Service.
 
 
   The DrillerDB catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -305,13 +353,13 @@ overview: 'DrillerDB publishes 13 API contracts indexed on the [APIs.io](https:/
 
   DrillerDB''s developer surface includes support, signup flow, pricing, documentation, engineering blog, getting-started guide, API reference, and 22 more developer resources.'
 plans:
-- name: Drillerdb Com Plans Pricing
+- name: DrillerDB Plans Pricing
   plan_count: 4
   slug: drillerdb-com-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Drillerdb Com Rate Limits
+  name: DrillerDB Rate Limits
   slug: drillerdb-com-rate-limits
 rules:
 - authorship: generated
@@ -327,27 +375,46 @@ rules:
     warn: 6
   slug: drillerdb-com-rules
 scopes:
-- name: Drillerdb Com Scopes
+- name: DrillerDB Scopes
   scope_count: 1
   slug: drillerdb-com-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 59.4
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.33
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 86.8
+    artifact_dirs: 30
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 65.9
+    contract_quality: 73.7
     developer_ergonomics: 47.6
-    discoverability: 67.9
-    operational_transparency: 44.7
+    discoverability: 85.7
+    operational_transparency: 40.5
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,27 +429,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Drillerdb Com Authentication
+  name: DrillerDB Authentication
   slug: drillerdb-com-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Drillerdb Com Domain Security
+  name: DrillerDB Domain Security
   slug: drillerdb-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: drillerdb-com
 tags:
 - Water Well
-- DrillingSoftware
-- PumpService
+- Drilling Software
+- Pump Service
 - Project Management
 - Software-as-a-Service
 website: https://drillerdb.com/

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -900,6 +904,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/teads/TeadsSDK-android
+- group: other
+  href: https://artifacts.apis.io/outbrain/privacy/outbrain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outbrain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outbrain/compliance/outbrain-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/outbrain-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: 'Outbrain Inc. (NASDAQ: OB), which closed its acquisition of Teads in early 2025 and now operates publicly as Teads, is one of the largest open-internet advertising platforms — reaching 2 billion+ consumers per month across 50+ markets, with 20,000+ direct advertisers and 10,000+ premium media properties. The combined company spans open-web native (Outbrain Amplify), premium video, display, and Connected TV (Teads), powered by a Predictive AI engine and an omnichannel data graph. Developer surface area centers on the Amplify API (campaign management + reporting), the Engage API (publisher content recommendations and the JS Widget / Mobile SDK), and a server-side Conversion API for cookieless measurement and optimization.'
 examples:
@@ -933,10 +947,10 @@ finops:
 - has_sources: true
   method: derived
   name: Outbrain Finops
-  primary_unit: ''
+  primary_unit: clicks
   service_category: ''
   slug: outbrain-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/outbrain.png
 json_schemas:
 - name: Outbrain Amplify Campaign
@@ -962,18 +976,18 @@ modified: '2026-09-16'
 name: Outbrain
 nav: Providers
 network: true
-overview: 'Outbrain publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Budgets API, Campaigns API, and 20 more. Tagged areas include Advertising, Native Advertising, Open Web, CTV, and Connected TV.
+overview: 'Outbrain publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Authentication API, Budgets API, Campaigns API, and 20 more. Tagged areas include Advertising, Native Advertising, Open Web, CTV, and Connected TV.
 
 
   The Outbrain catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Outbrain''s developer surface includes authentication, developer portal, documentation, signup flow, training material, engineering blog, support, and 78 more developer resources.'
+  Outbrain''s developer surface includes authentication, developer portal, documentation, signup flow, training material, engineering blog, support, and 80 more developer resources.'
 plans:
 - name: Outbrain Plans Pricing
   plan_count: 4
   slug: outbrain-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 7
   name: Outbrain Rate Limits
@@ -1004,28 +1018,45 @@ rules:
   slug: outbrain-rules
 score:
   band: exemplar
-  composite: 73.3
+  composite: 74.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 69.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.32
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 90.0
+    artifact_dirs: 42
+    catalog_earned: 93.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 63.8
+    contract_quality: 71.5
     developer_ergonomics: 83.9
     discoverability: 71.4
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.3
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1046,8 +1077,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

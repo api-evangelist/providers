@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -219,6 +223,26 @@ common:
   title: ''
   type: Website
   url: https://cesanta.com
+- group: commercial
+  href: https://artifacts.apis.io/cesanta/terms/cesanta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cesanta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cesanta/privacy/cesanta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cesanta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cesanta/eligibility/cesanta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cesanta-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cesanta/data-license/cesanta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cesanta-data-license.yml
 created: '2026-07-17'
 description: Cesanta is an embedded software and IoT company, established in 2013 to develop and support the Mongoose embedded web server and networking library (HTTP, WebSocket, MQTT, CoAP, TCP/IP) that ships in over 100 million devices from vendors such as Siemens, Bosch, Samsung, Schneider Electric, Broadcom, Google, and Caterpillar — and even runs aboard the International Space Station. Alongside the Mongoose library, Cesanta builds Mongoose OS (an IoT firmware development framework for ESP32, ESP8266, STM32 and other microcontrollers with AWS/Azure/Google Cloud integration), VCON.io (remote firmware update and automated firmware testing), and mDash — a managed IoT device cloud offering device management, over-the-air (OTA) updates, a device database/shadow, remote RPC, access control, and a documented REST API for programmatic fleet management.
 finops:
@@ -235,13 +259,13 @@ modified: '2026-10-06'
 name: Cesanta
 nav: Providers
 network: true
-overview: 'Cesanta publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Devices API, Keys API, and 1 more. Tagged areas include Company, IoT, Embedded, Device Management, and Firmware.
+overview: 'Cesanta publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Data API, Devices API, Keys API, and 1 more. Tagged areas include Company, IoT, Embedded, Device Management, and Firmware.
 
 
   The Cesanta catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cesanta''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 22 more developer resources.'
+  Cesanta''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
 plans:
 - name: Cesanta Plans Pricing
   plan_count: 3
@@ -249,7 +273,7 @@ plans:
 - name: Cesanta Price Estimates
   plan_count: 0
   slug: cesanta-price-estimates
-random_paper: 15
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -265,9 +289,26 @@ rules:
   slug: cesanta-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -275,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 72.4
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 52.7
+    contract_quality: 57.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 49.7
+    operational_transparency: 4.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

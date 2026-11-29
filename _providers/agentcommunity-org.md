@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public read‑only API for agentcommunity.org providing directory data, search and MCP endpoints.
@@ -145,6 +149,31 @@ common:
   title: ''
   type: Website
   url: https://agentcommunity.org/
+- group: commercial
+  href: https://artifacts.apis.io/agentcommunity-org/terms/agentcommunity-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentcommunity-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentcommunity-org/privacy/agentcommunity-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentcommunity-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentcommunity-org/eligibility/agentcommunity-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentcommunity-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentcommunity-org/ai-preferences/agentcommunity-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentcommunity-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentcommunity-org/data-license/agentcommunity-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentcommunity-org-data-license.yml
 created: '2026-10-31'
 description: Agent Community is an open, collaborative network for builders of autonomous agents. It provides a public directory of member organizations, shared standards, governance frameworks, and resources such as events, documentation, and community discussions. The platform aims to promote accountability, openness, fairness, and stewardship in the agentic web, offering tools, specifications, and a space for collaboration among companies, labs, and independent developers.
 image: https://agentcommunity.org/opengraph-image?97cf73dea83b04ed
@@ -160,27 +189,38 @@ network: true
 overview: 'Agent Community is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Community, Open Source, Agents, Governance, and Collaboration.
 
 
-  Agent Community''s developer surface includes authentication, sandbox, engineering blog, getting-started guide, documentation, API reference, and 16 more developer resources.'
-random_paper: 1
+  Agent Community''s developer surface includes authentication, sandbox, engineering blog, getting-started guide, documentation, API reference, and 21 more developer resources.'
+random_paper: 25
 score:
-  band: emerging
-  composite: 19.4
+  band: thin
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 30.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.77
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 65.8
-    operational_transparency: 7.9
-  previous_composite: 29.1
+    developer_ergonomics: 59.5
+    discoverability: 86.7
+    operational_transparency: 14.3
+  previous_composite: 32.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -189,21 +229,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Agentcommunity Org Authentication
+  name: Agent Community Authentication
   slug: agentcommunity-org-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentcommunity Org Domain Security
+  name: Agent Community Domain Security
   slug: agentcommunity-org-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: agentcommunity-org

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Pantheon platform REST API (terminus.pantheon.io) underpins the Terminus CLI and enables programmatic management of sites, environments, deployments, domains, backups, teams, organizations, SSH ke
@@ -101,6 +105,11 @@ common:
   title: ''
   type: FinOps
   url: finops/pantheon-finops.yml
+- group: other
+  href: https://artifacts.apis.io/pantheon/compliance/pantheon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pantheon-compliance.yml
 created: '2026-06-13'
 description: Pantheon is a WebOps platform for WordPress and Drupal that provides a REST API and CLI (Terminus) for managing sites, environments, deployments, domains, backups, and team workflows. The platform serves over 700,000 sites with built-in dev/staging/production environments, Global CDN, automated updates, and portfolio governance tools.
 finops:
@@ -121,24 +130,35 @@ modified: '2026-06-13'
 name: Pantheon
 nav: Providers
 network: true
-overview: 'Pantheon is listed with 1 API on the [APIs.io](https://apis.io/) network: REST API. Tagged areas include WebOps, WordPress, Drupal, CMS, and Hosting.
+overview: 'Pantheon is listed with 1 API on the [APIs.io](https://apis.io/) network: REST API. Tagged areas include Web Ops, WordPress, Drupal, CMS, and Hosting.
 
 
-  Pantheon''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
+  Pantheon''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
 - name: Pantheon Plans Pricing
   plan_count: 0
   slug: pantheon-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Pantheon Rate Limits
   slug: pantheon-rate-limits
 score:
   band: emerging
-  composite: 24.3
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 25.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.39
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -146,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 23.8
     discoverability: 68.3
-    operational_transparency: 21.1
-  previous_composite: 24.3
+    operational_transparency: 19.0
+  previous_composite: 24.4
   provenance:
     mcp: first-party
   regulatory:
@@ -160,9 +180,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,7 +200,7 @@ security:
   summary_line: SOC 2, GDPR
 slug: pantheon
 tags:
-- WebOps
+- Web Ops
 - WordPress
 - Drupal
 - CMS

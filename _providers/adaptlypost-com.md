@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 20.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for posting to social media platforms.
@@ -49,7 +53,7 @@ apis:
   description: REST API for creating, scheduling, and managing social media posts across Facebook, Instagram, Threads, TikTok, X (Twitter), Bluesky, Mastodon, LinkedIn, Pinterest, YouTube, Google Business Profile, T
   name: AdaptlyPost Public API API
   slug: adaptlypost-public-api-api
-artifact_total: 14
+artifact_total: 15
 asyncapis:
 - description: ''
   name: Adaptlypost Com Webhooks
@@ -181,8 +185,41 @@ common:
   title: ''
   type: Login
   url: https://adaptlypost.com/signin
+- group: commercial
+  href: https://artifacts.apis.io/adaptlypost-com/terms/adaptlypost-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adaptlypost-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adaptlypost-com/privacy/adaptlypost-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adaptlypost-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adaptlypost-com/eligibility/adaptlypost-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adaptlypost-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adaptlypost-com/ai-preferences/adaptlypost-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adaptlypost-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adaptlypost-com/data-license/adaptlypost-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adaptlypost-com-data-license.yml
 created: '2026-10-31'
 description: AdaptlyPost is a social media scheduling platform that lets users post to multiple networks via a unified dashboard or API. It supports Instagram, TikTok, YouTube, X, Facebook, LinkedIn, Pinterest, Threads, Bluesky, Mastodon, Telegram, Google Business Profile, and Tumblr. Plans range from $19 to $89 per month with a 7‑day free trial, and all plans include API access for AI agents to automate posting.
+finops:
+- has_sources: true
+  method: derived
+  name: AdaptlyPost Finops
+  primary_unit: seat
+  service_category: ''
+  slug: adaptlypost-com-finops
+  template: false
 image: https://adaptlypost.com/opengraph-image.png
 json_schemas:
 - name: BulkSchedulePostsRequest
@@ -213,15 +250,15 @@ modified: '2026-10-31'
 name: AdaptlyPost
 nav: Providers
 network: true
-overview: 'AdaptlyPost publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public API API, and 1 more. Tagged areas include Company, Social Media, Scheduling, and AI Agents.
+overview: 'AdaptlyPost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Public API API, and 1 more. Tagged areas include Company, Social Media, Scheduling, and AI Agents.
 
 
   The AdaptlyPost catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AdaptlyPost''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 21 more developer resources.'
+  AdaptlyPost''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, support, and 26 more developer resources.'
 plans:
-- name: Adaptlypost Com Plans Pricing
+- name: AdaptlyPost Plans Pricing
   plan_count: 2
   slug: adaptlypost-com-plans-pricing
 random_paper: 9
@@ -240,23 +277,46 @@ rules:
   slug: adaptlypost-com-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.56
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 65.8
+    artifact_dirs: 31
+    catalog_earned: 68.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 1.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 74.5
     contract_governance: 22.0
     contract_quality: 64.9
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 54.0
+    developer_ergonomics: 47.6
+    discoverability: 64.3
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     conformance: derived
     mcp: derived
@@ -265,21 +325,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Adaptlypost Com Authentication
+  name: AdaptlyPost Authentication
   slug: adaptlypost-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adaptlypost Com Domain Security
+  name: AdaptlyPost Domain Security
   slug: adaptlypost-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adaptlypost-com

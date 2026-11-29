@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Programmatic access to Tracxn''s private-market database. Version 3.0 is current and version 2.2 is formally announced for deprecation. A uniform JSON-over-HTTPS contract: every data endpoint is a POST'
@@ -206,6 +210,31 @@ common:
   title: ''
   type: APIReference
   url: https://www.postman.com/tracxnapi/tracxn-api/folder/gg9mglv/companies-search-3-0
+- group: commercial
+  href: https://artifacts.apis.io/tracxn/terms/tracxn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tracxn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tracxn/privacy/tracxn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tracxn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tracxn/eligibility/tracxn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tracxn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tracxn/ai-preferences/tracxn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tracxn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tracxn/data-license/tracxn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tracxn-data-license.yml
 created: '2026-07-17'
 description: 'Tracxn is a market intelligence platform for private company data, tracking 7.7M+ companies worldwide across 2,000+ sectors, 3K+ feeds and 55K+ taxonomies for venture capital funds, private equity, investment banks, corporate M&A and innovation teams. Alongside the platform it sells Data Solutions for programmatic access: the Tracxn API (JSON over HTTPS at platform.tracxn.com/api/2.2 with companies, investors, funding transactions and acquisition endpoints, plus a rate-limited Playground sandbox), an official Tracxn MCP server for AI assistants such as Claude, ChatGPT and Cursor, scheduled SFTP dumps, and Snowflake and BigQuery data-share integrations. Founded in Bengaluru by Neha Singh and Abhishek Goyal and backed by Accel, Tracxn is listed on the Indian stock exchanges (NSE: TRACXN).'
 finops:
@@ -229,12 +258,12 @@ network: true
 overview: 'Tracxn is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, Market Intelligence, Private Markets, and Venture Capital.
 
 
-  Tracxn''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, FAQ, engineering blog, and 27 more developer resources.'
+  Tracxn''s developer surface includes documentation, getting-started guide, pricing, signup flow, support, FAQ, engineering blog, and 32 more developer resources.'
 plans:
 - name: Tracxn Plans Pricing
   plan_count: 3
   slug: tracxn-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 9
   name: Tracxn Rate Limits
@@ -246,9 +275,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 46.3
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 43.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.24
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -256,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.9
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 46.3
+    operational_transparency: 40.5
+  previous_composite: 45.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -272,9 +312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

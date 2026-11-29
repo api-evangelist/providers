@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 api_count: 13
 apis:
 - description: 'Token-authenticated REST endpoints under https://api.webz.io covering seven products: News, Blogs and Forums (/api/news, /api/blogs, /api/forums plus /seg_api/* segmentation), Reviews (/reviewFilter, '
@@ -242,12 +246,42 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://webz.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/webz/terms/webz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/webz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/webz/privacy/webz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/webz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/webz/compliance/webz-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/webz-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/webz/eligibility/webz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/webz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/webz/ai-preferences/webz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/webz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/webz/data-license/webz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/webz-data-license.yml
 created: '2026-08-27'
 description: Webz.io provides structured web-data feeds and APIs covering the open, deep, and dark web for AI, cybersecurity, and intelligence use cases. Content is collected at scale, normalized, enriched with metadata, and delivered through machine-readable data feeds and token-authenticated REST APIs.
 finops:
 - has_sources: true
   method: derived
-  name: Webz Finops
+  name: Webz.io Finops
   primary_unit: 1 api call
   service_category: ''
   slug: webz-finops
@@ -262,29 +296,40 @@ modified: '2026-08-27'
 name: Webz.io
 nav: Providers
 network: true
-overview: 'Webz.io is listed with 13 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include News Data, Web Data, Web Scraping, Dark Web, and deep-web.
+overview: 'Webz.io is listed with 13 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include News Data, Web Data, Web Scraping, Dark Web, and Deep Web.
 
 
-  Webz.io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
+  Webz.io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
 plans:
-- name: Webz Plans Pricing
+- name: Webz.io Plans Pricing
   plan_count: 11
   slug: webz-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 6
-  name: Webz Rate Limits
+  name: Webz.io Rate Limits
   slug: webz-rate-limits
 scopes:
-- name: Webz Scopes
+- name: Webz.io Scopes
   scope_count: 1
   slug: webz-scopes
   summary_line: 1 scope · authorization_code/client_credentials
 score:
   band: strong
-  composite: 55.6
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 51.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -297,8 +342,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 55.6
+    operational_transparency: 54.8
+  previous_composite: 54.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -314,9 +359,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -325,15 +370,15 @@ score:
 screenshot: https://apis.io/screenshots/webz/webz-2026-09-02T170544.png
 security:
 - kind: authentication
-  name: Webz Authentication
+  name: Webz.io Authentication
   slug: webz-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Webz Domain Security
+  name: Webz.io Domain Security
   slug: webz-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Webz Trust Center
+  name: Webz.io Trust Center
   slug: webz-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 1
@@ -346,13 +391,13 @@ tags:
 - Web Data
 - Web Scraping
 - Dark Web
-- deep-web
+- Deep Web
 - Cybersecurity
 - Threat Intelligence
 - Data Breaches
-- pii-monitoring
+- Pii Monitoring
 - OSINT
-- reviews-data
+- Reviews Data
 - AI Training Data
 - Media Monitoring
 website: https://www.webz.io/

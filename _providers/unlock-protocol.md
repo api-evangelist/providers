@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL subgraphs deployed on The Graph for each Unlock Protocol network, indexing locks, keys, and protocol data from the smart contracts. Unlock hosts a development endpoint per chain; production us
@@ -161,6 +165,7 @@ apis:
   slug: unlock-protocol-privy-api
 - baseURL: https://locksmith.unlock-protocol.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Purchase API from Unlock Protocol — 6 operation(s) for purchase.
   name: Unlock Protocol Purchase API
   slug: unlock-protocol-purchase-api
@@ -457,6 +462,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/unlock-protocol/terms/unlock-protocol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unlock-protocol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unlock-protocol/privacy/unlock-protocol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unlock-protocol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unlock-protocol/eligibility/unlock-protocol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unlock-protocol-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unlock-protocol/data-license/unlock-protocol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unlock-protocol-data-license.yml
 created: '2026-07-17'
 description: Unlock Protocol is an open-source, community-governed protocol for onchain memberships and subscriptions. Creators deploy "locks" (membership smart contracts) that mint time-based, optionally recurring membership NFTs ("keys") across Ethereum, Base, Optimism, Polygon, Arbitrum, and other networks. The hosted Locksmith REST API adds off-chain conveniences — metadata storage, event ticketing with QR verification, checkout configuration, receipts, fiat payments via Stripe Connect, WebSub webhooks, and email delivery — while GraphQL subgraphs index the contracts per network. Originally built by Unlock Labs, stewardship passed to the Unlock Protocol Foundation and the Unlock DAO in 2025.
 image: https://github.com/unlock-protocol.png
@@ -465,13 +490,13 @@ modified: '2026-07-21'
 name: Unlock Protocol
 nav: Providers
 network: true
-overview: 'Unlock Protocol publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Auth API, Captcha API, and 31 more. Tagged areas include Blockchain, Membership, Subscription, NFT, and Ticketing.
+overview: 'Unlock Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Applications API, Auth API, Captcha API, and 31 more. Tagged areas include Blockchain, Membership, Subscription, NFT, and Ticketing.
 
 
   The Unlock Protocol catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unlock Protocol''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
+  Unlock Protocol''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 28 more developer resources.'
 random_paper: 19
 rules:
 - authorship: generated
@@ -488,9 +513,26 @@ rules:
   slug: unlock-protocol-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.24
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -498,13 +540,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 52.5
+    contract_quality: 52.6
     developer_ergonomics: 73.2
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 47.5
+    operational_transparency: 31.0
+  previous_composite: 49.2
   provenance:
     conformance: first-party
     contracts:
@@ -519,9 +561,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

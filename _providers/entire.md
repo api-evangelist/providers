@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -144,6 +148,36 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/entire-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/entire/terms/entire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/entire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/entire/privacy/entire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/entire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/entire/compliance/entire-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/entire-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/entire/eligibility/entire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/entire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/entire/ai-preferences/entire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/entire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/entire/data-license/entire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/entire-data-license.yml
 created: '2026-07-17'
 description: 'Entire is a developer platform built for both humans and AI agents, founded by former GitHub CEO Thomas Dohmke and launched with a $60M seed round. It pairs fast, distributed, Git-compatible hosting with agent session management: the Entire CLI hooks into your Git workflow and captures every coding-agent session — prompts, tool calls, and decisions — as Checkpoints indexed alongside commits, creating a searchable record of how code was written. Features include session-to-commit pairing, secret detection and user-defined redaction, multi-agent parallel review, cross-agent work resumption, and a distributed Git mirroring network for fast, rate-limit-free clones.'
 image: https://entire.io/favicon.svg
@@ -155,27 +189,38 @@ network: true
 overview: 'Entire is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Developer Platform, Version Control, and Git Hosting.
 
 
-  Entire''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, authentication, CLI, changelog, and 16 more developer resources.'
+  Entire''s developer surface includes documentation, getting-started guide, engineering blog, signup flow, authentication, CLI, changelog, and 22 more developer resources.'
 random_paper: 23
 score:
   band: thin
-  composite: 34.2
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 33.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.39
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 55.4
-    operational_transparency: 23.7
-  previous_composite: 31.5
+    operational_transparency: 23.8
+  previous_composite: 36.4
   provenance:
     conformance: first-party
     skills: first-party
@@ -193,8 +238,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

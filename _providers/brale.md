@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 62.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.brale.xyz
@@ -325,6 +329,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/brale/terms/brale-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brale-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brale/privacy/brale-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brale-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brale/eligibility/brale-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brale-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brale/ai-preferences/brale-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brale-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brale/data-license/brale-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brale-data-license.yml
 created: '2026-07-17'
 description: Brale is a regulated stablecoin issuance and orchestration platform. Its Issuance and Orchestration API lets businesses create their own fiat-backed stablecoins and move value across fiat rails and blockchains — onramps, offramps, swaps, custody, and payouts — with mint/burn execution, reserves, custody, settlement, and reporting handled by Brale. Developers authenticate with OAuth2 client-credentials and manage customer accounts (KYB/KYC), on-chain and off-chain addresses, transfers, automations (virtual U.S. account/routing numbers that auto-mint stablecoins on fiat deposit), self-attested tokenization (mints, burns, transfers), and webhooks across Stellar, Solana, Base, Ethereum, Polygon, Avalanche, Celo, Optimism, Arbitrum, and Canton.
 finops:
@@ -345,13 +374,13 @@ modified: '2026-10-06'
 name: Brale
 nav: Providers
 network: true
-overview: 'Brale publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Addresses API, Automations API, and 4 more. Tagged areas include Company, Stablecoins, Stablecoin Issuance, Payments, and Blockchain.
+overview: 'Brale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, Addresses API, Automations API, and 4 more. Tagged areas include Company, Stablecoins, Stablecoin Issuance, Payments, and Blockchain.
 
 
   The Brale catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Brale''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 37 more developer resources.'
+  Brale''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 42 more developer resources.'
 plans:
 - name: Brale Plans Pricing
   plan_count: 15
@@ -359,7 +388,7 @@ plans:
 - name: Brale Price Estimates
   plan_count: 0
   slug: brale-price-estimates
-random_paper: 14
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -380,23 +409,40 @@ scopes:
   summary_line: 20 scopes · clientCredentials
 score:
   band: strong
-  composite: 65.8
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.49
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 57.9
+    contract_quality: 59.2
     developer_ergonomics: 75.6
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 65.2
+    operational_transparency: 57.1
+  previous_composite: 65.5
   provenance:
     conformance: derived
     contracts:
@@ -412,8 +458,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,31 @@ common:
   title: ''
   type: TrustCenter
   url: security/juno-journey-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/juno-journey/terms/juno-journey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/juno-journey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/juno-journey/privacy/juno-journey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/juno-journey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/juno-journey/eligibility/juno-journey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/juno-journey-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/juno-journey/ai-preferences/juno-journey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/juno-journey-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/juno-journey/data-license/juno-journey-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/juno-journey-data-license.yml
 created: '2026-07-17'
 description: Juno Journey is an AI-powered Learning & Development (L&D) platform that unifies employee training, personalized development planning, skills analytics, and performance management into a single "HumAIn Workforce Platform." Its Juno Agents automate course authoring, build adaptive personal development plans, deliver real-time in-context knowledge assistance, and surface live capability analytics, while a built-in LMS aggregates 150+ external content providers. The product connects to HRIS, identity, messaging, calendar, and performance systems through pre-built integrations (Slack, Okta, Workday, BambooHR, HiBob, Personio, Cornerstone, Google Drive, Microsoft Azure). Juno Journey is a portfolio company of Insight Partners. As of this profile it publishes a marketing site, pricing, a knowledge hub, a blog, a status page, and a public trust center (ISO/IEC 27001, GDPR, CCPA) but exposes no public developer API, OpenAPI, or developer portal.
 image: https://assets.junojourney.com/commercial-site/images/favicon.png
@@ -102,7 +131,7 @@ network: true
 overview: 'Juno Journey is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Learning and Development, LMS, Human Resources, and Employee Training.
 
 
-  Juno Journey''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+  Juno Journey''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
 plans:
 - name: Juno Journey Plans Pricing
   plan_count: 7
@@ -110,9 +139,20 @@ plans:
 random_paper: 21
 score:
   band: emerging
-  composite: 23.4
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 26.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.4
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -120,21 +160,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 23.4
+    discoverability: 55.4
+    operational_transparency: 11.9
+  previous_composite: 25.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

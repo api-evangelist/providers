@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.sailresearch.com/v1
@@ -242,6 +246,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/sailresearchco
+- group: commercial
+  href: https://artifacts.apis.io/sail-research/terms/sail-research-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sail-research-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sail-research/privacy/sail-research-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sail-research-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sail-research/compliance/sail-research-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sail-research-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sail-research/eligibility/sail-research-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sail-research-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sail-research/ai-preferences/sail-research-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sail-research-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sail-research/data-license/sail-research-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sail-research-data-license.yml
 created: '2026-07-17'
 description: 'Sail Research provides infrastructure for long-horizon agents: cost-efficient inference for leading open-source models (GLM, DeepSeek, Kimi, Nemotron and others) run on demand. Its API is OpenAI- and Anthropic-compatible (Chat Completions, Responses, Messages, Batches), so existing clients migrate by changing the base URL and key. Completion windows (asap/priority/standard/flex) trade latency for lower per-token price for background and agentic workloads, and Sailboxes provide full persistent VMs for long-running agents. Sail raised $80M and is backed by Kleiner Perkins. This profile was enriched by the API Evangelist pipeline from Sail''s public OpenAPI, docs, SDKs, CLI, and MCP surface.'
 finops:
@@ -262,13 +296,13 @@ modified: '2026-09-16'
 name: Sail Research
 nav: Providers
 network: true
-overview: 'Sail Research publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Chat Completions API, Messages API, and 2 more. Tagged areas include Company, Artificial Intelligence, LLM, Inference, and Agents.
+overview: 'Sail Research publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Batches API, Chat Completions API, Messages API, and 2 more. Tagged areas include Company, Artificial Intelligence, LLM, Inference, and Agents.
 
 
   The Sail Research catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sail Research''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 26 more developer resources.'
+  Sail Research''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, authentication, and 32 more developer resources.'
 plans:
 - name: Sail Research Plans Pricing
   plan_count: 7
@@ -276,7 +310,7 @@ plans:
 - name: Sail Research Price Estimates
   plan_count: 0
   slug: sail-research-price-estimates
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -292,23 +326,40 @@ rules:
   slug: sail-research-rules
 score:
   band: strong
-  composite: 58.2
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.02
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 59.5
     developer_ergonomics: 68.5
     discoverability: 71.7
-    operational_transparency: 26.3
-  previous_composite: 57.1
+    operational_transparency: 31.0
+  previous_composite: 59.0
   provenance:
     conformance: derived
     contracts:
@@ -323,9 +374,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

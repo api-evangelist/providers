@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -128,6 +132,31 @@ common:
   title: ''
   type: Security
   url: https://cluelyhq.notion.site/bugbounty
+- group: commercial
+  href: https://artifacts.apis.io/cluely/terms/cluely-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cluely-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cluely/privacy/cluely-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cluely-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cluely/eligibility/cluely-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cluely-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cluely/ai-preferences/cluely-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cluely-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cluely/data-license/cluely-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cluely-data-license.yml
 created: '2026-07-17'
 description: Cluely is an AI meeting assistant that listens to calls in real time, transcribes across 12+ languages, and surfaces instant notes, answers, and next steps through an on-screen overlay designed to stay undetectable during screen sharing. It works across Zoom, Microsoft Teams, and Google Meet, syncs with calendars, and offers enterprise capabilities such as CRM/ATS integration via Merge.dev, knowledge-base grounding, directory sync, role management, and call coaching with ROI reporting. Cluely ships desktop and mobile apps plus a first-party command-line interface for managing meeting sessions and transcripts from the terminal. Founded by Roy Lee, the company raised a Series A led by Andreessen Horowitz and is backed by Susa Ventures. There is no public REST API today; this profile captures the developer-facing surface Cluely does publish (CLI, changelog, llms.txt, bug bounty).
 image: https://avatars.githubusercontent.com/u/202236240?v=4
@@ -139,13 +168,24 @@ network: true
 overview: 'Cluely is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Meeting Assistant, Productivity, and Transcription.
 
 
-  Cluely''s developer surface includes engineering blog, documentation, quickstart, pricing, support, changelog, CLI, and 13 more developer resources.'
-random_paper: 6
+  Cluely''s developer surface includes engineering blog, documentation, quickstart, pricing, support, changelog, CLI, and 18 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 27.7
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 29.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.27
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -153,21 +193,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 55.4
-    operational_transparency: 28.9
-  previous_composite: 27.7
+    operational_transparency: 28.6
+  previous_composite: 30.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

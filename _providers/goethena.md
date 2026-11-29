@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.goethena.com
@@ -241,6 +245,21 @@ common:
   title: ''
   type: Website
   url: https://www.goethena.com
+- group: commercial
+  href: https://artifacts.apis.io/goethena/terms/goethena-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goethena-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goethena/privacy/goethena-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goethena-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goethena/eligibility/goethena-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goethena-eligibility.yml
 created: '2026-07-17'
 description: Ethena (goethena.com) is an AI-powered compliance training and ethics platform used by 2,000+ organizations to run harassment prevention, code of conduct, data privacy, anti-bribery, and regulatory compliance programs across their workforce. Its Agentic Compliance product line pairs AI agents (Training, Disclosure, Policy, and Third-Party Risk) with a 200+ course library, an employee ethics hotline, HR case management, assignment automation, and reporting — with a human always approving what the agents draft. Ethena exposes a REST API (api.goethena.com) for managing learners, training campaigns, learner training campaigns and modules, and webhooks, so customers can sync roster and training-completion data with their HRIS and downstream systems. Backed by Felicis.
 finops:
@@ -261,18 +280,18 @@ modified: '2026-10-06'
 name: Goethena
 nav: Providers
 network: true
-overview: 'Goethena publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Learner Training Campaigns API, Learner Training Modules API, Learners API, and 2 more. Tagged areas include Company, Compliance, Training, Human Resources, and Ethics.
+overview: 'Goethena publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Learner Training Campaigns API, Learner Training Modules API, Learners API, and 2 more. Tagged areas include Company, Compliance, Training, Human Resources, and Ethics.
 
 
   The Goethena catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Goethena''s developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 26 more developer resources.'
+  Goethena''s developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 29 more developer resources.'
 plans:
 - name: Goethena Plans Pricing
   plan_count: 4
   slug: goethena-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -288,23 +307,40 @@ rules:
   slug: goethena-rules
 score:
   band: strong
-  composite: 56.3
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 70.5
+    contract_quality: 72.6
     developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 54.8
+    operational_transparency: 38.1
+  previous_composite: 55.4
   provenance:
     conformance: derived
     contracts:
@@ -319,9 +355,9 @@ score:
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

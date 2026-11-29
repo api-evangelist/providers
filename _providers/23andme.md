@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -126,6 +130,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/23andme-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/23andme/terms/23andme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/23andme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/23andme/privacy/23andme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/23andme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/23andme/compliance/23andme-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/23andme-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/23andme/eligibility/23andme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/23andme-eligibility.yml
 created: '2026-07-17'
 description: 23andMe is a consumer genetics company founded in 2006 that sells saliva-based DNA test kits and returns ancestry composition across 4,500+ regions, DNA relative matching, FDA-cleared genetic health predisposition and carrier-status reports, pharmacogenetics, polygenic risk scores, wellness and trait insights, plus a Total Health tier adding exome sequencing, biannual blood testing and genetics-informed telehealth. It is now operated by the 23andMe Research Institute, a non-profit, following the company's 2025 Chapter 11 bankruptcy; the canonical consumer domain migrated from 23andme.com to 23andme.org, which serves the company's llms.txt, trust center and shop. 23andMe published a scope-gated OAuth 2.0 Personal Genome API at api.23andme.com but closed general third-party developer access in September 2018. It still markets API and raw-data integration through the 23andMe Marketplace as a partner arrangement, though no machine-readable contract, API reference, pricing or rate
   limits are published publicly, and the developer portal host answers a Cloudflare bot challenge to anonymous requests.
@@ -138,21 +162,32 @@ network: true
 overview: '23andMe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Genetics, Genomics, and DNA Testing.
 
 
-  23andMe''s developer surface includes engineering blog, support, pricing, and 16 more developer resources.'
+  23andMe''s developer surface includes engineering blog, support, pricing, and 20 more developer resources.'
 plans:
-- name: 23Andme Plans Pricing
+- name: 23andMe Plans Pricing
   plan_count: 4
   slug: 23andme-plans-pricing
-random_paper: 18
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: 23Andme Rate Limits
+  name: 23andMe Rate Limits
   slug: 23andme-rate-limits
 score:
   band: thin
-  composite: 28.3
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 26.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.44
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -160,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 28.3
+    operational_transparency: 14.3
+  previous_composite: 28.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -182,8 +217,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,15 +227,15 @@ score:
 screenshot: https://apis.io/screenshots/23andme/23andme-2026-10-11T134420.png
 security:
 - kind: domain-security
-  name: 23Andme Domain Security
+  name: 23andMe Domain Security
   slug: 23andme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 23Andme Vulnerability Disclosure
+  name: 23andMe Vulnerability Disclosure
   slug: 23andme-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: 23Andme Trust Center
+  name: 23andMe Trust Center
   slug: 23andme-trust-center
   summary_line: HIPAA Compliance, ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 27018, Genetic Information Nondiscrimination Act (GINA), General Data Protection Regulation (GDPR), State Consumer Privacy & Health Privacy Laws (U.S.), FDA Authorization, Common Rule
 slug: 23andme

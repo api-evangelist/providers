@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Owlsinsight Com Agentic Access
+  name: owlsinsight-com Agentic Access
   operation_count: 63
   slug: owlsinsight-com-agentic-access
   summary_line: 63 operations · 6 acting
@@ -133,7 +137,7 @@ apis:
   description: The Webhooks API from owlsinsight-com — 5 operation(s) for webhooks.
   name: owlsinsight-com Webhooks API
   slug: owlsinsight-com-webhooks-api
-artifact_total: 31
+artifact_total: 63
 asyncapis:
 - description: ''
   name: Owlsinsight Com Webhooks
@@ -273,28 +277,154 @@ common:
   title: ''
   type: SignUp
   url: https://owlsinsight.com/register
+- group: commercial
+  href: https://artifacts.apis.io/owlsinsight-com/terms/owlsinsight-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/owlsinsight-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/owlsinsight-com/privacy/owlsinsight-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/owlsinsight-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/owlsinsight-com/eligibility/owlsinsight-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/owlsinsight-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/owlsinsight-com/ai-preferences/owlsinsight-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/owlsinsight-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/owlsinsight-com/data-license/owlsinsight-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/owlsinsight-com-data-license.yml
 created: '2026-10-30'
 description: Owls Insight provides a comprehensive Sports Betting Data API delivering real-time odds, game information, and advanced analytics across major sports and esports. Their platform offers developers access to up-to-date betting lines, EV calculators, and historical datasets, supporting integration for sportsbooks, fantasy platforms, and data-driven applications. With flexible pricing tiers and extensive documentation, Owls Insight aims to empower businesses to build innovative betting experiences and data products.
+finops:
+- has_sources: true
+  method: derived
+  name: owlsinsight-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: owlsinsight-com-finops
+  template: false
 image: https://owlsinsight.com/opengraph-image
 json_schemas:
+- name: ClosingOddsResponse
+  property_count: 2
+  slug: owlsinsight-com-closing-odds-response
+- name: CreateWebhookParams
+  property_count: 4
+  slug: owlsinsight-com-create-webhook-params
+- name: CS2MatchesResponse
+  property_count: 2
+  slug: owlsinsight-com-cs2-matches-response
+- name: DayScheduleResponse
+  property_count: 8
+  slug: owlsinsight-com-day-schedule-response
+- name: EventsResponse
+  property_count: 3
+  slug: owlsinsight-com-events-response
 - name: EVResponse
   property_count: 3
   slug: owlsinsight-com-evresponse
+- name: HardRockEventsResponse
+  property_count: 12
+  slug: owlsinsight-com-hard-rock-events-response
+- name: HardRockLadderResponse
+  property_count: 3
+  slug: owlsinsight-com-hard-rock-ladder-response
+- name: HardRockLeaguesResponse
+  property_count: 5
+  slug: owlsinsight-com-hard-rock-leagues-response
+- name: HistoryCoverageResponse
+  property_count: 3
+  slug: owlsinsight-com-history-coverage-response
+- name: HistoryOddsResponse
+  property_count: 3
+  slug: owlsinsight-com-history-odds-response
+- name: HistoryPropsResponse
+  property_count: 2
+  slug: owlsinsight-com-history-props-response
+- name: HistorySplitsResponse
+  property_count: 2
+  slug: owlsinsight-com-history-splits-response
 - name: InjuriesResponse
   property_count: 5
   slug: owlsinsight-com-injuries-response
+- name: NormalizeBatchResponse
+  property_count: 2
+  slug: owlsinsight-com-normalize-batch-response
+- name: NormalizeResponse
+  property_count: 4
+  slug: owlsinsight-com-normalize-response
+- name: OddsHistoryResponse
+  property_count: 2
+  slug: owlsinsight-com-odds-history-response
+- name: OddsResponse
+  property_count: 3
+  slug: owlsinsight-com-odds-response
+- name: OneXBetSoccerResponse
+  property_count: 6
+  slug: owlsinsight-com-one-xbet-soccer-response
 - name: PlayerAveragesResponse
   property_count: 2
   slug: owlsinsight-com-player-averages-response
 - name: PropTrendsResponse
   property_count: 3
   slug: owlsinsight-com-prop-trends-response
+- name: ProphetXOddsResponse
+  property_count: 3
+  slug: owlsinsight-com-prophet-xodds-response
+- name: RealtimeResponse
+  property_count: 3
+  slug: owlsinsight-com-realtime-response
+- name: ResultsResponse
+  property_count: 5
+  slug: owlsinsight-com-results-response
+- name: RotateWebhookSecretParams
+  property_count: 1
+  slug: owlsinsight-com-rotate-webhook-secret-params
+- name: ScheduleResponse
+  property_count: 5
+  slug: owlsinsight-com-schedule-response
+- name: ScoresResponse
+  property_count: 3
+  slug: owlsinsight-com-scores-response
 - name: SgpBuildResponse
   property_count: 12
   slug: owlsinsight-com-sgp-build-response
 - name: SplitsResponse
   property_count: 3
   slug: owlsinsight-com-splits-response
+- name: SportScoresResponse
+  property_count: 6
+  slug: owlsinsight-com-sport-scores-response
+- name: StakeBetsResponse
+  property_count: 4
+  slug: owlsinsight-com-stake-bets-response
+- name: UpdateWebhookParams
+  property_count: 5
+  slug: owlsinsight-com-update-webhook-params
+- name: V2BookResponse
+  property_count: 8
+  slug: owlsinsight-com-v2-book-response
+- name: V2LeaguesResponse
+  property_count: 5
+  slug: owlsinsight-com-v2-leagues-response
+- name: WebhookCreateResponse
+  property_count: 2
+  slug: owlsinsight-com-webhook-create-response
+- name: WebhookDeliveriesResponse
+  property_count: 3
+  slug: owlsinsight-com-webhook-deliveries-response
+- name: WebhookListResponse
+  property_count: 3
+  slug: owlsinsight-com-webhook-list-response
 jsonld:
 - class_count: 120
   name: Owlsinsight Com Context
@@ -305,15 +435,15 @@ modified: '2026-10-30'
 name: owlsinsight-com
 nav: Providers
 network: true
-overview: 'owlsinsight-com publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Betting splits API, EV / value bets API, Hard Rock Bet (v2) API, and 14 more. Tagged areas include Company, Sports, Betting, and Data.
+overview: 'owlsinsight-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Betting splits API, EV / value bets API, Hard Rock Bet (v2) API, and 14 more. Tagged areas include Company, Sports, Betting, and Data.
 
 
   The owlsinsight-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  owlsinsight-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
+  owlsinsight-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Owlsinsight Com Plans Pricing
+- name: owlsinsight-com Plans Pricing
   plan_count: 4
   slug: owlsinsight-com-plans-pricing
 random_paper: 15
@@ -331,24 +461,47 @@ rules:
     warn: 1
   slug: owlsinsight-com-rules
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.23
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 33
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 69.2
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 58.1
+    contract_quality: 77.4
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,26 +516,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/owlsinsight-com/owlsinsight-com-2026-11-03T140826.png
 security:
 - kind: authentication
-  name: Owlsinsight Com Authentication
+  name: owlsinsight-com Authentication
   slug: owlsinsight-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Owlsinsight Com Domain Security
+  name: owlsinsight-com Domain Security
   slug: owlsinsight-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Owlsinsight Com Vulnerability Disclosure
+  name: owlsinsight-com Vulnerability Disclosure
   slug: owlsinsight-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: owlsinsight-com

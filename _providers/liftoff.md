@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -74,6 +78,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.onliftoff.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/liftoff/terms/liftoff-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liftoff-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liftoff/privacy/liftoff-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liftoff-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liftoff/eligibility/liftoff-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liftoff-eligibility.yml
 created: '2026-07-17'
 description: Liftoff (onliftoff.com, formerly liftoff.xyz) is a B2B network-based hiring and networking platform for startup leaders and hiring managers. Rather than cold applications or job-board sourcing, companies create a job search, attach a self-set "Match Incentive" referral bonus, and share the search link with their own network or with Liftoff's curated "Top Connectors" — senior leaders who refer pre-vetted candidates from their professional circles. Candidates surface through 2nd- and 3rd-degree trusted connections, and companies pay on a success-only basis, with fees due after a new hire completes 90 days. Liftoff targets seed-to-Series-B technology companies, primarily in the New York City and San Francisco ecosystems, and positions itself between LinkedIn recruiting and traditional retained search. Backed by Forerunner Ventures. Liftoff publishes no public API, SDK, or developer portal; it does publish an llms.txt for AI agent grounding. Not to be confused with Liftoff Mobile
   (liftoff.io, ad tech) or useLiftoff (useliftoff.com, job-seeker interview practice).
@@ -86,13 +105,24 @@ network: true
 overview: 'Liftoff is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hiring, Recruiting, Talent, and Human Resources.
 
 
-  Liftoff''s developer surface includes signup flow, support, and 6 more developer resources.'
-random_paper: 2
+  Liftoff''s developer surface includes signup flow, support, and 9 more developer resources.'
+random_paper: 18
 score:
-  band: emerging
-  composite: 11.3
+  band: minimal
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 18.8
+      score: 7.8
+      weight: 0.15
+    base: 12.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.39
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.3
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

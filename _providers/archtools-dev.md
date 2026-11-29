@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Production-ready API tools for developers and AI agents. Use one API key across the platform or pay with x402 USDC micropayments.
@@ -203,6 +207,31 @@ common:
   title: ''
   type: Support
   url: https://archtools.dev/docs/support
+- group: commercial
+  href: https://artifacts.apis.io/archtools-dev/terms/archtools-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archtools-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archtools-dev/privacy/archtools-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archtools-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archtools-dev/eligibility/archtools-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archtools-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/archtools-dev/ai-preferences/archtools-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/archtools-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/archtools-dev/data-license/archtools-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archtools-dev-data-license.yml
 created: '2026-10-30'
 description: Arch Tools provides a unified API platform offering 63 AI-powered tools for developers and autonomous agents. The service includes web search, web scraping, image generation, OCR, crypto price data, fact-checking, research reports, domain analysis, and more, all accessible via a single API key. It supports the x402 payment protocol with USDC and offers pay-per-call pricing, enabling flexible integration into applications. The platform is built for MCP compatibility and integrates with LangChain, making it suitable for a wide range of AI and automation use cases.
 image: https://archtools.dev/og-image.png
@@ -218,40 +247,57 @@ network: true
 overview: 'archtools-dev is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Tools, Automation, and MCP.
 
 
-  archtools-dev''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
+  archtools-dev''s developer surface includes changelog, authentication, sandbox, documentation, API reference, getting-started guide, pricing, and 32 more developer resources.'
 plans:
-- name: Archtools Dev Plans Pricing
+- name: archtools-dev Plans Pricing
   plan_count: 5
   slug: archtools-dev-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Archtools Dev Rate Limits
+  name: archtools-dev Rate Limits
   slug: archtools-dev-rate-limits
 scopes:
-- name: Archtools Dev Scopes
+- name: archtools-dev Scopes
   scope_count: 0
   slug: archtools-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 48.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 51.7
-    discoverability: 65.0
-    operational_transparency: 56.6
-  previous_composite: 51.8
+    developer_ergonomics: 77.9
+    discoverability: 75.0
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.9
   provenance:
     conformance: derived
     mcp: first-party
@@ -261,10 +307,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -272,15 +318,15 @@ score:
 screenshot: https://apis.io/screenshots/archtools-dev/archtools-dev-2026-11-03T121104.png
 security:
 - kind: authentication
-  name: Archtools Dev Authentication
+  name: archtools-dev Authentication
   slug: archtools-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Archtools Dev Domain Security
+  name: archtools-dev Domain Security
   slug: archtools-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Archtools Dev Vulnerability Disclosure
+  name: archtools-dev Vulnerability Disclosure
   slug: archtools-dev-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

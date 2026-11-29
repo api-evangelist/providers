@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -114,6 +118,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kymera-therapeutics-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kymera-therapeutics/terms/kymera-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kymera-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kymera-therapeutics/privacy/kymera-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kymera-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kymera-therapeutics/eligibility/kymera-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kymera-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kymera-therapeutics/ai-preferences/kymera-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kymera-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kymera-therapeutics/data-license/kymera-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kymera-therapeutics-data-license.yml
 created: '2026-07-17'
 description: Kymera Therapeutics is a clinical-stage biopharmaceutical company headquartered at 500 North Beacon Street in Watertown, Massachusetts, pioneering targeted protein degradation as a way to build oral small-molecule medicines against targets that conventional inhibitors cannot reach. Rather than blocking a protein's activity, Kymera's degraders recruit the body's own protein-disposal machinery so that a binding event alone is sufficient to eliminate the disease-driving protein, an approach the company describes as a disease-agnostic modality. Its wholly-owned pipeline is led by KT-621, a once-daily oral STAT6 degrader in Phase 2 for Type 2 inflammatory diseases including atopic dermatitis, asthma, COPD and chronic spontaneous urticaria, and KT-579, a first-in-class oral IRF5 degrader in Phase 1 for lupus, Sjogren's syndrome and rheumatoid arthritis. Partnered programs include the oral IRAK4 degrader KT-485/SAR447971 with Sanofi and the CDK2 molecular glue degrader KT-200 with
   Gilead Sciences. Kymera publishes no public developer API or developer portal; this profile captures the company's public web, investor, patient and security surface for the API Evangelist network.
@@ -126,13 +155,24 @@ network: true
 overview: 'Kymera Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Drug Discovery.
 
 
-  Kymera Therapeutics'' developer surface includes support and 17 more developer resources.'
-random_paper: 23
+  Kymera Therapeutics'' developer surface includes support and 22 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 11.0
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 13.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.8
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,21 +180,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
-    operational_transparency: 2.6
-  previous_composite: 11.0
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 12.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Microsoft Net Agentic Access
+  name: Microsoft .NET Agentic Access
   operation_count: 7
   slug: microsoft-net-agentic-access
   summary_line: 7 operations
@@ -84,6 +88,7 @@ apis:
   slug: net-api-browser
 - baseURL: https://api.nuget.org/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service Index API from Microsoft .NET — 1 operation(s) for service index.
   name: Microsoft .NET Service Index API
   slug: microsoft-net-service-index-api
@@ -362,6 +367,36 @@ common:
   title: ''
   type: Training
   url: https://learn.microsoft.com/en-us/training/dotnet/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-net/terms/microsoft-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-net/privacy/microsoft-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-net-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-net/deprecation/microsoft-net-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-net-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-net/compliance/microsoft-net-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-net-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-net/eligibility/microsoft-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-net-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-net/data-license/microsoft-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-net-data-license.yml
 created: '2024-01-01'
 description: Microsoft .NET is a free, cross-platform, open source developer platform for building many different types of applications. The .NET APIs and developer tools provide programmatic access to .NET runtime services, NuGet package management, project templates, and build tooling across web, mobile, desktop, games, IoT, cloud, and microservices workloads.
 features:
@@ -380,7 +415,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Net Finops
+  name: Microsoft .NET Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-net-finops
@@ -426,15 +461,15 @@ overview: 'Microsoft .NET is listed with 10 APIs on the [APIs.io](https://apis.i
   The Microsoft .NET catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft .NET''s developer surface includes changelog, CLI, sandbox, API reference, signup flow, authentication, developer portal, and 49 more developer resources.'
+  Microsoft .NET''s developer surface includes changelog, CLI, sandbox, API reference, signup flow, authentication, developer portal, and 55 more developer resources.'
 plans:
-- name: Microsoft Net Plans Pricing
+- name: Microsoft .NET Plans Pricing
   plan_count: 0
   slug: microsoft-net-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 8
-  name: Microsoft Net Rate Limits
+  name: Microsoft .NET Rate Limits
   slug: microsoft-net-rate-limits
 rules:
 - authorship: generated
@@ -450,10 +485,21 @@ rules:
     warn: 1
   slug: microsoft-net-rules
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 69.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 66.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.64
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
@@ -461,13 +507,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 53.2
+    contract_quality: 64.6
     developer_ergonomics: 80.4
-    discoverability: 78.3
-    operational_transparency: 89.5
-  previous_composite: 66.1
+    discoverability: 71.7
+    operational_transparency: 88.1
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -484,8 +530,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -494,19 +540,19 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-net/microsoft-net-2026-06-20T185509.png
 security:
 - kind: authentication
-  name: Microsoft Net Authentication
+  name: Microsoft .NET Authentication
   slug: microsoft-net-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Microsoft Net Domain Security
+  name: Microsoft .NET Domain Security
   slug: microsoft-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Net Vulnerability Disclosure
+  name: Microsoft .NET Vulnerability Disclosure
   slug: microsoft-net-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Net Trust Center
+  name: Microsoft .NET Trust Center
   slug: microsoft-net-trust-center
   summary_line: SOC 1, SOC 2, ISO/IEC 27001, ISO/IEC 27018, HIPAA, FedRAMP, GDPR
 skill_count: 3

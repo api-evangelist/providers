@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ssen Agentic Access
+  name: Scottish and Southern Electricity Networks Agentic Access
   operation_count: 16
   slug: ssen-agentic-access
   summary_line: 16 operations
@@ -59,11 +63,13 @@ apis:
   slug: ssen-nerda-api
 - baseURL: https://data-api.ssen.co.uk/api/3/action
   baseurl_source: declared
+  conformant_ops: 2
   description: API to enumerate datasets
   name: Scottish and Southern Electricity Networks Catalog API
   slug: ssen-catalog-api
 - baseURL: https://data-api.ssen.co.uk/api/3/action
   baseurl_source: declared
+  conformant_ops: 1
   description: API to work on records
   name: Scottish and Southern Electricity Networks Dataset API
   slug: ssen-dataset-api
@@ -233,6 +239,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCUCGdsJ4g3drX9GBvqRH01A
+- group: commercial
+  href: https://artifacts.apis.io/ssen/terms/ssen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ssen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ssen/privacy/ssen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ssen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ssen/eligibility/ssen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ssen-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ssen/data-license/ssen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ssen-data-license.yml
 created: '2026-07-27'
 description: Scottish and Southern Electricity Networks (SSEN) is the SSE plc electricity networks business in the United Kingdom, operating the poles-and-wires layer rather than selling energy. SSEN Distribution is the licensed Distribution Network Operator for two GB licence areas — Scottish Hydro Electric Power Distribution (SHEPD) in the north of Scotland and Southern Electric Power Distribution (SEPD) in central southern England — serving over 3.9 million homes and businesses, while SSEN Transmission owns and operates the high-voltage transmission system for the north of Scotland. Its API posture is the classic network-distributor split — grid and market data are genuinely open, consumer data is not offered at all. SSEN runs a CKAN open data portal whose anonymous Action API serves 45 datasets, an anonymous real-time outage API behind Power Track, a key-gated near-real-time power-flow API (NeRDA) covering EHV/HV/LV networks, and an Opendatasoft Explore API over 60 transmission datasets.
   There is no consumer data-portability mandate in Great Britain equivalent to the Australian Consumer Data Right or Ontario's Green Button regulation, and SSEN publishes no API through which a third party can obtain an individual customer's usage or billing data. What Britain mandated instead is infrastructure and disclosure — smart meter traffic runs through the licensed Smart DCC monopoly, and Ofgem's Data Best Practice licence condition under RIIO-ED2 obliges network licensees to treat data assets as Presumed Open subject to Open Data Triage. SSEN implements that obligation visibly — it became the first DNO to publish full smart meter half-hourly consumption data, aggregated to no fewer than five properties per LV feeder, and attaches published Open Data Triage records to its datasets.
@@ -242,17 +268,17 @@ modified: '2026-07-27'
 name: Scottish and Southern Electricity Networks
 nav: Providers
 network: true
-overview: 'Scottish and Southern Electricity Networks publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Dataset API, and 3 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Grid.
+overview: 'Scottish and Southern Electricity Networks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Catalog API, Dataset API, and 3 more. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Grid.
 
 
   The Scottish and Southern Electricity Networks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Scottish and Southern Electricity Networks'' developer surface includes authentication, getting-started guide, support, engineering blog, signup flow, documentation, developer portal, and 29 more developer resources.'
-random_paper: 9
+  Scottish and Southern Electricity Networks'' developer surface includes authentication, getting-started guide, support, engineering blog, signup flow, documentation, developer portal, and 33 more developer resources.'
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Ssen Rate Limits
+  name: Scottish and Southern Electricity Networks Rate Limits
   slug: ssen-rate-limits
 rules:
 - authorship: generated
@@ -269,22 +295,33 @@ rules:
   slug: ssen-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.2
+      score: 25.4
+      weight: 0.15
+    base: 49.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.35
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 53.8
+    contract_quality: 60.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +330,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.6
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,8 +347,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 25.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -320,15 +357,15 @@ score:
 screenshot: https://apis.io/screenshots/ssen/ssen-2026-08-17T082055.png
 security:
 - kind: authentication
-  name: Ssen Authentication
+  name: Scottish and Southern Electricity Networks Authentication
   slug: ssen-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ssen Domain Security
+  name: Scottish and Southern Electricity Networks Domain Security
   slug: ssen-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ssen Vulnerability Disclosure
+  name: Scottish and Southern Electricity Networks Vulnerability Disclosure
   slug: ssen-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

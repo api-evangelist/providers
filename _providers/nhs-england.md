@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: verified
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
-  name: Nhs England Agentic Access
+  name: NHS England Agentic Access
   operation_count: 69
   slug: nhs-england-agentic-access
   summary_line: 69 operations · 30 acting
@@ -109,6 +113,7 @@ apis:
   slug: nhs-england-messages-api
 - baseURL: https://api.service.nhs.uk/personal-demographics/FHIR/R4
   baseurl_source: declared
+  conformant_ops: 0
   description: The Metadata API from NHS England — 2 operation(s) for metadata.
   name: NHS England Metadata API
   slug: nhs-england-metadata-api
@@ -365,14 +370,14 @@ modified: '2026-07-24'
 name: NHS England
 nav: Providers
 network: true
-overview: 'NHS England publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, Callbacks API, Channels API, and 22 more. Tagged areas include Healthcare, United Kingdom, National Health System, FHIR, and HL7.
+overview: 'NHS England publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Booking API, Callbacks API, Channels API, and 22 more. Tagged areas include Healthcare, United Kingdom, National Health System, FHIR, and HL7.
 
 
   The NHS England catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   NHS England''s developer surface includes authentication, API reference, support, sandbox, documentation, getting-started guide, engineering blog, and 34 more developer resources.'
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -388,9 +393,26 @@ rules:
   slug: nhs-england-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.25
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -398,12 +420,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 31.8
-    contract_quality: 55.9
+    contract_quality: 56.0
     developer_ergonomics: 66.1
     discoverability: 69.6
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -412,7 +434,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.8
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -429,8 +451,8 @@ score:
     regime: Health
     regime_id: health
     score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -438,15 +460,15 @@ score:
 screenshot: https://apis.io/screenshots/nhs-england/nhs-england-2026-08-07T185240.png
 security:
 - kind: authentication
-  name: Nhs England Authentication
+  name: NHS England Authentication
   slug: nhs-england-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nhs England Domain Security
+  name: NHS England Domain Security
   slug: nhs-england-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Nhs England Vulnerability Disclosure
+  name: NHS England Vulnerability Disclosure
   slug: nhs-england-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 4

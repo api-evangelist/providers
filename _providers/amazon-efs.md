@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,62 +25,153 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 20
   human_in_the_loop: 0
-  name: Amazon Efs Agentic Access
-  operation_count: 5
+  name: Amazon EFS Agentic Access
+  operation_count: 31
   slug: amazon-efs-agentic-access
-  summary_line: 5 operations · 3 acting
-api_count: 1
+  summary_line: 31 operations · 20 acting
+api_count: 6
 apis:
 - baseURL: https://elasticfilesystem.amazonaws.com
   baseurl_source: declared
   description: The Mount Targets API from Amazon EFS — 1 operation(s) for mount targets.
   name: Amazon EFS Mount Targets API
+  phrasing_intents:
+  - id: CreateMountTarget
+    intent: Create a mount target for a file system
+    question: How do I mount an EFS file system on EC2 instances in a subnet?
+  - id: DescribeMountTargets
+    intent: List mount targets for a file system
+    question: Which mount targets exist for my EFS file system?
+  - id: DeleteMountTarget
+    intent: Delete a mount target
+    question: How do I remove a mount target so EC2 instances can no longer access the file system over it?
+  phrasing_ops: 3
   slug: amazon-efs-mount-targets-api
 - baseURL: https://elasticfilesystem.amazonaws.com
   baseurl_source: declared
   description: The Filesystems API from Amazon EFS — 2 operation(s) for filesystems.
   name: Amazon EFS Filesystems API
+  phrasing_intents:
+  - id: CreateFileSystem
+    intent: Create an EFS file system
+    question: How do I create a new EFS file system with a creation token?
+  - id: DescribeFileSystems
+    intent: List or describe EFS file systems
+    question: Which EFS file systems do I own in this region?
+  - id: DeleteFileSystem
+    intent: Delete an EFS file system
+    question: How do I permanently delete an EFS file system?
+  - id: UpdateFileSystem
+    intent: Change a file system's throughput mode
+    question: How do I change the throughput mode of an existing file system?
+  - id: DescribeReplicationConfigurations
+    intent: List EFS replication configurations
+    question: Which file systems have replication configurations?
+  phrasing_ops: 5
   slug: amazon-efs-filesystems-api
 - baseURL: https://elasticfilesystem.amazonaws.com
   baseurl_source: declared
   description: The Efs Access Points API from Amazon EFS — 2 operation(s) for efs access points.
   name: Amazon EFS Efs Access Points API
+  phrasing_intents:
+  - id: CreateAccessPoint
+    intent: Create an EFS access point
+    question: How do I create an access point so applications connect through a user and group?
+  - id: DescribeAccessPoints
+    intent: List or describe EFS access points
+    question: How do I see all access points on an EFS file system?
+  - id: DeleteAccessPoint
+    intent: Delete an EFS access point
+    question: How do I remove an access point so new clients can't connect?
+  phrasing_ops: 3
   slug: amazon-efs-access-points-api
 - baseURL: https://elasticfilesystem.amazonaws.com
   baseurl_source: declared
   description: The Efs Operations API from Amazon EFS — 9 operation(s) for efs operations.
   name: Amazon EFS Efs Operations API
+  phrasing_intents:
+  - id: CreateReplicationConfiguration
+    intent: Replicate an EFS file system
+    question: How do I set up replication from one EFS file system to another?
+  - id: DeleteReplicationConfiguration
+    intent: Stop replicating an EFS file system
+    question: How do I end replication from a source file system?
+  - id: CreateTags
+    intent: Tag an EFS file system
+    question: How do I add tags to an EFS file system?
+  - id: DeleteTags
+    intent: Remove tags from an EFS file system
+    question: How do I remove tags from an EFS file system?
+  - id: DescribeAccountPreferences
+    intent: Get account preferences for EFS
+    question: Which EFS resource ID format is my account set to use?
+  - id: PutAccountPreferences
+    intent: Set EFS resource ID format
+    question: Can I choose between long and short EFS resource IDs?
+  - id: DescribeBackupPolicy
+    intent: Get a file system's backup policy
+    question: Is automatic backup turned on for my EFS file system?
+  - id: PutBackupPolicy
+    intent: Turn automatic backup on or off
+    question: How do I start automatic backups for a file system?
+  phrasing_ops: 14
   slug: amazon-efs-operations-api
 - baseURL: https://elasticfilesystem.amazonaws.com
   baseurl_source: declared
   description: The Efs Policy API from Amazon EFS — 1 operation(s) for efs policy.
   name: Amazon EFS Efs Policy API
+  phrasing_intents:
+  - id: DeleteFileSystemPolicy
+    intent: Remove a file system's access policy
+    question: How do I reset a file system's policy back to the default?
+  - id: DescribeFileSystemPolicy
+    intent: Get a file system's access policy
+    question: What access policy is attached to my EFS file system?
+  - id: PutFileSystemPolicy
+    intent: Set a file system's access policy
+    question: How do I attach a resource-based policy to an EFS file system?
+  phrasing_ops: 3
   slug: amazon-efs-policy-api
 - baseURL: https://elasticfilesystem.amazonaws.com
   baseurl_source: declared
   description: The Efs Resource Tags API from Amazon EFS — 1 operation(s) for efs resource tags.
   name: Amazon EFS Efs Resource Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an EFS resource
+    question: What tags are attached to an EFS file system or access point?
+  - id: TagResource
+    intent: Tag an EFS resource
+    question: How do I add a tag to an EFS file system or access point?
+  - id: UntagResource
+    intent: Remove tags from an EFS resource
+    question: How do I remove a tag from an EFS file system or access point?
+  phrasing_ops: 3
   slug: amazon-efs-resource-tags-api
 arazzos:
 - description: Confirm a file system has no mount targets, then delete the file system.
@@ -100,7 +192,7 @@ arazzos:
 - description: Verify a file system is available, create a mount target, then poll until the mount target is available.
   name: Amazon EFS Provision Mount Target
   slug: amazon-efs-provision-mount-target-workflow
-artifact_total: 49
+artifact_total: 69
 collections:
 - collection_type: postman
   name: Amazon EFS Amazon Elastic File System (EFS) API
@@ -112,6 +204,119 @@ collections:
   name: Amazon EFS Amazon Elastic File System (EFS) API
   slug: open-amazon-efs
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/rules/amazon-efs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-efs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/rules/amazon-efs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-efs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/rules/amazon-efs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-efs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/vocabulary/amazon-efs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-efs-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/data-model/amazon-efs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-efs-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-efs/cli/amazon-efs-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-efs-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/conventions/amazon-efs-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-efs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/conventions/amazon-efs-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-efs-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-efs/lifecycle/amazon-efs-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-efs-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/lifecycle/amazon-efs-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-efs-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/errors/amazon-efs-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-efs-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/errors/amazon-efs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-efs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-efs/conformance/amazon-efs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-efs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-efs/llms/amazon-efs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-efs-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-efs/well-known/amazon-efs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-efs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-efs/well-known/amazon-efs-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-efs-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-efs/well-known/amazon-efs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-efs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-efs/hosts/amazon-efs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-efs-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-efs/vendors/amazon-efs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-efs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-efs/packages/amazon-efs-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-efs-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-efs/packages/amazon-efs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-efs-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-efs/plans/amazon-efs-plans-pricing.yml
   title: ''
@@ -277,11 +482,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-efs-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-efs/terms/amazon-efs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-efs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-efs/compliance/amazon-efs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-efs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-efs/eligibility/amazon-efs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-efs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-efs/ai-preferences/amazon-efs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-efs-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Elastic File System (EFS) provides a simple, serverless, set-and-forget elastic file system for use with AWS cloud services and on-premises resources. EFS is built to scale on demand to petabytes without disrupting applications, growing and shrinking automatically as you add and remove files.
 examples:
 - key_count: 3
-  name: Amazon Efs Filesystem Example
+  name: Amazon EFS Filesystem Example
   slug: amazon-efs-filesystem-example
 - key_count: 3
   name: Efs Openapi Describe File Systems Response Example
@@ -308,16 +533,73 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Efs Finops
+  name: Amazon EFS Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-efs-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AccessPointDescription
+  property_count: 10
+  slug: amazon-efs-access-point-description
+- name: CreateAccessPointRequest
+  property_count: 5
+  slug: amazon-efs-create-access-point-request
+- name: DeleteAccessPointRequest
+  property_count: 1
+  slug: amazon-efs-delete-access-point-request
+- name: DeleteFileSystemPolicyRequest
+  property_count: 1
+  slug: amazon-efs-delete-file-system-policy-request
+- name: DeleteReplicationConfigurationRequest
+  property_count: 2
+  slug: amazon-efs-delete-replication-configuration-request
+- name: DescribeAccessPointsRequest
+  property_count: 4
+  slug: amazon-efs-describe-access-points-request
+- name: DescribeAccessPointsResponse
+  property_count: 2
+  slug: amazon-efs-describe-access-points-response
+- name: DescribeFileSystemPolicyRequest
+  property_count: 1
+  slug: amazon-efs-describe-file-system-policy-request
+- name: DescribeTagsRequest
+  property_count: 3
+  slug: amazon-efs-describe-tags-request
+- name: FileSystemPolicyDescription
+  property_count: 2
+  slug: amazon-efs-file-system-policy-description
+- name: FileSystemProtectionDescription
+  property_count: 1
+  slug: amazon-efs-file-system-protection-description
 - name: Amazon EFS FileSystem
   property_count: 17
   slug: amazon-efs-filesystem
+- name: ListTagsForResourceRequest
+  property_count: 3
+  slug: amazon-efs-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 2
+  slug: amazon-efs-list-tags-for-resource-response
+- name: PutFileSystemPolicyRequest
+  property_count: 3
+  slug: amazon-efs-put-file-system-policy-request
+- name: PutLifecycleConfigurationRequest
+  property_count: 2
+  slug: amazon-efs-put-lifecycle-configuration-request
+- name: ReplicationConfigurationDescription
+  property_count: 7
+  slug: amazon-efs-replication-configuration-description
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-efs-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-efs-untag-resource-request
+- name: UpdateFileSystemProtectionRequest
+  property_count: 2
+  slug: amazon-efs-update-file-system-protection-request
 - name: DescribeFileSystemsResponse
   property_count: 3
   slug: efs-openapi-describe-file-systems-response
@@ -328,7 +610,7 @@ json_schemas:
   property_count: 9
   slug: efs-openapi-mount-target
 json_structures:
-- name: Amazon Efs Filesystem Structure
+- name: Amazon EFS Filesystem Structure
   property_count: 17
   slug: amazon-efs-filesystem-structure
 - name: Efs Openapi Describe File Systems Response Structure
@@ -350,21 +632,21 @@ modified: '2026-09-16'
 name: Amazon EFS
 nav: Providers
 network: true
-overview: 'Amazon EFS publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Mount Targets API, Filesystems API, Efs Access Points API, and 3 more. Tagged areas include Amazon Web Services, EFS, Elastic File System, File Storage, and NFS.
+overview: 'Amazon EFS is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Mount Targets API, Filesystems API, Efs Access Points API, and 3 more. Tagged areas include Amazon Web Services, EFS, Elastic File System, File Storage, and NFS.
 
 
-  The Amazon EFS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EFS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EFS''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 30 more developer resources.'
+  Amazon EFS''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 57 more developer resources.'
 plans:
-- name: Amazon Efs Plans Pricing
+- name: Amazon EFS Plans Pricing
   plan_count: 3
   slug: amazon-efs-plans-pricing
-random_paper: 1
+random_paper: 21
 rate_limits:
-- limit_count: 5
-  name: Amazon Efs Rate Limits
+- limit_count: 6
+  name: Amazon EFS Rate Limits
   slug: amazon-efs-rate-limits
 rules:
 - authorship: generated
@@ -379,6 +661,18 @@ rules:
     warn: 4
   slug: amazon-efs-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon EFS API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-efs-rules
+- authorship: generated
   effective_rule_count: 75
   extends:
   - spectral:oas
@@ -392,43 +686,62 @@ rules:
   slug: amazon-efs-spectral-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 79.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 75.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.39
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 45.6
+    artifact_dirs: 46
+    catalog_earned: 85.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 30.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 93.4
-    contract_governance: 27.3
-    contract_quality: 75.2
-    developer_ergonomics: 65.5
-    discoverability: 58.9
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 85.7
+    developer_ergonomics: 79.8
+    discoverability: 76.8
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.5
+  previous_composite: 79.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 6
+      marker_coverage: 85.7
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -436,19 +749,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-efs/amazon-efs-2026-06-20T171636.png
 security:
 - kind: authentication
-  name: Amazon Efs Authentication
+  name: Amazon EFS Authentication
   slug: amazon-efs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Efs Domain Security
+  name: Amazon EFS Domain Security
   slug: amazon-efs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Efs Vulnerability Disclosure
+  name: Amazon EFS Vulnerability Disclosure
   slug: amazon-efs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Efs Trust Center
+  name: Amazon EFS Trust Center
   slug: amazon-efs-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-efs

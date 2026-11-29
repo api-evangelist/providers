@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DataRobot's public REST API (v2) for projects, modeling, predictions, deployments, MLOps monitoring, governance, and agentic workflows. Personal API keys are sent as bearer tokens against regional bas
@@ -191,7 +195,7 @@ apis:
   slug: datarobot-data-exports-and-tracing-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: 'Read below to learn about DataRobot''s endpoints for managing data, including topics such as the Data Registry, datasets, feature lists, and blueprints. Reference the [Glossary](glossary/index) and UI '
+  description: 'Read below to learn about DataRobot''s endpoints for managing data, including topics such as the Data Registry, datasets, feature lists, and blueprints. Reference the Glossary and UI documentation for '
   name: DataRobot Data Registry API
   slug: datarobot-data-registry-api
 - baseURL: https://app.datarobot.com/
@@ -251,7 +255,7 @@ apis:
   slug: datarobot-guardrails-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The health API from DataRobot — 1 operation(s) for health.
+  description: The Health API from DataRobot, for health.
   name: DataRobot Health API
   slug: datarobot-health-api
 - baseURL: https://app.datarobot.com/
@@ -311,7 +315,7 @@ apis:
   slug: datarobot-monitoring-jobs-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: Read below to learn about DataRobot's endpoints for no-code applications. Reference the [AI App Builder](app-builder/index) documentation for more information.
+  description: Read below to learn about DataRobot's endpoints for no-code applications. Reference the AI App Builder documentation for more information.
   name: DataRobot No Code Applications API
   slug: datarobot-no-code-applications-api
 - baseURL: https://app.datarobot.com/
@@ -376,37 +380,37 @@ apis:
   slug: datarobot-permadelete-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipeline-dispatches API from DataRobot — 11 operation(s) for pipeline-dispatches.
+  description: The pipeline-dispatches API from DataRobot, for pipeline-dispatches.
   name: DataRobot Pipeline Dispatches API
   slug: datarobot-pipeline-dispatches-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipeline-execution-images API from DataRobot — 4 operation(s) for pipeline-execution-images.
+  description: The pipeline-execution-images API from DataRobot, for pipeline-execution-images.
   name: DataRobot Pipeline Execution Images API
   slug: datarobot-pipeline-execution-images-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipeline-inputs API from DataRobot — 4 operation(s) for pipeline-inputs.
+  description: The pipeline-inputs API from DataRobot, for pipeline-inputs.
   name: DataRobot Pipeline Inputs API
   slug: datarobot-pipeline-inputs-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipeline-schedules API from DataRobot — 2 operation(s) for pipeline-schedules.
+  description: The pipeline-schedules API from DataRobot, for pipeline-schedules.
   name: DataRobot Pipeline Schedules API
   slug: datarobot-pipeline-schedules-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipeline-schedules-internal API from DataRobot — 1 operation(s) for pipeline-schedules-internal.
+  description: The pipeline-schedules-internal API from DataRobot, for pipeline-schedules-internal.
   name: DataRobot Pipeline Schedules Internal API
   slug: datarobot-pipeline-schedules-internal-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipeline-task-execution-internal API from DataRobot — 2 operation(s) for pipeline-task-execution-internal.
+  description: The pipeline-task-execution-internal API from DataRobot, for pipeline-task-execution-internal.
   name: DataRobot Pipeline Task Execution Internal API
   slug: datarobot-pipeline-task-execution-internal-api
 - baseURL: https://app.datarobot.com/
   baseurl_source: declared
-  description: The pipelines API from DataRobot — 12 operation(s) for pipelines.
+  description: The Pipelines API from DataRobot, for pipelines.
   name: DataRobot Pipelines API
   slug: datarobot-pipelines-api
 - baseURL: https://app.datarobot.com/
@@ -655,13 +659,36 @@ common:
   title: ''
   type: AICatalog
   url: ai-catalog/datarobot-ai-catalog.yml
-coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
-  evidence:
-  - status: 200
-    url: https://datarobot.com
-  reason: no-machine-readable-spec
-  state: unreadable
+- group: commercial
+  href: https://artifacts.apis.io/datarobot/terms/datarobot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datarobot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datarobot/privacy/datarobot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datarobot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datarobot/compliance/datarobot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datarobot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/datarobot/eligibility/datarobot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datarobot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/datarobot/ai-preferences/datarobot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/datarobot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/datarobot/data-license/datarobot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datarobot-data-license.yml
 created: '2026-07-17'
 description: DataRobot is an enterprise AI platform for building, deploying, governing, and monitoring predictive and generative AI models and agentic workflows. It exposes a public REST API (v2), first-party Python and R clients, a `dr` command-line tool, and an MCP surface (Global MCP plus deployable standalone servers) that lets agentic coding environments call DataRobot tools and resources. Developers authenticate with personal API keys (bearer tokens) against regional endpoints (US/EU/JP), while OAuth 2.0 / OIDC via app.datarobot.com backs agent and integration auth. The platform covers AutoML, MLOps deployment and monitoring, model governance and compliance documentation, and code-first GenAI/agent development. Surfaced as a portfolio company of Norwest Venture Partners, Sapphire Ventures, and Techstars, and enriched by the API Evangelist pipeline.
 image: https://www.datarobot.com/wp-content/uploads/2021/09/DataRobot-Logo.png
@@ -694,14 +721,14 @@ modified: '2026-10-06'
 name: DataRobot
 nav: Providers
 network: true
-overview: 'DataRobot publishes 87 API contracts indexed on the [APIs.io](https://apis.io/) network, including DataRobot API, Datarobot Oss API, Homebrew API, and 84 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, MLOps, and Data Science.
+overview: 'DataRobot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 87 APIs, including DataRobot API, Datarobot Oss API, Homebrew API, and 84 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, MLOps, and Data Science.
 
 
   The DataRobot catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DataRobot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 32 more developer resources.'
-random_paper: 0
+  DataRobot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 38 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -716,29 +743,46 @@ rules:
     warn: 1
   slug: datarobot-rules
 scopes:
-- name: Datarobot Scopes
+- name: DataRobot Scopes
   scope_count: 3
   slug: datarobot-scopes
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 59.1
+  composite: 63.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 58.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.26
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 60.7
-    developer_ergonomics: 65.5
-    discoverability: 72.5
-    operational_transparency: 42.1
-  previous_composite: 58.2
+    contract_quality: 70.8
+    developer_ergonomics: 66.7
+    discoverability: 73.3
+    operational_transparency: 40.5
+  previous_composite: 63.3
   provenance:
     conformance: first-party
     contracts:
@@ -752,9 +796,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -762,15 +806,15 @@ score:
 screenshot: https://apis.io/screenshots/datarobot/datarobot-2026-07-25T211352.png
 security:
 - kind: authentication
-  name: Datarobot Authentication
+  name: DataRobot Authentication
   slug: datarobot-authentication
   summary_line: http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Datarobot Domain Security
+  name: DataRobot Domain Security
   slug: datarobot-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Datarobot Trust Center
+  name: DataRobot Trust Center
   slug: datarobot-trust-center
   summary_line: trust center published
 slug: datarobot

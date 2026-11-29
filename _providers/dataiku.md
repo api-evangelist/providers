@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 1
@@ -671,6 +675,36 @@ common:
   title: ''
   type: Rules
   url: rules/dataiku-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/dataiku/terms/dataiku-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dataiku-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dataiku/privacy/dataiku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dataiku-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dataiku/compliance/dataiku-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dataiku-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dataiku/eligibility/dataiku-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dataiku-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dataiku/ai-preferences/dataiku-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dataiku-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dataiku/data-license/dataiku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dataiku-data-license.yml
 coverage:
   checked: '2026-10-03'
   detail: API reference pages exist but no OpenAPI/AsyncAPI/GraphQL spec could be retrieved from api.dataiku.com or documentation sites.
@@ -1053,18 +1087,18 @@ modified: '2026-05-19'
 name: Dataiku
 nav: Providers
 network: true
-overview: 'Dataiku publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Artifact Sign-Offs API, Artifacts API, Authentication API, and 31 more. Tagged areas include Analytics, Artificial Intelligence, Data Platform, Data Science, and Machine Learning.
+overview: 'Dataiku publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Artifact Sign-Offs API, Artifacts API, Authentication API, and 31 more. Tagged areas include Analytics, Artificial Intelligence, Data Platform, Data Science, and Machine Learning.
 
 
   The Dataiku catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dataiku''s developer surface includes authentication, getting-started guide, documentation, academy / training, engineering blog, GitHub presence, developer portal, and 58 more developer resources.'
+  Dataiku''s developer surface includes authentication, getting-started guide, documentation, academy / training, engineering blog, GitHub presence, developer portal, and 64 more developer resources.'
 plans:
 - name: Dataiku Plans Pricing
   plan_count: 3
   slug: dataiku-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Dataiku Rate Limits
@@ -1094,24 +1128,41 @@ rules:
     warn: 3
   slug: dataiku-rules
 score:
-  band: developing
-  composite: 53.4
+  band: strong
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.17
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 70.0
     catalog_earned_first_party: 0.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 66.9
+    contract_quality: 74.9
     developer_ergonomics: 48.2
-    discoverability: 70.5
-    operational_transparency: 39.5
-  previous_composite: 53.3
+    discoverability: 82.1
+    operational_transparency: 35.7
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1127,9 +1178,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

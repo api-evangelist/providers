@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -134,6 +138,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/opensense-formerly-sendergen-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/opensense-formerly-sendergen/privacy/opensense-formerly-sendergen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opensense-formerly-sendergen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opensense-formerly-sendergen/compliance/opensense-formerly-sendergen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/opensense-formerly-sendergen-compliance.yml
 coverage:
   checked: '2026-08-13'
   detail: Opensense advertises a "robust API" on opensense.com/integrations and in its own llms.txt, but the only documented way to get a credential is the Zapier setup page, which says an Opensense integration specialist will provide an API key — there is no developer portal, no API reference among the 190 pages indexed in help.opensense.com/llms.txt, and api.opensense.com 302s to the marketing site with every spec path returning text/plain "Not Found".
@@ -159,21 +173,32 @@ network: true
 overview: 'Opensense (formerly SenderGen) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Email Signature Management, Email Marketing, Brand Management, and Sales Enablement.
 
 
-  Opensense (formerly SenderGen)''s developer surface includes support, pricing, engineering blog, signup flow, documentation, authentication, and 15 more developer resources.'
+  Opensense (formerly SenderGen)''s developer surface includes support, pricing, engineering blog, signup flow, documentation, authentication, and 17 more developer resources.'
 plans:
-- name: Opensense Formerly Sendergen Plans Pricing
+- name: Opensense (formerly SenderGen) Plans Pricing
   plan_count: 0
   slug: opensense-formerly-sendergen-plans-pricing
-random_paper: 21
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Opensense Formerly Sendergen Rate Limits
+  name: Opensense (formerly SenderGen) Rate Limits
   slug: opensense-formerly-sendergen-rate-limits
 score:
   band: thin
-  composite: 28.3
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 26.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.45
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -181,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 28.3
+    operational_transparency: 21.4
+  previous_composite: 28.5
   provenance:
     conformance: first-party
   regulatory:
@@ -196,8 +221,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -206,19 +231,19 @@ score:
 screenshot: https://apis.io/screenshots/opensense-formerly-sendergen/opensense-formerly-sendergen-2026-08-07T190637.png
 security:
 - kind: authentication
-  name: Opensense Formerly Sendergen Authentication
+  name: Opensense (formerly SenderGen) Authentication
   slug: opensense-formerly-sendergen-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Opensense Formerly Sendergen Domain Security
+  name: Opensense (formerly SenderGen) Domain Security
   slug: opensense-formerly-sendergen-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Opensense Formerly Sendergen Vulnerability Disclosure
+  name: Opensense (formerly SenderGen) Vulnerability Disclosure
   slug: opensense-formerly-sendergen-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Opensense Formerly Sendergen Trust Center
+  name: Opensense (formerly SenderGen) Trust Center
   slug: opensense-formerly-sendergen-trust-center
   summary_line: SOC 2, HIPAA, FedRAMP, GDPR
 slug: opensense-formerly-sendergen

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 2
   human_in_the_loop: 0
   name: Gitar Agentic Access
-  operation_count: 3
+  operation_count: 4
   slug: gitar-agentic-access
-  summary_line: 3 operations · 1 acting
+  summary_line: 4 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.gitar.ai/v1
@@ -158,11 +162,6 @@ common:
   title: ''
   type: Compliance
   url: security/gitar-trust-center.yml
-- group: docs
-  href: https://artifacts.apis.io/gitar/openapi/_original/gitar-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/gitar-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/gitar/llms/gitar-llms.txt
   title: ''
@@ -223,6 +222,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gitar-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/gitar/privacy/gitar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gitar-privacy-policy.yml
 created: '2026-07-17'
 description: Gitar is an AI code review platform that goes beyond commenting on pull and merge requests — it automatically fixes broken builds, failing tests, linting errors, and code-review findings, and validates every change against your CI pipeline before it is pushed. It works directly in the GitHub and GitLab PR interface, analyzes CI failures, deduplicates flaky tests, and runs natural-language repository rules from a .gitar/rules directory. Built by engineers from Uber's development stack and acquired by Sonar (SonarQube), Gitar is used by teams including SoFi, DeepL, and Altruist. It exposes a Bearer-token External API (api.gitar.ai/v1) on the Enterprise plan for installation health checks and GitLab project onboarding, and integrates with Buildkite, CircleCI, Bitrise, Jira, Linear, and Slack.
 finops:
@@ -239,7 +243,7 @@ modified: '2026-07-19'
 name: Gitar
 nav: Providers
 network: true
-overview: 'Gitar publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including GitLab MR Status API, GitLab Projects API, Installation Health API, and 1 more. Tagged areas include Company, Developer Tools, Code Review, CI/CD, and Code Quality.
+overview: 'Gitar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including GitLab MR Status API, GitLab Projects API, Installation Health API, and 1 more. Tagged areas include Company, Developer Tools, Code Review, CI/CD, and Code Quality.
 
 
   The Gitar catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -253,7 +257,7 @@ plans:
 - name: Gitar Price Estimates
   plan_count: 0
   slug: gitar-price-estimates
-random_paper: 7
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -269,23 +273,40 @@ rules:
   slug: gitar-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.88
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 53.8
+    contract_quality: 60.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 59.2
+    operational_transparency: 19.0
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -305,9 +326,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN Action API for Trento Open Data, ~0 datasets. Base URL https://opendata.comune.trento.it/api/3/action/.
@@ -44,6 +48,10 @@ apis:
   slug: catalog
 artifact_total: 5
 common:
+- group: start
+  title: ''
+  type: Login
+  url: https://opendata.comune.trento.it/user/login
 - group: auth
   href: https://artifacts.apis.io/opendata-comune-trento-it/security/opendata-comune-trento-it-domain-security.yml
   title: ''
@@ -82,7 +90,7 @@ description: Trento Open Data is a municipal government open-data portal for Ita
 finops:
 - has_sources: false
   method: generated
-  name: Opendata Comune Trento It Finops
+  name: Trento Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: opendata-comune-trento-it-finops
@@ -96,19 +104,30 @@ network: true
 overview: 'Trento Open Data is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data, CKAN, Data Catalog, DCAT, and Government Data.
 
 
-  Trento Open Data''s developer surface includes documentation and 6 more developer resources.'
+  Trento Open Data''s developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Opendata Comune Trento It Plans Pricing
+- name: Trento Open Data Plans Pricing
   plan_count: 0
   slug: opendata-comune-trento-it-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Opendata Comune Trento It Rate Limits
+  name: Trento Open Data Rate Limits
   slug: opendata-comune-trento-it-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 7.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.62
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -132,15 +151,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 6.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +169,7 @@ score:
 screenshot: https://apis.io/screenshots/opendata-comune-trento-it/opendata-comune-trento-it-2026-06-20T190933.png
 security:
 - kind: domain-security
-  name: Opendata Comune Trento It Domain Security
+  name: Trento Open Data Domain Security
   slug: opendata-comune-trento-it-domain-security
   summary_line: TLSv1.3
 slug: opendata-comune-trento-it

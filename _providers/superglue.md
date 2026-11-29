@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Superglue Agentic Access
+  name: Index Commerce Agentic Access
   operation_count: 25
   slug: superglue-agentic-access
   summary_line: 25 operations · 14 acting · 1 human-in-the-loop
@@ -214,14 +218,14 @@ modified: '2026-10-18'
 name: Index Commerce
 nav: Providers
 network: true
-overview: 'Index Commerce publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connections API, Runs API, Tools API, and 1 more. Tagged areas include Company, E-Commerce, Platform, Storefront, and Analytics.
+overview: 'Index Commerce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Connections API, Runs API, Tools API, and 1 more. Tagged areas include Company, E-Commerce, Platform, Storefront, and Analytics.
 
 
   The Index Commerce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Index Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, and 19 more developer resources.'
-random_paper: 4
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -236,24 +240,41 @@ rules:
     warn: 2
   slug: superglue-rules
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.15
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 64.7
-    developer_ergonomics: 31.5
+    contract_quality: 70.7
+    developer_ergonomics: 42.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.2
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -269,21 +290,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/superglue/superglue-2026-11-03T144037.png
 security:
 - kind: authentication
-  name: Superglue Authentication
+  name: Index Commerce Authentication
   slug: superglue-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Superglue Domain Security
+  name: Index Commerce Domain Security
   slug: superglue-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

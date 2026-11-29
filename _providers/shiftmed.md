@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ShiftMed markets an API that lets a hospital, health system or post-acute facility tap its network of credentialed CNAs, LPNs and RNs and fill open shifts on demand from within its existing scheduling
@@ -106,6 +110,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/shiftmed-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/shiftmed/terms/shiftmed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shiftmed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shiftmed/privacy/shiftmed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shiftmed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shiftmed/eligibility/shiftmed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shiftmed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shiftmed/ai-preferences/shiftmed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shiftmed-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/shiftmed/data-license/shiftmed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shiftmed-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: ShiftMed publicly markets "a public API" that "can be embedded in health system platforms", but ships no developer host at all — developer.shiftmed.com and docs.shiftmed.com do not resolve, and the only documented route to the API is the "Book a Workforce Consultation" form on the partners page.
@@ -133,13 +162,24 @@ network: true
 overview: 'ShiftMed is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Staffing, Workforce Management, and Scheduling.
 
 
-  ShiftMed''s developer surface includes support, engineering blog, signup flow, YouTube channel, and 11 more developer resources.'
-random_paper: 12
+  ShiftMed''s developer surface includes support, engineering blog, signup flow, YouTube channel, and 16 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 13.5
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.72
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -147,21 +187,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 13.5
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,7 +211,7 @@ score:
 screenshot: https://apis.io/screenshots/shiftmed/shiftmed-2026-09-02T155203.png
 security:
 - kind: domain-security
-  name: Shiftmed Domain Security
+  name: ShiftMed Domain Security
   slug: shiftmed-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shiftmed

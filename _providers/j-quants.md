@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: J Quants Agentic Access
+  name: J-Quants Agentic Access
   operation_count: 21
   slug: j-quants-agentic-access
   summary_line: 21 operations · 2 acting
@@ -183,7 +187,7 @@ description: J-Quants is a financial data API service operated by Japan Exchange
 finops:
 - has_sources: false
   method: generated
-  name: J Quants Finops
+  name: J-Quants Finops
   primary_unit: request
   service_category: API
   slug: j-quants-finops
@@ -194,7 +198,7 @@ modified: '2026-04-28'
 name: J-Quants
 nav: Providers
 network: true
-overview: 'J-Quants publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Derivatives API, Equities API, Fins API, and 7 more. Tagged areas include Financial Data, Investment, Japan, and Stock Market.
+overview: 'J-Quants publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Derivatives API, Equities API, Fins API, and 7 more. Tagged areas include Financial Data, Investment, Japan, and Stock Market.
 
 
   The J-Quants catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -202,13 +206,13 @@ overview: 'J-Quants publishes 10 API contracts indexed on the [APIs.io](https://
 
   J-Quants'' developer surface includes authentication, documentation, and 8 more developer resources.'
 plans:
-- name: J Quants Plans Pricing
+- name: J-Quants Plans Pricing
   plan_count: 3
   slug: j-quants-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: J Quants Rate Limits
+  name: J-Quants Rate Limits
   slug: j-quants-rate-limits
 rules:
 - authorship: generated
@@ -225,7 +229,24 @@ rules:
   slug: j-quants-rules
 score:
   band: emerging
-  composite: 25.5
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.03
   coverage:
     artifact_dirs: 15
     catalog_earned: 42.5
@@ -235,12 +256,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.7
+    contract_quality: 51.8
     developer_ergonomics: 21.4
     discoverability: 64.3
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +269,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 25.5
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     contracts:
@@ -261,9 +282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -271,11 +292,11 @@ score:
 screenshot: https://apis.io/screenshots/j-quants/j-quants-2026-06-20T183644.png
 security:
 - kind: authentication
-  name: J Quants Authentication
+  name: J-Quants Authentication
   slug: j-quants-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: J Quants Domain Security
+  name: J-Quants Domain Security
   slug: j-quants-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: j-quants

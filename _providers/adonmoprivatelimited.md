@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.adonmo.com
@@ -47,7 +51,7 @@ apis:
   description: The acumen API from Adonmo Private Limited — 2 operation(s) for acumen.
   name: Adonmo Private Limited Acumen API
   slug: adonmoprivatelimited-acumen-api
-artifact_total: 8
+artifact_total: 9
 common:
 - group: other
   href: https://artifacts.apis.io/adonmoprivatelimited/overlays/adonmoprivatelimited-adonmo-api-overlay.yaml
@@ -153,8 +157,36 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/adonmoprivatelimited-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/adonmoprivatelimited/terms/adonmoprivatelimited-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adonmoprivatelimited-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adonmoprivatelimited/privacy/adonmoprivatelimited-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adonmoprivatelimited-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/adonmoprivatelimited/ai-preferences/adonmoprivatelimited-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adonmoprivatelimited-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adonmoprivatelimited/data-license/adonmoprivatelimited-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adonmoprivatelimited-data-license.yml
 created: '2026-09-07'
 description: Adonmo Private Limited (AdOnMo) is a Hyderabad, India based ambient digital out-of-home (DOOH) advertising company, incorporated in 2016, that operates what it describes as India's largest ambient DOOH network — 66,000+ smart digital screens across 27+ Indian cities in residential lobbies, corporate offices, gyms, malls and transit environments, reaching a claimed 12M+ daily viewers. The company sells campaigns through its AdServe programmatic platform and a self-serve booking portal, and it operates the screens themselves with Acumen CMS, its digital-signage content management product. Adonmo publishes a small first-party OpenAPI 3.0.0 contract, "Adonmo API", from a Flasgger-backed Swagger UI on its production API host.
+finops:
+- has_sources: true
+  method: derived
+  name: Adonmo Finops
+  primary_unit: ''
+  service_category: ''
+  slug: adonmoprivatelimited-finops
+  template: true
 image: https://adonmo.com/icon-512.png
 layout: provider
 modified: '2026-09-07'
@@ -167,15 +199,15 @@ overview: 'Adonmo publishes 1 API contract indexed on the [APIs.io](https://apis
   The Adonmo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Adonmo''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
+  Adonmo''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
 plans:
-- name: Adonmoprivatelimited Plans Pricing
+- name: Adonmo Plans Pricing
   plan_count: 1
   slug: adonmoprivatelimited-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Adonmoprivatelimited Rate Limits
+  name: Adonmo Rate Limits
   slug: adonmoprivatelimited-rate-limits
 rules:
 - authorship: generated
@@ -192,9 +224,20 @@ rules:
   slug: adonmoprivatelimited-rules
 score:
   band: developing
-  composite: 39.9
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 40.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.61
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -202,12 +245,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 34.9
+    contract_quality: 38.0
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -215,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 39.9
+  previous_composite: 40.6
   provenance:
     conformance: derived
     contracts:
@@ -230,9 +273,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -241,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/adonmoprivatelimited/adonmoprivatelimited-2026-10-11T092832.png
 security:
 - kind: authentication
-  name: Adonmoprivatelimited Authentication
+  name: Adonmo Authentication
   slug: adonmoprivatelimited-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adonmoprivatelimited Domain Security
+  name: Adonmo Domain Security
   slug: adonmoprivatelimited-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

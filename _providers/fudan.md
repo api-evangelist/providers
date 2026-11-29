@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Fudan's SAML 2.0 identity provider, entityID https://idpfudan.fudan.edu.cn/idp/shibboleth, asserting scope fudan.edu.cn. It is registered with CARSI, China's education federation, and interfederated i
@@ -53,6 +57,7 @@ apis:
   slug: fudan-authorization-api
 - baseURL: https://id.fudan.edu.cn/idp
   baseurl_source: declared
+  conformant_ops: 1
   description: Machine-readable metadata about the provider.
   name: Fudan University Discovery API
   slug: fudan-discovery-api
@@ -177,15 +182,15 @@ description: 'Fudan University is a public research university in Shanghai, Chin
   its JSON backend answers, but it is undocumented, session-bound, and returns application-level refusals with HTTP 200. There is no developer portal, no public API key programme, no OAI-PMH, no open data portal, no robots.txt and no llms.txt on the main site, and the official GitHub organisation has zero public repositories — the university''s public code lives instead in departmental lab organisations.'
 examples:
 - key_count: 1
-  name: Fudan Idp Jwks
+  name: Fudan University Idp Jwks
   slug: fudan-idp-jwks
 - key_count: 13
-  name: Fudan Openid Configuration
+  name: Fudan University Openid Configuration
   slug: fudan-openid-configuration
 finops:
 - has_sources: true
   method: generated
-  name: Fudan Finops
+  name: Fudan University Finops
   primary_unit: ''
   service_category: Education
   slug: fudan-finops
@@ -213,13 +218,13 @@ overview: 'Fudan University publishes 1 API contract indexed on the [APIs.io](ht
 
   Fudan University''s developer surface includes support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Fudan Plans Pricing
+- name: Fudan University Plans Pricing
   plan_count: 2
   slug: fudan-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Fudan Rate Limits
+  name: Fudan University Rate Limits
   slug: fudan-rate-limits
 rules:
 - authorship: generated
@@ -235,13 +240,30 @@ rules:
     warn: 1
   slug: fudan-rules
 scopes:
-- name: Fudan Scopes
+- name: Fudan University Scopes
   scope_count: 1
   slug: fudan-scopes
   summary_line: 1 scope
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 18.4
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 22.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.4
   coverage:
     artifact_dirs: 22
     catalog_earned: 51.3
@@ -251,12 +273,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 17.4
-    contract_quality: 25.6
+    contract_quality: 28.3
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +286,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 22.8
+  previous_composite: 23.4
   provenance:
     conformance: derived
     contracts:
@@ -278,8 +300,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -287,15 +309,15 @@ score:
 screenshot: https://apis.io/screenshots/fudan/fudan-2026-06-20T181623.png
 security:
 - kind: authentication
-  name: Fudan Authentication
+  name: Fudan University Authentication
   slug: fudan-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fudan Domain Security
+  name: Fudan University Domain Security
   slug: fudan-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Fudan Vulnerability Disclosure
+  name: Fudan University Vulnerability Disclosure
   slug: fudan-vulnerability-disclosure
   summary_line: no policy recorded
 slug: fudan

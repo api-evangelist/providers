@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.blacksmith.sh
@@ -134,12 +138,17 @@ common:
   title: ''
   type: Blog
   url: https://www.blacksmith.sh/blog
+- group: other
+  href: https://artifacts.apis.io/blacksmith-sh/compliance/blacksmith-sh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/blacksmith-sh-compliance.yml
 created: '2026-06-20'
 description: Blacksmith runs your GitHub Actions up to 2x faster at half the cost on a fleet of modern gaming-CPU bare metal, booting ephemeral Firecracker microVMs in under three seconds. It is a drop-in replacement integrated as a GitHub App and selected via runs-on runner tags, with a co-located CI cache, 40x faster Docker layer caching, sticky disks, an observability dashboard, and a Testbox CLI. Blacksmith does not publish a general-purpose public REST API - integration is GitHub-App, YAML runner-tag, and GitHub Actions based.
 finops:
 - has_sources: true
   method: generated
-  name: Blacksmith Sh Finops
+  name: Blacksmith Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: blacksmith-sh-finops
@@ -150,51 +159,63 @@ modified: '2026-06-20'
 name: Blacksmith
 nav: Providers
 network: true
-overview: 'Blacksmith publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including GitHub Actions Runners, Docker Builds, Cache, and 2 more. Tagged areas include CI/CD, GitHub Actions, Runners, Caching, and Docker.
+overview: 'Blacksmith publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including GitHub Actions Runners, Docker Builds, Cache, and 2 more. Tagged areas include CI/CD, GitHub Actions, Runners, Caching, and Docker.
 
 
-  Blacksmith''s developer surface includes authentication, documentation, developer console, status page, engineering blog, and 9 more developer resources.'
+  Blacksmith''s developer surface includes authentication, documentation, developer console, status page, engineering blog, and 10 more developer resources.'
 plans:
-- name: Blacksmith Sh Plans Pricing
+- name: Blacksmith Plans Pricing
   plan_count: 4
   slug: blacksmith-sh-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Blacksmith Sh Rate Limits
+  name: Blacksmith Rate Limits
   slug: blacksmith-sh-rate-limits
 scopes:
-- name: Blacksmith Sh Scopes
+- name: Blacksmith Scopes
   scope_count: 0
   slug: blacksmith-sh-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.5
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 28.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.58
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 32.1
+    contract_quality: 35.8
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 27.1
+    operational_transparency: 16.7
+  previous_composite: 29.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,15 +224,15 @@ score:
 screenshot: https://apis.io/screenshots/blacksmith-sh/blacksmith-sh-2026-06-20T173338.png
 security:
 - kind: authentication
-  name: Blacksmith Sh Authentication
+  name: Blacksmith Authentication
   slug: blacksmith-sh-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Blacksmith Sh Domain Security
+  name: Blacksmith Domain Security
   slug: blacksmith-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Blacksmith Sh Trust Center
+  name: Blacksmith Trust Center
   slug: blacksmith-sh-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: blacksmith-sh

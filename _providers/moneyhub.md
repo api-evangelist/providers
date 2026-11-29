@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -58,101 +62,343 @@ apis:
   baseurl_source: declared
   description: The accounts API from Moneyhub — 6 operation(s) for accounts.
   name: Moneyhub Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List a user's accounts with full data
+    question: What bank, card and investment accounts does a user have connected, with their transaction data?
+  - id: postAccounts
+    intent: Add a manual account for a user
+    question: How do I add a manually tracked account, like a property or pension, for a user?
+  - id: getAccountsList
+    intent: List accounts without extra data
+    question: Is there a lighter call that lists a user's accounts without the additional data?
+  - id: getAccountsByAccountId
+    intent: Get one account
+    question: What are the details and current balance of a single account?
+  - id: patchAccountsByAccountId
+    intent: Rename or edit an account
+    question: How do I rename an account or change its provider name?
+  - id: deleteAccountsByAccountId
+    intent: Delete a manually created account
+    question: Can I delete an account I added manually?
+  - id: getAccountsByAccountIdBalances
+    intent: Get an account's balance history
+    question: How has an account's balance changed over time?
+  - id: postAccountsByAccountIdBalances
+    intent: Record a new account balance
+    question: How do I update the value of a manual account on a given date?
+  phrasing_ops: 10
   slug: moneyhub-accounts-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The affordability API from Moneyhub — 5 operation(s) for affordability.
   name: Moneyhub Affordability API
+  phrasing_intents:
+  - id: getAffordability
+    intent: List affordability reports
+    question: Which affordability calculations exist for a user?
+  - id: postAffordability
+    intent: Run an affordability calculation
+    question: How do I check whether a user can afford a commitment based on their data?
+  - id: getAffordabilityConfidence
+    intent: Get affordability confidence
+    question: How confident is the affordability result given the user's connected accounts and data?
+  - id: getAffordabilityByReportId
+    intent: Get an affordability report
+    question: Can I fetch the result of an affordability calculation I already ran?
+  - id: getAffordabilityIncome
+    intent: List affordability income reports
+    question: Which income-only affordability reports exist for a user?
+  - id: postAffordabilityIncome
+    intent: Run an income calculation
+    question: How do I verify a user's income from their transactions?
+  - id: getAffordabilityIncomeByReportId
+    intent: Get an income calculation report
+    question: Can I fetch the result of an income calculation I already requested?
+  phrasing_ops: 7
   slug: moneyhub-affordability-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The beneficiaries API from Moneyhub — 2 operation(s) for beneficiaries.
   name: Moneyhub Beneficiaries API
+  phrasing_intents:
+  - id: getBeneficiaries
+    intent: List payees a user has set up
+    question: Who has a user saved as beneficiaries at their bank?
+  - id: getBeneficiariesByBeneficiaryId
+    intent: Get one beneficiary
+    question: What details are held for a single beneficiary?
+  phrasing_ops: 2
   slug: moneyhub-beneficiaries-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The categories API from Moneyhub — 3 operation(s) for categories.
   name: Moneyhub Categories API
+  phrasing_intents:
+  - id: getCategories
+    intent: List spending categories
+    question: Which categories can transactions be assigned to?
+  - id: postCategories
+    intent: Create a custom category
+    question: How do I add my own transaction category?
+  - id: getCategoriesByCategoryId
+    intent: Get one category
+    question: What is a specific category's name and group?
+  - id: getCategoryGroups
+    intent: List category groups
+    question: What groups are categories organised into?
+  phrasing_ops: 4
   slug: moneyhub-categories-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The categorise transactions API from Moneyhub — 1 operation(s) for categorise transactions.
   name: Moneyhub categorise transactions API
+  phrasing_intents:
+  - id: postCategoriseTransactions
+    intent: Categorise a batch of transactions
+    question: Can I categorise transactions from my own data without storing them?
+  phrasing_ops: 1
   slug: moneyhub-categorise-transactions-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The counterparties API from Moneyhub — 2 operation(s) for counterparties.
   name: Moneyhub Counterparties API
+  phrasing_intents:
+  - id: getAccountsByAccountIdCounterparties
+    intent: List an account's counterparties (deprecated)
+    question: Who does a specific account pay or receive money from?
+  - id: getGlobalCounterparties
+    intent: List global counterparties
+    question: What well-known merchants and companies are recognised as counterparties?
+  phrasing_ops: 2
   slug: moneyhub-counterparties-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The holdings API from Moneyhub — 3 operation(s) for holdings.
   name: Moneyhub Holdings API
+  phrasing_intents:
+  - id: getAccountsByAccountIdHoldings
+    intent: List an investment account's holdings
+    question: What investments are held in an account?
+  - id: getAccountsByAccountIdHoldingsByHoldingId
+    intent: Get one holding with ISIN matches
+    question: Can I look up a single holding and its matched ISIN codes?
+  - id: getAccountsByAccountIdHoldingsWithMatches
+    intent: List holdings with matched ISINs
+    question: Which ISIN codes match each holding in an account?
+  phrasing_ops: 3
   slug: moneyhub-holdings-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The notification thresholds API from Moneyhub — 2 operation(s) for notification thresholds.
   name: Moneyhub notification thresholds API
+  phrasing_intents:
+  - id: getAccountsByAccountIdNotificationThresholds
+    intent: List an account's balance alerts
+    question: Which balance alerts are set on an account?
+  - id: postAccountsByAccountIdNotificationThresholds
+    intent: Add a balance alert to an account
+    question: How do I get alerted when an account balance crosses a value?
+  - id: patchAccountsByAccountIdNotificationThresholdsByThresholdId
+    intent: Change a balance alert
+    question: Can I change the value of an existing alert threshold?
+  - id: deleteAccountsByAccountIdNotificationThresholdsByThresholdId
+    intent: Remove a balance alert
+    question: How do I delete a notification threshold I no longer need?
+  phrasing_ops: 4
   slug: moneyhub-notification-thresholds-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The projects API from Moneyhub — 2 operation(s) for projects.
   name: Moneyhub Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List a user's projects
+    question: Which projects has a user set up to group transactions?
+  - id: postProjects
+    intent: Create a project
+    question: How do I create a project to track spending, like a renovation?
+  - id: getProjectsByProjectId
+    intent: Get one project
+    question: What are the details of a specific project?
+  - id: patchProjectsByProjectId
+    intent: Update or archive a project
+    question: Can I archive a project instead of deleting it?
+  - id: deleteProjectsByProjectId
+    intent: Delete a project
+    question: How do I delete a project I created?
+  phrasing_ops: 5
   slug: moneyhub-projects-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The regular transactions API from Moneyhub — 2 operation(s) for regular transactions.
   name: Moneyhub regular transactions API
+  phrasing_intents:
+  - id: getRegularTransactions
+    intent: List regular transactions
+    question: Which recurring bills and incomes have been detected for a user?
+  - id: postRegularTransactionsByAccountIdDetect
+    intent: Detect regular transactions on an account
+    question: How do I trigger detection of recurring payments on an account?
+  phrasing_ops: 2
   slug: moneyhub-regular-transactions-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The rental records API from Moneyhub — 2 operation(s) for rental records.
   name: Moneyhub rental records API
+  phrasing_intents:
+  - id: getRentalRecords
+    intent: Get the user's rental record
+    question: Does a user already have a rental recognition record?
+  - id: postRentalRecords
+    intent: Create a rental recognition record
+    question: How do I register a tenant's rent payments for recognition?
+  - id: deleteRentalRecordsByRentalId
+    intent: Delete a rental record
+    question: How do I remove a user's rental recognition record?
+  phrasing_ops: 3
   slug: moneyhub-rental-records-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The savings goals API from Moneyhub — 2 operation(s) for savings goals.
   name: Moneyhub savings goals API
+  phrasing_intents:
+  - id: getSavingsGoals
+    intent: List savings goals
+    question: What savings goals has a user set?
+  - id: postSavingsGoals
+    intent: Create a savings goal
+    question: How do I set a target to save for, tied to certain accounts?
+  - id: getSavingsGoalsByGoalId
+    intent: Get one savings goal
+    question: How close is a user to a specific savings goal?
+  - id: patchSavingsGoalsByGoalId
+    intent: Update a savings goal
+    question: Can I change the target amount or date of a savings goal?
+  - id: deleteSavingsGoalsByGoalId
+    intent: Delete a savings goal
+    question: How do I remove a savings goal I've abandoned?
+  phrasing_ops: 5
   slug: moneyhub-savings-goals-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The spending analysis API from Moneyhub — 1 operation(s) for spending analysis.
   name: Moneyhub spending analysis API
+  phrasing_intents:
+  - id: postSpendingAnalysis
+    intent: Analyse spending by category
+    question: How much did a user spend in each category over a period?
+  phrasing_ops: 1
   slug: moneyhub-spending-analysis-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The spending goals API from Moneyhub — 2 operation(s) for spending goals.
   name: Moneyhub spending goals API
+  phrasing_intents:
+  - id: getSpendingGoals
+    intent: List spending goals
+    question: Which spending budgets has a user set?
+  - id: postSpendingGoals
+    intent: Set a spending budget for a category
+    question: How do I cap spending in a category each month?
+  - id: getSpendingGoalsByGoalId
+    intent: Get one spending goal
+    question: How much of a category budget has been used?
+  - id: patchSpendingGoalsByGoalId
+    intent: Change a spending budget
+    question: Can I change the amount of an existing spending budget?
+  - id: deleteSpendingGoalsByGoalId
+    intent: Delete a spending goal
+    question: How do I remove a spending budget?
+  phrasing_ops: 5
   slug: moneyhub-spending-goals-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The standard-financial-statements API from Moneyhub — 2 operation(s) for standard-financial-statements.
   name: Moneyhub Standard Financial Statements API
+  phrasing_intents:
+  - id: getStandardFinancialStatementsByReportId
+    intent: Get a standard financial statement
+    question: Can I fetch a standard financial statement I already generated?
+  - id: getStandardFinancialStatements
+    intent: List standard financial statements
+    question: Which standard financial statements exist for a user?
+  - id: postStandardFinancialStatements
+    intent: Generate a standard financial statement
+    question: How do I produce a standard financial statement of a user's income and outgoings?
+  phrasing_ops: 3
   slug: moneyhub-standard-financial-statements-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The standing orders API from Moneyhub — 1 operation(s) for standing orders.
   name: Moneyhub standing orders API
+  phrasing_intents:
+  - id: getAccountsByAccountIdStandingOrders
+    intent: List an account's standing orders
+    question: Which standing orders are set up on a bank account?
+  phrasing_ops: 1
   slug: moneyhub-standing-orders-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The statements API from Moneyhub — 1 operation(s) for statements.
   name: Moneyhub Statements API
+  phrasing_intents:
+  - id: getAccountsByAccountIdStatements
+    intent: List an account's statements
+    question: Where can I get the statements for a bank or card account?
+  phrasing_ops: 1
   slug: moneyhub-statements-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The sync API from Moneyhub — 1 operation(s) for sync.
   name: Moneyhub Sync API
+  phrasing_intents:
+  - id: postSyncByConnectionId
+    intent: Refresh a bank connection
+    question: How do I pull the latest data from a user's bank connection?
+  phrasing_ops: 1
   slug: moneyhub-sync-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The tax API from Moneyhub — 1 operation(s) for tax.
   name: Moneyhub Tax API
+  phrasing_intents:
+  - id: getTax
+    intent: Gather rental income data for SA105
+    question: Which transactions help answer the SA105 property section of a Self Assessment?
+  phrasing_ops: 1
   slug: moneyhub-tax-api
 - baseURL: https://api.moneyhub.co.uk/v2.0
   baseurl_source: declared
   description: The transactions API from Moneyhub — 9 operation(s) for transactions.
   name: Moneyhub Transactions API
+  phrasing_intents:
+  - id: getTransactions
+    intent: Search enriched transactions
+    question: Which of a user's transactions are categorised, between two dates?
+  - id: postTransactions
+    intent: Add a transaction manually
+    question: How do I add a transaction to a manual account?
+  - id: getTransactionsUnenriched
+    intent: List raw transactions without enrichment
+    question: Can I get transactions without the categorisation and enrichment data?
+  - id: getTransactionsByTransactionId
+    intent: Get one enriched transaction
+    question: What category and counterparty were assigned to one transaction?
+  - id: patchTransactionsByTransactionId
+    intent: Recategorise or edit a transaction
+    question: Can I change the category of a transaction?
+  - id: deleteTransactionsByTransactionId
+    intent: Delete a transaction
+    question: How do I delete a transaction?
+  - id: getTransactionsUnenrichedByTransactionId
+    intent: Get one raw transaction
+    question: Can I see a single transaction exactly as the bank sent it, without enrichment?
+  - id: postTransactionsCollection
+    intent: Add many transactions at once
+    question: How many transactions can I add in one bulk request?
+  phrasing_ops: 16
   slug: moneyhub-transactions-api
 artifact_total: 88
 asyncapis:
@@ -392,6 +638,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.moneyhub.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/moneyhub/terms/moneyhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moneyhub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moneyhub/privacy/moneyhub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moneyhub-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/moneyhub/deprecation/moneyhub-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/moneyhub-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moneyhub/compliance/moneyhub-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moneyhub-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/moneyhub/eligibility/moneyhub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moneyhub-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/moneyhub/data-license/moneyhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moneyhub-data-license.yml
 created: '2026-07-24'
 description: 'Moneyhub is a UK open banking and open finance platform, headquartered in London with offices in Bristol and Ljubljana, that lets banks, pension providers, wealth managers, insurers and fintechs embed account aggregation, transaction data enrichment, financial insight and account-to-account payment initiation into their own products. Regulated by the FCA as an Account Information Service Provider (AISP), Payment Initiation Service Provider (PISP) and Credit Information Services Provider (CISP), Moneyhub ships a genuinely API-first surface: a RESTful, Swagger/OpenAPI-documented Data & Intelligence API for AIS aggregation, enrichment and affordability, and an Open Banking Payments API that initiates instant Faster Payments over the UK''s Open Banking rails as a cheaper alternative to cards and direct debits. Authentication and payment consent run entirely through an OpenID Connect / OAuth2 identity layer at identity.moneyhub.co.uk, with client-credentials, authorization-code
   and jwt-bearer grants and fine-grained scopes for data and payment initiation.'
@@ -563,18 +839,18 @@ modified: '2026-10-06'
 name: Moneyhub
 nav: Providers
 network: true
-overview: 'Moneyhub publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Affordability API, Beneficiaries API, and 18 more. Tagged areas include Payments, United Kingdom, Open Banking, Open Finance, and Account-to-Account.
+overview: 'Moneyhub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Accounts API, Affordability API, Beneficiaries API, and 18 more. Tagged areas include Payments, United Kingdom, Open Banking, Open Finance, and Account-to-Account.
 
 
   The Moneyhub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Moneyhub''s developer surface includes pricing, engineering blog, authentication, sandbox, changelog, documentation, API reference, and 42 more developer resources.'
+  Moneyhub''s developer surface includes pricing, engineering blog, authentication, sandbox, changelog, documentation, API reference, and 48 more developer resources.'
 plans:
 - name: Moneyhub Plans Pricing
   plan_count: 0
   slug: moneyhub-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Moneyhub Rate Limits
@@ -599,22 +875,39 @@ scopes:
   summary_line: 108 scopes
 score:
   band: exemplar
-  composite: 69.8
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.86
+      facet: regulatory
+      mean: 20.4
+      score: 52.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.79
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 79.1
+    contract_quality: 80.1
     developer_ergonomics: 68.0
     discoverability: 73.2
-    operational_transparency: 73.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -623,7 +916,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 67.8
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -646,8 +939,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 52.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

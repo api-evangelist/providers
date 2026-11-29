@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 2
   human_in_the_loop: 0
   name: Karumi Agentic Access
-  operation_count: 9
+  operation_count: 11
   slug: karumi-agentic-access
-  summary_line: 9 operations
+  summary_line: 11 operations · 2 acting
 api_count: 1
 apis:
 - description: Hosted, remote MCP server that exposes a Karumi workspace to any MCP-compatible client. 37 published tools cover organizations, agents, sessions, transcripts (keyword and semantic search), leads, comp
@@ -100,11 +104,6 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/karumi-tool-crosswalk.yml
-- group: docs
-  href: https://artifacts.apis.io/karumi/openapi/_original/karumi-public-api-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/karumi-public-api-openapi.json
 - group: other
   href: https://artifacts.apis.io/karumi/overlays/karumi-public-api-overlay.yaml
   title: ''
@@ -218,6 +217,26 @@ common:
   title: ''
   type: Compliance
   url: https://trust.delve.co/karumi
+- group: commercial
+  href: https://artifacts.apis.io/karumi/terms/karumi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/karumi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/karumi/privacy/karumi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/karumi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/karumi/compliance/karumi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/karumi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/karumi/eligibility/karumi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/karumi-eligibility.yml
 created: '2026-07-17'
 description: Karumi is an agentic demo platform that delivers personalized, AI-powered product demonstrations during live video calls. Its AI agent runs live, interactive demos 24/7 across landing pages, in-app surfaces, and outbound email, adapting each demonstration to the prospect and navigating the product in-browser in real time. It supports multiple languages, logs transcripts, analysis, and next steps into the CRM, and targets B2B SaaS go-to-market teams looking to engage high-intent leads at peak interest instead of waiting days for a human demo. Karumi publishes a read-only Public API over session, transcript, insight, target and analytics data (OpenAPI 3.1.0, X-Api-Key auth) and a hosted, OAuth-protected MCP server exposing 37 tools for operating the platform from an MCP client. Karumi is a Y Combinator (Fall 2025) company founded by Pablo Omenaca (CEO) and Toni Lopez (CTO), both formerly of StackAI (YC W23).
 finops:
@@ -238,13 +257,13 @@ modified: '2026-09-16'
 name: Karumi
 nav: Providers
 network: true
-overview: 'Karumi publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Sessions API, Targets API, and 2 more. Tagged areas include Company, AI Agents, Product Demos, Sales Enablement, and Go-To-Market.
+overview: 'Karumi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Analytics API, Sessions API, Targets API, and 2 more. Tagged areas include Company, AI Agents, Product Demos, Sales Enablement, and Go-To-Market.
 
 
   The Karumi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Karumi''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Karumi''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Karumi Plans Pricing
   plan_count: 2
@@ -252,7 +271,7 @@ plans:
 - name: Karumi Price Estimates
   plan_count: 0
   slug: karumi-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Karumi Rate Limits
@@ -277,23 +296,40 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 44.8
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.13
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 77.7
     contract_governance: 18.2
-    contract_quality: 46.2
+    contract_quality: 52.5
     developer_ergonomics: 32.7
-    discoverability: 68.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 44.1
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +345,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

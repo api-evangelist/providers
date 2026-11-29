@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The FOX storefront's Universal Commerce Protocol service, transported over the Model Context Protocol at https://ridefox.com/api/ucp/mcp. Anonymous JSON-RPC; every tool call carries a UCP agent profil
@@ -162,6 +166,26 @@ common:
   title: ''
   type: Website
   url: https://ridefox.com
+- group: commercial
+  href: https://artifacts.apis.io/fox-factory-holding/terms/fox-factory-holding-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fox-factory-holding-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fox-factory-holding/eligibility/fox-factory-holding-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fox-factory-holding-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fox-factory-holding/ai-preferences/fox-factory-holding-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fox-factory-holding-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fox-factory-holding/data-license/fox-factory-holding-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fox-factory-holding-data-license.yml
 created: '2026-04-19'
 description: 'Fox Factory Holding Corp. (NASDAQ: FOXF) designs and manufactures performance ride dynamics products — FOX suspension for mountain bikes, trucks and powersports vehicles, plus Race Face and Easton Cycling components, Method Race Wheels, Tensor Tire and Marucci Sports. It runs no developer program and publishes no OpenAPI, but its direct-to-consumer storefronts do expose a real, callable agent surface: ridefox.com serves a live Model Context Protocol endpoint implementing the Universal Commerce Protocol (UCP 2026-08-25) at https://ridefox.com/api/ucp/mcp, answering an anonymous tools/list with 13 tools for catalog search, product lookup, cart lifecycle, checkout lifecycle and order retrieval. The store also publishes llms.txt and agents.md agent instructions, a UCP merchant profile, and OpenID Connect / OAuth 2.0 discovery documents for customer accounts. The same surface is served by the Race Face, Easton Cycling and Method Race Wheels storefronts.'
 finops:
@@ -185,12 +209,12 @@ network: true
 overview: 'Fox Factory Holding is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Suspension, Cycling, Power-Sports, Manufacturing, and E-Commerce.
 
 
-  Fox Factory Holding''s developer surface includes authentication, documentation, engineering blog, support, and 21 more developer resources.'
+  Fox Factory Holding''s developer surface includes authentication, documentation, engineering blog, support, and 25 more developer resources.'
 plans:
 - name: Fox Factory Holding Plans Pricing
   plan_count: 0
   slug: fox-factory-holding-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Fox Factory Holding Rate Limits
@@ -202,9 +226,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 26.2
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 24.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.84
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -212,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 26.2
+    operational_transparency: 23.8
+  previous_composite: 26.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -228,9 +263,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

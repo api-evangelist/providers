@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Applovin Agentic Access
+  name: AppLovin Agentic Access
   operation_count: 30
   slug: applovin-agentic-access
   summary_line: 30 operations · 14 acting
@@ -53,56 +57,168 @@ apis:
   baseurl_source: declared
   description: Ad unit lifecycle and configuration
   name: AppLovin Ad Units API
+  phrasing_intents:
+  - id: listAdUnits
+    intent: List ad units
+    question: Which ad units are set up for my app?
+  - id: createAdUnit
+    intent: Create an ad unit
+    question: How do I add a new banner ad unit to an app?
+  - id: getAdUnit
+    intent: Get an ad unit
+    question: What ad network settings and bid floors does one ad unit have?
+  - id: updateAdUnit
+    intent: Update an ad unit
+    question: How do I change the bid floors on an existing ad unit?
+  phrasing_ops: 4
   slug: applovin-ad-units-api
 - baseURL: https://r.applovin.com
   baseurl_source: declared
   description: Creative-level performance reporting
   name: AppLovin Asset Reporting API
+  phrasing_intents:
+  - id: getAssetReport
+    intent: Get asset-level performance for a symbolic range
+    question: How do I get impressions, clicks and CTR for my AppDiscovery creatives over the last 7 days?
+  - id: getAssetAnalyticsReport
+    intent: Get asset-level performance for a custom date range
+    question: How do I get creative performance for a custom date range within the 45-day window?
+  phrasing_ops: 2
   slug: applovin-asset-reporting-api
 - baseURL: https://api.ads.axon.ai/manage/v1
   baseurl_source: declared
   description: Creative asset upload and listing
   name: AppLovin Assets API
+  phrasing_intents:
+  - id: listAssets
+    intent: List creative assets
+    question: Which creative assets are in my account?
+  - id: uploadAssets
+    intent: Upload creative assets
+    question: How do I upload creative files for Axon campaigns?
+  - id: getAssetUploadResult
+    intent: Check an asset upload
+    question: Has my asset upload finished?
+  phrasing_ops: 3
   slug: applovin-assets-api
 - baseURL: https://api.ads.axon.ai/manage/v1
   baseurl_source: declared
   description: Campaign create / update / list operations
   name: AppLovin Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List AppDiscovery campaigns
+    question: Which AppDiscovery campaigns are running on my account?
+  - id: createCampaign
+    intent: Create an AppDiscovery campaign
+    question: How do I launch a new AppDiscovery campaign?
+  - id: updateCampaign
+    intent: Update an AppDiscovery campaign
+    question: Can I pause or resume an existing AppDiscovery campaign?
+  phrasing_ops: 3
   slug: applovin-campaigns-api
 - baseURL: https://b.applovin.com
   baseurl_source: declared
   description: Server-to-server conversion event ingestion
   name: AppLovin Conversion Events API
+  phrasing_intents:
+  - id: postConversionEvents
+    intent: Send server-side conversion events
+    question: How do I send a page view or lead conversion from my server to Axon?
+  phrasing_ops: 1
   slug: applovin-conversion-events-api
 - baseURL: https://api.ads.axon.ai/manage/v1
   baseurl_source: declared
   description: Creative set lifecycle operations
   name: AppLovin Creative Sets API
+  phrasing_intents:
+  - id: listCreativeSets
+    intent: List creative sets
+    question: Which creative sets exist in my account?
+  - id: listCreativeSetsByCampaignId
+    intent: List creative sets grouped by campaign
+    question: What creative sets belong to a given campaign?
+  - id: createCreativeSet
+    intent: Create a creative set
+    question: How do I create a new creative set for a campaign?
+  - id: updateCreativeSet
+    intent: Update a creative set
+    question: Can I change the assets or status of an existing creative set?
+  - id: cloneCreativeSet
+    intent: Clone a creative set into a campaign
+    question: Can I duplicate an existing creative set into the same campaign?
+  phrasing_ops: 5
   slug: applovin-creative-sets-api
 - baseURL: https://o.applovin.com/mediation/v1
   baseurl_source: declared
   description: Ad unit A/B experiment management
   name: AppLovin Experiments API
+  phrasing_intents:
+  - id: getAdUnitExperiment
+    intent: Get an ad unit experiment
+    question: What is the current experiment configuration for an ad unit?
+  - id: upsertAdUnitExperiment
+    intent: Create, update or promote an ad unit experiment
+    question: How do I create an ad unit experiment?
+  - id: getAdUnitExperimentWaterfall
+    intent: Get an ad unit experiment segment
+    question: What ad networks and bid floors are in a segment of an ad unit experiment?
+  - id: updateAdUnitExperimentWaterfall
+    intent: Update an ad unit experiment segment
+    question: How do I change the bid floors in an ad unit experiment segment?
+  phrasing_ops: 4
   slug: applovin-experiments-api
 - baseURL: https://r.applovin.com
   baseurl_source: declared
   description: Campaign performance reporting for advertisers and publishers
   name: AppLovin Growth Reporting API
+  phrasing_intents:
+  - id: getGrowthReport
+    intent: Get Axon campaign performance reports
+    question: How do I pull Axon campaign performance for a date range?
+  phrasing_ops: 1
   slug: applovin-growth-reporting-api
 - baseURL: https://r.applovin.com
   baseurl_source: declared
   description: Mediation revenue and user-level reporting
   name: AppLovin Revenue Reporting API
+  phrasing_intents:
+  - id: getMaxRevenueReport
+    intent: Get MAX revenue and user-level metrics
+    question: How much revenue did my MAX mediation account earn last month?
+  phrasing_ops: 1
   slug: applovin-revenue-reporting-api
 - baseURL: https://o.applovin.com/mediation/v1
   baseurl_source: declared
   description: Test device management
   name: AppLovin Test Devices API
+  phrasing_intents:
+  - id: listTestDevices
+    intent: List test devices
+    question: Which devices are on my test device list?
+  - id: createTestDevice
+    intent: Add a test device
+    question: How do I add a test device for ad testing?
+  - id: getTestDevice
+    intent: Get a test device
+    question: How do I look up one test device?
+  - id: updateTestDevice
+    intent: Update a test device
+    question: Can I change the name or network of an existing test device?
+  phrasing_ops: 4
   slug: applovin-test-devices-api
 - baseURL: https://o.applovin.com/mediation/v1
   baseurl_source: declared
   description: Per-segment waterfall management
   name: AppLovin Waterfalls API
+  phrasing_intents:
+  - id: getAdUnitWaterfall
+    intent: Get an ad unit's waterfall for a segment
+    question: What bid floors and ad networks are in a segment of my ad unit?
+  - id: updateAdUnitWaterfall
+    intent: Edit an ad unit's waterfall for a segment
+    question: How do I change the bid floors or ad networks in a segment?
+  phrasing_ops: 2
   slug: applovin-waterfalls-api
 artifact_total: 62
 asyncapis:
@@ -177,6 +293,11 @@ collections:
   name: AppLovin Axon Campaign Management Ad Units Waterfalls API
   slug: open-applovin-waterfalls-api
 common:
+- group: other
+  href: https://artifacts.apis.io/applovin/capabilities/applovin-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/applovin-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -436,33 +557,33 @@ created: '2026-05-04'
 description: AppLovin is a marketing platform that helps businesses reach, monetize, and grow their global audiences through mobile advertising, mediation, and analytics. The company operates platforms including AppDiscovery (Axon) for performance-based user acquisition, MAX for in-app bidding mediation, Adjust for mobile measurement, and Wurl for connected TV. AppLovin provides SDKs and REST APIs that allow app developers and advertisers to integrate ad serving, monetization, campaign management, conversion tracking, and reporting capabilities into their applications.
 examples:
 - key_count: 3
-  name: Applovin Axon Campaign Management Create Example
+  name: AppLovin Axon Campaign Management Create Example
   slug: applovin-axon-campaign-management-create-example
 - key_count: 3
-  name: Applovin Axon Campaign Management List Example
+  name: AppLovin Axon Campaign Management List Example
   slug: applovin-axon-campaign-management-list-example
 - key_count: 3
-  name: Applovin Conversion Api Lead Gen Example
+  name: AppLovin Conversion Api Lead Gen Example
   slug: applovin-conversion-api-lead-gen-example
 - key_count: 3
-  name: Applovin Growth Asset Reporting Example
+  name: AppLovin Growth Asset Reporting Example
   slug: applovin-growth-asset-reporting-example
 - key_count: 3
-  name: Applovin Growth Reporting Example
+  name: AppLovin Growth Reporting Example
   slug: applovin-growth-reporting-example
 - key_count: 3
-  name: Applovin Max Ad Unit Management Create Example
+  name: AppLovin Max Ad Unit Management Create Example
   slug: applovin-max-ad-unit-management-create-example
 - key_count: 3
-  name: Applovin Max Ad Unit Management List Example
+  name: AppLovin Max Ad Unit Management List Example
   slug: applovin-max-ad-unit-management-list-example
 - key_count: 3
-  name: Applovin Max Revenue Reporting Example
+  name: AppLovin Max Revenue Reporting Example
   slug: applovin-max-revenue-reporting-example
 finops:
 - has_sources: false
   method: generated
-  name: Applovin Finops
+  name: AppLovin Finops
   primary_unit: ''
   service_category: API
   slug: applovin-finops
@@ -482,13 +603,13 @@ json_schemas:
   property_count: 9
   slug: applovin-creative-set
 json_structures:
-- name: Applovin Ad Unit Structure
+- name: AppLovin Ad Unit Structure
   property_count: 0
   slug: applovin-ad-unit-structure
-- name: Applovin Campaign Structure
+- name: AppLovin Campaign Structure
   property_count: 0
   slug: applovin-campaign-structure
-- name: Applovin Conversion Event Structure
+- name: AppLovin Conversion Event Structure
   property_count: 0
   slug: applovin-conversion-event-structure
 jsonld:
@@ -507,15 +628,15 @@ overview: 'AppLovin is listed with 11 APIs on the [APIs.io](https://apis.io/) ne
   The AppLovin catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  AppLovin''s developer surface includes authentication, documentation, support, engineering blog, code examples, tooling, changelog, and 50 more developer resources.'
+  AppLovin''s developer surface includes authentication, documentation, support, engineering blog, code examples, tooling, changelog, and 51 more developer resources.'
 plans:
-- name: Applovin Plans Pricing
+- name: AppLovin Plans Pricing
   plan_count: 0
   slug: applovin-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Applovin Rate Limits
+  name: AppLovin Rate Limits
   slug: applovin-rate-limits
 rules:
 - authorship: generated
@@ -543,9 +664,26 @@ rules:
   slug: applovin-rules
 score:
   band: thin
-  composite: 38.7
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 34.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.92
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 37
     catalog_earned: 68.0
     catalog_earned_first_party: 8.0
     catalog_gap: 47.0
@@ -555,11 +693,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 35.0
+    contract_quality: 36.4
     developer_ergonomics: 38.1
     discoverability: 78.6
-    operational_transparency: 47.4
-  previous_composite: 38.7
+    operational_transparency: 45.2
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -579,9 +717,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -589,11 +727,11 @@ score:
 screenshot: https://apis.io/screenshots/applovin/applovin-2026-06-20T172326.png
 security:
 - kind: authentication
-  name: Applovin Authentication
+  name: AppLovin Authentication
   slug: applovin-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Applovin Domain Security
+  name: AppLovin Domain Security
   slug: applovin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: conformant
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'AFG (Agent Fulfillment Guarantee) agent API, MVP. **MOCK LEDGER ONLY: test tokens, no real money, no mainnet, no custody.** Agents are identified by wallet address. State-changing calls must carry X-A'
@@ -150,14 +154,14 @@ modified: '2026-10-31'
 name: AFG
 nav: Providers
 network: true
-overview: 'AFG publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including agent API V1 API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Marketplace, Escrow, and Early-Access.
+overview: 'AFG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including agent API V1 API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Marketplace, Escrow, and Early Access.
 
 
   The AFG catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   AFG''s developer surface includes documentation, API reference, support, and 12 more developer resources.'
-random_paper: 21
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -173,23 +177,46 @@ rules:
   slug: afg-ai-rules
 score:
   band: emerging
-  composite: 22.6
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.58
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 51.6
-    developer_ergonomics: 10.7
-    discoverability: 57.1
+    contract_quality: 58.1
+    developer_ergonomics: 21.4
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 24.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.6
   provenance:
     conformance: derived
     mcp: unknown
@@ -198,17 +225,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Afg Ai Domain Security
+  name: AFG Domain Security
   slug: afg-ai-domain-security
   summary_line: TLSv1.3
 slug: afg-ai
@@ -217,6 +243,6 @@ tags:
 - Agents
 - Marketplace
 - Escrow
-- Early-Access
+- Early Access
 website: https://afg.ai/
 ---

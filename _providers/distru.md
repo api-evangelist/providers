@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,18 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 99
   human_in_the_loop: 0
   name: Distru Agentic Access
-  operation_count: 50
+  operation_count: 236
   slug: distru-agentic-access
-  summary_line: 50 operations · 16 acting
-api_count: 2
+  summary_line: 236 operations · 99 acting
+api_count: 1
 apis:
 - baseURL: https://app.distru.com/public/v1
   baseurl_source: declared
@@ -67,8 +71,8 @@ apis:
   description: The Contacts API from Distru — 2 operation(s) for contacts.
   name: Distru Contacts API
   slug: distru-contacts-api
-- baseURL: https://app.distru.com/public/v1
-  baseurl_source: declared
+- baseURL: https://app.distru.com
+  baseurl_source: contract
   description: The Inventory API from Distru — 1 operation(s) for inventory.
   name: Distru Inventory API
   slug: distru-inventory-api
@@ -132,6 +136,26 @@ apis:
   description: The Vehicles API from Distru — 1 operation(s) for vehicles.
   name: Distru Vehicles API
   slug: distru-vehicles-api
+- baseURL: https://app.distru.com/public/v1
+  baseurl_source: declared
+  description: The Custom Fields API from Distru — 2 operation(s) for custom fields.
+  name: Distru Custom Fields API
+  slug: distru-custom-fields-api
+- baseURL: https://app.distru.com/public/v1
+  baseurl_source: declared
+  description: The File Attachments API from Distru — 1 operation(s) for file attachments.
+  name: Distru File Attachments API
+  slug: distru-file-attachments-api
+- baseURL: https://app.distru.com/public/v1
+  baseurl_source: declared
+  description: The Payment Methods API from Distru — 2 operation(s) for payment methods.
+  name: Distru Payment Methods API
+  slug: distru-payment-methods-api
+- baseURL: https://app.distru.com/public/v1
+  baseurl_source: declared
+  description: The Test Results API from Distru — 1 operation(s) for test results.
+  name: Distru Test Results API
+  slug: distru-test-results-api
 - baseURL: https://app.distru.com
   baseurl_source: declared
   description: The Assembly API from Distru — 5 operation(s) for assembly.
@@ -417,16 +441,6 @@ apis:
   description: The Custom Field API from Distru — 2 operation(s) for custom field.
   name: Distru Custom Field API
   slug: distru-custom-field-api
-- baseURL: https://app.distru.com/public/v1
-  baseurl_source: declared
-  description: The Custom Fields API from Distru — 2 operation(s) for custom fields.
-  name: Distru Custom Fields API
-  slug: distru-custom-fields-api
-- baseURL: https://app.distru.com/public/v1
-  baseurl_source: declared
-  description: The File Attachments API from Distru — 1 operation(s) for file attachments.
-  name: Distru File Attachments API
-  slug: distru-file-attachments-api
 - baseURL: https://app.distru.com
   baseurl_source: declared
   description: The Order Fulfillment API from Distru — 1 operation(s) for order fulfillment.
@@ -437,11 +451,6 @@ apis:
   description: The Payment Method API from Distru — 2 operation(s) for payment method.
   name: Distru Payment Method API
   slug: distru-payment-method-api
-- baseURL: https://app.distru.com/public/v1
-  baseurl_source: declared
-  description: The Payment Methods API from Distru — 2 operation(s) for payment methods.
-  name: Distru Payment Methods API
-  slug: distru-payment-methods-api
 - baseURL: https://app.distru.com
   baseurl_source: declared
   description: The Payment Term API from Distru — 1 operation(s) for payment term.
@@ -457,11 +466,6 @@ apis:
   description: The Product Group API from Distru — 2 operation(s) for product group.
   name: Distru Product Group API
   slug: distru-product-group-api
-- baseURL: https://app.distru.com/public/v1
-  baseurl_source: declared
-  description: The Test Results API from Distru — 1 operation(s) for test results.
-  name: Distru Test Results API
-  slug: distru-test-results-api
 artifact_total: 110
 collections:
 - collection_type: open
@@ -650,6 +654,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/distru-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/distru/terms/distru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/distru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/distru/privacy/distru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/distru-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/distru/eligibility/distru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/distru-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/distru/data-license/distru-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/distru-data-license.yml
 created: '2026-07-17'
 description: Distru is a cannabis-industry ERP and seed-to-sale platform that serves as the central operating hub for cultivators, processors and manufacturers, distributors, retailers and multi-state operators. It unifies inventory management with live Metrc and BioTrack compliance synchronization, order fulfillment, wholesale sales (DistruCommerce), invoicing, procurement and purchasing, warehouse management, production and assemblies with bills of materials and cost accounting, cultivation management, label printing, and certificate-of-analysis and test-result tracking. Distru also exposes a public REST API so operators can build custom integrations against products, inventory, orders, invoices, purchases, companies, contacts, batches, packages, strains, test results and more. The API uses Bearer API-key authentication generated inside the Distru app and returns JSON with cursor- style page[number]/page[size] pagination.
 image: https://cdn.prod.website-files.com/6352c27835e754635b10bba3/64efab164e5b7a73477d8993_api-docs.webp
@@ -658,14 +682,14 @@ modified: '2026-07-18'
 name: Distru
 nav: Providers
 network: true
-overview: 'Distru publishes 83 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assemblies API, Batches API, Companies API, and 80 more. Tagged areas include Company, Cannabis, ERP, Seed-to-Sale, and Inventory.
+overview: 'Distru publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 83 APIs, including Assemblies API, Batches API, Companies API, and 80 more. Tagged areas include Company, Cannabis, ERP, Seed-to-Sale, and Inventory.
 
 
   The Distru catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Distru''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 20 more developer resources.'
-random_paper: 19
+  Distru''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -681,23 +705,46 @@ rules:
   slug: distru-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 40.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.12
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 35.8
+    contract_quality: 39.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 42.5
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -713,9 +760,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

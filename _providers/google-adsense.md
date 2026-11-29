@@ -1,82 +1,121 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: high
+  label: Paid
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
-  - plans
+  - finops
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: true
+  try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
-    dry_run_mode: na
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: false
+    operation_distinctiveness: distinct
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: na
+    rate_limit_signal: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 11
   human_in_the_loop: 0
-  name: Google Adsense Agentic Access
-  operation_count: 5
+  name: Google AdSense Management Agentic Access
+  operation_count: 44
   slug: google-adsense-agentic-access
-  summary_line: 5 operations
-api_count: 1
+  summary_line: 44 operations · 11 acting
+api_count: 2
 apis:
 - baseURL: https://adsense.googleapis.com
   baseurl_source: declared
-  description: The Accounts API from Google AdSense Management — 1 operation(s) for accounts.
-  name: Google AdSense Management Accounts API
-  slug: google-adsense-accounts-api
-- baseURL: https://adsense.googleapis.com
+  description: The Adsense Adsense Accounts API from Google AdSense Management — 28 operation(s) for adsense adsense accounts.
+  name: Google AdSense Management Adsense Adsense Accounts API
+  phrasing_intents:
+  - id: adsense.accounts.list
+    intent: List AdSense accounts
+    question: Which AdSense accounts can I access?
+  - id: adsense.accounts.get
+    intent: Get an AdSense account
+    question: What information is stored for my AdSense account?
+  - id: adsense.accounts.getAdBlockingRecoveryTag
+    intent: Get an account's ad blocking recovery tag
+    question: How do I get the ad blocking recovery tag for an account?
+  - id: adsense.accounts.listChildAccounts
+    intent: List child accounts of an account
+    question: Which accounts are managed by a given AdSense account?
+  - id: adsense.accounts.sites.list
+    intent: List sites in an account
+    question: Which websites are linked to my AdSense account?
+  - id: adsense.accounts.sites.get
+    intent: Get a site in an account
+    question: What details are stored for one site in an account?
+  - id: adsense.accounts.reports.generateCsv
+    intent: Generate a CSV ad hoc report
+    question: Can I export an ad hoc AdSense report as CSV?
+  - id: adsense.accounts.reports.generate
+    intent: Generate an account report
+    question: How do I pull earnings and page report data for an AdSense account?
+  phrasing_ops: 33
+  slug: google-adsense-adsense-accounts-api
+- baseURL: https://adsenseplatform.googleapis.com
   baseurl_source: declared
-  description: The Adclients API from Google AdSense Management — 1 operation(s) for adclients.
-  name: Google AdSense Management Adclients API
-  slug: google-adsense-adclients-api
-- baseURL: https://adsense.googleapis.com
-  baseurl_source: declared
-  description: The Payments API from Google AdSense Management — 1 operation(s) for payments.
-  name: Google AdSense Management Payments API
-  slug: google-adsense-payments-api
-- baseURL: https://adsense.googleapis.com
-  baseurl_source: declared
-  description: The Reports:generate API from Google AdSense Management — 1 operation(s) for reports:generate.
-  name: Google AdSense Management Reports:generate API
-  slug: google-adsense-reports-generate-api
-- baseURL: https://adsense.googleapis.com
-  baseurl_source: declared
-  description: The Ad Units API from Google AdSense Management — 1 operation(s) for ad units.
-  name: Google AdSense Management Ad Units API
-  slug: google-adsense-ad-units-api
-artifact_total: 20
+  description: The Adsense Adsenseplatform Platforms API from Google AdSense Management — 8 operation(s) for adsense adsenseplatform platforms.
+  name: Google AdSense Management Adsense Adsenseplatform Platforms API
+  phrasing_intents:
+  - id: adsenseplatform.platforms.accounts.close
+    intent: Close a sub-account
+    question: How do I close a sub-account on the AdSense Platform?
+  - id: adsenseplatform.platforms.accounts.lookup
+    intent: Look up a sub-account by creation request
+    question: How do I find the AdSense account created from a partner account creation request?
+  - id: adsenseplatform.platforms.accounts.get
+    intent: Get a sub-account
+    question: What are the details of one sub-account?
+  - id: adsenseplatform.platforms.accounts.list
+    intent: List sub-accounts
+    question: Which sub-accounts exist under my platform account?
+  - id: adsenseplatform.platforms.accounts.create
+    intent: Create a sub-account
+    question: How do I create a new sub-account on the AdSense Platform?
+  - id: adsenseplatform.platforms.accounts.events.create
+    intent: Record an event on a partner account
+    question: How do I record a partner event on a created account?
+  - id: adsenseplatform.platforms.accounts.sites.create
+    intent: Create a site for a sub-account
+    question: How do I add a website to a sub-account?
+  - id: adsenseplatform.platforms.accounts.sites.list
+    intent: List sites for a sub-account
+    question: Which sites are linked to a sub-account?
+  phrasing_ops: 11
+  slug: google-adsense-adsenseplatform-platforms-api
+artifact_total: 19
 collections:
 - collection_type: open
   name: Google AdSense Management Accounts API
@@ -97,11 +136,114 @@ collections:
   name: Google AdSense Management API
   slug: open-openapi
 common:
-- group: commercial
-  href: https://artifacts.apis.io/google-adsense/plans/google-adsense-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/rules/google-adsense-rules.yml
   title: ''
-  type: Plans
-  url: plans/google-adsense-plans-pricing.yml
+  type: Spectral
+  url: rules/google-adsense-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/rules/google-adsense-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-adsense-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/json-ld/google-adsense-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-adsense-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-adsense/vocabulary/google-adsense-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-adsense-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/data-model/google-adsense-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-adsense-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-adsense/changelog/google-adsense-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-adsense-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/conventions/google-adsense-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-adsense-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/lifecycle/google-adsense-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-adsense-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/errors/google-adsense-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-adsense-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-adsense/conformance/google-adsense-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-adsense-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-adsense/llms/google-adsense-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-adsense-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-adsense/well-known/google-adsense-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-adsense-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-adsense/well-known/google-adsense-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-adsense-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-adsense/hosts/google-adsense-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-adsense-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-adsense/packages/google-adsense-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-adsense-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-adsense/packages/google-adsense-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-adsense-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.google.com/accounts/TOS
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S67443197:1794444103985253
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
 - group: operate
   href: https://artifacts.apis.io/google-adsense/rate-limits/google-adsense-rate-limits.yml
   title: ''
@@ -145,10 +287,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/googleads
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/google-adsense
 - group: start
   title: ''
   type: GettingStarted
@@ -167,32 +305,37 @@ description: The Google AdSense Management API allows publishers to access their
 finops:
 - has_sources: false
   method: generated
-  name: Google Adsense Finops
+  name: Google AdSense Management Finops
   primary_unit: request
   service_category: API
   slug: google-adsense-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-adsense.png
+jsonld:
+- class_count: 40
+  name: Google Adsense Context
+  property_count: 79
+  slug: google-adsense-context
 layout: provider
 modified: '2026-05-19'
 name: Google AdSense Management
 nav: Providers
 network: true
-overview: 'Google AdSense Management publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Adclients API, Payments API, and 2 more. Tagged areas include Ad Units, AdSense, Advertising, Monetization, and Publishers.
+overview: 'Google AdSense Management is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Adsense Adsense Accounts API and Adsense Adsenseplatform Platforms API. Tagged areas include Ad Units, AD Sense, Advertising, Monetization, and Publishers.
 
 
-  The Google AdSense Management catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google AdSense Management catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google AdSense Management''s developer surface includes authentication, getting-started guide, pricing, and 11 more developer resources.'
+  Google AdSense Management''s developer surface includes changelog, support, sandbox, documentation, authentication, getting-started guide, pricing, and 28 more developer resources.'
 plans:
-- name: Google Adsense Plans Pricing
-  plan_count: 3
+- name: Google AdSense Management Plans Pricing
+  plan_count: 0
   slug: google-adsense-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
-- limit_count: 5
-  name: Google Adsense Rate Limits
+- limit_count: 6
+  name: Google AdSense Management Rate Limits
   slug: google-adsense-rate-limits
 rules:
 - authorship: generated
@@ -206,68 +349,98 @@ rules:
     info: 2
     warn: 3
   slug: google-adsense-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 111
+  extends:
+  - spectral:oas
+  name: Google AdSense Management API Rules
+  rule_count: 70
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 6
+    warn: 8
+  slug: google-adsense-rules
 scopes:
-- name: Google Adsense Scopes
+- name: Google AdSense Management Scopes
   scope_count: 2
   slug: google-adsense-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 31.9
+  band: strong
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.61
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 51.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 63.4
+    artifact_dirs: 34
+    catalog_earned: 71.2
+    catalog_earned_first_party: 12.0
+    catalog_gap: 43.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
-    contract_governance: 9.8
-    contract_quality: 52.7
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 31.9
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 72.3
+    developer_ergonomics: 52.4
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 33.3
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/google-adsense/google-adsense-2026-06-20T182008.png
 security:
 - kind: authentication
-  name: Google Adsense Authentication
+  name: Google AdSense Management Authentication
   slug: google-adsense-authentication
-  summary_line: oauth2 · 1 scheme
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Adsense Domain Security
+  name: Google AdSense Management Domain Security
   slug: google-adsense-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Adsense Vulnerability Disclosure
+  name: Google AdSense Management Vulnerability Disclosure
   slug: google-adsense-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-adsense
 tags:
 - Ad Units
-- AdSense
+- AD Sense
 - Advertising
 - Monetization
 - Publishers

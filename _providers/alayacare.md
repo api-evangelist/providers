@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 211
-  human_in_the_loop: 9
-  name: Alayacare Agentic Access
-  operation_count: 437
+- acting_count: 215
+  human_in_the_loop: 1
+  name: AlayaCare Agentic Access
+  operation_count: 439
   slug: alayacare-agentic-access
-  summary_line: 437 operations · 211 acting · 9 human-in-the-loop
+  summary_line: 439 operations · 215 acting · 1 human-in-the-loop
 api_count: 15
 apis:
 - description: 'REST API for managing employee records including staff information, designations, departments, and employee-level attributes. Enables HR and workforce management integrations. Supports pagination and '
@@ -383,6 +387,7 @@ apis:
   slug: alayacare-offer-outbox-bundle-api
 - baseURL: https://[tenant].[environment].alayacare.[domain]/ext/api/v2/patients/
   baseurl_source: declared
+  conformant_ops: 0
   description: The offer status API from AlayaCare — 1 operation(s) for offer status.
   name: AlayaCare offer status API
   slug: alayacare-offer-status-api
@@ -979,19 +984,34 @@ common:
   title: ''
   type: FinOps
   url: finops/alayacare-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/alayacare/terms/alayacare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alayacare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alayacare/eligibility/alayacare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alayacare-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alayacare/data-license/alayacare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alayacare-data-license.yml
 created: '2026-06-13'
 description: AlayaCare is a cloud-based home and community care management platform providing REST APIs for managing client profiles, scheduling visits, documenting clinical care, processing billing and accounting, and tracking patient outcomes. The platform serves home care agencies, nursing registries, and government-funded community care programs globally. APIs cover clients, employees, scheduling, clinical records, tasks, forms, medications, accounting, and file management, with integration via REST and AWS SQS event streaming. AlayaCare also offers AlayaMarket, a staffing marketplace API for matching supply and demand organizations, and AlayaCare Residential for residential aged care settings.
 examples:
 - key_count: 9
-  name: Alayacare Medication Examples
+  name: AlayaCare Medication Examples
   slug: alayacare-medication-examples
 - key_count: 3
-  name: Alayacare Services Examples
+  name: AlayaCare Services Examples
   slug: alayacare-services-examples
 finops:
 - has_sources: false
   method: generated
-  name: Alayacare Finops
+  name: AlayaCare Finops
   primary_unit: ''
   service_category: ''
   slug: alayacare-finops
@@ -1041,21 +1061,21 @@ modified: '2026-06-13'
 name: AlayaCare
 nav: Providers
 network: true
-overview: 'AlayaCare publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including Tasks API, Forms API, Medication API, and 110 more. Tagged areas include Home Care, Community Care, Healthcare, Scheduling, and Clinical.
+overview: 'AlayaCare publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including Tasks API, Forms API, Medication API, and 110 more. Tagged areas include Home Care, Community Care, Healthcare, Scheduling, and Clinical.
 
 
   The AlayaCare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AlayaCare''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 10 more developer resources.'
+  AlayaCare''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 13 more developer resources.'
 plans:
-- name: Alayacare Plans Pricing
+- name: AlayaCare Plans Pricing
   plan_count: 4
   slug: alayacare-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Alayacare Rate Limits
+  name: AlayaCare Rate Limits
   slug: alayacare-rate-limits
 rules:
 - authorship: generated
@@ -1071,9 +1091,26 @@ rules:
   slug: alayacare-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 34.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.66
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 60.3
     catalog_earned_first_party: 0.0
     catalog_gap: 54.8
@@ -1081,13 +1118,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 56.0
+    contract_quality: 62.7
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 33.7
+    discoverability: 78.6
+    operational_transparency: 11.9
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1100,9 +1137,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1110,11 +1147,11 @@ score:
 screenshot: https://apis.io/screenshots/alayacare/alayacare-2026-06-20T171503.png
 security:
 - kind: authentication
-  name: Alayacare Authentication
+  name: AlayaCare Authentication
   slug: alayacare-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Alayacare Domain Security
+  name: AlayaCare Domain Security
   slug: alayacare-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: alayacare

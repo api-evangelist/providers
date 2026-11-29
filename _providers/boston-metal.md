@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,6 +102,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/boston-metal_stock/
+- group: commercial
+  href: https://artifacts.apis.io/boston-metal/terms/boston-metal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boston-metal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boston-metal/eligibility/boston-metal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boston-metal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boston-metal/ai-preferences/boston-metal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boston-metal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boston-metal/data-license/boston-metal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boston-metal-data-license.yml
 created: '2026-07-31'
 description: Boston Metal is an industrial metals and materials company founded in 2013 and headquartered in Woburn, Massachusetts, with a wholly owned subsidiary and commercial plant in Brazil. The company commercializes Molten Oxide Electrolysis (MOE), a one-step electrochemical process that uses clean electricity rather than fossil fuels to reduce iron ore into liquid metal, producing steel with no direct CO2 emissions, and to recover high-value critical metals such as niobium and tantalum from low-grade ore and mining waste. Boston Metal commissioned a multi-inert-anode industrial MOE cell at its Woburn facility and has raised over $500 million from investors including Tata Steel. Boston Metal is a physical process-technology and manufacturing company; it publishes no public developer API, SDK, OpenAPI definition, developer portal, or machine-readable contract of any kind. This profile captures its public web, corporate, and domain-security posture only.
 layout: provider
@@ -108,13 +132,24 @@ network: true
 overview: 'Boston Metal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Green Steel, Metals, Molten Oxide Electrolysis, and Critical Minerals.
 
 
-  Boston Metal''s developer surface includes product news and 13 more developer resources.'
-random_paper: 13
+  Boston Metal''s developer surface includes product news and 17 more developer resources.'
+random_paper: 15
 score:
   band: minimal
-  composite: 3.9
+  composite: 5.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 7.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.22
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -122,11 +157,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 52.7
+    discoverability: 53.6
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -135,15 +170,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 3.9
+  previous_composite: 5.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

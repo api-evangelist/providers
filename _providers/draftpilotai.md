@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -99,6 +103,11 @@ common:
   title: ''
   type: Blog
   url: https://draftpilot.substack.com
+- group: other
+  href: https://artifacts.apis.io/draftpilotai/compliance/draftpilotai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/draftpilotai-compliance.yml
 created: '2026-07-17'
 description: DraftPilot.ai is an AI-powered contract redlining product for in-house legal teams, delivered as a Microsoft Word add-in. It reviews and marks up contracts against a company's own playbooks in minutes, flagging issues and suggesting edits as tracked changes directly inside Word, with no CLM change required. DraftPilot can generate playbooks from template contracts or prior mark-ups, redraft clauses, and onboard in about three minutes. Founded in 2024 and based in London (Daniel Van Binsbergen, founder of Lexoo), the company is backed by 500 Global and was selected by Axiom to power its Tech+Talent AI contracting initiative. It maintains SOC 2 Type II and ISO 27001 certifications, AES-256 encryption at rest, TLS in transit, GDPR/UK GDPR compliance, and does not use customer data for model training. DraftPilot does not publish a public API, SDKs, or developer documentation; it is a productized legal-AI application.
 image: https://www.draftpilot.ai/open-graph/home.png
@@ -114,17 +123,28 @@ network: true
 overview: 'DraftPilot.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Tech, Contracts, and Contract Review.
 
 
-  DraftPilot.ai''s developer surface includes pricing, signup flow, support, engineering blog, and 9 more developer resources.'
+  DraftPilot.ai''s developer surface includes pricing, signup flow, support, engineering blog, and 10 more developer resources.'
 plans:
-- name: Draftpilotai Plans Pricing
+- name: DraftPilot.ai Plans Pricing
   plan_count: 2
   slug: draftpilotai-plans-pricing
-random_paper: 11
+random_paper: 9
 score:
   band: emerging
-  composite: 24.3
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 22.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.34
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -132,12 +152,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 51.7
-    operational_transparency: 7.9
+    discoverability: 58.3
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -146,7 +166,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 24.3
+  previous_composite: 22.3
   provenance:
     mcp: first-party
   regulatory:
@@ -154,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,11 +185,11 @@ score:
 screenshot: https://apis.io/screenshots/draftpilotai/draftpilotai-2026-07-25T212338.png
 security:
 - kind: domain-security
-  name: Draftpilotai Domain Security
+  name: DraftPilot.ai Domain Security
   slug: draftpilotai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Draftpilotai Trust Center
+  name: DraftPilot.ai Trust Center
   slug: draftpilotai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: draftpilotai

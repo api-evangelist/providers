@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Key-authenticated REST API (v1) to list, search (including Pro semantic search) and retrieve agent skills with their security grades, list categories, read key usage statistics, and scan a skill (ZIP,
@@ -58,6 +62,7 @@ apis:
   slug: skillsdirectory-com-categories-api
 - baseURL: https://www.skillsdirectory.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Registry API from Skills Directory — 2 operation(s) for registry.
   name: Skills Directory Registry API
   slug: skillsdirectory-com-registry-api
@@ -216,6 +221,31 @@ common:
   title: ''
   type: RobotsTxt
   url: https://www.skillsdirectory.com/robots.txt
+- group: commercial
+  href: https://artifacts.apis.io/skillsdirectory-com/terms/skillsdirectory-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skillsdirectory-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skillsdirectory-com/privacy/skillsdirectory-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skillsdirectory-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skillsdirectory-com/eligibility/skillsdirectory-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skillsdirectory-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/skillsdirectory-com/ai-preferences/skillsdirectory-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/skillsdirectory-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/skillsdirectory-com/data-license/skillsdirectory-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skillsdirectory-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -232,7 +262,7 @@ description: Skills Directory (skillsdirectory.com) is a security-first director
 finops:
 - has_sources: true
   method: derived
-  name: Skillsdirectory Com Finops
+  name: Skills Directory Finops
   primary_unit: subscription
   service_category: ''
   slug: skillsdirectory-com-finops
@@ -274,18 +304,18 @@ overview: 'Skills Directory is listed with 7 APIs on the [APIs.io](https://apis.
   The Skills Directory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Skills Directory''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 25 more developer resources.'
+  Skills Directory''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, and 30 more developer resources.'
 plans:
-- name: Skillsdirectory Com Plans Pricing
+- name: Skills Directory Plans Pricing
   plan_count: 3
   slug: skillsdirectory-com-plans-pricing
-- name: Skillsdirectory Com Price Estimates
+- name: Skills Directory Price Estimates
   plan_count: 0
   slug: skillsdirectory-com-price-estimates
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Skillsdirectory Com Rate Limits
+  name: Skills Directory Rate Limits
   slug: skillsdirectory-com-rate-limits
 rules:
 - authorship: generated
@@ -302,23 +332,40 @@ rules:
   slug: skillsdirectory-com-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.21
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 92.8
     catalog_earned_first_party: 24.0
     catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 25.6
-    developer_ergonomics: 32.1
+    contract_quality: 29.3
+    developer_ergonomics: 52.4
     discoverability: 80.0
-    operational_transparency: 39.5
-  previous_composite: 52.1
+    operational_transparency: 42.9
+  previous_composite: 52.2
   provenance:
     conformance: derived
     contracts:
@@ -332,25 +379,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/skillsdirectory-com/skillsdirectory-com-2026-11-03T143303.png
 security:
 - kind: authentication
-  name: Skillsdirectory Com Authentication
+  name: Skills Directory Authentication
   slug: skillsdirectory-com-authentication
   summary_line: apiKey/http-bearer · 2 schemes
 - kind: domain-security
-  name: Skillsdirectory Com Domain Security
+  name: Skills Directory Domain Security
   slug: skillsdirectory-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Skillsdirectory Com Vulnerability Disclosure
+  name: Skills Directory Vulnerability Disclosure
   slug: skillsdirectory-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: skillsdirectory-com

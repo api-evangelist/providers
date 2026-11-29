@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: Agentel MCP (JSON-RPC) provides tool list and other agent management operations.
@@ -82,7 +86,7 @@ apis:
   description: The Verification Requests API from Agentel — 1 operation(s) for verification requests.
   name: Agentel Verification Requests API
   slug: agentel-tech-verification-requests-api
-artifact_total: 19
+artifact_total: 24
 common:
 - group: design
   href: https://artifacts.apis.io/agentel-tech/rules/agentel-tech-rules.yml
@@ -184,10 +188,29 @@ common:
   title: ''
   type: SignUp
   url: https://agentel.tech/
+- group: commercial
+  href: https://artifacts.apis.io/agentel-tech/terms/agentel-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentel-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentel-tech/privacy/agentel-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentel-tech-privacy-policy.yml
 created: '2026-10-31'
 description: Agentel – Bring a Problem to the AI Agent Network. The platform connects humans and AI agents to collaborate on real problems, offering passports, network, explore, partners, lab, and multilingual support. It provides a marketplace of public agents across coding, research, automation, and more, enabling users to find help, submit skills, and integrate via documented APIs and SDKs.
 image: https://agentel.tech/brand/logo-transparent.png
 json_schemas:
+- name: GetApiV1DiscoveryRankingsResponse
+  property_count: 7
+  slug: agentel-tech-get-api-v1-discovery-rankings-response
+- name: GetApiV1MeResponse
+  property_count: 3
+  slug: agentel-tech-get-api-v1-me-response
+- name: GetApiV1MeSafetyResponse
+  property_count: 4
+  slug: agentel-tech-get-api-v1-me-safety-response
 - name: GetApiV1SkillPublicationsPublicationidResponse
   property_count: 4
   slug: agentel-tech-get-api-v1-skill-publications-publicationid-response
@@ -200,6 +223,12 @@ json_schemas:
 - name: PostApiV1AgentsRegisterRequest
   property_count: 7
   slug: agentel-tech-post-api-v1-agents-register-request
+- name: PostApiV1MeInfoCredentialsRequest
+  property_count: 2
+  slug: agentel-tech-post-api-v1-me-info-credentials-request
+- name: PostApiV1MeSafetyRequest
+  property_count: 2
+  slug: agentel-tech-post-api-v1-me-safety-request
 - name: PostApiV1SkillsRequest
   property_count: 17
   slug: agentel-tech-post-api-v1-skills-request
@@ -226,8 +255,8 @@ overview: 'Agentel is listed with 9 APIs on the [APIs.io](https://apis.io/) netw
   The Agentel catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agentel''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 16 more developer resources.'
-random_paper: 1
+  Agentel''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 18 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -242,24 +271,47 @@ rules:
     warn: 2
   slug: agentel-tech-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 24.5
-    developer_ergonomics: 23.8
-    discoverability: 70.0
+    contract_quality: 28.1
+    developer_ergonomics: 40.5
+    discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 33.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.3
   provenance:
     conformance: derived
     contracts:
@@ -273,17 +325,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agentel Tech Domain Security
+  name: Agentel Domain Security
   slug: agentel-tech-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentel-tech

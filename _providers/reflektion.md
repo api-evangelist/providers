@@ -19,7 +19,7 @@ name: Reflektion
 nav: Providers
 network: true
 overview: Reflektion is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company.
-random_paper: 19
+random_paper: 9
 slug: reflektion
 tags:
 - Company

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for the Ushur customer experience automation platform. Documented operations (per the official UshurNodeSDK) include logging in to a tenant instance, initiating campaign engagements with end '
@@ -112,6 +116,16 @@ common:
   title: ''
   type: Authentication
   url: authentication/ushur-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/ushur/privacy/ushur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ushur-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ushur/compliance/ushur-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ushur-compliance.yml
 created: '2026-07-17'
 description: Ushur is an agentic AI platform for customer experience automation (CXA) in regulated industries, including healthcare, insurance, and financial services. Enterprises use Ushur Studio, AI Agents, the Invisible App, intelligent document automation, and the platform's REST APIs and prebuilt integrations to automate end-to-end member, patient, and policyholder journeys across SMS, email, voice, and web channels, with HIPAA, HITRUST, SOC 2, and PCI DSS compliance built in.
 image: https://cdn.prod.website-files.com/66b170e39e75a071ecd6a1e1/69319b90541bfce5aeeadec3_Home%20OG.png
@@ -123,13 +137,24 @@ network: true
 overview: 'Ushur is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Customer Experience, Automation, and Healthcare.
 
 
-  Ushur''s developer surface includes engineering blog, documentation, support, authentication, and 11 more developer resources.'
-random_paper: 15
+  Ushur''s developer surface includes engineering blog, documentation, support, authentication, and 13 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 21.0
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 16.6
+      score: 16.4
+      weight: 0.15
+    base: 21.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.3
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -137,13 +162,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 21.0
+    operational_transparency: 4.8
+  previous_composite: 21.3
   provenance:
     conformance: first-party
   regulatory:
@@ -161,9 +186,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

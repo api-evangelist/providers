@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 54.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 7
   human_in_the_loop: 0
   name: Bluecore Agentic Access
-  operation_count: 9
+  operation_count: 11
   slug: bluecore-agentic-access
-  summary_line: 9 operations · 6 acting
+  summary_line: 11 operations · 7 acting
 api_count: 2
 apis:
 - baseURL: https://a.bluecore.com/api
@@ -81,13 +85,13 @@ apis:
 - description: Bluecore's event-ingestion API - POST shopper behaviour and identity events (viewed_product, search, add_to_cart, remove_from_cart, wishlist, purchase, customer_patch, identify, optin, unsubscribe, pl
   name: Bluecore Events API
   slug: bluecore-events-api
-- baseURL: https://a.bluecore.com/api
-  baseurl_source: declared
+- baseURL: https://api.bluecore.com/email
+  baseurl_source: contract
   description: The GET STATUS API from Bluecore — 1 operation(s) for get status.
   name: Bluecore GET STATUS API
   slug: bluecore-get-status-api
-- baseURL: https://a.bluecore.com/api
-  baseurl_source: declared
+- baseURL: https://api.bluecore.com/email
+  baseurl_source: contract
   description: The SEND EMAIL API from Bluecore — 1 operation(s) for send email.
   name: Bluecore SEND EMAIL API
   slug: bluecore-send-email-api
@@ -354,6 +358,31 @@ common:
   title: ''
   type: Website
   url: https://bluecore.com
+- group: commercial
+  href: https://artifacts.apis.io/bluecore/terms/bluecore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bluecore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bluecore/privacy/bluecore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bluecore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bluecore/eligibility/bluecore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bluecore-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bluecore/ai-preferences/bluecore-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bluecore-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bluecore/data-license/bluecore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bluecore-data-license.yml
 created: '2026-07-17'
 description: Bluecore is a retail marketing technology platform that unifies shopper identity, behavior, and product data into a customer data platform with 20+ predictive AI models, cross-channel experience orchestration (email, SMS, site, paid media), and AI shopping and marketing agents. Its public developer API (developers.bluecore.com) exposes OAuth 2.0 client-credentials authentication, Customer Profile management, eligibility (consent) management, and Communicate surfaces for transactional and direct-send messaging. Customers include Wayfair, Gap, J.Crew, Lenovo, CVS, and Fender. Backed by Norwest Venture Partners and Techstars. Bluecore's site announces it has been acquired by Insider One (https://www.bluecore.com/press/insider-one-acquires-bluecore/).
 finops:
@@ -424,18 +453,18 @@ modified: '2026-08-13'
 name: Bluecore
 nav: Providers
 network: true
-overview: 'Bluecore publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authn API, CampaignsAPIPublic API, Direct send API, and 6 more. Tagged areas include Company, Retail, Marketing, Customer Data Platform, and Personalization.
+overview: 'Bluecore publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authn API, CampaignsAPIPublic API, Direct send API, and 6 more. Tagged areas include Company, Retail, Marketing, Customer Data Platform, and Personalization.
 
 
   The Bluecore catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Bluecore''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 43 more developer resources.'
+  Bluecore''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 48 more developer resources.'
 plans:
 - name: Bluecore Plans Pricing
   plan_count: 0
   slug: bluecore-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 2
   name: Bluecore Rate Limits
@@ -460,23 +489,46 @@ scopes:
   summary_line: 7 scopes
 score:
   band: strong
-  composite: 60.8
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.91
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 70.6
+    contract_quality: 70.9
     developer_ergonomics: 58.9
-    discoverability: 74.1
-    operational_transparency: 57.9
-  previous_composite: 57.7
+    discoverability: 75.0
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -493,8 +545,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.5
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -181,6 +185,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/advantage-solutions/terms/advantage-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advantage-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advantage-solutions/privacy/advantage-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advantage-solutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advantage-solutions/eligibility/advantage-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advantage-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/advantage-solutions/ai-preferences/advantage-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/advantage-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/advantage-solutions/data-license/advantage-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advantage-solutions-data-license.yml
 created: '2026-05-04'
 description: Advantage Solutions is a leading provider of outsourced sales, marketing, merchandising, and business intelligence services to consumer goods manufacturers and retailers across North America. The company supports brand growth through retail execution, in-store demos, digital commerce enablement, and shopper insights, and publishes Advantage360 shopper and market research alongside the MRKT industry publication. Advantage Solutions does not operate a developer program, publish API documentation, or offer a commercial API product. The only machine-readable surface it serves is the standard WordPress REST API of its corporate site (youradv.com) and of MRKT (mrktblog.com), both of which return published content anonymously.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/advantage-solutions.png
@@ -195,12 +224,12 @@ overview: 'Advantage Solutions publishes 2 API contracts indexed on the [APIs.io
   The Advantage Solutions catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Advantage Solutions'' developer surface includes engineering blog, support, FAQ, authentication, and 23 more developer resources.'
+  Advantage Solutions'' developer surface includes engineering blog, support, FAQ, authentication, and 28 more developer resources.'
 plans:
 - name: Advantage Solutions Plans Pricing
   plan_count: 0
   slug: advantage-solutions-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Advantage Solutions Rate Limits
@@ -220,23 +249,40 @@ rules:
   slug: advantage-solutions-rules
 score:
   band: emerging
-  composite: 22.0
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.51
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 8.3
-    developer_ergonomics: 25.6
+    contract_quality: 9.9
+    developer_ergonomics: 30.4
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 23.0
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

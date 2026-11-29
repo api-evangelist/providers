@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -141,7 +145,7 @@ modified: '2026-05-02'
 name: Natural Resources Conservation Service
 nav: Providers
 network: true
-overview: 'Natural Resources Conservation Service publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Query API, SOAP API, Spatial API, and 1 more. Tagged areas include Federal Government, Agriculture, Conservation, Soil, and Natural Resources.
+overview: 'Natural Resources Conservation Service publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Query API, SOAP API, Spatial API, and 1 more. Tagged areas include Federal Government, Agriculture, Conservation, Soil, and Natural Resources.
 
 
   The Natural Resources Conservation Service catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -152,7 +156,7 @@ plans:
 - name: Natural Resources Conservation Service Plans Pricing
   plan_count: 3
   slug: natural-resources-conservation-service-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Natural Resources Conservation Service Rate Limits
@@ -172,7 +176,24 @@ rules:
   slug: natural-resources-conservation-service-rules
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.61
   coverage:
     artifact_dirs: 13
     catalog_earned: 47.5
@@ -182,18 +203,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 45.5
+    contract_quality: 51.6
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.1
+  previous_composite: 24.6
   provenance:
     agentic_access: derived
     contracts:
@@ -206,9 +227,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

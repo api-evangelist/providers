@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Asynchronous bulk data API for downloading chlorophyll-fluorescence (ChF) and Gardin-indices data. Submit a query, poll its status, then download the result set as CSV. Supports control-area, device, '
@@ -170,6 +174,11 @@ common:
   title: ''
   type: DataModel
   url: data-model/gardin-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/gardin/privacy/gardin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gardin-privacy-policy.yml
 created: '2026-07-17'
 description: Gardin is a UK-based agritech company (Abingdon, Oxfordshire) whose product, Gardin Pulse, is a real-time plant-level crop intelligence platform built on an optical sensor that measures chlorophyll fluorescence to assess photosynthetic efficiency. The sensors detect crop stress weeks before visible symptoms appear, letting growers optimise lighting, irrigation and climate control across glasshouses, polytunnels and indoor farms. Gardin exposes this plant-health data to growers and developers through the Gardin API — a set of OAuth2 client-credentials-secured HTTP services covering sensor/device management, an asynchronous bulk Query API for chlorophyll-fluorescence and Gardin-indices data, and a Notification API that delivers real-time plant alerts over webhooks and websockets. Gardin also integrates plant feedback into leading climate-control systems including Priva, Ridder and LetsGrow.
 image: https://gardin.ag/_astro/get-started.BY5JeD8x.png
@@ -184,7 +193,7 @@ overview: 'Gardin is listed with 3 APIs on the [APIs.io](https://apis.io/) netwo
   The Gardin catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Gardin''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, support, authentication, and 18 more developer resources.'
+  Gardin''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, support, authentication, and 19 more developer resources.'
 random_paper: 5
 scopes:
 - name: Gardin Scopes
@@ -193,9 +202,20 @@ scopes:
   summary_line: 11 scopes
 score:
   band: developing
-  composite: 40.4
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.94
+      facet: regulatory
+      mean: 12.1
+      score: 25.0
+      weight: 0.15
+    base: 38.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.66
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -203,18 +223,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 78.6
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 40.4
+  previous_composite: 40.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -223,9 +243,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

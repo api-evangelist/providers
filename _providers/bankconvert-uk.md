@@ -10,34 +10,6 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 12.8
-  scored_at: '2026-11-06'
 api_count: 1
 apis:
 - description: A bank statement converter is the fallback, not the first answer. Six routes to machine-readable transactions compared on accuracy, coverage and where the file goes.
@@ -148,6 +120,21 @@ common:
   title: ''
   type: Pricing
   url: https://bankconvert.uk/datasets/converter-pricing-index/
+- group: commercial
+  href: https://artifacts.apis.io/bankconvert-uk/terms/bankconvert-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bankconvert-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bankconvert-uk/privacy/bankconvert-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bankconvert-uk-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/bankconvert-uk/data-license/bankconvert-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bankconvert-uk-data-license.yml
 created: '2026-11-02'
 description: Bank Convert provides a UK‑focused bank statement conversion service that transforms PDF, CSV or OFX statements into structured transaction data. The site explains six conversion routes, compares accuracy, coverage and data handling, and offers guidance on safety, GDPR compliance and open‑banking alternatives. It includes pricing information, terms of service, privacy policy and contact support.
 image: https://bankconvert.uk/icon-512.png
@@ -156,7 +143,7 @@ mcp_servers:
 - description: Remote MCP server at bankconvert.uk.
   name: Bank Convert MCP Server
   slug: bankconvert-uk-mcp-yml
-modified: '2026-11-02'
+modified: '2026-11-09'
 name: Bank Convert
 nav: Providers
 network: true
@@ -166,12 +153,12 @@ overview: 'Bank Convert publishes 1 API contract indexed on the [APIs.io](https:
   The Bank Convert catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bank Convert''s developer surface includes authentication, support, pricing, and 19 more developer resources.'
+  Bank Convert''s developer surface includes authentication, support, pricing, and 22 more developer resources.'
 plans:
-- name: Bankconvert Uk Plans Pricing
+- name: Bank Convert Plans Pricing
   plan_count: 0
   slug: bankconvert-uk-plans-pricing
-random_paper: 10
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -186,65 +173,21 @@ rules:
     warn: 1
   slug: bankconvert-uk-rules
 scopes:
-- name: Bankconvert Uk Scopes
+- name: Bank Convert Scopes
   scope_count: 0
   slug: bankconvert-uk-scopes
   summary_line: OAuth 2.0 · no documented scopes
-score:
-  band: emerging
-  composite: 19.3
-  coverage:
-    artifact_dirs: 25
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
-  facets:
-    access_clarity: 15.8
-    contract_governance: 22.0
-    contract_quality: 0.0
-    developer_ergonomics: 20.7
-    discoverability: 65.0
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-kingdom
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - europe
-    - united-kingdom-ireland
-  previous_composite: 24.1
-  provenance:
-    conformance: derived
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Banking & Open Finance
-    regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Bankconvert Uk Authentication
+  name: Bank Convert Authentication
   slug: bankconvert-uk-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bankconvert Uk Domain Security
+  name: Bank Convert Domain Security
   slug: bankconvert-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bankconvert Uk Vulnerability Disclosure
+  name: Bank Convert Vulnerability Disclosure
   slug: bankconvert-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 6

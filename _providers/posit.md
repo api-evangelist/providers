@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 65
   human_in_the_loop: 1
@@ -500,6 +504,11 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/posit-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/posit/privacy/posit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/posit-privacy-policy.yml
 created: '2026-07-17'
 description: Posit, PBC (formerly RStudio) builds open-source and enterprise software for data science teams working in R and Python. Its professional products — Posit Workbench, Posit Connect, and Posit Package Manager (bundled as Posit Team), plus Posit Cloud and the Positron IDE — help organizations develop, publish, and govern data science work. Posit Connect exposes a full REST Server API (the Connect API) for automating content publishing, deployment bundles, users and groups, permissions, jobs, environments, tags, audit logs, and API keys, authenticated with per-user API keys. Posit also stewards widely used open-source projects including the Tidyverse, Shiny, Quarto, and tidymodels.
 finops:
@@ -702,18 +711,18 @@ modified: '2026-10-06'
 name: Posit
 nav: Providers
 network: true
-overview: 'Posit publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Audit Logs API, Bookmarks API, and 30 more. Tagged areas include Company, Data Science, Analytics, Developer Tools, and R.
+overview: 'Posit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including API Keys API, Audit Logs API, Bookmarks API, and 30 more. Tagged areas include Company, Data Science, Analytics, Developer Tools, and R.
 
 
   The Posit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Posit''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, support, changelog, and 33 more developer resources.'
+  Posit''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, support, changelog, and 34 more developer resources.'
 plans:
 - name: Posit Plans Pricing
   plan_count: 3
   slug: posit-plans-pricing
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -729,28 +738,45 @@ rules:
   slug: posit-rules
 score:
   band: strong
-  composite: 63.3
+  composite: 64.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.13
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 71.8
+    contract_quality: 85.0
     developer_ergonomics: 73.2
-    discoverability: 74.1
-    operational_transparency: 42.1
+    discoverability: 75.0
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.4
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -766,9 +792,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

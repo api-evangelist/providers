@@ -23,28 +23,33 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.coinboss.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Coin Boss API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: Coin Boss API
   slug: coinboss-api
@@ -144,6 +149,26 @@ common:
   title: ''
   type: Login
   url: https://www.coinboss.com/api-docs
+- group: commercial
+  href: https://artifacts.apis.io/coinboss/terms/coinboss-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinboss-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinboss/privacy/coinboss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinboss-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coinboss/eligibility/coinboss-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinboss-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinboss/data-license/coinboss-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coinboss-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -174,8 +199,8 @@ overview: 'Coin Boss is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Coin Boss catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coin Boss'' developer surface includes documentation, API reference, pricing, support, and 17 more developer resources.'
-random_paper: 0
+  Coin Boss'' developer surface includes documentation, API reference, pricing, support, and 21 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 70
@@ -190,27 +215,40 @@ rules:
     warn: 1
   slug: coinboss-rules
 scopes:
-- name: Coinboss Scopes
+- name: Coin Boss Scopes
   scope_count: 0
   slug: coinboss-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 22.8
+  band: thin
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 20.6
+      score: 31.5
+      weight: 0.15
+    base: 31.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.12
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 18.5
-    developer_ergonomics: 17.1
-    discoverability: 58.0
-    operational_transparency: 2.6
+    contract_quality: 19.9
+    developer_ergonomics: 27.9
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 33.1
   provenance:
     conformance: derived
     contracts:
@@ -225,20 +263,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Coinboss Authentication
+  name: Coin Boss Authentication
   slug: coinboss-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Coinboss Domain Security
+  name: Coin Boss Domain Security
   slug: coinboss-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

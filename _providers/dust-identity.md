@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 103
+- acting_count: 152
   human_in_the_loop: 1
   name: Dust Identity Agentic Access
-  operation_count: 177
+  operation_count: 266
   slug: dust-identity-agentic-access
-  summary_line: 177 operations · 103 acting · 1 human-in-the-loop
+  summary_line: 266 operations · 152 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: The DUST account service — organizations, users, sessions, Service Accounts and OpenID Connect. Issues the short-lived JWTs the DUST API consumes, via an API-key exchange (GET /api/auth/token with x-a
@@ -55,6 +59,7 @@ apis:
   slug: dust-authd
 - baseURL: https://apid.dustid.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Authentication and authorization
   name: Dust Identity Auth API
   slug: dust-identity-auth-api
@@ -125,6 +130,7 @@ apis:
   slug: dust-identity-slices-api
 - baseURL: https://apid.dustid.io
   baseurl_source: declared
+  conformant_ops: 3
   description: Health and status checks
   name: Dust Identity System API
   slug: dust-identity-system-api
@@ -366,6 +372,31 @@ common:
   title: ''
   type: Examples
   url: examples/dust-identity-examples.yml
+- group: operate
+  href: https://artifacts.apis.io/dust-identity/deprecation/dust-identity-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/dust-identity-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/dust-identity/terms/dust-identity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dust-identity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dust-identity/privacy/dust-identity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dust-identity-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/dust-identity/ai-preferences/dust-identity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dust-identity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dust-identity/data-license/dust-identity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dust-identity-data-license.yml
 created: '2026-08-12'
 description: 'DUST Identity (Newton, Massachusetts; founded 2018 as an MIT spinout) binds physical objects to trusted digital records using the Diamond Unclonable Security Tag — an applied coating of engineered nano-diamonds in a polymer matrix that forms an unclonable optical fingerprint. The DUST Platform (DICE) tracks each marked item as a "Thread": a digital record carrying typed fields, files, physical identifiers (DUST, QR, barcode, Data Matrix, NFC), an immutable event history, and Fabric lineage across slices, shipments and organization boundaries. It is used for aerospace and defense raw-material traceability, secure electronics, certified-pre-owned authentication, return-fraud detection, security labeling and high-value asset identity. The company publishes a public OpenAPI 3.1 contract for the DUST API (apid) covering 177 operations, a Starlight documentation site, llms.txt, and two provider-authored agent skills.'
 finops:
@@ -382,18 +413,18 @@ modified: '2026-08-12'
 name: Dust Identity
 nav: Providers
 network: true
-overview: 'Dust Identity publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Bundles API, Certificate Forms API, and 27 more. Tagged areas include Authentication, Identity, Supply Chain, Traceability, and Provenance.
+overview: 'Dust Identity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Auth API, Bundles API, Certificate Forms API, and 27 more. Tagged areas include Authentication, Identity, Supply Chain, Traceability, and Provenance.
 
 
   The Dust Identity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dust Identity''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 27 more developer resources.'
+  Dust Identity''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 32 more developer resources.'
 plans:
 - name: Dust Identity Plans Pricing
   plan_count: 0
   slug: dust-identity-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Dust Identity Rate Limits
@@ -418,23 +449,40 @@ scopes:
   summary_line: 6 scopes · authorizationCode/refreshToken/clientCredentials
 score:
   band: developing
-  composite: 48.0
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 47.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.16
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 61.5
+    contract_quality: 63.4
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 47.3
+    operational_transparency: 16.7
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -450,9 +498,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

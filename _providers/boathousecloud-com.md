@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 3
-  name: Boathousecloud Com Agentic Access
+  name: Boat House Agentic Access
   operation_count: 140
   slug: boathousecloud-com-agentic-access
   summary_line: 140 operations · 68 acting · 3 human-in-the-loop
@@ -301,7 +305,7 @@ apis:
   description: The Whoami API from Boat House — 1 operation(s) for whoami.
   name: Boat House Whoami API
   slug: boathousecloud-com-whoami-api
-artifact_total: 63
+artifact_total: 70
 common:
 - group: agent
   href: https://artifacts.apis.io/boathousecloud-com/agentic-access/boathousecloud-com-agentic-access.yml
@@ -390,6 +394,26 @@ common:
   title: ''
   type: Website
   url: https://boathousecloud.com/
+- group: commercial
+  href: https://artifacts.apis.io/boathousecloud-com/terms/boathousecloud-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boathousecloud-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boathousecloud-com/privacy/boathousecloud-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boathousecloud-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boathousecloud-com/eligibility/boathousecloud-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boathousecloud-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/boathousecloud-com/data-license/boathousecloud-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boathousecloud-com-data-license.yml
 created: '2026-11-02'
 description: Boat House provides AI app hosting and sharing services, allowing developers to host and share applications built with Claude Code, Codex, or Cursor. The platform includes login, database, and backup features, offers open‑source tools, and a pricing model of up to five lightweight tools for $10 per month. It emphasizes easy collaboration similar to Google Docs, with a focus on AI‑driven development workflows.
 image: https://boathousecloud.com/site/media/bright-path-demo-poster.jpg?v=97b5ad17b8
@@ -406,12 +430,33 @@ json_schemas:
 - name: Body_deploy_tool_api_tools__slug__deploys_post
   property_count: 4
   slug: boathousecloud-com-body-deploy-tool-api-tools-slug-deploys-post
+- name: Body_forgot_password_submit_forgot_password_post
+  property_count: 2
+  slug: boathousecloud-com-body-forgot-password-submit-forgot-password-post
+- name: Body_join_submit_join__token__post
+  property_count: 4
+  slug: boathousecloud-com-body-join-submit-join-token-post
+- name: Body_login_submit_login_post
+  property_count: 4
+  slug: boathousecloud-com-body-login-submit-login-post
 - name: Body_payout_action_partners_payouts__action__post
   property_count: 6
   slug: boathousecloud-com-body-payout-action-partners-payouts-action-post
+- name: Body_request_allow_requests__rid__allow_post
+  property_count: 2
+  slug: boathousecloud-com-body-request-allow-requests-rid-allow-post
+- name: Body_request_decline_requests__rid__decline_post
+  property_count: 2
+  slug: boathousecloud-com-body-request-decline-requests-rid-decline-post
+- name: Body_reset_password_submit_reset_password__token__post
+  property_count: 3
+  slug: boathousecloud-com-body-reset-password-submit-reset-password-token-post
 - name: Body_signup_signup_post
   property_count: 6
   slug: boathousecloud-com-body-signup-signup-post
+- name: Body_verify_signup_submit_verify_email__token__post
+  property_count: 3
+  slug: boathousecloud-com-body-verify-signup-submit-verify-email-token-post
 jsonld:
 - class_count: 24
   name: Boathousecloud Com Context
@@ -422,14 +467,14 @@ modified: '2026-11-02'
 name: Boat House
 nav: Providers
 network: true
-overview: 'Boat House publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Requests API, Account API, Audit API, and 48 more. Tagged areas include Artificial Intelligence, Hosting, Open Source, Collaboration, and Cloud.
+overview: 'Boat House publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Access Requests API, Account API, Audit API, and 48 more. Tagged areas include Artificial Intelligence, Hosting, Open Source, Collaboration, and Cloud.
 
 
   The Boat House catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Boat House''s developer surface includes documentation, engineering blog, and 17 more developer resources.'
-random_paper: 21
+  Boat House''s developer surface includes documentation, engineering blog, and 21 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -445,21 +490,46 @@ rules:
   slug: boathousecloud-com-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 49.9
-    developer_ergonomics: 6.0
-    discoverability: 66.1
-    operational_transparency: 5.3
+    contract_quality: 57.2
+    developer_ergonomics: 11.9
+    discoverability: 73.2
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -474,22 +544,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Boathousecloud Com Domain Security
+  name: Boat House Domain Security
   slug: boathousecloud-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Boathousecloud Com Trust Center
+  name: Boat House Trust Center
   slug: boathousecloud-com-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: trust center published
 skill_count: 1
 skills:
 - name: boathousecloud-com-agent

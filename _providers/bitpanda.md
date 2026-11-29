@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -34,31 +37,52 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://developer.bitpanda.com
   baseurl_source: declared
   description: Asset metadata lookup
   name: Bitpanda Assets API
+  phrasing_intents:
+  - id: getAsset
+    intent: Get an asset's name and symbol
+    question: What is the full name of a given asset ID?
+  phrasing_ops: 1
   slug: bitpanda-assets-api
 - baseURL: https://developer.bitpanda.com
   baseurl_source: declared
   description: Live ticker prices
   name: Bitpanda Market Data API
+  phrasing_intents:
+  - id: getTicker
+    intent: Get current prices for all assets
+    question: What is the current price of every asset on Bitpanda?
+  phrasing_ops: 1
   slug: bitpanda-market-data-api
 - baseURL: https://developer.bitpanda.com
   baseurl_source: declared
   description: Transaction history across all asset types
   name: Bitpanda Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List account transactions
+    question: How do I see all my deposits and withdrawals across every asset?
+  phrasing_ops: 1
   slug: bitpanda-transactions-api
 - baseURL: https://developer.bitpanda.com
   baseurl_source: declared
   description: Wallet balances across all asset types
   name: Bitpanda Wallets API
+  phrasing_intents:
+  - id: listWallets
+    intent: List wallet balances across assets
+    question: How much of each asset do I hold across all wallets?
+  phrasing_ops: 1
   slug: bitpanda-wallets-api
 artifact_total: 14
 collections:
@@ -75,6 +99,11 @@ collections:
   name: Bitpanda Platform assets wallets API
   slug: open-bitpanda-wallets-api
 common:
+- group: other
+  href: https://artifacts.apis.io/bitpanda/capabilities/bitpanda-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bitpanda-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -219,6 +248,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/bitpanda-llms.txt
+- group: other
+  href: https://artifacts.apis.io/bitpanda/privacy/bitpanda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitpanda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitpanda/compliance/bitpanda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bitpanda-compliance.yml
 created: '2026-07-17'
 description: Bitpanda is a European retail investment platform, founded in Vienna in 2014, that lets users buy, sell, and hold cryptocurrencies, stocks, ETFs, precious metals, commodities, and crypto indices from a single account. Its developer surface centres on the read-only Bitpanda Platform API (developer.bitpanda.com) for portfolio, wallet balances, transactions, asset metadata, and live ticker prices, authenticated with an X-Api-Key header and cursor-based pagination, and on Bitpanda Fusion, the automated-trading product offering programmatic order execution across aggregated liquidity. Bitpanda Labs maintains an official MCP server, an Agent Skill, and a Go CLI (bp) as first-party ways for developers and AI agents to reach the API. This profile was surfaced as a portfolio company of Speedinvest and enriched by the API Evangelist pipeline from Bitpanda's public developer surface.
 image: https://logo.clearbit.com/bitpanda.com
@@ -231,14 +270,14 @@ modified: '2026-07-18'
 name: Bitpanda
 nav: Providers
 network: true
-overview: 'Bitpanda publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Market Data API, Transactions API, and 1 more. Tagged areas include Company, Cryptocurrency, Fintech, Trading, and Investing.
+overview: 'Bitpanda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Assets API, Market Data API, Transactions API, and 1 more. Tagged areas include Company, Cryptocurrency, Fintech, Trading, and Investing.
 
 
   The Bitpanda catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitpanda''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 25 more developer resources.'
-random_paper: 19
+  Bitpanda''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 28 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -254,9 +293,20 @@ rules:
   slug: bitpanda-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    base: 47.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.66
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -264,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 34.5
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 47.5
+    operational_transparency: 26.2
+  previous_composite: 47.7
   provenance:
     conformance: first-party
     contracts:
@@ -289,9 +339,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

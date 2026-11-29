@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -53,15 +57,26 @@ created: '2026-07-17'
 description: abcfintech is a company surfaced as a portfolio company of qiming and added to the API Evangelist network as a stub for enrichment. This profile is a lead awaiting the enrichment pipeline.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/abcfintech.png
 layout: provider
-modified: '2026-07-17T18:00:00Z'
+modified: '2026-07-17'
 name: abcfintech
 nav: Providers
 network: true
 overview: abcfintech is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, and Financial Services.
-random_paper: 23
+random_paper: 17
 score:
   band: minimal
-  composite: 1.7
+  composite: 0.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 3.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 0.78
   coverage:
     artifact_dirs: 3
     catalog_earned: 17.0
@@ -77,15 +92,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 30.4
     operational_transparency: 0.0
-  previous_composite: 1.7
+  previous_composite: 0.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -93,7 +109,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Abcfintech Domain Security
+  name: abcfintech Domain Security
   slug: abcfintech-domain-security
   summary_line: no transport/DNS hardening detected
 slug: abcfintech

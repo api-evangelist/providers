@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://platform-api.nabis.pro
@@ -46,8 +50,8 @@ apis:
   description: Information and updating of collections
   name: Nabis Collection API
   slug: nabis-collection-api
-- baseURL: https://platform-api.nabis.pro
-  baseurl_source: declared
+- baseURL: https://api.getnabis.com/platform/v1
+  baseurl_source: contract
   description: Inventory CSVs
   name: Nabis Inventory API
   slug: nabis-inventory-api
@@ -61,8 +65,8 @@ apis:
   description: The Invoice API from Nabis — 1 operation(s) for invoice.
   name: Nabis Invoice API
   slug: nabis-invoice-api
-- baseURL: https://platform-api.nabis.pro
-  baseurl_source: declared
+- baseURL: https://api.getnabis.com/platform/v1
+  baseurl_source: contract
   description: Invoices/Aging Report CSVs
   name: Nabis Invoices API
   slug: nabis-invoices-api
@@ -101,8 +105,8 @@ apis:
   description: The Order API from Nabis — 2 operation(s) for order.
   name: Nabis Order API
   slug: nabis-order-api
-- baseURL: https://platform-api.nabis.pro
-  baseurl_source: declared
+- baseURL: https://api.getnabis.com/platform/v1
+  baseurl_source: contract
   description: Order CSVs
   name: Nabis Orders API
   slug: nabis-orders-api
@@ -278,6 +282,26 @@ common:
   title: ''
   type: Examples
   url: examples/nabis-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/nabis/terms/nabis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nabis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nabis/privacy/nabis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nabis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nabis/eligibility/nabis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nabis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nabis/data-license/nabis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nabis-data-license.yml
 created: '2026-08-26'
 description: Nabis is a licensed cannabis wholesale distributor and B2B marketplace founded in 2018 by Vince C. Ning and Jun S. Lee, operating in California, New York and Nevada. It runs distribution and fulfillment warehouses, an ordering marketplace connecting 400+ cannabis brands to licensed retailers, an analytics layer, and Nabis Capital, an invoice-based financing product, plus Nabis BillPay and Nabis Tracker for retailers. The company reports that 99% of retailers in the three states it serves receive product through Nabis and that it fulfills 3,500+ wholesale orders a week. For developers it publishes the Nabis Platform API — a read-only, API-key-authenticated JSON REST API for brands and retailers covering inventory, inventory history, orders, invoices, retailers, warehouses and the Nabis delivery calendar, with separate California and New York route trees, and an implementation of the Universal Cannabis API labeling standard for order manifests and QR-code regulator events.
 finops:
@@ -294,18 +318,18 @@ modified: '2026-09-16'
 name: Nabis
 nav: Providers
 network: true
-overview: 'Nabis publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collection API, Inventory API, Inventory History API, and 15 more. Tagged areas include Cannabis, Distribution, Wholesale, Marketplace, and Logistics.
+overview: 'Nabis publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Collection API, Inventory API, Inventory History API, and 15 more. Tagged areas include Cannabis, Distribution, Wholesale, Marketplace, and Logistics.
 
 
   The Nabis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nabis'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 24 more developer resources.'
+  Nabis'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 28 more developer resources.'
 plans:
 - name: Nabis Plans Pricing
   plan_count: 0
   slug: nabis-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 1
   name: Nabis Rate Limits
@@ -325,9 +349,26 @@ rules:
   slug: nabis-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.32
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -335,13 +376,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 48.9
+    contract_quality: 53.2
     developer_ergonomics: 63.7
     discoverability: 71.4
-    operational_transparency: 63.2
-  previous_composite: 51.7
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     conformance: first-party
     contracts:
@@ -356,9 +403,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

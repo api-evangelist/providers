@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.9
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -515,7 +519,7 @@ apis:
   description: The Units Of Measure API from Amberai — 2 operation(s) for units of measure.
   name: Amberai Units Of Measure API
   slug: amberai-units-of-measure-api
-artifact_total: 106
+artifact_total: 166
 common:
 - group: start
   title: ''
@@ -648,6 +652,31 @@ common:
   title: ''
   type: Website
   url: https://amber.ai
+- group: commercial
+  href: https://artifacts.apis.io/amberai/terms/amberai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amberai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amberai/privacy/amberai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amberai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amberai/eligibility/amberai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amberai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amberai/ai-preferences/amberai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amberai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amberai/data-license/amberai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amberai-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -662,6 +691,186 @@ coverage:
 created: '2026-09-24'
 description: Amberai provides an AI-native operating system for global brands, enabling digital workers to automate product development, order processing, freight, payments and supplier management. The platform unifies data across ERP, logistics and finance, delivering real‑time insights and machine‑speed execution for high‑growth, high‑margin enterprises.
 json_schemas:
+- name: BomComponentsList
+  property_count: 3
+  slug: amberai-bom-components-list
+- name: BomComponents
+  property_count: 16
+  slug: amberai-bom-components
+- name: BomSectionsList
+  property_count: 3
+  slug: amberai-bom-sections-list
+- name: BomSections
+  property_count: 8
+  slug: amberai-bom-sections
+- name: BomSkusList
+  property_count: 3
+  slug: amberai-bom-skus-list
+- name: BomsList
+  property_count: 3
+  slug: amberai-boms-list
+- name: Boms
+  property_count: 7
+  slug: amberai-boms
+- name: BookingItemsList
+  property_count: 3
+  slug: amberai-booking-items-list
+- name: BookingItems
+  property_count: 9
+  slug: amberai-booking-items
+- name: BookingsList
+  property_count: 3
+  slug: amberai-bookings-list
+- name: Bookings
+  property_count: 12
+  slug: amberai-bookings
+- name: BrandLocationsList
+  property_count: 3
+  slug: amberai-brand-locations-list
+- name: BrandLocations
+  property_count: 9
+  slug: amberai-brand-locations
+- name: Brand
+  property_count: 3
+  slug: amberai-brand
+- name: CartonSizesList
+  property_count: 3
+  slug: amberai-carton-sizes-list
+- name: CartonSizes
+  property_count: 7
+  slug: amberai-carton-sizes
+- name: CategoriesList
+  property_count: 3
+  slug: amberai-categories-list
+- name: Categories
+  property_count: 10
+  slug: amberai-categories
+- name: ChecklistsList
+  property_count: 3
+  slug: amberai-checklists-list
+- name: Checklists
+  property_count: 7
+  slug: amberai-checklists
+- name: CollectionsList
+  property_count: 3
+  slug: amberai-collections-list
+- name: Collections
+  property_count: 7
+  slug: amberai-collections
+- name: ColorsList
+  property_count: 3
+  slug: amberai-colors-list
+- name: Colors
+  property_count: 9
+  slug: amberai-colors
+- name: ContactsList
+  property_count: 3
+  slug: amberai-contacts-list
+- name: Contacts
+  property_count: 13
+  slug: amberai-contacts
+- name: CountriesList
+  property_count: 3
+  slug: amberai-countries-list
+- name: Countries
+  property_count: 2
+  slug: amberai-countries
+- name: CouriersList
+  property_count: 3
+  slug: amberai-couriers-list
+- name: Couriers
+  property_count: 7
+  slug: amberai-couriers
+- name: CustomFieldDefinitionsList
+  property_count: 3
+  slug: amberai-custom-field-definitions-list
+- name: CustomFieldDefinitions
+  property_count: 14
+  slug: amberai-custom-field-definitions
+- name: DimensionCurveAxesList
+  property_count: 3
+  slug: amberai-dimension-curve-axes-list
+- name: DimensionCurveAxes
+  property_count: 4
+  slug: amberai-dimension-curve-axes
+- name: DimensionCurveAxisValuesList
+  property_count: 3
+  slug: amberai-dimension-curve-axis-values-list
+- name: DimensionCurveCellsList
+  property_count: 3
+  slug: amberai-dimension-curve-cells-list
+- name: DimensionCurvesList
+  property_count: 3
+  slug: amberai-dimension-curves-list
+- name: DimensionCurves
+  property_count: 7
+  slug: amberai-dimension-curves
+- name: DimensionGroupDimensionsList
+  property_count: 3
+  slug: amberai-dimension-group-dimensions-list
+- name: DimensionGroupsList
+  property_count: 3
+  slug: amberai-dimension-groups-list
+- name: DimensionGroups
+  property_count: 5
+  slug: amberai-dimension-groups
+- name: DimensionValuesList
+  property_count: 3
+  slug: amberai-dimension-values-list
+- name: DimensionValues
+  property_count: 8
+  slug: amberai-dimension-values
+- name: DimensionsList
+  property_count: 3
+  slug: amberai-dimensions-list
+- name: Dimensions
+  property_count: 7
+  slug: amberai-dimensions
+- name: DocumentContent
+  property_count: 3
+  slug: amberai-document-content
+- name: DocumentTypesList
+  property_count: 3
+  slug: amberai-document-types-list
+- name: DocumentTypes
+  property_count: 12
+  slug: amberai-document-types
+- name: DocumentsList
+  property_count: 3
+  slug: amberai-documents-list
+- name: Documents
+  property_count: 23
+  slug: amberai-documents
+- name: GoodsReceiptLinesList
+  property_count: 3
+  slug: amberai-goods-receipt-lines-list
+- name: GoodsReceiptLines
+  property_count: 8
+  slug: amberai-goods-receipt-lines
+- name: GoodsReceiptsList
+  property_count: 3
+  slug: amberai-goods-receipts-list
+- name: GoodsReceipts
+  property_count: 9
+  slug: amberai-goods-receipts
+- name: ImagesList
+  property_count: 3
+  slug: amberai-images-list
+- name: Images
+  property_count: 15
+  slug: amberai-images
+- name: InventoryList
+  property_count: 3
+  slug: amberai-inventory-list
+- name: Inventory
+  property_count: 6
+  slug: amberai-inventory
+- name: InvoiceLinesList
+  property_count: 3
+  slug: amberai-invoice-lines-list
+- name: InvoiceLines
+  property_count: 12
+  slug: amberai-invoice-lines
 - name: OrderDetail
   property_count: 10
   slug: amberai-order-detail
@@ -694,14 +903,14 @@ modified: '2026-09-24'
 name: Amberai
 nav: Providers
 network: true
-overview: 'Amberai publishes 93 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bom Components API, Bom Sections API, Bom Skus API, and 90 more. Tagged areas include Company, Artificial Intelligence, Operating System, Automation, and Supply Chain.
+overview: 'Amberai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 93 APIs, including Bom Components API, Bom Sections API, Bom Skus API, and 90 more. Tagged areas include Company, Artificial Intelligence, Operating System, Automation, and Supply Chain.
 
 
   The Amberai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amberai''s developer surface includes getting-started guide, changelog, authentication, engineering blog, documentation, API reference, and 22 more developer resources.'
-random_paper: 1
+  Amberai''s developer surface includes getting-started guide, changelog, authentication, engineering blog, documentation, API reference, and 27 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -716,24 +925,35 @@ rules:
     warn: 3
   slug: amberai-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 45.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.03
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 59.0
-    developer_ergonomics: 33.3
+    contract_quality: 68.8
+    developer_ergonomics: 42.9
     discoverability: 71.7
-    operational_transparency: 21.1
-  previous_composite: 38.0
+    operational_transparency: 23.8
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -748,9 +968,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

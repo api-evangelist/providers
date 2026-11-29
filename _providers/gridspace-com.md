@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -171,13 +175,24 @@ overview: 'Gridspace is profiled on the [APIs.io](https://apis.io/) network. Tag
 
   Gridspace''s developer surface includes changelog, authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 17 more developer resources.'
 plans:
-- name: Gridspace Com Plans Pricing
+- name: Gridspace Plans Pricing
   plan_count: 4
   slug: gridspace-com-plans-pricing
-random_paper: 14
+random_paper: 10
 score:
   band: thin
-  composite: 28.1
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 34.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.36
   coverage:
     artifact_dirs: 16
     catalog_earned: 39.0
@@ -185,21 +200,21 @@ score:
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 39.3
-    discoverability: 49.1
-    operational_transparency: 26.3
+    developer_ergonomics: 59.5
+    discoverability: 57.1
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.3
+  previous_composite: 34.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -212,10 +227,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -223,11 +238,11 @@ score:
 screenshot: https://apis.io/screenshots/gridspace-com/gridspace-com-2026-11-03T133053.png
 security:
 - kind: authentication
-  name: Gridspace Com Authentication
+  name: Gridspace Authentication
   slug: gridspace-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gridspace Com Domain Security
+  name: Gridspace Domain Security
   slug: gridspace-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: gridspace-com

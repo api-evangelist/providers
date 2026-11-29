@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Get Covered platform API — the integration surface that syncs resident, lease, policy, vendor certificate and invoice data two-way with property management systems (Yardi, Entrata, RealPage OneSit
@@ -155,6 +159,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/get-covered-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/get-covered/terms/get-covered-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/get-covered-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/get-covered/privacy/get-covered-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/get-covered-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/get-covered/compliance/get-covered-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/get-covered-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/get-covered/eligibility/get-covered-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/get-covered-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/get-covered/data-license/get-covered-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/get-covered-data-license.yml
 created: '2026-08-04'
 description: 'GetCovered, Inc. (Get Covered) is a New York-headquartered insurtech and property-risk technology company, founded in 2017, that consolidates fragmented insurance and compliance workflows for multifamily property management portfolios into a single platform. Its six verticals are renters insurance (HO4, master policy and TLL programs), security deposits (cash, surety and alternative deposits), animal and ESA screening, vendor certificate-of-insurance compliance, Spend IQ procurement and invoice validation, and review monitoring — layered with an AI tier branded GetHub (portfolio data and claims) and Cora (a conversational resident agent). The company reports 3M+ units live across 42 licensed states (NAIC #18224), with insurance services offered through GetCovered Insurance Services, LLC. Its platform API syncs resident, policy, vendor and invoice data two-way at the lease level with property management systems including Yardi, Entrata, RealPage OneSite, AppFolio, MRI and ResMan.
   The API itself is a partner/integration surface: the API reference at api.getcoveredinsurance.com/api-docs is behind HTTP Basic authentication and no OpenAPI, llms.txt or /.well-known documents are published publicly.'
@@ -167,17 +196,28 @@ network: true
 overview: 'Get Covered is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Renters Insurance, and Property Management.
 
 
-  Get Covered''s developer surface includes pricing, developer portal, documentation, engineering blog, support, and 20 more developer resources.'
+  Get Covered''s developer surface includes pricing, developer portal, documentation, engineering blog, support, and 25 more developer resources.'
 plans:
 - name: Get Covered Plans Pricing
   plan_count: 0
   slug: get-covered-plans-pricing
-random_paper: 5
+random_paper: 17
 score:
-  band: emerging
-  composite: 24.5
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 16.6
+      score: 24.6
+      weight: 0.15
+    base: 25.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.25
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -185,12 +225,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -198,7 +238,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.5
+  previous_composite: 26.2
   provenance:
     conformance: first-party
   regulatory:
@@ -207,8 +247,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

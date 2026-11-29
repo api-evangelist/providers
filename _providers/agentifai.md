@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -109,6 +113,11 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/agentifai-vulnerability-disclosure.yml
+- group: other
+  href: https://artifacts.apis.io/agentifai/privacy/agentifai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentifai-privacy-policy.yml
 coverage:
   checked: '2026-09-12'
   detail: AgentifAI markets "Enterprise API Integration" and REST-based custom digital channels as AliceOS capabilities, but publishes no reference for them anywhere — no docs., api., developer. or app. subdomain resolves in DNS, /openapi.json and /api-docs return 404 on the only web host it runs, and the single published route to the platform is the "Talk to us" enterprise-demo form.
@@ -132,21 +141,32 @@ network: true
 overview: 'AgentifAI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Conversational AI, Voice, and Contact Center.
 
 
-  AgentifAI''s developer surface includes engineering blog and 14 more developer resources.'
+  AgentifAI''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
-- name: Agentifai Plans Pricing
+- name: AgentifAI Plans Pricing
   plan_count: 0
   slug: agentifai-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Agentifai Rate Limits
+  name: AgentifAI Rate Limits
   slug: agentifai-rate-limits
 score:
   band: emerging
-  composite: 14.7
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 20.4
+      score: 19.3
+      weight: 0.15
+    base: 14.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.37
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -154,12 +174,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -168,7 +188,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 14.7
+  previous_composite: 14.4
   provenance:
     conformance: first-party
   regulatory:
@@ -177,8 +197,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 19.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,15 +207,15 @@ score:
 screenshot: https://apis.io/screenshots/agentifai/agentifai-2026-10-11T093055.png
 security:
 - kind: domain-security
-  name: Agentifai Domain Security
+  name: AgentifAI Domain Security
   slug: agentifai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentifai Vulnerability Disclosure
+  name: AgentifAI Vulnerability Disclosure
   slug: agentifai-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Agentifai Trust Center
+  name: AgentifAI Trust Center
   slug: agentifai-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001, ISO/IEC 42001:2023, PCI DSS v4.0.0, HIPAA
 slug: agentifai

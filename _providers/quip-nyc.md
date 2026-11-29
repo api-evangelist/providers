@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
-  name: Quip Nyc Agentic Access
+  name: Quip NYC Agentic Access
   operation_count: 13
   slug: quip-nyc-agentic-access
   summary_line: 13 operations · 8 acting · 1 human-in-the-loop
@@ -185,6 +189,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getquip.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/quip-nyc/terms/quip-nyc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quip-nyc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quip-nyc/privacy/quip-nyc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quip-nyc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quip-nyc/eligibility/quip-nyc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quip-nyc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quip-nyc/ai-preferences/quip-nyc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quip-nyc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/quip-nyc/data-license/quip-nyc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quip-nyc-data-license.yml
 created: '2026-08-26'
 description: 'quip NYC Inc. is a Brooklyn, New York oral care company founded in 2015 by Simon Enever and Bill May, selling dentist-designed electric toothbrushes, water flossers, refillable floss, toothpaste, mouthwash and whitening products direct to consumers on a recurring refill subscription. It has raised roughly $272M across its rounds and serves millions of subscribers. quip publishes no developer portal, API reference, OpenAPI specification or SDK of its own. Its entire machine-readable surface is its storefront: a Shopify-hosted commerce platform that serves agent-facing instructions at /agents.md and /llms.txt, a Universal Commerce Protocol merchant profile at /.well-known/ucp, an anonymous Model Context Protocol endpoint exposing thirteen catalog, cart, checkout and order tools, an openly introspectable Storefront GraphQL API, and a documented unauthenticated product JSON surface. The company''s published agent policy requires contemporaneous human approval before any agent completes
   a payment.'
@@ -209,26 +238,37 @@ overview: 'Quip NYC is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Quip NYC catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Quip NYC''s developer surface includes engineering blog, documentation, authentication, support, signup flow, and 22 more developer resources.'
+  Quip NYC''s developer surface includes engineering blog, documentation, authentication, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Quip Nyc Plans Pricing
+- name: Quip NYC Plans Pricing
   plan_count: 0
   slug: quip-nyc-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Quip Nyc Rate Limits
+  name: Quip NYC Rate Limits
   slug: quip-nyc-rate-limits
 scopes:
-- name: Quip Nyc Scopes
+- name: Quip NYC Scopes
   scope_count: 4
   slug: quip-nyc-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 29.6
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 29.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.48
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -236,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 15.7
+    contract_quality: 18.0
     developer_ergonomics: 30.4
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 29.6
+    operational_transparency: 4.8
+  previous_composite: 31.5
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -253,9 +293,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -264,11 +304,11 @@ score:
 screenshot: https://apis.io/screenshots/quip-nyc/quip-nyc-2026-09-02T152706.png
 security:
 - kind: authentication
-  name: Quip Nyc Authentication
+  name: Quip NYC Authentication
   slug: quip-nyc-authentication
   summary_line: none/oauth2/openIdConnect/apiKey · 7 schemes
 - kind: domain-security
-  name: Quip Nyc Domain Security
+  name: Quip NYC Domain Security
   slug: quip-nyc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

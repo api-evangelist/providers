@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://hyperture.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/hyperz/terms/hyperz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hyperz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hyperz/privacy/hyperz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hyperz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hyperz/eligibility/hyperz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hyperz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hyperz/ai-preferences/hyperz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hyperz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hyperz/data-license/hyperz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hyperz-data-license.yml
 created: '2026-07-17'
 description: HYPERZ AI is a generative-AI company focused on professional photography and headshot generation, offering both consumer (B2C) and enterprise (B2B) products. Its consumer tool, Business Photo AI (businessphoto.ai), turns selfies into professional headshots with customizable poses, outfits, and backgrounds. Its enterprise product, HYPERTURE (hyperture.ai), delivers consistent, studio-grade headshots for teams with brand-consistency controls, member approval workflows, and C2PA provenance verification. The company was surfaced as a portfolio company of the venture firm qiming and added to the API Evangelist network for enrichment. As of this pass it publishes no public developer API, SDK, documentation, or /.well-known discovery surface — the products are end-user applications rather than a developer platform.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hyperz.png
@@ -80,13 +109,24 @@ network: true
 overview: 'HYPERZ AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Generative AI, Photography, and Headshots.
 
 
-  HYPERZ AI''s developer surface includes signup flow and 6 more developer resources.'
-random_paper: 2
+  HYPERZ AI''s developer surface includes signup flow and 11 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 13.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.75
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +134,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.9
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -117,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/hyperz/hyperz-2026-07-25T221921.png
 security:
 - kind: domain-security
-  name: Hyperz Domain Security
+  name: HYPERZ AI Domain Security
   slug: hyperz-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: hyperz

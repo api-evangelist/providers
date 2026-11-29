@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Revenue.io's programmable surface for guided selling, call analytics, rep performance data, conversation insights, and CRM activity synchronization. Exposed as RDNACadence Apex classes and Flow invoca
@@ -199,12 +203,42 @@ common:
   title: ''
   type: DataModel
   url: data-model/revenue-io-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/revenue-io/terms/revenue-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revenue-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revenue-io/privacy/revenue-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revenue-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revenue-io/compliance/revenue-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/revenue-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/revenue-io/eligibility/revenue-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revenue-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/revenue-io/ai-preferences/revenue-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/revenue-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/revenue-io/data-license/revenue-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/revenue-io-data-license.yml
 created: '2026-06-13'
 description: Revenue.io is a Salesforce-native revenue orchestration platform offering real-time guidance, call analytics, rep performance tracking, conversation insights, and CRM activity synchronization. Formerly known as RingDNA, it powers RevOps, Sales Engagement, and Conversation Intelligence for inside sales teams using Salesforce. It publishes no public REST API or OpenAPI; its documented programmable surface is a set of Apex classes and Flow invocable actions in the RDNACadence managed-package namespace, plus an OAuth-gated remote MCP server at https://app.ringdna.com/mcp discovered from RFC 9728 protected-resource metadata on api.revenue.io.
 finops:
 - has_sources: false
   method: generated
-  name: Revenue Io Finops
+  name: Revenue.io Finops
   primary_unit: ''
   service_category: ''
   slug: revenue-io-finops
@@ -222,26 +256,37 @@ network: true
 overview: 'Revenue.io is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Revenue Intelligence, Sales Engagement, Conversation Intelligence, Revenue Operations, and Call Analytics.
 
 
-  Revenue.io''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, changelog, and 27 more developer resources.'
+  Revenue.io''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, changelog, and 33 more developer resources.'
 plans:
-- name: Revenue Io Plans Pricing
+- name: Revenue.io Plans Pricing
   plan_count: 3
   slug: revenue-io-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Revenue Io Rate Limits
+  name: Revenue.io Rate Limits
   slug: revenue-io-rate-limits
 scopes:
-- name: Revenue Io Scopes
+- name: Revenue.io Scopes
   scope_count: 1
   slug: revenue-io-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
   composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 31.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -249,12 +294,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   previous_composite: 34.3
   provenance:
     conformance: first-party
@@ -264,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -275,15 +320,15 @@ score:
 screenshot: https://apis.io/screenshots/revenue-io/revenue-io-2026-06-20T193047.png
 security:
 - kind: authentication
-  name: Revenue Io Authentication
+  name: Revenue.io Authentication
   slug: revenue-io-authentication
   summary_line: oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Revenue Io Domain Security
+  name: Revenue.io Domain Security
   slug: revenue-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Revenue Io Trust Center
+  name: Revenue.io Trust Center
   slug: revenue-io-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: revenue-io

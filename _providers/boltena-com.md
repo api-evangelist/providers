@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Boltena Com Agentic Access
+  name: 볼테나 Agentic Access
   operation_count: 8
   slug: boltena-com-agentic-access
   summary_line: 8 operations · 6 acting
@@ -155,6 +159,21 @@ common:
   title: ''
   type: Website
   url: https://boltena.com/
+- group: commercial
+  href: https://artifacts.apis.io/boltena-com/terms/boltena-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boltena-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boltena-com/privacy/boltena-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boltena-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boltena-com/eligibility/boltena-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boltena-com-eligibility.yml
 created: '2026-11-02'
 description: 'boltena-com is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
 image: https://boltena.com/assets/img/scene-bi.png
@@ -163,18 +182,18 @@ modified: '2026-11-02'
 name: 볼테나
 nav: Providers
 network: true
-overview: '볼테나 publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: 기본 API, EQP 모듈 필요 API, and HR 모듈 필요 API. Tagged areas include ERP, Human Resources, MES, and Business Intelligence.
+overview: '볼테나 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: 기본 API, EQP 모듈 필요 API, and HR 모듈 필요 API. Tagged areas include ERP, Human Resources, MES, and Business Intelligence.
 
 
   The 볼테나 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  볼테나''s developer surface includes pricing, documentation, engineering blog, API reference, authentication, and 14 more developer resources.'
+  볼테나''s developer surface includes pricing, documentation, engineering blog, API reference, authentication, and 17 more developer resources.'
 plans:
-- name: Boltena Com Plans Pricing
+- name: 볼테나 Plans Pricing
   plan_count: 5
   slug: boltena-com-plans-pricing
-random_paper: 1
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -189,22 +208,41 @@ rules:
     warn: 1
   slug: boltena-com-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 18.8
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.62
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 44.8
     catalog_earned_first_party: 12.0
     catalog_gap: 70.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 53.9
-    developer_ergonomics: 23.2
-    discoverability: 48.2
+    contract_quality: 60.7
+    developer_ergonomics: 32.7
+    discoverability: 55.4
     operational_transparency: 0.0
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -220,20 +258,20 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Boltena Com Authentication
+  name: 볼테나 Authentication
   slug: boltena-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Boltena Com Domain Security
+  name: 볼테나 Domain Security
   slug: boltena-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

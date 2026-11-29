@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -50,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://api.nookal.com/production/v2
   baseurl_source: declared
+  conformant_ops: 4
   description: Appointments, class bookings, availabilities, and the waiting list.
   name: Nookal Appointments API
   slug: nookal-appointments-api
 - baseURL: https://api.nookal.com/production/v2
   baseurl_source: declared
+  conformant_ops: 5
   description: Clinic reference data - locations, practitioners, and item/type lists.
   name: Nookal Clinic API
   slug: nookal-clinic-api
@@ -65,11 +71,13 @@ apis:
   slug: nookal-invoices-api
 - baseURL: https://api.nookal.com/production/v2
   baseurl_source: declared
+  conformant_ops: 4
   description: Patient records, cases, treatment notes, and patient files.
   name: Nookal Patients API
   slug: nookal-patients-api
 - baseURL: https://api.nookal.com/production/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Verify that an API key is valid and connected to a Nookal account.
   name: Nookal Verification API
   slug: nookal-verification-api
@@ -177,7 +185,7 @@ modified: '2026-10-06'
 name: Nookal
 nav: Providers
 network: true
-overview: 'Nookal publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Clinic API, Invoices API, and 2 more. Tagged areas include Practice Management, Healthcare, Allied Health, Appointments, and Scheduling.
+overview: 'Nookal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Appointments API, Clinic API, Invoices API, and 2 more. Tagged areas include Practice Management, Healthcare, Allied Health, Appointments, and Scheduling.
 
 
   The Nookal catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -208,9 +216,26 @@ rules:
   slug: nookal-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 12.1
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.12
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -218,13 +243,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 43.0
+    contract_quality: 46.8
     developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.0
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 30.1
   provenance:
     agentic_access: derived
     contracts:
@@ -237,9 +262,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

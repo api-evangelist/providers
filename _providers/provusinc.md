@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,6 +102,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/provusinc-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/provusinc/terms/provusinc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/provusinc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/provusinc/eligibility/provusinc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/provusinc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/provusinc/ai-preferences/provusinc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/provusinc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/provusinc/data-license/provusinc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/provusinc-data-license.yml
 coverage:
   checked: '2026-08-13'
   detail: Provus publishes no developer portal or spec at all — the entire product reference is a Document360 knowledge base at docs.provus.ai that 302s every path to https://docs.provus.ai/login, and the product itself ships as a Salesforce AppExchange managed package whose integration surface is Salesforce's, not Provus'.
@@ -126,21 +150,32 @@ network: true
 overview: 'Provus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, CPQ, Services Quoting, Professional Services, and Pricing.
 
 
-  Provus'' developer surface includes documentation, engineering blog, pricing, signup flow, support, and 8 more developer resources.'
+  Provus'' developer surface includes documentation, engineering blog, pricing, signup flow, support, and 12 more developer resources.'
 plans:
-- name: Provusinc Plans Pricing
+- name: Provus Plans Pricing
   plan_count: 2
   slug: provusinc-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Provusinc Rate Limits
+  name: Provus Rate Limits
   slug: provusinc-rate-limits
 score:
   band: emerging
-  composite: 17.2
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 18.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.34
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -154,15 +189,16 @@ score:
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 17.2
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,7 +207,7 @@ score:
 screenshot: https://apis.io/screenshots/provusinc/provusinc-2026-09-02T152244.png
 security:
 - kind: domain-security
-  name: Provusinc Domain Security
+  name: Provus Domain Security
   slug: provusinc-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: provusinc

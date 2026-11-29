@@ -17,76 +17,474 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.7
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 99
   human_in_the_loop: 0
   name: Google Cloud Platform Agentic Access
-  operation_count: 28
+  operation_count: 196
   slug: google-cloud-platform-agentic-access
-  summary_line: 28 operations · 16 acting
-api_count: 1
+  summary_line: 196 operations · 99 acting
+api_count: 31
 apis:
-- baseURL: https://compute.googleapis.com
-  baseurl_source: declared
-  description: Manage Google Cloud folders. Folders provide an additional grouping mechanism and isolation boundary between projects. They can be used to model organizational structure, departments, teams, or enviro
-  name: Google Cloud Platform Folders API
-  slug: google-cloud-platform-folders-api
-- baseURL: https://compute.googleapis.com
-  baseurl_source: declared
-  description: Long-running operations returned by Resource Manager API methods. Some methods return an Operation resource to track the progress of asynchronous requests.
-  name: Google Cloud Platform Operations API
-  slug: google-cloud-platform-operations-api
-- baseURL: https://compute.googleapis.com
-  baseurl_source: declared
-  description: Manage Google Cloud organizations. An organization is the root node in the Google Cloud resource hierarchy, typically representing a company or business entity. Organizations are tied to a Google Work
-  name: Google Cloud Platform Organizations API
-  slug: google-cloud-platform-organizations-api
-- baseURL: https://compute.googleapis.com
-  baseurl_source: declared
-  description: Manage Google Cloud projects. A project is the base-level organizing entity in Google Cloud and is required to use most Google Cloud services. Projects contain resources and are associated with billin
-  name: Google Cloud Platform Projects API
-  slug: google-cloud-platform-projects-api
-- baseURL: https://compute.googleapis.com
-  baseurl_source: declared
-  description: Manage tag bindings that associate tag values with Google Cloud resources. Tag bindings connect tag values to specific resources in the hierarchy.
-  name: Google Cloud Platform TagBindings API
-  slug: google-cloud-platform-tagbindings-api
-- baseURL: https://compute.googleapis.com
-  baseurl_source: declared
-  description: Manage tag keys used to organize and categorize Google Cloud resources. Tag keys define the namespace for tag values that can be attached to resources.
-  name: Google Cloud Platform TagKeys API
-  slug: google-cloud-platform-tagkeys-api
 - description: Unified AI platform for building, deploying, and scaling ML models.
   name: Vertex AI API
   slug: vertex-ai-api
+- baseURL: https://cloudasset.googleapis.com
+  baseurl_source: declared
+  description: The Assets API from Google Cloud Platform — 1 operation(s) for assets.
+  name: Google Cloud Platform Assets API
+  phrasing_intents:
+  - id: cloudasset.assets.list
+    intent: List assets in a project
+    question: How do I list the assets in my Google Cloud project?
+  phrasing_ops: 1
+  slug: google-cloud-platform-assets-api
+- baseURL: https://billingbudgets.googleapis.com
+  baseurl_source: declared
+  description: The BillingAccounts API from Google Cloud Platform — 10 operation(s) for billingaccounts.
+  name: Google Cloud Platform Billing Accounts API
+  phrasing_intents:
+  - id: billingbudgets.billingAccounts.budgets.create
+    intent: Create a budget on a billing account
+    question: How do I set a monthly spend budget for a billing account?
+  - id: billingbudgets.billingAccounts.budgets.list
+    intent: List budgets on a billing account
+    question: Which budgets have I set up on a billing account?
+  - id: billingbudgets.billingAccounts.budgets.delete
+    intent: Delete a budget on a billing account
+    question: How do I remove a budget from a billing account?
+  - id: billingbudgets.billingAccounts.budgets.patch
+    intent: Update a budget on a billing account
+    question: Can I change the spend threshold on an existing billing account budget?
+  - id: billingbudgets.billingAccounts.budgets.get
+    intent: Get a budget on a billing account
+    question: What amount and thresholds does a specific billing account budget have?
+  - id: cloudbilling.billingAccounts.setIamPolicy
+    intent: Set the IAM policy on a billing account
+    question: How do I grant a user access to a billing account?
+  - id: cloudbilling.billingAccounts.list
+    intent: List billing accounts I can view
+    question: Which billing accounts does my current user have permission to view?
+  - id: cloudbilling.billingAccounts.create
+    intent: Create a subaccount under a billing account
+    question: How do I create a new subaccount under an existing billing account?
+  phrasing_ops: 16
+  slug: google-cloud-platform-billingaccounts-api
+- baseURL: https://cloudbilling.googleapis.com
+  baseurl_source: declared
+  description: The Card API from Google Cloud Platform — 1 operation(s) for card.
+  name: Google Cloud Platform Card API
+  phrasing_intents:
+  - id: cloudbilling.getCard
+    intent: Get the agent's card
+    question: What card does the agent have set up?
+  phrasing_ops: 1
+  slug: google-cloud-platform-card-api
+- baseURL: https://cloudasset.googleapis.com
+  baseurl_source: declared
+  description: The Cloud Asset API V1 API API from Google Cloud Platform — 11 operation(s) for cloud asset api v1 api.
+  name: Google Cloud Platform Cloud Asset API V1 API
+  phrasing_intents:
+  - id: cloudasset.analyzeIamPolicy
+    intent: Analyze who has access to a resource
+    question: Which users have access to a particular resource?
+  - id: cloudasset.analyzeOrgPolicies
+    intent: Analyze org policies for a constraint
+    question: Which organization policies apply to a given constraint?
+  - id: cloudasset.exportAssets
+    intent: Export assets to Cloud Storage or BigQuery
+    question: Can I export my cloud assets to a Cloud Storage bucket or BigQuery table?
+  - id: cloudasset.searchAllIamPolicies
+    intent: Search IAM policies across a scope
+    question: Which IAM policies grant a given role to anyone in my project?
+  - id: cloudasset.analyzeOrgPolicyGovernedContainers
+    intent: Find containers governed by a policy constraint
+    question: Which folders and projects are governed by an organization policy constraint?
+  - id: cloudasset.analyzeMove
+    intent: Preview moving a resource to a new parent
+    question: What would happen if I moved a project to a different folder?
+  - id: cloudasset.searchAllResources
+    intent: Search all cloud resources
+    question: What compute and storage resources exist in my project?
+  - id: cloudasset.analyzeIamPolicyLongrunning
+    intent: Analyze IAM access and write results to storage
+    question: Can I run a large IAM access analysis and write the results to Cloud Storage or BigQuery?
+  phrasing_ops: 11
+  slug: google-cloud-platform-cloud-asset-api-v1-api-api
+- baseURL: https://cloudasset.googleapis.com
+  baseurl_source: declared
+  description: The EffectiveIamPolicies API from Google Cloud Platform — 1 operation(s) for effectiveiampolicies.
+  name: Google Cloud Platform Effective Iam Policies API
+  phrasing_intents:
+  - id: cloudasset.effectiveIamPolicies.batchGet
+    intent: Get effective IAM policies for several resources
+    question: What policy applies to a group of resources when I list them together?
+  phrasing_ops: 1
+  slug: google-cloud-platform-effectiveiampolicies-api
 - baseURL: https://cloudresourcemanager.googleapis.com
   baseurl_source: declared
-  description: Manage tag values associated with tag keys. Tag values are the specific labels that can be bound to resources through tag bindings.
+  description: The EffectiveTags API from Google Cloud Platform — 1 operation(s) for effectivetags.
+  name: Google Cloud Platform Effective Tags API
+  phrasing_intents:
+  - id: cloudresourcemanager.effectiveTags.list
+    intent: List effective tags on a resource
+    question: What effective tags are applied to a folder or project?
+  phrasing_ops: 1
+  slug: google-cloud-platform-effectivetags-api
+- baseURL: https://cloudasset.googleapis.com
+  baseurl_source: declared
+  description: The Feeds API from Google Cloud Platform — 2 operation(s) for feeds.
+  name: Google Cloud Platform Feeds API
+  phrasing_intents:
+  - id: cloudasset.feeds.create
+    intent: Create an asset feed
+    question: How do I start exporting asset updates to a destination?
+  - id: cloudasset.feeds.list
+    intent: List asset feeds
+    question: Which asset feeds are listening to updates in my project?
+  - id: cloudasset.feeds.delete
+    intent: Delete an asset feed
+    question: How do I stop exporting asset updates by deleting a feed?
+  - id: cloudasset.feeds.get
+    intent: Get an asset feed
+    question: What filter and destination does a specific asset feed have?
+  - id: cloudasset.feeds.patch
+    intent: Update an asset feed
+    question: How do I change the filter on an existing asset feed?
+  phrasing_ops: 5
+  slug: google-cloud-platform-feeds-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The Folders API from Google Cloud Platform — 22 operation(s) for folders.
+  name: Google Cloud Platform Folders API
+  phrasing_intents:
+  - id: cloudresourcemanager.folders.getIamPolicy
+    intent: Get a folder's IAM policy
+    question: What access control policy is set on a folder?
+  - id: cloudresourcemanager.folders.create
+    intent: Create a folder
+    question: How do I create a new folder under a parent?
+  - id: cloudresourcemanager.folders.list
+    intent: List folders under a parent
+    question: Which folders sit under a given parent folder?
+  - id: cloudresourcemanager.folders.delete
+    intent: Delete a folder
+    question: How do I delete a folder?
+  - id: cloudresourcemanager.folders.patch
+    intent: Rename a folder
+    question: Can I change a folder's display name?
+  - id: cloudresourcemanager.folders.get
+    intent: Get a folder
+    question: What are the details of a specific folder?
+  - id: cloudresourcemanager.folders.move
+    intent: Move a folder under a new parent
+    question: How do I move a folder to a different parent?
+  - id: cloudresourcemanager.folders.updateBoundaryConfig
+    intent: Update a folder's boundary configuration
+    question: How do I change the tag key on a folder's BoundaryConfig?
+  phrasing_ops: 39
+  slug: google-cloud-platform-folders-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The Liens API from Google Cloud Platform — 2 operation(s) for liens.
+  name: Google Cloud Platform Liens API
+  phrasing_intents:
+  - id: cloudresourcemanager.liens.delete
+    intent: Remove a lien from a resource
+    question: How do I remove a lien that's blocking a resource?
+  - id: cloudresourcemanager.liens.get
+    intent: Get a lien on a resource
+    question: How do I look up one lien on a project or folder?
+  - id: cloudresourcemanager.liens.list
+    intent: List liens on a resource
+    question: Which liens are applied to a project or folder?
+  - id: cloudresourcemanager.liens.create
+    intent: Apply a lien to a resource
+    question: How do I block certain actions on a project with a lien?
+  phrasing_ops: 4
+  slug: google-cloud-platform-liens-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The Locations API from Google Cloud Platform — 2 operation(s) for locations.
+  name: Google Cloud Platform Locations API
+  phrasing_intents:
+  - id: cloudresourcemanager.locations.tagBindingCollections.get
+    intent: Get a resource's direct tag bindings
+    question: Which tag keys and values are directly attached to a GCP resource?
+  - id: cloudresourcemanager.locations.tagBindingCollections.patch
+    intent: Update a resource's direct tag bindings
+    question: How do I change the tag keys directly bound to a resource?
+  - id: cloudresourcemanager.locations.effectiveTagBindingCollections.get
+    intent: Get a resource's effective tag bindings
+    question: What tag bindings apply to a resource when inherited ones are included?
+  phrasing_ops: 3
+  slug: google-cloud-platform-locations-api
+- baseURL: https://cloudbilling.googleapis.com
+  baseurl_source: declared
+  description: The Message API from Google Cloud Platform — 2 operation(s) for message.
+  name: Google Cloud Platform Message API
+  phrasing_intents:
+  - id: cloudbilling.message.send
+    intent: Send a blocking message to the agent
+    question: How do I send a message to the Cloud Billing agent and wait for the task to finish?
+  - id: cloudbilling.message.stream
+    intent: Stream task updates for a message
+    question: How do I stream task updates until a sent message's task is interrupted or terminal?
+  phrasing_ops: 2
+  slug: google-cloud-platform-message-api
+- baseURL: https://cloudasset.googleapis.com
+  baseurl_source: declared
+  description: The Operations API from Google Cloud Platform — 2 operation(s) for operations.
+  name: Google Cloud Platform Operations API
+  phrasing_intents:
+  - id: cloudasset.operations.get
+    intent: Check a long-running Cloud Asset operation
+    question: Has my long-running asset inventory operation finished?
+  - id: cloudresourcemanager.operations.get
+    intent: Check a Cloud Resource Manager long-running operation
+    question: Has my Cloud Resource Manager operation finished?
+  phrasing_ops: 2
+  slug: google-cloud-platform-operations-api
+- baseURL: https://cloudbilling.googleapis.com
+  baseurl_source: declared
+  description: The Organizations API from Google Cloud Platform — 22 operation(s) for organizations.
+  name: Google Cloud Platform Organizations API
+  phrasing_intents:
+  - id: cloudbilling.organizations.billingAccounts.list
+    intent: List billing accounts for an organization
+    question: Which billing accounts can I view under an organization?
+  - id: cloudbilling.organizations.billingAccounts.create
+    intent: Create a billing subaccount
+    question: How do I create a subaccount under an organization?
+  - id: cloudbilling.organizations.billingAccounts.move
+    intent: Move a billing account to another organization
+    question: Can I move a billing account to a different parent organization?
+  - id: cloudresourcemanager.organizations.updateBoundaryConfig
+    intent: Update an organization's boundary config
+    question: Can I change the tag key on an organization's boundary config?
+  - id: cloudresourcemanager.organizations.getBoundaryConfig
+    intent: Get an organization's boundary config
+    question: What tag key is set on an organization's boundary config?
+  - id: cloudresourcemanager.organizations.testIamPermissions
+    intent: Check IAM permissions on an organization
+    question: What permissions does my account have on an organization?
+  - id: cloudresourcemanager.organizations.getIamPolicy
+    intent: Get an organization's IAM policy
+    question: What access control policy is set on an organization?
+  - id: cloudresourcemanager.organizations.get
+    intent: Get an organization
+    question: What are the details of a Cloud organization?
+  phrasing_ops: 39
+  slug: google-cloud-platform-organizations-api
+- baseURL: https://cloudbilling.googleapis.com
+  baseurl_source: declared
+  description: The Projects API from Google Cloud Platform — 19 operation(s) for projects.
+  name: Google Cloud Platform Projects API
+  phrasing_intents:
+  - id: cloudbilling.projects.updateBillingInfo
+    intent: Set or change a project's billing account
+    question: How do I associate a project with a billing account?
+  - id: cloudbilling.projects.getBillingInfo
+    intent: Get a project's billing info
+    question: Which billing account is a project currently billed to?
+  - id: cloudresourcemanager.projects.setIamPolicy
+    intent: Replace a project's IAM policy
+    question: How do I replace the IAM policy on a project?
+  - id: cloudresourcemanager.projects.getIamPolicy
+    intent: Get a project's IAM policy
+    question: What IAM roles are set on a project?
+  - id: cloudresourcemanager.projects.get
+    intent: Get a project's details
+    question: What are the details of a specific project?
+  - id: cloudresourcemanager.projects.delete
+    intent: Delete a project
+    question: How do I delete a project?
+  - id: cloudresourcemanager.projects.patch
+    intent: Update a project's display name and labels
+    question: How do I rename a project or change its labels?
+  - id: cloudresourcemanager.projects.search
+    intent: Search projects by query
+    question: How do I find projects that match a query?
+  phrasing_ops: 32
+  slug: google-cloud-platform-projects-api
+- baseURL: https://cloudbilling.googleapis.com
+  baseurl_source: declared
+  description: The Services API from Google Cloud Platform — 2 operation(s) for services.
+  name: Google Cloud Platform Services API
+  phrasing_intents:
+  - id: cloudbilling.services.list
+    intent: List public cloud services
+    question: Which Google Cloud services are available to bill?
+  - id: cloudbilling.services.skus.list
+    intent: List SKUs for a cloud service
+    question: What pricing SKUs are available for a given cloud service?
+  phrasing_ops: 2
+  slug: google-cloud-platform-services-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The TagBindings API from Google Cloud Platform — 2 operation(s) for tagbindings.
+  name: Google Cloud Platform Tag Bindings API
+  phrasing_intents:
+  - id: cloudresourcemanager.tagBindings.create
+    intent: Bind a tag value to a resource
+    question: How do I tag a project with a tag value?
+  - id: cloudresourcemanager.tagBindings.list
+    intent: List tag bindings on a resource
+    question: Which tags are bound to a particular project or folder?
+  - id: cloudresourcemanager.tagBindings.delete
+    intent: Untag a resource
+    question: How do I remove a tag from a project?
+  phrasing_ops: 3
+  slug: google-cloud-platform-tagbindings-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The TagKeys API from Google Cloud Platform — 6 operation(s) for tagkeys.
+  name: Google Cloud Platform Tag Keys API
+  phrasing_intents:
+  - id: cloudresourcemanager.tagKeys.delete
+    intent: Delete a TagKey
+    question: How do I delete a TagKey?
+  - id: cloudresourcemanager.tagKeys.patch
+    intent: Update a TagKey
+    question: How do I change the description or allowed values regex of a TagKey?
+  - id: cloudresourcemanager.tagKeys.get
+    intent: Get a TagKey
+    question: How do I read a TagKey by its resource ID?
+  - id: cloudresourcemanager.tagKeys.setIamPolicy
+    intent: Set the IAM policy on a TagKey
+    question: How do I replace the access policy on a TagKey?
+  - id: cloudresourcemanager.tagKeys.list
+    intent: List TagKeys under a parent
+    question: Which TagKeys exist under an organization or project?
+  - id: cloudresourcemanager.tagKeys.create
+    intent: Create a TagKey
+    question: How do I create a TagKey for tagging resources?
+  - id: cloudresourcemanager.tagKeys.getIamPolicy
+    intent: Get the IAM policy on a TagKey
+    question: What access policy is set on a TagKey?
+  - id: cloudresourcemanager.tagKeys.getNamespaced
+    intent: Get a TagKey by its namespaced name
+    question: How do I fetch a TagKey using its namespaced name?
+  phrasing_ops: 9
+  slug: google-cloud-platform-tagkeys-api
+- baseURL: https://cloudbilling.googleapis.com
+  baseurl_source: declared
+  description: The Tasks API from Google Cloud Platform — 5 operation(s) for tasks.
+  name: Google Cloud Platform Tasks API
+  phrasing_intents:
+  - id: cloudbilling.tasks.get
+    intent: Get a task's current state
+    question: What is the current state of a task I'm tracking?
+  - id: cloudbilling.tasks.subscribe
+    intent: Stream updates for a task
+    question: How do I stream task updates as they happen?
+  - id: cloudbilling.tasks.cancel
+    intent: Cancel a task
+    question: Can I cancel a task that is still in progress?
+  - id: cloudbilling.tasks.pushNotificationConfigs.delete
+    intent: Delete a task's push notification config
+    question: How do I remove a push notification config from a task?
+  - id: cloudbilling.tasks.pushNotificationConfigs.get
+    intent: Get a task's push notification config
+    question: How do I read the push notification config set on a task?
+  - id: cloudbilling.tasks.pushNotificationConfigs.list
+    intent: List push notification configs for a task
+    question: Which push notification configs are set on a task?
+  - id: cloudbilling.tasks.pushNotificationConfigs.create
+    intent: Set a push notification config on a task
+    question: How do I get push notifications sent to a URL when a task changes?
+  phrasing_ops: 7
+  slug: google-cloud-platform-tasks-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The V3:fetchResourceSemantics API from Google Cloud Platform — 1 operation(s) for v3:fetchresourcesemantics.
+  name: Google Cloud Platform V3:fetch Resource Semantics API
+  phrasing_intents:
+  - id: cloudresourcemanager.fetchResourceSemantics
+    intent: Get semantics for a resource
+    question: What semantics are attached to a given GCP resource?
+  phrasing_ops: 1
+  slug: google-cloud-platform-v3-fetchresourcesemantics-api
+- baseURL: https://cloudasset.googleapis.com
+  baseurl_source: declared
+  description: The Saved Queries API from Google Cloud Platform — 2 operation(s) for saved queries.
+  name: Google Cloud Platform Saved Queries API
+  phrasing_intents:
+  - id: cloudasset.savedQueries.get
+    intent: Get a saved asset query
+    question: What content does a saved asset query hold?
+  - id: cloudasset.savedQueries.delete
+    intent: Delete a saved asset query
+    question: Can I delete a saved asset query I no longer use?
+  - id: cloudasset.savedQueries.patch
+    intent: Update a saved asset query
+    question: Can I change the description of a saved asset query?
+  - id: cloudasset.savedQueries.list
+    intent: List saved asset queries
+    question: Which saved asset queries exist in my project?
+  - id: cloudasset.savedQueries.create
+    intent: Create a saved asset query
+    question: How do I save a frequently run asset query?
+  phrasing_ops: 5
+  slug: google-cloud-platform-saved-queries-api
+- baseURL: https://cloudresourcemanager.googleapis.com
+  baseurl_source: declared
+  description: The Tag Values API from Google Cloud Platform — 8 operation(s) for tag values.
   name: Google Cloud Platform Tag Values API
+  phrasing_intents:
+  - id: cloudresourcemanager.tagValues.getNamespaced
+    intent: Look up a tag value by its namespaced name
+    question: How do I resolve a tag value's namespaced name to its resource?
+  - id: cloudresourcemanager.tagValues.delete
+    intent: Delete a tag value
+    question: How do I delete a tag value?
+  - id: cloudresourcemanager.tagValues.get
+    intent: Get a tag value by ID
+    question: What are the details of one tag value?
+  - id: cloudresourcemanager.tagValues.patch
+    intent: Update a tag value
+    question: How do I change the description of a tag value?
+  - id: cloudresourcemanager.tagValues.list
+    intent: List tag values under a tag key
+    question: Which tag values exist under a given tag key?
+  - id: cloudresourcemanager.tagValues.create
+    intent: Create a tag value under a tag key
+    question: How do I create a new tag value for a tag key?
+  - id: cloudresourcemanager.tagValues.testIamPermissions
+    intent: Check IAM permissions on a tag value
+    question: What permissions does my account have on a tag value?
+  - id: cloudresourcemanager.tagValues.getIamPolicy
+    intent: Get the IAM policy on a tag value
+    question: What access control policy is applied to a tag value?
+  phrasing_ops: 12
   slug: google-cloud-platform-tag-values-api
 arazzos:
 - description: Search for a folder, fetch its record, then list the projects directly under it.
@@ -155,7 +553,7 @@ arazzos:
 - description: Find an organization, list its folders, then list the projects directly under it.
   name: Google Cloud Platform Walk Resource Hierarchy
   slug: google-cloud-platform-walk-resource-hierarchy-workflow
-artifact_total: 195
+artifact_total: 272
 collections:
 - collection_type: postman
   name: Google Cloud Platform Google Cloud Resource Manager API
@@ -185,6 +583,11 @@ collections:
   name: Google Cloud Platform Google Cloud Resource Manager Folders TagValues API
   slug: open-google-cloud-platform-tagvalues-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-platform/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
 - group: design
   href: https://artifacts.apis.io/google-cloud-platform/rules/google-cloud-platform-spectral-rules.yml
   title: ''
@@ -614,6 +1017,41 @@ common:
   title: ''
   type: SpectralRules
   url: rules/google-cloud-platform-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-platform/terms/google-cloud-platform-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-platform-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-platform/privacy/google-cloud-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-cloud-platform-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-platform/deprecation/google-cloud-platform-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/google-cloud-platform-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-platform/compliance/google-cloud-platform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/google-cloud-platform-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-platform/eligibility/google-cloud-platform-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-platform-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-platform/ai-preferences/google-cloud-platform-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-platform-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-platform/data-license/google-cloud-platform-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-platform-data-license.yml
 created: '2024-01-15'
 description: Google Cloud Platform enables developers to build, test, and deploy applications on Google's highly-scalable and reliable infrastructure.
 examples:
@@ -878,18 +1316,147 @@ json_schemas:
 - name: Google Cloud Platform Project Schema
   property_count: 9
   slug: gcp-project
+- name: AgentCard
+  property_count: 18
+  slug: google-cloud-platform-agent-card
+- name: AnalyzeIamPolicyLongrunningRequest
+  property_count: 3
+  slug: google-cloud-platform-analyze-iam-policy-longrunning-request
+- name: AnalyzeIamPolicyResponse
+  property_count: 3
+  slug: google-cloud-platform-analyze-iam-policy-response
+- name: BatchGetEffectiveIamPoliciesResponse
+  property_count: 1
+  slug: google-cloud-platform-batch-get-effective-iam-policies-response
+- name: BillingAccount
+  property_count: 6
+  slug: google-cloud-platform-billing-account
 - name: Binding
   property_count: 3
   slug: google-cloud-platform-binding
+- name: BoundaryConfig
+  property_count: 4
+  slug: google-cloud-platform-boundary-config
+- name: Boundary
+  property_count: 8
+  slug: google-cloud-platform-boundary
+- name: CancelTaskRequest
+  property_count: 1
+  slug: google-cloud-platform-cancel-task-request
+- name: CapabilityConfig
+  property_count: 9
+  slug: google-cloud-platform-capability-config
+- name: CreateFeedRequest
+  property_count: 2
+  slug: google-cloud-platform-create-feed-request
+- name: EffectiveTagBindingCollection
+  property_count: 3
+  slug: google-cloud-platform-effective-tag-binding-collection
+- name: Empty
+  property_count: 0
+  slug: google-cloud-platform-empty
+- name: ExportAssetsRequest
+  property_count: 5
+  slug: google-cloud-platform-export-assets-request
 - name: Expr
   property_count: 4
   slug: google-cloud-platform-expr
+- name: Feed
+  property_count: 7
+  slug: google-cloud-platform-feed
+- name: FetchResourceSemanticsResponse
+  property_count: 2
+  slug: google-cloud-platform-fetch-resource-semantics-response
 - name: Folder
   property_count: 8
   slug: google-cloud-platform-folder
 - name: GetIamPolicyRequest
   property_count: 1
   slug: google-cloud-platform-getiampolicyrequest
+- name: GoogleCloudBillingBudgetsV1Budget
+  property_count: 9
+  slug: google-cloud-platform-google-cloud-billing-budgets-v1-budget
+- name: GoogleCloudBillingBudgetsV1ListBudgetsResponse
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-billing-budgets-v1-list-budgets-response
+- name: GoogleCloudEssentialcontactsV1ComputeContactsResponse
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-essentialcontacts-v1-compute-contacts-response
+- name: GoogleCloudEssentialcontactsV1Contact
+  property_count: 6
+  slug: google-cloud-platform-google-cloud-essentialcontacts-v1-contact
+- name: GoogleCloudEssentialcontactsV1ListContactsResponse
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-essentialcontacts-v1-list-contacts-response
+- name: GoogleCloudEssentialcontactsV1SendTestMessageRequest
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-essentialcontacts-v1-send-test-message-request
+- name: GoogleCloudOrgpolicyV2CustomConstraint
+  property_count: 8
+  slug: google-cloud-platform-google-cloud-orgpolicy-v2-custom-constraint
+- name: GoogleCloudOrgpolicyV2ListConstraintsResponse
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-orgpolicy-v2-list-constraints-response
+- name: GoogleCloudOrgpolicyV2ListCustomConstraintsResponse
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-orgpolicy-v2-list-custom-constraints-response
+- name: GoogleCloudOrgpolicyV2ListPoliciesResponse
+  property_count: 2
+  slug: google-cloud-platform-google-cloud-orgpolicy-v2-list-policies-response
+- name: GoogleCloudOrgpolicyV2Policy
+  property_count: 5
+  slug: google-cloud-platform-google-cloud-orgpolicy-v2-policy
+- name: GoogleProtobufEmpty
+  property_count: 0
+  slug: google-cloud-platform-google-protobuf-empty
+- name: Lien
+  property_count: 6
+  slug: google-cloud-platform-lien
+- name: ListAssetsResponse
+  property_count: 3
+  slug: google-cloud-platform-list-assets-response
+- name: ListBillingAccountsResponse
+  property_count: 2
+  slug: google-cloud-platform-list-billing-accounts-response
+- name: ListCapabilityConfigsResponse
+  property_count: 2
+  slug: google-cloud-platform-list-capability-configs-response
+- name: ListEffectiveTagsResponse
+  property_count: 2
+  slug: google-cloud-platform-list-effective-tags-response
+- name: ListFeedsResponse
+  property_count: 1
+  slug: google-cloud-platform-list-feeds-response
+- name: ListLiensResponse
+  property_count: 2
+  slug: google-cloud-platform-list-liens-response
+- name: ListProjectBillingInfoResponse
+  property_count: 2
+  slug: google-cloud-platform-list-project-billing-info-response
+- name: ListProjectsResponse
+  property_count: 2
+  slug: google-cloud-platform-list-projects-response
+- name: ListSavedQueriesResponse
+  property_count: 2
+  slug: google-cloud-platform-list-saved-queries-response
+- name: ListServicesResponse
+  property_count: 2
+  slug: google-cloud-platform-list-services-response
+- name: ListSkusResponse
+  property_count: 2
+  slug: google-cloud-platform-list-skus-response
+- name: ListTagBindingsResponse
+  property_count: 2
+  slug: google-cloud-platform-list-tag-bindings-response
+- name: ListTagHoldsResponse
+  property_count: 2
+  slug: google-cloud-platform-list-tag-holds-response
+- name: ListTagKeysResponse
+  property_count: 2
+  slug: google-cloud-platform-list-tag-keys-response
+- name: ListTaskPushNotificationConfigResponse
+  property_count: 2
+  slug: google-cloud-platform-list-task-push-notification-config-response
 - name: ListFoldersResponse
   property_count: 2
   slug: google-cloud-platform-listfoldersresponse
@@ -917,9 +1484,21 @@ json_schemas:
 - name: Policy
   property_count: 3
   slug: google-cloud-platform-policy
+- name: ProjectBillingInfo
+  property_count: 4
+  slug: google-cloud-platform-project-billing-info
 - name: Project
   property_count: 10
   slug: google-cloud-platform-project
+- name: QueryAssetsRequest
+  property_count: 8
+  slug: google-cloud-platform-query-assets-request
+- name: QueryAssetsResponse
+  property_count: 5
+  slug: google-cloud-platform-query-assets-response
+- name: SavedQuery
+  property_count: 8
+  slug: google-cloud-platform-saved-query
 - name: SearchFoldersResponse
   property_count: 2
   slug: google-cloud-platform-searchfoldersresponse
@@ -929,12 +1508,39 @@ json_schemas:
 - name: SearchProjectsResponse
   property_count: 2
   slug: google-cloud-platform-searchprojectsresponse
+- name: SendMessageRequest
+  property_count: 4
+  slug: google-cloud-platform-send-message-request
+- name: SendMessageResponse
+  property_count: 2
+  slug: google-cloud-platform-send-message-response
+- name: SetIamPolicyRequest
+  property_count: 2
+  slug: google-cloud-platform-set-iam-policy-request
 - name: SetIamPolicyRequest
   property_count: 2
   slug: google-cloud-platform-setiampolicyrequest
 - name: Status
   property_count: 3
   slug: google-cloud-platform-status
+- name: StreamResponse
+  property_count: 4
+  slug: google-cloud-platform-stream-response
+- name: TagBindingCollection
+  property_count: 4
+  slug: google-cloud-platform-tag-binding-collection
+- name: TagBinding
+  property_count: 4
+  slug: google-cloud-platform-tag-binding
+- name: TagHold
+  property_count: 5
+  slug: google-cloud-platform-tag-hold
+- name: TagKey
+  property_count: 11
+  slug: google-cloud-platform-tag-key
+- name: TagValue
+  property_count: 8
+  slug: google-cloud-platform-tag-value
 - name: TagBinding
   property_count: 4
   slug: google-cloud-platform-tagbinding
@@ -944,12 +1550,24 @@ json_schemas:
 - name: TagValue
   property_count: 8
   slug: google-cloud-platform-tagvalue
+- name: TaskPushNotificationConfig
+  property_count: 2
+  slug: google-cloud-platform-task-push-notification-config
+- name: Task
+  property_count: 6
+  slug: google-cloud-platform-task
+- name: TestIamPermissionsRequest
+  property_count: 1
+  slug: google-cloud-platform-test-iam-permissions-request
 - name: UndeleteFolderRequest
   property_count: 0
   slug: google-cloud-platform-undeletefolderrequest
 - name: UndeleteProjectRequest
   property_count: 0
   slug: google-cloud-platform-undeleteprojectrequest
+- name: UpdateFeedRequest
+  property_count: 2
+  slug: google-cloud-platform-update-feed-request
 json_structures:
 - name: Cloud Resource Manager Binding Structure
   property_count: 2
@@ -1044,18 +1662,18 @@ modified: '2026-06-20'
 name: Google Cloud Platform
 nav: Providers
 network: true
-overview: 'Google Cloud Platform publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Folders API, Operations API, Organizations API, and 5 more. Tagged areas include API Management, Cloud Computing, Infrastructure, Platform-as-a-Service, and A2A.
+overview: 'Google Cloud Platform publishes 31 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Assets API, Billing Accounts API, Card API, and 19 more. Tagged areas include API Management, Cloud Computing, Infrastructure, Platform-as-a-Service, and A2A.
 
 
   The Google Cloud Platform catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Cloud Platform''s developer surface includes API reference, authentication, changelog, CLI, sandbox, developer portal, documentation, and 85 more developer resources.'
+  Google Cloud Platform''s developer surface includes API reference, authentication, changelog, CLI, sandbox, developer portal, documentation, and 93 more developer resources.'
 plans:
 - name: Google Cloud Platform Plans Pricing
   plan_count: 0
   slug: google-cloud-platform-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 7
   name: Google Cloud Platform Rate Limits
@@ -1073,16 +1691,16 @@ rules:
     warn: 4
   slug: google-cloud-platform-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 120
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Google Cloud Platform API Rules
-  rule_count: 79
+  rule_count: 66
   severity_counts:
-    error: 72
+    error: 56
     hint: 0
-    info: 2
-    warn: 5
+    info: 1
+    warn: 9
   slug: google-cloud-platform-rules
 - authorship: generated
   effective_rule_count: 57
@@ -1102,41 +1720,59 @@ scopes:
   slug: google-cloud-platform-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: strong
-  composite: 64.8
+  band: exemplar
+  composite: 68.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.78
   coverage:
-    artifact_dirs: 40
-    catalog_earned: 55.4
+    artifact_dirs: 55
+    catalog_earned: 53.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 59.6
+    catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 65.3
-    developer_ergonomics: 85.7
-    discoverability: 63.3
-    operational_transparency: 60.5
-  previous_composite: 60.7
+    contract_quality: 71.9
+    developer_ergonomics: 87.5
+    discoverability: 61.7
+    operational_transparency: 61.9
+  previous_composite: 68.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 7
+      marker_coverage: 72.4
+      total: 29
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1159,6 +1795,14 @@ security:
   name: Google Cloud Platform Trust Center
   slug: google-cloud-platform-trust-center
   summary_line: SOC 1, SOC 2, SOC 3, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, ISO/IEC 27701, PCI DSS, HIPAA, FedRAMP High, CSA STAR, GDPR, FIPS 140-2
+skill_count: 3
+skills:
+- name: asset-inventory
+  slug: google-cloud-platform-asset-inventory
+- name: essential-contacts
+  slug: google-cloud-platform-essential-contacts
+- name: provision-project
+  slug: google-cloud-platform-provision-project
 slug: google-cloud-platform
 tags:
 - API Management

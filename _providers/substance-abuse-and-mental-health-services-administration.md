@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Substance Abuse And Mental Health Services Administration Agentic Access
+  name: Substance Abuse and Mental Health Services Administration Agentic Access
   operation_count: 1
   slug: substance-abuse-and-mental-health-services-administration-agentic-access
   summary_line: 1 operation
@@ -178,6 +182,11 @@ common:
   title: ''
   type: Examples
   url: examples/samhsa-search-treatment-facilities-example.json
+- group: other
+  href: https://artifacts.apis.io/substance-abuse-and-mental-health-services-administration/privacy/substance-abuse-and-mental-health-services-administration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/substance-abuse-and-mental-health-services-administration-privacy-policy.yml
 created: '2024-12-03'
 description: The Substance Abuse and Mental Health Services Administration (SAMHSA) is a branch of the U.S. Department of Health and Human Services dedicated to improving the quality and availability of prevention, treatment, and recovery support services for individuals struggling with substance abuse and mental health disorders. SAMHSA provides APIs and open data for the behavioral health treatment services locator, national survey data (NSDUH), treatment episode statistics (TEDS), and state mental health data.
 examples:
@@ -187,7 +196,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Substance Abuse And Mental Health Services Administration Finops
+  name: Substance Abuse and Mental Health Services Administration Finops
   primary_unit: request
   service_category: API
   slug: substance-abuse-and-mental-health-services-administration-finops
@@ -214,21 +223,21 @@ modified: '2026-10-06'
 name: Substance Abuse and Mental Health Services Administration
 nav: Providers
 network: true
-overview: 'Substance Abuse and Mental Health Services Administration publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Treatment Facilities API, and 2 more. Tagged areas include Federal Government, Public Health, Behavioral Health, Substance Use Disorders, and Mental Health.
+overview: 'Substance Abuse and Mental Health Services Administration publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Treatment Facilities API, and 2 more. Tagged areas include Federal Government, Public Health, Behavioral Health, Substance Use Disorders, and Mental Health.
 
 
   The Substance Abuse and Mental Health Services Administration catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Substance Abuse and Mental Health Services Administration''s developer surface includes engineering blog, FAQ, API reference, code examples, and 21 more developer resources.'
+  Substance Abuse and Mental Health Services Administration''s developer surface includes engineering blog, FAQ, API reference, code examples, and 22 more developer resources.'
 plans:
-- name: Substance Abuse And Mental Health Services Administration Plans Pricing
+- name: Substance Abuse and Mental Health Services Administration Plans Pricing
   plan_count: 3
   slug: substance-abuse-and-mental-health-services-administration-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Substance Abuse And Mental Health Services Administration Rate Limits
+  name: Substance Abuse and Mental Health Services Administration Rate Limits
   slug: substance-abuse-and-mental-health-services-administration-rate-limits
 rules:
 - authorship: generated
@@ -244,9 +253,20 @@ rules:
   slug: substance-abuse-and-mental-health-services-administration-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 33.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.7
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 56.8
     catalog_earned_first_party: 0.0
     catalog_gap: 58.3
@@ -254,18 +274,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 23.5
-    contract_quality: 58.0
+    contract_quality: 65.1
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.2
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -278,9 +298,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,7 +309,7 @@ score:
 screenshot: https://apis.io/screenshots/substance-abuse-and-mental-health-services-administration/substance-abuse-and-mental-health-services-administration-2026-06-20T194633.png
 security:
 - kind: domain-security
-  name: Substance Abuse And Mental Health Services Administration Domain Security
+  name: Substance Abuse and Mental Health Services Administration Domain Security
   slug: substance-abuse-and-mental-health-services-administration-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: substance-abuse-and-mental-health-services-administration

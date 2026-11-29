@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -343,6 +347,36 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/rybbit-io/rybbit
+- group: commercial
+  href: https://artifacts.apis.io/rybbit/terms/rybbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rybbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rybbit/privacy/rybbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rybbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rybbit/compliance/rybbit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rybbit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rybbit/eligibility/rybbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rybbit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rybbit/ai-preferences/rybbit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rybbit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rybbit/data-license/rybbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rybbit-data-license.yml
 created: '2026-06-21'
 description: Rybbit is an open-source, privacy-friendly web and product analytics platform positioned as a cookieless alternative to Google Analytics and Plausible. It ingests pageviews, custom events, autocaptured interactions, performance samples and JavaScript errors through a lightweight tracking script and an HTTP /api/track endpoint, and exposes a Bearer-key-authenticated Stats and Management API covering sites, sessions, users, goals, funnels, web vitals, session replays, organizations and teams. Since v2.8.0 Rybbit also runs a first-party hosted Model Context Protocol server at https://app.rybbit.io/api/mcp — 38 tools behind an OAuth 2.1 authorization server with PKCE, dynamic client registration and a 29-scope resource:action permission model — making it directly callable by AI agents. Rybbit publishes no OpenAPI. It can be self-hosted under AGPL-3.0, which ships the identical REST and MCP surface, or consumed as a managed cloud service.
 finops:
@@ -363,13 +397,13 @@ modified: '2026-08-13'
 name: Rybbit
 nav: Providers
 network: true
-overview: 'Rybbit publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Analytics API, Event Tracking API, and Sessions API. Tagged areas include Analytics, Web Analytics, Product Analytics, Privacy, and Open Source.
+overview: 'Rybbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Analytics API, Event Tracking API, and Sessions API. Tagged areas include Analytics, Web Analytics, Product Analytics, Privacy, and Open Source.
 
 
   The Rybbit catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rybbit''s developer surface includes authentication, engineering blog, documentation, changelog, sandbox, API reference, getting-started guide, and 42 more developer resources.'
+  Rybbit''s developer surface includes authentication, engineering blog, documentation, changelog, sandbox, API reference, getting-started guide, and 48 more developer resources.'
 plans:
 - name: Rybbit Plans Pricing
   plan_count: 3
@@ -377,7 +411,7 @@ plans:
 - name: Rybbit Price Estimates
   plan_count: 0
   slug: rybbit-price-estimates
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Rybbit Rate Limits
@@ -402,9 +436,26 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 69.9
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.51
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -414,11 +465,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 48.2
+    contract_quality: 52.4
     developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 69.9
+    operational_transparency: 57.1
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -441,8 +492,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

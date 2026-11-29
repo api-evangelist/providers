@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'OAuth 2.0 REST API for programmatic access to Burner line management, messaging (SMS/MMS) and configuration, plus a webhook system for real-time event notifications. Requests use `Authorization: Beare'
@@ -142,6 +146,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/burner-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/burner/terms/burner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/burner-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/burner/privacy/burner-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/burner-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/burner/eligibility/burner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/burner-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/burner/ai-preferences/burner-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/burner-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/burner/data-license/burner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/burner-data-license.yml
 created: '2026-07-17'
 description: Burner is the original second-phone-number app from Ad Hoc Labs (founded 2012, Los Angeles), letting people create multiple temporary or permanent phone numbers on a single iOS or Android device for privacy, communication management, and boundary-setting. Burner supports voice calls, SMS and MMS over VoIP/PSTN, with spam blocking, voicemail transcription, auto-reply and multi-line management. For developers, Burner exposes an OAuth 2.0 REST API (api.burnerapp.com) for programmatic line management and messaging, a webhook system for real-time event notifications, and the open-source Burner App Starter Kit (BASK) for building Burner-integrated apps and bots such as Hostbot and Ghostbot.
 image: https://cdn.prod.website-files.com/61a66db931b63404b86e2ae5/61c08c40a49820520cc24482_OpenGraph.jpg
@@ -156,13 +185,24 @@ overview: 'Burner is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Burner catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Burner''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 15 more developer resources.'
-random_paper: 6
+  Burner''s developer surface includes documentation, engineering blog, pricing, support, authentication, and 20 more developer resources.'
+random_paper: 4
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    base: 40.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.33
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -170,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 37.5
+    operational_transparency: 26.2
+  previous_composite: 39.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -185,9 +225,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

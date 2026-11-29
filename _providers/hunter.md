@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.4
-  scored_at: '2026-11-06'
+  score: 63.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 110
   human_in_the_loop: 0
   name: Hunter Agentic Access
-  operation_count: 25
+  operation_count: 182
   slug: hunter-agentic-access
-  summary_line: 25 operations · 11 acting
+  summary_line: 182 operations · 110 acting
 api_count: 1
 apis:
 - baseURL: https://api.hunter.io/v2
@@ -125,36 +129,159 @@ apis:
   baseurl_source: declared
   description: The API Keys API from Hunter — 2 operation(s) for api keys.
   name: Hunter API Keys API
+  phrasing_intents:
+  - id: listApiKeys
+    intent: List my API keys
+    question: Which API keys have I created on Hunter?
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I generate a new API key for my account?
+  - id: updateApiKey
+    intent: Update an API key
+    question: Can I rename or relabel an existing API key?
+  - id: replaceApiKey
+    intent: Replace an API key
+    question: How do I rotate an API key by replacing it with a new one?
+  - id: deleteApiKey
+    intent: Delete an API key
+    question: How do I revoke an API key I no longer use?
+  phrasing_ops: 5
   slug: hunter-api-keys-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Companies API from Hunter — 8 operation(s) for companies.
   name: Hunter Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List saved companies
+    question: Which companies have I saved in Hunter?
+  - id: createCompany
+    intent: Save a company
+    question: How do I add a company to my Hunter account?
+  - id: getCompany
+    intent: Get a saved company
+    question: What details are stored for one saved company?
+  - id: deleteCompany
+    intent: Delete a saved company
+    question: How do I remove a company from my account?
+  - id: moveCompaniesBulk
+    intent: Move companies to another list
+    question: Can I move several saved companies to a different list at once?
+  - id: copyCompaniesBulk
+    intent: Copy companies to another list
+    question: Is there a way to duplicate companies into another list without moving them?
+  - id: deleteCompaniesBulk
+    intent: Delete companies in bulk
+    question: How do I delete many companies from my account at once?
+  - id: tagCompaniesBulk
+    intent: Tag companies in bulk
+    question: Can I tag several companies at once?
+  phrasing_ops: 10
   slug: hunter-companies-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Connected Apps API from Hunter — 3 operation(s) for connected apps.
   name: Hunter Connected Apps API
+  phrasing_intents:
+  - id: listConnectedApps
+    intent: List apps connected to my account
+    question: Which apps have connected to my Hunter account?
+  - id: getConnectedApp
+    intent: Get one connected app
+    question: What details are stored for one connected app?
+  - id: pushToConnectedApp
+    intent: Push data to a connected app
+    question: How do I send data to an app connected to my account?
+  phrasing_ops: 3
   slug: hunter-connected-apps-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Email Accounts API from Hunter — 7 operation(s) for email accounts.
   name: Hunter Email Accounts API
+  phrasing_intents:
+  - id: listEmailAccounts
+    intent: List email accounts
+    question: Which email accounts are set up on my Hunter account?
+  - id: getEmailAccountCapacities
+    intent: Get sending capacities of email accounts
+    question: What is the sending capacity of each of my email accounts?
+  - id: getEmailAccount
+    intent: Get an email account
+    question: What are the details of one of my email accounts?
+  - id: updateEmailAccount
+    intent: Update an email account
+    question: Can I change just the sender name on an email account?
+  - id: replaceEmailAccount
+    intent: Replace an email account
+    question: How do I overwrite an entire email account record?
+  - id: getEmailAccountHealthReport
+    intent: Get an email account's health report
+    question: Is my sending account in good health?
+  - id: getEmailAccountUsage
+    intent: Get an email account's usage report
+    question: How many emails has my sending account sent?
+  - id: getEmailAccountWarmupReport
+    intent: Get an email account's warmup report
+    question: Has my sending account warmed up yet?
+  phrasing_ops: 9
   slug: hunter-email-accounts-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Enrichment API from Hunter — 3 operation(s) for enrichment.
   name: Hunter Enrichment API
+  phrasing_intents:
+  - id: enrichPerson
+    intent: Enrich a person's email or LinkedIn
+    question: Can I look up a person's full profile from just their email?
+  - id: enrichCompany
+    intent: Enrich a company by domain
+    question: Can I get company details from a website domain?
+  - id: enrichPersonAndCompany
+    intent: Enrich a person and their company together
+    question: Can I enrich a person and their company in one request?
+  phrasing_ops: 3
   slug: hunter-enrichment-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Feedback API from Hunter — 1 operation(s) for feedback.
   name: Hunter Feedback API
+  phrasing_intents:
+  - id: createFeedback
+    intent: Submit product feedback
+    question: How do I send feedback about the Hunter product?
+  phrasing_ops: 1
   slug: hunter-feedback-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Finder API from Hunter — 8 operation(s) for finder.
   name: Hunter Finder API
+  phrasing_intents:
+  - id: searchDomain
+    intent: Find email addresses by domain (GET)
+    question: How do I find people at a company's domain with a GET request?
+  - id: searchDomainWithPost
+    intent: Find email addresses by domain (POST)
+    question: Can I send a nested location filter in a POST body to find emails at a domain?
+  - id: findEmail
+    intent: Find one person's email by name or LinkedIn
+    question: How do I find a single professional email address from a person's name?
+  - id: countDomainEmails
+    intent: Count email addresses at a domain
+    question: How many email addresses does Hunter estimate exist for a domain?
+  - id: countDomains
+    intent: Count domains matching discovery filters
+    question: How many domains match my discovery filters?
+  - id: findDomain
+    intent: Find a company's domain
+    question: How do I find the website domain for a company name?
+  - id: findDomainWithPost
+    intent: Find a company's domain via POST
+    question: Can I POST a company name to find its domain instead of using the GET endpoint?
+  - id: revealMultiDomainSearch
+    intent: Reveal emails from a multi-domain search
+    question: How do I reveal the actual email addresses from a multi-domain search I ran earlier?
+  phrasing_ops: 11
   slug: hunter-finder-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
@@ -165,51 +292,194 @@ apis:
   baseurl_source: declared
   description: The Messages API from Hunter — 1 operation(s) for messages.
   name: Hunter Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List sent messages
+    question: Which messages have I sent?
+  - id: createMessage
+    intent: Send a one-off message
+    question: How do I send a one-off message to a lead?
+  phrasing_ops: 2
   slug: hunter-messages-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Multi-Domain Search API from Hunter — 1 operation(s) for multi-domain search.
   name: Hunter Multi-Domain Search API
+  phrasing_intents:
+  - id: multiDomainSearch
+    intent: Search professional email addresses across many companies
+    question: How do I find decision-makers at companies in a given industry?
+  phrasing_ops: 1
   slug: hunter-multi-domain-search-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Sequences API from Hunter — 10 operation(s) for sequences.
   name: Hunter Sequences API
+  phrasing_intents:
+  - id: listSequences
+    intent: List email sequences
+    question: Which email sequences have I created?
+  - id: createSequence
+    intent: Create an email sequence
+    question: How do I set up a new email sequence for outreach?
+  - id: getSequence
+    intent: Get an email sequence
+    question: What are the settings of one email sequence?
+  - id: updateSequence
+    intent: Update an email sequence
+    question: Can I change just the sender or subject of a sequence?
+  - id: replaceSequence
+    intent: Replace an email sequence
+    question: How do I overwrite an entire email sequence?
+  - id: deleteSequence
+    intent: Delete an email sequence
+    question: How do I delete an email sequence I no longer need?
+  - id: listSequenceFollowUps
+    intent: List a sequence's follow-up steps
+    question: What follow-up steps are in a sequence?
+  - id: createSequenceFollowUp
+    intent: Add a follow-up step to a sequence
+    question: How do I add a follow-up email to a sequence?
+  phrasing_ops: 21
   slug: hunter-sequences-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Tags API from Hunter — 4 operation(s) for tags.
   name: Hunter Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List lead tags
+    question: What lead tags have I created?
+  - id: createTag
+    intent: Create a lead tag
+    question: How do I create a new lead tag?
+  - id: getTag
+    intent: Get a lead tag
+    question: What does one lead tag contain?
+  - id: updateTag
+    intent: Update a lead tag
+    question: Can I rename a lead tag?
+  - id: replaceTag
+    intent: Replace a lead tag
+    question: How do I overwrite a lead tag's name and color?
+  - id: deleteTag
+    intent: Delete a lead tag
+    question: How do I delete a lead tag?
+  - id: listCompanyTags
+    intent: List company tags
+    question: What company tags exist?
+  - id: createCompanyTag
+    intent: Create a company tag
+    question: How do I create a company tag?
+  phrasing_ops: 12
   slug: hunter-tags-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Team API from Hunter — 1 operation(s) for team.
   name: Hunter Team API
+  phrasing_intents:
+  - id: listTeamMembers
+    intent: List team members
+    question: Who are the members of my Hunter team?
+  phrasing_ops: 1
   slug: hunter-team-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Templates API from Hunter — 2 operation(s) for templates.
   name: Hunter Templates API
+  phrasing_intents:
+  - id: listMessageTemplates
+    intent: List saved email templates
+    question: Which email templates have I saved?
+  - id: createMessageTemplate
+    intent: Create an email template
+    question: How do I save a reusable email template?
+  - id: getMessageTemplate
+    intent: Get an email template
+    question: What subject and body does a saved template have?
+  - id: updateMessageTemplate
+    intent: Update an email template
+    question: Can I change just the subject of a template?
+  - id: replaceMessageTemplate
+    intent: Replace an email template
+    question: How do I overwrite a template's subject and body in full?
+  - id: deleteMessageTemplate
+    intent: Delete an email template
+    question: How do I delete a saved email template?
+  phrasing_ops: 6
   slug: hunter-templates-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Usage API from Hunter — 2 operation(s) for usage.
   name: Hunter Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get credit usage summary
+    question: How many credits have I used this month?
+  - id: getUsageHistory
+    intent: Get credit usage history
+    question: What has my credit usage looked like over time?
+  phrasing_ops: 2
   slug: hunter-usage-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Verifier API from Hunter — 2 operation(s) for verifier.
   name: Hunter Verifier API
+  phrasing_intents:
+  - id: verifyEmail
+    intent: Check whether an email address is deliverable
+    question: Is this email address actually deliverable to the recipient?
+  - id: getEmailInsight
+    intent: Get deliverability insight for an email address
+    question: What does Hunter know about the deliverability of a specific email address?
+  phrasing_ops: 2
   slug: hunter-verifier-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Views API from Hunter — 2 operation(s) for views.
   name: Hunter Views API
+  phrasing_intents:
+  - id: listDiscoverViews
+    intent: List saved company discovery views
+    question: Which saved views have I saved for searching company emails?
+  - id: createDiscoverView
+    intent: Save a company discovery view
+    question: How do I save a company search so I can run it again later?
+  - id: getDiscoverView
+    intent: Get a saved company discovery view
+    question: What search criteria does a particular saved discover view use?
+  - id: deleteDiscoverView
+    intent: Delete a saved company discovery view
+    question: How do I remove a saved company discovery view?
+  phrasing_ops: 4
   slug: hunter-views-api
 - baseURL: https://api.hunter.io/v2
   baseurl_source: declared
   description: The Webhooks API from Hunter — 2 operation(s) for webhooks.
   name: Hunter Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered for my account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I register a webhook to receive verification events?
+  - id: deleteWebhooksCollection
+    intent: Delete webhooks by identifier (legacy)
+    question: Is there a legacy way to delete a webhook by its ID in the query string?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and settings does one webhook have?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change just the URL of an existing webhook?
+  - id: replaceWebhook
+    intent: Replace a webhook
+    question: How do I overwrite a webhook's URL and settings completely?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I delete one webhook by its ID?
+  phrasing_ops: 7
   slug: hunter-webhooks-api
 arazzos:
 - description: Check remaining search quota before running a domain search.
@@ -632,6 +902,31 @@ common:
   title: ''
   type: DataProcessingAgreement
   url: https://hunter.io/data-processing-agreement
+- group: commercial
+  href: https://artifacts.apis.io/hunter/terms/hunter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hunter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hunter/privacy/hunter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hunter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hunter/compliance/hunter-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hunter-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hunter/eligibility/hunter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hunter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hunter/ai-preferences/hunter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hunter-ai-preferences.yml
 created: '2024-01-01'
 description: Hunter is an email finding, verification and B2B prospecting platform. Its v2 API finds the professional email addresses associated with a company domain, predicts an address for a named person, verifies deliverability, enriches people and companies, discovers target accounts by natural-language query or structured filter, and manages the leads, lead lists and outreach sequences built from those results. Hunter also operates a first-party remote MCP server at https://mcp.hunter.io/mcp exposing roughly 100 tools, and publishes its own packaged Agent Skills, making it one of the few providers whose agent surface is wider than its documented REST contract.
 examples:
@@ -952,13 +1247,13 @@ modified: '2026-08-13'
 name: Hunter
 nav: Providers
 network: true
-overview: 'Hunter publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Campaigns API, Discover API, and 19 more. Tagged areas include Contact Discovery, Email, Email Verification, Lead Generation, and Prospecting.
+overview: 'Hunter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Account API, Campaigns API, Discover API, and 19 more. Tagged areas include Contact Discovery, Email, Email Verification, Lead Generation, and Prospecting.
 
 
   The Hunter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Hunter''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, signup flow, changelog, and 66 more developer resources.'
+  Hunter''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, signup flow, changelog, and 71 more developer resources.'
 plans:
 - name: Hunter Plans Pricing
   plan_count: 9
@@ -966,7 +1261,7 @@ plans:
 - name: Hunter Price Estimates
   plan_count: 0
   slug: hunter-price-estimates
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 15
   name: Hunter Rate Limits
@@ -1002,28 +1297,45 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: exemplar
-  composite: 71.5
+  composite: 73.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 68.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.84
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 83.4
     catalog_earned_first_party: 24.0
     catalog_gap: 31.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 83.0
     contract_governance: 45.5
-    contract_quality: 66.9
+    contract_quality: 67.2
     developer_ergonomics: 60.7
-    discoverability: 68.3
-    operational_transparency: 76.3
+    discoverability: 75.0
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.7
+  previous_composite: 73.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1044,8 +1356,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

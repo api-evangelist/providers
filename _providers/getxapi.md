@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.8
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GetXAPI provides Twitter/X data access via REST API.
@@ -176,6 +180,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getxapi.com/privacy-and-data-handling
+- group: commercial
+  href: https://artifacts.apis.io/getxapi/terms/getxapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getxapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getxapi/privacy/getxapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getxapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getxapi/eligibility/getxapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getxapi-eligibility.yml
 created: '2026-10-17'
 description: GetXAPI provides affordable access to Twitter (X) data through a suite of tools and APIs. It offers low‑cost pricing ($0.05 per 1K Tweets) and features such as ID conversion, shadowban checking, fake follower detection, thread reading, and webhook support. The platform includes documentation, pricing tables, a blog, and an MCP server for monitoring. It targets developers and businesses needing scalable Twitter data without official API constraints.
 image: https://www.getxapi.com/og/home.png
@@ -187,31 +206,42 @@ network: true
 overview: 'GetXAPI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Twitter, Tools, and Documentation.
 
 
-  GetXAPI''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  GetXAPI''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
 plans:
-- name: Getxapi Plans Pricing
+- name: GetXAPI Plans Pricing
   plan_count: 1
   slug: getxapi-plans-pricing
-random_paper: 10
+random_paper: 0
 score:
   band: thin
-  composite: 26.6
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 36.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 41.3
     catalog_earned_first_party: 8.0
     catalog_gap: 73.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 34.5
-    discoverability: 65.2
-    operational_transparency: 23.7
-  previous_composite: 38.0
+    developer_ergonomics: 57.1
+    discoverability: 76.8
+    operational_transparency: 42.9
+  previous_composite: 38.6
   provenance:
     conformance: derived
     mcp: unknown
@@ -220,10 +250,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -231,15 +261,15 @@ score:
 screenshot: https://apis.io/screenshots/getxapi/getxapi-2026-11-03T132815.png
 security:
 - kind: authentication
-  name: Getxapi Authentication
+  name: GetXAPI Authentication
   slug: getxapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Getxapi Domain Security
+  name: GetXAPI Domain Security
   slug: getxapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Getxapi Vulnerability Disclosure
+  name: GetXAPI Vulnerability Disclosure
   slug: getxapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: getxapi

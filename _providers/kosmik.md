@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -127,6 +131,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kosmik-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kosmik/terms/kosmik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kosmik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kosmik/privacy/kosmik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kosmik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kosmik/eligibility/kosmik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kosmik-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kosmik/data-license/kosmik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kosmik-data-license.yml
 created: '2026-07-17'
 description: Kosmik was an infinite-canvas visual workspace and AI moodboarding app for macOS and Windows, published by Lithium Media SAS in Paris and backed by Creandum. It organized work into spatial "universes" grouped in shared workspaces, and combined that canvas with a built-in web browser, web clipper, PDF reader, drawing and frames, real-time multiplayer collaboration, and AI features including auto-tagging, AI search and AI-assisted asset discovery. Kosmik was an early mover on local-first storage, shipping an on-device IPFS node with multiplayer in 2018 and a multiplayer web browser in 2022, before consolidating that work into Kosmik 3 in 2025. Kosmik shipped no public API, SDK, CLI or webhook surface, and the product sunset on 31 May 2026; the vendor now publishes in-app universe and workspace export instructions in place of any migration interface.
 image: https://framerusercontent.com/assets/WeKCvxN6nLReUibSg32gomK7pw.png
@@ -138,13 +162,13 @@ network: true
 overview: 'Kosmik is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Productivity, Visual Collaboration, and Infinite Canvas.
 
 
-  Kosmik''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 6
+  Kosmik''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+random_paper: 4
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -160,14 +184,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

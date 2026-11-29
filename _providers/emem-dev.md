@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: documented
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.1
-  scored_at: '2026-11-06'
+  score: 64.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote MCP server (JSON-RPC 2.0 over Streamable HTTP) at https://emem.dev/mcp exposing 110 tools; /mcp lists an 18-tool core loop and /mcp/full the complete set. No authentication to read; every tool '
@@ -54,21 +58,25 @@ apis:
   slug: emem-a2a-agent
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from emem — 7 operation(s) for a2a.
   name: emem A2a API
   slug: emem-dev-a2a-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Card API from emem — 1 operation(s) for agent card.
   name: emem Agent Card API
   slug: emem-dev-agent-card-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Stats API from emem — 1 operation(s) for agent stats.
   name: emem Agent Stats API
   slug: emem-dev-agent-stats-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Algorithms API from emem — 2 operation(s) for algorithms.
   name: emem Algorithms API
   slug: emem-dev-algorithms-api
@@ -119,16 +127,19 @@ apis:
   slug: emem-dev-band-raster-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bands API from emem — 1 operation(s) for bands.
   name: emem Bands API
   slug: emem-dev-bands-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Benchmark API from emem — 2 operation(s) for benchmark.
   name: emem Benchmark API
   slug: emem-dev-benchmark-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The boring API from emem — 10 operation(s) for boring.
   name: emem Boring API
   slug: emem-dev-boring-api
@@ -139,6 +150,7 @@ apis:
   slug: emem-dev-burn-severity-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Capabilities API from emem — 1 operation(s) for capabilities.
   name: emem Capabilities API
   slug: emem-dev-capabilities-api
@@ -179,26 +191,31 @@ apis:
   slug: emem-dev-compare-same-doy-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The compliance API from emem — 1 operation(s) for compliance.
   name: emem Compliance API
   slug: emem-dev-compliance-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The contradiction-detection API from emem — 1 operation(s) for contradiction-detection.
   name: emem Contradiction Detection API
   slug: emem-dev-contradiction-detection-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Contributors API from emem — 2 operation(s) for contributors.
   name: emem Contributors API
   slug: emem-dev-contributors-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Corpus State Stats API from emem — 1 operation(s) for corpus state stats.
   name: emem Corpus State Stats API
   slug: emem-dev-corpus-state-stats-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage API from emem — 1 operation(s) for coverage.
   name: emem Coverage API
   slug: emem-dev-coverage-api
@@ -209,6 +226,7 @@ apis:
   slug: emem-dev-coverage-map-svg-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage Matrix API from emem — 1 operation(s) for coverage matrix.
   name: emem Coverage Matrix API
   slug: emem-dev-coverage-matrix-api
@@ -219,6 +237,7 @@ apis:
   slug: emem-dev-cube-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Data Availability API from emem — 1 operation(s) for data availability.
   name: emem Data Availability API
   slug: emem-dev-data-availability-api
@@ -229,6 +248,7 @@ apis:
   slug: emem-dev-deforestation-alert-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Demos API from emem — 1 operation(s) for demos.
   name: emem Demos API
   slug: emem-dev-demos-api
@@ -239,11 +259,13 @@ apis:
   slug: emem-dev-derive-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The device API from emem — 2 operation(s) for device.
   name: emem Device API
   slug: emem-dev-device-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Device Platforms API from emem — 1 operation(s) for device platforms.
   name: emem Device Platforms API
   slug: emem-dev-device-platforms-api
@@ -254,6 +276,7 @@ apis:
   slug: emem-dev-diff-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discover API from emem — 12 operation(s) for discover.
   name: emem Discover API
   slug: emem-dev-discover-api
@@ -294,6 +317,7 @@ apis:
   slug: emem-dev-entity-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Errors API from emem — 1 operation(s) for errors.
   name: emem Errors API
   slug: emem-dev-errors-api
@@ -319,11 +343,13 @@ apis:
   slug: emem-dev-find-similar-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Fleet API from emem — 1 operation(s) for fleet.
   name: emem Fleet API
   slug: emem-dev-fleet-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Functions API from emem — 1 operation(s) for functions.
   name: emem Functions API
   slug: emem-dev-functions-api
@@ -334,11 +360,13 @@ apis:
   slug: emem-dev-get-fact-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Grid Info API from emem — 1 operation(s) for grid info.
   name: emem Grid Info API
   slug: emem-dev-grid-info-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from emem — 2 operation(s) for health.
   name: emem Health API
   slug: emem-dev-health-api
@@ -354,6 +382,7 @@ apis:
   slug: emem-dev-hunter-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The identity API from emem — 7 operation(s) for identity.
   name: emem Identity API
   slug: emem-dev-identity-api
@@ -369,6 +398,7 @@ apis:
   slug: emem-dev-intent-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The introspect API from emem — 2 operation(s) for introspect.
   name: emem Introspect API
   slug: emem-dev-introspect-api
@@ -389,36 +419,43 @@ apis:
   slug: emem-dev-knowledge-graph-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Live API from emem — 1 operation(s) for live.
   name: emem Live API
   slug: emem-dev-live-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Locate API from emem — 1 operation(s) for locate.
   name: emem Locate API
   slug: emem-dev-locate-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Log API from emem — 6 operation(s) for log.
   name: emem Log API
   slug: emem-dev-log-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Manifests API from emem — 1 operation(s) for manifests.
   name: emem Manifests API
   slug: emem-dev-manifests-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Materializers API from emem — 1 operation(s) for materializers.
   name: emem Materializers API
   slug: emem-dev-materializers-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mcp API from emem — 1 operation(s) for mcp.
   name: emem MCP API
   slug: emem-dev-mcp-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The memory API from emem — 14 operation(s) for memory.
   name: emem Memory API
   slug: emem-dev-memory-api
@@ -439,6 +476,7 @@ apis:
   slug: emem-dev-query-region-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Quickstart API from emem — 1 operation(s) for quickstart.
   name: emem Quickstart API
   slug: emem-dev-quickstart-api
@@ -484,6 +522,7 @@ apis:
   slug: emem-dev-render-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Reviews API from emem — 2 operation(s) for reviews.
   name: emem Reviews API
   slug: emem-dev-reviews-api
@@ -499,16 +538,19 @@ apis:
   slug: emem-dev-sar-forest-disturbance-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Schema API from emem — 1 operation(s) for schema.
   name: emem Schema API
   slug: emem-dev-schema-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The security API from emem — 2 operation(s) for security.
   name: emem Security API
   slug: emem-dev-security-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Sources API from emem — 1 operation(s) for sources.
   name: emem Sources API
   slug: emem-dev-sources-api
@@ -539,6 +581,7 @@ apis:
   slug: emem-dev-stream-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Substrates API from emem — 1 operation(s) for substrates.
   name: emem Substrates API
   slug: emem-dev-substrates-api
@@ -554,16 +597,19 @@ apis:
   slug: emem-dev-terrain-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tools API from emem — 1 operation(s) for tools.
   name: emem Tools API
   slug: emem-dev-tools-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Topics API from emem — 1 operation(s) for topics.
   name: emem Topics API
   slug: emem-dev-topics-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Trace Encodings API from emem — 1 operation(s) for trace encodings.
   name: emem Trace Encodings API
   slug: emem-dev-trace-encodings-api
@@ -594,6 +640,7 @@ apis:
   slug: emem-dev-vector-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Verify API from emem — 8 operation(s) for verify.
   name: emem Verify API
   slug: emem-dev-verify-api
@@ -609,11 +656,13 @@ apis:
   slug: emem-dev-wave-solve-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from emem — 1 operation(s) for .well known.
   name: emem .well Known API
   slug: emem-dev-well-known-api
 - baseURL: https://emem.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Worlds API from emem — 1 operation(s) for worlds.
   name: emem Worlds API
   slug: emem-dev-worlds-api
@@ -810,12 +859,37 @@ common:
   title: ''
   type: AITransparency
   url: regulatory/emem-dev-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/emem-dev/terms/emem-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emem-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emem-dev/privacy/emem-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emem-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/emem-dev/eligibility/emem-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emem-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emem-dev/ai-preferences/emem-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emem-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emem-dev/data-license/emem-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emem-dev-data-license.yml
 created: '2026-09-19'
 description: Vortx AI Private Limited is a spatial AI lab based in India that builds and operates emem (emem.dev), an Apache-2.0 protocol and hosted responder providing shared, verifiable memory for AI agents. Every place on Earth has one 64-bit address (cell64), every observation is an ed25519-signed, content-addressed fact materialised from satellite and open Earth-observation archives, and any agent can read without a key or account and verify the receipt offline. The surface is published as an OpenAPI 3.1 contract (196 operations), a remote MCP server (110 tools), an A2A 1.0 agent card, an llms.txt, RFC 8414 / RFC 9728 discovery documents, and first-party Python and TypeScript clients.
 finops:
 - has_sources: true
   method: derived
-  name: Emem Dev Finops
+  name: emem Finops
   primary_unit: ''
   service_category: ''
   slug: emem-dev-finops
@@ -830,21 +904,21 @@ modified: '2026-09-19'
 name: emem
 nav: Providers
 network: true
-overview: 'emem publishes 115 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Agent Card API, Agent Stats API, and 112 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Memory, and Geospatial.
+overview: 'emem publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 115 APIs, including A2a API, Agent Card API, Agent Stats API, and 112 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Agent Memory, and Geospatial.
 
 
   The emem catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  emem''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, GitHub presence, and 34 more developer resources.'
+  emem''s developer surface includes pricing, authentication, documentation, API reference, getting-started guide, support, GitHub presence, and 39 more developer resources.'
 plans:
-- name: Emem Dev Plans Pricing
+- name: emem Plans Pricing
   plan_count: 1
   slug: emem-dev-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Emem Dev Rate Limits
+  name: emem Rate Limits
   slug: emem-dev-rate-limits
 rules:
 - authorship: generated
@@ -860,23 +934,40 @@ rules:
     warn: 14
   slug: emem-dev-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.6
+      facet: regulatory
+      mean: 15.1
+      score: 39.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.65
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 47.1
-    developer_ergonomics: 54.8
+    contract_quality: 59.0
+    developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 63.2
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -884,7 +975,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 60.5
+  previous_composite: 64.7
   provenance:
     conformance: first-party
     contracts:
@@ -899,25 +990,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/emem-dev/emem-dev-2026-10-11T104144.png
 security:
 - kind: authentication
-  name: Emem Dev Authentication
+  name: emem Authentication
   slug: emem-dev-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Emem Dev Domain Security
+  name: emem Domain Security
   slug: emem-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Emem Dev Vulnerability Disclosure
+  name: emem Vulnerability Disclosure
   slug: emem-dev-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 12

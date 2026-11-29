@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/within3-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/within3/terms/within3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/within3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/within3/privacy/within3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/within3-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/within3/eligibility/within3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/within3-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/within3/ai-preferences/within3-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/within3-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/within3/data-license/within3-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/within3-data-license.yml
 created: '2026-07-17'
 description: Within3 is a life sciences engagement and insights-management platform used by pharmaceutical, biotechnology, and medical device companies to run virtual advisory boards, engage key opinion leaders and healthcare professionals, and collect, structure, and analyze scientific and medical insights across the product lifecycle. The company emphasizes AI-assisted insights management and secure, compliant stakeholder engagement. This API Evangelist profile was surfaced as an Insight Partners portfolio company; an enrichment pass found no public developer/API surface (no API, docs, or developer subdomains resolve and no /.well-known discovery documents are served).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/within3.png
@@ -72,13 +101,24 @@ network: true
 overview: 'Within3 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Life Sciences, Medical Affairs, and Insights Management.
 
 
-  Within3''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 14
+  Within3''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 8
 score:
   band: minimal
-  composite: 9.3
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.81
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

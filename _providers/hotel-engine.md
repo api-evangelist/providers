@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Hotel Engine Agentic Access
+  name: Engine Agentic Access
   operation_count: 11
   slug: hotel-engine-agentic-access
   summary_line: 11 operations · 7 acting
@@ -54,21 +58,62 @@ apis:
   baseurl_source: declared
   description: The CatalogService API from Engine — 1 operation(s) for catalogservice.
   name: Engine Catalog Service API
+  phrasing_intents:
+  - id: CatalogService_ListPropertyCatalog
+    intent: List the lodging property catalog
+    question: What hotels and lodgings are in the property catalog?
+  phrasing_ops: 1
   slug: hotel-engine-catalogservice-api
 - baseURL: https://partner-api.engine.com
   baseurl_source: declared
   description: The LodgingBookingService API from Engine — 5 operation(s) for lodgingbookingservice.
   name: Engine Lodging Booking Service API
+  phrasing_intents:
+  - id: LodgingBookingService_GetBookings
+    intent: Get hotel bookings by ID
+    question: Can I fetch several hotel bookings at once by their IDs?
+  - id: LodgingBookingService_Book
+    intent: Purchase and reserve a lodging offer
+    question: Can I book a room at a hotel I found through the shopping API?
+  - id: LodgingBookingService_GenerateFolio
+    intent: Generate a folio for a booking
+    question: How do I generate a folio for a hotel booking?
+  - id: LodgingBookingService_PreviewCancellation
+    intent: Preview a hotel booking cancellation
+    question: What would I get back if I tried to cancel a hotel booking?
+  - id: LodgingBookingService_SubmitCancellation
+    intent: Cancel a hotel booking
+    question: How do I actually cancel a hotel booking?
+  - id: LodgingBookingService_ConfirmOffer
+    intent: Confirm a lodging offer's availability and pricing
+    question: How do I check if a hotel offer is still available and priced correctly before booking?
+  phrasing_ops: 6
   slug: hotel-engine-lodgingbookingservice-api
 - baseURL: https://partner-api.engine.com
   baseurl_source: declared
   description: The LodgingShoppingService API from Engine — 2 operation(s) for lodgingshoppingservice.
   name: Engine Lodging Shopping Service API
+  phrasing_intents:
+  - id: LodgingShoppingService_FindAvailability
+    intent: Find room availability at a property
+    question: Which room types are available at a hotel for my dates?
+  - id: LodgingShoppingService_FindBestOffers
+    intent: Find the best offer at several properties
+    question: What is the best deal across a set of hotels?
+  phrasing_ops: 2
   slug: hotel-engine-lodgingshoppingservice-api
 - baseURL: https://partner-api.engine.com
   baseurl_source: declared
   description: The Content Service API from Engine — 2 operation(s) for content service.
   name: Engine Content Service API
+  phrasing_intents:
+  - id: ContentService_GetProperties
+    intent: Get details for specific properties
+    question: How do I fetch details for a list of Engine property IDs?
+  - id: ContentService_ListProperties
+    intent: List properties near a point of interest
+    question: Which hotels are near a given latitude and longitude?
+  phrasing_ops: 2
   slug: hotel-engine-content-service-api
 artifact_total: 37
 collections:
@@ -85,6 +130,11 @@ collections:
   name: Omni, Powered by Engine Lodging Shopping Service API
   slug: open-hotel-engine-lodgingshoppingservice-api
 common:
+- group: other
+  href: https://artifacts.apis.io/hotel-engine/capabilities/hotel-engine-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hotel-engine-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/hotel-engine/finops/hotel-engine-finops.yml
   title: ''
@@ -514,12 +564,47 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hotel-engine-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hotel-engine/terms/hotel-engine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hotel-engine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hotel-engine/privacy/hotel-engine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hotel-engine-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/hotel-engine/deprecation/hotel-engine-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/hotel-engine-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hotel-engine/compliance/hotel-engine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hotel-engine-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hotel-engine/eligibility/hotel-engine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hotel-engine-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hotel-engine/ai-preferences/hotel-engine-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hotel-engine-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hotel-engine/data-license/hotel-engine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hotel-engine-data-license.yml
 created: '2026-08-04'
 description: 'Engine (formerly Hotel Engine, rebranded in 2024) is a Denver, Colorado business travel and spend platform for booking and managing lodging, flights, rental cars, group travel, and meeting and event spaces, with travel policy enforcement, trip approvals, consolidated DirectBill invoicing, and the Engine X charge card. Engine says it serves 25,000+ businesses and 1.2 million travelers with negotiated rates across 1,000,000+ hotel properties. Its API product is Omni — a partner-facing lodging inventory API offered over gRPC and HTTP/JSON, authenticated with mutual TLS, that covers property content, real-time rate shopping, booking, folio generation, and cancellation. Omni is protobuf-first: the proto contracts are published under Apache 2.0 on GitHub and the Swagger document, descriptor set, and JVM client bindings are generated from them and released per version.'
 finops:
 - has_sources: true
   method: derived
-  name: Hotel Engine Finops
+  name: Engine Finops
   primary_unit: ''
   service_category: ''
   slug: hotel-engine-finops
@@ -581,21 +666,21 @@ modified: '2026-08-04'
 name: Engine
 nav: Providers
 network: true
-overview: 'Engine publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog Service API, Lodging Booking Service API, Lodging Shopping Service API, and 1 more. Tagged areas include Company, Travel, Business Travel, Lodging, and Hotels.
+overview: 'Engine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Catalog Service API, Lodging Booking Service API, Lodging Shopping Service API, and 1 more. Tagged areas include Company, Travel, Business Travel, Lodging, and Hotels.
 
 
   The Engine catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Engine''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 83 more developer resources.'
+  Engine''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 91 more developer resources.'
 plans:
-- name: Hotel Engine Plans Pricing
+- name: Engine Plans Pricing
   plan_count: 1
   slug: hotel-engine-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 16
-  name: Hotel Engine Rate Limits
+  name: Engine Rate Limits
   slug: hotel-engine-rate-limits
 rules:
 - authorship: generated
@@ -612,23 +697,40 @@ rules:
   slug: hotel-engine-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 65.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.21
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 47
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 55.9
+    contract_quality: 60.8
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 68.4
-  previous_composite: 58.9
+    operational_transparency: 69.0
+  previous_composite: 65.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -645,8 +747,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -654,19 +756,19 @@ score:
 screenshot: https://apis.io/screenshots/hotel-engine/hotel-engine-2026-08-07T170318.png
 security:
 - kind: authentication
-  name: Hotel Engine Authentication
+  name: Engine Authentication
   slug: hotel-engine-authentication
   summary_line: mutualTLS · 1 scheme
 - kind: domain-security
-  name: Hotel Engine Domain Security
+  name: Engine Domain Security
   slug: hotel-engine-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hotel Engine Vulnerability Disclosure
+  name: Engine Vulnerability Disclosure
   slug: hotel-engine-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Hotel Engine Trust Center
+  name: Engine Trust Center
   slug: hotel-engine-trust-center
   summary_line: SOC 2 Type II
 skill_count: 4

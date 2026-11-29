@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
@@ -104,23 +108,74 @@ apis:
   slug: kakaomobility-business
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
+  conformant_ops: 0
   description: OpenID Connect discovery, JWKS, and user info.
   name: Kakao OIDC API
+  phrasing_intents:
+  - id: oidcUserInfo
+    intent: Get the authenticated user's OpenID Connect profile
+    question: How do I get the signed-in user's profile from an ID token?
+  - id: oidcDiscovery
+    intent: Get the OpenID Connect discovery document
+    question: Where do I find the issuer, authorization and token endpoints for Kakao Login?
+  - id: oidcJwks
+    intent: Get the public signing keys for ID tokens
+    question: Which public keys verify the ID tokens issued by Kakao?
+  phrasing_ops: 3
   slug: kakao-oidc-api
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
   description: Manage Kakao Sync service-terms consent.
   name: Kakao Service Terms API
+  phrasing_intents:
+  - id: getServiceTerms
+    intent: Check a user's service-terms consent
+    question: Has the logged-in user consented to the Kakao Sync service terms?
+  phrasing_ops: 1
   slug: kakao-service-terms-api
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
   description: Logged-in user information, scopes, and account linking.
   name: Kakao User API
+  phrasing_intents:
+  - id: getUserMe
+    intent: Get the signed-in user's profile
+    question: How do I get the profile of the user who just logged in with Kakao?
+  - id: getUserMePost
+    intent: Get the signed-in user's profile with a property filter
+    question: Can I request only certain fields of the user's profile?
+  - id: listAppUsers
+    intent: Get profile info for several users
+    question: How do I fetch the profiles of several users at once?
+  - id: userLogout
+    intent: Log out the current user
+    question: How do I sign the current user out of my app?
+  - id: userUnlink
+    intent: Unlink the user from the app
+    question: How do I unlink a user's Kakao account from my app?
+  - id: getUserScopes
+    intent: List the user's granted consents
+    question: Which scopes has the user consented to?
+  - id: revokeUserScopes
+    intent: Revoke the user's consents
+    question: How do I take back a user's consent for a scope?
+  phrasing_ops: 7
   slug: kakao-user-api
 - baseURL: https://kapi.kakao.com
   baseurl_source: declared
   description: Kakao Login OAuth 2.0 authorization, token, and logout flows.
   name: Kakao O Auth API
+  phrasing_intents:
+  - id: oauthAuthorize
+    intent: Request an OAuth authorization code
+    question: How do I start the Kakao Login flow and get an authorization code?
+  - id: oauthToken
+    intent: Exchange a code or refresh a token
+    question: How do I turn an authorization code into access and refresh tokens?
+  - id: oauthLogout
+    intent: Log the user out of Kakao
+    question: How do I log a user out of Kakao and the app?
+  phrasing_ops: 3
   slug: kakao-oauth-api
 artifact_total: 33
 collections:
@@ -255,7 +310,7 @@ modified: '2026-05-23'
 name: Kakao
 nav: Providers
 network: true
-overview: 'Kakao publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including OIDC API, Service Terms API, User API, and 18 more. Tagged areas include Messaging, Maps, Navigation, Payments, and Search.
+overview: 'Kakao publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including OIDC API, Service Terms API, User API, and 18 more. Tagged areas include Messaging, Maps, Navigation, Payments, and Search.
 
 
   The Kakao catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -266,7 +321,7 @@ plans:
 - name: Kakao Plans Pricing
   plan_count: 1
   slug: kakao-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Kakao Rate Limits
@@ -286,9 +341,26 @@ rules:
   slug: kakao-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.18
+      facet: regulatory
+      mean: 19.5
+      score: 5.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.8
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -296,12 +368,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 54.0
     developer_ergonomics: 33.3
-    discoverability: 67.0
-    operational_transparency: 10.5
+    discoverability: 67.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -309,7 +381,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 27.2
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     contracts:
@@ -322,9 +394,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -349,7 +421,7 @@ tags:
 - South Korea
 - Identity
 - OAuth
-- KakaoTalk
+- Kakao Talk
 - LLM
 - Authentication
 website: https://www.kakaocorp.com/

@@ -13,7 +13,8 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +40,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 770
-  human_in_the_loop: 45
-  name: Oracle Cloud Agentic Access
+- acting_count: 767
+  human_in_the_loop: 43
+  name: Oracle Cloud Infrastructure Agentic Access
   operation_count: 1309
   slug: oracle-cloud-agentic-access
-  summary_line: 1309 operations · 770 acting · 45 human-in-the-loop
+  summary_line: 1309 operations · 767 acting · 43 human-in-the-loop
 api_count: 9
 apis:
 - baseURL: https://telemetry.{region}.oraclecloud.com
@@ -732,7 +737,7 @@ arazzos:
 - description: List subnets in a VCN, delete the first subnet, then delete the VCN itself.
   name: Oracle Cloud Teardown VCN Network
   slug: oracle-cloud-teardown-vcn-network-workflow
-artifact_total: 472
+artifact_total: 474
 asyncapis:
 - description: ''
   name: Oracle Cloud Events Webhooks
@@ -838,6 +843,51 @@ collections:
   name: Oracle Cloud Compute Alarms Volume Attachments API
   slug: open-oracle-cloud-volume-attachments-api
 common:
+- group: design
+  href: https://artifacts.apis.io/oracle-cloud/rules/oracle-cloud-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-cloud-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-cloud/rules/oracle-cloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-cloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-cloud/rules/oracle-cloud-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-cloud-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-cloud/json-ld/oracle-cloud-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-cloud-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-cloud/vocabulary/oracle-cloud-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-cloud-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-cloud/hosts/oracle-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-cloud-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/oracle-cloud/integrations/oracle-cloud-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oracle-cloud-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-cloud/vendors/oracle-cloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-cloud-vendors.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-cloud/capabilities/oracle-cloud-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/oracle-cloud-capability-edges.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -1348,11 +1398,6 @@ common:
   type: ToolCrosswalk
   url: mcp/oracle-cloud-tool-crosswalk.yml
 - group: agent
-  href: https://artifacts.apis.io/oracle-cloud/llms/oracle-cloud-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/oracle-cloud-llms.txt
-- group: agent
   href: https://artifacts.apis.io/oracle-cloud/skills/_index.yml
   title: ''
   type: AgentSkill
@@ -1472,6 +1517,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/oracle-cloud-notifications-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-cloud/terms/oracle-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-cloud/privacy/oracle-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-cloud/eligibility/oracle-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-cloud/ai-preferences/oracle-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-cloud/data-license/oracle-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-cloud-data-license.yml
 created: '2024-01-01'
 description: Oracle Cloud Infrastructure (OCI) is Oracle's public cloud, exposed as a REST control plane of 159 service APIs covering compute, virtual cloud networking, block and object storage, identity and access management, Autonomous Database, Kubernetes Engine, Functions, monitoring, events and notifications. Every request is signed with an RSA API signing key rather than a bearer token, every service is versioned by a YYYYMMDD segment in the URL path, and Oracle publishes a first-party Swagger 2.0 contract for each service from a single machine-readable index at docs.oracle.com/en-us/iaas/api/specs/. Client SDKs ship for Python, Java, TypeScript, Go, Ruby, .NET and PowerShell alongside the OCI CLI, a Terraform provider, and a repository of 27 reference MCP servers for agent access.
 examples:
@@ -1653,211 +1723,211 @@ examples:
   name: Oke Update Cluster Details Example
   slug: oke-update-cluster-details-example
 - key_count: 6
-  name: Oracle Cloud Attachvolume Example
+  name: Oracle Cloud Infrastructure Attachvolume Example
   slug: oracle-cloud-attachvolume-example
 - key_count: 6
-  name: Oracle Cloud Createalarm Example
+  name: Oracle Cloud Infrastructure Createalarm Example
   slug: oracle-cloud-createalarm-example
 - key_count: 6
-  name: Oracle Cloud Createapplication Example
+  name: Oracle Cloud Infrastructure Createapplication Example
   slug: oracle-cloud-createapplication-example
 - key_count: 6
-  name: Oracle Cloud Createautonomousdatabase Example
+  name: Oracle Cloud Infrastructure Createautonomousdatabase Example
   slug: oracle-cloud-createautonomousdatabase-example
 - key_count: 6
-  name: Oracle Cloud Createbucket Example
+  name: Oracle Cloud Infrastructure Createbucket Example
   slug: oracle-cloud-createbucket-example
 - key_count: 6
-  name: Oracle Cloud Createcluster Example
+  name: Oracle Cloud Infrastructure Createcluster Example
   slug: oracle-cloud-createcluster-example
 - key_count: 6
-  name: Oracle Cloud Createfunction Example
+  name: Oracle Cloud Infrastructure Createfunction Example
   slug: oracle-cloud-createfunction-example
 - key_count: 6
-  name: Oracle Cloud Creategroup Example
+  name: Oracle Cloud Infrastructure Creategroup Example
   slug: oracle-cloud-creategroup-example
 - key_count: 6
-  name: Oracle Cloud Createinternetgateway Example
+  name: Oracle Cloud Infrastructure Createinternetgateway Example
   slug: oracle-cloud-createinternetgateway-example
 - key_count: 6
-  name: Oracle Cloud Createnodepool Example
+  name: Oracle Cloud Infrastructure Createnodepool Example
   slug: oracle-cloud-createnodepool-example
 - key_count: 6
-  name: Oracle Cloud Createpolicy Example
+  name: Oracle Cloud Infrastructure Createpolicy Example
   slug: oracle-cloud-createpolicy-example
 - key_count: 6
-  name: Oracle Cloud Createpreauthenticatedrequest Example
+  name: Oracle Cloud Infrastructure Createpreauthenticatedrequest Example
   slug: oracle-cloud-createpreauthenticatedrequest-example
 - key_count: 6
-  name: Oracle Cloud Createsubnet Example
+  name: Oracle Cloud Infrastructure Createsubnet Example
   slug: oracle-cloud-createsubnet-example
 - key_count: 6
-  name: Oracle Cloud Createuser Example
+  name: Oracle Cloud Infrastructure Createuser Example
   slug: oracle-cloud-createuser-example
 - key_count: 6
-  name: Oracle Cloud Createvcn Example
+  name: Oracle Cloud Infrastructure Createvcn Example
   slug: oracle-cloud-createvcn-example
 - key_count: 6
-  name: Oracle Cloud Deletebucket Example
+  name: Oracle Cloud Infrastructure Deletebucket Example
   slug: oracle-cloud-deletebucket-example
 - key_count: 6
-  name: Oracle Cloud Deleteobject Example
+  name: Oracle Cloud Infrastructure Deleteobject Example
   slug: oracle-cloud-deleteobject-example
 - key_count: 6
-  name: Oracle Cloud Getalarm Example
+  name: Oracle Cloud Infrastructure Getalarm Example
   slug: oracle-cloud-getalarm-example
 - key_count: 6
-  name: Oracle Cloud Getapplication Example
+  name: Oracle Cloud Infrastructure Getapplication Example
   slug: oracle-cloud-getapplication-example
 - key_count: 6
-  name: Oracle Cloud Getautonomousdatabase Example
+  name: Oracle Cloud Infrastructure Getautonomousdatabase Example
   slug: oracle-cloud-getautonomousdatabase-example
 - key_count: 6
-  name: Oracle Cloud Getbucket Example
+  name: Oracle Cloud Infrastructure Getbucket Example
   slug: oracle-cloud-getbucket-example
 - key_count: 6
-  name: Oracle Cloud Getcluster Example
+  name: Oracle Cloud Infrastructure Getcluster Example
   slug: oracle-cloud-getcluster-example
 - key_count: 6
-  name: Oracle Cloud Getdbsystem Example
+  name: Oracle Cloud Infrastructure Getdbsystem Example
   slug: oracle-cloud-getdbsystem-example
 - key_count: 6
-  name: Oracle Cloud Getfunction Example
+  name: Oracle Cloud Infrastructure Getfunction Example
   slug: oracle-cloud-getfunction-example
 - key_count: 6
-  name: Oracle Cloud Getimage Example
+  name: Oracle Cloud Infrastructure Getimage Example
   slug: oracle-cloud-getimage-example
 - key_count: 6
-  name: Oracle Cloud Getinstance Example
+  name: Oracle Cloud Infrastructure Getinstance Example
   slug: oracle-cloud-getinstance-example
 - key_count: 6
-  name: Oracle Cloud Getnamespace Example
+  name: Oracle Cloud Infrastructure Getnamespace Example
   slug: oracle-cloud-getnamespace-example
 - key_count: 6
-  name: Oracle Cloud Getnodepool Example
+  name: Oracle Cloud Infrastructure Getnodepool Example
   slug: oracle-cloud-getnodepool-example
 - key_count: 6
-  name: Oracle Cloud Getobject Example
+  name: Oracle Cloud Infrastructure Getobject Example
   slug: oracle-cloud-getobject-example
 - key_count: 6
-  name: Oracle Cloud Getsubnet Example
+  name: Oracle Cloud Infrastructure Getsubnet Example
   slug: oracle-cloud-getsubnet-example
 - key_count: 6
-  name: Oracle Cloud Getuser Example
+  name: Oracle Cloud Infrastructure Getuser Example
   slug: oracle-cloud-getuser-example
 - key_count: 6
-  name: Oracle Cloud Getvcn Example
+  name: Oracle Cloud Infrastructure Getvcn Example
   slug: oracle-cloud-getvcn-example
 - key_count: 6
-  name: Oracle Cloud Instanceaction Example
+  name: Oracle Cloud Infrastructure Instanceaction Example
   slug: oracle-cloud-instanceaction-example
 - key_count: 6
-  name: Oracle Cloud Launchinstance Example
+  name: Oracle Cloud Infrastructure Launchinstance Example
   slug: oracle-cloud-launchinstance-example
 - key_count: 6
-  name: Oracle Cloud Listalarms Example
+  name: Oracle Cloud Infrastructure Listalarms Example
   slug: oracle-cloud-listalarms-example
 - key_count: 6
-  name: Oracle Cloud Listapplications Example
+  name: Oracle Cloud Infrastructure Listapplications Example
   slug: oracle-cloud-listapplications-example
 - key_count: 6
-  name: Oracle Cloud Listautonomousdatabases Example
+  name: Oracle Cloud Infrastructure Listautonomousdatabases Example
   slug: oracle-cloud-listautonomousdatabases-example
 - key_count: 6
-  name: Oracle Cloud Listbuckets Example
+  name: Oracle Cloud Infrastructure Listbuckets Example
   slug: oracle-cloud-listbuckets-example
 - key_count: 6
-  name: Oracle Cloud Listclusters Example
+  name: Oracle Cloud Infrastructure Listclusters Example
   slug: oracle-cloud-listclusters-example
 - key_count: 6
-  name: Oracle Cloud Listcompartments Example
+  name: Oracle Cloud Infrastructure Listcompartments Example
   slug: oracle-cloud-listcompartments-example
 - key_count: 6
-  name: Oracle Cloud Listdbsystems Example
+  name: Oracle Cloud Infrastructure Listdbsystems Example
   slug: oracle-cloud-listdbsystems-example
 - key_count: 6
-  name: Oracle Cloud Listfunctions Example
+  name: Oracle Cloud Infrastructure Listfunctions Example
   slug: oracle-cloud-listfunctions-example
 - key_count: 6
-  name: Oracle Cloud Listgroups Example
+  name: Oracle Cloud Infrastructure Listgroups Example
   slug: oracle-cloud-listgroups-example
 - key_count: 6
-  name: Oracle Cloud Listimages Example
+  name: Oracle Cloud Infrastructure Listimages Example
   slug: oracle-cloud-listimages-example
 - key_count: 6
-  name: Oracle Cloud Listinstances Example
+  name: Oracle Cloud Infrastructure Listinstances Example
   slug: oracle-cloud-listinstances-example
 - key_count: 6
-  name: Oracle Cloud Listinternetgateways Example
+  name: Oracle Cloud Infrastructure Listinternetgateways Example
   slug: oracle-cloud-listinternetgateways-example
 - key_count: 6
-  name: Oracle Cloud Listmetrics Example
+  name: Oracle Cloud Infrastructure Listmetrics Example
   slug: oracle-cloud-listmetrics-example
 - key_count: 6
-  name: Oracle Cloud Listnodepools Example
+  name: Oracle Cloud Infrastructure Listnodepools Example
   slug: oracle-cloud-listnodepools-example
 - key_count: 6
-  name: Oracle Cloud Listobjects Example
+  name: Oracle Cloud Infrastructure Listobjects Example
   slug: oracle-cloud-listobjects-example
 - key_count: 6
-  name: Oracle Cloud Listpolicies Example
+  name: Oracle Cloud Infrastructure Listpolicies Example
   slug: oracle-cloud-listpolicies-example
 - key_count: 6
-  name: Oracle Cloud Listpreauthenticatedrequests Example
+  name: Oracle Cloud Infrastructure Listpreauthenticatedrequests Example
   slug: oracle-cloud-listpreauthenticatedrequests-example
 - key_count: 6
-  name: Oracle Cloud Listroutetables Example
+  name: Oracle Cloud Infrastructure Listroutetables Example
   slug: oracle-cloud-listroutetables-example
 - key_count: 6
-  name: Oracle Cloud Listsecuritylists Example
+  name: Oracle Cloud Infrastructure Listsecuritylists Example
   slug: oracle-cloud-listsecuritylists-example
 - key_count: 6
-  name: Oracle Cloud Listshapes Example
+  name: Oracle Cloud Infrastructure Listshapes Example
   slug: oracle-cloud-listshapes-example
 - key_count: 6
-  name: Oracle Cloud Listsubnets Example
+  name: Oracle Cloud Infrastructure Listsubnets Example
   slug: oracle-cloud-listsubnets-example
 - key_count: 6
-  name: Oracle Cloud Listusers Example
+  name: Oracle Cloud Infrastructure Listusers Example
   slug: oracle-cloud-listusers-example
 - key_count: 6
-  name: Oracle Cloud Listvcns Example
+  name: Oracle Cloud Infrastructure Listvcns Example
   slug: oracle-cloud-listvcns-example
 - key_count: 6
-  name: Oracle Cloud Listvolumeattachments Example
+  name: Oracle Cloud Infrastructure Listvolumeattachments Example
   slug: oracle-cloud-listvolumeattachments-example
 - key_count: 6
-  name: Oracle Cloud Startautonomousdatabase Example
+  name: Oracle Cloud Infrastructure Startautonomousdatabase Example
   slug: oracle-cloud-startautonomousdatabase-example
 - key_count: 6
-  name: Oracle Cloud Stopautonomousdatabase Example
+  name: Oracle Cloud Infrastructure Stopautonomousdatabase Example
   slug: oracle-cloud-stopautonomousdatabase-example
 - key_count: 6
-  name: Oracle Cloud Summarizemetricsdata Example
+  name: Oracle Cloud Infrastructure Summarizemetricsdata Example
   slug: oracle-cloud-summarizemetricsdata-example
 - key_count: 6
-  name: Oracle Cloud Terminateinstance Example
+  name: Oracle Cloud Infrastructure Terminateinstance Example
   slug: oracle-cloud-terminateinstance-example
 - key_count: 6
-  name: Oracle Cloud Updatealarm Example
+  name: Oracle Cloud Infrastructure Updatealarm Example
   slug: oracle-cloud-updatealarm-example
 - key_count: 6
-  name: Oracle Cloud Updateautonomousdatabase Example
+  name: Oracle Cloud Infrastructure Updateautonomousdatabase Example
   slug: oracle-cloud-updateautonomousdatabase-example
 - key_count: 6
-  name: Oracle Cloud Updatebucket Example
+  name: Oracle Cloud Infrastructure Updatebucket Example
   slug: oracle-cloud-updatebucket-example
 - key_count: 6
-  name: Oracle Cloud Updatecluster Example
+  name: Oracle Cloud Infrastructure Updatecluster Example
   slug: oracle-cloud-updatecluster-example
 - key_count: 6
-  name: Oracle Cloud Updateinstance Example
+  name: Oracle Cloud Infrastructure Updateinstance Example
   slug: oracle-cloud-updateinstance-example
 - key_count: 6
-  name: Oracle Cloud Updateuser Example
+  name: Oracle Cloud Infrastructure Updateuser Example
   slug: oracle-cloud-updateuser-example
 - key_count: 6
-  name: Oracle Cloud Updatevcn Example
+  name: Oracle Cloud Infrastructure Updatevcn Example
   slug: oracle-cloud-updatevcn-example
 features:
 - description: Bare metal, virtual machine, and GPU compute instances with flexible shapes and autoscaling
@@ -1891,7 +1961,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Oracle Cloud Finops
+  name: Oracle Cloud Infrastructure Finops
   primary_unit: function invocation
   service_category: ''
   slug: oracle-cloud-finops
@@ -2454,7 +2524,7 @@ json_structures:
 - name: Oke Update Cluster Details Structure
   property_count: 2
   slug: oke-update-cluster-details-structure
-- name: Oracle Cloud Structure
+- name: Oracle Cloud Infrastructure Structure
   property_count: 0
   slug: oracle-cloud-structure
 jsonld:
@@ -2478,6 +2548,10 @@ jsonld:
   name: Oracle Cloud Compute Volume Context
   property_count: 7
   slug: oracle-cloud-compute-volume-context
+- class_count: 120
+  name: Oracle Cloud Context
+  property_count: 217
+  slug: oracle-cloud-context
 - class_count: 2
   name: Oracle Cloud Database Autonomous Context
   property_count: 13
@@ -2603,21 +2677,21 @@ modified: '2026-08-29'
 name: Oracle Cloud Infrastructure
 nav: Providers
 network: true
-overview: 'Oracle Cloud Infrastructure publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alarms API, Buckets API, Compartments API, and 25 more. Tagged areas include Cloud Computing, Enterprise Cloud, Infrastructure-as-a-Service, Oracle, and Platform-as-a-Service.
+overview: 'Oracle Cloud Infrastructure publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Alarms API, Buckets API, Compartments API, and 25 more. Tagged areas include Cloud Computing, Enterprise Cloud, Infrastructure-as-a-Service, Oracle, and Platform-as-a-Service.
 
 
-  The Oracle Cloud Infrastructure catalog on APIs.io includes 1 event-driven AsyncAPI specification, 34 JSON-LD contexts, and 2 Spectral governance rulesets.
+  The Oracle Cloud Infrastructure catalog on APIs.io includes 1 event-driven AsyncAPI specification, 35 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Oracle Cloud Infrastructure''s developer surface includes authentication, developer portal, documentation, CLI, support, pricing, getting-started guide, and 127 more developer resources.'
+  Oracle Cloud Infrastructure''s developer surface includes authentication, developer portal, documentation, CLI, support, pricing, getting-started guide, and 140 more developer resources.'
 plans:
-- name: Oracle Cloud Plans Pricing
+- name: Oracle Cloud Infrastructure Plans Pricing
   plan_count: 10
   slug: oracle-cloud-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Oracle Cloud Rate Limits
+  name: Oracle Cloud Infrastructure Rate Limits
   slug: oracle-cloud-rate-limits
 rules:
 - authorship: generated
@@ -2632,6 +2706,18 @@ rules:
     warn: 3
   slug: oracle-cloud-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Oracle Cloud Infrastructure API Rules
+  rule_count: 63
+  severity_counts:
+    error: 35
+    hint: 0
+    info: 3
+    warn: 25
+  slug: oracle-cloud-rules
+- authorship: generated
   effective_rule_count: 72
   extends:
   - spectral:oas
@@ -2645,9 +2731,26 @@ rules:
   slug: oracle-cloud-spectral-rules
 score:
   band: exemplar
-  composite: 76.9
+  composite: 76.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 70.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.33
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 50
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -2655,13 +2758,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 54.0
+    contract_quality: 56.8
     developer_ergonomics: 83.9
     discoverability: 76.7
-    operational_transparency: 60.5
-  previous_composite: 76.9
+    operational_transparency: 57.1
+  previous_composite: 76.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2678,8 +2781,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2687,19 +2790,19 @@ score:
 screenshot: https://apis.io/screenshots/oracle-cloud/oracle-cloud-2026-06-20T191120.png
 security:
 - kind: authentication
-  name: Oracle Cloud Authentication
+  name: Oracle Cloud Infrastructure Authentication
   slug: oracle-cloud-authentication
   summary_line: http-signature · 1 scheme
 - kind: domain-security
-  name: Oracle Cloud Domain Security
+  name: Oracle Cloud Infrastructure Domain Security
   slug: oracle-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Oracle Cloud Vulnerability Disclosure
+  name: Oracle Cloud Infrastructure Vulnerability Disclosure
   slug: oracle-cloud-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Oracle Cloud Trust Center
+  name: Oracle Cloud Infrastructure Trust Center
   slug: oracle-cloud-trust-center
   summary_line: SOC 1, SOC 2, SOC 3, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, ISO/IEC 27701, PCI DSS, HIPAA, HITRUST, FedRAMP, DoD Impact Levels, CJIS, ITAR, IRAP, C5, ENS, HDS, G-Cloud / Cyber Essentials, ISMAP, K-ISMS, MTCS, TISAX, CSA STAR, CSA AI STAR, GDPR, NIST
 skill_count: 6

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted Platform-as-a-Service REST API for Me Protocol — the backend behind the embeddable rewards SDKs. Authenticates SDK integrations with an API key and brokers reward issuance, redemption, and cros
@@ -126,10 +130,21 @@ overview: 'My AI is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   My AI''s developer surface includes documentation, getting-started guide, pricing, engineering blog, authentication, sandbox, and 9 more developer resources.'
-random_paper: 21
+random_paper: 9
 score:
   band: emerging
-  composite: 16.8
+  composite: 16.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    base: 18.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.31
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -144,16 +159,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 16.8
+    operational_transparency: 4.8
+  previous_composite: 16.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +178,11 @@ score:
 screenshot: https://apis.io/screenshots/my-ai/my-ai-2026-08-07T184501.png
 security:
 - kind: authentication
-  name: My Ai Authentication
+  name: My AI Authentication
   slug: my-ai-authentication
   summary_line: apiKey/wallet · 2 schemes
 - kind: domain-security
-  name: My Ai Domain Security
+  name: My AI Domain Security
   slug: my-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: my-ai

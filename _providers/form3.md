@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 2
@@ -380,6 +384,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.form3.tech/legal/data-privacy-statement
+- group: commercial
+  href: https://artifacts.apis.io/form3/terms/form3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/form3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/form3/privacy/form3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/form3-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/form3/data-license/form3-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/form3-data-license.yml
 created: '2026-07-24'
 description: Form3 is a United Kingdom-headquartered, cloud-native payments technology company offering account-to-account payment processing as a single, unified REST API to banks and fintechs. Founded in 2016 and headquartered in London, Form3 runs a fully managed, Payments-as-a-Service platform that connects customers to domestic and cross-border schemes - UK Faster Payments, Bacs and CHAPS, SEPA Credit Transfer, SEPA Instant and SEPA Direct Debit, and US instant rails - alongside Confirmation of Payee / Verification of Payee name-checking, direct debit mandate management, scheme-addressable account identification, event notifications (webhooks), and full audit trails. Its public API is REST built on the json:api specification, documented at api-docs.form3.tech with a downloadable Swagger 2.0 definition, and authenticated with OAuth2 client-credentials plus HTTP Message Signatures request signing and, in some environments, mutual TLS. Form3 is API-native and developer-facing but is a
   regulated B2B rail rather than an open self-serve signup product; production access is contracted.
@@ -389,14 +408,14 @@ modified: '2026-09-16'
 name: Form3
 nav: Providers
 network: true
-overview: 'Form3 publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Identification API, Accounts API, ACE API, and 25 more. Tagged areas include Payments, United Kingdom, Payment Processing, Account-to-Account, and Real-Time Payments.
+overview: 'Form3 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Account Identification API, Accounts API, ACE API, and 25 more. Tagged areas include Payments, United Kingdom, Payment Processing, Account-to-Account, and Real-Time Payments.
 
 
   The Form3 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Form3''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, and 33 more developer resources.'
-random_paper: 7
+  Form3''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, and 36 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -417,9 +436,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.5
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.28
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -427,12 +463,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 50.9
+    contract_quality: 55.7
     developer_ergonomics: 28.0
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -441,7 +477,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.5
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -462,8 +498,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

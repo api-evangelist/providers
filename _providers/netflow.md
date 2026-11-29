@@ -27,7 +27,7 @@ overview: 'NetFlow is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   NetFlow''s developer surface includes documentation.'
-random_paper: 23
+random_paper: 13
 screenshot: https://apis.io/screenshots/netflow/netflow-2026-06-20T190203.png
 slug: netflow
 tags:

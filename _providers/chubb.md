@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Chubb Studio is Chubb's embedded insurance technology platform that enables digital partners (banks, retailers, travel platforms, fintechs, OEMs, and other distributors) to integrate Chubb's insurance
@@ -169,6 +173,31 @@ common:
   title: ''
   type: Standards
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/chubb/terms/chubb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chubb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chubb/privacy/chubb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chubb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chubb/eligibility/chubb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chubb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chubb/ai-preferences/chubb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chubb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chubb/data-license/chubb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chubb-data-license.yml
 created: '2026-03-23'
 description: Chubb Limited is the world's largest publicly traded property and casualty (P&C) insurance company, serving consumers, small businesses, and multinational corporations across 54 countries and territories. Chubb offers commercial and personal property and casualty insurance, personal accident and supplemental health insurance, reinsurance, and life insurance. The company manages more than $200B in global assets, paid $21B in claims (2023), and offers more than 200 insurance products and services. Key personal lines include homeowners, auto, valuables (jewelry, arts, wine), boat and yacht, pet (through a Healthy Paws partnership), and travel insurance. Commercial lines include small business, accident and health, commercial package, cyber, management liability, marine, professional liability, workers' compensation, and industry-specialty programs (construction, financial institutions, healthcare, life sciences, manufacturing, real estate, technology, climate). Chubb Studio is
   the company's embedded insurance technology platform offering APIs and SDKs for partners to integrate Chubb insurance products into their own digital experiences.
@@ -198,7 +227,7 @@ network: true
 overview: 'Chubb is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Accident and Health, Auto Insurance, Claims, Commercial Insurance, and Cyber Insurance.
 
 
-  Chubb''s developer surface includes support, engineering blog, and 24 more developer resources.'
+  Chubb''s developer surface includes support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Chubb Plans Pricing
   plan_count: 1
@@ -219,16 +248,27 @@ press:
 - date: ''
   title: Chubb Launches AI-Powered Embedded Insurance Engine
   url: https://www.prnewswire.com/news-releases/chubb-launches-ai-powered-embedded-insurance-engine-302611988.html
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Chubb Rate Limits
   slug: chubb-rate-limits
 score:
   band: emerging
-  composite: 12.5
+  composite: 13.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 15.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.73
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -236,21 +276,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 58.0
-    operational_transparency: 5.3
-  previous_composite: 12.5
+    discoverability: 58.9
+    operational_transparency: 4.8
+  previous_composite: 13.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

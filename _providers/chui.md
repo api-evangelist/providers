@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/chui-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/chui/privacy/chui-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chui-privacy-policy.yml
 created: '2026-07-17'
 description: Chui, now operating as Trueface (part of BigBear.ai after the Pangiam acquisition), is a facial recognition and computer vision company. Originally launched as "Chui," the world's first faceprint API for access and identity, the technology is delivered today as a licensed developer SDK with C++, Python, Android, and iOS bindings, plus a Dockerized on-premises REST API (Trueface On-Prem / PTOP) for 1:1 and 1:N face matching, spoof and liveness detection, object detection, and identity verification. Deployment options span on-device, self-hosted Docker, and AWS. The technology has been evaluated in NIST FRVT and DHS/CBP testing and is applied across fintech, education, security, healthcare, retail, hospitality, and government. Surfaced as a 500 Global portfolio company and profiled by the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chui.png
@@ -93,13 +102,24 @@ network: true
 overview: 'Chui is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Facial Recognition, Computer Vision, Machine Learning, and Identity Verification.
 
 
-  Chui''s developer surface includes documentation, support, and 8 more developer resources.'
-random_paper: 17
+  Chui''s developer surface includes documentation, support, and 9 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 15.5
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.63
+      facet: regulatory
+      mean: 17.9
+      score: 7.0
+      weight: 0.15
+    base: 16.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.99
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +127,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 31.0
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 15.5
+    operational_transparency: 4.8
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

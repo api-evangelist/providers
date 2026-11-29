@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Openfigi Agentic Access
+  name: OpenFIGI Agentic Access
   operation_count: 4
   slug: openfigi-agentic-access
   summary_line: 4 operations · 3 acting
@@ -55,16 +59,34 @@ apis:
   baseurl_source: declared
   description: The Filter API from OpenFIGI — 1 operation(s) for filter.
   name: OpenFIGI Filter API
+  phrasing_intents:
+  - id: postFilter
+    intent: Search for FIGIs by keyword
+    question: How do I find FIGIs for a company by name?
+  phrasing_ops: 1
   slug: openfigi-filter-api
 - baseURL: https://api.openfigi.com
   baseurl_source: declared
   description: The Mapping API from OpenFIGI — 2 operation(s) for mapping.
   name: OpenFIGI Mapping API
+  phrasing_intents:
+  - id: postMapping
+    intent: Map third-party IDs to FIGIs
+    question: How do I turn a ticker or ISIN into a FIGI?
+  - id: getMappingValuesByKey
+    intent: List possible values for a mapping field
+    question: What values can a mapping field take?
+  phrasing_ops: 2
   slug: openfigi-mapping-api
 - baseURL: https://api.openfigi.com
   baseurl_source: declared
   description: The Search API from OpenFIGI — 1 operation(s) for search.
   name: OpenFIGI Search API
+  phrasing_intents:
+  - id: postSearch
+    intent: Search for FIGI identifiers
+    question: How do I find the FIGI for a company by name?
+  phrasing_ops: 1
   slug: openfigi-search-api
 artifact_total: 14
 collections:
@@ -81,6 +103,11 @@ collections:
   name: OpenFIGI API
   slug: open-openfigi
 common:
+- group: other
+  href: https://artifacts.apis.io/openfigi/capabilities/openfigi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/openfigi-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/openfigi/plans/openfigi-plans-pricing.yml
   title: ''
@@ -152,7 +179,7 @@ description: OpenFIGI is your entry point to multiple tools for identifying, map
 finops:
 - has_sources: false
   method: generated
-  name: Openfigi Finops
+  name: OpenFIGI Finops
   primary_unit: request
   service_category: API
   slug: openfigi-finops
@@ -163,21 +190,21 @@ modified: '2026-05-19'
 name: OpenFIGI
 nav: Providers
 network: true
-overview: 'OpenFIGI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Filter API, Mapping API, and Search API. Tagged areas include Finance and Instruments.
+overview: 'OpenFIGI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Filter API, Mapping API, and Search API. Tagged areas include Finance and Instruments.
 
 
   The OpenFIGI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  OpenFIGI''s developer surface includes authentication, product news, signup flow, FAQ, engineering blog, and 10 more developer resources.'
+  OpenFIGI''s developer surface includes authentication, product news, signup flow, FAQ, engineering blog, and 11 more developer resources.'
 plans:
-- name: Openfigi Plans Pricing
+- name: OpenFIGI Plans Pricing
   plan_count: 3
   slug: openfigi-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Openfigi Rate Limits
+  name: OpenFIGI Rate Limits
   slug: openfigi-rate-limits
 rules:
 - authorship: generated
@@ -194,23 +221,40 @@ rules:
   slug: openfigi-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 32.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.47
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 57.1
+    contract_quality: 62.2
     developer_ergonomics: 23.8
     discoverability: 58.9
-    operational_transparency: 10.5
-  previous_composite: 32.4
+    operational_transparency: 11.9
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -223,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -233,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/openfigi/openfigi-2026-06-20T191005.png
 security:
 - kind: authentication
-  name: Openfigi Authentication
+  name: OpenFIGI Authentication
   slug: openfigi-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openfigi Domain Security
+  name: OpenFIGI Domain Security
   slug: openfigi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: openfigi

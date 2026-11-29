@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 6.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Dokimo, the cryptographic revenue platform offered by Augaster.
@@ -85,10 +89,21 @@ name: Augaster
 nav: Providers
 network: true
 overview: Augaster is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise, Transformation, Oracle Cloud, AI Governance, and Consulting.
-random_paper: 0
+random_paper: 2
 score:
   band: minimal
-  composite: 6.1
+  composite: 5.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 6.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.26
   coverage:
     artifact_dirs: 9
     catalog_earned: 35.0
@@ -104,7 +119,13 @@ score:
     developer_ergonomics: 0.0
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 6.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 5.3
   provenance:
     conformance: derived
     mcp: derived
@@ -113,9 +134,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -123,7 +144,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Augaster Com Domain Security
+  name: Augaster Domain Security
   slug: augaster-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: augaster-com

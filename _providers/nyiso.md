@@ -1,19 +1,14 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
+  confidence: high
+  label: Free - Open bulk data; REST APIs restricted to market participants
   onboarding: open
-  pricing: unknown
+  pricing: free
   public: true
   source:
-  - authentication
-  - security
-  - sandbox
+  - probe
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -24,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: NYISO's Market Information System public archive - the operator's flagship open data surface. Roughly sixty machine-readable report families are published as predictable daily CSV files and monthly ZI
@@ -159,6 +158,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/nyiso/terms/nyiso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nyiso-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/nyiso/data-license/nyiso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nyiso-data-license.yml
 created: '2026-07-27'
 description: The New York Independent System Operator (NYISO) is the not-for-profit FERC-jurisdictional entity that operates New York State's bulk electricity grid, administers the state's wholesale energy, capacity and ancillary-services markets, and performs long-term power system planning. Formed in 1999 out of the New York Power Pool, it sits squarely in the wholesale middle of the value chain - between generators, transmission owners and interconnectors on one side and the investor-owned utilities and retail suppliers who actually bill New York consumers on the other. NYISO's API posture is the sector's classic two-speed split, and NYISO lands hard on both ends of it. Market and system data is genuinely open - the MIS public archive at mis.nyiso.com/public serves roughly sixty machine-readable report families (day-ahead and real-time LBMP, actual and forecast load, real-time fuel mix, ATC/TTC, outages, constraints, interface flows, bid data, capacity, uplift, emissions) as daily CSV
   and monthly ZIP with no account, no key and no referrer check, and the FERC-mandated OASIS node publishes an anonymously listable object store of transmission postings. Consumer data is the exact opposite - there is none, and none is expected, because NYISO holds no retail customer relationships. Every real REST API NYISO documents - the Finance APIs (Metering, Settlements, Invoicing) and the Metering API under api.nyiso.com - is market-participant-only, gated behind an MIS user account plus a NAESB-accredited digital certificate, and every one of those endpoints answers 401 anonymously. The United States has no consumer energy data mandate behind Green Button, and in any case Green Button binds distribution utilities, not system operators, so NYISO carries no Green Button or Consumer Data Right obligation at all.
@@ -202,13 +211,24 @@ network: true
 overview: 'New York Independent System Operator (NYISO) is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, United States, Electricity, Energy Markets, and Grid.
 
 
-  New York Independent System Operator (NYISO)''s developer surface includes developer portal, documentation, legal docs, support, engineering blog, authentication, sandbox, and 14 more developer resources.'
-random_paper: 10
+  New York Independent System Operator (NYISO)''s developer surface includes developer portal, documentation, legal docs, support, engineering blog, authentication, sandbox, and 16 more developer resources.'
+random_paper: 16
 score:
   band: thin
-  composite: 28.2
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.13
+      facet: regulatory
+      mean: 13.2
+      score: 12.3
+      weight: 0.15
+    base: 29.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.63
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
@@ -216,12 +236,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 12.0
+    contract_quality: 14.3
     developer_ergonomics: 54.2
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -229,7 +249,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.2
+  previous_composite: 29.6
   provenance:
     conformance: first-party
     skills: derived
@@ -238,9 +258,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -249,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/nyiso/nyiso-2026-08-07T185826.png
 security:
 - kind: authentication
-  name: Nyiso Authentication
+  name: New York Independent System Operator (NYISO) Authentication
   slug: nyiso-authentication
   summary_line: none/http/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Nyiso Domain Security
+  name: New York Independent System Operator (NYISO) Domain Security
   slug: nyiso-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

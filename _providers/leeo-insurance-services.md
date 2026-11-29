@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Leeo Insurance Services Agentic Access
+  name: LEEO Insurance Services Agentic Access
   operation_count: 7
   slug: leeo-insurance-services-agentic-access
   summary_line: 7 operations
@@ -201,6 +205,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/leeo-insurance-services-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/leeo-insurance-services/terms/leeo-insurance-services-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leeo-insurance-services-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leeo-insurance-services/privacy/leeo-insurance-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leeo-insurance-services-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leeo-insurance-services/eligibility/leeo-insurance-services-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leeo-insurance-services-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leeo-insurance-services/ai-preferences/leeo-insurance-services-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leeo-insurance-services-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leeo-insurance-services/data-license/leeo-insurance-services-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leeo-insurance-services-data-license.yml
 created: '2026-07-17'
 description: LEEO Insurance Services is a San Francisco-based managing general agent (MGA) for commercial auto insurance, founded in 2017 and known as Fairmatic until its December 2025 rebrand. LEEO underwrites and prices fleet policies using telematics collected from drivers' phones through its mobile SDK, applying machine learning across underwriting, pricing, and claims, and rewarding safer driving with renewal credits and cashback. It writes fleet classes including non-emergency medical transport, light business auto, and last-mile delivery, selling through brokers. LEEO exposes a read-only REST Fleet Telematics API returning the driver roster, trip histories, trip paths and driving events, and daily and weekly driver safety scorecards, plus native SDKs for Android, iOS, React Native, and MAUI. The company has raised $91M and is backed by Battery Ventures, Foundation Capital, and Aquiline Technology Growth.
 image: https://framerusercontent.com/images/YggCBRfzpd8IYRlJTG6UlpdiYQ.png
@@ -215,8 +244,8 @@ overview: 'LEEO Insurance Services is listed with 4 APIs on the [APIs.io](https:
   The LEEO Insurance Services catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LEEO Insurance Services'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 19 more developer resources.'
-random_paper: 19
+  LEEO Insurance Services'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 24 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 108
@@ -232,9 +261,20 @@ rules:
   slug: leeo-insurance-services-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 38.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.79
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -242,12 +282,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 15.2
+    contract_quality: 18.1
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -255,7 +295,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.8
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,9 +311,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -282,11 +322,11 @@ score:
 screenshot: https://apis.io/screenshots/leeo-insurance-services/leeo-insurance-services-2026-07-25T224822.png
 security:
 - kind: authentication
-  name: Leeo Insurance Services Authentication
+  name: LEEO Insurance Services Authentication
   slug: leeo-insurance-services-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Leeo Insurance Services Domain Security
+  name: LEEO Insurance Services Domain Security
   slug: leeo-insurance-services-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

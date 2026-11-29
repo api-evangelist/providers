@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
@@ -125,6 +129,7 @@ apis:
   slug: cdr-energy-register-data-recipient-discovery-api
 - baseURL: https://api.cdr.gov.au/cdr-register/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Register Operations endpoints
   name: Consumer Data Right (Energy) Register Operations API
   slug: cdr-energy-register-operations-api
@@ -385,19 +390,19 @@ description: 'The Consumer Data Right (CDR) is Australia''s statutory consumer d
   base URIs when probed on 2026-07-27, and 53 of those base URIs returned standards-conformant product data anonymously on the first request. Its API posture is a clean two-speed split — genuinely open, unauthenticated market data (retail plan and tariff reference data, plus the participant register itself) sitting alongside consumer data that is closed behind ACCC accreditation, mutual TLS, FAPI-grade OAuth 2.0 / OpenID Connect and explicit, revocable consumer consent. Home market Australia.'
 examples:
 - key_count: 2
-  name: Cdr Energy Discovery Outages Response Example
+  name: Consumer Data Right (Energy) Discovery Outages Response Example
   slug: cdr-energy-discovery-outages-response-example
 - key_count: 2
-  name: Cdr Energy Discovery Status Response Example
+  name: Consumer Data Right (Energy) Discovery Status Response Example
   slug: cdr-energy-discovery-status-response-example
 - key_count: 2
-  name: Cdr Energy Plan Detail Response Example
+  name: Consumer Data Right (Energy) Plan Detail Response Example
   slug: cdr-energy-plan-detail-response-example
 - key_count: 3
-  name: Cdr Energy Plans Response Example
+  name: Consumer Data Right (Energy) Plans Response Example
   slug: cdr-energy-plans-response-example
 - key_count: 3
-  name: Cdr Energy Register Data Holder Brands Summary Example
+  name: Consumer Data Right (Energy) Register Data Holder Brands Summary Example
   slug: cdr-energy-register-data-holder-brands-summary-example
 image: https://raw.githubusercontent.com/ConsumerDataRight/mock-data-holder/main/Assets/cdr-logo.png
 layout: provider
@@ -405,17 +410,17 @@ modified: '2026-07-27'
 name: Consumer Data Right (Energy)
 nav: Providers
 network: true
-overview: 'Consumer Data Right (Energy) publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Holder Admin API, Data Holder Client Registration API, Data Holder Customers API, and 14 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Consumer Data Right.
+overview: 'Consumer Data Right (Energy) publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Data Holder Admin API, Data Holder Client Registration API, Data Holder Customers API, and 14 more. Tagged areas include Energy, Australia, Utilities, Electricity, and Consumer Data Right.
 
 
   The Consumer Data Right (Energy) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Consumer Data Right (Energy)''s developer surface includes documentation, API reference, authentication, sandbox, support, engineering blog, changelog, and 43 more developer resources.'
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Cdr Energy Rate Limits
+  name: Consumer Data Right (Energy) Rate Limits
   slug: cdr-energy-rate-limits
 rules:
 - authorship: generated
@@ -431,28 +436,45 @@ rules:
     warn: 13
   slug: cdr-energy-rules
 scopes:
-- name: Cdr Energy Scopes
+- name: Consumer Data Right (Energy) Scopes
   scope_count: 15
   slug: cdr-energy-scopes
   summary_line: 15 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 59.0
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.8
+      facet: regulatory
+      mean: 13.2
+      score: 38.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 31.8
     contract_quality: 57.9
     developer_ergonomics: 82.7
     discoverability: 71.4
-    operational_transparency: 97.4
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -460,7 +482,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 58.7
+  previous_composite: 58.1
   provenance:
     conformance: first-party
     contracts:
@@ -475,9 +497,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 36.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 38.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -485,11 +507,11 @@ score:
 screenshot: https://apis.io/screenshots/cdr-energy/cdr-energy-2026-08-07T163251.png
 security:
 - kind: authentication
-  name: Cdr Energy Authentication
+  name: Consumer Data Right (Energy) Authentication
   slug: cdr-energy-authentication
   summary_line: oauth2/openIdConnect/mutualTLS/http · 5 schemes
 - kind: domain-security
-  name: Cdr Energy Domain Security
+  name: Consumer Data Right (Energy) Domain Security
   slug: cdr-energy-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3

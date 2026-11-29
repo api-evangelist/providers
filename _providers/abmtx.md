@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -103,10 +107,21 @@ name: ABM Therapeutics
 nav: Providers
 network: true
 overview: ABM Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Oncology.
-random_paper: 12
+random_paper: 20
 score:
   band: minimal
-  composite: 4.5
+  composite: 3.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 5.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.9
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -120,17 +135,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 4.5
+  previous_composite: 3.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -139,7 +155,7 @@ score:
 screenshot: https://apis.io/screenshots/abmtx/abmtx-2026-10-11T135205.png
 security:
 - kind: domain-security
-  name: Abmtx Domain Security
+  name: ABM Therapeutics Domain Security
   slug: abmtx-domain-security
   summary_line: no transport/DNS hardening detected
 slug: abmtx

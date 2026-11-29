@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Discovery API allows you to surface both WorldCat and WorldCat Discovery central index data in search results, including: Materials held by your library and ...'
@@ -82,7 +86,7 @@ description: 'The Discovery API allows you to surface both WorldCat and WorldCat
 finops:
 - has_sources: false
   method: generated
-  name: Oclc Finops
+  name: OCLC Finops
   primary_unit: request
   service_category: API
   slug: oclc-finops
@@ -98,17 +102,28 @@ overview: 'OCLC is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
   OCLC''s developer surface includes engineering blog and 6 more developer resources.'
 plans:
-- name: Oclc Plans Pricing
+- name: OCLC Plans Pricing
   plan_count: 3
   slug: oclc-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Oclc Rate Limits
+  name: OCLC Rate Limits
   slug: oclc-rate-limits
 score:
   band: minimal
-  composite: 7.0
+  composite: 5.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.76
+      facet: regulatory
+      mean: 18.4
+      score: 0.0
+      weight: 0.15
+    base: 8.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.75
   coverage:
     artifact_dirs: 9
     catalog_earned: 28.0
@@ -118,21 +133,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 39.3
-    operational_transparency: 7.9
-  previous_composite: 7.0
+    operational_transparency: 7.1
+  previous_composite: 5.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +157,7 @@ score:
 screenshot: https://apis.io/screenshots/oclc/oclc-2026-06-20T190605.png
 security:
 - kind: domain-security
-  name: Oclc Domain Security
+  name: OCLC Domain Security
   slug: oclc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: oclc

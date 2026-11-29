@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Framefetch Net Agentic Access
+  name: framefetch-net Agentic Access
   operation_count: 19
   slug: framefetch-net-agentic-access
   summary_line: 19 operations · 10 acting
@@ -94,6 +98,7 @@ apis:
   slug: framefetch-net-frames-api
 - baseURL: https://framefetch.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Healthz API from framefetch-net — 1 operation(s) for healthz.
   name: framefetch-net Healthz API
   slug: framefetch-net-healthz-api
@@ -109,11 +114,13 @@ apis:
   slug: framefetch-net-metadata-api
 - baseURL: https://framefetch.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Platforms API from framefetch-net — 1 operation(s) for platforms.
   name: framefetch-net Platforms API
   slug: framefetch-net-platforms-api
 - baseURL: https://framefetch.net
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from framefetch-net — 1 operation(s) for status.
   name: framefetch-net Status API
   slug: framefetch-net-status-api
@@ -137,7 +144,7 @@ apis:
   description: The Top Up API from framefetch-net — 1 operation(s) for top up.
   name: framefetch-net Top Up API
   slug: framefetch-net-top-up-api
-artifact_total: 32
+artifact_total: 34
 asyncapis:
 - description: ''
   name: Framefetch Net Webhooks
@@ -269,6 +276,14 @@ common:
   url: https://framefetch.net/status
 created: '2026-10-30'
 description: FrameFetch provides a video data API designed for AI agents, offering transcript, metadata, frame extraction, and on-screen text OCR from social video URLs such as YouTube, TikTok, Reddit, Instagram, and Pinterest. The service is agent‑first, supporting REST, MCP, and OpenAPI interfaces, with a free tier allowing limited calls per day and paid usage priced per call. It aims to simplify video content analysis for developers building AI applications.
+finops:
+- has_sources: true
+  method: derived
+  name: framefetch-net Finops
+  primary_unit: ''
+  service_category: ''
+  slug: framefetch-net-finops
+  template: true
 image: https://framefetch.net/og.svg
 json_schemas:
 - name: AccountSummary
@@ -286,6 +301,9 @@ json_schemas:
 - name: ExtractResult
   property_count: 15
   slug: framefetch-net-extract-result
+- name: UsageResult
+  property_count: 2
+  slug: framefetch-net-usage-result
 - name: WatchRequest
   property_count: 2
   slug: framefetch-net-watch-request
@@ -303,7 +321,7 @@ modified: '2026-10-30'
 name: framefetch-net
 nav: Providers
 network: true
-overview: 'framefetch-net publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Batch API, Billing API, and 14 more. Tagged areas include Company, Video, Artificial Intelligence, Data API, and Media.
+overview: 'framefetch-net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Batch API, Billing API, and 14 more. Tagged areas include Company, Video, Artificial Intelligence, Data API, and Media.
 
 
   The framefetch-net catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -311,10 +329,10 @@ overview: 'framefetch-net publishes 17 API contracts indexed on the [APIs.io](ht
 
   framefetch-net''s developer surface includes authentication, documentation, API reference, pricing, getting-started guide, support, and 20 more developer resources.'
 plans:
-- name: Framefetch Net Plans Pricing
+- name: framefetch-net Plans Pricing
   plan_count: 6
   slug: framefetch-net-plans-pricing
-random_paper: 1
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -330,23 +348,46 @@ rules:
   slug: framefetch-net-rules
 score:
   band: developing
-  composite: 42.5
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.13
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 69.8
-    developer_ergonomics: 37.5
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 46.9
+    contract_quality: 71.6
+    developer_ergonomics: 54.2
+    discoverability: 75.0
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -362,22 +403,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/framefetch-net/framefetch-net-2026-11-03T132320.png
 security:
 - kind: authentication
-  name: Framefetch Net Authentication
+  name: framefetch-net Authentication
   slug: framefetch-net-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Framefetch Net Domain Security
+  name: framefetch-net Domain Security
   slug: framefetch-net-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 196
+- acting_count: 193
   human_in_the_loop: 8
   name: Ayla Networks Agentic Access
-  operation_count: 335
+  operation_count: 331
   slug: ayla-networks-agentic-access
-  summary_line: 335 operations · 196 acting · 8 human-in-the-loop
+  summary_line: 331 operations · 193 acting · 8 human-in-the-loop
 api_count: 36
 apis:
 - baseURL: https://rulesservice-dev.aylanetworks.com/rulesservice/v1/
@@ -458,14 +462,14 @@ modified: '2026-10-06'
 name: Ayla Networks
 nav: Providers
 network: true
-overview: 'Ayla Networks publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Types.json API, Actions API, Actions.json API, and 53 more. Tagged areas include IoT, Smart Home, Platform, Device Management, and Cloud.
+overview: 'Ayla Networks publishes 36 API contracts, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Action Types.json API, Actions API, Actions.json API, and 53 more. Tagged areas include IoT, Smart Home, Platform, Device Management, and Cloud.
 
 
   The Ayla Networks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Ayla Networks'' developer surface includes authentication, changelog, signup flow, documentation, API reference, getting-started guide, engineering blog, and 18 more developer resources.'
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -480,24 +484,41 @@ rules:
     warn: 5
   slug: ayla-networks-rules
 score:
-  band: thin
-  composite: 31.8
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.35
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 32.5
     catalog_earned_first_party: 0.0
     catalog_gap: 82.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 58.7
-    developer_ergonomics: 34.5
-    discoverability: 58.0
-    operational_transparency: 10.5
-  previous_composite: 37.7
+    contract_quality: 66.2
+    developer_ergonomics: 57.1
+    discoverability: 69.6
+    operational_transparency: 19.0
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -512,10 +533,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -16,16 +16,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.stuffthatworks.health/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/stuffthatworks/terms/stuffthatworks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stuffthatworks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stuffthatworks/privacy/stuffthatworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stuffthatworks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stuffthatworks/eligibility/stuffthatworks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stuffthatworks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stuffthatworks/ai-preferences/stuffthatworks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stuffthatworks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/stuffthatworks/data-license/stuffthatworks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stuffthatworks-data-license.yml
 created: '2026-07-17'
 description: StuffThatWorks is a community-driven health research platform where patients with chronic conditions share their real-world experiences to figure out, together, which treatments work best. Members complete structured surveys about their diagnoses, symptoms, and treatment outcomes, and the platform applies collective-intelligence and machine-learning models to turn thousands of patient reports into comparative, condition-by-condition treatment rankings across hundreds of chronic illnesses such as fibromyalgia, IBS, migraine, PCOS, and endometriosis. Founded in 2018 and headquartered in Tel Aviv, StuffThatWorks is backed by Bessemer Venture Partners. The consumer product is delivered as a web and mobile (PWA / Capacitor) application; probing the public domain surfaced no public developer API, SDK, OpenAPI, or developer portal at this time — only the SPA's private backend under /api/.
 image: https://www.stuffthatworks.health/blog/wp-content/uploads/2020/06/favicon-310-300x300.png
@@ -80,13 +109,24 @@ network: true
 overview: 'StuffThatWorks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health, Patient Community, and Chronic Conditions.
 
 
-  StuffThatWorks'' developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 15
+  StuffThatWorks'' developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 4.5
+  composite: 6.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 8.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.82
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,7 +134,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -106,7 +146,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 4.5
+  previous_composite: 6.8
   provenance:
     mcp: first-party
   regulatory:
@@ -114,9 +154,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/stuffthatworks/stuffthatworks-2026-09-02T161040.png
 security:
 - kind: domain-security
-  name: Stuffthatworks Domain Security
+  name: StuffThatWorks Domain Security
   slug: stuffthatworks-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: stuffthatworks

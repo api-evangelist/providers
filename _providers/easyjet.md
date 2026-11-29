@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: easyJet's hosted client-side widget platform for partner and white-label sites. Each widget is a script tag on brand.easyjet.com whose behaviour is driven by query-string parameters and scoped to a pa
@@ -135,6 +139,21 @@ common:
   title: ''
   type: InvestorRelations
   url: https://corporate.easyjet.com/
+- group: commercial
+  href: https://artifacts.apis.io/easyjet/terms/easyjet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/easyjet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/easyjet/eligibility/easyjet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/easyjet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/easyjet/data-license/easyjet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/easyjet-data-license.yml
 created: '2026-07-28'
 description: 'easyJet Airline Company Limited is a British low-cost short-haul carrier registered in England (company number 03034606, registered office Hangar 89, London Luton Airport, Luton, Bedfordshire, LU2 9PF), flying a point-to-point network that its own trade pages describe as connecting more than 155 airports across 35 countries. Its home market is the United Kingdom and its commercial centre of gravity is intra-European leisure and short-haul business traffic, extended by the easyJet holidays package business and by ancillary products (seat selection, hold and large cabin bags, Flex, Pass Extra, Smart+, Inclusive and Inclusive Plus fare bundles). easyJet sits at the direct end of the airline distribution chain. It was built without a GDS dependency and still sells the overwhelming majority of its seats through its own website and app; agency and OTA access exists but is a controlled secondary channel rather than the primary rail. That channel is governed by a published Distribution
   Charter (version March 2026) which permits a Reseller to access easyJet Data in exactly two ways — "via an easyJet Approved Channel which has entered into an API agreement with easyJet" or "directly via the easyJet API, if the Reseller has a Direct API Agreement with easyJet" — and which explicitly forbids screen scraping and any other automated extraction. easyJet publishes the list of Approved Channels and a per-partner functionality matrix current to the end of May 2026: Amadeus, Anaxys, Bewotec, Duffel, JFA Systems, Kyte, Paxport, Peakwork, Sabre, Travelfusion, Travelport, Traveltek, Viaxoft and Ypsilon. Its API posture, stated honestly, is commercial-agreement-gated and undocumented. There is no developer portal — developer, developers, docs, apis, ndc, partner, partners, trade, agent, sandbox, dev, portal, connect and xml subdomains of easyjet.com all fail to resolve — and no machine-readable contract of any kind is published: no OpenAPI, no Swagger, no AsyncAPI, no GraphQL schema,
@@ -149,13 +168,24 @@ network: true
 overview: 'easyJet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United Kingdom, Aviation, Airlines, and Low Cost Carrier.
 
 
-  easyJet''s developer surface includes support, signup flow, and 19 more developer resources.'
-random_paper: 13
+  easyJet''s developer surface includes support, signup flow, and 22 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 13.7
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 20.4
+      score: 10.8
+      weight: 0.15
+    base: 14.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.37
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -163,7 +193,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -177,7 +207,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 13.7
+  previous_composite: 13.4
   provenance:
     conformance: first-party
   regulatory:
@@ -185,9 +215,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,7 +226,7 @@ score:
 screenshot: https://apis.io/screenshots/easyjet/easyjet-2026-10-11T185554.png
 security:
 - kind: domain-security
-  name: Easyjet Domain Security
+  name: easyJet Domain Security
   slug: easyjet-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: easyjet

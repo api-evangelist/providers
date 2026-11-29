@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Smile Io Agentic Access
+  name: Smile.io Agentic Access
   operation_count: 14
   slug: smile-io-agentic-access
   summary_line: 14 operations · 4 acting
@@ -185,7 +189,7 @@ description: Smile.io is a loyalty, rewards, and referrals platform for e-commer
 finops:
 - has_sources: true
   method: generated
-  name: Smile Io Finops
+  name: Smile.io Finops
   primary_unit: ''
   service_category: Marketing and Loyalty
   slug: smile-io-finops
@@ -196,7 +200,7 @@ modified: '2026-10-06'
 name: Smile.io
 nav: Providers
 network: true
-overview: 'Smile.io publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Customer Identities API, Customers API, and 6 more. Tagged areas include Loyalty, Rewards, Referrals, E-Commerce, and Points.
+overview: 'Smile.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Activities API, Customer Identities API, Customers API, and 6 more. Tagged areas include Loyalty, Rewards, Referrals, E-Commerce, and Points.
 
 
   The Smile.io catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -204,13 +208,13 @@ overview: 'Smile.io publishes 9 API contracts indexed on the [APIs.io](https://a
 
   Smile.io''s developer surface includes authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Smile Io Plans Pricing
+- name: Smile.io Plans Pricing
   plan_count: 6
   slug: smile-io-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Smile Io Rate Limits
+  name: Smile.io Rate Limits
   slug: smile-io-rate-limits
 rules:
 - authorship: generated
@@ -227,7 +231,24 @@ rules:
   slug: smile-io-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 31.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.27
   coverage:
     artifact_dirs: 17
     catalog_earned: 47.5
@@ -237,13 +258,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.7
+    contract_quality: 56.1
     developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.3
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -266,11 +287,11 @@ score:
 screenshot: https://apis.io/screenshots/smile-io/smile-io-2026-09-02T155946.png
 security:
 - kind: authentication
-  name: Smile Io Authentication
+  name: Smile.io Authentication
   slug: smile-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Smile Io Domain Security
+  name: Smile.io Domain Security
   slug: smile-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: smile-io

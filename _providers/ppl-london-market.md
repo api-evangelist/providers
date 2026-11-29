@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Ppl London Market Agentic Access
+  name: PPL Agentic Access
   operation_count: 67
   slug: ppl-london-market-agentic-access
   summary_line: 67 operations · 29 acting
@@ -331,6 +335,26 @@ common:
   title: ''
   type: Contact
   url: https://placingplatformlimited.com/contacts/
+- group: commercial
+  href: https://artifacts.apis.io/ppl-london-market/terms/ppl-london-market-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ppl-london-market-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ppl-london-market/privacy/ppl-london-market-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ppl-london-market-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ppl-london-market/eligibility/ppl-london-market-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ppl-london-market-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ppl-london-market/data-license/ppl-london-market-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ppl-london-market-data-license.yml
 created: '2026-07-25'
 description: 'PPL (Placing Platform Limited) is the London Market''s not-for-profit electronic placing platform, incorporated in England and Wales in 2013 and trading since the first risk was bound on the platform in July 2016. Owned collectively by the market it serves, PPL lets brokers and carriers quote, negotiate, bind and renew open-market (re)insurance risks electronically across almost all classes of business written in London, and is used by roughly 200 carriers and 200 broking firms. It is market infrastructure rather than a carrier or a broker - it writes no insurance and carries no risk - and it is one of the accredited placing platforms underpinning Lloyd''s Blueprint Two, generating the Core Data Record for bound business. Its API posture is unusual for insurance and genuinely good: the PPL Next Gen API Developer Portal at developer.pplnextgen.com is publicly readable and publishes a real API catalogue of five REST collections - Organisations, Placements, Submissions, Documents
   and Events - each with a downloadable OpenAPI 3.0 document and a Postman collection, built on REST standards and the ACORD GRLC (Global Reinsurance and Large Commercial) data model. Actually calling the APIs is market-gated rather than self-serve: consumers must be onboarded by PPL, subscribe to LIMOSS API Common Services, be guested into the Microsoft Entra ID (Azure AD) tenant of the LIMOSS API Gateway, and register an X.509 certificate per environment. The surface covers quote and bind (submission negotiation, contract negotiation, participations, firm order) and contract issuance via the Market Reform Contract document set; there is no claims or FNOL API, and no webhook or event-push surface - the Events API is pull-based.'
@@ -340,14 +364,14 @@ modified: '2026-07-25'
 name: PPL
 nav: Providers
 network: true
-overview: 'PPL publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contract API, Document API, Health API, and 10 more. Tagged areas include Insurance, United Kingdom, London Market, Lloyd''s of London, and Reinsurance.
+overview: 'PPL publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Contract API, Document API, Health API, and 10 more. Tagged areas include Insurance, United Kingdom, London Market, Lloyd''s of London, and Reinsurance.
 
 
   The PPL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PPL''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, signup flow, support, and 37 more developer resources.'
-random_paper: 12
+  PPL''s developer surface includes authentication, sandbox, getting-started guide, documentation, API reference, signup flow, support, and 41 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -362,15 +386,32 @@ rules:
     warn: 15
   slug: ppl-london-market-rules
 scopes:
-- name: Ppl London Market Scopes
+- name: PPL Scopes
   scope_count: 1
   slug: ppl-london-market-scopes
   summary_line: 1 scope · authorizationCode/onBehalfOf/clientCredentials
 score:
   band: developing
-  composite: 46.9
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.61
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -378,12 +419,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 48.9
+    contract_quality: 54.0
     developer_ergonomics: 70.8
     discoverability: 78.6
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -392,7 +433,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 46.9
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,9 +449,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -418,11 +459,11 @@ score:
 screenshot: https://apis.io/screenshots/ppl-london-market/ppl-london-market-2026-08-17T081327.png
 security:
 - kind: authentication
-  name: Ppl London Market Authentication
+  name: PPL Authentication
   slug: ppl-london-market-authentication
   summary_line: oauth2/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Ppl London Market Domain Security
+  name: PPL Domain Security
   slug: ppl-london-market-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

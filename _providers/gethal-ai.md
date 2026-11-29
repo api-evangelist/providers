@@ -1,0 +1,201 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 22.6
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: GetHal.ai provides an autonomous AI sales agent platform with lead generation, outreach, inbox handling, CRM updates, and KPI dashboards.
+  name: GetHal API
+  slug: gethal-api
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/gethal-ai/plans/gethal-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/gethal-ai-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/gethal-ai/llms/gethal-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/gethal-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/gethal-ai/mcp/gethal-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/gethal-ai-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/gethal-ai/well-known/gethal-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/gethal-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/gethal-ai/hosts/gethal-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/gethal-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/gethal-ai/vendors/gethal-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/gethal-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://gethal.ai/terms.pdf
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://gethal.ai/privacy.pdf
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://gethal.ai/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://gethal.ai/blog
+- group: auth
+  href: https://artifacts.apis.io/gethal-ai/security/gethal-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/gethal-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://gethal.ai/
+coverage:
+  checked: '2026-11-10'
+  detail: Provider documentation pages are rendered via JavaScript and no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
+  evidence:
+  - status: 200
+    url: https://gethal.ai/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-09'
+description: 'GetHal.ai provides an autonomous AI sales agent platform that automates lead generation, outreach, inbox handling, CRM updates, and KPI dashboards. The HAL agent finds and contacts leads, drafts initial emails for approval, answers customer inquiries, and keeps CRM data current, offering four products: Outreach, Inbox‑Agent, Saga CRM, and vitr dashboard. Managed by A Cloud Frontier ApS, customers access the service via app.gethal.ai.'
+image: https://gethal.ai/og.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at gethal.ai.
+  name: GetHal.ai MCP Server
+  slug: gethal-ai-mcp-yml
+modified: '2026-11-09'
+name: GetHal.ai
+nav: Providers
+network: true
+overview: 'GetHal.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Sales Automation, Lead Generation, CRM, and Dashboards.
+
+
+  GetHal.ai''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+plans:
+- name: GetHal.ai Plans Pricing
+  plan_count: 3
+  slug: gethal-ai-plans-pricing
+random_paper: 18
+score:
+  band: emerging
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 18.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.01
+  coverage:
+    artifact_dirs: 11
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 51.1
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 76.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.0
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: GetHal.ai Domain Security
+  slug: gethal-ai-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: gethal-ai
+tags:
+- Artificial Intelligence
+- Sales Automation
+- Lead Generation
+- CRM
+- Dashboards
+- Software-as-a-Service
+website: https://gethal.ai/
+---

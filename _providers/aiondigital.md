@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -103,6 +107,11 @@ common:
   title: ''
   type: Conformance
   url: conformance/aiondigital-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/aiondigital/privacy/aiondigital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiondigital-privacy-policy.yml
 coverage:
   checked: '2026-09-14'
   detail: 'Aion Digital markets an API gateway, "API management with API analytics" and — via a 2019 Open Bank Project partnership — a 200+ API catalogue with a sandbox, but publishes no developer route to any of it: every call to action on aiondigital.com and ekyc.aiondigital.com is "Request a demo", and api., apis., developer., developers., docs., portal., sandbox., openbanking., rubix. and app. under aiondigital.com are all NXDOMAIN.'
@@ -129,21 +138,32 @@ network: true
 overview: 'Aion Digital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Banking, Financial Services, Digital Banking, and Fintech.
 
 
-  Aion Digital''s developer surface includes support, engineering blog, and 12 more developer resources.'
+  Aion Digital''s developer surface includes support, engineering blog, and 13 more developer resources.'
 plans:
-- name: Aiondigital Plans Pricing
+- name: Aion Digital Plans Pricing
   plan_count: 0
   slug: aiondigital-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Aiondigital Rate Limits
+  name: Aion Digital Rate Limits
   slug: aiondigital-rate-limits
 score:
   band: minimal
-  composite: 8.0
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 10.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.09
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,12 +171,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -165,7 +185,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 8.0
+  previous_composite: 8.1
   provenance:
     conformance: first-party
   regulatory:
@@ -173,9 +193,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -184,7 +204,7 @@ score:
 screenshot: https://apis.io/screenshots/aiondigital/aiondigital-2026-10-11T093337.png
 security:
 - kind: domain-security
-  name: Aiondigital Domain Security
+  name: Aion Digital Domain Security
   slug: aiondigital-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: aiondigital

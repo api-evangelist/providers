@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  generated: '2026-11-06'
+  generated: '2026-11-28'
   label: Unknown
   method: derived
   onboarding: unknown
@@ -21,7 +21,7 @@ modified: '2026-07-17'
 name: 500 Global
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 13
 slug: 500-global
 tags:
 - Venture Capital

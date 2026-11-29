@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Carrier-grade SMS API for sending and receiving A2P and P2A SMS at scale on the Rakuten Mobile network, with delivery receipts pushed to caller-configured webhooks. UTF-8 encoded, JWT-authenticated RE
@@ -157,10 +161,21 @@ overview: 'Rakuten Mobile is listed with 3 APIs on the [APIs.io](https://apis.io
 
 
   Rakuten Mobile''s developer surface includes developer portal, engineering blog, YouTube channel, and 20 more developer resources.'
-random_paper: 23
+random_paper: 9
 score:
   band: emerging
   composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.4
+      score: 10.0
+      weight: 0.15
+    base: 12.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.28
   coverage:
     artifact_dirs: 5
     catalog_earned: 40.0
@@ -174,8 +189,8 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 72.3
-    operational_transparency: 10.5
+    discoverability: 73.2
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -184,14 +199,15 @@ score:
     regions:
     - japan-korea
   previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

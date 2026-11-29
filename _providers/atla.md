@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.atla-ai.com
@@ -168,7 +172,7 @@ overview: 'Atla publishes 1 API contract indexed on the [APIs.io](https://apis.i
 
 
   Atla''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 16 more developer resources.'
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -184,9 +188,20 @@ rules:
   slug: atla-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 36.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.78
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -196,16 +211,16 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 63.7
     discoverability: 71.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 34.7
+  previous_composite: 35.8
   provenance:
     conformance: derived
     contracts:
@@ -220,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

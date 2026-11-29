@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Fossil SCM provides a web interface and command-line tool but does not expose a public REST API.
@@ -158,7 +162,7 @@ overview: 'Fossil SCM is listed with 4 APIs on the [APIs.io](https://apis.io/) n
 
 
   Fossil SCM''s developer surface includes changelog, authentication, documentation, quickstart, support, and 9 more developer resources.'
-random_paper: 16
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -174,23 +178,40 @@ rules:
   slug: fossil-scm-rules
 score:
   band: emerging
-  composite: 19.3
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.48
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 21.4
-    developer_ergonomics: 19.0
+    contract_quality: 24.8
+    developer_ergonomics: 26.2
     discoverability: 58.9
-    operational_transparency: 15.8
-  previous_composite: 20.7
+    operational_transparency: 14.3
+  previous_composite: 20.5
   provenance:
     conformance: derived
     contracts:
@@ -204,9 +225,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -214,11 +235,11 @@ score:
 screenshot: https://apis.io/screenshots/fossil-scm/fossil-scm-2026-10-11T104630.png
 security:
 - kind: authentication
-  name: Fossil Scm Authentication
+  name: Fossil SCM Authentication
   slug: fossil-scm-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Fossil Scm Domain Security
+  name: Fossil SCM Domain Security
   slug: fossil-scm-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: fossil-scm

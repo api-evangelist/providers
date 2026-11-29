@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,6 +114,26 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://www.upsales.com/
+- group: commercial
+  href: https://artifacts.apis.io/upsales/terms/upsales-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upsales-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upsales/privacy/upsales-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upsales-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upsales/eligibility/upsales-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upsales-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/upsales/data-license/upsales-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upsales-data-license.yml
 coverage:
   checked: '2026-10-15'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract found on api.upsales.com (404 responses).
@@ -129,36 +153,48 @@ network: true
 overview: 'Upsales is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Artificial Intelligence, CRM, and Software-as-a-Service.
 
 
-  Upsales'' developer surface includes pricing, support, engineering blog, documentation, and 12 more developer resources.'
-random_paper: 21
+  Upsales'' developer surface includes pricing, support, engineering blog, documentation, and 16 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 13.7
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 22.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.25
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 56.3
-    operational_transparency: 18.4
-  previous_composite: 21.2
+    developer_ergonomics: 26.2
+    discoverability: 67.9
+    operational_transparency: 23.8
+  previous_composite: 23.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

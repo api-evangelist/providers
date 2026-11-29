@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The ElectronX FIX API provides programmatic access to the exchange through three session types: Order Entry (submit, modify, cancel orders and receive execution reports), Market Data (real-time prices'
@@ -120,6 +124,16 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/electronx-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/electronx/terms/electronx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/electronx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/electronx/privacy/electronx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/electronx-privacy-policy.yml
 created: '2026-07-17'
 description: ElectronX is a CFTC-regulated financial exchange (Designated Contract Market) and clearinghouse (Derivatives Clearing Organization) operating the first U.S.-regulated, direct-access power derivatives market. It offers 1MW hourly bounded futures and binary options that let energy market participants hedge intraday electricity price volatility across ISOs including ERCOT, PJM, MISO, and CAISO. Traders connect through a browser-based platform or programmatically via a FIX API providing order entry, market data, and drop copy sessions. ElectronX is backed by DCVC and has raised more than $55M across seed and Series A rounds to democratize access to electricity risk-management tools for battery storage operators, distributed energy resource aggregators, trading firms, and commercial power consumers.
 image: https://docs.electronx.com/assets/og/electronx-logo.jpg
@@ -131,13 +145,24 @@ network: true
 overview: 'Electronx is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Electricity, Power Derivatives, and Trading.
 
 
-  Electronx''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 10 more developer resources.'
-random_paper: 20
+  Electronx''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 12 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 29.6
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.2
+      score: 19.7
+      weight: 0.15
+    base: 28.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.25
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -145,13 +170,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 29.6
+    operational_transparency: 14.3
+  previous_composite: 29.2
   provenance:
     conformance: first-party
   regulatory:
@@ -159,9 +184,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Epignosis Talentlms Efront Talentcards Agentic Access
+  name: Epignosis (TalentLMS, eFront, TalentCards) Agentic Access
   operation_count: 58
   slug: epignosis-talentlms-efront-talentcards-agentic-access
   summary_line: 58 operations · 25 acting
@@ -334,12 +338,42 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/epignosis-talentlms-efront-talentcards-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/terms/epignosis-talentlms-efront-talentcards-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/epignosis-talentlms-efront-talentcards-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/privacy/epignosis-talentlms-efront-talentcards-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/epignosis-talentlms-efront-talentcards-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/compliance/epignosis-talentlms-efront-talentcards-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/epignosis-talentlms-efront-talentcards-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/eligibility/epignosis-talentlms-efront-talentcards-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/epignosis-talentlms-efront-talentcards-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/ai-preferences/epignosis-talentlms-efront-talentcards-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/epignosis-talentlms-efront-talentcards-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/epignosis-talentlms-efront-talentcards/data-license/epignosis-talentlms-efront-talentcards-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/epignosis-talentlms-efront-talentcards-data-license.yml
 created: '2026-07-17'
 description: 'Epignosis is a learning-technology company serving more than 70,000 organizations worldwide with a family of cloud training products: TalentLMS (an all-in-one LMS for growing businesses), eFront (a flexible enterprise LMS), TalentCards (mobile-first microlearning for deskless workers) and TalentHR. Each product exposes a REST API for managing users, courses, groups, branches, enrollments, and reporting. The TalentLMS API is a JSON REST API scoped to a per-tenant subdomain with API-key HTTP Basic auth and per-plan hourly rate limits; eFront publishes an OpenAPI 3.0 definition on SwaggerHub; TalentCards ships a PHP API wrapper. Epignosis holds ISO/IEC 27001:2022, ISO 9001:2015, CSA STAR Level 1 and is GDPR compliant.'
 finops:
 - has_sources: true
   method: derived
-  name: Epignosis Talentlms Efront Talentcards Finops
+  name: Epignosis (TalentLMS, eFront, TalentCards) Finops
   primary_unit: portal
   service_category: ''
   slug: epignosis-talentlms-efront-talentcards-finops
@@ -350,24 +384,24 @@ modified: '2026-10-06'
 name: Epignosis (TalentLMS, eFront, TalentCards)
 nav: Providers
 network: true
-overview: 'Epignosis (TalentLMS, eFront, TalentCards) publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Autologin API, Branch API, and 14 more. Tagged areas include Company, Education, LMS, Training, and E-Learning.
+overview: 'Epignosis (TalentLMS, eFront, TalentCards) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Autologin API, Branch API, and 14 more. Tagged areas include Company, Education, LMS, Training, and E-Learning.
 
 
   The Epignosis (TalentLMS, eFront, TalentCards) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Epignosis (TalentLMS, eFront, TalentCards)''s developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 26 more developer resources.'
+  Epignosis (TalentLMS, eFront, TalentCards)''s developer surface includes engineering blog, documentation, API reference, support, pricing, signup flow, authentication, and 32 more developer resources.'
 plans:
-- name: Epignosis Talentlms Efront Talentcards Plans Pricing
+- name: Epignosis (TalentLMS, eFront, TalentCards) Plans Pricing
   plan_count: 5
   slug: epignosis-talentlms-efront-talentcards-plans-pricing
-- name: Epignosis Talentlms Efront Talentcards Price Estimates
+- name: Epignosis (TalentLMS, eFront, TalentCards) Price Estimates
   plan_count: 0
   slug: epignosis-talentlms-efront-talentcards-price-estimates
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Epignosis Talentlms Efront Talentcards Talentlms Rate Limits
+  name: Epignosis (TalentLMS, eFront, TalentCards) Talentlms Rate Limits
   slug: epignosis-talentlms-efront-talentcards-talentlms-rate-limits
 rules:
 - authorship: generated
@@ -384,9 +418,26 @@ rules:
   slug: epignosis-talentlms-efront-talentcards-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 18.4
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.4
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -396,11 +447,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 49.4
+    contract_quality: 54.0
     developer_ergonomics: 41.1
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 57.3
+    operational_transparency: 28.6
+  previous_composite: 58.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -417,8 +468,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -426,19 +477,19 @@ score:
 screenshot: https://apis.io/screenshots/epignosis-talentlms-efront-talentcards/epignosis-talentlms-efront-talentcards-2026-07-25T213519.png
 security:
 - kind: authentication
-  name: Epignosis Talentlms Efront Talentcards Authentication
+  name: Epignosis (TalentLMS, eFront, TalentCards) Authentication
   slug: epignosis-talentlms-efront-talentcards-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Epignosis Talentlms Efront Talentcards Domain Security
+  name: Epignosis (TalentLMS, eFront, TalentCards) Domain Security
   slug: epignosis-talentlms-efront-talentcards-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Epignosis Talentlms Efront Talentcards Vulnerability Disclosure
+  name: Epignosis (TalentLMS, eFront, TalentCards) Vulnerability Disclosure
   slug: epignosis-talentlms-efront-talentcards-vulnerability-disclosure
   summary_line: disclosure policy published
 - kind: trust-center
-  name: Epignosis Talentlms Efront Talentcards Trust Center
+  name: Epignosis (TalentLMS, eFront, TalentCards) Trust Center
   slug: epignosis-talentlms-efront-talentcards-trust-center
   summary_line: ISO/IEC 27001:2022, ISO 9001:2015, GDPR, CSA STAR Level 1, EU Cloud Code of Conduct
 skill_count: 2

@@ -16,22 +16,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted MCP servers exposing Google Search Console and Google Analytics 4 data to AI assistants.
@@ -50,6 +54,11 @@ apis:
   slug: querysail-mcp-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/querysail-com/mcp/querysail-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/querysail-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/querysail-com/plans/querysail-com-plans-pricing.yml
   title: ''
@@ -150,6 +159,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/querysail
+- group: commercial
+  href: https://artifacts.apis.io/querysail-com/terms/querysail-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/querysail-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/querysail-com/privacy/querysail-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/querysail-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/querysail-com/ai-preferences/querysail-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/querysail-com-ai-preferences.yml
 coverage:
   checked: '2026-10-30'
   detail: Provider documentation lists MCP endpoints but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -169,58 +193,69 @@ network: true
 overview: 'querysail-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include MCP, Google Search Console, Google Analytics, AI Assistant, and Software-as-a-Service.
 
 
-  querysail-com''s developer surface includes authentication, getting-started guide, documentation, pricing, support, signup flow, and 16 more developer resources.'
+  querysail-com''s developer surface includes authentication, getting-started guide, documentation, pricing, support, signup flow, and 20 more developer resources.'
 plans:
-- name: Querysail Com Plans Pricing
+- name: querysail-com Plans Pricing
   plan_count: 1
   slug: querysail-com-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Querysail Com Rate Limits
+  name: querysail-com Rate Limits
   slug: querysail-com-rate-limits
 scopes:
-- name: Querysail Com Scopes
+- name: querysail-com Scopes
   scope_count: 3
   slug: querysail-com-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.35
+      facet: regulatory
+      mean: 17.9
+      score: 40.2
+      weight: 0.15
+    base: 32.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.27
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 7.9
+    developer_ergonomics: 38.1
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.7
+  previous_composite: 36.3
   provenance:
     conformance: first-party
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -228,15 +263,15 @@ score:
 screenshot: https://apis.io/screenshots/querysail-com/querysail-com-2026-11-03T141824.png
 security:
 - kind: authentication
-  name: Querysail Com Authentication
+  name: querysail-com Authentication
   slug: querysail-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Querysail Com Domain Security
+  name: querysail-com Domain Security
   slug: querysail-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Querysail Com Vulnerability Disclosure
+  name: querysail-com Vulnerability Disclosure
   slug: querysail-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: querysail-com

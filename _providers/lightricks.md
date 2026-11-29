@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
@@ -270,6 +274,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/lightricks-upscale-and-reframe.md
+- group: commercial
+  href: https://artifacts.apis.io/lightricks/terms/lightricks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightricks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightricks/privacy/lightricks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightricks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightricks/eligibility/lightricks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightricks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lightricks/ai-preferences/lightricks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lightricks-ai-preferences.yml
 created: '2026-07-17'
 description: Lightricks is a Jerusalem-based creative-technology company behind the Facetune, Photoleap and Videoleap consumer apps and the LTX generative video platform. Its developer-facing product is the LTX API at api.ltx.video, a video-generation API covering text-to-video, image-to-video, audio-to-video, retake, extend, HDR upscale and reframe, offered in synchronous (v1) and asynchronous job-based (v2) forms and billed per second of output. Lightricks also publishes the LTX-2 and LTX-Video open-weight models, a ComfyUI node set and a LoRA trainer on GitHub under Apache-2.0.
 finops:
@@ -290,18 +314,18 @@ modified: '2026-07-19'
 name: Lightricks
 nav: Providers
 network: true
-overview: 'Lightricks publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Async Video Generation API, Upload API, and Video Generation API. Tagged areas include Company, Consumer, Artificial Intelligence, Generative AI, and Video.
+overview: 'Lightricks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Async Video Generation API, Upload API, and Video Generation API. Tagged areas include Company, Consumer, Artificial Intelligence, Generative AI, and Video.
 
 
   The Lightricks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lightricks'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 35 more developer resources.'
+  Lightricks'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, engineering blog, and 39 more developer resources.'
 plans:
 - name: Lightricks Plans Pricing
   plan_count: 11
   slug: lightricks-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Lightricks Rate Limits
@@ -321,22 +345,39 @@ rules:
   slug: lightricks-rules
 score:
   band: strong
-  composite: 66.0
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 17.9
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.8
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 53.7
+    contract_quality: 60.7
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 63.2
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -345,7 +386,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 62.0
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,9 +408,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

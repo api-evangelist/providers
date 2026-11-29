@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 90
   human_in_the_loop: 0
@@ -232,8 +236,13 @@ apis:
   description: El objeto `Webhook Endpoint` registra una url y los eventos que deben ser notificados a traves de esta, para un cliente especifico.
   name: Toku Webhook Endpoints API
   slug: toku-webhook-endpoints-api
-artifact_total: 51
+artifact_total: 111
 common:
+- group: other
+  href: https://artifacts.apis.io/toku/capabilities/toku-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/toku-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/toku/agentic-access/toku-agentic-access.yml
   title: ''
@@ -372,28 +381,213 @@ common:
   title: ''
   type: SignUp
   url: https://trytoku.com/signup
+- group: other
+  href: https://artifacts.apis.io/toku/compliance/toku-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/toku-compliance.yml
 created: '2026-10-29'
 description: Toku is a Chile‑based fintech platform that provides B2B payment and collection solutions powered by intelligent AI agents. The platform automates invoicing, executes payments, reconciles transactions, and reduces delinquency, enabling businesses to increase cash flow and streamline financial operations. Backed by Gradient Ventures, Toku serves enterprises across Latin America.
 image: https://trytoku.com/og/home.jpg
 json_schemas:
+- name: AdjustmentDocumentResponse
+  property_count: 11
+  slug: toku-adjustment-document-response
+- name: AdjustmentDocumentWithStatusResponse
+  property_count: 12
+  slug: toku-adjustment-document-with-status-response
+- name: BeneficiariesRequest
+  property_count: 1
+  slug: toku-beneficiaries-request
+- name: BeneficiaryAccountByBeneficiaryResponse
+  property_count: 7
+  slug: toku-beneficiary-account-by-beneficiary-response
+- name: BeneficiaryAccountsVerificationsByBatchResponse
+  property_count: 2
+  slug: toku-beneficiary-accounts-verifications-by-batch-response
+- name: BeneficiaryResponse
+  property_count: 14
+  slug: toku-beneficiary-response
+- name: BillingDocumentResponse
+  property_count: 25
+  slug: toku-billing-document-response
+- name: BoletoPdf
+  property_count: 3
+  slug: toku-boleto-pdf
+- name: BulkInitializeTransactionResponse
+  property_count: 1
+  slug: toku-bulk-initialize-transaction-response
+- name: BulkPacResultResponse
+  property_count: 6
+  slug: toku-bulk-pac-result-response
 - name: CheckoutSessionRequestV2Decryption
   property_count: 20
   slug: toku-checkout-session-request-v2-decryption
+- name: CreateAdjustmentDocumentPayload
+  property_count: 8
+  slug: toku-create-adjustment-document-payload
+- name: CreateBeneficiariesResponse
+  property_count: 13
+  slug: toku-create-beneficiaries-response
+- name: CreateBulkAutomaticDebitPaymentMethodPayload
+  property_count: 3
+  slug: toku-create-bulk-automatic-debit-payment-method-payload
+- name: CreateCustomerBillingDataPayload
+  property_count: 8
+  slug: toku-create-customer-billing-data-payload
+- name: CreateCustomerPortalSessionPayload
+  property_count: 10
+  slug: toku-create-customer-portal-session-payload
+- name: CreateDocumentPayload
+  property_count: 14
+  slug: toku-create-document-payload
+- name: CreateDocumentResponse
+  property_count: 2
+  slug: toku-create-document-response
+- name: CreateInvoiceBillingDataPayload
+  property_count: 7
+  slug: toku-create-invoice-billing-data-payload
+- name: CreateOrUpdateCustomerPayload
+  property_count: 24
+  slug: toku-create-or-update-customer-payload
+- name: CreateOrUpdateCustomerResponse
+  property_count: 17
+  slug: toku-create-or-update-customer-response
+- name: CreateOrUpdateInvoicePayload
+  property_count: 18
+  slug: toku-create-or-update-invoice-payload
 - name: CreatedCheckoutSessionResponse
   property_count: 29
   slug: toku-created-checkout-session-response
+- name: CustomerBillingDataResponse
+  property_count: 8
+  slug: toku-customer-billing-data-response
+- name: CustomerCollectionAccountCreatePayload
+  property_count: 7
+  slug: toku-customer-collection-account-create-payload
+- name: CustomerCollectionAccountResponse
+  property_count: 7
+  slug: toku-customer-collection-account-response
+- name: CustomerPortalSessionResponse
+  property_count: 15
+  slug: toku-customer-portal-session-response
+- name: Customer
+  property_count: 17
+  slug: toku-customer
+- name: EnrollCarteiraBoletoPayload
+  property_count: 7
+  slug: toku-enroll-carteira-boleto-payload
+- name: EnrollCarteiraBoletoResponse
+  property_count: 1
+  slug: toku-enroll-carteira-boleto-response
+- name: ExternalBoletoPdfPayload
+  property_count: 3
+  slug: toku-external-boleto-pdf-payload
+- name: ExternalInitializeTransactionPayload
+  property_count: 2
+  slug: toku-external-initialize-transaction-payload
+- name: GetInvoiceBillingDataResponse
+  property_count: 8
+  slug: toku-get-invoice-billing-data-response
+- name: GetSignedDocumentUrlResponse
+  property_count: 1
+  slug: toku-get-signed-document-url-response
+- name: IntentCreateRequest
+  property_count: 2
+  slug: toku-intent-create-request
+- name: IntentCreatedResponse
+  property_count: 3
+  slug: toku-intent-created-response
+- name: InvoiceBillingDataResponse
+  property_count: 7
+  slug: toku-invoice-billing-data-response
+- name: Invoice
+  property_count: 24
+  slug: toku-invoice
+- name: ListAdjustmentDocumentsResponse
+  property_count: 2
+  slug: toku-list-adjustment-documents-response
+- name: ListInvoices
+  property_count: 2
+  slug: toku-list-invoices
+- name: M2MLoginPayload
+  property_count: 2
+  slug: toku-m2-mlogin-payload
+- name: M2MLoginResponse
+  property_count: 3
+  slug: toku-m2-mlogin-response
+- name: PaginatedResponse[GetCustomerResponse]
+  property_count: 2
+  slug: toku-paginated-response-get-customer-response
+- name: PatchBeneficiaryAccountDataPayload
+  property_count: 3
+  slug: toku-patch-beneficiary-account-data-payload
+- name: PatchBeneficiaryAccountExternalIdPayload
+  property_count: 1
+  slug: toku-patch-beneficiary-account-external-id-payload
+- name: PatchBeneficiaryAccountResponse
+  property_count: 3
+  slug: toku-patch-beneficiary-account-response
+- name: PatchBeneficiaryMetadataPayload
+  property_count: 1
+  slug: toku-patch-beneficiary-metadata-payload
+- name: PaymentMethodsCreatedResponse
+  property_count: 1
+  slug: toku-payment-methods-created-response
+- name: PublicCashMxReferenceRequest
+  property_count: 4
+  slug: toku-public-cash-mx-reference-request
+- name: PublicCashMxResponse
+  property_count: 2
+  slug: toku-public-cash-mx-response
 - name: PublicCheckoutSessionResponse
   property_count: 28
   slug: toku-public-checkout-session-response
+- name: ReferencedPaymentMxReferenceCreateInput
+  property_count: 4
+  slug: toku-referenced-payment-mx-reference-create-input
+- name: ReferencedPaymentMxReferenceCreateResponse
+  property_count: 4
+  slug: toku-referenced-payment-mx-reference-create-response
+- name: SubjectConsentResponse
+  property_count: 4
+  slug: toku-subject-consent-response
+- name: UndoDebtReconciliationByInvoiceRequest
+  property_count: 1
+  slug: toku-undo-debt-reconciliation-by-invoice-request
+- name: UndoDebtReconciliationsByInvoiceResponse
+  property_count: 1
+  slug: toku-undo-debt-reconciliations-by-invoice-response
+- name: UpdateAdjustmentDocumentPayload
+  property_count: 3
+  slug: toku-update-adjustment-document-payload
+- name: UpdateCustomerPayload
+  property_count: 24
+  slug: toku-update-customer-payload
+- name: UpdateInvoicePayload
+  property_count: 19
+  slug: toku-update-invoice-payload
 - name: UpdateWebhookEndpointPayload
   property_count: 5
   slug: toku-update-webhook-endpoint-payload
+- name: ValidateCustomerPortalSessionResponse
+  property_count: 4
+  slug: toku-validate-customer-portal-session-response
+- name: VoidInvoicePayload
+  property_count: 2
+  slug: toku-void-invoice-payload
 - name: WebhookEndpointPayload
   property_count: 5
   slug: toku-webhook-endpoint-payload
 - name: WebhookEndpoint
   property_count: 7
   slug: toku-webhook-endpoint
+- name: WebhookSenderOrganizationConfigurationResponse
+  property_count: 1
+  slug: toku-webhook-sender-organization-configuration-response
+- name: WebhookSenderOrganizationConfiguration
+  property_count: 1
+  slug: toku-webhook-sender-organization-configuration
 jsonld:
 - class_count: 120
   name: Toku Context
@@ -408,14 +602,14 @@ modified: '2026-10-29'
 name: Toku
 nav: Providers
 network: true
-overview: 'Toku publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adjustment Documents API, Auth API, Beneficiaries API, and 34 more. Tagged areas include Fintech, Payments, B2B, Automation, and Chile.
+overview: 'Toku publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Adjustment Documents API, Auth API, Beneficiaries API, and 34 more. Tagged areas include Fintech, Payments, B2B, Automation, and Chile.
 
 
   The Toku catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Toku''s developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, pricing, and 23 more developer resources.'
-random_paper: 19
+  Toku''s developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -430,21 +624,38 @@ rules:
     warn: 2
   slug: toku-rules
 score:
-  band: developing
-  composite: 47.6
+  band: strong
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 53.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.53
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 71.6
-    developer_ergonomics: 41.0
+    contract_quality: 81.8
+    developer_ergonomics: 63.6
     discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
@@ -460,7 +671,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.8
+  previous_composite: 58.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -476,10 +687,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

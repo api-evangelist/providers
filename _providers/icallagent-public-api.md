@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.icallagent.com/api/public/v1/
@@ -161,12 +165,27 @@ common:
   title: ''
   type: SignUp
   url: https://dashboard.icallagent.com
+- group: commercial
+  href: https://artifacts.apis.io/icallagent-public-api/terms/icallagent-public-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/icallagent-public-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/icallagent-public-api/privacy/icallagent-public-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/icallagent-public-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/icallagent-public-api/eligibility/icallagent-public-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/icallagent-public-api-eligibility.yml
 created: '2026-09-15'
 description: 'Partner REST API for iCallAgent, a platform for building and operating AI voice agents that hold real-time phone/web conversations via an ASR-LLM-TTS pipeline. The API lets third-party apps act on a user''s workspace: managing agents, outbound campaigns, contacts, phone numbers, and webhooks.'
 finops:
 - has_sources: true
   method: derived
-  name: Icallagent Public Api Finops
+  name: iCallAgent Public API Finops
   primary_unit: base fee
   service_category: ''
   slug: icallagent-public-api-finops
@@ -180,21 +199,21 @@ modified: '2026-09-15'
 name: iCallAgent Public API
 nav: Providers
 network: true
-overview: 'iCallAgent Public API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Campaigns API, Contacts API, and 2 more. Tagged areas include Voice AI, voice ai assistant, Conversational AI, Voice Agents, and telephony / CPaaS.
+overview: 'iCallAgent Public API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agents API, Campaigns API, Contacts API, and 2 more. Tagged areas include Voice AI, voice ai assistant, Conversational AI, Voice Agents, and telephony / CPaaS.
 
 
   The iCallAgent Public API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  iCallAgent Public API''s developer surface includes authentication, pricing, engineering blog, signup flow, and 14 more developer resources.'
+  iCallAgent Public API''s developer surface includes authentication, pricing, engineering blog, signup flow, and 17 more developer resources.'
 plans:
-- name: Icallagent Public Api Plans Pricing
+- name: iCallAgent Public API Plans Pricing
   plan_count: 2
   slug: icallagent-public-api-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Icallagent Public Api Rate Limits
+  name: iCallAgent Public API Rate Limits
   slug: icallagent-public-api-rate-limits
 rules:
 - authorship: generated
@@ -210,29 +229,46 @@ rules:
     warn: 1
   slug: icallagent-public-api-rules
 scopes:
-- name: Icallagent Public Api Scopes
+- name: iCallAgent Public API Scopes
   scope_count: 3
   slug: icallagent-public-api-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 53.9
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 47.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.36
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 62.8
     developer_ergonomics: 42.3
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 52.5
+    operational_transparency: 7.1
+  previous_composite: 52.4
   provenance:
     conformance: derived
     contracts:
@@ -247,9 +283,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -257,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/icallagent-public-api/icallagent-public-api-2026-10-11T105624.png
 security:
 - kind: authentication
-  name: Icallagent Public Api Authentication
+  name: iCallAgent Public API Authentication
   slug: icallagent-public-api-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Icallagent Public Api Domain Security
+  name: iCallAgent Public API Domain Security
   slug: icallagent-public-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Rendex Dev Agentic Access
+  name: rendex-dev Agentic Access
   operation_count: 21
   slug: rendex-dev-agentic-access
   summary_line: 21 operations · 11 acting
@@ -57,33 +61,109 @@ apis:
   baseurl_source: declared
   description: Plan, usage, and upgrade information
   name: rendex-dev Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Check my plan, usage and rate limit
+    question: Which plan am I on and how many credits have I used this month?
+  phrasing_ops: 1
   slug: rendex-dev-account-api
 - baseURL: https://api.rendex.dev
   baseurl_source: declared
   description: Multi-URL batch capture
   name: rendex-dev Batch API
+  phrasing_intents:
+  - id: postScreenshotBatch
+    intent: Capture screenshots of many URLs
+    question: How do I capture screenshots of up to 500 URLs in one request?
+  phrasing_ops: 1
   slug: rendex-dev-batch-api
 - baseURL: https://api.rendex.dev
   baseurl_source: declared
+  conformant_ops: 2
   description: Service health checks
   name: rendex-dev Health API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check that the rendering API is running
+    question: Is the Rendex rendering API up and responding?
+  - id: deepHealthCheck
+    intent: Check that dependencies are connected
+    question: Are the database and billing dependencies reachable?
+  phrasing_ops: 2
   slug: rendex-dev-health-api
 - baseURL: https://api.rendex.dev
   baseurl_source: declared
   description: Async job and batch status polling
   name: rendex-dev Jobs API
+  phrasing_intents:
+  - id: getJobStatus
+    intent: Check an async screenshot job
+    question: Has my async screenshot job finished?
+  - id: getBatchStatus
+    intent: Check a batch screenshot request
+    question: How far along is my batch of URL screenshots?
+  phrasing_ops: 2
   slug: rendex-dev-jobs-api
 - baseURL: https://api.rendex.dev
   baseurl_source: declared
   description: Capture webpage screenshots
   name: rendex-dev Screenshot API
+  phrasing_intents:
+  - id: getScreenshot
+    intent: Capture a screenshot from a URL
+    question: Can I capture a screenshot of a webpage with a simple GET request?
+  - id: postScreenshot
+    intent: Capture a screenshot with a JSON body
+    question: How do I capture a screenshot of a page that loads JavaScript?
+  - id: postScreenshotJson
+    intent: Capture a screenshot and return it as base64 JSON
+    question: Can I get a screenshot back as a base64 string inside a JSON object?
+  - id: createRenderLink
+    intent: Mint a signed hosted render URL
+    question: How do I create a shareable link that renders a page on the first visit?
+  - id: serveRenderLink
+    intent: Serve a hosted render link
+    question: What happens when someone visits a signed render link for the first time?
+  - id: extractContent
+    intent: Extract clean reader-mode content from a URL
+    question: Can I pull clean text from a JavaScript-heavy page without the ads?
+  - id: renderArtifact
+    intent: Render a branded PDF and PNG from Markdown
+    question: Can I turn a Markdown document into a branded PDF and PNG in one call?
+  phrasing_ops: 7
   slug: rendex-dev-screenshot-api
 - baseURL: https://api.rendex.dev
   baseurl_source: declared
   description: 'Website change monitoring — create watches, read run history, receive change webhooks. Rendex renders each check in real Chrome, runs a before/after visual (and/or text) diff, and alerts you by email '
   name: rendex-dev Watch API
+  phrasing_intents:
+  - id: createWatch
+    intent: Start monitoring a URL for changes
+    question: How do I get alerted when a webpage changes?
+  - id: listWatches
+    intent: List change watches
+    question: Which pages am I monitoring for changes?
+  - id: getWatch
+    intent: Get a change watch
+    question: What is the current status of one of my watches?
+  - id: updateWatch
+    intent: Pause, resume or re-point a watch
+    question: Can I pause a watch without deleting it?
+  - id: deleteWatch
+    intent: Delete a change watch
+    question: How do I stop monitoring a page and delete its history?
+  - id: listWatchRuns
+    intent: List a watch's run history
+    question: What did a watch find in its last few runs?
+  - id: runWatchNow
+    intent: Run a watch check immediately
+    question: Can I trigger a change check on a watch right now?
+  - id: testWatch
+    intent: Dry-run a watch config before scheduling
+    question: How do I check a selector works on a live page before scheduling a watch?
+  phrasing_ops: 8
   slug: rendex-dev-watch-api
-artifact_total: 27
+artifact_total: 32
 asyncapis:
 - description: ''
   name: Rendex Dev Webhooks
@@ -261,13 +341,58 @@ common:
   title: ''
   type: Blog
   url: https://rendex.dev/blog
+- group: commercial
+  href: https://artifacts.apis.io/rendex-dev/terms/rendex-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rendex-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rendex-dev/privacy/rendex-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rendex-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rendex-dev/eligibility/rendex-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rendex-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rendex-dev/ai-preferences/rendex-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rendex-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rendex-dev/data-license/rendex-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rendex-dev-data-license.yml
 created: '2026-10-31'
 description: Rendex provides a rendering API that converts HTML, URLs, or Markdown into images, PDFs, and OG graphics. It supports batch processing, geo‑targeted captures, signed webhooks, and integrates with automation platforms like n8n, Make, Zapier, and AI agents via MCP. Free tier offers 100 renders per month, with paid plans scaling to enterprise needs.
+finops:
+- has_sources: true
+  method: derived
+  name: rendex-dev Finops
+  primary_unit: ''
+  service_category: ''
+  slug: rendex-dev-finops
+  template: true
 image: https://rendex.dev/opengraph-image?8389e348edd4f2d1
 json_schemas:
+- name: BatchStatusResponse
+  property_count: 3
+  slug: rendex-dev-batch-status-response
 - name: CreateWatchRequest
   property_count: 10
   slug: rendex-dev-create-watch-request
+- name: DeepHealthResponse
+  property_count: 5
+  slug: rendex-dev-deep-health-response
+- name: HealthResponse
+  property_count: 4
+  slug: rendex-dev-health-response
+- name: JobStatusResponse
+  property_count: 3
+  slug: rendex-dev-job-status-response
 - name: ScreenshotJsonResponse
   property_count: 3
   slug: rendex-dev-screenshot-json-response
@@ -297,21 +422,21 @@ modified: '2026-10-31'
 name: rendex-dev
 nav: Providers
 network: true
-overview: 'rendex-dev publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Batch API, Health API, and 3 more. Tagged areas include Rendering, Screenshots, PDF, and Automation.
+overview: 'rendex-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Batch API, Health API, and 3 more. Tagged areas include Rendering, Screenshots, PDF, and Automation.
 
 
   The rendex-dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  rendex-dev''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 30 more developer resources.'
+  rendex-dev''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 35 more developer resources.'
 plans:
-- name: Rendex Dev Plans Pricing
+- name: rendex-dev Plans Pricing
   plan_count: 5
   slug: rendex-dev-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Rendex Dev Rate Limits
+  name: rendex-dev Rate Limits
   slug: rendex-dev-rate-limits
 rules:
 - authorship: generated
@@ -327,29 +452,52 @@ rules:
     warn: 1
   slug: rendex-dev-rules
 scopes:
-- name: Rendex Dev Scopes
+- name: rendex-dev Scopes
   scope_count: 0
   slug: rendex-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.3
+  band: exemplar
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.38
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 72.0
-    developer_ergonomics: 45.7
-    discoverability: 56.7
-    operational_transparency: 60.5
-  previous_composite: 70.0
+    contract_quality: 75.6
+    developer_ergonomics: 66.0
+    discoverability: 76.7
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,26 +513,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/rendex-dev/rendex-dev-2026-11-03T142144.png
 security:
 - kind: authentication
-  name: Rendex Dev Authentication
+  name: rendex-dev Authentication
   slug: rendex-dev-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Rendex Dev Domain Security
+  name: rendex-dev Domain Security
   slug: rendex-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rendex Dev Vulnerability Disclosure
+  name: rendex-dev Vulnerability Disclosure
   slug: rendex-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

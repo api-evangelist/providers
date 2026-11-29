@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://porter.revinate.com
@@ -192,6 +196,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/revinate-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/revinate/terms/revinate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/revinate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/revinate/privacy/revinate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/revinate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/revinate/compliance/revinate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/revinate-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/revinate/eligibility/revinate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/revinate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/revinate/ai-preferences/revinate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/revinate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/revinate/data-license/revinate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/revinate-data-license.yml
 created: '2026-08-26'
 description: Revinate is a hospitality technology company providing a Guest Data Platform and CRM for hotels — unifying guest profiles from property-management systems, then driving direct revenue through email marketing, a voice/call-center product, a virtual concierge, and reputation and guest-feedback management. Revinate states it powers 950 million-plus guest profiles and $17.2 billion in direct revenue for over 12,500 hotels worldwide. Its public developer surface is the Porter API — a read-only REST API for structured review data covering 100-plus review sites, exposing hotels, hotel sets, reviews, competitor reviews, review-volume and rating snapshots, survey email statistics, and hospitality-specific sentiment analysis broken out by topic category.
 finops:
@@ -208,18 +242,18 @@ modified: '2026-08-26'
 name: Revinate
 nav: Providers
 network: true
-overview: 'Revinate publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Hotel Sets API, Hotels API, Languages API, and 3 more. Tagged areas include Hospitality, Hotels, Reviews, Reputation Management, and Guest Data Platform.
+overview: 'Revinate publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Hotel Sets API, Hotels API, Languages API, and 3 more. Tagged areas include Hospitality, Hotels, Reviews, Reputation Management, and Guest Data Platform.
 
 
   The Revinate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Revinate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 20 more developer resources.'
+  Revinate''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
 - name: Revinate Plans Pricing
   plan_count: 0
   slug: revinate-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Revinate Rate Limits
@@ -244,9 +278,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 46.7
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 48.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.92
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -254,13 +299,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 46.7
+    operational_transparency: 4.8
+  previous_composite: 50.9
   provenance:
     conformance: derived
     contracts:
@@ -275,9 +320,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

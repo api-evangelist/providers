@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
-  human_in_the_loop: 2
-  name: Gospotcheck Agentic Access
+  human_in_the_loop: 1
+  name: GoSpotCheck Agentic Access
   operation_count: 53
   slug: gospotcheck-agentic-access
-  summary_line: 53 operations · 27 acting · 2 human-in-the-loop
+  summary_line: 53 operations · 27 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.gospotcheck.com
@@ -156,6 +160,11 @@ collections:
   name: GoSpotCheck External AsyncJobs Users API
   slug: open-gospotcheck-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gospotcheck/capabilities/gospotcheck-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gospotcheck-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/gospotcheck/plans/gospotcheck-plans-pricing.yml
   title: ''
@@ -313,12 +322,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gospotcheck-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gospotcheck/terms/gospotcheck-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gospotcheck-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gospotcheck/privacy/gospotcheck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gospotcheck-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gospotcheck/eligibility/gospotcheck-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gospotcheck-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gospotcheck/ai-preferences/gospotcheck-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gospotcheck-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/gospotcheck/data-license/gospotcheck-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gospotcheck-data-license.yml
 created: '2026-07-17'
 description: GoSpotCheck (by FORM) is a mobile field-execution and retail-execution platform used by field teams to collect store-level data, complete surveys and tasks ("missions") at places, and audit merchandising and compliance. Its External API lets developers sync people, places, place groups, teams, catalogs, and catalog items, and pull MissionResponse and TaskResponse data out of GoSpotCheck to build custom reports and integrations. The API is REST over HTTPS with OAuth2 bearer authentication, a standard response envelope (request/paging/data/errors), page-number pagination, field-operator filtering, related-resource includes, and asynchronous CSV export for large datasets.
 finops:
 - has_sources: true
   method: derived
-  name: Gospotcheck Finops
+  name: GoSpotCheck Finops
   primary_unit: user
   service_category: ''
   slug: gospotcheck-finops
@@ -329,24 +363,24 @@ modified: '2026-07-19'
 name: GoSpotCheck
 nav: Providers
 network: true
-overview: 'GoSpotCheck publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including AsyncJobs API, Catalogs API, CustomViews API, and 10 more. Tagged areas include Company, Retail Execution, Field Service Management, Data Collection, and Surveys.
+overview: 'GoSpotCheck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including AsyncJobs API, Catalogs API, CustomViews API, and 10 more. Tagged areas include Company, Retail Execution, Field Service Management, Data Collection, and Surveys.
 
 
   The GoSpotCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GoSpotCheck''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
+  GoSpotCheck''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
-- name: Gospotcheck Plans Pricing
+- name: GoSpotCheck Plans Pricing
   plan_count: 2
   slug: gospotcheck-plans-pricing
-- name: Gospotcheck Price Estimates
+- name: GoSpotCheck Price Estimates
   plan_count: 0
   slug: gospotcheck-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Gospotcheck Rate Limits
+  name: GoSpotCheck Rate Limits
   slug: gospotcheck-rate-limits
 rules:
 - authorship: generated
@@ -363,23 +397,40 @@ rules:
   slug: gospotcheck-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.89
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 55.0
+    contract_quality: 59.9
     developer_ergonomics: 33.9
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 54.9
+    operational_transparency: 54.8
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -396,8 +447,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -405,19 +456,19 @@ score:
 screenshot: https://apis.io/screenshots/gospotcheck/gospotcheck-2026-07-25T220116.png
 security:
 - kind: authentication
-  name: Gospotcheck Authentication
+  name: GoSpotCheck Authentication
   slug: gospotcheck-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Gospotcheck Domain Security
+  name: GoSpotCheck Domain Security
   slug: gospotcheck-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gospotcheck Vulnerability Disclosure
+  name: GoSpotCheck Vulnerability Disclosure
   slug: gospotcheck-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Gospotcheck Trust Center
+  name: GoSpotCheck Trust Center
   slug: gospotcheck-trust-center
   summary_line: trust center published
 skill_count: 2

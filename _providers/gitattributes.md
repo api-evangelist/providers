@@ -24,7 +24,7 @@ name: .Gitattributes
 nav: Providers
 network: true
 overview: .Gitattributes is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Configuration, Version Control, and Repository.
-random_paper: 3
+random_paper: 15
 screenshot: https://apis.io/screenshots/gitattributes/gitattributes-2026-07-25T215841.png
 slug: gitattributes
 tags:

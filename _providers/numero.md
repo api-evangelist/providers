@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://app.numero.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/numero/terms/numero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/numero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/numero/privacy/numero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/numero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/numero/eligibility/numero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/numero-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/numero/ai-preferences/numero-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/numero-ai-preferences.yml
 created: '2026-07-17'
 description: Numero is an all-in-one donor database and call-time platform built for political campaigns at the federal, state, and local levels. It combines a fast, filterable donor CRM with auto-deduplication and pledge tracking, a mobile call-time dialer with one-click SMS, email, and voicemail follow-up plus virtual local numbers, prefilled one-click contribution forms with access to a large 1-click donor network, event and RSVP fundraising tools, and a deliverability-focused email platform. Campaigns use Numero to identify prospect donors, run efficient candidate call time, and raise money faster. Numero is backed by Initialized Capital. It currently exposes no public developer API surface; api.numero.ai serves the web application backend only.
 image: https://res.cloudinary.com/numero/image/upload/v1663822883/static/numero_neu46f.png
@@ -80,13 +104,24 @@ network: true
 overview: 'Numero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Saas, Political Campaigns, Fundraising, and Donor Management.
 
 
-  Numero''s developer surface includes engineering blog, pricing, and 5 more developer resources.'
-random_paper: 14
+  Numero''s developer surface includes engineering blog, pricing, and 9 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 11.7
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.87
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +129,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.7
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

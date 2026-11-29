@@ -21,30 +21,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aipricinghub Com Agentic Access
+  name: aipricinghub-com Agentic Access
   operation_count: 11
   slug: aipricinghub-com-agentic-access
   summary_line: 11 operations
@@ -52,41 +56,49 @@ api_count: 1
 apis:
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Changelog API from aipricinghub-com — 1 operation(s) for changelog.
   name: aipricinghub-com Changelog API
   slug: aipricinghub-com-changelog-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Freshness API from aipricinghub-com — 1 operation(s) for freshness.
   name: aipricinghub-com Freshness API
   slug: aipricinghub-com-freshness-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The History API from aipricinghub-com — 1 operation(s) for history.
   name: aipricinghub-com History API
   slug: aipricinghub-com-history-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Industry API from aipricinghub-com — 1 operation(s) for industry.
   name: aipricinghub-com Industry API
   slug: aipricinghub-com-industry-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Market API from aipricinghub-com — 1 operation(s) for market.
   name: aipricinghub-com Market API
   slug: aipricinghub-com-market-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Models API from aipricinghub-com — 2 operation(s) for models.
   name: aipricinghub-com Models API
   slug: aipricinghub-com-models-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Providers API from aipricinghub-com — 2 operation(s) for providers.
   name: aipricinghub-com Providers API
   slug: aipricinghub-com-providers-api
 - baseURL: https://aipricinghub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rankings API from aipricinghub-com — 2 operation(s) for rankings.
   name: aipricinghub-com Rankings API
   slug: aipricinghub-com-rankings-api
@@ -197,6 +209,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aipricinghub.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/aipricinghub-com/terms/aipricinghub-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aipricinghub-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aipricinghub-com/privacy/aipricinghub-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aipricinghub-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aipricinghub-com/eligibility/aipricinghub-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aipricinghub-com-eligibility.yml
 created: '2026-10-30'
 description: AI Pricing Hub is an independent platform that aggregates and compares pricing information for public AI model APIs. It provides a searchable database of model costs, usage benchmarks, and detailed pricing tables for providers such as OpenAI, Anthropic, and Google Gemini. The site offers a calculator to estimate expenses for various workloads, and publishes methodology, data sources, and a trust center. It also exposes a public API delivering the same pricing data in JSON format for developers, without requiring authentication.
 image: https://aipricinghub.com/assets/aipricinghub-logo-mark.svg
@@ -209,14 +236,14 @@ modified: '2026-10-30'
 name: aipricinghub-com
 nav: Providers
 network: true
-overview: 'aipricinghub-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Changelog API, Freshness API, History API, and 5 more. Tagged areas include Artificial Intelligence, Pricing, Data, Analytics, and Marketplace.
+overview: 'aipricinghub-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Changelog API, Freshness API, History API, and 5 more. Tagged areas include Artificial Intelligence, Pricing, Data, Analytics, and Marketplace.
 
 
   The aipricinghub-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  aipricinghub-com''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 18 more developer resources.'
-random_paper: 1
+  aipricinghub-com''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -231,29 +258,46 @@ rules:
     warn: 1
   slug: aipricinghub-com-rules
 scopes:
-- name: Aipricinghub Com Scopes
+- name: aipricinghub-com Scopes
   scope_count: 0
   slug: aipricinghub-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.0
+  band: developing
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 48.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.7
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 69.6
     contract_governance: 18.2
-    contract_quality: 44.7
-    developer_ergonomics: 28.6
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 40.1
+    contract_quality: 50.7
+    developer_ergonomics: 50.0
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,22 +312,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/aipricinghub-com/aipricinghub-com-2026-11-03T120510.png
 security:
 - kind: authentication
-  name: Aipricinghub Com Authentication
+  name: aipricinghub-com Authentication
   slug: aipricinghub-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aipricinghub Com Domain Security
+  name: aipricinghub-com Domain Security
   slug: aipricinghub-com-domain-security
   summary_line: TLSv1.3
 slug: aipricinghub-com

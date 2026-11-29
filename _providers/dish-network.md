@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -87,10 +91,21 @@ press:
 - date: ''
   title: DISH Selects Palo Alto Networks to Help Secure 5G Network
   url: https://www.paloaltonetworks.com/company/press/2021/dish-selects-palo-alto-networks-to-help-secure-5g-network
-random_paper: 23
+random_paper: 25
 score:
   band: minimal
-  composite: 5.7
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 6.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.56
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -105,16 +120,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 5.7
+    operational_transparency: 9.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -123,11 +139,11 @@ score:
 screenshot: https://apis.io/screenshots/dish-network/dish-network-2026-06-20T180047.png
 security:
 - kind: domain-security
-  name: Dish Network Domain Security
+  name: DISH Network Domain Security
   slug: dish-network-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dish Network Vulnerability Disclosure
+  name: DISH Network Vulnerability Disclosure
   slug: dish-network-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: dish-network

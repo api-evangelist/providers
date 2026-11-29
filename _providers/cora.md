@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -62,6 +66,7 @@ apis:
   slug: cora-balance-api
 - baseURL: https://matls-clients.api.cora.com.br
   baseurl_source: declared
+  conformant_ops: 1
   description: The Banks API from Cora — 1 operation(s) for banks.
   name: Cora Banks API
   slug: cora-banks-api
@@ -131,6 +136,11 @@ asyncapis:
   name: Cora Webhooks
   slug: cora-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/cora/capabilities/cora-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cora-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/cora/plans/cora-plans-pricing.yml
   title: ''
@@ -273,6 +283,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cora-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cora/terms/cora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cora-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cora/eligibility/cora-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cora-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cora/data-license/cora-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cora-data-license.yml
 created: '2026-07-17'
 description: Cora is a Brazilian digital bank (conta PJ) for small and medium businesses, offering fee-free business checking, Pix, boletos, transfers, payment initiation and financial management. Its developer platform exposes REST APIs for registered boleto and carnê issuance, Pix QR code generation, account data, balance and statement queries, payment and transfer initiation (including DARF and GPS tax payments), webhook notifications, and municipal service invoice (NFS-e) issuance. Cora offers two integration modalities — Direct Integration (mutual-TLS certificate plus OAuth2 client-credentials) and Cora Partnership — with a Stage sandbox for testing. Backed by QED Investors and Ribbit Capital.
 finops:
@@ -289,13 +314,13 @@ modified: '2026-10-06'
 name: Cora
 nav: Providers
 network: true
-overview: 'Cora publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance API, Banks API, Boletos V2 API, and 12 more. Tagged areas include Company, Banking, Brazil, Payments, and Pix.
+overview: 'Cora publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Balance API, Banks API, Boletos V2 API, and 12 more. Tagged areas include Company, Banking, Brazil, Payments, and Pix.
 
 
   The Cora catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cora''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 24 more developer resources.'
+  Cora''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 28 more developer resources.'
 plans:
 - name: Cora Plans Pricing
   plan_count: 5
@@ -303,7 +328,7 @@ plans:
 - name: Cora Price Estimates
   plan_count: 0
   slug: cora-price-estimates
-random_paper: 13
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -324,22 +349,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.2
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.12
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 61.6
+    contract_quality: 63.6
     developer_ergonomics: 61.9
-    discoverability: 79.5
-    operational_transparency: 23.7
+    discoverability: 80.4
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -347,7 +389,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 50.1
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -362,10 +404,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 29.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

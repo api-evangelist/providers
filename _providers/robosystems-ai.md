@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 60.2
-  scored_at: '2026-11-06'
+  score: 66.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 159
+- acting_count: 153
   human_in_the_loop: 7
-  name: Robosystems Ai Agentic Access
+  name: robosystems-ai Agentic Access
   operation_count: 231
   slug: robosystems-ai-agentic-access
-  summary_line: 231 operations · 159 acting · 7 human-in-the-loop
+  summary_line: 231 operations · 153 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.robosystems.ai
@@ -268,8 +272,13 @@ apis:
   description: 🧩 GraphQL endpoint - Unified GraphQL endpoint for extensions read queries
   name: robosystems-ai Graph QL API
   slug: robosystems-ai-graph-ql-api
-artifact_total: 60
+artifact_total: 121
 common:
+- group: agent
+  href: https://artifacts.apis.io/robosystems-ai/mcp/robosystems-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/robosystems-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/robosystems-ai/agentic-access/robosystems-ai-agentic-access.yml
   title: ''
@@ -431,10 +440,90 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://robosystems.ai/pages/privacy
+- group: commercial
+  href: https://artifacts.apis.io/robosystems-ai/terms/robosystems-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/robosystems-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/robosystems-ai/privacy/robosystems-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/robosystems-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/robosystems-ai/compliance/robosystems-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/robosystems-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/robosystems-ai/eligibility/robosystems-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/robosystems-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/robosystems-ai/ai-preferences/robosystems-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/robosystems-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/robosystems-ai/data-license/robosystems-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/robosystems-ai-data-license.yml
 created: '2026-10-30'
 description: RoboSystems is an open-source financial intelligence platform that provides a knowledge graph of company data, SEC XBRL filings, and AI-powered tools for document search, semantic analysis, and MCP integration. It enables users to build custom integrations, access a REST API, and leverage AI agents for financial analysis across public and private companies.
+finops:
+- has_sources: true
+  method: derived
+  name: robosystems-ai Finops
+  primary_unit: seat
+  service_category: ''
+  slug: robosystems-ai-finops
+  template: false
 image: https://robosystems.ai/images/logos/robosystems-icon.png
 json_schemas:
+- name: AddGraphMemberRequest
+  property_count: 2
+  slug: robosystems-ai-add-graph-member-request
+- name: AuthProvidersResponse
+  property_count: 4
+  slug: robosystems-ai-auth-providers-response
+- name: AuthResponse
+  property_count: 8
+  slug: robosystems-ai-auth-response
+- name: BackupDownloadUrlResponse
+  property_count: 5
+  slug: robosystems-ai-backup-download-url-response
+- name: BackupListResponse
+  property_count: 5
+  slug: robosystems-ai-backup-list-response
+- name: BackupStatsResponse
+  property_count: 11
+  slug: robosystems-ai-backup-stats-response
+- name: BillingCustomer
+  property_count: 6
+  slug: robosystems-ai-billing-customer
+- name: CancelSubscriptionRequest
+  property_count: 3
+  slug: robosystems-ai-cancel-subscription-request
+- name: CeremonyOptionsResponse
+  property_count: 1
+  slug: robosystems-ai-ceremony-options-response
+- name: CheckoutResponse
+  property_count: 5
+  slug: robosystems-ai-checkout-response
+- name: CheckoutStatusResponse
+  property_count: 5
+  slug: robosystems-ai-checkout-status-response
+- name: ConnectionResponse
+  property_count: 10
+  slug: robosystems-ai-connection-response
+- name: CreateConnectionRequest
+  property_count: 6
+  slug: robosystems-ai-create-connection-request
+- name: CreateDocumentUploadOp
+  property_count: 3
+  slug: robosystems-ai-create-document-upload-op
 - name: CreateEntityRequest
   property_count: 27
   slug: robosystems-ai-create-entity-request
@@ -447,12 +536,150 @@ json_schemas:
 - name: CreateGraphRequest
   property_count: 6
   slug: robosystems-ai-create-graph-request
+- name: CreateSubgraphRequest
+  property_count: 7
+  slug: robosystems-ai-create-subgraph-request
+- name: CreditSummaryResponse
+  property_count: 8
+  slug: robosystems-ai-credit-summary-response
+- name: DatabaseHealthResponse
+  property_count: 19
+  slug: robosystems-ai-database-health-response
+- name: DatabaseInfoResponse
+  property_count: 14
+  slug: robosystems-ai-database-info-response
+- name: DetailedTransactionsResponse
+  property_count: 5
+  slug: robosystems-ai-detailed-transactions-response
+- name: DocumentDetailResponse
+  property_count: 15
+  slug: robosystems-ai-document-detail-response
+- name: DocumentFileDownloadResponse
+  property_count: 4
+  slug: robosystems-ai-document-file-download-response
+- name: DocumentListResponse
+  property_count: 3
+  slug: robosystems-ai-document-list-response
+- name: FileUploadRequest
+  property_count: 4
+  slug: robosystems-ai-file-upload-request
+- name: GetFileInfoResponse
+  property_count: 14
+  slug: robosystems-ai-get-file-info-response
+- name: GraphLimitsResponse
+  property_count: 14
+  slug: robosystems-ai-graph-limits-response
+- name: GraphMemberListResponse
+  property_count: 3
+  slug: robosystems-ai-graph-member-list-response
+- name: GraphMemberResponse
+  property_count: 6
+  slug: robosystems-ai-graph-member-response
+- name: GraphSubscriptionResponse
+  property_count: 16
+  slug: robosystems-ai-graph-subscription-response
+- name: IndexDocumentOp
+  property_count: 6
+  slug: robosystems-ai-index-document-op
+- name: InvitationPreviewResponse
+  property_count: 4
+  slug: robosystems-ai-invitation-preview-response
+- name: ListTableFilesResponse
+  property_count: 5
+  slug: robosystems-ai-list-table-files-response
+- name: MfaStatusResponse
+  property_count: 3
+  slug: robosystems-ai-mfa-status-response
+- name: MfaVerifyRequest
+  property_count: 3
+  slug: robosystems-ai-mfa-verify-request
+- name: MutationAuditListResponse
+  property_count: 3
+  slug: robosystems-ai-mutation-audit-list-response
+- name: OAuthInitResponse
+  property_count: 4
+  slug: robosystems-ai-oauth-init-response
+- name: OperationEnvelope
+  property_count: 7
+  slug: robosystems-ai-operation-envelope
+- name: OperatorRunDetail
+  property_count: 19
+  slug: robosystems-ai-operator-run-detail
+- name: OperatorRunListResponse
+  property_count: 3
+  slug: robosystems-ai-operator-run-list-response
+- name: OperatorThreadListResponse
+  property_count: 3
+  slug: robosystems-ai-operator-thread-list-response
+- name: PasskeyDeleteRequest
+  property_count: 2
+  slug: robosystems-ai-passkey-delete-request
+- name: PasskeyRegisterOptionsRequest
+  property_count: 3
+  slug: robosystems-ai-passkey-register-options-request
+- name: PasskeyRegisterVerifyRequest
+  property_count: 3
+  slug: robosystems-ai-passkey-register-verify-request
+- name: PasskeyRegisterVerifyResponse
+  property_count: 3
+  slug: robosystems-ai-passkey-register-verify-response
+- name: PasswordCheckResponse
+  property_count: 6
+  slug: robosystems-ai-password-check-response
+- name: RecoveryCodesRequest
+  property_count: 2
+  slug: robosystems-ai-recovery-codes-request
+- name: RecoveryCodesResponse
+  property_count: 1
+  slug: robosystems-ai-recovery-codes-response
+- name: RegisterRequest
+  property_count: 5
+  slug: robosystems-ai-register-request
+- name: RememberOp
+  property_count: 6
+  slug: robosystems-ai-remember-op
+- name: ResetPasswordRequest
+  property_count: 2
+  slug: robosystems-ai-reset-password-request
+- name: SetWritePolicyRequest
+  property_count: 1
+  slug: robosystems-ai-set-write-policy-request
+- name: SSOCompleteRequest
+  property_count: 2
+  slug: robosystems-ai-ssocomplete-request
+- name: SSOExchangeRequest
+  property_count: 4
+  slug: robosystems-ai-ssoexchange-request
+- name: SSOExchangeResponse
+  property_count: 3
+  slug: robosystems-ai-ssoexchange-response
+- name: SSOTokenResponse
+  property_count: 3
+  slug: robosystems-ai-ssotoken-response
+- name: SuccessResponse
+  property_count: 3
+  slug: robosystems-ai-success-response
+- name: SyncConnectionRequest
+  property_count: 3
+  slug: robosystems-ai-sync-connection-request
+- name: UpcomingInvoice
+  property_count: 6
+  slug: robosystems-ai-upcoming-invoice
 - name: UpdateEntityRequest
   property_count: 28
   slug: robosystems-ai-update-entity-request
 - name: UpdateEventBlockRequest
   property_count: 12
   slug: robosystems-ai-update-event-block-request
+- name: UpdateGraphMemberRoleRequest
+  property_count: 1
+  slug: robosystems-ai-update-graph-member-role-request
+- name: UpdateGraphMetadataOp
+  property_count: 3
+  slug: robosystems-ai-update-graph-metadata-op
+- name: UpdateMemoryOp
+  property_count: 6
+  slug: robosystems-ai-update-memory-op
 jsonld:
 - class_count: 120
   name: Robosystems Ai Context
@@ -463,18 +690,18 @@ modified: '2026-10-30'
 name: robosystems-ai
 nav: Providers
 network: true
-overview: 'robosystems-ai publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Auth: MFA API, Auth: Passkeys API, and 41 more. Tagged areas include Finance, Artificial Intelligence, Knowledge Graph, and Open Source.
+overview: 'robosystems-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Auth API, Auth: MFA API, Auth: Passkeys API, and 41 more. Tagged areas include Finance, Artificial Intelligence, Knowledge Graph, and Open Source.
 
 
   The robosystems-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  robosystems-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 29 more developer resources.'
+  robosystems-ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Robosystems Ai Plans Pricing
+- name: robosystems-ai Plans Pricing
   plan_count: 6
   slug: robosystems-ai-plans-pricing
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -489,24 +716,41 @@ rules:
     warn: 5
   slug: robosystems-ai-rules
 score:
-  band: developing
-  composite: 51.3
+  band: exemplar
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 62.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.75
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 69.8
+    artifact_dirs: 37
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.2
+  delta: 1.2
   facets:
-    access_clarity: 57.9
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 58.2
-    developer_ergonomics: 45.7
-    discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 64.5
+    contract_quality: 67.9
+    developer_ergonomics: 66.0
+    discoverability: 76.7
+    operational_transparency: 28.6
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,32 +759,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 44
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/robosystems-ai/robosystems-ai-2026-11-03T142350.png
 security:
 - kind: authentication
-  name: Robosystems Ai Authentication
+  name: robosystems-ai Authentication
   slug: robosystems-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Robosystems Ai Domain Security
+  name: robosystems-ai Domain Security
   slug: robosystems-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Robosystems Ai Vulnerability Disclosure
+  name: robosystems-ai Vulnerability Disclosure
   slug: robosystems-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

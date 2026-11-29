@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation for Aura UI components (Laravel Blade UI library)
@@ -111,6 +115,26 @@ common:
   title: ''
   type: Website
   url: https://aura-ui.com/
+- group: commercial
+  href: https://artifacts.apis.io/aura-ui-com/terms/aura-ui-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aura-ui-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aura-ui-com/privacy/aura-ui-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aura-ui-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aura-ui-com/eligibility/aura-ui-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aura-ui-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aura-ui-com/data-license/aura-ui-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aura-ui-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation pages are markdown but no OpenAPI or other machine-readable contract was found.
@@ -130,31 +154,48 @@ network: true
 overview: 'Aura UI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include UI, Laravel, Blade, Components, and Open Source.
 
 
-  Aura UI''s developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 10 more developer resources.'
+  Aura UI''s developer surface includes pricing, documentation, changelog, engineering blog, getting-started guide, and 14 more developer resources.'
 plans:
-- name: Aura Ui Com Plans Pricing
+- name: Aura UI Plans Pricing
   plan_count: 4
   slug: aura-ui-com-plans-pricing
-random_paper: 0
+random_paper: 16
 score:
-  band: emerging
-  composite: 19.1
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 27.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.85
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 27.6
+    developer_ergonomics: 23.8
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.9
   provenance:
     mcp: derived
   regulatory:
@@ -162,17 +203,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aura Ui Com Domain Security
+  name: Aura UI Domain Security
   slug: aura-ui-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: aura-ui-com

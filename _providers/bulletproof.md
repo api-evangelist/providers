@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Shopify Storefront GraphQL API served from the Bulletproof store host. Anonymous introspection succeeded on 2026-08-08 (424 types, QueryRoot + Mutation), and anonymous queries against shop, produc
@@ -155,17 +159,42 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bulletproof-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bulletproof/terms/bulletproof-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bulletproof-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bulletproof/privacy/bulletproof-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bulletproof-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bulletproof/eligibility/bulletproof-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bulletproof-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bulletproof/ai-preferences/bulletproof-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bulletproof-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bulletproof/data-license/bulletproof-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bulletproof-data-license.yml
 created: '2026-08-08'
 description: 'Bulletproof (Bulletproof 360, Inc.) is a Seattle-founded functional nutrition and health-and-wellness brand — toxin-tested coffee, C8 MCT oil, collagen, creamers and supplements — founded in 2013 by Dave Asprey and sold direct-to-consumer and through national retail. Bulletproof is not a software vendor and publishes no developer program, yet its commerce and content stacks expose a real, callable, unauthenticated machine surface: a Shopify Storefront GraphQL API that answers introspection anonymously at shop.bulletproof.com, a live UCP (Universal Commerce Protocol) MCP endpoint whose tools/list returns 13 agent tools with full JSON Schema input contracts, OAuth 2.0 / OpenID Connect discovery documents for customer accounts, agent-facing llms.txt and agents.md instructions on the storefront, and a 384-route WordPress REST API behind the editorial site.'
 examples:
 - key_count: 2
-  name: Bulletproof Storefront Graphql Response
+  name: BulletProof Storefront Graphql Response
   slug: bulletproof-storefront-graphql-response
 - key_count: 1
-  name: Bulletproof Storefront Products Json
+  name: BulletProof Storefront Products Json
   slug: bulletproof-storefront-products-json
 - key_count: 3
-  name: Bulletproof Ucp Mcp Initialize
+  name: BulletProof Ucp Mcp Initialize
   slug: bulletproof-ucp-mcp-initialize
 image: https://cdn.shopify.com/s/files/1/0004/3470/0319/files/bp-logo-large.png?v=1785948157
 layout: provider
@@ -180,18 +209,29 @@ network: true
 overview: 'BulletProof is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Food and Beverage, Health and Wellness, and Supplements.
 
 
-  BulletProof''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 22
+  BulletProof''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 22 more developer resources.'
+random_paper: 2
 scopes:
-- name: Bulletproof Scopes
+- name: BulletProof Scopes
   scope_count: 4
   slug: bulletproof-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.7
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 27.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.48
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -199,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
-    contract_quality: 14.5
+    contract_quality: 16.6
     developer_ergonomics: 30.4
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 27.7
+    operational_transparency: 4.8
+  previous_composite: 29.5
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -215,9 +255,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/bulletproof/bulletproof-2026-09-02T144956.png
 security:
 - kind: authentication
-  name: Bulletproof Authentication
+  name: BulletProof Authentication
   slug: bulletproof-authentication
   summary_line: none/oauth2/openIdConnect/bearer · 6 schemes
 - kind: domain-security
-  name: Bulletproof Domain Security
+  name: BulletProof Domain Security
   slug: bulletproof-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

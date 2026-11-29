@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.3
-  scored_at: '2026-11-06'
+  score: 61.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -309,6 +313,36 @@ common:
   title: ''
   type: AgentSkill
   url: https://github.com/SumbleData/sumble-skills-public
+- group: commercial
+  href: https://artifacts.apis.io/sumble/terms/sumble-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sumble-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sumble/privacy/sumble-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sumble-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sumble/compliance/sumble-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sumble-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sumble/eligibility/sumble-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sumble-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sumble/ai-preferences/sumble-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sumble-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sumble/data-license/sumble-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sumble-data-license.yml
 created: '2026-07-17'
 description: Sumble provides account intelligence data that powers go-to-market work across the revenue org — sales, RevOps, marketing, and customer success. Its data captures the most detailed view of what companies use (technologies and projects), who works there (people, teams, job posts), and when they are ready to buy (signals). Sumble exposes this as a RESTful enrichment API (OpenAPI 3.1, bearer-token auth) plus a hosted MCP server, letting teams enrich CRM data, build lead-generation tools, and run market research programmatically. Surfaced as a portfolio company of Bloomberg Beta and enriched into the API Evangelist network from its public developer surface.
 examples:
@@ -486,13 +520,13 @@ modified: '2026-10-06'
 name: Sumble
 nav: Providers
 network: true
-overview: 'Sumble publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contact Lists API, Jobs API, Organization Lists API, and 7 more. Tagged areas include Company, Account Intelligence, Sales Intelligence, Data Enrichment, and Go-To-Market.
+overview: 'Sumble publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Contact Lists API, Jobs API, Organization Lists API, and 7 more. Tagged areas include Company, Account Intelligence, Sales Intelligence, Data Enrichment, and Go-To-Market.
 
 
   The Sumble catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sumble''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 32 more developer resources.'
+  Sumble''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 38 more developer resources.'
 plans:
 - name: Sumble Plans Pricing
   plan_count: 3
@@ -500,7 +534,7 @@ plans:
 - name: Sumble Price Estimates
   plan_count: 0
   slug: sumble-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 1
   name: Sumble Rate Limits
@@ -520,23 +554,40 @@ rules:
   slug: sumble-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 55.4
+    contract_quality: 62.3
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 58.6
+    operational_transparency: 35.7
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -556,9 +607,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

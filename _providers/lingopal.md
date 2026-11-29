@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 16
   human_in_the_loop: 0
   name: Lingopal Agentic Access
-  operation_count: 13
+  operation_count: 23
   slug: lingopal-agentic-access
-  summary_line: 13 operations · 8 acting
+  summary_line: 23 operations · 16 acting
 api_count: 1
 apis:
 - baseURL: https://api.lingopal.ai
@@ -224,6 +228,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://lingopal.ai/policy
+- group: commercial
+  href: https://artifacts.apis.io/lingopal/terms/lingopal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lingopal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lingopal/privacy/lingopal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lingopal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lingopal/eligibility/lingopal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lingopal-eligibility.yml
 created: '2026-07-17'
 description: Lingopal is an AI translation company building a real-time language layer for live and on-demand video. Its platform delivers sub-10-second AI dubbing and captioning for livestreams across 100+ languages, preserving speaker characteristics through voice cloning, and targets sports and news broadcasters, streaming and FAST channel operators, live events, faith organizations, and contact centers. Lingopal also publishes a public v2 REST API for uploading media and documents, starting translation and dubbing workflows, generating subtitle tracks, translating text synchronously, and downloading generated transcripts and subtitles. The API is documented at docs.lingopal.ai with a machine-readable OpenAPI 3.1 specification, is authenticated with an X-API-Key header, and exposes 112 locales with per-locale text, dubbing, and voice-cloning capability flags.
 finops:
@@ -240,13 +259,13 @@ modified: '2026-07-19'
 name: Lingopal
 nav: Providers
 network: true
-overview: 'Lingopal publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Jobs API, Languages API, Job Outputs API, and 4 more. Tagged areas include Company, Frontier Tech, Artificial Intelligence, Translation, and Localization.
+overview: 'Lingopal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Jobs API, Languages API, Job Outputs API, and 4 more. Tagged areas include Company, Frontier Tech, Artificial Intelligence, Translation, and Localization.
 
 
   The Lingopal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Lingopal''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 20 more developer resources.'
+  Lingopal''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 23 more developer resources.'
 plans:
 - name: Lingopal Plans Pricing
   plan_count: 4
@@ -254,7 +273,7 @@ plans:
 - name: Lingopal Price Estimates
   plan_count: 0
   slug: lingopal-price-estimates
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -270,23 +289,40 @@ rules:
   slug: lingopal-rules
 score:
   band: developing
-  composite: 52.3
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 17.9
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.54
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 55.6
+    contract_quality: 63.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 48.8
+    operational_transparency: 4.8
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +338,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

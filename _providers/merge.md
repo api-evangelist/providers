@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.9
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 196
   human_in_the_loop: 5
@@ -3166,6 +3170,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.merge.dev/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/merge/terms/merge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/merge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/merge/privacy/merge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/merge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/merge/eligibility/merge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/merge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/merge/ai-preferences/merge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/merge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/merge/data-license/merge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/merge-data-license.yml
 created: '2025-06-05'
 description: Merge is the connective infrastructure for production AI. The Merge Unified API offers one API surface across HRIS, ATS, Accounting, CRM, Ticketing, File Storage, Knowledge Base, and Chat. Merge Agent Handler exposes pre-built enterprise connectors to AI agents via REST + MCP. Merge Gateway provides a unified LLM API across OpenAI, Anthropic, Google, Mistral, Cohere, and xAI with routing, caching, and observability.
 examples:
@@ -6421,13 +6450,13 @@ modified: '2026-05-22'
 name: Merge
 nav: Providers
 network: true
-overview: 'Merge publishes 118 API contracts indexed on the [APIs.io](https://apis.io/) network, including Subpackage Access Keys API, Subpackage Account Details API, Subpackage Accounting Periods API, and 115 more. Tagged areas include Integration, Platform, Unified API, Agent Handler, and LLM Gateway.
+overview: 'Merge publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 118 APIs, including Subpackage Access Keys API, Subpackage Account Details API, Subpackage Accounting Periods API, and 115 more. Tagged areas include Integration, Platform, Unified API, Agent Handler, and LLM Gateway.
 
 
   The Merge catalog on APIs.io includes 10 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Merge''s developer surface includes pricing, authentication, engineering blog, support, changelog, documentation, signup flow, and 72 more developer resources.'
+  Merge''s developer surface includes pricing, authentication, engineering blog, support, changelog, documentation, signup flow, and 77 more developer resources.'
 plans:
 - name: Merge Plans Pricing
   plan_count: 3
@@ -6435,7 +6464,7 @@ plans:
 - name: Merge Price Estimates
   plan_count: 0
   slug: merge-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Merge Rate Limits
@@ -6466,23 +6495,40 @@ rules:
   slug: merge-spectral-rules
 score:
   band: exemplar
-  composite: 73.7
+  composite: 75.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 68.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.34
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 91.0
     catalog_earned_first_party: 24.0
     catalog_gap: 24.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 27.3
-    contract_quality: 67.5
+    contract_quality: 75.7
     developer_ergonomics: 52.4
     discoverability: 81.7
-    operational_transparency: 78.9
-  previous_composite: 73.9
+    operational_transparency: 71.4
+  previous_composite: 75.3
   provenance:
     agentic_access: derived
     contracts:
@@ -6497,8 +6543,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

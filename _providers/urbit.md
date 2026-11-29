@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The HTTP interface of every Urbit ship, served by the Eyre kernel vane. Clients authenticate by POSTing the ship's web login code to /~/login for an urbauth session cookie, then interact through chann
@@ -168,6 +172,31 @@ common:
   title: ''
   type: CLI
   url: cli/urbit-cli.yml
+- group: commercial
+  href: https://artifacts.apis.io/urbit/terms/urbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/urbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/urbit/privacy/urbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/urbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/urbit/eligibility/urbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/urbit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/urbit/ai-preferences/urbit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/urbit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/urbit/data-license/urbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/urbit-data-license.yml
 created: '2026-07-17'
 description: 'Urbit is an open-source personal server platform combining Urbit ID — a self-sovereign, Ethereum-anchored identity system (Azimuth) — with Urbit OS, a deterministic operating system built on the Nock virtual machine and the Hoon language. Every user runs their own ship, a self-hosted server whose Eyre HTTP vane exposes the platform''s API surface: cookie-authenticated channels (JSON actions in, Server-Sent Events out), read-only scries, and threads, with first-party JavaScript clients published under the @urbit npm scope. The project is notably agent-native: urbit.org publishes a canonical llms.txt, machine-oriented markdown mirrors, public Agent Skills, and a documented MCP path for driving ships from LLM clients. Originally bootstrapped by Tlon and backed by investors including Pantera Capital, the network''s identity layer trades as ERC-721 NFTs with a Layer 2 naive rollup (roller.urbit.org) that eliminates gas costs.'
 image: https://s3.us-east-1.amazonaws.com/urbit.orgcontent/Social+Cards/Urbit+Home_Social+Card.png
@@ -183,13 +212,24 @@ network: true
 overview: 'Urbit is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Personal Servers, Decentralized Identity, and Peer-to-Peer.
 
 
-  Urbit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 19 more developer resources.'
-random_paper: 22
+  Urbit''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 24 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 32.9
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 33.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -197,13 +237,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 85.7
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 32.9
+    operational_transparency: 19.0
+  previous_composite: 34.2
   provenance:
     conformance: derived
     mcp: first-party
@@ -213,9 +253,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

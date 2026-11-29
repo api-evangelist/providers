@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Agenthealthmonitor Xyz Agentic Access
+  name: Agent Health Monitor Agentic Access
   operation_count: 80
   slug: agenthealthmonitor-xyz-agentic-access
   summary_line: 80 operations · 14 acting
@@ -301,7 +305,7 @@ description: 'Digital Intensity Ltd operates Agent Health Monitor (AHM, agenthea
 finops:
 - has_sources: true
   method: derived
-  name: Agenthealthmonitor Xyz Finops
+  name: Agent Health Monitor Finops
   primary_unit: call
   service_category: ''
   slug: agenthealthmonitor-xyz-finops
@@ -316,7 +320,7 @@ modified: '2026-09-19'
 name: Agent Health Monitor
 nav: Providers
 network: true
-overview: 'Agent Health Monitor publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Alerts API, Billing API, and 11 more. Tagged areas include Agents, Agent Trust, Risk Scoring, Wallet Intelligence, and Blockchain.
+overview: 'Agent Health Monitor publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Admin API, Alerts API, Billing API, and 11 more. Tagged areas include Agents, Agent Trust, Risk Scoring, Wallet Intelligence, and Blockchain.
 
 
   The Agent Health Monitor catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -324,16 +328,16 @@ overview: 'Agent Health Monitor publishes 14 API contracts indexed on the [APIs.
 
   Agent Health Monitor''s developer surface includes documentation, API reference, getting-started guide, developer console, pricing, signup flow, engineering blog, and 30 more developer resources.'
 plans:
-- name: Agenthealthmonitor Xyz Plans Pricing
+- name: Agent Health Monitor Plans Pricing
   plan_count: 18
   slug: agenthealthmonitor-xyz-plans-pricing
-- name: Agenthealthmonitor Xyz Price Estimates
+- name: Agent Health Monitor Price Estimates
   plan_count: 0
   slug: agenthealthmonitor-xyz-price-estimates
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Agenthealthmonitor Xyz Rate Limits
+  name: Agent Health Monitor Rate Limits
   slug: agenthealthmonitor-xyz-rate-limits
 rules:
 - authorship: generated
@@ -350,23 +354,40 @@ rules:
   slug: agenthealthmonitor-xyz-rules
 score:
   band: developing
-  composite: 46.8
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 53.0
+    contract_quality: 56.4
+    developer_ergonomics: 67.3
     discoverability: 71.4
-    operational_transparency: 13.2
-  previous_composite: 51.5
+    operational_transparency: 16.7
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -382,9 +403,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -392,11 +413,11 @@ score:
 screenshot: https://apis.io/screenshots/agenthealthmonitor-xyz/agenthealthmonitor-xyz-2026-10-11T093050.png
 security:
 - kind: authentication
-  name: Agenthealthmonitor Xyz Authentication
+  name: Agent Health Monitor Authentication
   slug: agenthealthmonitor-xyz-authentication
   summary_line: apiKey/x402-payment/internal-key/coupon · 4 schemes
 - kind: domain-security
-  name: Agenthealthmonitor Xyz Domain Security
+  name: Agent Health Monitor Domain Security
   slug: agenthealthmonitor-xyz-domain-security
   summary_line: TLSv1.2 · DMARC
 skill_count: 4

@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -25,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Hosted, keyless Model Context Protocol server at https://dynamicfeed.ai/mcp (Streamable HTTP with legacy HTTP+SSE auto-detected; explicit SSE at /sse) exposing all 94 read-only live-data tools with re
@@ -845,6 +850,11 @@ asyncapis:
   name: Dynamicfeed Ai Webhooks
   slug: dynamicfeed-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/dynamicfeed-ai/capabilities/dynamicfeed-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dynamicfeed-ai-capability-edges.yml
 - group: operate
   href: https://artifacts.apis.io/dynamicfeed-ai/rate-limits/dynamicfeed-ai-rate-limits.yml
   title: ''
@@ -1048,7 +1058,7 @@ description: 'Dynamic Feed, a product of Fluxdyne Pty Ltd (Australia), is a live
 finops:
 - has_sources: true
   method: derived
-  name: Dynamicfeed Ai Finops
+  name: Dynamic Feed Finops
   primary_unit: ''
   service_category: ''
   slug: dynamicfeed-ai-finops
@@ -1112,21 +1122,21 @@ modified: '2026-09-19'
 name: Dynamic Feed
 nav: Providers
 network: true
-overview: 'Dynamic Feed publishes 71 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advisories API, Agent API, Agent Stats API, and 68 more. Tagged areas include Live Data, AI Agents, MCP, A2A, and Agent-Native.
+overview: 'Dynamic Feed publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 71 APIs, including Advisories API, Agent API, Agent Stats API, and 68 more. Tagged areas include Live Data, AI Agents, MCP, A2A, and Agent-Native.
 
 
   The Dynamic Feed catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dynamic Feed''s developer surface includes documentation, API reference, getting-started guide, developer console, signup flow, pricing, CLI, and 37 more developer resources.'
+  Dynamic Feed''s developer surface includes documentation, API reference, getting-started guide, developer console, signup flow, pricing, CLI, and 38 more developer resources.'
 plans:
-- name: Dynamicfeed Ai Plans Pricing
+- name: Dynamic Feed Plans Pricing
   plan_count: 4
   slug: dynamicfeed-ai-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Dynamicfeed Ai Rate Limits
+  name: Dynamic Feed Rate Limits
   slug: dynamicfeed-ai-rate-limits
 rules:
 - authorship: generated
@@ -1142,23 +1152,40 @@ rules:
     warn: 11
   slug: dynamicfeed-ai-rules
 score:
-  band: strong
-  composite: 59.1
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.6
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 72.5
     catalog_earned_first_party: 24.0
     catalog_gap: 42.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.1
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 60.1
-    developer_ergonomics: 50.6
+    contract_quality: 62.0
+    developer_ergonomics: 73.2
     discoverability: 81.7
-    operational_transparency: 60.5
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1166,7 +1193,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 71.2
+  previous_composite: 67.6
   provenance:
     conformance: first-party
     contracts:
@@ -1181,29 +1208,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 43.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/dynamicfeed-ai/dynamicfeed-ai-2026-10-11T184819.png
 security:
 - kind: authentication
-  name: Dynamicfeed Ai Authentication
+  name: Dynamic Feed Authentication
   slug: dynamicfeed-ai-authentication
   summary_line: 4 schemes
 - kind: domain-security
-  name: Dynamicfeed Ai Domain Security
+  name: Dynamic Feed Domain Security
   slug: dynamicfeed-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dynamicfeed Ai Vulnerability Disclosure
+  name: Dynamic Feed Vulnerability Disclosure
   slug: dynamicfeed-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Dynamicfeed Ai Trust Center
+  name: Dynamic Feed Trust Center
   slug: dynamicfeed-ai-trust-center
   summary_line: trust center published
 skill_count: 4

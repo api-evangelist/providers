@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.2
-  scored_at: '2026-11-06'
+  score: 10.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AI Rook — Agent Commerce Platform offering 77 x402 endpoints (62 paid, 15 free) for AI agents, crypto trading, and more.
@@ -122,6 +126,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ai-rook.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ai-rook-com/terms/ai-rook-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai-rook-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai-rook-com/privacy/ai-rook-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ai-rook-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ai-rook-com/eligibility/ai-rook-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai-rook-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ai-rook-com/ai-preferences/ai-rook-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ai-rook-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-rook-com/data-license/ai-rook-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai-rook-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: OpenAPI spec discovered at https://agents.ai-rook.com/openapi.json but not fetched due to preflight constraints.
@@ -145,36 +174,53 @@ network: true
 overview: 'AI Rook is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Autonomous, Cryptocurrency, LLM, and Payments.
 
 
-  AI Rook''s developer surface includes authentication, documentation, API reference, support, engineering blog, and 12 more developer resources.'
+  AI Rook''s developer surface includes authentication, documentation, API reference, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Ai Rook Com Plans Pricing
+- name: AI Rook Plans Pricing
   plan_count: 2
   slug: ai-rook-com-plans-pricing
-random_paper: 22
+random_paper: 14
 scopes:
-- name: Ai Rook Com Scopes
+- name: AI Rook Scopes
   scope_count: 0
   slug: ai-rook-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 19.2
+  band: thin
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 19.5
+      score: 20.0
+      weight: 0.15
+    base: 26.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.02
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 25.5
+    developer_ergonomics: 45.2
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.0
   provenance:
     conformance: unknown
     mcp: first-party
@@ -183,21 +229,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Ai Rook Com Authentication
+  name: AI Rook Authentication
   slug: ai-rook-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ai Rook Com Domain Security
+  name: AI Rook Domain Security
   slug: ai-rook-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ai-rook-com

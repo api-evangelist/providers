@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Allianz Docs Agentic Access
+  name: Allianz Agentic Access
   operation_count: 9
   slug: allianz-docs-agentic-access
   summary_line: 9 operations · 5 acting
@@ -76,7 +80,7 @@ apis:
   description: Operations for generating and retrieving insurance price estimates and quotes
   name: Allianz Price Estimates API
   slug: allianz-docs-price-estimates-api
-artifact_total: 84
+artifact_total: 86
 collections:
 - collection_type: open
   name: Allianz API Connect Certificates API
@@ -236,6 +240,12 @@ integrations:
 - description: Allianz Partners portal is built on Azure API Management platform.
   name: Azure API Management
 json_schemas:
+- name: LeadReferralRequest
+  property_count: 5
+  slug: allianz-docs-lead-referral-request
+- name: LeadReferralResponse
+  property_count: 4
+  slug: allianz-docs-lead-referral-response
 - name: Address
   property_count: 4
   slug: api-connect-address
@@ -362,7 +372,7 @@ overview: 'Allianz is listed with 6 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Allianz''s developer surface includes authentication, support, engineering blog, and 11 more developer resources.'
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -388,15 +398,32 @@ rules:
     warn: 9
   slug: allianz-docs-spectral-rules
 scopes:
-- name: Allianz Docs Scopes
+- name: Allianz Scopes
   scope_count: 4
   slug: allianz-docs-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: thin
-  composite: 31.3
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 16.6
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.55
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
@@ -406,11 +433,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 31.5
+    contract_quality: 35.8
     developer_ergonomics: 57.1
     discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 31.3
+    operational_transparency: 4.8
+  previous_composite: 31.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -425,9 +452,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 29.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -435,11 +462,11 @@ score:
 screenshot: https://apis.io/screenshots/allianz-docs/allianz-docs-2026-07-25T195659.png
 security:
 - kind: authentication
-  name: Allianz Docs Authentication
+  name: Allianz Authentication
   slug: allianz-docs-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Allianz Docs Domain Security
+  name: Allianz Domain Security
   slug: allianz-docs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: allianz-docs

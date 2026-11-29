@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Horizonshield Dev Agentic Access
+  name: HORIZON SHIELD Agentic Access
   operation_count: 25
   slug: horizonshield-dev-agentic-access
   summary_line: 25 operations · 4 acting
@@ -77,6 +81,7 @@ apis:
   slug: horizonshield-dev-badge-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Changes API from HORIZON SHIELD — 1 operation(s) for changes.
   name: HORIZON SHIELD Changes API
   slug: horizonshield-dev-changes-api
@@ -97,6 +102,7 @@ apis:
   slug: horizonshield-dev-embed-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ext API from HORIZON SHIELD — 1 operation(s) for ext.
   name: HORIZON SHIELD Ext API
   slug: horizonshield-dev-ext-api
@@ -107,6 +113,7 @@ apis:
   slug: horizonshield-dev-feed-xml-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from HORIZON SHIELD — 1 operation(s) for health.
   name: HORIZON SHIELD Health API
   slug: horizonshield-dev-health-api
@@ -122,11 +129,13 @@ apis:
   slug: horizonshield-dev-mcp-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Mould API from HORIZON SHIELD — 1 operation(s) for mould.
   name: HORIZON SHIELD Mould API
   slug: horizonshield-dev-mould-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Nenrin API from HORIZON SHIELD — 1 operation(s) for nenrin.
   name: HORIZON SHIELD Nenrin API
   slug: horizonshield-dev-nenrin-api
@@ -137,11 +146,13 @@ apis:
   slug: horizonshield-dev-recompute-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Register API from HORIZON SHIELD — 2 operation(s) for register.
   name: HORIZON SHIELD Register API
   slug: horizonshield-dev-register-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Self API from HORIZON SHIELD — 1 operation(s) for self.
   name: HORIZON SHIELD Self API
   slug: horizonshield-dev-self-api
@@ -152,16 +163,19 @@ apis:
   slug: horizonshield-dev-sitemap-xml-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Spec API from HORIZON SHIELD — 1 operation(s) for spec.
   name: HORIZON SHIELD Spec API
   slug: horizonshield-dev-spec-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Sweep API from HORIZON SHIELD — 1 operation(s) for sweep.
   name: HORIZON SHIELD Sweep API
   slug: horizonshield-dev-sweep-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Verified.json API from HORIZON SHIELD — 1 operation(s) for verified.json.
   name: HORIZON SHIELD Verified.json API
   slug: horizonshield-dev-verified-json-api
@@ -172,11 +186,13 @@ apis:
   slug: horizonshield-dev-verify-event-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Watchlist API from HORIZON SHIELD — 1 operation(s) for watchlist.
   name: HORIZON SHIELD Watchlist API
   slug: horizonshield-dev-watchlist-api
 - baseURL: https://mcp.horizonshield.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from HORIZON SHIELD — 2 operation(s) for .well known.
   name: HORIZON SHIELD .well Known API
   slug: horizonshield-dev-well-known-api
@@ -373,13 +389,23 @@ common:
   title: ''
   type: AITransparency
   url: https://shield.the-horizons-innovation.com/index_en.html
+- group: commercial
+  href: https://artifacts.apis.io/horizonshield-dev/terms/horizonshield-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/horizonshield-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/horizonshield-dev/privacy/horizonshield-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/horizonshield-dev-privacy-policy.yml
 created: '2026-09-19'
 description: The HORIZ音s株式会社 (The HORIZONs Co., Ltd., Hiratsuka, Kanagawa) operates HORIZON SHIELD, a buyer-side, agent-native fair-price verification service for Japanese construction and renovation estimates, built by a 30-year master carpenter on the open JCCDB dataset (95,403 items, CC BY 4.0). Its flagship KIRA server at mcp.horizonshield.dev is a free, anonymous remote MCP server (15 tools, 5 prompts) and A2A agent that audits a quoted price against fair ranges, flags overcharge tactics, and issues SHA-256 receipts anchored to Bitcoin via OpenTimestamps; a FairPriceAttestation tool bridges to Google's AP2 Cart Mandate. Around it sit a public MCP Verification Gate (the family's one OpenAPI, plus MCP and A2A) that measures other people's MCP servers against an A2A Conduct Extension the company authors, the JIDEC append-only verification ledger with an RFC 9727 api-catalog, the Yakumo verified-contractor directory MCP, a WebMCP intake server and a femtech source registry — every card
   JWS-signed, every surface unauthenticated by design, and paid for by buyers rather than contractors.
 finops:
 - has_sources: true
   method: derived
-  name: Horizonshield Dev Finops
+  name: HORIZON SHIELD Finops
   primary_unit: subscription
   service_category: ''
   slug: horizonshield-dev-finops
@@ -409,21 +435,21 @@ modified: '2026-09-19'
 name: HORIZON SHIELD
 nav: Providers
 network: true
-overview: 'HORIZON SHIELD publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Badge API, Changes API, Check API, and 25 more. Tagged areas include Construction, Renovation, Cost Estimation, Fair Pricing, and Consumer Protection.
+overview: 'HORIZON SHIELD publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Badge API, Changes API, Check API, and 25 more. Tagged areas include Construction, Renovation, Cost Estimation, Fair Pricing, and Consumer Protection.
 
 
   The HORIZON SHIELD catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HORIZON SHIELD''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 34 more developer resources.'
+  HORIZON SHIELD''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, authentication, and 36 more developer resources.'
 plans:
-- name: Horizonshield Dev Plans Pricing
+- name: HORIZON SHIELD Plans Pricing
   plan_count: 7
   slug: horizonshield-dev-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Horizonshield Dev Rate Limits
+  name: HORIZON SHIELD Rate Limits
   slug: horizonshield-dev-rate-limits
 rules:
 - authorship: generated
@@ -439,23 +465,40 @@ rules:
     warn: 2
   slug: horizonshield-dev-rules
 score:
-  band: developing
-  composite: 48.6
+  band: strong
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.41
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 43.5
-    developer_ergonomics: 51.2
-    discoverability: 85.8
-    operational_transparency: 21.1
+    contract_quality: 49.4
+    developer_ergonomics: 69.0
+    discoverability: 86.7
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -463,7 +506,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 57.3
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -479,25 +522,25 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/horizonshield-dev/horizonshield-dev-2026-10-11T105422.png
 security:
 - kind: authentication
-  name: Horizonshield Dev Authentication
+  name: HORIZON SHIELD Authentication
   slug: horizonshield-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Horizonshield Dev Domain Security
+  name: HORIZON SHIELD Domain Security
   slug: horizonshield-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Horizonshield Dev Vulnerability Disclosure
+  name: HORIZON SHIELD Vulnerability Disclosure
   slug: horizonshield-dev-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 2

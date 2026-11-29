@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 5
-  name: Weidmueller Agentic Access
+  name: Weidmüller Agentic Access
   operation_count: 53
   slug: weidmueller-agentic-access
   summary_line: 53 operations · 23 acting · 5 human-in-the-loop
@@ -134,6 +138,11 @@ asyncapis:
   name: u-os-hub-api
   slug: weidmueller-variable-nats-asyncapi
 common:
+- group: other
+  href: https://artifacts.apis.io/weidmueller/capabilities/weidmueller-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/weidmueller-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/weidmueller/agentic-access/weidmueller-agentic-access.yml
   title: ''
@@ -271,6 +280,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.weidmueller.com/int/other/privacy_statement.jsp
+- group: other
+  href: https://artifacts.apis.io/weidmueller/privacy/weidmueller-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/weidmueller-privacy-policy.yml
 created: '2026-10-09'
 description: 'Weidmüller (Weidmueller Interface GmbH & Co. KG, headquartered in Detmold, Germany) is a provider of smart industrial connectivity and automation: terminal blocks, PCB connectors, electronics, I/O systems, controls and industrial Ethernet. Its u-OS edge operating system for automation devices (UC20 controllers) exposes a Data Hub with documented Variable-HTTP and Variable-NATS APIs, whose OpenAPI and AsyncAPI specifications are published in the weidmueller GitHub organization.'
 image: https://avatars.githubusercontent.com/u/45368059?v=4
@@ -300,21 +314,21 @@ modified: '2026-10-09'
 name: Weidmüller
 nav: Providers
 network: true
-overview: 'Weidmüller publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including u-OS Data Hub Variable-NATS API, Consumer API, Firewall API, and 13 more. Tagged areas include Company, Industrial Automation, Industrial Connectivity, Edge Computing, and Industrial IoT.
+overview: 'Weidmüller publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including u-OS Data Hub Variable-NATS API, Consumer API, Firewall API, and 13 more. Tagged areas include Company, Industrial Automation, Industrial Connectivity, Edge Computing, and Industrial IoT.
 
 
   The Weidmüller catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Weidmüller''s developer surface includes changelog, authentication, documentation, API reference, support, engineering blog, and 23 more developer resources.'
+  Weidmüller''s developer surface includes changelog, authentication, documentation, API reference, support, engineering blog, and 25 more developer resources.'
 plans:
-- name: Weidmueller Plans Pricing
+- name: Weidmüller Plans Pricing
   plan_count: 0
   slug: weidmueller-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Weidmueller Rate Limits
+  name: Weidmüller Rate Limits
   slug: weidmueller-rate-limits
 rules:
 - authorship: generated
@@ -344,34 +358,51 @@ rules:
     warn: 0
   slug: weidmueller-u-os-hub-api-spectral-rules
 scopes:
-- name: Weidmueller Scopes
+- name: Weidmüller Scopes
   scope_count: 22
   slug: weidmueller-scopes
   summary_line: 22 scopes · clientCredentials
 score:
   band: developing
-  composite: 39.6
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.77
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 61.3
     catalog_earned_first_party: 8.0
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 46.2
-    contract_quality: 64.1
-    developer_ergonomics: 32.7
+    contract_quality: 67.7
+    developer_ergonomics: 44.6
     discoverability: 57.1
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 43.6
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -397,11 +428,11 @@ score:
 screenshot: https://apis.io/screenshots/weidmueller/weidmueller-2026-10-11T194640.png
 security:
 - kind: authentication
-  name: Weidmueller Authentication
+  name: Weidmüller Authentication
   slug: weidmueller-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Weidmueller Domain Security
+  name: Weidmüller Domain Security
   slug: weidmueller-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

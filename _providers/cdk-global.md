@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Cdk Global Agentic Access
+  name: CDK Global Agentic Access
   operation_count: 25
   slug: cdk-global-agentic-access
   summary_line: 25 operations · 12 acting
@@ -460,7 +464,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Cdk Global Finops
+  name: CDK Global Finops
   primary_unit: ''
   service_category: Dealer Management Software / Automotive API Platform
   slug: cdk-global-finops
@@ -499,7 +503,7 @@ modified: '2026-05-23'
 name: CDK Global
 nav: Providers
 network: true
-overview: 'CDK Global publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fortellis Event Relay Data Plane Proxy (AsyncAPI), Fortellis AsyncAPI Hello World Reference, Adopt API, and 10 more. Tagged areas include Automotive, Dealer Management, DMS, Auto Retail, and F&I.
+overview: 'CDK Global publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Fortellis Event Relay Data Plane Proxy (AsyncAPI), Fortellis AsyncAPI Hello World Reference, Adopt API, and 10 more. Tagged areas include Automotive, Dealer Management, DMS, Auto Retail, and F&I.
 
 
   The CDK Global catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -507,13 +511,13 @@ overview: 'CDK Global publishes 13 API contracts indexed on the [APIs.io](https:
 
   CDK Global''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, CLI, engineering blog, and 42 more developer resources.'
 plans:
-- name: Cdk Global Plans Pricing
+- name: CDK Global Plans Pricing
   plan_count: 6
   slug: cdk-global-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Cdk Global Rate Limits
+  name: CDK Global Rate Limits
   slug: cdk-global-rate-limits
 rules:
 - authorship: generated
@@ -552,29 +556,46 @@ rules:
     warn: 5
   slug: fortellis-rules
 scopes:
-- name: Cdk Global Scopes
+- name: CDK Global Scopes
   scope_count: 3
   slug: cdk-global-scopes
   summary_line: 3 scopes · implicit
 score:
   band: developing
-  composite: 40.0
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.53
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 64.1
-    developer_ergonomics: 39.3
+    contract_quality: 66.4
+    developer_ergonomics: 41.7
     discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 39.1
+    operational_transparency: 11.9
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -587,9 +608,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -597,11 +618,11 @@ score:
 screenshot: https://apis.io/screenshots/cdk-global/cdk-global-2026-06-20T174106.png
 security:
 - kind: authentication
-  name: Cdk Global Authentication
+  name: CDK Global Authentication
   slug: cdk-global-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cdk Global Domain Security
+  name: CDK Global Domain Security
   slug: cdk-global-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cdk-global

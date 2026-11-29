@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Easy2257 Com Agentic Access
+  name: Easy2257 Agentic Access
   operation_count: 20
   slug: easy2257-com-agentic-access
   summary_line: 20 operations · 14 acting
@@ -77,7 +81,7 @@ apis:
   description: Check whether a creator you provisioned is verified.
   name: Easy2257 Talent API
   slug: easy2257-com-talent-api
-artifact_total: 18
+artifact_total: 27
 asyncapis:
 - description: ''
   name: Easy2257 Com Webhooks
@@ -227,8 +231,19 @@ coverage:
   state: gated
 created: '2026-11-06'
 description: Easy2257 provides a Designated Custodian of Records service and compliance management platform for 18 U.S.C. § 2257 record‑keeping requirements. It offers digital ID verification, secure document storage, and compliance tools for adult content producers, studios, and platforms, ensuring legal record‑keeping and audit readiness.
+finops:
+- has_sources: true
+  method: derived
+  name: Easy2257 Finops
+  primary_unit: ''
+  service_category: ''
+  slug: easy2257-com-finops
+  template: true
 image: https://easy2257.com/images/Easy2257.png
 json_schemas:
+- name: CertificatesResponse
+  property_count: 3
+  slug: easy2257-com-certificates-response
 - name: CollabSceneDetailResponse
   property_count: 10
   slug: easy2257-com-collab-scene-detail-response
@@ -241,12 +256,33 @@ json_schemas:
 - name: CreateUploadSessionBody
   property_count: 14
   slug: easy2257-com-create-upload-session-body
+- name: CrlResponse
+  property_count: 3
+  slug: easy2257-com-crl-response
 - name: LogContentBody
   property_count: 8
   slug: easy2257-com-log-content-body
+- name: ProductionListResponse
+  property_count: 2
+  slug: easy2257-com-production-list-response
+- name: ProductionResponse
+  property_count: 8
+  slug: easy2257-com-production-response
 - name: SoloAccountResponse
   property_count: 9
   slug: easy2257-com-solo-account-response
+- name: TalentCheckBody
+  property_count: 1
+  slug: easy2257-com-talent-check-body
+- name: TalentCheckResponse
+  property_count: 3
+  slug: easy2257-com-talent-check-response
+- name: VerifyCertificateBody
+  property_count: 1
+  slug: easy2257-com-verify-certificate-body
+- name: VerifyCertificateResponse
+  property_count: 6
+  slug: easy2257-com-verify-certificate-response
 jsonld:
 - class_count: 34
   name: Easy2257 Com Context
@@ -257,7 +293,7 @@ modified: '2026-11-06'
 name: Easy2257
 nav: Providers
 network: true
-overview: 'Easy2257 publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collab Scenes API, Hosted Attestation API, Productions API, and 2 more. Tagged areas include Compliance, Records, Adult Content, Software, and Platform.
+overview: 'Easy2257 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Collab Scenes API, Hosted Attestation API, Productions API, and 2 more. Tagged areas include Compliance, Records, Adult Content, Software, and Platform.
 
 
   The Easy2257 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -265,10 +301,10 @@ overview: 'Easy2257 publishes 5 API contracts indexed on the [APIs.io](https://a
 
   Easy2257''s developer surface includes changelog, authentication, getting-started guide, pricing, documentation, engineering blog, and 22 more developer resources.'
 plans:
-- name: Easy2257 Com Plans Pricing
+- name: Easy2257 Plans Pricing
   plan_count: 5
   slug: easy2257-com-plans-pricing
-random_paper: 22
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -283,22 +319,47 @@ rules:
     warn: 6
   slug: easy2257-com-rules
 score:
-  band: strong
-  composite: 55.5
+  band: developing
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.38
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 73.4
+    contract_quality: 77.5
     developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 23.7
+    discoverability: 73.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,20 +374,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Easy2257 Com Authentication
+  name: Easy2257 Authentication
   slug: easy2257-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Easy2257 Com Domain Security
+  name: Easy2257 Domain Security
   slug: easy2257-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: easy2257-com

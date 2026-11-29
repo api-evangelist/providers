@@ -16,7 +16,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: 1211Holding Com Agentic Access
+  name: 1211 Agentic Access
   operation_count: 3
   slug: 1211holding-com-agentic-access
   summary_line: 3 operations · 2 acting
@@ -59,6 +63,7 @@ apis:
   slug: 1211holding-com-art-api
 - baseURL: https://1211holding.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from 1211 — 1 operation(s) for catalog.
   name: 1211 Catalog API
   slug: 1211holding-com-catalog-api
@@ -67,7 +72,7 @@ apis:
   description: The Designs API from 1211 — 1 operation(s) for designs.
   name: 1211 Designs API
   slug: 1211holding-com-designs-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: agent
   href: https://artifacts.apis.io/1211holding-com/agentic-access/1211holding-com-agentic-access.yml
@@ -196,6 +201,14 @@ common:
   url: https://github.com/robgundling1211
 created: '2026-10-31'
 description: 1211 offers a print‑on‑demand service that lets anyone turn any picture into custom shirts, hoodies, hats, tumblers or tote bags. Items are printed one‑at‑a‑time after order, starting at $18, with free shipping to US addresses and no account or minimum required. Users can upload artwork directly or generate it with an AI assistant, receive a unique purchase link, and the company handles production, payment and sales tax.
+finops:
+- has_sources: true
+  method: derived
+  name: 1211 Finops
+  primary_unit: ''
+  service_category: ''
+  slug: 1211holding-com-finops
+  template: true
 image: https://1211holding.com/assets/products/tee.png
 json_schemas:
 - name: ArtUpload
@@ -224,7 +237,7 @@ modified: '2026-10-31'
 name: '1211'
 nav: Providers
 network: true
-overview: '1211 publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Art API, Catalog API, and Designs API. Tagged areas include Print on Demand, E-Commerce, Merchandise, and Custom Products.
+overview: '1211 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Art API, Catalog API, and Designs API. Tagged areas include Print on Demand, E-Commerce, Merchandise, and Custom Products.
 
 
   The 1211 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -232,13 +245,13 @@ overview: '1211 publishes 3 API contracts indexed on the [APIs.io](https://apis.
 
   1211''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: 1211Holding Com Plans Pricing
+- name: 1211 Plans Pricing
   plan_count: 1
   slug: 1211holding-com-plans-pricing
-random_paper: 6
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: 1211Holding Com Rate Limits
+  name: 1211 Rate Limits
   slug: 1211holding-com-rate-limits
 rules:
 - authorship: generated
@@ -254,29 +267,52 @@ rules:
     warn: 1
   slug: 1211holding-com-rules
 scopes:
-- name: 1211Holding Com Scopes
+- name: 1211 Scopes
   scope_count: 0
   slug: 1211holding-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.6
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.13
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 60.7
-    developer_ergonomics: 27.9
-    discoverability: 56.7
-    operational_transparency: 34.2
-  previous_composite: 52.7
+    contract_quality: 68.1
+    developer_ergonomics: 42.1
+    discoverability: 66.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,21 +328,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 1211Holding Com Authentication
+  name: 1211 Authentication
   slug: 1211holding-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 1211Holding Com Domain Security
+  name: 1211 Domain Security
   slug: 1211holding-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

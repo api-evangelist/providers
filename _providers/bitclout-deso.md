@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The HTTP JSON API served by every DeSo node — data endpoints (profiles, posts, users, NFTs, creator/DAO coins, messages) plus transaction-construction endpoints. The public node is node.deso.org; tran
@@ -163,10 +167,21 @@ overview: 'BitClout (DeSo) is listed with 1 API on the [APIs.io](https://apis.io
 
 
   BitClout (DeSo)''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, sandbox, and 15 more developer resources.'
-random_paper: 22
+random_paper: 16
 score:
-  band: thin
-  composite: 26.6
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 26.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.75
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.0
@@ -181,8 +196,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 69.0
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 26.6
+    operational_transparency: 23.8
+  previous_composite: 25.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -191,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,11 +217,11 @@ score:
 screenshot: https://apis.io/screenshots/bitclout-deso/bitclout-deso-2026-07-25T203136.png
 security:
 - kind: authentication
-  name: Bitclout Deso Authentication
+  name: BitClout (DeSo) Authentication
   slug: bitclout-deso-authentication
   summary_line: derived-keys/message-signing · 3 schemes
 - kind: domain-security
-  name: Bitclout Deso Domain Security
+  name: BitClout (DeSo) Domain Security
   slug: bitclout-deso-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bitclout-deso

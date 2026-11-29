@@ -23,55 +23,64 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 26
   human_in_the_loop: 0
-  name: Jsonplaceholder Agentic Access
-  operation_count: 41
+  name: JSONPlaceholder Agentic Access
+  operation_count: 49
   slug: jsonplaceholder-agentic-access
-  summary_line: 41 operations · 24 acting
+  summary_line: 49 operations · 26 acting
 api_count: 1
 apis:
 - baseURL: https://jsonplaceholder.typicode.com
   baseurl_source: spec
+  conformant_ops: 4
   description: 100 sample photo albums owned by users
   name: JSONPlaceholder Albums API
   slug: jsonplaceholder-albums-api
 - baseURL: https://jsonplaceholder.typicode.com
   baseurl_source: spec
+  conformant_ops: 3
   description: 500 sample comments belonging to posts
   name: JSONPlaceholder Comments API
   slug: jsonplaceholder-comments-api
 - baseURL: https://jsonplaceholder.typicode.com
   baseurl_source: spec
+  conformant_ops: 3
   description: 5000 sample photos belonging to albums
   name: JSONPlaceholder Photos API
   slug: jsonplaceholder-photos-api
 - baseURL: https://jsonplaceholder.typicode.com/
   baseurl_source: spec
+  conformant_ops: 5
   description: 100 sample blog posts owned by users
   name: JSONPlaceholder Posts API
   slug: jsonplaceholder-posts-api
 - baseURL: https://jsonplaceholder.typicode.com
   baseurl_source: spec
+  conformant_ops: 5
   description: 10 sample users with profile, address, and company metadata
   name: JSONPlaceholder Users API
   slug: jsonplaceholder-users-api
@@ -80,6 +89,7 @@ apis:
   slug: jsonplaceholder
 - baseURL: https://jsonplaceholder.typicode.com
   baseurl_source: spec
+  conformant_ops: 3
   description: 200 sample todo items owned by users
   name: JSONPlaceholder To Dos API
   slug: jsonplaceholder-to-dos-api
@@ -202,6 +212,11 @@ common:
   title: ''
   type: Website
   url: http://jsonplaceholder.typicode.com/
+- group: commercial
+  href: https://artifacts.apis.io/jsonplaceholder/data-license/jsonplaceholder-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jsonplaceholder-data-license.yml
 created: '2026-05-28'
 description: JSONPlaceholder is a free, no-auth fake REST API for prototyping, tutorials, and testing. It exposes six relational resources — posts, comments, albums, photos, todos, and users — over six standard REST routes per resource. All write operations (POST, PUT, PATCH, DELETE) are accepted and respond as if successful, but no changes are persisted. The service is built on the open-source json-server engine (also by typicode) and serves billions of requests per month with no rate limits or authentication.
 examples:
@@ -212,22 +227,22 @@ examples:
   name: Create Post Response
   slug: create-post-response
 - key_count: 3
-  name: Jsonplaceholder Album Example
+  name: JSONPlaceholder Album Example
   slug: jsonplaceholder-album-example
 - key_count: 5
-  name: Jsonplaceholder Comment Example
+  name: JSONPlaceholder Comment Example
   slug: jsonplaceholder-comment-example
 - key_count: 5
-  name: Jsonplaceholder Photo Example
+  name: JSONPlaceholder Photo Example
   slug: jsonplaceholder-photo-example
 - key_count: 4
-  name: Jsonplaceholder Post Example
+  name: JSONPlaceholder Post Example
   slug: jsonplaceholder-post-example
 - key_count: 4
-  name: Jsonplaceholder Todo Example
+  name: JSONPlaceholder Todo Example
   slug: jsonplaceholder-todo-example
 - key_count: 8
-  name: Jsonplaceholder User Example
+  name: JSONPlaceholder User Example
   slug: jsonplaceholder-user-example
 features:
 - description: Posts, comments, albums, photos, todos, and users with realistic relationships between them (posts belong to users, comments belong to posts, etc.).
@@ -249,7 +264,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Jsonplaceholder Finops
+  name: JSONPlaceholder Finops
   primary_unit: ''
   service_category: ''
   slug: jsonplaceholder-finops
@@ -289,22 +304,22 @@ json_schemas:
   property_count: 4
   slug: post
 json_structures:
-- name: Jsonplaceholder Album Structure
+- name: JSONPlaceholder Album Structure
   property_count: 3
   slug: jsonplaceholder-album-structure
-- name: Jsonplaceholder Comment Structure
+- name: JSONPlaceholder Comment Structure
   property_count: 5
   slug: jsonplaceholder-comment-structure
-- name: Jsonplaceholder Photo Structure
+- name: JSONPlaceholder Photo Structure
   property_count: 5
   slug: jsonplaceholder-photo-structure
-- name: Jsonplaceholder Post Structure
+- name: JSONPlaceholder Post Structure
   property_count: 4
   slug: jsonplaceholder-post-structure
-- name: Jsonplaceholder Todo Structure
+- name: JSONPlaceholder Todo Structure
   property_count: 4
   slug: jsonplaceholder-todo-structure
-- name: Jsonplaceholder User Structure
+- name: JSONPlaceholder User Structure
   property_count: 8
   slug: jsonplaceholder-user-structure
 jsonld:
@@ -321,21 +336,21 @@ modified: '2026-08-08'
 name: JSONPlaceholder
 nav: Providers
 network: true
-overview: 'JSONPlaceholder publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Albums API, Comments API, Photos API, and 4 more. Tagged areas include Development, Testing, Prototyping, Fake API, and Open Source.
+overview: 'JSONPlaceholder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Albums API, Comments API, Photos API, and 4 more. Tagged areas include Development, Testing, Prototyping, Fake API, and Open Source.
 
 
   The JSONPlaceholder catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  JSONPlaceholder''s developer surface includes getting-started guide, engineering blog, documentation, pricing, and 18 more developer resources.'
+  JSONPlaceholder''s developer surface includes getting-started guide, engineering blog, documentation, pricing, and 19 more developer resources.'
 plans:
-- name: Jsonplaceholder Plans Pricing
+- name: JSONPlaceholder Plans Pricing
   plan_count: 1
   slug: jsonplaceholder-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Jsonplaceholder Rate Limits
+  name: JSONPlaceholder Rate Limits
   slug: jsonplaceholder-rate-limits
 rules:
 - authorship: generated
@@ -363,9 +378,26 @@ rules:
   slug: jsonplaceholder-rules
 score:
   band: emerging
-  composite: 25.3
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -373,13 +405,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 31.9
+    contract_quality: 35.0
     developer_ergonomics: 23.8
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 25.3
+    discoverability: 57.1
+    operational_transparency: 9.5
+  previous_composite: 24.5
   provenance:
     agentic_access: derived
     contracts:
@@ -392,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -402,7 +434,7 @@ score:
 screenshot: https://apis.io/screenshots/jsonplaceholder/jsonplaceholder-2026-06-20T183819.png
 security:
 - kind: domain-security
-  name: Jsonplaceholder Domain Security
+  name: JSONPlaceholder Domain Security
   slug: jsonplaceholder-domain-security
   summary_line: TLSv1.3
 slug: jsonplaceholder

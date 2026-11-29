@@ -12,36 +12,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
-  name: Philidor Io Agentic Access
+  name: philidor-io Agentic Access
   operation_count: 120
   slug: philidor-io-agentic-access
   summary_line: 120 operations · 17 acting · 2 human-in-the-loop
@@ -49,11 +54,13 @@ api_count: 1
 apis:
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Access API from philidor-io — 2 operation(s) for access.
   name: philidor-io Access API
   slug: philidor-io-access-api
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The Assets API from philidor-io — 2 operation(s) for assets.
   name: philidor-io Assets API
   slug: philidor-io-assets-api
@@ -64,16 +71,19 @@ apis:
   slug: philidor-io-baskets-api
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Curators API from philidor-io — 3 operation(s) for curators.
   name: philidor-io Curators API
   slug: philidor-io-curators-api
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Events API from philidor-io — 4 operation(s) for events.
   name: philidor-io Events API
   slug: philidor-io-events-api
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Evidence API from philidor-io — 1 operation(s) for evidence.
   name: philidor-io Evidence API
   slug: philidor-io-evidence-api
@@ -89,11 +99,13 @@ apis:
   slug: philidor-io-integrations-api
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Markets API from philidor-io — 3 operation(s) for markets.
   name: philidor-io Markets API
   slug: philidor-io-markets-api
 - baseURL: https://api.philidor.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The Methodology API from philidor-io — 2 operation(s) for methodology.
   name: philidor-io Methodology API
   slug: philidor-io-methodology-api
@@ -192,7 +204,7 @@ apis:
   description: The Webhooks API from philidor-io — 7 operation(s) for webhooks.
   name: philidor-io Webhooks API
   slug: philidor-io-webhooks-api
-artifact_total: 44
+artifact_total: 83
 common:
 - group: agent
   href: https://artifacts.apis.io/philidor-io/agentic-access/philidor-io-agentic-access.yml
@@ -323,10 +335,80 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.philidor.io
+- group: commercial
+  href: https://artifacts.apis.io/philidor-io/terms/philidor-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/philidor-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/philidor-io/privacy/philidor-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/philidor-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/philidor-io/eligibility/philidor-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/philidor-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/philidor-io/ai-preferences/philidor-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/philidor-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/philidor-io/data-license/philidor-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/philidor-io-data-license.yml
 created: '2026-10-30'
 description: Philidor provides independent risk infrastructure for on-chain capital, offering deterministic vault scores, credit underwriting, a public REST API, MCP for agents, analytics, curated vaults, and an allocator dashboard. It scores DeFi vault risk, tiers, and provides risk analytics for institutional allocators, enabling credit scoring, indexes, and curated vault strategies. The platform delivers an open methodology, scores risk, and provides decision evidence for on-chain yield distribution.
 image: https://philidor.io/philidor_mark.svg
 json_schemas:
+- name: AddressPositionsResponse
+  property_count: 1
+  slug: philidor-io-address-positions-response
+- name: AssetCollateralViewResponse
+  property_count: 1
+  slug: philidor-io-asset-collateral-view-response
+- name: AssetInfoFacetsResponse
+  property_count: 1
+  slug: philidor-io-asset-info-facets-response
+- name: AssetInfoListResponse
+  property_count: 2
+  slug: philidor-io-asset-info-list-response
+- name: AssetListResponse
+  property_count: 1
+  slug: philidor-io-asset-list-response
+- name: AssetPegHistoryResponse
+  property_count: 2
+  slug: philidor-io-asset-peg-history-response
+- name: BasketReviewer
+  property_count: 4
+  slug: philidor-io-basket-reviewer
+- name: ChainListResponse
+  property_count: 1
+  slug: philidor-io-chain-list-response
+- name: CuratorDetailResponse
+  property_count: 1
+  slug: philidor-io-curator-detail-response
+- name: CuratorEvent
+  property_count: 21
+  slug: philidor-io-curator-event
+- name: CuratorListResponse
+  property_count: 2
+  slug: philidor-io-curator-list-response
+- name: EventDetail
+  property_count: 43
+  slug: philidor-io-event-detail
+- name: EventListItem
+  property_count: 27
+  slug: philidor-io-event-list-item
+- name: Event
+  property_count: 21
+  slug: philidor-io-event
+- name: EvidenceSignerRegistryResponse
+  property_count: 1
+  slug: philidor-io-evidence-signer-registry-response
 - name: GraphBreachResponse
   property_count: 1
   slug: philidor-io-graph-breach-response
@@ -339,12 +421,84 @@ json_schemas:
 - name: GraphLookThroughResponse
   property_count: 1
   slug: philidor-io-graph-look-through-response
+- name: HealthResponse
+  property_count: 1
+  slug: philidor-io-health-response
+- name: MarketDetailResponse
+  property_count: 1
+  slug: philidor-io-market-detail-response
+- name: MarketListResponse
+  property_count: 2
+  slug: philidor-io-market-list-response
+- name: MethodologyResponse
+  property_count: 1
+  slug: philidor-io-methodology-response
 - name: OndoPublicAsset
   property_count: 17
   slug: philidor-io-ondo-public-asset
+- name: OracleFreshnessResponse
+  property_count: 2
+  slug: philidor-io-oracle-freshness-response
+- name: PortfolioOverlapRequest
+  property_count: 3
+  slug: philidor-io-portfolio-overlap-request
+- name: PortfolioOverlapResponse
+  property_count: 1
+  slug: philidor-io-portfolio-overlap-response
+- name: ProtocolDetailResponse
+  property_count: 1
+  slug: philidor-io-protocol-detail-response
+- name: ProtocolListResponse
+  property_count: 1
+  slug: philidor-io-protocol-list-response
+- name: RatingDynamicsResponse
+  property_count: 2
+  slug: philidor-io-rating-dynamics-response
+- name: RoycoMarketResponse
+  property_count: 1
+  slug: philidor-io-royco-market-response
 - name: RwaCoverageResponse
   property_count: 1
   slug: philidor-io-rwa-coverage-response
+- name: RwaMetricValue
+  property_count: 11
+  slug: philidor-io-rwa-metric-value
+- name: StatsHistoryResponse
+  property_count: 2
+  slug: philidor-io-stats-history-response
+- name: StatsResponse
+  property_count: 1
+  slug: philidor-io-stats-response
+- name: StatusResponse
+  property_count: 1
+  slug: philidor-io-status-response
+- name: StructuredRefusal
+  property_count: 5
+  slug: philidor-io-structured-refusal
+- name: TermsStatus
+  property_count: 4
+  slug: philidor-io-terms-status
+- name: UserChatUsage
+  property_count: 3
+  slug: philidor-io-user-chat-usage
+- name: VaultChangesResponse
+  property_count: 2
+  slug: philidor-io-vault-changes-response
+- name: VaultDetailResponse
+  property_count: 1
+  slug: philidor-io-vault-detail-response
+- name: VaultHolderConcentrationResponse
+  property_count: 1
+  slug: philidor-io-vault-holder-concentration-response
+- name: VaultListResponse
+  property_count: 2
+  slug: philidor-io-vault-list-response
+- name: VaultMethodologyResponse
+  property_count: 1
+  slug: philidor-io-vault-methodology-response
+- name: VaultScoresResponse
+  property_count: 2
+  slug: philidor-io-vault-scores-response
 jsonld:
 - class_count: 120
   name: Philidor Io Context
@@ -355,14 +509,14 @@ modified: '2026-10-30'
 name: philidor-io
 nav: Providers
 network: true
-overview: 'philidor-io publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Assets API, Baskets API, and 26 more. Tagged areas include Company, Finance, DeFi, Risk Management, and Analytics.
+overview: 'philidor-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Access API, Assets API, Baskets API, and 26 more. Tagged areas include Company, Finance, DeFi, Risk Management, and Analytics.
 
 
   The philidor-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  philidor-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 22 more developer resources.'
-random_paper: 16
+  philidor-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, and 27 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -377,24 +531,47 @@ rules:
     warn: 1
   slug: philidor-io-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.18
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 37.4
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 49.3
+    contract_quality: 69.0
+    developer_ergonomics: 56.4
+    discoverability: 83.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -410,26 +587,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/philidor-io/philidor-io-2026-11-03T141154.png
 security:
 - kind: authentication
-  name: Philidor Io Authentication
+  name: philidor-io Authentication
   slug: philidor-io-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Philidor Io Domain Security
+  name: philidor-io Domain Security
   slug: philidor-io-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Philidor Io Vulnerability Disclosure
+  name: philidor-io Vulnerability Disclosure
   slug: philidor-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

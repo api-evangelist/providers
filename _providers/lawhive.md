@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -104,6 +108,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lawhive-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lawhive/terms/lawhive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lawhive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lawhive/privacy/lawhive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lawhive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lawhive/eligibility/lawhive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lawhive-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lawhive/data-license/lawhive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lawhive-data-license.yml
 created: '2026-07-17'
 description: Lawhive is a UK consumer legal-services marketplace that connects individuals and small businesses with regulated solicitors online at fixed, transparent prices, positioned as roughly half the cost of a traditional high-street law firm. Clients answer intake questions on the site, receive a quote or a callback, and are matched with a vetted consultant lawyer who then runs the matter end to end through the Lawhive platform, covering conveyancing, divorce and family, employment, immigration, landlord and tenant, and property work. Lawhive Ltd is not a law firm and does not give legal advice itself; regulated legal services are delivered by its network, including affiliate firm Lawhive Legal Ltd, which is authorised and regulated by the Solicitors Regulation Authority (SRA ID 8003766). The company is backed by Balderton Capital and GV. Lawhive publishes no public developer API, SDK, or API documentation, so this profile captures its identity, legal and compliance posture, and probed
   domain-security surface rather than an API contract.
@@ -116,13 +140,24 @@ network: true
 overview: 'Lawhive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Services, Legal Tech, and Marketplace.
 
 
-  Lawhive''s developer surface includes engineering blog, support, signup flow, and 12 more developer resources.'
-random_paper: 8
+  Lawhive''s developer surface includes engineering blog, support, signup flow, and 16 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 7.9
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 11.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -130,12 +165,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -144,7 +179,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 7.9
+  previous_composite: 9.9
   provenance:
     conformance: first-party
   regulatory:
@@ -156,9 +191,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

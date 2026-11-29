@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cryptoquant Agentic Access
-  operation_count: 12
+  name: CryptoQuant Agentic Access
+  operation_count: 243
   slug: cryptoquant-agentic-access
-  summary_line: 12 operations
+  summary_line: 243 operations
 api_count: 1
 apis:
 - baseURL: https://api.cryptoquant.com/v1
@@ -373,7 +377,7 @@ description: CryptoQuant is a blockchain data analytics platform providing real-
 finops:
 - has_sources: false
   method: generated
-  name: Cryptoquant Finops
+  name: CryptoQuant Finops
   primary_unit: request
   service_category: API
   slug: cryptoquant-finops
@@ -393,7 +397,7 @@ modified: '2026-05-19'
 name: CryptoQuant
 nav: Providers
 network: true
-overview: 'CryptoQuant publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alt Market Data API, Available Endpoints API, BTC Entity Status API, and 42 more. Tagged areas include Blockchain, Cryptocurrency, On-Chain Analytics, Market Data, and Derivatives.
+overview: 'CryptoQuant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Alt Market Data API, Available Endpoints API, BTC Entity Status API, and 42 more. Tagged areas include Blockchain, Cryptocurrency, On-Chain Analytics, Market Data, and Derivatives.
 
 
   The CryptoQuant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -401,13 +405,13 @@ overview: 'CryptoQuant publishes 45 API contracts indexed on the [APIs.io](https
 
   CryptoQuant''s developer surface includes authentication, documentation, pricing, and 12 more developer resources.'
 plans:
-- name: Cryptoquant Plans Pricing
+- name: CryptoQuant Plans Pricing
   plan_count: 3
   slug: cryptoquant-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Cryptoquant Rate Limits
+  name: CryptoQuant Rate Limits
   slug: cryptoquant-rate-limits
 rules:
 - authorship: generated
@@ -435,7 +439,18 @@ rules:
   slug: cryptoquant-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    base: 34.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.29
   coverage:
     artifact_dirs: 17
     catalog_earned: 65.4
@@ -443,15 +458,15 @@ score:
     catalog_gap: 49.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 62.2
+    contract_quality: 67.8
     developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.3
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
     contracts:
@@ -464,9 +479,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -475,11 +490,11 @@ score:
 screenshot: https://apis.io/screenshots/cryptoquant/cryptoquant-2026-06-20T175316.png
 security:
 - kind: authentication
-  name: Cryptoquant Authentication
+  name: CryptoQuant Authentication
   slug: cryptoquant-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cryptoquant Domain Security
+  name: CryptoQuant Domain Security
   slug: cryptoquant-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: cryptoquant

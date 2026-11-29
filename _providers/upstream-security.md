@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -93,6 +97,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/upstream-security-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/upstream-security/terms/upstream-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upstream-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upstream-security/privacy/upstream-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upstream-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upstream-security/compliance/upstream-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/upstream-security-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/upstream-security/eligibility/upstream-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upstream-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upstream-security/ai-preferences/upstream-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upstream-security-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upstream-security/data-license/upstream-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upstream-security-data-license.yml
 created: '2026-07-17'
 description: Upstream Security is a cloud-based automotive and smart-mobility cybersecurity company. Its purpose-built vehicle data platform delivers Cyber XDR detection and response for connected vehicles, runtime AI and API security, proactive quality detection, and advanced analytics, alongside AutoThreat PRO threat intelligence and Vehicle Security Operations Center (vSOC) services for OEMs, Tier 1 and 2 suppliers, fleets, insurers, EV charging, and mobility IoT operators. Upstream publishes no public developer portal or API; the platform is sold as enterprise SaaS with demo-based onboarding.
 image: https://upstream.auto/wp-content/uploads/2024/06/Untitled-design-14.png
@@ -104,13 +138,24 @@ network: true
 overview: 'Upstream Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Automotive, and Connected Vehicles.
 
 
-  Upstream Security''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 14
+  Upstream Security''s developer surface includes engineering blog, support, and 16 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 20.0
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 20.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.3
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -118,13 +163,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 20.0
+    operational_transparency: 9.5
+  previous_composite: 22.3
   provenance:
     conformance: first-party
   regulatory:
@@ -137,8 +182,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

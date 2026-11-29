@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 asyncapis:
@@ -115,6 +119,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://getrepeat.io/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/repeat/terms/repeat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/repeat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/repeat/privacy/repeat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/repeat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/repeat/eligibility/repeat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/repeat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/repeat/ai-preferences/repeat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/repeat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/repeat/data-license/repeat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/repeat-data-license.yml
 created: '2026-07-17'
 description: 'Repeat is a lifecycle and retention marketing platform for consumer packaged goods (CPG) and e-commerce brands, now operated as a product of Stamped. It connects to a brand''s Shopify store to ingest historical and incoming orders, predicts replenishment and reorder "Moments" for each customer, and automates personalized post-purchase campaigns across email, SMS, and direct mail. Repeat surfaces product predictions as reusable components inside Klaviyo, Postscript, and Attentive flows, and generates events that enrich customer profiles for segmentation and personalization. Founded in 2018 in Venice, California by Kim Stiefel and Sarah Wissel and backed by Battery Ventures and Techstars, Repeat is documented through a customer-facing Help Center rather than a public developer API or portal. It publishes no OpenAPI, GraphQL schema or developer console, but it does document a real integration surface in detail: five named lifecycle "Moment" events with typed payloads, a set of
   customer profile properties written into Klaviyo, and a parameterized hosted Personalized Cart URL that carries the reorder experience into email, SMS and printed QR codes.'
@@ -130,7 +159,7 @@ overview: 'Repeat is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The Repeat catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Repeat''s developer surface includes documentation, support, pricing, engineering blog, and 12 more developer resources.'
+  Repeat''s developer surface includes documentation, support, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Repeat Plans Pricing
   plan_count: 2
@@ -142,9 +171,20 @@ rate_limits:
   slug: repeat-rate-limits
 score:
   band: thin
-  composite: 28.9
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 30.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.02
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -152,21 +192,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 16.7
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 28.9
+  previous_composite: 29.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

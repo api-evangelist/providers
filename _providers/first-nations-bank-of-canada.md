@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,21 @@ common:
   title: ''
   type: Regulatory
   url: https://www.fnbc.ca/about/regulatory/regulatory-and-CDIC
+- group: commercial
+  href: https://artifacts.apis.io/first-nations-bank-of-canada/terms/first-nations-bank-of-canada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/first-nations-bank-of-canada-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/first-nations-bank-of-canada/privacy/first-nations-bank-of-canada-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/first-nations-bank-of-canada-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/first-nations-bank-of-canada/eligibility/first-nations-bank-of-canada-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/first-nations-bank-of-canada-eligibility.yml
 created: '2026-07-23'
 description: 'First Nations Bank of Canada (FNBC) is a Schedule I federally regulated chartered bank under the Bank Act, chartered on 19 November 1996 and headquartered in Saskatoon, Saskatchewan. It is the first Canadian chartered bank to be independently controlled by Indigenous shareholders — roughly 88% Indigenous owned and controlled by 78 Indigenous shareholder groups from Nunavut, Northwest Territories, Yukon, Saskatchewan, Manitoba, Alberta and Quebec — and focuses on serving the Indigenous marketplace, with over 90% of its loans going directly to Indigenous communities, many of its branches on reserve, and CDIC-insured deposits. On the open-finance and API front, FNBC runs no first-party developer portal and publishes no public API: probes of developer.fnbc.ca, api.fnbc.ca and developers.fnbc.ca all fail to resolve, and the fnbc.ca site exposes only retail online-banking and a mobile app, not a documented API surface. Canada''s federal Consumer-Driven Banking framework (legislated
   via Budget 2024 / Fall Economic Statement 2024, with FCAC as overseer) is not yet operational, so third-party access to FNBC account data today is voluntary and effectively aggregator-mediated (Flinks, Plaid and similar), not a first-party open-banking API.'
@@ -94,13 +113,24 @@ network: true
 overview: 'First Nations Bank of Canada is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, Canada, Schedule I Bank, and Indigenous.
 
 
-  First Nations Bank of Canada''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 9
+  First Nations Bank of Canada''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 9.1
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.67
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -121,15 +151,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.1
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,7 +169,7 @@ score:
 screenshot: https://apis.io/screenshots/first-nations-bank-of-canada/first-nations-bank-of-canada-2026-07-25T214606.png
 security:
 - kind: domain-security
-  name: First Nations Bank Of Canada Domain Security
+  name: First Nations Bank of Canada Domain Security
   slug: first-nations-bank-of-canada-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: first-nations-bank-of-canada

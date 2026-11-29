@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 66.3
-  scored_at: '2026-11-06'
+  score: 62.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 41
-  human_in_the_loop: 1
+- acting_count: 55
+  human_in_the_loop: 2
   name: Boom Ai Agentic Access
-  operation_count: 80
+  operation_count: 117
   slug: boom-ai-agentic-access
-  summary_line: 80 operations · 41 acting · 1 human-in-the-loop
+  summary_line: 117 operations · 55 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://dev.useboom.ai
@@ -301,21 +305,77 @@ apis:
   baseurl_source: declared
   description: The CDP Sensitive fields API from Boom Ai — 1 operation(s) for cdp sensitive fields.
   name: Boom Ai CDP Sensitive fields API
+  phrasing_intents:
+  - id: cdp_sensitive_fields_get
+    intent: List sensitive fields
+    question: Which contact, People and custom object fields are marked sensitive?
+  - id: cdp_sensitive_fields_set
+    intent: Mark fields sensitive
+    question: How do I mark a People attribute as sensitive?
+  phrasing_ops: 2
   slug: boom-ai-cdp-sensitive-fields-api
 - baseURL: https://dev.useboom.ai
   baseurl_source: declared
   description: The Email templates API from Boom Ai — 3 operation(s) for email templates.
   name: Boom Ai Email templates API
+  phrasing_intents:
+  - id: email_templates_list
+    intent: List email templates
+    question: Which email templates are available to my journeys?
+  - id: email_templates_create
+    intent: Create an email template
+    question: How do I create a new email template from a block document?
+  - id: email_templates_get
+    intent: Get an email template
+    question: What does a specific email template contain?
+  - id: email_templates_update
+    intent: Update or publish an email template
+    question: How do I publish an email template so journeys can send it?
+  - id: email_templates_preview
+    intent: Preview an email template
+    question: What would a recipient actually see when an email template is sent?
+  phrasing_ops: 5
   slug: boom-ai-email-templates-api
 - baseURL: https://dev.useboom.ai
   baseurl_source: declared
   description: The Lead Capture API from Boom Ai — 7 operation(s) for lead capture.
   name: Boom Ai Lead Capture API
+  phrasing_intents:
+  - id: lead_capture_embedded_forms_list
+    intent: List embedded forms
+    question: Which embedded forms have I built for my website?
+  - id: lead_capture_embedded_forms_create
+    intent: Create a lead-capture form
+    question: Can I create a new embedded lead-capture form?
+  - id: lead_capture_embedded_forms_get
+    intent: Get an embedded form
+    question: What does the draft of an embedded form look like?
+  - id: lead_capture_embedded_forms_update
+    intent: Edit an embedded form's draft
+    question: How do I change the questions on an embedded form?
+  - id: lead_capture_embedded_forms_publish
+    intent: Publish an embedded form
+    question: How do I make an embedded form live for visitors?
+  - id: lead_capture_form_responses_list
+    intent: List responses to an embedded form
+    question: What have visitors answered on an embedded form?
+  - id: lead_capture_forms_list
+    intent: List Lead Capture pop-ups
+    question: Which pop-up forms are live on my site?
+  - id: lead_capture_forms_create
+    intent: Create a Lead Capture pop-up
+    question: How do I create a pop-up that asks visitors for their email?
+  phrasing_ops: 11
   slug: boom-ai-lead-capture-api
 - baseURL: https://dev.useboom.ai
   baseurl_source: declared
   description: The Message logs API from Boom Ai — 1 operation(s) for message logs.
   name: Boom Ai Message logs API
+  phrasing_intents:
+  - id: message_logs_list
+    intent: List message delivery logs
+    question: Did the message I sent to a contact actually get delivered?
+  phrasing_ops: 1
   slug: boom-ai-message-logs-api
 artifact_total: 51
 asyncapis:
@@ -426,11 +486,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://drive.google.com/file/d/1ITWbsA8ZmyhinJYYr4ezRdhNe-MWQBC_/view
-- group: docs
-  href: https://artifacts.apis.io/boom-ai/openapi/_original/boom-ai-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/boom-ai-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/boom-ai/mcp/boom-ai-mcp.yml
   title: ''
@@ -552,6 +607,31 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/BOOM-TML/skills
+- group: commercial
+  href: https://artifacts.apis.io/boom-ai/terms/boom-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boom-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boom-ai/privacy/boom-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boom-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boom-ai/compliance/boom-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/boom-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/boom-ai/eligibility/boom-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boom-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/boom-ai/data-license/boom-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boom-ai-data-license.yml
 created: '2026-07-17'
 description: Boom AI (useboom.ai) is a Y Combinator-backed (Fall 2025) San Francisco company building "an AI workforce for your customers" — autonomous agents that hold real, multi-turn conversations over SMS, email, WhatsApp, and phone in 50+ languages to run collections and payment recovery, churn recovery, retention monitoring, customer onboarding, sales qualification, and market research for e-commerce and B2B brands. Boom exposes one uniform public REST API — and a hosted MCP server over the same capabilities — covering a customer data platform (people, custom objects, behavioral events, relationships, sources), segments, initiatives and participants, and journey authoring. Authentication is a Bearer organization API key (boom_org_...); the API uses cursor pagination, 1,000 requests/minute rate limits with X-RateLimit-*/Retry-After signaling, and idempotent upsert plus up-to-1000-record batch endpoints.
 finops:
@@ -572,13 +652,13 @@ modified: '2026-08-13'
 name: Boom Ai
 nav: Providers
 network: true
-overview: 'Boom Ai publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including CDP Custom Objects API, CDP Events API, CDP People API, and 12 more. Tagged areas include Company, Artificial Intelligence, Conversational AI, Customer Engagement, and Customer Data Platform.
+overview: 'Boom Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including CDP Custom Objects API, CDP Events API, CDP People API, and 12 more. Tagged areas include Company, Artificial Intelligence, Conversational AI, Customer Engagement, and Customer Data Platform.
 
 
   The Boom Ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Boom Ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Boom Ai''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: Boom Ai Plans Pricing
   plan_count: 10
@@ -586,7 +666,7 @@ plans:
 - name: Boom Ai Price Estimates
   plan_count: 0
   slug: boom-ai-price-estimates
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Boom Ai Rate Limits
@@ -611,23 +691,40 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.5
+  composite: 79.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 20.4
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 68.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.08
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 59.9
+    contract_quality: 61.8
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 78.7
+    operational_transparency: 57.1
+  previous_composite: 79.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -643,9 +740,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

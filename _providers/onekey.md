@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -154,6 +158,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/onekey-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/onekey/terms/onekey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onekey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onekey/privacy/onekey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onekey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onekey/compliance/onekey-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onekey-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onekey/eligibility/onekey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onekey-eligibility.yml
 created: '2026-07-17'
 description: OneKey is a self-custody crypto wallet company — "Self Custody. Open Source. Fully Onchain." It builds open-source hardware wallets (OneKey Pro, Classic 1S, Classic 1S Pure, Lite) and cross-platform software wallets for macOS, Windows, Linux, iOS, Android, and Chrome, secured by an EAL6+ secure element and ISO/IEC 27001-certified operations. Its developer surface is the open-source Hardware JS SDK (@onekeyfe on npm) over WebUSB / BLE transports, an injected EIP-1193 dApp provider, air-gap QR signing for Bitcoin, Ethereum/EVM, Solana, and Tron, and the private-beta Agent Wallet that exposes wallet, swap, market, and safety skills to AI agents while keeping user control. Backed by Coinbase Ventures, Dragonfly, Ribbit Capital, and YZi Labs.
 image: https://asset.onekey.so/portal/fc96b6b84ff4450d3b5c878e93f2f54da310ab76/og/og5.jpg
@@ -165,13 +189,24 @@ network: true
 overview: 'OneKey is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Hardware Wallet, Wallets, and Self-Custody.
 
 
-  OneKey''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 19 more developer resources.'
-random_paper: 3
+  OneKey''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 23 more developer resources.'
+random_paper: 1
 score:
   band: thin
-  composite: 26.5
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 28.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.8
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -179,13 +214,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 48.2
-    operational_transparency: 39.5
-  previous_composite: 26.5
+    discoverability: 55.4
+    operational_transparency: 38.1
+  previous_composite: 28.8
   provenance:
     conformance: first-party
   regulatory:
@@ -194,8 +229,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,11 +239,11 @@ score:
 screenshot: https://apis.io/screenshots/onekey/onekey-2026-08-07T190334.png
 security:
 - kind: domain-security
-  name: Onekey Domain Security
+  name: OneKey Domain Security
   slug: onekey-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Onekey Vulnerability Disclosure
+  name: OneKey Vulnerability Disclosure
   slug: onekey-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: onekey

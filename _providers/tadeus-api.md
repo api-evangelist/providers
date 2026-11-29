@@ -12,7 +12,7 @@ access_model:
   trial: true
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.tadeus.net/api/integration/v1
@@ -224,12 +228,27 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tadeus-api-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tadeus-api/terms/tadeus-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tadeus-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tadeus-api/privacy/tadeus-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tadeus-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tadeus-api/eligibility/tadeus-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tadeus-api-eligibility.yml
 created: '2026-07-06'
 description: 'Tadeus is an AI voice agent platform for workforce platforms: one agent holds real, adaptive voice conversations with every employee at scale, in their own language, and returns structured, timestamped records to the HCM, payroll, scheduling and compliance systems people already use. It works from the transcript rather than the audio and reports comprehension and engagement signals about responses rather than inferring emotion, which is the position its published EU AI Act documentation rests on. The public Integration API is a 47-operation REST surface for creating interview templates and campaigns, inviting participants individually or in bulk, creating anonymous sessions, and retrieving transcripts, structured results with per-response quality signals, and cross-session AI insights. Tadeus went generally available on 14 July 2026 and also ships a hosted, first-party MCP server so agents can commission interviews and query results as tool calls.'
 finops:
 - has_sources: true
   method: derived
-  name: Tadeus Api Finops
+  name: Tadeus API Finops
   primary_unit: subscription
   service_category: ''
   slug: tadeus-api-finops
@@ -244,24 +263,24 @@ modified: '2026-08-11'
 name: Tadeus API
 nav: Providers
 network: true
-overview: 'Tadeus API publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attempts API, Billing API, Campaigns API, and 6 more. Tagged areas include Voice AI, Research, Interviews, Workforce, and Human Resources.
+overview: 'Tadeus API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Attempts API, Billing API, Campaigns API, and 6 more. Tagged areas include Voice AI, Research, Interviews, Workforce, and Human Resources.
 
 
   The Tadeus API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tadeus API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Tadeus API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
 plans:
-- name: Tadeus Api Plans Pricing
+- name: Tadeus API Plans Pricing
   plan_count: 3
   slug: tadeus-api-plans-pricing
-- name: Tadeus Api Price Estimates
+- name: Tadeus API Price Estimates
   plan_count: 0
   slug: tadeus-api-price-estimates
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Tadeus Api Rate Limits
+  name: Tadeus API Rate Limits
   slug: tadeus-api-rate-limits
 rules:
 - authorship: generated
@@ -278,23 +297,40 @@ rules:
   slug: tadeus-api-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 18.8
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.66
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 88.2
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 47.6
+    contract_quality: 51.9
     developer_ergonomics: 49.4
-    discoverability: 70.0
+    discoverability: 76.7
     operational_transparency: 0.0
-  previous_composite: 50.0
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     contracts:
@@ -309,9 +345,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,19 +355,19 @@ score:
 screenshot: https://apis.io/screenshots/tadeus-api/tadeus-api-2026-08-17T082242.png
 security:
 - kind: authentication
-  name: Tadeus Api Authentication
+  name: Tadeus API Authentication
   slug: tadeus-api-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Tadeus Api Domain Security
+  name: Tadeus API Domain Security
   slug: tadeus-api-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Tadeus Api Vulnerability Disclosure
+  name: Tadeus API Vulnerability Disclosure
   slug: tadeus-api-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Tadeus Api Trust Center
+  name: Tadeus API Trust Center
   slug: tadeus-api-trust-center
   summary_line: count, audited, claimed, note
 skill_count: 3

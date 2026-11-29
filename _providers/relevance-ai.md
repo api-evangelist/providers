@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.4
-  scored_at: '2026-11-06'
+  score: 64.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: First-party hosted MCP server exposing a Relevance AI project's agents, tools, workforces, knowledge tables, evals, analytics, folders and triggers to any MCP-compatible client (Claude, ChatGPT, Curso
@@ -974,13 +978,43 @@ common:
   title: ''
   type: Contact
   url: mailto:support@relevanceai.com
+- group: commercial
+  href: https://artifacts.apis.io/relevance-ai/terms/relevance-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/relevance-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/relevance-ai/privacy/relevance-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/relevance-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/relevance-ai/compliance/relevance-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/relevance-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/relevance-ai/eligibility/relevance-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/relevance-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/relevance-ai/ai-preferences/relevance-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/relevance-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/relevance-ai/data-license/relevance-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/relevance-ai-data-license.yml
 created: '2026-03-27'
 description: 'Relevance AI is an agent platform for building, testing and running specialist AI agents and multi-agent "workforces" — teams of agents that coordinate on a shared goal. Domain experts build agents in a no-code visual builder, hold them to pass/fail quality bars with a built-in evals system, and connect them to 1,000+ integrations across sales, marketing, customer success, operations and HR. Developers reach the same platform three ways: a 566-operation REST API served from regional hosts in the US, EU and Australia; a first-party JavaScript/TypeScript SDK on npm and JSR; and a hosted, OAuth-protected MCP server at mcp.relevanceai.com that exposes agents, tools, workforces, knowledge tables, evals and analytics to any MCP client. Enterprise governance covers RBAC, human-in-the-loop approvals, SSO/SAML, PII masking, version control with rollback, multi-region data residency, and OpenTelemetry audit-log and trace streaming to the customer''s own S3 bucket. Operated by OnSearch
   Pty Ltd T/A Relevance AI; SOC 2 Type II and GDPR compliant.'
 finops:
 - has_sources: true
   method: derived
-  name: Relevance Ai Finops
+  name: Relevance AI Finops
   primary_unit: subscription
   service_category: ''
   slug: relevance-ai-finops
@@ -995,21 +1029,21 @@ modified: '2026-08-29'
 name: Relevance AI
 nav: Providers
 network: true
-overview: 'Relevance AI publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Debug Configs API, Agent Runtime Events API, Agents API, and 29 more. Tagged areas include AI Agents, AI Automation, Multi-Agent Systems, Agent Platform, and MCP.
+overview: 'Relevance AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Agent Debug Configs API, Agent Runtime Events API, Agents API, and 29 more. Tagged areas include AI Agents, AI Automation, Multi-Agent Systems, Agent Platform, and MCP.
 
 
   The Relevance AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Relevance AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Relevance AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
-- name: Relevance Ai Plans Pricing
+- name: Relevance AI Plans Pricing
   plan_count: 4
   slug: relevance-ai-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 10
-  name: Relevance Ai Rate Limits
+  name: Relevance AI Rate Limits
   slug: relevance-ai-rate-limits
 rules:
 - authorship: generated
@@ -1025,29 +1059,46 @@ rules:
     warn: 6
   slug: relevance-ai-rules
 scopes:
-- name: Relevance Ai Scopes
+- name: Relevance AI Scopes
   scope_count: 0
   slug: relevance-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 81.4
+  composite: 81.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 69.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.94
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 57.3
+    contract_quality: 62.6
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 80.2
+    operational_transparency: 66.7
+  previous_composite: 81.9
   provenance:
     conformance: first-party
     contracts:
@@ -1066,9 +1117,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1076,15 +1127,15 @@ score:
 screenshot: https://apis.io/screenshots/relevance-ai/relevance-ai-2026-06-20T192832.png
 security:
 - kind: authentication
-  name: Relevance Ai Authentication
+  name: Relevance AI Authentication
   slug: relevance-ai-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Relevance Ai Domain Security
+  name: Relevance AI Domain Security
   slug: relevance-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Relevance Ai Trust Center
+  name: Relevance AI Trust Center
   slug: relevance-ai-trust-center
   summary_line: SOC 2 Type II, GDPR
 skill_count: 11

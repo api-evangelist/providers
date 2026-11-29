@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
-  human_in_the_loop: 4
-  name: Canlicapital Com Agentic Access
-  operation_count: 40
+- acting_count: 2
+  human_in_the_loop: 1
+  name: canlicapital-com Agentic Access
+  operation_count: 20
   slug: canlicapital-com-agentic-access
-  summary_line: 40 operations · 22 acting · 4 human-in-the-loop
+  summary_line: 20 operations · 2 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: A static, cacheable read API over a paper‑traded systematic record.
@@ -52,6 +56,7 @@ apis:
   slug: canli-capital-public-read-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Chain API from canlicapital-com — 1 operation(s) for chain.
   name: canlicapital-com Chain API
   slug: canlicapital-com-chain-api
@@ -67,36 +72,47 @@ apis:
   slug: canlicapital-com-receipts-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Record API from canlicapital-com — 1 operation(s) for record.
   name: canlicapital-com Record API
   slug: canlicapital-com-record-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Research API from canlicapital-com — 1 operation(s) for research.
   name: canlicapital-com Research API
   slug: canlicapital-com-research-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Sleeves API from canlicapital-com — 1 operation(s) for sleeves.
   name: canlicapital-com Sleeves API
   slug: canlicapital-com-sleeves-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from canlicapital-com — 1 operation(s) for status.
   name: canlicapital-com Status API
   slug: canlicapital-com-status-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Trials API from canlicapital-com — 1 operation(s) for trials.
   name: canlicapital-com Trials API
   slug: canlicapital-com-trials-api
 - baseURL: https://canlicapital.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Validate API from canlicapital-com — 10 operation(s) for validate.
   name: canlicapital-com Validate API
   slug: canlicapital-com-validate-api
 artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/canlicapital-com/mcp/canlicapital-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/canlicapital-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/canlicapital-com/agentic-access/canlicapital-com-agentic-access.yml
   title: ''
@@ -210,14 +226,14 @@ modified: '2026-10-29'
 name: canlicapital-com
 nav: Providers
 network: true
-overview: 'canlicapital-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chain API, Keys API, Receipts API, and 7 more. Tagged areas include Finance, Data, Artificial Intelligence, QuantitativeTools, and Developer API.
+overview: 'canlicapital-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Chain API, Keys API, Receipts API, and 7 more. Tagged areas include Finance, Data, Artificial Intelligence, Quantitative Tools, and Developer API.
 
 
   The canlicapital-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  canlicapital-com''s developer surface includes changelog, authentication, documentation, API reference, and 17 more developer resources.'
-random_paper: 9
+  canlicapital-com''s developer surface includes changelog, authentication, documentation, API reference, and 18 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -233,29 +249,46 @@ rules:
   slug: canlicapital-com-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 22.0
-    discoverability: 73.2
-    operational_transparency: 13.2
+    contract_quality: 57.2
+    developer_ergonomics: 30.4
+    discoverability: 85.0
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.3
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,7 +297,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 9
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -272,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -281,15 +314,15 @@ score:
 screenshot: https://apis.io/screenshots/canlicapital-com/canlicapital-com-2026-11-03T123127.png
 security:
 - kind: authentication
-  name: Canlicapital Com Authentication
+  name: canlicapital-com Authentication
   slug: canlicapital-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Canlicapital Com Domain Security
+  name: canlicapital-com Domain Security
   slug: canlicapital-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Canlicapital Com Vulnerability Disclosure
+  name: canlicapital-com Vulnerability Disclosure
   slug: canlicapital-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -301,7 +334,7 @@ tags:
 - Finance
 - Data
 - Artificial Intelligence
-- QuantitativeTools
+- Quantitative Tools
 - Developer API
 website: https://canlicapital.com/
 ---

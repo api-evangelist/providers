@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 117
   human_in_the_loop: 2
@@ -358,6 +362,11 @@ common:
   title: ''
   type: Website
   url: https://www.forwardnetworks.com/
+- group: other
+  href: https://artifacts.apis.io/forward-networks/privacy/forward-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forward-networks-privacy-policy.yml
 created: '2026-07-17'
 description: Forward Networks builds network digital-twin software (Forward Enterprise) that creates a mathematically accurate, vendor-agnostic model of large hybrid and multi-cloud networks. Networking, security, cloud, and compliance teams use it to verify network behavior before and after changes, trace packet paths, run automated policy checks, analyze CVE/vulnerability exposure, and query the network as structured data through the Network Query Engine (NQE). The Forward Enterprise Complete API is an OpenAPI 3.2.0 surface of 189 operations across 108 paths — covering Networks, Snapshots, Checks, Path Search, NQE, Vulnerability Analysis, and system administration — secured with HTTP Basic authentication and complemented by a Go client, a Terraform provider, and an open-source MCP server.
 finops:
@@ -378,18 +387,18 @@ modified: '2026-10-06'
 name: Forward Networks
 nav: Providers
 network: true
-overview: 'Forward Networks publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aliases API, Checks API, Classic Devices API, and 17 more. Tagged areas include Company, Networks, Network Automation, Network Digital Twin, and Network Security.
+overview: 'Forward Networks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Aliases API, Checks API, Classic Devices API, and 17 more. Tagged areas include Company, Networks, Network Automation, Network Digital Twin, and Network Security.
 
 
   The Forward Networks catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Forward Networks'' developer surface includes documentation, authentication, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Forward Networks'' developer surface includes documentation, authentication, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Forward Networks Plans Pricing
   plan_count: 0
   slug: forward-networks-plans-pricing
-random_paper: 15
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -405,9 +414,26 @@ rules:
   slug: forward-networks-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 41.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.87
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -415,13 +441,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 45.6
+    contract_quality: 56.5
     developer_ergonomics: 39.9
     discoverability: 71.7
-    operational_transparency: 7.9
-  previous_composite: 44.9
+    operational_transparency: 9.5
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -438,8 +464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

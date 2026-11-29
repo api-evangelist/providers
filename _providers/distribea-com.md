@@ -19,16 +19,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 54.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Distribea Com Agentic Access
+  name: Distribea Agentic Access
   operation_count: 9
   slug: distribea-com-agentic-access
   summary_line: 9 operations · 4 acting
@@ -69,7 +73,7 @@ apis:
   description: Generation models, settings and prices. Public.
   name: Distribea Models API
   slug: distribea-com-models-api
-artifact_total: 18
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/distribea-com/agentic-access/distribea-com-agentic-access.yml
@@ -191,8 +195,19 @@ common:
   url: https://distribea.com/
 created: '2026-11-05'
 description: Distribua is an AI‑powered video creation platform that lets creators turn ideas into finished videos. It offers motion‑control AI to replace people in clips, a royalty‑free library of music, sound effects and stock footage, and subscription plans starting at €19.99 per month. The service aims to simplify video production for marketers, influencers and small businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: Distribea Finops
+  primary_unit: seat
+  service_category: ''
+  slug: distribea-com-finops
+  template: false
 image: https://distribea.com/og/home-motion-control.jpg
 json_schemas:
+- name: Account
+  property_count: 6
+  slug: distribea-com-account
 - name: ApiIndex
   property_count: 8
   slug: distribea-com-api-index
@@ -221,7 +236,7 @@ modified: '2026-11-05'
 name: Distribea
 nav: Providers
 network: true
-overview: 'Distribea publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Catalog API, Generation API, and 1 more. Tagged areas include Artificial Intelligence, Video, Media, Software-as-a-Service, and Platform.
+overview: 'Distribea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Catalog API, Generation API, and 1 more. Tagged areas include Artificial Intelligence, Video, Media, Software-as-a-Service, and Platform.
 
 
   The Distribea catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -229,10 +244,10 @@ overview: 'Distribea publishes 4 API contracts indexed on the [APIs.io](https://
 
   Distribea''s developer surface includes pricing, engineering blog, API reference, authentication, and 21 more developer resources.'
 plans:
-- name: Distribea Com Plans Pricing
+- name: Distribea Plans Pricing
   plan_count: 4
   slug: distribea-com-plans-pricing
-random_paper: 19
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -248,21 +263,46 @@ rules:
   slug: distribea-com-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.78
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.8
+    artifact_dirs: 29
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 67.9
+    contract_quality: 76.0
     developer_ergonomics: 23.2
-    discoverability: 66.1
-    operational_transparency: 10.5
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,23 +319,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Distribea Com Authentication
+  name: Distribea Authentication
   slug: distribea-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Distribea Com Domain Security
+  name: Distribea Domain Security
   slug: distribea-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Distribea Com Vulnerability Disclosure
+  name: Distribea Vulnerability Disclosure
   slug: distribea-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

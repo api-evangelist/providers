@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Therabody's agent-facing commerce server, implementing the Universal Commerce Protocol (UCP) shopping service over MCP on the Therabody storefront host. Anonymous tools/list returns 13 tools with full
@@ -146,6 +150,26 @@ common:
   title: ''
   type: GraphQL
   url: graphql/therabody-storefront.graphql
+- group: commercial
+  href: https://artifacts.apis.io/therabody/terms/therabody-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/therabody-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/therabody/privacy/therabody-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/therabody-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/therabody/eligibility/therabody-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/therabody-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/therabody/ai-preferences/therabody-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/therabody-ai-preferences.yml
 created: '2026-08-05'
 description: 'Therabody is a Los Angeles-based wellness technology company founded in 2016 by Dr. Jason Wersland, best known for inventing the Theragun percussive therapy device. Its product ecosystem spans percussive therapy (Theragun), pneumatic compression (RecoveryAir), electrical stimulation (PowerDot), vibration therapy (Wave) and the Therabody companion app. Therabody publishes no traditional developer program, but its direct-to-consumer storefront at therabody.com runs on Shopify and exposes a substantial machine-readable commerce surface: an open Storefront GraphQL API, a Universal Commerce Protocol (UCP) MCP server for agent-driven catalog search, cart and checkout, a customer-account MCP server for order status and returns, OAuth 2.0 / OpenID Connect discovery, and published agent instructions at /llms.txt and /agents.md.'
 image: https://www.therabody.com/cdn/shop/files/theragun-social-media.jpg?v=1742212493
@@ -161,8 +185,8 @@ network: true
 overview: 'Therabody is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wellness, Health, Consumer Products, and E-Commerce.
 
 
-  Therabody''s developer surface includes engineering blog, support, signup flow, authentication, and 16 more developer resources.'
-random_paper: 2
+  Therabody''s developer surface includes engineering blog, support, signup flow, authentication, and 20 more developer resources.'
+random_paper: 0
 scopes:
 - name: Therabody Scopes
   scope_count: 4
@@ -170,9 +194,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 25.0
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 23.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.85
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -180,9 +215,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
-    contract_quality: 9.3
+    contract_quality: 10.7
     developer_ergonomics: 20.8
     discoverability: 80.0
     operational_transparency: 0.0
@@ -193,7 +228,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.0
+  previous_composite: 25.9
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -203,9 +238,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

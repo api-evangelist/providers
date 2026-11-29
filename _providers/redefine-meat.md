@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Two live Model Context Protocol endpoints served from the same WordPress installation and advertised through RFC 9728 OAuth 2.0 Protected Resource Metadata. Both are OAuth-gated - an anonymous tools/l
@@ -173,6 +178,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/redefine-meat/terms/redefine-meat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redefine-meat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/redefine-meat/privacy/redefine-meat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redefine-meat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/redefine-meat/eligibility/redefine-meat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/redefine-meat-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/redefine-meat/data-license/redefine-meat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redefine-meat-data-license.yml
 created: '2026-08-05'
 description: 'Redefine Meat is an Israeli food-technology company, founded in 2018, that manufactures plant-based whole-cut meat alternatives it markets as New-Meat, using proprietary industrial 3D printing together with plant-protein formulations it calls Alt-Muscle, Alt-Fat and Alt-Blood. Its range spans steaks, burgers, shawarma, beef mince, lamb kofta, pulled beef and bratwurst across consumer (B2C) and foodservice (B2B / PRO) lines, sold through restaurants, hotels, caterers and retail in the United Kingdom, Germany, the Netherlands, France and Israel. Redefine Meat operates no developer program, but its own website at www.redefinemeat.com runs on WordPress and WooCommerce and exposes a genuinely public, machine-readable API surface: a WordPress REST API discovery index advertising 845 routes across 30 namespaces, an anonymously readable WooCommerce Store API for products, categories and cart, and two OAuth-gated Model Context Protocol endpoints advertised through RFC 8414 and RFC 9728
   well-known metadata.'
@@ -192,8 +217,8 @@ overview: 'Redefine Meat publishes 2 API contracts indexed on the [APIs.io](http
   The Redefine Meat catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Redefine Meat''s developer surface includes support, FAQ, engineering blog, authentication, and 22 more developer resources.'
-random_paper: 6
+  Redefine Meat''s developer surface includes support, FAQ, engineering blog, authentication, and 26 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -214,28 +239,45 @@ scopes:
   summary_line: 1 scope · authorizationCode/refreshToken
 score:
   band: thin
-  composite: 31.2
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.73
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
     contract_quality: 39.0
-    developer_ergonomics: 25.6
-    discoverability: 60.8
+    developer_ergonomics: 30.4
+    discoverability: 68.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 28.9
+  previous_composite: 33.7
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -245,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

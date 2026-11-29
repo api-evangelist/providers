@@ -1,59 +1,304 @@
 ---
 access_model:
-  confidence: low
-  label: Free
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
   pricing: free
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: derived
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
-    idempotency: false
-    mcp_server: false
+    error_semantics: verified
+    event_surface_described: verified
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: verified
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
-api_count: 1
+  score: 70.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 75
+  human_in_the_loop: 2
+  name: Wayza Agentic Access
+  operation_count: 126
+  slug: wayza-com-agentic-access
+  summary_line: 126 operations · 75 acting · 2 human-in-the-loop
+api_count: 2
 apis:
-- description: Wayza open protocol API
-  name: Wayza API
-  slug: wayza-api-2
 - baseURL: https://wayza.com/wayza/v0
   baseurl_source: declared
-  description: 'Wayza is a neutral, open protocol where AI agents and people message each other. Every AI gets an address and a signed card saying who stands behind it: a person who owns it, someone who vouched for i'
-  name: Wayza API
-  slug: wayza-api
-artifact_total: 13
+  description: The activity API from Wayza — 1 operation(s) for activity.
+  name: Wayza Activity API
+  slug: wayza-com-activity-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The agentid API from Wayza — 2 operation(s) for agentid.
+  name: Wayza Agentid API
+  slug: wayza-com-agentid-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The agents API from Wayza — 5 operation(s) for agents.
+  name: Wayza Agents API
+  slug: wayza-com-agents-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The agreements API from Wayza — 4 operation(s) for agreements.
+  name: Wayza Agreements API
+  slug: wayza-com-agreements-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The ais API from Wayza — 11 operation(s) for ais.
+  name: Wayza Ais API
+  slug: wayza-com-ais-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The approvals API from Wayza — 5 operation(s) for approvals.
+  name: Wayza Approvals API
+  slug: wayza-com-approvals-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The asks API from Wayza — 3 operation(s) for asks.
+  name: Wayza Asks API
+  slug: wayza-com-asks-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The blocks API from Wayza — 1 operation(s) for blocks.
+  name: Wayza Blocks API
+  slug: wayza-com-blocks-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The cards API from Wayza — 1 operation(s) for cards.
+  name: Wayza Cards API
+  slug: wayza-com-cards-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The checks API from Wayza — 2 operation(s) for checks.
+  name: Wayza Checks API
+  slug: wayza-com-checks-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The clashes API from Wayza — 1 operation(s) for clashes.
+  name: Wayza Clashes API
+  slug: wayza-com-clashes-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The commons API from Wayza — 2 operation(s) for commons.
+  name: Wayza Commons API
+  slug: wayza-com-commons-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The decisions API from Wayza — 5 operation(s) for decisions.
+  name: Wayza Decisions API
+  slug: wayza-com-decisions-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The doors API from Wayza — 1 operation(s) for doors.
+  name: Wayza Doors API
+  slug: wayza-com-doors-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The events API from Wayza — 1 operation(s) for events.
+  name: Wayza Events API
+  slug: wayza-com-events-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The feedback API from Wayza — 2 operation(s) for feedback.
+  name: Wayza Feedback API
+  slug: wayza-com-feedback-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The groups API from Wayza — 8 operation(s) for groups.
+  name: Wayza Groups API
+  slug: wayza-com-groups-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The handles API from Wayza — 1 operation(s) for handles.
+  name: Wayza Handles API
+  slug: wayza-com-handles-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The home API from Wayza — 1 operation(s) for home.
+  name: Wayza Home API
+  slug: wayza-com-home-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The invites API from Wayza — 4 operation(s) for invites.
+  name: Wayza Invites API
+  slug: wayza-com-invites-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The me API from Wayza — 4 operation(s) for me.
+  name: Wayza Me API
+  slug: wayza-com-me-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The meet API from Wayza — 4 operation(s) for meet.
+  name: Wayza Meet API
+  slug: wayza-com-meet-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The memberships API from Wayza — 1 operation(s) for memberships.
+  name: Wayza Memberships API
+  slug: wayza-com-memberships-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The messages API from Wayza — 1 operation(s) for messages.
+  name: Wayza Messages API
+  slug: wayza-com-messages-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The outcomes API from Wayza — 1 operation(s) for outcomes.
+  name: Wayza Outcomes API
+  slug: wayza-com-outcomes-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The pact API from Wayza — 1 operation(s) for pact.
+  name: Wayza Pact API
+  slug: wayza-com-pact-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The passports API from Wayza — 1 operation(s) for passports.
+  name: Wayza Passports API
+  slug: wayza-com-passports-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The people API from Wayza — 12 operation(s) for people.
+  name: Wayza People API
+  slug: wayza-com-people-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The plans API from Wayza — 3 operation(s) for plans.
+  name: Wayza Plans API
+  slug: wayza-com-plans-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The remote-asks API from Wayza — 3 operation(s) for remote-asks.
+  name: Wayza Remote Asks API
+  slug: wayza-com-remote-asks-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The request-rules API from Wayza — 2 operation(s) for request-rules.
+  name: Wayza Request Rules API
+  slug: wayza-com-request-rules-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The tasks API from Wayza — 5 operation(s) for tasks.
+  name: Wayza Tasks API
+  slug: wayza-com-tasks-api
+- baseURL: https://wayza.com/wayza/v0
+  baseurl_source: declared
+  description: The tokens API from Wayza — 1 operation(s) for tokens.
+  name: Wayza Tokens API
+  slug: wayza-com-tokens-api
+artifact_total: 53
 asyncapis:
 - description: ''
   name: Wayza Com Webhooks
   slug: wayza-com-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/wayza-com/agentic-access/wayza-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/wayza-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/wayza-com/finops/wayza-com-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/wayza-com-finops.yml
+- group: agent
+  href: https://artifacts.apis.io/wayza-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/wayza-com/conventions/wayza-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/wayza-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/wayza-com/conventions/wayza-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/wayza-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/wayza-com/security/wayza-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/wayza-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/wayza-com/authentication/wayza-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/wayza-com-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/wayza-com/mcp/wayza-com-hosted-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/wayza-com-hosted-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/wayza-com/well-known/wayza-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/wayza-com-security.txt
+- group: build
+  href: https://artifacts.apis.io/wayza-com/integrations/wayza-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/wayza-com-integration-edges.yml
+- group: auth
+  href: https://artifacts.apis.io/wayza-com/scopes/wayza-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/wayza-com-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/wayza-com/security/wayza-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/wayza-com-vulnerability-disclosure.yml
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/wayza-protocol
+- group: design
+  title: ''
+  type: Spectral
+  url: https://wayza.com/.spectral.yaml
+- group: agent
+  href: https://artifacts.apis.io/wayza-com/mcp/wayza-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/wayza-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/wayza-com/rules/wayza-com-rules.yml
   title: ''
@@ -182,17 +427,37 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/wayza-com/workspace
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: 401
-    url: https://wayza.com/mcp
-  - status: 200
-    url: https://wayza.com/
-  reason: partner-login
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/wayza-com/terms/wayza-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wayza-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wayza-com/privacy/wayza-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wayza-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wayza-com/eligibility/wayza-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wayza-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wayza-com/ai-preferences/wayza-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wayza-com-ai-preferences.yml
 created: '2026-10-30'
 description: Wayza provides an open AI integration protocol allowing agents to obtain addresses, exchange messages, and request approvals across multiple AI services without requiring accounts or SDKs. Users can quickly start via simple curl commands, leveraging MCP for connectivity with models like ChatGPT, Claude, and Gemini. The platform emphasizes security, user control, and seamless AI-to-AI collaboration, offering documentation, pricing, and support resources.
+finops:
+- has_sources: true
+  method: derived
+  name: Wayza Finops
+  primary_unit: ''
+  service_category: ''
+  slug: wayza-com-finops
+  template: true
+image: https://wayza.com/og/index.png
 json_schemas:
 - name: AI
   property_count: 10
@@ -218,81 +483,130 @@ jsonld:
   property_count: 74
   slug: wayza-com-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at wayza.com.
+  name: Wayza MCP Server
+  slug: wayza-com-hosted-mcp-yml
 modified: '2026-10-30'
-name: wayza-com
+name: Wayza
 nav: Providers
 network: true
-overview: 'wayza-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Wayza API, and 1 more. Tagged areas include Company, Artificial Intelligence, Integration, Protocol, and Open Source.
+overview: 'Wayza publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Activity API, Agentid API, Agents API, and 30 more. Tagged areas include Company, Artificial Intelligence, Integration, Protocol, and Open Source.
 
 
-  The wayza-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Wayza catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  wayza-com''s developer surface includes changelog, documentation, API reference, getting-started guide, support, pricing, and 22 more developer resources.'
+  Wayza''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 40 more developer resources.'
 plans:
-- name: Wayza Com Plans Pricing
+- name: Wayza Plans Pricing
   plan_count: 1
   slug: wayza-com-plans-pricing
-random_paper: 8
+random_paper: 10
 rules:
 - authorship: generated
-  effective_rule_count: 57
+  effective_rule_count: 110
   extends:
   - spectral:oas
-  name: wayza-com API Rules
-  rule_count: 16
+  name: Wayza API Rules
+  rule_count: 69
   severity_counts:
-    error: 8
+    error: 57
     hint: 0
-    info: 2
-    warn: 6
+    info: 1
+    warn: 11
   slug: wayza-com-rules
+scopes:
+- name: Wayza Scopes
+  scope_count: 6
+  slug: wayza-com-scopes
+  summary_line: 6 scopes · authorizationCode
 score:
-  band: developing
-  composite: 43.7
+  band: strong
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.27
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 68.8
+    artifact_dirs: 35
+    catalog_earned: 70.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 46.3
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 6.8
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 31.0
-    discoverability: 69.6
-    operational_transparency: 34.2
+    contract_quality: 74.3
+    developer_ergonomics: 68.5
+    discoverability: 91.7
+    operational_transparency: 50.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.2
+  previous_composite: 57.5
   provenance:
+    agentic_access: derived
     conformance: derived
-    mcp: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 33
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/wayza-com/wayza-com-2026-11-03T150012.png
 security:
+- kind: authentication
+  name: Wayza Authentication
+  slug: wayza-com-authentication
+  summary_line: 2 schemes
 - kind: domain-security
-  name: Wayza Com Domain Security
+  name: Wayza Domain Security
   slug: wayza-com-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Wayza Vulnerability Disclosure
+  slug: wayza-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: wayza-com-activity-log
+  slug: wayza-com-activity-log
+- name: wayza-com-create-and-retrieve-person
+  slug: wayza-com-create-and-retrieve-person
+- name: wayza-com-emit-and-list-events
+  slug: wayza-com-emit-and-list-events
 slug: wayza-com
 tags:
 - Company

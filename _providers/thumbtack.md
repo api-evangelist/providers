@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -52,53 +56,131 @@ agentic_access:
   summary_line: 21 operations · 13 acting
 api_count: 2
 apis:
-- baseURL: https://api.thumbtack.com
-  baseurl_source: declared
+- baseURL: https://pro-api.thumbtack.com
+  baseurl_source: contract
   description: The Authentication API from Thumbtack — 1 operation(s) for authentication.
   name: Thumbtack Authentication API
+  phrasing_intents:
+  - id: exchangeToken
+    intent: Exchange an authorization code for an access token
+    question: How do I turn an OAuth authorization code into an access token?
+  phrasing_ops: 1
   slug: thumbtack-authentication-api
 - baseURL: https://api.thumbtack.com
   baseurl_source: declared
   description: The Autocomplete API from Thumbtack — 1 operation(s) for autocomplete.
   name: Thumbtack Autocomplete API
+  phrasing_intents:
+  - id: getAutocomplete
+    intent: Autocomplete a search query
+    question: How do I suggest search terms as a user types?
+  phrasing_ops: 1
   slug: thumbtack-autocomplete-api
 - baseURL: https://api.thumbtack.com
   baseurl_source: declared
   description: The Categories API from Thumbtack — 2 operation(s) for categories.
   name: Thumbtack Categories API
+  phrasing_intents:
+  - id: getHomecareChecklist
+    intent: Get home care tasks and categories for a zip code
+    question: What home care tasks and categories are recommended for a zip code?
+  - id: getCategoryRecommendation
+    intent: Get recommended service categories for a zip code
+    question: Which service categories are recommended for a zip code?
+  phrasing_ops: 2
   slug: thumbtack-categories-api
-- baseURL: https://api.thumbtack.com
-  baseurl_source: declared
+- baseURL: https://pro-api.thumbtack.com
+  baseurl_source: contract
   description: The Leads API from Thumbtack — 2 operation(s) for leads.
   name: Thumbtack Leads API
+  phrasing_intents:
+  - id: receiveLead
+    intent: Receive a new lead notification
+    question: How does Thumbtack send new leads to my partner system?
+  - id: receiveLeadUpdate
+    intent: Receive a lead status update
+    question: How do I get notified when a lead's status changes?
+  phrasing_ops: 2
   slug: thumbtack-leads-api
-- baseURL: https://api.thumbtack.com
-  baseurl_source: declared
+- baseURL: https://pro-api.thumbtack.com
+  baseurl_source: contract
   description: The Messages API from Thumbtack — 2 operation(s) for messages.
   name: Thumbtack Messages API
+  phrasing_intents:
+  - id: sendLeadMessage
+    intent: Send a message to a customer on a lead
+    question: How do I reply to a customer's lead inquiry from my workflow platform?
+  - id: receiveMessage
+    intent: Receive a new message notification
+    question: How does my platform get notified when a customer messages a lead?
+  phrasing_ops: 2
   slug: thumbtack-messages-api
 - baseURL: https://api.thumbtack.com
   baseurl_source: declared
   description: The Orders API from Thumbtack — 2 operation(s) for orders.
   name: Thumbtack Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place an on-demand service order
+    question: How do I place a service request for a category in a zip code?
+  - id: listOrders
+    intent: List on-demand service orders
+    question: What on-demand service orders have been placed?
+  - id: getOrder
+    intent: Check an on-demand service order's status
+    question: Has my service order been accepted yet?
+  - id: updateOrder
+    intent: Change an on-demand service order
+    question: Can I change the category or zip code of a service order?
+  - id: cancelOrder
+    intent: Cancel an on-demand service order
+    question: Can I cancel a service order I placed?
+  phrasing_ops: 5
   slug: thumbtack-orders-api
-- baseURL: https://api.thumbtack.com
-  baseurl_source: declared
+- baseURL: https://pro-api.thumbtack.com
+  baseurl_source: contract
   description: The Pro Profiles API from Thumbtack — 4 operation(s) for pro profiles.
   name: Thumbtack Pro Profiles API
+  phrasing_intents:
+  - id: getThumbtackInfo
+    intent: Get a pro's Thumbtack profile info
+    question: What account and profile info does the connected pro have on Thumbtack?
+  - id: disconnectPartner
+    intent: Disconnect a partner integration
+    question: How do I disconnect my partner integration from a pro's Thumbtack account?
+  - id: updateServiceTargetingPreferences
+    intent: Turn lead targeting on or off for a service
+    question: How do I stop a pro from getting leads for a particular service?
+  - id: updateCategoryTargetingPreferences
+    intent: Turn lead targeting on or off for a service category
+    question: Can I stop a pro from getting leads for one category of a service?
+  phrasing_ops: 4
   slug: thumbtack-pro-profiles-api
 - baseURL: https://api.thumbtack.com
   baseurl_source: declared
   description: The Pros API from Thumbtack — 2 operation(s) for pros.
   name: Thumbtack Pros API
+  phrasing_intents:
+  - id: getPros
+    intent: Find pros by zip code or category
+    question: Which pros are available in a given zip code?
+  - id: getFilteredPros
+    intent: Find pros matching a project query
+    question: How do I find pros who match a customer's project description?
+  phrasing_ops: 2
   slug: thumbtack-pros-api
-- baseURL: https://api.thumbtack.com
-  baseurl_source: declared
+- baseURL: https://pro-api.thumbtack.com
+  baseurl_source: contract
   description: The Reviews API from Thumbtack — 1 operation(s) for reviews.
   name: Thumbtack Reviews API
+  phrasing_intents:
+  - id: receiveReview
+    intent: Receive a new review notification
+    question: How does a partner receive a new review notification from Thumbtack?
+  phrasing_ops: 1
   slug: thumbtack-reviews-api
-- baseURL: https://api.thumbtack.com
-  baseurl_source: declared
+- baseURL: https://pro-api.thumbtack.com
+  baseurl_source: contract
   description: The Testing API from Thumbtack — 1 operation(s) for testing.
   name: Thumbtack Testing API
   slug: thumbtack-testing-api
@@ -209,7 +291,7 @@ modified: '2026-07-03'
 name: Thumbtack
 nav: Providers
 network: true
-overview: 'Thumbtack publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Autocomplete API, Categories API, and 7 more. Tagged areas include Local Services, Marketplace, Home Services, Leads, and Partner API.
+overview: 'Thumbtack publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Autocomplete API, Categories API, and 7 more. Tagged areas include Local Services, Marketplace, Home Services, Leads, and Partner API.
 
 
   The Thumbtack catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -220,7 +302,7 @@ plans:
 - name: Thumbtack Plans Pricing
   plan_count: 3
   slug: thumbtack-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Thumbtack Rate Limits
@@ -245,9 +327,26 @@ scopes:
   summary_line: 21 scopes · authorizationCode/clientCredentials
 score:
   band: thin
-  composite: 30.3
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -255,13 +354,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 46.7
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 30.3
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.7
   provenance:
     agentic_access: derived
     contracts:
@@ -275,8 +380,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

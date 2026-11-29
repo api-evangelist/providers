@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 41.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 2
-  name: Vast Ai Agentic Access
+  name: Vast.ai Agentic Access
   operation_count: 89
   slug: vast-ai-agentic-access
   summary_line: 89 operations · 57 acting · 2 human-in-the-loop
@@ -250,6 +254,36 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.vast.ai/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vast-ai/terms/vast-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vast-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vast-ai/privacy/vast-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vast-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vast-ai/compliance/vast-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vast-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vast-ai/eligibility/vast-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vast-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vast-ai/ai-preferences/vast-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vast-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vast-ai/data-license/vast-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vast-ai-data-license.yml
 created: '2026-05-23'
 description: Vast.ai is a decentralized GPU marketplace that matches buyers with 40+ datacenters and individual hosts renting out NVIDIA GPUs at market prices. It exposes a REST API, Python SDK, and vastai CLI for searching GPU offers, renting instances, attaching persistent volumes, and running serverless workloads across 68+ GPU types including H100, H200, B200, A100, and consumer RTX cards.
 features:
@@ -268,7 +302,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Vast Ai Finops
+  name: Vast.ai Finops
   primary_unit: ''
   service_category: ''
   slug: vast-ai-finops
@@ -288,21 +322,21 @@ modified: '2026-05-23'
 name: Vast.ai
 nav: Providers
 network: true
-overview: 'Vast.ai publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Billing API, Instances API, and 8 more. Tagged areas include Artificial Intelligence, Cloud, Compute, GPU, and Machine Learning.
+overview: 'Vast.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Billing API, Instances API, and 8 more. Tagged areas include Artificial Intelligence, Cloud, Compute, GPU, and Machine Learning.
 
 
   The Vast.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Vast.ai''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 18 more developer resources.'
+  Vast.ai''s developer surface includes authentication, documentation, developer portal, signup flow, pricing, engineering blog, support, and 24 more developer resources.'
 plans:
-- name: Vast Ai Plans Pricing
+- name: Vast.ai Plans Pricing
   plan_count: 3
   slug: vast-ai-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Vast Ai Rate Limits
+  name: Vast.ai Rate Limits
   slug: vast-ai-rate-limits
 rules:
 - authorship: generated
@@ -318,24 +352,41 @@ rules:
     warn: 12
   slug: vast-ai-rules
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.44
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 55.5
     catalog_earned_first_party: 12.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 87.2
     contract_governance: 13.6
-    contract_quality: 62.3
+    contract_quality: 70.1
     developer_ergonomics: 52.4
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 50.7
+    operational_transparency: 9.5
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     contracts:
@@ -349,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -359,15 +410,15 @@ score:
 screenshot: https://apis.io/screenshots/vast-ai/vast-ai-2026-06-20T200827.png
 security:
 - kind: authentication
-  name: Vast Ai Authentication
+  name: Vast.ai Authentication
   slug: vast-ai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Vast Ai Domain Security
+  name: Vast.ai Domain Security
   slug: vast-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Vast Ai Trust Center
+  name: Vast.ai Trust Center
   slug: vast-ai-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: vast-ai

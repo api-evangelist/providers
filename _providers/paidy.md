@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -145,6 +149,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://paidy.com/merchant/
+- group: commercial
+  href: https://artifacts.apis.io/paidy/terms/paidy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paidy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paidy/eligibility/paidy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paidy-eligibility.yml
 created: '2026-06-13'
 description: Paidy is a Japanese buy now, pay later (BNPL) and digital payment service that enables Japanese consumers to make purchases and pay later via monthly consolidated billing. Merchants integrate Paidy Checkout (JavaScript) and the Paidy REST API to accept deferred payments, manage authorizations, capture funds, issue refunds, and handle recurring payments via stored tokens.
 examples:
@@ -192,18 +206,18 @@ modified: '2026-10-06'
 name: Paidy
 nav: Providers
 network: true
-overview: 'Paidy publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Payments API, Tokens API, and 1 more. Tagged areas include Buy Now Pay Later, Payments, Japan, Checkout, and Deferred Payments.
+overview: 'Paidy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Payments API, Tokens API, and 1 more. Tagged areas include Buy Now Pay Later, Payments, Japan, Checkout, and Deferred Payments.
 
 
   The Paidy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Paidy''s developer surface includes engineering blog, authentication, documentation, API reference, changelog, status page, and 11 more developer resources.'
+  Paidy''s developer surface includes engineering blog, authentication, documentation, API reference, changelog, status page, and 13 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -222,9 +236,26 @@ rules:
   slug: paidy-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 19.5
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.74
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 50.3
     catalog_earned_first_party: 0.0
     catalog_gap: 64.8
@@ -232,12 +263,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 19.1
     contract_governance: 9.8
-    contract_quality: 58.2
+    contract_quality: 59.1
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +276,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 34.0
+  previous_composite: 33.7
   provenance:
     agentic_access: derived
     contracts:
@@ -258,9 +289,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

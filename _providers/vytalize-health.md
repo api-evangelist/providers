@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -86,6 +90,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/vytalize-health-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/vytalize-health/privacy/vytalize-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vytalize-health-privacy-policy.yml
 coverage:
   checked: '2026-09-04'
   detail: Vytalize Health ships software only to signed-on practice partners through an Entra ID login at app.vytalizehealth.com; the product backend that portal calls (prod-banzai-services.vytalizehealth.com, an AWS ELB) drops public TCP connections on 443 on every published address, and the company's only openly reachable machine-readable API is the marketing site's WordPress REST index at www.vytalizehealth.com/wp-json/, which is CMS infrastructure and not a Vytalize product.
@@ -116,7 +125,7 @@ network: true
 overview: 'Vytalize Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Value-Based Care, Accountable Care Organization, and Medicare.
 
 
-  Vytalize Health''s developer surface includes support, engineering blog, and 8 more developer resources.'
+  Vytalize Health''s developer surface includes support, engineering blog, and 9 more developer resources.'
 plans:
 - name: Vytalize Health Plans Pricing
   plan_count: 0
@@ -128,9 +137,20 @@ rate_limits:
   slug: vytalize-health-rate-limits
 score:
   band: minimal
-  composite: 9.4
+  composite: 10.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 11.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.19
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,13 +158,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 9.4
+    operational_transparency: 4.8
+  previous_composite: 10.2
   provenance:
     mcp: derived
   regulatory:
@@ -152,9 +172,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

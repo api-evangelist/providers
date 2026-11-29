@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 52.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Empiriolabs Ai Agentic Access
+  name: EmpirioLabs AI Agentic Access
   operation_count: 7
   slug: empiriolabs-ai-agentic-access
   summary_line: 7 operations · 5 acting
@@ -54,33 +58,66 @@ apis:
   baseurl_source: declared
   description: The chatCompletions API from EmpirioLabs AI — 1 operation(s) for chatcompletions.
   name: EmpirioLabs AI Chat Completions API
+  phrasing_intents:
+  - id: chatCompletions_createChatCompletion
+    intent: Get a chat completion
+    question: How do I send a chat message and get a reply back?
+  phrasing_ops: 1
   slug: empiriolabs-ai-chatcompletions-api
 - baseURL: https://api.empiriolabs.ai
   baseurl_source: declared
   description: The completions API from EmpirioLabs AI — 1 operation(s) for completions.
   name: EmpirioLabs AI Completions API
+  phrasing_intents:
+  - id: completions_createCompletion
+    intent: Get a raw prompt completion
+    question: How do I get a completion from a plain prompt instead of chat messages?
+  phrasing_ops: 1
   slug: empiriolabs-ai-completions-api
 - baseURL: https://api.empiriolabs.ai
   baseurl_source: declared
   description: The gemini API from EmpirioLabs AI — 1 operation(s) for gemini.
   name: EmpirioLabs AI Gemini API
+  phrasing_intents:
+  - id: gemini_generateContent
+    intent: Generate text with Gemini
+    question: How do I send a Gemini prompt and get a response back?
+  phrasing_ops: 1
   slug: empiriolabs-ai-gemini-api
 - baseURL: https://api.empiriolabs.ai
   baseurl_source: declared
   description: The messages API from EmpirioLabs AI — 1 operation(s) for messages.
   name: EmpirioLabs AI Messages API
+  phrasing_intents:
+  - id: messages_createMessage
+    intent: Send a message to the Anthropic-compatible endpoint
+    question: How do I send a message to my agent using the Anthropic format?
+  phrasing_ops: 1
   slug: empiriolabs-ai-messages-api
 - baseURL: https://api.empiriolabs.ai
   baseurl_source: declared
   description: The models API from EmpirioLabs AI — 2 operation(s) for models.
   name: EmpirioLabs AI Models API
+  phrasing_intents:
+  - id: models_listModels
+    intent: List the full model catalog
+    question: Which models are available to call, with their pricing and context window?
+  - id: models_retrieveModel
+    intent: Get a model's full schema
+    question: What parameter schema and capability flags does a specific model have?
+  phrasing_ops: 2
   slug: empiriolabs-ai-models-api
 - baseURL: https://api.empiriolabs.ai
   baseurl_source: declared
   description: The responses API from EmpirioLabs AI — 1 operation(s) for responses.
   name: EmpirioLabs AI Responses API
+  phrasing_intents:
+  - id: responses_createResponse
+    intent: Send a stateful response to a conversation
+    question: How do I send a follow-up response to a conversation that remembers state?
+  phrasing_ops: 1
   slug: empiriolabs-ai-responses-api
-artifact_total: 23
+artifact_total: 30
 common:
 - group: other
   href: https://artifacts.apis.io/empiriolabs-ai/capabilities/empiriolabs-ai-capability-edges.yml
@@ -276,8 +313,41 @@ common:
   title: ''
   type: SignUp
   url: https://platform.empiriolabs.ai/auth/sign-up
+- group: commercial
+  href: https://artifacts.apis.io/empiriolabs-ai/terms/empiriolabs-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/empiriolabs-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/empiriolabs-ai/privacy/empiriolabs-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/empiriolabs-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/empiriolabs-ai/eligibility/empiriolabs-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/empiriolabs-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/empiriolabs-ai/ai-preferences/empiriolabs-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/empiriolabs-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/empiriolabs-ai/data-license/empiriolabs-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/empiriolabs-ai-data-license.yml
 created: '2026-10-28'
 description: EmpirioLabs AI is a specialized AI inference and integration provider. It hosts open-source models on GPU infrastructure it manages, runs optimized endpoints for proprietary models, helps teams ship their own models to large audiences, and offers on-demand GPU Cloud instances and hosted AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: EmpirioLabs AI Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: empiriolabs-ai-finops
+  template: false
 image: https://media.empiriolabs.ai/assets/empirio-og-logo.png
 json_schemas:
 - name: ChatRequest
@@ -292,12 +362,30 @@ json_schemas:
 - name: CompletionResponse
   property_count: 5
   slug: empiriolabs-ai-completion-response
+- name: GenerateContentRequest
+  property_count: 0
+  slug: empiriolabs-ai-generate-content-request
+- name: GenerateContentResponse
+  property_count: 0
+  slug: empiriolabs-ai-generate-content-response
+- name: MessageRequest
+  property_count: 0
+  slug: empiriolabs-ai-message-request
+- name: Messages_createMessage_Response_200
+  property_count: 0
+  slug: empiriolabs-ai-messages-create-message-response-200
 - name: ModelDetail
   property_count: 5
   slug: empiriolabs-ai-model-detail
 - name: Models_listModels_Response_200
   property_count: 1
   slug: empiriolabs-ai-models-list-models-response-200
+- name: ResponseRequest
+  property_count: 0
+  slug: empiriolabs-ai-response-request
+- name: Responses_createResponse_Response_200
+  property_count: 0
+  slug: empiriolabs-ai-responses-create-response-response-200
 jsonld:
 - class_count: 7
   name: Empiriolabs Ai Context
@@ -312,21 +400,21 @@ modified: '2026-10-28'
 name: EmpirioLabs AI
 nav: Providers
 network: true
-overview: 'EmpirioLabs AI publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat Completions API, Completions API, Gemini API, and 3 more. Tagged areas include Company, Artificial Intelligence, Inference, Cloud, and Platform.
+overview: 'EmpirioLabs AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Chat Completions API, Completions API, Gemini API, and 3 more. Tagged areas include Company, Artificial Intelligence, Inference, Cloud, and Platform.
 
 
   The EmpirioLabs AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EmpirioLabs AI''s developer surface includes API reference, CLI, changelog, authentication, sandbox, documentation, getting-started guide, and 35 more developer resources.'
+  EmpirioLabs AI''s developer surface includes API reference, CLI, changelog, authentication, sandbox, documentation, getting-started guide, and 40 more developer resources.'
 plans:
-- name: Empiriolabs Ai Plans Pricing
+- name: EmpirioLabs AI Plans Pricing
   plan_count: 3
   slug: empiriolabs-ai-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 8
-  name: Empiriolabs Ai Rate Limits
+  name: EmpirioLabs AI Rate Limits
   slug: empiriolabs-ai-rate-limits
 rules:
 - authorship: generated
@@ -342,35 +430,52 @@ rules:
     warn: 1
   slug: empiriolabs-ai-rules
 scopes:
-- name: Empiriolabs Ai Scopes
+- name: EmpirioLabs AI Scopes
   scope_count: 0
   slug: empiriolabs-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.3
+  band: exemplar
+  composite: 72.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.08
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 86.8
+    artifact_dirs: 46
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 56.5
-    developer_ergonomics: 58.8
-    discoverability: 75.8
-    operational_transparency: 50.0
+    contract_quality: 63.5
+    developer_ergonomics: 85.0
+    discoverability: 86.7
+    operational_transparency: 66.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.0
+  previous_composite: 70.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -386,21 +491,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/empiriolabs-ai/empiriolabs-ai-2026-11-03T131456.png
 security:
 - kind: authentication
-  name: Empiriolabs Ai Authentication
+  name: EmpirioLabs AI Authentication
   slug: empiriolabs-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Empiriolabs Ai Domain Security
+  name: EmpirioLabs AI Domain Security
   slug: empiriolabs-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

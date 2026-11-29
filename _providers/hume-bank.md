@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -217,6 +221,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/humebank
+- group: commercial
+  href: https://artifacts.apis.io/hume-bank/terms/hume-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hume-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hume-bank/privacy/hume-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hume-bank-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hume-bank/data-license/hume-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hume-bank-data-license.yml
 created: '2026-07-20'
 description: Hume Bank is a customer-owned (mutual) Australian bank headquartered in Albury, New South Wales. Founded in 1955 as the Hume Co-operative Building & Investment Society, it became Hume Building Society and then Hume Bank on 1 July 2014, serving roughly 65,000 customers with around A$1.70 billion in assets. As an authorised deposit-taking institution (ADI) it participates in Australia's Consumer Data Right (CDR / Open Banking) regime, exposing a public, unauthenticated Product Reference Data (PRD) API built to the Consumer Data Standards for its retail and business deposit and credit card products, alongside the accredited-data-recipient consent flows required of a CDR data holder.
 finops:
@@ -233,18 +252,18 @@ modified: '2026-07-22'
 name: Hume Bank
 nav: Providers
 network: true
-overview: 'Hume Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'Hume Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The Hume Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hume Bank''s developer surface includes authentication, documentation, API reference, pricing, support, and 19 more developer resources.'
+  Hume Bank''s developer surface includes authentication, documentation, API reference, pricing, support, and 22 more developer resources.'
 plans:
 - name: Hume Bank Plans Pricing
   plan_count: 9
   slug: hume-bank-plans-pricing
-random_paper: 0
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -260,9 +279,20 @@ rules:
   slug: hume-bank-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    base: 46.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.53
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -270,9 +300,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 44.6
     discoverability: 73.2
     operational_transparency: 0.0
@@ -283,7 +313,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 44.3
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -299,13 +329,14 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/hume-bank/hume-bank-2026-07-21T114727.png
 security:
 - kind: authentication

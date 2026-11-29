@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Authenticated WebSocket feed delivering a full account-balance snapshot on subscribe followed by incremental balance-updated events, plus RFQ liquidity bid/ask price levels per subscribed symbol. Ever
@@ -291,6 +295,11 @@ collections:
   name: zerohash Withdrawals API
   slug: open-zero-hash-withdrawals-api
 common:
+- group: other
+  href: https://artifacts.apis.io/zero-hash/capabilities/zero-hash-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/zero-hash-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/zero-hash/mcp/zero-hash-mcp.yml
   title: ''
@@ -475,6 +484,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/zero-hash/terms/zero-hash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zero-hash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zero-hash/privacy/zero-hash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zero-hash-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zero-hash/compliance/zero-hash-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zero-hash-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zero-hash/eligibility/zero-hash-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zero-hash-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zero-hash/ai-preferences/zero-hash-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zero-hash-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zero-hash/data-license/zero-hash-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zero-hash-data-license.yml
 created: '2026-08-05'
 description: Zero Hash is a regulated digital-asset infrastructure provider that lets banks, brokerages, fintechs, payroll platforms and payment service providers embed crypto, stablecoin and tokenized-asset capability without holding licenses or running blockchain infrastructure themselves. The platform covers trading (RFQ liquidity and a central limit order book reachable over REST and FIX 5.0), qualified custody, staking, rewards and portfolio strategies, plus a Transact side that handles on/off ramps, account funding, payins, payouts, remittances and settlement across 100+ assets and 40+ chains. Participant onboarding, KYC, sanctions screening, jurisdiction evaluation and travel-rule handling are exposed as first-class API resources, and a Tokenize product line covers a tokenization engine and tokenization payment rails. Integration surfaces include a 167-operation REST API secured with HMAC-SHA256 request signing, a private WebSocket feed for balances and RFQ prices, a FIX gateway for
   CLOB order entry and market data, an outbound webhook catalog, and a large family of embeddable JavaScript/React SDK modules for buy, sell, onboarding, funding, withdrawals and account linking.
@@ -484,14 +523,14 @@ modified: '2026-08-05'
 name: Zero Hash
 nav: Providers
 network: true
-overview: 'Zero Hash publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Assets API, Awards API, and 28 more. Tagged areas include Company, Crypto Infrastructure, Digital Assets, Stablecoins, and Payments.
+overview: 'Zero Hash publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Accounts API, Assets API, Awards API, and 28 more. Tagged areas include Company, Crypto Infrastructure, Digital Assets, Stablecoins, and Payments.
 
 
   The Zero Hash catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zero Hash''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
-random_paper: 1
+  Zero Hash''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -512,23 +551,40 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 60.0
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.91
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 60.2
+    contract_quality: 62.2
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 55.9
+    operational_transparency: 50.0
+  previous_composite: 61.9
   provenance:
     conformance: first-party
     contracts:
@@ -544,8 +600,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

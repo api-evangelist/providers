@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'MXNet provides APIs in Python, Scala, Java, C++, R, Julia, and Perl for deep learning model development, with the Gluon high-level API for imperative model building, Symbol/NDArray low-level APIs for '
@@ -126,6 +130,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.apache.org/licenses/LICENSE-2.0
+- group: commercial
+  href: https://artifacts.apis.io/apache-mxnet/data-license/apache-mxnet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-mxnet-data-license.yml
 created: '2026-03-16'
 description: Apache MXNet is a retired deep learning framework (now in the Apache Attic) designed for both efficiency and flexibility. It provided a multi-language API for building and training deep neural networks with support for distributed training, the Gluon high-level API, and deployment on edge devices. MXNet supported Python, Scala, Java, C++, R, Julia, and Perl.
 features:
@@ -148,7 +157,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Mxnet Finops
+  name: Apache MXNet Finops
   primary_unit: request
   service_category: API
   slug: apache-mxnet-finops
@@ -177,21 +186,37 @@ network: true
 overview: 'Apache MXNet is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Deep Learning, Machine Learning, Neural Networks, and Python.
 
 
-  Apache MXNet''s developer surface includes developer portal and 18 more developer resources.'
+  Apache MXNet''s developer surface includes developer portal and 19 more developer resources.'
 plans:
-- name: Apache Mxnet Plans Pricing
+- name: Apache MXNet Plans Pricing
   plan_count: 3
   slug: apache-mxnet-plans-pricing
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Apache Mxnet Rate Limits
+  name: Apache MXNet Rate Limits
   slug: apache-mxnet-rate-limits
 score:
   band: thin
-  composite: 27.0
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: base
+      contribution: 5.36
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    base: 21.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.64
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -199,24 +224,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 27.0
+  previous_composite: 26.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,11 +251,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-mxnet/apache-mxnet-2026-06-20T172124.png
 security:
 - kind: domain-security
-  name: Apache Mxnet Domain Security
+  name: Apache MXNet Domain Security
   slug: apache-mxnet-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Mxnet Vulnerability Disclosure
+  name: Apache MXNet Vulnerability Disclosure
   slug: apache-mxnet-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-mxnet

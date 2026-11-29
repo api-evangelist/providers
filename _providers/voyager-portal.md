@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for managing voyages and workflows on the Voyager Portal maritime operations platform. Resources include voyages (schedules, cargoes, documents, categories, models), claims and claim port-cal
@@ -150,6 +154,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/voyager-portal-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/voyager-portal/terms/voyager-portal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voyager-portal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voyager-portal/privacy/voyager-portal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voyager-portal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voyager-portal/eligibility/voyager-portal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voyager-portal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/voyager-portal/ai-preferences/voyager-portal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/voyager-portal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/voyager-portal/data-license/voyager-portal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/voyager-portal-data-license.yml
 created: '2026-07-17'
 description: Voyager Portal is an AI-powered voyage and demurrage management platform for bulk commodity charterers, traders, brokers, and manufacturers, streamlining maritime shipping workflows from pre-fixture planning through post-fixture claim resolution. The platform provides AI-driven demurrage claims management and laytime calculations, cargo allocation, AIS vessel tracking, ETA tracking, noon reporting, and analytics, and exposes a documented public REST API for managing voyages, cargoes, claims, SOFs, vessels, ports, and workflows, plus outbound webhooks.
 image: https://www.voyagerportal.com/wp-content/uploads/2025/08/teste-1.png
@@ -164,13 +193,24 @@ overview: 'Voyager Portal is listed with 1 API on the [APIs.io](https://apis.io/
   The Voyager Portal catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Voyager Portal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, and 16 more developer resources.'
-random_paper: 4
+  Voyager Portal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, and 21 more developer resources.'
+random_paper: 12
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 40.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.69
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,13 +218,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 38.3
+    operational_transparency: 31.0
+  previous_composite: 40.7
   provenance:
     conformance: derived
     mcp: derived
@@ -193,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

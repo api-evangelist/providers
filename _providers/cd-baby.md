@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -137,6 +141,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cd-baby
+- group: other
+  href: https://artifacts.apis.io/cd-baby/privacy/cd-baby-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cd-baby-privacy-policy.yml
 created: '2026-05-25'
 description: CD Baby is an independent music distribution and publishing administration service for songwriters, performers, and independent record labels. Founded in 1998 and now part of Downtown Music Holdings under Virgin Music Group, CD Baby services over 50 million music assets from creators in hundreds of countries across six continents. The platform distributes music to 150+ digital service providers including Spotify, Apple Music, YouTube, Pandora, Tidal, TikTok, Amazon, Shazam, and Deezer, and is a flagship member of YouTube's Preferred Distributor Program plus a preferred partner with Apple and Spotify. Services include digital distribution, physical CD and vinyl manufacturing, publishing administration, cover song licensing, sync licensing through CDB Boost, YouTube and social monetization, performing rights organization (ASCAP, BMI, SOCAN) registration assistance, and promotion tools via SymphonyOS, HearNow, Show.co, Managed Ads, Groover, Laylo, and Internet Radio Airplay. Pricing
   is a one-time fee ($9.99 single, $14.99 album) with artists retaining over 90% of earnings. CD Baby has paid out more than $1 billion to artists. CD Baby has no public developer API, SDK, or open-source release; all distribution and reporting workflows are exposed only through the artist member portal at members.cdbaby.com.
@@ -149,13 +158,24 @@ network: true
 overview: 'CD Baby is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Music, Music Distribution, Music Publishing, Publishing Administration, and Independent Artists.
 
 
-  CD Baby''s developer surface includes pricing, signup flow, support, engineering blog, GitHub presence, YouTube channel, and 18 more developer resources.'
-random_paper: 10
+  CD Baby''s developer surface includes pricing, signup flow, support, engineering blog, GitHub presence, YouTube channel, and 19 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 13.0
+  composite: 11.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 13.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.56
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -163,21 +183,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 13.0
+    operational_transparency: 4.8
+  previous_composite: 11.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,7 +207,7 @@ score:
 screenshot: https://apis.io/screenshots/cd-baby/cd-baby-2026-06-20T174100.png
 security:
 - kind: domain-security
-  name: Cd Baby Domain Security
+  name: CD Baby Domain Security
   slug: cd-baby-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cd-baby

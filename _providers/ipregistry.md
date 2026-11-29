@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.4
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A REST API that resolves IPv4/IPv6 addresses and Autonomous System Numbers to rich intelligence including geolocation, ISP/carrier details, company data, currency and time zone, and threat classificat
@@ -121,7 +125,7 @@ description: IPregistry provides a fast, reliable IP geolocation and threat inte
 finops:
 - has_sources: false
   method: generated
-  name: Ipregistry Finops
+  name: IPregistry Finops
   primary_unit: ''
   service_category: ''
   slug: ipregistry-finops
@@ -149,17 +153,28 @@ overview: 'IPregistry is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   IPregistry''s developer surface includes documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
 plans:
-- name: Ipregistry Plans Pricing
+- name: IPregistry Plans Pricing
   plan_count: 6
   slug: ipregistry-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Ipregistry Rate Limits
+  name: IPregistry Rate Limits
   slug: ipregistry-rate-limits
 score:
   band: thin
-  composite: 27.8
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 20.4
+      score: 14.2
+      weight: 0.15
+    base: 29.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.76
   coverage:
     artifact_dirs: 11
     catalog_earned: 51.0
@@ -169,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 11.9
-    discoverability: 68.3
-    operational_transparency: 55.3
-  previous_composite: 27.8
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 28.8
   provenance:
     mcp: first-party
   regulatory:
@@ -184,8 +199,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,11 +209,11 @@ score:
 screenshot: https://apis.io/screenshots/ipregistry/ipregistry-2026-06-20T183556.png
 security:
 - kind: domain-security
-  name: Ipregistry Domain Security
+  name: IPregistry Domain Security
   slug: ipregistry-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ipregistry Vulnerability Disclosure
+  name: IPregistry Vulnerability Disclosure
   slug: ipregistry-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ipregistry

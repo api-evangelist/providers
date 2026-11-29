@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 62.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
+- acting_count: 11
   human_in_the_loop: 1
-  name: Auditae App Agentic Access
+  name: AuditAE Agentic Access
   operation_count: 21
   slug: auditae-app-agentic-access
-  summary_line: 21 operations · 12 acting · 1 human-in-the-loop
+  summary_line: 21 operations · 11 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://auditae.app
@@ -73,7 +77,7 @@ apis:
   description: Page checks and site crawls.
   name: AuditAE Technical API
   slug: auditae-app-technical-api
-artifact_total: 20
+artifact_total: 28
 common:
 - group: auth
   href: https://artifacts.apis.io/auditae-app/well-known/auditae-app-wordpress-security.txt
@@ -206,6 +210,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://auditae.app/privacy
+- group: commercial
+  href: https://artifacts.apis.io/auditae-app/terms/auditae-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auditae-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auditae-app/privacy/auditae-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auditae-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auditae-app/eligibility/auditae-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auditae-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/auditae-app/ai-preferences/auditae-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/auditae-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/auditae-app/data-license/auditae-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auditae-app-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -221,8 +250,22 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: AuditAE provides AI visibility tracking software that monitors whether large language model responses such as ChatGPT, Perplexity, Gemini, and Google AI Overviews cite your brand when users ask questions related to your product category. The platform offers automated checks, highlights gaps, and suggests precise edits to improve AI search citation, with pricing starting at $5 free and per‑check costs as low as 5–12¢.
+finops:
+- has_sources: true
+  method: derived
+  name: AuditAE Finops
+  primary_unit: ''
+  service_category: ''
+  slug: auditae-app-finops
+  template: true
 image: https://auditae.app/opengraph-image?2b4c3c69e9f271c7
 json_schemas:
+- name: Audit
+  property_count: 15
+  slug: auditae-app-audit
+- name: BillingState
+  property_count: 8
+  slug: auditae-app-billing-state
 - name: CrawlCheckDetail
   property_count: 14
   slug: auditae-app-crawl-check-detail
@@ -241,6 +284,21 @@ json_schemas:
 - name: DiscoveredEntity
   property_count: 14
   slug: auditae-app-discovered-entity
+- name: Engine
+  property_count: 0
+  slug: auditae-app-engine
+- name: QueuedAudit
+  property_count: 3
+  slug: auditae-app-queued-audit
+- name: RunResult
+  property_count: 9
+  slug: auditae-app-run-result
+- name: TopUpCheckout
+  property_count: 4
+  slug: auditae-app-top-up-checkout
+- name: TopUpPaid
+  property_count: 5
+  slug: auditae-app-top-up-paid
 jsonld:
 - class_count: 38
   name: Auditae App Context
@@ -255,21 +313,21 @@ modified: '2026-11-02'
 name: AuditAE
 nav: Providers
 network: true
-overview: 'AuditAE publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Citations API, Schema API, and 1 more. Tagged areas include Artificial Intelligence, SEO, Marketing, Software-as-a-Service, and Visibility.
+overview: 'AuditAE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Billing API, Citations API, Schema API, and 1 more. Tagged areas include Artificial Intelligence, SEO, Marketing, Software-as-a-Service, and Visibility.
 
 
   The AuditAE catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AuditAE''s developer surface includes authentication, signup flow, getting-started guide, documentation, API reference, pricing, engineering blog, and 21 more developer resources.'
+  AuditAE''s developer surface includes authentication, signup flow, getting-started guide, documentation, API reference, pricing, engineering blog, and 26 more developer resources.'
 plans:
-- name: Auditae App Plans Pricing
+- name: AuditAE Plans Pricing
   plan_count: 1
   slug: auditae-app-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 4
-  name: Auditae App Rate Limits
+  name: AuditAE Rate Limits
   slug: auditae-app-rate-limits
 rules:
 - authorship: generated
@@ -285,29 +343,52 @@ rules:
     warn: 7
   slug: auditae-app-rules
 scopes:
-- name: Auditae App Scopes
+- name: AuditAE Scopes
   scope_count: 0
   slug: auditae-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 58.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.46
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 68.4
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 42.1
-  previous_composite: 57.2
+    contract_quality: 76.8
+    developer_ergonomics: 49.3
+    discoverability: 85.0
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -323,21 +404,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 security:
 - kind: authentication
-  name: Auditae App Authentication
+  name: AuditAE Authentication
   slug: auditae-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Auditae App Domain Security
+  name: AuditAE Domain Security
   slug: auditae-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

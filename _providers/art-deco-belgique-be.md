@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public MCP endpoint providing tools to search buildings, architects, routes, and corpus statistics.
@@ -94,15 +98,26 @@ name: Art Déco Belgique
 nav: Providers
 network: true
 overview: Art Déco Belgique is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Art Deco, Heritage, Belgium, Architecture, and Open Data.
-random_paper: 22
+random_paper: 20
 scopes:
-- name: Art Deco Belgique Be Scopes
+- name: Art Déco Belgique Scopes
   scope_count: 0
   slug: art-deco-belgique-be-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 6.9
+  composite: 7.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 13.3
+      score: 9.8
+      weight: 0.15
+    base: 7.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.98
   coverage:
     artifact_dirs: 20
     catalog_earned: 37.0
@@ -116,7 +131,7 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 65.0
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -126,7 +141,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 6.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 7.0
   provenance:
     conformance: unknown
     mcp: first-party
@@ -135,9 +156,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +166,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Art Deco Belgique Be Authentication
+  name: Art Déco Belgique Authentication
   slug: art-deco-belgique-be-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Art Deco Belgique Be Domain Security
+  name: Art Déco Belgique Domain Security
   slug: art-deco-belgique-be-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: art-deco-belgique-be

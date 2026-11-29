@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-11-06'
+  score: 57.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The affiliate metasearch API: partners add Wego flight and hotel comparison to their own site or app. Client-credentials OAuth2, create a search, poll for results, then hand travelers off to Wego part'
@@ -69,6 +73,7 @@ apis:
   slug: wego-flights-api
 - baseURL: https://api.wego.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Wego — 1 operation(s) for health.
   name: Wego Health API
   slug: wego-health-api
@@ -243,6 +248,36 @@ common:
   title: ''
   type: MCPServer
   url: mcp/wego-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/wego/terms/wego-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wego-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wego/privacy/wego-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wego-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wego/compliance/wego-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wego-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wego/eligibility/wego-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wego-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wego/ai-preferences/wego-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wego-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wego/data-license/wego-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wego-data-license.yml
 created: '2026-09-04'
 description: 'Wego (Wego Pte Ltd, Singapore, with a regional base in Dubai) is a travel metasearch engine and online travel agency serving travelers across the Middle East, North Africa, Southeast Asia and beyond. It compares flights and hotels across airlines, hotels and online travel agencies, and sells Book-on-Wego inventory directly. Wego exposes that same search core through four public API surfaces: the OAuth2-protected Wego API (an agent-native REST contract over places, flights, hotels, fares and rates, published as OpenAPI 3.1 at api.wego.com/openapi, plus a remote MCP server, a wego CLI and a published Agent Skill), a Marketplace/Affiliate metasearch API for partners who embed Wego comparison into their own sites, and Flight and Hotel B2B Distribution APIs for partners syndicating Book-on-Wego inventory.'
 finops:
@@ -263,18 +298,18 @@ modified: '2026-09-04'
 name: Wego
 nav: Providers
 network: true
-overview: 'Wego publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Countries API, Feedback API, Flights API, and 7 more. Tagged areas include Company, Travel, Flights, Hotels, and Metasearch.
+overview: 'Wego publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Countries API, Feedback API, Flights API, and 7 more. Tagged areas include Company, Travel, Flights, Hotels, and Metasearch.
 
 
   The Wego catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Wego''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, sandbox, and 26 more developer resources.'
+  Wego''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, sandbox, and 32 more developer resources.'
 plans:
 - name: Wego Plans Pricing
   plan_count: 0
   slug: wego-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 6
   name: Wego Rate Limits
@@ -299,23 +334,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 56.8
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.8
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 49.2
+    contract_quality: 56.3
     developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 54.9
+    operational_transparency: 33.3
+  previous_composite: 60.8
   provenance:
     conformance: first-party
     contracts:
@@ -334,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

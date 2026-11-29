@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol server at https://api.trustboost.dev/mcp (HTTP JSON-RPC 2.0, protocol version 2024-11-05, serverInfo trustboost 2.6.0). initialize and tools/list answer anonymously with '
@@ -59,6 +63,7 @@ apis:
   slug: trustboost-dev-budget-api
 - baseURL: https://api.trustboost.dev/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from TrustBoost PII Sanitizer — 1 operation(s) for health.
   name: TrustBoost PII Sanitizer Health API
   slug: trustboost-dev-health-api
@@ -231,13 +236,28 @@ common:
   title: ''
   type: AITransparency
   url: https://github.com/teodorofodocrispin-cmyk/TrustBoost-PII-Sanitizer/blob/main/PRIVACY.md
+- group: commercial
+  href: https://artifacts.apis.io/trustboost-dev/terms/trustboost-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trustboost-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trustboost-dev/privacy/trustboost-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trustboost-dev-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/trustboost-dev/ai-preferences/trustboost-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trustboost-dev-ai-preferences.yml
 created: '2026-09-19'
 description: 'TrustBoost PII Sanitizer is a pay-per-call "privacy firewall" for autonomous AI agent pipelines, built and operated by an individual developer (Teodoro Crispin, GitHub teodorofodocrispin-cmyk) and served entirely from https://api.trustboost.dev — the apex trustboost.dev has no DNS record. An agent POSTs text to /sanitize and gets it back with emails, phone numbers, national IDs (RFC, CUIT, CPF, CNPJ, Personalausweis, マイナンバー, NIR, Codice Fiscale, RRN and more across 8 languages), API keys and financial data replaced by [REDACTED], plus a safety_score, a risk_category and an entity list; five context modes (general, legal, financial, medical, code) tune the redaction. There is no account and no API key: 50 free calls per wallet with tx_hash=TRIAL, a free 3-per-hour preview, then x402 payment in USDC on Base or Solana ($0.01 per call or a 149 USDC prepaid bundle of 10,000), with every paid sanitization anchored on Solana as a verifiable "Proof of Sanitization". The same service
   is exposed three ways from one host: a 9-operation OpenAPI 3.0.0 REST contract, a remote MCP server at /mcp (one tool, sanitize_pii), and an A2A-flavored agent card at /.well-known/agent-card.json with three skills. The provider''s own privacy policy describes it as a learning prototype that sends raw text to OpenAI GPT-4o-mini for detection and has no certified security audit.'
 finops:
 - has_sources: true
   method: derived
-  name: Trustboost Dev Finops
+  name: TrustBoost PII Sanitizer Finops
   primary_unit: request
   service_category: ''
   slug: trustboost-dev-finops
@@ -252,21 +272,21 @@ modified: '2026-09-19'
 name: TrustBoost PII Sanitizer
 nav: Providers
 network: true
-overview: 'TrustBoost PII Sanitizer publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Budget API, Health API, MCP API, and 6 more. Tagged areas include Privacy, PII Redaction, Data Protection, LLM Security, and AI Safety.
+overview: 'TrustBoost PII Sanitizer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Budget API, Health API, MCP API, and 6 more. Tagged areas include Privacy, PII Redaction, Data Protection, LLM Security, and AI Safety.
 
 
   The TrustBoost PII Sanitizer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TrustBoost PII Sanitizer''s developer surface includes documentation, getting-started guide, API reference, pricing, support, sandbox, authentication, and 24 more developer resources.'
+  TrustBoost PII Sanitizer''s developer surface includes documentation, getting-started guide, API reference, pricing, support, sandbox, authentication, and 27 more developer resources.'
 plans:
-- name: Trustboost Dev Plans Pricing
+- name: TrustBoost PII Sanitizer Plans Pricing
   plan_count: 3
   slug: trustboost-dev-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Trustboost Dev Rate Limits
+  name: TrustBoost PII Sanitizer Rate Limits
   slug: trustboost-dev-rate-limits
 rules:
 - authorship: generated
@@ -282,24 +302,41 @@ rules:
     warn: 1
   slug: trustboost-dev-rules
 score:
-  band: strong
-  composite: 54.6
+  band: developing
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.14
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 46.4
+    contract_quality: 50.5
     developer_ergonomics: 59.5
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 53.4
+    operational_transparency: 23.8
+  previous_composite: 54.1
   provenance:
     conformance: first-party
     contracts:
@@ -314,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -324,11 +361,11 @@ score:
 screenshot: https://apis.io/screenshots/trustboost-dev/trustboost-dev-2026-10-11T131232.png
 security:
 - kind: authentication
-  name: Trustboost Dev Authentication
+  name: TrustBoost PII Sanitizer Authentication
   slug: trustboost-dev-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Trustboost Dev Domain Security
+  name: TrustBoost PII Sanitizer Domain Security
   slug: trustboost-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 2

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -117,10 +121,21 @@ press:
 - date: ''
   title: Science Applications International Corp Company Profile
   url: https://www.globaldata.com/company-profile/science-applications-international-corp/
-random_paper: 3
+random_paper: 23
 score:
   band: minimal
-  composite: 9.5
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 13.3
+      score: 4.5
+      weight: 0.15
+    base: 10.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.41
   coverage:
     artifact_dirs: 10
     catalog_earned: 39.5
@@ -132,10 +147,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -143,15 +158,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.5
+  previous_composite: 9.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -160,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/science-applications-international/science-applications-international-2026-06-20T193532.png
 security:
 - kind: domain-security
-  name: Science Applications International Domain Security
+  name: Science Applications International Corporation (SAIC) Domain Security
   slug: science-applications-international-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: science-applications-international

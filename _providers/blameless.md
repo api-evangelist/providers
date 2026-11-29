@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Blameless platform API — incidents, incident types, severities, roles, SLOs, SLIs and error budgets — served per tenant at https://{instance}.blameless.io/api/v1 with Auth0 client-credentials bear
@@ -177,7 +181,18 @@ scopes:
   summary_line: 14 scopes
 score:
   band: emerging
-  composite: 13.7
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 12.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.14
   coverage:
     artifact_dirs: 17
     catalog_earned: 32.0
@@ -192,8 +207,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 13.7
+    operational_transparency: 4.8
+  previous_composite: 13.1
   provenance:
     conformance: first-party
   regulatory:
@@ -201,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

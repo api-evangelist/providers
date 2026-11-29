@@ -15,37 +15,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Langdb Agentic Access
+  name: LangDB Agentic Access
   operation_count: 10
   slug: langdb-agentic-access
   summary_line: 10 operations · 3 acting
@@ -169,7 +173,7 @@ description: LangDB is an AI gateway and governance platform that routes request
 finops:
 - has_sources: true
   method: generated
-  name: Langdb Finops
+  name: LangDB Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: langdb-finops
@@ -180,7 +184,7 @@ modified: '2026-06-20'
 name: LangDB
 nav: Providers
 network: true
-overview: 'LangDB publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Embeddings API, Images API, and 3 more. Tagged areas include Artificial Intelligence, LLM, AI Gateway, Routing, and Governance.
+overview: 'LangDB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Embeddings API, Images API, and 3 more. Tagged areas include Artificial Intelligence, LLM, AI Gateway, Routing, and Governance.
 
 
   The LangDB catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -188,13 +192,13 @@ overview: 'LangDB publishes 6 API contracts indexed on the [APIs.io](https://api
 
   LangDB''s developer surface includes pricing, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Langdb Plans Pricing
+- name: LangDB Plans Pricing
   plan_count: 4
   slug: langdb-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Langdb Rate Limits
+  name: LangDB Rate Limits
   slug: langdb-rate-limits
 rules:
 - authorship: generated
@@ -211,7 +215,24 @@ rules:
   slug: langdb-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 35.9
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.09
   coverage:
     artifact_dirs: 16
     catalog_earned: 55.8
@@ -219,15 +240,15 @@ score:
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 11.4
-    contract_quality: 58.2
+    contract_quality: 59.8
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 36.9
+    operational_transparency: 11.9
+  previous_composite: 35.1
   provenance:
     agentic_access: derived
     contracts:
@@ -240,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -250,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/langdb/langdb-2026-06-20T184302.png
 security:
 - kind: authentication
-  name: Langdb Authentication
+  name: LangDB Authentication
   slug: langdb-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Langdb Domain Security
+  name: LangDB Domain Security
   slug: langdb-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: langdb

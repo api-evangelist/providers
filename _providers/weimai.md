@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://openapi.myweimai.com
@@ -80,7 +84,18 @@ overview: 'WeiMai is listed with 1 API on the [APIs.io](https://apis.io/) networ
 random_paper: 12
 score:
   band: emerging
-  composite: 13.1
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 15.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.18
   coverage:
     artifact_dirs: 6
     catalog_earned: 37.0
@@ -92,7 +107,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 26.6
+    contract_quality: 29.7
     developer_ergonomics: 4.8
     discoverability: 66.1
     operational_transparency: 0.0
@@ -103,15 +118,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 13.1
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -120,7 +136,7 @@ score:
 screenshot: https://apis.io/screenshots/weimai/weimai-2026-09-02T170606.png
 security:
 - kind: domain-security
-  name: Weimai Domain Security
+  name: WeiMai Domain Security
   slug: weimai-domain-security
   summary_line: TLSv1.2 · HSTS
 slug: weimai

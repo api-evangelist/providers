@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Embeddable AI chat surface for EV charging driver support. Ships as a lemonflow-chat custom element loaded from a single script tag, or as a headless iframe at /embed for teams that already operate th
@@ -149,6 +153,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/lemonflow-ai-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemonflow-ai/terms/lemonflow-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lemonflow-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lemonflow-ai/privacy/lemonflow-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lemonflow-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lemonflow-ai/eligibility/lemonflow-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lemonflow-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lemonflow-ai/data-license/lemonflow-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lemonflow-ai-data-license.yml
 created: '2026-07-17'
 description: Lemonflow Technologies GmbH is a Munich-based company building AI agents purpose-built for the electric-vehicle charging industry. Its platform gives charge point operators (CPOs), eMobility service providers and charging software vendors 24/7 AI-driven driver support across voice, chat and email in 30+ languages, plus an Operations Hub for proactive network monitoring, OCPP log interpretation, anomaly detection and self-healing automations such as remote charger resets. The developer-facing surface is an embeddable Chat Widget - a lemonflow-chat web component (and an equivalent headless iframe) loaded from chat.lemonflow.ai and driven through a postMessage command/event API - together with a documented set of CPMS integration requirements covering bulk station data, real-time status, OCPP logs, remote actions and ticketing. Lemonflow is backed by Speedinvest.
 image: https://lemonflow.ai/favicons/apple-touch-icon.png
@@ -160,13 +184,24 @@ network: true
 overview: 'Lemonflow is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Customer Service, and EV Charging.
 
 
-  Lemonflow''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 17 more developer resources.'
-random_paper: 2
+  Lemonflow''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 21 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 33.0
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.2
+      score: 18.5
+      weight: 0.15
+    base: 32.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.31
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -174,12 +209,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 47.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -188,7 +223,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 33.0
+  previous_composite: 33.3
   provenance:
     conformance: first-party
   regulatory:
@@ -196,9 +231,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -207,15 +242,15 @@ score:
 screenshot: https://apis.io/screenshots/lemonflow-ai/lemonflow-ai-2026-07-25T224851.png
 security:
 - kind: authentication
-  name: Lemonflow Ai Authentication
+  name: Lemonflow Authentication
   slug: lemonflow-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Lemonflow Ai Domain Security
+  name: Lemonflow Domain Security
   slug: lemonflow-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Lemonflow Ai Trust Center
+  name: Lemonflow Trust Center
   slug: lemonflow-ai-trust-center
   summary_line: ISO/IEC 27001, SOC 2 Type II
 slug: lemonflow-ai

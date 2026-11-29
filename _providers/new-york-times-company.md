@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,66 +41,67 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: New York Times Company Agentic Access
+  name: The New York Times Company Agentic Access
   operation_count: 27
   slug: new-york-times-company-agentic-access
   summary_line: 27 operations
 api_count: 11
 apis:
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/archive/v1
+  baseurl_source: contract
   description: The Archive API from The New York Times Company — 1 operation(s) for archive.
   name: The New York Times Company Archive API
   slug: new-york-times-company-archive-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/news/v3
+  baseurl_source: contract
   description: The Content API from The New York Times Company — 2 operation(s) for content.
   name: The New York Times Company Content API
   slug: new-york-times-company-content-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/news/v3
+  baseurl_source: contract
   description: The Content.json API from The New York Times Company — 1 operation(s) for content.json.
   name: The New York Times Company Content.json API
   slug: new-york-times-company-content-json-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: http://api.nytimes.com/svc/semantic/v2/geocodes
+  baseurl_source: contract
   description: The Events API from The New York Times Company — 1 operation(s) for events.
   name: The New York Times Company Events API
   slug: new-york-times-company-events-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/books/v3
+  baseurl_source: contract
   description: The Lists API from The New York Times Company — 4 operation(s) for lists.
   name: The New York Times Company Lists API
   slug: new-york-times-company-lists-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/books/v3
+  baseurl_source: contract
   description: The Lists.json API from The New York Times Company — 1 operation(s) for lists.json.
   name: The New York Times Company Lists.json API
   slug: new-york-times-company-lists-json-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/mostpopular/v2
+  baseurl_source: contract
   description: The Most Popular API from The New York Times Company — 4 operation(s) for most popular.
   name: The New York Times Company Most Popular API
   slug: new-york-times-company-most-popular-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/movies/v2
+  baseurl_source: contract
   description: The Movies API from The New York Times Company — 3 operation(s) for movies.
   name: The New York Times Company Movies API
   slug: new-york-times-company-movies-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: http://api.nytimes.com/svc/semantic/v2/concept
+  baseurl_source: contract
   description: The Name API from The New York Times Company — 1 operation(s) for name.
   name: The New York Times Company Name API
   slug: new-york-times-company-name-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/books/v3
+  baseurl_source: contract
   description: The Reviews.json API from The New York Times Company — 1 operation(s) for reviews.json.
   name: The New York Times Company Reviews.json API
   slug: new-york-times-company-reviews-json-api
@@ -106,23 +110,23 @@ apis:
   description: The Search API from The New York Times Company — 1 operation(s) for search.
   name: The New York Times Company Search API
   slug: new-york-times-company-search-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: http://api.nytimes.com/svc/semantic/v2/concept
+  baseurl_source: contract
   description: The Search.json API from The New York Times Company — 1 operation(s) for search.json.
   name: The New York Times Company Search.json API
   slug: new-york-times-company-search-json-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: https://api.nytimes.com/svc/topstories/v2
+  baseurl_source: contract
   description: The Stories API from The New York Times Company — 1 operation(s) for stories.
   name: The New York Times Company Stories API
   slug: new-york-times-company-stories-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: http://api.nytimes.com/svc/suggest/v1
+  baseurl_source: contract
   description: The Timestags API from The New York Times Company — 1 operation(s) for timestags.
   name: The New York Times Company Timestags API
   slug: new-york-times-company-timestags-api
-- baseURL: https://api.nytimes.com/svc/search/v2
-  baseurl_source: declared
+- baseURL: http://api.nytimes.com/svc/community/v3
+  baseurl_source: contract
   description: The User Content API from The New York Times Company — 4 operation(s) for user content.
   name: The New York Times Company User Content API
   slug: new-york-times-company-user-content-api
@@ -333,6 +337,26 @@ common:
   title: ''
   type: Website
   url: https://nytimes.com
+- group: commercial
+  href: https://artifacts.apis.io/new-york-times-company/terms/new-york-times-company-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/new-york-times-company-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/new-york-times-company/eligibility/new-york-times-company-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/new-york-times-company-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/new-york-times-company/ai-preferences/new-york-times-company-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/new-york-times-company-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/new-york-times-company/data-license/new-york-times-company-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/new-york-times-company-data-license.yml
 created: 2010-03-12 00:00:00+00:00
 description: 'The New York Times Company (NYSE: NYT) is the publisher of The New York Times and operator of a portfolio of news, product-review, sports, cooking, and games products including The Athletic, Wirecutter, Wordle, NYT Cooking, and NYT Games. The company also runs a public developer program at developer.nytimes.com that exposes a family of read-only REST APIs over its newsroom content: article search, top stories, most popular, archive going back to 1851, best-seller and book-review lists, movie reviews, the Times Newswire firehose, the controlled vocabulary that powers Times Topics (TimesTags), the Semantic API, and a Geographic API that pairs Times geo-tagged content with the GeoNames database. All APIs share api.nytimes.com as the host, use a query-string api-key for authentication, and respond as JSON.'
 examples:
@@ -369,7 +393,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: New York Times Company Finops
+  name: The New York Times Company Finops
   primary_unit: ''
   service_category: ''
   slug: new-york-times-company-finops
@@ -410,25 +434,25 @@ jsonld:
   property_count: 15
   slug: new-york-times-company-context
 layout: provider
-modified: 2026-05-23 00:00:00+00:00
+modified: '2026-05-23'
 name: The New York Times Company
 nav: Providers
 network: true
-overview: 'The New York Times Company publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Archive API, Content API, Content.json API, and 12 more. Tagged areas include News, Media, Publishing, Newspapers, and Articles.
+overview: 'The New York Times Company publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Archive API, Content API, Content.json API, and 12 more. Tagged areas include News, Media, Publishing, Newspapers, and Articles.
 
 
   The The New York Times Company catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The New York Times Company''s developer surface includes authentication, signup flow, FAQ, engineering blog, GitHub presence, and 25 more developer resources.'
+  The New York Times Company''s developer surface includes authentication, signup flow, FAQ, engineering blog, GitHub presence, and 29 more developer resources.'
 plans:
-- name: New York Times Company Plans Pricing
+- name: The New York Times Company Plans Pricing
   plan_count: 1
   slug: new-york-times-company-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: New York Times Company Rate Limits
+  name: The New York Times Company Rate Limits
   slug: new-york-times-company-rate-limits
 rules:
 - authorship: generated
@@ -455,24 +479,41 @@ rules:
     warn: 4
   slug: new-york-times-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 38.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.06
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 74.0
     catalog_earned_first_party: 0.0
     catalog_gap: 41.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 62.7
+    contract_quality: 68.3
     developer_ergonomics: 14.3
-    discoverability: 85.7
-    operational_transparency: 23.7
-  previous_composite: 37.3
+    discoverability: 78.6
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     contracts:
@@ -486,8 +527,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -496,15 +537,15 @@ score:
 screenshot: https://apis.io/screenshots/new-york-times-company/new-york-times-company-2026-06-20T190234.png
 security:
 - kind: authentication
-  name: New York Times Company Authentication
+  name: The New York Times Company Authentication
   slug: new-york-times-company-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: New York Times Company Domain Security
+  name: The New York Times Company Domain Security
   slug: new-york-times-company-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: New York Times Company Vulnerability Disclosure
+  name: The New York Times Company Vulnerability Disclosure
   slug: new-york-times-company-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: new-york-times-company

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 14.0
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - description: The Agora Video Calling API enables real-time, interactive video communication with sub-200ms global latency. Supports one-to-one calls, group calls, and multi-host scenarios across mobile, web, deskt
@@ -244,6 +248,21 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/AgoraIO/Agora-WordPress
+- group: commercial
+  href: https://artifacts.apis.io/agora-io/terms/agora-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agora-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agora-io/privacy/agora-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agora-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agora-io/eligibility/agora-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agora-io-eligibility.yml
 created: '2026-05-25'
 description: Agora is a real-time engagement platform providing ultra-low latency voice, video, signaling, chat, interactive whiteboard, cloud recording, real-time speech-to-text, and conversational AI infrastructure for human-to-human and human-to-AI interactions. The platform powers approximately 80 billion communication minutes monthly across 3+ billion devices, serving 1,800+ organizations including Whatnot, The Sandbox, Education First, Talkspace, HTC Vive, and Unity Technologies.
 features:
@@ -295,27 +314,38 @@ network: true
 overview: 'Agora is listed with 11 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Real-Time Engagement, Voice, Video, Signaling, and Conversational AI.
 
 
-  Agora''s developer surface includes developer portal, documentation, API reference, developer console, signup flow, pricing, authentication, and 35 more developer resources.'
-random_paper: 15
+  Agora''s developer surface includes developer portal, documentation, API reference, developer console, signup flow, pricing, authentication, and 38 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 38.2
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 37.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.35
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.9
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 80.0
-    operational_transparency: 34.2
-  previous_composite: 30.3
+    operational_transparency: 33.3
+  previous_composite: 37.4
   provenance:
     mcp: first-party
   regulatory:
@@ -323,10 +353,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -334,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/agora-io/agora-io-2026-06-20T170349.png
 security:
 - kind: domain-security
-  name: Agora Io Domain Security
+  name: Agora Domain Security
   slug: agora-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Agora Io Trust Center
+  name: Agora Trust Center
   slug: agora-io-trust-center
   summary_line: SOC 2, ISO 27017, ISO 27018
 slug: agora-io

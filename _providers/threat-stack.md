@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,10 +96,21 @@ overview: 'Threat Stack is profiled on the [APIs.io](https://apis.io/) network. 
 
 
   Threat Stack''s developer surface includes documentation, API reference, authentication, CLI, and 5 more developer resources.'
-random_paper: 3
+random_paper: 5
 score:
   band: emerging
-  composite: 12.4
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 14.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.64
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -110,7 +125,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -124,15 +139,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 12.4
+  previous_composite: 12.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

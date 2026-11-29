@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -346,6 +350,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/verato/terms/verato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/verato/privacy/verato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/verato/compliance/verato-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/verato-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/verato/data-license/verato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/verato-data-license.yml
 created: '2026-07-17'
 description: Verato is a healthcare identity company whose Universal Identity Platform (MDM Cloud) resolves and matches records for people, providers, and organizations against a proprietary nationwide referential database to create and maintain a single source of truth (golden record). Verato publishes a developer portal with three RESTful JSON web-service APIs — the Person API (patient/consumer identity, demographics search, linking, merging, households, relationships), the Organization API, and the Provider API (Practitioner Type-1 and Health Facility Type-2 identities) — used for enterprise master data management, patient matching, provider data management, identity resolution, and downstream data enrichment. APIs authenticate with HTTP basic credentials over mutual TLS, with keys provisioned per tenant by a Customer Success Manager.
 image: https://verato.com/wp-content/uploads/2022/09/cropped-verato_favicon-_1_-270x270.png
@@ -358,14 +382,14 @@ modified: '2026-10-06'
 name: Verato
 nav: Providers
 network: true
-overview: 'Verato publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including AddRelationshipService API, CreateDataSource API, DeactivateSourceWs API, and 17 more. Tagged areas include Company, Cybersecurity, Healthcare, Identity, and Identity Resolution.
+overview: 'Verato publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AddRelationshipService API, CreateDataSource API, DeactivateSourceWs API, and 17 more. Tagged areas include Company, Cybersecurity, Healthcare, Identity, and Identity Resolution.
 
 
   The Verato catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Verato''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 23 more developer resources.'
-random_paper: 9
+  Verato''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -381,23 +405,40 @@ rules:
   slug: verato-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.8
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 47.3
+    contract_quality: 51.5
     developer_ergonomics: 58.9
     discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 39.8
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -417,9 +458,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

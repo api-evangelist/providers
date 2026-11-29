@@ -17,16 +17,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Pardot Agentic Access
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Agentic Access
   operation_count: 35
   slug: pardot-agentic-access
   summary_line: 35 operations · 11 acting
@@ -57,6 +61,32 @@ apis:
   baseurl_source: declared
   description: The Objects API from Salesforce Marketing Cloud Account Engagement (Pardot) — 24 operation(s) for objects.
   name: Salesforce Marketing Cloud Account Engagement (Pardot) Objects API
+  phrasing_intents:
+  - id: getObjectsProspects
+    intent: Query prospects
+    question: How do I find prospects matching a field value?
+  - id: postObjectsProspects
+    intent: Create a prospect
+    question: How do I add a new prospect?
+  - id: getObjectsProspectsById
+    intent: Read a prospect
+    question: How do I look up one prospect's details?
+  - id: patchObjectsProspectsById
+    intent: Update a prospect
+    question: How do I change a prospect's company or job title?
+  - id: deleteObjectsProspectsById
+    intent: Delete a prospect
+    question: How do I remove a prospect?
+  - id: getObjectsCampaigns
+    intent: Query campaigns
+    question: How do I find campaigns?
+  - id: postObjectsCampaigns
+    intent: Create a campaign
+    question: How do I create a new campaign?
+  - id: getObjectsCampaignsById
+    intent: Read a campaign
+    question: How do I look up one campaign's details?
+  phrasing_ops: 35
   slug: pardot-objects-api
 artifact_total: 20
 collections:
@@ -67,6 +97,49 @@ collections:
   name: Salesforce Account Engagement (Pardot) API v5
   slug: open-pardot
 common:
+- group: commercial
+  href: https://artifacts.apis.io/pardot/finops/pardot-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/pardot-finops.yml
+- group: design
+  href: https://artifacts.apis.io/pardot/rules/pardot-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/pardot-rules.yml
+- group: design
+  href: https://artifacts.apis.io/pardot/vocabulary/pardot-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/pardot-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/pardot/hosts/pardot-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pardot-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/pardot/integrations/pardot-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/pardot-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/pardot/vendors/pardot-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pardot-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.salesforce.com/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.salesforce.com/company/leadership/
+- group: other
+  href: https://artifacts.apis.io/pardot/capabilities/pardot-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pardot-capability-edges.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -255,12 +328,32 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/pardot/api-schemas
+- group: commercial
+  href: https://artifacts.apis.io/pardot/terms/pardot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pardot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pardot/privacy/pardot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pardot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pardot/eligibility/pardot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pardot-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pardot/data-license/pardot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pardot-data-license.yml
 created: '2026-05-11'
 description: Salesforce Marketing Cloud Account Engagement, formerly known as Pardot, is a B2B marketing automation platform tightly integrated with Salesforce CRM for lead generation, lead nurturing, email marketing, and marketing ROI reporting. The platform provides campaigns, forms, landing pages, dynamic content, lead scoring/grading, and Engagement Studio for multi-step nurture programs. Version 5 of the Account Engagement REST API uses Salesforce OAuth 2.0 authentication and requires a Business Unit ID header, with hosts at pi.pardot.com (production) and pi.demo.pardot.com (sandbox).
 finops:
 - has_sources: true
   method: derived
-  name: Pardot Finops
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Finops
   primary_unit: org
   service_category: ''
   slug: pardot-finops
@@ -271,24 +364,24 @@ modified: '2026-08-21'
 name: Salesforce Marketing Cloud Account Engagement (Pardot)
 nav: Providers
 network: true
-overview: 'Salesforce Marketing Cloud Account Engagement (Pardot) publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Objects API, and 2 more. Tagged areas include Marketing Automation, B2B Marketing, Lead Generation, Email Marketing, and Salesforce.
+overview: 'Salesforce Marketing Cloud Account Engagement (Pardot) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Objects API, and 2 more. Tagged areas include Marketing Automation, B2B Marketing, Lead Generation, Email Marketing, and Salesforce.
 
 
   The Salesforce Marketing Cloud Account Engagement (Pardot) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Salesforce Marketing Cloud Account Engagement (Pardot)''s developer surface includes authentication, documentation, pricing, signup flow, sandbox, API reference, getting-started guide, and 34 more developer resources.'
+  Salesforce Marketing Cloud Account Engagement (Pardot)''s developer surface includes authentication, documentation, pricing, signup flow, sandbox, API reference, getting-started guide, and 47 more developer resources.'
 plans:
-- name: Pardot Plans Pricing
+- name: Salesforce Marketing Cloud Account Engagement (Pardot) Plans Pricing
   plan_count: 11
   slug: pardot-plans-pricing
-- name: Pardot Price Estimates
+- name: Salesforce Marketing Cloud Account Engagement (Pardot) Price Estimates
   plan_count: 0
   slug: pardot-price-estimates
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Pardot Rate Limits
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Rate Limits
   slug: pardot-rate-limits
 rules:
 - authorship: generated
@@ -304,34 +397,51 @@ rules:
     warn: 1
   slug: pardot-rules
 scopes:
-- name: Pardot Scopes
+- name: Salesforce Marketing Cloud Account Engagement (Pardot) Scopes
   scope_count: 1
   slug: pardot-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 62.4
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.99
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 68.5
+    artifact_dirs: 43
+    catalog_earned: 69.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 46.5
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 16.0
+    access_clarity: 93.6
+    contract_governance: 35.6
+    contract_quality: 18.0
     developer_ergonomics: 78.0
-    discoverability: 73.2
-    operational_transparency: 60.5
+    discoverability: 76.8
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.4
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,8 +462,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -361,19 +471,19 @@ score:
 screenshot: https://apis.io/screenshots/pardot/pardot-2026-06-20T191406.png
 security:
 - kind: authentication
-  name: Pardot Authentication
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Authentication
   slug: pardot-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Pardot Domain Security
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Domain Security
   slug: pardot-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Pardot Vulnerability Disclosure
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Vulnerability Disclosure
   slug: pardot-vulnerability-disclosure
-  summary_line: Hackerone · contact published
+  summary_line: no policy recorded
 - kind: trust-center
-  name: Pardot Trust Center
+  name: Salesforce Marketing Cloud Account Engagement (Pardot) Trust Center
   slug: pardot-trust-center
   summary_line: C5 (ISAE 3000), CCCS Assessment - Protected B, CJIS, CSA STAR, DoD IL2, DoD IL4, DoD IL5, EU Cloud Code of Conduct, FedRAMP High, FedRAMP Moderate, GDPR, HIPAA, HITRUST, IRAP, ISMAP, ISO 22301, ISO 27001, ISO 27017, ISO 27018, ISO 42001, ISO 9001, NEN 7510, NIST SP 800-171, PCI DSS, PrivacyMark, SOC 1, SOC 2, SOC 3, Salesforce BCRs, TISAX, TX-RAMP, U.S. Data Privacy Framework (DPF), WCAG 2.2 AA
 skill_count: 4

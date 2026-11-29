@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -59,16 +63,76 @@ apis:
   baseurl_source: declared
   description: Individual people and organizations.
   name: Zendesk Sell Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I find a contact by email address?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new person to my contacts?
+  - id: getContact
+    intent: Retrieve a contact
+    question: What are the details of a specific contact?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change a contact's phone number?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a contact from my account?
+  - id: upsertContact
+    intent: Upsert a contact by email
+    question: How do I create a contact if it doesn't exist, or update it if it does?
+  phrasing_ops: 6
   slug: zendesk-sell-contacts-api
 - baseURL: https://api.getbase.com
   baseurl_source: declared
   description: Sales opportunities moving through pipeline stages.
   name: Zendesk Sell Deals API
+  phrasing_intents:
+  - id: listDeals
+    intent: List deals
+    question: Which deals are in my pipeline?
+  - id: createDeal
+    intent: Create a deal
+    question: How do I add a new deal to a contact?
+  - id: getDeal
+    intent: Retrieve a deal
+    question: What's the value and stage of a deal?
+  - id: updateDeal
+    intent: Update a deal
+    question: Can I change the value or stage of a deal?
+  - id: deleteDeal
+    intent: Delete a deal
+    question: Can I remove a deal from the pipeline?
+  - id: upsertDeal
+    intent: Upsert a deal
+    question: Can I create a deal or update it in one call?
+  phrasing_ops: 6
   slug: zendesk-sell-deals-api
 - baseURL: https://api.getbase.com
   baseurl_source: declared
   description: Pre-qualified sales prospects.
   name: Zendesk Sell Leads API
+  phrasing_intents:
+  - id: listLeads
+    intent: List leads
+    question: Which leads are in my pipeline?
+  - id: createLead
+    intent: Create a lead
+    question: How do I add a new lead from an email address?
+  - id: getLead
+    intent: Retrieve a lead
+    question: What are the details of one lead?
+  - id: updateLead
+    intent: Update a lead
+    question: How do I change a lead's status or owner?
+  - id: deleteLead
+    intent: Delete a lead
+    question: How do I remove a lead from my pipeline?
+  - id: upsertLead
+    intent: Upsert a lead by email
+    question: How do I create a lead if it doesn't exist, or update it if it does?
+  phrasing_ops: 6
   slug: zendesk-sell-leads-api
 artifact_total: 22
 collections:
@@ -273,6 +337,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/zendesk-sell/terms/zendesk-sell-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zendesk-sell-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk-sell/privacy/zendesk-sell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zendesk-sell-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/zendesk-sell/deprecation/zendesk-sell-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/zendesk-sell-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk-sell/compliance/zendesk-sell-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zendesk-sell-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk-sell/eligibility/zendesk-sell-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zendesk-sell-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zendesk-sell/data-license/zendesk-sell-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zendesk-sell-data-license.yml
 created: '2026-05-11'
 description: Zendesk Sell (formerly Base CRM) is a sales CRM platform that helps sales teams manage leads, contacts, deals, and pipelines while integrating with the broader Zendesk customer experience suite. The platform offers pipeline analytics, email and call tracking, mobile apps, and territory management for high-velocity sales organizations. The Sell API is a RESTful API authenticated via OAuth 2.0 (authorization code, implicit, password, and refresh token grants) at the api.getbase.com host that provides full CRUD access to leads, contacts, deals, accounts, notes, tasks, calls, and custom fields, alongside a premium Sync API, a client-pulled Firehose change stream and a Search API. Zendesk announced on 2025-09-09 that Sell is being retired on 2027-08-31 and is no longer sold as a standalone plan, so the API carries a hard end date.
 finops:
@@ -289,13 +383,13 @@ modified: '2026-08-13'
 name: Zendesk Sell
 nav: Providers
 network: true
-overview: 'Zendesk Sell publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including (Sales CRM) API, Contacts API, Deals API, and 1 more. Tagged areas include CRM, Sales, Sales Automation, Leads, and Deals.
+overview: 'Zendesk Sell publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including (Sales CRM) API, Contacts API, Deals API, and 1 more. Tagged areas include CRM, Sales, Sales Automation, Leads, and Deals.
 
 
   The Zendesk Sell catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zendesk Sell''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, getting-started guide, and 34 more developer resources.'
+  Zendesk Sell''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, getting-started guide, and 40 more developer resources.'
 plans:
 - name: Zendesk Sell Plans Pricing
   plan_count: 11
@@ -303,7 +397,7 @@ plans:
 - name: Zendesk Sell Price Estimates
   plan_count: 0
   slug: zendesk-sell-price-estimates
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Zendesk Sell Rate Limits
@@ -328,9 +422,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode/implicit/password
 score:
   band: exemplar
-  composite: 70.1
+  composite: 74.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 68.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.39
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -338,18 +449,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 97.9
     contract_governance: 18.2
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 74.4
-    discoverability: 66.1
-    operational_transparency: 73.7
+    discoverability: 83.9
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.1
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,8 +477,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

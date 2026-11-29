@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Payple REST payment API (v2) for card, bank-account, recurring/billing-key, link, verification, and payout (Hub) operations, plus the hosted payment window.
@@ -165,6 +169,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/payple-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/payple/terms/payple-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/payple-terms-of-service.yml
 created: '2026-07-17'
 description: Payple (페이플) is a South Korean payment gateway (PG) and fintech provider that lets merchants accept online payments across domestic and international cards, real-time bank-account payments, recurring / billing-key charges, link payments, identity verification, and settlement / payout (Hub) services. Integration is offered through a hosted payment window initialized in the browser with a public client key, plus a server-side REST API (v2) authorized with partner credentials (PCD_CST_ID / PCD_CUST_KEY). Payple is a registered Korean electronic financial business with an Innovative Financial Service (혁신금융서비스) designation, and it publishes official language sample source, policy documents, and a developer center. This profile was enriched by the API Evangelist pipeline from the Payple developer center and the PAYPLECORP GitHub organization.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/payple.png
@@ -179,13 +188,24 @@ overview: 'Payple is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Payple catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Payple''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 19 more developer resources.'
-random_paper: 3
+  Payple''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 20 more developer resources.'
+random_paper: 1
 score:
   band: developing
-  composite: 40.7
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    base: 40.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.65
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -193,12 +213,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -206,7 +226,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 40.7
+  previous_composite: 40.6
   provenance:
     conformance: first-party
   regulatory:
@@ -214,9 +234,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

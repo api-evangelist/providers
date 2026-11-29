@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Amiibo Agentic Access
+  name: Amiibo API Agentic Access
   operation_count: 7
   slug: amiibo-agentic-access
   summary_line: 7 operations
@@ -52,16 +56,19 @@ api_count: 1
 apis:
 - baseURL: https://amiiboapi.org/api/
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints for retrieving Amiibo figure data
   name: Amiibo API Amiibo API
   slug: amiibo-amiibo-api
 - baseURL: https://amiiboapi.org/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: API metadata endpoints
   name: Amiibo API Metadata API
   slug: amiibo-metadata-api
 - baseURL: https://amiiboapi.org/api/
   baseurl_source: declared
+  conformant_ops: 4
   description: Reference data endpoints for types, series, characters, and game series
   name: Amiibo API Reference API
   slug: amiibo-reference-api
@@ -118,10 +125,10 @@ created: '2026-06-13'
 description: AmiiboAPI is a free RESTful API providing comprehensive data about Nintendo Amiibo figures, including character details, game series, amiibo series classifications, regional release dates, and compatible game information across 3DS, Wii U, and Nintendo Switch platforms. The API requires no authentication and supports filtering by name, character, game series, type, and hexadecimal identifiers.
 examples:
 - key_count: 1
-  name: Amiibo Example
+  name: Amiibo API Example
   slug: amiibo-example
 - key_count: 1
-  name: Amiibo Full Example
+  name: Amiibo API Full Example
   slug: amiibo-full-example
 - key_count: 4
   name: Reference Example
@@ -129,7 +136,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Amiibo Finops
+  name: Amiibo API Finops
   primary_unit: ''
   service_category: ''
   slug: amiibo-finops
@@ -144,7 +151,7 @@ modified: '2026-06-13'
 name: Amiibo API
 nav: Providers
 network: true
-overview: 'Amiibo API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Amiibo API, Metadata API, and Reference API. Tagged areas include Nintendo, Amiibo, Gaming, Figures, and Characters.
+overview: 'Amiibo API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Amiibo API, Metadata API, and Reference API. Tagged areas include Nintendo, Amiibo, Gaming, Figures, and Characters.
 
 
   The Amiibo API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -152,13 +159,13 @@ overview: 'Amiibo API publishes 3 API contracts indexed on the [APIs.io](https:/
 
   Amiibo API''s developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Amiibo Plans Pricing
+- name: Amiibo API Plans Pricing
   plan_count: 1
   slug: amiibo-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Amiibo Rate Limits
+  name: Amiibo API Rate Limits
   slug: amiibo-rate-limits
 rules:
 - authorship: generated
@@ -174,7 +181,18 @@ rules:
   slug: amiibo-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.4
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 25.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.62
   coverage:
     artifact_dirs: 16
     catalog_earned: 49.7
@@ -184,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 50.8
+    contract_quality: 56.4
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 23.4
+    operational_transparency: 9.5
+  previous_composite: 23.6
   provenance:
     agentic_access: derived
     contracts:
@@ -203,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -214,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/amiibo/amiibo-2026-06-20T171931.png
 security:
 - kind: domain-security
-  name: Amiibo Domain Security
+  name: Amiibo API Domain Security
   slug: amiibo-domain-security
   summary_line: no transport/DNS hardening detected
 slug: amiibo

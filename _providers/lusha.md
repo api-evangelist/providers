@@ -26,15 +26,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -42,17 +45,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.7
-  scored_at: '2026-11-06'
+  score: 60.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
+- acting_count: 30
   human_in_the_loop: 0
   name: Lusha Agentic Access
   operation_count: 88
   slug: lusha-agentic-access
-  summary_line: 88 operations · 28 acting
+  summary_line: 88 operations · 30 acting
 api_count: 2
 apis:
 - baseURL: https://api.lusha.com
@@ -658,6 +662,41 @@ common:
   title: ''
   type: LLMsTxt
   url: https://docs.lusha.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lusha/terms/lusha-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lusha-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lusha/privacy/lusha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lusha-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lusha/deprecation/lusha-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lusha-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lusha/compliance/lusha-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lusha-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lusha/eligibility/lusha-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lusha-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lusha/ai-preferences/lusha-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lusha-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lusha/data-license/lusha-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lusha-data-license.yml
 created: '2026-05-08'
 description: Lusha is a B2B sales-intelligence platform that sells verified contact and company data, buying signals and AI recommendations to revenue teams. Its v3 REST API at api.lusha.com exposes 58 operations across thirteen resource families — Search, Enrich, Search & Enrich, Prospecting, Lookalikes, Buying Group, Contacts Tables, Companies Tables, Signals, Website Visits, Filters, Webhooks and Account — behind a single `api_key` header credential, on a search-then-enrich pattern where previews are free of PII and reveals spend credits. Lusha also ships a first-party hosted MCP server at mcp.lusha.com with 22 tools, OAuth 2.1 discovery and official Claude, ChatGPT and Codex connectors, plus HMAC-signed webhooks for real-time signal delivery.
 finops:
@@ -678,18 +717,18 @@ modified: '2026-08-13'
 name: Lusha
 nav: Providers
 network: true
-overview: 'Lusha publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, Enrich API, Search & Enrich API, and 16 more. Tagged areas include Sales Intelligence, B2B, Data Enrichment, Contact Data, and Prospecting.
+overview: 'Lusha publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Search API, Enrich API, Search & Enrich API, and 16 more. Tagged areas include Sales Intelligence, B2B, Data Enrichment, Contact Data, and Prospecting.
 
 
   The Lusha catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lusha''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 39 more developer resources.'
+  Lusha''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 46 more developer resources.'
 plans:
 - name: Lusha Plans Pricing
   plan_count: 2
   slug: lusha-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 13
   name: Lusha Rate Limits
@@ -714,23 +753,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 72.0
+  composite: 73.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 69.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.95
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 67.1
+    contract_quality: 67.3
     developer_ergonomics: 63.7
     discoverability: 75.0
-    operational_transparency: 86.8
-  previous_composite: 70.7
+    operational_transparency: 85.7
+  previous_composite: 73.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -751,8 +807,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,74 +42,146 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 51.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Apibara Tech Agentic Access
+  name: Apibara.tech Agentic Access
   operation_count: 13
   slug: apibara-tech-agentic-access
   summary_line: 13 operations
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Available filters metadata.
   name: Apibara.tech Filters API
+  phrasing_intents:
+  - id: getVehicleFilters
+    intent: Get vehicle filters metadata
+    question: What filters can I use to search Copart and IAAI vehicles?
+  phrasing_ops: 1
   slug: apibara-tech-filters-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Proxy supported auction vehicle images.
   name: Apibara.tech Image Proxy API
+  phrasing_intents:
+  - id: proxyAuctionImage
+    intent: Proxy an auction vehicle image
+    question: How do I fetch a vehicle photo from Copart or IAAI through the image proxy?
+  phrasing_ops: 1
   slug: apibara-tech-image-proxy-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Auction facility and location search.
   name: Apibara.tech Locations API
+  phrasing_intents:
+  - id: listAuctionLocations
+    intent: Search auction locations
+    question: Which Copart and IAAI auction facilities are in a given state?
+  phrasing_ops: 1
   slug: apibara-tech-locations-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Related and similar auction vehicles.
   name: Apibara.tech Related Vehicles API
+  phrasing_intents:
+  - id: getRelatedVehicles
+    intent: Find vehicles similar to one by VIN
+    question: What other vehicles are similar to a given VIN?
+  phrasing_ops: 1
   slug: apibara-tech-related-vehicles-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Auction-to-port delivery prices.
   name: Apibara.tech Shipping API
+  phrasing_intents:
+  - id: getVehicleShipping
+    intent: Get auction-to-port shipping prices for a vehicle
+    question: How much will it cost to ship a car from an auction to a port?
+  - id: getAuctionToPortShipping
+    intent: Get auction-to-port shipping prices by VIN or lot
+    question: What does it cost to ship a car from an auction to a port by VIN?
+  phrasing_ops: 2
   slug: apibara-tech-shipping-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Resolve vehicle details from auction URLs.
   name: Apibara.tech URL Tools API
+  phrasing_intents:
+  - id: getVehicleDetailsFromUrl
+    intent: Get vehicle details from an auction URL
+    question: How do I get the VIN, lot details and sale history of a car from its Copart or IAAI URL?
+  phrasing_ops: 1
   slug: apibara-tech-url-tools-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: API usage and plan limit information.
   name: Apibara.tech Usage API
+  phrasing_intents:
+  - id: getApiUsage
+    intent: Check my API request usage
+    question: How many API requests have I used this month?
+  phrasing_ops: 1
   slug: apibara-tech-usage-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: VIN and lot auction history.
   name: Apibara.tech Vehicle History API
+  phrasing_intents:
+  - id: getVehicleHistory
+    intent: Get auction history for a vehicle
+    question: What auction history has a vehicle had?
+  phrasing_ops: 1
   slug: apibara-tech-vehicle-history-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Search and retrieve vehicle auction records.
   name: Apibara.tech Vehicles API
+  phrasing_intents:
+  - id: listAuctionVehicles
+    intent: Search auction vehicles
+    question: What cars are for sale at Copart and IAAI auctions near a ZIP code?
+  - id: getVehicleDetails
+    intent: Get auction details for a vehicle
+    question: What are the sale history and reserve price for a vehicle?
+  phrasing_ops: 2
   slug: apibara-tech-vehicles-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: Durable, sequence-ordered material vehicle changes for reliable synchronization and replay.
   name: Apibara.tech Change Stream API
+  phrasing_intents:
+  - id: listVehicleChanges
+    intent: Read Copart and IAAI vehicle changes
+    question: How do I read new vehicle changes from Copart and IAAI?
+  phrasing_ops: 1
   slug: apibara-tech-change-stream-api
 - baseURL: https://apibara.tech/api/v1/vehicle-auction
   baseurl_source: declared
   description: The Market API from Apibara.tech — 1 operation(s) for market.
   name: Apibara.tech Market API
+  phrasing_intents:
+  - id: marketSoldPriceStats
+    intent: Get sold-price statistics for a vehicle
+    question: What is the average sold price of a 2023 Ford F-150 with frame damage?
+  phrasing_ops: 1
   slug: apibara-tech-market-api
+- baseURL: https://apibara.tech/api/v1/vehicle-auction
+  baseurl_source: declared
+  description: The Vehicle Auction API from Apibara.tech — 1 operation(s) for vehicle auction.
+  name: Apibara.tech Vehicle Auction API
+  phrasing_intents:
+  - id: getVehicleSellerReserve
+    intent: Read a vehicle's seller reserve price
+    question: What is the seller's reserve price for a vehicle?
+  phrasing_ops: 1
+  slug: apibara-tech-vehicle-auction-api
 arazzos:
 - description: Retrieve recently updated Copart and IAAI auction records with cursor pagination.
   name: Apibara incremental vehicle-auction synchronization
@@ -114,12 +189,21 @@ arazzos:
 - description: Retrieve a supported vehicle record and then its retained auction history.
   name: Apibara VIN auction research
   slug: apibara-tech-vin-research.arazzo
-artifact_total: 35
+artifact_total: 36
 asyncapis:
 - description: ''
   name: Apibara Tech Webhooks
   slug: apibara-tech-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/apibara-tech/overlays/apibara-tech-vehicle-auction-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/apibara-tech-vehicle-auction-overlay.yaml
+- group: other
+  title: ''
+  type: Coverage
+  url: https://apibara.tech/coverage.json
 - group: agent
   href: https://artifacts.apis.io/apibara-tech/agentic-access/apibara-tech-agentic-access.yml
   title: ''
@@ -276,12 +360,36 @@ common:
   title: ''
   type: Authentication
   url: authentication/apibara-tech-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/apibara-tech/terms/apibara-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apibara-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apibara-tech/privacy/apibara-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apibara-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apibara-tech/eligibility/apibara-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apibara-tech-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apibara-tech/data-license/apibara-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apibara-tech-data-license.yml
+- group: build
+  title: ''
+  type: SDKs
+  url: https://apibara.tech/en/vehicle-auction-api-sdks
 created: '2026-09-18'
 description: Independent developer platform providing structured vehicle auction data (normalized JSON for Copart and IAA/IAAI current and historical auction records), including vehicle search, VIN/lot details, photos, prices, sale history, filter metadata, auction locations, shipping calculation, and an image proxy. Offers both a REST/JSON API and a hosted read-only MCP server. Not affiliated with the similarly named apibara.com blockchain indexer.
 finops:
 - has_sources: true
   method: derived
-  name: Apibara Tech Finops
+  name: Apibara.tech Finops
   primary_unit: requests
   service_category: ''
   slug: apibara-tech-finops
@@ -329,65 +437,82 @@ modified: '2026-10-06'
 name: Apibara.tech
 nav: Providers
 network: true
-overview: 'Apibara.tech publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Filters API, Image Proxy API, Locations API, and 8 more. Tagged areas include Automotive, vehicle-auction-data, Copart, IAAI, and vin-history.
+overview: 'Apibara.tech publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Filters API, Image Proxy API, Locations API, and 9 more. Tagged areas include Automotive, Vehicle Auction Data, Copart, IAAI, and Vin History.
 
 
   The Apibara.tech catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Apibara.tech''s developer surface includes engineering blog, documentation, pricing, signup flow, support, changelog, authentication, and 27 more developer resources.'
+  Apibara.tech''s developer surface includes engineering blog, documentation, pricing, signup flow, support, changelog, authentication, and 34 more developer resources.'
 plans:
-- name: Apibara Tech Plans Pricing
+- name: Apibara.tech Plans Pricing
   plan_count: 8
   slug: apibara-tech-plans-pricing
-- name: Apibara Tech Price Estimates
+- name: Apibara.tech Price Estimates
   plan_count: 0
   slug: apibara-tech-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 9
-  name: Apibara Tech Rate Limits
+  name: Apibara.tech Rate Limits
   slug: apibara-tech-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 58
+  effective_rule_count: 115
   extends:
   - spectral:oas
   name: Apibara.tech API Rules
-  rule_count: 17
+  rule_count: 74
   severity_counts:
-    error: 14
+    error: 63
     hint: 0
-    info: 2
-    warn: 1
+    info: 3
+    warn: 8
   slug: apibara-tech-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 69.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.9
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 1.4
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 78.0
-    developer_ergonomics: 54.2
-    discoverability: 75.0
-    operational_transparency: 81.6
-  previous_composite: 68.6
+    contract_quality: 80.1
+    developer_ergonomics: 61.3
+    discoverability: 81.7
+    operational_transparency: 78.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 52.4
-      total: 21
+      marker_coverage: 54.5
+      total: 22
     mcp: first-party
     skills: derived
   regulatory:
@@ -396,8 +521,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -406,11 +531,11 @@ score:
 screenshot: https://apis.io/screenshots/apibara-tech/apibara-tech-2026-10-11T095920.png
 security:
 - kind: authentication
-  name: Apibara Tech Authentication
+  name: Apibara.tech Authentication
   slug: apibara-tech-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Apibara Tech Domain Security
+  name: Apibara.tech Domain Security
   slug: apibara-tech-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
@@ -422,10 +547,10 @@ skills:
 slug: apibara-tech
 tags:
 - Automotive
-- vehicle-auction-data
+- Vehicle Auction Data
 - Copart
 - IAAI
-- vin-history
+- Vin History
 - Marketplace
 - REST API
 - Vehicle Auctions

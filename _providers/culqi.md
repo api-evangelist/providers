@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
-  human_in_the_loop: 7
+  human_in_the_loop: 0
   name: Culqi Agentic Access
   operation_count: 46
   slug: culqi-agentic-access
-  summary_line: 46 operations · 25 acting · 7 human-in-the-loop
+  summary_line: 46 operations · 25 acting
 api_count: 1
 apis:
 - baseURL: https://secure.culqi.com/v2
@@ -391,6 +395,21 @@ common:
   title: ''
   type: Security
   url: security/culqi-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/culqi/terms/culqi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/culqi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/culqi/privacy/culqi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/culqi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/culqi/eligibility/culqi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/culqi-eligibility.yml
 created: '2026-07-17'
 description: Culqi is a Peruvian online payments platform and a Grupo Credicorp / Krealo company. Its REST API v2 lets businesses accept card, Yape, PagoEfectivo, mobile wallet and Cuotealo (installment) payments in PEN and USD, with card data tokenized client-side against a PCI-scoped secure host and all money movement, subscriptions and webhooks driven from a server-side secret key.
 finops:
@@ -407,13 +426,13 @@ modified: '2026-07-17'
 name: Culqi
 nav: Providers
 network: true
-overview: 'Culqi publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cards API, Charges API, Customers API, and 9 more. Tagged areas include Payments, Payment Gateway, Fintech, Peru, and Latin America.
+overview: 'Culqi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Cards API, Charges API, Customers API, and 9 more. Tagged areas include Payments, Payment Gateway, Fintech, Peru, and Latin America.
 
 
   The Culqi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Culqi''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 36 more developer resources.'
+  Culqi''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 39 more developer resources.'
 plans:
 - name: Culqi Plans Pricing
   plan_count: 11
@@ -421,7 +440,7 @@ plans:
 - name: Culqi Price Estimates
   plan_count: 0
   slug: culqi-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Culqi Rate Limits
@@ -441,9 +460,26 @@ rules:
   slug: culqi-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.37
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -451,12 +487,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 58.2
+    contract_quality: 59.9
     developer_ergonomics: 41.1
     discoverability: 66.1
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -464,7 +500,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 50.4
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -481,8 +517,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

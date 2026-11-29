@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/spacetime-studios-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/spacetime-studios/terms/spacetime-studios-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spacetime-studios-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spacetime-studios/privacy/spacetime-studios-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spacetime-studios-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spacetime-studios/eligibility/spacetime-studios-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spacetime-studios-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spacetime-studios/ai-preferences/spacetime-studios-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spacetime-studios-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spacetime-studios/data-license/spacetime-studios-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spacetime-studios-data-license.yml
 created: '2026-07-17'
 description: Spacetime Studios is an Austin, Texas mobile game developer and the creator of the free-to-play "Legends" series of cross-platform MMORPGs, including Arcane Legends, Pocket Legends, Star Legends, and Dark Legends. Founded by veteran game developers, the studio operates a consumer-facing community forum, an in-game item web store, and player support channels. It was surfaced as a portfolio company of Insight Partners and added to the API Evangelist network. As of this enrichment pass the studio publishes no public developer API, SDK, OpenAPI/AsyncAPI specification, developer portal, or /.well-known discovery surface; this profile captures its verified public web properties and domain security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spacetime-studios.png
@@ -76,13 +105,24 @@ network: true
 overview: 'Spacetime Studios is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Gaming, Mobile Games, and MMORPG.
 
 
-  Spacetime Studios'' developer surface includes support, pricing, and 4 more developer resources.'
-random_paper: 3
+  Spacetime Studios'' developer surface includes support, pricing, and 9 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 11.9
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.76
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.9
+  previous_composite: 12.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

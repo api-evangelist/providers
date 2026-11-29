@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 119
-  human_in_the_loop: 119
-  name: Versusgame Agentic Access
+- acting_count: 117
+  human_in_the_loop: 3
+  name: VersusGame Agentic Access
   operation_count: 239
   slug: versusgame-agentic-access
-  summary_line: 239 operations · 119 acting · 119 human-in-the-loop
+  summary_line: 239 operations · 117 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.versusgame.com
@@ -421,6 +425,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/versusgame_stock/
+- group: commercial
+  href: https://artifacts.apis.io/versusgame/terms/versusgame-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/versusgame-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/versusgame/privacy/versusgame-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/versusgame-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/versusgame/eligibility/versusgame-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/versusgame-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/versusgame/ai-preferences/versusgame-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/versusgame-ai-preferences.yml
 created: '2026-08-02'
 description: VersusGame (branded "Versus") is an interactive gaming and audience-engagement company whose AI content-gamification engine turns publisher articles, live broadcasts and on-demand video into embeddable prediction games. Its flagship MiniGames product drops contextual, content-native games into partner sites via embed widgets, and its VersusLM AI system generates prediction games from arbitrary media. The platform layers real-time prediction, social competition, leaderboards, virtual wallets, coin/ticket economies, prize payouts and contextual "seamless ads" on top of partner content to drive longer sessions, repeat visits and incremental revenue. A single production REST API at api.versusgame.com exposes 239 operations across game creation, gameplays, gamesets, leaderboards, widgets, creators, playlists, wallets, ledger, payments/payouts and an autogame AI pipeline. Publicly named partners include ABC, Microsoft, Disney, BuzzFeed, Billboard, ESPN and UFC.
 image: https://cdn.prod.website-files.com/661e9580f882ac357a892420/667c9c7ef8960c14de4190b9_Versus-Favicon-256.png
@@ -429,14 +453,14 @@ modified: '2026-08-02'
 name: VersusGame
 nav: Providers
 network: true
-overview: 'VersusGame publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Achievements API, App API, Assets API, and 29 more. Tagged areas include Company, Gaming, prediction-games, Audience Engagement, and Gamification.
+overview: 'VersusGame publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Achievements API, App API, Assets API, and 29 more. Tagged areas include Company, Gaming, Prediction Games, Audience Engagement, and Gamification.
 
 
   The VersusGame catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  VersusGame''s developer surface includes authentication and 23 more developer resources.'
-random_paper: 10
+  VersusGame''s developer surface includes authentication and 27 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -452,9 +476,26 @@ rules:
   slug: versusgame-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 30.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -462,13 +503,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 39.2
+    contract_quality: 42.7
     developer_ergonomics: 20.8
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 29.8
+    operational_transparency: 4.8
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -484,9 +525,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -494,11 +535,11 @@ score:
 screenshot: https://apis.io/screenshots/versusgame/versusgame-2026-09-02T165753.png
 security:
 - kind: authentication
-  name: Versusgame Authentication
+  name: VersusGame Authentication
   slug: versusgame-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Versusgame Domain Security
+  name: VersusGame Domain Security
   slug: versusgame-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -513,7 +554,7 @@ slug: versusgame
 tags:
 - Company
 - Gaming
-- prediction-games
+- Prediction Games
 - Audience Engagement
 - Gamification
 - Media and Entertainment
@@ -521,7 +562,7 @@ tags:
 - Widgets
 - Leaderboards
 - Creator Economy
-- ai-content-generation
+- AI Content Generation
 - Payments
 website: https://www.versusgame.com/
 ---

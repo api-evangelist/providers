@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for identity verification, KYC, and AML watchlist/PEP screening. JSON:API media type (application/vnd.api+json), date-based versioning via the Cognito-Version header, and HTTP request-signatu
@@ -187,6 +191,16 @@ common:
   title: ''
   type: DataModel
   url: data-model/cognito-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/cognito/privacy/cognito-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cognito-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/cognito/deprecation/cognito-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cognito-deprecation-policy.yml
 created: '2026-07-17'
 description: 'Cognito (cognitohq.com, operated by BlockScore, Inc.) is an identity verification, KYC, and AML compliance API provider that was backed by Y Combinator and Battery Ventures and acquired by Plaid in 2020. Its API turns a phone number, name, or ID document into a verified identity in under a minute, covering 209 countries and thousands of document types. Three developer products sit on one REST API: Identity (phone-first, frictionless verification), Flow (an all-in-one hosted / embeddable verification experience integrated in minutes with document and selfie checks), and Screening (watchlist, sanctions, and politically-exposed-person AML screening with daily re-scans across 20+ lists). The API is JSON:API (application/vnd.api+json), date-versioned via a Cognito-Version header, and authenticated with HTTP request signatures (HMAC-SHA256 over a digest of the body). It ships a sandbox host, signed webhooks, and client SDKs for seven languages.'
 finops:
@@ -209,17 +223,28 @@ overview: 'Cognito is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Cognito catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cognito''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 23 more developer resources.'
+  Cognito''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 25 more developer resources.'
 plans:
 - name: Cognito Plans Pricing
   plan_count: 3
   slug: cognito-plans-pricing
-random_paper: 11
+random_paper: 1
 score:
   band: developing
-  composite: 50.9
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 47.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.65
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -227,13 +252,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 50.9
+    operational_transparency: 57.1
+  previous_composite: 49.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -243,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

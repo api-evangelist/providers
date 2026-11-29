@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -68,26 +72,93 @@ apis:
   baseurl_source: spec
   description: The Cart API from Wix — 3 operation(s) for cart.
   name: Wix Cart API
+  phrasing_intents:
+  - id: createCart
+    intent: Create an empty cart
+    question: How do I start a new shopping cart for a visitor?
+  - id: getCart
+    intent: Get a cart's contents
+    question: What items are in a given cart?
+  - id: deleteCart
+    intent: Delete a cart
+    question: How do I clear a visitor's abandoned cart?
+  - id: updateCart
+    intent: Update a cart's items
+    question: How do I add or remove items from a cart?
+  phrasing_ops: 4
   slug: wix-cart-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The Checkout API from Wix — 2 operation(s) for checkout.
   name: Wix Checkout API
+  phrasing_intents:
+  - id: createCheckout
+    intent: Create a checkout
+    question: How do I create a checkout for a customer's cart?
+  - id: getCheckout
+    intent: Get a checkout
+    question: What are the details of a checkout I created?
+  - id: updateCheckout
+    intent: Update a checkout
+    question: Can I change a checkout after it's created?
+  phrasing_ops: 3
   slug: wix-checkout-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The Orders API from Wix — 3 operation(s) for orders.
   name: Wix Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order
+    question: How do I create a new order for a customer?
+  - id: getOrder
+    intent: Get an order
+    question: How do I look up one order by its ID?
+  - id: updateOrder
+    intent: Update an order
+    question: How do I change the status of an existing order?
+  - id: searchOrders
+    intent: Search orders
+    question: How do I find orders matching a filter?
+  phrasing_ops: 4
   slug: wix-orders-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The Products API from Wix — 4 operation(s) for products.
   name: Wix Products API
+  phrasing_intents:
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to my online store?
+  - id: queryProducts
+    intent: List products
+    question: Which products are in my store?
+  - id: searchProducts
+    intent: Search products
+    question: How do I search products in a store?
+  - id: getProduct
+    intent: Get a product
+    question: How do I look up one product by its ID?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change the price or description of an existing product?
+  phrasing_ops: 5
   slug: wix-products-api
 - baseURL: https://www.wixapis.com
   baseurl_source: spec
   description: The OAuth API from Wix — 3 operation(s) for oauth.
   name: Wix O Auth API
+  phrasing_intents:
+  - id: requestAccessToken
+    intent: Request an OAuth access token
+    question: How does an app get an access token to call Wix APIs?
+  - id: refreshAccessToken
+    intent: Refresh an OAuth access token
+    question: How do I get a fresh access token once the old one expires?
+  - id: getTokenInfo
+    intent: Get information about the current access token
+    question: What scopes and expiry does my current access token have?
+  phrasing_ops: 3
   slug: wix-oauth-api
 artifact_total: 49
 asyncapis:
@@ -272,7 +343,7 @@ modified: '2026-10-06'
 name: Wix
 nav: Providers
 network: true
-overview: 'Wix publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Cart API, Checkout API, and 6 more. Tagged areas include CMS, E-Commerce, Headless, and Website Builder.
+overview: 'Wix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Webhooks, Cart API, Checkout API, and 6 more. Tagged areas include CMS, E-Commerce, Headless, and Website Builder.
 
 
   The Wix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -283,7 +354,7 @@ plans:
 - name: Wix Plans Pricing
   plan_count: 3
   slug: wix-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Wix Rate Limits
@@ -308,9 +379,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 35.6
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.88
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
@@ -318,13 +406,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 52.9
+    contract_quality: 54.4
     developer_ergonomics: 37.4
-    discoverability: 51.7
-    operational_transparency: 21.1
-  previous_composite: 35.6
+    discoverability: 58.3
+    operational_transparency: 21.4
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -339,8 +427,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

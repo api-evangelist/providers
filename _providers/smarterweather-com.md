@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-06'
+  score: 61.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Smarterweather Com Agentic Access
+  name: smarterweather-com Agentic Access
   operation_count: 78
   slug: smarterweather-com-agentic-access
   summary_line: 78 operations · 6 acting
@@ -57,58 +61,199 @@ apis:
   baseurl_source: declared
   description: Agriculture-derived indices (Growing Degree Units / GDD) computed on read from stored daily temperature extremes.
   name: smarterweather-com Agriculture API
+  phrasing_intents:
+  - id: getGrowingDegreeDays
+    intent: Get growing degree units for a crop
+    question: How many growing degree units has a corn field accumulated since planting?
+  phrasing_ops: 1
   slug: smarterweather-com-agriculture-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: NWS weather alert lookups.
   name: smarterweather-com Alerts API
+  phrasing_intents:
+  - id: searchAlerts
+    intent: Search NWS weather alerts at a point or in a box
+    question: What NWS weather alerts are in effect at a point right now?
+  - id: getAlertById
+    intent: Get full details of one NWS alert
+    question: How do I get the full geometry and affected population for a single weather alert?
+  - id: postPoisExposure
+    intent: Count civic POIs inside a polygon
+    question: How many schools and hospitals are inside a given polygon?
+  phrasing_ops: 3
   slug: smarterweather-com-alerts-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: 'Climatology: long-period day-of-year statistics describing what is typical at a location, as distinct from what is forecast.'
   name: smarterweather-com Climate API
+  phrasing_intents:
+  - id: getClimateReports
+    intent: Get daily climate reports as GeoJSON
+    question: How do I get the daily climate report for a weather station?
+  - id: getClimateNormals
+    intent: Get 1991-2020 climate normals for a point
+    question: What is the average high and low temperature for a ZIP code?
+  phrasing_ops: 2
   slug: smarterweather-com-climate-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: Forward, reverse, and typeahead geocoding for locations within the 50 US states and DC. Forward and typeahead results omit places outside it (Puerto Rico, Guam and the other territories); reverse geoc
   name: smarterweather-com Geocode API
+  phrasing_intents:
+  - id: getGeocodeReverse
+    intent: Reverse-geocode a coordinate to a location
+    question: Which city, state and timezone is a given latitude and longitude in?
+  - id: getGeocodeAutosuggest
+    intent: Suggest locations as you type a place name
+    question: How do I build a typeahead widget that suggests cities as a user types?
+  - id: getGeocodeSearch
+    intent: Geocode a US city or ZIP code
+    question: How do I find a US ZIP code's city and state?
+  phrasing_ops: 3
   slug: smarterweather-com-geocode-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: 'Forecaster guidance products (SPC mesoscale discussions, WPC precipitation discussions, area forecast discussions, hazardous weather outlooks, short-term NOW). GeoJSON overlays under `/v1/guidance/*` '
   name: smarterweather-com Guidance API
+  phrasing_intents:
+  - id: getGuidanceMesoscale
+    intent: Get SPC mesoscale discussion polygons
+    question: Where are the active SPC mesoscale discussion polygons?
+  - id: getGuidancePrecipitation
+    intent: Get mesoscale precipitation discussion polygons
+    question: Which areas have active mesoscale precipitation discussions with geometry?
+  - id: listTextProducts
+    intent: List recent NWS text products
+    question: What area forecast discussions has the National Weather Service issued recently?
+  - id: getDiscussionsMesoscale
+    intent: Get mesoscale discussions (temporary alias)
+    question: Is there an older alias for mesoscale discussion polygons?
+  phrasing_ops: 4
   slug: smarterweather-com-guidance-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health.
   name: smarterweather-com Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check service readiness and connectivity
+    question: Is the service up and ready?
+  phrasing_ops: 1
   slug: smarterweather-com-health-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Cross-cutting platform endpoints: the data catalog, platform status, deprecations.'
   name: smarterweather-com Meta API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the weather platform's data freshness
+    question: Is the weather data on the platform fresh right now?
+  - id: listCatalog
+    intent: List the data catalog's products
+    question: What weather products does the data catalog serve?
+  - id: getCatalogProduct
+    intent: Describe one data catalog product
+    question: What variables and units does a specific weather product provide?
+  - id: getDeprecations
+    intent: List active API deprecations
+    question: Which API endpoints are scheduled for deprecation?
+  phrasing_ops: 4
   slug: smarterweather-com-meta-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: Surface observations and upper-air soundings sampled at or nearest to a point.
   name: smarterweather-com Observations API
+  phrasing_intents:
+  - id: getObservations
+    intent: Get the latest METAR weather observations
+    question: What is the most recent METAR observation for a weather station?
+  - id: getObservationsNearest
+    intent: Get the nearest METAR stations to a point
+    question: Which weather stations are closest to a city or ZIP code?
+  - id: getLightning
+    intent: Get recent lightning activity at a point
+    question: How many lightning flashes happened near a location in the last hour?
+  - id: getSoundings
+    intent: Get the latest RAOB radiosonde soundings
+    question: What is the latest radiosonde sounding for a weather station?
+  - id: getSoundingsNearest
+    intent: Get the nearest RAOB soundings to a point
+    question: Which radiosonde soundings are closest to a location?
+  phrasing_ops: 5
   slug: smarterweather-com-observations-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: Gridded / vector weather products and derived summaries, such as risk-zone population exposure.
   name: smarterweather-com Products API
+  phrasing_intents:
+  - id: getProductExposureSummary
+    intent: Summarize population under a risk product's bands
+    question: How many people are under major heat risk in a forecast zone?
+  - id: getPointValue
+    intent: Get a curated point value for stored data
+    question: What is the current value of a stored variable at a point?
+  - id: getSeries
+    intent: Get a time series of stored data at a point
+    question: What is the time series of a stored variable at a location?
+  - id: postSeriesBatch
+    intent: Get time series for many locations
+    question: Can I get a time series for up to 25 locations at once?
+  phrasing_ops: 4
   slug: smarterweather-com-products-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: Severe-weather tracking products (storm tracks, storm reports, record events).
   name: smarterweather-com Storms API
+  phrasing_intents:
+  - id: getStormTracks
+    intent: Get active storm-cell tracks as GeoJSON
+    question: Which storm cells are active right now, as tracks across the country?
+  - id: getStormReports
+    intent: Get recent NWS local storm reports as GeoJSON
+    question: What tornadoes, hail and damaging wind reports did the National Weather Service issue in the last 24 hours?
+  - id: getNexradFeatures
+    intent: Get NEXRAD Level III detection overlays as GeoJSON
+    question: Where is the hail index or mesocyclone detection over a radar site?
+  - id: getTropical
+    intent: Get the aggregated NHC tropical overlay as GeoJSON
+    question: What are the forecast cones and watch/warning segments for active hurricanes?
+  - id: getTropicalObservations
+    intent: Get Hurricane Hunter aircraft observations as GeoJSON
+    question: Where are the latest vortex fixes and flight-level observations from Hurricane Hunters?
+  - id: getRecordEvents
+    intent: Get NWS climate record events as GeoJSON
+    question: What record high, low or precipitation records were set in a given area?
+  phrasing_ops: 6
   slug: smarterweather-com-storms-api
 - baseURL: https://api.smarterweather.com
   baseurl_source: declared
   description: Public weather data endpoints.
   name: smarterweather-com Weather API
+  phrasing_intents:
+  - id: getWeather
+    intent: Get blended weather for a location
+    question: What is the current weather, hourly forecast and daily forecast for a city?
+  - id: postWeatherBatch
+    intent: Get weather for many locations at once
+    question: Can I fetch weather for a whole list of cities in one call?
+  - id: postWeatherRoute
+    intent: Forecast hazards along a route
+    question: How do I get weather hazards at each point along a driving route?
+  - id: getWindows
+    intent: Find consecutive hours that meet activity criteria
+    question: When are the best hours for an outdoor activity like fishing or sailing?
+  - id: getOutlookDetail
+    intent: Get a storm outlook for a location
+    question: What is the severe weather risk level for a point today?
+  - id: getClimateOutlooks
+    intent: Get climate outlooks for a location
+    question: What does the Climate Prediction Center say about temperature and precipitation for a US location?
+  phrasing_ops: 6
   slug: smarterweather-com-weather-api
-artifact_total: 30
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/smarterweather-com/agentic-access/smarterweather-com-agentic-access.yml
@@ -288,22 +433,110 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://smarterweather.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/smarterweather-com/terms/smarterweather-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smarterweather-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smarterweather-com/privacy/smarterweather-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smarterweather-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smarterweather-com/eligibility/smarterweather-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smarterweather-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/smarterweather-com/data-license/smarterweather-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smarterweather-com-data-license.yml
 created: '2026-10-30'
 description: Smarter Weather LLC provides weather data and forecasting services built on NOAA and National Weather Service observations. Their mission is to understand the impact of weather on every person and organization, delivering proactive, personalized, and trusted guidance. They turn raw weather data into clear, actionable insights through products such as a weather app, a meteorologist agent, and a developer platform offering APIs for agents. Based in Chicago, Illinois, they also publish forecast accuracy scores and operate a status page.
+finops:
+- has_sources: true
+  method: derived
+  name: smarterweather-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: smarterweather-com-finops
+  template: false
 image: https://smarterweather.com/logo.svg
 json_schemas:
 - name: AlertDetail
   property_count: 30
   slug: smarterweather-com-alert-detail
+- name: CatalogList
+  property_count: 1
+  slug: smarterweather-com-catalog-list
+- name: CatalogProduct
+  property_count: 28
+  slug: smarterweather-com-catalog-product
+- name: ClimateNormals
+  property_count: 4
+  slug: smarterweather-com-climate-normals
+- name: ClimateReportsFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-climate-reports-feature-collection
+- name: Deprecation
+  property_count: 4
+  slug: smarterweather-com-deprecation
+- name: GeocodeResultsResponse
+  property_count: 2
+  slug: smarterweather-com-geocode-results-response
+- name: GrowingDegreeDays
+  property_count: 9
+  slug: smarterweather-com-growing-degree-days
+- name: Health
+  property_count: 2
+  slug: smarterweather-com-health
+- name: Lightning
+  property_count: 5
+  slug: smarterweather-com-lightning
+- name: MesoscaleDiscussionsFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-mesoscale-discussions-feature-collection
+- name: NexradFeaturesFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-nexrad-features-feature-collection
 - name: OutlookDetail
   property_count: 6
   slug: smarterweather-com-outlook-detail
+- name: PlatformStatus
+  property_count: 5
+  slug: smarterweather-com-platform-status
 - name: PointValue
   property_count: 9
   slug: smarterweather-com-point-value
+- name: PrecipitationDiscussionsFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-precipitation-discussions-feature-collection
+- name: RecordEventsFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-record-events-feature-collection
+- name: ReverseGeocodeResponse
+  property_count: 5
+  slug: smarterweather-com-reverse-geocode-response
 - name: RouteWeatherResponse
   property_count: 5
   slug: smarterweather-com-route-weather-response
+- name: StormReportsFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-storm-reports-feature-collection
+- name: StormTracksFeatureCollection
+  property_count: 2
+  slug: smarterweather-com-storm-tracks-feature-collection
+- name: TextProductsResponse
+  property_count: 1
+  slug: smarterweather-com-text-products-response
+- name: TropicalFeatureCollection
+  property_count: 3
+  slug: smarterweather-com-tropical-feature-collection
+- name: TropicalObservationsFeatureCollection
+  property_count: 3
+  slug: smarterweather-com-tropical-observations-feature-collection
 - name: WeatherBatchRequest
   property_count: 9
   slug: smarterweather-com-weather-batch-request
@@ -324,21 +557,21 @@ modified: '2026-10-30'
 name: smarterweather-com
 nav: Providers
 network: true
-overview: 'smarterweather-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agriculture API, Alerts API, Climate API, and 8 more. Tagged areas include Company, Weather, Data, Forecasting, and Climate.
+overview: 'smarterweather-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agriculture API, Alerts API, Climate API, and 8 more. Tagged areas include Company, Weather, Data, Forecasting, and Climate.
 
 
   The smarterweather-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  smarterweather-com''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, pricing, and 31 more developer resources.'
+  smarterweather-com''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, pricing, and 35 more developer resources.'
 plans:
-- name: Smarterweather Com Plans Pricing
+- name: smarterweather-com Plans Pricing
   plan_count: 5
   slug: smarterweather-com-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 6
-  name: Smarterweather Com Rate Limits
+  name: smarterweather-com Rate Limits
   slug: smarterweather-com-rate-limits
 rules:
 - authorship: generated
@@ -354,28 +587,45 @@ rules:
     warn: 1
   slug: smarterweather-com-rules
 scopes:
-- name: Smarterweather Com Scopes
+- name: smarterweather-com Scopes
   scope_count: 0
   slug: smarterweather-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.4
+  band: exemplar
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.69
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 86.8
+    artifact_dirs: 41
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 46.9
-    discoverability: 75.0
-    operational_transparency: 60.5
+    contract_quality: 76.8
+    developer_ergonomics: 68.3
+    discoverability: 85.0
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -389,7 +639,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.1
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,25 +655,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/smarterweather-com/smarterweather-com-2026-11-03T143340.png
 security:
 - kind: authentication
-  name: Smarterweather Com Authentication
+  name: smarterweather-com Authentication
   slug: smarterweather-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Smarterweather Com Domain Security
+  name: smarterweather-com Domain Security
   slug: smarterweather-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Smarterweather Com Vulnerability Disclosure
+  name: smarterweather-com Vulnerability Disclosure
   slug: smarterweather-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

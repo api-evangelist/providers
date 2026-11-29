@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Provides compliance tracking services via MCP endpoints such as CredCycle, DEAWatch, DriverFile, etc.
@@ -107,6 +111,31 @@ common:
   title: ''
   type: Support
   url: https://artificl.us/contact
+- group: commercial
+  href: https://artifacts.apis.io/artificl-us/terms/artificl-us-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artificl-us-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artificl-us/privacy/artificl-us-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artificl-us-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artificl-us/eligibility/artificl-us-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artificl-us-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/artificl-us/ai-preferences/artificl-us-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/artificl-us-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/artificl-us/data-license/artificl-us-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artificl-us-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation exists but no machine‑readable OpenAPI, AsyncAPI, GraphQL, or other contract is published.
@@ -130,41 +159,52 @@ network: true
 overview: 'artificl-us is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Compliance, Artificial Intelligence, Document Tracking, and Small Business.
 
 
-  artificl-us'' developer surface includes pricing, support, and 11 more developer resources.'
+  artificl-us'' developer surface includes pricing, support, and 16 more developer resources.'
 plans:
-- name: Artificl Us Plans Pricing
+- name: artificl-us Plans Pricing
   plan_count: 4
   slug: artificl-us-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Artificl Us Rate Limits
+  name: artificl-us Rate Limits
   slug: artificl-us-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 24.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.94
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 66.7
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.1
+  previous_composite: 24.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -173,10 +213,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -184,17 +224,17 @@ score:
 screenshot: https://apis.io/screenshots/artificl-us/artificl-us-2026-11-03T121136.png
 security:
 - kind: authentication
-  name: Artificl Us Authentication
+  name: artificl-us Authentication
   slug: artificl-us-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Artificl Us Domain Security
+  name: artificl-us Domain Security
   slug: artificl-us-domain-security
   summary_line: TLSv1.3
 - kind: trust-center
-  name: Artificl Us Trust Center
+  name: artificl-us Trust Center
   slug: artificl-us-trust-center
-  summary_line: SOC 2, HIPAA
+  summary_line: HIPAA
 slug: artificl-us
 tags:
 - Company

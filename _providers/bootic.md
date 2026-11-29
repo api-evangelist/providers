@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.onbolder.com/v2
@@ -144,6 +148,11 @@ asyncapis:
   name: Bootic Webhooks
   slug: bootic-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/bootic/capabilities/bootic-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bootic-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/bootic/asyncapi/bootic-webhooks.yml
   title: ''
@@ -235,13 +244,13 @@ modified: '2026-10-02'
 name: Bootic
 nav: Providers
 network: true
-overview: 'Bootic publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Collections API, Content API, and 16 more. Tagged areas include E-Commerce, Marketplace, Chile, Platform, and Retail.
+overview: 'Bootic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Catalog API, Collections API, Content API, and 16 more. Tagged areas include E-Commerce, Marketplace, Chile, Platform, and Retail.
 
 
   The Bootic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bootic''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 13 more developer resources.'
+  Bootic''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 14 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -257,23 +266,40 @@ rules:
     warn: 6
   slug: bootic-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 38.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 60.9
-    developer_ergonomics: 39.3
+    contract_quality: 62.7
+    developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -281,7 +307,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 42.7
+  previous_composite: 42.1
   provenance:
     conformance: unknown
     contracts:
@@ -295,9 +321,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

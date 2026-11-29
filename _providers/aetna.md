@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Aetna Agentic Access
-  operation_count: 99
+  operation_count: 116
   slug: aetna-agentic-access
-  summary_line: 99 operations
+  summary_line: 116 operations
 api_count: 96
 apis:
 - description: 'Da Vinci prior-authorization surface built for CMS-0057-F: Coverage Requirements Discovery (STU 2.1) at /coveragerequirementsdiscovery/v1/cds-services/{id} supporting the order-sign, order-dispatch an'
@@ -66,8 +70,8 @@ apis:
 - description: HIPAA X12 electronic data interchange for health care professionals - EDI 837 claims, 270/271 eligibility and benefits, 276/277 claim status and 835 remittance advice. This is not an Aetna-hosted REST
   name: Aetna Provider EDI Connectivity
   slug: aetna-provider-edi-api
-- baseURL: https://apif1.aetna.com/fhir
-  baseurl_source: declared
+- baseURL: https://vteapif1.aetna.com/fhirdemo
+  baseurl_source: contract
   description: The Endpoint API from Aetna — 2 operation(s) for endpoint.
   name: Aetna Endpoint API
   slug: aetna-endpoint-api
@@ -546,6 +550,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://developerportal.aetna.com/termsofuse
+- group: commercial
+  href: https://artifacts.apis.io/aetna/terms/aetna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aetna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aetna/privacy/aetna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aetna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aetna/eligibility/aetna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aetna-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aetna/ai-preferences/aetna-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aetna-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aetna/data-license/aetna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aetna-data-license.yml
 created: '2026-05-04'
 description: 'Aetna, a CVS Health company, is one of the largest U.S. health insurers, offering medical, dental, vision, pharmacy and Medicare/Medicaid plans to individuals, families, employers, health care providers and brokers. Its public API surface is entirely regulatory: Aetna operates an Interoperability API Developer Portal at developerportal.aetna.com that publishes HL7 FHIR R4 interfaces mandated by the CMS Interoperability and Patient Access Final Rule (CMS-9115-F) and the Advancing Interoperability and Improving Prior Authorization Final Rule (CMS-0057-F) - Patient Access, Payer to Payer, Provider Directory, Provider Access, Prior Authorization (Da Vinci CRD, PAS and CDex) and Realtime Pharmacy Benefit Check. Aetna publishes a machine-readable catalog of 139 operations and serves a Swagger 2.0 document for each one, plus live FHIR CapabilityStatements and SMART App Launch discovery documents on its production and sandbox FHIR gateways. Everything is read-only, everything requires
   OAuth 2.0 under SMART App Launch, and everything is free - there is no pricing, no plan and no metered product. Provider EDI connectivity is handled separately through the Availity portal.'
@@ -876,13 +905,13 @@ modified: '2026-10-06'
 name: Aetna
 nav: Providers
 network: true
-overview: 'Aetna publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Endpoint API, Location API, Organization API, and 12 more. Tagged areas include Health Insurance, Healthcare, FHIR, Patient Access, and Provider Directory.
+overview: 'Aetna publishes 96 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Endpoint API, Location API, Organization API, and 12 more. Tagged areas include Health Insurance, Healthcare, FHIR, Patient Access, and Provider Directory.
 
 
   The Aetna catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aetna''s developer surface includes engineering blog, code examples, authentication, changelog, sandbox, documentation, API reference, and 81 more developer resources.'
+  Aetna''s developer surface includes engineering blog, code examples, authentication, changelog, sandbox, documentation, API reference, and 86 more developer resources.'
 plans:
 - name: Aetna Plans Pricing
   plan_count: 0
@@ -903,7 +932,7 @@ press:
 - date: ''
   title: Aetna Launches New AI and Digital Tools to Improve ...
   url: https://www.cvshealth.com/news/innovation/aetna-launches-new-ai-and-digital-tools-to-improve-access-and-care.html
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Aetna Rate Limits
@@ -928,9 +957,20 @@ scopes:
   summary_line: 54 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.8
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.15
+      facet: regulatory
+      mean: 12.1
+      score: 39.8
+      weight: 0.15
+    base: 43.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.97
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
@@ -938,13 +978,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 45.5
-    contract_quality: 52.7
+    contract_quality: 56.8
     developer_ergonomics: 35.1
     discoverability: 71.4
-    operational_transparency: 31.6
-  previous_composite: 46.8
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -960,9 +1006,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 44.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

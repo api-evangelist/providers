@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -108,6 +112,36 @@ common:
   title: ''
   type: Conformance
   url: conformance/qapital-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/qapital/terms/qapital-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qapital-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qapital/privacy/qapital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qapital-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qapital/compliance/qapital-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qapital-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/qapital/eligibility/qapital-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qapital-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/qapital/ai-preferences/qapital-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/qapital-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/qapital/data-license/qapital-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qapital-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: 'Qapital ships only an end-user mobile membership app: developer.qapital.com and docs.qapital.com do not resolve at all, its sitemap lists no developer, docs or API page, and its own api.qapital.com host answers every anonymous request — /openapi.json, /swagger.json, /graphql, /docs and every /.well-known/ path — with HTTP 503 Service Unavailable, because it is the private backend for the iOS and Android apps rather than a published product.'
@@ -136,21 +170,32 @@ network: true
 overview: 'Qapital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Personal Finance, Savings, Banking, and Investing.
 
 
-  Qapital''s developer surface includes engineering blog, support, pricing, signup flow, and 11 more developer resources.'
+  Qapital''s developer surface includes engineering blog, support, pricing, signup flow, and 17 more developer resources.'
 plans:
 - name: Qapital Plans Pricing
   plan_count: 3
   slug: qapital-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Qapital Rate Limits
   slug: qapital-rate-limits
 score:
   band: thin
-  composite: 27.7
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 20.4
+      score: 14.2
+      weight: 0.15
+    base: 28.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.56
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -158,13 +203,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 27.7
+    operational_transparency: 4.8
+  previous_composite: 27.6
   provenance:
     conformance: first-party
   regulatory:
@@ -172,9 +217,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 18.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

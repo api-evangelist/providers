@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 927
-  human_in_the_loop: 18
-  name: Posthog Agentic Access
+  human_in_the_loop: 11
+  name: PostHog Agentic Access
   operation_count: 1567
   slug: posthog-agentic-access
-  summary_line: 1567 operations · 927 acting · 18 human-in-the-loop
+  summary_line: 1567 operations · 927 acting · 11 human-in-the-loop
 api_count: 1
 apis:
 - description: The PostHog Capture API allows developers to send events, identify users, and set user or group properties from any server or client. It is the primary ingestion endpoint for sending analytics data to
@@ -80,31 +84,148 @@ apis:
   baseurl_source: declared
   description: The actions API from PostHog — 4 operation(s) for actions.
   name: PostHog Actions API
+  phrasing_intents:
+  - id: actions_list
+    intent: List project actions
+    question: Which actions are set up in my project?
+  - id: actions_create
+    intent: Create an action
+    question: How do I create a new action that fires when a user completes a purchase?
+  - id: actions_retrieve
+    intent: Get an action
+    question: What steps and Slack settings does a particular action have?
+  - id: actions_update
+    intent: Replace an action's steps
+    question: How do I overwrite an action's steps in one call?
+  - id: actions_partial_update
+    intent: Change an action's tags or Slack settings
+    question: How do I add a tag to an action without resending all its steps?
+  - id: actions_destroy
+    intent: Delete an action (hard)
+    question: Can I hard delete an action instead of marking it deleted?
+  - id: actions_references_list
+    intent: Find where an action is used
+    question: Which events or insights use a particular action?
+  - id: actions_bulk_update_tags_create
+    intent: Add, remove or replace tags on actions
+    question: How do I tag many actions at once?
+  phrasing_ops: 8
   slug: posthog-actions-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The activity_logs API from PostHog — 1 operation(s) for activity_logs.
   name: PostHog Activity Logs API
+  phrasing_intents:
+  - id: activity_log_list
+    intent: List activity log entries
+    question: Who changed a feature flag or insight recently?
+  phrasing_ops: 1
   slug: posthog-activity-logs-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The alerts API from PostHog — 6 operation(s) for alerts.
   name: PostHog Alerts API
+  phrasing_intents:
+  - id: environments_alerts_list
+    intent: List legacy environment alerts
+    question: How do I list the alerts configured in a legacy environment?
+  - id: environments_alerts_create
+    intent: Create an environment-level alert
+    question: How do I create an alert on a legacy environment that watches an insight?
+  - id: environments_alerts_retrieve
+    intent: Get a legacy environment alert
+    question: How do I look up one alert in a legacy environment?
+  - id: environments_alerts_update
+    intent: Replace an environment-level alert
+    question: How do I fully replace an alert on a legacy environment?
+  - id: environments_alerts_partial_update
+    intent: Update an old-environment alert
+    question: How do I rename an alert through the deprecated environment endpoint?
+  - id: environments_alerts_destroy
+    intent: Delete an environment-level alert
+    question: How do I delete an alert from a legacy environment?
+  - id: environments_alerts_simulate_create
+    intent: Simulate an environment detector
+    question: How do I test a detector on an insight's data in a legacy environment?
+  - id: alerts_list
+    intent: List project alerts
+    question: How do I list the alerts in a project?
+  phrasing_ops: 14
   slug: posthog-alerts-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The batch_exports API from PostHog — 40 operation(s) for batch_exports.
   name: PostHog Batch Exports API
+  phrasing_intents:
+  - id: environments_batch_exports_list
+    intent: List batch exports for an environment
+    question: Which batch exports are configured for my environment?
+  - id: environments_batch_exports_create
+    intent: Create a batch export
+    question: How do I export events to a destination on a schedule?
+  - id: environments_batch_exports_backfills_list
+    intent: List backfills for a batch export
+    question: Which backfills have run for a batch export?
+  - id: environments_batch_exports_backfills_create
+    intent: Start a backfill for a batch export
+    question: How do I re-export historical data to a destination?
+  - id: environments_batch_exports_backfills_retrieve
+    intent: Get a batch export backfill
+    question: What is the status of a batch export backfill?
+  - id: environments_batch_exports_backfills_cancel_create
+    intent: Cancel a batch export backfill
+    question: How do I stop a backfill that is still running?
+  - id: environments_batch_exports_runs_list
+    intent: List runs of a batch export
+    question: Which runs have been executed for a batch export?
+  - id: environments_batch_exports_runs_retrieve
+    intent: Get a batch export run
+    question: What happened in a specific batch export run?
+  phrasing_ops: 54
   slug: posthog-batch-exports-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The code-invites API from PostHog — 2 operation(s) for code-invites.
   name: PostHog Code Invites API
+  phrasing_intents:
+  - id: code_invites_check_access_retrieve
+    intent: Check access to PostHog Code
+    question: Do I have access to PostHog Code?
+  - id: code_invites_redeem_create
+    intent: Redeem a PostHog Code invite
+    question: How do I redeem a code invite to get access to PostHog Code?
+  phrasing_ops: 2
   slug: posthog-code-invites-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The conversations API from PostHog — 14 operation(s) for conversations.
   name: PostHog Conversations API
+  phrasing_intents:
+  - id: conversations_views_list
+    intent: List saved conversation views
+    question: Which saved views of my conversations exist?
+  - id: conversations_views_create
+    intent: Create a saved conversation view
+    question: How do I save a filter as a named view of conversations?
+  - id: conversations_views_retrieve
+    intent: Get a saved conversation view
+    question: What filters does a particular saved view use?
+  - id: conversations_views_destroy
+    intent: Delete a saved conversation view
+    question: How do I remove a saved conversation view?
+  - id: conversations_tickets_list
+    intent: List conversation tickets
+    question: Which conversation tickets are open right now?
+  - id: conversations_tickets_create
+    intent: Create a conversation ticket
+    question: How do I create a new support ticket from an email or chat message?
+  - id: conversations_tickets_retrieve
+    intent: Get a conversation ticket and mark it read
+    question: What's in a specific conversation ticket and who last replied?
+  - id: conversations_tickets_update
+    intent: Update a conversation ticket
+    question: How do I change the assignee on a conversation ticket?
+  phrasing_ops: 13
   slug: posthog-conversations-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
@@ -115,21 +236,107 @@ apis:
   baseurl_source: declared
   description: The customer_analytics API from PostHog — 2 operation(s) for customer_analytics.
   name: PostHog Customer Analytics API
+  phrasing_intents:
+  - id: groups_types_metrics_list
+    intent: List usage metrics for a group type
+    question: What usage metrics are defined for a group type in my project?
+  - id: groups_types_metrics_create
+    intent: Create a usage metric for a group type
+    question: How do I define a new usage metric for a group type?
+  - id: groups_types_metrics_retrieve
+    intent: Get a group usage metric
+    question: How do I look up one usage metric for a group type?
+  - id: groups_types_metrics_update
+    intent: Replace a group usage metric
+    question: How do I overwrite a group usage metric's filters and name?
+  - id: groups_types_metrics_partial_update
+    intent: Edit a group usage metric
+    question: Can I change just the display format of a group usage metric?
+  - id: groups_types_metrics_destroy
+    intent: Remove a group usage metric
+    question: How do I delete a usage metric tracked per group type?
+  phrasing_ops: 6
   slug: posthog-customer-analytics-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The customer_journeys API from PostHog — 2 operation(s) for customer_journeys.
   name: PostHog Customer Journeys API
+  phrasing_intents:
+  - id: customer_journeys_list
+    intent: List customer journeys
+    question: Which customer journeys are set up in my project?
+  - id: customer_journeys_create
+    intent: Create a customer journey
+    question: How do I create a journey that tracks a user's path through my product?
+  - id: customer_journeys_retrieve
+    intent: Get a customer journey
+    question: What insight and name does a specific customer journey have?
+  - id: customer_journeys_update
+    intent: Replace a customer journey
+    question: How do I overwrite a customer journey's insight and name?
+  - id: customer_journeys_partial_update
+    intent: Rename or edit a customer journey
+    question: Can I rename a customer journey without resending its insight?
+  - id: customer_journeys_destroy
+    intent: Delete a customer journey
+    question: Can I delete a customer journey I no longer track?
+  phrasing_ops: 6
   slug: posthog-customer-journeys-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The customer_profile_configs API from PostHog — 2 operation(s) for customer_profile_configs.
   name: PostHog Customer Profile Configs API
+  phrasing_intents:
+  - id: customer_profile_configs_list
+    intent: List customer profile configs
+    question: Which customer profile configs are set up for my project?
+  - id: customer_profile_configs_create
+    intent: Create a customer profile config
+    question: How do I add a new customer profile config for a person or group?
+  - id: customer_profile_configs_retrieve
+    intent: Get a customer profile config
+    question: What scope and sidebar does a specific customer profile config have?
+  - id: customer_profile_configs_update
+    intent: Replace a customer profile config
+    question: How do I overwrite a customer profile config entirely?
+  - id: customer_profile_configs_partial_update
+    intent: Edit a customer profile config
+    question: Can I change just the sidebar of a customer profile config?
+  - id: customer_profile_configs_destroy
+    intent: Delete the customer profile config
+    question: How do I delete a customer profile config?
+  phrasing_ops: 6
   slug: posthog-customer-profile-configs-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The dashboards API from PostHog — 40 operation(s) for dashboards.
   name: PostHog Dashboards API
+  phrasing_intents:
+  - id: environments_dashboards_collaborators_list
+    intent: List collaborators on an environment dashboard
+    question: Who has access to a dashboard in an environment?
+  - id: environments_dashboards_collaborators_create
+    intent: Invite a collaborator to an environment dashboard
+    question: How do I share an environment dashboard with a teammate?
+  - id: environments_dashboards_collaborators_destroy
+    intent: Remove a collaborator from an environment dashboard
+    question: How do I revoke someone's access to an environment dashboard?
+  - id: environments_data_color_themes_list
+    intent: List data color themes in an environment
+    question: What data color themes exist in an environment?
+  - id: environments_data_color_themes_create
+    intent: Create a data color theme in an environment
+    question: How do I define a new data color theme for an environment?
+  - id: environments_data_color_themes_retrieve
+    intent: Get an environment data color theme
+    question: What colors does a specific environment data theme use?
+  - id: environments_data_color_themes_update
+    intent: Replace an environment data color theme
+    question: How do I overwrite an environment data theme's colors?
+  - id: environments_data_color_themes_partial_update
+    intent: Update a dashboard color theme in an environment
+    question: How do I change the colors of an environment's dashboard theme?
+  phrasing_ops: 18
   slug: posthog-dashboards-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
@@ -140,121 +347,577 @@ apis:
   baseurl_source: declared
   description: The desktop_recordings API from PostHog — 3 operation(s) for desktop_recordings.
   name: PostHog Desktop Recordings API
+  phrasing_intents:
+  - id: desktop_recordings_list
+    intent: List desktop meeting recordings
+    question: Which desktop recordings have been captured in my project?
+  - id: desktop_recordings_create
+    intent: Start a desktop recording and get an upload token
+    question: How do I start a desktop recording and get the upload token for the desktop SDK?
+  - id: desktop_recordings_retrieve
+    intent: Get a desktop recording
+    question: What are the details of one desktop recording?
+  - id: desktop_recordings_update
+    intent: Replace a desktop recording's transcript
+    question: How do I overwrite a desktop recording's transcript and summary?
+  - id: desktop_recordings_partial_update
+    intent: Update a desktop recording's status or notes
+    question: Can I change just the status of a desktop recording?
+  - id: desktop_recordings_destroy
+    intent: Delete a desktop recording
+    question: How do I delete a desktop recording?
+  - id: desktop_recordings_append_segments_create
+    intent: Append transcript segments to a recording
+    question: How do I stream transcript segments into a desktop recording in real time?
+  phrasing_ops: 7
   slug: posthog-desktop-recordings-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The early_access_features API from PostHog — 2 operation(s) for early_access_features.
   name: PostHog Early Access Features API
+  phrasing_intents:
+  - id: early_access_feature_list
+    intent: List early access features
+    question: Which features are in early access for my project?
+  - id: early_access_feature_create
+    intent: Create an early access feature
+    question: How do I add a new feature to early access?
+  - id: early_access_feature_retrieve
+    intent: Get an early access feature
+    question: What stage is a particular early access feature in?
+  - id: early_access_feature_update
+    intent: Replace an early access feature
+    question: How do I fully replace an early access feature's details?
+  - id: early_access_feature_partial_update
+    intent: Change an early access feature's stage
+    question: Can I move an early access feature to a new stage without resending everything?
+  - id: early_access_feature_destroy
+    intent: Delete an early access feature
+    question: How do I remove an early access feature from a project?
+  phrasing_ops: 6
   slug: posthog-early-access-features-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The endpoints API from PostHog — 16 operation(s) for endpoints.
   name: PostHog Endpoints API
+  phrasing_intents:
+  - id: environments_endpoints_list
+    intent: List endpoints in an environment
+    question: Which endpoints exist in an older environment?
+  - id: environments_endpoints_create
+    intent: Create an endpoint in an environment
+    question: How do I create a new endpoint in an environment?
+  - id: environments_endpoints_retrieve
+    intent: Get an endpoint in an environment
+    question: Is a given named endpoint in this environment materialized?
+  - id: environments_endpoints_update
+    intent: Replace an endpoint in an environment
+    question: How do I overwrite an endpoint's query in an environment?
+  - id: environments_endpoints_partial_update
+    intent: Patch an endpoint in an environment
+    question: Can I change just the description of an endpoint in an environment?
+  - id: environments_endpoints_destroy
+    intent: Delete an endpoint in an environment
+    question: How do I delete an endpoint from an environment?
+  - id: environments_endpoints_materialization_preview_create
+    intent: Preview materialization of an endpoint
+    question: What will an endpoint's query look like after materialization?
+  - id: environments_endpoints_materialization_status_retrieve
+    intent: Check an environment endpoint's materialization status
+    question: Has the endpoint in my environment been materialized yet?
+  phrasing_ops: 26
   slug: posthog-endpoints-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The environments API from PostHog — 15 operation(s) for environments.
   name: PostHog Environments API
+  phrasing_intents:
+  - id: environments_list
+    intent: List environments in a project
+    question: What environments exist in my PostHog project?
+  - id: environments_create
+    intent: Create an environment in a project
+    question: How do I add a new environment to a project?
+  - id: environments_retrieve
+    intent: Get an environment in a project
+    question: What are the settings of one environment in my project?
+  - id: environments_update
+    intent: Replace an environment's settings
+    question: How do I overwrite all settings of an environment?
+  - id: environments_partial_update
+    intent: Change some settings of an environment
+    question: How do I turn on session recording for just one environment?
+  - id: environments_destroy
+    intent: Delete an environment from a project
+    question: How do I remove an environment from a project?
+  - id: environments_activity_retrieve
+    intent: Get an environment's activity log
+    question: What has happened in a particular environment recently?
+  - id: environments_add_product_intent_partial_update
+    intent: Add a product intent to an environment
+    question: How do I add a product intent to a team's environment?
+  phrasing_ops: 23
   slug: posthog-environments-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The error_tracking API from PostHog — 56 operation(s) for error_tracking.
   name: PostHog Error Tracking API
+  phrasing_intents:
+  - id: environments_error_tracking_releases_list
+    intent: List error tracking releases for an environment
+    question: Which error tracking releases are available in my environment?
+  - id: environments_error_tracking_releases_create
+    intent: Create an error tracking release for an environment
+    question: How do I register a new error tracking release for an environment?
+  - id: environments_error_tracking_releases_retrieve
+    intent: Get an error tracking release
+    question: What version and hash does a specific error tracking release have?
+  - id: environments_error_tracking_releases_update
+    intent: Replace an error tracking release
+    question: Can I overwrite an existing error tracking release's version and hash?
+  - id: environments_error_tracking_releases_partial_update
+    intent: Patch an error tracking release
+    question: Can I change just the version of an error tracking release?
+  - id: environments_error_tracking_releases_destroy
+    intent: Delete an error tracking release
+    question: How do I remove an error tracking release from an environment?
+  - id: environments_error_tracking_releases_hash_retrieve
+    intent: Look up an error tracking release by hash
+    question: Which release does a given error tracking release hash belong to?
+  - id: environments_error_tracking_symbol_sets_list
+    intent: List error tracking symbol sets for an environment
+    question: What source maps are uploaded for error tracking in my environment?
+  phrasing_ops: 90
   slug: posthog-error-tracking-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The event_filter API from PostHog — 3 operation(s) for event_filter.
   name: PostHog Event Filter API
+  phrasing_intents:
+  - id: event_filter_retrieve
+    intent: Get the event filter config
+    question: What event filter is my team using?
+  - id: event_filter_create
+    intent: Create or update the event filter
+    question: How do I drop events that match a condition?
+  - id: event_filter_metrics_retrieve
+    intent: Get event filter time-series metrics
+    question: How many events has my event filter dropped over time?
+  - id: event_filter_metrics_totals_retrieve
+    intent: Get aggregate event filter metric totals
+    question: What are the total counts for my event filter, summed up rather than over time?
+  phrasing_ops: 4
   slug: posthog-event-filter-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The event_schemas API from PostHog — 2 operation(s) for event_schemas.
   name: PostHog Event Schemas API
+  phrasing_intents:
+  - id: event_schemas_list
+    intent: List event schemas in a project
+    question: What event schemas are defined in my project?
+  - id: event_schemas_create
+    intent: Create an event schema
+    question: How do I define a new event schema for my project?
+  - id: event_schemas_update
+    intent: Replace an event schema
+    question: How do I overwrite an event schema completely?
+  - id: event_schemas_partial_update
+    intent: Update an event schema partially
+    question: Can I change just the definition of an existing event schema?
+  - id: event_schemas_destroy
+    intent: Delete an event schema
+    question: How do I remove an event schema from my project?
+  phrasing_ops: 5
   slug: posthog-event-schemas-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The events API from PostHog — 6 operation(s) for events.
   name: PostHog Events API
+  phrasing_intents:
+  - id: environments_events_list
+    intent: List events in an environment (deprecated)
+    question: Can I still list events in an environment with the deprecated environment endpoint?
+  - id: environments_events_retrieve
+    intent: Get an event in an environment (deprecated)
+    question: Can I fetch a single event by ID in an environment with the deprecated endpoint?
+  - id: environments_events_values_retrieve
+    intent: Get event values in an environment (deprecated)
+    question: Can I still get distinct values for an event property in an environment?
+  - id: events_list
+    intent: List events in a project
+    question: How do I list events for a project using the projects endpoint?
+  - id: events_retrieve
+    intent: Get an event in a project
+    question: How do I fetch one event by ID in a project?
+  - id: events_values_retrieve
+    intent: Get event values in a project
+    question: How do I get the distinct values of an event property in a project?
+  phrasing_ops: 6
   slug: posthog-events-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The experiment_holdouts API from PostHog — 2 operation(s) for experiment_holdouts.
   name: PostHog Experiment Holdouts API
+  phrasing_intents:
+  - id: experiment_holdouts_list
+    intent: List holdout groups in an experiment
+    question: Which users are held out of an A/B test?
+  - id: experiment_holdouts_create
+    intent: Create an experiment holdout
+    question: How do I add a new holdout group to an experiment?
+  - id: experiment_holdouts_retrieve
+    intent: Get an experiment holdout
+    question: What filters does a specific holdout use?
+  - id: experiment_holdouts_update
+    intent: Replace an experiment holdout
+    question: How do I overwrite an existing holdout group?
+  - id: experiment_holdouts_partial_update
+    intent: Rename or edit an experiment holdout
+    question: How do I change which users a holdout group includes?
+  - id: experiment_holdouts_destroy
+    intent: Delete an experiment holdout
+    question: How do I remove a holdout group from an experiment?
+  phrasing_ops: 6
   slug: posthog-experiment-holdouts-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The experiment_saved_metrics API from PostHog — 2 operation(s) for experiment_saved_metrics.
   name: PostHog Experiment Saved Metrics API
+  phrasing_intents:
+  - id: experiment_saved_metrics_list
+    intent: List saved metrics for experiments
+    question: Which saved metrics are available for my experiments?
+  - id: experiment_saved_metrics_create
+    intent: Create a saved metric for experiments
+    question: How do I save a custom metric for use in experiments?
+  - id: experiment_saved_metrics_retrieve
+    intent: Get one saved metric for experiments
+    question: What query does a particular saved metric use?
+  - id: experiment_saved_metrics_update
+    intent: Replace a saved metric for experiments
+    question: How do I overwrite an experiment saved metric with a new query?
+  - id: experiment_saved_metrics_partial_update
+    intent: Edit fields of a saved metric
+    question: Can I change just the description of an experiment saved metric?
+  - id: experiment_saved_metrics_destroy
+    intent: Delete a saved metric for experiments
+    question: How do I remove a saved metric from my experiments?
+  phrasing_ops: 6
   slug: posthog-experiment-saved-metrics-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The experiments API from PostHog — 18 operation(s) for experiments.
   name: PostHog Experiments API
+  phrasing_intents:
+  - id: experiments_list
+    intent: List experiments in a project
+    question: Which A/B experiments are running in my project?
+  - id: experiments_create
+    intent: Create a new experiment
+    question: How do I set up a new A/B experiment with a feature flag?
+  - id: experiments_retrieve
+    intent: Get an experiment's status and results
+    question: What is the current status of a specific experiment?
+  - id: experiments_update
+    intent: Replace an experiment's configuration
+    question: How do I change an experiment's metrics or variants in one full update?
+  - id: experiments_partial_update
+    intent: Change an experiment's name or description
+    question: How do I rename an experiment?
+  - id: experiments_destroy
+    intent: Delete an experiment (hard delete not allowed)
+    question: Can I hard delete an experiment?
+  - id: experiments_archive_create
+    intent: Archive an ended experiment
+    question: How do I archive an experiment that has ended?
+  - id: experiments_copy_to_project_create
+    intent: Copy an experiment to another team's project
+    question: How do I copy an experiment into a different team's project?
+  phrasing_ops: 22
   slug: posthog-experiments-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The feature_flags API from PostHog — 19 operation(s) for feature_flags.
   name: PostHog Feature Flags API
+  phrasing_intents:
+  - id: feature_flags_list
+    intent: List feature flags
+    question: Which feature flags are active in my project?
+  - id: feature_flags_create
+    intent: Create a feature flag
+    question: How do I create a feature flag that targets specific users?
+  - id: feature_flags_retrieve
+    intent: Get a feature flag
+    question: What filters and status does a specific feature flag have?
+  - id: feature_flags_update
+    intent: Replace a feature flag
+    question: How do I overwrite a feature flag's filters and evaluation contexts?
+  - id: feature_flags_partial_update
+    intent: Update a feature flag
+    question: Can I deactivate a feature flag without replacing it?
+  - id: feature_flags_destroy
+    intent: Delete a feature flag
+    question: How do I delete a feature flag?
+  - id: feature_flags_activity_retrieve
+    intent: Get a flag's activity log
+    question: Who changed a feature flag and when?
+  - id: feature_flags_create_static_cohort_for_flag_create
+    intent: Create a cohort from a flag
+    question: How do I create a static cohort from a flag's filters?
+  phrasing_ops: 23
   slug: posthog-feature-flags-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The file_system_shortcut API from PostHog — 6 operation(s) for file_system_shortcut.
   name: PostHog File System Shortcut API
+  phrasing_intents:
+  - id: environments_file_system_shortcut_list
+    intent: List file system shortcuts in an environment
+    question: How do I see the file system shortcuts in an environment?
+  - id: environments_file_system_shortcut_create
+    intent: Create a file system shortcut in an environment
+    question: How do I add a file system shortcut to an environment?
+  - id: environments_file_system_shortcut_retrieve
+    intent: Get a file system shortcut in an environment
+    question: How do I read one file system shortcut in an environment?
+  - id: environments_file_system_shortcut_update
+    intent: Replace a file system shortcut in an environment
+    question: How do I overwrite an existing file system shortcut in an environment?
+  - id: environments_file_system_shortcut_partial_update
+    intent: Change a file system shortcut in an environment
+    question: How do I change just the path of a shortcut in an environment?
+  - id: environments_file_system_shortcut_destroy
+    intent: Delete a file system shortcut in an environment
+    question: How do I remove a file system shortcut from an environment?
+  - id: environments_file_system_shortcut_reorder_create
+    intent: Reorder shortcuts in an environment
+    question: How do I change the display order of shortcuts in an environment?
+  - id: file_system_shortcut_list
+    intent: List file system shortcuts in a project
+    question: How do I see the file system shortcuts in a project?
+  phrasing_ops: 14
   slug: posthog-file-system-shortcut-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The flag_value API from PostHog — 1 operation(s) for flag_value.
   name: PostHog Flag Value API
+  phrasing_intents:
+  - id: flag_value_values_retrieve
+    intent: List possible values for a feature flag
+    question: What values can a feature flag take?
+  phrasing_ops: 1
   slug: posthog-flag-value-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The groups_types API from PostHog — 7 operation(s) for groups_types.
   name: PostHog Groups Types API
+  phrasing_intents:
+  - id: groups_types_list
+    intent: List group types
+    question: Which group types are defined in my project?
+  - id: groups_types_destroy
+    intent: Delete a group type
+    question: How do I remove a group type from my project?
+  - id: groups_types_create_detail_dashboard_update
+    intent: Create a group type with a detail dashboard
+    question: How do I create a group type and set its detail dashboard at the same time?
+  - id: groups_types_set_default_columns_update
+    intent: Set default columns for a group type
+    question: How do I change which columns show by default for a group type?
+  - id: groups_types_update_metadata_partial_update
+    intent: Update a group type's metadata
+    question: How do I rename a group type's singular or plural name?
+  phrasing_ops: 5
   slug: posthog-groups-types-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The health_issues API from PostHog — 4 operation(s) for health_issues.
   name: PostHog Health Issues API
+  phrasing_intents:
+  - id: health_issues_list
+    intent: List health issues in a project
+    question: What health issues are flagged in my project?
+  - id: health_issues_retrieve
+    intent: Get one health issue
+    question: What is the status of a specific health issue?
+  - id: health_issues_partial_update
+    intent: Change a health issue's status or severity
+    question: Can I mark a health issue as resolved without replacing its payload?
+  - id: health_issues_resolve_create
+    intent: Resolve a health issue with a payload
+    question: How do I close a health issue and record why?
+  - id: health_issues_summary_retrieve
+    intent: Get a health issue summary for a project
+    question: How many health issues of each severity does my project have?
+  phrasing_ops: 5
   slug: posthog-health-issues-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The heatmap_screenshots API from PostHog — 2 operation(s) for heatmap_screenshots.
   name: PostHog Heatmap Screenshots API
+  phrasing_intents:
+  - id: environments_heatmap_screenshots_content_retrieve
+    intent: Get a heatmap screenshot (legacy path)
+    question: How do I download a saved heatmap screenshot using the legacy environment path?
+  - id: heatmap_screenshots_content_retrieve
+    intent: Get a heatmap screenshot
+    question: How do I download a saved heatmap screenshot by its ID?
+  phrasing_ops: 2
   slug: posthog-heatmap-screenshots-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The hog_function_templates API from PostHog — 3 operation(s) for hog_function_templates.
   name: PostHog Hog Function Templates API
+  phrasing_intents:
+  - id: hog_function_templates_list
+    intent: List project Hog function templates
+    question: What Hog function templates are available in my project?
+  - id: hog_function_templates_retrieve
+    intent: Get one Hog function template
+    question: Can I look up a single Hog function template by its ID?
+  - id: public_hog_function_templates_list
+    intent: List public Hog function templates
+    question: Which public Hog function templates can I use across projects?
+  phrasing_ops: 3
   slug: posthog-hog-function-templates-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The hog_functions API from PostHog — 20 operation(s) for hog_functions.
   name: PostHog Hog Functions API
+  phrasing_intents:
+  - id: environments_hog_functions_list
+    intent: List Hog functions in an environment
+    question: What Hog functions are set up in my legacy environment?
+  - id: environments_hog_functions_create
+    intent: Create a Hog function in an environment
+    question: How do I add a Hog function to an environment using the legacy endpoint?
+  - id: environments_hog_functions_retrieve
+    intent: Get a Hog function in an environment
+    question: What filters and mappings does a specific Hog function in an environment have?
+  - id: environments_hog_functions_update
+    intent: Replace a Hog function in an environment
+    question: How do I overwrite an existing Hog function in an environment?
+  - id: environments_hog_functions_partial_update
+    intent: Update a Hog function in an environment
+    question: How do I disable just one Hog function in an environment?
+  - id: environments_hog_functions_destroy
+    intent: Delete a Hog function in an environment
+    question: Can I hard delete a Hog function from an environment?
+  - id: environments_hog_functions_enable_backfills_create
+    intent: Enable backfills on a Hog function in an environment
+    question: How do I re-run an environment function on past events?
+  - id: environments_hog_functions_invocations_create
+    intent: Test a Hog function in an environment
+    question: How do I test a Hog function in an environment with a sample event?
+  phrasing_ops: 28
   slug: posthog-hog-functions-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The insights API from PostHog — 36 operation(s) for insights.
   name: PostHog Insights API
+  phrasing_intents:
+  - id: environments_insights_thresholds_list
+    intent: List thresholds on an insight (legacy)
+    question: How do I see the thresholds set on an insight in the legacy environments path?
+  - id: environments_insights_thresholds_retrieve
+    intent: Get one threshold on an insight (legacy)
+    question: How do I fetch a single threshold on an insight using the legacy environments path?
+  - id: insights_thresholds_list
+    intent: List thresholds on an insight
+    question: Which thresholds are set on a saved insight?
+  - id: insights_thresholds_retrieve
+    intent: Get one threshold on an insight
+    question: How do I fetch a single threshold on an insight?
+  phrasing_ops: 4
   slug: posthog-insights-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The integrations API from PostHog — 52 operation(s) for integrations.
   name: PostHog Integrations API
+  phrasing_intents:
+  - id: environments_integrations_list
+    intent: List integrations on an environment
+    question: Which integrations are configured on an environment?
+  - id: environments_integrations_create
+    intent: Create an integration on an environment
+    question: How do I add a new integration to an environment?
+  - id: environments_integrations_retrieve
+    intent: Get an environment integration
+    question: What are the settings of one integration on an environment?
+  - id: environments_integrations_destroy
+    intent: Delete an environment integration
+    question: How do I remove an integration from an environment?
+  - id: environments_integrations_channels_retrieve
+    intent: List an integration's channels
+    question: What channels does an integration have?
+  - id: environments_integrations_clickup_lists_retrieve
+    intent: List an integration's ClickUp lists
+    question: Which ClickUp lists can an integration post to?
+  - id: environments_integrations_clickup_spaces_retrieve
+    intent: List an integration's ClickUp spaces
+    question: What ClickUp spaces can an integration post to?
+  - id: environments_integrations_clickup_workspaces_retrieve
+    intent: List an integration's ClickUp workspaces
+    question: Which ClickUp workspaces can an integration post to?
+  phrasing_ops: 54
   slug: posthog-integrations-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The js-snippet API from PostHog — 2 operation(s) for js-snippet.
   name: PostHog Js Snippet API
+  phrasing_intents:
+  - id: js_snippet_resolve_retrieve
+    intent: Preview what a JS snippet pin resolves to
+    question: How do I see what the current JS snippet would resolve to without saving it?
+  - id: js_snippet_version_retrieve
+    intent: Get the current JS snippet version pin
+    question: Which version pin is my team's JS snippet currently on?
+  - id: js_snippet_version_partial_update
+    intent: Change the JS snippet version pin
+    question: How do I roll the team's JS snippet pin to a different version?
+  phrasing_ops: 3
   slug: posthog-js-snippet-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The lineage API from PostHog — 1 operation(s) for lineage.
   name: PostHog Lineage API
+  phrasing_intents:
+  - id: lineage_get_upstream_retrieve
+    intent: Get upstream lineage for a project
+    question: Which sources feed a given project?
+  phrasing_ops: 1
   slug: posthog-lineage-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The live_debugger_breakpoints API from PostHog — 4 operation(s) for live_debugger_breakpoints.
   name: PostHog Live Debugger Breakpoints API
+  phrasing_intents:
+  - id: live_debugger_breakpoints_list
+    intent: List live debugger breakpoints
+    question: Which breakpoints are set for live debugging in my project?
+  - id: live_debugger_breakpoints_create
+    intent: Set a live debugging breakpoint
+    question: How do I pause execution at a specific line of code in live debugging?
+  - id: live_debugger_breakpoints_retrieve
+    intent: Get a live debugging breakpoint
+    question: What line and condition does a particular live breakpoint have?
+  - id: live_debugger_breakpoints_update
+    intent: Replace a live debugging breakpoint
+    question: How do I overwrite a live breakpoint's condition or line number?
+  - id: live_debugger_breakpoints_partial_update
+    intent: Change a live debugging breakpoint
+    question: Can I disable a live debugging breakpoint without deleting it?
+  - id: live_debugger_breakpoints_destroy
+    intent: Delete a live debugging breakpoint
+    question: How do I remove a live debugging breakpoint?
+  - id: live_debugger_breakpoints_active_retrieve
+    intent: Get active live debugging breakpoints
+    question: Which breakpoints are currently active in my project?
+  - id: live_debugger_breakpoints_breakpoint_hits_retrieve
+    intent: List live debugging breakpoint hits
+    question: Where have my live debugging breakpoints been hit?
+  phrasing_ops: 8
   slug: posthog-live-debugger-breakpoints-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
@@ -265,91 +928,457 @@ apis:
   baseurl_source: declared
   description: The logs API from PostHog — 43 operation(s) for logs.
   name: PostHog Logs API
+  phrasing_intents:
+  - id: environments_logs_alerts_list
+    intent: List log alerts in an environment
+    question: What log alerts are configured in my environment?
+  - id: environments_logs_alerts_create
+    intent: Create a log alert
+    question: How do I get notified when log errors cross a threshold?
+  - id: environments_logs_alerts_retrieve
+    intent: Get a log alert
+    question: What filters and thresholds does a specific log alert use?
+  - id: environments_logs_alerts_update
+    intent: Replace a log alert
+    question: How do I change the filters on an existing log alert?
+  - id: environments_logs_alerts_partial_update
+    intent: Update fields of a log alert
+    question: Can I turn off a log alert without deleting it?
+  - id: environments_logs_alerts_destroy
+    intent: Delete a log alert
+    question: How do I delete a log alert I no longer need?
+  - id: environments_logs_alerts_destinations_create
+    intent: Add a notification destination to a log alert
+    question: How do I get a log alert's notifications sent to Slack?
+  - id: environments_logs_alerts_destinations_delete_create
+    intent: Delete a log alert's notification destination
+    question: How do I stop a log alert from sending notifications to one destination?
+  phrasing_ops: 63
   slug: posthog-logs-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The managed_viewsets API from PostHog — 1 operation(s) for managed_viewsets.
   name: PostHog Managed Viewsets API
+  phrasing_intents:
+  - id: managed_viewsets_retrieve
+    intent: List views in a managed viewset
+    question: Which views are included in a managed viewset of a given kind?
+  - id: managed_viewsets_update
+    intent: Enable or disable a managed viewset
+    question: How do I turn a managed viewset on or off for my project?
+  phrasing_ops: 2
   slug: posthog-managed-viewsets-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The max API from PostHog — 7 operation(s) for max.
   name: PostHog Max API
+  phrasing_intents:
+  - id: conversations_list
+    intent: List conversations in a project
+    question: What conversations exist in my PostHog project?
+  - id: conversations_create
+    intent: Start or stream a conversation
+    question: How do I start a new conversation with the AI agent?
+  - id: conversations_retrieve
+    intent: Get a conversation
+    question: What messages are in a particular conversation?
+  - id: conversations_append_message_create
+    intent: Append a message without processing
+    question: How do I add a message to a conversation without triggering AI processing?
+  - id: conversations_cancel_partial_update
+    intent: Cancel a conversation's partial update
+    question: How do I cancel a conversation that is still being processed?
+  - id: conversations_queue_retrieve
+    intent: Get a conversation's queue
+    question: What is in the queue of a conversation?
+  - id: conversations_queue_create
+    intent: Queue a conversation
+    question: How do I queue a conversation so it can be processed later?
+  - id: conversations_queue_partial_update
+    intent: Update a queued item
+    question: How do I change the status of a queued item?
+  phrasing_ops: 10
   slug: posthog-max-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The max_tools API from PostHog — 1 operation(s) for max_tools.
   name: PostHog Max Tools API
+  phrasing_intents:
+  - id: max_tools_create_and_query_insight_create
+    intent: Create and query an insight with MAX tools
+    question: How do I build a funnel or retention insight with MAX tools?
+  phrasing_ops: 1
   slug: posthog-max-tools-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The mcp_store API from PostHog — 10 operation(s) for mcp_store.
   name: PostHog MCP Store API
+  phrasing_intents:
+  - id: mcp_server_installations_list
+    intent: List MCP server installations
+    question: Which MCP server installations are connected to my PostHog project?
+  - id: mcp_server_installations_create
+    intent: Install an MCP server template
+    question: How do I install an MCP server template into my project?
+  - id: mcp_server_installations_retrieve
+    intent: Get an MCP server installation
+    question: What template and proxy URL does a specific MCP server installation use?
+  - id: mcp_server_installations_update
+    intent: Replace an MCP server installation
+    question: Can I overwrite an MCP server installation's full record?
+  - id: mcp_server_installations_partial_update
+    intent: Enable or disable an MCP server installation
+    question: Can I turn an MCP server installation on or off without resending it?
+  - id: mcp_server_installations_destroy
+    intent: Remove an MCP server installation
+    question: How do I disconnect and remove an MCP server installation?
+  - id: mcp_server_installations_proxy_create
+    intent: Proxy an MCP server installation
+    question: Can I proxy an MCP server installation through a different URL?
+  - id: mcp_server_installations_tools_retrieve
+    intent: List an MCP server installation's tools
+    question: Which tools does an MCP server installation expose?
+  phrasing_ops: 14
   slug: posthog-mcp-store-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The mcp_tools API from PostHog — 1 operation(s) for mcp_tools.
   name: PostHog MCP Tools API
+  phrasing_intents:
+  - id: mcp_tools_create
+    intent: Invoke an MCP tool directly
+    question: Can my MCP caller invoke a Max AI tool without a full LangChain conversation?
+  phrasing_ops: 1
   slug: posthog-mcp-tools-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The notebooks API from PostHog — 16 operation(s) for notebooks.
   name: PostHog Notebooks API
+  phrasing_intents:
+  - id: notebooks_list
+    intent: List notebooks in a project
+    question: Which notebooks exist in my project?
+  - id: notebooks_create
+    intent: Create a notebook
+    question: How do I create a new notebook?
+  - id: notebooks_retrieve
+    intent: Get a notebook
+    question: How do I read the content of a notebook?
+  - id: notebooks_update
+    intent: Replace a notebook's content
+    question: How do I overwrite a notebook's content completely?
+  - id: notebooks_partial_update
+    intent: Edit a notebook's title or content
+    question: How do I rename a notebook?
+  - id: notebooks_destroy
+    intent: Delete a notebook
+    question: How do I delete a notebook?
+  - id: notebooks_activity_retrieve
+    intent: Get a notebook's edit history
+    question: Who edited a notebook and when?
+  - id: notebooks_collab_save_create
+    intent: Save collaborative edits to a notebook
+    question: How do I save collaborative edits to a notebook?
+  phrasing_ops: 20
   slug: posthog-notebooks-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The object_media_previews API from PostHog — 3 operation(s) for object_media_previews.
   name: PostHog Object Media Previews API
+  phrasing_intents:
+  - id: object_media_previews_list
+    intent: List object media previews
+    question: Which media previews are available for an object in my project?
+  - id: object_media_previews_create
+    intent: Create an object media preview
+    question: How do I add a media preview for an object?
+  - id: object_media_previews_retrieve
+    intent: Get an object media preview
+    question: What media preview is stored for an object?
+  - id: object_media_previews_update
+    intent: Replace an object media preview
+    question: How do I overwrite an object media preview completely?
+  - id: object_media_previews_partial_update
+    intent: Update an object media preview
+    question: Can I change just the metadata on an object media preview?
+  - id: object_media_previews_destroy
+    intent: Delete an object media preview
+    question: How can I remove an object media preview from a project?
+  - id: object_media_previews_preferred_for_event_retrieve
+    intent: Get the preferred media preview for an event
+    question: Which media preview is shown for an event definition?
+  phrasing_ops: 7
   slug: posthog-object-media-previews-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The organizations API from PostHog — 5 operation(s) for organizations.
   name: PostHog Organizations API
+  phrasing_intents:
+  - id: org_organizations_integrations_list
+    intent: List organization-level integrations
+    question: Which integrations are connected to my whole organization?
+  - id: org_organizations_integrations_retrieve
+    intent: Get an organization integration
+    question: How do I look up one organization-level integration?
+  - id: org_organization_integrations_destroy
+    intent: Disconnect an organization integration
+    question: How do I disconnect an integration from my whole organization?
+  - id: integrations_environment_mapping_partial_update
+    intent: Map environments for an organization integration
+    question: How do I map which environments an organization integration covers?
+  phrasing_ops: 4
   slug: posthog-organizations-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The persisted_folder API from PostHog — 4 operation(s) for persisted_folder.
   name: PostHog Persisted Folder API
+  phrasing_intents:
+  - id: environments_persisted_folder_list
+    intent: List persisted folders in an environment
+    question: Which folders are pinned in an older environment?
+  - id: environments_persisted_folder_create
+    intent: Create a persisted folder in an environment
+    question: How do I add a pinned folder to an environment?
+  - id: environments_persisted_folder_retrieve
+    intent: Get a persisted folder in an environment
+    question: What type and path does a persisted folder in an environment have?
+  - id: environments_persisted_folder_update
+    intent: Replace a persisted folder in an environment
+    question: Can I overwrite an existing persisted folder's type and path in an environment?
+  - id: environments_persisted_folder_partial_update
+    intent: Change a persisted folder in an environment
+    question: Can I change just the path of a folder in an environment?
+  - id: environments_persisted_folder_destroy
+    intent: Delete a persisted folder in an environment
+    question: How do I remove a folder from an environment?
+  - id: persisted_folder_list
+    intent: List persisted folders in a project
+    question: Which folders are pinned in my project?
+  - id: persisted_folder_create
+    intent: Create a persisted folder in a project
+    question: How do I add a pinned folder to a project?
+  phrasing_ops: 12
   slug: posthog-persisted-folder-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The persons API from PostHog — 40 operation(s) for persons.
   name: PostHog Persons API
+  phrasing_intents:
+  - id: environments_persons_list
+    intent: List people in an environment
+    question: How do I list all people in a project environment?
+  - id: environments_persons_retrieve
+    intent: Get a person in an environment
+    question: How do I look up one person by ID in an environment?
+  - id: environments_persons_update
+    intent: Replace a person's properties
+    question: How do I overwrite all of a person's properties in an environment?
+  - id: environments_persons_partial_update
+    intent: Partially update a person record by person ID
+    question: Can I change an existing person's distinct IDs by passing the person ID?
+  - id: environments_persons_activity_retrieve
+    intent: Get one person's activity in an environment
+    question: How do I see the event activity of one person in an environment?
+  - id: environments_persons_delete_property_create
+    intent: Delete a property from a person
+    question: How do I remove a property from a person in an environment?
+  - id: environments_persons_properties_timeline_retrieve
+    intent: Get a person's property timeline
+    question: How do I see how a person's properties changed over time?
+  - id: environments_persons_split_create
+    intent: Split a person into a new person
+    question: How do I split a person into a new person record?
+  phrasing_ops: 48
   slug: posthog-persons-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The platform_features API from PostHog — 26 operation(s) for platform_features.
   name: PostHog Platform Features API
+  phrasing_intents:
+  - id: approval_policies_list
+    intent: List approval policies
+    question: Which approval policies are set up for my project?
+  - id: approval_policies_create
+    intent: Create an approval policy
+    question: How do I require approval before changing a feature flag?
+  - id: approval_policies_retrieve
+    intent: Get an approval policy
+    question: What conditions does a specific approval policy require?
+  - id: approval_policies_update
+    intent: Replace an approval policy
+    question: How do I overwrite an existing approval policy with new conditions?
+  - id: approval_policies_partial_update
+    intent: Change some fields of an approval policy
+    question: Can I disable an approval policy without deleting it?
+  - id: approval_policies_destroy
+    intent: Delete an approval policy
+    question: Can I delete an approval policy in a project?
+  - id: change_requests_list
+    intent: List change requests
+    question: Which change requests are waiting for approval in my project?
+  - id: change_requests_retrieve
+    intent: Get a change request
+    question: What does a specific change request ask for and who requested it?
+  phrasing_ops: 27
   slug: posthog-platform-features-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The plugin_configs API from PostHog — 2 operation(s) for plugin_configs.
   name: PostHog Plugin Configs API
+  phrasing_intents:
+  - id: environments_plugin_configs_logs_list
+    intent: List logs for a plugin config (legacy path)
+    question: How do I read the logs of a plugin config using the legacy environments path?
+  - id: plugin_configs_logs_list
+    intent: List logs for a plugin configuration
+    question: Can I see the execution logs of a specific plugin configuration?
+  phrasing_ops: 2
   slug: posthog-plugin-configs-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The product_analytics API from PostHog — 32 operation(s) for product_analytics.
   name: PostHog Product Analytics API
+  phrasing_intents:
+  - id: environments_elements_list
+    intent: List elements captured on a page
+    question: Which page elements have been captured in my PostHog project?
+  - id: environments_elements_create
+    intent: Capture a new page element
+    question: How do I capture a new button or link on my site for analysis?
+  - id: environments_elements_retrieve
+    intent: Get a captured page element
+    question: What attributes does a specific captured element have?
+  - id: environments_elements_update
+    intent: Replace a captured page element
+    question: How do I overwrite a captured element's attributes?
+  - id: environments_elements_partial_update
+    intent: Change some attributes of a captured element
+    question: Can I change just the text or class of a captured element?
+  - id: environments_elements_destroy
+    intent: Delete a captured page element
+    question: How do I remove a captured element I no longer want?
+  - id: environments_elements_stats_retrieve
+    intent: Get statistics about captured elements
+    question: How many times has each captured element been clicked?
+  - id: environments_elements_values_retrieve
+    intent: Get the values captured for elements
+    question: What values have been captured for each captured element?
+  phrasing_ops: 50
   slug: posthog-product-analytics-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The product_tours API from PostHog — 7 operation(s) for product_tours.
   name: PostHog Product Tours API
+  phrasing_intents:
+  - id: product_tours_list
+    intent: List product tours
+    question: Which onboarding tours are set up in my project?
+  - id: product_tours_create
+    intent: Create a product tour
+    question: How do I create a new onboarding tour?
+  - id: product_tours_retrieve
+    intent: Get a product tour
+    question: What steps and content does a specific product tour have?
+  - id: product_tours_update
+    intent: Replace a product tour's content
+    question: How do I overwrite a product tour's steps with new content?
+  - id: product_tours_partial_update
+    intent: Edit a product tour's settings
+    question: Can I turn off auto-launch on a product tour without resending the whole content?
+  - id: product_tours_destroy
+    intent: Delete a product tour
+    question: How do I delete an onboarding tour I no longer need?
+  - id: product_tours_discard_draft_destroy
+    intent: Discard a product tour's draft
+    question: How do I throw away the draft of a product tour I'm editing?
+  - id: product_tours_draft_partial_update
+    intent: Save a product tour's draft
+    question: Can I save a draft of a product tour without triggering side effects?
+  phrasing_ops: 11
   slug: posthog-product-tours-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The query API from PostHog — 14 operation(s) for query.
   name: PostHog Query API
+  phrasing_intents:
+  - id: environments_query_create
+    intent: Run a HogQL query in an environment
+    question: How do I run a HogQL query against an environment?
+  - id: environments_query_retrieve
+    intent: Get a query result in an environment
+    question: How do I fetch the results of a query I ran in an environment?
+  - id: environments_query_destroy
+    intent: Cancel a query in an environment
+    question: How do I cancel a query I started in an environment?
+  - id: environments_query_log_retrieve
+    intent: Get a query log in an environment
+    question: Where do I see the log for a query I ran in an environment?
+  - id: environments_query_create_with_kind
+    intent: Run a query of a given kind in an environment
+    question: How do I run a query of a specific kind in an environment?
+  - id: environments_query_check_auth_for_async_create
+    intent: Check auth for async queries in an environment
+    question: How do I check whether I'm allowed to run async queries in an environment?
+  - id: environments_query_draft_sql_retrieve
+    intent: Get the draft SQL for an environment query
+    question: What SQL does the query builder draft for an environment query?
+  - id: environments_query_upgrade_create
+    intent: Upgrade an environment query without running it
+    question: How do I upgrade an environment query to the latest version without running it?
+  phrasing_ops: 16
   slug: posthog-query-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The replay API from PostHog — 13 operation(s) for replay.
   name: PostHog Replay API
+  phrasing_intents:
+  - id: environments_session_recording_playlists_list
+    intent: List session recording playlists (legacy path)
+    question: Can I list session recording playlists using the deprecated environments path?
+  - id: environments_session_recording_playlists_create
+    intent: Create a session recording playlist (legacy path)
+    question: Can I create a saved filter view of recordings on the legacy path?
+  - id: environments_session_recording_playlists_retrieve
+    intent: Get a session recording playlist (legacy path)
+    question: Can I fetch one saved filter view of recordings on the legacy path?
+  - id: environments_session_recording_playlists_update
+    intent: Replace a session recording playlist (legacy path)
+    question: Can I overwrite a saved filter view on the legacy path with a full request body?
+  - id: environments_session_recording_playlists_partial_update
+    intent: Patch a session recording playlist (legacy path)
+    question: Can I pin a playlist on the legacy path without resending the whole body?
+  - id: environments_session_recording_playlists_destroy
+    intent: Delete a session recording playlist (legacy path)
+    question: Can I delete a playlist on the legacy path with a DELETE request?
+  - id: environments_session_recording_playlists_recordings_retrieve
+    intent: List recordings in a playlist (legacy path)
+    question: Can I list the recordings in a playlist on the legacy path?
+  - id: environments_session_recording_playlists_recordings_create
+    intent: Add a recording to a playlist (legacy path)
+    question: Can I add a recording to a playlist on the legacy path?
+  phrasing_ops: 29
   slug: posthog-replay-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The reverse_proxy API from PostHog — 3 operation(s) for reverse_proxy.
   name: PostHog Reverse Proxy API
+  phrasing_intents:
+  - id: proxy_records_list
+    intent: List managed reverse proxies
+    question: Which custom domains are managed by my reverse proxy?
+  - id: proxy_records_create
+    intent: Create a managed reverse proxy
+    question: How do I proxy my custom domain through PostHog?
+  - id: proxy_records_retrieve
+    intent: Get a reverse proxy's details
+    question: What domain and CNAME does a specific reverse proxy use?
+  - id: proxy_records_destroy
+    intent: Delete a reverse proxy
+    question: How do I remove a custom domain from my reverse proxy?
+  - id: proxy_records_retry_create
+    intent: Retry provisioning a failed reverse proxy
+    question: Can I retry provisioning a reverse proxy that failed?
+  phrasing_ops: 5
   slug: posthog-reverse-proxy-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
@@ -360,131 +1389,600 @@ apis:
   baseurl_source: declared
   description: The saved API from PostHog — 6 operation(s) for saved.
   name: PostHog Saved API
+  phrasing_intents:
+  - id: environments_saved_list
+    intent: List saved items in an environment
+    question: Which saved screenshots or recordings are stored in an environment?
+  - id: environments_saved_create
+    intent: Save a screenshot or recording in an environment
+    question: How do I save a screenshot or recording to an environment?
+  - id: environments_saved_retrieve
+    intent: Get a saved item in an environment
+    question: Can I fetch one saved item from an environment by its short ID?
+  - id: environments_saved_partial_update
+    intent: Update a saved item in an environment
+    question: Can I rename a saved item in an environment?
+  - id: environments_saved_destroy
+    intent: Delete a saved item in an environment
+    question: Can I hard delete a saved item from an environment?
+  - id: environments_saved_regenerate_create
+    intent: Regenerate a saved item in an environment
+    question: How do I regenerate a screenshot or recording in an environment?
+  - id: saved_list
+    intent: List saved items in a project
+    question: Which saved items are in my project?
+  - id: saved_create
+    intent: Save a screenshot or recording in a project
+    question: How do I save a screenshot or recording to a project?
+  phrasing_ops: 12
   slug: posthog-saved-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The schema_property_groups API from PostHog — 2 operation(s) for schema_property_groups.
   name: PostHog Schema Property Groups API
+  phrasing_intents:
+  - id: schema_property_groups_list
+    intent: List schema property groups
+    question: Which property groups are defined for my schema?
+  - id: schema_property_groups_create
+    intent: Create a schema property group
+    question: How do I group several events together under one property group?
+  - id: schema_property_groups_retrieve
+    intent: Get a schema property group
+    question: What events and properties does a given property group cover?
+  - id: schema_property_groups_update
+    intent: Replace a schema property group
+    question: How do I overwrite a property group's events and description?
+  - id: schema_property_groups_partial_update
+    intent: Rename or change a property group
+    question: Can I rename a property group or change which events use it?
+  - id: schema_property_groups_destroy
+    intent: Delete a schema property group
+    question: How do I remove a property group from my schema?
+  phrasing_ops: 6
   slug: posthog-schema-property-groups-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The sdk_doctor API from PostHog — 1 operation(s) for sdk_doctor.
   name: PostHog SDK Doctor API
+  phrasing_intents:
+  - id: sdk_doctor_report_retrieve
+    intent: Get a project's SDK health report
+    question: Are my PostHog SDKs up to date?
+  phrasing_ops: 1
   slug: posthog-sdk-doctor-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The session_group_summaries API from PostHog — 2 operation(s) for session_group_summaries.
   name: PostHog Session Group Summaries API
+  phrasing_intents:
+  - id: session_group_summaries_list
+    intent: List session group summaries
+    question: Which session replay summaries have been saved for my project?
+  - id: session_group_summaries_create
+    intent: Save a session group summary
+    question: How do I save a summary of several session replays?
+  - id: session_group_summaries_retrieve
+    intent: Get a session group summary
+    question: What does one session group summary contain?
+  - id: session_group_summaries_update
+    intent: Replace a session group summary
+    question: How do I overwrite a session group summary entirely?
+  - id: session_group_summaries_partial_update
+    intent: Edit fields of a session group summary
+    question: Can I change just the title of a session group summary?
+  - id: session_group_summaries_destroy
+    intent: Delete a session group summary
+    question: How do I delete a saved session group summary?
+  phrasing_ops: 6
   slug: posthog-session-group-summaries-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The session_summaries API from PostHog — 3 operation(s) for session_summaries.
   name: PostHog Session Summaries API
+  phrasing_intents:
+  - id: retrieve_session_summaries_config
+    intent: Get the session replay summary config
+    question: What product context is set for session replay summaries?
+  - id: update_session_summaries_config
+    intent: Change the session replay summary config
+    question: How do I change the product context used in session summaries?
+  - id: create_session_summaries
+    intent: Summarize a batch of session recordings
+    question: How do I get AI summaries for a batch of session recordings?
+  phrasing_ops: 3
   slug: posthog-session-summaries-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The sessions API from PostHog — 4 operation(s) for sessions.
   name: PostHog Sessions API
+  phrasing_intents:
+  - id: environments_sessions_property_definitions_retrieve
+    intent: List session property definitions (legacy endpoint)
+    question: Can I still use the legacy /api/environments endpoint to list session property definitions?
+  - id: environments_sessions_values_retrieve
+    intent: List session values (legacy endpoint)
+    question: Can I still fetch session values through the legacy environments endpoint?
+  - id: sessions_property_definitions_retrieve
+    intent: List session property definitions
+    question: Which session properties are available for my project?
+  - id: sessions_values_retrieve
+    intent: List session values
+    question: How do I see the session values recorded for my project?
+  phrasing_ops: 4
   slug: posthog-sessions-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The signals API from PostHog — 6 operation(s) for signals.
   name: PostHog Signals API
+  phrasing_intents:
+  - id: signals_processing_list
+    intent: Check the signals processing pipeline state
+    question: Is the signals processing pipeline paused right now?
+  - id: signals_processing_pause_update
+    intent: Pause the signals processing pipeline
+    question: How do I pause signals processing until a certain time?
+  - id: signals_processing_pause_destroy
+    intent: Remove the signals processing pause
+    question: How do I resume signals processing immediately?
+  - id: signals_reports_list
+    intent: List signals reports
+    question: Which signals reports have been generated for my product?
+  - id: signals_reports_retrieve
+    intent: Get one signals report
+    question: What does a specific signals report contain?
+  - id: signals_source_configs_list
+    intent: List signals source configurations
+    question: Which source products feed signals into my project?
+  - id: signals_source_configs_create
+    intent: Add a signals source configuration
+    question: How do I connect a new source product to signals?
+  - id: signals_source_configs_retrieve
+    intent: Get one signals source configuration
+    question: What type and status does a signals source config have?
+  phrasing_ops: 11
   slug: posthog-signals-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The surveys API from PostHog — 14 operation(s) for surveys.
   name: PostHog Surveys API
+  phrasing_intents:
+  - id: surveys_list
+    intent: List surveys in a project
+    question: Which surveys are set up in my PostHog project?
+  - id: surveys_create
+    intent: Create a survey
+    question: How do I create a new survey that shows as a popover?
+  - id: surveys_retrieve
+    intent: Get a survey
+    question: What questions and conditions does a particular survey have?
+  - id: surveys_update
+    intent: Replace a survey's questions and conditions
+    question: How do I replace all the questions and conditions on an existing survey?
+  - id: surveys_partial_update
+    intent: Update a survey's name or questions
+    question: Can I rename a survey without resending all its questions?
+  - id: surveys_destroy
+    intent: Delete a survey
+    question: How do I delete a survey I no longer need?
+  - id: surveys_activity_retrieve
+    intent: Get a survey's activity log
+    question: What has happened with a survey recently?
+  - id: surveys_archived_response_uuids_retrieve
+    intent: List UUIDs of archived survey responses
+    question: Which survey responses were archived, so I can filter them out in HogQL?
+  phrasing_ops: 18
   slug: posthog-surveys-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The taggers API from PostHog — 3 operation(s) for taggers.
   name: PostHog Taggers API
+  phrasing_intents:
+  - id: taggers_list
+    intent: List taggers in an environment
+    question: Which taggers are configured in my PostHog environment?
+  - id: taggers_create
+    intent: Create a tagger
+    question: How do I create a new tagger to tag events?
+  - id: taggers_retrieve
+    intent: Get a tagger
+    question: What conditions and config does a specific tagger have?
+  - id: taggers_update
+    intent: Replace a tagger's configuration
+    question: How do I overwrite a tagger's whole configuration?
+  - id: taggers_partial_update
+    intent: Update a tagger's fields
+    question: Can I disable a tagger without replacing its config?
+  - id: taggers_destroy
+    intent: Delete a tagger (hard delete not allowed)
+    question: Can I hard delete a tagger?
+  - id: taggers_test_hog_create
+    intent: Test tagger code against sample events
+    question: Can I test tagger code against sample events without saving it?
+  phrasing_ops: 7
   slug: posthog-taggers-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The task-automations API from PostHog — 3 operation(s) for task-automations.
   name: PostHog Task Automations API
+  phrasing_intents:
+  - id: task_automations_list
+    intent: List task automations
+    question: What task automations are set up in my project?
+  - id: task_automations_create
+    intent: Create a task automation
+    question: How do I create a task automation that runs on a cron schedule?
+  - id: task_automations_retrieve
+    intent: Get a task automation
+    question: What cron schedule and last run does a specific task automation have?
+  - id: task_automations_update
+    intent: Replace a task automation
+    question: How do I fully replace an existing task automation's cron and prompt?
+  - id: task_automations_partial_update
+    intent: Edit a task automation's cron or prompt
+    question: Can I change just the cron schedule of a task automation?
+  - id: task_automations_destroy
+    intent: Delete a task automation
+    question: How do I delete a task automation I no longer need?
+  - id: task_automations_run_create
+    intent: Run a task automation now
+    question: How do I trigger a task automation immediately instead of waiting for its cron?
+  phrasing_ops: 7
   slug: posthog-task-automations-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The task-runs API from PostHog — 17 operation(s) for task-runs.
   name: PostHog Task Runs API
+  phrasing_intents:
+  - id: tasks_runs_list
+    intent: List runs of a task
+    question: Which runs have been executed for a given task?
+  - id: tasks_runs_create
+    intent: Create a task run without starting it
+    question: How do I create a new run for a task without starting execution?
+  - id: tasks_runs_retrieve
+    intent: Get a task run
+    question: What is the status and output of a specific task run?
+  - id: tasks_runs_partial_update
+    intent: Update a task run
+    question: Can I change the status or output of an existing task run?
+  - id: tasks_runs_append_log_create
+    intent: Append log entries to a task run
+    question: How do I add log entries to a task run after the fact?
+  - id: tasks_runs_artifacts_create
+    intent: Upload artifacts to a task run
+    question: How do I attach files to a task run?
+  - id: tasks_runs_artifacts_download_create
+    intent: Download an artifact from a task run
+    question: How do I download an artifact that was saved in a task run?
+  - id: tasks_runs_artifacts_finalize_upload_create
+    intent: Finalize direct uploads of task run artifacts
+    question: How do I confirm S3 objects I uploaded directly so they appear in a run's manifest?
+  phrasing_ops: 19
   slug: posthog-task-runs-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The tasks API from PostHog — 24 operation(s) for tasks.
   name: PostHog Tasks API
+  phrasing_intents:
+  - id: tasks_list
+    intent: List agent tasks in a project
+    question: What agent tasks are open in my project?
+  - id: tasks_create
+    intent: Create an agent task
+    question: How do I create a new agent task in a project?
+  - id: tasks_retrieve
+    intent: Get an agent task
+    question: What are the details of one agent task?
+  - id: tasks_update
+    intent: Replace an agent task
+    question: How do I overwrite an agent task's title and description?
+  - id: tasks_partial_update
+    intent: Edit fields of an agent task
+    question: Can I change just a task's description without resending everything?
+  - id: tasks_destroy
+    intent: Delete an agent task
+    question: How do I delete an agent task?
+  - id: tasks_run_create
+    intent: Run an agent task
+    question: How do I kick off a workflow for an agent task?
+  - id: tasks_staged_artifacts_finalize_upload_create
+    intent: Finalize staged uploads for a task
+    question: How do I verify staged S3 uploads so they can attach to a task run?
+  phrasing_ops: 11
   slug: posthog-tasks-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The uploaded_media API from PostHog — 1 operation(s) for uploaded_media.
   name: PostHog Uploaded Media API
+  phrasing_intents:
+  - id: uploaded_media_create
+    intent: Upload media for text cards
+    question: How do I upload an image so it can be used in a text card?
+  phrasing_ops: 1
   slug: posthog-uploaded-media-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The user_interviews API from PostHog — 2 operation(s) for user_interviews.
   name: PostHog User Interviews API
+  phrasing_intents:
+  - id: user_interviews_list
+    intent: List user interviews
+    question: Which user interviews have been recorded in my product?
+  - id: user_interviews_create
+    intent: Record a user interview
+    question: How do I add a recorded interview with a customer?
+  - id: user_interviews_retrieve
+    intent: Get a user interview
+    question: What transcript and summary does a specific interview have?
+  - id: user_interviews_update
+    intent: Replace a user interview
+    question: How do I overwrite an interview's transcript and audio?
+  - id: user_interviews_partial_update
+    intent: Edit an interview's summary or emails
+    question: Can I add a summary to an interview without resending the transcript?
+  - id: user_interviews_destroy
+    intent: Delete a user interview
+    question: How do I delete a recorded interview?
+  phrasing_ops: 6
   slug: posthog-user-interviews-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The users API from PostHog — 22 operation(s) for users.
   name: PostHog Users API
+  phrasing_intents:
+  - id: users_signal_autonomy_retrieve
+    intent: Get a user's signal autonomy config
+    question: What signal autonomy settings does a user have?
+  - id: users_signal_autonomy_create
+    intent: Set a user's signal autonomy config
+    question: How do I opt a user out of signals by setting signal autonomy?
+  - id: users_signal_autonomy_destroy
+    intent: Opt a user out of signals
+    question: How do I remove a user's signal autonomy config?
+  phrasing_ops: 3
   slug: posthog-users-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The visual_review API from PostHog — 22 operation(s) for visual_review.
   name: PostHog Visual Review API
+  phrasing_intents:
+  - id: visual_review_repos_list
+    intent: List visual review repos
+    question: Which repositories have visual review set up for my team?
+  - id: visual_review_repos_create
+    intent: Add a repository to visual review
+    question: How do I start visual review for a new repository?
+  - id: visual_review_repos_retrieve
+    intent: Get a visual review repo
+    question: What settings does a particular visual review repo have?
+  - id: visual_review_repos_partial_update
+    intent: Update a visual review repo's settings
+    question: How do I change the baseline file paths on a visual review repo?
+  - id: visual_review_repos_baselines_retrieve
+    intent: List a visual review repo's baselines
+    question: Which visual review baselines exist for a repository?
+  - id: visual_review_repos_quarantine_list
+    intent: List quarantined visual review identifiers
+    question: Which visual review snapshots are currently quarantined?
+  - id: visual_review_repos_quarantine_create
+    intent: Quarantine a visual review snapshot
+    question: How do I quarantine a visual review snapshot so it's ignored?
+  - id: visual_review_repos_quarantine_expire_create
+    intent: Expire a quarantined visual review snapshot
+    question: How do I lift the quarantine on a visual review snapshot?
+  phrasing_ops: 25
   slug: posthog-visual-review-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The warehouse_dag API from PostHog — 1 operation(s) for warehouse_dag.
   name: PostHog Warehouse Dag API
+  phrasing_intents:
+  - id: warehouse_dag_list
+    intent: Get the warehouse data warehouse DAG
+    question: How do I see the warehouse DAG for a warehouse?
+  phrasing_ops: 1
   slug: posthog-warehouse-dag-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The warehouse_model_paths API from PostHog — 2 operation(s) for warehouse_model_paths.
   name: PostHog Warehouse Model Paths API
+  phrasing_intents:
+  - id: warehouse_model_paths_list
+    intent: List data warehouse model paths
+    question: Which models are available for my warehouse?
+  - id: warehouse_model_paths_retrieve
+    intent: Get a warehouse model path
+    question: How do I look up one warehouse model path by ID?
+  phrasing_ops: 2
   slug: posthog-warehouse-model-paths-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The warehouse_tables API from PostHog — 10 operation(s) for warehouse_tables.
   name: PostHog Warehouse Tables API
+  phrasing_intents:
+  - id: environments_warehouse_tables_list
+    intent: List warehouse tables in an environment
+    question: Which warehouse tables are set up in my legacy environment?
+  - id: environments_warehouse_tables_create
+    intent: Create a warehouse table in an environment
+    question: How do I add a new warehouse table to an environment?
+  - id: environments_warehouse_tables_retrieve
+    intent: Get a warehouse table in an environment
+    question: What format and credential does a specific warehouse table in an environment use?
+  - id: environments_warehouse_tables_update
+    intent: Replace a warehouse table in an environment
+    question: How do I overwrite an existing warehouse table in an environment?
+  - id: environments_warehouse_tables_partial_update
+    intent: Update a warehouse table (legacy endpoint)
+    question: Can I change the column list on a warehouse table through the legacy environment endpoint?
+  - id: environments_warehouse_tables_destroy
+    intent: Delete a warehouse table in an environment
+    question: How do I remove a warehouse table from an environment?
+  - id: environments_warehouse_tables_refresh_schema_create
+    intent: Refresh a warehouse table's schema in an environment
+    question: How do I reload the schema of a warehouse table in an environment?
+  - id: environments_warehouse_tables_update_schema_create
+    intent: Update a warehouse table's schema in an environment
+    question: How do I update a warehouse table's schema in an environment?
+  phrasing_ops: 18
   slug: posthog-warehouse-tables-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The warehouse_view_link API from PostHog — 6 operation(s) for warehouse_view_link.
   name: PostHog Warehouse View Link API
+  phrasing_intents:
+  - id: environments_warehouse_view_link_list
+    intent: List warehouse view links (legacy endpoint)
+    question: How do I list the joins between my warehouse tables through the legacy environments endpoint?
+  - id: environments_warehouse_view_link_create
+    intent: Create a warehouse view link (legacy endpoint)
+    question: How do I join two warehouse tables through the legacy environments endpoint?
+  - id: environments_warehouse_view_link_retrieve
+    intent: Get a warehouse view link (legacy endpoint)
+    question: How do I look up one warehouse join through the legacy environments endpoint?
+  - id: environments_warehouse_view_link_update
+    intent: Replace a warehouse view link (legacy endpoint)
+    question: How do I overwrite a warehouse join through the legacy environments endpoint?
+  - id: environments_warehouse_view_link_partial_update
+    intent: Update fields of a warehouse view link (legacy endpoint)
+    question: How do I rename just the field name of a legacy warehouse join?
+  - id: environments_warehouse_view_link_destroy
+    intent: Delete a data warehouse view link (legacy)
+    question: How do I remove a data warehouse join the old way?
+  - id: environments_warehouse_view_link_validate_create
+    intent: Validate a warehouse view link (legacy endpoint)
+    question: Can I check that a warehouse join is valid before creating it through the legacy endpoint?
+  - id: warehouse_view_link_list
+    intent: List data warehouse view links for a project
+    question: Which tables in my warehouse have joins configured?
+  phrasing_ops: 14
   slug: posthog-warehouse-view-link-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The warehouse_view_links API from PostHog — 6 operation(s) for warehouse_view_links.
   name: PostHog Warehouse View Links API
+  phrasing_intents:
+  - id: environments_warehouse_view_links_list
+    intent: List warehouse view links (legacy)
+    question: How do I list the joins between my warehouse tables using the legacy environment path?
+  - id: environments_warehouse_view_links_create
+    intent: Create a warehouse view link (legacy)
+    question: How do I create a join between two warehouse tables through the legacy environment path?
+  - id: environments_warehouse_view_links_retrieve
+    intent: Get a warehouse view link (legacy)
+    question: How do I look up one legacy warehouse view link by ID?
+  - id: environments_warehouse_view_links_update
+    intent: Replace a warehouse view link (legacy)
+    question: How do I overwrite a legacy warehouse view link's configuration?
+  - id: environments_warehouse_view_links_partial_update
+    intent: Update a warehouse view link (legacy)
+    question: How do I rename just the field name of a legacy warehouse view link?
+  - id: environments_warehouse_view_links_destroy
+    intent: Delete a warehouse view link (legacy)
+    question: How do I delete a legacy warehouse view link?
+  - id: environments_warehouse_view_links_validate_create
+    intent: Validate a warehouse view link (legacy)
+    question: How do I check that a join between two warehouse tables is valid before creating it?
+  - id: warehouse_view_links_list
+    intent: List warehouse view links in a project
+    question: How do I see the joins between my warehouse tables in a project?
+  phrasing_ops: 14
   slug: posthog-warehouse-view-links-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The web_analytics API from PostHog — 1 operation(s) for web_analytics.
   name: PostHog Web Analytics API
+  phrasing_intents:
+  - id: web_analytics_weekly_digest
+    intent: Summarize web analytics for a project
+    question: How has my web traffic changed week over week?
+  phrasing_ops: 1
   slug: posthog-web-analytics-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The web_experiments API from PostHog — 2 operation(s) for web_experiments.
   name: PostHog Web Experiments API
+  phrasing_intents:
+  - id: web_experiments_list
+    intent: List web experiments
+    question: What A/B experiments are running on my site?
+  - id: web_experiments_create
+    intent: Create a web experiment
+    question: How do I run an A/B test on a page element?
+  - id: web_experiments_retrieve
+    intent: Get a web experiment
+    question: What variants and feature flag does a web experiment use?
+  - id: web_experiments_update
+    intent: Replace a web experiment
+    question: How do I overwrite all variants of an existing web experiment?
+  - id: web_experiments_partial_update
+    intent: Change some fields of a web experiment
+    question: Can I rename a web experiment without resending all variants?
+  - id: web_experiments_destroy
+    intent: Delete a web experiment
+    question: How do I stop and delete a web experiment?
+  phrasing_ops: 6
   slug: posthog-web-experiments-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The web_vitals API from PostHog — 1 operation(s) for web_vitals.
   name: PostHog Web Vitals API
+  phrasing_intents:
+  - id: web_vitals_retrieve
+    intent: Get web vitals for a page
+    question: How fast is a particular page loading for my users?
+  phrasing_ops: 1
   slug: posthog-web-vitals-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The workflows API from PostHog — 28 operation(s) for workflows.
   name: PostHog Workflows API
+  phrasing_intents:
+  - id: environments_hog_flows_list
+    intent: List workflow runs in an environment
+    question: Which workflow runs have been recorded in a given environment?
+  - id: environments_hog_flows_create
+    intent: Create a workflow run
+    question: How do I start a new workflow run in an environment?
+  - id: environments_hog_flows_retrieve
+    intent: Get a workflow run
+    question: What are the details of one workflow run?
+  - id: environments_hog_flows_update
+    intent: Replace a workflow run
+    question: How do I overwrite a workflow run's actions and abort action?
+  - id: environments_hog_flows_partial_update
+    intent: Update a workflow run's status
+    question: How do I pause or archive a workflow run?
+  - id: environments_hog_flows_destroy
+    intent: Delete a workflow run
+    question: How do I delete a workflow run?
+  - id: environments_hog_flows_batch_jobs_retrieve
+    intent: List batch jobs for a run
+    question: What batch jobs have been queued for a workflow run?
+  - id: environments_hog_flows_batch_jobs_create
+    intent: Queue a batch job for a run
+    question: How do I queue a batch job for a workflow run?
+  phrasing_ops: 42
   slug: posthog-workflows-api
 - baseURL: https://app.posthog.com/api
   baseurl_source: declared
   description: The Heat Maps API from PostHog — 4 operation(s) for heat maps.
   name: PostHog Heat Maps API
+  phrasing_intents:
+  - id: environments_heatmaps_list
+    intent: List heatmaps for an environment
+    question: How do I list heatmaps for an environment?
+  - id: environments_heatmaps_events_retrieve
+    intent: Get heatmap events for an environment
+    question: What events are recorded for heatmaps in an environment?
+  - id: heatmaps_list
+    intent: List heatmaps for a project
+    question: Which heatmaps exist in my project?
+  - id: heatmaps_events_retrieve
+    intent: Get heatmap events for a project
+    question: What events are recorded for heatmaps in a project?
+  phrasing_ops: 4
   slug: posthog-heat-maps-api
 artifact_total: 1990
 asyncapis:
@@ -1401,17 +2899,42 @@ common:
   title: ''
   type: LlmsText
   url: https://posthog.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/posthog/terms/posthog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/posthog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/posthog/privacy/posthog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/posthog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/posthog/eligibility/posthog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/posthog-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/posthog/ai-preferences/posthog-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/posthog-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/posthog/data-license/posthog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/posthog-data-license.yml
 created: '2026-03-26'
 description: PostHog is an open source product analytics platform that provides event tracking, session recording, feature flags, A/B testing, and user surveys in a single platform. It can be self-hosted or used as a cloud service, giving teams full control over their product data while providing comprehensive tools for understanding and improving user experiences.
 examples:
 - key_count: 6
-  name: Posthog Llm Analytics Evaluation Summary Create Example
+  name: PostHog Llm Analytics Evaluation Summary Create Example
   slug: posthog-llm-analytics-evaluation-summary-create-example
 - key_count: 6
-  name: Posthog Llm Analytics Summarization Create Example
+  name: PostHog Llm Analytics Summarization Create Example
   slug: posthog-llm-analytics-summarization-create-example
 - key_count: 6
-  name: Posthog Llm Analytics Text Repr Create Example
+  name: PostHog Llm Analytics Text Repr Create Example
   slug: posthog-llm-analytics-text-repr-create-example
 features:
 - 'Product Analytics: 1M events free, tiered $0.0000500-$0.0000090 per event'
@@ -1433,7 +2956,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Posthog Finops
+  name: PostHog Finops
   primary_unit: gb-month
   service_category: ''
   slug: posthog-finops
@@ -6259,7 +7782,7 @@ json_schemas:
   property_count: 4
   slug: posthog-zscoredetectorconfig
 json_structures:
-- name: Posthog Structure
+- name: PostHog Structure
   property_count: 0
   slug: posthog-structure
 layout: provider
@@ -6271,24 +7794,24 @@ modified: '2026-05-30'
 name: PostHog
 nav: Providers
 network: true
-overview: 'PostHog publishes 90 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Activity Logs API, Alerts API, and 87 more. Tagged areas include A/B Testing, Analytics, Feature Flags, Open Source, and Product Analytics.
+overview: 'PostHog publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 90 APIs, including Actions API, Activity Logs API, Alerts API, and 87 more. Tagged areas include A/B Testing, Analytics, Feature Flags, Open Source, and Product Analytics.
 
 
   The PostHog catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  PostHog''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, GitHub presence, signup flow, and 22 more developer resources.'
+  PostHog''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, GitHub presence, signup flow, and 27 more developer resources.'
 plans:
-- name: Posthog Plans Pricing
+- name: PostHog Plans Pricing
   plan_count: 5
   slug: posthog-plans-pricing
-- name: Posthog Price Estimates
+- name: PostHog Price Estimates
   plan_count: 0
   slug: posthog-price-estimates
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Posthog Rate Limits
+  name: PostHog Rate Limits
   slug: posthog-rate-limits
 rules:
 - authorship: generated
@@ -6316,9 +7839,26 @@ rules:
   slug: posthog-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.7
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.01
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
@@ -6326,13 +7866,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 49.1
+    contract_quality: 49.4
     developer_ergonomics: 56.0
     discoverability: 66.7
-    operational_transparency: 47.4
-  previous_composite: 57.7
+    operational_transparency: 42.9
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     contracts:
@@ -6347,8 +7887,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -6356,19 +7896,19 @@ score:
 screenshot: https://apis.io/screenshots/posthog/posthog-2026-06-20T192012.png
 security:
 - kind: authentication
-  name: Posthog Authentication
+  name: PostHog Authentication
   slug: posthog-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Posthog Domain Security
+  name: PostHog Domain Security
   slug: posthog-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Posthog Vulnerability Disclosure
+  name: PostHog Vulnerability Disclosure
   slug: posthog-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Posthog Trust Center
+  name: PostHog Trust Center
   slug: posthog-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: posthog

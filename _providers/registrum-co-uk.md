@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.registrum.co.uk
@@ -160,6 +164,26 @@ common:
   title: ''
   type: SignUp
   url: https://registrum.co.uk/#get-key
+- group: commercial
+  href: https://artifacts.apis.io/registrum-co-uk/terms/registrum-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/registrum-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/registrum-co-uk/privacy/registrum-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/registrum-co-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/registrum-co-uk/eligibility/registrum-co-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/registrum-co-uk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/registrum-co-uk/data-license/registrum-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/registrum-co-uk-data-license.yml
 created: '2026-10-31'
 description: Registrum provides a UK Companies House data API delivering financials, turnover, accounts, PSC chains, and director networks as clean JSON. The service parses iXBRL filings, resolves ownership structures, and offers rate‑limit‑proof access without requiring a Companies House API key. Users can start for free with a keyless MCP endpoint, and paid plans add higher volume and SLA support.
 image: https://registrum.co.uk/brand/icon-512.png
@@ -171,31 +195,42 @@ network: true
 overview: 'registrum-co-uk is listed with 1 API on the [APIs.io](https://apis.io/) network: Registrum API. Tagged areas include Companies House, Financial Data, JSON:API, United Kingdom, and Business Intelligence.
 
 
-  registrum-co-uk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
-random_paper: 6
+  registrum-co-uk''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
+random_paper: 10
 scopes:
-- name: Registrum Co Uk Scopes
+- name: registrum-co-uk Scopes
   scope_count: 0
   slug: registrum-co-uk-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.8
+  composite: 39.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 36.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.24
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 39.4
     contract_governance: 4.5
-    contract_quality: 30.5
-    developer_ergonomics: 24.3
-    discoverability: 66.1
-    operational_transparency: 10.5
+    contract_quality: 36.7
+    developer_ergonomics: 42.1
+    discoverability: 91.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -204,7 +239,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.2
   provenance:
     conformance: derived
     mcp: derived
@@ -214,26 +255,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/registrum-co-uk/registrum-co-uk-2026-11-03T142123.png
 security:
 - kind: authentication
-  name: Registrum Co Uk Authentication
+  name: registrum-co-uk Authentication
   slug: registrum-co-uk-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Registrum Co Uk Domain Security
+  name: registrum-co-uk Domain Security
   slug: registrum-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Registrum Co Uk Vulnerability Disclosure
+  name: registrum-co-uk Vulnerability Disclosure
   slug: registrum-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: registrum-co-uk

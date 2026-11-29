@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
-  human_in_the_loop: 12
-  name: Bexio Agentic Access
-  operation_count: 20
+  human_in_the_loop: 0
+  name: bexio Agentic Access
+  operation_count: 32
   slug: bexio-agentic-access
-  summary_line: 20 operations · 12 acting · 12 human-in-the-loop
+  summary_line: 32 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.bexio.com/2.0
@@ -347,12 +351,22 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bexio.com/en-CH/policies/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/bexio/privacy/bexio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bexio-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/bexio/deprecation/bexio-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bexio-deprecation-policy.yml
 created: '2026-07-17'
 description: bexio is a Swiss cloud business-management platform for SMBs and self-employed, covering accounting, invoicing (incl. Swiss QR-bill), contacts, sales orders, projects and time tracking, banking, purchasing, and payroll. The bexio REST API at api.bexio.com/2.0 exposes these modules over HTTPS with JSON, secured by OAuth 2.0 (OpenID Connect) or Personal Access Tokens.
 finops:
 - has_sources: true
   method: generated
-  name: Bexio Finops
+  name: bexio Finops
   primary_unit: ''
   service_category: Business Application Software
   slug: bexio-finops
@@ -367,21 +381,21 @@ modified: '2026-07-17'
 name: bexio
 nav: Providers
 network: true
-overview: 'bexio publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Banking API, Contacts API, and 6 more. Tagged areas include Accounting, ERP, Invoicing, Small Business, and Switzerland.
+overview: 'bexio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounting API, Banking API, Contacts API, and 6 more. Tagged areas include Accounting, ERP, Invoicing, Small Business, and Switzerland.
 
 
   The bexio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  bexio''s developer surface includes authentication, documentation, engineering blog, changelog, API reference, getting-started guide, support, and 35 more developer resources.'
+  bexio''s developer surface includes authentication, documentation, engineering blog, changelog, API reference, getting-started guide, support, and 37 more developer resources.'
 plans:
-- name: Bexio Plans Pricing
+- name: bexio Plans Pricing
   plan_count: 5
   slug: bexio-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Bexio Rate Limits
+  name: bexio Rate Limits
   slug: bexio-rate-limits
 rules:
 - authorship: generated
@@ -397,15 +411,32 @@ rules:
     warn: 1
   slug: bexio-rules
 scopes:
-- name: Bexio Scopes
+- name: bexio Scopes
   scope_count: 71
   slug: bexio-scopes
   summary_line: 71 scopes
 score:
   band: developing
-  composite: 40.4
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -413,12 +444,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 1.0
+    contract_quality: 1.1
     developer_ergonomics: 50.6
     discoverability: 65.0
-    operational_transparency: 47.4
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -427,7 +458,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 40.4
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -448,8 +479,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -457,19 +488,19 @@ score:
 screenshot: https://apis.io/screenshots/bexio/bexio-2026-07-25T202828.png
 security:
 - kind: authentication
-  name: Bexio Authentication
+  name: bexio Authentication
   slug: bexio-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Bexio Domain Security
+  name: bexio Domain Security
   slug: bexio-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Bexio Vulnerability Disclosure
+  name: bexio Vulnerability Disclosure
   slug: bexio-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Bexio Trust Center
+  name: bexio Trust Center
   slug: bexio-trust-center
   summary_line: ISO 27001, Swiss FADP (revDSG), GDPR
 skill_count: 3

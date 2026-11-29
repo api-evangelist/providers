@@ -19,7 +19,7 @@ name: Tetra
 nav: Providers
 network: true
 overview: Tetra is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, On-Device AI, and Computer Vision.
-random_paper: 16
+random_paper: 24
 slug: tetra
 tags:
 - Company

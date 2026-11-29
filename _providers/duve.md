@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://sandbox.duve.com
@@ -50,7 +54,7 @@ apis:
   description: 'Duve API as documented publicly: 17 operations. Contract generated from the documentation by API Evangelist (2026-10-24); not the provider''s own document.'
   name: Duve API
   slug: duve-api
-artifact_total: 15
+artifact_total: 16
 asyncapis:
 - description: ''
   name: Duve Webhooks
@@ -181,6 +185,31 @@ common:
   title: ''
   type: Website
   url: https://duve.com
+- group: commercial
+  href: https://artifacts.apis.io/duve/terms/duve-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/duve-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/duve/privacy/duve-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/duve-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/duve/compliance/duve-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/duve-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/duve/eligibility/duve-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/duve-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/duve/ai-preferences/duve-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/duve-ai-preferences.yml
 coverage:
   checked: '2026-10-24'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable contract was found on the provider's documented hosts.
@@ -191,6 +220,14 @@ coverage:
   state: unreadable
 created: '2026-10-24'
 description: Duve provides a hospitality guest experience platform offering branded guest apps, AI‑driven communication, revenue‑maximizing upsells, digital check‑in, mobile ordering, analytics, and workflow automation for hotels worldwide. Their solutions enable hotels to personalize guest interactions, increase ancillary revenue, and streamline operations through a unified cloud‑based suite.
+finops:
+- has_sources: true
+  method: derived
+  name: Duve Finops
+  primary_unit: seat
+  service_category: ''
+  slug: duve-finops
+  template: false
 image: https://duve.com/wp-content/uploads/2023/03/duve-social-share-1.jpg
 json_schemas:
 - name: GetApiOpenapiV1WebhooksIdResponse
@@ -221,18 +258,18 @@ modified: '2026-10-24'
 name: Duve
 nav: Providers
 network: true
-overview: 'Duve is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Hospitality, Guest Experience, Software-as-a-Service, Artificial Intelligence, and Revenue-Optimization.
+overview: 'Duve is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Hospitality, Guest Experience, Software-as-a-Service, Artificial Intelligence, and Revenue Optimization.
 
 
   The Duve catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Duve''s developer surface includes changelog, authentication, sandbox, pricing, documentation, and 22 more developer resources.'
+  Duve''s developer surface includes changelog, authentication, sandbox, pricing, documentation, and 27 more developer resources.'
 plans:
 - name: Duve Plans Pricing
   plan_count: 4
   slug: duve-plans-pricing
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -253,23 +290,34 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    base: 50.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.56
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 33
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 1.3
   facets:
-    access_clarity: 64.5
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 35.2
-    developer_ergonomics: 25.0
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 53.4
+    contract_quality: 33.6
+    developer_ergonomics: 38.1
+    discoverability: 83.9
+    operational_transparency: 45.2
+  previous_composite: 52.3
   provenance:
     conformance: derived
     contracts:
@@ -283,13 +331,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 22.2
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/duve/duve-2026-11-03T131133.png
 security:
 - kind: authentication
@@ -310,7 +359,7 @@ tags:
 - Guest Experience
 - Software-as-a-Service
 - Artificial Intelligence
-- Revenue-Optimization
+- Revenue Optimization
 - Company
 website: https://duve.com
 ---

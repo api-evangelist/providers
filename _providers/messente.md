@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
@@ -197,6 +201,11 @@ common:
   title: ''
   type: Blog
   url: https://messente.com/blog
+- group: other
+  href: https://artifacts.apis.io/messente/compliance/messente-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/messente-compliance.yml
 created: '2026-07-01'
 description: Messente is an Estonian CPaaS provider of global messaging and user verification services. A single Omnimessage endpoint sends SMS, Viber, WhatsApp, and Telegram with an automatic fallback chain, backed by contacts and groups in the Phonebook, phone number (HLR) lookup, PIN-based number verification / 2FA, delivery reports, and messaging statistics over an HTTP Basic authenticated REST API at api.messente.com/v1.
 finops:
@@ -213,18 +222,18 @@ modified: '2026-07-01'
 name: Messente
 nav: Providers
 network: true
-overview: 'Messente publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Balance API, Blacklist API, Bulk Messaging API, and 8 more. Tagged areas include CPaaS, Messaging, SMS, Viber, and WhatsApp.
+overview: 'Messente publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account Balance API, Blacklist API, Bulk Messaging API, and 8 more. Tagged areas include CPaaS, Messaging, SMS, Viber, and WhatsApp.
 
 
   The Messente catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Messente''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Messente''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
 - name: Messente Plans Pricing
   plan_count: 2
   slug: messente-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Messente Rate Limits
@@ -244,9 +253,26 @@ rules:
   slug: messente-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.91
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -254,18 +280,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 48.9
+    contract_quality: 53.3
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - estonia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 29.0
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -278,9 +304,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

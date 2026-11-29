@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Mercury Hq Com Agentic Access
+  name: MERCURY Agentic Access
   operation_count: 19
   slug: mercury-hq-com-agentic-access
   summary_line: 19 operations
@@ -121,6 +125,7 @@ apis:
   slug: mercury-hq-com-cited-sitemap-api
 - baseURL: https://network.mercury-hq.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The data API from MERCURY — 1 operation(s) for data.
   name: MERCURY Data API
   slug: mercury-hq-com-data-api
@@ -156,6 +161,11 @@ apis:
   slug: mercury-hq-com-verifiable-web-fetch-api
 artifact_total: 36
 common:
+- group: other
+  href: https://artifacts.apis.io/mercury-hq-com/capabilities/mercury-hq-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mercury-hq-com-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/mercury-hq-com/security/mercury-hq-com-vulnerability-disclosure.yml
   title: ''
@@ -316,12 +326,32 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/mercury-hq-com-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/mercury-hq-com/terms/mercury-hq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mercury-hq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mercury-hq-com/privacy/mercury-hq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mercury-hq-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mercury-hq-com/eligibility/mercury-hq-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mercury-hq-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mercury-hq-com/ai-preferences/mercury-hq-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mercury-hq-com-ai-preferences.yml
 created: '2026-09-19'
 description: 'MERCURY (Mercury Holdings Pty Ltd, Queensland, Australia) runs an agent-payable web-data network at network.mercury-hq.com: 19 live "Cited" services - verifiable web fetch, LLM-ready markdown, structured extract, metadata, link graph, robots/AI-crawler audit, diff, notarize, security-headers audit, table, feed, availability, JSON Schema validate, Merkle batch, sitemap, DNS snapshot, readability and redirect resolution - each sold per call over HTTP 402 (x402, USDC on Base mainnet eip155:8453) and each returning an EIP-191 signed provenance receipt verifiable offline against a pinned key. Three doors reach the same routes: keyless x402 micropayments, a Mercury API key (free sandbox and paid tiers), and a hosted MCP server whose tools/list is free. Discovery is machine-first: OpenAPI 3.1, llms.txt, /catalog, /.well-known/x402, a conformant A2A 0.3.0 agent card, an ERC-8004 registration and security.txt. The provider states it is early and has no external buyers yet.'
 finops:
 - has_sources: true
   method: derived
-  name: Mercury Hq Com Finops
+  name: MERCURY Finops
   primary_unit: tier
   service_category: ''
   slug: mercury-hq-com-finops
@@ -336,24 +366,24 @@ modified: '2026-09-19'
 name: MERCURY
 nav: Providers
 network: true
-overview: 'MERCURY publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cited Availability API, Cited Batch API, Cited Diff API, and 18 more. Tagged areas include Company, Agents, A2A, MCP, and x402.
+overview: 'MERCURY publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Cited Availability API, Cited Batch API, Cited Diff API, and 18 more. Tagged areas include Company, Agents, A2A, MCP, and x402.
 
 
   The MERCURY catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MERCURY''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, sandbox, and 27 more developer resources.'
+  MERCURY''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, sandbox, and 32 more developer resources.'
 plans:
-- name: Mercury Hq Com Plans Pricing
+- name: MERCURY Plans Pricing
   plan_count: 5
   slug: mercury-hq-com-plans-pricing
-- name: Mercury Hq Com Price Estimates
+- name: MERCURY Price Estimates
   plan_count: 0
   slug: mercury-hq-com-price-estimates
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 6
-  name: Mercury Hq Com Rate Limits
+  name: MERCURY Rate Limits
   slug: mercury-hq-com-rate-limits
 rules:
 - authorship: generated
@@ -369,24 +399,35 @@ rules:
     warn: 4
   slug: mercury-hq-com-rules
 score:
-  band: developing
-  composite: 53.5
+  band: strong
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 19.5
+      score: 30.0
+      weight: 0.15
+    base: 62.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.95
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 49.5
-    developer_ergonomics: 39.9
-    discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 61.8
+    contract_quality: 56.1
+    developer_ergonomics: 58.9
+    discoverability: 85.0
+    operational_transparency: 52.4
+  previous_composite: 63.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -402,10 +443,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -413,19 +454,19 @@ score:
 screenshot: https://apis.io/screenshots/mercury-hq-com/mercury-hq-com-2026-10-11T111017.png
 security:
 - kind: authentication
-  name: Mercury Hq Com Authentication
+  name: MERCURY Authentication
   slug: mercury-hq-com-authentication
   summary_line: x402-payment/apiKey/none · 5 schemes
 - kind: domain-security
-  name: Mercury Hq Com Domain Security
+  name: MERCURY Domain Security
   slug: mercury-hq-com-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Mercury Hq Com Vulnerability Disclosure
+  name: MERCURY Vulnerability Disclosure
   slug: mercury-hq-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mercury Hq Com Trust Center
+  name: MERCURY Trust Center
   slug: mercury-hq-com-trust-center
   summary_line: trust center published
 skill_count: 4

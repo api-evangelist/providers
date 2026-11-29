@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Pi Hole Agentic Access
+  name: Pi-hole Agentic Access
   operation_count: 7
   slug: pi-hole-agentic-access
   summary_line: 7 operations · 4 acting
@@ -51,21 +55,50 @@ apis:
   baseurl_source: declared
   description: Session authentication.
   name: Pi-hole Auth API
+  phrasing_intents:
+  - id: createSession
+    intent: Log in to Pi-hole and get a session
+    question: How do I authenticate against Pi-hole with my admin password?
+  - id: deleteSession
+    intent: Log out of Pi-hole
+    question: How do I log out of Pi-hole and invalidate my session?
+  phrasing_ops: 2
   slug: pi-hole-auth-api
 - baseURL: http://pi.hole/api
   baseurl_source: declared
   description: DNS blocking configuration.
   name: Pi-hole DNS API
+  phrasing_intents:
+  - id: getDnsBlockingStatus
+    intent: Check whether DNS blocking is on
+    question: Is Pi-hole currently blocking ads and trackers?
+  phrasing_ops: 1
   slug: pi-hole-dns-api
 - baseURL: http://pi.hole/api
   baseurl_source: declared
   description: Manage DNS blocking groups.
   name: Pi-hole Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List blocklist groups
+    question: Which groups of blocklists are defined on my Pi-hole?
+  - id: createGroup
+    intent: Create a blocklist group
+    question: How do I create a new group of blocklists?
+  - id: deleteGroup
+    intent: Delete a blocklist group
+    question: How do I remove a blocklist group?
+  phrasing_ops: 3
   slug: pi-hole-groups-api
 - baseURL: http://pi.hole/api
   baseurl_source: declared
   description: Pi-hole instance information.
   name: Pi-hole Info API
+  phrasing_intents:
+  - id: getVersion
+    intent: Get Pi-hole version information
+    question: Which version of Pi-hole is my instance running?
+  phrasing_ops: 1
   slug: pi-hole-info-api
 artifact_total: 13
 collections:
@@ -85,6 +118,11 @@ collections:
   name: Pi-hole REST API
   slug: open-pi-hole
 common:
+- group: other
+  href: https://artifacts.apis.io/pi-hole/capabilities/pi-hole-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/pi-hole-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/pi-hole/agentic-access/pi-hole-agentic-access.yml
   title: ''
@@ -144,14 +182,14 @@ modified: '2026-05-11'
 name: Pi-hole
 nav: Providers
 network: true
-overview: 'Pi-hole publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, DNS API, Groups API, and 1 more. Tagged areas include DNS, Ad Blocking, Network Security, Privacy, and Open Source.
+overview: 'Pi-hole publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Auth API, DNS API, Groups API, and 1 more. Tagged areas include DNS, Ad Blocking, Network Security, Privacy, and Open Source.
 
 
   The Pi-hole catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pi-hole''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
-random_paper: 14
+  Pi-hole''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -167,9 +205,26 @@ rules:
   slug: pi-hole-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.72
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -179,11 +234,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 48.7
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 22.9
+    operational_transparency: 4.8
+  previous_composite: 23.7
   provenance:
     agentic_access: derived
     contracts:
@@ -196,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -206,11 +261,11 @@ score:
 screenshot: https://apis.io/screenshots/pi-hole/pi-hole-2026-06-20T191657.png
 security:
 - kind: authentication
-  name: Pi Hole Authentication
+  name: Pi-hole Authentication
   slug: pi-hole-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pi Hole Domain Security
+  name: Pi-hole Domain Security
   slug: pi-hole-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pi-hole

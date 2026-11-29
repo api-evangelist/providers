@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Electra's Open Charge Point Interface implementation in the Charge Point Operator role — the roaming interface an e-mobility service provider calls to read Electra's locations and tariffs, authorise i
@@ -175,19 +179,24 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/go-electra-llms.txt
+- group: other
+  href: https://artifacts.apis.io/go-electra/compliance/go-electra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/go-electra-compliance.yml
 created: '2026-08-17'
 description: 'Electra is a European operator of ultra-fast electric-vehicle charging, headquartered at 104 rue de Richelieu in the 2nd arrondissement of Paris and led by co-founder and CEO Aurelien de Meaux. It designs, finances, installs and operates its own DC fast-charging stations rather than reselling someone else''s hardware, advertising 770+ live stations with 68 more under construction, charge rates up to 400 kW, and a target of 2,200 stations / 15,000 charge points across Europe by 2030. Its own pricing and station pages cover France, Belgium, Spain, Italy, Germany, Austria, the Netherlands and Switzerland, with city hubs in Paris, Lyon, Marseille, Brussels, Antwerp, Liege, Milan, Bologna, Turin, Madrid, Barcelona and Zurich. The commercial surface is consumer- and fleet-facing: a mobile app, an Electra+ subscription that cuts up to 0.20 EUR/kWh, an RFID charging card, Autocharge and Plug&Charge, and a fleet dashboard at business.go-electra.com. It is a Serena portfolio company
   and has raised a 160 MEUR round, a 304 MEUR Series B and a 433 MEUR debt facility. Electra publishes NO developer portal, NO API documentation, NO OpenAPI, NO llms.txt, NO MCP server and NO A2A agent card — every one of those was probed and missed on 2026-08-17. What it does run, and what almost nobody looking at the marketing site would find, is a real machine-readable API: a live Open Charge Point Interface implementation in the Charge Point Operator role at https://ocpi.go-electra.com/ocpi/cpo, serving BOTH OCPI 2.1.1 and OCPI 2.2.1 concurrently. Its version-negotiation endpoints answer anonymously with HTTP 200 and enumerate the full module inventory — cdrs, commands, credentials, locations, sessions, tariffs and tokens, with SENDER/RECEIVER roles declared on the 2.2.1 surface — while every data module itself returns HTTP 401 with `WWW-Authenticate: Token realm="Application"`, OCPI''s own bilateral token scheme. That is a documented open industry standard, fully implemented, discoverable
   without credentials and readable only with a roaming agreement; its production use is evidenced by the 180+ e-mobility service provider cards Electra''s own help centre lists as accepted at its chargers.'
 examples:
 - key_count: 4
-  name: Go Electra Ocpi Cpo 2.1.1 Endpoints
+  name: Electra Ocpi Cpo 2.1.1 Endpoints
   slug: go-electra-ocpi-cpo-2.1.1-endpoints
 - key_count: 4
-  name: Go Electra Ocpi Cpo 2.2.1 Endpoints
+  name: Electra Ocpi Cpo 2.2.1 Endpoints
   slug: go-electra-ocpi-cpo-2.2.1-endpoints
 - key_count: 4
-  name: Go Electra Ocpi Cpo Versions
+  name: Electra Ocpi Cpo Versions
   slug: go-electra-ocpi-cpo-versions
 image: https://www.go-electra.com/favicons/apple-touch-icon-1024x1024.png
 layout: provider
@@ -198,21 +207,32 @@ network: true
 overview: 'Electra is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate Tech, EV Charging, Energy, and Mobility.
 
 
-  Electra''s developer surface includes pricing, signup flow, support, engineering blog, legal docs, authentication, code examples, and 22 more developer resources.'
+  Electra''s developer surface includes pricing, signup flow, support, engineering blog, legal docs, authentication, code examples, and 23 more developer resources.'
 plans:
-- name: Go Electra Plans Pricing
+- name: Electra Plans Pricing
   plan_count: 4
   slug: go-electra-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Go Electra Rate Limits
+  name: Electra Rate Limits
   slug: go-electra-rate-limits
 score:
   band: thin
-  composite: 31.4
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.2
+      score: 19.7
+      weight: 0.15
+    base: 26.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.86
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -220,9 +240,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 19.0
     discoverability: 66.1
     operational_transparency: 0.0
@@ -234,7 +254,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 31.4
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -243,9 +263,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,15 +274,15 @@ score:
 screenshot: https://apis.io/screenshots/go-electra/go-electra-2026-09-02T145618.png
 security:
 - kind: authentication
-  name: Go Electra Authentication
+  name: Electra Authentication
   slug: go-electra-authentication
   summary_line: ocpi-token · 1 scheme
 - kind: domain-security
-  name: Go Electra Domain Security
+  name: Electra Domain Security
   slug: go-electra-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Go Electra Trust Center
+  name: Electra Trust Center
   slug: go-electra-trust-center
   summary_line: trust center published
 slug: go-electra

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -91,10 +95,10 @@ overview: 'ioBroker (self-hosted) is profiled on the [APIs.io](https://apis.io/)
 
 
   The ioBroker (self-hosted) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Iobroker Rate Limits
+  name: ioBroker (self-hosted) Rate Limits
   slug: iobroker-rate-limits
 rules:
 - authorship: generated
@@ -111,9 +115,20 @@ rules:
   slug: iobroker-rules
 score:
   band: minimal
-  composite: 8.4
+  composite: 8.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 10.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.51
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
@@ -123,11 +138,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 7.1
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 8.4
+  previous_composite: 8.5
   provenance:
     conformance: derived
     contracts:
@@ -141,17 +156,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/iobroker/iobroker-2026-11-03T134015.png
 security:
 - kind: domain-security
-  name: Iobroker Domain Security
+  name: ioBroker (self-hosted) Domain Security
   slug: iobroker-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: iobroker

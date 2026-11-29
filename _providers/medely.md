@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -76,6 +80,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/medely-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/medely/privacy/medely-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/medely-privacy-policy.yml
 created: '2026-07-17'
 description: Medely is a healthcare workforce orchestration platform and staffing marketplace that connects healthcare facilities with a network of qualified nurses and allied health professionals. What began as a marketplace to match facilities with per-diem talent has grown into a full workforce management platform, helping hospitals, surgery centers, skilled nursing facilities, and other providers fill open and per-diem shifts, support their core clinical teams, and maintain high-quality patient care. Medely offers credentialing, scheduling, and flexible workforce management tools, and holds the Joint Commission's Gold Seal of Approval for its staffing services. The company is backed by General Catalyst and Wing Venture Capital. Medely does not currently operate a public developer program or documented API; its GraphQL backend at api.medely.com powers the first-party web and mobile applications only.
 image: https://images.prismic.io/medely/6596d0c3531ac2845a271f45_Meta-Image-medely-site-facility.png?auto=format,compress
@@ -87,13 +96,24 @@ network: true
 overview: 'Medely is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Staffing, Workforce Management, and Marketplace.
 
 
-  Medely''s developer surface includes engineering blog, support, and 6 more developer resources.'
+  Medely''s developer surface includes engineering blog, support, and 7 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 11.1
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.29
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -101,21 +121,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.1
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

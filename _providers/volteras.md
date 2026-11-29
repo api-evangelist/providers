@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
@@ -346,6 +350,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/volteras/terms/volteras-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/volteras-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/volteras/privacy/volteras-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/volteras-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/volteras/compliance/volteras-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/volteras-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/volteras/eligibility/volteras-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/volteras-eligibility.yml
 created: '2026-07-17'
 description: Volteras is the intelligence layer for OEM-grade connected vehicle data, providing a single Connect API that streams real-time telemetry, charging sessions, journeys, battery state of health, alerts, and asynchronous remote commands (charging, climate, locks) from 35+ global automakers across 340+ vehicle models, sourced directly from manufacturers rather than scrapers or hardware. Vehicles onboard via consent flow or bulk VIN upload, with a full-fidelity sandbox, Svix-powered webhooks, and OAuth 2.0 client-credentials security, serving fleet telematics, insurance, leasing, ride-hailing, and EV charging use cases across North America, Europe, and Australia. Backed by Union Square Ventures, Edenred, WEX, and Long Journey Ventures.
 image: https://avatars.githubusercontent.com/u/89023482
@@ -354,14 +378,14 @@ modified: '2026-07-21'
 name: Volteras
 nav: Providers
 network: true
-overview: 'Volteras publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, Rate Limit API, and 16 more. Tagged areas include Company, Electric Vehicles, Connected Vehicles, Automotive, and Vehicle Telemetry.
+overview: 'Volteras publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Authentication API, Rate Limit API, and 16 more. Tagged areas include Company, Electric Vehicles, Connected Vehicles, Automotive, and Vehicle Telemetry.
 
 
   The Volteras catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Volteras'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 23 more developer resources.'
-random_paper: 16
+  Volteras'' developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 27 more developer resources.'
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Volteras Rate Limits
@@ -386,23 +410,40 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: developing
-  composite: 50.3
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.03
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 57.4
+    contract_quality: 59.4
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 49.1
+    operational_transparency: 31.0
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -418,9 +459,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

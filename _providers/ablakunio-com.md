@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Ablakunio Com Agentic Access
+  name: Ablakunio – SM-UNIO Nyílászáró Kft. Agentic Access
   operation_count: 5
   slug: ablakunio-com-agentic-access
   summary_line: 5 operations · 3 acting
@@ -52,6 +56,7 @@ api_count: 1
 apis:
 - baseURL: https://www.ablakunio.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Raktárkészlet
   name: Ablakunio – SM-UNIO Nyílászáró Kft. Inventory API
   slug: ablakunio-com-inventory-api
@@ -194,7 +199,7 @@ modified: '2026-10-31'
 name: Ablakunio – SM-UNIO Nyílászáró Kft.
 nav: Providers
 network: true
-overview: 'Ablakunio – SM-UNIO Nyílászáró Kft. publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inventory API, Lead API, MCP API, and 1 more. Tagged areas include Windows, Doors, Construction, Hungary, and Pricing.
+overview: 'Ablakunio – SM-UNIO Nyílászáró Kft. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Inventory API, Lead API, MCP API, and 1 more. Tagged areas include Windows, Doors, Construction, Hungary, and Pricing.
 
 
   The Ablakunio – SM-UNIO Nyílászáró Kft. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -202,13 +207,13 @@ overview: 'Ablakunio – SM-UNIO Nyílászáró Kft. publishes 4 API contracts i
 
   Ablakunio – SM-UNIO Nyílászáró Kft.''s developer surface includes engineering blog and 16 more developer resources.'
 plans:
-- name: Ablakunio Com Plans Pricing
+- name: Ablakunio – SM-UNIO Nyílászáró Kft. Plans Pricing
   plan_count: 0
   slug: ablakunio-com-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Ablakunio Com Rate Limits
+  name: Ablakunio – SM-UNIO Nyílászáró Kft. Rate Limits
   slug: ablakunio-com-rate-limits
 rules:
 - authorship: generated
@@ -224,27 +229,44 @@ rules:
     warn: 1
   slug: ablakunio-com-rules
 scopes:
-- name: Ablakunio Com Scopes
+- name: Ablakunio – SM-UNIO Nyílászáró Kft. Scopes
   scope_count: 0
   slug: ablakunio-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 32
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 60.2
-    developer_ergonomics: 3.0
-    discoverability: 65.0
+    contract_quality: 67.6
+    developer_ergonomics: 4.2
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -254,7 +276,13 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 25.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,21 +298,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Ablakunio Com Authentication
+  name: Ablakunio – SM-UNIO Nyílászáró Kft. Authentication
   slug: ablakunio-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ablakunio Com Domain Security
+  name: Ablakunio – SM-UNIO Nyílászáró Kft. Domain Security
   slug: ablakunio-com-domain-security
   summary_line: TLSv1.3
 skill_count: 2

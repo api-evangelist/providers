@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The only anonymously reachable, machine-readable EasyWebinar API surface. The application host publishes a complete OpenID Connect discovery document and RFC 8414 authorization-server metadata, with l
@@ -153,13 +157,43 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/easywebinar-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/easywebinar/terms/easywebinar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/easywebinar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/easywebinar/privacy/easywebinar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/easywebinar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/easywebinar/compliance/easywebinar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/easywebinar-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/easywebinar/eligibility/easywebinar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/easywebinar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/easywebinar/ai-preferences/easywebinar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/easywebinar-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/easywebinar/data-license/easywebinar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/easywebinar-data-license.yml
 created: '2026-08-12'
 description: EasyWebinar is a live and automated webinar platform for course creators, marketers, coaches and enterprise teams, combining live webinars, automated/simulive and evergreen webinars, an AI webinar funnel builder, EasyCast multistreaming to YouTube, LinkedIn, Facebook and custom RTMP destinations, built-in checkout for paid webinars, and Easy Suite — a native CRM with lead scoring, email sequences and automated follow-up. The platform scales to 100,000 live attendees on Dolby OptiView (Millicast) WebRTC infrastructure and is SOC 2 Type II certified (audited by Scrut Automation) with GDPR controls, SAML 2.0 SSO and SCIM provisioning on the Enterprise tier. EasyWebinar publicly serves an OAuth 2.0 / OpenID Connect authorization server at app.easywebinar.com and markets a REST API and webhooks covering registration, attendance, lead data, CRM sync and event lifecycle events — but that API is a Scale-plan and Enterprise entitlement, and no public reference, OpenAPI or webhook catalogue
   is published.
 finops:
 - has_sources: true
   method: derived
-  name: Easywebinar Finops
+  name: EasyWebinar Finops
   primary_unit: subscription
   service_category: ''
   slug: easywebinar-finops
@@ -176,29 +210,40 @@ overview: 'EasyWebinar is listed with 1 API on the [APIs.io](https://apis.io/) n
   The EasyWebinar catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  EasyWebinar''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 16 more developer resources.'
+  EasyWebinar''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 22 more developer resources.'
 plans:
-- name: Easywebinar Plans Pricing
+- name: EasyWebinar Plans Pricing
   plan_count: 5
   slug: easywebinar-plans-pricing
-- name: Easywebinar Price Estimates
+- name: EasyWebinar Price Estimates
   plan_count: 0
   slug: easywebinar-price-estimates
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Easywebinar Rate Limits
+  name: EasyWebinar Rate Limits
   slug: easywebinar-rate-limits
 scopes:
-- name: Easywebinar Scopes
+- name: EasyWebinar Scopes
   scope_count: 4
   slug: easywebinar-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials/implicit
 score:
   band: developing
-  composite: 49.3
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 45.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.65
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -206,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 49.3
+    operational_transparency: 7.1
+  previous_composite: 48.6
   provenance:
     conformance: first-party
   regulatory:
@@ -224,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,11 +280,11 @@ score:
 screenshot: https://apis.io/screenshots/easywebinar/easywebinar-2026-08-17T080912.png
 security:
 - kind: authentication
-  name: Easywebinar Authentication
+  name: EasyWebinar Authentication
   slug: easywebinar-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Easywebinar Domain Security
+  name: EasyWebinar Domain Security
   slug: easywebinar-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: easywebinar

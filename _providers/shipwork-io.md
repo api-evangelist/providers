@@ -1,0 +1,267 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 4
+  human_in_the_loop: 0
+  name: shipwork-io Agentic Access
+  operation_count: 66
+  slug: shipwork-io-agentic-access
+  summary_line: 66 operations · 4 acting
+api_count: 2
+apis:
+- baseURL: https://shipwork.io
+  baseurl_source: declared
+  description: The Audit API from shipwork-io — 1 operation(s) for audit.
+  name: shipwork-io Audit API
+  slug: shipwork-io-audit-api
+- baseURL: https://shipwork.io
+  baseurl_source: declared
+  description: The Bulk Status API from shipwork-io — 1 operation(s) for bulk status.
+  name: shipwork-io Bulk Status API
+  slug: shipwork-io-bulk-status-api
+- baseURL: https://api.shipwork.io
+  baseurl_source: declared
+  description: The Check API from shipwork-io — 59 operation(s) for check.
+  name: shipwork-io Check API
+  slug: shipwork-io-check-api
+- baseURL: https://api.shipwork.io
+  baseurl_source: declared
+  description: The Health API from shipwork-io — 1 operation(s) for health.
+  name: shipwork-io Health API
+  slug: shipwork-io-health-api
+- baseURL: https://api.shipwork.io
+  baseurl_source: declared
+  description: The Score API from shipwork-io — 1 operation(s) for score.
+  name: shipwork-io Score API
+  slug: shipwork-io-score-api
+- baseURL: https://shipwork.io
+  baseurl_source: declared
+  description: The Sitemap Generator API from shipwork-io — 1 operation(s) for sitemap generator.
+  name: shipwork-io Sitemap Generator API
+  slug: shipwork-io-sitemap-generator-api
+- baseURL: https://api.shipwork.io
+  baseurl_source: declared
+  description: The Stats API from shipwork-io — 1 operation(s) for stats.
+  name: shipwork-io Stats API
+  slug: shipwork-io-stats-api
+artifact_total: 11
+common:
+- group: agent
+  href: https://artifacts.apis.io/shipwork-io/agentic-access/shipwork-io-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/shipwork-io-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/shipwork-io/plans/shipwork-io-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/shipwork-io-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/shipwork-io/rules/shipwork-io-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/shipwork-io-rules.yml
+- group: design
+  href: https://artifacts.apis.io/shipwork-io/errors/shipwork-io-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/shipwork-io-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/shipwork-io/conformance/shipwork-io-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/shipwork-io-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/shipwork-io/llms/shipwork-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/shipwork-io-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/shipwork-io/well-known/shipwork-io-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/shipwork-io-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/shipwork-io/hosts/shipwork-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/shipwork-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/shipwork-io/vendors/shipwork-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/shipwork-io-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://shipwork.io/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://shipwork.io/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://shipwork.io/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://shipwork.io/changelog
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://shipwork.io/learn/seo-audit-api-guide
+- group: auth
+  href: https://artifacts.apis.io/shipwork-io/security/shipwork-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/shipwork-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://shipwork.io/
+created: '2026-11-24'
+description: 'shipwork-io is a company surfaced via the API Evangelist harvest backlog (source: mcp-registry) and added to the network as a stub for full-pipeline profiling.'
+image: https://shipwork.io/og.jpg?v=65b461d3dc
+layout: provider
+modified: '2026-11-24'
+name: shipwork-io
+nav: Providers
+network: true
+overview: 'shipwork-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Audit API, Bulk Status API, Check API, and 4 more. Tagged areas include Company.
+
+
+  The shipwork-io catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  shipwork-io''s developer surface includes pricing, changelog, API reference, and 13 more developer resources.'
+plans:
+- name: shipwork-io Plans Pricing
+  plan_count: 3
+  slug: shipwork-io-plans-pricing
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 79
+  extends:
+  - spectral:oas
+  name: shipwork-io API Rules
+  rule_count: 38
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 1
+    warn: 7
+  slug: shipwork-io-rules
+score:
+  band: thin
+  composite: 33.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.55
+  coverage:
+    artifact_dirs: 15
+    catalog_earned: 43.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 18.2
+    contract_quality: 49.3
+    developer_ergonomics: 7.1
+    discoverability: 66.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 7
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: shipwork-io Domain Security
+  slug: shipwork-io-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: shipwork-io
+tags:
+- Company
+website: https://shipwork.io/
+---

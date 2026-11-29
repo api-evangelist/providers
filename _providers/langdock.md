@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,106 +40,337 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Agent API from Langdock — 2 operation(s) for agent.
   name: Langdock Agent API
+  phrasing_intents:
+  - id: postAgentV1ChatCompletions
+    intent: Chat with an agent
+    question: How do I send a chat message to an agent and get a response?
+  - id: getAgentV1Models
+    intent: List models available to agents
+    question: Which models can I use with the agent?
+  phrasing_ops: 2
   slug: langdock-agent-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Agent Build API from Langdock — 4 operation(s) for agent build.
   name: Langdock Agent Build API
+  phrasing_intents:
+  - id: createAgentV2
+    intent: Create an agent or assistant
+    question: How do I create a new agent with a system prompt and model?
+  - id: updateAgentV2
+    intent: Update an existing agent's draft
+    question: How do I change the system prompt on an agent I already created?
+  - id: publishAgentV2
+    intent: Publish an agent's draft as a new version
+    question: How do I publish my agent's draft so it goes live?
+  - id: getAgentV2
+    intent: Get an agent's current settings
+    question: What model and actions is my agent currently using?
+  phrasing_ops: 4
   slug: langdock-agent-build-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Attachments API from Langdock — 2 operation(s) for attachments.
   name: Langdock Attachments API
+  phrasing_intents:
+  - id: uploadAttachment
+    intent: Upload a file for Agent conversations
+    question: How do I upload a file so Agents can reference it in conversations?
+  - id: deleteAttachment
+    intent: Delete an attachment
+    question: How do I remove an attachment I uploaded?
+  phrasing_ops: 2
   slug: langdock-attachments-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Audit Logs API from Langdock — 1 operation(s) for audit logs.
   name: Langdock Audit Logs API
+  phrasing_intents:
+  - id: listAuditLogs
+    intent: List audit log entries
+    question: Who changed what in my workspace recently?
+  phrasing_ops: 1
   slug: langdock-audit-logs-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Embeddings API from Langdock — 1 operation(s) for embeddings.
   name: Langdock Embeddings API
+  phrasing_intents:
+  - id: postOpenaiByRegionV1Embeddings
+    intent: Create embeddings for text
+    question: How do I get vector embeddings for a sentence or list of sentences?
+  phrasing_ops: 1
   slug: langdock-embeddings-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The fim API from Langdock — 1 operation(s) for fim.
   name: Langdock Fim API
+  phrasing_intents:
+  - id: fim_completion_v1_fim_completions_post
+    intent: Complete a prompt with a model
+    question: How do I get a model to finish a code prompt in a region?
+  phrasing_ops: 1
   slug: langdock-fim-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Google API from Langdock — 1 operation(s) for google.
   name: Langdock Google API
+  phrasing_intents:
+  - id: google_generate_content_post
+    intent: Generate content with Gemini
+    question: How do I send a prompt to Gemini and get a generated response?
+  phrasing_ops: 1
   slug: langdock-google-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Knowledge API from Langdock — 4 operation(s) for knowledge.
   name: Langdock Knowledge API
+  phrasing_intents:
+  - id: getKnowledge
+    intent: List my knowledge bases
+    question: Which knowledge bases can my API key access?
+  - id: postKnowledgeByFolderIdAccess
+    intent: Grant someone access to a knowledge base
+    question: How do I share a knowledge base with a teammate?
+  - id: patchKnowledgeByFolderIdAccess
+    intent: Change someone's access to a knowledge base
+    question: Can I change a teammate's role on a knowledge base?
+  - id: deleteKnowledgeByFolderIdAccess
+    intent: Revoke someone's access to a knowledge base
+    question: How do I stop a teammate from seeing a knowledge base?
+  - id: patchKnowledgeByFolderIdFolder
+    intent: Rename or redescribe a knowledge base
+    question: How do I rename a knowledge base?
+  - id: postKnowledgeSearch
+    intent: Search my knowledge bases
+    question: How do I search all files in knowledge bases I can access?
+  - id: postKnowledgeByFolderId
+    intent: Upload a file to a knowledge base
+    question: How do I add a PDF to a knowledge base?
+  - id: patchKnowledgeByFolderId
+    intent: Replace a file in a knowledge base
+    question: How do I replace an outdated file in a knowledge base?
+  phrasing_ops: 10
   slug: langdock-knowledge-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Messages API from Langdock — 1 operation(s) for messages.
   name: Langdock Messages API
+  phrasing_intents:
+  - id: messages_post
+    intent: Send a message to Claude and get a reply
+    question: How do I send a text or image message to Claude and get a reply?
+  phrasing_ops: 1
   slug: langdock-messages-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Skills API from Langdock — 3 operation(s) for skills.
   name: Langdock Skills API
+  phrasing_intents:
+  - id: listSkills
+    intent: List skills in my workspace
+    question: Which skills are available in my workspace?
+  - id: createSkill
+    intent: Create a skill
+    question: How do I create a new skill with instructions?
+  - id: getSkill
+    intent: Get a skill by ID
+    question: How do I look up a skill's instructions and metadata by its ID?
+  - id: updateSkill
+    intent: Update a skill
+    question: How do I change the instructions of an existing skill?
+  - id: deleteSkill
+    intent: Delete a skill
+    question: How do I permanently delete a skill?
+  - id: getSkillFile
+    intent: Get a file stored in a skill
+    question: How do I read a file that was stored inside a skill?
+  - id: importSkill
+    intent: Import a skill from a file
+    question: How do I import a skill from a SKILL.md or zip file?
+  phrasing_ops: 7
   slug: langdock-skills-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Usage Export API from Langdock — 5 operation(s) for usage export.
   name: Langdock Usage Export API
+  phrasing_intents:
+  - id: postExportAgents
+    intent: Export agent usage data
+    question: How much did each agent in my workspace use over a date range?
+  - id: postExportUsers
+    intent: Export user usage data
+    question: How much did each user in my workspace use, subject to privacy?
+  - id: postExportProjects
+    intent: Export project usage data
+    question: How much usage did each project in my workspace generate?
+  - id: postExportModels
+    intent: Export model usage data
+    question: Which AI models did my workspace use, and how much?
+  - id: postExportWorkflows
+    intent: Export workflow usage data
+    question: How much did each workflow cost and run, and how close are they to their monthly cap?
+  - id: postExportApiKeys
+    intent: Export API key usage data
+    question: How much did each API key in my workspace use?
+  phrasing_ops: 6
   slug: langdock-usage-export-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The User Management API from Langdock — 2 operation(s) for user management.
   name: Langdock User Management API
+  phrasing_intents:
+  - id: postUserManagementV1Invite
+    intent: Invite users to the workspace
+    question: How do I invite several people to my Langdock workspace by email?
+  - id: postUserManagementV1DeactivateUser
+    intent: Remove a user from the workspace
+    question: How do I remove someone from the workspace but keep their data?
+  - id: postUserManagementV1UpdateUserRole
+    intent: Change a member's workspace role
+    question: How do I make someone an admin or editor in the workspace?
+  phrasing_ops: 3
   slug: langdock-user-management-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Images API from Langdock — 1 operation(s) for images.
   name: Langdock Images API
+  phrasing_intents:
+  - id: createImage
+    intent: Generate a standard-resolution image from a prompt
+    question: How do I generate a single image from a text description?
+  phrasing_ops: 1
   slug: langdock-images-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Prompts API from Langdock — 4 operation(s) for prompts.
   name: Langdock Prompts API
+  phrasing_intents:
+  - id: listPrompts
+    intent: List prompts in my workspace
+    question: Which prompts do I have access to in my workspace?
+  - id: createPrompt
+    intent: Create a prompt
+    question: How do I save a new prompt in my workspace?
+  - id: getPrompt
+    intent: Get a prompt
+    question: What is the content of a specific prompt?
+  - id: updatePrompt
+    intent: Update a prompt
+    question: Can I rename an existing prompt?
+  - id: deletePrompt
+    intent: Delete a prompt
+    question: How do I permanently delete a prompt?
+  - id: listPromptFolders
+    intent: List prompt folders
+    question: What prompt folders exist in my workspace?
+  - id: createPromptFolder
+    intent: Create a prompt folder
+    question: How do I organize prompts into folders?
+  - id: getPromptFolder
+    intent: Get a prompt folder
+    question: Can I look up one prompt folder by its ID?
+  phrasing_ops: 10
   slug: langdock-prompts-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Responses API from Langdock — 1 operation(s) for responses.
   name: Langdock Responses API
+  phrasing_intents:
+  - id: createResponse
+    intent: Generate a stateless OpenAI-compatible response
+    question: How do I get a model to generate text in a region without storing the response?
+  phrasing_ops: 1
   slug: langdock-responses-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Scheduled Tasks API from Langdock — 5 operation(s) for scheduled tasks.
   name: Langdock Scheduled Tasks API
+  phrasing_intents:
+  - id: listScheduledTasks
+    intent: List my scheduled tasks
+    question: Which scheduled tasks have I created in Langdock?
+  - id: createScheduledTask
+    intent: Schedule a recurring task
+    question: How do I schedule a prompt to run every day at a set time?
+  - id: getScheduledTask
+    intent: Get a scheduled task
+    question: How many times has a scheduled task run?
+  - id: updateScheduledTask
+    intent: Change a scheduled task's schedule
+    question: Can I change the frequency of a scheduled task?
+  - id: deleteScheduledTask
+    intent: Delete a scheduled task
+    question: How do I permanently remove a scheduled task?
+  - id: pauseScheduledTask
+    intent: Pause a scheduled task
+    question: How do I stop a scheduled task from running without deleting it?
+  - id: resumeScheduledTask
+    intent: Resume a paused scheduled task
+    question: How do I restart a scheduled task I paused?
+  - id: runScheduledTask
+    intent: Run a scheduled task now
+    question: Can I trigger a scheduled task immediately instead of waiting for its schedule?
+  phrasing_ops: 8
   slug: langdock-scheduled-tasks-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Workflow Run Export API from Langdock — 1 operation(s) for workflow run export.
   name: Langdock Workflow Run Export API
+  phrasing_intents:
+  - id: exportWorkflowRunData
+    intent: Export workflow run data for a date range
+    question: Can I export the run data of a workflow for a date range?
+  phrasing_ops: 1
   slug: langdock-workflow-run-export-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Workflows API from Langdock — 7 operation(s) for workflows.
   name: Langdock Workflows API
+  phrasing_intents:
+  - id: listWorkflows
+    intent: List my workflows
+    question: Which workflows do I own?
+  - id: createWorkflow
+    intent: Create a workflow draft
+    question: How do I create a new workflow?
+  - id: getWorkflow
+    intent: Get a workflow's draft and version history
+    question: What does a workflow's draft graph look like?
+  - id: updateWorkflow
+    intent: Update a workflow's draft or metadata
+    question: How do I rename a workflow?
+  - id: publishWorkflow
+    intent: Publish a workflow's draft
+    question: How do I publish my workflow's draft as a new version?
+  - id: deleteWorkflow
+    intent: Delete a workflow
+    question: How do I permanently delete a workflow?
+  - id: listWorkflowRuns
+    intent: List a workflow's runs
+    question: Which runs have happened on a workflow?
+  phrasing_ops: 7
   slug: langdock-workflows-api
 - baseURL: https://api.langdock.com
   baseurl_source: declared
   description: The Chat Completions API from Langdock — 1 operation(s) for chat completions.
   name: Langdock Chat Completions API
+  phrasing_intents:
+  - id: postOpenaiByRegionV1ChatCompletions
+    intent: Send a chat message to a model
+    question: How do I send a chat conversation to a model in a specific region?
+  phrasing_ops: 1
   slug: langdock-chat-completions-api
 artifact_total: 64
 asyncapis:
@@ -408,6 +642,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/langdock/terms/langdock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/langdock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/langdock/privacy/langdock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/langdock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/langdock/compliance/langdock-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/langdock-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/langdock/eligibility/langdock-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/langdock-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/langdock/ai-preferences/langdock-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/langdock-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/langdock/data-license/langdock-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/langdock-data-license.yml
 created: '2026-07-17'
 description: Langdock is an enterprise AI platform — "The Platform for AI Adoption" — that lets organizations deploy model-agnostic AI across their workforce through Chat, Workflows, Agents, Skills, Integrations, and a public API. The platform is EU-hosted on Microsoft Azure with ISO 27001 and SOC 2 Type II certification and GDPR alignment, and supports multi-tenant SaaS, single-tenant SaaS, bring-your-own-cloud, and on-premise Kubernetes deployment. The Langdock API exposes provider-compatible completion and embedding endpoints for OpenAI, Anthropic, Google Gemini, and Mistral models across EU and US regions, alongside first-party Agents, Skills, Knowledge Folder, Integrations, Audit Logs, Usage Export, and User Management APIs, plus a hosted Model Context Protocol server that exposes workspace agents as MCP tools.
 finops:
@@ -428,13 +692,13 @@ modified: '2026-07-19'
 name: Langdock
 nav: Providers
 network: true
-overview: 'Langdock publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent Build API, Attachments API, and 16 more. Tagged areas include Company, Artificial Intelligence, Enterprise AI, LLM, and Agents.
+overview: 'Langdock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Agent API, Agent Build API, Attachments API, and 16 more. Tagged areas include Company, Artificial Intelligence, Enterprise AI, LLM, and Agents.
 
 
   The Langdock catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Langdock''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 31 more developer resources.'
+  Langdock''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Langdock Plans Pricing
   plan_count: 18
@@ -442,7 +706,7 @@ plans:
 - name: Langdock Price Estimates
   plan_count: 0
   slug: langdock-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Langdock Rate Limits
@@ -462,22 +726,39 @@ rules:
   slug: langdock-rules
 score:
   band: strong
-  composite: 62.0
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.95
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 61.5
+    contract_quality: 61.6
     developer_ergonomics: 22.0
     discoverability: 75.0
-    operational_transparency: 81.6
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -486,7 +767,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 57.6
+  previous_composite: 61.9
   provenance:
     conformance: derived
     contracts:
@@ -506,8 +787,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.3
-  scored_at: '2026-11-06'
+  score: 63.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
@@ -55,36 +59,143 @@ apis:
   baseurl_source: declared
   description: 'Account assessments allow you to assess SEPA counterparty accounts before initiating transactions with them. An assessment provides: * **Risk indicators**: Detection of fraudulent activity, suspicious'
   name: Memo Bank Account assessments API
+  phrasing_intents:
+  - id: createAccountAssessment
+    intent: Assess a counterparty account for fraud and capabilities
+    question: Can I check a SEPA account for fraud and name matching before paying it?
+  - id: getAccountAssessment
+    intent: Get an account assessment
+    question: What did an account assessment find about a counterparty?
+  phrasing_ops: 2
   slug: memo-bank-account-assessments-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: 'Accounts are any bank account that your company owns: current account, ring-fenced account, settlement account, specially dedicated account, trust account, meal voucher account, booster account, etc. '
   name: Memo Bank Accounts API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get one bank account
+    question: What are the details of a single bank account?
+  - id: listAccounts
+    intent: List all bank accounts
+    question: Which bank accounts does my company hold?
+  phrasing_ops: 2
   slug: memo-bank-accounts-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Account Information Service. Consent is given using the **OAuth2 as a pre-step** authentication flow described in NextGenPSD2 specifications. This means you don't have to manage consents using the ded
   name: Memo Bank AIS API
+  phrasing_intents:
+  - id: readAccountBalance
+    intent: Get an account's balance
+    question: What is the current balance of a bank account?
+  - id: readAccountDetails
+    intent: Get an account's details
+    question: What are the details of a bank account?
+  - id: readAccountTransactionDetails
+    intent: Get one transaction on an account
+    question: What is the amount and status of a single transaction on an account?
+  - id: readAccountTransactionsList
+    intent: List an account's transactions
+    question: Can I pull the full transaction history of an account?
+  - id: readAccountsList
+    intent: List a customer's bank accounts
+    question: Which bank accounts does a customer hold?
+  - id: readCardAccountBalance
+    intent: Get a card account's balance
+    question: What is the balance of a card account?
+  - id: readCardAccountDetails
+    intent: Get a card account's details
+    question: What are the details of a card account?
+  - id: readCardAccountTransactionsList
+    intent: List a card account's transactions
+    question: Can I list transactions on a card account?
+  phrasing_ops: 9
   slug: memo-bank-ais-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Documents attached to transactions.
   name: Memo Bank Attachments API
+  phrasing_intents:
+  - id: listAttachments
+    intent: List transaction attachments
+    question: Which documents are attached to a transaction?
+  - id: createAttachment
+    intent: Attach a document to a transaction
+    question: How do I upload a receipt to a transaction?
+  - id: getAttachment
+    intent: Get an attachment
+    question: Can I download the actual document behind an attachment?
+  - id: deleteAttachment
+    intent: Delete an attachment
+    question: How do I remove a document from a transaction?
+  phrasing_ops: 4
   slug: memo-bank-attachments-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Collections are SEPA direct debit collections, including SEPA CORE direct debits and SEPA B2B direct debits. To initiate a direct debit, a **mandate** signed by the debtor is required. You have the op
   name: Memo Bank Collections API
+  phrasing_intents:
+  - id: getCollection
+    intent: Get a SEPA direct debit collection
+    question: What is the status of a scheduled SEPA direct debit collection?
+  - id: cancelCollection
+    intent: Cancel a scheduled SEPA direct debit collection
+    question: Can I cancel a direct debit collection before it is submitted?
+  - id: createCollection
+    intent: Schedule a SEPA direct debit collection
+    question: How do I collect a SEPA direct debit from a customer?
+  - id: createCollectionsBulk
+    intent: Schedule many SEPA direct debit collections at once
+    question: Can I schedule up to 5000 direct debit collections in one request?
+  - id: getCollectionsBulk
+    intent: Check progress of a bulk collection
+    question: Has my bulk of direct debit collections finished processing?
+  - id: getCollectionsBulkItems
+    intent: Check individual collections in a bulk
+    question: Which individual collections in a bulk were successful or failed?
+  phrasing_ops: 6
   slug: memo-bank-collections-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Mandate signature requests are a way to prepare and send collection mandates for signature. The mandate debtor receives an email with a link so they can complete and sign the mandate. Once it has been
   name: Memo Bank Mandate signature requests API
+  phrasing_intents:
+  - id: listMandateSignatureRequests
+    intent: List mandate signature requests
+    question: Which mandates are still waiting for the debtor to sign?
+  - id: createMandateSignatureRequest
+    intent: Request a mandate signature
+    question: How do I get a customer to sign a SEPA direct debit mandate?
+  - id: getMandateSignatureRequest
+    intent: Get a mandate signature request
+    question: Has the debtor signed a mandate signature request yet?
+  - id: deleteMandateSignatureRequest
+    intent: Delete a mandate signature request
+    question: Can I cancel a mandate signature request that hasn't been signed yet?
+  - id: renewMandateSignatureRequest
+    intent: Renew an expired mandate signature request
+    question: Can I resend an expired mandate signature request?
+  phrasing_ops: 5
   slug: memo-bank-mandate-signature-requests-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Payment Initiation Service. Payment initiation is done using the **integrated OAuth2** authentication flow described in NextGenPSD2 specifications. This means you first have to initiate a payment usin
   name: Memo Bank PIS API
+  phrasing_intents:
+  - id: getPaymentInformation
+    intent: Get a payment's details
+    question: What are the details of a payment I initiated?
+  - id: cancelPayment
+    intent: Cancel a payment
+    question: How do I cancel a payment I started?
+  - id: getPaymentInitiationStatus
+    intent: Check a payment's initiation status
+    question: Has my payment been initiated yet?
+  - id: initiatePayment
+    intent: Initiate a payment
+    question: How do I send a payment on behalf of a customer?
+  phrasing_ops: 4
   slug: memo-bank-pis-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
@@ -95,11 +206,42 @@ apis:
   baseurl_source: declared
   description: Transactions are any debit and credit operations on an account. <img src="https://assets.memo.bank/memobankapi/transactions-lifecycle-api-v2.png" alt="Transactions lifecycle" width="750"> Note that th
   name: Memo Bank Transactions API
+  phrasing_intents:
+  - id: getTransaction
+    intent: Get one transaction
+    question: Can I fetch a single transaction by its ID?
+  - id: listTransactions
+    intent: List transactions
+    question: How do I list all transactions on an account?
+  phrasing_ops: 2
   slug: memo-bank-transactions-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Transfers are transfers within the SEPA-zone, including SEPA standard transfers, SEPA instant transfers and Target 2 transfers. They can be initiated asynchronously, one by one or in bulk. They have a
   name: Memo Bank Transfers API
+  phrasing_intents:
+  - id: getTransfer
+    intent: Get a SEPA transfer
+    question: Has a SEPA transfer I sent been executed yet?
+  - id: cancelTransfer
+    intent: Cancel a SEPA transfer
+    question: Can I cancel a SEPA transfer that hasn't executed yet?
+  - id: createTransferV2
+    intent: Send a SEPA transfer
+    question: How do I send money to a beneficiary's IBAN?
+  - id: createTransfersBulk
+    intent: Send many SEPA transfers at once
+    question: Can I send thousands of transfers in one request?
+  - id: getProofOfTransfer
+    intent: Get a proof of a confirmed transfer
+    question: Can I get a proof of a transfer that has already been confirmed?
+  - id: getTransfersBulk
+    intent: Check a bulk transfer's progress
+    question: Has my bulk transfer finished processing?
+  - id: getTransfersBulkItems
+    intent: Check individual transfers in a bulk
+    question: Which transfers in my bulk actually went through?
+  phrasing_ops: 7
   slug: memo-bank-transfers-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
@@ -110,21 +252,71 @@ apis:
   baseurl_source: declared
   description: Manage webhooks for your application. Webhooks allow you to receive real-time notifications when events occur on your Memo Bank workspace. Please refer to the [Webhook](https://docs.api.memo.bank/grou
   name: Memo Bank Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I receive payment events at my own URL?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and name does a given webhook have?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop events being sent to a URL?
+  phrasing_ops: 4
   slug: memo-bank-webhooks-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: Wire transfers are transfers going through Swift. They allow you to send funds outside the SEPA network and to transfer money in foreign currencies. Initiating a wire transfer may require you to uploa
   name: Memo Bank Wire Transfers API
+  phrasing_intents:
+  - id: createWireTransfer
+    intent: Initiate a wire transfer
+    question: How do I send money abroad by wire transfer from my Memo Bank account?
+  - id: createWireTransferAttachment
+    intent: Attach a document to a wire transfer
+    question: How do I upload proof of payment to a wire transfer?
+  - id: getProofOfWireTransfer
+    intent: Generate a proof of a wire transfer
+    question: Can I get a proof of a wire transfer that has already been confirmed?
+  - id: getWireTransfer
+    intent: Get a wire transfer
+    question: What are the details of a wire transfer I sent?
+  phrasing_ops: 4
   slug: memo-bank-wire-transfers-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: 'IBANs are identifiers for bank accounts. There are two types of IBANs at Memo Bank: * Main IBANs, which act as primary identifiers for a bank account. There is exactly one main IBAN per bank account. '
   name: Memo Bank IBA Ns API
+  phrasing_intents:
+  - id: listIbans
+    intent: List my virtual IBANs
+    question: Which virtual IBANs have I created?
+  - id: createIban
+    intent: Create a virtual IBAN
+    question: How do I create a virtual IBAN for a customer?
+  - id: getIban
+    intent: Get an IBAN
+    question: What is the status of a particular IBAN?
+  - id: deleteIban
+    intent: Delete an IBAN
+    question: How do I permanently delete a virtual IBAN?
+  - id: updateIban
+    intent: Rename or change an IBAN's status
+    question: Can I rename an existing IBAN?
+  phrasing_ops: 5
   slug: memo-bank-ibans-api
 - baseURL: https://api.memo.bank
   baseurl_source: declared
   description: OAuth2 token management endpoints.
   name: Memo Bank O Auth2 API
+  phrasing_intents:
+  - id: createToken
+    intent: Get an access token for the marketplace API
+    question: How does a marketplace app get an access token for a customer?
+  phrasing_ops: 1
   slug: memo-bank-oauth2-api
 artifact_total: 79
 asyncapis:
@@ -369,6 +561,16 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/memo-bank-vulnerability-disclosure.yml
+- group: operate
+  href: https://artifacts.apis.io/memo-bank/deprecation/memo-bank-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/memo-bank-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/memo-bank/compliance/memo-bank-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/memo-bank-compliance.yml
 created: '2026-08-17'
 description: Memo Bank is an independent French commercial bank, accredited as a credit institution by the European Central Bank and supervised by the ACPR, that serves small and mid-sized companies with current accounts, loans, savings and an API-first payments platform. Its Premium Bank API is a REST/JSON contract authenticated with RS256-signed JWT/JWS request tokens, covering accounts, transactions, bi-directional virtual IBANs, SEPA credit transfers, SEPA Direct Debit collections and mandate signature requests, SWIFT/RTGS wire transfers, bulk payment batches, attachments and account assessments, with 34 webhook event types for asynchronous reconciliation. A Marketplace API adds an OAuth 2.0 layer so third-party developers can act on customer resources, a NextGenPSD2 API implements the Berlin Group AIS/PIS interface for licensed third-party providers, and a hosted MCP server exposes read-only banking data plus attachment upload to AI assistants.
 finops:
@@ -527,13 +729,13 @@ modified: '2026-08-17'
 name: Memo Bank
 nav: Providers
 network: true
-overview: 'Memo Bank publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account assessments API, Accounts API, AIS API, and 12 more. Tagged areas include Company, Fintech Insurtech, Banking, Business Banking, and Payments.
+overview: 'Memo Bank publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Account assessments API, Accounts API, AIS API, and 12 more. Tagged areas include Company, Fintech Insurtech, Banking, Business Banking, and Payments.
 
 
   The Memo Bank catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Memo Bank''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
+  Memo Bank''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
 plans:
 - name: Memo Bank Plans Pricing
   plan_count: 2
@@ -541,7 +743,7 @@ plans:
 - name: Memo Bank Price Estimates
   plan_count: 0
   slug: memo-bank-price-estimates
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Memo Bank Rate Limits
@@ -566,22 +768,39 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.4
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.09
+      facet: regulatory
+      mean: 20.4
+      score: 54.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.76
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 41
     catalog_earned: 76.8
     catalog_earned_first_party: 8.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 73.0
+    contract_quality: 74.2
     developer_ergonomics: 66.1
-    discoverability: 80.8
-    operational_transparency: 52.6
+    discoverability: 81.7
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -590,7 +809,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 70.4
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -617,8 +836,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 54.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -662,7 +881,7 @@ tags:
 - Payments
 - SEPA
 - SEPA Direct Debit
-- virtual-iban
+- Virtual Iban
 - Wire Transfers
 - Open Banking
 - PSD2

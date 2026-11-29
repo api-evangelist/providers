@@ -15,37 +15,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: flavored
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Kronos Seshat Agentic Access
+  name: Kronos Quant Signal API Agentic Access
   operation_count: 32
   slug: kronos-seshat-agentic-access
   summary_line: 32 operations · 1 acting
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from Kronos Quant Signal API — 7 operation(s) for agent.
   name: Kronos Quant Signal API Agent API
   slug: kronos-seshat-agent-api
@@ -63,11 +68,13 @@ apis:
   slug: kronos-seshat-agent-intelligence-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Analysis API from Kronos Quant Signal API — 8 operation(s) for analysis.
   name: Kronos Quant Signal API Analysis API
   slug: kronos-seshat-analysis-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discovery API from Kronos Quant Signal API — 2 operation(s) for discovery.
   name: Kronos Quant Signal API Discovery API
   slug: kronos-seshat-discovery-api
@@ -78,6 +85,7 @@ apis:
   slug: kronos-seshat-experimental-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Forecast API from Kronos Quant Signal API — 4 operation(s) for forecast.
   name: Kronos Quant Signal API Forecast API
   slug: kronos-seshat-forecast-api
@@ -93,6 +101,7 @@ apis:
   slug: kronos-seshat-semantic-similarity-api
 - baseURL: https://kronos.seshat.markets/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Signal API from Kronos Quant Signal API — 1 operation(s) for signal.
   name: Kronos Quant Signal API Signal API
   slug: kronos-seshat-signal-api
@@ -224,12 +233,37 @@ common:
   title: ''
   type: Support
   url: https://kronos.seshat.markets/contact.html
+- group: commercial
+  href: https://artifacts.apis.io/kronos-seshat/terms/kronos-seshat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kronos-seshat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kronos-seshat/privacy/kronos-seshat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kronos-seshat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kronos-seshat/eligibility/kronos-seshat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kronos-seshat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kronos-seshat/ai-preferences/kronos-seshat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kronos-seshat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kronos-seshat/data-license/kronos-seshat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kronos-seshat-data-license.yml
 created: '2026-09-25'
 description: Kronos Quant Signal API provides crypto, commodity, and pre‑market equity financial forecast signals via a RESTful API. It delivers multi‑timeframe OHLCV‑based predictions, audited model decisions, and risk metrics. Users can access live and delayed forecasts, risk assessments, and historical accuracy data, enabling quantitative analysis and strategy development across digital and traditional assets.
 finops:
 - has_sources: true
   method: derived
-  name: Kronos Seshat Finops
+  name: Kronos Quant Signal API Finops
   primary_unit: call
   service_category: ''
   slug: kronos-seshat-finops
@@ -249,21 +283,21 @@ modified: '2026-10-06'
 name: Kronos Quant Signal API
 nav: Providers
 network: true
-overview: 'Kronos Quant Signal API publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent Intelligence API, Analysis API, and 7 more. Tagged areas include Cryptocurrency, Financial Forecast, Market Data, Auditing, and Micropayments.
+overview: 'Kronos Quant Signal API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agent API, Agent Intelligence API, Analysis API, and 7 more. Tagged areas include Cryptocurrency, Financial Forecast, Market Data, Auditing, and Micropayments.
 
 
   The Kronos Quant Signal API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kronos Quant Signal API''s developer surface includes engineering blog, sandbox, authentication, documentation, pricing, support, and 20 more developer resources.'
+  Kronos Quant Signal API''s developer surface includes engineering blog, sandbox, authentication, documentation, pricing, support, and 25 more developer resources.'
 plans:
-- name: Kronos Seshat Plans Pricing
+- name: Kronos Quant Signal API Plans Pricing
   plan_count: 10
   slug: kronos-seshat-plans-pricing
-- name: Kronos Seshat Price Estimates
+- name: Kronos Quant Signal API Price Estimates
   plan_count: 0
   slug: kronos-seshat-price-estimates
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -279,23 +313,40 @@ rules:
   slug: kronos-seshat-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.92
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 74.2
     catalog_earned_first_party: 12.0
     catalog_gap: 40.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 62.3
-    developer_ergonomics: 29.8
+    contract_quality: 71.1
+    developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 5.3
-  previous_composite: 48.3
+    operational_transparency: 9.5
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,8 +362,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -320,15 +371,15 @@ score:
 screenshot: https://apis.io/screenshots/kronos-seshat/kronos-seshat-2026-10-11T110243.png
 security:
 - kind: authentication
-  name: Kronos Seshat Authentication
+  name: Kronos Quant Signal API Authentication
   slug: kronos-seshat-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kronos Seshat Domain Security
+  name: Kronos Quant Signal API Domain Security
   slug: kronos-seshat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Kronos Seshat Vulnerability Disclosure
+  name: Kronos Quant Signal API Vulnerability Disclosure
   slug: kronos-seshat-vulnerability-disclosure
   summary_line: no policy recorded
 slug: kronos-seshat

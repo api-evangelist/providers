@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.0
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
-  name: Aitwire Com Agentic Access
+  name: aitwire-com Agentic Access
   operation_count: 17
   slug: aitwire-com-agentic-access
   summary_line: 17 operations · 7 acting · 1 human-in-the-loop
@@ -204,6 +208,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aitwire.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aitwire-com/terms/aitwire-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aitwire-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aitwire-com/privacy/aitwire-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aitwire-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aitwire-com/eligibility/aitwire-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aitwire-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aitwire-com/ai-preferences/aitwire-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aitwire-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aitwire-com/data-license/aitwire-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aitwire-com-data-license.yml
 created: '2026-10-29'
 description: aitwire-com is a technology company that provides IoT connectivity solutions for industrial devices, enabling remote monitoring, data collection, and device management across various sectors such as manufacturing, energy, and logistics. Their platform offers secure, scalable APIs for device provisioning, telemetry ingestion, and command execution, supporting multiple protocols and integration with cloud services. The company focuses on delivering reliable, low-latency communication and robust analytics to help businesses optimize operations and improve asset utilization.
 image: https://aitwire.com/og-image.png
@@ -231,14 +260,14 @@ modified: '2026-10-29'
 name: aitwire-com
 nav: Providers
 network: true
-overview: 'aitwire-com publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Attribution API, Authority API, and 5 more. Tagged areas include Company, IoT, Connectivity, and Industrial.
+overview: 'aitwire-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Keys API, Attribution API, Authority API, and 5 more. Tagged areas include Company, IoT, Connectivity, and Industrial.
 
 
   The aitwire-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  aitwire-com''s developer surface includes support, authentication, documentation, engineering blog, changelog, and 20 more developer resources.'
-random_paper: 17
+  aitwire-com''s developer surface includes support, authentication, documentation, engineering blog, changelog, and 25 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -253,30 +282,47 @@ rules:
     warn: 1
   slug: aitwire-com-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 45.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.34
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 57.8
+    artifact_dirs: 28
+    catalog_earned: 54.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.3
+    catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 62.6
-    developer_ergonomics: 25.0
+    contract_quality: 67.5
+    developer_ergonomics: 38.1
     discoverability: 66.7
-    operational_transparency: 13.2
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,21 +337,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/aitwire-com/aitwire-com-2026-11-03T120552.png
 security:
 - kind: authentication
-  name: Aitwire Com Authentication
+  name: aitwire-com Authentication
   slug: aitwire-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Aitwire Com Domain Security
+  name: aitwire-com Domain Security
   slug: aitwire-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aitwire-com

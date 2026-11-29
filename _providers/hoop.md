@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hoop-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hoop/terms/hoop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hoop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hoop/privacy/hoop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hoop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hoop/eligibility/hoop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hoop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hoop/ai-preferences/hoop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hoop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hoop/data-license/hoop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hoop-data-license.yml
 created: '2026-07-17'
 description: 'Hoop is an AI retention agent for Shopify subscription brands, built by the founding team behind Trello and backed by Index Ventures. It plugs into a brand''s helpdesk (Gorgias, Zendesk, or Kustomer), intercepts every subscription-cancellation ticket, and runs a tailored save conversation in the brand''s voice: it asks why the subscriber wants to leave, then matches a retention offer (pause, plan swap, discount, or skip) to the stated reason and writes the accepted change back to the billing tool (Recharge or Skio) automatically. Hoop logs every cancellation reason, offer, and outcome so brands learn why subscribers churn, and lets teams A/B test save offers through plain-English policy changes rather than macros. It is an end-user SaaS application rather than an API provider — it consumes the Shopify, Gorgias, Zendesk, Recharge, and Skio APIs and exposes no public developer API, SDK, or documentation of its own.'
 image: https://www.hoop.app/landing/v1/og.jpg
@@ -81,13 +110,24 @@ network: true
 overview: 'Hoop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Applications, Customer Retention, E-Commerce, and Shopify.
 
 
-  Hoop''s developer surface includes engineering blog, pricing, and 5 more developer resources.'
-random_paper: 6
+  Hoop''s developer surface includes engineering blog, pricing, and 10 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 12.1
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.01
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +135,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

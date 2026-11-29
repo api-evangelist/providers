@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -90,6 +94,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/owletcare-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/owletcare/terms/owletcare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/owletcare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/owletcare/privacy/owletcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/owletcare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/owletcare/eligibility/owletcare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/owletcare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/owletcare/ai-preferences/owletcare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/owletcare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/owletcare/data-license/owletcare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/owletcare-data-license.yml
 created: '2026-07-17'
 description: Owlet (Owletcare) is a baby-monitoring technology company that builds connected-nursery hardware and companion apps for parents. Its flagship Dream Sock is marketed as an FDA-cleared smart baby monitor that tracks a sleeping infant's pulse rate, oxygen levels, movement and sleep patterns, alongside the Dream Sight HD video monitor and the combined Dream Duo system. Products pair a wearable/camera with the Owlet Dream mobile app for real-time wellness insights and notifications. The consumer storefront at owletcare.com runs on Shopify; sign-in is handled by Shopify's Customer Account API (OIDC/OAuth), and Owlet does not currently publish a first-party developer API program. This profile was surfaced as a Techstars portfolio company and enriched from Owlet's public web surface.
 image: https://owletcare.com/cdn/shop/files/Owlet_Logo.png
@@ -101,8 +130,8 @@ network: true
 overview: 'Owletcare is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Baby Care, Health Monitoring, Consumer Electronics, and Connected Devices.
 
 
-  Owletcare''s developer surface includes engineering blog, support, signup flow, authentication, and 7 more developer resources.'
-random_paper: 6
+  Owletcare''s developer surface includes engineering blog, support, signup flow, authentication, and 12 more developer resources.'
+random_paper: 4
 scopes:
 - name: Owletcare Scopes
   scope_count: 4
@@ -110,9 +139,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    base: 17.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.68
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,21 +160,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 18.0
+  previous_composite: 19.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

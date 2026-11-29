@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -58,8 +62,8 @@ apis:
   description: Capture previously authorized transactions for settlement
   name: Vantiv Captures API
   slug: vantiv-captures-api
-- baseURL: https://payments.vantivprelive.com/vap/communicator/online
-  baseurl_source: declared
+- baseURL: https://services.vantivprelive.com/services/chargebacks
+  baseurl_source: contract
   description: Chargeback dispute retrieval and response management
   name: Vantiv Chargebacks API
   slug: vantiv-chargebacks-api
@@ -68,8 +72,8 @@ apis:
   description: Refunds and credits to cardholder accounts
   name: Vantiv Credits API
   slug: vantiv-credits-api
-- baseURL: https://payments.vantivprelive.com/vap/communicator/online
-  baseurl_source: declared
+- baseURL: https://services.vantivprelive.com/services/chargebacks
+  baseurl_source: contract
   description: Evidence document upload and management for chargebacks
   name: Vantiv Documents API
   slug: vantiv-documents-api
@@ -137,6 +141,11 @@ collections:
   name: Vantiv Chargeback Authorizations Voids API
   slug: open-vantiv-voids-api
 common:
+- group: other
+  href: https://artifacts.apis.io/vantiv/capabilities/vantiv-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/vantiv-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/vantiv/plans/vantiv-plans-pricing.yml
   title: ''
@@ -255,13 +264,13 @@ modified: '2026-05-19'
 name: Vantiv
 nav: Providers
 network: true
-overview: 'Vantiv publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizations API, Captures API, Chargebacks API, and 7 more. Tagged areas include Payments, Payment Processing, E-Commerce, Finance, and Fintech.
+overview: 'Vantiv publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authorizations API, Captures API, Chargebacks API, and 7 more. Tagged areas include Payments, Payment Processing, E-Commerce, Finance, and Fintech.
 
 
   The Vantiv catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vantiv''s developer surface includes authentication, developer portal, sandbox, documentation, and 15 more developer resources.'
+  Vantiv''s developer surface includes authentication, developer portal, sandbox, documentation, and 16 more developer resources.'
 plans:
 - name: Vantiv Plans Pricing
   plan_count: 2
@@ -282,7 +291,7 @@ press:
 - date: ''
   title: Vantiv and Worldpay Complete Combination to Form ...
   url: https://www.prnewswire.com/news-releases/vantiv-and-worldpay-complete-combination-to-form-worldpay-inc-300583008.html
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Vantiv Rate Limits
@@ -313,7 +322,24 @@ rules:
   slug: vantiv-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
     artifact_dirs: 21
     catalog_earned: 56.5
@@ -323,18 +349,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 59.8
+    contract_quality: 67.1
     developer_ergonomics: 50.0
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 33.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -347,9 +379,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

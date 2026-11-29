@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Clearskies Customer Context Graph exposed as a single remote Model Context Protocol server. Connected AI clients (Claude, ChatGPT, Cursor, n8n, Retool) query unified, identity-resolved customer co
@@ -172,6 +176,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/scratchpad-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/scratchpad/terms/scratchpad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scratchpad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scratchpad/privacy/scratchpad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scratchpad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scratchpad/compliance/scratchpad-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scratchpad-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scratchpad/eligibility/scratchpad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scratchpad-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scratchpad/ai-preferences/scratchpad-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scratchpad-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scratchpad/data-license/scratchpad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scratchpad-data-license.yml
 created: '2026-07-17'
 description: Scratchpad is an AI-powered workspace for sales teams that sits on top of Salesforce, reducing the friction of keeping the CRM up to date. Reps manage notes, opportunities, tasks, and pipeline from a fast, lightweight interface that syncs everything back to Salesforce, with AI-native sheets and Kanban boards, an AI notetaker and call recorder, automated field updates, executive summaries, and CRM hygiene monitoring. The product connects to Salesforce via API and inherits its permissions and guardrails, and integrates with Slack, Zoom, and Gong. Founded in 2019 by Pouyan Salehi and Cyrus Karbassiyoon in San Francisco, and backed by Accel and Craft Ventures. Scratchpad publishes no REST API for its own Salesforce-native workspace, but the same company ships Clearskies (clearskies.cc), a Customer Context Graph delivered as a single remote MCP server at https://mcp.clearskies.cc/mcp, OAuth-protected with dynamic client registration and PKCE, that unifies Salesforce, HubSpot, Gong,
   Scratchpad, Gmail/Outlook, calendars, Slack, Linear, Jira and Pylon behind one endpoint for Claude, ChatGPT, Cursor, n8n and Retool. This profile captures Scratchpad identity, its commercial surface, its agent surface, and its security posture.
@@ -188,12 +222,12 @@ network: true
 overview: 'Scratchpad is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Productivity, Sales, CRM, and Salesforce.
 
 
-  Scratchpad''s developer surface includes pricing, engineering blog, support, documentation, getting-started guide, signup flow, authentication, and 21 more developer resources.'
+  Scratchpad''s developer surface includes pricing, engineering blog, support, documentation, getting-started guide, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Scratchpad Plans Pricing
   plan_count: 0
   slug: scratchpad-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Scratchpad Rate Limits
@@ -204,10 +238,21 @@ scopes:
   slug: scratchpad-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 35.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.68
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -215,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 38.0
+    operational_transparency: 23.8
+  previous_composite: 39.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -231,8 +276,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

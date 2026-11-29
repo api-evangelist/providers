@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Agentum Lat Agentic Access
+  name: AGENTUM Agentic Access
   operation_count: 7
   slug: agentum-lat-agentic-access
   summary_line: 7 operations · 1 acting
@@ -55,8 +59,8 @@ apis:
 - description: 'Agent2Agent (A2A) protocol surface of AGENTUM Business: an agent card at https://business.agentum.lat/.well-known/agent-card.json (A2A 1.0 shape — supportedInterfaces with protocolBinding JSONRPC and '
   name: AGENTUM Business A2A Agent
   slug: business-a2a-agent
-- baseURL: https://business.agentum.lat
-  baseurl_source: declared
+- baseURL: https://agentum.lat
+  baseurl_source: contract
   description: The Business Intelligence API from AGENTUM — 1 operation(s) for business intelligence.
   name: AGENTUM Business Intelligence API
   slug: agentum-lat-business-intelligence-api
@@ -70,13 +74,13 @@ apis:
   description: The Counterparty Verification API from AGENTUM — 1 operation(s) for counterparty verification.
   name: AGENTUM Counterparty Verification API
   slug: agentum-lat-counterparty-verification-api
-- baseURL: https://business.agentum.lat
-  baseurl_source: declared
+- baseURL: https://agentum.lat
+  baseurl_source: contract
   description: The Finance API from AGENTUM — 1 operation(s) for finance.
   name: AGENTUM Finance API
   slug: agentum-lat-finance-api
-- baseURL: https://business.agentum.lat
-  baseurl_source: declared
+- baseURL: https://agentum.lat
+  baseurl_source: contract
   description: The Verification API from AGENTUM — 2 operation(s) for verification.
   name: AGENTUM Verification API
   slug: agentum-lat-verification-api
@@ -232,7 +236,7 @@ description: 'AGENTUM (AGENTUM LTDA, a software company in Sertãozinho, São Pa
 finops:
 - has_sources: true
   method: derived
-  name: Agentum Lat Finops
+  name: AGENTUM Finops
   primary_unit: call
   service_category: ''
   slug: agentum-lat-finops
@@ -247,7 +251,7 @@ modified: '2026-09-19'
 name: AGENTUM
 nav: Providers
 network: true
-overview: 'AGENTUM publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Intelligence API, Company Intelligence API, Counterparty Verification API, and 3 more. Tagged areas include Company, Business Intelligence, KYB, Company Data, and Compliance.
+overview: 'AGENTUM publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Business Intelligence API, Company Intelligence API, Counterparty Verification API, and 3 more. Tagged areas include Company, Business Intelligence, KYB, Company Data, and Compliance.
 
 
   The AGENTUM catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -255,13 +259,13 @@ overview: 'AGENTUM publishes 6 API contracts indexed on the [APIs.io](https://ap
 
   AGENTUM''s developer surface includes documentation, pricing, authentication, and 27 more developer resources.'
 plans:
-- name: Agentum Lat Plans Pricing
+- name: AGENTUM Plans Pricing
   plan_count: 18
   slug: agentum-lat-plans-pricing
-random_paper: 15
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Agentum Lat Rate Limits
+  name: AGENTUM Rate Limits
   slug: agentum-lat-rate-limits
 rules:
 - authorship: generated
@@ -278,22 +282,39 @@ rules:
   slug: agentum-lat-rules
 score:
   band: developing
-  composite: 43.2
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.5
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 50.3
-    developer_ergonomics: 29.2
-    discoverability: 71.7
-    operational_transparency: 34.2
+    contract_quality: 56.8
+    developer_ergonomics: 37.5
+    discoverability: 81.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -301,7 +322,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 45.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -318,8 +345,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -327,15 +354,15 @@ score:
 screenshot: https://apis.io/screenshots/agentum-lat/agentum-lat-2026-10-11T093100.png
 security:
 - kind: authentication
-  name: Agentum Lat Authentication
+  name: AGENTUM Authentication
   slug: agentum-lat-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentum Lat Domain Security
+  name: AGENTUM Domain Security
   slug: agentum-lat-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Agentum Lat Vulnerability Disclosure
+  name: AGENTUM Vulnerability Disclosure
   slug: agentum-lat-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

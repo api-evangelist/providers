@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: EteSync provides encrypted synchronization but does not publish a public developer API.
@@ -128,6 +132,11 @@ common:
   title: ''
   type: Website
   url: https://etesync.com/
+- group: commercial
+  href: https://artifacts.apis.io/etesync/terms/etesync-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/etesync-terms-of-service.yml
 coverage:
   checked: '2026-10-27'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published on any discovered host.
@@ -149,37 +158,48 @@ network: true
 overview: 'EteSync (Etebase) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Sync, Privacy, and Open Source.
 
 
-  EteSync (Etebase)''s developer surface includes signup flow, pricing, engineering blog, and 15 more developer resources.'
+  EteSync (Etebase)''s developer surface includes signup flow, pricing, engineering blog, and 16 more developer resources.'
 plans:
-- name: Etesync Plans Pricing
+- name: EteSync (Etebase) Plans Pricing
   plan_count: 2
   slug: etesync-plans-pricing
-random_paper: 19
+random_paper: 9
 score:
   band: emerging
-  composite: 17.9
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 22.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.7
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 57.1
-    operational_transparency: 13.2
+    developer_ergonomics: 9.5
+    discoverability: 67.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.5
+  previous_composite: 22.7
   provenance:
     conformance: unknown
     mcp: derived
@@ -188,10 +208,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -199,11 +219,11 @@ score:
 screenshot: https://apis.io/screenshots/etesync/etesync-2026-11-03T131629.png
 security:
 - kind: domain-security
-  name: Etesync Domain Security
+  name: EteSync (Etebase) Domain Security
   slug: etesync-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Etesync Vulnerability Disclosure
+  name: EteSync (Etebase) Vulnerability Disclosure
   slug: etesync-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: etesync

@@ -22,33 +22,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 228
+- acting_count: 226
   human_in_the_loop: 25
   name: Treasure Data Agentic Access
   operation_count: 433
   slug: treasure-data-agentic-access
-  summary_line: 433 operations · 228 acting · 25 human-in-the-loop
+  summary_line: 433 operations · 226 acting · 25 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://api.treasuredata.com/v3/bulk_loads
@@ -82,6 +86,7 @@ apis:
   slug: treasure-data-user-api
 - baseURL: https://api.treasuredata.com/v3/system
   baseurl_source: declared
+  conformant_ops: 1
   description: REST API for checking server health and infrastructure status of the Treasure Data platform.
   name: Treasure Data System API
   phrasing_intents:
@@ -243,6 +248,7 @@ apis:
   slug: treasure-data-sso-api
 - baseURL: https://api.treasuredata.com/v3
   baseurl_source: declared
+  conformant_ops: 1
   description: System health and status
   name: Treasure Data System API
   phrasing_intents:
@@ -1726,6 +1732,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/treasure-data
+- group: other
+  href: https://artifacts.apis.io/treasure-data/compliance/treasure-data-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/treasure-data-compliance.yml
 created: '2026-06-13'
 description: 'Treasure Data — rebranded Treasure AI in April 2026 — is an enterprise customer data platform that unifies first-party customer data and activates it across marketing, service and AI agent workloads. It publishes eight OpenAPI descriptions covering 405 operations: the Treasure Data API v3 for databases, tables, query jobs, schedules and access control; the CDP (Audience) API for parent segments, segments, journeys, funnels, predictive segments and activations; the LLM API for AI agents, chats and knowledge bases; Treasure Workflow for Digdag orchestration; a Data Warehouse Integration API for Snowflake and Databricks; the Personalization Service for real-time offers; and Postback v1 and v2 for event ingestion. Queries run on Trino/Presto and Hive. An official MCP server exposes 23 tools over stdio and the documentation site serves a live remote MCP endpoint.'
 examples:
@@ -1777,18 +1788,18 @@ modified: '2026-09-16'
 name: Treasure Data
 nav: Providers
 network: true
-overview: 'Treasure Data publishes 67 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Loads API, User API, System API, and 64 more. Tagged areas include Customer Data Platform, CDP, Big Data, Data Warehouse, and Hive.
+overview: 'Treasure Data publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Bulk Loads API, User API, System API, and 64 more. Tagged areas include Customer Data Platform, CDP, Big Data, Data Warehouse, and Hive.
 
 
   The Treasure Data catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Treasure Data''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, changelog, sandbox, and 42 more developer resources.'
+  Treasure Data''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, changelog, sandbox, and 43 more developer resources.'
 plans:
 - name: Treasure Data Plans Pricing
   plan_count: 3
   slug: treasure-data-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 17
   name: Treasure Data Rate Limits
@@ -1812,9 +1823,26 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 75.2
+  composite: 72.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 69.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.49
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 41
     catalog_earned: 79.8
     catalog_earned_first_party: 24.0
     catalog_gap: 35.3
@@ -1822,13 +1850,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 41.7
-    contract_quality: 62.8
+    contract_quality: 63.2
     developer_ergonomics: 81.0
     discoverability: 80.0
-    operational_transparency: 73.7
-  previous_composite: 75.2
+    operational_transparency: 69.0
+  previous_composite: 72.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1844,9 +1872,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

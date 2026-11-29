@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.bloq.it
@@ -116,6 +120,21 @@ common:
   title: ''
   type: Website
   url: https://www.bloq.it/
+- group: commercial
+  href: https://artifacts.apis.io/bloqit/terms/bloqit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloqit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloqit/privacy/bloqit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bloqit-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloqit/data-license/bloqit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloqit-data-license.yml
 coverage:
   checked: '2026-09-29'
   detail: Bloqit website provides HTML documentation but no machine‑readable OpenAPI, GraphQL, or other contract files were found.
@@ -162,8 +181,8 @@ overview: 'Bloqit is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Bloqit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bloqit''s developer surface includes changelog, documentation, and 12 more developer resources.'
-random_paper: 3
+  Bloqit''s developer surface includes changelog, documentation, and 15 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -178,24 +197,41 @@ rules:
     warn: 1
   slug: bloqit-rules
 score:
-  band: emerging
-  composite: 22.1
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 25.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.93
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 24.9
-    developer_ergonomics: 4.8
-    discoverability: 67.0
-    operational_transparency: 15.8
-  previous_composite: 25.9
+    contract_quality: 28.2
+    developer_ergonomics: 9.5
+    discoverability: 67.9
+    operational_transparency: 14.3
+  previous_composite: 26.9
   provenance:
     conformance: derived
     contracts:
@@ -209,9 +245,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

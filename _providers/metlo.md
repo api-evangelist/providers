@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Metlo API provides API security capabilities as documented.
@@ -129,6 +133,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.metlo.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/metlo/terms/metlo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/metlo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/metlo/eligibility/metlo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/metlo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/metlo/ai-preferences/metlo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/metlo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/metlo/data-license/metlo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/metlo-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found on the provider's hosts.
@@ -147,27 +171,38 @@ network: true
 overview: 'Metlo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Security, Cloud-Native, Real-Time Monitoring, OpenAPI, and CI/CD Integration.
 
 
-  Metlo''s developer surface includes CLI, sandbox, authentication, documentation, getting-started guide, signup flow, and 12 more developer resources.'
-random_paper: 17
+  Metlo''s developer surface includes CLI, sandbox, authentication, documentation, getting-started guide, signup flow, and 16 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 19.2
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 26.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.61
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 48.8
+    developer_ergonomics: 64.3
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 25.3
+    operational_transparency: 4.8
+  previous_composite: 25.6
   provenance:
     mcp: derived
   regulatory:
@@ -175,10 +210,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

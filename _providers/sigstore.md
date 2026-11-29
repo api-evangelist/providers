@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -181,6 +185,11 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/sigstore/refs/heads/main/vocabulary/sigstore-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/sigstore/data-license/sigstore-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sigstore-data-license.yml
 created: '2026-03-26'
 description: Sigstore is a set of free-to-use open source tools for signing, verifying, and protecting software supply chain artifacts. It provides a transparent and auditable signing infrastructure that eliminates the need for managing signing keys, making software supply chain security more accessible. The Sigstore ecosystem includes Cosign for artifact signing, Fulcio as the certificate authority, and Rekor as the cryptographically secure transparency log.
 examples:
@@ -223,18 +232,18 @@ modified: '2026-05-19'
 name: Sigstore
 nav: Providers
 network: true
-overview: 'Sigstore publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including CA API, Entries API, Index API, and 3 more. Tagged areas include Certificate Authority, Code Signing, Containers, Cryptography, and Open Source.
+overview: 'Sigstore publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including CA API, Entries API, Index API, and 3 more. Tagged areas include Certificate Authority, Code Signing, Containers, Cryptography, and Open Source.
 
 
   The Sigstore catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sigstore''s developer surface includes documentation, getting-started guide, engineering blog, and 17 more developer resources.'
+  Sigstore''s developer surface includes documentation, getting-started guide, engineering blog, and 18 more developer resources.'
 plans:
 - name: Sigstore Plans Pricing
   plan_count: 1
   slug: sigstore-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Sigstore Rate Limits
@@ -265,26 +274,48 @@ rules:
   slug: sigstore-rules
 score:
   band: thin
-  composite: 33.9
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 3.14
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.43
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.9
-    developer_ergonomics: 26.2
+    contract_quality: 53.3
+    developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 33.1
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     contracts:
@@ -298,8 +329,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

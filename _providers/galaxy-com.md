@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Galaxy Com Agentic Access
+  name: Galaxy Agentic Access
   operation_count: 30
   slug: galaxy-com-agentic-access
   summary_line: 30 operations · 21 acting
@@ -185,6 +189,26 @@ common:
   title: ''
   type: X
   url: https://twitter.com/GalaxyHQ
+- group: commercial
+  href: https://artifacts.apis.io/galaxy-com/terms/galaxy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/galaxy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/galaxy-com/privacy/galaxy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/galaxy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/galaxy-com/eligibility/galaxy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/galaxy-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/galaxy-com/data-license/galaxy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/galaxy-com-data-license.yml
 created: '2026-10-13'
 description: Galaxy (Galaxy Digital) is a digital assets and data center infrastructure company offering institutional trading, lending, derivatives, prime services (GalaxyOne), custody, staking, tokenization, asset management and investment banking. Its APIs page lists OTC Trading, Prime Services (GalaxyOne Institutional) and Staking APIs; the Staking API is publicly documented at docs.staking.galaxy.com for Ethereum validator and Solana delegation operations, while the OTC, Prime and DeFi docs sit on access-controlled GitBook spaces.
 image: https://images.ctfassets.net/f2k4wquz44by/463x5RWiljKDUDreKR2jBr/b63f3a1e75664639bb120e02663c68fc/galaxy.com.png?w=1200&h=675&fit=fill&q=60&fm=jpg&fl=progressive
@@ -235,21 +259,21 @@ modified: '2026-10-14'
 name: Galaxy
 nav: Providers
 network: true
-overview: 'Galaxy publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Ethereum API and Solana API. Tagged areas include Company, Cryptocurrency, Digital Assets, Staking, and Ethereum.
+overview: 'Galaxy publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Ethereum API and Solana API. Tagged areas include Company, Cryptocurrency, Digital Assets, Staking, and Ethereum.
 
 
   The Galaxy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Galaxy''s developer surface includes sandbox, authentication, documentation, getting-started guide, engineering blog, and 23 more developer resources.'
+  Galaxy''s developer surface includes sandbox, authentication, documentation, getting-started guide, engineering blog, and 27 more developer resources.'
 plans:
-- name: Galaxy Com Plans Pricing
+- name: Galaxy Plans Pricing
   plan_count: 0
   slug: galaxy-com-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Galaxy Com Rate Limits
+  name: Galaxy Rate Limits
   slug: galaxy-com-rate-limits
 rules:
 - authorship: generated
@@ -265,24 +289,41 @@ rules:
     warn: 0
   slug: galaxy-com-rules
 score:
-  band: thin
-  composite: 33.4
+  band: developing
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.79
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 19.7
-    contract_quality: 58.3
-    developer_ergonomics: 29.8
-    discoverability: 71.4
+    contract_quality: 63.5
+    developer_ergonomics: 52.4
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 42.1
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -297,21 +338,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/galaxy-com/galaxy-com-2026-11-03T132455.png
 security:
 - kind: authentication
-  name: Galaxy Com Authentication
+  name: Galaxy Authentication
   slug: galaxy-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Galaxy Com Domain Security
+  name: Galaxy Domain Security
   slug: galaxy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: galaxy-com

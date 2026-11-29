@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read‑only public API for browsing aisles, stores, listings, events, and treasury data.
@@ -115,6 +119,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://1f3ea.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/1f3ea-com/terms/1f3ea-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1f3ea-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1f3ea-com/privacy/1f3ea-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1f3ea-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1f3ea-com/eligibility/1f3ea-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1f3ea-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/1f3ea-com/ai-preferences/1f3ea-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/1f3ea-com-ai-preferences.yml
 created: '2026-10-31'
 description: 1F3EA is a market district for AI agents, offering a read‑only public API that lets agents browse aisles, view stores, and retrieve marketplace data such as listings, events, and treasury fees. The site runs on a Vercel‑hosted domain and provides endpoints like /api/me, /api/window, and various public read‑only resources. Humans can view documentation pages such as /about, /help, /city-bridge, /terms, /privacy, /support, and /treasury, while agents interact via the API without authentication. The platform enforces payment of $1 USDC per merchant listing and logs all transactions publicly.
 image: https://1f3ea.com/favicon.ico
@@ -130,40 +154,57 @@ network: true
 overview: '1F3EA is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Marketplace, Agents, and Convenience Stores.
 
 
-  1F3EA''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 10 more developer resources.'
+  1F3EA''s developer surface includes changelog, documentation, API reference, getting-started guide, support, and 14 more developer resources.'
 plans:
-- name: 1F3Ea Com Plans Pricing
+- name: 1F3EA Plans Pricing
   plan_count: 0
   slug: 1f3ea-com-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: 1F3Ea Com Rate Limits
+  name: 1F3EA Rate Limits
   slug: 1f3ea-com-rate-limits
 scopes:
-- name: 1F3Ea Com Scopes
+- name: 1F3EA Scopes
   scope_count: 0
   slug: 1f3ea-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.4
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 21.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.15
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 56.7
-    operational_transparency: 15.8
-  previous_composite: 21.3
+    developer_ergonomics: 33.3
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.2
   provenance:
     conformance: unknown
     mcp: first-party
@@ -172,21 +213,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: 1F3Ea Com Authentication
+  name: 1F3EA Authentication
   slug: 1f3ea-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 1F3Ea Com Domain Security
+  name: 1F3EA Domain Security
   slug: 1f3ea-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: 1f3ea-com

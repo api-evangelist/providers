@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Address search via the French Government
@@ -45,6 +49,38 @@ apis:
   slug: french-address-search
 artifact_total: 2
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://adresse.data.gouv.fr/mentions-legales
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.data.gouv.fr/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.adresse.data.gouv.fr/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.data.gouv.fr/register?next=/dataservices
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://adresse.data.gouv.fr/donnees-personnelles
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/BaseAdresseNationale
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://doc.adresse.data.gouv.fr/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.data.gouv.fr/pages/spd/reference
 - group: auth
   href: https://artifacts.apis.io/french-address-search/security/french-address-search-domain-security.yml
   title: ''
@@ -73,11 +109,22 @@ network: true
 overview: 'French Address Search is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data and Public APIs.
 
 
-  French Address Search''s developer surface includes engineering blog and 3 more developer resources.'
-random_paper: 4
+  French Address Search''s developer surface includes support, signup flow, documentation, API reference, engineering blog, and 7 more developer resources.'
+random_paper: 12
 score:
-  band: minimal
-  composite: 5.9
+  band: emerging
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 13.3
+      score: 7.8
+      weight: 0.15
+    base: 16.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.88
   coverage:
     artifact_dirs: 5
     catalog_earned: 22.0
@@ -87,27 +134,28 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 46.4
-    operational_transparency: 0.0
+    developer_ergonomics: 23.8
+    discoverability: 39.3
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - france-iberia
-  previous_composite: 5.9
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

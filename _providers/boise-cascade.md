@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 13
 common:
@@ -158,6 +162,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/boise-cascade-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/boise-cascade/terms/boise-cascade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boise-cascade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boise-cascade/privacy/boise-cascade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boise-cascade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boise-cascade/eligibility/boise-cascade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boise-cascade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boise-cascade/ai-preferences/boise-cascade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boise-cascade-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boise-cascade/data-license/boise-cascade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boise-cascade-data-license.yml
 coverage:
   checked: '2026-09-19'
   detail: Boise Cascade ships software only as end-user applications (BC Connect, BC Calc, BC Framer, BC FastPlan, BC Estimator, BC FloorValue) and markets no API — www.bc.com/developers and /api 404, the BC Connect backend api.bcconnect.com is an AWS API Gateway answering 403 Forbidden to every path with no documentation anywhere, the eCatalog and Wood Orders portals redirect to logins, every /.well-known/ path misses on all seven hosts, and the only published machine integration is an ANSI X12 EDI exchange over VAN/FTP arranged by email.
@@ -230,7 +259,7 @@ network: true
 overview: 'Boise Cascade is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Building Materials, Construction, Distribution, Engineered Wood, and Forest Products.
 
 
-  Boise Cascade''s developer surface includes engineering blog, support, and 25 more developer resources.'
+  Boise Cascade''s developer surface includes engineering blog, support, and 30 more developer resources.'
 plans:
 - name: Boise Cascade Plans Pricing
   plan_count: 0
@@ -260,16 +289,27 @@ press:
 - date: ''
   title: Perkins Coie Represents Boise Cascade Company in Its ...
   url: https://perkinscoie.com/news/press-release/perkins-coie-represents-boise-cascade-company-its-acquisition-brockway-smith
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Boise Cascade Rate Limits
   slug: boise-cascade-rate-limits
 score:
   band: emerging
-  composite: 14.5
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 15.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.99
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -277,13 +317,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 50.0
+    discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 14.5
+  previous_composite: 16.0
   provenance:
     conformance: first-party
   regulatory:
@@ -291,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

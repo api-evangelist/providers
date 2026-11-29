@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Version 1 of the HockeyStack Revenue Agents API. Attaches AI agents to companies and deals from the connected CRM, holds conversations with those agents, manages the tasks they generate, and reads the
@@ -199,13 +203,43 @@ common:
   title: ''
   type: SignUp
   url: https://www.hockeystack.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/hockeystack/terms/hockeystack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hockeystack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hockeystack/privacy/hockeystack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hockeystack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hockeystack/compliance/hockeystack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hockeystack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hockeystack/eligibility/hockeystack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hockeystack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hockeystack/ai-preferences/hockeystack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hockeystack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hockeystack/data-license/hockeystack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hockeystack-data-license.yml
 created: '2026-07-17'
 description: 'HockeyStack is a B2B revenue and marketing data intelligence platform that unifies marketing, sales, and product data to reveal the full buyer journey from first anonymous (cookieless) touch to closed-won. It applies multiple attribution models, account and intent scoring, lift/incrementality analysis, and no-SQL custom dashboards, and deploys AI "Revenue Agents" (via its ATLAS data foundation and the hosted "Omni" MCP server) to forecast pipeline, brief accounts, and recommend next-best actions. Data flows bidirectionally through prebuilt connectors to CRMs (Salesforce, HubSpot), ad platforms (LinkedIn, Google, Facebook, TikTok), ABM tools, data warehouses (Snowflake, BigQuery), and CDPs (Segment). Its programmatic surface is two-part: the OAuth-secured hosted "Omni" MCP server, and the Revenue Agents REST API v1 (bearer token, 30 operations across agents, conversations, tasks and credits), which is wrapped by a first-party npm MCP server but has no published OpenAPI. Backed
   by Bessemer Venture Partners.'
 finops:
 - has_sources: true
   method: derived
-  name: Hockeystack Finops
+  name: HockeyStack Finops
   primary_unit: ''
   service_category: ''
   slug: hockeystack-finops
@@ -226,26 +260,37 @@ overview: 'HockeyStack is listed with 1 API on the [APIs.io](https://apis.io/) n
   The HockeyStack catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  HockeyStack''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, support, signup flow, and 25 more developer resources.'
+  HockeyStack''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, support, signup flow, and 31 more developer resources.'
 plans:
-- name: Hockeystack Plans Pricing
+- name: HockeyStack Plans Pricing
   plan_count: 0
   slug: hockeystack-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Hockeystack Rate Limits
+  name: HockeyStack Rate Limits
   slug: hockeystack-rate-limits
 scopes:
-- name: Hockeystack Scopes
+- name: HockeyStack Scopes
   scope_count: 1
   slug: hockeystack-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 43.6
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 42.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.57
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -253,13 +298,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 43.6
+    operational_transparency: 26.2
+  previous_composite: 44.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -268,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,15 +324,15 @@ score:
 screenshot: https://apis.io/screenshots/hockeystack/hockeystack-2026-07-25T221312.png
 security:
 - kind: authentication
-  name: Hockeystack Authentication
+  name: HockeyStack Authentication
   slug: hockeystack-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Hockeystack Domain Security
+  name: HockeyStack Domain Security
   slug: hockeystack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Hockeystack Trust Center
+  name: HockeyStack Trust Center
   slug: hockeystack-trust-center
   summary_line: SOC 2 Type 2
 slug: hockeystack

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sumary-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sumary/terms/sumary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sumary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sumary/privacy/sumary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sumary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sumary/compliance/sumary-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sumary-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sumary/eligibility/sumary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sumary-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sumary/data-license/sumary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sumary-data-license.yml
 created: '2026-07-17'
 description: Sumary is a Denmark-based fintech building an AI-native workflow engine for finance and accounting teams. Its platform layers autonomous accounting agents, anomaly detection, and on-demand reporting over a company's existing accounting systems — automating reconciliations and variance explanations, validating transactions to catch errors and potential fraud, and generating management reports, margin analyses, and cost breakdowns for bookkeepers, controllers, CFOs, and finance leaders. The company raised a $4.2M (27M DKK) pre-seed round led by byFounders with participation from Partech and Tenity. No public API, developer portal, or OpenAPI surface has been located; this profile captures the company's web, trust, and domain-security surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sumary.png
@@ -97,13 +126,24 @@ network: true
 overview: 'Sumary is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Accounting, and Automation.
 
 
-  Sumary''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 1
+  Sumary''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 14.3
+  composite: 16.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 15.1
+      score: 9.5
+      weight: 0.15
+    base: 17.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.63
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,7 +151,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -125,7 +165,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 14.3
+  previous_composite: 16.6
   provenance:
     mcp: first-party
   regulatory:
@@ -133,9 +173,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.debyko.com
@@ -45,7 +49,7 @@ apis:
   description: 'DEBYKO API as documented publicly: 28 operations. Contract generated from the documentation by API Evangelist (2026-11-05); not the provider''s own document.'
   name: DEBYKO API
   slug: debyko-com-api
-artifact_total: 12
+artifact_total: 13
 asyncapis:
 - description: ''
   name: Debyko Com Webhooks
@@ -164,6 +168,14 @@ coverage:
   state: unreadable
 created: '2026-11-05'
 description: DEBYKO provides perpetual futures market data from 19 exchanges, including funding rates, open interest, order books and trades. The data is stored as published and sealed daily on Base, offering developers reliable, up-to-date market information for building trading applications and analytics.
+finops:
+- has_sources: true
+  method: derived
+  name: DEBYKO Finops
+  primary_unit: seat
+  service_category: ''
+  slug: debyko-com-finops
+  template: false
 image: https://debyko.com/og/debyko-og-1200x630.png?v=3
 json_schemas:
 - name: GetV1ProfileResponse
@@ -202,10 +214,10 @@ overview: 'DEBYKO is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
   DEBYKO''s developer surface includes changelog, getting-started guide, API reference, documentation, pricing, support, and 17 more developer resources.'
 plans:
-- name: Debyko Com Plans Pricing
+- name: DEBYKO Plans Pricing
   plan_count: 5
   slug: debyko-com-plans-pricing
-random_paper: 18
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -221,21 +233,34 @@ rules:
   slug: debyko-com-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    base: 39.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.34
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 69.8
+    artifact_dirs: 24
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 33.7
+    contract_quality: 34.2
     developer_ergonomics: 33.3
-    discoverability: 57.1
-    operational_transparency: 34.2
+    discoverability: 64.3
+    operational_transparency: 31.0
+  previous_composite: 38.1
   provenance:
     conformance: derived
     contracts:
@@ -249,16 +274,17 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Debyko Com Domain Security
+  name: DEBYKO Domain Security
   slug: debyko-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: debyko-com

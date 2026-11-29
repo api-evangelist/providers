@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 2
@@ -174,7 +178,7 @@ apis:
   description: The Service Accounts API from Roku — 1 operation(s) for service accounts.
   name: Roku Service Accounts API
   slug: roku-service-accounts-api
-artifact_total: 206
+artifact_total: 240
 collections:
 - collection_type: open
   name: Roku External Control Protocol (ECP) Apps API
@@ -401,6 +405,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://docs.roku.com/published/userprivacypolicy/en/us
+- group: other
+  href: https://artifacts.apis.io/roku/privacy/roku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roku-privacy-policy.yml
 created: '2026-05-04'
 description: Roku is the leading TV streaming platform in the U.S., Canada, and Mexico, offering a comprehensive operating system that powers smart TVs, streaming players, and audio devices. Roku provides a robust developer program for building channel apps, monetizing through Roku Pay, integrating analytics, and controlling devices via the External Control Protocol. The platform supports both BrightScript and SceneGraph frameworks for app development, and the Nabu Cloud developer cloud for managing remote test devices and channel builds.
 examples:
@@ -643,6 +652,108 @@ json_schemas:
 - name: UpdateBillCycleRequest
   property_count: 5
   slug: pay-web-services-update-bill-cycle-request
+- name: Body_serviceaccounts-login_token
+  property_count: 3
+  slug: roku-body-serviceaccounts-login-token
+- name: BuildOut
+  property_count: 8
+  slug: roku-build-out
+- name: DeviceCreate
+  property_count: 6
+  slug: roku-device-create
+- name: DeviceHistoryOut
+  property_count: 17
+  slug: roku-device-history-out
+- name: DeviceOut
+  property_count: 14
+  slug: roku-device-out
+- name: DeviceStart
+  property_count: 7
+  slug: roku-device-start
+- name: DeviceUpdate
+  property_count: 5
+  slug: roku-device-update
+- name: GroupAddMember
+  property_count: 2
+  slug: roku-group-add-member
+- name: GroupCreate
+  property_count: 1
+  slug: roku-group-create
+- name: GroupMemberOut
+  property_count: 6
+  slug: roku-group-member-out
+- name: GroupOut
+  property_count: 2
+  slug: roku-group-out
+- name: GroupRoleOut
+  property_count: 3
+  slug: roku-group-role-out
+- name: GroupUpdate
+  property_count: 1
+  slug: roku-group-update
+- name: OIDCTokenResponseModel
+  property_count: 6
+  slug: roku-oidctoken-response-model
+- name: OrganisationMemberOut
+  property_count: 4
+  slug: roku-organisation-member-out
+- name: OrganisationOut
+  property_count: 11
+  slug: roku-organisation-out
+- name: OrganisationRegionOut
+  property_count: 5
+  slug: roku-organisation-region-out
+- name: OrganisationRoleOut
+  property_count: 3
+  slug: roku-organisation-role-out
+- name: PersonalAccessTokenCreate
+  property_count: 4
+  slug: roku-personal-access-token-create
+- name: PersonalAccessTokenCreated
+  property_count: 2
+  slug: roku-personal-access-token-created
+- name: PersonalAccessTokenOut
+  property_count: 10
+  slug: roku-personal-access-token-out
+- name: PersonalAccessTokenRefresh
+  property_count: 1
+  slug: roku-personal-access-token-refresh
+- name: ProjectCreate
+  property_count: 8
+  slug: roku-project-create
+- name: ProjectGroupOut
+  property_count: 4
+  slug: roku-project-group-out
+- name: ProjectMemberAdd
+  property_count: 2
+  slug: roku-project-member-add
+- name: ProjectMemberOut
+  property_count: 4
+  slug: roku-project-member-out
+- name: ProjectOut
+  property_count: 13
+  slug: roku-project-out
+- name: ProjectRoleOut
+  property_count: 3
+  slug: roku-project-role-out
+- name: ProjectUpdate
+  property_count: 8
+  slug: roku-project-update
+- name: ScopeOut
+  property_count: 3
+  slug: roku-scope-out
+- name: SnapshotCreate
+  property_count: 6
+  slug: roku-snapshot-create
+- name: SnapshotOut
+  property_count: 10
+  slug: roku-snapshot-out
+- name: SnapshotUpdate
+  property_count: 3
+  slug: roku-snapshot-update
+- name: UserOut
+  property_count: 4
+  slug: roku-user-out
 - name: Search Feed
   property_count: 5
   slug: search-feed
@@ -843,18 +954,18 @@ modified: '2026-10-06'
 name: Roku
 nav: Providers
 network: true
-overview: 'Roku publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Billing API, Builds API, and 24 more. Tagged areas include Streaming, Television, Media, Entertainment, and Connected TV.
+overview: 'Roku publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Apps API, Billing API, Builds API, and 24 more. Tagged areas include Streaming, Television, Media, Entertainment, and Connected TV.
 
 
   The Roku catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Roku''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, tooling, code examples, and 31 more developer resources.'
+  Roku''s developer surface includes engineering blog, authentication, documentation, getting-started guide, support, tooling, code examples, and 32 more developer resources.'
 plans:
 - name: Roku Plans Pricing
   plan_count: 1
   slug: roku-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Roku Rate Limits
@@ -884,10 +995,27 @@ rules:
     warn: 17
   slug: roku-spectral-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
@@ -895,13 +1023,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 47.0
+    contract_quality: 52.5
     developer_ergonomics: 59.5
-    discoverability: 51.8
-    operational_transparency: 18.4
-  previous_composite: 38.7
+    discoverability: 58.9
+    operational_transparency: 19.0
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
@@ -915,8 +1043,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

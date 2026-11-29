@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 1
-  name: Crowddev Agentic Access
+  name: Crowd.dev Agentic Access
   operation_count: 56
   slug: crowddev-agentic-access
   summary_line: 56 operations · 24 acting · 1 human-in-the-loop
@@ -350,12 +354,22 @@ common:
   title: ''
   type: CLI
   url: cli/crowddev-cli.yml
+- group: commercial
+  href: https://artifacts.apis.io/crowddev/terms/crowddev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crowddev-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/crowddev/data-license/crowddev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crowddev-data-license.yml
 created: '2026-07-17'
 description: Crowd.dev is an open-source developer data platform that centralizes community, product, and commercial data to unify contributor identities, resolve who is engaging with an open-source project, and activate that data for developer relations and community-led growth. Founded in Berlin and backed by Seedcamp, crowd.dev was acquired by the Linux Foundation in April 2024 and now powers the LFX Community Data Platform (CDP). The codebase is Apache-2.0 open source at github.com/CrowdDotDev (now linuxfoundation/crowd.dev), and the CDP Public API exposes transactional REST endpoints for member and organization profiles, identity verification, work-experience and project-affiliation management, contributor affiliation lookups, and open-source package/stewardship intelligence.
 finops:
 - has_sources: true
   method: derived
-  name: Crowddev Finops
+  name: Crowd.dev Finops
   primary_unit: ''
   service_category: ''
   slug: crowddev-finops
@@ -366,21 +380,21 @@ modified: '2026-09-16'
 name: Crowd.dev
 nav: Providers
 network: true
-overview: 'Crowd.dev publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advisories API, Affiliations API, Contacts API, and 13 more. Tagged areas include Company, Community, Developer Relations, Developer Data Platform, and Identity Resolution.
+overview: 'Crowd.dev publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Advisories API, Affiliations API, Contacts API, and 13 more. Tagged areas include Company, Community, Developer Relations, Developer Data Platform, and Identity Resolution.
 
 
   The Crowd.dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crowd.dev''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, support, signup flow, and 31 more developer resources.'
+  Crowd.dev''s developer surface includes pricing, authentication, documentation, getting-started guide, API reference, support, signup flow, and 33 more developer resources.'
 plans:
-- name: Crowddev Plans Pricing
+- name: Crowd.dev Plans Pricing
   plan_count: 1
   slug: crowddev-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Crowddev Rate Limits
+  name: Crowd.dev Rate Limits
   slug: crowddev-rate-limits
 rules:
 - authorship: generated
@@ -396,15 +410,32 @@ rules:
     warn: 6
   slug: crowddev-rules
 scopes:
-- name: Crowddev Scopes
+- name: Crowd.dev Scopes
   scope_count: 17
   slug: crowddev-scopes
   summary_line: 17 scopes · clientCredentials
 score:
   band: strong
-  composite: 58.1
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.42
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -412,13 +443,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 52.1
+    contract_quality: 57.3
     developer_ergonomics: 70.8
     discoverability: 78.6
-    operational_transparency: 50.0
-  previous_composite: 58.1
+    operational_transparency: 47.6
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,9 +465,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -444,11 +475,11 @@ score:
 screenshot: https://apis.io/screenshots/crowddev/crowddev-2026-07-25T210805.png
 security:
 - kind: authentication
-  name: Crowddev Authentication
+  name: Crowd.dev Authentication
   slug: crowddev-authentication
   summary_line: http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Crowddev Domain Security
+  name: Crowd.dev Domain Security
   slug: crowddev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

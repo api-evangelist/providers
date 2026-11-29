@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -51,21 +55,25 @@ apis:
   slug: launch-library-2-api
 - baseURL: https://api.spaceflightnewsapi.net/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: News articles aggregated from 40+ spaceflight news sites.
   name: Spaceflight News Articles API
   slug: spaceflight-news-articles-api
 - baseURL: https://api.spaceflightnewsapi.net/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: Blog posts and longform commentary from spaceflight publishers.
   name: Spaceflight News Blogs API
   slug: spaceflight-news-blogs-api
 - baseURL: https://api.spaceflightnewsapi.net/v4
   baseurl_source: declared
+  conformant_ops: 1
   description: API metadata, version, and the list of currently imported news sites.
   name: Spaceflight News Info API
   slug: spaceflight-news-info-api
 - baseURL: https://api.spaceflightnewsapi.net/v4
   baseurl_source: declared
+  conformant_ops: 1
   description: Official mission, program, and agency reports.
   name: Spaceflight News Reports API
   slug: spaceflight-news-reports-api
@@ -314,7 +322,7 @@ overview: 'Spaceflight News is listed with 5 APIs on the [APIs.io](https://apis.
 
 
   Spaceflight News'' developer surface includes documentation, changelog, FAQ, tooling, and 20 more developer resources.'
-random_paper: 20
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -341,9 +349,20 @@ rules:
   slug: spaceflight-news-rules
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 23.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.67
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
@@ -353,11 +372,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 21.9
+    contract_quality: 25.3
     developer_ergonomics: 14.3
-    discoverability: 78.6
-    operational_transparency: 28.9
-  previous_composite: 22.6
+    discoverability: 71.4
+    operational_transparency: 28.6
+  previous_composite: 22.7
   provenance:
     agentic_access: derived
     contracts:
@@ -371,8 +390,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

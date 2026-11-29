@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Agl Agentic Access
+  name: AGL Agentic Access
   operation_count: 31
   slug: agl-agentic-access
   summary_line: 31 operations · 13 acting
@@ -95,6 +99,11 @@ asyncapis:
   name: Agl Webhooks
   slug: agl-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agl/capabilities/agl-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agl-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agl/agentic-access/agl-agentic-access.yml
   title: ''
@@ -238,21 +247,21 @@ modified: '2026-09-12'
 name: AGL
 nav: Providers
 network: true
-overview: 'AGL publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AGL To Supplier API, Codes API, Golf Clubs API, and 5 more. Tagged areas include Company, Golf, Travel, Booking, and Reservations.
+overview: 'AGL publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AGL To Supplier API, Codes API, Golf Clubs API, and 5 more. Tagged areas include Company, Golf, Travel, Booking, and Reservations.
 
 
   The AGL catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AGL''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, and 23 more developer resources.'
+  AGL''s developer surface includes authentication, documentation, API reference, support, engineering blog, signup flow, and 24 more developer resources.'
 plans:
-- name: Agl Plans Pricing
+- name: AGL Plans Pricing
   plan_count: 0
   slug: agl-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Agl Rate Limits
+  name: AGL Rate Limits
   slug: agl-rate-limits
 rules:
 - authorship: generated
@@ -269,22 +278,39 @@ rules:
   slug: agl-rules
 score:
   band: thin
-  composite: 35.5
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.4
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 56.1
     developer_ergonomics: 37.5
     discoverability: 71.4
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -292,7 +318,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 34.2
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -318,11 +344,11 @@ score:
 screenshot: https://apis.io/screenshots/agl/agl-2026-10-11T093129.png
 security:
 - kind: authentication
-  name: Agl Authentication
+  name: AGL Authentication
   slug: agl-authentication
   summary_line: apiKey/http · 9 schemes
 - kind: domain-security
-  name: Agl Domain Security
+  name: AGL Domain Security
   slug: agl-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

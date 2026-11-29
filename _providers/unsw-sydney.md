@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: UNSW's own SAML 2.0 identity provider — a Shibboleth IdP whose entity metadata is published as a machine-readable XML document at the entityID URL and is carried in the AAF federation aggregate, which
@@ -63,11 +67,13 @@ apis:
   slug: handbook-api
 - baseURL: https://unsworks.unsw.edu.au/server/api
   baseurl_source: declared
+  conformant_ops: 6
   description: Communities, collections, sites and the metadata registry.
   name: University of New South Wales Core API
   slug: unsw-sydney-core-api
 - baseURL: https://unsworks.unsw.edu.au/server/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Public discovery search over repository objects.
   name: University of New South Wales Discover API
   slug: unsw-sydney-discover-api
@@ -78,6 +84,7 @@ apis:
   slug: unsw-sydney-oai-pmh-api
 - baseURL: https://unsworks.unsw.edu.au/server/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Service entry point and HAL link index.
   name: University of New South Wales Root API
   slug: unsw-sydney-root-api
@@ -237,6 +244,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/unsw-sydney/terms/unsw-sydney-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unsw-sydney-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unsw-sydney/privacy/unsw-sydney-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unsw-sydney-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/unsw-sydney/data-license/unsw-sydney-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unsw-sydney-data-license.yml
 coverage:
   detail: 'UNSW''s one substantial institution-operated API platform — the Enterprise API Gateway behind apideveloper.unsw.edu.au — cannot be read without authorisation, and authorisation is granted only through a manual request process that can require a data sharing agreement or a manager''s approval. The catalogue path returns 404 unauthenticated, no gateway base URL is published anywhere on the portal, and the portal itself states that even authorised consumers cannot exercise APIs from within it. So the count, shape, versioning and lifecycle of UNSW''s enterprise APIs are unknowable from outside, and this profile asserts nothing about them. What could be read was read completely: the UNSWorks DSpace REST API, its OAI-PMH endpoint and the UNSW Shibboleth IdP metadata were all probed live and are fully covered. Nothing here was blocked by bot protection, and the thinness of this profile is a fact about UNSW''s publishing posture, not a gap in the sweep. UNSW operates no open data portal
     (data.unsw.edu.au redirects to an information-governance page), publishes no OpenAPI, no status page, no changelog and no security.txt, and its research-data toolkit sits behind a Microsoft tenant login.'
@@ -286,15 +308,15 @@ description: 'The University of New South Wales (UNSW Sydney) is a public resear
   provider whose SAML 2.0 entity metadata is published under the institution''s own domain and registered in the Australian Access Federation. Everything else is a tenancy on someone else''s platform — an Ex Libris Primo library discovery view, a vendor-hosted Moodle that is a conformant LTI 1.3 platform, a Microsoft Power Apps research-data toolkit — or student-society work on non-institution domains. UNSW publishes no OpenAPI, no open data portal, no status page, no changelog and no API governance ruleset.'
 examples:
 - key_count: 2
-  name: Unsw Sydney Moodle Lti Jwks Example
+  name: University of New South Wales Moodle Lti Jwks Example
   slug: unsw-sydney-moodle-lti-jwks-example
 - key_count: 5
-  name: Unsw Sydney Unsworks Dspace Example
+  name: University of New South Wales Unsworks Dspace Example
   slug: unsw-sydney-unsworks-dspace-example
 finops:
 - has_sources: true
   method: generated
-  name: Unsw Sydney Finops
+  name: University of New South Wales Finops
   primary_unit: ''
   service_category: Education
   slug: unsw-sydney-finops
@@ -314,21 +336,21 @@ modified: '2026-09-16'
 name: University of New South Wales
 nav: Providers
 network: true
-overview: 'University of New South Wales publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Core API, Discover API, Oai Pmh API, and 8 more. Tagged areas include University, Higher Education, Education, Research, and Australia.
+overview: 'University of New South Wales publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Core API, Discover API, Oai Pmh API, and 8 more. Tagged areas include University, Higher Education, Education, Research, and Australia.
 
 
   The University of New South Wales catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of New South Wales'' developer surface includes documentation, support, engineering blog, code examples, authentication, and 29 more developer resources.'
+  University of New South Wales'' developer surface includes documentation, support, engineering blog, code examples, authentication, and 32 more developer resources.'
 plans:
-- name: Unsw Sydney Plans Pricing
+- name: University of New South Wales Plans Pricing
   plan_count: 2
   slug: unsw-sydney-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Unsw Sydney Rate Limits
+  name: University of New South Wales Rate Limits
   slug: unsw-sydney-rate-limits
 rules:
 - authorship: generated
@@ -343,28 +365,39 @@ rules:
     warn: 0
   slug: unsw-sydney-rules
 scopes:
-- name: Unsw Sydney Scopes
+- name: University of New South Wales Scopes
   scope_count: 0
   slug: unsw-sydney-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.8
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 41.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.71
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 50.5
     catalog_earned_first_party: 5.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 15.2
-    contract_quality: 57.5
+    contract_quality: 65.2
     developer_ergonomics: 38.1
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -372,7 +405,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 39.7
+  previous_composite: 42.7
   provenance:
     conformance: first-party
     contracts:
@@ -385,9 +418,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -396,11 +429,11 @@ score:
 screenshot: https://apis.io/screenshots/unsw-sydney/unsw-sydney-2026-06-20T200413.png
 security:
 - kind: authentication
-  name: Unsw Sydney Authentication
+  name: University of New South Wales Authentication
   slug: unsw-sydney-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Unsw Sydney Domain Security
+  name: University of New South Wales Domain Security
   slug: unsw-sydney-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: unsw-sydney

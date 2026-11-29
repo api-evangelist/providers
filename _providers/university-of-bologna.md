@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: Institution-operated CKAN open data portal serving the standard CKAN Action API over University of Bologna datasets. Verified live 2026-09-01 — https://dati.unibo.it/api/3/action/package_list returned
@@ -170,6 +174,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-bologna/privacy/university-of-bologna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-bologna-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Bologna (Alma Mater Studiorum - Università di Bologna) is the oldest university in the Western world, founded in 1088, and Italy''s largest public research university, ranked #133 in the QS World University Rankings 2025. It publishes no OpenAPI, runs no developer portal and issues no API keys, and this profile does not pretend otherwise. What it does operate, on its own unibo.it hosts and its own network (137.204.24.0/24), is an unusually deep set of standards-based machine surfaces for a university: a CKAN 2.6.9 open data portal serving the CKAN Action API at dati.unibo.it; four separate live OAI-PMH 2.0 providers run by the AlmaDL digital library — AMS Acta (institutional research repository, EPrints, ten metadata formats including oai_datacite and openaire_oai_dc), AMS Tesi di Dottorato (doctoral theses), AMS Tesi di Laurea (graduate theses) and AlmaDL Journals (Open Journal Systems, 100 open-access journals); a Shibboleth SAML 2.0 identity provider, entityID
   https://shib.unibo.it/idp/shibboleth, published as machine-readable metadata both on its own host and in the IDEM GARR AAI federation aggregate; and a self-hosted Moodle at virtuale.unibo.it exposing a live LTI 1.3 platform surface (JWKS plus an OAuth2 token endpoint) alongside a token-gated Moodle Web Services REST API. Its DataCite registration (provider UYEY, five prefixes, 32,291 DOIs), its Crossref membership (member 32492, prefix 10.60923, 1,170 DOIs) and its ROR identifier 01111rn36 are verifiable from public registry endpoints. Two further surfaces are the university''s data on someone else''s platform and are recorded as tenancies, not as its contracts: the IRIS research information system at cris.unibo.it CNAMEs to unibo.prod.iris.cineca.it (CINECA), and the AlmaStart library discovery layer at almastart.unibo.it CNAMEs to unibo.primo.exlibrisgroup.com (Ex Libris Primo VE). The university''s generative-AI policy is a real governance artifact but exists only on the Italian surface.
@@ -177,7 +186,7 @@ description: 'The University of Bologna (Alma Mater Studiorum - Università di B
 finops:
 - has_sources: true
   method: generated
-  name: University Of Bologna Finops
+  name: University of Bologna Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-bologna-finops
@@ -199,21 +208,32 @@ overview: 'University of Bologna is listed with 12 APIs on the [APIs.io](https:/
   The University of Bologna catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Bologna''s developer surface includes documentation, authentication, and 18 more developer resources.'
+  University of Bologna''s developer surface includes documentation, authentication, and 19 more developer resources.'
 plans:
-- name: University Of Bologna Plans Pricing
+- name: University of Bologna Plans Pricing
   plan_count: 2
   slug: university-of-bologna-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: University Of Bologna Rate Limits
+  name: University of Bologna Rate Limits
   slug: university-of-bologna-rate-limits
 score:
   band: emerging
-  composite: 18.6
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 19.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.81
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -221,12 +241,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -235,7 +255,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 18.6
+  previous_composite: 18.8
   provenance:
     conformance: first-party
   regulatory:
@@ -243,9 +263,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-bologna/university-of-bologna-2026-06-20T200136.png
 security:
 - kind: authentication
-  name: University Of Bologna Authentication
+  name: University of Bologna Authentication
   slug: university-of-bologna-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Bologna Domain Security
+  name: University of Bologna Domain Security
   slug: university-of-bologna-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: university-of-bologna

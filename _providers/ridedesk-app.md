@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Machine-readable Contract Protocol (MCP) endpoint providing tools list and documentation for RideDesk.
@@ -54,6 +59,11 @@ apis:
   slug: ridedesk-app-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/ridedesk-app/mcp/ridedesk-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/ridedesk-app-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/ridedesk-app/plans/ridedesk-app-plans-pricing.yml
   title: ''
@@ -154,6 +164,26 @@ common:
   title: ''
   type: Support
   url: https://ridedesk.app/
+- group: commercial
+  href: https://artifacts.apis.io/ridedesk-app/terms/ridedesk-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ridedesk-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ridedesk-app/privacy/ridedesk-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ridedesk-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ridedesk-app/eligibility/ridedesk-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ridedesk-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ridedesk-app/data-license/ridedesk-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ridedesk-app-data-license.yml
 created: '2026-10-30'
 description: RideDesk is an all‑in‑one platform for transfer and car‑rental businesses, offering bookings, dispatch, invoicing, payments and WhatsApp integration as a white‑label solution that can run on a custom domain. The service replaces a patchwork of tools with a single system built for premium ground transport, providing server‑priced quotes, automated approvals, driver portals, and full export of data. It supports API access via an MCP endpoint for AI agents and developers, and offers free and paid plans.
 image: https://ridedesk.app/icon-512.png
@@ -190,12 +220,12 @@ overview: 'ridedesk-app is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The ridedesk-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ridedesk-app''s developer surface includes documentation, API reference, pricing, support, and 18 more developer resources.'
+  ridedesk-app''s developer surface includes documentation, API reference, pricing, support, and 23 more developer resources.'
 plans:
-- name: Ridedesk App Plans Pricing
+- name: ridedesk-app Plans Pricing
   plan_count: 3
   slug: ridedesk-app-plans-pricing
-random_paper: 9
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -210,29 +240,40 @@ rules:
     warn: 1
   slug: ridedesk-app-rules
 scopes:
-- name: Ridedesk App Scopes
+- name: ridedesk-app Scopes
   scope_count: 0
   slug: ridedesk-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.1
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    base: 37.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.95
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 19.4
-    developer_ergonomics: 15.5
-    discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 39.8
+    contract_quality: 21.7
+    developer_ergonomics: 31.0
+    discoverability: 66.7
+    operational_transparency: 9.5
+  previous_composite: 40.0
   provenance:
     conformance: derived
     contracts:
@@ -246,21 +287,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ridedesk-app/ridedesk-app-2026-11-03T142258.png
 security:
 - kind: authentication
-  name: Ridedesk App Authentication
+  name: ridedesk-app Authentication
   slug: ridedesk-app-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ridedesk App Domain Security
+  name: ridedesk-app Domain Security
   slug: ridedesk-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ridedesk-app

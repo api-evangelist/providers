@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Mitek Identity Cloud API V2 - REST API for identity document verification (verify dossier, document extraction, AAMVA checks, German eID), biometric enrollment and verification, check-quality and a fa
@@ -52,7 +56,7 @@ apis:
 - description: MiVIP all-in-one digital identity verification platform; its developer documentation on docs.miteksystems.com (ReadMe) requires a Mitek login (401 redirect to oauth.readme.io/p/mitek).
   name: Mitek MiVIP
   slug: mivip
-artifact_total: 8
+artifact_total: 7
 common:
 - group: commercial
   href: https://artifacts.apis.io/mitek/plans/mitek-plans-pricing.yml
@@ -168,14 +172,30 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/mitek-systems-inc-
+- group: commercial
+  href: https://artifacts.apis.io/mitek/terms/mitek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mitek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mitek/privacy/mitek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mitek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mitek/eligibility/mitek-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mitek-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mitek/data-license/mitek-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mitek-data-license.yml
 created: '2026-10-18'
 description: Mitek (Mitek Systems, Inc.) is a digital identity and fraud defense company whose platform lets businesses know their customers, verify transactions and grow securely with identity verification and authentication in a single platform. Its products include MiVIP, an all-in-one digital identity verification solution for managing customer identities, combating fraud and meeting regulatory compliance, and Check Fraud Defender, an AI-powered, cloud-hosted, consortium-based check fraud platform including the MiControl fraud management console, alongside biometric authentication plans.
 image: https://www.miteksystems.com/files/styles/rectangle_xl/public/img/misc/mitek-social-sharing-image-2026-en.jpg?itok=9OSwz-1D
 layout: provider
-mcp_servers:
-- description: MCP endpoint served at /mcp on Mitek's ReadMe-hosted developer documentation (docs.miteksystems.com, which hosts the MiVIP docs; docs-access.miteksystems.com answers the same way). An anonymous JSON-R
-  name: Mitek Documentation MCP Server
-  slug: mitek-documentation-mcp-server
 modified: '2026-10-18'
 name: Mitek
 nav: Providers
@@ -183,12 +203,12 @@ network: true
 overview: 'Mitek is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Identity Verification, Fraud Prevention, Biometric Authentication, and KYC.
 
 
-  Mitek''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 20 more developer resources.'
+  Mitek''s developer surface includes authentication, documentation, engineering blog, pricing, support, and 24 more developer resources.'
 plans:
 - name: Mitek Plans Pricing
   plan_count: 2
   slug: mitek-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Mitek Rate Limits
@@ -199,30 +219,41 @@ scopes:
   slug: mitek-scopes
   summary_line: 2 scopes
 score:
-  band: emerging
-  composite: 24.8
+  band: thin
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 17.9
+      score: 27.4
+      weight: 0.15
+    base: 27.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.49
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 27.4
-    discoverability: 67.5
-    operational_transparency: 10.5
+    developer_ergonomics: 35.7
+    discoverability: 68.3
+    operational_transparency: 11.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.7
+  previous_composite: 28.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -231,10 +262,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

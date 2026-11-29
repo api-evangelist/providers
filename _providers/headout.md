@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Headout Agentic Access
+  name: HeadOut Agentic Access
   operation_count: 9
   slug: headout-agentic-access
   summary_line: 9 operations · 2 acting
@@ -227,6 +231,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/headout/terms/headout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/headout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/headout/privacy/headout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/headout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/headout/eligibility/headout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/headout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/headout/ai-preferences/headout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/headout-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/headout/data-license/headout-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/headout-data-license.yml
 created: '2026-07-17'
 description: Headout is a global experiences marketplace that curates and sells tickets to tours, attractions, events, shows and activities across major cities worldwide. For developers, Headout operates a public Partner API (github.com/headout/api-docs) that lets affiliates and resellers browse the catalog (products, categories, collections and subcategories by city and language), pull live inventory and per-person/per-group pricing for a variant, and place bookings through a two-step create-then-capture flow. The API is versioned by URI path (v1 and v2 under /api/public/), authenticates with a Headout-Auth API key (pk_ production / tk_ sandbox), paginates with offset/limit, and returns a structured error envelope. A registrable seatmap iframe component is offered for seat selection. Headout is backed by 500 Global and Version One Ventures.
 image: https://cdn-imgix.headout.com/static-pages/logo.png
@@ -235,14 +264,14 @@ modified: '2026-10-06'
 name: HeadOut
 nav: Providers
 network: true
-overview: 'HeadOut publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Booking API, Categories API, Collections API, and 3 more. Tagged areas include Travel, Tours and Activities, Experience, Attractions, and Ticketing.
+overview: 'HeadOut publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Booking API, Categories API, Collections API, and 3 more. Tagged areas include Travel, Tours and Activities, Experience, Attractions, and Ticketing.
 
 
   The HeadOut catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HeadOut''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 2
+  HeadOut''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -258,9 +287,26 @@ rules:
   slug: headout-rules
 score:
   band: emerging
-  composite: 20.6
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -268,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 13.7
+    contract_quality: 15.5
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 20.6
+    operational_transparency: 11.9
+  previous_composite: 22.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -300,11 +346,11 @@ score:
 screenshot: https://apis.io/screenshots/headout/headout-2026-07-25T220821.png
 security:
 - kind: authentication
-  name: Headout Authentication
+  name: HeadOut Authentication
   slug: headout-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Headout Domain Security
+  name: HeadOut Domain Security
   slug: headout-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

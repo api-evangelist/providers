@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,44 +11,50 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 356
+- acting_count: 355
   human_in_the_loop: 4
   name: Zoho Inventory Agentic Access
   operation_count: 504
   slug: zoho-inventory-agentic-access
-  summary_line: 504 operations · 356 acting · 4 human-in-the-loop
+  summary_line: 504 operations · 355 acting · 4 human-in-the-loop
 api_count: 37
 apis:
 - baseURL: https://www.zohoapis.com/inventory/v1
@@ -236,7 +242,7 @@ apis:
   description: TransferOrders Module
   name: Zoho Inventory Transfer Orders API
   slug: zoho-inventory-transfer-orders-api
-artifact_total: 124
+artifact_total: 125
 collections:
 - collection_type: open
   name: batches API
@@ -350,6 +356,107 @@ collections:
   name: batches vendor-credits API
   slug: open-zoho-inventory-vendor-credits-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/zoho-inventory/well-known/zoho-inventory-blog-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-inventory-blog-security.txt
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/rules/zoho-inventory-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-inventory-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/rules/zoho-inventory-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/zoho-inventory-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/json-ld/zoho-inventory-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/zoho-inventory-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/vocabulary/zoho-inventory-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/zoho-inventory-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/data-model/zoho-inventory-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/zoho-inventory-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/conventions/zoho-inventory-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/zoho-inventory-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/zoho-inventory/sandbox/zoho-inventory-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/zoho-inventory-sandbox.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://bugbounty.zohocorp.com/bb/info
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/lifecycle/zoho-inventory-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/zoho-inventory-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/errors/zoho-inventory-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/zoho-inventory-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/zoho-inventory/conformance/zoho-inventory-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/zoho-inventory-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/zoho-inventory/llms/zoho-inventory-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/zoho-inventory-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/zoho-inventory/well-known/zoho-inventory-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/zoho-inventory-security.txt
+- group: agent
+  href: https://artifacts.apis.io/zoho-inventory/well-known/zoho-inventory-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/zoho-inventory-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-inventory/hosts/zoho-inventory-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/zoho-inventory-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/zoho-inventory/integrations/zoho-inventory-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/zoho-inventory-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/zoho-inventory/vendors/zoho-inventory-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/zoho-inventory-vendors.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.zoho.com/zia/developers/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://www.zoho.com/us/inventory/whats-new/?src=footer
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.zoho.com/
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -400,10 +507,6 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/showcase/zoho-inventory
-- group: company
-  title: ''
-  type: Blog
-  url: https://www.zoho.com/inventory/resources/
 - group: commercial
   title: ''
   type: Pricing
@@ -416,6 +519,34 @@ common:
   title: ''
   type: X
   url: https://x.com/zohoinventory
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.zoho.com/us/inventory/signup/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.zoho.com/inventory/login
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.zoho.com/terms.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.zoho.com/privacy.html
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.zoho.com/portal/en/home
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.zoho.com/us/inventory/help/getting-started/sign-up.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://www.zoho.com/inventory/api/v1/introduction/
 - group: other
   title: ''
   type: WhatsNew
@@ -571,17 +702,17 @@ jsonld:
   property_count: 51
   slug: zoho-inventory-context
 layout: provider
-modified: '2026-06-13'
+modified: '2026-11-25'
 name: Zoho Inventory
 nav: Providers
 network: true
 overview: 'Zoho Inventory publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Bills API, Compositeitems API, and 34 more. Tagged areas include Inventory, Warehousing, Sales Orders, Purchase Orders, and Stock Adjustment.
 
 
-  The Zoho Inventory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Zoho Inventory catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zoho Inventory''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Zoho Inventory''s developer surface includes sandbox, changelog, engineering blog, authentication, documentation, pricing, signup flow, and 39 more developer resources.'
 plans:
 - name: Zoho Inventory Plans Pricing
   plan_count: 10
@@ -589,9 +720,9 @@ plans:
 - name: Zoho Inventory Price Estimates
   plan_count: 0
   slug: zoho-inventory-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
-- limit_count: 3
+- limit_count: 8
   name: Zoho Inventory Rate Limits
   slug: zoho-inventory-rate-limits
 rules:
@@ -606,46 +737,77 @@ rules:
     info: 1
     warn: 5
   slug: zoho-inventory-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Zoho Inventory API Rules
+  rule_count: 60
+  severity_counts:
+    error: 45
+    hint: 0
+    info: 1
+    warn: 14
+  slug: zoho-inventory-rules
 scopes:
 - name: Zoho Inventory Scopes
   scope_count: 96
   slug: zoho-inventory-scopes
   summary_line: 96 scopes · implicit
 score:
-  band: developing
-  composite: 48.1
+  band: exemplar
+  composite: 69.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 65.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.17
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 82.2
-    catalog_earned_first_party: 12.0
-    catalog_gap: 32.9
+    artifact_dirs: 38
+    catalog_earned: 89.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 17.2
   facets:
-    access_clarity: 50.0
-    contract_governance: 23.5
-    contract_quality: 60.1
-    developer_ergonomics: 25.0
-    discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 48.1
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 67.2
+    developer_ergonomics: 65.5
+    discoverability: 89.3
+    operational_transparency: 76.2
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 37
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 11.1

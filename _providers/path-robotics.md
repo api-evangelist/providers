@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -110,10 +114,21 @@ overview: 'Path Robotics is profiled on the [APIs.io](https://apis.io/) network.
 
 
   Path Robotics'' developer surface includes product news, GitHub presence, and 10 more developer resources.'
-random_paper: 23
+random_paper: 17
 score:
   band: minimal
-  composite: 7.6
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.2
+      score: 3.8
+      weight: 0.15
+    base: 9.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.1
   coverage:
     artifact_dirs: 7
     catalog_earned: 35.0
@@ -125,19 +140,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
-    discoverability: 49.1
-    operational_transparency: 5.3
-  previous_composite: 7.6
+    discoverability: 57.1
+    operational_transparency: 4.8
+  previous_composite: 8.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

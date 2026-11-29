@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 139
+- acting_count: 137
   human_in_the_loop: 6
-  name: Conductorone Agentic Access
+  name: ConductorOne Agentic Access
   operation_count: 243
   slug: conductorone-agentic-access
-  summary_line: 243 operations · 139 acting · 6 human-in-the-loop
+  summary_line: 243 operations · 137 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://example.conductor.one
@@ -588,12 +592,22 @@ common:
   title: ''
   type: Security
   url: https://www.c1.ai/security
+- group: other
+  href: https://artifacts.apis.io/conductorone/privacy/conductorone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conductorone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/conductorone/compliance/conductorone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/conductorone-compliance.yml
 created: '2026-07-17'
 description: ConductorOne (now branded C1) is an identity security and access governance platform that automates access reviews, just-in-time access requests, provisioning, role mining, and least-privilege enforcement across 400+ connected apps and cloud infrastructure, plus governance of AI/MCP access. Its HTTP API lets teams manage apps, entitlements, users, access reviews, automations, connectors, policies, and audit data, and integrate identity security directly into internal tools and developer workflows. The API is documented with a full OpenAPI 3.1 spec and backed by Go and TypeScript SDKs, a Terraform provider, a Postman collection, and the c1i/cone command-line tools.
 finops:
 - has_sources: true
   method: derived
-  name: Conductorone Finops
+  name: ConductorOne Finops
   primary_unit: ''
   service_category: ''
   slug: conductorone-finops
@@ -604,18 +618,18 @@ modified: '2026-07-18'
 name: ConductorOne
 nav: Providers
 network: true
-overview: 'ConductorOne publishes 46 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Conflict API, App API, App Entitlement API, and 43 more. Tagged areas include Company, Cloud Saas, Identity Security, Access Governance, and Identity and Access Management.
+overview: 'ConductorOne publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 46 APIs, including Access Conflict API, App API, App Entitlement API, and 43 more. Tagged areas include Company, Cloud Saas, Identity Security, Access Governance, and Identity and Access Management.
 
 
   The ConductorOne catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ConductorOne''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, CLI, and 29 more developer resources.'
+  ConductorOne''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, CLI, and 31 more developer resources.'
 plans:
-- name: Conductorone Plans Pricing
+- name: ConductorOne Plans Pricing
   plan_count: 2
   slug: conductorone-plans-pricing
-random_paper: 3
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -630,29 +644,46 @@ rules:
     warn: 4
   slug: conductorone-rules
 scopes:
-- name: Conductorone Scopes
+- name: ConductorOne Scopes
   scope_count: 0
   slug: conductorone-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.2
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.21
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 60.1
+    contract_quality: 65.5
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 56.0
+    operational_transparency: 42.9
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -669,8 +700,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -678,19 +709,19 @@ score:
 screenshot: https://apis.io/screenshots/conductorone/conductorone-2026-07-25T210248.png
 security:
 - kind: authentication
-  name: Conductorone Authentication
+  name: ConductorOne Authentication
   slug: conductorone-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Conductorone Domain Security
+  name: ConductorOne Domain Security
   slug: conductorone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Conductorone Vulnerability Disclosure
+  name: ConductorOne Vulnerability Disclosure
   slug: conductorone-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Conductorone Trust Center
+  name: ConductorOne Trust Center
   slug: conductorone-trust-center
   summary_line: SOC 2
 skill_count: 3

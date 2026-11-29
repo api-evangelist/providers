@@ -1,43 +1,51 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Cross-platform API providing access to the full Bloomberg data ecosystem including real-time, reference, and historical data with SDKs for Python, Java, C++, and other languages.
@@ -49,8 +57,52 @@ apis:
 - description: Bloomberg's Electronic Order Management System (EMSX) enabling electronic order routing to brokers across equities, fixed income, FX, and derivatives. Provides FIX connectivity, algorithmic trading, a
   name: Bloomberg EMSX (Electronic Order Management)
   slug: emsx
-artifact_total: 17
+artifact_total: 18
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/authentication/bloomberg-products-and-platforms-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/bloomberg-products-and-platforms-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/well-known/bloomberg-products-and-platforms-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-products-and-platforms-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/well-known/bloomberg-products-and-platforms-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-products-and-platforms-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/well-known/bloomberg-products-and-platforms-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-products-and-platforms-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/hosts/bloomberg-products-and-platforms-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-products-and-platforms-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/vendors/bloomberg-products-and-platforms-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-products-and-platforms-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/packages/bloomberg-products-and-platforms-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bloomberg-products-and-platforms-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/packages/bloomberg-products-and-platforms-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-products-and-platforms-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-products-and-platforms/plans/bloomberg-products-and-platforms-plans-pricing.yml
   title: ''
@@ -96,6 +148,18 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/bloomberg
+- group: start
+  title: ''
+  type: SignUp
+  url: https://service.blpprofessional.com/portal/product/ureg?referrer=bdev
+- group: start
+  title: ''
+  type: Login
+  url: https://developer.bloomberg.com/wisp/login
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://bloomberg.github.io/blpapi-docs/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -108,6 +172,36 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/terms/bloomberg-products-and-platforms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-products-and-platforms-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/eligibility/bloomberg-products-and-platforms-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-products-and-platforms-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/ai-preferences/bloomberg-products-and-platforms-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-products-and-platforms-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-products-and-platforms/data-license/bloomberg-products-and-platforms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-products-and-platforms-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: developer.bloomberg.com says "Sign in to access developer resources and technical documentation for Bloomberg APIs", and the Data License REST host api.bloomberg.com/eap answers 401 demanding a JWT, so no contract is public; only the BLPAPI SDK reference and packages are open.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 401
+    url: https://api.bloomberg.com/eap
+  reason: customer-only-docs
+  state: gated
 created: '2024-01-01'
 description: Bloomberg Products and Platforms covers the breadth of Bloomberg's integrated offerings spanning the Bloomberg Terminal, Enterprise data products, API platforms, trading systems, analytics, messaging, media, and government intelligence solutions. Bloomberg serves financial professionals with an interconnected ecosystem of products and platforms for data, analytics, and communication.
 features:
@@ -124,7 +218,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bloomberg Products And Platforms Finops
+  name: Bloomberg Products and Platforms Finops
   primary_unit: request
   service_category: API
   slug: bloomberg-products-and-platforms-finops
@@ -138,56 +232,72 @@ network: true
 overview: 'Bloomberg Products and Platforms is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Product, Platform, Terminal, Enterprise, and Financial Data.
 
 
-  Bloomberg Products and Platforms'' developer surface includes developer portal, documentation, support, and 10 more developer resources.'
+  Bloomberg Products and Platforms'' developer surface includes authentication, developer portal, documentation, signup flow, API reference, support, and 23 more developer resources.'
 plans:
-- name: Bloomberg Products And Platforms Plans Pricing
+- name: Bloomberg Products and Platforms Plans Pricing
   plan_count: 3
   slug: bloomberg-products-and-platforms-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Bloomberg Products And Platforms Rate Limits
+  name: Bloomberg Products and Platforms Rate Limits
   slug: bloomberg-products-and-platforms-rate-limits
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 29.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.6
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 16
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 7.4
   facets:
-    access_clarity: 28.9
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 20.2
+    developer_ergonomics: 50.0
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 23.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/bloomberg-products-and-platforms/bloomberg-products-and-platforms-2026-06-20T173513.png
 security:
+- kind: authentication
+  name: Bloomberg Products and Platforms Authentication
+  slug: bloomberg-products-and-platforms-authentication
+  summary_line: 3 schemes
 - kind: domain-security
-  name: Bloomberg Products And Platforms Domain Security
+  name: Bloomberg Products and Platforms Domain Security
   slug: bloomberg-products-and-platforms-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Bloomberg Products And Platforms Vulnerability Disclosure
+  name: Bloomberg Products and Platforms Vulnerability Disclosure
   slug: bloomberg-products-and-platforms-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bloomberg-products-and-platforms

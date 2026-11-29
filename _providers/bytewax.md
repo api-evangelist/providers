@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Open-source Python library for building distributed stream processing dataflows. Provides bytewax.dataflow, bytewax.operators (including windowing), bytewax.inputs, bytewax.outputs, and a connectors p
@@ -143,6 +147,16 @@ common:
   title: ''
   type: Community
   url: https://bytewax.io/slack
+- group: commercial
+  href: https://artifacts.apis.io/bytewax/terms/bytewax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bytewax-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bytewax/data-license/bytewax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bytewax-data-license.yml
 created: '2026-05-23'
 description: Bytewax is a Python-native distributed stream processing framework built on a Rust runtime. Developers define dataflows using the bytewax.dataflow API, composing operators (map, filter, reduce, joins, windowing) over connectors for Kafka, files, stdio, demos, and custom sources/sinks. The Bytewax Platform layers a self-hostable Kubernetes-based control plane on top, managed with the waxctl CLI and Helm chart, with deployment targets that include AWS, GCP, and the AWS Marketplace.
 finops:
@@ -162,12 +176,12 @@ network: true
 overview: 'Bytewax is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Stream Processing, Python, Dataflows, Real-Time, and Kafka.
 
 
-  Bytewax''s developer surface includes developer portal, documentation, pricing, engineering blog, GitHub presence, code examples, and 16 more developer resources.'
+  Bytewax''s developer surface includes developer portal, documentation, pricing, engineering blog, GitHub presence, code examples, and 18 more developer resources.'
 plans:
 - name: Bytewax Plans Pricing
   plan_count: 1
   slug: bytewax-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 2
   name: Bytewax Rate Limits
@@ -175,8 +189,24 @@ rate_limits:
 score:
   band: thin
   composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    - against: base
+      contribution: 4.12
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 23.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.21
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -184,24 +214,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 0.0
-    contract_quality: 6.5
-    developer_ergonomics: 32.1
+    contract_quality: 7.8
+    developer_ergonomics: 34.5
     discoverability: 71.4
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
   previous_composite: 26.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

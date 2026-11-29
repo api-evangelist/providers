@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,13 +35,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
+- group: other
+  href: https://artifacts.apis.io/confer/hosts/confer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/confer-hosts.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -51,6 +60,16 @@ common:
   title: ''
   type: Successor
   url: https://www.broadcom.com/products/carbon-black
+coverage:
+  checked: '2026-11-25'
+  detail: Confer was acquired by Carbon Black in 2016 and confer.net no longer resolves in DNS; the product survives only as Broadcom Carbon Black, profiled separately.
+  evidence:
+  - status: 0
+    url: https://www.confer.net/
+  - status: 200
+    url: https://www.broadcom.com/products/carbon-black
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Confer Technologies, Inc. was an enterprise endpoint security company that marketed what it called the "Converged Endpoint" — a single lightweight sensor combining attack prevention, detection, and incident response across endpoints, servers, cloud workloads, and mobile devices. The product gathered endpoint telemetry across the enterprise and applied data science to analyze attacker behavior and adapt automatically, positioned as an EDR and next-generation antivirus alternative for organizations without large security teams. Confer was venture-backed (Matrix Partners, Foundation Capital) and raised roughly $17M before being acquired by Carbon Black in 2016. Its site at confer.net began permanently redirecting to carbonblack.com by mid-2016 and the domain no longer resolves to a host. Carbon Black was subsequently acquired by VMware (2019) and then by Broadcom (2023). Confer never published a public developer portal, API documentation, or machine-readable API artifacts; this
   profile is retained as a historical record of an acquired company and has no live API surface to enrich.
@@ -66,7 +85,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 1
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -87,17 +106,16 @@ score:
     reasons:
     - owner: catalog
       reason: no_resolvable_host
-    - owner: catalog
-      reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -502,7 +506,7 @@ modified: '2026-05-19'
 name: Trellix
 nav: Providers
 network: true
-overview: 'Trellix publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including ePO API, Action History API, Affected Hosts API, and 24 more. Tagged areas include Cloud Security, Cybersecurity, Endpoint Security, Threat Detection, and Threat Intelligence.
+overview: 'Trellix publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including ePO API, Action History API, Affected Hosts API, and 24 more. Tagged areas include Cloud Security, Cybersecurity, Endpoint Security, Threat Detection, and Threat Intelligence.
 
 
   The Trellix catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -513,7 +517,7 @@ plans:
 - name: Trellix Plans Pricing
   plan_count: 1
   slug: trellix-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Trellix Rate Limits
@@ -544,9 +548,26 @@ rules:
   slug: trellix-spectral-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.55
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
@@ -554,13 +575,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 17.4
-    contract_quality: 56.9
+    contract_quality: 63.9
     developer_ergonomics: 28.6
-    discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 41.8
+    discoverability: 66.1
+    operational_transparency: 38.1
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -573,9 +594,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

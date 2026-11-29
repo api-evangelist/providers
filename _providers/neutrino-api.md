@@ -22,26 +22,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://neutrinoapi.net/
@@ -298,13 +302,28 @@ common:
   title: ''
   type: DataProcessingAgreement
   url: https://www.neutrinoapi.com/data-processing-agreement/
+- group: commercial
+  href: https://artifacts.apis.io/neutrino-api/terms/neutrino-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neutrino-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neutrino-api/privacy/neutrino-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neutrino-api-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/neutrino-api/data-license/neutrino-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/neutrino-api-data-license.yml
 created: '2026-07-29'
 description: 'Neutrino API is a general-purpose API collection that solves common but recurring software-development problems: data validation, telephony, geolocation, security and networking, e-commerce and imaging. It is a single flat REST-style HTTP API of 28 published operations — one verb path each, no resources and no stored state — accepting GET or POST and authenticated with two headers, user-id and api-key. The same operation set is served from seven hostnames: a default multicloud anycast endpoint, AWS-only and GCP-only endpoints, a backup on a separate TLD, and EU, Australia and USA geofence endpoints that guarantee in-boundary processing. Machine-readable definitions are published in eight formats from one source (OpenAPI 3.1, Swagger 2.0, RAML, WADL, WSDL, API Blueprint, Postman and Insomnia) and advertised through an RFC 9727 /.well-known/api-catalog. Bootstrapped and customer-funded, based in Auckland, New Zealand, operating since 2013 and serving more than 800 million API
   requests a day.'
 finops:
 - has_sources: true
   method: derived
-  name: Neutrino Api Finops
+  name: Neutrino API Finops
   primary_unit: daily quota
   service_category: ''
   slug: neutrino-api-finops
@@ -334,21 +353,21 @@ modified: '2026-10-06'
 name: Neutrino API
 nav: Providers
 network: true
-overview: 'Neutrino API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Tools API, Geolocation API, Imaging API, and 4 more. Tagged areas include Data Validation, Data Tools, Telephony, Communications, and SMS.
+overview: 'Neutrino API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Data Tools API, Geolocation API, Imaging API, and 4 more. Tagged areas include Data Validation, Data Tools, Telephony, Communications, and SMS.
 
 
   The Neutrino API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Neutrino API''s developer surface includes engineering blog, authentication, changelog, getting-started guide, pricing, signup flow, support, and 36 more developer resources.'
+  Neutrino API''s developer surface includes engineering blog, authentication, changelog, getting-started guide, pricing, signup flow, support, and 39 more developer resources.'
 plans:
-- name: Neutrino Api Plans Pricing
+- name: Neutrino API Plans Pricing
   plan_count: 7
   slug: neutrino-api-plans-pricing
-- name: Neutrino Api Price Estimates
+- name: Neutrino API Price Estimates
   plan_count: 0
   slug: neutrino-api-price-estimates
-random_paper: 19
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 118
@@ -364,22 +383,39 @@ rules:
   slug: neutrino-api-rules
 score:
   band: strong
-  composite: 65.1
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.57
+      facet: regulatory
+      mean: 20.4
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 59.6
+    contract_quality: 69.0
     developer_ergonomics: 70.8
-    discoverability: 76.8
-    operational_transparency: 42.1
+    discoverability: 83.9
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -387,7 +423,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 63.6
+  previous_composite: 65.8
   provenance:
     conformance: first-party
     contracts:
@@ -408,9 +444,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -418,11 +454,11 @@ score:
 screenshot: https://apis.io/screenshots/neutrino-api/neutrino-api-2026-08-17T081114.png
 security:
 - kind: authentication
-  name: Neutrino Api Authentication
+  name: Neutrino API Authentication
   slug: neutrino-api-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Neutrino Api Domain Security
+  name: Neutrino API Domain Security
   slug: neutrino-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

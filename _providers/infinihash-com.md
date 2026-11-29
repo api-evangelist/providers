@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 138
+- acting_count: 136
   human_in_the_loop: 11
-  name: Infinihash Com Agentic Access
+  name: infinihash-com Agentic Access
   operation_count: 282
   slug: infinihash-com-agentic-access
-  summary_line: 282 operations · 138 acting · 11 human-in-the-loop
+  summary_line: 282 operations · 136 acting · 11 human-in-the-loop
 api_count: 2
 apis:
 - description: Transaction monitoring and sanctions screening.
@@ -120,6 +124,7 @@ apis:
   slug: infinihash-com-demo-api
 - baseURL: https://kyc-api.infinihash.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Docs API from infinihash-com — 2 operation(s) for docs.
   name: infinihash-com Docs API
   slug: infinihash-com-docs-api
@@ -255,6 +260,7 @@ apis:
   slug: infinihash-com-risk-config-api
 - baseURL: https://kyc-api.infinihash.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Sanctions, PEP and adverse-media screening.
   name: infinihash-com Sanctions & Screening API
   slug: infinihash-com-sanctions-screening-api
@@ -323,8 +329,13 @@ apis:
   description: Register endpoints and receive signed event callbacks.
   name: infinihash-com Webhooks API
   slug: infinihash-com-webhooks-api
-artifact_total: 78
+artifact_total: 139
 common:
+- group: agent
+  href: https://artifacts.apis.io/infinihash-com/mcp/infinihash-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/infinihash-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/infinihash-com/agentic-access/infinihash-com-agentic-access.yml
   title: ''
@@ -481,8 +492,41 @@ common:
   title: ''
   type: SignUp
   url: https://auth.infinihash.com/signup?redirect=https%3A%2F%2Fkyc.infinihash.com%2Fkyc
+- group: commercial
+  href: https://artifacts.apis.io/infinihash-com/terms/infinihash-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infinihash-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infinihash-com/privacy/infinihash-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infinihash-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infinihash-com/eligibility/infinihash-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infinihash-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/infinihash-com/ai-preferences/infinihash-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/infinihash-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/infinihash-com/data-license/infinihash-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infinihash-com-data-license.yml
 created: '2026-10-30'
 description: Infinihash LLC builds compliance and infrastructure software for digital assets, offering institutional‑grade KYC, KYT, settlement rails, GPU compute, and private LTE networks. Their platform serves exchanges, OTC desks, DeFi protocols, and regulated financial institutions, providing identity verification, transaction monitoring, on‑chain screening, and customizable settlement solutions. Products are offered as separate services, allowing customers to use compliance tools without the full suite or integrate settlement infrastructure as needed. The company also provides private cellular coverage and GPU compute resources for high‑performance workloads.
+finops:
+- has_sources: true
+  method: derived
+  name: infinihash-com Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: infinihash-com-finops
+  template: false
 image: https://infinihash.com/brand/logo-200.png
 json_schemas:
 - name: AdminCreateUser
@@ -491,21 +535,156 @@ json_schemas:
 - name: AdminUpdateUser
   property_count: 8
   slug: infinihash-com-admin-update-user
+- name: AlertDashList
+  property_count: 4
+  slug: infinihash-com-alert-dash-list
+- name: AlertDashSarAlert
+  property_count: 17
+  slug: infinihash-com-alert-dash-sar-alert
+- name: AlertDashSummary
+  property_count: 3
+  slug: infinihash-com-alert-dash-summary
+- name: ApiKeyCreated
+  property_count: 7
+  slug: infinihash-com-api-key-created
+- name: ApiKeyRevoked
+  property_count: 2
+  slug: infinihash-com-api-key-revoked
+- name: ApiKeySummary
+  property_count: 6
+  slug: infinihash-com-api-key-summary
+- name: AuditEvent
+  property_count: 12
+  slug: infinihash-com-audit-event
+- name: AuthSession
+  property_count: 6
+  slug: infinihash-com-auth-session
 - name: BatchEodResult
   property_count: 11
   slug: infinihash-com-batch-eod-result
 - name: BatchEodRow
   property_count: 9
   slug: infinihash-com-batch-eod-row
+- name: BioFaceMatchRequest
+  property_count: 3
+  slug: infinihash-com-bio-face-match-request
+- name: BrandConfigSaved
+  property_count: 2
+  slug: infinihash-com-brand-config-saved
+- name: BrandConfig
+  property_count: 7
+  slug: infinihash-com-brand-config
+- name: BrandConfigWrite
+  property_count: 8
+  slug: infinihash-com-brand-config-write
+- name: ChecklistEntry
+  property_count: 5
+  slug: infinihash-com-checklist-entry
+- name: ChecklistMatrix
+  property_count: 3
+  slug: infinihash-com-checklist-matrix
+- name: ClosedloopSessionCreated
+  property_count: 3
+  slug: infinihash-com-closedloop-session-created
+- name: ClosedloopSessionRequest
+  property_count: 1
+  slug: infinihash-com-closedloop-session-request
+- name: ClosedloopSessionState
+  property_count: 6
+  slug: infinihash-com-closedloop-session-state
+- name: ConsentRecord
+  property_count: 8
+  slug: infinihash-com-consent-record
+- name: ConsentRequest
+  property_count: 2
+  slug: infinihash-com-consent-request
+- name: ConsentStatus
+  property_count: 3
+  slug: infinihash-com-consent-status
 - name: CreateSubmission
   property_count: 26
   slug: infinihash-com-create-submission
+- name: DemoExtractResult
+  property_count: 9
+  slug: infinihash-com-demo-extract-result
+- name: DisableMFAReq
+  property_count: 1
+  slug: infinihash-com-disable-mfareq
+- name: DocExtractRequest
+  property_count: 6
+  slug: infinihash-com-doc-extract-request
+- name: DocExtractResult
+  property_count: 11
+  slug: infinihash-com-doc-extract-result
 - name: DocSmartExtractResult
   property_count: 17
   slug: infinihash-com-doc-smart-extract-result
+- name: DocUploadAccepted
+  property_count: 8
+  slug: infinihash-com-doc-upload-accepted
+- name: EddEvaluateResult
+  property_count: 3
+  slug: infinihash-com-edd-evaluate-result
+- name: EddTrigger
+  property_count: 9
+  slug: infinihash-com-edd-trigger
+- name: EddUpdateRequest
+  property_count: 3
+  slug: infinihash-com-edd-update-request
+- name: EntityCrd
+  property_count: 5
+  slug: infinihash-com-entity-crd
+- name: EntityLei
+  property_count: 7
+  slug: infinihash-com-entity-lei
+- name: ForgotPasswordReq
+  property_count: 1
+  slug: infinihash-com-forgot-password-req
+- name: KycExtraction
+  property_count: 8
+  slug: infinihash-com-kyc-extraction
+- name: LeadRequest
+  property_count: 4
+  slug: infinihash-com-lead-request
+- name: LegalHoldApplied
+  property_count: 5
+  slug: infinihash-com-legal-hold-applied
+- name: LegalHoldReleaseRequest
+  property_count: 2
+  slug: infinihash-com-legal-hold-release-request
+- name: LegalHoldReleased
+  property_count: 4
+  slug: infinihash-com-legal-hold-released
+- name: LegalHoldSetRequest
+  property_count: 2
+  slug: infinihash-com-legal-hold-set-request
+- name: LegalHoldStatus
+  property_count: 8
+  slug: infinihash-com-legal-hold-status
+- name: LiveFaceMatchResult
+  property_count: 5
+  slug: infinihash-com-live-face-match-result
+- name: LiveStatus
+  property_count: 8
+  slug: infinihash-com-live-status
 - name: LivenessCallbackRequest
   property_count: 11
   slug: infinihash-com-liveness-callback-request
+- name: LoginReq
+  property_count: 3
+  slug: infinihash-com-login-req
+- name: MagicLinkReq
+  property_count: 2
+  slug: infinihash-com-magic-link-req
+- name: MobileTokenReq
+  property_count: 2
+  slug: infinihash-com-mobile-token-req
+- name: MobileUploadResult
+  property_count: 2
+  slug: infinihash-com-mobile-upload-result
+- name: MobileUploadStatus
+  property_count: 2
+  slug: infinihash-com-mobile-upload-status
 - name: Obligation
   property_count: 20
   slug: infinihash-com-obligation
@@ -518,9 +697,54 @@ json_schemas:
 - name: PasskeyRegisterCompleteReq
   property_count: 3
   slug: infinihash-com-passkey-register-complete-req
+- name: PolicyDecisionList
+  property_count: 2
+  slug: infinihash-com-policy-decision-list
+- name: PolicyDecision
+  property_count: 9
+  slug: infinihash-com-policy-decision
+- name: PolicyEvaluateRequest
+  property_count: 11
+  slug: infinihash-com-policy-evaluate-request
+- name: PolicyPublishRequest
+  property_count: 2
+  slug: infinihash-com-policy-publish-request
+- name: RekycCompleteRequest
+  property_count: 1
+  slug: infinihash-com-rekyc-complete-request
+- name: RekycPrefill
+  property_count: 10
+  slug: infinihash-com-rekyc-prefill
+- name: RekycReviewScheduleListItem
+  property_count: 11
+  slug: infinihash-com-rekyc-review-schedule-list-item
+- name: RekycReviewSchedule
+  property_count: 10
+  slug: infinihash-com-rekyc-review-schedule
+- name: RekycStartRequest
+  property_count: 5
+  slug: infinihash-com-rekyc-start-request
+- name: RekycStarted
+  property_count: 9
+  slug: infinihash-com-rekyc-started
+- name: ResolveApiKeyReq
+  property_count: 1
+  slug: infinihash-com-resolve-api-key-req
+- name: SignoffRequest
+  property_count: 5
+  slug: infinihash-com-signoff-request
+- name: SignoffResult
+  property_count: 2
+  slug: infinihash-com-signoff-result
+- name: SignoffState
+  property_count: 4
+  slug: infinihash-com-signoff-state
 - name: SignupReq
   property_count: 4
   slug: infinihash-com-signup-req
+- name: VerifyMFAReq
+  property_count: 2
+  slug: infinihash-com-verify-mfareq
 jsonld:
 - class_count: 120
   name: Infinihash Com Context
@@ -531,21 +755,21 @@ modified: '2026-10-30'
 name: infinihash-com
 nav: Providers
 network: true
-overview: 'infinihash-com publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Admin API, Alerts API, and 52 more. Tagged areas include Company, Fintech, Cryptocurrency, Compliance, and KYC.
+overview: 'infinihash-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Account API, Admin API, Alerts API, and 52 more. Tagged areas include Company, Fintech, Cryptocurrency, Compliance, and KYC.
 
 
   The infinihash-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  infinihash-com''s developer surface includes authentication, sandbox, API reference, documentation, getting-started guide, support, pricing, and 27 more developer resources.'
+  infinihash-com''s developer surface includes authentication, sandbox, API reference, documentation, getting-started guide, support, pricing, and 33 more developer resources.'
 plans:
-- name: Infinihash Com Plans Pricing
+- name: infinihash-com Plans Pricing
   plan_count: 4
   slug: infinihash-com-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Infinihash Com Rate Limits
+  name: infinihash-com Rate Limits
   slug: infinihash-com-rate-limits
 rules:
 - authorship: generated
@@ -561,35 +785,52 @@ rules:
     warn: 3
   slug: infinihash-com-rules
 scopes:
-- name: Infinihash Com Scopes
+- name: infinihash-com Scopes
   scope_count: 0
   slug: infinihash-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.0
+  band: exemplar
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.85
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.8
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.4
+  delta: 1.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 38.6
-    discoverability: 73.2
-    operational_transparency: 15.8
+    contract_quality: 66.3
+    developer_ergonomics: 58.8
+    discoverability: 85.0
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 69.4
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -598,36 +839,36 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 53
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/infinihash-com/infinihash-com-2026-11-03T133752.png
 security:
 - kind: authentication
-  name: Infinihash Com Authentication
+  name: infinihash-com Authentication
   slug: infinihash-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Infinihash Com Domain Security
+  name: infinihash-com Domain Security
   slug: infinihash-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Infinihash Com Vulnerability Disclosure
+  name: infinihash-com Vulnerability Disclosure
   slug: infinihash-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Infinihash Com Trust Center
+  name: infinihash-com Trust Center
   slug: infinihash-com-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 1

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -212,6 +216,36 @@ common:
   title: ''
   type: Website
   url: https://www.momentum.io/
+- group: commercial
+  href: https://artifacts.apis.io/momentum/terms/momentum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/momentum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/momentum/privacy/momentum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/momentum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/momentum/compliance/momentum-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/momentum-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/momentum/eligibility/momentum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/momentum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/momentum/ai-preferences/momentum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/momentum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/momentum/data-license/momentum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/momentum-data-license.yml
 coverage:
   detail: Documentation provides API reference but no OpenAPI or other machine‑readable contract.
   evidence:
@@ -259,7 +293,7 @@ overview: 'Momentum is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The Momentum catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Momentum''s developer surface includes authentication, signup flow, pricing, engineering blog, getting-started guide, documentation, API reference, and 23 more developer resources.'
+  Momentum''s developer surface includes authentication, signup flow, pricing, engineering blog, getting-started guide, documentation, API reference, and 29 more developer resources.'
 plans:
 - name: Momentum Plans Pricing
   plan_count: 2
@@ -267,7 +301,7 @@ plans:
 - name: Momentum Price Estimates
   plan_count: 0
   slug: momentum-price-estimates
-random_paper: 18
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -282,24 +316,41 @@ rules:
     warn: 1
   slug: momentum-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.28
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 91.5
     contract_governance: 22.0
-    contract_quality: 21.9
-    developer_ergonomics: 27.4
+    contract_quality: 24.6
+    developer_ergonomics: 42.9
     discoverability: 69.6
-    operational_transparency: 15.8
-  previous_composite: 45.2
+    operational_transparency: 28.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,10 +365,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

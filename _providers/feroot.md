@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/feroot-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/feroot/terms/feroot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feroot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feroot/privacy/feroot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feroot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/feroot/compliance/feroot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/feroot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/feroot/eligibility/feroot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/feroot-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/feroot/data-license/feroot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feroot-data-license.yml
 created: '2026-07-17'
 description: Feroot Security is a Toronto-based cybersecurity company providing AI-powered client-side (browser) security and compliance automation for websites and mobile apps. Its platform gives organizations visibility into the third-party JavaScript, trackers, cookies, and data flows running in the browser, and automates compliance with PCI DSS 4.0.1 (requirements 6.4.3 script inventory and 11.6.1 tamper detection), HIPAA, GDPR, CCPA/CPRA, and 50+ global regulations. Products include DXComply (privacy compliance and consent auditing), PaymentGuard (PCI DSS 4.0.1 automation for payment pages), and DXSecure (real-time client-side script security against formjacking, Magecart, and data exfiltration). Feroot is SOC 2 Type 2 certified and a PCI Security Standards Council Associate Member. Backed by Y Combinator, True Ventures, Haystack, and Stonemill Ventures.
 image: https://www.feroot.com/wp-content/uploads/2025/11/cropped-favicon-feroot-270x270.png
@@ -107,13 +136,24 @@ network: true
 overview: 'Feroot is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Client-Side Security, Application Security, and Compliance.
 
 
-  Feroot''s developer surface includes pricing, engineering blog, and 11 more developer resources.'
-random_paper: 7
+  Feroot''s developer surface includes pricing, engineering blog, and 16 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 17.5
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.19
+      facet: regulatory
+      mean: 19.5
+      score: 11.6
+      weight: 0.15
+    base: 20.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.52
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,12 +161,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -134,7 +174,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.5
+  previous_composite: 19.5
   provenance:
     conformance: first-party
   regulatory:
@@ -142,9 +182,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

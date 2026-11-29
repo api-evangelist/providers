@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 18
   human_in_the_loop: 0
   name: Orbii Agentic Access
-  operation_count: 61
+  operation_count: 89
   slug: orbii-agentic-access
-  summary_line: 61 operations · 11 acting
+  summary_line: 89 operations · 18 acting
 api_count: 3
 apis:
 - baseURL: https://api.orbii.ai
@@ -122,78 +126,78 @@ apis:
   description: The PDFs API from Orbii — 4 operation(s) for pdfs.
   name: Orbii PD Fs API
   slug: orbii-pdfs-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.foodics.orbii.ai
+  baseurl_source: contract
   description: The Micro Loan API from Orbii — 1 operation(s) for micro loan.
   name: Orbii Micro Loan API
   slug: orbii-micro-loan-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.foodics.orbii.ai
+  baseurl_source: contract
   description: The Raw Numbers API from Orbii — 6 operation(s) for raw numbers.
   name: Orbii Raw Numbers API
   slug: orbii-raw-numbers-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Baseline Eligibility Raw API from Orbii — 1 operation(s) for rewaa baseline eligibility raw.
   name: Orbii Rewaa Baseline Eligibility Raw API
   slug: orbii-rewaa-baseline-eligibility-raw-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Business Stability And Risk Raw API from Orbii — 1 operation(s) for rewaa business stability and risk raw.
   name: Orbii Rewaa Business Stability And Risk Raw API
   slug: orbii-rewaa-business-stability-and-risk-raw-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Final Band Classification API from Orbii — 1 operation(s) for rewaa final band classification.
   name: Orbii Rewaa Final Band Classification API
   slug: orbii-rewaa-final-band-classification-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Industry And Seasonal Trends Raw API from Orbii — 1 operation(s) for rewaa industry and seasonal trends raw.
   name: Orbii Rewaa Industry And Seasonal Trends Raw API
   slug: orbii-rewaa-industry-and-seasonal-trends-raw-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa KPI Rules API from Orbii — 1 operation(s) for rewaa kpi rules.
   name: Orbii Rewaa KPI Rules API
   slug: orbii-rewaa-kpi-rules-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Loan Amounts API from Orbii — 1 operation(s) for rewaa loan amounts.
   name: Orbii Rewaa Loan Amounts API
   slug: orbii-rewaa-loan-amounts-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Payment Processing And Liquidity Raw API from Orbii — 1 operation(s) for rewaa payment processing and liquidity raw.
   name: Orbii Rewaa Payment Processing And Liquidity Raw API
   slug: orbii-rewaa-payment-processing-and-liquidity-raw-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Revenue And Sales Performance Raw API from Orbii — 1 operation(s) for rewaa revenue and sales performance raw.
   name: Orbii Rewaa Revenue And Sales Performance Raw API
   slug: orbii-rewaa-revenue-and-sales-performance-raw-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Rewaa Risk Assessment API from Orbii — 1 operation(s) for rewaa risk assessment.
   name: Orbii Rewaa Risk Assessment API
   slug: orbii-rewaa-risk-assessment-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Run Assessment API from Orbii — 1 operation(s) for run assessment.
   name: Orbii Run Assessment API
   slug: orbii-run-assessment-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.foodics.orbii.ai
+  baseurl_source: contract
   description: The Scores and Final Band Classification API from Orbii — 2 operation(s) for scores and final band classification.
   name: Orbii Scores and Final Band Classification API
   slug: orbii-scores-and-final-band-classification-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The UpdateKpiRules API from Orbii — 1 operation(s) for updatekpirules.
   name: Orbii Update Kpi Rules API
   slug: orbii-updatekpirules-api
-- baseURL: https://api.orbii.ai
-  baseurl_source: declared
+- baseURL: https://api.rewaa.orbii.ai
+  baseurl_source: contract
   description: The Zipped Csv Upload API from Orbii — 1 operation(s) for zipped csv upload.
   name: Orbii Zipped Csv Upload API
   slug: orbii-zipped-csv-upload-api
@@ -356,14 +360,14 @@ modified: '2026-07-20'
 name: Orbii
 nav: Providers
 network: true
-overview: 'Orbii publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business Category Assignment API, Categories API, Clients API, and 27 more. Tagged areas include Company, Artificial Intelligence, Lending, Credit, and Fintech.
+overview: 'Orbii publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Business Category Assignment API, Categories API, Clients API, and 27 more. Tagged areas include Company, Artificial Intelligence, Lending, Credit, and Fintech.
 
 
   The Orbii catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Orbii''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 17 more developer resources.'
-random_paper: 5
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -379,9 +383,26 @@ rules:
   slug: orbii-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 16.6
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.72
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -391,7 +412,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.2
+    contract_quality: 44.5
     developer_ergonomics: 47.0
     discoverability: 78.6
     operational_transparency: 0.0
@@ -403,7 +424,13 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 28.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,9 +446,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -12,36 +12,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: near-conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Novita Ai Agentic Access
+  name: Novita AI Agentic Access
   operation_count: 4
   slug: novita-ai-agentic-access
   summary_line: 4 operations · 3 acting
@@ -52,8 +57,23 @@ apis:
   slug: gpu
 - baseURL: https://api.novita.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openai API from Novita AI — 4 operation(s) for openai.
   name: Novita AI Openai API
+  phrasing_intents:
+  - id: getOpenaiV1Models
+    intent: List OpenAI-compatible models
+    question: Which OpenAI-compatible models can I call through Novita?
+  - id: postOpenaiV1ChatCompletions
+    intent: Get a chat completion
+    question: How do I send a chat message and get a reply back?
+  - id: postOpenaiV1Completions
+    intent: Get a text completion
+    question: Can I get a plain text completion instead of a chat reply?
+  - id: postOpenaiV1Embeddings
+    intent: Create text embeddings
+    question: How do I turn a sentence into vector embeddings?
+  phrasing_ops: 4
   slug: novita-ai-openai-api
 artifact_total: 14
 asyncapis:
@@ -191,12 +211,37 @@ common:
   title: ''
   type: Support
   url: mailto:support@novita.ai
+- group: commercial
+  href: https://artifacts.apis.io/novita-ai/terms/novita-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/novita-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/novita-ai/privacy/novita-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/novita-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/novita-ai/eligibility/novita-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/novita-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/novita-ai/ai-preferences/novita-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/novita-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/novita-ai/data-license/novita-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/novita-ai-data-license.yml
 created: '2026-05-08'
 description: Novita AI is an AI inference cloud offering serverless LLM, image, video, and audio generation APIs alongside on-demand GPU rentals and serverless GPU endpoints. Hosts open-source models with both native and OpenAI-compatible chat surfaces, plus an agent sandbox and MCP server for tool-using agents.
 finops:
 - has_sources: true
   method: derived
-  name: Novita Ai Finops
+  name: Novita AI Finops
   primary_unit: million tokens input
   service_category: ''
   slug: novita-ai-finops
@@ -214,24 +259,24 @@ modified: '2026-05-30'
 name: Novita AI
 nav: Providers
 network: true
-overview: 'Novita AI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Openai API, and 1 more. Tagged areas include Artificial Intelligence, LLM, Inference, GPU, and OpenAI-Compatible.
+overview: 'Novita AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Openai API, and 1 more. Tagged areas include Artificial Intelligence, LLM, Inference, GPU, and OpenAI-Compatible.
 
 
   The Novita AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Novita AI''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, CLI, support, and 22 more developer resources.'
+  Novita AI''s developer surface includes documentation, API reference, pricing, signup flow, engineering blog, CLI, support, and 27 more developer resources.'
 plans:
-- name: Novita Ai Plans Pricing
+- name: Novita AI Plans Pricing
   plan_count: 9
   slug: novita-ai-plans-pricing
-- name: Novita Ai Price Estimates
+- name: Novita AI Price Estimates
   plan_count: 0
   slug: novita-ai-price-estimates
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Novita Ai Rate Limits
+  name: Novita AI Rate Limits
   slug: novita-ai-rate-limits
 rules:
 - authorship: generated
@@ -248,23 +293,40 @@ rules:
   slug: novita-ai-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 52.6
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 30
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 11.4
-    contract_quality: 54.4
+    contract_quality: 56.4
     developer_ergonomics: 59.5
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 51.4
+    operational_transparency: 21.4
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     contracts:
@@ -278,9 +340,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -288,7 +350,7 @@ score:
 screenshot: https://apis.io/screenshots/novita-ai/novita-ai-2026-06-20T190520.png
 security:
 - kind: domain-security
-  name: Novita Ai Domain Security
+  name: Novita AI Domain Security
   slug: novita-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: novita-ai

@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST-based interface exposing the Kinaxis Maestro (RapidResponse) supply chain planning platform for data integration, process orchestration, and insight embedding. Enables reading and writing plannin
@@ -171,6 +175,36 @@ common:
   title: ''
   type: FinOps
   url: finops/kinaxis-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/kinaxis/terms/kinaxis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kinaxis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kinaxis/privacy/kinaxis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kinaxis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kinaxis/compliance/kinaxis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kinaxis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kinaxis/eligibility/kinaxis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kinaxis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kinaxis/ai-preferences/kinaxis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kinaxis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kinaxis/data-license/kinaxis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kinaxis-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: The RapidResponse/Maestro REST API is documented only inside the Kinaxis Knowledge Network, a Salesforce community at knowledge.kinaxis.com that renders a 376-character login shell to anonymous readers and 401s its /mcp/v1 path; no public OpenAPI, SDK or developer reference exists.
@@ -204,34 +238,45 @@ network: true
 overview: 'Kinaxis is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Supply Chain, Supply Chain Planning, Demand Sensing, Scenario Modeling, and Supply Planning.
 
 
-  Kinaxis'' developer surface includes support, signup flow, documentation, engineering blog, pricing, and 22 more developer resources.'
+  Kinaxis'' developer surface includes support, signup flow, documentation, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Kinaxis Plans Pricing
   plan_count: 1
   slug: kinaxis-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Kinaxis Rate Limits
   slug: kinaxis-rate-limits
 score:
   band: thin
-  composite: 27.5
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 32.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.97
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
-    discoverability: 80.4
-    operational_transparency: 10.5
+    discoverability: 92.9
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,16 +284,17 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.5
+  previous_composite: 34.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -9,34 +9,6 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: false
-    agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
 api_count: 1
 apis:
 - description: BNG Quotes MCP API
@@ -118,6 +90,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://bngquotes.co.uk/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/bngquotes-co-uk/terms/bngquotes-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bngquotes-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bngquotes-co-uk/privacy/bngquotes-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bngquotes-co-uk-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/bngquotes-co-uk/data-license/bngquotes-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bngquotes-co-uk-data-license.yml
 created: '2026-11-02'
 description: BNG Quotes provides detailed cost assessments for Biodiversity Net Gain (BNG) projects across the UK. The site offers guides on assessment costs, statutory requirements, exemptions, and unit market pricing, helping developers and consultants navigate the 2026 BNG regulations. It aggregates data from government sources and ecology consultants, presenting transparent quotes and methodology for both assessment fees and delivery costs.
 image: https://bngquotes.co.uk/og.png
@@ -126,51 +113,19 @@ mcp_servers:
 - description: Remote MCP server at bngquotes.co-uk requiring an API key.
   name: BNG Quotes MCP Server
   slug: bngquotes-co-uk-mcp-yml
-modified: '2026-11-02'
+modified: '2026-11-09'
 name: BNG Quotes
 nav: Providers
 network: true
-overview: BNG Quotes is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biodiversity, NetGain, United Kingdom, and Ecology.
-random_paper: 20
-score:
-  band: minimal
-  composite: 9.7
-  coverage:
-    artifact_dirs: 10
-    catalog_earned: 37.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 78.0
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 10.5
-    contract_governance: 0.0
-    contract_quality: 0.0
-    developer_ergonomics: 1.8
-    discoverability: 65.0
-    operational_transparency: 5.3
-  provenance:
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+overview: BNG Quotes is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biodiversity, Net Gain, United Kingdom, and Ecology.
+random_paper: 0
 security:
 - kind: domain-security
-  name: Bngquotes Co Uk Domain Security
+  name: BNG Quotes Domain Security
   slug: bngquotes-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bngquotes Co Uk Vulnerability Disclosure
+  name: BNG Quotes Vulnerability Disclosure
   slug: bngquotes-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -181,7 +136,7 @@ slug: bngquotes-co-uk
 tags:
 - Company
 - Biodiversity
-- NetGain
+- Net Gain
 - United Kingdom
 - Ecology
 website: https://bngquotes.co.uk/

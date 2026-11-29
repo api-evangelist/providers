@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
-  name: Drift Com Agentic Access
+  name: Drift Agentic Access
   operation_count: 41
   slug: drift-com-agentic-access
   summary_line: 41 operations · 19 acting
@@ -226,7 +230,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Drift Com Finops
+  name: Drift Finops
   primary_unit: ''
   service_category: Customer Support
   slug: drift-com-finops
@@ -244,7 +248,7 @@ integrations:
 - description: Conversation notifications, routing, and rep response from Slack channels and DMs.
   name: Slack
 json_structures:
-- name: Drift Com Structure
+- name: Drift Structure
   property_count: 0
   slug: drift-com-structure
 layout: provider
@@ -252,7 +256,7 @@ modified: '2026-09-16'
 name: Drift
 nav: Providers
 network: true
-overview: 'Drift publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, App Admin API, Contacts API, and 6 more. Tagged areas include Conversational Marketing, Chatbots, Sales, Messaging, and Customer Engagement.
+overview: 'Drift publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, App Admin API, Contacts API, and 6 more. Tagged areas include Conversational Marketing, Chatbots, Sales, Messaging, and Customer Engagement.
 
 
   The Drift catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -260,13 +264,13 @@ overview: 'Drift publishes 9 API contracts indexed on the [APIs.io](https://apis
 
   Drift''s developer surface includes authentication, documentation, developer portal, and 14 more developer resources.'
 plans:
-- name: Drift Com Plans Pricing
+- name: Drift Plans Pricing
   plan_count: 1
   slug: drift-com-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Drift Com Rate Limits
+  name: Drift Rate Limits
   slug: drift-com-rate-limits
 rules:
 - authorship: generated
@@ -283,7 +287,24 @@ rules:
   slug: drift-com-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.8
+      facet: regulatory
+      mean: 17.9
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.73
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.5
@@ -291,15 +312,15 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 43.4
+    contract_quality: 47.3
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 31.8
+    operational_transparency: 9.5
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -312,9 +333,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -322,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/drift-com/drift-com-2026-06-20T180240.png
 security:
 - kind: authentication
-  name: Drift Com Authentication
+  name: Drift Authentication
   slug: drift-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Drift Com Domain Security
+  name: Drift Domain Security
   slug: drift-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: drift-com

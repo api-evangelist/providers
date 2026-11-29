@@ -4,6 +4,6 @@ layout: provider
 name: basis-set-ventures
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 24
 slug: basis-set-ventures
 ---

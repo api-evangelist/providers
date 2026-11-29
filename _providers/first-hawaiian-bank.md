@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: First Hawaiian Bank exposes no public first-party API. Consumer-permissioned account and transaction data is available only through third-party financial data aggregators such as Plaid, which handle a
@@ -83,6 +87,21 @@ common:
   title: ''
   type: Support
   url: https://www.fhb.com/en/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/first-hawaiian-bank/terms/first-hawaiian-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/first-hawaiian-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/first-hawaiian-bank/eligibility/first-hawaiian-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/first-hawaiian-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/first-hawaiian-bank/data-license/first-hawaiian-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/first-hawaiian-bank-data-license.yml
 created: '2026-07-23'
 description: First Hawaiian Bank is Hawaii's oldest and largest financial institution, founded in 1858 and headquartered at First Hawaiian Center in Honolulu. It is a Hawaii state-chartered commercial bank and member FDIC, operating as the principal subsidiary of First Hawaiian, Inc. (NASDAQ ticker FHB), a publicly traded bank holding company. The bank serves consumer and commercial customers through roughly 57 branches in Hawaii plus locations in Guam and Saipan, offering deposit accounts, lending, wealth management, treasury/cash management, and merchant services. On the open-finance front, First Hawaiian operates no public first-party developer portal and publishes no downloadable OpenAPI/Swagger specifications; probes of developer.fhb.com, api.fhb.com, and fhb.com/en/developers returned no host or HTTP 404. Consumer-permissioned account data is reachable only through third-party aggregators (notably Plaid), not a direct bank API. No documented Financial Data Exchange (FDX) participation
   or published CFPB Section 1033 data-access posture was found as of this record. Its commercial online banking product (FHB Commercial Online, formerly OBC) is a traditional web application rather than a developer-facing API surface.
@@ -95,13 +114,24 @@ network: true
 overview: 'First Hawaiian Bank is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Hawaii, and Regional Bank.
 
 
-  First Hawaiian Bank''s developer surface includes documentation, support, and 7 more developer resources.'
+  First Hawaiian Bank''s developer surface includes documentation, support, and 10 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 12.1
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 14.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.28
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -109,7 +139,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -122,15 +152,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.1
+  previous_composite: 12.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

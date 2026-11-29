@@ -12,37 +12,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Bloomberg Aim Agentic Access
+  name: Bloomberg AIM Agentic Access
   operation_count: 48
   slug: bloomberg-aim-agentic-access
   summary_line: 48 operations · 22 acting
@@ -136,7 +141,7 @@ apis:
   description: Manage security universes for data requests
   name: Bloomberg AIM Universes API
   slug: bloomberg-aim-universes-api
-artifact_total: 328
+artifact_total: 389
 collections:
 - collection_type: postman
   name: Bloomberg Data License API (HAPI) Broker Strategies API
@@ -250,6 +255,95 @@ collections:
   name: Bloomberg HTTP API
   slug: open-bloomberg-http-api
 common:
+- group: build
+  href: https://artifacts.apis.io/bloomberg-aim/packages/bloomberg-aim-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-aim-packages.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/rules/bloomberg-aim-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-aim-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/rules/bloomberg-aim-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-aim-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/rules/bloomberg-aim-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bloomberg-aim-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/json-ld/bloomberg-http-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-http-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/json-ld/bloomberg-emsx-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-emsx-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/json-ld/bloomberg-data-license-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-data-license-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/json-ld/bloomberg-aim-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bloomberg-aim-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/vocabulary/bloomberg-aim-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bloomberg-aim-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/data-model/bloomberg-aim-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/bloomberg-aim-data-model.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/errors/bloomberg-aim-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/bloomberg-aim-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/bloomberg-aim/conformance/bloomberg-aim-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/bloomberg-aim-conformance.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-aim/well-known/bloomberg-aim-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-aim-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-aim/well-known/bloomberg-aim-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-aim-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-aim/well-known/bloomberg-aim-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-aim-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-aim/hosts/bloomberg-aim-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-aim-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-aim/vendors/bloomberg-aim-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-aim-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-aim/plans/bloomberg-aim-plans-pricing.yml
   title: ''
@@ -359,14 +453,26 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/bloomberg/blpapi-node
-- group: build
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-aim/terms/bloomberg-aim-terms-of-service.yml
   title: ''
-  type: SDKs
-  url: https://github.com/bloomberg/blpapi-python
-- group: build
+  type: UsageTerms
+  url: terms/bloomberg-aim-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-aim/eligibility/bloomberg-aim-eligibility.yml
   title: ''
-  type: SDKs
-  url: https://github.com/bloomberg/blpapi-java
+  type: Eligibility
+  url: eligibility/bloomberg-aim-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-aim/ai-preferences/bloomberg-aim-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-aim-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-aim/data-license/bloomberg-aim-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-aim-data-license.yml
 created: '2024-01-15'
 description: Bloomberg's Asset and Investment Manager (AIM) is a comprehensive buy-side solution offering global, multi-asset capabilities for portfolio management, trading, compliance, and operations. Bloomberg provides a suite of developer APIs including BLPAPI, Server API, and the Hypermedia API for programmatic access to market data, analytics, and enterprise services.
 examples:
@@ -615,7 +721,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Bloomberg Aim Finops
+  name: Bloomberg AIM Finops
   primary_unit: ''
   service_category: Buy-side OMS / IBOR
   slug: bloomberg-aim-finops
@@ -630,6 +736,183 @@ integrations:
 - .NET (blpapi-dotnet)
 - Order Management Systems
 json_schemas:
+- name: AssignTraderRequest
+  property_count: 2
+  slug: bloomberg-aim-assign-trader-request
+- name: BlpapiRequest
+  property_count: 3
+  slug: bloomberg-aim-blpapi-request
+- name: BlpapiResponse
+  property_count: 3
+  slug: bloomberg-aim-blpapi-response
+- name: CatalogCollection
+  property_count: 1
+  slug: bloomberg-aim-catalog-collection
+- name: Catalog
+  property_count: 4
+  slug: bloomberg-aim-catalog
+- name: CreateOrderAndRouteRequest
+  property_count: 26
+  slug: bloomberg-aim-create-order-and-route-request
+- name: CreateOrderAndRouteResponse
+  property_count: 3
+  slug: bloomberg-aim-create-order-and-route-response
+- name: CreateOrderRequest
+  property_count: 22
+  slug: bloomberg-aim-create-order-request
+- name: CreateOrderResponse
+  property_count: 2
+  slug: bloomberg-aim-create-order-response
+- name: CurveListRequest
+  property_count: 6
+  slug: bloomberg-aim-curve-list-request
+- name: CurveListResponse
+  property_count: 1
+  slug: bloomberg-aim-curve-list-response
+- name: DataRequest
+  property_count: 9
+  slug: bloomberg-aim-data-request
+- name: DatasetCollection
+  property_count: 1
+  slug: bloomberg-aim-dataset-collection
+- name: DistributionCollection
+  property_count: 1
+  slug: bloomberg-aim-distribution-collection
+- name: Distribution
+  property_count: 5
+  slug: bloomberg-aim-distribution
+- name: FieldCollection
+  property_count: 1
+  slug: bloomberg-aim-field-collection
+- name: FieldInfoRequest
+  property_count: 2
+  slug: bloomberg-aim-field-info-request
+- name: FieldInfoResponse
+  property_count: 1
+  slug: bloomberg-aim-field-info-response
+- name: FieldListCollection
+  property_count: 1
+  slug: bloomberg-aim-field-list-collection
+- name: FieldListCreate
+  property_count: 4
+  slug: bloomberg-aim-field-list-create
+- name: FieldList
+  property_count: 4
+  slug: bloomberg-aim-field-list
+- name: FieldSearchRequest
+  property_count: 2
+  slug: bloomberg-aim-field-search-request
+- name: FieldSearchResponse
+  property_count: 1
+  slug: bloomberg-aim-field-search-response
+- name: GetBrokerStrategiesRequest
+  property_count: 2
+  slug: bloomberg-aim-get-broker-strategies-request
+- name: GetBrokerStrategiesResponse
+  property_count: 1
+  slug: bloomberg-aim-get-broker-strategies-response
+- name: GetBrokerStrategyInfoRequest
+  property_count: 3
+  slug: bloomberg-aim-get-broker-strategy-info-request
+- name: GetBrokerStrategyInfoResponse
+  property_count: 1
+  slug: bloomberg-aim-get-broker-strategy-info-response
+- name: GetFillsRequest
+  property_count: 2
+  slug: bloomberg-aim-get-fills-request
+- name: GetFillsResponse
+  property_count: 1
+  slug: bloomberg-aim-get-fills-response
+- name: GetTeamsResponse
+  property_count: 1
+  slug: bloomberg-aim-get-teams-response
+- name: GovernmentLookupRequest
+  property_count: 3
+  slug: bloomberg-aim-government-lookup-request
+- name: GovernmentLookupResponse
+  property_count: 1
+  slug: bloomberg-aim-government-lookup-response
+- name: GroupRouteRequest
+  property_count: 8
+  slug: bloomberg-aim-group-route-request
+- name: GroupRouteResponse
+  property_count: 3
+  slug: bloomberg-aim-group-route-response
+- name: HistoricalDataRequest
+  property_count: 13
+  slug: bloomberg-aim-historical-data-request
+- name: HistoricalDataResponse
+  property_count: 1
+  slug: bloomberg-aim-historical-data-response
+- name: InstrumentListRequest
+  property_count: 4
+  slug: bloomberg-aim-instrument-list-request
+- name: InstrumentListResponse
+  property_count: 1
+  slug: bloomberg-aim-instrument-list-response
+- name: IntradayBarRequest
+  property_count: 6
+  slug: bloomberg-aim-intraday-bar-request
+- name: IntradayBarResponse
+  property_count: 1
+  slug: bloomberg-aim-intraday-bar-response
+- name: IntradayTickRequest
+  property_count: 8
+  slug: bloomberg-aim-intraday-tick-request
+- name: IntradayTickResponse
+  property_count: 1
+  slug: bloomberg-aim-intraday-tick-response
+- name: ManualFillRequest
+  property_count: 6
+  slug: bloomberg-aim-manual-fill-request
+- name: ModifyOrderRequest
+  property_count: 7
+  slug: bloomberg-aim-modify-order-request
+- name: ModifyRouteRequest
+  property_count: 9
+  slug: bloomberg-aim-modify-route-request
+- name: OperationResponse
+  property_count: 2
+  slug: bloomberg-aim-operation-response
+- name: ReferenceDataRequest
+  property_count: 5
+  slug: bloomberg-aim-reference-data-request
+- name: ReferenceDataResponse
+  property_count: 1
+  slug: bloomberg-aim-reference-data-response
+- name: ReplyCollection
+  property_count: 1
+  slug: bloomberg-aim-reply-collection
+- name: ReplyData
+  property_count: 2
+  slug: bloomberg-aim-reply-data
+- name: RequestCollection
+  property_count: 1
+  slug: bloomberg-aim-request-collection
+- name: RequestCreate
+  property_count: 8
+  slug: bloomberg-aim-request-create
+- name: RouteOrderRequest
+  property_count: 11
+  slug: bloomberg-aim-route-order-request
+- name: TriggerCollection
+  property_count: 1
+  slug: bloomberg-aim-trigger-collection
+- name: TriggerCreate
+  property_count: 6
+  slug: bloomberg-aim-trigger-create
+- name: Trigger
+  property_count: 7
+  slug: bloomberg-aim-trigger
+- name: UniverseCollection
+  property_count: 1
+  slug: bloomberg-aim-universe-collection
+- name: UniverseCreate
+  property_count: 5
+  slug: bloomberg-aim-universe-create
+- name: Universe
+  property_count: 5
+  slug: bloomberg-aim-universe
 - name: CatalogCollection
   property_count: 1
   slug: bloomberg-data-license-catalog-collection
@@ -1115,6 +1398,10 @@ json_structures:
   property_count: 1
   slug: bloomberg-http-reference-data-response-structure
 jsonld:
+- class_count: 75
+  name: Bloomberg Aim Context
+  property_count: 128
+  slug: bloomberg-aim-context
 - class_count: 0
   name: Bloomberg Data License Context
   property_count: 0
@@ -1136,21 +1423,21 @@ modified: '2026-09-16'
 name: Bloomberg AIM
 nav: Providers
 network: true
-overview: 'Bloomberg AIM publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Broker Strategies API, Catalogs API, Distributions API, and 15 more. Tagged areas include Financial Data, Market Data, Order Management, Portfolio Management, and Trading.
+overview: 'Bloomberg AIM publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Broker Strategies API, Catalogs API, Distributions API, and 15 more. Tagged areas include Financial Data, Market Data, Order Management, Portfolio Management, and Trading.
 
 
-  The Bloomberg AIM catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Bloomberg AIM catalog on APIs.io includes 5 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Bloomberg AIM''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, engineering blog, and 21 more developer resources.'
+  Bloomberg AIM''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, engineering blog, and 41 more developer resources.'
 plans:
-- name: Bloomberg Aim Plans Pricing
+- name: Bloomberg AIM Plans Pricing
   plan_count: 1
   slug: bloomberg-aim-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Bloomberg Aim Rate Limits
+  name: Bloomberg AIM Rate Limits
   slug: bloomberg-aim-rate-limits
 rules:
 - authorship: generated
@@ -1165,6 +1452,18 @@ rules:
     warn: 3
   slug: bloomberg-aim-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Bloomberg AIM API Rules
+  rule_count: 68
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 4
+  slug: bloomberg-aim-rules
+- authorship: generated
   effective_rule_count: 56
   extends:
   - spectral:oas
@@ -1177,47 +1476,71 @@ rules:
     warn: 6
   slug: bloomberg-aim-spectral-rules
 scopes:
-- name: Bloomberg Aim Scopes
+- name: Bloomberg AIM Scopes
   scope_count: 3
   slug: bloomberg-aim-scopes
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 45.0
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.6
+      score: 43.5
+      weight: 0.15
+    - against: base
+      contribution: -0.96
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.37
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 48.5
+    artifact_dirs: 38
+    catalog_earned: 68.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.5
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 2.3
   facets:
-    access_clarity: 26.3
-    contract_governance: 13.6
-    contract_quality: 57.4
-    developer_ergonomics: 63.1
-    discoverability: 62.5
-    operational_transparency: 18.4
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 75.6
+    developer_ergonomics: 53.6
+    discoverability: 73.2
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 45.0
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 17
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 43.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1225,15 +1548,15 @@ score:
 screenshot: https://apis.io/screenshots/bloomberg-aim/bloomberg-aim-2026-06-20T173406.png
 security:
 - kind: authentication
-  name: Bloomberg Aim Authentication
+  name: Bloomberg AIM Authentication
   slug: bloomberg-aim-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Bloomberg Aim Domain Security
+  name: Bloomberg AIM Domain Security
   slug: bloomberg-aim-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bloomberg Aim Vulnerability Disclosure
+  name: Bloomberg AIM Vulnerability Disclosure
   slug: bloomberg-aim-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bloomberg-aim

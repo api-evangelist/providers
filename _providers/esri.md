@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-06'
+  score: 51.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -56,8 +60,8 @@ apis:
 - description: The Esri ArcGIS Platform API is a set of REST APIs and SDKs from Esri, provider of the ArcGIS GIS suite. It enables developers to integrate Esri's mapping, geocoding, routing, and spatial analysis ser
   name: Esri ArcGIS Platform API
   slug: esri-arcgis-platform-api
-- baseURL: https://www.arcgis.com/sharing/rest
-  baseurl_source: declared
+- baseURL: https://geocode-api.arcgis.com/arcgis/rest/services
+  baseurl_source: contract
   description: The Auth API from Esri — 1 operation(s) for auth.
   name: Esri Auth API
   phrasing_intents:
@@ -170,6 +174,11 @@ collections:
   name: Esri ArcGIS Location Services API
   slug: open-esri
 common:
+- group: other
+  href: https://artifacts.apis.io/esri/capabilities/esri-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/esri-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/esri/rules/esri-rules.yml
   title: ''
@@ -429,6 +438,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.esri.com/en-us/privacy/overview
+- group: other
+  href: https://artifacts.apis.io/esri/privacy/esri-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/esri-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/esri/compliance/esri-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/esri-compliance.yml
 created: '2025-01-14'
 description: 'Esri is a global leader in geographic information system (GIS) technology, offering innovative solutions for mapping and spatial analysis. The company provides software, data, and services to help organizations make better decisions based on location intelligence. Esri''s technology is used across a wide range of industries, including government, natural resources, utilities, and public safety. NOTE: This repository is an alias for the canonical Esri ArcGIS profile maintained at api-evangelist/esri-arcgis, which contains the full set of API definitions, OpenAPI artifacts, and developer resources.'
 finops:
@@ -485,13 +504,13 @@ modified: '2026-09-07'
 name: Esri
 nav: Providers
 network: true
-overview: 'Esri publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Geocoding API, Routing API, and 8 more. Tagged areas include Geographic, Geospatial, GIS, Location, and Mapping.
+overview: 'Esri publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Geocoding API, Routing API, and 8 more. Tagged areas include Geographic, Geospatial, GIS, Location, and Mapping.
 
 
   The Esri catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Esri''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 49 more developer resources.'
+  Esri''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 52 more developer resources.'
 plans:
 - name: Esri Plans Pricing
   plan_count: 35
@@ -499,7 +518,7 @@ plans:
 - name: Esri Price Estimates
   plan_count: 0
   slug: esri-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 6
   name: Esri Rate Limits
@@ -524,28 +543,51 @@ scopes:
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
   band: exemplar
-  composite: 77.8
+  composite: 75.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.41
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 47
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 69.8
+    contract_quality: 71.5
     developer_ergonomics: 68.5
     discoverability: 76.7
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 75.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -562,8 +604,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -588,11 +630,11 @@ security:
   summary_line: FedRAMP Moderate, ISO/IEC 27001:2022, SOC 2, GDPR, EU-U.S. Data Privacy Framework, CCPA / CPRA
 skill_count: 3
 skills:
-- name: Call the Esri ArcGIS Location Services MCP server
+- name: call-the-esri-arcgis-location-services-mcp-server
   slug: esri-call-the-mcp-server
-- name: Geocode an address with ArcGIS
+- name: geocode-an-address-with-arcgis
   slug: esri-geocode-an-address
-- name: Solve a route with ArcGIS
+- name: solve-a-route-with-arcgis
   slug: esri-solve-a-route
 slug: esri
 tags:

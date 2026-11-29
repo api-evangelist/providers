@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The ROR REST API provides programmatic access to the Research Organization Registry, enabling users to retrieve, search, filter, and match organization records by name, identifier, affiliation text, o
@@ -115,7 +119,7 @@ description: ROR (Research Organization Registry) is a global, community-led, cu
 finops:
 - has_sources: false
   method: generated
-  name: Ror Finops
+  name: ROR Finops
   primary_unit: ''
   service_category: ''
   slug: ror-finops
@@ -139,17 +143,28 @@ overview: 'ROR is listed with 1 API on the [APIs.io](https://apis.io/) network: 
 
   ROR''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Ror Plans Pricing
+- name: ROR Plans Pricing
   plan_count: 2
   slug: ror-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 4
-  name: Ror Rate Limits
+  name: ROR Rate Limits
   slug: ror-rate-limits
 score:
   band: thin
-  composite: 26.2
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.02
+      facet: regulatory
+      mean: 18.4
+      score: 4.9
+      weight: 0.15
+    base: 28.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.29
   coverage:
     artifact_dirs: 9
     catalog_earned: 53.0
@@ -157,23 +172,24 @@ score:
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 38.7
+    contract_quality: 46.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 42.1
-  previous_composite: 25.2
+    operational_transparency: 40.5
+  previous_composite: 26.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,7 +198,7 @@ score:
 screenshot: https://apis.io/screenshots/ror/ror-2026-06-20T193222.png
 security:
 - kind: domain-security
-  name: Ror Domain Security
+  name: ROR Domain Security
   slug: ror-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ror

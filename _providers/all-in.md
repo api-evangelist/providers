@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-native commerce surface on the All In Food Shopify storefront: a UCP merchant profile, a hosted MCP endpoint for catalog/cart/checkout, Customer Account OIDC, and a canonical agents.md instructi'
@@ -89,6 +93,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/all-in-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/all-in/terms/all-in-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/all-in-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/all-in/privacy/all-in-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/all-in-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/all-in/eligibility/all-in-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/all-in-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/all-in/ai-preferences/all-in-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/all-in-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/all-in/data-license/all-in-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/all-in-data-license.yml
 created: '2026-07-17'
 description: 'All In Food makes organic, gluten-free nut & seed snack bars on a social-impact model — every bar purchased helps fund local nutritious-food-access initiatives such as food banks, community gardens, and meal programs across the U.S. The company is backed by Obvious Ventures (a reported $4M raise) and sells through Sprouts and Starbucks as well as its own online store. While All In is a consumer-packaged-goods brand rather than a developer platform, its Shopify storefront exposes a genuine agent-native commerce surface: a canonical agents.md document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, a live hosted MCP endpoint at /api/ucp/mcp for agent-driven catalog search, cart, checkout and fulfillment, and Shopify Customer Account OpenID Connect for buyer identity. Checkout always requires explicit human buyer approval on payment.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/all-in.png
@@ -104,8 +133,8 @@ network: true
 overview: 'All In is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, Snacks, Nutrition, and Consumer Packaged Goods.
 
 
-  All In''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 21
+  All In''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 1
 scopes:
 - name: All In Scopes
   scope_count: 4
@@ -113,9 +142,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 20.9
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 20.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.13
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -123,13 +163,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 63.3
     operational_transparency: 0.0
-  previous_composite: 20.9
+  previous_composite: 22.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -139,9 +179,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

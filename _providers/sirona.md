@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -105,6 +109,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sirona-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sirona/privacy/sirona-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sirona-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sirona/compliance/sirona-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sirona-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/sirona/eligibility/sirona-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sirona-eligibility.yml
 created: '2026-07-17'
 description: Sirona Medical builds RadOS, the Radiology Operating System — a cloud-native platform that replaces the fragmented legacy radiology IT stack (separate PACS, reporter, diagnostic viewer, and worklist) with one integrated, browser-based system for radiologists and radiology practices. The platform unifies DICOM imaging, structured reports, worklist state, clinical context, and live events behind a single data layer, adds platform AI (auto-impressions, hanging protocols, quality assist, and orchestration of third-party FDA-cleared algorithms), and integrates via managed DICOM, HL7, and FHIR. It is an FDA Class I device platform, SOC 2 Type II certified for six consecutive years, and HIPAA compliant. A public developer surface (the RadOS/Amplify SDK plus a GraphQL API) is announced as on the roadmap; no shipped public API exists yet. Backed by 8vc.
 image: https://sironamedical.com/og?title=Sirona%20Medical
@@ -116,17 +135,28 @@ network: true
 overview: 'Sirona Medical is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Imaging, Radiology, and PACS.
 
 
-  Sirona Medical''s developer surface includes engineering blog, pricing, signup flow, support, and 11 more developer resources.'
+  Sirona Medical''s developer surface includes engineering blog, pricing, signup flow, support, and 14 more developer resources.'
 plans:
-- name: Sirona Plans Pricing
+- name: Sirona Medical Plans Pricing
   plan_count: 0
   slug: sirona-plans-pricing
-random_paper: 4
+random_paper: 2
 score:
   band: emerging
-  composite: 25.2
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.05
+      facet: regulatory
+      mean: 12.1
+      score: 19.1
+      weight: 0.15
+    base: 23.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.66
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,13 +164,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 25.2
+    operational_transparency: 4.8
+  previous_composite: 24.7
   provenance:
     conformance: first-party
   regulatory:
@@ -152,9 +182,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +193,11 @@ score:
 screenshot: https://apis.io/screenshots/sirona/sirona-2026-09-02T155650.png
 security:
 - kind: domain-security
-  name: Sirona Domain Security
+  name: Sirona Medical Domain Security
   slug: sirona-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Sirona Trust Center
+  name: Sirona Medical Trust Center
   slug: sirona-trust-center
   summary_line: FDA Class I, SOC 2 Type II, HIPAA
 slug: sirona

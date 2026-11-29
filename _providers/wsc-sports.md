@@ -19,27 +19,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-06'
+  score: 61.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://blazefeed.clipro.tv
@@ -206,16 +210,41 @@ common:
   title: ''
   type: Examples
   url: examples/wsc-sports-trending-recommendations.json
+- group: commercial
+  href: https://artifacts.apis.io/wsc-sports/terms/wsc-sports-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wsc-sports-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wsc-sports/privacy/wsc-sports-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wsc-sports-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wsc-sports/eligibility/wsc-sports-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wsc-sports-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wsc-sports/ai-preferences/wsc-sports-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wsc-sports-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wsc-sports/data-license/wsc-sports-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wsc-sports-data-license.yml
 created: '2026-09-04'
 description: 'WSC Sports Technologies is an Israeli sports-technology company whose AI platform automatically watches live sports broadcasts, identifies the moments that matter, and generates personalized short-form video — highlights, Stories and Moments — for leagues, broadcasters and rights holders. The developer surface is the Experiences product: a mobile-first embeddable SDK for iOS, Android, Web, React Native and Flutter that renders Stories, Moments and Videos inside a customer app, backed by the Arena CMS and the server-side Blaze Feed API, a read-only REST content-catalog and trending-recommendations API published as OpenAPI 3.0.1 at blazefeed.clipro.tv, complemented by outbound content-change webhooks and a public remote MCP server for AI coding assistants.'
 examples:
 - key_count: 5
-  name: Wsc Sports Trending Recommendations
+  name: WSC Sports Trending Recommendations
   slug: wsc-sports-trending-recommendations
 finops:
 - has_sources: true
   method: derived
-  name: Wsc Sports Finops
+  name: WSC Sports Finops
   primary_unit: ''
   service_category: ''
   slug: wsc-sports-finops
@@ -230,21 +259,21 @@ modified: '2026-10-06'
 name: WSC Sports
 nav: Providers
 network: true
-overview: 'WSC Sports publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Feed API. Tagged areas include Company, Sports, Video, Media, and Artificial Intelligence.
+overview: 'WSC Sports publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Feed API. Tagged areas include Company, Sports, Video, Media, and Artificial Intelligence.
 
 
   The WSC Sports catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  WSC Sports'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 26 more developer resources.'
+  WSC Sports'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, changelog, and 31 more developer resources.'
 plans:
-- name: Wsc Sports Plans Pricing
+- name: WSC Sports Plans Pricing
   plan_count: 0
   slug: wsc-sports-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Wsc Sports Rate Limits
+  name: WSC Sports Rate Limits
   slug: wsc-sports-rate-limits
 rules:
 - authorship: generated
@@ -261,28 +290,39 @@ rules:
   slug: wsc-sports-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 49.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.68
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 54.4
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 44.0
+  previous_composite: 49.7
   provenance:
     conformance: derived
     contracts:
@@ -297,9 +337,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -308,11 +348,11 @@ score:
 screenshot: https://apis.io/screenshots/wsc-sports/wsc-sports-2026-10-11T195219.png
 security:
 - kind: authentication
-  name: Wsc Sports Authentication
+  name: WSC Sports Authentication
   slug: wsc-sports-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Wsc Sports Domain Security
+  name: WSC Sports Domain Security
   slug: wsc-sports-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

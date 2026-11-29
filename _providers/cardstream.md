@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Hosted Payment Pages (HPP) integration. The merchant's browser POSTs a URL-encoded request to the Gateway, which collects and processes the cardholder's payment details on a Cardstream-hosted page (li
@@ -198,6 +202,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cardstream-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cardstream/privacy/cardstream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cardstream-privacy-policy.yml
 created: '2026-07-24'
 description: Cardstream is an independent United Kingdom payment gateway providing a white-label payment platform that banks, PSPs, ISOs, acquirers and software companies resell under their own brand. It connects merchants to card schemes (Visa, Mastercard), digital wallets and 150+ Alternative Payment Methods from a single integration, with PCI DSS Level 1 processing, tokenisation, recurring billing, 3-D Secure 2 authentication, risk and fraud checking, and dynamic currency conversion. Its developer surface is a mature form-post gateway API exposed through three integration methods — Hosted (Hosted Payment Pages and Hosted Payment Fields), Direct (server-to-server), and Batch — documented in a public GitBook integration guide and supported by SDKs for PHP, Java, Node.js, Go, Ruby, C#, iOS and Android plus e-commerce modules. Requests are HTTP POST with application/x-www-form-urlencoded fields authenticated by merchantID plus optional password, HMAC message signing and IP allow-listing;
   the gateway does not publish a downloadable OpenAPI/Swagger definition or a JSON/REST surface.
@@ -213,13 +222,24 @@ overview: 'Cardstream is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Cardstream catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cardstream''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, sandbox, and 24 more developer resources.'
-random_paper: 6
+  Cardstream''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, changelog, sandbox, and 25 more developer resources.'
+random_paper: 22
 score:
   band: developing
-  composite: 47.0
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    base: 45.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.93
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -227,12 +247,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 78.6
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -241,7 +261,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.0
+  previous_composite: 46.9
   provenance:
     conformance: first-party
   regulatory:
@@ -253,9 +273,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.6
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 49
-  human_in_the_loop: 1
+- acting_count: 48
+  human_in_the_loop: 0
   name: Adobe Analytics Agentic Access
   operation_count: 103
   slug: adobe-analytics-agentic-access
-  summary_line: 103 operations · 49 acting · 1 human-in-the-loop
+  summary_line: 103 operations · 48 acting
 api_count: 11
 apis:
 - description: The Livestream API is a reporting feature in Adobe Analytics that allows clients to receive traffic data processed by Adobe Analytics in real time. Hits are streamed to the client on a hit-by-hit basi
@@ -1393,7 +1397,7 @@ modified: '2026-09-16'
 name: Adobe Analytics
 nav: Providers
 network: true
-overview: 'Adobe Analytics publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Livestream API, Annotations API, Calculated Metrics API, and 28 more. Tagged areas include Adobe, Analytics, Business Intelligence, Customer Intelligence, and Digital Marketing.
+overview: 'Adobe Analytics publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Livestream API, Annotations API, Calculated Metrics API, and 28 more. Tagged areas include Adobe, Analytics, Business Intelligence, Customer Intelligence, and Digital Marketing.
 
 
   The Adobe Analytics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
@@ -1404,7 +1408,7 @@ plans:
 - name: Adobe Analytics Plans Pricing
   plan_count: 3
   slug: adobe-analytics-plans-pricing
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Adobe Analytics Rate Limits
@@ -1450,10 +1454,32 @@ scopes:
   slug: adobe-analytics-scopes
   summary_line: 3 scopes
 score:
-  band: exemplar
-  composite: 67.6
+  band: strong
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -1.72
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 57.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.28
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 63.0
     catalog_earned_first_party: 8.0
     catalog_gap: 52.0
@@ -1461,12 +1487,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 61.7
+    contract_quality: 61.9
     developer_ergonomics: 66.7
     discoverability: 71.7
-    operational_transparency: 65.8
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1475,7 +1501,7 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 67.6
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1492,8 +1518,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

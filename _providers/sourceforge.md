@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Sourceforge Agentic Access
+  name: SourceForge Agentic Access
   operation_count: 28
   slug: sourceforge-agentic-access
   summary_line: 28 operations · 12 acting
@@ -234,12 +239,12 @@ created: '2026-03-16'
 description: SourceForge is a web-based platform for hosting, managing, and distributing open source software projects. Built on the Apache Allura platform, SourceForge provides project management tools including wiki, issue tracking, discussion forums, blogs, file releases, code repositories (Git, SVN, Mercurial), and a REST API for programmatic access to all project resources.
 examples:
 - key_count: 2
-  name: Sourceforge List Tickets Example
+  name: SourceForge List Tickets Example
   slug: sourceforge-list-tickets-example
 finops:
 - has_sources: false
   method: generated
-  name: Sourceforge Finops
+  name: SourceForge Finops
   primary_unit: request
   service_category: API
   slug: sourceforge-finops
@@ -253,7 +258,7 @@ json_schemas:
   property_count: 9
   slug: sourceforge-ticket
 json_structures:
-- name: Sourceforge Ticket Structure
+- name: SourceForge Ticket Structure
   property_count: 0
   slug: sourceforge-ticket-structure
 jsonld:
@@ -270,7 +275,7 @@ modified: '2026-05-19'
 name: SourceForge
 nav: Providers
 network: true
-overview: 'SourceForge publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Blog API, Discussion API, and 4 more. Tagged areas include Open Source, Developer Tools, Project Management, Code Hosting, and Collaboration.
+overview: 'SourceForge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Admin API, Blog API, Discussion API, and 4 more. Tagged areas include Open Source, Developer Tools, Project Management, Code Hosting, and Collaboration.
 
 
   The SourceForge catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -278,13 +283,13 @@ overview: 'SourceForge publishes 7 API contracts indexed on the [APIs.io](https:
 
   SourceForge''s developer surface includes authentication, developer portal, documentation, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Sourceforge Plans Pricing
+- name: SourceForge Plans Pricing
   plan_count: 3
   slug: sourceforge-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Sourceforge Rate Limits
+  name: SourceForge Rate Limits
   slug: sourceforge-rate-limits
 rules:
 - authorship: generated
@@ -312,9 +317,26 @@ rules:
   slug: sourceforge-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.8
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -322,13 +344,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 57.6
+    contract_quality: 62.7
     developer_ergonomics: 46.4
     discoverability: 66.7
-    operational_transparency: 39.5
-  previous_composite: 41.3
+    operational_transparency: 35.7
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     contracts:
@@ -343,8 +365,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -352,15 +374,15 @@ score:
 screenshot: https://apis.io/screenshots/sourceforge/sourceforge-2026-06-20T194221.png
 security:
 - kind: authentication
-  name: Sourceforge Authentication
+  name: SourceForge Authentication
   slug: sourceforge-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Sourceforge Domain Security
+  name: SourceForge Domain Security
   slug: sourceforge-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sourceforge Vulnerability Disclosure
+  name: SourceForge Vulnerability Disclosure
   slug: sourceforge-vulnerability-disclosure
   summary_line: no policy recorded
 slug: sourceforge

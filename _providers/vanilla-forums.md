@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://open.vanillaforums.com/api/v2
@@ -90,6 +94,7 @@ apis:
   slug: vanilla-forums-calls-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Categories API from Vanilla Forums — 6 operation(s) for categories.
   name: Vanilla Forums Categories API
   slug: vanilla-forums-categories-api
@@ -100,11 +105,13 @@ apis:
   slug: vanilla-forums-collections-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Comments API from Vanilla Forums — 6 operation(s) for comments.
   name: Vanilla Forums Comments API
   slug: vanilla-forums-comments-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Config API from Vanilla Forums — 1 operation(s) for config.
   name: Vanilla Forums Config API
   slug: vanilla-forums-config-api
@@ -120,11 +127,13 @@ apis:
   slug: vanilla-forums-dashboard-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discussion Statuses API from Vanilla Forums — 3 operation(s) for discussion statuses.
   name: Vanilla Forums Discussion Statuses API
   slug: vanilla-forums-discussion-statuses-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discussions API from Vanilla Forums — 28 operation(s) for discussions.
   name: Vanilla Forums Discussions API
   slug: vanilla-forums-discussions-api
@@ -150,11 +159,13 @@ apis:
   slug: vanilla-forums-exports-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Features API from Vanilla Forums — 2 operation(s) for features.
   name: Vanilla Forums Features API
   slug: vanilla-forums-features-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Icons API from Vanilla Forums — 6 operation(s) for icons.
   name: Vanilla Forums Icons API
   slug: vanilla-forums-icons-api
@@ -165,6 +176,7 @@ apis:
   slug: vanilla-forums-job-queue-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Locales API from Vanilla Forums — 2 operation(s) for locales.
   name: Vanilla Forums Locales API
   slug: vanilla-forums-locales-api
@@ -190,6 +202,7 @@ apis:
   slug: vanilla-forums-notifications-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Polls API from Vanilla Forums — 4 operation(s) for polls.
   name: Vanilla Forums Polls API
   slug: vanilla-forums-polls-api
@@ -205,11 +218,13 @@ apis:
   slug: vanilla-forums-product-messages-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Profile Fields API from Vanilla Forums — 3 operation(s) for profile fields.
   name: Vanilla Forums Profile Fields API
   slug: vanilla-forums-profile-fields-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Ranks API from Vanilla Forums — 3 operation(s) for ranks.
   name: Vanilla Forums Ranks API
   slug: vanilla-forums-ranks-api
@@ -245,11 +260,13 @@ apis:
   slug: vanilla-forums-roles-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rules API from Vanilla Forums — 2 operation(s) for rules.
   name: Vanilla Forums Rules API
   slug: vanilla-forums-rules-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from Vanilla Forums — 1 operation(s) for search.
   name: Vanilla Forums Search API
   slug: vanilla-forums-search-api
@@ -275,16 +292,19 @@ apis:
   slug: vanilla-forums-statuses-deprecated-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Tags API from Vanilla Forums — 4 operation(s) for tags.
   name: Vanilla Forums Tags API
   slug: vanilla-forums-tags-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 7
   description: The Theme Assets API from Vanilla Forums — 12 operation(s) for theme assets.
   name: Vanilla Forums Theme Assets API
   slug: vanilla-forums-theme-assets-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Themes API from Vanilla Forums — 5 operation(s) for themes.
   name: Vanilla Forums Themes API
   slug: vanilla-forums-themes-api
@@ -310,11 +330,13 @@ apis:
   slug: vanilla-forums-user-notes-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Users API from Vanilla Forums — 16 operation(s) for users.
   name: Vanilla Forums Users API
   slug: vanilla-forums-users-api
 - baseURL: https://open.vanillaforums.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Widgets API from Vanilla Forums — 2 operation(s) for widgets.
   name: Vanilla Forums Widgets API
   slug: vanilla-forums-widgets-api
@@ -660,6 +682,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/vanilla-forums/privacy/vanilla-forums-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vanilla-forums-privacy-policy.yml
 created: '2026-07-17'
 description: Vanilla Forums is the cloud community-forum platform now sold as Higher Logic Vanilla, powering B2B/B2C customer communities and association member communities. Every Vanilla community serves a REST API (API v2) at /api/v2 with a per-site OpenAPI 3 description, personal-access-token and JWT bearer authentication, short-lived cacheable role tokens, webhooks with HMAC-signed deliveries, CSV export, and an official MCP server (launched May 2026) that connects AI tools like ChatGPT, Claude, and Cursor to live community data. Originally a Techstars-backed open source project, Vanilla was acquired by Higher Logic in 2021.
 finops:
@@ -680,18 +707,18 @@ modified: '2026-07-21'
 name: Vanilla Forums
 nav: Providers
 network: true
-overview: 'Vanilla Forums publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Processing Preferences API, AI Settings API, Analytics API, and 54 more. Tagged areas include Community, Forums, Community Management, Webhook, and Customer Experience.
+overview: 'Vanilla Forums publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including AI Processing Preferences API, AI Settings API, Analytics API, and 54 more. Tagged areas include Community, Forums, Community Management, Webhook, and Customer Experience.
 
 
   The Vanilla Forums catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vanilla Forums'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 26 more developer resources.'
+  Vanilla Forums'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
 plans:
 - name: Vanilla Forums Plans Pricing
   plan_count: 3
   slug: vanilla-forums-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Vanilla Forums Rate Limits
@@ -711,9 +738,26 @@ rules:
   slug: vanilla-forums-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.51
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -721,18 +765,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 50.0
+    contract_quality: 50.6
     developer_ergonomics: 56.5
     discoverability: 71.7
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.6
+  previous_composite: 57.5
   provenance:
     conformance: derived
     contracts:
@@ -747,9 +791,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

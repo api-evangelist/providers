@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -156,17 +160,28 @@ overview: 'DAZN is profiled on the [APIs.io](https://apis.io/) network. Tagged a
 
   DAZN''s developer surface includes engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Dazn Plans Pricing
+- name: DAZN Plans Pricing
   plan_count: 0
   slug: dazn-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Dazn Rate Limits
+  name: DAZN Rate Limits
   slug: dazn-rate-limits
 score:
   band: minimal
-  composite: 9.1
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 9.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.27
   coverage:
     artifact_dirs: 13
     catalog_earned: 27.0
@@ -181,7 +196,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -190,7 +205,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 9.1
+  previous_composite: 9.3
   provenance:
     conformance: first-party
   regulatory:
@@ -199,8 +214,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,11 +224,11 @@ score:
 screenshot: https://apis.io/screenshots/dazn/dazn-2026-09-02T145225.png
 security:
 - kind: domain-security
-  name: Dazn Domain Security
+  name: DAZN Domain Security
   slug: dazn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dazn Vulnerability Disclosure
+  name: DAZN Vulnerability Disclosure
   slug: dazn-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: dazn

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -123,6 +127,7 @@ apis:
   slug: blockfrost-cardano-utilities-api
 - baseURL: https://cardano-mainnet.blockfrost.io/api/v0
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from Blockfrost — 3 operation(s) for health.
   name: Blockfrost Health API
   slug: blockfrost-health-api
@@ -374,6 +379,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/blockfrost-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/blockfrost/terms/blockfrost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blockfrost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blockfrost/privacy/blockfrost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blockfrost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blockfrost/eligibility/blockfrost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blockfrost-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blockfrost/ai-preferences/blockfrost-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blockfrost-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blockfrost/data-license/blockfrost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blockfrost-data-license.yml
 created: '2024-09-27'
 description: Blockfrost is a RESTful API service providing access to the Cardano blockchain and its ecosystem. It serves as an infrastructure layer for developers building dApps, wallets, NFT platforms, DeFi protocols, and analytics tools on Cardano. Blockfrost provides endpoints for querying blocks, transactions, accounts, addresses, native assets, epochs, governance data, and IPFS storage, supporting both mainnet and testnet networks.
 examples:
@@ -602,13 +632,13 @@ modified: '2026-10-06'
 name: Blockfrost
 nav: Providers
 network: true
-overview: 'Blockfrost publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cardano » Accounts API, Cardano » Addresses API, Cardano » Assets API, and 17 more. Tagged areas include Blockchain, Cardano, Cryptocurrency, DApps, and NFT.
+overview: 'Blockfrost publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Cardano » Accounts API, Cardano » Addresses API, Cardano » Assets API, and 17 more. Tagged areas include Blockchain, Cardano, Cryptocurrency, DApps, and NFT.
 
 
   The Blockfrost catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Blockfrost''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 18 more developer resources.'
+  Blockfrost''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 23 more developer resources.'
 plans:
 - name: Blockfrost Plans Pricing
   plan_count: 4
@@ -616,7 +646,7 @@ plans:
 - name: Blockfrost Price Estimates
   plan_count: 0
   slug: blockfrost-price-estimates
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 5
   name: Blockfrost Rate Limits
@@ -646,24 +676,41 @@ rules:
     warn: 19
   slug: blockfrost-spectral-rules
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.88
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 72.4
+    access_clarity: 78.7
     contract_governance: 27.3
-    contract_quality: 63.9
+    contract_quality: 70.6
     developer_ergonomics: 46.4
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 51.4
+    operational_transparency: 26.2
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     contracts:
@@ -676,9 +723,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

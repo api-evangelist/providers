@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Agent-facing commerce surface of the BloomThis Shopify store — a hosted UCP MCP endpoint for search-to-buyer-approved-checkout, the Shopify Customer Account OIDC/OAuth API, and the read-only storefron
@@ -107,6 +111,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bloomthis-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomthis/terms/bloomthis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomthis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomthis/privacy/bloomthis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bloomthis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bloomthis/eligibility/bloomthis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomthis-eligibility.yml
 created: '2026-07-17'
 description: 'BloomThis is a Malaysian online florist and gifting brand (backed by 500 Global) offering fresh flower boxes, hand-tied bouquets, and weekly fresh-flower subscriptions, with a free personalised card and photo on every order and free same-day delivery across Kuala Lumpur, Selangor, Kedah, Penang, Negeri Sembilan, and Johor Bahru. Its Shopify storefront natively exposes an agent-commerce surface via the Universal Commerce Protocol (UCP): a hosted MCP endpoint at /api/ucp/mcp, an OpenID Connect / OAuth Customer Account API, and published /llms.txt and /agents.md instructions that let AI shopping agents search the catalog, build a cart, and run a buyer-approved checkout.'
 image: https://bloomthis.co/cdn/shop/files/bloomthis-home-desktop_72fd684e-14fb-4cff-a9ac-c10a9e971094.jpg?v=1781515992&width=2048
@@ -122,18 +141,29 @@ network: true
 overview: 'BloomThis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Flowers, Gifting, E-Commerce, and Retail.
 
 
-  BloomThis'' developer surface includes engineering blog, authentication, and 11 more developer resources.'
-random_paper: 17
+  BloomThis'' developer surface includes engineering blog, authentication, and 14 more developer resources.'
+random_paper: 15
 scopes:
-- name: Bloomthis Scopes
+- name: BloomThis Scopes
   scope_count: 4
   slug: bloomthis-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 19.2
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 17.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.61
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -141,7 +171,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.1
@@ -154,7 +184,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 19.2
+  previous_composite: 19.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -164,9 +194,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,11 +205,11 @@ score:
 screenshot: https://apis.io/screenshots/bloomthis/bloomthis-2026-08-07T162638.png
 security:
 - kind: authentication
-  name: Bloomthis Authentication
+  name: BloomThis Authentication
   slug: bloomthis-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Bloomthis Domain Security
+  name: BloomThis Domain Security
   slug: bloomthis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

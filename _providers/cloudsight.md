@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cloudsight Agentic Access
+  name: CloudSight Agentic Access
   operation_count: 3
   slug: cloudsight-agentic-access
   summary_line: 3 operations · 2 acting
@@ -176,6 +180,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cloudsight-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cloudsight/terms/cloudsight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudsight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudsight/privacy/cloudsight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudsight-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudsight/ai-preferences/cloudsight-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudsight-ai-preferences.yml
 created: '2026-08-09'
 description: CloudSight Inc. is a computer-vision company that sells general-purpose image understanding as a single, simple REST API. A client POSTs an image — as a multipart upload, a base64 data URI, or a remote image URL — and receives a token; polling that token returns a natural-language caption describing what is in the picture, together with skip reasons (blurry, dark, bright, offensive, unsure) and content flags (adult) when the image cannot be described. The company grew out of the CamFind visual-search app, also ships an on-device SDK, and lists a whole-scene recognition model on Google Cloud Marketplace. The public API contract is published as an API Blueprint on Apiary and is backed by first-party client libraries for Ruby, Python, Go, Elixir and Objective-C.
 image: https://cloudsight.ai/static/img/favicons/apple-touch-icon.png
@@ -190,8 +209,8 @@ overview: 'CloudSight publishes 1 API contract indexed on the [APIs.io](https://
   The CloudSight catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CloudSight''s developer surface includes engineering blog, documentation, support, authentication, code examples, changelog, sandbox, and 18 more developer resources.'
-random_paper: 22
+  CloudSight''s developer surface includes engineering blog, documentation, support, authentication, code examples, changelog, sandbox, and 21 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -207,9 +226,26 @@ rules:
   slug: cloudsight-rules
 score:
   band: thin
-  composite: 32.4
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.32
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -217,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 54.1
+    contract_quality: 61.0
     developer_ergonomics: 35.1
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 32.4
+    operational_transparency: 19.0
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -239,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -249,11 +285,11 @@ score:
 screenshot: https://apis.io/screenshots/cloudsight/cloudsight-2026-08-17T080822.png
 security:
 - kind: authentication
-  name: Cloudsight Authentication
+  name: CloudSight Authentication
   slug: cloudsight-authentication
   summary_line: apiKey/oauth1 · 2 schemes
 - kind: domain-security
-  name: Cloudsight Domain Security
+  name: CloudSight Domain Security
   slug: cloudsight-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

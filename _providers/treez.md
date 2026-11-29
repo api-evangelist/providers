@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Live, anonymous, remote MCP endpoint served on Treez's own developer-documentation host. The ReadMe-generated documentation server - initialize returns serverInfo "Treez API Documentation" 3.1.0 and t
@@ -51,28 +55,28 @@ apis:
   description: The Attachment API from Treez — 1 operation(s) for attachment.
   name: Treez Attachment API
   slug: treez-attachment-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Attribute API from Treez — 1 operation(s) for attribute.
   name: Treez Attribute API
   slug: treez-attribute-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Attributecategory API from Treez — 1 operation(s) for attributecategory.
   name: Treez Attributecategory API
   slug: treez-attributecategory-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Brand API from Treez — 1 operation(s) for brand.
   name: Treez Brand API
   slug: treez-brand-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/collection
+  baseurl_source: contract
   description: The Collections API from Treez — 2 operation(s) for collections.
   name: Treez Collections API
   slug: treez-collections-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Custom Subcategory API from Treez — 1 operation(s) for custom subcategory.
   name: Treez Custom Subcategory API
   slug: treez-custom-subcategory-api
@@ -81,8 +85,8 @@ apis:
   description: The Customer API from Treez — 14 operation(s) for customer.
   name: Treez Customer API
   slug: treez-customer-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/discount
+  baseurl_source: contract
   description: The Discount API from Treez — 3 operation(s) for discount.
   name: Treez Discount API
   slug: treez-discount-api
@@ -91,8 +95,8 @@ apis:
   description: The Distributor API from Treez — 3 operation(s) for distributor.
   name: Treez Distributor API
   slug: treez-distributor-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Entity Price API from Treez — 1 operation(s) for entity price.
   name: Treez Entity Price API
   slug: treez-entity-price-api
@@ -101,8 +105,8 @@ apis:
   description: The Group API from Treez — 2 operation(s) for group.
   name: Treez Group API
   slug: treez-group-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The ImageDetail API from Treez — 1 operation(s) for imagedetail.
   name: Treez Image Detail API
   slug: treez-imagedetail-api
@@ -116,8 +120,8 @@ apis:
   description: The Invoice API from Treez — 10 operation(s) for invoice.
   name: Treez Invoice API
   slug: treez-invoice-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service
+  baseurl_source: contract
   description: The Jwt Validation API from Treez — 1 operation(s) for jwt validation.
   name: Treez Jwt Validation API
   slug: treez-jwt-validation-api
@@ -126,13 +130,13 @@ apis:
   description: The Location API from Treez — 1 operation(s) for location.
   name: Treez Location API
   slug: treez-location-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/discount
+  baseurl_source: contract
   description: The New Endpoint API from Treez — 1 operation(s) for new endpoint.
   name: Treez New Endpoint API
   slug: treez-new-endpoint-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Organization Entity API from Treez — 1 operation(s) for organization entity.
   name: Treez Organization Entity API
   slug: treez-organization-entity-api
@@ -141,38 +145,38 @@ apis:
   description: The Packages API from Treez — 1 operation(s) for packages.
   name: Treez Packages API
   slug: treez-packages-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api.treez.io/v2.0/dispensary
+  baseurl_source: contract
   description: The Product_API API from Treez — 7 operation(s) for product_api.
   name: Treez Product API
   slug: treez-product-api-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Product API from Treez — 9 operation(s) for product.
   name: Treez Product API
   slug: treez-product-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Product Category API from Treez — 1 operation(s) for product category.
   name: Treez Product Category API
   slug: treez-product-category-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Product Subcategory API from Treez — 1 operation(s) for product subcategory.
   name: Treez Product Subcategory API
   slug: treez-product-subcategory-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Resolved Subcategory API from Treez — 1 operation(s) for resolved subcategory.
   name: Treez Resolved Subcategory API
   slug: treez-resolved-subcategory-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Search API from Treez — 1 operation(s) for search.
   name: Treez Search API
   slug: treez-search-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Sku API from Treez — 1 operation(s) for sku.
   name: Treez Sku API
   slug: treez-sku-api
@@ -181,23 +185,23 @@ apis:
   description: The Stock API from Treez — 1 operation(s) for stock.
   name: Treez Stock API
   slug: treez-stock-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Subcategory Exclusion 1 1 API from Treez — 1 operation(s) for subcategory exclusion 1 1.
   name: Treez Subcategory Exclusion 1 1 API
   slug: treez-subcategory-exclusion-1-1-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Subcategory Exclusion 1 API from Treez — 1 operation(s) for subcategory exclusion 1.
   name: Treez Subcategory Exclusion 1 API
   slug: treez-subcategory-exclusion-1-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Subcategory Exclusion API from Treez — 1 operation(s) for subcategory exclusion.
   name: Treez Subcategory Exclusion API
   slug: treez-subcategory-exclusion-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/tag-group
+  baseurl_source: contract
   description: The Tag API from Treez — 2 operation(s) for tag.
   name: Treez Tag API
   slug: treez-tag-api
@@ -206,8 +210,8 @@ apis:
   description: The Ticket API from Treez — 11 operation(s) for ticket.
   name: Treez Ticket API
   slug: treez-ticket-api
-- baseURL: https://api-prod.treez.io/dispensary/v3
-  baseurl_source: declared
+- baseURL: https://api-prod.treez.io/service/catalog
+  baseurl_source: contract
   description: The Tier API from Treez — 1 operation(s) for tier.
   name: Treez Tier API
   slug: treez-tier-api
@@ -410,6 +414,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/treez/terms/treez-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/treez-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/treez/privacy/treez-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/treez-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/treez/eligibility/treez-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/treez-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/treez/ai-preferences/treez-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/treez-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/treez/data-license/treez-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/treez-data-license.yml
 created: '2026-08-30'
 description: 'Treez is an enterprise cloud commerce platform for US cannabis retail, providing dispensary point-of-sale, retail analytics, cashless payments, ecommerce and loyalty to high-volume operators across the largest legal state markets. Its public API surface is a partner-gated REST programme documented at code.treez.io and split into two families: per-dispensary Dispensary APIs at api-prod.treez.io/dispensary/v3 covering customers, tickets/orders, inventory packages, lab results, invoices, distributors and METRC state track-and-trace package sync; and organization-level Service APIs at api-prod.treez.io/service covering the central product catalog, collections, discounts, tags and JWT validation. A legacy SellTreez v2.0 Product API remains published at api.treez.io. Treez serves an RFC 9727 API Catalog naming all seven of its OpenAPI definitions, an llms.txt documentation index, and a live anonymous MCP endpoint over those definitions. Authentication is a self-signed RSA JWT with
   a 30-second TTL; access requires a partner application, an MNDA and API Usage Agreement, sandbox development and certification before a mutual customer can request a production key.'
@@ -431,18 +460,18 @@ modified: '2026-08-30'
 name: Treez
 nav: Providers
 network: true
-overview: 'Treez publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachment API, Attribute API, Attributecategory API, and 35 more. Tagged areas include Cannabis, Point-of-Sale, Retail, Dispensary, and Inventory.
+overview: 'Treez publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Attachment API, Attribute API, Attributecategory API, and 35 more. Tagged areas include Cannabis, Point-of-Sale, Retail, Dispensary, and Inventory.
 
 
   The Treez catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Treez''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Treez''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Treez Plans Pricing
   plan_count: 1
   slug: treez-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Treez Rate Limits
@@ -462,23 +491,46 @@ rules:
   slug: treez-rules
 score:
   band: developing
-  composite: 53.4
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.17
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 49.0
+    contract_quality: 53.4
     developer_ergonomics: 66.1
     discoverability: 90.0
     operational_transparency: 0.0
-  previous_composite: 50.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.2
   provenance:
     conformance: first-party
     contracts:
@@ -493,9 +545,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: quarter
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
-  human_in_the_loop: 4
+  human_in_the_loop: 0
   name: H Company Agentic Access
   operation_count: 69
   slug: h-company-agentic-access
-  summary_line: 69 operations · 43 acting · 4 human-in-the-loop
+  summary_line: 69 operations · 43 acting
 api_count: 1
 apis:
 - description: OpenAI-compatible inference API serving the Holo3 and Holo3.1 vision-language models for computer use — chat completions with structured outputs, reasoning, and image inputs, plus runtime model discov
@@ -56,6 +60,7 @@ apis:
   slug: h-company-holo-models
 - baseURL: https://agp.eu.hcompany.ai/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agents API from H Company — 2 operation(s) for agents.
   name: H Company Agents API
   slug: h-company-agents-api
@@ -66,6 +71,7 @@ apis:
   slug: h-company-browser-profiles-api
 - baseURL: https://agp.eu.hcompany.ai/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The Environments API from H Company — 2 operation(s) for environments.
   name: H Company Environments API
   slug: h-company-environments-api
@@ -86,6 +92,7 @@ apis:
   slug: h-company-sessions-api
 - baseURL: https://agp.eu.hcompany.ai/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The Skills API from H Company — 2 operation(s) for skills.
   name: H Company Skills API
   slug: h-company-skills-api
@@ -285,6 +292,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/h-company/terms/h-company-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/h-company-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/h-company/privacy/h-company-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/h-company-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/h-company/deprecation/h-company-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/h-company-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/h-company/eligibility/h-company-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/h-company-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/h-company/ai-preferences/h-company-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/h-company-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/h-company/data-license/h-company-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/h-company-data-license.yml
 created: '2026-07-17'
 description: 'H Company (hcompany.ai) is a Paris-based AI lab, backed by Accel and Creandum, that builds the Holo family of vision-language models and a Computer-Use Agents platform for automating work on browsers and desktops. It ships two public APIs: the Computer-Use Agents API (agp, /api/v2) for launching, steering, scheduling, and observing autonomous agent sessions — with reusable agents, skills, environments, browser profiles, vaults, and signed webhooks — and the OpenAI-compatible Holo Models API (/v1) serving the Holo3 and Holo3.1 models. Typed Python and TypeScript SDKs (hai-agents), a hai CLI, an official MCP server, and idempotent, region-isolated (EU/US) REST round out an agent-native developer surface.'
 finops:
@@ -305,18 +342,18 @@ modified: '2026-07-19'
 name: H Company
 nav: Providers
 network: true
-overview: 'H Company publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Browser Profiles API, Environments API, and 7 more. Tagged areas include Artificial Intelligence, Agents, Computer Use, Automation, and Machine Learning.
+overview: 'H Company publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agents API, Browser Profiles API, Environments API, and 7 more. Tagged areas include Artificial Intelligence, Agents, Computer Use, Automation, and Machine Learning.
 
 
   The H Company catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  H Company''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 26 more developer resources.'
+  H Company''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: H Company Plans Pricing
   plan_count: 9
   slug: h-company-plans-pricing
-random_paper: 20
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -333,21 +370,38 @@ rules:
 score:
   band: strong
   composite: 62.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.31
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 66.9
+    contract_quality: 68.9
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 34.2
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -356,7 +410,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 60.9
+  previous_composite: 62.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -372,9 +426,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

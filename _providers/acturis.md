@@ -1,12 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Contact sales · Partner-gated integration
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - security
+  - website
   trial: false
   try_now: false
 agent_readiness:
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -128,6 +132,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/acturis
+- group: other
+  href: https://artifacts.apis.io/acturis/privacy/acturis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acturis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acturis/compliance/acturis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/acturis-compliance.yml
 created: '2026-07-25'
 description: 'Acturis is a United Kingdom insurance software company founded in 2000 by David McDonald and Theo Duchen, operating the UK''s leading multi-tenant SaaS platform for general insurance brokers, insurers and MGAs. The Acturis system covers commercial and personal lines broking, e-trade and digital distribution, policy administration, claims, document management, premium finance and accounting, and it builds and runs eight of the top ten UK insurer extranets. Acturis Group extends the platform into Germany, France and Canada (through the acquisitions of Power Broker and Brovada) and reports over 100,000 users across more than 40 countries. Its API posture is partner-gated and honestly not developer-facing: acturis.com markets an "API-enabled platform" and "API capabilities" but publishes no developer portal, no API reference, no OpenAPI or Swagger definition, and no self-serve onboarding. developer.acturis.com, developers.acturis.com, docs.acturis.com and api.acturis.com do not
   resolve, and /developers, /api, /developer and /integrations all return 404. Real integration happens through commercial agreements — insurer extranet and e-trade connections, the Polaris imarket digital-trading standards Acturis has traded on since 2005, and named bilateral work such as the Aviva claims Broker API launched in December 2024, which brokers enable through an Aviva Claims Service Manager or an Acturis Account Manager rather than through any public signup.'
@@ -140,13 +154,24 @@ network: true
 overview: 'Acturis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Brokerage, Agency Management, and Policy Administration.
 
 
-  Acturis'' developer surface includes FAQ, engineering blog, and 19 more developer resources.'
-random_paper: 19
+  Acturis'' developer surface includes FAQ, engineering blog, and 21 more developer resources.'
+random_paper: 9
 score:
   band: emerging
-  composite: 12.0
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 16.6
+      score: 12.3
+      weight: 0.15
+    base: 12.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.24
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -154,7 +179,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -168,7 +193,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 12.0
+  previous_composite: 12.2
   provenance:
     conformance: first-party
   regulatory:
@@ -180,9 +205,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

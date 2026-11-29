@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -121,6 +125,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/literati-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/literati/terms/literati-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/literati-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/literati/privacy/literati-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/literati-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/literati/eligibility/literati-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/literati-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/literati/ai-preferences/literati-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/literati-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/literati/data-license/literati-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/literati-data-license.yml
 created: '2026-07-17'
 description: 'Literati is an Austin, Texas based children''s book company founded by Jessica Ewing that operates three connected consumer and school businesses: personalized monthly Book Clubs for Kids that ship five curated books matched to a child''s reading level and interests starting at $11.95 per month, Clubs for Classrooms for teachers, and a school book fair business (in-person and online) run through the OpenBook coordinator dashboard at openbook.literati.com and the year-round Literati Store, which returns a share of proceeds to participating schools. The company draws on 150+ publishers, combines expert curation with data science to personalize book selection, and reports more than one million books donated to Title I schools and underserved communities since 2019. Literati publishes no public developer API, developer portal, or SDKs; its public technical surface is limited to consumer and school-facing web applications, iOS and Android apps, and an RFC 9116 security.txt vulnerability-reporting
   contact.'
@@ -133,13 +162,24 @@ network: true
 overview: 'Literati is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Books, Publishing, Education, and Children.
 
 
-  Literati''s developer surface includes support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 22
+  Literati''s developer surface includes support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 16.8
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 18.4
+      score: 19.6
+      weight: 0.15
+    base: 17.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.98
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,21 +187,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 5.3
-  previous_composite: 16.8
+    operational_transparency: 4.8
+  previous_composite: 18.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The core API gateway behind the Redaptive ONE platform, serving the account, portfolio and building-insights surfaces of the ONE web application. Access is OAuth 2.0 protected: every path returns 401 '
@@ -109,6 +113,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/redaptive-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/redaptive/terms/redaptive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redaptive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/redaptive/privacy/redaptive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redaptive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/redaptive/eligibility/redaptive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/redaptive-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/redaptive/data-license/redaptive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redaptive-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: Redaptive's own Data Solutions Terms and Conditions define an API, an SDK and developer documentation that Redaptive "may make available from time to time" to contracted customers, and all three production backends behind the Redaptive ONE app (core, denali, data-browser) answer anonymous requests with a bare 401 or 404 — the only document reachable without a Redaptive-issued API key is the OAuth authorization-server metadata at the core gateway.
@@ -134,13 +158,24 @@ network: true
 overview: 'Redaptive is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Energy Efficiency, Energy as a Service, and Sustainability.
 
 
-  Redaptive''s developer surface includes engineering blog, support, authentication, and 10 more developer resources.'
-random_paper: 4
+  Redaptive''s developer surface includes engineering blog, support, authentication, and 14 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 19.2
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 20.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.26
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -148,13 +183,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 19.2
+    operational_transparency: 4.8
+  previous_composite: 21.3
   provenance:
     conformance: derived
   regulatory:
@@ -162,9 +197,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

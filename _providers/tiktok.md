@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Tiktok Agentic Access
+  name: TikTok Agentic Access
   operation_count: 37
   slug: tiktok-agentic-access
   summary_line: 37 operations · 14 acting · 1 human-in-the-loop
@@ -55,91 +59,238 @@ apis:
   baseurl_source: declared
   description: Ad group (ad set) management
   name: TikTok Ad Groups API
+  phrasing_intents:
+  - id: getAdGroups
+    intent: List ad groups in a campaign
+    question: Which ad groups belong to a campaign?
+  - id: createAdGroup
+    intent: Create an ad group
+    question: How do I create a new ad group inside a campaign?
+  phrasing_ops: 2
   slug: tiktok-ad-groups-api
 - baseURL: https://business-api.tiktok.com
   baseurl_source: declared
   description: Individual ad management
   name: TikTok Ads API
+  phrasing_intents:
+  - id: getAds
+    intent: List an ad group's ads
+    question: Which ads are running in one ad group?
+  - id: createAd
+    intent: Create an ad in an ad group
+    question: How do I create a new ad inside an ad group?
+  phrasing_ops: 2
   slug: tiktok-ads-api
 - baseURL: https://business-api.tiktok.com
   baseurl_source: declared
   description: Custom audience management
   name: TikTok Audiences API
+  phrasing_intents:
+  - id: listCustomAudiences
+    intent: List custom audiences
+    question: Which custom audiences have I uploaded for my TikTok ads?
+  phrasing_ops: 1
   slug: tiktok-audiences-api
 - baseURL: https://business-api.tiktok.com
   baseurl_source: declared
   description: Advertising campaign management
   name: TikTok Campaigns API
+  phrasing_intents:
+  - id: getCampaigns
+    intent: List advertising campaigns
+    question: Which ad campaigns are running on my advertiser account?
+  - id: createCampaign
+    intent: Create an ad campaign
+    question: How do I launch a new advertising campaign?
+  - id: updateCampaign
+    intent: Pause, rename or change a campaign
+    question: Can I pause an ad campaign without deleting it?
+  phrasing_ops: 3
   slug: tiktok-campaigns-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: User data export operations
   name: TikTok Data Portability API
+  phrasing_intents:
+  - id: createDataPortabilityTask
+    intent: Request a data export
+    question: How do I export my TikTok activity and videos to another service?
+  - id: getDataPortabilityTaskStatus
+    intent: Check a data export task
+    question: Has my data export finished?
+  phrasing_ops: 2
   slug: tiktok-data-portability-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open-api.tiktokglobalshop.com
+  baseurl_source: contract
   description: Settlement and financial reporting
   name: TikTok Finance API
+  phrasing_intents:
+  - id: listPayments
+    intent: List payment settlement records
+    question: How do I see the settlement payments for my TikTok Shop?
+  phrasing_ops: 1
   slug: tiktok-finance-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open-api.tiktokglobalshop.com
+  baseurl_source: contract
   description: Shipping and logistics operations
   name: TikTok Logistics API
+  phrasing_intents:
+  - id: getShippingDocument
+    intent: Get a shipping label or packing slip
+    question: How do I print a shipping label for an order?
+  phrasing_ops: 1
   slug: tiktok-logistics-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open-api.tiktokglobalshop.com
+  baseurl_source: contract
   description: Order management and fulfillment
   name: TikTok Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List orders in a TikTok Shop
+    question: What orders have I received on my TikTok Shop?
+  - id: getOrder
+    intent: Get a TikTok Shop order
+    question: How do I see the full details of one order?
+  phrasing_ops: 2
   slug: tiktok-orders-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open-api.tiktokglobalshop.com
+  baseurl_source: contract
   description: Product catalog management
   name: TikTok Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products in the shop catalog
+    question: Which products are in my TikTok Shop catalog?
+  - id: getProduct
+    intent: Get a product's details
+    question: What are the details of one product in my shop?
+  - id: updateProduct
+    intent: Update a product's details
+    question: How do I change the name or description of a product?
+  - id: uploadProductFile
+    intent: Upload images or video for products
+    question: How do I upload product images or videos?
+  phrasing_ops: 4
   slug: tiktok-products-api
 - baseURL: https://business-api.tiktok.com
   baseurl_source: declared
   description: Campaign performance reporting
   name: TikTok Reporting API
+  phrasing_intents:
+  - id: getReport
+    intent: Get an advertising performance report
+    question: How do I pull daily ad spend and clicks for my campaigns?
+  phrasing_ops: 1
   slug: tiktok-reporting-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: OAuth 2.0 authorization and token management
   name: TikTok OAuth API
+  phrasing_intents:
+  - id: exchangeToken
+    intent: Exchange an OAuth code for tokens
+    question: How do I turn the authorization code from the OAuth redirect into an access token?
+  - id: refreshToken
+    intent: Refresh an expired access token
+    question: Can I get a new access token once the old one expires?
+  - id: revokeToken
+    intent: Revoke a user's access token
+    question: How do I end a user's authorized session with my app?
+  phrasing_ops: 3
   slug: tiktok-oauth-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: Video publishing operations
   name: TikTok Post API
+  phrasing_intents:
+  - id: initVideoPublish
+    intent: Start a video upload or direct post
+    question: How do I upload a video file to a TikTok account?
+  - id: getPublishStatus
+    intent: Check a video publish job's status
+    question: Has my video upload finished processing?
+  - id: initInboxVideoUpload
+    intent: Start an inbox draft video upload
+    question: Can I upload a video to a user's TikTok inbox as a draft?
+  - id: queryCreatorInfo
+    intent: Get a creator's posting settings
+    question: What privacy levels and comment settings does my TikTok account allow?
+  phrasing_ops: 4
   slug: tiktok-post-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: Comment data operations
   name: TikTok Research Comments API
+  phrasing_intents:
+  - id: listVideoComments
+    intent: List comments on a video
+    question: How do I get every comment on a TikTok video?
+  phrasing_ops: 1
   slug: tiktok-research-comments-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: Social graph data
   name: TikTok Research Social API
+  phrasing_intents:
+  - id: listUserFollowers
+    intent: List a user's followers
+    question: Who is following a particular TikTok user?
+  - id: listUserFollowing
+    intent: List accounts a user follows
+    question: Which accounts does a given TikTok user follow?
+  phrasing_ops: 2
   slug: tiktok-research-social-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: User information for research
   name: TikTok Research Users API
+  phrasing_intents:
+  - id: queryResearchUserInfo
+    intent: Get public information about a TikTok user
+    question: How many followers does a TikTok creator have?
+  phrasing_ops: 1
   slug: tiktok-research-users-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: Video search and query operations
   name: TikTok Research Videos API
+  phrasing_intents:
+  - id: queryResearchVideos
+    intent: Search public videos with boolean queries
+    question: How do I find public videos matching keywords and hashtags in a date range?
+  - id: listUserLikedVideos
+    intent: List videos a user liked
+    question: Which videos has a given user liked?
+  - id: listUserPinnedVideos
+    intent: List videos a user pinned
+    question: What videos has a user pinned to their profile?
+  - id: listUserRepostedVideos
+    intent: List videos a user reposted
+    question: Which videos has a user reposted?
+  phrasing_ops: 4
   slug: tiktok-research-videos-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: User profile information
   name: TikTok User API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get a TikTok user's profile info
+    question: How do I get a TikTok user's display name and bio?
+  phrasing_ops: 1
   slug: tiktok-user-api
-- baseURL: https://business-api.tiktok.com
-  baseurl_source: declared
+- baseURL: https://open.tiktokapis.com
+  baseurl_source: contract
   description: Video metadata and management
   name: TikTok Video API
+  phrasing_intents:
+  - id: listVideos
+    intent: List a user's most recent public videos
+    question: What are the most recently uploaded public videos of a TikTok user?
+  - id: queryVideos
+    intent: Get metadata for specific videos
+    question: How do I refresh the cover image URL TTL for my videos?
+  phrasing_ops: 2
   slug: tiktok-video-api
 artifact_total: 55
 collections:
@@ -328,15 +479,15 @@ created: '2025-08-14'
 description: TikTok is a short-form social video platform offering developers REST APIs for advertising, e-commerce, content discovery, and platform integrations. Key products include the TikTok API for Business (advertising and campaign management), TikTok Shop API (seller product and order management), and the Data Portability API.
 examples:
 - key_count: 2
-  name: Tiktok Business Getcampaigns Example
+  name: TikTok Business Getcampaigns Example
   slug: tiktok-business-getCampaigns-example
 - key_count: 2
-  name: Tiktok Shop Listorders Example
+  name: TikTok Shop Listorders Example
   slug: tiktok-shop-listOrders-example
 finops:
 - has_sources: true
   method: generated
-  name: Tiktok Finops
+  name: TikTok Finops
   primary_unit: ''
   service_category: Social Platform APIs
   slug: tiktok-finops
@@ -350,7 +501,7 @@ json_schemas:
   property_count: 7
   slug: tiktok-order
 json_structures:
-- name: Tiktok Campaign Structure
+- name: TikTok Campaign Structure
   property_count: 0
   slug: tiktok-campaign-structure
 jsonld:
@@ -363,7 +514,7 @@ modified: '2026-05-19'
 name: TikTok
 nav: Providers
 network: true
-overview: 'TikTok publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ad Groups API, Ads API, Audiences API, and 15 more. Tagged areas include TikTok, Advertising, Commerce, Content, and E-Commerce.
+overview: 'TikTok publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Ad Groups API, Ads API, Audiences API, and 15 more. Tagged areas include TikTok, Advertising, Commerce, Content, and E-Commerce.
 
 
   The TikTok catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -371,13 +522,13 @@ overview: 'TikTok publishes 18 API contracts indexed on the [APIs.io](https://ap
 
   TikTok''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, signup flow, and 19 more developer resources.'
 plans:
-- name: Tiktok Plans Pricing
+- name: TikTok Plans Pricing
   plan_count: 4
   slug: tiktok-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Tiktok Rate Limits
+  name: TikTok Rate Limits
   slug: tiktok-rate-limits
 rules:
 - authorship: generated
@@ -405,9 +556,26 @@ rules:
   slug: tiktok-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.23
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
@@ -415,13 +583,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 56.5
+    contract_quality: 63.5
     developer_ergonomics: 56.0
     discoverability: 71.4
-    operational_transparency: 34.2
-  previous_composite: 41.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.2
   provenance:
     agentic_access: derived
     contracts:
@@ -434,9 +608,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -444,11 +618,11 @@ score:
 screenshot: https://apis.io/screenshots/tiktok/tiktok-2026-06-20T195349.png
 security:
 - kind: authentication
-  name: Tiktok Authentication
+  name: TikTok Authentication
   slug: tiktok-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Tiktok Domain Security
+  name: TikTok Domain Security
   slug: tiktok-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tiktok

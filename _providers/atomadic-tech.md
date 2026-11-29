@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Entitlement-gated hosted Model Context Protocol server (atomadic-mcp 0.6.9) at mcp.atomadic.tech: 68 tools across agents, compliance, DeFi, escrow, identity, inference, ratchet, reputation, RNG, SLA, '
@@ -47,6 +52,7 @@ apis:
   slug: atomadic-mcp-server
 - baseURL: https://mcp.atomadic.tech
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent registration, topology, planning, intent classification, and reputation
   name: Atomadic Tech Agents API
   slug: atomadic-tech-agents-api
@@ -87,16 +93,19 @@ apis:
   slug: atomadic-tech-escrow-api
 - baseURL: https://mcp.atomadic.tech
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Model marketplace: leaderboard, quarantine, verification, delta submission, badges'
   name: Atomadic Tech Forge API
   slug: atomadic-tech-forge-api
 - baseURL: https://mcp.atomadic.tech
   baseurl_source: declared
+  conformant_ops: 10
   description: Endpoints that require no authentication or payment
   name: Atomadic Tech Free API
   slug: atomadic-tech-free-api
 - baseURL: https://mcp.atomadic.tech
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent identity registration, lookup, revocation, and challenges
   name: Atomadic Tech Identity API
   slug: atomadic-tech-identity-api
@@ -117,6 +126,7 @@ apis:
   slug: atomadic-tech-lora-api
 - baseURL: https://mcp.atomadic.tech
   baseurl_source: declared
+  conformant_ops: 2
   description: Entropy oracle and hallucination detection
   name: Atomadic Tech Oracle API
   slug: atomadic-tech-oracle-api
@@ -350,6 +360,21 @@ common:
   title: ''
   type: Security
   url: security/atomadic-tech-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/atomadic-tech/terms/atomadic-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/atomadic-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/atomadic-tech/privacy/atomadic-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/atomadic-tech-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/atomadic-tech/data-license/atomadic-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/atomadic-tech-data-license.yml
 created: '2026-09-19'
 description: 'Atomadic Tech operates AAAA-Nexus, an "agent control plane" for autonomous AI agents: a 149-operation REST API on atomadic.tech covering security and threat scoring, trust and reputation oracles, agent-to-agent escrow, SLA enforcement, EU AI Act compliance checks, agent discovery, verified randomness, RatchetGate session security and LLM inference, priced per call in USDC through the x402 protocol on Base L2 or by prepaid API-key credit packs. The company also ships an A2A agent card, four hosted MCP servers (mcp.atomadic.tech, atomadic.tech/mcp, nexus. and fuse.) sold as entitlement-keyed monthly suites, an llms.txt, and Python and TypeScript SDKs.'
 finops:
@@ -370,13 +395,13 @@ modified: '2026-09-19'
 name: Atomadic Tech
 nav: Providers
 network: true
-overview: 'Atomadic Tech publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Audit API, Compliance API, and 26 more. Tagged areas include Company, AI Agents, Agent Infrastructure, MCP, and A2A.
+overview: 'Atomadic Tech publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Agents API, Audit API, Compliance API, and 26 more. Tagged areas include Company, AI Agents, Agent Infrastructure, MCP, and A2A.
 
 
   The Atomadic Tech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Atomadic Tech''s developer surface includes documentation, getting-started guide, API reference, pricing, signup flow, changelog, CLI, and 28 more developer resources.'
+  Atomadic Tech''s developer surface includes documentation, getting-started guide, API reference, pricing, signup flow, changelog, CLI, and 31 more developer resources.'
 plans:
 - name: Atomadic Tech Plans Pricing
   plan_count: 6
@@ -384,7 +409,7 @@ plans:
 - name: Atomadic Tech Price Estimates
   plan_count: 0
   slug: atomadic-tech-price-estimates
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Atomadic Tech Rate Limits
@@ -403,24 +428,41 @@ rules:
     warn: 8
   slug: atomadic-tech-rules
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 19.5
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.28
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 57.2
-    developer_ergonomics: 47.0
-    discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 60.7
+    contract_quality: 66.3
+    developer_ergonomics: 66.1
+    discoverability: 85.0
+    operational_transparency: 47.6
+  previous_composite: 64.3
   provenance:
     conformance: first-party
     contracts:
@@ -435,10 +477,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://marketplace.appdirect.com/api
@@ -128,6 +132,7 @@ apis:
   slug: appdirect-appresellersubscription-api
 - baseURL: https://marketplace.appdirect.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bundle API from AppDirect — 3 operation(s) for bundle.
   name: AppDirect Bundle API
   slug: appdirect-bundle-api
@@ -263,6 +268,7 @@ apis:
   slug: appdirect-myapps-api
 - baseURL: https://marketplace.appdirect.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Navigation API from AppDirect — 1 operation(s) for navigation.
   name: AppDirect Navigation API
   slug: appdirect-navigation-api
@@ -273,6 +279,7 @@ apis:
   slug: appdirect-payment-api
 - baseURL: https://marketplace.appdirect.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Payment Methods API from AppDirect — 5 operation(s) for payment methods.
   name: AppDirect Payment Methods API
   slug: appdirect-payment-methods-api
@@ -288,6 +295,7 @@ apis:
   slug: appdirect-payments-v2-api
 - baseURL: https://marketplace.appdirect.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Product API from AppDirect — 8 operation(s) for product.
   name: AppDirect Product API
   slug: appdirect-product-api
@@ -829,12 +837,27 @@ common:
   title: ''
   type: Security
   url: https://www.appdirect.com/.well-known/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/appdirect/terms/appdirect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appdirect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appdirect/privacy/appdirect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appdirect-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/appdirect/data-license/appdirect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appdirect-data-license.yml
 created: '2026-07-17'
 description: AppDirect is a subscription commerce platform that powers B2B digital marketplaces, billing, provisioning, and reseller/distribution channels for millions of cloud subscriptions worldwide. Its developer platform exposes OAuth 2.0-authenticated REST and GraphQL APIs to manage companies, users and memberships, products and editions, subscriptions and assignments, invoices and metered usage billing, and to receive real-time webhooks. AppDirect also ships Devs.ai, an API for building LLM/agent experiences, plus a Storefront Toolkit CLI and embeddable UI components. Enriched from the public developer portal, OpenAPI specs, and live probes by the API Evangelist pipeline.
 finops:
 - has_sources: true
   method: derived
-  name: Appdirect Finops
+  name: AppDirect Finops
   primary_unit: ''
   service_category: ''
   slug: appdirect-finops
@@ -845,15 +868,15 @@ modified: '2026-10-06'
 name: AppDirect
 nav: Providers
 network: true
-overview: 'AppDirect publishes 75 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Embed API, AI Management API, AI Models API, and 72 more. Tagged areas include Company, Commerce, Subscription Commerce, Marketplace, and Billing.
+overview: 'AppDirect publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including AI Embed API, AI Management API, AI Models API, and 72 more. Tagged areas include Company, Commerce, Subscription Commerce, Marketplace, and Billing.
 
 
   The AppDirect catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AppDirect''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 33 more developer resources.'
+  AppDirect''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 36 more developer resources.'
 plans:
-- name: Appdirect Plans Pricing
+- name: AppDirect Plans Pricing
   plan_count: 0
   slug: appdirect-plans-pricing
 random_paper: 20
@@ -871,15 +894,32 @@ rules:
     warn: 17
   slug: appdirect-rules
 scopes:
-- name: Appdirect Scopes
+- name: AppDirect Scopes
   scope_count: 15
   slug: appdirect-scopes
   summary_line: 15 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 59.8
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 51.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.02
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -887,18 +927,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 53.9
+    contract_quality: 54.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.8
+  previous_composite: 60.0
   provenance:
     conformance: derived
     contracts:
@@ -914,8 +954,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -923,15 +963,15 @@ score:
 screenshot: https://apis.io/screenshots/appdirect/appdirect-2026-07-25T200730.png
 security:
 - kind: authentication
-  name: Appdirect Authentication
+  name: AppDirect Authentication
   slug: appdirect-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Appdirect Domain Security
+  name: AppDirect Domain Security
   slug: appdirect-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Appdirect Vulnerability Disclosure
+  name: AppDirect Vulnerability Disclosure
   slug: appdirect-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

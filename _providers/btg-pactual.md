@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 115
+- acting_count: 113
   human_in_the_loop: 0
-  name: Btg Pactual Agentic Access
-  operation_count: 210
+  name: BTG Pactual Agentic Access
+  operation_count: 206
   slug: btg-pactual-agentic-access
-  summary_line: 210 operations · 115 acting
+  summary_line: 206 operations · 113 acting
 api_count: 42
 apis:
 - baseURL: https://api.empresas.btgpactual.com
@@ -272,8 +276,8 @@ apis:
   description: The Protest API from BTG Pactual — 4 operation(s) for protest.
   name: BTG Pactual Protest API
   slug: btg-pactual-protest-api
-- baseURL: https://api.empresas.btgpactual.com
-  baseurl_source: declared
+- baseURL: https://api.abs.btgpactual.com
+  baseurl_source: contract
   description: The Recebíveis API from BTG Pactual — 1 operation(s) for recebíveis.
   name: BTG Pactual Recebíveis API
   slug: btg-pactual-receb-veis-api
@@ -329,11 +333,12 @@ apis:
   slug: btg-pactual-trade-api
 - baseURL: https://api.empresas.btgpactual.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Utilidades API from BTG Pactual — 2 operation(s) for utilidades.
   name: BTG Pactual Utilidades API
   slug: btg-pactual-utilidades-api
-- baseURL: https://api.empresas.btgpactual.com
-  baseurl_source: declared
+- baseURL: https://api.abs.btgpactual.com
+  baseurl_source: contract
   description: The Vendas API from BTG Pactual — 2 operation(s) for vendas.
   name: BTG Pactual Vendas API
   slug: btg-pactual-vendas-api
@@ -357,12 +362,17 @@ apis:
   description: The Workflow de crédito solar API from BTG Pactual — 12 operation(s) for workflow de crédito solar.
   name: BTG Pactual Workflow de crédito solar API
   slug: btg-pactual-workflow-de-cr-dito-solar-api
-artifact_total: 76
+artifact_total: 77
 asyncapis:
 - description: ''
   name: Btg Pactual Webhooks
   slug: btg-pactual-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/btg-pactual/capabilities/btg-pactual-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/btg-pactual-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/btg-pactual/well-known/btg-pactual-status-security.txt
   title: ''
@@ -545,27 +555,35 @@ common:
   url: https://carreiras.btgpactual.com/vagas/
 created: '2026-10-18'
 description: BTG Pactual is a Brazilian investment bank and financial services group, describing itself as the largest investment bank in Latin America, offering investment, banking and business accounts to individuals and companies. Its BTG Pactual Empresas developer portal publishes business banking APIs (Banking PJ, account opening, FIDC, supply-chain finance, credit anticipation, solar credit and BTG Pay) with BTG Id OAuth authorization, a sandbox, webhooks, Postman collections, a changelog and a status page; its GitHub organization hosts Python clients for BTG Solutions data, trade and OTC market services.
+finops:
+- has_sources: true
+  method: derived
+  name: BTG Pactual Finops
+  primary_unit: ''
+  service_category: ''
+  slug: btg-pactual-finops
+  template: true
 image: https://www.btgpactual.com/assets/images/bg-logo-shared.png
 layout: provider
 modified: '2026-10-18'
 name: BTG Pactual
 nav: Providers
 network: true
-overview: 'BTG Pactual publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Agendamento API, Agente de cambio API, and 58 more. Tagged areas include Company, Banking, Financial Services, Investment Banking, and Brazil.
+overview: 'BTG Pactual publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Accounts API, Agendamento API, Agente de cambio API, and 58 more. Tagged areas include Company, Banking, Financial Services, Investment Banking, and Brazil.
 
 
   The BTG Pactual catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BTG Pactual''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, support, and 32 more developer resources.'
+  BTG Pactual''s developer surface includes changelog, sandbox, authentication, documentation, getting-started guide, API reference, support, and 33 more developer resources.'
 plans:
-- name: Btg Pactual Plans Pricing
+- name: BTG Pactual Plans Pricing
   plan_count: 0
   slug: btg-pactual-plans-pricing
-random_paper: 4
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Btg Pactual Rate Limits
+  name: BTG Pactual Rate Limits
   slug: btg-pactual-rate-limits
 rules:
 - authorship: generated
@@ -581,28 +599,45 @@ rules:
     warn: 19
   slug: btg-pactual-rules
 scopes:
-- name: Btg Pactual Scopes
+- name: BTG Pactual Scopes
   scope_count: 62
   slug: btg-pactual-scopes
   summary_line: 62 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 47.5
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 20.4
+      score: 26.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 53.8
     catalog_earned_first_party: 8.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 35.6
     contract_quality: 57.2
-    developer_ergonomics: 49.4
-    discoverability: 71.4
-    operational_transparency: 57.9
+    developer_ergonomics: 78.0
+    discoverability: 82.1
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -616,7 +651,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.9
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -633,20 +668,20 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/btg-pactual/btg-pactual-2026-11-03T122713.png
 security:
 - kind: authentication
-  name: Btg Pactual Authentication
+  name: BTG Pactual Authentication
   slug: btg-pactual-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Btg Pactual Domain Security
+  name: BTG Pactual Domain Security
   slug: btg-pactual-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 7

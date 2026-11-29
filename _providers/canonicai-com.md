@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Canonicai Com Agentic Access
+  name: CanonicAI Agentic Access
   operation_count: 9
   slug: canonicai-com-agentic-access
   summary_line: 9 operations
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://canonicai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Answers API from CanonicAI — 5 operation(s) for answers.
   name: CanonicAI Answers API
   slug: canonicai-com-answers-api
 - baseURL: https://canonicai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Canons API from CanonicAI — 3 operation(s) for canons.
   name: CanonicAI Canons API
   slug: canonicai-com-canons-api
@@ -147,6 +153,11 @@ common:
   title: ''
   type: Support
   url: https://canonicai.com/support
+- group: other
+  href: https://artifacts.apis.io/canonicai-com/privacy/canonicai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canonicai-com-privacy-policy.yml
 created: '2026-11-04'
 description: CanonicAI provides an AI‑powered automated information extraction and tagging system that transforms unstructured knowledge—such as books, research papers, and domain documents—into canonical, queryable datasets with full provenance. The platform offers a production‑line style workflow with quality assurance, provenance tracking, and inventory control, enabling organizations to build reliable canonical data assets for analytics and AI applications.
 image: https://canonicai.com/og-image.png
@@ -179,14 +190,14 @@ modified: '2026-11-04'
 name: CanonicAI
 nav: Providers
 network: true
-overview: 'CanonicAI publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Answers API, Canons API, and Llms.txt API. Tagged areas include Company, Artificial Intelligence, Data Extraction, Tagging, and CanonicalDatasets.
+overview: 'CanonicAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Answers API, Canons API, and Llms.txt API. Tagged areas include Company, Artificial Intelligence, Data Extraction, Tagging, and Canonical Datasets.
 
 
   The CanonicAI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CanonicAI''s developer surface includes getting-started guide, API reference, documentation, support, and 14 more developer resources.'
-random_paper: 1
+  CanonicAI''s developer surface includes getting-started guide, API reference, documentation, support, and 15 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -202,21 +213,34 @@ rules:
   slug: canonicai-com-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    base: 37.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.51
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
-    catalog_max: 115.0
+    catalog_gap: 37.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 55.9
-    developer_ergonomics: 16.7
-    discoverability: 66.1
+    contract_quality: 62.8
+    developer_ergonomics: 33.3
+    discoverability: 73.2
     operational_transparency: 0.0
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -231,16 +255,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Canonicai Com Domain Security
+  name: CanonicAI Domain Security
   slug: canonicai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: canonicai-com
@@ -249,7 +274,7 @@ tags:
 - Artificial Intelligence
 - Data Extraction
 - Tagging
-- CanonicalDatasets
+- Canonical Datasets
 - Automation
 website: https://canonicai.com/
 ---

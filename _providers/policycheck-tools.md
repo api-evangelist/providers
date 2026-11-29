@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Policycheck Tools Agentic Access
+  name: PolicyCheck Agentic Access
   operation_count: 2
   slug: policycheck-tools-agentic-access
   summary_line: 2 operations · 2 acting
@@ -236,12 +240,32 @@ common:
   title: ''
   type: AITransparency
   url: regulatory/policycheck-tools-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/policycheck-tools/terms/policycheck-tools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/policycheck-tools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/policycheck-tools/privacy/policycheck-tools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/policycheck-tools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/policycheck-tools/eligibility/policycheck-tools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/policycheck-tools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/policycheck-tools/ai-preferences/policycheck-tools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/policycheck-tools-ai-preferences.yml
 created: '2026-09-19'
 description: PolicyCheck (formerly LegalEasy) is a seller-policy risk intelligence service built for AI purchasing agents. Given a store URL or raw policy text it extracts structured facts from return, shipping, warranty, terms and privacy policies — return window, restocking fees, binding arbitration, class-action waivers, data selling — scores them deterministically into a 0-10 risk score and a 0-100 buyer protection score, labels standard boilerplate separately from unusual restrictions, and can return the result as an Ed25519-signed assessment an agent presents at checkout and a merchant verifies against a public JWKS. The surface is anonymous REST at policycheck.tools/api/check, an A2A JSON-RPC agent with a published agent card, a stdio MCP server on npm, an x402 pay-per-analysis endpoint settled in USDC on Base, a versioned clause registry, and a keyed audit log and compliance report. The published OpenAPI covers only the two legacy ChatGPT-plugin operations.
 finops:
 - has_sources: true
   method: derived
-  name: Policycheck Tools Finops
+  name: PolicyCheck Finops
   primary_unit: analysis
   service_category: ''
   slug: policycheck-tools-finops
@@ -256,21 +280,21 @@ modified: '2026-09-19'
 name: PolicyCheck
 nav: Providers
 network: true
-overview: 'PolicyCheck publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chatgpt API, and 3 more. Tagged areas include Company, Policy Analysis, Consumer Protection, E-Commerce, and Agentic Commerce.
+overview: 'PolicyCheck publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Chatgpt API, and 3 more. Tagged areas include Company, Policy Analysis, Consumer Protection, E-Commerce, and Agentic Commerce.
 
 
   The PolicyCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PolicyCheck''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, authentication, and 29 more developer resources.'
+  PolicyCheck''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, authentication, and 33 more developer resources.'
 plans:
-- name: Policycheck Tools Plans Pricing
+- name: PolicyCheck Plans Pricing
   plan_count: 2
   slug: policycheck-tools-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Policycheck Tools Rate Limits
+  name: PolicyCheck Rate Limits
   slug: policycheck-tools-rate-limits
 rules:
 - authorship: generated
@@ -287,23 +311,40 @@ rules:
   slug: policycheck-tools-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.29
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 55.5
     catalog_earned_first_party: 16.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 44.7
-    developer_ergonomics: 33.9
+    contract_quality: 47.3
+    developer_ergonomics: 49.4
     discoverability: 63.3
-    operational_transparency: 23.7
-  previous_composite: 48.6
+    operational_transparency: 23.8
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,21 +360,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/policycheck-tools/policycheck-tools-2026-10-11T112650.png
 security:
 - kind: authentication
-  name: Policycheck Tools Authentication
+  name: PolicyCheck Authentication
   slug: policycheck-tools-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Policycheck Tools Domain Security
+  name: PolicyCheck Domain Security
   slug: policycheck-tools-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

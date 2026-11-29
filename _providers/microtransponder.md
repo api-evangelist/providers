@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the MicroTransponder website at www.mobia.com: the route index of the site''s content management system, catalogued as one site surface rather than as separat'
@@ -149,6 +153,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/microtransponder-llms.txt
+- group: other
+  href: https://artifacts.apis.io/microtransponder/privacy/microtransponder-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microtransponder-privacy-policy.yml
 created: '2026-08-25'
 description: 'MicroTransponder, Inc. — renamed Mobia Medical, Inc. on 2026-02-24 — is a privately founded, Austin/Dallas Texas medical device company that develops the FDA-approved Vivistim Paired VNS System, an implantable vagus nerve stimulation device paired with rehabilitation therapy to reduce upper-extremity motor deficits in chronic ischemic stroke survivors. The company is a medical device manufacturer, not a software vendor: it publishes no developer portal, no product API, no SDKs and no public source repositories. The only machine-readable surface API Evangelist could reach on hosts the company controls is the WordPress REST API behind its corporate site (www.mobia.com) and its product site (www.vivistim.com), plus an OAuth-protected Model Context Protocol endpoint the corporate site serves via the WordPress MCP Adapter, with RFC 8414 and RFC 9728 discovery documents. This profile records that surface and nothing more.'
 image: https://www.mobia.com/wp-content/uploads/2026/04/mobia-social-image.jpg
@@ -164,40 +173,51 @@ network: true
 overview: 'MicroTransponder is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Healthcare, Neurotechnology, and Neuromodulation.
 
 
-  MicroTransponder''s developer surface includes support, engineering blog, authentication, and 19 more developer resources.'
+  MicroTransponder''s developer surface includes support, engineering blog, authentication, and 20 more developer resources.'
 plans:
-- name: Microtransponder Plans Pricing
+- name: MicroTransponder Plans Pricing
   plan_count: 0
   slug: microtransponder-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Microtransponder Rate Limits
+  name: MicroTransponder Rate Limits
   slug: microtransponder-rate-limits
 scopes:
-- name: Microtransponder Scopes
+- name: MicroTransponder Scopes
   scope_count: 1
   slug: microtransponder-scopes
   summary_line: 1 scope · authorization_code
 score:
   band: emerging
-  composite: 19.6
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.52
+      facet: regulatory
+      mean: 12.1
+      score: 28.9
+      weight: 0.15
+    base: 17.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.0
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 22.6
+    developer_ergonomics: 27.4
     discoverability: 60.0
     operational_transparency: 0.0
-  previous_composite: 20.6
+  previous_composite: 20.0
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -206,9 +226,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,11 +237,11 @@ score:
 screenshot: https://apis.io/screenshots/microtransponder/microtransponder-2026-09-02T150536.png
 security:
 - kind: authentication
-  name: Microtransponder Authentication
+  name: MicroTransponder Authentication
   slug: microtransponder-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Microtransponder Domain Security
+  name: MicroTransponder Domain Security
   slug: microtransponder-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: microtransponder

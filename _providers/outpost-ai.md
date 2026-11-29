@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.5
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Outpost Ai Agentic Access
+  name: Outpost Agentic Access
   operation_count: 8
   slug: outpost-ai-agentic-access
   summary_line: 8 operations · 8 acting
@@ -65,7 +69,7 @@ apis:
   description: Events Outpost posts to the merchant during renewal cycles.
   name: Outpost Webhooks API
   slug: outpost-ai-webhooks-api
-artifact_total: 16
+artifact_total: 18
 asyncapis:
 - description: ''
   name: Outpost Ai Webhooks
@@ -181,6 +185,16 @@ common:
   title: ''
   type: StatusPage
   url: https://status.outpost.ai/
+- group: other
+  href: https://artifacts.apis.io/outpost-ai/privacy/outpost-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outpost-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outpost-ai/eligibility/outpost-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outpost-ai-eligibility.yml
 created: '2026-10-29'
 description: Outpost provides a modular platform for global commerce, handling payments, tax, customs, and invoicing across borders. Their solution enables merchants to sell internationally with a unified API, offering Merchant of Record, Tax of Record, and Importer of Record services. Backed by local businesses and investors, Outpost simplifies cross‑border transactions, compliance, and settlement reporting, allowing companies to focus on growth while Outpost manages the complex financial and regulatory layers.
 json_schemas:
@@ -202,6 +216,12 @@ json_schemas:
 - name: SetupIntentResponse
   property_count: 4
   slug: outpost-ai-setup-intent-response
+- name: TokenRequest
+  property_count: 4
+  slug: outpost-ai-token-request
+- name: TokenResponse
+  property_count: 4
+  slug: outpost-ai-token-response
 jsonld:
 - class_count: 12
   name: Outpost Ai Context
@@ -212,14 +232,14 @@ modified: '2026-10-29'
 name: Outpost
 nav: Providers
 network: true
-overview: 'Outpost publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: OAuth API, Payments API, and Webhooks API. Tagged areas include Company, Payments, Tax, Commerce, and Software-as-a-Service.
+overview: 'Outpost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: OAuth API, Payments API, and Webhooks API. Tagged areas include Company, Payments, Tax, Commerce, and Software-as-a-Service.
 
 
   The Outpost catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Outpost''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, and 19 more developer resources.'
-random_paper: 13
+  Outpost''s developer surface includes authentication, getting-started guide, API reference, documentation, engineering blog, and 21 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -234,24 +254,41 @@ rules:
     warn: 1
   slug: outpost-ai-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 44.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.34
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 29
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 72.4
-    developer_ergonomics: 27.4
+    contract_quality: 74.2
+    developer_ergonomics: 42.9
     discoverability: 62.5
-    operational_transparency: 15.8
-  previous_composite: 44.8
+    operational_transparency: 21.4
+  previous_composite: 44.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,21 +304,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 21.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/outpost-ai/outpost-ai-2026-11-03T140812.png
 security:
 - kind: authentication
-  name: Outpost Ai Authentication
+  name: Outpost Authentication
   slug: outpost-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Outpost Ai Domain Security
+  name: Outpost Domain Security
   slug: outpost-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

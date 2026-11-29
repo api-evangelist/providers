@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for fetching feedback entries and group taxonomy, batch-importing feedback, and building classification groups. Authenticated with a personal API key sent as an HTTP Bearer token, scoped t
@@ -194,6 +198,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/unwrap/terms/unwrap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unwrap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unwrap/privacy/unwrap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unwrap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unwrap/compliance/unwrap-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unwrap-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unwrap/eligibility/unwrap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unwrap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unwrap/ai-preferences/unwrap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unwrap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unwrap/data-license/unwrap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unwrap-data-license.yml
 created: '2026-07-17'
 description: Unwrap is an AI-powered customer intelligence platform, founded by ex-Amazon Alexa product leaders, that aggregates customer feedback from every channel (support tickets, surveys, app reviews, sales calls, social) and uses custom NLP to auto-tag, cluster and surface actionable product insights without manual analysis. It ships a GraphQL data API (Bearer API key) for fetching feedback entries and taxonomy, batch-importing feedback, and building groups, plus a read-only remote MCP server (OAuth 2.0) and a first-party Surveys mobile SDK for iOS and Android. Unwrap is SOC 2 Type II and GDPR compliant.
 finops:
@@ -217,7 +251,7 @@ network: true
 overview: 'Unwrap is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Customer Feedback, Customer Intelligence, and Product Analytics.
 
 
-  Unwrap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 25 more developer resources.'
+  Unwrap''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 31 more developer resources.'
 plans:
 - name: Unwrap Plans Pricing
   plan_count: 1
@@ -225,7 +259,7 @@ plans:
 - name: Unwrap Price Estimates
   plan_count: 0
   slug: unwrap-price-estimates
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Unwrap Rate Limits
@@ -237,9 +271,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.3
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 44.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -247,13 +292,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 47.3
+    operational_transparency: 47.6
+  previous_composite: 47.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -267,9 +312,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

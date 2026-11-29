@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Website
   url: https://www.angel.com/
+- group: commercial
+  href: https://artifacts.apis.io/angel-studios/terms/angel-studios-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/angel-studios-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/angel-studios/privacy/angel-studios-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/angel-studios-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/angel-studios/eligibility/angel-studios-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/angel-studios-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/angel-studios/ai-preferences/angel-studios-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/angel-studios-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/angel-studios/data-license/angel-studios-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/angel-studios-data-license.yml
 created: '2026-09-24'
 description: Angel Studios operates a streaming platform that offers uplifting movies and TV shows for families and individuals seeking inspirational content. The service combines a subscription-based model with a community-driven guild where members can support filmmakers, vote on projects, and access exclusive content. Angel Studios emphasizes purpose-driven storytelling, providing a diverse library across genres such as drama, comedy, documentary, and faith-based programming, while also offering theatrical releases and a marketplace for merchandise.
 image: https://images.angelstudios.com/image/upload/c_fill,f_auto,h_630,q_auto,w_1200/v1778524911/angel-studios/seo/angel-opengraph.png
@@ -127,27 +156,38 @@ network: true
 overview: 'Angel Studios is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Streaming, Media, Community, and Faith.
 
 
-  Angel Studios'' developer surface includes support, pricing, engineering blog, and 14 more developer resources.'
-random_paper: 23
+  Angel Studios'' developer surface includes support, pricing, engineering blog, and 19 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.6
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 19.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.34
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 56.3
-    operational_transparency: 5.3
-  previous_composite: 18.1
+    developer_ergonomics: 7.1
+    discoverability: 67.9
+    operational_transparency: 9.5
+  previous_composite: 20.3
   provenance:
     mcp: unknown
   regulatory:
@@ -155,10 +195,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

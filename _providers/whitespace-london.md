@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 0
-  name: Whitespace London Agentic Access
+  name: Whitespace Agentic Access
   operation_count: 121
   slug: whitespace-london-agentic-access
   summary_line: 121 operations · 72 acting
@@ -165,6 +169,7 @@ apis:
   slug: whitespace-london-user-api
 - baseURL: https://sandbox.whitespace.co.uk/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Version API from Whitespace — 1 operation(s) for version.
   name: Whitespace Version API
   slug: whitespace-london-version-api
@@ -340,6 +345,16 @@ common:
   title: ''
   type: Login
   url: https://www.whitespaceplatform.com/
+- group: other
+  href: https://artifacts.apis.io/whitespace-london/privacy/whitespace-london-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whitespace-london-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/whitespace-london/deprecation/whitespace-london-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/whitespace-london-deprecation-policy.yml
 created: '2026-07-25'
 description: 'Whitespace Software Limited is a London-based digital placing platform for the Lloyd''s and London (re)insurance market, and one of only two electronic placing systems given fully recognised status by Lloyd''s. Acquired by Verisk (via Sequel), Whitespace lets brokers and underwriters create, negotiate, quote, firm-order, line, sign and endorse fully digital subscription-market contracts in place of the traditional slip, across property and casualty, specialty, marine, aviation, energy and reinsurance business written in the United Kingdom and internationally. Its API posture is unusually strong for the insurance sector but only half open: the reference documentation is genuinely public and unauthenticated at apidocs.whitespace.co.uk, with a complete OpenAPI 3.0.0 description of 113 endpoints served through Swagger UI at swagger.whitespace.co.uk, yet there is no self-serve signup. Sandbox and production service tokens are issued by Whitespace Support to contracted broker, carrier
   and vendor organisations, are IP-allowlisted and expire within a year, so the integration surface itself is partner-gated. Whitespace is ACORD-native rather than merely ACORD-aware: it authored the JSON Market Reform Contract (JMRC) standard and donated it to ACORD for incorporation into the Global Reinsurance and Large Commercial data standards, and its Defined Data API returns contract values tagged with an ACORDGPM tagset alongside MRC headings. Event integration is delivered as per-client Azure Service Bus queues rather than webhooks, and no AsyncAPI, GraphQL or public Postman workspace is published.'
@@ -349,14 +364,14 @@ modified: '2026-07-25'
 name: Whitespace
 nav: Providers
 network: true
-overview: 'Whitespace publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Attachments API, Bind Notify Parties API, and 21 more. Tagged areas include Insurance, United Kingdom, Reinsurance, Property and Casualty, and Insurtech.
+overview: 'Whitespace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Activities API, Attachments API, Bind Notify Parties API, and 21 more. Tagged areas include Insurance, United Kingdom, Reinsurance, Property and Casualty, and Insurtech.
 
 
   The Whitespace catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Whitespace''s developer surface includes authentication, documentation, API reference, support, engineering blog, CLI, changelog, and 29 more developer resources.'
-random_paper: 12
+  Whitespace''s developer surface includes authentication, documentation, API reference, support, engineering blog, CLI, changelog, and 31 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -372,9 +387,26 @@ rules:
   slug: whitespace-london-rules
 score:
   band: developing
-  composite: 47.3
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.04
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -382,12 +414,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 53.0
     developer_ergonomics: 73.2
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -396,7 +428,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 47.3
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -412,9 +444,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -422,11 +454,11 @@ score:
 screenshot: https://apis.io/screenshots/whitespace-london/whitespace-london-2026-08-17T082915.png
 security:
 - kind: authentication
-  name: Whitespace London Authentication
+  name: Whitespace Authentication
   slug: whitespace-london-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Whitespace London Domain Security
+  name: Whitespace Domain Security
   slug: whitespace-london-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 5

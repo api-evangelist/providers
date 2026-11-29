@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
@@ -54,56 +58,171 @@ apis:
   baseurl_source: declared
   description: The ACL API from Apache Kafka — 1 operation(s) for acl.
   name: Apache Kafka ACL API
+  phrasing_intents:
+  - id: searchAcls
+    intent: List ACLs on a cluster
+    question: Which ACLs are set on my Kafka cluster?
+  - id: createAcls
+    intent: Create an ACL on a cluster
+    question: How do I grant a principal permission on a topic?
+  - id: deleteAcls
+    intent: Delete ACLs from a cluster
+    question: How do I remove all ACLs from a cluster?
+  phrasing_ops: 3
   slug: apache-kafka-acl-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Broker API from Apache Kafka — 1 operation(s) for broker.
   name: Apache Kafka Broker API
+  phrasing_intents:
+  - id: listBrokers
+    intent: List the brokers in a cluster
+    question: Which broker nodes make up my Kafka cluster?
+  phrasing_ops: 1
   slug: apache-kafka-broker-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Cluster API from Apache Kafka — 3 operation(s) for cluster.
   name: Apache Kafka Cluster API
+  phrasing_intents:
+  - id: getWorkerInfo
+    intent: Get Kafka Connect worker info
+    question: Which Kafka Connect cluster is this worker attached to?
+  - id: listClusters
+    intent: List Kafka Connect clusters
+    question: What Kafka Connect clusters are available?
+  - id: getCluster
+    intent: Get a Kafka Connect cluster
+    question: How do I look up one Kafka Connect cluster by ID?
+  phrasing_ops: 3
   slug: apache-kafka-cluster-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Connectors API from Apache Kafka — 8 operation(s) for connectors.
   name: Apache Kafka Connectors API
+  phrasing_intents:
+  - id: listConnectors
+    intent: List Kafka Connect connectors
+    question: Which connectors are running on my Kafka Connect cluster?
+  - id: createConnector
+    intent: Create a Kafka Connect connector
+    question: How do I add a new source or sink connector to Kafka Connect?
+  - id: getConnector
+    intent: Get a connector's configuration
+    question: What configuration does a specific connector use?
+  - id: deleteConnector
+    intent: Delete a connector
+    question: How do I remove a connector from Kafka Connect?
+  - id: getConnectorConfig
+    intent: Get a connector's configuration
+    question: What configuration is a connector running with?
+  - id: putConnectorConfig
+    intent: Create or update a connector's configuration
+    question: How do I set a connector's configuration in Kafka Connect?
+  - id: getConnectorStatus
+    intent: Get a connector's status
+    question: Is my connector running, paused or paused?
+  - id: restartConnector
+    intent: Restart a connector
+    question: How do I restart a connector after fixing its config?
+  phrasing_ops: 11
   slug: apache-kafka-connectors-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Consumer Group API from Apache Kafka — 2 operation(s) for consumer group.
   name: Apache Kafka Consumer Group API
+  phrasing_intents:
+  - id: listConsumerGroups
+    intent: List consumer groups on a cluster
+    question: Which consumer groups are running on my Kafka cluster?
+  - id: getConsumerGroup
+    intent: Get a consumer group's details
+    question: What is the current state of a consumer group?
+  phrasing_ops: 2
   slug: apache-kafka-consumer-group-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Offsets API from Apache Kafka — 1 operation(s) for offsets.
   name: Apache Kafka Offsets API
+  phrasing_intents:
+  - id: getConnectorOffsets
+    intent: Get a connector's offset state
+    question: What offsets has my connector read so far?
+  - id: alterConnectorOffsets
+    intent: Set a connector's offsets
+    question: Can I set a connector to start reading from a specific offset?
+  - id: resetConnectorOffsets
+    intent: Reset a connector's offsets
+    question: How do I make a connector restart from the beginning of its source?
+  phrasing_ops: 3
   slug: apache-kafka-offsets-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Partition API from Apache Kafka — 1 operation(s) for partition.
   name: Apache Kafka Partition API
+  phrasing_intents:
+  - id: listPartitions
+    intent: List a topic's partitions
+    question: Which partitions does a topic have?
+  phrasing_ops: 1
   slug: apache-kafka-partition-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Plugins API from Apache Kafka — 2 operation(s) for plugins.
   name: Apache Kafka Plugins API
+  phrasing_intents:
+  - id: listConnectorPlugins
+    intent: List connector plugins
+    question: Which connector plugins are available for Kafka Connect?
+  - id: validateConnectorConfig
+    intent: Validate a connector plugin's config
+    question: How do I check a connector plugin's configuration before creating a connector?
+  phrasing_ops: 2
   slug: apache-kafka-plugins-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Records API from Apache Kafka — 1 operation(s) for records.
   name: Apache Kafka Records API
+  phrasing_intents:
+  - id: produceRecords
+    intent: Produce records to a topic
+    question: How do I send a message to a Kafka topic through the REST proxy?
+  phrasing_ops: 1
   slug: apache-kafka-records-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Tasks API from Apache Kafka — 3 operation(s) for tasks.
   name: Apache Kafka Tasks API
+  phrasing_intents:
+  - id: listConnectorTasks
+    intent: List tasks of a connector
+    question: Which tasks are running for a Kafka Connect connector?
+  - id: getTaskStatus
+    intent: Get the status of a connector task
+    question: Is a particular task of my connector running?
+  - id: restartTask
+    intent: Restart a connector task
+    question: How do I restart a single task of a connector?
+  phrasing_ops: 3
   slug: apache-kafka-tasks-api
 - baseURL: http://localhost:8082
   baseurl_source: declared
   description: The Topic API from Apache Kafka — 2 operation(s) for topic.
   name: Apache Kafka Topic API
+  phrasing_intents:
+  - id: listTopics
+    intent: List topics on a cluster
+    question: What topics exist on my Kafka cluster?
+  - id: createTopic
+    intent: Create a topic
+    question: How do I create a new topic on a cluster?
+  - id: getTopic
+    intent: Get a topic's details
+    question: How do I check how many partitions a topic has?
+  - id: deleteTopic
+    intent: Delete a topic
+    question: Can I delete a topic I no longer use?
+  phrasing_ops: 4
   slug: apache-kafka-topic-api
 - description: API for publishing streams of records to Kafka topics.
   name: Apache Kafka Producer API
@@ -504,6 +623,16 @@ common:
   title: ''
   type: Blog
   url: https://www.confluent.io/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/apache-kafka/terms/apache-kafka-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-kafka-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-kafka/data-license/apache-kafka-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-kafka-data-license.yml
 created: '2025-06-05'
 description: Apache Kafka is an open-source distributed event streaming platform used by thousands of companies for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications. It provides a REST Proxy API, Kafka Connect REST API, and AsyncAPI for event streaming.
 examples:
@@ -790,18 +919,18 @@ modified: '2026-06-20'
 name: Apache Kafka
 nav: Providers
 network: true
-overview: 'Apache Kafka publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messaging API, ACL API, Broker API, and 13 more. Tagged areas include Apache Kafka, Distributed Systems, Event Streaming, Messaging, and Open Source.
+overview: 'Apache Kafka publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Messaging API, ACL API, Broker API, and 13 more. Tagged areas include Apache Kafka, Distributed Systems, Event Streaming, Messaging, and Open Source.
 
 
   The Apache Kafka catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 6 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Apache Kafka''s developer surface includes CLI, changelog, documentation, getting-started guide, engineering blog, and 58 more developer resources.'
+  Apache Kafka''s developer surface includes CLI, changelog, documentation, getting-started guide, engineering blog, and 60 more developer resources.'
 plans:
 - name: Apache Kafka Plans Pricing
   plan_count: 3
   slug: apache-kafka-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 5
   name: Apache Kafka Rate Limits
@@ -856,26 +985,54 @@ rules:
   slug: apache-kafka-spectral-rules
 score:
   band: developing
-  composite: 51.3
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: base
+      contribution: 2.84
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 46.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.78
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 41
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 59.3
+    contract_quality: 61.0
     developer_ergonomics: 47.6
     discoverability: 63.3
-    operational_transparency: 60.5
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 47.7
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -891,8 +1048,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

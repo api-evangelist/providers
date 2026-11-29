@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -72,6 +76,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/dcu
+- group: commercial
+  href: https://artifacts.apis.io/digital-federal-credit-union/terms/digital-federal-credit-union-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/digital-federal-credit-union-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/digital-federal-credit-union/privacy/digital-federal-credit-union-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digital-federal-credit-union-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digital-federal-credit-union/eligibility/digital-federal-credit-union-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/digital-federal-credit-union-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/digital-federal-credit-union/ai-preferences/digital-federal-credit-union-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/digital-federal-credit-union-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/digital-federal-credit-union/data-license/digital-federal-credit-union-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/digital-federal-credit-union-data-license.yml
 created: '2026-07-23'
 description: 'Digital Federal Credit Union (DCU) is a not-for-profit, member-owned federal credit union headquartered in Marlborough, Massachusetts and regulated by the National Credit Union Administration (NCUA), with roughly 1.18 million members, 23 branches across Massachusetts and New Hampshire, and nationwide access via the Co-Op shared-branch and surcharge-free ATM networks. It offers consumer and business banking, lending, mortgages, credit cards, and investment services, and has recently merged with First Technology Federal Credit Union. Like most US credit unions, DCU publishes NO public first-party developer API, developer portal, or downloadable OpenAPI/Swagger specifications; consumer-permissioned account data is reached only indirectly through third-party aggregators (Plaid, MX, Finicity, Akoya) and its core banking provider, and there is no publicly documented FDX participation or CFPB Section 1033 data-access program. This is an honest identity-only record: no public API surface
   exists to catalog.'
@@ -84,13 +113,24 @@ network: true
 overview: 'DCU (Digital Federal Credit Union) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Credit Union, and Consumer Banking.
 
 
-  DCU (Digital Federal Credit Union)''s developer surface includes support, engineering blog, and 5 more developer resources.'
-random_paper: 20
+  DCU (Digital Federal Credit Union)''s developer surface includes support, engineering blog, and 10 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 3.2
+  composite: 5.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 8.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.46
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -111,15 +151,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 3.2
+  previous_composite: 5.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -128,7 +169,7 @@ score:
 screenshot: https://apis.io/screenshots/digital-federal-credit-union/digital-federal-credit-union-2026-07-25T212011.png
 security:
 - kind: domain-security
-  name: Digital Federal Credit Union Domain Security
+  name: DCU (Digital Federal Credit Union) Domain Security
   slug: digital-federal-credit-union-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: digital-federal-credit-union

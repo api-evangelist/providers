@@ -13,38 +13,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Arizonaroofreplacementcost Com Agentic Access
+  name: Arizona Roof Replacement Cost Agentic Access
   operation_count: 5
   slug: arizonaroofreplacementcost-com-agentic-access
   summary_line: 5 operations · 4 acting
@@ -57,6 +29,7 @@ apis:
   slug: arizonaroofreplacementcost-com-enquiry-api
 - baseURL: https://arizonaroofreplacementcost.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Arizona Roof Replacement Cost — 1 operation(s) for mcp.
   name: Arizona Roof Replacement Cost MCP API
   slug: arizonaroofreplacementcost-com-mcp-api
@@ -161,6 +134,31 @@ common:
   title: ''
   type: Support
   url: https://arizonaroofreplacementcost.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/arizonaroofreplacementcost-com/terms/arizonaroofreplacementcost-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arizonaroofreplacementcost-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arizonaroofreplacementcost-com/privacy/arizonaroofreplacementcost-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arizonaroofreplacementcost-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arizonaroofreplacementcost-com/eligibility/arizonaroofreplacementcost-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arizonaroofreplacementcost-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arizonaroofreplacementcost-com/ai-preferences/arizonaroofreplacementcost-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arizonaroofreplacementcost-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arizonaroofreplacementcost-com/data-license/arizonaroofreplacementcost-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arizonaroofreplacementcost-com-data-license.yml
 created: '2026-11-01'
 description: Arizona Roof Replacement Cost provides detailed information on the average cost to replace a roof in Arizona for 2026. It explains the factors that drive pricing for tile, foam, and shingle roofs, including the $1,000 ROC licensing line, permits, and regional variations. The site offers guides, licensing checks, and a dataset of roof replacement price indexes, helping homeowners understand the components that affect roof replacement quotes.
 image: https://arizonaroofreplacementcost.com/og.png
@@ -169,25 +167,25 @@ mcp_servers:
 - description: Remote MCP server at arizonaroofreplacementcost.com.
   name: Arizona Roof Replacement Cost MCP Server
   slug: arizonaroofreplacementcost-com-mcp-yml
-modified: '2026-11-01'
+modified: '2026-11-09'
 name: Arizona Roof Replacement Cost
 nav: Providers
 network: true
-overview: 'Arizona Roof Replacement Cost publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API and MCP API. Tagged areas include Roofing, Arizona, Construction, Home Improvement, and Cost Analysis.
+overview: 'Arizona Roof Replacement Cost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Enquiry API and MCP API. Tagged areas include Roofing, Arizona, Construction, Home Improvement, and Cost Analysis.
 
 
   The Arizona Roof Replacement Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Arizona Roof Replacement Cost''s developer surface includes documentation, support, and 19 more developer resources.'
+  Arizona Roof Replacement Cost''s developer surface includes documentation, support, and 24 more developer resources.'
 plans:
-- name: Arizonaroofreplacementcost Com Plans Pricing
+- name: Arizona Roof Replacement Cost Plans Pricing
   plan_count: 0
   slug: arizonaroofreplacementcost-com-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Arizonaroofreplacementcost Com Rate Limits
+  name: Arizona Roof Replacement Cost Rate Limits
   slug: arizonaroofreplacementcost-com-rate-limits
 rules:
 - authorship: generated
@@ -203,63 +201,21 @@ rules:
     warn: 1
   slug: arizonaroofreplacementcost-com-rules
 scopes:
-- name: Arizonaroofreplacementcost Com Scopes
+- name: Arizona Roof Replacement Cost Scopes
   scope_count: 0
   slug: arizonaroofreplacementcost-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
-score:
-  band: thin
-  composite: 28.8
-  coverage:
-    artifact_dirs: 29
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 13.6
-    discoverability: 65.0
-    operational_transparency: 5.3
-  previous_composite: 33.6
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Arizonaroofreplacementcost Com Authentication
+  name: Arizona Roof Replacement Cost Authentication
   slug: arizonaroofreplacementcost-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Arizonaroofreplacementcost Com Domain Security
+  name: Arizona Roof Replacement Cost Domain Security
   slug: arizonaroofreplacementcost-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Arizonaroofreplacementcost Com Vulnerability Disclosure
+  name: Arizona Roof Replacement Cost Vulnerability Disclosure
   slug: arizonaroofreplacementcost-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

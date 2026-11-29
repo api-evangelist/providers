@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 api_count: 30
 apis:
 - baseURL: https://api.squared.ai/api/v1/
@@ -262,12 +266,37 @@ common:
   title: ''
   type: Components
   url: components/ai-squared-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-squared/terms/ai-squared-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai-squared-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai-squared/privacy/ai-squared-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ai-squared-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ai-squared/compliance/ai-squared-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ai-squared-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ai-squared/eligibility/ai-squared-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai-squared-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-squared/data-license/ai-squared-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai-squared-data-license.yml
 created: '2026-09-13'
 description: AI Squared is an enterprise data-and-AI integration platform that connects data sources (Snowflake, BigQuery, Databricks, Redshift, PostgreSQL, S3, Salesforce and more) to AI/ML model endpoints (OpenAI, Anthropic, Google Vertex, AWS Bedrock, SageMaker, WatsonX) and then pushes the resulting insights back into the business applications where work happens. The company acquired Multiwoven, the open-source Reverse ETL / composable CDP project, in 2024 and now develops it as the open core of the platform under AGPL-3.0. Its public REST API at api.squared.ai covers connectors, connector definitions, models, catalogs, syncs, sync runs and sync records, authenticated with a JWT bearer token. AI Squared is SOC 2 Type II certified and ships SaaS, cloud, on-premise and air-gapped federal deployments.
 finops:
 - has_sources: true
   method: derived
-  name: Ai Squared Finops
+  name: AI Squared Finops
   primary_unit: ''
   service_category: ''
   slug: ai-squared-finops
@@ -282,21 +311,21 @@ modified: '2026-09-16'
 name: AI Squared
 nav: Providers
 network: true
-overview: 'AI Squared publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalogs API, Connector Definitions API, Connectors API, and 5 more. Tagged areas include Data Integration, Reverse ETL, Artificial Intelligence, Machine Learning, and Customer Data Platform.
+overview: 'AI Squared publishes 30 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Catalogs API, Connector Definitions API, Connectors API, and 5 more. Tagged areas include Data Integration, Reverse ETL, Artificial Intelligence, Machine Learning, and Customer Data Platform.
 
 
   The AI Squared catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AI Squared''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  AI Squared''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Ai Squared Plans Pricing
+- name: AI Squared Plans Pricing
   plan_count: 3
   slug: ai-squared-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Ai Squared Rate Limits
+  name: AI Squared Rate Limits
   slug: ai-squared-rate-limits
 rules:
 - authorship: generated
@@ -313,23 +342,40 @@ rules:
   slug: ai-squared-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.49
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 58.8
     developer_ergonomics: 71.4
     discoverability: 80.0
-    operational_transparency: 50.0
-  previous_composite: 59.4
+    operational_transparency: 47.6
+  previous_composite: 60.5
   provenance:
     conformance: derived
     contracts:
@@ -345,8 +391,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -354,19 +400,19 @@ score:
 screenshot: https://apis.io/screenshots/ai-squared/ai-squared-2026-10-11T093218.png
 security:
 - kind: authentication
-  name: Ai Squared Authentication
+  name: AI Squared Authentication
   slug: ai-squared-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ai Squared Domain Security
+  name: AI Squared Domain Security
   slug: ai-squared-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ai Squared Vulnerability Disclosure
+  name: AI Squared Vulnerability Disclosure
   slug: ai-squared-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Ai Squared Trust Center
+  name: AI Squared Trust Center
   slug: ai-squared-trust-center
   summary_line: SOC 2 Type II, HIPAA, CCPA
 skill_count: 3

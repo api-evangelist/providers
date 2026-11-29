@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/skuad-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/skuad/terms/skuad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skuad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skuad/privacy/skuad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skuad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skuad/eligibility/skuad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skuad-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skuad/data-license/skuad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skuad-data-license.yml
 created: '2026-07-17'
 description: Skuad is a global HR and employment platform (now part of Payoneer as Payoneer Workforce Management) that lets companies hire, onboard, pay, and manage full-time employees and contractors across 160+ countries without setting up local legal entities. It provides employer-of-record (EOR) services, international payroll in 70+ currencies, contractor management and payments, benefits administration, background verification, and built-in compliance with local employment, tax, and labor laws. Skuad was surfaced as a portfolio company of Anthemis and added to the API Evangelist network; this profile has been enriched from Skuad's public web presence. No public developer API, OpenAPI specification, or developer portal was found during enrichment.
 image: https://cdn.prod.website-files.com/663a4b85a1b7569ce537a239/67177e6650b937f6823cccda_Thumbnail%20Image%20for%20website.avif
@@ -93,13 +117,24 @@ network: true
 overview: 'Skuad is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, Employer of Record, Global Payroll, and Contractor Management.
 
 
-  Skuad''s developer surface includes pricing, engineering blog, support, signup flow, and 6 more developer resources.'
-random_paper: 8
+  Skuad''s developer surface includes pricing, engineering blog, support, signup flow, and 10 more developer resources.'
+random_paper: 16
 score:
   band: emerging
   composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 18.8
+      score: 7.8
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.09
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 15.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

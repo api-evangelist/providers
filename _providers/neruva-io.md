@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 108
-  human_in_the_loop: 13
-  name: Neruva Io Agentic Access
-  operation_count: 173
+- acting_count: 104
+  human_in_the_loop: 7
+  name: neruva-io Agentic Access
+  operation_count: 166
   slug: neruva-io-agentic-access
-  summary_line: 173 operations · 108 acting · 13 human-in-the-loop
+  summary_line: 166 operations · 104 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - description: Internal API for Neruva platform.
@@ -110,7 +114,7 @@ apis:
   description: The records API from neruva-io — 12 operation(s) for records.
   name: neruva-io Records API
   slug: neruva-io-records-api
-artifact_total: 27
+artifact_total: 47
 common:
 - group: agent
   href: https://artifacts.apis.io/neruva-io/agentic-access/neruva-io-agentic-access.yml
@@ -224,6 +228,21 @@ common:
   title: ''
   type: Support
   url: https://simgen.dev/contact
+- group: commercial
+  href: https://artifacts.apis.io/neruva-io/terms/neruva-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/neruva-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/neruva-io/privacy/neruva-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/neruva-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/neruva-io/eligibility/neruva-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/neruva-io-eligibility.yml
 created: '2026-10-29'
 description: Neruva provides a memory layer for AI coding agents, enabling them to recall prior decisions, facts, and session data across runs. Built for Claude Code, it offers an MCP server at api.neruva.io that stores records, knowledge graphs, causal links, analogies, and memory indexes. The platform powers the SECOND STRIKE game and supports developers to build stateful AI applications with persistent memory, versioned records, and secure storage.
 image: https://neruva.io/brand/og_image.png
@@ -234,9 +253,63 @@ json_schemas:
 - name: AgentRememberRequest
   property_count: 10
   slug: neruva-io-agent-remember-request
+- name: AnalogyRequest
+  property_count: 5
+  slug: neruva-io-analogy-request
+- name: BlendQueryRequest
+  property_count: 5
+  slug: neruva-io-blend-query-request
+- name: CausalAddWorldsRequest
+  property_count: 5
+  slug: neruva-io-causal-add-worlds-request
+- name: EmbedRequest
+  property_count: 1
+  slug: neruva-io-embed-request
+- name: EmbedResponse
+  property_count: 3
+  slug: neruva-io-embed-response
+- name: HDCBRDescribeResponse
+  property_count: 7
+  slug: neruva-io-hdcbrdescribe-response
+- name: IndexDescription
+  property_count: 6
+  slug: neruva-io-index-description
+- name: IndexStats
+  property_count: 4
+  slug: neruva-io-index-stats
+- name: KGQueryTopKRequest
+  property_count: 6
+  slug: neruva-io-kgquery-top-krequest
+- name: KGReplaceFactRequest
+  property_count: 4
+  slug: neruva-io-kgreplace-fact-request
 - name: ModelBeliefAddRequest
   property_count: 12
   slug: neruva-io-model-belief-add-request
+- name: PIIDetectRequest
+  property_count: 3
+  slug: neruva-io-piidetect-request
+- name: PIIDetectResponse
+  property_count: 2
+  slug: neruva-io-piidetect-response
+- name: PIIRedactRequest
+  property_count: 4
+  slug: neruva-io-piiredact-request
+- name: PIIRedactResponse
+  property_count: 2
+  slug: neruva-io-piiredact-response
+- name: PIIRuleCreateRequest
+  property_count: 1
+  slug: neruva-io-piirule-create-request
+- name: PIIRuleSummary
+  property_count: 7
+  slug: neruva-io-piirule-summary
+- name: QueryRequest
+  property_count: 7
+  slug: neruva-io-query-request
+- name: ReadRolesRequest
+  property_count: 5
+  slug: neruva-io-read-roles-request
 - name: RecordQueryRequest
   property_count: 11
   slug: neruva-io-record-query-request
@@ -246,6 +319,12 @@ json_schemas:
 - name: Rung
   property_count: 22
   slug: neruva-io-rung
+- name: TextQueryRequest
+  property_count: 6
+  slug: neruva-io-text-query-request
+- name: UpdateRequest
+  property_count: 4
+  slug: neruva-io-update-request
 jsonld:
 - class_count: 120
   name: Neruva Io Context
@@ -260,14 +339,14 @@ modified: '2026-10-29'
 name: neruva-io
 nav: Providers
 network: true
-overview: 'neruva-io publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Cognitive API, Agent Federated API, Audit API, and 10 more. Tagged areas include Company, Memory, Artificial Intelligence, Agents, and MCP.
+overview: 'neruva-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agent Cognitive API, Agent Federated API, Audit API, and 10 more. Tagged areas include Company, Memory, Artificial Intelligence, Agents, and MCP.
 
 
   The neruva-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  neruva-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 19 more developer resources.'
-random_paper: 6
+  neruva-io''s developer surface includes authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -282,35 +361,52 @@ rules:
     warn: 6
   slug: neruva-io-rules
 scopes:
-- name: Neruva Io Scopes
+- name: neruva-io Scopes
   scope_count: 0
   slug: neruva-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.6
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.17
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 50.7
-    developer_ergonomics: 42.1
+    contract_quality: 57.3
+    developer_ergonomics: 52.9
     discoverability: 68.3
-    operational_transparency: 5.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.3
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -326,21 +422,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/neruva-io/neruva-io-2026-11-03T140106.png
 security:
 - kind: authentication
-  name: Neruva Io Authentication
+  name: neruva-io Authentication
   slug: neruva-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Neruva Io Domain Security
+  name: neruva-io Domain Security
   slug: neruva-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

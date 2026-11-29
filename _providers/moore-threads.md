@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: HTTP and WebSocket speech synthesis. A non-streaming POST /api/v1/tts/generate returns a complete wav/mp3 for up to 300 characters; a WebSocket /api/v2/tts/stream_generate streams base64 PCM chunks wi
@@ -187,6 +191,31 @@ common:
   title: ''
   type: Components
   url: components/moore-threads-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/moore-threads/terms/moore-threads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moore-threads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moore-threads/privacy/moore-threads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moore-threads-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moore-threads/eligibility/moore-threads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moore-threads-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moore-threads/ai-preferences/moore-threads-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moore-threads-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moore-threads/data-license/moore-threads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moore-threads-data-license.yml
 created: '2026-08-26'
 description: 'Moore Threads (摩尔线程智能科技) is a Chinese GPU company founded in June 2020 that builds full-function GPUs and the MUSA (Meta-computing Unified System Architecture) software stack — a CUDA-alternative programming environment covering the MUSA SDK, muDNN, muBLAS, MCCL, Triton-MUSA and the Musify CUDA-porting toolkit. Alongside the silicon and the SDK it operates a small but real public API surface: the AIBook speech platform (HTTP and WebSocket text-to-speech, streaming and recording-file speech recognition, and streaming voice conversion on aibook-api.mthreads.com), the KUAE Cloud (夸娥云) Coding Plan — an OpenAI- and Anthropic-compatible LLM inference endpoint at coding-plan-endpoint.kuaecloud.net serving GLM-4.7 on MTT S5000 GPUs — and the "摩影元像" digital-human Web SDK distributed on npm as `mtai`. None of these surfaces publishes a machine-readable contract; every operation is documented as prose, parameter tables and curl/Python samples on docs.mthreads.com, and access tokens are
   issued by contacting sales.'
@@ -210,34 +239,45 @@ overview: 'Moore Threads is listed with 4 APIs on the [APIs.io](https://apis.io/
   The Moore Threads catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Moore Threads'' developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 20 more developer resources.'
+  Moore Threads'' developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 25 more developer resources.'
 plans:
 - name: Moore Threads Plans Pricing
   plan_count: 4
   slug: moore-threads-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 13
   name: Moore Threads Rate Limits
   slug: moore-threads-rate-limits
 score:
   band: developing
-  composite: 47.5
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 17.9
+      score: 13.6
+      weight: 0.15
+    base: 48.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.07
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 62.8
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 60.7
     discoverability: 71.4
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -254,9 +294,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

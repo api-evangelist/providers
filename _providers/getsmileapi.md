@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 4
-  name: Getsmileapi Agentic Access
+  name: Smile Agentic Access
   operation_count: 92
   slug: getsmileapi-agentic-access
   summary_line: 92 operations · 29 acting · 4 human-in-the-loop
@@ -207,7 +211,7 @@ apis:
   description: The Webhooks API from Smile — 2 operation(s) for webhooks.
   name: Smile Webhooks API
   slug: getsmileapi-webhooks-api
-artifact_total: 47
+artifact_total: 107
 asyncapis:
 - description: ''
   name: Getsmileapi Webhooks
@@ -329,6 +333,162 @@ created: '2026-10-20'
 description: Smile API provides consent-driven employment and income verification services for credit decisioning, credit scoring, KYC, fraud prevention, and pre‑employment screening in the Philippines. It offers APIs for real‑time risk assessment, digital onboarding, document processing, and seamless integration with lending, financing, recruitment, and property rental platforms. The platform emphasizes data privacy, secure account linking, and AI‑powered document extraction to streamline verification workflows for financial institutions and enterprises.
 image: https://cloud-1de12d.becdn.net/media/iW=1200&iH=630/3450f2162d2c4ca8573b24d0679dd68e.png
 json_schemas:
+- name: AccountExportGenerateRequest
+  property_count: 1
+  slug: getsmileapi-account-export-generate-request
+- name: AccountExportGenerateResponse
+  property_count: 4
+  slug: getsmileapi-account-export-generate-response
+- name: Account Get Response
+  property_count: 4
+  slug: getsmileapi-account-get-response
+- name: Account List Response
+  property_count: 4
+  slug: getsmileapi-account-list-response
+- name: Account Get Payload Response
+  property_count: 4
+  slug: getsmileapi-account-payload-get-response
+- name: Alpha Blacklist Get Response
+  property_count: 4
+  slug: getsmileapi-alpha-blacklist-get-response
+- name: Alpha Blacklist List Response
+  property_count: 4
+  slug: getsmileapi-alpha-blacklist-list-response
+- name: Alpha Blacklist Post Response
+  property_count: 4
+  slug: getsmileapi-alpha-blacklist-post-response
+- name: AlphaBlacklist1PostRequest
+  property_count: 0
+  slug: getsmileapi-alpha-blacklist1-post-request
+- name: Alpha Footprint Get Response
+  property_count: 4
+  slug: getsmileapi-alpha-footprint-get-response
+- name: Alpha Footprint List Response
+  property_count: 4
+  slug: getsmileapi-alpha-footprint-list-response
+- name: AlphaFootprintPostRequest
+  property_count: 0
+  slug: getsmileapi-alpha-footprint-post-request
+- name: Alpha Footprint Post Response
+  property_count: 4
+  slug: getsmileapi-alpha-footprint-post-response
+- name: Alpha Maw Get Response
+  property_count: 4
+  slug: getsmileapi-alpha-maw-get-response
+- name: Alpha Maw List Response
+  property_count: 4
+  slug: getsmileapi-alpha-maw-list-response
+- name: AlphaMawPostRequest
+  property_count: 4
+  slug: getsmileapi-alpha-maw-post-request
+- name: Alpha Maw Post Response
+  property_count: 4
+  slug: getsmileapi-alpha-maw-post-response
+- name: Archive Classify Response
+  property_count: 4
+  slug: getsmileapi-archive-classify-response
+- name: ArchiveCreateRequest
+  property_count: 3
+  slug: getsmileapi-archive-create-request
+- name: Archive Create Response
+  property_count: 4
+  slug: getsmileapi-archive-create-response
+- name: Archive Get Response
+  property_count: 4
+  slug: getsmileapi-archive-get-response
+- name: Archive List Response
+  property_count: 4
+  slug: getsmileapi-archive-list-response
+- name: Beta Maw Get Response
+  property_count: 4
+  slug: getsmileapi-beta-maw-get-response
+- name: Beta Maw List Response
+  property_count: 4
+  slug: getsmileapi-beta-maw-list-response
+- name: Beta Maw Post Response
+  property_count: 4
+  slug: getsmileapi-beta-maw-post-response
+- name: BetaMaw2PostRequest
+  property_count: 0
+  slug: getsmileapi-beta-maw2-post-request
+- name: BetaMaw3PostRequest
+  property_count: 0
+  slug: getsmileapi-beta-maw3-post-request
+- name: CommonResponse
+  property_count: 3
+  slug: getsmileapi-common-response
+- name: ConsentTemplateCreateRequest
+  property_count: 5
+  slug: getsmileapi-consent-template-create-request
+- name: ConsentTemplateCreateResponse
+  property_count: 4
+  slug: getsmileapi-consent-template-create-response
+- name: ConsentTemplatesListResponse
+  property_count: 4
+  slug: getsmileapi-consent-template-list-response
+- name: Contribution Get Response
+  property_count: 4
+  slug: getsmileapi-contribution-get-response
+- name: Contribution List Response
+  property_count: 4
+  slug: getsmileapi-contribution-list-response
+- name: Document Get Response
+  property_count: 4
+  slug: getsmileapi-document-get-response
+- name: Document List Response
+  property_count: 4
+  slug: getsmileapi-document-list-response
+- name: Enhanced Income Get Response
+  property_count: 4
+  slug: getsmileapi-eincome-get-response
+- name: Enhanced Income List Response
+  property_count: 4
+  slug: getsmileapi-eincome-list-response
+- name: Employment Get Response
+  property_count: 4
+  slug: getsmileapi-employment-get-response
+- name: Employment List Response
+  property_count: 4
+  slug: getsmileapi-employment-list-response
+- name: FileType List Response
+  property_count: 4
+  slug: getsmileapi-file-type-list-response
+- name: Form Get Response
+  property_count: 4
+  slug: getsmileapi-form-get-response
+- name: Form List Response
+  property_count: 4
+  slug: getsmileapi-form-list-response
+- name: Identity Get Response
+  property_count: 4
+  slug: getsmileapi-identity-get-response
+- name: Identity List Response
+  property_count: 4
+  slug: getsmileapi-identity-list-response
+- name: IncomeEstimator Get Response
+  property_count: 4
+  slug: getsmileapi-income-estimator-get-response
+- name: IncomeEstimator List Response
+  property_count: 4
+  slug: getsmileapi-income-estimator-list-response
+- name: IncomeEstimatorPostRequest
+  property_count: 4
+  slug: getsmileapi-income-estimator-post-request
+- name: IncomeEstimator Post Response
+  property_count: 4
+  slug: getsmileapi-income-estimator-post-response
+- name: Income Get Response
+  property_count: 4
+  slug: getsmileapi-income-get-response
+- name: Income List Response
+  property_count: 4
+  slug: getsmileapi-income-list-response
+- name: Insight Get Response
+  property_count: 4
+  slug: getsmileapi-insight-get-response
+- name: Insight List Response
+  property_count: 4
+  slug: getsmileapi-insight-list-response
 - name: InvitePostRequest
   property_count: 6
   slug: getsmileapi-invite-post-request
@@ -338,6 +498,30 @@ json_schemas:
 - name: InviteTemplateUpdateRequest
   property_count: 5
   slug: getsmileapi-invite-template-update-request
+- name: Liability Get Response
+  property_count: 4
+  slug: getsmileapi-liability-get-response
+- name: Liability List Response
+  property_count: 4
+  slug: getsmileapi-liability-list-response
+- name: LinkGetResponse
+  property_count: 4
+  slug: getsmileapi-link-get-response
+- name: LinkListResponse
+  property_count: 4
+  slug: getsmileapi-link-list-response
+- name: Provider Get Response
+  property_count: 4
+  slug: getsmileapi-provider-get-response
+- name: Provider List Response
+  property_count: 4
+  slug: getsmileapi-provider-list-response
+- name: Rating Get Response
+  property_count: 4
+  slug: getsmileapi-rating-get-response
+- name: Rating List Response
+  property_count: 4
+  slug: getsmileapi-rating-list-response
 - name: schemas-SocialSecurityPostRequest
   property_count: 7
   slug: getsmileapi-schemas-social-security-post-request
@@ -357,14 +541,14 @@ modified: '2026-10-20'
 name: Smile
 nav: Providers
 network: true
-overview: 'Smile publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Archives API, Blacklists (Alpha) API, and 29 more. Tagged areas include Company, Employment Verification, Credit Scoring, KYC, and Fraud Prevention.
+overview: 'Smile publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Accounts API, Archives API, Blacklists (Alpha) API, and 29 more. Tagged areas include Company, Employment Verification, Credit Scoring, KYC, and Fraud Prevention.
 
 
   The Smile catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Smile''s developer surface includes authentication, support, changelog, getting-started guide, documentation, and 19 more developer resources.'
-random_paper: 20
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -380,22 +564,39 @@ rules:
   slug: getsmileapi-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.47
+      facet: regulatory
+      mean: 18.8
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 44.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.84
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 3.9
+    access_clarity: 6.4
     contract_governance: 22.0
-    contract_quality: 78.9
-    developer_ergonomics: 26.8
+    contract_quality: 79.0
+    developer_ergonomics: 39.9
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -403,7 +604,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 46.1
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -419,9 +620,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -429,11 +630,11 @@ score:
 screenshot: https://apis.io/screenshots/getsmileapi/getsmileapi-2026-11-03T132759.png
 security:
 - kind: authentication
-  name: Getsmileapi Authentication
+  name: Smile Authentication
   slug: getsmileapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Getsmileapi Domain Security
+  name: Smile Domain Security
   slug: getsmileapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

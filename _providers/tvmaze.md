@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Tvmaze Agentic Access
+  name: TVmaze Agentic Access
   operation_count: 72
   slug: tvmaze-agentic-access
   summary_line: 72 operations · 24 acting
@@ -55,6 +59,7 @@ apis:
   slug: tvmaze-auth-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Individual episode details including guest cast and crew.
   name: TVmaze Episodes API
   slug: tvmaze-episodes-api
@@ -85,11 +90,13 @@ apis:
   slug: tvmaze-marked-episodes-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Person profiles, cast credits, and crew credits.
   name: TVmaze People API
   slug: tvmaze-people-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Daily and rolling TV and web/streaming schedules.
   name: TVmaze Schedule API
   slug: tvmaze-schedule-api
@@ -105,11 +112,13 @@ apis:
   slug: tvmaze-search-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Season-level metadata and episode listings.
   name: TVmaze Seasons API
   slug: tvmaze-seasons-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Show metadata, episodes, seasons, cast, crew, images, and aliases.
   name: TVmaze Shows API
   slug: tvmaze-shows-api
@@ -120,6 +129,7 @@ apis:
   slug: tvmaze-tagged-shows-api
 - baseURL: https://api.tvmaze.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Bulk timestamps useful for incremental sync of shows and people.
   name: TVmaze Updates API
   slug: tvmaze-updates-api
@@ -378,6 +388,21 @@ common:
   title: ''
   type: Tools
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/tvmaze/terms/tvmaze-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tvmaze-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tvmaze/privacy/tvmaze-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tvmaze-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tvmaze/eligibility/tvmaze-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tvmaze-eligibility.yml
 created: '2026-05-28'
 description: TVmaze is a community-driven TV show database that publishes a free RESTful API for TV show, episode, season, cast, crew, and broadcast/streaming schedule data. The public API is anonymous, CORS-enabled, and licensed under CC BY-SA 4.0. A paid Premium subscription unlocks a separate user-scoped API for managing follows, votes, marks, tags, and scrobbling.
 examples:
@@ -397,37 +422,37 @@ examples:
   name: Public Get Show Updates Example
   slug: public-get-show-updates-example
 - key_count: 4
-  name: Tvmaze Public Castcredit Example
+  name: TVmaze Public Castcredit Example
   slug: tvmaze-public-castcredit-example
 - key_count: 3
-  name: Tvmaze Public Country Example
+  name: TVmaze Public Country Example
   slug: tvmaze-public-country-example
 - key_count: 14
-  name: Tvmaze Public Episode Example
+  name: TVmaze Public Episode Example
   slug: tvmaze-public-episode-example
 - key_count: 3
-  name: Tvmaze Public Externals Example
+  name: TVmaze Public Externals Example
   slug: tvmaze-public-externals-example
 - key_count: 2
-  name: Tvmaze Public Image Example
+  name: TVmaze Public Image Example
   slug: tvmaze-public-image-example
 - key_count: 4
-  name: Tvmaze Public Network Example
+  name: TVmaze Public Network Example
   slug: tvmaze-public-network-example
 - key_count: 10
-  name: Tvmaze Public Person Example
+  name: TVmaze Public Person Example
   slug: tvmaze-public-person-example
 - key_count: 1
-  name: Tvmaze Public Rating Example
+  name: TVmaze Public Rating Example
   slug: tvmaze-public-rating-example
 - key_count: 2
-  name: Tvmaze Public Schedule Example
+  name: TVmaze Public Schedule Example
   slug: tvmaze-public-schedule-example
 - key_count: 12
-  name: Tvmaze Public Season Example
+  name: TVmaze Public Season Example
   slug: tvmaze-public-season-example
 - key_count: 23
-  name: Tvmaze Public Show Example
+  name: TVmaze Public Show Example
   slug: tvmaze-public-show-example
 features:
 - description: No API key required for read access to shows, episodes, schedules, cast, crew, people.
@@ -453,7 +478,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Tvmaze Finops
+  name: TVmaze Finops
   primary_unit: ''
   service_category: ''
   slug: tvmaze-finops
@@ -570,100 +595,100 @@ json_schemas:
   property_count: 4
   slug: tvmaze-public-webchannel
 json_structures:
-- name: Tvmaze Premium Bulkresponse Structure
+- name: TVmaze Premium Bulkresponse Structure
   property_count: 0
   slug: tvmaze-premium-bulkresponse-structure
-- name: Tvmaze Premium Episode Structure
+- name: TVmaze Premium Episode Structure
   property_count: 0
   slug: tvmaze-premium-episode-structure
-- name: Tvmaze Premium Episodevote Structure
+- name: TVmaze Premium Episodevote Structure
   property_count: 0
   slug: tvmaze-premium-episodevote-structure
-- name: Tvmaze Premium Markedepisode Structure
+- name: TVmaze Premium Markedepisode Structure
   property_count: 0
   slug: tvmaze-premium-markedepisode-structure
-- name: Tvmaze Premium Marktype Structure
+- name: TVmaze Premium Marktype Structure
   property_count: 0
   slug: tvmaze-premium-marktype-structure
-- name: Tvmaze Premium Network Structure
+- name: TVmaze Premium Network Structure
   property_count: 0
   slug: tvmaze-premium-network-structure
-- name: Tvmaze Premium Networkfollow Structure
+- name: TVmaze Premium Networkfollow Structure
   property_count: 0
   slug: tvmaze-premium-networkfollow-structure
-- name: Tvmaze Premium Person Structure
+- name: TVmaze Premium Person Structure
   property_count: 0
   slug: tvmaze-premium-person-structure
-- name: Tvmaze Premium Personfollow Structure
+- name: TVmaze Premium Personfollow Structure
   property_count: 0
   slug: tvmaze-premium-personfollow-structure
-- name: Tvmaze Premium Show Structure
+- name: TVmaze Premium Show Structure
   property_count: 0
   slug: tvmaze-premium-show-structure
-- name: Tvmaze Premium Showfollow Structure
+- name: TVmaze Premium Showfollow Structure
   property_count: 0
   slug: tvmaze-premium-showfollow-structure
-- name: Tvmaze Premium Showvote Structure
+- name: TVmaze Premium Showvote Structure
   property_count: 0
   slug: tvmaze-premium-showvote-structure
-- name: Tvmaze Premium Tag Structure
+- name: TVmaze Premium Tag Structure
   property_count: 0
   slug: tvmaze-premium-tag-structure
-- name: Tvmaze Premium Taginstance Structure
+- name: TVmaze Premium Taginstance Structure
   property_count: 0
   slug: tvmaze-premium-taginstance-structure
-- name: Tvmaze Premium Webchannel Structure
+- name: TVmaze Premium Webchannel Structure
   property_count: 0
   slug: tvmaze-premium-webchannel-structure
-- name: Tvmaze Premium Webchannelfollow Structure
+- name: TVmaze Premium Webchannelfollow Structure
   property_count: 0
   slug: tvmaze-premium-webchannelfollow-structure
-- name: Tvmaze Public Aka Structure
+- name: TVmaze Public Aka Structure
   property_count: 0
   slug: tvmaze-public-aka-structure
-- name: Tvmaze Public Castcredit Structure
+- name: TVmaze Public Castcredit Structure
   property_count: 0
   slug: tvmaze-public-castcredit-structure
-- name: Tvmaze Public Character Structure
+- name: TVmaze Public Character Structure
   property_count: 0
   slug: tvmaze-public-character-structure
-- name: Tvmaze Public Country Structure
+- name: TVmaze Public Country Structure
   property_count: 0
   slug: tvmaze-public-country-structure
-- name: Tvmaze Public Crewcredit Structure
+- name: TVmaze Public Crewcredit Structure
   property_count: 0
   slug: tvmaze-public-crewcredit-structure
-- name: Tvmaze Public Episode Structure
+- name: TVmaze Public Episode Structure
   property_count: 0
   slug: tvmaze-public-episode-structure
-- name: Tvmaze Public Externals Structure
+- name: TVmaze Public Externals Structure
   property_count: 0
   slug: tvmaze-public-externals-structure
-- name: Tvmaze Public Image Structure
+- name: TVmaze Public Image Structure
   property_count: 0
   slug: tvmaze-public-image-structure
-- name: Tvmaze Public Links Structure
+- name: TVmaze Public Links Structure
   property_count: 0
   slug: tvmaze-public-links-structure
-- name: Tvmaze Public Network Structure
+- name: TVmaze Public Network Structure
   property_count: 0
   slug: tvmaze-public-network-structure
-- name: Tvmaze Public Person Structure
+- name: TVmaze Public Person Structure
   property_count: 0
   slug: tvmaze-public-person-structure
-- name: Tvmaze Public Rating Structure
+- name: TVmaze Public Rating Structure
   property_count: 0
   slug: tvmaze-public-rating-structure
-- name: Tvmaze Public Schedule Structure
+- name: TVmaze Public Schedule Structure
   property_count: 0
   slug: tvmaze-public-schedule-structure
-- name: Tvmaze Public Season Structure
+- name: TVmaze Public Season Structure
   property_count: 0
   slug: tvmaze-public-season-structure
-- name: Tvmaze Public Show Structure
+- name: TVmaze Public Show Structure
   property_count: 0
   slug: tvmaze-public-show-structure
-- name: Tvmaze Public Webchannel Structure
+- name: TVmaze Public Webchannel Structure
   property_count: 0
   slug: tvmaze-public-webchannel-structure
 jsonld:
@@ -676,21 +701,21 @@ modified: '2026-10-06'
 name: TVmaze
 nav: Providers
 network: true
-overview: 'TVmaze publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Episodes API, followed networks API, and 14 more. Tagged areas include Video, Television, Streaming, Schedule, and Metadata.
+overview: 'TVmaze publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Auth API, Episodes API, followed networks API, and 14 more. Tagged areas include Video, Television, Streaming, Schedule, and Metadata.
 
 
   The TVmaze catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TVmaze''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, developer console, pricing, and 23 more developer resources.'
+  TVmaze''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, developer console, pricing, and 26 more developer resources.'
 plans:
-- name: Tvmaze Plans Pricing
+- name: TVmaze Plans Pricing
   plan_count: 5
   slug: tvmaze-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Tvmaze Rate Limits
+  name: TVmaze Rate Limits
   slug: tvmaze-rate-limits
 rules:
 - authorship: generated
@@ -718,23 +743,40 @@ rules:
   slug: tvmaze-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 53.2
     contract_governance: 27.3
-    contract_quality: 68.3
+    contract_quality: 74.4
     developer_ergonomics: 51.2
-    discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 50.2
+    discoverability: 66.1
+    operational_transparency: 23.8
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     contracts:
@@ -747,9 +789,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -757,11 +799,11 @@ score:
 screenshot: https://apis.io/screenshots/tvmaze/tvmaze-2026-06-20T195842.png
 security:
 - kind: authentication
-  name: Tvmaze Authentication
+  name: TVmaze Authentication
   slug: tvmaze-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tvmaze Domain Security
+  name: TVmaze Domain Security
   slug: tvmaze-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: tvmaze

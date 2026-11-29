@@ -21,95 +21,313 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Aspects API from Diaspora — 2 operation(s) for aspects.
   name: Diaspora Aspects API
+  phrasing_intents:
+  - id: getAspects
+    intent: List my contact aspects
+    question: Which contact aspects have I created?
+  - id: createAspects
+    intent: Create a contact aspect
+    question: How do I create a new contact group?
+  - id: getAspectsByAspectId
+    intent: Get a contact aspect
+    question: What is the name of one aspect?
+  - id: updateAspectsByAspectId
+    intent: Rename or reorder a contact aspect
+    question: Can I rename a contact aspect?
+  - id: deleteAspectsByAspectId
+    intent: Delete a contact aspect
+    question: How do I remove a contact group?
+  phrasing_ops: 5
   slug: diaspora-aspects-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Comments API from Diaspora — 3 operation(s) for comments.
   name: Diaspora Comments API
+  phrasing_intents:
+  - id: getPostsByPostGuidComments
+    intent: List comments on a post
+    question: What comments have been left on a post?
+  - id: createPostsByPostGuidComments
+    intent: Comment on a post
+    question: How do I reply to a post?
+  - id: deletePostsByPostGuidCommentsByCommentGuid
+    intent: Delete a comment
+    question: Can I delete a comment I posted?
+  - id: createPostsByPostGuidCommentsByCommentGuidReport
+    intent: Report a comment
+    question: How do I flag a comment as inappropriate?
+  phrasing_ops: 4
   slug: diaspora-comments-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Contacts API from Diaspora — 2 operation(s) for contacts.
   name: Diaspora Contacts API
+  phrasing_intents:
+  - id: getAspectsByAspectIdContacts
+    intent: List contacts in an aspect
+    question: Who are the people in one of my aspects?
+  - id: createAspectsByAspectIdContacts
+    intent: Add a contact to an aspect
+    question: How do I put a person into an aspect?
+  - id: deleteAspectsByAspectIdContactsByPersonGuid
+    intent: Remove a contact from an aspect
+    question: How do I take someone out of an aspect?
+  phrasing_ops: 3
   slug: diaspora-contacts-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Conversations API from Diaspora — 3 operation(s) for conversations.
   name: Diaspora Conversations API
+  phrasing_intents:
+  - id: getConversations
+    intent: List all conversations
+    question: Which conversations do I have in diaspora*?
+  - id: createConversations
+    intent: Start a new conversation
+    question: How do I start a new conversation with someone?
+  - id: getConversationsByConversationGuid
+    intent: Get a conversation
+    question: What are the details of one conversation?
+  - id: deleteConversationsByConversationGuid
+    intent: Hide a conversation
+    question: How do I hide a conversation I don't want to see?
+  - id: updateConversationsByConversationGuid
+    intent: Mark a conversation as read
+    question: How do I mark a conversation as read?
+  - id: getConversationsByConversationGuidMessages
+    intent: List messages in a conversation
+    question: What messages are in a conversation?
+  - id: createConversationsByConversationGuidMessages
+    intent: Send a message to a conversation
+    question: How do I reply to a conversation?
+  phrasing_ops: 7
   slug: diaspora-conversations-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Likes API from Diaspora — 2 operation(s) for likes.
   name: Diaspora Likes API
+  phrasing_intents:
+  - id: getPostsByPostGuidCommentsByCommentGuidLikes
+    intent: List likes on a comment
+    question: Who has liked a particular comment on a post?
+  - id: createPostsByPostGuidCommentsByCommentGuidLikes
+    intent: Like a comment
+    question: How do I like a comment on a post?
+  - id: deletePostsByPostGuidCommentsByCommentGuidLikes
+    intent: Unlike a comment
+    question: How do I take back a like on a comment?
+  - id: getPostsByPostGuidLikes
+    intent: List likes on a post
+    question: Who has liked a post?
+  - id: createPostsByPostGuidLikes
+    intent: Like a post
+    question: How do I like a post?
+  - id: deletePostsByPostGuidLikes
+    intent: Unlike a post
+    question: How do I take back a like on a post?
+  phrasing_ops: 6
   slug: diaspora-likes-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Notifications API from Diaspora — 2 operation(s) for notifications.
   name: Diaspora Notifications API
+  phrasing_intents:
+  - id: getNotifications
+    intent: List all notifications
+    question: What notifications have I received?
+  - id: getNotificationsByNotificationId
+    intent: Get one notification
+    question: How do I read a single notification?
+  - id: updateNotificationsByNotificationId
+    intent: Mark a notification as unread
+    question: How do I mark a notification as unread?
+  phrasing_ops: 3
   slug: diaspora-notifications-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Photos API from Diaspora — 2 operation(s) for photos.
   name: Diaspora Photos API
+  phrasing_intents:
+  - id: getPhotos
+    intent: List my uploaded photos
+    question: Which photos have I uploaded to diaspora*?
+  - id: createPhotos
+    intent: Upload a photo
+    question: How do I upload a photo to diaspora*?
+  - id: getPhotosByPhotoGuid
+    intent: Get one photo
+    question: How do I view a single photo by its GUID?
+  - id: deletePhotosByPhotoGuid
+    intent: Delete a photo
+    question: How do I delete a photo I uploaded?
+  phrasing_ops: 4
   slug: diaspora-photos-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Post interactions API from Diaspora — 5 operation(s) for post interactions.
   name: Diaspora Post interactions API
+  phrasing_intents:
+  - id: createPostsByPostGuidHide
+    intent: Hide or unhide a post
+    question: How do I hide a post from my stream?
+  - id: createPostsByPostGuidMute
+    intent: Mute a post
+    question: How do I stop seeing a post in my stream?
+  - id: createPostsByPostGuidReport
+    intent: Report a post
+    question: How do I report a post as inappropriate?
+  - id: createPostsByPostGuidSubscribe
+    intent: Subscribe to a post
+    question: How do I follow a post so I see its replies?
+  - id: createPostsByPostGuidVote
+    intent: Vote on a poll
+    question: How do I vote in a poll on a post?
+  phrasing_ops: 5
   slug: diaspora-post-interactions-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Posts API from Diaspora — 2 operation(s) for posts.
   name: Diaspora Posts API
+  phrasing_intents:
+  - id: createPosts
+    intent: Publish a post
+    question: How do I post a status update on diaspora*?
+  - id: getPostsByPostGuid
+    intent: Get a post
+    question: How do I read the text and author of a post?
+  - id: deletePostsByPostGuid
+    intent: Delete a post
+    question: How do I delete a post I posted?
+  phrasing_ops: 3
   slug: diaspora-posts-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Reshares API from Diaspora — 1 operation(s) for reshares.
   name: Diaspora Reshares API
+  phrasing_intents:
+  - id: getPostsByPostGuidReshares
+    intent: List who reshared a post
+    question: Who has reshared a particular post?
+  - id: createPostsByPostGuidReshares
+    intent: Reshare a post
+    question: How do I reshare a post on diaspora*?
+  phrasing_ops: 2
   slug: diaspora-reshares-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Search API from Diaspora — 3 operation(s) for search.
   name: Diaspora Search API
+  phrasing_intents:
+  - id: getSearchPosts
+    intent: Search public posts
+    question: Which public posts exist on diaspora?
+  - id: getSearchTags
+    intent: Search public tags
+    question: What public hashtags exist on diaspora?
+  - id: getSearchUsers
+    intent: Search public users
+    question: Who are the public users on diaspora?
+  phrasing_ops: 3
   slug: diaspora-search-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Streams API from Diaspora — 7 operation(s) for streams.
   name: Diaspora Streams API
+  phrasing_intents:
+  - id: getStreamsActivity
+    intent: Get the activity stream
+    question: What is happening on my diaspora* pod right now?
+  - id: getStreamsAspects
+    intent: Get an aspect stream
+    question: How do I see posts from one of my aspects?
+  - id: getStreamsCommented
+    intent: Get the commented stream
+    question: Which posts have I commented on?
+  - id: getStreamsLiked
+    intent: Get the liked stream
+    question: Which posts have I liked?
+  - id: getStreamsMain
+    intent: Get the main stream
+    question: What does my main stream show?
+  - id: getStreamsMentions
+    intent: Get the mentions stream
+    question: Who has mentioned me?
+  - id: getStreamsTags
+    intent: Get the tag stream
+    question: Can I see posts tagged with a specific hashtag?
+  phrasing_ops: 7
   slug: diaspora-streams-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Tag followings API from Diaspora — 2 operation(s) for tag followings.
   name: Diaspora Tag followings API
+  phrasing_intents:
+  - id: getTagFollowings
+    intent: List followed tags
+    question: Which hashtags am I following on diaspora*?
+  - id: createTagFollowings
+    intent: Follow a tag
+    question: How do I follow a hashtag on diaspora*?
+  - id: deleteTagFollowingsByTagName
+    intent: Unfollow a tag
+    question: How do I stop following a hashtag?
+  phrasing_ops: 3
   slug: diaspora-tag-followings-api
 - baseURL: https://diaspora.social/api/v1
   baseurl_source: declared
   description: The Users API from Diaspora — 5 operation(s) for users.
   name: Diaspora Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get my own profile
+    question: What name, location and bio do I have on diaspora*?
+  - id: updateUser
+    intent: Update my profile
+    question: How do I change my profile name or bio?
+  - id: getUsersByPersonGuid
+    intent: Get another user's profile
+    question: What does a particular person's profile say about them?
+  - id: createUsersByPersonGuidBlock
+    intent: Block a user
+    question: How do I block someone on diaspora*?
+  - id: deleteUsersByPersonGuidBlock
+    intent: Unblock a user
+    question: How do I unblock someone I blocked?
+  - id: getUsersByPersonGuidPhotos
+    intent: List a user's photos
+    question: What photos has a person posted?
+  - id: getUsersByPersonGuidPosts
+    intent: List a user's posts
+    question: What has a person posted on diaspora*?
+  phrasing_ops: 7
   slug: diaspora-users-api
 artifact_total: 38
 collections:
@@ -156,6 +374,11 @@ collections:
   name: diaspora* Aspects Users API
   slug: open-diaspora-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/diaspora/capabilities/diaspora-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/diaspora-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -314,6 +537,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/diaspora/terms/diaspora-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diaspora-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/diaspora/data-license/diaspora-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diaspora-data-license.yml
 created: '2026-07-17'
 description: diaspora* is a privacy-aware, decentralized, open source social network, launched in 2010 and released under the AGPL. Rather than running on servers owned by a single company, diaspora* runs as a federated network of independently operated servers called "pods" — anyone can join an existing pod or host their own, and users own their own data. Its "aspects" model lets people organize contacts into groups and control exactly which audience sees each post, alongside hashtags, mentions, reshares, likes, polls, photos and private conversations. Pods federate with each other using the diaspora* federation protocol. Since release 0.9.0.0 the project officially supports third-party applications through a documented JSON REST API at /api/v1 on every pod, authenticated with OpenID Connect Core 1.0 including Dynamic Client Registration — a necessity in a decentralized network where an application cannot pre-register with every pod it might talk to.
 image: https://diasporafoundation.org/assets/logo-e280790b46ace035cde8657c606b7b8cf6d925c7313a48f3d53a6340f59d5dfd.png
@@ -326,14 +559,14 @@ modified: '2026-07-20'
 name: Diaspora
 nav: Providers
 network: true
-overview: 'Diaspora publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aspects API, Comments API, Contacts API, and 11 more. Tagged areas include Company, Social, Social Network, Decentralized, and Federated.
+overview: 'Diaspora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Aspects API, Comments API, Contacts API, and 11 more. Tagged areas include Company, Social, Social Network, Decentralized, and Federated.
 
 
   The Diaspora catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Diaspora''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 28 more developer resources.'
-random_paper: 11
+  Diaspora''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 31 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 112
@@ -354,9 +587,26 @@ scopes:
   summary_line: 16 scopes
 score:
   band: developing
-  composite: 43.9
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.46
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -364,13 +614,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 51.8
+    contract_quality: 61.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 43.9
+    operational_transparency: 35.7
+  previous_composite: 46.5
   provenance:
     conformance: derived
     contracts:
@@ -386,8 +636,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

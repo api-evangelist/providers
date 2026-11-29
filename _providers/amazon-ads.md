@@ -17,16 +17,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 18.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -92,7 +96,7 @@ apis:
   description: The Install API from Amazon Ads — 1 operation(s) for install.
   name: Amazon Ads Install API
   slug: amazon-ads-install-api
-artifact_total: 21
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/amazon-ads/agentic-access/amazon-ads-agentic-access.yml
@@ -148,11 +152,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/amazon-ads-aws-security.txt
-- group: agent
-  href: https://artifacts.apis.io/amazon-ads/well-known/amazon-ads-well-known.yml
-  title: ''
-  type: WellKnown
-  url: well-known/amazon-ads-well-known.yml
 - group: other
   href: https://artifacts.apis.io/amazon-ads/hosts/amazon-ads-hosts.yml
   title: ''
@@ -205,6 +204,21 @@ common:
   title: ''
   type: Website
   url: https://advertising.amazon.com
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ads/terms/amazon-ads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ads/eligibility/amazon-ads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-ads-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ads/data-license/amazon-ads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-ads-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: No OpenAPI, AsyncAPI, GraphQL, or other contract found on advertised hosts.
@@ -223,6 +237,12 @@ json_schemas:
 - name: PostActivationstatuscheckResponse
   property_count: 7
   slug: amazon-ads-post-activationstatuscheck-response
+- name: PostCancelgiftcardRequest
+  property_count: 2
+  slug: amazon-ads-post-cancelgiftcard-request
+- name: PostCancelgiftcardResponse
+  property_count: 2
+  slug: amazon-ads-post-cancelgiftcard-response
 - name: PostDeactivategiftcardRequest
   property_count: 4
   slug: amazon-ads-post-deactivategiftcard-request
@@ -251,8 +271,8 @@ overview: 'Amazon Ads is listed with 9 APIs on the [APIs.io](https://apis.io/) n
   The Amazon Ads catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Amazon Ads'' developer surface includes authentication, signup flow, changelog, getting-started guide, documentation, and 19 more developer resources.'
-random_paper: 19
+  Amazon Ads'' developer surface includes authentication, signup flow, changelog, getting-started guide, documentation, and 21 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -268,23 +288,40 @@ rules:
   slug: amazon-ads-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.63
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 25.6
-    developer_ergonomics: 27.4
-    discoverability: 70.5
-    operational_transparency: 15.8
-  previous_composite: 31.9
+    contract_quality: 29.2
+    developer_ergonomics: 33.3
+    discoverability: 71.4
+    operational_transparency: 28.6
+  previous_composite: 35.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -299,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

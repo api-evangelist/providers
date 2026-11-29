@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -55,31 +59,118 @@ apis:
   baseurl_source: spec
   description: Create and manage application keys for access control
   name: Backblaze Application Keys API
+  phrasing_intents:
+  - id: createKey
+    intent: Create an application key
+    question: How do I create an application key limited to one bucket?
+  - id: deleteKey
+    intent: Delete an application key
+    question: How do I revoke an application key I no longer need?
+  - id: listKeys
+    intent: List application keys
+    question: Which application keys exist on my account?
+  phrasing_ops: 3
   slug: backblaze-application-keys-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Account authorization and token management
   name: Backblaze Authorization API
+  phrasing_intents:
+  - id: authorizeAccount
+    intent: Authorize an account for the B2 API
+    question: How do I get an authorization token to call the B2 API?
+  - id: getDownloadAuthorization
+    intent: Generate a download token for a private bucket
+    question: How do I let someone download files from a private bucket without giving them my key?
+  phrasing_ops: 2
   slug: backblaze-authorization-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Bucket creation, management, and configuration
   name: Backblaze Buckets API
+  phrasing_intents:
+  - id: createBucket
+    intent: Create a B2 bucket
+    question: How do I create a new bucket for my account?
+  - id: deleteBucket
+    intent: Delete a bucket
+    question: How do I delete a bucket?
+  - id: listBuckets
+    intent: List buckets
+    question: Which buckets do I have?
+  - id: updateBucket
+    intent: Update a bucket's settings
+    question: How do I change a bucket's privacy setting?
+  phrasing_ops: 4
   slug: backblaze-buckets-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: File upload, download, listing, deletion, and metadata
   name: Backblaze Files API
+  phrasing_intents:
+  - id: getUploadUrl
+    intent: Get an upload URL for a bucket
+    question: How do I get a URL to upload a single file to a bucket?
+  - id: uploadFile
+    intent: Upload a file to B2
+    question: How do I upload a file to B2 and get its file ID?
+  - id: downloadFileById
+    intent: Download a file by its ID
+    question: How do I download a file when I only have its file ID?
+  - id: downloadFileByName
+    intent: Download a file by name from a bucket
+    question: How do I download a file from a bucket by its name?
+  - id: getFileInfo
+    intent: Get information about a stored file
+    question: What are the details of a file stored in B2?
+  - id: deleteFileVersion
+    intent: Delete one version of a file
+    question: How do I delete an old version of a file?
+  - id: listFileNames
+    intent: List file names in a bucket
+    question: Which files are in a bucket, without their full versions?
+  - id: listFileVersions
+    intent: List all versions of files in a bucket
+    question: How do I see every version of every file in a bucket?
+  phrasing_ops: 10
   slug: backblaze-files-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Multi-part upload for large files
   name: Backblaze Large Files API
+  phrasing_intents:
+  - id: startLargeFile
+    intent: Start a large file upload
+    question: How do I upload a file over 100MB in B2?
+  - id: getUploadPartUrl
+    intent: Get an upload URL for a large file part
+    question: Where do I upload the parts of a large file?
+  - id: finishLargeFile
+    intent: Finish a large file upload
+    question: How do I turn uploaded parts into a file?
+  - id: cancelLargeFile
+    intent: Cancel a large file upload
+    question: Can I cancel a large file upload and delete its parts?
+  - id: listParts
+    intent: List parts of a large file
+    question: Which parts of a large file have been uploaded?
+  - id: listUnfinishedLargeFiles
+    intent: List unfinished large file uploads
+    question: What large file uploads are still in progress?
+  phrasing_ops: 6
   slug: backblaze-large-files-api
 - baseURL: https://api.backblazeb2.com
   baseurl_source: spec
   description: Bucket event notification configuration
   name: Backblaze Notifications API
+  phrasing_intents:
+  - id: getBucketNotificationRules
+    intent: Get a bucket's notification rules
+    question: What notification rules are set on my B2 bucket?
+  - id: setBucketNotificationRules
+    intent: Set a bucket's notification rules
+    question: How do I set which events trigger notifications on a bucket?
+  phrasing_ops: 2
   slug: backblaze-notifications-api
 arazzos:
 - description: Authorize the account, then create a new private bucket using the returned account context.
@@ -145,6 +236,11 @@ collections:
   name: Backblaze B2 Native Application Keys Notifications API
   slug: open-backblaze-notifications-api
 common:
+- group: other
+  href: https://artifacts.apis.io/backblaze/capabilities/backblaze-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/backblaze-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/backblaze/plans/backblaze-plans-pricing.yml
   title: ''
@@ -405,6 +501,16 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://www.backblaze.com/blog/introducing-the-backblaze-b2-mcp-server/
+- group: other
+  href: https://artifacts.apis.io/backblaze/privacy/backblaze-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backblaze-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backblaze/compliance/backblaze-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/backblaze-compliance.yml
 created: '2025-03-01'
 description: Backblaze is a cloud storage and data backup provider offering B2 Cloud Storage - a low-cost, S3-compatible object storage service. Backblaze provides both a native B2 API and an S3-compatible API, enabling developers to build applications that store unlimited data at a fraction of major cloud provider costs. Features include file versioning, lifecycle rules, event notifications, object lock, cross-region replication, and a Cloudflare bandwidth alliance for zero-egress CDN delivery.
 examples:
@@ -840,12 +946,12 @@ overview: 'Backblaze is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The Backblaze catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Backblaze''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, pricing, and 50 more developer resources.'
+  Backblaze''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, pricing, and 53 more developer resources.'
 plans:
 - name: Backblaze Plans Pricing
   plan_count: 2
   slug: backblaze-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Backblaze Rate Limits
@@ -876,9 +982,26 @@ rules:
   slug: backblaze-spectral-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.43
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 64.0
     catalog_earned_first_party: 8.0
     catalog_gap: 51.0
@@ -886,13 +1009,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 23.0
+    contract_quality: 26.5
     developer_ergonomics: 82.1
-    discoverability: 53.6
-    operational_transparency: 34.2
-  previous_composite: 50.9
+    discoverability: 60.7
+    operational_transparency: 33.3
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -911,9 +1034,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

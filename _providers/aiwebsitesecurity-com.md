@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.9
-  scored_at: '2026-11-06'
+  score: 0.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Provides security analysis tools via MCP endpoint.
@@ -110,6 +114,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aiwebsitesecurity.com/mentions-legales
+- group: commercial
+  href: https://artifacts.apis.io/aiwebsitesecurity-com/terms/aiwebsitesecurity-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiwebsitesecurity-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiwebsitesecurity-com/eligibility/aiwebsitesecurity-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiwebsitesecurity-com-eligibility.yml
 created: '2026-11-01'
 description: AI Website Security provides AI‑driven analysis and protection for websites, automatically verifying the provenance of every file on a site. It monitors changes, detects unauthorized modifications, offers real‑time alerts, and can restore sites to a verified state without installing software. Services include file‑justification, continuous monitoring, breach detection, and automated remediation, available in French, English and German.
 image: https://aiwebsitesecurity.com/opengraph-image
@@ -125,31 +139,48 @@ network: true
 overview: 'AI Website Security is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Security, Artificial Intelligence, Websites, Monitoring, and Compliance.
 
 
-  AI Website Security''s developer surface includes pricing and 13 more developer resources.'
+  AI Website Security''s developer surface includes pricing and 15 more developer resources.'
 plans:
-- name: Aiwebsitesecurity Com Plans Pricing
+- name: AI Website Security Plans Pricing
   plan_count: 5
   slug: aiwebsitesecurity-com-plans-pricing
-random_paper: 1
+random_paper: 25
 score:
   band: emerging
-  composite: 16.6
+  composite: 21.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 21.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.68
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 65.0
-    operational_transparency: 5.3
-  previous_composite: 21.0
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.7
   provenance:
     mcp: derived
   regulatory:
@@ -157,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,11 +198,11 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aiwebsitesecurity Com Domain Security
+  name: AI Website Security Domain Security
   slug: aiwebsitesecurity-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aiwebsitesecurity Com Vulnerability Disclosure
+  name: AI Website Security Vulnerability Disclosure
   slug: aiwebsitesecurity-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aiwebsitesecurity-com

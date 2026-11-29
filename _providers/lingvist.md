@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The OAuth 2.0 protected API behind the Lingvist learning platform. Lingvist publishes no reference documentation for it; the authorization, token and user-profile endpoints are documented in Lingvist'
@@ -142,6 +146,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lingvist-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lingvist/terms/lingvist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lingvist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lingvist/privacy/lingvist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lingvist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lingvist/eligibility/lingvist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lingvist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lingvist/ai-preferences/lingvist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lingvist-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lingvist/data-license/lingvist-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lingvist-data-license.yml
 created: '2026-07-17'
 description: Lingvist is an Estonian education technology company building an AI-powered language-learning platform that uses machine learning, language statistics and spaced repetition to teach the vocabulary a learner actually needs. It was founded by Mait Müntel, a physicist who worked on the Higgs boson discovery team at CERN and built the first prototype to teach himself French. Lingvist maps each learner's knowledge in real time and adapts course material to them individually, offering 60+ courses across 15+ languages, a Custom Decks feature that turns a learner's own words or texts into a course, and a Lingvist for Business offering. Lingvist does not operate a public, self-serve API program - no developer portal, API reference or machine-readable specification is published. It does run an OAuth 2.0 protected API at api.lingvist.com whose endpoints are publicly documented only through Lingvist's own open-source NodeBB single-sign-on plugin, with client credentials arranged directly
   with Lingvist rather than self-registered.
@@ -154,18 +183,29 @@ network: true
 overview: 'Lingvist is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Language Learning, EdTech, and Artificial Intelligence.
 
 
-  Lingvist''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 15 more developer resources.'
-random_paper: 16
+  Lingvist''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 20 more developer resources.'
+random_paper: 22
 scopes:
 - name: Lingvist Scopes
   scope_count: 1
   slug: lingvist-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 18.4
+      score: 26.4
+      weight: 0.15
+    base: 24.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.19
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -173,18 +213,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 45.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - estonia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 25.2
+  previous_composite: 26.2
   provenance:
     conformance: first-party
   regulatory:
@@ -192,9 +232,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -114,6 +118,11 @@ common:
   title: ''
   type: Website
   url: https://dreambase.com
+- group: other
+  href: https://artifacts.apis.io/dreambase/privacy/dreambase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dreambase-privacy-policy.yml
 created: '2026-07-17'
 description: Dreambase is an AI-native analytics platform for Supabase. AI data agents connect to a Supabase project in one click via Supabase Auth, automatically detect the schema, and produce live dashboards, automated reports, and business insights without a separate data warehouse or a dedicated data team. An Analyst Agent builds and configures dashboards, ad-hoc reports enrich Supabase data with external sources, and Supabase Health Assessments scan projects for security, performance, and reliability issues with recommended fixes. Data sources beyond Postgres flow in through a plugin marketplace of MCP tools and REST APIs unified into cached datasets. Founded in 2024 and backed by a seed round led by Felicis with participation from Supabase executives.
 image: https://framerusercontent.com/images/fgMgSw80nMFDR7BquNzNXt5ALC8.png
@@ -129,17 +138,28 @@ network: true
 overview: 'Dreambase is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Business Intelligence, Supabase, and PostgreSQL.
 
 
-  Dreambase''s developer surface includes documentation, getting-started guide, engineering blog, changelog, pricing, signup flow, support, and 10 more developer resources.'
+  Dreambase''s developer surface includes documentation, getting-started guide, engineering blog, changelog, pricing, signup flow, support, and 11 more developer resources.'
 plans:
 - name: Dreambase Plans Pricing
   plan_count: 4
   slug: dreambase-plans-pricing
-random_paper: 20
+random_paper: 22
 score:
   band: thin
-  composite: 31.5
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 27.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.12
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -147,13 +167,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 58.3
-    operational_transparency: 26.3
-  previous_composite: 31.5
+    operational_transparency: 23.8
+  previous_composite: 29.1
   provenance:
     mcp: first-party
   regulatory:
@@ -162,8 +182,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

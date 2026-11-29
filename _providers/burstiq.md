@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 1
-  name: Burstiq Agentic Access
+  name: BurstIQ Agentic Access
   operation_count: 171
   slug: burstiq-agentic-access
   summary_line: 171 operations · 85 acting · 1 human-in-the-loop
@@ -319,6 +323,11 @@ common:
   title: ''
   type: Website
   url: https://burstiq.com
+- group: other
+  href: https://artifacts.apis.io/burstiq/privacy/burstiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/burstiq-privacy-policy.yml
 created: '2026-07-17'
 description: BurstIQ is a health-and-data technology company whose LifeGraph platform pairs a blockchain-secured knowledge graph (GraphChain) with granular consent-and-ownership wallets and configurable data pipelines to give enterprises trusted, agent-ready data. The LifeGraph REST API (OpenAPI 3.1, version 2.42.0) exposes 171 operations across GraphChain Smart Data Objects, user and system wallets, dictionaries, glossaries, edge definitions, data pipelines, job management, and an OData v4 query surface, secured with bearer (JWT) authentication. BurstIQ was surfaced as a 500 Global portfolio company and enriched into the API Evangelist network.
 image: https://burstiq.com/favicon.ico
@@ -327,14 +336,14 @@ modified: '2026-10-06'
 name: BurstIQ
 nav: Providers
 network: true
-overview: 'BurstIQ publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including BlastAI APIs API, Customer Directory APIs API, Data Pipeline APIs API, and 18 more. Tagged areas include Company, Health, Data, Blockchain, and Knowledge Graph.
+overview: 'BurstIQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including BlastAI APIs API, Customer Directory APIs API, Data Pipeline APIs API, and 18 more. Tagged areas include Company, Health, Data, Blockchain, and Knowledge Graph.
 
 
   The BurstIQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BurstIQ''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 17 more developer resources.'
-random_paper: 10
+  BurstIQ''s developer surface includes authentication, documentation, API reference, engineering blog, support, and 18 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -350,23 +359,40 @@ rules:
   slug: burstiq-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 31.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.79
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 50.7
+    contract_quality: 57.5
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.9
+    operational_transparency: 4.8
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,9 +408,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -392,11 +418,11 @@ score:
 screenshot: https://apis.io/screenshots/burstiq/burstiq-2026-07-25T204112.png
 security:
 - kind: authentication
-  name: Burstiq Authentication
+  name: BurstIQ Authentication
   slug: burstiq-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Burstiq Domain Security
+  name: BurstIQ Domain Security
   slug: burstiq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

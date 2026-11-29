@@ -20,32 +20,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 64
-  human_in_the_loop: 4
-  name: Amazon Workspaces Agentic Access
-  operation_count: 65
+- acting_count: 94
+  human_in_the_loop: 9
+  name: Amazon WorkSpaces Agentic Access
+  operation_count: 97
   slug: amazon-workspaces-agentic-access
-  summary_line: 65 operations · 64 acting · 4 human-in-the-loop
-api_count: 1
+  summary_line: 97 operations · 94 acting · 9 human-in-the-loop
+api_count: 10
 apis:
 - baseURL: https://workspaces.amazonaws.com
   baseurl_source: declared
@@ -67,7 +71,37 @@ apis:
   description: The Workspaces Workspaces Pool API from Amazon WorkSpaces — 5 operation(s) for workspaces workspaces pool.
   name: Amazon WorkSpaces Workspaces Workspaces Pool API
   slug: amazon-workspaces-workspaces-pool-api
-artifact_total: 975
+- baseURL: https://workspaces.amazonaws.com
+  baseurl_source: declared
+  description: The Workspaces Devices API from Amazon WorkSpaces — 2 operation(s) for workspaces devices.
+  name: Amazon WorkSpaces Workspaces Devices API
+  slug: amazon-workspaces-devices-api
+- baseURL: https://workspaces.amazonaws.com
+  baseurl_source: declared
+  description: The Workspaces Environments API from Amazon WorkSpaces — 2 operation(s) for workspaces environments.
+  name: Amazon WorkSpaces Workspaces Environments API
+  slug: amazon-workspaces-environments-api
+- baseURL: https://workspaces.amazonaws.com
+  baseurl_source: declared
+  description: The Workspaces Softwaresets API from Amazon WorkSpaces — 2 operation(s) for workspaces softwaresets.
+  name: Amazon WorkSpaces Workspaces Softwaresets API
+  slug: amazon-workspaces-softwaresets-api
+- baseURL: https://workspaces.amazonaws.com
+  baseurl_source: declared
+  description: The Workspaces Tags API from Amazon WorkSpaces — 1 operation(s) for workspaces tags.
+  name: Amazon WorkSpaces Workspaces Tags API
+  slug: amazon-workspaces-tags-api
+- baseURL: https://workspaces.amazonaws.com
+  baseurl_source: declared
+  description: The Workspaces Volume API from Amazon WorkSpaces — 5 operation(s) for workspaces volume.
+  name: Amazon WorkSpaces Workspaces Volume API
+  slug: amazon-workspaces-volume-api
+- baseURL: https://workspaces.amazonaws.com
+  baseurl_source: declared
+  description: The Workspaces Workspace Instance API from Amazon WorkSpaces — 4 operation(s) for workspaces workspace instance.
+  name: Amazon WorkSpaces Workspaces Workspace Instance API
+  slug: amazon-workspaces-workspace-instance-api
+artifact_total: 1036
 collections:
 - collection_type: postman
   name: 'Amazon WorkSpaces #X Amz Target=WorkspacesService.AssociateConnectionAlias #X Amz Target=WorkspacesService.AssociateConnectionAlias #X Amz Target=WorkspacesService.AssociateConnectionAlias API'
@@ -460,6 +494,111 @@ collections:
   name: 'Amazon WorkSpaces #X Amz Target=WorkspacesService.AssociateConnectionAlias #X Amz Target=WorkspacesService.AssociateConnectionAlias #X Amz Target=WorkspacesService.UpdateWorkspaceImagePermission API'
   slug: open-amazon-workspaces-x-amz-target-workspacesservice-updateworkspaceimagepermission-api
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/rules/amazon-workspaces-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workspaces-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/rules/amazon-workspaces-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workspaces-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/rules/amazon-workspaces-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-workspaces-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/vocabulary/amazon-workspaces-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-workspaces-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/data-model/amazon-workspaces-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-workspaces-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/conventions/amazon-workspaces-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-workspaces-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/conventions/amazon-workspaces-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-workspaces-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/lifecycle/amazon-workspaces-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-workspaces-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/errors/amazon-workspaces-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-workspaces-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-workspaces/conformance/amazon-workspaces-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-workspaces-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-workspaces/llms/amazon-workspaces-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-workspaces-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-workspaces/well-known/amazon-workspaces-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-workspaces-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-workspaces/well-known/amazon-workspaces-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-workspaces-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workspaces/hosts/amazon-workspaces-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-workspaces-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-workspaces/vendors/amazon-workspaces-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-workspaces-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workspaces/packages/amazon-workspaces-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-workspaces-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-workspaces/packages/amazon-workspaces-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-workspaces-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-workspaces/rate-limits/amazon-workspaces-rate-limits.yml
   title: ''
@@ -543,10 +682,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/workspaces/
-- group: start
-  title: ''
   type: Signup
   url: https://signin.aws.amazon.com/signup?request_type=register
 - group: start
@@ -571,6 +706,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-workspaces-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-workspaces/terms/amazon-workspaces-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-workspaces-terms-of-service.yml
 created: '2024-01-15'
 description: Amazon WorkSpaces is a managed, secure Desktop-as-a-Service (DaaS) solution that enables you to provision cloud-based virtual desktops for your users. It eliminates the need to procure and deploy hardware or install complex software, providing persistent desktops accessible from various devices with built-in security and management capabilities. The API provides 65 operations for workspace lifecycle management, bundle and directory management, image management, and IP access control groups.
 examples:
@@ -1029,13 +1169,175 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Workspaces Finops
+  name: Amazon WorkSpaces Finops
   primary_unit: ''
   service_category: ''
   slug: amazon-workspaces-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-workspaces.png
 json_schemas:
+- name: AcceptAccountLinkInvitationRequest
+  property_count: 2
+  slug: amazon-workspaces-accept-account-link-invitation-request
+- name: AcceptAccountLinkInvitationResult
+  property_count: 1
+  slug: amazon-workspaces-accept-account-link-invitation-result
+- name: AssociateVolumeRequest
+  property_count: 3
+  slug: amazon-workspaces-associate-volume-request
+- name: CreateAccountLinkInvitationRequest
+  property_count: 2
+  slug: amazon-workspaces-create-account-link-invitation-request
+- name: CreateAccountLinkInvitationResult
+  property_count: 1
+  slug: amazon-workspaces-create-account-link-invitation-result
+- name: CreateEnvironmentRequest
+  property_count: 11
+  slug: amazon-workspaces-create-environment-request
+- name: CreateVolumeRequest
+  property_count: 10
+  slug: amazon-workspaces-create-volume-request
+- name: CreateWorkspaceInstanceRequest
+  property_count: 4
+  slug: amazon-workspaces-create-workspace-instance-request
+- name: CreateWorkspacesPoolRequest
+  property_count: 9
+  slug: amazon-workspaces-create-workspaces-pool-request
+- name: DeleteAccountLinkInvitationRequest
+  property_count: 2
+  slug: amazon-workspaces-delete-account-link-invitation-request
+- name: DeleteDeviceRequest
+  property_count: 2
+  slug: amazon-workspaces-delete-device-request
+- name: DeleteEnvironmentRequest
+  property_count: 2
+  slug: amazon-workspaces-delete-environment-request
+- name: DeleteVolumeRequest
+  property_count: 1
+  slug: amazon-workspaces-delete-volume-request
+- name: DeleteWorkspaceInstanceRequest
+  property_count: 1
+  slug: amazon-workspaces-delete-workspace-instance-request
+- name: DeregisterDeviceRequest
+  property_count: 3
+  slug: amazon-workspaces-deregister-device-request
+- name: DescribeApplicationAssociationsRequest
+  property_count: 4
+  slug: amazon-workspaces-describe-application-associations-request
+- name: DescribeApplicationsRequest
+  property_count: 7
+  slug: amazon-workspaces-describe-applications-request
+- name: DescribeCustomWorkspaceImageImportResult
+  property_count: 10
+  slug: amazon-workspaces-describe-custom-workspace-image-import-result
+- name: DescribeWorkspacesPoolsRequest
+  property_count: 4
+  slug: amazon-workspaces-describe-workspaces-pools-request
+- name: DescribeWorkspacesPoolsResult
+  property_count: 2
+  slug: amazon-workspaces-describe-workspaces-pools-result
+- name: DisassociateVolumeRequest
+  property_count: 4
+  slug: amazon-workspaces-disassociate-volume-request
+- name: GetDeviceRequest
+  property_count: 1
+  slug: amazon-workspaces-get-device-request
+- name: GetEnvironmentRequest
+  property_count: 1
+  slug: amazon-workspaces-get-environment-request
+- name: GetSoftwareSetRequest
+  property_count: 1
+  slug: amazon-workspaces-get-software-set-request
+- name: GetSoftwareSetResponse
+  property_count: 1
+  slug: amazon-workspaces-get-software-set-response
+- name: GetWorkspaceInstanceRequest
+  property_count: 1
+  slug: amazon-workspaces-get-workspace-instance-request
+- name: GetWorkspaceInstanceResponse
+  property_count: 6
+  slug: amazon-workspaces-get-workspace-instance-response
+- name: ImportCustomWorkspaceImageRequest
+  property_count: 10
+  slug: amazon-workspaces-import-custom-workspace-image-request
+- name: ListAccountLinksRequest
+  property_count: 3
+  slug: amazon-workspaces-list-account-links-request
+- name: ListDevicesRequest
+  property_count: 2
+  slug: amazon-workspaces-list-devices-request
+- name: ListDevicesResponse
+  property_count: 2
+  slug: amazon-workspaces-list-devices-response
+- name: ListEnvironmentsRequest
+  property_count: 2
+  slug: amazon-workspaces-list-environments-request
+- name: ListEnvironmentsResponse
+  property_count: 2
+  slug: amazon-workspaces-list-environments-response
+- name: ListSoftwareSetsRequest
+  property_count: 2
+  slug: amazon-workspaces-list-software-sets-request
+- name: ListSoftwareSetsResponse
+  property_count: 2
+  slug: amazon-workspaces-list-software-sets-response
+- name: ListWorkspaceInstancesRequest
+  property_count: 3
+  slug: amazon-workspaces-list-workspace-instances-request
+- name: ListWorkspaceInstancesResponse
+  property_count: 2
+  slug: amazon-workspaces-list-workspace-instances-response
+- name: ModifyVolumeRequest
+  property_count: 6
+  slug: amazon-workspaces-modify-volume-request
+- name: ModifyVolumeResponse
+  property_count: 5
+  slug: amazon-workspaces-modify-volume-response
+- name: RejectAccountLinkInvitationRequest
+  property_count: 2
+  slug: amazon-workspaces-reject-account-link-invitation-request
+- name: StartWorkspacesPoolRequest
+  property_count: 1
+  slug: amazon-workspaces-start-workspaces-pool-request
+- name: StopWorkspacesPoolRequest
+  property_count: 1
+  slug: amazon-workspaces-stop-workspaces-pool-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-workspaces-tag-resource-response
+- name: ThinclientListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-workspaces-thinclient-list-tags-for-resource-request
+- name: ThinclientListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-workspaces-thinclient-list-tags-for-resource-response
+- name: ThinclientTagResourceRequest
+  property_count: 2
+  slug: amazon-workspaces-thinclient-tag-resource-request
+- name: ThinclientUntagResourceRequest
+  property_count: 2
+  slug: amazon-workspaces-thinclient-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-workspaces-untag-resource-response
+- name: UpdateDeviceRequest
+  property_count: 4
+  slug: amazon-workspaces-update-device-request
+- name: UpdateDeviceResponse
+  property_count: 1
+  slug: amazon-workspaces-update-device-response
+- name: UpdateEnvironmentRequest
+  property_count: 9
+  slug: amazon-workspaces-update-environment-request
+- name: UpdateSoftwareSetRequest
+  property_count: 2
+  slug: amazon-workspaces-update-software-set-request
+- name: UpdateSoftwareSetResponse
+  property_count: 0
+  slug: amazon-workspaces-update-software-set-response
+- name: UpdateWorkspacesPoolRequest
+  property_count: 8
+  slug: amazon-workspaces-update-workspaces-pool-request
 - name: AccessDeniedException
   property_count: 0
   slug: workspaces-access-denied-exception
@@ -3063,21 +3365,21 @@ modified: '2026-05-19'
 name: Amazon WorkSpaces
 nav: Providers
 network: true
-overview: 'Amazon WorkSpaces publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon WorkSpaces API, Workspaces Account Link Invitation API, Workspaces Operations API, and 1 more. Tagged areas include Amazon Web Services, Desktop, End User Computing, Virtual Desktop, and Desktop as a Service.
+overview: 'Amazon WorkSpaces is listed with 10 APIs on the [APIs.io](https://apis.io/) network, including Amazon WorkSpaces API, Workspaces Account Link Invitation API, Workspaces Operations API, and 7 more. Tagged areas include Amazon Web Services, Desktop, End User Computing, Virtual Desktop, and Desktop as a Service.
 
 
-  The Amazon WorkSpaces catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon WorkSpaces catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon WorkSpaces'' developer surface includes authentication, engineering blog, developer portal, documentation, support, developer console, signup flow, and 18 more developer resources.'
+  Amazon WorkSpaces'' developer surface includes sandbox, getting-started guide, authentication, engineering blog, developer portal, documentation, support, and 40 more developer resources.'
 plans:
-- name: Amazon Workspaces Plans Pricing
+- name: Amazon WorkSpaces Plans Pricing
   plan_count: 0
   slug: amazon-workspaces-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Amazon Workspaces Rate Limits
+  name: Amazon WorkSpaces Rate Limits
   slug: amazon-workspaces-rate-limits
 rules:
 - authorship: generated
@@ -3092,6 +3394,18 @@ rules:
     warn: 4
   slug: amazon-workspaces-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon WorkSpaces API Rules
+  rule_count: 63
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 2
+    warn: 3
+  slug: amazon-workspaces-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -3105,38 +3419,57 @@ rules:
   slug: amazon-workspaces-spectral-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.35
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 65.4
+    artifact_dirs: 40
+    catalog_earned: 72.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.6
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 46.1
-    contract_governance: 27.3
-    contract_quality: 66.9
-    developer_ergonomics: 61.4
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 53.4
+    access_clarity: 53.2
+    contract_governance: 31.8
+    contract_quality: 80.4
+    developer_ergonomics: 68.6
+    discoverability: 91.1
+    operational_transparency: 35.7
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 90.9
+      total: 11
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3144,19 +3477,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-workspaces/amazon-workspaces-2026-06-20T171849.png
 security:
 - kind: authentication
-  name: Amazon Workspaces Authentication
+  name: Amazon WorkSpaces Authentication
   slug: amazon-workspaces-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Workspaces Domain Security
+  name: Amazon WorkSpaces Domain Security
   slug: amazon-workspaces-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Workspaces Vulnerability Disclosure
+  name: Amazon WorkSpaces Vulnerability Disclosure
   slug: amazon-workspaces-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Workspaces Trust Center
+  name: Amazon WorkSpaces Trust Center
   slug: amazon-workspaces-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-workspaces

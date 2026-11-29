@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'Publicly documented HL7 FHIR Release 4 API for retrieving medication history panels and near-real-time Prescription Notifications for enrolled patient populations. Panels and notifications are pulled '
@@ -195,6 +199,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/surescripts-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/surescripts/terms/surescripts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/surescripts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/surescripts/privacy/surescripts-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/surescripts-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/surescripts/compliance/surescripts-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/surescripts-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/surescripts/eligibility/surescripts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/surescripts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/surescripts/ai-preferences/surescripts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/surescripts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/surescripts/data-license/surescripts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/surescripts-data-license.yml
 created: '2026-07-04'
 description: Surescripts operates the largest health information network in the United States, connecting prescribers, pharmacies, pharmacy benefit managers (PBMs), health plans, and health systems for e-prescribing, medication history, benefit and eligibility verification, electronic prior authorization, and clinical interoperability. Transaction services run over NCPDP SCRIPT (NewRx, RxRenewal, RxChange, RxTransfer, RxFill, CancelRx), NCPDP Real-Time Prescription Benefit, NCPDP Formulary and Benefit, X12 (270/271 eligibility, 278 prior authorization), the Direct Standard, and - since the Surescripts Developer Portal launched at docs.surescripts.com on 2026-08-06 - two publicly documented HTTP APIs - a Medication History for Populations API implemented in HL7 FHIR R4, and a four-endpoint Formulary Download REST API. Both authenticate the calling organization with a Surescripts-issued client certificate over mutual TLS plus a Participant ID header; Surescripts runs its own Certificate Authority.
   There is still no OpenAPI, no self-serve sign-up, no published pricing and no free API keys - production access requires Surescripts certification (conformance testing against current NCPDP standards, Certification Review Board contract approval, and a DEA third-party audit for EPCS) or integration through a certified middleware/EHR partner.
@@ -207,21 +241,32 @@ network: true
 overview: 'Surescripts is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, e-Prescribing, Health Information Network, NCPDP SCRIPT, and Medication History.
 
 
-  Surescripts'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 20 more developer resources.'
+  Surescripts'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 26 more developer resources.'
 plans:
 - name: Surescripts Plans Pricing
   plan_count: 0
   slug: surescripts-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 6
   name: Surescripts Rate Limits
   slug: surescripts-rate-limits
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 39.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.2
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
@@ -229,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 69.6
-    operational_transparency: 47.4
-  previous_composite: 39.2
+    operational_transparency: 42.9
+  previous_composite: 41.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -244,9 +289,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

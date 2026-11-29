@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -59,6 +64,29 @@ apis:
   baseurl_source: declared
   description: The Search API from Keller Williams — 5 operation(s) for search.
   name: Keller Williams Search API
+  phrasing_intents:
+  - id: listings-read
+    intent: Search broker-owned listings
+    question: Which broker-owned listings does a broker have?
+  - id: listings-create
+    intent: Create a listing
+    question: How do I add a new listing to the KW Listings Service?
+  - id: listings-details-delete
+    intent: Delete a listing
+    question: How do I remove a listing from the KW Listings Service?
+  - id: listings-details-update
+    intent: Update a listing
+    question: How do I change the price or status of an existing listing?
+  - id: listings-read-by-table
+    intent: Get the listings lookup table
+    question: What does the listings lookup table contain?
+  - id: listings-region-details-read
+    intent: Get a region's listing details
+    question: How do I see the listing details for a region?
+  - id: listings-region-people-read
+    intent: List people in an organization
+    question: Who are the people in a given organization?
+  phrasing_ops: 7
   slug: keller-williams-search-api
 arazzos:
 - description: Resolve the KW controlled vocabularies, create a KWLS listing, then read it back to confirm it indexed.
@@ -240,6 +268,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/keller-williams-realty
+- group: other
+  href: https://artifacts.apis.io/keller-williams/privacy/keller-williams-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/keller-williams-privacy-policy.yml
 created: '2026-07-26'
 description: 'Keller Williams Realty, Inc. (KWRI) is an Austin, Texas headquartered residential real estate franchisor and the largest real estate brokerage franchise in the United States by agent count, operating more than 1,000 market centers worldwide through independently owned and operated offices. In the value chain Keller Williams sits at the brokerage and agent-platform layer, not the data-cooperative layer: it franchises brokerages, and it builds and operates KW Command, a proprietary agent operating system for lead, contact, task, listing, opportunity and marketing management, plus the KW Marketplace where third-party vendors sell integrated products to KW agents. Its API posture is real but partner-gated. Keller Williams runs a genuine Apigee-backed developer portal (DevHub) at developer.kw.com with a live gateway at partners.api.kw.com and a sandbox at sandbox.partners.api.kw.com, an OpenID Connect authorization server whose discovery document is publicly readable, and a published
   API License Agreement. Access is not self-serve: a developer must submit a partnership application through the "Apply to Integrate" form, be approved by KWRI, receive a DevHub account, then sign the KW API License Agreement and Terms of Use before receiving an API key and secret. Only one API — KW Worldwide Listings Search — is visible anonymously in the API catalog; the rest of the catalog (Command MC, Contact and Lead Data, Tasks, Opportunity/Deal/ Transaction Data, User/Organization/Role Information, Marketplace Subscription Management, Internal) is behind a SAML member login. On the sector''s central question, Keller Williams carries no RESO posture at all: it is absent from the RESO certification directory, no RESO Web API, Data Dictionary, OData $metadata or Universal Property Identifier reference appears anywhere in its developer portal or specification, and its own listings spec states in its description that the service "is not a substitution for or tied to any Multiple Listings
@@ -253,14 +286,14 @@ modified: '2026-07-26'
 name: Keller Williams
 nav: Providers
 network: true
-overview: 'Keller Williams publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Search API, and 2 more. Tagged areas include Real Estate, United States, Residential Real Estate, Brokerage, and Franchise.
+overview: 'Keller Williams publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Search API, and 2 more. Tagged areas include Real Estate, United States, Residential Real Estate, Brokerage, and Franchise.
 
 
   The Keller Williams catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Keller Williams'' developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, support, product news, and 30 more developer resources.'
-random_paper: 14
+  Keller Williams'' developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, support, product news, and 31 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -281,9 +314,26 @@ scopes:
   summary_line: 40 scopes · authorizationCode/implicit/clientCredentials/tokenExchange/jwtBearer
 score:
   band: thin
-  composite: 37.6
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.26
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 31
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -291,12 +341,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 61.8
+    contract_quality: 63.6
     developer_ergonomics: 19.6
-    discoverability: 74.1
-    operational_transparency: 26.3
+    discoverability: 75.0
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -304,7 +354,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.6
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +370,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

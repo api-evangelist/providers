@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Access BGOV legislative, regulatory, and government contracting data programmatically. Retrieve bill tracking, regulatory actions, federal contract awards, and lobbying disclosures for integration int
@@ -46,8 +50,37 @@ apis:
 - description: Access federal contract award data, procurement intelligence, and vendor spending data. Track USASpending.gov data enriched with Bloomberg analytics for competitive intelligence and business developme
   name: BGOV Government Contracting Intelligence
   slug: bgov-contracting-api
-artifact_total: 15
+artifact_total: 16
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-government-bgov/well-known/bloomberg-government-bgov-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-government-bgov-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-government-bgov/well-known/bloomberg-government-bgov-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-government-bgov-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-government-bgov/hosts/bloomberg-government-bgov-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-government-bgov-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-government-bgov/vendors/bloomberg-government-bgov-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-government-bgov-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-government-bgov/security/bloomberg-government-bgov-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-government-bgov-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-government-bgov/plans/bloomberg-government-bgov-plans-pricing.yml
   title: ''
@@ -88,10 +121,6 @@ common:
   title: ''
   type: Portal
   url: https://www.bloomberg.com/professional/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://about.bgov.com/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -104,6 +133,48 @@ common:
   title: ''
   type: Support
   url: https://about.bgov.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-government-bgov/terms/bloomberg-government-bgov-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-government-bgov-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-government-bgov/eligibility/bloomberg-government-bgov-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-government-bgov-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-government-bgov/ai-preferences/bloomberg-government-bgov-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-government-bgov-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-government-bgov/data-license/bloomberg-government-bgov-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-government-bgov-data-license.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://about.bgov.com/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://about.bgov.com/request-pricing/
+coverage:
+  checked: '2026-11-25'
+  detail: Bloomberg Government sells BGOV as a subscription research terminal behind demo and pricing request forms; the api.bgov.com host recorded by an earlier pass does not resolve in DNS and no developer docs, spec or API page is published on about.bgov.com.
+  evidence:
+  - status: 0
+    url: https://api.bgov.com/
+  - status: 200
+    url: https://about.bgov.com/contact/
+  - status: 200
+    url: https://about.bgov.com/
+  - status: 200
+    url: https://about.bgov.com/insights/feed/
+  reason: no-developer-program
+  state: none
 created: '2024-01-01'
 description: Bloomberg Government (BGOV) is a comprehensive intelligence platform for professionals working at the intersection of government and business. BGOV provides legislative tracking, regulatory intelligence, government contracting data, federal budget analysis, and policy research tools. It offers APIs and data feeds for integrating government and regulatory data into enterprise workflows.
 features:
@@ -120,57 +191,69 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bloomberg Government Bgov Finops
+  name: Bloomberg Government (BGOV) Finops
   primary_unit: request
   service_category: API
   slug: bloomberg-government-bgov-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bloomberg-government-bgov.png
 layout: provider
-modified: '2026-10-06'
+modified: '2026-11-25'
 name: Bloomberg Government (BGOV)
 nav: Providers
 network: true
 overview: 'Bloomberg Government (BGOV) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Government, Legislative, Regulatory, Government Contracting, and Federal Budget.
 
 
-  Bloomberg Government (BGOV)''s developer surface includes engineering blog, developer portal, documentation, support, and 9 more developer resources.'
+  Bloomberg Government (BGOV)''s developer surface includes engineering blog, developer portal, support, pricing, and 20 more developer resources.'
 plans:
-- name: Bloomberg Government Bgov Plans Pricing
+- name: Bloomberg Government (BGOV) Plans Pricing
   plan_count: 3
   slug: bloomberg-government-bgov-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Bloomberg Government Bgov Rate Limits
+  name: Bloomberg Government (BGOV) Rate Limits
   slug: bloomberg-government-bgov-rate-limits
 score:
   band: emerging
-  composite: 18.7
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 13.3
+      score: 25.5
+      weight: 0.15
+    base: 21.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.83
   coverage:
-    artifact_dirs: 6
-    catalog_earned: 43.0
+    artifact_dirs: 15
+    catalog_earned: 38.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.0
+    catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.8
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 18.7
+    discoverability: 67.9
+    operational_transparency: 16.7
+  previous_composite: 22.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -179,9 +262,13 @@ score:
 screenshot: https://apis.io/screenshots/bloomberg-government-bgov/bloomberg-government-bgov-2026-06-20T173440.png
 security:
 - kind: domain-security
-  name: Bloomberg Government Bgov Domain Security
+  name: Bloomberg Government (BGOV) Domain Security
   slug: bloomberg-government-bgov-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Government (BGOV) Vulnerability Disclosure
+  slug: bloomberg-government-bgov-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-government-bgov
 tags:
 - Government
@@ -200,5 +287,5 @@ use_cases:
   name: Policy Research
 - description: Monitor regulatory changes for compliance and risk management.
   name: Compliance Monitoring
-website: https://www.bloomberg.com/professional/
+website: https://about.bgov.com/
 ---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -162,14 +166,14 @@ modified: '2026-05-11'
 name: Ceph
 nav: Providers
 network: true
-overview: 'Ceph publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Cluster API, Configuration API, and 3 more. Tagged areas include Storage, Distributed Storage, Object Storage, Block Storage, and File Storage.
+overview: 'Ceph publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Auth API, Cluster API, Configuration API, and 3 more. Tagged areas include Storage, Distributed Storage, Object Storage, Block Storage, and File Storage.
 
 
   The Ceph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Ceph''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
-random_paper: 8
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -185,9 +189,26 @@ rules:
   slug: ceph-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 27.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.88
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -197,11 +218,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 46.4
+    contract_quality: 52.5
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 28.2
+    operational_transparency: 14.3
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -215,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

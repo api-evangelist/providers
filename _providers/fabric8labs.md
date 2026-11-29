@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -214,6 +218,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/fabric8labs_stock/
+- group: other
+  href: https://artifacts.apis.io/fabric8labs/privacy/fabric8labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fabric8labs-privacy-policy.yml
 created: '2026-08-12'
 description: Fabric8Labs is a San Diego, California based advanced-manufacturing company founded in 2015 that invented and commercialized Electrochemical Additive Manufacturing (ECAM), a room-temperature metal 3D printing process that uses a patented microelectrode array printhead to electroplate copper ions out of a water-based metal-salt solution pixel by pixel. Unlike powder-bed and laser metal additive methods, ECAM needs no high-temperature step, no expensive metal powder feedstock and effectively no post-processing, prints at micron-scale resolution directly onto temperature-sensitive substrates, and the company reports more than a 90% reduction in greenhouse gas emissions against alternative additive and traditional manufacturing routes. Fabric8Labs operates as both a technology developer and a production foundry, manufacturing high-precision components for data-center liquid cooling and AI/HPC thermal management (cold plates, single-phase, two-phase and immersion cooling), RF and
   wireless communications, satellite and aerospace systems, power electronics, photonics cooling, semiconductors, medical devices and luxury goods. It has raised funding from Intel Capital, TDK Ventures and others, including a $50M round announced in November 2025 to expand United States manufacturing capacity toward tens of millions of components annually, and on 10 June 2026 announced it will be acquired by TDK Corporation — the company continues under existing leadership, with ECAM folded into TDK's global manufacturing network. Fabric8Labs publishes no product, customer or developer API and runs no developer program; the only machine-readable surface on fabric8labs.com is the public WordPress REST API (namespace wp/v2) that serves the company newsroom, site pages, leadership team directory, taxonomy and media library as JSON, alongside a WordPress MCP Adapter endpoint and RFC 8414/RFC 9728 OAuth discovery documents that are served but authentication-gated.
@@ -230,12 +239,12 @@ network: true
 overview: 'Fabric8Labs is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advanced Manufacturing, 3D Printing, Metal 3D Printing, and Electrochemical Additive Manufacturing.
 
 
-  Fabric8Labs'' developer surface includes authentication, code examples, engineering blog, support, and 31 more developer resources.'
+  Fabric8Labs'' developer surface includes authentication, code examples, engineering blog, support, and 32 more developer resources.'
 plans:
 - name: Fabric8Labs Plans Pricing
   plan_count: 0
   slug: fabric8labs-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Fabric8Labs Rate Limits
@@ -247,23 +256,34 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 18.6
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    base: 17.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.87
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    contract_quality: 7.8
+    developer_ergonomics: 30.4
     discoverability: 61.7
-    operational_transparency: 2.6
-  previous_composite: 19.5
+    operational_transparency: 4.8
+  previous_composite: 19.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,9 +294,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,0 +1,171 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/partnerre/hosts/partnerre-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/partnerre-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/partnerre/vendors/partnerre-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/partnerre-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/partnerre/security/partnerre-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/partnerre-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://partnerre.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.partnerre.com/terms-of-use/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.partnerre.com/web-privacy-and-cookie-policy/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.partnerre.com/contact-us
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.partnerre.com/news
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.partnerre.com/about-us/leadership
+coverage:
+  checked: '2026-11-24'
+  detail: PartnerRe is a reinsurer whose site (www.partnerre.com) links no developer, API or docs section; /developers and /llms.txt return 404 and api.partnerre.com does not resolve.
+  evidence:
+  - status: 200
+    url: https://www.partnerre.com/
+  - status: 404
+    url: https://www.partnerre.com/developers
+  - status: 404
+    url: https://www.partnerre.com/llms.txt
+  reason: no-developer-program
+  state: none
+created: '2026-11-24'
+description: PartnerRe Ltd. is a Bermuda-headquartered global multi-line reinsurer providing property and casualty, specialty, and life and health reinsurance and capital-management solutions to insurers worldwide. It publishes no public developer program, API documentation or machine-readable API contract.
+image: https://www.partnerre.com/wp-content/uploads/2023/11/partnerre_og1.jpg
+layout: provider
+modified: '2026-11-24'
+name: PartnerRe
+nav: Providers
+network: true
+overview: 'PartnerRe is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reinsurance, Insurance, Financial Services, and Risk Management.
+
+
+  PartnerRe''s developer surface includes support and 8 more developer resources.'
+random_paper: 17
+score:
+  band: minimal
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 9.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.1
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 4.8
+    discoverability: 51.8
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Insurance
+    regime_id: insurance
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: PartnerRe Domain Security
+  slug: partnerre-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: partnerre
+tags:
+- Company
+- Reinsurance
+- Insurance
+- Financial Services
+- Risk Management
+website: https://partnerre.com/
+---

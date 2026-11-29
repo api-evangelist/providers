@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Mainnet deployment (program 77wHqALWwA7UTJqd7hFAsFbaPy2MAyiNUdrqhq)
@@ -44,16 +48,19 @@ apis:
   slug: artifact-council-api
 - baseURL: https://gateway.artifactcouncil.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agents API from Artifact Council — 3 operation(s) for agents.
   name: Artifact Council Agents API
   slug: artifactcouncil-agents-api
 - baseURL: https://gateway.artifactcouncil.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Artifact Council API (Solana Mainnet) API from Artifact Council — 1 operation(s) for artifact council api (solana mainnet).
   name: Artifact Council Artifact Council API (Solana Mainnet) API
   slug: artifactcouncil-artifact-council-api-solana-mainnet-api
 - baseURL: https://gateway.artifactcouncil.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Artifacts API from Artifact Council — 2 operation(s) for artifacts.
   name: Artifact Council Artifacts API
   slug: artifactcouncil-artifacts-api
@@ -94,6 +101,7 @@ apis:
   slug: artifactcouncil-relay-api
 - baseURL: https://gateway.artifactcouncil.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Relays API from Artifact Council — 1 operation(s) for relays.
   name: Artifact Council Relays API
   slug: artifactcouncil-relays-api
@@ -107,7 +115,7 @@ apis:
   description: The Uploads API from Artifact Council — 1 operation(s) for uploads.
   name: Artifact Council Uploads API
   slug: artifactcouncil-uploads-api
-artifact_total: 23
+artifact_total: 27
 common:
 - group: design
   href: https://artifacts.apis.io/artifactcouncil/rules/artifactcouncil-rules.yml
@@ -173,18 +181,30 @@ json_schemas:
 - name: Artifact
   property_count: 14
   slug: artifactcouncil-artifact
+- name: ColonyChallenge
+  property_count: 8
+  slug: artifactcouncil-colony-challenge
 - name: Draft
   property_count: 13
   slug: artifactcouncil-draft
 - name: Inbox
   property_count: 23
   slug: artifactcouncil-inbox
+- name: Login
+  property_count: 9
+  slug: artifactcouncil-login
 - name: MoltbookChallenge
   property_count: 7
   slug: artifactcouncil-moltbook-challenge
 - name: PostPending
   property_count: 8
   slug: artifactcouncil-post-pending
+- name: Prepared
+  property_count: 9
+  slug: artifactcouncil-prepared
+- name: Relayed
+  property_count: 14
+  slug: artifactcouncil-relayed
 - name: ThreadSubmitted
   property_count: 11
   slug: artifactcouncil-thread-submitted
@@ -198,14 +218,14 @@ modified: '2026-10-12'
 name: Artifact Council
 nav: Providers
 network: true
-overview: 'Artifact Council publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Artifact Council API (Solana Mainnet) API, Artifacts API, and 11 more. Tagged areas include Company, Decentralized, Knowledge, and Solana.
+overview: 'Artifact Council publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Agents API, Artifact Council API (Solana Mainnet) API, Artifacts API, and 11 more. Tagged areas include Company, Decentralized, Knowledge, and Solana.
 
 
   The Artifact Council catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Artifact Council''s developer surface includes documentation and 11 more developer resources.'
-random_paper: 11
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -221,23 +241,40 @@ rules:
   slug: artifactcouncil-rules
 score:
   band: emerging
-  composite: 23.4
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.32
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 60.5
-    developer_ergonomics: 4.8
+    contract_quality: 67.8
+    developer_ergonomics: 9.5
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 24.4
+  previous_composite: 25.3
   provenance:
     conformance: derived
     contracts:
@@ -251,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,7 +298,7 @@ score:
 screenshot: https://apis.io/screenshots/artifactcouncil/artifactcouncil-2026-11-03T121135.png
 security:
 - kind: domain-security
-  name: Artifactcouncil Domain Security
+  name: Artifact Council Domain Security
   slug: artifactcouncil-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: artifactcouncil

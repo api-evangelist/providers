@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.tesser.xyz
@@ -299,6 +303,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/tesser-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/tesser/terms/tesser-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tesser-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tesser/privacy/tesser-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tesser-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tesser/eligibility/tesser-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tesser-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tesser/data-license/tesser-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tesser-data-license.yml
 created: '2026-07-17'
 description: Tesser is a New York-based stablecoin payments infrastructure company that lets licensed financial institutions, banks, fintechs, and payment service providers move money across borders instantly and compliantly on modern stablecoin rails. Its full-stack platform handles wallet provisioning, treasury management, compliance orchestration, and reconciliation, letting institutions integrate stablecoin payments in under a month. The Tesser API (OpenAPI 3.1, v1) exposes accounts, counterparties, tenants, payments, and treasury operations (deposits, withdrawals, rebalances) secured with Auth0 client-credentials JWTs, plus Ed25519-signed webhooks, first-party TypeScript and Kotlin signer SDKs, a published Model Context Protocol server, and an open-source agentic onboarding skill. Founded by Geetha Panchapakesan (ex-MoneyGram, Visa Direct, Circle); raised a $4.5M seed in October 2025 led by Castle Island Ventures with Anthemis, Strobe Ventures, and Digital Currency Group.
 image: https://raw.githubusercontent.com/tesser-payments/public/8ec11667adbdf3ba7ea626044483a24ba1a504f1/tesser-logo-Blue.svg
@@ -311,14 +335,14 @@ modified: '2026-07-21'
 name: Tesser
 nav: Providers
 network: true
-overview: 'Tesser publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Admin API, API Keys API, and 11 more. Tagged areas include Company, Payments, Stablecoins, Cross-Border Payments, and Fintech.
+overview: 'Tesser publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Admin API, API Keys API, and 11 more. Tagged areas include Company, Payments, Stablecoins, Cross-Border Payments, and Fintech.
 
 
   The Tesser catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tesser''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, sandbox, and 23 more developer resources.'
-random_paper: 14
+  Tesser''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, authentication, sandbox, and 27 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -334,9 +358,26 @@ rules:
   slug: tesser-rules
 score:
   band: developing
-  composite: 47.4
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.6
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -344,12 +385,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 53.4
+    contract_quality: 55.3
     developer_ergonomics: 73.8
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -357,7 +398,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.4
+  previous_composite: 48.6
   provenance:
     conformance: derived
     contracts:
@@ -372,9 +413,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

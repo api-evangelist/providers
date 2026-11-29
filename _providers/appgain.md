@@ -12,7 +12,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for sending multi-channel campaigns (rich push notifications, email, SMS, web push), creating smart deep links, managing a media library, and logging user events/purchases into the Appgain CD
@@ -54,7 +58,7 @@ apis:
   description: 'The marketing-automation service. Fires and cancels dashboard-configured automation journeys at a named trigger point, for one user or a batch of users via the v2 form. Authenticated with the project '
   name: Appgain Automator API
   slug: appgain-automator-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Appgain Webhooks
@@ -215,9 +219,37 @@ common:
   title: ''
   type: WellKnownProbe
   url: well-known/appgain-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/appgain/terms/appgain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appgain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appgain/privacy/appgain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appgain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appgain/eligibility/appgain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appgain-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appgain/data-license/appgain-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appgain-data-license.yml
 created: '2026-07-17'
 description: Appgain is an omnichannel messaging and mobile marketing automation platform, originally out of the MENA region, that lets marketers acquire, engage, and retain mobile and web users across push notifications, in-app messaging, email, SMS, WhatsApp, and web push from a single cloud. Its REST API and mobile SDKs power smart deep links, micro landing pages, behavior-triggered automation journeys, a customer data platform (CDP) with real-time event logging and purchase tracking, and multi-channel campaign delivery, with marketplace apps for Shopify, Zid, and Salla and no-code integrations via Zapier and n8n. The backend is built on the open-source Parse Server stack, and first-party SDKs cover Android, iOS, Flutter, React Native, Cordova/Ionic, and web. Since 2026 the company positions itself as an "AI Workforce Platform" for MENA businesses, adding AI agent products - a RAG-powered customer bot, AI call intelligence with Arabic and English transcription, a visual bot builder, and
   a unified inbox - on top of the messaging core. The only machine-readable contract Appgain publishes is a public Postman collection served from its own apidocs subdomain; there is no OpenAPI.
+finops:
+- has_sources: true
+  method: derived
+  name: Appgain Finops
+  primary_unit: ''
+  service_category: ''
+  slug: appgain-finops
+  template: true
 image: https://appgain.io/og-image-blog.jpg
 layout: provider
 modified: '2026-08-13'
@@ -230,40 +262,51 @@ overview: 'Appgain is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Appgain catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Appgain''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, pricing, signup flow, and 26 more developer resources.'
+  Appgain''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Appgain Plans Pricing
   plan_count: 0
   slug: appgain-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Appgain Rate Limits
   slug: appgain-rate-limits
 score:
   band: developing
-  composite: 44.4
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.2
+      facet: regulatory
+      mean: 20.4
+      score: 21.7
+      weight: 0.15
+    base: 44.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.01
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.8
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 78.0
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 36.6
+  previous_composite: 45.0
   provenance:
     conformance: derived
     mcp: derived
@@ -273,10 +316,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 26.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 21.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

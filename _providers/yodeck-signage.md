@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
-  name: Yodeck Signage Agentic Access
+  name: Yodeck Agentic Access
   operation_count: 36
   slug: yodeck-signage-agentic-access
   summary_line: 36 operations · 22 acting · 1 human-in-the-loop
@@ -182,7 +186,7 @@ description: Yodeck is a cloud-based digital signage platform for managing scree
 finops:
 - has_sources: true
   method: generated
-  name: Yodeck Signage Finops
+  name: Yodeck Finops
   primary_unit: ''
   service_category: Digital Signage and Screen Management
   slug: yodeck-signage-finops
@@ -197,7 +201,7 @@ modified: '2026-10-06'
 name: Yodeck
 nav: Providers
 network: true
-overview: 'Yodeck publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Layouts API, Media API, Playlists API, and 4 more. Tagged areas include Digital Signage, Screen Management, Content Management, Media, and Playlists.
+overview: 'Yodeck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Layouts API, Media API, Playlists API, and 4 more. Tagged areas include Digital Signage, Screen Management, Content Management, Media, and Playlists.
 
 
   The Yodeck catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -205,13 +209,13 @@ overview: 'Yodeck publishes 7 API contracts indexed on the [APIs.io](https://api
 
   Yodeck''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, and 9 more developer resources.'
 plans:
-- name: Yodeck Signage Plans Pricing
+- name: Yodeck Plans Pricing
   plan_count: 4
   slug: yodeck-signage-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Yodeck Signage Rate Limits
+  name: Yodeck Rate Limits
   slug: yodeck-signage-rate-limits
 rules:
 - authorship: generated
@@ -228,7 +232,24 @@ rules:
   slug: yodeck-signage-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.14
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -238,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.1
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 30.9
+    operational_transparency: 7.1
+  previous_composite: 30.1
   provenance:
     agentic_access: derived
     contracts:
@@ -258,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -268,11 +289,11 @@ score:
 screenshot: https://apis.io/screenshots/yodeck-signage/yodeck-signage-2026-09-02T171309.png
 security:
 - kind: authentication
-  name: Yodeck Signage Authentication
+  name: Yodeck Authentication
   slug: yodeck-signage-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Yodeck Signage Domain Security
+  name: Yodeck Domain Security
   slug: yodeck-signage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: yodeck-signage

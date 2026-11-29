@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The HPZone GraphQL API exposes read access to the HPZone communicable-disease control record — cases, contacts, situations, enquiries, actions and contexts — over a single POST endpoint. Access is by '
@@ -124,22 +128,33 @@ overview: 'InFact is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
   InFact''s developer surface includes support, authentication, and 11 more developer resources.'
 plans:
-- name: Infact Plans Pricing
+- name: InFact Plans Pricing
   plan_count: 0
   slug: infact-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Infact Rate Limits
+  name: InFact Rate Limits
   slug: infact-rate-limits
 scopes:
-- name: Infact Scopes
+- name: InFact Scopes
   scope_count: 2
   slug: infact-scopes
   summary_line: 2 scopes · oauth2 client_credentials
 score:
   band: emerging
-  composite: 13.0
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 12.1
+      score: 21.9
+      weight: 0.15
+    base: 10.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.28
   coverage:
     artifact_dirs: 15
     catalog_earned: 35.0
@@ -155,7 +170,7 @@ score:
     developer_ergonomics: 11.9
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 12.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -164,9 +179,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 26.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,11 +190,11 @@ score:
 screenshot: https://apis.io/screenshots/infact/infact-2026-10-11T105718.png
 security:
 - kind: authentication
-  name: Infact Authentication
+  name: InFact Authentication
   slug: infact-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Infact Domain Security
+  name: InFact Domain Security
   slug: infact-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: infact

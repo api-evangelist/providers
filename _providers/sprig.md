@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 59.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -230,6 +234,31 @@ common:
   title: ''
   type: Website
   url: https://sprig.com/
+- group: commercial
+  href: https://artifacts.apis.io/sprig/terms/sprig-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sprig-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sprig/privacy/sprig-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sprig-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sprig/eligibility/sprig-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sprig-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sprig/ai-preferences/sprig-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sprig-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sprig/data-license/sprig-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sprig-data-license.yml
 created: '2026-07-17'
 description: Sprig is a continuous product-research platform that helps teams automatically capture user insights to improve their product, user experience, and marketing. Sprig delivers in-product studies and surveys to specific users at specific moments across web and mobile, then uses AI to synthesize responses into themes. For developers, Sprig ships a REST API (api.sprig.com) to export studies, responses, and themes and to manage users, web/mobile SDKs (JavaScript, iOS, Android, React Native, Flutter), a webhook event surface, and an official hosted MCP server for AI clients. Formerly UserLeap.
 finops:
@@ -250,18 +279,18 @@ modified: '2026-07-21'
 name: Sprig
 nav: Providers
 network: true
-overview: 'Sprig publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Purge API, Responses API, Surveys API, and 2 more. Tagged areas include Company, Product Research, Surveys, User Insights, and Customer Experience.
+overview: 'Sprig publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Purge API, Responses API, Surveys API, and 2 more. Tagged areas include Company, Product Research, Surveys, User Insights, and Customer Experience.
 
 
   The Sprig catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sprig''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Sprig''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Sprig Plans Pricing
   plan_count: 1
   slug: sprig-plans-pricing
-random_paper: 21
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -282,9 +311,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: strong
-  composite: 57.8
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 56.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.47
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -292,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 59.4
+    contract_quality: 64.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 57.8
+    operational_transparency: 45.2
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -314,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

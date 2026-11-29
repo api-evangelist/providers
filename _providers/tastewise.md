@@ -13,33 +13,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Commercial REST API over the Tastewise food and beverage intelligence graph. Publicly documented operations span recipes (popular/trending), ingredients, dishes and side dishes, restaurants (search, d
@@ -159,6 +164,11 @@ common:
   title: ''
   type: Packages
   url: packages/tastewise-packages.yml
+- group: other
+  href: https://artifacts.apis.io/tastewise/privacy/tastewise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tastewise-privacy-policy.yml
 created: '2026-08-29'
 description: 'Tastewise is a food and beverage consumer-intelligence platform that reads live demand across social posts, recipes, restaurant menus and retail data, and exposes it to product-innovation, marketing, foodservice and retail-sales teams at CPG brands. The platform is built on menus from 1.4M+ restaurants, 12K+ retail brands, social signals from 90M+ consumers and a proprietary consumer panel. Tastewise sells a commercial REST API — documented publicly at docs.tastewise.io and served from api.tastewise.io — covering recipes, ingredients, dishes, restaurants, menus, consumer motivations, content discovery, trend validation and trend performance, plus an embedded widgets surface and bulk product-list operations with webhook callbacks. Access is per-customer: a bearer API key plus an X-Customer-Id header, with per-route permissions granted per contract. Customers include Nestle and Mars.'
 finops:
@@ -181,21 +191,32 @@ overview: 'Tastewise is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Tastewise catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tastewise''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 17 more developer resources.'
+  Tastewise''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 18 more developer resources.'
 plans:
 - name: Tastewise Plans Pricing
   plan_count: 1
   slug: tastewise-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Tastewise Rate Limits
   slug: tastewise-rate-limits
 score:
   band: developing
-  composite: 47.4
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 41.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.88
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -203,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 47.4
+    operational_transparency: 40.5
+  previous_composite: 42.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -222,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

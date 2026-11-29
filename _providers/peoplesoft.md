@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Peoplesoft Agentic Access
+  name: PeopleSoft Agentic Access
   operation_count: 60
   slug: peoplesoft-agentic-access
   summary_line: 60 operations · 15 acting
@@ -305,7 +309,7 @@ arazzos:
 - description: Find a student in a term, pull their record, then review class enrollment and financial aid awards.
   name: PeopleSoft Student Enrollment and Aid Review
   slug: peoplesoft-student-enrollment-review-workflow
-artifact_total: 207
+artifact_total: 209
 collections:
 - collection_type: postman
   name: PeopleSoft Application Services Framework API
@@ -548,6 +552,79 @@ collections:
   name: PeopleSoft Update Manager API
   slug: open-update-manager
 common:
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/rules/peoplesoft-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peoplesoft-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/rules/peoplesoft-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peoplesoft-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/rules/peoplesoft-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peoplesoft-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/json-ld/peoplesoft-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/peoplesoft-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/vocabulary/peoplesoft-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/peoplesoft-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/peoplesoft/security/peoplesoft-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/peoplesoft-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/errors/peoplesoft-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/peoplesoft-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/peoplesoft/conformance/peoplesoft-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/peoplesoft-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesoft/hosts/peoplesoft-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/peoplesoft-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesoft/integrations/peoplesoft-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/peoplesoft-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/peoplesoft/vendors/peoplesoft-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/peoplesoft-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesoft/packages/peoplesoft-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/peoplesoft-packages.yml
+- group: build
+  href: https://artifacts.apis.io/peoplesoft/packages/peoplesoft-packages.yml
+  title: ''
+  type: Packages
+  url: packages/peoplesoft-packages.yml
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/oracle
 - group: commercial
   href: https://artifacts.apis.io/peoplesoft/plans/peoplesoft-plans-pricing.yml
   title: ''
@@ -587,11 +664,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/peoplesoft-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/peoplesoft/scopes/peoplesoft-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/peoplesoft-scopes.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -764,28 +836,28 @@ created: '2024-01-15'
 description: Collection of Oracle PeopleSoft Enterprise application APIs for Human Capital Management, Financial Management, Supply Chain Management, CRM, Campus Solutions, and engineering intelligence across PeopleTools platform services.
 examples:
 - key_count: 10
-  name: Peoplesoft Campus Solutions Class Enrollment Example
+  name: PeopleSoft Campus Solutions Class Enrollment Example
   slug: peoplesoft-campus-solutions-class-enrollment-example
 - key_count: 13
-  name: Peoplesoft Campus Solutions Student Example
+  name: PeopleSoft Campus Solutions Student Example
   slug: peoplesoft-campus-solutions-student-example
 - key_count: 10
-  name: Peoplesoft Crm Case Example
+  name: PeopleSoft Crm Case Example
   slug: peoplesoft-crm-case-example
 - key_count: 10
-  name: Peoplesoft Financials Journal Entry Example
+  name: PeopleSoft Financials Journal Entry Example
   slug: peoplesoft-financials-journal-entry-example
 - key_count: 9
-  name: Peoplesoft Financials Voucher Example
+  name: PeopleSoft Financials Voucher Example
   slug: peoplesoft-financials-voucher-example
 - key_count: 15
-  name: Peoplesoft Hcm Employee Example
+  name: PeopleSoft Hcm Employee Example
   slug: peoplesoft-hcm-employee-example
 - key_count: 9
-  name: Peoplesoft Hcm Position Example
+  name: PeopleSoft Hcm Position Example
   slug: peoplesoft-hcm-position-example
 - key_count: 9
-  name: Peoplesoft Supply Chain Management Purchase Order Example
+  name: PeopleSoft Supply Chain Management Purchase Order Example
   slug: peoplesoft-supply-chain-management-purchase-order-example
 features:
 - description: RESTful APIs via PeopleTools Integration Broker for JSON-based integration with external systems.
@@ -815,7 +887,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Peoplesoft Finops
+  name: PeopleSoft Finops
   primary_unit: ''
   service_category: Enterprise Software
   slug: peoplesoft-finops
@@ -871,31 +943,31 @@ json_schemas:
   property_count: 9
   slug: peoplesoft-voucher
 json_structures:
-- name: Peoplesoft Campus Solutions Class Enrollment Structure
+- name: PeopleSoft Campus Solutions Class Enrollment Structure
   property_count: 10
   slug: peoplesoft-campus-solutions-class-enrollment-structure
-- name: Peoplesoft Campus Solutions Student Structure
+- name: PeopleSoft Campus Solutions Student Structure
   property_count: 13
   slug: peoplesoft-campus-solutions-student-structure
-- name: Peoplesoft Crm Case Structure
+- name: PeopleSoft Crm Case Structure
   property_count: 10
   slug: peoplesoft-crm-case-structure
-- name: Peoplesoft Financials Journal Entry Structure
+- name: PeopleSoft Financials Journal Entry Structure
   property_count: 10
   slug: peoplesoft-financials-journal-entry-structure
-- name: Peoplesoft Financials Voucher Structure
+- name: PeopleSoft Financials Voucher Structure
   property_count: 9
   slug: peoplesoft-financials-voucher-structure
-- name: Peoplesoft Hcm Employee Structure
+- name: PeopleSoft Hcm Employee Structure
   property_count: 26
   slug: peoplesoft-hcm-employee-structure
-- name: Peoplesoft Hcm Position Structure
+- name: PeopleSoft Hcm Position Structure
   property_count: 9
   slug: peoplesoft-hcm-position-structure
-- name: Peoplesoft Structure
+- name: PeopleSoft Structure
   property_count: 0
   slug: peoplesoft-structure
-- name: Peoplesoft Supply Chain Management Purchase Order Structure
+- name: PeopleSoft Supply Chain Management Purchase Order Structure
   property_count: 9
   slug: peoplesoft-supply-chain-management-purchase-order-structure
 jsonld:
@@ -908,21 +980,21 @@ modified: '2026-08-21'
 name: PeopleSoft
 nav: Providers
 network: true
-overview: 'PeopleSoft publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable API, Accounts Receivable API, Admissions API, and 45 more. Tagged areas include Campus Solutions, CRM, Enterprise Software, ERP, and Financial Management.
+overview: 'PeopleSoft publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Accounts Payable API, Accounts Receivable API, Admissions API, and 45 more. Tagged areas include Campus Solutions, CRM, Enterprise Software, ERP, and Financial Management.
 
 
-  The PeopleSoft catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The PeopleSoft catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  PeopleSoft''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 41 more developer resources.'
+  PeopleSoft''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, support, and 55 more developer resources.'
 plans:
-- name: Peoplesoft Plans Pricing
+- name: PeopleSoft Plans Pricing
   plan_count: 1
   slug: peoplesoft-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Peoplesoft Rate Limits
+  name: PeopleSoft Rate Limits
   slug: peoplesoft-rate-limits
 rules:
 - authorship: generated
@@ -937,6 +1009,18 @@ rules:
     warn: 4
   slug: peoplesoft-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 112
+  extends:
+  - spectral:oas
+  name: PeopleSoft API Rules
+  rule_count: 71
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 10
+  slug: peoplesoft-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -949,58 +1033,81 @@ rules:
     warn: 9
   slug: peoplesoft-spectral-rules
 scopes:
-- name: Peoplesoft Scopes
+- name: PeopleSoft Scopes
   scope_count: 0
   slug: peoplesoft-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.8
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.21
+      facet: regulatory
+      mean: 18.8
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.44
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 59.5
+    artifact_dirs: 34
+    catalog_earned: 64.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.5
+    catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 5.2
   facets:
-    access_clarity: 36.8
-    contract_governance: 13.6
-    contract_quality: 56.7
-    developer_ergonomics: 58.3
-    discoverability: 72.3
-    operational_transparency: 47.4
-  previous_composite: 49.8
+    access_clarity: 29.8
+    contract_governance: 31.8
+    contract_quality: 63.7
+    developer_ergonomics: 65.5
+    discoverability: 73.2
+    operational_transparency: 52.4
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 38
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/peoplesoft/peoplesoft-2026-06-20T191552.png
 security:
 - kind: authentication
-  name: Peoplesoft Authentication
+  name: PeopleSoft Authentication
   slug: peoplesoft-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Peoplesoft Domain Security
+  name: PeopleSoft Domain Security
   slug: peoplesoft-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: PeopleSoft Vulnerability Disclosure
+  slug: peoplesoft-vulnerability-disclosure
+  summary_line: contact published
 slug: peoplesoft
 solutions:
 - description: Human Capital Management for workforce administration, benefits, payroll, talent, and workforce planning.

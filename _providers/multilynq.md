@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MultiLynq's single normalized API for electronic fixed income trading across every major and emerging U.S. venue. It abstracts each venue's native messaging and trading protocol — RFQ negotiation, por
@@ -125,17 +129,28 @@ overview: 'MultiLynq is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   MultiLynq''s developer surface includes support and 10 more developer resources.'
 plans:
-- name: Multilynq Plans Pricing
+- name: MultiLynq Plans Pricing
   plan_count: 0
   slug: multilynq-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Multilynq Rate Limits
+  name: MultiLynq Rate Limits
   slug: multilynq-rate-limits
 score:
   band: minimal
-  composite: 6.7
+  composite: 5.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 7.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.83
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -156,7 +171,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 6.7
+  previous_composite: 5.8
   provenance:
     conformance: first-party
   regulatory:
@@ -164,9 +179,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +190,7 @@ score:
 screenshot: https://apis.io/screenshots/multilynq/multilynq-2026-09-02T150652.png
 security:
 - kind: domain-security
-  name: Multilynq Domain Security
+  name: MultiLynq Domain Security
   slug: multilynq-domain-security
   summary_line: TLSv1.3
 slug: multilynq

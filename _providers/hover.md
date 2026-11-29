@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Hover Agentic Access
+  name: HOVER Agentic Access
   operation_count: 76
   slug: hover-agentic-access
   summary_line: 76 operations · 31 acting
@@ -74,6 +78,7 @@ apis:
   slug: hover-blueprints-copy-api
 - baseURL: https://hover.to/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Capture Requests API from HOVER — 6 operation(s) for capture requests.
   name: HOVER Capture Requests API
   slug: hover-capture-requests-api
@@ -312,12 +317,42 @@ common:
   title: ''
   type: WellKnown
   url: well-known/hover-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/hover/terms/hover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hover/privacy/hover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hover/compliance/hover-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hover-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hover/eligibility/hover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hover-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hover/ai-preferences/hover-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hover-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hover/data-license/hover-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hover-data-license.yml
 created: '2026-07-17'
 description: HOVER turns smartphone photos of a property into an accurate, interactive 3D model with complete exterior and interior measurements for the construction, roofing, insurance, and home-services industries. The HOVER API lets partners programmatically create and manage jobs, send capture requests that invite a homeowner or field technician to photograph a structure, receive real-time status updates via webhooks, and retrieve 3D models and measurement deliverables in JSON, PDF, XLSX, SKP, ESX, FML, and XML formats. Additional endpoints cover inspections, estimates and material lists, instant-design images and leads, blueprint reconstruction, job sharing, notes, users, wallets and payments. Authentication is OAuth 2.0 (authorization code + refresh), and a hosted MCP server exposes the same surface to AI agents. HOVER is backed by GV and Menlo Ventures.
 finops:
 - has_sources: true
   method: derived
-  name: Hover Finops
+  name: HOVER Finops
   primary_unit: project
   service_category: ''
   slug: hover-finops
@@ -332,24 +367,24 @@ modified: '2026-07-19'
 name: HOVER
 nav: Providers
 network: true
-overview: 'HOVER publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agreements API, Blueprints API, Blueprints (COPY) API, and 20 more. Tagged areas include Company, Enterprise, Construction, Roofing, and Insurance.
+overview: 'HOVER publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Agreements API, Blueprints API, Blueprints (COPY) API, and 20 more. Tagged areas include Company, Enterprise, Construction, Roofing, and Insurance.
 
 
   The HOVER catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  HOVER''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  HOVER''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Hover Plans Pricing
+- name: HOVER Plans Pricing
   plan_count: 4
   slug: hover-plans-pricing
-- name: Hover Price Estimates
+- name: HOVER Price Estimates
   plan_count: 0
   slug: hover-price-estimates
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Hover Rate Limits
+  name: HOVER Rate Limits
   slug: hover-rate-limits
 rules:
 - authorship: generated
@@ -365,29 +400,46 @@ rules:
     warn: 3
   slug: hover-rules
 scopes:
-- name: Hover Scopes
+- name: HOVER Scopes
   scope_count: 0
   slug: hover-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 65.3
+  composite: 64.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.62
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 68.8
     catalog_earned_first_party: 20.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 35.6
     contract_quality: 56.7
     developer_ergonomics: 56.0
-    discoverability: 80.8
-    operational_transparency: 47.4
-  previous_composite: 61.0
+    discoverability: 81.7
+    operational_transparency: 45.2
+  previous_composite: 64.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -402,9 +454,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -412,11 +464,11 @@ score:
 screenshot: https://apis.io/screenshots/hover/hover-2026-07-25T221536.png
 security:
 - kind: authentication
-  name: Hover Authentication
+  name: HOVER Authentication
   slug: hover-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Hover Domain Security
+  name: HOVER Domain Security
   slug: hover-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hover

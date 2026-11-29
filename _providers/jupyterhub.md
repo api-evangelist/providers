@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 4
-  name: Jupyterhub Agentic Access
+  name: JupyterHub Agentic Access
   operation_count: 35
   slug: jupyterhub-agentic-access
   summary_line: 35 operations · 21 acting · 4 human-in-the-loop
@@ -251,7 +255,7 @@ description: JupyterHub is a multi-user server for Jupyter notebooks. It manages
 finops:
 - has_sources: false
   method: generated
-  name: Jupyterhub Finops
+  name: JupyterHub Finops
   primary_unit: request
   service_category: API
   slug: jupyterhub-finops
@@ -277,7 +281,7 @@ modified: '2026-05-19'
 name: JupyterHub
 nav: Providers
 network: true
-overview: 'JupyterHub publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Admin API, Authorizations API, and 8 more. Tagged areas include Authentication, Data Science, Education, Hub, and Multi-User.
+overview: 'JupyterHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Activity API, Admin API, Authorizations API, and 8 more. Tagged areas include Authentication, Data Science, Education, Hub, and Multi-User.
 
 
   The JupyterHub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -285,13 +289,13 @@ overview: 'JupyterHub publishes 11 API contracts indexed on the [APIs.io](https:
 
   JupyterHub''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 19 more developer resources.'
 plans:
-- name: Jupyterhub Plans Pricing
+- name: JupyterHub Plans Pricing
   plan_count: 3
   slug: jupyterhub-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Jupyterhub Rate Limits
+  name: JupyterHub Rate Limits
   slug: jupyterhub-rate-limits
 rules:
 - authorship: generated
@@ -306,13 +310,35 @@ rules:
     warn: 4
   slug: jupyterhub-jsonschema-spectral-rules
 scopes:
-- name: Jupyterhub Scopes
+- name: JupyterHub Scopes
   scope_count: 9
   slug: jupyterhub-scopes
   summary_line: 9 scopes · authorizationCode
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 18.4
+      score: 32.4
+      weight: 0.15
+    - against: base
+      contribution: 3.95
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.89
   coverage:
     artifact_dirs: 18
     catalog_earned: 58.3
@@ -322,16 +348,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 58.8
-    developer_ergonomics: 38.1
+    contract_quality: 66.0
+    developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 39.1
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -345,8 +371,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -354,15 +380,15 @@ score:
 screenshot: https://apis.io/screenshots/jupyterhub/jupyterhub-2026-06-20T183841.png
 security:
 - kind: authentication
-  name: Jupyterhub Authentication
+  name: JupyterHub Authentication
   slug: jupyterhub-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Jupyterhub Domain Security
+  name: JupyterHub Domain Security
   slug: jupyterhub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jupyterhub Vulnerability Disclosure
+  name: JupyterHub Vulnerability Disclosure
   slug: jupyterhub-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: jupyterhub

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -133,8 +137,13 @@ apis:
   description: The Summary API from Yatmo — 6 operation(s) for summary.
   name: Yatmo Summary API
   slug: yatmo-summary-api
-artifact_total: 31
+artifact_total: 33
 common:
+- group: agent
+  href: https://artifacts.apis.io/yatmo/mcp/yatmo-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/yatmo-hosted-mcp.yml
 - group: build
   title: ''
   type: GitHubOrganization
@@ -237,6 +246,21 @@ common:
   title: ''
   type: Documentation
   url: https://documentation.yatmo.com
+- group: commercial
+  href: https://artifacts.apis.io/yatmo/terms/yatmo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yatmo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yatmo/eligibility/yatmo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yatmo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/yatmo/data-license/yatmo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yatmo-data-license.yml
 created: '2026-10-08'
 description: Yatmo provides location intelligence, points‑of‑interest data and mapping APIs for real‑estate portals, software and apps. Their REST API offers neighbourhood content, POI lookup, isochrone calculations and map embeds, enabling developers to integrate rich geographic context into their products.
 finops:
@@ -255,12 +279,18 @@ json_schemas:
 - name: CustomerItemSummary
   property_count: 3
   slug: yatmo-customer-item-summary
+- name: GeoPosition
+  property_count: 2
+  slug: yatmo-geo-position
 - name: ImmotopCategory
   property_count: 3
   slug: yatmo-immotop-category
 - name: ListingEnrichment
   property_count: 6
   slug: yatmo-listing-enrichment
+- name: NearCheckModel
+  property_count: 2
+  slug: yatmo-near-check-model
 - name: PointOfInterestForSmallOptimizedJson
   property_count: 11
   slug: yatmo-point-of-interest-for-small-optimized-json
@@ -277,13 +307,13 @@ modified: '2026-10-08'
 name: Yatmo
 nav: Providers
 network: true
-overview: 'Yatmo publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bike Paths API, Categories API, Enrichment API, and 14 more. Tagged areas include Company, Real Estate, Location Intelligence, MappingAPI, and POI.
+overview: 'Yatmo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Bike Paths API, Categories API, Enrichment API, and 14 more. Tagged areas include Company, Real Estate, Location Intelligence, MappingAPI, and POI.
 
 
   The Yatmo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Yatmo''s developer surface includes authentication, pricing, getting-started guide, API reference, documentation, and 17 more developer resources.'
+  Yatmo''s developer surface includes authentication, pricing, getting-started guide, API reference, documentation, and 21 more developer resources.'
 plans:
 - name: Yatmo Plans Pricing
   plan_count: 1
@@ -291,7 +321,7 @@ plans:
 - name: Yatmo Price Estimates
   plan_count: 0
   slug: yatmo-price-estimates
-random_paper: 2
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 47
@@ -306,24 +336,41 @@ rules:
     warn: 1
   slug: yatmo-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.78
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 73.8
+    artifact_dirs: 26
+    catalog_earned: 70.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 41.3
+    catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 50.9
-    developer_ergonomics: 33.3
-    discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 45.7
+    contract_quality: 52.8
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -332,16 +379,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 17
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

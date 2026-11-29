@@ -16,19 +16,19 @@
      "slug": "xylem",
      "description": "Xylem Inc. (NYSE: XYL) is a global water technology company that moves, treats, analyzes, monitors and returns water to the environment across the full water cycle. Its brands include Sensus smart metering and AMI networks, Xylem Vue utility operations software built with Idrica's GoAigua platform, YSI water quality instrumentation, HYPACK hydrographic survey software, and the Flygt, Godwin, WEDECO and Aanderaa product lines. Xylem operates live, first-party API hosts for Xylem Cloud, the Xylem Vue services and its product selector, but publishes no API contract, developer portal or reference for any of them; the one machine-readable document it serves anonymously is the OpenID Connect discovery metadata for the Xylem Cloud identity realm.",
      "screenshot": "https://artifacts.apis.io/xylem/screenshots/xylem-2026-06-20T201717.png",
-     "score": 43.9,
+     "score": 47.4,
      "band": "developing",
      "band_label": "Developing",
      "facets": {
-      "discoverability": 67.9,
-      "contract_quality": 40.5,
+      "discoverability": 69.6,
+      "contract_quality": 44.1,
       "contract_governance": 35.6,
-      "operational_transparency": 34.2,
-      "developer_ergonomics": 25.6,
-      "access_clarity": 43.4
+      "operational_transparency": 31.0,
+      "developer_ergonomics": 30.4,
+      "access_clarity": 53.2
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -36,7 +36,7 @@
       "score": 47.5,
       "matched_via": "tags"
      },
-     "agent_score": 34.2,
+     "agent_score": 34.4,
      "agent_band": "agent-ready",
      "agent_dims": {
       "spec_presence": true,
@@ -60,7 +60,11 @@
       "agentic_commerce": false,
       "pagination_ratio": false,
       "operation_distinctiveness": false,
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "served"
      },
      "rank": 1
     }
@@ -80,27 +84,27 @@
      "slug": "clean-harbors",
      "description": "Clean Harbors is the largest provider of environmental and industrial services in North America — hazardous and non-hazardous waste management, emergency response, industrial cleaning, remediation, and used-oil and solvent recycling through its Safety-Kleen subsidiary. It runs no developer programme: no developer portal, no API documentation, no SDK in any registry, no GitHub organisation, and no /.well-known/ document on any host. Customers use the authenticated Clean Harbors Online Services portal at clhsaas.cleanharbors.com and the EPA's RCRA e-Manifest programme, whose machine-readable surface belongs to the EPA. Two callable contracts nonetheless run on Clean Harbors hosts, both found by direct probing: an anonymous, fully introspectable GraphQL endpoint at store.safety-kleen.com fronting six brand storefronts on one Adobe Commerce instance, and an unauthenticated Job Query API at careers.cleanharbors.com that the company documents in a published llms.txt.",
      "screenshot": "https://artifacts.apis.io/clean-harbors/screenshots/clean-harbors-2026-06-20T174450.png",
-     "score": 36.1,
+     "score": 37.7,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
-      "discoverability": 79.5,
-      "contract_quality": 53.1,
+      "discoverability": 80.4,
+      "contract_quality": 60.9,
       "contract_governance": 4.5,
       "operational_transparency": 0.0,
       "developer_ergonomics": 30.4,
-      "access_clarity": 34.2
+      "access_clarity": 36.2
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 24.5,
+      "score": 18.6,
       "matched_via": "fallback"
      },
-     "agent_score": 22.7,
+     "agent_score": 22.2,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -124,7 +128,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 2
     },
@@ -137,23 +145,23 @@
      "band": "thin",
      "band_label": "Thin",
      "facets": {
-      "discoverability": 64.3,
-      "contract_quality": 59.4,
+      "discoverability": 57.1,
+      "contract_quality": 66.7,
       "contract_governance": 27.3,
-      "operational_transparency": 5.3,
+      "operational_transparency": 4.8,
       "developer_ergonomics": 31.0,
-      "access_clarity": 5.3
+      "access_clarity": 4.3
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 16.7,
+      "score": 10.8,
       "matched_via": "fallback"
      },
-     "agent_score": 19.6,
+     "agent_score": 24.7,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -162,7 +170,7 @@
       "mcp_server": false,
       "auth_clarity": "bearer",
       "idempotency": false,
-      "error_semantics": false,
+      "error_semantics": "verified",
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
@@ -177,7 +185,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 3
     },
@@ -186,27 +198,27 @@
      "slug": "wm",
      "description": "WM (formerly Waste Management, Inc.) is North America's largest integrated environmental solutions company, serving nearly 20 million municipal, commercial, industrial, and residential customers through collection, transfer, recycling, landfill, and waste-to-energy operations. WM does not run a self-serve, publicly-signup developer platform. It publishes a documented partner/customer REST API at api.wm.com covering account-level service and billing data - service details and pickup schedules, live service status and truck ETA, routing and hauling material information, pricing, invoices and aging balance, communication preferences, contacts, cases, tickets, and account activity notes. Access requires a WM-issued ClientId plus a JSON Web Token (JWT) and is granted on request to existing commercial/enterprise customers and integration partners by emailing apiaccess@wm.com; there is no open, self-serve API key signup.",
      "screenshot": "https://artifacts.apis.io/wm/screenshots/wm-2026-09-02T170901.png",
-     "score": 27.1,
+     "score": 27.0,
      "band": "thin",
      "band_label": "Thin",
      "facets": {
       "discoverability": 66.1,
-      "contract_quality": 50.2,
+      "contract_quality": 54.7,
       "contract_governance": 13.6,
-      "operational_transparency": 5.3,
+      "operational_transparency": 4.8,
       "developer_ergonomics": 28.6,
-      "access_clarity": 5.3
+      "access_clarity": 4.3
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 11.8,
+      "score": 5.9,
       "matched_via": "fallback"
      },
-     "agent_score": 19.6,
+     "agent_score": 24.7,
      "agent_band": "agent-aware",
      "agent_dims": {
       "spec_presence": true,
@@ -215,7 +227,7 @@
       "mcp_server": false,
       "auth_clarity": "bearer",
       "idempotency": false,
-      "error_semantics": false,
+      "error_semantics": "verified",
       "openapi_examples": false,
       "rate_limit_signal": "derived",
       "event_surface_described": false,
@@ -230,7 +242,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "distinct",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 4
     }
@@ -250,24 +266,24 @@
      "slug": "aecom",
      "description": "AECOM is a global infrastructure consulting firm providing professional services across planning, design, engineering, program management, and construction management for clients in transportation, water, energy, and the environment. AECOM operates in over 150 countries and is listed on the NYSE as ACM. The firm serves governments, businesses, and organizations worldwide, delivering integrated lifecycle solutions from advisory and design through construction and operations.",
      "screenshot": "https://artifacts.apis.io/aecom/screenshots/aecom-2026-06-20T165431.png",
-     "score": 20.0,
+     "score": 21.6,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 73.2,
-      "contract_quality": 14.7,
+      "contract_quality": 17.5,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
       "developer_ergonomics": 21.4,
-      "access_clarity": 21.1
+      "access_clarity": 29.8
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 18.6,
+      "score": 12.7,
       "matched_via": "fallback"
      },
      "agent_score": 2.5,
@@ -294,7 +310,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 5
     },
@@ -303,19 +323,19 @@
      "slug": "american-water-works",
      "description": "American Water Works Company is the largest publicly traded U.S. water and wastewater utility company, providing drinking water, wastewater, and other related services to approximately 14 million people in more than 1,700 communities across 14 states. The company operates through regulated utility subsidiaries and offers customer self-service through its MyWater online portal and mobile app.",
      "screenshot": "https://artifacts.apis.io/american-water-works/screenshots/american-water-works-2026-06-20T171919.png",
-     "score": 15.2,
+     "score": 17.5,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 48.2,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
-      "operational_transparency": 7.9,
+      "operational_transparency": 9.5,
       "developer_ergonomics": 16.7,
-      "access_clarity": 27.6
+      "access_clarity": 38.3
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
@@ -347,7 +367,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 6
     },
@@ -356,24 +380,24 @@
      "slug": "waste-connections",
      "description": "Waste Connections is the third-largest integrated provider of solid waste services in North America, serving approximately nine million residential, commercial, and industrial customers across 46 U.S. states and six Canadian provinces. The company provides non-hazardous waste collection, transfer, disposal, and recycling services, primarily in exclusive and secondary markets. Waste Connections is investing in AI-powered dynamic routing and expanding customer connectivity features through its online customer portal.",
      "screenshot": "https://artifacts.apis.io/waste-connections/screenshots/waste-connections-2026-06-20T201242.png",
-     "score": 14.7,
+     "score": 14.3,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 64.3,
-      "contract_quality": 14.7,
+      "contract_quality": 17.5,
       "contract_governance": 13.6,
-      "operational_transparency": 5.3,
+      "operational_transparency": 4.8,
       "developer_ergonomics": 9.5,
-      "access_clarity": 5.3
+      "access_clarity": 4.3
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 10.8,
+      "score": 4.9,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -400,7 +424,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 7
     },
@@ -409,27 +437,27 @@
      "slug": "stericycle",
      "description": "Stericycle is a Fortune 500 compliance company specializing in regulated medical waste disposal, sharps management, pharmaceutical waste, secure information destruction, and healthcare compliance training. In November 2024, Stericycle was acquired by Waste Management (WM) for approximately $7.2 billion. The company operates as WM Healthcare Solutions division, serving hospitals, clinics, medical offices, dental practices, veterinary facilities, and other healthcare organizations. Stericycle's MyStericycle customer portal enables online account management, scheduling, compliance training, and billing.",
      "screenshot": "https://artifacts.apis.io/stericycle/screenshots/stericycle-2026-06-20T194548.png",
-     "score": 14.6,
+     "score": 14.1,
      "band": "emerging",
      "band_label": "Emerging",
      "facets": {
       "discoverability": 57.1,
-      "contract_quality": 10.7,
+      "contract_quality": 12.7,
       "contract_governance": 9.8,
-      "operational_transparency": 5.3,
+      "operational_transparency": 4.8,
       "developer_ergonomics": 19.0,
-      "access_clarity": 5.3
+      "access_clarity": 4.3
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Health",
       "regime_id": "health",
-      "score": 8.6,
+      "score": 3.9,
       "matched_via": "tags"
      },
-     "agent_score": 0.6,
+     "agent_score": 1.7,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -444,7 +472,7 @@
       "event_surface_described": false,
       "agent_skills": false,
       "well_known_catalog": false,
-      "consent_identity": false,
+      "consent_identity": "signal",
       "agent_card": false,
       "dry_run_mode": false,
       "delegated_identity": false,
@@ -453,7 +481,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 8
     }
@@ -472,25 +504,82 @@
      "slug": "amentum",
      "description": "Amentum Holdings, Inc. (NYSE: AMTM) is a global advanced engineering and technology solutions company serving U.S. federal customers across defense, intelligence, energy, space, and civilian missions, with allied work in the United Kingdom and Australia. The company was created from the spin-off of AECOM's Management Services business in 2020, and on September 27, 2024 completed a Reverse Morris Trust transaction with Jacobs Solutions to merge Jacobs' Critical Mission Solutions (CMS) and Cyber & Intelligence (C&I) businesses into Amentum. Post-merger Amentum reports approximately $14.4 billion in fiscal year 2025 revenue, a $47.1 billion backlog, ~53,000 employees in 80 countries, and is headquartered in Chantilly, Virginia. The business is organized around six capability areas — Mission Modernization & Sustainment, Space Systems, Digital Transformation, Sustainability & Environment, Advanced Energy Solutions, and Data Analytics & Cyber. Most delivery occurs under contract through classified, CAC-gated, or program portals; no public developer portal, OpenAPI, or REST API has been identified.",
      "screenshot": "https://artifacts.apis.io/amentum/screenshots/amentum-2026-06-20T171901.png",
-     "score": 9.0,
+     "score": 9.1,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 50.0,
+      "discoverability": 57.1,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
       "developer_ergonomics": 2.4,
-      "access_clarity": 18.4
+      "access_clarity": 19.1
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Energy & Utilities",
       "regime_id": "energy_utilities",
-      "score": 12.3,
+      "score": 7.4,
       "matched_via": "tags"
+     },
+     "agent_score": 18.3,
+     "agent_band": "agent-aware",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": "served",
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": "served",
+      "protected_resource_metadata": "verified",
+      "dynamic_client_registration": true,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
+     },
+     "rank": 9
+    },
+    {
+     "name": "HONESS (Shanghai Hongji Environmental Protection)",
+     "slug": "honess",
+     "description": "HONESS (泓济环保 / Shanghai Hongji Environmental Protection, honess.cn) is a Chinese environmental services provider founded in 2006, specializing in industrial wastewater treatment and the broader treatment of the \"three wastes\" (wastewater, waste gas, and hazardous waste). It offers customized environmental solutions, environmental equipment manufacturing and integration, EPC delivery for energy and chemical full-water systems, fine-chemical waste treatment, process packages for new and upgraded wastewater plants, and technology-enabled (\"smart\") digital operations and maintenance. The company holds top-grade design and contracting qualifications, has delivered 500+ design/build/operation projects for 300+ clients across China and abroad, and operates manufacturing and R&D bases in Shanghai and Anhui. It is not a developer/API company; the public surface is a WordPress corporate site with no developer portal, API documentation, SDKs, or OAuth. Surfaced as a portfolio company of Qiming Venture Partners and profiled in the API Evangelist network.",
+     "screenshot": "https://artifacts.apis.io/honess/screenshots/honess-2026-07-25T221407.png",
+     "score": 7.1,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 48.2,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 7.1,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 3.9,
+      "matched_via": "fallback"
      },
      "agent_score": 0.0,
      "agent_band": "human-only",
@@ -516,33 +605,151 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
-     "rank": 9
+     "rank": 10
+    },
+    {
+     "name": "Veolia",
+     "slug": "veolia",
+     "description": "A French multinational corporation and the global leader in environmental services including water management, waste management, and energy services. Operates in nearly 50 countries providing solutions for water treatment, waste recycling, and pollution remediation.",
+     "screenshot": "https://artifacts.apis.io/veolia/screenshots/veolia-2026-06-20T200919.png",
+     "score": 6.7,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 51.8,
+      "contract_quality": 0.0,
+      "contract_governance": 0.0,
+      "operational_transparency": 0.0,
+      "developer_ergonomics": 2.4,
+      "access_clarity": 12.8
+     },
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Energy & Utilities",
+      "regime_id": "energy_utilities",
+      "score": 3.3,
+      "matched_via": "tags"
+     },
+     "agent_score": 1.7,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": "signal",
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": true,
+      "unattended_agent_grants": "na"
+     },
+     "rank": 11
+    },
+    {
+     "name": "Republic Services",
+     "slug": "republic-services",
+     "description": "Republic Services is one of the largest providers of non-hazardous solid waste disposal, recycling, and environmental services in the United States. As a Fortune 500 company, Republic Services serves millions of customers across residential, commercial, industrial, and environmental segments. The company offers waste collection, recycling processing, composting, landfill operations, and digital customer tools for account management, service scheduling, and environmental reporting.",
+     "screenshot": "https://artifacts.apis.io/republic-services/screenshots/republic-services-2026-06-20T192914.png",
+     "score": 6.4,
+     "band": "minimal",
+     "band_label": "Minimal",
+     "facets": {
+      "discoverability": 41.1,
+      "contract_quality": 12.7,
+      "contract_governance": 0.0,
+      "operational_transparency": 4.8,
+      "developer_ergonomics": 0.0,
+      "access_clarity": 0.0
+     },
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
+     "regulatory": {
+      "applies": true,
+      "regime": "Horizontal (data, software, accessibility, platform)",
+      "regime_id": "horizontal",
+      "score": 4.9,
+      "matched_via": "fallback"
+     },
+     "agent_score": 0.0,
+     "agent_band": "human-only",
+     "agent_dims": {
+      "spec_presence": false,
+      "agentic_access": false,
+      "reversibility_documented": false,
+      "mcp_server": false,
+      "auth_clarity": false,
+      "idempotency": false,
+      "error_semantics": false,
+      "openapi_examples": false,
+      "rate_limit_signal": false,
+      "event_surface_described": false,
+      "agent_skills": false,
+      "well_known_catalog": false,
+      "consent_identity": false,
+      "agent_card": false,
+      "dry_run_mode": false,
+      "delegated_identity": false,
+      "protected_resource_metadata": false,
+      "dynamic_client_registration": false,
+      "agentic_commerce": false,
+      "pagination_ratio": "na",
+      "operation_distinctiveness": "na",
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
+     },
+     "rank": 12
     },
     {
      "name": "Rollins",
      "slug": "rollins",
      "description": "Rollins is a major US corporation and Fortune 1000 company. The Rollins API provides programmatic access to its platform services, data, and integrations for enterprise customers and partners.",
      "screenshot": "https://artifacts.apis.io/rollins/screenshots/rollins-2026-06-20T193207.png",
-     "score": 7.6,
+     "score": 6.4,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
       "discoverability": 48.2,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
-      "operational_transparency": 5.3,
+      "operational_transparency": 4.8,
       "developer_ergonomics": 11.9,
-      "access_clarity": 5.3
+      "access_clarity": 4.3
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 0.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.6,
@@ -569,166 +776,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
-     },
-     "rank": 10
-    },
-    {
-     "name": "HONESS (Shanghai Hongji Environmental Protection)",
-     "slug": "honess",
-     "description": "HONESS (泓济环保 / Shanghai Hongji Environmental Protection, honess.cn) is a Chinese environmental services provider founded in 2006, specializing in industrial wastewater treatment and the broader treatment of the \"three wastes\" (wastewater, waste gas, and hazardous waste). It offers customized environmental solutions, environmental equipment manufacturing and integration, EPC delivery for energy and chemical full-water systems, fine-chemical waste treatment, process packages for new and upgraded wastewater plants, and technology-enabled (\"smart\") digital operations and maintenance. The company holds top-grade design and contracting qualifications, has delivered 500+ design/build/operation projects for 300+ clients across China and abroad, and operates manufacturing and R&D bases in Shanghai and Anhui. It is not a developer/API company; the public surface is a WordPress corporate site with no developer portal, API documentation, SDKs, or OAuth. Surfaced as a portfolio company of Qiming Venture Partners and profiled in the API Evangelist network.",
-     "screenshot": "https://artifacts.apis.io/honess/screenshots/honess-2026-07-25T221407.png",
-     "score": 7.5,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 48.2,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 7.1,
-      "access_clarity": 10.5
-     },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 9.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
-     },
-     "rank": 11
-    },
-    {
-     "name": "Republic Services",
-     "slug": "republic-services",
-     "description": "Republic Services is one of the largest providers of non-hazardous solid waste disposal, recycling, and environmental services in the United States. As a Fortune 500 company, Republic Services serves millions of customers across residential, commercial, industrial, and environmental segments. The company offers waste collection, recycling processing, composting, landfill operations, and digital customer tools for account management, service scheduling, and environmental reporting.",
-     "screenshot": "https://artifacts.apis.io/republic-services/screenshots/republic-services-2026-06-20T192914.png",
-     "score": 6.4,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 40.2,
-      "contract_quality": 10.7,
-      "contract_governance": 0.0,
-      "operational_transparency": 2.6,
-      "developer_ergonomics": 0.0,
-      "access_clarity": 0.0
-     },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Horizontal (data, software, accessibility, platform)",
-      "regime_id": "horizontal",
-      "score": 10.8,
-      "matched_via": "fallback"
-     },
-     "agent_score": 0.0,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": false,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
-     },
-     "rank": 12
-    },
-    {
-     "name": "Veolia",
-     "slug": "veolia",
-     "description": "A French multinational corporation and the global leader in environmental services including water management, waste management, and energy services. Operates in nearly 50 countries providing solutions for water treatment, waste recycling, and pollution remediation.",
-     "screenshot": "https://artifacts.apis.io/veolia/screenshots/veolia-2026-06-20T200919.png",
-     "score": 5.6,
-     "band": "minimal",
-     "band_label": "Minimal",
-     "facets": {
-      "discoverability": 50.9,
-      "contract_quality": 0.0,
-      "contract_governance": 0.0,
-      "operational_transparency": 0.0,
-      "developer_ergonomics": 2.4,
-      "access_clarity": 5.3
-     },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
-     "regulatory": {
-      "applies": true,
-      "regime": "Energy & Utilities",
-      "regime_id": "energy_utilities",
-      "score": 6.6,
-      "matched_via": "tags"
-     },
-     "agent_score": 2.9,
-     "agent_band": "human-only",
-     "agent_dims": {
-      "spec_presence": false,
-      "agentic_access": false,
-      "reversibility_documented": false,
-      "mcp_server": false,
-      "auth_clarity": false,
-      "idempotency": false,
-      "error_semantics": false,
-      "openapi_examples": false,
-      "rate_limit_signal": false,
-      "event_surface_described": false,
-      "agent_skills": false,
-      "well_known_catalog": true,
-      "consent_identity": false,
-      "agent_card": false,
-      "dry_run_mode": false,
-      "delegated_identity": false,
-      "protected_resource_metadata": false,
-      "dynamic_client_registration": false,
-      "agentic_commerce": false,
-      "pagination_ratio": "na",
-      "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 13
     },
@@ -737,7 +789,7 @@
      "slug": "harsco",
      "description": "Enviri Corporation, formerly known as Harsco Corporation, is a trusted global leader in environmental solutions, developing and refining methods of recycling and beneficial reuse for industrial customers. Enviri operates through three divisions: Clean Earth (hazardous waste management and recycling), Harsco Environmental (services to the global steel industry), and Harsco Rail (rail-track maintenance equipment and services). Enviri does not currently publish a public developer portal or open APIs.",
      "screenshot": "https://artifacts.apis.io/harsco/screenshots/harsco-2026-06-20T182524.png",
-     "score": 3.9,
+     "score": 3.0,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -748,13 +800,13 @@
       "developer_ergonomics": 2.4,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 0.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -781,7 +833,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 14
     },
@@ -790,27 +846,27 @@
      "slug": "ecolab",
      "description": "Ecolab is a Fortune 500 global leader in water, hygiene, and infection prevention solutions and services. The company helps customers in food, healthcare, hospitality, industrial, and energy markets keep their environments clean, safe, and healthy while protecting people and vital resources.",
      "screenshot": "https://artifacts.apis.io/ecolab/screenshots/ecolab-2026-06-20T180448.png",
-     "score": 3.5,
+     "score": 2.7,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
-      "discoverability": 49.1,
+      "discoverability": 50.0,
       "contract_quality": 0.0,
       "contract_governance": 0.0,
       "operational_transparency": 0.0,
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 0.0,
       "matched_via": "fallback"
      },
-     "agent_score": 2.9,
+     "agent_score": 0.0,
      "agent_band": "human-only",
      "agent_dims": {
       "spec_presence": false,
@@ -824,7 +880,7 @@
       "rate_limit_signal": false,
       "event_surface_described": false,
       "agent_skills": false,
-      "well_known_catalog": true,
+      "well_known_catalog": false,
       "consent_identity": false,
       "agent_card": false,
       "dry_run_mode": false,
@@ -834,7 +890,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 15
     },
@@ -843,7 +903,7 @@
      "slug": "wupperverband",
      "description": "Wupperverband is a public-law corporation (Körperschaft des öffentlichen Rechts) responsible for water management, flood protection, and environmental stewardship in the Wupper river basin in Germany. It oversees water supply, wastewater treatment, dam and reservoir operations, and implements climate adaptation projects. The organization provides data and services related to water quality, flood forecasting, and infrastructure, serving municipalities, businesses, and the public with sustainable water resource management.",
      "screenshot": "https://artifacts.apis.io/wupperverband/screenshots/wupperverband-2026-11-03T150252.png",
-     "score": 3.4,
+     "score": 2.6,
      "band": "minimal",
      "band_label": "Minimal",
      "facets": {
@@ -854,13 +914,13 @@
       "developer_ergonomics": 0.0,
       "access_clarity": 0.0
      },
-     "scored_at": "2026-11-06",
-     "schema_version": "0.27.0",
+     "scored_at": "2026-11-28",
+     "schema_version": "0.30.0",
      "regulatory": {
       "applies": true,
       "regime": "Horizontal (data, software, accessibility, platform)",
       "regime_id": "horizontal",
-      "score": 5.9,
+      "score": 0.0,
       "matched_via": "fallback"
      },
      "agent_score": 0.0,
@@ -887,7 +947,11 @@
       "agentic_commerce": false,
       "pagination_ratio": "na",
       "operation_distinctiveness": "na",
-      "mcp_tool_quality": "na"
+      "mcp_tool_quality": "na",
+      "onboarding_descriptor": false,
+      "dns_aid_index": "na",
+      "markdown_negotiation": "na",
+      "unattended_agent_grants": "na"
      },
      "rank": 16
     }

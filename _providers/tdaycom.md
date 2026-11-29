@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Model Context Protocol server for tday, and the agent-facing entry point to the platform. It ships in two deployments that front the same nine tools: a hosted remote endpoint at https://tday.com/api/m'
@@ -177,6 +181,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tdaycom-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tdaycom/terms/tdaycom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tdaycom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tdaycom/privacy/tdaycom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tdaycom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tdaycom/eligibility/tdaycom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tdaycom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tdaycom/ai-preferences/tdaycom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tdaycom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tdaycom/data-license/tdaycom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tdaycom-data-license.yml
 created: '2026-07-17'
 description: 'tday (tday.com) is a Y Combinator-backed (Spring 2026) AI platform, operated by Altacomm Technologies Pty. Ltd. of Adelaide, South Australia, that turns what a software team ships into on-brand creative. It connects to a company''s GitHub repository or drives a live site through the browser like a user, and on every release produces a launch package — an end-to-end demo video recorded from real product flows, a promotional feature showcase, and on-brand social graphics — then publishes that creative to social channels and measures how it performs. A second surface generates brand-aware still designs from a text prompt against a stored brand, where a brand is created from a website URL and its colors, fonts and logos are extracted automatically. tday operates with no SDK embedded in the customer''s product, using isolated per-run workspaces and database branches, scoped repository access, secure credential storage, and secret redaction. Its developer surface is agent-shaped
   rather than REST-shaped: tday publishes no OpenAPI, and instead ships a hosted Model Context Protocol server at https://tday.com/api/mcp secured with OAuth 2.1 (PKCE, dynamic client registration, RFC 8414 / RFC 9728 discovery), a local stdio MCP server distributed on npm as @designtday/mcp, and five of its own packaged agent skills.'
@@ -193,12 +222,12 @@ network: true
 overview: 'Tdaycom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Artificial Intelligence, Content Generation, and Design.
 
 
-  Tdaycom''s developer surface includes engineering blog, documentation, signup flow, support, pricing, changelog, authentication, and 21 more developer resources.'
+  Tdaycom''s developer surface includes engineering blog, documentation, signup flow, support, pricing, changelog, authentication, and 26 more developer resources.'
 plans:
 - name: Tdaycom Plans Pricing
   plan_count: 3
   slug: tdaycom-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Tdaycom Rate Limits
@@ -210,9 +239,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 38.1
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 35.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.14
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -220,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 38.1
+    operational_transparency: 14.3
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -236,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

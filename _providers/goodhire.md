@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Goodhire Agentic Access
+  name: GoodHire Agentic Access
   operation_count: 8
   slug: goodhire-agentic-access
   summary_line: 8 operations · 3 acting
@@ -148,7 +152,7 @@ description: GoodHire is an FCRA-compliant employment background check platform 
 finops:
 - has_sources: true
   method: generated
-  name: Goodhire Finops
+  name: GoodHire Finops
   primary_unit: ''
   service_category: Background Screening and Compliance
   slug: goodhire-finops
@@ -159,7 +163,7 @@ modified: '2026-10-06'
 name: GoodHire
 nav: Providers
 network: true
-overview: 'GoodHire publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Packages API, Partner API, Reports API, and 2 more. Tagged areas include Background Checks, Employment Screening, Identity Verification, Human Resources, and Compliance.
+overview: 'GoodHire publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Packages API, Partner API, Reports API, and 2 more. Tagged areas include Background Checks, Employment Screening, Identity Verification, Human Resources, and Compliance.
 
 
   The GoodHire catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -167,13 +171,13 @@ overview: 'GoodHire publishes 5 API contracts indexed on the [APIs.io](https://a
 
   GoodHire''s developer surface includes engineering blog, authentication, documentation, pricing, and 8 more developer resources.'
 plans:
-- name: Goodhire Plans Pricing
+- name: GoodHire Plans Pricing
   plan_count: 4
   slug: goodhire-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Goodhire Rate Limits
+  name: GoodHire Rate Limits
   slug: goodhire-rate-limits
 rules:
 - authorship: generated
@@ -190,7 +194,24 @@ rules:
   slug: goodhire-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.56
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -200,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 49.8
+    contract_quality: 54.3
     developer_ergonomics: 27.4
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.1
+    operational_transparency: 7.1
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -219,9 +240,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -229,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/goodhire/goodhire-2026-07-25T220045.png
 security:
 - kind: authentication
-  name: Goodhire Authentication
+  name: GoodHire Authentication
   slug: goodhire-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Goodhire Domain Security
+  name: GoodHire Domain Security
   slug: goodhire-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: goodhire

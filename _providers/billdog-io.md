@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -26,32 +25,37 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.billdog.io
   baseurl_source: declared
+  conformant_ops: 0
   description: 'BillDog API as documented publicly: 41 operations. Contract generated from the documentation by API Evangelist (2026-11-02); not the provider''s own document.'
   name: BillDog API
   slug: billdog-io-api
-artifact_total: 16
+artifact_total: 17
 asyncapis:
 - description: ''
   name: Billdog Io Webhooks
@@ -204,6 +208,31 @@ common:
   title: ''
   type: Support
   url: https://billdog.io/contact
+- group: other
+  href: https://artifacts.apis.io/billdog-io/compliance/billdog-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/billdog-io-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/billdog-io/terms/billdog-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/billdog-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/billdog-io/privacy/billdog-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/billdog-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/billdog-io/eligibility/billdog-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/billdog-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/billdog-io/ai-preferences/billdog-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/billdog-io-ai-preferences.yml
 coverage:
   checked: '2026-11-02'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was found on the API host.
@@ -214,6 +243,14 @@ coverage:
   state: unreadable
 created: '2026-11-02'
 description: BillDog provides AI‑native paywalls, product analytics, and a unified platform for monetization, user engagement, and data insights. It offers tools for paywall creation, analytics dashboards, messaging, surveys, journeys, authentication, virtual currency, session replay, and feature flags, targeting developers and product teams seeking integrated revenue and analytics solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: BillDog Finops
+  primary_unit: ''
+  service_category: ''
+  slug: billdog-io-finops
+  template: true
 image: https://billdog.io/og-default.png
 json_schemas:
 - name: PostFunctionsV1CreateWebCheckoutRequest
@@ -250,15 +287,15 @@ overview: 'BillDog is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The BillDog catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BillDog''s developer surface includes CLI, authentication, changelog, engineering blog, API reference, documentation, pricing, and 25 more developer resources.'
+  BillDog''s developer surface includes CLI, authentication, changelog, engineering blog, API reference, documentation, pricing, and 30 more developer resources.'
 plans:
-- name: Billdog Io Plans Pricing
+- name: BillDog Plans Pricing
   plan_count: 5
   slug: billdog-io-plans-pricing
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Billdog Io Rate Limits
+  name: BillDog Rate Limits
   slug: billdog-io-rate-limits
 rules:
 - authorship: generated
@@ -274,22 +311,41 @@ rules:
     warn: 2
   slug: billdog-io-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 59.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 56.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.3
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 33
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 33.7
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 60.5
+    contract_quality: 34.2
+    developer_ergonomics: 61.9
+    discoverability: 73.2
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.3
   provenance:
     conformance: derived
     contracts:
@@ -303,28 +359,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Billdog Io Authentication
+  name: BillDog Authentication
   slug: billdog-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Billdog Io Domain Security
+  name: BillDog Domain Security
   slug: billdog-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Billdog Io Vulnerability Disclosure
+  name: BillDog Vulnerability Disclosure
   slug: billdog-io-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Billdog Io Trust Center
+  name: BillDog Trust Center
   slug: billdog-io-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: billdog-io

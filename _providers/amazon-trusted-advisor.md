@@ -1,51 +1,56 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 24
   human_in_the_loop: 0
   name: Amazon Trusted Advisor Agentic Access
-  operation_count: 16
+  operation_count: 34
   slug: amazon-trusted-advisor-agentic-access
-  summary_line: 16 operations · 16 acting
-api_count: 16
+  summary_line: 34 operations · 24 acting
+api_count: 17
 apis:
 - baseURL: https://support.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -127,7 +132,12 @@ apis:
   description: The ResolveCase API from Amazon Trusted Advisor — 1 operation(s) for resolvecase.
   name: Amazon Trusted Advisor ResolveCase API
   slug: amazon-trusted-advisor-resolvecase-api
-artifact_total: 46
+- baseURL: https://support.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Trusted Advisor Operations API from Amazon Trusted Advisor — 16 operation(s) for trusted advisor operations.
+  name: Amazon Trusted Advisor Trusted Advisor Operations API
+  slug: amazon-trusted-advisor-operations-api
+artifact_total: 87
 collections:
 - collection_type: open
   name: Amazon Trusted Advisor (AWS Support) AddAttachmentsToSet API
@@ -181,6 +191,102 @@ collections:
   name: Amazon Trusted Advisor (AWS Support)
   slug: open-amazon-trusted-advisor
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/rules/amazon-trusted-advisor-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-trusted-advisor-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/rules/amazon-trusted-advisor-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-trusted-advisor-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/json-ld/amazon-trusted-advisor-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-trusted-advisor-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/vocabulary/amazon-trusted-advisor-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-trusted-advisor-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/data-model/amazon-trusted-advisor-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-trusted-advisor-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/conventions/amazon-trusted-advisor-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-trusted-advisor-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/errors/amazon-trusted-advisor-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-trusted-advisor-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-trusted-advisor/conformance/amazon-trusted-advisor-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-trusted-advisor-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-trusted-advisor/llms/amazon-trusted-advisor-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-trusted-advisor-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-trusted-advisor/well-known/amazon-trusted-advisor-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-trusted-advisor-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-trusted-advisor/well-known/amazon-trusted-advisor-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-trusted-advisor-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-trusted-advisor/hosts/amazon-trusted-advisor-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-trusted-advisor-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-trusted-advisor/vendors/amazon-trusted-advisor-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-trusted-advisor-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-trusted-advisor/packages/amazon-trusted-advisor-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-trusted-advisor-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-trusted-advisor/packages/amazon-trusted-advisor-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-trusted-advisor-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: auth
+  href: https://artifacts.apis.io/amazon-trusted-advisor/authentication/amazon-trusted-advisor-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-trusted-advisor-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-trusted-advisor/plans/amazon-trusted-advisor-plans-pricing.yml
   title: ''
@@ -265,14 +371,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-trusted-advisor/terms/amazon-trusted-advisor-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-trusted-advisor/refs/heads/main/rules/amazon-trusted-advisor-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-trusted-advisor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-trusted-advisor/privacy/amazon-trusted-advisor-privacy-policy.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-trusted-advisor/refs/heads/main/vocabulary/amazon-trusted-advisor-vocabulary.yaml
+  type: DataProcessing
+  url: privacy/amazon-trusted-advisor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-trusted-advisor/compliance/amazon-trusted-advisor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-trusted-advisor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-trusted-advisor/eligibility/amazon-trusted-advisor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-trusted-advisor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-trusted-advisor/ai-preferences/amazon-trusted-advisor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-trusted-advisor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-trusted-advisor/data-license/amazon-trusted-advisor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-trusted-advisor-data-license.yml
 created: '2026-03-16'
 description: AWS Trusted Advisor provides real-time guidance to help you provision your resources following AWS best practices. It inspects your AWS environment and makes recommendations for saving money, improving system performance and reliability, and closing security gaps across cost optimization, performance, security, fault tolerance, and service limits.
 examples:
@@ -293,6 +421,121 @@ finops:
   slug: amazon-trusted-advisor-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-trusted-advisor.png
+json_schemas:
+- name: AddAttachmentsToSetRequest
+  property_count: 3
+  slug: amazon-trusted-advisor-add-attachments-to-set-request
+- name: AddAttachmentsToSetResponse
+  property_count: 2
+  slug: amazon-trusted-advisor-add-attachments-to-set-response
+- name: AddCommunicationToCaseRequest
+  property_count: 6
+  slug: amazon-trusted-advisor-add-communication-to-case-request
+- name: AddCommunicationToCaseResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-add-communication-to-case-response
+- name: CreateCaseRequest
+  property_count: 11
+  slug: amazon-trusted-advisor-create-case-request
+- name: CreateCaseResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-create-case-response
+- name: DescribeAttachmentRequest
+  property_count: 2
+  slug: amazon-trusted-advisor-describe-attachment-request
+- name: DescribeAttachmentResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-attachment-response
+- name: DescribeCasesRequest
+  property_count: 10
+  slug: amazon-trusted-advisor-describe-cases-request
+- name: DescribeCasesResponse
+  property_count: 2
+  slug: amazon-trusted-advisor-describe-cases-response
+- name: DescribeCommunicationsRequest
+  property_count: 6
+  slug: amazon-trusted-advisor-describe-communications-request
+- name: DescribeCommunicationsResponse
+  property_count: 2
+  slug: amazon-trusted-advisor-describe-communications-response
+- name: DescribeCreateCaseOptionsRequest
+  property_count: 5
+  slug: amazon-trusted-advisor-describe-create-case-options-request
+- name: DescribeCreateCaseOptionsResponse
+  property_count: 2
+  slug: amazon-trusted-advisor-describe-create-case-options-response
+- name: DescribeServicesRequest
+  property_count: 3
+  slug: amazon-trusted-advisor-describe-services-request
+- name: DescribeServicesResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-services-response
+- name: DescribeSeverityLevelsRequest
+  property_count: 2
+  slug: amazon-trusted-advisor-describe-severity-levels-request
+- name: DescribeSeverityLevelsResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-severity-levels-response
+- name: DescribeSupportedLanguagesRequest
+  property_count: 4
+  slug: amazon-trusted-advisor-describe-supported-languages-request
+- name: DescribeSupportedLanguagesResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-supported-languages-response
+- name: DescribeTrustedAdvisorCheckRefreshStatusesRequest
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-check-refresh-statuses-request
+- name: DescribeTrustedAdvisorCheckRefreshStatusesResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-check-refresh-statuses-response
+- name: DescribeTrustedAdvisorCheckResultRequest
+  property_count: 2
+  slug: amazon-trusted-advisor-describe-trusted-advisor-check-result-request
+- name: DescribeTrustedAdvisorCheckResultResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-check-result-response
+- name: DescribeTrustedAdvisorCheckSummariesRequest
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-check-summaries-request
+- name: DescribeTrustedAdvisorCheckSummariesResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-check-summaries-response
+- name: DescribeTrustedAdvisorChecksRequest
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-checks-request
+- name: DescribeTrustedAdvisorChecksResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-describe-trusted-advisor-checks-response
+- name: GetAttachmentUploadLinksRequest
+  property_count: 5
+  slug: amazon-trusted-advisor-get-attachment-upload-links-request
+- name: GetAttachmentUploadLinksResponse
+  property_count: 5
+  slug: amazon-trusted-advisor-get-attachment-upload-links-response
+- name: ListChecksRequest
+  property_count: 6
+  slug: amazon-trusted-advisor-list-checks-request
+- name: ListOrganizationRecommendationsRequest
+  property_count: 10
+  slug: amazon-trusted-advisor-list-organization-recommendations-request
+- name: ListRecommendationsForResourceRequest
+  property_count: 7
+  slug: amazon-trusted-advisor-list-recommendations-for-resource-request
+- name: ListRecommendationsRequest
+  property_count: 11
+  slug: amazon-trusted-advisor-list-recommendations-request
+- name: RefreshTrustedAdvisorCheckRequest
+  property_count: 1
+  slug: amazon-trusted-advisor-refresh-trusted-advisor-check-request
+- name: RefreshTrustedAdvisorCheckResponse
+  property_count: 1
+  slug: amazon-trusted-advisor-refresh-trusted-advisor-check-response
+- name: ResolveCaseRequest
+  property_count: 2
+  slug: amazon-trusted-advisor-resolve-case-request
+- name: ResolveCaseResponse
+  property_count: 2
+  slug: amazon-trusted-advisor-resolve-case-response
 jsonld:
 - class_count: 0
   name: Amazon Trusted Advisor Context
@@ -303,23 +546,35 @@ modified: '2026-05-19'
 name: Amazon Trusted Advisor
 nav: Providers
 network: true
-overview: 'Amazon Trusted Advisor is listed with 16 APIs on the [APIs.io](https://apis.io/) network, including AddAttachmentsToSet API, AddCommunicationToCase API, CreateCase API, and 13 more. Tagged areas include Amazon Web Services, Best Practices, Cloud Optimization, and Security.
+overview: 'Amazon Trusted Advisor is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including AddAttachmentsToSet API, AddCommunicationToCase API, CreateCase API, and 14 more. Tagged areas include Amazon Web Services, Best Practices, Cloud Optimization, and Security.
 
 
-  The Amazon Trusted Advisor catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon Trusted Advisor catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon Trusted Advisor''s developer surface includes developer portal, documentation, developer console, support, signup flow, and 16 more developer resources.'
+  Amazon Trusted Advisor''s developer surface includes getting-started guide, authentication, developer portal, documentation, developer console, support, signup flow, and 38 more developer resources.'
 plans:
 - name: Amazon Trusted Advisor Plans Pricing
   plan_count: 5
   slug: amazon-trusted-advisor-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Amazon Trusted Advisor Rate Limits
   slug: amazon-trusted-advisor-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Trusted Advisor API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-trusted-advisor-rules
 - authorship: generated
   effective_rule_count: 53
   extends:
@@ -333,45 +588,68 @@ rules:
     warn: 8
   slug: amazon-trusted-advisor-spectral-rules
 score:
-  band: developing
-  composite: 51.5
+  band: exemplar
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.54
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 63.3
+    artifact_dirs: 42
+    catalog_earned: 73.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.8
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
-    contract_governance: 25.0
-    contract_quality: 42.0
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 51.5
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 76.1
+    developer_ergonomics: 69.0
+    discoverability: 82.1
+    operational_transparency: 35.7
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 17
+      marker_coverage: 94.4
+      total: 18
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-trusted-advisor/amazon-trusted-advisor-2026-06-20T171840.png
 security:
+- kind: authentication
+  name: Amazon Trusted Advisor Authentication
+  slug: amazon-trusted-advisor-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
   name: Amazon Trusted Advisor Domain Security
   slug: amazon-trusted-advisor-domain-security

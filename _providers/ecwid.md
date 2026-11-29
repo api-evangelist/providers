@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Ecwid Agentic Access
+  name: Ecwid by Lightspeed Agentic Access
   operation_count: 23
   slug: ecwid-agentic-access
   summary_line: 23 operations · 13 acting
@@ -55,31 +59,112 @@ apis:
   baseurl_source: declared
   description: The Categories API from Ecwid by Lightspeed — 2 operation(s) for categories.
   name: Ecwid by Lightspeed Categories API
+  phrasing_intents:
+  - id: searchCategories
+    intent: Search store categories
+    question: Which categories are in my store?
+  - id: createCategory
+    intent: Create a category
+    question: How do I add a new category to my store?
+  - id: getCategory
+    intent: Get a category
+    question: What are the details of one category?
+  - id: updateCategory
+    intent: Update a category
+    question: How do I rename a category?
+  - id: deleteCategory
+    intent: Delete a category
+    question: How do I remove a category from my store?
+  phrasing_ops: 5
   slug: ecwid-categories-api
 - baseURL: https://app.ecwid.com/api/v3
   baseurl_source: declared
   description: The Customers API from Ecwid by Lightspeed — 2 operation(s) for customers.
   name: Ecwid by Lightspeed Customers API
+  phrasing_intents:
+  - id: searchCustomers
+    intent: Search customers
+    question: How do I find a customer by email or name?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to my store?
+  - id: getCustomer
+    intent: Get a customer
+    question: How do I look up one customer's profile?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change an existing customer's email or addresses?
+  phrasing_ops: 4
   slug: ecwid-customers-api
 - baseURL: https://app.ecwid.com/api/v3
   baseurl_source: declared
   description: The Discount Coupons API from Ecwid by Lightspeed — 1 operation(s) for discount coupons.
   name: Ecwid by Lightspeed Discount Coupons API
+  phrasing_intents:
+  - id: searchCoupons
+    intent: Search discount coupons
+    question: Which discount coupons are set up on my Ecwid store?
+  - id: createCoupon
+    intent: Create a discount coupon
+    question: How do I create a new coupon to give customers a discount?
+  phrasing_ops: 2
   slug: ecwid-discount-coupons-api
 - baseURL: https://app.ecwid.com/api/v3
   baseurl_source: declared
   description: The Orders API from Ecwid by Lightspeed — 2 operation(s) for orders.
   name: Ecwid by Lightspeed Orders API
+  phrasing_intents:
+  - id: searchOrders
+    intent: Search orders
+    question: Which orders match a keyword?
+  - id: createOrder
+    intent: Create an order
+    question: How do I create a new order for a customer?
+  - id: getOrder
+    intent: Get an order
+    question: What are the details of one order?
+  - id: updateOrder
+    intent: Update an order
+    question: How do I change the payment status of an order?
+  - id: deleteOrder
+    intent: Delete an order
+    question: Can I delete an order I created by mistake?
+  phrasing_ops: 5
   slug: ecwid-orders-api
 - baseURL: https://app.ecwid.com/api/v3
   baseurl_source: declared
   description: The Products API from Ecwid by Lightspeed — 2 operation(s) for products.
   name: Ecwid by Lightspeed Products API
+  phrasing_intents:
+  - id: searchProducts
+    intent: Search products
+    question: How do I find products by keyword?
+  - id: createProduct
+    intent: Add a product
+    question: How do I add a new product to my store?
+  - id: getProduct
+    intent: Get a product
+    question: How do I look up one product by ID?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change a product's price or quantity?
+  - id: deleteProduct
+    intent: Delete a product
+    question: How do I remove a product from my store?
+  phrasing_ops: 5
   slug: ecwid-products-api
 - baseURL: https://app.ecwid.com/api/v3
   baseurl_source: declared
   description: The Profile API from Ecwid by Lightspeed — 1 operation(s) for profile.
   name: Ecwid by Lightspeed Profile API
+  phrasing_intents:
+  - id: getStoreProfile
+    intent: Get the store profile
+    question: What are my store's general settings and currency?
+  - id: updateStoreProfile
+    intent: Update the store profile
+    question: How do I change my store's currency or timezone?
+  phrasing_ops: 2
   slug: ecwid-profile-api
 artifact_total: 20
 collections:
@@ -175,7 +260,7 @@ description: Ecwid by Lightspeed is a multi-channel e-commerce platform that let
 finops:
 - has_sources: true
   method: derived
-  name: Ecwid Finops
+  name: Ecwid by Lightspeed Finops
   primary_unit: subscription
   service_category: ''
   slug: ecwid-finops
@@ -186,7 +271,7 @@ modified: '2026-05-11'
 name: Ecwid by Lightspeed
 nav: Providers
 network: true
-overview: 'Ecwid by Lightspeed publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Customers API, Discount Coupons API, and 4 more. Tagged areas include E-Commerce, Online Store, Storefront, Retail, and Point-of-Sale.
+overview: 'Ecwid by Lightspeed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Categories API, Customers API, Discount Coupons API, and 4 more. Tagged areas include E-Commerce, Online Store, Storefront, Retail, and Point-of-Sale.
 
 
   The Ecwid by Lightspeed catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -194,10 +279,10 @@ overview: 'Ecwid by Lightspeed publishes 7 API contracts indexed on the [APIs.io
 
   Ecwid by Lightspeed''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 10 more developer resources.'
 plans:
-- name: Ecwid Plans Pricing
+- name: Ecwid by Lightspeed Plans Pricing
   plan_count: 4
   slug: ecwid-plans-pricing
-random_paper: 20
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -213,9 +298,26 @@ rules:
   slug: ecwid-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.79
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -223,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 45.4
+    operational_transparency: 19.0
+  previous_composite: 43.8
   provenance:
     agentic_access: derived
     contracts:
@@ -242,9 +344,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,11 +354,11 @@ score:
 screenshot: https://apis.io/screenshots/ecwid/ecwid-2026-06-20T180440.png
 security:
 - kind: authentication
-  name: Ecwid Authentication
+  name: Ecwid by Lightspeed Authentication
   slug: ecwid-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ecwid Domain Security
+  name: Ecwid by Lightspeed Domain Security
   slug: ecwid-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ecwid

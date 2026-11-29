@@ -18,26 +18,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: documented
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -79,6 +83,7 @@ apis:
   slug: p0-agent-economy-index-count-api
 - baseURL: https://x402-bazaar-rank.x402-bazaar-rank-worker.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Dataset API from P0 Agent Economy Index — 3 operation(s) for dataset.
   name: P0 Agent Economy Index Dataset API
   slug: p0-agent-economy-index-dataset-api
@@ -114,6 +119,7 @@ apis:
   slug: p0-agent-economy-index-evm-api
 - baseURL: https://x402-bazaar-rank.x402-bazaar-rank-worker.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from P0 Agent Economy Index — 1 operation(s) for health.
   name: P0 Agent Economy Index Health API
   slug: p0-agent-economy-index-health-api
@@ -443,14 +449,14 @@ modified: '2026-10-20'
 name: P0 Agent Economy Index
 nav: Providers
 network: true
-overview: 'P0 Agent Economy Index publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Alpha API, Bazaar Pulse API, and 62 more. Tagged areas include Lead Lists, discovery listings, domain alerts, DAO treasury reports, and AI Agents.
+overview: 'P0 Agent Economy Index publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including A2a API, Alpha API, Bazaar Pulse API, and 62 more. Tagged areas include Lead Lists, discovery listings, domain alerts, DAO treasury reports, and AI Agents.
 
 
   The P0 Agent Economy Index catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   P0 Agent Economy Index''s developer surface includes authentication, documentation, and 10 more developer resources.'
-random_paper: 8
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -465,24 +471,41 @@ rules:
     warn: 3
   slug: p0-agent-economy-index-rules
 score:
-  band: emerging
-  composite: 24.3
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.69
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 49.7
-    developer_ergonomics: 18.5
-    discoverability: 65.0
+    contract_quality: 56.2
+    developer_ergonomics: 23.2
+    discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 25.3
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -498,9 +521,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

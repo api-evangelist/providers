@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 1
-  name: Kubevirt Agentic Access
+  name: KubeVirt Agentic Access
   operation_count: 32
   slug: kubevirt-agentic-access
   summary_line: 32 operations · 18 acting · 1 human-in-the-loop
@@ -213,7 +217,7 @@ description: KubeVirt is a CNCF incubating project that extends Kubernetes to ru
 finops:
 - has_sources: false
   method: generated
-  name: Kubevirt Finops
+  name: KubeVirt Finops
   primary_unit: request
   service_category: API
   slug: kubevirt-finops
@@ -233,7 +237,7 @@ modified: '2026-05-19'
 name: KubeVirt
 nav: Providers
 network: true
-overview: 'KubeVirt publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including StorageProfiles API, VirtualMachineInstanceMigrations API, VirtualMachineInstances API, and 5 more. Tagged areas include Cloud-Native, Incubating, Kubernetes, Migration, and Virtual Machines.
+overview: 'KubeVirt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including StorageProfiles API, VirtualMachineInstanceMigrations API, VirtualMachineInstances API, and 5 more. Tagged areas include Cloud-Native, Incubating, Kubernetes, Migration, and Virtual Machines.
 
 
   The KubeVirt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -241,13 +245,13 @@ overview: 'KubeVirt publishes 8 API contracts indexed on the [APIs.io](https://a
 
   KubeVirt''s developer surface includes documentation, engineering blog, and 18 more developer resources.'
 plans:
-- name: Kubevirt Plans Pricing
+- name: KubeVirt Plans Pricing
   plan_count: 3
   slug: kubevirt-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 5
-  name: Kubevirt Rate Limits
+  name: KubeVirt Rate Limits
   slug: kubevirt-rate-limits
 rules:
 - authorship: generated
@@ -263,9 +267,31 @@ rules:
   slug: kubevirt-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.74
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 32.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 54.7
     catalog_earned_first_party: 0.0
     catalog_gap: 60.4
@@ -273,16 +299,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.5
-    developer_ergonomics: 21.4
-    discoverability: 64.3
-    operational_transparency: 36.8
+    contract_quality: 60.3
+    developer_ergonomics: 23.8
+    discoverability: 57.1
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 41.0
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     contracts:
@@ -296,8 +322,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -305,7 +331,7 @@ score:
 screenshot: https://apis.io/screenshots/kubevirt/kubevirt-2026-06-20T184209.png
 security:
 - kind: domain-security
-  name: Kubevirt Domain Security
+  name: KubeVirt Domain Security
   slug: kubevirt-domain-security
   summary_line: TLSv1.3
 slug: kubevirt

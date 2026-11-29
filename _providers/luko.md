@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/luko-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/luko/terms/luko-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/luko-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/luko/privacy/luko-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luko-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/luko/eligibility/luko-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/luko-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/luko/ai-preferences/luko-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/luko-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/luko/data-license/luko-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/luko-data-license.yml
 created: '2026-07-17'
 description: Luko is an online home, travel, and auto insurance provider founded in France in 2016 and now operating as Luko by Allianz Direct after its acquisition by the Allianz group. It sells rental, owner-occupied, non-occupant-owner (PNO), student, and co-housing home policies from around EUR 5 per month, plus travel and Eurofil-partnered auto cover, with sub-two-minute online subscription, instant attestations, digital claims declaration through a customer account portal, and 24/7 emergency support. Originally a VC-backed insurtech (Accel, Speedinvest), Luko today runs as a consumer insurance brand with no public developer API, SDK, or API documentation surface; this profile captures its verifiable security and identity footprint.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/luko.png
@@ -95,13 +124,24 @@ network: true
 overview: 'Luko is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Insurance, Insurtech, and Home Insurance.
 
 
-  Luko''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 11
+  Luko''s developer surface includes support, engineering blog, and 13 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 12.0
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    base: 13.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.99
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -109,12 +149,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -123,15 +163,16 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 12.0
+  previous_composite: 14.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

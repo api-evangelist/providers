@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 40
+- acting_count: 38
   human_in_the_loop: 1
   name: Convoy Agentic Access
   operation_count: 60
   slug: convoy-agentic-access
-  summary_line: 60 operations · 40 acting · 1 human-in-the-loop
+  summary_line: 60 operations · 38 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://us.getconvoy.cloud/api
@@ -620,6 +624,16 @@ common:
   title: ''
   type: LlmsText
   url: https://eu.getconvoy.cloud/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/convoy/terms/convoy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/convoy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/convoy/eligibility/convoy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/convoy-eligibility.yml
 created: '2026-05-22'
 description: Convoy is an open-source, cloud-native webhooks gateway used to securely ingest, persist, debug, deliver, and manage events. It positions itself as "the complete solution for secure, scalable, and reliable webhook delivery," covering both outbound (sending) and inbound (receiving) webhooks with retries, payload signing, fan-out, rate limiting, message broker ingestion, and customer-facing portals. Convoy is offered as a self-hosted open-source project (Elastic License v2.0, with the OpenAPI spec under MPL 2.0) and a fully managed cloud service in US and EU regions.
 examples:
@@ -902,13 +916,13 @@ modified: '2026-05-22'
 name: Convoy
 nav: Providers
 network: true
-overview: 'Convoy publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery Attempts API, Endpoints API, Event Deliveries API, and 8 more. Tagged areas include Webhook, Webhook Gateway, Event Delivery, Eventing, and Messaging.
+overview: 'Convoy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Delivery Attempts API, Endpoints API, Event Deliveries API, and 8 more. Tagged areas include Webhook, Webhook Gateway, Event Delivery, Eventing, and Messaging.
 
 
   The Convoy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Convoy''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 45 more developer resources.'
+  Convoy''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 47 more developer resources.'
 plans:
 - name: Convoy Plans Pricing
   plan_count: 4
@@ -916,7 +930,7 @@ plans:
 - name: Convoy Price Estimates
   plan_count: 0
   slug: convoy-price-estimates
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Convoy Rate Limits
@@ -947,9 +961,26 @@ rules:
   slug: convoy-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 86.0
     catalog_earned_first_party: 20.0
     catalog_gap: 29.0
@@ -957,13 +988,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 68.8
+    contract_quality: 74.9
     developer_ergonomics: 70.2
     discoverability: 67.9
-    operational_transparency: 65.8
-  previous_composite: 68.5
+    operational_transparency: 66.7
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
     contracts:
@@ -977,12 +1008,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/convoy/convoy-2026-06-20T175006.png
 security:
 - kind: authentication

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -260,6 +264,21 @@ common:
   title: ''
   type: FinOps
   url: finops/silverpop-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/silverpop/terms/silverpop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/silverpop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/silverpop/privacy/silverpop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/silverpop-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/silverpop/data-license/silverpop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/silverpop-data-license.yml
 created: '2026-05-02'
 description: 'Silverpop Engage is the email marketing, marketing automation and transactional messaging API now sold as Acoustic Campaign, and one of the longest-lived commercial marketing APIs still in production. The operation names an integrator calls today — AddRecipient, ScheduleMailing, RawRecipientDataExport — are the original Silverpop names, unchanged through acquisition by IBM in 2014 (as Watson Campaign Automation) and the carve-out to Acoustic in 2019; silverpop.com now 301s to acoustic.com and the developer portal lives at developer.goacoustic.com. Two surfaces sit behind one per-tenant host: a single-endpoint XML API at /XMLAPI carrying roughly sixty operations across contact databases, contact lists, relational tables, scoring models, templates and mailings, dynamic content and reporting, and a narrower JSON REST API at /rest with eleven resources including gdpr_jobs. Authentication is OAuth 2.0 with the refresh_token grant only and no scope model; the binding runtime limit
   is a cap of ten concurrent requests per organization rather than a request rate.'
@@ -294,18 +313,18 @@ modified: '2026-08-13'
 name: Silverpop
 nav: Providers
 network: true
-overview: 'Silverpop publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Campaigns API, Contacts API, and 3 more. Tagged areas include Email Marketing, Marketing Automation, Campaign Management, Digital Marketing, and Transactional Email.
+overview: 'Silverpop publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Campaigns API, Contacts API, and 3 more. Tagged areas include Email Marketing, Marketing Automation, Campaign Management, Digital Marketing, and Transactional Email.
 
 
   The Silverpop catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Silverpop''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 28 more developer resources.'
+  Silverpop''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Silverpop Plans Pricing
   plan_count: 3
   slug: silverpop-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Silverpop Rate Limits
@@ -336,23 +355,40 @@ rules:
   slug: silverpop-rules
 score:
   band: strong
-  composite: 62.4
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.65
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 69.5
     catalog_earned_first_party: 20.0
     catalog_gap: 45.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 54.4
+    contract_quality: 59.7
     developer_ergonomics: 69.0
-    discoverability: 73.2
-    operational_transparency: 47.4
-  previous_composite: 58.4
+    discoverability: 83.9
+    operational_transparency: 45.2
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -367,9 +403,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 30.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

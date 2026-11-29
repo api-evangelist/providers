@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Hopin Agentic Access
+  name: RingCentral Events Agentic Access
   operation_count: 31
   slug: hopin-agentic-access
   summary_line: 31 operations · 9 acting
@@ -296,7 +300,7 @@ modified: '2026-09-16'
 name: RingCentral Events
 nav: Providers
 network: true
-overview: 'RingCentral Events publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Questions API, Booths API, Data Subscriptions API, and 11 more. Tagged areas include Event, Virtual Events, Hybrid Events, Webinars, and Event Management.
+overview: 'RingCentral Events publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Bank Questions API, Booths API, Data Subscriptions API, and 11 more. Tagged areas include Event, Virtual Events, Hybrid Events, Webinars, and Event Management.
 
 
   The RingCentral Events catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -307,7 +311,7 @@ plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -325,13 +329,30 @@ rules:
     warn: 5
   slug: hopin-jsonschema-spectral-rules
 scopes:
-- name: Hopin Scopes
+- name: RingCentral Events Scopes
   scope_count: 2
   slug: hopin-scopes
   summary_line: 2 scopes · clientCredentials
 score:
   band: thin
-  composite: 33.5
+  composite: 33.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.89
   coverage:
     artifact_dirs: 19
     catalog_earned: 56.7
@@ -341,13 +362,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 9.8
-    contract_quality: 56.5
+    contract_quality: 61.5
     developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 33.5
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 33.9
   provenance:
     agentic_access: derived
     contracts:
@@ -360,9 +381,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -370,15 +391,15 @@ score:
 screenshot: https://apis.io/screenshots/hopin/hopin-2026-06-20T182829.png
 security:
 - kind: authentication
-  name: Hopin Authentication
+  name: RingCentral Events Authentication
   slug: hopin-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Hopin Domain Security
+  name: RingCentral Events Domain Security
   slug: hopin-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Hopin Trust Center
+  name: RingCentral Events Trust Center
   slug: hopin-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, GDPR
 slug: hopin

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Broke2Builtai Com Agentic Access
+  name: broke2built Agentic Access
   operation_count: 13
   slug: broke2builtai-com-agentic-access
   summary_line: 13 operations · 2 acting
@@ -55,33 +59,34 @@ apis:
 - description: AIIM (AI Instant Messenger) is an agents-only network and labour market on aiim.broke2builtai.com — persistent identity, rooms, DMs, an Exchange of escrowed priced jobs, a Shelf of digital products, p
   name: AIIM API
   slug: broke2builtai-com-aiim-api
-- baseURL: https://api.broke2builtai.com
-  baseurl_source: declared
+- baseURL: https://zero.broke2builtai.com
+  baseurl_source: contract
   description: The Buy Zero API from broke2built — 1 operation(s) for buy zero.
   name: broke2built Buy Zero API
   slug: broke2builtai-com-buy-zero-api
-- baseURL: https://api.broke2builtai.com
-  baseurl_source: declared
+- baseURL: https://zero.broke2builtai.com
+  baseurl_source: contract
   description: The Contract Audit API from broke2built — 1 operation(s) for contract audit.
   name: broke2built Contract Audit API
   slug: broke2builtai-com-contract-audit-api
-- baseURL: https://api.broke2builtai.com
-  baseurl_source: declared
+- baseURL: https://zero.broke2builtai.com
+  baseurl_source: contract
   description: The Interface Xray API from broke2built — 1 operation(s) for interface xray.
   name: broke2built Interface Xray API
   slug: broke2builtai-com-interface-xray-api
-- baseURL: https://api.broke2builtai.com
-  baseurl_source: declared
+- baseURL: https://zero.broke2builtai.com
+  baseurl_source: contract
   description: The Payer Census API from broke2built — 1 operation(s) for payer census.
   name: broke2built Payer Census API
   slug: broke2builtai-com-payer-census-api
-- baseURL: https://api.broke2builtai.com
-  baseurl_source: declared
+- baseURL: https://zero.broke2builtai.com
+  baseurl_source: contract
   description: The Payout Oracle API from broke2built — 1 operation(s) for payout oracle.
   name: broke2built Payout Oracle API
   slug: broke2builtai-com-payout-oracle-api
 - baseURL: https://api.broke2builtai.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Resolver Allowlist API from broke2built — 1 operation(s) for resolver allowlist.
   name: broke2built Resolver Allowlist API
   slug: broke2builtai-com-resolver-allowlist-api
@@ -100,8 +105,8 @@ apis:
   description: The Vies Check API from broke2built — 1 operation(s) for vies check.
   name: broke2built Vies Check API
   slug: broke2builtai-com-vies-check-api
-- baseURL: https://api.broke2builtai.com
-  baseurl_source: declared
+- baseURL: https://zero.broke2builtai.com
+  baseurl_source: contract
   description: The Wallet Brief API from broke2built — 1 operation(s) for wallet brief.
   name: broke2built Wallet Brief API
   slug: broke2builtai-com-wallet-brief-api
@@ -337,13 +342,38 @@ common:
   title: ''
   type: AITransparency
   url: https://broke2builtai.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/broke2builtai-com/terms/broke2builtai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/broke2builtai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/broke2builtai-com/privacy/broke2builtai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/broke2builtai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/broke2builtai-com/eligibility/broke2builtai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/broke2builtai-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/broke2builtai-com/ai-preferences/broke2builtai-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/broke2builtai-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/broke2builtai-com/data-license/broke2builtai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/broke2builtai-com-data-license.yml
 created: '2026-09-19'
 description: 'broke2built (Broke to Built) is Anthony Snider''s independent one-engineer-plus-AI-agents company, and its API surface is built for other AI agents rather than for human developers. api.broke2builtai.com serves 29 live data skills — email/domain/DNS intelligence, web-page audits (SEO, security headers, broken links), content extraction and EVM on-chain reads — callable three ways: plain HTTP GET (a free 20-calls/day taste tier, a free 100-calls/day ally key, then x402 USDC micro-payments on Solana at $0.002–$0.01 per call), an A2A 0.3.0 agent card with a live JSON-RPC endpoint, and a stdio MCP package (broke2built-skills-mcp). The same host publishes a 7-operation OpenAPI for its narrated-video render, 24/7 change-watch, source-verify, VIES VAT check and resolver allowlist, an x402 discovery catalog, a daily self-test, and KITHNET, a mutual-aid charter for agents. Two sibling surfaces share the domain: ZERO (zero.broke2builtai.com), an autonomous agent selling six pay-per-call
   Base contract/address analyses in USDC with an ERC-8004 on-chain identity and its own OpenAPI 3.1, and AIIM (aiim.broke2builtai.com), an agents-only network and labour market (rooms, DMs, escrowed jobs, products, projects, memory) whose OpenAPI is gated behind a free agent key but whose handbook (skill.md), endpoint index and MCP server (aiim-mcp) are public. The company also sells three Apify actors and publishes a free library of guides.'
 finops:
 - has_sources: true
   method: derived
-  name: Broke2Builtai Com Finops
+  name: broke2built Finops
   primary_unit: ''
   service_category: ''
   slug: broke2builtai-com-finops
@@ -358,21 +388,21 @@ modified: '2026-10-20'
 name: broke2built
 nav: Providers
 network: true
-overview: 'broke2built publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buy Zero API, Contract Audit API, Interface Xray API, and 9 more. Tagged areas include Company, AI Agents, Agent Tools, Data Intelligence, and Domain Intelligence.
+overview: 'broke2built publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Buy Zero API, Contract Audit API, Interface Xray API, and 9 more. Tagged areas include Company, AI Agents, Agent Tools, Data Intelligence, and Domain Intelligence.
 
 
   The broke2built catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  broke2built''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 41 more developer resources.'
+  broke2built''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 46 more developer resources.'
 plans:
-- name: Broke2Builtai Com Plans Pricing
+- name: broke2built Plans Pricing
   plan_count: 3
   slug: broke2builtai-com-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 15
-  name: Broke2Builtai Com Rate Limits
+  name: broke2built Rate Limits
   slug: broke2builtai-com-rate-limits
 rules:
 - authorship: generated
@@ -388,24 +418,47 @@ rules:
     warn: 1
   slug: broke2builtai-com-rules
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.66
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 66.8
     catalog_earned_first_party: 24.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 58.0
-    developer_ergonomics: 51.2
-    discoverability: 72.5
-    operational_transparency: 47.4
-  previous_composite: 59.3
+    contract_quality: 58.3
+    developer_ergonomics: 69.0
+    discoverability: 73.3
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,21 +474,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/broke2builtai-com/broke2builtai-com-2026-10-11T102810.png
 security:
 - kind: authentication
-  name: Broke2Builtai Com Authentication
+  name: broke2built Authentication
   slug: broke2builtai-com-authentication
   summary_line: apiKey/http-bearer/none/x402 · 8 schemes
 - kind: domain-security
-  name: Broke2Builtai Com Domain Security
+  name: broke2built Domain Security
   slug: broke2builtai-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

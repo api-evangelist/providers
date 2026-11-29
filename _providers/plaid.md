@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 263
   human_in_the_loop: 5
@@ -85,33 +89,72 @@ apis:
   baseurl_source: declared
   description: Search and view customer accounts
   name: Plaid Account Information API
+  phrasing_intents:
+  - id: searchForAccounts
+    intent: List a customer's accounts
+    question: Which accounts does a customer have across their connected institutions?
+  - id: getAccount
+    intent: Get detailed information for one account
+    question: What are the balances and liabilities for a specific account?
+  phrasing_ops: 2
   slug: plaid-account-information-api
 - baseURL: https://production.plaid.com
   baseurl_source: declared
   description: Search and retrieve account statements
   name: Plaid Account Statements API
+  phrasing_intents:
+  - id: searchForAccountStatements
+    intent: List an account's statements
+    question: What statements have been issued for an account?
+  - id: getAccountStatement
+    intent: Download an account statement PDF
+    question: How do I download the PDF of a specific statement?
+  phrasing_ops: 2
   slug: plaid-account-statements-api
 - baseURL: https://production.plaid.com
   baseurl_source: declared
   description: Search and view account transactions
   name: Plaid Account Transactions API
+  phrasing_intents:
+  - id: searchForAccountTransactions
+    intent: List transactions for an account
+    question: How do I pull all transactions for an account?
+  phrasing_ops: 1
   slug: plaid-account-transactions-api
 - baseURL: https://production.plaid.com
   baseurl_source: declared
   description: Search and view asset transfer networks
   name: Plaid Asset Transfer Networks Information API
+  phrasing_intents:
+  - id: getAccountAssetTransferNetworks
+    intent: List asset transfer networks for an account
+    question: Which asset transfer networks does an account support, like ACATS?
+  phrasing_ops: 1
   slug: plaid-asset-transfer-networks-information-api
 - baseURL: https://production.plaid.com
   baseurl_source: declared
   description: Search and view account payment networks
   name: Plaid Payment Networks Information API
+  phrasing_intents:
+  - id: getAccountPaymentNetworks
+    intent: List payment networks an account supports
+    question: Which payment networks does a given account support?
+  phrasing_ops: 1
   slug: plaid-payment-networks-information-api
 - baseURL: https://production.plaid.com
   baseurl_source: declared
   description: Search and view customer or customers
   name: Plaid Personal Information API
+  phrasing_intents:
+  - id: getAccountContact
+    intent: Get an account's contact information
+    question: Who is the contact on a linked account?
+  - id: getCustomerInfo
+    intent: Get the current customer ID
+    question: Which customer is my app currently authorized as?
+  phrasing_ops: 2
   slug: plaid-personal-information-api
-artifact_total: 117
+artifact_total: 120
 asyncapis:
 - description: AsyncAPI 2.6 specification for the Plaid webhook surface. Plaid delivers asynchronous notifications via HTTP POST to the URL registered on an Item (`webhook` parameter in `/link/token/create`) or conf
   name: Plaid Webhooks
@@ -307,6 +350,11 @@ collections:
   name: Plaid watchlist screening/
   slug: open-plaid-watchlist-screening-
 common:
+- group: other
+  href: https://artifacts.apis.io/plaid/capabilities/plaid-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/plaid-capability-edges.yml
 - group: build
   href: https://artifacts.apis.io/plaid/integrations/plaid-integration-edges.yml
   title: ''
@@ -641,6 +689,36 @@ common:
   title: ''
   type: FinOps
   url: finops/plaid-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/plaid/terms/plaid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plaid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plaid/privacy/plaid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plaid-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/plaid/deprecation/plaid-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/plaid-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plaid/compliance/plaid-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/plaid-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/plaid/eligibility/plaid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plaid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/plaid/ai-preferences/plaid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/plaid-ai-preferences.yml
 created: '2024-07-07T00:00:00.000Z'
 description: Plaid is a US financial-technology company and data-network aggregator that provides an API platform for businesses to securely connect with their users' bank and financial accounts. Plaid acts as the interface between 12,000+ financial institutions and third-party applications, powering bank-account verification (Auth, Balance, Identity), transactions and enrichment, income and asset verification, lending data (Assets, Liabilities, Investments, Consumer Report/CRA), risk and fraud tooling (Signal, Beacon, Monitor watchlist screening, Identity Verification), and money movement (Transfer, Payment Initiation, Virtual Accounts). Developers integrate through Plaid Link, a self-serve dashboard, client credentials, per-Item access tokens, and a publicly published OpenAPI definition. In the US voluntary open-finance landscape Plaid is an aggregator, and it also operates Core Exchange, its FDX-aligned data-access API for data providers, positioning it for CFPB 1033 open-banking rules.
 features:
@@ -683,6 +761,9 @@ json_schemas:
 - name: Accounts entity
   property_count: 2
   slug: plaid-accounts
+- name: Asset Transfer Networks
+  property_count: 1
+  slug: plaid-asset-transfer-network-list
 - name: BetaPartnerCustomerV1CreateRequest
   property_count: 17
   slug: plaid-beta-partner-customer-v1-create-request
@@ -701,6 +782,12 @@ json_schemas:
 - name: SignalEvaluateRequest
   property_count: 14
   slug: plaid-signal-evaluate-request
+- name: Statement PDF
+  property_count: 0
+  slug: plaid-statement-pdf
+- name: Statements entity
+  property_count: 2
+  slug: plaid-statements
 - name: Transactions entity
   property_count: 2
   slug: plaid-transactions
@@ -721,18 +808,18 @@ modified: '2026-09-23'
 name: Plaid
 nav: Providers
 network: true
-overview: 'Plaid publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information API, Account Statements API, and 5 more. Tagged areas include Finance, Fintech, Open Banking, Bank Accounts, and Data Aggregation.
+overview: 'Plaid publishes 41 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account Information API, Account Statements API, and 5 more. Tagged areas include Finance, Fintech, Open Banking, Bank Accounts, and Data Aggregation.
 
 
   The Plaid catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Plaid''s developer surface includes getting-started guide, documentation, API reference, engineering blog, pricing, support, sandbox, and 66 more developer resources.'
+  Plaid''s developer surface includes getting-started guide, documentation, API reference, engineering blog, pricing, support, sandbox, and 73 more developer resources.'
 plans:
 - name: Plaid Plans Pricing
   plan_count: 3
   slug: plaid-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 37
   name: Plaid Rate Limits
@@ -781,22 +868,39 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
   band: exemplar
-  composite: 83.4
+  composite: 86.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.57
+      facet: regulatory
+      mean: 20.4
+      score: 57.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 77.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 86.43
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 51
     catalog_earned: 91.8
     catalog_earned_first_party: 24.0
     catalog_gap: 23.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 91.5
     contract_governance: 41.7
-    contract_quality: 69.2
-    developer_ergonomics: 79.2
-    discoverability: 80.8
-    operational_transparency: 86.8
+    contract_quality: 69.7
+    developer_ergonomics: 85.1
+    discoverability: 81.7
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -804,7 +908,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 84.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 86.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -827,8 +937,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 57.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

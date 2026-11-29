@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -230,6 +234,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/avoca/terms/avoca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avoca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avoca/privacy/avoca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avoca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avoca/compliance/avoca-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/avoca-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/avoca/eligibility/avoca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avoca-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avoca/ai-preferences/avoca-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avoca-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avoca/data-license/avoca-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avoca-data-license.yml
 created: '2026-07-17'
 description: Avoca is "The AI Front Office for Service Businesses" — always-on AI agents that answer inbound calls, texts, and web chats 24/7 for home-services companies (HVAC, plumbing, electrical, pest control, garage door, and construction), book jobs, run multi-channel outbound re-engagement campaigns, score and coach every call, and respond to leads instantly. The company raised a $125M Series B at a $1B valuation and serves 1,000+ service businesses. Avoca publishes an Enterprise API (bearer API-key auth over https://enterprise-api.avoca.ai) that exposes read access to calls, transcripts, leads, teams, coach/QA evaluations, sessions, bookings, outbound texting, and Simple Scheduler analytics, plus HMAC-signed event webhooks and a Speed-to-Lead intake webhook — designed for enterprise partners ingesting Avoca activity into their BI warehouses and CRMs (ServiceTitan, Dialpad, Five9, 3CX).
 image: https://www.avoca.ai/og-default.webp
@@ -238,14 +272,14 @@ modified: '2026-07-18'
 name: Avoca
 nav: Providers
 network: true
-overview: 'Avoca publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics (v1) API, Calls API, Coach API, and 5 more. Tagged areas include Company, Artificial Intelligence, Voice AI, Conversational AI, and Customer Service.
+overview: 'Avoca publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Analytics (v1) API, Calls API, Coach API, and 5 more. Tagged areas include Company, Artificial Intelligence, Voice AI, Conversational AI, and Customer Service.
 
 
   The Avoca catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Avoca''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, changelog, and 18 more developer resources.'
-random_paper: 18
+  Avoca''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, changelog, and 24 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -261,9 +295,20 @@ rules:
   slug: avoca-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 44.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.07
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -271,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 55.8
     developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 41.7
+    operational_transparency: 33.3
+  previous_composite: 44.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -293,9 +338,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

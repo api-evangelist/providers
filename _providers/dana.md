@@ -19,16 +19,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -218,6 +222,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/dana-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/dana/terms/dana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dana/privacy/dana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dana/eligibility/dana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dana-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dana/data-license/dana-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dana-data-license.yml
 created: '2026-03-21'
 description: Dana Incorporated is a global supplier of fully integrated drivetrain and electrified propulsion systems for passenger vehicles, commercial trucks, and off-highway equipment. Dana operates a developer portal at developer.danaaftermarket.com offering eight APIs for aftermarket parts search, availability, pricing, ordering, and shipment tracking across its global distribution network.
 finops:
@@ -246,13 +270,13 @@ modified: '2026-05-19'
 name: Dana
 nav: Providers
 network: true
-overview: 'Dana publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Orders API, Parts API, and 2 more. Tagged areas include Aftermarket, Auto Parts, Drivetrain, E-Commerce, and Supply Chain.
+overview: 'Dana publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Availability API, Orders API, Parts API, and 2 more. Tagged areas include Aftermarket, Auto Parts, Drivetrain, E-Commerce, and Supply Chain.
 
 
   The Dana catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Dana''s developer surface includes support, signup flow, authentication, developer portal, and 23 more developer resources.'
+  Dana''s developer surface includes support, signup flow, authentication, developer portal, and 27 more developer resources.'
 plans:
 - name: Dana Plans Pricing
   plan_count: 1
@@ -273,7 +297,7 @@ press:
 - date: ''
   title: Dana and Chrysler relations fester as costs rise
   url: https://www.autonews.com/article/20080807/OEM02/308079998/dana-and-chrysler-relations-fester-as-costs-rise/
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Dana Rate Limits
@@ -309,9 +333,26 @@ scopes:
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 42.3
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.24
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -319,13 +360,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 45.5
-    contract_quality: 53.2
+    contract_quality: 59.9
     developer_ergonomics: 28.6
-    discoverability: 74.1
-    operational_transparency: 5.3
-  previous_composite: 42.3
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -339,9 +380,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

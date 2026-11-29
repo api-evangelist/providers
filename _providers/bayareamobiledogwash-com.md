@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.2
-  scored_at: '2026-11-06'
+  score: 9.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Bayareamobiledogwash Com Agentic Access
+  name: Bay Area Mobile Dog Wash Agentic Access
   operation_count: 2
   slug: bayareamobiledogwash-com-agentic-access
   summary_line: 2 operations · 1 acting
@@ -139,6 +143,21 @@ common:
   title: ''
   type: Support
   url: https://bayareamobiledogwash.com/faq
+- group: commercial
+  href: https://artifacts.apis.io/bayareamobiledogwash-com/terms/bayareamobiledogwash-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bayareamobiledogwash-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bayareamobiledogwash-com/privacy/bayareamobiledogwash-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bayareamobiledogwash-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bayareamobiledogwash-com/eligibility/bayareamobiledogwash-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bayareamobiledogwash-com-eligibility.yml
 created: '2026-11-02'
 description: Bay Area Mobile Dog Wash provides on‑demand mobile dog grooming services throughout the San Jose and South Bay area. Customers can book a van‑based spa wash that includes bathing, brushing, nail trimming, de‑shedding and other treatments, all performed at the client’s curbside location. The business emphasizes personalized care, insurance coverage, and a limited‑client‑per‑day model to ensure quality service.
 image: https://bayareamobiledogwash.com/opengraph-image.png?a9a6b45339db4230
@@ -157,12 +176,12 @@ overview: 'Bay Area Mobile Dog Wash is listed with 1 API on the [APIs.io](https:
   The Bay Area Mobile Dog Wash catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bay Area Mobile Dog Wash''s developer surface includes documentation, API reference, getting-started guide, pricing, support, and 14 more developer resources.'
+  Bay Area Mobile Dog Wash''s developer surface includes documentation, API reference, getting-started guide, pricing, support, and 17 more developer resources.'
 plans:
-- name: Bayareamobiledogwash Com Plans Pricing
+- name: Bay Area Mobile Dog Wash Plans Pricing
   plan_count: 4
   slug: bayareamobiledogwash-com-plans-pricing
-random_paper: 22
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 71
@@ -177,22 +196,41 @@ rules:
     warn: 1
   slug: bayareamobiledogwash-com-rules
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 29.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.62
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.1
-    discoverability: 65.0
+    developer_ergonomics: 39.8
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -203,16 +241,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Bayareamobiledogwash Com Domain Security
+  name: Bay Area Mobile Dog Wash Domain Security
   slug: bayareamobiledogwash-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: bayareamobiledogwash-com

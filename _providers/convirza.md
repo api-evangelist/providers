@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 19.1
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - baseURL: https://platform-oauth.convirza.com
@@ -217,6 +221,21 @@ common:
   title: ''
   type: Support
   url: https://kb.convirza.com/
+- group: commercial
+  href: https://artifacts.apis.io/convirza/terms/convirza-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/convirza-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/convirza/privacy/convirza-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/convirza-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/convirza/data-license/convirza-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/convirza-data-license.yml
 created: '2026-10-10'
 description: Convirza provides conversation analytics and call tracking solutions that help businesses capture, analyze, and act on phone call data. Their platform offers AI‑driven insights, call recording, transcription, and integration with CRM and marketing tools, enabling improved customer experience and sales performance across industries such as automotive, healthcare, and real estate.
 finops:
@@ -263,7 +282,7 @@ overview: 'Convirza is listed with 15 APIs on the [APIs.io](https://apis.io/) ne
   The Convirza catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Convirza''s developer surface includes documentation, authentication, getting-started guide, pricing, signup flow, engineering blog, support, and 15 more developer resources.'
+  Convirza''s developer surface includes documentation, authentication, getting-started guide, pricing, signup flow, engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Convirza Plans Pricing
   plan_count: 6
@@ -271,7 +290,7 @@ plans:
 - name: Convirza Price Estimates
   plan_count: 0
   slug: convirza-price-estimates
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -286,24 +305,41 @@ rules:
     warn: 1
   slug: convirza-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.97
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 29.1
-    developer_ergonomics: 31.0
+    contract_quality: 33.0
+    developer_ergonomics: 50.0
     discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 47.1
+    operational_transparency: 14.3
+  previous_composite: 46.0
   provenance:
     conformance: derived
     contracts:
@@ -317,10 +353,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

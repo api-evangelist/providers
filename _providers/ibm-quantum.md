@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Ibm Quantum Agentic Access
+  name: IBM Quantum Agentic Access
   operation_count: 30
   slug: ibm-quantum-agentic-access
   summary_line: 30 operations · 8 acting
@@ -454,17 +458,22 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/ibm-quantum-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-quantum/compliance/ibm-quantum-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ibm-quantum-compliance.yml
 created: '2026-05-25'
 description: IBM Quantum is IBM's quantum computing program — the operator of the IBM Quantum Platform (quantum.cloud.ibm.com), the publisher of the open-source Qiskit SDK, and the provider of the Qiskit Runtime REST API for submitting Sampler and Estimator primitive jobs to 100+ qubit Heron-generation QPUs and managed simulators. The platform combines an Apache-2.0 software stack (Qiskit, qiskit-ibm-runtime, qiskit-ibm-catalog, Qiskit Aer, Qiskit Serverless, Qiskit Functions) with a tiered access model (Open / Pay-As-You-Go / Flex / Premium / On-Premises) and is the longest-running commercial quantum computing API surface in the industry.
 examples:
 - key_count: 2
-  name: Ibm Quantum Create Sampler Job Example
+  name: IBM Quantum Create Sampler Job Example
   slug: ibm-quantum-create-sampler-job-example
 - key_count: 2
-  name: Ibm Quantum Create Session Example
+  name: IBM Quantum Create Session Example
   slug: ibm-quantum-create-session-example
 - key_count: 2
-  name: Ibm Quantum List Backends Example
+  name: IBM Quantum List Backends Example
   slug: ibm-quantum-list-backends-example
 features:
 - 100+ qubit IBM Quantum processing units (Heron r2 generation) accessible via Qiskit Runtime
@@ -492,7 +501,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ibm Quantum Finops
+  name: IBM Quantum Finops
   primary_unit: ''
   service_category: ''
   slug: ibm-quantum-finops
@@ -518,21 +527,21 @@ modified: '2026-09-16'
 name: IBM Quantum
 nav: Providers
 network: true
-overview: 'IBM Quantum publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including ibm-quantum Accounts API, ibm-quantum Analytics API, ibm-quantum Backends API, and 8 more. Tagged areas include Quantum Computing, Analytics, and Job.
+overview: 'IBM Quantum publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including ibm-quantum Accounts API, ibm-quantum Analytics API, ibm-quantum Backends API, and 8 more. Tagged areas include Quantum Computing, Analytics, and Job.
 
 
   The IBM Quantum catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  IBM Quantum''s developer surface includes authentication, developer portal, documentation, pricing, getting-started guide, sandbox, training material, and 50 more developer resources.'
+  IBM Quantum''s developer surface includes authentication, developer portal, documentation, pricing, getting-started guide, sandbox, training material, and 51 more developer resources.'
 plans:
-- name: Ibm Quantum Plans Pricing
+- name: IBM Quantum Plans Pricing
   plan_count: 5
   slug: ibm-quantum-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 3
-  name: Ibm Quantum Rate Limits
+  name: IBM Quantum Rate Limits
   slug: ibm-quantum-rate-limits
 rules:
 - authorship: generated
@@ -560,23 +569,40 @@ rules:
   slug: ibm-quantum-rules
 score:
   band: strong
-  composite: 62.6
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.4
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 60.9
+    contract_quality: 67.5
     developer_ergonomics: 75.0
     discoverability: 48.2
-    operational_transparency: 39.5
-  previous_composite: 60.2
+    operational_transparency: 35.7
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     contracts:
@@ -590,8 +616,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -599,15 +625,15 @@ score:
 screenshot: https://apis.io/screenshots/ibm-quantum/ibm-quantum-2026-06-20T183130.png
 security:
 - kind: authentication
-  name: Ibm Quantum Authentication
+  name: IBM Quantum Authentication
   slug: ibm-quantum-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Ibm Quantum Domain Security
+  name: IBM Quantum Domain Security
   slug: ibm-quantum-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibm Quantum Vulnerability Disclosure
+  name: IBM Quantum Vulnerability Disclosure
   slug: ibm-quantum-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: ibm-quantum

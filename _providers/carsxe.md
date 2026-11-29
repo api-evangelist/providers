@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.1
-  scored_at: '2026-11-06'
+  score: 67.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Carsxe Agentic Access
+  name: CarsXE Agentic Access
   operation_count: 22
   slug: carsxe-agentic-access
-  summary_line: 22 operations · 4 acting
+  summary_line: 22 operations · 3 acting
 api_count: 1
 apis:
 - description: VIN decoding and comprehensive vehicle specification lookup. Returns year, make, model, trim, engine, drivetrain, body style, and detailed feature and option data for a given North American VIN.
@@ -248,6 +252,11 @@ collections:
   name: CarsXE Vehicle Data API
   slug: open-carsxe
 common:
+- group: other
+  href: https://artifacts.apis.io/carsxe/capabilities/carsxe-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/carsxe-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/carsxe/overlays/carsxe-plate-api-overlay.yaml
   title: ''
@@ -466,12 +475,42 @@ common:
   title: ''
   type: SignUp
   url: https://carsxe.com/register
+- group: commercial
+  href: https://artifacts.apis.io/carsxe/terms/carsxe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carsxe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carsxe/privacy/carsxe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carsxe-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/carsxe/deprecation/carsxe-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/carsxe-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carsxe/compliance/carsxe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/carsxe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/carsxe/eligibility/carsxe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carsxe-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/carsxe/data-license/carsxe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carsxe-data-license.yml
 created: '2025-02-24'
 description: CarsXE is a B2B vehicle data API platform operated by PiWaves, LLC, offering VIN decoding, vehicle specifications, market value estimates, vehicle history, vehicle imagery, license plate decoding and recognition, VIN OCR, OBD fault-code decoding, international VIN decoding, lien and theft screening, year/make/model lookup and single-VIN or 10,000-VIN batch recall checks. A single OpenAPI 3.1 contract covering 21 operations is published at api.carsxe.com/openapi.json, alongside a remote MCP server, an RFC 9727 api-catalog, an llms.txt index, first-party SDKs for eight languages, and a CLI. Designed for automotive marketplaces, dealerships, insurance, lending, fleet, parking and claims platforms that need programmatic access to rich, current vehicle data.
 finops:
 - has_sources: true
   method: derived
-  name: Carsxe Finops
+  name: CarsXE Finops
   primary_unit: subscription
   service_category: ''
   slug: carsxe-finops
@@ -491,24 +530,24 @@ modified: '2026-09-05'
 name: CarsXE
 nav: Providers
 network: true
-overview: 'CarsXE publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Specifications API, Market Value API, Recalls API, and 18 more. Tagged areas include Automotive, Vehicles, VIN, Vehicle Data, and License Plate.
+overview: 'CarsXE publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Specifications API, Market Value API, Recalls API, and 18 more. Tagged areas include Automotive, Vehicles, VIN, Vehicle Data, and License Plate.
 
 
   The CarsXE catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CarsXE''s developer surface includes CLI, authentication, code examples, sandbox, developer portal, documentation, API reference, and 41 more developer resources.'
+  CarsXE''s developer surface includes CLI, authentication, code examples, sandbox, developer portal, documentation, API reference, and 48 more developer resources.'
 plans:
-- name: Carsxe Plans Pricing
+- name: CarsXE Plans Pricing
   plan_count: 4
   slug: carsxe-plans-pricing
-- name: Carsxe Price Estimates
+- name: CarsXE Price Estimates
   plan_count: 0
   slug: carsxe-price-estimates
 random_paper: 22
 rate_limits:
 - limit_count: 39
-  name: Carsxe Rate Limits
+  name: CarsXE Rate Limits
   slug: carsxe-rate-limits
 rules:
 - authorship: generated
@@ -525,23 +564,40 @@ rules:
   slug: carsxe-rules
 score:
   band: exemplar
-  composite: 76.8
+  composite: 76.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.15
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 78.0
     catalog_earned_first_party: 24.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 45.5
-    contract_quality: 67.2
+    contract_quality: 69.2
     developer_ergonomics: 80.4
     discoverability: 85.0
-    operational_transparency: 65.8
-  previous_composite: 75.6
+    operational_transparency: 66.7
+  previous_composite: 76.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -557,9 +613,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -567,15 +623,15 @@ score:
 screenshot: https://apis.io/screenshots/carsxe/carsxe-2026-06-20T174021.png
 security:
 - kind: authentication
-  name: Carsxe Authentication
+  name: CarsXE Authentication
   slug: carsxe-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Carsxe Domain Security
+  name: CarsXE Domain Security
   slug: carsxe-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Carsxe Trust Center
+  name: CarsXE Trust Center
   slug: carsxe-trust-center
   summary_line: SOC 2 Type II, ISO 27001
 skill_count: 5

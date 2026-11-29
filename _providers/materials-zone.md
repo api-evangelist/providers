@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -227,6 +231,31 @@ common:
   title: ''
   type: Website
   url: https://www.materials.zone/
+- group: commercial
+  href: https://artifacts.apis.io/materials-zone/terms/materials-zone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/materials-zone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/materials-zone/privacy/materials-zone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/materials-zone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/materials-zone/eligibility/materials-zone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/materials-zone-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/materials-zone/ai-preferences/materials-zone-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/materials-zone-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/materials-zone/data-license/materials-zone-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/materials-zone-data-license.yml
 created: '2026-07-17'
 description: Materials Zone (MaterialsZone) is a materials-informatics platform that centralizes materials R&D data into a single, structured source of truth. Its RESTful API integrates with lab instruments and supports Python scripts and analytical tools, letting teams automate workflows, connect diverse data sources, and run domain-specific analysis. Data is organized as Folders > Tables > Items, enriched with Parameters, Values, Measurements, Protocols and Parsers, with per-organization data segregation and encryption in transit and at rest. The company is a portfolio company of Insight Partners.
 image: https://cdn.prod.website-files.com/66a76467298c454de539f7aa/66cef238e96d8f1502659d8f_WebClip%20%20256x256.png
@@ -235,14 +264,14 @@ modified: '2026-07-20'
 name: Materials Zone
 nav: Providers
 network: true
-overview: 'Materials Zone publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Folders API, Items API, and 6 more. Tagged areas include Company, Materials Informatics, Materials Science, Research and Development, and Laboratory Data.
+overview: 'Materials Zone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Files API, Folders API, Items API, and 6 more. Tagged areas include Company, Materials Informatics, Materials Science, Research and Development, and Laboratory Data.
 
 
   The Materials Zone catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Materials Zone''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 17 more developer resources.'
-random_paper: 11
+  Materials Zone''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 22 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -258,9 +287,26 @@ rules:
   slug: materials-zone-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.82
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -268,13 +314,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 62.0
     developer_ergonomics: 28.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 34.8
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -290,9 +336,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

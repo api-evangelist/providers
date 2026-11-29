@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 2
@@ -353,6 +357,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/popsink-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/popsink/terms/popsink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/popsink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/popsink/privacy/popsink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/popsink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/popsink/eligibility/popsink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/popsink-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/popsink/data-license/popsink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/popsink-data-license.yml
 created: '2026-07-17'
 description: Popsink is a real-time data replication and change data capture (CDC) platform that continuously moves data out of mission-critical and legacy systems into cloud data platforms with low latency and minimal production impact. It offers a broad catalog of source and target connectors (Postgres, MySQL, Oracle, MSSQL, MongoDB, Kafka, IBM Z / IBMi (AS/400), SAP, Salesforce, HubSpot, Snowflake, BigQuery, Databricks, ClickHouse, Iceberg, and more) and flexible deployment options spanning SaaS, bring-your-own-cloud, self-hosted Kubernetes, single-VM, on-premises, and air-gapped installs. Popsink exposes a public REST API and an on-prem control-plane REST API (OAuth2 password / JWT bearer, with SAML SSO) for managing pipelines, connectors, environments, teams, schemas, and transforms. Backed by Seedcamp.
 finops:
@@ -369,18 +393,18 @@ modified: '2026-09-16'
 name: Popsink
 nav: Providers
 network: true
-overview: 'Popsink publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, Brokers API, and 18 more. Tagged areas include Company, Change Data Capture, Data Replication, Data Integration, and Real-Time Data.
+overview: 'Popsink publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Admin API, Auth API, Brokers API, and 18 more. Tagged areas include Company, Change Data Capture, Data Replication, Data Integration, and Real-Time Data.
 
 
   The Popsink catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Popsink''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 22 more developer resources.'
+  Popsink''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 26 more developer resources.'
 plans:
 - name: Popsink Plans Pricing
   plan_count: 9
   slug: popsink-plans-pricing
-random_paper: 4
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -396,9 +420,26 @@ rules:
   slug: popsink-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.45
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -406,13 +447,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 43.0
+    contract_quality: 47.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 50.7
+    operational_transparency: 26.2
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -428,9 +469,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

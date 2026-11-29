@@ -1,0 +1,187 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 5.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Remote streamable-HTTP MCP server for UK company data built on Companies House records (search, officers, owners/PSCs, shareholders, filings, filed accounts/financials, new incorporations, KYB checks)
+  name: CompanyStack MCP Server
+  slug: companystack-mcp
+artifact_total: 4
+common:
+- group: operate
+  href: https://artifacts.apis.io/companystack-co-uk/changelog/companystack-co-uk-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/companystack-co-uk-changelog.yml
+- group: auth
+  href: https://artifacts.apis.io/companystack-co-uk/authentication/companystack-co-uk-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/companystack-co-uk-authentication.yml
+- group: other
+  href: https://artifacts.apis.io/companystack-co-uk/hosts/companystack-co-uk-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/companystack-co-uk-hosts.yml
+- group: auth
+  href: https://artifacts.apis.io/companystack-co-uk/security/companystack-co-uk-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/companystack-co-uk-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://companystack.co.uk/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://companystack.co.uk/developers/mcp
+coverage:
+  checked: '2026-11-04'
+  detail: companystack.co.uk refused TCP connections on 443 (ECONNREFUSED 161.97.75.63) to curl, a browser UA, fetch-url.py render, and WebFetch on 2026-11-04; not a bot challenge. Identity taken from the official MCP Registry entry uk.co.companystack/mcp.
+  evidence:
+  - status: ECONNREFUSED
+    url: https://companystack.co.uk/
+  - status: ECONNREFUSED
+    url: https://companystack.co.uk/developers/mcp
+  - status: 200
+    url: https://registry.modelcontextprotocol.io/v0/servers?search=companystack
+  reason: connection-refused
+  state: unreadable
+created: '2026-11-04'
+description: CompanyStack (companystack.co.uk) is a UK company data provider built on Companies House records. Per its official MCP Registry entry (uk.co.companystack/mcp, v0.1.1) it offers search, officers, owners/PSCs, shareholders, filings and filed accounts/financials, newly incorporated companies and KYB checks, served as a remote streamable-HTTP MCP server at https://api.companystack.co.uk/mcp authenticated with a CompanyStack API key (X-Api-Key, cs_ prefix) or OAuth sign-in.
+image: https://companystack.co.uk/icon-512.png
+layout: provider
+mcp_servers:
+- description: 'UK company data: search, officers, owners, shareholders, filed accounts, new companies, KYB checks.'
+  name: CompanyStack MCP Server
+  slug: companystack
+modified: '2026-11-04'
+name: CompanyStack
+nav: Providers
+network: true
+overview: 'CompanyStack is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Company Data, Companies House, United Kingdom, and KYB.
+
+
+  CompanyStack''s developer surface includes changelog, authentication, documentation, and 3 more developer resources.'
+random_paper: 23
+score:
+  band: emerging
+  composite: 11.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 12.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.59
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 68.3
+    operational_transparency: 14.3
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-kingdom
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - europe
+    - united-kingdom-ireland
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.6
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: CompanyStack Authentication
+  slug: companystack-co-uk-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: CompanyStack Domain Security
+  slug: companystack-co-uk-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: companystack-co-uk
+tags:
+- Company
+- Company Data
+- Companies House
+- United Kingdom
+- KYB
+- Business Verification
+- MCP
+website: https://companystack.co.uk/
+---

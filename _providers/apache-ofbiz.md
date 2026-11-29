@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Apache Ofbiz Agentic Access
+  name: Apache OFBiz Agentic Access
   operation_count: 5
   slug: apache-ofbiz-agentic-access
   summary_line: 5 operations · 3 acting
@@ -180,25 +184,25 @@ created: '2026-03-16'
 description: Apache OFBiz is an open-source enterprise resource planning (ERP) system providing a suite of integrated business applications for CRM, e-commerce, supply chain management, manufacturing, accounting, order management, inventory, and warehousing. Built on a service-oriented architecture with a service engine, entity engine, and widget framework, OFBiz exposes a REST API plugin allowing any exported service to be invoked via JWT- authenticated HTTP endpoints. Governed by the Apache Software Foundation under the Apache License 2.0. Written in Java with Groovy scripting support.
 examples:
 - key_count: 1
-  name: Apache Ofbiz Refresh Request Example
+  name: Apache OFBiz Refresh Request Example
   slug: apache-ofbiz-refresh-request-example
 - key_count: 3
-  name: Apache Ofbiz Service Entry Example
+  name: Apache OFBiz Service Entry Example
   slug: apache-ofbiz-service-entry-example
 - key_count: 3
-  name: Apache Ofbiz Service Link Example
+  name: Apache OFBiz Service Link Example
   slug: apache-ofbiz-service-link-example
 - key_count: 4
-  name: Apache Ofbiz Service List Response Example
+  name: Apache OFBiz Service List Response Example
   slug: apache-ofbiz-service-list-response-example
 - key_count: 4
-  name: Apache Ofbiz Service Response Example
+  name: Apache OFBiz Service Response Example
   slug: apache-ofbiz-service-response-example
 - key_count: 4
-  name: Apache Ofbiz Token Data Example
+  name: Apache OFBiz Token Data Example
   slug: apache-ofbiz-token-data-example
 - key_count: 4
-  name: Apache Ofbiz Token Response Example
+  name: Apache OFBiz Token Response Example
   slug: apache-ofbiz-token-response-example
 features:
 - description: All business logic encapsulated in services accessible via multiple protocols including REST, XML-RPC, and Java.
@@ -224,7 +228,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Ofbiz Finops
+  name: Apache OFBiz Finops
   primary_unit: request
   service_category: API
   slug: apache-ofbiz-finops
@@ -266,25 +270,25 @@ json_schemas:
   property_count: 4
   slug: apache-ofbiz-token-response
 json_structures:
-- name: Apache Ofbiz Refresh Request Structure
+- name: Apache OFBiz Refresh Request Structure
   property_count: 1
   slug: apache-ofbiz-refresh-request-structure
-- name: Apache Ofbiz Service Entry Structure
+- name: Apache OFBiz Service Entry Structure
   property_count: 3
   slug: apache-ofbiz-service-entry-structure
-- name: Apache Ofbiz Service Link Structure
+- name: Apache OFBiz Service Link Structure
   property_count: 3
   slug: apache-ofbiz-service-link-structure
-- name: Apache Ofbiz Service List Response Structure
+- name: Apache OFBiz Service List Response Structure
   property_count: 4
   slug: apache-ofbiz-service-list-response-structure
-- name: Apache Ofbiz Service Response Structure
+- name: Apache OFBiz Service Response Structure
   property_count: 4
   slug: apache-ofbiz-service-response-structure
-- name: Apache Ofbiz Token Data Structure
+- name: Apache OFBiz Token Data Structure
   property_count: 4
   slug: apache-ofbiz-token-data-structure
-- name: Apache Ofbiz Token Response Structure
+- name: Apache OFBiz Token Response Structure
   property_count: 4
   slug: apache-ofbiz-token-response-structure
 jsonld:
@@ -297,7 +301,7 @@ modified: '2026-05-19'
 name: Apache OFBiz
 nav: Providers
 network: true
-overview: 'Apache OFBiz publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Authentication API and Services API. Tagged areas include ERP, CRM, E-Commerce, Business Applications, and Apache.
+overview: 'Apache OFBiz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Authentication API and Services API. Tagged areas include ERP, CRM, E-Commerce, Business Applications, and Apache.
 
 
   The Apache OFBiz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -305,13 +309,13 @@ overview: 'Apache OFBiz publishes 2 API contracts indexed on the [APIs.io](https
 
   Apache OFBiz''s developer surface includes authentication, documentation, getting-started guide, FAQ, release notes, support, Stack Overflow tag, and 17 more developer resources.'
 plans:
-- name: Apache Ofbiz Plans Pricing
+- name: Apache OFBiz Plans Pricing
   plan_count: 3
   slug: apache-ofbiz-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Apache Ofbiz Rate Limits
+  name: Apache OFBiz Rate Limits
   slug: apache-ofbiz-rate-limits
 rules:
 - authorship: generated
@@ -339,9 +343,31 @@ rules:
   slug: apache-ofbiz-spectral-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: base
+      contribution: 3.52
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.41
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 62.5
     catalog_earned_first_party: 0.0
     catalog_gap: 52.5
@@ -349,16 +375,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 62.3
+    contract_quality: 67.8
     developer_ergonomics: 39.3
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 42.9
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     contracts:
@@ -372,8 +398,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -381,7 +407,7 @@ score:
 screenshot: https://apis.io/screenshots/apache-ofbiz/apache-ofbiz-2026-06-20T172127.png
 security:
 - kind: authentication
-  name: Apache Ofbiz Authentication
+  name: Apache OFBiz Authentication
   slug: apache-ofbiz-authentication
   summary_line: http · 2 schemes
 slug: apache-ofbiz

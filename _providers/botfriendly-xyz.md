@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Botfriendly Xyz Agentic Access
+  name: BotFriendly Agentic Access
   operation_count: 11
   slug: botfriendly-xyz-agentic-access
   summary_line: 11 operations · 2 acting
@@ -52,6 +56,7 @@ api_count: 1
 apis:
 - baseURL: https://botfriendly.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Categories API from BotFriendly — 1 operation(s) for categories.
   name: BotFriendly Categories API
   slug: botfriendly-xyz-categories-api
@@ -62,16 +67,19 @@ apis:
   slug: botfriendly-xyz-check-api
 - baseURL: https://botfriendly.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Featured API from BotFriendly — 1 operation(s) for featured.
   name: BotFriendly Featured API
   slug: botfriendly-xyz-featured-api
 - baseURL: https://botfriendly.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from BotFriendly — 1 operation(s) for health.
   name: BotFriendly Health API
   slug: botfriendly-xyz-health-api
 - baseURL: https://botfriendly.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Protocols API from BotFriendly — 1 operation(s) for protocols.
   name: BotFriendly Protocols API
   slug: botfriendly-xyz-protocols-api
@@ -82,11 +90,13 @@ apis:
   slug: botfriendly-xyz-search-api
 - baseURL: https://botfriendly.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: The Services API from BotFriendly — 2 operation(s) for services.
   name: BotFriendly Services API
   slug: botfriendly-xyz-services-api
 - baseURL: https://botfriendly.xyz/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Stats API from BotFriendly — 1 operation(s) for stats.
   name: BotFriendly Stats API
   slug: botfriendly-xyz-stats-api
@@ -218,6 +228,11 @@ common:
   title: ''
   type: llms
   url: https://botfriendly.xyz/llms.txt
+- group: other
+  href: https://artifacts.apis.io/botfriendly-xyz/privacy/botfriendly-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/botfriendly-xyz-privacy-policy.yml
 created: '2026-11-02'
 description: BotFriendly.xyz is a discovery platform for services that AI agents can actually use. It provides a curated directory of APIs, tools, and merchants designed for machine-to-machine interactions, featuring MCP servers, open OpenAPI specs, llms.txt listings, and agent payment rails. All services are free to use without API keys, emphasizing transparency and ease of integration for autonomous agents.
 image: https://botfriendly.xyz/og.png
@@ -242,17 +257,17 @@ modified: '2026-11-02'
 name: BotFriendly
 nav: Providers
 network: true
-overview: 'BotFriendly publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Check API, Featured API, and 7 more. Tagged areas include BotFriendly, AI Agents, Machine-to-Machine, API Directory, and OpenAPI.
+overview: 'BotFriendly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Categories API, Check API, Featured API, and 7 more. Tagged areas include Bot Friendly, AI Agents, Machine-to-Machine, API Directory, and OpenAPI.
 
 
   The BotFriendly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BotFriendly''s developer surface includes CLI, documentation, getting-started guide, API reference, and 21 more developer resources.'
-random_paper: 10
+  BotFriendly''s developer surface includes CLI, documentation, getting-started guide, API reference, and 22 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: Botfriendly Xyz Rate Limits
+  name: BotFriendly Rate Limits
   slug: botfriendly-xyz-rate-limits
 rules:
 - authorship: generated
@@ -268,22 +283,41 @@ rules:
     warn: 2
   slug: botfriendly-xyz-rules
 score:
-  band: thin
-  composite: 35.5
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.94
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 71.8
+    artifact_dirs: 22
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 58.0
-    developer_ergonomics: 28.6
-    discoverability: 65.0
-    operational_transparency: 31.6
+    contract_quality: 61.9
+    developer_ergonomics: 42.9
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,21 +332,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Botfriendly Xyz Domain Security
+  name: BotFriendly Domain Security
   slug: botfriendly-xyz-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: botfriendly-xyz
 tags:
-- BotFriendly
+- Bot Friendly
 - AI Agents
 - Machine-to-Machine
 - API Directory

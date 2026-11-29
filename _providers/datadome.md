@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: Datadome Agentic Access
+  name: DataDome Agentic Access
   operation_count: 31
   slug: datadome-agentic-access
   summary_line: 31 operations · 17 acting
@@ -228,7 +232,7 @@ description: DataDome is a real-time bot and online fraud protection platform th
 finops:
 - has_sources: false
   method: generated
-  name: Datadome Finops
+  name: DataDome Finops
   primary_unit: ''
   service_category: API
   slug: datadome-finops
@@ -243,7 +247,7 @@ modified: '2026-05-23'
 name: DataDome
 nav: Providers
 network: true
-overview: 'DataDome publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AccountProtect API, Endpoints API, and 14 more. Tagged areas include Bot Mitigation, Fraud Prevention, Account Protection, Ad Fraud, and DDoS.
+overview: 'DataDome publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, AccountProtect API, Endpoints API, and 14 more. Tagged areas include Bot Mitigation, Fraud Prevention, Account Protection, Ad Fraud, and DDoS.
 
 
   The DataDome catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -251,13 +255,13 @@ overview: 'DataDome publishes 17 API contracts indexed on the [APIs.io](https://
 
   DataDome''s developer surface includes authentication, documentation, API reference, engineering blog, status page, and 12 more developer resources.'
 plans:
-- name: Datadome Plans Pricing
+- name: DataDome Plans Pricing
   plan_count: 1
   slug: datadome-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Datadome Rate Limits
+  name: DataDome Rate Limits
   slug: datadome-rate-limits
 rules:
 - authorship: generated
@@ -274,7 +278,24 @@ rules:
   slug: datadome-rules
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.8
   coverage:
     artifact_dirs: 19
     catalog_earned: 40.5
@@ -282,15 +303,15 @@ score:
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 43.2
+    contract_quality: 49.0
     developer_ergonomics: 26.2
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 24.5
+    operational_transparency: 9.5
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     contracts:
@@ -304,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -314,11 +335,11 @@ score:
 screenshot: https://apis.io/screenshots/datadome/datadome-2026-06-20T175642.png
 security:
 - kind: authentication
-  name: Datadome Authentication
+  name: DataDome Authentication
   slug: datadome-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Datadome Domain Security
+  name: DataDome Domain Security
   slug: datadome-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: datadome

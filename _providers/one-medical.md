@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -70,6 +74,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/one-medical-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/one-medical/eligibility/one-medical-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/one-medical-eligibility.yml
 created: '2026-07-17'
 description: One Medical (1Life Healthcare, Inc.) is a membership-based primary care organization delivering in-person and virtual healthcare across 25+ US cities. Members pay an annual fee for same/next-day appointments, 24/7 on-demand video visits, secure provider messaging, integrated lab services, and digital health records, with most major insurance plans accepted. The company was surfaced as a portfolio company of GV (Google Ventures) and is now owned by Amazon, which offers One Medical membership to Amazon Prime members. This profile was added to the API Evangelist network as a stub for enrichment; One Medical operates a consumer healthcare site and member app and publishes no public developer API, developer portal, or /.well-known/ discovery surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/one-medical.png
@@ -81,13 +90,24 @@ network: true
 overview: 'One Medical * is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Healthcare, Primary Care, and Telehealth.
 
 
-  One Medical *''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 6
+  One Medical *''s developer surface includes engineering blog, support, and 6 more developer resources.'
+random_paper: 20
 score:
   band: minimal
-  composite: 10.3
+  composite: 9.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 10.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.19
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +115,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 9.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +139,7 @@ score:
 screenshot: https://apis.io/screenshots/one-medical/one-medical-2026-10-11T192532.png
 security:
 - kind: domain-security
-  name: One Medical Domain Security
+  name: One Medical * Domain Security
   slug: one-medical-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: one-medical

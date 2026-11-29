@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Buggazi API as documented publicly: 56 operations. Contract generated from the documentation by API Evangelist (2026-11-03); not the provider''s own document.'
@@ -116,6 +120,31 @@ common:
   title: ''
   type: Pricing
   url: https://buggazi.com/#pricing
+- group: commercial
+  href: https://artifacts.apis.io/buggazi-com/terms/buggazi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buggazi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buggazi-com/privacy/buggazi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buggazi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buggazi-com/eligibility/buggazi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buggazi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buggazi-com/ai-preferences/buggazi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buggazi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buggazi-com/data-license/buggazi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buggazi-com-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Documentation pages are HTML rendered by JavaScript with no machine‑readable OpenAPI or other contract files discovered.
@@ -162,8 +191,8 @@ overview: 'Buggazi is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Buggazi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Buggazi''s developer surface includes documentation, support, engineering blog, getting-started guide, pricing, and 11 more developer resources.'
-random_paper: 5
+  Buggazi''s developer surface includes documentation, support, engineering blog, getting-started guide, pricing, and 16 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -178,22 +207,35 @@ rules:
     warn: 1
   slug: buggazi-com-rules
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 28.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.2
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 23.5
-    developer_ergonomics: 14.3
-    discoverability: 57.1
+    contract_quality: 26.1
+    developer_ergonomics: 28.6
+    discoverability: 64.3
     operational_transparency: 0.0
+  previous_composite: 28.2
   provenance:
     conformance: derived
     contracts:
@@ -207,16 +249,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Buggazi Com Domain Security
+  name: Buggazi Domain Security
   slug: buggazi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: buggazi-com

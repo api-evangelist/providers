@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Run your business from one connected workspace
@@ -98,6 +102,26 @@ common:
   title: ''
   type: SignUp
   url: https://app.toolspad.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/toolspad/terms/toolspad-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toolspad-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toolspad/privacy/toolspad-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toolspad-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toolspad/eligibility/toolspad-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toolspad-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/toolspad/data-license/toolspad-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/toolspad-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: API documentation is behind a login page; no public spec is available.
@@ -117,32 +141,49 @@ network: true
 overview: 'ToolsPad is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CRM, Software-as-a-Service, Productivity, Business, and Workspace.
 
 
-  ToolsPad''s developer surface includes pricing, signup flow, and 9 more developer resources.'
-random_paper: 6
+  ToolsPad''s developer surface includes pricing, signup flow, and 13 more developer resources.'
+random_paper: 12
 scopes:
-- name: Toolspad Scopes
+- name: ToolsPad Scopes
   scope_count: 0
   slug: toolspad-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.0
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 17.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.75
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 6.4
-    discoverability: 57.1
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 18.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.8
   provenance:
     conformance: unknown
     mcp: derived
@@ -152,21 +193,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Toolspad Authentication
+  name: ToolsPad Authentication
   slug: toolspad-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Toolspad Domain Security
+  name: ToolsPad Domain Security
   slug: toolspad-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: toolspad

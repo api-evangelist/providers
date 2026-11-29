@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Juma, by Juma Labs, runs AI marketing flows end‑to‑end: ads reports, SEO articles, carousels and campaign briefs. Free to start.'
@@ -111,6 +115,26 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://juma.ai/mcp
+- group: commercial
+  href: https://artifacts.apis.io/juma/terms/juma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/juma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/juma/privacy/juma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/juma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/juma/eligibility/juma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/juma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/juma/ai-preferences/juma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/juma-ai-preferences.yml
 coverage:
   checked: '2026-10-29'
   detail: Juma's website provides marketing product information but no public machine‑readable API specification.
@@ -130,12 +154,12 @@ network: true
 overview: 'Juma is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Marketing, Automation, and Software-as-a-Service.
 
 
-  Juma''s developer surface includes pricing, engineering blog, support, and 11 more developer resources.'
+  Juma''s developer surface includes pricing, engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Juma Plans Pricing
   plan_count: 9
   slug: juma-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Juma Rate Limits
@@ -147,29 +171,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 19.9
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 24.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.39
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
+    developer_ergonomics: 16.7
     discoverability: 64.3
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.3
+  previous_composite: 25.4
   provenance:
     conformance: unknown
     mcp: derived
@@ -178,10 +213,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

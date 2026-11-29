@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for creating video renders, managing projects, templates, and teams.
@@ -69,7 +73,7 @@ apis:
   description: The people on a team. `GET /v1/me` resolves the user an API key acts as - the quickest way to see what a key can reach.
   name: Edit Square Users API
   slug: editsquare-users-api
-artifact_total: 20
+artifact_total: 22
 asyncapis:
 - description: ''
   name: Editsquare Webhooks
@@ -186,12 +190,37 @@ common:
   title: ''
   type: Support
   url: https://dashboard.editsquare.com/login
+- group: commercial
+  href: https://artifacts.apis.io/editsquare/terms/editsquare-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/editsquare-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/editsquare/privacy/editsquare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/editsquare-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/editsquare/eligibility/editsquare-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/editsquare-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/editsquare/ai-preferences/editsquare-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/editsquare-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/editsquare/data-license/editsquare-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/editsquare-data-license.yml
 created: '2026-10-02'
 description: Edit Square provides a browser‑based motion graphics editor that lets users create, template, and automate animated video at scale. Through a simple API, developers can generate renders by sending data to templates, retrieve finished videos, and integrate video creation into their applications. The platform offers a free tier for basic editing and paid plans with higher resolution, watermark‑free exports, cloud rendering, and team collaboration features. Edit Square aims to democratize video production for marketers, developers, and creators without requiring design expertise.
 finops:
 - has_sources: true
   method: derived
-  name: Editsquare Finops
+  name: Edit Square Finops
   primary_unit: seat
   service_category: ''
   slug: editsquare-finops
@@ -212,6 +241,12 @@ json_schemas:
 - name: Team
   property_count: 5
   slug: editsquare-team
+- name: TemplateList
+  property_count: 1
+  slug: editsquare-template-list
+- name: Template
+  property_count: 7
+  slug: editsquare-template
 - name: User
   property_count: 3
   slug: editsquare-user
@@ -225,21 +260,21 @@ modified: '2026-10-02'
 name: Edit Square
 nav: Providers
 network: true
-overview: 'Edit Square publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Projects API, Renders API, Teams API, and 3 more. Tagged areas include Motion Graphics, Video Editing, and Cloud Rendering.
+overview: 'Edit Square publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Projects API, Renders API, Teams API, and 3 more. Tagged areas include Motion Graphics, Video Editing, and Cloud Rendering.
 
 
   The Edit Square catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Edit Square''s developer surface includes authentication, pricing, engineering blog, API reference, documentation, support, and 18 more developer resources.'
+  Edit Square''s developer surface includes authentication, pricing, engineering blog, API reference, documentation, support, and 23 more developer resources.'
 plans:
-- name: Editsquare Plans Pricing
+- name: Edit Square Plans Pricing
   plan_count: 4
   slug: editsquare-plans-pricing
-- name: Editsquare Price Estimates
+- name: Edit Square Price Estimates
   plan_count: 0
   slug: editsquare-price-estimates
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -255,23 +290,40 @@ rules:
   slug: editsquare-rules
 score:
   band: developing
-  composite: 45.5
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.95
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 70.8
     catalog_earned_first_party: 12.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 75.6
-    developer_ergonomics: 28.6
+    contract_quality: 80.0
+    developer_ergonomics: 45.2
     discoverability: 60.7
-    operational_transparency: 7.9
-  previous_composite: 51.3
+    operational_transparency: 7.1
+  previous_composite: 53.0
   provenance:
     conformance: derived
     contracts:
@@ -285,21 +337,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/editsquare/editsquare-2026-10-11T104032.png
 security:
 - kind: authentication
-  name: Editsquare Authentication
+  name: Edit Square Authentication
   slug: editsquare-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Editsquare Domain Security
+  name: Edit Square Domain Security
   slug: editsquare-domain-security
   summary_line: TLSv1.3
 slug: editsquare

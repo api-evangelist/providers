@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.8
-  scored_at: '2026-11-06'
+  score: 52.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Modernizing Medicine Agentic Access
+  name: ModMed Agentic Access
   operation_count: 125
   slug: modernizing-medicine-agentic-access
   summary_line: 125 operations · 20 acting
@@ -56,18 +60,19 @@ apis:
   description: Appoitments and Slots Details
   name: ModMed Appointments and Slots API
   slug: modernizing-medicine-appointments-and-slots-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://sso.ema.md
+  baseurl_source: contract
   description: SMART-on-FHIR OAuth 2.0 endpoints.
   name: ModMed Authentication API
   slug: modernizing-medicine-authentication-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
+  conformant_ops: 0
   description: Capability Statement
   name: ModMed Capability Statement API
   slug: modernizing-medicine-capability-statement-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The CareTeam FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careteam'
   name: ModMed Care Team API
   slug: modernizing-medicine-careteam-api
@@ -81,23 +86,23 @@ apis:
   description: Clinical Data/Clipboard details
   name: ModMed Clinical Data/Clipboard API
   slug: modernizing-medicine-clinical-data-clipboard-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Condition FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-condition'
   name: ModMed Condition API
   slug: modernizing-medicine-condition-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Coverage FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-coverage'
   name: ModMed Coverage API
   slug: modernizing-medicine-coverage-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Device FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-implantable-device'
   name: ModMed Device API
   slug: modernizing-medicine-device-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The DiagnosticReport FHIR resource type
   name: ModMed Diagnostic Report API
   slug: modernizing-medicine-diagnosticreport-api
@@ -106,8 +111,8 @@ apis:
   description: Documents details
   name: ModMed Documents API
   slug: modernizing-medicine-documents-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Encounter FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-encounter'
   name: ModMed Encounter API
   slug: modernizing-medicine-encounter-api
@@ -116,23 +121,24 @@ apis:
   description: Encounters/Visits details
   name: ModMed Encounters/Visits API
   slug: modernizing-medicine-encounters-visits-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Endpoint FHIR resource type
   name: ModMed Endpoint API
   slug: modernizing-medicine-endpoint-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Goal FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-goal'
   name: ModMed Goal API
   slug: modernizing-medicine-goal-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The Group FHIR resource type
   name: ModMed Group API
   slug: modernizing-medicine-group-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Immunization FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization'
   name: ModMed Immunization API
   slug: modernizing-medicine-immunization-api
@@ -141,8 +147,8 @@ apis:
   description: Insurance Details
   name: ModMed Insurance API
   slug: modernizing-medicine-insurance-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Location FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-location'
   name: ModMed Location API
   slug: modernizing-medicine-location-api
@@ -151,48 +157,48 @@ apis:
   description: Locations/Facilities details
   name: ModMed Locations/Facilities API
   slug: modernizing-medicine-locations-facilities-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Medication FHIR resource type<br/>Base profile: http://hl7.org/fhir/StructureDefinition/Medication'
   name: ModMed Medication API
   slug: modernizing-medicine-medication-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The MedicationDispense API from ModMed — 2 operation(s) for medicationdispense.
   name: ModMed Medication Dispense API
   slug: modernizing-medicine-medicationdispense-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The Observation FHIR resource type
   name: ModMed Observation API
   slug: modernizing-medicine-observation-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The OperationDefinition FHIR resource type<br/>Base profile: http://hl7.org/fhir/StructureDefinition/OperationDefinition'
   name: ModMed Operation Definition API
   slug: modernizing-medicine-operationdefinition-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Organization FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-organization'
   name: ModMed Organization API
   slug: modernizing-medicine-organization-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Patient FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-patient'
   name: ModMed Patient API
   slug: modernizing-medicine-patient-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Practitioner FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner'
   name: ModMed Practitioner API
   slug: modernizing-medicine-practitioner-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Procedure FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure'
   name: ModMed Procedure API
   slug: modernizing-medicine-procedure-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The Provenance FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-provenance'
   name: ModMed Provenance API
   slug: modernizing-medicine-provenance-api
@@ -201,28 +207,28 @@ apis:
   description: Providers details
   name: ModMed Providers and Referring Providers API
   slug: modernizing-medicine-providers-and-referring-providers-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The Questionnaire API from ModMed — 2 operation(s) for questionnaire.
   name: ModMed Questionnaire API
   slug: modernizing-medicine-questionnaire-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The QuestionnaireResponse API from ModMed — 2 operation(s) for questionnaireresponse.
   name: ModMed Questionnaire Response API
   slug: modernizing-medicine-questionnaireresponse-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The RelatedPerson API from ModMed — 2 operation(s) for relatedperson.
   name: ModMed Related Person API
   slug: modernizing-medicine-relatedperson-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The ServiceRequest FHIR resource type<br/>Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-servicerequest'
   name: ModMed Service Request API
   slug: modernizing-medicine-servicerequest-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The Specimen API from ModMed — 2 operation(s) for specimen.
   name: ModMed Specimen API
   slug: modernizing-medicine-specimen-api
@@ -236,33 +242,33 @@ apis:
   description: Transcription details
   name: ModMed Transcription API
   slug: modernizing-medicine-transcription-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: The ValueSet FHIR resource type
   name: ModMed Value Set API
   slug: modernizing-medicine-valueset-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The AllergyIntolerance FHIR resource type Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-allergyintolerance'
   name: ModMed Allergy Intolerance API
   slug: modernizing-medicine-allergy-intolerance-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The CarePlan FHIR resource type Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-careplan'
   name: ModMed Care plan API
   slug: modernizing-medicine-care-plan-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The DocumentReference FHIR resource type Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-documentreference'
   name: ModMed Document Reference API
   slug: modernizing-medicine-document-reference-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The MedicationRequest FHIR resource type Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-medicationrequest'
   name: ModMed Medication Request API
   slug: modernizing-medicine-medication-request-api
-- baseURL: https://stage.ema-api.com/ema-dev/firm/apiportal/ema
-  baseurl_source: declared
+- baseURL: https://fhirmp.mmi.prod.fhir.ema-api.com/fhir/r4
+  baseurl_source: contract
   description: 'The PractitionerRole FHIR resource type Base profile: http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitionerrole'
   name: ModMed Practitioner Role API
   slug: modernizing-medicine-practitioner-role-api
@@ -563,6 +569,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/modernizing-medicine-certified-fhir-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/modernizing-medicine/terms/modernizing-medicine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modernizing-medicine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modernizing-medicine/privacy/modernizing-medicine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modernizing-medicine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modernizing-medicine/compliance/modernizing-medicine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/modernizing-medicine-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/modernizing-medicine/eligibility/modernizing-medicine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modernizing-medicine-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/modernizing-medicine/ai-preferences/modernizing-medicine-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/modernizing-medicine-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/modernizing-medicine/data-license/modernizing-medicine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modernizing-medicine-data-license.yml
 created: '2026-08-04'
 description: 'ModMed (Modernizing Medicine, Inc., Boca Raton FL) builds specialty-specific cloud healthcare software — the EMA electronic health record, ModMed Practice Management, gGastro for gastroenterology, analytics, revenue cycle management and telehealth — for allergy, dermatology, ENT, gastroenterology, OBGYN, ophthalmology, orthopedics, pain management, plastic surgery, podiatry and urology practices. It publishes two public APIs from one developer portal at portal.api.modmed.com: the EMA Proprietary API, a FHIR R4-style read/write interface under /fhir/v2 covering patients, appointments, slots, coverage, charges, documents and clinical data for synapSYS Marketplace vendors; and the ModMed Certified FHIR API, an ONC-certified HL7 FHIR R4 / US Core read-and-search interface with SMART on FHIR app launch and Bulk FHIR NDJSON export across EMA, ModMed PM, ModMed GI and gGastro. Customer FHIR service base URLs are published publicly as required by the 21st Century Cures Act.'
 image: https://www.modmed.com/wp-content/uploads/2024/12/cropped-mm-favicon_512-270x270.png
@@ -575,17 +611,17 @@ modified: '2026-08-04'
 name: ModMed
 nav: Providers
 network: true
-overview: 'ModMed publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments and Slots API, Authentication API, Capability Statement API, and 40 more. Tagged areas include Company, Healthcare, Electronic Health Records, Practice Management, and FHIR.
+overview: 'ModMed publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Appointments and Slots API, Authentication API, Capability Statement API, and 40 more. Tagged areas include Company, Healthcare, Electronic Health Records, Practice Management, and FHIR.
 
 
   The ModMed catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ModMed''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 29 more developer resources.'
-random_paper: 1
+  ModMed''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 35 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Modernizing Medicine Rate Limits
+  name: ModMed Rate Limits
   slug: modernizing-medicine-rate-limits
 rules:
 - authorship: generated
@@ -601,29 +637,52 @@ rules:
     warn: 13
   slug: modernizing-medicine-rules
 scopes:
-- name: Modernizing Medicine Scopes
+- name: ModMed Scopes
   scope_count: 76
   slug: modernizing-medicine-scopes
   summary_line: 76 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.1
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 7.56
+      facet: regulatory
+      mean: 12.1
+      score: 62.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.87
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 35
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 50.8
+    contract_quality: 54.8
     developer_ergonomics: 66.1
     discoverability: 90.0
-    operational_transparency: 39.5
-  previous_composite: 53.6
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -644,24 +703,24 @@ score:
     regime: Health
     regime_id: health
     score: 62.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/modernizing-medicine/modernizing-medicine-2026-08-07T184015.png
 security:
 - kind: authentication
-  name: Modernizing Medicine Authentication
+  name: ModMed Authentication
   slug: modernizing-medicine-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Modernizing Medicine Domain Security
+  name: ModMed Domain Security
   slug: modernizing-medicine-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Modernizing Medicine Vulnerability Disclosure
+  name: ModMed Vulnerability Disclosure
   slug: modernizing-medicine-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

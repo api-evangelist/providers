@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Supernormal Agentic Access
+  name: supernormal Agentic Access
   operation_count: 13
   slug: supernormal-agentic-access
   summary_line: 13 operations · 5 acting
@@ -220,14 +224,14 @@ modified: '2026-10-06'
 name: supernormal
 nav: Providers
 network: true
-overview: 'supernormal publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Sessions API, Agents API, Calendar Events API, and 2 more. Tagged areas include Company, Meetings, Meeting Notes, Transcription, and AI Agents.
+overview: 'supernormal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent Sessions API, Agents API, Calendar Events API, and 2 more. Tagged areas include Company, Meetings, Meeting Notes, Transcription, and AI Agents.
 
 
   The supernormal catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   supernormal''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, authentication, and 19 more developer resources.'
-random_paper: 8
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -242,15 +246,32 @@ rules:
     warn: 1
   slug: supernormal-rules
 scopes:
-- name: Supernormal Scopes
+- name: supernormal Scopes
   scope_count: 11
   slug: supernormal-scopes
   summary_line: 11 scopes
 score:
   band: thin
-  composite: 37.6
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 17.9
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.02
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -258,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 43.6
+    contract_quality: 47.5
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 37.6
+    operational_transparency: 14.3
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -280,9 +301,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -290,11 +311,11 @@ score:
 screenshot: https://apis.io/screenshots/supernormal/supernormal-2026-09-02T161245.png
 security:
 - kind: authentication
-  name: Supernormal Authentication
+  name: supernormal Authentication
   slug: supernormal-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Supernormal Domain Security
+  name: supernormal Domain Security
   slug: supernormal-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

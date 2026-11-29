@@ -1,0 +1,213 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 17.8
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Posadita Agentic Access
+  operation_count: 10
+  slug: posadita-com-agentic-access
+  summary_line: 10 operations · 1 acting
+api_count: 1
+apis:
+- baseURL: https://posadita.com
+  baseurl_source: declared
+  description: The Public API from Posadita — 10 operation(s) for public.
+  name: Posadita Public API
+  slug: posadita-com-public-api
+artifact_total: 5
+common:
+- group: agent
+  href: https://artifacts.apis.io/posadita-com/agentic-access/posadita-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/posadita-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/posadita-com/rules/posadita-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/posadita-com-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/posadita-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/posadita-com/errors/posadita-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/posadita-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/posadita-com/conformance/posadita-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/posadita-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/posadita-com/llms/posadita-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/posadita-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/posadita-com/hosts/posadita-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/posadita-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/posadita-com/vendors/posadita-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/posadita-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/posadita-com/security/posadita-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/posadita-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://posadita.com/
+created: '2026-11-21'
+description: Posadita provides a channel manager and direct‑booking platform for short‑term rental hosts, consolidating listings from Airbnb, Booking.com, Vrbo and others into a single calendar. It offers AI‑assistant integration, zero‑commission booking pages, and tools for rates, cleaning, and earnings tracking, aiming to simplify property management for owners and communities.
+image: https://posadita.com/og.png
+layout: provider
+modified: '2026-11-21'
+name: Posadita
+nav: Providers
+network: true
+overview: 'Posadita publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Public API. Tagged areas include Rentals, Property Management, AI Integration, Direct Booking, and Channel Manager.
+
+
+  The Posadita catalog on APIs.io includes 1 Spectral governance ruleset.'
+random_paper: 21
+rules:
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: Posadita API Rules
+  rule_count: 36
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 4
+  slug: posadita-com-rules
+score:
+  band: emerging
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.3
+  coverage:
+    artifact_dirs: 15
+    catalog_earned: 41.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 73.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 18.2
+    contract_quality: 46.7
+    developer_ergonomics: 1.8
+    discoverability: 73.2
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Posadita Domain Security
+  slug: posadita-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 1
+skills:
+- name: posadita-com-book-stay
+  slug: posadita-com-book-stay
+slug: posadita-com
+tags:
+- Rentals
+- Property Management
+- AI Integration
+- Direct Booking
+- Channel Manager
+website: https://posadita.com/
+---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Signl4 Agentic Access
+  name: SIGNL4 Agentic Access
   operation_count: 2
   slug: signl4-agentic-access
   summary_line: 2 operations · 2 acting
@@ -57,11 +61,21 @@ apis:
   baseurl_source: declared
   description: The Events API from SIGNL4 — 1 operation(s) for events.
   name: SIGNL4 Events API
+  phrasing_intents:
+  - id: createEvent
+    intent: Raise an event that triggers a mobile alert
+    question: How do I send an alert to a team through its webhook?
+  phrasing_ops: 1
   slug: signl4-events-api
 - baseURL: https://connect.signl4.com/webhook
   baseurl_source: declared
   description: The Webhook API from SIGNL4 — 1 operation(s) for webhook.
   name: SIGNL4 Webhook API
+  phrasing_intents:
+  - id: triggerWebhookAlert
+    intent: Send a mobile alert via webhook
+    question: How do I send a mobile alert to a team using its webhook secret?
+  phrasing_ops: 1
   slug: signl4-webhook-api
 artifact_total: 12
 collections:
@@ -140,14 +154,14 @@ modified: '2026-05-11'
 name: SIGNL4
 nav: Providers
 network: true
-overview: 'SIGNL4 publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Webhook API, and 2 more. Tagged areas include Alerting, Incident Management, On-Call, Mobile Alerts, and Notification.
+overview: 'SIGNL4 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Events API, Webhook API, and 2 more. Tagged areas include Alerting, Incident Management, On-Call, Mobile Alerts, and Notification.
 
 
   The SIGNL4 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   SIGNL4''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, GitHub presence, and 6 more developer resources.'
-random_paper: 17
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -163,9 +177,26 @@ rules:
   slug: signl4-rules
 score:
   band: thin
-  composite: 38.2
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 36.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.4
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -173,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 53.8
+    contract_quality: 60.6
     developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 38.2
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -192,9 +223,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -202,15 +233,15 @@ score:
 screenshot: https://apis.io/screenshots/signl4/signl4-2026-06-20T193912.png
 security:
 - kind: authentication
-  name: Signl4 Authentication
+  name: SIGNL4 Authentication
   slug: signl4-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Signl4 Domain Security
+  name: SIGNL4 Domain Security
   slug: signl4-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Signl4 Trust Center
+  name: SIGNL4 Trust Center
   slug: signl4-trust-center
   summary_line: ISO 27001, GDPR
 slug: signl4

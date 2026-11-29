@@ -4,6 +4,6 @@ layout: provider
 name: devops
 nav: Providers
 network: true
-random_paper: 9
+random_paper: 7
 slug: devops
 ---

@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Agentnewsstand Com Agentic Access
+  name: Agent Newsstand Agentic Access
   operation_count: 50
   slug: agentnewsstand-com-agentic-access
   summary_line: 50 operations · 1 acting
@@ -223,7 +227,7 @@ modified: '2026-11-01'
 name: Agent Newsstand
 nav: Providers
 network: true
-overview: 'Agent Newsstand publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Board API, Briefing API, Context API, and 13 more. Tagged areas include Artificial Intelligence, Market Data, Finance, Web Intelligence, and Pay-per-call.
+overview: 'Agent Newsstand publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Board API, Briefing API, Context API, and 13 more. Tagged areas include Artificial Intelligence, Market Data, Finance, Web Intelligence, and Pay-per-call.
 
 
   The Agent Newsstand catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -246,23 +250,46 @@ rules:
   slug: agentnewsstand-com-rules
 score:
   band: emerging
-  composite: 20.8
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.45
+      facet: regulatory
+      mean: 20.6
+      score: 4.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 54.2
     catalog_earned_first_party: 0.0
     catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 47.5
-    developer_ergonomics: 8.3
-    discoverability: 62.5
+    contract_quality: 53.8
+    developer_ergonomics: 16.7
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 23.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,17 +304,16 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 9.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agentnewsstand Com Domain Security
+  name: Agent Newsstand Domain Security
   slug: agentnewsstand-com-domain-security
   summary_line: TLSv1.3
 slug: agentnewsstand-com

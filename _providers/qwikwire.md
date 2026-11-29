@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Aqwire Connect (Access) API is a developer-facing payments API that lets merchants integrate their application with Aqwire to create cross-border payment transactions. The reference documentation '
@@ -89,6 +93,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aqwire.co/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/qwikwire/terms/qwikwire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qwikwire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qwikwire/privacy/qwikwire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qwikwire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qwikwire/eligibility/qwikwire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qwikwire-eligibility.yml
 created: '2026-07-17'
 description: Qwikwire, now operating as Aqwire, is a Philippine-founded cross-border payments company backed by 500 Global that bridges international payers with Philippine recipients, with a primary focus on the real estate sector. The platform lets overseas home buyers and investors pay property developers in multiple currencies while handling collection, reconciliation, and delivery of Philippine pesos to local bank accounts. Aqwire for Enterprise provides a payment dashboard for creating payment links, tracking transactions in real time, running auto-debit enrollments, and receiving daily automated reports, plus the Aqwire Connect (Access) API so merchants can integrate payment transaction creation into their own applications. This profile was surfaced as a portfolio company of 500 Global and enriched by the API Evangelist pipeline.
 image: https://aqwire.io/assets/logo-brand.png
@@ -100,21 +119,32 @@ network: true
 overview: 'Qwikwire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Cross-Border Payments, Real Estate, and Fintech.
 
 
-  Qwikwire''s developer surface includes engineering blog, API reference, signup flow, support, and 7 more developer resources.'
-random_paper: 19
+  Qwikwire''s developer surface includes engineering blog, API reference, signup flow, support, and 10 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 14.2
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 16.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.45
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 33.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 15.5
@@ -127,15 +157,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 11.2
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

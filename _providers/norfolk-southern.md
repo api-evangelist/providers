@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -150,7 +154,7 @@ modified: '2026-05-19'
 name: Norfolk Southern
 nav: Providers
 network: true
-overview: 'Norfolk Southern publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gate Receipts API, Shipment Status API, Trip Plan API, and 2 more. Tagged areas include Freight, Logistics, Railroad, Shipping, and Transportation.
+overview: 'Norfolk Southern publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Gate Receipts API, Shipment Status API, Trip Plan API, and 2 more. Tagged areas include Freight, Logistics, Railroad, Shipping, and Transportation.
 
 
   The Norfolk Southern catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -177,7 +181,7 @@ press:
 - date: ''
   title: Team NS 🤝 AI = A Safer Railroad 🚂 Working together ...
   url: https://www.facebook.com/norfolksouthern/posts/team-ns-ai-a-safer-railroad-working-together-by-combining-cutting-edge-tech-with/1156061903216994/
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Norfolk Southern Rate Limits
@@ -197,7 +201,18 @@ rules:
   slug: norfolk-southern-rules
 score:
   band: emerging
-  composite: 25.2
+  composite: 25.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 27.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.52
   coverage:
     artifact_dirs: 16
     catalog_earned: 48.5
@@ -207,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 25.2
+    operational_transparency: 9.5
+  previous_composite: 25.5
   provenance:
     agentic_access: derived
     contracts:
@@ -226,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: TypeScript and Rust SDKs plus a CLI for creating and operating Squads multisigs (smart accounts) on Solana — creating multisigs, proposing, approving and executing transactions, and managing program-u
@@ -166,6 +170,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/squads-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/squads/terms/squads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/squads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/squads/privacy/squads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/squads-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/squads/compliance/squads-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/squads-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/squads/eligibility/squads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/squads-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/squads/ai-preferences/squads-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/squads-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/squads/data-license/squads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/squads-data-license.yml
 created: '2026-07-17'
 description: Squads Labs builds smart-account and stablecoin infrastructure on Solana. Its flagship Squads Protocol is an open-source, formally-verified, immutable multisig program (v3 and v4) that secures over $10 billion in on-chain assets for 350+ teams, exposed to developers through the @sqds/multisig TypeScript SDK, a Rust crate, and the @sqds/cli command-line tool. Squads also operates Grid, a stablecoin API for accounts, payments, cards, and yield that lets fintech developers build neobank-style products on stablecoin rails with sub-second settlement. This profile was seeded as a VC-portfolio lead and enriched by the API Evangelist pipeline from Squads' public developer surface.
 image: https://avatars.githubusercontent.com/u/84348534
@@ -177,13 +211,29 @@ network: true
 overview: 'Squads is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Blockchain, Solana, and Multisig.
 
 
-  Squads'' developer surface includes documentation, getting-started guide, API reference, engineering blog, pricing, signup flow, support, and 20 more developer resources.'
-random_paper: 9
+  Squads'' developer surface includes documentation, getting-started guide, API reference, engineering blog, pricing, signup flow, support, and 26 more developer resources.'
+random_paper: 7
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: base
+      contribution: -0.43
+      facet: open_source
+      score: 35.0
+      weight: 0.1
+    base: 39.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.73
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -191,16 +241,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   open_source:
     applies: true
     score: 35.0
-  previous_composite: 39.2
+  previous_composite: 40.7
   provenance:
     conformance: first-party
   regulatory:
@@ -209,8 +259,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

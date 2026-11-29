@@ -18,16 +18,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 2
-  name: Software Ag Agentic Access
+  name: Software AG Agentic Access
   operation_count: 19
   slug: software-ag-agentic-access
   summary_line: 19 operations · 13 acting · 2 human-in-the-loop
@@ -54,17 +58,17 @@ apis:
 - description: The webMethods Integration Server is a comprehensive integration platform that enables connectivity between enterprise applications, databases, legacy systems, and cloud services. It provides flow ser
   name: webMethods Integration Server
   slug: webmethods-integration-server
-- baseURL: http://localhost:5555/rest/apigateway
+- baseURL: https://{gateway-host}:5555/rest/apigateway
   baseurl_source: declared
   description: Application and consumer management
   name: Software AG Applications API
   slug: software-ag-applications-api
-- baseURL: http://localhost:5555/rest/apigateway
+- baseURL: https://{gateway-host}:5555/rest/apigateway
   baseurl_source: declared
   description: Policy and scope management
   name: Software AG Policies API
   slug: software-ag-policies-api
-- baseURL: http://localhost:5555/rest/apigateway
+- baseURL: https://{gateway-host}:5555/rest/apigateway
   baseurl_source: declared
   description: API portal publishing operations
   name: Software AG Publishing API
@@ -74,7 +78,7 @@ apis:
   description: API lifecycle management operations
   name: Software AG APIs API
   slug: software-ag-apis-api
-artifact_total: 24
+artifact_total: 25
 collections:
 - collection_type: open
   name: webMethods API Gateway Service Management APIs API
@@ -92,6 +96,88 @@ collections:
   name: webMethods API Gateway Service Management API
   slug: open-webmethods-api-gateway
 common:
+- group: design
+  href: https://artifacts.apis.io/software-ag/rules/webmethods-api-gateway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/webmethods-api-gateway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/software-ag/rules/software-ag-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/software-ag-rules.yml
+- group: design
+  href: https://artifacts.apis.io/software-ag/rules/software-ag-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/software-ag-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/software-ag/json-ld/software-ag-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/software-ag-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/software-ag/vocabulary/software-ag-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/software-ag-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/software-ag/data-model/software-ag-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/software-ag-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/software-ag/errors/software-ag-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/software-ag-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/software-ag/conformance/software-ag-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/software-ag-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/software-ag/llms/software-ag-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/software-ag-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/software-ag/well-known/software-ag-learn-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/software-ag-learn-security.txt
+- group: agent
+  href: https://artifacts.apis.io/software-ag/well-known/software-ag-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/software-ag-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/software-ag/hosts/software-ag-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/software-ag-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/software-ag/integrations/software-ag-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/software-ag-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/software-ag/vendors/software-ag-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/software-ag-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.softwareag.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.softwareag.com/de/blog/security/verschluesselung-entbindet-von-der-meldepflicht-3/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.softwareag.com/en/brand-center/media/
 - group: commercial
   href: https://artifacts.apis.io/software-ag/plans/software-ag-plans-pricing.yml
   title: ''
@@ -155,6 +241,14 @@ common:
   title: ''
   type: Portal
   url: https://developer.softwareag.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.softwareag.com/en/legal/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://www.softwareag.com/en/developer/
 - group: company
   title: ''
   type: Website
@@ -179,20 +273,17 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/SoftwareAG
-- group: design
-  title: ''
-  type: JSONLDContext
-  url: https://raw.githubusercontent.com/api-evangelist/software-ag/refs/heads/main/json-ld/software-ag-context.jsonld
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/software-ag/refs/heads/main/vocabulary/software-ag-vocabulary.yml
 - group: other
   title: ''
   type: Subsidiary
   url: https://apis.io/providers/web-methods/
+- group: other
+  href: https://artifacts.apis.io/software-ag/privacy/software-ag-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/software-ag-privacy-policy.yml
 created: '2026-03-16'
-description: Software AG provides enterprise integration and API management through webMethods, a platform for connecting applications, processes, and people across hybrid cloud and on-premises environments. The webMethods platform includes API Gateway, Developer Portal, Integration Server, and cloud-native integration services. Software AG was acquired by IBM in 2024.
+description: Software AG (legal entity Software GmbH) builds mainframe and data-integration software - Adabas & Natural for high-performance applications on IBM Z, Linux or cloud, CONNX for data access, virtualization and movement (including a CONNX MCP Server Community Edition announced in November 2026), and JOPAZ for COBOL workload optimization. Its former webMethods integration and API management business, whose API Gateway REST APIs are catalogued here, was sold to IBM in 2024.
 examples:
 - key_count: 4
   name: Webmethods Create Api Example
@@ -203,7 +294,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Software Ag Finops
+  name: Software AG Finops
   primary_unit: ''
   service_category: Enterprise Integration
   slug: software-ag-finops
@@ -227,21 +318,21 @@ modified: '2026-08-21'
 name: Software AG
 nav: Providers
 network: true
-overview: 'Software AG publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Policies API, Publishing API, and 3 more. Tagged areas include API Management, Enterprise Integration, iPaaS, webMethods, and Integration Platform.
+overview: 'Software AG publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Applications API, Policies API, Publishing API, and 3 more. Tagged areas include API Management, Enterprise Integration, iPaaS, webMethods, and Integration Platform.
 
 
-  The Software AG catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Software AG catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Software AG''s developer surface includes support, signup flow, authentication, developer portal, documentation, engineering blog, and 17 more developer resources.'
+  Software AG''s developer surface includes support, signup flow, authentication, developer portal, documentation, engineering blog, and 35 more developer resources.'
 plans:
-- name: Software Ag Plans Pricing
+- name: Software AG Plans Pricing
   plan_count: 1
   slug: software-ag-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Software Ag Rate Limits
+  name: Software AG Rate Limits
   slug: software-ag-rate-limits
 rules:
 - authorship: generated
@@ -255,6 +346,18 @@ rules:
     info: 2
     warn: 3
   slug: software-ag-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Software AG API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: software-ag-rules
 - authorship: unmarked
   effective_rule_count: 12
   extends: []
@@ -267,54 +370,78 @@ rules:
     warn: 6
   slug: webmethods-api-gateway-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: base
+      contribution: -4.48
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.76
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 57.2
+    artifact_dirs: 31
+    catalog_earned: 55.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.9
+    catalog_gap: 59.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 5.5
   facets:
-    access_clarity: 28.9
-    contract_governance: 23.5
-    contract_quality: 58.3
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 63.5
     developer_ergonomics: 38.1
-    discoverability: 64.3
-    operational_transparency: 7.9
+    discoverability: 76.8
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 31.2
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/software-ag/software-ag-2026-06-20T194136.png
 security:
 - kind: authentication
-  name: Software Ag Authentication
+  name: Software AG Authentication
   slug: software-ag-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Software Ag Domain Security
+  name: Software AG Domain Security
   slug: software-ag-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: software-ag

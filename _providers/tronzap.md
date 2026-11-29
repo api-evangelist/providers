@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for TRON Energy and Bandwidth rental, energy subscriptions, and AML crypto checks. Endpoints include Get Services, Check Balance, Estimate Energy, Address Info, Calculate Resource Cost, Creat
@@ -188,7 +192,7 @@ description: API-first TRON-network infrastructure provider offering automated T
 finops:
 - has_sources: true
   method: derived
-  name: Tronzap Finops
+  name: TronZap Finops
   primary_unit: ''
   service_category: ''
   slug: tronzap-finops
@@ -204,19 +208,30 @@ overview: 'TronZap is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   TronZap''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 21 more developer resources.'
 plans:
-- name: Tronzap Plans Pricing
+- name: TronZap Plans Pricing
   plan_count: 2
   slug: tronzap-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Tronzap Rate Limits
+  name: TronZap Rate Limits
   slug: tronzap-rate-limits
 score:
-  band: developing
-  composite: 41.2
+  band: thin
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 38.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -224,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 41.2
+    operational_transparency: 33.3
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -240,9 +255,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/tronzap/tronzap-2026-09-02T164311.png
 security:
 - kind: authentication
-  name: Tronzap Authentication
+  name: TronZap Authentication
   slug: tronzap-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Tronzap Domain Security
+  name: TronZap Domain Security
   slug: tronzap-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 3

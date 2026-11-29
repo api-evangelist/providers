@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,21 @@ common:
   title: ''
   type: Blog
   url: https://voiio.de/blog
+- group: commercial
+  href: https://artifacts.apis.io/voiio/terms/voiio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voiio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voiio/privacy/voiio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voiio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/voiio/eligibility/voiio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/voiio-eligibility.yml
 created: '2025-01-20'
 description: Voiio is a German employee assistance and work-life balance platform, positioning itself as "#1 in Work-Life-Balance" in the German market. The platform provides employee support across all life stages (family planning, childcare, eldercare, personal wellness, career support) through digital services, coaching, live lectures, expert referrals, and a 24/7 accessible portal. Integration with employer systems is available via Magic Links (authenticated deep-link URLs) and a white-label customization approach. No public REST API or developer portal has been identified; integrations are enterprise-contract based.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/voiio.png
@@ -102,13 +121,24 @@ overview: 'Voiio is profiled on the [APIs.io](https://apis.io/) network. Tagged 
   The Voiio catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Voiio''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
-random_paper: 22
+  Voiio''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 16.8
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.92
+      facet: regulatory
+      mean: 18.8
+      score: 12.7
+      weight: 0.15
+    base: 18.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.26
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -116,12 +146,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 11.9
-    discoverability: 55.4
-    operational_transparency: 2.6
+    discoverability: 48.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -130,15 +160,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 16.8
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

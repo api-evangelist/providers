@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Nhs Api Agentic Access
+  name: NHS API Agentic Access
   operation_count: 50
   slug: nhs-api-agentic-access
   summary_line: 50 operations · 22 acting
@@ -129,6 +133,10 @@ collections:
   name: e-Referrals Service CodeSystem ValueSet API
   slug: open-nhs-api-valueset-api
 common:
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nhs.uk/nhs-services/vaccine-record/privacy-policy/
 - group: company
   title: ''
   type: Website
@@ -202,6 +210,21 @@ common:
   title: ''
   type: Status
   url: https://status.digital.nhs.uk/
+- group: commercial
+  href: https://artifacts.apis.io/nhs-api/terms/nhs-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nhs-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nhs-api/eligibility/nhs-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nhs-api-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nhs-api/data-license/nhs-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nhs-api-data-license.yml
 created: '2026-06-13'
 description: NHS England's API management platform provides FHIR R4 and REST APIs for healthcare interoperability across the NHS. The platform covers GP Connect (appointment management and access record), Personal Demographics Service, Electronic Prescription Service, Summary Care Records, NHS login (OpenID Connect for citizens), Booking and Referral, Organisation Data Service, and content syndication. APIs are managed via NHS England's Apigee-based API platform and are targeted at system suppliers, NHS organisations, and accredited third-party healthcare application developers.
 examples:
@@ -232,14 +255,14 @@ modified: '2026-06-13'
 name: NHS API
 nav: Providers
 network: true
-overview: 'NHS API publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including CodeSystem API, List{id} API, Metadata API, and 10 more. Tagged areas include Healthcare, FHIR, NHS, United Kingdom, and HL7.
+overview: 'NHS API publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including CodeSystem API, List{id} API, Metadata API, and 10 more. Tagged areas include Healthcare, FHIR, NHS, United Kingdom, and HL7.
 
 
   The NHS API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NHS API''s developer surface includes authentication, developer portal, documentation, getting-started guide, status page, and 12 more developer resources.'
-random_paper: 16
+  NHS API''s developer surface includes authentication, developer portal, documentation, getting-started guide, status page, and 16 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -253,10 +276,27 @@ rules:
     warn: 3
   slug: nhs-api-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 48.3
     catalog_earned_first_party: 0.0
     catalog_gap: 66.8
@@ -264,12 +304,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 48.9
-    developer_ergonomics: 48.8
+    contract_quality: 53.2
+    developer_ergonomics: 51.2
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -278,7 +318,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 35.1
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
@@ -291,9 +331,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -301,15 +341,15 @@ score:
 screenshot: https://apis.io/screenshots/nhs-api/nhs-api-2026-08-07T185236.png
 security:
 - kind: authentication
-  name: Nhs Api Authentication
+  name: NHS API Authentication
   slug: nhs-api-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nhs Api Domain Security
+  name: NHS API Domain Security
   slug: nhs-api-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Nhs Api Vulnerability Disclosure
+  name: NHS API Vulnerability Disclosure
   slug: nhs-api-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: nhs-api

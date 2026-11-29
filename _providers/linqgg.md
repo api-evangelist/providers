@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: gRPC / Protocol Buffers API for integrating a game with LinQ Wallet services. Covers geo restriction checks by IP and coordinates, anonymous and wallet-linked user authentication, account balances, de
@@ -188,6 +192,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://linq.gg/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/linqgg/privacy/linqgg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linqgg-privacy-policy.yml
 created: '2026-07-17'
 description: LinQ is the wallet, payments and loyalty platform operated by Galactica Games, Inc. (dba Toffee) for game developers building loyalty programs, real-money gaming (RMG) and branded debit-card experiences. Games integrate a LinQ Wallet account for each player, then deposit, withdraw, transfer and reconcile funds against internal game currencies. The LinQ Wallet Public API is a gRPC / Protocol Buffers surface published on the Buf Schema Registry as buf.build/linq/linq, organised into Geo (IP and coordinate restriction checks), Auth (anonymous game sign-in and wallet-linked user sign-in), Money (accounts, balances, replenishment orders, transfers, Brazil Pix, operations history) and Sandbox (integration-test helpers) modules. Client libraries are generated from the registry for TypeScript, JavaScript and other targets, and a first-party Unity SDK handles PCI-compliant native card and Apple Pay checkout on device.
 image: https://framerusercontent.com/images/IDaPLV2CTzzUnLl1BCRzzHVprF4.png
@@ -199,13 +208,24 @@ network: true
 overview: 'Linq.gg is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Payments, Wallets, and Loyalty.
 
 
-  Linq.gg''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  Linq.gg''s developer surface includes authentication, sandbox, changelog, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
 random_paper: 18
 score:
   band: developing
   composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    base: 39.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.6
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -213,12 +233,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   previous_composite: 41.6
   provenance:
     conformance: first-party
@@ -229,9 +249,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -240,11 +260,11 @@ score:
 screenshot: https://apis.io/screenshots/linqgg/linqgg-2026-07-25T225259.png
 security:
 - kind: authentication
-  name: Linqgg Authentication
+  name: Linq.gg Authentication
   slug: linqgg-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Linqgg Domain Security
+  name: Linq.gg Domain Security
   slug: linqgg-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

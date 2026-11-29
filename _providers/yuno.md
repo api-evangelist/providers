@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.y.uno
@@ -217,6 +221,31 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/yuno-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/yuno/terms/yuno-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yuno-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yuno/privacy/yuno-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yuno-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yuno/eligibility/yuno-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yuno-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yuno/ai-preferences/yuno-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yuno-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yuno/data-license/yuno-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yuno-data-license.yml
 created: '2026-07-17'
 description: Yuno is a global payment orchestration platform that lets merchants connect to 1,000+ payment methods, PSPs, anti-fraud, and payout providers through a single API and SDK. Its unified checkout, smart routing, and no-code workflows consolidate a company's payment stack, reduce processing fees, and improve approval rates across markets. Yuno exposes payments, checkout sessions, customers, subscriptions, payouts, disputes, reports, banking connectivity, and a PCI Proxy, plus Web/iOS/Android/React Native/Flutter checkout SDKs, an official MCP server, and an agent toolkit for building agentic payment flows. Yuno is certified to PCI DSS v4.0, SOC 2 Type 2, ISO/IEC 27001, ISO/IEC 27701, GDPR, and is a recognized Visa Service Provider.
 image: https://y.uno/favicon.ico
@@ -235,13 +264,24 @@ overview: 'Yuno publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The Yuno catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Yuno''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, authentication, and 29 more developer resources.'
-random_paper: 3
+  Yuno''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, changelog, authentication, and 34 more developer resources.'
+random_paper: 17
 score:
   band: developing
-  composite: 49.7
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    base: 48.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.94
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -249,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 68.5
     discoverability: 71.7
-    operational_transparency: 52.6
-  previous_composite: 49.7
+    operational_transparency: 50.0
+  previous_composite: 50.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -266,8 +306,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

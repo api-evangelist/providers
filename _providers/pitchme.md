@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: PitchMe advertises a "Custom Integration via API" for connecting any ATS or recruitment platform not covered by its native marketplace connectors. As of 2026-08-14 the company publishes no developer p
@@ -94,6 +98,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/pitchme-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/pitchme/privacy/pitchme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pitchme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pitchme/compliance/pitchme-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pitchme-compliance.yml
 coverage:
   checked: '2026-08-14'
   detail: PitchMe's only public mention of its API is an "API Access / Custom Integration via API" panel on pitchme.co/integrations whose sole call to action is "DISCUSS CUSTOM INTEGRATION" — there is no developer portal (docs./developers./developer. pitchme.co do not resolve), no API reference, no sign-up, and no pricing page, so the contract sits entirely behind a demo booking.
@@ -119,21 +133,32 @@ network: true
 overview: 'PitchMe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Recruiting, Data Enrichment, Talent Intelligence, and Human Resources.
 
 
-  PitchMe''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  PitchMe''s developer surface includes engineering blog, support, and 11 more developer resources.'
 plans:
-- name: Pitchme Plans Pricing
+- name: PitchMe Plans Pricing
   plan_count: 0
   slug: pitchme-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Pitchme Rate Limits
+  name: PitchMe Rate Limits
   slug: pitchme-rate-limits
 score:
   band: emerging
-  composite: 15.2
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 18.8
+      score: 21.6
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.02
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -141,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 15.2
+  previous_composite: 16.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -162,9 +187,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +198,7 @@ score:
 screenshot: https://apis.io/screenshots/pitchme/pitchme-2026-09-02T151324.png
 security:
 - kind: domain-security
-  name: Pitchme Domain Security
+  name: PitchMe Domain Security
   slug: pitchme-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: pitchme

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.aclid.bio
@@ -47,7 +51,7 @@ apis:
   description: The Endpoints API from Aclid — 17 operation(s) for endpoints.
   name: Aclid Endpoints API
   slug: aclid-endpoints-api
-artifact_total: 9
+artifact_total: 10
 common:
 - group: auth
   href: https://artifacts.apis.io/aclid/security/aclid-domain-security.yml
@@ -185,27 +189,40 @@ common:
   title: ''
   type: DeclineCodes
   url: errors/aclid-compliance-reason-codes.yml
+- group: other
+  href: https://artifacts.apis.io/aclid/privacy/aclid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aclid-privacy-policy.yml
 created: '2026-09-06'
 description: Aclid is a biosecurity and biosafety compliance automation platform for the synthetic biology supply chain. Gene synthesis providers, biofoundries and research institutions use Aclid to screen DNA/RNA orders for pathogenic, toxic and export-controlled sequence elements, to verify the customers placing those orders against international sanctions and watchlists, and to run and document the compliance review that regulators and the OSTP Framework for Nucleic Acid Synthesis Screening expect. The platform is delivered as a hosted dashboard plus a public REST API (api.aclid.bio) that initiates screens from FASTA, FASTQ, CSV or inline sequence payloads, returns structured findings with per-framework regulatory reason codes (US Commerce Control List, EU Dual-Use, Australia Group and others), manages customers and verifications, and issues hosted or embeddable customer-verification flows. Founded 2021 in New York by Kevin Flyangolts with scientific founder Harris H. Wang of Columbia
   University.
+finops:
+- has_sources: true
+  method: derived
+  name: Aclid Finops
+  primary_unit: ''
+  service_category: ''
+  slug: aclid-finops
+  template: true
 image: https://cdn.prod.website-files.com/671c02ec6144c945bfc5aa9c/6727db79308f1e1139096dd3_Logo.svg
 layout: provider
 modified: '2026-09-06'
 name: Aclid
 nav: Providers
 network: true
-overview: 'Aclid publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Endpoints API. Tagged areas include Biosecurity, Biosafety, Compliance, Synthetic Biology, and Life Sciences.
+overview: 'Aclid publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Endpoints API. Tagged areas include Biosecurity, Biosafety, Compliance, Synthetic Biology, and Life Sciences.
 
 
   The Aclid catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aclid''s developer surface includes documentation, API reference, support, authentication, sandbox, and 24 more developer resources.'
+  Aclid''s developer surface includes documentation, API reference, support, authentication, sandbox, and 25 more developer resources.'
 plans:
 - name: Aclid Plans Pricing
   plan_count: 0
   slug: aclid-plans-pricing
-random_paper: 5
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Aclid Rate Limits
@@ -225,23 +242,40 @@ rules:
   slug: aclid-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 46.3
+    contract_quality: 54.1
     developer_ergonomics: 42.3
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 39.2
+    discoverability: 76.8
+    operational_transparency: 19.0
+  previous_composite: 44.0
   provenance:
     conformance: derived
     contracts:
@@ -257,8 +291,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

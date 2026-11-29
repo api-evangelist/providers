@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: true
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -291,6 +295,31 @@ common:
   title: ''
   type: Compliance
   url: https://linktr.ee/trust
+- group: commercial
+  href: https://artifacts.apis.io/linktree/terms/linktree-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linktree-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linktree/privacy/linktree-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linktree-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linktree/eligibility/linktree-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linktree-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linktree/ai-preferences/linktree-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linktree-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linktree/data-license/linktree-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linktree-data-license.yml
 created: '2026-07-17'
 description: Linktree is the link-in-bio platform used by 70M+ creators, brands, and businesses to share everything they create, curate, and sell from a single URL. Operated by Linktree Pty Ltd from Collingwood, Victoria, Australia, the product builds a mobile-friendly landing page that aggregates social profiles, content, products, and services behind one link, with paid Starter, Pro, and Premium plans adding customization, analytics, commerce, scheduling, and AI features. Linktree publishes no general-purpose public REST API — its developer program is an expression-of-interest waitlist for forthcoming APIs and SDKs. It documents a LinkApp SDK for building custom LinkApps at docs.linktr.ee, and it does, however, run a live, fully documented OAuth 2.0-protected Model Context Protocol server at mcp.linktr.ee exposing 30 tools for managing profiles, links, collections, appearance, social icons, workspaces, and analytics, discoverable from an RFC 9727 api-catalog on the apex domain. Alongside
   it Linktree operates Arbor, a public unauthenticated component registry at arbor.linktr.ee serving a versioned JSON manifest of 51 React components plus a health endpoint and an llms.txt, and it ships first-party developer tooling on npm under the @linktr.ee scope — the LinkApps scaffold/build/deploy CLIs and a stdio Arbor MCP server.
@@ -312,15 +341,15 @@ modified: '2026-10-20'
 name: Linktree
 nav: Providers
 network: true
-overview: 'Linktree is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Link in Bio, Creator Economy, and Social Media.
+overview: 'Linktree is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Media, Link-in-bio, Creator Economy, and Social Media.
 
 
-  Linktree''s developer surface includes changelog, documentation, API reference, authentication, CLI, getting-started guide, support, and 44 more developer resources.'
+  Linktree''s developer surface includes changelog, documentation, API reference, authentication, CLI, getting-started guide, support, and 49 more developer resources.'
 plans:
 - name: Linktree Plans Pricing
   plan_count: 5
   slug: linktree-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Linktree Rate Limits
@@ -332,22 +361,33 @@ scopes:
   summary_line: 30 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 47.8
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 49.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.06
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 50.0
     catalog_earned_first_party: 12.0
     catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 80.3
+    access_clarity: 95.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.9
-    discoverability: 82.5
-    operational_transparency: 36.8
+    developer_ergonomics: 73.2
+    discoverability: 83.3
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +395,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 54.4
+  previous_composite: 54.1
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -366,10 +406,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -408,7 +448,7 @@ slug: linktree
 tags:
 - Company
 - Media
-- Link in Bio
+- Link-in-bio
 - Creator Economy
 - Social Media
 - Marketing

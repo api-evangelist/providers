@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -119,6 +123,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/black-ore-technologies-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/black-ore-technologies/terms/black-ore-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/black-ore-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/black-ore-technologies/privacy/black-ore-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/black-ore-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/black-ore-technologies/compliance/black-ore-technologies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/black-ore-technologies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/black-ore-technologies/eligibility/black-ore-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/black-ore-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/black-ore-technologies/ai-preferences/black-ore-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/black-ore-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/black-ore-technologies/data-license/black-ore-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/black-ore-technologies-data-license.yml
 created: '2026-07-17'
 description: Black Ore Technologies is an Austin, Texas AI company building AI infrastructure for tax and financial services. Founded in 2022 by Eyal Shinar (previously founder of the fintech unicorn Fundbox) and Pavel Kapovski, the company emerged from stealth in November 2023 with $60 million in funding led by Andreessen Horowitz (a16z) and Oak HC/FT. Its flagship product, Tax Autopilot, combines proprietary AI with federal and state tax codes to autonomously execute the full lifecycle of complex tax returns for Certified Public Accountants and accounting firms, spanning document ingestion, intelligent extraction, return preparation, workpaper generation, and tax software integration (UltraTax, Lacerte, ProConnect). The platform covers 1040 individual returns plus 1041, 1065, and Schedule K-1/K-3 automation, and is used by 40% of the top 20 leading firms. Black Ore does not publish a public developer API or OpenAPI at this time; its authentication is handled by an Auth0-hosted OpenID Connect
   tenant at auth.blackore.ai.
@@ -131,17 +165,28 @@ network: true
 overview: 'Black Ore Technologies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Financial Services, Tax, and Accounting.
 
 
-  Black Ore Technologies'' developer surface includes support, pricing, engineering blog, signup flow, authentication, and 13 more developer resources.'
+  Black Ore Technologies'' developer surface includes support, pricing, engineering blog, signup flow, authentication, and 19 more developer resources.'
 plans:
 - name: Black Ore Technologies Plans Pricing
   plan_count: 4
   slug: black-ore-technologies-plans-pricing
-random_paper: 1
+random_paper: 25
 score:
   band: thin
-  composite: 31.1
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 28.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.83
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -149,13 +194,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 79.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 31.1
+    operational_transparency: 9.5
+  previous_composite: 29.8
   provenance:
     conformance: first-party
   regulatory:
@@ -164,8 +209,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

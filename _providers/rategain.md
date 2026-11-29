@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Developer Portal API from RateGain — 1 operation(s) for developer portal.
@@ -139,6 +144,26 @@ common:
   title: ''
   type: Website
   url: https://rategain.com/
+- group: commercial
+  href: https://artifacts.apis.io/rategain/terms/rategain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rategain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rategain/privacy/rategain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rategain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rategain/eligibility/rategain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rategain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rategain/ai-preferences/rategain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rategain-ai-preferences.yml
 coverage:
   checked: '2026-09-23'
   detail: Documentation pages exist but no OpenAPI or other machine-readable contract is published.
@@ -167,14 +192,14 @@ modified: '2026-09-23'
 name: RateGain
 nav: Providers
 network: true
-overview: 'RateGain is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Developer Portal API, Our Products API, and Ultradirect API. Tagged areas include Company, Hospitality, TravelTech, Software-as-a-Service, and Revenue Management.
+overview: 'RateGain is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Developer Portal API, Our Products API, and Ultradirect API. Tagged areas include Company, Hospitality, Travel Tech, Software-as-a-Service, and Revenue Management.
 
 
   The RateGain catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RateGain''s developer surface includes authentication, pricing, getting-started guide, documentation, and 15 more developer resources.'
-random_paper: 3
+  RateGain''s developer surface includes authentication, pricing, getting-started guide, documentation, and 19 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -189,24 +214,35 @@ rules:
     warn: 1
   slug: rategain-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 34.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.69
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 20.4
-    developer_ergonomics: 22.6
-    discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 33.1
+    contract_quality: 23.7
+    developer_ergonomics: 33.3
+    discoverability: 80.4
+    operational_transparency: 9.5
+  previous_composite: 35.7
   provenance:
     conformance: derived
     contracts:
@@ -220,10 +256,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -231,18 +267,18 @@ score:
 screenshot: https://apis.io/screenshots/rategain/rategain-2026-10-11T113139.png
 security:
 - kind: authentication
-  name: Rategain Authentication
+  name: RateGain Authentication
   slug: rategain-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Rategain Domain Security
+  name: RateGain Domain Security
   slug: rategain-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: rategain
 tags:
 - Company
 - Hospitality
-- TravelTech
+- Travel Tech
 - Software-as-a-Service
 - Revenue Management
 website: https://rategain.com/

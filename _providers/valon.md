@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 19.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -150,6 +154,31 @@ common:
   title: ''
   type: Compliance
   url: https://valon.com/security/
+- group: commercial
+  href: https://artifacts.apis.io/valon/terms/valon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/valon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/valon/privacy/valon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/valon/compliance/valon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/valon-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/valon/eligibility/valon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/valon-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/valon/data-license/valon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/valon-data-license.yml
 created: '2026-07-17'
 description: Valon is a technology-first residential mortgage servicing platform founded in 2019 and headquartered in New York. Built on its own servicing system of record, Valon gives homeowners a modern app for payments, escrow, insurance, and mortgage assistance while offering lending (HELOC/HELOAN, refinance, purchase) and insurance products. Backed by Andreessen Horowitz and Westcap, Valon raised a $100M Series C in October 2024 and was approved as a Ginnie Mae issuer in December 2024. Its engineering arm, Valon Technologies, also publishes Gestalt (gestaltd.ai) — an Apache-2.0, self-hostable platform for managing agentic tools and services that unifies REST/OpenAPI, GraphQL, MCP, and executable code behind one operation model with an HTTP API, CLI, SDKs, and an MCP endpoint.
 image: https://valon.com/wp-content/uploads/2023/03/brandmark-light-1.svg
@@ -165,13 +194,24 @@ network: true
 overview: 'Valon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mortgage, Loan Servicing, Lending, and Fintech.
 
 
-  Valon''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 17 more developer resources.'
-random_paper: 16
+  Valon''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 22 more developer resources.'
+random_paper: 24
 score:
   band: developing
-  composite: 39.9
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 41.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.95
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -179,18 +219,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 71.4
     discoverability: 58.3
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 39.9
+  previous_composite: 41.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,9 +239,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

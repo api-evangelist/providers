@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -86,6 +90,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://stockmark.co.jp/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/stockmark-co-jp/terms/stockmark-co-jp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stockmark-co-jp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stockmark-co-jp/privacy/stockmark-co-jp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stockmark-co-jp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stockmark-co-jp/eligibility/stockmark-co-jp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stockmark-co-jp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stockmark-co-jp/data-license/stockmark-co-jp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stockmark-co-jp-data-license.yml
 coverage:
   checked: '2026-10-19'
   detail: The solution page provides documentation but no machine‑readable OpenAPI, AsyncAPI, GraphQL or other contract.
@@ -105,26 +129,37 @@ network: true
 overview: 'Stockmark is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Software-as-a-Service, Platform-as-a-Service, Knowledge Management, and Japan.
 
 
-  Stockmark''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 7 more developer resources.'
-random_paper: 5
+  Stockmark''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 11 more developer resources.'
+random_paper: 11
 score:
-  band: minimal
-  composite: 9.0
+  band: emerging
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.15
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
-    discoverability: 40.2
-    operational_transparency: 5.3
+    developer_ergonomics: 31.0
+    discoverability: 41.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,7 +167,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 15.5
+  previous_composite: 17.1
   provenance:
     mcp: derived
   regulatory:
@@ -140,10 +175,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -151,7 +186,7 @@ score:
 screenshot: https://apis.io/screenshots/stockmark-co-jp/stockmark-co-jp-2026-11-03T143836.png
 security:
 - kind: domain-security
-  name: Stockmark Co Jp Domain Security
+  name: Stockmark Domain Security
   slug: stockmark-co-jp-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: stockmark-co-jp

@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Finra Agentic Access
+  name: FINRA Agentic Access
   operation_count: 7
   slug: finra-agentic-access
   summary_line: 7 operations
@@ -181,12 +185,37 @@ common:
   title: ''
   type: Webinars
   url: https://developer.finra.org/webinars
+- group: commercial
+  href: https://artifacts.apis.io/finra/terms/finra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finra/privacy/finra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/finra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/finra/eligibility/finra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/finra/ai-preferences/finra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/finra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/finra/data-license/finra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finra-data-license.yml
 created: '2025-03-01'
 description: The Financial Industry Regulatory Authority (FINRA) is a regulatory organization that oversees and regulates the securities industry in the United States. The FINRA Developer Center exposes Query, Notification, and Submission APIs for accessing market and regulatory datasets, detecting changes via polling, and submitting filings to FINRA.
 finops:
 - has_sources: false
   method: generated
-  name: Finra Finops
+  name: FINRA Finops
   primary_unit: request
   service_category: API
   slug: finra-finops
@@ -203,15 +232,15 @@ overview: 'FINRA is listed with 6 APIs on the [APIs.io](https://apis.io/) networ
   The FINRA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FINRA''s developer surface includes authentication, documentation, getting-started guide, developer console, support, product news, engineering blog, and 13 more developer resources.'
+  FINRA''s developer surface includes authentication, documentation, getting-started guide, developer console, support, product news, engineering blog, and 18 more developer resources.'
 plans:
-- name: Finra Plans Pricing
+- name: FINRA Plans Pricing
   plan_count: 3
   slug: finra-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Finra Rate Limits
+  name: FINRA Rate Limits
   slug: finra-rate-limits
 rules:
 - authorship: generated
@@ -227,10 +256,21 @@ rules:
     warn: 1
   slug: finra-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 20.6
+      score: 18.5
+      weight: 0.15
+    base: 40.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.95
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -238,13 +278,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 42.9
+    contract_quality: 52.0
     developer_ergonomics: 50.0
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 35.8
+    operational_transparency: 11.9
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -257,21 +297,22 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/finra/finra-2026-06-20T181223.png
 security:
 - kind: authentication
-  name: Finra Authentication
+  name: FINRA Authentication
   slug: finra-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Finra Domain Security
+  name: FINRA Domain Security
   slug: finra-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: finra

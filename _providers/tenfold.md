@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.tenfold.com
@@ -183,14 +187,14 @@ modified: '2026-10-06'
 name: Tenfold
 nav: Providers
 network: true
-overview: 'Tenfold publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Authentication API, Calls API, and 5 more. Tagged areas include Company, CTI, Contact Center, Telephony, and CRM Integration.
+overview: 'Tenfold publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Analytics API, Authentication API, Calls API, and 5 more. Tagged areas include Company, CTI, Contact Center, Telephony, and CRM Integration.
 
 
   The Tenfold catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Tenfold''s developer surface includes engineering blog, API reference, documentation, authentication, and 10 more developer resources.'
-random_paper: 4
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -206,9 +210,26 @@ rules:
   slug: tenfold-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.75
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -221,8 +242,8 @@ score:
     contract_quality: 49.1
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 30.9
+    operational_transparency: 14.3
+  previous_composite: 30.7
   provenance:
     conformance: derived
     contracts:
@@ -238,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

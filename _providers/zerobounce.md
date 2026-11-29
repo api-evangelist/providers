@@ -13,39 +13,44 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: deployed
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 0
   human_in_the_loop: 0
-  name: Zerobounce Agentic Access
+  name: ZeroBounce Agentic Access
   operation_count: 2
   slug: zerobounce-agentic-access
-  summary_line: 2 operations · 2 acting
+  summary_line: 2 operations
 api_count: 1
 apis:
 - description: Real-time and batch email validation API including credit balance, API usage, file submission and retrieval, email finder, domain search, activity data and AI scoring endpoints. Authenticated via api_
@@ -274,12 +279,32 @@ common:
   title: ''
   type: Postman
   url: collections/zerobounce-api-v2-official.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/zerobounce/terms/zerobounce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zerobounce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zerobounce/privacy/zerobounce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zerobounce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zerobounce/eligibility/zerobounce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zerobounce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zerobounce/data-license/zerobounce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zerobounce-data-license.yml
 created: '2026-05-11'
 description: ZeroBounce is an email validation and deliverability platform that verifies email addresses, detects spam traps and abuse accounts, scores leads, and helps senders reduce bounce rates and protect sender reputation. The platform provides real-time and batch email validation, credit balance checks, file-based validation jobs, email finder, domain search, activity data, list evaluation and AI scoring through a versioned REST API. The ZeroBounce v2 API uses a per-request api_key parameter with no OAuth or scopes, and is served from region-split hosts for US and EU data residency plus a separate bulk host for asynchronous file jobs. ZeroBounce also ships an official MCP server and first-party SDKs across nine languages.
 finops:
 - has_sources: true
   method: derived
-  name: Zerobounce Finops
+  name: ZeroBounce Finops
   primary_unit: subscription (minimum 10,000 credits)
   service_category: ''
   slug: zerobounce-finops
@@ -294,24 +319,24 @@ modified: '2026-08-13'
 name: ZeroBounce
 nav: Providers
 network: true
-overview: 'ZeroBounce publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Validation API, and 5 more. Tagged areas include Email Verification, Email Deliverability, Marketing, Lead Scoring, and Anti-Spam.
+overview: 'ZeroBounce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Validation API, and 5 more. Tagged areas include Email Verification, Email Deliverability, Marketing, Lead Scoring, and Anti-Spam.
 
 
   The ZeroBounce catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ZeroBounce''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, GitHub presence, and 33 more developer resources.'
+  ZeroBounce''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, GitHub presence, and 37 more developer resources.'
 plans:
-- name: Zerobounce Plans Pricing
+- name: ZeroBounce Plans Pricing
   plan_count: 3
   slug: zerobounce-plans-pricing
-- name: Zerobounce Price Estimates
+- name: ZeroBounce Price Estimates
   plan_count: 0
   slug: zerobounce-price-estimates
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 6
-  name: Zerobounce Rate Limits
+  name: ZeroBounce Rate Limits
   slug: zerobounce-rate-limits
 rules:
 - authorship: generated
@@ -328,23 +353,40 @@ rules:
   slug: zerobounce-rules
 score:
   band: exemplar
-  composite: 71.4
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.38
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
     contract_quality: 49.0
     developer_ergonomics: 74.4
     discoverability: 71.7
-    operational_transparency: 84.2
-  previous_composite: 70.4
+    operational_transparency: 78.6
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -367,8 +409,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -376,19 +418,19 @@ score:
 screenshot: https://apis.io/screenshots/zerobounce/zerobounce-2026-08-17T083321.png
 security:
 - kind: authentication
-  name: Zerobounce Authentication
+  name: ZeroBounce Authentication
   slug: zerobounce-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Zerobounce Domain Security
+  name: ZeroBounce Domain Security
   slug: zerobounce-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Zerobounce Vulnerability Disclosure
+  name: ZeroBounce Vulnerability Disclosure
   slug: zerobounce-vulnerability-disclosure
   summary_line: Intigriti
 - kind: trust-center
-  name: Zerobounce Trust Center
+  name: ZeroBounce Trust Center
   slug: zerobounce-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 skill_count: 3

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Delivery-integration API connecting restaurants (Taker GO merchants) and delivery service providers (DSPs). Supports order creation, retrieval, cancellation, DSP re-routing, and asynchronous order-sta
@@ -136,6 +140,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/taker-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/taker/terms/taker-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taker-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taker/privacy/taker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taker-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taker/eligibility/taker-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taker-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/taker/ai-preferences/taker-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/taker-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/taker/data-license/taker-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taker-data-license.yml
 created: '2026-07-17'
 description: Taker is a Riyadh, Saudi Arabia-based restaurant technology company (founded 2018, backed by 500 Global) providing an all-in-one online ordering and restaurant-growth platform used by 1,000+ restaurants. Its product suite spans Taker Channels (branded web/mobile ordering), Taker GO (delivery operations), Taker Flow (operations optimization), Taker Grow (marketing automation), and Taker 360 (a unified dashboard across delivery aggregators). The Taker GO delivery-integration API connects restaurants and delivery service providers (DSPs) with bearer-token auth for order creation, tracking, cancellation, and asynchronous status delivery via webhooks, across published sandbox and production environments.
 image: https://taker.io/wp-content/themes/taker-2026/assets/images/logo.svg
@@ -150,13 +179,24 @@ overview: 'Taker is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Taker catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Taker''s developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 13 more developer resources.'
-random_paper: 7
+  Taker''s developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 18 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 33.5
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 34.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.64
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,12 +204,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -178,7 +218,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 33.5
+  previous_composite: 34.6
   provenance:
     mcp: derived
   regulatory:
@@ -186,9 +226,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

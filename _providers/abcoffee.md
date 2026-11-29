@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The agent-facing commerce surface of the abcoffee online store. Implemented as Shopify's native Universal Commerce Protocol (UCP) service and exposed over MCP at abcoffee's own domain, it offers 13 to
@@ -155,6 +159,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://abcoffee.in/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/abcoffee/terms/abcoffee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abcoffee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abcoffee/privacy/abcoffee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abcoffee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abcoffee/eligibility/abcoffee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abcoffee-eligibility.yml
 created: '2026-09-05'
 description: abcoffee (abCoffee, legally AB Coffee India) is a Mumbai-founded, tech-enabled grab-and-go specialty coffee chain operating 90+ kiosk, high-street and corporate outlets across Mumbai, Delhi-NCR and Bengaluru. Founded in 2022 by Abhijeet Anand, the company sources beans directly from Indian growing regions such as Chikmagalur and sells through its own takeaway mobile app and subscription ecosystem alongside its stores. Its public machine-readable surface is not a developer API program but an agentic-commerce one - the abcoffee.in storefront runs on Shopify and publishes an llms.txt/agents.md agent instruction document, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, OpenID Connect and OAuth 2.0 discovery metadata for Shopify Customer Accounts, and a live, anonymously-listable MCP endpoint at /api/ucp/mcp exposing 13 catalog, cart, checkout and order tools.
 image: https://abcoffee.in/cdn/shop/t/24/assets/favicon-512.png
@@ -170,12 +189,12 @@ network: true
 overview: 'Abcoffee is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Coffee, Food and Beverage, Retail, and Commerce.
 
 
-  Abcoffee''s developer surface includes documentation, authentication, support, engineering blog, signup flow, and 18 more developer resources.'
+  Abcoffee''s developer surface includes documentation, authentication, support, engineering blog, signup flow, and 21 more developer resources.'
 plans:
 - name: Abcoffee Plans Pricing
   plan_count: 0
   slug: abcoffee-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Abcoffee Rate Limits
@@ -187,9 +206,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 25.5
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.42
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -197,7 +227,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -210,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 25.5
+  previous_composite: 25.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -220,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

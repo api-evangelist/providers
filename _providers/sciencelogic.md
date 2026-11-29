@@ -17,16 +17,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 192
+- acting_count: 191
   human_in_the_loop: 10
-  name: Sciencelogic Agentic Access
+  name: ScienceLogic Agentic Access
   operation_count: 321
   slug: sciencelogic-agentic-access
-  summary_line: 321 operations · 192 acting · 10 human-in-the-loop
+  summary_line: 321 operations · 191 acting · 10 human-in-the-loop
 api_count: 1
 apis:
 - description: The ScienceLogic AI Platform (Skylar) — AIOps, IT infrastructure and application observability, service management, network configuration compliance, and automated remediation.
@@ -620,13 +624,28 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.sciencelogic.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/sciencelogic/terms/sciencelogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sciencelogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sciencelogic/privacy/sciencelogic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sciencelogic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sciencelogic/eligibility/sciencelogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sciencelogic-eligibility.yml
 created: '2026-03-27'
 description: ScienceLogic is an AIOps and IT operations company whose ScienceLogic AI Platform — rebranded in 2026 as the Skylar family — covers infrastructure and application observability, network configuration and compliance, and workflow automation. Skylar One (formerly SL1) is the observability platform, with a REST API and a GraphQL API served from the customer's own Administration Portal, All-In-One Appliance or Database Server; ScienceLogic states that GraphQL is the forward path and that the REST API is now limited to bug fixes. Skylar Compliance (formerly Restorepoint, acquired by ScienceLogic) publishes a 314-operation OpenAPI 3.0 contract for configuration backup, change detection, compliance policy testing and device restore. Skylar Automation (formerly PowerFlow) handles ITSM and CMDB integration, and Skylar AI adds Advisor and Analytics on top. The ScienceLogic GitHub organization also publishes an MCP server that exposes read-only Skylar One and Skylar Compliance tools to
   AI agents. Products are deployed on customer appliances, SaaS, or private/public cloud, and are licensed per managed device per month.
 finops:
 - has_sources: true
   method: derived
-  name: Sciencelogic Finops
+  name: ScienceLogic Finops
   primary_unit: device/month*
   service_category: ''
   slug: sciencelogic-finops
@@ -641,24 +660,24 @@ modified: '2026-08-29'
 name: ScienceLogic
 nav: Providers
 network: true
-overview: 'ScienceLogic publishes 80 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Agent/Debug API, Agent/Remote API, and 77 more. Tagged areas include AIOps, IT Operations, Observability, Monitoring, and Network Configuration Management.
+overview: 'ScienceLogic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 80 APIs, including Agent API, Agent/Debug API, Agent/Remote API, and 77 more. Tagged areas include AIOps, IT Operations, Observability, Monitoring, and Network Configuration Management.
 
 
   The ScienceLogic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ScienceLogic''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 31 more developer resources.'
+  ScienceLogic''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
 plans:
-- name: Sciencelogic Plans Pricing
+- name: ScienceLogic Plans Pricing
   plan_count: 6
   slug: sciencelogic-plans-pricing
-- name: Sciencelogic Price Estimates
+- name: ScienceLogic Price Estimates
   plan_count: 0
   slug: sciencelogic-price-estimates
 random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Sciencelogic Rate Limits
+  name: ScienceLogic Rate Limits
   slug: sciencelogic-rate-limits
 rules:
 - authorship: generated
@@ -675,9 +694,26 @@ rules:
   slug: sciencelogic-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 56.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 55.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.85
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
@@ -685,18 +721,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 91.5
     contract_governance: 13.6
     contract_quality: 55.0
     developer_ergonomics: 54.2
     discoverability: 63.3
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.5
+  previous_composite: 56.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -712,9 +748,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -722,15 +758,15 @@ score:
 screenshot: https://apis.io/screenshots/sciencelogic/sciencelogic-2026-06-20T193537.png
 security:
 - kind: authentication
-  name: Sciencelogic Authentication
+  name: ScienceLogic Authentication
   slug: sciencelogic-authentication
   summary_line: apiKey/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Sciencelogic Domain Security
+  name: ScienceLogic Domain Security
   slug: sciencelogic-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Sciencelogic Trust Center
+  name: ScienceLogic Trust Center
   slug: sciencelogic-trust-center
   summary_line: SOC 2, ISO 27001, CSA STAR
 skill_count: 3

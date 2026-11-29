@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -227,22 +231,32 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/alex-bank-browse-products.yml
+- group: other
+  href: https://artifacts.apis.io/alex-bank/privacy/alex-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alex-bank-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alex-bank/eligibility/alex-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alex-bank-eligibility.yml
 created: '2026-07-20'
 description: Alex Bank (Alex Bank Pty Ltd, ABN 13 627 244 848) is an Australian digital bank headquartered in Brisbane, founded in 2018 by former Suncorp bankers Simon Beitz and Craig Fenwick. It is a shareholder-owned, venture-backed authorised deposit-taking institution (ADI) - not a customer-owned mutual - that received its Restricted ADI licence from APRA in July 2021 and a full banking licence in December 2021, and joined the Reserve Bank of Australia's RITS as an Exchange Settlement Account holder in 2025. Alex offers consumer lending (personal, green, car and EV loans) and deposit products (term deposits and a savings account). As an active ADI, Alex is a Consumer Data Right (CDR) data holder - it publishes an unauthenticated Product Reference Data API under the DSB Consumer Data Standards, runs a CDR consent-management portal, and supports accredited-data-recipient sharing of savings, term deposit and personal loan data.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alex-bank.png
 layout: provider
-modified: '2026-07-21T12:00:00Z'
+modified: '2026-07-21'
 name: Alex Bank
 nav: Providers
 network: true
-overview: 'Alex Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'Alex Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The Alex Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alex Bank''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 20 more developer resources.'
-random_paper: 19
+  Alex Bank''s developer surface includes documentation, API reference, engineering blog, support, authentication, and 22 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -262,23 +276,34 @@ scopes:
   slug: alex-bank-scopes
   summary_line: 12 scopes · authorizationCode
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.85
+      facet: regulatory
+      mean: 20.4
+      score: 39.4
+      weight: 0.15
+    base: 41.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 47.8
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 51.3
     developer_ergonomics: 37.5
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -286,7 +311,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 37.9
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -306,13 +331,14 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/alex-bank/alex-bank-2026-07-21T114701.png
 security:
 - kind: authentication

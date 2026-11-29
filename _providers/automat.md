@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -133,6 +137,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/automat/terms/automat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/automat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/automat/compliance/automat-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/automat-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/automat/eligibility/automat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/automat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/automat/ai-preferences/automat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/automat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/automat/data-license/automat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/automat-data-license.yml
 created: '2026-07-17'
 description: Automat builds AI agents that operate computers the way people do, replacing legacy RPA tools like UiPath, Automation Anywhere, and Blue Prism with intelligent, self-healing managed automations. Founded in 2022 by ex-Google engineers, the platform combines UI-based AI agents (RPA using Computer Use), AI document extraction (IDP with vision language models), and API-based automations (iPaaS) into unified workflows delivered as a managed service. Automat exposes a REST Extract API (studio.runautomat.com) for pulling structured data from PDFs, images, and other documents against a configured extractor, plus a hosted MCP server for AI client integration. Used across banking, mortgage and lending, insurance, manufacturing, healthcare, and e-commerce operations, with SOC 2, GDPR, HIPAA, and ISO 27001 certification.
 image: https://cdn.prod.website-files.com/690942210854e5c7d0b74b4e/690fc6fc0297c12536ccca4b_ab7962bb06ce21cd863411aefecd6599_Frame%20427322741.png
@@ -151,8 +180,8 @@ overview: 'Automat publishes 1 API contract indexed on the [APIs.io](https://api
   The Automat catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Automat''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 19
+  Automat''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, authentication, and 16 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -167,24 +196,41 @@ rules:
     warn: 1
   slug: automat-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.81
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 52.4
+    contract_quality: 59.3
     developer_ergonomics: 55.4
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 36.1
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -206,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

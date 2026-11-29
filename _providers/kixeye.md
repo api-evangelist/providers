@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 9.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -121,6 +125,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kixeye-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kixeye/terms/kixeye-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kixeye-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kixeye/privacy/kixeye-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kixeye-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kixeye/eligibility/kixeye-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kixeye-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kixeye/ai-preferences/kixeye-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kixeye-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kixeye/data-license/kixeye-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kixeye-data-license.yml
 created: '2026-07-17'
 description: 'KIXEYE Inc. is a video game developer and publisher founded in 2009 and headquartered in Victoria, British Columbia, with staff across Canada and the United States. KIXEYE creates, develops, and publishes massively multiplayer online real-time strategy (MMORTS) games for browsers, tablets, and smartphones, including Battle Pirates, War Commander, War Commander: Rogue Assault, and Rise of Firstborn. An early innovator in the free-to-play genre, KIXEYE operates long-lived live-service game worlds with monthly events, alliances, and competitive leaderboards for millions of players worldwide. KIXEYE is part of the Stillfront Group. KIXEYE publishes no public developer program or partner API; its api.kixeye.com host is a private game-services backend that exposes an OpenID Connect discovery document and JWKS for token verification. The company does maintain a public GitHub organization of open-source infrastructure libraries (chassis, kixmpp, janus, scout) used to build its own
   cloud services.'
@@ -133,13 +162,24 @@ network: true
 overview: 'Kixeye is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Video Games, Game Development, and Mobile Games.
 
 
-  Kixeye''s developer surface includes engineering blog, support, legal docs, authentication, and 14 more developer resources.'
-random_paper: 7
+  Kixeye''s developer surface includes engineering blog, support, legal docs, authentication, and 19 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 15.8
+  composite: 17.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 16.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.41
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,12 +187,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -160,7 +200,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.8
+  previous_composite: 17.4
   provenance:
     conformance: derived
   regulatory:
@@ -168,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Insurance Council of Australia website at insurancecouncil.com.au: the route index of the site''s content management system, catalogued as one site surfac'
@@ -189,6 +193,26 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/InsuranceCouncilofAustralia
+- group: commercial
+  href: https://artifacts.apis.io/insurance-council-australia/terms/insurance-council-australia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insurance-council-australia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insurance-council-australia/privacy/insurance-council-australia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insurance-council-australia-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/insurance-council-australia/ai-preferences/insurance-council-australia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insurance-council-australia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/insurance-council-australia/data-license/insurance-council-australia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/insurance-council-australia-data-license.yml
 created: '2026-07-25'
 description: 'The Insurance Council of Australia (ICA) is the representative body for Australia''s general insurance industry, whose members write approximately 90% of total premium income for private sector general insurers and reinsurers, spanning home and contents, motor, travel, liability, professional indemnity, commercial property and directors and officers lines. The ICA administers the General Insurance Code of Practice, issues catastrophe and significant event declarations, operates the member Data Hub that reports claim counts, incurred losses and closed rates for declared events, and advocates on resilience, climate risk, building standards and insurance affordability. It is a market body rather than a carrier — it sells no policies and exposes no quote, bind, issue or FNOL API. Its API posture is partner-gated with no public developer program: developer, developers, docs and api subdomains do not resolve, and /developers/, /developer/, /partners/ and /integrations/ all return
   404. The only integration surface is the member portal at memberportal.insurancecouncil.com.au, an Azure AD B2C (OpenID Connect authorization code) login wall for member insurers. Catastrophe and resilience data is published as PDF reports and a downloadable XLSX master file rather than through an API, and no ACORD, AL3 or NGDS reference appears anywhere on the site — Australia''s insurance data seam is the Consumer Data Right, which was designated for general insurance and then deferred.'
@@ -205,18 +229,29 @@ network: true
 overview: 'Insurance Council of Australia is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, General Insurance, Industry Association, and Property and Casualty.
 
 
-  Insurance Council of Australia''s developer surface includes authentication, developer portal, documentation, engineering blog, support, YouTube channel, and 25 more developer resources.'
-random_paper: 13
+  Insurance Council of Australia''s developer surface includes authentication, developer portal, documentation, engineering blog, support, YouTube channel, and 29 more developer resources.'
+random_paper: 17
 scopes:
-- name: Insurance Council Australia Scopes
+- name: Insurance Council of Australia Scopes
   scope_count: 1
   slug: insurance-council-australia-scopes
   summary_line: 1 scope · authorizationCode/implicit
 score:
   band: emerging
-  composite: 24.4
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 22.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.82
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
@@ -224,7 +259,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 38.1
@@ -237,7 +272,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 24.4
+  previous_composite: 24.8
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -246,9 +281,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -257,11 +292,11 @@ score:
 screenshot: https://apis.io/screenshots/insurance-council-australia/insurance-council-australia-2026-07-25T222633.png
 security:
 - kind: authentication
-  name: Insurance Council Australia Authentication
+  name: Insurance Council of Australia Authentication
   slug: insurance-council-australia-authentication
   summary_line: none/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Insurance Council Australia Domain Security
+  name: Insurance Council of Australia Domain Security
   slug: insurance-council-australia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: insurance-council-australia

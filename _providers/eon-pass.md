@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/eon-pass-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/eon-pass/privacy/eon-pass-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eon-pass-privacy-policy.yml
 created: '2026-07-17'
 description: Eon Pass (EonPass) is an AI-powered anti-counterfeiting and brand-protection software platform. It helps brand-protection and enforcement teams identify, investigate, and take down counterfeiters by analyzing more than 24 data sources — including marketplace activity, corporate records, logistics data, and investigation signals — to build comprehensive profiles of suspected bad actors. Teams track suspects, manage cases, and coordinate enforcement actions from a unified dashboard, with the platform reporting takedown-efficiency improvements of up to 20%. Eon Pass is a portfolio company of 500 Global. No public API, SDK, or developer surface is currently published; this profile is maintained as an enrichment lead in the API Evangelist network.
 image: https://eonpass.com/hubfs/og-images/OG_default.png
@@ -80,13 +89,24 @@ network: true
 overview: 'Eon Pass is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Anti-Counterfeiting, Brand Protection, Artificial Intelligence, and Security.
 
 
-  Eon Pass'' developer surface includes engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 14
+  Eon Pass'' developer surface includes engineering blog, signup flow, and 6 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 9.1
+  composite: 9.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 10.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.98
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +114,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 9.1
+  previous_composite: 9.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

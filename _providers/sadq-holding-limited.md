@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-06'
+  score: 48.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 0
-  name: Sadq Holding Limited Agentic Access
+  name: Sadq Agentic Access
   operation_count: 65
   slug: sadq-holding-limited-agentic-access
   summary_line: 65 operations · 42 acting
@@ -304,6 +308,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/sadq-holding-limited/terms/sadq-holding-limited-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sadq-holding-limited-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sadq-holding-limited/eligibility/sadq-holding-limited-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sadq-holding-limited-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sadq-holding-limited/ai-preferences/sadq-holding-limited-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sadq-holding-limited-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sadq-holding-limited/data-license/sadq-holding-limited-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sadq-holding-limited-data-license.yml
 created: '2026-07-17'
 description: Sadq (صادق) is a Saudi Arabian electronic-signature and digital-trust platform that lets businesses send, sign, and manage legally binding documents online. Its Integration API covers signing envelopes and document packages, signing invitations (email/SMS/link), direct and template-based signing, PKI/e-signing via Saudi Arabia's Nafath national digital identity, document download, reusable templates, users and permissions, signing workflows, webhooks, KYB business verification (commercial-registration checks, Absher OTP, delegacy and national-address lookups), archiving, delegations, and consumption reporting. The platform is fully agent-native — it publishes an OpenAPI schema, an RFC 9727 API catalog, OAuth 2.0 / OIDC discovery metadata, an llms.txt, an auth.md agent-registration guide, and a hosted MCP server. Sadq is a 500 Global portfolio company.
 image: https://sadq.sa/favicon.ico
@@ -316,14 +340,14 @@ modified: '2026-10-06'
 name: Sadq
 nav: Providers
 network: true
-overview: 'Sadq publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Holding Limited Archiving & Delegations API, Holding Limited Authentication API, Holding Limited Configuration API, and 11 more. Tagged areas include Company, E-Signature, Digital Signature, Identity, and KYB.
+overview: 'Sadq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Holding Limited Archiving & Delegations API, Holding Limited Authentication API, Holding Limited Configuration API, and 11 more. Tagged areas include Company, E-Signature, Digital Signature, Identity, and KYB.
 
 
   The Sadq catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sadq''s developer surface includes engineering blog, documentation, API reference, quickstart, signup flow, support, authentication, and 22 more developer resources.'
-random_paper: 8
+  Sadq''s developer surface includes engineering blog, documentation, API reference, quickstart, signup flow, support, authentication, and 26 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -338,15 +362,32 @@ rules:
     warn: 3
   slug: sadq-holding-limited-rules
 scopes:
-- name: Sadq Holding Limited Scopes
+- name: Sadq Scopes
   scope_count: 4
   slug: sadq-holding-limited-scopes
   summary_line: 4 scopes
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.66
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -354,12 +395,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 55.7
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -368,7 +409,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 38.5
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -384,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -394,11 +435,11 @@ score:
 screenshot: https://apis.io/screenshots/sadq-holding-limited/sadq-holding-limited-2026-08-17T081705.png
 security:
 - kind: authentication
-  name: Sadq Holding Limited Authentication
+  name: Sadq Authentication
   slug: sadq-holding-limited-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Sadq Holding Limited Domain Security
+  name: Sadq Domain Security
   slug: sadq-holding-limited-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 3
@@ -420,6 +461,5 @@ tags:
 - Saudi Arabia
 - Nafath
 - Webhook
-- Agent Ready
 website: https://sadq.sa
 ---

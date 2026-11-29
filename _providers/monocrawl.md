@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.0
-  scored_at: '2026-11-06'
+  score: 62.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -450,6 +454,11 @@ asyncapis:
   name: Monocrawl Webhooks
   slug: monocrawl-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/monocrawl/mcp/monocrawl-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/monocrawl-hosted-mcp.yml
 - group: other
   href: https://artifacts.apis.io/monocrawl/capabilities/monocrawl-capability-edges.yml
   title: ''
@@ -593,6 +602,31 @@ common:
   title: ''
   type: Documentation
   url: https://www.monocrawl.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/monocrawl/terms/monocrawl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monocrawl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monocrawl/privacy/monocrawl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monocrawl-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/monocrawl/deprecation/monocrawl-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/monocrawl-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monocrawl/eligibility/monocrawl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/monocrawl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/monocrawl/data-license/monocrawl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monocrawl-data-license.yml
 created: '2026-10-02'
 description: Monocrawl provides a unified REST API that aggregates public social, search and e-commerce data from over 70 platforms, including TikTok, Reddit, YouTube, Instagram, X, LinkedIn, Google, Amazon, eBay, Airbnb and more. It enables developers and AI agents to retrieve posts, products, reviews, profiles, and other public content through a single key and unified schema, supporting use cases like brand monitoring, competitor tracking, review analysis, and AI-driven insights. The service offers free starter credits and tiered pricing for scaling usage.
 finops:
@@ -621,13 +655,13 @@ modified: '2026-10-02'
 name: Monocrawl
 nav: Providers
 network: true
-overview: 'Monocrawl publishes 79 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airbnb API, Ali Express API, Amazon API, and 76 more. Tagged areas include Company, Data, Social Media, and E-Commerce.
+overview: 'Monocrawl publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 79 APIs, including Airbnb API, Ali Express API, Amazon API, and 76 more. Tagged areas include Company, Data, Social Media, and E-Commerce.
 
 
   The Monocrawl catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Monocrawl''s developer surface includes authentication, support, pricing, changelog, getting-started guide, API reference, documentation, and 24 more developer resources.'
+  Monocrawl''s developer surface includes authentication, support, pricing, changelog, getting-started guide, API reference, documentation, and 30 more developer resources.'
 plans:
 - name: Monocrawl Plans Pricing
   plan_count: 6
@@ -635,7 +669,7 @@ plans:
 - name: Monocrawl Price Estimates
   plan_count: 0
   slug: monocrawl-price-estimates
-random_paper: 18
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -650,24 +684,41 @@ rules:
     warn: 1
   slug: monocrawl-rules
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.91
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 64.8
+    artifact_dirs: 36
+    catalog_earned: 61.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 75.8
-    developer_ergonomics: 30.4
-    discoverability: 55.4
-    operational_transparency: 27.6
-  previous_composite: 58.8
+    contract_quality: 75.4
+    developer_ergonomics: 47.0
+    discoverability: 58.3
+    operational_transparency: 47.6
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -676,17 +727,17 @@ score:
       derived: 0
       marker_coverage: 100.0
       total: 79
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

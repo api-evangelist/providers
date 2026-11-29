@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API to manage feature flags, configs, environments and products programmatically.
@@ -162,6 +166,16 @@ common:
   title: ''
   type: Support
   url: https://configcat.com/support/
+- group: other
+  href: https://artifacts.apis.io/configcat/privacy/configcat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/configcat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/configcat/compliance/configcat-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/configcat-compliance.yml
 created: '2026-10-26'
 description: ConfigCat provides a feature flag management service that enables developers and product teams to toggle features on or off in real time without deploying new code. It offers unlimited seats, robust SDKs across many languages, targeting rules based on user attributes, A/B testing, and a user-friendly dashboard. Pricing includes a free tier with core functionality and paid plans for advanced needs, making it suitable for startups to enterprises.
 image: https://configcat.com/images/shared/home.png
@@ -194,15 +208,15 @@ modified: '2026-10-26'
 name: ConfigCat
 nav: Providers
 network: true
-overview: 'ConfigCat publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Public Management API. Tagged areas include Feature Flag, Software-as-a-Service, Developer Tools, and Cloud.
+overview: 'ConfigCat publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Public Management API. Tagged areas include Feature-Flag, Software-as-a-Service, Developer Tools, and Cloud.
 
 
   The ConfigCat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ConfigCat''s developer surface includes CLI, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 19 more developer resources.'
+  ConfigCat''s developer surface includes CLI, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 21 more developer resources.'
 plans:
-- name: Configcat Plans Pricing
+- name: ConfigCat Plans Pricing
   plan_count: 5
   slug: configcat-plans-pricing
 random_paper: 6
@@ -220,24 +234,35 @@ rules:
     warn: 1
   slug: configcat-rules
 score:
-  band: thin
-  composite: 33.2
+  band: developing
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 42.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.08
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 29.3
-    developer_ergonomics: 32.1
-    discoverability: 58.0
-    operational_transparency: 15.8
-  previous_composite: 40.5
+    contract_quality: 32.7
+    developer_ergonomics: 50.0
+    discoverability: 69.6
+    operational_transparency: 28.6
+  previous_composite: 44.1
   provenance:
     conformance: derived
     contracts:
@@ -252,26 +277,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/configcat/configcat-2026-11-03T125051.png
 security:
 - kind: domain-security
-  name: Configcat Domain Security
+  name: ConfigCat Domain Security
   slug: configcat-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Configcat Vulnerability Disclosure
+  name: ConfigCat Vulnerability Disclosure
   slug: configcat-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: configcat
 tags:
-- Feature Flag
+- Feature-Flag
 - Software-as-a-Service
 - Developer Tools
 - Cloud

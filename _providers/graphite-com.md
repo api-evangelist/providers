@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Graphite Com Agentic Access
+  name: Graphite Agentic Access
   operation_count: 7
   slug: graphite-com-agentic-access
   summary_line: 7 operations · 5 acting
@@ -280,12 +284,37 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@withgraphite
+- group: commercial
+  href: https://artifacts.apis.io/graphite-com/terms/graphite-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/graphite-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/graphite-com/privacy/graphite-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/graphite-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/graphite-com/eligibility/graphite-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/graphite-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/graphite-com/ai-preferences/graphite-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/graphite-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/graphite-com/data-license/graphite-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/graphite-com-data-license.yml
 created: '2026-06-20'
 description: Graphite is a code review platform built on top of GitHub for stacking pull requests, AI code review, and merging at scale. The gt CLI creates and submits stacked PRs, Graphite Agent (Diamond) provides codebase-aware AI review and chat, and a merge queue batches and tests PRs in parallel. Graphite has no standalone public REST API - it integrates through a GitHub App that consumes GitHub webhooks, the gt CLI (authenticated with a Graphite token), the GT MCP server, and label / GitHub-mediated integrations (Slack, Linear, external merge queue).
 finops:
 - has_sources: true
   method: derived
-  name: Graphite Com Finops
+  name: Graphite Finops
   primary_unit: user/month, billed annually
   service_category: ''
   slug: graphite-com-finops
@@ -300,24 +329,24 @@ modified: '2026-08-04'
 name: Graphite
 nav: Providers
 network: true
-overview: 'Graphite publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, GitHub App API, Merge Queue API, and 1 more. Tagged areas include Code Review, Stacked PRs, Merge Queue, AI Code Review, and Developer Tools.
+overview: 'Graphite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, GitHub App API, Merge Queue API, and 1 more. Tagged areas include Code Review, Stacked PRs, Merge Queue, AI Code Review, and Developer Tools.
 
 
   The Graphite catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Graphite''s developer surface includes authentication, documentation, getting-started guide, CLI, changelog, engineering blog, pricing, and 36 more developer resources.'
+  Graphite''s developer surface includes authentication, documentation, getting-started guide, CLI, changelog, engineering blog, pricing, and 41 more developer resources.'
 plans:
-- name: Graphite Com Plans Pricing
+- name: Graphite Plans Pricing
   plan_count: 4
   slug: graphite-com-plans-pricing
-- name: Graphite Com Price Estimates
+- name: Graphite Price Estimates
   plan_count: 0
   slug: graphite-com-price-estimates
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 4
-  name: Graphite Com Rate Limits
+  name: Graphite Rate Limits
   slug: graphite-com-rate-limits
 rules:
 - authorship: generated
@@ -334,9 +363,26 @@ rules:
   slug: graphite-com-rules
 score:
   band: strong
-  composite: 62.2
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.82
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -344,13 +390,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 48.8
-    developer_ergonomics: 69.0
+    contract_quality: 53.2
+    developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 62.2
+    operational_transparency: 47.6
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -367,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -376,19 +422,19 @@ score:
 screenshot: https://apis.io/screenshots/graphite-com/graphite-com-2026-06-20T182329.png
 security:
 - kind: authentication
-  name: Graphite Com Authentication
+  name: Graphite Authentication
   slug: graphite-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Graphite Com Domain Security
+  name: Graphite Domain Security
   slug: graphite-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Graphite Com Vulnerability Disclosure
+  name: Graphite Vulnerability Disclosure
   slug: graphite-com-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Graphite Com Trust Center
+  name: Graphite Trust Center
   slug: graphite-com-trust-center
   summary_line: SOC 2 Type II
 skill_count: 1

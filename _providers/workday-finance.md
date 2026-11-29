@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -381,6 +385,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/workday-finance-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/workday-finance/privacy/workday-finance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-finance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-finance/compliance/workday-finance-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-finance-compliance.yml
 created: '2024-01-01'
 description: APIs for Workday's cloud-based financial management system, enabling enterprise resource planning, accounting, financial analytics, procurement, grants management, inventory, and settlement services.
 examples:
@@ -475,18 +489,18 @@ modified: '2026-05-19'
 name: Workday Finance
 nav: Providers
 network: true
-overview: 'Workday Finance publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Cost Centers API, Financial Periods API, and 14 more. Tagged areas include Accounting, Cloud, Enterprise, ERP, and Finance.
+overview: 'Workday Finance publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Accounts API, Cost Centers API, Financial Periods API, and 14 more. Tagged areas include Accounting, Cloud, Enterprise, ERP, and Finance.
 
 
   The Workday Finance catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Workday Finance''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, signup flow, engineering blog, and 35 more developer resources.'
+  Workday Finance''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, signup flow, engineering blog, and 37 more developer resources.'
 plans:
 - name: Workday Finance Plans Pricing
   plan_count: 1
   slug: workday-finance-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Workday Finance Rate Limits
@@ -517,9 +531,26 @@ rules:
   slug: workday-finance-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.47
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
@@ -527,13 +558,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 59.6
+    contract_quality: 66.0
     developer_ergonomics: 34.5
     discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 44.1
+    operational_transparency: 16.7
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -546,9 +577,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -59,6 +63,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tomocredit.com/privacypolicy
+- group: commercial
+  href: https://artifacts.apis.io/tomocredit/terms/tomocredit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tomocredit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tomocredit/privacy/tomocredit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tomocredit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tomocredit/eligibility/tomocredit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tomocredit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tomocredit/ai-preferences/tomocredit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tomocredit-ai-preferences.yml
 created: '2026-07-17'
 description: TomoCredit is a consumer fintech that helps people build credit without requiring a credit score or prior credit history. Its flagship products are the Tomo Card, a credit-building card marketed as an all-new black card, and TomoBoost, an AI-powered credit-building tool. The company positions itself around fast approval (apply in minutes), no credit-history requirement, and cardmember benefits and coverage it values at over $1,300, aiming to help thin-file consumers such as newcomers and students establish and grow their credit. TomoCredit was surfaced through the Techstars portfolio and added to the API Evangelist network.
 image: https://tomocredit.com/images/tomo_card_women.webp
@@ -70,13 +94,24 @@ network: true
 overview: 'TomoCredit is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Credit, and Credit Cards.
 
 
-  TomoCredit''s developer surface includes engineering blog, support, and 3 more developer resources.'
-random_paper: 2
+  TomoCredit''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 16
 score:
-  band: minimal
-  composite: 8.6
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.06
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -84,11 +119,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -96,15 +131,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 8.6
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 7.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

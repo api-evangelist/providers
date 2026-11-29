@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -97,6 +101,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/10x-genomics-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/10x-genomics/terms/10x-genomics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/10x-genomics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/10x-genomics/privacy/10x-genomics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/10x-genomics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/10x-genomics/eligibility/10x-genomics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/10x-genomics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/10x-genomics/ai-preferences/10x-genomics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/10x-genomics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/10x-genomics/data-license/10x-genomics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/10x-genomics-data-license.yml
 created: '2026-07-17'
 description: 10x Genomics is a life sciences technology company building instruments, reagents, and software that resolve biology at single-cell and spatial resolution. Its Chromium platform delivers single-cell gene expression, immune profiling, and multiomic analysis; its Visium and Xenium platforms deliver spatial transcriptomics and in situ single-cell spatial biology. The company supports researchers with analysis software (Cell Ranger, Space Ranger, Xenium Onboard Analysis, Loupe Browser), a cloud analysis platform, and open datasets. 10x Genomics does not publish a general-purpose public REST developer API; its developer surface is command-line analysis pipelines, file-format tooling, and open-source repositories on GitHub.
 image: https://cdn.10xgenomics.com/image/upload/f_auto,q_auto/v1588029524/social-share-images/social-default.png
@@ -108,13 +137,24 @@ network: true
 overview: '10x Genomics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health Tech, Genomics, Single Cell, and Spatial Biology.
 
 
-  10x Genomics'' developer surface includes documentation, support, engineering blog, and 10 more developer resources.'
-random_paper: 11
+  10x Genomics'' developer surface includes documentation, support, engineering blog, and 15 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 15.3
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 12.1
+      score: 15.6
+      weight: 0.15
+    base: 17.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.64
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -122,21 +162,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 15.3
+    operational_transparency: 14.3
+  previous_composite: 17.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,11 +186,11 @@ score:
 screenshot: https://apis.io/screenshots/10x-genomics/10x-genomics-2026-07-25T181057.png
 security:
 - kind: domain-security
-  name: 10X Genomics Domain Security
+  name: 10x Genomics Domain Security
   slug: 10x-genomics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 10X Genomics Vulnerability Disclosure
+  name: 10x Genomics Vulnerability Disclosure
   slug: 10x-genomics-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: 10x-genomics

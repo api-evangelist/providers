@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 210
+- acting_count: 209
   human_in_the_loop: 15
   name: Rockwell Automation Agentic Access
   operation_count: 500
   slug: rockwell-automation-agentic-access
-  summary_line: 500 operations · 210 acting · 15 human-in-the-loop
+  summary_line: 500 operations · 209 acting · 15 human-in-the-loop
 api_count: 2
 apis:
 - description: FactoryTalk DataMosaix is an Industrial DataOps solution that provides REST API access for industrial data management, contextualization, and analytics. Supports machine-to-machine (M2M) communication
@@ -422,7 +426,7 @@ apis:
   description: The User Accounts API is used to manage user account master data.
   name: Rockwell Automation User Accounts API
   slug: rockwell-automation-user-accounts-api-api
-artifact_total: 95
+artifact_total: 155
 common:
 - group: other
   href: https://artifacts.apis.io/rockwell-automation/capabilities/rockwell-automation-capability-edges.yml
@@ -603,6 +607,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://engage.rockwellautomation.com/termsandconditions
+- group: commercial
+  href: https://artifacts.apis.io/rockwell-automation/terms/rockwell-automation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rockwell-automation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rockwell-automation/eligibility/rockwell-automation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rockwell-automation-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rockwell-automation/data-license/rockwell-automation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rockwell-automation-data-license.yml
 created: '2026-03-21'
 description: Rockwell Automation is a global provider of industrial automation and digital transformation solutions, helping manufacturers boost productivity, sustainability, and agility. The company offers a portfolio of hardware, software, and services including programmable logic controllers (PLCs), industrial networking, motor control, safety systems, and the FactoryTalk software suite for MES, SCADA, historian, remote access, and industrial data management.
 finops:
@@ -615,27 +634,207 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rockwell-automation.png
 json_schemas:
+- name: AccountsPayableInvoiceDto
+  property_count: 48
+  slug: rockwell-automation-accounts-payable-invoice-dto
+- name: AccountsPayableInvoiceReceiptsDto
+  property_count: 1
+  slug: rockwell-automation-accounts-payable-invoice-receipts-dto
+- name: AccountsPayablePaymentDto
+  property_count: 27
+  slug: rockwell-automation-accounts-payable-payment-dto
+- name: AccountsReceivableDepositDto
+  property_count: 20
+  slug: rockwell-automation-accounts-receivable-deposit-dto
+- name: AccountsReceivableInvoiceDto
+  property_count: 47
+  slug: rockwell-automation-accounts-receivable-invoice-dto
+- name: ActivityDto
+  property_count: 38
+  slug: rockwell-automation-activity-dto
+- name: AddAccountsPayableInvoiceDto
+  property_count: 39
+  slug: rockwell-automation-add-accounts-payable-invoice-dto
+- name: AddAccountsReceivableInvoiceDto
+  property_count: 40
+  slug: rockwell-automation-add-accounts-receivable-invoice-dto
+- name: AddActivityRequestDto
+  property_count: 27
+  slug: rockwell-automation-add-activity-request-dto
+- name: AddActivityResponseDto
+  property_count: 28
+  slug: rockwell-automation-add-activity-response-dto
+- name: AddBomComponentDto
+  property_count: 16
+  slug: rockwell-automation-add-bom-component-dto
 - name: AddChecksheetDto
   property_count: 19
   slug: rockwell-automation-add-checksheet-dto
 - name: AddPartSpecificationDto
   property_count: 44
   slug: rockwell-automation-add-part-specification-dto
+- name: ApprovedSupplierDto
+  property_count: 10
+  slug: rockwell-automation-approved-supplier-dto
+- name: ApprovedSupplierEdiDto
+  property_count: 2
+  slug: rockwell-automation-approved-supplier-edi-dto
+- name: ApprovedSupplierMrpDto
+  property_count: 3
+  slug: rockwell-automation-approved-supplier-mrp-dto
+- name: BomComponentDto
+  property_count: 31
+  slug: rockwell-automation-bom-component-dto
+- name: BuildingDto
+  property_count: 16
+  slug: rockwell-automation-building-dto
+- name: ChartOfAccountDto
+  property_count: 9
+  slug: rockwell-automation-chart-of-account-dto
+- name: ContactDTO
+  property_count: 25
+  slug: rockwell-automation-contact-dto
+- name: CreateChartOfAccountDto
+  property_count: 4
+  slug: rockwell-automation-create-chart-of-account-dto
+- name: CreateContactDTO
+  property_count: 21
+  slug: rockwell-automation-create-contact-dto
+- name: CreateCustomerPartDTO
+  property_count: 6
+  slug: rockwell-automation-create-customer-part-dto
+- name: CreateTruckDto
+  property_count: 30
+  slug: rockwell-automation-create-truck-dto
+- name: CustomObjectData
+  property_count: 1
+  slug: rockwell-automation-custom-object-data
+- name: CustomObjectFieldDefinition
+  property_count: 5
+  slug: rockwell-automation-custom-object-field-definition
+- name: CustomObjectRecord
+  property_count: 5
+  slug: rockwell-automation-custom-object-record
+- name: CustomObject
+  property_count: 1
+  slug: rockwell-automation-custom-object
+- name: CustomObjectSearchBody
+  property_count: 6
+  slug: rockwell-automation-custom-object-search-body
+- name: CustomerPartDTO
+  property_count: 8
+  slug: rockwell-automation-customer-part-dto
+- name: Either
+  property_count: 0
+  slug: rockwell-automation-either
+- name: FieldDefinition
+  property_count: 6
+  slug: rockwell-automation-field-definition
+- name: FieldType
+  property_count: 3
+  slug: rockwell-automation-field-type
+- name: FieldValuesSearchBody
+  property_count: 6
+  slug: rockwell-automation-field-values-search-body
+- name: GetChecksheetTypeResponseDto
+  property_count: 12
+  slug: rockwell-automation-get-checksheet-type-response-dto
+- name: GetControlPlanLineResponseDto
+  property_count: 31
+  slug: rockwell-automation-get-control-plan-line-response-dto
+- name: GetControlPlanResponseDto
+  property_count: 16
+  slug: rockwell-automation-get-control-plan-response-dto
+- name: GetControlPlanTypeResponseDto
+  property_count: 3
+  slug: rockwell-automation-get-control-plan-type-response-dto
+- name: GetDeviationResponseDto
+  property_count: 22
+  slug: rockwell-automation-get-deviation-response-dto
+- name: GetDeviationStatusResponseDto
+  property_count: 7
+  slug: rockwell-automation-get-deviation-status-response-dto
+- name: ListActivitiesResponseDto
+  property_count: 33
+  slug: rockwell-automation-list-activities-response-dto
 - name: Rockwell Automation Plex Customer Order
   property_count: 11
   slug: rockwell-automation-plex-order
+- name: PriceDto
+  property_count: 11
+  slug: rockwell-automation-price-dto
+- name: ProcessGroupResponseDto
+  property_count: 16
+  slug: rockwell-automation-process-group-response-dto
 - name: ProcessSpecificationDto
   property_count: 17
   slug: rockwell-automation-process-specification-dto
+- name: ProcessStepResponseDto
+  property_count: 19
+  slug: rockwell-automation-process-step-response-dto
+- name: ProcessStepValidateComponentResponseDto
+  property_count: 16
+  slug: rockwell-automation-process-step-validate-component-response-dto
+- name: ProcessStepsReportResponseDto
+  property_count: 20
+  slug: rockwell-automation-process-steps-report-response-dto
 - name: ShipperDto
   property_count: 48
   slug: rockwell-automation-shipper-dto
 - name: SpecificationDto
   property_count: 46
   slug: rockwell-automation-specification-dto
+- name: StandardObjectInstance
+  property_count: 2
+  slug: rockwell-automation-standard-object-instance
+- name: StandardObjectRecord
+  property_count: 3
+  slug: rockwell-automation-standard-object-record
+- name: StandardObject
+  property_count: 4
+  slug: rockwell-automation-standard-object
+- name: SyncChartOfAccountDto
+  property_count: 4
+  slug: rockwell-automation-sync-chart-of-account-dto
+- name: SyncContactDTO
+  property_count: 21
+  slug: rockwell-automation-sync-contact-dto
 - name: SyncCustomerDTO
   property_count: 87
   slug: rockwell-automation-sync-customer-dto
+- name: SyncCustomerPartDTO
+  property_count: 6
+  slug: rockwell-automation-sync-customer-part-dto
+- name: TruckDto
+  property_count: 40
+  slug: rockwell-automation-truck-dto
+- name: UpdateAccountsPayableInvoiceDto
+  property_count: 40
+  slug: rockwell-automation-update-accounts-payable-invoice-dto
+- name: UpdateAccountsReceivableInvoiceDto
+  property_count: 33
+  slug: rockwell-automation-update-accounts-receivable-invoice-dto
+- name: UpdateActivityRequestDto
+  property_count: 27
+  slug: rockwell-automation-update-activity-request-dto
+- name: UpdateActivityResponseDto
+  property_count: 28
+  slug: rockwell-automation-update-activity-response-dto
+- name: UpdateBomComponentDto
+  property_count: 14
+  slug: rockwell-automation-update-bom-component-dto
+- name: UpdateChartOfAccountDto
+  property_count: 3
+  slug: rockwell-automation-update-chart-of-account-dto
+- name: UpdateContactDTO
+  property_count: 21
+  slug: rockwell-automation-update-contact-dto
+- name: UpdateCustomerPartDTO
+  property_count: 4
+  slug: rockwell-automation-update-customer-part-dto
+- name: UpdateTruckDto
+  property_count: 27
+  slug: rockwell-automation-update-truck-dto
 json_structures:
 - name: Rockwell Automation Plex Structure
   property_count: 0
@@ -650,13 +849,13 @@ modified: '2026-10-20'
 name: Rockwell Automation
 nav: Providers
 network: true
-overview: 'Rockwell Automation publishes 76 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts Payable Invoices API, Accounts Payable Payments API, Accounts Receivable Deposits API, and 73 more. Tagged areas include Industrial Automation, Manufacturing, PLC, SCADA, and Industrial IoT.
+overview: 'Rockwell Automation publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 76 APIs, including Accounts Payable Invoices API, Accounts Payable Payments API, Accounts Receivable Deposits API, and 73 more. Tagged areas include Industrial Automation, Manufacturing, PLC, SCADA, and Industrial IoT.
 
 
   The Rockwell Automation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Rockwell Automation''s developer surface includes sandbox, authentication, documentation, developer portal, support, engineering blog, and 32 more developer resources.'
+  Rockwell Automation''s developer surface includes sandbox, authentication, documentation, developer portal, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: Rockwell Automation Plans Pricing
   plan_count: 0
@@ -677,7 +876,7 @@ press:
 - date: ''
   title: Press Releases & News
   url: https://www.rockwellautomation.com/en-us/company/investor-relations/news.html
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Rockwell Automation Rate Limits
@@ -707,24 +906,41 @@ rules:
     warn: 2
   slug: rockwell-automation-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.81
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 62.9
-    developer_ergonomics: 50.6
-    discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 51.2
+    contract_quality: 71.2
+    developer_ergonomics: 63.7
+    discoverability: 83.9
+    operational_transparency: 33.3
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -741,8 +957,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

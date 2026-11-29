@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Utilityhouse Xyz Agentic Access
+  name: utilityhouse-xyz Agentic Access
   operation_count: 7
   slug: utilityhouse-xyz-agentic-access
   summary_line: 7 operations · 5 acting
@@ -63,6 +67,11 @@ apis:
   slug: utilityhouse-xyz-wp-updates-api
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/utilityhouse-xyz/mcp/utilityhouse-xyz-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/utilityhouse-xyz-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/utilityhouse-xyz/agentic-access/utilityhouse-xyz-agentic-access.yml
   title: ''
@@ -150,6 +159,21 @@ common:
   title: ''
   type: Contact
   url: https://utilityhouse.xyz/company/contact
+- group: commercial
+  href: https://artifacts.apis.io/utilityhouse-xyz/terms/utilityhouse-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/utilityhouse-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/utilityhouse-xyz/privacy/utilityhouse-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/utilityhouse-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/utilityhouse-xyz/eligibility/utilityhouse-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/utilityhouse-xyz-eligibility.yml
 created: '2026-10-29'
 description: UtilityHouse is an independent personal software project founded by Jeonguk Shin in Seoul, South Korea, on July 1, 2026. It builds focused tools for grant research, WordPress operations, and WooCommerce release readiness, providing clear evidence and bounded decision support. The project emphasizes transparency, evidence‑based workflows, and leaving final decisions to users.
 layout: provider
@@ -157,14 +181,14 @@ modified: '2026-10-29'
 name: utilityhouse-xyz
 nav: Providers
 network: true
-overview: 'utilityhouse-xyz publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Grants API, Woo API, and Wp Updates API. Tagged areas include Company, Software, Grants, WordPress, and WooCommerce.
+overview: 'utilityhouse-xyz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Grants API, Woo API, and Wp Updates API. Tagged areas include Company, Software, Grants, WordPress, and WooCommerce.
 
 
   The utilityhouse-xyz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  utilityhouse-xyz''s developer surface includes support, signup flow, documentation, and 16 more developer resources.'
-random_paper: 16
+  utilityhouse-xyz''s developer surface includes support, signup flow, documentation, and 20 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -179,30 +203,47 @@ rules:
     warn: 1
   slug: utilityhouse-xyz-rules
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.11
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 39.8
-    developer_ergonomics: 8.9
-    discoverability: 69.6
-    operational_transparency: 5.3
+    contract_quality: 43.3
+    developer_ergonomics: 16.1
+    discoverability: 81.7
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.3
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -211,24 +252,24 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/utilityhouse-xyz/utilityhouse-xyz-2026-11-03T145549.png
 security:
 - kind: domain-security
-  name: Utilityhouse Xyz Domain Security
+  name: utilityhouse-xyz Domain Security
   slug: utilityhouse-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

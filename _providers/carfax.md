@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'Converts a license plate number and state into a VIN with full vehicle decode (year, make, model, trim). Each QuickVIN lookup includes access to a CARFAX Vehicle History Report. Available to lenders, '
@@ -114,7 +118,7 @@ description: CARFAX is a vehicle history reporting company that provides VIN-bas
 finops:
 - has_sources: false
   method: generated
-  name: Carfax Finops
+  name: CARFAX Finops
   primary_unit: ''
   service_category: ''
   slug: carfax-finops
@@ -130,17 +134,28 @@ overview: 'CARFAX is listed with 5 APIs on the [APIs.io](https://apis.io/) netwo
 
   CARFAX''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Carfax Plans Pricing
+- name: CARFAX Plans Pricing
   plan_count: 6
   slug: carfax-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Carfax Rate Limits
+  name: CARFAX Rate Limits
   slug: carfax-rate-limits
 score:
   band: emerging
-  composite: 20.0
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.49
+      facet: regulatory
+      mean: 16.6
+      score: 0.0
+      weight: 0.15
+    base: 21.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.36
   coverage:
     artifact_dirs: 8
     catalog_earned: 40.0
@@ -150,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 11.9
     discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 20.0
+    operational_transparency: 23.8
+  previous_composite: 19.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +189,7 @@ score:
 screenshot: https://apis.io/screenshots/carfax/carfax-2026-06-20T173958.png
 security:
 - kind: domain-security
-  name: Carfax Domain Security
+  name: CARFAX Domain Security
   slug: carfax-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: carfax

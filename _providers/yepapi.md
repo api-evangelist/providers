@@ -18,26 +18,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://api.yepapi.com
@@ -166,6 +170,21 @@ common:
   title: ''
   type: Documentation
   url: https://docs.yepapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/yepapi/terms/yepapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yepapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yepapi/privacy/yepapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yepapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yepapi/eligibility/yepapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yepapi-eligibility.yml
 created: '2026-10-08'
 description: YepAPI provides a unified API gateway that aggregates and resells a wide range of data services, including SEO and SERP analytics, web scraping, and access to over 180 third‑party AI models such as OpenAI, Claude, and Gemini through a single OpenAI‑compatible endpoint. The platform offers endpoints for keyword research, backlink analysis, real‑time search results, social media data from TikTok and Instagram (via scraping), YouTube analytics, and AI‑driven content extraction. Customers can obtain data on a per‑call basis with no subscription tiers, making it suitable for marketers, developers, and AI agents seeking comprehensive web and AI data without managing multiple vendor integrations.
 image: https://www.yepapi.com/api/og?title=YepAPI+-+Unified+API+gateway+for+vibe+coders.&description=Web+scraping%2C+SEO+data%2C+SERP+results%2C+AI+models+%E2%80%94+130%2B+API+endpoints+under+one+key.+Pay+per+call+from+%240.01.+No+monthly+fees.
@@ -204,8 +223,8 @@ overview: 'YepAPI is listed with 5 APIs on the [APIs.io](https://apis.io/) netwo
   The YepAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  YepAPI''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, API reference, documentation, and 15 more developer resources.'
-random_paper: 0
+  YepAPI''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, API reference, documentation, and 18 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -220,24 +239,41 @@ rules:
     warn: 1
   slug: yepapi-rules
 score:
-  band: thin
-  composite: 27.9
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 17.9
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.64
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 24.0
-    developer_ergonomics: 27.4
-    discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 37.7
+    contract_quality: 27.0
+    developer_ergonomics: 42.9
+    discoverability: 89.3
+    operational_transparency: 23.8
+  previous_composite: 39.6
   provenance:
     conformance: derived
     contracts:
@@ -251,21 +287,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/yepapi/yepapi-2026-11-03T150348.png
 security:
 - kind: authentication
-  name: Yepapi Authentication
+  name: YepAPI Authentication
   slug: yepapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Yepapi Domain Security
+  name: YepAPI Domain Security
   slug: yepapi-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: yepapi

@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -161,6 +165,16 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/aserto-dev/topaz
+- group: commercial
+  href: https://artifacts.apis.io/topaz/terms/topaz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/topaz-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/topaz/data-license/topaz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/topaz-data-license.yml
 created: '2026-07-11'
 description: Topaz is an open-source (Apache-2.0) authorizer for fine-grained, policy-based, real-time access control for applications and APIs, maintained by Aserto (github.com/aserto-dev/topaz). It combines the Open Policy Agent (OPA) decision engine with a built-in Zanzibar-style relationship directory, so you can express authorization as policy-as-code and model RBAC, ReBAC, and ABAC over an object graph of users, groups, resources, and relations. Topaz is self-hosted - you run the authorizer yourself (Docker or binary) and it exposes gRPC plus REST (gRPC-gateway) APIs from your own instance. The Authorizer API answers decisions (is, decisiontree, query); the Directory API reads and writes objects, relations, and permission checks; and a local web Console ships alongside. Aserto is the commercial hosted control plane built on Topaz for centrally managing policies, data, and decision logs across many deployed authorizers.
 finops:
@@ -177,18 +191,18 @@ modified: '2026-07-11'
 name: Topaz
 nav: Providers
 network: true
-overview: 'Topaz publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorizer API, Directory Checks API, Directory Objects API, and 2 more. Tagged areas include Access Control, Authorization, Fine-Grained Authorization, Open Source, and RBAC.
+overview: 'Topaz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authorizer API, Directory Checks API, Directory Objects API, and 2 more. Tagged areas include Access Control, Authorization, Fine-Grained Authorization, Open Source, and RBAC.
 
 
   The Topaz catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Topaz''s developer surface includes documentation and 15 more developer resources.'
+  Topaz''s developer surface includes documentation and 17 more developer resources.'
 plans:
 - name: Topaz Plans Pricing
   plan_count: 2
   slug: topaz-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Topaz Rate Limits
@@ -208,9 +222,31 @@ rules:
   slug: topaz-rules
 score:
   band: thin
-  composite: 33.3
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 6.97
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.17
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -218,16 +254,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 45.7
+    contract_quality: 50.4
     developer_ergonomics: 17.9
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 33.3
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     contracts:
@@ -241,8 +277,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 52.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Hedgespecialty Com Agentic Access
+  name: Hedge Agentic Access
   operation_count: 75
   slug: hedgespecialty-com-agentic-access
   summary_line: 75 operations · 29 acting
@@ -116,12 +120,22 @@ apis:
   description: The Webhooks API from Hedge — 0 operation(s) for webhooks.
   name: Hedge Webhooks API
   slug: hedgespecialty-com-webhooks-api
-artifact_total: 32
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Hedgespecialty Com Webhooks
   slug: hedgespecialty-com-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/hedgespecialty-com/capabilities/hedgespecialty-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hedgespecialty-com-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/hedgespecialty-com/mcp/hedgespecialty-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/hedgespecialty-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/hedgespecialty-com/agentic-access/hedgespecialty-com-agentic-access.yml
   title: ''
@@ -269,6 +283,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.hedgespecialty.com/legal-privacy
+- group: commercial
+  href: https://artifacts.apis.io/hedgespecialty-com/terms/hedgespecialty-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hedgespecialty-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hedgespecialty-com/privacy/hedgespecialty-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hedgespecialty-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hedgespecialty-com/eligibility/hedgespecialty-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hedgespecialty-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hedgespecialty-com/ai-preferences/hedgespecialty-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hedgespecialty-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hedgespecialty-com/data-license/hedgespecialty-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hedgespecialty-com-data-license.yml
 created: '2026-10-29'
 description: Hedge Specialty provides wholesale insurance solutions for retail brokers, focusing on hard-to-place commercial risks. The platform offers structured intake, broker support, and a guided submission process, enabling agents to submit accounts for market review without initial login. Hedge streamlines specialty coverage placement, offering tools for agents and software integrations, and aims to simplify complex risk underwriting for the insurance market.
 image: https://www.hedgespecialty.com/og-image.png
@@ -276,6 +315,15 @@ json_schemas:
 - name: ApplicationSection
   property_count: 30
   slug: hedgespecialty-com-application-section
+- name: BindRequestCreate
+  property_count: 4
+  slug: hedgespecialty-com-bind-request-create
+- name: BindRequestRead
+  property_count: 13
+  slug: hedgespecialty-com-bind-request-read
+- name: BindRequestSubmit
+  property_count: 2
+  slug: hedgespecialty-com-bind-request-submit
 - name: CatalogResult
   property_count: 5
   slug: hedgespecialty-com-catalog-result
@@ -301,14 +349,14 @@ modified: '2026-10-29'
 name: Hedge
 nav: Providers
 network: true
-overview: 'Hedge publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Appetite API, Auth API, and 10 more. Tagged areas include Company, Insurance, Wholesale, Brokerage, and Specialty.
+overview: 'Hedge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Appetite API, Auth API, and 10 more. Tagged areas include Company, Insurance, Wholesale, Brokerage, and Specialty.
 
 
   The Hedge catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Hedge''s developer surface includes authentication, getting-started guide, documentation, support, and 27 more developer resources.'
-random_paper: 23
+  Hedge''s developer surface includes authentication, getting-started guide, documentation, support, and 34 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -323,29 +371,46 @@ rules:
     warn: 1
   slug: hedgespecialty-com-rules
 scopes:
-- name: Hedgespecialty Com Scopes
+- name: Hedge Scopes
   scope_count: 2
   slug: hedgespecialty-com-scopes
   summary_line: 2 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 40.9
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.83
+      facet: regulatory
+      mean: 16.6
+      score: 42.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.74
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 69.7
-    developer_ergonomics: 31.5
-    discoverability: 74.1
-    operational_transparency: 18.4
-  previous_composite: 47.2
+    contract_quality: 71.5
+    developer_ergonomics: 49.4
+    discoverability: 86.7
+    operational_transparency: 16.7
+  previous_composite: 50.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,32 +419,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 13
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 38.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 42.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/hedgespecialty-com/hedgespecialty-com-2026-11-03T133324.png
 security:
 - kind: authentication
-  name: Hedgespecialty Com Authentication
+  name: Hedge Authentication
   slug: hedgespecialty-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hedgespecialty Com Domain Security
+  name: Hedge Domain Security
   slug: hedgespecialty-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hedgespecialty Com Vulnerability Disclosure
+  name: Hedge Vulnerability Disclosure
   slug: hedgespecialty-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

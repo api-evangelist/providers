@@ -18,18 +18,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 79
+  human_in_the_loop: 3
+  name: Cisco Umbrella Agentic Access
+  operation_count: 256
+  slug: cisco-umbrella-agentic-access
+  summary_line: 256 operations · 79 acting · 3 human-in-the-loop
 api_count: 52
 apis:
 - baseURL: https://api.umbrella.com/admin/v2
@@ -468,8 +479,53 @@ apis:
   description: The WHOIS Information for a Domain API from Cisco Umbrella — 6 operation(s) for whois information for a domain.
   name: Cisco Umbrella WHOIS Information for a Domain API
   slug: cisco-umbrella-whois-information-for-a-domain-api
-artifact_total: 99
+artifact_total: 232
 common:
+- group: agent
+  href: https://artifacts.apis.io/cisco-umbrella/agentic-access/cisco-umbrella-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/cisco-umbrella-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-umbrella/finops/cisco-umbrella-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/cisco-umbrella-finops.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-umbrella/rules/cisco-umbrella-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-umbrella-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-umbrella/json-ld/cisco-umbrella-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-umbrella-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-umbrella/vocabulary/cisco-umbrella-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-umbrella-vocabulary.yml
+- group: auth
+  href: https://artifacts.apis.io/cisco-umbrella/security/cisco-umbrella-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/cisco-umbrella-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-umbrella/hosts/cisco-umbrella-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-umbrella-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/cisco-umbrella/integrations/cisco-umbrella-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/cisco-umbrella-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-umbrella/vendors/cisco-umbrella-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-umbrella-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -785,6 +841,11 @@ common:
   title: ''
   type: PostmanCollection
   url: https://github.com/CiscoDevNet/cloud-security/tree/master/Umbrella/PostmanExamples
+- group: other
+  href: https://artifacts.apis.io/cisco-umbrella/privacy/cisco-umbrella-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-umbrella-privacy-policy.yml
 created: '2026-08-19'
 description: 'Cisco Umbrella, built on the OpenDNS platform Cisco acquired in 2015 and now sold within Cisco Secure Access, is Cisco''s cloud-delivered security service: DNS-layer security, secure web gateway, cloud-delivered firewall, CASB (Cisco Cloudlock) and remote browser isolation. Cisco publishes a full OAuth 2.0 client-credentials REST API at api.umbrella.com, split into five scopes — admin, auth, deployments, investigate, policies and reports — and documents it under the Cloud Security section of Cisco DevNet, where 26 first-party OpenAPI 3.0 documents covering 256 operations are published for download. The surface spans key and user administration, MSP/provider consoles, network and tunnel deployment, roaming computers and virtual appliances, destination and application lists, DNS/web/firewall reporting, app discovery, and the Umbrella Investigate threat-intelligence API.'
 finops:
@@ -796,23 +857,422 @@ finops:
   slug: cisco-umbrella-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cisco-umbrella.png
+json_schemas:
+- name: AccessRequest
+  property_count: 7
+  slug: cisco-umbrella-access-request
+- name: AccessScope
+  property_count: 5
+  slug: cisco-umbrella-access-scope
+- name: ActivitiesCollection
+  property_count: 13
+  slug: cisco-umbrella-activities-collection
+- name: ActivityAMPRetro
+  property_count: 7
+  slug: cisco-umbrella-activity-ampretro
+- name: ActivityDns
+  property_count: 17
+  slug: cisco-umbrella-activity-dns
+- name: ActivityFirewall
+  property_count: 17
+  slug: cisco-umbrella-activity-firewall
+- name: ActivityIntrusion
+  property_count: 16
+  slug: cisco-umbrella-activity-intrusion
+- name: ActivityProxy
+  property_count: 40
+  slug: cisco-umbrella-activity-proxy
+- name: ApplicationAttributeCategoryList
+  property_count: 1
+  slug: cisco-umbrella-application-attribute-category-list
+- name: ApplicationCategoryList
+  property_count: 1
+  slug: cisco-umbrella-application-category-list
+- name: ApplicationListRequest
+  property_count: 4
+  slug: cisco-umbrella-application-list-request
+- name: ApplicationList
+  property_count: 6
+  slug: cisco-umbrella-application-list
+- name: ApplicationListWithInfo
+  property_count: 4
+  slug: cisco-umbrella-application-list-with-info
+- name: ApplicationLists
+  property_count: 2
+  slug: cisco-umbrella-application-lists
+- name: ApplicationObject
+  property_count: 15
+  slug: cisco-umbrella-application-object
+- name: ApplicationRisk
+  property_count: 9
+  slug: cisco-umbrella-application-risk
+- name: ApplicationUsageResponse
+  property_count: 0
+  slug: cisco-umbrella-application-usage-response
+- name: ApplicationsWithCategories
+  property_count: 2
+  slug: cisco-umbrella-applications-with-categories
+- name: AppsCollection
+  property_count: 7
+  slug: cisco-umbrella-apps-collection
+- name: BandwidthbyHour
+  property_count: 5
+  slug: cisco-umbrella-bandwidthby-hour
+- name: BulkLabelApplications
+  property_count: 2
+  slug: cisco-umbrella-bulk-label-applications
+- name: CategoryByHour
+  property_count: 4
+  slug: cisco-umbrella-category-by-hour
+- name: CategoryWithLegacyId
+  property_count: 6
+  slug: cisco-umbrella-category-with-legacy-id
+- name: CreateContact
+  property_count: 15
+  slug: cisco-umbrella-create-contact
+- name: customerName
+  property_count: 0
+  slug: cisco-umbrella-customer-name
+- name: Customer
+  property_count: 3
+  slug: cisco-umbrella-customer
+- name: DeploymentStatus
+  property_count: 3
+  slug: cisco-umbrella-deployment-status
+- name: DestinationCreateObject
+  property_count: 2
+  slug: cisco-umbrella-destination-create-object
+- name: DestinationIdsList
+  property_count: 0
+  slug: cisco-umbrella-destination-ids-list
+- name: DestinationListCreate
+  property_count: 5
+  slug: cisco-umbrella-destination-list-create
+- name: DestinationListDelete
+  property_count: 2
+  slug: cisco-umbrella-destination-list-delete
+- name: DestinationListPatch
+  property_count: 1
+  slug: cisco-umbrella-destination-list-patch
+- name: DestinationListResponse
+  property_count: 2
+  slug: cisco-umbrella-destination-list-response
+- name: deviceInformation
+  property_count: 6
+  slug: cisco-umbrella-device-information
+- name: DomainCategorization
+  property_count: 3
+  slug: cisco-umbrella-domain-categorization
+- name: DownloadReport
+  property_count: 28
+  slug: cisco-umbrella-download-report
+- name: EntitiesCollection
+  property_count: 15
+  slug: cisco-umbrella-entities-collection
+- name: GetCname
+  property_count: 3
+  slug: cisco-umbrella-get-cname
+- name: GetContact
+  property_count: 21
+  slug: cisco-umbrella-get-contact
+- name: GetCustomer
+  property_count: 32
+  slug: cisco-umbrella-get-customer
+- name: Grids
+  property_count: 0
+  slug: cisco-umbrella-grids
+- name: IdentityDistribution
+  property_count: 4
+  slug: cisco-umbrella-identity-distribution
+- name: Identity
+  property_count: 4
+  slug: cisco-umbrella-identity
+- name: IncidentAggregates
+  property_count: 3
+  slug: cisco-umbrella-incident-aggregates
+- name: IncidentEntity
+  property_count: 2
+  slug: cisco-umbrella-incident-entity
+- name: IncidentsCollection
+  property_count: 10
+  slug: cisco-umbrella-incidents-collection
+- name: InternalDomainObject
+  property_count: 8
+  slug: cisco-umbrella-internal-domain-object
+- name: InternalNetworkObject
+  property_count: 12
+  slug: cisco-umbrella-internal-network-object
+- name: IPCollection
+  property_count: 8
+  slug: cisco-umbrella-ipcollection
+- name: KeyRotation
+  property_count: 4
+  slug: cisco-umbrella-key-rotation
+- name: keys
+  property_count: 4
+  slug: cisco-umbrella-keys
+- name: limit
+  property_count: 0
+  slug: cisco-umbrella-limit
+- name: ListSWGDeviceSettings
+  property_count: 0
+  slug: cisco-umbrella-list-swgdevice-settings
+- name: Logo
+  property_count: 9
+  slug: cisco-umbrella-logo
+- name: MatchRecord
+  property_count: 4
+  slug: cisco-umbrella-match-record
+- name: Meta
+  property_count: 0
+  slug: cisco-umbrella-meta
+- name: modifiedAt
+  property_count: 0
+  slug: cisco-umbrella-modified-at
+- name: moreDataAvailable
+  property_count: 0
+  slug: cisco-umbrella-more-data-available
+- name: name
+  property_count: 0
+  slug: cisco-umbrella-name
+- name: networkCIDRs
+  property_count: 0
+  slug: cisco-umbrella-network-cidrs
+- name: NetworkDeviceCreate
+  property_count: 5
+  slug: cisco-umbrella-network-device-create
+- name: NetworkDeviceEntity
+  property_count: 7
+  slug: cisco-umbrella-network-device-entity
+- name: NetworkDevicePatch
+  property_count: 1
+  slug: cisco-umbrella-network-device-patch
+- name: NetworkObject
+  property_count: 8
+  slug: cisco-umbrella-network-object
+- name: offset
+  property_count: 0
+  slug: cisco-umbrella-offset
+- name: OrgInfo
+  property_count: 3
+  slug: cisco-umbrella-org-info
+- name: OrgInformation
+  property_count: 13
+  slug: cisco-umbrella-org-information
+- name: OrganizationDeploymentStatus
+  property_count: 2
+  slug: cisco-umbrella-organization-deployment-status
+- name: OriginId
+  property_count: 0
+  slug: cisco-umbrella-origin-id
+- name: PaginatedDestinationListsResponse
+  property_count: 3
+  slug: cisco-umbrella-paginated-destination-lists-response
+- name: PaginatedDestinationObjectResponse
+  property_count: 3
+  slug: cisco-umbrella-paginated-destination-object-response
+- name: PoliciesCollection
+  property_count: 7
+  slug: cisco-umbrella-policies-collection
+- name: PolicyList
+  property_count: 0
+  slug: cisco-umbrella-policy-list
+- name: PolicyObject
+  property_count: 10
+  slug: cisco-umbrella-policy-object
+- name: prefixLength
+  property_count: 0
+  slug: cisco-umbrella-prefix-length
+- name: ProtocolIdentityList
+  property_count: 1
+  slug: cisco-umbrella-protocol-identity-list
+- name: ProtocolList
+  property_count: 1
+  slug: cisco-umbrella-protocol-list
+- name: ProtocolObject
+  property_count: 8
+  slug: cisco-umbrella-protocol-object
+- name: ProviderCategoryRequestsByOrganization
+  property_count: 2
+  slug: cisco-umbrella-provider-category-requests-by-organization
+- name: ProviderRequestsbyDestination
+  property_count: 3
+  slug: cisco-umbrella-provider-requestsby-destination
+- name: ProvidersConsole
+  property_count: 7
+  slug: cisco-umbrella-providers-console
+- name: Records
+  property_count: 0
+  slug: cisco-umbrella-records
+- name: RegisteredSWGDeviceSettings
+  property_count: 5
+  slug: cisco-umbrella-registered-swgdevice-settings
+- name: requests
+  property_count: 4
+  slug: cisco-umbrella-requests
+- name: RequestsbyCategory
+  property_count: 2
+  slug: cisco-umbrella-requestsby-category
+- name: RequestsbyHour
+  property_count: 5
+  slug: cisco-umbrella-requestsby-hour
+- name: RequestsbyOrganization
+  property_count: 2
+  slug: cisco-umbrella-requestsby-organization
+- name: responses
+  property_count: 4
+  slug: cisco-umbrella-responses
+- name: RiskScore
+  property_count: 2
+  slug: cisco-umbrella-risk-score
+- name: RoamingComputerObject
+  property_count: 15
+  slug: cisco-umbrella-roaming-computer-object
+- name: RoleObject
+  property_count: 3
+  slug: cisco-umbrella-role-object
+- name: SampleHashBehaviors
+  property_count: 5
+  slug: cisco-umbrella-sample-hash-behaviors
+- name: SampleHashConnections
+  property_count: 5
+  slug: cisco-umbrella-sample-hash-connections
+- name: SampleHashSamples
+  property_count: 6
+  slug: cisco-umbrella-sample-hash-samples
+- name: Sample
+  property_count: 10
+  slug: cisco-umbrella-sample
+- name: seats
+  property_count: 0
+  slug: cisco-umbrella-seats
+- name: SecurityReportsRequest
+  property_count: 3
+  slug: cisco-umbrella-security-reports-request
+- name: serviceType
+  property_count: 0
+  slug: cisco-umbrella-service-type
+- name: SignatureListSummary
+  property_count: 3
+  slug: cisco-umbrella-signature-list-summary
+- name: SiteObject
+  property_count: 9
+  slug: cisco-umbrella-site-object
+- name: Subdomains
+  property_count: 0
+  slug: cisco-umbrella-subdomains
+- name: summary
+  property_count: 1
+  slug: cisco-umbrella-summary
+- name: SummaryWithCategory
+  property_count: 2
+  slug: cisco-umbrella-summary-with-category
+- name: SummaryWithDestination
+  property_count: 2
+  slug: cisco-umbrella-summary-with-destination
+- name: tagInformation
+  property_count: 6
+  slug: cisco-umbrella-tag-information
+- name: taggedDeviceInformation
+  property_count: 3
+  slug: cisco-umbrella-tagged-device-information
+- name: ThreatName
+  property_count: 2
+  slug: cisco-umbrella-threat-name
+- name: ThreatType
+  property_count: 2
+  slug: cisco-umbrella-threat-type
+- name: TimelineItem
+  property_count: 4
+  slug: cisco-umbrella-timeline-item
+- name: Token
+  property_count: 3
+  slug: cisco-umbrella-token
+- name: TopCategory
+  property_count: 4
+  slug: cisco-umbrella-top-category
+- name: TopDestination
+  property_count: 7
+  slug: cisco-umbrella-top-destination
+- name: TopDnsQueryType
+  property_count: 2
+  slug: cisco-umbrella-top-dns-query-type
+- name: TopEventType
+  property_count: 2
+  slug: cisco-umbrella-top-event-type
+- name: TopFile
+  property_count: 6
+  slug: cisco-umbrella-top-file
+- name: TopIdentity
+  property_count: 5
+  slug: cisco-umbrella-top-identity
+- name: TopIP
+  property_count: 2
+  slug: cisco-umbrella-top-ip
+- name: TopThreatTypes
+  property_count: 3
+  slug: cisco-umbrella-top-threat-types
+- name: TopThreats
+  property_count: 3
+  slug: cisco-umbrella-top-threats
+- name: TopURL
+  property_count: 4
+  slug: cisco-umbrella-top-url
+- name: TotalRequest
+  property_count: 1
+  slug: cisco-umbrella-total-request
+- name: totalresults
+  property_count: 0
+  slug: cisco-umbrella-totalresults
+- name: TunnelResourceObject
+  property_count: 11
+  slug: cisco-umbrella-tunnel-resource-object
+- name: TunnelResourceObjectWithSecret
+  property_count: 11
+  slug: cisco-umbrella-tunnel-resource-object-with-secret
+- name: TunnelResourceObjectWithState
+  property_count: 11
+  slug: cisco-umbrella-tunnel-resource-object-with-state
+- name: TunnelStateInformation
+  property_count: 15
+  slug: cisco-umbrella-tunnel-state-information
+- name: UserObject
+  property_count: 10
+  slug: cisco-umbrella-user-object
+- name: value
+  property_count: 0
+  slug: cisco-umbrella-value
+- name: VirtualApplianceObject
+  property_count: 11
+  slug: cisco-umbrella-virtual-appliance-object
+- name: WhoisDomain
+  property_count: 73
+  slug: cisco-umbrella-whois-domain
+- name: WhoisEmailsAndNameservers
+  property_count: 2
+  slug: cisco-umbrella-whois-emails-and-nameservers
+jsonld:
+- class_count: 120
+  name: Cisco Umbrella Context
+  property_count: 306
+  slug: cisco-umbrella-context
 layout: provider
 modified: '2026-08-19'
 name: Cisco Umbrella
 nav: Providers
 network: true
-overview: 'Cisco Umbrella publishes 85 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Activity API, API Keys API, and 82 more. Tagged areas include Security, DNS, Secure Web Gateway, Cloud Security, and Zero Trust.
+overview: 'Cisco Umbrella publishes 52 API contracts, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including Activities API, Activity API, API Keys API, and 82 more. Tagged areas include Security, DNS, Secure Web Gateway, Cloud Security, and Zero Trust.
 
 
-  The Cisco Umbrella catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Cisco Umbrella catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cisco Umbrella''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 60 more developer resources.'
+  Cisco Umbrella''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 70 more developer resources.'
 plans:
 - name: Cisco Umbrella Plans Pricing
   plan_count: 0
   slug: cisco-umbrella-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 17
   name: Cisco Umbrella Rate Limits
@@ -836,25 +1296,43 @@ scopes:
   slug: cisco-umbrella-scopes
   summary_line: 61 scopes
 score:
-  band: strong
-  composite: 65.7
+  band: exemplar
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.81
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 56.5
+    artifact_dirs: 41
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 4.1
   facets:
-    access_clarity: 60.5
-    contract_governance: 18.2
-    contract_quality: 61.7
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 82.0
     developer_ergonomics: 70.8
-    discoverability: 71.4
-    operational_transparency: 84.2
-  previous_composite: 64.3
+    discoverability: 78.6
+    operational_transparency: 78.6
+  previous_composite: 65.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
@@ -869,8 +1347,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

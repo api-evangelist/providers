@@ -1,44 +1,59 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.1
-  scored_at: '2026-11-06'
-api_count: 17
+  score: 26.9
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 47
+  human_in_the_loop: 0
+  name: Oracle Planning Agentic Access
+  operation_count: 96
+  slug: oracle-planning-agentic-access
+  summary_line: 96 operations · 47 acting
+api_count: 3
 apis:
 - description: RESTful API for Oracle Planning and Budgeting Cloud Service providing access to planning applications, data, and metadata. Use the Planning REST APIs to manage and execute jobs, work with members, app
   name: Oracle Planning REST API
@@ -67,9 +82,6 @@ apis:
 - description: REST API for Oracle Tax Reporting Cloud Service. Provides endpoints for retrieving the REST API version, importing supplementation data, copying data, clearing data, and deploying form templates for t
   name: Oracle Tax Reporting REST API
   slug: oracle-tax-reporting-rest-api
-- description: REST API for Oracle Narrative Reporting Cloud Service. Provides endpoints for managing report artifacts, bursting definitions, files, and jobs. Allows downloading files, uploading temporary files, sta
-  name: Oracle Narrative Reporting REST API
-  slug: oracle-narrative-reporting-rest-api
 - description: REST API for Oracle Enterprise Profitability and Cost Management Cloud Service. Provides endpoints for model calculation, data operations, and managing profitability models used to compute cost and re
   name: Oracle Enterprise Profitability and Cost Management REST API
   slug: oracle-enterprise-profitability-and-cost-management-rest-api
@@ -79,9 +91,6 @@ apis:
 - description: REST API for Oracle FreeForm Cloud Service. FreeForm provides a flexible EPM application building environment using the same Planning REST APIs for job management, member operations, planning units, s
   name: Oracle FreeForm REST API
   slug: oracle-freeform-rest-api
-- description: REST API for Oracle Enterprise Data Management Cloud Service. Provides endpoints for managing applications, files, jobs, requests, views, dimensions, viewpoints, and system settings. Enables programma
-  name: Oracle Enterprise Data Management REST API
-  slug: oracle-enterprise-data-management-rest-api
 - description: REST API for Oracle EPM Task Manager. Provides endpoints for managing task status, deploying templates, and managing Oracle Integration Cloud connections within the financial close process and other E
   name: Oracle EPM Task Manager REST API
   slug: oracle-epm-task-manager-rest-api
@@ -91,8 +100,195 @@ apis:
 - description: Java-based scripting API for Oracle EPM Cloud that enables Groovy scripts to perform operations against the EPM object model. Allows dynamic generation of calculation scripts at runtime, validation ch
   name: Oracle EPM Groovy Scripting API
   slug: oracle-epm-groovy-scripting-api
-artifact_total: 21
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Applications API from Oracle Planning — 2 operation(s) for applications.
+  name: Oracle Planning Applications API
+  slug: oracle-planning-applications-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Applications/Connections API from Oracle Planning — 3 operation(s) for applications/connections.
+  name: Oracle Planning Applications/Connections API
+  slug: oracle-planning-applications-connections-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Applications/Dimensions API from Oracle Planning — 9 operation(s) for applications/dimensions.
+  name: Oracle Planning Applications/Dimensions API
+  slug: oracle-planning-applications-dimensions-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Applications/Dimensions/Mappings API from Oracle Planning — 4 operation(s) for applications/dimensions/mappings.
+  name: Oracle Planning Applications/Dimensions/Mappings API
+  slug: oracle-planning-applications-dimensions-mappings-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: View and manage the Narrative Reporting Library artifacts.
+  name: Oracle Planning Artifacts API
+  slug: oracle-planning-artifacts-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Audit API from Oracle Planning — 2 operation(s) for audit.
+  name: Oracle Planning Audit API
+  slug: oracle-planning-audit-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: View and manage the Narrative Reporting Books and their content.
+  name: Oracle Planning Books API
+  slug: oracle-planning-books-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: View and manage the Narrative Reporting Bursting Definitions and their content.
+  name: Oracle Planning Bursting Definitions API
+  slug: oracle-planning-bursting-definitions-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Extracts API from Oracle Planning — 2 operation(s) for extracts.
+  name: Oracle Planning Extracts API
+  slug: oracle-planning-extracts-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Global Connections API from Oracle Planning — 3 operation(s) for global connections.
+  name: Oracle Planning Global Connections API
+  slug: oracle-planning-global-connections-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The OIC Integrations API from Oracle Planning — 5 operation(s) for oic integrations.
+  name: Oracle Planning OIC Integrations API
+  slug: oracle-planning-oic-integrations-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Policies API from Oracle Planning — 2 operation(s) for policies.
+  name: Oracle Planning Policies API
+  slug: oracle-planning-policies-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: View and manage the Narrative Reporting Report Packages and their content.
+  name: Oracle Planning Report Packages API
+  slug: oracle-planning-report-packages-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: View and manage the Narrative Reporting Report Snapshots and their content.
+  name: Oracle Planning Report Snapshots API
+  slug: oracle-planning-report-snapshots-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: View and manage the Narrative Reporting Reports and their content.
+  name: Oracle Planning Reports API
+  slug: oracle-planning-reports-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Requests API from Oracle Planning — 9 operation(s) for requests.
+  name: Oracle Planning Requests API
+  slug: oracle-planning-requests-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The System Settings API from Oracle Planning — 1 operation(s) for system settings.
+  name: Oracle Planning System Settings API
+  slug: oracle-planning-system-settings-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Templates API from Oracle Planning — 2 operation(s) for templates.
+  name: Oracle Planning Templates API
+  slug: oracle-planning-templates-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Views API from Oracle Planning — 2 operation(s) for views.
+  name: Oracle Planning Views API
+  slug: oracle-planning-views-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Views/Viewpoints API from Oracle Planning — 5 operation(s) for views/viewpoints.
+  name: Oracle Planning Views/Viewpoints API
+  slug: oracle-planning-views-viewpoints-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Views/Viewpoints/Nodes API from Oracle Planning — 4 operation(s) for views/viewpoints/nodes.
+  name: Oracle Planning Views/Viewpoints/Nodes API
+  slug: oracle-planning-views-viewpoints-nodes-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Files API from Oracle Planning — 6 operation(s) for files.
+  name: Oracle Planning Files API
+  slug: oracle-planning-files-api
+- baseURL: https://{serviceHost}/HyperionPlanning/rest
+  baseurl_source: declared
+  description: The Jobs API from Oracle Planning — 4 operation(s) for jobs.
+  name: Oracle Planning Jobs API
+  slug: oracle-planning-jobs-api
+artifact_total: 52
 common:
+- group: operate
+  title: ''
+  type: Roadmap
+  url: https://www.oracle.com/mysql/roadmap/
+- group: agent
+  href: https://artifacts.apis.io/oracle-planning/agentic-access/oracle-planning-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/oracle-planning-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/rules/oracle-planning-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-planning-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/json-ld/oracle-planning-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-planning-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/vocabulary/oracle-planning-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-planning-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/data-model/oracle-planning-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oracle-planning-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/conventions/oracle-planning-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/oracle-planning-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/lifecycle/oracle-planning-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/oracle-planning-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/errors/oracle-planning-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oracle-planning-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-planning/conformance/oracle-planning-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oracle-planning-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-planning/hosts/oracle-planning-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-planning-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-planning/vendors/oracle-planning-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-planning-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.oracle.com/security/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.oracle.com/cloud/pricing/
+- group: auth
+  href: https://artifacts.apis.io/oracle-planning/authentication/oracle-planning-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/oracle-planning-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/oracle-planning/plans/oracle-planning-plans-pricing.yml
   title: ''
@@ -133,10 +329,6 @@ common:
   title: ''
   type: Authentication
   url: https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/about_the_rest_api_for_cloud_plan_budget_guide.html
-- group: docs
-  title: ''
-  type: Reference
-  url: https://docs.oracle.com/en/cloud/saas/enterprise-performance-management-common/prest/quick_reference_table_rest_api_resource_view.html
 - group: operate
   title: ''
   type: ChangeLog
@@ -189,6 +381,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/oracle
+- group: commercial
+  href: https://artifacts.apis.io/oracle-planning/terms/oracle-planning-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-planning-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-planning/privacy/oracle-planning-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-planning-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-planning/eligibility/oracle-planning-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-planning-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-planning/ai-preferences/oracle-planning-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-planning-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-planning/data-license/oracle-planning-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-planning-data-license.yml
 created: '2024-01-01'
 description: A collection of APIs for Oracle Planning and Budgeting Cloud Service (PBCS) and Enterprise Performance Management (EPM) Planning. Oracle EPM Cloud provides REST APIs across planning, budgeting, forecasting, financial consolidation, account reconciliation, tax reporting, narrative reporting, profitability and cost management, and enterprise data management services.
 finops:
@@ -200,58 +417,127 @@ finops:
   slug: oracle-planning-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/oracle-planning.png
+json_schemas:
+- name: ArtifactForCreate
+  property_count: 6
+  slug: oracle-planning-artifact-for-create
+- name: Artifact
+  property_count: 19
+  slug: oracle-planning-artifact
+- name: Book
+  property_count: 15
+  slug: oracle-planning-book
+- name: Job
+  property_count: 2
+  slug: oracle-planning-job
+- name: Report
+  property_count: 15
+  slug: oracle-planning-report
+- name: ReportSnapshot
+  property_count: 15
+  slug: oracle-planning-report-snapshot
+jsonld:
+- class_count: 33
+  name: Oracle Planning Context
+  property_count: 94
+  slug: oracle-planning-context
 layout: provider
 modified: '2026-08-21'
 name: Oracle Planning
 nav: Providers
 network: true
-overview: 'Oracle Planning is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including REST API, and 16 more. Tagged areas include Budgeting, Cloud, Consolidation, Enterprise, and EPM.
+overview: 'Oracle Planning publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Applications API, Applications/Connections API, Applications/Dimensions API, and 35 more. Tagged areas include Budgeting, Cloud, Consolidation, Enterprise, and EPM.
 
 
-  Oracle Planning''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, training material, support, and 16 more developer resources.'
+  The Oracle Planning catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Oracle Planning''s developer surface includes pricing, authentication, developer portal, documentation, getting-started guide, changelog, training material, and 35 more developer resources.'
 plans:
 - name: Oracle Planning Plans Pricing
   plan_count: 3
   slug: oracle-planning-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Oracle Planning Rate Limits
   slug: oracle-planning-rate-limits
+rules:
+- authorship: generated
+  effective_rule_count: 91
+  extends:
+  - spectral:oas
+  name: Oracle Planning API Rules
+  rule_count: 50
+  severity_counts:
+    error: 36
+    hint: 0
+    info: 2
+    warn: 12
+  slug: oracle-planning-rules
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 52.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.68
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 46.0
+    artifact_dirs: 30
+    catalog_earned: 71.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 69.0
+    catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.8
   facets:
-    access_clarity: 28.9
-    contract_governance: 0.0
-    contract_quality: 24.0
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 58.4
     developer_ergonomics: 50.0
     discoverability: 71.4
-    operational_transparency: 42.1
-  previous_composite: 35.1
+    operational_transparency: 54.8
+  previous_composite: 37.9
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 23
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 screenshot: https://apis.io/screenshots/oracle-planning/oracle-planning-2026-06-20T191139.png
 security:
+- kind: authentication
+  name: Oracle Planning Authentication
+  slug: oracle-planning-authentication
+  summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
   name: Oracle Planning Domain Security
   slug: oracle-planning-domain-security

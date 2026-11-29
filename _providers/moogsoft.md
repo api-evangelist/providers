@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 api_count: 17
 apis:
 - baseURL: https://api.moogsoft.ai
@@ -705,6 +709,31 @@ common:
   title: ''
   type: FinOps
   url: finops/moogsoft-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/moogsoft/terms/moogsoft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moogsoft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moogsoft/eligibility/moogsoft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moogsoft-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/moogsoft/data-license/moogsoft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moogsoft-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/moogsoft/privacy/moogsoft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moogsoft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moogsoft/compliance/moogsoft-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moogsoft-compliance.yml
 created: '2026-03-27'
 description: 'Moogsoft is an AIOps platform for IT operations, DevOps and SRE teams that ingests events, alerts and metrics from across a hybrid estate, deduplicates and reduces noise, correlates related alerts into incidents, detects anomalies in metric streams, and surfaces probable root cause and similar past incidents so responders can act faster. Founded in 2011 by Phil Tee and Mike Silvey, Moogsoft was acquired by Dell Technologies in October 2023 and the SaaS product is now sold as Dell APEX AIOps Incident Management, while the moogsoft.com brand, documentation and API surface remain live. The platform is API-first: seventeen public OpenAPI 3.1 contracts covering alerts and incidents, configuration, catalogs, correlation definitions, maintenance windows, collectors, inbound event/metric integrations, bring-your-own integrations, on-call scheduling, outbound webhooks, workflow automation, user and API-key management are published from api.moogsoft.ai and documented on a public Stoplight
   portal at api.docs.moogsoft.com.'
@@ -722,18 +751,18 @@ modified: '2026-08-29'
 name: Moogsoft
 nav: Providers
 network: true
-overview: 'Moogsoft publishes 80 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acknowledge Resource API, Alert Columns Resource V 2 API, Alert Filters API, and 77 more. Tagged areas include AIOps, Incident Management, Observability, Alerting, and Anomaly Detection.
+overview: 'Moogsoft publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 80 APIs, including Acknowledge Resource API, Alert Columns Resource V 2 API, Alert Filters API, and 77 more. Tagged areas include AIOps, Incident Management, Observability, Alerting, and Anomaly Detection.
 
 
   The Moogsoft catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Moogsoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 47 more developer resources.'
+  Moogsoft''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 52 more developer resources.'
 plans:
 - name: Moogsoft Plans Pricing
   plan_count: 0
   slug: moogsoft-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Moogsoft Rate Limits
@@ -753,9 +782,26 @@ rules:
   slug: moogsoft-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 66.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.95
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -763,13 +809,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 63.4
+    contract_quality: 65.4
     developer_ergonomics: 73.2
     discoverability: 71.4
-    operational_transparency: 60.5
-  previous_composite: 63.1
+    operational_transparency: 57.1
+  previous_composite: 66.0
   provenance:
     conformance: first-party
     contracts:
@@ -785,8 +831,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

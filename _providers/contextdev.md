@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
-    delegated_identity: false
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.5
-  scored_at: '2026-11-06'
+  score: 67.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 17
   human_in_the_loop: 0
-  name: Contextdev Agentic Access
-  operation_count: 42
+  name: Context.dev Agentic Access
+  operation_count: 47
   slug: contextdev-agentic-access
-  summary_line: 42 operations · 13 acting
+  summary_line: 47 operations · 17 acting
 api_count: 1
 apis:
 - baseURL: https://api.context.dev/v1
@@ -158,41 +162,111 @@ apis:
   baseurl_source: declared
   description: Report API issues and documentation mismatches.
   name: Context.dev Agent Feedback API
+  phrasing_intents:
+  - id: submitFeedback
+    intent: Report an API issue or documentation mismatch
+    question: How do I report a bug in the agent API or its documentation?
+  phrasing_ops: 1
   slug: contextdev-agent-feedback-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: Answer a research task from the live web in the JSON shape you ask for.
   name: Context.dev Answers API
+  phrasing_intents:
+  - id: postWebAnswers
+    intent: Answer a research task from the web
+    question: How do I get a sourced answer to a research question?
+  phrasing_ops: 1
   slug: contextdev-answers-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: Scrape many pages or crawl a site asynchronously.
   name: Context.dev Batches API
+  phrasing_intents:
+  - id: submitBatch
+    intent: Submit a batch of URLs to scrape
+    question: How do I scrape up to 100,000 URLs in one batch?
+  - id: listBatches
+    intent: List my batches
+    question: Which of my batches are still running?
+  - id: getBatch
+    intent: Get a batch's progress and results
+    question: How far along is a batch?
+  - id: deleteBatch
+    intent: Permanently delete a finished batch
+    question: Can I delete a finished batch and its results?
+  - id: getBatchResults
+    intent: List the results of a finished batch
+    question: What did each URL in my batch return?
+  - id: cancelBatch
+    intent: Cancel a batch that hasn't started
+    question: Can I stop a batch before it starts?
+  phrasing_ops: 6
   slug: contextdev-batches-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: See the authenticated browser profiles your organization created.
   name: Context.dev Browser Profiles API
+  phrasing_intents:
+  - id: listProfiles
+    intent: List browser profiles
+    question: Which browser profiles has my organization created for web scraping?
+  phrasing_ops: 1
   slug: contextdev-browser-profiles-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: Read your organization's API request logs.
   name: Context.dev Logs API
+  phrasing_intents:
+  - id: listLogs
+    intent: List API request logs
+    question: Which API requests did my organization make over a time range?
+  - id: getLog
+    intent: Retrieve one request log
+    question: What did the API return in a specific request?
+  phrasing_ops: 2
   slug: contextdev-logs-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: Search live and historical news about a company.
   name: Context.dev News API
+  phrasing_intents:
+  - id: postNewsSearch
+    intent: Search news about a company or topic
+    question: How do I find news articles about a company by ticker or ISIN?
+  phrasing_ops: 1
   slug: contextdev-news-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: Read your organization's credit balance and usage history.
   name: Context.dev Usage API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my credit balance and refill
+    question: How many credits do I have left this billing period?
+  - id: getUsageHistory
+    intent: See credit usage over time
+    question: How has my credit usage trended over the past month?
+  phrasing_ops: 2
   slug: contextdev-usage-api
 - baseURL: https://api.context.dev/v1
   baseurl_source: declared
   description: Inspect and retry batch and monitor webhook deliveries.
   name: Context.dev Webhooks API
+  phrasing_intents:
+  - id: listWebhookDeliveries
+    intent: List recent webhook deliveries
+    question: Which webhooks have been delivered in the last 30 days?
+  - id: getWebhookDelivery
+    intent: Check a webhook delivery's status
+    question: Did a specific webhook delivery succeed?
+  - id: listWebhookDeliveryAttempts
+    intent: List a webhook delivery's attempts
+    question: What did each attempt to deliver a webhook look like?
+  - id: retryWebhookDelivery
+    intent: Resend a webhook delivery
+    question: Can I resend a webhook that failed?
+  phrasing_ops: 4
   slug: contextdev-webhooks-api
 artifact_total: 37
 asyncapis:
@@ -431,12 +505,22 @@ common:
   title: ''
   type: Login
   url: https://www.context.dev/login
+- group: other
+  href: https://artifacts.apis.io/contextdev/privacy/contextdev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/contextdev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/contextdev/compliance/contextdev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/contextdev-compliance.yml
 created: '2026-07-17'
 description: Context.dev is the unified web-context API for software and AI agents — one API that turns any domain or URL into structured, typed JSON. It covers brand intelligence (logos, colors, fonts, socials, address, industry codes, stock ticker / ISIN and transaction-descriptor resolution), web scraping and crawling to clean Markdown or HTML, screenshots, sitemap discovery, web search, structured data extraction against a JSON Schema, product extraction, document parsing to Markdown, NAICS / SIC classification, and website change monitoring with signed webhooks. Typed first-party SDKs ship for TypeScript, Python, Ruby, Go, and PHP, alongside a CLI, a hosted MCP server, and a published Agent Skill. Founded in 2025 by Yahia Bakour and backed by Y Combinator (S26).
 finops:
 - has_sources: true
   method: derived
-  name: Contextdev Finops
+  name: Context.dev Finops
   primary_unit: credits
   service_category: ''
   slug: contextdev-finops
@@ -451,24 +535,24 @@ modified: '2026-08-14'
 name: Context.dev
 nav: Providers
 network: true
-overview: 'Context.dev publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand Intelligence API, Monitors API, Parsing API, and 12 more. Tagged areas include Web Scraping, Brand Intelligence, Data Enrichment, AI Agents, and Web Data.
+overview: 'Context.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Brand Intelligence API, Monitors API, Parsing API, and 12 more. Tagged areas include Web Scraping, Brand Intelligence, Data Enrichment, AI Agents, and Web Data.
 
 
   The Context.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Context.dev''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 38 more developer resources.'
+  Context.dev''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, engineering blog, and 40 more developer resources.'
 plans:
-- name: Contextdev Plans Pricing
+- name: Context.dev Plans Pricing
   plan_count: 7
   slug: contextdev-plans-pricing
-- name: Contextdev Price Estimates
+- name: Context.dev Price Estimates
   plan_count: 0
   slug: contextdev-price-estimates
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 8
-  name: Contextdev Rate Limits
+  name: Context.dev Rate Limits
   slug: contextdev-rate-limits
 rules:
 - authorship: generated
@@ -484,29 +568,46 @@ rules:
     warn: 9
   slug: contextdev-rules
 scopes:
-- name: Contextdev Scopes
+- name: Context.dev Scopes
   scope_count: 2
   slug: contextdev-scopes
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 72.9
+  composite: 71.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.21
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 63.9
+    contract_quality: 67.1
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 65.8
-  previous_composite: 72.0
+    operational_transparency: 66.7
+  previous_composite: 71.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -522,9 +623,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -532,15 +633,15 @@ score:
 screenshot: https://apis.io/screenshots/contextdev/contextdev-2026-07-25T210330.png
 security:
 - kind: authentication
-  name: Contextdev Authentication
+  name: Context.dev Authentication
   slug: contextdev-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Contextdev Domain Security
+  name: Context.dev Domain Security
   slug: contextdev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Contextdev Trust Center
+  name: Context.dev Trust Center
   slug: contextdev-trust-center
   summary_line: SOC 2 Type 1, SOC 2 Type 2
 skill_count: 3

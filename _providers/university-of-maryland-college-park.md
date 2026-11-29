@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: OAI-PMH 2.0 harvesting endpoint over UMD Libraries' Fedora-backed digital collections. Identify reports repositoryName "UMD Libraries" and adminEmail lib-ssdr@umd.edu, with records back to 2014. ListS
@@ -245,27 +249,42 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-maryland-college-park/privacy/university-of-maryland-college-park-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-maryland-college-park-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-maryland-college-park/ai-preferences/university-of-maryland-college-park-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-maryland-college-park-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-maryland-college-park/data-license/university-of-maryland-college-park-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-maryland-college-park-data-license.yml
 created: '2026-06-03'
 description: 'The University of Maryland, College Park (UMD) is the flagship public research university of the University System of Maryland and the state''s original 1862 land-grant institution. UMD operates no central developer portal and publishes no university-wide API programme. Its entire confirmed programmable footprint is run by three offices. UMD Libraries publish an Open Data site at opendata.lib.umd.edu documenting the interfaces they operate: a keyless FastAPI service for library hours and bookable-space availability, three live OAI-PMH 2.0 endpoints over digital collections, audio/video collections and ArchivesSpace finding aids, an OpenSearch descriptor over the Avalon A/V catalog, and IIIF Image and Presentation servers. The Division of IT operates the university''s Shibboleth identity provider, which publishes SAML 2.0 metadata as InCommon entity urn:mace:incommon:umd.edu with the Research and Scholarship category and SIRTFI assurance — the most consequential machine-readable
   contract UMD runs, and one no vendor catalogues. The campus GIS office runs an ArcGIS Enterprise 12.1 deployment at gis.umd.edu whose REST service catalog, server info and portal endpoints answer keyless JSON while the fourteen service folders beneath them require a token — the machine-readable backend of the official campus map, and undocumented outside the map itself. Everything else that looks like a UMD API is somebody else''s engineering. umd.io, the widely cited course, bus and campus-map API, is a student-run independent project on a NameCheap-registered .io domain hosted at DigitalOcean that states plainly it is not the school; the library discovery layer is Ex Libris Primo through the USMAI consortium; the LMS is Instructure Canvas; web archiving is Archive-It; the open-data repository referral is Dryad. Those are recorded here as tenant relationships, not as UMD''s contracts. The DRUM institutional repository is genuinely UMD-operated and was serving a maintenance page across
   every one of its hosts throughout this review.'
 examples:
 - key_count: 9
-  name: University Of Maryland College Park Art Details Example
+  name: University of Maryland College Park Art Details Example
   slug: university-of-maryland-college-park-art-details-example
 - key_count: 9
-  name: University Of Maryland College Park Mckeldin Availability Example
+  name: University of Maryland College Park Mckeldin Availability Example
   slug: university-of-maryland-college-park-mckeldin-availability-example
 - key_count: 9
-  name: University Of Maryland College Park Mckeldin Hours Today Example
+  name: University of Maryland College Park Mckeldin Hours Today Example
   slug: university-of-maryland-college-park-mckeldin-hours-today-example
 - key_count: 9
-  name: University Of Maryland College Park Stem Availability Example
+  name: University of Maryland College Park Stem Availability Example
   slug: university-of-maryland-college-park-stem-availability-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Maryland College Park Finops
+  name: University of Maryland College Park Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-maryland-college-park-finops
@@ -286,21 +305,21 @@ modified: '2026-08-30'
 name: University of Maryland College Park
 nav: Providers
 network: true
-overview: 'University of Maryland College Park publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Art API, Makerspace API, Mckeldin API, and 17 more. Tagged areas include University, Higher Education, Education, United States, and Maryland.
+overview: 'University of Maryland College Park publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Art API, Makerspace API, Mckeldin API, and 17 more. Tagged areas include University, Higher Education, Education, United States, and Maryland.
 
 
   The University of Maryland College Park catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University of Maryland College Park''s developer surface includes API reference, documentation, support, engineering blog, authentication, and 26 more developer resources.'
+  University of Maryland College Park''s developer surface includes API reference, documentation, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: University Of Maryland College Park Plans Pricing
+- name: University of Maryland College Park Plans Pricing
   plan_count: 2
   slug: university-of-maryland-college-park-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: University Of Maryland College Park Rate Limits
+  name: University of Maryland College Park Rate Limits
   slug: university-of-maryland-college-park-rate-limits
 rules:
 - authorship: derived
@@ -315,15 +334,26 @@ rules:
     warn: 5
   slug: university-of-maryland-college-park-rules
 scopes:
-- name: University Of Maryland College Park Scopes
+- name: University of Maryland College Park Scopes
   scope_count: 0
   slug: university-of-maryland-college-park-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.8
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 31.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.45
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 38.5
     catalog_earned_first_party: 0.0
     catalog_gap: 76.5
@@ -331,12 +361,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 21.3
     contract_governance: 7.6
-    contract_quality: 36.5
+    contract_quality: 41.5
     developer_ergonomics: 45.2
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -344,7 +374,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 30.8
+  previous_composite: 32.4
   provenance:
     conformance: first-party
     contracts:
@@ -357,9 +387,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -368,11 +398,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-maryland-college-park/university-of-maryland-college-park-2026-06-20T200223.png
 security:
 - kind: authentication
-  name: University Of Maryland College Park Authentication
+  name: University of Maryland College Park Authentication
   slug: university-of-maryland-college-park-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Maryland College Park Domain Security
+  name: University of Maryland College Park Domain Security
   slug: university-of-maryland-college-park-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-maryland-college-park

@@ -15,33 +15,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api.flexera.com
@@ -203,10 +207,10 @@ overview: 'CloudCheckr is listed with 4 APIs on the [APIs.io](https://apis.io/) 
 
 
   CloudCheckr''s developer surface includes authentication, engineering blog, getting-started guide, documentation, and 18 more developer resources.'
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 1
-  name: Cloudcheckr Rate Limits
+  name: CloudCheckr Rate Limits
   slug: cloudcheckr-rate-limits
 rules:
 - authorship: generated
@@ -222,24 +226,41 @@ rules:
     warn: 1
   slug: cloudcheckr-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.59
   coverage:
     artifact_dirs: 20
-    catalog_earned: 67.8
+    catalog_earned: 64.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 47.3
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 20.7
-    developer_ergonomics: 23.8
-    discoverability: 79.5
-    operational_transparency: 34.2
-  previous_composite: 31.4
+    contract_quality: 21.2
+    developer_ergonomics: 35.7
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 31.6
   provenance:
     conformance: derived
     contracts:
@@ -253,21 +274,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cloudcheckr/cloudcheckr-2026-11-03T124459.png
 security:
 - kind: authentication
-  name: Cloudcheckr Authentication
+  name: CloudCheckr Authentication
   slug: cloudcheckr-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cloudcheckr Domain Security
+  name: CloudCheckr Domain Security
   slug: cloudcheckr-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: cloudcheckr

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 19.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Kyanitelabs Tech Agentic Access
+  name: kyanitelabs-tech Agentic Access
   operation_count: 6
   slug: kyanitelabs-tech-agentic-access
   summary_line: 6 operations · 3 acting
@@ -152,6 +156,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://kyanitelabs.tech/privacy
+- group: commercial
+  href: https://artifacts.apis.io/kyanitelabs-tech/terms/kyanitelabs-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kyanitelabs-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kyanitelabs-tech/privacy/kyanitelabs-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kyanitelabs-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kyanitelabs-tech/eligibility/kyanitelabs-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kyanitelabs-tech-eligibility.yml
 created: '2026-10-29'
 description: KyaniteLabs helps builders and teams get open-source AI tools, MCP systems, media pipelines, localization QA, and repo diagnostics working in their real environment. The company provides a public API for discovery, contact, newsletter, and implementation intake workflows, exposing endpoints for health checks and an OpenAPI specification. Their platform focuses on integrating AI tools into production pipelines, offering resources such as documentation, blog posts, and open-source repositories.
 image: https://kyanitelabs.tech/static/brand/kyanite-open-graph-generated-original-1200x630.png
@@ -170,15 +189,15 @@ overview: 'kyanitelabs-tech is listed with 1 API on the [APIs.io](https://apis.i
   The kyanitelabs-tech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  kyanitelabs-tech''s developer surface includes documentation, API reference, engineering blog, and 18 more developer resources.'
+  kyanitelabs-tech''s developer surface includes documentation, API reference, engineering blog, and 21 more developer resources.'
 plans:
-- name: Kyanitelabs Tech Plans Pricing
+- name: kyanitelabs-tech Plans Pricing
   plan_count: 0
   slug: kyanitelabs-tech-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Kyanitelabs Tech Rate Limits
+  name: kyanitelabs-tech Rate Limits
   slug: kyanitelabs-tech-rate-limits
 rules:
 - authorship: generated
@@ -194,35 +213,46 @@ rules:
     warn: 1
   slug: kyanitelabs-tech-rules
 scopes:
-- name: Kyanitelabs Tech Scopes
+- name: kyanitelabs-tech Scopes
   scope_count: 0
   slug: kyanitelabs-tech-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 17.4
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 23.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.72
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 20.7
-    discoverability: 75.0
-    operational_transparency: 2.6
+    developer_ergonomics: 35.0
+    discoverability: 85.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.3
+  previous_composite: 24.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -233,10 +263,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -244,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/kyanitelabs-tech/kyanitelabs-tech-2026-11-03T134613.png
 security:
 - kind: authentication
-  name: Kyanitelabs Tech Authentication
+  name: kyanitelabs-tech Authentication
   slug: kyanitelabs-tech-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Kyanitelabs Tech Domain Security
+  name: kyanitelabs-tech Domain Security
   slug: kyanitelabs-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kyanitelabs-tech

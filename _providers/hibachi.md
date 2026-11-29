@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -212,6 +216,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/hibachi-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/hibachi/terms/hibachi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hibachi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hibachi/privacy/hibachi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hibachi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hibachi/eligibility/hibachi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hibachi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hibachi/ai-preferences/hibachi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hibachi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hibachi/data-license/hibachi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hibachi-data-license.yml
 created: '2026-07-17'
 description: Hibachi is a stablecoin-native, privacy-first decentralized exchange for perpetual futures and FX trading. Built by contributors from Citadel, Tower Research, IMC, Meta, Google and Amazon, it pairs a low-latency central-limit-orderbook trading engine with a zk-verified settlement layer, so collateral only moves on-chain when validated by a zero-knowledge proof. Hibachi exposes a public REST and WebSocket API across two hosts (api.hibachi.xyz for account, trading and capital operations; data-api.hibachi.xyz for market data), an official Python SDK, a TypeScript example integration, and a CCXT integration. Authentication uses an API key in the Authorization header, and order, withdraw and transfer operations additionally require an ECDSA or HMAC request signature. It is backed by Electric Capital.
 image: https://hibachi.xyz/favicon.ico
@@ -220,14 +249,14 @@ modified: '2026-07-19'
 name: Hibachi
 nav: Providers
 network: true
-overview: 'Hibachi publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Capital API, Market API, and Trade API. Tagged areas include Company, DeFi, Cryptocurrency, Exchange, and Perpetual Futures.
+overview: 'Hibachi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Capital API, Market API, and Trade API. Tagged areas include Company, DeFi, Cryptocurrency, Exchange, and Perpetual Futures.
 
 
   The Hibachi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hibachi''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 22 more developer resources.'
-random_paper: 16
+  Hibachi''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -243,9 +272,26 @@ rules:
   slug: hibachi-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.38
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -253,13 +299,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 24.6
+    contract_quality: 25.1
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 39.7
+    operational_transparency: 4.8
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -276,8 +322,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

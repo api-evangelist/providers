@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public TikTok data in one call — videos, creators, comments, search, hashtags, sounds, live streams, places, no-watermark downloads and real transcripts.
@@ -113,6 +117,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://toptik.app/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/toptik-app/terms/toptik-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toptik-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toptik-app/privacy/toptik-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toptik-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toptik-app/eligibility/toptik-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toptik-app-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: Docs are a JavaScript‑rendered SPA, so no machine‑readable spec could be fetched.
@@ -139,15 +158,15 @@ overview: 'toptik-app is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The toptik-app catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  toptik-app''s developer surface includes authentication, documentation, API reference, and 11 more developer resources.'
+  toptik-app''s developer surface includes authentication, documentation, API reference, and 14 more developer resources.'
 plans:
-- name: Toptik App Plans Pricing
+- name: toptik-app Plans Pricing
   plan_count: 0
   slug: toptik-app-plans-pricing
-random_paper: 1
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Toptik App Rate Limits
+  name: toptik-app Rate Limits
   slug: toptik-app-rate-limits
 rules:
 - authorship: generated
@@ -163,29 +182,46 @@ rules:
     warn: 0
   slug: toptik-app-rules
 scopes:
-- name: Toptik App Scopes
+- name: toptik-app Scopes
   scope_count: 0
   slug: toptik-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 18.3
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 21.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.79
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 19.7
-    contract_quality: 10.5
-    developer_ergonomics: 20.2
-    discoverability: 48.3
+    contract_quality: 12.0
+    developer_ergonomics: 28.6
+    discoverability: 51.7
     operational_transparency: 0.0
-  previous_composite: 23.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.8
   provenance:
     conformance: derived
     contracts:
@@ -199,10 +235,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -210,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/toptik-app/toptik-app-2026-11-03T144903.png
 security:
 - kind: authentication
-  name: Toptik App Authentication
+  name: toptik-app Authentication
   slug: toptik-app-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Toptik App Domain Security
+  name: toptik-app Domain Security
   slug: toptik-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: toptik-app

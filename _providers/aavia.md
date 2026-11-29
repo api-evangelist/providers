@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 0.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Aavia provides a cycle symptom relief platform with no publicly documented machine‑readable API. The website is a Shopify storefront with no OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts discover
@@ -76,10 +80,21 @@ name: Aavia
 nav: Providers
 network: true
 overview: Aavia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Women's Health, Cycle Tracking, Wellness, and Mobile App.
-random_paper: 10
+random_paper: 20
 score:
   band: minimal
-  composite: 5.3
+  composite: 4.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 6.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.62
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -95,7 +110,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 5.3
+  previous_composite: 4.6
   provenance:
     mcp: unknown
   regulatory:
@@ -103,9 +118,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 73
   human_in_the_loop: 0
@@ -395,6 +400,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/dyspatch-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/dyspatch/terms/dyspatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dyspatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dyspatch/privacy/dyspatch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dyspatch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dyspatch/eligibility/dyspatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dyspatch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dyspatch/ai-preferences/dyspatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dyspatch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dyspatch/data-license/dyspatch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dyspatch-data-license.yml
 created: '2026-07-17'
 description: Dyspatch is an email template management and production platform that lets marketing, design, and engineering teams build, collaborate on, approve, localize, and publish transactional and marketing messages without hand-coding HTML. Content is authored in DML (Dyspatch Markup Language) using a modular, no-code drag-and-drop builder with reusable blocks and themes, then published to any ESP (Salesforce, HubSpot, Braze, Marketo, and others). Dyspatch also covers SMS, push, voice, and Live Activity messages, AMP for Email, and large-scale localization across hundreds of languages. The public REST API at api.dyspatch.io exposes published templates, drafts with an approval workflow, localizations and translations, customer profiles, themes, blocks, and tags, and is versioned by date through the Accept header. Dyspatch ships official OpenAPI-generated SDKs for six languages, a published MCP server, webhooks, and Agent Skills. Dyspatch is backed by Y Combinator.
 finops:
@@ -415,13 +445,13 @@ modified: '2026-10-06'
 name: Dyspatch
 nav: Providers
 network: true
-overview: 'Dyspatch publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blocks API, Customer Profiles API, Drafts API, and 17 more. Tagged areas include Company, Email, Email Templates, Marketing, and Messaging.
+overview: 'Dyspatch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Blocks API, Customer Profiles API, Drafts API, and 17 more. Tagged areas include Company, Email, Email Templates, Marketing, and Messaging.
 
 
   The Dyspatch catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dyspatch''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 32 more developer resources.'
+  Dyspatch''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 37 more developer resources.'
 plans:
 - name: Dyspatch Plans Pricing
   plan_count: 3
@@ -429,7 +459,7 @@ plans:
 - name: Dyspatch Price Estimates
   plan_count: 0
   slug: dyspatch-price-estimates
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Dyspatch Rate Limits
@@ -449,9 +479,26 @@ rules:
   slug: dyspatch-rules
 score:
   band: strong
-  composite: 61.8
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.0
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -459,13 +506,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 62.3
+    contract_quality: 63.6
     developer_ergonomics: 67.3
     discoverability: 71.7
-    operational_transparency: 52.6
-  previous_composite: 61.8
+    operational_transparency: 50.0
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,8 +529,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

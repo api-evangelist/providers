@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -126,6 +130,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/diligent-pharma-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/diligent-pharma/terms/diligent-pharma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/diligent-pharma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/diligent-pharma/privacy/diligent-pharma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/diligent-pharma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/diligent-pharma/compliance/diligent-pharma-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/diligent-pharma-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/diligent-pharma/eligibility/diligent-pharma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/diligent-pharma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/diligent-pharma/ai-preferences/diligent-pharma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/diligent-pharma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/diligent-pharma/data-license/diligent-pharma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/diligent-pharma-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: Diligent Pharma ships Diligent360 only as an authenticated end-user web app — api., docs. and developer.diligentpharma.com do not resolve, and 360.diligentpharma.com is a create-react-app SPA that answers 200 with the same 1,205-byte HTML shell for /openapi.json, /swagger.json, /llms.txt and every /.well-known/ path, so none of those 200s is a document.
@@ -154,12 +188,12 @@ network: true
 overview: 'Diligent Pharma is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Clinical Trials, Life Sciences, Pharmaceuticals, and Biotechnology.
 
 
-  Diligent Pharma''s developer surface includes support, engineering blog, authentication, and 15 more developer resources.'
+  Diligent Pharma''s developer surface includes support, engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Diligent Pharma Plans Pricing
   plan_count: 0
   slug: diligent-pharma-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Diligent Pharma Rate Limits
@@ -171,9 +205,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: emerging
-  composite: 19.4
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 19.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.25
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -181,13 +226,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 19.4
+  previous_composite: 22.2
   provenance:
     conformance: first-party
   regulatory:
@@ -195,9 +240,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

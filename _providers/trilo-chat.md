@@ -15,20 +15,23 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,16 +39,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Trilo provides an AI‑powered workspace with collaborative features; public documentation exists but no machine‑readable API contract was found.
   name: Trilo API
   slug: trilo-api
-artifact_total: 10
+artifact_total: 11
 asyncapis:
 - description: ''
   name: Trilo Chat Webhooks
@@ -185,6 +189,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://trilo.chat/privacy
+- group: commercial
+  href: https://artifacts.apis.io/trilo-chat/terms/trilo-chat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trilo-chat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trilo-chat/privacy/trilo-chat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trilo-chat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trilo-chat/eligibility/trilo-chat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trilo-chat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trilo-chat/ai-preferences/trilo-chat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trilo-chat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trilo-chat/data-license/trilo-chat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trilo-chat-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The public documentation is readable but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -195,6 +224,14 @@ coverage:
   state: unreadable
 created: '2026-10-31'
 description: Trilo is an AI‑powered workspace that unifies chat, tasks, documents, calendar, and social media scheduling into a single collaborative platform. Its autonomous AI coworkers operate 24/7, handling meetings, knowledge management, and workflow automation, eliminating tool sprawl and boosting team productivity. The service is delivered via web and native apps for macOS, iOS, Android, and integrates with popular tools through MCP.
+finops:
+- has_sources: true
+  method: derived
+  name: trilo-chat Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: trilo-chat-finops
+  template: false
 image: https://trilo.chat/logo_black0.png
 jsonld:
 - class_count: 2
@@ -216,15 +253,15 @@ overview: 'trilo-chat publishes 1 API contract indexed on the [APIs.io](https://
   The trilo-chat catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  trilo-chat''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, support, and 22 more developer resources.'
+  trilo-chat''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, support, and 27 more developer resources.'
 plans:
-- name: Trilo Chat Plans Pricing
+- name: trilo-chat Plans Pricing
   plan_count: 3
   slug: trilo-chat-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Trilo Chat Rate Limits
+  name: trilo-chat Rate Limits
   slug: trilo-chat-rate-limits
 rules:
 - authorship: generated
@@ -240,29 +277,52 @@ rules:
     warn: 1
   slug: trilo-chat-rules
 scopes:
-- name: Trilo Chat Scopes
+- name: trilo-chat Scopes
   scope_count: 0
   slug: trilo-chat-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.5
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.08
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 54.8
+    artifact_dirs: 41
+    catalog_earned: 57.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
     contract_quality: 45.5
-    developer_ergonomics: 36.9
-    discoverability: 56.7
-    operational_transparency: 18.4
-  previous_composite: 49.1
+    developer_ergonomics: 54.8
+    discoverability: 66.7
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -271,22 +331,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/trilo-chat/trilo-chat-2026-11-03T145259.png
 security:
 - kind: authentication
-  name: Trilo Chat Authentication
+  name: trilo-chat Authentication
   slug: trilo-chat-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Trilo Chat Domain Security
+  name: trilo-chat Domain Security
   slug: trilo-chat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: trilo-chat

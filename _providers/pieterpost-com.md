@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'pieterpost-com API as documented publicly: 6 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
@@ -45,6 +49,11 @@ apis:
   slug: pieterpost-com-api
 artifact_total: 19
 common:
+- group: agent
+  href: https://artifacts.apis.io/pieterpost-com/mcp/pieterpost-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/pieterpost-com-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/pieterpost-com/rules/pieterpost-com-rules.yml
   title: ''
@@ -175,6 +184,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pieterpost.com/en/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/pieterpost-com/terms/pieterpost-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pieterpost-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pieterpost-com/privacy/pieterpost-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pieterpost-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/pieterpost-com/ai-preferences/pieterpost-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pieterpost-com-ai-preferences.yml
 created: '2026-10-30'
 description: PieterPost provides an online service that enables users to compose letters and postcards in a web interface or upload PDF/image files, then have them printed, stamped, and mailed through postal partners. The platform handles address entry, bulk mailing, and offers API endpoints for creating orders, adding test credits, checking order status, and managing address books, eliminating the need for physical stamps or visits to a post office. It serves both personal and business communications, supporting international delivery and offering features such as registered mail, tracking, and secure handling of content.
 image: https://pieterpost.com/svgs/pieterpost_stamp.svg
@@ -213,12 +237,12 @@ overview: 'pieterpost-com is listed with 1 API on the [APIs.io](https://apis.io/
   The pieterpost-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pieterpost-com''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+  pieterpost-com''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, support, and 25 more developer resources.'
 plans:
-- name: Pieterpost Com Plans Pricing
+- name: pieterpost-com Plans Pricing
   plan_count: 0
   slug: pieterpost-com-plans-pricing
-random_paper: 3
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -233,35 +257,46 @@ rules:
     warn: 1
   slug: pieterpost-com-rules
 scopes:
-- name: Pieterpost Com Scopes
+- name: pieterpost-com Scopes
   scope_count: 0
   slug: pieterpost-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.7
+  band: developing
+  composite: 42.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 38.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.18
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 35.0
-    discoverability: 65.2
-    operational_transparency: 18.4
+    contract_quality: 27.4
+    developer_ergonomics: 51.7
+    discoverability: 78.3
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 39.2
+  previous_composite: 42.2
   provenance:
     conformance: derived
     contracts:
@@ -269,32 +304,33 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/pieterpost-com/pieterpost-com-2026-11-03T141211.png
 security:
 - kind: authentication
-  name: Pieterpost Com Authentication
+  name: pieterpost-com Authentication
   slug: pieterpost-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Pieterpost Com Domain Security
+  name: pieterpost-com Domain Security
   slug: pieterpost-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Pieterpost Com Vulnerability Disclosure
+  name: pieterpost-com Vulnerability Disclosure
   slug: pieterpost-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

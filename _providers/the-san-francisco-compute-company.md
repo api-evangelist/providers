@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.9
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 2
@@ -343,6 +347,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/the-san-francisco-compute-company-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-san-francisco-compute-company/terms/the-san-francisco-compute-company-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/the-san-francisco-compute-company-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/the-san-francisco-compute-company/deprecation/the-san-francisco-compute-company-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/the-san-francisco-compute-company-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/the-san-francisco-compute-company/compliance/the-san-francisco-compute-company-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/the-san-francisco-compute-company-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/the-san-francisco-compute-company/eligibility/the-san-francisco-compute-company-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/the-san-francisco-compute-company-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/the-san-francisco-compute-company/data-license/the-san-francisco-compute-company-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/the-san-francisco-compute-company-data-license.yml
 created: '2026-07-17'
 description: The San Francisco Compute Company (SF Compute) runs large-scale, vetted GPU clusters and operates a compute marketplace where buyers reserve H100/H200 capacity by the hour and sellers resell unused compute back into the market with no long-term lock-in. Its public preview REST API (api.sfcompute.com, base path /preview/v2) and the `sf` CLI let developers buy and sell compute via orders and an orderbook, manage pools of reserved balance, launch and operate GPU instances from images and templates, run procurements and deployments, and organize resources across workspaces with roles, grants, and tags. Authentication is a Bearer token (sk_live_ API key). The API is documented on a Mintlify docs site with a per-operation OpenAPI reference, an llms.txt index, and an official agent skill.
 finops:
@@ -359,18 +388,18 @@ modified: '2026-10-06'
 name: The San Francisco Compute Company
 nav: Providers
 network: true
-overview: 'The San Francisco Compute Company publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Deployments API, Feature Flags API, and 11 more. Tagged areas include Company, GPU, Compute, Cloud Infrastructure, and Artificial Intelligence.
+overview: 'The San Francisco Compute Company publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, Deployments API, Feature Flags API, and 11 more. Tagged areas include Company, GPU, Compute, Cloud Infrastructure, and Artificial Intelligence.
 
 
   The The San Francisco Compute Company catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The San Francisco Compute Company''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, support, pricing, and 33 more developer resources.'
+  The San Francisco Compute Company''s developer surface includes engineering blog, documentation, API reference, getting-started guide, changelog, support, pricing, and 38 more developer resources.'
 plans:
 - name: The San Francisco Compute Company Plans Pricing
   plan_count: 3
   slug: the-san-francisco-compute-company-plans-pricing
-random_paper: 11
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -386,23 +415,40 @@ rules:
   slug: the-san-francisco-compute-company-rules
 score:
   band: strong
-  composite: 63.1
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.07
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 60.0
+    contract_quality: 69.5
     developer_ergonomics: 78.6
     discoverability: 71.7
-    operational_transparency: 47.4
-  previous_composite: 60.4
+    operational_transparency: 54.8
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -418,9 +464,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Land suitability scoring API for any US property: off-grid, rural, recreational, investment'
@@ -70,10 +74,21 @@ name: AcreLens
 nav: Providers
 network: true
 overview: AcreLens is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Open Data and Public APIs.
-random_paper: 5
+random_paper: 13
 score:
   band: minimal
-  composite: 5.8
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 6.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.91
   coverage:
     artifact_dirs: 5
     catalog_earned: 22.0
@@ -89,7 +104,7 @@ score:
     developer_ergonomics: 9.5
     discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 5.8
+  previous_composite: 4.9
   provenance:
     mcp: first-party
   regulatory:
@@ -97,9 +112,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -108,7 +123,7 @@ score:
 screenshot: https://apis.io/screenshots/acrelens/acrelens-2026-06-20T163956.png
 security:
 - kind: domain-security
-  name: Acrelens Domain Security
+  name: AcreLens Domain Security
   slug: acrelens-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: acrelens

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -138,6 +142,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/x-tention-llms.txt
+- group: other
+  href: https://artifacts.apis.io/x-tention/privacy/x-tention-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/x-tention-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/x-tention/compliance/x-tention-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/x-tention-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/x-tention/eligibility/x-tention-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/x-tention-eligibility.yml
 coverage:
   checked: '2026-09-02'
   detail: x-tention's only technical documentation lives inside the MACH Portal at portal.mach.health, an Angular application that returns the same 62,604-byte "Loading MACH Portal" login shell for every path including ones that cannot exist, so an anonymous visitor reaches no reference, no spec and no endpoint list — the public site markets HL7 v2, FHIR, openEHR, IHE and DICOM support across MACH and the Interoperability Platform but publishes no contract for any of it.
@@ -166,21 +185,32 @@ network: true
 overview: 'x-tention is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health IT, Interoperability, and Integration.
 
 
-  x-tention''s developer surface includes engineering blog, support, training material, and 19 more developer resources.'
+  x-tention''s developer surface includes engineering blog, support, training material, and 22 more developer resources.'
 plans:
-- name: X Tention Plans Pricing
+- name: x-tention Plans Pricing
   plan_count: 0
   slug: x-tention-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: X Tention Rate Limits
+  name: x-tention Rate Limits
   slug: x-tention-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 17.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.14
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -188,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,7 +232,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 19.5
+  previous_composite: 20.1
   provenance:
     conformance: first-party
   regulatory:
@@ -211,8 +241,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -221,15 +251,15 @@ score:
 screenshot: https://apis.io/screenshots/x-tention/x-tention-2026-10-11T195240.png
 security:
 - kind: domain-security
-  name: X Tention Domain Security
+  name: x-tention Domain Security
   slug: x-tention-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: X Tention Vulnerability Disclosure
+  name: x-tention Vulnerability Disclosure
   slug: x-tention-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: X Tention Trust Center
+  name: x-tention Trust Center
   slug: x-tention-trust-center
   summary_line: ISO/IEC 27001, ISO/IEC 27701, ISO 9001
 slug: x-tention

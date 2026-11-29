@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 2
-  name: Cubenexus Inc Agentic Access
+  name: CubeNexus Inc Agentic Access
   operation_count: 99
   slug: cubenexus-inc-agentic-access
   summary_line: 99 operations · 41 acting · 2 human-in-the-loop
@@ -330,7 +334,7 @@ apis:
   description: The User Info API from CubeNexus Inc — 1 operation(s) for user info.
   name: CubeNexus Inc User Info API
   slug: cubenexus-inc-user-info-api
-artifact_total: 69
+artifact_total: 77
 common:
 - group: agent
   href: https://artifacts.apis.io/cubenexus-inc/agentic-access/cubenexus-inc-agentic-access.yml
@@ -408,6 +412,27 @@ created: '2026-10-26'
 description: CubeNexus Inc provides a cloud‑based data integration platform that enables enterprises to connect, transform, and orchestrate data across disparate systems and services. The platform offers a unified API gateway, real‑time data pipelines, and a low‑code interface for building custom integrations, supporting use cases such as SaaS synchronization, IoT data ingestion, and legacy system modernization. CubeNexus emphasizes security, scalability, and compliance, delivering robust authentication, fine‑grained access controls, and detailed monitoring for enterprise data workflows.
 image: https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/6ada1cf8-f376-464e-bc2b-21429486817a?Expires=1775575235&GoogleAccessId=go-api-on-aws%40gpt-engineer-390607.iam.gserviceaccount.com&Signature=ZP244rMYpgkKYq5rZWt6DU7NH2H1y1LlXmIlXlUaE%2BclF3reoIGJfvxuMRD9i6N5z7s8mpRwcdvj54BE8eZfFPt2CIK5WmbKPzPth1rIMfSOWKnUCNpKbDeq2beoOnX%2Bibld2a99Mp5jtbFSqiB11Z5RIht238%2FMcFPoaK2hpl7d14e8ZncwsYz%2FTpHIGWV2HwRHztLDFexWPvo7eYqU6L1RI2cDIgRiTte%2Fo1X3DVmHWDyQT3QdyyGtiobQ42kNOnrWdI2dMH3lhkS3RlCDDHuHkDgaruVEFsnuTSFBVEPGhp2TQCrNwl5CpiYwco1hN5cNAiHTuOeuOBKV3TgsdQ%3D%3D
 json_schemas:
+- name: Body_delete_permanent_attachment_permanent_attachments_delete
+  property_count: 1
+  slug: cubenexus-inc-body-delete-permanent-attachment-permanent-attachments-delete
+- name: Body_parse_file_upload_auto_post
+  property_count: 1
+  slug: cubenexus-inc-body-parse-file-upload-auto-post
+- name: Body_upload_and_queue_upload_post
+  property_count: 2
+  slug: cubenexus-inc-body-upload-and-queue-upload-post
+- name: Body_upload_attachment_upload_attachment_post
+  property_count: 1
+  slug: cubenexus-inc-body-upload-attachment-upload-attachment-post
+- name: Body_upload_geospatial_upload_geospatial_post
+  property_count: 2
+  slug: cubenexus-inc-body-upload-geospatial-upload-geospatial-post
+- name: Body_upload_grain_file_upload_grain_post
+  property_count: 1
+  slug: cubenexus-inc-body-upload-grain-file-upload-grain-post
+- name: Body_upload_permanent_attachment_upload_permanent_attachment_post
+  property_count: 1
+  slug: cubenexus-inc-body-upload-permanent-attachment-upload-permanent-attachment-post
 - name: GrainsByUnitsBody
   property_count: 5
   slug: cubenexus-inc-grains-by-units-body
@@ -426,6 +451,9 @@ json_schemas:
 - name: WellLocationsBody
   property_count: 2
   slug: cubenexus-inc-well-locations-body
+- name: WellboreIngestRequest
+  property_count: 1
+  slug: cubenexus-inc-wellbore-ingest-request
 jsonld:
 - class_count: 19
   name: Cubenexus Inc Context
@@ -436,14 +464,14 @@ modified: '2026-10-26'
 name: CubeNexus Inc
 nav: Providers
 network: true
-overview: 'CubeNexus Inc publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, Chat Dca Genie API, and 53 more. Tagged areas include Company, Data Integration, Cloud Platform, API Gateway, and Enterprise.
+overview: 'CubeNexus Inc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Admin API, Auth API, Chat Dca Genie API, and 53 more. Tagged areas include Company, Data Integration, Cloud Platform, API Gateway, and Enterprise.
 
 
   The CubeNexus Inc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   CubeNexus Inc''s developer surface includes authentication, support, signup flow, and 12 more developer resources.'
-random_paper: 17
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -458,29 +486,46 @@ rules:
     warn: 1
   slug: cubenexus-inc-rules
 scopes:
-- name: Cubenexus Inc Scopes
+- name: CubeNexus Inc Scopes
   scope_count: 0
   slug: cubenexus-inc-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 48.7
-    developer_ergonomics: 16.1
+    contract_quality: 55.0
+    developer_ergonomics: 18.5
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 28.8
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -496,9 +541,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -506,11 +551,11 @@ score:
 screenshot: https://apis.io/screenshots/cubenexus-inc/cubenexus-inc-2026-11-03T125739.png
 security:
 - kind: authentication
-  name: Cubenexus Inc Authentication
+  name: CubeNexus Inc Authentication
   slug: cubenexus-inc-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cubenexus Inc Domain Security
+  name: CubeNexus Inc Domain Security
   slug: cubenexus-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

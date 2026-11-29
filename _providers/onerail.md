@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 275
   human_in_the_loop: 24
-  name: Onerail Agentic Access
+  name: OneRail Agentic Access
   operation_count: 476
   slug: onerail-agentic-access
   summary_line: 476 operations · 275 acting · 24 human-in-the-loop
@@ -790,6 +794,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/onerail-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/onerail/terms/onerail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onerail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onerail/privacy/onerail-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onerail-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onerail/compliance/onerail-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onerail-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onerail/eligibility/onerail-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onerail-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/onerail/ai-preferences/onerail-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/onerail-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/onerail/data-license/onerail-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onerail-data-license.yml
 created: '2026-08-02'
 description: OneRail is an Orlando, Florida based last-mile delivery orchestration company whose OmniPoint platform unifies fragmented delivery ecosystems into a single decisioning and execution layer for enterprise shippers. The platform rate-shops and dispatches orders across a courier marketplace of 1,000+ connected carriers and 12M+ drivers, optimizes multi-stop routes for internal fleets under vehicle-capacity, market-hours and appointment-window constraints, and streams delivery events back to the shipper for end-to-end visibility and proof of delivery. Developers integrate through two documented REST surfaces published from the OneRail Developer Hub - the Delivery API (order creation, rate shopping, partial updates, cancellation, shipping labels, routes, and visibility-only tracking for shipments fulfilled outside the OneRail network) and the Operations API (organizations, locations, users, markets, fleet assets, contracts, SLAs, and API credentials). Both are authenticated with an
   organization App ID / API Key header pair, and delivery status changes are pushed to shipper-configured webhook endpoints. OneRail is embedded in the IBM Sterling Order Management and Fulfillment Suite and in SAP environments, and serves wholesale, retail, automotive, pharma, industrial, grocery, furniture, and food and beverage shippers.
@@ -799,14 +833,14 @@ modified: '2026-09-16'
 name: OneRail
 nav: Providers
 network: true
-overview: 'OneRail publishes 75 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery API, Api Auth API, Assets API, and 72 more. Tagged areas include Last Mile Delivery, Delivery Orchestration, Logistics, Supply Chain, and Route Optimization.
+overview: 'OneRail publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 75 APIs, including Delivery API, Api Auth API, Assets API, and 72 more. Tagged areas include Last Mile Delivery, Delivery Orchestration, Logistics, Supply Chain, and Route Optimization.
 
 
   The OneRail catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OneRail''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 22 more developer resources.'
-random_paper: 2
+  OneRail''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, sandbox, and 28 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -821,15 +855,32 @@ rules:
     warn: 15
   slug: onerail-rules
 scopes:
-- name: Onerail Scopes
+- name: OneRail Scopes
   scope_count: 0
   slug: onerail-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 50.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.39
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -837,13 +888,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 45.7
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 51.7
+    operational_transparency: 26.2
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -863,9 +914,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -873,15 +924,15 @@ score:
 screenshot: https://apis.io/screenshots/onerail/onerail-2026-08-07T190340.png
 security:
 - kind: authentication
-  name: Onerail Authentication
+  name: OneRail Authentication
   slug: onerail-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Onerail Domain Security
+  name: OneRail Domain Security
   slug: onerail-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Onerail Trust Center
+  name: OneRail Trust Center
   slug: onerail-trust-center
   summary_line: SOC 2 Type II, ISO/IEC 27001:2022, GDPR
 skill_count: 4
@@ -901,7 +952,7 @@ tags:
 - Logistics
 - Supply Chain
 - Route Optimization
-- courier-network
+- Courier Network
 - Shipping
 - Fleet Management
 - Transportation

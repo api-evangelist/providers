@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Usda Snap Agentic Access
+  name: USDA SNAP Retailer Locator Agentic Access
   operation_count: 3
   slug: usda-snap-agentic-access
   summary_line: 3 operations
@@ -108,17 +112,17 @@ modified: '2026-07-03'
 name: USDA SNAP Retailer Locator
 nav: Providers
 network: true
-overview: 'USDA SNAP Retailer Locator publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Retailers API and Service API. Tagged areas include SNAP, USDA, Food and Nutrition Administration, FNA, and FNS.
+overview: 'USDA SNAP Retailer Locator publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Retailers API and Service API. Tagged areas include SNAP, USDA, Food and Nutrition Administration, FNA, and FNS.
 
 
   The USDA SNAP Retailer Locator catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   USDA SNAP Retailer Locator''s developer surface includes documentation and 5 more developer resources.'
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 3
-  name: Usda Snap Rate Limits
+  name: USDA SNAP Retailer Locator Rate Limits
   slug: usda-snap-rate-limits
 rules:
 - authorship: generated
@@ -135,9 +139,20 @@ rules:
   slug: usda-snap-rules
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 25.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -147,11 +162,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 43.5
+    contract_quality: 50.0
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 22.4
+    operational_transparency: 7.1
+  previous_composite: 23.0
   provenance:
     agentic_access: derived
     contracts:
@@ -164,9 +179,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -175,7 +190,7 @@ score:
 screenshot: https://apis.io/screenshots/usda-snap/usda-snap-2026-09-02T165228.png
 security:
 - kind: domain-security
-  name: Usda Snap Domain Security
+  name: USDA SNAP Retailer Locator Domain Security
   slug: usda-snap-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: usda-snap

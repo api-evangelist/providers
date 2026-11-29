@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mynectar.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/nectar/terms/nectar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nectar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nectar/privacy/nectar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nectar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nectar/eligibility/nectar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nectar-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nectar/data-license/nectar-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nectar-data-license.yml
 created: '2026-07-17'
 description: Nectar (Nectar Life Sciences) is a hybrid, vertically-integrated allergy care platform combining at-home testing with in-person clinical care. Patients can self-test for dozens of indoor and outdoor environmental allergens using mail-in home kits, then receive personalized treatment including sublingual immunotherapy (allergy drops), prescription nasal sprays, rescue inhalers, and allergy shots. Its flagship Nectar Allergy Center in New York City treats adults and children for environmental allergies, asthma, food allergies, and eczema, alongside virtual telehealth appointments. Nectar is a consumer healthcare provider with no public developer API surface; it was backed by Obvious Ventures, Juxtapose, and Harmony Partners.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nectar.png
@@ -80,13 +104,24 @@ network: true
 overview: 'Nectar is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Tech, Allergy, and Telehealth.
 
 
-  Nectar''s developer surface includes engineering blog, support, signup flow, and 4 more developer resources.'
+  Nectar''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
 random_paper: 13
 score:
   band: emerging
-  composite: 12.9
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +129,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.9
+  previous_composite: 13.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

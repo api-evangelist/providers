@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.7
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -262,6 +266,26 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/datarails_stock/
+- group: other
+  href: https://artifacts.apis.io/datarails/privacy/datarails-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datarails-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datarails/compliance/datarails-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datarails-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/datarails/ai-preferences/datarails-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/datarails-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/datarails/data-license/datarails-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datarails-data-license.yml
 created: '2026-08-01'
 description: 'Datarails is an Excel-native financial planning and analysis (FP&A) platform for the office of the CFO, marketed as FinanceOS. It consolidates data from ERP, CRM, HRIS, billing and operational systems into a single finance data model, then lets finance teams budget, forecast, consolidate, report and build dashboards while continuing to work in Excel through the Datarails Flex add-in. Its API surface is deliberately narrow and unusually agent-first: the primary programmatic interface is a hosted Model Context Protocol server at mcp.datarails.com, secured with OAuth 2.1 and PKCE, exposing roughly two dozen read-only tools for discovering data models, profiling fields, running filtered queries and asynchronous aggregations, and extracting validated financials into Excel. Datarails also ships a first-party Claude Code plugin carrying nineteen published Agent Skills, plus connectors for ChatGPT, Microsoft 365 Copilot and Lovable. The only documented conventional REST operation is
   the Data Gateway Service file-upload endpoint used to push CSV and Excel files into a Filebox.'
@@ -283,13 +307,13 @@ modified: '2026-10-06'
 name: Datarails
 nav: Providers
 network: true
-overview: 'Datarails publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Ready API, .well Known API, and 2 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Accounting.
+overview: 'Datarails publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Health API, Ready API, .well Known API, and 2 more. Tagged areas include Company, FP&A, Financial Planning, Finance, and Accounting.
 
 
   The Datarails catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Datarails'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 33 more developer resources.'
+  Datarails'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 37 more developer resources.'
 plans:
 - name: Datarails Plans
   plan_count: 3
@@ -319,26 +343,42 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 57.7
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: base
+      contribution: -3.24
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 57.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 39.1
+    contract_quality: 44.8
     developer_ergonomics: 61.9
     discoverability: 75.0
-    operational_transparency: 55.3
+    operational_transparency: 52.4
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 56.8
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

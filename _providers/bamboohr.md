@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Bamboohr Agentic Access
+  name: BambooHR Agentic Access
   operation_count: 14
   slug: bamboohr-agentic-access
   summary_line: 14 operations · 5 acting
@@ -57,31 +61,85 @@ apis:
   baseurl_source: declared
   description: Employee directory
   name: BambooHR Directory API
+  phrasing_intents:
+  - id: getEmployeeDirectory
+    intent: Get the employee directory
+    question: How do I get a list of all employees in my company?
+  phrasing_ops: 1
   slug: bamboohr-directory-api
 - baseURL: https://api.bamboohr.com/api/gateway.php
   baseurl_source: declared
   description: Employee records
   name: BambooHR Employees API
+  phrasing_intents:
+  - id: getEmployee
+    intent: Get an employee's profile
+    question: How do I look up an employee's personal and job details by ID?
+  - id: updateEmployee
+    intent: Update an employee's profile
+    question: How do I change an employee's address or phone number?
+  - id: addEmployee
+    intent: Add a new employee
+    question: How do I add a new hire to BambooHR?
+  - id: getEmployeeTable
+    intent: Get rows of a tabular field for an employee
+    question: How do I read the job history or pay history of one employee?
+  - id: addEmployeeTableRow
+    intent: Add a row to a tabular field
+    question: How do I add a new job title or pay change to an employee?
+  phrasing_ops: 5
   slug: bamboohr-employees-api
 - baseURL: https://api.bamboohr.com/api/gateway.php
   baseurl_source: declared
   description: Employee files
   name: BambooHR Files API
+  phrasing_intents:
+  - id: listEmployeeFiles
+    intent: List files attached to an employee
+    question: What documents are on file for an employee?
+  - id: getEmployeeFile
+    intent: Get one employee file
+    question: How do I download a single document from an employee's file?
+  phrasing_ops: 2
   slug: bamboohr-files-api
 - baseURL: https://api.bamboohr.com/api/gateway.php
   baseurl_source: declared
   description: Field metadata
   name: BambooHR Meta API
+  phrasing_intents:
+  - id: listFields
+    intent: List all field names available in BambooHR
+    question: Which field names can I use when pulling employee data?
+  - id: listTables
+    intent: List the tabular data tables in BambooHR
+    question: What tables can I pull tabular data from, like employees or time-off?
+  phrasing_ops: 2
   slug: bamboohr-meta-api
 - baseURL: https://api.bamboohr.com/api/gateway.php
   baseurl_source: declared
   description: Custom and standard reports
   name: BambooHR Reports API
+  phrasing_intents:
+  - id: runReport
+    intent: Run a saved report
+    question: How do I export a saved report as CSV?
+  - id: runCustomReport
+    intent: Run a custom report
+    question: Can I build a report on the fly with my own fields and filters?
+  phrasing_ops: 2
   slug: bamboohr-reports-api
 - baseURL: https://api.bamboohr.com/api/gateway.php
   baseurl_source: declared
   description: Time-off requests and balances
   name: BambooHR Time Off API
+  phrasing_intents:
+  - id: listTimeOffRequests
+    intent: List time off requests
+    question: Which employees have taken time off this month?
+  - id: addTimeOffRequest
+    intent: Request time off for an employee
+    question: How do I request vacation for an employee?
+  phrasing_ops: 2
   slug: bamboohr-time-off-api
 artifact_total: 23
 collections:
@@ -189,6 +247,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.bamboohr.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/bamboohr/compliance/bamboohr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bamboohr-compliance.yml
 created: '2026-05-11'
 description: BambooHR is a cloud-based human resources software platform for small and medium-sized businesses, providing core HR, applicant tracking, onboarding, time tracking, payroll, performance management, and employee self-service. The BambooHR REST API allows developers to read and update employee data, generate reports, manage time-off, and integrate with the HRIS using either OAuth 2.0 or per-customer API keys over HTTPS Basic Auth.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bamboohr.png
@@ -197,14 +260,14 @@ modified: '2026-10-06'
 name: BambooHR
 nav: Providers
 network: true
-overview: 'BambooHR publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Directory API, Employees API, and 5 more. Tagged areas include Human Resources, HRIS, Payroll, Time Tracking, and Applicant Tracking.
+overview: 'BambooHR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Webhooks, Directory API, Employees API, and 5 more. Tagged areas include Human Resources, HRIS, Payroll, Time Tracking, and Applicant Tracking.
 
 
   The BambooHR catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BambooHR''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, pricing, support, and 11 more developer resources.'
-random_paper: 2
+  BambooHR''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, pricing, support, and 12 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -219,29 +282,46 @@ rules:
     warn: 1
   slug: bamboohr-rules
 scopes:
-- name: Bamboohr Scopes
+- name: BambooHR Scopes
   scope_count: 1
   slug: bamboohr-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 40.9
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.04
+      facet: regulatory
+      mean: 18.8
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.13
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 51.8
     developer_ergonomics: 54.8
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 36.9
+    operational_transparency: 14.3
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
@@ -255,8 +335,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -264,19 +344,19 @@ score:
 screenshot: https://apis.io/screenshots/bamboohr/bamboohr-2026-06-20T172934.png
 security:
 - kind: authentication
-  name: Bamboohr Authentication
+  name: BambooHR Authentication
   slug: bamboohr-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Bamboohr Domain Security
+  name: BambooHR Domain Security
   slug: bamboohr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bamboohr Vulnerability Disclosure
+  name: BambooHR Vulnerability Disclosure
   slug: bamboohr-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Bamboohr Trust Center
+  name: BambooHR Trust Center
   slug: bamboohr-trust-center
   summary_line: SOC 2, PCI DSS
 slug: bamboohr

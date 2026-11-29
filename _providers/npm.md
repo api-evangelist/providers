@@ -24,42 +24,69 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 25
   human_in_the_loop: 0
-  name: Npm Agentic Access
-  operation_count: 17
+  name: npm Agentic Access
+  operation_count: 47
   slug: npm-agentic-access
-  summary_line: 17 operations · 8 acting
+  summary_line: 47 operations · 25 acting
 api_count: 3
 apis:
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The npm Registry API provides programmatic access to the npm package registry, the largest software registry in the world hosting over two million JavaScript packages. Developers can query package met
   name: npm Registry API
+  phrasing_intents:
+  - id: getRegistryMetadata
+    intent: Get metadata about the npm registry
+    question: How many documents and how much storage does the npm registry have?
+  phrasing_ops: 1
   slug: registry
 - baseURL: https://registry.npmjs.org
   baseurl_source: spec
   description: The npm Hooks API allows developers to subscribe to notifications about changes in the npm registry. Hooks send HTTP POST payloads to a configured URI whenever a package is changed, enabling developer
   name: npm Hooks API
+  phrasing_intents:
+  - id: listHooks
+    intent: List my webhook subscriptions
+    question: Which webhooks have I subscribed to on npm?
+  - id: createHook
+    intent: Subscribe a webhook to package changes
+    question: How do I get notified when a package I watch is updated?
+  - id: getHook
+    intent: Get a webhook subscription
+    question: What endpoint and secret does one of my webhooks use?
+  - id: updateHook
+    intent: Change a webhook's endpoint or secret
+    question: How do I rotate the secret on an existing webhook?
+  - id: deleteHook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from receiving deliveries?
+  phrasing_ops: 5
   slug: hooks
 - description: 'The npm CLI is the official command-line interface for the npm package manager, providing developers with tools to install, publish, and manage JavaScript packages and their dependencies. It supports '
   name: npm CLI
@@ -71,67 +98,218 @@ apis:
   baseurl_source: declared
   description: Package tarball downloads.
   name: npm Downloads API
+  phrasing_intents:
+  - id: downloadPackageTarball
+    intent: Download a package tarball
+    question: How does npm download a package's tarball during install?
+  phrasing_ops: 1
   slug: npm-downloads-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
-  description: OpenID Connect token exchange for trusted publishing. Exchange OIDC identity tokens from supported CI/CD providers for short-lived npm registry access tokens.
-  name: npm OIDC API
-  slug: npm-oidc-api
-- baseURL: https://registry.npmjs.org
-  baseurl_source: declared
+  conformant_ops: 2
   description: Package metadata retrieval, including full packuments and version-specific documents.
   name: npm Packages API
+  phrasing_intents:
+  - id: getPackageVersionStatus
+    intent: Check the lifecycle status of a package version
+    question: Is a specific version of my package still in validation or awaiting approval?
+  - id: getPackageDocument
+    intent: Get a package's full packument
+    question: Where can I read the full packument for a package, including all versions and maintainers?
+  - id: getPackageVersion
+    intent: Get metadata for one package version
+    question: What dependencies and scripts does a specific version of a package have?
+  phrasing_ops: 3
   slug: npm-packages-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: Full-text search across the npm registry with weighted scoring.
   name: npm Search API
+  phrasing_intents:
+  - id: getsearch
+    intent: Search the npm registry for packages
+    question: How do I find a package by name in the npm registry?
+  phrasing_ops: 1
   slug: npm-search-api
-- baseURL: https://registry.npmjs.org
-  baseurl_source: declared
-  description: Manage npm access tokens for authentication. Create, list, and delete tokens with customizable permissions and restrictions.
-  name: npm Tokens API
-  slug: npm-tokens-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: Configure trusted publisher settings for packages to enable OIDC token exchange from CI/CD providers without long-lived npm tokens.
   name: npm Trusted Publishers API
+  phrasing_intents:
+  - id: listTrustedPublishers
+    intent: List trusted publishers for a package
+    question: Which CI/CD providers are trusted to publish a package?
+  - id: addTrustedPublisher
+    intent: Trust a CI/CD provider to publish a package
+    question: How do I let GitHub Actions publish a package without a long-lived token?
+  - id: removeTrustedPublisher
+    intent: Remove a trusted publisher from a package
+    question: How do I stop a CI/CD provider from publishing a package?
+  phrasing_ops: 3
   slug: npm-trusted-publishers-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Access API from npm — 5 operation(s) for access.
   name: npm Access API
+  phrasing_intents:
+  - id: getTeamPackageGrants
+    intent: List a team's package access
+    question: Which packages does a team have access to in my org?
+  - id: createTeamPackageGrant
+    intent: Grant a team access to a package
+    question: How do I give a team access to a private package?
+  - id: deleteTeamPackageGrant
+    intent: Revoke a team's package access
+    question: How do I remove a team's access to a package?
+  - id: getOrgPackages
+    intent: List packages and access levels for an org
+    question: Which packages does an npm org have access to, and at what level?
+  - id: getPackageCollaborators
+    intent: List a package's collaborators
+    question: Who has access to a package and with what permissions?
+  - id: getPackageVisibility
+    intent: Check a package's visibility
+    question: Is a package public or private?
+  - id: setPackageAccess
+    intent: Set a package's visibility and 2FA policy
+    question: How do I make a package private?
+  phrasing_ops: 7
   slug: npm-access-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: The Audit API from npm — 1 operation(s) for audit.
   name: npm Audit API
+  phrasing_intents:
+  - id: bulkAudit
+    intent: Get security advisories for packages
+    question: Which known security vulnerabilities affect the packages in my project?
+  phrasing_ops: 1
   slug: npm-audit-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: The Org API from npm — 2 operation(s) for org.
   name: npm Org API
+  phrasing_intents:
+  - id: getOrgMembership
+    intent: List users and roles in an org
+    question: Who are the members of my npm organization and what roles do they have?
+  - id: changeOrgMembership
+    intent: Add or change a user's role in an org
+    question: How do I invite a new person to my organization?
+  - id: deleteOrgMembership
+    intent: Remove a user from an org
+    question: How do I remove someone from my organization?
+  - id: getScopeTeams
+    intent: List teams in an org
+    question: What teams exist in my organization?
+  phrasing_ops: 4
   slug: npm-org-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: The Publish API from npm — 1 operation(s) for publish.
   name: npm Publish API
+  phrasing_intents:
+  - id: publish
+    intent: Publish a new package version to the registry
+    question: How do I publish a new version of a package to npm?
+  phrasing_ops: 1
   slug: npm-publish-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: The Stage API from npm — 5 operation(s) for stage.
   name: npm Stage API
+  phrasing_intents:
+  - id: getStageItems
+    intent: List staged package versions
+    question: Which package versions are waiting on review in my staging queue?
+  - id: stagePackageVersion
+    intent: Submit a package version for maintainer review
+    question: How do I stage a new version of my package for my team to review?
+  - id: getStagePackageVersion
+    intent: Get a staged package version
+    question: What metadata is stored for a package version in staging?
+  - id: deleteStagePackageVersion
+    intent: Delete a staged package version
+    question: How do I remove a package version from review before it's approved?
+  - id: approveStagePackageVersion
+    intent: Approve a staged package version
+    question: How do I publish a package version that's waiting in staging?
+  - id: getStagePackageTarball
+    intent: Download a staged package tarball
+    question: Can I download the package tarball from staging before approving it?
+  phrasing_ops: 6
   slug: npm-stage-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: The Team API from npm — 3 operation(s) for team.
   name: npm Team API
+  phrasing_intents:
+  - id: putScopeTeam
+    intent: Create a team in an organization
+    question: How do I create a new team inside an npm organization?
+  - id: deleteTeam
+    intent: Delete a team from an organization
+    question: How do I remove a team from an organization?
+  - id: getTeamMembership
+    intent: List the users in a team
+    question: Who are the members of a particular team in my organization?
+  - id: createTeamMembership
+    intent: Add a user to a team
+    question: How do I add a user to an existing team?
+  - id: deleteTeamMembership
+    intent: Remove a user from a team
+    question: How do I take a user off a team?
+  phrasing_ops: 5
   slug: npm-team-api
 - baseURL: https://registry.npmjs.org
   baseurl_source: declared
   description: Trust-related endpoints for managing package trust and security settings.
   name: npm Trust API
+  phrasing_intents:
+  - id: getTrustedPublishers
+    intent: List trusted publishers for a package
+    question: Which CI/CD services are trusted to publish my package?
+  - id: configureTrustedPublisher
+    intent: Trust a CI service to publish a package
+    question: How do I let GitHub Actions publish to my npm package without long-lived tokens?
+  - id: deleteTrustedPublisher
+    intent: Remove a trusted publisher configuration
+    question: How do I revoke a CI/CD service's trusted publisher access?
+  phrasing_ops: 3
   slug: npm-trust-api
+- baseURL: https://registry.npmjs.org
+  baseurl_source: declared
+  description: OpenID Connect token exchange for trusted publishing. Exchange OIDC identity tokens from supported CI/CD providers for short-lived npm registry access tokens.
+  name: npm OIDC API
+  phrasing_intents:
+  - id: exchangeOidcToken
+    intent: Exchange an OIDC token for an npm token
+    question: How does a CI/CD provider get an npm token from its OIDC identity token?
+  - id: exchangeOidcToken
+    intent: Exchange an OIDC id_token for an npm token
+    question: Can I exchange an OIDC id_token for an npm token for a specific package?
+  phrasing_ops: 2
+  slug: npm-oidc-api
+- baseURL: https://registry.npmjs.org
+  baseurl_source: declared
+  description: Manage npm access tokens for authentication. Create, list, and delete tokens with customizable permissions and restrictions.
+  name: npm Tokens API
+  phrasing_intents:
+  - id: listTokens
+    intent: List my npm access tokens
+    question: Which npm access tokens have I created?
+  - id: createToken
+    intent: Create an npm access token
+    question: How do I generate a short-lived npm token for CI/CD?
+  - id: deleteToken
+    intent: Delete an npm token by its ID
+    question: How do I revoke an npm token using its UUID?
+  - id: deleteToken
+    intent: Revoke an npm access token by UUID or npm_ value
+    question: How do I permanently revoke an npm access token I no longer need?
+  phrasing_ops: 4
+  slug: npm-tokens-api
 artifact_total: 82
 asyncapis:
 - description: The npm Hooks event system delivers HTTP POST payloads to subscriber endpoints whenever changes occur in the npm registry. Hooks can be configured to watch for changes to individual packages, all pack
@@ -398,12 +576,17 @@ common:
   title: ''
   type: StatusPage
   url: https://status.npmjs.org/
+- group: other
+  href: https://artifacts.apis.io/npm/privacy/npm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/npm-privacy-policy.yml
 created: '2026-03-20'
 description: npm is the world's largest software registry, hosting over two million JavaScript packages for the Node.js ecosystem. Their developer platform provides APIs for searching and retrieving package metadata, managing access tokens, subscribing to registry event webhooks, and publishing packages with supply chain provenance verification.
 finops:
 - has_sources: true
   method: generated
-  name: Npm Finops
+  name: npm Finops
   primary_unit: seat
   service_category: Developer Tools / Package Registry
   slug: npm-finops
@@ -507,7 +690,7 @@ json_schemas:
   property_count: 5
   slug: npm-trustedpublisherrequest
 json_structures:
-- name: Npm Structure
+- name: npm Structure
   property_count: 0
   slug: npm-structure
 jsonld:
@@ -520,21 +703,21 @@ modified: '2026-05-19'
 name: npm
 nav: Providers
 network: true
-overview: 'npm publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Registry API, Hooks API, Downloads API, and 14 more. Tagged areas include Packages, JavaScript, Node.js, Package Management, and Registry.
+overview: 'npm publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Registry API, Hooks API, Downloads API, and 14 more. Tagged areas include Packages, JavaScript, Node.js, Package Management, and Registry.
 
 
   The npm catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  npm''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, engineering blog, and 38 more developer resources.'
+  npm''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, engineering blog, and 39 more developer resources.'
 plans:
-- name: Npm Plans Pricing
+- name: npm Plans Pricing
   plan_count: 4
   slug: npm-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Npm Rate Limits
+  name: npm Rate Limits
   slug: npm-rate-limits
 rules:
 - authorship: generated
@@ -561,36 +744,53 @@ rules:
     warn: 4
   slug: npm-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 114
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: npm API Rules
-  rule_count: 73
+  rule_count: 67
   severity_counts:
-    error: 54
+    error: 52
     hint: 0
-    info: 8
-    warn: 11
+    info: 3
+    warn: 12
   slug: npm-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.2
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 42
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.0
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 71.8
+    contract_quality: 71.6
     developer_ergonomics: 67.3
-    discoverability: 69.6
-    operational_transparency: 63.2
-  previous_composite: 49.8
+    discoverability: 62.5
+    operational_transparency: 57.1
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -607,24 +807,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/npm/npm-2026-06-20T190449.png
 security:
 - kind: authentication
-  name: Npm Authentication
+  name: npm Authentication
   slug: npm-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Npm Domain Security
+  name: npm Domain Security
   slug: npm-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Npm Vulnerability Disclosure
+  name: npm Vulnerability Disclosure
   slug: npm-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

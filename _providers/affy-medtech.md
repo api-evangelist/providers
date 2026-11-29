@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -97,17 +101,28 @@ nav: Providers
 network: true
 overview: Affy MedTech is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health IT, Electronic Health Records, and openEHR.
 plans:
-- name: Affy Medtech Plans Pricing
+- name: Affy MedTech Plans Pricing
   plan_count: 0
   slug: affy-medtech-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Affy Medtech Rate Limits
+  name: Affy MedTech Rate Limits
   slug: affy-medtech-rate-limits
 score:
   band: minimal
-  composite: 5.0
+  composite: 4.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 12.1
+      score: 3.9
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.31
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -132,7 +147,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 5.0
+  previous_composite: 4.3
   provenance:
     conformance: first-party
   regulatory:
@@ -140,9 +155,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/affy-medtech/affy-medtech-2026-10-11T093028.png
 security:
 - kind: domain-security
-  name: Affy Medtech Domain Security
+  name: Affy MedTech Domain Security
   slug: affy-medtech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: affy-medtech

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -166,6 +170,11 @@ common:
   title: ''
   type: Blog
   url: https://userpilot.com/blog/
+- group: other
+  href: https://artifacts.apis.io/userpilot/compliance/userpilot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/userpilot-compliance.yml
 created: '2026-05-08'
 description: Userpilot is a product growth platform for in-app onboarding, user engagement, surveys, and product analytics — without code.
 examples:
@@ -246,18 +255,18 @@ modified: '2026-05-19'
 name: Userpilot
 nav: Providers
 network: true
-overview: 'Userpilot publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Background Jobs API, Companies API, and 3 more. Tagged areas include Product, Onboarding, In-App Guidance, Analytics, and Customer Success.
+overview: 'Userpilot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Background Jobs API, Companies API, and 3 more. Tagged areas include Product, Onboarding, In-App Guidance, Analytics, and Customer Success.
 
 
   The Userpilot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Userpilot''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
+  Userpilot''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
 plans:
 - name: Userpilot Plans Pricing
   plan_count: 1
   slug: userpilot-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 1
   name: Userpilot Rate Limits
@@ -276,9 +285,26 @@ rules:
   slug: userpilot-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.18
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 39.3
     catalog_earned_first_party: 0.0
     catalog_gap: 75.8
@@ -286,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 44.0
+    contract_quality: 47.9
     developer_ergonomics: 11.9
     discoverability: 66.7
-    operational_transparency: 7.9
-  previous_composite: 23.5
+    operational_transparency: 9.5
+  previous_composite: 24.2
   provenance:
     agentic_access: derived
     contracts:
@@ -306,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

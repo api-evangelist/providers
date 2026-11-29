@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 asyncapis:
@@ -153,6 +157,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/psc-insurance/terms/psc-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/psc-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/psc-insurance/privacy/psc-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/psc-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/psc-insurance/eligibility/psc-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/psc-insurance-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/psc-insurance/data-license/psc-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/psc-insurance-data-license.yml
 created: '2026-07-25'
 description: PSC Insurance is an Australian insurance broking and intermediary group operating as PSC Insurance Brokers across every Australian state and territory, with a New Zealand arm trading as PSC Broking. It places commercial and SME risk — business packages, construction and civil contracting, public liability, cyber, professional indemnity, directors and officers, management liability, commercial property and industrial special risks, strata, motor and fleet, agribusiness and livestock, workers compensation, financial lines and trade credit, and medical and allied health cover — advising clients rather than carrying underwriting risk itself. Formerly the ASX-listed PSC Insurance Group, the business now sits inside The Ardonagh Group's Australian distribution platform; its former corporate domain pscinsurancegroup.com.au 301-redirects to envest.com.au, and the broking site's security.txt names an @envest.com.au contact. Its API posture is honestly assessed as none. There is no public
   developer portal, no self-serve API, no published OpenAPI or Swagger definition, no GraphQL surface, no Postman collection, no SDK, no webhook catalog, and no ACORD, AL3, IVANS or agency-download reference anywhere on its public estate. Two machine-facing surfaces are confirmed live and neither is documented by PSC — an Auth0-hosted OpenID Connect identity endpoint at login.pscinsurance.com.au fronting a client/broker login wall, and the Sanity Content Lake dataset behind the marketing site, whose GROQ query, document, export and real-time listen endpoints all answer anonymously. Both are vendor infrastructure under PSC tenancy, not developer products. This matches the Australian market seam — the Consumer Data Right that opened banking and energy was designated for general insurance and then deferred, so no forcing function ever reached brokers, and integration here remains partner-gated and broker-platform mediated.
@@ -168,18 +192,29 @@ overview: 'PSC Insurance is profiled on the [APIs.io](https://apis.io/) network.
   The PSC Insurance catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  PSC Insurance''s developer surface includes engineering blog, support, authentication, and 20 more developer resources.'
-random_paper: 19
+  PSC Insurance''s developer surface includes engineering blog, support, authentication, and 24 more developer resources.'
+random_paper: 13
 scopes:
-- name: Psc Insurance Scopes
+- name: PSC Insurance Scopes
   scope_count: 14
   slug: psc-insurance-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 32.6
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.48
+      facet: regulatory
+      mean: 16.6
+      score: 46.5
+      weight: 0.15
+    base: 29.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.97
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -187,12 +222,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 19.0
     discoverability: 58.9
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -200,7 +235,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 32.6
+  previous_composite: 34.0
   provenance:
     conformance: first-party
   regulatory:
@@ -209,8 +244,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 46.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -219,15 +254,15 @@ score:
 screenshot: https://apis.io/screenshots/psc-insurance/psc-insurance-2026-09-02T152303.png
 security:
 - kind: authentication
-  name: Psc Insurance Authentication
+  name: PSC Insurance Authentication
   slug: psc-insurance-authentication
   summary_line: openIdConnect/oauth2/http · 3 schemes
 - kind: domain-security
-  name: Psc Insurance Domain Security
+  name: PSC Insurance Domain Security
   slug: psc-insurance-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Psc Insurance Vulnerability Disclosure
+  name: PSC Insurance Vulnerability Disclosure
   slug: psc-insurance-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: psc-insurance

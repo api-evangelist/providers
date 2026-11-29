@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wageningen University Research Agentic Access
-  operation_count: 55
+  name: Wageningen University & Research Agentic Access
+  operation_count: 37
   slug: wageningen-university-research-agentic-access
-  summary_line: 55 operations
+  summary_line: 37 operations
 api_count: 3
 apis:
 - description: API for scientific data about food products, published by Wageningen Food & Biobased Research (WFBR) through WUR's own Azure API Management instance. Provides software services and algorithms returnin
@@ -69,13 +73,13 @@ apis:
   description: The Raster API from AgroDataCube v2, operated by Wageningen Environmental Research — 4 operations returning GeoTIFF altitude and NDVI imagery.
   name: Wageningen University & Research Raster API
   slug: wageningen-university-research-raster-api
-- baseURL: https://agrodatacube.wur.nl/api/v2/rest
-  baseurl_source: declared
+- baseURL: https://agrodatacube.wur.nl/api/v1/rest
+  baseurl_source: contract
   description: The Retrieve API from AgroDataCube v2, operated by Wageningen Environmental Research — 18 operations over fields, crops, soils, meteo data and code lists.
   name: Wageningen University & Research Retrieve API
   slug: wageningen-university-research-retrieve-api
-- baseURL: https://agrodatacube.wur.nl/api/v2/rest
-  baseurl_source: declared
+- baseURL: https://agrodatacube.wur.nl/api/v1/rest
+  baseurl_source: contract
   description: The Return API from AgroDataCube v2, operated by Wageningen Environmental Research — 9 operations returning meteo stations, regions, soil types and source information.
   name: Wageningen University & Research Return API
   slug: wageningen-university-research-return-api
@@ -105,6 +109,11 @@ collections:
   name: AgroDataCube API v2 Return API
   slug: open-wageningen-university-research-return-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wageningen-university-research/capabilities/wageningen-university-research-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wageningen-university-research-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -194,20 +203,40 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/wageningen-university-research/terms/wageningen-university-research-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wageningen-university-research-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wageningen-university-research/privacy/wageningen-university-research-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wageningen-university-research-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wageningen-university-research/eligibility/wageningen-university-research-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wageningen-university-research-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wageningen-university-research/data-license/wageningen-university-research-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wageningen-university-research-data-license.yml
 created: '2026-06-03'
 description: 'Wageningen University & Research (WUR) is the Dutch public research university and research foundation for healthy food and the living environment, in Wageningen, Netherlands, and ranked #100 in the QS World University Rankings 2025. Its programmable footprint is real but small, and it sits in the research institutes rather than in a central developer platform: AgroDataCube, run by Wageningen Environmental Research at agrodatacube.wur.nl, is a token-gated REST API over an open agri-food data collection for the Netherlands; the WFBR API Portal, run by Wageningen Food & Biobased Research on its own Azure API Management instance, publishes a Food API behind registration and WUR''s own terms of use; the university library operates a complete, keyless OAI-PMH 2.0 endpoint at library.wur.nl/oai over "Wageningen University & Research Publications", serving Dublin Core, MODS, DIDL and OpenAIRE/DataCite metadata; and Wageningen Marine Research runs an OGC WMS/WFS GeoServer at opengeodata.wmr.wur.nl.
   WUR also operates two SAML identity providers registered in SURFconext and therefore eduGAIN. What WUR does not have is a central API programme: there is no institution-wide developer portal, no course-catalog or registrar API (api.wur.nl and ssc.wur.nl resolve but time out from the public internet), and no published OpenAPI of its own — every OpenAPI in this repository is ours, derived from WUR''s Postman collections and from live probes. The Research Portal at research.wur.nl is an Elsevier Pure tenancy: WUR''s data and DOIs, Elsevier''s contract, and it is recorded here as a tenant relationship rather than credited to WUR as engineering.'
 examples:
 - key_count: 2
-  name: Wageningen University Research Cropcodes Example
+  name: Wageningen University & Research Cropcodes Example
   slug: wageningen-university-research-cropcodes-example
 - key_count: 2
-  name: Wageningen University Research Fields Example
+  name: Wageningen University & Research Fields Example
   slug: wageningen-university-research-fields-example
 finops:
 - has_sources: true
   method: generated
-  name: Wageningen University Research Finops
+  name: Wageningen University & Research Finops
   primary_unit: ''
   service_category: Education
   slug: wageningen-university-research-finops
@@ -218,7 +247,7 @@ json_schemas:
   property_count: 2
   slug: wageningen-university-research-field
 json_structures:
-- name: Wageningen University Research Field Structure
+- name: Wageningen University & Research Field Structure
   property_count: 7
   slug: wageningen-university-research-field-structure
 jsonld:
@@ -231,21 +260,21 @@ modified: '2026-08-30'
 name: Wageningen University & Research
 nav: Providers
 network: true
-overview: 'Wageningen University & Research publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Altitude API, KPI API, Raster API, and 5 more. Tagged areas include Education, Higher Education, University, Research, and Research Data.
+overview: 'Wageningen University & Research publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Altitude API, KPI API, Raster API, and 5 more. Tagged areas include Education, Higher Education, University, Research, and Research Data.
 
 
   The Wageningen University & Research catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Wageningen University & Research''s developer surface includes API reference, GitHub presence, authentication, and 17 more developer resources.'
+  Wageningen University & Research''s developer surface includes API reference, GitHub presence, authentication, and 22 more developer resources.'
 plans:
-- name: Wageningen University Research Plans Pricing
+- name: Wageningen University & Research Plans Pricing
   plan_count: 2
   slug: wageningen-university-research-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Wageningen University Research Rate Limits
+  name: Wageningen University & Research Rate Limits
   slug: wageningen-university-research-rate-limits
 rules:
 - authorship: generated
@@ -272,22 +301,33 @@ rules:
   slug: wageningen-university-research-rules
 score:
   band: developing
-  composite: 46.4
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 18.4
+      score: 38.2
+      weight: 0.15
+    base: 46.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.31
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 55.7
     catalog_earned_first_party: 0.0
     catalog_gap: 59.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 44.7
     contract_governance: 28.0
-    contract_quality: 62.3
+    contract_quality: 70.8
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -296,7 +336,13 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 46.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -311,8 +357,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -321,15 +367,15 @@ score:
 screenshot: https://apis.io/screenshots/wageningen-university-research/wageningen-university-research-2026-06-20T201159.png
 security:
 - kind: authentication
-  name: Wageningen University Research Authentication
+  name: Wageningen University & Research Authentication
   slug: wageningen-university-research-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Wageningen University Research Domain Security
+  name: Wageningen University & Research Domain Security
   slug: wageningen-university-research-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Wageningen University Research Vulnerability Disclosure
+  name: Wageningen University & Research Vulnerability Disclosure
   slug: wageningen-university-research-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: wageningen-university-research

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Oauth API from Kontainer DAM & PIM — 1 operation(s) for oauth.
@@ -131,6 +135,16 @@ common:
   title: ''
   type: SignUp
   url: https://kontainer.com/register
+- group: commercial
+  href: https://artifacts.apis.io/kontainer/terms/kontainer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kontainer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kontainer/eligibility/kontainer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kontainer-eligibility.yml
 coverage:
   checked: '2026-10-05'
   detail: Documentation is only available as HTML pages without a machine‑readable OpenAPI or other contract.
@@ -165,12 +179,12 @@ overview: 'Kontainer DAM & PIM is listed with 1 API on the [APIs.io](https://api
   The Kontainer DAM & PIM catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kontainer DAM & PIM''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 13 more developer resources.'
+  Kontainer DAM & PIM''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, and 15 more developer resources.'
 plans:
-- name: Kontainer Plans Pricing
+- name: Kontainer DAM & PIM Plans Pricing
   plan_count: 4
   slug: kontainer-plans-pricing
-random_paper: 11
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -185,24 +199,41 @@ rules:
     warn: 1
   slug: kontainer-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.94
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 19.9
-    developer_ergonomics: 16.7
-    discoverability: 56.3
+    contract_quality: 23.1
+    developer_ergonomics: 33.3
+    discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 33.3
+  previous_composite: 31.9
   provenance:
     conformance: derived
     contracts:
@@ -216,17 +247,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/kontainer/kontainer-2026-11-03T134517.png
 security:
 - kind: domain-security
-  name: Kontainer Domain Security
+  name: Kontainer DAM & PIM Domain Security
   slug: kontainer-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: kontainer

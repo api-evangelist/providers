@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Airgas provides industrial, medical, and specialty gases and related products. The Airgas online platform supports B2B ordering, account management, order tracking, digital proof of delivery, and supp
@@ -128,6 +132,26 @@ common:
   title: Airgas Vocabulary
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/airgas/refs/heads/main/vocabulary/airgas-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/airgas/terms/airgas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airgas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airgas/privacy/airgas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airgas-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airgas/eligibility/airgas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airgas-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/airgas/data-license/airgas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airgas-data-license.yml
 coverage:
   checked: '2026-08-30'
   detail: Airgas markets machine-to-machine integration — cXML/OCI punchout, hosted catalogs, and EDI order, ASN and invoice documents — on its eBusiness Solutions page, but publishes no endpoint, no supplier setup document and no contract; the page's only next step is the Airgas SupplySync contact form that hands you to the eBusiness Solutions team.
@@ -214,7 +238,7 @@ overview: 'Airgas is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Airgas catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Airgas'' developer surface includes developer portal, getting-started guide, support, engineering blog, documentation, and 14 more developer resources.'
+  Airgas'' developer surface includes developer portal, getting-started guide, support, engineering blog, documentation, and 18 more developer resources.'
 plans:
 - name: Airgas Plans Pricing
   plan_count: 0
@@ -254,9 +278,20 @@ rules:
   slug: airgas-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.22
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
@@ -264,13 +299,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 41.7
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 38.1
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 30.0
+  previous_composite: 31.2
   provenance:
     conformance: first-party
   regulatory:
@@ -278,9 +313,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

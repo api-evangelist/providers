@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 6
   human_in_the_loop: 0
   name: Workday Report Writer Agentic Access
-  operation_count: 19
+  operation_count: 21
   slug: workday-report-writer-agentic-access
-  summary_line: 19 operations · 5 acting
+  summary_line: 21 operations · 6 acting
 api_count: 4
 apis:
 - description: SOAP web service API for creating, managing, and executing custom reports in Workday using Report Writer functionality. Provides programmatic access to report definitions, calculated fields, and repor
@@ -274,6 +278,26 @@ common:
   title: ''
   type: APIReference
   url: https://community.workday.com/sites/default/files/file-hosting/productionapi/index.html
+- group: commercial
+  href: https://artifacts.apis.io/workday-report-writer/terms/workday-report-writer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workday-report-writer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workday-report-writer/privacy/workday-report-writer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workday-report-writer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workday-report-writer/compliance/workday-report-writer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workday-report-writer-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/workday-report-writer/data-license/workday-report-writer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workday-report-writer-data-license.yml
 created: '2024-01-01'
 description: APIs for Workday Report Writer - a tool for creating custom reports and data extracts from Workday HCM and Financial systems.
 features:
@@ -322,13 +346,13 @@ modified: '2026-05-19'
 name: Workday Report Writer
 nav: Providers
 network: true
-overview: 'Workday Report Writer publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Definition API, Buckets API, Custom Reports API, and 6 more. Tagged areas include Analytics, Enterprise, ERP, Finance, and HRMS.
+overview: 'Workday Report Writer publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agent Definition API, Buckets API, Custom Reports API, and 6 more. Tagged areas include Analytics, Enterprise, ERP, Finance, and HRMS.
 
 
   The Workday Report Writer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workday Report Writer''s developer surface includes authentication, developer portal, getting-started guide, documentation, sandbox, support, engineering blog, and 22 more developer resources.'
+  Workday Report Writer''s developer surface includes authentication, developer portal, getting-started guide, documentation, sandbox, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Workday Report Writer Plans Pricing
   plan_count: 1
@@ -352,9 +376,31 @@ rules:
   slug: workday-report-writer-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.4
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: 0.05
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.19
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 47.7
     catalog_earned_first_party: 0.0
     catalog_gap: 67.4
@@ -362,16 +408,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 9.8
-    contract_quality: 56.3
+    contract_quality: 61.3
     developer_ergonomics: 56.0
     discoverability: 62.5
-    operational_transparency: 42.1
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 51.4
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     contracts:
@@ -384,9 +430,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

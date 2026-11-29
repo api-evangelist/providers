@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 5.6
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Agentdistributionservices Com Agentic Access
+  name: Agent Distribution Agentic Access
   operation_count: 5
   slug: agentdistributionservices-com-agentic-access
   summary_line: 5 operations · 1 acting
@@ -151,6 +155,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://agentdistributionservices.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/agentdistributionservices-com/terms/agentdistributionservices-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentdistributionservices-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentdistributionservices-com/privacy/agentdistributionservices-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentdistributionservices-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentdistributionservices-com/eligibility/agentdistributionservices-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentdistributionservices-com-eligibility.yml
 created: '2026-10-31'
 description: Agent Distribution provides a platform that enables businesses to distribute their products through agents. The service offers tools for planning distribution paths, managing permissions, and connecting agents with product offerings. It includes a free preflight tool for public product information, pricing plans, and detailed documentation on how agents can integrate and operate within the system. The website outlines the product’s capabilities, pricing, privacy policy, and terms of service, emphasizing a read‑only, no‑account approach for initial exploration.
 jsonld:
@@ -173,12 +192,12 @@ overview: 'Agent Distribution is listed with 1 API on the [APIs.io](https://apis
   The Agent Distribution catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Distribution''s developer surface includes documentation, API reference, pricing, and 18 more developer resources.'
+  Agent Distribution''s developer surface includes documentation, API reference, pricing, and 21 more developer resources.'
 plans:
-- name: Agentdistributionservices Com Plans Pricing
+- name: Agent Distribution Plans Pricing
   plan_count: 1
   slug: agentdistributionservices-com-plans-pricing
-random_paper: 23
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -193,24 +212,35 @@ rules:
     warn: 1
   slug: agentdistributionservices-com-rules
 score:
-  band: emerging
-  composite: 20.4
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 26.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.61
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 56.8
     catalog_earned_first_party: 8.0
     catalog_gap: 58.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 10.7
-    developer_ergonomics: 8.3
-    discoverability: 61.7
+    contract_quality: 12.7
+    developer_ergonomics: 16.7
+    discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 25.9
+  previous_composite: 26.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -220,17 +250,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agentdistributionservices Com Domain Security
+  name: Agent Distribution Domain Security
   slug: agentdistributionservices-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: agentdistributionservices-com

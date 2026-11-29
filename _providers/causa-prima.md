@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.4
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -57,6 +61,7 @@ apis:
   slug: causa-prima-invoices-api
 - baseURL: https://scribo.causaprima.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Jurisdictions API from Causa Prima — 1 operation(s) for jurisdictions.
   name: Causa Prima Jurisdictions API
   slug: causa-prima-jurisdictions-api
@@ -82,6 +87,11 @@ common:
   title: ''
   type: CapabilityMap
   url: capabilities/causa-prima-capability-edges.yml
+- group: other
+  href: https://artifacts.apis.io/causa-prima/privacy/causa-prima-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/causa-prima-privacy-policy.yml
 - group: company
   title: ''
   type: Website
@@ -210,14 +220,14 @@ modified: '2026-07-18'
 name: Causa Prima
 nav: Providers
 network: true
-overview: 'Causa Prima publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Invoices API, Jurisdictions API, and Scribo API. Tagged areas include Company, Artificial Intelligence, Fintech, E-Invoicing, and Invoicing.
+overview: 'Causa Prima publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Invoices API, Jurisdictions API, and Scribo API. Tagged areas include Company, Artificial Intelligence, Fintech, E-Invoicing, and Invoicing.
 
 
   The Causa Prima catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Causa Prima''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, and 21 more developer resources.'
-random_paper: 3
+  Causa Prima''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, and 22 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -233,22 +243,39 @@ rules:
   slug: causa-prima-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.08
+      facet: regulatory
+      mean: 19.5
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.98
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 52.2
+    contract_quality: 53.1
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -257,14 +284,14 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 42.1
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 3
     mcp: first-party
     skills: first-party
@@ -273,9 +300,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

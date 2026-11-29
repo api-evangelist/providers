@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 26
   human_in_the_loop: 3
   name: Carbon Arc Agentic Access
   operation_count: 92
   slug: carbon-arc-agentic-access
-  summary_line: 92 operations · 27 acting · 3 human-in-the-loop
+  summary_line: 92 operations · 26 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.carbonarc.co
@@ -121,7 +125,7 @@ apis:
   description: The Transcripts API from Carbon Arc — 7 operation(s) for transcripts.
   name: Carbon Arc Transcripts API
   slug: carbon-arc-transcripts-api
-artifact_total: 25
+artifact_total: 62
 common:
 - group: agent
   href: https://artifacts.apis.io/carbon-arc/agentic-access/carbon-arc-agentic-access.yml
@@ -191,18 +195,129 @@ json_schemas:
 - name: AssetDetailResponse
   property_count: 16
   slug: carbon-arc-asset-detail-response
+- name: BlockDatasetCutsResponse
+  property_count: 2
+  slug: carbon-arc-block-dataset-cuts-response
+- name: BlockDatasetsResponse
+  property_count: 1
+  slug: carbon-arc-block-datasets-response
+- name: CakeTaskScheduleResponse
+  property_count: 1
+  slug: carbon-arc-cake-task-schedule-response
+- name: DataDictionary
+  property_count: 4
+  slug: carbon-arc-data-dictionary
+- name: DataLibrarySourcesResponse
+  property_count: 5
+  slug: carbon-arc-data-library-sources-response
+- name: DataSource
+  property_count: 9
+  slug: carbon-arc-data-source
+- name: DataSourcesResponse
+  property_count: 5
+  slug: carbon-arc-data-sources-response
+- name: EntityDetailsResponse
+  property_count: 7
+  slug: carbon-arc-entity-details-response
+- name: EntityResponse
+  property_count: 5
+  slug: carbon-arc-entity-response
 - name: FrameworkMetadataResponse
   property_count: 14
   slug: carbon-arc-framework-metadata-response
 - name: FrameworkOrderRead
   property_count: 16
   slug: carbon-arc-framework-order-read
+- name: GrantBucketAccessRequest
+  property_count: 4
+  slug: carbon-arc-grant-bucket-access-request
+- name: GrantBucketAccessResponse
+  property_count: 7
+  slug: carbon-arc-grant-bucket-access-response
+- name: GrantDatasetRequest
+  property_count: 4
+  slug: carbon-arc-grant-dataset-request
+- name: GrantDatasetResponse
+  property_count: 8
+  slug: carbon-arc-grant-dataset-response
+- name: GraphSourcesResponse
+  property_count: 4
+  slug: carbon-arc-graph-sources-response
+- name: InsightLinkedResponse
+  property_count: 2
+  slug: carbon-arc-insight-linked-response
+- name: InsightListResponse
+  property_count: 3
+  slug: carbon-arc-insight-list-response
+- name: InsightResponse
+  property_count: 5
+  slug: carbon-arc-insight-response
+- name: InsightSearchIdsResponse
+  property_count: 3
+  slug: carbon-arc-insight-search-ids-response
+- name: InsightStoreResponse
+  property_count: 3
+  slug: carbon-arc-insight-store-response
+- name: ListAssetsResponse
+  property_count: 2
+  slug: carbon-arc-list-assets-response
+- name: MatchResult
+  property_count: 3
+  slug: carbon-arc-match-result
 - name: MaterializedPrism
   property_count: 12
   slug: carbon-arc-materialized-prism
+- name: PersonaInput
+  property_count: 4
+  slug: carbon-arc-persona-input
+- name: PublicPrismsResponse
+  property_count: 4
+  slug: carbon-arc-public-prisms-response
 - name: QueryJobResponse
   property_count: 12
   slug: carbon-arc-query-job-response
+- name: ResetCredentialsRequest
+  property_count: 3
+  slug: carbon-arc-reset-credentials-request
+- name: RevokeBucketAccessRequest
+  property_count: 4
+  slug: carbon-arc-revoke-bucket-access-request
+- name: RevokeBucketAccessResponse
+  property_count: 7
+  slug: carbon-arc-revoke-bucket-access-response
+- name: RevokeDatasetRequest
+  property_count: 4
+  slug: carbon-arc-revoke-dataset-request
+- name: TrackingEventRequest
+  property_count: 7
+  slug: carbon-arc-tracking-event-request
+- name: TranscriptDetailItem
+  property_count: 13
+  slug: carbon-arc-transcript-detail-item
+- name: TranscriptEntityCount
+  property_count: 3
+  slug: carbon-arc-transcript-entity-count
+- name: TranscriptListResponse
+  property_count: 4
+  slug: carbon-arc-transcript-list-response
+- name: TranscriptPurchaseResponse
+  property_count: 5
+  slug: carbon-arc-transcript-purchase-response
+- name: TranscriptRegionCount
+  property_count: 2
+  slug: carbon-arc-transcript-region-count
+- name: VerifyBucketAccessRequest
+  property_count: 3
+  slug: carbon-arc-verify-bucket-access-request
+- name: VerifyBucketAccessResponse
+  property_count: 10
+  slug: carbon-arc-verify-bucket-access-response
+- name: VerifyDatasetAccessRequest
+  property_count: 4
+  slug: carbon-arc-verify-dataset-access-request
+- name: VerifyDatasetAccessResponse
+  property_count: 9
+  slug: carbon-arc-verify-dataset-access-response
 jsonld:
 - class_count: 120
   name: Carbon Arc Context
@@ -213,11 +328,11 @@ modified: '2026-10-06'
 name: Carbon Arc
 nav: Providers
 network: true
-overview: 'Carbon Arc publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Block API, Bucket Access API, Catalog API, and 12 more. Tagged areas include Artificial Intelligence, Infrastructure, Platform, MLOps, and Enterprise.
+overview: 'Carbon Arc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Block API, Bucket Access API, Catalog API, and 12 more. Tagged areas include Artificial Intelligence, Infrastructure, Platform, MLOps, and Enterprise.
 
 
   The Carbon Arc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 0
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -233,9 +348,26 @@ rules:
   slug: carbon-arc-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 26.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.76
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
@@ -245,11 +377,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 53.8
+    contract_quality: 60.6
     developer_ergonomics: 7.1
-    discoverability: 62.5
+    discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 26.2
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,9 +396,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

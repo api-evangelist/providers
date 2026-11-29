@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Bland Ai Agentic Access
+  name: Bland AI Agentic Access
   operation_count: 4
   slug: bland-ai-agentic-access
   summary_line: 4 operations · 2 acting · 1 human-in-the-loop
@@ -133,7 +137,7 @@ description: Bland AI is an enterprise-grade conversational voice AI platform fo
 finops:
 - has_sources: true
   method: generated
-  name: Bland Ai Finops
+  name: Bland AI Finops
   primary_unit: ''
   service_category: AI
   slug: bland-ai-finops
@@ -148,7 +152,7 @@ modified: '2026-05-08'
 name: Bland AI
 nav: Providers
 network: true
-overview: 'Bland AI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, and 1 more. Tagged areas include Artificial Intelligence, Voice, Agents, Phone, and Real-Time.
+overview: 'Bland AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Calls API, and 1 more. Tagged areas include Artificial Intelligence, Voice, Agents, Phone, and Real-Time.
 
 
   The Bland AI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -156,13 +160,13 @@ overview: 'Bland AI publishes 2 API contracts indexed on the [APIs.io](https://a
 
   Bland AI''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Bland Ai Plans Pricing
+- name: Bland AI Plans Pricing
   plan_count: 5
   slug: bland-ai-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 9
-  name: Bland Ai Rate Limits
+  name: Bland AI Rate Limits
   slug: bland-ai-rate-limits
 rules:
 - authorship: generated
@@ -179,7 +183,24 @@ rules:
   slug: bland-ai-rules
 score:
   band: thin
-  composite: 33.0
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.52
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -189,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 44.1
+    contract_quality: 50.7
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 33.0
+    operational_transparency: 21.4
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -210,8 +231,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -219,15 +240,15 @@ score:
 screenshot: https://apis.io/screenshots/bland-ai/bland-ai-2026-06-20T173346.png
 security:
 - kind: authentication
-  name: Bland Ai Authentication
+  name: Bland AI Authentication
   slug: bland-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bland Ai Domain Security
+  name: Bland AI Domain Security
   slug: bland-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bland Ai Vulnerability Disclosure
+  name: Bland AI Vulnerability Disclosure
   slug: bland-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bland-ai

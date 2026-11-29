@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 34
+- acting_count: 33
   human_in_the_loop: 0
   name: Ansa Agentic Access
   operation_count: 53
   slug: ansa-agentic-access
-  summary_line: 53 operations · 34 acting
+  summary_line: 53 operations · 33 acting
 api_count: 1
 apis:
 - baseURL: https://api.getansa.com
@@ -264,6 +268,26 @@ common:
   title: ''
   type: Website
   url: https://www.ansa.dev/
+- group: commercial
+  href: https://artifacts.apis.io/ansa/terms/ansa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ansa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ansa/privacy/ansa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ansa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ansa/eligibility/ansa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ansa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ansa/data-license/ansa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ansa-data-license.yml
 created: '2026-07-17'
 description: Ansa is a stored-value platform that lets businesses launch branded digital wallets — closed-loop balances, incentives, and loyalty — to turn payments into a revenue and retention driver. Its REST API and mobile SDKs (AnsaCore and AnsaUI for iOS, Android, and React Native) cover customers, payment methods, wallet funding, transactions, refunds, customer segments, incentive campaigns, promotional accounts, virtual cards, settlements, and webhooks. Authentication is via environment-scoped API keys with idempotency and cursor pagination. Ansa is backed by Bain Capital Ventures and targets marketplaces, platform businesses, and quick-service restaurants.
 image: https://cdn.prod.website-files.com/64de31babb6dd82d228e90ab/66281fc1b9e68f64aa95a0e3_meta_image_ansa_home.png
@@ -272,14 +296,14 @@ modified: '2026-07-17'
 name: Ansa
 nav: Providers
 network: true
-overview: 'Ansa publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Add Incentive API, Customer Segments API, Customers API, and 4 more. Tagged areas include Company, Fintech, Payments, Stored Value, and Digital Wallet.
+overview: 'Ansa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Add Incentive API, Customer Segments API, Customers API, and 4 more. Tagged areas include Company, Fintech, Payments, Stored Value, and Digital Wallet.
 
 
   The Ansa catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ansa''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 26 more developer resources.'
-random_paper: 11
+  Ansa''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 30 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -294,24 +318,41 @@ rules:
     warn: 10
   slug: ansa-rules
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.78
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 55.4
+    contract_quality: 57.2
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 49.4
+    operational_transparency: 26.2
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -327,9 +368,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

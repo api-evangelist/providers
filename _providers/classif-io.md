@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: One of the sixteen demo classification APIs Classif.io advertised, named "Fashion Style classification API" in the site navigation of the last archived capture of the homepage (2025-03-21). What the A
@@ -103,7 +107,7 @@ description: 'Classif.io was a machine-learning classification service that offe
 finops:
 - has_sources: true
   method: probed
-  name: Classif Io Finops
+  name: Classif.io Finops
   primary_unit: ''
   service_category: API
   slug: classif-io-finops
@@ -124,13 +128,13 @@ overview: 'Classif.io is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   The Classif.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Classif Io Plans Pricing
+- name: Classif.io Plans Pricing
   plan_count: 0
   slug: classif-io-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Classif Io Rate Limits
+  name: Classif.io Rate Limits
   slug: classif-io-rate-limits
 rules:
 - authorship: unmarked
@@ -147,7 +151,18 @@ rules:
   slug: classif-io-rules
 score:
   band: minimal
-  composite: 8.2
+  composite: 8.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 10.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.66
   coverage:
     artifact_dirs: 9
     catalog_earned: 43.8
@@ -159,19 +174,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 11.4
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 8.2
+  previous_composite: 8.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

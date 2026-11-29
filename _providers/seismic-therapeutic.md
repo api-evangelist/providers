@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -71,6 +75,11 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/Seismic_Tx
+- group: other
+  href: https://artifacts.apis.io/seismic-therapeutic/privacy/seismic-therapeutic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seismic-therapeutic-privacy-policy.yml
 created: '2026-07-17'
 description: Seismic Therapeutic is a clinical-stage biopharmaceutical company developing transformative biologic medicines for autoimmune and inflammatory diseases. The company pairs structural biology with machine learning through its proprietary IMPACT platform to design multi-functional antibodies and Immunoglobulin Sculpting (IgSc) enzymes across cell-mediated, allergic, and antibody-mediated immune diseases. Surfaced as a portfolio company of Bessemer Venture Partners, GV, and Lightspeed Venture Partners, it was added to the API Evangelist network as a lead for enrichment. As a therapeutics R&D company it publishes no public developer or API surface at seismictx.com; this profile captures its corporate identity only.
 image: https://seismictx.com/wp-content/uploads/2023/09/Seismic-website-universal-social-preview-card-final-Sept-2023.png
@@ -82,13 +91,24 @@ network: true
 overview: 'Seismic Therapeutic is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Biopharmaceutical, Immunology, and Drug Discovery.
 
 
-  Seismic Therapeutic''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 8
+  Seismic Therapeutic''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 6.6
+  composite: 7.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 8.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.08
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -96,7 +116,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -108,15 +128,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 6.6
+  previous_composite: 7.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 3.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

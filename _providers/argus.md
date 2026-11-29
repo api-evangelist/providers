@@ -24,14 +24,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The ARGUS API is a cloud-based integration gateway that provides programmatic access to data in ARGUS Enterprise and other cloud-enabled ARGUS solutions. It enables users to extract and ingest data, t
@@ -183,6 +187,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/argus-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/argus/privacy/argus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/argus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/argus/compliance/argus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/argus-compliance.yml
 coverage:
   checked: '2026-10-20'
   detail: The ARGUS API is described only in product marketing; its documentation link resolves to the downloads page, and the ARGUS Intelligence Platform host (platform.altusintelligence.com) serves an SPA shell for every path while a POST to /mcp is refused 403 at CloudFront, so no public contract exists.
@@ -213,7 +227,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Argus Finops
+  name: ARGUS Finops
   primary_unit: request
   service_category: API
   slug: argus-finops
@@ -240,35 +254,46 @@ network: true
 overview: 'ARGUS is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Altus Group, Asset Management, Commercial Real Estate, Fund Management, and Portfolio Management.
 
 
-  ARGUS''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, release notes, and 20 more developer resources.'
+  ARGUS''s developer surface includes engineering blog, documentation, getting-started guide, developer portal, support, training material, release notes, and 22 more developer resources.'
 plans:
-- name: Argus Plans Pricing
+- name: ARGUS Plans Pricing
   plan_count: 0
   slug: argus-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Argus Rate Limits
+  name: ARGUS Rate Limits
   slug: argus-rate-limits
 score:
   band: thin
-  composite: 30.1
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 30.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.78
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
-    discoverability: 63.4
-    operational_transparency: 26.3
-  previous_composite: 31.5
+    discoverability: 64.3
+    operational_transparency: 26.2
+  previous_composite: 30.8
   provenance:
     conformance: first-party
   regulatory:
@@ -276,9 +301,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -287,15 +312,15 @@ score:
 screenshot: https://apis.io/screenshots/argus/argus-2026-06-20T172427.png
 security:
 - kind: authentication
-  name: Argus Authentication
+  name: ARGUS Authentication
   slug: argus-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Argus Domain Security
+  name: ARGUS Domain Security
   slug: argus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Argus Trust Center
+  name: ARGUS Trust Center
   slug: argus-trust-center
   summary_line: ISO/IEC 27001 (Altus Group), SOC 3 Type 2 (ARGUS Cloud (2025)), SOC 3 Type 2 (ARGUS Intelligence Platform (2025)), SOC 3 report (Altus Finance Active / Fairways (2024)), SOC 2 Type II (Altus Group)
 slug: argus

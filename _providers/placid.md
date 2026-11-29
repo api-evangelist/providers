@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -52,6 +56,23 @@ apis:
   baseurl_source: declared
   description: The Openai API from Placid — 5 operation(s) for openai.
   name: Placid Openai API
+  phrasing_intents:
+  - id: get_templates
+    intent: List my AI image templates
+    question: Which templates do I have available for generating images?
+  - id: create_image
+    intent: Generate an image from a template
+    question: How do I turn a template into a finished image with my own text and pictures?
+  - id: create_pdf
+    intent: Generate a PDF from a template
+    question: Can I turn a template into a PDF document instead of an image?
+  - id: create_video
+    intent: Generate a video from a template
+    question: How do I animate a template into a video?
+  - id: get_video
+    intent: Get a generated video
+    question: How do I download a video I already generated?
+  phrasing_ops: 5
   slug: placid-openai-api
 artifact_total: 14
 common:
@@ -194,6 +215,31 @@ common:
   title: ''
   type: SignUp
   url: https://placid.app/register
+- group: commercial
+  href: https://artifacts.apis.io/placid/terms/placid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/placid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/placid/privacy/placid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/placid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/placid/eligibility/placid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/placid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/placid/ai-preferences/placid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/placid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/placid/data-license/placid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/placid-data-license.yml
 created: '2026-10-28'
 description: Placid provides a platform for automating the creation of on‑brand visual assets such as images, videos and PDFs. Users can design custom templates and generate media at scale via a REST API, a URL‑based API, or no‑code integrations. The service aims to save time for developers, marketers and designers by removing the manual effort of producing repetitive graphics, while offering SDKs and integrations for popular workflows. Placid’s tools support dynamic content, branding consistency, and rapid iteration, making creative automation accessible to teams of any size.
 image: https://placid.app/images/logo-footer.png
@@ -226,12 +272,12 @@ overview: 'Placid publishes 1 API contract indexed on the [APIs.io](https://apis
   The Placid catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Placid''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
+  Placid''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Placid Plans Pricing
   plan_count: 0
   slug: placid-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Placid Rate Limits
@@ -256,29 +302,46 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.0
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 17.9
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.46
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 8.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 43.3
+    contract_quality: 59.3
+    developer_ergonomics: 61.2
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.6
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,10 +357,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

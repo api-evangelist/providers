@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 119
   human_in_the_loop: 0
-  name: Cloudtruth Agentic Access
+  name: CloudTruth Agentic Access
   operation_count: 211
   slug: cloudtruth-agentic-access
   summary_line: 211 operations · 119 acting
@@ -153,7 +157,7 @@ apis:
   description: The Service Accounts API from CloudTruth — 3 operation(s) for service accounts.
   name: CloudTruth Service Accounts API
   slug: cloudtruth-service-accounts-api
-artifact_total: 37
+artifact_total: 91
 asyncapis:
 - description: ''
   name: Cloudtruth Webhooks
@@ -279,18 +283,39 @@ common:
   title: ''
   type: Website
   url: https://cloudtruth.com/
+- group: commercial
+  href: https://artifacts.apis.io/cloudtruth/terms/cloudtruth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudtruth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudtruth/privacy/cloudtruth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudtruth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudtruth/eligibility/cloudtruth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudtruth-eligibility.yml
 created: '2026-10-09'
 description: CloudTruth provides a Config Data Platform that helps enterprises eliminate misconfigurations across cloud, IaC, and application settings. The platform enables teams to centrally manage configuration data, enforce policies, and integrate with CI/CD pipelines, Kubernetes, Terraform, and other tools. CloudTruth offers secure storage, versioning, and audit trails for configuration values, supporting compliance and reducing risk of configuration drift. It serves developers, DevOps, and security engineers seeking reliable configuration management at scale.
 finops:
 - has_sources: true
   method: derived
-  name: Cloudtruth Finops
+  name: CloudTruth Finops
   primary_unit: ''
   service_category: ''
   slug: cloudtruth-finops
   template: true
 image: https://cloudtruth.com/wp-content/uploads/2025/06/drift-logo-1.svg
 json_schemas:
+- name: AuditTrail
+  property_count: 12
+  slug: cloudtruth-audit-trail
+- name: AuditTrailSummary
+  property_count: 4
+  slug: cloudtruth-audit-trail-summary
 - name: AwsPull
   property_count: 15
   slug: cloudtruth-aws-pull
@@ -300,15 +325,171 @@ json_schemas:
 - name: AzureKeyVaultPush
   property_count: 17
   slug: cloudtruth-azure-key-vault-push
+- name: BackupDataSnapshot
+  property_count: 4
+  slug: cloudtruth-backup-data-snapshot
+- name: ExpiredValuesResponse
+  property_count: 1
+  slug: cloudtruth-expired-values-response
+- name: ExpiringValuesResponse
+  property_count: 1
+  slug: cloudtruth-expiring-values-response
+- name: FeaturesResponse
+  property_count: 4
+  slug: cloudtruth-features-response
+- name: GeneratedPasswordResponse
+  property_count: 1
+  slug: cloudtruth-generated-password-response
+- name: Grant
+  property_count: 7
+  slug: cloudtruth-grant
+- name: GrantUpdate
+  property_count: 7
+  slug: cloudtruth-grant-update
+- name: GroupAddRemove
+  property_count: 7
+  slug: cloudtruth-group-add-remove
+- name: Group
+  property_count: 7
+  slug: cloudtruth-group
+- name: ImportCreateRequest
+  property_count: 10
+  slug: cloudtruth-import-create-request
+- name: ImportCreateResponse
+  property_count: 1
+  slug: cloudtruth-import-create-response
+- name: InvitationCreate
+  property_count: 2
+  slug: cloudtruth-invitation-create
+- name: InvitationPublic
+  property_count: 9
+  slug: cloudtruth-invitation-public
+- name: Invitation
+  property_count: 10
+  slug: cloudtruth-invitation
+- name: LogDestinations
+  property_count: 13
+  slug: cloudtruth-log-destinations
+- name: MembershipCreate
+  property_count: 2
+  slug: cloudtruth-membership-create
+- name: Membership
+  property_count: 7
+  slug: cloudtruth-membership
+- name: MevLagResponse
+  property_count: 5
+  slug: cloudtruth-mev-lag-response
+- name: OrganizationCreate
+  property_count: 2
+  slug: cloudtruth-organization-create
+- name: Organization
+  property_count: 22
+  slug: cloudtruth-organization
+- name: PaginatedAuditTrailList
+  property_count: 4
+  slug: cloudtruth-paginated-audit-trail-list
+- name: PaginatedGrantList
+  property_count: 4
+  slug: cloudtruth-paginated-grant-list
+- name: PaginatedGroupList
+  property_count: 4
+  slug: cloudtruth-paginated-group-list
+- name: PaginatedInvitationList
+  property_count: 4
+  slug: cloudtruth-paginated-invitation-list
+- name: PaginatedLogDestinationsList
+  property_count: 4
+  slug: cloudtruth-paginated-log-destinations-list
+- name: PaginatedMembershipList
+  property_count: 4
+  slug: cloudtruth-paginated-membership-list
+- name: PaginatedOrganizationList
+  property_count: 4
+  slug: cloudtruth-paginated-organization-list
+- name: PaginatedServiceAccountList
+  property_count: 4
+  slug: cloudtruth-paginated-service-account-list
+- name: PaginatedUserList
+  property_count: 4
+  slug: cloudtruth-paginated-user-list
+- name: PaginatedWebHooksList
+  property_count: 4
+  slug: cloudtruth-paginated-web-hooks-list
 - name: Parameter
   property_count: 20
   slug: cloudtruth-parameter
+- name: ParameterTypeRule
+  property_count: 9
+  slug: cloudtruth-parameter-type-rule
+- name: ParameterTypeRuleUpdate
+  property_count: 7
+  slug: cloudtruth-parameter-type-rule-update
+- name: ParameterType
+  property_count: 10
+  slug: cloudtruth-parameter-type
+- name: ParameterTypeUpdate
+  property_count: 7
+  slug: cloudtruth-parameter-type-update
 - name: PatchedAwsPull
   property_count: 15
   slug: cloudtruth-patched-aws-pull
+- name: PatchedGrantUpdate
+  property_count: 7
+  slug: cloudtruth-patched-grant-update
+- name: PatchedGroup
+  property_count: 7
+  slug: cloudtruth-patched-group
+- name: PatchedInvitation
+  property_count: 10
+  slug: cloudtruth-patched-invitation
+- name: PatchedLogDestinations
+  property_count: 13
+  slug: cloudtruth-patched-log-destinations
+- name: PatchedMembership
+  property_count: 7
+  slug: cloudtruth-patched-membership
+- name: PatchedOrganization
+  property_count: 22
+  slug: cloudtruth-patched-organization
+- name: PatchedParameterTypeRuleUpdate
+  property_count: 7
+  slug: cloudtruth-patched-parameter-type-rule-update
+- name: PatchedParameterTypeUpdate
+  property_count: 7
+  slug: cloudtruth-patched-parameter-type-update
+- name: PatchedServiceAccount
+  property_count: 9
+  slug: cloudtruth-patched-service-account
+- name: PatchedUpdateUser
+  property_count: 1
+  slug: cloudtruth-patched-update-user
+- name: PatchedWebHooks
+  property_count: 8
+  slug: cloudtruth-patched-web-hooks
+- name: ServiceAccountCreateRequest
+  property_count: 4
+  slug: cloudtruth-service-account-create-request
+- name: ServiceAccountCreateResponse
+  property_count: 10
+  slug: cloudtruth-service-account-create-response
+- name: ServiceAccount
+  property_count: 9
+  slug: cloudtruth-service-account
+- name: ServiceAccountUpdateRequest
+  property_count: 3
+  slug: cloudtruth-service-account-update-request
+- name: UpdateUser
+  property_count: 1
+  slug: cloudtruth-update-user
+- name: User
+  property_count: 12
+  slug: cloudtruth-user
 - name: Value
   property_count: 27
   slug: cloudtruth-value
+- name: WebHooks
+  property_count: 8
+  slug: cloudtruth-web-hooks
 jsonld:
 - class_count: 120
   name: Cloudtruth Context
@@ -319,18 +500,18 @@ modified: '2026-10-09'
 name: CloudTruth
 nav: Providers
 network: true
-overview: 'CloudTruth publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit API, Backup API, Environments API, and 18 more. Tagged areas include Company, ConfigManagement, DevOps, Cloud, and Security.
+overview: 'CloudTruth publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Audit API, Backup API, Environments API, and 18 more. Tagged areas include Company, Config Management, DevOps, Cloud, and Security.
 
 
   The CloudTruth catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CloudTruth''s developer surface includes pricing, engineering blog, getting-started guide, documentation, API reference, authentication, and 20 more developer resources.'
+  CloudTruth''s developer surface includes pricing, engineering blog, getting-started guide, documentation, API reference, authentication, and 23 more developer resources.'
 plans:
-- name: Cloudtruth Plans Pricing
+- name: CloudTruth Plans Pricing
   plan_count: 1
   slug: cloudtruth-plans-pricing
-random_paper: 22
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -346,23 +527,40 @@ rules:
   slug: cloudtruth-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.01
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 67.3
-    developer_ergonomics: 33.9
+    contract_quality: 67.6
+    developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 50.6
+    operational_transparency: 11.9
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,21 +576,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/cloudtruth/cloudtruth-2026-11-03T124604.png
 security:
 - kind: authentication
-  name: Cloudtruth Authentication
+  name: CloudTruth Authentication
   slug: cloudtruth-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Cloudtruth Domain Security
+  name: CloudTruth Domain Security
   slug: cloudtruth-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
@@ -404,7 +602,7 @@ skills:
 slug: cloudtruth
 tags:
 - Company
-- ConfigManagement
+- Config Management
 - DevOps
 - Cloud
 - Security

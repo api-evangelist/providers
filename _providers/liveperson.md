@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: Comprehensive set of REST APIs for managing conversations across messaging channels, including agent operations, consumer messaging, conversation history, and engagement events.
@@ -130,12 +134,17 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/LivePersonInc
+- group: other
+  href: https://artifacts.apis.io/liveperson/compliance/liveperson-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/liveperson-compliance.yml
 created: '2025-01-14'
 description: LivePerson is a leading provider of conversational AI and digital customer engagement technology. Their platform enables enterprises to design, deploy, and manage AI-powered messaging, voice, and agent-assisted conversations across web, mobile, and social channels, with a comprehensive suite of REST APIs covering conversation orchestration, contact center management, reporting, messaging, and security.
 finops:
 - has_sources: false
   method: generated
-  name: Liveperson Finops
+  name: LivePerson Finops
   primary_unit: request
   service_category: API
   slug: liveperson-finops
@@ -149,21 +158,32 @@ network: true
 overview: 'LivePerson is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Conversational AI, Customer Engagement, Messaging, Contact Center, and Bots.
 
 
-  LivePerson''s developer surface includes developer portal, documentation, getting-started guide, authentication, engineering blog, and 9 more developer resources.'
+  LivePerson''s developer surface includes developer portal, documentation, getting-started guide, authentication, engineering blog, and 10 more developer resources.'
 plans:
-- name: Liveperson Plans Pricing
+- name: LivePerson Plans Pricing
   plan_count: 3
   slug: liveperson-plans-pricing
-random_paper: 15
+random_paper: 3
 rate_limits:
 - limit_count: 5
-  name: Liveperson Rate Limits
+  name: LivePerson Rate Limits
   slug: liveperson-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 17.9
+      score: 10.8
+      weight: 0.15
+    base: 18.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.26
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -171,21 +191,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 31.0
     discoverability: 62.5
-    operational_transparency: 18.4
-  previous_composite: 17.8
+    operational_transparency: 19.0
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,11 +215,11 @@ score:
 screenshot: https://apis.io/screenshots/liveperson/liveperson-2026-06-20T184616.png
 security:
 - kind: domain-security
-  name: Liveperson Domain Security
+  name: LivePerson Domain Security
   slug: liveperson-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Liveperson Trust Center
+  name: LivePerson Trust Center
   slug: liveperson-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, GDPR
 slug: liveperson

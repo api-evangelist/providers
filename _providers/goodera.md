@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for volunteering partners to list Goodera volunteer opportunities inside their own platform, create volunteering events against an opportunity, register and de-register volunteers, and record
@@ -158,6 +162,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/goodera-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/goodera/terms/goodera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goodera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goodera/privacy/goodera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goodera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goodera/eligibility/goodera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goodera-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goodera/ai-preferences/goodera-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goodera-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/goodera/data-license/goodera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goodera-data-license.yml
 created: '2026-08-22'
 description: Goodera is a B2B SaaS corporate volunteering and social impact platform that curates, hosts and manages employee volunteering programs for enterprises, working with a stated 50,000+ vetted nonprofit partners across 100+ countries in virtual, in-person, outdoor and in-office formats. For integrators it publishes a REST Developer API at developer-api.goodera.com covering volunteering opportunities, event creation, registrations and participation/hours tracking, authenticated with an x-api-key header, and it operates a remote Model Context Protocol server at mcp.goodera.com that exposes 19 anonymous-readable tools over the same events, clients, champions, activities, opportunities and master-data domains.
 image: https://cdn.prod.website-files.com/62dadf7d66e2fb7047b69c6d/65709f96a6e543204c638376_Home%20opengraph.webp
@@ -176,21 +205,32 @@ overview: 'Goodera is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Goodera catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Goodera''s developer surface includes API reference, documentation, engineering blog, support, signup flow, authentication, and 16 more developer resources.'
+  Goodera''s developer surface includes API reference, documentation, engineering blog, support, signup flow, authentication, and 21 more developer resources.'
 plans:
 - name: Goodera Plans Pricing
   plan_count: 0
   slug: goodera-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Goodera Rate Limits
   slug: goodera-rate-limits
 score:
   band: thin
-  composite: 34.9
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 35.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.82
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -198,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 34.9
+    operational_transparency: 7.1
+  previous_composite: 35.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -214,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

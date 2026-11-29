@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Free public remote Model Context Protocol server (Streamable HTTP, protocol 2025-06-18, stateless, no authentication) exposing one read-only tool, answer_money_question, which takes a plain-language c
@@ -156,6 +160,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/moneyyoureowed-com-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/moneyyoureowed-com/terms/moneyyoureowed-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moneyyoureowed-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moneyyoureowed-com/privacy/moneyyoureowed-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moneyyoureowed-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moneyyoureowed-com/eligibility/moneyyoureowed-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moneyyoureowed-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/moneyyoureowed-com/data-license/moneyyoureowed-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moneyyoureowed-com-data-license.yml
 created: '2026-09-19'
 description: 'Money You''re Owed publishes plain-English US consumer money-recovery help — free official-route checklists (unclaimed property, airline refunds, EITC, medical bills, property tax) and one-time-purchase self-help kits such as Deposit Defender and DenialFix — and exposes its source-cited fact catalog to AI assistants through two free, anonymous, read-only agent surfaces: a remote MCP server at mcp.moneyyoureowed.com with a single answer_money_question tool, and an A2A 1.0 agent whose card is served from agent.moneyyoureowed.com. There is no REST API, SDK or developer program; the machine surface is agent-native by design.'
 image: https://moneyyoureowed.com/social-card.png
@@ -171,35 +195,46 @@ network: true
 overview: 'Money You''re Owed is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Finance, Consumer Rights, Money Recovery, and Legal Self-Help.
 
 
-  Money You''re Owed''s developer surface includes documentation, authentication, and 20 more developer resources.'
+  Money You''re Owed''s developer surface includes documentation, authentication, and 24 more developer resources.'
 plans:
-- name: Moneyyoureowed Com Plans Pricing
+- name: Money You're Owed Plans Pricing
   plan_count: 0
   slug: moneyyoureowed-com-plans-pricing
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Moneyyoureowed Com Rate Limits
+  name: Money You're Owed Rate Limits
   slug: moneyyoureowed-com-rate-limits
 score:
   band: emerging
-  composite: 16.3
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 20.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.5
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 68.3
+    developer_ergonomics: 23.2
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 21.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -209,9 +244,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -220,11 +255,11 @@ score:
 screenshot: https://apis.io/screenshots/moneyyoureowed-com/moneyyoureowed-com-2026-10-11T111230.png
 security:
 - kind: authentication
-  name: Moneyyoureowed Com Authentication
+  name: Money You're Owed Authentication
   slug: moneyyoureowed-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Moneyyoureowed Com Domain Security
+  name: Money You're Owed Domain Security
   slug: moneyyoureowed-com-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 skill_count: 1

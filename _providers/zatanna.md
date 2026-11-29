@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Zatanna's hosted, remote Model Context Protocol (MCP) server — the agent-facing surface of its reverse-engineered portal integrations. Live at https://api.zatanna.ai/mcp over Streamable HTTP (JSON-RPC
@@ -77,6 +81,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zatanna-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/zatanna/terms/zatanna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zatanna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zatanna/privacy/zatanna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zatanna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zatanna/eligibility/zatanna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zatanna-eligibility.yml
 created: '2026-07-17'
 description: Zatanna is a Y Combinator (W2026) startup based in San Francisco that creates APIs for software that doesn't have any. It reverse-engineers the back ends of web-based cloud and on-prem software — ERPs (SAP), PMS/POS systems, insurance portals, and marketplaces — by observing real workflows, reconstructing the underlying request sequences, and hosting them as clean, callable APIs. Rather than relying on slow browser automation or computer-use agents, Zatanna gives AI agents faster, cheaper, and more reliable integrations, with a reliability layer that handles session management, authentication, and change detection. The agent-facing surface is a hosted, OAuth-protected Model Context Protocol (MCP) server at api.zatanna.ai.
 image: https://raw.githubusercontent.com/api-evangelist/zatanna/refs/heads/main/apis.yml
@@ -92,8 +111,8 @@ network: true
 overview: 'Zatanna is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MCP, AI Agents, Integration, and Reverse Engineering.
 
 
-  Zatanna''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 5
+  Zatanna''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 21
 scopes:
 - name: Zatanna Scopes
   scope_count: 4
@@ -101,9 +120,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 19.6
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 18.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.08
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -111,7 +141,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -124,7 +154,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.6
+  previous_composite: 20.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -133,9 +163,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

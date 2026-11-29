@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -67,31 +71,94 @@ apis:
   baseurl_source: declared
   description: Retrieve security and configuration audit events
   name: Cursor Audit Logs API
+  phrasing_intents:
+  - id: getAuditLogs
+    intent: Get team audit log events
+    question: Who changed settings or deleted members on my team recently?
+  phrasing_ops: 1
   slug: cursor-audit-logs-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: Billing groups for cost allocation
   name: Cursor Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List billing groups
+    question: Which billing groups exist in my team?
+  - id: createGroup
+    intent: Create a billing group
+    question: How do I create a new billing group for a team subset?
+  - id: getGroup
+    intent: Get a billing group
+    question: What are the details of one billing group?
+  - id: updateGroup
+    intent: Rename a billing group
+    question: Can I rename an existing billing group?
+  - id: deleteGroup
+    intent: Delete a billing group
+    question: How do I delete a billing group I no longer use?
+  - id: addGroupMembers
+    intent: Add members to a billing group
+    question: How do I add users to an existing billing group?
+  - id: removeGroupMembers
+    intent: Remove members from a billing group
+    question: How do I take users out of a billing group?
+  phrasing_ops: 7
   slug: cursor-groups-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: Manage team members
   name: Cursor Members API
+  phrasing_intents:
+  - id: getTeamMembers
+    intent: List team members
+    question: Who are the members of my Cursor team?
+  - id: removeTeamMember
+    intent: Offboard a team member
+    question: How do I offboard a user from my Cursor team?
+  phrasing_ops: 2
   slug: cursor-members-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: Repository indexing blocklist configuration
   name: Cursor Repo Blocklists API
+  phrasing_intents:
+  - id: getRepoBlocklists
+    intent: List blocked repositories
+    question: Which repositories are currently blocked from indexing?
+  - id: upsertRepoBlocklists
+    intent: Block or unblock repositories
+    question: How do I block a repository from being indexed?
+  - id: deleteRepoBlocklist
+    intent: Remove a repository from the blocklist
+    question: How do I unblock a single repository?
+  phrasing_ops: 3
   slug: cursor-repo-blocklists-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: Spending data and per-user spend limits
   name: Cursor Spend API
+  phrasing_intents:
+  - id: setUserSpendLimit
+    intent: Set a user's spend cap
+    question: How do I cap how much one team member can spend on Cursor?
+  - id: getSpend
+    intent: Get per-user spending
+    question: How much has each team member spent this billing cycle?
+  phrasing_ops: 2
   slug: cursor-spend-api
 - baseURL: https://api.cursor.com
   baseurl_source: declared
   description: Daily usage and granular usage event data
   name: Cursor Usage API
+  phrasing_intents:
+  - id: getDailyUsageData
+    intent: Get daily usage metrics
+    question: How many lines did my team add and delete each day?
+  - id: getFilteredUsageEvents
+    intent: Get granular usage events
+    question: How many tokens did a specific user consume each day?
+  phrasing_ops: 2
   slug: cursor-usage-api
 artifact_total: 38
 asyncapis:
@@ -308,6 +375,36 @@ common:
   title: ''
   type: Blog
   url: https://cursor.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/cursor/terms/cursor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cursor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cursor/privacy/cursor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cursor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cursor/compliance/cursor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cursor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cursor/eligibility/cursor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cursor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cursor/ai-preferences/cursor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cursor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cursor/data-license/cursor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cursor-data-license.yml
 created: '2026-05-08'
 description: 'Cursor is an AI-first code editor by Anysphere, forked from VS Code, with deep AI integration: agentic edits, codebase chat, autocomplete, and tab-completion. Offers a hosted plan with model access and team management. Cursor exposes a public Admin API, Analytics API, AI Code Tracking API, Cloud Agents API, and a TypeScript SDK.'
 finops:
@@ -342,13 +439,13 @@ modified: '2026-05-19'
 name: Cursor
 nav: Providers
 network: true
-overview: 'Cursor publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Logs API, Groups API, Members API, and 7 more. Tagged areas include Artificial Intelligence, Developer Tools, Code Editor, Agents, and IDE.
+overview: 'Cursor publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Audit Logs API, Groups API, Members API, and 7 more. Tagged areas include Artificial Intelligence, Developer Tools, Code Editor, Agents, and IDE.
 
 
   The Cursor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Cursor''s developer surface includes changelog, support, getting-started guide, authentication, documentation, pricing, engineering blog, and 33 more developer resources.'
+  Cursor''s developer surface includes changelog, support, getting-started guide, authentication, documentation, pricing, engineering blog, and 39 more developer resources.'
 plans:
 - name: Cursor Plans Pricing
   plan_count: 4
@@ -356,7 +453,7 @@ plans:
 - name: Cursor Price Estimates
   plan_count: 0
   slug: cursor-price-estimates
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Cursor Rate Limits
@@ -399,23 +496,40 @@ rules:
   slug: cursor-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 57.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.01
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 76.4
     catalog_earned_first_party: 12.0
     catalog_gap: 38.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 64.4
-    developer_ergonomics: 39.9
-    discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 60.7
+    developer_ergonomics: 42.3
+    discoverability: 83.9
+    operational_transparency: 54.8
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -431,10 +545,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

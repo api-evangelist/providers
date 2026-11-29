@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -119,6 +123,26 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/imdexlimited/
+- group: commercial
+  href: https://artifacts.apis.io/imdex/terms/imdex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imdex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imdex/privacy/imdex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imdex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/imdex/eligibility/imdex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imdex-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/imdex/data-license/imdex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/imdex-data-license.yml
 created: '2026-10-21'
 description: 'IMDEX Limited (ASX: IMD) is an Australian mining-technology company that creates drilling, sensor and software solutions to help resource companies find, define and mine orebodies faster, safer and more sustainably through trusted data and innovation. Its products include downhole survey and orientation instruments, drilling optimisation products and the IMDEXHUB-IQ cloud data platform, which issues API keys for third-party integrations such as Seequent Central. IMDEX was surfaced via the API Evangelist harvest backlog (australia-apidays-2026).'
 image: https://www.imdex.com/assets/img/logo_white.svg
@@ -130,25 +154,36 @@ network: true
 overview: 'IMDEX is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mining, Mining Technology, Geoscience, and Drilling.
 
 
-  IMDEX''s developer surface includes authentication, support, YouTube channel, and 15 more developer resources.'
-random_paper: 7
+  IMDEX''s developer surface includes authentication, support, YouTube channel, and 19 more developer resources.'
+random_paper: 15
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 14.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.83
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 49.1
+    developer_ergonomics: 16.7
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -163,7 +198,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.0
+  previous_composite: 14.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -172,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -183,11 +218,11 @@ score:
 screenshot: https://apis.io/screenshots/imdex/imdex-2026-11-03T133709.png
 security:
 - kind: authentication
-  name: Imdex Authentication
+  name: IMDEX Authentication
   slug: imdex-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Imdex Domain Security
+  name: IMDEX Domain Security
   slug: imdex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: imdex

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.6
-  scored_at: '2026-11-06'
+  score: 10.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -122,6 +126,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bentolabs-ai/terms/bentolabs-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bentolabs-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bentolabs-ai/privacy/bentolabs-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bentolabs-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bentolabs-ai/eligibility/bentolabs-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bentolabs-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bentolabs-ai/ai-preferences/bentolabs-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bentolabs-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bentolabs-ai/data-license/bentolabs-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bentolabs-ai-data-license.yml
 created: '2026-07-17'
 description: Bentolabs AI builds Bento, a self-learning production infrastructure platform for AI agents. Bento ingests OpenTelemetry traces from agent applications and turns them into readable trajectories, plain-English failure-mode detectors (signals), alerts, clusters, evaluations, and versioned improvements — a closed loop that monitors what runs, surfaces silent regressions and behavioral drift, and compounds learnings back into the agent. It ships a Python SDK, a command-line client, direct OTLP export from any OpenTelemetry-speaking framework (LangChain, LlamaIndex, Mastra, Vercel AI SDK, Google ADK), a hosted MCP server, and packaged Agent Skills for AI coding tools. Y Combinator-backed.
 image: https://bentolabs.ai/og/default.png
@@ -137,13 +166,24 @@ network: true
 overview: 'Bentolabs AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Observability, OpenTelemetry, and Tracing.
 
 
-  Bentolabs AI''s developer surface includes documentation, getting-started guide, engineering blog, CLI, authentication, and 13 more developer resources.'
-random_paper: 1
+  Bentolabs AI''s developer surface includes documentation, getting-started guide, engineering blog, CLI, authentication, and 18 more developer resources.'
+random_paper: 5
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 27.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.77
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,13 +191,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 66.7
     discoverability: 55.0
-    operational_transparency: 2.6
-  previous_composite: 25.4
+    operational_transparency: 4.8
+  previous_composite: 27.8
   provenance:
     mcp: first-party
     skills: first-party
@@ -166,9 +206,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,11 +217,11 @@ score:
 screenshot: https://apis.io/screenshots/bentolabs-ai/bentolabs-ai-2026-07-25T202737.png
 security:
 - kind: authentication
-  name: Bentolabs Ai Authentication
+  name: Bentolabs AI Authentication
   slug: bentolabs-ai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Bentolabs Ai Domain Security
+  name: Bentolabs AI Domain Security
   slug: bentolabs-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

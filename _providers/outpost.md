@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API that automates tax registration, calculation, and filing while the merchant keeps their own checkout and PSP. Server-to-server, OAuth2 client-credentials. Covers tax calculations, tax transac
@@ -149,6 +153,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outpost-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/outpost/terms/outpost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outpost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outpost/privacy/outpost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outpost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outpost/eligibility/outpost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outpost-eligibility.yml
 created: '2026-07-17'
 description: Outpost is a Merchant of Record and Tax of Record platform for cross-border commerce, letting retailers sell into new markets while Outpost takes on the legal and tax liability — local payments, VAT/GST/sales-tax registration, calculation and filing, proforma invoicing for B2B bank transfers, and hosted merchant onboarding. Its server-to-server REST APIs (Tax of Record, Merchant of Record, and Hosted Onboarding) use OAuth2 client-credentials and JWT bearer authentication so merchants keep their own checkout and payment service providers (Stripe, Adyen) while Outpost handles compliance across jurisdictions. Founded by ex-Revolut operator Will Mahon-Heap and backed by Ribbit Capital and Better Tomorrow Ventures.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/outpost.png
@@ -163,13 +182,24 @@ overview: 'Outpost is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Outpost catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Outpost''s developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 14 more developer resources.'
-random_paper: 6
+  Outpost''s developer surface includes documentation, API reference, engineering blog, support, authentication, sandbox, and 17 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 35.9
+  composite: 36.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 36.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.36
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -177,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 35.9
+    operational_transparency: 7.1
+  previous_composite: 36.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -192,9 +222,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

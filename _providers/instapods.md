@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 36.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.instapods.com
@@ -187,6 +190,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://instapods.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/instapods/terms/instapods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instapods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instapods/privacy/instapods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instapods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instapods/eligibility/instapods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instapods-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/instapods/data-license/instapods-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instapods-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -240,12 +263,12 @@ overview: 'ExpressTech Systems is listed with 1 API on the [APIs.io](https://api
   The ExpressTech Systems catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ExpressTech Systems'' developer surface includes getting-started guide, CLI, authentication, documentation, API reference, engineering blog, pricing, and 23 more developer resources.'
+  ExpressTech Systems'' developer surface includes getting-started guide, CLI, authentication, documentation, API reference, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Instapods Plans Pricing
+- name: ExpressTech Systems Plans Pricing
   plan_count: 5
   slug: instapods-plans-pricing
-random_paper: 21
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -260,24 +283,35 @@ rules:
     warn: 1
   slug: instapods-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 47.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.33
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 26.2
-    developer_ergonomics: 36.9
-    discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 46.7
+    contract_quality: 28.9
+    developer_ergonomics: 54.8
+    discoverability: 85.0
+    operational_transparency: 38.1
+  previous_composite: 49.3
   provenance:
     conformance: derived
     contracts:
@@ -291,25 +325,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/instapods/instapods-2026-11-03T133852.png
 security:
 - kind: authentication
-  name: Instapods Authentication
+  name: ExpressTech Systems Authentication
   slug: instapods-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Instapods Domain Security
+  name: ExpressTech Systems Domain Security
   slug: instapods-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Instapods Vulnerability Disclosure
+  name: ExpressTech Systems Vulnerability Disclosure
   slug: instapods-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: instapods

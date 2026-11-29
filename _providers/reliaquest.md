@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The GreyMatter API exposes select GreyMatter capabilities through a single GraphQL endpoint. All requests are HTTPS POSTs with JSON bodies authenticated by an X-API-KEY header; 58 queries and 95 mutat
@@ -189,6 +193,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/reliaquest/terms/reliaquest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reliaquest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reliaquest/privacy/reliaquest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reliaquest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reliaquest/compliance/reliaquest-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reliaquest-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/reliaquest/eligibility/reliaquest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reliaquest-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/reliaquest/data-license/reliaquest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reliaquest-data-license.yml
 created: '2026-09-18'
 description: ReliaQuest is a Tampa-based, privately held cybersecurity company whose GreyMatter platform runs agentic AI security operations (detection, containment, investigation and response) on top of the security tools a customer already owns, connected through bidirectional APIs to 300+ technologies. Customers automate GreyMatter through the GreyMatter API, a single-endpoint GraphQL API (incidents, cases, tasks, detections, playbooks, DRP alerts, discover tasks, users, access groups and API keys) documented as a public Postman collection at apidocs.myreliaquest.com and authenticated with an X-API-KEY header. ReliaQuest also operates the Digital Shadows SearchLight Portal API (digital risk protection) acquired with Digital Shadows in 2022, whose reference is customer-only.
 image: https://resources.reliaquest.com/image/upload/c_limit,w_1024,h_1024,f_webp,q_auto/v1725562607/reliaquest-author-logo.jpg
@@ -204,21 +233,32 @@ network: true
 overview: 'ReliaQuest is listed with 2 APIs on the [APIs.io](https://apis.io/) network, including GreyMatter API, and 1 more. Tagged areas include Cybersecurity, Security Operations, Threat Detection, Incident Response, and Threat Intelligence.
 
 
-  ReliaQuest''s developer surface includes engineering blog, documentation, API reference, changelog, FAQ, pricing, support, and 24 more developer resources.'
+  ReliaQuest''s developer surface includes engineering blog, documentation, API reference, changelog, FAQ, pricing, support, and 29 more developer resources.'
 plans:
-- name: Reliaquest Plans Pricing
+- name: ReliaQuest Plans Pricing
   plan_count: 0
   slug: reliaquest-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Reliaquest Rate Limits
+  name: ReliaQuest Rate Limits
   slug: reliaquest-rate-limits
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 37.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.33
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -226,12 +266,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +279,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.8
+  previous_composite: 40.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -250,8 +290,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -260,19 +300,19 @@ score:
 screenshot: https://apis.io/screenshots/reliaquest/reliaquest-2026-10-11T125115.png
 security:
 - kind: authentication
-  name: Reliaquest Authentication
+  name: ReliaQuest Authentication
   slug: reliaquest-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Reliaquest Domain Security
+  name: ReliaQuest Domain Security
   slug: reliaquest-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Reliaquest Vulnerability Disclosure
+  name: ReliaQuest Vulnerability Disclosure
   slug: reliaquest-vulnerability-disclosure
   summary_line: Bugcrowd · contact published
 - kind: trust-center
-  name: Reliaquest Trust Center
+  name: ReliaQuest Trust Center
   slug: reliaquest-trust-center
   summary_line: SOC 2 Type II, HIPAA, PCI DSS
 skill_count: 3

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Sigma's first-party remote Model Context Protocol server. AI assistants such as Claude, ChatGPT, Codex, Cursor and Snowflake Cortex Code connect over HTTP with OAuth and can then search a Sigma organi
@@ -1018,6 +1022,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/sigma-computing-rest-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/sigma-computing/terms/sigma-computing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sigma-computing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sigma-computing/privacy/sigma-computing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sigma-computing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sigma-computing/eligibility/sigma-computing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sigma-computing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sigma-computing/ai-preferences/sigma-computing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sigma-computing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sigma-computing/data-license/sigma-computing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sigma-computing-data-license.yml
 created: '2026-08-27'
 description: Sigma Computing is a warehouse-first analytics and business-application platform. Instead of extracting data into its own store, Sigma queries the customer's cloud data warehouse live — Snowflake, Databricks, BigQuery, Redshift, Amazon Athena, PostgreSQL and ClickHouse — and puts a spreadsheet-style interface, governed data models, input tables with write-back, pixel-perfect paginated reports, embedded white-label analytics and AI agents on top of it. The developer surface is a 274-operation REST API (OpenAPI 3.1) covering workbooks, data models, reports, connections, members, teams, workspaces, permissions, user attributes, tenants, templates and API connectors; a first-party Rust CLI generated from that same OpenAPI; a remote OAuth-protected MCP server that lets AI assistants search, describe and query governed data in natural language; JavaScript embed and plugin SDKs; and three Apache-2.0 agent skills Sigma publishes for Claude Code, Cursor, Codex and Snowflake Cortex Code.
 finops:
@@ -1038,18 +1067,18 @@ modified: '2026-08-27'
 name: Sigma Computing
 nav: Providers
 network: true
-overview: 'Sigma Computing publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Connections API, Credentials API, and 33 more. Tagged areas include Business Intelligence, Analytics, Embedded Analytics, Data Modeling, and Data Warehouse.
+overview: 'Sigma Computing publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Auth API, Connections API, Credentials API, and 33 more. Tagged areas include Business Intelligence, Analytics, Embedded Analytics, Data Modeling, and Data Warehouse.
 
 
   The Sigma Computing catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sigma Computing''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 40 more developer resources.'
+  Sigma Computing''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 45 more developer resources.'
 plans:
 - name: Sigma Computing Plans Pricing
   plan_count: 0
   slug: sigma-computing-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 6
   name: Sigma Computing Rate Limits
@@ -1074,28 +1103,45 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 75.1
+  composite: 74.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 68.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.75
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 64.3
+    contract_quality: 66.3
     developer_ergonomics: 85.7
-    discoverability: 80.0
-    operational_transparency: 92.1
+    discoverability: 90.0
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.1
+  previous_composite: 74.7
   provenance:
     conformance: first-party
     contracts:
@@ -1111,8 +1157,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

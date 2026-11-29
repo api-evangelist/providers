@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Punkapi Agentic Access
+  name: Punk API Agentic Access
   operation_count: 3
   slug: punkapi-agentic-access
   summary_line: 3 operations
@@ -156,10 +160,10 @@ description: 'Punk API is a free, no-auth REST API exposing BrewDog''s "DIY Dog"
   documented here.'
 examples:
 - key_count: 21
-  name: Punkapi Beer Example
+  name: Punk API Beer Example
   slug: punkapi-beer-example
 - key_count: 3
-  name: Punkapi Error Example
+  name: Punk API Error Example
   slug: punkapi-error-example
 features:
 - description: Crowdsourced transcription of the complete BrewDog DIY Dog PDF — every recipe from Punk IPA (#001) through the final published batch.
@@ -200,10 +204,10 @@ json_schemas:
   property_count: 3
   slug: punkapi-error
 json_structures:
-- name: Punkapi Beer Structure
+- name: Punk API Beer Structure
   property_count: 21
   slug: punkapi-beer-structure
-- name: Punkapi Error Structure
+- name: Punk API Error Structure
   property_count: 3
   slug: punkapi-error-structure
 jsonld:
@@ -221,13 +225,13 @@ overview: 'Punk API publishes 1 API contract indexed on the [APIs.io](https://ap
 
   The Punk API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
 plans:
-- name: Punkapi Plans Pricing
+- name: Punk API Plans Pricing
   plan_count: 1
   slug: punkapi-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Punkapi Rate Limits
+  name: Punk API Rate Limits
   slug: punkapi-rate-limits
 rules:
 - authorship: generated
@@ -285,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -295,7 +299,7 @@ score:
     reason: read_only
 security:
 - kind: domain-security
-  name: Punkapi Domain Security
+  name: Punk API Domain Security
   slug: punkapi-domain-security
   summary_line: DNSSEC
 slug: punkapi

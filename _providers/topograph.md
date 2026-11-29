@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.3
-  scored_at: '2026-11-06'
+  score: 60.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
-  human_in_the_loop: 9
+- acting_count: 8
+  human_in_the_loop: 3
   name: Topograph Agentic Access
   operation_count: 22
   slug: topograph-agentic-access
-  summary_line: 22 operations · 9 acting · 9 human-in-the-loop
+  summary_line: 22 operations · 8 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.topograph.co
@@ -119,6 +123,26 @@ collections:
   name: Topograph Billing Workspaces API
   slug: open-topograph-workspaces-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/topograph/terms/topograph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/topograph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/topograph/privacy/topograph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/topograph-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/topograph/compliance/topograph-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/topograph-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/topograph/data-license/topograph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/topograph-data-license.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -293,14 +317,14 @@ modified: '2026-07-21'
 name: Topograph
 nav: Providers
 network: true
-overview: 'Topograph publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Billing API, Billing Notifications API, Data API, and 4 more. Tagged areas include Company, KYB, Company Data, Business Registers, and Compliance.
+overview: 'Topograph publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Billing API, Billing Notifications API, Data API, and 4 more. Tagged areas include Company, KYB, Company Data, Business Registers, and Compliance.
 
 
   The Topograph catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Topograph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
-random_paper: 20
+  Topograph''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 32 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -321,9 +345,26 @@ scopes:
   summary_line: 7 scopes · authorizationCode/refreshToken
 score:
   band: strong
-  composite: 58.5
+  composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 53.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.13
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -331,13 +372,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 31.8
-    contract_quality: 55.8
+    contract_quality: 57.3
     developer_ergonomics: 54.2
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 58.5
+    operational_transparency: 35.7
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +398,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

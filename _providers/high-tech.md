@@ -4,6 +4,6 @@ layout: provider
 name: high-tech
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 23
 slug: high-tech
 ---

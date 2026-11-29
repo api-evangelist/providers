@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The private production API behind the Acelab Material Hub web application and Revit add-in. It is not a published developer product: no OpenAPI, no API reference and no key-issuance flow is published '
@@ -161,6 +165,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/acelab-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/acelab/terms/acelab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acelab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acelab/privacy/acelab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acelab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acelab/eligibility/acelab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acelab-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/acelab/ai-preferences/acelab-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/acelab-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/acelab/data-license/acelab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acelab-data-license.yml
 created: '2026-09-06'
 description: 'Acelab is a Brooklyn, New York software company building Material Hub, an AI-assisted material intelligence platform for the architecture, engineering, construction and owner (AECO) market. Founded in 2019 by architecture graduates from Harvard and MIT, the platform lets architects, designers, owners and manufacturer partners research, compare, specify, document and track building products across a database of more than 200,000 items, with SpecPlanner, Smart Docs, schedules, sustainability conformance and vendor management on top. Its marquee integration is a bi-directional Autodesk Revit add-in that syncs materials, families, keynotes and schedules between the model and the Material Hub library; ACC360, Procore, SharePoint and "custom API" integrations are sold only on the Enterprise tier. Acelab does not publish a public developer program: the production platform API answers Bearer-token challenges and its Swagger surface is protected by HTTP Basic auth, while the only anonymously
   reachable machine surface is a documentation-search MCP server on the docs host.'
@@ -177,12 +206,12 @@ network: true
 overview: 'Acelab is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Architecture, Building Materials, and Design.
 
 
-  Acelab''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, pricing, signup flow, and 17 more developer resources.'
+  Acelab''s developer surface includes documentation, getting-started guide, support, engineering blog, changelog, pricing, signup flow, and 22 more developer resources.'
 plans:
 - name: Acelab Plans Pricing
   plan_count: 3
   slug: acelab-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Acelab Rate Limits
@@ -194,9 +223,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: thin
-  composite: 38.3
+  composite: 37.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 35.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.57
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -204,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 38.3
+    operational_transparency: 19.0
+  previous_composite: 37.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -219,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

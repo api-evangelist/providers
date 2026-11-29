@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -72,22 +76,33 @@ nav: Providers
 network: true
 overview: Bureau National d'Etudes Techniques et de Developpement (BNETD) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Research, Engineering, and Technology.
 plans:
-- name: Bureau National D Etudes Techniques Et De Developpement Bnetd Plans Pricing
+- name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Plans Pricing
   plan_count: 0
   slug: bureau-national-d-etudes-techniques-et-de-developpement-bnetd-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Bureau National D Etudes Techniques Et De Developpement Bnetd Rate Limits
+  name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Rate Limits
   slug: bureau-national-d-etudes-techniques-et-de-developpement-bnetd-rate-limits
 scopes:
-- name: Bureau National D Etudes Techniques Et De Developpement Bnetd Scopes
+- name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Scopes
   scope_count: 0
   slug: bureau-national-d-etudes-techniques-et-de-developpement-bnetd-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 3.7
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 3.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.78
   coverage:
     artifact_dirs: 21
     catalog_earned: 20.0
@@ -103,7 +118,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 35.7
     operational_transparency: 0.0
-  previous_composite: 3.7
+  previous_composite: 2.8
   provenance:
     conformance: unknown
     mcp: unknown
@@ -112,9 +127,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -123,11 +138,11 @@ score:
 screenshot: https://apis.io/screenshots/bureau-national-d-etudes-techniques-et-de-developpement-bnetd/bureau-national-d-etudes-techniques-et-de-developpement-bnetd-2026-11-03T122824.png
 security:
 - kind: authentication
-  name: Bureau National D Etudes Techniques Et De Developpement Bnetd Authentication
+  name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Authentication
   slug: bureau-national-d-etudes-techniques-et-de-developpement-bnetd-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Bureau National D Etudes Techniques Et De Developpement Bnetd Domain Security
+  name: Bureau National d'Etudes Techniques et de Developpement (BNETD) Domain Security
   slug: bureau-national-d-etudes-techniques-et-de-developpement-bnetd-domain-security
   summary_line: DMARC
 slug: bureau-national-d-etudes-techniques-et-de-developpement-bnetd

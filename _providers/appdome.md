@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 31
   human_in_the_loop: 1
   name: Appdome Agentic Access
   operation_count: 53
   slug: appdome-agentic-access
-  summary_line: 53 operations · 32 acting · 1 human-in-the-loop
+  summary_line: 53 operations · 31 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - description: The Appdome Build2Secure (DEV-API) REST API automates Appdome's no-code mobile app defense pipeline — upload, build/fuse, add context, sign (standard, private, and Auto-DEV signing), download, publish
@@ -71,8 +75,8 @@ apis:
   description: The App Validation API from Appdome — 2 operation(s) for app validation.
   name: Appdome App Validation API
   slug: appdome-app-validation-api
-- baseURL: https://fusion.appdome.com/api/v1
-  baseurl_source: declared
+- baseURL: https://mobilerisk.appdome.com
+  baseurl_source: contract
   description: The Device Match API from Appdome — 2 operation(s) for device match.
   name: Appdome Device Match API
   slug: appdome-device-match-api
@@ -244,6 +248,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/appdome/terms/appdome-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appdome-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appdome/privacy/appdome-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appdome-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appdome/eligibility/appdome-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appdome-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/appdome/ai-preferences/appdome-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/appdome-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/appdome/data-license/appdome-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appdome-data-license.yml
 created: '2026-07-17'
 description: Appdome is a mobile app defense and DevSecOps platform that lets development and security teams add cyber-defense, anti-fraud, anti-malware, anti-cheat, and runtime protections to Android and iOS apps with no code and no SDK. Its Build2Secure ("DEV-API") REST API connects the no-code build, fuse, context, sign, and publish steps to CI/CD systems such as GitHub, GitLab, Jenkins, Azure DevOps, Bitrise, CircleCI, and TeamCity, enabling teams to protect, sign, certify, and release mobile apps automatically at scale. The platform also covers app validation, Certified Secure certificates, team and user management, DEV-Logs audit events, and device-matching services. Appdome is backed by Menlo Ventures.
 finops:
@@ -278,18 +307,18 @@ modified: '2026-07-17'
 name: Appdome
 nav: Providers
 network: true
-overview: 'Appdome publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Account Maintenance API, API Team Management API, API User Management API, and 5 more. Tagged areas include Company, Mobile App Security, Mobile App Defense, DevSecOps, and Application Security.
+overview: 'Appdome publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Account Maintenance API, API Team Management API, API User Management API, and 5 more. Tagged areas include Company, Mobile App Security, Mobile App Defense, DevSecOps, and Application Security.
 
 
   The Appdome catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Appdome''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 27 more developer resources.'
+  Appdome''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 32 more developer resources.'
 plans:
 - name: Appdome Plans Pricing
   plan_count: 1
   slug: appdome-plans-pricing
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -306,29 +335,52 @@ rules:
 score:
   band: developing
   composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.61
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 62.0
+    contract_quality: 72.6
     developer_ergonomics: 63.7
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 49.5
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 14.3
+      marker_coverage: 100.0
       total: 7
     mcp: derived
     skills: derived
@@ -337,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,6 +100,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/frete-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/frete/terms/frete-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/frete-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/frete/privacy/frete-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/frete-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/frete/data-license/frete-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/frete-data-license.yml
 coverage:
   checked: '2026-08-16'
   detail: Fretebras' developer portal at developer.fretebras.com.br 301-redirects to a customer Zendesk help center that itself refuses anonymous requests, and the API host api.fretebras.com.br no longer resolves, so the OAuth-based Fretebras integration API that TOTVS Protheus ships a connector for is reachable only under a partner or ERP agreement.
@@ -122,17 +141,28 @@ network: true
 overview: 'Frete.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Logistics, Freight, Transportation, Trucking, and Marketplace.
 
 
-  Frete.com''s developer surface includes engineering blog, support, pricing, signup flow, and 9 more developer resources.'
+  Frete.com''s developer surface includes engineering blog, support, pricing, signup flow, and 12 more developer resources.'
 plans:
-- name: Frete Plans Pricing
+- name: Frete.com Plans Pricing
   plan_count: 0
   slug: frete-plans-pricing
-random_paper: 6
+random_paper: 14
 score:
   band: emerging
-  composite: 15.2
+  composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 16.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.05
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -140,12 +170,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -153,15 +183,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 15.2
+  previous_composite: 15.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,7 +201,7 @@ score:
 screenshot: https://apis.io/screenshots/frete/frete-2026-09-02T145544.png
 security:
 - kind: domain-security
-  name: Frete Domain Security
+  name: Frete.com Domain Security
   slug: frete-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: frete

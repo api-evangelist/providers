@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cloudbrink provides edge‑native Personal SASE solutions with APIs documented in the Cloudbrink documentation.
@@ -102,6 +106,11 @@ common:
   title: ''
   type: Website
   url: https://cloudbrink.com/
+- group: other
+  href: https://artifacts.apis.io/cloudbrink/privacy/cloudbrink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudbrink-privacy-policy.yml
 coverage:
   checked: '2026-10-09'
   detail: Documentation is provided as markdown pages without any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specifications.
@@ -121,32 +130,43 @@ network: true
 overview: 'Cloudbrink is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Networking, Cloud, and Software-as-a-Service.
 
 
-  Cloudbrink''s developer surface includes changelog, engineering blog, getting-started guide, documentation, and 9 more developer resources.'
-random_paper: 13
+  Cloudbrink''s developer surface includes changelog, engineering blog, getting-started guide, documentation, and 10 more developer resources.'
+random_paper: 3
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 15.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.99
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 65.2
-    operational_transparency: 7.9
+    developer_ergonomics: 23.8
+    discoverability: 66.1
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.6
+  previous_composite: 15.0
   provenance:
     mcp: derived
   regulatory:
@@ -154,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for financial and market data covering equities, ETFs, crypto, forex, derivatives, fundamentals, financial statements, news, economic indicators, and more. Responses in JSON/CSV; API-key auth
@@ -177,7 +181,7 @@ description: A financial-data provider offering a single REST API (with JSON/CSV
 finops:
 - has_sources: true
   method: derived
-  name: Financialdata Net Finops
+  name: FinancialData.Net Finops
   primary_unit: subscription
   service_category: ''
   slug: financialdata-net-finops
@@ -192,27 +196,38 @@ modified: '2026-08-22'
 name: FinancialData.Net
 nav: Providers
 network: true
-overview: 'FinancialData.Net is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Financial Data, stock-market-api, Market Data, and Stocks.
+overview: 'FinancialData.Net is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Financial Data, Stock Market API, Market Data, and Stocks.
 
 
   FinancialData.Net''s developer surface includes authentication, code examples, changelog, pricing, signup flow, support, and 20 more developer resources.'
 plans:
-- name: Financialdata Net Plans Pricing
+- name: FinancialData.Net Plans Pricing
   plan_count: 10
   slug: financialdata-net-plans-pricing
-- name: Financialdata Net Price Estimates
+- name: FinancialData.Net Price Estimates
   plan_count: 0
   slug: financialdata-net-price-estimates
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Financialdata Net Rate Limits
+  name: FinancialData.Net Rate Limits
   slug: financialdata-net-rate-limits
 score:
   band: developing
-  composite: 43.6
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 39.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.13
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -220,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 4.5
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 50.0
     discoverability: 68.3
-    operational_transparency: 50.0
-  previous_composite: 43.6
+    operational_transparency: 52.4
+  previous_composite: 40.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -235,9 +250,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,27 +261,27 @@ score:
 screenshot: https://apis.io/screenshots/financialdata-net/financialdata-net-2026-09-02T145508.png
 security:
 - kind: authentication
-  name: Financialdata Net Authentication
+  name: FinancialData.Net Authentication
   slug: financialdata-net-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Financialdata Net Domain Security
+  name: FinancialData.Net Domain Security
   slug: financialdata-net-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: financialdata-net
 tags:
 - Finance
 - Financial Data
-- stock-market-api
+- Stock Market API
 - Market Data
 - Stocks
 - ETFs
 - Cryptocurrency
 - Foreign Exchange
-- derivatives-options
+- Derivatives Options
 - Fundamentals
 - Insider Trading
-- institutional-13f
+- Institutional 13f
 - ESG
 - Economic Data
 - MCP

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dog Ceo Agentic Access
+  name: Dog CEO Agentic Access
   operation_count: 10
   slug: dog-ceo-agentic-access
   summary_line: 10 operations
@@ -57,11 +61,13 @@ apis:
   slug: dog-ceo-breed-api
 - baseURL: https://dog.ceo/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations for listing all available dog breeds
   name: Dog CEO Breeds API
   slug: dog-ceo-breeds-api
 - baseURL: https://dog.ceo/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations for fetching random dog images across all breeds
   name: Dog CEO Random API
   slug: dog-ceo-random-api
@@ -167,7 +173,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Dog Ceo Finops
+  name: Dog CEO Finops
   primary_unit: ''
   service_category: ''
   slug: dog-ceo-finops
@@ -193,7 +199,7 @@ modified: '2026-06-13'
 name: Dog CEO
 nav: Providers
 network: true
-overview: 'Dog CEO publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Breed API, Breeds API, Random API, and 1 more. Tagged areas include Dogs, Image, Animals, Open Source, and Free API.
+overview: 'Dog CEO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Breed API, Breeds API, Random API, and 1 more. Tagged areas include Dogs, Image, Animals, Open Source, and Machine Learning.
 
 
   The Dog CEO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -201,13 +207,13 @@ overview: 'Dog CEO publishes 4 API contracts indexed on the [APIs.io](https://ap
 
   Dog CEO''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
 plans:
-- name: Dog Ceo Plans Pricing
+- name: Dog CEO Plans Pricing
   plan_count: 1
   slug: dog-ceo-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: Dog Ceo Rate Limits
+  name: Dog CEO Rate Limits
   slug: dog-ceo-rate-limits
 rules:
 - authorship: generated
@@ -223,7 +229,18 @@ rules:
   slug: dog-ceo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.6
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.08
+      facet: regulatory
+      mean: 18.4
+      score: 4.5
+      weight: 0.15
+    base: 28.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.33
   coverage:
     artifact_dirs: 16
     catalog_earned: 52.3
@@ -233,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 52.7
+    contract_quality: 57.8
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.6
+    operational_transparency: 9.5
+  previous_composite: 26.3
   provenance:
     agentic_access: derived
     contracts:
@@ -252,9 +269,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,7 +280,7 @@ score:
 screenshot: https://apis.io/screenshots/dog-ceo/dog-ceo-2026-06-20T180123.png
 security:
 - kind: domain-security
-  name: Dog Ceo Domain Security
+  name: Dog CEO Domain Security
   slug: dog-ceo-domain-security
   summary_line: TLSv1.3
 slug: dog-ceo
@@ -272,7 +289,6 @@ tags:
 - Image
 - Animals
 - Open Source
-- Free API
 - Machine Learning
 - Education
 website: https://dog.ceo/dog-api/

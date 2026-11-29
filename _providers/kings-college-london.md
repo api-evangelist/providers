@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: An OpenAI-compatible LLM inference API operated by King's e-Research for researchers, students and staff. Per King's documentation it serves chat completions against a curated set of hosted models, im
@@ -165,6 +169,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/kings-college-london/terms/kings-college-london-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kings-college-london-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kings-college-london/privacy/kings-college-london-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kings-college-london-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kings-college-london/eligibility/kings-college-london-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kings-college-london-eligibility.yml
 coverage:
   detail: 'Verified institution-operated and live: https://ai.create.kcl.ac.uk/api/v1/models returns 401 application/json with the OpenAI error envelope ({"error":{"message":"Unauthorized — no bearer token provided","type":"invalid_request_error", "param":null,"code":"invalid_api_key"}}) from nginx/1.30.4, and a request bearing an unknown key returns a different message ("invalid API key"), which establishes the token is validated rather than merely required. King''s own documentation at docs.er.kcl.ac.uk/CREATE/ai_hub/ describes it as "King''s College London''s AI inference platform for researchers", OpenAI- compatible, with chat completions, image generation, streaming, RAG, agent workflows and MCP integration, free starter tokens and project budgets thereafter. No contract is published for it: /openapi.json, /api/openapi.json, /v1/models and /.well-known/openapi all return the application''s 404. Institution-operated but unreachable: cloud.er.kcl.ac.uk, the CREATE Cloud OpenStack API
     documented at docs.er.kcl.ac.uk/CREATE/cloud/openstack_api/, has no public DNS record on 1.1.1.1 or 8.8.8.8 — it is VPN-only, and its application-credential and root-CA flow is documented but not probeable. Institution-authored but internal: the KCL e-Research Authentication API (github.com/kcl-eresearch/auth_api) documents its own REST surface for SSH keys, OpenVPN certificates and MFA requests in a public README, with no public base URL; and kcl-eresearch/artemis is a King''s-authored Perplexity-compatible research API server. Neither ships an OpenAPI. Verified live but tenant-operated: kclpure.kcl.ac.uk (CNAME kings.elsevierpure.com), kcl.figshare.com (CNAME figshare.com), librarysearch.kcl.ac.uk (CNAME kcl.primo.exlibrisgroup.com), keats.kcl.ac.uk (CNAME kcl-vle.bloom.ulcc.ac.uk) and the UK federation IdP whose SSO endpoints are on login.openathens.net. Confirmed absent: no DNS for data.kcl.ac.uk, developer.kcl.ac.uk, courses.kcl.ac.uk, sis.kcl.ac.uk, idp.kcl.ac.uk or sso.kcl.ac.uk;
@@ -236,7 +255,7 @@ description: 'King''s College London is a UK public research university and Russ
 finops:
 - has_sources: true
   method: generated
-  name: Kings College London Finops
+  name: King's College London Finops
   primary_unit: ''
   service_category: Education
   slug: kings-college-london-finops
@@ -250,21 +269,32 @@ network: true
 overview: 'King''s College London is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Russell Group, and United Kingdom.
 
 
-  King''s College London''s developer surface includes engineering blog, documentation, support, authentication, and 20 more developer resources.'
+  King''s College London''s developer surface includes engineering blog, documentation, support, authentication, and 23 more developer resources.'
 plans:
-- name: Kings College London Plans Pricing
+- name: King's College London Plans Pricing
   plan_count: 3
   slug: kings-college-london-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Kings College London Rate Limits
+  name: King's College London Rate Limits
   slug: kings-college-london-rate-limits
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 18.4
+      score: 17.3
+      weight: 0.15
+    base: 26.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.64
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -272,12 +302,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 45.2
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -286,7 +316,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.0
+  previous_composite: 26.6
   provenance:
     conformance: first-party
   regulatory:
@@ -294,9 +324,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -305,11 +335,11 @@ score:
 screenshot: https://apis.io/screenshots/kings-college-london/kings-college-london-2026-08-17T083326.png
 security:
 - kind: authentication
-  name: Kings College London Authentication
+  name: King's College London Authentication
   slug: kings-college-london-authentication
   summary_line: http/openIdConnect/saml/none · 5 schemes
 - kind: domain-security
-  name: Kings College London Domain Security
+  name: King's College London Domain Security
   slug: kings-college-london-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: kings-college-london

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Applivery API as documented publicly: 12 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
@@ -162,6 +166,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.applivery.com/pricing/
+- group: commercial
+  href: https://artifacts.apis.io/applivery-com/terms/applivery-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/applivery-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/applivery-com/compliance/applivery-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/applivery-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/applivery-com/eligibility/applivery-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/applivery-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/applivery-com/data-license/applivery-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/applivery-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable spec was found.
@@ -208,8 +232,8 @@ overview: 'Applivery is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Applivery catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Applivery''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, and 20 more developer resources.'
-random_paper: 8
+  Applivery''s developer surface includes getting-started guide, documentation, API reference, support, engineering blog, pricing, and 24 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -224,24 +248,41 @@ rules:
     warn: 1
   slug: applivery-com-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 37.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.2
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 23.5
-    developer_ergonomics: 36.2
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 34.5
+    contract_quality: 26.1
+    developer_ergonomics: 58.8
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.2
   provenance:
     conformance: derived
     contracts:
@@ -256,17 +297,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Applivery Com Domain Security
+  name: Applivery Domain Security
   slug: applivery-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: applivery-com

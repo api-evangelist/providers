@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -136,6 +140,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/too-good-to-go-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/too-good-to-go/terms/too-good-to-go-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/too-good-to-go-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/too-good-to-go/privacy/too-good-to-go-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/too-good-to-go-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/too-good-to-go/eligibility/too-good-to-go-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/too-good-to-go-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/too-good-to-go/ai-preferences/too-good-to-go-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/too-good-to-go-ai-preferences.yml
 coverage:
   checked: '2026-08-30'
   detail: Too Good To Go runs a developer subdomain at developers.toogoodtogo.com, but it answers 401 with a "Login with JumpCloud" SSO interstitial, and its two live backends (api.toogoodtogo.com and apptoogoodtogo.com) return RFC 9457 404s on all 13 OpenAPI, Swagger and GraphQL discovery paths — the only machine surface is the private mobile-app and MyStore partner backend, fronted by DataDome.
@@ -166,16 +190,27 @@ plans:
 - name: Too Good To Go Plans Pricing
   plan_count: 0
   slug: too-good-to-go-plans-pricing
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Too Good To Go Rate Limits
   slug: too-good-to-go-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 20.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.39
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -183,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 55.4
-    operational_transparency: 26.3
+    discoverability: 66.1
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,7 +232,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 19.3
+  previous_composite: 22.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -207,8 +242,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hosted, zero-install MCP server (Streamable HTTP, protocol 2025-06-18) exposing the attestation service to MCP-capable agents. The eight tools were read live from tools/list on 2026-08-11: service_sta'
@@ -52,71 +56,158 @@ apis:
   baseurl_source: declared
   description: The Agent API from imgauth — API di attestazione opere digitali — 4 operation(s) for agent.
   name: imgauth — API di attestazione opere digitali Agent API
+  phrasing_intents:
+  - id: postApiAgentAuthorize
+    intent: Start a device-flow authorization for an agent
+    question: How does an AI agent or MCP client get authorized to attest works on my behalf?
+  - id: getAgentAuthorize
+    intent: Open the human approval page for an agent
+    question: Where does a person go to approve an agent's device-flow code?
+  - id: postApiAgentApprove
+    intent: Approve an agent's device-flow request
+    question: What happens after I pass the Turnstile check on the agent approval page?
+  - id: getApiAgentToken
+    intent: Poll for an agent's session token
+    question: How does my agent find out whether the human approved its request?
+  phrasing_ops: 4
   slug: imgauth-api-di-attestazione-opere-digitali-agent-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Badge API from imgauth — API di attestazione opere digitali — 2 operation(s) for badge.
   name: imgauth — API di attestazione opere digitali Badge API
+  phrasing_intents:
+  - id: getApiBadge
+    intent: Get an embeddable attested-work badge
+    question: Can I embed a badge on my site showing a work is attested?
+  - id: getApiBadgeIntegration
+    intent: Get a partner integration badge
+    question: How can a partner show a 'works with Attestazione Spazio Genesi' badge?
+  phrasing_ops: 2
   slug: imgauth-api-di-attestazione-opere-digitali-badge-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The C API from imgauth — API di attestazione opere digitali — 1 operation(s) for c.
   name: imgauth — API di attestazione opere digitali C API
+  phrasing_intents:
+  - id: getCByHash
+    intent: Open a work's public online certificate
+    question: Where can someone view a public, verifiable certificate for an attested work?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-c-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Cert API from imgauth — API di attestazione opere digitali — 1 operation(s) for cert.
   name: imgauth — API di attestazione opere digitali Cert API
+  phrasing_intents:
+  - id: getApiCert
+    intent: Recover a lost certificate PDF
+    question: I lost my attestation certificate PDF — can I download it again?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-cert-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Cert Pdf API from imgauth — API di attestazione opere digitali — 1 operation(s) for cert pdf.
   name: imgauth — API di attestazione opere digitali Cert Pdf API
+  phrasing_intents:
+  - id: postApiCertPdf
+    intent: Generate a signed certificate PDF
+    question: How do I turn an attestation result into a signed PDF certificate?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-cert-pdf-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Hash API from imgauth — API di attestazione opere digitali — 1 operation(s) for hash.
   name: imgauth — API di attestazione opere digitali Hash API
+  phrasing_intents:
+  - id: postApiHash
+    intent: Attest a SHA-256 fingerprint of a work
+    question: How do I timestamp proof that my digital artwork existed, without uploading it?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-hash-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health Log API from imgauth — API di attestazione opere digitali — 1 operation(s) for health log.
   name: imgauth — API di attestazione opere digitali Health Log API
+  phrasing_intents:
+  - id: getApiHealthLog
+    intent: List fine-grained health events for a day
+    question: What errors or slowdowns did the attestation service have on a given day?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-health-log-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
+  conformant_ops: 0
   description: The Integrations API from imgauth — API di attestazione opere digitali — 1 operation(s) for integrations.
   name: imgauth — API di attestazione opere digitali Integrations API
+  phrasing_intents:
+  - id: getApiIntegrations
+    intent: List approved partner integrations
+    question: Which third-party tools are approved integrations for attestation?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-integrations-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Integrazioni API from imgauth — API di attestazione opere digitali — 1 operation(s) for integrazioni.
   name: imgauth — API di attestazione opere digitali Integrazioni API
+  phrasing_intents:
+  - id: getIntegrazioniLogoById
+    intent: Get an approved integration's logo
+    question: How do I display a partner integration's logo?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-integrazioni-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Ots API from imgauth — API di attestazione opere digitali — 1 operation(s) for ots.
   name: imgauth — API di attestazione opere digitali Ots API
+  phrasing_intents:
+  - id: getApiOts
+    intent: Get the OpenTimestamps Bitcoin proof
+    question: Can I get a Bitcoin-anchored proof for my attested work?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-ots-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ping API from imgauth — API di attestazione opere digitali — 1 operation(s) for ping.
   name: imgauth — API di attestazione opere digitali Ping API
+  phrasing_intents:
+  - id: getPing
+    intent: Check the service is up and its version
+    question: Is the attestation Worker responding right now?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-ping-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from imgauth — API di attestazione opere digitali — 1 operation(s) for status.
   name: imgauth — API di attestazione opere digitali Status API
+  phrasing_intents:
+  - id: getApiStatus
+    intent: Get current status of each service component
+    question: Are the archive, signer and anchoring components all working?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-status-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status History API from imgauth — API di attestazione opere digitali — 1 operation(s) for status history.
   name: imgauth — API di attestazione opere digitali Status History API
+  phrasing_intents:
+  - id: getApiStatusHistory
+    intent: Get 90-day status history by component
+    question: What has the uptime of each component been over the last 90 days?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-status-history-api
 - baseURL: https://imgauth.spaziogenesi.org
   baseurl_source: declared
   description: The Verify API from imgauth — API di attestazione opere digitali — 1 operation(s) for verify.
   name: imgauth — API di attestazione opere digitali Verify API
+  phrasing_intents:
+  - id: postApiVerify
+    intent: Verify an attestation's hash and HMAC signature
+    question: How do I check that a certificate really matches my original file?
+  phrasing_ops: 1
   slug: imgauth-api-di-attestazione-opere-digitali-verify-api
 artifact_total: 28
 collections:
@@ -310,13 +401,33 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/imgauth-api-di-attestazione-opere-digitali/terms/imgauth-api-di-attestazione-opere-digitali-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imgauth-api-di-attestazione-opere-digitali-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imgauth-api-di-attestazione-opere-digitali/privacy/imgauth-api-di-attestazione-opere-digitali-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imgauth-api-di-attestazione-opere-digitali-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/imgauth-api-di-attestazione-opere-digitali/eligibility/imgauth-api-di-attestazione-opere-digitali-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/imgauth-api-di-attestazione-opere-digitali-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/imgauth-api-di-attestazione-opere-digitali/ai-preferences/imgauth-api-di-attestazione-opere-digitali-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/imgauth-api-di-attestazione-opere-digitali-ai-preferences.yml
 created: '2026-07-19'
 description: Digital-work attestation and proof-of-existence service operated by Spazio Genesi ETS, an Italian non-profit (third-sector entity). The client computes a SHA-256 fingerprint locally and sends only the 64-hex hash — file bytes never leave the device. The service binds that fingerprint to a signed server-side timestamp (HMAC), issues a PAdES B-LT signed PDF certificate carrying an RFC 3161 timestamp from an Adobe AATL-recognised TSA, and anchors the fingerprint in Bitcoin through OpenTimestamps across four independent calendars. Verification is free and unlimited for anyone, and the proof of existence never expires. Exposes an 18-operation public REST API (OpenAPI 3.0.3, served at the API host root), a hosted zero-install remote MCP server whose eight tools answer tools/list anonymously, an sg-attest CLI, a GitHub Action, embeddable SVG badges and three CORS-open public status endpoints. The API contract is in Italian by design. Positioned explicitly as a NON-QUALIFIED attestation
   under eIDAS 2.0.
 finops:
 - has_sources: true
   method: derived
-  name: Imgauth Api Di Attestazione Opere Digitali Finops
+  name: imgauth — API di attestazione opere digitali Finops
   primary_unit: subscription
   service_category: ''
   slug: imgauth-api-di-attestazione-opere-digitali-finops
@@ -331,24 +442,24 @@ modified: '2026-10-06'
 name: imgauth — API di attestazione opere digitali
 nav: Providers
 network: true
-overview: 'imgauth — API di attestazione opere digitali publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Badge API, C API, and 12 more. Tagged areas include digital notarization, Timestamping, proof-of-existence, Content Authenticity, and Provenance.
+overview: 'imgauth — API di attestazione opere digitali publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Agent API, Badge API, C API, and 12 more. Tagged areas include digital notarization, Timestamping, Proof of Existence, Content Authenticity, and Provenance.
 
 
   The imgauth — API di attestazione opere digitali catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  imgauth — API di attestazione opere digitali''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 34 more developer resources.'
+  imgauth — API di attestazione opere digitali''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, signup flow, pricing, and 38 more developer resources.'
 plans:
-- name: Imgauth Api Di Attestazione Opere Digitali Plans Pricing
+- name: imgauth — API di attestazione opere digitali Plans Pricing
   plan_count: 4
   slug: imgauth-api-di-attestazione-opere-digitali-plans-pricing
-- name: Imgauth Api Di Attestazione Opere Digitali Price Estimates
+- name: imgauth — API di attestazione opere digitali Price Estimates
   plan_count: 0
   slug: imgauth-api-di-attestazione-opere-digitali-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Imgauth Api Di Attestazione Opere Digitali Rate Limits
+  name: imgauth — API di attestazione opere digitali Rate Limits
   slug: imgauth-api-di-attestazione-opere-digitali-rate-limits
 rules:
 - authorship: generated
@@ -365,23 +476,40 @@ rules:
   slug: imgauth-api-di-attestazione-opere-digitali-rules
 score:
   band: exemplar
-  composite: 70.8
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.09
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 53.2
+    contract_quality: 57.9
     developer_ergonomics: 73.2
     discoverability: 68.3
-    operational_transparency: 76.3
-  previous_composite: 69.5
+    operational_transparency: 71.4
+  previous_composite: 70.1
   provenance:
     conformance: first-party
     contracts:
@@ -401,8 +529,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -410,19 +538,19 @@ score:
 screenshot: https://apis.io/screenshots/imgauth-api-di-attestazione-opere-digitali/imgauth-api-di-attestazione-opere-digitali-2026-08-17T080953.png
 security:
 - kind: authentication
-  name: Imgauth Api Di Attestazione Opere Digitali Authentication
+  name: imgauth — API di attestazione opere digitali Authentication
   slug: imgauth-api-di-attestazione-opere-digitali-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Imgauth Api Di Attestazione Opere Digitali Domain Security
+  name: imgauth — API di attestazione opere digitali Domain Security
   slug: imgauth-api-di-attestazione-opere-digitali-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Imgauth Api Di Attestazione Opere Digitali Vulnerability Disclosure
+  name: imgauth — API di attestazione opere digitali Vulnerability Disclosure
   slug: imgauth-api-di-attestazione-opere-digitali-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Imgauth Api Di Attestazione Opere Digitali Trust Center
+  name: imgauth — API di attestazione opere digitali Trust Center
   slug: imgauth-api-di-attestazione-opere-digitali-trust-center
   summary_line: trust center published
 skill_count: 2
@@ -435,14 +563,14 @@ slug: imgauth-api-di-attestazione-opere-digitali
 tags:
 - digital notarization
 - Timestamping
-- proof-of-existence
+- Proof of Existence
 - Content Authenticity
 - Provenance
 - Copyright
 - IP protection
 - Blockchain
 - Bitcoin
-- OpenTimestamps
+- Open Timestamps
 - Security
 - Documents
 - E-Signature

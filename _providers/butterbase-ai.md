@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Data API provides programmatic access to Butterbase's unified record and rulebook for CRM, client intake, support, invoicing, and more.
@@ -49,10 +53,11 @@ apis:
   slug: data-api
 - baseURL: https://api.butterbase.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Butterbase API as documented publicly: 48 operations. Contract generated from the documentation by API Evangelist (2026-11-03); not the provider''s own document.'
   name: Butterbase API
   slug: butterbase-ai-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: commercial
   href: https://artifacts.apis.io/butterbase-ai/plans/butterbase-ai-plans-pricing.yml
@@ -196,6 +201,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/butterbase-ai
+- group: commercial
+  href: https://artifacts.apis.io/butterbase-ai/terms/butterbase-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/butterbase-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/butterbase-ai/privacy/butterbase-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/butterbase-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/butterbase-ai/compliance/butterbase-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/butterbase-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/butterbase-ai/eligibility/butterbase-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/butterbase-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/butterbase-ai/data-license/butterbase-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/butterbase-ai-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: Documentation pages are rendered via JavaScript and do not expose a machine‑readable OpenAPI spec.
@@ -206,6 +236,14 @@ coverage:
   state: unreadable
 created: '2026-11-03'
 description: Butterbase provides an agent‑native backend platform that lets AI assistants such as Claude, Codex, and Cursor run business‑critical workflows. It offers a unified record and rulebook with backend‑enforced policies for CRM, client intake, support, invoicing, and more. The service includes a data API, integrations, and a developer portal, and is backed by South Park Commons. It aims to simplify building and operating AI‑driven businesses with a single shared data model and policy engine.
+finops:
+- has_sources: true
+  method: derived
+  name: Butterbase Finops
+  primary_unit: seat
+  service_category: ''
+  slug: butterbase-ai-finops
+  template: false
 image: https://butterbase.ai/favicon-192x192.png
 json_schemas:
 - name: GetV1AppidImagesCompletionsJobidResponse
@@ -242,12 +280,12 @@ overview: 'Butterbase is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Butterbase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Butterbase''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 24 more developer resources.'
+  Butterbase''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, pricing, and 29 more developer resources.'
 plans:
-- name: Butterbase Ai Plans Pricing
+- name: Butterbase Plans Pricing
   plan_count: 3
   slug: butterbase-ai-plans-pricing
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -263,21 +301,40 @@ rules:
   slug: butterbase-ai-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 52.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.31
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.8
+    artifact_dirs: 34
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 97.9
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 50.5
-    discoverability: 57.1
-    operational_transparency: 10.5
+    contract_quality: 30.1
+    developer_ergonomics: 68.3
+    discoverability: 64.3
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.0
   provenance:
     conformance: derived
     contracts:
@@ -292,26 +349,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Butterbase Ai Authentication
+  name: Butterbase Authentication
   slug: butterbase-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Butterbase Ai Domain Security
+  name: Butterbase Domain Security
   slug: butterbase-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Butterbase Ai Trust Center
+  name: Butterbase Trust Center
   slug: butterbase-ai-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: SOC 2
 slug: butterbase-ai
 tags:
 - Artificial Intelligence

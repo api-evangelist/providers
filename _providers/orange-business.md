@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 142
   human_in_the_loop: 5
@@ -842,6 +846,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://developer.orange.com/terms-and-conditions
+- group: commercial
+  href: https://artifacts.apis.io/orange-business/terms/orange-business-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orange-business-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orange-business/privacy/orange-business-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orange-business-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orange-business/eligibility/orange-business-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orange-business-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/orange-business/ai-preferences/orange-business-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/orange-business-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/orange-business/data-license/orange-business-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/orange-business-data-license.yml
 created: '2026-05-25'
 description: Orange Business is the B2B, telco-cloud, and developer arm of Orange S.A. — France's leading telecommunications group operating across Europe, the Middle East, and Africa. The company markets itself as "an operator, integrator, and platform player" and serves 30,000+ enterprise customers across 65 countries with cloud, cybersecurity, SD-WAN/SASE, 5G, IoT, data, AI, and digital-workplace services. Orange's developer surface is split across two tracks. The Orange Developer portal (developer.orange.com) publishes the Orange Open Gateway — Orange's implementation of GSMA Open Gateway / CAMARA standardised network APIs (Number Verification, SIM Swap, Device Swap, KYC Match, Device Location, Geofencing, Device Status, Quality on Demand, Population Density Data) — alongside Orange-specific APIs for IoT (Live Objects, IoT Global Connectivity), payments (Orange Money WebPay, Pay With Orange Bill, carrier billing across Orange Africa), communications (Voice, SMS MEA, Business Talk, Contact
   Everyone), cloud (Cloud Avenue sovereign IaaS, Evolution Platform), and identity (Live Identity Verify, Live Identity Captcha). The Orange Business Services portfolio adds a B2B TM Forum–aligned API track for ordering, billing, incident management, eligibility, and order tracking. The Orange-OpenSource GitHub org backs the developer ecosystem with 427+ repos including Hurl (the popular Rust HTTP testing CLI with 18K+ stars), the Boosted accessible Bootstrap framework, the OUDS Orange Unified Design System for iOS / Android / Flutter, and 5G Kubernetes Helm charts. Orange has also stood up Orange LiveNet, a business unit dedicated to commercialising programmable network capabilities, and is one of the founding operators of the GSMA Open Gateway initiative with the CAMARA Linux Foundation project.
@@ -863,18 +892,18 @@ modified: '2026-09-16'
 name: Orange Business
 nav: Providers
 network: true
-overview: 'Orange Business publishes 86 API contracts indexed on the [APIs.io](https://apis.io/) network, including Check Device Swap API, Geofencing subscriptions API, Location retrieval API, and 83 more. Tagged areas include 5G, Artificial Intelligence, B2B, CAMARA, and Cloud.
+overview: 'Orange Business publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including Check Device Swap API, Geofencing subscriptions API, Location retrieval API, and 83 more. Tagged areas include 5G, Artificial Intelligence, B2B, CAMARA, and Cloud.
 
 
   The Orange Business catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Orange Business'' developer surface includes authentication, developer portal, documentation, tooling, engineering blog, support, signup flow, and 66 more developer resources.'
+  Orange Business'' developer surface includes authentication, developer portal, documentation, tooling, engineering blog, support, signup flow, and 71 more developer resources.'
 plans:
 - name: Orange Business Plans Pricing
   plan_count: 0
   slug: orange-business-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 3
   name: Orange Business Rate Limits
@@ -899,9 +928,31 @@ scopes:
   summary_line: 23 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.0
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 20.4
+      score: 42.2
+      weight: 0.15
+    - against: base
+      contribution: -3.67
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.8
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
@@ -909,12 +960,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 62.0
+    contract_quality: 62.8
     developer_ergonomics: 82.7
-    discoverability: 68.3
-    operational_transparency: 78.9
+    discoverability: 78.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -926,7 +977,7 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 63.0
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -943,8 +994,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JWT-authenticated Virgil Cloud services — Cards (public key + identity management), Keyknox (private-key storage), Pythia (password PRF) and PFS (perfect-forward-secrecy messaging). Consumed through t
@@ -142,6 +146,31 @@ common:
   title: ''
   type: Website
   url: http://www.virgilsecurity.com/
+- group: commercial
+  href: https://artifacts.apis.io/virgil-security/terms/virgil-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/virgil-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/virgil-security/privacy/virgil-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virgil-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/virgil-security/eligibility/virgil-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/virgil-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/virgil-security/ai-preferences/virgil-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/virgil-security-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/virgil-security/data-license/virgil-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/virgil-security-data-license.yml
 created: '2026-07-17'
 description: Virgil Security is an end-to-end encryption and key-management platform for developers. It ships client SDKs and JWT-authenticated cloud services that let applications add end-to-end encryption for messaging and files (E3Kit), breach-proof password and data protection using Password-Hardened Encryption and the Pythia PRF protocol (PureKit), secure private-key storage and sync (Keyknox), Double Ratchet perfect-forward-secrecy messaging (Ratchet), and IoT device security and provisioning (IoTKit). The platform's Virgil Cards service manages public keys and identities, and its cryptography runs client-side so providers never hold plaintext, helping teams meet HIPAA, GDPR and PCI DSS requirements. SDKs are published for JavaScript/TypeScript, Python, Go, Java, Swift, PHP, Ruby, .NET and C/C++, with a Go CLI for account and key management.
 image: https://virgilsecurity.com/images/virgil_800x500.png
@@ -153,13 +182,24 @@ network: true
 overview: 'Virgil Security is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Encryption, End-to-End Encryption, and Cryptography.
 
 
-  Virgil Security''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 15 more developer resources.'
-random_paper: 2
+  Virgil Security''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 20 more developer resources.'
+random_paper: 0
 score:
   band: thin
-  composite: 31.5
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.37
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 31.5
+    operational_transparency: 4.8
+  previous_composite: 31.4
   provenance:
     conformance: derived
   regulatory:
@@ -181,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

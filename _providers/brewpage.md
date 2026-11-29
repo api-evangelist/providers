@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,26 +40,29 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
-  human_in_the_loop: 0
-  name: Brewpage Agentic Access
-  operation_count: 36
+- acting_count: 18
+  human_in_the_loop: 1
+  name: BrewPage Agentic Access
+  operation_count: 46
   slug: brewpage-agentic-access
-  summary_line: 36 operations · 15 acting
+  summary_line: 46 operations · 18 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 0
   description: File hosting up to 5 MB per file, 1000 files per namespace
   name: BrewPage Files API
   slug: brewpage-files-api
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 1
   description: Browse public content from the 'public' namespace without password protection
   name: BrewPage Gallery API
   slug: brewpage-gallery-api
@@ -67,16 +73,19 @@ apis:
   slug: brewpage-html-api
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 0
   description: JSON document store with up to 10,000 docs per collection
   name: BrewPage JSON API
   slug: brewpage-json-api
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 0
   description: Key-Value store with up to 1000 keys per namespace
   name: BrewPage KV API
   slug: brewpage-kv-api
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 1
   description: Fresh, collision-free namespace suggestions
   name: BrewPage Namespace API
   slug: brewpage-namespace-api
@@ -112,6 +121,7 @@ apis:
   slug: brewpage-sites-api
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 1
   description: Platform-wide usage statistics
   name: BrewPage Stats API
   slug: brewpage-stats-api
@@ -122,6 +132,7 @@ apis:
   slug: brewpage-hosting-management-api
 - baseURL: https://brewpage.app
   baseurl_source: spec
+  conformant_ops: 1
   description: Mints a fresh owner token client-side; stateless, persists nothing
   name: BrewPage Owner Token API
   slug: brewpage-owner-token-api
@@ -247,19 +258,19 @@ created: '2026-05-16'
 description: 'BrewPage is a free, no-registration instant hosting service for HTML pages, Markdown documents, AI-agent artifacts, files, and multi-file static sites. It also offers a namespaced key-value store and a JSON document store. The REST API returns short, shareable HTTPS links (https://brewpage.app/{ns}/{id}) and an owner token used to update or delete content in place. BrewPage is designed to be AI-agent friendly: it provides an MCP server (brewpage-mcp), a Claude Code skill (brewdoc:publish), and a llms.txt manifest, and it requires a self-identifying User-Agent header on every request.'
 examples:
 - key_count: 2
-  name: Brewpage Create Html Example
+  name: BrewPage Create Html Example
   slug: brewpage-create-html-example
 - key_count: 2
-  name: Brewpage Create Markdown Example
+  name: BrewPage Create Markdown Example
   slug: brewpage-create-markdown-example
 - key_count: 2
-  name: Brewpage Upload File Example
+  name: BrewPage Upload File Example
   slug: brewpage-upload-file-example
 - key_count: 2
-  name: Brewpage Upload Site Example
+  name: BrewPage Upload Site Example
   slug: brewpage-upload-site-example
 - key_count: 2
-  name: Brewpage Upsert Kv Example
+  name: BrewPage Upsert Kv Example
   slug: brewpage-upsert-kv-example
 features:
 - description: POST raw HTML or a JSON body to /api/html and receive a 10-char short URL at /{ns}/{id} with no signup.
@@ -299,7 +310,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Brewpage Finops
+  name: BrewPage Finops
   primary_unit: ''
   service_category: Web Hosting and Storage
   slug: brewpage-finops
@@ -335,10 +346,10 @@ json_schemas:
   property_count: 12
   slug: brewpage-site
 json_structures:
-- name: Brewpage Html Page Structure
+- name: BrewPage Html Page Structure
   property_count: 0
   slug: brewpage-html-page-structure
-- name: Brewpage Kv Store Structure
+- name: BrewPage Kv Store Structure
   property_count: 0
   slug: brewpage-kv-store-structure
 jsonld:
@@ -351,7 +362,7 @@ modified: '2026-05-19'
 name: BrewPage
 nav: Providers
 network: true
-overview: 'BrewPage publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Files API, Gallery API, HTML API, and 12 more. Tagged areas include Hosting, Markdown, HTML, AI Artifacts, and File Hosting.
+overview: 'BrewPage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Files API, Gallery API, HTML API, and 12 more. Tagged areas include Hosting, Markdown, HTML, AI Artifacts, and File Hosting.
 
 
   The BrewPage catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -359,13 +370,13 @@ overview: 'BrewPage publishes 15 API contracts indexed on the [APIs.io](https://
 
   BrewPage''s developer surface includes documentation, API reference, developer portal, getting-started guide, authentication, and 12 more developer resources.'
 plans:
-- name: Brewpage Plans Pricing
+- name: BrewPage Plans Pricing
   plan_count: 1
   slug: brewpage-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 11
-  name: Brewpage Rate Limits
+  name: BrewPage Rate Limits
   slug: brewpage-rate-limits
 rules:
 - authorship: generated
@@ -393,23 +404,40 @@ rules:
   slug: brewpage-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 43.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.89
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 71.0
+    contract_quality: 79.5
     developer_ergonomics: 58.3
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 41.5
+    discoverability: 64.3
+    operational_transparency: 7.1
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     contracts:
@@ -422,9 +450,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -432,7 +460,7 @@ score:
 screenshot: https://apis.io/screenshots/brewpage/brewpage-2026-06-20T173653.png
 security:
 - kind: domain-security
-  name: Brewpage Domain Security
+  name: BrewPage Domain Security
   slug: brewpage-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: brewpage

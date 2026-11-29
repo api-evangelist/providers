@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Antero Resources Corporation (NYSE: AR) files annual reports (10-K), quarterly reports (10-Q), current reports (8-K), proxy statements, and other regulatory disclosures with the U.S. Securities and Ex'
@@ -100,6 +104,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/antero-resources-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/antero-resources/terms/antero-resources-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/antero-resources-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/antero-resources/privacy/antero-resources-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/antero-resources-privacy-policy.yml
 coverage:
   checked: '2026-09-02'
   detail: Antero Resources is an Appalachian Basin natural-gas and NGL producer whose product is a hydrocarbon, not software; its entire web estate is 47 pages of investor-relations HTML and PDF forms (its own sitemap.xml lists no developer, API or integration page), and every contract-discovery path - /openapi.json, /swagger.json, /api-docs, /llms.txt and all seven named /.well-known/ paths - returns HTTP 404 on www.anteroresources.com.
@@ -135,7 +149,7 @@ network: true
 overview: 'Antero Resources is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Natural Gas, NGL, Oil and Gas, and Upstream.
 
 
-  Antero Resources'' developer surface includes engineering blog, support, and 10 more developer resources.'
+  Antero Resources'' developer surface includes engineering blog, support, and 12 more developer resources.'
 plans:
 - name: Antero Resources Plans Pricing
   plan_count: 1
@@ -165,16 +179,27 @@ press:
 - date: ''
   title: Antero Resources Announces Third Quarter 2025 Financial and Operating Results
   url: https://www.anteroresources.com/news-events/press-releases/detail/251/antero-resources-announces-third-quarter-2025-financial-and
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Antero Resources Rate Limits
   slug: antero-resources-rate-limits
 score:
   band: emerging
-  composite: 22.6
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 22.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.32
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 47.0
     catalog_earned_first_party: 8.0
     catalog_gap: 68.0
@@ -182,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 22.6
+    operational_transparency: 19.0
+  previous_composite: 22.3
   provenance:
     conformance: first-party
   regulatory:
@@ -196,9 +221,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

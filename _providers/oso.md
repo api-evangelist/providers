@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Oso Agentic Access
+  name: Oso Cloud Agentic Access
   operation_count: 20
   slug: oso-agentic-access
   summary_line: 20 operations · 18 acting
@@ -55,21 +59,89 @@ apis:
   baseurl_source: declared
   description: The Centralized Authorization Data API from Oso Cloud — 6 operation(s) for centralized authorization data.
   name: Oso Cloud Centralized Authorization Data API
+  phrasing_intents:
+  - id: post_facts
+    intent: Add a single fact
+    question: How do I add one fact to the policy data?
+  - id: delete_facts
+    intent: Delete a single fact
+    question: How do I remove one fact from the policy data?
+  - id: post_bulk_load
+    intent: Load many facts at once
+    question: How do I load a large batch of facts in one request?
+  - id: post_bulk_delete
+    intent: Delete many facts in one transaction
+    question: How do I remove a whole set of facts in a single transaction?
+  - id: post_bulk
+    intent: Replace facts in one atomic transaction
+    question: How do I delete some facts and insert others in one atomic step?
+  - id: post_batch
+    intent: Batch delete and insert facts
+    question: How do I delete and insert facts in one batch?
+  - id: clear_data
+    intent: Clear all policy data
+    question: How do I wipe all facts from the policy data?
+  phrasing_ops: 7
   slug: oso-centralized-authorization-data-api
 - baseURL: https://api.osohq.com/api
   baseurl_source: declared
   description: The Check API API from Oso Cloud — 6 operation(s) for check api.
   name: Oso Cloud Check API
+  phrasing_intents:
+  - id: post_authorize
+    intent: Check whether an actor can perform an action on a resource
+    question: Can I check whether a user is allowed to edit a record?
+  - id: post_authorize_resources
+    intent: Check which resources an actor can act on
+    question: Which resources of a given type can an actor perform an action on?
+  - id: post_list
+    intent: List resource IDs an actor can act on
+    question: How do I list every record a user can edit?
+  - id: post_actions
+    intent: List actions an actor can perform on a resource
+    question: What actions can a user take on a given record?
+  - id: post_query
+    intent: Query policy facts by pattern
+    question: Can I query policy facts by a pattern instead of listing them?
+  - id: post_evaluate_query
+    intent: Evaluate a policy expression
+    question: Can I evaluate a policy expression with constraints?
+  phrasing_ops: 6
   slug: oso-check-api-api
 - baseURL: https://api.osohq.com/api
   baseurl_source: declared
   description: The Local Check API API from Oso Cloud — 4 operation(s) for local check api.
   name: Oso Cloud Local Check API
+  phrasing_intents:
+  - id: post_actions_query
+    intent: Check which actions an actor can perform
+    question: Which actions can a given actor perform on my resources?
+  - id: post_authorize_query
+    intent: Check whether an actor can perform an action
+    question: Can a user perform a given action on a resource?
+  - id: post_list_query
+    intent: List resources an actor can access
+    question: Which resources can an actor see?
+  - id: post_evaluate_query_local
+    intent: Evaluate an arbitrary authorization question
+    question: Can I answer a custom authorization question against my database?
+  phrasing_ops: 4
   slug: oso-local-check-api-api
 - baseURL: https://api.osohq.com/api
   baseurl_source: declared
   description: The Policy API from Oso Cloud — 2 operation(s) for policy.
   name: Oso Cloud Policy API
+  phrasing_intents:
+  - id: get_policy
+    intent: Get the active policy
+    question: What Polar code is currently active in Oso Cloud?
+  - id: post_policy
+    intent: Update the active policy
+    question: How do I push new Polar code as the active policy?
+  - id: get_policy_metadata
+    intent: Get policy metadata
+    question: What metadata is stored about the active policy?
+  phrasing_ops: 3
   slug: oso-policy-api
 artifact_total: 70
 collections:
@@ -162,6 +234,11 @@ common:
   title: ''
   type: FinOps
   url: finops/oso-finops.yml
+- group: other
+  href: https://artifacts.apis.io/oso/compliance/oso-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/oso-compliance.yml
 created: '2026-06-13'
 description: Oso Cloud is an authorization-as-a-service platform that provides a REST API for defining and enforcing relationship-based access control policies. It enables developers to model RBAC, ReBAC, and ABAC authorization patterns, manage authorization facts, and query permissions at runtime with sub-10ms latency and 99.99% availability.
 examples:
@@ -207,7 +284,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Oso Finops
+  name: Oso Cloud Finops
   primary_unit: ''
   service_category: ''
   slug: oso-finops
@@ -344,21 +421,21 @@ modified: '2026-09-16'
 name: Oso Cloud
 nav: Providers
 network: true
-overview: 'Oso Cloud publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Centralized Authorization Data API, Check API, Local Check API, and 1 more. Tagged areas include Authorization, Access Control, RBAC, ReBAC, and ABAC.
+overview: 'Oso Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Centralized Authorization Data API, Check API, Local Check API, and 1 more. Tagged areas include Authorization, Access Control, RBAC, ReBAC, and ABAC.
 
 
   The Oso Cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Oso Cloud''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
+  Oso Cloud''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 13 more developer resources.'
 plans:
-- name: Oso Plans Pricing
+- name: Oso Cloud Plans Pricing
   plan_count: 4
   slug: oso-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 3
-  name: Oso Rate Limits
+  name: Oso Cloud Rate Limits
   slug: oso-rate-limits
 rules:
 - authorship: generated
@@ -374,23 +451,40 @@ rules:
   slug: oso-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.1
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 56.8
+    contract_quality: 61.9
     developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 34.4
+    discoverability: 73.2
+    operational_transparency: 40.5
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -403,9 +497,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -413,15 +507,15 @@ score:
 screenshot: https://apis.io/screenshots/oso/oso-2026-06-20T191220.png
 security:
 - kind: authentication
-  name: Oso Authentication
+  name: Oso Cloud Authentication
   slug: oso-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Oso Domain Security
+  name: Oso Cloud Domain Security
   slug: oso-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Oso Trust Center
+  name: Oso Cloud Trust Center
   slug: oso-trust-center
   summary_line: SOC 2
 slug: oso

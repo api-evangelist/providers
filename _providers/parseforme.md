@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.parseforme.com/v1
@@ -194,12 +198,37 @@ common:
   title: ''
   type: Support
   url: https://parseforme.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/parseforme/terms/parseforme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parseforme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parseforme/privacy/parseforme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parseforme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parseforme/eligibility/parseforme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parseforme-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/parseforme/ai-preferences/parseforme-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/parseforme-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/parseforme/data-license/parseforme-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parseforme-data-license.yml
 created: '2026-09-03'
 description: A document-parsing / intelligent-document-processing service that converts PDFs, scans and photos (invoices, bank statements, receipts, resumes, purchase orders, shipping docs, utility bills, payslips) into typed, confidence-scored fields, exportable to JSON/CSV/XLSX/Google Sheets or driven via REST.
 finops:
 - has_sources: true
   method: derived
-  name: Parseforme Finops
+  name: ParseForMe Finops
   primary_unit: tokens (1 token = 1 page)
   service_category: ''
   slug: parseforme-finops
@@ -210,24 +239,24 @@ modified: '2026-09-03'
 name: ParseForMe
 nav: Providers
 network: true
-overview: 'ParseForMe publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Document Types API, Documents API, and 2 more. Tagged areas include Document Parsing, OCR, Data Extraction, Document AI, and Intelligent Document Processing.
+overview: 'ParseForMe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Webhooks API, Document Types API, Documents API, and 2 more. Tagged areas include Document Parsing, OCR, Data Extraction, Document AI, and Intelligent Document Processing.
 
 
   The ParseForMe catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ParseForMe''s developer surface includes authentication, sandbox, pricing, signup flow, engineering blog, support, and 19 more developer resources.'
+  ParseForMe''s developer surface includes authentication, sandbox, pricing, signup flow, engineering blog, support, and 24 more developer resources.'
 plans:
-- name: Parseforme Plans Pricing
+- name: ParseForMe Plans Pricing
   plan_count: 4
   slug: parseforme-plans-pricing
-- name: Parseforme Price Estimates
+- name: ParseForMe Price Estimates
   plan_count: 0
   slug: parseforme-price-estimates
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Parseforme Rate Limits
+  name: ParseForMe Rate Limits
   slug: parseforme-rate-limits
 rules:
 - authorship: generated
@@ -244,23 +273,40 @@ rules:
   slug: parseforme-rules
 score:
   band: developing
-  composite: 53.9
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.22
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 57.4
     developer_ergonomics: 44.6
-    discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 52.7
+    discoverability: 80.4
+    operational_transparency: 35.7
+  previous_composite: 53.2
   provenance:
     conformance: derived
     contracts:
@@ -275,9 +321,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -285,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/parseforme/parseforme-2026-10-11T112357.png
 security:
 - kind: authentication
-  name: Parseforme Authentication
+  name: ParseForMe Authentication
   slug: parseforme-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Parseforme Domain Security
+  name: ParseForMe Domain Security
   slug: parseforme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

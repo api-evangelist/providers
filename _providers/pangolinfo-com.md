@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Real-time synchronous Amazon data extraction API. Instantly fetch product titles, prices, and ratings with direct responses. Ideal for on-demand single ASIN lookups.
@@ -122,6 +126,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Pangolin-spg
+- group: other
+  href: https://artifacts.apis.io/pangolinfo-com/privacy/pangolinfo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pangolinfo-com-privacy-policy.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation pages describe APIs but no OpenAPI/AsyncAPI/GraphQL spec was found despite probing common spec URLs.
@@ -168,8 +177,8 @@ overview: 'pangolinfo-com is listed with 2 APIs on the [APIs.io](https://apis.io
   The pangolinfo-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pangolinfo-com''s developer surface includes getting-started guide, documentation, engineering blog, pricing, and 12 more developer resources.'
-random_paper: 17
+  pangolinfo-com''s developer surface includes getting-started guide, documentation, engineering blog, pricing, and 13 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -185,29 +194,40 @@ rules:
   slug: pangolinfo-com-rules
 score:
   band: emerging
-  composite: 20.2
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    base: 27.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.09
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 11.9
+    contract_quality: 30.1
+    developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.3
+  previous_composite: 26.1
   provenance:
     conformance: derived
     contracts:
@@ -221,17 +241,18 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/pangolinfo-com/pangolinfo-com-2026-11-03T140918.png
 security:
 - kind: domain-security
-  name: Pangolinfo Com Domain Security
+  name: pangolinfo-com Domain Security
   slug: pangolinfo-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: pangolinfo-com

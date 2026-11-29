@@ -16,7 +16,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 92
+- acting_count: 91
   human_in_the_loop: 7
   name: Tyk Agentic Access
   operation_count: 176
   slug: tyk-agentic-access
-  summary_line: 176 operations · 92 acting · 7 human-in-the-loop
+  summary_line: 176 operations · 91 acting · 7 human-in-the-loop
 api_count: 4
 apis:
 - baseURL_template: https://{tenant}
@@ -247,7 +250,7 @@ apis:
   description: 'When you have a large number of users and teams with different access requirements, instead of setting permissions per user, you can create a user group and configure the permissions for all users in '
   name: Tyk User Group API
   slug: tyk-user-group-api
-artifact_total: 805
+artifact_total: 863
 asyncapis:
 - description: ''
   name: Tyk Webhooks
@@ -667,6 +670,36 @@ common:
   title: ''
   type: LlmsText
   url: https://tyk.io/docs/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tyk/terms/tyk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tyk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tyk/privacy/tyk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tyk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tyk/compliance/tyk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tyk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tyk/eligibility/tyk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tyk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tyk/ai-preferences/tyk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tyk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tyk/data-license/tyk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tyk-data-license.yml
 created: '2026-03-18'
 description: Tyk is an open-source API gateway and management platform supporting REST, GraphQL, gRPC, and Async APIs with a developer portal, analytics, and flexible deployment across cloud, on-premise, and hybrid environments.
 examples:
@@ -1363,6 +1396,84 @@ integrations:
 - description: Official Helm charts for deploying Tyk components on Kubernetes clusters.
   name: Helm Charts
 json_schemas:
+- name: AccessManagementPayload
+  property_count: 2
+  slug: tyk-access-management-payload
+- name: AggregateAnalyticsData
+  property_count: 2
+  slug: tyk-aggregate-analytics-data
+- name: AllCategoriesResponse
+  property_count: 1
+  slug: tyk-all-categories-response
+- name: ApiDefinitionWrapper
+  property_count: 11
+  slug: tyk-api-definition-wrapper
+- name: ApiDefinitionsResponse
+  property_count: 2
+  slug: tyk-api-definitions-response
+- name: ApiModifyKeySuccess
+  property_count: 4
+  slug: tyk-api-modify-key-success
+- name: ApiResponse
+  property_count: 4
+  slug: tyk-api-response
+- name: ApiStatusMessage
+  property_count: 2
+  slug: tyk-api-status-message
+- name: APIAllCertificateBasics
+  property_count: 1
+  slug: tyk-apiall-certificate-basics
+- name: APIAllCertificates
+  property_count: 1
+  slug: tyk-apiall-certificates
+- name: APICertificateStatusMessage
+  property_count: 3
+  slug: tyk-apicertificate-status-message
+- name: APIDefinition represents the configuration for a single proxied API and it's versions.
+  property_count: 69
+  slug: tyk-apidefinition
+- name: Asset
+  property_count: 8
+  slug: tyk-asset
+- name: AuditLogs
+  property_count: 2
+  slug: tyk-audit-logs
+- name: BatchReplyUnit
+  property_count: 4
+  slug: tyk-batch-reply-unit
+- name: BatchRequestStructure
+  property_count: 2
+  slug: tyk-batch-request-structure
+- name: CategoriesPayload
+  property_count: 1
+  slug: tyk-categories-payload
+- name: CertificateBasics
+  property_count: 2
+  slug: tyk-certificate-basics
+- name: CertificateDependencies
+  property_count: 6
+  slug: tyk-certificate-dependencies
+- name: CertificateDetailedList
+  property_count: 2
+  slug: tyk-certificate-detailed-list
+- name: CertsCertificateMeta
+  property_count: 9
+  slug: tyk-certs-certificate-meta
+- name: ConfigStatus
+  property_count: 30
+  slug: tyk-config-status
+- name: DetailedExampleAPIMetadata
+  property_count: 8
+  slug: tyk-detailed-example-apimetadata
+- name: DryRunRequest
+  property_count: 2
+  slug: tyk-dry-run-request
+- name: ExampleAPIMetadata
+  property_count: 3
+  slug: tyk-example-apimetadata
+- name: FormDataFile
+  property_count: 1
+  slug: tyk-form-data-file
 - name: AccessDefinition
   property_count: 9
   slug: tyk-gateway-access-definition
@@ -1966,6 +2077,15 @@ json_schemas:
 - name: XTykAPIGateway
   property_count: 0
   slug: tyk-gateway-x-tyk-api-gateway
+- name: HealthCheckResponse
+  property_count: 5
+  slug: tyk-health-check-response
+- name: JSONRawMessage
+  property_count: 0
+  slug: tyk-jsonraw-message
+- name: LivenessStatus
+  property_count: 2
+  slug: tyk-liveness-status
 - name: ComponentReadinessFailure
   property_count: 3
   slug: tyk-mdcb-component-readiness-failure
@@ -2002,6 +2122,93 @@ json_schemas:
 - name: Stats
   property_count: 2
   slug: tyk-mdcb-stats
+- name: NewAdditionalPermissions
+  property_count: 1
+  slug: tyk-new-additional-permissions
+- name: NewClientRequest_2
+  property_count: 7
+  slug: tyk-new-client-request-2
+- name: NewClientRequest
+  property_count: 9
+  slug: tyk-new-client-request
+- name: NewOPARules
+  property_count: 1
+  slug: tyk-new-oparules
+- name: Node
+  property_count: 9
+  slug: tyk-node
+- name: OASSchemaResponse_2
+  property_count: 3
+  slug: tyk-oasschema-response-2
+- name: OASSchemaResponse
+  property_count: 3
+  slug: tyk-oasschema-response
+- name: OAuthApps
+  property_count: 2
+  slug: tyk-oauth-apps
+- name: OAuthClient
+  property_count: 8
+  slug: tyk-oauth-client
+- name: OrganisationDocument
+  property_count: 15
+  slug: tyk-organisation-document
+- name: PaginatedOAuthClientTokens
+  property_count: 2
+  slug: tyk-paginated-oauth-client-tokens
+- name: ReadinessStatus
+  property_count: 3
+  slug: tyk-readiness-status
+- name: SSOAccessData
+  property_count: 7
+  slug: tyk-ssoaccess-data
+- name: SystemStatsResp
+  property_count: 3
+  slug: tyk-system-stats-resp
+- name: TraceRequest
+  property_count: 2
+  slug: tyk-trace-request
+- name: TraceResponse
+  property_count: 3
+  slug: tyk-trace-response
+- name: UserGroup
+  property_count: 7
+  slug: tyk-user-group
+- name: UserGroups
+  property_count: 2
+  slug: tyk-user-groups
+- name: UserPassword
+  property_count: 3
+  slug: tyk-user-password
+- name: UserPermissionObject
+  property_count: 0
+  slug: tyk-user-permission-object
+- name: User
+  property_count: 14
+  slug: tyk-user
+- name: UserSearchPayload
+  property_count: 1
+  slug: tyk-user-search-payload
+- name: Users
+  property_count: 2
+  slug: tyk-users
+- name: VersionMetas
+  property_count: 2
+  slug: tyk-version-metas
+- name: WebHookHandlerConf
+  property_count: 10
+  slug: tyk-web-hook-handler-conf
+- name: WebHooks
+  property_count: 2
+  slug: tyk-web-hooks
+- name: XTykApiGateway
+  property_count: 1
+  slug: tyk-xtyk-api-gateway
+- name: XTykAPIGateway
+  property_count: 4
+  slug: tyk-xtyk-apigateway
+- name: XTykStreaming
+  property_count: 1
+  slug: tyk-xtyk-streaming
 json_structures:
 - name: Tyk Gateway Access Definition Structure
   property_count: 9
@@ -2664,18 +2871,18 @@ modified: '2026-09-16'
 name: Tyk
 nav: Providers
 network: true
-overview: 'Tyk publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Additional Permissions API, Analytics API, Assets API, and 36 more. Tagged areas include API Gateway, API Management, GraphQL, and Open Source.
+overview: 'Tyk publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Additional Permissions API, Analytics API, Assets API, and 36 more. Tagged areas include API Gateway, API Management, GraphQL, and Open Source.
 
 
   The Tyk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 3 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Tyk''s developer surface includes signup flow, authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, and 32 more developer resources.'
+  Tyk''s developer surface includes signup flow, authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, and 38 more developer resources.'
 plans:
 - name: Tyk Plans Pricing
   plan_count: 5
   slug: tyk-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 3
   name: Tyk Rate Limits
@@ -2718,26 +2925,48 @@ rules:
   slug: tyk-spectral-rules
 score:
   band: strong
-  composite: 59.6
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: -1.14
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 61.4
+    artifact_dirs: 46
+    catalog_earned: 65.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.6
+    catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 72.1
+    contract_quality: 74.8
     developer_ergonomics: 65.5
-    discoverability: 63.3
-    operational_transparency: 52.6
+    discoverability: 73.3
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 59.6
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2754,8 +2983,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

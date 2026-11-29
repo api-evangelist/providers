@@ -13,8 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.7
-  scored_at: '2026-11-06'
+  score: 62.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 3
@@ -54,146 +57,457 @@ apis:
   baseurl_source: declared
   description: Bank account information and balances
   name: Chariot Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List deposit accounts
+    question: Which deposit accounts does a customer have?
+  - id: getAccount
+    intent: Get a deposit account's balances
+    question: What are the current balances and liabilities on a deposit account?
+  phrasing_ops: 2
   slug: chariot-accounts-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Authorization Tokens API from Chariot — 4 operation(s) for authorization tokens.
   name: Chariot Authorization Tokens API
+  phrasing_intents:
+  - id: create-authorization-token
+    intent: Create a single-use authorization token
+    question: How do I issue a one-time code so a donor can set up their account?
+  - id: list-authorization-tokens
+    intent: List authorization tokens for a donor account
+    question: Which authorization tokens have been issued to a donor account?
+  - id: get-authorization-token
+    intent: Get an authorization token
+    question: What status is a given authorization token in?
+  - id: revoke-authorization-token
+    intent: Revoke an unverified authorization token
+    question: Can I invalidate an authorization token a donor never used?
+  - id: verify-authorization-token
+    intent: Verify an authorization token code
+    question: How does a donor prove their identity after submitting a grant request?
+  phrasing_ops: 5
   slug: chariot-authorization-tokens-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Connects API from Chariot — 2 operation(s) for connects.
   name: Chariot Connects API
+  phrasing_intents:
+  - id: create-connect
+    intent: Create a Connect for a nonprofit
+    question: How do I set up a Chariot Connect for a nonprofit?
+  - id: get-connect
+    intent: Get a Connect
+    question: How do I look up a Connect by its ID?
+  phrasing_ops: 2
   slug: chariot-connects-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: Account contact and holder information
   name: Chariot Contact API
+  phrasing_intents:
+  - id: getAccountContact
+    intent: Get contact details for an account
+    question: Who is the contact for a bank account?
+  phrasing_ops: 1
   slug: chariot-contact-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: Account customer (organization) identity
   name: Chariot Customers API
+  phrasing_intents:
+  - id: getCurrentCustomer
+    intent: Get the current customer's organization
+    question: Which nonprofit organization is my current customer?
+  - id: listAccountCustomers
+    intent: List customers on an account
+    question: Which customers are associated with a given account?
+  phrasing_ops: 2
   slug: chariot-customers-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The deposits API from Chariot — 2 operation(s) for deposits.
   name: Chariot Deposits API
+  phrasing_intents:
+  - id: listDeposits
+    intent: List deposits
+    question: Which deposits have settled in my account?
+  - id: getDeposit
+    intent: Get a deposit
+    question: How do I look up one deposit by ID?
+  phrasing_ops: 2
   slug: chariot-deposits-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The disbursements API from Chariot — 9 operation(s) for disbursements.
   name: Chariot Disbursements API
+  phrasing_intents:
+  - id: createDisbursement
+    intent: Disburse money to an organization
+    question: How do I send a grant payout to a nonprofit?
+  - id: listDisbursements
+    intent: List disbursements
+    question: Which disbursements have I sent to a nonprofit?
+  - id: bulkCreateDisbursements
+    intent: Create many disbursements at once
+    question: Can I create a batch of disbursements in one request?
+  - id: getDisbursement
+    intent: Get a disbursement
+    question: What is the status of a specific disbursement?
+  - id: approveDisbursement
+    intent: Approve a pending disbursement
+    question: How do I approve a disbursement that is waiting for approval?
+  - id: bulkApproveDisbursements
+    intent: Approve many disbursements at once
+    question: Can I approve a batch of disbursements in a single request?
+  - id: cancelDisbursement
+    intent: Cancel a pending disbursement
+    question: How do I cancel a disbursement before it is approved?
+  - id: stopDisbursement
+    intent: Stop payment on a check disbursement
+    question: How do I stop a check disbursement so it can't be deposited?
+  phrasing_ops: 10
   slug: chariot-disbursements-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The donations API from Chariot — 2 operation(s) for donations.
   name: Chariot Donations API
+  phrasing_intents:
+  - id: listDonations
+    intent: List donations
+    question: How do I see all the donations made to my account?
+  - id: getDonation
+    intent: Get a donation
+    question: How do I look up one donation by its ID?
+  phrasing_ops: 2
   slug: chariot-donations-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Donor Accounts API from Chariot — 4 operation(s) for donor accounts.
   name: Chariot Donor Accounts API
+  phrasing_intents:
+  - id: create-donor-account
+    intent: Create a donor account
+    question: How do I set up a donor account before they use DAFpay?
+  - id: list-donor-accounts
+    intent: List donor accounts
+    question: Which donor accounts have a particular status?
+  - id: get-donor-account
+    intent: Get a donor account
+    question: What status and details does a specific donor account have?
+  - id: update-donor-account
+    intent: Update a donor account
+    question: Can I change a donor's email or external ID after creating the account?
+  - id: disable-donor-account
+    intent: Disable a donor account
+    question: How do I stop a donor from submitting new grants without rejecting them?
+  - id: enable-donor-account
+    intent: Re-enable a disabled donor account
+    question: Can I turn a disabled donor account back on?
+  phrasing_ops: 6
   slug: chariot-donor-accounts-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Donor Advised Funds API from Chariot — 2 operation(s) for donor advised funds.
   name: Chariot Donor Advised Funds API
+  phrasing_intents:
+  - id: list-dafs
+    intent: List donor advised funds
+    question: Which donor advised funds exist in Chariot?
+  - id: get-daf
+    intent: Get a donor advised fund
+    question: How do I look up one donor advised fund by ID?
+  phrasing_ops: 2
   slug: chariot-donor-advised-funds-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Event Subscriptions API from Chariot — 2 operation(s) for event subscriptions.
   name: Chariot Event Subscriptions API
+  phrasing_intents:
+  - id: createEventSubscription
+    intent: Subscribe a webhook to events
+    question: How do I get notified when a donation is created?
+  - id: listEventSubscriptions
+    intent: List event subscriptions
+    question: Which webhooks am I receiving events on?
+  - id: getEventSubscription
+    intent: Get an event subscription
+    question: Is a particular webhook active?
+  - id: updateEventSubscription
+    intent: Activate or disable a webhook
+    question: Can I pause a webhook without deleting it?
+  phrasing_ops: 4
   slug: chariot-event-subscriptions-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Events API from Chariot — 2 operation(s) for events.
   name: Chariot Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List events on my account
+    question: What events have happened on my Chariot account?
+  - id: getEvent
+    intent: Get an event
+    question: How do I look up one event by ID?
+  phrasing_ops: 2
   slug: chariot-events-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The financial_accounts API from Chariot — 3 operation(s) for financial_accounts.
   name: Chariot Financial Accounts API
+  phrasing_intents:
+  - id: listFinancialAccounts
+    intent: List financial accounts
+    question: Which financial accounts does a user have?
+  - id: getFinancialAccount
+    intent: Get a financial account
+    question: What are the details of one financial account?
+  - id: getFinancialAccountBalance
+    intent: Get a financial account balance
+    question: What is the current balance of a financial account?
+  phrasing_ops: 3
   slug: chariot-financial-accounts-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Giving Pools API from Chariot — 2 operation(s) for giving pools.
   name: Chariot Giving Pools API
+  phrasing_intents:
+  - id: list-funds
+    intent: List giving pools
+    question: Which giving pools exist in my donor-advised fund?
+  - id: get-fund
+    intent: Get a giving pool
+    question: How do I look up one giving pool by ID?
+  phrasing_ops: 2
   slug: chariot-giving-pools-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Grant Requests API from Chariot — 4 operation(s) for grant requests.
   name: Chariot Grant Requests API
+  phrasing_intents:
+  - id: list-grant-requests
+    intent: List grant requests
+    question: Which grants have I requested?
+  - id: get-grant-request
+    intent: Get a grant request
+    question: What is the status of one grant request?
+  - id: submit-grant-request
+    intent: Submit a grant request
+    question: How do I confirm I've sent a grant?
+  - id: reject-grant-request
+    intent: Reject a grant request
+    question: How do I decline a grant request?
+  phrasing_ops: 4
   slug: chariot-grant-requests-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Grants API from Chariot — 4 operation(s) for grants.
   name: Chariot Grants API
+  phrasing_intents:
+  - id: list-grants
+    intent: List grants for a donor account
+    question: Which grants have been submitted to my donor-advised fund?
+  - id: create-grant
+    intent: Submit a grant from a donor session
+    question: How do I submit a grant from a donor's DAFpay session?
+  - id: get-grant
+    intent: Get a grant
+    question: What is the status of a specific grant?
+  - id: simulateGrantCompletion
+    intent: Simulate a grant being completed
+    question: How do I test what happens when a grant is completed in sandbox?
+  - id: simulateGrantCancellation
+    intent: Simulate a grant being canceled
+    question: How do I test a grant cancellation in sandbox?
+  phrasing_ops: 5
   slug: chariot-grants-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The inboundTransfers API from Chariot — 5 operation(s) for inboundtransfers.
   name: Chariot Inbound Transfers API
+  phrasing_intents:
+  - id: createInboundTransfer
+    intent: Transfer money into my account
+    question: How do I move money into my Chariot account from a linked bank?
+  - id: listInboundTransfers
+    intent: List inbound transfers to my account
+    question: Which transfers have come into my account?
+  - id: getInboundTransfer
+    intent: Get an inbound transfer
+    question: Has a particular inbound transfer completed?
+  - id: cancelInboundTransfer
+    intent: Cancel an inbound transfer
+    question: Can I cancel a transfer into my account before it settles?
+  - id: simulateInboundTransferFailure
+    intent: Simulate a failed inbound transfer
+    question: Can I test what happens when an inbound transfer fails?
+  - id: simulateInboundTransferCompletion
+    intent: Simulate an inbound transfer completing
+    question: Can I test what happens when an inbound transfer settles?
+  phrasing_ops: 6
   slug: chariot-inboundtransfers-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The mailbox API from Chariot — 2 operation(s) for mailbox.
   name: Chariot Mailbox API
+  phrasing_intents:
+  - id: getMailboxUploadUrl
+    intent: Get a presigned URL for a mailbox batch
+    question: How do I upload a batch of scanned mail to a PO box?
+  - id: provisionMailbox
+    intent: Notify Chariot a PO box was provisioned
+    question: How do I tell Chariot a new PO box was provisioned?
+  phrasing_ops: 2
   slug: chariot-mailbox-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The nonprofitAddresses API from Chariot — 1 operation(s) for nonprofitaddresses.
   name: Chariot Nonprofit Addresses API
+  phrasing_intents:
+  - id: createNonprofitAddressSuggestion
+    intent: Suggest mailing addresses for nonprofits
+    question: How do I suggest a mailing address for a nonprofit?
+  phrasing_ops: 1
   slug: chariot-nonprofitaddresses-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The nonprofitContacts API from Chariot — 1 operation(s) for nonprofitcontacts.
   name: Chariot Nonprofit Contacts API
+  phrasing_intents:
+  - id: createNonprofitContactSuggestion
+    intent: Suggest nonprofit contacts for disbursement notifications
+    question: How do I suggest contacts for nonprofits I want to notify about disbursements?
+  phrasing_ops: 1
   slug: chariot-nonprofitcontacts-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Organizations API from Chariot — 3 operation(s) for organizations.
   name: Chariot Organizations API
+  phrasing_intents:
+  - id: searchOrganizations
+    intent: Find a nonprofit by name or EIN
+    question: How do I look up a nonprofit by its name or EIN?
+  - id: getOrganization
+    intent: Get a nonprofit's details
+    question: What details are available for a nonprofit organization?
+  - id: onboardOrganization
+    intent: Onboard a sandbox nonprofit for electronic disbursements
+    question: How do I get a sandbox nonprofit to receive disbursements electronically?
+  phrasing_ops: 3
   slug: chariot-organizations-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Programs API from Chariot — 2 operation(s) for programs.
   name: Chariot Programs API
+  phrasing_intents:
+  - id: list-programs
+    intent: List programs
+    question: Which programs exist in my Chariot account?
+  - id: get-program
+    intent: Get a program
+    question: How do I look up one program by ID?
+  phrasing_ops: 2
   slug: chariot-programs-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The properties API from Chariot — 4 operation(s) for properties.
   name: Chariot Properties API
+  phrasing_intents:
+  - id: listProperties
+    intent: List properties
+    question: Which properties have I set up for my account?
+  - id: getProperty
+    intent: Get a property
+    question: What are the details of one property?
+  - id: listPropertyOptions
+    intent: List options for an enum property
+    question: What values can an enum property take?
+  - id: assignProperty
+    intent: Assign a property to donations or deposits
+    question: How do I attach a property to a donation or deposit?
+  phrasing_ops: 4
   slug: chariot-properties-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The recurring_grants API from Chariot — 2 operation(s) for recurring_grants.
   name: Chariot Recurring Grants API
+  phrasing_intents:
+  - id: list-recurring-grants
+    intent: List recurring grants
+    question: Which recurring grants have I set up?
+  - id: create-recurring-grant
+    intent: Submit a recurring grant
+    question: How do I submit a recurring grant from a donor's DAFpay session?
+  - id: get-recurring-grant
+    intent: Get a recurring grant
+    question: What are the details of one recurring grant?
+  phrasing_ops: 3
   slug: chariot-recurring-grants-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: Account statements and statement documents
   name: Chariot Statements API
+  phrasing_intents:
+  - id: listAccountStatements
+    intent: List an account's statements
+    question: What statements have been issued for an account?
+  - id: getAccountStatement
+    intent: Download an account statement
+    question: How do I download a statement as PDF, CSV or BAI2?
+  phrasing_ops: 2
   slug: chariot-statements-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: Account transaction history
   name: Chariot Transactions API
+  phrasing_intents:
+  - id: listAccountTransactions
+    intent: List transactions on an account
+    question: What transactions have been posted to an account recently?
+  phrasing_ops: 1
   slug: chariot-transactions-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The unintegrated_grants API from Chariot — 2 operation(s) for unintegrated_grants.
   name: Chariot Unintegrated Grants API
+  phrasing_intents:
+  - id: list-unintegrated-grants
+    intent: List grants not yet integrated into Connect
+    question: Which grants have not been integrated into my Connect yet?
+  - id: get-unintegrated-grant
+    intent: Get one unintegrated grant
+    question: How do I look up a single grant that hasn't been integrated yet?
+  phrasing_ops: 2
   slug: chariot-unintegrated-grants-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Payment Sources API from Chariot — 2 operation(s) for payment sources.
   name: Chariot Payment Sources API
+  phrasing_intents:
+  - id: listPaymentSources
+    intent: List payment sources
+    question: Which segregated addresses are set up for incoming deposits?
+  - id: getPaymentSource
+    intent: Get a payment source
+    question: How do I look up one payment source by ID?
+  phrasing_ops: 2
   slug: chariot-payment-sources-api
 - baseURL: https://api.givechariot.com
   baseurl_source: declared
   description: The Verification Requests API from Chariot — 2 operation(s) for verification requests.
   name: Chariot Verification Requests API
+  phrasing_intents:
+  - id: createVerificationRequest
+    intent: Request verification of an unlisted nonprofit
+    question: How do I get an organization not in Chariot's search verified?
+  - id: listVerificationRequests
+    intent: List verification requests
+    question: Which unlisted nonprofits have I requested verification for?
+  - id: getVerificationRequest
+    intent: Get a verification request
+    question: What is the status of a verification request I submitted?
+  phrasing_ops: 3
   slug: chariot-verification-requests-api
 artifact_total: 99
 asyncapis:
@@ -399,6 +713,31 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/chariot/overview
+- group: commercial
+  href: https://artifacts.apis.io/chariot/terms/chariot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chariot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chariot/privacy/chariot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chariot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chariot/eligibility/chariot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chariot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chariot/ai-preferences/chariot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chariot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chariot/data-license/chariot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chariot-data-license.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -579,18 +918,18 @@ modified: '2026-07-18'
 name: Chariot
 nav: Providers
 network: true
-overview: 'Chariot publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authorization Tokens API, Connects API, and 26 more. Tagged areas include Payments, Donor-Advised Funds, Charitable Giving, Non-Profit, and Fintech.
+overview: 'Chariot publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Accounts API, Authorization Tokens API, Connects API, and 26 more. Tagged areas include Payments, Donor-Advised Funds, Charitable Giving, Non-Profit, and Fintech.
 
 
   The Chariot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Chariot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 33 more developer resources.'
+  Chariot''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
 plans:
 - name: Chariot Plans Pricing
   plan_count: 0
   slug: chariot-plans-pricing
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 116
@@ -611,23 +950,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 58.5
+  composite: 59.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 20.4
+      score: 34.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.81
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.0
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 60.8
+    contract_quality: 61.9
     developer_ergonomics: 78.0
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 48.5
+    operational_transparency: 38.1
+  previous_composite: 59.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -643,10 +999,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 39.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 34.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8

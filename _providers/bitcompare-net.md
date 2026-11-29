@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.5
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Bitcompare Net Agentic Access
+  name: Bitcompare Agentic Access
   operation_count: 22
   slug: bitcompare-net-agentic-access
   summary_line: 22 operations · 2 acting
@@ -55,11 +59,13 @@ apis:
   slug: bitcompare-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The benchmarks API from Bitcompare — 1 operation(s) for benchmarks.
   name: Bitcompare Benchmarks API
   slug: bitcompare-net-benchmarks-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 1
   description: Coin metadata, market data, and history
   name: Bitcompare Coins API
   slug: bitcompare-net-coins-api
@@ -70,6 +76,7 @@ apis:
   slug: bitcompare-net-earn-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 0
   description: Global market statistics
   name: Bitcompare Market API
   slug: bitcompare-net-market-api
@@ -80,25 +87,29 @@ apis:
   slug: bitcompare-net-mcp-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 1
   description: Aggregated spot prices from multiple feeds
   name: Bitcompare Prices API
   slug: bitcompare-net-prices-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 3
   description: Crypto yield data across providers
   name: Bitcompare Rates API
   slug: bitcompare-net-rates-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 0
   description: Stablecoin index + peg-stability data
   name: Bitcompare Stablecoins API
   slug: bitcompare-net-stablecoins-api
 - baseURL: https://api.bitcompare.net
   baseurl_source: declared
+  conformant_ops: 0
   description: Symbol resolution and normalisation
   name: Bitcompare Symbols API
   slug: bitcompare-net-symbols-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: start
   title: ''
@@ -266,8 +277,41 @@ common:
   title: ''
   type: APIReference
   url: https://bitcompare.net/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/bitcompare-net/terms/bitcompare-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitcompare-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitcompare-net/privacy/bitcompare-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitcompare-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitcompare-net/eligibility/bitcompare-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitcompare-net-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitcompare-net/ai-preferences/bitcompare-net-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitcompare-net-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bitcompare-net/data-license/bitcompare-net-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bitcompare-net-data-license.yml
 created: '2026-11-02'
 description: Bitcompare provides live and historical crypto yield rates across CeFi and DeFi, offering benchmark data for staking, lending, and borrowing markets. Their API delivers normalized yield intelligence, enabling developers to integrate crypto yield data into applications, dashboards, and AI-ready workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Bitcompare Finops
+  primary_unit: ''
+  service_category: ''
+  slug: bitcompare-net-finops
+  template: true
 image: https://bitcompare-public.sgp1.cdn.digitaloceanspaces.com/og/bitcompare.png
 layout: provider
 mcp_servers:
@@ -278,21 +322,21 @@ modified: '2026-11-02'
 name: Bitcompare
 nav: Providers
 network: true
-overview: 'Bitcompare publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Benchmarks API, Coins API, Earn API, and 7 more. Tagged areas include Cryptocurrency, Finance, Data, and Yield.
+overview: 'Bitcompare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Benchmarks API, Coins API, Earn API, and 7 more. Tagged areas include Cryptocurrency, Finance, Data, and Yield.
 
 
   The Bitcompare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bitcompare''s developer surface includes getting-started guide, documentation, authentication, pricing, changelog, API reference, and 30 more developer resources.'
+  Bitcompare''s developer surface includes getting-started guide, documentation, authentication, pricing, changelog, API reference, and 35 more developer resources.'
 plans:
-- name: Bitcompare Net Plans Pricing
+- name: Bitcompare Plans Pricing
   plan_count: 5
   slug: bitcompare-net-plans-pricing
-random_paper: 18
+random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Bitcompare Net Rate Limits
+  name: Bitcompare Rate Limits
   slug: bitcompare-net-rate-limits
 rules:
 - authorship: generated
@@ -308,22 +352,41 @@ rules:
     warn: 9
   slug: bitcompare-net-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.11
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 20.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 52.9
-    developer_ergonomics: 39.9
-    discoverability: 57.5
-    operational_transparency: 44.7
+    contract_quality: 59.6
+    developer_ergonomics: 58.9
+    discoverability: 78.3
+    operational_transparency: 61.9
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -339,24 +402,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bitcompare Net Authentication
+  name: Bitcompare Authentication
   slug: bitcompare-net-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bitcompare Net Domain Security
+  name: Bitcompare Domain Security
   slug: bitcompare-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bitcompare Net Vulnerability Disclosure
+  name: Bitcompare Vulnerability Disclosure
   slug: bitcompare-net-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

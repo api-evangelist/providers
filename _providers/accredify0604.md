@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://nexus.accredify.io
@@ -329,13 +333,33 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/accredify0604/terms/accredify0604-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accredify0604-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accredify0604/privacy/accredify0604-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accredify0604-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accredify0604/compliance/accredify0604-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accredify0604-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accredify0604/eligibility/accredify0604-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accredify0604-eligibility.yml
 created: '2026-09-06'
 description: Accredify is a Singapore-headquartered verifiable-credentials and "TrustTech" platform that lets organisations create, issue, verify and manage tamper-proof digital documents. Its Nexus platform exposes an OAuth 2.0 client-credentials REST API covering organisation users, groups, roles and user tokens (Auth module), workflow definitions, workflow runs, documents, design/document templates and courses (Workflow module), and document verification plus verifiable-data key extraction (Verification module). A separate Accredify Dashboard API (v1 and v2) covers OAuth 2.0 grants, OpenBadges issuance and revocation, batch upload/issue, certificate revocation, courses, templates and email templates. Accredify also operates a live OpenID for Verifiable Credential Issuance (OID4VCI) credential issuer at nexus.accredify.io, publishing mso_mdoc credential configurations for ISO/IEC 18013-5 mobile driving licence and ISO/IEC 23220 photo ID. The company issues in W3C VC, EBSI, mDL, SMART Health
   Card, OpenCerts, OpenAttestation and OpenBadges standards, serves education, healthcare, associations, licensing and public-sector customers across nine markets, and built Singapore's HealthCerts COVID-19 verification system.
 finops:
 - has_sources: true
   method: derived
-  name: Accredify0604 Finops
+  name: Accredify Finops
   primary_unit: ''
   service_category: ''
   slug: accredify0604-finops
@@ -346,21 +370,21 @@ modified: '2026-10-06'
 name: Accredify
 nav: Providers
 network: true
-overview: 'Accredify publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch Items API, Batches API, Courses API, and 20 more. Tagged areas include Company, Verifiable Credentials, Digital Credentials, Identity, and Document Verification.
+overview: 'Accredify publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Batch Items API, Batches API, Courses API, and 20 more. Tagged areas include Company, Verifiable Credentials, Digital Credentials, Identity, and Document Verification.
 
 
   The Accredify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Accredify''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, sandbox, and 30 more developer resources.'
+  Accredify''s developer surface includes documentation, API reference, engineering blog, support, signup flow, authentication, sandbox, and 34 more developer resources.'
 plans:
-- name: Accredify0604 Plans Pricing
+- name: Accredify Plans Pricing
   plan_count: 0
   slug: accredify0604-plans-pricing
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Accredify0604 Rate Limits
+  name: Accredify Rate Limits
   slug: accredify0604-rate-limits
 rules:
 - authorship: generated
@@ -376,15 +400,32 @@ rules:
     warn: 16
   slug: accredify0604-rules
 scopes:
-- name: Accredify0604 Scopes
+- name: Accredify Scopes
   scope_count: 20
   slug: accredify0604-scopes
   summary_line: 20 scopes · clientCredentials
 score:
   band: developing
-  composite: 50.7
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.27
+      facet: regulatory
+      mean: 12.1
+      score: 40.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.08
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -392,12 +433,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 51.1
+    contract_quality: 58.1
     developer_ergonomics: 44.6
     discoverability: 78.6
-    operational_transparency: 28.9
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -405,7 +446,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 50.7
+  previous_composite: 54.1
   provenance:
     conformance: first-party
     contracts:
@@ -421,8 +462,8 @@ score:
     regime: Health
     regime_id: health
     score: 40.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -430,15 +471,15 @@ score:
 screenshot: https://apis.io/screenshots/accredify0604/accredify0604-2026-10-11T092534.png
 security:
 - kind: authentication
-  name: Accredify0604 Authentication
+  name: Accredify Authentication
   slug: accredify0604-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Accredify0604 Domain Security
+  name: Accredify Domain Security
   slug: accredify0604-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Accredify0604 Trust Center
+  name: Accredify Trust Center
   slug: accredify0604-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 27017:2015, ISO/IEC 27018:2019, CSA STAR CAIQ, ISO 22301, IMDA Data Protection Trustmark
 skill_count: 5

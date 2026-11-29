@@ -4,6 +4,6 @@ layout: provider
 name: conventions-md
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 4
 slug: conventions-md
 ---

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 14.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'CiviCRM API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-27); not the provider''s own document.'
@@ -121,6 +125,11 @@ common:
   title: ''
   type: Website
   url: https://civicrm.org/
+- group: other
+  href: https://artifacts.apis.io/civicrm/privacy/civicrm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/civicrm-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: CiviCRM documentation provides HTML API reference but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -142,8 +151,8 @@ overview: 'CiviCRM is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The CiviCRM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CiviCRM''s developer surface includes CLI, support, engineering blog, documentation, and 13 more developer resources.'
-random_paper: 5
+  CiviCRM''s developer surface includes CLI, support, engineering blog, documentation, and 14 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -159,29 +168,40 @@ rules:
   slug: civicrm-rules
 score:
   band: emerging
-  composite: 18.1
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 21.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.12
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 9.4
-    developer_ergonomics: 22.6
+    contract_quality: 10.7
+    developer_ergonomics: 31.0
     discoverability: 53.6
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.5
+  previous_composite: 22.1
   provenance:
     conformance: derived
     contracts:
@@ -195,21 +215,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/civicrm/civicrm-2026-11-03T124243.png
 security:
 - kind: domain-security
-  name: Civicrm Domain Security
+  name: CiviCRM Domain Security
   slug: civicrm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Civicrm Vulnerability Disclosure
+  name: CiviCRM Vulnerability Disclosure
   slug: civicrm-vulnerability-disclosure
   summary_line: no policy recorded
 slug: civicrm

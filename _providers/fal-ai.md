@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Fal Ai Agentic Access
+  name: fal Agentic Access
   operation_count: 11
   slug: fal-ai-agentic-access
   summary_line: 11 operations · 5 acting
@@ -71,8 +75,8 @@ apis:
 - description: Programmatic access to usage metrics, per-model spend, GPU-second consumption, and invoicing history. Surfaces the same data shown on the fal dashboard so platform teams can pipe inference cost into i
   name: fal Usage and Billing API
   slug: fal-usage-billing-api
-- baseURL: https://queue.fal.run
-  baseurl_source: declared
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: contract
   description: List and inspect deployed Serverless apps.
   name: fal Apps API
   phrasing_intents:
@@ -84,8 +88,8 @@ apis:
     question: What endpoint URL does one of my deployed serverless apps use?
   phrasing_ops: 2
   slug: fal-ai-apps-api
-- baseURL: https://queue.fal.run
-  baseurl_source: declared
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: contract
   description: Manage files on persistent Serverless `/data` volumes.
   name: fal Files API
   phrasing_intents:
@@ -113,8 +117,8 @@ apis:
     question: Can I stop a generation job that's still waiting in the queue or already running?
   phrasing_ops: 4
   slug: fal-ai-queue-api
-- baseURL: https://queue.fal.run
-  baseurl_source: declared
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: contract
   description: Manage per-org secrets injected into Serverless runs.
   name: fal Secrets API
   phrasing_intents:
@@ -126,8 +130,8 @@ apis:
     question: Can I add an API token as an environment variable for my serverless runs?
   phrasing_ops: 2
   slug: fal-ai-secrets-api
-- baseURL: https://queue.fal.run
-  baseurl_source: declared
+- baseURL: https://rest.alpha.fal.ai
+  baseurl_source: contract
   description: Upload binary assets to the fal CDN.
   name: fal Storage API
   phrasing_intents:
@@ -523,6 +527,31 @@ common:
   title: ''
   type: FinOps
   url: finops/fal-ai-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/fal-ai/terms/fal-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fal-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fal-ai/privacy/fal-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fal-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fal-ai/compliance/fal-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fal-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fal-ai/eligibility/fal-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fal-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fal-ai/ai-preferences/fal-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fal-ai-ai-preferences.yml
 created: '2026-05-25'
 description: fal (Features and Labels, Inc.) is a generative media platform providing the world's fastest API for running image, video, audio, and multimodal generative AI models. Through a unified queue-based REST API at https://queue.fal.run, plus realtime WebSocket and SSE streaming surfaces, fal serves 1,000+ production models — including FLUX, Veo 3, Kling, Wan, Seedream, Nano Banana, and Stable Diffusion — on autoscaling GPU infrastructure. fal Serverless lets developers ship custom models with `@fal.function` / `fal.App` / BYO containers, while fal Compute provides dedicated H100/H200/A100/B200 instances. Trusted by Canva, Perplexity, Poe, and 1.5M+ developers; Series D funded ($140M, Sequoia-led, December 2025); SOC 2 with 99.99% uptime.
 examples:
@@ -557,7 +586,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Fal Ai Finops
+  name: fal Finops
   primary_unit: gpu hour
   service_category: ''
   slug: fal-ai-finops
@@ -574,7 +603,7 @@ json_schemas:
   property_count: 6
   slug: fal-queue-status
 json_structures:
-- name: Fal Ai Structure
+- name: fal Structure
   property_count: 0
   slug: fal-ai-structure
 jsonld:
@@ -591,21 +620,21 @@ modified: '2026-06-20'
 name: fal
 nav: Providers
 network: true
-overview: 'fal publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Realtime API, Streaming API, Apps API, and 9 more. Tagged areas include Artificial Intelligence, Generative AI, Generative Media, Image Generation, and Video Generation.
+overview: 'fal publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Realtime API, Streaming API, Apps API, and 9 more. Tagged areas include Artificial Intelligence, Generative AI, Generative Media, Image Generation, and Video Generation.
 
 
   The fal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  fal''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, engineering blog, and 62 more developer resources.'
+  fal''s developer surface includes authentication, changelog, CLI, developer portal, documentation, getting-started guide, engineering blog, and 67 more developer resources.'
 plans:
-- name: Fal Ai Plans Pricing
+- name: fal Plans Pricing
   plan_count: 17
   slug: fal-ai-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Fal Ai Rate Limits
+  name: fal Rate Limits
   slug: fal-ai-rate-limits
 rules:
 - authorship: generated
@@ -646,8 +675,25 @@ rules:
 score:
   band: strong
   composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.56
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 71.5
     catalog_earned_first_party: 12.0
     catalog_gap: 43.5
@@ -655,12 +701,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 70.7
+    contract_quality: 72.3
     developer_ergonomics: 75.0
     discoverability: 71.7
-    operational_transparency: 34.2
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 65.6
   provenance:
     agentic_access: derived
@@ -676,9 +728,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -686,15 +738,15 @@ score:
 screenshot: https://apis.io/screenshots/fal-ai/fal-ai-2026-06-20T181030.png
 security:
 - kind: authentication
-  name: Fal Ai Authentication
+  name: fal Authentication
   slug: fal-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Fal Ai Domain Security
+  name: fal Domain Security
   slug: fal-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Fal Ai Trust Center
+  name: fal Trust Center
   slug: fal-ai-trust-center
   summary_line: SOC 2 Type II
 slug: fal-ai

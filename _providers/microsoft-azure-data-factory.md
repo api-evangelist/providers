@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,18 +44,19 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 7
-  name: Microsoft Azure Data Factory Agentic Access
+  name: Azure Data Factory Agentic Access
   operation_count: 104
   slug: microsoft-azure-data-factory-agentic-access
   summary_line: 104 operations · 71 acting · 7 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -131,7 +135,7 @@ apis:
   - id: Factories_GetDataPlaneAccess
     intent: Get a data plane access token for a factory
     question: How do I get a time-limited data plane access token for my data factory?
-  phrasing_ops: 13
+  phrasing_ops: 9
   slug: microsoft-azure-data-factory-factories-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
@@ -833,349 +837,369 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/microsoft-azure-data-factory-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-data-factory/terms/microsoft-azure-data-factory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-data-factory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-data-factory/eligibility/microsoft-azure-data-factory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-data-factory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-data-factory/ai-preferences/microsoft-azure-data-factory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-data-factory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-data-factory/data-license/microsoft-azure-data-factory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-data-factory-data-license.yml
 created: '2026-05-04'
 description: 'Azure Data Factory is Microsoft''s cloud-based data integration service, orchestrating and automating the movement and transformation of data across ETL and ELT workloads that span cloud and on-premises stores. Its public interface is the Microsoft.DataFactory resource provider behind Azure Resource Manager: 104 operations over 75 paths at api-version 2018-06-01, covering factories, pipelines and pipeline runs, datasets, linked services, mapping data flows, triggers, integration runtimes, credentials, global parameters, managed virtual networks and private endpoints, and change data capture resources. Authentication is OAuth 2.0 against Microsoft Entra ID with a single delegated scope, and authorization is Azure RBAC role assignment rather than API scopes. The contract is notable for its type system: 1,199 schema definitions, of which 121 are linked-service connector subtypes and 105 are dataset subtypes, all resolved through OpenAPI discriminators.'
 examples:
 - key_count: 4
-  name: Microsoft Azure Data Factory Activityruns_Querybypipelinerun
+  name: Azure Data Factory Activityruns_Querybypipelinerun
   slug: microsoft-azure-data-factory-ActivityRuns_QueryByPipelineRun
 - key_count: 4
-  name: Microsoft Azure Data Factory Approverejectprivateendpointconnection
+  name: Azure Data Factory Approverejectprivateendpointconnection
   slug: microsoft-azure-data-factory-ApproveRejectPrivateEndpointConnection
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Create
+  name: Azure Data Factory Changedatacapture_Create
   slug: microsoft-azure-data-factory-ChangeDataCapture_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Delete
+  name: Azure Data Factory Changedatacapture_Delete
   slug: microsoft-azure-data-factory-ChangeDataCapture_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Get
+  name: Azure Data Factory Changedatacapture_Get
   slug: microsoft-azure-data-factory-ChangeDataCapture_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Listbyfactory
+  name: Azure Data Factory Changedatacapture_Listbyfactory
   slug: microsoft-azure-data-factory-ChangeDataCapture_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Start
+  name: Azure Data Factory Changedatacapture_Start
   slug: microsoft-azure-data-factory-ChangeDataCapture_Start
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Status
+  name: Azure Data Factory Changedatacapture_Status
   slug: microsoft-azure-data-factory-ChangeDataCapture_Status
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Stop
+  name: Azure Data Factory Changedatacapture_Stop
   slug: microsoft-azure-data-factory-ChangeDataCapture_Stop
 - key_count: 4
-  name: Microsoft Azure Data Factory Changedatacapture_Update
+  name: Azure Data Factory Changedatacapture_Update
   slug: microsoft-azure-data-factory-ChangeDataCapture_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Credentials_Create
+  name: Azure Data Factory Credentials_Create
   slug: microsoft-azure-data-factory-Credentials_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Credentials_Delete
+  name: Azure Data Factory Credentials_Delete
   slug: microsoft-azure-data-factory-Credentials_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Credentials_Get
+  name: Azure Data Factory Credentials_Get
   slug: microsoft-azure-data-factory-Credentials_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Credentials_Listbyfactory
+  name: Azure Data Factory Credentials_Listbyfactory
   slug: microsoft-azure-data-factory-Credentials_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflowdebugsession_Adddataflow
+  name: Azure Data Factory Dataflowdebugsession_Adddataflow
   slug: microsoft-azure-data-factory-DataFlowDebugSession_AddDataFlow
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflowdebugsession_Create
+  name: Azure Data Factory Dataflowdebugsession_Create
   slug: microsoft-azure-data-factory-DataFlowDebugSession_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflowdebugsession_Delete
+  name: Azure Data Factory Dataflowdebugsession_Delete
   slug: microsoft-azure-data-factory-DataFlowDebugSession_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflowdebugsession_Executecommand
+  name: Azure Data Factory Dataflowdebugsession_Executecommand
   slug: microsoft-azure-data-factory-DataFlowDebugSession_ExecuteCommand
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflowdebugsession_Querybyfactory
+  name: Azure Data Factory Dataflowdebugsession_Querybyfactory
   slug: microsoft-azure-data-factory-DataFlowDebugSession_QueryByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflows_Create
+  name: Azure Data Factory Dataflows_Create
   slug: microsoft-azure-data-factory-DataFlows_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflows_Delete
+  name: Azure Data Factory Dataflows_Delete
   slug: microsoft-azure-data-factory-DataFlows_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflows_Get
+  name: Azure Data Factory Dataflows_Get
   slug: microsoft-azure-data-factory-DataFlows_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflows_Listbyfactory
+  name: Azure Data Factory Dataflows_Listbyfactory
   slug: microsoft-azure-data-factory-DataFlows_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Dataflows_Update
+  name: Azure Data Factory Dataflows_Update
   slug: microsoft-azure-data-factory-DataFlows_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Datasets_Create
+  name: Azure Data Factory Datasets_Create
   slug: microsoft-azure-data-factory-Datasets_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Datasets_Delete
+  name: Azure Data Factory Datasets_Delete
   slug: microsoft-azure-data-factory-Datasets_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Datasets_Get
+  name: Azure Data Factory Datasets_Get
   slug: microsoft-azure-data-factory-Datasets_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Datasets_Listbyfactory
+  name: Azure Data Factory Datasets_Listbyfactory
   slug: microsoft-azure-data-factory-Datasets_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Datasets_Update
+  name: Azure Data Factory Datasets_Update
   slug: microsoft-azure-data-factory-Datasets_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Deleteprivateendpointconnection
+  name: Azure Data Factory Deleteprivateendpointconnection
   slug: microsoft-azure-data-factory-DeletePrivateEndpointConnection
 - key_count: 4
-  name: Microsoft Azure Data Factory Exposurecontrol_Getfeaturevalue
+  name: Azure Data Factory Exposurecontrol_Getfeaturevalue
   slug: microsoft-azure-data-factory-ExposureControl_GetFeatureValue
 - key_count: 4
-  name: Microsoft Azure Data Factory Exposurecontrol_Getfeaturevaluebyfactory
+  name: Azure Data Factory Exposurecontrol_Getfeaturevaluebyfactory
   slug: microsoft-azure-data-factory-ExposureControl_GetFeatureValueByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Exposurecontrol_Queryfeaturevaluesbyfactory
+  name: Azure Data Factory Exposurecontrol_Queryfeaturevaluesbyfactory
   slug: microsoft-azure-data-factory-ExposureControl_QueryFeatureValuesByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Configurefactoryrepo
+  name: Azure Data Factory Factories_Configurefactoryrepo
   slug: microsoft-azure-data-factory-Factories_ConfigureFactoryRepo
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Createorupdate
+  name: Azure Data Factory Factories_Createorupdate
   slug: microsoft-azure-data-factory-Factories_CreateOrUpdate
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Delete
+  name: Azure Data Factory Factories_Delete
   slug: microsoft-azure-data-factory-Factories_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Get
+  name: Azure Data Factory Factories_Get
   slug: microsoft-azure-data-factory-Factories_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Getdataplaneaccess
+  name: Azure Data Factory Factories_Getdataplaneaccess
   slug: microsoft-azure-data-factory-Factories_GetDataPlaneAccess
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Getgithubaccesstoken
+  name: Azure Data Factory Factories_Getgithubaccesstoken
   slug: microsoft-azure-data-factory-Factories_GetGitHubAccessToken
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_List
+  name: Azure Data Factory Factories_List
   slug: microsoft-azure-data-factory-Factories_List
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Listbyresourcegroup
+  name: Azure Data Factory Factories_Listbyresourcegroup
   slug: microsoft-azure-data-factory-Factories_ListByResourceGroup
 - key_count: 4
-  name: Microsoft Azure Data Factory Factories_Update
+  name: Azure Data Factory Factories_Update
   slug: microsoft-azure-data-factory-Factories_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Getprivateendpointconnection
+  name: Azure Data Factory Getprivateendpointconnection
   slug: microsoft-azure-data-factory-GetPrivateEndpointConnection
 - key_count: 4
-  name: Microsoft Azure Data Factory Getprivatelinkresources
+  name: Azure Data Factory Getprivatelinkresources
   slug: microsoft-azure-data-factory-GetPrivateLinkResources
 - key_count: 4
-  name: Microsoft Azure Data Factory Globalparameters_Create
+  name: Azure Data Factory Globalparameters_Create
   slug: microsoft-azure-data-factory-GlobalParameters_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Globalparameters_Delete
+  name: Azure Data Factory Globalparameters_Delete
   slug: microsoft-azure-data-factory-GlobalParameters_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Globalparameters_Get
+  name: Azure Data Factory Globalparameters_Get
   slug: microsoft-azure-data-factory-GlobalParameters_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Globalparameters_Listbyfactory
+  name: Azure Data Factory Globalparameters_Listbyfactory
   slug: microsoft-azure-data-factory-GlobalParameters_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Globalparameters_Update
+  name: Azure Data Factory Globalparameters_Update
   slug: microsoft-azure-data-factory-GlobalParameters_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimenodes_Delete
+  name: Azure Data Factory Integrationruntimenodes_Delete
   slug: microsoft-azure-data-factory-IntegrationRuntimeNodes_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimenodes_Get
+  name: Azure Data Factory Integrationruntimenodes_Get
   slug: microsoft-azure-data-factory-IntegrationRuntimeNodes_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimenodes_Getipaddress
+  name: Azure Data Factory Integrationruntimenodes_Getipaddress
   slug: microsoft-azure-data-factory-IntegrationRuntimeNodes_GetIpAddress
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimenodes_Update
+  name: Azure Data Factory Integrationruntimenodes_Update
   slug: microsoft-azure-data-factory-IntegrationRuntimeNodes_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimeobjectmetadata_Get
+  name: Azure Data Factory Integrationruntimeobjectmetadata_Get
   slug: microsoft-azure-data-factory-IntegrationRuntimeObjectMetadata_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimeobjectmetadata_Refresh
+  name: Azure Data Factory Integrationruntimeobjectmetadata_Refresh
   slug: microsoft-azure-data-factory-IntegrationRuntimeObjectMetadata_Refresh
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Create
+  name: Azure Data Factory Integrationruntimes_Create
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Createlinkedintegrationruntime
+  name: Azure Data Factory Integrationruntimes_Createlinkedintegrationruntime
   slug: microsoft-azure-data-factory-IntegrationRuntimes_CreateLinkedIntegrationRuntime
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Delete
+  name: Azure Data Factory Integrationruntimes_Delete
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Disableinteractivequery
+  name: Azure Data Factory Integrationruntimes_Disableinteractivequery
   slug: microsoft-azure-data-factory-IntegrationRuntimes_DisableInteractiveQuery
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Enableinteractivequery
+  name: Azure Data Factory Integrationruntimes_Enableinteractivequery
   slug: microsoft-azure-data-factory-IntegrationRuntimes_EnableInteractiveQuery
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Get
+  name: Azure Data Factory Integrationruntimes_Get
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Getconnectioninfo
+  name: Azure Data Factory Integrationruntimes_Getconnectioninfo
   slug: microsoft-azure-data-factory-IntegrationRuntimes_GetConnectionInfo
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Getmonitoringdata
+  name: Azure Data Factory Integrationruntimes_Getmonitoringdata
   slug: microsoft-azure-data-factory-IntegrationRuntimes_GetMonitoringData
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Getstatus
+  name: Azure Data Factory Integrationruntimes_Getstatus
   slug: microsoft-azure-data-factory-IntegrationRuntimes_GetStatus
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Listauthkeys
+  name: Azure Data Factory Integrationruntimes_Listauthkeys
   slug: microsoft-azure-data-factory-IntegrationRuntimes_ListAuthKeys
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Listbyfactory
+  name: Azure Data Factory Integrationruntimes_Listbyfactory
   slug: microsoft-azure-data-factory-IntegrationRuntimes_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Listoutboundnetworkdependenciesendpoints
+  name: Azure Data Factory Integrationruntimes_Listoutboundnetworkdependenciesendpoints
   slug: microsoft-azure-data-factory-IntegrationRuntimes_ListOutboundNetworkDependenciesEndpoints
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Regenerateauthkey
+  name: Azure Data Factory Integrationruntimes_Regenerateauthkey
   slug: microsoft-azure-data-factory-IntegrationRuntimes_RegenerateAuthKey
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Removelinks
+  name: Azure Data Factory Integrationruntimes_Removelinks
   slug: microsoft-azure-data-factory-IntegrationRuntimes_RemoveLinks
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Start
+  name: Azure Data Factory Integrationruntimes_Start
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Start
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Stop
+  name: Azure Data Factory Integrationruntimes_Stop
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Stop
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Synccredentials
+  name: Azure Data Factory Integrationruntimes_Synccredentials
   slug: microsoft-azure-data-factory-IntegrationRuntimes_SyncCredentials
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Update
+  name: Azure Data Factory Integrationruntimes_Update
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Integrationruntimes_Upgrade
+  name: Azure Data Factory Integrationruntimes_Upgrade
   slug: microsoft-azure-data-factory-IntegrationRuntimes_Upgrade
 - key_count: 4
-  name: Microsoft Azure Data Factory Linkedservices_Create
+  name: Azure Data Factory Linkedservices_Create
   slug: microsoft-azure-data-factory-LinkedServices_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Linkedservices_Delete
+  name: Azure Data Factory Linkedservices_Delete
   slug: microsoft-azure-data-factory-LinkedServices_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Linkedservices_Get
+  name: Azure Data Factory Linkedservices_Get
   slug: microsoft-azure-data-factory-LinkedServices_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Linkedservices_Listbyfactory
+  name: Azure Data Factory Linkedservices_Listbyfactory
   slug: microsoft-azure-data-factory-LinkedServices_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Linkedservices_Update
+  name: Azure Data Factory Linkedservices_Update
   slug: microsoft-azure-data-factory-LinkedServices_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedprivateendpoints_Create
+  name: Azure Data Factory Managedprivateendpoints_Create
   slug: microsoft-azure-data-factory-ManagedPrivateEndpoints_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedprivateendpoints_Delete
+  name: Azure Data Factory Managedprivateendpoints_Delete
   slug: microsoft-azure-data-factory-ManagedPrivateEndpoints_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedprivateendpoints_Get
+  name: Azure Data Factory Managedprivateendpoints_Get
   slug: microsoft-azure-data-factory-ManagedPrivateEndpoints_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedprivateendpoints_Listbyfactory
+  name: Azure Data Factory Managedprivateendpoints_Listbyfactory
   slug: microsoft-azure-data-factory-ManagedPrivateEndpoints_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedvirtualnetworks_Create
+  name: Azure Data Factory Managedvirtualnetworks_Create
   slug: microsoft-azure-data-factory-ManagedVirtualNetworks_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedvirtualnetworks_Get
+  name: Azure Data Factory Managedvirtualnetworks_Get
   slug: microsoft-azure-data-factory-ManagedVirtualNetworks_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Managedvirtualnetworks_Listbyfactory
+  name: Azure Data Factory Managedvirtualnetworks_Listbyfactory
   slug: microsoft-azure-data-factory-ManagedVirtualNetworks_ListByFactory
 - key_count: 2
-  name: Microsoft Azure Data Factory Netezzalinkedservice_Get
+  name: Azure Data Factory Netezzalinkedservice_Get
   slug: microsoft-azure-data-factory-NetezzaLinkedService_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Operations_List
+  name: Azure Data Factory Operations_List
   slug: microsoft-azure-data-factory-Operations_List
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelineruns_Cancel
+  name: Azure Data Factory Pipelineruns_Cancel
   slug: microsoft-azure-data-factory-PipelineRuns_Cancel
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelineruns_Get
+  name: Azure Data Factory Pipelineruns_Get
   slug: microsoft-azure-data-factory-PipelineRuns_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelineruns_Querybyfactory
+  name: Azure Data Factory Pipelineruns_Querybyfactory
   slug: microsoft-azure-data-factory-PipelineRuns_QueryByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelines_Create
+  name: Azure Data Factory Pipelines_Create
   slug: microsoft-azure-data-factory-Pipelines_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelines_Createrun
+  name: Azure Data Factory Pipelines_Createrun
   slug: microsoft-azure-data-factory-Pipelines_CreateRun
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelines_Delete
+  name: Azure Data Factory Pipelines_Delete
   slug: microsoft-azure-data-factory-Pipelines_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelines_Get
+  name: Azure Data Factory Pipelines_Get
   slug: microsoft-azure-data-factory-Pipelines_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelines_Listbyfactory
+  name: Azure Data Factory Pipelines_Listbyfactory
   slug: microsoft-azure-data-factory-Pipelines_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Pipelines_Update
+  name: Azure Data Factory Pipelines_Update
   slug: microsoft-azure-data-factory-Pipelines_Update
 - key_count: 4
-  name: Microsoft Azure Data Factory Privateendpointconnections_Listbyfactory
+  name: Azure Data Factory Privateendpointconnections_Listbyfactory
   slug: microsoft-azure-data-factory-PrivateEndPointConnections_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggerruns_Cancel
+  name: Azure Data Factory Triggerruns_Cancel
   slug: microsoft-azure-data-factory-TriggerRuns_Cancel
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggerruns_Querybyfactory
+  name: Azure Data Factory Triggerruns_Querybyfactory
   slug: microsoft-azure-data-factory-TriggerRuns_QueryByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggerruns_Rerun
+  name: Azure Data Factory Triggerruns_Rerun
   slug: microsoft-azure-data-factory-TriggerRuns_Rerun
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Create
+  name: Azure Data Factory Triggers_Create
   slug: microsoft-azure-data-factory-Triggers_Create
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Delete
+  name: Azure Data Factory Triggers_Delete
   slug: microsoft-azure-data-factory-Triggers_Delete
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Get
+  name: Azure Data Factory Triggers_Get
   slug: microsoft-azure-data-factory-Triggers_Get
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Geteventsubscriptionstatus
+  name: Azure Data Factory Triggers_Geteventsubscriptionstatus
   slug: microsoft-azure-data-factory-Triggers_GetEventSubscriptionStatus
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Listbyfactory
+  name: Azure Data Factory Triggers_Listbyfactory
   slug: microsoft-azure-data-factory-Triggers_ListByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Querybyfactory
+  name: Azure Data Factory Triggers_Querybyfactory
   slug: microsoft-azure-data-factory-Triggers_QueryByFactory
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Start
+  name: Azure Data Factory Triggers_Start
   slug: microsoft-azure-data-factory-Triggers_Start
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Stop
+  name: Azure Data Factory Triggers_Stop
   slug: microsoft-azure-data-factory-Triggers_Stop
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Subscribetoevents
+  name: Azure Data Factory Triggers_Subscribetoevents
   slug: microsoft-azure-data-factory-Triggers_SubscribeToEvents
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Unsubscribefromevents
+  name: Azure Data Factory Triggers_Unsubscribefromevents
   slug: microsoft-azure-data-factory-Triggers_UnsubscribeFromEvents
 - key_count: 4
-  name: Microsoft Azure Data Factory Triggers_Update
+  name: Azure Data Factory Triggers_Update
   slug: microsoft-azure-data-factory-Triggers_Update
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Data Factory Finops
+  name: Azure Data Factory Finops
   primary_unit: hour
   service_category: ''
   slug: microsoft-azure-data-factory-finops
@@ -1384,70 +1408,87 @@ modified: '2026-09-17'
 name: Azure Data Factory
 nav: Providers
 network: true
-overview: 'Azure Data Factory publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activityruns API, Credentials API, Datasets API, and 22 more. Tagged areas include Data Integration, ETL, ELT, Data Pipeline, and Data Movement.
+overview: 'Azure Data Factory publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Activityruns API, Credentials API, Datasets API, and 22 more. Tagged areas include Data Integration, ETL, ELT, Data Pipeline, and Data Movement.
 
 
   The Azure Data Factory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Data Factory''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 59 more developer resources.'
+  Azure Data Factory''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 63 more developer resources.'
 plans:
-- name: Microsoft Azure Data Factory Plans Pricing
+- name: Azure Data Factory Plans Pricing
   plan_count: 18
   slug: microsoft-azure-data-factory-plans-pricing
-- name: Microsoft Azure Data Factory Price Estimates
+- name: Azure Data Factory Price Estimates
   plan_count: 0
   slug: microsoft-azure-data-factory-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 6
-  name: Microsoft Azure Data Factory Rate Limits
+  name: Azure Data Factory Rate Limits
   slug: microsoft-azure-data-factory-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Azure Data Factory API Rules
-  rule_count: 53
+  rule_count: 56
   severity_counts:
-    error: 38
+    error: 44
     hint: 0
-    info: 3
-    warn: 12
+    info: 2
+    warn: 10
   slug: microsoft-azure-data-factory-rules
 scopes:
-- name: Microsoft Azure Data Factory Scopes
+- name: Azure Data Factory Scopes
   scope_count: 1
   slug: microsoft-azure-data-factory-scopes
   summary_line: 1 scope · implicit
 score:
   band: exemplar
-  composite: 78.9
+  composite: 78.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 72.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.22
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.2
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 64.1
+    contract_quality: 65.1
     developer_ergonomics: 80.4
-    discoverability: 75.0
-    operational_transparency: 89.5
-  previous_composite: 73.7
+    discoverability: 85.7
+    operational_transparency: 83.3
+  previous_composite: 78.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 92.3
-      total: 26
+      marker_coverage: 0.0
+      total: 53
     mcp: derived
     skills: derived
   regulatory:
@@ -1456,28 +1497,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-azure-data-factory/microsoft-azure-data-factory-2026-06-20T185409.png
 security:
 - kind: authentication
-  name: Microsoft Azure Data Factory Authentication
+  name: Azure Data Factory Authentication
   slug: microsoft-azure-data-factory-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Data Factory Domain Security
+  name: Azure Data Factory Domain Security
   slug: microsoft-azure-data-factory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Data Factory Vulnerability Disclosure
+  name: Azure Data Factory Vulnerability Disclosure
   slug: microsoft-azure-data-factory-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Azure Data Factory Trust Center
+  name: Azure Data Factory Trust Center
   slug: microsoft-azure-data-factory-trust-center
   summary_line: GDPR
 skill_count: 4

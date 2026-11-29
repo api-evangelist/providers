@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://xs2a.tech26.de/v1/berlin-group/v1
@@ -142,6 +146,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/number26-llms.txt
+- group: other
+  href: https://artifacts.apis.io/number26/privacy/number26-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/number26-privacy-policy.yml
 created: '2026-07-17'
 description: Number26 — trading as N26 (legally N26 GmbH) — is a German licensed digital bank offering 100% mobile banking to more than 8 million customers across 24 European markets. Founded in Berlin in 2013 and holding a full banking licence from Germany's Federal Financial Supervisory Authority (BaFin), N26 provides current accounts with virtual and physical Mastercard debit cards, instant savings with variable interest, in-app stock/ETF and cryptocurrency investing, real-time spending insights, sub-accounts (Spaces), and travel features such as foreign-exchange and insurance, across a free tier and paid Smart, Go, and Metal plans plus matching business accounts. N26 is a consumer neobank and does not publish a public developer API, developer portal, or API documentation; this API Evangelist profile tracks the company's public web presence.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/number26.png
@@ -156,8 +165,8 @@ overview: 'Number26 publishes 1 API contract indexed on the [APIs.io](https://ap
   The Number26 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Number26''s developer surface includes engineering blog, support, documentation, API reference, authentication, and 15 more developer resources.'
-random_paper: 9
+  Number26''s developer surface includes engineering blog, support, documentation, API reference, authentication, and 16 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 80
@@ -173,9 +182,26 @@ rules:
   slug: number26-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.13
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -183,12 +209,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 46.3
+    contract_quality: 50.4
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,7 +223,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 35.6
+  previous_composite: 36.1
   provenance:
     conformance: first-party
     contracts:
@@ -215,9 +241,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

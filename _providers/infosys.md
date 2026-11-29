@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 2.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public Open Bank Project sandbox instance hosted by Infosys Finacle that exposes standard OBP REST APIs for accounts, transactions, customers, and consents. Useful for developers exploring Finacle ban
@@ -92,10 +96,21 @@ overview: 'Infosys is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   Infosys'' developer surface includes documentation and 6 more developer resources.'
-random_paper: 11
+random_paper: 25
 score:
   band: minimal
-  composite: 5.9
+  composite: 5.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 8.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.46
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -110,7 +125,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 60.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -118,7 +133,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 5.9
+  previous_composite: 5.5
   provenance:
     mcp: site-plugin
   regulatory:
@@ -126,9 +141,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

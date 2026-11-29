@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://bukas.ph/terms/
+- group: commercial
+  href: https://artifacts.apis.io/erudifi/terms/erudifi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/erudifi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/erudifi/privacy/erudifi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/erudifi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/erudifi/eligibility/erudifi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/erudifi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/erudifi/ai-preferences/erudifi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/erudifi-ai-preferences.yml
 created: '2026-07-17'
 description: 'ErudiFi (ErudiFi Pte. Ltd., formerly Dana Cita Pte. Ltd., a Singapore-registered company) is an education-financing technology company on a mission to expand access to affordable financial services for students across Southeast Asia. It operates two consumer lending platforms: Bukas in the Philippines, which provides secure, integrated tuition installment plans in partnership with top colleges and universities, and Danacita in Indonesia, a peer-to-peer education-financing platform registered with the OJK that funds diploma, bachelor''s, master''s, and short-course programs. ErudiFi is backed by investors including 500 Global and Helicap. The company maintains a small public GitHub presence (internal tooling, a data-quality checker, and a Danacita UI kit) but publishes no public developer API, OpenAPI specification, SDK, or MCP server.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/erudifi.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Erudifi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Education, Student Financing, and Lending.
 
 
-  Erudifi''s developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 0
+  Erudifi''s developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 9.2
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 11.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.29
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,26 +125,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 9.2
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.9
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: 'Public register of the federally regulated financial institutions OSFI supervises, including every federally regulated insurer with its Authorized Insurance Classes, FI industry group, trade name and '
@@ -321,32 +325,47 @@ common:
   title: ''
   type: Examples
   url: examples/osfi-package-search-example.json
+- group: commercial
+  href: https://artifacts.apis.io/osfi/terms/osfi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/osfi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/osfi/privacy/osfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/osfi-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/osfi/data-license/osfi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/osfi-data-license.yml
 created: '2026-07-25'
 description: The Office of the Superintendent of Financial Institutions (OSFI / BSIF) is Canada's federal prudential regulator, supervising more than 400 federally regulated financial institutions and over 1,200 private pension plans. On the insurance side OSFI supervises federally regulated life insurance companies, property and casualty insurers, mortgage insurers and fraternal benefit societies for solvency and capital adequacy — issuing the LICAT, MCT and BAAT capital guidelines and collecting the LF1/LF2/LF3, PC1-PC4 and MI1-MI5 regulatory returns. It does NOT regulate market conduct; that sits with the provinces (FSRA in Ontario, AMF in Quebec), and Canada has no open-insurance mandate — Consumer-Driven Banking excludes insurance entirely. OSFI publishes no first-party developer portal and no OpenAPI — developer.osfi-bsif.gc.ca, api.osfi-bsif.gc.ca and docs.osfi-bsif.gc.ca do not resolve, and /developers, /api and /developer all return 404. Its real machine-readable surface is its
   insurance and banking regulatory data (FINDAT) plus the "Who we regulate" register, published as datastore-active datasets on Canada's Open Government portal and readable anonymously through the CKAN 3 Action API (datastore_search; the SQL passthrough datastore_search_sql is disabled on the portal) — OSFI ships a step-by-step API usage guide PDF with each dataset. The filing side (the Regulatory Reporting System) is institution-gated behind a Bank of Canada Connect login. Everything else is a documentation-and-rulebook corpus of 313 guidance-library pages and 142 financial reporting instruction pages.
 examples:
 - key_count: 5
-  name: Osfi Datastore Search Banks Bcar Example
+  name: OSFI Datastore Search Banks Bcar Example
   slug: osfi-datastore-search-banks-bcar-example
 - key_count: 5
-  name: Osfi Datastore Search Life Lf1 Example
+  name: OSFI Datastore Search Life Lf1 Example
   slug: osfi-datastore-search-life-lf1-example
 - key_count: 5
-  name: Osfi Datastore Search Not Found Example
+  name: OSFI Datastore Search Not Found Example
   slug: osfi-datastore-search-not-found-example
 - key_count: 5
-  name: Osfi Datastore Search Pc1 Example
+  name: OSFI Datastore Search Pc1 Example
   slug: osfi-datastore-search-pc1-example
 - key_count: 5
-  name: Osfi Datastore Search Who We Regulate Example
+  name: OSFI Datastore Search Who We Regulate Example
   slug: osfi-datastore-search-who-we-regulate-example
 - key_count: 5
-  name: Osfi Package Search Example
+  name: OSFI Package Search Example
   slug: osfi-package-search-example
 finops:
 - has_sources: true
   method: derived
-  name: Osfi Finops
+  name: OSFI Finops
   primary_unit: ''
   service_category: ''
   slug: osfi-finops
@@ -413,21 +432,32 @@ overview: 'OSFI is listed with 9 APIs on the [APIs.io](https://apis.io/) network
   The OSFI catalog on APIs.io includes 9 JSON-LD contexts.
 
 
-  OSFI''s developer surface includes documentation, developer portal, product news, YouTube channel, getting-started guide, API reference, support, and 47 more developer resources.'
+  OSFI''s developer surface includes documentation, developer portal, product news, YouTube channel, getting-started guide, API reference, support, and 50 more developer resources.'
 plans:
-- name: Osfi Plans Pricing
+- name: OSFI Plans Pricing
   plan_count: 1
   slug: osfi-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Osfi Rate Limits
+  name: OSFI Rate Limits
   slug: osfi-rate-limits
 score:
   band: developing
-  composite: 45.6
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 45.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.98
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 79.0
     catalog_earned_first_party: 25.0
     catalog_gap: 36.0
@@ -435,12 +465,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 33.3
-    contract_quality: 25.2
+    contract_quality: 30.0
     developer_ergonomics: 56.5
-    discoverability: 79.5
-    operational_transparency: 52.6
+    discoverability: 80.4
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -448,7 +478,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.6
+  previous_composite: 46.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -458,9 +488,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -469,11 +499,11 @@ score:
 screenshot: https://apis.io/screenshots/osfi/osfi-2026-08-07T191000.png
 security:
 - kind: authentication
-  name: Osfi Authentication
+  name: OSFI Authentication
   slug: osfi-authentication
   summary_line: none/portal-login · 2 schemes
 - kind: domain-security
-  name: Osfi Domain Security
+  name: OSFI Domain Security
   slug: osfi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

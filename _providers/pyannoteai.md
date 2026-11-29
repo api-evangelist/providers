@@ -18,6 +18,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -26,24 +27,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.4
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.pyannote.ai
@@ -244,12 +249,42 @@ common:
   title: ''
   type: Contact
   url: mailto:support@pyannote.ai
+- group: commercial
+  href: https://artifacts.apis.io/pyannoteai/terms/pyannoteai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pyannoteai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pyannoteai/privacy/pyannoteai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pyannoteai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pyannoteai/compliance/pyannoteai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pyannoteai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pyannoteai/eligibility/pyannoteai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pyannoteai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pyannoteai/ai-preferences/pyannoteai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pyannoteai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pyannoteai/data-license/pyannoteai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pyannoteai-data-license.yml
 created: '2026-08-17'
 description: 'pyannoteAI builds speaker intelligence infrastructure for voice AI: a hosted REST and WebSocket API that answers "who spoke when" (speaker diarization) and "who is speaking" (speaker identification via voiceprints) for both batch audio files and live streams. The company commercializes the widely adopted open-source pyannote.audio library, offering batch diarization, real-time streaming diarization over a WebSocket gateway, voiceprint enrollment and matching, and speech-to-text orchestration that returns speaker-attributed transcripts in a single call. Developers authenticate with a bearer API key, submit asynchronous jobs, and receive results by polling or signed webhooks.'
 finops:
 - has_sources: true
   method: derived
-  name: Pyannoteai Finops
+  name: PyannoteAI Finops
   primary_unit: subscription
   service_category: ''
   slug: pyannoteai-finops
@@ -264,24 +299,24 @@ modified: '2026-09-16'
 name: PyannoteAI
 nav: Providers
 network: true
-overview: 'PyannoteAI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Media API, Streaming API, Jobs API, and 2 more. Tagged areas include Company, Ai Data, Speech Recognition, Speaker Diarization, and Audio.
+overview: 'PyannoteAI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Media API, Streaming API, Jobs API, and 2 more. Tagged areas include Company, Ai Data, Speech Recognition, Speaker Diarization, and Audio.
 
 
   The PyannoteAI catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  PyannoteAI''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 29 more developer resources.'
+  PyannoteAI''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, pricing, and 35 more developer resources.'
 plans:
-- name: Pyannoteai Plans Pricing
+- name: PyannoteAI Plans Pricing
   plan_count: 3
   slug: pyannoteai-plans-pricing
-- name: Pyannoteai Price Estimates
+- name: PyannoteAI Price Estimates
   plan_count: 0
   slug: pyannoteai-price-estimates
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Pyannoteai Rate Limits
+  name: PyannoteAI Rate Limits
   slug: pyannoteai-rate-limits
 rules:
 - authorship: generated
@@ -299,22 +334,39 @@ rules:
 score:
   band: strong
   composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.66
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 58.8
+    contract_quality: 61.5
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 64.4
+    operational_transparency: 54.8
+  previous_composite: 65.7
   provenance:
     conformance: derived
     contracts:
@@ -335,9 +387,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +397,15 @@ score:
 screenshot: https://apis.io/screenshots/pyannoteai/pyannoteai-2026-09-02T152355.png
 security:
 - kind: authentication
-  name: Pyannoteai Authentication
+  name: PyannoteAI Authentication
   slug: pyannoteai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pyannoteai Domain Security
+  name: PyannoteAI Domain Security
   slug: pyannoteai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Pyannoteai Trust Center
+  name: PyannoteAI Trust Center
   slug: pyannoteai-trust-center
   summary_line: HIPAA, GDPR
 skill_count: 4

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 5
   human_in_the_loop: 0
-  name: Taskbullet Com Agentic Access
-  operation_count: 2
+  name: taskbullet-com Agentic Access
+  operation_count: 11
   slug: taskbullet-com-agentic-access
-  summary_line: 2 operations · 1 acting
+  summary_line: 11 operations · 5 acting
 api_count: 2
 apis:
 - description: Delegate tasks from AI agents and LLMs to real human virtual assistants (Human-in-the-loop).
@@ -57,7 +61,7 @@ apis:
   description: Delegate tasks from AI agents and LLMs to real human virtual assistants (Human-in-the-loop).
   name: TaskBullet Agent API API
   slug: taskbullet-agent-api-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: design
   href: https://artifacts.apis.io/taskbullet-com/rules/taskbullet-com-rules.yml
@@ -156,8 +160,36 @@ common:
   title: ''
   type: Pricing
   url: https://taskbullet.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/taskbullet-com/terms/taskbullet-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taskbullet-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taskbullet-com/privacy/taskbullet-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taskbullet-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taskbullet-com/eligibility/taskbullet-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taskbullet-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/taskbullet-com/ai-preferences/taskbullet-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/taskbullet-com-ai-preferences.yml
 created: '2026-10-30'
 description: TaskBullet provides managed virtual assistant services for US businesses, offering flexible hour and dedicated virtual assistant models since 2013. Their platform helps companies save time and reduce costs by handling administrative, operational, and personal tasks, with a focus on reliability and high customer satisfaction.
+finops:
+- has_sources: true
+  method: derived
+  name: taskbullet-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: taskbullet-com-finops
+  template: true
 image: https://taskbullet.com/brand/taskbullet-logo.png
 json_schemas:
 - name: ActionRequest
@@ -183,21 +215,21 @@ modified: '2026-10-30'
 name: taskbullet-com
 nav: Providers
 network: true
-overview: 'taskbullet-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including TaskBullet Agent API API, and 1 more. Tagged areas include Company, Virtual Assistant, Software-as-a-Service, USBusiness, and Productivity.
+overview: 'taskbullet-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including TaskBullet Agent API API, and 1 more. Tagged areas include Company, Virtual Assistant, Software-as-a-Service, US Business, and Productivity.
 
 
   The taskbullet-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  taskbullet-com''s developer surface includes getting-started guide, documentation, engineering blog, pricing, and 17 more developer resources.'
+  taskbullet-com''s developer surface includes getting-started guide, documentation, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Taskbullet Com Plans Pricing
+- name: taskbullet-com Plans Pricing
   plan_count: 8
   slug: taskbullet-com-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Taskbullet Com Rate Limits
+  name: taskbullet-com Rate Limits
   slug: taskbullet-com-rate-limits
 rules:
 - authorship: generated
@@ -213,35 +245,52 @@ rules:
     warn: 1
   slug: taskbullet-com-rules
 scopes:
-- name: Taskbullet Com Scopes
+- name: taskbullet-com Scopes
   scope_count: 0
   slug: taskbullet-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.3
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.0
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 79.8
     catalog_earned_first_party: 20.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 54.4
-    developer_ergonomics: 11.9
+    contract_quality: 61.3
+    developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.8
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,21 +306,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/taskbullet-com/taskbullet-com-2026-11-03T144524.png
 security:
 - kind: authentication
-  name: Taskbullet Com Authentication
+  name: taskbullet-com Authentication
   slug: taskbullet-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Taskbullet Com Domain Security
+  name: taskbullet-com Domain Security
   slug: taskbullet-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
@@ -285,7 +334,7 @@ tags:
 - Company
 - Virtual Assistant
 - Software-as-a-Service
-- USBusiness
+- US Business
 - Productivity
 website: https://taskbullet.com/
 ---

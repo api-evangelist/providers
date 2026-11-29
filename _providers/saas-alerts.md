@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Saas Alerts Agentic Access
+  name: SaaS Alerts Agentic Access
   operation_count: 5
   slug: saas-alerts-agentic-access
   summary_line: 5 operations
@@ -170,19 +174,39 @@ common:
   title: ''
   type: Pricing
   url: https://www.saasalerts.com/pricing
+- group: commercial
+  href: https://artifacts.apis.io/saas-alerts/terms/saas-alerts-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/saas-alerts-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/saas-alerts/eligibility/saas-alerts-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/saas-alerts-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/saas-alerts/ai-preferences/saas-alerts-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/saas-alerts-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/saas-alerts/data-license/saas-alerts-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/saas-alerts-data-license.yml
 created: '2026-03-27'
 description: SaaS Alerts is a SaaS security monitoring platform purpose-built for Managed Service Providers (MSPs). The platform detects anomalous user behavior, data exfiltration, account compromise, and unauthorized access across cloud applications including Microsoft 365, Google Workspace, Salesforce, Slack, and Dropbox. Key capabilities include machine learning-based threat detection, automated remediation workflows, multi-tenant MSP management, and integration with PSA and RMM platforms. SaaS Alerts was acquired by Kaseya in 2023.
 examples:
 - key_count: 2
-  name: Saas Alerts List Security Events Example
+  name: SaaS Alerts List Security Events Example
   slug: saas-alerts-list-security-events-example
 - key_count: 2
-  name: Saas Alerts Query Security Events Example
+  name: SaaS Alerts Query Security Events Example
   slug: saas-alerts-query-security-events-example
 finops:
 - has_sources: false
   method: generated
-  name: Saas Alerts Finops
+  name: SaaS Alerts Finops
   primary_unit: request
   service_category: API
   slug: saas-alerts-finops
@@ -196,7 +220,7 @@ json_schemas:
   property_count: 11
   slug: saas-alerts-security-event
 json_structures:
-- name: Saas Alerts Security Event Structure
+- name: SaaS Alerts Security Event Structure
   property_count: 0
   slug: saas-alerts-security-event-structure
 jsonld:
@@ -209,21 +233,21 @@ modified: '2026-10-06'
 name: SaaS Alerts
 nav: Providers
 network: true
-overview: 'SaaS Alerts publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Events API and Reports API. Tagged areas include MSP, SaaS Security, Security Monitoring, Threat Detection, and Microsoft 365.
+overview: 'SaaS Alerts publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Events API and Reports API. Tagged areas include MSP, SaaS Security, Security Monitoring, Threat Detection, and Microsoft 365.
 
 
   The SaaS Alerts catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SaaS Alerts'' developer surface includes engineering blog, authentication, documentation, pricing, and 17 more developer resources.'
+  SaaS Alerts'' developer surface includes engineering blog, authentication, documentation, pricing, and 21 more developer resources.'
 plans:
-- name: Saas Alerts Plans Pricing
+- name: SaaS Alerts Plans Pricing
   plan_count: 3
   slug: saas-alerts-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Saas Alerts Rate Limits
+  name: SaaS Alerts Rate Limits
   slug: saas-alerts-rate-limits
 rules:
 - authorship: generated
@@ -251,9 +275,20 @@ rules:
   slug: saas-alerts-spectral-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 41.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.65
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
@@ -261,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 53.2
     contract_governance: 13.6
-    contract_quality: 53.5
+    contract_quality: 59.6
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 39.7
+    operational_transparency: 7.1
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     contracts:
@@ -280,9 +315,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -291,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/saas-alerts/saas-alerts-2026-08-17T083027.png
 security:
 - kind: authentication
-  name: Saas Alerts Authentication
+  name: SaaS Alerts Authentication
   slug: saas-alerts-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Saas Alerts Domain Security
+  name: SaaS Alerts Domain Security
   slug: saas-alerts-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: saas-alerts

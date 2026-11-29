@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: Details and summary information for member accounts, including name, status, activity dates, balances, and more. Part of Navy Federal's consumer- permissioned Open Banking API Catalog; access is gated
@@ -156,6 +160,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/navy-federal-credit-union-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/navy-federal-credit-union/terms/navy-federal-credit-union-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/navy-federal-credit-union-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/navy-federal-credit-union/privacy/navy-federal-credit-union-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/navy-federal-credit-union-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/navy-federal-credit-union/eligibility/navy-federal-credit-union-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/navy-federal-credit-union-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/navy-federal-credit-union/data-license/navy-federal-credit-union-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/navy-federal-credit-union-data-license.yml
 created: '2026-07-23'
 description: Navy Federal Credit Union is a federally chartered credit union headquartered in Vienna, Virginia, and the largest credit union in the world by both assets and membership, serving more than 14 million members across the armed forces, Department of Defense, veterans, and their families. As a not-for-profit, member-owned financial cooperative regulated by the National Credit Union Administration (NCUA), it offers deposit accounts, credit cards, auto and mortgage lending, and investment services. On the open-finance front, Navy Federal operates a genuine first-party developer program — the Navy Federal API Exchange at developer.navyfederal.org — that publishes a consumer- permissioned, open-banking-style API catalog of eight data-access products (account details, holders, statements, transactions, customer accounts, customer details, plus OAuth/API-management and an mTLS gateway-connectivity test). Access is partner-gated behind registration and a signed Data Access Agreement,
   secured with OAuth member consent and mutual-TLS whitelisting; no OpenAPI/Swagger is publicly downloadable pre-login. Navy Federal also exposes member-permissioned data through aggregators (Plaid, Envestnet | Yodlee via a 2021 data access agreement, Flinks) rather than solely direct first-party integration.
@@ -168,13 +192,24 @@ network: true
 overview: 'Navy Federal Credit Union is listed with 8 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Credit Union, and Open Finance.
 
 
-  Navy Federal Credit Union''s developer surface includes documentation, signup flow, support, API reference, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 20
+  Navy Federal Credit Union''s developer surface includes documentation, signup flow, support, API reference, engineering blog, authentication, and 18 more developer resources.'
+random_paper: 22
 score:
   band: thin
-  composite: 28.5
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 20.4
+      score: 34.6
+      weight: 0.15
+    base: 27.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.63
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -182,12 +217,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -195,7 +230,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.5
+  previous_composite: 29.6
   provenance:
     conformance: first-party
   regulatory:
@@ -204,8 +239,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: documented
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 66.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted, remote Model Context Protocol server exposing Stotles public sector market data to AI chat tools and agents. Streamable-HTTP transport at api.stotles.com/mcp, authenticated with the same x-api
@@ -176,6 +180,31 @@ common:
   title: ''
   type: Plans
   url: plans/stotles-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/stotles/terms/stotles-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stotles-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stotles/privacy/stotles-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stotles-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stotles/compliance/stotles-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stotles-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stotles/eligibility/stotles-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stotles-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stotles/ai-preferences/stotles-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stotles-ai-preferences.yml
 created: '2026-07-17'
 description: 'Stotles is a B2G (business-to-government) public sector procurement and sales intelligence platform for the UK and Ireland. It aggregates procurement notices, contract awards, framework agreements, buyer spend history, and verified decision-maker contacts from public sources such as Find a Tender, Contracts Finder, Digital Marketplace, TED, and Public Contracts Scotland, then layers tender discovery, market intelligence, AI-assisted bid qualification (Bid Studio), account targeting (Sales Studio), and pipeline management on top so suppliers can find, qualify, and win government contracts. Delivered as a SaaS web application at app.stotles.com, and — since 2026 — as a programmable surface: the Stotles Public API is a documented OpenAPI 3.1.0 REST service at api.stotles.com/v1 covering notices, buyers, suppliers and framework agreements, alongside a hosted Model Context Protocol server at api.stotles.com/mcp that brings the same market data into AI chat tools and agents. Both
   authenticate with a static x-api-key header; keys are issued by a Customer Success Manager rather than self-serve, and MCP access is in beta behind a waitlist.'
@@ -193,13 +222,13 @@ modified: '2026-08-14'
 name: Stotles
 nav: Providers
 network: true
-overview: 'Stotles publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buyers API, Frameworks API, Notices API, and 2 more. Tagged areas include Company, Procurement, Public Sector, Government, and Tenders.
+overview: 'Stotles publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Buyers API, Frameworks API, Notices API, and 2 more. Tagged areas include Company, Procurement, Public Sector, Government, and Tenders.
 
 
   The Stotles catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Stotles'' developer surface includes documentation, support, getting-started guide, signup flow, pricing, engineering blog, and 19 more developer resources.'
+  Stotles'' developer surface includes documentation, support, getting-started guide, signup flow, pricing, engineering blog, and 24 more developer resources.'
 plans:
 - name: Stotles Plans Pricing
   plan_count: 10
@@ -207,7 +236,7 @@ plans:
 - name: Stotles Price Estimates
   plan_count: 0
   slug: stotles-price-estimates
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 2
   name: Stotles Rate Limits
@@ -227,9 +256,20 @@ rules:
   slug: stotles-rules
 score:
   band: strong
-  composite: 57.3
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 57.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.22
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -237,12 +277,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 49.4
     discoverability: 75.0
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -252,7 +292,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 57.3
+  previous_composite: 58.2
   provenance:
     conformance: first-party
     contracts:
@@ -271,9 +311,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

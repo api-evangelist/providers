@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WeLab Bank's Open API programme, published under the Hong Kong Monetary Authority Open API Framework and linked as "Open API" from the welab.bank site footer. The developer portal at portal-sandbox.we
@@ -122,6 +126,26 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://www.hiive.com/securities/welab-stock
+- group: commercial
+  href: https://artifacts.apis.io/welab/terms/welab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/welab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/welab/privacy/welab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/welab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/welab/eligibility/welab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/welab-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/welab/data-license/welab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/welab-data-license.yml
 coverage:
   checked: '2026-08-05'
   detail: WeLab Bank's own footer "Open API" link goes to portal-sandbox.welab.bank, a registered-third-party-service-provider portal that answers every non-interactive client with a Cloudflare 403, and its sandbox gateway api-sandbox.welab.bank refuses anonymous requests at the TLS layer with HTTP 400 "No required SSL certificate was sent" — so the account balance/status/transaction contract cannot be read without a WeLab-issued client certificate.
@@ -143,16 +167,27 @@ modified: '2026-08-05'
 name: WeLab
 nav: Providers
 network: true
-overview: 'WeLab is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Digital Banking, virtual-bank, Open Banking, and Hong Kong.
+overview: 'WeLab is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Digital Banking, Virtual Bank, Open Banking, and Hong Kong.
 
 
-  WeLab''s developer surface includes support, engineering blog, authentication, and 15 more developer resources.'
-random_paper: 19
+  WeLab''s developer surface includes support, engineering blog, authentication, and 19 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 19.4
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 20.4
+      score: 19.7
+      weight: 0.15
+    base: 20.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.55
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -160,11 +195,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -174,7 +209,7 @@ score:
     regions:
     - greater-china
     - southeast-asia
-  previous_composite: 19.4
+  previous_composite: 20.5
   provenance:
     conformance: first-party
   regulatory:
@@ -182,9 +217,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 24.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -193,24 +228,24 @@ score:
 screenshot: https://apis.io/screenshots/welab/welab-2026-09-02T170601.png
 security:
 - kind: authentication
-  name: Welab Authentication
+  name: WeLab Authentication
   slug: welab-authentication
   summary_line: mutualTLS · 1 scheme
 - kind: domain-security
-  name: Welab Domain Security
+  name: WeLab Domain Security
   slug: welab-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: welab
 tags:
 - Fintech
 - Digital Banking
-- virtual-bank
+- Virtual Bank
 - Open Banking
 - Hong Kong
 - Indonesia
 - Consumer Lending
 - Payments
-- hkma-open-api
+- Hkma Open API
 - Financial Services
 website: https://www.welab.co/
 ---

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 43.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Zopa Agentic Access
+  name: zopa Agentic Access
   operation_count: 23
   slug: zopa-agentic-access
   summary_line: 23 operations · 6 acting
@@ -289,6 +293,26 @@ common:
   title: ''
   type: Careers
   url: https://careers.zopa.com/
+- group: commercial
+  href: https://artifacts.apis.io/zopa/terms/zopa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zopa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zopa/privacy/zopa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zopa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zopa/eligibility/zopa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zopa-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zopa/data-license/zopa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zopa-data-license.yml
 created: '2026-07-17'
 description: 'Zopa Bank is a UK FCA-authorised, PRA-regulated digital bank offering flexible savings, personal loans, credit cards, car finance and the Biscuit current account. As a registered Account Servicing Payment Service Provider (ASPSP), Zopa exposes UK Open Banking Read/Write v4.0.0 APIs to authorised Third Party Providers: an Account & Transaction API (AIS) for consent-based access to accounts, balances, transactions, statements, standing orders, direct debits, beneficiaries and party data, and a Payment Initiation API (PIS) for domestic payments and standing orders. Access uses OAuth2 (client-credentials for TPPs, authorization-code for PSUs) over mutual TLS with FAPI headers and JWS request signing. Zopa was surfaced as a portfolio company of Balderton Capital, Bessemer Venture Partners, HV Capital, Northzone, QED Investors and SoftBank Vision Fund.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/zopa.png
@@ -297,14 +321,14 @@ modified: '2026-07-21'
 name: zopa
 nav: Providers
 network: true
-overview: 'zopa publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access API, Accounts API, Balances API, and 9 more. Tagged areas include Company, Banking, Fintech, Open Banking, and PSD2.
+overview: 'zopa publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account Access API, Accounts API, Balances API, and 9 more. Tagged areas include Company, Banking, Fintech, Open Banking, and PSD2.
 
 
   The zopa catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  zopa''s developer surface includes authentication, sandbox, documentation, engineering blog, support, and 25 more developer resources.'
-random_paper: 10
+  zopa''s developer surface includes authentication, sandbox, documentation, engineering blog, support, and 29 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -319,15 +343,32 @@ rules:
     warn: 2
   slug: zopa-rules
 scopes:
-- name: Zopa Scopes
+- name: zopa Scopes
   scope_count: 2
   slug: zopa-scopes
   summary_line: 2 scopes · clientCredentials/authorizationCode
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.08
+      facet: regulatory
+      mean: 20.4
+      score: 47.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.16
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -335,12 +376,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 35.1
     contract_governance: 18.2
-    contract_quality: 44.9
+    contract_quality: 51.6
     developer_ergonomics: 38.7
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -349,7 +390,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.8
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -370,8 +411,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 47.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -379,15 +420,15 @@ score:
 screenshot: https://apis.io/screenshots/zopa/zopa-2026-08-17T083118.png
 security:
 - kind: authentication
-  name: Zopa Authentication
+  name: zopa Authentication
   slug: zopa-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Zopa Domain Security
+  name: zopa Domain Security
   slug: zopa-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Zopa Vulnerability Disclosure
+  name: zopa Vulnerability Disclosure
   slug: zopa-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
 skill_count: 2

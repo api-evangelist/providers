@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 2
@@ -48,45 +52,130 @@ agentic_access:
   summary_line: 23 operations · 14 acting · 2 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://open.account.xiaomi.com
-  baseurl_source: declared
+- baseURL: https://cnbj0.fds.api.xiaomi.com
+  baseurl_source: contract
   description: The Access Control API from Xiaomi — 1 operation(s) for access control.
   name: Xiaomi Access Control API
+  phrasing_intents:
+  - id: putObjectAcl
+    intent: Set an object's access control list
+    question: How do I share a private object with a colleague?
+  - id: getObjectAcl
+    intent: Get an object's access control list
+    question: Who currently has access to a specific object in my bucket?
+  - id: deleteObjectAcl
+    intent: Remove an object's access control list
+    question: How do I stop sharing a file by removing its ACL?
+  phrasing_ops: 3
   slug: xiaomi-access-control-api
 - baseURL: https://open.account.xiaomi.com
   baseurl_source: declared
   description: The Authentication API from Xiaomi — 1 operation(s) for authentication.
   name: Xiaomi Authentication API
+  phrasing_intents:
+  - id: checkUserPassword
+    intent: Verify a Xiaomi user's password
+    question: How do I verify a Xiaomi user's password and get an authorization code back?
+  phrasing_ops: 1
   slug: xiaomi-authentication-api
-- baseURL: https://open.account.xiaomi.com
-  baseurl_source: declared
+- baseURL: https://cnbj0.fds.api.xiaomi.com
+  baseurl_source: contract
   description: The CDN API from Xiaomi — 2 operation(s) for cdn.
   name: Xiaomi CDN API
+  phrasing_intents:
+  - id: prefetchObject
+    intent: Pre-cache an object in the CDN
+    question: How do I push an object into the CDN edge nodes before users request it?
+  - id: refreshObject
+    intent: Refresh the CDN cache for an object
+    question: How do I force the CDN to re-fetch an object after I updated it?
+  phrasing_ops: 2
   slug: xiaomi-cdn-api
-- baseURL: https://open.account.xiaomi.com
-  baseurl_source: declared
+- baseURL: https://api.xiaomimimo.com
+  baseurl_source: contract
   description: The Models API from Xiaomi — 1 operation(s) for models.
   name: Xiaomi Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List available MiMo AI models
+    question: Which MiMo AI models are available for chat and reasoning?
+  phrasing_ops: 1
   slug: xiaomi-models-api
-- baseURL: https://open.account.xiaomi.com
-  baseurl_source: declared
+- baseURL: https://cnbj0.fds.api.xiaomi.com
+  baseurl_source: contract
   description: The Multipart Upload API from Xiaomi — 3 operation(s) for multipart upload.
   name: Xiaomi Multipart Upload API
+  phrasing_intents:
+  - id: initiateMultipartUpload
+    intent: Start a large file upload
+    question: How do I upload a large file to FDS in parts?
+  - id: uploadPart
+    intent: Upload one part of a large file
+    question: How do I upload a chunk of a big file to FDS?
+  - id: completeMultipartUpload
+    intent: Finish a multipart upload
+    question: How do I finish a multipart upload and assemble the parts?
+  - id: abortMultipartUpload
+    intent: Cancel a multipart upload
+    question: How do I cancel a large file upload that's still in progress?
+  phrasing_ops: 4
   slug: xiaomi-multipart-upload-api
-- baseURL: https://open.account.xiaomi.com
-  baseurl_source: declared
+- baseURL: https://cnbj0.fds.api.xiaomi.com
+  baseurl_source: contract
   description: The Objects API from Xiaomi — 4 operation(s) for objects.
   name: Xiaomi Objects API
+  phrasing_intents:
+  - id: putObject
+    intent: Upload an object to a bucket
+    question: How do I upload a file into an FDS bucket?
+  - id: getObject
+    intent: Download an object from a bucket
+    question: How do I download a file stored in a Xiaomi FDS bucket?
+  - id: headObject
+    intent: Get an object's metadata without downloading it
+    question: How do I check an object's size and type without downloading it?
+  - id: deleteObject
+    intent: Delete an object from a bucket
+    question: How do I delete a single file from a bucket?
+  - id: deleteMultipleObjects
+    intent: Delete several objects from a bucket at once
+    question: How do I bulk delete files from a bucket in one request?
+  - id: restoreObject
+    intent: Restore an archived object temporarily
+    question: How do I temporarily restore an archived file so I can access it?
+  - id: renameObject
+    intent: Rename an object within a bucket
+    question: How do I rename a file inside a bucket?
+  phrasing_ops: 7
   slug: xiaomi-objects-api
 - baseURL: https://open.account.xiaomi.com
   baseurl_source: declared
   description: The User API from Xiaomi — 4 operation(s) for user.
   name: Xiaomi User API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get the signed-in user's profile
+    question: What nickname and profile picture does the signed-in user have?
+  - id: getUserOpenId
+    intent: Get the user's OpenID for my app
+    question: How do I get a unique OpenID for the signed-in user in my app?
+  - id: getUserPhoneAndEmail
+    intent: Get the user's phone and email
+    question: What phone number and email does the signed-in user have?
+  - id: getUserFriendList
+    intent: Get the user's MiChat friend list
+    question: Who are the MiChat friends of the signed-in user?
+  phrasing_ops: 4
   slug: xiaomi-user-api
-- baseURL: https://open.account.xiaomi.com
-  baseurl_source: declared
+- baseURL: https://api.xiaomimimo.com
+  baseurl_source: contract
   description: The Chat Completions API from Xiaomi — 1 operation(s) for chat completions.
   name: Xiaomi Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Get a chat response from MiMo
+    question: How do I send a chat message to the MiMo model?
+  phrasing_ops: 1
   slug: xiaomi-chat-completions-api
 artifact_total: 35
 collections:
@@ -124,6 +213,11 @@ collections:
   name: Xiaomi Galaxy FDS Access Control User API
   slug: open-xiaomi-user-api
 common:
+- group: other
+  href: https://artifacts.apis.io/xiaomi/capabilities/xiaomi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/xiaomi-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/xiaomi/plans/xiaomi-plans-pricing.yml
   title: ''
@@ -243,13 +337,13 @@ modified: '2026-05-19'
 name: Xiaomi
 nav: Providers
 network: true
-overview: 'Xiaomi publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control API, Authentication API, CDN API, and 5 more. Tagged areas include Consumer Electronics, IoT, Smart Home, Mobile, and Artificial Intelligence.
+overview: 'Xiaomi publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Access Control API, Authentication API, CDN API, and 5 more. Tagged areas include Consumer Electronics, IoT, Smart Home, Mobile, and Artificial Intelligence.
 
 
   The Xiaomi catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Xiaomi''s developer surface includes authentication and 17 more developer resources.'
+  Xiaomi''s developer surface includes authentication and 18 more developer resources.'
 plans:
 - name: Xiaomi Plans Pricing
   plan_count: 1
@@ -290,9 +384,26 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.8
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.04
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -300,12 +411,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 54.7
+    contract_quality: 60.3
     developer_ergonomics: 38.1
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +424,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 36.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     contracts:
@@ -326,9 +443,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

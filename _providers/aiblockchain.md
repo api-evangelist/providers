@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -94,17 +98,28 @@ nav: Providers
 network: true
 overview: Ai-Blockchain is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Blockchain, Distributed Ledger, Artificial Intelligence, and Enterprise Software.
 plans:
-- name: Aiblockchain Plans Pricing
+- name: Ai-Blockchain Plans Pricing
   plan_count: 0
   slug: aiblockchain-plans-pricing
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Aiblockchain Rate Limits
+  name: Ai-Blockchain Rate Limits
   slug: aiblockchain-rate-limits
 score:
   band: minimal
-  composite: 2.6
+  composite: 1.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.93
+      facet: regulatory
+      mean: 19.5
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.9
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -120,15 +135,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 2.6
+  previous_composite: 1.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,7 +153,7 @@ score:
 screenshot: https://apis.io/screenshots/aiblockchain/aiblockchain-2026-10-11T093237.png
 security:
 - kind: domain-security
-  name: Aiblockchain Domain Security
+  name: Ai-Blockchain Domain Security
   slug: aiblockchain-domain-security
   summary_line: TLSv1.3
 slug: aiblockchain

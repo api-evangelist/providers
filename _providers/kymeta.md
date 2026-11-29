@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Kymeta's first-party API host for the Kymeta Connect service platform, which backs the Kymeta Access app and the Kymeta Access Portal. The host answers unauthenticated on three operational endpoints o
@@ -132,6 +136,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/kymeta-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/kymeta/terms/kymeta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kymeta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kymeta/privacy/kymeta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kymeta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kymeta/eligibility/kymeta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kymeta-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kymeta/data-license/kymeta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kymeta-data-license.yml
 coverage:
   checked: '2026-08-23'
   detail: Kymeta runs a live first-party API host at api.kymeta.io that answers /health, /version and /status unauthenticated and 404s every specification path, while its own support site states "You must have a Kymeta Access Portal account to access the notices" — so the contract, reference and release notes for the Kymeta Connect platform all sit behind a customer tenant rather than being unpublished.
@@ -158,12 +182,12 @@ network: true
 overview: 'Kymeta is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Satellite, Satellite Communications, Connectivity, Telecommunications, and Networking.
 
 
-  Kymeta''s developer surface includes documentation, support, engineering blog, training material, authentication, and 13 more developer resources.'
+  Kymeta''s developer surface includes documentation, support, engineering blog, training material, authentication, and 17 more developer resources.'
 plans:
 - name: Kymeta Plans Pricing
   plan_count: 0
   slug: kymeta-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Kymeta Rate Limits
@@ -175,9 +199,20 @@ scopes:
   summary_line: 11 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: emerging
-  composite: 22.2
+  composite: 24.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    base: 22.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.03
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -185,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 22.2
+  previous_composite: 24.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -200,9 +235,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

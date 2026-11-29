@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Safeship provides API monitoring via its MCP server; the documentation is public but no machine‑readable spec is available.
@@ -115,19 +119,30 @@ overview: 'safeship-app is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   safeship-app''s developer surface includes engineering blog, documentation, pricing, and 7 more developer resources.'
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Safeship App Rate Limits
+  name: safeship-app Rate Limits
   slug: safeship-app-rate-limits
 scopes:
-- name: Safeship App Scopes
+- name: safeship-app Scopes
   scope_count: 0
   slug: safeship-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.0
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 15.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.0
   coverage:
     artifact_dirs: 21
     catalog_earned: 32.0
@@ -135,15 +150,21 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 56.7
+    developer_ergonomics: 11.9
+    discoverability: 60.0
     operational_transparency: 0.0
-  previous_composite: 18.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.0
   provenance:
     conformance: unknown
     mcp: first-party
@@ -152,10 +173,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -163,11 +184,11 @@ score:
 screenshot: https://apis.io/screenshots/safeship-app/safeship-app-2026-11-03T142630.png
 security:
 - kind: authentication
-  name: Safeship App Authentication
+  name: safeship-app Authentication
   slug: safeship-app-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Safeship App Domain Security
+  name: safeship-app Domain Security
   slug: safeship-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: safeship-app

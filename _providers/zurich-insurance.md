@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: Returns customer profile information for Zurich policyholders through the ConnectZ open insurance framework. Used by partners and aggregators that need normalized customer attributes to support cross-
@@ -140,10 +144,21 @@ overview: 'Zurich Insurance is listed with 12 APIs on the [APIs.io](https://apis
 
 
   Zurich Insurance''s developer surface includes developer portal, documentation, and 5 more developer resources.'
-random_paper: 18
+random_paper: 10
 score:
   band: minimal
-  composite: 8.2
+  composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.49
+      facet: regulatory
+      mean: 16.6
+      score: 0.0
+      weight: 0.15
+    base: 10.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.36
   coverage:
     artifact_dirs: 4
     catalog_earned: 32.0
@@ -157,17 +172,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 8.2
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 8.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 53.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Carrierscrub Com Agentic Access
+  name: CarrierScrub Agentic Access
   operation_count: 4
   slug: carrierscrub-com-agentic-access
   summary_line: 4 operations · 1 acting
@@ -54,6 +58,7 @@ api_count: 1
 apis:
 - baseURL: https://carrierscrub.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Authority History API from CarrierScrub — 1 operation(s) for authority history.
   name: CarrierScrub Authority History API
   slug: carrierscrub-com-authority-history-api
@@ -64,16 +69,23 @@ apis:
   slug: carrierscrub-com-batch-api
 - baseURL: https://carrierscrub.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Fmcsa Activity API from CarrierScrub — 1 operation(s) for fmcsa activity.
   name: CarrierScrub Fmcsa Activity API
   slug: carrierscrub-com-fmcsa-activity-api
 - baseURL: https://carrierscrub.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lookup API from CarrierScrub — 1 operation(s) for lookup.
   name: CarrierScrub Lookup API
   slug: carrierscrub-com-lookup-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/carrierscrub-com/capabilities/carrierscrub-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/carrierscrub-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/carrierscrub-com/agentic-access/carrierscrub-com-agentic-access.yml
   title: ''
@@ -194,6 +206,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://carrierscrub.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/carrierscrub-com/terms/carrierscrub-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carrierscrub-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/carrierscrub-com/privacy/carrierscrub-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carrierscrub-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/carrierscrub-com/eligibility/carrierscrub-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/carrierscrub-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/carrierscrub-com/ai-preferences/carrierscrub-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/carrierscrub-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/carrierscrub-com/data-license/carrierscrub-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carrierscrub-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -207,6 +244,14 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: CarrierScrub provides FMCSA carrier vetting services for freight brokers. Users can enter a USDOT or MC number or upload a list to receive dated GO, CAUTION, or STOP verdicts on operating authority, insurance, out‑of‑service orders, safety and crash records, and other FMCSA filings. The service offers three free checks per day without an account and subscription plans that add batch uploads, watchlist alerts, and unlimited API lookups.
+finops:
+- has_sources: true
+  method: derived
+  name: CarrierScrub Finops
+  primary_unit: ''
+  service_category: ''
+  slug: carrierscrub-com-finops
+  template: true
 image: https://carrierscrub.com/logos/og-image.png
 json_schemas:
 - name: Verdict
@@ -226,18 +271,18 @@ modified: '2026-11-03'
 name: CarrierScrub
 nav: Providers
 network: true
-overview: 'CarrierScrub publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authority History API, Batch API, Fmcsa Activity API, and 1 more. Tagged areas include carrier-vetting, Freight Brokerage, and FMCSA Data.
+overview: 'CarrierScrub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authority History API, Batch API, Fmcsa Activity API, and 1 more. Tagged areas include Carrier Vetting, Freight Brokerage, and FMCSA Data.
 
 
   The CarrierScrub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CarrierScrub''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 20 more developer resources.'
+  CarrierScrub''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
 plans:
-- name: Carrierscrub Com Plans Pricing
+- name: CarrierScrub Plans Pricing
   plan_count: 4
   slug: carrierscrub-com-plans-pricing
-random_paper: 19
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -253,21 +298,40 @@ rules:
   slug: carrierscrub-com-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.21
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 35
     catalog_earned: 63.2
     catalog_earned_first_party: 12.0
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 62.4
-    developer_ergonomics: 35.0
-    discoverability: 57.5
+    contract_quality: 69.9
+    developer_ergonomics: 51.7
+    discoverability: 78.3
     operational_transparency: 0.0
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,25 +347,25 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Carrierscrub Com Authentication
+  name: CarrierScrub Authentication
   slug: carrierscrub-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Carrierscrub Com Domain Security
+  name: CarrierScrub Domain Security
   slug: carrierscrub-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: carrierscrub-com
 tags:
-- carrier-vetting
+- Carrier Vetting
 - Freight Brokerage
 - FMCSA Data
 website: https://carrierscrub.com/

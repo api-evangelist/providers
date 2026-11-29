@@ -1,0 +1,180 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 2.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Public read‑only MCP API providing access to California K‑12 school‑finance data.
+  name: SACS.ai MCP API
+  slug: sacsai-mcp-api
+artifact_total: 3
+common:
+- group: design
+  href: https://artifacts.apis.io/sacs-ai/conventions/sacs-ai-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sacs-ai-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/sacs-ai/authentication/sacs-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/sacs-ai-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/sacs-ai/llms/sacs-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sacs-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sacs-ai/hosts/sacs-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sacs-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sacs-ai/vendors/sacs-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sacs-ai-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://sacs.ai/agents
+- group: auth
+  href: https://artifacts.apis.io/sacs-ai/security/sacs-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/sacs-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://sacs.ai/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://sacs.ai/developers
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://sacs.ai/terms
+- group: company
+  title: ''
+  type: About
+  url: https://sacs.ai/about
+created: '2026-11-23'
+description: SACS.ai is an Epoch Forge project that provides public, read‑only tools and an MCP API to connect AI agents with California K‑12 school‑finance data. It offers district identity resolution, official CDE/SACS filing discovery, financial summary comparisons, and source‑cited data retrieval. Organization accounts add private datasets, projection scenarios, and export workflows. The service is independent of the California Department of Education and aims to enrich AI‑driven educational finance analysis.
+image: https://sacs.ai/share-image
+layout: provider
+modified: '2026-11-23'
+name: SACS.ai
+nav: Providers
+network: true
+overview: 'SACS.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Finance, Artificial Intelligence, Data, and California.
+
+
+  SACS.ai''s developer surface includes authentication, getting-started guide, documentation, and 8 more developer resources.'
+random_paper: 23
+score:
+  band: emerging
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.39
+      facet: regulatory
+      mean: 18.4
+      score: 9.1
+      weight: 0.15
+    base: 14.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.4
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 33.3
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: SACS.ai Authentication
+  slug: sacs-ai-authentication
+  summary_line: 3 schemes
+- kind: domain-security
+  name: SACS.ai Domain Security
+  slug: sacs-ai-domain-security
+  summary_line: TLSv1.3
+slug: sacs-ai
+tags:
+- Education
+- Finance
+- Artificial Intelligence
+- Data
+- California
+website: https://sacs.ai/
+---

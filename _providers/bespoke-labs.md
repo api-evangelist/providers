@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 4
   human_in_the_loop: 0
   name: Bespoke Labs Agentic Access
-  operation_count: 1
+  operation_count: 5
   slug: bespoke-labs-agentic-access
-  summary_line: 1 operation · 1 acting
+  summary_line: 5 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.bespokelabs.ai
@@ -186,6 +190,31 @@ common:
   title: ''
   type: Website
   url: https://bespokelabs.ai
+- group: commercial
+  href: https://artifacts.apis.io/bespoke-labs/terms/bespoke-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bespoke-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bespoke-labs/privacy/bespoke-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bespoke-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bespoke-labs/eligibility/bespoke-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bespoke-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bespoke-labs/ai-preferences/bespoke-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bespoke-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bespoke-labs/data-license/bespoke-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bespoke-labs-data-license.yml
 created: '2026-07-17'
 description: Bespoke Labs is an applied AI research lab building environment infrastructure, data curation, and evaluation tooling for AI agents and post-training. Its open-source Bespoke Curator library generates high-quality synthetic data at scale for model finetuning and structured extraction, and its Bespoke MiniCheck ("Argus") API offers a lightweight grounded-factuality / hallucination-detection service that scores whether a claim is supported by a given context. The lab is also known for OpenThoughts reasoning datasets, Terminal-Bench, the GEPA prompt optimizer, MiniChart, and OpenThinker. Backed by 8VC, Mayfield, and Wing Venture Capital.
 image: https://framerusercontent.com/images/3uXQTaKpkGh6gD7qAWsAwPMhk.png
@@ -194,14 +223,14 @@ modified: '2026-07-18'
 name: Bespoke Labs
 nav: Providers
 network: true
-overview: 'Bespoke Labs publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Nimble API and Viewer API. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Synthetic Data.
+overview: 'Bespoke Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Nimble API and Viewer API. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Synthetic Data.
 
 
   The Bespoke Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bespoke Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 20 more developer resources.'
-random_paper: 8
+  Bespoke Labs'' developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 25 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -217,23 +246,40 @@ rules:
   slug: bespoke-labs-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.89
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 43.6
+    contract_quality: 49.6
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 40.7
+    operational_transparency: 4.8
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -249,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

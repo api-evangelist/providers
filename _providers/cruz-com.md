@@ -1,0 +1,173 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.2
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/cruz-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: agent
+  href: https://artifacts.apis.io/cruz-com/llms/cruz-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cruz-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cruz-com/hosts/cruz-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cruz-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cruz-com/vendors/cruz-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cruz-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.cruz.com/info/terms-conditions
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.cruz.com/info/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://www.cruz.com/auth/sign-in
+- group: auth
+  href: https://artifacts.apis.io/cruz-com/security/cruz-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/cruz-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://cruz.com/
+coverage:
+  checked: '2026-11-16'
+  detail: Main site returns CloudFront 403 HTML page, blocking access to API reference and spec URLs.
+  evidence:
+  - status: 403
+    url: https://www.cruz.com/api
+  - status: 0
+    url: https://api.cruz.com/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-16'
+description: Cruz.com is an online marketplace for buying and selling new and used vehicles. The site offers a wide range of vehicle categories, including SUVs, pickups, sedans, electric and hybrid models, as well as specialty vehicles like wheelchair‑accessible and heavy‑hauler trucks. Users can browse listings, search by make, model, price, and body style, and save favorite vehicles or searches. The platform also features an AI‑powered assistant to help shoppers find suitable options. Cruz.com aims to simplify vehicle transactions with comprehensive listings and tools for both buyers and sellers.
+image: https://www.cruz.com/img/cruz-logo.png
+layout: provider
+modified: '2026-11-16'
+name: Cruz.com
+nav: Providers
+network: true
+overview: Cruz.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketplace, Vehicles, Automotive, and E-Commerce.
+random_paper: 10
+score:
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.26
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 6.4
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 11.3
+  provenance:
+    mcp: unknown
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Cruz.com Domain Security
+  slug: cruz-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: cruz-com
+tags:
+- Company
+- Marketplace
+- Vehicles
+- Automotive
+- E-Commerce
+website: https://cruz.com/
+---

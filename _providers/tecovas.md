@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: platform
     auth_clarity: served
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 3
@@ -181,6 +185,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/tecovas_stock/
+- group: other
+  href: https://artifacts.apis.io/tecovas/privacy/tecovas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tecovas-privacy-policy.yml
 created: '2026-08-05'
 description: 'Tecovas is an Austin, Texas direct-to-consumer Western wear brand selling handcrafted cowboy boots, work boots, hats, leather goods and apparel for men, women and kids, made by artisans in Leon, Mexico and sold online and through its own US retail stores. Its storefront runs on Shopify Hydrogen (React Router 7) with Sanity content and Algolia search, and it publishes an unusually complete agent-facing surface for a retailer: an llms.txt, an agents.md, an RFC 9727 api-catalog linkset of read-only JSON endpoints, a Cloudflare-style agent-skills discovery index, an anonymously introspectable Shopify Storefront GraphQL API, and a Universal Commerce Protocol (UCP) MCP endpoint on its Shopify checkout host for agent-driven cart and checkout.'
 image: https://cdn.sanity.io/images/v8kybopt/production/073bf9cd1134041e2c334a569e22504347e336eb-8108x5289.jpg?auto=format&fit=max&w=1200
@@ -196,8 +205,8 @@ network: true
 overview: 'Tecovas is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Apparel, and Footwear.
 
 
-  Tecovas'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 20 more developer resources.'
-random_paper: 13
+  Tecovas'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 21 more developer resources.'
+random_paper: 3
 scopes:
 - name: Tecovas Scopes
   scope_count: 4
@@ -205,9 +214,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.8
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 28.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -215,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 10.4
+    contract_quality: 11.9
     developer_ergonomics: 54.8
     discoverability: 80.0
     operational_transparency: 0.0
-  previous_composite: 30.8
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -232,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

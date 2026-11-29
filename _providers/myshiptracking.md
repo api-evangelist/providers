@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Myshiptracking Agentic Access
+  name: MyShipTracking Agentic Access
   operation_count: 10
   slug: myshiptracking-agentic-access
   summary_line: 10 operations
@@ -128,7 +132,7 @@ description: MyShipTracking is a real-time terrestrial AIS vessel-tracking platf
 finops:
 - has_sources: true
   method: generated
-  name: Myshiptracking Finops
+  name: MyShipTracking Finops
   primary_unit: ''
   service_category: Maritime and Location Data
   slug: myshiptracking-finops
@@ -139,7 +143,7 @@ modified: '2026-07-12'
 name: MyShipTracking
 nav: Providers
 network: true
-overview: 'MyShipTracking publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API, Ports API, and Vessels API. Tagged areas include Vessel Tracking, AIS, Maritime, Ship Tracking, and Real-Time Data.
+overview: 'MyShipTracking publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Ports API, and Vessels API. Tagged areas include Vessel Tracking, AIS, Maritime, Ship Tracking, and Real-Time Data.
 
 
   The MyShipTracking catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -147,13 +151,13 @@ overview: 'MyShipTracking publishes 3 API contracts indexed on the [APIs.io](htt
 
   MyShipTracking''s developer surface includes authentication, documentation, and 7 more developer resources.'
 plans:
-- name: Myshiptracking Plans Pricing
+- name: MyShipTracking Plans Pricing
   plan_count: 5
   slug: myshiptracking-plans-pricing
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Myshiptracking Rate Limits
+  name: MyShipTracking Rate Limits
   slug: myshiptracking-rate-limits
 rules:
 - authorship: generated
@@ -170,7 +174,18 @@ rules:
   slug: myshiptracking-rules
 score:
   band: emerging
-  composite: 24.9
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 25.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.35
   coverage:
     artifact_dirs: 13
     catalog_earned: 47.5
@@ -180,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 34.3
+    contract_quality: 37.3
     developer_ergonomics: 29.8
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 24.9
+    operational_transparency: 7.1
+  previous_composite: 24.4
   provenance:
     agentic_access: derived
     contracts:
@@ -199,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,11 +225,11 @@ score:
 screenshot: https://apis.io/screenshots/myshiptracking/myshiptracking-2026-08-07T184540.png
 security:
 - kind: authentication
-  name: Myshiptracking Authentication
+  name: MyShipTracking Authentication
   slug: myshiptracking-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Myshiptracking Domain Security
+  name: MyShipTracking Domain Security
   slug: myshiptracking-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: myshiptracking

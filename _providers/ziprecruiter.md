@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 15.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Job search app and website
@@ -71,10 +75,21 @@ name: ZipRecruiter
 nav: Providers
 network: true
 overview: ZipRecruiter is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Job, Public APIs, Recruiting, Job Board, and Job Search.
-random_paper: 0
+random_paper: 20
 score:
   band: minimal
-  composite: 8.3
+  composite: 8.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 8.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.18
   coverage:
     artifact_dirs: 3
     catalog_earned: 27.0
@@ -89,16 +104,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 8.3
+    operational_transparency: 9.5
+  previous_composite: 8.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -107,11 +123,11 @@ score:
 screenshot: https://apis.io/screenshots/ziprecruiter/ziprecruiter-2026-06-20T201927.png
 security:
 - kind: domain-security
-  name: Ziprecruiter Domain Security
+  name: ZipRecruiter Domain Security
   slug: ziprecruiter-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ziprecruiter Vulnerability Disclosure
+  name: ZipRecruiter Vulnerability Disclosure
   slug: ziprecruiter-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ziprecruiter

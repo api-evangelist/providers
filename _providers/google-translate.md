@@ -1,68 +1,93 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 30
   human_in_the_loop: 0
-  name: Google Translate Agentic Access
-  operation_count: 3
+  name: Google Cloud Translation API Agentic Access
+  operation_count: 51
   slug: google-translate-agentic-access
-  summary_line: 3 operations · 2 acting
+  summary_line: 51 operations · 30 acting
 api_count: 1
 apis:
 - baseURL: https://translation.googleapis.com
   baseurl_source: declared
-  description: Detect language of text
-  name: Google Cloud Translation API Detections API
-  slug: google-translate-detections-api
-- baseURL: https://translation.googleapis.com
-  baseurl_source: declared
-  description: List supported languages
-  name: Google Cloud Translation API Languages API
-  slug: google-translate-languages-api
-- baseURL: https://translation.googleapis.com
-  baseurl_source: declared
-  description: Translate text between languages
-  name: Google Cloud Translation API Translations API
-  slug: google-translate-translations-api
-artifact_total: 20
+  description: The Translate Projects API from Google Cloud Translation API — 37 operation(s) for translate projects.
+  name: Google Cloud Translation API Translate Projects API
+  phrasing_intents:
+  - id: translate.projects.romanizeText
+    intent: Romanize text written in non-Latin scripts
+    question: How do I convert Hindi or Chinese text into Latin script?
+  - id: translate.projects.detectLanguage
+    intent: Detect the language of text
+    question: How do I figure out which language a piece of text is in?
+  - id: translate.projects.getSupportedLanguages
+    intent: List languages supported by the project
+    question: Which languages can I translate between in my project?
+  - id: translate.projects.translateText
+    intent: Translate text into another language
+    question: How do I translate a sentence from English into French?
+  - id: translate.projects.locations.get
+    intent: Get a location's details
+    question: What details are available for a specific Cloud Translation location?
+  - id: translate.projects.locations.translateText
+    intent: Translate text in a region
+    question: How do I translate text using a regional endpoint?
+  - id: translate.projects.locations.batchTranslateText
+    intent: Translate text in bulk
+    question: How do I translate a large volume of text files at once?
+  - id: translate.projects.locations.refineText
+    intent: Refine translated text
+    question: How do I improve the quality of a machine-translated text?
+  phrasing_ops: 51
+  slug: google-translate-projects-api
+artifact_total: 22
 collections:
 - collection_type: postman
   name: Google Cloud Translation Detections API
@@ -86,6 +111,113 @@ collections:
   name: Google Cloud Translation API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-translate/conventions/google-translate-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-translate-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/lifecycle/google-translate-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-translate-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/rules/google-translate-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-translate-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/rules/google-translate-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-translate-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/json-ld/google-translate-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-translate-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-translate/vocabulary/google-translate-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-translate-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/data-model/google-translate-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-translate-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-translate/changelog/google-translate-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-translate-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/errors/google-translate-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-translate-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-translate/conformance/google-translate-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-translate-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-translate/llms/google-translate-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-translate-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-translate/well-known/google-translate-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-translate-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-translate/well-known/google-translate-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-translate-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-translate/hosts/google-translate-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-translate-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-translate/integrations/google-translate-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-translate-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-translate/packages/google-translate-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-translate-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-translate/packages/google-translate-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-translate-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1105075889:1794453676970871
+- group: auth
+  href: https://artifacts.apis.io/google-translate/scopes/google-translate-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-translate-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-translate/authentication/google-translate-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-translate-authentication.yml
 - group: other
   href: https://artifacts.apis.io/google-translate/capabilities/google-translate-capability-edges.yml
   title: ''
@@ -129,10 +261,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/google-translate-domain-security.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/showcase/google-translate
 - group: start
   title: ''
   type: Portal
@@ -169,10 +297,6 @@ common:
   title: ''
   type: Support
   url: https://cloud.google.com/translate/docs/support
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/google-translate/refs/heads/main/json-ld/google-translate.jsonld
 - group: company
   title: ''
   type: Blog
@@ -181,12 +305,27 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/googleapis
+- group: commercial
+  href: https://artifacts.apis.io/google-translate/terms/google-translate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-translate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-translate/privacy/google-translate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-translate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-translate/eligibility/google-translate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-translate-eligibility.yml
 created: '2026-03-13'
 description: The Google Cloud Translation API provides programmatic access to Google's neural machine translation technology. It enables developers to dynamically translate text between thousands of language pairs, detect the source language of text, and retrieve lists of supported languages. The API supports both basic (v2) and advanced (v3) translation capabilities including batch translation, custom models, glossaries, and adaptive translation.
 finops:
 - has_sources: true
   method: derived
-  name: Google Translate Finops
+  name: Google Cloud Translation API Finops
   primary_unit: million characters
   service_category: ''
   slug: google-translate-finops
@@ -197,6 +336,10 @@ json_schemas:
   property_count: 0
   slug: google-translate
 jsonld:
+- class_count: 75
+  name: Google Translate Context
+  property_count: 101
+  slug: google-translate-context
 - class_count: 2
   name: Google Translate Context
   property_count: 8
@@ -206,24 +349,24 @@ modified: '2026-05-19'
 name: Google Cloud Translation API
 nav: Providers
 network: true
-overview: 'Google Cloud Translation API publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Detections API, Languages API, and Translations API. Tagged areas include Google Cloud, Internationalization, Language Detection, Localization, and Machine Translation.
+overview: 'Google Cloud Translation API is listed with 1 API on the [APIs.io](https://apis.io/) network: Translate Projects API. Tagged areas include Google Cloud, Internationalization, Language Detection, Localization, and Machine Translation.
 
 
-  The Google Cloud Translation API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Translation API catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud Translation API''s developer surface includes developer portal, getting-started guide, documentation, authentication, pricing, support, engineering blog, and 15 more developer resources.'
+  Google Cloud Translation API''s developer surface includes changelog, sandbox, authentication, developer portal, getting-started guide, documentation, pricing, and 38 more developer resources.'
 plans:
-- name: Google Translate Plans Pricing
+- name: Google Cloud Translation API Plans Pricing
   plan_count: 10
   slug: google-translate-plans-pricing
-- name: Google Translate Price Estimates
+- name: Google Cloud Translation API Price Estimates
   plan_count: 0
   slug: google-translate-price-estimates
-random_paper: 0
+random_paper: 18
 rate_limits:
-- limit_count: 5
-  name: Google Translate Rate Limits
+- limit_count: 9
+  name: Google Cloud Translation API Rate Limits
   slug: google-translate-rate-limits
 rules:
 - authorship: generated
@@ -237,52 +380,92 @@ rules:
     info: 2
     warn: 4
   slug: google-translate-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Translation API API Rules
+  rule_count: 64
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 7
+  slug: google-translate-rules
+scopes:
+- name: Google Cloud Translation API Scopes
+  scope_count: 2
+  slug: google-translate-scopes
+  summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 51.6
+  band: exemplar
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.91
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 68.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 46.4
+    artifact_dirs: 43
+    catalog_earned: 86.2
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 51.8
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 51.6
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 74.8
+    developer_ergonomics: 65.5
+    discoverability: 83.9
+    operational_transparency: 71.4
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 20.0
+      total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-translate/google-translate-2026-06-20T182243.png
 security:
+- kind: authentication
+  name: Google Cloud Translation API Authentication
+  slug: google-translate-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Translate Domain Security
+  name: Google Cloud Translation API Domain Security
   slug: google-translate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Translate Vulnerability Disclosure
+  name: Google Cloud Translation API Vulnerability Disclosure
   slug: google-translate-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: google-translate

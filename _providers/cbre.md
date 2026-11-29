@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cbre Agentic Access
+  name: CBRE Agentic Access
   operation_count: 1
   slug: cbre-agentic-access
   summary_line: 1 operation
@@ -151,6 +155,26 @@ common:
   title: ''
   type: Portal
   url: https://developer.cbre.com/
+- group: commercial
+  href: https://artifacts.apis.io/cbre/terms/cbre-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cbre-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cbre/privacy/cbre-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cbre-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cbre/eligibility/cbre-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cbre-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cbre/ai-preferences/cbre-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cbre-ai-preferences.yml
 created: '2026-03-21'
 description: 'CBRE Group, Inc. (NYSE: CBRE) is the world''s largest commercial real estate services and investment firm, with 155,000 professionals across 500+ offices in 100+ countries. CBRE provides advisory and transaction, project management, property management, valuation, investment management, and consulting services. Its technology arm publishes developer APIs through developer.cbre.com that expose property, analytics, and facilities data to partners.'
 features:
@@ -169,7 +193,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Cbre Finops
+  name: CBRE Finops
   primary_unit: ''
   service_category: Commercial Real Estate Services
   slug: cbre-finops
@@ -186,9 +210,9 @@ overview: 'CBRE publishes 1 API contract indexed on the [APIs.io](https://apis.i
   The CBRE catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CBRE''s developer surface includes authentication, developer portal, and 18 more developer resources.'
+  CBRE''s developer surface includes authentication, developer portal, and 22 more developer resources.'
 plans:
-- name: Cbre Plans Pricing
+- name: CBRE Plans Pricing
   plan_count: 1
   slug: cbre-plans-pricing
 press:
@@ -207,10 +231,10 @@ press:
 - date: ''
   title: Companies Add Artificial Intelligence Expertise with ...
   url: https://www.cbre.com/press-releases/companies-add-artificial-intelligence-expertise-with-specialized-jobs-skills-amid-slower-tech-talent
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Cbre Rate Limits
+  name: CBRE Rate Limits
   slug: cbre-rate-limits
 rules:
 - authorship: generated
@@ -227,9 +251,20 @@ rules:
   slug: cbre-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 36.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.7
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -237,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 26.2
-    discoverability: 67.0
-    operational_transparency: 7.9
-  previous_composite: 33.4
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 36.7
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -267,11 +302,11 @@ score:
 screenshot: https://apis.io/screenshots/cbre/cbre-2026-06-20T174059.png
 security:
 - kind: authentication
-  name: Cbre Authentication
+  name: CBRE Authentication
   slug: cbre-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cbre Domain Security
+  name: CBRE Domain Security
   slug: cbre-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cbre

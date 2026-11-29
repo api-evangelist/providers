@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.7
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Spritecook Ai Agentic Access
+  name: spritecook-ai Agentic Access
   operation_count: 21
   slug: spritecook-ai-agentic-access
   summary_line: 21 operations · 13 acting
@@ -78,7 +82,7 @@ apis:
   description: Poll and cancel asynchronous jobs.
   name: spritecook-ai Jobs API
   slug: spritecook-ai-jobs-api
-artifact_total: 21
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/spritecook-ai/agentic-access/spritecook-ai-agentic-access.yml
@@ -219,6 +223,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/spritecook
+- group: commercial
+  href: https://artifacts.apis.io/spritecook-ai/terms/spritecook-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spritecook-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spritecook-ai/privacy/spritecook-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spritecook-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spritecook-ai/eligibility/spritecook-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spritecook-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spritecook-ai/ai-preferences/spritecook-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spritecook-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spritecook-ai/data-license/spritecook-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spritecook-ai-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -245,6 +274,9 @@ json_schemas:
 - name: ApiAssetMetadata
   property_count: 53
   slug: spritecook-ai-api-asset-metadata
+- name: ApiCreditsResponse
+  property_count: 6
+  slug: spritecook-ai-api-credits-response
 - name: ApiGenerateRequest
   property_count: 24
   slug: spritecook-ai-api-generate-request
@@ -264,14 +296,14 @@ modified: '2026-10-31'
 name: spritecook-ai
 nav: Providers
 network: true
-overview: 'spritecook-ai publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Animation API, Assets API, and 3 more. Tagged areas include Artificial Intelligence, Pixel Art, Game Development, Software-as-a-Service, and Graphics.
+overview: 'spritecook-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Animation API, Assets API, and 3 more. Tagged areas include Artificial Intelligence, Pixel Art, Game Development, Software-as-a-Service, and Graphics.
 
 
   The spritecook-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  spritecook-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
-random_paper: 18
+  spritecook-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 28 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -286,29 +318,52 @@ rules:
     warn: 1
   slug: spritecook-ai-rules
 scopes:
-- name: Spritecook Ai Scopes
+- name: spritecook-ai Scopes
   scope_count: 1
   slug: spritecook-ai-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 41.6
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.08
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 68.6
-    developer_ergonomics: 48.1
-    discoverability: 67.0
-    operational_transparency: 2.6
-  previous_composite: 48.8
+    contract_quality: 74.1
+    developer_ergonomics: 63.6
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,22 +379,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/spritecook-ai/spritecook-ai-2026-11-03T143658.png
 security:
 - kind: authentication
-  name: Spritecook Ai Authentication
+  name: spritecook-ai Authentication
   slug: spritecook-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Spritecook Ai Domain Security
+  name: spritecook-ai Domain Security
   slug: spritecook-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

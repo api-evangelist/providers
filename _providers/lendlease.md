@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -103,6 +107,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.lendlease.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/lendlease/terms/lendlease-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lendlease-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lendlease/privacy/lendlease-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lendlease-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lendlease/eligibility/lendlease-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lendlease-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lendlease/ai-preferences/lendlease-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lendlease-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lendlease/data-license/lendlease-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lendlease-data-license.yml
 created: '2026-10-21'
 description: 'Lendlease is a global real estate group headquartered in Sydney, Australia, founded in 1958 and listed on the ASX. It operates across Australia, Asia, Europe and the Americas through three capabilities: Investment Management, Development and Construction. Surfaced via the australia-apidays-2026 harvest; its website (www.lendlease.com) publishes no public developer portal, API documentation or API reference.'
 image: https://www.lendlease.com/static/assets/images/favicon.ico
@@ -114,25 +143,36 @@ network: true
 overview: 'Lendlease is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Construction, Property Development, and Investment Management.
 
 
-  Lendlease''s developer surface includes pricing, support, engineering blog, and 12 more developer resources.'
+  Lendlease''s developer surface includes pricing, support, engineering blog, and 17 more developer resources.'
 random_paper: 5
 score:
-  band: minimal
-  composite: 8.1
+  band: emerging
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.59
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 50.0
+    developer_ergonomics: 7.1
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -147,7 +187,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.7
+  previous_composite: 13.6
   provenance:
     mcp: derived
   regulatory:
@@ -155,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

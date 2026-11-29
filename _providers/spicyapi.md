@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Spicyapi Agentic Access
+  name: SpicyAPI Agentic Access
   operation_count: 24
   slug: spicyapi-agentic-access
   summary_line: 24 operations · 14 acting
@@ -53,28 +57,108 @@ apis:
   baseurl_source: declared
   description: The Account API from SpicyAPI — 2 operation(s) for account.
   name: SpicyAPI Account API
+  phrasing_intents:
+  - id: getUsage
+    intent: Get usage for my API key
+    question: How much have I spent on tasks with my own API key?
+  - id: getCreditBalance
+    intent: Get my credit balance
+    question: How much credit do I have left?
+  phrasing_ops: 2
   slug: spicyapi-account-api
 - baseURL: https://api.spicyapi.ai
   baseurl_source: declared
   description: The Media API from SpicyAPI — 3 operation(s) for media.
   name: SpicyAPI Media API
+  phrasing_intents:
+  - id: createUploadUrl
+    intent: Create a presigned upload URL for media
+    question: How do I upload an image or video for a task without using the media API?
+  - id: commitUploadedFile
+    intent: Commit a completed direct upload
+    question: How do I turn a direct upload into an immutable file?
+  - id: createDownloadUrl
+    intent: Create a short-lived download URL for a task output
+    question: How do I download a task's output file?
+  phrasing_ops: 3
   slug: spicyapi-media-api
 - baseURL: https://api.spicyapi.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: The Models API from SpicyAPI — 3 operation(s) for models.
   name: SpicyAPI Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List callable models and prices
+    question: Which models can I call and what do they cost?
+  - id: getModel
+    intent: Get a model's input schema
+    question: What input schema does a specific model expect?
+  - id: listPublicCatalog
+    intent: Browse the public model catalogue
+    question: Which models are available before I sign up?
+  phrasing_ops: 3
   slug: spicyapi-models-api
 - baseURL: https://api.spicyapi.ai
   baseurl_source: declared
   description: OpenAI / Anthropic protocol shells under `/v1` and the Google Gemini shell under `/v1beta`. They share API keys, limits, validation and billing with `/api/v1` but use the external protocol's own reque
   name: SpicyAPI OpenAI Compatible API
+  phrasing_intents:
+  - id: listOpenAIModels
+    intent: List callable models
+    question: Which models can I call right now?
+  - id: createChatCompletion
+    intent: Chat with a model
+    question: How do I send a chat completion request to a model?
+  - id: createResponse
+    intent: Use the OpenAI Responses API subset
+    question: Can I send an input and instructions to a model as a Responses API request?
+  - id: createMessage
+    intent: Send an Anthropic Messages request
+    question: How do I send a message to a model in the Anthropic Messages format?
+  - id: geminiGenerateContent
+    intent: Generate content with Google Gemini
+    question: How do I send a Gemini generateContent request to a model?
+  - id: geminiStreamGenerateContent
+    intent: Stream Gemini content generation
+    question: Can I stream Gemini content generation with the SSE alt format?
+  - id: createVideo
+    intent: Generate a video from a prompt
+    question: How do I generate a video from a text prompt?
+  - id: retrieveVideo
+    intent: Check a video generation task
+    question: Has my video generation finished?
+  phrasing_ops: 9
   slug: spicyapi-openai-compatible-api
 - baseURL: https://api.spicyapi.ai
   baseurl_source: declared
   description: The Tasks API from SpicyAPI — 7 operation(s) for tasks.
   name: SpicyAPI Tasks API
+  phrasing_intents:
+  - id: quoteTask
+    intent: Get a quote before reserving funds for a generation task
+    question: How do I check the cost of a generation task before I reserve funds?
+  - id: createTask
+    intent: Create a generation task and reserve funds
+    question: How do I start a generation task and hold the estimated cost?
+  - id: recordInfo
+    intent: Get a generation task's result
+    question: How do I fetch the output of a generation task I already created?
+  - id: streamTask
+    intent: Stream a text model's answer in real time
+    question: Can I stream a text model's answer chunk by chunk over Server-Sent Events?
+  - id: retryTask
+    intent: Retry a failed or expired generation task
+    question: How do I retry a generation task that failed or expired?
+  - id: purgeTask
+    intent: Destroy a finished task's stored content
+    question: How do I delete the stored media and prompt of a finished generation task?
+  - id: listTasks
+    intent: List generation tasks for my API key
+    question: Which generation tasks has my API key created recently?
+  phrasing_ops: 7
   slug: spicyapi-tasks-api
-artifact_total: 22
+artifact_total: 32
 asyncapis:
 - description: ''
   name: Spicyapi Webhooks
@@ -267,18 +351,49 @@ common:
   title: ''
   type: StatusPage
   url: https://status.spicyapi.ai
+- group: commercial
+  href: https://artifacts.apis.io/spicyapi/terms/spicyapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spicyapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spicyapi/privacy/spicyapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spicyapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spicyapi/eligibility/spicyapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spicyapi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spicyapi/ai-preferences/spicyapi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spicyapi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spicyapi/data-license/spicyapi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spicyapi-data-license.yml
 created: '2026-10-09'
 description: SpicyAPI is a pay-as-you-go aggregator for generative media and chat models. One API key reaches image, video, audio and LLM models through an async jobs API (quote, create task, poll, stream, retry) plus OpenAI-, Anthropic- and Gemini-compatible endpoints (chat completions, responses, messages, generateContent, videos), with a model catalog, usage and credit endpoints, signed upload/download URLs, webhooks and first-party SDKs.
 finops:
 - has_sources: true
   method: derived
-  name: Spicyapi Finops
+  name: SpicyAPI Finops
   primary_unit: image
   service_category: ''
   slug: spicyapi-finops
   template: false
 image: https://spicyapi.ai/opengraph-image
 json_schemas:
+- name: APIKeyUsageEnvelope
+  property_count: 4
+  slug: spicyapi-apikey-usage-envelope
+- name: BalanceEnvelope
+  property_count: 4
+  slug: spicyapi-balance-envelope
 - name: ChatCompletionRequest
   property_count: 14
   slug: spicyapi-chat-completion-request
@@ -288,15 +403,39 @@ json_schemas:
 - name: CreateTaskRequest
   property_count: 5
   slug: spicyapi-create-task-request
+- name: DownloadURLEnvelope
+  property_count: 4
+  slug: spicyapi-download-urlenvelope
+- name: DownloadURLRequest
+  property_count: 2
+  slug: spicyapi-download-urlrequest
+- name: FileCommitEnvelope
+  property_count: 4
+  slug: spicyapi-file-commit-envelope
 - name: GeminiGenerateContentRequest
   property_count: 5
   slug: spicyapi-gemini-generate-content-request
+- name: ModelEnvelope
+  property_count: 4
+  slug: spicyapi-model-envelope
+- name: ModelListEnvelope
+  property_count: 4
+  slug: spicyapi-model-list-envelope
 - name: OpenAIModelList
   property_count: 2
   slug: spicyapi-open-aimodel-list
+- name: PublicCatalogEnvelope
+  property_count: 4
+  slug: spicyapi-public-catalog-envelope
 - name: ResponseObject
   property_count: 9
   slug: spicyapi-response-object
+- name: UploadURLEnvelope
+  property_count: 4
+  slug: spicyapi-upload-urlenvelope
+- name: UploadURLRequest
+  property_count: 2
+  slug: spicyapi-upload-urlrequest
 jsonld:
 - class_count: 49
   name: Spicyapi Context
@@ -311,21 +450,21 @@ modified: '2026-10-09'
 name: SpicyAPI
 nav: Providers
 network: true
-overview: 'SpicyAPI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Media API, Models API, and 2 more. Tagged areas include Company, Artificial Intelligence, Generative Media, LLM, and Video Generation.
+overview: 'SpicyAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Media API, Models API, and 2 more. Tagged areas include Company, Artificial Intelligence, Generative Media, LLM, and Video Generation.
 
 
   The SpicyAPI catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  SpicyAPI''s developer surface includes sandbox, authentication, documentation, API reference, engineering blog, changelog, getting-started guide, and 34 more developer resources.'
+  SpicyAPI''s developer surface includes sandbox, authentication, documentation, API reference, engineering blog, changelog, getting-started guide, and 39 more developer resources.'
 plans:
-- name: Spicyapi Plans Pricing
+- name: SpicyAPI Plans Pricing
   plan_count: 7
   slug: spicyapi-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 4
-  name: Spicyapi Rate Limits
+  name: SpicyAPI Rate Limits
   slug: spicyapi-rate-limits
 rules:
 - authorship: generated
@@ -341,24 +480,41 @@ rules:
     warn: 7
   slug: spicyapi-rules
 score:
-  band: strong
-  composite: 58.0
+  band: exemplar
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.45
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.0
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 70.5
-    developer_ergonomics: 42.9
-    discoverability: 71.7
-    operational_transparency: 63.2
-  previous_composite: 72.0
+    contract_quality: 72.3
+    developer_ergonomics: 66.7
+    discoverability: 81.7
+    operational_transparency: 83.3
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -373,25 +529,25 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/spicyapi/spicyapi-2026-10-11T130144.png
 security:
 - kind: authentication
-  name: Spicyapi Authentication
+  name: SpicyAPI Authentication
   slug: spicyapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Spicyapi Domain Security
+  name: SpicyAPI Domain Security
   slug: spicyapi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Spicyapi Vulnerability Disclosure
+  name: SpicyAPI Vulnerability Disclosure
   slug: spicyapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: spicyapi

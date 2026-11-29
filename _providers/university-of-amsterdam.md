@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The university's own SAML 2.0 identity provider, entity ID http://login.uva.nl/adfs/services/trust. Signed federation metadata is served from the institution's own host and the entity is registered in
@@ -771,20 +775,35 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-amsterdam/terms/university-of-amsterdam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-amsterdam-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-amsterdam/data-license/university-of-amsterdam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-amsterdam-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-amsterdam/privacy/university-of-amsterdam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-amsterdam-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Amsterdam (Universiteit van Amsterdam, UvA) is a public research university in Amsterdam, Netherlands, a LERU member and one of the two large research universities in the city. It operates no central developer portal and issues no public API keys, and the honest shape of its programmable footprint is three institution-run surfaces surrounded by six vendor platforms it is a tenant of. What it genuinely runs itself: a shared AI gateway with the Amsterdam University of Applied Sciences at llmproxy.uva.nl that serves a full OpenAPI 3.1 description and issues keys to staff, students and developers on request; a SAML 2.0 identity provider whose signed federation metadata is published on its own host and registered in SURFconext and eduGAIN; and the DataNose course and registration API on its own network, whose Swagger UI answers but whose generated description currently returns 500. Everything else that looks like a UvA API is a contract someone else wrote: the
   library''s Linked Open Data platform is a TriplyDB tenancy, the research repository is Figshare, UvA-DARE and its OAI-PMH feed are Elsevier Pure, the archives OAI provider is LYRASIS-hosted ArchivesSpace, the central catalogue OAI endpoint is Ex Libris Alma and now returns 403 to the public, and the timetable API is Eveoh MyTimetable behind SSO. The data in those systems is the university''s; the interfaces are not.'
 examples:
 - key_count: 20
-  name: University Of Amsterdam Get Dataset Example
+  name: University of Amsterdam Get Dataset Example
   slug: university-of-amsterdam-get-dataset-example
 - key_count: 2
-  name: University Of Amsterdam Sparql Query Example
+  name: University of Amsterdam Sparql Query Example
   slug: university-of-amsterdam-sparql-query-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Amsterdam Finops
+  name: University of Amsterdam Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-amsterdam-finops
@@ -800,21 +819,21 @@ modified: '2026-08-19'
 name: University of Amsterdam
 nav: Providers
 network: true
-overview: 'University of Amsterdam publishes 122 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, A2a Registration API, access group management API, and 119 more. Tagged areas include University, Higher Education, Education, Public Research University, and Netherlands.
+overview: 'University of Amsterdam publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 122 APIs, including A2a API, A2a Registration API, access group management API, and 119 more. Tagged areas include University, Higher Education, Education, Public Research University, and Netherlands.
 
 
   The University of Amsterdam catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Amsterdam''s developer surface includes documentation, support, engineering blog, authentication, and 26 more developer resources.'
+  University of Amsterdam''s developer surface includes documentation, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: University Of Amsterdam Plans Pricing
+- name: University of Amsterdam Plans Pricing
   plan_count: 2
   slug: university-of-amsterdam-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: University Of Amsterdam Rate Limits
+  name: University of Amsterdam Rate Limits
   slug: university-of-amsterdam-rate-limits
 rules:
 - authorship: generated
@@ -831,9 +850,26 @@ rules:
   slug: university-of-amsterdam-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.65
+      facet: regulatory
+      mean: 18.4
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 39.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.58
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -841,12 +877,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 55.2
+    contract_quality: 56.9
     developer_ergonomics: 35.7
     discoverability: 76.8
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -855,7 +891,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 44.0
+  previous_composite: 45.6
   provenance:
     conformance: first-party
     contracts:
@@ -869,8 +905,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -878,11 +914,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-amsterdam/university-of-amsterdam-2026-08-17T083414.png
 security:
 - kind: authentication
-  name: University Of Amsterdam Authentication
+  name: University of Amsterdam Authentication
   slug: university-of-amsterdam-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: University Of Amsterdam Domain Security
+  name: University of Amsterdam Domain Security
   slug: university-of-amsterdam-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: university-of-amsterdam

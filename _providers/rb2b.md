@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Credit-metered Identification endpoints that convert anonymous web signals (IP addresses) into business identifiers — POST /ip_to_company, POST /ip_to_hem (hashed email, ranked by confidence) and POST
@@ -243,13 +247,43 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rb2b-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rb2b/terms/rb2b-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rb2b-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rb2b/privacy/rb2b-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rb2b-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rb2b/compliance/rb2b-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rb2b-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rb2b/eligibility/rb2b-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rb2b-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rb2b/ai-preferences/rb2b-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rb2b-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rb2b/data-license/rb2b-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rb2b-data-license.yml
 created: '2026-05-25'
 description: RB2B is a US-focused B2B website visitor identification platform that resolves anonymous web traffic into person-level leads — names, LinkedIn profiles, hashed and plaintext business emails, mobile ad IDs, and full business profiles — and pushes them to sales, marketing, and ad-tech systems. The product is delivered as a JavaScript pixel plus a knowledge- base and pipeline of 50+ destination integrations (Slack, Microsoft Teams, Salesforce, HubSpot, Clay, Zapier, Apollo, Customer.io, Demandbase, and others), with global company-level identification and US-only person- level resolution. RB2B operates a separate API Partner Program at api.rb2b.com/api/v1 that exposes credit-metered Identification endpoints (IP → Company, IP → HEM, IP → MAID) and Enrichment endpoints (HEM/Email → LinkedIn, HEM/Email → Business Profile, HEM/Email → MAID, LinkedIn → Hashed Emails, LinkedIn → Personal Email, LinkedIn → Mobile Phone, LinkedIn → Business Profile) for SaaS developers, GTM engineers,
   retailers, and ad-tech platforms that want to embed identity resolution into their own apps and identity graphs. A separate OEM Partner API at app.rb2b.com/api/v1 manages authorized domains and credit usage for partners embedding RB2B in their own products. RB2B publishes no OpenAPI; the only machine-readable description of its API is its own first-party MCP server, @rb2b/rb2b-apis-mcp, which exposes 19 tools over the same endpoints. The platform is SOC 2 Type 2 certified and CCPA compliant.
 finops:
 - has_sources: true
   method: derived
-  name: Rb2B Finops
+  name: RB2B Finops
   primary_unit: up to 5 domains
   service_category: ''
   slug: rb2b-finops
@@ -273,24 +307,35 @@ overview: 'RB2B is listed with 4 APIs on the [APIs.io](https://apis.io/) network
   The RB2B catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  RB2B''s developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, CLI, and 34 more developer resources.'
+  RB2B''s developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, CLI, and 40 more developer resources.'
 plans:
-- name: Rb2B Plans Pricing
+- name: RB2B Plans Pricing
   plan_count: 6
   slug: rb2b-plans-pricing
-- name: Rb2B Price Estimates
+- name: RB2B Price Estimates
   plan_count: 0
   slug: rb2b-price-estimates
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Rb2B Rate Limits
+  name: RB2B Rate Limits
   slug: rb2b-rate-limits
 score:
   band: strong
-  composite: 62.3
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 59.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.77
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 63.0
     catalog_earned_first_party: 20.0
     catalog_gap: 52.0
@@ -303,8 +348,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 55.3
-  previous_composite: 62.3
+    operational_transparency: 50.0
+  previous_composite: 60.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -320,9 +365,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -331,15 +376,15 @@ score:
 screenshot: https://apis.io/screenshots/rb2b/rb2b-2026-06-20T192625.png
 security:
 - kind: authentication
-  name: Rb2B Authentication
+  name: RB2B Authentication
   slug: rb2b-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rb2B Domain Security
+  name: RB2B Domain Security
   slug: rb2b-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Rb2B Trust Center
+  name: RB2B Trust Center
   slug: rb2b-trust-center
   summary_line: SOC 2 Type 2, CCPA, GDPR
 skill_count: 2

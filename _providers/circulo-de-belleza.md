@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -97,6 +101,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.circulodebelleza.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/circulo-de-belleza/terms/circulo-de-belleza-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/circulo-de-belleza-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/circulo-de-belleza/privacy/circulo-de-belleza-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/circulo-de-belleza-privacy-policy.yml
 created: '2026-07-17'
 description: 'Círculo de Belleza is an authorized distributor of professional beauty products in Mexico, operating an e-commerce storefront at circulodebelleza.com. It sells salon-quality hair care, hair color, nail, barbershop, and facial/spa supplies from 40+ professional brands (L''Oréal Professionnel, Olaplex, Wella, Schwarzkopf, Matrix, Alfaparf Milano) at professional pricing with no minimum purchase, same-day fulfillment, and nationwide Mexico delivery. The store is built on Shopify and exposes a native agent-commerce surface: a published llms.txt/agents.md, OpenID Connect and OAuth authorization-server discovery documents, and a Universal Commerce Protocol (UCP) MCP endpoint for agent-driven catalog search, cart, and buyer-approved checkout.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/circulo-de-belleza.png
@@ -112,18 +126,29 @@ network: true
 overview: 'Circulo de Belleza is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Beauty, Cosmetics, E-Commerce, and Retail.
 
 
-  Circulo de Belleza''s developer surface includes engineering blog, authentication, and 10 more developer resources.'
-random_paper: 3
+  Circulo de Belleza''s developer surface includes engineering blog, authentication, and 12 more developer resources.'
+random_paper: 11
 scopes:
-- name: Circulo De Belleza Scopes
+- name: Circulo de Belleza Scopes
   scope_count: 4
   slug: circulo-de-belleza-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
   composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 13.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.05
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,7 +156,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -152,9 +177,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +188,11 @@ score:
 screenshot: https://apis.io/screenshots/circulo-de-belleza/circulo-de-belleza-2026-08-07T163427.png
 security:
 - kind: authentication
-  name: Circulo De Belleza Authentication
+  name: Circulo de Belleza Authentication
   slug: circulo-de-belleza-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Circulo De Belleza Domain Security
+  name: Circulo de Belleza Domain Security
   slug: circulo-de-belleza-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: circulo-de-belleza

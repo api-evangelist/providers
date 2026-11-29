@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 asyncapis:
@@ -142,6 +146,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/govdash-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/govdash/terms/govdash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/govdash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/govdash/privacy/govdash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/govdash-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/govdash/compliance/govdash-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/govdash-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/govdash/eligibility/govdash-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/govdash-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/govdash/data-license/govdash-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/govdash-data-license.yml
 created: '2026-07-17'
 description: GovDash is an end-to-end AI platform for government contracting (GovCon), helping companies discover, capture, price, propose, and manage federal, state, local, and education contracts. Its product suite spans Discover (automated bid matching from SAM.gov, GSA eBuy, GovWin, PIEE, and SLED portals), Capture (a GovCon CRM and pipeline), Pricer, Proposal (compliant proposal generation), and Contract lifecycle management, unified by Dash, an AI agent that synthesizes data and executes workflows. GovDash is FedRAMP Ready / Moderate-equivalent, NIST SP 800-53 and DFARS 252.204-7012 aligned for CUI, and integrates with Salesforce, SharePoint, Okta/Google SSO, Slack, and Microsoft Office. It exposes outbound webhooks (Svix) for opportunity lifecycle events. Founded 2021 (YC W22); raised a $30M Series B in January 2026.
 finops:
@@ -164,17 +193,28 @@ overview: 'Govdash is profiled on the [APIs.io](https://apis.io/) network. Tagge
   The Govdash catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Govdash''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 16 more developer resources.'
+  Govdash''s developer surface includes documentation, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
 plans:
 - name: Govdash Plans Pricing
   plan_count: 3
   slug: govdash-plans-pricing
-random_paper: 4
+random_paper: 20
 score:
   band: developing
-  composite: 43.7
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 13.3
+      score: 27.3
+      weight: 0.15
+    base: 41.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.39
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 20
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -182,13 +222,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 43.7
+    operational_transparency: 16.7
+  previous_composite: 43.4
   provenance:
     conformance: first-party
   regulatory:
@@ -197,8 +237,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

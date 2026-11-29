@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -103,6 +107,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/bloom--wild-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloom--wild/terms/bloom--wild-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloom--wild-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloom--wild/privacy/bloom--wild-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bloom--wild-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bloom--wild/eligibility/bloom--wild-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloom--wild-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloom--wild/ai-preferences/bloom--wild-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloom--wild-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloom--wild/data-license/bloom--wild-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloom--wild-data-license.yml
 coverage:
   checked: '2026-08-07'
   detail: Bloom & Wild runs its own commerce platform but ships no developer product at all — no portal, no docs, no spec, and corporate/bulk gifting is quoted through a contact form and an account manager rather than an API; the live application backend at api.bloomandwild.com answers a JSON error envelope on every discovery path, including /openapi.json.
@@ -133,13 +162,24 @@ network: true
 overview: 'Bloom & Wild is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Flowers, and Gifting.
 
 
-  Bloom & Wild''s developer surface includes support, engineering blog, and 12 more developer resources.'
-random_paper: 3
+  Bloom & Wild''s developer surface includes support, engineering blog, and 17 more developer resources.'
+random_paper: 19
 score:
-  band: minimal
-  composite: 9.7
+  band: emerging
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 12.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.8
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,12 +187,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -161,7 +201,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 9.7
+  previous_composite: 12.8
   provenance:
     conformance: first-party
   regulatory:
@@ -170,8 +210,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,11 +220,11 @@ score:
 screenshot: https://apis.io/screenshots/bloom--wild/bloom--wild-2026-08-07T162636.png
 security:
 - kind: domain-security
-  name: Bloom  Wild Domain Security
+  name: Bloom & Wild Domain Security
   slug: bloom--wild-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bloom  Wild Vulnerability Disclosure
+  name: Bloom & Wild Vulnerability Disclosure
   slug: bloom--wild-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: bloom--wild

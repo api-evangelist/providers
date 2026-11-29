@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-06'
+  score: 70.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
-  name: Studiomeyer Io Agentic Access
-  operation_count: 18
+  name: studiomeyer-io Agentic Access
+  operation_count: 17
   slug: studiomeyer-io-agentic-access
-  summary_line: 18 operations · 7 acting
+  summary_line: 17 operations · 6 acting
 api_count: 2
 apis:
 - description: Stripe purchase status API (requires portal session).
@@ -66,6 +70,7 @@ apis:
   slug: studiomeyer-io-backfill-api
 - baseURL: https://studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Case Study API from studiomeyer-io — 1 operation(s) for case study.
   name: studiomeyer-io Case Study API
   slug: studiomeyer-io-case-study-api
@@ -81,6 +86,7 @@ apis:
   slug: studiomeyer-io-decide-api
 - baseURL: https://studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Docs API from studiomeyer-io — 1 operation(s) for docs.
   name: studiomeyer-io Docs API
   slug: studiomeyer-io-docs-api
@@ -106,11 +112,13 @@ apis:
   slug: studiomeyer-io-learn-api
 - baseURL: https://studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Memory API from studiomeyer-io — 1 operation(s) for memory.
   name: studiomeyer-io Memory API
   slug: studiomeyer-io-memory-api
 - baseURL: https://studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Portfolio API from studiomeyer-io — 1 operation(s) for portfolio.
   name: studiomeyer-io Portfolio API
   slug: studiomeyer-io-portfolio-api
@@ -126,21 +134,29 @@ apis:
   slug: studiomeyer-io-search-api
 - baseURL: https://studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Services API from studiomeyer-io — 1 operation(s) for services.
   name: studiomeyer-io Services API
   slug: studiomeyer-io-services-api
 - baseURL: https://memory.studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The StudioMeyer Memory REST API API from studiomeyer-io — 1 operation(s) for studiomeyer memory rest api.
   name: studiomeyer-io StudioMeyer Memory REST API
   slug: studiomeyer-io-studiomeyer-memory-rest-api-api
 - baseURL: https://studiomeyer.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Validate Webmcp API from studiomeyer-io — 1 operation(s) for validate webmcp.
   name: studiomeyer-io Validate Webmcp API
   slug: studiomeyer-io-validate-webmcp-api
-artifact_total: 35
+artifact_total: 38
 common:
+- group: agent
+  href: https://artifacts.apis.io/studiomeyer-io/mcp/studiomeyer-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/studiomeyer-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/studiomeyer-io/agentic-access/studiomeyer-io-agentic-access.yml
   title: ''
@@ -298,6 +314,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://studiomeyer.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/studiomeyer-io/terms/studiomeyer-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/studiomeyer-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/studiomeyer-io/privacy/studiomeyer-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/studiomeyer-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/studiomeyer-io/eligibility/studiomeyer-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/studiomeyer-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/studiomeyer-io/data-license/studiomeyer-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/studiomeyer-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -315,6 +351,14 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: StudioMeyer is an AI and web design studio based in Palma de Mallorca, offering custom‑built websites that are AI‑ready, MCP‑ready and manageable with your own AI under your control. They serve people, Google and AI agents, integrating AI solutions into web design, providing Stripe‑based payment integration, and exposing APIs such as /api/v1/openapi and /api/stripe/agent-openapi for developers to build on.
+finops:
+- has_sources: true
+  method: derived
+  name: studiomeyer-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: studiomeyer-io-finops
+  template: false
 image: https://studiomeyer.io/en/opengraph-image?48d1dcb2ee6d2902
 json_schemas:
 - name: Account
@@ -323,6 +367,12 @@ json_schemas:
 - name: DecisionInput
   property_count: 8
   slug: studiomeyer-io-decision-input
+- name: EntityInput
+  property_count: 7
+  slug: studiomeyer-io-entity-input
+- name: EntityResponse
+  property_count: 6
+  slug: studiomeyer-io-entity-response
 - name: JsonSchema
   property_count: 0
   slug: studiomeyer-io-json-schema
@@ -348,21 +398,21 @@ modified: '2026-10-29'
 name: studiomeyer-io
 nav: Providers
 network: true
-overview: 'studiomeyer-io publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Backfill API, Case Study API, and 15 more. Tagged areas include Company, Artificial Intelligence, Web Design, MCP, and Mallorca.
+overview: 'studiomeyer-io publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Backfill API, Case Study API, and 15 more. Tagged areas include Company, Artificial Intelligence, Web Design, MCP, and Mallorca.
 
 
   The studiomeyer-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  studiomeyer-io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  studiomeyer-io''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Studiomeyer Io Plans Pricing
+- name: studiomeyer-io Plans Pricing
   plan_count: 4
   slug: studiomeyer-io-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Studiomeyer Io Rate Limits
+  name: studiomeyer-io Rate Limits
   slug: studiomeyer-io-rate-limits
 rules:
 - authorship: generated
@@ -378,35 +428,52 @@ rules:
     warn: 3
   slug: studiomeyer-io-rules
 scopes:
-- name: Studiomeyer Io Scopes
+- name: studiomeyer-io Scopes
   scope_count: 1
   slug: studiomeyer-io-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 49.8
+  band: strong
+  composite: 64.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 57.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.05
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 74.8
+    artifact_dirs: 40
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 36.2
-    discoverability: 73.2
-    operational_transparency: 7.9
+    contract_quality: 66.4
+    developer_ergonomics: 58.8
+    discoverability: 85.0
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 60.4
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -415,32 +482,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 17
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9
 screenshot: https://apis.io/screenshots/studiomeyer-io/studiomeyer-io-2026-11-03T143945.png
 security:
 - kind: authentication
-  name: Studiomeyer Io Authentication
+  name: studiomeyer-io Authentication
   slug: studiomeyer-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Studiomeyer Io Domain Security
+  name: studiomeyer-io Domain Security
   slug: studiomeyer-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Studiomeyer Io Vulnerability Disclosure
+  name: studiomeyer-io Vulnerability Disclosure
   slug: studiomeyer-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

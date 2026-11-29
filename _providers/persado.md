@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A production remote Model Context Protocol server operated by Persado at https://api.persado.com/mcp. Discovered by probing the API host: the RFC 9728 protected-resource document names the resource ve'
@@ -138,6 +142,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.persado.com/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/persado/terms/persado-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/persado-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/persado/privacy/persado-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/persado-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/persado/eligibility/persado-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/persado-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/persado/data-license/persado-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/persado-data-license.yml
 created: '2026-07-17'
 description: Persado is an enterprise AI platform for regulated brands that generates, scores, and deploys compliant marketing and customer-communication language at scale, serving banking, credit cards, credit unions, fintech, insurance, and mortgage. Its products — Create, Optimize, and Automate — combine domain-specific language models with a multi-agent performance, brand, and compliance review, and deploy through native connectors for Salesforce Marketing Cloud, Adobe Campaign, Adobe Target, Braze, Responsys, and Optimizely. Persado runs a production remote Model Context Protocol server, the "Persado MCP Gateway", at https://api.persado.com/mcp, protected by OAuth 2.1 with PKCE, dynamic client registration, and an mcp:tools scope issued by a Keycloak realm on myaccount.persado.com. That agent surface is undocumented — Persado publishes no developer portal, API reference, OpenAPI, or pricing — and was found by probing the API host directly. Persado also ships a first-party Enterprise
   API Mobile SDK for iOS and Android, though neither build is installable from a public package registry. This profile was surfaced as a portfolio company of bain-capital-ventures and enriched by the API Evangelist pipeline.
@@ -154,12 +178,12 @@ network: true
 overview: 'Persado is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Artificial Intelligence, Generative AI, and Marketing.
 
 
-  Persado''s developer surface includes authentication, engineering blog, and 18 more developer resources.'
+  Persado''s developer surface includes authentication, engineering blog, and 22 more developer resources.'
 plans:
 - name: Persado Plans Pricing
   plan_count: 0
   slug: persado-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Persado Rate Limits
@@ -171,9 +195,20 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: emerging
-  composite: 24.2
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    base: 23.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.9
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -181,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 24.2
+    operational_transparency: 4.8
+  previous_composite: 25.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -200,9 +235,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.7
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The MCP server the BoltMCP Helm chart deploys into the customer's own Kubernetes cluster. Customers define their own servers and tools through the BoltMCP dashboard, so the tool surface is tenant-defi
@@ -166,22 +170,33 @@ overview: 'BoltMCP is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   BoltMCP''s developer surface includes documentation, getting-started guide, engineering blog, authentication, changelog, sandbox, and 15 more developer resources.'
 plans:
-- name: Boltmcp Plans Pricing
+- name: BoltMCP Plans Pricing
   plan_count: 0
   slug: boltmcp-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Boltmcp Rate Limits
+  name: BoltMCP Rate Limits
   slug: boltmcp-rate-limits
 scopes:
-- name: Boltmcp Scopes
+- name: BoltMCP Scopes
   scope_count: 1
   slug: boltmcp-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 22.8
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 21.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.08
   coverage:
     artifact_dirs: 21
     catalog_earned: 37.0
@@ -196,8 +211,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 68.3
-    operational_transparency: 18.4
-  previous_composite: 22.8
+    operational_transparency: 19.0
+  previous_composite: 22.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -207,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -218,11 +233,11 @@ score:
 screenshot: https://apis.io/screenshots/boltmcp/boltmcp-2026-10-11T102524.png
 security:
 - kind: authentication
-  name: Boltmcp Authentication
+  name: BoltMCP Authentication
   slug: boltmcp-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Boltmcp Domain Security
+  name: BoltMCP Domain Security
   slug: boltmcp-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

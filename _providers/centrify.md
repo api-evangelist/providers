@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 658
-  human_in_the_loop: 16
+- acting_count: 747
+  human_in_the_loop: 17
   name: Centrify Agentic Access
-  operation_count: 799
+  operation_count: 905
   slug: centrify-agentic-access
-  summary_line: 799 operations · 658 acting · 16 human-in-the-loop
+  summary_line: 905 operations · 747 acting · 17 human-in-the-loop
 api_count: 15
 apis:
 - description: REST API for the Centrify Identity Platform / Cloud Suite (PAS). Programmatic access to authentication profiles, users, directories, roles, sets, resources, secrets, privileged access requests, connec
@@ -175,7 +179,7 @@ apis:
   description: Manage workflows
   name: Centrify Workflow Management API
   slug: centrify-workflow-management-api
-artifact_total: 41
+artifact_total: 77
 common:
 - group: other
   href: https://artifacts.apis.io/centrify/capabilities/centrify-capability-edges.yml
@@ -345,6 +349,26 @@ common:
   title: ''
   type: Compliance
   url: https://trust.delinea.com/
+- group: commercial
+  href: https://artifacts.apis.io/centrify/terms/centrify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centrify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centrify/privacy/centrify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centrify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centrify/eligibility/centrify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centrify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centrify/data-license/centrify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centrify-data-license.yml
 created: '2026-07-17'
 description: Centrify is an identity and privileged access management (PAM) platform now delivered as part of Delinea (the company formed from the Centrify + Thycotic merger). The Centrify Identity Platform / Cloud Suite / Privileged Access Service secures access to applications, servers, network infrastructure, and privileged accounts with adaptive multi-factor authentication, single sign-on, least-privilege enforcement, session auditing, and analytics. The Centrify REST API exposes the full platform programmatically — authentication profiles, users and directories, roles and sets, resources and secrets, privileged access requests, connectors, webhooks, and audit/reporting — authenticated via OAuth2, bearer tokens, or MFA-aware session cookies. centrify.com now redirects to delinea.com and the developer documentation is served at developer.delinea.com.
 finops:
@@ -357,12 +381,117 @@ finops:
   template: true
 image: https://delinea.com/hubfs/Delinea/images/logos/delinea-logo.svg
 json_schemas:
+- name: AclGetCollectionAces
+  property_count: 4
+  slug: centrify-acl-get-collection-aces
+- name: AclGetDirAces
+  property_count: 4
+  slug: centrify-acl-get-dir-aces
+- name: AclGetFileAces
+  property_count: 4
+  slug: centrify-acl-get-file-aces
+- name: AclGetRowAces
+  property_count: 4
+  slug: centrify-acl-get-row-aces
+- name: AuthProfileGetProfileList
+  property_count: 4
+  slug: centrify-auth-profile-get-profile-list
 - name: CoreGetAdTopology
   property_count: 4
   slug: centrify-core-get-ad-topology
+- name: CoreGetDirectoryFileRolesAndRights
+  property_count: 4
+  slug: centrify-core-get-directory-file-roles-and-rights
+- name: CoreGetDirectoryRolesAndRights
+  property_count: 4
+  slug: centrify-core-get-directory-roles-and-rights
+- name: JobFlowDeleteJob
+  property_count: 4
+  slug: centrify-job-flow-delete-job
+- name: JobFlowEvent
+  property_count: 4
+  slug: centrify-job-flow-event
+- name: JobFlowGetJob
+  property_count: 4
+  slug: centrify-job-flow-get-job
+- name: JobFlowGetJobs
+  property_count: 4
+  slug: centrify-job-flow-get-jobs
+- name: JobFlowGetMyJobs
+  property_count: 4
+  slug: centrify-job-flow-get-my-jobs
+- name: JobFlowStartJob
+  property_count: 4
+  slug: centrify-job-flow-start-job
+- name: JsManageGetDashboardRolesAndRights
+  property_count: 4
+  slug: centrify-js-manage-get-dashboard-roles-and-rights
+- name: JsManageGetReportRolesAndRights
+  property_count: 4
+  slug: centrify-js-manage-get-report-roles-and-rights
+- name: LDAPDirectoryServiceGetCloudConnectors
+  property_count: 4
+  slug: centrify-ldapdirectory-service-get-cloud-connectors
+- name: LDAPDirectoryServiceGetLDAPDirectoryServiceUuidByName
+  property_count: 4
+  slug: centrify-ldapdirectory-service-get-ldapdirectory-service-uuid-by-name
+- name: LDAPDirectoryServiceGetMappableAttributeList
+  property_count: 4
+  slug: centrify-ldapdirectory-service-get-mappable-attribute-list
+- name: LDAPDirectoryServiceSetPropertyToAttributeMappings
+  property_count: 4
+  slug: centrify-ldapdirectory-service-set-property-to-attribute-mappings
+- name: LDAPDirectoryServiceTestUserLookup
+  property_count: 4
+  slug: centrify-ldapdirectory-service-test-user-lookup
+- name: MobilePasDeleteDevice
+  property_count: 4
+  slug: centrify-mobile-pas-delete-device
+- name: MobilePasDisableSSO
+  property_count: 4
+  slug: centrify-mobile-pas-disable-sso
+- name: MobilePasEnableSSO
+  property_count: 4
+  slug: centrify-mobile-pas-enable-sso
+- name: MobilePasLockClientApp
+  property_count: 4
+  slug: centrify-mobile-pas-lock-client-app
+- name: MobilePasPingDevice
+  property_count: 4
+  slug: centrify-mobile-pas-ping-device
+- name: MobilePasReapplyDevicePolicy
+  property_count: 4
+  slug: centrify-mobile-pas-reapply-device-policy
+- name: OAuth2Token
+  property_count: 4
+  slug: centrify-oauth2-token
+- name: ReportAddReports
+  property_count: 4
+  slug: centrify-report-add-reports
+- name: ReportCopyReport
+  property_count: 4
+  slug: centrify-report-copy-report
+- name: ReportGetDefaultReportCategories
+  property_count: 4
+  slug: centrify-report-get-default-report-categories
+- name: ReportGetReportCollectionPermissions
+  property_count: 4
+  slug: centrify-report-get-report-collection-permissions
+- name: ReportGetReportPermissions
+  property_count: 4
+  slug: centrify-report-get-report-permissions
+- name: ReportGetReports
+  property_count: 4
+  slug: centrify-report-get-reports
 - name: SaasManageGetApplication
   property_count: 4
   slug: centrify-saas-manage-get-application
+- name: SaasManageGetRoleMembers
+  property_count: 4
+  slug: centrify-saas-manage-get-role-members
+- name: SaasManageGetRole
+  property_count: 4
+  slug: centrify-saas-manage-get-role
 - name: ServerManageGetDiscoveryProfiles
   property_count: 4
   slug: centrify-server-manage-get-discovery-profiles
@@ -372,6 +501,9 @@ json_schemas:
 - name: UPRestGetResultantAppsForUser
   property_count: 4
   slug: centrify-uprest-get-resultant-apps-for-user
+- name: UserMgmtDirectoryServiceQuery
+  property_count: 4
+  slug: centrify-user-mgmt-directory-service-query
 - name: UserMgmtGetUserInfo
   property_count: 4
   slug: centrify-user-mgmt-get-user-info
@@ -385,18 +517,18 @@ modified: '2026-07-18'
 name: Centrify
 nav: Providers
 network: true
-overview: 'Centrify publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including APIs API, Application Management API, Authentication API, and 23 more. Tagged areas include Company, Identity, Privileged Access Management, Identity and Access Management, and Authentication.
+overview: 'Centrify publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including APIs API, Application Management API, Authentication API, and 23 more. Tagged areas include Company, Identity, Privileged Access Management, Identity and Access Management, and Authentication.
 
 
   The Centrify catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Centrify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 30 more developer resources.'
+  Centrify''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 34 more developer resources.'
 plans:
 - name: Centrify Plans Pricing
   plan_count: 0
   slug: centrify-plans-pricing
-random_paper: 4
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -412,28 +544,45 @@ rules:
   slug: centrify-rules
 score:
   band: strong
-  composite: 54.9
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 52.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 59.5
+    contract_quality: 64.8
     developer_ergonomics: 52.4
-    discoverability: 73.2
-    operational_transparency: 21.1
+    discoverability: 75.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.6
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -454,9 +603,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

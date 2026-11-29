@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -205,6 +209,21 @@ common:
   title: ''
   type: LinkedIn
   url: https://au.linkedin.com/company/gateway-bank-ltd
+- group: commercial
+  href: https://artifacts.apis.io/gateway-bank/terms/gateway-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gateway-bank-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gateway-bank/compliance/gateway-bank-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gateway-bank-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gateway-bank/eligibility/gateway-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gateway-bank-eligibility.yml
 created: '2026-07-20'
 description: Gateway Bank Ltd is a 100% customer-owned Australian mutual bank headquartered in Sydney, New South Wales. Founded in 1955 as Gateway Credit Union and rebranded to Gateway Bank in 2018, it is an APRA-regulated Authorised Deposit-taking Institution (ADI) serving more than 30,000 members with over one billion dollars in assets across transaction and savings accounts, home, personal and car loans, reverse and commercial mortgages, term deposits and Visa debit cards. As an active ADI, Gateway Bank is a designated data holder under Australia's Consumer Data Right (CDR / Open Banking) and implements the full Data Standards Body (DSB) Consumer Data Standards Banking API surface - a public, unauthenticated Product Reference Data (PRD) API plus the consumer-authorized Accounts, Balances, Transactions, Direct Debits, Scheduled Payments and Payees endpoints accessed through the CDR Accredited Data Recipient model. Its registered CDR public base URI is https://public.cdr-api.gatewaybank.com.au.
   As a small customer-owned mutual, Gateway Bank does not operate a broader self-serve first-party developer portal beyond these CDR obligations.
@@ -214,14 +233,14 @@ modified: '2026-07-21'
 name: Gateway Bank
 nav: Providers
 network: true
-overview: 'Gateway Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'Gateway Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The Gateway Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gateway Bank''s developer surface includes authentication, documentation, and 19 more developer resources.'
-random_paper: 11
+  Gateway Bank''s developer surface includes authentication, documentation, and 22 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -241,23 +260,34 @@ scopes:
   slug: gateway-bank-scopes
   summary_line: 5 scopes · authorizationCode
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 20.4
+      score: 40.2
+      weight: 0.15
+    base: 40.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.72
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 52.2
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -265,7 +295,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 36.1
+  previous_composite: 43.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -285,13 +315,14 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/gateway-bank/gateway-bank-2026-07-21T114722.png
 security:
 - kind: authentication

@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Backpow Com Agentic Access
+  name: BackPoW Agentic Access
   operation_count: 6
   slug: backpow-com-agentic-access
   summary_line: 6 operations
@@ -57,6 +61,7 @@ apis:
   slug: backpow-com-coin-oracle-api
 - baseURL: https://mcp.backpow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coins API from BackPoW — 1 operation(s) for coins.
   name: BackPoW Coins API
   slug: backpow-com-coins-api
@@ -72,6 +77,7 @@ apis:
   slug: backpow-com-hardware-api
 - baseURL: https://mcp.backpow.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The News API from BackPoW — 1 operation(s) for news.
   name: BackPoW News API
   slug: backpow-com-news-api
@@ -181,6 +187,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://backpow.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/backpow-com/terms/backpow-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backpow-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backpow-com/privacy/backpow-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backpow-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backpow-com/eligibility/backpow-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backpow-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/backpow-com/data-license/backpow-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backpow-com-data-license.yml
 created: '2026-11-02'
 description: BackPoW is a free, independent data site for Proof‑of‑Work mining. It tracks over 117 networks and 856 mining devices, providing real‑time cost‑of‑production, solo mining odds, hardware profitability, and solo pool information. All data is available via a public JSON API and an MCP server for AI assistants. Figures are refreshed daily and derived from live network difficulty and hardware benchmarks. The service is run by a single individual and offers no financial advice.
 image: https://backpow.com/og/home.png
@@ -193,21 +219,21 @@ modified: '2026-11-02'
 name: BackPoW
 nav: Providers
 network: true
-overview: 'BackPoW publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Coin Oracle API, Coins API, Cost Of Production API, and 3 more. Tagged areas include Cryptocurrency, Mining, Proof of Work, and Data.
+overview: 'BackPoW publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Coin Oracle API, Coins API, Cost Of Production API, and 3 more. Tagged areas include Cryptocurrency, Mining, Proof of Work, and Data.
 
 
   The BackPoW catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BackPoW''s developer surface includes API reference, getting-started guide, support, and 18 more developer resources.'
+  BackPoW''s developer surface includes API reference, getting-started guide, support, and 22 more developer resources.'
 plans:
-- name: Backpow Com Plans Pricing
+- name: BackPoW Plans Pricing
   plan_count: 0
   slug: backpow-com-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Backpow Com Rate Limits
+  name: BackPoW Rate Limits
   slug: backpow-com-rate-limits
 rules:
 - authorship: generated
@@ -223,29 +249,46 @@ rules:
     warn: 1
   slug: backpow-com-rules
 scopes:
-- name: Backpow Com Scopes
+- name: BackPoW Scopes
   scope_count: 0
   slug: backpow-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.0
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 35.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 46.3
-    developer_ergonomics: 25.5
-    discoverability: 56.7
+    contract_quality: 52.4
+    developer_ergonomics: 37.4
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 34.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -261,21 +304,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Backpow Com Authentication
+  name: BackPoW Authentication
   slug: backpow-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Backpow Com Domain Security
+  name: BackPoW Domain Security
   slug: backpow-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1

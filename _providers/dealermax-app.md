@@ -11,37 +11,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Dealermax App Agentic Access
+  name: DealerMAX Agentic Access
   operation_count: 7
   slug: dealermax-app-agentic-access
   summary_line: 7 operations
@@ -218,7 +222,7 @@ overview: 'DealerMAX publishes 1 API contract indexed on the [APIs.io](https://a
 
 
   DealerMAX''s developer surface includes changelog, getting-started guide, API reference, authentication, and 23 more developer resources.'
-random_paper: 17
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 113
@@ -234,21 +238,34 @@ rules:
   slug: dealermax-app-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 44.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.2
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 66.9
+    contract_quality: 74.8
     developer_ergonomics: 31.0
-    discoverability: 58.9
-    operational_transparency: 47.4
+    discoverability: 83.9
+    operational_transparency: 42.9
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,23 +281,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Dealermax App Authentication
+  name: DealerMAX Authentication
   slug: dealermax-app-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Dealermax App Domain Security
+  name: DealerMAX Domain Security
   slug: dealermax-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dealermax App Vulnerability Disclosure
+  name: DealerMAX Vulnerability Disclosure
   slug: dealermax-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dealermax-app

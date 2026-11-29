@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.7
-  scored_at: '2026-11-06'
+  score: 50.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
-  name: Methodfi Agentic Access
+  name: Method Financial Agentic Access
   operation_count: 146
   slug: methodfi-agentic-access
   summary_line: 146 operations · 60 acting
@@ -619,6 +623,7 @@ apis:
   slug: methodfi-ping-api
 - baseURL: https://production.methodfi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public key discovery endpoints for Message-Level Encryption.
   name: MethodFi Public Keys API
   phrasing_intents:
@@ -1306,12 +1311,27 @@ common:
   title: ''
   type: FinOps
   url: finops/methodfi-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/methodfi/terms/methodfi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/methodfi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/methodfi/privacy/methodfi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/methodfi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/methodfi/eligibility/methodfi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/methodfi-eligibility.yml
 created: '2026-07-17'
 description: Method (Method Financial) is the infrastructure layer for consumer liability data and payments. Its API lets developers create entities, verify identity, and use Connect to discover a user's complete liability picture across 15,000+ institutions (credit cards, auto loans, student loans, mortgages, personal loans) without credential sharing, then normalize that data and move money via ACH to pay down those liabilities. Additional products include credit scores, card-brand enrichment, financial attributes, transactions, updates/subscriptions for monitoring, reports, and embeddable UI (Opal/Elements). Method powers lending, personal finance management, and commerce/card-linking use cases.
 finops:
 - has_sources: true
   method: generated
-  name: Methodfi Finops
+  name: Method Financial Finops
   primary_unit: ''
   service_category: Financial Services
   slug: methodfi-finops
@@ -1650,21 +1670,21 @@ modified: '2026-10-06'
 name: Method Financial
 nav: Providers
 network: true
-overview: 'Method Financial publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including MethodFi Account Attributes API, MethodFi Account Balances API, MethodFi Account Card Brands API, and 41 more. Tagged areas include Company, Fintech, Liability Data, Payments, and Lending.
+overview: 'Method Financial publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including MethodFi Account Attributes API, MethodFi Account Balances API, MethodFi Account Card Brands API, and 41 more. Tagged areas include Company, Fintech, Liability Data, Payments, and Lending.
 
 
   The Method Financial catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Method Financial''s developer surface includes engineering blog, authentication, sandbox, changelog, documentation, API reference, getting-started guide, and 45 more developer resources.'
+  Method Financial''s developer surface includes engineering blog, authentication, sandbox, changelog, documentation, API reference, getting-started guide, and 48 more developer resources.'
 plans:
-- name: Methodfi Plans Pricing
+- name: Method Financial Plans Pricing
   plan_count: 2
   slug: methodfi-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 6
-  name: Methodfi Rate Limits
+  name: Method Financial Rate Limits
   slug: methodfi-rate-limits
 rules:
 - authorship: generated
@@ -1681,23 +1701,40 @@ rules:
   slug: methodfi-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 65.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.53
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 46
     catalog_earned: 76.8
     catalog_earned_first_party: 12.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 75.9
+    contract_quality: 76.1
     developer_ergonomics: 75.6
-    discoverability: 76.7
-    operational_transparency: 81.6
-  previous_composite: 69.5
+    discoverability: 78.3
+    operational_transparency: 76.2
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1713,9 +1750,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1723,15 +1760,15 @@ score:
 screenshot: https://apis.io/screenshots/methodfi/methodfi-2026-08-07T172708.png
 security:
 - kind: authentication
-  name: Methodfi Authentication
+  name: Method Financial Authentication
   slug: methodfi-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Methodfi Domain Security
+  name: Method Financial Domain Security
   slug: methodfi-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: trust-center
-  name: Methodfi Trust Center
+  name: Method Financial Trust Center
   slug: methodfi-trust-center
   summary_line: SOC 2, PCI DSS
 skill_count: 4

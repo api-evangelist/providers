@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -332,6 +336,11 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/tufin-ticket-schema.json
+- group: other
+  href: https://artifacts.apis.io/tufin/privacy/tufin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tufin-privacy-policy.yml
 created: '2025'
 description: Tufin provides security policy orchestration solutions for managing network security policies across hybrid cloud environments, including firewalls, SDN, and cloud security controls. The Tufin Orchestration Suite (TOS) includes SecureTrack for network topology and policy analysis, SecureChange for automated policy change workflows, SecureApp for application-centric policy management, and SecureCloud for cloud-native security posture management. Tufin offers comprehensive REST APIs and GraphQL APIs for integrating with ITSM, SIEM, and other security tools.
 examples:
@@ -429,18 +438,18 @@ modified: '2026-05-19'
 name: Tufin
 nav: Providers
 network: true
-overview: 'Tufin publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compliance API, Devices API, Objects API, and 11 more. Tagged areas include Cloud Security, Compliance, Firewall Management, Network Security, and Network Topology.
+overview: 'Tufin publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Compliance API, Devices API, Objects API, and 11 more. Tagged areas include Cloud Security, Compliance, Firewall Management, Network Security, and Network Topology.
 
 
   The Tufin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tufin''s developer surface includes authentication, developer portal, support, documentation, engineering blog, getting-started guide, signup flow, and 26 more developer resources.'
+  Tufin''s developer surface includes authentication, developer portal, support, documentation, engineering blog, getting-started guide, signup flow, and 27 more developer resources.'
 plans:
 - name: Tufin Plans Pricing
   plan_count: 3
   slug: tufin-plans-pricing
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Tufin Rate Limits
@@ -471,9 +480,26 @@ rules:
   slug: tufin-securetrack-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.04
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 65.0
     catalog_earned_first_party: 12.0
     catalog_gap: 50.0
@@ -481,13 +507,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 49.9
+    contract_quality: 56.4
     developer_ergonomics: 69.0
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 47.8
+    discoverability: 66.1
+    operational_transparency: 9.5
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     contracts:
@@ -500,9 +526,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

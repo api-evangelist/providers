@@ -14,36 +14,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 47
   human_in_the_loop: 0
-  name: Microsoft Azure Devops Agentic Access
+  name: Azure DevOps Agentic Access
   operation_count: 105
   slug: microsoft-azure-devops-agentic-access
   summary_line: 105 operations · 47 acting
@@ -757,7 +762,7 @@ arazzos:
 - description: Create a work item, transition its state, and append a comment in one flow.
   name: Azure DevOps Create, Update, and Comment on a Work Item
   slug: microsoft-azure-devops-work-item-create-update-comment-workflow
-artifact_total: 250
+artifact_total: 304
 asyncapis:
 - description: AsyncAPI specification for Azure DevOps Service Hooks (webhooks and event subscriptions). Azure DevOps delivers event notifications via HTTP POST requests to subscriber endpoints when events occur suc
   name: Azure DevOps Service Hooks AsyncAPI
@@ -914,6 +919,118 @@ collections:
   name: Azure DevOps Artifacts Attachments Work Items API
   slug: open-microsoft-azure-devops-work-items-api
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/rules/microsoft-azure-devops-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-devops-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/rules/microsoft-azure-devops-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-devops-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/rules/microsoft-azure-devops-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-devops-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/rules/microsoft-azure-devops-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-devops-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/json-ld/microsoft-azure-devops-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-azure-devops-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/vocabulary/microsoft-azure-devops-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-azure-devops-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-devops/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/data-model/microsoft-azure-devops-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-azure-devops-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-devops/cli/microsoft-azure-devops-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-devops-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/conventions/microsoft-azure-devops-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-azure-devops-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/azure/devops/integrate/concepts/rest-api-versioning?view=azure-devops
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/lifecycle/microsoft-azure-devops-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-devops-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/errors/microsoft-azure-devops-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-azure-devops-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-devops/conformance/microsoft-azure-devops-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-azure-devops-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-devops/overlays/microsoft-azure-devops-attachments-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-azure-devops-attachments-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-devops/llms/microsoft-azure-devops-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-azure-devops-llms.txt
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-devops/mcp/microsoft-azure-devops-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/microsoft-azure-devops-tool-crosswalk.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-devops/hosts/microsoft-azure-devops-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-azure-devops-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-devops/vendors/microsoft-azure-devops-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-azure-devops-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-devops/packages/microsoft-azure-devops-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-azure-devops-packages.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-devops/security/microsoft-azure-devops-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-azure-devops-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-azure-devops/finops/microsoft-azure-devops-finops.yml
   title: ''
@@ -967,10 +1084,6 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/microsoft/azure-devops-go-api
-- group: build
-  title: ''
-  type: SDKs
-  url: https://github.com/microsoft/azure-devops-java-api
 - group: docs
   href: https://artifacts.apis.io/microsoft-azure-devops/openapi/_original/microsoft-azure-devops-work-items-openapi.yml
   title: ''
@@ -1252,70 +1365,95 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/microsoft/azure-devops-mcp
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-devops/terms/microsoft-azure-devops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-devops-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-devops/privacy/microsoft-azure-devops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-azure-devops-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-devops/deprecation/microsoft-azure-devops-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-azure-devops-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-devops/compliance/microsoft-azure-devops-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-devops-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-devops/data-license/microsoft-azure-devops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-devops-data-license.yml
 created: '2024-01-01'
 description: Azure DevOps provides developer services for support teams to plan work, collaborate on code development, and build and deploy applications.
 examples:
 - key_count: 6
-  name: Microsoft Azure Devops Builds Queue Example
+  name: Azure DevOps Builds Queue Example
   slug: microsoft-azure-devops-builds-queue-example
 - key_count: 6
-  name: Microsoft Azure Devops Feeds Create Example
+  name: Azure DevOps Feeds Create Example
   slug: microsoft-azure-devops-feeds-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Notifications Sendtest Example
+  name: Azure DevOps Notifications Sendtest Example
   slug: microsoft-azure-devops-notifications-sendtest-example
 - key_count: 6
-  name: Microsoft Azure Devops Pages Createorupdate Example
+  name: Azure DevOps Pages Createorupdate Example
   slug: microsoft-azure-devops-pages-createorupdate-example
 - key_count: 6
-  name: Microsoft Azure Devops Pipelines Create Example
+  name: Azure DevOps Pipelines Create Example
   slug: microsoft-azure-devops-pipelines-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Pullrequests Addcomment Example
+  name: Azure DevOps Pullrequests Addcomment Example
   slug: microsoft-azure-devops-pullrequests-addcomment-example
 - key_count: 6
-  name: Microsoft Azure Devops Pullrequests Create Example
+  name: Azure DevOps Pullrequests Create Example
   slug: microsoft-azure-devops-pullrequests-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Releases Create Example
+  name: Azure DevOps Releases Create Example
   slug: microsoft-azure-devops-releases-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Runs Run Example
+  name: Azure DevOps Runs Run Example
   slug: microsoft-azure-devops-runs-run-example
 - key_count: 6
-  name: Microsoft Azure Devops Subscriptions Create Example
+  name: Azure DevOps Subscriptions Create Example
   slug: microsoft-azure-devops-subscriptions-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Testcases Add Example
+  name: Azure DevOps Testcases Add Example
   slug: microsoft-azure-devops-testcases-add-example
 - key_count: 6
-  name: Microsoft Azure Devops Testplans Create Example
+  name: Azure DevOps Testplans Create Example
   slug: microsoft-azure-devops-testplans-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Testsuites Create Example
+  name: Azure DevOps Testsuites Create Example
   slug: microsoft-azure-devops-testsuites-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Wikis Create Example
+  name: Azure DevOps Wikis Create Example
   slug: microsoft-azure-devops-wikis-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Wikis Update Example
+  name: Azure DevOps Wikis Update Example
   slug: microsoft-azure-devops-wikis-update-example
 - key_count: 6
-  name: Microsoft Azure Devops Workitems Addcomment Example
+  name: Azure DevOps Workitems Addcomment Example
   slug: microsoft-azure-devops-workitems-addcomment-example
 - key_count: 6
-  name: Microsoft Azure Devops Workitems Create Example
+  name: Azure DevOps Workitems Create Example
   slug: microsoft-azure-devops-workitems-create-example
 - key_count: 6
-  name: Microsoft Azure Devops Workitems Querybywiql Example
+  name: Azure DevOps Workitems Querybywiql Example
   slug: microsoft-azure-devops-workitems-querybywiql-example
 - key_count: 6
-  name: Microsoft Azure Devops Workitems Update Example
+  name: Azure DevOps Workitems Update Example
   slug: microsoft-azure-devops-workitems-update-example
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Devops Finops
+  name: Azure DevOps Finops
   primary_unit: parallel job
   service_category: ''
   slug: microsoft-azure-devops-finops
@@ -1336,7 +1474,25 @@ json_schemas:
   slug: microsoft-azure-devops-artifact
 - name: AttachmentReference
   property_count: 2
+  slug: microsoft-azure-devops-attachment-reference
+- name: AttachmentReference
+  property_count: 2
   slug: microsoft-azure-devops-attachmentreference
+- name: BuildArtifact
+  property_count: 4
+  slug: microsoft-azure-devops-build-artifact
+- name: BuildDefinitionCreateRequest
+  property_count: 8
+  slug: microsoft-azure-devops-build-definition-create-request
+- name: BuildDefinition
+  property_count: 17
+  slug: microsoft-azure-devops-build-definition
+- name: BuildLog
+  property_count: 6
+  slug: microsoft-azure-devops-build-log
+- name: BuildQueueRequest
+  property_count: 7
+  slug: microsoft-azure-devops-build-queue-request
 - name: Build
   property_count: 22
   slug: microsoft-azure-devops-build
@@ -1375,19 +1531,34 @@ json_schemas:
   slug: microsoft-azure-devops-consumeraction
 - name: CreatePipelineParameters
   property_count: 3
+  slug: microsoft-azure-devops-create-pipeline-parameters
+- name: CreatePipelineRequest
+  property_count: 3
+  slug: microsoft-azure-devops-create-pipeline-request
+- name: CreatePipelineParameters
+  property_count: 3
   slug: microsoft-azure-devops-createpipelineparameters
 - name: Deployment
   property_count: 21
   slug: microsoft-azure-devops-deployment
 - name: EventType
   property_count: 6
+  slug: microsoft-azure-devops-event-type
+- name: EventType
+  property_count: 6
   slug: microsoft-azure-devops-eventtype
 - name: EventTypeReference
   property_count: 2
   slug: microsoft-azure-devops-eventtypereference
+- name: FeedCreateRequest
+  property_count: 6
+  slug: microsoft-azure-devops-feed-create-request
 - name: Feed
   property_count: 13
   slug: microsoft-azure-devops-feed
+- name: FeedUpdateRequest
+  property_count: 6
+  slug: microsoft-azure-devops-feed-update-request
 - name: FeedCreateRequest
   property_count: 6
   slug: microsoft-azure-devops-feedcreaterequest
@@ -1397,6 +1568,36 @@ json_schemas:
 - name: FeedView
   property_count: 5
   slug: microsoft-azure-devops-feedview
+- name: GitCommitRef
+  property_count: 9
+  slug: microsoft-azure-devops-git-commit-ref
+- name: GitItem
+  property_count: 10
+  slug: microsoft-azure-devops-git-item
+- name: GitPullRequestCommentThreadCreateRequest
+  property_count: 3
+  slug: microsoft-azure-devops-git-pull-request-comment-thread-create-request
+- name: GitPullRequestCommentThread
+  property_count: 9
+  slug: microsoft-azure-devops-git-pull-request-comment-thread
+- name: GitPullRequestCreateRequest
+  property_count: 8
+  slug: microsoft-azure-devops-git-pull-request-create-request
+- name: GitPullRequest
+  property_count: 23
+  slug: microsoft-azure-devops-git-pull-request
+- name: GitPushCreateRequest
+  property_count: 2
+  slug: microsoft-azure-devops-git-push-create-request
+- name: GitPush
+  property_count: 7
+  slug: microsoft-azure-devops-git-push
+- name: GitRef
+  property_count: 5
+  slug: microsoft-azure-devops-git-ref
+- name: GitRepository
+  property_count: 13
+  slug: microsoft-azure-devops-git-repository
 - name: GitCommitRef
   property_count: 9
   slug: microsoft-azure-devops-gitcommitref
@@ -1435,6 +1636,9 @@ json_schemas:
   slug: microsoft-azure-devops-gituserdate
 - name: IdentityRef
   property_count: 6
+  slug: microsoft-azure-devops-identity-ref
+- name: IdentityRef
+  property_count: 6
   slug: microsoft-azure-devops-identityref
 - name: IdentityRefWithVote
   property_count: 5
@@ -1444,7 +1648,13 @@ json_schemas:
   slug: microsoft-azure-devops-inputdescriptor
 - name: JsonPatchOperation
   property_count: 4
+  slug: microsoft-azure-devops-json-patch-operation
+- name: JsonPatchOperation
+  property_count: 4
   slug: microsoft-azure-devops-jsonpatchoperation
+- name: NotificationResult
+  property_count: 7
+  slug: microsoft-azure-devops-notification-result
 - name: NotificationResult
   property_count: 7
   slug: microsoft-azure-devops-notificationresult
@@ -1454,6 +1664,12 @@ json_schemas:
 - name: PackageVersion
   property_count: 11
   slug: microsoft-azure-devops-packageversion
+- name: Pipeline_2
+  property_count: 7
+  slug: microsoft-azure-devops-pipeline-2
+- name: PipelineRun
+  property_count: 10
+  slug: microsoft-azure-devops-pipeline-run
 - name: Pipeline
   property_count: 7
   slug: microsoft-azure-devops-pipeline
@@ -1463,6 +1679,12 @@ json_schemas:
 - name: Publisher
   property_count: 6
   slug: microsoft-azure-devops-publisher
+- name: ReleaseCreateRequest
+  property_count: 7
+  slug: microsoft-azure-devops-release-create-request
+- name: ReleaseDefinition
+  property_count: 18
+  slug: microsoft-azure-devops-release-definition
 - name: Release
   property_count: 20
   slug: microsoft-azure-devops-release
@@ -1484,12 +1706,21 @@ json_schemas:
 - name: ReleaseEnvironment
   property_count: 14
   slug: microsoft-azure-devops-releaseenvironment
+- name: RunPipelineParameters
+  property_count: 4
+  slug: microsoft-azure-devops-run-pipeline-parameters
+- name: RunPipelineRequest
+  property_count: 4
+  slug: microsoft-azure-devops-run-pipeline-request
 - name: Run
   property_count: 12
   slug: microsoft-azure-devops-run
 - name: RunPipelineParameters
   property_count: 4
   slug: microsoft-azure-devops-runpipelineparameters
+- name: SubscriptionCreateRequest
+  property_count: 7
+  slug: microsoft-azure-devops-subscription-create-request
 - name: Subscription
   property_count: 15
   slug: microsoft-azure-devops-subscription
@@ -1499,6 +1730,24 @@ json_schemas:
 - name: TeamProjectReference
   property_count: 7
   slug: microsoft-azure-devops-teamprojectreference
+- name: TestCase
+  property_count: 4
+  slug: microsoft-azure-devops-test-case
+- name: TestPlanCreateParams
+  property_count: 9
+  slug: microsoft-azure-devops-test-plan-create-params
+- name: TestPlan
+  property_count: 19
+  slug: microsoft-azure-devops-test-plan
+- name: TestPlanUpdateParams
+  property_count: 11
+  slug: microsoft-azure-devops-test-plan-update-params
+- name: TestSuiteCreateParams
+  property_count: 6
+  slug: microsoft-azure-devops-test-suite-create-params
+- name: TestSuite
+  property_count: 17
+  slug: microsoft-azure-devops-test-suite
 - name: TestCase
   property_count: 4
   slug: microsoft-azure-devops-testcase
@@ -1531,6 +1780,18 @@ json_schemas:
   slug: microsoft-azure-devops-upstreamsource
 - name: WikiCreateParametersV2
   property_count: 6
+  slug: microsoft-azure-devops-wiki-create-parameters-v2
+- name: WikiPage
+  property_count: 11
+  slug: microsoft-azure-devops-wiki-page
+- name: WikiUpdateParameters
+  property_count: 1
+  slug: microsoft-azure-devops-wiki-update-parameters
+- name: WikiV2
+  property_count: 10
+  slug: microsoft-azure-devops-wiki-v2
+- name: WikiCreateParametersV2
+  property_count: 6
   slug: microsoft-azure-devops-wikicreateparametersv2
 - name: WikiPage
   property_count: 11
@@ -1541,6 +1802,24 @@ json_schemas:
 - name: WikiV2
   property_count: 10
   slug: microsoft-azure-devops-wikiv2
+- name: WiqlResult
+  property_count: 4
+  slug: microsoft-azure-devops-wiql-result
+- name: WorkItemComment
+  property_count: 9
+  slug: microsoft-azure-devops-work-item-comment
+- name: WorkItemField
+  property_count: 12
+  slug: microsoft-azure-devops-work-item-field
+- name: WorkItemQueryResult
+  property_count: 5
+  slug: microsoft-azure-devops-work-item-query-result
+- name: WorkItem
+  property_count: 6
+  slug: microsoft-azure-devops-work-item
+- name: WorkItemType
+  property_count: 12
+  slug: microsoft-azure-devops-work-item-type
 - name: WorkItem
   property_count: 6
   slug: microsoft-azure-devops-workitem
@@ -1563,7 +1842,7 @@ json_schemas:
   property_count: 8
   slug: microsoft-azure-devops-workitemtypefieldinstance
 json_structures:
-- name: Microsoft Azure Devops Structure
+- name: Azure DevOps Structure
   property_count: 0
   slug: microsoft-azure-devops-structure
 jsonld:
@@ -1571,6 +1850,10 @@ jsonld:
   name: Azure Devops Context
   property_count: 15
   slug: azure-devops-context
+- class_count: 84
+  name: Microsoft Azure Devops Context
+  property_count: 290
+  slug: microsoft-azure-devops-context
 layout: provider
 mcp_servers:
 - description: ''
@@ -1580,24 +1863,24 @@ modified: '2026-05-19'
 name: Azure DevOps
 nav: Providers
 network: true
-overview: 'Azure DevOps publishes 67 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Build Artifacts API, Build Definitions API, and 64 more. Tagged areas include Agile, CI/CD, Developer Tools, DevOps, and Project Management.
+overview: 'Azure DevOps publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 67 APIs, including Attachments API, Build Artifacts API, Build Definitions API, and 64 more. Tagged areas include Agile, CI/CD, Developer Tools, DevOps, and Project Management.
 
 
-  The Azure DevOps catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
+  The Azure DevOps catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  Azure DevOps'' developer surface includes API reference, authentication, developer portal, documentation, getting-started guide, support, engineering blog, and 69 more developer resources.'
+  Azure DevOps'' developer surface includes CLI, API reference, authentication, developer portal, documentation, getting-started guide, support, and 96 more developer resources.'
 plans:
-- name: Microsoft Azure Devops Plans Pricing
+- name: Azure DevOps Plans Pricing
   plan_count: 7
   slug: microsoft-azure-devops-plans-pricing
-- name: Microsoft Azure Devops Price Estimates
+- name: Azure DevOps Price Estimates
   plan_count: 0
   slug: microsoft-azure-devops-price-estimates
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 4
-  name: Microsoft Azure Devops Rate Limits
+  name: Azure DevOps Rate Limits
   slug: microsoft-azure-devops-rate-limits
 rules:
 - authorship: generated
@@ -1624,6 +1907,18 @@ rules:
     warn: 4
   slug: microsoft-azure-devops-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 120
+  extends:
+  - spectral:oas
+  name: Azure DevOps API Rules
+  rule_count: 79
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 4
+    warn: 20
+  slug: microsoft-azure-devops-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -1636,47 +1931,72 @@ rules:
     warn: 6
   slug: microsoft-azure-devops-spectral-rules
 scopes:
-- name: Microsoft Azure Devops Scopes
+- name: Azure DevOps Scopes
   scope_count: 4
   slug: microsoft-azure-devops-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 76.8
+  composite: 82.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -0.12
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 76.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.06
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 79.0
+    artifact_dirs: 48
+    catalog_earned: 82.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 36.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 71.5
-    developer_ergonomics: 82.1
-    discoverability: 68.3
-    operational_transparency: 76.3
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 75.7
+    developer_ergonomics: 83.9
+    discoverability: 66.7
+    operational_transparency: 83.3
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 76.8
+  previous_composite: 82.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 35
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1684,17 +2004,31 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-azure-devops/microsoft-azure-devops-2026-06-20T185413.png
 security:
 - kind: authentication
-  name: Microsoft Azure Devops Authentication
+  name: Azure DevOps Authentication
   slug: microsoft-azure-devops-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Microsoft Azure Devops Domain Security
+  name: Azure DevOps Domain Security
   slug: microsoft-azure-devops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Azure Devops Vulnerability Disclosure
+  name: Azure DevOps Vulnerability Disclosure
   slug: microsoft-azure-devops-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Azure DevOps Trust Center
+  slug: microsoft-azure-devops-trust-center
+  summary_line: GDPR
+skill_count: 4
+skills:
+- name: manage-work-items
+  slug: microsoft-azure-devops-manage-work-items
+- name: queue-build
+  slug: microsoft-azure-devops-queue-build
+- name: review-pull-request
+  slug: microsoft-azure-devops-review-pull-request
+- name: run-pipeline
+  slug: microsoft-azure-devops-run-pipeline
 slug: microsoft-azure-devops
 tags:
 - Agile

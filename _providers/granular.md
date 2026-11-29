@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Granular Agentic Access
+  name: Granular (Corteva Agriscience) Agentic Access
   operation_count: 7
   slug: granular-agentic-access
   summary_line: 7 operations
@@ -191,7 +195,7 @@ description: Granular is a farm management platform now part of Corteva Agriscie
 finops:
 - has_sources: false
   method: generated
-  name: Granular Finops
+  name: Granular (Corteva Agriscience) Finops
   primary_unit: request
   service_category: API
   slug: granular-finops
@@ -210,7 +214,7 @@ modified: '2026-10-06'
 name: Granular (Corteva Agriscience)
 nav: Providers
 network: true
-overview: 'Granular (Corteva Agriscience) publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activities API, Crops API, Farms API, and 3 more. Tagged areas include Agriculture, Farm Management, Finance, Crop Planning, and Agronomy.
+overview: 'Granular (Corteva Agriscience) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Activities API, Crops API, Farms API, and 3 more. Tagged areas include Agriculture, Farm Management, Finance, Crop Planning, and Agronomy.
 
 
   The Granular (Corteva Agriscience) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -218,13 +222,13 @@ overview: 'Granular (Corteva Agriscience) publishes 6 API contracts indexed on t
 
   Granular (Corteva Agriscience)''s developer surface includes engineering blog, authentication, support, developer portal, and 11 more developer resources.'
 plans:
-- name: Granular Plans Pricing
+- name: Granular (Corteva Agriscience) Plans Pricing
   plan_count: 0
   slug: granular-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Granular Rate Limits
+  name: Granular (Corteva Agriscience) Rate Limits
   slug: granular-rate-limits
 rules:
 - authorship: generated
@@ -239,15 +243,26 @@ rules:
     warn: 3
   slug: granular-jsonschema-spectral-rules
 scopes:
-- name: Granular Scopes
+- name: Granular (Corteva Agriscience) Scopes
   scope_count: 2
   slug: granular-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.6
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 30.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.46
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
@@ -257,11 +272,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 28.0
-    contract_quality: 54.4
+    contract_quality: 61.2
     developer_ergonomics: 28.6
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 30.6
+  previous_composite: 31.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -275,9 +290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,11 +301,11 @@ score:
 screenshot: https://apis.io/screenshots/granular/granular-2026-06-20T182321.png
 security:
 - kind: authentication
-  name: Granular Authentication
+  name: Granular (Corteva Agriscience) Authentication
   slug: granular-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Granular Domain Security
+  name: Granular (Corteva Agriscience) Domain Security
   slug: granular-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: granular

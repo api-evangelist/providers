@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -171,6 +175,11 @@ collections:
   name: Rakuten Web Services API
   slug: open-rakuten
 common:
+- group: other
+  href: https://artifacts.apis.io/rakuten/capabilities/rakuten-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rakuten-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/rakuten/plans/rakuten-plans-pricing.yml
   title: ''
@@ -277,18 +286,18 @@ modified: '2026-05-23'
 name: Rakuten
 nav: Providers
 network: true
-overview: 'Rakuten publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ichibagt API, Ichibams API, Ichibaranking API, and 30 more. Tagged areas include E-Commerce, Travel, Books, Recipes, and Golf.
+overview: 'Rakuten publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Ichibagt API, Ichibams API, Ichibaranking API, and 30 more. Tagged areas include E-Commerce, Travel, Books, Recipes, and Golf.
 
 
   The Rakuten catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rakuten''s developer surface includes authentication, documentation, signup flow, product news, GitHub presence, and 16 more developer resources.'
+  Rakuten''s developer surface includes authentication, documentation, signup flow, product news, GitHub presence, and 17 more developer resources.'
 plans:
 - name: Rakuten Plans Pricing
   plan_count: 1
   slug: rakuten-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Rakuten Rate Limits
@@ -308,9 +317,20 @@ rules:
   slug: rakuten-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.31
+      facet: regulatory
+      mean: 20.4
+      score: 5.0
+      weight: 0.15
+    base: 32.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.85
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -318,12 +338,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 31.0
-    discoverability: 67.0
-    operational_transparency: 10.5
+    discoverability: 67.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +351,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 29.8
+  previous_composite: 29.9
   provenance:
     agentic_access: derived
     contracts:
@@ -344,9 +364,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

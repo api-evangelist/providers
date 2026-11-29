@@ -17,32 +17,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://api.measurabl.com/core/v0
@@ -356,6 +361,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/measurabl/privacy/measurabl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/measurabl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/measurabl/compliance/measurabl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/measurabl-compliance.yml
 created: '2026-08-01'
 description: 'Measurabl is an ESG (environmental, social and governance) data and sustainability management platform for commercial real estate, used by owners, investors, asset managers and capital-markets participants to measure, manage, report and act on building performance data. The platform covers utility and waste data collection, carbon accounting, green building certifications and ratings, local performance ordinance compliance, CRREM transition-risk analysis, and portfolio and fund-level ESG reporting. Measurabl exposes this through a REST API surface documented in Swagger UI at api.measurabl.com: a Core API for reading and writing portfolios, buildings, spaces, funds, energy/water meters and readings, waste meters, certifications and ratings; an ESGx Buildings (Insights) API for asset-level energy and carbon estimates, certification and ordinance lookups, CRREM lookups and bulk exports; ESGx Securities and ESGx Securities Compliance Files APIs for listed real estate company-level
   and building-level datasets; and a Partner API for partner-side portfolio, building and monthly utility data access. Every API is OpenAPI 3.0.1, secured with OAuth 2.0 client credentials, and returns JSON:API (application/vnd.api+json) documents.'
@@ -365,13 +380,13 @@ modified: '2026-08-01'
 name: Measurabl
 nav: Providers
 network: true
-overview: 'Measurabl publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buildings API, Carbon Estimates API, Certification Lookups API, and 21 more. Tagged areas include ESG, Real Estate, Sustainability, Carbon Accounting, and Energy Management.
+overview: 'Measurabl publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Buildings API, Carbon Estimates API, Certification Lookups API, and 21 more. Tagged areas include ESG, Real Estate, Sustainability, Carbon Accounting, and Energy Management.
 
 
   The Measurabl catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Measurabl''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 31 more developer resources.'
+  Measurabl''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 33 more developer resources.'
 random_paper: 20
 rate_limits:
 - limit_count: 3
@@ -397,23 +412,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.3
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 13.2
+      score: 30.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.75
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 35.1
     contract_governance: 18.2
-    contract_quality: 48.1
+    contract_quality: 52.4
     developer_ergonomics: 61.3
     discoverability: 71.4
-    operational_transparency: 50.0
-  previous_composite: 48.2
+    operational_transparency: 47.6
+  previous_composite: 49.8
   provenance:
     conformance: derived
     contracts:
@@ -432,9 +464,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 35.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

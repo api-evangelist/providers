@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 21
 common:
@@ -164,6 +168,28 @@ common:
   title: ''
   type: License
   url: https://github.com/microsoft/autogen/blob/main/LICENSE-CODE
+- group: commercial
+  href: https://artifacts.apis.io/autogen-studio/terms/autogen-studio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/autogen-studio-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/autogen-studio/data-license/autogen-studio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/autogen-studio-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: AutoGen Studio is a pip-installed local app whose FastAPI /api surface runs only on the user's own localhost; Microsoft publishes no OpenAPI, llms.txt or agent card for it on microsoft.github.io/autogen.
+  evidence:
+  - status: 200
+    url: https://microsoft.github.io/autogen/stable/user-guide/autogenstudio-user-guide/index.html
+  - status: 404
+    url: https://microsoft.github.io/autogen/llms.txt
+  - status: 404
+    url: https://microsoft.github.io/autogen/.well-known/agent-card.json
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-05-24'
 description: AutoGen Studio is a low-code / no-code developer GUI from Microsoft Research for rapidly prototyping, composing, and debugging multi-agent AI workflows built on the AutoGen framework. Shipped as the `autogenstudio` Python package and launched with `autogenstudio ui`, it serves a FastAPI + React (Gatsby) web app on localhost that exposes four primary interfaces — Team Builder, Playground, Gallery, and Deployment — backed by a SQLModel persistence layer (SQLite by default; any SQLAlchemy-compatible backend such as PostgreSQL, MySQL, MSSQL via `--database-uri`). The Team Builder offers drag-and-drop and JSON authoring of teams, agents, models, tools, and termination conditions fully aligned with AutoGen AgentChat's declarative component spec; the Playground streams live inter-agent messages and renders the control transition graph; the Gallery imports community components; and the Deployment view exports a team to Python, exposes it as an endpoint, and packages it for Docker. AutoGen
   Studio is built on AutoGen AgentChat / Core / Extensions and supports any OpenAI-compatible model endpoint (OpenAI, Azure OpenAI, Anthropic, local vLLM/Ollama, etc.) via declarative `model_client` configuration, plus MCP tool integration. Authentication is experimental (GitHub OAuth + JWT only). Microsoft explicitly positions AutoGen Studio as a research prototype — not production-ready — and encourages teams that need authn/z, multi-tenancy, sandboxing rigor, or hardened deployment to build directly on the AutoGen framework instead. Companion to the broader AutoGen multi-agent framework, distributed under the Microsoft microsoft/autogen monorepo (CC-BY-4.0 docs, MIT code).
@@ -198,42 +224,48 @@ network: true
 overview: 'AutoGen Studio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AutoGen, AutoGen Studio, Multi-Agent, Agent Framework, and AI Agents.
 
 
-  AutoGen Studio''s developer surface includes CLI, engineering blog, documentation, getting-started guide, FAQ, and 25 more developer resources.'
-random_paper: 0
+  AutoGen Studio''s developer surface includes CLI, engineering blog, documentation, getting-started guide, FAQ, and 27 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 16.5
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 19.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.63
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 48.2
-    operational_transparency: 34.2
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: never_enriched
-  previous_composite: 11.2
+    operational_transparency: 33.3
+  previous_composite: 17.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

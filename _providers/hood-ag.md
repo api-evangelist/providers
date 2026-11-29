@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Hood naming service, providing lookup, registration and statistics.
+  name: Hood API
+  slug: hood-api
+artifact_total: 3
+common:
+- group: agent
+  href: https://artifacts.apis.io/hood-ag/llms/hood-ag-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/hood-ag-llms.txt
+- group: build
+  href: https://artifacts.apis.io/hood-ag/mcp/hood-ag-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/hood-ag-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/hood-ag/mcp/hood-ag-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/hood-ag-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/hood-ag/hosts/hood-ag-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hood-ag-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hood-ag/vendors/hood-ag-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hood-ag-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/hood-ag/security/hood-ag-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hood-ag-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.hood.ag/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.hood.ag/docs
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.hood.ag/docs#getting-started
+created: '2026-11-11'
+description: Hood provides a decentralized naming service on the Robinhood Chain, allowing users to register human‑readable .hood names for crypto wallets, profiles, and payments. The platform offers a web interface, API endpoints for name lookup, registration, and statistics, and integrates with wallets via standard JSON‑RPC. It emphasizes low gas costs, yearly renewals, and a marketplace for buying and selling names.
+image: https://hood.ag/opengraph-image?b31b688d2aa39207
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.hood.ag.
+  name: hood MCP Server
+  slug: hood-ag-mcp-yml
+modified: '2026-11-11'
+name: hood
+nav: Providers
+network: true
+overview: 'hood is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Decentralized, Naming, Blockchain, Cryptocurrency, and Web3.
+
+
+  hood''s developer surface includes documentation, getting-started guide, and 7 more developer resources.'
+random_paper: 21
+score:
+  band: minimal
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.52
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 75.0
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 9.5
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: hood Domain Security
+  slug: hood-ag-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: hood-ag
+tags:
+- Decentralized
+- Naming
+- Blockchain
+- Cryptocurrency
+- Web3
+website: https://www.hood.ag/
+---

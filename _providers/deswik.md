@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 197
-  human_in_the_loop: 13
+  human_in_the_loop: 4
   name: Deswik Agentic Access
   operation_count: 373
   slug: deswik-agentic-access
-  summary_line: 373 operations · 197 acting · 13 human-in-the-loop
+  summary_line: 373 operations · 197 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://apps.deswik.com
@@ -491,7 +495,7 @@ apis:
   description: The User Role API from Deswik — 3 operation(s) for user role.
   name: Deswik User Role API
   slug: deswik-user-role-api
-artifact_total: 99
+artifact_total: 109
 common:
 - group: agent
   href: https://artifacts.apis.io/deswik/agentic-access/deswik-agentic-access.yml
@@ -573,21 +577,51 @@ common:
 created: '2026-11-05'
 description: Deswik is a global technology leader delivering integrated software solutions and consulting for the mining and rail industries. Their platform improves planning efficiency, blending, haulage and operational performance, empowering customers worldwide to optimize mining operations and achieve success.
 json_schemas:
+- name: CloneAccountModel
+  property_count: 33
+  slug: deswik-clone-account-model
+- name: DeleteTenantModel
+  property_count: 3
+  slug: deswik-delete-tenant-model
 - name: FileReferenceDto
   property_count: 35
   slug: deswik-file-reference-dto
+- name: IMSLoginRefreshRequest
+  property_count: 1
+  slug: deswik-imslogin-refresh-request
+- name: IMSLoginRefreshResponse
+  property_count: 5
+  slug: deswik-imslogin-refresh-response
+- name: LayerDownloadInfo
+  property_count: 4
+  slug: deswik-layer-download-info
 - name: LocationDto
   property_count: 39
   slug: deswik-location-dto
+- name: LoginRequestDto
+  property_count: 9
+  slug: deswik-login-request-dto
 - name: MiningTaskDto
   property_count: 37
   slug: deswik-mining-task-dto
+- name: MobileSyncInfoDTO
+  property_count: 4
+  slug: deswik-mobile-sync-info-dto
 - name: ProductionPlanDto
   property_count: 35
   slug: deswik-production-plan-dto
+- name: PSASiteRequest
+  property_count: 1
+  slug: deswik-psasite-request
 - name: RingDto
   property_count: 36
   slug: deswik-ring-dto
+- name: StringFileInfo
+  property_count: 2
+  slug: deswik-string-file-info
+- name: StringFileUploadQueueMessage
+  property_count: 5
+  slug: deswik-string-file-upload-queue-message
 - name: SurveyPlanDto
   property_count: 37
   slug: deswik-survey-plan-dto
@@ -601,7 +635,7 @@ modified: '2026-11-05'
 name: Deswik
 nav: Providers
 network: true
-overview: 'Deswik publishes 89 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Crash API, App Licence API, App Licenced Device API, and 86 more. Tagged areas include Company, Mining, Software, Solutions, and Global.
+overview: 'Deswik publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 89 APIs, including App Crash API, App Licence API, App Licenced Device API, and 86 more. Tagged areas include Company, Mining, Software, Solutions, and Global.
 
 
   The Deswik catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -624,7 +658,24 @@ rules:
   slug: deswik-rules
 score:
   band: thin
-  composite: 31.9
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 31.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.81
   coverage:
     artifact_dirs: 17
     catalog_earned: 60.8
@@ -632,13 +683,26 @@ score:
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 47.7
+    contract_quality: 52.0
     developer_ergonomics: 14.3
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - global
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -653,13 +717,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: domain-security
   name: Deswik Domain Security

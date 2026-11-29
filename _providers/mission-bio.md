@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -137,6 +141,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mission-bio-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mission-bio/terms/mission-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mission-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mission-bio/privacy/mission-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mission-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mission-bio/eligibility/mission-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mission-bio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mission-bio/ai-preferences/mission-bio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mission-bio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mission-bio/data-license/mission-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mission-bio-data-license.yml
 created: '2026-08-01'
 description: 'Mission Bio is a South San Francisco single-cell multi-omics company whose Tapestri Platform simultaneously resolves DNA variants, copy number, protein and RNA signal from the same individual cell, for oncology, precision medicine and cell-and-gene-therapy research. Its developer surface is not a web API: Mission Bio ships a first-party Python analysis stack — Mosaic (tertiary analysis and visualization of the Tapestri .h5 file), plus missionbio.h5, missionbio.demultiplex, missionbio.plotting, missionbio.annotation, missionbio.filter and a tapestri CLI — distributed on the missionbio Anaconda channel and documented at missionbio.github.io. Data is produced by the Tapestri Pipeline and managed through the Tapestri Portal; no public REST, GraphQL, MCP or event contract is published.'
 image: https://cdn.sanity.io/images/98tnxhqn/production/b6650c303fe1615e07ddb6abd839e65ff7ad8e9b-448x332.png
@@ -148,13 +177,24 @@ network: true
 overview: 'Mission Bio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Life Sciences, Genomics, Single Cell, and Multiomics.
 
 
-  Mission Bio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 15 more developer resources.'
-random_paper: 1
+  Mission Bio''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, CLI, and 20 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 26.3
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 28.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.69
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -162,13 +202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 26.3
+    operational_transparency: 19.0
+  previous_composite: 28.7
   provenance:
     conformance: derived
   regulatory:
@@ -176,9 +216,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

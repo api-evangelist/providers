@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.0
-  scored_at: '2026-11-06'
+  score: 15.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.rss.app
@@ -161,6 +165,31 @@ common:
   title: ''
   type: SignUp
   url: https://rss.app/signup
+- group: commercial
+  href: https://artifacts.apis.io/rss-app/terms/rss-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rss-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rss-app/privacy/rss-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rss-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rss-app/eligibility/rss-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rss-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rss-app/ai-preferences/rss-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rss-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rss-app/data-license/rss-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rss-app-data-license.yml
 coverage:
   checked: 2026-09-22
   detail: API documentation at https://rss.app/docs/api returns HTML rendered by JavaScript, preventing machine‑readable extraction.
@@ -174,7 +203,7 @@ description: RSS.app provides a no‑code platform that lets users generate RSS 
 finops:
 - has_sources: true
   method: derived
-  name: Rss App Finops
+  name: RSS.app Finops
   primary_unit: ''
   service_category: ''
   slug: rss-app-finops
@@ -215,15 +244,15 @@ overview: 'RSS.app is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The RSS.app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RSS.app''s developer surface includes getting-started guide, documentation, pricing, engineering blog, signup flow, and 18 more developer resources.'
+  RSS.app''s developer surface includes getting-started guide, documentation, pricing, engineering blog, signup flow, and 23 more developer resources.'
 plans:
-- name: Rss App Plans Pricing
+- name: RSS.app Plans Pricing
   plan_count: 4
   slug: rss-app-plans-pricing
-- name: Rss App Price Estimates
+- name: RSS.app Price Estimates
   plan_count: 0
   slug: rss-app-price-estimates
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -238,24 +267,41 @@ rules:
     warn: 1
   slug: rss-app-rules
 score:
-  band: thin
-  composite: 30.5
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.58
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 23.6
-    developer_ergonomics: 16.7
-    discoverability: 79.5
-    operational_transparency: 5.3
-  previous_composite: 39.7
+    contract_quality: 27.2
+    developer_ergonomics: 33.3
+    discoverability: 91.1
+    operational_transparency: 9.5
+  previous_composite: 41.6
   provenance:
     conformance: derived
     contracts:
@@ -269,17 +315,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/rss-app/rss-app-2026-10-11T125438.png
 security:
 - kind: domain-security
-  name: Rss App Domain Security
+  name: RSS.app Domain Security
   slug: rss-app-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: rss-app

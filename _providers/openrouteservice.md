@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Openrouteservice Agentic Access
+  name: OpenRouteService Agentic Access
   operation_count: 17
   slug: openrouteservice-agentic-access
   summary_line: 17 operations · 1 acting
@@ -76,46 +80,115 @@ apis:
   baseurl_source: declared
   description: Get routing directions for different modes of transport
   name: OpenRouteService Directions API
+  phrasing_intents:
+  - id: getDirectionsGet
+    intent: Get a route between two points
+    question: How do I get a simple route between two coordinates for a transport profile?
+  - id: getDirectionsPost
+    intent: Get a route with JSON coordinates
+    question: How do I request a route with up to 50 waypoints sent in a JSON body?
+  - id: getDirectionsGeoJson
+    intent: Get a route as a GeoJSON FeatureCollection
+    question: Can I get the route geometry back as a GeoJSON FeatureCollection?
+  - id: getDirectionsGpx
+    intent: Get a route as GPX for GPS devices
+    question: How do I get a route in GPX format for my GPS device?
+  phrasing_ops: 4
   slug: openrouteservice-directions-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Return elevation data for point or line geometries
   name: OpenRouteService Elevation API
+  phrasing_intents:
+  - id: getElevationPoint
+    intent: Get elevation for a point
+    question: What is the elevation at a single latitude and longitude?
+  - id: postElevationPoint
+    intent: Get elevation for a point (POST)
+    question: Can I POST a point's coordinates to get its elevation?
+  - id: getElevationLine
+    intent: Get elevation along a line
+    question: What is the elevation profile along a path?
+  phrasing_ops: 3
   slug: openrouteservice-elevation-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Resolve addresses to coordinates and vice versa using Pelias engine
   name: OpenRouteService Geocoding API
+  phrasing_intents:
+  - id: geocodeSearch
+    intent: Geocode an address to coordinates
+    question: How do I turn an address like '1600 Amphitheatre Parkway' into latitude and longitude?
+  - id: geocodeReverse
+    intent: Reverse geocode coordinates to an address
+    question: How do I get the address for a latitude and longitude?
+  - id: geocodeAutocomplete
+    intent: Suggest addresses as the user types
+    question: How do I build a typeahead address picker?
+  phrasing_ops: 3
   slug: openrouteservice-geocoding-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Service health and status endpoints
   name: OpenRouteService Health API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the OpenRouteService API health
+    question: Is the OpenRouteService API up and responding?
+  - id: getStatus
+    intent: Get the OpenRouteService status and loaded profiles
+    question: Which routing profiles are currently loaded on OpenRouteService?
+  phrasing_ops: 2
   slug: openrouteservice-health-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Obtain areas of reachability from given locations
   name: OpenRouteService Isochrones API
+  phrasing_intents:
+  - id: getIsochrones
+    intent: Draw reachable areas around locations
+    question: How far can I reach from a city center in 30 minutes by car?
+  phrasing_ops: 1
   slug: openrouteservice-isochrones-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Obtain one-to-many, many-to-one and many-to-many matrices for time and distance
   name: OpenRouteService Matrix API
+  phrasing_intents:
+  - id: getMatrix
+    intent: Compute time and distance matrices between coordinates
+    question: How do I get travel time and distance between a set of pickup and delivery points?
+  phrasing_ops: 1
   slug: openrouteservice-matrix-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Solve vehicle routing problems using the VROOM engine
   name: OpenRouteService Optimization API
+  phrasing_intents:
+  - id: getOptimization
+    intent: Optimize delivery routes for a fleet
+    question: How do I plan the best routes for my delivery vehicles?
+  phrasing_ops: 1
   slug: openrouteservice-optimization-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Return points of interest using OpenStreetMap data
   name: OpenRouteService POI API
+  phrasing_intents:
+  - id: getPOIs
+    intent: Find points of interest near a location
+    question: What restaurants or cafes are near a given point?
+  phrasing_ops: 1
   slug: openrouteservice-poi-api
 - baseURL: https://api.openrouteservice.org
   baseurl_source: declared
   description: Snap coordinates to the nearest road network nodes
   name: OpenRouteService Snapping API
+  phrasing_intents:
+  - id: snapCoordinates
+    intent: Snap GPS coordinates to the road network
+    question: How do I fix GPS coordinates so they lie on the road network?
+  phrasing_ops: 1
   slug: openrouteservice-snapping-api
 artifact_total: 42
 collections:
@@ -147,6 +220,11 @@ collections:
   name: OpenRouteService Directions Snapping API
   slug: open-openrouteservice-snapping-api
 common:
+- group: other
+  href: https://artifacts.apis.io/openrouteservice/capabilities/openrouteservice-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/openrouteservice-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -273,7 +351,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Openrouteservice Finops
+  name: OpenRouteService Finops
   primary_unit: ''
   service_category: ''
   slug: openrouteservice-finops
@@ -299,21 +377,21 @@ modified: '2026-06-13'
 name: OpenRouteService
 nav: Providers
 network: true
-overview: 'OpenRouteService publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Directions API, Elevation API, Geocoding API, and 13 more. Tagged areas include Routing, Geospatial, Directions, Isochrones, and Matrix.
+overview: 'OpenRouteService publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Directions API, Elevation API, Geocoding API, and 13 more. Tagged areas include Routing, Geospatial, Directions, Isochrones, and Matrix.
 
 
   The OpenRouteService catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenRouteService''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 19 more developer resources.'
+  OpenRouteService''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 20 more developer resources.'
 plans:
-- name: Openrouteservice Plans Pricing
+- name: OpenRouteService Plans Pricing
   plan_count: 4
   slug: openrouteservice-plans-pricing
-random_paper: 18
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Openrouteservice Rate Limits
+  name: OpenRouteService Rate Limits
   slug: openrouteservice-rate-limits
 rules:
 - authorship: generated
@@ -329,9 +407,31 @@ rules:
   slug: openrouteservice-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 34.9
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: -1.21
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.53
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -339,16 +439,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 58.2
+    contract_quality: 65.1
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 34.9
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
     contracts:
@@ -361,9 +461,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -371,11 +471,11 @@ score:
 screenshot: https://apis.io/screenshots/openrouteservice/openrouteservice-2026-06-20T191029.png
 security:
 - kind: authentication
-  name: Openrouteservice Authentication
+  name: OpenRouteService Authentication
   slug: openrouteservice-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openrouteservice Domain Security
+  name: OpenRouteService Domain Security
   slug: openrouteservice-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: openrouteservice

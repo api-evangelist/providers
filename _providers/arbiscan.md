@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 27.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://api.etherscan.io/v2/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Address balances, transactions, token holdings, and funding origins
   name: Arbiscan Accounts API
   slug: arbiscan-accounts-api
@@ -150,6 +155,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/arbiscan
+- group: commercial
+  href: https://artifacts.apis.io/arbiscan/terms/arbiscan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arbiscan-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arbiscan/eligibility/arbiscan-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arbiscan-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arbiscan/ai-preferences/arbiscan-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arbiscan-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arbiscan/data-license/arbiscan-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arbiscan-data-license.yml
 created: '2026-06-13'
 description: Arbiscan is the official blockchain explorer, search, API, and analytics platform for Arbitrum One, the leading Ethereum Layer 2 scaling network. It enables developers and users to query Arbitrum One transaction histories, token transfers (ERC-20, ERC-721, ERC-1155), smart contract source code and ABIs, block data, and L2 network statistics. The Arbiscan API is part of the Etherscan unified V2 platform, accessible across 60+ EVM-compatible chains with a single API key. A free tier provides 100,000 daily calls at 3 requests per second; paid tiers scale up to enterprise with unmetered access.
 finops:
@@ -177,12 +202,12 @@ overview: 'Arbiscan publishes 1 API contract indexed on the [APIs.io](https://ap
   The Arbiscan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Arbiscan''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, and 10 more developer resources.'
+  Arbiscan''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, and 14 more developer resources.'
 plans:
 - name: Arbiscan Plans Pricing
   plan_count: 7
   slug: arbiscan-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 14
   name: Arbiscan Rate Limits
@@ -202,9 +227,20 @@ rules:
   slug: arbiscan-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 41.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.63
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 25
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -212,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 27.3
-    contract_quality: 56.3
+    contract_quality: 61.3
     developer_ergonomics: 21.4
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 41.8
+    operational_transparency: 21.4
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     contracts:
@@ -232,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

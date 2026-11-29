@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Mongodb Atlas Agentic Access
+  name: MongoDB Atlas Agentic Access
   operation_count: 16
   slug: mongodb-atlas-agentic-access
   summary_line: 16 operations · 9 acting
@@ -143,6 +147,11 @@ common:
   title: ''
   type: Blog
   url: https://www.mongodb.com/blog/rss
+- group: other
+  href: https://artifacts.apis.io/mongodb-atlas/compliance/mongodb-atlas-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mongodb-atlas-compliance.yml
 created: '2026-05-11'
 description: MongoDB Atlas is a fully managed cloud database service for MongoDB, available on AWS, Google Cloud, and Microsoft Azure, with global clusters, automated backups, security, and integrated search, vector, and stream processing capabilities. The Atlas Administration API provides programmatic control over projects, clusters, users, network access, backups, and billing, and is paired with a Data API and Resource Policy APIs for full lifecycle management using HTTP Digest, API keys, or service account OAuth tokens.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mongodb-atlas.png
@@ -151,14 +160,14 @@ modified: '2026-05-11'
 name: MongoDB Atlas
 nav: Providers
 network: true
-overview: 'MongoDB Atlas publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Database Users API, Organizations API, and 1 more. Tagged areas include Database, Document Database, NoSQL, MongoDB, and Cloud Database.
+overview: 'MongoDB Atlas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Clusters API, Database Users API, Organizations API, and 1 more. Tagged areas include Database, Document Database, NoSQL, MongoDB, and Cloud Database.
 
 
   The MongoDB Atlas catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MongoDB Atlas'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 8 more developer resources.'
-random_paper: 0
+  MongoDB Atlas'' developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 9 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -173,10 +182,27 @@ rules:
     warn: 1
   slug: mongodb-atlas-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.52
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -184,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 49.3
+    contract_quality: 55.7
     developer_ergonomics: 42.1
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 37.4
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -204,8 +230,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -213,19 +239,19 @@ score:
 screenshot: https://apis.io/screenshots/mongodb-atlas/mongodb-atlas-2026-06-20T185729.png
 security:
 - kind: authentication
-  name: Mongodb Atlas Authentication
+  name: MongoDB Atlas Authentication
   slug: mongodb-atlas-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Mongodb Atlas Domain Security
+  name: MongoDB Atlas Domain Security
   slug: mongodb-atlas-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mongodb Atlas Vulnerability Disclosure
+  name: MongoDB Atlas Vulnerability Disclosure
   slug: mongodb-atlas-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Mongodb Atlas Trust Center
+  name: MongoDB Atlas Trust Center
   slug: mongodb-atlas-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 8

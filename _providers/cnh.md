@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Cnh Agentic Access
+  name: CNH Agentic Access
   operation_count: 13
   slug: cnh-agentic-access
   summary_line: 13 operations · 3 acting
@@ -58,36 +62,89 @@ apis:
   baseurl_source: declared
   description: Fleet and equipment details.
   name: CNH Equipment API
+  phrasing_intents:
+  - id: listEquipment
+    intent: List registered equipment
+    question: Which tractors and implements are registered to my FieldOps account?
+  - id: getEquipment
+    intent: Get equipment by vehicle ID
+    question: How do I look up one piece of equipment by its vehicle ID?
+  phrasing_ops: 2
   slug: cnh-equipment-api
 - baseURL: https://api.fieldops.cnh.com
   baseurl_source: declared
   description: Grower, farm, field, and boundary management.
   name: CNH Farm Setup API
+  phrasing_intents:
+  - id: listGrowers
+    intent: List growers
+    question: Which growers have accounts in FieldOps?
+  - id: listFarms
+    intent: List farms
+    question: Which farms does a grower have?
+  - id: listFields
+    intent: List fields
+    question: Which fields are on a farm?
+  phrasing_ops: 3
   slug: cnh-farm-setup-api
 - baseURL: https://api.fieldops.cnh.com
   baseurl_source: declared
   description: Operations by vehicle.
   name: CNH Operations API
+  phrasing_intents:
+  - id: listOperationsByVehicle
+    intent: List operations performed by a vehicle
+    question: What operations did a particular vehicle carry out?
+  phrasing_ops: 1
   slug: cnh-operations-api
 - baseURL: https://api.fieldops.cnh.com
   baseurl_source: declared
   description: Send prescription Rx files to vehicles or FieldOps.
   name: CNH Prescriptions API
+  phrasing_intents:
+  - id: sendPrescription
+    intent: Send a prescription file to a vehicle
+    question: How do I push a prescription file to a vehicle?
+  phrasing_ops: 1
   slug: cnh-prescriptions-api
 - baseURL: https://api.fieldops.cnh.com
   baseurl_source: declared
   description: OAuth refresh and access token management.
   name: CNH Tokens API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Exchange a refresh token for an access token
+    question: How do I get a short-lived access token to call the FieldOps API?
+  phrasing_ops: 1
   slug: cnh-tokens-api
 - baseURL: https://api.fieldops.cnh.com
   baseurl_source: declared
   description: ISO 15143-3 vehicle telemetry, fault codes, and metrics.
   name: CNH Vehicle Telemetry API
+  phrasing_intents:
+  - id: getVehicleTelemetry
+    intent: Get ISO 15143-3 telemetry for a vehicle
+    question: Can I pull a vehicle's ISO 15143-3 telemetry for a date range?
+  - id: getFaultCodes
+    intent: List fault codes for a vehicle
+    question: What fault codes have been logged on a vehicle recently?
+  - id: getVehicleMetrics
+    intent: Get daily aggregated metrics for a vehicle
+    question: How many operating and idle hours did a vehicle rack up each day?
+  phrasing_ops: 3
   slug: cnh-vehicle-telemetry-api
 - baseURL: https://api.fieldops.cnh.com
   baseurl_source: declared
   description: Subscribe to FieldOps event notifications.
   name: CNH Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up on my FieldOps account?
+  - id: createWebhook
+    intent: Subscribe a URL to FieldOps events
+    question: How do I send FieldOps events to my own server?
+  phrasing_ops: 2
   slug: cnh-webhooks-api
 artifact_total: 28
 collections:
@@ -210,7 +267,7 @@ description: CNH Industrial is a global leader in the manufacturing and distribu
 finops:
 - has_sources: false
   method: generated
-  name: Cnh Finops
+  name: CNH Finops
   primary_unit: request
   service_category: API
   slug: cnh-finops
@@ -233,7 +290,7 @@ modified: '2026-05-19'
 name: CNH
 nav: Providers
 network: true
-overview: 'CNH publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Equipment API, Farm Setup API, Operations API, and 5 more. Tagged areas include Agriculture, Construction, Telematics, Equipment, and FieldOps.
+overview: 'CNH publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Equipment API, Farm Setup API, Operations API, and 5 more. Tagged areas include Agriculture, Construction, Telematics, Equipment, and Field Ops.
 
 
   The CNH catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -241,13 +298,13 @@ overview: 'CNH publishes 8 API contracts indexed on the [APIs.io](https://apis.i
 
   CNH''s developer surface includes authentication, developer portal, getting-started guide, documentation, and 15 more developer resources.'
 plans:
-- name: Cnh Plans Pricing
+- name: CNH Plans Pricing
   plan_count: 3
   slug: cnh-plans-pricing
 random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Cnh Rate Limits
+  name: CNH Rate Limits
   slug: cnh-rate-limits
 rules:
 - authorship: generated
@@ -274,15 +331,32 @@ rules:
     warn: 4
   slug: cnh-rules
 scopes:
-- name: Cnh Scopes
+- name: CNH Scopes
   scope_count: 5
   slug: cnh-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
   composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 59.5
     catalog_earned_first_party: 0.0
     catalog_gap: 55.5
@@ -290,12 +364,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 55.0
+    contract_quality: 61.9
     developer_ergonomics: 50.0
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 37.4
   provenance:
     agentic_access: derived
@@ -309,9 +383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +393,11 @@ score:
 screenshot: https://apis.io/screenshots/cnh/cnh-2026-06-20T174635.png
 security:
 - kind: authentication
-  name: Cnh Authentication
+  name: CNH Authentication
   slug: cnh-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cnh Domain Security
+  name: CNH Domain Security
   slug: cnh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cnh
@@ -332,6 +406,6 @@ tags:
 - Construction
 - Telematics
 - Equipment
-- FieldOps
+- Field Ops
 website: https://www.cnhindustrial.com/
 ---

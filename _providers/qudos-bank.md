@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -221,6 +225,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/qudos-bank
+- group: other
+  href: https://artifacts.apis.io/qudos-bank/compliance/qudos-bank-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qudos-bank-compliance.yml
 created: '2026-07-20'
 description: Qudos Bank is an Australian customer-owned (mutual) bank that has been 100% customer-owned since 1959, serving members with everyday transaction and savings accounts, term deposits, credit cards, home and personal loans, and offset accounts. Following its 2025 merger it now operates as a division of Bank Australia Limited (ABN 21 087 651 607, trading as Qudos Bank), one of the largest customer-owned banks in the country. As an Australian authorised deposit-taking institution and a designated data holder under the Consumer Data Right (CDR / Open Banking), Qudos Bank exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the Data Standards Body Consumer Data Standards, and supports authenticated CDR consumer data sharing with accredited data recipients under the ACCC / FAPI security profile.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/qudos-bank.png
@@ -229,14 +238,14 @@ modified: '2026-07-21'
 name: Qudos Bank
 nav: Providers
 network: true
-overview: 'Qudos Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'Qudos Bank publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The Qudos Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Qudos Bank''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, and 19 more developer resources.'
-random_paper: 5
+  Qudos Bank''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, and 20 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -257,19 +266,30 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.4
+      score: 43.3
+      weight: 0.15
+    base: 44.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.93
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 56.5
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 49.4
     discoverability: 73.2
     operational_transparency: 0.0
@@ -280,7 +300,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 41.4
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -296,13 +316,14 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/qudos-bank/qudos-bank-2026-07-21T114742.png
 security:
 - kind: authentication

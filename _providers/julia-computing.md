@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The JuliaHub cloud platform for scientific and technical computing - hosted Julia compute, batch/job execution, datasets, and the Julia package registry. Accessed programmatically through the first-pa
@@ -140,6 +144,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/julia-computing-llms.txt
+- group: other
+  href: https://artifacts.apis.io/julia-computing/privacy/julia-computing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/julia-computing-privacy-policy.yml
 created: '2026-07-17'
 description: JuliaHub, Inc. (founded in 2015 as Julia Computing by the creators of the Julia programming language) develops the open-source Julia language and operates JuliaHub, a cloud platform for scientific and technical computing. JuliaHub provides hosted Julia compute, package hosting and the Julia package registry, notebooks, and large-scale batch/job execution. Its product portfolio includes JuliaHub (cloud compute), Dyad (equation-based modeling and simulation), Pumas (pharmaceutical modeling and simulation), and the Julia language itself, serving aerospace, pharma, industrials, government, and utilities. Programmatic access is provided through the first-party JuliaHub.jl Julia client and OpenID Connect (Dex) authentication.
 image: https://avatars.githubusercontent.com/u/10258468?v=4
@@ -151,7 +160,7 @@ network: true
 overview: 'Julia Computing is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Julia, Scientific Computing, Modeling and Simulation, and High Performance Computing.
 
 
-  Julia Computing''s developer surface includes documentation, getting-started guide, engineering blog, pricing, authentication, and 16 more developer resources.'
+  Julia Computing''s developer surface includes documentation, getting-started guide, engineering blog, pricing, authentication, and 17 more developer resources.'
 plans:
 - name: Julia Computing Plans Pricing
   plan_count: 0
@@ -164,9 +173,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode/deviceCode
 score:
   band: thin
-  composite: 31.0
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 12.1
+      score: 27.2
+      weight: 0.15
+    base: 28.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.92
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -174,13 +194,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 31.0
+    operational_transparency: 4.8
+  previous_composite: 30.9
   provenance:
     conformance: first-party
   regulatory:
@@ -194,9 +214,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

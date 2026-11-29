@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/civica-digital-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/civica-digital/terms/civica-digital-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/civica-digital-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/civica-digital/privacy/civica-digital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/civica-digital-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/civica-digital/eligibility/civica-digital-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/civica-digital-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/civica-digital/data-license/civica-digital-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/civica-digital-data-license.yml
 created: '2026-07-17'
 description: Cívica Digital is a Mexican civic-technology company, founded in 2015 and backed by 500 Global, that helps governments, public institutions, and organizations design, build, and launch digital services for citizens. Its product portfolio includes Urbem, a platform for digitizing government procedures and citizen-facing services; Signum, a digital document and official-records management system with electronic signatures; and a suite of conversational AI agents that support citizens over WhatsApp, phone, and web. The company focuses on digital government transformation across Latin America. No public API, developer portal, or OpenAPI surface has been located; this profile captures the company's public web presence, legal pages, and domain-security posture.
 image: https://cdn.prod.website-files.com/61e870442fc4c0636af87630/627a3f43f27ff2b485708c87_og%20HOME.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Civica Digital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Civic Technology, Digital Government, Public Sector, and GovTech.
 
 
-  Civica Digital''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 10
+  Civica Digital''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 24
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 13.3
+      score: 7.8
+      weight: 0.15
+    base: 12.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.1
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,11 +125,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -103,15 +138,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 10.5
+  previous_composite: 12.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

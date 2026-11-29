@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The SIMBA Build dynamic API generator. When a smart contract is deployed into an application, Blocks auto-generates REST endpoints for every method and public variable of that contract — POST to invok
@@ -308,12 +312,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/simba-chain/terms/simba-chain-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simba-chain-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simba-chain/privacy/simba-chain-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simba-chain-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simba-chain/eligibility/simba-chain-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simba-chain-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simba-chain/ai-preferences/simba-chain-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simba-chain-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simba-chain/data-license/simba-chain-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simba-chain-data-license.yml
 created: '2026-08-27'
 description: SIMBA Chain is a South Bend, Indiana enterprise data company spun out of the University of Notre Dame under U.S. Department of Defense research funding. Its platform — marketed today as SIMBA Trace and built on the SIMBA Blocks / Build / Ensure / Insights product suite — turns products, components, assets, credentials and organizations into tamper-evident, cryptographically sealed records on permissioned blockchains (Ethereum, Hyperledger Fabric, Polygon, Quorum) for supply-chain visibility, traceability, digital thread and EU Digital Product Passport compliance. Developers deploy Solidity or Chaincode smart contracts through SIMBA Build, which auto-generates a REST API (OpenAPI + SwaggerUI) per application, plus a GraphQL query surface, event/notification subscriptions, and DID/Verifiable Credential issuance through SIMBA Ensure. Customers include the U.S. Air Force, Boeing, the Defense Logistics Agency and the Australian Defence Force.
 finops:
 - has_sources: true
   method: derived
-  name: Simba Chain Finops
+  name: SIMBA Chain Finops
   primary_unit: ''
   service_category: ''
   slug: simba-chain-finops
@@ -328,21 +357,21 @@ modified: '2026-08-27'
 name: SIMBA Chain
 nav: Providers
 network: true
-overview: 'SIMBA Chain publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Bulk Users Import Requests API, Device App Admin API, and 16 more. Tagged areas include Company, Blockchain, Supply Chain, Traceability, and Digital Product Passport.
+overview: 'SIMBA Chain publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Authentication API, Bulk Users Import Requests API, Device App Admin API, and 16 more. Tagged areas include Company, Blockchain, Supply Chain, Traceability, and Digital Product Passport.
 
 
   The SIMBA Chain catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SIMBA Chain''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, changelog, and 29 more developer resources.'
+  SIMBA Chain''s developer surface includes documentation, API reference, getting-started guide, quickstart, support, engineering blog, changelog, and 34 more developer resources.'
 plans:
-- name: Simba Chain Plans Pricing
+- name: SIMBA Chain Plans Pricing
   plan_count: 0
   slug: simba-chain-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Simba Chain Rate Limits
+  name: SIMBA Chain Rate Limits
   slug: simba-chain-rate-limits
 rules:
 - authorship: generated
@@ -358,15 +387,32 @@ rules:
     warn: 7
   slug: simba-chain-rules
 scopes:
-- name: Simba Chain Scopes
+- name: SIMBA Chain Scopes
   scope_count: 3
   slug: simba-chain-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.1
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.67
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -374,13 +420,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 47.1
+    contract_quality: 48.9
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 49.1
+    operational_transparency: 26.2
+  previous_composite: 51.7
   provenance:
     conformance: first-party
     contracts:
@@ -395,9 +441,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -405,11 +451,11 @@ score:
 screenshot: https://apis.io/screenshots/simba-chain/simba-chain-2026-09-02T155524.png
 security:
 - kind: authentication
-  name: Simba Chain Authentication
+  name: SIMBA Chain Authentication
   slug: simba-chain-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Simba Chain Domain Security
+  name: SIMBA Chain Domain Security
   slug: simba-chain-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

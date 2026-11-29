@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The AI for Service REST estate — Automation AI (bot lifecycle, NLP training, analytics, admin, data tables), Search AI (answer generation, content and chunk management, ingestion, connectors), Contact
@@ -256,13 +260,33 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/koreai-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/koreai/terms/koreai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/koreai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/koreai/privacy/koreai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/koreai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/koreai/eligibility/koreai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/koreai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/koreai/data-license/koreai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/koreai-data-license.yml
 created: '2026-08-23'
 description: Kore.ai is an enterprise conversational and agentic AI platform used to build, deploy, govern and observe AI agents for customer experience and employee experience work — contact center automation, voice AI, IT and HR service desks, agent assist, quality assurance and no-code agent orchestration. The company ships two API estates. The newer Agent Platform ("Artemis") on agents.kore.ai exposes an ABL Runtime API for chat, streaming, workflow invocation and session usage, an Agent Blueprint Language (ABL) DSL, and a 45-tool stdio MCP server (@koreai/arch-mcp-tools) that turns the platform's own control plane into agent tooling. The longer-established AI for Service estate on platform.kore.ai exposes a large REST surface across Automation AI, Search AI, Contact Center AI, Agent AI, Quality AI and Case Management, authenticated with JWT apps and governed by an assigned API-scope model. Kore.ai is headquartered in Orlando, Florida and is recognized as a Leader in the Gartner Magic
   Quadrant for Conversational AI, the Forrester Wave for Conversational AI Platforms and the Everest Group PEAK Matrix for Agentic AI Products.
 finops:
 - has_sources: true
   method: derived
-  name: Koreai Finops
+  name: Kore.ai Finops
   primary_unit: ''
   service_category: ''
   slug: koreai-finops
@@ -277,21 +301,21 @@ modified: '2026-10-06'
 name: Kore.ai
 nav: Providers
 network: true
-overview: 'Kore.ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI for Service Platform APIs, Chat API, Conversation API, and 2 more. Tagged areas include Company, Artificial Intelligence, Conversational AI, Agents, and Agent Platform.
+overview: 'Kore.ai publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including AI for Service Platform APIs, Chat API, Conversation API, and 2 more. Tagged areas include Company, Artificial Intelligence, Conversational AI, Agents, and Agent Platform.
 
 
   The Kore.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kore.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 33 more developer resources.'
+  Kore.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 37 more developer resources.'
 plans:
-- name: Koreai Plans Pricing
+- name: Kore.ai Plans Pricing
   plan_count: 0
   slug: koreai-plans-pricing
 random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Koreai Rate Limits
+  name: Kore.ai Rate Limits
   slug: koreai-rate-limits
 rules:
 - authorship: generated
@@ -308,22 +332,39 @@ rules:
   slug: koreai-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.2
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 31.8
     contract_quality: 53.4
     developer_ergonomics: 83.3
     discoverability: 76.7
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +372,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.1
+  previous_composite: 58.2
   provenance:
     conformance: first-party
     contracts:
@@ -346,9 +387,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -356,15 +397,15 @@ score:
 screenshot: https://apis.io/screenshots/koreai/koreai-2026-09-02T150132.png
 security:
 - kind: authentication
-  name: Koreai Authentication
+  name: Kore.ai Authentication
   slug: koreai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Koreai Domain Security
+  name: Kore.ai Domain Security
   slug: koreai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Koreai Trust Center
+  name: Kore.ai Trust Center
   slug: koreai-trust-center
   summary_line: SOC 2 Type 2, PCI DSS, ISO/IEC 27001:2022, GDPR, CCPA, EU AI Act, DESC Cloud Service Provider
 skill_count: 3

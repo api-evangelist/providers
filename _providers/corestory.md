@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 127
+- acting_count: 172
   human_in_the_loop: 6
-  name: Corestory Agentic Access
-  operation_count: 255
+  name: CoreStory Agentic Access
+  operation_count: 355
   slug: corestory-agentic-access
-  summary_line: 255 operations · 127 acting · 6 human-in-the-loop
+  summary_line: 355 operations · 172 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://c2s.corestory.ai
@@ -585,6 +589,11 @@ common:
   title: ''
   type: Website
   url: https://corestory.ai
+- group: other
+  href: https://artifacts.apis.io/corestory/privacy/corestory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corestory-privacy-policy.yml
 created: '2026-07-17'
 description: CoreStory is an AI code intelligence platform that ingests large brownfield and legacy codebases and reverse-engineers a persistent understanding of how they work — generating product requirements (PRDs), technical specifications, dependency graphs, and business-rule extractions directly from source. That intelligence is served to architects, product managers, engineers, and AI coding agents (Claude, Cursor, Copilot, Devin) to accelerate modernization, migration, maintenance, and developer onboarding. CoreStory exposes a REST API (Bearer/JWT via Clerk) and a hosted Model Context Protocol (MCP) server so agents can query project PRDs, tech specs, and codebase conversations directly. San Francisco based; raised a $32M Series A in October 2025.
 image: https://cdn.prod.website-files.com/68896c42739657d548061137/68b9a4d77efd01ea98d5c962_og_Image%20Generic.png
@@ -597,14 +606,14 @@ modified: '2026-07-18'
 name: CoreStory
 nav: Providers
 network: true
-overview: 'CoreStory publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, API Debugging API, API Key Management API, and 51 more. Tagged areas include Company, Artificial Intelligence, Code Intelligence, Legacy Modernization, and Developer Tools.
+overview: 'CoreStory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including Admin API, API Debugging API, API Key Management API, and 51 more. Tagged areas include Company, Artificial Intelligence, Code Intelligence, Legacy Modernization, and Developer Tools.
 
 
   The CoreStory catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CoreStory''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 20 more developer resources.'
-random_paper: 18
+  CoreStory''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 21 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -619,29 +628,46 @@ rules:
     warn: 14
   slug: corestory-rules
 scopes:
-- name: Corestory Scopes
+- name: CoreStory Scopes
   scope_count: 7
   slug: corestory-scopes
   summary_line: 7 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.0
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 39.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 50.3
+    contract_quality: 52.6
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 45.3
+    operational_transparency: 9.5
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     contracts:
@@ -657,8 +683,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -666,15 +692,15 @@ score:
 screenshot: https://apis.io/screenshots/corestory/corestory-2026-07-25T210432.png
 security:
 - kind: authentication
-  name: Corestory Authentication
+  name: CoreStory Authentication
   slug: corestory-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Corestory Domain Security
+  name: CoreStory Domain Security
   slug: corestory-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Corestory Vulnerability Disclosure
+  name: CoreStory Vulnerability Disclosure
   slug: corestory-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,14 +23,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,16 +41,17 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Create and control workspaces, and manage the environments, automations, and learnings they run with.
   name: Replicas API
   slug: replicas-api
-artifact_total: 7
+artifact_total: 8
 asyncapis:
 - description: ''
   name: Replicas Dev Webhooks
@@ -179,8 +183,46 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://replicas.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/replicas-dev/terms/replicas-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replicas-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replicas-dev/privacy/replicas-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replicas-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/replicas-dev/compliance/replicas-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/replicas-dev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/replicas-dev/eligibility/replicas-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/replicas-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/replicas-dev/ai-preferences/replicas-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/replicas-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/replicas-dev/data-license/replicas-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/replicas-dev-data-license.yml
 created: '2026-10-29'
 description: Replicas is a cloud coding‑agent platform for engineering teams, enabling AI‑driven code generation, testing, and deployment within isolated virtual machines. Backed by Y Combinator and raised a $4 M seed round, Replicas integrates with Slack, Linear, GitHub, GitHub, GitLab and offers a marketplace of AI agents such as Claude Code, Codex, Cursor, OpenCode, Pi and Muse Code. The service provides a free tier with $100 usage, no credit card required, and targets modern software development workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: Replicas Finops
+  primary_unit: seat
+  service_category: ''
+  slug: replicas-dev-finops
+  template: false
 layout: provider
 modified: '2026-10-29'
 name: Replicas
@@ -192,31 +234,42 @@ overview: 'Replicas is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Replicas catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Replicas'' developer surface includes CLI, changelog, authentication, support, documentation, API reference, getting-started guide, and 21 more developer resources.'
+  Replicas'' developer surface includes CLI, changelog, authentication, support, documentation, API reference, getting-started guide, and 27 more developer resources.'
 plans:
-- name: Replicas Dev Plans Pricing
+- name: Replicas Plans Pricing
   plan_count: 3
   slug: replicas-dev-plans-pricing
-random_paper: 15
+random_paper: 19
 score:
-  band: developing
-  composite: 42.1
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 52.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.79
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 47.0
+    artifact_dirs: 27
+    catalog_earned: 50.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 68.0
+    catalog_gap: 65.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 4.5
     contract_quality: 39.0
-    developer_ergonomics: 36.9
-    discoverability: 70.5
-    operational_transparency: 28.9
-  previous_composite: 53.3
+    developer_ergonomics: 54.8
+    discoverability: 71.4
+    operational_transparency: 45.2
+  previous_composite: 53.5
   provenance:
     conformance: derived
     mcp: unknown
@@ -225,10 +278,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -236,19 +289,19 @@ score:
 screenshot: https://apis.io/screenshots/replicas-dev/replicas-dev-2026-11-03T142155.png
 security:
 - kind: authentication
-  name: Replicas Dev Authentication
+  name: Replicas Authentication
   slug: replicas-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Replicas Dev Domain Security
+  name: Replicas Domain Security
   slug: replicas-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Replicas Dev Vulnerability Disclosure
+  name: Replicas Vulnerability Disclosure
   slug: replicas-dev-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Replicas Dev Trust Center
+  name: Replicas Trust Center
   slug: replicas-dev-trust-center
   summary_line: SOC 2, HIPAA
 slug: replicas-dev

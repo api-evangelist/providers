@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -642,6 +646,36 @@ common:
   title: ''
   type: FinOps
   url: finops/klarna-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/klarna/terms/klarna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klarna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klarna/privacy/klarna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klarna-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/klarna/deprecation/klarna-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/klarna-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klarna/eligibility/klarna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klarna-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/klarna/ai-preferences/klarna-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/klarna-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/klarna/data-license/klarna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klarna-data-license.yml
 created: '2026-05-08'
 description: Klarna Bank AB is a Swedish licensed bank and payments network serving 150M+ consumers and 600k+ merchants with buy-now-pay-later, financing, cards, banking and a shopping app. For developers Klarna publishes a merchant API estate covering payment sessions and authorization (Klarna Payments), hosted checkout (Klarna Checkout and the Hosted Payment Page), post-purchase order management (capture, refund, cancel, extend due date), customer tokens for recurring purchases, settlement payouts and transaction reporting, the Merchant Card Service, and a PSD2 XS2A open-banking API for licensed TPPs. Authentication is HTTP Basic with a Klarna-issued API key; Sign in with Klarna adds a full OAuth 2.0 / OpenID Connect consumer-identity surface. Klarna publishes rate limits, a six-month deprecation policy, public service-level objectives, a self-serve playground with market-specific sample data, and an llms.txt — but no fetchable OpenAPI, no server-side SDK in any language, and no MCP server.
 finops:
@@ -922,13 +956,13 @@ modified: '2026-08-27'
 name: Klarna
 nav: Providers
 network: true
-overview: 'Klarna publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Push Notifications, Captures API, Checkout API, and 19 more. Tagged areas include Fintech, Buy Now Pay Later, Payments, Cards, and Shopping.
+overview: 'Klarna publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Push Notifications, Captures API, Checkout API, and 19 more. Tagged areas include Fintech, Buy Now Pay Later, Payments, Cards, and Shopping.
 
 
   The Klarna catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Klarna''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 44 more developer resources.'
+  Klarna''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
 plans:
 - name: Klarna Plans Pricing
   plan_count: 1
@@ -982,8 +1016,25 @@ scopes:
 score:
   band: exemplar
   composite: 73.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.26
+      facet: regulatory
+      mean: 20.4
+      score: 48.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 67.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.58
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 48
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
@@ -991,12 +1042,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 66.9
+    contract_quality: 68.9
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 92.1
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1022,8 +1073,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 48.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

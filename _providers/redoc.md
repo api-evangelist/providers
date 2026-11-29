@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.4
-  scored_at: '2026-11-06'
+  score: 6.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ReDoc is an open-source API documentation renderer for OpenAPI specifications, originally created by Rebilly and now maintained by Redocly. It generates a responsive three-panel documentation layout f
@@ -150,18 +154,18 @@ created: '2026-03-18'
 description: ReDoc is an open-source API documentation renderer for OpenAPI specifications by Redocly. It generates a responsive three-panel documentation layout from OpenAPI 3.1, 3.0, and Swagger 2.0 definitions. The left panel provides a search bar and navigation menu, the central panel displays documentation content, and the right panel shows request and response examples. ReDoc is available as a CLI tool, HTML custom element, React component, and Docker image. It supports vendor extensions for logos, tag groups, custom code samples, and internal operations.
 examples:
 - key_count: 3
-  name: Redoc Html Tag Example
+  name: ReDoc Html Tag Example
   slug: redoc-html-tag-example
 - key_count: 4
-  name: Redoc React Example
+  name: ReDoc React Example
   slug: redoc-react-example
 - key_count: 2
-  name: Redoc Vendor Extensions Example
+  name: ReDoc Vendor Extensions Example
   slug: redoc-vendor-extensions-example
 finops:
 - has_sources: false
   method: generated
-  name: Redoc Finops
+  name: ReDoc Finops
   primary_unit: request
   service_category: API
   slug: redoc-finops
@@ -172,7 +176,7 @@ json_schemas:
   property_count: 39
   slug: redoc-configuration
 json_structures:
-- name: Redoc Configuration Structure
+- name: ReDoc Configuration Structure
   property_count: 0
   slug: redoc-configuration-structure
 jsonld:
@@ -193,13 +197,13 @@ overview: 'ReDoc is listed with 1 API on the [APIs.io](https://apis.io/) network
 
   ReDoc''s developer surface includes documentation, GitHub presence, getting-started guide, CLI, changelog, engineering blog, support, and 17 more developer resources.'
 plans:
-- name: Redoc Plans Pricing
+- name: ReDoc Plans Pricing
   plan_count: 3
   slug: redoc-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Redoc Rate Limits
+  name: ReDoc Rate Limits
   slug: redoc-rate-limits
 rules:
 - authorship: generated
@@ -215,7 +219,18 @@ rules:
   slug: redoc-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 25.3
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 26.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.11
   coverage:
     artifact_dirs: 15
     catalog_earned: 56.2
@@ -225,21 +240,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 13.9
+    contract_quality: 16.5
     developer_ergonomics: 42.9
-    discoverability: 57.1
-    operational_transparency: 28.9
-  previous_composite: 25.3
+    discoverability: 64.3
+    operational_transparency: 26.2
+  previous_composite: 25.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,7 +264,7 @@ score:
 screenshot: https://apis.io/screenshots/redoc/redoc-2026-06-20T192730.png
 security:
 - kind: domain-security
-  name: Redoc Domain Security
+  name: ReDoc Domain Security
   slug: redoc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: redoc

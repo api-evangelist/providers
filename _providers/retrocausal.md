@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -75,6 +79,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/retrocausal-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/retrocausal/privacy/retrocausal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/retrocausal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/retrocausal/compliance/retrocausal-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/retrocausal-compliance.yml
 created: '2026-07-17'
 description: Retrocausal builds AI-powered copilot software for manufacturing operations, applying patented computer vision and machine learning to manual assembly lines. Its products include Assembly Copilot (real-time AI-tracked work instructions, poka-yoke error prevention, and cycle-level video traceability), Kaizen Copilot (AI-powered time studies, standard work, automatic line balancing, and ergonomic analysis for industrial engineers), and Ergo Copilot (ergonomic risk assessment from smartphone video). The platform runs on AWS, is ISO 27001 certified, and integrates with MES systems, OPC UA for PLCs and smart tools, barcode scanners, torque wrenches, light towers, and projectors, with SSO via Azure Active Directory and Okta. Retrocausal is a Techstars portfolio company. It publishes no public developer API; integrations are delivered as custom MES/OPC UA and identity connections rather than a developer platform.
 image: https://i0.wp.com/retrocausal.ai/wp-content/uploads/2023/04/cropped-new-logo.png
@@ -86,13 +100,24 @@ network: true
 overview: 'Retrocausal is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Artificial Intelligence, Computer Vision, and Industrial IoT.
 
 
-  Retrocausal''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 13
+  Retrocausal''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 14.1
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.02
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,13 +125,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.1
+  previous_composite: 14.0
   provenance:
     conformance: first-party
   regulatory:
@@ -114,9 +139,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

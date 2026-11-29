@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.getdietly.com
@@ -182,7 +186,7 @@ description: Food & nutrition data REST API with 4.7M+ foods, calories, macros, 
 finops:
 - has_sources: true
   method: derived
-  name: Dietlyapi Finops
+  name: DietlyAPI Finops
   primary_unit: subscription
   service_category: ''
   slug: dietlyapi-finops
@@ -193,7 +197,7 @@ modified: '2026-09-03'
 name: DietlyAPI
 nav: Providers
 network: true
-overview: 'DietlyAPI publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Foods API and Meta API. Tagged areas include Food, Nutrition, Barcodes, open-food-facts, and Health.
+overview: 'DietlyAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Foods API and Meta API. Tagged areas include Food, Nutrition, Barcodes, Open Food Facts, and Health.
 
 
   The DietlyAPI catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -201,16 +205,16 @@ overview: 'DietlyAPI publishes 2 API contracts indexed on the [APIs.io](https://
 
   DietlyAPI''s developer surface includes authentication, changelog, sandbox, getting-started guide, API reference, pricing, support, and 19 more developer resources.'
 plans:
-- name: Dietlyapi Plans Pricing
+- name: DietlyAPI Plans Pricing
   plan_count: 4
   slug: dietlyapi-plans-pricing
-- name: Dietlyapi Price Estimates
+- name: DietlyAPI Price Estimates
   plan_count: 0
   slug: dietlyapi-price-estimates
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Dietlyapi Rate Limits
+  name: DietlyAPI Rate Limits
   slug: dietlyapi-rate-limits
 rules:
 - authorship: generated
@@ -227,9 +231,20 @@ rules:
   slug: dietlyapi-rules
 score:
   band: strong
-  composite: 60.7
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 56.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.14
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
@@ -237,13 +252,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 49.3
+    contract_quality: 54.0
     developer_ergonomics: 66.1
     discoverability: 67.9
-    operational_transparency: 63.2
-  previous_composite: 60.7
+    operational_transparency: 57.1
+  previous_composite: 57.1
   provenance:
     conformance: derived
     contracts:
@@ -258,9 +273,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -269,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/dietlyapi/dietlyapi-2026-07-25T211947.png
 security:
 - kind: authentication
-  name: Dietlyapi Authentication
+  name: DietlyAPI Authentication
   slug: dietlyapi-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dietlyapi Domain Security
+  name: DietlyAPI Domain Security
   slug: dietlyapi-domain-security
   summary_line: TLSv1.3
 skill_count: 3
@@ -289,7 +304,7 @@ tags:
 - Food
 - Nutrition
 - Barcodes
-- open-food-facts
+- Open Food Facts
 - Health
 - Open Data
 website: https://getdietly.com

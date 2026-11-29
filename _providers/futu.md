@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic trading and market-data API for global markets, options, futures, crypto and event contracts. Proprietary Protocol Buffers protocol spoken over TCP to a locally run OpenD gateway (default
@@ -133,10 +137,21 @@ overview: 'Futu is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Futu''s developer surface includes engineering blog, documentation, API reference, getting-started guide, and 12 more developer resources.'
-random_paper: 20
+random_paper: 10
 score:
   band: emerging
-  composite: 22.2
+  composite: 22.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.09
+      facet: regulatory
+      mean: 20.6
+      score: 0.0
+      weight: 0.15
+    base: 25.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.81
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.0
@@ -148,11 +163,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 54.8
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 22.2
+    operational_transparency: 4.8
+  previous_composite: 22.8
   provenance:
     mcp: first-party
     skills: first-party
@@ -161,9 +176,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 5.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

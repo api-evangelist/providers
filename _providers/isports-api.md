@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,59 +40,70 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 5
   description: The Basketball Common API API from iSports API — 5 operation(s) for basketball common api.
   name: iSports API Basketball Common API
   slug: isports-api-basketball-common-api-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Basketball Live animation API from iSports API — 1 operation(s) for basketball live animation.
   name: iSports API Basketball Live animation API
   slug: isports-api-basketball-live-animation-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 7
   description: The Basketball Live Data API from iSports API — 7 operation(s) for basketball live data.
   name: iSports API Basketball Live Data API
   slug: isports-api-basketball-live-data-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 6
   description: The Basketball Odds API from iSports API — 7 operation(s) for basketball odds.
   name: iSports API Basketball Odds API
   slug: isports-api-basketball-odds-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 4
   description: The Basketball Profile API from iSports API — 7 operation(s) for basketball profile.
   name: iSports API Basketball Profile API
   slug: isports-api-basketball-profile-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Basketball Stats API from iSports API — 4 operation(s) for basketball stats.
   name: iSports API Basketball Stats API
   slug: isports-api-basketball-stats-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 8
   description: The Football Common API API from iSports API — 8 operation(s) for football common api.
   name: iSports API Football Common API
   slug: isports-api-football-common-api-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Football European Odds (200+ Agencies) API from iSports API — 1 operation(s) for football european odds (200+ agencies).
   name: iSports API Football European Odds (200+ Agencies) API
   slug: isports-api-football-european-odds-200-agencies-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Football Live animation API from iSports API — 1 operation(s) for football live animation.
   name: iSports API Football Live animation API
   slug: isports-api-football-live-animation-api
 - baseURL: https://api.isportsapi.com/
   baseurl_source: declared
+  conformant_ops: 6
   description: The Football Live Data API from iSports API — 13 operation(s) for football live data.
   name: iSports API Football Live Data API
   slug: isports-api-football-live-data-api
@@ -301,6 +315,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/isports-api/terms/isports-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/isports-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/isports-api/privacy/isports-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/isports-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/isports-api/eligibility/isports-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/isports-api-eligibility.yml
 created: '2026-07-28'
 description: 'iSports API is a sports-data provider selling key-authenticated REST/HTTP feeds for football (soccer) and basketball to sportsbooks, media sites and app developers. The catalogue covers 2,000+ football leagues and cups and 800+ basketball leagues and cups across 113 documented GET endpoints: livescores and delta feeds, schedules and results, match events and shooting data, lineups, live text commentary, team, player and referee profiles, transfers, league and cup standings, player and match statistics, FIFA rankings, multi-language name packs, and pre-match, in-play, future and historical odds from 200+ bookmakers. It also ships iframe-embeddable live-animation and livescore widgets. Every response uses the same {code, message, data} envelope returned over HTTP 200, authenticated with an api_key query parameter, and is sold as per-product monthly, quarterly or yearly subscriptions with a 15-day free trial.'
 examples:
@@ -640,7 +669,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Isports Api Finops
+  name: iSports API Finops
   primary_unit: quarter
   service_category: ''
   slug: isports-api-finops
@@ -657,18 +686,18 @@ overview: 'iSports API is listed with 15 APIs on the [APIs.io](https://apis.io/)
   The iSports API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  iSports API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  iSports API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
-- name: Isports Api Plans
+- name: iSports API Plans
   plan_count: 16
   slug: isports-api-plans
-- name: Isports Api Price Estimates
+- name: iSports API Price Estimates
   plan_count: 0
   slug: isports-api-price-estimates
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Isports Api Rate Limits
+  name: iSports API Rate Limits
   slug: isports-api-rate-limits
 rules:
 - authorship: generated
@@ -685,9 +714,20 @@ rules:
   slug: isports-api-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 48.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.62
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -695,13 +735,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 16.0
+    contract_quality: 18.9
     developer_ergonomics: 75.6
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 49.8
+    operational_transparency: 19.0
+  previous_composite: 48.6
   provenance:
     conformance: derived
     contracts:
@@ -715,9 +755,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -726,11 +766,11 @@ score:
 screenshot: https://apis.io/screenshots/isports-api/isports-api-2026-08-17T081004.png
 security:
 - kind: authentication
-  name: Isports Api Authentication
+  name: iSports API Authentication
   slug: isports-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Isports Api Domain Security
+  name: iSports API Domain Security
   slug: isports-api-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

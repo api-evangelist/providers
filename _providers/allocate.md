@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://allocate.co/legal
+- group: commercial
+  href: https://artifacts.apis.io/allocate/terms/allocate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allocate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allocate/privacy/allocate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allocate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allocate/compliance/allocate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/allocate-compliance.yml
 created: '2026-07-17'
 description: Allocate is a technology platform positioned as an "operating system for private markets," enabling wealth advisory firms, family offices, and asset managers to source, transact, and manage private-market investments across venture capital, growth equity, buyouts, and private credit. The platform offers white-label fund creation for advisors, AI-powered portfolio management with document aggregation, curated manager access, and SPV infrastructure for aggregating smaller commitments. Allocate reports over $4.9B in assets on platform, 370+ wealth advisory firm clients, and 1,500+ manager relationships. It is a private company backed by investors including Anthemis, a16z, Portage, and M13. Allocate does not currently publish a public developer program or API; this API Evangelist profile captures its identity and public web properties.
 image: https://allocate.co/favicon.ico
@@ -84,13 +103,24 @@ network: true
 overview: 'Allocate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Private Markets, Wealth Management, Fintech, and Investment Platform.
 
 
-  Allocate''s developer surface includes signup flow, engineering blog, and 6 more developer resources.'
-random_paper: 21
+  Allocate''s developer surface includes signup flow, engineering blog, and 9 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 14.2
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 15.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.02
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +128,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.2
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

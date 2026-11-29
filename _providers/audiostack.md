@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - baseURL: https://v2.api.audio
@@ -90,7 +94,7 @@ apis:
   description: The Story API from AudioStack — 1 operation(s) for story.
   name: AudioStack Story API
   slug: audiostack-story-api
-artifact_total: 18
+artifact_total: 38
 common:
 - group: start
   title: ''
@@ -220,6 +224,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://audiostack.ai/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/audiostack/terms/audiostack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/audiostack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/audiostack/privacy/audiostack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/audiostack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/audiostack/compliance/audiostack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/audiostack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/audiostack/eligibility/audiostack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/audiostack-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/audiostack/data-license/audiostack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/audiostack-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -234,15 +263,75 @@ coverage:
 created: '2026-10-13'
 description: AudioStack provides an AI-driven audio production platform that automates creation of broadcast‑ready audio for agencies, brands, ad‑tech platforms, radio, and video producers. Leveraging a library of 2,600+ voices and over 1,000 sonic assets, it can generate hyper‑local ads at scale, delivering thousands of ads in days with up to 90% faster turnaround. The platform offers embeddable APIs for dynamic creative, story engine, and instant creative solutions, supporting personalized audio content across multiple channels.
 json_schemas:
+- name: AnalyticsUsageResponse
+  property_count: 4
+  slug: audiostack-analytics-usage-response
+- name: Submit a new brief
+  property_count: 3
+  slug: audiostack-create-brief-from-body-request
+- name: Use an already uploaded brief
+  property_count: 3
+  slug: audiostack-create-brief-from-file-request
+- name: Create Brief Response
+  property_count: 1
+  slug: audiostack-create-brief-response
+- name: Submit a new story
+  property_count: 1
+  slug: audiostack-create-story-from-body-request
+- name: Create Story Response
+  property_count: 1
+  slug: audiostack-create-story-response
+- name: GetAudioform202
+  property_count: 2
+  slug: audiostack-get-audioform202
 - name: GetCreatorStoryStoryidResponse
   property_count: 2
   slug: audiostack-get-creator-story-storyid-response
+- name: GetFailedBuildResponse
+  property_count: 4
+  slug: audiostack-get-failed-build-response
+- name: Get Story Response
+  property_count: 4
+  slug: audiostack-get-story-response
+- name: GetSuccessfulBuildResponse
+  property_count: 4
+  slug: audiostack-get-successful-build-response
+- name: PostBatchSuccessResponse
+  property_count: 4
+  slug: audiostack-post-batch-success-response
 - name: PostContentScriptRequest
   property_count: 4
   slug: audiostack-post-content-script-request
 - name: PostCreatorStoryResponse
   property_count: 3
   slug: audiostack-post-creator-story-response
+- name: PostRequestSchema
+  property_count: 1
+  slug: audiostack-post-request-schema
+- name: PostSoundEffectsQueryRequest
+  property_count: 7
+  slug: audiostack-post-sound-effects-query-request
+- name: PostSoundEffectsQueryResponse
+  property_count: 2
+  slug: audiostack-post-sound-effects-query-response
+- name: PostSoundTemplatesQueryRequest
+  property_count: 7
+  slug: audiostack-post-sound-templates-query-request
+- name: PostSoundTemplatesQueryResponse
+  property_count: 2
+  slug: audiostack-post-sound-templates-query-response
+- name: PostSuccessResponse
+  property_count: 4
+  slug: audiostack-post-success-response
+- name: PostVoicesQueryRequest
+  property_count: 7
+  slug: audiostack-post-voices-query-request
+- name: PostVoicesQueryResponse
+  property_count: 2
+  slug: audiostack-post-voices-query-response
+- name: Story Accepted Response
+  property_count: 2
+  slug: audiostack-story-accepted-response
 jsonld:
 - class_count: 3
   name: Audiostack Context
@@ -259,8 +348,8 @@ overview: 'AudioStack is listed with 10 APIs on the [APIs.io](https://apis.io/) 
   The AudioStack catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AudioStack''s developer surface includes getting-started guide, changelog, authentication, documentation, API reference, support, engineering blog, and 21 more developer resources.'
-random_paper: 8
+  AudioStack''s developer surface includes getting-started guide, changelog, authentication, documentation, API reference, support, engineering blog, and 26 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -275,24 +364,41 @@ rules:
     warn: 1
   slug: audiostack-rules
 score:
-  band: developing
-  composite: 40.8
+  band: strong
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.74
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 31
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 35.6
-    contract_quality: 50.2
-    developer_ergonomics: 41.7
-    discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 51.1
+    contract_quality: 59.9
+    developer_ergonomics: 64.3
+    discoverability: 85.7
+    operational_transparency: 42.9
+  previous_composite: 56.7
   provenance:
     conformance: first-party
     contracts:
@@ -310,25 +416,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/audiostack/audiostack-2026-11-03T121317.png
 security:
 - kind: authentication
-  name: Audiostack Authentication
+  name: AudioStack Authentication
   slug: audiostack-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Audiostack Domain Security
+  name: AudioStack Domain Security
   slug: audiostack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Audiostack Trust Center
+  name: AudioStack Trust Center
   slug: audiostack-trust-center
   summary_line: SOC 2, GDPR
 slug: audiostack

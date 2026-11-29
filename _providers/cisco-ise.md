@@ -17,18 +17,21 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,10 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 770
+  human_in_the_loop: 19
+  name: Cisco Identity Services Engine Agentic Access
+  operation_count: 1457
+  slug: cisco-ise-agentic-access
+  summary_line: 1457 operations · 770 acting · 19 human-in-the-loop
 api_count: 104
 apis:
 - baseURL: https://{server}:{port}/ers/config
@@ -1032,7 +1043,7 @@ apis:
   description: The support Bundle API from Cisco Identity Services Engine — 1 operation(s) for support bundle.
   name: Cisco Identity Services Engine support Bundle API
   slug: cisco-ise-support-bundle-api
-artifact_total: 212
+artifact_total: 382
 asyncapis:
 - description: ''
   name: Cisco Ise Webhooks
@@ -1397,38 +1408,578 @@ common:
   title: ''
   type: Overlay
   url: overlays/cisco-ise-open-api-webhooks-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-ise/terms/cisco-ise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-ise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-ise/privacy/cisco-ise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-ise-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/cisco-ise/deprecation/cisco-ise-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cisco-ise-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-ise/compliance/cisco-ise-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cisco-ise-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/cisco-ise/ai-preferences/cisco-ise-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cisco-ise-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-ise/data-license/cisco-ise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cisco-ise-data-license.yml
 created: '2026-08-19'
 description: 'Cisco Identity Services Engine (ISE) is Cisco''s network access control and zero-trust policy platform: 802.1X and RADIUS authentication, TACACS+ device administration, guest and BYOD onboarding, endpoint profiling, posture assessment, and TrustSec security-group segmentation, all driven from a central policy service. It is deployed on-premises or in AWS, Azure and OCI, so its APIs are served by each customer''s own appliance behind the Cisco ISE API Gateway rather than a shared public host. The contracts themselves are public: Cisco publishes 103 machine-readable API descriptions covering 1,490 operations on its DevNet documentation CDN — a consolidated 395-operation ERS Open API, 30 OpenAPI 3.0.x documents for the newer Open API surface (Policy, TrustSec, Certificates, Deployment, Webhooks, Licensing, pxGrid Direct and more), a Monitoring (MnT) OpenAPI, 69 legacy per-resource Swagger 2.0 references, and an outbound Mobile Device Management contract that ISE calls on third-party
   MDM vendors. Authentication is HTTP Basic with ERS Admin and ERS Operator roles; API services are disabled by default and enabled per node.'
 finops:
 - has_sources: true
   method: derived
-  name: Cisco Ise Finops
+  name: Cisco Identity Services Engine Finops
   primary_unit: ''
   service_category: ''
   slug: cisco-ise-finops
   template: true
 image: https://www.cisco.com/web/fw/i/logo-open-graph.gif
+json_schemas:
+- name: AccountConfigurations
+  property_count: 3
+  slug: cisco-ise-account-configurations
+- name: AcctStatusOutputList
+  property_count: 1
+  slug: cisco-ise-acct-status-output-list
+- name: AciConnectionAccessInfo
+  property_count: 7
+  slug: cisco-ise-aci-connection-access-info
+- name: AciConnection
+  property_count: 15
+  slug: cisco-ise-aci-connection
+- name: AciConnectionStatusResponse
+  property_count: 2
+  slug: cisco-ise-aci-connection-status-response
+- name: AciTenantContractListResponseEntity
+  property_count: 2
+  slug: cisco-ise-aci-tenant-contract-list-response-entity
+- name: AciTestConnectivityEntity
+  property_count: 1
+  slug: cisco-ise-aci-test-connectivity-entity
+- name: acibindingsArrayListResponseEntity
+  property_count: 1
+  slug: cisco-ise-acibindings-array-list-response-entity
+- name: acisettingsResponse
+  property_count: 1
+  slug: cisco-ise-acisettings-response
+- name: AcknowledgeAlarmsByIdsRequest
+  property_count: 1
+  slug: cisco-ise-acknowledge-alarms-by-ids-request
+- name: AcknowledgeAlarmsByIdsResponse
+  property_count: 2
+  slug: cisco-ise-acknowledge-alarms-by-ids-response
+- name: AcknowledgeInstancesResponse
+  property_count: 2
+  slug: cisco-ise-acknowledge-instances-response
+- name: ActionRequest
+  property_count: 2
+  slug: cisco-ise-action-request
+- name: ActiveDirectory
+  property_count: 3
+  slug: cisco-ise-active-directory
+- name: AdminGroupResponse
+  property_count: 3
+  slug: cisco-ise-admin-group-response
+- name: AdminUserDetailsResponse
+  property_count: 3
+  slug: cisco-ise-admin-user-details-response
+- name: AdminUserResponse
+  property_count: 3
+  slug: cisco-ise-admin-user-response
+- name: adresourcereservationListResponse
+  property_count: 1
+  slug: cisco-ise-adresourcereservation-list-response
+- name: adresourcereservationResponse
+  property_count: 1
+  slug: cisco-ise-adresourcereservation-response
+- name: AlarmInstancePagedResponseWrapper
+  property_count: 6
+  slug: cisco-ise-alarm-instance-paged-response-wrapper
+- name: AlarmInstancePaginatedResponseWrapper
+  property_count: 9
+  slug: cisco-ise-alarm-instance-paginated-response-wrapper
+- name: AlarmModificationRequest
+  property_count: 30
+  slug: cisco-ise-alarm-modification-request
+- name: AlarmRuleListResponseWrapper
+  property_count: 2
+  slug: cisco-ise-alarm-rule-list-response-wrapper
+- name: AlarmRuleRequest
+  property_count: 30
+  slug: cisco-ise-alarm-rule-request
+- name: AlarmRuleTemplateWrapper
+  property_count: 2
+  slug: cisco-ise-alarm-rule-template-wrapper
+- name: AlarmRuleUpdateRequest
+  property_count: 6
+  slug: cisco-ise-alarm-rule-update-request
+- name: AlarmRuleUpdateResponseWrapper
+  property_count: 2
+  slug: cisco-ise-alarm-rule-update-response-wrapper
+- name: AlarmSummary
+  property_count: 8
+  slug: cisco-ise-alarm-summary
+- name: allowed_name
+  property_count: 1
+  slug: cisco-ise-allowed-name
+- name: allowedprotocolsListResponse
+  property_count: 1
+  slug: cisco-ise-allowedprotocols-list-response
+- name: allowedprotocolsResponse
+  property_count: 1
+  slug: cisco-ise-allowedprotocols-response
+- name: anc.ancendpoint
+  property_count: 1
+  slug: cisco-ise-anc-ancendpoint
+- name: ancendpointListResponse
+  property_count: 1
+  slug: cisco-ise-ancendpoint-list-response
+- name: ancendpointResponse
+  property_count: 1
+  slug: cisco-ise-ancendpoint-response
+- name: ancendpointapply
+  property_count: 1
+  slug: cisco-ise-ancendpointapply
+- name: ancpolicyListResponse
+  property_count: 1
+  slug: cisco-ise-ancpolicy-list-response
+- name: apic.acisettings
+  property_count: 1
+  slug: cisco-ise-apic-acisettings
+- name: AuthStatusOutputList
+  property_count: 1
+  slug: cisco-ise-auth-status-output-list
+- name: AuthenticationRuleListResponseEntity
+  property_count: 2
+  slug: cisco-ise-authentication-rule-list-response-entity
+- name: authorizationprofileListResponse
+  property_count: 1
+  slug: cisco-ise-authorizationprofile-list-response
+- name: authorizationprofileResponse
+  property_count: 1
+  slug: cisco-ise-authorizationprofile-response
+- name: BaseResponse
+  property_count: 2
+  slug: cisco-ise-base-response
+- name: BindCSRRequest
+  property_count: 17
+  slug: cisco-ise-bind-csrrequest
+- name: bindings
+  property_count: 1
+  slug: cisco-ise-bindings
+- name: BulkEndpoints
+  property_count: 1
+  slug: cisco-ise-bulk-endpoints
+- name: bulkrequest
+  property_count: 1
+  slug: cisco-ise-bulkrequest
+- name: byodportalListResponse
+  property_count: 1
+  slug: cisco-ise-byodportal-list-response
+- name: byodportalResponse
+  property_count: 1
+  slug: cisco-ise-byodportal-response
+- name: ca.certificateprofile
+  property_count: 1
+  slug: cisco-ise-ca-certificateprofile
+- name: ca.endpointcert
+  property_count: 1
+  slug: cisco-ise-ca-endpointcert
+- name: CdpClassificationRuleFilterWithPage
+  property_count: 3
+  slug: cisco-ise-cdp-classification-rule-filter-with-page
+- name: CdpClassificationRuleListResponseEntity
+  property_count: 2
+  slug: cisco-ise-cdp-classification-rule-list-response-entity
+- name: CdpClassificationRulePreviewResponseEntity
+  property_count: 2
+  slug: cisco-ise-cdp-classification-rule-preview-response-entity
+- name: CdpClassificationRuleRankRequestList
+  property_count: 1
+  slug: cisco-ise-cdp-classification-rule-rank-request-list
+- name: CdpClassificationRuleResponseEntity
+  property_count: 2
+  slug: cisco-ise-cdp-classification-rule-response-entity
+- name: CdpClassificationRule
+  property_count: 4
+  slug: cisco-ise-cdp-classification-rule
+- name: certificateprofileListResponse
+  property_count: 1
+  slug: cisco-ise-certificateprofile-list-response
+- name: certificateprofileResponse
+  property_count: 1
+  slug: cisco-ise-certificateprofile-response
+- name: certificatetemplateListResponse
+  property_count: 1
+  slug: cisco-ise-certificatetemplate-list-response
+- name: certificatetemplateResponse
+  property_count: 1
+  slug: cisco-ise-certificatetemplate-response
+- name: CoAResult
+  property_count: 2
+  slug: cisco-ise-co-aresult
+- name: CommandSet
+  property_count: 2
+  slug: cisco-ise-command-set
+- name: Condition
+  property_count: 3
+  slug: cisco-ise-condition
+- name: ConfigBackup
+  property_count: 3
+  slug: cisco-ise-config-backup
+- name: ConfigBackupStatusResponse
+  property_count: 2
+  slug: cisco-ise-config-backup-status-response
+- name: ConfigRestore
+  property_count: 4
+  slug: cisco-ise-config-restore
+- name: ConfigScheduleStatusResponse
+  property_count: 2
+  slug: cisco-ise-config-schedule-status-response
+- name: Config
+  property_count: 3
+  slug: cisco-ise-config
+- name: DataAccessByNameResponse
+  property_count: 5
+  slug: cisco-ise-data-access-by-name-response
+- name: DataAccessRequest
+  property_count: 3
+  slug: cisco-ise-data-access-request
+- name: DataAccessResponse
+  property_count: 3
+  slug: cisco-ise-data-access-response
+- name: DataconnectPasswordExpiry
+  property_count: 1
+  slug: cisco-ise-dataconnect-password-expiry
+- name: DataconnectPassword
+  property_count: 1
+  slug: cisco-ise-dataconnect-password
+- name: DataconnectResponse
+  property_count: 2
+  slug: cisco-ise-dataconnect-response
+- name: Dataconnect
+  property_count: 1
+  slug: cisco-ise-dataconnect
+- name: DeviceAdminAuthorizationRuleListResponseEntity
+  property_count: 2
+  slug: cisco-ise-device-admin-authorization-rule-list-response-entity
+- name: DeviceAdminAuthorizationRuleResponseEntity
+  property_count: 2
+  slug: cisco-ise-device-admin-authorization-rule-response-entity
+- name: DeviceTypeEntry
+  property_count: 2
+  slug: cisco-ise-device-type-entry
+- name: DictionaryAttributeListResponseEntity
+  property_count: 2
+  slug: cisco-ise-dictionary-attribute-list-response-entity
+- name: downloadable
+  property_count: 1
+  slug: cisco-ise-downloadable
+- name: downloadableaclListResponse
+  property_count: 1
+  slug: cisco-ise-downloadableacl-list-response
+- name: downloadableaclResponse
+  property_count: 1
+  slug: cisco-ise-downloadableacl-response
+- name: egressmatrixcellListResponse
+  property_count: 1
+  slug: cisco-ise-egressmatrixcell-list-response
+- name: egressmatrixcellResponse
+  property_count: 1
+  slug: cisco-ise-egressmatrixcell-response
+- name: endpointListResponse
+  property_count: 1
+  slug: cisco-ise-endpoint-list-response
+- name: endpointResponse
+  property_count: 1
+  slug: cisco-ise-endpoint-response
+- name: endpointcert
+  property_count: 1
+  slug: cisco-ise-endpointcert
+- name: Error
+  property_count: 2
+  slug: cisco-ise-error
+- name: ERSADResourceReservation_2
+  property_count: 2
+  slug: cisco-ise-ersadresource-reservation-2
+- name: ExportMapper
+  property_count: 6
+  slug: cisco-ise-export-mapper
+- name: ExternalConnectionSummaryResponse
+  property_count: 2
+  slug: cisco-ise-external-connection-summary-response
+- name: ExternalGroupResponse
+  property_count: 4
+  slug: cisco-ise-external-group-response
+- name: ExternalUserResponse
+  property_count: 4
+  slug: cisco-ise-external-user-response
+- name: externalradiusserverListResponse
+  property_count: 1
+  slug: cisco-ise-externalradiusserver-list-response
+- name: FetchEpgRequest
+  property_count: 8
+  slug: cisco-ise-fetch-epg-request
+- name: FileStatus
+  property_count: 2
+  slug: cisco-ise-file-status
+- name: GenerateSelfsignedCertRequest
+  property_count: 32
+  slug: cisco-ise-generate-selfsigned-cert-request
+- name: getall
+  property_count: 1
+  slug: cisco-ise-getall
+- name: getbyname
+  property_count: 1
+  slug: cisco-ise-getbyname
+- name: IdResponseEntity
+  property_count: 1
+  slug: cisco-ise-id-response-entity
+- name: identity.endpoint
+  property_count: 1
+  slug: cisco-ise-identity-endpoint
+- name: IdentityStore
+  property_count: 2
+  slug: cisco-ise-identity-store
+- name: identitystores.adresourcereservation
+  property_count: 1
+  slug: cisco-ise-identitystores-adresourcereservation
+- name: IdentitysyncGetAllResponse
+  property_count: 2
+  slug: cisco-ise-identitysync-get-all-response
+- name: IdentitysyncGetResponse
+  property_count: 2
+  slug: cisco-ise-identitysync-get-response
+- name: IdentitysyncInfo
+  property_count: 1
+  slug: cisco-ise-identitysync-info
+- name: LibraryConditionListResponseEntity
+  property_count: 2
+  slug: cisco-ise-library-condition-list-response-entity
+- name: LibraryConditionResponseEntity
+  property_count: 2
+  slug: cisco-ise-library-condition-response-entity
+- name: MessageResponseEntity
+  property_count: 1
+  slug: cisco-ise-message-response-entity
+- name: MfaFeatureEnable
+  property_count: 1
+  slug: cisco-ise-mfa-feature-enable
+- name: MfaGetAllResponse
+  property_count: 2
+  slug: cisco-ise-mfa-get-all-response
+- name: MfaGetResponse
+  property_count: 2
+  slug: cisco-ise-mfa-get-response
+- name: MfaInfo
+  property_count: 1
+  slug: cisco-ise-mfa-info
+- name: MfaRuleListResponseEntity
+  property_count: 2
+  slug: cisco-ise-mfa-rule-list-response-entity
+- name: MfaRuleResponseEntity
+  property_count: 2
+  slug: cisco-ise-mfa-rule-response-entity
+- name: NetworkConditionListResponseEntity
+  property_count: 2
+  slug: cisco-ise-network-condition-list-response-entity
+- name: NetworkConditionResponseEntity
+  property_count: 2
+  slug: cisco-ise-network-condition-response-entity
+- name: NetworkCondition
+  property_count: 5
+  slug: cisco-ise-network-condition
+- name: network.downloadableacl
+  property_count: 1
+  slug: cisco-ise-network-downloadableacl
+- name: OdbcDetailResponse
+  property_count: 2
+  slug: cisco-ise-odbc-detail-response
+- name: OpenApiAdminGroup
+  property_count: 5
+  slug: cisco-ise-open-api-admin-group
+- name: OpenApiAdminUser
+  property_count: 13
+  slug: cisco-ise-open-api-admin-user
+- name: OpenAPIEndpoint
+  property_count: 22
+  slug: cisco-ise-open-apiendpoint
+- name: OperationResultEntity
+  property_count: 1
+  slug: cisco-ise-operation-result-entity
+- name: OperationResult
+  property_count: 1
+  slug: cisco-ise-operation-result
+- name: patchRequest
+  property_count: 1
+  slug: cisco-ise-patch-request
+- name: policy.allowedprotocols
+  property_count: 1
+  slug: cisco-ise-policy-allowedprotocols
+- name: policy.authorizationprofile
+  property_count: 1
+  slug: cisco-ise-policy-authorizationprofile
+- name: PolicySetListResponseEntity
+  property_count: 2
+  slug: cisco-ise-policy-set-list-response-entity
+- name: PolicySetResponseEntity
+  property_count: 2
+  slug: cisco-ise-policy-set-response-entity
+- name: PolicySet
+  property_count: 11
+  slug: cisco-ise-policy-set
+- name: portal.byodportal
+  property_count: 1
+  slug: cisco-ise-portal-byodportal
+- name: profile_name
+  property_count: 1
+  slug: cisco-ise-profile-name
+- name: profile
+  property_count: 1
+  slug: cisco-ise-profile
+- name: ReadinessResponse
+  property_count: 8
+  slug: cisco-ise-readiness-response
+- name: ReportDefinitionWithSections
+  property_count: 2
+  slug: cisco-ise-report-definition-with-sections
+- name: ResetExternalGroupNames
+  property_count: 1
+  slug: cisco-ise-reset-external-group-names
+- name: Resource
+  property_count: 8
+  slug: cisco-ise-resource
+- name: Result
+  property_count: 1
+  slug: cisco-ise-result
+- name: RuleAuthorizationDeviceAdmin
+  property_count: 4
+  slug: cisco-ise-rule-authorization-device-admin
+- name: RuleMfa
+  property_count: 5
+  slug: cisco-ise-rule-mfa
+- name: ScheduleConfigBackupRequest
+  property_count: 11
+  slug: cisco-ise-schedule-config-backup-request
+- name: search
+  property_count: 1
+  slug: cisco-ise-search
+- name: SelectedEpgApplicationProfileResponse
+  property_count: 2
+  slug: cisco-ise-selected-epg-application-profile-response
+- name: SelectedEpgFilterRequest
+  property_count: 7
+  slug: cisco-ise-selected-epg-filter-request
+- name: SelectedEpgTenantResponse
+  property_count: 2
+  slug: cisco-ise-selected-epg-tenant-response
+- name: SelectedEpgVirtualNetworkResponse
+  property_count: 2
+  slug: cisco-ise-selected-epg-virtual-network-response
+- name: ServiceName
+  property_count: 4
+  slug: cisco-ise-service-name
+- name: SingleAdminGroup
+  property_count: 6
+  slug: cisco-ise-single-admin-group
+- name: StopReplicationStatus
+  property_count: 2
+  slug: cisco-ise-stop-replication-status
+- name: StopReplicationUpdateStatus
+  property_count: 1
+  slug: cisco-ise-stop-replication-update-status
+- name: SuccessResponse
+  property_count: 2
+  slug: cisco-ise-success-response
+- name: SyncUpdate
+  property_count: 2
+  slug: cisco-ise-sync-update
+- name: SystemCert
+  property_count: 21
+  slug: cisco-ise-system-cert
+- name: TaskResponse
+  property_count: 1
+  slug: cisco-ise-task-response
+- name: threat
+  property_count: 1
+  slug: cisco-ise-threat
+- name: TimeAndDateConditionListResponseEntity
+  property_count: 2
+  slug: cisco-ise-time-and-date-condition-list-response-entity
+- name: TimeAndDateConditionResponseEntity
+  property_count: 2
+  slug: cisco-ise-time-and-date-condition-response-entity
+- name: TimeAndDateCondition
+  property_count: 12
+  slug: cisco-ise-time-and-date-condition
+- name: TrustCert
+  property_count: 11
+  slug: cisco-ise-trust-cert
+- name: trustsec.ctsenvdata
+  property_count: 1
+  slug: cisco-ise-trustsec-ctsenvdata
+- name: trustsec.ctsmatrix
+  property_count: 1
+  slug: cisco-ise-trustsec-ctsmatrix
+- name: trustsec.egressmatrixcell
+  property_count: 1
+  slug: cisco-ise-trustsec-egressmatrixcell
+- name: Update
+  property_count: 1
+  slug: cisco-ise-update
+- name: UpdateSystemCertRequest
+  property_count: 16
+  slug: cisco-ise-update-system-cert-request
+- name: UpdateTrustCertRequest
+  property_count: 23
+  slug: cisco-ise-update-trust-cert-request
+- name: UpdatedFieldsResponse
+  property_count: 1
+  slug: cisco-ise-updated-fields-response
+- name: VersionInfo
+  property_count: 1
+  slug: cisco-ise-version-info
+jsonld:
+- class_count: 120
+  name: Cisco Ise Context
+  property_count: 178
+  slug: cisco-ise-context
 layout: provider
 modified: '2026-08-19'
 name: Cisco Identity Services Engine
 nav: Providers
 network: true
-overview: 'Cisco Identity Services Engine publishes 198 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acct Status API, Acct Status TT API, ACI Connection API, and 195 more. Tagged areas include Identity, Network Access, Zero Trust, Security, and Policy.
+overview: 'Cisco Identity Services Engine publishes 104 API contracts, indexed on the [APIs.io](https://apis.io/) network as 198 APIs, including Acct Status API, Acct Status TT API, ACI Connection API, and 195 more. Tagged areas include Identity, Network Access, Zero Trust, Security, and Policy.
 
 
-  The Cisco Identity Services Engine catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Cisco Identity Services Engine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cisco Identity Services Engine''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 69 more developer resources.'
+  Cisco Identity Services Engine''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 75 more developer resources.'
 plans:
-- name: Cisco Ise Plans Pricing
+- name: Cisco Identity Services Engine Plans Pricing
   plan_count: 0
   slug: cisco-ise-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Cisco Ise Rate Limits
+  name: Cisco Identity Services Engine Rate Limits
   slug: cisco-ise-rate-limits
 rules:
 - authorship: generated
@@ -1445,24 +1996,42 @@ rules:
   slug: cisco-ise-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 63.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.74
+      facet: regulatory
+      mean: 20.6
+      score: 38.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.27
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 52.5
+    artifact_dirs: 45
+    catalog_earned: 63.5
     catalog_earned_first_party: 8.0
-    catalog_gap: 62.5
+    catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 1.6
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 63.0
     developer_ergonomics: 73.2
-    discoverability: 78.6
-    operational_transparency: 65.8
-  previous_composite: 57.8
+    discoverability: 89.3
+    operational_transparency: 66.7
+  previous_composite: 61.7
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
@@ -1473,12 +2042,12 @@ score:
     skills: derived
   regulatory:
     applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Securities & Market Data
+    regime_id: securities_market_data
+    score: 38.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1486,19 +2055,19 @@ score:
 screenshot: https://apis.io/screenshots/cisco-ise/cisco-ise-2026-09-02T145046.png
 security:
 - kind: authentication
-  name: Cisco Ise Authentication
+  name: Cisco Identity Services Engine Authentication
   slug: cisco-ise-authentication
   summary_line: http · 4 schemes
 - kind: domain-security
-  name: Cisco Ise Domain Security
+  name: Cisco Identity Services Engine Domain Security
   slug: cisco-ise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cisco Ise Vulnerability Disclosure
+  name: Cisco Identity Services Engine Vulnerability Disclosure
   slug: cisco-ise-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cisco Ise Trust Center
+  name: Cisco Identity Services Engine Trust Center
   slug: cisco-ise-trust-center
   summary_line: FIPS 140-2, FIPS 140-3
 skill_count: 5
@@ -1524,7 +2093,7 @@ tags:
 - 802.1X
 - RADIUS
 - TACACS+
-- TrustSec
+- Trust Sec
 - Guest Access
 - BYOD
 - Endpoint Profiling

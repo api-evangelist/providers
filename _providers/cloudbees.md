@@ -23,14 +23,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.7
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 29
   human_in_the_loop: 0
-  name: Cloudbees Agentic Access
-  operation_count: 79
+  name: CloudBees Agentic Access
+  operation_count: 73
   slug: cloudbees-agentic-access
-  summary_line: 79 operations · 32 acting
+  summary_line: 73 operations · 29 acting
 api_count: 2
 apis:
 - description: CloudBees CI is a hardened, enterprise distribution of Jenkins. The REST API is the Jenkins remote access API exposed at /api on every controller and on individual jobs, runs, queues and nodes. Caller
@@ -154,8 +158,8 @@ apis:
     question: Can I pull my CloudBees CI controller's metadata as XML instead of JSON?
   phrasing_ops: 1
   slug: cloudbees-xml-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Create and manage the components in an organization. A component represents a source code repository that CloudBees Unify tracks. Components can be onboarded with or without an SCM integration, and an
   name: CloudBees Components API
   phrasing_intents:
@@ -164,8 +168,8 @@ apis:
     question: Where can I see both the applications and the components in my organization in one list?
   phrasing_ops: 1
   slug: cloudbees-components-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Discover and manage environments within your organization. Use environments to maintain an up-to-date inventory for feature flag targeting, deployment scripts, and monitoring workflows.
   name: CloudBees Environments API
   phrasing_intents:
@@ -174,8 +178,8 @@ apis:
     question: Which environments exist in my CloudBees organization?
   phrasing_ops: 1
   slug: cloudbees-environments-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Set flag state (enabled or disabled) and targeting rules for a specific environment to determine which users or segments receive each variation.
   name: CloudBees Flag configurations API
   phrasing_intents:
@@ -199,8 +203,8 @@ apis:
     question: Can I copy a flag's setup from staging to other environments?
   phrasing_ops: 6
   slug: cloudbees-flag-configurations-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Create, read, update, and delete custom properties used in targeting conditions and target groups.
   name: CloudBees Flag custom properties API
   phrasing_intents:
@@ -230,8 +234,8 @@ apis:
     question: Which target groups rely on a particular custom property?
   phrasing_ops: 8
   slug: cloudbees-flag-custom-properties-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Track how often each feature flag variation is served within an environment. Use impression data to monitor flag adoption, validate rollout progress, and analyze which variations are being evaluated b
   name: CloudBees Flag lifecycle API
   phrasing_intents:
@@ -243,8 +247,8 @@ apis:
     question: How many times has a feature flag been evaluated over the last day?
   phrasing_ops: 2
   slug: cloudbees-flag-lifecycle-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Control runtime feature visibility and behavior to enable gradual rollouts, A/B testing, progressive delivery, and safe deployments without redeployment.
   name: CloudBees Flags API
   phrasing_intents:
@@ -274,8 +278,8 @@ apis:
     question: In which environments is a particular flag switched on?
   phrasing_ops: 9
   slug: cloudbees-flags-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Define the structural and governance boundaries within a CloudBees Unify tenant. Organizations model business units or departments, support parent-child hierarchies, and inherit configuration—properti
   name: CloudBees Organizations API
   phrasing_intents:
@@ -287,8 +291,8 @@ apis:
     question: How do I look up an organization by its exact domain name?
   phrasing_ops: 2
   slug: cloudbees-organizations-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Create, update, and retrieve CI/CD runs for a component. Attach and list test results, artifacts, security results, evidences, and deployments.
   name: CloudBees Runs API
   phrasing_intents:
@@ -318,8 +322,8 @@ apis:
     question: What compliance evidence has been attached to a run?
   phrasing_ops: 13
   slug: cloudbees-runs-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Define reusable sets of targeting conditions for feature flags. Specify rules once (such as matching users by role, region, or custom property) and apply them across multiple flags. Changes to a targe
   name: CloudBees Target groups API
   phrasing_intents:
@@ -349,8 +353,8 @@ apis:
     question: Which feature flags reference one target group in each environment?
   phrasing_ops: 8
   slug: cloudbees-target-groups-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: List teams, and get a specific team with optional user expansion.
   name: CloudBees Teams API
   phrasing_intents:
@@ -359,8 +363,8 @@ apis:
     question: Which teams belong to a specific organization?
   phrasing_ops: 1
   slug: cloudbees-teams-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: List users in a tenant.
   name: CloudBees Users API
   phrasing_intents:
@@ -372,10 +376,30 @@ apis:
     question: How do I revoke someone's access to my whole organization?
   phrasing_ops: 2
   slug: cloudbees-users-api
-- baseURL: https://example.cloudbees.com
-  baseurl_source: declared
+- baseURL: https://api.cloudbees.io
+  baseurl_source: contract
   description: Edge runners execute jobs on your own infrastructure rather than CloudBees-hosted systems, running builds and other work closer to private resources such as source control, artifact stores, and intern
   name: CloudBees Edge runners API
+  phrasing_intents:
+  - id: EdgeTokensService_CreateEdgeRunnerToken
+    intent: Create an edge runner registration token
+    question: How do I get a short-lived token to register a new edge runner?
+  - id: EdgeRunnerRegistry_ListEdgeRunners
+    intent: List edge runners in an organization
+    question: Which edge runners are registered in my organization?
+  - id: EdgeRunnerRegistry_GetEdgeRunner
+    intent: Get an edge runner
+    question: What execution modes does a particular edge runner support?
+  - id: EdgeRunnerRegistry_DeleteEdgeRunner
+    intent: Unregister an edge runner
+    question: How do I remove an edge runner from my organization?
+  - id: EdgeJobRegistry_ListEdgeJobs
+    intent: List edge jobs in an organization
+    question: What edge jobs are running in my organization right now?
+  - id: EdgeJobRegistry_GetEdgeJob
+    intent: Get an edge job
+    question: What state is a particular edge job in?
+  phrasing_ops: 6
   slug: cloudbees-edge-runners-api
 artifact_total: 101
 asyncapis:
@@ -653,12 +677,27 @@ common:
   title: ''
   type: SDKs
   url: packages/cloudbees-packages.yml
+- group: other
+  href: https://artifacts.apis.io/cloudbees/privacy/cloudbees-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudbees-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/cloudbees/deprecation/cloudbees-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/cloudbees-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudbees/compliance/cloudbees-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cloudbees-compliance.yml
 created: '2025-01-08'
 description: CloudBees provides software delivery automation across continuous integration, continuous deployment, release orchestration, and feature management. Their developer surface includes the CloudBees CI REST API (an extension of the Jenkins REST API), the CloudBees CD/RO REST API for release orchestration, the CloudBees Feature Management REST API (formerly Rollout) for feature flags and environments, and the CloudBees Unify Platform API for the modern unified delivery platform. APIs are generally JSON, token-authenticated, and follow REST conventions.
 finops:
 - has_sources: true
   method: derived
-  name: Cloudbees Finops
+  name: CloudBees Finops
   primary_unit: ''
   service_category: ''
   slug: cloudbees-finops
@@ -841,21 +880,21 @@ modified: '2026-09-05'
 name: CloudBees
 nav: Providers
 network: true
-overview: 'CloudBees publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Computer API, CreateItem API, Job API, and 20 more. Tagged areas include CI/CD, Continuous Delivery, Continuous Integration, Developer Tools, and DevOps.
+overview: 'CloudBees publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Computer API, CreateItem API, Job API, and 20 more. Tagged areas include CI/CD, Continuous Delivery, Continuous Integration, Developer Tools, and DevOps.
 
 
   The CloudBees catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CloudBees'' developer surface includes authentication, documentation, support, engineering blog, changelog, CLI, API reference, and 46 more developer resources.'
+  CloudBees'' developer surface includes authentication, documentation, support, engineering blog, changelog, CLI, API reference, and 49 more developer resources.'
 plans:
-- name: Cloudbees Plans Pricing
+- name: CloudBees Plans Pricing
   plan_count: 1
   slug: cloudbees-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Cloudbees Rate Limits
+  name: CloudBees Rate Limits
   slug: cloudbees-rate-limits
 rules:
 - authorship: unmarked
@@ -871,34 +910,57 @@ rules:
     warn: 6
   slug: cloudbees-rules
 scopes:
-- name: Cloudbees Scopes
+- name: CloudBees Scopes
   scope_count: 4
   slug: cloudbees-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.2
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.63
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 70.8
     catalog_earned_first_party: 16.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 55.3
     contract_governance: 35.6
     contract_quality: 68.1
     developer_ergonomics: 75.6
-    discoverability: 67.5
-    operational_transparency: 81.6
+    discoverability: 68.3
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -915,8 +977,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -924,19 +986,19 @@ score:
 screenshot: https://apis.io/screenshots/cloudbees/cloudbees-2026-06-20T174542.png
 security:
 - kind: authentication
-  name: Cloudbees Authentication
+  name: CloudBees Authentication
   slug: cloudbees-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Cloudbees Domain Security
+  name: CloudBees Domain Security
   slug: cloudbees-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cloudbees Vulnerability Disclosure
+  name: CloudBees Vulnerability Disclosure
   slug: cloudbees-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cloudbees Trust Center
+  name: CloudBees Trust Center
   slug: cloudbees-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 skill_count: 3

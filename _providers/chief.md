@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/chief-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/chief/terms/chief-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chief-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chief/privacy/chief-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chief-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chief/eligibility/chief-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chief-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/chief/data-license/chief-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chief-data-license.yml
 created: '2026-07-17'
 description: Chief is a private membership network built to connect and support senior women leaders, serving executives across more than 10,000 companies with roughly 44% of members in C-suite roles. Membership combines vetted peer Core Groups, one-on-one and group executive coaching, business training (including programming with partners such as The Wharton School), member Clubhouses, and ChiefX events, plus an enterprise offering for companies sponsoring their women leaders. Chief is a membership-and-community company rather than an API provider, so this profile is an identity record in the API Evangelist network with no public developer API surface at this time.
 image: https://chief.com/images/chief_og_meta.png
@@ -80,13 +104,24 @@ network: true
 overview: 'Chief is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Membership, Executive Network, Leadership, and Community.
 
 
-  Chief''s developer surface includes engineering blog, signup flow, and 5 more developer resources.'
-random_paper: 7
+  Chief''s developer surface includes engineering blog, signup flow, and 9 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.9
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.01
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +129,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 11.9
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

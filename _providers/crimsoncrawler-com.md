@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: What the Crimson Crawler API reference covers and how to read it
@@ -192,6 +196,26 @@ common:
   title: ''
   type: Login
   url: https://crimsoncrawler.com/login
+- group: commercial
+  href: https://artifacts.apis.io/crimsoncrawler-com/terms/crimsoncrawler-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crimsoncrawler-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crimsoncrawler-com/privacy/crimsoncrawler-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crimsoncrawler-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crimsoncrawler-com/eligibility/crimsoncrawler-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crimsoncrawler-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/crimsoncrawler-com/data-license/crimsoncrawler-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crimsoncrawler-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: OpenAPI spec at https://crimsoncrawler.com/v1/openapi.json returns 401, indicating authentication is required.
@@ -238,15 +262,15 @@ overview: 'crimsoncrawler-com is listed with 2 APIs on the [APIs.io](https://api
   The crimsoncrawler-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  crimsoncrawler-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+  crimsoncrawler-com''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 28 more developer resources.'
 plans:
-- name: Crimsoncrawler Com Plans Pricing
+- name: crimsoncrawler-com Plans Pricing
   plan_count: 0
   slug: crimsoncrawler-com-plans-pricing
 random_paper: 7
 rate_limits:
 - limit_count: 8
-  name: Crimsoncrawler Com Rate Limits
+  name: crimsoncrawler-com Rate Limits
   slug: crimsoncrawler-com-rate-limits
 rules:
 - authorship: generated
@@ -262,24 +286,41 @@ rules:
     warn: 1
   slug: crimsoncrawler-com-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 43.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.35
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 25.2
-    developer_ergonomics: 42.9
-    discoverability: 48.2
-    operational_transparency: 44.7
-  previous_composite: 45.3
+    contract_quality: 28.9
+    developer_ergonomics: 59.5
+    discoverability: 55.4
+    operational_transparency: 52.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.4
   provenance:
     conformance: derived
     contracts:
@@ -293,10 +334,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -304,15 +345,15 @@ score:
 screenshot: https://apis.io/screenshots/crimsoncrawler-com/crimsoncrawler-com-2026-11-03T125639.png
 security:
 - kind: authentication
-  name: Crimsoncrawler Com Authentication
+  name: crimsoncrawler-com Authentication
   slug: crimsoncrawler-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Crimsoncrawler Com Domain Security
+  name: crimsoncrawler-com Domain Security
   slug: crimsoncrawler-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crimsoncrawler Com Vulnerability Disclosure
+  name: crimsoncrawler-com Vulnerability Disclosure
   slug: crimsoncrawler-com-vulnerability-disclosure
   summary_line: no policy recorded
 slug: crimsoncrawler-com

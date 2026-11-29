@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,55 +25,130 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
-    pagination_ratio: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Oddsrelay Agentic Access
+  name: OddsRelay Agentic Access
   operation_count: 14
   slug: oddsrelay-agentic-access
   summary_line: 14 operations
-api_count: 1
+api_count: 2
 apis:
+- baseURL: https://api.oddsrelay.io
+  baseurl_source: declared
+  description: Matched boards, raw, one event.
+  name: OddsRelay Odds API
+  phrasing_intents:
+  - id: getMatchedBoard
+    intent: Get a matched board of prices
+    question: How do I get bookmaker and exchange prices matched together for a sport?
+  - id: getRawBoard
+    intent: Get every venue's prices per event
+    question: How do I get raw prices from every bookmaker and exchange for an event?
+  - id: getRawEvent
+    intent: Get one event's raw prices
+    question: How do I get raw prices for a single event from the raw board?
+  phrasing_ops: 3
+  slug: oddsrelay-odds-api
+- baseURL: https://api.oddsrelay.io
+  baseurl_source: declared
+  conformant_ops: 2
+  description: Coverage, status, health, liveness and this document.
+  name: OddsRelay Service API
+  phrasing_intents:
+  - id: getCoverage
+    intent: Check which sports and venues are covered
+    question: Which sports and venues does OddsRelay cover in a region?
+  - id: getStatus
+    intent: Check product status per region
+    question: Is the odds service up and serving boards in a region?
+  - id: getHealth
+    intent: Check board freshness and event counts
+    question: How fresh are the odds boards?
+  - id: getOpenApi
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document for the service?
+  - id: getLiveness
+    intent: Check the service is up
+    question: Is the service up and responding?
+  phrasing_ops: 5
+  slug: oddsrelay-service-api
 - baseURL: https://api.oddsrelay.io
   baseurl_source: declared
   description: Usage and prices. Free.
   name: OddsRelay Account API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check my plan, balance and flood cap
+    question: What plan is my key on and how much of my flood cap is left?
+  - id: getPricing
+    intent: Get the price table for every call
+    question: How much does each byte of data cost across the API?
+  phrasing_ops: 2
   slug: oddsrelay-account-api
 - baseURL: https://api.oddsrelay.io
   baseurl_source: declared
   description: Sports, events, venues, regions. Free.
   name: OddsRelay Discovery API
+  phrasing_intents:
+  - id: listSports
+    intent: List sports and competitions
+    question: Which sports and competitions are on the matched boards?
+  - id: listEvents
+    intent: List events in a sport
+    question: What events are on the matched boards for a sport?
+  - id: listBookmakers
+    intent: List bookmakers and exchanges
+    question: Which bookmakers and exchanges does the API serve?
+  - id: listRegions
+    intent: List regions covered by my key
+    question: Which regions does my key cover?
+  phrasing_ops: 4
   slug: oddsrelay-discovery-api
 - baseURL: https://api.oddsrelay.io
   baseurl_source: declared
-  description: Matched boards, raw, one event.
-  name: OddsRelay Odds API
-  slug: oddsrelay-odds-api
-- baseURL: https://api.oddsrelay.io
-  baseurl_source: declared
-  description: Coverage, status, health, liveness and this document.
-  name: OddsRelay Service API
-  slug: oddsrelay-service-api
-artifact_total: 22
+  description: 'Historical odds, bookmakers and exchanges (`bookmakersOnly=true`: bookmakers alone): the board as of any instant since 2026-10-17 (nothing before 2026-10-15 is ever served), event histories, closing l'
+  name: OddsRelay Historical API
+  slug: oddsrelay-historical-api
+artifact_total: 23
 common:
+- group: commercial
+  href: https://artifacts.apis.io/oddsrelay/finops/oddsrelay-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/oddsrelay-finops.yml
+- group: other
+  href: https://artifacts.apis.io/oddsrelay/overlays/oddsrelay-account-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/oddsrelay-account-api-phrasing-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/oddsrelay/integrations/oddsrelay-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/oddsrelay-integration-edges.yml
 - group: other
   href: https://artifacts.apis.io/oddsrelay/capabilities/oddsrelay-capability-edges.yml
   title: ''
@@ -264,12 +339,37 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/oddsrelay
+- group: commercial
+  href: https://artifacts.apis.io/oddsrelay/terms/oddsrelay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oddsrelay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oddsrelay/privacy/oddsrelay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oddsrelay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oddsrelay/eligibility/oddsrelay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oddsrelay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oddsrelay/ai-preferences/oddsrelay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oddsrelay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oddsrelay/data-license/oddsrelay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oddsrelay-data-license.yml
 created: '2026-10-09'
-description: 'OddsRelay is a UK-based odds-data API for businesses, serving prices from 140+ bookmakers (60+ live in the UK & Ireland) through one keyed REST API: each bookmaker''s raw prices, and matched feeds pairing every bookmaker back price with the best exchange lay price on Betfair, Smarkets, Matchbook and BETDAQ plus the liquidity at that lay. It is a data supplier, not an operator, and takes no bets.'
+description: OddsRelay provides a comprehensive odds data service for developers and businesses, delivering real‑time bookmaker prices and matched exchange lay prices across the UK and Ireland. The platform aggregates raw odds from hundreds of bookmakers and enriches them with liquidity information from major betting exchanges, offering both raw and ready‑matched data streams via a simple REST API. It is positioned as a data supplier, not a betting operator, and emphasizes easy integration, transparent pricing, and reliable coverage for sports betting applications.
 finops:
 - has_sources: true
   method: derived
-  name: Oddsrelay Finops
+  name: OddsRelay Finops
   primary_unit: subscription
   service_category: ''
   slug: oddsrelay-finops
@@ -304,70 +404,81 @@ modified: '2026-10-09'
 name: OddsRelay
 nav: Providers
 network: true
-overview: 'OddsRelay publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Discovery API, Odds API, and 1 more. Tagged areas include Company, Sports Betting, Odds, Sports Data, and Matched Betting.
+overview: 'OddsRelay publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Odds API, Service API, Account API, and 2 more. Tagged areas include Company, Sports Betting, Odds, Sports Data, and Matched Betting.
 
 
   The OddsRelay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OddsRelay''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, getting-started guide, pricing, and 34 more developer resources.'
+  OddsRelay''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, getting-started guide, pricing, and 42 more developer resources.'
 plans:
-- name: Oddsrelay Plans Pricing
+- name: OddsRelay Plans Pricing
   plan_count: 5
   slug: oddsrelay-plans-pricing
-- name: Oddsrelay Price Estimates
+- name: OddsRelay Price Estimates
   plan_count: 0
   slug: oddsrelay-price-estimates
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 3
-  name: Oddsrelay Rate Limits
+  name: OddsRelay Rate Limits
   slug: oddsrelay-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: OddsRelay API Rules
-  rule_count: 15
+  rule_count: 57
   severity_counts:
-    error: 11
+    error: 51
     hint: 0
-    info: 1
-    warn: 3
+    info: 2
+    warn: 4
   slug: oddsrelay-rules
 score:
-  band: strong
-  composite: 58.8
+  band: exemplar
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 68.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.13
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 72.7
-    developer_ergonomics: 43.5
-    discoverability: 73.2
-    operational_transparency: 60.5
+    contract_quality: 74.8
+    developer_ergonomics: 66.1
+    discoverability: 83.9
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.2
+  previous_composite: 71.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 4
+      marker_coverage: 0.0
+      total: 5
     mcp: derived
     skills: derived
   regulatory:
@@ -375,10 +486,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -386,15 +497,15 @@ score:
 screenshot: https://apis.io/screenshots/oddsrelay/oddsrelay-2026-10-11T111808.png
 security:
 - kind: authentication
-  name: Oddsrelay Authentication
+  name: OddsRelay Authentication
   slug: oddsrelay-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Oddsrelay Domain Security
+  name: OddsRelay Domain Security
   slug: oddsrelay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Oddsrelay Vulnerability Disclosure
+  name: OddsRelay Vulnerability Disclosure
   slug: oddsrelay-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

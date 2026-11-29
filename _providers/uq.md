@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: UQ operates a SAML 2.0 Shibboleth identity provider, entityID urn:mace:federation.org.au:testfed:uq.edu.au, with SSO endpoints for the HTTP-Redirect, HTTP-POST and HTTP-POST-SimpleSign bindings. The e
@@ -182,17 +186,32 @@ common:
   title: ''
   type: x-blogs
   url: blogs/blogs.json
+- group: commercial
+  href: https://artifacts.apis.io/uq/terms/uq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uq/privacy/uq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uq-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/uq/ai-preferences/uq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uq-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of Queensland (UQ) is a public research university in Brisbane, Australia, a member of the Group of Eight and of Universitas 21. Like nearly every institution of its kind, UQ is a federation of buyers rather than an API producer, and its programmable footprint has to be described honestly: UQ operates no developer portal, publishes no API terms, and offers no self-service registration for any interface. What it does operate, verified live on 2026-08-30, is three genuinely institution-run machine-readable surfaces. First, a keyless status API at status.its.uq.edu.au serving JSON, RSS and SVG covering 678 systems across 43 service categories. Second, a SAML 2.0 Shibboleth identity provider that self-serves its own EntityDescriptor at idp-prod.uq.edu.au and is registered in the Australian Access Federation alongside 27 UQ-operated service providers. Third, the UQ eSpace repository API on UQ''s own host api.library.uq.edu.au, built and run by UQ Library''s own engineering
   team in the open on GitHub, but blocked to outside clients by a CloudFront WAF. UQ''s institutional data platforms — the Central Integration Platform and Data Hub — are real but entirely gated behind an access-request process. Its discovery layer (Ex Libris Primo), reading lists (Talis Aspire) and open-data publishing (the Queensland Government CKAN portal) are tenancies on platforms other parties operate, and are recorded here as tenant relationships rather than as UQ contracts.'
 examples:
 - key_count: 2
-  name: Uq Status Index Example
+  name: University of Queensland Status Index Example
   slug: uq-status-index-example
 finops:
 - has_sources: true
   method: generated
-  name: Uq Finops
+  name: University of Queensland Finops
   primary_unit: ''
   service_category: Education
   slug: uq-finops
@@ -212,21 +231,21 @@ modified: '2026-08-30'
 name: University of Queensland
 nav: Providers
 network: true
-overview: 'University of Queensland publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Issues API, Status API, and 6 more. Tagged areas include University, Higher Education, Education, Australia, and Group of Eight.
+overview: 'University of Queensland publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Issues API, Status API, and 6 more. Tagged areas include University, Higher Education, Education, Australia, and Group of Eight.
 
 
   The University of Queensland catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Queensland''s developer surface includes status page, engineering blog, support, and 23 more developer resources.'
+  University of Queensland''s developer surface includes status page, engineering blog, support, and 26 more developer resources.'
 plans:
-- name: Uq Plans Pricing
+- name: University of Queensland Plans Pricing
   plan_count: 2
   slug: uq-plans-pricing
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 1
-  name: Uq Rate Limits
+  name: University of Queensland Rate Limits
   slug: uq-rate-limits
 rules:
 - authorship: derived
@@ -241,10 +260,21 @@ rules:
     warn: 2
   slug: uq-status-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 26.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.88
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -252,12 +282,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 7.6
-    contract_quality: 19.6
+    contract_quality: 21.9
     developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -265,7 +295,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 25.9
+  previous_composite: 26.9
   provenance:
     conformance: first-party
     contracts:
@@ -278,9 +308,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,11 +319,11 @@ score:
 screenshot: https://apis.io/screenshots/uq/uq-2026-06-20T200520.png
 security:
 - kind: authentication
-  name: Uq Status Authentication
+  name: University of Queensland Status Authentication
   slug: uq-status-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Uq Domain Security
+  name: University of Queensland Domain Security
   slug: uq-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: uq

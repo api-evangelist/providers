@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rawg Agentic Access
+  name: RAWG Agentic Access
   operation_count: 60
   slug: rawg-agentic-access
   summary_line: 60 operations
@@ -192,21 +196,21 @@ created: '2025-02-08'
 description: RAWG is the largest video game database and game discovery service, providing access to more than 350,000 games across 50+ platforms with rich metadata including tags, genres, developers, publishers, creators, release dates, Metacritic ratings, store links, ESRB ratings, average playtime, achievements, screenshots, trailers, and social media data. RAWG offers a free REST API for personal and small commercial use with API key authentication, enabling developers to search and filter games by platform, genre, developer, publisher, tag, release date, and rating. The API also provides endpoints for exploring game series, DLCs, development team members, and visually similar games (enterprise tier). RAWG is used by developers building game discovery apps, recommendation engines, gaming dashboards, and data warehouses.
 examples:
 - key_count: 38
-  name: Rawg Game Detail Example
+  name: RAWG Game Detail Example
   slug: rawg-game-detail-example
 - key_count: 4
-  name: Rawg Games List Example
+  name: RAWG Games List Example
   slug: rawg-games-list-example
 - key_count: 4
-  name: Rawg Genres List Example
+  name: RAWG Genres List Example
   slug: rawg-genres-list-example
 - key_count: 4
-  name: Rawg Platforms List Example
+  name: RAWG Platforms List Example
   slug: rawg-platforms-list-example
 finops:
 - has_sources: false
   method: generated
-  name: Rawg Finops
+  name: RAWG Finops
   primary_unit: request
   service_category: API
   slug: rawg-finops
@@ -217,7 +221,7 @@ json_schemas:
   property_count: 34
   slug: rawg-game
 json_structures:
-- name: Rawg Game Structure
+- name: RAWG Game Structure
   property_count: 0
   slug: rawg-game-structure
 jsonld:
@@ -230,7 +234,7 @@ modified: '2026-05-19'
 name: RAWG
 nav: Providers
 network: true
-overview: 'RAWG publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Creator Roles API, Creators API, Developers API, and 6 more. Tagged areas include Database, Entertainment, Game Discovery, Games, and Gaming.
+overview: 'RAWG publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Creator Roles API, Creators API, Developers API, and 6 more. Tagged areas include Database, Entertainment, Game Discovery, Games, and Gaming.
 
 
   The RAWG catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -238,13 +242,13 @@ overview: 'RAWG publishes 9 API contracts indexed on the [APIs.io](https://apis.
 
   RAWG''s developer surface includes authentication, documentation, signup flow, engineering blog, and 9 more developer resources.'
 plans:
-- name: Rawg Plans Pricing
+- name: RAWG Plans Pricing
   plan_count: 3
   slug: rawg-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Rawg Rate Limits
+  name: RAWG Rate Limits
   slug: rawg-rate-limits
 rules:
 - authorship: generated
@@ -272,7 +276,18 @@ rules:
   slug: rawg-rules
 score:
   band: thin
-  composite: 35.6
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 34.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.53
   coverage:
     artifact_dirs: 20
     catalog_earned: 68.4
@@ -280,14 +295,14 @@ score:
     catalog_gap: 46.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 52.9
+    contract_quality: 57.6
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   previous_composite: 34.5
   provenance:
     agentic_access: derived
@@ -301,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -312,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/rawg/rawg-2026-06-20T192612.png
 security:
 - kind: authentication
-  name: Rawg Authentication
+  name: RAWG Authentication
   slug: rawg-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rawg Domain Security
+  name: RAWG Domain Security
   slug: rawg-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: rawg

@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 49.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Hydro Quebec Agentic Access
+  name: Hydro-Québec Agentic Access
   operation_count: 32
   slug: hydro-quebec-agentic-access
   summary_line: 32 operations
@@ -56,11 +59,13 @@ apis:
   slug: hydro-quebec-open-data-search-api-v1
 - baseURL: https://donnees.hydroquebec.com/api/explore/v2.1
   baseurl_source: declared
+  conformant_ops: 0
   description: API to enumerate datasets
   name: Hydro-Québec Catalog API
   slug: hydro-quebec-catalog-api
 - baseURL: https://donnees.hydroquebec.com/api/explore/v2.1
   baseurl_source: declared
+  conformant_ops: 3
   description: API to work on records
   name: Hydro-Québec Dataset API
   slug: hydro-quebec-dataset-api
@@ -258,6 +263,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydro-quebec/terms/hydro-quebec-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hydro-quebec-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hydro-quebec/privacy/hydro-quebec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hydro-quebec-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydro-quebec/data-license/hydro-quebec-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hydro-quebec-data-license.yml
 created: '2026-07-27'
 description: Hydro-Québec is the government-owned Crown corporation that generates, transmits and distributes almost all of the electricity consumed in Québec, Canada — a vertically integrated, near-monopoly utility running one of the largest hydroelectric fleets in the world and serving roughly 4.6 million customer accounts across the province. It sits at every point of the value chain at once, as generator, transmission owner, distributor and retailer, plus a cross-border exporter into the New England and New York markets. Its API posture is a clean split. Market and grid data is genuinely open — a public Opendatasoft-powered portal at donnees.hydroquebec.com serves 26 datasets (electricity demand and generation, imports and exports, outages, GHG emission factors, hydrometric and weather data, winter peak demand events, vegetation control) through a documented, anonymously callable REST API with a machine-readable OpenAPI 3.0.3 description and a DCAT catalog export, licensed CC BY-NC 4.0.
   Consumer data is closed — there is no documented customer-facing API, no Green Button Download My Data or Connect My Data service, and no third-party consent flow; a customer's own usage is reachable only by logging into the Espace client web portal. Québec has no consumer energy data right. Ontario's Green Button regulation (O. Reg. 633/21 under the Electricity Act, 1998) is province-specific and does not bind Hydro-Québec, and Canada has no national equivalent to Australia's Consumer Data Right energy regime. Open market data, closed consumer data, no mandate.
@@ -271,17 +291,17 @@ modified: '2026-07-27'
 name: Hydro-Québec
 nav: Providers
 network: true
-overview: 'Hydro-Québec publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Dataset API, and 1 more. Tagged areas include Energy, Canada, Utilities, Electricity, and Grid.
+overview: 'Hydro-Québec publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Catalog API, Dataset API, and 1 more. Tagged areas include Energy, Canada, Utilities, Electricity, and Grid.
 
 
   The Hydro-Québec catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hydro-Québec''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
-random_paper: 0
+  Hydro-Québec''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Hydro Quebec Rate Limits
+  name: Hydro-Québec Rate Limits
   slug: hydro-quebec-rate-limits
 rules:
 - authorship: generated
@@ -297,28 +317,39 @@ rules:
     warn: 2
   slug: hydro-quebec-rules
 scopes:
-- name: Hydro Quebec Scopes
+- name: Hydro-Québec Scopes
   scope_count: 1
   slug: hydro-quebec-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 54.9
+  composite: 57.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.91
+      facet: regulatory
+      mean: 13.2
+      score: 45.9
+      weight: 0.15
+    base: 52.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 57.2
+    contract_quality: 63.7
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.4
+  previous_composite: 57.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -343,8 +374,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 45.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -353,15 +384,15 @@ score:
 screenshot: https://apis.io/screenshots/hydro-quebec/hydro-quebec-2026-08-07T170514.png
 security:
 - kind: authentication
-  name: Hydro Quebec Authentication
+  name: Hydro-Québec Authentication
   slug: hydro-quebec-authentication
   summary_line: none/apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Hydro Quebec Domain Security
+  name: Hydro-Québec Domain Security
   slug: hydro-quebec-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hydro Quebec Vulnerability Disclosure
+  name: Hydro-Québec Vulnerability Disclosure
   slug: hydro-quebec-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 5

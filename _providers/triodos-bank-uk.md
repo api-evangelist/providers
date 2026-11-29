@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 1
-  name: Triodos Bank Uk Agentic Access
+  name: Triodos Bank UK Agentic Access
   operation_count: 101
   slug: triodos-bank-uk-agentic-access
   summary_line: 101 operations · 49 acting · 1 human-in-the-loop
@@ -270,6 +274,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/triodos-bank-uk-llms.txt
+- group: other
+  href: https://artifacts.apis.io/triodos-bank-uk/privacy/triodos-bank-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/triodos-bank-uk-privacy-policy.yml
 created: '2026-07-23'
 description: Triodos Bank UK Limited is a values-based, sustainability-focused bank headquartered in Bristol, England, and the UK arm of Triodos Bank N.V. (founded 1980, Netherlands), one of Europe's leading ethical banks. Ownership of the parent sits with the SAAT foundation (Stichting Administratiekantoor Aandelen Triodos Bank), which issues depositary receipts rather than tradable shares, so Triodos is neither a conventional listed plc nor a customer mutual; it is a certified B Corporation that lends only to organisations delivering positive social, environmental, and cultural impact. Triodos Bank UK Ltd (company no. 11379025) is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and PRA (FRN 817008). As an FCA-authorised ASPSP it meets UK Open Banking / PSD2 obligations, but - unlike the CMA9 - it is a specialist lender that implements the Berlin Group NextGenPSD2 (XS2A) standard rather than the OBIE UK Read/Write standard, publishing a
   single developer platform at developer.triodos.com covering its UK, Netherlands, and Belgium account holders. Its production XS2A APIs provide Account Information (AIS), Payment Initiation (PIS), and Confirmation of Funds (CoF) services, secured with OAuth2/OpenID Connect authorization, mutual-TLS client authentication, eIDAS/QWAC certificates, and PSD2 strong customer authentication, with a full sandbox for onboarding and testing.
@@ -279,14 +288,14 @@ modified: '2026-07-23'
 name: Triodos Bank UK
 nav: Providers
 network: true
-overview: 'Triodos Bank UK publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information Service API, Authorization Endpoint API, Client Registration Endpoint API, and 7 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and XS2A.
+overview: 'Triodos Bank UK publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account Information Service API, Authorization Endpoint API, Client Registration Endpoint API, and 7 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and XS2A.
 
 
   The Triodos Bank UK catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Triodos Bank UK''s developer surface includes authentication, sandbox, changelog, API reference, signup flow, documentation, getting-started guide, and 28 more developer resources.'
-random_paper: 10
+  Triodos Bank UK''s developer surface includes authentication, sandbox, changelog, API reference, signup flow, documentation, getting-started guide, and 29 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -301,28 +310,45 @@ rules:
     warn: 13
   slug: triodos-bank-uk-rules
 scopes:
-- name: Triodos Bank Uk Scopes
+- name: Triodos Bank UK Scopes
   scope_count: 5
   slug: triodos-bank-uk-scopes
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 46.3
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.81
+      facet: regulatory
+      mean: 20.4
+      score: 59.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.81
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 24.5
     contract_governance: 18.2
-    contract_quality: 43.9
+    contract_quality: 47.8
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -331,7 +357,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 42.9
+  previous_composite: 46.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,8 +382,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 59.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -365,15 +391,15 @@ score:
 screenshot: https://apis.io/screenshots/triodos-bank-uk/triodos-bank-uk-2026-08-17T082439.png
 security:
 - kind: authentication
-  name: Triodos Bank Uk Authentication
+  name: Triodos Bank UK Authentication
   slug: triodos-bank-uk-authentication
   summary_line: oauth2/openIdConnect/mutualTLS/httpMessageSignature/http-basic · 4 schemes
 - kind: domain-security
-  name: Triodos Bank Uk Domain Security
+  name: Triodos Bank UK Domain Security
   slug: triodos-bank-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Triodos Bank Uk Vulnerability Disclosure
+  name: Triodos Bank UK Vulnerability Disclosure
   slug: triodos-bank-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

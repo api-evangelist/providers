@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 57.2
-  scored_at: '2026-11-06'
+  score: 60.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Deploy Social Agentic Access
+  name: deploy.social Agentic Access
   operation_count: 18
   slug: deploy-social-agentic-access
   summary_line: 18 operations · 9 acting
@@ -72,7 +76,7 @@ apis:
   description: What goes out, where, and when.
   name: deploy.social Posts API
   slug: deploy-social-posts-api
-artifact_total: 20
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/deploy-social/agentic-access/deploy-social-agentic-access.yml
@@ -246,8 +250,41 @@ common:
   title: ''
   type: Support
   url: mailto:hello@deploy.social
+- group: commercial
+  href: https://artifacts.apis.io/deploy-social/terms/deploy-social-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deploy-social-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deploy-social/privacy/deploy-social-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deploy-social-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deploy-social/eligibility/deploy-social-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deploy-social-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deploy-social/ai-preferences/deploy-social-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deploy-social-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deploy-social/data-license/deploy-social-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deploy-social-data-license.yml
 created: '2026-11-05'
 description: 'deploy.social, operated by Deploy Social LLC of Bozeman, Montana, is a cross-posting service for short-form video: upload one video and it publishes to YouTube Shorts, Instagram Reels, TikTok, Facebook Reels, Threads, X and Bluesky at once, with photo and text posts, scheduling, batches, a media library, team workspaces and client approval. On its Standard and Studio plans it offers a REST API (https://api.deploy.social/v1, workspace API key as bearer token) and a remote MCP server that let your own code or an AI assistant upload media, create drafts and publish to connected accounts. A free plan covers five posts a month.'
+finops:
+- has_sources: true
+  method: derived
+  name: deploy.social Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: deploy-social-finops
+  template: false
 image: https://deploy.social/opengraph-image.png?bb7c5600f2ef16bf
 json_schemas:
 - name: CreatePost
@@ -282,21 +319,21 @@ modified: '2026-11-05'
 name: deploy.social
 nav: Providers
 network: true
-overview: 'deploy.social publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Destinations API, Media API, and 1 more. Tagged areas include Company, Social Media, Video, Short-Form Video, and Cross-Posting.
+overview: 'deploy.social publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Destinations API, Media API, and 1 more. Tagged areas include Company, Social Media, Video, Short-Form Video, and Cross-Posting.
 
 
   The deploy.social catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  deploy.social''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, quickstart, pricing, and 30 more developer resources.'
+  deploy.social''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, quickstart, pricing, and 35 more developer resources.'
 plans:
-- name: Deploy Social Plans Pricing
+- name: deploy.social Plans Pricing
   plan_count: 3
   slug: deploy-social-plans-pricing
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 7
-  name: Deploy Social Rate Limits
+  name: deploy.social Rate Limits
   slug: deploy-social-rate-limits
 rules:
 - authorship: generated
@@ -313,21 +350,46 @@ rules:
   slug: deploy-social-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.67
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 86.8
+    artifact_dirs: 38
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 66.4
+    contract_quality: 78.0
     developer_ergonomics: 47.0
-    discoverability: 71.7
-    operational_transparency: 47.4
+    discoverability: 75.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -343,20 +405,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Deploy Social Authentication
+  name: deploy.social Authentication
   slug: deploy-social-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Deploy Social Domain Security
+  name: deploy.social Domain Security
   slug: deploy-social-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

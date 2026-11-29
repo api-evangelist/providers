@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-oriented JSON REST API exposing a Getro network's companies, jobs and contacts, plus shared reference collections (job functions, industry tags, locations). Bearer API-key auth, URI-path versioni
@@ -135,6 +139,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/getro-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/getro/terms/getro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getro/eligibility/getro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getro/ai-preferences/getro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getro/data-license/getro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getro-data-license.yml
 created: '2026-07-17'
 description: Getro provides talent and hiring software for venture-capital firms and professional communities. Its flagship product GetroJobs aggregates every open role across a network's companies into a single automatically-updated job board, while GetroConnect adds a relationship layer for warm introductions at scale — People Finder, Company Research, contact outreach and lightweight CRM. Getro exposes a Network API (v2), a read-oriented JSON REST API that lets a network programmatically page through its companies, jobs and contacts. The API is authenticated with a bearer API key, versioned in the URI path, rate limited to 30 requests per minute, and documented on the Getro developer portal. Getro was founded out of the Techstars community and is now part of Findem.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/getro.png
@@ -146,17 +170,28 @@ network: true
 overview: 'Getro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Job, Talent, Hiring, and Recruiting.
 
 
-  Getro''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 13 more developer resources.'
-random_paper: 17
+  Getro''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 17 more developer resources.'
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Getro Rate Limits
   slug: getro-rate-limits
 score:
   band: thin
-  composite: 29.1
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 28.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.6
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -164,13 +199,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 29.1
+    operational_transparency: 23.8
+  previous_composite: 28.6
   provenance:
     mcp: derived
   regulatory:
@@ -178,9 +213,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

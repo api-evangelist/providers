@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -178,7 +182,7 @@ modified: '2026-05-08'
 name: Pika Labs
 nav: Providers
 network: true
-overview: 'Pika Labs publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cancel API, Result API, Status API, and 2 more. Tagged areas include Artificial Intelligence, Video Generation, Multi-Modal, and Generative.
+overview: 'Pika Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Cancel API, Result API, Status API, and 2 more. Tagged areas include Artificial Intelligence, Video Generation, Multi-Modal, and Generative.
 
 
   The Pika Labs catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -189,7 +193,7 @@ plans:
 - name: Pika Labs Plans Pricing
   plan_count: 2
   slug: pika-labs-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Pika Labs Rate Limits
@@ -209,7 +213,24 @@ rules:
   slug: pika-labs-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.18
+      facet: regulatory
+      mean: 17.9
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.0
   coverage:
     artifact_dirs: 17
     catalog_earned: 56.0
@@ -219,13 +240,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 55.5
+    contract_quality: 62.5
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 30.7
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 32.0
   provenance:
     agentic_access: derived
     contracts:
@@ -238,9 +259,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

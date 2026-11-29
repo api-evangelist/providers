@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Cerebelly's Universal Commerce Protocol (UCP) MCP endpoint, served anonymously from the storefront host. A tools/list call returns 13 tools with full JSON Schema draft 2020-12 input schemas covering c
@@ -157,6 +161,31 @@ common:
   title: ''
   type: WhereToBuy
   url: https://cerebelly.com/pages/where-to-buy
+- group: commercial
+  href: https://artifacts.apis.io/cerebelly/terms/cerebelly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cerebelly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cerebelly/privacy/cerebelly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cerebelly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cerebelly/eligibility/cerebelly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cerebelly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cerebelly/ai-preferences/cerebelly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cerebelly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cerebelly/data-license/cerebelly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cerebelly-data-license.yml
 created: '2026-08-09'
 description: 'Cerebelly is an organic baby and toddler food company founded by a practicing neurosurgeon with a PhD in developmental neurobiology from Stanford, making veggie-first purees, bone-broth protein purees, dairy-free smoothie pouches, Smart Bars and Clever Bars formulated around 16 brain-supporting nutrients. Its direct-to-consumer storefront at cerebelly.com runs on Shopify, and that storefront is its API surface: an anonymous Universal Commerce Protocol (UCP) MCP endpoint exposing 13 catalog, cart and checkout tools, a public Shopify Storefront GraphQL API answering unauthenticated introspection, an OpenID Connect customer-account authorization server, and a published llms.txt / agents.md pair that tells AI shopping agents how to transact. Cerebelly ships no developer program of its own — every machine-readable surface here is the Shopify commerce platform as deployed on Cerebelly''s own hosts.'
 image: https://cdn.shopify.com/s/files/1/0745/9091/2725/files/Cerebelly_Pantry_01_6a49ec81-265a-437a-ba3d-b5b94590be47.png?v=1759935945
@@ -176,7 +205,7 @@ network: true
 overview: 'Cerebelly is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Baby Food, Consumer Packaged Goods, Food and Beverage, and E-Commerce.
 
 
-  Cerebelly''s developer surface includes documentation, authentication, engineering blog, support, signup flow, and 19 more developer resources.'
+  Cerebelly''s developer surface includes documentation, authentication, engineering blog, support, signup flow, and 24 more developer resources.'
 random_paper: 15
 scopes:
 - name: Cerebelly Scopes
@@ -185,9 +214,20 @@ scopes:
   summary_line: 4 scopes · authorization_code
 score:
   band: thin
-  composite: 27.9
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 27.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.55
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 42.4
     catalog_earned_first_party: 0.0
     catalog_gap: 72.6
@@ -195,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
-    contract_quality: 16.1
+    contract_quality: 18.5
     developer_ergonomics: 30.4
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 27.9
+    operational_transparency: 4.8
+  previous_composite: 29.6
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -211,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

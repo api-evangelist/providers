@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -93,6 +97,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://anycreek.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/anycreek/terms/anycreek-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anycreek-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anycreek/privacy/anycreek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anycreek-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anycreek/eligibility/anycreek-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anycreek-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anycreek/ai-preferences/anycreek-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anycreek-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anycreek/data-license/anycreek-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anycreek-data-license.yml
 created: '2026-09-25'
 description: AnyCreek provides an all‑in‑one operating system for modern outdoor businesses and guides. Founded in 2022, it streamlines calendar management, payments, marketing, and client information, empowering guides and outfitters to grow their businesses. The platform powers over a million hours of outdoor experiences worldwide, offering tools for bookings, payments, and business analytics.
 layout: provider
@@ -103,31 +132,42 @@ network: true
 overview: 'AnyCreek is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Calendar Management, Guide Assignments, Marketing, and SEO.
 
 
-  AnyCreek''s developer surface includes pricing, documentation, and 10 more developer resources.'
+  AnyCreek''s developer surface includes pricing, documentation, and 15 more developer resources.'
 plans:
-- name: Anycreek Plans Pricing
+- name: AnyCreek Plans Pricing
   plan_count: 5
   slug: anycreek-plans-pricing
-random_paper: 10
+random_paper: 18
 score:
   band: emerging
-  composite: 15.9
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 24.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.34
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 12.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
+    developer_ergonomics: 19.0
     discoverability: 44.6
-    operational_transparency: 2.6
-  previous_composite: 23.2
+    operational_transparency: 4.8
+  previous_composite: 22.3
   provenance:
     mcp: derived
   regulatory:
@@ -135,10 +175,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 8.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -146,7 +186,7 @@ score:
 screenshot: https://apis.io/screenshots/anycreek/anycreek-2026-10-11T095815.png
 security:
 - kind: domain-security
-  name: Anycreek Domain Security
+  name: AnyCreek Domain Security
   slug: anycreek-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: anycreek

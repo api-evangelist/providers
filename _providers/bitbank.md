@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://gh.io
@@ -47,6 +51,7 @@ apis:
   slug: bitbank-applications-api
 - baseURL: https://gh.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Bitbank API API from bitbank — 1 operation(s) for bitbank api.
   name: bitbank Bitbank API
   slug: bitbank-bitbank-api-api
@@ -72,6 +77,7 @@ apis:
   slug: bitbank-orgs-api
 - baseURL: https://gh.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Path API from bitbank — 1 operation(s) for path.
   name: bitbank Path API
   slug: bitbank-path-api
@@ -194,7 +200,7 @@ overview: 'bitbank is listed with 7 APIs on the [APIs.io](https://apis.io/) netw
 
 
   bitbank''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, and 13 more developer resources.'
-random_paper: 11
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -209,23 +215,40 @@ rules:
     warn: 1
   slug: bitbank-rules
 score:
-  band: emerging
-  composite: 20.3
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.6
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.16
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 19.0
-    developer_ergonomics: 29.8
-    discoverability: 63.4
-    operational_transparency: 5.3
+    contract_quality: 22.1
+    developer_ergonomics: 47.6
+    discoverability: 64.3
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -233,7 +256,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 25.9
+  previous_composite: 26.2
   provenance:
     conformance: derived
     contracts:
@@ -247,21 +270,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bitbank/bitbank-2026-10-11T102359.png
 security:
 - kind: authentication
-  name: Bitbank Authentication
+  name: bitbank Authentication
   slug: bitbank-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bitbank Domain Security
+  name: bitbank Domain Security
   slug: bitbank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bitbank

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public documentation and tools are available at BacklinkGenie's website, but no machine‑readable API contract is published.
@@ -132,6 +136,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://backlinkgenie.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/backlinkgenie-com/terms/backlinkgenie-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backlinkgenie-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backlinkgenie-com/privacy/backlinkgenie-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backlinkgenie-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backlinkgenie-com/eligibility/backlinkgenie-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backlinkgenie-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/backlinkgenie-com/ai-preferences/backlinkgenie-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/backlinkgenie-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/backlinkgenie-com/data-license/backlinkgenie-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backlinkgenie-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation pages exist but provide no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL contracts.
@@ -155,35 +184,52 @@ network: true
 overview: 'BacklinkGenie is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, SEO, Link Building, Marketing, and Automation.
 
 
-  BacklinkGenie''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, and 13 more developer resources.'
+  BacklinkGenie''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, engineering blog, and 18 more developer resources.'
 plans:
-- name: Backlinkgenie Com Plans Pricing
+- name: BacklinkGenie Plans Pricing
   plan_count: 3
   slug: backlinkgenie-com-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Backlinkgenie Com Rate Limits
+  name: BacklinkGenie Rate Limits
   slug: backlinkgenie-com-rate-limits
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 33.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.5
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 56.7
-    operational_transparency: 7.9
-  previous_composite: 33.4
+    developer_ergonomics: 35.7
+    discoverability: 66.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -192,21 +238,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Backlinkgenie Com Authentication
+  name: BacklinkGenie Authentication
   slug: backlinkgenie-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Backlinkgenie Com Domain Security
+  name: BacklinkGenie Domain Security
   slug: backlinkgenie-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: backlinkgenie-com

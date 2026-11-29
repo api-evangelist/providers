@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -81,6 +85,11 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/robert-half-international/refs/heads/main/vocabulary/robert-half-international-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/robert-half-international/privacy/robert-half-international-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/robert-half-international-privacy-policy.yml
 created: '2026-03-24'
 description: Robert Half International is the world's first and largest specialized staffing and talent solutions firm. Founded in 1948, it provides contract, temporary, and permanent placement solutions across finance and accounting, technology, marketing, legal, and administrative fields. The company is the parent of Protiviti, a global consulting firm. Robert Half does not publicly expose a developer API; integration is available through partner programs and ATS ecosystem connectors. Listed in the Fortune 500.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/robert-half-international.png
@@ -100,7 +109,7 @@ overview: 'Robert Half International is profiled on the [APIs.io](https://apis.i
   The Robert Half International catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Robert Half International''s developer surface includes engineering blog and 9 more developer resources.'
+  Robert Half International''s developer surface includes engineering blog and 10 more developer resources.'
 press:
 - date: ''
   title: Robert Half International (NYSE:RHI) Stock Price News
@@ -117,12 +126,23 @@ press:
 - date: ''
   title: Annual Report
   url: https://www.roberthalf.com/content/dam/roberthalf/documents/us/en/indexed/investor-center/Robert%20Half_2023%20Annual%20Report.pdf
-random_paper: 11
+random_paper: 7
 score:
   band: minimal
-  composite: 10.6
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.5
+      facet: regulatory
+      mean: 18.8
+      score: 8.8
+      weight: 0.15
+    base: 12.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.69
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -130,21 +150,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.6
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

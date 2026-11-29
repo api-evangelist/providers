@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 3
-  name: Signoz Agentic Access
+  name: SigNoz Agentic Access
   operation_count: 162
   slug: signoz-agentic-access
   summary_line: 162 operations · 83 acting · 3 human-in-the-loop
@@ -499,18 +503,18 @@ created: '2026-03-25'
 description: SigNoz is an open source observability platform with logs, traces, and metrics in a single pane, built natively on OpenTelemetry. It is a full-stack open-source APM and observability tool that serves as an open-source alternative to DataDog, NewRelic, and other proprietary monitoring solutions. SigNoz provides distributed tracing, log management, infrastructure monitoring, and alerting capabilities unified under a single interface.
 examples:
 - key_count: 3
-  name: Signoz Create Alert Example
+  name: SigNoz Create Alert Example
   slug: signoz-create-alert-example
 - key_count: 3
-  name: Signoz List Ingestion Keys Example
+  name: SigNoz List Ingestion Keys Example
   slug: signoz-list-ingestion-keys-example
 - key_count: 3
-  name: Signoz Query Traces Example
+  name: SigNoz Query Traces Example
   slug: signoz-query-traces-example
 finops:
 - has_sources: true
   method: derived
-  name: Signoz Finops
+  name: SigNoz Finops
   primary_unit: account
   service_category: ''
   slug: signoz-finops
@@ -527,10 +531,10 @@ json_schemas:
   property_count: 7
   slug: signoz-ingestion-key
 json_structures:
-- name: Signoz Alert Structure
+- name: SigNoz Alert Structure
   property_count: 0
   slug: signoz-alert-structure
-- name: Signoz Dashboard Structure
+- name: SigNoz Dashboard Structure
   property_count: 0
   slug: signoz-dashboard-structure
 jsonld:
@@ -547,7 +551,7 @@ modified: '2026-05-19'
 name: SigNoz
 nav: Providers
 network: true
-overview: 'SigNoz publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Authdomains API, Authz API, and 26 more. Tagged areas include APM, Alerting, Cloud Monitoring, Dashboards, and Distributed Tracing.
+overview: 'SigNoz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Alerts API, Authdomains API, Authz API, and 26 more. Tagged areas include APM, Alerting, Cloud Monitoring, Dashboards, and Distributed Tracing.
 
 
   The SigNoz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -555,16 +559,16 @@ overview: 'SigNoz publishes 29 API contracts indexed on the [APIs.io](https://ap
 
   SigNoz''s developer surface includes authentication, documentation, API reference, engineering blog, pricing, support, changelog, and 21 more developer resources.'
 plans:
-- name: Signoz Plans Pricing
+- name: SigNoz Plans Pricing
   plan_count: 4
   slug: signoz-plans-pricing
-- name: Signoz Price Estimates
+- name: SigNoz Price Estimates
   plan_count: 0
   slug: signoz-price-estimates
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Signoz Rate Limits
+  name: SigNoz Rate Limits
   slug: signoz-rate-limits
 rules:
 - authorship: generated
@@ -591,10 +595,27 @@ rules:
     warn: 6
   slug: signoz-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 53.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.92
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
@@ -602,13 +623,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 55.6
+    contract_quality: 65.9
     developer_ergonomics: 55.2
     discoverability: 71.7
-    operational_transparency: 52.6
-  previous_composite: 54.0
+    operational_transparency: 54.8
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     contracts:
@@ -622,8 +643,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -631,11 +652,11 @@ score:
 screenshot: https://apis.io/screenshots/signoz/signoz-2026-06-20T193914.png
 security:
 - kind: authentication
-  name: Signoz Authentication
+  name: SigNoz Authentication
   slug: signoz-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Signoz Domain Security
+  name: SigNoz Domain Security
   slug: signoz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 11

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 4
@@ -230,6 +234,11 @@ common:
   title: ''
   type: StackOverflow
   url: https://stackoverflow.com/questions/tagged/etcd
+- group: commercial
+  href: https://artifacts.apis.io/etcd/data-license/etcd-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/etcd-data-license.yml
 created: '2026-03-16'
 description: etcd is a CNCF graduated distributed, reliable key-value store used as the backing store for all Kubernetes cluster data. It provides strong consistency guarantees using the Raft consensus algorithm, supporting watch operations, lease-based TTLs, and atomic compare-and-swap transactions. etcd is designed for high availability and stores critical configuration data for distributed systems.
 finops:
@@ -484,18 +493,18 @@ modified: '2026-05-19'
 name: Etcd
 nav: Providers
 network: true
-overview: 'Etcd publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Cluster API, KV API, and 7 more. Tagged areas include Cloud-Native, Consensus, Distributed Systems, Graduated, and Key-Value Store.
+overview: 'Etcd publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Auth API, Cluster API, KV API, and 7 more. Tagged areas include Cloud-Native, Consensus, Distributed Systems, Graduated, and Key-Value Store.
 
 
   The Etcd catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Etcd''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, Stack Overflow tag, and 19 more developer resources.'
+  Etcd''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, support, Stack Overflow tag, and 20 more developer resources.'
 plans:
 - name: Etcd Plans Pricing
   plan_count: 1
   slug: etcd-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 4
   name: Etcd Rate Limits
@@ -514,9 +523,31 @@ rules:
   slug: etcd-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 6.16
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 38.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.06
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 45.3
     catalog_earned_first_party: 0.0
     catalog_gap: 69.8
@@ -524,16 +555,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 53.6
+    contract_quality: 60.4
     developer_ergonomics: 47.6
-    discoverability: 64.3
-    operational_transparency: 47.4
+    discoverability: 57.1
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 48.5
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     contracts:
@@ -547,8 +578,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

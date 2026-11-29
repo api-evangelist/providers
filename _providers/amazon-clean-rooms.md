@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,105 +39,416 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 55
   human_in_the_loop: 0
   name: Amazon Clean Rooms Agentic Access
-  operation_count: 10
+  operation_count: 103
   slug: amazon-clean-rooms-agentic-access
-  summary_line: 10 operations · 5 acting
+  summary_line: 103 operations · 55 acting
 api_count: 17
 apis:
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for managing Clean Rooms collaborations
   name: Amazon Clean Rooms Collaborations API
+  phrasing_intents:
+  - id: CreateCollaboration
+    intent: Create a clean rooms collaboration
+    question: How do I create a new clean rooms collaboration with members?
+  - id: ListCollaborations
+    intent: List my clean rooms collaborations
+    question: Which clean rooms collaborations do I own, am in or have been invited to?
+  - id: GetCollaboration
+    intent: Get a clean rooms collaboration
+    question: What metadata is stored for a clean rooms collaboration?
+  - id: UpdateCollaboration
+    intent: Update a clean rooms collaboration
+    question: Can I rename a clean rooms collaboration or change its description?
+  - id: DeleteCollaboration
+    intent: Delete a clean rooms collaboration
+    question: Can I delete a clean rooms collaboration I own?
+  phrasing_ops: 5
   slug: amazon-clean-rooms-collaborations-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for managing configured tables
   name: Amazon Clean Rooms Configured Tables API
+  phrasing_intents:
+  - id: CreateConfiguredTable
+    intent: Create a configured table
+    question: How do I create a configured table from an underlying table?
+  - id: ListConfiguredTables
+    intent: List configured tables
+    question: Which configured tables are set up in my clean room?
+  - id: GetConfiguredTable
+    intent: Get a configured table
+    question: What columns and analysis methods does a configured table allow?
+  - id: UpdateConfiguredTable
+    intent: Update a configured table
+    question: Can I change the allowed columns on an existing configured table?
+  - id: DeleteConfiguredTable
+    intent: Delete a configured table
+    question: How do I remove a configured table?
+  phrasing_ops: 5
   slug: amazon-clean-rooms-configured-tables-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for managing collaboration memberships
   name: Amazon Clean Rooms Memberships API
+  phrasing_intents:
+  - id: CreateMembership
+    intent: Join a collaboration as a member
+    question: How do I join a collaboration as a member?
+  - id: ListMemberships
+    intent: List my Clean Rooms memberships
+    question: Which collaborations am I a member of?
+  - id: GetMembership
+    intent: Get a Clean Rooms membership
+    question: What is the status of one of my memberships?
+  - id: UpdateMembership
+    intent: Update a Clean Rooms membership
+    question: Can I turn off query logging on an existing membership?
+  - id: DeleteMembership
+    intent: Delete a Clean Rooms membership
+    question: How do I leave a collaboration by deleting my membership?
+  phrasing_ops: 5
   slug: amazon-clean-rooms-memberships-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: Operations for executing and managing protected queries
   name: Amazon Clean Rooms Protected Queries API
+  phrasing_intents:
+  - id: GetProtectedQuery
+    intent: Get a protected query's processing metadata
+    question: How do I see the processing status of a protected query?
+  - id: UpdateProtectedQuery
+    intent: Pause or cancel a running protected query
+    question: Can I pause a protected query that is still running?
+  - id: ListProtectedQueries
+    intent: List protected queries in a membership
+    question: Which protected queries have I run in a collaboration?
+  - id: StartProtectedQuery
+    intent: Start a protected query
+    question: How do I run a SQL query over protected data?
+  phrasing_ops: 4
   slug: amazon-clean-rooms-protected-queries-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Analysislogexports API from Amazon Clean Rooms — 2 operation(s) for clean rooms analysislogexports.
   name: Amazon Clean Rooms Clean Rooms Analysislogexports API
+  phrasing_intents:
+  - id: GetAnalysisLogExport
+    intent: Get an analysis log export
+    question: Has my analysis log export finished?
+  - id: ListAnalysisLogExports
+    intent: List analysis log exports
+    question: Which analysis log exports have I started?
+  - id: StartAnalysisLogExport
+    intent: Export Apache Spark logs from a protected query
+    question: How do I export the Spark logs from a protected query?
+  phrasing_ops: 3
   slug: amazon-clean-rooms-analysislogexports-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Analysisrule API from Amazon Clean Rooms — 7 operation(s) for clean rooms analysisrule.
   name: Amazon Clean Rooms Clean Rooms Analysisrule API
+  phrasing_intents:
+  - id: GetSchemaAnalysisRule
+    intent: Get a collaboration schema's analysis rule
+    question: What analysis rule is attached to a schema in a collaboration?
+  - id: CreateConfiguredTableAssociationAnalysisRule
+    intent: Create an analysis rule on a configured table association
+    question: How do I attach an analysis rule to a configured table association?
+  - id: DeleteConfiguredTableAssociationAnalysisRule
+    intent: Delete a configured table association's analysis rule
+    question: How do I remove the analysis rule from a configured table association?
+  - id: GetConfiguredTableAssociationAnalysisRule
+    intent: Get a configured table association's analysis rule
+    question: What analysis rule is on a configured table association?
+  - id: UpdateConfiguredTableAssociationAnalysisRule
+    intent: Update a configured table association's analysis rule
+    question: Can I change the policy on a configured table association's analysis rule?
+  - id: CreateConfiguredTableAnalysisRule
+    intent: Create an analysis rule on a configured table
+    question: How do I add an analysis rule to a configured table?
+  - id: DeleteConfiguredTableAnalysisRule
+    intent: Delete a configured table's analysis rule
+    question: Can I remove an analysis rule from a configured table?
+  - id: GetConfiguredTableAnalysisRule
+    intent: Get a configured table's analysis rule
+    question: What policy does a configured table use for a given analysis rule type?
+  phrasing_ops: 13
   slug: amazon-clean-rooms-analysisrule-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Analysistemplates API from Amazon Clean Rooms — 4 operation(s) for clean rooms analysistemplates.
   name: Amazon Clean Rooms Clean Rooms Analysistemplates API
+  phrasing_intents:
+  - id: CreateAnalysisTemplate
+    intent: Create an analysis template
+    question: How do I create an analysis template for a membership?
+  - id: ListAnalysisTemplates
+    intent: List analysis templates I own
+    question: Which analysis templates have I created in a membership?
+  - id: GetAnalysisTemplate
+    intent: Get an analysis template I own
+    question: What format and source does one of my analysis templates use?
+  - id: UpdateAnalysisTemplate
+    intent: Update an analysis template I own
+    question: Can I change the description of an analysis template I own?
+  - id: DeleteAnalysisTemplate
+    intent: Delete an analysis template I own
+    question: How do I delete an analysis template I created?
+  - id: GetCollaborationAnalysisTemplate
+    intent: Get an analysis template in a collaboration
+    question: What does a specific analysis template in a collaboration contain?
+  - id: ListCollaborationAnalysisTemplates
+    intent: List analysis templates in a collaboration
+    question: Which analysis templates are available in a collaboration?
+  phrasing_ops: 7
   slug: amazon-clean-rooms-analysistemplates-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Changerequests API from Amazon Clean Rooms — 2 operation(s) for clean rooms changerequests.
   name: Amazon Clean Rooms Clean Rooms Changerequests API
+  phrasing_intents:
+  - id: CreateCollaborationChangeRequest
+    intent: Request changes to a collaboration
+    question: How do I change an existing collaboration after it is created?
+  - id: ListCollaborationChangeRequests
+    intent: List change requests on a collaboration
+    question: What change requests have been made on a Clean Rooms collaboration?
+  - id: GetCollaborationChangeRequest
+    intent: Get a collaboration change request
+    question: What changes does a specific collaboration change request propose?
+  - id: UpdateCollaborationChangeRequest
+    intent: Approve, deny or cancel a collaboration change request
+    question: How do I approve or deny a change request on a collaboration?
+  phrasing_ops: 4
   slug: amazon-clean-rooms-changerequests-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Configuredaudiencemodelassociations API from Amazon Clean Rooms — 4 operation(s) for clean rooms configuredaudiencemodelassociations.
   name: Amazon Clean Rooms Clean Rooms Configuredaudiencemodelassociations API
+  phrasing_intents:
+  - id: GetCollaborationConfiguredAudienceModelAssociation
+    intent: Get a configured audience model association
+    question: Which audience models are configured for a Clean Rooms collaboration?
+  - id: ListCollaborationConfiguredAudienceModelAssociations
+    intent: List audience model associations in a collaboration
+    question: Which configured audience model associations exist in a collaboration?
+  - id: CreateConfiguredAudienceModelAssociation
+    intent: Associate a configured audience model with a membership
+    question: How do I associate a configured audience model with my membership?
+  - id: ListConfiguredAudienceModelAssociations
+    intent: List audience model associations in a membership
+    question: What configured audience model associations does my membership have?
+  - id: GetConfiguredAudienceModelAssociation
+    intent: Get a configured audience model association in a membership
+    question: How do I look up a configured audience model association in my membership?
+  - id: UpdateConfiguredAudienceModelAssociation
+    intent: Rename or redescribe an audience model association
+    question: Can I rename an existing configured audience model association?
+  - id: DeleteConfiguredAudienceModelAssociation
+    intent: Delete a configured audience model association
+    question: How do I remove a configured audience model association from my membership?
+  phrasing_ops: 7
   slug: amazon-clean-rooms-configuredaudiencemodelassociations-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Configuredtableassociations API from Amazon Clean Rooms — 2 operation(s) for clean rooms configuredtableassociations.
   name: Amazon Clean Rooms Clean Rooms Configuredtableassociations API
+  phrasing_intents:
+  - id: CreateConfiguredTableAssociation
+    intent: Associate a configured table with a membership
+    question: How do I let my membership query a configured table?
+  - id: ListConfiguredTableAssociations
+    intent: List configured table associations in a membership
+    question: Which configured table associations are linked to my Clean Rooms membership?
+  - id: GetConfiguredTableAssociation
+    intent: Get a configured table association
+    question: What configured table does a given association link to?
+  - id: UpdateConfiguredTableAssociation
+    intent: Update a configured table association
+    question: Can I change the description of a configured table association?
+  - id: DeleteConfiguredTableAssociation
+    intent: Delete a configured table association
+    question: How do I stop my membership from accessing a configured table?
+  phrasing_ops: 5
   slug: amazon-clean-rooms-configuredtableassociations-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Idmappingtables API from Amazon Clean Rooms — 2 operation(s) for clean rooms idmappingtables.
   name: Amazon Clean Rooms Clean Rooms Idmappingtables API
+  phrasing_intents:
+  - id: CreateIdMappingTable
+    intent: Create an ID mapping table
+    question: How do I create a new ID mapping table to link identifiers across members?
+  - id: ListIdMappingTables
+    intent: List ID mapping tables in a membership
+    question: Which ID mapping tables exist in my Clean Rooms membership?
+  - id: GetIdMappingTable
+    intent: Get an ID mapping table
+    question: What input reference config does a specific ID mapping table use?
+  - id: UpdateIdMappingTable
+    intent: Update an ID mapping table
+    question: Can I change the description of an existing ID mapping table?
+  - id: DeleteIdMappingTable
+    intent: Delete an ID mapping table
+    question: How do I delete an ID mapping table from a membership?
+  phrasing_ops: 5
   slug: amazon-clean-rooms-idmappingtables-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Idnamespaceassociations API from Amazon Clean Rooms — 4 operation(s) for clean rooms idnamespaceassociations.
   name: Amazon Clean Rooms Clean Rooms Idnamespaceassociations API
+  phrasing_intents:
+  - id: GetCollaborationIdNamespaceAssociation
+    intent: Get an ID namespace association in a collaboration
+    question: Which ID namespace association is linked to a specific collaboration?
+  - id: ListCollaborationIdNamespaceAssociations
+    intent: List ID namespace associations in a collaboration
+    question: What ID namespace associations exist in a collaboration?
+  - id: CreateIdNamespaceAssociation
+    intent: Create an ID namespace association
+    question: How do I associate an ID namespace with a reference table?
+  - id: ListIdNamespaceAssociations
+    intent: List ID namespace associations for a membership
+    question: Which ID namespace associations belong to my membership?
+  - id: GetIdNamespaceAssociation
+    intent: Get an ID namespace association
+    question: What reference table and mapping does a namespace association use?
+  - id: UpdateIdNamespaceAssociation
+    intent: Update an ID namespace association
+    question: Can I change the description of an existing namespace association?
+  - id: DeleteIdNamespaceAssociation
+    intent: Delete an ID namespace association
+    question: How do I remove an ID namespace association?
+  phrasing_ops: 7
   slug: amazon-clean-rooms-idnamespaceassociations-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Intermediatetables API from Amazon Clean Rooms — 2 operation(s) for clean rooms intermediatetables.
   name: Amazon Clean Rooms Clean Rooms Intermediatetables API
+  phrasing_intents:
+  - id: CreateIntermediateTable
+    intent: Create an intermediate table
+    question: How do I create an intermediate table to hold joined results?
+  - id: ListIntermediateTables
+    intent: List intermediate tables in a membership
+    question: Which intermediate tables have I created in a Clean Rooms membership?
+  - id: GetIntermediateTable
+    intent: Get an intermediate table
+    question: What is the schema and status of an intermediate table?
+  - id: UpdateIntermediateTable
+    intent: Update an intermediate table
+    question: Can I change the KMS key or column types of an existing intermediate table?
+  - id: DeleteIntermediateTable
+    intent: Delete an intermediate table
+    question: How do I delete an intermediate table I no longer need?
+  phrasing_ops: 5
   slug: amazon-clean-rooms-intermediatetables-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Operations API from Amazon Clean Rooms — 14 operation(s) for clean rooms operations.
   name: Amazon Clean Rooms Clean Rooms Operations API
+  phrasing_intents:
+  - id: BatchGetCollaborationAnalysisTemplate
+    intent: Get several analysis templates by ARN
+    question: Can I fetch multiple analysis templates in a collaboration by their ARNs?
+  - id: BatchGetSchema
+    intent: Get several schemas by name
+    question: Can I fetch multiple collaboration schemas by their names?
+  - id: BatchGetSchemaAnalysisRule
+    intent: Get several schema analysis rules
+    question: Can I fetch multiple schema analysis rules at once?
+  - id: DeleteMember
+    intent: Remove a member from a collaboration
+    question: How do I remove a member from a collaboration?
+  - id: GetSchema
+    intent: Get one relation's schema
+    question: What columns does a relation in a collaboration have?
+  - id: ListSchemas
+    intent: List relation schemas in a collaboration
+    question: Which relations exist in a collaboration and what are their schemas?
+  - id: ListCollaborationPrivacyBudgets
+    intent: List a collaboration's privacy budgets
+    question: What privacy budgets exist in a collaboration?
+  - id: ListPrivacyBudgets
+    intent: List privacy budgets for my membership
+    question: What privacy budgets are set on the membership I belong to?
+  phrasing_ops: 14
   slug: amazon-clean-rooms-operations-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Privacybudgettemplates API from Amazon Clean Rooms — 4 operation(s) for clean rooms privacybudgettemplates.
   name: Amazon Clean Rooms Clean Rooms Privacybudgettemplates API
+  phrasing_intents:
+  - id: GetCollaborationPrivacyBudgetTemplate
+    intent: Get a collaboration's privacy budget template
+    question: What privacy budget template is set on a collaboration?
+  - id: ListCollaborationPrivacyBudgetTemplates
+    intent: List privacy budget templates in a collaboration
+    question: Which privacy budget templates exist in a collaboration?
+  - id: CreatePrivacyBudgetTemplate
+    intent: Create a privacy budget template for a membership
+    question: How do I set a privacy budget template on a collaboration I belong to?
+  - id: ListPrivacyBudgetTemplates
+    intent: List privacy budget templates in a membership
+    question: What privacy budget templates are available to my membership?
+  - id: GetPrivacyBudgetTemplate
+    intent: Get a privacy budget template for a membership
+    question: What are the details of my membership's privacy budget template?
+  - id: UpdatePrivacyBudgetTemplate
+    intent: Update a privacy budget template
+    question: Can I change the privacy budget template type on a collaboration?
+  - id: DeletePrivacyBudgetTemplate
+    intent: Delete a privacy budget template
+    question: How do I remove the privacy budget template from a collaboration?
+  phrasing_ops: 7
   slug: amazon-clean-rooms-privacybudgettemplates-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Protectedjobs API from Amazon Clean Rooms — 2 operation(s) for clean rooms protectedjobs.
   name: Amazon Clean Rooms Clean Rooms Protectedjobs API
+  phrasing_intents:
+  - id: GetProtectedJob
+    intent: Get a protected job's processing metadata
+    question: What status is a protected job in right now?
+  - id: UpdateProtectedJob
+    intent: Update a running protected job's status
+    question: Can I pause or resume a protected job that is already running?
+  - id: ListProtectedJobs
+    intent: List protected jobs in a membership
+    question: Which protected jobs have I started in this membership?
+  - id: StartProtectedJob
+    intent: Start a protected job
+    question: How do I kick off a protected job that runs in a clean room?
+  phrasing_ops: 4
   slug: amazon-clean-rooms-protectedjobs-api
 - baseURL: https://cleanrooms.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Clean Rooms Tags API from Amazon Clean Rooms — 1 operation(s) for clean rooms tags.
   name: Amazon Clean Rooms Clean Rooms Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on a Clean Rooms resource
+    question: Which tags are attached to a clean rooms resource?
+  - id: TagResource
+    intent: Tag a Clean Rooms resource
+    question: How do I add a tag to a clean rooms resource?
+  - id: UntagResource
+    intent: Remove tags from a Clean Rooms resource
+    question: How do I remove a tag from a clean rooms resource?
+  phrasing_ops: 3
   slug: amazon-clean-rooms-tags-api
-artifact_total: 111
+artifact_total: 190
 asyncapis:
 - description: ''
   name: Amazon Clean Rooms Events
@@ -165,6 +479,50 @@ collections:
   name: Amazon Clean Rooms Collaborations Protected Queries API
   slug: open-amazon-clean-rooms-protected-queries-api
 common:
+- group: other
+  href: https://artifacts.apis.io/amazon-clean-rooms/capabilities/amazon-clean-rooms-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/amazon-clean-rooms-capability-edges.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-clean-rooms/finops/amazon-clean-rooms-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-clean-rooms-finops.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-clean-rooms/rules/amazon-clean-rooms-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-clean-rooms-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-clean-rooms/rules/amazon-clean-rooms-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-clean-rooms-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-clean-rooms/rules/amazon-clean-rooms-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-clean-rooms-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-clean-rooms/vocabulary/amazon-clean-rooms-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-clean-rooms-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-clean-rooms/hosts/amazon-clean-rooms-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-clean-rooms-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-clean-rooms/vendors/amazon-clean-rooms-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-clean-rooms-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: agent
   href: https://artifacts.apis.io/amazon-clean-rooms/mcp/amazon-clean-rooms-mcp.yml
   title: ''
@@ -359,11 +717,6 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
-- group: build
-  href: https://artifacts.apis.io/amazon-clean-rooms/mcp/amazon-clean-rooms-tool-crosswalk.yml
-  title: ''
-  type: ToolCrosswalk
-  url: mcp/amazon-clean-rooms-tool-crosswalk.yml
 - group: design
   href: https://artifacts.apis.io/amazon-clean-rooms/conformance/amazon-clean-rooms-conformance.yml
   title: ''
@@ -385,6 +738,11 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://docs.aws.amazon.com/clean-rooms/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-clean-rooms/terms/amazon-clean-rooms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-clean-rooms-terms-of-service.yml
 created: '2026-03-16'
 description: Amazon Clean Rooms enables organizations to collaborate and analyze shared datasets without exposing underlying raw data to partners. Create secure data clean rooms in minutes and collaborate with any company while maintaining data privacy through differential privacy, cryptographic computing, and flexible analytics.
 examples:
@@ -477,6 +835,240 @@ integrations:
 - description: Audit all Clean Rooms API calls via CloudTrail.
   name: AWS CloudTrail
 json_schemas:
+- name: CreateAnalysisTemplateInput
+  property_count: 10
+  slug: amazon-clean-rooms-create-analysis-template-input
+- name: CreateCollaborationChangeRequestInput
+  property_count: 2
+  slug: amazon-clean-rooms-create-collaboration-change-request-input
+- name: CreateCollaborationChangeRequestOutput
+  property_count: 1
+  slug: amazon-clean-rooms-create-collaboration-change-request-output
+- name: CreateConfiguredAudienceModelAssociationInput
+  property_count: 6
+  slug: amazon-clean-rooms-create-configured-audience-model-association-input
+- name: CreateConfiguredTableAssociationAnalysisRuleInput
+  property_count: 4
+  slug: amazon-clean-rooms-create-configured-table-association-analysis-rule-input
+- name: CreateConfiguredTableAssociationInput
+  property_count: 6
+  slug: amazon-clean-rooms-create-configured-table-association-input
+- name: CreateIdMappingTableInput
+  property_count: 6
+  slug: amazon-clean-rooms-create-id-mapping-table-input
+- name: CreateIdNamespaceAssociationInput
+  property_count: 6
+  slug: amazon-clean-rooms-create-id-namespace-association-input
+- name: CreateIntermediateTableAnalysisRuleInput
+  property_count: 4
+  slug: amazon-clean-rooms-create-intermediate-table-analysis-rule-input
+- name: CreateIntermediateTableInput
+  property_count: 7
+  slug: amazon-clean-rooms-create-intermediate-table-input
+- name: CreatePrivacyBudgetTemplateInput
+  property_count: 5
+  slug: amazon-clean-rooms-create-privacy-budget-template-input
+- name: DeleteConfiguredTableAssociationAnalysisRuleInput
+  property_count: 3
+  slug: amazon-clean-rooms-delete-configured-table-association-analysis-rule-input
+- name: DeleteConfiguredTableAssociationInput
+  property_count: 2
+  slug: amazon-clean-rooms-delete-configured-table-association-input
+- name: DeleteIdMappingTableInput
+  property_count: 2
+  slug: amazon-clean-rooms-delete-id-mapping-table-input
+- name: DeleteIntermediateTableInput
+  property_count: 2
+  slug: amazon-clean-rooms-delete-intermediate-table-input
+- name: GetAnalysisLogExportInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-analysis-log-export-input
+- name: GetAnalysisLogExportOutput
+  property_count: 1
+  slug: amazon-clean-rooms-get-analysis-log-export-output
+- name: GetCollaborationAnalysisTemplateInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-collaboration-analysis-template-input
+- name: GetCollaborationChangeRequestInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-collaboration-change-request-input
+- name: GetCollaborationConfiguredAudienceModelAssociationInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-collaboration-configured-audience-model-association-input
+- name: GetCollaborationIdNamespaceAssociationInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-collaboration-id-namespace-association-input
+- name: GetConfiguredTableAssociationInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-configured-table-association-input
+- name: GetIdMappingTableInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-id-mapping-table-input
+- name: GetIntermediateTableInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-intermediate-table-input
+- name: GetProtectedJobInput
+  property_count: 2
+  slug: amazon-clean-rooms-get-protected-job-input
+- name: GetProtectedJobOutput
+  property_count: 1
+  slug: amazon-clean-rooms-get-protected-job-output
+- name: ListAnalysisLogExportsInput
+  property_count: 5
+  slug: amazon-clean-rooms-list-analysis-log-exports-input
+- name: ListAnalysisLogExportsOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-analysis-log-exports-output
+- name: ListAnalysisTemplatesInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-analysis-templates-input
+- name: ListCollaborationAnalysisTemplatesInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-collaboration-analysis-templates-input
+- name: ListCollaborationAnalysisTemplatesOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-collaboration-analysis-templates-output
+- name: ListCollaborationChangeRequestsInput
+  property_count: 4
+  slug: amazon-clean-rooms-list-collaboration-change-requests-input
+- name: ListCollaborationChangeRequestsOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-collaboration-change-requests-output
+- name: ListCollaborationConfiguredAudienceModelAssociationsInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-collaboration-configured-audience-model-associations-input
+- name: ListCollaborationConfiguredAudienceModelAssociationsOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-collaboration-configured-audience-model-associations-output
+- name: ListCollaborationIdNamespaceAssociationsInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-collaboration-id-namespace-associations-input
+- name: ListCollaborationIdNamespaceAssociationsOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-collaboration-id-namespace-associations-output
+- name: ListCollaborationPrivacyBudgetTemplatesInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-collaboration-privacy-budget-templates-input
+- name: ListCollaborationPrivacyBudgetTemplatesOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-collaboration-privacy-budget-templates-output
+- name: ListCollaborationPrivacyBudgetsInput
+  property_count: 5
+  slug: amazon-clean-rooms-list-collaboration-privacy-budgets-input
+- name: ListConfiguredAudienceModelAssociationsInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-configured-audience-model-associations-input
+- name: ListConfiguredTableAssociationsInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-configured-table-associations-input
+- name: ListConfiguredTableAssociationsOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-configured-table-associations-output
+- name: ListIdMappingTablesInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-id-mapping-tables-input
+- name: ListIdMappingTablesOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-id-mapping-tables-output
+- name: ListIdNamespaceAssociationsInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-id-namespace-associations-input
+- name: ListIntermediateTableVersionsInput
+  property_count: 4
+  slug: amazon-clean-rooms-list-intermediate-table-versions-input
+- name: ListIntermediateTablesInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-intermediate-tables-input
+- name: ListIntermediateTablesOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-intermediate-tables-output
+- name: ListPrivacyBudgetTemplatesInput
+  property_count: 3
+  slug: amazon-clean-rooms-list-privacy-budget-templates-input
+- name: ListPrivacyBudgetTemplatesOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-privacy-budget-templates-output
+- name: ListPrivacyBudgetsInput
+  property_count: 5
+  slug: amazon-clean-rooms-list-privacy-budgets-input
+- name: ListProtectedJobsInput
+  property_count: 4
+  slug: amazon-clean-rooms-list-protected-jobs-input
+- name: ListProtectedJobsOutput
+  property_count: 2
+  slug: amazon-clean-rooms-list-protected-jobs-output
+- name: ListSchemasInput
+  property_count: 4
+  slug: amazon-clean-rooms-list-schemas-input
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-clean-rooms-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-clean-rooms-list-tags-for-resource-output
+- name: PopulateIdMappingTableInput
+  property_count: 3
+  slug: amazon-clean-rooms-populate-id-mapping-table-input
+- name: PopulateIntermediateTableInput
+  property_count: 5
+  slug: amazon-clean-rooms-populate-intermediate-table-input
+- name: StartAnalysisLogExportInput
+  property_count: 4
+  slug: amazon-clean-rooms-start-analysis-log-export-input
+- name: StartAnalysisLogExportOutput
+  property_count: 1
+  slug: amazon-clean-rooms-start-analysis-log-export-output
+- name: StartProtectedJobInput
+  property_count: 6
+  slug: amazon-clean-rooms-start-protected-job-input
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-clean-rooms-tag-resource-input
+- name: TagResourceOutput
+  property_count: 0
+  slug: amazon-clean-rooms-tag-resource-output
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-clean-rooms-untag-resource-input
+- name: UntagResourceOutput
+  property_count: 0
+  slug: amazon-clean-rooms-untag-resource-output
+- name: UpdateAnalysisTemplateInput
+  property_count: 3
+  slug: amazon-clean-rooms-update-analysis-template-input
+- name: UpdateCollaborationChangeRequestInput
+  property_count: 3
+  slug: amazon-clean-rooms-update-collaboration-change-request-input
+- name: UpdateConfiguredAudienceModelAssociationInput
+  property_count: 4
+  slug: amazon-clean-rooms-update-configured-audience-model-association-input
+- name: UpdateConfiguredTableAnalysisRuleInput
+  property_count: 3
+  slug: amazon-clean-rooms-update-configured-table-analysis-rule-input
+- name: UpdateConfiguredTableAssociationAnalysisRuleInput
+  property_count: 4
+  slug: amazon-clean-rooms-update-configured-table-association-analysis-rule-input
+- name: UpdateConfiguredTableAssociationInput
+  property_count: 4
+  slug: amazon-clean-rooms-update-configured-table-association-input
+- name: UpdateIdMappingTableInput
+  property_count: 4
+  slug: amazon-clean-rooms-update-id-mapping-table-input
+- name: UpdateIdNamespaceAssociationInput
+  property_count: 5
+  slug: amazon-clean-rooms-update-id-namespace-association-input
+- name: UpdateIntermediateTableAnalysisRuleInput
+  property_count: 4
+  slug: amazon-clean-rooms-update-intermediate-table-analysis-rule-input
+- name: UpdateIntermediateTableInput
+  property_count: 5
+  slug: amazon-clean-rooms-update-intermediate-table-input
+- name: UpdatePrivacyBudgetTemplateInput
+  property_count: 4
+  slug: amazon-clean-rooms-update-privacy-budget-template-input
+- name: UpdateProtectedJobInput
+  property_count: 3
+  slug: amazon-clean-rooms-update-protected-job-input
 - name: Collaboration
   property_count: 9
   slug: clean-rooms-collaboration
@@ -593,10 +1185,10 @@ network: true
 overview: 'Amazon Clean Rooms is listed with 17 APIs on the [APIs.io](https://apis.io/) network, including Collaborations API, Configured Tables API, Memberships API, and 14 more. Tagged areas include Amazon Web Services, Cleanroom, Data Collaboration, Privacy, and Analytics.
 
 
-  The Amazon Clean Rooms catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
+  The Amazon Clean Rooms catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon Clean Rooms'' developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 41 more developer resources.'
+  Amazon Clean Rooms'' developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 50 more developer resources.'
 plans:
 - name: Amazon Clean Rooms Plans Pricing
   plan_count: 11
@@ -604,7 +1196,7 @@ plans:
 - name: Amazon Clean Rooms Price Estimates
   plan_count: 0
   slug: amazon-clean-rooms-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 6
   name: Amazon Clean Rooms Rate Limits
@@ -622,6 +1214,18 @@ rules:
     warn: 3
   slug: amazon-clean-rooms-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Clean Rooms API Rules
+  rule_count: 62
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-clean-rooms-rules
+- authorship: generated
   effective_rule_count: 75
   extends:
   - spectral:oas
@@ -635,28 +1239,45 @@ rules:
   slug: amazon-clean-rooms-spectral-rules
 score:
   band: exemplar
-  composite: 84.4
+  composite: 81.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 78.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 81.22
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 46
     catalog_earned: 96.0
     catalog_earned_first_party: 24.0
     catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 84.1
+    contract_quality: 86.0
     developer_ergonomics: 86.9
-    discoverability: 78.6
-    operational_transparency: 92.1
+    discoverability: 80.4
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 83.0
+  previous_composite: 81.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -673,8 +1294,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -701,11 +1322,11 @@ skill_count: 4
 skills:
 - name: aws-cleanrooms
   slug: amazon-clean-rooms-aws-official-SKILL
-- name: Configure a table for a Clean Rooms collaboration
+- name: configure-a-table-for-a-clean-rooms-collaboration
   slug: amazon-clean-rooms-configure-table-for-collaboration
-- name: Create a Clean Rooms collaboration and join it
+- name: create-a-clean-rooms-collaboration-and-join-it
   slug: amazon-clean-rooms-create-collaboration-and-join
-- name: Run a protected query and collect the results
+- name: run-a-protected-query-and-collect-the-results
   slug: amazon-clean-rooms-run-protected-query
 slug: amazon-clean-rooms
 tags:

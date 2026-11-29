@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -108,6 +112,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@hostplus
+- group: other
+  href: https://artifacts.apis.io/hostplus/privacy/hostplus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hostplus-privacy-policy.yml
 created: '2026-10-22'
 description: Hostplus is an Australian superannuation fund (self-described as "our leading Australian superannuation fund, committed to putting our members first") offering superannuation, pensions, SMSF investment options and employer clearing-house (QuickSuper) and adviser services. The website is provided by Host-Plus Pty Limited (ABN 79 008 634 704, AFSL 244392) as trustee of the Hostplus Superannuation Fund and the Hostplus Pooled Superannuation Trust. No public developer portal or API documentation was found on hostplus.com.au. First surfaced via the API Evangelist harvest backlog (australia-apidays-2026).
 image: https://hostplus.com.au/content/dam/hostplus-program/site/logo/logo-small.png
@@ -119,34 +128,45 @@ network: true
 overview: 'Hostplus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Superannuation, Financial Services, Retirement, and Pensions.
 
 
-  Hostplus'' developer surface includes support, pricing, signup flow, YouTube channel, and 12 more developer resources.'
+  Hostplus'' developer surface includes support, pricing, signup flow, YouTube channel, and 13 more developer resources.'
 plans:
 - name: Hostplus Plans Pricing
   plan_count: 0
   slug: hostplus-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Hostplus Rate Limits
   slug: hostplus-rate-limits
 score:
-  band: minimal
-  composite: 9.1
+  band: emerging
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 13.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.51
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 5.3
+    developer_ergonomics: 4.8
+    discoverability: 50.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -160,7 +180,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.1
+  previous_composite: 13.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -169,10 +189,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

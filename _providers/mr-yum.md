@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,14 +95,25 @@ modified: '2026-10-27'
 name: Mr Yum
 nav: Providers
 network: true
-overview: 'Mr Yum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Hospitality, RestaurantTech, Software-as-a-Service, Ordering, and Loyalty.
+overview: 'Mr Yum is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Hospitality, Restaurant Tech, Software-as-a-Service, Ordering, and Loyalty.
 
 
   Mr Yum''s developer surface includes documentation, engineering blog, legal docs, and 5 more developer resources.'
-random_paper: 15
+random_paper: 17
 score:
   band: minimal
-  composite: 5.6
+  composite: 6.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 9.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.84
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -106,12 +121,12 @@ score:
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
+    developer_ergonomics: 21.4
     discoverability: 48.2
     operational_transparency: 0.0
   needs_work:
@@ -120,7 +135,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 7.7
+  previous_composite: 6.8
   provenance:
     mcp: unknown
   regulatory:
@@ -128,9 +143,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -145,7 +160,7 @@ security:
 slug: mr-yum
 tags:
 - Hospitality
-- RestaurantTech
+- Restaurant Tech
 - Software-as-a-Service
 - Ordering
 - Loyalty

@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bizzy Fm Agentic Access
+  name: Bizzy Agentic Access
   operation_count: 3
   slug: bizzy-fm-agentic-access
   summary_line: 3 operations
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://bizzy.fm
   baseurl_source: declared
+  conformant_ops: 1
   description: The About API from Bizzy — 1 operation(s) for about.
   name: Bizzy About API
   slug: bizzy-fm-about-api
 - baseURL: https://bizzy.fm
   baseurl_source: declared
+  conformant_ops: 2
   description: The Stations API from Bizzy — 2 operation(s) for stations.
   name: Bizzy Stations API
   slug: bizzy-fm-stations-api
@@ -176,6 +182,11 @@ common:
   title: ''
   type: Postman
   url: https://bizzy.fm/.well-known/api-catalog
+- group: other
+  href: https://artifacts.apis.io/bizzy-fm/privacy/bizzy-fm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bizzy-fm-privacy-policy.yml
 created: '2026-11-02'
 description: Bizzy is a radio app that lets users listen to stations from around the world on iPhone, CarPlay, and Mac. It provides a public read‑only API for searching stations, retrieving station details, and obtaining listening links. The service includes documentation, an OpenAPI 3.1 spec, and MCP tools, all accessible without authentication. Bizzy aims to make global radio streaming easy for developers and end‑users alike.
 image: https://bizzy.fm/og.png
@@ -203,14 +214,14 @@ modified: '2026-11-02'
 name: Bizzy
 nav: Providers
 network: true
-overview: 'Bizzy publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: About API and Stations API. Tagged areas include Radio, Streaming, Music, iOS, and macOS.
+overview: 'Bizzy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: About API and Stations API. Tagged areas include Radio, Streaming, Music, iOS, and macOS.
 
 
   The Bizzy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bizzy''s developer surface includes CLI, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
-random_paper: 8
+  Bizzy''s developer surface includes CLI, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -225,22 +236,35 @@ rules:
     warn: 1
   slug: bizzy-fm-rules
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 44.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.29
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.3
-    catalog_max: 115.0
+    catalog_gap: 40.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 22.0
-    contract_quality: 61.2
-    developer_ergonomics: 33.3
-    discoverability: 65.0
-    operational_transparency: 7.9
+    contract_quality: 65.9
+    developer_ergonomics: 52.4
+    discoverability: 85.0
+    operational_transparency: 7.1
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -255,16 +279,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Bizzy Fm Domain Security
+  name: Bizzy Domain Security
   slug: bizzy-fm-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: bizzy-fm

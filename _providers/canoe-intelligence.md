@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -254,6 +258,36 @@ common:
   title: ''
   type: Examples
   url: examples/canoe-intelligence-examples.yml
+- group: commercial
+  href: https://artifacts.apis.io/canoe-intelligence/terms/canoe-intelligence-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canoe-intelligence-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canoe-intelligence/privacy/canoe-intelligence-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canoe-intelligence-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canoe-intelligence/compliance/canoe-intelligence-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/canoe-intelligence-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/canoe-intelligence/eligibility/canoe-intelligence-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canoe-intelligence-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canoe-intelligence/ai-preferences/canoe-intelligence-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canoe-intelligence-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/canoe-intelligence/data-license/canoe-intelligence-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canoe-intelligence-data-license.yml
 created: '2026-08-09'
 description: Canoe Intelligence is an alternative-investment data infrastructure platform that automates the collection, extraction, and validation of private-markets documents for institutional allocators, fund-of-funds, family offices, RIAs, fund administrators, and asset servicers. The platform retrieves capital call notices, distribution notices, capital account statements, K-1 tax documents, and related fund communications from GP portals and email, applies AI-based extraction across 50+ document types and a 2,586-field data library, validates the results against fund and LP records, and delivers structured data downstream. Canoe publishes a public REST API (Canoe API v1) at api.canoesoftware.com covering documents, funds, terms, organizations, entities, accounts, allocations, custom fields, and user management, documented with a public OpenAPI 3.0 definition and authenticated with OAuth 2.0 bearer/JWT access tokens.
 image: https://canoeintelligence.com/wp-content/uploads/2024/07/canoe-OG.jpg
@@ -262,14 +296,14 @@ modified: '2026-08-09'
 name: Canoe Intelligence
 nav: Providers
 network: true
-overview: 'Canoe Intelligence publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allocations API, Authentication API, Custom Fields API, and 7 more. Tagged areas include Alternative Investments, Private Markets, Document Automation, Data Extraction, and Fund Administration.
+overview: 'Canoe Intelligence publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Allocations API, Authentication API, Custom Fields API, and 7 more. Tagged areas include Alternative Investments, Private Markets, Document Automation, Data Extraction, and Fund Administration.
 
 
   The Canoe Intelligence catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Canoe Intelligence''s developer surface includes documentation, API reference, support, engineering blog, authentication, code examples, and 22 more developer resources.'
-random_paper: 6
+  Canoe Intelligence''s developer surface includes documentation, API reference, support, engineering blog, authentication, code examples, and 28 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -290,23 +324,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.4
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 43.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.2
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 49.6
+    contract_quality: 54.1
     developer_ergonomics: 47.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 42.3
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -362,7 +413,7 @@ tags:
 - Document Automation
 - Data Extraction
 - Fund Administration
-- capital-calls
+- Capital Calls
 - k-1-tax-documents
 - Portfolio Reporting
 - Financial Services

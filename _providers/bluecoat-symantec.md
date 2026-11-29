@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,50 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/bluecoat-symantec/hosts/bluecoat-symantec-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bluecoat-symantec-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bluecoat-symantec/vendors/bluecoat-symantec-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bluecoat-symantec-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bluecoat-symantec/packages/bluecoat-symantec-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bluecoat-symantec-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bluecoat-symantec/packages/bluecoat-symantec-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bluecoat-symantec-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://community.broadcom.com/register
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.broadcom.com/products/mainframe/security
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.broadcom.com/products/cybersecurity/endpoint/management/it-management-suite
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/Broadcom
 - group: other
   title: ''
   type: ParentCompany
@@ -52,7 +92,11 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.broadcom.com/products/cybersecurity
+  url: https://www.broadcom.com/products/cybersecurity/network/web-protection/cloud-secure-web-gateway
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.broadcom.com/
 - group: start
   title: ''
   type: Portal
@@ -81,6 +125,23 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.broadcom.com/company/legal/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/bluecoat-symantec/privacy/bluecoat-symantec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bluecoat-symantec-privacy-policy.yml
+coverage:
+  checked: '2026-11-25'
+  detail: Blue Coat's Cloud Web Security REST API reference on developer.broadcom.com now renders Broadcom's 'page couldn't be found' error, and no OpenAPI, llms.txt or MCP surface is published for Cloud SWG/ProxySG on any Broadcom host probed (techdocs /mcp answers 403).
+  evidence:
+  - status: 404
+    url: https://developer.broadcom.com/xapis/cloud-web-security-rest-api/v1.0
+  - status: 403
+    url: https://techdocs.broadcom.com/mcp
+  - status: 200
+    url: https://www.broadcom.com/products/cybersecurity/network/web-protection/cloud-secure-web-gateway
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-07-17'
 description: Blue Coat Systems was a web-security and network-forensics vendor best known for its ProxySG secure web gateway appliances, SSL Visibility, WebPulse/Global Intelligence Network threat intelligence, and cloud web security (the Web Security Service). Bain Capital led a consortium that took Blue Coat private in 2015; Symantec acquired the company in 2016, and Broadcom acquired Symantec's enterprise security business in 2019. Blue Coat's technology now ships inside Broadcom's Symantec Enterprise Cloud portfolio as Cloud Secure Web Gateway (Cloud SWG), Secure Web Gateway (ProxySG/ASG), SSL Visibility, CASB (CloudSOC), and DLP. Product documentation and REST APIs are published on the Broadcom TechDocs portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bluecoat-symantec.png
@@ -92,36 +153,48 @@ network: true
 overview: 'Bluecoat (Symantec) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Web Security, Secure Web Gateway, and Network Security.
 
 
-  Bluecoat (Symantec)''s developer surface includes developer portal, documentation, support, engineering blog, and 6 more developer resources.'
-random_paper: 8
+  Bluecoat (Symantec)''s developer surface includes signup flow, developer portal, documentation, support, engineering blog, and 15 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 14.1
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 21.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.55
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 8.3
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 48.2
-    operational_transparency: 0.0
-  previous_composite: 14.1
+    developer_ergonomics: 33.3
+    discoverability: 50.0
+    operational_transparency: 28.6
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -129,7 +202,7 @@ score:
 screenshot: https://apis.io/screenshots/bluecoat-symantec/bluecoat-symantec-2026-07-25T203444.png
 security:
 - kind: domain-security
-  name: Bluecoat Symantec Domain Security
+  name: Bluecoat (Symantec) Domain Security
   slug: bluecoat-symantec-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bluecoat-symantec
@@ -143,5 +216,5 @@ tags:
 - Cloud Security
 - CASB
 - DLP
-website: https://www.broadcom.com/products/cybersecurity
+website: https://www.broadcom.com/products/cybersecurity/network/web-protection/cloud-secure-web-gateway
 ---

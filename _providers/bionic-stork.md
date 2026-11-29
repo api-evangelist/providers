@@ -24,7 +24,7 @@ name: Bionic Stork
 nav: Providers
 network: true
 overview: Bionic Stork is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Application Security, ASPM, Cloud Security, and DevSecOps.
-random_paper: 12
+random_paper: 14
 slug: bionic-stork
 tags:
 - Company

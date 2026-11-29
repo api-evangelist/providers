@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.1
-  scored_at: '2026-11-06'
+  score: 8.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Open Fda Agentic Access
+  name: openFDA Agentic Access
   operation_count: 22
   slug: open-fda-agentic-access
   summary_line: 22 operations
@@ -253,6 +257,21 @@ common:
   title: ''
   type: FinOps
   url: finops/open-fda-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-fda/terms/open-fda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-fda-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/open-fda/ai-preferences/open-fda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/open-fda-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-fda/data-license/open-fda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/open-fda-data-license.yml
 created: '2026-06-13'
 description: openFDA is the FDA's open data platform providing REST APIs for public access to FDA regulatory datasets. It covers drug adverse events (FAERS), drug labeling (SPL), drug recall enforcement reports, medical device 510(k) clearances, device adverse event reports, device recalls and classifications, food recall enforcement actions, food adverse events (CAERS), tobacco problem reports, tobacco research datasets, historical FDA documents, and substance data. All data is returned as JSON and is available free of charge with or without an API key.
 examples:
@@ -281,7 +300,7 @@ examples:
   name: Food Enforcement Recall
   slug: food-enforcement-recall
 - key_count: 4
-  name: Open Fda Drug Event Example
+  name: openFDA Drug Event Example
   slug: open-fda-drug-event-example
 - key_count: 2
   name: Substance Data
@@ -292,7 +311,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Open Fda Finops
+  name: openFDA Finops
   primary_unit: ''
   service_category: ''
   slug: open-fda-finops
@@ -342,15 +361,15 @@ overview: 'openFDA is listed with 17 APIs on the [APIs.io](https://apis.io/) net
   The openFDA catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  openFDA''s developer surface includes developer portal, signup flow, getting-started guide, API reference, changelog, support, code examples, and 28 more developer resources.'
+  openFDA''s developer surface includes developer portal, signup flow, getting-started guide, API reference, changelog, support, code examples, and 31 more developer resources.'
 plans:
-- name: Open Fda Plans Pricing
+- name: openFDA Plans Pricing
   plan_count: 2
   slug: open-fda-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Open Fda Rate Limits
+  name: openFDA Rate Limits
   slug: open-fda-rate-limits
 rules:
 - authorship: generated
@@ -376,10 +395,21 @@ rules:
     warn: 0
   slug: open-fda-rules
 score:
-  band: thin
-  composite: 39.1
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 13.3
+      score: 20.6
+      weight: 0.15
+    base: 39.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.46
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -387,13 +417,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 21.2
-    contract_quality: 21.2
+    contract_quality: 25.2
     developer_ergonomics: 57.1
     discoverability: 71.4
-    operational_transparency: 44.7
-  previous_composite: 39.1
+    operational_transparency: 42.9
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
   regulatory:
@@ -402,8 +432,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -412,7 +442,7 @@ score:
 screenshot: https://apis.io/screenshots/open-fda/open-fda-2026-06-20T190739.png
 security:
 - kind: domain-security
-  name: Open Fda Domain Security
+  name: openFDA Domain Security
   slug: open-fda-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: open-fda

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The Moz API is a JSON-RPC 2.0 API accessed through HTTP POST requests to a single universal endpoint, https://api.moz.com/jsonrpc. The method name in the request body selects the operation. 62 public '
@@ -209,6 +213,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/moz-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/moz/terms/moz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moz/privacy/moz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moz/eligibility/moz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/moz/ai-preferences/moz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/moz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/moz/data-license/moz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moz-data-license.yml
 created: '2026-08-26'
 description: 'Moz is a Seattle-based search-marketing software company, founded in 2004 as SEOmoz and part of Ziff Davis since 2021, whose products include Moz Pro, Moz Local, STAT and Moz Data. Its developer surface is the Moz API, a JSON-RPC 2.0 API served from a single universal endpoint at https://api.moz.com/jsonrpc, exposing 62 public methods across five namespaces: site metrics (Domain Authority, Page Authority, Brand Authority, Spam Score), the Moz Link Index (links, linking root domains, anchor text, link intersect, link status, final redirect), keyword metrics (volume, difficulty, opportunity, priority, search intent, related keywords), ranking and top-page data, and Moz Local location, group, account, listing-network and Google Business Profile insight management. Requests are authenticated with a Moz API token in an x-moz-token header, billed against a row-based monthly quota, and Moz additionally runs two beta remote MCP servers - Moz Data and Moz Local - at https://api.moz.com/mcp/v1/data
   and https://api.moz.com/mcp/v1/local, protected by OAuth 2.1 with PKCE and RFC 9728 protected-resource metadata.'
@@ -237,7 +266,7 @@ network: true
 overview: 'Moz is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include SEO, Search, Marketing, Analytics, and Keywords.
 
 
-  Moz''s developer surface includes documentation, API reference, getting-started guide, pricing, support, engineering blog, authentication, and 26 more developer resources.'
+  Moz''s developer surface includes documentation, API reference, getting-started guide, pricing, support, engineering blog, authentication, and 31 more developer resources.'
 plans:
 - name: Moz Plans Pricing
   plan_count: 7
@@ -245,7 +274,7 @@ plans:
 - name: Moz Price Estimates
   plan_count: 0
   slug: moz-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Moz Rate Limits
@@ -257,9 +286,20 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 48.5
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 46.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.06
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 68.4
     catalog_earned_first_party: 20.0
     catalog_gap: 46.6
@@ -267,12 +307,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 13.7
+    contract_quality: 16.3
     developer_ergonomics: 58.9
     discoverability: 73.3
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -280,7 +320,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.5
+  previous_composite: 50.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -291,8 +331,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

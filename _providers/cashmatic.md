@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -84,7 +88,18 @@ overview: Cashmatic is profiled on the [APIs.io](https://apis.io/) network. Tagg
 random_paper: 5
 score:
   band: minimal
-  composite: 4.2
+  composite: 3.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.43
   coverage:
     artifact_dirs: 8
     catalog_earned: 27.0
@@ -106,7 +121,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 4.2
+  previous_composite: 3.4
   provenance:
     mcp: unknown
   regulatory:
@@ -114,9 +129,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

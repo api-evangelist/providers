@@ -70,7 +70,7 @@ description: Representational State Transfer (REST) services are web services bu
 finops:
 - has_sources: false
   method: generated
-  name: Restful Services Finops
+  name: RESTful Services Finops
   primary_unit: request
   service_category: API
   slug: restful-services-finops
@@ -84,7 +84,7 @@ json_schemas:
   property_count: 6
   slug: restful-services-resource
 json_structures:
-- name: Restful Services Resource Structure
+- name: RESTful Services Resource Structure
   property_count: 0
   slug: restful-services-resource-structure
 jsonld:
@@ -105,13 +105,13 @@ overview: 'RESTful Services is listed with 5 APIs on the [APIs.io](https://apis.
 
   RESTful Services'' developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Restful Services Plans Pricing
+- name: RESTful Services Plans Pricing
   plan_count: 3
   slug: restful-services-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Restful Services Rate Limits
+  name: RESTful Services Rate Limits
   slug: restful-services-rate-limits
 rules:
 - authorship: generated
@@ -128,7 +128,7 @@ rules:
 screenshot: https://apis.io/screenshots/restful-services/restful-services-2026-06-20T193027.png
 security:
 - kind: domain-security
-  name: Restful Services Domain Security
+  name: RESTful Services Domain Security
   slug: restful-services-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: restful-services

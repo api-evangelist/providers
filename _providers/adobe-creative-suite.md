@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -81,8 +85,8 @@ apis:
 - description: Adobe UXP (Unified Extensibility Platform) is the modern plugin and scripting platform used across Adobe creative applications including Photoshop, InDesign, Illustrator, and XD. It provides a JavaScr
   name: Adobe UXP
   slug: uxp
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Auto-tag PDFs for accessibility compliance
   name: Adobe Creative Suite Accessibility API
   slug: adobe-creative-suite-accessibility-api
@@ -91,23 +95,23 @@ apis:
   description: Artboard creation and management
   name: Adobe Creative Suite Artboard API
   slug: adobe-creative-suite-artboard-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Upload and manage input/output assets for PDF operations
   name: Adobe Creative Suite Assets API
   slug: adobe-creative-suite-assets-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Combine multiple PDFs into one
   name: Adobe Creative Suite Combine PDF API
   slug: adobe-creative-suite-combine-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Reduce PDF file size
   name: Adobe Creative Suite Compress PDF API
   slug: adobe-creative-suite-compress-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Create PDF documents from other formats
   name: Adobe Creative Suite Create PDF API
   slug: adobe-creative-suite-create-pdf-api
@@ -121,28 +125,28 @@ apis:
   description: Document-level operations
   name: Adobe Creative Suite Document API
   slug: adobe-creative-suite-document-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Generate documents from templates and data
   name: Adobe Creative Suite Document Generation API
   slug: adobe-creative-suite-document-generation-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Export PDF documents to other formats
   name: Adobe Creative Suite Export PDF API
   slug: adobe-creative-suite-export-pdf-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io/v3
+  baseurl_source: contract
   description: Expand images beyond their original boundaries
   name: Adobe Creative Suite Generative Expand API
   slug: adobe-creative-suite-generative-expand-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io/v3
+  baseurl_source: contract
   description: Fill selected regions of images with AI-generated content
   name: Adobe Creative Suite Generative Fill API
   slug: adobe-creative-suite-generative-fill-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io/v3
+  baseurl_source: contract
   description: Text-to-image and image variation generation operations
   name: Adobe Creative Suite Image Generation API
   slug: adobe-creative-suite-image-generation-api
@@ -151,13 +155,13 @@ apis:
   description: PSD layer management operations
   name: Adobe Creative Suite Layers API
   slug: adobe-creative-suite-layers-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://stock.adobe.io/Rest
+  baseurl_source: contract
   description: License stock assets for use in projects
   name: Adobe Creative Suite License API
   slug: adobe-creative-suite-license-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Optimize PDFs for fast web viewing
   name: Adobe Creative Suite Linearize PDF API
   slug: adobe-creative-suite-linearize-pdf-api
@@ -166,23 +170,23 @@ apis:
   description: Alpha mask creation operations
   name: Adobe Creative Suite Mask API
   slug: adobe-creative-suite-mask-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://stock.adobe.io/Rest
+  baseurl_source: contract
   description: Member profile and licensing operations
   name: Adobe Creative Suite Member API
   slug: adobe-creative-suite-member-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io/v3
+  baseurl_source: contract
   description: Composite AI-generated objects into existing images
   name: Adobe Creative Suite Object Composite API
   slug: adobe-creative-suite-object-composite-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Apply optical character recognition to scanned PDFs
   name: Adobe Creative Suite OCR API
   slug: adobe-creative-suite-ocr-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://pdf-services.adobe.io
+  baseurl_source: contract
   description: Check operation job status
   name: Adobe Creative Suite Operations API
   slug: adobe-creative-suite-operations-api
@@ -191,8 +195,8 @@ apis:
   description: Rendition and export operations
   name: Adobe Creative Suite Rendition API
   slug: adobe-creative-suite-rendition-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://stock.adobe.io/Rest
+  baseurl_source: contract
   description: Search and discover stock content
   name: Adobe Creative Suite Search API
   slug: adobe-creative-suite-search-api
@@ -201,8 +205,8 @@ apis:
   description: Smart object editing operations
   name: Adobe Creative Suite Smart Object API
   slug: adobe-creative-suite-smart-object-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io/v3
+  baseurl_source: contract
   description: Asynchronous job status polling
   name: Adobe Creative Suite Status API
   slug: adobe-creative-suite-status-api
@@ -211,8 +215,8 @@ apis:
   description: Text layer editing operations
   name: Adobe Creative Suite Text API
   slug: adobe-creative-suite-text-api
-- baseURL: https://image.adobe.io
-  baseurl_source: declared
+- baseURL: https://firefly-api.adobe.io/v3
+  baseurl_source: contract
   description: Generate video from text prompts
   name: Adobe Creative Suite Video Generation API
   slug: adobe-creative-suite-video-generation-api
@@ -1365,7 +1369,7 @@ modified: '2026-05-19'
 name: Adobe Creative Suite
 nav: Providers
 network: true
-overview: 'Adobe Creative Suite publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accessibility API, Artboard API, Assets API, and 35 more. Tagged areas include Creative, Design, Graphics, Photography, and Video.
+overview: 'Adobe Creative Suite publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Accessibility API, Artboard API, Assets API, and 35 more. Tagged areas include Creative, Design, Graphics, Photography, and Video.
 
 
   The Adobe Creative Suite catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -1376,7 +1380,7 @@ plans:
 - name: Adobe Creative Suite Plans Pricing
   plan_count: 1
   slug: adobe-creative-suite-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Adobe Creative Suite Rate Limits
@@ -1407,9 +1411,26 @@ rules:
   slug: adobe-creative-suite-spectral-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.28
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 63.5
     catalog_earned_first_party: 0.0
     catalog_gap: 51.5
@@ -1417,13 +1438,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 66.4
+    contract_quality: 76.4
     developer_ergonomics: 65.5
-    discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 51.6
+    discoverability: 69.6
+    operational_transparency: 26.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1437,8 +1464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

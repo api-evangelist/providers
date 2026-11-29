@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -193,6 +197,31 @@ common:
   title: ''
   type: GitHubOrg
   url: https://github.com/redfin
+- group: commercial
+  href: https://artifacts.apis.io/redfin/terms/redfin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/redfin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/privacy/redfin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redfin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/redfin/eligibility/redfin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/redfin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/redfin/ai-preferences/redfin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/redfin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/redfin/data-license/redfin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/redfin-data-license.yml
 created: '2026-03-20'
 description: Redfin is a technology-powered real estate brokerage that provides property search, home value estimates, listing details, neighborhood statistics, commute data, and downloadable housing market data across the United States. Their platform exposes a Stingray REST API used by the Redfin website and mobile apps, a GIS CSV Export endpoint for bulk property downloads, and the Redfin Data Center for time-series housing market statistics at national, metro, state, county, city, ZIP code, and neighborhood levels.
 examples:
@@ -238,13 +267,13 @@ modified: '2026-05-19'
 name: Redfin
 nav: Providers
 network: true
-overview: 'Redfin publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CSV Export API, Market Tracker API, Market Trends API, and 4 more. Tagged areas include CSV Export, GIS, Home Values, Housing Market, and Listings.
+overview: 'Redfin publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CSV Export API, Market Tracker API, Market Trends API, and 4 more. Tagged areas include CSV Export, GIS, Home Values, Housing Market, and Listings.
 
 
   The Redfin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Redfin''s developer surface includes engineering blog, support, product news, and 15 more developer resources.'
+  Redfin''s developer surface includes engineering blog, support, product news, and 20 more developer resources.'
 plans:
 - name: Redfin Plans Pricing
   plan_count: 1
@@ -279,9 +308,20 @@ rules:
   slug: redfin-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 38.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.15
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
@@ -289,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 23.5
-    contract_quality: 54.5
+    contract_quality: 61.3
     developer_ergonomics: 16.7
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 36.0
+    operational_transparency: 9.5
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     contracts:
@@ -308,9 +348,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

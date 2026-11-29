@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/flo-health-inc-
+- group: other
+  href: https://artifacts.apis.io/flo-health/privacy/flo-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flo-health-privacy-policy.yml
 created: '2026-05-23'
 description: Flo Health operates the Flo app, a leading consumer period, ovulation, pregnancy, and reproductive health tracker with hundreds of millions of downloads worldwide. The product surface includes cycle tracking, ovulation and pregnancy predictions, an AI-assisted symptom checker, Secret Chats, Flo for Partners (partner-shared mode), Anonymous Mode, and a Premium subscription tier. Flo's Medical Affairs team partners with clinicians and researchers on women's health science. Flo is a consumer mobile product; no public developer API or partner API portal has been identified at this time. This entry catalogs the company surface for the API Evangelist index.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/flo-health.png
@@ -87,12 +96,23 @@ name: Flo Health
 nav: Providers
 network: true
 overview: Flo Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Femtech, Women's Health, Reproductive Health, Period Tracker, and Cycle Tracking.
-random_paper: 12
+random_paper: 8
 score:
   band: minimal
-  composite: 8.9
+  composite: 10.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 12.1
+      score: 12.5
+      weight: 0.15
+    base: 9.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.0
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 5
     catalog_earned: 24.0
     catalog_earned_first_party: 0.0
     catalog_gap: 91.0
@@ -100,21 +120,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 43.8
-    operational_transparency: 10.5
-  previous_composite: 8.9
+    discoverability: 51.8
+    operational_transparency: 9.5
+  previous_composite: 10.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

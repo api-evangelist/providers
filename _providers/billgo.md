@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The GraphQL API behind the BillGO Exchange biller portal. A live graphql-java server answers POST requests at https://exchange.billgo.com/graphql; schema introspection is disabled by the server, so no
@@ -135,6 +139,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/billgo-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/billgo/terms/billgo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/billgo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/billgo/privacy/billgo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/billgo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/billgo/compliance/billgo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/billgo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/billgo/eligibility/billgo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/billgo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/billgo/ai-preferences/billgo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/billgo-ai-preferences.yml
 coverage:
   checked: '2026-08-07'
   detail: docs.billgo.com — the only BillGO developer reference — is a private ReadMe project that answers every path, including /reference and /openapi.json, with an HTTP 302 to https://dash.readme.com/to/billgo-group, so no contract, endpoint list or auth guide is readable without a BillGO account; the live GraphQL endpoint at exchange.billgo.com/graphql confirms the API exists but returns "Introspection has been disabled for this request".
@@ -164,18 +193,29 @@ network: true
 overview: 'BillGO is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Bill Pay, Financial Services, Banking, and ACH.
 
 
-  BillGO''s developer surface includes engineering blog, support, signup flow, authentication, and 16 more developer resources.'
+  BillGO''s developer surface includes engineering blog, support, signup flow, authentication, and 21 more developer resources.'
 random_paper: 9
 scopes:
-- name: Billgo Scopes
+- name: BillGO Scopes
   scope_count: 8
   slug: billgo-scopes
   summary_line: 8 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.3
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    base: 25.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.7
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -183,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 68.3
-    operational_transparency: 26.3
-  previous_composite: 27.3
+    operational_transparency: 23.8
+  previous_composite: 27.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,8 +239,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -209,15 +249,15 @@ score:
 screenshot: https://apis.io/screenshots/billgo/billgo-2026-08-07T162429.png
 security:
 - kind: authentication
-  name: Billgo Authentication
+  name: BillGO Authentication
   slug: billgo-authentication
   summary_line: openIdConnect/oauth2 · 2 schemes
 - kind: domain-security
-  name: Billgo Domain Security
+  name: BillGO Domain Security
   slug: billgo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Billgo Trust Center
+  name: BillGO Trust Center
   slug: billgo-trust-center
   summary_line: SOC 2 Type II, SOC 1 Type I, PCI DSS Level 1 (via service providers)
 slug: billgo

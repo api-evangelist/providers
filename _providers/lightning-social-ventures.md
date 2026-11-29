@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Lightning Social Ventures Agentic Access
   operation_count: 9
   slug: lightning-social-ventures-agentic-access
-  summary_line: 9 operations · 3 acting · 3 human-in-the-loop
+  summary_line: 9 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://api.lightningreach.org
@@ -193,6 +197,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/lightning-social-ventures-refer-and-track.md
+- group: commercial
+  href: https://artifacts.apis.io/lightning-social-ventures/terms/lightning-social-ventures-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lightning-social-ventures-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lightning-social-ventures/privacy/lightning-social-ventures-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lightning-social-ventures-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lightning-social-ventures/eligibility/lightning-social-ventures-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lightning-social-ventures-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lightning-social-ventures/data-license/lightning-social-ventures-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lightning-social-ventures-data-license.yml
 created: '2026-07-17'
 description: Lightning Social Ventures is the UK social-impact company behind Lightning Reach, a financial support platform that connects people facing hardship to grants, benefits, vouchers and assistance schemes through a single profile and eligibility match. Councils, housing associations, charities, utilities and banks use the platform to run and administer their own support programmes, from application intake through evidence review to award and payment. Lightning Reach operates a partner-facing REST API that exposes support schemes, application submission and referral, applicant evidence assets, decision and award recording, and webhook subscriptions with public-key signature verification.
 image: https://static.wixstatic.com/media/b5277c_f5fd0014edb2463184acc145d446cc23~mv2.png/v1/fill/w_2400,h_1260,al_c/b5277c_f5fd0014edb2463184acc145d446cc23~mv2.png
@@ -201,14 +225,14 @@ modified: '2026-10-06'
 name: Lightning Social Ventures
 nav: Providers
 network: true
-overview: 'Lightning Social Ventures publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API, Support Schemes API, and Webhooks API. Tagged areas include Company, Financial Inclusion, Grants, Social Impact, and Non-Profit.
+overview: 'Lightning Social Ventures publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Applications API, Support Schemes API, and Webhooks API. Tagged areas include Company, Financial Inclusion, Grants, Social Impact, and Non-Profit.
 
 
   The Lightning Social Ventures catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Lightning Social Ventures'' developer surface includes engineering blog, API reference, support, signup flow, and 20 more developer resources.'
-random_paper: 13
+  Lightning Social Ventures'' developer surface includes engineering blog, API reference, support, signup flow, and 24 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 79
@@ -224,9 +248,26 @@ rules:
   slug: lightning-social-ventures-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.77
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -234,12 +275,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 43.1
     developer_ergonomics: 16.1
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -248,7 +289,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 30.3
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,9 +305,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

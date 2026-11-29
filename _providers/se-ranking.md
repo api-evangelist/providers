@@ -18,36 +18,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
-  name: Se Ranking Agentic Access
+  name: SE Ranking Agentic Access
   operation_count: 86
   slug: se-ranking-agentic-access
   summary_line: 86 operations · 27 acting
@@ -302,28 +307,53 @@ common:
   title: ''
   type: FinOps
   url: finops/se-ranking-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/se-ranking/terms/se-ranking-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/se-ranking-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/se-ranking/privacy/se-ranking-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/se-ranking-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/se-ranking/eligibility/se-ranking-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/se-ranking-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/se-ranking/ai-preferences/se-ranking-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/se-ranking-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/se-ranking/data-license/se-ranking-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/se-ranking-data-license.yml
 created: '2026-06-13'
 description: SE Ranking is an SEO platform providing a REST API for keyword rank tracking, competitor analysis, backlink monitoring, on-page auditing, AI search visibility, and generating white-label SEO reports. The platform offers two API layers — a Data API with pay-as-you-go credits for SEO data retrieval and a Project API for managing SEO workflows — covering 5.4B keywords, 2.2B domain profiles, and 188+ regions.
 examples:
 - key_count: 3
-  name: Se Ranking Ai Search Example
+  name: SE Ranking Ai Search Example
   slug: se-ranking-ai-search-example
 - key_count: 3
-  name: Se Ranking Backlink Summary Example
+  name: SE Ranking Backlink Summary Example
   slug: se-ranking-backlink-summary-example
 - key_count: 3
-  name: Se Ranking Domain Overview Example
+  name: SE Ranking Domain Overview Example
   slug: se-ranking-domain-overview-example
 - key_count: 3
-  name: Se Ranking Keyword Research Example
+  name: SE Ranking Keyword Research Example
   slug: se-ranking-keyword-research-example
 - key_count: 2
-  name: Se Ranking Site Audit Example
+  name: SE Ranking Site Audit Example
   slug: se-ranking-site-audit-example
 finops:
 - has_sources: true
   method: derived
-  name: Se Ranking Finops
+  name: SE Ranking Finops
   primary_unit: credits
   service_category: ''
   slug: se-ranking-finops
@@ -356,24 +386,24 @@ modified: '2026-08-13'
 name: SE Ranking
 nav: Providers
 network: true
-overview: 'SE Ranking publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Project API, Account & system API, and 7 more. Tagged areas include SEO, Keyword Research, Rank Tracking, Backlinks, and Competitor Analysis.
+overview: 'SE Ranking publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Data API, Project API, Account & system API, and 7 more. Tagged areas include SEO, Keyword Research, Rank Tracking, Backlinks, and Competitor Analysis.
 
 
   The SE Ranking catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SE Ranking''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 33 more developer resources.'
+  SE Ranking''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 38 more developer resources.'
 plans:
-- name: Se Ranking Plans Pricing
+- name: SE Ranking Plans Pricing
   plan_count: 5
   slug: se-ranking-plans-pricing
-- name: Se Ranking Price Estimates
+- name: SE Ranking Price Estimates
   plan_count: 0
   slug: se-ranking-price-estimates
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 6
-  name: Se Ranking Rate Limits
+  name: SE Ranking Rate Limits
   slug: se-ranking-rate-limits
 rules:
 - authorship: generated
@@ -388,29 +418,46 @@ rules:
     warn: 4
   slug: se-ranking-jsonschema-spectral-rules
 scopes:
-- name: Se Ranking Scopes
+- name: SE Ranking Scopes
   scope_count: 1
   slug: se-ranking-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 63.2
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.62
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 75.3
     catalog_earned_first_party: 24.0
     catalog_gap: 39.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 14.4
-    contract_quality: 59.2
+    contract_quality: 64.4
     developer_ergonomics: 66.7
     discoverability: 68.3
-    operational_transparency: 57.9
-  previous_composite: 61.9
+    operational_transparency: 59.5
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -426,9 +473,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -436,11 +483,11 @@ score:
 screenshot: https://apis.io/screenshots/se-ranking/se-ranking-2026-06-20T193611.png
 security:
 - kind: authentication
-  name: Se Ranking Authentication
+  name: SE Ranking Authentication
   slug: se-ranking-authentication
   summary_line: apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Se Ranking Domain Security
+  name: SE Ranking Domain Security
   slug: se-ranking-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 32

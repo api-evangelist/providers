@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Vatsim Agentic Access
+  name: VATSIM Agentic Access
   operation_count: 34
   slug: vatsim-agentic-access
   summary_line: 34 operations · 2 acting
@@ -74,11 +78,13 @@ apis:
   slug: vatsim-airport-info-api
 - baseURL: https://api.vatsim.net/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The atc API from VATSIM — 2 operation(s) for atc.
   name: VATSIM Atc API
   slug: vatsim-atc-api
 - baseURL: https://api.vatsim.net/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Audio API from VATSIM — 2 operation(s) for audio.
   name: VATSIM Audio API
   slug: vatsim-audio-api
@@ -89,11 +95,13 @@ apis:
   slug: vatsim-community-api
 - baseURL: https://api.vatsim.net/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Data feed API from VATSIM — 1 operation(s) for data feed.
   name: VATSIM Data feed API
   slug: vatsim-data-feed-api
 - baseURL: https://api.vatsim.net/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Event info API from VATSIM — 6 operation(s) for event info.
   name: VATSIM Event info API
   slug: vatsim-event-info-api
@@ -104,6 +112,7 @@ apis:
   slug: vatsim-events-api
 - baseURL: https://api.vatsim.net/v2
   baseurl_source: declared
+  conformant_ops: 4
   description: The members API from VATSIM — 7 operation(s) for members.
   name: VATSIM Members API
   slug: vatsim-members-api
@@ -119,6 +128,7 @@ apis:
   slug: vatsim-orgs-api
 - baseURL: https://api.vatsim.net/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: The Servers API from VATSIM — 3 operation(s) for servers.
   name: VATSIM Servers API
   slug: vatsim-servers-api
@@ -236,7 +246,7 @@ modified: '2026-09-16'
 name: VATSIM
 nav: Providers
 network: true
-overview: 'VATSIM publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, METAR API, Airport info API, and 15 more. Tagged areas include Aviation, Flight Simulation, Air Traffic Control, Real-Time Data, and Community.
+overview: 'VATSIM publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Events API, METAR API, Airport info API, and 15 more. Tagged areas include Aviation, Flight Simulation, Air Traffic Control, Real-Time Data, and Community.
 
 
   The VATSIM catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -247,7 +257,7 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Rate Limits
@@ -266,15 +276,32 @@ rules:
     warn: 7
   slug: vatsim-rules
 scopes:
-- name: Vatsim Scopes
+- name: VATSIM Scopes
   scope_count: 4
   slug: vatsim-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 27.9
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.2
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -282,13 +309,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 48.6
+    contract_quality: 53.1
     developer_ergonomics: 21.4
-    discoverability: 78.6
-    operational_transparency: 5.3
-  previous_composite: 27.9
+    discoverability: 71.4
+    operational_transparency: 4.8
+  previous_composite: 27.2
   provenance:
     agentic_access: derived
     contracts:
@@ -301,9 +328,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -311,11 +338,11 @@ score:
 screenshot: https://apis.io/screenshots/vatsim/vatsim-2026-06-20T200846.png
 security:
 - kind: authentication
-  name: Vatsim Authentication
+  name: VATSIM Authentication
   slug: vatsim-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Vatsim Domain Security
+  name: VATSIM Domain Security
   slug: vatsim-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: vatsim

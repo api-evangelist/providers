@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Watchguard Agentic Access
+  name: WatchGuard Agentic Access
   operation_count: 33
   slug: watchguard-agentic-access
   summary_line: 33 operations · 15 acting
@@ -263,21 +267,21 @@ created: '2025-02-17'
 description: WatchGuard provides cloud-managed network and endpoint security solutions including Firebox next-generation firewalls, WatchGuard Endpoint Security (WES), AuthPoint multi-factor authentication, and WatchGuard Wi-Fi. WatchGuard Cloud is the unified management platform exposing RESTful APIs for account management, device activation, asset allocation, endpoint device management, security event monitoring, and operator administration.
 examples:
 - key_count: 3
-  name: Watchguard Activatedevice Example
+  name: WatchGuard Activatedevice Example
   slug: watchguard-activateDevice-example
 - key_count: 3
-  name: Watchguard Getaccount Example
+  name: WatchGuard Getaccount Example
   slug: watchguard-getAccount-example
 - key_count: 3
-  name: Watchguard Isolatedevices Example
+  name: WatchGuard Isolatedevices Example
   slug: watchguard-isolateDevices-example
 - key_count: 3
-  name: Watchguard Listdevices Example
+  name: WatchGuard Listdevices Example
   slug: watchguard-listDevices-example
 finops:
 - has_sources: false
   method: generated
-  name: Watchguard Finops
+  name: WatchGuard Finops
   primary_unit: request
   service_category: API
   slug: watchguard-finops
@@ -288,7 +292,7 @@ json_schemas:
   property_count: 9
   slug: watchguard-device
 json_structures:
-- name: Watchguard Device Structure
+- name: WatchGuard Device Structure
   property_count: 0
   slug: watchguard-device-structure
 jsonld:
@@ -301,7 +305,7 @@ modified: '2026-05-19'
 name: WatchGuard
 nav: Providers
 network: true
-overview: 'WatchGuard publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Activations API, Allocations API, and 8 more. Tagged areas include Cloud Security, Endpoint Security, Firewall, MFA, and Network Security.
+overview: 'WatchGuard publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Activations API, Allocations API, and 8 more. Tagged areas include Cloud Security, Endpoint Security, Firewall, MFA, and Network Security.
 
 
   The WatchGuard catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -309,13 +313,13 @@ overview: 'WatchGuard publishes 11 API contracts indexed on the [APIs.io](https:
 
   WatchGuard''s developer surface includes authentication, documentation, getting-started guide, engineering blog, and 20 more developer resources.'
 plans:
-- name: Watchguard Plans Pricing
+- name: WatchGuard Plans Pricing
   plan_count: 3
   slug: watchguard-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Watchguard Rate Limits
+  name: WatchGuard Rate Limits
   slug: watchguard-rate-limits
 rules:
 - authorship: generated
@@ -344,7 +348,24 @@ rules:
   slug: watchguard-rules
 score:
   band: thin
-  composite: 37.4
+  composite: 38.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.28
   coverage:
     artifact_dirs: 22
     catalog_earned: 58.0
@@ -354,13 +375,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 59.6
+    contract_quality: 66.9
     developer_ergonomics: 36.9
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 37.4
+    discoverability: 64.3
+    operational_transparency: 21.4
+  previous_composite: 38.3
   provenance:
     agentic_access: derived
     contracts:
@@ -374,8 +395,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -383,15 +404,15 @@ score:
 screenshot: https://apis.io/screenshots/watchguard/watchguard-2026-06-20T201244.png
 security:
 - kind: authentication
-  name: Watchguard Authentication
+  name: WatchGuard Authentication
   slug: watchguard-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Watchguard Domain Security
+  name: WatchGuard Domain Security
   slug: watchguard-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Watchguard Vulnerability Disclosure
+  name: WatchGuard Vulnerability Disclosure
   slug: watchguard-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: watchguard

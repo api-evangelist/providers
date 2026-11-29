@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 149
   human_in_the_loop: 0
@@ -172,8 +176,8 @@ apis:
     question: How do I add a data element to a server-side event forwarding property?
   phrasing_ops: 14
   slug: adobe-launch-data-elements-api
-- baseURL: https://edge.adobedc.net/ee
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net
+  baseurl_source: contract
   description: Send event data directly to the Adobe Experience Platform Edge Network. Supports both interactive (interact) and non-interactive (collect) data collection with authenticated and non-authenticated mode
   name: Adobe Launch Edge Network API
   phrasing_intents:
@@ -340,8 +344,8 @@ apis:
     question: How do I compile a library into a build so it deploys to its environment?
   phrasing_ops: 43
   slug: adobe-launch-libraries-api
-- baseURL: https://edge.adobedc.net/ee/va/v1
-  baseurl_source: declared
+- baseURL: https://edge.adobedc.net
+  baseurl_source: contract
   description: Track media playback events through the Adobe Experience Platform Edge Network. Requires the Streaming Media Collection Add-on. Supports session management, play/pause tracking, buffering, and error r
   name: Adobe Launch Media Edge API
   phrasing_intents:
@@ -2513,7 +2517,7 @@ modified: '2026-09-16'
 name: Adobe Launch
 nav: Providers
 network: true
-overview: 'Adobe Launch publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Builds API, Callbacks API, Companies API, and 33 more. Tagged areas include Data Collection, Edge Network, Event Forwarding, Marketing Technology, and Tag Management.
+overview: 'Adobe Launch publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Builds API, Callbacks API, Companies API, and 33 more. Tagged areas include Data Collection, Edge Network, Event Forwarding, Marketing Technology, and Tag Management.
 
 
   The Adobe Launch catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 2 Spectral governance rulesets.
@@ -2524,7 +2528,7 @@ plans:
 - name: Adobe Launch Plans Pricing
   plan_count: 1
   slug: adobe-launch-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Adobe Launch Rate Limits
@@ -2560,9 +2564,26 @@ scopes:
   summary_line: 5 scopes · client_credentials
 score:
   band: exemplar
-  composite: 73.9
+  composite: 70.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.55
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 43
     catalog_earned: 84.5
     catalog_earned_first_party: 20.0
     catalog_gap: 30.5
@@ -2570,18 +2591,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 70.7
+    contract_quality: 70.9
     developer_ergonomics: 91.1
     discoverability: 78.6
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2598,8 +2625,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

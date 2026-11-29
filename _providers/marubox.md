@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Marubox Agentic Access
+  name: Business Box Agentic Access
   operation_count: 12
   slug: marubox-agentic-access
   summary_line: 12 operations · 5 acting
@@ -238,12 +242,27 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://marubox.jp/privacy
+- group: commercial
+  href: https://artifacts.apis.io/marubox/terms/marubox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marubox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marubox/privacy/marubox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/marubox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/marubox/eligibility/marubox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marubox-eligibility.yml
 created: '2026-10-02'
 description: Business Box provides an integrated booking and payment platform tailored for Japanese small businesses. It combines a booking page, calendar synchronization with Google and Outlook, and Stripe‑based pre‑payment handling, all in one service. Users can publish booking pages, automatically sync availability, and receive payments directly into their Stripe accounts without additional fees. The service includes free usage tiers, supports Japanese public holidays, offers bilingual (Japanese/English) interfaces, and is built for the Japanese market.
 finops:
 - has_sources: true
   method: derived
-  name: Marubox Finops
+  name: Business Box Finops
   primary_unit: ''
   service_category: ''
   slug: marubox-finops
@@ -259,21 +278,21 @@ modified: '2026-10-02'
 name: Business Box
 nav: Providers
 network: true
-overview: 'Business Box publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Bookings API, Event types API, and 2 more. Tagged areas include Company, Booking, Payments, Calendar, and Japan.
+overview: 'Business Box publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Bookings API, Event types API, and 2 more. Tagged areas include Company, Booking, Payments, Calendar, and Japan.
 
 
   The Business Box catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Business Box''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 27 more developer resources.'
+  Business Box''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 30 more developer resources.'
 plans:
-- name: Marubox Plans Pricing
+- name: Business Box Plans Pricing
   plan_count: 2
   slug: marubox-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Marubox Rate Limits
+  name: Business Box Rate Limits
   slug: marubox-rate-limits
 rules:
 - authorship: generated
@@ -289,23 +308,40 @@ rules:
     warn: 1
   slug: marubox-rules
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.11
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 66.8
     catalog_earned_first_party: 16.0
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 63.7
-    developer_ergonomics: 42.3
-    discoverability: 74.1
-    operational_transparency: 39.5
+    contract_quality: 65.5
+    developer_ergonomics: 63.7
+    discoverability: 75.0
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +349,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 56.1
+  previous_composite: 55.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,21 +365,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/marubox/marubox-2026-11-03T135343.png
 security:
 - kind: authentication
-  name: Marubox Authentication
+  name: Business Box Authentication
   slug: marubox-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Marubox Domain Security
+  name: Business Box Domain Security
   slug: marubox-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

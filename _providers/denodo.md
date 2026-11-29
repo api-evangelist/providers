@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The Solution Manager REST API provides programmatic access to administer the Denodo Platform across environments and clusters. It exposes endpoints for cluster lifecycle management, environment config
@@ -180,6 +184,31 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/denodo/denodo-skills
+- group: commercial
+  href: https://artifacts.apis.io/denodo/terms/denodo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/denodo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/denodo/privacy/denodo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/denodo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/denodo/eligibility/denodo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/denodo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/denodo/ai-preferences/denodo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/denodo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/denodo/data-license/denodo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/denodo-data-license.yml
 created: '2026-03-16'
 description: Denodo is a leading data virtualization platform that enables real-time access, integration, and delivery of data from disparate sources across enterprise data landscapes. The Denodo Platform exposes a portfolio of REST, OData, GraphQL, and SOAP web service endpoints through Virtual DataPort, the Data Catalog, the Solution Manager, and the Scheduler so that data products can be published, governed, and administered programmatically.
 finops:
@@ -211,7 +240,7 @@ overview: 'Denodo is listed with 6 APIs on the [APIs.io](https://apis.io/) netwo
   The Denodo catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Denodo''s developer surface includes changelog, developer portal, documentation, support, training material, and 23 more developer resources.'
+  Denodo''s developer surface includes changelog, developer portal, documentation, support, training material, and 28 more developer resources.'
 plans:
 - name: Denodo Plans Pricing
   plan_count: 3
@@ -223,23 +252,34 @@ rate_limits:
   slug: denodo-rate-limits
 score:
   band: thin
-  composite: 31.2
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.19
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 30.7
+    contract_quality: 36.5
     developer_ergonomics: 32.6
-    discoverability: 80.4
-    operational_transparency: 18.4
-  previous_composite: 31.0
+    discoverability: 82.1
+    operational_transparency: 26.2
+  previous_composite: 36.2
   provenance:
     mcp: derived
   regulatory:
@@ -247,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

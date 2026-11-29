@@ -12,40 +12,43 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 10
   human_in_the_loop: 0
   name: Moveworks Agentic Access
-  operation_count: 46
+  operation_count: 37
   slug: moveworks-agentic-access
-  summary_line: 46 operations · 15 acting
+  summary_line: 37 operations · 10 acting
 api_count: 9
 apis:
 - baseURL: https://api.moveworks.ai
@@ -174,6 +177,16 @@ common:
   title: ''
   type: Plans
   url: plans/moveworks-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/moveworks/deprecation/moveworks-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/moveworks-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moveworks/compliance/moveworks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moveworks-compliance.yml
 - group: company
   title: ''
   type: Website
@@ -406,18 +419,18 @@ modified: '2026-07-20'
 name: Moveworks
 nav: Providers
 network: true
-overview: 'Moveworks publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Conversations API, Deprecated API, and 13 more. Tagged areas include Company, Artificial Intelligence, AI Agents, AI Assistant, and Enterprise Automation.
+overview: 'Moveworks publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Authentication API, Conversations API, Deprecated API, and 13 more. Tagged areas include Company, Artificial Intelligence, AI Agents, AI Assistant, and Enterprise Automation.
 
 
   The Moveworks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Moveworks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 40 more developer resources.'
+  Moveworks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 42 more developer resources.'
 plans:
 - name: Moveworks Plans Pricing
   plan_count: 0
   slug: moveworks-plans-pricing
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -433,28 +446,45 @@ rules:
   slug: moveworks-rules
 score:
   band: strong
-  composite: 59.3
+  composite: 58.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.32
+      facet: regulatory
+      mean: 17.9
+      score: 40.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.92
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 60.2
+    contract_quality: 62.1
     developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.1
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -477,8 +507,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

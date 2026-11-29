@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.trellistech.com/api/v1
@@ -168,12 +172,37 @@ common:
   title: ''
   type: Website
   url: https://www.trellistech.com
+- group: commercial
+  href: https://artifacts.apis.io/trellistech/terms/trellistech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trellistech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trellistech/privacy/trellistech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trellistech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trellistech/eligibility/trellistech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trellistech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trellistech/ai-preferences/trellistech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trellistech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trellistech/data-license/trellistech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trellistech-data-license.yml
 created: '2026-07-17'
 description: Trellis (Trellistech) is a Y Combinator-backed, AI-powered property operations platform for short-term and vacation rental operators. Trellis deploys AI agents across an operator's entire business - handling guest communications, coordinating field teams, and running day-to-day operations such as tasks, workforce scheduling, accounting, reviews, and the guest portal. For developers, Trellis publishes a versioned public REST API for CRUD access to tasks and properties, an official hosted MCP server (@trellistech/mcp-server) that exposes operational read and gated write tools to any MCP-compatible AI client, and connectors for property and finance systems including Guesty, Hostaway, Breezeway, Calry, Krossbooking, and Ramp.
 finops:
 - has_sources: true
   method: derived
-  name: Trellistech Finops
+  name: Trellis Finops
   primary_unit: scales with property count
   service_category: ''
   slug: trellistech-finops
@@ -188,21 +217,21 @@ modified: '2026-07-21'
 name: Trellis
 nav: Providers
 network: true
-overview: 'Trellis publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Properties API and Tasks API. Tagged areas include Company, Property Management, Vacation Rentals, Short-Term Rental, and AI Agents.
+overview: 'Trellis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Properties API and Tasks API. Tagged areas include Company, Property Management, Vacation Rentals, Short-Term Rental, and AI Agents.
 
 
   The Trellis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Trellis'' developer surface includes CLI, changelog, documentation, API reference, getting-started guide, engineering blog, signup flow, and 17 more developer resources.'
+  Trellis'' developer surface includes CLI, changelog, documentation, API reference, getting-started guide, engineering blog, signup flow, and 22 more developer resources.'
 plans:
-- name: Trellistech Plans Pricing
+- name: Trellis Plans Pricing
   plan_count: 2
   slug: trellistech-plans-pricing
-- name: Trellistech Price Estimates
+- name: Trellis Price Estimates
   plan_count: 0
   slug: trellistech-price-estimates
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -218,9 +247,26 @@ rules:
   slug: trellistech-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.58
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
@@ -228,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 47.8
+    contract_quality: 56.7
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 34.2
-  previous_composite: 49.7
+    operational_transparency: 38.1
+  previous_composite: 52.6
   provenance:
     conformance: derived
     contracts:
@@ -249,9 +295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -259,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/trellistech/trellistech-2026-08-17T082435.png
 security:
 - kind: authentication
-  name: Trellistech Authentication
+  name: Trellis Authentication
   slug: trellistech-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Trellistech Domain Security
+  name: Trellis Domain Security
   slug: trellistech-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

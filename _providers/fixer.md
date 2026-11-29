@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -217,6 +221,11 @@ common:
   title: ''
   type: FinOps
   url: finops/fixer-finops.yml
+- group: other
+  href: https://artifacts.apis.io/fixer/privacy/fixer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fixer-privacy-policy.yml
 created: '2026-05-28'
 description: Fixer is a lightweight JSON API for real-time and historical foreign exchange rates and currency conversion. Built on top of European Central Bank reference rates and 15+ additional data sources, Fixer supports 170+ world currencies and is delivered through the APILayer marketplace under a freemium subscription model.
 examples:
@@ -324,13 +333,13 @@ modified: '2026-05-29'
 name: Fixer
 nav: Providers
 network: true
-overview: 'Fixer publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion API, Fluctuation API, Rates API, and 2 more. Tagged areas include Foreign Exchange, ECB, Conversion, Historical Rates, and Time Series.
+overview: 'Fixer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Conversion API, Fluctuation API, Rates API, and 2 more. Tagged areas include Foreign Exchange, ECB, Conversion, Historical Rates, and Time Series.
 
 
   The Fixer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Fixer''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 17 more developer resources.'
+  Fixer''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: Fixer Plans Pricing
   plan_count: 5
@@ -338,7 +347,7 @@ plans:
 - name: Fixer Price Estimates
   plan_count: 0
   slug: fixer-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Fixer Rate Limits
@@ -368,10 +377,21 @@ rules:
     warn: 8
   slug: fixer-rules
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 53.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.5
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 81.0
     catalog_earned_first_party: 12.0
     catalog_gap: 34.0
@@ -379,13 +399,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 27.3
-    contract_quality: 67.1
+    contract_quality: 75.1
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 54.2
+    operational_transparency: 4.8
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     contracts:
@@ -398,9 +418,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

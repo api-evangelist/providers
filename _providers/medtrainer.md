@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.9
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.medtrainer.com
@@ -76,6 +80,11 @@ apis:
   slug: medtrainer-practitioners-api
 artifact_total: 18
 common:
+- group: other
+  href: https://artifacts.apis.io/medtrainer/capabilities/medtrainer-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/medtrainer-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/medtrainer/security/medtrainer-vulnerability-disclosure.yml
   title: ''
@@ -238,7 +247,7 @@ description: 'MedTrainer is a healthcare workforce compliance software company t
 finops:
 - has_sources: true
   method: derived
-  name: Medtrainer Finops
+  name: MedTrainer Finops
   primary_unit: ''
   service_category: ''
   slug: medtrainer-finops
@@ -253,21 +262,21 @@ modified: '2026-09-16'
 name: MedTrainer
 nav: Providers
 network: true
-overview: 'MedTrainer publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Departments API, Divisions API, Locations API, and 3 more. Tagged areas include Company, Healthcare, Compliance, Credentialing, and LMS.
+overview: 'MedTrainer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Departments API, Divisions API, Locations API, and 3 more. Tagged areas include Company, Healthcare, Compliance, Credentialing, and LMS.
 
 
   The MedTrainer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MedTrainer''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
+  MedTrainer''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 28 more developer resources.'
 plans:
-- name: Medtrainer Plans Pricing
+- name: MedTrainer Plans Pricing
   plan_count: 3
   slug: medtrainer-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Medtrainer Rate Limits
+  name: MedTrainer Rate Limits
   slug: medtrainer-rate-limits
 rules:
 - authorship: generated
@@ -283,15 +292,32 @@ rules:
     warn: 5
   slug: medtrainer-rules
 scopes:
-- name: Medtrainer Scopes
+- name: MedTrainer Scopes
   scope_count: 0
   slug: medtrainer-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.5
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.4
+      facet: regulatory
+      mean: 12.1
+      score: 41.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.82
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -299,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 50.2
+    contract_quality: 56.7
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 57.5
+    operational_transparency: 9.5
+  previous_composite: 55.8
   provenance:
     conformance: first-party
     contracts:
@@ -321,8 +347,8 @@ score:
     regime: Health
     regime_id: health
     score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -330,15 +356,15 @@ score:
 screenshot: https://apis.io/screenshots/medtrainer/medtrainer-2026-09-02T150458.png
 security:
 - kind: authentication
-  name: Medtrainer Authentication
+  name: MedTrainer Authentication
   slug: medtrainer-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Medtrainer Domain Security
+  name: MedTrainer Domain Security
   slug: medtrainer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Medtrainer Vulnerability Disclosure
+  name: MedTrainer Vulnerability Disclosure
   slug: medtrainer-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 17
-  human_in_the_loop: 1
+- acting_count: 72
+  human_in_the_loop: 3
   name: Appmixer Agentic Access
-  operation_count: 33
+  operation_count: 134
   slug: appmixer-agentic-access
-  summary_line: 33 operations · 17 acting · 1 human-in-the-loop
+  summary_line: 134 operations · 72 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL_template: '{tenantApiUrl}'
@@ -277,16 +281,6 @@ common:
   type: Arazzo
   url: arazzo/appmixer-onboard-user-and-create-flow-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/appmixer/arazzo/appmixer-reprocess-unprocessed-message-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/appmixer-reprocess-unprocessed-message-workflow.yml
-- group: design
-  href: https://artifacts.apis.io/appmixer/arazzo/appmixer-restart-flow-and-inspect-logs-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/appmixer-restart-flow-and-inspect-logs-workflow.yml
-- group: design
   href: https://artifacts.apis.io/appmixer/arazzo/appmixer-stop-and-delete-flow-workflow.yml
   title: ''
   type: Arazzo
@@ -372,6 +366,26 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.appmixer.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/appmixer/terms/appmixer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appmixer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appmixer/privacy/appmixer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appmixer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appmixer/eligibility/appmixer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appmixer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appmixer/data-license/appmixer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appmixer-data-license.yml
 created: '2025-06-06T00:00:00.000Z'
 description: Let your users build powerful agentic workflowsno code, fully white-labeled, and embedded right in your web app.
 examples:
@@ -894,13 +908,13 @@ modified: '2026-05-19'
 name: Appmixer
 nav: Providers
 network: true
-overview: 'Appmixer publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Apps API, Authentication API, and 16 more. Tagged areas include AI Agents, Automation, Embedded iPaaS, Integration, and Low-Code.
+overview: 'Appmixer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Accounts API, Apps API, Authentication API, and 16 more. Tagged areas include AI Agents, Automation, Embedded iPaaS, Integration, and Low-Code.
 
 
   The Appmixer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Appmixer''s developer surface includes authentication, documentation, getting-started guide, changelog, CLI, engineering blog, pricing, and 27 more developer resources.'
+  Appmixer''s developer surface includes authentication, documentation, getting-started guide, changelog, CLI, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Appmixer Plans Pricing
   plan_count: 5
@@ -908,7 +922,7 @@ plans:
 - name: Appmixer Price Estimates
   plan_count: 0
   slug: appmixer-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Appmixer Rate Limits
@@ -939,23 +953,40 @@ rules:
   slug: appmixer-spectral-rules
 score:
   band: strong
-  composite: 59.0
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.89
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 71.0
     catalog_earned_first_party: 12.0
     catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 27.3
-    contract_quality: 75.2
+    contract_quality: 84.2
     developer_ergonomics: 51.2
     discoverability: 58.3
-    operational_transparency: 36.8
-  previous_composite: 58.1
+    operational_transparency: 35.7
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     contracts:
@@ -970,8 +1001,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -230,6 +234,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mattermark/terms/mattermark-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mattermark-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mattermark/privacy/mattermark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mattermark-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mattermark/eligibility/mattermark-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mattermark-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mattermark/ai-preferences/mattermark-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mattermark-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mattermark/data-license/mattermark-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mattermark-data-license.yml
 created: '2026-07-17'
 description: Mattermark is a business-intelligence platform for data-driven deal making, providing profiles on roughly four million companies and twenty million key contacts along with their investors, funding events, and news. Relaunched as an independent company, Mattermark exposes its dataset through a REST API (api.mattermark.com) and a GraphQL API (eapi.mattermark.com), both authenticated with a Bearer API key and queryable with the Mattermark Search Filter Language (MSFL). Originally an a16z / Slow Ventures / Version One Ventures-backed startup, it is tracked in the API Evangelist network as a company profile.
 finops:
@@ -246,13 +275,13 @@ modified: '2026-09-16'
 name: Mattermark
 nav: Providers
 network: true
-overview: 'Mattermark publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Complex Queries API, Funding Events API, and 4 more. Tagged areas include Company, Business Intelligence, Company Data, Investor, and Funding.
+overview: 'Mattermark publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Companies API, Complex Queries API, Funding Events API, and 4 more. Tagged areas include Company, Business Intelligence, Company Data, Investor, and Funding.
 
 
   The Mattermark catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mattermark''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, authentication, changelog, and 24 more developer resources.'
+  Mattermark''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, authentication, changelog, and 29 more developer resources.'
 plans:
 - name: Mattermark Plans Pricing
   plan_count: 4
@@ -260,7 +289,7 @@ plans:
 - name: Mattermark Price Estimates
   plan_count: 0
   slug: mattermark-price-estimates
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Mattermark Rate Limits
@@ -280,23 +309,40 @@ rules:
   slug: mattermark-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.04
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 56.9
+    contract_quality: 62.1
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 50.3
+    operational_transparency: 19.0
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,9 +358,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

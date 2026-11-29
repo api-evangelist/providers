@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 54.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Ibanfirst Agentic Access
+  name: iBanFirst Agentic Access
   operation_count: 38
   slug: ibanfirst-agentic-access
   summary_line: 38 operations · 16 acting
@@ -318,13 +322,23 @@ common:
   title: ''
   type: Overlay
   url: overlays/ibanfirst-clientapi-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/ibanfirst/compliance/ibanfirst-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ibanfirst-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ibanfirst/eligibility/ibanfirst-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ibanfirst-eligibility.yml
 created: '2026-08-17'
 description: iBanFirst is a Brussels-headquartered cross-border payment and foreign-exchange platform for businesses, licensed as a payment institution by the National Bank of Belgium (company number 0849.872.824) and operating across Belgium, France, the Netherlands, Germany, Spain, Romania, Bulgaria, Italy, Hungary and the United Kingdom. It provides multi-currency "augmented currency accounts" with dedicated IBANs, SWIFT and SEPA payments with payment tracking, spot FX in 30+ currencies, and fixed forward payment contracts for currency-risk hedging. Its developer surface is a public REST API (iBanFirst API 1.6.0, 38 operations over accounts, financial movements, beneficiaries, payments, spot trades, fixed forwards, documents and webhook subscriptions), X-WSSE token authentication, HMAC-SHA256-signed webhooks for payment and trade events, a separate eIDAS/QWAC-gated PSD2 XS2A API for AIS and PIS third-party providers, and a hosted first-party remote MCP server that gives agents read access
   to treasury data.
 finops:
 - has_sources: true
   method: derived
-  name: Ibanfirst Finops
+  name: iBanFirst Finops
   primary_unit: ''
   service_category: ''
   slug: ibanfirst-finops
@@ -435,21 +449,21 @@ modified: '2026-08-17'
 name: iBanFirst
 nav: Providers
 network: true
-overview: 'iBanFirst publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Beneficiaries API, Documents API, and 8 more. Tagged areas include Company, Fintech Insurtech, Cross-Border Payments, Foreign Exchange, and B2B Payments.
+overview: 'iBanFirst publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, Beneficiaries API, Documents API, and 8 more. Tagged areas include Company, Fintech Insurtech, Cross-Border Payments, Foreign Exchange, and B2B Payments.
 
 
   The iBanFirst catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  iBanFirst''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 39 more developer resources.'
+  iBanFirst''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
-- name: Ibanfirst Plans Pricing
+- name: iBanFirst Plans Pricing
   plan_count: 0
   slug: ibanfirst-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Ibanfirst Rate Limits
+  name: iBanFirst Rate Limits
   slug: ibanfirst-rate-limits
 rules:
 - authorship: generated
@@ -466,22 +480,39 @@ rules:
   slug: ibanfirst-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.85
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 68.5
+    contract_quality: 69.5
     developer_ergonomics: 68.5
-    discoverability: 75.8
-    operational_transparency: 44.7
+    discoverability: 86.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -490,7 +521,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 59.6
+  previous_composite: 59.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -507,8 +538,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -516,15 +547,15 @@ score:
 screenshot: https://apis.io/screenshots/ibanfirst/ibanfirst-2026-09-02T145820.png
 security:
 - kind: authentication
-  name: Ibanfirst Authentication
+  name: iBanFirst Authentication
   slug: ibanfirst-authentication
   summary_line: apiKey/oauth2/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Ibanfirst Domain Security
+  name: iBanFirst Domain Security
   slug: ibanfirst-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibanfirst Vulnerability Disclosure
+  name: iBanFirst Vulnerability Disclosure
   slug: ibanfirst-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5
@@ -551,7 +582,7 @@ tags:
 - SEPA
 - PSD2
 - Open Banking
-- currency-risk-management
+- Currency Risk Management
 - Webhook
 - MCP
 - Belgium

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 16
 common:
@@ -121,6 +125,26 @@ common:
   title: ''
   type: Portal
   url: https://www.amwater.com/mywater
+- group: commercial
+  href: https://artifacts.apis.io/american-water-works/terms/american-water-works-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/american-water-works-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/american-water-works/eligibility/american-water-works-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/american-water-works-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/american-water-works/ai-preferences/american-water-works-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/american-water-works-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/american-water-works/data-license/american-water-works-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/american-water-works-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: American Water ships software only as end-user products — the MyWater web portal and mobile app — and publishes nothing for software developers; every "Developers" page on amwater.com is a land-developer water-main-extension page, and developer.amwater.com and api.amwater.com do not resolve at all.
@@ -166,7 +190,7 @@ network: true
 overview: 'American Water Works is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Water Utility, Wastewater, Public Utility, Infrastructure, and Environmental Services.
 
 
-  American Water Works'' developer surface includes support, engineering blog, developer portal, and 15 more developer resources.'
+  American Water Works'' developer surface includes support, engineering blog, developer portal, and 19 more developer resources.'
 plans:
 - name: American Water Works Plans Pricing
   plan_count: 0
@@ -187,16 +211,27 @@ press:
 - date: ''
   title: Financial Release Details
   url: https://ir.amwater.com/news-and-events/financial-releases/financial-release-details/2019/American-Water-Announces-10-Year-Capital-Spending-Plan-Sets-Long-Term-Growth-Targets-and-Announces-2020-Earnings-Guidance/default.aspx
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: American Water Works Rate Limits
   slug: american-water-works-rate-limits
 score:
   band: emerging
-  composite: 15.2
+  composite: 17.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 13.2
+      score: 16.4
+      weight: 0.15
+    base: 17.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.54
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -204,26 +239,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.2
+  previous_composite: 17.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

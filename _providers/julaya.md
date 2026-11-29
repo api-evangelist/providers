@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Auth-gated partner integration API for programmatic disbursement (mobile money and bank transfers) and collection (cash and mobile money) across the UEMOA zone. Access is provisioned for enterprise/pa
@@ -89,6 +93,11 @@ common:
   title: ''
   type: StatusPage
   url: https://status.julaya.co
+- group: other
+  href: https://artifacts.apis.io/julaya/privacy/julaya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/julaya-privacy-policy.yml
 created: '2026-07-17'
 description: Julaya is a West African B2B fintech, founded in 2018 and headquartered in Abidjan, Cote d'Ivoire, that digitizes corporate financial operations across the UEMOA zone (Cote d'Ivoire, Senegal, Benin and Togo). Its pro account lets businesses send mobile money and bank transfers, collect cash and mobile-money deposits, pay suppliers and run payroll, and receive UEMOA-wide transfers via a Julaya IBAN, with multi-company sub-wallets, approval and signature workflows, real-time transaction tracking and accounting exports. Julaya is licensed as a payment establishment in Cote d'Ivoire and connects businesses to mobile-money rails including Orange Money, Wave, MTN MoMo, Moov and Wizall. A partner integration API (api.julaya.co) exposes disbursement and collection programmatically for enterprise customers.
 image: https://julaya.co/favicon.ico
@@ -100,13 +109,24 @@ network: true
 overview: 'Julaya is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Mobile Money, Disbursements, and Collection.
 
 
-  Julaya''s developer surface includes signup flow, pricing, engineering blog, support, and 7 more developer resources.'
+  Julaya''s developer surface includes signup flow, pricing, engineering blog, support, and 8 more developer resources.'
 random_paper: 22
 score:
   band: emerging
-  composite: 14.7
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 16.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.3
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -114,26 +134,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 14.7
+  previous_composite: 14.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -4,6 +4,6 @@ layout: provider
 name: standardization
 nav: Providers
 network: true
-random_paper: 7
+random_paper: 3
 slug: standardization
 ---

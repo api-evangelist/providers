@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -122,6 +126,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/superconductive-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/superconductive/terms/superconductive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superconductive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superconductive/privacy/superconductive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superconductive-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/superconductive/deprecation/superconductive-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/superconductive-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superconductive/eligibility/superconductive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superconductive-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/superconductive/data-license/superconductive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/superconductive-data-license.yml
 created: '2026-07-17'
 description: Superconductive Inc. is the company behind Great Expectations (GX), an open-source data quality framework used to validate, document, and profile data across modern data stacks. Teams declare "Expectations" — assertions about how data should behave — and GX Core, the Apache-2.0 Python library that is the engine of the platform, tests batches of data against them, generates human-readable Data Docs, and integrates with orchestration and cloud data tools. Superconductive is backed by Index Ventures. GX is distributed primarily as a Python package rather than a hosted REST API; the managed GX Cloud SaaS offering has been wound down, leaving the open-source library as the supported surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/superconductive.png
@@ -133,13 +162,24 @@ network: true
 overview: 'Superconductive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Data Quality, Data Validation, and Data Testing.
 
 
-  Superconductive''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 12 more developer resources.'
-random_paper: 3
+  Superconductive''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 17 more developer resources.'
+random_paper: 23
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 26.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 27.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.62
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,21 +187,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 25.5
+    operational_transparency: 31.0
+  previous_composite: 26.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

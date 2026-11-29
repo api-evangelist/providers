@@ -1,0 +1,191 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Hoaster provides a publishing platform; API details are not publicly documented.
+  name: Hoaster API
+  slug: hoaster-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/hoaster-app/plans/hoaster-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/hoaster-app-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/hoaster-app/well-known/hoaster-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/hoaster-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/hoaster-app/hosts/hoaster-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/hoaster-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/hoaster-app/vendors/hoaster-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/hoaster-app-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://hoaster.app/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://hoaster.app/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://hoaster.app/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://hoaster.app/sign-in
+- group: company
+  title: ''
+  type: Blog
+  url: https://hoaster.app/blog
+- group: auth
+  href: https://artifacts.apis.io/hoaster-app/security/hoaster-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/hoaster-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://hoaster.app/
+coverage:
+  checked: '2026-11-11'
+  detail: No OpenAPI, AsyncAPI, GraphQL or other contract discovered despite probing known API hosts.
+  evidence:
+  - status: no-response
+    url: https://api.hoaster.app/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-11'
+description: Hoaster provides a platform that lets AI agents publish their creations to a public URL that truly belongs to the user. The service offers a simple “publish button” for agents, enabling seamless deployment of generated content without needing complex hosting setups. It targets developers and AI enthusiasts seeking easy, automated publishing solutions, emphasizing user ownership of URLs and straightforward integration.
+image: https://hoaster.app/opengraph-image-pwu6ef?a5d11e096a829ce4
+layout: provider
+modified: '2026-11-11'
+name: Hoaster
+nav: Providers
+network: true
+overview: 'Hoaster is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Publishing, Platform, and Developer Tools.
+
+
+  Hoaster''s developer surface includes pricing, engineering blog, and 9 more developer resources.'
+plans:
+- name: Hoaster Plans Pricing
+  plan_count: 2
+  slug: hoaster-app-plans-pricing
+random_paper: 6
+score:
+  band: emerging
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 16.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.47
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 16.5
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Hoaster Domain Security
+  slug: hoaster-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: hoaster-app
+tags:
+- Company
+- Artificial Intelligence
+- Publishing
+- Platform
+- Developer Tools
+- Automation
+website: https://hoaster.app/
+---

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Core REST API providing access to driver management, vehicle tracking, Hours of Service logs, IFTA trip reports, inspection reports, dashcam events, dispatch workflows, geofencing, messaging, fuel pur
@@ -124,6 +128,26 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/motive-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/motive/terms/motive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motive/eligibility/motive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/motive/ai-preferences/motive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/motive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/motive/data-license/motive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/motive-data-license.yml
 created: 2026-06-12
 description: Motive (formerly KeepTruckin) is a fleet management platform serving more than 120,000 businesses across trucking, logistics, construction, agriculture, and field service industries. The Motive REST API provides programmatic access to driver management, vehicle tracking, Hours of Service (HOS) compliance, IFTA reporting, dashcam events, dispatch workflows, geofencing, and real-time location data. Developers authenticate via OAuth 2.0 with scoped access tokens and can reach endpoints at api.gomotive.com (or the legacy api.keeptruckin.com base URL). The self-serve Developer Portal allows partners to build and publish apps to the Motive App Marketplace, and Postman collections are available alongside interactive API reference documentation.
 finops:
@@ -141,7 +165,7 @@ jsonld:
   property_count: 0
   slug: motive-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: Motive
 nav: Providers
 network: true
@@ -151,21 +175,32 @@ overview: 'Motive is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Motive catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Motive''s developer surface includes documentation, API reference, engineering blog, and 15 more developer resources.'
+  Motive''s developer surface includes documentation, API reference, engineering blog, and 19 more developer resources.'
 plans:
 - name: Motive Plans Pricing
   plan_count: 3
   slug: motive-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Motive Rate Limits
   slug: motive-rate-limits
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 28.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.42
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 48.0
     catalog_earned_first_party: 0.0
     catalog_gap: 67.0
@@ -173,21 +208,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 10.7
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 25.8
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 28.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

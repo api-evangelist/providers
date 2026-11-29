@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Klump REST API lets a merchant verify transactions, sync commerce product catalogs, create Klump Access hosted payment pages, and resend webhooks. A single base URL serves both sandbox and product
@@ -188,6 +192,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/klump-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/klump/terms/klump-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klump-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klump/privacy/klump-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/klump-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/klump/eligibility/klump-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klump-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/klump/data-license/klump-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klump-data-license.yml
 created: '2026-07-17'
 description: Klump Technology Company Ltd is a Lagos, Nigeria based fintech whose flagship product, Klump BNPL (Buy Now, Pay Later), lets shoppers spread the cost of a purchase over monthly instalments at online and in-store merchant checkouts. Merchants integrate Klump either through the Klump.js client-side checkout widget, a framework component (React, Vue 2, Vue 3, Angular, React Native, Flutter), an e-commerce plugin (WooCommerce/WordPress, Magento 2, PrestaShop, OpenCart, WHMCS), a Laravel package, or directly against the Klump REST API at https://api.useklump.com. The API is secret-key authenticated via a klump-secret-key header, uses one base URL for both sandbox and production (the key and the merchant application state, TEST or LIVE, select the environment), and covers transaction verification, Klump Commerce product sync, Klump Access hosted payment pages, and webhook resend. Klump emits transaction lifecycle webhooks (initiated, successful, abandoned) signed with an X-Klump-Signature
   HMAC header and retried hourly for 72 hours. Klump is backed by Seedcamp and displays a PCI DSS Compliant badge.
@@ -211,7 +235,7 @@ overview: 'Klump is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Klump catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Klump''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
+  Klump''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
 - name: Klump Plans Pricing
   plan_count: 2
@@ -219,12 +243,23 @@ plans:
 - name: Klump Price Estimates
   plan_count: 0
   slug: klump-price-estimates
-random_paper: 1
+random_paper: 7
 score:
   band: developing
-  composite: 53.4
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    base: 50.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.19
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -232,12 +267,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +280,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 53.4
+  previous_composite: 52.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -254,9 +289,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

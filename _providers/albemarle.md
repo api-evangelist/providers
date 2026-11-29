@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 21
 common:
@@ -89,6 +93,31 @@ common:
   title: ''
   type: Contact
   url: https://www.albemarle.com/us/en/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/albemarle/terms/albemarle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albemarle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albemarle/privacy/albemarle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albemarle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albemarle/eligibility/albemarle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/albemarle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/albemarle/ai-preferences/albemarle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/albemarle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/albemarle/data-license/albemarle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/albemarle-data-license.yml
 coverage:
   checked: '2026-08-30'
   detail: 'Albemarle is a lithium and bromine specialty-chemicals manufacturer selling physical product under negotiated supply agreements, and it operates no developer surface at all: api.albemarle.com resolves to an unconfigured vhost serving "Web Site Not Found", developer.albemarle.com and developers.albemarle.com both 404, and the Drupal corporate site returns its standard 404 page for /openapi.json, /swagger.json and /api-docs. The one machine-readable document Albemarle does publish is an llms.txt at the site root, which is agent context about the company, not an API contract.'
@@ -138,7 +167,7 @@ network: true
 overview: 'Albemarle is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Chemicals, Lithium, Bromine, Energy Storage, and Electric Vehicles.
 
 
-  Albemarle''s developer surface includes engineering blog and 10 more developer resources.'
+  Albemarle''s developer surface includes engineering blog and 15 more developer resources.'
 plans:
 - name: Albemarle Plans Pricing
   plan_count: 0
@@ -159,16 +188,27 @@ press:
 - date: ''
   title: Innovation
   url: https://www.albemarle.com/us/en/who-we-are/innovation
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Albemarle Rate Limits
   slug: albemarle-rate-limits
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 12.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.41
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -176,21 +216,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.0
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

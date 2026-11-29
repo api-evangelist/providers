@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: API for EBSCOhost services, providing access to search, retrieve, and AI insights for library resources.
@@ -172,6 +176,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.ebsco.com
+- group: commercial
+  href: https://artifacts.apis.io/ebsco/terms/ebsco-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ebsco-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ebsco/privacy/ebsco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ebsco-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ebsco/eligibility/ebsco-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ebsco-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ebsco/ai-preferences/ebsco-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ebsco-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ebsco/data-license/ebsco-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ebsco-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: Developer portal provides API docs but no OpenAPI or other machine-readable contract was found.
@@ -206,11 +235,11 @@ overview: 'EBSCO is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The EBSCO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EBSCO''s developer surface includes changelog, authentication, getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 20
+  EBSCO''s developer surface includes changelog, authentication, getting-started guide, documentation, and 26 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 6
-  name: Ebsco Rate Limits
+  name: EBSCO Rate Limits
   slug: ebsco-rate-limits
 rules:
 - authorship: generated
@@ -226,24 +255,35 @@ rules:
     warn: 1
   slug: ebsco-rules
 score:
-  band: thin
-  composite: 33.5
+  band: developing
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 42.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.25
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 66.8
+    artifact_dirs: 26
+    catalog_earned: 63.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.3
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 22.4
-    developer_ergonomics: 34.5
-    discoverability: 70.5
-    operational_transparency: 68.4
-  previous_composite: 40.8
+    contract_quality: 23.3
+    developer_ergonomics: 50.0
+    discoverability: 82.1
+    operational_transparency: 71.4
+  previous_composite: 43.3
   provenance:
     conformance: derived
     contracts:
@@ -257,10 +297,10 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -268,11 +308,11 @@ score:
 screenshot: https://apis.io/screenshots/ebsco/ebsco-2026-11-03T131250.png
 security:
 - kind: authentication
-  name: Ebsco Authentication
+  name: EBSCO Authentication
   slug: ebsco-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ebsco Domain Security
+  name: EBSCO Domain Security
   slug: ebsco-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ebsco

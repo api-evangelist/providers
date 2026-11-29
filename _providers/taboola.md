@@ -15,39 +15,44 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 22
+- acting_count: 21
   human_in_the_loop: 0
   name: Taboola Agentic Access
   operation_count: 60
   slug: taboola-agentic-access
-  summary_line: 60 operations · 22 acting
+  summary_line: 60 operations · 21 acting
 api_count: 7
 apis:
 - baseURL: https://backstage.taboola.com/backstage/api/1.0
@@ -781,6 +786,16 @@ common:
   title: ''
   type: Pricing
   url: https://www.taboola.com/advertise/
+- group: other
+  href: https://artifacts.apis.io/taboola/privacy/taboola-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taboola-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taboola/compliance/taboola-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/taboola-compliance.yml
 created: '2026-05-25T00:00:00.000Z'
 description: 'Taboola (NASDAQ: TBLA) is a New-York-headquartered native and discovery advertising company founded in 2007 by Adam Singolda. Its Realize performance marketing platform serves recommendation widgets across major publishers (a 30-year exclusive partnership with Yahoo since 2022) and offers advertisers programmatic access via the Backstage API for campaign management, audience targeting, conversion tracking, and reporting. The company also operates Connexity (commerce media), Skimlinks (publisher monetization), and DeeperDive (content discovery), and recently shipped Abby (AI ad assistant), the GenAI Ad Maker, and an official Realize MCP server for AI-driven campaign management.'
 features:
@@ -842,18 +857,18 @@ modified: '2026-08-13'
 name: Taboola
 nav: Providers
 network: true
-overview: 'Taboola publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Audience Targeting API, Bulk Items API, and 13 more. Tagged areas include Advertising, Native Advertising, Discovery, Performance Marketing, and AdTech.
+overview: 'Taboola publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Accounts API, Audience Targeting API, Bulk Items API, and 13 more. Tagged areas include Advertising, Native Advertising, Discovery, Performance Marketing, and AdTech.
 
 
   The Taboola catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Taboola''s developer surface includes authentication, developer portal, documentation, tooling, code examples, support, engineering blog, and 72 more developer resources.'
+  Taboola''s developer surface includes authentication, developer portal, documentation, tooling, code examples, support, engineering blog, and 74 more developer resources.'
 plans:
 - name: Taboola Plans Pricing
   plan_count: 2
   slug: taboola-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 2
   name: Taboola Rate Limits
@@ -877,28 +892,45 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 71.3
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.42
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 76.3
     catalog_earned_first_party: 16.0
     catalog_gap: 38.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 74.5
     contract_governance: 28.0
-    contract_quality: 63.0
+    contract_quality: 70.6
     developer_ergonomics: 82.1
     discoverability: 81.7
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 69.4
+  previous_composite: 71.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -915,8 +947,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

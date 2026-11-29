@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The AVEVA CONNECT cloud platform REST APIs provide access to industrial data services including account management, identity management, data ingress pipelines, data views, and time-series retrieval. '
@@ -47,6 +51,15 @@ apis:
   slug: aveva-pi-system-rest-api
 artifact_total: 7
 common:
+- group: build
+  href: https://artifacts.apis.io/aveva/integrations/aveva-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aveva-integration-edges.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aveva.com/bundle/pi-web-api-reference/page/help/getting-started.html
 - group: company
   title: ''
   type: Newsroom
@@ -172,6 +185,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.aveva.com/en/contact/
+- group: commercial
+  href: https://artifacts.apis.io/aveva/terms/aveva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aveva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aveva/privacy/aveva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aveva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aveva/eligibility/aveva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aveva-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aveva/data-license/aveva-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aveva-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it; its MCP endpoint (api.connect.aveva.com/mcp) answers 403, so access sits behind a customer login
   evidence:
@@ -182,7 +215,7 @@ coverage:
   reason: customer-only-docs
   state: gated
 created: '2026-06-05'
-description: AVEVA is an industrial software company (a subsidiary of Schneider Electric) providing engineering, operations, and data management software for energy, utilities, marine, and manufacturing industries. AVEVA's product portfolio includes System Platform (unified SCADA/MES/IIoT), Plant SCADA, MES, Edge, PI System (industrial data infrastructure), and CONNECT cloud services, all of which expose REST APIs for industrial data integration, asset management, and operational analytics.
+description: AVEVA, a subsidiary of Schneider Electric, delivers engineering, operations, and data management software across energy, utilities, marine, and manufacturing sectors. Its portfolio spans the System Platform (unified SCADA/MES/IIoT), Plant SCADA, MES, Edge, PI System, and CONNECT cloud services, providing extensive REST APIs for industrial data integration, asset management, analytics, and digital transformation initiatives, enabling customers to optimize performance and operational efficiency.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aveva.png
 jsonld:
 - class_count: 3
@@ -200,40 +233,53 @@ overview: 'AVEVA is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The AVEVA catalog on APIs.io includes 1 JSON-LD context.
 
 
-  AVEVA''s developer surface includes changelog, API reference, documentation, engineering blog, support, pricing, and 22 more developer resources.'
+  AVEVA''s developer surface includes getting-started guide, changelog, API reference, documentation, engineering blog, support, pricing, and 27 more developer resources.'
 plans:
-- name: Aveva Plans Pricing
+- name: AVEVA Plans Pricing
   plan_count: 0
   slug: aveva-plans-pricing
-random_paper: 3
+random_paper: 11
 score:
   band: thin
-  composite: 29.1
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 35.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.38
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 46.8
     contract_governance: 3.8
-    contract_quality: 10.7
-    developer_ergonomics: 36.9
-    discoverability: 75.0
-    operational_transparency: 21.1
-  previous_composite: 35.2
+    contract_quality: 12.7
+    developer_ergonomics: 52.4
+    discoverability: 87.5
+    operational_transparency: 28.6
+  previous_composite: 38.4
+  provenance:
+    mcp: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -241,15 +287,15 @@ score:
 screenshot: https://apis.io/screenshots/aveva/aveva-2026-06-20T172722.png
 security:
 - kind: domain-security
-  name: Aveva Domain Security
+  name: AVEVA Domain Security
   slug: aveva-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aveva Vulnerability Disclosure
+  name: AVEVA Vulnerability Disclosure
   slug: aveva-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Aveva Trust Center
+  name: AVEVA Trust Center
   slug: aveva-trust-center
   summary_line: trust center published
 slug: aveva

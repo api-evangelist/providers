@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: documented
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 13.9
-  scored_at: '2026-11-06'
+  score: 12.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'One document, three questions. A passport is a signed document for a product or a retail banner: where its record lives, where it is on the record, who lists it, where the money door is. Issued live f'
@@ -120,22 +124,33 @@ overview: 'A2A Passport is listed with 1 API on the [APIs.io](https://apis.io/) 
 
   A2A Passport''s developer surface includes documentation, API reference, getting-started guide, and 9 more developer resources.'
 plans:
-- name: A2A Passport Ai Plans Pricing
+- name: A2A Passport Plans Pricing
   plan_count: 0
   slug: a2a-passport-ai-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: A2A Passport Ai Rate Limits
+  name: A2A Passport Rate Limits
   slug: a2a-passport-ai-rate-limits
 scopes:
-- name: A2A Passport Ai Scopes
+- name: A2A Passport Scopes
   scope_count: 0
   slug: a2a-passport-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.0
+  band: emerging
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 14.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.72
   coverage:
     artifact_dirs: 20
     catalog_earned: 32.0
@@ -143,15 +158,21 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 56.7
-    operational_transparency: 10.5
-  previous_composite: 13.7
+    developer_ergonomics: 28.6
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.7
   provenance:
     conformance: unknown
     mcp: first-party
@@ -161,8 +182,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +191,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: A2A Passport Ai Authentication
+  name: A2A Passport Authentication
   slug: a2a-passport-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: A2A Passport Ai Domain Security
+  name: A2A Passport Domain Security
   slug: a2a-passport-ai-domain-security
   summary_line: TLSv1.3
 slug: a2a-passport-ai

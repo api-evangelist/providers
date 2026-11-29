@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.0
-  scored_at: '2026-11-06'
+  score: 52.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 3
@@ -1088,6 +1092,36 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.prisma.io/support
+- group: commercial
+  href: https://artifacts.apis.io/prisma/terms/prisma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prisma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prisma/privacy/prisma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prisma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prisma/compliance/prisma-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prisma-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/prisma/eligibility/prisma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prisma-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prisma/ai-preferences/prisma-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prisma-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prisma/data-license/prisma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prisma-data-license.yml
 created: '2024-01-01'
 description: Prisma gives TypeScript and Node.js teams a type-safe ORM, managed serverless Postgres, and Compute for deploying apps and AI agents next to their database. The product line is Prisma ORM, Prisma Postgres, Prisma Compute, Prisma Composer, Prisma Studio, Object Store buckets and Query Insights, wired together by one CLI, a REST Management API at api.prisma.io/v1, and a hosted MCP server at mcp.prisma.io. Accelerate, Pulse and Optimize have left the advertised line.
 finops:
@@ -1301,13 +1335,13 @@ modified: '2026-09-17'
 name: Prisma
 nav: Providers
 network: true
-overview: 'Prisma publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation API, API Keys API, Batch API, and 26 more. Tagged areas include Database, PostgreSQL, ORM, Developer Tools, and Application Hosting.
+overview: 'Prisma publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Aggregation API, API Keys API, Batch API, and 26 more. Tagged areas include Database, PostgreSQL, ORM, Developer Tools, and Application Hosting.
 
 
   The Prisma catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Prisma''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 71 more developer resources.'
+  Prisma''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, pricing, and 77 more developer resources.'
 plans:
 - name: Prisma Plans Pricing
   plan_count: 5
@@ -1315,7 +1349,7 @@ plans:
 - name: Prisma Price Estimates
   plan_count: 0
   slug: prisma-price-estimates
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Prisma Rate Limits
@@ -1339,28 +1373,45 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 73.6
+  composite: 76.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 69.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.28
   coverage:
-    artifact_dirs: 40
+    artifact_dirs: 50
     catalog_earned: 59.3
     catalog_earned_first_party: 12.0
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 28.0
-    contract_quality: 60.4
+    contract_quality: 68.6
     developer_ergonomics: 89.3
-    discoverability: 70.0
-    operational_transparency: 44.7
+    discoverability: 73.3
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.3
+  previous_composite: 76.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1377,8 +1428,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

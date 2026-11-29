@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Spendflo API provides programmatic access to SaaS spend management, procurement workflows, vendor management, usage analytics, and contract management data. It enables enterprise-grade integration
@@ -119,6 +123,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/spendflo
+- group: other
+  href: https://artifacts.apis.io/spendflo/compliance/spendflo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spendflo-compliance.yml
 created: '2026-03-16'
 description: Spendflo is an AI-native procurement platform that centralizes intake-to-pay, enforces procurement policy, and reduces SaaS and vendor spend by combining AI-powered automation with expert-led negotiation. The Flash AI suite includes a Contract Analyst, Payables Agent, Procurement Analyst, and AI Workflow Builder. The platform provides intake management, supplier management, PO management, contract management, usage analytics, conversational reporting, and pricing benchmarks, with native integrations to finance (NetSuite, QuickBooks, Coupa, Xero), SSO (Okta, Azure AD), HRMS (BambooHR, HiBob), procurement (Jira, Ironclad, DocuSign, Slack), and spend tools.
 examples:
@@ -158,12 +167,12 @@ overview: 'Spendflo is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Spendflo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spendflo''s developer surface includes engineering blog, pricing, signup flow, and 14 more developer resources.'
+  Spendflo''s developer surface includes engineering blog, pricing, signup flow, and 15 more developer resources.'
 plans:
 - name: Spendflo Plans Pricing
   plan_count: 3
   slug: spendflo-plans-pricing
-random_paper: 19
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Spendflo Rate Limits
@@ -194,9 +203,20 @@ rules:
   slug: spendflo-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    base: 29.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.11
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
@@ -204,21 +224,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 21.9
+    contract_quality: 26.0
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 28.6
+    operational_transparency: 16.7
+  previous_composite: 30.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

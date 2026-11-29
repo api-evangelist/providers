@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Get information on the owner of this API key.
@@ -160,6 +164,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.usemotion.com/legal/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/usemotion-com/privacy/usemotion-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usemotion-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usemotion-com/compliance/usemotion-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/usemotion-com-compliance.yml
 coverage:
   checked: '2026-10-29'
   detail: Docs provide endpoint details but no machine‑readable OpenAPI/GraphQL/AsyncAPI spec.
@@ -179,46 +193,57 @@ network: true
 overview: 'Motion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Productivity, Artificial Intelligence, Project Management, Automation, and Collaboration.
 
 
-  Motion''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  Motion''s developer surface includes authentication, support, documentation, API reference, getting-started guide, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: Usemotion Com Plans Pricing
+- name: Motion Plans Pricing
   plan_count: 4
   slug: usemotion-com-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Usemotion Com Rate Limits
+  name: Motion Rate Limits
   slug: usemotion-com-rate-limits
 scopes:
-- name: Usemotion Com Scopes
+- name: Motion Scopes
   scope_count: 0
   slug: usemotion-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.1
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 37.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 20.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 34.2
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.2
+  previous_composite: 40.4
   provenance:
     conformance: unknown
     mcp: derived
@@ -227,10 +252,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -238,21 +263,21 @@ score:
 screenshot: https://apis.io/screenshots/usemotion-com/usemotion-com-2026-11-03T145532.png
 security:
 - kind: authentication
-  name: Usemotion Com Authentication
+  name: Motion Authentication
   slug: usemotion-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Usemotion Com Domain Security
+  name: Motion Domain Security
   slug: usemotion-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Usemotion Com Vulnerability Disclosure
+  name: Motion Vulnerability Disclosure
   slug: usemotion-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Usemotion Com Trust Center
+  name: Motion Trust Center
   slug: usemotion-com-trust-center
-  summary_line: SOC 2, HIPAA, GDPR, CSA STAR
+  summary_line: SOC 2
 slug: usemotion-com
 tags:
 - Productivity

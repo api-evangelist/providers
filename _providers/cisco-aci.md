@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Requires approval
+  label: Enterprise · Requires approval
   onboarding: approval
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
   - plans
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,25 +40,41 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Application Policy Infrastructure Controller REST API is the single programmatic interface into the ACI Management Information Tree. GET, POST and DELETE against /api/mo/<distinguished-name>.json '
   name: Cisco APIC REST API
   slug: cisco-apic-rest-api
-artifact_total: 12
+artifact_total: 13
 asyncapis:
 - description: ''
   name: Cisco Aci Event Subscriptions
   slug: cisco-aci-event-subscriptions
 common:
+- group: commercial
+  href: https://artifacts.apis.io/cisco-aci/finops/cisco-aci-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/cisco-aci-finops.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-aci/hosts/cisco-aci-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-aci-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-aci/vendors/cisco-aci-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-aci-vendors.yml
 - group: company
   title: ''
   type: Website
-  url: https://www.cisco.com/
+  url: https://www.cisco.com/site/us/en/products/networking/cloud-networking/application-centric-infrastructure/index.html
 - group: auth
   href: https://artifacts.apis.io/cisco-aci/security/cisco-aci-vulnerability-disclosure.yml
   title: ''
@@ -251,12 +270,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-aci/terms/cisco-aci-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cisco-aci-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-aci/privacy/cisco-aci-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cisco-aci-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-aci/eligibility/cisco-aci-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cisco-aci-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cisco-aci/ai-preferences/cisco-aci-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cisco-aci-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cisco-aci/data-license/cisco-aci-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cisco-aci-data-license.yml
 created: '2026-08-19'
 description: 'Cisco Application Centric Infrastructure (ACI) is Cisco''s data-center SDN fabric, programmed through the Application Policy Infrastructure Controller (APIC) and its object model, the Management Information Tree (MIT). Every APIC GUI, CLI and SDK action is executed through one REST interface: HTTPS requests to /api/mo/<dn>.json and /api/class/<class>.json on the customer-operated controller, authenticated with a cookie-based aaaLogin session token and refreshed with aaaRefresh. The API is model-driven rather than OpenAPI-described — Cisco publishes an exhaustive object-model reference (the APIC Management Information Model Reference) plus a REST API configuration guide, a WebSocket (RFC 6455) event-subscription surface, an Ansible collection, a Terraform provider, a Python SDK (Cobra) and a public Postman workspace, but no anonymously fetchable OpenAPI, AsyncAPI or GraphQL contract.'
 finops:
 - has_sources: true
   method: derived
-  name: Cisco Aci Finops
+  name: Cisco ACI Finops
   primary_unit: ''
   service_category: ''
   slug: cisco-aci-finops
@@ -277,21 +321,32 @@ overview: 'Cisco ACI is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Cisco ACI catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Cisco ACI''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 36 more developer resources.'
+  Cisco ACI''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, authentication, and 44 more developer resources.'
 plans:
-- name: Cisco Aci Plans Pricing
+- name: Cisco ACI Plans Pricing
   plan_count: 0
   slug: cisco-aci-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Cisco Aci Rate Limits
+  name: Cisco ACI Rate Limits
   slug: cisco-aci-rate-limits
 score:
   band: strong
-  composite: 55.7
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 53.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.74
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -299,13 +354,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 88.1
     discoverability: 71.7
-    operational_transparency: 65.8
-  previous_composite: 55.7
+    operational_transparency: 61.9
+  previous_composite: 56.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -316,8 +371,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -326,23 +381,25 @@ score:
 screenshot: https://apis.io/screenshots/cisco-aci/cisco-aci-2026-09-02T145040.png
 security:
 - kind: authentication
-  name: Cisco Aci Authentication
+  name: Cisco ACI Authentication
   slug: cisco-aci-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Cisco Aci Domain Security
+  name: Cisco ACI Domain Security
   slug: cisco-aci-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cisco Aci Vulnerability Disclosure
+  name: Cisco ACI Vulnerability Disclosure
   slug: cisco-aci-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cisco Aci Trust Center
+  name: Cisco ACI Trust Center
   slug: cisco-aci-trust-center
-  summary_line: Common Criteria EAL2+ (ALC_FLR.2), Common Criteria EAL2, FIPS 140 (certificate 4747), FIPS 140
-skill_count: 2
+  summary_line: Common Criteria EAL2+ (ALC_FLR.2) — Cisco N9000 Switch Series with ACI mode, APIC 6.1(2g) and NX-OS software-ACI 16.1(2g), Common Criteria EAL2 — Cisco N9000 Switch Series with ACI mode, APIC and Nexus 2000 Fabric Extenders (NSCIB-21-163806), FIPS 140 (certificate 4747) — APIC/ACI Controller running v6.1, FIPS 140 — N9000 APIC/ACI Controller running v6.0
+skill_count: 3
 skills:
+- name: cisco-aci-agents
+  slug: cisco-aci-AGENTS
 - name: cisco-aci-provision-three-tier-application
   slug: cisco-aci-provision-three-tier-application
 - name: cisco-aci-triage-fabric-faults
@@ -359,5 +416,5 @@ tags:
 - Infrastructure
 - Controller
 - REST API
-website: https://www.cisco.com/
+website: https://www.cisco.com/site/us/en/products/networking/cloud-networking/application-centric-infrastructure/index.html
 ---

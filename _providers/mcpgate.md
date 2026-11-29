@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 203
   human_in_the_loop: 9
-  name: Mcpgate Agentic Access
+  name: mcpgate Agentic Access
   operation_count: 471
   slug: mcpgate-agentic-access
   summary_line: 471 operations · 203 acting · 9 human-in-the-loop
@@ -263,7 +267,7 @@ apis:
   description: The User Info API from mcpgate — 1 operation(s) for user info.
   name: mcpgate User Info API
   slug: mcpgate-user-info-api
-artifact_total: 58
+artifact_total: 60
 common:
 - group: agent
   href: https://artifacts.apis.io/mcpgate/agentic-access/mcpgate-agentic-access.yml
@@ -394,10 +398,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://mcpgate.de/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/mcpgate/terms/mcpgate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mcpgate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mcpgate/privacy/mcpgate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcpgate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mcpgate/eligibility/mcpgate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mcpgate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mcpgate/data-license/mcpgate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mcpgate-data-license.yml
 created: '2026-10-18'
 description: mcpgate provides a self‑hosted MCP (Machine‑Control‑Protocol) gateway that connects AI models to enterprise tools. It enables secure, audited interactions between large language models like Claude, ChatGPT, Gemini and internal systems such as Jira, Grafana, Slack, and custom APIs. The platform offers pseudonymized data handling, AES‑256 encryption, optional Cloud KMS, and a unified endpoint for multiple AI providers, aiming to boost productivity while maintaining strict security and compliance.
+finops:
+- has_sources: true
+  method: derived
+  name: mcpgate Finops
+  primary_unit: seat
+  service_category: ''
+  slug: mcpgate-finops
+  template: false
 image: https://mcpgate.de/og/mcpgate-50.jpg
 json_schemas:
+- name: ActiveCustomersResponse
+  property_count: 1
+  slug: mcpgate-active-customers-response
 - name: CustomerUpdate
   property_count: 6
   slug: mcpgate-customer-update
@@ -429,18 +464,18 @@ modified: '2026-10-18'
 name: mcpgate
 nav: Providers
 network: true
-overview: 'mcpgate publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, AI Gateway MCP Server API, Auth API, and 40 more. Tagged areas include Company, Artificial Intelligence, Integration, Security, and Automation.
+overview: 'mcpgate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Admin API, AI Gateway MCP Server API, Auth API, and 40 more. Tagged areas include Company, Artificial Intelligence, Integration, Security, and Automation.
 
 
   The mcpgate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  mcpgate''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, getting-started guide, API reference, and 21 more developer resources.'
+  mcpgate''s developer surface includes changelog, authentication, documentation, engineering blog, pricing, getting-started guide, API reference, and 25 more developer resources.'
 plans:
-- name: Mcpgate Plans Pricing
+- name: mcpgate Plans Pricing
   plan_count: 3
   slug: mcpgate-plans-pricing
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -455,24 +490,41 @@ rules:
     warn: 8
   slug: mcpgate-rules
 score:
-  band: developing
-  composite: 46.8
+  band: strong
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 54.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.42
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 74.8
+    artifact_dirs: 35
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 51.5
-    developer_ergonomics: 27.4
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 56.4
+    contract_quality: 53.3
+    developer_ergonomics: 42.9
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -491,29 +543,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/mcpgate/mcpgate-2026-11-03T135404.png
 security:
 - kind: authentication
-  name: Mcpgate Authentication
+  name: mcpgate Authentication
   slug: mcpgate-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mcpgate Domain Security
+  name: mcpgate Domain Security
   slug: mcpgate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mcpgate Vulnerability Disclosure
+  name: mcpgate Vulnerability Disclosure
   slug: mcpgate-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mcpgate Trust Center
+  name: mcpgate Trust Center
   slug: mcpgate-trust-center
   summary_line: ISO 27001, GDPR
 slug: mcpgate

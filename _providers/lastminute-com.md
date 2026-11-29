@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.3
-  scored_at: '2026-11-06'
+  score: 11.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -114,6 +118,21 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/p/lastminutecom-100064403785386/
+- group: commercial
+  href: https://artifacts.apis.io/lastminute-com/terms/lastminute-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lastminute-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lastminute-com/eligibility/lastminute-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lastminute-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lastminute-com/data-license/lastminute-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lastminute-com-data-license.yml
 created: '2026-07-17'
 description: 'lastminute.com N.V. (SIX Swiss Exchange: LMN) is a European travel-tech group and the regional leader in dynamic holiday packages, operating an online travel agency portfolio that includes lastminute.com, Volagratis, Rumbo, Bravofly, Weg.de, Jetcost and Hotelscan alongside the Forward media/advertising business. The group sells flights, hotels and packaged travel across a global network, and runs an engineering organisation that publishes an open technology blog and a Stoplight-hosted API portal at developers.lastminute.com. That portal is a real partner-facing API surface, but its projects are not anonymously readable — API reference content sits behind a workspace sign-in, so lastminute.com currently exposes no public OpenAPI, SDK, or self-service developer onboarding path.'
 image: https://res.cloudinary.com/lastminute-contenthub/v1/DAM/Logos%20%2B%20fonts/SVG/corporate%20website/lastminute
@@ -129,13 +148,24 @@ network: true
 overview: 'lastminute.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Travel, Online Travel Agency, and Flights.
 
 
-  lastminute.com''s developer surface includes engineering blog and 17 more developer resources.'
-random_paper: 18
+  lastminute.com''s developer surface includes engineering blog and 20 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -143,18 +173,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 59.2
-    operational_transparency: 2.6
+    discoverability: 60.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 12.6
+  previous_composite: 13.0
   provenance:
     mcp: first-party
   regulatory:
@@ -162,9 +192,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,7 +203,7 @@ score:
 screenshot: https://apis.io/screenshots/lastminute-com/lastminute-com-2026-07-25T224550.png
 security:
 - kind: domain-security
-  name: Lastminute Com Domain Security
+  name: lastminute.com Domain Security
   slug: lastminute-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lastminute-com
@@ -185,7 +215,7 @@ tags:
 - Flights
 - Hotels
 - Holiday Packages
-- TravelTech
+- Travel Tech
 - E-Commerce
 - Europe
 website: https://www.lastminute.com

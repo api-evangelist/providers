@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/elligohealthresearch-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/elligohealthresearch/privacy/elligohealthresearch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elligohealthresearch-privacy-policy.yml
 created: '2026-07-17'
 description: Elligo Health Research is a healthcare-enabling clinical research organization (CRO) that embeds clinical trials directly into real-world healthcare settings. Through its proprietary IntElligo Research Stack and System of Accelerated Research (SOAR) model, Elligo connects sponsors and CROs to known, diverse patient populations across 115+ hospitals and health systems, 200+ healthcare-based sites, and 100+ research-based sites. Services span site networks, patient access and recruitment, decentralized and hybrid trial solutions, site support and staffing, and concierge patient retention and travel logistics. Backed by Norwest Venture Partners, Elligo is tracked as a portfolio-lead in the API Evangelist network; it publishes no public API, developer portal, or OpenAPI at this time.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/elligohealthresearch.png
@@ -76,13 +85,24 @@ network: true
 overview: 'Elligo Health Research is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Clinical Research, Clinical Trials, and CRO.
 
 
-  Elligo Health Research''s developer surface includes support, engineering blog, and 4 more developer resources.'
-random_paper: 23
+  Elligo Health Research''s developer surface includes support, engineering blog, and 5 more developer resources.'
+random_paper: 5
 score:
   band: minimal
-  composite: 8.0
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 9.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.07
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +110,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 8.0
+    operational_transparency: 4.8
+  previous_composite: 8.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +134,7 @@ score:
 screenshot: https://apis.io/screenshots/elligohealthresearch/elligohealthresearch-2026-07-25T213146.png
 security:
 - kind: domain-security
-  name: Elligohealthresearch Domain Security
+  name: Elligo Health Research Domain Security
   slug: elligohealthresearch-domain-security
   summary_line: TLSv1.3
 slug: elligohealthresearch

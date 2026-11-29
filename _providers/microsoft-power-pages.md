@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -82,7 +86,7 @@ common:
 - group: start
   title: ''
   type: GettingStarted
-  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+  url: https://learn.microsoft.com/en-us/power-pages/getting-started/create-manage
 - group: design
   href: https://artifacts.apis.io/microsoft-power-pages/rules/microsoft-power-pages-rules.yml
   title: ''
@@ -249,16 +253,46 @@ common:
   title: ''
   type: Blog
   url: https://www.microsoft.com/en-us/power-platform/blog/power-pages/feed/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-power-pages/terms/microsoft-power-pages-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-power-pages-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-power-pages/eligibility/microsoft-power-pages-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-power-pages-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-power-pages/ai-preferences/microsoft-power-pages-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-power-pages-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-power-pages/data-license/microsoft-power-pages-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-power-pages-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: Microsoft publishes no OpenAPI for the per-site Power Pages Web API ({site}.powerappsportals.com/_api) and the Power Platform websites admin API is documented on learn.microsoft.com without a spec served from api.powerplatform.com.
+  evidence:
+  - status: 404
+    url: https://api.powerplatform.com/swagger.json
+  - status: 404
+    url: https://learn.microsoft.com/en-us/power-pages/llms.txt
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-01-01'
 description: Microsoft Power Pages is a secure, enterprise-grade, low-code platform for creating, hosting, and administering modern external-facing business websites. It provides APIs for CRUD operations on Dataverse tables from portal pages.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Microsoft Power Pages Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: seat
+  service_category: ''
   slug: microsoft-power-pages-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-power-pages.png
 json_schemas:
 - name: RecordCollection
@@ -280,12 +314,12 @@ overview: 'Microsoft Power Pages is listed with 4 APIs on the [APIs.io](https://
   The Microsoft Power Pages catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Power Pages'' developer surface includes getting-started guide, CLI, pricing, changelog, authentication, developer portal, documentation, and 30 more developer resources.'
+  Microsoft Power Pages'' developer surface includes getting-started guide, CLI, pricing, changelog, authentication, developer portal, documentation, and 34 more developer resources.'
 plans:
 - name: Microsoft Power Pages Plans Pricing
   plan_count: 3
   slug: microsoft-power-pages-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 5
   name: Microsoft Power Pages Rate Limits
@@ -305,23 +339,40 @@ rules:
   slug: microsoft-power-pages-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.95
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 66.2
+    artifact_dirs: 37
+    catalog_earned: 69.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.9
+    catalog_gap: 45.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 18.2
+  delta: 1.3
   facets:
-    access_clarity: 63.2
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 53.3
-    developer_ergonomics: 52.4
-    discoverability: 71.4
-    operational_transparency: 44.7
-  previous_composite: 37.1
+    contract_quality: 63.3
+    developer_ergonomics: 64.3
+    discoverability: 82.1
+    operational_transparency: 42.9
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -337,9 +388,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

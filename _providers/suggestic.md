@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for personalized nutrition — users, programs/diets, meal-plan generation, recipe and restaurant search, food logging (incl. AI food log), shopping lists, health trackers, lab tests/biomark
@@ -196,6 +200,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/suggestic-llms.txt
+- group: other
+  href: https://artifacts.apis.io/suggestic/compliance/suggestic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/suggestic-compliance.yml
 created: '2026-07-17'
 description: Suggestic is a personalized-nutrition and health platform that exposes a GraphQL API for building meal-planning, food-logging, and coaching applications. Developers use the API to create users, assign nutrition programs and diets, generate personalized meal plans, search a large recipe and restaurant database, log food (including AI photo-based logging), build shopping lists, and track sleep, steps, water, weight, heart rate, symptoms, biomarkers, and supplements. The platform also powers an AI Assistant with journeys and guardrails, a Console for configuration and webhooks, and a Telehealth/Coaching Portal. Suggestic (a Techstars-backed company) markets an enterprise AI offering for regulated health verticals and is HIPAA and SOC 2 Type II certified. Authentication is via a server-side API token plus an sg-user header, or client-side JWT bearer tokens.
 finops:
@@ -218,7 +227,7 @@ overview: 'Suggestic is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Suggestic catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Suggestic''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 25 more developer resources.'
+  Suggestic''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 26 more developer resources.'
 plans:
 - name: Suggestic Plans Pricing
   plan_count: 2
@@ -226,12 +235,23 @@ plans:
 - name: Suggestic Price Estimates
   plan_count: 0
   slug: suggestic-price-estimates
-random_paper: 14
+random_paper: 12
 score:
   band: developing
-  composite: 51.1
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 12.1
+      score: 11.8
+      weight: 0.15
+    base: 49.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.43
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -239,13 +259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 51.1
+    operational_transparency: 45.2
+  previous_composite: 49.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -259,9 +279,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

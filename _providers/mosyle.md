@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Mosyle Business Apple device management platform. Requests are POSTed to operation endpoints under https://businessapi.mosyle.com/v1 (e.g. listdevices, listusers) with a JSON body and
@@ -121,6 +125,11 @@ common:
   title: ''
   type: Packages
   url: packages/mosyle-packages.yml
+- group: other
+  href: https://artifacts.apis.io/mosyle/compliance/mosyle-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mosyle-compliance.yml
 created: '2026-07-17'
 description: Mosyle is an Apple-focused unified endpoint management and endpoint security company that helps organizations deploy, manage, and protect Mac, iPhone, iPad, Apple TV, Apple Watch, and Vision Pro devices at work. Its cloud-native platform combines enterprise-grade Apple MDM, next-generation endpoint security (automated hardening & compliance, purpose-built Mac antivirus, AI-based automated Zero Trust, and Admin On-Demand privilege management), Apple-specific encrypted-DNS online privacy & security, macOS identity management & SSO (Mosyle Auth 2), and best-in-market apps & patch management. The Mosyle Business REST API (businessapi.mosyle.com/v1) lets IT teams programmatically query and act on managed devices and users using an accessToken (JWT) credential. Mosyle serves 65,000+ organizations worldwide.
 image: https://business.mosyle.com/images/logos/mosyle_logo.png
@@ -132,13 +141,24 @@ network: true
 overview: 'Mosyle is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Apple, Device Management, MDM, and Endpoint Security.
 
 
-  Mosyle''s developer surface includes developer portal, pricing, engineering blog, signup flow, support, authentication, and 11 more developer resources.'
-random_paper: 17
+  Mosyle''s developer surface includes developer portal, pricing, engineering blog, signup flow, support, authentication, and 12 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 22.4
+  composite: 21.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 20.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.04
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -146,13 +166,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 22.4
+    operational_transparency: 14.3
+  previous_composite: 21.0
   provenance:
     conformance: first-party
   regulatory:
@@ -164,9 +184,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

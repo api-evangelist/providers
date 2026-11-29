@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JavaScript API for Dabeeo mapping services, providing map drawing, view, and event handling.
@@ -118,10 +122,21 @@ overview: 'Dabeeo is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   Dabeeo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 7 more developer resources.'
-random_paper: 8
+random_paper: 10
 score:
-  band: minimal
-  composite: 9.4
+  band: emerging
+  composite: 13.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 15.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.63
   coverage:
     artifact_dirs: 9
     catalog_earned: 32.0
@@ -129,15 +144,15 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 25.0
-    discoverability: 58.0
+    developer_ergonomics: 50.0
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 14.5
+  previous_composite: 13.6
   provenance:
     mcp: derived
   regulatory:
@@ -145,10 +160,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

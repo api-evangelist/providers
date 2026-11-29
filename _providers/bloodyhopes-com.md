@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,31 +36,35 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Bloodyhopes Com Agentic Access
+  name: Bloody Hopes Agentic Access
   operation_count: 10
   slug: bloodyhopes-com-agentic-access
-  summary_line: 10 operations · 4 acting
+  summary_line: 10 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://bloodyhopes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Campfire API from Bloody Hopes — 7 operation(s) for campfire.
   name: Bloody Hopes Campfire API
   slug: bloodyhopes-com-campfire-api
 - baseURL: https://bloodyhopes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Growth API from Bloody Hopes — 1 operation(s) for growth.
   name: Bloody Hopes Growth API
   slug: bloodyhopes-com-growth-api
 - baseURL: https://bloodyhopes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Harness API from Bloody Hopes — 2 operation(s) for harness.
   name: Bloody Hopes Harness API
   slug: bloodyhopes-com-harness-api
@@ -162,6 +169,11 @@ common:
   title: ''
   type: Blog
   url: https://bloodyhopes.com/feed.xml
+- group: other
+  href: https://artifacts.apis.io/bloodyhopes-com/privacy/bloodyhopes-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bloodyhopes-com-privacy-policy.yml
 created: '2026-11-02'
 description: Bloody Hopes is a cinematic historical music project delivering war ballads and folk songs about forgotten soldiers and lost battles. The site offers AI‑assisted, historically grounded tracks, sourced articles, and a catalog of songs spanning the American Civil War, Napoleonic Wars, Seven Years' War, Crimean War, and more, preserving the human cost of conflict through music and storytelling.
 image: https://bloodyhopes.com/assets/seo/bloody-hopes-remembrance-1200x630.jpg
@@ -186,14 +198,14 @@ modified: '2026-11-02'
 name: Bloody Hopes
 nav: Providers
 network: true
-overview: 'Bloody Hopes publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Campfire API, Growth API, and Harness API. Tagged areas include Music, Historical, War, Ballads, and AI-assisted.
+overview: 'Bloody Hopes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Campfire API, Growth API, and Harness API. Tagged areas include Music, Historical, War, Ballads, and AI-assisted.
 
 
   The Bloody Hopes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bloody Hopes'' developer surface includes getting-started guide, engineering blog, and 19 more developer resources.'
-random_paper: 20
+  Bloody Hopes'' developer surface includes getting-started guide, engineering blog, and 20 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -208,22 +220,47 @@ rules:
     warn: 1
   slug: bloodyhopes-com-rules
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 29.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 53.2
-    developer_ergonomics: 8.9
-    discoverability: 65.8
+    contract_quality: 60.0
+    developer_ergonomics: 16.1
+    discoverability: 76.7
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -239,16 +276,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Bloodyhopes Com Domain Security
+  name: Bloody Hopes Domain Security
   slug: bloodyhopes-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

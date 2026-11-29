@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
@@ -190,8 +194,8 @@ apis:
     question: How do I merge duplicate Flow user accounts?
   phrasing_ops: 2
   slug: pluralsight-users-api
-- baseURL: https://paas-rest-api.pluralsight.com
-  baseurl_source: declared
+- baseURL: https://paas-api.pluralsight.com
+  baseurl_source: contract
   description: GraphQL query and mutation operations
   name: Pluralsight Graph QL API
   phrasing_intents:
@@ -648,6 +652,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/kinlaneapi/pluralsight/overview
+- group: commercial
+  href: https://artifacts.apis.io/pluralsight/terms/pluralsight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pluralsight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pluralsight/privacy/pluralsight-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pluralsight-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/pluralsight/deprecation/pluralsight-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/pluralsight-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pluralsight/eligibility/pluralsight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pluralsight-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pluralsight/ai-preferences/pluralsight-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pluralsight-ai-preferences.yml
 created: '2024'
 description: APIs for the Pluralsight technology skills and engineering intelligence platform, providing access to courses, learning paths, assessments, user progress, channels, teams, and engineering metrics via GraphQL and REST APIs.
 examples:
@@ -1176,18 +1205,18 @@ modified: '2026-08-29'
 name: Pluralsight
 nav: Providers
 network: true
-overview: 'Pluralsight publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Coding Metrics API, Collaboration Metrics API, and 10 more. Tagged areas include Courses, Education, Engineering Metrics, Learning, and Skills Assessment.
+overview: 'Pluralsight publishes 30 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Catalog API, Coding Metrics API, Collaboration Metrics API, and 10 more. Tagged areas include Courses, Education, Engineering Metrics, Learning, and Skills Assessment.
 
 
   The Pluralsight catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Pluralsight''s developer surface includes authentication, developer portal, FAQ, code examples, documentation, support, engineering blog, and 53 more developer resources.'
+  Pluralsight''s developer surface includes authentication, developer portal, FAQ, code examples, documentation, support, engineering blog, and 58 more developer resources.'
 plans:
 - name: Pluralsight Plans Pricing
   plan_count: 8
   slug: pluralsight-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 3
   name: Pluralsight Rate Limits
@@ -1222,10 +1251,27 @@ scopes:
   slug: pluralsight-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 65.8
+  band: exemplar
+  composite: 68.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.38
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 45
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
@@ -1233,18 +1279,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 68.1
     contract_governance: 45.5
-    contract_quality: 57.9
-    developer_ergonomics: 63.1
+    contract_quality: 65.2
+    developer_ergonomics: 66.7
     discoverability: 80.0
-    operational_transparency: 63.2
+    operational_transparency: 64.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1261,8 +1313,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

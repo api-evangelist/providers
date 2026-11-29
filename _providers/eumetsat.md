@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
-  human_in_the_loop: 7
-  name: Eumetsat Agentic Access
-  operation_count: 192
+- acting_count: 35
+  human_in_the_loop: 0
+  name: EUMETSAT Agentic Access
+  operation_count: 135
   slug: eumetsat-agentic-access
-  summary_line: 192 operations · 54 acting · 7 human-in-the-loop
+  summary_line: 135 operations · 35 acting
 api_count: 14
 apis:
 - description: EUMETView GeoServer OGC services (WMS 1.3.0, WFS 2.0.0, WCS 2.0) publishing EUMETSAT satellite imagery and products as map layers, features and coverages.
@@ -72,13 +76,13 @@ apis:
   description: The Body Selections API from EUMETSAT — 2 operation(s) for body selections.
   name: EUMETSAT Body Selections API
   slug: eumetsat-body-selections-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/browse/1.0.0
+  baseurl_source: contract
   description: The Callback API from EUMETSAT — 1 operation(s) for callback.
   name: EUMETSAT Callback API
   slug: eumetsat-callback-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/cart-api/0.0.1
+  baseurl_source: contract
   description: Cart Controller
   name: EUMETSAT Cart Controller API
   slug: eumetsat-cart-controller-api
@@ -92,8 +96,9 @@ apis:
   description: The Compressions API from EUMETSAT — 1 operation(s) for compressions.
   name: EUMETSAT Compressions API
   slug: eumetsat-compressions-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/product-navigator/0.0.1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Csw API from EUMETSAT — 2 operation(s) for csw.
   name: EUMETSAT Csw API
   slug: eumetsat-csw-api
@@ -102,8 +107,8 @@ apis:
   description: The Customisations API from EUMETSAT — 4 operation(s) for customisations.
   name: EUMETSAT Customisations API
   slug: eumetsat-customisations-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/search-products/1.0.0
+  baseurl_source: contract
   description: The Description Document API from EUMETSAT — 1 operation(s) for description document.
   name: EUMETSAT Description Document API
   slug: eumetsat-description-document-api
@@ -112,13 +117,14 @@ apis:
   description: The Dir Entries API from EUMETSAT — 1 operation(s) for dir entries.
   name: EUMETSAT Dir Entries API
   slug: eumetsat-dir-entries-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/browse/1.0.0
+  baseurl_source: contract
+  conformant_ops: 1
   description: Search and discover EUMETSAT Data.
   name: EUMETSAT Discovery API
   slug: eumetsat-discovery-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/download/1.0.0
+  baseurl_source: contract
   description: Download EUMETSAT Online EO Data.
   name: EUMETSAT Download API
   slug: eumetsat-download-api
@@ -142,18 +148,18 @@ apis:
   description: The Info API from EUMETSAT — 1 operation(s) for info.
   name: EUMETSAT Info API
   slug: eumetsat-info-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/browse/1.0.0
+  baseurl_source: contract
   description: The Login API from EUMETSAT — 1 operation(s) for login.
   name: EUMETSAT Login API
   slug: eumetsat-login-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/browse/1.0.0
+  baseurl_source: contract
   description: The Logout API from EUMETSAT — 1 operation(s) for logout.
   name: EUMETSAT Logout API
   slug: eumetsat-logout-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/userPreferences/0.0.2
+  baseurl_source: contract
   description: The Preferences API from EUMETSAT — 4 operation(s) for preferences.
   name: EUMETSAT Preferences API
   slug: eumetsat-preferences-api
@@ -207,18 +213,19 @@ apis:
   description: The Rois API from EUMETSAT — 2 operation(s) for rois.
   name: EUMETSAT Rois API
   slug: eumetsat-rois-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/search-products/1.0.0
+  baseurl_source: contract
   description: Search EUMETSAT Online EO Data
   name: EUMETSAT Search API
   slug: eumetsat-search-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/elastic-csw/1.0.0
+  baseurl_source: contract
   description: The Service API from EUMETSAT — 1 operation(s) for service.
   name: EUMETSAT Service API
   slug: eumetsat-service-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/health/1.0.0
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Status API from EUMETSAT — 1 operation(s) for status.
   name: EUMETSAT Status API
   slug: eumetsat-status-api
@@ -227,18 +234,19 @@ apis:
   description: The Stretch Methods API from EUMETSAT — 1 operation(s) for stretch methods.
   name: EUMETSAT Stretch Methods API
   slug: eumetsat-stretch-methods-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/subscribe/0.0.1
+  baseurl_source: contract
   description: Subscription Controller
   name: EUMETSAT Subscription Controller API
   slug: eumetsat-subscription-controller-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/data/browse/1.0.0
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Swagger.json API from EUMETSAT — 1 operation(s) for swagger.json.
   name: EUMETSAT Swagger.json API
   slug: eumetsat-swagger-json-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/userInfo/0.0.2
+  baseurl_source: contract
   description: User Info Api Controller
   name: EUMETSAT User Info API Controller API
   slug: eumetsat-user-info-api-controller-api
@@ -247,12 +255,12 @@ apis:
   description: The User Info API from EUMETSAT — 1 operation(s) for user info.
   name: EUMETSAT User Info API
   slug: eumetsat-user-info-api
-- baseURL: https://api.eumetsat.int/epcs/0.1.0
-  baseurl_source: declared
+- baseURL: https://api.eumetsat.int/userPreferences/0.0.2
+  baseurl_source: contract
   description: $ Proxy 121
   name: EUMETSAT UserPreference Entity API
   slug: eumetsat-userpreference-entity-api
-artifact_total: 63
+artifact_total: 91
 common:
 - group: agent
   href: https://artifacts.apis.io/eumetsat/agentic-access/eumetsat-agentic-access.yml
@@ -409,13 +417,48 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.eumetsat.int/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/eumetsat/terms/eumetsat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eumetsat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eumetsat/privacy/eumetsat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eumetsat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eumetsat/eligibility/eumetsat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eumetsat-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eumetsat/data-license/eumetsat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eumetsat-data-license.yml
 created: '2026-10-18'
 description: EUMETSAT, the European Organisation for the Exploitation of Meteorological Satellites, is an intergovernmental organisation that operates Europe's meteorological satellites (Meteosat, Metop, MTG, Metop-SG) and Copernicus missions. Through its User Portal and Data Store it provides satellite data to users via web interfaces and REST APIs on api.eumetsat.int (browse, search, download, Data Tailor customisation, API key and token management), plus the EUMDAC Python data access client.
 image: https://www-cdn.eumetsat.int/files/2026-01/EUM40_40%20-%20logo%20White%20Long.png
 json_schemas:
+- name: Aggregation
+  property_count: 3
+  slug: eumetsat-aggregation
 - name: Backend
   property_count: 12
   slug: eumetsat-backend
+- name: Body_Selection
+  property_count: 5
+  slug: eumetsat-body-selection
+- name: CartItemDto
+  property_count: 8
+  slug: eumetsat-cart-item-dto
+- name: CartItemResource
+  property_count: 2
+  slug: eumetsat-cart-item-resource
+- name: CartSummaryResource
+  property_count: 2
+  slug: eumetsat-cart-summary-resource
 - name: Chain
   property_count: 9
   slug: eumetsat-chain
@@ -428,12 +471,36 @@ json_schemas:
 - name: Collections
   property_count: 2
   slug: eumetsat-collections
+- name: Compression
+  property_count: 5
+  slug: eumetsat-compression
 - name: Customisation
   property_count: 8
   slug: eumetsat-customisation
+- name: DirEntry
+  property_count: 4
+  slug: eumetsat-dir-entry
 - name: EarthObservation
   property_count: 5
   slug: eumetsat-earth-observation
+- name: Feature
+  property_count: 1
+  slug: eumetsat-feature
+- name: Filter
+  property_count: 4
+  slug: eumetsat-filter
+- name: Format
+  property_count: 4
+  slug: eumetsat-format
+- name: Info
+  property_count: 3
+  slug: eumetsat-info
+- name: Metalink
+  property_count: 1
+  slug: eumetsat-metalink
+- name: PagedResources«CartItemResource»
+  property_count: 3
+  slug: eumetsat-paged-resources-cart-item-resource
 - name: Polygon
   property_count: 2
   slug: eumetsat-polygon
@@ -443,12 +510,57 @@ json_schemas:
 - name: Products
   property_count: 3
   slug: eumetsat-products
+- name: Projection
+  property_count: 4
+  slug: eumetsat-projection
+- name: QuicklookFormat
+  property_count: 4
+  slug: eumetsat-quicklook-format
+- name: QuicklookNodatacolor
+  property_count: 4
+  slug: eumetsat-quicklook-nodatacolor
+- name: QuicklookResampleMethod
+  property_count: 2
+  slug: eumetsat-quicklook-resample-method
 - name: Quicklook
   property_count: 8
   slug: eumetsat-quicklook
+- name: QuicklookStretchMethod
+  property_count: 3
+  slug: eumetsat-quicklook-stretch-method
 - name: ReportQuota
   property_count: 7
   slug: eumetsat-report-quota
+- name: ResampleMethod
+  property_count: 2
+  slug: eumetsat-resample-method
+- name: Resource_UserPreference
+  property_count: 10
+  slug: eumetsat-resource-user-preference
+- name: Resources«CartItemResource»
+  property_count: 2
+  slug: eumetsat-resources-cart-item-resource
+- name: Resources_UserPreference
+  property_count: 2
+  slug: eumetsat-resources-user-preference
+- name: Roi
+  property_count: 4
+  slug: eumetsat-roi
+- name: Status
+  property_count: 1
+  slug: eumetsat-status
+- name: StretchMethod
+  property_count: 3
+  slug: eumetsat-stretch-method
+- name: SubscriptionFilterDto
+  property_count: 8
+  slug: eumetsat-subscription-filter-dto
+- name: User_info
+  property_count: 3
+  slug: eumetsat-user-info
+- name: UserPreference
+  property_count: 9
+  slug: eumetsat-user-preference
 jsonld:
 - class_count: 56
   name: Eumetsat Context
@@ -459,17 +571,17 @@ modified: '2026-10-18'
 name: EUMETSAT
 nav: Providers
 network: true
-overview: 'EUMETSAT publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregation Analyse API, Aggregations API, Backends API, and 38 more. Tagged areas include Company, Earth Observation, Satellite, Meteorology, and Weather.
+overview: 'EUMETSAT publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Aggregation Analyse API, Aggregations API, Backends API, and 38 more. Tagged areas include Company, Earth Observation, Satellite, Meteorology, and Weather.
 
 
   The EUMETSAT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  EUMETSAT''s developer surface includes changelog, authentication, documentation, getting-started guide, FAQ, support, engineering blog, and 27 more developer resources.'
-random_paper: 8
+  EUMETSAT''s developer surface includes changelog, authentication, documentation, getting-started guide, FAQ, support, engineering blog, and 31 more developer resources.'
+random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Eumetsat Rate Limits
+  name: EUMETSAT Rate Limits
   slug: eumetsat-rate-limits
 rules:
 - authorship: generated
@@ -485,35 +597,52 @@ rules:
     warn: 1
   slug: eumetsat-rules
 scopes:
-- name: Eumetsat Scopes
+- name: EUMETSAT Scopes
   scope_count: 0
   slug: eumetsat-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.3
+  band: strong
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.69
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 57.2
-    developer_ergonomics: 39.9
-    discoverability: 79.5
-    operational_transparency: 42.1
+    contract_quality: 63.1
+    developer_ergonomics: 58.9
+    discoverability: 80.4
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.5
+  previous_composite: 55.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -529,21 +658,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/eumetsat/eumetsat-2026-11-03T131734.png
 security:
 - kind: authentication
-  name: Eumetsat Authentication
+  name: EUMETSAT Authentication
   slug: eumetsat-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Eumetsat Domain Security
+  name: EUMETSAT Domain Security
   slug: eumetsat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

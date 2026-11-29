@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 58
+- acting_count: 57
   human_in_the_loop: 3
   name: Adapter Agentic Access
   operation_count: 110
   slug: adapter-agentic-access
-  summary_line: 110 operations · 58 acting · 3 human-in-the-loop
+  summary_line: 110 operations · 57 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.adapter.com
@@ -363,6 +368,31 @@ common:
   title: ''
   type: Support
   url: mailto:hello@adapter.com
+- group: commercial
+  href: https://artifacts.apis.io/adapter/terms/adapter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adapter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adapter/privacy/adapter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adapter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adapter/eligibility/adapter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adapter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adapter/ai-preferences/adapter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adapter-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adapter/data-license/adapter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adapter-data-license.yml
 created: '2026-07-17'
 description: 'Adapter is a cognition API — a persistent memory and knowledge-graph layer that sits alongside AI models so understanding is already available when agents need answers. Founded by Adam Ghetti and David Bader, Adapter continuously reads and connects a user''s data (calendar, contacts, messages, email, conversations) into a living knowledge graph, grounding every response in cited sources and surfacing hidden connections across sources rather than starting each query from scratch. The Adapter API exposes multi-model conversation/completion endpoints, knowledge-graph and memory queries, life-radar events, reminders, multi-channel messaging, reranking, and an OAuth 2.0 + hosted MCP surface (mcp:read) for agent access. Tagline: "Give your model a mind."'
 image: https://framerusercontent.com/images/jeqjDUjgYoFJr6KfWmg7Kvi2Rs.png
@@ -371,14 +401,14 @@ modified: '2026-09-16'
 name: Adapter
 nav: Providers
 network: true
-overview: 'Adapter publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Auth API, and 24 more. Tagged areas include Company, Artificial Intelligence, Cognition, Knowledge Graph, and Memory.
+overview: 'Adapter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Assets API, Auth API, and 24 more. Tagged areas include Company, Artificial Intelligence, Cognition, Knowledge Graph, and Memory.
 
 
   The Adapter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Adapter''s developer surface includes authentication, engineering blog, signup flow, support, and 18 more developer resources.'
-random_paper: 17
+  Adapter''s developer surface includes authentication, engineering blog, signup flow, support, and 23 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -399,23 +429,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 35.7
+  composite: 37.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.03
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 46.9
+    contract_quality: 48.9
     developer_ergonomics: 20.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 34.5
+  previous_composite: 37.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -431,9 +478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

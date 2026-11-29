@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Listed in the Aviva API Developer Portal service catalogue as an API that calculates premiums for Aviva consumer Private Medical Insurance policies — the quote/rating verb of the Aviva Health API fami
@@ -158,6 +162,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/aviva-plc
+- group: commercial
+  href: https://artifacts.apis.io/aviva-plc/terms/aviva-plc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aviva-plc-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/aviva-plc/data-license/aviva-plc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aviva-plc-data-license.yml
 created: '2026-07-25'
 description: 'Aviva plc is the United Kingdom''s largest insurer and one of the ten biggest insurance groups in Europe, listed on the London Stock Exchange and serving roughly 20 million UK customers across the UK, Ireland and Canada following completion of its acquisition of Direct Line Insurance Group on 1 July 2025. Aviva is a composite carrier rather than a single-line one: UK and Ireland general insurance (personal and commercial motor, property and liability), the UK''s largest life insurance book, a growing corporate and individual health business, workplace pensions and wealth, and Aviva Investors as the asset-management arm. Aviva Canada is that market''s second-largest property and casualty insurer. Aviva''s API posture is that of a carrier, not a platform. It operates a real, modern developer portal at developer.aviva.co.uk — a Kong Konnect portal fronted by Aviva''s own EV certificate — but the portal reports is_public false with RBAC and OIDC authentication enabled, and every
   content path returns HTTP 403 to an unauthenticated request. It is explicitly a partner surface: the portal''s own copy describes Partners discovering, accessing and consuming Aviva Health APIs, with sandbox access granted on application and production consumption granted on approval. There is no self-serve signup, no public API reference, no downloadable OpenAPI, no public Postman workspace, no GraphQL surface and no published event catalogue. The far larger integration channel is not the portal at all: in the UK, Aviva trades with brokers through Polaris UK''s imarket and its PL EDI message and code-list standards, reaching broker systems such as Acturis, Applied Systems, Open GI, Bravo and SSP, and in December 2024 Aviva became the first insurer to launch a claims API integrated directly into Acturis, pushing new and updated motor, property and liability claim records into brokers'' management systems. No ACORD reference was found on any Aviva surface; the UK''s standards seam here
@@ -171,17 +185,28 @@ network: true
 overview: 'Aviva is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Property and Casualty, Life Insurance, and Health Insurance.
 
 
-  Aviva''s developer surface includes authentication, sandbox, documentation, getting-started guide, support, developer portal, engineering blog, and 17 more developer resources.'
-random_paper: 11
+  Aviva''s developer surface includes authentication, sandbox, documentation, getting-started guide, support, developer portal, engineering blog, and 19 more developer resources.'
+random_paper: 15
 rate_limits:
 - limit_count: 2
-  name: Aviva Plc Rate Limits
+  name: Aviva Rate Limits
   slug: aviva-plc-rate-limits
 score:
   band: emerging
-  composite: 24.2
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    base: 23.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.64
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -189,12 +214,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 39.3
     discoverability: 64.3
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,7 +228,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 24.2
+  previous_composite: 23.6
   provenance:
     conformance: first-party
   regulatory:
@@ -211,9 +236,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -222,11 +247,11 @@ score:
 screenshot: https://apis.io/screenshots/aviva-plc/aviva-plc-2026-07-25T201951.png
 security:
 - kind: authentication
-  name: Aviva Plc Authentication
+  name: Aviva Authentication
   slug: aviva-plc-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Aviva Plc Domain Security
+  name: Aviva Domain Security
   slug: aviva-plc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: aviva-plc

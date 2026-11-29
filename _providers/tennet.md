@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.7
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 43
 apis:
 - description: Public API (v1) providing electricity market data.
@@ -357,7 +361,7 @@ overview: 'TenneT is listed with 43 APIs on the [APIs.io](https://apis.io/) netw
 
 
   TenneT''s developer surface includes engineering blog, documentation, and 13 more developer resources.'
-random_paper: 6
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -373,28 +377,45 @@ rules:
   slug: tennet-rules
 score:
   band: emerging
-  composite: 15.7
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 13.2
+      score: 13.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 19.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 48.4
     catalog_earned_first_party: 0.0
     catalog_gap: 66.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 19.7
-    contract_quality: 21.2
-    developer_ergonomics: 7.1
-    discoverability: 58.9
-    operational_transparency: 10.5
+    contract_quality: 24.6
+    developer_ergonomics: 11.9
+    discoverability: 69.6
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 16.7
+  previous_composite: 18.5
   provenance:
     conformance: derived
     contracts:
@@ -409,8 +430,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -418,11 +439,11 @@ score:
 screenshot: https://apis.io/screenshots/tennet/tennet-2026-10-11T130801.png
 security:
 - kind: domain-security
-  name: Tennet Domain Security
+  name: TenneT Domain Security
   slug: tennet-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Tennet Vulnerability Disclosure
+  name: TenneT Vulnerability Disclosure
   slug: tennet-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tennet

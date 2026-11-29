@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -52,31 +56,82 @@ apis:
   baseurl_source: spec
   description: Extract structured fields from invoices, receipts, IDs, passports, resumes, bank statements, and any other document type via Mindee's configurable extraction models. Enqueue a file at POST /v2/inferen
   name: Mindee Extraction API
+  phrasing_intents:
+  - id: Enqueue_Extraction_Product_Inference_v2_products_extraction_enqueue_post
+    intent: Send a file to a products extraction model
+    question: How do I send a scanned receipt to a products extraction model for parsing?
+  - id: Enqueue_Extraction_Product_Inference_v2_inferences_enqueue_post
+    intent: Send a file to an extraction inference queue
+    question: Can I queue a document for an extraction inference without a products model?
+  - id: Get_Extraction_Product_Result_v2_products_extraction_results__inference_id__get
+    intent: Get a products extraction inference result
+    question: Where do I fetch the parsed data from a products extraction inference?
+  - id: Get_Extraction_Product_Result_v2_inferences__inference_id__get
+    intent: Get an extraction inference result
+    question: How do I retrieve the result of any completed extraction inference?
+  phrasing_ops: 4
   slug: mindee-extraction-api
 - baseURL: https://api-v2.mindee.net
   baseurl_source: spec
   description: 'Classify documents into predefined categories so they can be routed to the appropriate downstream extraction model. Enqueue at POST /v2/products/classification/enqueue and retrieve the label from GET '
   name: Mindee Classification API
+  phrasing_intents:
+  - id: Enqueue_Classification_Product_Inference_v2_products_classification_enqueue_post
+    intent: Classify a document with a classification model
+    question: How do I send a document to a classification model for processing?
+  - id: Get_classification_Product_Result_v2_products_classification_results__inference_id__get
+    intent: Get a completed classification inference result
+    question: Where do I fetch the result of a classification inference I queued?
+  phrasing_ops: 2
   slug: mindee-classification-api
 - baseURL: https://api-v2.mindee.net
   baseurl_source: spec
   description: Detect, isolate, and crop the document area inside a larger scanned image. Useful for cleaning up phone-captured documents prior to classification or extraction. Async enqueue/results pattern at /v2/p
   name: Mindee Crop API
+  phrasing_intents:
+  - id: Enqueue_Crop_Product_Inference_v2_products_crop_enqueue_post
+    intent: Crop an image for a model
+    question: How do I send an image to a crop model for processing?
+  - id: Get_Crop_Product_Result_v2_products_crop_results__inference_id__get
+    intent: Get a crop inference result
+    question: How do I fetch the cropped result of a crop inference?
+  phrasing_ops: 2
   slug: mindee-crop-api
 - baseURL: https://api-v2.mindee.net
   baseurl_source: spec
   description: Run full-page optical character recognition on a document and return the raw text plus bounding polygons. Enqueue at POST /v2/products/ocr/enqueue and retrieve the OCR payload from GET /v2/products/oc
   name: Mindee OCR API
+  phrasing_intents:
+  - id: Enqueue_OCR_Product_Inference_v2_products_ocr_enqueue_post
+    intent: Send a file for OCR inference
+    question: How do I send a scanned document to be processed by an OCR model?
+  - id: Get_OCR_Product_Result_v2_products_ocr_results__inference_id__get
+    intent: Get OCR inference results
+    question: How do I fetch the results of an OCR inference I queued?
+  phrasing_ops: 2
   slug: mindee-ocr-api
 - baseURL: https://api-v2.mindee.net
   baseurl_source: spec
   description: Split a multi-document PDF or image batch into individual documents that can each be classified and extracted independently. Async enqueue/results pattern at /v2/products/split/.
   name: Mindee Split API
+  phrasing_intents:
+  - id: Enqueue_Split_Product_Inference_v2_products_split_enqueue_post
+    intent: Send a file to a split utility inference
+    question: How do I send a document to a split utility so it picks the right model?
+  - id: Get_Split_Product_Result_v2_products_split_results__inference_id__get
+    intent: Get a split utility inference result
+    question: How do I fetch the result of a split utility inference?
+  phrasing_ops: 2
   slug: mindee-split-api
 - baseURL: https://api-v2.mindee.net
   baseurl_source: spec
   description: Poll the status of asynchronous Mindee inference jobs across every Mindee model family via GET /v2/jobs/{job_id}. Jobs return Waiting, Processing, Failed, or Success states and a polling_url plus opti
   name: Mindee Jobs API
+  phrasing_intents:
+  - id: Get_Job_Status_v2_jobs__job_id__get
+    intent: Check a classification job's status
+    question: Has my document classification finished processing?
+  phrasing_ops: 1
   slug: mindee-jobs-api
 arazzos:
 - description: Enqueue a bank statement with RAG and raw text enabled, poll until processed, then read the extracted transactions and balances.
@@ -507,10 +562,27 @@ rules:
     warn: 2
   slug: mindee-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.39
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 75.4
     catalog_earned_first_party: 12.0
     catalog_gap: 39.6
@@ -518,13 +590,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 67.2
+    contract_quality: 73.5
     developer_ergonomics: 63.1
-    discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 54.7
+    discoverability: 69.6
+    operational_transparency: 26.2
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     contracts:
@@ -537,9 +609,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

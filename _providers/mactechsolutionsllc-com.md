@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Client portal provides deliverables, milestones, and compliance status for MacTech engagements.
@@ -48,6 +52,11 @@ apis:
   slug: client-portal
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/mcp/mactechsolutionsllc-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/mactechsolutionsllc-com-hosted-mcp.yml
 - group: auth
   title: ''
   type: Compliance
@@ -91,6 +100,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mactechsolutionsllc.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/terms/mactechsolutionsllc-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mactechsolutionsllc-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/privacy/mactechsolutionsllc-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mactechsolutionsllc-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/compliance/mactechsolutionsllc-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mactechsolutionsllc-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/eligibility/mactechsolutionsllc-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mactechsolutionsllc-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/ai-preferences/mactechsolutionsllc-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mactechsolutionsllc-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mactechsolutionsllc-com/data-license/mactechsolutionsllc-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mactechsolutionsllc-com-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: The API reference is behind a client portal login requiring authentication.
@@ -109,36 +148,47 @@ nav: Providers
 network: true
 overview: mactechsolutionsllc-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cybersecurity, CMMC, NIST 800-171, DFARS, and SDVOSB.
 plans:
-- name: Mactechsolutionsllc Com Plans Pricing
+- name: mactechsolutionsllc-com Plans Pricing
   plan_count: 0
   slug: mactechsolutionsllc-com-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Mactechsolutionsllc Com Rate Limits
+  name: mactechsolutionsllc-com Rate Limits
   slug: mactechsolutionsllc-com-rate-limits
 scopes:
-- name: Mactechsolutionsllc Com Scopes
+- name: mactechsolutionsllc-com Scopes
   scope_count: 0
   slug: mactechsolutionsllc-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.6
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 19.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.1
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 58.0
+    developer_ergonomics: 9.5
+    discoverability: 61.7
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -146,19 +196,19 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 19.8
+  previous_composite: 21.1
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -166,17 +216,17 @@ score:
 screenshot: https://apis.io/screenshots/mactechsolutionsllc-com/mactechsolutionsllc-com-2026-11-03T135210.png
 security:
 - kind: authentication
-  name: Mactechsolutionsllc Com Authentication
+  name: mactechsolutionsllc-com Authentication
   slug: mactechsolutionsllc-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Mactechsolutionsllc Com Domain Security
+  name: mactechsolutionsllc-com Domain Security
   slug: mactechsolutionsllc-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mactechsolutionsllc Com Trust Center
+  name: mactechsolutionsllc-com Trust Center
   slug: mactechsolutionsllc-com-trust-center
-  summary_line: SOC 2, ISO 27001, FedRAMP, FIPS 140
+  summary_line: SOC 2, ISO 27001, FIPS 140
 slug: mactechsolutionsllc-com
 tags:
 - Cybersecurity

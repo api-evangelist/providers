@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 30
-  human_in_the_loop: 1
-  name: Amazon Opensearch Agentic Access
-  operation_count: 50
+- acting_count: 145
+  human_in_the_loop: 4
+  name: Amazon OpenSearch Service API Agentic Access
+  operation_count: 239
   slug: amazon-opensearch-agentic-access
-  summary_line: 50 operations · 30 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 239 operations · 145 acting · 4 human-in-the-loop
+api_count: 21
 apis:
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
@@ -95,15 +99,65 @@ apis:
   slug: amazon-opensearch-operations-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
+  description: The Opensearch Access Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch access policy.
+  name: Amazon OpenSearch Service API Opensearch Access Policy API
+  slug: amazon-opensearch-access-policy-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Collection API from Amazon OpenSearch Service API — 5 operation(s) for opensearch collection.
+  name: Amazon OpenSearch Service API Opensearch Collection API
+  slug: amazon-opensearch-collection-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Collection Group API from Amazon OpenSearch Service API — 5 operation(s) for opensearch collection group.
+  name: Amazon OpenSearch Service API Opensearch Collection Group API
+  slug: amazon-opensearch-collection-group-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Ingestion Job API from Amazon OpenSearch Service API — 4 operation(s) for opensearch ingestion job.
+  name: Amazon OpenSearch Service API Opensearch Ingestion Job API
+  slug: amazon-opensearch-ingestion-job-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Ingestion Stream API from Amazon OpenSearch Service API — 4 operation(s) for opensearch ingestion stream.
+  name: Amazon OpenSearch Service API Opensearch Ingestion Stream API
+  slug: amazon-opensearch-ingestion-stream-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Lifecycle Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch lifecycle policy.
+  name: Amazon OpenSearch Service API Opensearch Lifecycle Policy API
+  slug: amazon-opensearch-lifecycle-policy-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Osis API from Amazon OpenSearch Service API — 20 operation(s) for opensearch osis.
+  name: Amazon OpenSearch Service API Opensearch Osis API
+  slug: amazon-opensearch-osis-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Replication API from Amazon OpenSearch Service API — 5 operation(s) for opensearch replication.
+  name: Amazon OpenSearch Service API Opensearch Replication API
+  slug: amazon-opensearch-replication-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Security Config API from Amazon OpenSearch Service API — 5 operation(s) for opensearch security config.
+  name: Amazon OpenSearch Service API Opensearch Security Config API
+  slug: amazon-opensearch-security-config-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
+  description: The Opensearch Security Policy API from Amazon OpenSearch Service API — 5 operation(s) for opensearch security policy.
+  name: Amazon OpenSearch Service API Opensearch Security Policy API
+  slug: amazon-opensearch-security-policy-api
+- baseURL: https://es.amazonaws.com
+  baseurl_source: declared
   description: The Data Source API from Amazon OpenSearch Service API — 2 operation(s) for data source.
   name: Amazon OpenSearch Service API Data Source API
   slug: amazon-opensearch-data-source-api
 - baseURL: https://es.amazonaws.com
   baseurl_source: declared
-  description: The Open Search API from Amazon OpenSearch Service API — 30 operation(s) for open search.
+  description: The Open Search API from Amazon OpenSearch Service API — 35 operation(s) for open search.
   name: Amazon OpenSearch Service API Open Search API
   slug: amazon-opensearch-open-search-api
-artifact_total: 991
+artifact_total: 1123
 collections:
 - collection_type: postman
   name: Amazon Elasticsearch Service Domain API
@@ -139,6 +193,131 @@ collections:
   name: Amazon Elasticsearch Service
   slug: open-amazon-opensearch
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/rules/amazon-opensearch-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-opensearch-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/rules/amazon-opensearch-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-opensearch-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/rules/amazon-opensearch-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-opensearch-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/json-ld/amazon-opensearch-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-opensearch-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/vocabulary/amazon-opensearch-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-opensearch-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/data-model/amazon-opensearch-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-opensearch-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/cli/amazon-opensearch-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-opensearch-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-opensearch/changelog/amazon-opensearch-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-opensearch-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/conventions/amazon-opensearch-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-opensearch-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/conventions/amazon-opensearch-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-opensearch-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/errors/amazon-opensearch-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-opensearch-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/errors/amazon-opensearch-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-opensearch-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-opensearch/conformance/amazon-opensearch-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-opensearch-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-opensearch/llms/amazon-opensearch-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-opensearch-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-opensearch/well-known/amazon-opensearch-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-opensearch-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-opensearch/well-known/amazon-opensearch-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-opensearch-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-opensearch/hosts/amazon-opensearch-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-opensearch-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/integrations/amazon-opensearch-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-opensearch-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-opensearch/vendors/amazon-opensearch-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-opensearch-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/packages/amazon-opensearch-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-opensearch-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-opensearch/packages/amazon-opensearch-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-opensearch-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-opensearch/plans/amazon-opensearch-plans-pricing.yml
   title: ''
@@ -218,10 +397,6 @@ common:
   url: https://github.com/aws
 - group: start
   title: ''
-  type: Console
-  url: https://console.aws.amazon.com/opensearch/
-- group: start
-  title: ''
   type: Signup
   url: https://signin.aws.amazon.com/signup?request_type=register
 - group: start
@@ -280,6 +455,21 @@ common:
   title: ''
   type: Blog
   url: https://aws.amazon.com/blogs/big-data/category/analytics/amazon-opensearch-service/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-opensearch/terms/amazon-opensearch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-opensearch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-opensearch/compliance/amazon-opensearch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-opensearch-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-opensearch/ai-preferences/amazon-opensearch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-opensearch-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon OpenSearch Service is a managed service that makes it easy to deploy, operate, and scale OpenSearch clusters in the AWS Cloud. It offers visualization capabilities powered by OpenSearch Dashboards and Kibana, and provides direct access to the OpenSearch API so that existing code and applications work seamlessly. It supports log analytics, full-text search, application monitoring, and clickstream analytics.
 examples:
@@ -1174,13 +1364,373 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Opensearch Finops
+  name: Amazon OpenSearch Service API Finops
   primary_unit: nih
   service_category: ''
   slug: amazon-opensearch-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AddDataSourceRequest
+  property_count: 4
+  slug: amazon-opensearch-add-data-source-request
+- name: AddReplicationPeerRequest
+  property_count: 3
+  slug: amazon-opensearch-add-replication-peer-request
+- name: AddReplicationPeerResponse
+  property_count: 2
+  slug: amazon-opensearch-add-replication-peer-response
+- name: AddTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-add-tags-request
+- name: AossCreateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-aoss-create-index-request
+- name: AossDeleteIndexRequest
+  property_count: 2
+  slug: amazon-opensearch-aoss-delete-index-request
+- name: AossGetIndexRequest
+  property_count: 2
+  slug: amazon-opensearch-aoss-get-index-request
+- name: AossUpdateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-aoss-update-index-request
+- name: AssociatePackageRequest
+  property_count: 4
+  slug: amazon-opensearch-associate-package-request
+- name: AttachDataSourceRequest
+  property_count: 5
+  slug: amazon-opensearch-attach-data-source-request
+- name: BatchGetCollectionGroupRequest
+  property_count: 2
+  slug: amazon-opensearch-batch-get-collection-group-request
+- name: BatchGetCollectionGroupResponse
+  property_count: 2
+  slug: amazon-opensearch-batch-get-collection-group-response
+- name: BatchGetCollectionRequest
+  property_count: 2
+  slug: amazon-opensearch-batch-get-collection-request
+- name: BatchGetLifecyclePolicyResponse
+  property_count: 2
+  slug: amazon-opensearch-batch-get-lifecycle-policy-response
+- name: CancelDomainConfigChangeRequest
+  property_count: 2
+  slug: amazon-opensearch-cancel-domain-config-change-request
+- name: CancelDomainConfigChangeResponse
+  property_count: 3
+  slug: amazon-opensearch-cancel-domain-config-change-response
+- name: CancelIngestionJobRequest
+  property_count: 3
+  slug: amazon-opensearch-cancel-ingestion-job-request
+- name: CancelIngestionJobResponse
+  property_count: 4
+  slug: amazon-opensearch-cancel-ingestion-job-response
+- name: CreateAccessPolicyRequest
+  property_count: 5
+  slug: amazon-opensearch-create-access-policy-request
+- name: CreateApplicationRequest
+  property_count: 7
+  slug: amazon-opensearch-create-application-request
+- name: CreateCollectionGroupRequest
+  property_count: 7
+  slug: amazon-opensearch-create-collection-group-request
+- name: CreateCollectionRequest
+  property_count: 10
+  slug: amazon-opensearch-create-collection-request
+- name: CreateDomainRequest
+  property_count: 25
+  slug: amazon-opensearch-create-domain-request
+- name: CreateElasticsearchDomainRequest
+  property_count: 20
+  slug: amazon-opensearch-create-elasticsearch-domain-request
+- name: CreateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-create-index-request
+- name: CreateIngestionJobRequest
+  property_count: 7
+  slug: amazon-opensearch-create-ingestion-job-request
+- name: CreateIngestionStreamRequest
+  property_count: 8
+  slug: amazon-opensearch-create-ingestion-stream-request
+- name: CreateLifecyclePolicyRequest
+  property_count: 5
+  slug: amazon-opensearch-create-lifecycle-policy-request
+- name: CreatePackageRequest
+  property_count: 8
+  slug: amazon-opensearch-create-package-request
+- name: CreatePipelineEndpointResponse
+  property_count: 4
+  slug: amazon-opensearch-create-pipeline-endpoint-response
+- name: CreatePipelineRequest
+  property_count: 10
+  slug: amazon-opensearch-create-pipeline-request
+- name: CreateSecurityConfigRequest
+  property_count: 7
+  slug: amazon-opensearch-create-security-config-request
+- name: CreateSecurityPolicyRequest
+  property_count: 5
+  slug: amazon-opensearch-create-security-policy-request
+- name: DeleteAccessPolicyRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-access-policy-request
+- name: DeleteCollectionRequest
+  property_count: 2
+  slug: amazon-opensearch-delete-collection-request
+- name: DeleteDataSourceRequest
+  property_count: 2
+  slug: amazon-opensearch-delete-data-source-request
+- name: DeleteIngestionStreamRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-ingestion-stream-request
+- name: DeleteIngestionStreamResponse
+  property_count: 4
+  slug: amazon-opensearch-delete-ingestion-stream-response
+- name: DeleteLifecyclePolicyRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-lifecycle-policy-request
+- name: DeleteSecurityConfigRequest
+  property_count: 2
+  slug: amazon-opensearch-delete-security-config-request
+- name: DeleteSecurityPolicyRequest
+  property_count: 3
+  slug: amazon-opensearch-delete-security-policy-request
+- name: DeregisterCapabilityRequest
+  property_count: 2
+  slug: amazon-opensearch-deregister-capability-request
+- name: DeregisterCapabilityResponse
+  property_count: 1
+  slug: amazon-opensearch-deregister-capability-response
+- name: DescribeDomainHealthResponse
+  property_count: 13
+  slug: amazon-opensearch-describe-domain-health-response
+- name: DescribeDomainReplicationResponse
+  property_count: 3
+  slug: amazon-opensearch-describe-domain-replication-response
+- name: DescribeElasticsearchInstanceTypeLimitsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-elasticsearch-instance-type-limits-request
+- name: DescribeInboundCrossClusterSearchConnectionsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-inbound-cross-cluster-search-connections-request
+- name: DescribeInstanceTypeLimitsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-instance-type-limits-request
+- name: DescribeOutboundCrossClusterSearchConnectionsRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-outbound-cross-cluster-search-connections-request
+- name: DescribePackagesRequest
+  property_count: 3
+  slug: amazon-opensearch-describe-packages-request
+- name: EsAddTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-es-add-tags-request
+- name: EsCancelDomainConfigChangeRequest
+  property_count: 2
+  slug: amazon-opensearch-es-cancel-domain-config-change-request
+- name: EsDescribePackagesRequest
+  property_count: 3
+  slug: amazon-opensearch-es-describe-packages-request
+- name: EsListDomainNamesRequest
+  property_count: 1
+  slug: amazon-opensearch-es-list-domain-names-request
+- name: EsListDomainsForPackageRequest
+  property_count: 3
+  slug: amazon-opensearch-es-list-domains-for-package-request
+- name: EsListDomainsForPackageResponse
+  property_count: 2
+  slug: amazon-opensearch-es-list-domains-for-package-response
+- name: EsListTagsRequest
+  property_count: 1
+  slug: amazon-opensearch-es-list-tags-request
+- name: EsRemoveTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-es-remove-tags-request
+- name: FailoverReplicationRequest
+  property_count: 3
+  slug: amazon-opensearch-failover-replication-request
+- name: GetAccessPolicyRequest
+  property_count: 2
+  slug: amazon-opensearch-get-access-policy-request
+- name: GetApplicationResponse
+  property_count: 11
+  slug: amazon-opensearch-get-application-response
+- name: GetCapabilityRequest
+  property_count: 2
+  slug: amazon-opensearch-get-capability-request
+- name: GetCapabilityResponse
+  property_count: 5
+  slug: amazon-opensearch-get-capability-response
+- name: GetDataSourceRequest
+  property_count: 2
+  slug: amazon-opensearch-get-data-source-request
+- name: GetDataSourceResponse
+  property_count: 4
+  slug: amazon-opensearch-get-data-source-response
+- name: GetIngestionJobRequest
+  property_count: 2
+  slug: amazon-opensearch-get-ingestion-job-request
+- name: GetIngestionStreamRequest
+  property_count: 2
+  slug: amazon-opensearch-get-ingestion-stream-request
+- name: GetSecurityConfigRequest
+  property_count: 1
+  slug: amazon-opensearch-get-security-config-request
+- name: GetSecurityPolicyRequest
+  property_count: 2
+  slug: amazon-opensearch-get-security-policy-request
+- name: ListAccessPoliciesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-access-policies-request
+- name: ListAccessPoliciesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-access-policies-response
+- name: ListCollectionGroupsRequest
+  property_count: 2
+  slug: amazon-opensearch-list-collection-groups-request
+- name: ListCollectionGroupsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-collection-groups-response
+- name: ListCollectionsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-collections-request
+- name: ListCollectionsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-collections-response
+- name: ListDataSourcesResponse
+  property_count: 1
+  slug: amazon-opensearch-list-data-sources-response
+- name: ListDomainMaintenancesRequest
+  property_count: 5
+  slug: amazon-opensearch-list-domain-maintenances-request
+- name: ListDomainNamesResponse
+  property_count: 1
+  slug: amazon-opensearch-list-domain-names-response
+- name: ListDomainsForPackageRequest
+  property_count: 3
+  slug: amazon-opensearch-list-domains-for-package-request
+- name: ListDomainsForPackageResponse
+  property_count: 2
+  slug: amazon-opensearch-list-domains-for-package-response
+- name: ListElasticsearchInstanceTypesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-elasticsearch-instance-types-request
+- name: ListElasticsearchInstanceTypesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-elasticsearch-instance-types-response
+- name: ListIngestionJobsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-ingestion-jobs-request
+- name: ListIngestionJobsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-ingestion-jobs-response
+- name: ListIngestionStreamsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-ingestion-streams-request
+- name: ListIngestionStreamsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-ingestion-streams-response
+- name: ListLifecyclePoliciesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-lifecycle-policies-request
+- name: ListLifecyclePoliciesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-lifecycle-policies-response
+- name: ListPackagesForDomainRequest
+  property_count: 3
+  slug: amazon-opensearch-list-packages-for-domain-request
+- name: ListPipelineEndpointConnectionsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-pipeline-endpoint-connections-response
+- name: ListPipelinesRequest
+  property_count: 2
+  slug: amazon-opensearch-list-pipelines-request
+- name: ListPipelinesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-pipelines-response
+- name: ListSecurityConfigsRequest
+  property_count: 3
+  slug: amazon-opensearch-list-security-configs-request
+- name: ListSecurityConfigsResponse
+  property_count: 2
+  slug: amazon-opensearch-list-security-configs-response
+- name: ListSecurityPoliciesRequest
+  property_count: 4
+  slug: amazon-opensearch-list-security-policies-request
+- name: ListSecurityPoliciesResponse
+  property_count: 2
+  slug: amazon-opensearch-list-security-policies-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-opensearch-list-tags-for-resource-request
+- name: ListTagsRequest
+  property_count: 1
+  slug: amazon-opensearch-list-tags-request
+- name: ListTagsResponse
+  property_count: 1
+  slug: amazon-opensearch-list-tags-response
+- name: RegisterCapabilityRequest
+  property_count: 3
+  slug: amazon-opensearch-register-capability-request
+- name: RegisterCapabilityResponse
+  property_count: 4
+  slug: amazon-opensearch-register-capability-response
+- name: RemoveReplicationPeerResponse
+  property_count: 2
+  slug: amazon-opensearch-remove-replication-peer-response
+- name: RemoveTagsRequest
+  property_count: 2
+  slug: amazon-opensearch-remove-tags-request
+- name: StartServiceSoftwareUpdateRequest
+  property_count: 3
+  slug: amazon-opensearch-start-service-software-update-request
+- name: SwitchoverReplicationResponse
+  property_count: 2
+  slug: amazon-opensearch-switchover-replication-response
+- name: UpdateAccessPolicyRequest
+  property_count: 6
+  slug: amazon-opensearch-update-access-policy-request
+- name: UpdateCollectionGroupRequest
+  property_count: 4
+  slug: amazon-opensearch-update-collection-group-request
+- name: UpdateCollectionRequest
+  property_count: 6
+  slug: amazon-opensearch-update-collection-request
+- name: UpdateDataSourceRequest
+  property_count: 5
+  slug: amazon-opensearch-update-data-source-request
+- name: UpdateDirectQueryDataSourceRequest
+  property_count: 5
+  slug: amazon-opensearch-update-direct-query-data-source-request
+- name: UpdateDomainConfigRequest
+  property_count: 26
+  slug: amazon-opensearch-update-domain-config-request
+- name: UpdateDomainConfigResponse
+  property_count: 3
+  slug: amazon-opensearch-update-domain-config-response
+- name: UpdateElasticsearchDomainConfigRequest
+  property_count: 19
+  slug: amazon-opensearch-update-elasticsearch-domain-config-request
+- name: UpdateIndexRequest
+  property_count: 3
+  slug: amazon-opensearch-update-index-request
+- name: UpdateLifecyclePolicyRequest
+  property_count: 6
+  slug: amazon-opensearch-update-lifecycle-policy-request
+- name: UpdatePackageRequest
+  property_count: 6
+  slug: amazon-opensearch-update-package-request
+- name: UpdatePipelineRequest
+  property_count: 8
+  slug: amazon-opensearch-update-pipeline-request
+- name: UpdateScheduledActionRequest
+  property_count: 5
+  slug: amazon-opensearch-update-scheduled-action-request
+- name: UpdateSecurityConfigRequest
+  property_count: 7
+  slug: amazon-opensearch-update-security-config-request
+- name: UpdateSecurityPolicyRequest
+  property_count: 6
+  slug: amazon-opensearch-update-security-policy-request
 - name: AcceptInboundCrossClusterSearchConnectionRequest
   property_count: 0
   slug: openapi-accept-inbound-cross-cluster-search-connection-request
@@ -3169,6 +3719,10 @@ json_structures:
   property_count: 1
   slug: openapi-zone-awareness-config-structure
 jsonld:
+- class_count: 120
+  name: Amazon Opensearch Context
+  property_count: 155
+  slug: amazon-opensearch-context
 - class_count: 237
   name: Amazon Opensearch Openapi Context
   property_count: 222
@@ -3178,21 +3732,21 @@ modified: '2026-05-19'
 name: Amazon OpenSearch Service API
 nav: Providers
 network: true
-overview: 'Amazon OpenSearch Service API publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Domain API, Es API, Packages API, and 8 more. Tagged areas include Analytics, Amazon Web Services, Elasticsearch, and Search.
+overview: 'Amazon OpenSearch Service API is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Domain API, Es API, Packages API, and 18 more. Tagged areas include Analytics, Amazon Web Services, Elasticsearch, and Search.
 
 
-  The Amazon OpenSearch Service API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon OpenSearch Service API catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon OpenSearch Service API''s developer surface includes authentication, developer portal, documentation, support, developer console, signup flow, engineering blog, and 24 more developer resources.'
+  Amazon OpenSearch Service API''s developer surface includes getting-started guide, sandbox, CLI, changelog, authentication, developer portal, documentation, and 52 more developer resources.'
 plans:
-- name: Amazon Opensearch Plans Pricing
+- name: Amazon OpenSearch Service API Plans Pricing
   plan_count: 7
   slug: amazon-opensearch-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Amazon Opensearch Rate Limits
+  name: Amazon OpenSearch Service API Rate Limits
   slug: amazon-opensearch-rate-limits
 rules:
 - authorship: generated
@@ -3207,6 +3761,18 @@ rules:
     warn: 4
   slug: amazon-opensearch-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon OpenSearch Service API API Rules
+  rule_count: 62
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-opensearch-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -3219,39 +3785,58 @@ rules:
     warn: 15
   slug: amazon-opensearch-spectral-rules
 score:
-  band: strong
-  composite: 63.6
+  band: exemplar
+  composite: 76.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 69.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.19
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 70.0
+    artifact_dirs: 44
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 62.4
-    developer_ergonomics: 51.2
-    discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 63.0
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 80.2
+    developer_ergonomics: 65.5
+    discoverability: 82.1
+    operational_transparency: 50.0
+  previous_composite: 76.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 54.5
-      total: 11
+      marker_coverage: 95.5
+      total: 22
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3259,19 +3844,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-opensearch/amazon-opensearch-2026-06-20T171751.png
 security:
 - kind: authentication
-  name: Amazon Opensearch Authentication
+  name: Amazon OpenSearch Service API Authentication
   slug: amazon-opensearch-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Opensearch Domain Security
+  name: Amazon OpenSearch Service API Domain Security
   slug: amazon-opensearch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Opensearch Vulnerability Disclosure
+  name: Amazon OpenSearch Service API Vulnerability Disclosure
   slug: amazon-opensearch-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Opensearch Trust Center
+  name: Amazon OpenSearch Service API Trust Center
   slug: amazon-opensearch-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-opensearch

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST APIs from BlueScope''s Developer Centre that enable EDI trading with BlueScope business units (Orrcon, BlueScope Steel Distribution/BSFP, BlueScope Buildings/BBC, CIPA): sending purchase orders in'
@@ -115,6 +119,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/tvbluescope
+- group: commercial
+  href: https://artifacts.apis.io/bluescope/terms/bluescope-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bluescope-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bluescope/eligibility/bluescope-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bluescope-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bluescope/data-license/bluescope-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bluescope-data-license.yml
 coverage:
   checked: '2026-10-21'
   detail: BlueScope's Developer Centre (Azure API Management) returns an empty API and product list to anonymous visitors (/developer/apis -> {"value":[]}); API definitions appear only after sign-up and an admin-approved product subscription, so no OpenAPI could be fetched, though GS1 JSON Schemas and examples are public in the welcome-pack zips.
@@ -137,16 +156,16 @@ created: '2026-10-21'
 description: 'BlueScope (BlueScope Steel Limited, ASX-listed, headquartered in Australia) is a steel supplier and manufacturer for the building and construction industries, producing flat and painted steel products sold under brands including COLORBOND, ZINCALUME, LYSAGHT, TRUECORE and Butler, with operations across Australia, New Zealand, North America, ASEAN and China. BlueScope runs a Developer Centre (developer.apiaut.bluescope.com, an Azure API Management portal) for B2B EDI trading with its business units: REST APIs accepting XML or JSON for purchase orders, order responses, shipment notifications, invoices, test certificates and GS1 transport messages, with the API list visible only after sign-up and approved product subscription. dev.bluescope.com is a staging copy of the corporate site, not the developer portal.'
 examples:
 - key_count: 5
-  name: Bluescope Asi Test Certificate Example
+  name: BlueScope Asi Test Certificate Example
   slug: bluescope-asi-test-certificate-example
 - key_count: 5
-  name: Bluescope Gs1 Cipa Purchase Order Example
+  name: BlueScope Gs1 Cipa Purchase Order Example
   slug: bluescope-gs1-cipa-purchase-order-example
 - key_count: 1
-  name: Bluescope Gs1 Distribution Purchase Order Example
+  name: BlueScope Gs1 Distribution Purchase Order Example
   slug: bluescope-gs1-distribution-purchase-order-example
 - key_count: 5
-  name: Bluescope Gs1 Order Response Example
+  name: BlueScope Gs1 Order Response Example
   slug: bluescope-gs1-order-response-example
 image: https://www.bluescope.com/content/dam/bluescope/corporate/bluescope-com/global/assets/Header_Logo.svg
 json_schemas:
@@ -167,33 +186,44 @@ network: true
 overview: 'BlueScope is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Steel, Manufacturing, Building Materials, and Construction.
 
 
-  BlueScope''s developer surface includes authentication, documentation, support, YouTube channel, and 12 more developer resources.'
+  BlueScope''s developer surface includes authentication, documentation, support, YouTube channel, and 15 more developer resources.'
 plans:
-- name: Bluescope Plans Pricing
+- name: BlueScope Plans Pricing
   plan_count: 0
   slug: bluescope-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Bluescope Rate Limits
+  name: BlueScope Rate Limits
   slug: bluescope-rate-limits
 score:
   band: emerging
-  composite: 16.5
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.51
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 12.0
-    developer_ergonomics: 13.1
-    discoverability: 58.0
+    contract_quality: 14.3
+    developer_ergonomics: 26.2
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -208,7 +238,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.9
+  previous_composite: 22.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -217,10 +247,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -228,11 +258,11 @@ score:
 screenshot: https://apis.io/screenshots/bluescope/bluescope-2026-11-03T122049.png
 security:
 - kind: authentication
-  name: Bluescope Authentication
+  name: BlueScope Authentication
   slug: bluescope-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bluescope Domain Security
+  name: BlueScope Domain Security
   slug: bluescope-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bluescope

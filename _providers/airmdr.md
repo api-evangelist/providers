@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'Hosted, unauthenticated Streamable-HTTP MCP server on the AirMDR documentation host (Mintlify-operated) exposing three tools: search the AirMDR documentation, run read-only queries against a virtual f'
@@ -350,12 +354,17 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/airmdr-regulatory-posture.yml
+- group: other
+  href: https://artifacts.apis.io/airmdr/privacy/airmdr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airmdr-privacy-policy.yml
 created: '2026-09-19'
 description: AirMDR is an AI-native managed detection and response (MDR) provider whose virtual security analyst, Darryl, automates alert triage, investigation and response across endpoint, cloud, SaaS, identity, email and network tools. The platform ingests alerts from 200+ integrations, runs automated or AI-generated investigation playbooks, and produces documented cases; it is sold as a full-service MDR for small security teams, an AI SOC platform for MSSPs and enterprise SOCs, and a free plan with 100 alert investigations. Programmatic access is a REST API on app.airmdr.com (Case Manager and User Management services, documented in Redoc), authenticated with an API token sent as a Session cookie, plus a webhook endpoint for pushing alerts into the platform.
 finops:
 - has_sources: true
   method: derived
-  name: Airmdr Finops
+  name: AirMDR Finops
   primary_unit: ''
   service_category: ''
   slug: airmdr-finops
@@ -370,21 +379,21 @@ modified: '2026-09-19'
 name: AirMDR
 nav: Providers
 network: true
-overview: 'AirMDR publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Catalog API, Alerts API, Alert Types API, and 20 more. Tagged areas include Security, Managed Detection and Response, Security Operations, Alert Triage, and Incident Response.
+overview: 'AirMDR publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Alert Catalog API, Alerts API, Alert Types API, and 20 more. Tagged areas include Security, Managed Detection and Response, Security Operations, Alert Triage, and Incident Response.
 
 
   The AirMDR catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AirMDR''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 34 more developer resources.'
+  AirMDR''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, support, and 35 more developer resources.'
 plans:
-- name: Airmdr Plans Pricing
+- name: AirMDR Plans Pricing
   plan_count: 3
   slug: airmdr-plans-pricing
 random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Airmdr Rate Limits
+  name: AirMDR Rate Limits
   slug: airmdr-rate-limits
 rules:
 - authorship: generated
@@ -400,10 +409,27 @@ rules:
     warn: 15
   slug: airmdr-rules
 score:
-  band: strong
-  composite: 56.8
+  band: developing
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 50.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.91
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -411,13 +437,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 52.2
     developer_ergonomics: 59.5
-    discoverability: 81.7
-    operational_transparency: 26.3
-  previous_composite: 56.8
+    discoverability: 83.3
+    operational_transparency: 26.2
+  previous_composite: 52.9
   provenance:
     conformance: derived
     contracts:
@@ -432,21 +458,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 61.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/airmdr/airmdr-2026-10-11T093426.png
 security:
 - kind: authentication
-  name: Airmdr Authentication
+  name: AirMDR Authentication
   slug: airmdr-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Airmdr Domain Security
+  name: AirMDR Domain Security
   slug: airmdr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 4

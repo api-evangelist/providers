@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,72 +21,195 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
-  human_in_the_loop: 2
-  name: Zerotier Agentic Access
-  operation_count: 38
+- acting_count: 14
+  human_in_the_loop: 0
+  name: ZeroTier Agentic Access
+  operation_count: 34
   slug: zerotier-agentic-access
-  summary_line: 38 operations · 16 acting · 2 human-in-the-loop
+  summary_line: 34 operations · 14 acting
 api_count: 2
 apis:
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: The controller API from ZeroTier — 6 operation(s) for controller.
   name: ZeroTier Controller API
+  phrasing_intents:
+  - id: getControllerStatus
+    intent: Check the ZeroTier controller status
+    question: Is the ZeroTier controller running?
+  - id: getControllerNetworks
+    intent: List networks hosted by the controller
+    question: Which ZeroTier networks does this controller host?
+  - id: getControllerNetwork
+    intent: Get details of a hosted network
+    question: What are the settings of a network hosted by my controller?
+  - id: setControllerNetwork
+    intent: Create or update a hosted network
+    question: How do I create a new network hosted by my controller?
+  - id: generateControllerNetwork
+    intent: Create a hosted network with a random ID
+    question: Can my controller generate a new hosted network ID at random?
+  - id: getControllerNetworkMembers
+    intent: List members of a hosted network
+    question: Who is connected to a hosted network on my controller?
+  - id: getControllerNetworkMember
+    intent: Get a member of a hosted network
+    question: What is the status of one node on a hosted network?
+  phrasing_ops: 7
   slug: zerotier-controller-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: Network operations
   name: ZeroTier Network API
+  phrasing_intents:
+  - id: getNetworkList
+    intent: List networks I can access
+    question: Which ZeroTier networks do I have access to?
+  - id: newNetwork
+    intent: Create a new network
+    question: How do I create a brand new ZeroTier network?
+  - id: getNetworkByID
+    intent: Get a network's details
+    question: What are the details of one specific network?
+  - id: updateNetwork
+    intent: Update a network's configuration
+    question: How do I change the rules or description of an existing network?
+  - id: deleteNetwork
+    intent: Delete a network
+    question: How do I delete a network I no longer need?
+  phrasing_ops: 5
   slug: zerotier-network-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: Network member operations
   name: ZeroTier Network Member API
+  phrasing_intents:
+  - id: getNetworkMemberList
+    intent: List members on a network
+    question: Who is connected to my ZeroTier network right now?
+  - id: getNetworkMember
+    intent: Get one member of a network
+    question: What is the status of a specific node on my network?
+  - id: updateNetworkMember
+    intent: Rename or hide a network member
+    question: How do I rename a node on my network?
+  - id: deleteNetworkMember
+    intent: Remove a member from a network
+    question: How do I remove a node from my network?
+  phrasing_ops: 4
   slug: zerotier-network-member-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: 'Organization management. Note: Organizations require a paid account and cannot be created via the API'
   name: ZeroTier Organizations API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization
+    question: Which ZeroTier organization am I signed in to?
+  - id: getOrganizationByID
+    intent: Get an organization by ID
+    question: How do I look up an organization when I know its ID?
+  - id: getOrganizationMembers
+    intent: List members of an organization
+    question: Who are the members of my organization?
+  - id: getOrganizationInvitationList
+    intent: List pending organization invitations
+    question: Which invitations have been sent to my organization?
+  - id: inviteUserByEmail
+    intent: Invite a user to my organization
+    question: How do I invite someone to join my organization by email?
+  - id: getInvitationByID
+    intent: Get an organization invitation
+    question: What are the details of a specific organization invitation?
+  - id: acceptInvitation
+    intent: Accept an organization invitation
+    question: How do I accept an invitation to join an organization?
+  - id: declineInvitation
+    intent: Decline an organization invitation
+    question: How do I turn down an invitation to join an organization?
+  phrasing_ops: 8
   slug: zerotier-organizations-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: peer status
   name: ZeroTier Peer API
+  phrasing_intents:
+  - id: getPeers
+    intent: List all peers on the network
+    question: Which peers are connected to my ZeroTier network?
+  - id: getPeer
+    intent: Get a peer by node ID
+    question: What is the status of a specific peer on my network?
+  phrasing_ops: 2
   slug: zerotier-peer-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: status
   name: ZeroTier Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Get the status of the ZeroTier node
+    question: Is my ZeroTier node running and connected?
+  phrasing_ops: 1
   slug: zerotier-status-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
   description: User management operations
   name: ZeroTier User API
+  phrasing_intents:
+  - id: getUserByID
+    intent: Get a user's record
+    question: What are the details of a user in ZeroTier Central?
+  - id: updateUserByID
+    intent: Update a user's display name or SMS number
+    question: How do I change a user's display name?
+  - id: deleteUserByID
+    intent: Delete a user and all their networks
+    question: What happens to a user's networks when I delete them?
+  - id: addAPIToken
+    intent: Add an API token for a user
+    question: How do I generate a new API token for a user?
+  - id: deleteAPIToken
+    intent: Delete an API token from a user
+    question: How do I revoke an API token a user owns?
+  phrasing_ops: 5
   slug: zerotier-user-api
 - baseURL: https://api.zerotier.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Utility endpoints
   name: ZeroTier Util API
+  phrasing_intents:
+  - id: getStatus
+    intent: Get the status of my ZeroTier account
+    question: Is my ZeroTier account currently active?
+  - id: getRandomToken
+    intent: Generate a random 32-character API token
+    question: How do I generate a new 32-character API key for ZeroTier?
+  phrasing_ops: 2
   slug: zerotier-util-api
 artifact_total: 36
 asyncapis:
@@ -341,12 +464,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/zerotier/terms/zerotier-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zerotier-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zerotier/privacy/zerotier-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zerotier-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zerotier/compliance/zerotier-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zerotier-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zerotier/eligibility/zerotier-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zerotier-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zerotier/ai-preferences/zerotier-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zerotier-ai-preferences.yml
 created: '2026-07-17'
 description: ZeroTier, Inc. builds a software-defined networking (SDN) overlay that securely connects devices, servers, clouds, and networks anywhere in the world as if they were on the same local LAN, without the complexity of traditional VPNs, port forwarding, or firewall changes. The platform combines a peer-to-peer, end-to-end encrypted transport with a hosted control plane (ZeroTier Central) for network, member, organization, and access management. Developers automate ZeroTier through the hosted Central API (create and manage virtual networks, authorize members, set flow rules and IAM), the local ZeroTier One Service/Client API on each node, a Terraform provider, first-party client libraries, webhooks for real-time organization events, and a growing focus on post-quantum ("ZeroTier Quantum") secure networking.
 finops:
 - has_sources: true
   method: derived
-  name: Zerotier Finops
+  name: ZeroTier Finops
   primary_unit: subscription
   service_category: ''
   slug: zerotier-finops
@@ -357,21 +505,21 @@ modified: '2026-07-21'
 name: ZeroTier
 nav: Providers
 network: true
-overview: 'ZeroTier publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Controller API, Network API, Network Member API, and 5 more. Tagged areas include Company, Networking, Software Defined Networking, SDN, and VPN.
+overview: 'ZeroTier publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Controller API, Network API, Network Member API, and 5 more. Tagged areas include Company, Networking, Software Defined Networking, SDN, and VPN.
 
 
   The ZeroTier catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ZeroTier''s developer surface includes authentication, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 37 more developer resources.'
+  ZeroTier''s developer surface includes authentication, documentation, API reference, getting-started guide, quickstart, support, engineering blog, and 42 more developer resources.'
 plans:
-- name: Zerotier Plans Pricing
+- name: ZeroTier Plans Pricing
   plan_count: 5
   slug: zerotier-plans-pricing
-- name: Zerotier Price Estimates
+- name: ZeroTier Price Estimates
   plan_count: 0
   slug: zerotier-price-estimates
-random_paper: 20
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -387,9 +535,26 @@ rules:
   slug: zerotier-rules
 score:
   band: exemplar
-  composite: 68.1
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.54
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -397,13 +562,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 54.5
+    contract_quality: 56.2
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 68.1
+    operational_transparency: 54.8
+  previous_composite: 67.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -420,8 +585,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -429,19 +594,19 @@ score:
 screenshot: https://apis.io/screenshots/zerotier/zerotier-2026-08-17T083100.png
 security:
 - kind: authentication
-  name: Zerotier Authentication
+  name: ZeroTier Authentication
   slug: zerotier-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Zerotier Domain Security
+  name: ZeroTier Domain Security
   slug: zerotier-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Zerotier Vulnerability Disclosure
+  name: ZeroTier Vulnerability Disclosure
   slug: zerotier-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Zerotier Trust Center
+  name: ZeroTier Trust Center
   slug: zerotier-trust-center
   summary_line: SOC 2 Type II
 skill_count: 2

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 1
-  name: Swell Io Agentic Access
+  name: Swell Agentic Access
   operation_count: 135
   slug: swell-io-agentic-access
   summary_line: 135 operations · 71 acting · 1 human-in-the-loop
@@ -635,6 +639,21 @@ common:
   title: ''
   type: FinOps
   url: finops/swell-io-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/swell-io/terms/swell-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/swell-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/swell-io/privacy/swell-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/swell-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/swell-io/eligibility/swell-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/swell-io-eligibility.yml
 created: '2026-05-25'
 description: Swell is a customizable, API-first headless commerce platform powering modern B2C, B2B, subscription, and marketplace experiences. It exposes a server-side Backend API for managing the full commerce data model (products, variants, carts, orders, payments, refunds, shipments, returns, subscriptions, accounts, invoices, coupons, promotions, gift cards, content, files, events, webhooks) plus a public-key client-side Frontend API for storefronts and an experimental GraphQL endpoint. The platform ships official Node and PHP libraries, a universal JavaScript SDK (Swell.js), headless storefront starters for Next.js (Horizon, verswell-commerce, nextjs-commerce) and Nuxt (Origin), a Swell Apps platform with CLI and Apps SDK for extending the data and logic layers via custom data models, events, notifications, webhooks, and edge functions running in 200+ locations, plus AI coding-agent skills and Claude Code plugins.
 examples:
@@ -682,7 +701,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Swell Io Finops
+  name: Swell Finops
   primary_unit: subscription
   service_category: ''
   slug: swell-io-finops
@@ -784,24 +803,24 @@ modified: '2026-05-25'
 name: Swell
 nav: Providers
 network: true
-overview: 'Swell publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Addresses API, Account API, Account Cards API, and 31 more. Tagged areas include Commerce, Headless Commerce, API-First, Consumer, and B2B.
+overview: 'Swell publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Addresses API, Account API, Account Cards API, and 31 more. Tagged areas include Commerce, Headless Commerce, API-First, Consumer, and B2B.
 
 
   The Swell catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Swell''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, developer console, changelog, and 56 more developer resources.'
+  Swell''s developer surface includes authentication, documentation, getting-started guide, pricing, signup flow, developer console, changelog, and 59 more developer resources.'
 plans:
-- name: Swell Io Plans Pricing
+- name: Swell Plans Pricing
   plan_count: 5
   slug: swell-io-plans-pricing
-- name: Swell Io Price Estimates
+- name: Swell Price Estimates
   plan_count: 0
   slug: swell-io-price-estimates
-random_paper: 20
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Swell Io Rate Limits
+  name: Swell Rate Limits
   slug: swell-io-rate-limits
 rules:
 - authorship: generated
@@ -829,9 +848,26 @@ rules:
   slug: swell-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 62.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.97
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
@@ -839,13 +875,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 27.3
-    contract_quality: 62.3
+    contract_quality: 67.8
     developer_ergonomics: 82.1
     discoverability: 57.1
-    operational_transparency: 42.1
-  previous_composite: 63.0
+    operational_transparency: 38.1
+  previous_composite: 62.0
   provenance:
     agentic_access: derived
     contracts:
@@ -858,9 +894,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -868,11 +904,11 @@ score:
 screenshot: https://apis.io/screenshots/swell-io/swell-io-2026-06-20T194803.png
 security:
 - kind: authentication
-  name: Swell Io Authentication
+  name: Swell Authentication
   slug: swell-io-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Swell Io Domain Security
+  name: Swell Domain Security
   slug: swell-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: swell-io

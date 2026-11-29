@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://astroapi-5.divineapi.com
@@ -51,6 +55,11 @@ apis:
   slug: divineapi
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/divineapi-com/mcp/divineapi-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/divineapi-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/divineapi-com/plans/divineapi-com-plans-pricing.yml
   title: ''
@@ -125,6 +134,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://divineapi.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/divineapi-com/terms/divineapi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/divineapi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/divineapi-com/privacy/divineapi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/divineapi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/divineapi-com/eligibility/divineapi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/divineapi-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/divineapi-com/ai-preferences/divineapi-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/divineapi-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/divineapi-com/data-license/divineapi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/divineapi-com-data-license.yml
 created: '2026-10-29'
 description: DivineAPI provides a comprehensive Astrology API platform offering over 300 endpoints across horoscope, western and Vedic astrology, numerology, tarot, AI astrologer chatbot, and various widgets. It delivers detailed astrological data, charts, and compatibility insights for developers to integrate into applications, with a free 14‑day trial and flexible pricing.
 image: https://divine-report-pdf.s3.amazonaws.com/api/content/1730617505-56874p4a.png
@@ -163,12 +197,12 @@ overview: 'divineapi-com publishes 1 API contract indexed on the [APIs.io](https
   The divineapi-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  divineapi-com''s developer surface includes changelog, documentation, pricing, support, and 13 more developer resources.'
+  divineapi-com''s developer surface includes changelog, documentation, pricing, support, and 19 more developer resources.'
 plans:
-- name: Divineapi Com Plans Pricing
+- name: divineapi-com Plans Pricing
   plan_count: 6
   slug: divineapi-com-plans-pricing
-random_paper: 21
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -183,29 +217,40 @@ rules:
     warn: 0
   slug: divineapi-com-rules
 scopes:
-- name: Divineapi Com Scopes
+- name: divineapi-com Scopes
   scope_count: 0
   slug: divineapi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 33.6
+  band: developing
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 44.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.89
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 58.8
     catalog_earned_first_party: 12.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 83.0
     contract_governance: 15.9
-    contract_quality: 32.6
-    developer_ergonomics: 11.9
-    discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 41.9
+    contract_quality: 36.4
+    developer_ergonomics: 23.8
+    discoverability: 73.3
+    operational_transparency: 33.3
+  previous_composite: 45.9
   provenance:
     conformance: derived
     contracts:
@@ -213,27 +258,28 @@ score:
       derived: 1
       marker_coverage: 50.0
       total: 2
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/divineapi-com/divineapi-com-2026-11-03T130816.png
 security:
 - kind: authentication
-  name: Divineapi Com Authentication
+  name: divineapi-com Authentication
   slug: divineapi-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Divineapi Com Domain Security
+  name: divineapi-com Domain Security
   slug: divineapi-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: divineapi-com

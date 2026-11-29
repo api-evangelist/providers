@@ -12,51 +12,50 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: documented
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 48
-  human_in_the_loop: 1
+- acting_count: 103
+  human_in_the_loop: 3
   name: Amazon S3 Agentic Access
-  operation_count: 82
+  operation_count: 185
   slug: amazon-s3-agentic-access
-  summary_line: 82 operations · 48 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 185 operations · 103 acting · 3 human-in-the-loop
+api_count: 43
 apis:
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: The abac API from Amazon S3 — 1 operation(s) for abac.
   name: Amazon S3 Abac API
-  phrasing_intents:
-  - id: GetBucketAbac
-    intent: Check whether a bucket uses tag-based access
-    question: Is attribute-based access control enabled on my bucket?
-  phrasing_ops: 1
   slug: amazon-s3-abac-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
@@ -76,15 +75,15 @@ apis:
   description: Operations for S3 Access Grants management
   name: Amazon S3 Access Grants API
   phrasing_intents:
-  - id: GetAccessGrantsInstance
-    intent: Get the Access Grants instance
-    question: Does my account already have an S3 Access Grants instance in this region?
   - id: CreateAccessGrantsInstance
     intent: Create an Access Grants instance
     question: How do I start using S3 Access Grants in a region?
   - id: DeleteAccessGrantsInstance
     intent: Delete the Access Grants instance
     question: How do I tear down S3 Access Grants in a region?
+  - id: GetAccessGrantsInstance
+    intent: Get the Access Grants instance
+    question: Does my account already have an S3 Access Grants instance in this region?
   phrasing_ops: 3
   slug: amazon-s3-access-grants-api
 - baseURL: https://s3.amazonaws.com
@@ -92,73 +91,33 @@ apis:
   description: Operations for creating and managing S3 access points
   name: Amazon S3 Access Points API
   phrasing_intents:
-  - id: GetAccessPoint
-    intent: Get an access point's configuration
-    question: What bucket and network settings does an access point use?
-  - id: CreateAccessPoint
-    intent: Create an access point for a bucket
-    question: How do I give an application its own entry point into a shared S3 bucket?
-  - id: DeleteAccessPoint
-    intent: Delete an access point
-    question: How do I remove an access point I no longer need?
   - id: ListAccessPoints
     intent: List access points
     question: Which access points exist for a given bucket?
-  - id: GetAccessPointPolicy
-    intent: View an access point's policy
-    question: What permissions does the policy on my access point grant?
-  - id: PutAccessPointPolicy
-    intent: Set an access point's policy
-    question: How do I control who can use a specific access point?
-  - id: DeleteAccessPointPolicy
-    intent: Remove an access point's policy
-    question: How do I detach the resource policy from an access point?
-  phrasing_ops: 7
+  phrasing_ops: 1
   slug: amazon-s3-access-points-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: The acl API from Amazon S3 — 1 operation(s) for acl.
   name: Amazon S3 Acl API
-  phrasing_intents:
-  - id: GetObjectAcl
-    intent: View an object's access control list
-    question: Who can read or modify a specific file according to its ACL?
-  - id: PutObjectAcl
-    intent: Set an object's access control list
-    question: How do I make a single object publicly readable with a canned ACL?
-  phrasing_ops: 2
   slug: amazon-s3-acl-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: The annotation API from Amazon S3 — 1 operation(s) for annotation.
   name: Amazon S3 Annotation API
-  phrasing_intents:
-  - id: DeleteObjectAnnotation
-    intent: Delete an annotation from an object
-    question: How do I remove a named annotation from an S3 object?
-  phrasing_ops: 1
   slug: amazon-s3-annotation-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: Operations for creating and managing S3 Batch Operations jobs
   name: Amazon S3 Batch Operations API
   phrasing_intents:
-  - id: ListJobs
-    intent: List Batch Operations jobs
-    question: Which S3 Batch Operations jobs are running in my account?
   - id: CreateJob
     intent: Create a Batch Operations job
     question: How do I run one action against millions of objects listed in a manifest?
-  - id: DescribeJob
-    intent: Get a Batch Operations job's status
-    question: What's the current status and progress of my batch job?
-  - id: UpdateJobPriority
-    intent: Change a batch job's priority
-    question: How do I make a batch job run ahead of others?
-  - id: UpdateJobStatus
-    intent: Confirm or cancel a batch job
-    question: How do I confirm a batch job that is waiting before it runs?
-  phrasing_ops: 5
+  - id: ListJobs
+    intent: List Batch Operations jobs
+    question: Which S3 Batch Operations jobs are running in my account?
+  phrasing_ops: 2
   slug: amazon-s3-batch-operations-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
@@ -175,30 +134,30 @@ apis:
   description: Operations for managing bucket-level configuration such as versioning, lifecycle, CORS, and encryption
   name: Amazon S3 Bucket Configuration API
   phrasing_intents:
-  - id: GetBucketVersioning
-    intent: Check a bucket's versioning state
-    question: Is versioning turned on for my S3 bucket?
-  - id: PutBucketVersioning
-    intent: Turn bucket versioning on or suspend it
-    question: How do I enable versioning on an existing bucket so old object versions are kept?
+  - id: DeleteBucketCors
+    intent: Remove a bucket's CORS rules
+    question: How do I remove all cross-origin access rules from a bucket?
+  - id: GetBucketCors
+    intent: View a bucket's CORS rules
+    question: Which origins are allowed to make cross-origin requests to my bucket?
+  - id: PutBucketCors
+    intent: Set a bucket's CORS rules
+    question: How do I let my web app's domain fetch files from a bucket in the browser?
+  - id: DeleteBucketEncryption
+    intent: Reset a bucket's default encryption to SSE-S3
+    question: How do I remove a custom default encryption setting and go back to S3-managed keys?
   - id: GetBucketEncryption
     intent: View a bucket's default encryption
     question: What default encryption is applied to new objects in my bucket?
   - id: PutBucketEncryption
     intent: Set a bucket's default encryption
     question: How do I make every new object in a bucket encrypted with my KMS key by default?
-  - id: DeleteBucketEncryption
-    intent: Reset a bucket's default encryption to SSE-S3
-    question: How do I remove a custom default encryption setting and go back to S3-managed keys?
-  - id: GetBucketLifecycleConfiguration
-    intent: View a bucket's lifecycle rules
-    question: Which lifecycle rules are set up to transition or expire objects in my bucket?
-  - id: PutBucketLifecycleConfiguration
-    intent: Create or replace bucket lifecycle rules
-    question: How do I automatically expire old objects in a bucket after a number of days?
   - id: DeleteBucketLifecycle
     intent: Remove all lifecycle rules from a bucket
     question: How do I stop all automatic expirations and transitions on a bucket?
+  - id: GetBucketLifecycleConfiguration
+    intent: View a bucket's lifecycle rules
+    question: Which lifecycle rules are set up to transition or expire objects in my bucket?
   phrasing_ops: 11
   slug: amazon-s3-bucket-configuration-api
 - baseURL: https://s3.amazonaws.com
@@ -206,9 +165,6 @@ apis:
   description: Operations for creating, listing, and managing S3 buckets
   name: Amazon S3 Buckets API
   phrasing_intents:
-  - id: ListBuckets
-    intent: List my buckets
-    question: What S3 buckets do I own?
   - id: CreateBucket
     intent: Create a bucket
     question: How do I create a new S3 bucket?
@@ -218,18 +174,8 @@ apis:
   - id: HeadBucket
     intent: Check a bucket exists and is accessible
     question: How do I check whether a bucket exists and I have access to it?
-  phrasing_ops: 4
+  phrasing_ops: 3
   slug: amazon-s3-buckets-api
-- baseURL: https://s3.amazonaws.com
-  baseurl_source: declared
-  description: The delete API from Amazon S3 — 1 operation(s) for delete.
-  name: Amazon S3 Delete API
-  phrasing_intents:
-  - id: DeleteObjects
-    intent: Delete multiple objects in a single request
-    question: How do I remove several known keys from a bucket with one request?
-  phrasing_ops: 1
-  slug: amazon-s3-delete-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: Operations for Multi-Region Access Points
@@ -241,10 +187,7 @@ apis:
   - id: ListMultiRegionAccessPoints
     intent: List Multi-Region Access Points
     question: Which Multi-Region Access Points does my account have?
-  - id: GetMultiRegionAccessPoint
-    intent: Get a Multi-Region Access Point
-    question: Which buckets sit behind a particular Multi-Region Access Point?
-  phrasing_ops: 3
+  phrasing_ops: 2
   slug: amazon-s3-multi-region-access-points-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
@@ -254,73 +197,28 @@ apis:
   - id: CreateMultipartUpload
     intent: Start a multipart upload
     question: How do I begin uploading a very large file in parts?
-  - id: UploadPart
-    intent: Upload one part of a multipart upload
-    question: What size does each part of a multipart upload need to be?
-  - id: CompleteMultipartUpload
-    intent: Finish a multipart upload
-    question: How do I assemble my uploaded parts into the final object?
-  - id: AbortMultipartUpload
-    intent: Abort a multipart upload
-    question: How do I cancel an unfinished multipart upload and free the storage its parts use?
-  phrasing_ops: 4
+  phrasing_ops: 1
   slug: amazon-s3-multipart-upload-api
-- baseURL: https://s3.amazonaws.com
-  baseurl_source: declared
-  description: The object API from Amazon S3 — 1 operation(s) for object.
-  name: Amazon S3 Object API
-  phrasing_intents:
-  - id: CompleteMultipartUpload
-    intent: Complete a multipart upload into an object
-    question: How do I finalize a multipart upload once every part is uploaded?
-  - id: HeadObject
-    intent: Read an object's metadata without the body
-    question: How do I get a file's size, ETag and content type without downloading it?
-  phrasing_ops: 2
-  slug: amazon-s3-object-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: Operations for uploading, downloading, copying, and deleting objects
   name: Amazon S3 Objects API
   phrasing_intents:
-  - id: ListObjectsV2
-    intent: List objects in a bucket
-    question: How do I see what files are stored in a bucket?
-  - id: GetObject
-    intent: Download an object
-    question: How do I download a file from an S3 bucket?
-  - id: PutObject
-    intent: Upload an object
-    question: How do I upload a file to an S3 bucket?
-  - id: DeleteObject
-    intent: Delete a single object
-    question: How do I delete one file from a bucket?
   - id: HeadObject
     intent: Check an object's metadata
     question: How can I check if a file exists in a bucket without downloading it?
-  - id: CopyObject
-    intent: Copy an object
-    question: How do I copy a file from one bucket to another?
   - id: DeleteObjects
     intent: Delete many objects in one request
     question: How do I delete a batch of files from a bucket at once?
-  phrasing_ops: 7
+  - id: ListObjectsV2
+    intent: List objects in a bucket
+    question: How do I see what files are stored in a bucket?
+  phrasing_ops: 3
   slug: amazon-s3-objects-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: Operations for managing public access block settings
   name: Amazon S3 Public Access Block API
-  phrasing_intents:
-  - id: GetPublicAccessBlock
-    intent: View account-wide public access block
-    question: Is public access blocked across my whole AWS account in S3?
-  - id: PutPublicAccessBlock
-    intent: Set account-wide public access block
-    question: How do I stop any bucket in my account from being made public?
-  - id: DeletePublicAccessBlock
-    intent: Remove account-wide public access block
-    question: How do I remove the account-level public access block?
-  phrasing_ops: 3
   slug: amazon-s3-public-access-block-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
@@ -330,33 +228,565 @@ apis:
   - id: ListStorageLensConfigurations
     intent: List Storage Lens dashboards
     question: Which S3 Storage Lens configurations exist in my account?
-  - id: GetStorageLensConfiguration
-    intent: Get a Storage Lens configuration
-    question: What metrics and scope does a Storage Lens dashboard cover?
-  - id: PutStorageLensConfiguration
-    intent: Create or update a Storage Lens configuration
-    question: How do I set up a Storage Lens dashboard for storage usage across my account?
-  - id: DeleteStorageLensConfiguration
-    intent: Delete a Storage Lens configuration
-    question: How do I remove a Storage Lens dashboard I no longer use?
-  phrasing_ops: 4
+  phrasing_ops: 1
   slug: amazon-s3-storage-lens-api
 - baseURL: https://s3.amazonaws.com
   baseurl_source: declared
   description: Operations for managing bucket and object tags
   name: Amazon S3 Tagging API
   phrasing_intents:
+  - id: DeleteBucketTagging
+    intent: Remove all tags from a bucket
+    question: How do I clear every tag off a bucket?
   - id: GetBucketTagging
     intent: View a bucket's tags
     question: What tags are on my S3 bucket?
   - id: PutBucketTagging
     intent: Set a bucket's tags
     question: How do I tag a bucket so its costs show up by project on my bill?
-  - id: DeleteBucketTagging
-    intent: Remove all tags from a bucket
-    question: How do I clear every tag off a bucket?
   phrasing_ops: 3
   slug: amazon-s3-tagging-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Accessgrantsinstance API from Amazon S3 — 13 operation(s) for s3 accessgrantsinstance.
+  name: Amazon S3 S3 Accessgrantsinstance API
+  phrasing_intents:
+  - id: AssociateAccessGrantsIdentityCenter
+    intent: Associate an Identity Center with Access Grants
+    question: How do I connect my S3 Access Grants instance to an IAM Identity Center?
+  - id: DissociateAccessGrantsIdentityCenter
+    intent: Dissociate the SSO Identity Center from S3 Access Grants
+    question: How do I unlink the SSO Identity Center from my S3 Access Grants instance?
+  - id: CreateAccessGrant
+    intent: Grant a user or role access to S3 data
+    question: How do I let an IAM user or role read or write data in a registered S3 location?
+  - id: CreateAccessGrantsInstance
+    intent: Create an S3 Access Grants instance
+    question: How do I set up an Access Grants instance to group my access grants?
+  - id: DeleteAccessGrantsInstance
+    intent: Delete an S3 Access Grants instance
+    question: How do I delete my S3 Access Grants instance?
+  - id: GetAccessGrantsInstance
+    intent: Get my S3 Access Grants instance
+    question: Which S3 Access Grants instance do I have in this account?
+  - id: CreateAccessGrantsLocation
+    intent: Register an S3 data location with Access Grants
+    question: How do I register a bucket so I can grant access to it?
+  - id: DeleteAccessGrant
+    intent: Delete an access grant
+    question: How do I revoke a user's access to my S3 data?
+  phrasing_ops: 21
+  slug: amazon-s3-accessgrantsinstance-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Accesspointforobjectlambda API from Amazon S3 — 2 operation(s) for s3 accesspointforobjectlambda.
+  name: Amazon S3 S3 Accesspointforobjectlambda API
+  phrasing_intents:
+  - id: CreateAccessPointForObjectLambda
+    intent: Create an Object Lambda access point
+    question: How do I create an access point that transforms objects on the fly?
+  - id: DeleteAccessPointForObjectLambda
+    intent: Delete an Object Lambda access point
+    question: How do I remove an Object Lambda access point?
+  - id: GetAccessPointForObjectLambda
+    intent: Get an Object Lambda access point
+    question: What configuration does an Object Lambda access point have?
+  - id: ListAccessPointsForObjectLambda
+    intent: List Object Lambda access points
+    question: Which Object Lambda access points exist in my account?
+  phrasing_ops: 4
+  slug: amazon-s3-accesspointforobjectlambda-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Analytics API from Amazon S3 — 3 operation(s) for s3 analytics.
+  name: Amazon S3 S3 Analytics API
+  phrasing_intents:
+  - id: DeleteBucketAnalyticsConfiguration
+    intent: Delete an analytics configuration from a bucket
+    question: How do I stop analytics on a bucket?
+  - id: PutBucketAnalyticsConfiguration
+    intent: Set an analytics configuration on a bucket
+    question: How do I start analytics on a bucket to track storage usage?
+  - id: GetBucketAnalyticsConfiguration
+    intent: Get one analytics configuration
+    question: What filter and storage class analysis does a specific analytics configuration use?
+  - id: ListBucketAnalyticsConfigurations
+    intent: List analytics configurations on a bucket
+    question: Which analytics configurations are set on my bucket?
+  phrasing_ops: 4
+  slug: amazon-s3-analytics-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Async Requests API from Amazon S3 — 4 operation(s) for s3 async requests.
+  name: Amazon S3 S3 Async Requests API
+  phrasing_intents:
+  - id: CreateMultiRegionAccessPoint
+    intent: Create a Multi-Region Access Point
+    question: How do I create a Multi-Region Access Point for my buckets?
+  - id: DeleteMultiRegionAccessPoint
+    intent: Delete a Multi-Region Access Point
+    question: How do I remove a Multi-Region Access Point I no longer need?
+  - id: DescribeMultiRegionAccessPointOperation
+    intent: Check status of a Multi-Region Access Point request
+    question: Has my multi-region access point change completed?
+  - id: PutMultiRegionAccessPointPolicy
+    intent: Set a policy on a Multi-Region Access Point
+    question: How do I attach an access control policy to a Multi-Region Access Point?
+  phrasing_ops: 4
+  slug: amazon-s3-async-requests-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Encryption API from Amazon S3 — 2 operation(s) for s3 encryption.
+  name: Amazon S3 S3 Encryption API
+  slug: amazon-s3-encryption-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Intelligent Tiering API from Amazon S3 — 3 operation(s) for s3 intelligent tiering.
+  name: Amazon S3 S3 Intelligent Tiering API
+  phrasing_intents:
+  - id: DeleteBucketIntelligentTieringConfiguration
+    intent: Delete an Intelligent-Tiering configuration
+    question: How do I remove an Intelligent-Tiering configuration from a bucket?
+  - id: PutBucketIntelligentTieringConfiguration
+    intent: Set an Intelligent-Tiering configuration on a bucket
+    question: How do I move infrequently accessed data in my bucket to cheaper storage tiers automatically?
+  - id: GetBucketIntelligentTieringConfiguration
+    intent: Get an Intelligent-Tiering configuration
+    question: What tiering tiers are set on a specific Intelligent-Tiering configuration?
+  - id: ListBucketIntelligentTieringConfigurations
+    intent: List Intelligent-Tiering configurations on a bucket
+    question: Which Intelligent-Tiering configurations are set on my bucket?
+  phrasing_ops: 4
+  slug: amazon-s3-intelligent-tiering-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Inventory API from Amazon S3 — 3 operation(s) for s3 inventory.
+  name: Amazon S3 S3 Inventory API
+  phrasing_intents:
+  - id: DeleteBucketInventoryConfiguration
+    intent: Delete an inventory configuration
+    question: How do I stop inventory generation for a bucket?
+  - id: PutBucketInventoryConfiguration
+    intent: Add an inventory configuration to a bucket
+    question: How do I generate daily or weekly inventories of my bucket's objects?
+  - id: GetBucketInventoryConfiguration
+    intent: Get one inventory configuration
+    question: What schedule and filter does a specific inventory configuration use?
+  - id: ListBucketInventoryConfigurations
+    intent: List all inventory configurations
+    question: Which inventory configurations exist on my bucket?
+  phrasing_ops: 4
+  slug: amazon-s3-inventory-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Maintenance API from Amazon S3 — 4 operation(s) for s3 maintenance.
+  name: Amazon S3 S3 Maintenance API
+  phrasing_intents:
+  - id: GetTableBucketMaintenanceConfiguration
+    intent: Get a table bucket's maintenance configuration
+    question: What compaction and cleanup settings does a table bucket have?
+  - id: PutTableBucketMaintenanceConfiguration
+    intent: Set a table bucket's maintenance configuration
+    question: How do I change the compaction and cleanup settings of a table bucket?
+  - id: GetTableMaintenanceConfiguration
+    intent: Get a table's maintenance configuration
+    question: What maintenance settings does a specific table have?
+  - id: PutTableMaintenanceConfiguration
+    intent: Set a table's maintenance configuration
+    question: How do I schedule compaction or repair on an S3 table?
+  phrasing_ops: 4
+  slug: amazon-s3-maintenance-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Metadataconfiguration API from Amazon S3 — 1 operation(s) for s3 metadataconfiguration.
+  name: Amazon S3 S3 Metadataconfiguration API
+  phrasing_intents:
+  - id: CreateBucketMetadataConfiguration
+    intent: Create a bucket's metadata configuration
+    question: How do I enable metadata tables on a general purpose bucket?
+  - id: DeleteBucketMetadataConfiguration
+    intent: Delete a bucket's metadata configuration
+    question: How do I remove metadata tables from a bucket?
+  - id: GetBucketMetadataConfiguration
+    intent: Get a bucket's metadata configuration
+    question: How do I see the metadata configuration of a general purpose bucket?
+  phrasing_ops: 3
+  slug: amazon-s3-metadataconfiguration-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Metadatatable API from Amazon S3 — 1 operation(s) for s3 metadatatable.
+  name: Amazon S3 S3 Metadatatable API
+  phrasing_intents:
+  - id: CreateBucketMetadataTableConfiguration
+    intent: Create a bucket's metadata table configuration
+    question: How do I set up metadata tables for a general purpose bucket?
+  - id: DeleteBucketMetadataTableConfiguration
+    intent: Delete a bucket's metadata table configuration
+    question: How do I remove the metadata table configuration from a bucket?
+  - id: GetBucketMetadataTableConfiguration
+    intent: Get a bucket's metadata table configuration
+    question: How do I see the metadata table configuration of a general purpose bucket?
+  phrasing_ops: 3
+  slug: amazon-s3-metadatatable-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Metrics API from Amazon S3 — 4 operation(s) for s3 metrics.
+  name: Amazon S3 S3 Metrics API
+  phrasing_intents:
+  - id: DeleteBucketMetricsConfiguration
+    intent: Delete a bucket's request metrics configuration
+    question: How do I stop collecting request metrics for a bucket?
+  - id: PutBucketMetricsConfiguration
+    intent: Set a request metrics configuration on a bucket
+    question: How do I turn on CloudWatch request metrics for a bucket?
+  - id: GetBucketMetricsConfiguration
+    intent: Get a bucket's request metrics configuration
+    question: What filter does a bucket's request metrics configuration use?
+  - id: ListBucketMetricsConfigurations
+    intent: List a bucket's request metrics configurations
+    question: Which request metrics configurations exist on my bucket?
+  - id: DeleteTableBucketMetricsConfiguration
+    intent: Delete a table bucket's metrics configuration
+    question: How do I turn off request metrics for a table bucket?
+  - id: GetTableBucketMetricsConfiguration
+    intent: Get a table bucket's metrics configuration
+    question: How do I read the metrics configuration of a table bucket?
+  - id: PutTableBucketMetricsConfiguration
+    intent: Set a table bucket's metrics configuration
+    question: How do I enable request metrics on a table bucket?
+  phrasing_ops: 7
+  slug: amazon-s3-metrics-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Mount Targets API from Amazon S3 — 2 operation(s) for s3 mount targets.
+  name: Amazon S3 S3 Mount Targets API
+  phrasing_intents:
+  - id: CreateMountTarget
+    intent: Create a mount target for an S3 File System
+    question: How do I mount an S3 File System from EC2 in a VPC?
+  - id: ListMountTargets
+    intent: List S3 File System mount targets
+    question: Which mount targets exist for my S3 File System?
+  - id: DeleteMountTarget
+    intent: Delete an S3 File System mount target
+    question: Can I delete a mount target I no longer use?
+  - id: GetMountTarget
+    intent: Get an S3 File System mount target
+    question: What subnet and security groups does a mount target use?
+  - id: UpdateMountTarget
+    intent: Update a mount target's security groups
+    question: How do I change the security groups on an existing mount target?
+  phrasing_ops: 5
+  slug: amazon-s3-mount-targets-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Namespaces API from Amazon S3 — 2 operation(s) for s3 namespaces.
+  name: Amazon S3 S3 Namespaces API
+  phrasing_intents:
+  - id: CreateNamespace
+    intent: Create a namespace in a table bucket
+    question: How do I group my tables into a namespace?
+  - id: ListNamespaces
+    intent: List namespaces in a table bucket
+    question: What namespaces exist in my S3 Tables table bucket?
+  - id: DeleteNamespace
+    intent: Delete a namespace
+    question: How do I remove a namespace I no longer use?
+  - id: GetNamespace
+    intent: Get a namespace's details
+    question: What tables are in a particular namespace?
+  phrasing_ops: 4
+  slug: amazon-s3-namespaces-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Operations API from Amazon S3 — 70 operation(s) for s3 operations.
+  name: Amazon S3 S3 Operations API
+  phrasing_intents:
+  - id: AbortMultipartUpload
+    intent: Abort an incomplete multipart upload
+    question: How do I cancel a multipart upload that never finished?
+  - id: CompleteMultipartUpload
+    intent: Complete a multipart upload
+    question: How do I finalize a multipart upload and make the parts a new object?
+  - id: HeadObject
+    intent: Get an object's metadata without downloading it
+    question: How can I check an object's size and ETag without downloading it?
+  - id: CopyObject
+    intent: Copy an existing object to another location
+    question: How do I copy an existing S3 object to a different key?
+  - id: CreateBucket
+    intent: Create a bucket
+    question: How do I create a new S3 bucket?
+  - id: DeleteBucket
+    intent: Delete a bucket
+    question: How do I delete a bucket that's no longer needed?
+  - id: HeadBucket
+    intent: Check whether a bucket exists and is accessible
+    question: Does a bucket exist and can I access it?
+  - id: ListObjects
+    intent: List objects in a bucket
+    question: Which objects are stored in my bucket?
+  phrasing_ops: 86
+  slug: amazon-s3-operations-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Ownershipcontrols API from Amazon S3 — 1 operation(s) for s3 ownershipcontrols.
+  name: Amazon S3 S3 Ownershipcontrols API
+  phrasing_intents:
+  - id: DeleteBucketOwnershipControls
+    intent: Remove a bucket's ownership controls
+    question: How do I remove ownership controls from a bucket?
+  - id: GetBucketOwnershipControls
+    intent: Get a bucket's ownership controls
+    question: What object ownership rules are set on my S3 bucket?
+  - id: PutBucketOwnershipControls
+    intent: Set a bucket's ownership controls
+    question: How do I change who owns objects in my bucket?
+  phrasing_ops: 3
+  slug: amazon-s3-ownershipcontrols-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Policy API from Amazon S3 — 8 operation(s) for s3 policy.
+  name: Amazon S3 S3 Policy API
+  phrasing_intents:
+  - id: DeleteBucketPolicy
+    intent: Remove a bucket's public access policy
+    question: How do I remove the public access policy from a bucket?
+  - id: GetBucketPolicy
+    intent: Get a bucket's public access policy
+    question: How do I see the public access policy on a bucket?
+  - id: PutBucketPolicy
+    intent: Set a bucket policy
+    question: How do I apply an access policy to a general purpose S3 bucket?
+  - id: DeleteAccessPointPolicy
+    intent: Remove an access point's policy
+    question: How do I remove the policy from an access point?
+  - id: GetAccessPointPolicy
+    intent: Get an access point's policy
+    question: How do I read the policy on an S3 access point?
+  - id: PutAccessPointPolicy
+    intent: Set an access point's policy
+    question: How do I attach a policy to an access point?
+  - id: DeleteAccessPointPolicyForObjectLambda
+    intent: Remove an Object Lambda access point's policy
+    question: How do I remove the policy from an Object Lambda access point?
+  - id: GetAccessPointPolicyForObjectLambda
+    intent: Get an Object Lambda access point's policy
+    question: How do I read the policy on an Object Lambda access point?
+  phrasing_ops: 22
+  slug: amazon-s3-policy-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Policystatus API from Amazon S3 — 4 operation(s) for s3 policystatus.
+  name: Amazon S3 S3 Policystatus API
+  phrasing_intents:
+  - id: GetBucketPolicyStatus
+    intent: Check whether a bucket is public
+    question: Is my S3 bucket public?
+  - id: GetAccessPointPolicyStatus
+    intent: Check whether an access point allows public access
+    question: Does my S3 access point allow public access?
+  - id: GetAccessPointPolicyStatusForObjectLambda
+    intent: Check the policy status of an Object Lambda access point
+    question: Is the resource policy on my Object Lambda access point public?
+  - id: GetMultiRegionAccessPointPolicyStatus
+    intent: Check if a Multi-Region Access Point is public
+    question: Can I tell whether a Multi-Region Access Point allows public access?
+  phrasing_ops: 4
+  slug: amazon-s3-policystatus-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Replication API from Amazon S3 — 2 operation(s) for s3 replication.
+  name: Amazon S3 S3 Replication API
+  phrasing_intents:
+  - id: DeleteBucketReplication
+    intent: Delete a bucket's replication configuration
+    question: How do I stop replicating a bucket's objects?
+  - id: GetBucketReplication
+    intent: Get a bucket's replication configuration
+    question: How do I see what replication rules a bucket has?
+  - id: PutBucketReplication
+    intent: Set or replace a bucket's replication configuration
+    question: How do I replicate objects from one bucket to another?
+  - id: DeleteBucketReplication
+    intent: Delete an S3 on Outposts bucket's replication config
+    question: How do I turn off replication for an Outposts bucket?
+  - id: GetBucketReplication
+    intent: Get an S3 on Outposts bucket's replication config
+    question: How do I read the replication settings of an S3 on Outposts bucket?
+  - id: PutBucketReplication
+    intent: Set or replace an S3 on Outposts bucket's replication config
+    question: How do I replicate objects to an Outposts bucket?
+  phrasing_ops: 6
+  slug: amazon-s3-replication-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Scope API from Amazon S3 — 1 operation(s) for s3 scope.
+  name: Amazon S3 S3 Scope API
+  phrasing_intents:
+  - id: DeleteAccessPointScope
+    intent: Delete a directory access point's scope
+    question: What happens to an access point when its scope is deleted?
+  - id: GetAccessPointScope
+    intent: Get a directory access point's scope
+    question: What prefixes and operations does a directory access point currently restrict?
+  - id: PutAccessPointScope
+    intent: Set a directory access point's scope
+    question: How do I restrict a directory access point to certain prefixes?
+  phrasing_ops: 3
+  slug: amazon-s3-scope-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Storage Class API from Amazon S3 — 2 operation(s) for s3 storage class.
+  name: Amazon S3 S3 Storage Class API
+  phrasing_intents:
+  - id: GetTableBucketStorageClass
+    intent: Get a table bucket's storage class
+    question: What storage class is set on a table bucket?
+  - id: PutTableBucketStorageClass
+    intent: Set a table bucket's storage class
+    question: How do I make new tables in a bucket use a different storage class?
+  - id: GetTableStorageClass
+    intent: Get a table's storage class
+    question: What storage class is a specific table using?
+  phrasing_ops: 3
+  slug: amazon-s3-storage-class-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Storagelensgroup API from Amazon S3 — 2 operation(s) for s3 storagelensgroup.
+  name: Amazon S3 S3 Storagelensgroup API
+  phrasing_intents:
+  - id: CreateStorageLensGroup
+    intent: Create a Storage Lens group
+    question: How do I group objects by prefix, suffix or age for Storage Lens?
+  - id: ListStorageLensGroups
+    intent: List Storage Lens groups
+    question: Which Storage Lens groups are defined for my account?
+  - id: DeleteStorageLensGroup
+    intent: Delete a Storage Lens group
+    question: How do I remove a Storage Lens group?
+  - id: GetStorageLensGroup
+    intent: Get a Storage Lens group
+    question: What filters does a Storage Lens group use?
+  - id: UpdateStorageLensGroup
+    intent: Update a Storage Lens group
+    question: Can I change the filters on an existing Storage Lens group?
+  phrasing_ops: 5
+  slug: amazon-s3-storagelensgroup-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Table Bucket Replication API from Amazon S3 — 1 operation(s) for s3 table bucket replication.
+  name: Amazon S3 S3 Table Bucket Replication API
+  phrasing_intents:
+  - id: DeleteTableBucketReplication
+    intent: Delete a table bucket's replication config
+    question: How do I stop replicating a table bucket?
+  - id: GetTableBucketReplication
+    intent: Get a table bucket's replication config
+    question: What IAM role and replication rules are set on my table bucket?
+  - id: PutTableBucketReplication
+    intent: Set or update table bucket replication
+    question: How do I replicate my table bucket to another region?
+  phrasing_ops: 3
+  slug: amazon-s3-table-bucket-replication-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Table Replication API from Amazon S3 — 1 operation(s) for s3 table replication.
+  name: Amazon S3 S3 Table Replication API
+  phrasing_intents:
+  - id: DeleteTableReplication
+    intent: Stop replicating a table
+    question: How do I stop replicating a table without deleting its data?
+  - id: GetTableReplication
+    intent: Get a table's replication configuration
+    question: What replication rules are set on a DynamoDB table?
+  - id: PutTableReplication
+    intent: Set or update a table's replication config
+    question: How do I replicate a DynamoDB table to another region?
+  phrasing_ops: 3
+  slug: amazon-s3-table-replication-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Tables API from Amazon S3 — 3 operation(s) for s3 tables.
+  name: Amazon S3 S3 Tables API
+  phrasing_intents:
+  - id: CreateTable
+    intent: Create an S3 Tables table
+    question: How do I create a new table in an S3 Tables bucket?
+  - id: DeleteTable
+    intent: Delete an S3 Tables table
+    question: How do I delete a table from an S3 Tables bucket?
+  - id: ListTables
+    intent: List tables in an S3 Tables bucket
+    question: Which tables exist in my S3 Tables bucket?
+  phrasing_ops: 3
+  slug: amazon-s3-tables-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Tags API from Amazon S3 — 3 operation(s) for s3 tags.
+  name: Amazon S3 S3 Tags API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List tags on an S3 resource
+    question: What tags are applied to a general purpose bucket or access point?
+  - id: TagResource
+    intent: Add tags to an S3 resource
+    question: How do I tag a general purpose bucket so I can track its costs?
+  - id: UntagResource
+    intent: Remove tags from an S3 resource
+    question: Can I remove cost-center tags from a general purpose bucket?
+  - id: ListTagsForResource
+    intent: List tags on an S3 Tables resource
+    question: Which tags are on an S3 Tables table?
+  - id: TagResource
+    intent: Tag an S3 Tables resource
+    question: How do I tag an S3 Tables table for cost allocation?
+  - id: UntagResource
+    intent: Remove tags from an S3 Tables resource
+    question: How do I remove a tag key from an S3 Tables table?
+  - id: ListTagsForResource
+    intent: List tags on an S3 Vectors resource
+    question: Which tags are on a vector index?
+  - id: TagResource
+    intent: Tag an S3 Vectors resource
+    question: How do I tag a vector index for cost tracking?
+  phrasing_ops: 9
+  slug: amazon-s3-tags-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The S3 Website API from Amazon S3 — 1 operation(s) for s3 website.
+  name: Amazon S3 S3 Website API
+  phrasing_intents:
+  - id: DeleteBucketWebsite
+    intent: Remove a bucket's website configuration
+    question: How do I stop hosting a website on a bucket?
+  - id: GetBucketWebsite
+    intent: Get a bucket's website configuration
+    question: How do I see the index and error documents configured for a bucket's website?
+  - id: PutBucketWebsite
+    intent: Set a bucket's website configuration
+    question: How do I host a static website on a bucket by setting an index document?
+  phrasing_ops: 3
+  slug: amazon-s3-website-api
+- baseURL: https://s3.amazonaws.com
+  baseurl_source: declared
+  description: The Filesystems API from Amazon S3 — 2 operation(s) for filesystems.
+  name: Amazon S3 Filesystems API
+  phrasing_intents:
+  - id: CreateFileSystem
+    intent: Create an S3 File System
+    question: How do I mount an S3 bucket as a file system?
+  - id: ListFileSystems
+    intent: List S3 File Systems
+    question: Which S3 File Systems exist in my account?
+  - id: DeleteFileSystem
+    intent: Delete an S3 File System
+    question: How do I delete a file system?
+  - id: GetFileSystem
+    intent: Get an S3 File System
+    question: What is the status and configuration of a file system?
+  phrasing_ops: 4
+  slug: amazon-s3-filesystems-api
 arazzos:
 - description: Initiate a multipart upload then abort it to release any staged storage.
   name: Amazon S3 Start and Abort a Multipart Upload
@@ -418,7 +848,7 @@ arazzos:
 - description: Write a bucket tag set then read it back to confirm it was stored.
   name: Amazon S3 Set and Verify Bucket Tags
   slug: amazon-s3-set-bucket-tagging-workflow
-artifact_total: 254
+artifact_total: 428
 collections:
 - collection_type: postman
   name: Amazon S3 Control API
@@ -487,6 +917,83 @@ collections:
   name: Amazon S3 Control Access Control Tagging API
   slug: open-amazon-s3-tagging-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/rules/amazon-s3-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-s3-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/rules/amazon-s3-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-s3-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/rules/amazon-s3-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-s3-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/json-ld/amazon-s3-tables-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-s3-tables-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/json-ld/amazon-s3-rest-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-s3-rest-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/json-ld/amazon-s3-control-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-s3-control-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/vocabulary/amazon-s3-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-s3-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-s3/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-s3/conventions/amazon-s3-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-s3-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/AmazonS3/latest/API/WhatsNew.html
+- group: agent
+  href: https://artifacts.apis.io/amazon-s3/mcp/amazon-s3-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-s3-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-s3/hosts/amazon-s3-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-s3-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-s3/integrations/amazon-s3-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-s3-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-s3/vendors/amazon-s3-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-s3-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-s3/rate-limits/amazon-s3-rate-limits.yml
   title: ''
@@ -781,6 +1288,26 @@ common:
   title: ''
   type: Website
   url: https://aws.amazon.com/s3/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-s3/terms/amazon-s3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-s3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-s3/privacy/amazon-s3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-s3-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-s3/compliance/amazon-s3-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-s3-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-s3/eligibility/amazon-s3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-s3-eligibility.yml
 created: '2024-01-15'
 description: Amazon Simple Storage Service (S3) is an object storage service offering industry-leading scalability, data availability, security, and performance.
 examples:
@@ -970,6 +1497,9 @@ json_schemas:
 - name: Amazon S3 Bucket
   property_count: 16
   slug: amazon-s3-bucket
+- name: CompleteMultipartUploadRequest
+  property_count: 23
+  slug: amazon-s3-complete-multipart-upload-request
 - name: AccessGrantsInstance
   property_count: 4
   slug: amazon-s3-control-access-grants-instance
@@ -1015,9 +1545,399 @@ json_schemas:
 - name: StorageLensConfiguration
   property_count: 8
   slug: amazon-s3-control-storage-lens-configuration
+- name: CopyObjectRequest
+  property_count: 47
+  slug: amazon-s3-copy-object-request
+- name: CreateAccessGrantRequest
+  property_count: 8
+  slug: amazon-s3-create-access-grant-request
+- name: CreateAccessGrantResult
+  property_count: 9
+  slug: amazon-s3-create-access-grant-result
+- name: CreateAccessGrantsInstanceResult
+  property_count: 6
+  slug: amazon-s3-create-access-grants-instance-result
+- name: CreateAccessPointForObjectLambdaRequest
+  property_count: 3
+  slug: amazon-s3-create-access-point-for-object-lambda-request
+- name: CreateBucketMetadataConfigurationRequest
+  property_count: 5
+  slug: amazon-s3-create-bucket-metadata-configuration-request
+- name: CreateBucketMetadataTableConfigurationRequest
+  property_count: 5
+  slug: amazon-s3-create-bucket-metadata-table-configuration-request
+- name: CreateFileSystemRequest
+  property_count: 7
+  slug: amazon-s3-create-file-system-request
+- name: CreateFileSystemResponse
+  property_count: 13
+  slug: amazon-s3-create-file-system-response
+- name: CreateMountTargetRequest
+  property_count: 6
+  slug: amazon-s3-create-mount-target-request
+- name: CreateMountTargetResponse
+  property_count: 12
+  slug: amazon-s3-create-mount-target-response
+- name: CreateMultiRegionAccessPointRequest
+  property_count: 3
+  slug: amazon-s3-create-multi-region-access-point-request
+- name: CreateMultiRegionAccessPointResult
+  property_count: 1
+  slug: amazon-s3-create-multi-region-access-point-result
+- name: CreateNamespaceRequest
+  property_count: 2
+  slug: amazon-s3-create-namespace-request
+- name: CreateNamespaceResponse
+  property_count: 2
+  slug: amazon-s3-create-namespace-response
+- name: CreateStorageLensGroupRequest
+  property_count: 3
+  slug: amazon-s3-create-storage-lens-group-request
+- name: CreateTableRequest
+  property_count: 8
+  slug: amazon-s3-create-table-request
+- name: CreateTableResponse
+  property_count: 2
+  slug: amazon-s3-create-table-response
+- name: DeleteAccessPointForObjectLambdaRequest
+  property_count: 2
+  slug: amazon-s3-delete-access-point-for-object-lambda-request
+- name: DeleteAccessPointPolicyRequest
+  property_count: 2
+  slug: amazon-s3-delete-access-point-policy-request
+- name: DeleteAccessPointScopeRequest
+  property_count: 2
+  slug: amazon-s3-delete-access-point-scope-request
+- name: DeleteBucketAnalyticsConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-delete-bucket-analytics-configuration-request
+- name: DeleteBucketIntelligentTieringConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-delete-bucket-intelligent-tiering-configuration-request
+- name: DeleteBucketInventoryConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-delete-bucket-inventory-configuration-request
+- name: DeleteBucketMetadataConfigurationRequest
+  property_count: 2
+  slug: amazon-s3-delete-bucket-metadata-configuration-request
+- name: DeleteBucketMetricsConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-delete-bucket-metrics-configuration-request
+- name: DeleteBucketOwnershipControlsRequest
+  property_count: 2
+  slug: amazon-s3-delete-bucket-ownership-controls-request
+- name: DeleteBucketPolicyRequest
+  property_count: 2
+  slug: amazon-s3-delete-bucket-policy-request
+- name: DeleteBucketReplicationRequest
+  property_count: 2
+  slug: amazon-s3-delete-bucket-replication-request
+- name: DeleteBucketWebsiteRequest
+  property_count: 2
+  slug: amazon-s3-delete-bucket-website-request
+- name: DeleteFileSystemRequest
+  property_count: 2
+  slug: amazon-s3-delete-file-system-request
+- name: DeleteMultiRegionAccessPointRequest
+  property_count: 3
+  slug: amazon-s3-delete-multi-region-access-point-request
+- name: DeleteMultiRegionAccessPointResult
+  property_count: 1
+  slug: amazon-s3-delete-multi-region-access-point-result
+- name: DeleteNamespaceRequest
+  property_count: 2
+  slug: amazon-s3-delete-namespace-request
+- name: DeleteStorageLensGroupRequest
+  property_count: 2
+  slug: amazon-s3-delete-storage-lens-group-request
+- name: DeleteTableBucketEncryptionRequest
+  property_count: 1
+  slug: amazon-s3-delete-table-bucket-encryption-request
+- name: DeleteTableBucketReplicationRequest
+  property_count: 2
+  slug: amazon-s3-delete-table-bucket-replication-request
+- name: DeleteTableReplicationRequest
+  property_count: 2
+  slug: amazon-s3-delete-table-replication-request
+- name: DeleteTableRequest
+  property_count: 4
+  slug: amazon-s3-delete-table-request
+- name: DescribeMultiRegionAccessPointOperationRequest
+  property_count: 2
+  slug: amazon-s3-describe-multi-region-access-point-operation-request
+- name: GetAccessGrantsInstanceResult
+  property_count: 6
+  slug: amazon-s3-get-access-grants-instance-result
+- name: GetAccessPointForObjectLambdaRequest
+  property_count: 2
+  slug: amazon-s3-get-access-point-for-object-lambda-request
+- name: GetAccessPointForObjectLambdaResult
+  property_count: 4
+  slug: amazon-s3-get-access-point-for-object-lambda-result
+- name: GetAccessPointPolicyStatusForObjectLambdaRequest
+  property_count: 2
+  slug: amazon-s3-get-access-point-policy-status-for-object-lambda-request
+- name: GetAccessPointPolicyStatusForObjectLambdaResult
+  property_count: 1
+  slug: amazon-s3-get-access-point-policy-status-for-object-lambda-result
+- name: GetAccessPointPolicyStatusRequest
+  property_count: 2
+  slug: amazon-s3-get-access-point-policy-status-request
+- name: GetAccessPointPolicyStatusResult
+  property_count: 1
+  slug: amazon-s3-get-access-point-policy-status-result
+- name: GetAccessPointScopeRequest
+  property_count: 2
+  slug: amazon-s3-get-access-point-scope-request
+- name: GetAccessPointScopeResult
+  property_count: 1
+  slug: amazon-s3-get-access-point-scope-result
+- name: GetBucketAnalyticsConfigurationOutput
+  property_count: 1
+  slug: amazon-s3-get-bucket-analytics-configuration-output
+- name: GetBucketAnalyticsConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-get-bucket-analytics-configuration-request
+- name: GetBucketIntelligentTieringConfigurationOutput
+  property_count: 1
+  slug: amazon-s3-get-bucket-intelligent-tiering-configuration-output
+- name: GetBucketIntelligentTieringConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-get-bucket-intelligent-tiering-configuration-request
+- name: GetBucketInventoryConfigurationOutput
+  property_count: 1
+  slug: amazon-s3-get-bucket-inventory-configuration-output
+- name: GetBucketInventoryConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-get-bucket-inventory-configuration-request
+- name: GetBucketMetadataConfigurationOutput
+  property_count: 1
+  slug: amazon-s3-get-bucket-metadata-configuration-output
+- name: GetBucketMetadataConfigurationRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-metadata-configuration-request
+- name: GetBucketMetadataTableConfigurationRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-metadata-table-configuration-request
+- name: GetBucketMetricsConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-get-bucket-metrics-configuration-request
+- name: GetBucketOwnershipControlsOutput
+  property_count: 1
+  slug: amazon-s3-get-bucket-ownership-controls-output
+- name: GetBucketOwnershipControlsRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-ownership-controls-request
+- name: GetBucketPolicyRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-policy-request
+- name: GetBucketPolicyStatusRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-policy-status-request
+- name: GetBucketReplicationRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-replication-request
+- name: GetBucketWebsiteOutput
+  property_count: 4
+  slug: amazon-s3-get-bucket-website-output
+- name: GetBucketWebsiteRequest
+  property_count: 2
+  slug: amazon-s3-get-bucket-website-request
+- name: GetDataAccessRequest
+  property_count: 8
+  slug: amazon-s3-get-data-access-request
+- name: GetFileSystemResponse
+  property_count: 13
+  slug: amazon-s3-get-file-system-response
+- name: GetMountTargetResponse
+  property_count: 12
+  slug: amazon-s3-get-mount-target-response
+- name: GetMultiRegionAccessPointPolicyStatusRequest
+  property_count: 2
+  slug: amazon-s3-get-multi-region-access-point-policy-status-request
+- name: GetNamespaceResponse
+  property_count: 6
+  slug: amazon-s3-get-namespace-response
+- name: GetObjectOutput
+  property_count: 46
+  slug: amazon-s3-get-object-output
+- name: GetStorageLensGroupRequest
+  property_count: 2
+  slug: amazon-s3-get-storage-lens-group-request
+- name: GetTableBucketEncryptionRequest
+  property_count: 1
+  slug: amazon-s3-get-table-bucket-encryption-request
+- name: GetTableBucketEncryptionResponse
+  property_count: 1
+  slug: amazon-s3-get-table-bucket-encryption-response
+- name: GetTableBucketMaintenanceConfigurationRequest
+  property_count: 1
+  slug: amazon-s3-get-table-bucket-maintenance-configuration-request
+- name: GetTableBucketMaintenanceConfigurationResponse
+  property_count: 2
+  slug: amazon-s3-get-table-bucket-maintenance-configuration-response
+- name: GetTableBucketMetricsConfigurationResponse
+  property_count: 2
+  slug: amazon-s3-get-table-bucket-metrics-configuration-response
+- name: GetTableBucketReplicationRequest
+  property_count: 1
+  slug: amazon-s3-get-table-bucket-replication-request
+- name: GetTableBucketReplicationResponse
+  property_count: 2
+  slug: amazon-s3-get-table-bucket-replication-response
+- name: GetTableBucketStorageClassRequest
+  property_count: 1
+  slug: amazon-s3-get-table-bucket-storage-class-request
+- name: GetTableBucketStorageClassResponse
+  property_count: 1
+  slug: amazon-s3-get-table-bucket-storage-class-response
+- name: GetTableEncryptionRequest
+  property_count: 3
+  slug: amazon-s3-get-table-encryption-request
+- name: GetTableEncryptionResponse
+  property_count: 1
+  slug: amazon-s3-get-table-encryption-response
+- name: GetTableMaintenanceConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-get-table-maintenance-configuration-request
+- name: GetTableMaintenanceConfigurationResponse
+  property_count: 2
+  slug: amazon-s3-get-table-maintenance-configuration-response
+- name: GetTableReplicationRequest
+  property_count: 1
+  slug: amazon-s3-get-table-replication-request
+- name: GetTableReplicationResponse
+  property_count: 2
+  slug: amazon-s3-get-table-replication-response
+- name: GetTableStorageClassRequest
+  property_count: 3
+  slug: amazon-s3-get-table-storage-class-request
+- name: GetTableStorageClassResponse
+  property_count: 1
+  slug: amazon-s3-get-table-storage-class-response
+- name: ListAccessGrantsRequest
+  property_count: 8
+  slug: amazon-s3-list-access-grants-request
+- name: ListAccessPointsForObjectLambdaRequest
+  property_count: 3
+  slug: amazon-s3-list-access-points-for-object-lambda-request
+- name: ListAccessPointsForObjectLambdaResult
+  property_count: 2
+  slug: amazon-s3-list-access-points-for-object-lambda-result
+- name: ListBucketAnalyticsConfigurationsOutput
+  property_count: 4
+  slug: amazon-s3-list-bucket-analytics-configurations-output
+- name: ListBucketAnalyticsConfigurationsRequest
+  property_count: 3
+  slug: amazon-s3-list-bucket-analytics-configurations-request
+- name: ListBucketIntelligentTieringConfigurationsOutput
+  property_count: 4
+  slug: amazon-s3-list-bucket-intelligent-tiering-configurations-output
+- name: ListBucketIntelligentTieringConfigurationsRequest
+  property_count: 3
+  slug: amazon-s3-list-bucket-intelligent-tiering-configurations-request
+- name: ListBucketInventoryConfigurationsOutput
+  property_count: 4
+  slug: amazon-s3-list-bucket-inventory-configurations-output
+- name: ListBucketInventoryConfigurationsRequest
+  property_count: 3
+  slug: amazon-s3-list-bucket-inventory-configurations-request
+- name: ListBucketMetricsConfigurationsOutput
+  property_count: 4
+  slug: amazon-s3-list-bucket-metrics-configurations-output
+- name: ListBucketMetricsConfigurationsRequest
+  property_count: 3
+  slug: amazon-s3-list-bucket-metrics-configurations-request
+- name: ListFileSystemsRequest
+  property_count: 3
+  slug: amazon-s3-list-file-systems-request
+- name: ListFileSystemsResponse
+  property_count: 2
+  slug: amazon-s3-list-file-systems-response
+- name: ListMountTargetsRequest
+  property_count: 4
+  slug: amazon-s3-list-mount-targets-request
+- name: ListNamespacesRequest
+  property_count: 4
+  slug: amazon-s3-list-namespaces-request
+- name: ListNamespacesResponse
+  property_count: 2
+  slug: amazon-s3-list-namespaces-response
+- name: ListStorageLensGroupsResult
+  property_count: 2
+  slug: amazon-s3-list-storage-lens-groups-result
+- name: ListTablesRequest
+  property_count: 5
+  slug: amazon-s3-list-tables-request
+- name: ListTablesResponse
+  property_count: 2
+  slug: amazon-s3-list-tables-response
 - name: Amazon S3 Object
   property_count: 39
   slug: amazon-s3-object
+- name: PutAccessPointPolicyRequest
+  property_count: 3
+  slug: amazon-s3-put-access-point-policy-request
+- name: PutAccessPointScopeRequest
+  property_count: 3
+  slug: amazon-s3-put-access-point-scope-request
+- name: PutBucketAnalyticsConfigurationRequest
+  property_count: 4
+  slug: amazon-s3-put-bucket-analytics-configuration-request
+- name: PutBucketIntelligentTieringConfigurationRequest
+  property_count: 4
+  slug: amazon-s3-put-bucket-intelligent-tiering-configuration-request
+- name: PutBucketInventoryConfigurationRequest
+  property_count: 4
+  slug: amazon-s3-put-bucket-inventory-configuration-request
+- name: PutBucketMetricsConfigurationRequest
+  property_count: 4
+  slug: amazon-s3-put-bucket-metrics-configuration-request
+- name: PutBucketOwnershipControlsRequest
+  property_count: 5
+  slug: amazon-s3-put-bucket-ownership-controls-request
+- name: PutBucketPolicyRequest
+  property_count: 6
+  slug: amazon-s3-put-bucket-policy-request
+- name: PutBucketReplicationRequest
+  property_count: 6
+  slug: amazon-s3-put-bucket-replication-request
+- name: PutBucketWebsiteRequest
+  property_count: 5
+  slug: amazon-s3-put-bucket-website-request
+- name: PutMultiRegionAccessPointPolicyRequest
+  property_count: 3
+  slug: amazon-s3-put-multi-region-access-point-policy-request
+- name: PutObjectOutput
+  property_count: 22
+  slug: amazon-s3-put-object-output
+- name: PutObjectRequest
+  property_count: 49
+  slug: amazon-s3-put-object-request
+- name: PutTableBucketEncryptionRequest
+  property_count: 2
+  slug: amazon-s3-put-table-bucket-encryption-request
+- name: PutTableBucketMaintenanceConfigurationRequest
+  property_count: 3
+  slug: amazon-s3-put-table-bucket-maintenance-configuration-request
+- name: PutTableBucketReplicationRequest
+  property_count: 3
+  slug: amazon-s3-put-table-bucket-replication-request
+- name: PutTableBucketReplicationResponse
+  property_count: 2
+  slug: amazon-s3-put-table-bucket-replication-response
+- name: PutTableBucketStorageClassRequest
+  property_count: 2
+  slug: amazon-s3-put-table-bucket-storage-class-request
+- name: PutTableMaintenanceConfigurationRequest
+  property_count: 5
+  slug: amazon-s3-put-table-maintenance-configuration-request
+- name: PutTableReplicationRequest
+  property_count: 3
+  slug: amazon-s3-put-table-replication-request
+- name: PutTableReplicationResponse
+  property_count: 2
+  slug: amazon-s3-put-table-replication-response
 - name: AccessControlPolicy
   property_count: 1
   slug: amazon-s3-rest-access-control-policy
@@ -1087,6 +2007,24 @@ json_schemas:
 - name: VersioningConfiguration
   property_count: 2
   slug: amazon-s3-rest-versioning-configuration
+- name: S3ControlDeleteBucketReplicationRequest
+  property_count: 2
+  slug: amazon-s3-s3-control-delete-bucket-replication-request
+- name: S3ControlGetBucketReplicationRequest
+  property_count: 2
+  slug: amazon-s3-s3-control-get-bucket-replication-request
+- name: S3ControlPutBucketPolicyRequest
+  property_count: 4
+  slug: amazon-s3-s3-control-put-bucket-policy-request
+- name: S3ControlPutBucketReplicationRequest
+  property_count: 3
+  slug: amazon-s3-s3-control-put-bucket-replication-request
+- name: S3TablesTagResourceRequest
+  property_count: 2
+  slug: amazon-s3-s3-tables-tag-resource-request
+- name: S3TablesUntagResourceRequest
+  property_count: 2
+  slug: amazon-s3-s3-tables-untag-resource-request
 - name: CreateTableBucketRequest
   property_count: 1
   slug: amazon-s3-tables-create-table-bucket-request
@@ -1135,6 +2073,30 @@ json_schemas:
 - name: TableSummary
   property_count: 6
   slug: amazon-s3-tables-table-summary
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-s3-tag-resource-input
+- name: TagResourceRequest
+  property_count: 3
+  slug: amazon-s3-tag-resource-request
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-s3-untag-resource-input
+- name: UntagResourceRequest
+  property_count: 3
+  slug: amazon-s3-untag-resource-request
+- name: UpdateMountTargetRequest
+  property_count: 2
+  slug: amazon-s3-update-mount-target-request
+- name: UpdateMountTargetResponse
+  property_count: 12
+  slug: amazon-s3-update-mount-target-response
+- name: UpdateStorageLensGroupRequest
+  property_count: 3
+  slug: amazon-s3-update-storage-lens-group-request
+- name: UploadPartRequest
+  property_count: 23
+  slug: amazon-s3-upload-part-request
 json_structures:
 - name: Amazon S3 Control Access Grants Instance Structure
   property_count: 4
@@ -1316,22 +2278,26 @@ jsonld:
   property_count: 0
   slug: amazon-s3-tables-context
 layout: provider
+mcp_servers:
+- description: AWS Labs publishes an official Model Context Protocol server for the Amazon S3 Tables surface (awslabs.s3-tables-mcp-server), distributed on PyPI and run locally over stdio via uvx. It exposes S3 Tabl
+  name: Amazon S3 MCP Server
+  slug: amazon-s3-mcp-yml
 modified: '2026-09-16'
 name: Amazon S3
 nav: Providers
 network: true
-overview: 'Amazon S3 publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abac API, Access Control API, Access Grants API, and 15 more. Tagged areas include Archives, Amazon Web Services, Backup, Cloud Storage, and Data Storage.
+overview: 'Amazon S3 is listed with 43 APIs on the [APIs.io](https://apis.io/) network, including Abac API, Access Control API, Access Grants API, and 40 more. Tagged areas include Archives, Amazon Web Services, Backup, Cloud Storage, and Data Storage.
 
 
-  The Amazon S3 catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon S3 catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon S3''s developer surface includes pricing, authentication, changelog, CLI, developer portal, documentation, support, and 56 more developer resources.'
+  Amazon S3''s developer surface includes getting-started guide, pricing, authentication, changelog, CLI, developer portal, documentation, and 76 more developer resources.'
 plans:
 - name: Amazon S3 Plans Pricing
   plan_count: 10
   slug: amazon-s3-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 4
   name: Amazon S3 Rate Limits
@@ -1349,6 +2315,18 @@ rules:
     warn: 4
   slug: amazon-s3-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 98
+  extends:
+  - spectral:oas
+  name: Amazon S3 API Rules
+  rule_count: 57
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-s3-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -1362,37 +2340,55 @@ rules:
   slug: amazon-s3-spectral-rules
 score:
   band: exemplar
-  composite: 71.2
+  composite: 77.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 74.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.56
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 74.5
+    artifact_dirs: 50
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.5
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
-    contract_governance: 18.2
-    contract_quality: 67.9
-    developer_ergonomics: 79.8
-    discoverability: 71.4
-    operational_transparency: 52.6
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 81.8
+    developer_ergonomics: 81.5
+    discoverability: 70.0
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.8
+  previous_composite: 77.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 34.0
-      total: 53
+      marker_coverage: 69.4
+      total: 62
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -1405,8 +2401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1429,6 +2425,12 @@ security:
   name: Amazon S3 Trust Center
   slug: amazon-s3-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: amazon-s3-bucket-object-basics
+  slug: amazon-s3-bucket-object-basics
+- name: amazon-s3-multipart-upload
+  slug: amazon-s3-multipart-upload
 slug: amazon-s3
 tags:
 - Archives

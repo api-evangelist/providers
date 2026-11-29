@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Agentsapi Top Agentic Access
+  name: agentsapi-top Agentic Access
   operation_count: 23
   slug: agentsapi-top-agentic-access
   summary_line: 23 operations · 8 acting
@@ -199,7 +203,7 @@ modified: '2026-10-30'
 name: agentsapi-top
 nav: Providers
 network: true
-overview: 'agentsapi-top publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Cctp API, Cluster API, and 8 more. Tagged areas include Blockchain, Risk Intelligence, Cryptocurrency, and On-Chain Data.
+overview: 'agentsapi-top publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Alerts API, Cctp API, Cluster API, and 8 more. Tagged areas include Blockchain, Risk Intelligence, Cryptocurrency, and On-Chain Data.
 
 
   The agentsapi-top catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -207,13 +211,13 @@ overview: 'agentsapi-top publishes 11 API contracts indexed on the [APIs.io](htt
 
   agentsapi-top''s developer surface includes authentication and 16 more developer resources.'
 plans:
-- name: Agentsapi Top Plans Pricing
+- name: agentsapi-top Plans Pricing
   plan_count: 0
   slug: agentsapi-top-plans-pricing
-random_paper: 20
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Agentsapi Top Rate Limits
+  name: agentsapi-top Rate Limits
   slug: agentsapi-top-rate-limits
 rules:
 - authorship: generated
@@ -229,35 +233,52 @@ rules:
     warn: 1
   slug: agentsapi-top-rules
 scopes:
-- name: Agentsapi Top Scopes
+- name: agentsapi-top Scopes
   scope_count: 0
   slug: agentsapi-top-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.5
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.98
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 50.1
+    contract_quality: 56.6
     developer_ergonomics: 13.7
-    discoverability: 63.3
-    operational_transparency: 10.5
+    discoverability: 73.3
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 28.3
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -283,15 +304,15 @@ score:
 screenshot: https://apis.io/screenshots/agentsapi-top/agentsapi-top-2026-11-03T120407.png
 security:
 - kind: authentication
-  name: Agentsapi Top Authentication
+  name: agentsapi-top Authentication
   slug: agentsapi-top-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agentsapi Top Domain Security
+  name: agentsapi-top Domain Security
   slug: agentsapi-top-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Agentsapi Top Vulnerability Disclosure
+  name: agentsapi-top Vulnerability Disclosure
   slug: agentsapi-top-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

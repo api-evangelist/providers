@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 47.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Clevertap Agentic Access
+  name: CleverTap Agentic Access
   operation_count: 11
   slug: clevertap-agentic-access
   summary_line: 11 operations · 5 acting · 1 human-in-the-loop
@@ -79,21 +83,62 @@ apis:
   baseurl_source: declared
   description: The Campaigns API from CleverTap — 3 operation(s) for campaigns.
   name: CleverTap Campaigns API
+  phrasing_intents:
+  - id: createCampaign
+    intent: Create a campaign
+    question: How do I send a push or email campaign to a segment?
+  - id: stopCampaign
+    intent: Stop a campaign
+    question: How do I stop a campaign that is still running?
+  - id: getCampaignResult
+    intent: Get a campaign's result report
+    question: How do I see the result of a campaign I sent?
+  phrasing_ops: 3
   slug: clevertap-campaigns-api
 - baseURL: https://api.clevertap.com
   baseurl_source: declared
   description: The Events API from CleverTap — 2 operation(s) for events.
   name: CleverTap Events API
+  phrasing_intents:
+  - id: upload
+    intent: Upload user profiles or events
+    question: How do I send user profiles and events to CleverTap?
+  - id: queryEvents
+    intent: Query events
+    question: Can I query the events stored in CleverTap?
+  phrasing_ops: 2
   slug: clevertap-events-api
 - baseURL: https://api.clevertap.com
   baseurl_source: declared
   description: The Profiles API from CleverTap — 4 operation(s) for profiles.
   name: CleverTap Profiles API
+  phrasing_intents:
+  - id: upload
+    intent: Upload user profiles or events
+    question: How do I send a batch of user profiles or events to CleverTap?
+  - id: getProfile
+    intent: Get a user profile
+    question: How do I look up a single user's profile by identity?
+  - id: queryProfiles
+    intent: Search or query user profiles
+    question: How do I find users matching a search query?
+  - id: disassociateProfile
+    intent: Delete user profiles
+    question: How do I delete a user's profile from CleverTap?
+  phrasing_ops: 4
   slug: clevertap-profiles-api
 - baseURL: https://api.clevertap.com
   baseurl_source: declared
   description: The Reports API from CleverTap — 2 operation(s) for reports.
   name: CleverTap Reports API
+  phrasing_intents:
+  - id: getEventCounts
+    intent: Count events across the account
+    question: How many events has my account recorded?
+  - id: getProfileCounts
+    intent: Count profiles across the account
+    question: How many profiles exist in my account?
+  phrasing_ops: 2
   slug: clevertap-reports-api
 artifact_total: 33
 asyncapis:
@@ -346,12 +391,22 @@ common:
   title: ''
   type: Login
   url: https://eu1.dashboard.clevertap.com/
+- group: other
+  href: https://artifacts.apis.io/clevertap/privacy/clevertap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clevertap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clevertap/compliance/clevertap-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clevertap-compliance.yml
 created: '2024-11-14'
 description: CleverTap is a customer engagement and retention platform that helps businesses understand user behavior, segment audiences, and deliver personalized experiences across mobile push, email, SMS, in-app, web push, and WhatsApp channels. CleverTap exposes a comprehensive REST API surface covering profiles, events, campaigns, real-time analytics, catalogs, feature flags, and more, authenticated via account ID and passcode headers.
 finops:
 - has_sources: true
   method: derived
-  name: Clevertap Finops
+  name: CleverTap Finops
   primary_unit: up to 5,000 mau (selectable mau tiers)
   service_category: ''
   slug: clevertap-finops
@@ -371,24 +426,24 @@ modified: '2026-08-13'
 name: CleverTap
 nav: Providers
 network: true
-overview: 'CleverTap publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Events API, Profiles API, and 9 more. Tagged areas include Audiences, Customer Engagement, Customer Retention, Marketing Automation, and Mobile Engagement.
+overview: 'CleverTap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Campaigns API, Events API, Profiles API, and 9 more. Tagged areas include Audiences, Customer Engagement, Customer Retention, Marketing Automation, and Mobile Engagement.
 
 
   The CleverTap catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  CleverTap''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, API reference, getting-started guide, and 43 more developer resources.'
+  CleverTap''s developer surface includes authentication, documentation, pricing, engineering blog, changelog, API reference, getting-started guide, and 45 more developer resources.'
 plans:
-- name: Clevertap Plans Pricing
+- name: CleverTap Plans Pricing
   plan_count: 3
   slug: clevertap-plans-pricing
-- name: Clevertap Price Estimates
+- name: CleverTap Price Estimates
   plan_count: 0
   slug: clevertap-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 23
-  name: Clevertap Rate Limits
+  name: CleverTap Rate Limits
   slug: clevertap-rate-limits
 rules:
 - authorship: unmarked
@@ -404,34 +459,51 @@ rules:
     warn: 4
   slug: clevertap-rules
 scopes:
-- name: Clevertap Scopes
+- name: CleverTap Scopes
   scope_count: 4
   slug: clevertap-scopes
   summary_line: 4 scopes · authorizationCode/refreshToken
 score:
   band: strong
-  composite: 64.7
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.89
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 72.8
     catalog_earned_first_party: 24.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.0
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 80.9
     contract_governance: 29.5
-    contract_quality: 56.7
+    contract_quality: 58.5
     developer_ergonomics: 48.2
     discoverability: 75.0
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.7
+  previous_composite: 61.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -455,9 +527,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -465,15 +537,15 @@ score:
 screenshot: https://apis.io/screenshots/clevertap/clevertap-2026-06-20T174517.png
 security:
 - kind: authentication
-  name: Clevertap Authentication
+  name: CleverTap Authentication
   slug: clevertap-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Clevertap Domain Security
+  name: CleverTap Domain Security
   slug: clevertap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Clevertap Trust Center
+  name: CleverTap Trust Center
   slug: clevertap-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, HIPAA, GDPR, CSA STAR
 skill_count: 3

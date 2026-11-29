@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Uspto Gov Agentic Access
+  name: USPTO Agentic Access
   operation_count: 48
   slug: uspto-gov-agentic-access
   summary_line: 48 operations
@@ -313,7 +317,7 @@ modified: '2026-09-15'
 name: USPTO
 nav: Providers
 network: true
-overview: 'USPTO publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appeals API, Application API, Assignments API, and 12 more. Tagged areas include Patents, Trademarks, Intellectual Property, Government, and Federal.
+overview: 'USPTO publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Appeals API, Application API, Assignments API, and 12 more. Tagged areas include Patents, Trademarks, Intellectual Property, Government, and Federal.
 
 
   The USPTO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -323,7 +327,7 @@ overview: 'USPTO publishes 15 API contracts indexed on the [APIs.io](https://api
 random_paper: 12
 rate_limits:
 - limit_count: 2
-  name: Uspto Gov Rate Limits
+  name: USPTO Rate Limits
   slug: uspto-gov-rate-limits
 rules:
 - authorship: generated
@@ -339,9 +343,20 @@ rules:
   slug: uspto-gov-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 30.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.33
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
@@ -351,11 +366,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 57.7
+    contract_quality: 62.8
     developer_ergonomics: 26.2
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 30.1
+    operational_transparency: 9.5
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -368,9 +383,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -379,11 +394,11 @@ score:
 screenshot: https://apis.io/screenshots/uspto-gov/uspto-gov-2026-06-20T200720.png
 security:
 - kind: authentication
-  name: Uspto Gov Authentication
+  name: USPTO Authentication
   slug: uspto-gov-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Uspto Gov Domain Security
+  name: USPTO Domain Security
   slug: uspto-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: uspto-gov

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -90,6 +94,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aavantgardebio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/aavantgardebio/privacy/aavantgardebio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aavantgardebio-privacy-policy.yml
 coverage:
   checked: '2026-09-05'
   detail: AAVantgarde Bio is a clinical-stage gene therapy company whose product is an investigational AAV vector, not software — the corporate site has no developer section at all (nav is About / Innovation / Clinical Trials / For Patients / News / Careers / Contact), api., developer., docs., status. and trust. subdomains are all NXDOMAIN, there is no GitHub organization, and the only machine-readable documents the site serves are the OpenID discovery and JWKS files its Umbraco CMS emits for website-member sign-in.
@@ -120,13 +129,24 @@ network: true
 overview: 'AAVantgarde Bio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Gene Therapy, Life Sciences, and Pharmaceuticals.
 
 
-  AAVantgarde Bio''s developer surface includes engineering blog and 10 more developer resources.'
-random_paper: 0
+  AAVantgarde Bio''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 12.1
+      score: 21.1
+      weight: 0.15
+    base: 13.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.42
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,12 +154,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 55.4
-    operational_transparency: 10.5
+    discoverability: 66.1
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -148,7 +168,7 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 13.0
+  previous_composite: 14.4
   provenance:
     conformance: first-party
   regulatory:
@@ -157,8 +177,8 @@ score:
     regime: Health
     regime_id: health
     score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,11 +187,11 @@ score:
 screenshot: https://apis.io/screenshots/aavantgardebio/aavantgardebio-2026-10-11T092354.png
 security:
 - kind: domain-security
-  name: Aavantgardebio Domain Security
+  name: AAVantgarde Bio Domain Security
   slug: aavantgardebio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aavantgardebio Vulnerability Disclosure
+  name: AAVantgarde Bio Vulnerability Disclosure
   slug: aavantgardebio-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: aavantgardebio

@@ -17,22 +17,26 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-native
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Battle Net Agentic Access
+  name: Battle.net Agentic Access
   operation_count: 7
   slug: battle-net-agentic-access
   summary_line: 7 operations
@@ -78,24 +83,53 @@ apis:
   name: Battle.net OAuth API
   slug: battle-net-oauth
 - baseURL: https://us.api.blizzard.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Hearthstone card back collections
   name: Battle.net Card Backs API
+  phrasing_intents:
+  - id: searchCardBacks
+    intent: Search Hearthstone card backs
+    question: Which Hearthstone card backs exist in a given category?
+  - id: getCardBack
+    intent: Get a Hearthstone card back
+    question: What does a specific Hearthstone card back look like?
+  phrasing_ops: 2
   slug: battle-net-card-backs-api
 - baseURL: https://us.api.blizzard.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Hearthstone card search and lookup
   name: Battle.net Cards API
+  phrasing_intents:
+  - id: searchCards
+    intent: Search Hearthstone cards
+    question: How do I find all the 1-mana cards in a set?
+  - id: getCard
+    intent: Get a Hearthstone card
+    question: How do I look up a single card by its slug?
+  phrasing_ops: 2
   slug: battle-net-cards-api
 - baseURL: https://us.api.blizzard.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Hearthstone deck lookup
   name: Battle.net Decks API
+  phrasing_intents:
+  - id: getDeck
+    intent: Look up a Hearthstone deck by its code
+    question: How do I see the cards in a deck I copied a code for?
+  phrasing_ops: 1
   slug: battle-net-decks-api
 - baseURL: https://us.api.blizzard.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: Hearthstone metadata including sets, classes, types, and keywords
   name: Battle.net Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get Hearthstone card metadata categories
+    question: Which card sets, rarities and classes exist in Hearthstone?
+  - id: getMetadataType
+    intent: Get one Hearthstone metadata type
+    question: What races and minion types are in Hearthstone?
+  phrasing_ops: 2
   slug: battle-net-metadata-api
 artifact_total: 93
 collections:
@@ -124,6 +158,26 @@ collections:
   name: Battle.net Hearthstone Game Data Card Backs Metadata API
   slug: open-battle-net-metadata-api
 common:
+- group: other
+  href: https://artifacts.apis.io/battle-net/capabilities/battle-net-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/battle-net-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/battle-net/conventions/battle-net-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/battle-net-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/battle-net/lifecycle/battle-net-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/battle-net-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/battle-net/well-known/battle-net-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/battle-net-well-known.yml
 - group: operate
   href: https://artifacts.apis.io/battle-net/rate-limits/battle-net-rate-limits.yml
   title: ''
@@ -292,25 +346,25 @@ created: '2025-03-01'
 description: Battle.net is Blizzard Entertainment's online gaming platform and developer API ecosystem. It provides game data and player profile APIs for World of Warcraft, Diablo III, Hearthstone, and StarCraft II via OAuth 2.0-secured REST endpoints, enabling developers to build applications that access character data, game statistics, leaderboards, card collections, and auction house data.
 examples:
 - key_count: 6
-  name: Battle Net Getcard Example
+  name: Battle.net Getcard Example
   slug: battle-net-getcard-example
 - key_count: 6
-  name: Battle Net Getcardback Example
+  name: Battle.net Getcardback Example
   slug: battle-net-getcardback-example
 - key_count: 6
-  name: Battle Net Getdeck Example
+  name: Battle.net Getdeck Example
   slug: battle-net-getdeck-example
 - key_count: 6
-  name: Battle Net Getmetadata Example
+  name: Battle.net Getmetadata Example
   slug: battle-net-getmetadata-example
 - key_count: 6
-  name: Battle Net Getmetadatatype Example
+  name: Battle.net Getmetadatatype Example
   slug: battle-net-getmetadatatype-example
 - key_count: 6
-  name: Battle Net Searchcardbacks Example
+  name: Battle.net Searchcardbacks Example
   slug: battle-net-searchcardbacks-example
 - key_count: 6
-  name: Battle Net Searchcards Example
+  name: Battle.net Searchcards Example
   slug: battle-net-searchcards-example
 - key_count: 6
   name: Hearthstone Game Data Card Back Example
@@ -356,7 +410,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Battle Net Finops
+  name: Battle.net Finops
   primary_unit: request
   service_category: Gaming / Developer APIs
   slug: battle-net-finops
@@ -431,7 +485,7 @@ json_schemas:
   property_count: 7
   slug: hearthstone-game-data-metadata
 json_structures:
-- name: Battle Net Structure
+- name: Battle.net Structure
   property_count: 0
   slug: battle-net-structure
 - name: Hearthstone Game Data Card Back Search Response Structure
@@ -484,15 +538,15 @@ overview: 'Battle.net is listed with 12 APIs on the [APIs.io](https://apis.io/) 
   The Battle.net catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Battle.net''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, code examples, and 30 more developer resources.'
+  Battle.net''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, code examples, and 34 more developer resources.'
 plans:
-- name: Battle Net Plans Pricing
+- name: Battle.net Plans Pricing
   plan_count: 1
   slug: battle-net-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Battle Net Rate Limits
+  name: Battle.net Rate Limits
   slug: battle-net-rate-limits
 rules:
 - authorship: generated
@@ -531,29 +585,40 @@ rules:
     warn: 21
   slug: battle-net-spectral-rules
 scopes:
-- name: Battle Net Scopes
+- name: Battle.net Scopes
   scope_count: 4
   slug: battle-net-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: thin
-  composite: 32.4
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 31.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.6
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 81.0
+    artifact_dirs: 32
+    catalog_earned: 86.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 31.8
-    contract_quality: 30.6
+    contract_quality: 34.8
     developer_ergonomics: 22.6
-    discoverability: 62.5
-    operational_transparency: 34.2
-  previous_composite: 28.4
+    discoverability: 71.4
+    operational_transparency: 33.3
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -568,9 +633,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -579,11 +644,11 @@ score:
 screenshot: https://apis.io/screenshots/battle-net/battle-net-2026-06-20T173043.png
 security:
 - kind: authentication
-  name: Battle Net Authentication
+  name: Battle.net Authentication
   slug: battle-net-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Battle Net Domain Security
+  name: Battle.net Domain Security
   slug: battle-net-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: battle-net

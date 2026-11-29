@@ -15,37 +15,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 40.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Sap Api Management Agentic Access
+  name: SAP API Management Agentic Access
   operation_count: 18
   slug: sap-api-management-agentic-access
   summary_line: 18 operations · 10 acting
@@ -121,6 +126,91 @@ collections:
   name: SAP API Management API Portal API
   slug: open-sap-api-management-portal
 common:
+- group: design
+  href: https://artifacts.apis.io/sap-api-management/rules/sap-api-management-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-api-management-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-api-management/rules/sap-api-management-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-api-management-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-api-management/data-model/sap-api-management-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-api-management-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/security/sap-api-management-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-api-management-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-api-management/conformance/sap-api-management-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-api-management-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-api-management/llms/sap-api-management-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-api-management-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-api-management/a2a/sap-api-management-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-api-management-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-partners-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-partners-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-partner-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-partner-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-developers-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-developer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-api-management-developer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-api-management/well-known/sap-api-management-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-api-management-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-api-management/hosts/sap-api-management-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-api-management-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sap-api-management/vendors/sap-api-management-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-api-management-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/sap-api-management/plans/sap-api-management-plans-pricing.yml
   title: ''
@@ -204,10 +294,6 @@ common:
   url: https://community.sap.com/topics/api-management
 - group: operate
   title: ''
-  type: Support
-  url: https://support.sap.com/en/product/support-by-product/73554900100700002381.html
-- group: operate
-  title: ''
   type: StatusPage
   url: https://www.sap.com/about/trust-center/cloud-service-status.html
 - group: build
@@ -226,10 +312,6 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.sap.com/about/legal/privacy.html
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@SAPTechnology
 - group: operate
   title: ''
   type: StackOverflow
@@ -249,19 +331,34 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/sap-api-management-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/sap-api-management/privacy/sap-api-management-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-api-management-privacy-policy.yml
+coverage:
+  checked: '2026-11-25'
+  detail: The Business Accelerator Hub (api.sap.com) that publishes the APIMgmt contracts serves only a 793-byte JavaScript shell to every path, including its spec download, so no provider-hosted contract could be fetched beyond the tenant-templated specs already in the repo.
+  evidence:
+  - status: 200
+    url: https://api.sap.com/api/APIMgmt/overview
+  - status: 200
+    url: https://help.sap.com/llms.txt
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-03-16'
 description: SAP API Management is an API platform that enables organizations to design, import, publish, secure, and monitor APIs. It provides a self-service developer portal (API Business Hub Enterprise), OpenAPI-based API design tools, policy management, and access to the SAP Business Accelerator Hub for discovering and consuming SAP and partner APIs.
 examples:
 - key_count: 2
-  name: Sap Api Management Create Api Product Example
+  name: SAP API Management Create Api Product Example
   slug: sap-api-management-create-api-product-example
 - key_count: 2
-  name: Sap Api Management List Api Proxies Example
+  name: SAP API Management List Api Proxies Example
   slug: sap-api-management-list-api-proxies-example
 finops:
 - has_sources: true
   method: generated
-  name: Sap Api Management Finops
+  name: SAP API Management Finops
   primary_unit: ''
   service_category: API Management
   slug: sap-api-management-finops
@@ -275,7 +372,7 @@ json_schemas:
   property_count: 9
   slug: sap-api-management-api-proxy
 json_structures:
-- name: Sap Api Management Api Proxy Structure
+- name: SAP API Management Api Proxy Structure
   property_count: 0
   slug: sap-api-management-api-proxy-structure
 jsonld:
@@ -288,21 +385,21 @@ modified: '2026-08-21'
 name: SAP API Management
 nav: Providers
 network: true
-overview: 'SAP API Management publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Products API, API Providers API, API Proxies API, and 5 more. Tagged areas include API Management, Developer Portal, Developer Tools, Enterprise, and SAP.
+overview: 'SAP API Management publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Products API, API Providers API, API Proxies API, and 5 more. Tagged areas include API Management, Developer Portal, Developer Tools, Enterprise, and SAP.
 
 
   The SAP API Management catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SAP API Management''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, YouTube channel, and 22 more developer resources.'
+  SAP API Management''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, Stack Overflow tag, and 39 more developer resources.'
 plans:
-- name: Sap Api Management Plans Pricing
+- name: SAP API Management Plans Pricing
   plan_count: 1
   slug: sap-api-management-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Sap Api Management Rate Limits
+  name: SAP API Management Rate Limits
   slug: sap-api-management-rate-limits
 rules:
 - authorship: generated
@@ -328,44 +425,63 @@ rules:
     warn: 3
   slug: sap-api-management-rules
 scopes:
-- name: Sap Api Management Scopes
+- name: SAP API Management Scopes
   scope_count: 1
   slug: sap-api-management-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 39.9
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.54
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 60.8
+    artifact_dirs: 35
+    catalog_earned: 57.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
+    catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 23.5
-    contract_quality: 56.3
-    developer_ergonomics: 22.6
-    discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 39.9
+    access_clarity: 25.5
+    contract_governance: 18.2
+    contract_quality: 61.3
+    developer_ergonomics: 20.2
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 5
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -373,15 +489,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-api-management/sap-api-management-2026-06-20T193414.png
 security:
 - kind: authentication
-  name: Sap Api Management Authentication
+  name: SAP API Management Authentication
   slug: sap-api-management-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Sap Api Management Domain Security
+  name: SAP API Management Domain Security
   slug: sap-api-management-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Api Management Vulnerability Disclosure
+  name: SAP API Management Vulnerability Disclosure
   slug: sap-api-management-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-api-management

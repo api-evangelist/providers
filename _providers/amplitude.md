@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.7
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 35
+- acting_count: 40
   human_in_the_loop: 0
   name: Amplitude Agentic Access
-  operation_count: 73
+  operation_count: 102
   slug: amplitude-agentic-access
-  summary_line: 73 operations · 35 acting
+  summary_line: 102 operations · 40 acting
 api_count: 11
 apis:
 - description: The Amplitude Batch Event Upload API is optimized for high-volume server-side event ingestion. It accepts batches of events up to 20MB per request and is designed for use cases where data volume may e
@@ -74,147 +78,500 @@ apis:
   baseurl_source: declared
   description: Chart annotation management operations
   name: Amplitude Annotations API
+  phrasing_intents:
+  - id: listAnnotations
+    intent: List chart annotations
+    question: What annotations exist on charts in my Amplitude project?
+  - id: createAnnotation
+    intent: Add an annotation to a chart
+    question: How do I mark a product release on a timeline chart?
+  - id: getAnnotation
+    intent: Get a chart annotation
+    question: How do I read one annotation by its ID?
+  - id: updateAnnotation
+    intent: Update a chart annotation
+    question: Can I change the label on an existing annotation?
+  - id: deleteAnnotation
+    intent: Delete a chart annotation
+    question: How do I remove an annotation from a chart?
+  phrasing_ops: 5
   slug: amplitude-annotations-api
-- baseURL: https://api2.amplitude.com
-  baseurl_source: declared
-  description: Cohort management and export operations
-  name: Amplitude Cohorts API
-  slug: amplitude-cohorts-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Data subject access request operations
   name: Amplitude Data Access API
+  phrasing_intents:
+  - id: createDsarRequest
+    intent: Request all data held about a user
+    question: How do I get every record Amplitude holds about a specific person?
+  - id: getDsarRequestStatus
+    intent: Check a data subject access request
+    question: Has my data request finished processing?
+  phrasing_ops: 2
   slug: amplitude-data-access-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: User data deletion request operations
   name: Amplitude Data Deletion API
+  phrasing_intents:
+  - id: createDeletionRequest
+    intent: Request deletion of user data
+    question: Can I delete all event data and user properties for a user?
+  - id: listDeletionRequests
+    intent: List user data deletion requests
+    question: Which user data deletion requests have been submitted and are they done?
+  phrasing_ops: 2
   slug: amplitude-data-deletion-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Deployment management operations
   name: Amplitude Deployments API
+  phrasing_intents:
+  - id: listDeployments
+    intent: List flag and experiment deployments
+    question: Which environments or platforms can I assign feature flags to?
+  - id: getDeployment
+    intent: Get a flag deployment
+    question: What does a specific deployment contain?
+  phrasing_ops: 2
   slug: amplitude-deployments-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Remote flag and experiment evaluation operations
   name: Amplitude Evaluation API
+  phrasing_intents:
+  - id: evaluateVariants
+    intent: Evaluate a user against experiments and flags (POST)
+    question: How do I remotely evaluate which experiment variant a user gets?
+  - id: evaluateVariantsGet
+    intent: Evaluate a user against experiments and flags (GET)
+    question: How do I check which experiment variant a user is assigned to using a GET request?
+  phrasing_ops: 2
   slug: amplitude-evaluation-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Operations for managing event categories
   name: Amplitude Event Categories API
+  phrasing_intents:
+  - id: listEventCategories
+    intent: List event categories
+    question: What event categories are defined in my Amplitude project?
+  - id: createEventCategory
+    intent: Create an event category
+    question: How do I create a new category to group similar event types?
+  - id: getEventCategory
+    intent: Get an event category
+    question: What is the name of a specific event category?
+  - id: updateEventCategory
+    intent: Rename an event category
+    question: How do I rename an existing event category?
+  - id: deleteEventCategory
+    intent: Delete an event category
+    question: How do I delete an event category?
+  phrasing_ops: 5
   slug: amplitude-event-categories-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Event listing operations
   name: Amplitude Event List API
+  phrasing_intents:
+  - id: listEventTypes
+    intent: List event types and their volumes
+    question: Which event types exist in my Amplitude project?
+  phrasing_ops: 1
   slug: amplitude-event-list-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Operations for managing event properties
   name: Amplitude Event Properties API
+  phrasing_intents:
+  - id: listEventProperties
+    intent: List event properties for an event type
+    question: What event properties are planned for a given event type?
+  - id: createEventProperty
+    intent: Add an event property to the tracking plan
+    question: How do I add a new property to an event type's tracking plan?
+  - id: getEventProperty
+    intent: Get an event property's metadata
+    question: What type and description does a particular event property have?
+  - id: updateEventProperty
+    intent: Update an event property's metadata
+    question: How do I rename an event property in the tracking plan?
+  - id: deleteEventProperty
+    intent: Delete an event property from the tracking plan
+    question: How do I remove a planned event property that has no data yet?
+  phrasing_ops: 5
   slug: amplitude-event-properties-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Event segmentation analysis operations
   name: Amplitude Event Segmentation API
+  phrasing_intents:
+  - id: getEventSegmentation
+    intent: Segment an event by time and property
+    question: How many unique users triggered a given event each day?
+  phrasing_ops: 1
   slug: amplitude-event-segmentation-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Operations for managing event types
   name: Amplitude Event Types API
+  phrasing_intents:
+  - id: listEventTypes
+    intent: List event types in the tracking plan
+    question: Which events are planned in my Amplitude tracking plan?
+  - id: createEventType
+    intent: Create an event type in the tracking plan
+    question: How do I add a new event type to the tracking plan before any data comes in?
+  - id: getEventType
+    intent: Get an event type
+    question: What category and description does a particular event type have?
+  - id: updateEventType
+    intent: Update an event type's metadata
+    question: How do I change the category or description of an existing event type?
+  - id: deleteEventType
+    intent: Delete an event type from the tracking plan
+    question: How do I remove a planned event type that never received data?
+  phrasing_ops: 5
   slug: amplitude-event-types-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Experiment management operations
   name: Amplitude Experiments API
+  phrasing_intents:
+  - id: listExperiments
+    intent: List experiments in the project
+    question: Which A/B tests are running in my project?
+  - id: createExperiment
+    intent: Create an A/B test experiment
+    question: How do I create a new A/B test with its own variants?
+  - id: getExperiment
+    intent: Get an experiment's configuration
+    question: What variants and targeting does a specific experiment have?
+  - id: updateExperiment
+    intent: Update an experiment's configuration
+    question: Can I rename an existing experiment or change its variants?
+  phrasing_ops: 4
   slug: amplitude-experiments-api
-- baseURL: https://api2.amplitude.com
-  baseurl_source: declared
-  description: Flag configuration retrieval for local evaluation
-  name: Amplitude Flags API
-  slug: amplitude-flags-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Funnel analysis operations
   name: Amplitude Funnel Analysis API
+  phrasing_intents:
+  - id: getFunnelAnalysis
+    intent: Get funnel drop-off and conversion rates
+    question: What percentage of users drop off between each step of my funnel?
+  phrasing_ops: 1
   slug: amplitude-funnel-analysis-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: SCIM group management operations
   name: Amplitude Groups API
+  phrasing_intents:
+  - id: listScimGroups
+    intent: List provisioned SCIM groups
+    question: Which groups have been provisioned in Amplitude for SCIM?
+  - id: createScimGroup
+    intent: Create a SCIM group
+    question: How do I provision a new group through SCIM?
+  - id: getScimGroup
+    intent: Get a SCIM group
+    question: What members belong to a provisioned SCIM group?
+  - id: updateScimGroup
+    intent: Patch a SCIM group
+    question: Can I add or remove members from a SCIM group?
+  - id: deleteScimGroup
+    intent: Delete a SCIM group
+    question: How do I remove a group provisioned through SCIM?
+  phrasing_ops: 5
   slug: amplitude-groups-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: User profile retrieval operations
   name: Amplitude Profiles API
+  phrasing_intents:
+  - id: getUserProfile
+    intent: Get a user's profile and recommendations
+    question: What user properties and computed properties does a user have?
+  phrasing_ops: 1
   slug: amplitude-profiles-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Retention analysis operations
   name: Amplitude Retention Analysis API
+  phrasing_intents:
+  - id: getRetentionAnalysis
+    intent: Get user retention for events
+    question: What percentage of users who started with an event came back on each day?
+  phrasing_ops: 1
   slug: amplitude-retention-analysis-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Revenue analysis operations
   name: Amplitude Revenue Analysis API
+  phrasing_intents:
+  - id: getRevenueLTV
+    intent: Get new-user revenue LTV over a date range
+    question: How much revenue do new users bring in over their lifetime?
+  phrasing_ops: 1
   slug: amplitude-revenue-analysis-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: User activity lookup operations
   name: Amplitude User Activity API
+  phrasing_intents:
+  - id: getUserActivity
+    intent: Get a user's most recent events
+    question: What events has a specific user triggered recently?
+  - id: searchUsers
+    intent: Find a user by ID
+    question: Can I look up a user by their Amplitude ID or device ID?
+  phrasing_ops: 2
   slug: amplitude-user-activity-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Operations for managing user properties
   name: Amplitude User Properties API
+  phrasing_intents:
+  - id: listUserProperties
+    intent: List user properties in the tracking plan
+    question: Which user properties are planned in my tracking plan?
+  - id: createUserProperty
+    intent: Create a user property in the tracking plan
+    question: How do I add a new user property to the tracking plan?
+  - id: getUserProperty
+    intent: Get a user property
+    question: What type and description does a particular user property have?
+  - id: updateUserProperty
+    intent: Update a user property's metadata
+    question: How do I rename a user property in the tracking plan?
+  - id: deleteUserProperty
+    intent: Delete a planned user property
+    question: How do I remove a user property from the tracking plan before any data arrives?
+  phrasing_ops: 5
   slug: amplitude-user-properties-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: SCIM user provisioning operations
   name: Amplitude Users API
+  phrasing_intents:
+  - id: listScimUsers
+    intent: List provisioned SCIM users
+    question: Which users have been provisioned into Amplitude through SCIM?
+  - id: createScimUser
+    intent: Provision a new SCIM user
+    question: How do I provision a new user into Amplitude through SCIM?
+  - id: getScimUser
+    intent: Get a provisioned SCIM user
+    question: What details are stored for one provisioned SCIM user?
+  - id: replaceScimUser
+    intent: Replace a provisioned SCIM user's attributes
+    question: How do I overwrite all attributes of a provisioned user?
+  - id: updateScimUser
+    intent: Patch a provisioned SCIM user
+    question: How do I activate or deactivate a provisioned user without replacing them?
+  - id: deleteScimUser
+    intent: Deactivate and remove a provisioned SCIM user
+    question: How do I offboard a user from Amplitude through SCIM?
+  phrasing_ops: 6
   slug: amplitude-users-api
 - baseURL: https://api2.amplitude.com
   baseurl_source: declared
   description: Flag and experiment version history operations
   name: Amplitude Versions API
+  phrasing_intents:
+  - id: listVersions
+    intent: List flag and experiment versions
+    question: What changes have been made to my flags and experiments over time?
+  phrasing_ops: 1
   slug: amplitude-versions-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
   description: 'Query behavioral data: segmentation, funnels, retention, sessions, revenue, and saved charts.'
   name: Amplitude Analytics API
+  phrasing_intents:
+  - id: listEvents
+    intent: List event types in the project
+    question: Which event types are active in my project?
+  - id: getEventSegmentation
+    intent: Compare two events over a date range
+    question: How do I compare the number of times two events happen each day?
+  - id: getFunnelAnalysis
+    intent: Analyze funnel conversion over time
+    question: What percentage of users who start a funnel actually complete it?
+  - id: getRetentionAnalysis
+    intent: Analyze retention between two events
+    question: What percentage of users who start an event return later?
+  - id: getUserCounts
+    intent: Get active and new user counts
+    question: How many new users did I get each day?
+  - id: getAverageSessionLength
+    intent: Get average session length
+    question: How long do users spend in a session on average?
+  - id: getSessionLengthDistribution
+    intent: Get session length distribution
+    question: What is the distribution of session lengths?
+  - id: getUserComposition
+    intent: Break down users by property
+    question: What share of my users are on each device type?
+  phrasing_ops: 13
   slug: amplitude-analytics-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
   description: Submit and retrieve asynchronous data subject access requests.
   name: Amplitude DSAR API
+  phrasing_intents:
+  - id: createDsarRequest
+    intent: Request a user's data for a DSAR
+    question: How do I request a data subject access request for a user?
+  - id: getDsarRequestStatus
+    intent: Check a DSAR request
+    question: Has my data subject access request finished?
+  - id: downloadDsarOutput
+    intent: Download DSAR results
+    question: How do I download the events a DSAR returned?
+  phrasing_ops: 3
   slug: amplitude-dsar-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
   description: Bulk export raw event data.
   name: Amplitude Export API
+  phrasing_intents:
+  - id: exportEvents
+    intent: Export raw event data as a zip
+    question: Can I download raw events for a date range as a zip file?
+  phrasing_ops: 1
   slug: amplitude-export-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
   description: Send event data to Amplitude.
   name: Amplitude Ingestion API
+  phrasing_intents:
+  - id: uploadEvents
+    intent: Send events to Amplitude in real time
+    question: How do I send events to Amplitude from my server?
+  - id: uploadEventsBatch
+    intent: Upload large volumes of event data in a batch
+    question: Can I backfill historical event data into Amplitude?
+  phrasing_ops: 2
   slug: amplitude-ingestion-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
   description: Model Context Protocol endpoint. Preferred over the REST endpoints for conversational and agent access, because it carries per-user OAuth scopes rather than a project-wide key pair.
   name: Amplitude MCP API
+  phrasing_intents:
+  - id: callMcpServer
+    intent: Call the Model Context Protocol server
+    question: How do I call an MCP server over streamable HTTP?
+  phrasing_ops: 1
   slug: amplitude-mcp-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Agent-readable representations of amplitude.com pages. Public, unauthenticated, read-only.
   name: Amplitude Site content API
+  phrasing_intents:
+  - id: getPageMarkdown
+    intent: Get any page as Markdown
+    question: How do I get the main content of an amplitude.com page as Markdown?
+  - id: getLlmsTxt
+    intent: Get the llms.txt site index
+    question: Where is the llms.txt index of Amplitude pages for LLMs?
+  - id: getLlmsFullTxt
+    intent: Get the expanded site index for LLMs
+    question: Where can I get every page of the site as plain text for an LLM to index?
+  - id: getAiCatalog
+    intent: Get the agent resource discovery catalog
+    question: Which MCP servers, skills and APIs can an agent call?
+  - id: getOpenApiDocument
+    intent: Get the OpenAPI document
+    question: Where is the OpenAPI document for this API?
+  phrasing_ops: 5
   slug: amplitude-site-content-api
 - baseURL: https://amplitude.com
   baseurl_source: declared
   description: Read and manage tracking plan events and properties.
   name: Amplitude Taxonomy API
+  phrasing_intents:
+  - id: listEventTypes
+    intent: List event types
+    question: What event types are defined in my Amplitude project?
+  - id: createEventType
+    intent: Create an event type
+    question: How do I add a new event type to my project?
+  - id: getEventType
+    intent: Get an event type
+    question: What category and description does a given event type have?
+  - id: updateEventType
+    intent: Update an event type
+    question: How do I change the category of an existing event type?
+  - id: deleteEventType
+    intent: Delete an event type
+    question: How do I remove an event type I no longer track?
+  - id: listEventProperties
+    intent: List event properties
+    question: What properties are tracked on a particular event type?
+  - id: createEventProperty
+    intent: Create an event property
+    question: How do I add a property to an event type?
+  - id: listUserProperties
+    intent: List user properties
+    question: What user properties are defined in my project?
+  phrasing_ops: 9
   slug: amplitude-taxonomy-api
+- baseURL: https://amplitude.com
+  baseurl_source: declared
+  description: Cohort management and export operations
+  name: Amplitude Cohorts API
+  phrasing_intents:
+  - id: listCohorts
+    intent: List behavioral cohorts
+    question: Which behavioral cohorts exist in my project?
+  - id: requestCohortExport
+    intent: Request a cohort export
+    question: How do I export a cohort's membership list?
+  - id: getCohortExportStatus
+    intent: Check a cohort export status
+    question: Has my cohort export finished?
+  - id: downloadCohortExport
+    intent: Download a cohort export file
+    question: How do I download the membership file from a completed cohort export?
+  - id: uploadCohort
+    intent: Upload a cohort from user IDs
+    question: How do I import a list of user IDs into a cohort?
+  - id: requestCohortExport
+    intent: Start an asynchronous cohort export
+    question: How do I kick off an export of everyone in an Amplitude cohort so I can sync it to my CRM?
+  - id: getCohortExportStatus
+    intent: Check if a cohort export job is done
+    question: Is my cohort export job still running or ready to download?
+  - id: downloadCohort
+    intent: Download a completed cohort export file
+    question: How long does a cohort export download link stay valid?
+  phrasing_ops: 8
+  slug: amplitude-cohorts-api
+- baseURL: https://api.lab.amplitude.com
+  baseurl_source: declared
+  description: Flag configuration retrieval for local evaluation
+  name: Amplitude Flags API
+  phrasing_intents:
+  - id: getFlags
+    intent: Download all flag configurations for local evaluation
+    question: How do I get every flag's variants and targeting rules to run local evaluation on the client?
+  - id: listFlags
+    intent: List all feature flags in the project
+    question: Which feature flags are defined in my project?
+  - id: createFlag
+    intent: Create a feature flag
+    question: How do I create a new feature flag with variants?
+  - id: getFlag
+    intent: Get a feature flag by ID
+    question: What variants and targeting does a specific flag have?
+  - id: updateFlag
+    intent: Update a feature flag
+    question: Can I turn a flag on or off?
+  phrasing_ops: 5
+  slug: amplitude-flags-api
 arazzos:
 - description: Create a chart annotation, read it back, update its details, and confirm it in the annotation list.
   name: Amplitude Chart Annotation Lifecycle
@@ -652,6 +1009,36 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/amplitude/builder-skills
+- group: commercial
+  href: https://artifacts.apis.io/amplitude/terms/amplitude-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amplitude-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amplitude/privacy/amplitude-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amplitude-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amplitude/compliance/amplitude-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amplitude-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amplitude/eligibility/amplitude-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amplitude-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amplitude/ai-preferences/amplitude-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amplitude-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amplitude/data-license/amplitude-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amplitude-data-license.yml
 description: Amplitude is a digital analytics platform that helps product teams understand user behavior, run experiments, and drive growth. It provides a suite of APIs for event ingestion, user management, cohort syncing, taxonomy governance, A/B testing, and data export. Amplitude is widely used by product, data, and engineering teams to build better digital experiences through data-driven insights.
 examples:
 - key_count: 9
@@ -1852,18 +2239,18 @@ modified: '2026-05-30'
 name: Amplitude
 nav: Providers
 network: true
-overview: 'Amplitude publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks and Cohort Sync, Annotations API, Cohorts API, and 32 more. Tagged areas include A/B Testing, Analytics, Experimentation, Feature Flags, and Product Analytics.
+overview: 'Amplitude publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Webhooks and Cohort Sync, Annotations API, Data Access API, and 32 more. Tagged areas include A/B Testing, Analytics, Experimentation, Feature Flags, and Product Analytics.
 
 
   The Amplitude catalog on APIs.io includes 1 event-driven AsyncAPI specification, 17 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Amplitude''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, academy / training, support, and 44 more developer resources.'
+  Amplitude''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, academy / training, support, and 50 more developer resources.'
 plans:
 - name: Amplitude Plans Pricing
   plan_count: 4
   slug: amplitude-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Amplitude Rate Limits
@@ -1906,35 +2293,58 @@ rules:
   slug: amplitude-spectral-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.47
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 39
     catalog_earned: 73.0
     catalog_earned_first_party: 12.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 71.7
+    contract_quality: 74.0
     developer_ergonomics: 64.8
-    discoverability: 65.0
-    operational_transparency: 36.8
+    discoverability: 71.7
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 52
+      marker_coverage: 1.9
+      total: 53
     mcp: first-party
   regulatory:
     applies: true
@@ -1942,8 +2352,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

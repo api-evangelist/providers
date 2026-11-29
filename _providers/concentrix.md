@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Headless flow-execution API for iX Hello Customer v2. Starts a stateful conversational session against an authored flow, sends user turns into it, reads accumulated session variables, and terminates t
@@ -48,7 +52,7 @@ apis:
 - description: Places outbound PSTN and SIP voice calls programmatically and runs an authored iX Hello flow on the call. Three result-delivery modes — synchronous (connection held to a 30 second gateway timeout), po
   name: iX Hello Customer v2 Outbound Calling API
   slug: ix-hello-customer-v2-outbound-calling-api
-artifact_total: 7
+artifact_total: 8
 asyncapis:
 - description: ''
   name: Concentrix Ix Hello Webhooks
@@ -197,8 +201,41 @@ common:
   title: ''
   type: Blog
   url: https://www.concentrix.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/concentrix/terms/concentrix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/concentrix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/concentrix/privacy/concentrix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/concentrix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/concentrix/eligibility/concentrix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/concentrix-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/concentrix/ai-preferences/concentrix-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/concentrix-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/concentrix/data-license/concentrix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/concentrix-data-license.yml
 created: '2026-03-21'
 description: 'Concentrix is a global technology and services company delivering customer experience management, digital transformation and technology consulting for roughly 2,000 brands. Its product line is the iX suite — iX Hello (customer- and employee-facing AI assistants), iX Hero (an agent desktop) and iX Hello Customer v2 (a flow-based conversational platform) — alongside Catalyst, its experience and engineering consultancy. iX Hello Customer v2 is the one genuinely callable surface: Concentrix publishes REST APIs on api.vnext.ixhello.com for headless flow execution, stateful conversational sessions and programmatic outbound PSTN/SIP calling, with signed webhook callbacks, documented at docs.ixhello.com. There is no OpenAPI, no SDK, no self-service signup and no published pricing — keys are issued per organization by the product team, so the API is real but sales-gated.'
+finops:
+- has_sources: true
+  method: derived
+  name: Concentrix Finops
+  primary_unit: ''
+  service_category: ''
+  slug: concentrix-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/concentrix.png
 layout: provider
 modified: '2026-09-05'
@@ -211,35 +248,46 @@ overview: 'Concentrix is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Concentrix catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Concentrix''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, engineering blog, and 25 more developer resources.'
+  Concentrix''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, engineering blog, and 30 more developer resources.'
 plans:
 - name: Concentrix Plans Pricing
   plan_count: 0
   slug: concentrix-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Concentrix Rate Limits
   slug: concentrix-rate-limits
 score:
   band: developing
-  composite: 40.2
+  composite: 42.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 42.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.43
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
-    discoverability: 74.1
-    operational_transparency: 26.3
-  previous_composite: 37.5
+    discoverability: 75.0
+    operational_transparency: 26.2
+  previous_composite: 42.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -248,9 +296,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

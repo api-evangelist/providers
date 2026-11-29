@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Databricks Asset Bundles API provides CLI-driven endpoints for initializing, validating, deploying, running, and destroying bundles of Databricks resources. Bundles define infrastructure and works
@@ -348,6 +352,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/databricks-asset-bundles-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/databricks-asset-bundles/terms/databricks-asset-bundles-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/databricks-asset-bundles-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/databricks-asset-bundles/eligibility/databricks-asset-bundles-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/databricks-asset-bundles-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/databricks-asset-bundles/ai-preferences/databricks-asset-bundles-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/databricks-asset-bundles-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/databricks-asset-bundles/data-license/databricks-asset-bundles-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/databricks-asset-bundles-data-license.yml
 created: '2024-01-01'
 description: Databricks Asset Bundles (DABs) provide an infrastructure-as-code approach to managing Databricks data and AI projects. Bundles enable version control, CI/CD, deployment, and management of Databricks resources such as jobs, pipelines, apps, schemas, experiments, and model serving endpoints across workspaces using the Databricks CLI. Databricks renamed the product to Declarative Automation Bundles on 2026-03-16; the DABs acronym, the databricks.yml configuration file and the `databricks bundle` command surface are unchanged. The contract is a first-party JSON Schema for databricks.yml published in the databricks/cli repository and readable at runtime with `databricks bundle schema` — there is no OpenAPI, because bundles are driven by the CLI rather than by an HTTP API of their own.
 finops:
@@ -386,12 +410,12 @@ overview: 'Databricks Asset Bundles is listed with 1 API on the [APIs.io](https:
   The Databricks Asset Bundles catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Databricks Asset Bundles'' developer surface includes developer portal, getting-started guide, documentation, authentication, FAQ, changelog, pricing, and 60 more developer resources.'
+  Databricks Asset Bundles'' developer surface includes developer portal, getting-started guide, documentation, authentication, FAQ, changelog, pricing, and 64 more developer resources.'
 plans:
 - name: Databricks Asset Bundles Plans Pricing
   plan_count: 4
   slug: databricks-asset-bundles-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 14
   name: Databricks Asset Bundles Rate Limits
@@ -427,9 +451,20 @@ scopes:
   summary_line: 9 scopes
 score:
   band: strong
-  composite: 65.0
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 61.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.8
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 80.4
     catalog_earned_first_party: 24.0
     catalog_gap: 34.6
@@ -437,18 +472,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 85.1
     contract_governance: 45.5
-    contract_quality: 13.9
+    contract_quality: 16.5
     developer_ergonomics: 85.7
-    discoverability: 68.3
-    operational_transparency: 84.2
+    discoverability: 78.3
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.0
+  previous_composite: 65.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -459,8 +494,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

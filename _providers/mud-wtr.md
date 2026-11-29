@@ -17,6 +17,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'Universal Commerce Protocol (UCP) shopping service, exposed over MCP at https://mudwtr.com/api/ucp/mcp. Server identifies itself as "universal-commerce" 0.1.0 speaking MCP protocol 2025-06-18 and UCP '
@@ -177,6 +182,26 @@ common:
   title: ''
   type: GraphQL
   url: graphql/mud-wtr-storefront.graphql
+- group: commercial
+  href: https://artifacts.apis.io/mud-wtr/terms/mud-wtr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mud-wtr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mud-wtr/privacy/mud-wtr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mud-wtr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mud-wtr/eligibility/mud-wtr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mud-wtr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mud-wtr/ai-preferences/mud-wtr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mud-wtr-ai-preferences.yml
 created: '2026-08-26'
 description: 'MUD\WTR is a certified-organic coffee alternative built on adaptogenic mushrooms and botanicals, sold direct-to-consumer from mudwtr.com. It publishes no traditional developer program, but its Shopify-hosted storefront exposes a substantial, entirely anonymous machine surface on its own domain: an agents.md/llms.txt agent contract, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, two live Model Context Protocol servers (a 13-tool UCP commerce server and a 5-tool Storefront MCP server), an anonymously introspectable Storefront GraphQL API, and the storefront JSON endpoints for products, collections and cart.'
 image: https://mudwtr.com/cdn/shop/files/mud-tin_1200x1200.jpg?v=1614300033
@@ -192,26 +217,37 @@ network: true
 overview: 'Mud\Wtr is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Retail, and Consumer Goods.
 
 
-  Mud\Wtr''s developer surface includes engineering blog, signup flow, authentication, and 22 more developer resources.'
+  Mud\Wtr''s developer surface includes engineering blog, signup flow, authentication, and 26 more developer resources.'
 plans:
-- name: Mud Wtr Plans Pricing
+- name: Mud\Wtr Plans Pricing
   plan_count: 0
   slug: mud-wtr-plans-pricing
-random_paper: 0
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Mud Wtr Rate Limits
+  name: Mud\Wtr Rate Limits
   slug: mud-wtr-rate-limits
 scopes:
-- name: Mud Wtr Scopes
+- name: Mud\Wtr Scopes
   scope_count: 4
   slug: mud-wtr-scopes
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 24.6
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.32
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -219,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 9.3
+    contract_quality: 10.7
     developer_ergonomics: 16.1
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 24.6
+  previous_composite: 25.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -235,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -246,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/mud-wtr/mud-wtr-2026-09-02T150657.png
 security:
 - kind: authentication
-  name: Mud Wtr Authentication
+  name: Mud\Wtr Authentication
   slug: mud-wtr-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Mud Wtr Domain Security
+  name: Mud\Wtr Domain Security
   slug: mud-wtr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

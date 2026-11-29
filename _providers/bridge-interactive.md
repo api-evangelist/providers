@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 4
   human_in_the_loop: 0
   name: Bridge Interactive Agentic Access
-  operation_count: 14
+  operation_count: 26
   slug: bridge-interactive-agentic-access
-  summary_line: 14 operations
+  summary_line: 26 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://api.bridgedataoutput.com/api/v2
@@ -76,8 +80,8 @@ apis:
   description: The RESO Web API API from Bridge Interactive — 7 operation(s) for reso web api.
   name: Bridge Interactive RESO Web API
   slug: bridge-interactive-reso-web-api-api
-- baseURL: https://api.bridgedataoutput.com/api/v2/OData
-  baseurl_source: declared
+- baseURL: https://api.bridgedataoutput.com/api/v2
+  baseurl_source: contract
   description: The Webhooks API from Bridge — 3 operation(s) for webhooks.
   name: Bridge Interactive Webhooks API
   slug: bridge-interactive-webhooks-api
@@ -234,7 +238,7 @@ modified: '2026-09-16'
 name: Bridge Interactive
 nav: Providers
 network: true
-overview: 'Bridge Interactive publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Listings API, Offices API, and 7 more. Tagged areas include Real Estate, MLS, RESO, Listings, and Property Data.
+overview: 'Bridge Interactive publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agents API, Listings API, Offices API, and 7 more. Tagged areas include Real Estate, MLS, RESO, Listings, and Property Data.
 
 
   The Bridge Interactive catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -245,7 +249,7 @@ plans:
 - name: Bridge Interactive Plans Pricing
   plan_count: 3
   slug: bridge-interactive-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Bridge Interactive Rate Limits
@@ -266,6 +270,23 @@ rules:
 score:
   band: thin
   composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.51
   coverage:
     artifact_dirs: 22
     catalog_earned: 65.0
@@ -275,12 +296,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 19.7
-    contract_quality: 59.9
+    contract_quality: 65.2
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 28.5
   provenance:
     agentic_access: derived
@@ -296,9 +323,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 33.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Management API for an Edgee organization: export AI Gateway usage and cost data as CSV or JSON, create/list/update/delete AI Gateway API keys, and configure custom BYOK provider keys. Bearer-token aut'
@@ -60,6 +64,7 @@ apis:
   slug: edgee-messages-api
 - baseURL: https://edgee.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Model management endpoints
   name: Edgee Models API
   slug: edgee-models-api
@@ -244,6 +249,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/edgee/terms/edgee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edgee-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edgee/privacy/edgee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edgee-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/edgee/compliance/edgee-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/edgee-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/edgee/eligibility/edgee-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edgee-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/edgee/ai-preferences/edgee-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/edgee-ai-preferences.yml
 created: '2026-08-17'
 description: Edgee is a French edge-native AI Gateway that sits between coding agents and LLM providers, intercepting, routing, compressing, metering and securing every request. Its OpenAI-compatible gateway API at edgee.io exposes chat completions, an Anthropic Messages endpoint, an OpenAI Responses endpoint, a model catalog of 230+ models across providers, token counting and a standalone compression endpoint, while a separate Console API at api.edgee.app handles organization management, gateway key management, BYOK provider keys and usage/cost export. A Rust CLI launches Claude Code, Codex, OpenCode, Cursor and VS Code Copilot through the gateway, and official TypeScript, Python, Go and Rust SDKs wrap the same surface. Edgee previously operated as an edge component runtime and data-collection platform at edgee.cloud; that documentation now redirects to the AI Gateway product at edgee.ai.
 finops:
@@ -264,18 +294,18 @@ modified: '2026-08-17'
 name: Edgee
 nav: Providers
 network: true
-overview: 'Edgee publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compress API, Messages API, Models API, and 4 more. Tagged areas include Company, Artificial Intelligence, LLM, AI Gateway, and Agents.
+overview: 'Edgee publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Compress API, Messages API, Models API, and 4 more. Tagged areas include Company, Artificial Intelligence, LLM, AI Gateway, and Agents.
 
 
   The Edgee catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Edgee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
+  Edgee''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Edgee Plans Pricing
   plan_count: 3
   slug: edgee-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Edgee Rate Limits
@@ -295,28 +325,45 @@ rules:
   slug: edgee-rules
 score:
   band: strong
-  composite: 63.0
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.76
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
-    contract_quality: 56.6
+    contract_quality: 62.1
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.6
+  previous_composite: 63.8
   provenance:
     conformance: derived
     contracts:
@@ -331,9 +378,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

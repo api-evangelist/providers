@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.timeswap.io
@@ -200,6 +204,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/timeswap/terms/timeswap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/timeswap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/timeswap/compliance/timeswap-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/timeswap-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/timeswap/eligibility/timeswap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/timeswap-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/timeswap/ai-preferences/timeswap-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/timeswap-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/timeswap/data-license/timeswap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/timeswap-data-license.yml
 created: '2026-07-17'
 description: Timeswap is a decentralized fixed-maturity lending and borrowing protocol built by Timeswap Labs. Its AMM lets lenders earn fixed interest, borrowers take non-liquidatable loans against any ERC-20 collateral, and liquidity providers act as the counterparty, across pools on multiple EVM chains. Alongside the on-chain V2 contracts, Timeswap runs a public backend API at api.timeswap.io serving pools, caps, tokens, and spot prices to its dApp, and publishes TypeScript SDK packages under the @timeswap-labs npm scope.
 image: https://avatars.githubusercontent.com/u/75018723?v=4
@@ -208,14 +237,14 @@ modified: '2026-10-06'
 name: Timeswap
 nav: Providers
 network: true
-overview: 'Timeswap publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including FastAPI API, Paulygon API, Pools API, and 2 more. Tagged areas include Company, Web3, DeFi, Lending, and Borrowing.
+overview: 'Timeswap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including FastAPI API, Paulygon API, Pools API, and 2 more. Tagged areas include Company, Web3, DeFi, Lending, and Borrowing.
 
 
   The Timeswap catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Timeswap''s developer surface includes engineering blog, documentation, support, authentication, and 21 more developer resources.'
-random_paper: 10
+  Timeswap''s developer surface includes engineering blog, documentation, support, authentication, and 26 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -231,9 +260,26 @@ rules:
   slug: timeswap-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 36.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.98
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -241,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 34.4
+    contract_quality: 37.5
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 33.5
+    operational_transparency: 4.8
+  previous_composite: 36.0
   provenance:
     conformance: first-party
     contracts:
@@ -262,9 +308,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

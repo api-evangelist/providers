@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.3
-  scored_at: '2026-11-06'
+  score: 49.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 66
   human_in_the_loop: 2
-  name: Recall Ai Agentic Access
+  name: Recall.ai Agentic Access
   operation_count: 111
   slug: recall-ai-agentic-access
   summary_line: 111 operations · 66 acting · 2 human-in-the-loop
@@ -149,7 +153,7 @@ apis:
   description: The zoom-oauth-credentials API from Recall.ai — 6 operation(s) for zoom-oauth-credentials.
   name: Recall.ai Zoom OAUTH Credentials API
   slug: recall-ai-zoom-oauth-credentials-api
-artifact_total: 36
+artifact_total: 89
 asyncapis:
 - description: ''
   name: Recall Ai Webhooks
@@ -324,18 +328,44 @@ common:
   title: ''
   type: BlogPosts
   url: blogs/blogs.json
+- group: commercial
+  href: https://artifacts.apis.io/recall-ai/terms/recall-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recall-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recall-ai/privacy/recall-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recall-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recall-ai/eligibility/recall-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recall-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/recall-ai/ai-preferences/recall-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/recall-ai-ai-preferences.yml
 created: '2026-06-12'
 description: Recall.ai provides meeting bot infrastructure through a REST API that enables developers to programmatically join Zoom, Microsoft Teams, Google Meet, Webex, Slack Huddles, and other video conferencing platforms. The API delivers real-time and asynchronous access to meeting recordings, AI-powered transcription, participant metadata, and structured meeting data. Developers can deploy bots that stream audio and video, trigger calendar-driven automations, and extract actionable insights from meetings at scale. Recall.ai supports multi-region deployments across US West, US East, EU, and Asia-Pacific, with per-second usage billing and no monthly platform fee.
 finops:
 - has_sources: true
   method: derived
-  name: Recall Ai Finops
+  name: Recall.ai Finops
   primary_unit: hour of recording
   service_category: ''
   slug: recall-ai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/recall-ai.png
 json_schemas:
+- name: AudioMixedArtifact
+  property_count: 7
+  slug: recall-ai-audio-mixed-artifact
+- name: AudioSeparateArtifact
+  property_count: 7
+  slug: recall-ai-audio-separate-artifact
 - name: BotGet
   property_count: 20
   slug: recall-ai-bot-get
@@ -351,9 +381,162 @@ json_schemas:
 - name: CalendarMeeting
   property_count: 26
   slug: recall-ai-calendar-meeting
+- name: DesktopSdkUploadRequest
+  property_count: 3
+  slug: recall-ai-desktop-sdk-upload-request
+- name: DesktopSdkUpload
+  property_count: 6
+  slug: recall-ai-desktop-sdk-upload
+- name: GoogleLoginGroupRequest
+  property_count: 2
+  slug: recall-ai-google-login-group-request
+- name: GoogleLoginGroup
+  property_count: 6
+  slug: recall-ai-google-login-group
+- name: GoogleLoginRequest
+  property_count: 6
+  slug: recall-ai-google-login-request
+- name: GoogleLogin
+  property_count: 9
+  slug: recall-ai-google-login
+- name: MeetingDirectConnectRequest
+  property_count: 4
+  slug: recall-ai-meeting-direct-connect-request
+- name: MeetingDirectConnect
+  property_count: 8
+  slug: recall-ai-meeting-direct-connect
+- name: MeetingMetadataArtifact
+  property_count: 6
+  slug: recall-ai-meeting-metadata-artifact
+- name: PaginatedAudioMixedArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-audio-mixed-artifact-list
+- name: PaginatedAudioSeparateArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-audio-separate-artifact-list
+- name: PaginatedDesktopSdkUploadList
+  property_count: 3
+  slug: recall-ai-paginated-desktop-sdk-upload-list
+- name: PaginatedGoogleLoginGroupList
+  property_count: 3
+  slug: recall-ai-paginated-google-login-group-list
+- name: PaginatedGoogleLoginList
+  property_count: 3
+  slug: recall-ai-paginated-google-login-list
+- name: PaginatedMeetingMetadataArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-meeting-metadata-artifact-list
+- name: PaginatedParticipantEventsArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-participant-events-artifact-list
+- name: PaginatedRealtimeEndpointList
+  property_count: 3
+  slug: recall-ai-paginated-realtime-endpoint-list
+- name: PaginatedRecordingList
+  property_count: 3
+  slug: recall-ai-paginated-recording-list
+- name: PaginatedTranscriptArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-transcript-artifact-list
+- name: PaginatedVideoMixedArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-video-mixed-artifact-list
+- name: PaginatedVideoSeparateArtifactList
+  property_count: 3
+  slug: recall-ai-paginated-video-separate-artifact-list
+- name: PaginatedZoomMeetingToCredentialList
+  property_count: 3
+  slug: recall-ai-paginated-zoom-meeting-to-credential-list
+- name: PaginatedZoomOAuthAppList
+  property_count: 3
+  slug: recall-ai-paginated-zoom-oauth-app-list
+- name: PaginatedZoomOAuthAppLogList
+  property_count: 3
+  slug: recall-ai-paginated-zoom-oauth-app-log-list
+- name: PaginatedZoomOAuthCredentialList
+  property_count: 3
+  slug: recall-ai-paginated-zoom-oauth-credential-list
+- name: PaginatedZoomOAuthCredentialLogList
+  property_count: 3
+  slug: recall-ai-paginated-zoom-oauth-credential-log-list
+- name: ParticipantEventsArtifact
+  property_count: 6
+  slug: recall-ai-participant-events-artifact
+- name: PatchedAudioMixedArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-audio-mixed-artifact-request
+- name: PatchedAudioSeparateArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-audio-separate-artifact-request
 - name: PatchedBotRequest
   property_count: 15
   slug: recall-ai-patched-bot-request
+- name: PatchedGoogleLoginGroupRequest
+  property_count: 2
+  slug: recall-ai-patched-google-login-group-request
+- name: PatchedGoogleLoginRequest
+  property_count: 6
+  slug: recall-ai-patched-google-login-request
+- name: PatchedMeetingMetadataArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-meeting-metadata-artifact-request
+- name: PatchedParticipantEventsArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-participant-events-artifact-request
+- name: PatchedRealtimeEndpointRequest
+  property_count: 1
+  slug: recall-ai-patched-realtime-endpoint-request
+- name: PatchedRecordingRequest
+  property_count: 1
+  slug: recall-ai-patched-recording-request
+- name: PatchedTranscriptArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-transcript-artifact-request
+- name: PatchedVideoMixedArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-video-mixed-artifact-request
+- name: PatchedVideoSeparateArtifactRequest
+  property_count: 1
+  slug: recall-ai-patched-video-separate-artifact-request
+- name: PatchedZoomOAuthAppPartialUpdateRequest
+  property_count: 2
+  slug: recall-ai-patched-zoom-oauth-app-partial-update-request
+- name: RealtimeEndpoint
+  property_count: 8
+  slug: recall-ai-realtime-endpoint
+- name: RecordingCreateTranscriptArtifactRequest
+  property_count: 3
+  slug: recall-ai-recording-create-transcript-artifact-request
+- name: Recording
+  property_count: 11
+  slug: recall-ai-recording
+- name: TranscriptArtifact
+  property_count: 8
+  slug: recall-ai-transcript-artifact
+- name: UsageResponse
+  property_count: 1
+  slug: recall-ai-usage-response
+- name: VideoMixedArtifact
+  property_count: 7
+  slug: recall-ai-video-mixed-artifact
+- name: VideoSeparateArtifact
+  property_count: 7
+  slug: recall-ai-video-separate-artifact
+- name: ZoomAccessToken
+  property_count: 2
+  slug: recall-ai-zoom-access-token
+- name: ZoomOAuthAppRequest
+  property_count: 4
+  slug: recall-ai-zoom-oauth-app-request
+- name: ZoomOAuthApp
+  property_count: 7
+  slug: recall-ai-zoom-oauth-app
+- name: ZoomOAuthCredentialRequest
+  property_count: 3
+  slug: recall-ai-zoom-oauth-credential-request
+- name: ZoomOAuthCredential
+  property_count: 8
+  slug: recall-ai-zoom-oauth-credential
 jsonld:
 - class_count: 7
   name: Recall Ai Context
@@ -368,21 +551,21 @@ modified: '2026-06-12'
 name: Recall.ai
 nav: Providers
 network: true
-overview: 'Recall.ai publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Mixed API, Audio Separate API, Billing API, and 17 more. Tagged areas include Meeting Bots, Recording, Transcription, Video Conferencing, and Zoom.
+overview: 'Recall.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Audio Mixed API, Audio Separate API, Billing API, and 17 more. Tagged areas include Meeting Bots, Recording, Transcription, Video Conferencing, and Zoom.
 
 
   The Recall.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Recall.ai''s developer surface includes authentication, documentation, engineering blog, pricing, and 32 more developer resources.'
+  Recall.ai''s developer surface includes authentication, documentation, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Recall Ai Plans Pricing
+- name: Recall.ai Plans Pricing
   plan_count: 4
   slug: recall-ai-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 7
-  name: Recall Ai Rate Limits
+  name: Recall.ai Rate Limits
   slug: recall-ai-rate-limits
 rules:
 - authorship: generated
@@ -399,23 +582,40 @@ rules:
   slug: recall-ai-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.71
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 80.9
     contract_governance: 22.0
     contract_quality: 76.3
     developer_ergonomics: 42.9
-    discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 57.5
+    discoverability: 85.0
+    operational_transparency: 33.3
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -430,9 +630,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -440,11 +640,11 @@ score:
 screenshot: https://apis.io/screenshots/recall-ai/recall-ai-2026-06-20T192655.png
 security:
 - kind: authentication
-  name: Recall Ai Authentication
+  name: Recall.ai Authentication
   slug: recall-ai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Recall Ai Domain Security
+  name: Recall.ai Domain Security
   slug: recall-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: recall-ai

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 42.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 50
   human_in_the_loop: 0
   name: Hifi Agentic Access
-  operation_count: 87
+  operation_count: 107
   slug: hifi-agentic-access
-  summary_line: 87 operations · 42 acting
-api_count: 2
+  summary_line: 107 operations · 50 acting
+api_count: 1
 apis:
 - baseURL: https://production.hifibridge.com
   baseurl_source: declared
@@ -260,10 +264,10 @@ common:
   type: Login
   url: https://app.hifi.com
 - group: docs
-  href: https://artifacts.apis.io/hifi/openapi/_original/hifi-openapi-original.json
+  href: https://artifacts.apis.io/hifi/openapi/_original/hifi-openapi.json
   title: ''
   type: OpenAPI
-  url: openapi/_original/hifi-openapi-original.json
+  url: openapi/_original/hifi-openapi.json
 - group: agent
   href: https://artifacts.apis.io/hifi/llms/hifi-llms.txt
   title: ''
@@ -334,6 +338,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/hifi/terms/hifi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hifi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hifi/privacy/hifi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hifi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hifi/eligibility/hifi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hifi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hifi/ai-preferences/hifi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hifi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hifi/data-license/hifi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hifi-data-license.yml
 created: '2026-07-17'
 description: Hifi is a stablecoin and money-movement infrastructure company that provides composable financial APIs for moving, converting, routing, and settling value across bank rails and stablecoins. The platform covers fiat on-ramps and off-ramps, crypto transfers, token swaps, cross-chain bridging, virtual accounts, wallets and custody, KYC and compliance onboarding, settlement rules and orchestration addresses, transfer approvals, and reporting. Hifi is registered as a Money Services Business and partners with Cross River Bank for regulated banking, letting developers build global payouts, treasury automation, escrow flows, and multi-chain settlement programmatically over a single REST API secured with bearer API keys.
 image: https://www.hifi.com/seo/hifi-opengraph.png
@@ -342,14 +371,14 @@ modified: '2026-07-19'
 name: Hifi
 nav: Providers
 network: true
-overview: 'Hifi publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Common API, Cross-Chain Bridge API, and 16 more. Tagged areas include Company, Stablecoins, Payments, Money Movement, and On-Ramp.
+overview: 'Hifi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, Common API, Cross-Chain Bridge API, and 16 more. Tagged areas include Company, Stablecoins, Payments, Money Movement, and On-Ramp.
 
 
   The Hifi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hifi''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 23 more developer resources.'
-random_paper: 8
+  Hifi''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 28 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -365,23 +394,46 @@ rules:
   slug: hifi-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.44
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 57.0
+    contract_quality: 59.1
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 50.3
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,9 +449,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -153,6 +157,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://bhanzu.com/terms-and-conditions
+- group: commercial
+  href: https://artifacts.apis.io/bhanzu/terms/bhanzu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bhanzu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bhanzu/privacy/bhanzu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bhanzu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bhanzu/eligibility/bhanzu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bhanzu-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bhanzu/data-license/bhanzu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bhanzu-data-license.yml
 created: '2026-09-28'
 description: Bhanzu provides online math education platforms offering personalized, AI‑enhanced learning experiences for students across K‑12. Founded by world‑record‑holding mental calculator Neelakantha Bhanu Prakash, the company delivers live interactive classes, practice tools, and a suite of AI assistants to make math engaging and accessible worldwide. With over 50,000 students served, 3 million teaching hours, and presence in 16 countries, Bhanzu aims to transform math fear into confidence through concept‑first teaching, growth‑mindset cultivation, and data‑driven insights.
 image: https://bhanzu.com/og-images/book-demo-og.webp
@@ -183,14 +207,14 @@ modified: '2026-09-28'
 name: Bhanzu
 nav: Providers
 network: true
-overview: 'Bhanzu publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: AI API and Content API. Tagged areas include Education, Math, E-Learning, Artificial Intelligence, and K-12.
+overview: 'Bhanzu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: AI API and Content API. Tagged areas include Education, Math, E-Learning, Artificial Intelligence, and K-12.
 
 
   The Bhanzu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bhanzu''s developer surface includes documentation, engineering blog, and 18 more developer resources.'
-random_paper: 0
+  Bhanzu''s developer surface includes documentation, engineering blog, and 22 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -206,23 +230,40 @@ rules:
   slug: bhanzu-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.63
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 6.0
+    contract_quality: 66.7
+    developer_ergonomics: 11.9
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 29.0
+  previous_composite: 32.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -237,9 +278,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

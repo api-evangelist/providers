@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Starknet full-node JSON-RPC API (OpenRPC), covering read methods (blocks, transactions, state, classes, events, fees), write methods (add invoke/declare/deploy-account transactions), trace methods
@@ -196,10 +200,21 @@ overview: 'Starkware is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
 
 
   Starkware''s developer surface includes documentation, API reference, getting-started guide, engineering blog, CLI, authentication, changelog, and 18 more developer resources.'
-random_paper: 20
+random_paper: 18
 score:
   band: thin
-  composite: 37.8
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 37.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.76
   coverage:
     artifact_dirs: 23
     catalog_earned: 40.0
@@ -214,8 +229,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 75.6
     discoverability: 76.7
-    operational_transparency: 34.2
-  previous_composite: 37.8
+    operational_transparency: 33.3
+  previous_composite: 36.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -225,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

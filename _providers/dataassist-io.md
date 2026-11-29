@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 41.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 1
-  name: Dataassist Io Agentic Access
-  operation_count: 147
+  name: DataAssist-IO Agentic Access
+  operation_count: 150
   slug: dataassist-io-agentic-access
-  summary_line: 147 operations · 64 acting · 1 human-in-the-loop
+  summary_line: 150 operations · 64 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.dataassist.io
@@ -173,7 +177,7 @@ apis:
   description: The .well Known API from DataAssist-IO — 1 operation(s) for .well known.
   name: DataAssist-IO .well Known API
   slug: dataassist-io-well-known-api
-artifact_total: 36
+artifact_total: 52
 common:
 - group: agent
   href: https://artifacts.apis.io/dataassist-io/agentic-access/dataassist-io-agentic-access.yml
@@ -288,26 +292,79 @@ coverage:
   state: gated
 created: '2026-11-04'
 description: DataAssist-IO helps businesses get plain‑English answers from their data instantly by connecting AI models like Claude and ChatGPT to databases via a secure, read‑only middle‑layer. It offers encrypted workspace file storage, audit‑logged queries, and a no‑code integration that lets users paste a single URL into an AI client to retrieve answers in seconds, eliminating manual ticketing and delays. The small team focuses on privacy, security, and direct founder support, ensuring AI can look but never touch the underlying data.
+finops:
+- has_sources: true
+  method: derived
+  name: DataAssist-IO Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dataassist-io-finops
+  template: false
 image: https://dataassist.io/wp-content/uploads/2026/06/DataAssist-IO-Logo-White-01-800x200-1.png
 json_schemas:
+- name: AddMembersRequest
+  property_count: 1
+  slug: dataassist-io-add-members-request
+- name: Body_login_password_auth_login_post
+  property_count: 6
+  slug: dataassist-io-body-login-password-auth-login-post
+- name: Body_login_request_code_auth_login_code_post
+  property_count: 5
+  slug: dataassist-io-body-login-request-code-auth-login-code-post
+- name: Body_login_verify_auth_login_verify_post
+  property_count: 3
+  slug: dataassist-io-body-login-verify-auth-login-verify-post
+- name: ChangePasswordRequest
+  property_count: 2
+  slug: dataassist-io-change-password-request
 - name: CheckoutResponse
   property_count: 7
   slug: dataassist-io-checkout-response
+- name: CodeRequest
+  property_count: 4
+  slug: dataassist-io-code-request
+- name: ContactRequest
+  property_count: 7
+  slug: dataassist-io-contact-request
 - name: CreatePromoCodeRequest
   property_count: 7
   slug: dataassist-io-create-promo-code-request
+- name: CreateTeamRequest
+  property_count: 1
+  slug: dataassist-io-create-team-request
 - name: CreateTypeRequest
   property_count: 9
   slug: dataassist-io-create-type-request
+- name: CreateUserRequest
+  property_count: 5
+  slug: dataassist-io-create-user-request
+- name: GrantTablesRequest
+  property_count: 1
+  slug: dataassist-io-grant-tables-request
+- name: PasswordLoginRequest
+  property_count: 5
+  slug: dataassist-io-password-login-request
 - name: PatchPromoCodeRequest
   property_count: 6
   slug: dataassist-io-patch-promo-code-request
 - name: SignupRequest
   property_count: 8
   slug: dataassist-io-signup-request
+- name: UpdateMeRequest
+  property_count: 1
+  slug: dataassist-io-update-me-request
+- name: UpdateTeamRequest
+  property_count: 1
+  slug: dataassist-io-update-team-request
 - name: UpdateTypeRequest
   property_count: 8
   slug: dataassist-io-update-type-request
+- name: UpdateUserRequest
+  property_count: 4
+  slug: dataassist-io-update-user-request
+- name: VerifyRequest
+  property_count: 2
+  slug: dataassist-io-verify-request
 jsonld:
 - class_count: 55
   name: Dataassist Io Context
@@ -318,7 +375,7 @@ modified: '2026-11-04'
 name: DataAssist-IO
 nav: Providers
 network: true
-overview: 'DataAssist-IO publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Audit API, Auth API, and 22 more. Tagged areas include Company, Artificial Intelligence, Data Integration, No-Code, and Security.
+overview: 'DataAssist-IO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Account API, Audit API, Auth API, and 22 more. Tagged areas include Company, Artificial Intelligence, Data Integration, No-Code, and Security.
 
 
   The DataAssist-IO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -326,10 +383,10 @@ overview: 'DataAssist-IO publishes 25 API contracts indexed on the [APIs.io](htt
 
   DataAssist-IO''s developer surface includes documentation, engineering blog, pricing, support, and 18 more developer resources.'
 plans:
-- name: Dataassist Io Plans Pricing
+- name: DataAssist-IO Plans Pricing
   plan_count: 4
   slug: dataassist-io-plans-pricing
-random_paper: 14
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 75
@@ -345,21 +402,46 @@ rules:
   slug: dataassist-io-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 74.8
+    artifact_dirs: 26
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 49.4
+    contract_quality: 57.0
     developer_ergonomics: 16.7
-    discoverability: 67.9
-    operational_transparency: 10.5
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -375,15 +457,15 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Dataassist Io Domain Security
+  name: DataAssist-IO Domain Security
   slug: dataassist-io-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: dataassist-io

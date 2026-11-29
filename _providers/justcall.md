@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 63
   human_in_the_loop: 0
-  name: Justcall Agentic Access
-  operation_count: 3
+  name: JustCall Agentic Access
+  operation_count: 210
   slug: justcall-agentic-access
-  summary_line: 3 operations · 2 acting
+  summary_line: 210 operations · 63 acting
 api_count: 1
 apis:
 - description: REST API for placing calls, sending SMS and MMS messages, managing contacts, phone numbers, users, and call dispositions in JustCall. Authentication uses an API key and API secret passed in the Author
@@ -223,14 +227,14 @@ modified: '2026-05-11'
 name: JustCall
 nav: Providers
 network: true
-overview: 'JustCall publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Contacts API, SMS API, and 15 more. Tagged areas include Voice, SMS, Cloud Phone, Contact Center, and Telephony.
+overview: 'JustCall publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Calls API, Contacts API, SMS API, and 15 more. Tagged areas include Voice, SMS, Cloud Phone, Contact Center, and Telephony.
 
 
   The JustCall catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   JustCall''s developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 8 more developer resources.'
-random_paper: 2
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -246,23 +250,40 @@ rules:
   slug: justcall-rules
 score:
   band: thin
-  composite: 39.1
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 37.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.43
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 51.8
+    contract_quality: 53.6
     developer_ergonomics: 45.2
     discoverability: 75.0
-    operational_transparency: 7.9
-  previous_composite: 38.0
+    operational_transparency: 7.1
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +297,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -286,15 +307,15 @@ score:
 screenshot: https://apis.io/screenshots/justcall/justcall-2026-06-20T183845.png
 security:
 - kind: authentication
-  name: Justcall Authentication
+  name: JustCall Authentication
   slug: justcall-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Justcall Domain Security
+  name: JustCall Domain Security
   slug: justcall-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Justcall Trust Center
+  name: JustCall Trust Center
   slug: justcall-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, CSA STAR
 slug: justcall

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Parcelone Agentic Access
+  name: ParcelOne Agentic Access
   operation_count: 21
   slug: parcelone-agentic-access
   summary_line: 21 operations · 4 acting
@@ -52,43 +56,122 @@ apis:
   baseurl_source: declared
   description: The closing API from ParcelOne — 4 operation(s) for closing.
   name: ParcelOne Closing API
+  phrasing_intents:
+  - id: getClosable
+    intent: Get shipments available for closing
+    question: Which shipments are ready to be closed for carrier closing?
+  - id: getClosedStamps
+    intent: Get carrier closing stamps
+    question: What closing stamps were issued for my shipments?
+  - id: reprintClosingList
+    intent: Reprint a closing list
+    question: Can I reprint a closing list as a PDF?
+  - id: closeShipments
+    intent: Close shipments and get closing lists
+    question: How do I close shipments for a carrier and get the closing lists?
+  phrasing_ops: 4
   slug: parcelone-closing-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The customer API from ParcelOne — 1 operation(s) for customer.
   name: ParcelOne Customer API
+  phrasing_intents:
+  - id: getCustomerStatus
+    intent: Get my customer status and default entities
+    question: Is my customer account active, blocked or annulled?
+  phrasing_ops: 1
   slug: parcelone-customer-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The customs API from ParcelOne — 3 operation(s) for customs.
   name: ParcelOne Customs API
+  phrasing_intents:
+  - id: reprintCustomsDocumentsForShipment
+    intent: Reprint a shipment's customs documents
+    question: How do I reprint the customs forms for a shipment?
+  - id: reprintCustomsDocumentsShipmentPackageID
+    intent: Reprint customs documents for one package
+    question: Can I reprint customs forms for a single package inside a shipment?
+  - id: registerCustomsData
+    intent: Register customs data for a shipment
+    question: How do I add customs details to a shipment after it's created?
+  phrasing_ops: 3
   slug: parcelone-customs-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The datetime API from ParcelOne — 1 operation(s) for datetime.
   name: ParcelOne Datetime API
+  phrasing_intents:
+  - id: getDateTime
+    intent: Get the server's current time
+    question: What is the current server time in UTC and CET?
+  phrasing_ops: 1
   slug: parcelone-datetime-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The mandator API from ParcelOne — 1 operation(s) for mandator.
   name: ParcelOne Mandator API
+  phrasing_intents:
+  - id: getmandatorStatus
+    intent: Get my mandator status and default entities
+    question: Is my mandator active, blocked or annulled?
+  phrasing_ops: 1
   slug: parcelone-mandator-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The mobilereturn API from ParcelOne — 1 operation(s) for mobilereturn.
   name: ParcelOne Mobilereturn API
+  phrasing_intents:
+  - id: getMobileReturnStatus
+    intent: Get mobile return status and last-mile carrier info
+    question: Which last-mile carrier delivered a mobile return?
+  phrasing_ops: 1
   slug: parcelone-mobilereturn-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The profile API from ParcelOne — 4 operation(s) for profile.
   name: ParcelOne Profile API
+  phrasing_intents:
+  - id: getAllCustomerProfiles
+    intent: Get a customer's shipping profiles
+    question: Which consigners, CEPs and products are available to my customer?
+  - id: getCEPSbyMandator
+    intent: List CEPs for a mandator
+    question: What CEPs can a particular mandator ship from?
+  - id: getProductsbyMandatorandCep
+    intent: List products a CEP can ship
+    question: Which products can a CEP ship for a given weight and dimensions?
+  - id: getProfileByMandatorByCepByProduct
+    intent: Get services for a product at a CEP
+    question: What services are offered for a specific product at a CEP?
+  phrasing_ops: 4
   slug: parcelone-profile-api
 - baseURL: https://sandbox.parcelone.io/shippingapi/v1
   baseurl_source: declared
   description: The shipment API from ParcelOne — 5 operation(s) for shipment.
   name: ParcelOne Shipment API
+  phrasing_intents:
+  - id: getShipmentStatus
+    intent: Get a shipment's status and last-mile carrier
+    question: Has my Parcel.One shipment been delivered yet?
+  - id: cancelShipment
+    intent: Cancel a shipment
+    question: Can I cancel a shipment that has already been processed?
+  - id: reprintShipmentLabel
+    intent: Reprint a shipment label
+    question: Can I reprint a shipping label for a shipment?
+  - id: reprintShipmentDocuments
+    intent: Reprint a shipment's documents
+    question: Can I reprint customs documents for a shipment?
+  - id: registerShipment
+    intent: Register a new shipment
+    question: How do I register a new parcel shipment with Parcel.One?
+  - id: getTrackings
+    intent: Get tracking data for a shipment
+    question: Where is my parcel right now?
+  phrasing_ops: 6
   slug: parcelone-shipment-api
-artifact_total: 25
+artifact_total: 26
 common:
 - group: other
   href: https://artifacts.apis.io/parcelone/capabilities/parcelone-capability-edges.yml
@@ -188,6 +271,16 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://sandbox.parcelone.io/apidoc/
+- group: commercial
+  href: https://artifacts.apis.io/parcelone/terms/parcelone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parcelone-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/parcelone/data-license/parcelone-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parcelone-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -211,6 +304,9 @@ json_schemas:
 - name: Profile
   property_count: 5
   slug: parcelone-profile
+- name: ResultSuccess
+  property_count: 6
+  slug: parcelone-result-success
 - name: ShipmentDocumentsResult
   property_count: 11
   slug: parcelone-shipment-documents-result
@@ -227,21 +323,21 @@ modified: '2026-10-28'
 name: ParcelOne
 nav: Providers
 network: true
-overview: 'ParcelOne publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Closing API, Customer API, Customs API, and 5 more. Tagged areas include Logistics, Shipping, E-Commerce, Fulfillment, and International.
+overview: 'ParcelOne publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Closing API, Customer API, Customs API, and 5 more. Tagged areas include Logistics, Shipping, E-Commerce, Fulfillment, and International.
 
 
   The ParcelOne catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ParcelOne''s developer surface includes authentication, documentation, API reference, support, engineering blog, and 16 more developer resources.'
+  ParcelOne''s developer surface includes authentication, documentation, API reference, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Parcelone Plans Pricing
+- name: ParcelOne Plans Pricing
   plan_count: 0
   slug: parcelone-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Parcelone Rate Limits
+  name: ParcelOne Rate Limits
   slug: parcelone-rate-limits
 rules:
 - authorship: generated
@@ -257,26 +353,43 @@ rules:
     warn: 1
   slug: parcelone-rules
 scopes:
-- name: Parcelone Scopes
+- name: ParcelOne Scopes
   scope_count: 0
   slug: parcelone-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.2
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.39
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 67.4
-    developer_ergonomics: 30.4
+    contract_quality: 73.4
+    developer_ergonomics: 47.0
     discoverability: 73.2
     operational_transparency: 0.0
   jurisdiction:
@@ -284,7 +397,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 39.9
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,9 +413,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -310,11 +423,11 @@ score:
 screenshot: https://apis.io/screenshots/parcelone/parcelone-2026-11-03T140939.png
 security:
 - kind: authentication
-  name: Parcelone Authentication
+  name: ParcelOne Authentication
   slug: parcelone-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Parcelone Domain Security
+  name: ParcelOne Domain Security
   slug: parcelone-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3

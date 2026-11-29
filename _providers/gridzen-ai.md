@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Gridzen Ai Agentic Access
+  name: gridzen-ai Agentic Access
   operation_count: 3
   slug: gridzen-ai-agentic-access
   summary_line: 3 operations · 1 acting
@@ -58,7 +62,7 @@ apis:
   description: The trust-decisions API from gridzen-ai — 2 operation(s) for trust-decisions.
   name: gridzen-ai Trust Decisions API
   slug: gridzen-ai-trust-decisions-api
-artifact_total: 12
+artifact_total: 13
 asyncapis:
 - description: ''
   name: Gridzen Ai Webhooks
@@ -171,8 +175,21 @@ common:
   title: ''
   type: Pricing
   url: https://gridzen.ai/pricing/
+- group: other
+  href: https://artifacts.apis.io/gridzen-ai/privacy/gridzen-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gridzen-ai-privacy-policy.yml
 created: '2026-10-30'
 description: GridZen AI is an emerging artificial intelligence platform focused on providing advanced grid optimization solutions for renewable energy management. The company leverages machine learning to predict energy demand, balance supply across distributed resources, and enhance grid stability for utilities and large-scale energy producers. Their services include real-time analytics, forecasting tools, and integration APIs that enable seamless data exchange between grid operators and AI-driven optimization engines. GridZen AI aims to accelerate the transition to sustainable energy by improving efficiency and reducing operational costs.
+finops:
+- has_sources: true
+  method: derived
+  name: gridzen-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: gridzen-ai-finops
+  template: true
 image: https://gridzen.ai/assets/og/og-default.png
 json_schemas:
 - name: DecisionRequest
@@ -194,18 +211,18 @@ modified: '2026-10-30'
 name: gridzen-ai
 nav: Providers
 network: true
-overview: 'gridzen-ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API and Trust Decisions API. Tagged areas include Company, Artificial Intelligence, Energy, Grid, and Optimization.
+overview: 'gridzen-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Health API and Trust Decisions API. Tagged areas include Company, Artificial Intelligence, Energy, Grid, and Optimization.
 
 
   The gridzen-ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  gridzen-ai''s developer surface includes CLI, authentication, sandbox, getting-started guide, API reference, documentation, pricing, and 16 more developer resources.'
+  gridzen-ai''s developer surface includes CLI, authentication, sandbox, getting-started guide, API reference, documentation, pricing, and 17 more developer resources.'
 plans:
-- name: Gridzen Ai Plans Pricing
+- name: gridzen-ai Plans Pricing
   plan_count: 8
   slug: gridzen-ai-plans-pricing
-random_paper: 18
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -221,23 +238,46 @@ rules:
   slug: gridzen-ai-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 13.2
+      score: 16.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.45
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 48.2
+    contract_quality: 61.0
+    developer_ergonomics: 54.8
+    discoverability: 73.2
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -252,22 +292,21 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 14.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/gridzen-ai/gridzen-ai-2026-11-03T133056.png
 security:
 - kind: authentication
-  name: Gridzen Ai Authentication
+  name: gridzen-ai Authentication
   slug: gridzen-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gridzen Ai Domain Security
+  name: gridzen-ai Domain Security
   slug: gridzen-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: gridzen-ai

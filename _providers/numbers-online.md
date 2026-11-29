@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.0
-  scored_at: '2026-11-06'
+  score: 50.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 35
   human_in_the_loop: 3
@@ -102,6 +106,7 @@ apis:
   slug: numbers-online-pbx-api
 - baseURL: https://numbers.online/api/v1/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: Signed, privacy-safe lookup receipts (Ed25519) — verifiable "checked as of T" evidence
   name: Numbers Online Receipts API
   slug: numbers-online-receipts-api
@@ -117,6 +122,7 @@ apis:
   slug: numbers-online-sbc-sip-api
 - baseURL: https://numbers.online/api/v1/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: Operational endpoints (health checks)
   name: Numbers Online System API
   slug: numbers-online-system-api
@@ -341,6 +347,31 @@ common:
   title: ''
   type: Support
   url: https://numbers.online/concierge
+- group: commercial
+  href: https://artifacts.apis.io/numbers-online/terms/numbers-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/numbers-online-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/numbers-online/privacy/numbers-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/numbers-online-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/numbers-online/eligibility/numbers-online-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/numbers-online-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/numbers-online/ai-preferences/numbers-online-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/numbers-online-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/numbers-online/data-license/numbers-online-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/numbers-online-data-license.yml
 created: '2026-09-19'
 description: 'Numbers Online is a phone-number trust and intelligence service operated by Evergrow Management Pte. Ltd. of Singapore. It runs a free public reverse phone lookup with a community-driven, advisory spam-risk score, paid number verification for people and businesses, and a B2B API keyed on a single E.164 primitive: parsing and validation, single and batch lookup (line type, range carrier, CNAM, STIR/SHAKEN verstat and a low-confidence spam signal), signed inbound caller intelligence with Ed25519 receipts, an outbound pre-call do-not-contact scrub and call-provenance enrollment, consent-first list scrubbing, a ClearIP-compatible SBC/SIP redirect decision, a multi-tenant MSP control plane, and a hosted read-only MCP server plus Vapi/Retell webhooks for AI voice agents. The 56-operation REST API is published as an OpenAPI 3.0.3 contract at /api/spec, with an llms.txt, an A2A agent card at /.well-known/agent-card.json, markdown mirrors of the docs, and a self-service free tier with
   no card.'
@@ -362,13 +393,13 @@ modified: '2026-09-19'
 name: Numbers Online
 nav: Providers
 network: true
-overview: 'Numbers Online publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Community reporting API, Inbound API, and 14 more. Tagged areas include Phone Intelligence, Caller ID, CNAM, Reverse Phone Lookup, and Spam Detection.
+overview: 'Numbers Online publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Community reporting API, Inbound API, and 14 more. Tagged areas include Phone Intelligence, Caller ID, CNAM, Reverse Phone Lookup, and Spam Detection.
 
 
   The Numbers Online catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Numbers Online''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, changelog, and 39 more developer resources.'
+  Numbers Online''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, changelog, and 44 more developer resources.'
 plans:
 - name: Numbers Online Plans Pricing
   plan_count: 5
@@ -376,7 +407,7 @@ plans:
 - name: Numbers Online Price Estimates
   plan_count: 0
   slug: numbers-online-price-estimates
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 11
   name: Numbers Online Rate Limits
@@ -395,24 +426,41 @@ rules:
     warn: 12
   slug: numbers-online-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 62.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.66
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 48.5
-    developer_ergonomics: 35.1
+    contract_quality: 53.2
+    developer_ergonomics: 56.5
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 63.6
+    operational_transparency: 54.8
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -428,10 +476,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

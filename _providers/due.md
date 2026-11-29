@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 39
   human_in_the_loop: 0
@@ -51,6 +55,7 @@ api_count: 1
 apis:
 - baseURL: https://api.due.network
   baseurl_source: declared
+  conformant_ops: 1
   description: The Account API from Due — 4 operation(s) for account.
   name: Due Account API
   slug: due-account-api
@@ -353,6 +358,11 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/due_network
+- group: other
+  href: https://artifacts.apis.io/due/privacy/due-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/due-privacy-policy.yml
 created: '2026-07-17'
 description: 'Due (Due Network, opendue.com) is a London-founded payments infrastructure company (backed by Speedinvest) that provides a single API for borderless money movement. Its platform bridges traditional banking rails with blockchain networks: cross-border transfers and fiat<->stablecoin on/off-ramps (USDC, EURC, USDT) across 80+ countries plus SWIFT in 150+, programmable virtual accounts for fund collection, a public FX rate engine, automated KYC/KYB onboarding, non-custodial MPC wallets (Vault), and signed webhooks. The REST API is documented on due.readme.io and served from api.due.network.'
 finops:
@@ -369,13 +379,13 @@ modified: '2026-07-18'
 name: Due
 nav: Providers
 network: true
-overview: 'Due publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Wallets API, Blockchain Transfers API, and 15 more. Tagged areas include Payments, Cross-Border Payments, Stablecoins, Fintech, and Virtual Accounts.
+overview: 'Due publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, Account Wallets API, Blockchain Transfers API, and 15 more. Tagged areas include Payments, Cross-Border Payments, Stablecoins, Fintech, and Virtual Accounts.
 
 
   The Due catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Due''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
+  Due''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
 plans:
 - name: Due Plans Pricing
   plan_count: 2
@@ -396,23 +406,40 @@ rules:
   slug: due-rules
 score:
   band: developing
-  composite: 52.2
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.86
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 54.7
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 48.3
+    operational_transparency: 7.1
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -428,9 +455,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

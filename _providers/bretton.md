@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -126,6 +130,31 @@ common:
   title: ''
   type: Support
   url: https://www.bretton.com/book-demo
+- group: commercial
+  href: https://artifacts.apis.io/bretton/terms/bretton-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bretton-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bretton/privacy/bretton-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bretton-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bretton/compliance/bretton-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bretton-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bretton/eligibility/bretton-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bretton-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bretton/ai-preferences/bretton-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bretton-ai-preferences.yml
 created: '2026-07-17'
 description: Bretton AI (formerly Greenlite AI) is a San Francisco fintech building AI-native operational infrastructure for financial institutions' back-office and financial-crime-compliance workflows. Its audit-ready AI agents automate AML alert investigation, KYC/CDD/EDD, sanctions screening, and transaction monitoring inside a bank's existing systems, replacing traditional BPO with agentic automation backed by QA/QC and full audit trails. The platform ships 30+ pre-built skills, 180+ data sources, a natural-language agent builder, and native connectors to core banking, document review, and compliance systems. Bretton is used by OCC-, FDIC-, and Federal Reserve-regulated banks and platforms including Robinhood, Mercury, Gusto, Lead Bank, and Coastal Community Bank, and raised a $75M Series B led by Sapphire Ventures (with Greylock, Thomson Reuters Ventures, and Canvas Ventures) in February 2026. The developer documentation portal is access-gated and there is no public API.
 image: https://cdn.prod.website-files.com/695ee158104b9c8342c9fd7e/6a440425431eff52b8bd9909_Open%20Graph.jpeg
@@ -141,13 +170,24 @@ network: true
 overview: 'Bretton is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, RegTech, Financial Crime Compliance, and AML.
 
 
-  Bretton''s developer surface includes documentation, engineering blog, signup flow, support, and 16 more developer resources.'
-random_paper: 22
+  Bretton''s developer surface includes documentation, engineering blog, signup flow, support, and 21 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 21.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.26
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -155,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 59.2
-    operational_transparency: 26.3
-  previous_composite: 22.8
+    discoverability: 60.0
+    operational_transparency: 23.8
+  previous_composite: 23.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -175,8 +215,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

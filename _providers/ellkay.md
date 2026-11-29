@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 0
-  name: Ellkay Agentic Access
+  name: ELLKAY Agentic Access
   operation_count: 233
   slug: ellkay-agentic-access
   summary_line: 233 operations · 114 acting
@@ -255,8 +259,13 @@ apis:
   description: The Medication Request API from ELLKAY — 2 operation(s) for medication request.
   name: ELLKAY Medication Request API
   slug: ellkay-medication-request-api
-artifact_total: 60
+artifact_total: 89
 common:
+- group: other
+  href: https://artifacts.apis.io/ellkay/capabilities/ellkay-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ellkay-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/ellkay/agentic-access/ellkay-agentic-access.yml
   title: ''
@@ -393,6 +402,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ellkay-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/ellkay/privacy/ellkay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ellkay-privacy-policy.yml
 created: '2026-07-17'
 description: 'ELLKAY is a healthcare data interoperability and data-management company that connects disparate health IT systems so clinical and financial data can move where it is needed. Its LKOpera, LKOrbit, and LKOasis product lines provide interface-engine integration, orders and results, payer data retrieval, network/lab connectivity, and data archiving/migration across 750+ EMR/PM systems, 400+ hospitals, 58k+ practices, and 725+ laboratories. For developers, ELLKAY exposes the LKCloud platform: a single-endpoint Interop API (proprietary LK* operations) and a full HL7 FHIR R4 RESTful API, both authenticated with OAuth 2.0 against the LKIdentity authorization server and routed with a SiteServiceKey.'
 image: https://cdn.prod.website-files.com/68470d9028f4a074323fde70/689b3ac60177b4bae93d407b_Asset%2028.png
@@ -421,6 +435,48 @@ json_schemas:
 - name: LKCloudConnect.Contracts.Bridge.GetGuarantorResult
   property_count: 30
   slug: ellkay-lkcloud-connect-contracts-bridge-get-guarantor-result
+- name: LKCloudConnect.Contracts.Charges.GetChargeStatusResult
+  property_count: 4
+  slug: ellkay-lkcloud-connect-contracts-charges-get-charge-status-result
+- name: LKCloudConnect.Contracts.Charges.SendChargeResult
+  property_count: 1
+  slug: ellkay-lkcloud-connect-contracts-charges-send-charge-result
+- name: LKCloudConnect.Contracts.Documents.DocumentType
+  property_count: 2
+  slug: ellkay-lkcloud-connect-contracts-documents-document-type
+- name: LKCloudConnect.Contracts.Documents.GetDocumentResult
+  property_count: 8
+  slug: ellkay-lkcloud-connect-contracts-documents-get-document-result
+- name: LKCloudConnect.Contracts.Documents.GetPatientDocumentResult
+  property_count: 1
+  slug: ellkay-lkcloud-connect-contracts-documents-get-patient-document-result
+- name: LKCloudConnect.Contracts.MasterLists.GetCodeSetResult
+  property_count: 9
+  slug: ellkay-lkcloud-connect-contracts-master-lists-get-code-set-result
+- name: LKCloudConnect.Contracts.MasterLists.GetSexualOrientationsResult
+  property_count: 1
+  slug: ellkay-lkcloud-connect-contracts-master-lists-get-sexual-orientations-result
+- name: LKCloudConnect.Contracts.MasterLists.SearchPractitionersResult
+  property_count: 18
+  slug: ellkay-lkcloud-connect-contracts-master-lists-search-practitioners-result
+- name: LKCloudConnect.Contracts.MasterLists.SearchResourcesResult
+  property_count: 18
+  slug: ellkay-lkcloud-connect-contracts-master-lists-search-resources-result
+- name: LKCloudConnect.Contracts.PatientBalance.GetBalanceResult
+  property_count: 1
+  slug: ellkay-lkcloud-connect-contracts-patient-balance-get-balance-result
+- name: LKCloudConnect.Contracts.PatientBalance.GetBillingAlertResult
+  property_count: 2
+  slug: ellkay-lkcloud-connect-contracts-patient-balance-get-billing-alert-result
+- name: LKCloudConnect.Contracts.PatientBalance.GetPatientCollectionBucketsResult
+  property_count: 3
+  slug: ellkay-lkcloud-connect-contracts-patient-balance-get-patient-collection-buckets-result
+- name: LKCloudConnect.Contracts.PatientBalance.NextSearchClaimsPagedResponse
+  property_count: 2
+  slug: ellkay-lkcloud-connect-contracts-patient-balance-next-search-claims-paged-response
+- name: LKCloudConnect.Contracts.PatientBalance.PatientBalanceSummaryResult
+  property_count: 9
+  slug: ellkay-lkcloud-connect-contracts-patient-balance-patient-balance-summary-result
 - name: LKCloudConnect.Contracts.PatientDataLink.GetDiagnosesResult
   property_count: 36
   slug: ellkay-lkcloud-connect-contracts-patient-data-link-get-diagnoses-result
@@ -433,6 +489,51 @@ json_schemas:
 - name: LKCloudConnect.Contracts.PatientDataLink.GetProceduresResult
   property_count: 43
   slug: ellkay-lkcloud-connect-contracts-patient-data-link-get-procedures-result
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKCharges.GetChargeStatusSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkcharges-get-charge-status-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKCharges.SendChargeSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkcharges-send-charge-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKDocuments.CreateDocumentSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkdocuments-create-document-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKDocuments.GetDocumentSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkdocuments-get-document-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKDocuments.GetPatientDocumentsSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkdocuments-get-patient-documents-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKMasterList.GetCollectionBucketsSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkmaster-list-get-collection-buckets-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.LKMasterList.GetSexualOrientationsSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-lkmaster-list-get-sexual-orientations-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.PatientBalance.BeginSearchClaimsSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-patient-balance-begin-search-claims-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.UpdatePatient.CreatePatientSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-update-patient-create-patient-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.UpdatePatient.CreateReferralSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-update-patient-create-referral-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.UpdatePatientSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-update-patient-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.UpdatePatient.UpdateAdvanceDirectiveSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-update-patient-update-advance-directive-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.UpdatePatient.UpdatePatientReportingDataSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-update-patient-update-patient-reporting-data-swagger-request
+- name: LKCloudConnect.Swagger.SwaggerRequests.UpdatePatient.UpdateReferralSwaggerRequest
+  property_count: 1
+  slug: ellkay-lkcloud-connect-swagger-swagger-requests-update-patient-update-referral-swagger-request
+- name: PatientEverything
+  property_count: 0
+  slug: ellkay-patient-everything
 jsonld:
 - class_count: 120
   name: Ellkay Context
@@ -443,17 +544,17 @@ modified: '2026-07-19'
 name: ELLKAY
 nav: Providers
 network: true
-overview: 'ELLKAY publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Appointment API, Binary API, and 39 more. Tagged areas include Company, Healthcare, Interoperability, FHIR, and HL7.
+overview: 'ELLKAY publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Account API, Appointment API, Binary API, and 39 more. Tagged areas include Company, Healthcare, Interoperability, FHIR, and HL7.
 
 
   The ELLKAY catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ELLKAY''s developer surface includes documentation, API reference, authentication, changelog, engineering blog, support, sandbox, and 22 more developer resources.'
+  ELLKAY''s developer surface includes documentation, API reference, authentication, changelog, engineering blog, support, sandbox, and 24 more developer resources.'
 random_paper: 18
 rate_limits:
 - limit_count: 1
-  name: Ellkay Rate Limits
+  name: ELLKAY Rate Limits
   slug: ellkay-rate-limits
 rules:
 - authorship: generated
@@ -470,23 +571,40 @@ rules:
   slug: ellkay-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.89
+      facet: regulatory
+      mean: 12.1
+      score: 18.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 48.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.3
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 35.6
-    contract_quality: 62.7
+    contract_quality: 68.3
     developer_ergonomics: 52.4
-    discoverability: 67.0
-    operational_transparency: 36.8
-  previous_composite: 45.3
+    discoverability: 75.0
+    operational_transparency: 33.3
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -501,9 +619,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -511,11 +629,11 @@ score:
 screenshot: https://apis.io/screenshots/ellkay/ellkay-2026-07-25T213153.png
 security:
 - kind: authentication
-  name: Ellkay Authentication
+  name: ELLKAY Authentication
   slug: ellkay-authentication
   summary_line: oauth2 · 3 schemes
 - kind: domain-security
-  name: Ellkay Domain Security
+  name: ELLKAY Domain Security
   slug: ellkay-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ellkay

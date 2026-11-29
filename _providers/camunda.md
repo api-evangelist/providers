@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -227,6 +231,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/camunda/camunda/blob/bb9c4b0c35d450622e77f151a814bf3c1c6a27e8/zeebe/gateway-protocol/.spectral.yaml
+- group: other
+  href: https://artifacts.apis.io/camunda/privacy/camunda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/camunda-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/camunda/terms/camunda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/camunda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/camunda/compliance/camunda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/camunda-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/camunda/eligibility/camunda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/camunda-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/camunda/data-license/camunda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/camunda-data-license.yml
 created: '2026-03-16'
 description: Camunda is a process orchestration platform that enables organizations to design, automate, and improve business processes using BPMN (Business Process Model and Notation). Camunda provides a complete solution for workflow automation, decision automation, and process monitoring.
 finops:
@@ -243,18 +272,18 @@ modified: '2026-05-19'
 name: Camunda
 nav: Providers
 network: true
-overview: 'Camunda publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster API, Decisions API, Deployments API, and 7 more. Tagged areas include BPMN, Business Process Management, Process Automation, Workflows, and Workflow Automation.
+overview: 'Camunda publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cluster API, Decisions API, Deployments API, and 7 more. Tagged areas include BPMN, Business Process Management, Process Automation, Workflows, and Workflow Automation.
 
 
   The Camunda catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Camunda''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 16 more developer resources.'
+  Camunda''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 21 more developer resources.'
 plans:
 - name: Camunda Plans Pricing
   plan_count: 3
   slug: camunda-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Camunda Rate Limits
@@ -274,9 +303,26 @@ rules:
   slug: camunda-camunda-spectral-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.46
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 62.0
     catalog_earned_first_party: 27.0
     catalog_gap: 53.0
@@ -284,13 +330,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 45.5
-    contract_quality: 45.9
-    developer_ergonomics: 47.6
+    contract_quality: 52.0
+    developer_ergonomics: 50.0
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 49.3
+    operational_transparency: 21.4
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     contracts:
@@ -304,8 +350,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.euw1.velaris.io
@@ -288,6 +292,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/velaris/terms/velaris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/velaris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/velaris/privacy/velaris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/velaris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/velaris/compliance/velaris-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/velaris-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/velaris/eligibility/velaris-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/velaris-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/velaris/data-license/velaris-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/velaris-data-license.yml
 created: '2026-07-17'
 description: Velaris is an AI-native Customer Success platform for mid-market and enterprise B2B SaaS teams, centralizing customer data, health scoring, churn and expansion signals, and lifecycle automation with AI agents and a Copilot workspace assistant. Its Public API (developers.velaris.io) exposes organizations, accounts, contacts, opportunities, risks, custom objects, activities, notes, tickets, tasks, users, surveys, currencies, and lifecycle stages over REST with user-scoped bearer tokens. Velaris is a Battery Ventures portfolio company.
 finops:
@@ -304,18 +333,18 @@ modified: '2026-07-21'
 name: Velaris
 nav: Providers
 network: true
-overview: 'Velaris publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Attribute Change Log API, Currencies API, and 11 more. Tagged areas include Customer Success, Artificial Intelligence, Software-as-a-Service, Customer Data, and CRM.
+overview: 'Velaris publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Activity API, Attribute Change Log API, Currencies API, and 11 more. Tagged areas include Customer Success, Artificial Intelligence, Software-as-a-Service, Customer Data, and CRM.
 
 
   The Velaris catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Velaris'' developer surface includes documentation, API reference, support, engineering blog, pricing, changelog, authentication, and 22 more developer resources.'
+  Velaris'' developer surface includes documentation, API reference, support, engineering blog, pricing, changelog, authentication, and 27 more developer resources.'
 plans:
 - name: Velaris Plans Pricing
   plan_count: 1
   slug: velaris-plans-pricing
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -331,9 +360,26 @@ rules:
   slug: velaris-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.95
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -341,13 +387,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 48.7
+    contract_quality: 53.0
     developer_ergonomics: 48.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 53.3
+    operational_transparency: 23.8
+  previous_composite: 54.0
   provenance:
     conformance: first-party
     contracts:
@@ -367,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

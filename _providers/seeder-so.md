@@ -1,0 +1,190 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 19.4
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.seeder.so/
+- group: operate
+  href: https://artifacts.apis.io/seeder-so/changelog/seeder-so-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/seeder-so-changelog.yml
+- group: agent
+  href: https://artifacts.apis.io/seeder-so/well-known/seeder-so-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/seeder-so-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/seeder-so/hosts/seeder-so-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/seeder-so-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/seeder-so/vendors/seeder-so-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/seeder-so-vendors.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://seeder.so/status
+- group: auth
+  title: ''
+  type: Security
+  url: https://seeder.so/security
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://seeder.so/changelog
+- group: auth
+  href: https://artifacts.apis.io/seeder-so/security/seeder-so-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/seeder-so-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://seeder.so/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://seeder.so/brief
+- group: company
+  title: ''
+  type: Blog
+  url: https://seeder.so/blog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://seeder.so/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://seeder.so/legal/privacy
+coverage:
+  checked: '2026-11-24'
+  detail: Provider documentation pages are HTML only and no OpenAPI, AsyncAPI, GraphQL, or other machine-readable contract was found.
+  evidence:
+  - status: 200
+    url: https://docs.seeder.so/api-platform
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-23'
+description: Seeder is a venture ecosystem platform that centralizes deal flow, applications, scoring, and decision-making for funds, accelerators, and ecosystem organisations. It provides a unified record for founders and investors, integrates with tools like Google Sheets, Airtable, Notion, and offers APIs for submissions, score changes, and stage moves, ensuring data privacy and streamlined pipeline management.
+image: https://seeder.so/opengraph-image?94486d8ed1ecfd22
+layout: provider
+modified: '2026-11-23'
+name: Seeder
+nav: Providers
+network: true
+overview: 'Seeder is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Venture, Platform, Deal Flow, Startups, and Investment.
+
+
+  Seeder''s developer surface includes documentation, changelog, getting-started guide, engineering blog, and 10 more developer resources.'
+random_paper: 19
+score:
+  band: emerging
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 17.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.61
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 23.8
+    discoverability: 48.2
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Seeder Domain Security
+  slug: seeder-so-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: seeder-so
+tags:
+- Venture
+- Platform
+- Deal Flow
+- Startups
+- Investment
+website: https://seeder.so/
+---

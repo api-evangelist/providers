@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -197,7 +201,7 @@ modified: '2026-07-19'
 name: Glio
 nav: Providers
 network: true
-overview: 'Glio publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Jobs API and LLM API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Media Generation, and Video Generation.
+overview: 'Glio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Jobs API and LLM API. Tagged areas include Company, Artificial Intelligence, Machine Learning, Media Generation, and Video Generation.
 
 
   The Glio catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -208,7 +212,7 @@ plans:
 - name: Glio Plans Pricing
   plan_count: 1
   slug: glio-plans-pricing
-random_paper: 19
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -224,23 +228,40 @@ rules:
   slug: glio-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 54.8
+    contract_quality: 61.9
     developer_ergonomics: 56.5
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 47.9
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -256,9 +277,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

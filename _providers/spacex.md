@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Spacex Agentic Access
+  name: SpaceX (Community API) Agentic Access
   operation_count: 43
   slug: spacex-agentic-access
   summary_line: 43 operations
@@ -361,49 +365,49 @@ description: Community-maintained, open-source REST and GraphQL API for SpaceX d
   with full MongoDB find()/options semantics. Authentication is only required for destructive (create/update/delete) admin routes; all read operations are public. This community project is not affiliated with, endorsed by, or officially connected to Space Exploration Technologies Corp.
 examples:
 - key_count: 9
-  name: Spacex Getcapsule Example
+  name: SpaceX (Community API) Getcapsule Example
   slug: spacex-getcapsule-example
 - key_count: 16
-  name: Spacex Getcompany Example
+  name: SpaceX (Community API) Getcompany Example
   slug: spacex-getcompany-example
 - key_count: 11
-  name: Spacex Getcore Example
+  name: SpaceX (Community API) Getcore Example
   slug: spacex-getcore-example
 - key_count: 7
-  name: Spacex Getcrewmember Example
+  name: SpaceX (Community API) Getcrewmember Example
   slug: spacex-getcrewmember-example
 - key_count: 23
-  name: Spacex Getdragon Example
+  name: SpaceX (Community API) Getdragon Example
   slug: spacex-getdragon-example
 - key_count: 6
-  name: Spacex Gethistoryevent Example
+  name: SpaceX (Community API) Gethistoryevent Example
   slug: spacex-gethistoryevent-example
 - key_count: 15
-  name: Spacex Getlandpad Example
+  name: SpaceX (Community API) Getlandpad Example
   slug: spacex-getlandpad-example
 - key_count: 27
-  name: Spacex Getlatestlaunch Example
+  name: SpaceX (Community API) Getlatestlaunch Example
   slug: spacex-getlatestlaunch-example
 - key_count: 15
-  name: Spacex Getlaunchpad Example
+  name: SpaceX (Community API) Getlaunchpad Example
   slug: spacex-getlaunchpad-example
 - key_count: 27
-  name: Spacex Getnextlaunch Example
+  name: SpaceX (Community API) Getnextlaunch Example
   slug: spacex-getnextlaunch-example
 - key_count: 28
-  name: Spacex Getpayload Example
+  name: SpaceX (Community API) Getpayload Example
   slug: spacex-getpayload-example
 - key_count: 27
-  name: Spacex Getroadster Example
+  name: SpaceX (Community API) Getroadster Example
   slug: spacex-getroadster-example
 - key_count: 22
-  name: Spacex Getrocket Example
+  name: SpaceX (Community API) Getrocket Example
   slug: spacex-getrocket-example
 - key_count: 24
-  name: Spacex Getship Example
+  name: SpaceX (Community API) Getship Example
   slug: spacex-getship-example
 - key_count: 8
-  name: Spacex Getstarlinksatellite Example
+  name: SpaceX (Community API) Getstarlinksatellite Example
   slug: spacex-getstarlinksatellite-example
 graphqls:
 - description: Community-maintained GraphQL gateways over the SpaceX REST data, providing typed schema access and nested-field selection across launches, rockets, missions, payloads, ships, and crew. Multiple commun
@@ -454,46 +458,46 @@ json_schemas:
   property_count: 8
   slug: spacex-starlink
 json_structures:
-- name: Spacex Capsule Structure
+- name: SpaceX (Community API) Capsule Structure
   property_count: 10
   slug: spacex-capsule-structure
-- name: Spacex Company Structure
+- name: SpaceX (Community API) Company Structure
   property_count: 16
   slug: spacex-company-structure
-- name: Spacex Core Structure
+- name: SpaceX (Community API) Core Structure
   property_count: 11
   slug: spacex-core-structure
-- name: Spacex Crew Structure
+- name: SpaceX (Community API) Crew Structure
   property_count: 7
   slug: spacex-crew-structure
-- name: Spacex Dragon Structure
+- name: SpaceX (Community API) Dragon Structure
   property_count: 23
   slug: spacex-dragon-structure
-- name: Spacex History Structure
+- name: SpaceX (Community API) History Structure
   property_count: 6
   slug: spacex-history-structure
-- name: Spacex Landpad Structure
+- name: SpaceX (Community API) Landpad Structure
   property_count: 14
   slug: spacex-landpad-structure
-- name: Spacex Launch Structure
+- name: SpaceX (Community API) Launch Structure
   property_count: 26
   slug: spacex-launch-structure
-- name: Spacex Launchpad Structure
+- name: SpaceX (Community API) Launchpad Structure
   property_count: 13
   slug: spacex-launchpad-structure
-- name: Spacex Payload Structure
+- name: SpaceX (Community API) Payload Structure
   property_count: 28
   slug: spacex-payload-structure
-- name: Spacex Roadster Structure
+- name: SpaceX (Community API) Roadster Structure
   property_count: 27
   slug: spacex-roadster-structure
-- name: Spacex Rocket Structure
+- name: SpaceX (Community API) Rocket Structure
   property_count: 22
   slug: spacex-rocket-structure
-- name: Spacex Ship Structure
+- name: SpaceX (Community API) Ship Structure
   property_count: 24
   slug: spacex-ship-structure
-- name: Spacex Starlink Structure
+- name: SpaceX (Community API) Starlink Structure
   property_count: 8
   slug: spacex-starlink-structure
 jsonld:
@@ -514,13 +518,13 @@ overview: 'SpaceX (Community API) is listed with 15 APIs on the [APIs.io](https:
 
   SpaceX (Community API)''s developer surface includes changelog, authentication, documentation, getting-started guide, status page, tooling, and 36 more developer resources.'
 plans:
-- name: Spacex Plans Pricing
+- name: SpaceX (Community API) Plans Pricing
   plan_count: 0
   slug: spacex-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Spacex Rate Limits
+  name: SpaceX (Community API) Rate Limits
   slug: spacex-rate-limits
 rules:
 - authorship: generated
@@ -548,7 +552,18 @@ rules:
   slug: spacex-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 35.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.63
   coverage:
     artifact_dirs: 30
     catalog_earned: 57.8
@@ -556,15 +571,15 @@ score:
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 25.1
-    developer_ergonomics: 59.5
-    discoverability: 62.5
-    operational_transparency: 34.2
-  previous_composite: 31.8
+    contract_quality: 29.1
+    developer_ergonomics: 64.3
+    discoverability: 69.6
+    operational_transparency: 40.5
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -579,9 +594,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -590,11 +605,11 @@ score:
 screenshot: https://apis.io/screenshots/spacex/spacex-2026-06-20T194240.png
 security:
 - kind: authentication
-  name: Spacex Authentication
+  name: SpaceX (Community API) Authentication
   slug: spacex-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spacex Domain Security
+  name: SpaceX (Community API) Domain Security
   slug: spacex-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: spacex

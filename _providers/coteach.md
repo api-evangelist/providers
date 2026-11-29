@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -113,6 +117,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/coteach-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/coteach/terms/coteach-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coteach-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coteach/privacy/coteach-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coteach-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coteach/eligibility/coteach-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coteach-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coteach/ai-preferences/coteach-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coteach-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coteach/data-license/coteach-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coteach-data-license.yml
 created: '2026-07-17'
 description: CoTeach is an AI-powered curriculum co-planning assistant for K-12 mathematics teachers, built by Teaching Lab and deeply integrated with the Illustrative Mathematics (IM v.360) curriculum. Through a chat interface, teachers adapt lessons, generate curriculum-aligned practice problems and worksheets, build scaffolds and differentiated supports for multilingual learners and students with IEPs, and produce IM-style math diagrams (number lines, tape diagrams, area models), exporting to PDF or Google Docs. CoTeach preserves IM's pedagogical framework, collects no student data, and meters usage by message credits. It also exposes a hosted, OAuth-protected Model Context Protocol (MCP) server (the "Coteach Claude connector") and publishes an llms.txt so AI agents can discover the product and hand off to it.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/coteach.png
@@ -128,18 +157,29 @@ network: true
 overview: 'CoTeach is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Mathematics, and K-12.
 
 
-  CoTeach''s developer surface includes pricing, engineering blog, support, authentication, and 12 more developer resources.'
-random_paper: 7
+  CoTeach''s developer surface includes pricing, engineering blog, support, authentication, and 17 more developer resources.'
+random_paper: 25
 scopes:
-- name: Coteach Scopes
+- name: CoTeach Scopes
   scope_count: 4
   slug: coteach-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 22.5
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 22.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.16
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -147,13 +187,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 58.3
-    operational_transparency: 5.3
-  previous_composite: 22.5
+    operational_transparency: 4.8
+  previous_composite: 24.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -162,9 +202,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/coteach/coteach-2026-07-25T210502.png
 security:
 - kind: authentication
-  name: Coteach Authentication
+  name: CoTeach Authentication
   slug: coteach-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Coteach Domain Security
+  name: CoTeach Domain Security
   slug: coteach-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: coteach

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -226,6 +230,21 @@ common:
   title: ''
   type: Signup
   url: https://finnhub.io/register
+- group: commercial
+  href: https://artifacts.apis.io/finnhub/terms/finnhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/finnhub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/finnhub/eligibility/finnhub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/finnhub-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/finnhub/data-license/finnhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/finnhub-data-license.yml
 created: '2025-02-08'
 description: With the sole mission of democratizing financial data, we are proud to offer a FREE realtime API for stocks, forex and cryptocurrency. With this API, you can access realtime market data from stock exchanges, 10 forex brokers, and 15+ crypto exchanges.
 finops:
@@ -242,13 +261,13 @@ modified: '2026-09-16'
 name: Finnhub
 nav: Providers
 network: true
-overview: 'Finnhub publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Default API. Tagged areas include Finance, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
+overview: 'Finnhub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Default API. Tagged areas include Finance, Market Data, Stocks, Foreign Exchange, and Cryptocurrency.
 
 
   The Finnhub catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Finnhub''s developer surface includes authentication, documentation, API reference, support, pricing, signup flow, and 23 more developer resources.'
+  Finnhub''s developer surface includes authentication, documentation, API reference, support, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Finnhub Plans Pricing
   plan_count: 2
@@ -256,7 +275,7 @@ plans:
 - name: Finnhub Price Estimates
   plan_count: 0
   slug: finnhub-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 6
   name: Finnhub Rate Limits
@@ -276,9 +295,26 @@ rules:
   slug: finnhub-asyncapi-spectral-rules
 score:
   band: developing
-  composite: 43.9
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.6
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.0
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 54.8
     catalog_earned_first_party: 8.0
     catalog_gap: 60.3
@@ -286,13 +322,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 59.6
     contract_governance: 15.9
-    contract_quality: 50.9
+    contract_quality: 52.8
     developer_ergonomics: 43.5
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 43.9
+    operational_transparency: 11.9
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,9 +344,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

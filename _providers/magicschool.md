@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -110,6 +114,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/magicschool-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/magicschool/terms/magicschool-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/magicschool-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/magicschool/privacy/magicschool-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/magicschool-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/magicschool/compliance/magicschool-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/magicschool-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/magicschool/eligibility/magicschool-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/magicschool-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/magicschool/ai-preferences/magicschool-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/magicschool-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/magicschool/data-license/magicschool-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/magicschool-data-license.yml
 created: '2026-07-17'
 description: MagicSchool is an AI platform for K-12 education, used by schools and districts to save teachers time and personalize learning. It offers 80+ AI-powered teacher tools (lesson and unit planning, rubrics, IEP support, differentiation, assessment writing, communication) and 50+ student tools delivered through a moderated, student-safe AI assistant, alongside district-level administration with enterprise controls, data dashboards, and single sign-on. The platform emphasizes responsible AI and privacy for education, and integrates with the major classroom ecosystems (Google, Clever, Canvas, ClassLink, Schoology, Microsoft). MagicSchool is a Bain Capital Ventures portfolio company. No public developer API is offered at this time; this profile captures the company's public web, trust, and security surface.
 image: https://www.magicschool.ai/favicon.ico
@@ -121,17 +155,28 @@ network: true
 overview: 'MagicSchool is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Apps, Education, EdTech, and Artificial Intelligence.
 
 
-  MagicSchool''s developer surface includes engineering blog, pricing, support, and 13 more developer resources.'
+  MagicSchool''s developer surface includes engineering blog, pricing, support, and 19 more developer resources.'
 plans:
-- name: Magicschool Plans Pricing
+- name: MagicSchool Plans Pricing
   plan_count: 4
   slug: magicschool-plans-pricing
-random_paper: 9
+random_paper: 17
 score:
-  band: emerging
-  composite: 26.1
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.65
+      facet: regulatory
+      mean: 18.4
+      score: 22.7
+      weight: 0.15
+    base: 26.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.34
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -139,21 +184,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.9
-    operational_transparency: 18.4
-  previous_composite: 26.1
+    operational_transparency: 21.4
+  previous_composite: 27.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,15 +208,15 @@ score:
 screenshot: https://apis.io/screenshots/magicschool/magicschool-2026-07-25T225855.png
 security:
 - kind: domain-security
-  name: Magicschool Domain Security
+  name: MagicSchool Domain Security
   slug: magicschool-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Magicschool Vulnerability Disclosure
+  name: MagicSchool Vulnerability Disclosure
   slug: magicschool-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Magicschool Trust Center
+  name: MagicSchool Trust Center
   slug: magicschool-trust-center
   summary_line: SOC 2, GDPR
 slug: magicschool

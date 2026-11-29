@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,103 +42,306 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 19
   human_in_the_loop: 0
   name: Seismic Agentic Access
   operation_count: 60
   slug: seismic-agentic-access
-  summary_line: 60 operations · 20 acting
+  summary_line: 60 operations · 19 acting
 api_count: 4
 apis:
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Analytics on content usage, views, and engagement.
   name: Seismic Content Analytics API
+  phrasing_intents:
+  - id: getContentAnalytics
+    intent: Get analytics for content items
+    question: How many views and downloads have my content items had?
+  - id: getContentItemAnalytics
+    intent: Get analytics for one content item
+    question: How has a specific piece of content been viewed over time?
+  - id: getTopContent
+    intent: Rank top-performing content
+    question: Which content items perform best by views or engagement?
+  phrasing_ops: 3
   slug: seismic-content-analytics-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing content items including documents, presentations, and other sales materials.
   name: Seismic Content API
+  phrasing_intents:
+  - id: listContentItems
+    intent: List content items
+    question: Which documents and presentations are in a particular folder?
+  - id: createContentItem
+    intent: Upload a file as a content item
+    question: How do I upload a new document or presentation into Seismic?
+  - id: getContentItem
+    intent: Get a content item
+    question: What are the details of one content item?
+  - id: updateContentItem
+    intent: Update a content item's metadata
+    question: Can I rename a content item or change its description?
+  - id: deleteContentItem
+    intent: Delete a content item
+    question: How do I remove a document from Seismic?
+  - id: downloadContentFile
+    intent: Download a content item's file
+    question: How do I download the file behind a content item?
+  - id: replaceContentFile
+    intent: Replace a content item's file
+    question: How do I upload a new version of a document?
+  - id: listContentVersions
+    intent: List versions of a content item
+    question: What versions exist for a content item?
+  phrasing_ops: 10
   slug: seismic-content-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing content profiles that define content configurations.
   name: Seismic Content Profiles API
+  phrasing_intents:
+  - id: listContentProfiles
+    intent: List content profiles
+    question: What content type configurations are defined in Seismic?
+  - id: getContentProfile
+    intent: Get a content profile
+    question: How do I look up one content profile by ID?
+  phrasing_ops: 2
   slug: seismic-content-profiles-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing content metadata properties and custom fields.
   name: Seismic Content Properties API
+  phrasing_intents:
+  - id: listContentProperties
+    intent: List content property definitions
+    question: Which content property definitions are configured in Seismic?
+  - id: getContentProperty
+    intent: Get a content property definition
+    question: What type and options does a specific content property have?
+  phrasing_ops: 2
   slug: seismic-content-properties-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing data source connections used in LiveDoc generation.
   name: Seismic Data Sources API
+  phrasing_intents:
+  - id: listDataSources
+    intent: List data sources for LiveDoc generation
+    question: Which CRM connections are configured as data sources for LiveDoc generation?
+  - id: getDataSource
+    intent: Get a LiveDoc data source
+    question: What are the details of one LiveDoc data source configuration?
+  phrasing_ops: 2
   slug: seismic-data-sources-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Analytics on content delivery and buyer engagement.
   name: Seismic Delivery Analytics API
+  phrasing_intents:
+  - id: getDeliveryAnalytics
+    intent: Get analytics on content deliveries
+    question: What is the open rate and view duration of a piece of content I sent?
+  phrasing_ops: 1
   slug: seismic-delivery-analytics-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for delivering and sharing content with buyers and teams.
   name: Seismic Delivery API
+  phrasing_intents:
+  - id: getContentUrl
+    intent: Get a temporary link to view content
+    question: How do I get a shareable link to a document or presentation?
+  phrasing_ops: 1
   slug: seismic-delivery-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing content folders and organizational structure.
   name: Seismic Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List content folders
+    question: What folders exist in my Seismic content library?
+  - id: createFolder
+    intent: Create a content folder
+    question: How do I create a new folder to organize content?
+  - id: getFolder
+    intent: Get a content folder
+    question: What are the details of one folder?
+  - id: updateFolder
+    intent: Rename or move a content folder
+    question: Can I rename a folder or move it under a different parent?
+  - id: deleteFolder
+    intent: Delete a content folder
+    question: How do I delete a folder I no longer need?
+  phrasing_ops: 5
   slug: seismic-folders-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing asynchronous LiveDoc generation jobs.
   name: Seismic Generation Jobs API
+  phrasing_intents:
+  - id: listGenerationJobs
+    intent: List LiveDoc generation jobs
+    question: Which LiveDoc generation jobs are still running?
+  - id: getGenerationJob
+    intent: Check a LiveDoc generation job
+    question: Has my LiveDoc generation finished yet?
+  phrasing_ops: 2
   slug: seismic-generation-jobs-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing user groups and teams.
   name: Seismic Groups API
+  phrasing_intents:
+  - id: getUserGroups
+    intent: List the groups a user belongs to
+    question: Which user groups does a particular user belong to?
+  - id: setUserGroups
+    intent: Replace a user's group memberships
+    question: How do I replace a user's group memberships with a new set of groups?
+  - id: listGroups
+    intent: List user groups
+    question: What user groups exist in the platform?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new user group?
+  - id: getGroup
+    intent: Get a group's details
+    question: What are the details of a specific group?
+  - id: updateGroup
+    intent: Update a group's name or parent
+    question: Can I rename a group or move it under a different parent?
+  - id: deleteGroup
+    intent: Delete a group
+    question: How do I delete a user group?
+  - id: listGroupMembers
+    intent: List the members of a group
+    question: Who are the members of a particular group?
+  phrasing_ops: 10
   slug: seismic-groups-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for generating and managing LiveDoc documents.
   name: Seismic LiveDocs API
+  phrasing_intents:
+  - id: generateLiveDoc
+    intent: Generate a LiveDoc from a template
+    question: How do I generate a personalized proposal by merging CRM data into a LiveDoc template?
+  phrasing_ops: 1
   slug: seismic-livedocs-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for generating and retrieving analytical reports.
   name: Seismic Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List available analytics reports
+    question: Which analytics reports can I run on content usage?
+  - id: getReport
+    intent: Run and get an analytics report
+    question: How do I run a content usage report for a date range?
+  - id: exportReport
+    intent: Export an analytics report
+    question: How do I download a report as a CSV or PDF?
+  phrasing_ops: 3
   slug: seismic-reports-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing roles and permissions.
   name: Seismic Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List roles in the platform
+    question: What roles are available for assigning permissions?
+  - id: getRole
+    intent: Get a role by ID
+    question: What permissions does a specific role grant?
+  phrasing_ops: 2
   slug: seismic-roles-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing team structures.
   name: Seismic Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams
+    question: Which teams exist in our Seismic account?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of one team?
+  - id: listTeamMembers
+    intent: List the members of a team
+    question: Who belongs to a particular team?
+  phrasing_ops: 3
   slug: seismic-teams-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing LiveDoc templates.
   name: Seismic Templates API
+  phrasing_intents:
+  - id: listLiveDocTemplates
+    intent: List LiveDoc templates
+    question: Which LiveDoc templates are available for generating proposals?
+  - id: getLiveDocTemplate
+    intent: Get a LiveDoc template
+    question: What input fields does a particular LiveDoc template expect?
+  - id: getLiveDocTemplateInputs
+    intent: List a LiveDoc template's input fields
+    question: What data does a LiveDoc template need before I can generate a document from it?
+  - id: previewLiveDocTemplate
+    intent: Preview a LiveDoc template
+    question: Can I see how a LiveDoc template will look before generating a full document?
+  phrasing_ops: 4
   slug: seismic-templates-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Analytics on user activity and adoption metrics.
   name: Seismic User Analytics API
+  phrasing_intents:
+  - id: getUserAnalytics
+    intent: Get user activity and adoption analytics
+    question: How often do users log in and use content?
+  - id: getUserActivityAnalytics
+    intent: Get a user's activity history
+    question: What has a particular user been doing in Seismic?
+  phrasing_ops: 2
   slug: seismic-user-analytics-api
 - baseURL: https://api.seismic.com/integration/v2
   baseurl_source: declared
   description: Operations for managing user accounts.
   name: Seismic Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in the platform
+    question: Who are the users in our Seismic platform?
+  - id: createUser
+    intent: Invite a new user
+    question: How do I add a new person to the platform with an invitation email?
+  - id: getUser
+    intent: Get a user's profile
+    question: What role and team does a specific user have?
+  - id: updateUser
+    intent: Update a user's profile
+    question: Can I change a user's role or team after they are created?
+  - id: deleteUser
+    intent: Remove a user from the platform
+    question: How do I deactivate and remove a user account?
+  - id: getUserGroups
+    intent: List a user's groups
+    question: Which groups is a particular user a member of?
+  - id: setUserGroups
+    intent: Replace a user's group memberships
+    question: How do I overwrite a user's group memberships entirely?
+  phrasing_ops: 7
   slug: seismic-users-api
 arazzos:
 - description: Resolve a group by name, add a user to it, and confirm the membership.
@@ -563,6 +769,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/kinlaneapi/seismic/overview
+- group: commercial
+  href: https://artifacts.apis.io/seismic/terms/seismic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seismic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seismic/privacy/seismic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seismic-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/seismic/deprecation/seismic-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/seismic-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seismic/eligibility/seismic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seismic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/seismic/data-license/seismic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seismic-data-license.yml
 created: '2025-02-10'
 description: Seismic is the global leader in enablement, helping organizations engage customers, enable teams, and ignite revenue growth. The Seismic platform provides content management, learning and coaching, dynamic document generation, and buyer engagement capabilities through a comprehensive suite of APIs.
 examples:
@@ -615,18 +846,18 @@ modified: '2026-09-17'
 name: Seismic
 nav: Providers
 network: true
-overview: 'Seismic publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Content Analytics API, Content API, Content Profiles API, and 14 more. Tagged areas include Sales Enablement, Content Management, Document Generation, Sales Content, and Buyer Engagement.
+overview: 'Seismic publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Content Analytics API, Content API, Content Profiles API, and 14 more. Tagged areas include Sales Enablement, Content Management, Document Generation, Sales Content, and Buyer Engagement.
 
 
   The Seismic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Seismic''s developer surface includes authentication, developer portal, getting-started guide, documentation, changelog, support, engineering blog, and 58 more developer resources.'
+  Seismic''s developer surface includes authentication, developer portal, getting-started guide, documentation, changelog, support, engineering blog, and 63 more developer resources.'
 plans:
 - name: Seismic Plans Pricing
   plan_count: 1
   slug: seismic-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Seismic Rate Limits
@@ -662,23 +893,40 @@ scopes:
   summary_line: 50 scopes
 score:
   band: exemplar
-  composite: 74.3
+  composite: 76.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.0
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 89.0
     catalog_earned_first_party: 20.0
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.8
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 70.2
     contract_governance: 45.5
-    contract_quality: 72.6
+    contract_quality: 74.4
     developer_ergonomics: 66.7
-    discoverability: 86.7
-    operational_transparency: 92.1
-  previous_composite: 65.5
+    discoverability: 90.0
+    operational_transparency: 90.5
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -695,9 +943,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

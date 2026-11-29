@@ -12,37 +12,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
-    agent_card: false
+    agent_card: conformant
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Sap Bi Tools Agentic Access
+  name: SAP BI Tools Agentic Access
   operation_count: 32
   slug: sap-bi-tools-agentic-access
   summary_line: 32 operations · 11 acting
@@ -78,82 +83,82 @@ apis:
 - description: 'OData V4 API for browsing the SAP Datasphere catalog and consuming datasets and metadata from consumable data assets. Enables external applications to discover available spaces, access relational and '
   name: SAP Datasphere Consumption and Catalog API
   slug: sap-datasphere-consumption-and-catalog-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Administration service endpoints for discovering available namespaces and providers (models) on the SAP Analytics Cloud tenant.
   name: SAP BI Tools Administration API
   slug: sap-bi-tools-administration-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Logon and logoff endpoints for obtaining and invalidating session tokens required for all subsequent API calls.
   name: SAP BI Tools Authentication API
   slug: sap-bi-tools-authentication-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage calendar events and tasks used for planning workflows and scheduling in SAP Analytics Cloud.
   name: SAP BI Tools Calendars API
   slug: sap-bi-tools-calendars-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Execute CMS queries against the BI Platform repository to search for objects using CMS query language syntax.
   name: SAP BI Tools CMS Query API
   slug: sap-bi-tools-cms-query-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage content items in the Content Network including retrieving, publishing, and deleting both private and public content packages.
   name: SAP BI Tools Content Items API
   slug: sap-bi-tools-content-items-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Provider service endpoints for retrieving fact data from specific models. Fact data includes the transactional records with associated dimension values and measures.
   name: SAP BI Tools Fact Data API
   slug: sap-bi-tools-fact-data-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Import content items from the Content Network into the local SAP Analytics Cloud tenant.
   name: SAP BI Tools Import API
   slug: sap-bi-tools-import-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage BI Inbox items including viewing received reports and scheduled instances.
   name: SAP BI Tools Inbox API
   slug: sap-bi-tools-inbox-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Browse and query the CMS InfoStore repository to access documents, folders, users, groups, and other BI Platform objects.
   name: SAP BI Tools InfoStore API
   slug: sap-bi-tools-infostore-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Provider service endpoints for retrieving master data from specific model dimensions. Master data includes the dimension member lists with their attributes and hierarchies.
   name: SAP BI Tools Master Data API
   slug: sap-bi-tools-master-data-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Provider service endpoints for retrieving OData metadata documents describing the structure of models, dimensions, and measures.
   name: SAP BI Tools Metadata API
   slug: sap-bi-tools-metadata-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Browse and manage resources within the SAP Analytics Cloud file repository including stories, models, and folders.
   name: SAP BI Tools Resources API
   slug: sap-bi-tools-resources-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Schedule reports and documents for execution with configurable parameters, recurrence, and destination options.
   name: SAP BI Tools Scheduling API
   slug: sap-bi-tools-scheduling-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: Manage analytic stories including dashboards and reports. Stories are the primary visualization artifact in SAP Analytics Cloud.
   name: SAP BI Tools Stories API
   slug: sap-bi-tools-stories-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: SCIM 2.0 endpoints for managing teams and group memberships for access control in SAP Analytics Cloud.
   name: SAP BI Tools Teams API
   slug: sap-bi-tools-teams-api
-- baseURL: https://api.sapanalytics.cloud
+- baseURL: https://{tenant}.{datacenter}.sapanalytics.cloud
   baseurl_source: declared
   description: SCIM 2.0 endpoints for managing user accounts, provisioning, and deprovisioning in SAP Analytics Cloud.
   name: SAP BI Tools Users API
@@ -201,7 +206,7 @@ arazzos:
 - description: Find a SAC story, fetch its detail, then list MODEL resources from the file repository to cross-reference its data sources.
   name: SAP BI Tools Story and Resource Cross-Reference
   slug: sap-bi-tools-story-resource-crossref-workflow
-artifact_total: 99
+artifact_total: 114
 collections:
 - collection_type: postman
   name: SAP BI Tools SAP Analytics Cloud API
@@ -267,6 +272,101 @@ collections:
   name: SAP BI Tools SAP BusinessObjects BI Platform RESTful Web Services
   slug: open-sap-businessobjects-bi-platform-api
 common:
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/rules/sap-bi-tools-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-bi-tools-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/rules/sap-bi-tools-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/sap-bi-tools-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/data-model/sap-bi-tools-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/sap-bi-tools-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/conventions/sap-bi-tools-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/sap-bi-tools-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/security/sap-bi-tools-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/sap-bi-tools-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/lifecycle/sap-bi-tools-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/sap-bi-tools-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/errors/sap-bi-tools-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/sap-bi-tools-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/sap-bi-tools/conformance/sap-bi-tools-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/sap-bi-tools-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/sap-bi-tools/llms/sap-bi-tools-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/sap-bi-tools-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sap-bi-tools/a2a/sap-bi-tools-a2a.yml
+  title: ''
+  type: AgentCard
+  url: a2a/sap-bi-tools-a2a.yml
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-support-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bi-tools-support-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bi-tools-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-pages-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bi-tools-pages-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-learning-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bi-tools-learning-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-help-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bi-tools-help-security.txt
+- group: auth
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-developers-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/sap-bi-tools-developers-security.txt
+- group: agent
+  href: https://artifacts.apis.io/sap-bi-tools/well-known/sap-bi-tools-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/sap-bi-tools-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bi-tools/hosts/sap-bi-tools-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/sap-bi-tools-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bi-tools/vendors/sap-bi-tools-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/sap-bi-tools-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/sap-bi-tools/plans/sap-bi-tools-plans-pricing.yml
   title: ''
@@ -319,11 +419,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/sap-bi-tools-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/sap-bi-tools/scopes/sap-bi-tools-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/sap-bi-tools-scopes.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -522,19 +617,44 @@ common:
   title: ''
   type: SpectralRules
   url: rules/sap-bi-tools-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/sap-bi-tools/terms/sap-bi-tools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sap-bi-tools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bi-tools/privacy/sap-bi-tools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-bi-tools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sap-bi-tools/eligibility/sap-bi-tools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sap-bi-tools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sap-bi-tools/ai-preferences/sap-bi-tools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sap-bi-tools-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sap-bi-tools/data-license/sap-bi-tools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sap-bi-tools-data-license.yml
 created: '2024-01-20'
 description: Collection of SAP Business Intelligence tools and APIs for analytics, reporting, and data visualization.
 examples:
 - key_count: 2
-  name: Sap Bi Tools Get Fact Data Example
+  name: SAP BI Tools Get Fact Data Example
   slug: sap-bi-tools-get-fact-data-example
 - key_count: 4
-  name: Sap Bi Tools List Users Example
+  name: SAP BI Tools List Users Example
   slug: sap-bi-tools-list-users-example
 finops:
 - has_sources: true
   method: generated
-  name: Sap Bi Tools Finops
+  name: SAP BI Tools Finops
   primary_unit: ''
   service_category: Business Intelligence / Reporting
   slug: sap-bi-tools-finops
@@ -542,7 +662,13 @@ finops:
 json_schemas:
 - name: CalendarEvent
   property_count: 7
+  slug: sap-bi-tools-calendar-event
+- name: CalendarEvent
+  property_count: 7
   slug: sap-bi-tools-calendarevent
+- name: ContentItemPublish
+  property_count: 4
+  slug: sap-bi-tools-content-item-publish
 - name: SAP Analytics Cloud Content Item
   property_count: 9
   slug: sap-bi-tools-content-item
@@ -554,16 +680,34 @@ json_schemas:
   slug: sap-bi-tools-contentitempublish
 - name: ImportOptions
   property_count: 2
+  slug: sap-bi-tools-import-options
+- name: ImportResult
+  property_count: 2
+  slug: sap-bi-tools-import-result
+- name: ImportOptions
+  property_count: 2
   slug: sap-bi-tools-importoptions
 - name: ImportResult
   property_count: 2
   slug: sap-bi-tools-importresult
 - name: InfoStoreCollection
   property_count: 2
+  slug: sap-bi-tools-info-store-collection
+- name: InfoStoreEntry
+  property_count: 9
+  slug: sap-bi-tools-info-store-entry
+- name: InfoStoreCollection
+  property_count: 2
   slug: sap-bi-tools-infostorecollection
 - name: InfoStoreEntry
   property_count: 9
   slug: sap-bi-tools-infostoreentry
+- name: LogonRequest
+  property_count: 3
+  slug: sap-bi-tools-logon-request
+- name: LogonResponse
+  property_count: 1
+  slug: sap-bi-tools-logon-response
 - name: LogonRequest
   property_count: 3
   slug: sap-bi-tools-logonrequest
@@ -575,7 +719,13 @@ json_schemas:
   slug: sap-bi-tools-modelreference
 - name: ODataCollection
   property_count: 2
+  slug: sap-bi-tools-odata-collection
+- name: ODataCollection
+  property_count: 2
   slug: sap-bi-tools-odatacollection
+- name: ProviderCollection
+  property_count: 2
+  slug: sap-bi-tools-provider-collection
 - name: Provider
   property_count: 3
   slug: sap-bi-tools-provider
@@ -587,10 +737,25 @@ json_schemas:
   slug: sap-bi-tools-resource
 - name: ScheduleRequest
   property_count: 2
+  slug: sap-bi-tools-schedule-request
+- name: ScheduleResponse
+  property_count: 2
+  slug: sap-bi-tools-schedule-response
+- name: ScheduleRequest
+  property_count: 2
   slug: sap-bi-tools-schedulerequest
 - name: ScheduleResponse
   property_count: 2
   slug: sap-bi-tools-scheduleresponse
+- name: ScimGroup
+  property_count: 3
+  slug: sap-bi-tools-scim-group
+- name: ScimListResponse
+  property_count: 4
+  slug: sap-bi-tools-scim-list-response
+- name: ScimUser
+  property_count: 8
+  slug: sap-bi-tools-scim-user
 - name: ScimGroup
   property_count: 3
   slug: sap-bi-tools-scimgroup
@@ -607,13 +772,13 @@ json_schemas:
   property_count: 8
   slug: sap-bi-tools-user
 json_structures:
-- name: Sap Bi Tools Story Structure
+- name: SAP BI Tools Story Structure
   property_count: 0
   slug: sap-bi-tools-story-structure
-- name: Sap Bi Tools Structure
+- name: SAP BI Tools Structure
   property_count: 0
   slug: sap-bi-tools-structure
-- name: Sap Bi Tools User Structure
+- name: SAP BI Tools User Structure
   property_count: 0
   slug: sap-bi-tools-user-structure
 jsonld:
@@ -626,21 +791,21 @@ modified: '2026-08-21'
 name: SAP BI Tools
 nav: Providers
 network: true
-overview: 'SAP BI Tools publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration API, Authentication API, Calendars API, and 23 more. Tagged areas include Analytics, Business Intelligence, Data Visualization, Reporting, and SAP.
+overview: 'SAP BI Tools publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Administration API, Authentication API, Calendars API, and 23 more. Tagged areas include Analytics, Business Intelligence, Data Visualization, Reporting, and SAP.
 
 
   The SAP BI Tools catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SAP BI Tools'' developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, changelog, and 48 more developer resources.'
+  SAP BI Tools'' developer surface includes authentication, developer portal, getting-started guide, documentation, support, engineering blog, changelog, and 71 more developer resources.'
 plans:
-- name: Sap Bi Tools Plans Pricing
+- name: SAP BI Tools Plans Pricing
   plan_count: 1
   slug: sap-bi-tools-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Sap Bi Tools Rate Limits
+  name: SAP BI Tools Rate Limits
   slug: sap-bi-tools-rate-limits
 rules:
 - authorship: generated
@@ -667,44 +832,63 @@ rules:
     warn: 7
   slug: sap-bi-tools-rules
 scopes:
-- name: Sap Bi Tools Scopes
+- name: SAP BI Tools Scopes
   scope_count: 0
   slug: sap-bi-tools-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 53.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.73
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 49.0
+    artifact_dirs: 43
+    catalog_earned: 54.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 66.0
+    catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
-    access_clarity: 39.5
-    contract_governance: 27.3
-    contract_quality: 63.0
+    access_clarity: 46.8
+    contract_governance: 22.0
+    contract_quality: 77.2
     developer_ergonomics: 46.4
-    discoverability: 57.1
-    operational_transparency: 50.0
-  previous_composite: 52.6
+    discoverability: 67.9
+    operational_transparency: 47.6
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -712,15 +896,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-bi-tools/sap-bi-tools-2026-06-20T193416.png
 security:
 - kind: authentication
-  name: Sap Bi Tools Authentication
+  name: SAP BI Tools Authentication
   slug: sap-bi-tools-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sap Bi Tools Domain Security
+  name: SAP BI Tools Domain Security
   slug: sap-bi-tools-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Bi Tools Vulnerability Disclosure
+  name: SAP BI Tools Vulnerability Disclosure
   slug: sap-bi-tools-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-bi-tools

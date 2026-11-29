@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://teamworks.com/legal-contents/
+- group: other
+  href: https://artifacts.apis.io/teamworks/privacy/teamworks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teamworks-privacy-policy.yml
 created: '2026-07-17'
 description: 'Teamworks is a sports technology company that builds "The Operating System for Sports" — an integrated software platform used by elite collegiate, professional, and national-team organizations to digitize the athlete lifecycle and consolidate their technology stack. The platform spans four product areas: Personnel (roster management, recruiting, scouting, player evaluation), Performance (strength & conditioning, nutrition, and a sports EMR / athlete-management system), Coaching (sport-specific game preparation and strategy for football, baseball, and hockey), and Operations (Hub communication, compliance, academics, inventory, camps, and influencer management), plus Wallet for athlete payments and Teamworks Intelligence for predictive analytics. Teamworks is a General Catalyst portfolio company. As of this profile the company exposes customer-facing SaaS products and a public status page but publishes no public developer API, OpenAPI specification, developer portal, or client
   SDKs.'
@@ -81,13 +90,24 @@ network: true
 overview: 'Teamworks is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Sports Technology, Athlete Management, and Performance.
 
 
-  Teamworks'' developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 5
+  Teamworks'' developer surface includes engineering blog, support, and 6 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 12.3
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.26
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -95,21 +115,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 15.8
-  previous_composite: 12.3
+    operational_transparency: 14.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

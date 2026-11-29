@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.6
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Jobo API provides job search, feed, and company data endpoints.
@@ -195,6 +199,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://jobo.world/privacy
+- group: commercial
+  href: https://artifacts.apis.io/jobo-world/terms/jobo-world-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jobo-world-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jobo-world/privacy/jobo-world-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jobo-world-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jobo-world/eligibility/jobo-world-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jobo-world-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jobo-world/ai-preferences/jobo-world-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jobo-world-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jobo-world/data-license/jobo-world-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jobo-world-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The provider's documentation is publicly available in markdown but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -245,15 +274,15 @@ overview: 'jobo-world is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The jobo-world catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  jobo-world''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 24 more developer resources.'
+  jobo-world''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
 plans:
-- name: Jobo World Plans Pricing
+- name: jobo-world Plans Pricing
   plan_count: 0
   slug: jobo-world-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Jobo World Rate Limits
+  name: jobo-world Rate Limits
   slug: jobo-world-rate-limits
 rules:
 - authorship: generated
@@ -269,29 +298,46 @@ rules:
     warn: 1
   slug: jobo-world-rules
 scopes:
-- name: Jobo World Scopes
+- name: jobo-world Scopes
   scope_count: 0
   slug: jobo-world-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.4
+  band: developing
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 44.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.99
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 35.7
-    discoverability: 56.7
-    operational_transparency: 51.3
-  previous_composite: 47.2
+    contract_quality: 26.5
+    developer_ergonomics: 52.4
+    discoverability: 66.7
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -305,10 +351,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -316,11 +362,11 @@ score:
 screenshot: https://apis.io/screenshots/jobo-world/jobo-world-2026-11-03T134207.png
 security:
 - kind: authentication
-  name: Jobo World Authentication
+  name: jobo-world Authentication
   slug: jobo-world-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Jobo World Domain Security
+  name: jobo-world Domain Security
   slug: jobo-world-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: jobo-world

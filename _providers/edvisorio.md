@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Single GraphQL API for the Edvisor.io education-recruitment platform, covering students, quotes, school offerings, enrollments, invoices, and agency/school company management. Bearer API-key authentic
@@ -187,12 +191,32 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://edvisor.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/edvisorio/terms/edvisorio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edvisorio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edvisorio/privacy/edvisorio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edvisorio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/edvisorio/compliance/edvisorio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/edvisorio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/edvisorio/eligibility/edvisorio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/edvisorio-eligibility.yml
 created: '2026-07-17'
 description: Edvisor.io is a B2B international-education recruitment platform that connects education agencies with 700+ partner schools across 80+ countries. Agencies browse school portfolios with live pricing, build and send student quotes, manage the student journey from inquiry through enrollment, and track commissions and invoices; schools distribute programs to 5,000+ active agencies, grow and manage their agency network, and analyze their enrollment pipeline. The platform has processed over $2B in tuition. Edvisor exposes a GraphQL API at api-v2.edvisor.io/graphql (226 queries, 203 mutations, Bearer API-key auth) plus webhooks for two-way synchronization with external CRM and back-office systems.
 finops:
 - has_sources: true
   method: derived
-  name: Edvisorio Finops
+  name: Edvisor.io Finops
   primary_unit: campus
   service_category: ''
   slug: edvisorio-finops
@@ -209,17 +233,28 @@ overview: 'Edvisor.io is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Edvisor.io catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Edvisor.io''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, pricing, and 23 more developer resources.'
+  Edvisor.io''s developer surface includes documentation, API reference, getting-started guide, authentication, sandbox, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Edvisorio Plans Pricing
+- name: Edvisor.io Plans Pricing
   plan_count: 4
   slug: edvisorio-plans-pricing
-random_paper: 20
+random_paper: 18
 score:
   band: developing
-  composite: 54.2
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    base: 52.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.0
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -227,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 4.5
     contract_quality: 46.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 54.2
+    operational_transparency: 11.9
+  previous_composite: 53.0
   provenance:
     conformance: derived
     mcp: derived
@@ -247,9 +282,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,11 +293,11 @@ score:
 screenshot: https://apis.io/screenshots/edvisorio/edvisorio-2026-07-25T212910.png
 security:
 - kind: authentication
-  name: Edvisorio Authentication
+  name: Edvisor.io Authentication
   slug: edvisorio-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Edvisorio Domain Security
+  name: Edvisor.io Domain Security
   slug: edvisorio-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted MCP server that lets AI assistants query a manufacturer's Prox workspace (products, knowledge trees, wiki nodes) grounded in their manuals and make attributed, version-controlled edits. OAuth 2
@@ -127,6 +131,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/prox-inc/
+- group: commercial
+  href: https://artifacts.apis.io/prox/terms/prox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prox/privacy/prox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prox/compliance/prox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/prox/eligibility/prox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prox/ai-preferences/prox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prox/data-license/prox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prox-data-license.yml
 created: '2026-07-17'
 description: Prox is the AI product specialist for manufacturers of complex physical products. It grounds answers in a company's own manuals and catalogs, cites them to the page, and deploys everywhere customers, dealers, and field technicians already work, including a hosted Model Context Protocol (MCP) connector for ChatGPT, Claude, Copilot, and Gemini. Prox indexes internal technical knowledge and generates visual answers such as troubleshooters, product selectors, sizing calculators, and step-by-step guides. Backed by Y Combinator (F25), Bloomberg Beta, and investors from OpenAI and Microsoft, and based in San Francisco.
 image: https://useprox.com/favicon.ico
@@ -142,12 +176,12 @@ network: true
 overview: 'Prox is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, MCP, Manufacturing, and Product Support.
 
 
-  Prox''s developer surface includes documentation, authentication, pricing, signup flow, support, and 13 more developer resources.'
+  Prox''s developer surface includes documentation, authentication, pricing, signup flow, support, and 19 more developer resources.'
 plans:
 - name: Prox Plans Pricing
   plan_count: 0
   slug: prox-plans-pricing
-random_paper: 1
+random_paper: 15
 scopes:
 - name: Prox Scopes
   scope_count: 4
@@ -155,9 +189,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/deviceCode
 score:
   band: thin
-  composite: 26.6
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 26.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.82
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -165,7 +210,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 35.7
@@ -178,7 +223,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.6
+  previous_composite: 27.8
   provenance:
     mcp: first-party
   regulatory:
@@ -186,9 +231,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

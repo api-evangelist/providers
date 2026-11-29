@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for retrieving public company org charts, prospecting positions/people, and monitoring credit usage. Metered in credits; authenticated with an X-Api-Key header.
@@ -193,13 +197,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://theorg.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/theorg/terms/theorg-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theorg-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theorg/privacy/theorg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theorg-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theorg/eligibility/theorg-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/theorg-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/theorg/ai-preferences/theorg-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/theorg-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/theorg/data-license/theorg-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theorg-data-license.yml
 created: '2026-07-17'
 description: 'The Org operates the world''s largest network of public organizational charts, mapping companies, their teams, and reporting hierarchies. Its developer platform exposes a metered REST API and an official MCP server for retrieving a company''s public org chart by domain or LinkedIn URL, prospecting positions and people with rich filters, resolving a person''s manager, and monitoring credit usage. Authentication is via an account-scoped X-Api-Key header over HTTPS, usage is metered in monthly credits, and the same key powers a remote Model Context Protocol endpoint exposing thirteen tools for agent-native access — company and person lookup, job search, reporting-line traversal, work-email resolution, and lead-list management. The MCP surface is materially wider than the REST API: eight of the thirteen tools have no REST equivalent, and list creation is the only write operation The Org exposes anywhere. Originally added to the API Evangelist network as a portfolio company of Balderton
   Capital.'
 finops:
 - has_sources: true
   method: derived
-  name: Theorg Finops
+  name: The Org Finops
   primary_unit: seat
   service_category: ''
   slug: theorg-finops
@@ -217,29 +246,40 @@ network: true
 overview: 'The Org is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Organizational Charts, People Data, Sales Intelligence, and Prospecting.
 
 
-  The Org''s developer surface includes documentation, API reference, getting-started guide, changelog, authentication, pricing, support, and 24 more developer resources.'
+  The Org''s developer surface includes documentation, API reference, getting-started guide, changelog, authentication, pricing, support, and 29 more developer resources.'
 plans:
-- name: Theorg Plans Pricing
+- name: The Org Plans Pricing
   plan_count: 4
   slug: theorg-plans-pricing
-- name: Theorg Price Estimates
+- name: The Org Price Estimates
   plan_count: 0
   slug: theorg-price-estimates
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Theorg Rate Limits
+  name: The Org Rate Limits
   slug: theorg-rate-limits
 scopes:
-- name: Theorg Scopes
+- name: The Org Scopes
   scope_count: 1
   slug: theorg-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 47.6
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 43.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.73
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -247,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 68.3
-    operational_transparency: 36.8
-  previous_composite: 47.6
+    operational_transparency: 33.3
+  previous_composite: 45.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -263,9 +303,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -274,15 +314,15 @@ score:
 screenshot: https://apis.io/screenshots/theorg/theorg-2026-08-17T082341.png
 security:
 - kind: authentication
-  name: Theorg Authentication
+  name: The Org Authentication
   slug: theorg-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Theorg Domain Security
+  name: The Org Domain Security
   slug: theorg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Theorg Trust Center
+  name: The Org Trust Center
   slug: theorg-trust-center
   summary_line: trust center published
 skill_count: 3

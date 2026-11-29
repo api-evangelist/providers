@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Aerospace Engineering Equipment website at a-fsw.com: the route index of the site''s content management system, catalogued as one site surface rather than'
@@ -133,6 +137,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/aerospaceengineeringequipmentco/privacy/aerospaceengineeringequipmentco-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aerospaceengineeringequipmentco-privacy-policy.yml
 created: '2026-09-10'
 description: Aerospace Engineering Equipment (Suzhou) Co., Ltd. — trading as AEE — is a Chinese industrial equipment manufacturer founded in December 2011 that designs, builds and integrates friction stir welding (FSW) machines, automatic FSW production lines and FSW tooling. It is a wholly owned subsidiary of Shanghai Aerospace Equipment Manufacturing Factory (149 Factory) under the Eighth Academy of the China Aerospace Science and Technology Corporation (CASC), operating an R&D headquarters in Wuzhong District, Suzhou and a volume production base in Liyang across roughly 55,000 square metres. AEE supplies one-, two- and three-dimensional FSW equipment plus process services into aerospace and aviation, rail transit, marine and shipbuilding, new-energy automotive, nuclear, power electronics and marine engineering. AEE publishes no developer program, no API documentation and no machine-readable specification; the surfaces profiled here are the anonymously readable WordPress REST content APIs
   served from its English-language marketing site at a-fsw.com, documented by API Evangelist from the server's own route index and OPTIONS schema documents.
@@ -142,35 +151,46 @@ modified: '2026-10-06'
 name: Aerospace Engineering Equipment
 nav: Providers
 network: true
-overview: 'Aerospace Engineering Equipment publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Industrial Equipment, Welding, and Friction Stir Welding.
+overview: 'Aerospace Engineering Equipment publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Manufacturing, Industrial Equipment, Welding, and Friction Stir Welding.
 
 
-  Aerospace Engineering Equipment''s developer surface includes engineering blog, support, authentication, and 15 more developer resources.'
+  Aerospace Engineering Equipment''s developer surface includes engineering blog, support, authentication, and 16 more developer resources.'
 plans:
-- name: Aerospaceengineeringequipmentco Plans Pricing
+- name: Aerospace Engineering Equipment Plans Pricing
   plan_count: 0
   slug: aerospaceengineeringequipmentco-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Aerospaceengineeringequipmentco Rate Limits
+  name: Aerospace Engineering Equipment Rate Limits
   slug: aerospaceengineeringequipmentco-rate-limits
 score:
   band: emerging
-  composite: 15.9
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 16.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.47
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -180,7 +200,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 16.9
+  previous_composite: 16.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -190,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +221,11 @@ score:
 screenshot: https://apis.io/screenshots/aerospaceengineeringequipmentco/aerospaceengineeringequipmentco-2026-10-11T092940.png
 security:
 - kind: authentication
-  name: Aerospaceengineeringequipmentco Authentication
+  name: Aerospace Engineering Equipment Authentication
   slug: aerospaceengineeringequipmentco-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aerospaceengineeringequipmentco Domain Security
+  name: Aerospace Engineering Equipment Domain Security
   slug: aerospaceengineeringequipmentco-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2

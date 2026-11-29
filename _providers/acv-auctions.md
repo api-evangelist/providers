@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Acv Auctions Agentic Access
+  name: ACV Auctions Agentic Access
   operation_count: 3
   slug: acv-auctions-agentic-access
   summary_line: 3 operations
@@ -159,6 +163,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/acv-auctions
+- group: commercial
+  href: https://artifacts.apis.io/acv-auctions/terms/acv-auctions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/acv-auctions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/acv-auctions/privacy/acv-auctions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/acv-auctions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/acv-auctions/eligibility/acv-auctions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/acv-auctions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/acv-auctions/ai-preferences/acv-auctions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/acv-auctions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/acv-auctions/data-license/acv-auctions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/acv-auctions-data-license.yml
 created: '2026-07-17'
 description: ACV Auctions is a digital wholesale marketplace for the automotive industry, operating the leading online platform for dealer-to-dealer used-vehicle auctions across the United States. Franchise and independent dealers source and sell inventory through daily online auctions backed by third-party vehicle inspections, detailed condition reports, and the company's data and analytics products. ACV also offers complementary services including vehicle transportation, dealer floor-plan financing through ACV Capital, and inventory-management and pricing tools. The company is publicly traded and headquartered in Buffalo, New York. It does not currently publish a public developer API or developer portal; this profile captures its public identity and security posture.
 image: https://cdn.prod.website-files.com/61df0075e6ac6a4373114030/6214df2c7223d937aad401a3_Open%20Graph%20Image.jpg
@@ -178,8 +207,8 @@ overview: 'ACV Auctions is listed with 1 API on the [APIs.io](https://apis.io/) 
   The ACV Auctions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ACV Auctions'' developer surface includes support, engineering blog, pricing, and 21 more developer resources.'
-random_paper: 5
+  ACV Auctions'' developer surface includes support, engineering blog, pricing, and 26 more developer resources.'
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -194,29 +223,40 @@ rules:
     warn: 1
   slug: acv-auctions-rules
 score:
-  band: emerging
-  composite: 22.8
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 27.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.75
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 6.7
-    developer_ergonomics: 20.7
-    discoverability: 58.9
-    operational_transparency: 2.6
+    contract_quality: 7.9
+    developer_ergonomics: 27.9
+    discoverability: 60.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 24.5
+  previous_composite: 26.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -227,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -238,7 +278,7 @@ score:
 screenshot: https://apis.io/screenshots/acv-auctions/acv-auctions-2026-07-25T181541.png
 security:
 - kind: domain-security
-  name: Acv Auctions Domain Security
+  name: ACV Auctions Domain Security
   slug: acv-auctions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

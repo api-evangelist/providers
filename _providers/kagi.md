@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -67,11 +71,24 @@ apis:
   baseurl_source: declared
   description: Extract markdown content from web URLs.
   name: Kagi Extract API
+  phrasing_intents:
+  - id: extract
+    intent: Extract clean markdown from URLs
+    question: How do I pull clean markdown out of web pages with Kagi?
+  phrasing_ops: 1
   slug: kagi-extract-api
 - baseURL: https://kagi.com/api/v0
   baseurl_source: declared
   description: Perform Kagi web searches.
   name: Kagi Search API
+  phrasing_intents:
+  - id: search
+    intent: Search the web with a POST request
+    question: Can I send a Kagi search query in a JSON body?
+  - id: searchGet
+    intent: Search the web with a GET request
+    question: Can I send a Kagi web search query as a URL parameter?
+  phrasing_ops: 2
   slug: kagi-search-api
 artifact_total: 17
 collections:
@@ -85,6 +102,11 @@ collections:
   name: Kagi Search API
   slug: open-kagi
 common:
+- group: other
+  href: https://artifacts.apis.io/kagi/capabilities/kagi-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kagi-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/kagi/plans/kagi-plans-pricing.yml
   title: ''
@@ -160,6 +182,11 @@ common:
   title: ''
   type: ChangeLog
   url: https://kagi.com/changelog
+- group: other
+  href: https://artifacts.apis.io/kagi/privacy/kagi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kagi-privacy-policy.yml
 created: '2026-05-23'
 description: Kagi is a privacy-focused premium search engine that also operates a commercial APIs portfolio for developers. The Kagi APIs Portal exposes Search, Enrichment, Universal Summarizer, and FastGPT endpoints, plus a free Small Web RSS feed for non-commercial use. The portal includes an API Playground, usage dashboard, and API key management with IP allowlists and per-product scopes. Kagi publishes an OpenAPI specification and ships official client libraries in Python, Go, Rust, and TypeScript. Billing is pay-per-use with monthly invoicing and a Discord community for developer support.
 finops:
@@ -176,18 +203,18 @@ modified: '2026-05-23'
 name: Kagi
 nav: Providers
 network: true
-overview: 'Kagi publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Extract API, Search API, and 4 more. Tagged areas include Search, Premium Search, AI Search, Summarization, and FastGPT.
+overview: 'Kagi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Extract API, Search API, and 4 more. Tagged areas include Search, Premium Search, AI Search, Summarization, and FastGPT.
 
 
   The Kagi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kagi''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 12 more developer resources.'
+  Kagi''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 14 more developer resources.'
 plans:
 - name: Kagi Plans Pricing
   plan_count: 1
   slug: kagi-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Kagi Rate Limits
@@ -207,29 +234,52 @@ rules:
   slug: kagi-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.74
+      facet: regulatory
+      mean: 15.1
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.87
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 51.2
+    contract_quality: 55.3
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 39.4
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 40.0
+      marker_coverage: 0.0
       total: 5
   regulatory:
     applies: true
@@ -237,8 +287,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -266,7 +316,7 @@ tags:
 - FastGPT
 - Data Enrichment
 - OpenAPI
-- Pay-Per-Use
+- Pay-per-use
 - Privacy
 - LLM
 - Web Index

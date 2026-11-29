@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.6
-  scored_at: '2026-11-06'
+  score: 37.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
-  name: Disban Io Agentic Access
+  name: disban-io Agentic Access
   operation_count: 16
   slug: disban-io-agentic-access
   summary_line: 16 operations · 10 acting · 2 human-in-the-loop
@@ -75,6 +79,7 @@ apis:
   slug: disban-io-keys-api
 - baseURL: https://disban.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Plans API from disban-io — 1 operation(s) for plans.
   name: disban-io Plans API
   slug: disban-io-plans-api
@@ -226,6 +231,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://disban.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/disban-io/terms/disban-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/disban-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/disban-io/privacy/disban-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/disban-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/disban-io/eligibility/disban-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/disban-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/disban-io/ai-preferences/disban-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/disban-io-ai-preferences.yml
 created: '2026-10-30'
 description: Disban provides an email‑domain classification API that helps developers detect disposable, free, alias, testing, parked or unknown email domains during user sign‑up flows. The service offers a free beta with 2,000 checks per month and supports GET requests without authentication for limited usage. It supplies SDKs for npm and PyPI, and an MCP server for batch checks. Disban aims to improve signup security and reduce fraud by filtering low‑quality email addresses.
 image: https://disban.io/og.png
@@ -262,21 +287,21 @@ modified: '2026-10-30'
 name: disban-io
 nav: Providers
 network: true
-overview: 'disban-io publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Batch API, Check API, and 6 more. Tagged areas include Company, Email, Disposable Email, Security, and Fraud Prevention.
+overview: 'disban-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Auth API, Batch API, Check API, and 6 more. Tagged areas include Company, Email, Disposable Email, Security, and Fraud Prevention.
 
 
   The disban-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  disban-io''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
+  disban-io''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 25 more developer resources.'
 plans:
-- name: Disban Io Plans Pricing
+- name: disban-io Plans Pricing
   plan_count: 0
   slug: disban-io-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 4
-  name: Disban Io Rate Limits
+  name: disban-io Rate Limits
   slug: disban-io-rate-limits
 rules:
 - authorship: generated
@@ -292,29 +317,52 @@ rules:
     warn: 3
   slug: disban-io-rules
 scopes:
-- name: Disban Io Scopes
+- name: disban-io Scopes
   scope_count: 0
   slug: disban-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.9
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.66
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 59.5
-    developer_ergonomics: 50.5
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 51.5
+    contract_quality: 67.1
+    developer_ergonomics: 68.3
+    discoverability: 75.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,22 +378,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/disban-io/disban-io-2026-11-03T130749.png
 security:
 - kind: authentication
-  name: Disban Io Authentication
+  name: disban-io Authentication
   slug: disban-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Disban Io Domain Security
+  name: disban-io Domain Security
   slug: disban-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

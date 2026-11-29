@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The REST API behind the Hnry app. It backs the Hnry iOS/Android clients and the published Hnry Zapier integration, which exposes create/find operations over clients, invoices, invoice line items and e
@@ -151,6 +155,26 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/hnry-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/hnry/terms/hnry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hnry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hnry/privacy/hnry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hnry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hnry/compliance/hnry-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hnry-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hnry/eligibility/hnry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hnry-eligibility.yml
 created: '2026-08-22'
 description: Hnry is a New Zealand-founded financial administration and accounting service for sole traders, contractors and freelancers, operating in New Zealand, Australia and the United Kingdom. Customers are issued a dedicated "Hnry Account" bank account; every payment that lands in it is automatically split — income tax, GST/VAT, ACC levies, Medicare levy and student loan repayments are calculated, deducted and paid to the revenue authority in real time, and the remainder is passed straight through to the customer. On top of that payment rail Hnry runs invoicing, invoice chasing, expense capture and review, allocations to savings/investments/charities, business reporting, tax filing and a Hnry Business Mastercard. Pricing is a single usage-based fee of 1% of each inbound payment plus tax, annually capped. The platform is a Rails application at app.hnry.io with a REST API that backs the mobile apps and a public Zapier integration; the API reference at app.hnry.io/api-docs and the "Developer
   Platform" workspace page are both credential-gated, so no machine-readable contract is published.
@@ -163,21 +187,32 @@ network: true
 overview: 'Hnry is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Accounting, Tax, Payments, Invoicing, and Expense Management.
 
 
-  Hnry''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 17 more developer resources.'
+  Hnry''s developer surface includes pricing, signup flow, support, engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Hnry Plans Pricing
   plan_count: 3
   slug: hnry-plans-pricing
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Hnry Rate Limits
   slug: hnry-rate-limits
 score:
   band: thin
-  composite: 35.3
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    base: 33.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.93
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -185,12 +220,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -202,7 +237,7 @@ score:
     - anz
     - europe
     - united-kingdom-ireland
-  previous_composite: 35.3
+  previous_composite: 34.9
   provenance:
     conformance: first-party
   regulatory:
@@ -211,8 +246,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

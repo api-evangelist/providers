@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Ayble Health API (no machine-readable contract discovered)
@@ -156,6 +160,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.ayblehealth.com/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/ayble/terms/ayble-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ayble-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ayble/privacy/ayble-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ayble-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ayble/eligibility/ayble-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ayble-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ayble/ai-preferences/ayble-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ayble-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ayble/data-license/ayble-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ayble-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Ayble health site serves HTML shells for OpenAPI endpoints, no machine‑readable spec found.
@@ -196,14 +225,14 @@ modified: '2026-10-29'
 name: Ayble
 nav: Providers
 network: true
-overview: 'Ayble is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Telehealth, Digestive Health, VirtualClinic, and Employer Benefits.
+overview: 'Ayble is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Telehealth, Digestive Health, Virtual Clinic, and Employer Benefits.
 
 
   The Ayble catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Ayble''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 18 more developer resources.'
-random_paper: 21
+  Ayble''s developer surface includes authentication, getting-started guide, documentation, engineering blog, and 23 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -219,29 +248,40 @@ rules:
   slug: ayble-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 34.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.4
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 35.6
-    contract_quality: 33.8
-    developer_ergonomics: 28.6
-    discoverability: 57.1
-    operational_transparency: 15.8
+    contract_quality: 34.2
+    developer_ergonomics: 35.7
+    discoverability: 67.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.3
+  previous_composite: 35.4
   provenance:
     conformance: first-party
     contracts:
@@ -261,13 +301,14 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ayble/ayble-2026-11-03T121449.png
 security:
 - kind: authentication
@@ -283,7 +324,7 @@ tags:
 - Health
 - Telehealth
 - Digestive Health
-- VirtualClinic
+- Virtual Clinic
 - Employer Benefits
 - Healthcare
 website: https://www.ayblehealth.com/

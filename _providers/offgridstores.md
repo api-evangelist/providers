@@ -17,6 +17,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Universal Commerce Protocol (UCP) shopping service, exposed over MCP at https://offgridstores.com/api/ucp/mcp. The server identifies itself as "universal-commerce" 0.1.0 speaking MCP protocol 2025-06-
@@ -189,6 +194,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/offgridstores-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/offgridstores/terms/offgridstores-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/offgridstores-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/offgridstores/privacy/offgridstores-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/offgridstores-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/offgridstores/eligibility/offgridstores-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/offgridstores-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/offgridstores/ai-preferences/offgridstores-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/offgridstores-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/offgridstores/data-license/offgridstores-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/offgridstores-data-license.yml
 created: '2026-08-26'
 description: 'Off Grid Stores is a US direct-to-consumer retailer of off-grid solar equipment — solar generators and kits, portable and rigid panels, LiFePO4 battery banks, inverters, charge controllers and composting toilets — operating from offgridstores.com. It publishes no traditional developer program, but its Shopify-hosted storefront exposes a substantial, entirely anonymous machine surface on its own domain: an agents.md/llms.txt agent contract (indexed by a dedicated /sitemap_agentic_discovery.xml), a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp declaring UCP 2026-04-08, two live Model Context Protocol servers (a 13-tool UCP commerce server and a 5-tool Storefront MCP server), an anonymously introspectable Storefront GraphQL API of 422 types, and the storefront JSON endpoints for products, collections and cart.'
 image: https://offgridstores.com/cdn/shop/files/Off_Grid_Stores_Logo_1204x630.png
@@ -204,26 +234,37 @@ network: true
 overview: 'Off Grid Stores - All Things Off-Grid Solar is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Retail, and off-grid solar.
 
 
-  Off Grid Stores - All Things Off-Grid Solar''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 23 more developer resources.'
+  Off Grid Stores - All Things Off-Grid Solar''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 28 more developer resources.'
 plans:
-- name: Offgridstores Plans Pricing
+- name: Off Grid Stores - All Things Off-Grid Solar Plans Pricing
   plan_count: 0
   slug: offgridstores-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Offgridstores Rate Limits
+  name: Off Grid Stores - All Things Off-Grid Solar Rate Limits
   slug: offgridstores-rate-limits
 scopes:
-- name: Offgridstores Scopes
+- name: Off Grid Stores - All Things Off-Grid Solar Scopes
   scope_count: 4
   slug: offgridstores-scopes
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 27.8
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 26.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.07
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -231,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 9.3
+    contract_quality: 10.7
     developer_ergonomics: 30.4
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 27.8
+  previous_composite: 29.1
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -247,9 +288,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,11 +299,11 @@ score:
 screenshot: https://apis.io/screenshots/offgridstores/offgridstores-2026-09-02T150831.png
 security:
 - kind: authentication
-  name: Offgridstores Authentication
+  name: Off Grid Stores - All Things Off-Grid Solar Authentication
   slug: offgridstores-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Offgridstores Domain Security
+  name: Off Grid Stores - All Things Off-Grid Solar Domain Security
   slug: offgridstores-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

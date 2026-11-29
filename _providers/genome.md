@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -53,11 +57,21 @@ apis:
   baseurl_source: declared
   description: Direct card processing. One endpoint dispatching eight transaction types — AUTH, AUTH3D, SALE, SALE3D, SETTLE, REFUND, VOID and CHECK — accepting form-encoded or JSON bodies.
   name: Genome Host-to-Host API
+  phrasing_intents:
+  - id: processTransaction
+    intent: Process a card transaction
+    question: How do I authorize a card payment over the host-to-host API?
+  phrasing_ops: 1
   slug: genome-host-to-host-api
 - baseURL: https://api.genome.eu
   baseurl_source: declared
   description: Send funds to cardholders using full card data or a tokenized card. The synchronous response is pending; the final status arrives on the merchant callback. No reversal operation exists.
   name: Genome Payouts API
+  phrasing_intents:
+  - id: initPayout
+    intent: Send a payout to a cardholder
+    question: How do I pay out funds to a cardholder?
+  phrasing_ops: 1
   slug: genome-payouts-api
 - description: SEPA credit transfer payouts by IBAN, with a companion transaction-status surface. Amounts can be read including or excluding the SEPA payout fee. No OpenAPI is published for this surface.
   name: Genome SEPA Payout API
@@ -90,6 +104,11 @@ collections:
   name: Genome Payments API
   slug: open-genome
 common:
+- group: other
+  href: https://artifacts.apis.io/genome/capabilities/genome-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/genome-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/genome/rules/genome-rules.yml
   title: ''
@@ -295,6 +314,21 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/genome-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/genome/terms/genome-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/genome-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/genome/privacy/genome-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/genome-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/genome/eligibility/genome-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/genome-eligibility.yml
 created: '2025-03-01'
 description: 'Genome, operated by UAB "Maneuver LT" of Vilnius, is an Electronic Money Institution licensed and supervised by the Bank of Lithuania. It runs multi-currency personal and business accounts, issues Visa cards, and sells a merchant payments stack that is documented as six public API surfaces: the Host-to-Host API for direct card processing (AUTH, AUTH3D, SALE, SALE3D, SETTLE, REFUND, VOID and CHECK), the Payout API for sending funds to cardholders, the SEPA Payout API, the Query on Demand reporting API, a Verification of Payee API returning the EPC scheme''s match outcomes, and a Berlin Group NextGenPSD2 dedicated interface offered free of charge to registered AISPs and PISPs. Batch transfers are submitted as ISO 20022 pain.001.001.03. Outcomes are carried in a proprietary 137-code response envelope rather than HTTP status codes, and Genome publishes no OpenAPI, AsyncAPI, MCP server or /.well-known/ document on any of its hosts.'
 finops:
@@ -329,13 +363,13 @@ modified: '2026-09-12'
 name: Genome
 nav: Providers
 network: true
-overview: 'Genome publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Host-to-Host API, Payouts API, and 6 more. Tagged areas include Finance, Payments, Banking, Open Banking, and PSD2.
+overview: 'Genome publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Host-to-Host API, Payouts API, and 6 more. Tagged areas include Finance, Payments, Banking, Open Banking, and PSD2.
 
 
   The Genome catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Genome''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Genome''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Genome Plans Pricing
   plan_count: 22
@@ -363,28 +397,45 @@ rules:
   slug: genome-rules
 score:
   band: strong
-  composite: 64.8
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 20.4
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.71
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 68.0
+    contract_quality: 72.2
     developer_ergonomics: 73.2
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 65.5
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -401,8 +452,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

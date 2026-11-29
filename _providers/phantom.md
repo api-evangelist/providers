@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.4
-  scored_at: '2026-11-06'
+  score: 3.3
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: Solana wallet provider injected at window.phantom.solana exposing connect, disconnect, signMessage, signIn (Sign-In With Solana), signTransaction, signAllTransactions, and signAndSendTransaction. Impl
@@ -297,6 +301,16 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/phantom
+- group: commercial
+  href: https://artifacts.apis.io/phantom/terms/phantom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phantom-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/phantom/data-license/phantom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phantom-data-license.yml
 created: '2026-05-24'
 description: Phantom is a self-custodial multi-chain crypto wallet for Solana, Ethereum, Polygon, Base, Bitcoin, Sui, Monad, and HyperEVM, distributed as a mobile app (iOS/Android) and browser extension with more than 20 million users. For developers, Phantom exposes injected Provider APIs per chain on window.phantom (Solana, EVM, Bitcoin, Sui) following the Wallet Standard and EIP-1193, a Universal Link / phantom:// Deeplinks API for mobile dApp integration with encrypted session handshakes, a multi-platform Connect SDK suite (React, React Native, Browser SDKs) with embedded wallet support and OAuth social login (Google, Apple), and a Phantom MCP Server that exposes 27 tools across wallet operations, swaps, portfolio rebalancing, and Hyperliquid perpetuals for AI agents — each agent receives its own wallet via device-code authentication. Apps register through the Phantom Portal to obtain an App ID, configure redirect URLs, verify domains, and opt into auto-confirm contracts.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/phantom.png
@@ -312,13 +326,29 @@ network: true
 overview: 'Phantom is listed with 10 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Base, Bitcoin, Blockchain, Cryptocurrency, and Deep Links.
 
 
-  Phantom''s developer surface includes developer portal, documentation, signup flow, GitHub presence, code examples, tooling, changelog, and 49 more developer resources.'
-random_paper: 15
+  Phantom''s developer surface includes developer portal, documentation, signup flow, GitHub presence, code examples, tooling, changelog, and 51 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.32
+      facet: regulatory
+      mean: 19.5
+      score: 10.7
+      weight: 0.15
+    - against: base
+      contribution: -0.12
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 26.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.74
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 9
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -326,16 +356,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 42.9
-    discoverability: 65.8
-    operational_transparency: 47.4
+    discoverability: 66.7
+    operational_transparency: 42.9
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 24.2
+  previous_composite: 24.7
   provenance:
     mcp: first-party
   regulatory:
@@ -344,8 +374,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

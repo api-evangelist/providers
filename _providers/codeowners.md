@@ -51,7 +51,7 @@ overview: 'CODEOWNERS is profiled on the [APIs.io](https://apis.io/) network. Ta
 
 
   CODEOWNERS''s developer surface includes documentation, tooling, and 5 more developer resources.'
-random_paper: 1
+random_paper: 15
 screenshot: https://apis.io/screenshots/codeowners/codeowners-2026-06-20T174703.png
 slug: codeowners
 tags:

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/heptio/hosts/heptio-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/heptio-hosts.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -57,6 +66,16 @@ common:
   title: ''
   type: Website
   url: http://www.heptio.com
+coverage:
+  checked: '2026-11-25'
+  detail: Heptio was acquired by VMware in 2018; www.heptio.com and heptio.com return no HTTP response and its open-source projects moved to github.com/vmware-tanzu, so no API surface remains.
+  evidence:
+  - status: 0
+    url: https://www.heptio.com
+  - status: 200
+    url: https://github.com/heptio
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Heptio was a Seattle-based cloud-native software company founded in 2016 by Craig McLuckie and Joe Beda, two of the original co-creators of Kubernetes, to help enterprises adopt and operate Kubernetes. It built a suite of widely used open-source Kubernetes tools including Ark (later renamed Velero) for backup and restore, Sonobuoy for conformance testing, Contour as an Envoy-based ingress controller, ksonnet, and Gimbal. Heptio was acquired by VMware in November 2018 and folded into the VMware Tanzu portfolio; the company brand was retired and most of its open-source projects were migrated from the github.com/heptio organization to github.com/vmware-tanzu. This profile is preserved as a historical/defunct-company record in the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/heptio.png
@@ -66,12 +85,12 @@ name: Heptio
 nav: Providers
 network: true
 overview: Heptio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Kubernetes, Cloud-Native, and Containers.
-random_paper: 1
+random_paper: 25
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,14 +113,15 @@ score:
     - north-america
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

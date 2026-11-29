@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Partner-facing REST API that provides full access to certifications and desktop security controls, allowing MSP partners to automate security workflows, integrate with other systems, and sync device s
@@ -129,6 +133,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cybersmart-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cybersmart/terms/cybersmart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cybersmart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cybersmart/privacy/cybersmart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cybersmart-privacy-policy.yml
 created: '2026-07-17'
 description: CyberSmart is a UK-based cybersecurity platform for SMEs and the managed service providers (MSPs) that serve them, backed by Seedcamp. It automates security certification and continuous compliance — including government-backed Cyber Essentials, Cyber Essentials Plus, IASME and GDPR readiness — alongside device-level security monitoring, patch management, policy management, security awareness training, and cyber insurance. Partners integrate CyberSmart through its OAuth2-authenticated Ticketing API, which exposes certifications and desktop security controls so MSPs can automate workflows and sync device security and compliance data into their own systems. The company operates a four-tier partner program (Registered, Growth, Advanced, Strategic) and is independently certified to ISO/IEC 27001.
 image: https://cybersmart.co.uk/wp-content/uploads/2026/05/cropped-favicon-512x512-1-192x192.png
@@ -140,13 +154,24 @@ network: true
 overview: 'CyberSmart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Compliance, Cyber Essentials, and Security Certification.
 
 
-  CyberSmart''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 13 more developer resources.'
-random_paper: 4
+  CyberSmart''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 15 more developer resources.'
+random_paper: 18
 score:
   band: thin
-  composite: 34.8
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 30.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.84
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -154,18 +179,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 34.8
+  previous_composite: 33.8
   provenance:
     conformance: first-party
   regulatory:
@@ -178,8 +203,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,19 +213,19 @@ score:
 screenshot: https://apis.io/screenshots/cybersmart/cybersmart-2026-07-25T211030.png
 security:
 - kind: authentication
-  name: Cybersmart Authentication
+  name: CyberSmart Authentication
   slug: cybersmart-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Cybersmart Domain Security
+  name: CyberSmart Domain Security
   slug: cybersmart-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cybersmart Vulnerability Disclosure
+  name: CyberSmart Vulnerability Disclosure
   slug: cybersmart-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Cybersmart Trust Center
+  name: CyberSmart Trust Center
   slug: cybersmart-trust-center
   summary_line: Cyber Essentials, Cyber Essentials Plus, ISO/IEC 27001, GDPR
 slug: cybersmart

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: grpc://localhost:3343
@@ -260,6 +264,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/picarro-monitor-analyzer-health.md
+- group: commercial
+  href: https://artifacts.apis.io/picarro/terms/picarro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/picarro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/picarro/privacy/picarro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/picarro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/picarro/compliance/picarro-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/picarro-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/picarro/eligibility/picarro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/picarro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/picarro/data-license/picarro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/picarro-data-license.yml
 created: '2026-08-02'
 description: Picarro, Inc. is a Santa Clara, California company that builds high-precision gas concentration and stable-isotope analyzers based on Cavity Ring-Down Spectroscopy (CRDS), together with the cloud software and mobile platforms that turn those measurements into operational decisions. Its instruments measure more than 700 compounds — methane, ethane, CO2, N2O, ammonia, ethylene oxide, hydrogen peroxide, water isotopes and cleanroom-level airborne molecular contamination — at parts-per- billion and parts-per-trillion sensitivity. Picarro serves natural gas utilities (mobile methane leak detection and the Picarro Surveyor programme), sterilization and EtO facilities, refinery and chemical-plant fenceline monitoring, semiconductor cleanrooms and FOUP contamination control, pharmaceutical manufacturing, and atmospheric and earth-science research. The company reports 25+ years of operation, 5,000+ instruments installed in about 100 countries, and 77 patents. Its software side is P-Cubed,
   a cloud data-processing and storage platform with a customer-facing API for custom data transformation routines, a companion mobile app for field leak investigations, and — for semiconductor deployments — a publicly published gRPC/ProtoBuf interface (picarro/sam-foup-public) for external control and monitoring of Picarro Edge systems.
@@ -275,8 +304,8 @@ overview: 'Picarro is listed with 4 APIs on the [APIs.io](https://apis.io/) netw
   The Picarro catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Picarro''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 37 more developer resources.'
-random_paper: 8
+  Picarro''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 42 more developer resources.'
+random_paper: 24
 scopes:
 - name: Picarro Scopes
   scope_count: 9
@@ -284,9 +313,20 @@ scopes:
   summary_line: 9 scopes · authorizationCode/implicit/password/clientCredentials
 score:
   band: developing
-  composite: 45.5
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    base: 44.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.66
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -294,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 4.5
-    contract_quality: 39.6
+    contract_quality: 44.8
     developer_ergonomics: 42.3
     discoverability: 62.5
-    operational_transparency: 34.2
-  previous_composite: 45.5
+    operational_transparency: 38.1
+  previous_composite: 47.7
   provenance:
     conformance: derived
     mcp: derived
@@ -310,9 +350,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

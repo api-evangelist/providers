@@ -15,45 +15,46 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 54
-  human_in_the_loop: 2
+- acting_count: 229
+  human_in_the_loop: 4
   name: Oracle Essbase Agentic Access
-  operation_count: 99
+  operation_count: 435
   slug: oracle-essbase-agentic-access
-  summary_line: 99 operations · 54 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 435 operations · 229 acting · 4 human-in-the-loop
+api_count: 2
 apis:
 - description: 'Java API for developing applications that interact with Oracle Essbase for data loading, calculations, and retrievals. Provides libraries, samples, and documentation for building Essbase client tools '
   name: Essbase Java API
   slug: essbase-java-api
-- description: C API for building high-performance applications that interact with Essbase databases. Includes the Grid API for Smart View-like functionality and the Outline API for programmatic outline manipulation
-  name: Essbase C API
-  slug: essbase-c-api
 - description: 'MaxL is the multi-dimensional database access language for Essbase that provides a scripting-based interface for administering and querying Essbase. It enables automation of administrative operations '
   name: Essbase MaxL Scripting Interface
   slug: essbase-maxl-scripting-interface
@@ -155,7 +156,217 @@ apis:
   description: Manage server-level and application-level substitution variables
   name: Oracle Essbase Variables API
   slug: oracle-essbase-variables-api
-artifact_total: 107
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The About Essbase API from Oracle Essbase — 2 operation(s) for about essbase.
+  name: Oracle Essbase About Essbase API
+  slug: oracle-essbase-about-essbase-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Aggregate Storage Load Buffers API from Oracle Essbase — 2 operation(s) for aggregate storage load buffers.
+  name: Oracle Essbase Aggregate Storage Load Buffers API
+  slug: oracle-essbase-aggregate-storage-load-buffers-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The AI API from Oracle Essbase — 17 operation(s) for ai.
+  name: Oracle Essbase AI API
+  slug: oracle-essbase-ai-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Application Connections API from Oracle Essbase — 5 operation(s) for application connections.
+  name: Oracle Essbase Application Connections API
+  slug: oracle-essbase-application-connections-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Application Datasources API from Oracle Essbase — 3 operation(s) for application datasources.
+  name: Oracle Essbase Application Datasources API
+  slug: oracle-essbase-application-datasources-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Application Logs API from Oracle Essbase — 3 operation(s) for application logs.
+  name: Oracle Essbase Application Logs API
+  slug: oracle-essbase-application-logs-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Application Role Provisioning API from Oracle Essbase — 2 operation(s) for application role provisioning.
+  name: Oracle Essbase Application Role Provisioning API
+  slug: oracle-essbase-application-role-provisioning-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Application Settings and Statistics API from Oracle Essbase — 4 operation(s) for application settings and statistics.
+  name: Oracle Essbase Application Settings and Statistics API
+  slug: oracle-essbase-application-settings-and-statistics-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Audit Trail API from Oracle Essbase — 1 operation(s) for audit trail.
+  name: Oracle Essbase Audit Trail API
+  slug: oracle-essbase-audit-trail-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Batch Outline Editing API from Oracle Essbase — 1 operation(s) for batch outline editing.
+  name: Oracle Essbase Batch Outline Editing API
+  slug: oracle-essbase-batch-outline-editing-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The CentralizedURL API from Oracle Essbase — 1 operation(s) for centralizedurl.
+  name: Oracle Essbase Centralized URL API
+  slug: oracle-essbase-centralizedurl-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Database Settings and Statistics API from Oracle Essbase — 16 operation(s) for database settings and statistics.
+  name: Oracle Essbase Database Settings and Statistics API
+  slug: oracle-essbase-database-settings-and-statistics-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Database Size Statistics API from Oracle Essbase — 1 operation(s) for database size statistics.
+  name: Oracle Essbase Database Size Statistics API
+  slug: oracle-essbase-database-size-statistics-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Drill Through Reports API from Oracle Essbase — 3 operation(s) for drill through reports.
+  name: Oracle Essbase Drill Through Reports API
+  slug: oracle-essbase-drill-through-reports-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Email API from Oracle Essbase — 3 operation(s) for email.
+  name: Oracle Essbase Email API
+  slug: oracle-essbase-email-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Execute MDX API from Oracle Essbase — 2 operation(s) for execute mdx.
+  name: Oracle Essbase Execute MDX API
+  slug: oracle-essbase-execute-mdx-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The File Scanner API from Oracle Essbase — 2 operation(s) for file scanner.
+  name: Oracle Essbase File Scanner API
+  slug: oracle-essbase-file-scanner-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Global Connections API from Oracle Essbase — 6 operation(s) for global connections.
+  name: Oracle Essbase Global Connections API
+  slug: oracle-essbase-global-connections-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Global Datasources API from Oracle Essbase — 6 operation(s) for global datasources.
+  name: Oracle Essbase Global Datasources API
+  slug: oracle-essbase-global-datasources-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Grid API from Oracle Essbase — 4 operation(s) for grid.
+  name: Oracle Essbase Grid API
+  slug: oracle-essbase-grid-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Grid Preferences API from Oracle Essbase — 1 operation(s) for grid preferences.
+  name: Oracle Essbase Grid Preferences API
+  slug: oracle-essbase-grid-preferences-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Group Provisioning Report API from Oracle Essbase — 6 operation(s) for group provisioning report.
+  name: Oracle Essbase Group Provisioning Report API
+  slug: oracle-essbase-group-provisioning-report-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Layouts API from Oracle Essbase — 3 operation(s) for layouts.
+  name: Oracle Essbase Layouts API
+  slug: oracle-essbase-layouts-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Location Aliases API from Oracle Essbase — 2 operation(s) for location aliases.
+  name: Oracle Essbase Location Aliases API
+  slug: oracle-essbase-location-aliases-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The MDX Reports API from Oracle Essbase — 3 operation(s) for mdx reports.
+  name: Oracle Essbase MDX Reports API
+  slug: oracle-essbase-mdx-reports-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Outline Viewer API from Oracle Essbase — 7 operation(s) for outline viewer.
+  name: Oracle Essbase Outline Viewer API
+  slug: oracle-essbase-outline-viewer-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Performance Analyzer API from Oracle Essbase — 4 operation(s) for performance analyzer.
+  name: Oracle Essbase Performance Analyzer API
+  slug: oracle-essbase-performance-analyzer-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Platform Service Settings API from Oracle Essbase — 3 operation(s) for platform service settings.
+  name: Oracle Essbase Platform Service Settings API
+  slug: oracle-essbase-platform-service-settings-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Preferences API from Oracle Essbase — 1 operation(s) for preferences.
+  name: Oracle Essbase Preferences API
+  slug: oracle-essbase-preferences-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Properties API from Oracle Essbase — 2 operation(s) for properties.
+  name: Oracle Essbase Properties API
+  slug: oracle-essbase-properties-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The ROCluster API from Oracle Essbase — 4 operation(s) for rocluster.
+  name: Oracle Essbase RO Cluster API
+  slug: oracle-essbase-rocluster-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Rules API from Oracle Essbase — 5 operation(s) for rules.
+  name: Oracle Essbase Rules API
+  slug: oracle-essbase-rules-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Sandbox Dimension API from Oracle Essbase — 2 operation(s) for sandbox dimension.
+  name: Oracle Essbase Sandbox Dimension API
+  slug: oracle-essbase-sandbox-dimension-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Scenarios API from Oracle Essbase — 12 operation(s) for scenarios.
+  name: Oracle Essbase Scenarios API
+  slug: oracle-essbase-scenarios-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Server Variables API from Oracle Essbase — 2 operation(s) for server variables.
+  name: Oracle Essbase Server Variables API
+  slug: oracle-essbase-server-variables-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Service Role Provisioning API from Oracle Essbase — 2 operation(s) for service role provisioning.
+  name: Oracle Essbase Service Role Provisioning API
+  slug: oracle-essbase-service-role-provisioning-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Streaming Data Load API from Oracle Essbase — 2 operation(s) for streaming data load.
+  name: Oracle Essbase Streaming Data Load API
+  slug: oracle-essbase-streaming-data-load-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Streaming Dimension Build API from Oracle Essbase — 3 operation(s) for streaming dimension build.
+  name: Oracle Essbase Streaming Dimension Build API
+  slug: oracle-essbase-streaming-dimension-build-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Templates and Utilities API from Oracle Essbase — 2 operation(s) for templates and utilities.
+  name: Oracle Essbase Templates and Utilities API
+  slug: oracle-essbase-templates-and-utilities-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The URLs API from Oracle Essbase — 1 operation(s) for urls.
+  name: Oracle Essbase URLs API
+  slug: oracle-essbase-urls-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The User Provisioning Report API from Oracle Essbase — 6 operation(s) for user provisioning report.
+  name: Oracle Essbase User Provisioning Report API
+  slug: oracle-essbase-user-provisioning-report-api
+- baseURL: https://{host}/essbase/rest/v1
+  baseurl_source: declared
+  description: The Workbook Utilities API from Oracle Essbase — 1 operation(s) for workbook utilities.
+  name: Oracle Essbase Workbook Utilities API
+  slug: oracle-essbase-workbook-utilities-api
+artifact_total: 156
 collections:
 - collection_type: postman
   name: Oracle Essbase REST Application Configuration API
@@ -275,6 +486,61 @@ collections:
   name: Oracle Essbase REST Application Configuration Variables API
   slug: open-oracle-essbase-variables-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/oracle-essbase/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/conventions/oracle-essbase-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/oracle-essbase-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/rules/oracle-essbase-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-essbase-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/rules/oracle-essbase-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/oracle-essbase-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/json-ld/oracle-essbase-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/oracle-essbase-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/vocabulary/oracle-essbase-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/oracle-essbase-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/data-model/oracle-essbase-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/oracle-essbase-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/errors/oracle-essbase-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/oracle-essbase-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/oracle-essbase/conformance/oracle-essbase-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/oracle-essbase-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-essbase/hosts/oracle-essbase-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oracle-essbase-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-essbase/vendors/oracle-essbase-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oracle-essbase-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/oracle-essbase/plans/oracle-essbase-plans-pricing.yml
   title: ''
@@ -365,7 +631,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://www.oracle.com/business-analytics/essbase.html
+  url: https://docs.oracle.com/en/database/other-databases/essbase/
 - group: start
   title: ''
   type: Login
@@ -376,22 +642,42 @@ common:
   url: https://www.oracle.com/cloud/free/
 - group: other
   title: ''
-  type: Downloads
-  url: https://www.oracle.com/database/technologies/essbase-downloads.html
-- group: learn
-  title: ''
-  type: Tutorials
-  url: https://docs.oracle.com/en/database/other-databases/essbase/21/essug/essbase-tutorials.html
-- group: other
-  title: ''
   type: Licensing
   url: https://www.oracle.com/corporate/pricing/specialty-topics.html
 - group: operate
   title: ''
   type: ChangeLog
   url: https://docs.oracle.com/en/database/other-databases/essbase/21/essop/index.html
+- group: commercial
+  href: https://artifacts.apis.io/oracle-essbase/terms/oracle-essbase-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-essbase-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-essbase/eligibility/oracle-essbase-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-essbase-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-essbase/ai-preferences/oracle-essbase-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-essbase-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-essbase/data-license/oracle-essbase-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-essbase-data-license.yml
+- group: learn
+  title: ''
+  type: Tutorials
+  url: https://docs.oracle.com/en/database/other-databases/essbase/21/tutorials.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.oracle.com/en/database/other-databases/essbase/21/essrt/rest-endpoints.html
 created: '2024-01-01'
-description: Oracle Essbase is a multi-dimensional database management system that provides a multidimensional analytical platform for business intelligence applications, financial consolidation, planning, budgeting, and forecasting.
+description: Oracle Essbase is a multi-dimensional database management system that provides a multidimensional analytical platform for business intelligence applications, financial consolidation, planning, budgeting, and forecasting. Oracle publishes a 383-operation REST API (Swagger 2.0) for Essbase 21c, alongside Java API, MaxL scripting and a command line interface for automating application, database, calculation and security administration on self-managed and OCI-deployed Essbase servers.
 finops:
 - has_sources: true
   method: generated
@@ -411,6 +697,9 @@ json_schemas:
 - name: ApplicationList
   property_count: 7
   slug: oracle-essbase-applicationlist
+- name: AttributeOutlineSettings
+  property_count: 13
+  slug: oracle-essbase-attribute-outline-settings
 - name: Oracle Essbase Connection
   property_count: 10
   slug: oracle-essbase-connection
@@ -426,9 +715,15 @@ json_schemas:
 - name: DatabaseList
   property_count: 6
   slug: oracle-essbase-databaselist
+- name: Datasource
+  property_count: 20
+  slug: oracle-essbase-datasource
 - name: Oracle Essbase Dimension
   property_count: 5
   slug: oracle-essbase-dimension
+- name: DrillthroughBean
+  property_count: 10
+  slug: oracle-essbase-drillthrough-bean
 - name: Error
   property_count: 3
   slug: oracle-essbase-error
@@ -480,6 +775,9 @@ json_schemas:
 - name: Lock
   property_count: 5
   slug: oracle-essbase-lock
+- name: MemberBean
+  property_count: 19
+  slug: oracle-essbase-member-bean
 - name: RuntimeSubstitutionVariable
   property_count: 6
   slug: oracle-essbase-runtimesubstitutionvariable
@@ -495,6 +793,9 @@ json_schemas:
 - name: Oracle Essbase Session
   property_count: 10
   slug: oracle-essbase-session
+- name: StorageStatistics
+  property_count: 23
+  slug: oracle-essbase-storage-statistics
 - name: Oracle Essbase User
   property_count: 8
   slug: oracle-essbase-user
@@ -520,22 +821,22 @@ jsonld:
   property_count: 13
   slug: oracle-essbase-context
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Oracle Essbase
 nav: Providers
 network: true
-overview: 'Oracle Essbase publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Configuration API, Applications API, Connections API, and 20 more. Tagged areas include Analytics, Budgeting, Business Intelligence, Financial Consolidation, and Multi-Dimensional Database.
+overview: 'Oracle Essbase publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Application Configuration API, Applications API, Connections API, and 61 more. Tagged areas include Analytics, Budgeting, Business Intelligence, Financial Consolidation, and Multi-Dimensional Database.
 
 
-  The Oracle Essbase catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Oracle Essbase catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Oracle Essbase''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, signup flow, and 20 more developer resources.'
+  Oracle Essbase''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Oracle Essbase Plans Pricing
   plan_count: 2
   slug: oracle-essbase-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Oracle Essbase Rate Limits
@@ -552,44 +853,76 @@ rules:
     info: 2
     warn: 4
   slug: oracle-essbase-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Oracle Essbase API Rules
+  rule_count: 67
+  severity_counts:
+    error: 42
+    hint: 0
+    info: 2
+    warn: 23
+  slug: oracle-essbase-rules
 score:
-  band: developing
-  composite: 48.1
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 50.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.24
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 56.3
+    artifact_dirs: 39
+    catalog_earned: 58.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 58.8
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -0.2
   facets:
-    access_clarity: 32.9
-    contract_governance: 9.8
-    contract_quality: 64.0
-    developer_ergonomics: 58.3
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 66.3
+    developer_ergonomics: 60.1
     discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 48.1
+    operational_transparency: 38.1
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 61
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 11.1
+    score: 50.0
 screenshot: https://apis.io/screenshots/oracle-essbase/oracle-essbase-2026-06-20T191127.png
 security:
 - kind: authentication
@@ -600,6 +933,12 @@ security:
   name: Oracle Essbase Domain Security
   slug: oracle-essbase-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: manage-essbase-applications
+  slug: oracle-essbase-manage-applications
+- name: run-essbase-job
+  slug: oracle-essbase-run-essbase-job
 slug: oracle-essbase
 tags:
 - Analytics
@@ -609,5 +948,5 @@ tags:
 - Multi-Dimensional Database
 - OLAP
 - Planning
-website: https://www.oracle.com/business-analytics/essbase.html
+website: https://docs.oracle.com/en/database/other-databases/essbase/
 ---

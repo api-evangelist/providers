@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.1
-  scored_at: '2026-11-06'
+  score: 48.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
-  human_in_the_loop: 2
-  name: Complyadvantage Agentic Access
+  human_in_the_loop: 1
+  name: ComplyAdvantage Agentic Access
   operation_count: 184
   slug: complyadvantage-agentic-access
-  summary_line: 184 operations · 93 acting · 2 human-in-the-loop
+  summary_line: 184 operations · 93 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.complyadvantage.com
@@ -396,12 +400,27 @@ common:
   title: ''
   type: Login
   url: https://mesh.complyadvantage.com/
+- group: commercial
+  href: https://artifacts.apis.io/complyadvantage/terms/complyadvantage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/complyadvantage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/complyadvantage/privacy/complyadvantage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/complyadvantage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/complyadvantage/eligibility/complyadvantage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/complyadvantage-eligibility.yml
 created: '2026-07-11'
 description: ComplyAdvantage provides AI-driven anti-money laundering (AML) and financial crime risk detection - screening people and companies against sanctions and watchlists, politically exposed persons (PEPs and RCAs), and adverse media, with ongoing monitoring that alerts you when a customer's risk profile changes. The REST API (api.complyadvantage.com, with US and APAC regional bases) exposes searches, monitored searches, case management, comments, tags, and users with api-key auth, plus webhooks for match and monitoring updates. The newer Mesh platform API adds customer lifecycle screening, cases and alerts, transaction monitoring, and fraud detection workflows. Used by banks, fintechs, payments, and crypto firms for KYC/AML compliance, sanctions screening, and fraud prevention.
 finops:
 - has_sources: true
   method: derived
-  name: Complyadvantage Finops
+  name: ComplyAdvantage Finops
   primary_unit: monitored entities
   service_category: ''
   slug: complyadvantage-finops
@@ -416,24 +435,24 @@ modified: '2026-10-06'
 name: ComplyAdvantage
 nav: Providers
 network: true
-overview: 'ComplyAdvantage publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Case Management API, Monitored Searches API, Searches API, and 23 more. Tagged areas include AML, Fraud Prevention, Sanctions Screening, Compliance, and PEP Screening.
+overview: 'ComplyAdvantage publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Case Management API, Monitored Searches API, Searches API, and 23 more. Tagged areas include AML, Fraud Prevention, Sanctions Screening, Compliance, and PEP Screening.
 
 
   The ComplyAdvantage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ComplyAdvantage''s developer surface includes authentication, documentation, pricing, engineering blog, API reference, getting-started guide, support, and 35 more developer resources.'
+  ComplyAdvantage''s developer surface includes authentication, documentation, pricing, engineering blog, API reference, getting-started guide, support, and 38 more developer resources.'
 plans:
-- name: Complyadvantage Plans Pricing
+- name: ComplyAdvantage Plans Pricing
   plan_count: 3
   slug: complyadvantage-plans-pricing
-- name: Complyadvantage Price Estimates
+- name: ComplyAdvantage Price Estimates
   plan_count: 0
   slug: complyadvantage-price-estimates
-random_paper: 15
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Complyadvantage Rate Limits
+  name: ComplyAdvantage Rate Limits
   slug: complyadvantage-rate-limits
 rules:
 - authorship: generated
@@ -449,34 +468,51 @@ rules:
     warn: 20
   slug: complyadvantage-rules
 scopes:
-- name: Complyadvantage Scopes
+- name: ComplyAdvantage Scopes
   scope_count: 0
   slug: complyadvantage-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 68.6
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 62.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.39
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 59.0
+    contract_quality: 59.3
     developer_ergonomics: 68.5
-    discoverability: 75.0
-    operational_transparency: 50.0
+    discoverability: 85.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.4
+  previous_composite: 67.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -492,9 +528,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -502,11 +538,11 @@ score:
 screenshot: https://apis.io/screenshots/complyadvantage/complyadvantage-2026-07-25T210154.png
 security:
 - kind: authentication
-  name: Complyadvantage Authentication
+  name: ComplyAdvantage Authentication
   slug: complyadvantage-authentication
   summary_line: oauth2-client-credentials/http-bearer/apiKey · 3 schemes
 - kind: domain-security
-  name: Complyadvantage Domain Security
+  name: ComplyAdvantage Domain Security
   slug: complyadvantage-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5

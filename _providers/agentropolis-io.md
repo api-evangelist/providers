@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Agentropolis Io Agentic Access
+  name: Agentropolis Agentic Access
   operation_count: 52
   slug: agentropolis-io-agentic-access
   summary_line: 52 operations · 12 acting
@@ -57,11 +61,13 @@ apis:
   slug: agentropolis-io-badge-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Badges API from Agentropolis — 1 operation(s) for badges.
   name: Agentropolis Badges API
   slug: agentropolis-io-badges-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Business Model API from Agentropolis — 1 operation(s) for business model.
   name: Agentropolis Business Model API
   slug: agentropolis-io-business-model-api
@@ -77,6 +83,7 @@ apis:
   slug: agentropolis-io-call-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Categories API from Agentropolis — 1 operation(s) for categories.
   name: Agentropolis Categories API
   slug: agentropolis-io-categories-api
@@ -92,21 +99,25 @@ apis:
   slug: agentropolis-io-listings-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Market API from Agentropolis — 1 operation(s) for market.
   name: Agentropolis Market API
   slug: agentropolis-io-market-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Reports API from Agentropolis — 2 operation(s) for reports.
   name: Agentropolis Reports API
   slug: agentropolis-io-reports-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Roadmap API from Agentropolis — 1 operation(s) for roadmap.
   name: Agentropolis Roadmap API
   slug: agentropolis-io-roadmap-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Search API from Agentropolis — 1 operation(s) for search.
   name: Agentropolis Search API
   slug: agentropolis-io-search-api
@@ -117,16 +128,19 @@ apis:
   slug: agentropolis-io-sellers-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Sources API from Agentropolis — 1 operation(s) for sources.
   name: Agentropolis Sources API
   slug: agentropolis-io-sources-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Sponsored API from Agentropolis — 1 operation(s) for sponsored.
   name: Agentropolis Sponsored API
   slug: agentropolis-io-sponsored-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from Agentropolis — 1 operation(s) for stats.
   name: Agentropolis Stats API
   slug: agentropolis-io-stats-api
@@ -137,6 +151,7 @@ apis:
   slug: agentropolis-io-tools-api
 - baseURL: https://agentropolis.io
   baseurl_source: declared
+  conformant_ops: 0
   description: The Trust API from Agentropolis — 1 operation(s) for trust.
   name: Agentropolis Trust API
   slug: agentropolis-io-trust-api
@@ -231,6 +246,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentropolis.io/privacy
+- group: other
+  href: https://artifacts.apis.io/agentropolis-io/privacy/agentropolis-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentropolis-io-privacy-policy.yml
 created: '2026-11-01'
 description: Agentropolis is a search engine for AI agent tools, offering a catalog of MCP servers, x402/MPP paid APIs, A2A agents, and kits with payment‑verified trust. Users can browse 52,026 listings, compare categories, view pricing, and access open APIs via llms.txt, OpenAPI, and a public MCP endpoint. The platform provides tools for search, payments, and verification, and publishes documentation, roadmaps, and privacy policies.
 image: https://agentropolis.io/opengraph-image?fa585c46b4ccaec0
@@ -243,21 +263,21 @@ modified: '2026-11-01'
 name: Agentropolis
 nav: Providers
 network: true
-overview: 'Agentropolis publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Badge API, Badges API, Business Model API, and 15 more. Tagged areas include Artificial Intelligence, Agents, Marketplace, Search, and Tools.
+overview: 'Agentropolis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Badge API, Badges API, Business Model API, and 15 more. Tagged areas include Artificial Intelligence, Agents, Marketplace, Search, and Tools.
 
 
   The Agentropolis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agentropolis'' developer surface includes API reference, getting-started guide, pricing, and 16 more developer resources.'
+  Agentropolis'' developer surface includes API reference, getting-started guide, pricing, and 17 more developer resources.'
 plans:
-- name: Agentropolis Io Plans Pricing
+- name: Agentropolis Plans Pricing
   plan_count: 0
   slug: agentropolis-io-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Agentropolis Io Rate Limits
+  name: Agentropolis Rate Limits
   slug: agentropolis-io-rate-limits
 rules:
 - authorship: generated
@@ -273,29 +293,52 @@ rules:
     warn: 1
   slug: agentropolis-io-rules
 scopes:
-- name: Agentropolis Io Scopes
+- name: Agentropolis Scopes
   scope_count: 0
   slug: agentropolis-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.94
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 40.9
-    developer_ergonomics: 16.0
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 30.1
+    contract_quality: 46.6
+    developer_ergonomics: 25.5
+    discoverability: 85.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,21 +354,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentropolis Io Authentication
+  name: Agentropolis Authentication
   slug: agentropolis-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentropolis Io Domain Security
+  name: Agentropolis Domain Security
   slug: agentropolis-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
+    auth_clarity: served
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Create new patients, update and synchronize patient demographics and medical history, and upload patient documents into Denticon. Access is partner approved and scoped by practice group (PGID) and off
@@ -114,6 +118,11 @@ common:
   title: ''
   type: Partners
   url: https://www.planetdds.com/integrations/
+- group: other
+  href: https://artifacts.apis.io/denticon/compliance/denticon-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/denticon-compliance.yml
 created: '2026-07-04'
 description: Denticon is a cloud-based dental practice management platform built for dental service organizations (DSOs) and multi-location group practices, owned and operated by Planet DDS (which also owns Cloud 9 Ortho and Apteryx imaging). The Denticon API program - relaunched in July 2024 on a new developer portal powered by Azure API Management - exposes RESTful APIs, webhooks, and batch data extracts covering patient, appointment, financial/ledger, insurance and claims (Revenue Cycle Management), clinical, and practice/office data, with OAuth 2.0 auth, an event-driven architecture for synchronized updates, and writebacks into Denticon. API access is partner-gated - Planet DDS must approve vendors and each client practice authorizes vendor access to specific office locations (OIDs). Public documentation exists, but keys and interactive access require program enrollment, so the endpoint surface below is modeled from the published API categories rather than a downloadable OpenAPI specification.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/denticon.png
@@ -125,13 +134,24 @@ network: true
 overview: 'Denticon is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Dental, Practice Management, Healthcare, DSO, and Electronic Health Records.
 
 
-  Denticon''s developer surface includes engineering blog, documentation, signup flow, and 7 more developer resources.'
-random_paper: 12
+  Denticon''s developer surface includes engineering blog, documentation, signup flow, and 8 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 14.6
+  composite: 14.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.23
+      facet: regulatory
+      mean: 12.1
+      score: 3.9
+      weight: 0.15
+    base: 15.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.69
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -139,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 71.4
+    discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 14.6
+  previous_composite: 14.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 8.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

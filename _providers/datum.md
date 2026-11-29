@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 19.4
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Kubernetes-style declarative control-plane API for managing Datum Cloud resources — projects, domains, DNS zones and record sets, gateways, HTTPProxies, HTTPRoutes, traffic protection policies (WAF), '
@@ -205,7 +209,7 @@ plans:
 - name: Datum Plans Pricing
   plan_count: 15
   slug: datum-plans-pricing
-random_paper: 11
+random_paper: 19
 scopes:
 - name: Datum Scopes
   scope_count: 6
@@ -213,9 +217,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 42.1
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    base: 38.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -223,13 +238,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 85.0
-    operational_transparency: 23.7
-  previous_composite: 42.1
+    operational_transparency: 28.6
+  previous_composite: 39.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -239,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

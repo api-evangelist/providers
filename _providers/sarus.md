@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 18.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Sarus Gateway is the server component of the Sarus privacy layer. It is deployed inside the customer's own environment (Docker or Kubernetes, on-premises or in AWS/Azure/GCP) and is reached by the
@@ -142,6 +146,11 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/sarus-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/sarus/privacy/sarus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sarus-privacy-policy.yml
 created: '2026-08-17'
 description: Sarus Technologies is a Paris-based privacy-engineering company (Y Combinator W22, founded 2020 by the team behind AlephD) that builds a privacy layer sitting between sensitive data and the analysts, data scientists and LLMs that need it. The Sarus platform deploys inside the customer's own infrastructure — Docker or Kubernetes, on-premises or on AWS, Azure and GCP — and applies differential privacy, DP-trained synthetic data and on-the-fly SQL and Python query rewriting so practitioners can run analytics, machine learning and LLM fine-tuning on data they never see. Developers reach the platform through the first-party 'sarus' Python client for the Sarus Gateway, a BI connector, and Qrlew, Sarus's open-source Rust SQL-rewriting engine. Because the product is customer-deployed, Sarus publishes no hosted, multi-tenant API base URL and no OpenAPI; its public machine-readable surface is the Sarus Data Spec protobuf schema and the Qrlew server's published request examples.
 image: https://cdn.prod.website-files.com/61bc58893bfe8290fd9fa12a/61bc58893bfe827a089fa131_logotype-dark.svg
@@ -153,21 +162,32 @@ network: true
 overview: 'Sarus is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Data, Privacy, Differential Privacy, and Synthetic Data.
 
 
-  Sarus'' developer surface includes documentation, engineering blog, support, code examples, authentication, changelog, and 14 more developer resources.'
+  Sarus'' developer surface includes documentation, engineering blog, support, code examples, authentication, changelog, and 15 more developer resources.'
 plans:
 - name: Sarus Plans Pricing
   plan_count: 0
   slug: sarus-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Sarus Rate Limits
   slug: sarus-rate-limits
 score:
   band: thin
-  composite: 27.0
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 28.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.17
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,12 +195,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 30.5
+    contract_quality: 36.3
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +209,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 27.0
+  previous_composite: 28.2
   provenance:
     conformance: derived
   regulatory:
@@ -197,9 +217,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

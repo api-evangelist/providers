@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 15.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: TAL's partner-facing OpenID Connect identity tenant (Okta org talpartner-au.okta.com), and the only machine-readable API contract TAL serves anonymously. Full OIDC discovery and RFC 8414 authorization
@@ -174,6 +178,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/tal-australia
+- group: other
+  href: https://artifacts.apis.io/tal-australia/privacy/tal-australia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tal-australia-privacy-policy.yml
 created: '2026-07-25'
 description: 'TAL is Australia''s largest life insurer by inforce risk-only premium (NMG Consulting, 2023), owned by Japan''s Dai-ichi Life Group and underwriting through TAL Life Limited (ABN 70 050 109 450, AFSL 237848). Operating in the Australian market for roughly 150 years, TAL writes life cover, income protection, total and permanent disability and critical illness, and reports paying $4.7 billion in benefits to 57,000 customers and their families in its most recent year. It distributes through three channels — financial advisers via the login-gated TAL Adviser Centre, group insurance inside superannuation funds, and direct/embedded offers including backd by TAL, a payroll-embedded product built with Sydney insurtech Cover Genius. TAL is not API-less, it is API-private: certificate transparency and live probing surface a real partner API estate — an OpenID Connect partner identity tenant, a bearer-protected Group Life B2B integration estate (glsb2b), per-distributor API hosts including
   one named for the Iress adviser software, and a production Underwriting Rules Engine GraphQL endpoint — none of which is documented, registrable or self-serve. There is no developer portal, no public API reference, no downloadable OpenAPI, and no published ACORD or AL3 position. Australia''s Consumer Data Right was designated to extend to insurance but was deferred, so no open-insurance mandate forces a public surface here.'
@@ -186,18 +195,29 @@ network: true
 overview: 'TAL is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Life Insurance, Income Protection, and Group Insurance.
 
 
-  TAL''s developer surface includes authentication, support, FAQ, engineering blog, and 23 more developer resources.'
-random_paper: 12
+  TAL''s developer surface includes authentication, support, FAQ, engineering blog, and 24 more developer resources.'
+random_paper: 6
 scopes:
-- name: Tal Australia Scopes
+- name: TAL Scopes
   scope_count: 7
   slug: tal-australia-scopes
   summary_line: 7 scopes · authorizationCode/deviceCode
 score:
   band: emerging
-  composite: 19.6
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.5
+      facet: regulatory
+      mean: 16.6
+      score: 33.3
+      weight: 0.15
+    base: 18.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.8
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -205,12 +225,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 79.5
-    operational_transparency: 10.5
+    discoverability: 80.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -218,7 +238,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 19.6
+  previous_composite: 20.8
   provenance:
     conformance: derived
   regulatory:
@@ -227,8 +247,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -237,11 +257,11 @@ score:
 screenshot: https://apis.io/screenshots/tal-australia/tal-australia-2026-09-02T162444.png
 security:
 - kind: authentication
-  name: Tal Australia Authentication
+  name: TAL Authentication
   slug: tal-australia-authentication
   summary_line: openIdConnect/oauth2/http · 5 schemes
 - kind: domain-security
-  name: Tal Australia Domain Security
+  name: TAL Domain Security
   slug: tal-australia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tal-australia

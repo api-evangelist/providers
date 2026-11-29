@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,37 +11,42 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -55,38 +60,130 @@ apis:
   baseurl_source: declared
   description: Batched operations
   name: Duo Security Bulk API
+  phrasing_intents:
+  - id: bulkOperations
+    intent: Run a batch of admin operations
+    question: Can I run several admin actions in one request?
+  phrasing_ops: 1
   slug: duo-security-bulk-api
 - baseURL: https://api-XXXXXXXX.duosecurity.com
   baseurl_source: declared
   description: Bypass code generation and listing
   name: Duo Security Bypass Codes API
+  phrasing_intents:
+  - id: listUserBypassCodes
+    intent: List a user's bypass codes
+    question: Which one-time bypass codes have been issued to a user?
+  - id: createUserBypassCodes
+    intent: Generate bypass codes for a user
+    question: How do I generate new one-time bypass codes for a user?
+  phrasing_ops: 2
   slug: duo-security-bypass-codes-api
 - baseURL: https://api-XXXXXXXX.duosecurity.com
   baseurl_source: declared
   description: Group management and membership
   name: Duo Security Groups API
+  phrasing_intents:
+  - id: listUserGroups
+    intent: List groups a user belongs to
+    question: Which Duo groups is a particular user a member of?
+  - id: associateUserGroup
+    intent: Add a user to a group
+    question: How do I put a user into a group?
+  - id: disassociateUserGroup
+    intent: Remove a user from a group
+    question: How do I take a user out of a group?
+  - id: listGroups
+    intent: List all user groups
+    question: What user groups exist in my account?
+  - id: createGroup
+    intent: Create a user group
+    question: How do I create a new user group?
+  - id: updateGroup
+    intent: Update a user group
+    question: Can I rename or edit an existing user group?
+  - id: getGroupV2
+    intent: Get a user group (v2)
+    question: What are the details of one user group?
+  - id: listGroupUsersV2
+    intent: List members of a group (v2)
+    question: Who are the members of a particular group?
+  phrasing_ops: 8
   slug: duo-security-groups-api
 - baseURL: https://api-XXXXXXXX.duosecurity.com
   baseurl_source: declared
   description: Phone device management
   name: Duo Security Phones API
+  phrasing_intents:
+  - id: listUserPhones
+    intent: List a user's phones
+    question: Which phones are enrolled to a user?
+  - id: associateUserPhone
+    intent: Add a phone to a user
+    question: How do I register a phone for a user?
+  - id: disassociateUserPhone
+    intent: Remove a phone from a user
+    question: How do I remove a phone from a user?
+  phrasing_ops: 3
   slug: duo-security-phones-api
 - baseURL: https://api-XXXXXXXX.duosecurity.com
   baseurl_source: declared
   description: Hardware token management
   name: Duo Security Tokens API
+  phrasing_intents:
+  - id: listUserTokens
+    intent: List a user's hardware tokens
+    question: Which hardware tokens are enrolled on a user's account?
+  - id: associateUserToken
+    intent: Enroll a hardware token on a user
+    question: How do I enroll a new hardware token on a user?
+  - id: disassociateUserToken
+    intent: Remove a hardware token from a user
+    question: How do I remove a hardware token from a user?
+  phrasing_ops: 3
   slug: duo-security-tokens-api
 - baseURL: https://api-XXXXXXXX.duosecurity.com
   baseurl_source: declared
   description: User account management
   name: Duo Security Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List Duo users
+    question: Which users are in my Duo account?
+  - id: createUser
+    intent: Create a Duo user
+    question: How do I add a new user to Duo?
+  - id: bulkCreateUsers
+    intent: Create many users at once
+    question: Can I add a batch of users in one request?
+  - id: bulkRestoreUsers
+    intent: Restore users from the Trash
+    question: How do I bring back users I deleted?
+  - id: bulkSendUsersToTrash
+    intent: Delete users and send them to the Trash
+    question: How do I delete users and move them to the Trash?
+  - id: getUser
+    intent: Get a user
+    question: How do I look up one user's details?
+  - id: updateUser
+    intent: Update a user's attributes
+    question: How do I change a user's status or aliases?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I permanently remove a user?
+  phrasing_ops: 24
   slug: duo-security-users-api
 - baseURL: https://api-XXXXXXXX.duosecurity.com
   baseurl_source: declared
   description: WebAuthn credential management
   name: Duo Security WebAuthn API
+  phrasing_intents:
+  - id: listUserWebAuthnCredentials
+    intent: List a user's WebAuthn credentials
+    question: Which WebAuthn security keys does a user have enrolled?
+  phrasing_ops: 1
   slug: duo-security-webauthn-api
-artifact_total: 24
+artifact_total: 30
 collections:
 - collection_type: open
   name: Duo Admin API
@@ -113,6 +210,108 @@ collections:
   name: Duo Admin Bulk WebAuthn API
   slug: open-duo-security-webauthn-api
 common:
+- group: design
+  href: https://artifacts.apis.io/duo-security/rules/duo-security-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/duo-security-rules.yml
+- group: design
+  href: https://artifacts.apis.io/duo-security/json-ld/duo-security-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/duo-security-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/duo-security/vocabulary/duo-security-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/duo-security-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/duo-security/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/duo-security/data-model/duo-security-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/duo-security-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/duo-security/conventions/duo-security-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/duo-security-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://duo.com/support/security-and-reliability
+- group: auth
+  title: ''
+  type: Security
+  url: https://duo.com/about/security-and-reliability/security-response
+- group: design
+  href: https://artifacts.apis.io/duo-security/lifecycle/duo-security-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/duo-security-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/duo-security/errors/duo-security-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/duo-security-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/duo-security/conformance/duo-security-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/duo-security-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/duo-security/overlays/duo-security-bulk-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/duo-security-bulk-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/duo-security/llms/duo-security-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/duo-security-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/duo-security/well-known/duo-security-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/duo-security-security.txt
+- group: agent
+  href: https://artifacts.apis.io/duo-security/well-known/duo-security-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/duo-security-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/duo-security/hosts/duo-security-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/duo-security-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/duo-security/integrations/duo-security-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/duo-security-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/duo-security/vendors/duo-security-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/duo-security-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/duo-security/packages/duo-security-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/duo-security-packages.yml
+- group: build
+  href: https://artifacts.apis.io/duo-security/packages/duo-security-packages.yml
+  title: ''
+  type: Packages
+  url: packages/duo-security-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.duo.com/
 - group: commercial
   href: https://artifacts.apis.io/duo-security/plans/duo-security-plans-pricing.yml
   title: ''
@@ -166,6 +365,34 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/duosec
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://duo.com/docs/getting-started
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://duo.com/editions-and-pricing
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signup.duo.com/
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.duo.com/s/?language=en_US
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://duo.com/legal/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://duo.com/legal/privacy
+- group: build
+  title: ''
+  type: Postman
+  url: https://github.com/duosecurity/duo_postman_collection
 - group: company
   title: ''
   type: Website
@@ -194,6 +421,11 @@ common:
   title: ''
   type: Blog
   url: https://duo.com/blog
+- group: other
+  href: https://artifacts.apis.io/duo-security/compliance/duo-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/duo-security-compliance.yml
 created: '2026-03-25'
 description: Duo Security is a multi-factor authentication and zero trust security platform from Cisco for securing access to applications and APIs.
 finops:
@@ -205,25 +437,40 @@ finops:
   slug: duo-security-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/duo-security.png
+json_schemas:
+- name: UserCreate
+  property_count: 4
+  slug: duo-security-user-create
+- name: UserListResponse
+  property_count: 2
+  slug: duo-security-user-list-response
+- name: UserResponse
+  property_count: 2
+  slug: duo-security-user-response
+jsonld:
+- class_count: 4
+  name: Duo Security Context
+  property_count: 9
+  slug: duo-security-context
 layout: provider
 modified: '2026-08-19'
 name: Duo Security
 nav: Providers
 network: true
-overview: 'Duo Security publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk API, Bypass Codes API, Groups API, and 4 more. Tagged areas include Authentication, MFA, Zero Trust, Identity, and Identity Federation.
+overview: 'Duo Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Bulk API, Bypass Codes API, Groups API, and 4 more. Tagged areas include Authentication, MFA, Zero Trust, Identity, and Identity Federation.
 
 
-  The Duo Security catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Duo Security catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Duo Security''s developer surface includes authentication, documentation, engineering blog, API reference, and 14 more developer resources.'
+  Duo Security''s developer surface includes authentication, getting-started guide, pricing, signup flow, support, documentation, engineering blog, and 40 more developer resources.'
 plans:
 - name: Duo Security Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: duo-security-plans-pricing
 random_paper: 13
 rate_limits:
-- limit_count: 5
+- limit_count: 4
   name: Duo Security Rate Limits
   slug: duo-security-rate-limits
 rules:
@@ -240,40 +487,60 @@ rules:
     warn: 2
   slug: duo-security-rules
 score:
-  band: thin
-  composite: 31.8
+  band: strong
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.91
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.5
+    artifact_dirs: 34
+    catalog_earned: 75.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 21.4
   facets:
-    access_clarity: 15.8
-    contract_governance: 13.6
-    contract_quality: 47.8
-    developer_ergonomics: 31.0
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 30.4
+    access_clarity: 78.7
+    contract_governance: 22.0
+    contract_quality: 64.5
+    developer_ergonomics: 70.8
+    discoverability: 75.0
+    operational_transparency: 57.1
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
@@ -295,6 +562,12 @@ security:
   name: Duo Security Trust Center
   slug: duo-security-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
+skill_count: 2
+skills:
+- name: duo-security-manage-user-devices
+  slug: duo-security-manage-user-devices
+- name: duo-security-manage-users
+  slug: duo-security-manage-users
 slug: duo-security
 tags:
 - Authentication

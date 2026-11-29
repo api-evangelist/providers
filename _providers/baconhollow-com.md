@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Anonymous A2A 0.3.0 agent at https://baconhollow.com (JSON-RPC, POST only). Four skills: portfolio-status, weather-forecast-edge, market-scan and oracle-picks. message/send and tasks/get are implement'
@@ -121,17 +125,28 @@ overview: 'Bot Hub is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   Bot Hub''s developer surface includes authentication and 11 more developer resources.'
 plans:
-- name: Baconhollow Com Plans Pricing
+- name: Bot Hub Plans Pricing
   plan_count: 0
   slug: baconhollow-com-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Baconhollow Com Rate Limits
+  name: Bot Hub Rate Limits
   slug: baconhollow-com-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 9.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.28
   coverage:
     artifact_dirs: 14
     catalog_earned: 30.0
@@ -147,7 +162,7 @@ score:
     developer_ergonomics: 11.9
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 9.3
   provenance:
     conformance: first-party
   regulatory:
@@ -155,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,11 +181,11 @@ score:
 screenshot: https://apis.io/screenshots/baconhollow-com/baconhollow-com-2026-10-11T182020.png
 security:
 - kind: authentication
-  name: Baconhollow Com Authentication
+  name: Bot Hub Authentication
   slug: baconhollow-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Baconhollow Com Domain Security
+  name: Bot Hub Domain Security
   slug: baconhollow-com-domain-security
   summary_line: TLSv1.3
 slug: baconhollow-com

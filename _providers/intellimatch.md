@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -129,17 +133,28 @@ overview: 'IntelliMatch is profiled on the [APIs.io](https://apis.io/) network. 
 
   IntelliMatch''s developer surface includes engineering blog and 12 more developer resources.'
 plans:
-- name: Intellimatch Plans Pricing
+- name: IntelliMatch Plans Pricing
   plan_count: 0
   slug: intellimatch-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Intellimatch Rate Limits
+  name: IntelliMatch Rate Limits
   slug: intellimatch-rate-limits
 score:
   band: minimal
-  composite: 7.8
+  composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 20.4
+      score: 13.4
+      weight: 0.15
+    base: 9.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.39
   coverage:
     artifact_dirs: 12
     catalog_earned: 27.0
@@ -153,9 +168,9 @@ score:
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 7.8
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 8.4
   provenance:
     conformance: first-party
   regulatory:
@@ -164,8 +179,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,11 +189,11 @@ score:
 screenshot: https://apis.io/screenshots/intellimatch/intellimatch-2026-10-11T190614.png
 security:
 - kind: domain-security
-  name: Intellimatch Domain Security
+  name: IntelliMatch Domain Security
   slug: intellimatch-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Intellimatch Vulnerability Disclosure
+  name: IntelliMatch Vulnerability Disclosure
   slug: intellimatch-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: intellimatch

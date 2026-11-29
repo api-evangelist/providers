@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -75,6 +79,7 @@ apis:
   slug: ripio-orders-api
 - baseURL: https://api.ripiotrade.co/v4/
   baseurl_source: declared
+  conformant_ops: 5
   description: The public endpoints have a reduced requests limit and a 30 seconds cache. For increased limits, use the private endpoints.
   name: Ripio Public API
   slug: ripio-public-api
@@ -186,6 +191,11 @@ collections:
   name: Ripio Trade - API Documentation Book Wallets API
   slug: open-ripio-wallets-api
 common:
+- group: other
+  href: https://artifacts.apis.io/ripio/capabilities/ripio-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ripio-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -341,6 +351,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/ripio-trade-overlay.yaml
+- group: operate
+  href: https://artifacts.apis.io/ripio/deprecation/ripio-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/ripio-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ripio/compliance/ripio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ripio-compliance.yml
 created: '2026-07-17'
 description: Ripio is a Latin American cryptocurrency exchange founded in 2013, offering crypto trading, stablecoins, DeFi products, a Visa crypto card, and B2B infrastructure and liquidity across Brazil, Argentina, Chile, Uruguay, Colombia, Mexico, Peru and Spain. Its developer-facing product is the Ripio Trade API (v4) — a REST and WebSocket trading API covering market data, order management, balances, statements, cryptocurrency deposits and withdrawals, and real-time streaming. Authentication uses an API Token plus HMAC-SHA256 request signing. The platform is SOC 2 Type II certified with a HackerOne bug bounty. Backed by Pantera Capital.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ripio.png
@@ -349,14 +369,14 @@ modified: '2026-07-21'
 name: Ripio
 nav: Providers
 network: true
-overview: 'Ripio publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Book API, Cryptocurrency Deposits API, Cryptocurrency Withdrawals API, and 10 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Blockchain.
+overview: 'Ripio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Book API, Cryptocurrency Deposits API, Cryptocurrency Withdrawals API, and 10 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Blockchain.
 
 
   The Ripio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ripio''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 28 more developer resources.'
-random_paper: 19
+  Ripio''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, and 31 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Ripio Rate Limits
@@ -376,9 +396,26 @@ rules:
   slug: ripio-rules
 score:
   band: strong
-  composite: 60.5
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.9
+      facet: regulatory
+      mean: 20.6
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 55.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.96
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -386,18 +423,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 39.4
     contract_governance: 31.8
-    contract_quality: 57.4
+    contract_quality: 58.2
     developer_ergonomics: 64.9
     discoverability: 73.2
-    operational_transparency: 72.4
+    operational_transparency: 72.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 60.5
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,8 +451,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

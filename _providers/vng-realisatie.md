@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,231 +39,72 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 143
   human_in_the_loop: 0
-  name: Vng Realisatie Agentic Access
+  name: VNG Realisatie Agentic Access
   operation_count: 245
   slug: vng-realisatie-agentic-access
   summary_line: 245 operations · 143 acting
 api_count: 10
 apis:
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The applicaties API from VNG Realisatie — 3 operation(s) for applicaties.
-  name: VNG Realisatie Applicaties API
-  slug: vng-realisatie-applicaties-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The besluiten API from VNG Realisatie — 4 operation(s) for besluiten.
+- baseURL: /api/v1
+  baseurl_source: spec
+  description: Een API om een autorisatiecomponent (AC) te benaderen.
+  name: VNG Realisatie Autorisaties API
+  slug: vng-realisatie-autorisaties-api
+- baseURL: /api/v1
+  baseurl_source: spec
+  description: Een API om een besluitregistratiecomponent (BRC) te benaderen.
   name: VNG Realisatie Besluiten API
   slug: vng-realisatie-besluiten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
+- baseURL: https://catalogi-api.vng.cloud/api/v1
   baseurl_source: declared
-  description: The besluitinformatieobjecten API from VNG Realisatie — 2 operation(s) for besluitinformatieobjecten.
-  name: VNG Realisatie Besluitinformatieobjecten API
-  slug: vng-realisatie-besluitinformatieobjecten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
+  description: Een API om een zaaktypecatalogus (ZTC) te benaderen.
+  name: VNG Realisatie Catalogi API
+  slug: vng-realisatie-catalogi-api
+- baseURL: https://documenten-api.vng.cloud/api/v1
   baseurl_source: declared
-  description: Opvragen en bewerken van BESLUITTYPEn nodig voor BESLUITEN in de Besluiten API. Alle BESLUITTYPEn van de besluiten die het resultaat kunnen zijn van het zaakgericht werken van de behandelende organisa
-  name: VNG Realisatie Besluittypen API
-  slug: vng-realisatie-besluittypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The bestandsdelen API from VNG Realisatie — 1 operation(s) for bestandsdelen.
-  name: VNG Realisatie Bestandsdelen API
-  slug: vng-realisatie-bestandsdelen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van CATALOGUSsen. De verzameling van ZAAKTYPEn, INFORMATIEOBJECTTYPEn en BESLUITTYPEn voor een domein die als één geheel beheerd wordt.
-  name: VNG Realisatie Catalogussen API
-  slug: vng-realisatie-catalogussen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Digitale adressen API from VNG Realisatie — 3 operation(s) for digitale adressen.
-  name: VNG Realisatie Digitale adressen API
-  slug: vng-realisatie-digitale-adressen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The domains API from VNG Realisatie — 2 operation(s) for domains.
-  name: VNG Realisatie Domains API
-  slug: vng-realisatie-domains-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van EIGENSCHAPpen van een ZAAKTYPE. Een relevant inhoudelijk gegeven dat bij ZAAKen van dit ZAAKTYPE geregistreerd moet kunnen worden en geen standaard kenmerk is van een zaak.
-  name: VNG Realisatie Eigenschappen API
-  slug: vng-realisatie-eigenschappen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van (ENKELVOUDIG) INFORMATIEOBJECTen (documenten).
-  name: VNG Realisatie Enkelvoudiginformatieobjecten API
-  slug: vng-realisatie-enkelvoudiginformatieobjecten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The events API from VNG Realisatie — 1 operation(s) for events.
-  name: VNG Realisatie Events API
-  slug: vng-realisatie-events-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Geautomatiseerde actoren API from VNG Realisatie — 3 operation(s) for geautomatiseerde actoren.
-  name: VNG Realisatie Geautomatiseerde actoren API
-  slug: vng-realisatie-geautomatiseerde-actoren-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van GEBRUIKSRECHTen bij een INFORMATIEOBJECT.
-  name: VNG Realisatie Gebruiksrechten API
-  slug: vng-realisatie-gebruiksrechten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The health API from VNG Realisatie — 1 operation(s) for health.
-  name: VNG Realisatie Health API
-  slug: vng-realisatie-health-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van INFORMATIEOBJECTTYPEn nodig voor INFORMATIEOBJECTen in de Documenten API. Een INFORMATIEOBJECTTYPE beschijft de karakteristieken van een document of ander object dat informati
-  name: VNG Realisatie Informatieobjecttypen API
-  slug: vng-realisatie-informatieobjecttypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Interne taken API from VNG Realisatie — 4 operation(s) for interne taken.
-  name: VNG Realisatie Interne taken API
-  slug: vng-realisatie-interne-taken-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Klantcontacten API from VNG Realisatie — 8 operation(s) for klantcontacten.
-  name: VNG Realisatie Klantcontacten API
-  slug: vng-realisatie-klantcontacten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Medewerkers API from VNG Realisatie — 3 operation(s) for medewerkers.
-  name: VNG Realisatie Medewerkers API
-  slug: vng-realisatie-medewerkers-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en verwijderen van OBJECT-INFORMATIEOBJECT relaties. Het betreft een relatie tussen een willekeurig OBJECT, bijvoorbeeld een ZAAK in de Zaken API, en een INFORMATIEOBJECT.
-  name: VNG Realisatie Objectinformatieobjecten API
-  slug: vng-realisatie-objectinformatieobjecten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Organisaties API from VNG Realisatie — 3 operation(s) for organisaties.
-  name: VNG Realisatie Organisaties API
-  slug: vng-realisatie-organisaties-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Organisatorische eenheden API from VNG Realisatie — 3 operation(s) for organisatorische eenheden.
-  name: VNG Realisatie Organisatorische eenheden API
-  slug: vng-realisatie-organisatorische-eenheden-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Personen API from VNG Realisatie — 3 operation(s) for personen.
-  name: VNG Realisatie Personen API
-  slug: vng-realisatie-personen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The procestypen API from VNG Realisatie — 2 operation(s) for procestypen.
-  name: VNG Realisatie Procestypen API
-  slug: vng-realisatie-procestypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Referentielijsten API from VNG Realisatie — 7 operation(s) for referentielijsten.
-  name: VNG Realisatie Referentielijsten API
+  description: Een API om een documentregistratiecomponent (DRC) te benaderen.
+  name: VNG Realisatie Documenten API
+  slug: vng-realisatie-documenten-api
+- baseURL: https://virtserver.swaggerhub.com/VNGRealisatie/api/klantinteracties/v00
+  baseurl_source: spec
+  description: Een API om een klantinteractiecomponent (KIC) te benaderen.
+  name: VNG Realisatie Klantinteracties
+  slug: vng-realisatie-klantinteracties-api
+- baseURL: /api/v1
+  baseurl_source: spec
+  description: 'The API consists of three parts:'
+  name: VNG Realisatie Notification API
+  slug: vng-realisatie-notificaties-api
+- baseURL: http://referentielijsten-api.internal/api/v1
+  baseurl_source: spec
+  description: Een API om referentielijstwaarden en de gemeentelijke selectielijst tebenaderen.
+  name: VNG Realisatie Referentielijsten & Selectielijst API
   slug: vng-realisatie-referentielijsten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
+- baseURL: https://virtserver.swaggerhub.com/VNGRealisatie/api/bg_imwoz_woz/v1
+  baseurl_source: spec
+  description: The BG IMWOZ WOZ from VNG Realisatie.
+  name: VNG Realisatie BG IMWOZ WOZ
+  slug: vng-realisatie-woz-bevragen-api
+- baseURL: https://zaken-api.vng.cloud/api/v1/
   baseurl_source: declared
-  description: Opvragen en bewerken van RESULTAATTYPEn van een ZAAKTYPE. Het betreft de indeling of groepering van resultaten van zaken van hetzelfde ZAAKTYPE naar hun aard, zoals 'verleend', 'geweigerd', 'verwerkt'
-  name: VNG Realisatie Resultaattypen API
-  slug: vng-realisatie-resultaattypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The resultaattypeomschrijvingen API from VNG Realisatie — 2 operation(s) for resultaattypeomschrijvingen.
-  name: VNG Realisatie Resultaattypeomschrijvingen API
-  slug: vng-realisatie-resultaattypeomschrijvingen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The resultaten API from VNG Realisatie — 2 operation(s) for resultaten.
-  name: VNG Realisatie Resultaten API
-  slug: vng-realisatie-resultaten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The rollen API from VNG Realisatie — 2 operation(s) for rollen.
-  name: VNG Realisatie Rollen API
-  slug: vng-realisatie-rollen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van ROLTYPEn van een ZAAKTYPE. Generieke aanduiding van de aard van een ROL die een BETROKKENE kan uitoefenen in ZAAKen van een ZAAKTYPE.
-  name: VNG Realisatie Roltypen API
-  slug: vng-realisatie-roltypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The statussen API from VNG Realisatie — 2 operation(s) for statussen.
-  name: VNG Realisatie Statussen API
-  slug: vng-realisatie-statussen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van STATUSTYPEn van een ZAAKTYPE. Generieke aanduiding van de aard van een status.
-  name: VNG Realisatie Statustypen API
-  slug: vng-realisatie-statustypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The subscriptions API from VNG Realisatie — 2 operation(s) for subscriptions.
-  name: VNG Realisatie Subscriptions API
-  slug: vng-realisatie-subscriptions-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van VERZENDINGen.
-  name: VNG Realisatie Verzendingen API
-  slug: vng-realisatie-verzendingen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The Wozobject (WOZ) API from VNG Realisatie — 6 operation(s) for wozobject (woz).
-  name: VNG Realisatie Wozobject (WOZ) API
-  slug: vng-realisatie-wozobject-woz-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The zaakcontactmomenten API from VNG Realisatie — 2 operation(s) for zaakcontactmomenten.
-  name: VNG Realisatie Zaakcontactmomenten API
-  slug: vng-realisatie-zaakcontactmomenten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The zaakinformatieobjecten API from VNG Realisatie — 2 operation(s) for zaakinformatieobjecten.
-  name: VNG Realisatie Zaakinformatieobjecten API
-  slug: vng-realisatie-zaakinformatieobjecten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The zaakobjecten API from VNG Realisatie — 2 operation(s) for zaakobjecten.
-  name: VNG Realisatie Zaakobjecten API
-  slug: vng-realisatie-zaakobjecten-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: 'Opvragen en bewerken van ZAAKOBJECTTYPEn. Er wordt gevalideerd op: - `zaaktype` behoort tot dezelfde `catalogus`'
-  name: VNG Realisatie Zaakobjecttypen API
-  slug: vng-realisatie-zaakobjecttypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van ZAAKTYPE-INFORMATIEOBJECTTYPE relaties. Geeft aan welke INFORMATIEOBJECTTYPEn binnen een ZAAKTYPE mogelijk zijn en hoe de richting is.
-  name: VNG Realisatie Zaaktype Informatieobjecttypen API
-  slug: vng-realisatie-zaaktype-informatieobjecttypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Opvragen en bewerken van ZAAKTYPEn nodig voor ZAKEN in de Zaken API.Een ZAAKTYPE beschrijft het geheel van karakteristieke eigenschappen van zaken van eenzelfde soort.
-  name: VNG Realisatie Zaaktypen API
-  slug: vng-realisatie-zaaktypen-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: The zaakverzoeken API from VNG Realisatie — 2 operation(s) for zaakverzoeken.
-  name: VNG Realisatie Zaakverzoeken API
-  slug: vng-realisatie-zaakverzoeken-api
-- baseURL: https://zaken-api.vng.cloud/api/v1
-  baseurl_source: declared
-  description: Een zaak mag (in principe) niet meer gewijzigd worden als de `archiefstatus` een andere status heeft dan "nog_te_archiveren". Voor praktische redenen is er geen harde validatie regel aan de provider k
+  description: Een API om een zaakregistratiecomponent (ZRC) te benaderen.
   name: VNG Realisatie Zaken API
   slug: vng-realisatie-zaken-api
-artifact_total: 101
+artifact_total: 115
 common:
+- group: other
+  href: https://artifacts.apis.io/vng-realisatie/capabilities/vng-realisatie-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/vng-realisatie-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/vng-realisatie/agentic-access/vng-realisatie-agentic-access.yml
   title: ''
@@ -412,14 +256,19 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://vng.nl/privacyverklaring-vereniging-van-nederlandse-gemeenten
-- group: other
+- group: design
   title: ''
-  type: Accessibility
+  type: AccessibilityConformance
   url: https://vng.nl/toegankelijkheid
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/vng
+- group: other
+  href: https://artifacts.apis.io/vng-realisatie/privacy/vng-realisatie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vng-realisatie-privacy-policy.yml
 created: '2026-10-09'
 description: VNG Realisatie is the implementation organisation of the Vereniging van Nederlandse Gemeenten (VNG, the Association of Netherlands Municipalities). It supports municipal development, delivery and enforcement (merged with VNG Naleving on 1 January 2023), and publishes the municipal API standards, information models and StUF standards catalogued at standaarden.vng.nl — including Haal Centraal, ZGW (gemma-zaken) and Klantinteracties APIs built on the Dutch REST API Design Rules — with source, specifications and Spectral rulesets maintained in the VNG-Realisatie GitHub organization.
 image: https://avatars.githubusercontent.com/u/34739001?s=280&v=4
@@ -436,12 +285,36 @@ json_schemas:
 - name: Besluit
   property_count: 15
   slug: vng-realisatie-besluit
+- name: BesluitTypeCreate
+  property_count: 20
+  slug: vng-realisatie-besluit-type-create
+- name: BesluitType
+  property_count: 20
+  slug: vng-realisatie-besluit-type
+- name: BesluitTypeUpdate
+  property_count: 20
+  slug: vng-realisatie-besluit-type-update
+- name: BestandsDeelRequest
+  property_count: 2
+  slug: vng-realisatie-bestands-deel-request
+- name: BestandsDeelResponse
+  property_count: 6
+  slug: vng-realisatie-bestands-deel-response
+- name: Catalogus
+  property_count: 12
+  slug: vng-realisatie-catalogus
+- name: CorrigeerInterneTaak_parameters
+  property_count: 5
+  slug: vng-realisatie-corrigeer-interne-taak-parameters
 - name: DigitaalAdres
   property_count: 6
   slug: vng-realisatie-digitaal-adres
 - name: Domain
   property_count: 5
   slug: vng-realisatie-domain
+- name: Eigenschap
+  property_count: 13
+  slug: vng-realisatie-eigenschap
 - name: EnkelvoudigInformatieObjectCreateLockRequest
   property_count: 23
   slug: vng-realisatie-enkelvoudig-informatie-object-create-lock-request
@@ -454,33 +327,111 @@ json_schemas:
 - name: Event
   property_count: 16
   slug: vng-realisatie-event
+- name: GeautomatiseerdeActor
+  property_count: 6
+  slug: vng-realisatie-geautomatiseerde-actor
+- name: GebruiksrechtenRequest
+  property_count: 4
+  slug: vng-realisatie-gebruiksrechten-request
+- name: Gebruiksrechten
+  property_count: 5
+  slug: vng-realisatie-gebruiksrechten
 - name: Health
   property_count: 2
   slug: vng-realisatie-health
+- name: InformatieObjectType
+  property_count: 14
+  slug: vng-realisatie-informatie-object-type
+- name: InterneTaak
+  property_count: 7
+  slug: vng-realisatie-interne-taak
 - name: Klantcontact
   property_count: 11
   slug: vng-realisatie-klantcontact
 - name: Land
   property_count: 4
   slug: vng-realisatie-land
+- name: MarkeerInterneTaakVerwerkt_parameters
+  property_count: 1
+  slug: vng-realisatie-markeer-interne-taak-verwerkt-parameters
+- name: Medewerker
+  property_count: 9
+  slug: vng-realisatie-medewerker
+- name: ObjectInformatieObjectRequest
+  property_count: 3
+  slug: vng-realisatie-object-informatie-object-request
+- name: ObjectInformatieObject
+  property_count: 4
+  slug: vng-realisatie-object-informatie-object
 - name: ObjectVanKlantcontact
   property_count: 12
   slug: vng-realisatie-object-van-klantcontact
 - name: OrganisatorischeEenheid
   property_count: 10
   slug: vng-realisatie-organisatorische-eenheid
+- name: PaginatedCatalogusList
+  property_count: 4
+  slug: vng-realisatie-paginated-catalogus-list
+- name: PaginatedEigenschapList
+  property_count: 4
+  slug: vng-realisatie-paginated-eigenschap-list
+- name: PaginatedRolTypeList
+  property_count: 4
+  slug: vng-realisatie-paginated-rol-type-list
+- name: PaginatedStatusList
+  property_count: 4
+  slug: vng-realisatie-paginated-status-list
+- name: PaginatedStatusTypeList
+  property_count: 4
+  slug: vng-realisatie-paginated-status-type-list
+- name: PaginatedZaakObjectTypeList
+  property_count: 4
+  slug: vng-realisatie-paginated-zaak-object-type-list
+- name: PaginatedZaakTypeInformatieObjectTypeList
+  property_count: 4
+  slug: vng-realisatie-paginated-zaak-type-informatie-object-type-list
+- name: PatchedEigenschap
+  property_count: 13
+  slug: vng-realisatie-patched-eigenschap
 - name: PatchedEnkelvoudigInformatieObjectWithLockRequest
   property_count: 24
   slug: vng-realisatie-patched-enkelvoudig-informatie-object-with-lock-request
+- name: PatchedGebruiksrechtenRequest
+  property_count: 4
+  slug: vng-realisatie-patched-gebruiksrechten-request
+- name: PatchedRolType
+  property_count: 10
+  slug: vng-realisatie-patched-rol-type
+- name: PatchedStatusType
+  property_count: 19
+  slug: vng-realisatie-patched-status-type
+- name: PatchedZaakInformatieObject
+  property_count: 10
+  slug: vng-realisatie-patched-zaak-informatie-object
 - name: PatchedZaakObject
   property_count: 9
   slug: vng-realisatie-patched-zaak-object
+- name: PatchedZaakObjectType
+  property_count: 13
+  slug: vng-realisatie-patched-zaak-object-type
 - name: PatchedZaak
   property_count: 41
   slug: vng-realisatie-patched-zaak
+- name: PatchedZaakTypeInformatieObjectType
+  property_count: 8
+  slug: vng-realisatie-patched-zaak-type-informatie-object-type
 - name: ProcesType
   property_count: 7
   slug: vng-realisatie-proces-type
+- name: RegistreerGeautomatiseerdeActor_parameters
+  property_count: 3
+  slug: vng-realisatie-registreer-geautomatiseerde-actor-parameters
+- name: RegistreerInterneTaak_parameters
+  property_count: 4
+  slug: vng-realisatie-registreer-interne-taak-parameters
+- name: RegistreerMedewerker_parameters
+  property_count: 6
+  slug: vng-realisatie-registreer-medewerker-parameters
 - name: Registreerklantcontact_parameters
   property_count: 9
   slug: vng-realisatie-registreerklantcontact-parameters
@@ -505,6 +456,9 @@ json_schemas:
 - name: Rol
   property_count: 14
   slug: vng-realisatie-rol
+- name: RolType
+  property_count: 10
+  slug: vng-realisatie-rol-type
 - name: SchemaEIO
   property_count: 28
   slug: vng-realisatie-schema-eio
@@ -514,6 +468,12 @@ json_schemas:
 - name: SluimerendWOZObjectHal
   property_count: 13
   slug: vng-realisatie-sluimerend-wozobject-hal
+- name: Status
+  property_count: 9
+  slug: vng-realisatie-status
+- name: StatusType
+  property_count: 19
+  slug: vng-realisatie-status-type
 - name: Subscription
   property_count: 12
   slug: vng-realisatie-subscription
@@ -526,30 +486,60 @@ json_schemas:
 - name: WaterschapHal
   property_count: 4
   slug: vng-realisatie-waterschap-hal
+- name: WijzigGeautomatiseerdeActor_parameters
+  property_count: 4
+  slug: vng-realisatie-wijzig-geautomatiseerde-actor-parameters
+- name: WijzigMedewerker_parameters
+  property_count: 7
+  slug: vng-realisatie-wijzig-medewerker-parameters
 - name: WOZObjectHalCollectie
   property_count: 2
   slug: vng-realisatie-wozobject-hal-collectie
 - name: WOZObjectHal
   property_count: 48
   slug: vng-realisatie-wozobject-hal
+- name: ZaakContactMoment
+  property_count: 4
+  slug: vng-realisatie-zaak-contact-moment
+- name: ZaakInformatieObject
+  property_count: 10
+  slug: vng-realisatie-zaak-informatie-object
 - name: ZaakObject
   property_count: 9
   slug: vng-realisatie-zaak-object
+- name: ZaakObjectType
+  property_count: 13
+  slug: vng-realisatie-zaak-object-type
 - name: Zaak
   property_count: 41
   slug: vng-realisatie-zaak
 - name: ZaakTypeCreate
   property_count: 43
   slug: vng-realisatie-zaak-type-create
+- name: ZaakTypeInformatieObjectType
+  property_count: 8
+  slug: vng-realisatie-zaak-type-informatie-object-type
 - name: ZaakType
   property_count: 43
   slug: vng-realisatie-zaak-type
 - name: ZaakTypeUpdate
   property_count: 43
   slug: vng-realisatie-zaak-type-update
+- name: ZaakVerzoek
+  property_count: 4
+  slug: vng-realisatie-zaak-verzoek
 - name: ZaakZoek
   property_count: 47
   slug: vng-realisatie-zaak-zoek
+- name: ZoekGeautomatiseerdeActor_parameters
+  property_count: 3
+  slug: vng-realisatie-zoek-geautomatiseerde-actor-parameters
+- name: ZoekInterneTaak_parameters
+  property_count: 8
+  slug: vng-realisatie-zoek-interne-taak-parameters
+- name: ZoekMedewerker_parameters
+  property_count: 3
+  slug: vng-realisatie-zoek-medewerker-parameters
 jsonld:
 - class_count: 120
   name: Vng Realisatie Context
@@ -560,21 +550,21 @@ modified: '2026-10-09'
 name: VNG Realisatie
 nav: Providers
 network: true
-overview: 'VNG Realisatie publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applicaties API, Besluiten API, Besluitinformatieobjecten API, and 39 more. Tagged areas include Company, Government, Municipalities, Netherlands, and API Standards.
+overview: 'VNG Realisatie publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Autorisaties API, Besluiten API, Catalogi API, and 6 more. Tagged areas include Company, Government, Municipalities, Netherlands, and API Standards.
 
 
   The VNG Realisatie catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  VNG Realisatie''s developer surface includes changelog, sandbox, authentication, documentation, support, engineering blog, and 28 more developer resources.'
+  VNG Realisatie''s developer surface includes changelog, sandbox, authentication, documentation, support, engineering blog, and 30 more developer resources.'
 plans:
-- name: Vng Realisatie Plans Pricing
+- name: VNG Realisatie Plans Pricing
   plan_count: 0
   slug: vng-realisatie-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Vng Realisatie Rate Limits
+  name: VNG Realisatie Rate Limits
   slug: vng-realisatie-rate-limits
 rules:
 - authorship: provider
@@ -598,40 +588,57 @@ rules:
     warn: 0
   slug: vng-realisatie-haal-centraal-common-spectral-rules
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: VNG Realisatie API Rules
-  rule_count: 14
+  rule_count: 62
   severity_counts:
-    error: 7
+    error: 38
     hint: 0
-    info: 1
-    warn: 6
+    info: 9
+    warn: 15
   slug: vng-realisatie-rules
 scopes:
-- name: Vng Realisatie Scopes
+- name: VNG Realisatie Scopes
   scope_count: 34
   slug: vng-realisatie-scopes
   summary_line: 34 scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.21
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 65.8
+    artifact_dirs: 37
+    catalog_earned: 58.3
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.0
+  delta: 0.0
   facets:
-    access_clarity: 5.3
-    contract_governance: 35.6
-    contract_quality: 66.2
-    developer_ergonomics: 29.2
-    discoverability: 71.4
-    operational_transparency: 31.6
+    access_clarity: 12.8
+    contract_governance: 28.0
+    contract_quality: 70.0
+    developer_ergonomics: 37.5
+    discoverability: 73.2
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -640,15 +647,21 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 45.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 78.6
+      callable: 55.6
       derived: 0
       marker_coverage: 0.0
-      total: 42
+      total: 9
     mcp: derived
     skills: derived
   regulatory:
@@ -656,9 +669,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -666,15 +679,15 @@ score:
 screenshot: https://apis.io/screenshots/vng-realisatie/vng-realisatie-2026-10-11T133103.png
 security:
 - kind: authentication
-  name: Vng Realisatie Authentication
+  name: VNG Realisatie Authentication
   slug: vng-realisatie-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Vng Realisatie Domain Security
+  name: VNG Realisatie Domain Security
   slug: vng-realisatie-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Vng Realisatie Vulnerability Disclosure
+  name: VNG Realisatie Vulnerability Disclosure
   slug: vng-realisatie-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 7

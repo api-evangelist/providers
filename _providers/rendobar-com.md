@@ -24,33 +24,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 51
+- acting_count: 52
   human_in_the_loop: 3
-  name: Rendobar Com Agentic Access
-  operation_count: 101
+  name: rendobar-com Agentic Access
+  operation_count: 104
   slug: rendobar-com-agentic-access
-  summary_line: 101 operations · 51 acting · 3 human-in-the-loop
+  summary_line: 104 operations · 52 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.rendobar.com
@@ -80,6 +84,7 @@ apis:
   slug: rendobar-com-compose-api
 - baseURL: https://api.rendobar.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Job creation and management (submit, list, get, cancel, download)
   name: rendobar-com Jobs API
   slug: rendobar-com-jobs-api
@@ -123,7 +128,7 @@ apis:
   description: Configure webhook endpoints and view delivery history
   name: rendobar-com Webhooks API
   slug: rendobar-com-webhooks-api
-artifact_total: 27
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/rendobar-com/agentic-access/rendobar-com-agentic-access.yml
@@ -273,6 +278,14 @@ common:
   url: https://github.com/rendobar
 created: '2026-10-31'
 description: Rendobar provides a serverless media processing and AI generation API that lets developers generate images, transcode and compose video, add burned‑in captions, watermark, compress, and apply AI‑driven transformations using a single FFmpeg‑based endpoint. It offers credit‑based billing with a free $5 signup credit, no credit‑card required, and supports MCP‑native integration for tool calling. The platform serves worldwide customers and emphasizes privacy‑friendly video redaction and QR‑code generation.
+finops:
+- has_sources: true
+  method: derived
+  name: rendobar-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: rendobar-com-finops
+  template: true
 image: https://rendobar.com/brand/og-default.jpg
 json_schemas:
 - name: ConnectorField
@@ -298,7 +311,7 @@ modified: '2026-10-31'
 name: rendobar-com
 nav: Providers
 network: true
-overview: 'rendobar-com publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Assets API, and 11 more. Tagged areas include Company, Video Processing, FFmpeg, Artificial Intelligence, and Serverless.
+overview: 'rendobar-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Account API, API Keys API, Assets API, and 11 more. Tagged areas include Company, Video Processing, FFmpeg, Artificial Intelligence, and Serverless.
 
 
   The rendobar-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -306,13 +319,13 @@ overview: 'rendobar-com publishes 14 API contracts indexed on the [APIs.io](http
 
   rendobar-com''s developer surface includes CLI, authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 24 more developer resources.'
 plans:
-- name: Rendobar Com Plans Pricing
+- name: rendobar-com Plans Pricing
   plan_count: 3
   slug: rendobar-com-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 6
-  name: Rendobar Com Rate Limits
+  name: rendobar-com Rate Limits
   slug: rendobar-com-rate-limits
 rules:
 - authorship: generated
@@ -328,29 +341,52 @@ rules:
     warn: 4
   slug: rendobar-com-rules
 scopes:
-- name: Rendobar Com Scopes
+- name: rendobar-com Scopes
   scope_count: 14
   slug: rendobar-com-scopes
   summary_line: 14 scopes
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 15.1
+      score: 19.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 56.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.29
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 83.8
     catalog_earned_first_party: 24.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 35.6
-    contract_quality: 62.3
-    developer_ergonomics: 55.2
-    discoverability: 65.0
-    operational_transparency: 34.2
-  previous_composite: 56.5
+    contract_quality: 72.1
+    developer_ergonomics: 77.9
+    discoverability: 75.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -366,22 +402,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 19.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 38.9
 screenshot: https://apis.io/screenshots/rendobar-com/rendobar-com-2026-11-03T142145.png
 security:
 - kind: authentication
-  name: Rendobar Com Authentication
+  name: rendobar-com Authentication
   slug: rendobar-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Rendobar Com Domain Security
+  name: rendobar-com Domain Security
   slug: rendobar-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 1

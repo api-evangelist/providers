@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/korro-bio_stock/
+- group: commercial
+  href: https://artifacts.apis.io/korro-bio/terms/korro-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/korro-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/korro-bio/privacy/korro-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/korro-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/korro-bio/eligibility/korro-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/korro-bio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/korro-bio/data-license/korro-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/korro-bio-data-license.yml
 coverage:
   checked: '2026-08-23'
   detail: 'Korro Bio is a clinical-stage RNA-editing biopharmaceutical company (Nasdaq: KRRO) whose product is a drug pipeline, not software — there is no developer program, no API, no SDK on npm or PyPI and no GitHub organization; korrobio.com is a WordPress marketing site that answers every path, including the root, with a SiteGround robot-challenge (HTTP 202), and api./dev./docs./developer./mcp. are wildcard DNS to the same address rather than real hosts.'
@@ -96,12 +120,23 @@ name: Korro Bio
 nav: Providers
 network: true
 overview: Korro Bio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, RNA Editing, and Genetic Medicine.
-random_paper: 4
+random_paper: 6
 score:
   band: minimal
-  composite: 3.4
+  composite: 5.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 7.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.21
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -109,21 +144,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 5.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Adobe Sign Agentic Access
+  name: Adobe Acrobat Sign Agentic Access
   operation_count: 2
   slug: adobe-sign-agentic-access
   summary_line: 2 operations · 1 acting
@@ -140,7 +144,7 @@ overview: 'Adobe Acrobat Sign publishes 1 API contract indexed on the [APIs.io](
 
 
   Adobe Acrobat Sign''s developer surface includes authentication, documentation, signup flow, pricing, support, FAQ, and 8 more developer resources.'
-random_paper: 1
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -155,15 +159,32 @@ rules:
     warn: 1
   slug: adobe-sign-rules
 scopes:
-- name: Adobe Sign Scopes
+- name: Adobe Acrobat Sign Scopes
   scope_count: 12
   slug: adobe-sign-scopes
   summary_line: 12 scopes · authorizationCode
 score:
   band: thin
-  composite: 33.2
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.89
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -171,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 48.0
     developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 33.2
+    discoverability: 73.2
+    operational_transparency: 14.3
+  previous_composite: 35.9
   provenance:
     agentic_access: derived
     contracts:
@@ -191,8 +212,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -200,15 +221,15 @@ score:
 screenshot: https://apis.io/screenshots/adobe-sign/adobe-sign-2026-06-20T165020.png
 security:
 - kind: authentication
-  name: Adobe Sign Authentication
+  name: Adobe Acrobat Sign Authentication
   slug: adobe-sign-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Adobe Sign Domain Security
+  name: Adobe Acrobat Sign Domain Security
   slug: adobe-sign-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Adobe Sign Vulnerability Disclosure
+  name: Adobe Acrobat Sign Vulnerability Disclosure
   slug: adobe-sign-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: adobe-sign

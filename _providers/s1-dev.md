@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 57.6
-  scored_at: '2026-11-06'
+  score: 59.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: S1 Dev Agentic Access
+  name: Search1API Agentic Access
   operation_count: 13
   slug: s1-dev-agentic-access
   summary_line: 13 operations · 6 acting
@@ -64,33 +68,85 @@ apis:
   baseurl_source: declared
   description: The Account API from Search1API — 1 operation(s) for account.
   name: Search1API Account API
+  phrasing_intents:
+  - id: usage
+    intent: Check my API credit balance
+    question: How many credits are left on my API key?
+  phrasing_ops: 1
   slug: s1-dev-account-api
 - baseURL: https://api.search1api.com
   baseurl_source: declared
   description: The Crawl API from Search1API — 5 operation(s) for crawl.
   name: Search1API Crawl API
+  phrasing_intents:
+  - id: crawl
+    intent: Crawl one URL and clean its text
+    question: How do I get the readable title and body from a single web page, with navigation stripped?
+  - id: sitemap
+    intent: Get a site's sitemap URLs
+    question: What URLs does a website publish in its sitemap?
+  - id: extract
+    intent: Extract structured data from a URL
+    question: How do I pull prices or specs out of a webpage with a prompt?
+  - id: deepcrawl
+    intent: Deep crawl a whole website
+    question: How do I crawl every page of a site asynchronously?
+  - id: deepcrawlStatus
+    intent: Check a deep crawl task's status
+    question: Has my deep crawl finished yet?
+  phrasing_ops: 5
   slug: s1-dev-crawl-api
 - baseURL: https://api.search1api.com
   baseurl_source: declared
   description: The Feedback API from Search1API — 1 operation(s) for feedback.
   name: Search1API Feedback API
+  phrasing_intents:
+  - id: feedback
+    intent: Report a Search1 API problem or feature request
+    question: How do I report a missing capability in Search1?
+  phrasing_ops: 1
   slug: s1-dev-feedback-api
 - baseURL: https://api.search1api.com
   baseurl_source: declared
   description: The Screenshot API from Search1API — 1 operation(s) for screenshot.
   name: Search1API Screenshot API
+  phrasing_intents:
+  - id: screenshot
+    intent: Render a web page as an image
+    question: How do I take a screenshot of a webpage as a PNG or JPEG?
+  phrasing_ops: 1
   slug: s1-dev-screenshot-api
 - baseURL: https://api.search1api.com
   baseurl_source: declared
   description: The Search API from Search1API — 4 operation(s) for search.
   name: Search1API Search API
+  phrasing_intents:
+  - id: search
+    intent: Search the live web
+    question: How do I find current information that isn't in my model's training data?
+  - id: news
+    intent: Search recent news articles
+    question: How do I find what publishers have reported about a recent event?
+  - id: ask
+    intent: Ask a natural-language question and get engines chosen
+    question: Can an agent decide which engines to search for a question?
+  - id: trending
+    intent: List trending topics on a platform
+    question: What is trending on GitHub right now?
+  phrasing_ops: 4
   slug: s1-dev-search-api
 - baseURL: https://api.search1api.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Search1API — 1 operation(s) for system.
   name: Search1API System API
+  phrasing_intents:
+  - id: health
+    intent: Check whether the API is serving traffic
+    question: Is the API up and serving requests right now?
+  phrasing_ops: 1
   slug: s1-dev-system-api
-artifact_total: 30
+artifact_total: 33
 common:
 - group: other
   href: https://artifacts.apis.io/s1-dev/capabilities/s1-dev-capability-edges.yml
@@ -307,12 +363,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/s1-dev-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/s1-dev/terms/s1-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/s1-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/s1-dev/privacy/s1-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/s1-dev-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/s1-dev/deprecation/s1-dev-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/s1-dev-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/s1-dev/eligibility/s1-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/s1-dev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/s1-dev/data-license/s1-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/s1-dev-data-license.yml
 created: '2026-10-07'
 description: Search1API is web access infrastructure for AI agents, operated by SuperAgents, LLC (Delaware). One credit-metered REST API at api.search1api.com provides multi-engine web search (Google, Bing, DuckDuckGo, Yandex, GitHub, arXiv, Reddit, X, Baidu and more), agentic search routed by the TypeSafe Jev model, news search, page crawling, screenshots, sitemap discovery, trending topics, structured extraction and asynchronous deep crawls. The same account reaches it through an OpenAPI 3.1 contract, official TypeScript and Python SDKs, the s1 CLI, a hosted OAuth 2.1 MCP server at mcp.search1api.com, an Agent Skill, and pay-per-request MPP/x402 payment challenges.
 finops:
 - has_sources: true
   method: derived
-  name: S1 Dev Finops
+  name: Search1API Finops
   primary_unit: subscription
   service_category: ''
   slug: s1-dev-finops
@@ -325,6 +406,12 @@ json_schemas:
 - name: DeepcrawlStatusResponse
   property_count: 7
   slug: s1-dev-deepcrawl-status-response
+- name: FeedbackResponse
+  property_count: 2
+  slug: s1-dev-feedback-response
+- name: HealthResponse
+  property_count: 3
+  slug: s1-dev-health-response
 - name: NewsBatchResponse
   property_count: 2
   slug: s1-dev-news-batch-response
@@ -337,6 +424,9 @@ json_schemas:
 - name: SearchResponse
   property_count: 3
   slug: s1-dev-search-response
+- name: UsageResponse
+  property_count: 4
+  slug: s1-dev-usage-response
 jsonld:
 - class_count: 26
   name: S1 Dev Context
@@ -351,24 +441,24 @@ modified: '2026-10-07'
 name: Search1API
 nav: Providers
 network: true
-overview: 'Search1API publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Crawl API, Feedback API, and 5 more. Tagged areas include Company, Search, Web Search, Crawling, and Web Scraping.
+overview: 'Search1API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Crawl API, Feedback API, and 5 more. Tagged areas include Company, Search, Web Search, Crawling, and Web Scraping.
 
 
   The Search1API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Search1API''s developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 40 more developer resources.'
+  Search1API''s developer surface includes CLI, changelog, authentication, sandbox, documentation, API reference, getting-started guide, and 45 more developer resources.'
 plans:
-- name: S1 Dev Plans Pricing
+- name: Search1API Plans Pricing
   plan_count: 4
   slug: s1-dev-plans-pricing
-- name: S1 Dev Price Estimates
+- name: Search1API Price Estimates
   plan_count: 0
   slug: s1-dev-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 3
-  name: S1 Dev Rate Limits
+  name: Search1API Rate Limits
   slug: s1-dev-rate-limits
 rules:
 - authorship: generated
@@ -384,36 +474,53 @@ rules:
     warn: 2
   slug: s1-dev-rules
 scopes:
-- name: S1 Dev Scopes
+- name: Search1API Scopes
   scope_count: 2
   slug: s1-dev-scopes
   summary_line: 2 scopes
 score:
-  band: strong
-  composite: 59.5
+  band: exemplar
+  composite: 73.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.57
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.0
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 68.5
-    developer_ergonomics: 48.2
-    discoverability: 75.0
-    operational_transparency: 53.9
-  previous_composite: 72.5
+    contract_quality: 70.6
+    developer_ergonomics: 80.4
+    discoverability: 85.0
+    operational_transparency: 73.8
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 6
     mcp: first-party
     skills: derived
@@ -422,21 +529,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/s1-dev/s1-dev-2026-10-11T125455.png
 security:
 - kind: authentication
-  name: S1 Dev Authentication
+  name: Search1API Authentication
   slug: s1-dev-authentication
   summary_line: http/oauth2/payment-challenge · 3 schemes
 - kind: domain-security
-  name: S1 Dev Domain Security
+  name: Search1API Domain Security
   slug: s1-dev-domain-security
   summary_line: TLSv1.3
 skill_count: 5

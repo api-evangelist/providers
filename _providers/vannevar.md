@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -87,6 +91,11 @@ common:
   title: ''
   type: Careers
   url: https://www.vannevarlabs.com/careers/open-roles
+- group: other
+  href: https://artifacts.apis.io/vannevar/privacy/vannevar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vannevar-privacy-policy.yml
 created: '2026-07-17'
 description: Vannevar Labs is a defense technology company that builds agentic AI for national security missions. Its Agent Orchestration platform fuses defense-grade foundational data, mission requirements, and strategic reasoning into mission-focused AI agents — spanning course-of-action, force-protection, information-operations, and cross-border pattern-analysis agents — used from tactical kill-chain decisions to theater-level campaigns. The company collects hard-to-reach data from adversarial information environments to train models for national security, and works across mission areas including Indo-Pacific deterrence, homeland security, and intelligent statecraft. Backed by General Catalyst; no public developer portal or API surface is published.
 image: https://cdn.sanity.io/images/abg9337x/production/ee20c22ab3c7c1bfc8f584fc28682f686afb945f-2400x1260.png
@@ -98,13 +107,24 @@ network: true
 overview: 'Vannevar Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defense, National Security, Artificial Intelligence, and Agents.
 
 
-  Vannevar Labs'' developer surface includes engineering blog, YouTube channel, and 9 more developer resources.'
-random_paper: 1
+  Vannevar Labs'' developer surface includes engineering blog, YouTube channel, and 10 more developer resources.'
+random_paper: 7
 score:
   band: minimal
-  composite: 7.6
+  composite: 7.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 9.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.48
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -112,21 +132,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 7.6
+    operational_transparency: 4.8
+  previous_composite: 7.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -135,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/vannevar/vannevar-2026-09-02T165411.png
 security:
 - kind: domain-security
-  name: Vannevar Domain Security
+  name: Vannevar Labs Domain Security
   slug: vannevar-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: vannevar

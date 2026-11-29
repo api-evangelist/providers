@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -56,11 +60,21 @@ apis:
   baseurl_source: declared
   description: Contact profile lookup.
   name: Simon Data Contacts API
+  phrasing_intents:
+  - id: get-a-contact
+    intent: Get a contact's profile for personalisation
+    question: How do I personalise a customer's experience with their profile?
+  phrasing_ops: 1
   slug: simon-data-contacts-api
-- baseURL: https://api.simondata.com/audience/v2
-  baseurl_source: declared
+- baseURL: https://simonsignal.com/http/v1
+  baseurl_source: contract
   description: Event collection into the Simon Signal pipeline.
   name: Simon Data Events API
+  phrasing_intents:
+  - id: collectEvent
+    intent: Send a single event to Simon Signal
+    question: How do I send a single event into Simon Signal?
+  phrasing_ops: 1
   slug: simon-data-events-api
 artifact_total: 24
 asyncapis:
@@ -321,6 +335,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@simon-ai-marketing-platform
+- group: commercial
+  href: https://artifacts.apis.io/simon-data/terms/simon-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simon-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simon-data/privacy/simon-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simon-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simon-data/compliance/simon-data-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/simon-data-compliance.yml
 created: '2026-06-13'
 description: 'Simon Data — now trading as Simon AI, and acquired by Monetate on 30 July 2026 — is a composable, AI-first customer data platform for marketing teams. It reads customer data directly from a cloud warehouse (Snowflake, BigQuery, Redshift, Azure) without ETL, resolves identity into unified profiles, and activates segments across email, SMS, push, paid media and 70-plus downstream tools including Braze, Iterable, Attentive, Klaviyo, Salesforce Marketing Cloud, Amazon Ads and The Trade Desk. Two callable APIs are published: the Simon Signal Event Ingestion API, which accepts fourteen documented behavioural and transactional event types at a single collect endpoint, and the premium Audience API, which returns one contact profile at a time for send-time personalisation. Outbound webhooks and a Real-Time Content client cover the reverse direction, calling customer endpoints at send time.'
 examples:
@@ -363,18 +392,18 @@ modified: '2026-09-16'
 name: Simon Data
 nav: Providers
 network: true
-overview: 'Simon Data publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Contacts API and Events API. Tagged areas include Customer Data Platform, CDP, Marketing Automation, Audience Segmentation, and Event Tracking.
+overview: 'Simon Data publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Contacts API and Events API. Tagged areas include Customer Data Platform, CDP, Marketing Automation, Audience Segmentation, and Event Tracking.
 
 
   The Simon Data catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Simon Data''s developer surface includes authentication, changelog, sandbox, code examples, documentation, API reference, getting-started guide, and 46 more developer resources.'
+  Simon Data''s developer surface includes authentication, changelog, sandbox, code examples, documentation, API reference, getting-started guide, and 49 more developer resources.'
 plans:
 - name: Simon Data Plans Pricing
   plan_count: 1
   slug: simon-data-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Simon Data Rate Limits
@@ -398,23 +427,46 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 70.1
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.53
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 71.8
     catalog_earned_first_party: 16.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 70.2
     contract_governance: 28.0
     contract_quality: 69.9
     developer_ergonomics: 66.1
     discoverability: 76.7
-    operational_transparency: 73.7
-  previous_composite: 64.8
+    operational_transparency: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -437,9 +489,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

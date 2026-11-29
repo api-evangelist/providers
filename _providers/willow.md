@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Willow's storefront agent surface — a JSON-RPC 2.0 Model Context Protocol endpoint implementing the Universal Commerce Protocol 2026-08-25 shopping service. tools/list answers unauthenticated and retu
@@ -184,6 +188,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://onewillow.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/willow/terms/willow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/willow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/willow/eligibility/willow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/willow-eligibility.yml
 created: '2026-09-04'
 description: 'Willow Innovations, Inc. is a Mountain View, California consumer health-technology company founded in 2014 that makes wearable, in-bra breast pumps — the Willow 360, Willow Go and the Wave manual pump — sold direct to consumers at onewillow.com and paired with a mobile app that tracks output and controls suction. Willow publishes no developer programme, API keys or OpenAPI, but its storefront is an agent-callable surface: it serves a Universal Commerce Protocol merchant profile at /.well-known/ucp.json and a live, anonymous MCP endpoint at /api/ucp/mcp exposing 13 tools for catalog search, cart, checkout and order retrieval, alongside published agent instructions (agents.md, llms.txt) and OAuth 2.0/OIDC customer-account discovery documents.'
 image: https://onewillow.com/cdn/shop/files/OG-Image_db607121-7a26-49c9-b231-3a1e572a0fca_1200x630.jpg?v=1716782735
@@ -202,12 +216,12 @@ network: true
 overview: 'Willow is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Health, Breast Pumps, Maternal Health, and Medical Devices.
 
 
-  Willow''s developer surface includes getting-started guide, documentation, authentication, support, engineering blog, signup flow, and 22 more developer resources.'
+  Willow''s developer surface includes getting-started guide, documentation, authentication, support, engineering blog, signup flow, and 24 more developer resources.'
 plans:
 - name: Willow Plans Pricing
   plan_count: 0
   slug: willow-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Willow Rate Limits
@@ -219,23 +233,34 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 33.7
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 31.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.23
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 10.4
-    developer_ergonomics: 36.3
+    contract_quality: 11.9
+    developer_ergonomics: 42.3
     discoverability: 80.0
-    operational_transparency: 28.9
-  previous_composite: 34.9
+    operational_transparency: 26.2
+  previous_composite: 34.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -245,9 +270,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

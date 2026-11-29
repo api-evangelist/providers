@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.9
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 109
   human_in_the_loop: 1
-  name: Creator Api Com Agentic Access
+  name: creator-api-com Agentic Access
   operation_count: 212
   slug: creator-api-com-agentic-access
   summary_line: 212 operations · 109 acting · 1 human-in-the-loop
@@ -166,7 +170,7 @@ apis:
 - description: The Whoami API from creator-api-com — 1 operation(s) for whoami.
   name: creator-api-com Whoami API
   slug: creator-api-com-whoami-api
-artifact_total: 48
+artifact_total: 49
 common:
 - group: agent
   href: https://artifacts.apis.io/creator-api-com/agentic-access/creator-api-com-agentic-access.yml
@@ -299,6 +303,21 @@ common:
   title: ''
   type: Website
   url: https://creator-api.com/
+- group: commercial
+  href: https://artifacts.apis.io/creator-api-com/terms/creator-api-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/creator-api-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/creator-api-com/privacy/creator-api-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/creator-api-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/creator-api-com/eligibility/creator-api-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/creator-api-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -318,6 +337,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: CreatorAPI offers a unified REST API that provides native access to OnlyFans, Fansly, Fanvue, and 4based platforms. It delivers password‑less connection, managed residential proxies, AI‑powered fan tools, smart links, tagging, CRM capabilities, webhooks, and data export functionality. Users can start free with 1,000 credits and no credit‑card required, enabling developers to integrate adult‑content platforms into their applications efficiently.
+finops:
+- has_sources: true
+  method: derived
+  name: creator-api-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: creator-api-com-finops
+  template: true
 image: https://creator-api.com/og-image.png
 jsonld:
 - class_count: 2
@@ -329,21 +356,21 @@ modified: '2026-10-30'
 name: creator-api-com
 nav: Providers
 network: true
-overview: 'creator-api-com publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including 4based API, Accounts API, Ad tracking API, and 35 more. Tagged areas include OnlyFans, Fansly, Fanvue, 4based, and Automation.
+overview: 'creator-api-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including 4based API, Accounts API, Ad tracking API, and 35 more. Tagged areas include Only Fans, Fansly, Fanvue, 4based, and Automation.
 
 
   The creator-api-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  creator-api-com''s developer surface includes documentation, engineering blog, signup flow, getting-started guide, API reference, and 23 more developer resources.'
+  creator-api-com''s developer surface includes documentation, engineering blog, signup flow, getting-started guide, API reference, and 26 more developer resources.'
 plans:
-- name: Creator Api Com Plans Pricing
+- name: creator-api-com Plans Pricing
   plan_count: 5
   slug: creator-api-com-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Creator Api Com Rate Limits
+  name: creator-api-com Rate Limits
   slug: creator-api-com-rate-limits
 rules:
 - authorship: generated
@@ -359,29 +386,52 @@ rules:
     warn: 1
   slug: creator-api-com-rules
 scopes:
-- name: Creator Api Com Scopes
+- name: creator-api-com Scopes
   scope_count: 0
   slug: creator-api-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.7
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 40.7
-    developer_ergonomics: 29.0
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 49.3
+    contract_quality: 43.8
+    developer_ergonomics: 51.7
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -397,25 +447,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Creator Api Com Authentication
+  name: creator-api-com Authentication
   slug: creator-api-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Creator Api Com Domain Security
+  name: creator-api-com Domain Security
   slug: creator-api-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Creator Api Com Vulnerability Disclosure
+  name: creator-api-com Vulnerability Disclosure
   slug: creator-api-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -424,7 +473,7 @@ skills:
   slug: creator-api-com-accounts-list
 slug: creator-api-com
 tags:
-- OnlyFans
+- Only Fans
 - Fansly
 - Fanvue
 - 4based

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
   name: Optus Agentic Access
   operation_count: 15
   slug: optus-agentic-access
-  summary_line: 15 operations · 7 acting
+  summary_line: 15 operations · 6 acting
 api_count: 4
 apis:
 - description: Hosted two-factor authentication API that creates an SMS one-time-code challenge for a mobile handset with POST /challenges and validates the user's entry with POST /responses, with customisable messa
@@ -75,51 +79,118 @@ apis:
   baseurl_source: declared
   description: The Delete Multiple Lists API from Optus — 1 operation(s) for delete multiple lists.
   name: Optus Delete Multiple Lists API
+  phrasing_intents:
+  - id: deleteMultList
+    intent: Delete several lists at once
+    question: How do I delete multiple lists in one request?
+  phrasing_ops: 1
   slug: optus-delete-multiple-lists-api
 - baseURL: https://api.sms.optus.com.au/rest/sms/v2
   baseurl_source: declared
   description: The documentation API from Optus — 1 operation(s) for documentation.
   name: Optus Documentation API
+  phrasing_intents:
+  - id: getOpenapiYaml
+    intent: Get the OpenAPI YAML for the SMS Gateway
+    question: Where is the OpenAPI spec for the SMS Gateway API?
+  phrasing_ops: 1
   slug: optus-documentation-api
 - baseURL: https://api.sms.optus.com.au/rest/campaign_manager/v1
   baseurl_source: declared
   description: The Lists API from Optus — 2 operation(s) for lists.
   name: Optus Lists API
+  phrasing_intents:
+  - id: getLists
+    intent: List active lists
+    question: Which mailing lists exist in my application?
+  - id: createList
+    intent: Create a mailing list
+    question: How do I create a new mailing list?
+  - id: deleteList
+    intent: Delete a mailing list
+    question: How do I delete a mailing list?
+  phrasing_ops: 3
   slug: optus-lists-api
 - baseURL: https://api.sms.optus.com.au/rest/gateway
   baseurl_source: declared
   description: The Messages API from Optus — 3 operation(s) for messages.
   name: Optus Messages API
+  phrasing_intents:
+  - id: postMessages
+    intent: Send a single SMS
+    question: How do I send one text message to a mobile number?
+  - id: getMessages
+    intent: Get a stored message
+    question: How do I look up the details of a message I stored earlier?
+  - id: postMessagesBroadcast
+    intent: Send a bulk SMS broadcast
+    question: How do I send one text message to many mobile numbers at once?
+  - id: getMessagesByMessageid
+    intent: Get an SMS message
+    question: How do I look up the details of an SMS message I sent?
+  phrasing_ops: 4
   slug: optus-messages-api
 - baseURL: https://api.sms.optus.com.au/rest/campaign_manager/v1
   baseurl_source: declared
   description: The Report API from Optus — 1 operation(s) for report.
   name: Optus Report API
+  phrasing_intents:
+  - id: getReport
+    intent: Get a campaign status report
+    question: Is my campaign finished yet?
+  phrasing_ops: 1
   slug: optus-report-api
 - baseURL: https://api.sms.optus.com.au/rest/campaign_manager/v1
   baseurl_source: declared
   description: The Scheduled Campaigns API from Optus — 1 operation(s) for scheduled campaigns.
   name: Optus Scheduled Campaigns API
+  phrasing_intents:
+  - id: scheduleCampaign
+    intent: Schedule a scheduled campaign
+    question: How do I send a scheduled SMS or email campaign to members?
+  phrasing_ops: 1
   slug: optus-scheduled-campaigns-api
 - baseURL: https://api.sms.optus.com.au/rest/services/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Services API from Optus — 1 operation(s) for services.
   name: Optus Services API
+  phrasing_intents:
+  - id: getServices
+    intent: List my connected services
+    question: Which services am I connected to?
+  phrasing_ops: 1
   slug: optus-services-api
 - baseURL: https://api.sms.optus.com.au/rest/services/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Status API from Optus — 1 operation(s) for status.
   name: Optus Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the status of a service
+    question: Is the service I'm using up right now?
+  phrasing_ops: 1
   slug: optus-status-api
 - baseURL: https://api.sms.optus.com.au/rest/campaign_manager/v1
   baseurl_source: declared
   description: The Templates API from Optus — 1 operation(s) for templates.
   name: Optus Templates API
+  phrasing_intents:
+  - id: getTemplates
+    intent: List templates for an application
+    question: What templates are available for my application?
+  phrasing_ops: 1
   slug: optus-templates-api
 - baseURL: https://api.sms.optus.com.au/rest/2fa
   baseurl_source: declared
   description: The Healthz API from Optus — 1 operation(s) for healthz.
   name: Optus Healthz API
+  phrasing_intents:
+  - id: getHealthz
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: optus-healthz-api
 artifact_total: 47
 asyncapis:
@@ -359,6 +430,16 @@ common:
   title: ''
   type: Wikipedia
   url: https://en.wikipedia.org/wiki/Optus
+- group: operate
+  href: https://artifacts.apis.io/optus/deprecation/optus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/optus-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/optus/compliance/optus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/optus-compliance.yml
 created: '2026-07-25'
 description: 'Optus (Singtel Optus Pty Limited) is Australia''s second-largest telecommunications carrier, wholly owned by Singapore''s Singtel and headquartered in Macquarie Park, Sydney. It runs a national mobile network reaching over 99% of the Australian population, alongside NBN and cable broadband, satellite capacity inherited from AUSSAT, enterprise and government connectivity, IoT/M2M services, and consumer media. Its API posture is split in two. The only genuinely public, self-serve developer surface Optus operates is The Optus SMS Suite — an enterprise messaging platform white-labelled from New Zealand''s Modica Group at sms.optus.com.au, which publishes open documentation, downloadable OpenAPI/Swagger definitions, a WSDL, delivery-receipt callbacks, and a free-trial signup. Everything else is partner-gated: the IoT Control Centre is a Cisco/Jasper platform behind a referral-coded starter kit, and Optus has no first-party network-API portal — developer.optus.com.au and api.optus.com.au
   resolve on Akamai but return HTTP 403 Access Denied. On network APIs Optus is a stated GSMA Open Gateway participant and an endorser of the Bridge Alliance API Exchange (BAEx), but as of this review no CAMARA API is callable from Optus directly; its route to developers runs through its parent Singtel''s Paragon-powered BAEx and Aduna, not through anything Optus publishes itself.'
@@ -418,18 +499,18 @@ modified: '2026-10-21'
 name: Optus
 nav: Providers
 network: true
-overview: 'Optus publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delete Multiple Lists API, Documentation API, Lists API, and 13 more. Tagged areas include Telecommunications, Australia, Mobile Network Operator, Messaging, and SMS.
+overview: 'Optus publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Delete Multiple Lists API, Documentation API, Lists API, and 13 more. Tagged areas include Telecommunications, Australia, Mobile Network Operator, Messaging, and SMS.
 
 
   The Optus catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Optus'' developer surface includes sandbox, documentation, API reference, getting-started guide, signup flow, support, authentication, and 40 more developer resources.'
+  Optus'' developer surface includes sandbox, documentation, API reference, getting-started guide, signup flow, support, authentication, and 42 more developer resources.'
 plans:
 - name: Optus Plans Pricing
   plan_count: 2
   slug: optus-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Optus Rate Limits
@@ -449,9 +530,26 @@ rules:
   slug: optus-rules
 score:
   band: strong
-  composite: 64.0
+  composite: 62.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 20.4
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.17
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 41
     catalog_earned: 76.8
     catalog_earned_first_party: 16.0
     catalog_gap: 38.3
@@ -459,12 +557,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 65.9
+    contract_quality: 66.0
     developer_ergonomics: 63.7
     discoverability: 62.5
-    operational_transparency: 78.9
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -472,7 +570,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 64.0
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -489,8 +587,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

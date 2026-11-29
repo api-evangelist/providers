@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -91,7 +95,7 @@ apis:
   description: The Webhooks API from Budbee — 1 operation(s) for webhooks.
   name: Budbee Webhooks API
   slug: budbee-webhooks-api
-artifact_total: 20
+artifact_total: 27
 common:
 - group: agent
   href: https://artifacts.apis.io/budbee/agentic-access/budbee-agentic-access.yml
@@ -189,9 +193,27 @@ created: '2026-10-06'
 description: Budbee provides a flexible, last‑mile delivery service across Europe, offering home delivery and returns with convenient time‑slot booking via its app or website. Founded in Sweden, Budbee focuses on sustainable logistics, using renewable diesel and optimizing routes to reduce emissions. It serves merchants and consumers, enabling easy parcel tracking, flexible Box locations for pick‑up and drop‑off, and integrates with e‑commerce platforms. Budbee aims to enhance the online shopping experience by ensuring reliable, environmentally‑friendly deliveries and returns.
 image: https://budbee.com/wp-content/uploads/2022/06/adobestock452382338-min.jpeg
 json_schemas:
+- name: GetBoxesAllSeResponse
+  property_count: 5
+  slug: budbee-get-boxes-all-se-response
+- name: GetBoxesBox0001Response
+  property_count: 5
+  slug: budbee-get-boxes-box0001-response
+- name: GetIntervalsCountrycodePostalcodeFromdateTodateResponse
+  property_count: 4
+  slug: budbee-get-intervals-countrycode-postalcode-fromdate-todate-response
+- name: GetPostalcodesCountrycodeResponse
+  property_count: 1
+  slug: budbee-get-postalcodes-countrycode-response
+- name: GetPostalcodesValidateCountrycodePostalcodeResponse
+  property_count: 9
+  slug: budbee-get-postalcodes-validate-countrycode-postalcode-response
 - name: GetResponse
   property_count: 8
   slug: budbee-get-response
+- name: GetUsersCollectionPointsResponse
+  property_count: 8
+  slug: budbee-get-users-collection-points-response
 - name: PostBoxReturnRequest
   property_count: 5
   slug: budbee-post-box-return-request
@@ -207,6 +229,9 @@ json_schemas:
 - name: PostReturnsResponse
   property_count: 4
   slug: budbee-post-returns-response
+- name: PostWebhooksWebhookidRequest
+  property_count: 1
+  slug: budbee-post-webhooks-webhookid-request
 jsonld:
 - class_count: 21
   name: Budbee Context
@@ -224,7 +249,7 @@ overview: 'Budbee is listed with 9 APIs on the [APIs.io](https://apis.io/) netwo
 
 
   Budbee''s developer surface includes documentation and 17 more developer resources.'
-random_paper: 15
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -240,23 +265,40 @@ rules:
   slug: budbee-rules
 score:
   band: emerging
-  composite: 21.3
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.81
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 28.1
-    developer_ergonomics: 14.3
-    discoverability: 72.3
-    operational_transparency: 5.3
-  previous_composite: 24.4
+    contract_quality: 31.7
+    developer_ergonomics: 19.0
+    discoverability: 83.9
+    operational_transparency: 9.5
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,9 +313,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

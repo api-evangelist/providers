@@ -11,37 +11,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Alphagrowth Io Agentic Access
+  name: AlphaGrowth Agentic Access
   operation_count: 29
   slug: alphagrowth-io-agentic-access
   summary_line: 29 operations · 2 acting · 1 human-in-the-loop
@@ -49,36 +53,43 @@ api_count: 1
 apis:
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The AlphaGrowth API API from AlphaGrowth — 2 operation(s) for alphagrowth api.
   name: AlphaGrowth AlphaGrowth API
   slug: alphagrowth-io-alphagrowth-api-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Chains API from AlphaGrowth — 2 operation(s) for chains.
   name: AlphaGrowth Chains API
   slug: alphagrowth-io-chains-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Dao Treasuries API from AlphaGrowth — 6 operation(s) for dao treasuries.
   name: AlphaGrowth Dao Treasuries API
   slug: alphagrowth-io-dao-treasuries-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Fees API from AlphaGrowth — 2 operation(s) for fees.
   name: AlphaGrowth Fees API
   slug: alphagrowth-io-fees-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Funding Rounds API from AlphaGrowth — 1 operation(s) for funding rounds.
   name: AlphaGrowth Funding Rounds API
   slug: alphagrowth-io-funding-rounds-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from AlphaGrowth — 1 operation(s) for health.
   name: AlphaGrowth Health API
   slug: alphagrowth-io-health-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Investors API from AlphaGrowth — 2 operation(s) for investors.
   name: AlphaGrowth Investors API
   slug: alphagrowth-io-investors-api
@@ -104,6 +115,7 @@ apis:
   slug: alphagrowth-io-projects-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Rankings API from AlphaGrowth — 1 operation(s) for rankings.
   name: AlphaGrowth Rankings API
   slug: alphagrowth-io-rankings-api
@@ -114,11 +126,17 @@ apis:
   slug: alphagrowth-io-search-history-api
 - baseURL: https://alphagrowth.io
   baseurl_source: spec
+  conformant_ops: 0
   description: The Treasury Companies API from AlphaGrowth — 1 operation(s) for treasury companies.
   name: AlphaGrowth Treasury Companies API
   slug: alphagrowth-io-treasury-companies-api
 artifact_total: 20
 common:
+- group: agent
+  href: https://artifacts.apis.io/alphagrowth-io/mcp/alphagrowth-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/alphagrowth-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/alphagrowth-io/agentic-access/alphagrowth-io-agentic-access.yml
   title: ''
@@ -213,6 +231,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://alphagrowth.io/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/alphagrowth-io/privacy/alphagrowth-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alphagrowth-io-privacy-policy.yml
 created: '2026-10-28'
 description: AlphaGrowth is a crypto-focused growth firm providing comprehensive data and analytics on decentralized finance (DeFi) projects, token products, private lending platforms, liquidity pools, and on-chain insurance. It offers free public data on total value locked (TVL), liquidity metrics, and market insights, serving investors, developers, and financial analysts seeking transparent crypto asset information.
 image: https://alphagrowth.io/images/android-chrome-192x192.png
@@ -230,14 +253,14 @@ modified: '2026-10-28'
 name: AlphaGrowth
 nav: Providers
 network: true
-overview: 'AlphaGrowth publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AlphaGrowth API, Chains API, Dao Treasuries API, and 11 more. Tagged areas include Company, Cryptocurrency, DeFi, Data Analytics, and Finance.
+overview: 'AlphaGrowth publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including AlphaGrowth API, Chains API, Dao Treasuries API, and 11 more. Tagged areas include Company, Cryptocurrency, DeFi, Data Analytics, and Finance.
 
 
   The AlphaGrowth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AlphaGrowth''s developer surface includes sandbox, API reference, engineering blog, and 17 more developer resources.'
-random_paper: 6
+  AlphaGrowth''s developer surface includes sandbox, API reference, engineering blog, and 19 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -252,24 +275,41 @@ rules:
     warn: 0
   slug: alphagrowth-io-rules
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 47.4
     catalog_earned_first_party: 0.0
     catalog_gap: 67.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 19.7
-    contract_quality: 49.3
-    developer_ergonomics: 10.1
-    discoverability: 65.2
+    contract_quality: 59.1
+    developer_ergonomics: 18.5
+    discoverability: 78.3
     operational_transparency: 0.0
-  previous_composite: 26.3
+  previous_composite: 29.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,7 +335,7 @@ score:
 screenshot: https://apis.io/screenshots/alphagrowth-io/alphagrowth-io-2026-11-03T120719.png
 security:
 - kind: domain-security
-  name: Alphagrowth Io Domain Security
+  name: AlphaGrowth Domain Security
   slug: alphagrowth-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

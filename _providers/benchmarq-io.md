@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -133,6 +137,11 @@ common:
   title: ''
   type: Contact
   url: https://benchmarq.io/en/contact
+- group: other
+  href: https://artifacts.apis.io/benchmarq-io/privacy/benchmarq-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/benchmarq-io-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: Benchmarq's documentation pages are rendered via JavaScript, preventing machine-readable API specifications from being retrieved.
@@ -152,34 +161,53 @@ network: true
 overview: 'Benchmarq is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, SEO, Website Audit, Analytics, and Search.
 
 
-  Benchmarq''s developer surface includes changelog, documentation, getting-started guide, pricing, support, and 15 more developer resources.'
+  Benchmarq''s developer surface includes changelog, documentation, getting-started guide, pricing, support, and 16 more developer resources.'
 plans:
-- name: Benchmarq Io Plans Pricing
+- name: Benchmarq Plans Pricing
   plan_count: 3
   slug: benchmarq-io-plans-pricing
-random_paper: 6
+random_paper: 10
 scopes:
-- name: Benchmarq Io Scopes
+- name: Benchmarq Scopes
   scope_count: 0
   slug: benchmarq-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 21.4
+  band: thin
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 26.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.52
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 48.2
-    operational_transparency: 18.4
+    developer_ergonomics: 26.2
+    discoverability: 66.1
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.5
   provenance:
     conformance: unknown
     mcp: derived
@@ -188,24 +216,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Benchmarq Io Authentication
+  name: Benchmarq Authentication
   slug: benchmarq-io-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Benchmarq Io Domain Security
+  name: Benchmarq Domain Security
   slug: benchmarq-io-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Benchmarq Io Vulnerability Disclosure
+  name: Benchmarq Vulnerability Disclosure
   slug: benchmarq-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: benchmarq-io

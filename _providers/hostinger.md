@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,28 +39,34 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 49.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 253
+- acting_count: 251
   human_in_the_loop: 11
   name: Hostinger Agentic Access
   operation_count: 423
   slug: hostinger-agentic-access
-  summary_line: 423 operations · 253 acting · 11 human-in-the-loop
+  summary_line: 423 operations · 251 acting · 11 human-in-the-loop
 api_count: 1
 apis:
 - description: Hostinger provides a RESTful API for managing hosting services, domains, email, and other resources as documented in their API reference.
   name: Hostinger API
   slug: hostinger-api
-artifact_total: 70
+artifact_total: 71
 asyncapis:
 - description: ''
   name: Hostinger Webhooks
   slug: hostinger-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/hostinger/mcp/hostinger-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/hostinger-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/hostinger/agentic-access/hostinger-agentic-access.yml
   title: ''
@@ -245,6 +254,11 @@ common:
   title: ''
   type: Support
   url: https://www.hostinger.com/contact
+- group: other
+  href: https://artifacts.apis.io/hostinger/privacy/hostinger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hostinger-privacy-policy.yml
 coverage:
   checked: '2026-10-27'
   detail: Documentation is available as HTML pages without a published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL specification.
@@ -255,6 +269,14 @@ coverage:
   state: unreadable
 created: '2026-10-26'
 description: Hostinger is a global web hosting provider offering shared hosting, cloud VPS, domain registration, and a suite of developer tools including an API, CLI, SDKs, and AI-driven services. It serves millions of customers worldwide, providing a control panel (hPanel) for managing websites, email, databases, and cloud resources, with 24/7 support and a 30‑day money‑back guarantee.
+finops:
+- has_sources: true
+  method: derived
+  name: Hostinger Finops
+  primary_unit: seat
+  service_category: ''
+  slug: hostinger-finops
+  template: false
 image: https://www.hostinger.com/og-image.png
 json_schemas:
 - name: AgencyHosting.V1.Datacenters.DatacenterCollection
@@ -453,12 +475,12 @@ overview: 'Hostinger publishes 1 API contract indexed on the [APIs.io](https://a
   The Hostinger catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Hostinger''s developer surface includes authentication, sandbox, changelog, getting-started guide, API reference, documentation, engineering blog, and 34 more developer resources.'
+  Hostinger''s developer surface includes authentication, sandbox, changelog, getting-started guide, API reference, documentation, engineering blog, and 36 more developer resources.'
 plans:
 - name: Hostinger Plans Pricing
   plan_count: 3
   slug: hostinger-plans-pricing
-random_paper: 19
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -473,24 +495,41 @@ rules:
     warn: 9
   slug: hostinger-rules
 score:
-  band: developing
-  composite: 54.0
+  band: exemplar
+  composite: 67.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 61.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.17
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 55.8
+    artifact_dirs: 33
+    catalog_earned: 58.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.3
+    catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 1.3
   facets:
-    access_clarity: 60.5
+    access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 60.7
-    developer_ergonomics: 45.2
-    discoverability: 56.3
-    operational_transparency: 34.2
-  previous_composite: 64.4
+    developer_ergonomics: 71.4
+    discoverability: 70.0
+    operational_transparency: 54.8
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -499,16 +538,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 94
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

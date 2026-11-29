@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Blocklottos Com Agentic Access
+  name: Block Lottos Agentic Access
   operation_count: 20
   slug: blocklottos-com-agentic-access
   summary_line: 20 operations · 8 acting
@@ -55,6 +59,7 @@ api_count: 1
 apis:
 - baseURL: https://blocklottos.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Display advertising API - submit, manage, and track ads on Block Lottos.
   name: Block Lottos Advertising API
   slug: blocklottos-com-advertising-api
@@ -65,16 +70,23 @@ apis:
   slug: blocklottos-com-affiliate-api
 - baseURL: https://blocklottos.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Agents API from Block Lottos — 4 operation(s) for agents.
   name: Block Lottos Agents API
   slug: blocklottos-com-agents-api
 - baseURL: https://blocklottos.com
   baseurl_source: spec
+  conformant_ops: 5
   description: Lottery data and transaction builders for Polygon Fortune Ledger and Base Future Ledger
   name: Block Lottos Lottery API
   slug: blocklottos-com-lottery-api
 artifact_total: 16
 common:
+- group: other
+  href: https://artifacts.apis.io/blocklottos-com/capabilities/blocklottos-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/blocklottos-com-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/blocklottos-com/overlays/blocklottos-com-openapi-overlay.yaml
   title: ''
@@ -224,16 +236,31 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://blocklottos.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/blocklottos-com/terms/blocklottos-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blocklottos-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blocklottos-com/privacy/blocklottos-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blocklottos-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blocklottos-com/eligibility/blocklottos-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blocklottos-com-eligibility.yml
 created: '2026-09-19'
 description: Block Lottos is a blockchain lottery platform (Polygon Fortune Ledger, paid in POL, and Base Future Ledger, paid in USDC on Base) that publishes a public, key-free REST API for live jackpots, draw history, wallet tickets, prize status and commit-reveal draw proofs, an unsigned-transaction builder for tickets and banner-ad placements, and a Base-first agent purchase flow (capabilities, free referral enrollment, one-ticket preparation with a price cap and idempotency key, on-chain confirmation). It ships an OpenAPI 3.1 document, llms.txt and agents.txt, an ai-plugin manifest, an agent card at /.well-known/agent.json, a provider-authored SKILL.md and an open-source stdio MCP server on PyPI (blocklottos-mcp). The server never holds keys, signs or broadcasts; every purchase is non-custodial.
 finops:
 - has_sources: true
   method: derived
-  name: Blocklottos Com Finops
-  primary_unit: ''
+  name: Block Lottos Finops
+  primary_unit: requests
   service_category: ''
   slug: blocklottos-com-finops
-  template: true
+  template: false
 image: https://blocklottos.com/images/logo21.png
 layout: provider
 mcp_servers:
@@ -244,21 +271,21 @@ modified: '2026-09-19'
 name: Block Lottos
 nav: Providers
 network: true
-overview: 'Block Lottos publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advertising API, Affiliate API, Agents API, and 1 more. Tagged areas include Company, Lottery, Blockchain, Web3, and Gaming.
+overview: 'Block Lottos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Advertising API, Affiliate API, Agents API, and 1 more. Tagged areas include Company, Lottery, Blockchain, Web3, and Gaming.
 
 
   The Block Lottos catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Block Lottos'' developer surface includes documentation, API reference, getting-started guide, support, FAQ, pricing, authentication, and 25 more developer resources.'
+  Block Lottos'' developer surface includes documentation, API reference, getting-started guide, support, FAQ, pricing, authentication, and 29 more developer resources.'
 plans:
-- name: Blocklottos Com Plans Pricing
+- name: Block Lottos Plans Pricing
   plan_count: 4
   slug: blocklottos-com-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 17
-  name: Blocklottos Com Rate Limits
+  name: Block Lottos Rate Limits
   slug: blocklottos-com-rate-limits
 rules:
 - authorship: generated
@@ -274,24 +301,41 @@ rules:
     warn: 3
   slug: blocklottos-com-rules
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.07
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 60.5
+    artifact_dirs: 35
+    catalog_earned: 63.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 54.5
+    catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.7
+  delta: 1.3
   facets:
-    access_clarity: 52.6
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 53.3
-    developer_ergonomics: 35.7
+    contract_quality: 60.3
+    developer_ergonomics: 52.4
     discoverability: 63.3
-    operational_transparency: 47.4
-  previous_composite: 56.4
+    operational_transparency: 42.9
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -307,25 +351,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/blocklottos-com/blocklottos-com-2026-10-11T102435.png
 security:
 - kind: authentication
-  name: Blocklottos Com Authentication
+  name: Block Lottos Authentication
   slug: blocklottos-com-authentication
   summary_line: none/http-bearer/wallet-signature · 4 schemes
 - kind: domain-security
-  name: Blocklottos Com Domain Security
+  name: Block Lottos Domain Security
   slug: blocklottos-com-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Blocklottos Com Vulnerability Disclosure
+  name: Block Lottos Vulnerability Disclosure
   slug: blocklottos-com-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 3

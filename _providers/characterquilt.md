@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.characterquilt.com
@@ -182,12 +186,37 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/characterquilt
+- group: commercial
+  href: https://artifacts.apis.io/characterquilt/terms/characterquilt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/characterquilt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/characterquilt/privacy/characterquilt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/characterquilt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/characterquilt/eligibility/characterquilt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/characterquilt-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/characterquilt/ai-preferences/characterquilt-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/characterquilt-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/characterquilt/data-license/characterquilt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/characterquilt-data-license.yml
 created: '2026-07-17'
 description: 'CharacterQuilt is an AI-native marketing infrastructure company (Y Combinator Spring 2026) building computer-use agents that design and deploy enterprise marketing campaigns end-to-end. Marketing teams submit a brief and CharacterQuilt''s agents handle audience segmentation, on-brand creative generation, brand validation, and direct deployment into existing tools such as HubSpot, Marketo, WordPress, and LinkedIn — collapsing work that once took multiple agencies, ten tools, and six weeks into roughly an hour. Alongside the product, CharacterQuilt publishes a public, machine-readable brand-profiles data surface at /branding/<slug>.json: colors, typography, logos, components, and personality extracted from thousands of companies'' live websites, intended for agents, designers, and AI tools. Founded by Bhairav Mehta (CEO) and Clint Burgess and based in San Francisco.'
 finops:
 - has_sources: true
   method: derived
-  name: Characterquilt Finops
+  name: CharacterQuilt Finops
   primary_unit: ''
   service_category: ''
   slug: characterquilt-finops
@@ -202,21 +231,21 @@ modified: '2026-08-13'
 name: CharacterQuilt
 nav: Providers
 network: true
-overview: 'CharacterQuilt publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Branding API, Discovery API, and 1 more. Tagged areas include Company, Marketing, Artificial Intelligence, AI Agents, and Marketing Automation.
+overview: 'CharacterQuilt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Branding API, Discovery API, and 1 more. Tagged areas include Company, Marketing, Artificial Intelligence, AI Agents, and Marketing Automation.
 
 
   The CharacterQuilt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CharacterQuilt''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 20 more developer resources.'
+  CharacterQuilt''s developer surface includes engineering blog, pricing, signup flow, support, authentication, and 25 more developer resources.'
 plans:
-- name: Characterquilt Plans Pricing
+- name: CharacterQuilt Plans Pricing
   plan_count: 3
   slug: characterquilt-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Characterquilt Rate Limits
+  name: CharacterQuilt Rate Limits
   slug: characterquilt-rate-limits
 rules:
 - authorship: generated
@@ -232,15 +261,26 @@ rules:
     warn: 1
   slug: characterquilt-rules
 scopes:
-- name: Characterquilt Scopes
+- name: CharacterQuilt Scopes
   scope_count: 5
   slug: characterquilt-scopes
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 45.1
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 43.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.75
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
@@ -248,12 +288,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 45.9
+    contract_quality: 53.3
     developer_ergonomics: 26.2
     discoverability: 64.3
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -261,7 +301,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.1
+  previous_composite: 44.7
   provenance:
     conformance: first-party
     contracts:
@@ -276,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -287,11 +327,11 @@ score:
 screenshot: https://apis.io/screenshots/characterquilt/characterquilt-2026-07-25T205053.png
 security:
 - kind: authentication
-  name: Characterquilt Authentication
+  name: CharacterQuilt Authentication
   slug: characterquilt-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Characterquilt Domain Security
+  name: CharacterQuilt Domain Security
   slug: characterquilt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

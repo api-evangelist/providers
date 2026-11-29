@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The GraphQL backend behind the Lynx Fleet Dev Portal. Its /public/graphql endpoint answers anonymously and is the only way to reach Carrier's API contracts and integration guides in machine-readable f
@@ -76,6 +80,11 @@ asyncapis:
   name: Carrier Global Lynx Webhooks
   slug: carrier-global-lynx-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/carrier-global/capabilities/carrier-global-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/carrier-global-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/carrier-global/overlays/carrier-global-lynx-fleet-api-overlay.yaml
   title: ''
@@ -259,6 +268,11 @@ common:
   title: ''
   type: Contact
   url: https://www.corporate.carrier.com/contact-us/
+- group: other
+  href: https://artifacts.apis.io/carrier-global/privacy/carrier-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/carrier-global-privacy-policy.yml
 created: '2026-03-21'
 description: 'Carrier Global Corporation is a global provider of healthy, safe, sustainable, and intelligent building and cold-chain solutions, spanning HVAC, refrigeration, fire, security, and building automation technologies. Its digital ecosystem includes the Lynx Fleet telematics platform (Lynx APIs for transport refrigeration units and marine containers), the Abound building management platform, i-Vu and Carrier Comfort Network for commercial building automation, and the Carrier SmartHome app for residential smart thermostats. Lynx Fleet is the only Carrier product publishing machine-readable API contracts: three OpenAPI 3.0.0 documents covering 16 operations across truck/trailer telematics, two-way refrigeration control and container telemetry, served through the developer portal''s public GraphQL backend rather than as static files.'
 finops:
@@ -286,12 +300,12 @@ overview: 'Carrier Global publishes 3 API contracts indexed on the [APIs.io](htt
   The Carrier Global catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Carrier Global''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 33 more developer resources.'
+  Carrier Global''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, authentication, and 35 more developer resources.'
 plans:
 - name: Carrier Global Plans Pricing
   plan_count: 3
   slug: carrier-global-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Carrier Global Rate Limits
@@ -310,10 +324,27 @@ rules:
     warn: 3
   slug: carrier-global-rules
 score:
-  band: strong
-  composite: 54.7
+  band: developing
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.72
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 63.0
     catalog_earned_first_party: 8.0
     catalog_gap: 52.0
@@ -321,13 +352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 31.8
-    contract_quality: 62.3
+    contract_quality: 64.8
     developer_ergonomics: 54.2
     discoverability: 69.6
-    operational_transparency: 39.5
-  previous_composite: 54.7
+    operational_transparency: 35.7
+  previous_composite: 53.7
   provenance:
     conformance: derived
     contracts:
@@ -343,8 +374,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.2
-  scored_at: '2026-11-06'
+  score: 7.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Token-authenticated HTTPS REST API used by individual devices to read and write datastream values, batch update multiple datastreams, retrieve historical data, set widget and datastream properties, tr
@@ -219,6 +223,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/blynkapp
+- group: other
+  href: https://artifacts.apis.io/blynk/privacy/blynk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blynk-privacy-policy.yml
 created: '2026-05-25'
 description: Blynk is a low-code / no-code IoT software platform that helps companies prototype, deploy, and remotely manage connected devices and applications across consumer and commercial markets. The platform combines four components — Blynk.Console (web dashboard), Blynk.Apps (white-labeled iOS and Android apps), Blynk.Edgent (device-side connection library), and Blynk.Cloud (managed backend) — into a full-stack offering that removes the need to build custom IoT infrastructure. Developers can build interactive mobile and web dashboards with a drag-and-drop builder, connect hardware over Wi-Fi, Cellular, LoRaWAN, Ethernet, or satellite, and operate fleets with provisioning, OTA firmware updates, multi-tenancy, automations, webhooks, and SOC 2 cloud infrastructure. Commercial customers use Blynk for branded consumer products, industrial monitoring, agriculture, energy and HVAC, smart cities, and smart buildings, with more than 5,000 companies and 1M+ developers on the platform. Blynk
   exposes two HTTPS REST APIs — the Device HTTPS API for telemetry and command exchange from individual hardware units, and the Platform HTTPS API (Enterprise plan) for full programmatic CRUD over devices, users, organizations, templates, automations, webhooks, and tags using OAuth2 client-credential authentication.
@@ -255,13 +264,29 @@ network: true
 overview: 'Blynk is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include IoT, No-Code, Low-Code, Connected Devices, and Device Management.
 
 
-  Blynk''s developer surface includes developer portal, documentation, getting-started guide, signup flow, developer console, pricing, engineering blog, and 35 more developer resources.'
-random_paper: 16
+  Blynk''s developer surface includes developer portal, documentation, getting-started guide, signup flow, developer console, pricing, engineering blog, and 36 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 27.5
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.01
+      facet: regulatory
+      mean: 13.2
+      score: 13.1
+      weight: 0.15
+    - against: base
+      contribution: -0.43
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 29.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.86
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -269,24 +294,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 6.4
     developer_ergonomics: 54.8
-    discoverability: 62.5
-    operational_transparency: 26.3
+    discoverability: 69.6
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 27.5
+  previous_composite: 28.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 13.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

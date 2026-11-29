@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Gstinapi Agentic Access
+  name: GSTIN API Agentic Access
   operation_count: 6
   slug: gstinapi-agentic-access
   summary_line: 6 operations · 2 acting
@@ -58,7 +62,7 @@ apis:
   description: Verify a single GSTIN.
   name: GSTIN API Verification API
   slug: gstinapi-verification-api
-artifact_total: 15
+artifact_total: 16
 common:
 - group: agent
   href: https://artifacts.apis.io/gstinapi/agentic-access/gstinapi-agentic-access.yml
@@ -188,8 +192,31 @@ common:
   title: ''
   type: Website
   url: https://gstinapi.com/
+- group: commercial
+  href: https://artifacts.apis.io/gstinapi/terms/gstinapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gstinapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gstinapi/privacy/gstinapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gstinapi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gstinapi/eligibility/gstinapi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gstinapi-eligibility.yml
 created: '2026-10-17'
 description: GSTIN API provides developer-friendly GST services for India, enabling real-time verification of GSTIN numbers, retrieval of taxpayer details, filing history, and e-invoicing status. The platform offers 20 free credits without requiring a credit card, making it accessible for developers and businesses to integrate GST compliance checks into their applications. It aims to simplify tax verification processes with a robust API, comprehensive documentation, and reliable performance.
+finops:
+- has_sources: true
+  method: derived
+  name: GSTIN API Finops
+  primary_unit: ''
+  service_category: ''
+  slug: gstinapi-finops
+  template: true
 image: https://gstinapi.com/images/og-image.png
 json_schemas:
 - name: BulkJobEnvelope
@@ -220,18 +247,18 @@ modified: '2026-10-17'
 name: GSTIN API
 nav: Providers
 network: true
-overview: 'GSTIN API publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Bulk API and Verification API. Tagged areas include Company, GST, India, and Taxation.
+overview: 'GSTIN API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Bulk API and Verification API. Tagged areas include Company, GST, India, and Taxation.
 
 
   The GSTIN API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  GSTIN API''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, API reference, and 22 more developer resources.'
+  GSTIN API''s developer surface includes authentication, support, pricing, engineering blog, getting-started guide, API reference, and 25 more developer resources.'
 plans:
-- name: Gstinapi Plans Pricing
+- name: GSTIN API Plans Pricing
   plan_count: 2
   slug: gstinapi-plans-pricing
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -247,22 +274,39 @@ rules:
   slug: gstinapi-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.38
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 60.0
     catalog_earned_first_party: 8.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 19.7
-    contract_quality: 66.2
-    developer_ergonomics: 38.7
+    contract_quality: 76.5
+    developer_ergonomics: 56.5
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -270,7 +314,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 52.4
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,21 +330,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/gstinapi/gstinapi-2026-11-03T133111.png
 security:
 - kind: authentication
-  name: Gstinapi Authentication
+  name: GSTIN API Authentication
   slug: gstinapi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Gstinapi Domain Security
+  name: GSTIN API Domain Security
   slug: gstinapi-domain-security
   summary_line: TLSv1.3
 skill_count: 1

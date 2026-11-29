@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
@@ -53,131 +57,419 @@ apis:
   baseurl_source: declared
   description: The access_secrets API from Spreedly — 2 operation(s) for access_secrets.
   name: Spreedly Access Secrets API
+  phrasing_intents:
+  - id: create-access-secret
+    intent: Create an access secret in an environment
+    question: How do I create a new access secret for an environment?
+  - id: list-access-secrets
+    intent: List access secrets in an environment
+    question: Which access secrets exist in my Spreedly environment?
+  - id: show-access-secrets
+    intent: Get an access secret
+    question: What are the details of a specific access secret?
+  - id: delete-access-secrets
+    intent: Delete an access secret
+    question: How do I delete an access secret from an environment?
+  phrasing_ops: 4
   slug: spreedly-access-secrets-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The authorize API from Spreedly — 1 operation(s) for authorize.
   name: Spreedly Authorize API
+  phrasing_intents:
+  - id: authorize
+    intent: Authorize a payment method for a gateway
+    question: How do I authorize a stored card to be charged at a gateway?
+  phrasing_ops: 1
   slug: spreedly-authorize-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The capture API from Spreedly — 1 operation(s) for capture.
   name: Spreedly Capture API
+  phrasing_intents:
+  - id: capture-transaction
+    intent: Capture funds from an authorized transaction
+    question: How do I capture the full amount of an authorized card transaction?
+  phrasing_ops: 1
   slug: spreedly-capture-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The card_refresher API from Spreedly — 3 operation(s) for card_refresher.
   name: Spreedly Card Refresher API
+  phrasing_intents:
+  - id: card_refresher_inquiry
+    intent: Inquire about card updates with Card Refresher
+    question: Can I check whether a card has been updated by the network?
+  - id: show-inquiry
+    intent: Get a Card Refresher inquiry
+    question: What did a specific card inquiry return?
+  - id: list-inquiries
+    intent: List Card Refresher inquiries
+    question: Which card inquiries have been run?
+  phrasing_ops: 3
   slug: spreedly-card-refresher-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The certificates API from Spreedly — 3 operation(s) for certificates.
   name: Spreedly Certificates API
+  phrasing_intents:
+  - id: list-certificates
+    intent: List SSL certificates
+    question: Which SSL certificates are stored in my Spreedly environment?
+  - id: create-certificates
+    intent: Add an SSL certificate
+    question: How do I add a new SSL certificate for Apple Pay tokenization?
+  - id: generate-certificates
+    intent: Generate a CSR and keypair
+    question: Can Spreedly generate a keypair and certificate signing request for me?
+  - id: update-certificates
+    intent: Replace an SSL certificate
+    question: How do I replace an SSL certificate with a signed one?
+  phrasing_ops: 4
   slug: spreedly-certificates-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The claim API from Spreedly — 1 operation(s) for claim.
   name: Spreedly Claim API
+  phrasing_intents:
+  - id: forward-claim
+    intent: Forward a chargeback claim to the processor
+    question: How do I submit a chargeback claim to the processor?
+  phrasing_ops: 1
   slug: spreedly-claim-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The composer API from Spreedly — 3 operation(s) for composer.
   name: Spreedly Composer API
+  phrasing_intents:
+  - id: composer.authorize
+    intent: Authorize a card with workflows
+    question: How do I authorize a card through a workflow before charging it?
+  - id: composer.purchase
+    intent: Charge a card with workflows
+    question: How do I charge a card through a workflow?
+  - id: composer.verify
+    intent: Verify a card with workflows
+    question: How do I check whether a card is chargeable before charging it?
+  phrasing_ops: 3
   slug: spreedly-composer-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The credit API from Spreedly — 1 operation(s) for credit.
   name: Spreedly Credit API
+  phrasing_intents:
+  - id: credit-transaction
+    intent: Refund part or all of a transaction
+    question: Can I refund only part of a purchase transaction?
+  phrasing_ops: 1
   slug: spreedly-credit-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The environments API from Spreedly — 3 operation(s) for environments.
   name: Spreedly Environments API
+  phrasing_intents:
+  - id: regenerate-signing-secret
+    intent: Regenerate an environment's signing secret
+    question: How do I rotate the signing secret on an environment?
+  - id: list-environments
+    intent: List environments in an organization
+    question: Which environments exist in my organization?
+  - id: create-environments
+    intent: Create an environment
+    question: How do I create a new environment?
+  - id: show-environments
+    intent: Get an environment
+    question: What are the details of one environment?
+  - id: update-environments
+    intent: Update an environment
+    question: How do I change an environment's settings?
+  phrasing_ops: 5
   slug: spreedly-environments-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The events API from Spreedly — 2 operation(s) for events.
   name: Spreedly Events API
+  phrasing_intents:
+  - id: list-events
+    intent: List events in the environment
+    question: What events have happened in my environment recently?
+  - id: show-event
+    intent: Get an event by id
+    question: How do I look up one event by its id?
+  phrasing_ops: 2
   slug: spreedly-events-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The gateways API from Spreedly — 6 operation(s) for gateways.
   name: Spreedly Gateways API
+  phrasing_intents:
+  - id: create-gateways
+    intent: Provision a new payment gateway
+    question: How do I add a new payment gateway to process test card data?
+  - id: list-gateways
+    intent: List payment gateways in the environment
+    question: Which payment gateways have I already provisioned in my environment?
+  - id: show-gateways
+    intent: Get a gateway's details
+    question: What credentials and state does a particular gateway have?
+  - id: update-gateway
+    intent: Update a gateway's credentials or metadata
+    question: Can I rotate the credentials on an existing gateway?
+  - id: list-supported-gateways
+    intent: List gateways Spreedly supports
+    question: Which payment gateways does Spreedly support for provisioning?
+  - id: list-gateway-transactions
+    intent: List transactions on a gateway
+    question: What transactions have been processed through a particular gateway?
+  - id: redact-gateways
+    intent: Redact a gateway's credentials
+    question: How do I strip sensitive credentials from a provisioned gateway?
+  - id: retain-gateways
+    intent: Retain a cached gateway
+    question: My gateway was created through the browser library and is in cached state; how do I save it?
+  phrasing_ops: 8
   slug: spreedly-gateways-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The general_credit API from Spreedly — 1 operation(s) for general_credit.
   name: Spreedly General Credit API
+  phrasing_intents:
+  - id: general-credit-transaction
+    intent: Add funds to a card without a previous charge
+    question: Can I add funds to a card without referencing a previous transaction?
+  phrasing_ops: 1
   slug: spreedly-general-credit-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The merchant_profiles API from Spreedly — 2 operation(s) for merchant_profiles.
   name: Spreedly Merchant Profiles API
+  phrasing_intents:
+  - id: create-merchant-profile
+    intent: Create a merchant profile
+    question: How do I create a merchant profile for a card network?
+  - id: list-merchant-profiles
+    intent: List merchant profiles
+    question: Which merchant profiles are set up in my Spreedly environment?
+  - id: show-merchant-profile
+    intent: Get a merchant profile
+    question: What details are stored on a merchant profile?
+  - id: update-merchant-profile
+    intent: Update a merchant profile's description
+    question: Can I change the description on a merchant profile?
+  phrasing_ops: 4
   slug: spreedly-merchant-profiles-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The network_tokenization API from Spreedly — 2 operation(s) for network_tokenization.
   name: Spreedly Network Tokenization API
+  phrasing_intents:
+  - id: network-tokenization-card-metadata
+    intent: Get a network token's card metadata
+    question: Which card details are stored on a network token?
+  - id: network-tokenization-status
+    intent: Check a network token's status
+    question: Is my network token still active?
+  phrasing_ops: 2
   slug: spreedly-network-tokenization-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The payment_methods API from Spreedly — 12 operation(s) for payment_methods.
   name: Spreedly Payment Methods API
+  phrasing_intents:
+  - id: list-all-payment-method-events
+    intent: List all payment method events
+    question: What events have happened to payment methods in my vault?
+  - id: show-payment-method-event
+    intent: Show a payment method event
+    question: What happened to a particular payment method?
+  - id: create-payment-method
+    intent: Add a payment method to the vault
+    question: How do I add a credit card or bank account to the vault?
+  - id: list-payment-method
+    intent: List retained payment methods
+    question: Which payment methods are still retained in my vault?
+  - id: show-payment-method
+    intent: Get a stored payment method
+    question: How do I look up a payment method I stored for a customer?
+  - id: update-payment-method
+    intent: Update a payment method's non-sensitive attributes
+    question: Can I change the metadata on a payment method?
+  - id: retain-payment-method
+    intent: Retain a payment method in the vault
+    question: How do I keep a payment method in the vault for future use?
+  - id: redact-payment-method
+    intent: Redact a payment method
+    question: How do I strip sensitive credentials from a payment method?
+  phrasing_ops: 14
   slug: spreedly-payment-methods-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The payments API from Spreedly — 1 operation(s) for payments.
   name: Spreedly Payments API
+  phrasing_intents:
+  - id: show-payment
+    intent: Get a payment and its attempts
+    question: How do I see the transaction attempts behind a payment?
+  phrasing_ops: 1
   slug: spreedly-payments-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The protection_events API from Spreedly — 2 operation(s) for protection_events.
   name: Spreedly Protection Events API
+  phrasing_intents:
+  - id: list-protection-events
+    intent: List protection events
+    question: Which protection checks were blocked or failed in my environment?
+  - id: show-protection-check
+    intent: Get a protection check event
+    question: What happened in a specific protection check?
+  phrasing_ops: 2
   slug: spreedly-protection-events-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The protection_provider API from Spreedly — 2 operation(s) for protection_provider.
   name: Spreedly Protection Provider API
+  phrasing_intents:
+  - id: create-protection-provider
+    intent: Create a 3D Secure protection provider
+    question: How do I register a card brand with 3D Secure for a merchant profile?
+  - id: show-protection-provider
+    intent: Get a protection provider
+    question: What card brands and 3D Secure settings does a protection provider have?
+  phrasing_ops: 2
   slug: spreedly-protection-provider-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The purchase API from Spreedly — 2 operation(s) for purchase.
   name: Spreedly Purchase API
+  phrasing_intents:
+  - id: purchase
+    intent: Charge a stored payment method at a gateway
+    question: How do I charge a stored credit card or bank account at a gateway?
+  - id: reference-purchase
+    intent: Charge a payment method from a previous transaction
+    question: Can I charge the same card again using the payment method from an earlier transaction?
+  phrasing_ops: 2
   slug: spreedly-purchase-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The receivers API from Spreedly — 6 operation(s) for receivers.
   name: Spreedly Receivers API
+  phrasing_intents:
+  - id: list-supported-receivers
+    intent: List receivers supported for distribution
+    question: Which payment method distribution receivers does Spreedly support?
+  - id: create-receiver
+    intent: Create a receiver for payment method distribution
+    question: How do I set up a receiver to receive payment methods?
+  - id: list-created-receivers
+    intent: List receivers in my environment
+    question: What receivers have I created in my Spreedly environment?
+  - id: show-receiver
+    intent: Get a receiver
+    question: How do I look up a stored receiver by its token?
+  - id: update-receiver
+    intent: Update a receiver's credentials
+    question: How do I change the credentials on an existing receiver?
+  - id: redact-receiver
+    intent: Redact a receiver's credentials
+    question: How do I strip sensitive credentials from a receiver?
+  - id: deliver-payment-method
+    intent: Send a payment method to a receiver
+    question: How do I deliver a card to a receiver endpoint?
+  - id: export-payment-methods
+    intent: Export payment methods to a receiver
+    question: Can I export many cards to a receiver in one batch?
+  phrasing_ops: 8
   slug: spreedly-receivers-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The sca_authentication API from Spreedly — 1 operation(s) for sca_authentication.
   name: Spreedly Sca Authentication API
+  phrasing_intents:
+  - id: authenticate
+    intent: Authenticate a payment method for SCA
+    question: How do I authenticate a card payment against a 3D Secure provider?
+  phrasing_ops: 1
   slug: spreedly-sca-authentication-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The sca_provider API from Spreedly — 2 operation(s) for sca_provider.
   name: Spreedly Sca Provider API
+  phrasing_intents:
+  - id: create-sca-provider
+    intent: Create an SCA provider for 3D Secure
+    question: How do I set up a 3D Secure provider for a merchant profile?
+  - id: show-sca-provider
+    intent: Get an SCA provider
+    question: What card types are registered on my SCA provider?
+  phrasing_ops: 2
   slug: spreedly-sca-provider-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The sub_merchants API from Spreedly — 2 operation(s) for sub_merchants.
   name: Spreedly Sub Merchants API
+  phrasing_intents:
+  - id: list-sub-merchant
+    intent: List sub-merchants
+    question: Which sub-merchants exist in my organization?
+  - id: create-sub-merchant
+    intent: Create a sub-merchant
+    question: How do I add a new sub-merchant?
+  - id: show-sub-merchant
+    intent: Get a sub-merchant
+    question: What details are stored for one sub-merchant?
+  - id: ubdate-sub-merchant
+    intent: Update a sub-merchant
+    question: How do I rename or change a sub-merchant?
+  phrasing_ops: 4
   slug: spreedly-sub-merchants-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The transactions API from Spreedly — 5 operation(s) for transactions.
   name: Spreedly Transactions API
+  phrasing_intents:
+  - id: show-transactions
+    intent: Get a transaction by token
+    question: How do I look up a transaction's details from its token?
+  - id: update-transactions
+    intent: Sync a transaction's status with the gateway
+    question: How do I refresh a transaction's status with the gateway?
+  - id: complete-transactions
+    intent: Complete a pending 3DS 2 transaction
+    question: How do I complete a pending 3D Secure 2 transaction?
+  - id: list-transactions
+    intent: List transactions
+    question: Which transactions have failed in my environment?
+  - id: confirm-transactions
+    intent: Confirm an offsite purchase or authorization
+    question: How do I confirm a pending offsite purchase?
+  - id: transcript-transactions
+    intent: View a transaction's gateway transcript
+    question: How do I see the raw exchange between Spreedly and the gateway for a transaction?
+  phrasing_ops: 6
   slug: spreedly-transactions-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The verify API from Spreedly — 1 operation(s) for verify.
   name: Spreedly Verify API
+  phrasing_intents:
+  - id: verify-payment-method
+    intent: Verify a credit card is chargeable
+    question: Is a card actually chargeable before I try to charge it?
+  phrasing_ops: 1
   slug: spreedly-verify-api
 - baseURL: https://core.spreedly.com/v1
   baseurl_source: declared
   description: The void API from Spreedly — 1 operation(s) for void.
   name: Spreedly Void API
+  phrasing_intents:
+  - id: void-transaction
+    intent: Void a transaction
+    question: How do I cancel an authorization that hasn't settled yet?
+  phrasing_ops: 1
   slug: spreedly-void-api
 artifact_total: 42
 asyncapis:
@@ -397,6 +689,41 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/spreedly
+- group: commercial
+  href: https://artifacts.apis.io/spreedly/terms/spreedly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spreedly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spreedly/privacy/spreedly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spreedly-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/spreedly/deprecation/spreedly-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/spreedly-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spreedly/compliance/spreedly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spreedly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spreedly/eligibility/spreedly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spreedly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spreedly/ai-preferences/spreedly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spreedly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spreedly/data-license/spreedly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spreedly-data-license.yml
 created: '2026-07-24'
 description: 'Spreedly is a United States payments orchestration platform and PCI-compliant card vault that lets merchants and platforms securely tokenize payment methods once and then transact against hundreds of payment gateways, processors, and third-party APIs through a single integration. Founded in 2008 and headquartered in Durham, North Carolina, Spreedly sits in the gateway/PSP layer of the deep, fragmented US payments market as an independent, network-agnostic intermediary rather than a card network or acquirer. Its Payments Orchestration offering combines a universal token vault, a normalized transaction API across many gateways, workflow-based routing (Composer), network tokenization, account updater (Card Refresher), 3-D Secure / SCA authentication, and Receivers for forwarding stored payment data to arbitrary third-party endpoints. Spreedly is strongly API-native: it publishes a public developer portal with complete reference documentation and a downloadable OpenAPI 3.1 specification
   for its Core Transactional API (https://core.spreedly.com/v1), authenticated with HTTP Basic auth using per-environment key/secret credentials.'
@@ -418,13 +745,13 @@ modified: '2026-07-24'
 name: Spreedly
 nav: Providers
 network: true
-overview: 'Spreedly publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Secrets API, Authorize API, Capture API, and 23 more. Tagged areas include Payments, United States, Payment Gateway, Payment Orchestration, and Payment Processing.
+overview: 'Spreedly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Access Secrets API, Authorize API, Capture API, and 23 more. Tagged areas include Payments, United States, Payment Gateway, Payment Orchestration, and Payment Processing.
 
 
   The Spreedly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Spreedly''s developer surface includes authentication, sandbox, changelog, support, documentation, API reference, getting-started guide, and 38 more developer resources.'
+  Spreedly''s developer surface includes authentication, sandbox, changelog, support, documentation, API reference, getting-started guide, and 45 more developer resources.'
 plans:
 - name: Spreedly Plans Pricing
   plan_count: 2
@@ -432,7 +759,7 @@ plans:
 - name: Spreedly Price Estimates
   plan_count: 0
   slug: spreedly-price-estimates
-random_paper: 8
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -448,22 +775,39 @@ rules:
   slug: spreedly-rules
 score:
   band: strong
-  composite: 64.5
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.2
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 58.7
+    contract_quality: 60.5
     developer_ergonomics: 72.0
     discoverability: 75.0
-    operational_transparency: 60.5
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -471,7 +815,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 60.3
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -488,8 +832,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -15,38 +15,10 @@ access_model:
   - security
   trial: false
   try_now: true
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Dentalsoftwarecompare Com Agentic Access
+  name: Dental Software Compare Agentic Access
   operation_count: 8
   slug: dentalsoftwarecompare-com-agentic-access
   summary_line: 8 operations · 7 acting
@@ -64,10 +36,11 @@ apis:
   slug: dentalsoftwarecompare-com-guide-api
 - baseURL: https://dentalsoftwarecompare.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Dental Software Compare — 1 operation(s) for mcp.
   name: Dental Software Compare MCP API
   slug: dentalsoftwarecompare-com-mcp-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: agent
   title: ''
@@ -192,33 +165,66 @@ common:
   title: ''
   type: TermsOfService
   url: https://dentalsoftwarecompare.com/terms/
+- group: commercial
+  href: https://artifacts.apis.io/dentalsoftwarecompare-com/terms/dentalsoftwarecompare-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dentalsoftwarecompare-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dentalsoftwarecompare-com/privacy/dentalsoftwarecompare-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dentalsoftwarecompare-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dentalsoftwarecompare-com/eligibility/dentalsoftwarecompare-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dentalsoftwarecompare-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/dentalsoftwarecompare-com/ai-preferences/dentalsoftwarecompare-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/dentalsoftwarecompare-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/dentalsoftwarecompare-com/data-license/dentalsoftwarecompare-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dentalsoftwarecompare-com-data-license.yml
 created: '2026-11-05'
 description: 'Dental Software Compare (dentalsoftwarecompare.com, branded DentalCompare) is a UK comparison site for dental practice management software. It compares systems on facts it cites: whether NHS Dental Services (NHSBSA) certifies them to transmit FP17 claims, the UK price each supplier publishes, NHS claims and UDA tracking, and whether the software runs in the cloud or on a practice server. It publishes guides on NHS certification, software cost, FP17 claims and CQC dental records, plus datasets such as a dental PMS pricing index and NHS dental charges/UDA data. It was surfaced via the MCP registry harvest.'
+finops:
+- has_sources: true
+  method: derived
+  name: Dental Software Compare Finops
+  primary_unit: ''
+  service_category: ''
+  slug: dentalsoftwarecompare-com-finops
+  template: true
 image: https://dentalsoftwarecompare.com/og.png
 layout: provider
 mcp_servers:
 - description: ''
   name: Dental Software Compare MCP Server
   slug: mcp
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: Dental Software Compare
 nav: Providers
 network: true
-overview: 'Dental Software Compare publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API, Guide API, and MCP API. Tagged areas include Company, Dental Software, Practice Management, Healthcare, and NHS.
+overview: 'Dental Software Compare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Enquiry API, Guide API, and MCP API. Tagged areas include Company, Dental Software, Practice Management, Healthcare, and NHS.
 
 
   The Dental Software Compare catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Dental Software Compare''s developer surface includes authentication, support, and 24 more developer resources.'
+  Dental Software Compare''s developer surface includes authentication, support, and 29 more developer resources.'
 plans:
-- name: Dentalsoftwarecompare Com Plans Pricing
+- name: Dental Software Compare Plans Pricing
   plan_count: 2
   slug: dentalsoftwarecompare-com-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Dentalsoftwarecompare Com Rate Limits
+  name: Dental Software Compare Rate Limits
   slug: dentalsoftwarecompare-com-rate-limits
 rules:
 - authorship: generated
@@ -233,56 +239,17 @@ rules:
     info: 5
     warn: 1
   slug: dentalsoftwarecompare-com-rules
-score:
-  band: developing
-  composite: 41.0
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 58.8
-    catalog_earned_first_party: 16.0
-    catalog_gap: 56.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 42.1
-    contract_governance: 35.6
-    contract_quality: 48.8
-    developer_ergonomics: 18.5
-    discoverability: 65.0
-    operational_transparency: 31.6
-  provenance:
-    agentic_access: derived
-    conformance: first-party
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Health
-    regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Dentalsoftwarecompare Com Authentication
+  name: Dental Software Compare Authentication
   slug: dentalsoftwarecompare-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dentalsoftwarecompare Com Domain Security
+  name: Dental Software Compare Domain Security
   slug: dentalsoftwarecompare-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dentalsoftwarecompare Com Vulnerability Disclosure
+  name: Dental Software Compare Vulnerability Disclosure
   slug: dentalsoftwarecompare-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

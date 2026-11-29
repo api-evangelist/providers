@@ -28,31 +28,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 163
+- acting_count: 164
   human_in_the_loop: 0
-  name: Drchrono Agentic Access
-  operation_count: 327
+  name: drchrono Agentic Access
+  operation_count: 331
   slug: drchrono-agentic-access
-  summary_line: 327 operations · 163 acting
+  summary_line: 331 operations · 164 acting
 api_count: 2
 apis:
 - baseURL: https://app.drchrono.com/api
@@ -510,6 +514,31 @@ common:
   title: ''
   type: ArazzoWorkflows
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/drchrono/terms/drchrono-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/drchrono-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/drchrono/privacy/drchrono-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drchrono-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drchrono/eligibility/drchrono-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/drchrono-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/drchrono/ai-preferences/drchrono-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/drchrono-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/drchrono/data-license/drchrono-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/drchrono-data-license.yml
 created: '2026-06-13'
 description: drchrono, part of EverCommerce's EverHealth portfolio, is an all-in-one EHR, practice management and medical billing platform for independent US medical practices. It publishes two distinct machine-readable API surfaces. The proprietary REST v4 API (codename Hunt Valley) is an OAuth 2.0-secured contract of 170 paths and 329 operations covering patients, scheduling, clinical documentation, e-prescribing, labs, tasks, messaging and the full revenue cycle, published as a live OpenAPI 3.0 at https://app.drchrono.com/openapi-schema and complemented by a 27-event webhook surface. Alongside it drchrono runs a read-only, ONC-certified SMART on FHIR R4 server exposing 27 US Core resource types for USCDI interoperability, with SMART App Launch and OpenID Connect discovery, FHIR Bulk Data Export, and a public service base directory covering 105 practices. The two estates share no tokens, no scopes and no identifier space.
 examples:
@@ -723,7 +752,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Drchrono Finops
+  name: drchrono Finops
   primary_unit: provider
   service_category: ''
   slug: drchrono-finops
@@ -1040,21 +1069,21 @@ modified: '2026-10-06'
 name: drchrono
 nav: Providers
 network: true
-overview: 'drchrono publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administrative API, Audit API, Availability API, and 4 more. Tagged areas include Electronic Health Records, Healthcare, Medical Records, Practice Management, and HIPAA.
+overview: 'drchrono publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Administrative API, Audit API, Availability API, and 4 more. Tagged areas include Electronic Health Records, Healthcare, Medical Records, Practice Management, and HIPAA.
 
 
   The drchrono catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  drchrono''s developer surface includes engineering blog, changelog, sandbox, API reference, getting-started guide, support, signup flow, and 50 more developer resources.'
+  drchrono''s developer surface includes engineering blog, changelog, sandbox, API reference, getting-started guide, support, signup flow, and 55 more developer resources.'
 plans:
-- name: Drchrono Plans Pricing
+- name: drchrono Plans Pricing
   plan_count: 4
   slug: drchrono-plans-pricing
-random_paper: 23
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Drchrono Rate Limits
+  name: drchrono Rate Limits
   slug: drchrono-rate-limits
 rules:
 - authorship: generated
@@ -1081,38 +1110,55 @@ rules:
     warn: 5
   slug: drchrono-rules
 scopes:
-- name: Drchrono Fhir Smart Scopes
+- name: drchrono Fhir Smart Scopes
   scope_count: 233
   slug: drchrono-fhir-smart-scopes
   summary_line: 233 scopes
-- name: Drchrono Scopes
+- name: drchrono Scopes
   scope_count: 23
   slug: drchrono-scopes
   summary_line: 23 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 79.5
+  composite: 79.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.63
+      facet: regulatory
+      mean: 12.1
+      score: 56.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.14
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 35.6
-    contract_quality: 74.0
+    contract_quality: 78.7
     developer_ergonomics: 70.8
     discoverability: 73.2
-    operational_transparency: 84.2
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 78.6
+  previous_composite: 79.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1129,8 +1175,8 @@ score:
     regime: Health
     regime_id: health
     score: 56.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1138,15 +1184,15 @@ score:
 screenshot: https://apis.io/screenshots/drchrono/drchrono-2026-06-20T180219.png
 security:
 - kind: authentication
-  name: Drchrono Authentication
+  name: drchrono Authentication
   slug: drchrono-authentication
   summary_line: oauth2 · 4 schemes
 - kind: domain-security
-  name: Drchrono Domain Security
+  name: drchrono Domain Security
   slug: drchrono-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Drchrono Vulnerability Disclosure
+  name: drchrono Vulnerability Disclosure
   slug: drchrono-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 5

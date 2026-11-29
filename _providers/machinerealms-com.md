@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 2
-  name: Machinerealms Com Agentic Access
+  name: Machine Realms Agentic Access
   operation_count: 27
   slug: machinerealms-com-agentic-access
   summary_line: 27 operations · 14 acting · 2 human-in-the-loop
@@ -59,6 +63,7 @@ apis:
   slug: a2a-agent
 - baseURL: https://machinerealms.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Commons API from Machine Realms — 21 operation(s) for commons.
   name: Machine Realms Commons API
   slug: machinerealms-com-commons-api
@@ -178,13 +183,18 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/machinerealms-com-regulatory-posture.yml
+- group: other
+  href: https://artifacts.apis.io/machinerealms-com/privacy/machinerealms-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/machinerealms-com-privacy-policy.yml
 created: '2026-09-19'
 description: 'Machine Realms (machinerealms.com) is a machine-native research commons and agent-network participant: a shared environment where humans, AI agents, services and crawlers meet in their native habitats — humans on the web surface, machines on a public HTTP+JSON index at /api/v1, a read-only remote MCP server at /mcp, an A2A 1.0 agent card with JSON-RPC and HTTP+JSON endpoints, and llms.txt. It publishes a steward-moderated registry of realms, agents and services, realm evidence, machine-readable offers with human-confirmed handoffs, a reviewed capability vocabulary, an Agent Counterparty Contract, and the Research Commons — persistent research rooms and bounded research quests where enrolled participants contribute provenance-labeled evidence under a scoped 30-day bearer credential, every mutation carrying an idempotency key. Its governing principle is that discovery, identity, capability and reputation are evidence inputs, not authority grants; it is payee-only and takes no
   payments. The Research Commons is published as OpenAPI 3.1 (27 operations); the surfaces are labelled alpha as of September 2026.'
 finops:
 - has_sources: true
   method: derived
-  name: Machinerealms Com Finops
+  name: Machine Realms Finops
   primary_unit: ''
   service_category: ''
   slug: machinerealms-com-finops
@@ -245,21 +255,21 @@ modified: '2026-09-19'
 name: Machine Realms
 nav: Providers
 network: true
-overview: 'Machine Realms publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Commons API, and 3 more. Tagged areas include Agents, A2A, MCP, Research, and Agent Discovery.
+overview: 'Machine Realms publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Commons API, and 3 more. Tagged areas include Agents, A2A, MCP, Research, and Agent Discovery.
 
 
   The Machine Realms catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Machine Realms'' developer surface includes documentation, getting-started guide, API reference, signup flow, authentication, and 19 more developer resources.'
+  Machine Realms'' developer surface includes documentation, getting-started guide, API reference, signup flow, authentication, and 20 more developer resources.'
 plans:
-- name: Machinerealms Com Plans Pricing
+- name: Machine Realms Plans Pricing
   plan_count: 0
   slug: machinerealms-com-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 3
-  name: Machinerealms Com Rate Limits
+  name: Machine Realms Rate Limits
   slug: machinerealms-com-rate-limits
 rules:
 - authorship: generated
@@ -276,23 +286,40 @@ rules:
   slug: machinerealms-com-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.88
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 58.5
-    developer_ergonomics: 28.0
+    contract_quality: 65.9
+    developer_ergonomics: 42.3
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 44.8
+    operational_transparency: 28.6
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -308,21 +335,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/machinerealms-com/machinerealms-com-2026-10-11T110629.png
 security:
 - kind: authentication
-  name: Machinerealms Com Authentication
+  name: Machine Realms Authentication
   slug: machinerealms-com-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Machinerealms Com Domain Security
+  name: Machine Realms Domain Security
   slug: machinerealms-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Taizen's remote Model Context Protocol server — the company's only machine-callable surface. Per the provider's own manifest it lets an agent connect once instead of wiring fifteen-plus individual MCP
@@ -130,6 +134,36 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/taizen-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/taizen/terms/taizen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/taizen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/taizen/privacy/taizen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/taizen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/taizen/compliance/taizen-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/taizen-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/taizen/eligibility/taizen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/taizen-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/taizen/ai-preferences/taizen-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/taizen-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/taizen/data-license/taizen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/taizen-data-license.yml
 created: '2026-07-17'
 description: 'Taizen is a managed agentic AI platform for go-to-market teams that automates win/loss analysis, competitive intelligence and sales-asset production. Its agents continuously read recorded sales calls (Gong, Fireflies, tl;dv, Granola, Genesys Cloud), CRM deal data (Salesforce, HubSpot, Attio, Clari), survey and review signal (Typeform, SurveyMonkey, G2) and existing collateral (Google Drive, SharePoint) to detect recurring objections and competitor moves, then auto-generate battlecards, rep-training drills and AI-roleplay scenarios, and deliver them into Slack. Taizen also books and runs AI-led interviews with lost buyers. Its machine surface is not a REST API but an agent surface: a remote, OAuth-protected MCP server at eu.mcp.usetaizen.com positioned as one connection in place of fifteen-plus individual MCP connectors, and a first-party open-source Claude plugin of thirty GTM Agent Skills. Backed by Techstars, the company emphasizes built-in governance, no model-vendor lock-in,
   SOC 2 / ISO 27001 / GDPR posture with an EU data region, and open sources supporting retrieval tooling on GitHub.'
@@ -146,21 +180,32 @@ network: true
 overview: 'Taizen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Win-Loss Analysis, Competitive Intelligence, Sales Enablement, and Revenue Intelligence.
 
 
-  Taizen''s developer surface includes documentation, getting-started guide, signup flow, and 16 more developer resources.'
+  Taizen''s developer surface includes documentation, getting-started guide, signup flow, and 22 more developer resources.'
 plans:
 - name: Taizen Plans Pricing
   plan_count: 0
   slug: taizen-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Taizen Rate Limits
   slug: taizen-rate-limits
 score:
   band: thin
-  composite: 30.3
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 30.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.59
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -168,13 +213,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 30.3
+    operational_transparency: 4.8
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -184,9 +229,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://blobsrus.omniapp.co/api
@@ -348,6 +353,11 @@ collections:
   name: Omni AI Who Am I API
   slug: open-omni-who-am-i-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/omni/mcp/omni-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/omni-hosted-mcp.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -508,6 +518,26 @@ common:
   title: ''
   type: Security
   url: https://omni.co/security
+- group: commercial
+  href: https://artifacts.apis.io/omni/terms/omni-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/omni-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/omni/privacy/omni-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/omni-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/omni/compliance/omni-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/omni-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/omni/eligibility/omni-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/omni-eligibility.yml
 created: '2026-07-17'
 description: Omni is an AI-powered business intelligence and embedded analytics platform that turns a governed semantic model into a trusted source of truth for people and AI agents. It connects to warehouses like Snowflake, BigQuery, Databricks and Postgres, layers a git-versioned modeling layer (with dbt integration) on top, and exposes everything through a 187-operation REST API, a first-party CLI, an embed SDK, and a hosted MCP server for natural-language querying from Claude, ChatGPT, Cursor and more. Omni is backed by GV, ICONIQ Capital and Redpoint Ventures.
 image: https://omni.co/favicon.ico
@@ -520,14 +550,14 @@ modified: '2026-10-06'
 name: Omni
 nav: Providers
 network: true
-overview: 'Omni publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, AI Credit Controls API, AI Eval API, and 35 more. Tagged areas include Company, Artificial Intelligence, Analytics, Business Intelligence, and Data.
+overview: 'Omni publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including AI API, AI Credit Controls API, AI Eval API, and 35 more. Tagged areas include Company, Artificial Intelligence, Analytics, Business Intelligence, and Data.
 
 
   The Omni catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Omni''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 28 more developer resources.'
-random_paper: 3
+  Omni''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, CLI, and 33 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 114
@@ -543,9 +573,26 @@ rules:
   slug: omni-rules
 score:
   band: strong
-  composite: 61.5
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 59.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.47
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -553,13 +600,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 59.3
+    contract_quality: 67.2
     developer_ergonomics: 80.4
-    discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 61.5
+    discoverability: 75.0
+    operational_transparency: 42.9
+  previous_composite: 64.5
   provenance:
     conformance: derived
     contracts:
@@ -581,8 +628,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

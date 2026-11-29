@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -161,6 +165,16 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/addis-energy-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/addis-energy/terms/addis-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/addis-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/addis-energy/privacy/addis-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/addis-energy-privacy-policy.yml
 created: '2026-09-07'
 description: 'Addis Energy is a Somerville, Massachusetts deep-tech energy company founded in January 2025 out of research in the MIT Department of Materials Science and Engineering. It is developing Stimulated Geologic Ammonia — injecting nitrogen, water and engineered fluids into iron-rich subsurface rock and using the earth''s own heat and pressure as the reactor to produce ammonia underground rather than in a Haber-Bosch plant. Founded by Michael Alexander (CEO), Charlie Mitchell (COO), Iwnetim Abate (Chief Science Officer) and Yet-Ming Chiang (Chief Strategy Officer), it has raised an $8.3M seed round plus a $4.5M ARPA-E award, backed by Engine Ventures, At One Ventures, Pillar VC, Voyager VC, Blindspot Ventures and Emerson Collective. It is not a software vendor: no developer program, portal, SDKs or product API. The only machine-readable interface it exposes is the WordPress core REST content API behind addisenergy.com, captured here for discovery and anonymously readable but read-only.'
 image: https://addisenergy.com/wp-content/uploads/fbrfg/apple-touch-icon.png
@@ -172,35 +186,46 @@ network: true
 overview: 'Addis Energy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Clean Energy, Ammonia, and Climate Tech.
 
 
-  Addis Energy''s developer surface includes engineering blog, authentication, code examples, and 20 more developer resources.'
+  Addis Energy''s developer surface includes engineering blog, authentication, code examples, and 22 more developer resources.'
 plans:
 - name: Addis Energy Plans Pricing
   plan_count: 0
   slug: addis-energy-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Addis Energy Rate Limits
   slug: addis-energy-rate-limits
 score:
   band: emerging
-  composite: 19.0
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 20.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.42
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 6.5
-    developer_ergonomics: 20.8
+    contract_quality: 7.8
+    developer_ergonomics: 25.6
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 20.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -211,9 +236,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

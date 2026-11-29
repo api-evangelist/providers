@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
-  human_in_the_loop: 1
-  name: Schwarz It Agentic Access
+  human_in_the_loop: 0
+  name: Schwarz IT Agentic Access
   operation_count: 3
   slug: schwarz-it-agentic-access
-  summary_line: 3 operations · 1 acting · 1 human-in-the-loop
+  summary_line: 3 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: http://localhost:3001
@@ -183,18 +187,18 @@ modified: '2026-10-09'
 name: Schwarz IT
 nav: Providers
 network: true
-overview: 'Schwarz IT publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Health Probe API, Lintings API, and Rules API. Tagged areas include Company, API Governance, API Linting, Spectral, and OpenAPI.
+overview: 'Schwarz IT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Health Probe API, Lintings API, and Rules API. Tagged areas include Company, API Governance, API Linting, Spectral, and OpenAPI.
 
 
   The Schwarz IT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Schwarz It Plans Pricing
+- name: Schwarz IT Plans Pricing
   plan_count: 0
   slug: schwarz-it-plans-pricing
-random_paper: 4
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Schwarz It Rate Limits
+  name: Schwarz IT Rate Limits
   slug: schwarz-it-rate-limits
 rules:
 - authorship: generated
@@ -211,22 +215,39 @@ rules:
   slug: schwarz-it-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.18
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 28
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 52.0
+    contract_quality: 57.5
     developer_ergonomics: 8.9
     discoverability: 57.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -251,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/schwarz-it/schwarz-it-2026-10-11T125550.png
 security:
 - kind: authentication
-  name: Schwarz It Authentication
+  name: Schwarz IT Authentication
   slug: schwarz-it-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Schwarz It Domain Security
+  name: Schwarz IT Domain Security
   slug: schwarz-it-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

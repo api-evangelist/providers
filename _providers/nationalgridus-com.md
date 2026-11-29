@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Customer-authorized energy usage data sharing in the Green Button Connect My Data standard (XML or JSON API, CSV/XML downloads). Third parties register with National Grid; customers authorize them fro
@@ -83,6 +87,26 @@ common:
   title: ''
   type: Portal
   url: https://greenbuttonconnect.nationalgrid.com
+- group: commercial
+  href: https://artifacts.apis.io/nationalgridus-com/terms/nationalgridus-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nationalgridus-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nationalgridus-com/privacy/nationalgridus-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nationalgridus-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nationalgridus-com/eligibility/nationalgridus-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nationalgridus-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nationalgridus-com/data-license/nationalgridus-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nationalgridus-com-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Green Button Connect My Data program exists (third-party registration and customer self-API access at greenbuttonconnect.nationalgrid.com). No OpenAPI, AsyncAPI, GraphQL, MCP, developer portal, or public API reference found; /docs and /api/docs 404; www.nationalgridus.com /developer and /greenbutton resolve to 404.aspx. Contract discovery on api/www/online/www1 hosts found nothing.
@@ -103,36 +127,48 @@ network: true
 overview: 'National Grid US is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Utilities, Green Button, and Energy Data.
 
 
-  National Grid US''s developer surface includes signup flow, pricing, developer portal, and 6 more developer resources.'
+  National Grid US''s developer surface includes signup flow, pricing, developer portal, and 10 more developer resources.'
 random_paper: 0
 score:
   band: emerging
-  composite: 12.0
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 18.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.95
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 19.0
     discoverability: 53.6
     operational_transparency: 0.0
-  previous_composite: 17.8
+  previous_composite: 18.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -140,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/nationalgridus-com/nationalgridus-com-2026-11-03T140021.png
 security:
 - kind: domain-security
-  name: Nationalgridus Com Domain Security
+  name: National Grid US Domain Security
   slug: nationalgridus-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nationalgridus-com

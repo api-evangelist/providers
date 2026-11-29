@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: false
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Build, run and observe PolyAI voice and chat agents from your own systems. Three REST API families (Agents, Conversations, Webhooks & Alerts) plus Chat, SMS, Outbound Calling, Handoff, DNI, External E
@@ -132,6 +136,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/polyai-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/polyai/compliance/polyai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/polyai-compliance.yml
 created: '2026-07-17'
 description: PolyAI builds enterprise-grade voice and chat AI agents that handle real customer service conversations across 24+ languages, with 99.994% production uptime. The PolyAI Platform exposes three REST API families — an Agents API to create, branch, configure and deploy agents through environments; a Conversations API to retrieve transcripts, audio, metrics and session data; and a Webhooks & Alerts surface for real-time event notifications — plus Chat, SMS, Outbound Calling, Handoff, DNI, External Events, Messaging (WebSocket) and a WebRTC Gateway. Authentication is header-based (x-api-key) with region-scoped keys, and a Python Agent Development Kit (ADK) offers a Git-like local build-pull-push workflow. Backed by Khosla Ventures and profiled in the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/polyai.png
@@ -150,13 +159,24 @@ overview: 'Polyai is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Polyai catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Polyai''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 13 more developer resources.'
-random_paper: 6
+  Polyai''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 14 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 35.4
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.33
+      facet: regulatory
+      mean: 17.9
+      score: 15.7
+      weight: 0.15
+    base: 35.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.11
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 35.4
+    operational_transparency: 19.0
+  previous_composite: 35.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -179,9 +199,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

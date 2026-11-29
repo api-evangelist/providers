@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://catalogguard.noahcortezj-c.workers.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Catalog Guard API — 2 operation(s) for catalog.
   name: Catalog Guard API Catalog API
   slug: catalog-guard-api-catalog-api
@@ -163,6 +168,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/catalog-guard-api-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/catalog-guard-api/terms/catalog-guard-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catalog-guard-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/catalog-guard-api/privacy/catalog-guard-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catalog-guard-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/catalog-guard-api/eligibility/catalog-guard-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/catalog-guard-api-eligibility.yml
 created: '2026-07-31'
 description: 'A bounded, fail-closed catalog preflight and validation service for Shopify-shaped supplier product CSVs. Exposes an unauthenticated JSON HTTP API that validates raw CSV text or normalized product rows and returns a deterministic result: safe rows, blockers and warnings, each finding carrying a row index, field, stable code and message. Ambiguous input is refused rather than guessed — unclosed quotes, malformed rows, duplicate headers, duplicate normalized SKUs and incomplete variant pairs all become blockers, and supplier categories are treated as audit-only rather than mapped to a Shopify taxonomy. The service does not accept file uploads, credentials, payment data or store connections, holds no storage, and never imports or modifies a catalog; every successful response repeats those disclosures inline as machine-readable fields. Access is controlled by input bounds and a best-effort rate limit rather than by identity. Commercially it is fronted by a free in-browser CSV preflight,
   a $149 bounded human CSV Diagnostic, and a separate free Shopify store-launch referral path.'
@@ -172,17 +192,17 @@ modified: '2026-08-09'
 name: Catalog Guard API
 nav: Providers
 network: true
-overview: 'Catalog Guard API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Catalog API. Tagged areas include E-Commerce, catalog-validation, Shopify, Data Quality, and CSV validation.
+overview: 'Catalog Guard API publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Catalog API. Tagged areas include E-Commerce, Catalog Validation, Shopify, Data Quality, and CSV validation.
 
 
   The Catalog Guard API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Catalog Guard API''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, code examples, and 17 more developer resources.'
-random_paper: 10
+  Catalog Guard API''s developer surface includes documentation, API reference, getting-started guide, pricing, authentication, code examples, and 20 more developer resources.'
+random_paper: 2
 rate_limits:
 - limit_count: 1
-  name: Catalog Guard Api Rate Limits
+  name: Catalog Guard API Rate Limits
   slug: catalog-guard-api-rate-limits
 rules:
 - authorship: generated
@@ -198,24 +218,41 @@ rules:
     warn: 1
   slug: catalog-guard-api-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.14
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 46.5
     catalog_earned_first_party: 8.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 49.0
+    contract_quality: 55.6
     developer_ergonomics: 42.3
     discoverability: 60.7
-    operational_transparency: 21.1
-  previous_composite: 37.6
+    operational_transparency: 19.0
+  previous_composite: 40.1
   provenance:
     conformance: derived
     contracts:
@@ -230,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -240,11 +277,11 @@ score:
 screenshot: https://apis.io/screenshots/catalog-guard-api/catalog-guard-api-2026-09-02T145033.png
 security:
 - kind: authentication
-  name: Catalog Guard Api Authentication
+  name: Catalog Guard API Authentication
   slug: catalog-guard-api-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Catalog Guard Api Domain Security
+  name: Catalog Guard API Domain Security
   slug: catalog-guard-api-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2
@@ -256,12 +293,12 @@ skills:
 slug: catalog-guard-api
 tags:
 - E-Commerce
-- catalog-validation
+- Catalog Validation
 - Shopify
 - Data Quality
 - CSV validation
-- product-data-qa
-- data-preflight
+- Product Data QA
+- Data Preflight
 - Data Validation
 - Retail
 ---

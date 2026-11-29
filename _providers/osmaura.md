@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -176,6 +180,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/osmaura-llms.txt
+- group: operate
+  href: https://artifacts.apis.io/osmaura/deprecation/osmaura-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/osmaura-deprecation-policy.yml
 created: '2026-07-17'
 description: Osmaura is a Y Combinator (Summer 2026) startup building opportunity intelligence for corporate law firms. It monitors public web signals, the government record, and a firm's own context to identify companies approaching a legal need before they begin looking for outside counsel, then briefs the right partner on why the moment may matter. Coverage centers on regulatory change, market movement such as hiring and funding, litigation activity, and company milestones, mapped to practice areas including immigration, startups, and commercial litigation. Osmaura ships a production REST API — the Osmaura Prospect API — documented publicly with an OpenAPI 3.1 definition. It returns dated, human-reviewed "editions" of ranked prospect dossiers that deliberately keep source-backed data separate from analyst conclusions, and every government-derived record carries an official link, a reproducible record locator, and a data-through date. Access is bearer-key authenticated, scoped to one organization,
   gated behind a $1,000/month plan, and reached through a private invitation link. Founded by MIT graduates Kali Abeje and Jity Woldemichael.
@@ -193,13 +202,13 @@ modified: '2026-08-14'
 name: Osmaura
 nav: Providers
 network: true
-overview: 'Osmaura publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Prospect Editions API, Prospects API, Signal Editions API, and 1 more. Tagged areas include Company, Legal, Legal Tech, Artificial Intelligence, and Sales Enablement.
+overview: 'Osmaura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Prospect Editions API, Prospects API, Signal Editions API, and 1 more. Tagged areas include Company, Legal, Legal Tech, Artificial Intelligence, and Sales Enablement.
 
 
   The Osmaura catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Osmaura''s developer surface includes authentication, signup flow, support, documentation, API reference, getting-started guide, pricing, and 16 more developer resources.'
+  Osmaura''s developer surface includes authentication, signup flow, support, documentation, API reference, getting-started guide, pricing, and 17 more developer resources.'
 plans:
 - name: Osmaura Plans Pricing
   plan_count: 1
@@ -207,7 +216,7 @@ plans:
 - name: Osmaura Price Estimates
   plan_count: 0
   slug: osmaura-price-estimates
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Osmaura Rate Limits
@@ -227,23 +236,34 @@ rules:
   slug: osmaura-rules
 score:
   band: developing
-  composite: 46.1
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.5
+      facet: regulatory
+      mean: 13.3
+      score: 10.0
+      weight: 0.15
+    base: 45.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.33
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 53.6
+    contract_quality: 59.8
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 44.7
+    operational_transparency: 11.9
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -259,9 +279,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

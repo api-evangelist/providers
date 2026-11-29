@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Partnerstack Agentic Access
+  name: PartnerStack Agentic Access
   operation_count: 6
   slug: partnerstack-agentic-access
   summary_line: 6 operations · 1 acting
@@ -166,7 +170,7 @@ description: PartnerStack is a partner-led growth platform that powers the partn
 finops:
 - has_sources: false
   method: generated
-  name: Partnerstack Finops
+  name: PartnerStack Finops
   primary_unit: request
   service_category: API
   slug: partnerstack-finops
@@ -181,7 +185,7 @@ modified: '2026-10-06'
 name: PartnerStack
 nav: Providers
 network: true
-overview: 'PartnerStack publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Deals API, Partnerships API, and 2 more. Tagged areas include Partnerships, Affiliates, and Software-as-a-Service.
+overview: 'PartnerStack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Customers API, Deals API, Partnerships API, and 2 more. Tagged areas include Partnerships, Affiliates, and Software-as-a-Service.
 
 
   The PartnerStack catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -189,13 +193,13 @@ overview: 'PartnerStack publishes 5 API contracts indexed on the [APIs.io](https
 
   PartnerStack''s developer surface includes engineering blog, authentication, documentation, API reference, and 10 more developer resources.'
 plans:
-- name: Partnerstack Plans Pricing
+- name: PartnerStack Plans Pricing
   plan_count: 3
   slug: partnerstack-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Partnerstack Rate Limits
+  name: PartnerStack Rate Limits
   slug: partnerstack-rate-limits
 rules:
 - authorship: generated
@@ -212,7 +216,24 @@ rules:
   slug: partnerstack-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.28
   coverage:
     artifact_dirs: 20
     catalog_earned: 42.5
@@ -220,15 +241,15 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 26.2
     discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 26.5
+    operational_transparency: 11.9
+  previous_composite: 27.3
   provenance:
     agentic_access: derived
     contracts:
@@ -242,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/partnerstack/partnerstack-2026-06-20T191432.png
 security:
 - kind: authentication
-  name: Partnerstack Authentication
+  name: PartnerStack Authentication
   slug: partnerstack-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Partnerstack Domain Security
+  name: PartnerStack Domain Security
   slug: partnerstack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: partnerstack

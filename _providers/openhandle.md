@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.6
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -67,6 +71,7 @@ apis:
   slug: openhandle-reddit-api
 - baseURL: https://api.openhandle.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: The Test Data API from Openhandle — 2 operation(s) for test data.
   name: Openhandle Test Data API
   slug: openhandle-test-data-api
@@ -85,7 +90,7 @@ apis:
   description: The Utilities API from Openhandle — 1 operation(s) for utilities.
   name: Openhandle Utilities API
   slug: openhandle-utilities-api
-artifact_total: 27
+artifact_total: 37
 common:
 - group: other
   href: https://artifacts.apis.io/openhandle/capabilities/openhandle-capability-edges.yml
@@ -239,6 +244,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://openhandle.dev/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/openhandle/terms/openhandle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openhandle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openhandle/privacy/openhandle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openhandle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openhandle/eligibility/openhandle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openhandle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openhandle/ai-preferences/openhandle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openhandle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openhandle/data-license/openhandle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openhandle-data-license.yml
 created: '2026-09-21'
 description: Openhandle is a public social data API for Instagram, TikTok, X (Twitter), and Reddit. Public profiles, posts, comments, followers, and search come back in one normalized schema, with a capture time and a source on every answer and nulls where a platform hides a value. Pricing is per answered request with cheaper cached tiers (free at 30 days), caps per account and per key, and a full Test environment on synthetic data at $0.000. The API is read-only over OpenAPI 3.1, three first-party SDKs (TypeScript, Python, Go), and a remote OAuth-protected MCP server. Operated as a Netherlands sole proprietorship (KvK 89247647).
 finops:
@@ -260,6 +290,30 @@ json_schemas:
 - name: InstagramStory
   property_count: 44
   slug: openhandle-instagram-story
+- name: RedditComment
+  property_count: 23
+  slug: openhandle-reddit-comment
+- name: RedditPost
+  property_count: 36
+  slug: openhandle-reddit-post
+- name: RedditProfile
+  property_count: 19
+  slug: openhandle-reddit-profile
+- name: RedditSubreddit
+  property_count: 18
+  slug: openhandle-reddit-subreddit
+- name: RedditTrophy
+  property_count: 7
+  slug: openhandle-reddit-trophy
+- name: SuccessEnvelope
+  property_count: 6
+  slug: openhandle-success-envelope
+- name: TestDataCatalogEnvelope
+  property_count: 1
+  slug: openhandle-test-data-catalog-envelope
+- name: TestDataEntryEnvelope
+  property_count: 1
+  slug: openhandle-test-data-entry-envelope
 - name: TikTokMusic
   property_count: 40
   slug: openhandle-tik-tok-music
@@ -269,6 +323,12 @@ json_schemas:
 - name: TikTokProfile
   property_count: 29
   slug: openhandle-tik-tok-profile
+- name: TwitterPost
+  property_count: 33
+  slug: openhandle-twitter-post
+- name: TwitterProfile
+  property_count: 24
+  slug: openhandle-twitter-profile
 jsonld:
 - class_count: 120
   name: Openhandle Context
@@ -283,13 +343,13 @@ modified: '2026-09-21'
 name: Openhandle
 nav: Providers
 network: true
-overview: 'Openhandle publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instagram API, Reddit API, Test Data API, and 3 more. Tagged areas include Social Data, Instagram, TikTok, Twitter, and Reddit.
+overview: 'Openhandle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Instagram API, Reddit API, Test Data API, and 3 more. Tagged areas include Social Data, Instagram, TikTok, Twitter, and Reddit.
 
 
   The Openhandle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Openhandle''s developer surface includes sandbox, authentication, documentation, pricing, signup flow, support, and 26 more developer resources.'
+  Openhandle''s developer surface includes sandbox, authentication, documentation, pricing, signup flow, support, and 31 more developer resources.'
 plans:
 - name: Openhandle Plans Pricing
   plan_count: 3
@@ -297,7 +357,7 @@ plans:
 - name: Openhandle Price Estimates
   plan_count: 0
   slug: openhandle-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Openhandle Rate Limits
@@ -322,23 +382,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.4
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.91
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 71.8
-    developer_ergonomics: 44.6
+    contract_quality: 83.6
+    developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 61.7
+    operational_transparency: 23.8
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,10 +431,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -389,9 +466,9 @@ tags:
 - Twitter
 - Reddit
 - Public Data
-- social-media-api
+- Social Media API
 - MCP
-- creator-analytics
+- Creator Analytics
 - Social Listening
 website: https://openhandle.dev
 ---

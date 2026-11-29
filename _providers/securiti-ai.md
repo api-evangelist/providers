@@ -1,45 +1,99 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Enterprise
   onboarding: unknown
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
-artifact_total: 1
+artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/securiti-ai/llms/securiti-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/securiti-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/securiti-ai/well-known/securiti-ai-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/securiti-ai-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/securiti-ai/well-known/securiti-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/securiti-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/securiti-ai/hosts/securiti-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/securiti-ai-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/securiti-ai/integrations/securiti-ai-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/securiti-ai-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/securiti-ai/vendors/securiti-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/securiti-ai-vendors.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.securiti.ai/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.securiti.ai
+- group: auth
+  title: ''
+  type: Security
+  url: https://securiti.ai/security/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://securiti.ai/pricing/
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.securiti.ai/
 - group: auth
   href: https://artifacts.apis.io/securiti-ai/security/securiti-ai-domain-security.yml
   title: ''
@@ -203,10 +257,6 @@ common:
   url: https://securiti.ai/blog/
 - group: company
   title: ''
-  type: News
-  url: https://securiti.ai/news/
-- group: company
-  title: ''
   type: Careers
   url: https://securiti.ai/careers/
 - group: operate
@@ -220,7 +270,7 @@ common:
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://securiti.ai/terms-of-service/
+  url: https://securiti.ai/terms/
 - group: company
   title: ''
   type: Twitter
@@ -229,14 +279,38 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/securiti-ai
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/c/SecuritiAI
 - group: operate
   title: ''
   type: Forums
   url: https://join.slack.com/t/privacycentercloud/shared_invite/zt-33rfcwlo7-YcX4uzil6DXJ5C6RPsnvDA
+- group: commercial
+  href: https://artifacts.apis.io/securiti-ai/terms/securiti-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/securiti-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/securiti-ai/privacy/securiti-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/securiti-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/securiti-ai/eligibility/securiti-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/securiti-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/securiti-ai/data-license/securiti-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/securiti-ai-data-license.yml
+coverage:
+  checked: '2026-11-07'
+  detail: Securiti's API reference at docs.securiti.ai/api-reference/index.html redirects to the app.securiti.ai tenant login, and no OpenAPI, GraphQL or MCP surface answers on any public host.
+  evidence:
+  - status: 200
+    url: https://docs.securiti.ai/api-reference/index.html
+  reason: customer-only-docs
+  state: gated
 created: '2026-05-25'
 description: Securiti is a San Jose, California data security, privacy, and AI governance company that markets the Data Command Center, a unified hybrid multicloud platform for sensitive data discovery, classification, security posture management, privacy operations, and AI governance. The platform is built on the Data Command Graph, a knowledge-graph layer that correlates data assets, identities, regulations, and AI systems across 1,000+ pre-built connectors spanning AWS, Azure, Google Cloud, Snowflake, Databricks, and major SaaS applications. Securiti's product surface includes Data Security Posture Management (DSPM), Sensitive Data Intelligence, Data Access Intelligence, Data Flow Governance, Data Minimization, Breach Impact Analysis, Data Subject Request (DSR) Automation, Universal Consent Management, Mobile App Consent SDKs, Assessment Automation, Data Mapping, Privacy Center, the People Data Graph, Data Catalog, Data Lineage, Data Quality, Compliance Management, AI Security and Governance,
   Agent Commander for AI risk detection, Security for AI Agents and Copilots, and the Gencore AI suite for safe enterprise AI copilots, vector-database synchronization, unstructured data curation, and context-aware LLM firewalls. The platform exposes REST-based APIs, a turnkey JavaScript consent library, standards-based webhook interfaces, no-code/low-code workflow integrations, and native mobile SDKs for iOS and Android consent capture. The API reference, SDKs, consent banner generators, and connector catalog are all reached through the Securiti app and Privacy Center; full API documentation requires an authenticated tenant. Securiti was founded in 2018 by Rehan Jalil and has been recognized as a Gartner Customers' Choice and an IDC Worldwide Leader in data privacy and data security. The company's revenue model is enterprise SaaS subscription with usage-based connector and module pricing; no public free tier or self-serve API key issuance is currently offered.
@@ -249,13 +323,28 @@ network: true
 overview: 'Securiti is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Data Security, Privacy, AI Governance, AI Security, and DSPM.
 
 
-  Securiti''s developer surface includes developer portal, documentation, signup flow, engineering blog, product news, YouTube channel, and 43 more developer resources.'
-random_paper: 15
+  Securiti''s developer surface includes support, pricing, developer portal, documentation, signup flow, engineering blog, and 56 more developer resources.'
+plans:
+- name: Securiti Plans Pricing
+  plan_count: 0
+  slug: securiti-ai-plans-pricing
+random_paper: 1
 score:
   band: emerging
-  composite: 14.0
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 24.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.27
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -263,21 +352,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 49.1
-    operational_transparency: 2.6
-  previous_composite: 14.0
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 25.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,7 +376,7 @@ score:
 screenshot: https://apis.io/screenshots/securiti-ai/securiti-ai-2026-06-20T193630.png
 security:
 - kind: domain-security
-  name: Securiti Ai Domain Security
+  name: Securiti Domain Security
   slug: securiti-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: securiti-ai

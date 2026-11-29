@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Vault Core is Thought Machine's cloud-native core banking engine. Its API surface spans a REST Core API for external integrations (channels, CRM, operator UI), a Posting API that manages financial mov
@@ -135,6 +139,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/thought-machine-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/thought-machine/terms/thought-machine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thought-machine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thought-machine/privacy/thought-machine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thought-machine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thought-machine/eligibility/thought-machine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thought-machine-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/thought-machine/data-license/thought-machine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thought-machine-data-license.yml
 created: '2026-08-02'
 description: 'Thought Machine is a London-headquartered cloud-native core banking technology company founded in 2014 by Paul Taylor, with offices in New York and Singapore. It builds Vault Core, a universal product engine in which every banking product — mortgages, loans, deposits, credit cards, wallets and Islamic finance products — is expressed as a developer-written smart contract executed against a real-time ledger, and Vault Payments, a cloud-native payments processing platform that natively represents payments as ISO 20022 messages and runs card, instant (FedNow, UK New Payments Architecture, SEPA Instant), batch clearing and cross-border rails. Both products are API-first: Vault Core exposes a REST Core API, a Posting API for financial movements, a Kafka-based Streaming API that emits accounting, balance and customer events in real time, a Migration API for legacy core data, and a Contracts API for smart-contract functions. Deployment is SaaS or bank-hosted on AWS, Azure, GCP, IBM
   Cloud, OpenShift or hybrid. Clients include Lloyds Banking Group, Standard Chartered (Mox), JPMorgan Chase, SEB, ING Poland, Intesa Sanpaolo, Kiwibank, Lunar and Judo Bank. The developer documentation and API reference are published behind a partner login at docs.thoughtmachine.net; a separate TM Sandbox API programme is available by application.'
@@ -150,8 +174,8 @@ overview: 'Thought Machine is listed with 2 APIs on the [APIs.io](https://apis.i
   The Thought Machine catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Thought Machine''s developer surface includes documentation, engineering blog, support, sandbox, authentication, and 13 more developer resources.'
-random_paper: 5
+  Thought Machine''s developer surface includes documentation, engineering blog, support, sandbox, authentication, and 17 more developer resources.'
+random_paper: 7
 scopes:
 - name: Thought Machine Scopes
   scope_count: 5
@@ -159,9 +183,20 @@ scopes:
   summary_line: 5 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: thin
-  composite: 33.6
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.78
+      facet: regulatory
+      mean: 20.4
+      score: 32.3
+      weight: 0.15
+    base: 32.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.49
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -169,12 +204,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 26.2
     discoverability: 64.3
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,7 +218,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.6
+  previous_composite: 34.5
   provenance:
     conformance: first-party
   regulatory:
@@ -191,9 +226,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 37.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

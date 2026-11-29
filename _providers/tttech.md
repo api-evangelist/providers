@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -36,21 +39,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 117
+- acting_count: 116
   human_in_the_loop: 11
-  name: Tttech Agentic Access
+  name: TTTech Agentic Access
   operation_count: 228
   slug: tttech-agentic-access
-  summary_line: 228 operations · 117 acting · 11 human-in-the-loop
+  summary_line: 228 operations · 116 acting · 11 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://trynerve1.nerve.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: The operations to manage authentication and authorization of MS users
   name: TTTech AUTH API
   slug: tttech-auth-api
@@ -121,6 +126,7 @@ apis:
   slug: tttech-label-api
 - baseURL: https://trynerve1.nerve.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: The operations to manage LDAP users
   name: TTTech LDAP API
   slug: tttech-ldap-api
@@ -131,6 +137,7 @@ apis:
   slug: tttech-nerve-docker-registry-api
 - baseURL: https://trynerve1.nerve.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: The operations to manage Nerve updates
   name: TTTech NERVE UPDATE API
   slug: tttech-nerve-update-api
@@ -418,13 +425,23 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tttech-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tttech/privacy/tttech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tttech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tttech/compliance/tttech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tttech-compliance.yml
 created: '2026-09-01'
 description: 'TTTech Computertechnik AG is a Vienna-based supplier of deterministic networking and safety-critical embedded platforms — TTP, TTEthernet and IEEE 802.1 Time-Sensitive Networking — for aerospace, space, automotive, energy and industrial automation. Its public developer surface is Nerve, the industrial edge computing and device-management platform built by TTTech Industrial Automation AG: a hosted Management System plus on-device node software that deploys and controls Docker, docker-compose, CODESYS and virtual machine workloads on certified edge hardware. Nerve publishes two OpenAPI 3 contracts — the Nerve Management System API (151 operations across nodes, workloads, labels, LDAP, DNA, remote connections, notifications and the Docker registry) and the Nerve Node API (77 operations for on-device configuration, networking, workloads and users) — together with a first-party Python library and CLI on GitHub. The platform is certified to IEC 62443-4-2 and ships a documented product-security
   reporting channel.'
 finops:
 - has_sources: true
   method: derived
-  name: Tttech Finops
+  name: TTTech Finops
   primary_unit: ''
   service_category: ''
   slug: tttech-finops
@@ -435,21 +452,21 @@ modified: '2026-09-01'
 name: TTTech
 nav: Providers
 network: true
-overview: 'TTTech publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including AUTH API, CAPABILITIES API, CODESYS PROCESS API, and 39 more. Tagged areas include Company, Industrial IoT, Edge Computing, Device Management, and Deterministic Networking.
+overview: 'TTTech publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including AUTH API, CAPABILITIES API, CODESYS PROCESS API, and 39 more. Tagged areas include Company, Industrial IoT, Edge Computing, Device Management, and Deterministic Networking.
 
 
   The TTTech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TTTech''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 27 more developer resources.'
+  TTTech''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, changelog, and 29 more developer resources.'
 plans:
-- name: Tttech Plans Pricing
+- name: TTTech Plans Pricing
   plan_count: 0
   slug: tttech-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 3
-  name: Tttech Rate Limits
+  name: TTTech Rate Limits
   slug: tttech-rate-limits
 rules:
 - authorship: generated
@@ -466,9 +483,26 @@ rules:
   slug: tttech-rules
 score:
   band: strong
-  composite: 55.3
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.63
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -476,12 +510,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 51.4
+    contract_quality: 56.0
     developer_ergonomics: 80.4
     discoverability: 66.1
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -490,7 +524,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 55.3
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -507,8 +541,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -516,15 +550,15 @@ score:
 screenshot: https://apis.io/screenshots/tttech/tttech-2026-09-02T164452.png
 security:
 - kind: authentication
-  name: Tttech Authentication
+  name: TTTech Authentication
   slug: tttech-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Tttech Domain Security
+  name: TTTech Domain Security
   slug: tttech-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tttech Vulnerability Disclosure
+  name: TTTech Vulnerability Disclosure
   slug: tttech-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 5

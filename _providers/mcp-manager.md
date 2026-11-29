@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Control-plane surface that lets an agent or script manage MCP Manager configuration — servers, gateways, identities, hosts, teams, roles, logs, and integrations — with the same actions as the app, sco
@@ -177,12 +181,42 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/mcp-manager-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/mcp-manager/terms/mcp-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mcp-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mcp-manager/privacy/mcp-manager-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mcp-manager-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mcp-manager/compliance/mcp-manager-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mcp-manager-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mcp-manager/eligibility/mcp-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mcp-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mcp-manager/ai-preferences/mcp-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mcp-manager-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mcp-manager/data-license/mcp-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mcp-manager-data-license.yml
 created: '2026-07-17'
 description: MCP Manager, by Usercentrics, is an enterprise governance and security layer for the Model Context Protocol (MCP). It sits as a governed gateway between AI clients (Claude, ChatGPT, Cursor, and custom agents) and MCP servers — SaaS tools, internal databases, and custom servers — authenticating every request, brokering per-user or shared identities, inspecting traffic against gateway rules (regex, Microsoft Presidio, and custom rule engines) for PII and prompt-injection defense, provisioning tool allowlists, and logging every call with full attribution plus OpenTelemetry export to any SIEM. It ships an Admin API and MCP server (closed beta) that manage servers, gateways, identities, hosts, teams, roles, and logs over both MCP tools and a REST twin.
 finops:
 - has_sources: true
   method: derived
-  name: Mcp Manager Finops
+  name: MCP Manager Finops
   primary_unit: subscription
   service_category: ''
   slug: mcp-manager-finops
@@ -203,20 +237,31 @@ overview: 'MCP Manager is listed with 1 API on the [APIs.io](https://apis.io/) n
   The MCP Manager catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  MCP Manager''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 21 more developer resources.'
+  MCP Manager''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
-- name: Mcp Manager Plans Pricing
+- name: MCP Manager Plans Pricing
   plan_count: 4
   slug: mcp-manager-plans-pricing
-- name: Mcp Manager Price Estimates
+- name: MCP Manager Price Estimates
   plan_count: 0
   slug: mcp-manager-price-estimates
-random_paper: 16
+random_paper: 4
 score:
   band: strong
-  composite: 56.9
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 54.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.67
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -229,8 +274,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 59.5
     discoverability: 71.7
-    operational_transparency: 28.9
-  previous_composite: 56.9
+    operational_transparency: 26.2
+  previous_composite: 55.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -240,9 +285,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,15 +296,15 @@ score:
 screenshot: https://apis.io/screenshots/mcp-manager/mcp-manager-2026-08-07T172245.png
 security:
 - kind: authentication
-  name: Mcp Manager Authentication
+  name: MCP Manager Authentication
   slug: mcp-manager-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Mcp Manager Domain Security
+  name: MCP Manager Domain Security
   slug: mcp-manager-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mcp Manager Trust Center
+  name: MCP Manager Trust Center
   slug: mcp-manager-trust-center
   summary_line: SOC 2 Type 2, HIPAA, ISO 27001:2022, ISO 27701:2019, TISAX Level 3
 skill_count: 1

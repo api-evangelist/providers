@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -125,6 +129,16 @@ common:
   title: ''
   type: Twitter
   url: https://twitter.com/dokku
+- group: commercial
+  href: https://artifacts.apis.io/dokku/terms/dokku-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dokku-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/dokku/data-license/dokku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dokku-data-license.yml
 created: '2026-05-25'
 description: Dokku is an open-source Docker-powered self-hosted Platform-as-a-Service that helps you build and manage the lifecycle of applications from initial push to scaling out. Often described as "the smallest PaaS implementation you've ever seen" and a self-hosted mini-Heroku, Dokku turns a single Linux host (or a multi-host scheduler such as K3s or Nomad) into a git-push deployment target that builds applications from Heroku-compatible buildpacks, Cloud Native Buildpacks, Nixpacks, Railpack, Dockerfiles, or pre-built Docker images. Dokku is MIT licensed, written primarily in Bash, and maintained by the Dokku organization on GitHub since 2013. It ships an extensive plugin ecosystem covering data stores (Postgres, MySQL, MariaDB, Redis, MongoDB, RabbitMQ, Elasticsearch, ClickHouse, Meilisearch, Typesense), TLS via Let's Encrypt, HTTP basic auth, maintenance mode, redirects, schedulers for Docker, K3s and Nomad, multiple HTTP proxies (Nginx, HAProxy, Caddy, Traefik, OpenResty), CI integrations,
   and an official GitHub Action. Dokku's primary interface is the `dokku` CLI invoked over SSH; there is no first-party public HTTP REST API in core (the historical `dokku-api` Ruby wrapper is archived and unmaintained).
@@ -137,13 +151,24 @@ network: true
 overview: 'Dokku is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Platform-as-a-Service, Self-Hosted, Docker, Containers, and Cloud Native Buildpacks.
 
 
-  Dokku''s developer surface includes documentation, getting-started guide, engineering blog, GitHub presence, release notes, and 16 more developer resources.'
-random_paper: 14
+  Dokku''s developer surface includes documentation, getting-started guide, engineering blog, GitHub presence, release notes, and 18 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 11.6
+  composite: 12.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 14.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.03
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,21 +176,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 11.6
+    operational_transparency: 19.0
+  previous_composite: 12.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

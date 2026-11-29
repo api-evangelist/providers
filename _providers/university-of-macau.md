@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: UMPASS, the university's single sign-on, is served by UM's own AD FS farm. It publishes federation metadata as application/samlmetadata+xml — 71 KB, signed, carrying both an IDPSSODescriptor and an SP
@@ -145,6 +149,11 @@ apis:
   slug: university-of-macau-wifi-access-log-api
 artifact_total: 32
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-macau/capabilities/university-of-macau-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-macau-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -267,6 +276,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-macau/terms/university-of-macau-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-macau-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-macau/eligibility/university-of-macau-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-macau-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-macau/ai-preferences/university-of-macau-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-macau-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-macau/data-license/university-of-macau-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-macau-data-license.yml
 coverage:
   detail: 'The University of Macau operates a genuine institution-owned API platform and documents it unusually well, but no part of it can be called without a UMPASS account, which is issued only to UM staff and students. Every one of the sixteen APIs on api.data.um.edu.mo answers an unauthenticated request with 401 and an Azure API Management key challenge; the single published product, "UM Members", cannot be subscribed to from outside the institution. The surface itself is fully readable — the developer portal''s own backend at /developer/apis?api-version=2022-04-01-preview is anonymously readable and yielded the complete API list, every operation, and every documented query parameter, which is how the OpenAPI in this repository was reconstructed — so this is coverage limited by credentials, not by obscurity. UM publishes no OpenAPI of its own (the portal''s export returns paths: {}), no llms.txt, no apis.json, no /.well-known/api-catalog and no security.txt. Two further institution-operated
     machine-readable surfaces are fully open and are recorded here: the SAML 2.0 federation metadata and OIDC discovery for UM''s own AD FS identity provider, and the LTI 1.3 key set on UMMoodle. What UM does not have is a research-output surface — no OAI-PMH provider exists on any um.edu.mo host, the institutional repository blocks harvesting by IP, and there is no DataCite account. No official University of Macau GitHub organization exists; github.com/university-of-macau and github.com/umacau are both empty registrations with zero public repositories and no profile, and neither is claimed here.'
@@ -326,7 +355,7 @@ description: 'The University of Macau (UM), founded in 1981, is the public compr
 finops:
 - has_sources: true
   method: derived
-  name: University Of Macau Finops
+  name: University of Macau Finops
   primary_unit: ''
   service_category: ''
   slug: university-of-macau-finops
@@ -346,21 +375,21 @@ modified: '2026-10-06'
 name: University of Macau
 nav: Providers
 network: true
-overview: 'University of Macau publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control Records API, Car Park Availability API, Computer Room PC Status API, and 21 more. Tagged areas include University, Higher Education, Education, Public Research University, and Macau.
+overview: 'University of Macau publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Access Control Records API, Car Park Availability API, Computer Room PC Status API, and 21 more. Tagged areas include University, Higher Education, Education, Public Research University, and Macau.
 
 
   The University of Macau catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Macau''s developer surface includes engineering blog, documentation, API reference, authentication, signup flow, support, and 22 more developer resources.'
+  University of Macau''s developer surface includes engineering blog, documentation, API reference, authentication, signup flow, support, and 27 more developer resources.'
 plans:
-- name: University Of Macau Plans Pricing
+- name: University of Macau Plans Pricing
   plan_count: 1
   slug: university-of-macau-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 2
-  name: University Of Macau Rate Limits
+  name: University of Macau Rate Limits
   slug: university-of-macau-rate-limits
 rules:
 - authorship: generated
@@ -376,9 +405,20 @@ rules:
   slug: university-of-macau-openapi-spectral-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 50.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.18
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 65.2
     catalog_earned_first_party: 16.0
     catalog_gap: 49.9
@@ -386,12 +426,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 29.5
-    contract_quality: 62.3
+    contract_quality: 67.6
     developer_ergonomics: 57.1
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -399,7 +439,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 50.8
+  previous_composite: 51.2
   provenance:
     conformance: first-party
     contracts:
@@ -412,9 +452,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -423,11 +463,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-macau/university-of-macau-2026-06-20T200211.png
 security:
 - kind: authentication
-  name: University Of Macau Authentication
+  name: University of Macau Authentication
   slug: university-of-macau-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: University Of Macau Domain Security
+  name: University of Macau Domain Security
   slug: university-of-macau-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-macau

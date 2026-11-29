@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.8
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Archive''s public GraphQL API for programmatic access to creator and UGC workspace data — creators, social profiles, items (posts/reels/stories/videos), engagement history, content views, collections, '
@@ -195,6 +199,26 @@ common:
   title: ''
   type: GraphQL
   url: graphql/archive-technologies.graphql
+- group: commercial
+  href: https://artifacts.apis.io/archive-technologies/terms/archive-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archive-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archive-technologies/privacy/archive-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archive-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archive-technologies/eligibility/archive-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archive-technologies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/archive-technologies/data-license/archive-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archive-technologies-data-license.yml
 created: '2026-07-17'
 description: Archive (Archive Technologies, Inc.) is an AI-powered creator and community marketing platform for e-commerce brands, founded in 2021 and headquartered in Miami, FL. Archive automates social listening across TikTok, Instagram, and YouTube, creator discovery, UGC rights and repurposing, campaign tracking, and reporting. Its public developer surface is the Archive API — a GraphQL API at POST https://app.archive.com/api/v2 that gives teams programmatic access to workspace data (creators, social profiles, UGC items, engagement history, content views, collections, campaigns, and competitor brands) authenticated with a workspace-scoped bearer token plus a WORKSPACE-ID header. The schema is published as a full reference (53 operations — 29 queries and 24 mutations — over 135 types) even though runtime introspection is disabled. Archive also operates an OAuth-protected remote MCP server at https://app.archive.com/api/v2/mcp whose 53 tools map 1:1 to those GraphQL operations, and both
   surfaces draw on the same per-workspace credit budget alongside a flat 5 requests/second ceiling, signalled at runtime with IETF ratelimit headers. Archive is backed by Battery Ventures among others.
@@ -219,12 +243,12 @@ network: true
 overview: 'Archive Technologies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Creator Marketing, Influencer Marketing, Social Listening, and User Generated Content.
 
 
-  Archive Technologies'' developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, getting-started guide, and 25 more developer resources.'
+  Archive Technologies'' developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, getting-started guide, and 29 more developer resources.'
 plans:
 - name: Archive Technologies Plans Pricing
   plan_count: 3
   slug: archive-technologies-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 2
   name: Archive Technologies Rate Limits
@@ -235,10 +259,21 @@ scopes:
   slug: archive-technologies-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 53.3
+  band: strong
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 53.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.07
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -246,18 +281,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 74.5
     contract_governance: 4.5
-    contract_quality: 44.6
+    contract_quality: 51.1
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 42.1
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.3
+  previous_composite: 55.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -267,9 +302,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

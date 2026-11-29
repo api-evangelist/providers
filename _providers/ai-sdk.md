@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Google Cloud AI provides a comprehensive suite of artificial intelligence services and tools, including generative models, vision, language, and agent platforms.
@@ -48,6 +52,36 @@ apis:
   slug: ai-sdk-api
 artifact_total: 8
 common:
+- group: operate
+  href: https://artifacts.apis.io/ai-sdk/rate-limits/ai-sdk-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/ai-sdk-rate-limits.yml
+- group: agent
+  href: https://artifacts.apis.io/ai-sdk/llms/ai-sdk-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ai-sdk-llms.txt
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://cloud.google.com/pricing/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/googlecloudPlatform/
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/api-gateway/docs/reference
 - group: design
   href: https://artifacts.apis.io/ai-sdk/rules/ai-sdk-rules.yml
   title: ''
@@ -135,13 +169,17 @@ common:
   type: Website
   url: https://cloud.google.com/ai
 coverage:
-  checked: '2026-10-19'
-  detail: Documentation at https://cloud.google.com/ai/docs/reference/rest provides only HTML pages with no OpenAPI or other machine‑readable contract.
+  checked: '2026-11-12'
+  detail: 'IDENTITY MISATTRIBUTION, needs human review: the G2 "AI SDK" this stub was harvested from is Vercel''s open-source TypeScript library (ai-sdk.dev, npm package "ai" from github.com/vercel/ai, 7.0.170 on 2026-11-11), not a Google product; it ships no hosted API of its own, and the Google-attributed generated contract, rate limits and MCP candidate in this repo describe unrelated surfaces.'
   evidence:
   - status: 200
-    url: https://cloud.google.com/ai/docs/reference/rest
-  reason: no-machine-readable-spec
-  state: unreadable
+    url: https://ai-sdk.dev/
+  - status: 404
+    url: https://ai-sdk.dev/.well-known/agent-card.json
+  - status: 200
+    url: https://registry.npmjs.org/ai
+  reason: no-developer-program
+  state: none
 created: '2026-10-19'
 description: Google Cloud AI provides a comprehensive suite of artificial intelligence services and tools, including generative models, vision, language, and agent platforms. The AI SDK enables developers to integrate these capabilities into applications, offering scalable, secure, and enterprise‑ready solutions across Google Cloud. It supports model selection, fine‑tuning, and deployment, with robust governance, cost controls, and multi‑modal capabilities, empowering businesses to build intelligent, automated workflows.
 image: https://cloud.google.com/_static/cloud/images/social-icon-google-cloud-1200-630.png
@@ -165,44 +203,55 @@ overview: 'Google is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Google catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google''s developer surface includes changelog, sandbox, getting-started guide, documentation, and 15 more developer resources.'
-random_paper: 17
+  Google''s developer surface includes pricing, engineering blog, API reference, changelog, sandbox, getting-started guide, documentation, and 19 more developer resources.'
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Ai Sdk Rate Limits
+  name: Google Rate Limits
   slug: ai-sdk-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 50
+  effective_rule_count: 76
   extends:
   - spectral:oas
   name: Google API Rules
-  rule_count: 9
+  rule_count: 35
   severity_counts:
-    error: 7
+    error: 33
     hint: 0
     info: 1
     warn: 1
   slug: ai-sdk-rules
 score:
-  band: thin
-  composite: 30.5
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 38.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.77
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 56.2
     catalog_earned_first_party: 8.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 17.6
-    developer_ergonomics: 23.8
+    contract_quality: 19.7
+    developer_ergonomics: 47.6
     discoverability: 64.3
-    operational_transparency: 42.1
-  previous_composite: 35.4
+    operational_transparency: 61.9
+  previous_composite: 40.8
   provenance:
     conformance: derived
     contracts:
@@ -217,20 +266,21 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/ai-sdk/ai-sdk-2026-11-03T120457.png
 security:
 - kind: domain-security
-  name: Ai Sdk Domain Security
+  name: Google Domain Security
   slug: ai-sdk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ai Sdk Vulnerability Disclosure
+  name: Google Vulnerability Disclosure
   slug: ai-sdk-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ai-sdk

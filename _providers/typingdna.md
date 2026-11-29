@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.8
-  scored_at: '2026-11-06'
+  score: 36.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.typingdna.com
@@ -243,12 +247,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/typingdna/compliance/typingdna-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/typingdna-compliance.yml
 created: '2026-07-17'
 description: TypingDNA provides AI-based typing biometrics authentication, recognizing people by how they type on desktop and mobile keyboards. Its RESTful Authentication API enrolls and verifies typing patterns for fraud prevention, account-sharing detection and passwordless second factors, while Verify 2FA replaces SMS/email one-time codes with typing verification — standalone or as an OIDC authentication method for Okta, Ping Identity and Microsoft Entra ID. TypingDNA is certified for ISO 27001, ISO 27017 and ISO 27018.
 finops:
 - has_sources: true
   method: derived
-  name: Typingdna Finops
+  name: TypingDNA Finops
   primary_unit: user
   service_category: ''
   slug: typingdna-finops
@@ -265,15 +274,15 @@ overview: 'TypingDNA publishes 3 API contracts indexed on the [APIs.io](https://
   The TypingDNA catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TypingDNA''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  TypingDNA''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
-- name: Typingdna Plans Pricing
+- name: TypingDNA Plans Pricing
   plan_count: 3
   slug: typingdna-plans-pricing
-- name: Typingdna Price Estimates
+- name: TypingDNA Price Estimates
   plan_count: 0
   slug: typingdna-price-estimates
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -288,29 +297,46 @@ rules:
     warn: 4
   slug: typingdna-rules
 scopes:
-- name: Typingdna Scopes
+- name: TypingDNA Scopes
   scope_count: 3
   slug: typingdna-scopes
   summary_line: 3 scopes · authorizationCode/refreshToken/deviceCode/jwtBearer
 score:
   band: strong
-  composite: 64.7
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.13
+      facet: regulatory
+      mean: 17.9
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.89
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 54.0
+    contract_quality: 58.8
     developer_ergonomics: 78.0
-    discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 64.2
+    discoverability: 78.6
+    operational_transparency: 19.0
+  previous_composite: 62.9
   provenance:
     conformance: first-party
     contracts:
@@ -325,9 +351,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 37.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -335,15 +361,15 @@ score:
 screenshot: https://apis.io/screenshots/typingdna/typingdna-2026-08-17T082510.png
 security:
 - kind: authentication
-  name: Typingdna Authentication
+  name: TypingDNA Authentication
   slug: typingdna-authentication
   summary_line: apiKey/http/openIdConnect · 4 schemes
 - kind: domain-security
-  name: Typingdna Domain Security
+  name: TypingDNA Domain Security
   slug: typingdna-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Typingdna Trust Center
+  name: TypingDNA Trust Center
   slug: typingdna-trust-center
   summary_line: ISO 27001, ISO 27017, ISO 27018
 skill_count: 2

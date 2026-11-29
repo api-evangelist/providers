@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 33.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -88,18 +92,60 @@ apis:
   baseurl_source: declared
   description: Operations for retrieving and managing candidate applications. Part of the Candidate Sync APIs, these endpoints enable ATS partners to fetch candidate and application data from Indeed on behalf of reg
   name: Indeed Candidates API
+  phrasing_intents:
+  - id: listCandidates
+    intent: List candidates who applied to my jobs
+    question: Which candidates have applied to the jobs I posted?
+  - id: getCandidate
+    intent: Get a candidate's application details
+    question: What did a particular candidate apply for and what did they say on the screener?
+  - id: updateCandidateDisposition
+    intent: Change a candidate's application status
+    question: How do I move a candidate to the next stage in my hiring pipeline?
+  phrasing_ops: 3
   slug: indeed-candidates-api
 - baseURL: https://api.indeed.com
   baseurl_source: declared
   description: Operations for creating and managing employer profiles on Indeed. Employer entities must be created before job postings can be associated with them. Supports global attributes such as employer name an
   name: Indeed Employers API
+  phrasing_intents:
+  - id: createEmployer
+    intent: Create an employer
+    question: How do I create an employer before posting jobs?
+  - id: getEmployer
+    intent: Get an employer
+    question: What details are stored for an employer?
+  - id: updateEmployer
+    intent: Update an employer
+    question: Can I change an employer's name after it's created?
+  - id: registerEmployerForCandidateSync
+    intent: Register an employer for candidate sync
+    question: How do I enable candidate sync for an employer?
+  phrasing_ops: 4
   slug: indeed-employers-api
 - baseURL: https://api.indeed.com
   baseurl_source: declared
   description: Operations for creating, updating, expiring, and retrieving job postings on Indeed. Supports qualifications, working hours, salary, benefits, employer information, and Indeed Apply configuration.
   name: Indeed Jobs API
+  phrasing_intents:
+  - id: createJobPostings
+    intent: Create job postings
+    question: How do I post a new job on Indeed from my ATS?
+  - id: getJobPosting
+    intent: Get a job posting
+    question: What are the details of one job posting on Indeed?
+  - id: updateJobPosting
+    intent: Update a job posting
+    question: How do I change the description or salary of a job posting I already posted?
+  - id: expireJobPosting
+    intent: Close a job posting
+    question: How do I close a job posting so it stops showing in search results?
+  - id: listEmployerJobPostings
+    intent: List an employer's job postings
+    question: Which jobs has a particular employer posted on Indeed?
+  phrasing_ops: 5
   slug: indeed-jobs-api
-artifact_total: 172
+artifact_total: 181
 collections:
 - collection_type: postman
   name: Indeed Employer Candidates API
@@ -372,6 +418,9 @@ json_schemas:
 - name: Benefit
   property_count: 2
   slug: indeed-benefit
+- name: CandidateList
+  property_count: 3
+  slug: indeed-candidate-list
 - name: Indeed Candidate
   property_count: 19
   slug: indeed-candidate
@@ -383,10 +432,19 @@ json_schemas:
   slug: indeed-countryspecificattributes
 - name: CreateJobPostingInput
   property_count: 1
+  slug: indeed-create-job-posting-input
+- name: CreateJobPostingPayload
+  property_count: 3
+  slug: indeed-create-job-posting-payload
+- name: CreateJobPostingInput
+  property_count: 1
   slug: indeed-createjobpostinginput
 - name: CreateJobPostingPayload
   property_count: 3
   slug: indeed-createjobpostingpayload
+- name: DispositionUpdate
+  property_count: 4
+  slug: indeed-disposition-update
 - name: DispositionUpdate
   property_count: 4
   slug: indeed-dispositionupdate
@@ -462,6 +520,9 @@ json_schemas:
 - name: Qualification
   property_count: 3
   slug: indeed-employer-qualification
+- name: EmployerRegistration
+  property_count: 4
+  slug: indeed-employer-registration
 - name: ResumeFile
   property_count: 3
   slug: indeed-employer-resume-file
@@ -492,6 +553,12 @@ json_schemas:
 - name: IndeedApplyConfig
   property_count: 4
   slug: indeed-indeedapplyconfig
+- name: JobPostingList
+  property_count: 3
+  slug: indeed-job-posting-list
+- name: JobPosting
+  property_count: 18
+  slug: indeed-job-posting
 - name: JobLocation
   property_count: 6
   slug: indeed-joblocation
@@ -510,6 +577,12 @@ json_schemas:
 - name: PageInfo
   property_count: 4
   slug: indeed-pageinfo
+- name: PatchEmployerInput
+  property_count: 3
+  slug: indeed-patch-employer-input
+- name: PatchEmployerPayload
+  property_count: 3
+  slug: indeed-patch-employer-payload
 - name: PatchEmployerInput
   property_count: 3
   slug: indeed-patchemployerinput
@@ -642,7 +715,7 @@ modified: '2026-05-19'
 name: Indeed
 nav: Providers
 network: true
-overview: 'Indeed publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Candidates API, Employers API, Jobs API, and 12 more. Tagged areas include Careers, Employment, Hiring, Job Search, and Job.
+overview: 'Indeed publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Candidates API, Employers API, Jobs API, and 12 more. Tagged areas include Careers, Employment, Hiring, Job Search, and Job.
 
 
   The Indeed catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -653,7 +726,7 @@ plans:
 - name: Indeed Plans Pricing
   plan_count: 2
   slug: indeed-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Indeed Rate Limits
@@ -689,23 +762,40 @@ scopes:
   summary_line: 3 scopes · clientCredentials
 score:
   band: developing
-  composite: 46.0
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 18.8
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.0
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 61.9
+    artifact_dirs: 28
+    catalog_earned: 65.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.1
+    catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 67.0
+    contract_quality: 78.8
     developer_ergonomics: 56.0
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 46.0
+    operational_transparency: 31.0
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     contracts:
@@ -718,9 +808,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

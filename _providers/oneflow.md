@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -55,56 +59,162 @@ apis:
   baseurl_source: declared
   description: Inline collaboration comments on a contract.
   name: Oneflow Comments API
+  phrasing_intents:
+  - id: getContractComments
+    intent: List comments on a contract
+    question: What inline comments have been left on a contract during negotiation?
+  phrasing_ops: 1
   slug: oneflow-comments-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Download the files (PDF / signed documents) attached to a contract.
   name: Oneflow Contract Files API
+  phrasing_intents:
+  - id: getContractFile
+    intent: Download a contract file
+    question: How do I download the signed PDF of a contract?
+  phrasing_ops: 1
   slug: oneflow-contract-files-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Create, retrieve, update, publish, copy, and delete contracts.
   name: Oneflow Contracts API
+  phrasing_intents:
+  - id: listContracts
+    intent: List contracts
+    question: Which contracts are available to me?
+  - id: createContract
+    intent: Create a contract from a template
+    question: How do I create a contract from a template?
+  - id: getContract
+    intent: Get a contract
+    question: What are the details of a contract?
+  - id: updateContract
+    intent: Update a draft contract
+    question: Can I update the top-level info of a draft contract?
+  - id: deleteContract
+    intent: Delete a contract
+    question: Can I delete a contract I no longer need?
+  - id: publishContract
+    intent: Publish a draft contract
+    question: How do I send a draft contract out for signature?
+  - id: copyContract
+    intent: Copy a contract
+    question: Can I duplicate an existing contract?
+  phrasing_ops: 7
   slug: oneflow-contracts-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Custom / merge fields on contracts and template types.
   name: Oneflow Data Fields API
+  phrasing_intents:
+  - id: getTemplateTypeDataFields
+    intent: List the data fields on a template type
+    question: Which data fields are defined on a template type?
+  - id: getContractDataFields
+    intent: List the data fields on a contract
+    question: Which data fields are filled in on a contract?
+  - id: updateContractDataFields
+    intent: Update a draft contract's data fields
+    question: How do I change the values of fields on a draft contract?
+  phrasing_ops: 3
   slug: oneflow-data-fields-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Signatories and viewers belonging to a party.
   name: Oneflow Participants API
+  phrasing_intents:
+  - id: createParticipant
+    intent: Add a signatory or viewer to a party
+    question: How do I add a signatory to a party on a draft contract?
+  - id: updateParticipant
+    intent: Update a participant on a party
+    question: Can I change a participant's email on a draft contract?
+  - id: deleteParticipant
+    intent: Remove a participant from a party
+    question: How do I remove a signatory from a party on a draft contract?
+  phrasing_ops: 3
   slug: oneflow-participants-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Counterparty companies or individuals on a contract.
   name: Oneflow Parties API
+  phrasing_intents:
+  - id: createParty
+    intent: Add a counterparty to a contract
+    question: How do I add a company or individual as a counterparty to a draft contract?
+  - id: updateParty
+    intent: Update a party on a contract
+    question: Can I change a party's name or country on a draft contract?
+  - id: deleteParty
+    intent: Remove a party from a contract
+    question: How do I remove a counterparty from a draft contract?
+  phrasing_ops: 3
   slug: oneflow-parties-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Health check and token validation.
   name: Oneflow Ping API
+  phrasing_intents:
+  - id: ping
+    intent: Check API connectivity and token
+    question: Is the Oneflow API up and reachable?
+  phrasing_ops: 1
   slug: oneflow-ping-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Templates and template types used to create contracts.
   name: Oneflow Templates API
+  phrasing_intents:
+  - id: getTemplates
+    intent: List available templates
+    question: Which contract templates can I use?
+  - id: getTemplateTypes
+    intent: List template types
+    question: What template types are defined in my account?
+  phrasing_ops: 2
   slug: oneflow-templates-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Users in an account.
   name: Oneflow Users API
+  phrasing_intents:
+  - id: getUsers
+    intent: List users in the account
+    question: Who are the users in my Oneflow account?
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up one user by their ID?
+  phrasing_ops: 2
   slug: oneflow-users-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Subscriptions delivering contract lifecycle events to a callback URL.
   name: Oneflow Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are configured in my account?
+  - id: createWebhook
+    intent: Subscribe a URL to contract events
+    question: How do I get contract lifecycle events delivered to my own server?
+  - id: getWebhook
+    intent: Get a webhook subscription
+    question: What URL and event types does a specific webhook use?
+  - id: deleteWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending events to my server?
+  phrasing_ops: 4
   slug: oneflow-webhooks-api
 - baseURL: https://api.oneflow.com/v1
   baseurl_source: declared
   description: Organizational containers that scope templates and contracts.
   name: Oneflow Workspaces API
+  phrasing_intents:
+  - id: getWorkspaces
+    intent: List workspaces in my account
+    question: Which workspaces exist in my Oneflow account?
+  phrasing_ops: 1
   slug: oneflow-workspaces-api
 artifact_total: 31
 collections:
@@ -221,7 +331,7 @@ modified: '2026-10-06'
 name: Oneflow
 nav: Providers
 network: true
-overview: 'Oneflow publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Contract Files API, Contracts API, and 8 more. Tagged areas include Contract Management, Contract Lifecycle Management, E-Signature, Digital Contracts, and Document Automation.
+overview: 'Oneflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Comments API, Contract Files API, Contracts API, and 8 more. Tagged areas include Contract Management, Contract Lifecycle Management, E-Signature, Digital Contracts, and Document Automation.
 
 
   The Oneflow catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -232,7 +342,7 @@ plans:
 - name: Oneflow Plans Pricing
   plan_count: 4
   slug: oneflow-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 4
   name: Oneflow Rate Limits
@@ -252,23 +362,40 @@ rules:
   slug: oneflow-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.19
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.4
+    contract_quality: 54.8
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 30.0
+    discoverability: 73.2
+    operational_transparency: 16.7
+  previous_composite: 32.2
   provenance:
     agentic_access: derived
     contracts:
@@ -282,8 +409,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Forest Inventory and Analysis Database API, the machine surface behind the EVALIDator web application. A single GET or POST to /fullreport returns population estimates with standard errors, varian
@@ -152,6 +156,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/forest-service-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/forest-service/terms/forest-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forest-service-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/forest-service/data-license/forest-service-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/forest-service-data-license.yml
 created: '2024-12-25'
 description: 'The U.S. Forest Service is an agency of the U.S. Department of Agriculture managing 193 million acres of national forests and grasslands. Not a software vendor, it nonetheless runs four free, entirely unauthenticated public HTTP APIs: the FIADB-API behind EVALIDator, returning Forest Inventory and Analysis population estimates with sampling errors from the nation''s continuous forest census; the Research Data Archive web service, a search-and-retrieve API over DOI-registered research datasets that also runs an OAI-PMH 2.0 repository serving Dublin Core and FGDC metadata; and two FSGeodata ArcGIS REST servers publishing the Enterprise and Research Data Warehouse map services, 144 in the EDW folder alone, each also exposing a SOAP contract. A DCAT-US 1.1 open-data catalog is published through Geospatial Data Discovery. No API needs a key or an account, every operation is a read, and the data are works of the U.S. government.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/forest-service.png
@@ -163,21 +177,32 @@ network: true
 overview: 'Forest Service is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Agriculture, Federal Government, Forests, Geospatial, and Open Data.
 
 
-  Forest Service''s developer surface includes support, authentication, changelog, and 17 more developer resources.'
+  Forest Service''s developer surface includes support, authentication, changelog, and 19 more developer resources.'
 plans:
 - name: Forest Service Plans Pricing
   plan_count: 0
   slug: forest-service-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Forest Service Rate Limits
   slug: forest-service-rate-limits
 score:
   band: thin
-  composite: 34.5
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 34.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -185,18 +210,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 54.2
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.5
+  previous_composite: 35.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -206,9 +231,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

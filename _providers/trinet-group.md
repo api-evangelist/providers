@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The TriNet Company API provides access to company-level HR data including organizational structure, departments, holiday schedules, workers compensation codes, and company configuration. Used by HR ad
@@ -181,6 +185,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.trinet.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/trinet-group/terms/trinet-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trinet-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trinet-group/privacy/trinet-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trinet-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trinet-group/eligibility/trinet-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trinet-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trinet-group/ai-preferences/trinet-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trinet-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trinet-group/data-license/trinet-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trinet-group-data-license.yml
 created: '2026-03-24'
 description: TriNet Group is a professional employer organization (PEO) providing small and midsize businesses with full-service human resources solutions including payroll processing, employee benefits administration, risk management, compliance, and HR technology. TriNet serves over 16,000 companies and 340,000 worksite employees across verticals including technology, financial services, life sciences, professional services, and nonprofits.
 features:
@@ -199,7 +228,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Trinet Group Finops
+  name: TriNet Group Finops
   primary_unit: ''
   service_category: HR / PEO
   slug: trinet-group-finops
@@ -223,9 +252,9 @@ network: true
 overview: 'TriNet Group is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Benefits, Compliance, Human Resources, Payroll, and Professional Employer Organization.
 
 
-  TriNet Group''s developer surface includes developer portal, YouTube channel, engineering blog, documentation, authentication, and 25 more developer resources.'
+  TriNet Group''s developer surface includes developer portal, YouTube channel, engineering blog, documentation, authentication, and 30 more developer resources.'
 plans:
-- name: Trinet Group Plans Pricing
+- name: TriNet Group Plans Pricing
   plan_count: 1
   slug: trinet-group-plans-pricing
 press:
@@ -247,13 +276,24 @@ press:
 random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Trinet Group Rate Limits
+  name: TriNet Group Rate Limits
   slug: trinet-group-rate-limits
 score:
   band: emerging
-  composite: 16.9
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.77
+      facet: regulatory
+      mean: 18.8
+      score: 13.7
+      weight: 0.15
+    base: 18.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.0
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -261,21 +301,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 17.9
-    discoverability: 72.3
-    operational_transparency: 5.3
-  previous_composite: 16.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 18.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -284,7 +325,7 @@ score:
 screenshot: https://apis.io/screenshots/trinet-group/trinet-group-2026-06-20T195719.png
 security:
 - kind: domain-security
-  name: Trinet Group Domain Security
+  name: TriNet Group Domain Security
   slug: trinet-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: trinet-group

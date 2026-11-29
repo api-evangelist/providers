@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Base167 Com Agentic Access
+  name: BASE167 Agentic Access
   operation_count: 9
   slug: base167-com-agentic-access
   summary_line: 9 operations · 4 acting
@@ -53,6 +57,7 @@ apis:
   slug: base167-com-check-api
 - baseURL: https://base167.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Games API from BASE167 — 8 operation(s) for games.
   name: BASE167 Games API
   slug: base167-com-games-api
@@ -150,6 +155,16 @@ common:
   title: ''
   type: Website
   url: https://base167.com/
+- group: commercial
+  href: https://artifacts.apis.io/base167-com/terms/base167-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/base167-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/base167-com/eligibility/base167-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/base167-com-eligibility.yml
 created: '2026-11-02'
 description: BASE167 is a blockchain‑based gaming platform that lets users claim free BASE167 tokens and participate in high‑stakes Degen Games. The site offers a claim terminal, token wallet integration, and a prize pool of 300 million BASE167. It provides API endpoints for token transactions, game actions, and user balances, targeting developers building on the Base blockchain ecosystem.
 image: https://base167.com/og.png
@@ -182,11 +197,11 @@ modified: '2026-11-02'
 name: BASE167
 nav: Providers
 network: true
-overview: 'BASE167 publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Check API and Games API. Tagged areas include Blockchain, Gaming, Cryptocurrency, Tokens, and DegenGames.
+overview: 'BASE167 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Check API and Games API. Tagged areas include Blockchain, Gaming, Cryptocurrency, Tokens, and Degen Games.
 
 
   The BASE167 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 21
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 77
@@ -202,21 +217,46 @@ rules:
   slug: base167-com-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.72
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 14.9
     contract_governance: 22.0
-    contract_quality: 57.2
+    contract_quality: 64.3
     developer_ergonomics: 6.4
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -232,20 +272,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Base167 Com Domain Security
+  name: BASE167 Domain Security
   slug: base167-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Base167 Com Vulnerability Disclosure
+  name: BASE167 Vulnerability Disclosure
   slug: base167-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: base167-com
@@ -254,6 +294,6 @@ tags:
 - Gaming
 - Cryptocurrency
 - Tokens
-- DegenGames
+- Degen Games
 website: https://base167.com/
 ---

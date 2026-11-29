@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 30.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
-  human_in_the_loop: 3
+  human_in_the_loop: 0
   name: Wompi Agentic Access
   operation_count: 11
   slug: wompi-agentic-access
-  summary_line: 11 operations · 6 acting · 3 human-in-the-loop
+  summary_line: 11 operations · 6 acting
 api_count: 1
 apis:
 - description: Server-to-server webhook notifications (HTTP POST) for transaction and payment-source state changes, validated with an asymmetric integrity checksum carried in the X-Event-Checksum header and the even
@@ -289,6 +293,11 @@ common:
   title: ''
   type: Postman
   url: collections/wompi.postman_collection.json
+- group: other
+  href: https://artifacts.apis.io/wompi/compliance/wompi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wompi-compliance.yml
 created: '2026-07-17'
 description: Wompi is the payment gateway of Grupo Bancolombia, serving Colombia (COP). Its REST API creates and tracks transactions across local payment methods - CARD, NEQUI (mobile wallet), PSE (online bank debit), and Bancolombia Transfer / Collect - plus card and Nequi tokenization, reusable payment sources, and hosted payment links. Public-key endpoints are browser-safe; private-key endpoints are server-side.
 finops:
@@ -305,18 +314,18 @@ modified: '2026-07-17'
 name: Wompi
 nav: Providers
 network: true
-overview: 'Wompi publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Merchants API, Payment Links API, Payment Sources API, and 4 more. Tagged areas include Payments, Fintech, Colombia, Latin America, and Payment Gateway.
+overview: 'Wompi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Merchants API, Payment Links API, Payment Sources API, and 4 more. Tagged areas include Payments, Fintech, Colombia, Latin America, and Payment Gateway.
 
 
   The Wompi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Wompi''s developer surface includes authentication, documentation, sandbox, API reference, getting-started guide, signup flow, and 28 more developer resources.'
+  Wompi''s developer surface includes authentication, documentation, sandbox, API reference, getting-started guide, signup flow, and 29 more developer resources.'
 plans:
 - name: Wompi Plans Pricing
   plan_count: 2
   slug: wompi-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 1
   name: Wompi Rate Limits
@@ -336,9 +345,26 @@ rules:
   slug: wompi-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.31
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -346,12 +372,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 55.7
+    contract_quality: 56.3
     developer_ergonomics: 50.6
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -359,7 +385,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.0
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -376,8 +402,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

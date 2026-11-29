@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 3
@@ -433,6 +437,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kentik-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kentik/terms/kentik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kentik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kentik/privacy/kentik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kentik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kentik/compliance/kentik-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kentik-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kentik/eligibility/kentik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kentik-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kentik/ai-preferences/kentik-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kentik-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kentik/data-license/kentik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kentik-data-license.yml
 created: '2026-07-17'
 description: Kentik is a network observability company whose SaaS platform (the Kentik Portal) unifies network flow records, BGP routing, SNMP and streaming telemetry, synthetic tests, and cloud VPC/flow logs into one analytics engine for network performance monitoring, capacity planning, DDoS detection and mitigation, cloud and container visibility, service-provider peering and OTT analytics, and AI-driven network intelligence. The Kentik V6 API is a gRPC-first platform with REST/JSON transcoding that exposes dozens of services — devices, sites, labels, users, alert policies, mitigations, synthetics, cloud export, notification channels, capacity plans, and an AI Advisor MCP server — authenticated with X-CH-Auth-Email plus X-CH-Auth-API-Token headers.
 finops:
@@ -453,13 +487,13 @@ modified: '2026-07-19'
 name: Kentik
 nav: Providers
 network: true
-overview: 'Kentik publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including AiAdvisorDataService API, AlertService API, ASGroupService API, and 21 more. Tagged areas include Network Observability, Network Monitoring, Flow Analytics, BGP, and Synthetics.
+overview: 'Kentik publishes 20 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including AiAdvisorDataService API, AlertService API, ASGroupService API, and 21 more. Tagged areas include Network Observability, Network Monitoring, Flow Analytics, BGP, and Synthetics.
 
 
   The Kentik catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kentik''s developer surface includes documentation, API reference, developer portal, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
+  Kentik''s developer surface includes documentation, API reference, developer portal, getting-started guide, support, engineering blog, pricing, and 40 more developer resources.'
 plans:
 - name: Kentik Plans Pricing
   plan_count: 3
@@ -483,9 +517,26 @@ rules:
   slug: kentik-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.63
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -493,13 +544,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 55.4
     developer_ergonomics: 67.3
     discoverability: 76.7
-    operational_transparency: 50.0
-  previous_composite: 63.5
+    operational_transparency: 47.6
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,9 +566,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

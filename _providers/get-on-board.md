@@ -16,33 +16,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.getonbrd.com/api/v0/
@@ -62,11 +67,13 @@ apis:
   slug: get-on-board-board-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Job categories
   name: Get On Board Categories API
   slug: get-on-board-categories-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 0
   description: Company profiles and their jobs
   name: Get On Board Companies API
   slug: get-on-board-companies-api
@@ -77,16 +84,19 @@ apis:
   slug: get-on-board-company-shells-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Available countries
   name: Get On Board Countries API
   slug: get-on-board-countries-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 0
   description: Company headcount ranges
   name: Get On Board Headcounts API
   slug: get-on-board-headcounts-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Industry classifications
   name: Get On Board Industries API
   slug: get-on-board-industries-api
@@ -107,11 +117,13 @@ apis:
   slug: get-on-board-matching-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Employment modality reference data (full-time, part-time, freelance, etc.)
   name: Get On Board Modalities API
   slug: get-on-board-modalities-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Job perks and benefits
   name: Get On Board Perks API
   slug: get-on-board-perks-api
@@ -127,6 +139,7 @@ apis:
   slug: get-on-board-professionals-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 2
   description: Geographic regions
   name: Get On Board Regions API
   slug: get-on-board-regions-api
@@ -137,16 +150,19 @@ apis:
   slug: get-on-board-search-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Seniority levels
   name: Get On Board Seniorities API
   slug: get-on-board-seniorities-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 2
   description: Skill and technology tags
   name: Get On Board Tags API
   slug: get-on-board-tags-api
 - baseURL: https://www.getonbrd.com/api/v0/
   baseurl_source: declared
+  conformant_ops: 1
   description: Cities with active job markets
   name: Get On Board Tenant Cities API
   slug: get-on-board-tenant-cities-api
@@ -228,6 +244,11 @@ collections:
   name: Get on Board Applications Webhooks API
   slug: open-get-on-board-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/get-on-board/mcp/get-on-board-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/get-on-board-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/get-on-board/plans/get-on-board-plans-pricing.yml
   title: ''
@@ -372,6 +393,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/get-on-board-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/get-on-board/terms/get-on-board-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/get-on-board-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/get-on-board/privacy/get-on-board-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/get-on-board-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/get-on-board/eligibility/get-on-board-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/get-on-board-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/get-on-board/ai-preferences/get-on-board-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/get-on-board-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/get-on-board/data-license/get-on-board-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/get-on-board-data-license.yml
 created: '2026-07-17'
 description: Get on Board (getonbrd.com) is the leading tech-recruitment platform and applicant tracking system (ATS) for Latin America, connecting companies with a talent database of 1M+ technology professionals. Companies post jobs, run structured hiring processes, and access candidate profiles. Get on Board publishes a public REST API (v0) with an OpenAPI 3.0 specification, a sandbox environment, outbound webhooks, and a first-party Ruby client library. The public API exposes job categories, company profiles, published jobs, and a job search endpoint with no authentication; a private Companies API (API-key authenticated, subscription-gated) covers jobs, applications, hiring processes, professionals, company shells, and webhook management. Surfaced as a portfolio company of 500 Global and enriched by the API Evangelist pipeline.
 finops:
@@ -388,13 +434,13 @@ modified: '2026-09-16'
 name: Get On Board
 nav: Providers
 network: true
-overview: 'Get On Board publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Authentication API, Get On Board+ API, and 19 more. Tagged areas include Company, Recruiting, Job, Hiring, and Applicant Tracking.
+overview: 'Get On Board publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Applications API, Authentication API, Get On Board+ API, and 19 more. Tagged areas include Company, Recruiting, Job, Hiring, and Applicant Tracking.
 
 
   The Get On Board catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Get On Board''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, sandbox, and 24 more developer resources.'
+  Get On Board''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, sandbox, and 30 more developer resources.'
 plans:
 - name: Get On Board Plans Pricing
   plan_count: 14
@@ -402,7 +448,7 @@ plans:
 - name: Get On Board Price Estimates
   plan_count: 0
   slug: get-on-board-price-estimates
-random_paper: 23
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -419,8 +465,25 @@ rules:
 score:
   band: developing
   composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -428,12 +491,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 55.3
     developer_ergonomics: 51.8
-    discoverability: 73.2
-    operational_transparency: 15.8
+    discoverability: 75.0
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -447,7 +510,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 22
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -455,8 +518,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

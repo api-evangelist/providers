@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Amazon S3-compatible object storage gateway exposed by OpenIO SDS, with an OpenStack Swift-compatible gateway alongside. Self-hosted software, so the API base URL is deployment-specific.
@@ -126,10 +130,21 @@ overview: 'OpenIO is listed with 1 API on the [APIs.io](https://apis.io/) networ
 
 
   OpenIO''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, and 10 more developer resources.'
-random_paper: 2
+random_paper: 0
 score:
   band: emerging
-  composite: 17.3
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 17.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.69
   coverage:
     artifact_dirs: 12
     catalog_earned: 32.0
@@ -144,8 +159,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 17.3
+    operational_transparency: 4.8
+  previous_composite: 16.7
   provenance:
     conformance: first-party
   regulatory:
@@ -153,9 +168,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,11 +178,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Openio Authentication
+  name: OpenIO Authentication
   slug: openio-authentication
   summary_line: awsSignature/swiftAuth · 2 schemes
 - kind: domain-security
-  name: Openio Domain Security
+  name: OpenIO Domain Security
   slug: openio-domain-security
   summary_line: no transport/DNS hardening detected
 slug: openio

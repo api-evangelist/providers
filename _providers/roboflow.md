@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.8
-  scored_at: '2026-11-06'
+  score: 54.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -64,121 +68,286 @@ apis:
   baseurl_source: declared
   description: The Clip API from Roboflow — 3 operation(s) for clip.
   name: Roboflow Clip API
+  phrasing_intents:
+  - id: clip_embed_image_clip_embed_image_post
+    intent: Embed an image with CLIP
+    question: How do I get a vector embedding of an image with CLIP?
+  - id: clip_embed_text_clip_embed_text_post
+    intent: Embed text with CLIP
+    question: How do I turn a caption into a vector with CLIP?
+  - id: clip_compare_clip_compare_post
+    intent: Compare text and image with CLIP
+    question: How do I measure how similar a prompt is to an image?
+  phrasing_ops: 3
   slug: roboflow-clip-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Dashboard.html API from Roboflow — 1 operation(s) for dashboard.html.
   name: Roboflow Dashboard.html API
+  phrasing_intents:
+  - id: dashboard_guard_dashboard_html_get
+    intent: Open the Roboflow inference server dashboard
+    question: How do I open the Roboflow inference server dashboard?
+  - id: dashboard_guard_dashboard_html_head
+    intent: Check the dashboard page exists
+    question: Can I check the dashboard page is reachable without downloading it?
+  phrasing_ops: 2
   slug: roboflow-dashboard-html-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Doctr API from Roboflow — 1 operation(s) for doctr.
   name: Roboflow Doctr API
+  phrasing_intents:
+  - id: doctr_retrieve_text_doctr_ocr_post
+    intent: Extract text from an image with DocTR OCR
+    question: How do I run DocTR OCR on an image to extract text?
+  phrasing_ops: 1
   slug: roboflow-doctr-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Easy Ocr API from Roboflow — 1 operation(s) for easy ocr.
   name: Roboflow Easy Ocr API
+  phrasing_intents:
+  - id: easy_ocr_retrieve_text_easy_ocr_ocr_post
+    intent: Extract text from an image with EasyOCR
+    question: How do I read text out of an image with EasyOCR?
+  phrasing_ops: 1
   slug: roboflow-easy-ocr-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Gaze API from Roboflow — 1 operation(s) for gaze.
   name: Roboflow Gaze API
+  phrasing_intents:
+  - id: gaze_detection_deprecated_gaze_gaze_detection_post
+    intent: Use gaze detection (deprecated)
+    question: Is the gaze detection endpoint still available?
+  phrasing_ops: 1
   slug: roboflow-gaze-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Grounding Dino API from Roboflow — 1 operation(s) for grounding dino.
   name: Roboflow Grounding Dino API
+  phrasing_intents:
+  - id: grounding_dino_infer_grounding_dino_infer_post
+    intent: Run zero-shot object detection on an image
+    question: How do I detect objects in an image with a text prompt using Grounding DINO?
+  phrasing_ops: 1
   slug: roboflow-grounding-dino-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Healthz API from Roboflow — 1 operation(s) for healthz.
   name: Roboflow Healthz API
+  phrasing_intents:
+  - id: healthz_healthz_get
+    intent: Check the inference server health
+    question: Is the Roboflow inference server up?
+  phrasing_ops: 1
   slug: roboflow-healthz-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Infer API from Roboflow — 4 operation(s) for infer.
   name: Roboflow Infer API
+  phrasing_intents:
+  - id: infer_lmm_infer_lmm_post
+    intent: Run multimodal inference on a model
+    question: How do I ask a multimodal model to describe an image?
+  - id: infer_lmm_with_model_id_infer_lmm__model_id__post
+    intent: Run multimodal inference with model ID in the path
+    question: Can I pass the model ID in the URL path for multimodal inference?
+  - id: depth_estimation_infer_depth_estimation_post
+    intent: Generate a depth map from an image
+    question: How do I generate a depth map from a photo?
+  - id: depth_estimation_with_model_id_infer_depth_estimation__model_id__post
+    intent: Generate a depth map with model ID in the path
+    question: Can I pass the depth model ID in the URL path?
+  phrasing_ops: 4
   slug: roboflow-infer-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Info API from Roboflow — 1 operation(s) for info.
   name: Roboflow Info API
+  phrasing_intents:
+  - id: root_info_get
+    intent: Get the inference server name and version
+    question: Which Roboflow inference server am I connected to and what version is it running?
+  phrasing_ops: 1
   slug: roboflow-info-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Initialise Webrtc Worker API from Roboflow — 1 operation(s) for initialise webrtc worker.
   name: Roboflow Initialise Webrtc Worker API
+  phrasing_intents:
+  - id: initialise_webrtc_worker_initialise_webrtc_worker_post
+    intent: Start a WebRTC video stream with a model
+    question: How do I stream video from a camera over WebRTC and run a model on it?
+  phrasing_ops: 1
   slug: roboflow-initialise-webrtc-worker-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Logs API from Roboflow — 1 operation(s) for logs.
   name: Roboflow Logs API
+  phrasing_intents:
+  - id: get_logs_logs_get
+    intent: Get recent application logs
+    question: How do I see recent application logs for debugging?
+  phrasing_ops: 1
   slug: roboflow-logs-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Metrics API from Roboflow — 1 operation(s) for metrics.
   name: Roboflow Metrics API
+  phrasing_intents:
+  - id: metrics_metrics_get
+    intent: Get Prometheus metrics
+    question: Where can I scrape Prometheus metrics from my Roboflow inference server?
+  phrasing_ops: 1
   slug: roboflow-metrics-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Model API from Roboflow — 1 operation(s) for model.
   name: Roboflow Model API
+  phrasing_intents:
+  - id: registry_model_registry_get
+    intent: List loaded models
+    question: Which models are loaded on my Roboflow inference server?
+  phrasing_ops: 1
   slug: roboflow-model-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Ocr API from Roboflow — 2 operation(s) for ocr.
   name: Roboflow Ocr API
+  phrasing_intents:
+  - id: trocr_retrieve_text_ocr_trocr_post
+    intent: Extract text from an image with TrOCR
+    question: Can I run TrOCR on an image to get its text?
+  - id: pp_ocr_retrieve_text_ocr_pp_ocr_post
+    intent: Extract text from an image with PP-OCR
+    question: Can I run PP-OCR on an image to get its text?
+  phrasing_ops: 2
   slug: roboflow-ocr-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Owlv2 API from Roboflow — 1 operation(s) for owlv2.
   name: Roboflow Owlv2 API
+  phrasing_intents:
+  - id: owlv2_infer_owlv2_infer_post
+    intent: Run few-shot object detection with OwlV2
+    question: How do I run few-shot object detection on an image with OwlV2?
+  phrasing_ops: 1
   slug: roboflow-owlv2-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Perception Encoder API from Roboflow — 3 operation(s) for perception encoder.
   name: Roboflow Perception Encoder API
+  phrasing_intents:
+  - id: pe_embed_image_perception_encoder_embed_image_post
+    intent: Embed an image with the perception encoder
+    question: How do I get a vector embedding of an image with the perception encoder?
+  - id: pe_embed_text_perception_encoder_embed_text_post
+    intent: Embed text with the perception encoder
+    question: How do I turn a text prompt into a vector with the perception encoder?
+  - id: pe_compare_perception_encoder_compare_post
+    intent: Compare text and image embeddings
+    question: How do I compute a similarity score between a text prompt and an image?
+  phrasing_ops: 3
   slug: roboflow-perception-encoder-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Readiness API from Roboflow — 1 operation(s) for readiness.
   name: Roboflow Readiness API
+  phrasing_intents:
+  - id: readiness_readiness_get
+    intent: Check the inference server readiness probe
+    question: Is the Roboflow inference server ready for traffic?
+  phrasing_ops: 1
   slug: roboflow-readiness-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Roboflow Inference Server API from Roboflow — 1 operation(s) for roboflow inference server.
   name: Roboflow Inference Server API
+  phrasing_intents:
+  - id: legacy_infer_from_request__dataset_id___version_id__post
+    intent: Run inference on an image with the legacy POST endpoint
+    question: Can I POST an image to a model and get predictions back as JSON?
+  - id: legacy_infer_from_request__dataset_id___version_id__get
+    intent: Run inference on an image with the legacy GET endpoint
+    question: Can I send an image URL to a Roboflow model and get predictions back as JSON?
+  phrasing_ops: 2
   slug: roboflow-roboflow-inference-server-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Sam API from Roboflow — 2 operation(s) for sam.
   name: Roboflow Sam API
+  phrasing_intents:
+  - id: sam_embed_image_sam_embed_image_post
+    intent: Get image embeddings with Segment Anything
+    question: How do I get vector embeddings for an image with Segment Anything?
+  - id: sam_segment_image_sam_segment_image_post
+    intent: Segment an image with Segment Anything
+    question: How do I segment an object in an image with Segment Anything?
+  phrasing_ops: 2
   slug: roboflow-sam-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Sam2 API from Roboflow — 2 operation(s) for sam2.
   name: Roboflow Sam2 API
+  phrasing_intents:
+  - id: sam2_embed_image_sam2_embed_image_post
+    intent: Embed an image with SAM2
+    question: How do I get an embedding vector for an image with Segment Anything 2?
+  - id: sam2_segment_image_sam2_segment_image_post
+    intent: Segment objects in an image with SAM2
+    question: How do I segment objects in an image with Segment Anything 2?
+  phrasing_ops: 2
   slug: roboflow-sam2-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Sam3 3d API from Roboflow — 1 operation(s) for sam3 3d.
   name: Roboflow Sam3 3d API
+  phrasing_intents:
+  - id: sam3_3d_infer_sam3_3d_infer_post
+    intent: Generate 3D meshes from a 2D image and mask
+    question: How do I turn a 2D image and mask into a 3D mesh with SAM3 3D?
+  phrasing_ops: 1
   slug: roboflow-sam3-3d-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Sam3 API from Roboflow — 3 operation(s) for sam3.
   name: Roboflow Sam3 API
+  phrasing_intents:
+  - id: sam3_embed_image_sam3_embed_image_post
+    intent: Get embedding vectors for an image
+    question: How do I get embedding vectors for an image to use in a multimodal search?
+  - id: sam3_segment_image_sam3_concept_segment_post
+    intent: Segment an image by text prompts
+    question: How do I segment an image into regions matching a text prompt?
+  - id: sam3_visual_segment_sam3_visual_segment_post
+    intent: Segment an image with visual prompts
+    question: How do I segment an image using click or box prompts drawn on it?
+  phrasing_ops: 3
   slug: roboflow-sam3-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Webrtc API from Roboflow — 2 operation(s) for webrtc.
   name: Roboflow Webrtc API
+  phrasing_intents:
+  - id: webrtc_session_heartbeat_webrtc_session_heartbeat_post
+    intent: Send a heartbeat for an active WebRTC session
+    question: How do I keep my WebRTC session alive so it isn't removed from the quota count?
+  - id: webrtc_session_end_webrtc_session_heartbeat_end_post
+    intent: End a WebRTC session and free its quota slot
+    question: How do I free a WebRTC quota slot immediately?
+  phrasing_ops: 2
   slug: roboflow-webrtc-api
 - baseURL: https://serverless.roboflow.com
   baseurl_source: declared
   description: The Yolo World API from Roboflow — 1 operation(s) for yolo world.
   name: Roboflow Yolo World API
+  phrasing_intents:
+  - id: yolo_world_infer_yolo_world_infer_post
+    intent: Detect objects by text prompt with YOLO-World
+    question: How do I detect objects in an image using a text prompt with YOLO-World?
+  phrasing_ops: 1
   slug: roboflow-yolo-world-api
 artifact_total: 71
 collections:
@@ -427,6 +596,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/roboflow/terms/roboflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roboflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roboflow/privacy/roboflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roboflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roboflow/eligibility/roboflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roboflow-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roboflow/ai-preferences/roboflow-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roboflow-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roboflow/data-license/roboflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roboflow-data-license.yml
 created: '2026-08-02'
 description: Roboflow is a computer vision platform used by over one million engineers to annotate images, train custom models, and deploy them to production from the cloud to the edge. The platform spans dataset management and AI-assisted labeling, model training (RF-DETR, YOLO and NAS architectures), evaluation with mAP and confusion-matrix analysis, and low-code Workflows that compose models with logic and visualization into deployable pipelines. Deployment options include a serverless hosted inference API, dedicated deployments, batch processing, self-hosted Docker inference servers, in-browser inference, and managed edge devices. Roboflow Universe publishes a large open library of community datasets and models. Developers reach the platform through a REST API, a Python SDK and CLI, an OpenAPI-described inference server, and a hosted OAuth-protected MCP server paired with first-party Agent Skills.
 finops:
@@ -447,13 +641,13 @@ modified: '2026-09-16'
 name: Roboflow
 nav: Providers
 network: true
-overview: 'Roboflow publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clip API, Dashboard.html API, Doctr API, and 23 more. Tagged areas include Computer Vision, Machine Learning, Artificial Intelligence, Object Detection, and Image Annotation.
+overview: 'Roboflow publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Clip API, Dashboard.html API, Doctr API, and 23 more. Tagged areas include Computer Vision, Machine Learning, Artificial Intelligence, Object Detection, and Image Annotation.
 
 
   The Roboflow catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Roboflow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Roboflow''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Roboflow Plans Pricing
   plan_count: 13
@@ -461,7 +655,7 @@ plans:
 - name: Roboflow Price Estimates
   plan_count: 0
   slug: roboflow-price-estimates
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Roboflow Rate Limits
@@ -486,28 +680,45 @@ scopes:
   summary_line: 67 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 66.5
+  composite: 67.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.34
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 44.4
+    contract_quality: 51.8
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.4
+  previous_composite: 67.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -527,9 +738,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

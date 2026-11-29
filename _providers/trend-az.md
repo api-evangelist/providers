@@ -1,0 +1,188 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: true
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: true
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: documented
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 7.6
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Trend News Agency, not publicly documented
+  name: Trend API
+  slug: trend-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/trend-az/plans/trend-az-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/trend-az-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/trend-az/llms/trend-az-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/trend-az-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/trend-az/well-known/trend-az-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trend-az-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trend-az/hosts/trend-az-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trend-az-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/trend-az/vendors/trend-az-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trend-az-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.trend.az/security/
+- group: auth
+  href: https://artifacts.apis.io/trend-az/security/trend-az-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/trend-az-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.trend.az/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.trend.az/pricing/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.trend.az/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.trend.az/privacy-policy
+coverage:
+  checked: '2026-11-27'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on any discovered host.
+  evidence:
+  - status: 404
+    url: https://api.trend.az/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-26'
+description: Trend News Agency is a leading news provider covering the Caucasus, Caspian and Central Asian regions, delivering up-to-date news from Azerbaijan, Georgia, Kazakhstan, Turkmenistan, Uzbekistan, Iran and Turkey. Established in 1995, the agency offers comprehensive reporting, analysis, and multimedia content, serving audiences worldwide with a focus on regional developments, politics, economy, culture, and society.
+image: https://www.trend.az/assets/img/logo.svg
+layout: provider
+modified: '2026-11-26'
+name: Trend News Agency
+nav: Providers
+network: true
+overview: 'Trend News Agency is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, News, Media, Azerbaijan, and Central Asia.
+
+
+  Trend News Agency''s developer surface includes pricing and 10 more developer resources.'
+plans:
+- name: Trend News Agency Plans Pricing
+  plan_count: 2
+  slug: trend-az-plans-pricing
+random_paper: 25
+score:
+  band: emerging
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 17.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.05
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Trend News Agency Domain Security
+  slug: trend-az-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: trend-az
+tags:
+- Company
+- News
+- Media
+- Azerbaijan
+- Central Asia
+website: https://www.trend.az/
+---

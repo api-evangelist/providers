@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.5
-  scored_at: '2026-11-06'
+  score: 16.1
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: REST and SOAP APIs for USPS shipping services, including rates, label creation, tracking, and address verification.
@@ -46,33 +50,69 @@ apis:
   baseurl_source: declared
   description: The Account API from Stamps.com — 2 operation(s) for account.
   name: Stamps.com Account API
+  phrasing_intents:
+  - id: get_account
+    intent: Get my account information
+    question: What account details can I see for my Stamps.com account?
+  - id: put_v1_account_security_questions
+    intent: Set account security questions
+    question: How do I set security questions for my account?
+  phrasing_ops: 2
   slug: stamps-com-account-api
 - baseURL: https://api.stampsendicia.com/sera
   baseurl_source: declared
   description: The Addresses API from Stamps.com — 1 operation(s) for addresses.
   name: Stamps.com Addresses API
+  phrasing_intents:
+  - id: post_addresses_addresseid
+    intent: Parse a street address
+    question: How do I parse a messy street address into a clean, standardized format?
+  phrasing_ops: 1
   slug: stamps-com-addresses-api
 - baseURL: https://api.stampsendicia.com/sera
   baseurl_source: declared
   description: The Balance API from Stamps.com — 1 operation(s) for balance.
   name: Stamps.com Balance API
+  phrasing_intents:
+  - id: post_v1_balance_add_funds
+    intent: Add funds to my account balance
+    question: How do I top up my Stamps.com account balance?
+  phrasing_ops: 1
   slug: stamps-com-balance-api
 - baseURL: https://api.stampsendicia.com/sera
   baseurl_source: declared
   description: The Labels API from Stamps.com — 1 operation(s) for labels.
   name: Stamps.com Labels API
+  phrasing_intents:
+  - id: put_labels_labelId_void
+    intent: Void a label
+    question: How do I cancel a label I already bought?
+  phrasing_ops: 1
   slug: stamps-com-labels-api
 - baseURL: https://api.stampsendicia.com/sera
   baseurl_source: declared
   description: The Stamps.com API API from Stamps.com — 1 operation(s) for stamps.com api.
   name: Stamps.com Stamps.com API
+  phrasing_intents:
+  - id: get_v1_v1id
+    intent: Get my account balance
+    question: What is my current account balance?
+  - id: post_v1_v1id
+    intent: Buy a shipping label
+    question: How do I buy a shipping label for a package?
+  phrasing_ops: 2
   slug: stamps-com-stamps-com-api-api
 - baseURL: https://api.stampsendicia.com/sera
   baseurl_source: declared
   description: The Tracking API from Stamps.com — 1 operation(s) for tracking.
   name: Stamps.com Tracking API
+  phrasing_intents:
+  - id: get_tracking
+    intent: Track a package
+    question: Where is my package right now?
+  phrasing_ops: 1
   slug: stamps-com-tracking-api
-artifact_total: 16
+artifact_total: 17
 common:
 - group: commercial
   title: ''
@@ -181,6 +221,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.stamps.com/terms/
+- group: other
+  href: https://artifacts.apis.io/stamps-com/privacy/stamps-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stamps-com-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -192,6 +237,9 @@ created: '2026-10-13'
 description: Stamps.com provides online postage and shipping services, enabling businesses and individuals to print postage, compare rates, and manage shipments directly from their computers. The platform integrates with major e‑commerce solutions, offers API access for automating label creation, tracking, and address verification, and supports bulk mailing, international shipping, and customs documentation. As a leading provider in the mailing industry, Stamps.com continuously expands its features to simplify logistics and reduce shipping costs for its customers.
 image: https://www.stamps.com/wp-content/uploads/2024/10/Stamps-Open-Graph-1200x1200-1.png
 json_schemas:
+- name: GetTrackingResponse
+  property_count: 1
+  slug: stamps-com-get-tracking-response
 - name: GetV1V1IdResponse
   property_count: 3
   slug: stamps-com-get-v1-v1-id-response
@@ -226,8 +274,8 @@ overview: 'Stamps.com is listed with 7 APIs on the [APIs.io](https://apis.io/) n
   The Stamps.com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Stamps.com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
-random_paper: 20
+  Stamps.com''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -243,23 +291,40 @@ rules:
   slug: stamps-com-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.91
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 24.5
-    developer_ergonomics: 22.6
-    discoverability: 70.5
-    operational_transparency: 18.4
-  previous_composite: 37.1
+    contract_quality: 28.1
+    developer_ergonomics: 45.2
+    discoverability: 82.1
+    operational_transparency: 23.8
+  previous_composite: 37.9
   provenance:
     conformance: derived
     contracts:
@@ -273,17 +338,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/stamps-com/stamps-com-2026-11-03T143724.png
 security:
 - kind: domain-security
-  name: Stamps Com Domain Security
+  name: Stamps.com Domain Security
   slug: stamps-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: stamps-com

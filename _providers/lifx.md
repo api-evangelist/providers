@@ -13,21 +13,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Lifx Agentic Access
+  name: LIFX Agentic Access
   operation_count: 19
   slug: lifx-agentic-access
   summary_line: 19 operations · 16 acting
@@ -52,19 +57,63 @@ apis:
   baseurl_source: declared
   description: The Color API from LIFX — 1 operation(s) for color.
   name: LIFX Color API
+  phrasing_intents:
+  - id: validate-color
+    intent: Validate a color string
+    question: Is this color string valid for LIFX?
+  phrasing_ops: 1
   slug: lifx-color-api
 - baseURL: https://api.lifx.com/v1
   baseurl_source: declared
   description: The Lights API from LIFX — 16 operation(s) for lights.
   name: LIFX Lights API
+  phrasing_intents:
+  - id: set-states
+    intent: Set different states on many lights in one call
+    question: Can I apply different color and power settings to several lights in a single request?
+  - id: list-lights
+    intent: List lights matching a selector
+    question: Which LIFX lights are on right now?
+  - id: clean
+    intent: Run the clean effect on lights
+    question: How do I make my lights pulse like a heartbeat?
+  - id: cycle
+    intent: Cycle a light through a list of states
+    question: How do I make a single light cycle through warm and cool white?
+  - id: breathe-effect
+    intent: Make lights breathe in and out
+    question: How do I make my lights gently pulse like breathing?
+  - id: flame-effect-copy
+    intent: Run the clouds animation on lights
+    question: How do I make my lights swirl with a cloud animation?
+  - id: flame-effect
+    intent: Run the flame animation on lights
+    question: How do I make my lights flicker like a flame?
+  - id: morph-effect
+    intent: Run the morph animation on lights
+    question: How do I make my lights smoothly morph through a palette of colors?
+  phrasing_ops: 16
   slug: lifx-lights-api
 - baseURL: https://api.lifx.com/v1
   baseurl_source: declared
   description: The Scenes API from LIFX — 2 operation(s) for scenes.
   name: LIFX Scenes API
+  phrasing_intents:
+  - id: list-scenes
+    intent: List my light scenes
+    question: What light scenes have I saved on my LIFX account?
+  - id: activate-scene
+    intent: Activate a light scene
+    question: How do I turn on a saved light scene?
+  phrasing_ops: 2
   slug: lifx-scenes-api
 artifact_total: 10
 common:
+- group: other
+  href: https://artifacts.apis.io/lifx/capabilities/lifx-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lifx-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/lifx/vocabulary/lifx-vocabulary.yml
   title: ''
@@ -219,6 +268,31 @@ common:
   title: ''
   type: APIReference
   url: https://api.developer.lifx.com/reference/introduction.md
+- group: commercial
+  href: https://artifacts.apis.io/lifx/terms/lifx-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lifx-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lifx/privacy/lifx-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lifx-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lifx/eligibility/lifx-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lifx-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lifx/ai-preferences/lifx-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lifx-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lifx/data-license/lifx-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lifx-data-license.yml
 created: '2026-10-28'
 description: LIFX designs and manufactures smart lighting products that can be controlled via Wi‑Fi without a hub. Their platform includes an HTTP Remote Control API for developers to integrate lighting control into applications, automations, and services. The API provides endpoints for listing lights, setting states, applying effects, and managing scenes, with authentication, rate‑limit, and error handling documentation.
 image: http://www.lifx.com/cdn/shop/files/LIFX_BrandImage_T1-logo.jpg?v=1773807872
@@ -227,17 +301,17 @@ modified: '2026-10-28'
 name: LIFX
 nav: Providers
 network: true
-overview: 'LIFX publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Color API, Lights API, and Scenes API. Tagged areas include Smart Lighting, Wi‑Fi Bulbs, Home Automation, and Lighting Fixtures.
+overview: 'LIFX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Color API, Lights API, and Scenes API. Tagged areas include Smart Lighting, Wi‑Fi Bulbs, Home Automation, and Lighting Fixtures.
 
 
   The LIFX catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LIFX''s developer surface includes authentication, support, documentation, API reference, and 29 more developer resources.'
-random_paper: 3
+  LIFX''s developer surface includes authentication, support, documentation, API reference, and 35 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Lifx Rate Limits
+  name: LIFX Rate Limits
   slug: lifx-rate-limits
 rules:
 - authorship: generated
@@ -253,24 +327,41 @@ rules:
     warn: 3
   slug: lifx-rules
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.71
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 52.6
-    developer_ergonomics: 36.3
-    discoverability: 65.2
-    operational_transparency: 36.8
-  previous_composite: 43.6
+    contract_quality: 59.5
+    developer_ergonomics: 51.8
+    discoverability: 76.8
+    operational_transparency: 47.6
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,25 +377,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/lifx/lifx-2026-11-03T134859.png
 security:
 - kind: authentication
-  name: Lifx Authentication
+  name: LIFX Authentication
   slug: lifx-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Lifx Domain Security
+  name: LIFX Domain Security
   slug: lifx-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lifx Vulnerability Disclosure
+  name: LIFX Vulnerability Disclosure
   slug: lifx-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

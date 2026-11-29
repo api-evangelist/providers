@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -15,38 +16,42 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 28
-  human_in_the_loop: 28
-  name: Amazon Iot Fleetwise Agentic Access
-  operation_count: 50
+- acting_count: 32
+  human_in_the_loop: 0
+  name: Amazon IoT FleetWise Agentic Access
+  operation_count: 57
   slug: amazon-iot-fleetwise-agentic-access
-  summary_line: 50 operations · 28 acting · 28 human-in-the-loop
-api_count: 1
+  summary_line: 57 operations · 32 acting
+api_count: 3
 apis:
 - baseURL: https://iotfleetwise.amazonaws.com
   baseurl_source: declared
@@ -63,7 +68,7 @@ apis:
   description: The Iot Fleetwise State Template API from Amazon IoT FleetWise — 5 operation(s) for iot fleetwise state template.
   name: Amazon IoT FleetWise Iot Fleetwise State Template API
   slug: amazon-iot-fleetwise-state-template-api
-artifact_total: 671
+artifact_total: 689
 collections:
 - collection_type: postman
   name: 'AWS IoT FleetWise #X Amz Target=IoTAutobahnControlPlane.AssociateVehicleFleet #X Amz Target=IoTAutobahnControlPlane.AssociateVehicleFleet #X Amz Target=IoTAutobahnControlPlane.AssociateVehicleFleet API'
@@ -366,6 +371,121 @@ collections:
   name: 'AWS IoT FleetWise #X Amz Target=IoTAutobahnControlPlane.AssociateVehicleFleet #X Amz Target=IoTAutobahnControlPlane.AssociateVehicleFleet #X Amz Target=IoTAutobahnControlPlane.UpdateVehicle API'
   slug: open-amazon-iot-fleetwise-x-amz-target-iotautobahncontrolplane-updatevehicle-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/rules/amazon-iot-fleetwise-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-fleetwise-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/rules/amazon-iot-fleetwise-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-fleetwise-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/rules/amazon-iot-fleetwise-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-fleetwise-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/vocabulary/amazon-iot-fleetwise-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iot-fleetwise-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/data-model/amazon-iot-fleetwise-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iot-fleetwise-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/cli/amazon-iot-fleetwise-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iot-fleetwise-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/conventions/amazon-iot-fleetwise-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iot-fleetwise-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/iotfleetwise-availability-change.html
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/lifecycle/amazon-iot-fleetwise-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iot-fleetwise-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/errors/amazon-iot-fleetwise-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-fleetwise-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/errors/amazon-iot-fleetwise-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-fleetwise-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/conformance/amazon-iot-fleetwise-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iot-fleetwise-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/llms/amazon-iot-fleetwise-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iot-fleetwise-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/well-known/amazon-iot-fleetwise-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iot-fleetwise-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/well-known/amazon-iot-fleetwise-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iot-fleetwise-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/hosts/amazon-iot-fleetwise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iot-fleetwise-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/vendors/amazon-iot-fleetwise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iot-fleetwise-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/packages/amazon-iot-fleetwise-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iot-fleetwise-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/packages/amazon-iot-fleetwise-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iot-fleetwise-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-iot-fleetwise/plans/amazon-iot-fleetwise-plans-pricing.yml
   title: ''
@@ -482,6 +602,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-fleetwise-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/terms/amazon-iot-fleetwise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iot-fleetwise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/privacy/amazon-iot-fleetwise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-iot-fleetwise-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/eligibility/amazon-iot-fleetwise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iot-fleetwise-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-iot-fleetwise/ai-preferences/amazon-iot-fleetwise-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-iot-fleetwise-ai-preferences.yml
 created: '2026-03-16'
 description: AWS IoT FleetWise is a managed service that makes it easy for automotive manufacturers to collect, transform, and transfer vehicle data to the cloud in near-real time. It provides tools for vehicle data modeling, intelligent data collection, and cloud-based analytics.
 examples:
@@ -1013,13 +1153,61 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Iot Fleetwise Finops
+  name: Amazon IoT FleetWise Finops
   primary_unit: active vehicle
   service_category: ''
   slug: amazon-iot-fleetwise-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-iot-fleetwise.png
 json_schemas:
+- name: CreateCampaignRequest
+  property_count: 18
+  slug: amazon-iot-fleetwise-create-campaign-request
+- name: CreateStateTemplateRequest
+  property_count: 7
+  slug: amazon-iot-fleetwise-create-state-template-request
+- name: CreateStateTemplateResponse
+  property_count: 3
+  slug: amazon-iot-fleetwise-create-state-template-response
+- name: CreateVehicleRequest
+  property_count: 7
+  slug: amazon-iot-fleetwise-create-vehicle-request
+- name: GetCampaignResponse
+  property_count: 21
+  slug: amazon-iot-fleetwise-get-campaign-response
+- name: GetEncryptionConfigurationRequest
+  property_count: 0
+  slug: amazon-iot-fleetwise-get-encryption-configuration-request
+- name: GetEncryptionConfigurationResponse
+  property_count: 6
+  slug: amazon-iot-fleetwise-get-encryption-configuration-response
+- name: GetStateTemplateResponse
+  property_count: 10
+  slug: amazon-iot-fleetwise-get-state-template-response
+- name: ListStateTemplatesRequest
+  property_count: 3
+  slug: amazon-iot-fleetwise-list-state-templates-request
+- name: ListStateTemplatesResponse
+  property_count: 2
+  slug: amazon-iot-fleetwise-list-state-templates-response
+- name: ListVehiclesRequest
+  property_count: 6
+  slug: amazon-iot-fleetwise-list-vehicles-request
+- name: PutEncryptionConfigurationRequest
+  property_count: 2
+  slug: amazon-iot-fleetwise-put-encryption-configuration-request
+- name: PutEncryptionConfigurationResponse
+  property_count: 3
+  slug: amazon-iot-fleetwise-put-encryption-configuration-response
+- name: UpdateDecoderManifestRequest
+  property_count: 10
+  slug: amazon-iot-fleetwise-update-decoder-manifest-request
+- name: UpdateStateTemplateRequest
+  property_count: 6
+  slug: amazon-iot-fleetwise-update-state-template-request
+- name: UpdateVehicleRequest
+  property_count: 8
+  slug: amazon-iot-fleetwise-update-vehicle-request
 - name: Actuator
   property_count: 10
   slug: iot-fleetwise-actuator
@@ -2165,21 +2353,21 @@ modified: '2026-05-19'
 name: Amazon IoT FleetWise
 nav: Providers
 network: true
-overview: 'Amazon IoT FleetWise publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AWS IoT FleetWise API, Iot Fleetwise Operations API, and Iot Fleetwise State Template API. Tagged areas include Automotive, Amazon Web Services, Connected Vehicles, IoT, and Telematics.
+overview: 'Amazon IoT FleetWise is listed with 3 APIs on the [APIs.io](https://apis.io/) network: AWS IoT FleetWise API, Iot Fleetwise Operations API, and Iot Fleetwise State Template API. Tagged areas include Automotive, Amazon Web Services, Connected Vehicles, IoT, and Telematics.
 
 
-  The Amazon IoT FleetWise catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IoT FleetWise catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT FleetWise''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon IoT FleetWise''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 47 more developer resources.'
 plans:
-- name: Amazon Iot Fleetwise Plans Pricing
+- name: Amazon IoT FleetWise Plans Pricing
   plan_count: 4
   slug: amazon-iot-fleetwise-plans-pricing
-random_paper: 20
+random_paper: 8
 rate_limits:
-- limit_count: 5
-  name: Amazon Iot Fleetwise Rate Limits
+- limit_count: 18
+  name: Amazon IoT FleetWise Rate Limits
   slug: amazon-iot-fleetwise-rate-limits
 rules:
 - authorship: generated
@@ -2194,6 +2382,18 @@ rules:
     warn: 3
   slug: amazon-iot-fleetwise-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Amazon IoT FleetWise API Rules
+  rule_count: 66
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-iot-fleetwise-rules
+- authorship: generated
   effective_rule_count: 60
   extends:
   - spectral:oas
@@ -2206,39 +2406,59 @@ rules:
     warn: 9
   slug: amazon-iot-fleetwise-spectral-rules
 score:
-  band: strong
-  composite: 62.0
+  band: exemplar
+  composite: 77.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.78
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 45
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 62.5
-    developer_ergonomics: 61.4
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 61.2
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 79.8
+    developer_ergonomics: 77.5
+    discoverability: 91.1
+    operational_transparency: 64.3
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 3
+      marker_coverage: 75.0
+      total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2246,21 +2466,25 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iot-fleetwise/amazon-iot-fleetwise-2026-06-20T171710.png
 security:
 - kind: authentication
-  name: Amazon Iot Fleetwise Authentication
+  name: Amazon IoT FleetWise Authentication
   slug: amazon-iot-fleetwise-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iot Fleetwise Domain Security
+  name: Amazon IoT FleetWise Domain Security
   slug: amazon-iot-fleetwise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iot Fleetwise Vulnerability Disclosure
+  name: Amazon IoT FleetWise Vulnerability Disclosure
   slug: amazon-iot-fleetwise-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iot Fleetwise Trust Center
+  name: Amazon IoT FleetWise Trust Center
   slug: amazon-iot-fleetwise-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 1
+skills:
+- name: onboard-vehicle-to-fleet
+  slug: amazon-iot-fleetwise-onboard-vehicle
 slug: amazon-iot-fleetwise
 tags:
 - Automotive

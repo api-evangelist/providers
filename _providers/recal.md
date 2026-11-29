@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -85,7 +89,7 @@ apis:
   description: Routes for the Users
   name: Recal Users API
   slug: recal-users-api
-artifact_total: 23
+artifact_total: 29
 asyncapis:
 - description: ''
   name: Recal Webhooks
@@ -208,10 +212,28 @@ common:
   title: ''
   type: Website
   url: https://recal.dev/
+- group: commercial
+  href: https://artifacts.apis.io/recal/terms/recal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/recal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/recal/privacy/recal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/recal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/recal/eligibility/recal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/recal-eligibility.yml
 created: '2026-10-18'
 description: Recal provides a unified Calendar & Scheduling Integration API and SDK that lets developers connect to Google Calendar, Microsoft Outlook, and other calendar services through a single API, eliminating provider‑specific code. The platform offers REST endpoints, SDKs, and a developer dashboard for managing integrations, OAuth flows, and scheduling features.
 image: https://framerusercontent.com/images/z5OtQokcjGqQ9XkYSVX3HxjSLg.png
 json_schemas:
+- name: AuthConnection
+  property_count: 8
+  slug: recal-auth-connection
 - name: CreateEvent
   property_count: 10
   slug: recal-create-event
@@ -221,9 +243,24 @@ json_schemas:
 - name: Event
   property_count: 10
   slug: recal-event
+- name: FailedCalendar
+  property_count: 4
+  slug: recal-failed-calendar
+- name: FailedFreeBusyUser
+  property_count: 4
+  slug: recal-failed-free-busy-user
+- name: FreeBusyFailureReason
+  property_count: 0
+  slug: recal-free-busy-failure-reason
 - name: MetaEvent
   property_count: 8
   slug: recal-meta-event
+- name: Organization
+  property_count: 4
+  slug: recal-organization
+- name: TimeRange
+  property_count: 2
+  slug: recal-time-range
 - name: UpdateEvent
   property_count: 10
   slug: recal-update-event
@@ -240,14 +277,14 @@ modified: '2026-10-18'
 name: Recal
 nav: Providers
 network: true
-overview: 'Recal publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Organization API, Organization Scheduling API, Organizations Calendar API, and 4 more. Tagged areas include Calendar API, Scheduling, SDK, Multi-Tenant, and Recruiting.
+overview: 'Recal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Organization API, Organization Scheduling API, Organizations Calendar API, and 4 more. Tagged areas include Calendar API, Scheduling, SDK, Multi-Tenant, and Recruiting.
 
 
   The Recal catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Recal''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 20 more developer resources.'
-random_paper: 15
+  Recal''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 23 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -263,23 +300,40 @@ rules:
   slug: recal-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.15
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 75.8
-    developer_ergonomics: 36.3
+    contract_quality: 77.6
+    developer_ergonomics: 51.8
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 46.6
+    operational_transparency: 21.4
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,10 +349,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

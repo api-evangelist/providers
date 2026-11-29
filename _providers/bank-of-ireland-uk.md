@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,28 +21,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Bank Of Ireland Uk Agentic Access
+  name: Bank of Ireland (UK) Agentic Access
   operation_count: 86
   slug: bank-of-ireland-uk-agentic-access
   summary_line: 86 operations · 20 acting
@@ -376,6 +379,11 @@ common:
   title: ''
   type: License
   url: https://www.openbanking.org.uk/open-licence
+- group: other
+  href: https://artifacts.apis.io/bank-of-ireland-uk/privacy/bank-of-ireland-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bank-of-ireland-uk-privacy-policy.yml
 created: '2026-07-23'
 description: Bank of Ireland (UK) plc is the UK banking arm of Bank of Ireland Group plc, Ireland's oldest bank, founded in 1783 and headquartered in Dublin with a listing on Euronext Dublin and the London Stock Exchange. In the United Kingdom it is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the PRA, and as one of the nine CMA-mandated banks (the CMA9) it participates fully in the UK Open Banking programme under PSD2. Bank of Ireland (UK) and Bank of Ireland (ROI) are separate legal entities on the Open Banking Directory and TPPs must onboard to each separately. The bank publishes a public, unauthenticated Open Data API (ATMs, branches, personal and business current accounts, unsecured SME loans and commercial credit cards) conformant to the OBIE Open Data Standard, alongside the OBIE Read/Write API family - Account & Transaction Information (AIS), Payment Initiation (PIS) and Confirmation of Funds (CBPII) - secured with FAPI-grade
   OAuth2/OIDC, PSD2 strong customer authentication and mutual-TLS client authentication using OBIE/eIDAS certificates, onboarded through the Bank of Ireland Developer Hub with a sandbox for testing.
@@ -385,14 +393,14 @@ modified: '2026-10-06'
 name: Bank of Ireland (UK)
 nav: Providers
 network: true
-overview: 'Bank of Ireland (UK) publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 32 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Bank of Ireland (UK) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account Access Consents API, Accounts API, ATM API, and 32 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Bank of Ireland (UK) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bank of Ireland (UK)''s developer surface includes engineering blog, authentication, getting-started guide, developer portal, documentation, support, and 26 more developer resources.'
-random_paper: 15
+  Bank of Ireland (UK)''s developer surface includes engineering blog, authentication, getting-started guide, developer portal, documentation, support, and 27 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -407,15 +415,32 @@ rules:
     warn: 7
   slug: bank-of-ireland-uk-rules
 scopes:
-- name: Bank Of Ireland Uk Scopes
+- name: Bank of Ireland (UK) Scopes
   scope_count: 4
   slug: bank-of-ireland-uk-scopes
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 20.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -423,12 +448,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 31.8
-    contract_quality: 46.9
+    contract_quality: 53.3
     developer_ergonomics: 28.0
     discoverability: 78.6
-    operational_transparency: 23.7
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -438,7 +463,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.7
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -458,9 +483,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 44.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -468,11 +493,11 @@ score:
 screenshot: https://apis.io/screenshots/bank-of-ireland-uk/bank-of-ireland-uk-2026-07-25T202335.png
 security:
 - kind: authentication
-  name: Bank Of Ireland Uk Authentication
+  name: Bank of Ireland (UK) Authentication
   slug: bank-of-ireland-uk-authentication
   summary_line: oauth2/openIdConnect/mutualTLS · 4 schemes
 - kind: domain-security
-  name: Bank Of Ireland Uk Domain Security
+  name: Bank of Ireland (UK) Domain Security
   slug: bank-of-ireland-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

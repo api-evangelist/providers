@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 138
-  human_in_the_loop: 2
+  human_in_the_loop: 1
   name: Onshape Agentic Access
   operation_count: 302
   slug: onshape-agentic-access
-  summary_line: 302 operations · 138 acting · 2 human-in-the-loop
+  summary_line: 302 operations · 138 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://cad.onshape.com/api/v16
@@ -225,6 +229,7 @@ apis:
   slug: onshape-translation-api
 - baseURL: https://cad.onshape.com/api/v16
   baseurl_source: declared
+  conformant_ops: 0
   description: Access user information.
   name: Onshape User API
   slug: onshape-user-api
@@ -255,6 +260,7 @@ apis:
   slug: onshape-api-application-api
 - baseURL: https://cad.onshape.com/api/v16
   baseurl_source: declared
+  conformant_ops: 0
   description: Get the OpenAPI specification for the Onshape API.
   name: Onshape Open API
   slug: onshape-open-api-api
@@ -566,6 +572,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.onshape.com/en/legal/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/onshape/terms/onshape-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onshape-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onshape/compliance/onshape-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onshape-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onshape/eligibility/onshape-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onshape-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/onshape/ai-preferences/onshape-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/onshape-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/onshape/data-license/onshape-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onshape-data-license.yml
 created: '2026-07-17'
 description: Onshape is a cloud-native computer-aided design (CAD) and product data management (PDM) platform, part of PTC, that runs entirely in a web browser with real-time collaboration, versioning, and configurations. Its public REST API (OpenAPI 3.0.1, base https://cad.onshape.com/api/v16) exposes documents, workspaces, versions and microversions, Part Studios, parts, assemblies, drawings, metadata, translations (CAD import/export), release management, and webhooks. Authentication is via OAuth 2.0 or HMAC-signed API keys, with offset/limit pagination and per-endpoint plus annual API call limits. Onshape was surfaced as an a16z portfolio company and enriched with its real developer surface by the API Evangelist pipeline.
 finops:
@@ -582,13 +613,13 @@ modified: '2026-07-20'
 name: Onshape
 nav: Providers
 network: true
-overview: 'Onshape publishes 42 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alias API, AppAssociativeData API, and 39 more. Tagged areas include Company, CAD, PLM, Product Data Management, and Engineering.
+overview: 'Onshape publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 42 APIs, including Account API, Alias API, AppAssociativeData API, and 39 more. Tagged areas include Company, CAD, PLM, Product Data Management, and Engineering.
 
 
   The Onshape catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Onshape''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
+  Onshape''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 35 more developer resources.'
 plans:
 - name: Onshape Plans Pricing
   plan_count: 4
@@ -596,7 +627,7 @@ plans:
 - name: Onshape Price Estimates
   plan_count: 0
   slug: onshape-price-estimates
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Onshape Rate Limits
@@ -621,9 +652,26 @@ scopes:
   summary_line: 24 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.0
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.76
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -631,13 +679,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 55.6
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 63.0
+    operational_transparency: 50.0
+  previous_composite: 62.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -654,8 +702,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

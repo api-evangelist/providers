@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 73.8
-  scored_at: '2026-11-06'
+  score: 78.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hosted, first-class MCP server over HTTP with OAuth auth (interactive auto-registration or client_credentials for M2M). Ships MCP tools (query insights, context, customers, themes, competitors) and a '
@@ -86,6 +90,7 @@ apis:
   slug: closedloop-integrations-api
 - baseURL: https://api.closedloop.sh/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Service metadata.
   name: ClosedLoop AI Meta API
   slug: closedloop-meta-api
@@ -275,12 +280,42 @@ common:
   title: ''
   type: Contact
   url: mailto:hello@closedloop.sh
+- group: commercial
+  href: https://artifacts.apis.io/closedloop/terms/closedloop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/closedloop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/closedloop/privacy/closedloop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/closedloop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/closedloop/compliance/closedloop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/closedloop-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/closedloop/eligibility/closedloop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/closedloop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/closedloop/ai-preferences/closedloop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/closedloop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/closedloop/data-license/closedloop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/closedloop-data-license.yml
 created: '2026-08-30'
 description: Product-intelligence platform that turns customer conversations and feedback (Gong, Fireflies, Slack, Zendesk, Intercom, Salesforce, HubSpot, surveys, product usage; 40+ integrations) into structured, source-traceable product insights, themes, buildable features, and prioritized roadmap decisions. Exposes a read-only /v1 REST API, a hosted MCP server, an llms.txt index, and published Claude Code skills.
 finops:
 - has_sources: true
   method: derived
-  name: Closedloop Finops
+  name: ClosedLoop AI Finops
   primary_unit: ''
   service_category: ''
   slug: closedloop-finops
@@ -298,21 +333,21 @@ modified: '2026-08-30'
 name: ClosedLoop AI
 nav: Providers
 network: true
-overview: 'ClosedLoop AI publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Competitors API, Context API, and 10 more. Tagged areas include Product Intelligence, Customer Feedback, Voice of Customer, Product Management, and AI Agents.
+overview: 'ClosedLoop AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Analytics API, Competitors API, Context API, and 10 more. Tagged areas include Product Intelligence, Customer Feedback, Voice of Customer, Product Management, and AI Agents.
 
 
   The ClosedLoop AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ClosedLoop AI''s developer surface includes documentation, API reference, quickstart, pricing, engineering blog, signup flow, support, and 29 more developer resources.'
+  ClosedLoop AI''s developer surface includes documentation, API reference, quickstart, pricing, engineering blog, signup flow, support, and 35 more developer resources.'
 plans:
-- name: Closedloop Plans Pricing
+- name: ClosedLoop AI Plans Pricing
   plan_count: 1
   slug: closedloop-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 2
-  name: Closedloop Rate Limits
+  name: ClosedLoop AI Rate Limits
   slug: closedloop-rate-limits
 rules:
 - authorship: generated
@@ -328,34 +363,45 @@ rules:
     warn: 8
   slug: closedloop-rules
 scopes:
-- name: Closedloop Scopes
+- name: ClosedLoop AI Scopes
   scope_count: 2
   slug: closedloop-scopes
   summary_line: 2 scopes
 score:
   band: strong
-  composite: 63.9
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 58.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.63
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 57.5
     catalog_earned_first_party: 16.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 65.6
+    contract_quality: 67.4
     developer_ergonomics: 67.5
     discoverability: 75.0
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.6
+  previous_composite: 61.6
   provenance:
     conformance: first-party
     contracts:
@@ -370,9 +416,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -381,15 +427,15 @@ score:
 screenshot: https://apis.io/screenshots/closedloop/closedloop-2026-09-02T145114.png
 security:
 - kind: authentication
-  name: Closedloop Authentication
+  name: ClosedLoop AI Authentication
   slug: closedloop-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Closedloop Domain Security
+  name: ClosedLoop AI Domain Security
   slug: closedloop-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Closedloop Trust Center
+  name: ClosedLoop AI Trust Center
   slug: closedloop-trust-center
   summary_line: SOC 2 Type II, ISO 27001, PCI DSS, HIPAA, FedRAMP
 skill_count: 4

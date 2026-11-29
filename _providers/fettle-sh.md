@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 48.4
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public REST API for Fettle uptime monitoring service
@@ -50,7 +54,7 @@ apis:
 - description: 'fettle.sh Api API: 136 operations.'
   name: fettle.sh Api API
   slug: fettle-sh-api-api
-artifact_total: 18
+artifact_total: 19
 asyncapis:
 - description: ''
   name: Fettle Sh Webhooks
@@ -191,8 +195,31 @@ common:
   title: ''
   type: APIReference
   url: https://api.fettle.sh/public-api/docs
+- group: commercial
+  href: https://artifacts.apis.io/fettle-sh/terms/fettle-sh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fettle-sh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fettle-sh/privacy/fettle-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fettle-sh-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fettle-sh/eligibility/fettle-sh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fettle-sh-eligibility.yml
 created: '2026-10-30'
 description: Fettle provides hosted uptime monitoring services tailored for developers and their AI agents. It offers HTTP, TCP, ping, DNS, SSL checks across multiple regions, along with cron job heartbeats. The platform includes a public REST API and an MCP server on every plan, enabling integration and automation for monitoring tasks. Paid plans start at $9/month, with a free tier available.
+finops:
+- has_sources: true
+  method: derived
+  name: fettle-sh Finops
+  primary_unit: seat
+  service_category: ''
+  slug: fettle-sh-finops
+  template: false
 image: https://fettle.sh/og/home?v=sha-0cd041cbeb92
 json_schemas:
 - name: HeartbeatRead
@@ -223,21 +250,21 @@ modified: '2026-10-30'
 name: fettle-sh
 nav: Providers
 network: true
-overview: 'fettle-sh publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including fettle.sh Api API, and 1 more. Tagged areas include Monitoring, Uptime, Developers, and AI Agents.
+overview: 'fettle-sh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including fettle.sh Api API, and 1 more. Tagged areas include Monitoring, Uptime, Developers, and AI Agents.
 
 
   The fettle-sh catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  fettle-sh''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, API reference, and 23 more developer resources.'
+  fettle-sh''s developer surface includes authentication, getting-started guide, documentation, pricing, engineering blog, API reference, and 26 more developer resources.'
 plans:
-- name: Fettle Sh Plans Pricing
+- name: fettle-sh Plans Pricing
   plan_count: 5
   slug: fettle-sh-plans-pricing
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Fettle Sh Rate Limits
+  name: fettle-sh Rate Limits
   slug: fettle-sh-rate-limits
 rules:
 - authorship: generated
@@ -253,29 +280,46 @@ rules:
     warn: 4
   slug: fettle-sh-rules
 scopes:
-- name: Fettle Sh Scopes
+- name: fettle-sh Scopes
   scope_count: 2
   slug: fettle-sh-scopes
   summary_line: 2 scopes
 score:
-  band: developing
-  composite: 52.1
+  band: strong
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.53
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 76.8
+    artifact_dirs: 40
+    catalog_earned: 79.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 38.3
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 34.5
-    discoverability: 48.2
-    operational_transparency: 57.9
-  previous_composite: 62.2
+    contract_quality: 68.5
+    developer_ergonomics: 50.0
+    discoverability: 66.1
+    operational_transparency: 64.3
+  previous_composite: 62.3
   provenance:
     conformance: derived
     contracts:
@@ -290,26 +334,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/fettle-sh/fettle-sh-2026-11-03T131943.png
 security:
 - kind: authentication
-  name: Fettle Sh Authentication
+  name: fettle-sh Authentication
   slug: fettle-sh-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Fettle Sh Domain Security
+  name: fettle-sh Domain Security
   slug: fettle-sh-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Fettle Sh Vulnerability Disclosure
+  name: fettle-sh Vulnerability Disclosure
   slug: fettle-sh-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

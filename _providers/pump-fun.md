@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The deployed Solana program that implements Pump.fun's token factory and bonding-curve market. Integrators interact directly via Solana RPC and Anchor-style instructions to create tokens, buy and sell
@@ -106,7 +110,7 @@ description: Pump.fun is a Solana-based memecoin launchpad and livestreaming pla
 finops:
 - has_sources: false
   method: generated
-  name: Pump Fun Finops
+  name: Pump.fun Finops
   primary_unit: ''
   service_category: API
   slug: pump-fun-finops
@@ -122,17 +126,33 @@ overview: 'Pump.fun is listed with 2 APIs on the [APIs.io](https://apis.io/) net
 
   Pump.fun''s developer surface includes engineering blog and 11 more developer resources.'
 plans:
-- name: Pump Fun Plans Pricing
+- name: Pump.fun Plans Pricing
   plan_count: 1
   slug: pump-fun-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Pump Fun Rate Limits
+  name: Pump.fun Rate Limits
   slug: pump-fun-rate-limits
 score:
   band: minimal
-  composite: 8.5
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    - against: base
+      contribution: -0.95
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    base: 9.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.07
   coverage:
     artifact_dirs: 7
     catalog_earned: 36.0
@@ -142,24 +162,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 8.5
+  previous_composite: 8.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -168,11 +189,11 @@ score:
 screenshot: https://apis.io/screenshots/pump-fun/pump-fun-2026-06-20T192311.png
 security:
 - kind: domain-security
-  name: Pump Fun Domain Security
+  name: Pump.fun Domain Security
   slug: pump-fun-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Pump Fun Vulnerability Disclosure
+  name: Pump.fun Vulnerability Disclosure
   slug: pump-fun-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: pump-fun

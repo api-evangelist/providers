@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/blue-fever-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/blue-fever/terms/blue-fever-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blue-fever-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blue-fever/privacy/blue-fever-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blue-fever-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blue-fever/eligibility/blue-fever-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blue-fever-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/blue-fever/data-license/blue-fever-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blue-fever-data-license.yml
 created: '2026-07-17'
 description: Blue Fever is a social and mental-health app for young people that pairs a judgment-free peer community with "Blue," an AI emotional-support companion, under the tagline "A place to feel seen, not be seen." Users share thoughts, moods, and creative expression and receive support from both community members and the AI companion, alongside curated wellness resources and crisis support. The app is available on iOS and Android, has been featured as an Apple App of the Day, and carries a 4.6 App Store rating. The company was surfaced as a Techstars portfolio company and added to the API Evangelist network; it is a consumer application with no public developer API, SDK, or documentation surface at this time.
 image: https://images.squarespace-cdn.com/content/v1/5ec2d07f2c4cbc5165c94ceb/1622167439393-6SIUT445PWZY4T1JTI91/logo-blue.png?format=1500w
@@ -80,13 +104,24 @@ network: true
 overview: 'Blue Fever is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mental Health, Social, Wellness, and Artificial Intelligence.
 
 
-  Blue Fever''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 21
+  Blue Fever''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 17
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.27
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +129,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

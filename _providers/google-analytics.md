@@ -28,231 +28,112 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: false
-    pagination_ratio: paginated
+    onboarding_descriptor: false
+    openapi_examples: documented
+    operation_distinctiveness: distinct
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 229
+- acting_count: 40
   human_in_the_loop: 0
   name: Google Analytics Agentic Access
-  operation_count: 374
+  operation_count: 66
   slug: google-analytics-agentic-access
-  summary_line: 374 operations · 229 acting
-api_count: 6
+  summary_line: 66 operations · 40 acting
+api_count: 4
 apis:
+- description: Google's remote MCP server for the Google Analytics Data API, exposing run_report, get_metadata, run_realtime_report and check_compatibility tools over JSON-RPC; tool calls require Google OAuth.
+  name: Google Analytics Data API MCP Server
+  slug: google-analytics-data-mcp-server
 - baseURL: https://analyticsadmin.googleapis.com
   baseurl_source: declared
-  description: The accounts API from Google Analytics — 3 operation(s) for accounts.
+  description: The Accounts API from Google Analytics — 6 operation(s) for accounts.
   name: Google Analytics Accounts API
   phrasing_intents:
+  - id: analyticsadmin.accounts.patch
+    intent: Update an Analytics account (v1beta)
+    question: Can I change an account's display name with the v1beta Admin API?
+  - id: analyticsadmin.accounts.get
+    intent: Look up one Analytics account (v1beta)
+    question: Where do I get a single account's details from the v1beta Admin API?
+  - id: analyticsadmin.accounts.delete
+    intent: Trash an Analytics account (v1beta)
+    question: Is deleting an account with the v1beta Admin API permanent or can I restore it from the Trash Can?
   - id: analyticsadmin.accounts.list
     intent: List accessible Analytics accounts (v1beta)
     question: Which Google Analytics accounts can I reach through the v1beta Admin API accounts list?
+  - id: analyticsadmin.accounts.searchChangeHistoryEvents
+    intent: Search account change history by account ID (v1beta)
+    question: What was changed in my account last week, searching v1beta change history by numeric account ID?
+  - id: analyticsadmin.accounts.runAccessReport
+    intent: Run an account data access report (v1beta)
+    question: Can I audit which users pulled reporting data from my account using the v1beta access report?
   - id: analyticsadmin.accounts.provisionAccountTicket
     intent: Request an account-creation ticket (v1beta)
     question: What does the v1beta provisionAccountTicket call give me when setting up a new Analytics account?
-  - id: analyticsadmin.accounts.searchChangeHistoryEvents
-    intent: Search account change history by resource name
-    question: Who changed settings in my Analytics account, looked up by its accounts/ resource name?
-  - id: accounts_delete
-    intent: Trash an Analytics account (v1alpha)
-    question: Can a trashed Analytics account be restored after I delete it through v1alpha?
-  - id: accounts_get
-    intent: Look up one Analytics account (v1alpha)
-    question: How do I fetch a single Analytics account's details with the v1alpha Admin API?
-  - id: accounts_patch
-    intent: Update an Analytics account (v1alpha)
-    question: Can I rename an Analytics account using the v1alpha Admin API?
-  - id: accounts_getDataSharingSettings
-    intent: Get an account's data sharing settings (v1alpha)
-    question: What data sharing options are turned on for my Analytics account, per the v1alpha API?
-  - id: accounts_list
-    intent: List accessible Analytics accounts (v1alpha)
-    question: Which Analytics accounts does the v1alpha Admin API return for my login?
-  phrasing_ops: 26
+  - id: analyticsadmin.accounts.getDataSharingSettings
+    intent: Get an account's data sharing settings (v1beta)
+    question: Is my Analytics account sharing data with Google, per the v1beta data sharing settings?
+  phrasing_ops: 8
   slug: google-analytics-accounts-api
 - baseURL: https://analyticsadmin.googleapis.com
   baseurl_source: declared
-  description: The accountSummaries API from Google Analytics — 1 operation(s) for accountsummaries.
+  description: The AccountSummaries API from Google Analytics — 1 operation(s) for accountsummaries.
   name: Google Analytics Account Summaries API
   phrasing_intents:
   - id: analyticsadmin.accountSummaries.list
     intent: List account summaries (v1beta)
     question: What's the quickest way to see all my Analytics accounts and their properties with the v1beta API?
-  - id: accountSummaries_list
-    intent: List account summaries (v1alpha)
-    question: Which accounts and properties do I have access to, according to the v1alpha account summaries?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: google-analytics-accountsummaries-api
-- baseURL: https://analytics.googleapis.com/analytics/v3
-  baseurl_source: declared
-  description: The data API from Google Analytics — 3 operation(s) for data.
-  name: Google Analytics Data API
-  phrasing_intents:
-  - id: analytics.data.ga.get
-    intent: Query Universal Analytics report data for a view
-    question: How do I pull sessions and pageviews for a Universal Analytics view over a date range?
-  - id: analytics.data.mcf.get
-    intent: Query Multi-Channel Funnels data for a view
-    question: Which channels assisted conversions for my view, using Multi-Channel Funnels data?
-  - id: analytics.data.realtime.get
-    intent: Get real-time data for a view
-    question: How many active users are on my site right now?
-  phrasing_ops: 3
-  slug: google-analytics-data-api
-- baseURL: https://www.google-analytics.com/mp
-  baseurl_source: declared
-  description: The Events API from Google Analytics — 1 operation(s) for events.
-  name: Google Analytics Events API
-  phrasing_intents:
-  - id: collectEvents
-    intent: Send events to Google Analytics
-    question: How do I send server-side events into Google Analytics with the Measurement Protocol?
-  phrasing_ops: 1
-  slug: google-analytics-events-api
-- baseURL: https://analytics.googleapis.com/analytics/v3
-  baseurl_source: declared
-  description: The management API from Google Analytics — 36 operation(s) for management.
-  name: Google Analytics Management API
-  phrasing_intents:
-  - id: analytics.management.accountSummaries.list
-    intent: Browse the account, property and view tree
-    question: How can I see every Google Analytics account, property and view I can access in one lightweight tree?
-  - id: analytics.management.accounts.list
-    intent: List the Analytics accounts I can access
-    question: Which Google Analytics accounts does my login have access to?
-  - id: analytics.management.accountUserLinks.list
-    intent: List users with access to an account
-    question: Who has user access at the account level in my Analytics account?
-  - id: analytics.management.accountUserLinks.insert
-    intent: Grant a user access to an account
-    question: How do I add a new user to an entire Analytics account?
-  - id: analytics.management.accountUserLinks.delete
-    intent: Remove a user from an account
-    question: How do I revoke a person's access to an entire Analytics account?
-  - id: analytics.management.accountUserLinks.update
-    intent: Change a user's account-level permissions
-    question: Can I change what an existing user is allowed to do on an Analytics account?
-  - id: analytics.management.filters.list
-    intent: List an account's view filters
-    question: What filters have been defined on my Analytics account?
-  - id: analytics.management.filters.insert
-    intent: Create a filter for an account
-    question: How do I create a filter that excludes internal traffic in Analytics?
-  phrasing_ops: 81
-  slug: google-analytics-management-api
-- baseURL: https://analytics.googleapis.com/analytics/v3
-  baseurl_source: declared
-  description: The metadata API from Google Analytics — 1 operation(s) for metadata.
-  name: Google Analytics Metadata API
-  phrasing_intents:
-  - id: analytics.metadata.columns.list
-    intent: List available report dimensions and metrics
-    question: Which dimensions and metrics can I use in Core Reporting queries?
-  phrasing_ops: 1
-  slug: google-analytics-metadata-api
 - baseURL: https://analyticsadmin.googleapis.com
   baseurl_source: declared
-  description: The properties API from Google Analytics — 20 operation(s) for properties.
+  description: The Properties API from Google Analytics — 33 operation(s) for properties.
   name: Google Analytics Properties API
   phrasing_intents:
-  - id: analyticsadmin.properties.list
-    intent: List GA4 properties under an account
-    question: Which GA4 properties sit under my Google Analytics account?
   - id: analyticsadmin.properties.create
     intent: Create a GA4 property
     question: Can I spin up a new GA4 property through the API instead of the Analytics UI?
-  - id: analyticsadmin.properties.runAccessReport
-    intent: Report who read GA4 reporting data
-    question: Who on my team has been reading Google Analytics reports, and when?
-  - id: analyticsadmin.properties.googleAdsLinks.delete
-    intent: Remove a Google Ads link by resource name
-    question: Can I unlink a Google Ads account from a GA4 property using the link's resource name?
-  - id: analyticsadmin.properties.dataStreams.measurementProtocolSecrets.get
-    intent: Look up one Measurement Protocol secret
-    question: Can I fetch a single Measurement Protocol secret by its full resource name?
-  - id: analyticsadmin.properties.googleAdsLinks.patch
-    intent: Update a Google Ads link by resource name
-    question: Can I turn ads personalization on or off for an existing Google Ads link?
-  - id: analyticsadmin.properties.customMetrics.archive
-    intent: Archive a custom metric by resource name
-    question: Can I retire a custom metric I no longer need from a GA4 property?
-  - id: analyticsadmin.properties.conversionEvents.list
-    intent: List conversion events on a GA4 property
-    question: Which events are marked as conversions on my GA4 property?
-  phrasing_ops: 249
+  - id: analyticsadmin.properties.list
+    intent: List GA4 properties under an account
+    question: Which GA4 properties sit under my Google Analytics account?
+  - id: analyticsadmin.properties.acknowledgeUserDataCollection
+    intent: Accept data collection terms (v1beta)
+    question: In the beta admin API, which call records that I accepted user data collection for a property ID?
+  - id: analyticsadmin.properties.get
+    intent: Get one property (v1beta)
+    question: With the beta admin API, what currency and industry does a property ID use?
+  - id: analyticsadmin.properties.patch
+    intent: Update a property (v1beta)
+    question: Using the beta admin API, can I change a property's reporting currency?
+  - id: analyticsadmin.properties.delete
+    intent: Trash a property (v1beta)
+    question: When the beta admin API trashes a property, how do I get it back?
+  - id: analyticsadmin.properties.updateDataRetentionSettings
+    intent: Change data retention settings (v1beta)
+    question: Using v1beta, can I shorten how long a property keeps user-level data?
+  - id: analyticsadmin.properties.getDataRetentionSettings
+    intent: View data retention settings (v1beta)
+    question: In the beta admin API, what user and event retention periods apply to a property?
+  phrasing_ops: 57
   slug: google-analytics-properties-api
-- baseURL: https://analytics.googleapis.com/analytics/v3
-  baseurl_source: declared
-  description: The provisioning API from Google Analytics — 2 operation(s) for provisioning.
-  name: Google Analytics Provisioning API
-  phrasing_intents:
-  - id: analytics.provisioning.createAccountTicket
-    intent: Create an account ticket for a new user
-    question: How do I send a new customer through the Terms of Service flow to create an Analytics account?
-  - id: analytics.provisioning.createAccountTree
-    intent: Provision an account, property and view together
-    question: Can I set up an Analytics account, web property and view in one step for a website?
-  phrasing_ops: 2
-  slug: google-analytics-provisioning-api
-- baseURL: https://analyticsreporting.googleapis.com
-  baseurl_source: declared
-  description: The reports API from Google Analytics — 1 operation(s) for reports.
-  name: Google Analytics Reports API
-  phrasing_intents:
-  - id: analyticsreporting.reports.batchGet
-    intent: Run a batch of Reporting API v4 reports
-    question: How do I run several Analytics reports in one Reporting API v4 request?
-  phrasing_ops: 1
-  slug: google-analytics-reports-api
-- baseURL: https://www.googleapis.com/analytics/v3
-  baseurl_source: declared
-  description: The userDeletion API from Google Analytics — 1 operation(s) for userdeletion.
-  name: Google Analytics User Deletion API
-  phrasing_intents:
-  - id: analytics.userDeletion.userDeletionRequest.upsert
-    intent: Request deletion of a user's data
-    question: How do I delete a specific user's data from Google Analytics for a privacy request?
-  phrasing_ops: 1
-  slug: google-analytics-userdeletion-api
-- baseURL: https://www.google-analytics.com/debug/mp
-  baseurl_source: declared
-  description: The Validation API from Google Analytics — 1 operation(s) for validation.
-  name: Google Analytics Validation API
-  phrasing_intents:
-  - id: validateEvents
-    intent: Validate events without recording them
-    question: Can I test my Measurement Protocol payload without the events showing up in reports?
-  phrasing_ops: 1
-  slug: google-analytics-validation-api
-- description: Google's remote MCP server for the Google Analytics Data API, exposing run_report, get_metadata, run_realtime_report and check_compatibility tools over JSON-RPC; tool calls require Google OAuth.
-  name: Google Analytics Data API MCP Server
-  slug: google-analytics-data-mcp-server
-- baseURL: https://analyticsreporting.googleapis.com/
-  baseurl_source: declared
-  description: The User Activity API from Google Analytics — 1 operation(s) for user activity.
-  name: Google Analytics User Activity API
-  phrasing_intents:
-  - id: analyticsreporting.userActivity.search
-    intent: Look up one user's activity history
-    question: Can I see everything a single visitor did on my site, session by session?
-  phrasing_ops: 1
-  slug: google-analytics-user-activity-api
 arazzos:
 - description: List accessible accounts, then search the change history of the chosen account.
   name: Google Analytics Account Change History Audit
@@ -290,11 +171,14 @@ arazzos:
 - description: Confirm an audience export is active, then page through the users it contains.
   name: Google Analytics Query Audience Export Users
   slug: google-analytics-query-audience-export-users-workflow
-artifact_total: 493
+artifact_total: 486
 asyncapis:
 - description: ''
   name: Google Analytics 4 Webhooks
   slug: google-analytics-4-webhooks
+- description: ''
+  name: Google Analytics Webhooks
+  slug: google-analytics-webhooks
 collections:
 - collection_type: postman
   name: Google Analytics Admin accounts API
@@ -387,6 +271,42 @@ collections:
   name: Google Analytics Admin accounts Validation API
   slug: open-google-analytics-validation-api
 common:
+- group: auth
+  href: https://artifacts.apis.io/google-analytics/security/google-analytics-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/google-analytics-trust-center.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://support.google.com/analytics/answer/6004245
+- group: design
+  href: https://artifacts.apis.io/google-analytics/asyncapi/google-analytics-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/google-analytics-webhooks.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart-client-libraries
+- group: start
+  title: ''
+  type: SignUp
+  url: https://analytics.google.com/analytics/web/provision/
+- group: operate
+  title: ''
+  type: Community
+  url: https://developers.google.com/analytics/community
+- group: other
+  href: https://artifacts.apis.io/google-analytics/privacy/google-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-analytics/compliance/google-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/google-analytics-compliance.yml
 - group: design
   href: https://artifacts.apis.io/google-analytics/rules/google-analytics-spectral-rules.yml
   title: ''
@@ -850,6 +770,16 @@ common:
   title: ''
   type: Overlay
   url: overlays/google-analytics-validation-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/google-analytics/terms/google-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-analytics/eligibility/google-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-analytics-eligibility.yml
 created: '2024-01-01'
 description: Google Analytics provides data and insights about website and app usage, enabling businesses to understand their audience and optimize their digital properties through customer-centric measurement, machine learning insights, and cross-platform attribution.
 examples:
@@ -1978,18 +1908,18 @@ modified: '2026-08-13'
 name: Google Analytics
 nav: Providers
 network: true
-overview: 'Google Analytics publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Account Summaries API, Data API, and 10 more. Tagged areas include Analytics, Data, Google, Metrics, and Reporting.
+overview: 'Google Analytics publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Account Summaries API, Properties API, and 1 more. Tagged areas include Analytics, Data, Google, Metrics, and Reporting.
 
 
-  The Google Analytics catalog on APIs.io includes 1 event-driven AsyncAPI specification, 5 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The Google Analytics catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 5 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Google Analytics'' developer surface includes authentication, developer portal, developer console, signup flow, tooling, code examples, pricing, and 92 more developer resources.'
+  Google Analytics'' developer surface includes getting-started guide, signup flow, authentication, developer portal, developer console, tooling, code examples, and 102 more developer resources.'
 plans:
 - name: Google Analytics Plans Pricing
   plan_count: 2
   slug: google-analytics-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 26
   name: Google Analytics Rate Limits
@@ -2013,10 +1943,10 @@ rules:
   name: Google Analytics API Rules
   rule_count: 65
   severity_counts:
-    error: 47
+    error: 58
     hint: 0
     info: 1
-    warn: 17
+    warn: 6
   slug: google-analytics-rules
 - authorship: generated
   effective_rule_count: 107
@@ -2037,36 +1967,53 @@ scopes:
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 73.9
+  composite: 78.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.74
   coverage:
-    artifact_dirs: 44
+    artifact_dirs: 53
     catalog_earned: 89.0
     catalog_earned_first_party: 20.0
     catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.8
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 70.7
+    contract_quality: 80.9
     developer_ergonomics: 80.4
-    discoverability: 76.7
-    operational_transparency: 92.1
+    discoverability: 80.0
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.1
+  previous_composite: 78.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 12
+      marker_coverage: 14.3
+      total: 21
     mcp: first-party
     skills: derived
   regulatory:
@@ -2074,13 +2021,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 0.0
 screenshot: https://apis.io/screenshots/google-analytics/google-analytics-2026-07-25T220105.png
 security:
 - kind: authentication
@@ -2095,6 +2042,10 @@ security:
   name: Google Analytics Vulnerability Disclosure
   slug: google-analytics-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Google Analytics Trust Center
+  slug: google-analytics-trust-center
+  summary_line: ISO 27001
 skills:
 - name: Run Report
   url: skills/run-report/SKILL.md

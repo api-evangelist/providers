@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Themeparks Wiki Agentic Access
+  name: ThemeParks.wiki Agentic Access
   operation_count: 6
   slug: themeparks-wiki-agentic-access
   summary_line: 6 operations
@@ -49,11 +53,13 @@ api_count: 2
 apis:
 - baseURL: https://api.themeparks.wiki/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Theme park resort destinations
   name: ThemeParks.wiki Destinations API
   slug: themeparks-wiki-destinations-api
 - baseURL: https://api.themeparks.wiki/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: Park entities including rides, shows, restaurants, and parks
   name: ThemeParks.wiki Entities API
   slug: themeparks-wiki-entities-api
@@ -136,37 +142,37 @@ created: '2025-02-24'
 description: An ever-growing database of real-time data for the world's best theme parks, including wait times, schedules, and park information.
 examples:
 - key_count: 4
-  name: Themeparks Wiki Children Response Example
+  name: ThemeParks.wiki Children Response Example
   slug: themeparks-wiki-children-response-example
 - key_count: 5
-  name: Themeparks Wiki Destination Example
+  name: ThemeParks.wiki Destination Example
   slug: themeparks-wiki-destination-example
 - key_count: 1
-  name: Themeparks Wiki Destinations Response Example
+  name: ThemeParks.wiki Destinations Response Example
   slug: themeparks-wiki-destinations-response-example
 - key_count: 6
-  name: Themeparks Wiki Entity Example
+  name: ThemeParks.wiki Entity Example
   slug: themeparks-wiki-entity-example
 - key_count: 4
-  name: Themeparks Wiki Live Data Response Example
+  name: ThemeParks.wiki Live Data Response Example
   slug: themeparks-wiki-live-data-response-example
 - key_count: 7
-  name: Themeparks Wiki Live Entity Data Example
+  name: ThemeParks.wiki Live Entity Data Example
   slug: themeparks-wiki-live-entity-data-example
 - key_count: 2
-  name: Themeparks Wiki Location Example
+  name: ThemeParks.wiki Location Example
   slug: themeparks-wiki-location-example
 - key_count: 2
-  name: Themeparks Wiki Park Example
+  name: ThemeParks.wiki Park Example
   slug: themeparks-wiki-park-example
 - key_count: 1
-  name: Themeparks Wiki Queue Data Example
+  name: ThemeParks.wiki Queue Data Example
   slug: themeparks-wiki-queue-data-example
 - key_count: 5
-  name: Themeparks Wiki Schedule Entry Example
+  name: ThemeParks.wiki Schedule Entry Example
   slug: themeparks-wiki-schedule-entry-example
 - key_count: 4
-  name: Themeparks Wiki Schedule Response Example
+  name: ThemeParks.wiki Schedule Response Example
   slug: themeparks-wiki-schedule-response-example
 features:
 - description: Live queue wait times and operational status for attractions at 75+ destinations
@@ -184,7 +190,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Themeparks Wiki Finops
+  name: ThemeParks.wiki Finops
   primary_unit: request
   service_category: API
   slug: themeparks-wiki-finops
@@ -232,37 +238,37 @@ json_schemas:
   property_count: 4
   slug: themeparks-wiki-schedule-response
 json_structures:
-- name: Themeparks Wiki Children Response Structure
+- name: ThemeParks.wiki Children Response Structure
   property_count: 4
   slug: themeparks-wiki-children-response-structure
-- name: Themeparks Wiki Destination Structure
+- name: ThemeParks.wiki Destination Structure
   property_count: 5
   slug: themeparks-wiki-destination-structure
-- name: Themeparks Wiki Destinations Response Structure
+- name: ThemeParks.wiki Destinations Response Structure
   property_count: 1
   slug: themeparks-wiki-destinations-response-structure
-- name: Themeparks Wiki Entity Structure
+- name: ThemeParks.wiki Entity Structure
   property_count: 7
   slug: themeparks-wiki-entity-structure
-- name: Themeparks Wiki Live Data Response Structure
+- name: ThemeParks.wiki Live Data Response Structure
   property_count: 4
   slug: themeparks-wiki-live-data-response-structure
-- name: Themeparks Wiki Live Entity Data Structure
+- name: ThemeParks.wiki Live Entity Data Structure
   property_count: 7
   slug: themeparks-wiki-live-entity-data-structure
-- name: Themeparks Wiki Location Structure
+- name: ThemeParks.wiki Location Structure
   property_count: 2
   slug: themeparks-wiki-location-structure
-- name: Themeparks Wiki Park Structure
+- name: ThemeParks.wiki Park Structure
   property_count: 2
   slug: themeparks-wiki-park-structure
-- name: Themeparks Wiki Queue Data Structure
+- name: ThemeParks.wiki Queue Data Structure
   property_count: 1
   slug: themeparks-wiki-queue-data-structure
-- name: Themeparks Wiki Schedule Entry Structure
+- name: ThemeParks.wiki Schedule Entry Structure
   property_count: 5
   slug: themeparks-wiki-schedule-entry-structure
-- name: Themeparks Wiki Schedule Response Structure
+- name: ThemeParks.wiki Schedule Response Structure
   property_count: 4
   slug: themeparks-wiki-schedule-response-structure
 jsonld:
@@ -283,13 +289,13 @@ overview: 'ThemeParks.wiki is listed with 2 APIs on the [APIs.io](https://apis.i
 
   ThemeParks.wiki''s developer surface includes engineering blog, documentation, authentication, and 10 more developer resources.'
 plans:
-- name: Themeparks Wiki Plans Pricing
+- name: ThemeParks.wiki Plans Pricing
   plan_count: 3
   slug: themeparks-wiki-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Themeparks Wiki Rate Limits
+  name: ThemeParks.wiki Rate Limits
   slug: themeparks-wiki-rate-limits
 rules:
 - authorship: generated
@@ -317,23 +323,34 @@ rules:
   slug: themeparks-wiki-spectral-rules
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 25.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.45
   coverage:
     artifact_dirs: 20
-    catalog_earned: 63.4
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.6
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 24.8
+    contract_quality: 31.2
     developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 23.9
+    operational_transparency: 11.9
+  previous_composite: 24.4
   provenance:
     agentic_access: derived
     contracts:
@@ -346,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -357,7 +374,7 @@ score:
 screenshot: https://apis.io/screenshots/themeparks-wiki/themeparks-wiki-2026-06-20T195346.png
 security:
 - kind: domain-security
-  name: Themeparks Wiki Domain Security
+  name: ThemeParks.wiki Domain Security
   slug: themeparks-wiki-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: themeparks-wiki

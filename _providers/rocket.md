@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 13.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -105,6 +109,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rocket-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rocket/terms/rocket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rocket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rocket/privacy/rocket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rocket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rocket/eligibility/rocket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rocket-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rocket/ai-preferences/rocket-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rocket-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rocket/data-license/rocket-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rocket-data-license.yml
 created: '2026-07-17'
 description: 'Rocket (rocket.new) is an AI "vibe solutioning" platform for builders and founders that combines three products: Solve for market research and business analysis, Build for turning natural-language prompts or Figma designs into production-ready React, Next.js, and Flutter web and mobile apps, and Intelligence for tracking competitors across product, hiring, and funding signals. Build ships apps with one-click deploy to Netlify, custom domains, APK/App Store packaging, GitHub two-way code sync, and 26+ connectors (Stripe, Supabase, OpenAI, Anthropic, Twilio, HubSpot, and more) wired into the generated app from chat. Rocket is a no-code/AI app-builder product surface: it consumes external APIs (imported via Postman, cURL, or Swagger) rather than publishing its own public REST API, SDK, CLI, or MCP server. Backed by Accel, Electric Capital, and Sierra Ventures.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rocket.png
@@ -120,17 +149,28 @@ network: true
 overview: 'Rocket is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, App Builder, No-Code, and Low-Code.
 
 
-  Rocket''s developer surface includes documentation, getting-started guide, changelog, engineering blog, pricing, signup flow, support, and 8 more developer resources.'
+  Rocket''s developer surface includes documentation, getting-started guide, changelog, engineering blog, pricing, signup flow, support, and 13 more developer resources.'
 plans:
 - name: Rocket Plans Pricing
   plan_count: 5
   slug: rocket-plans-pricing
-random_paper: 0
+random_paper: 24
 score:
   band: emerging
-  composite: 21.5
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.14
+      facet: regulatory
+      mean: 17.9
+      score: 3.6
+      weight: 0.15
+    base: 22.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.56
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -138,13 +178,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 58.3
-    operational_transparency: 15.8
-  previous_composite: 21.5
+    operational_transparency: 14.3
+  previous_composite: 20.6
   provenance:
     mcp: first-party
   regulatory:
@@ -152,9 +192,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

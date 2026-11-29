@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.0
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 53
   human_in_the_loop: 4
@@ -52,60 +57,208 @@ apis:
 - description: A publicly reachable, anonymous Model Context Protocol server (server name pg-aiguide) serving hybrid semantic + BM25 search over Tiger Cloud, TimescaleDB, PostgreSQL and PostGIS documentation, plus a
   name: Tiger Docs MCP Server
   slug: tiger-docs-mcp-server
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Analytics API from Timescale — 2 operation(s) for analytics.
   name: Timescale Analytics API
+  phrasing_intents:
+  - id: analyticsIdentify
+    intent: Identify a user for analytics
+    question: How do I identify a user so analytics can track them?
+  - id: analyticsTrack
+    intent: Track an analytics event
+    question: How do I record an event for analytics?
+  phrasing_ops: 2
   slug: timescale-analytics-api
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Auth API from Timescale — 2 operation(s) for auth.
   name: Timescale Auth API
+  phrasing_intents:
+  - id: authInfo
+    intent: Get info about my API key
+    question: What permissions does my current API key have?
+  - id: logout
+    intent: Revoke a refresh token
+    question: How do I log out a user by revoking their refresh token?
+  phrasing_ops: 2
   slug: timescale-auth-api
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Feedback API from Timescale — 1 operation(s) for feedback.
   name: Timescale Feedback API
+  phrasing_intents:
+  - id: submitFeedback
+    intent: Submit feedback or a bug report
+    question: How do I report a bug from the command-line client?
+  phrasing_ops: 1
   slug: timescale-feedback-api
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Health API from Timescale — 1 operation(s) for health.
   name: Timescale Health API
+  phrasing_intents:
+  - id: health
+    intent: Check the service health
+    question: Is the service up and responding?
+  phrasing_ops: 1
   slug: timescale-health-api
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Invites API from Timescale — 3 operation(s) for invites.
   name: Timescale Invites API
+  phrasing_intents:
+  - id: listReceivedInvites
+    intent: List pending invites I've received
+    question: Which spaces have invited me to join?
+  - id: acceptInvite
+    intent: Join a space by accepting an invite
+    question: How do I accept an invite to join a space?
+  - id: declineInvite
+    intent: Decline an invite to a space
+    question: Can I turn down an invitation to a space?
+  phrasing_ops: 3
   slug: timescale-invites-api
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Pricing API from Timescale — 1 operation(s) for pricing.
   name: Timescale Pricing API
+  phrasing_intents:
+  - id: getPricing
+    intent: Get current pricing
+    question: What does the current pricing for Ghost database services cost?
+  phrasing_ops: 1
   slug: timescale-pricing-api
 - baseURL: https://console.cloud.tigerdata.com/public/api/v1
   baseurl_source: declared
   description: The Projects API from Timescale — 1 operation(s) for projects.
   name: Timescale Projects API
+  phrasing_intents:
+  - id: getProjects
+    intent: List projects I can access
+    question: Which projects can I see?
+  phrasing_ops: 1
   slug: timescale-projects-api
 - baseURL: https://console.cloud.tigerdata.com/public/api/v1
   baseurl_source: declared
   description: The Read Replica Sets API from Timescale — 6 operation(s) for read replica sets.
   name: Timescale Read Replica Sets API
+  phrasing_intents:
+  - id: getReplicaSets
+    intent: List read replica sets for a service
+    question: Which read replica sets exist for my primary service?
+  - id: createReplicaSet
+    intent: Create a read replica set
+    question: How do I add a read replica set to a service?
+  - id: deleteReplicaSet
+    intent: Delete a read replica set
+    question: How do I remove a read replica set I no longer need?
+  - id: resizeReplicaSet
+    intent: Resize a read replica set
+    question: Can I scale up the CPU and memory of an existing read replica set?
+  - id: enableReplicaPooler
+    intent: Enable the connection pooler on a read replica set
+    question: How do I turn on connection pooling for a read replica set?
+  - id: disableReplicaPooler
+    intent: Disable the connection pooler on a replica set
+    question: How do I turn off the connection pooler for a read replica set?
+  - id: setReplicaEnvironment
+    intent: Set the environment of a read replica set
+    question: How do I mark a read replica set as production or staging?
+  phrasing_ops: 7
   slug: timescale-read-replica-sets-api
 - baseURL: https://console.cloud.tigerdata.com/public/api/v1
   baseurl_source: declared
   description: Manage services, read replicas, and their associated actions.
   name: Timescale Services API
+  phrasing_intents:
+  - id: getServices
+    intent: List services in a project
+    question: Which database services exist in my project?
+  - id: createService
+    intent: Create a database service in a project
+    question: How do I spin up a new TimescaleDB service in a project?
+  - id: getService
+    intent: Get a service's details
+    question: What are the current settings of one service in my project?
+  - id: deleteService
+    intent: Delete a service
+    question: How do I delete a service I no longer need?
+  - id: startService
+    intent: Start a stopped service
+    question: How do I start a service that is currently stopped?
+  - id: stopService
+    intent: Stop a running service
+    question: How do I stop a service that is still running?
+  - id: attachServiceToVPC
+    intent: Attach a service to a VPC
+    question: How do I put a service into a private VPC?
+  - id: detachServiceFromVPC
+    intent: Detach a service from its VPC
+    question: How do I remove a service from its VPC?
+  phrasing_ops: 18
   slug: timescale-services-api
-- baseURL: https://console.cloud.tigerdata.com/public/api/v1
-  baseurl_source: declared
+- baseURL: https://api.ghost.build/v0
+  baseurl_source: contract
   description: The Spaces API from Timescale — 31 operation(s) for spaces.
   name: Timescale Spaces API
+  phrasing_intents:
+  - id: listSpaces
+    intent: List Ghost spaces
+    question: Which Ghost spaces can I access?
+  - id: createSpace
+    intent: Create a Ghost space
+    question: How do I create a new Ghost space?
+  - id: getSpace
+    intent: Get a Ghost space
+    question: Who owns a given Ghost space and what role do I have?
+  - id: renameSpace
+    intent: Rename a Ghost space
+    question: Can I rename an existing Ghost space?
+  - id: spaceUsage
+    intent: Get a space's usage and cost
+    question: How much compute and storage is my space using?
+  - id: spaceStatus
+    intent: Get a space's usage (deprecated)
+    question: Is the old space status endpoint still available?
+  - id: listMembers
+    intent: List members of a space
+    question: Who are the members of a Ghost space?
+  - id: removeMember
+    intent: Remove a member from a space
+    question: Can I kick someone out of a Ghost space?
+  phrasing_ops: 38
   slug: timescale-spaces-api
 - baseURL: https://mcp.tigerdata.com/docs
   baseurl_source: declared
   description: Manage VPCs and their peering connections.
   name: Timescale VP Cs API
+  phrasing_intents:
+  - id: getVPCs
+    intent: List VPCs in a project
+    question: Which Virtual Private Clouds exist in my project?
+  - id: createVPC
+    intent: Create a VPC
+    question: How do I create a new VPC in a project?
+  - id: getVPC
+    intent: Get a VPC's details
+    question: What are the details of one VPC in my project?
+  - id: deleteVPC
+    intent: Delete a VPC
+    question: How do I delete a VPC I no longer need?
+  - id: renameVPC
+    intent: Rename a VPC
+    question: How do I rename an existing VPC?
+  - id: getVPCPeerings
+    intent: List VPC peering connections
+    question: Which VPC peering connections exist for a VPC?
+  - id: createVPCPeering
+    intent: Create a VPC peering connection
+    question: How do I peer my VPC with another account's VPC?
+  - id: getVPCPeering
+    intent: Get a VPC peering connection
+    question: What are the details of one VPC peering?
+  phrasing_ops: 9
   slug: timescale-vpcs-api
 - description: The database itself is accessed via the PostgreSQL wire protocol (port 5432), with TimescaleDB SQL functions for hypertable management, compression, continuous aggregates and hyperfunctions. Not a RES
   name: Timescale PostgreSQL Wire Interface
@@ -402,6 +555,36 @@ common:
   title: ''
   type: FinOps
   url: finops/timescale-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/timescale/terms/timescale-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/timescale-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/timescale/privacy/timescale-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/timescale-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/timescale/compliance/timescale-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/timescale-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/timescale/eligibility/timescale-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/timescale-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/timescale/ai-preferences/timescale-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/timescale-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/timescale/data-license/timescale-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/timescale-data-license.yml
 created: '2026-08-05'
 description: Timescale — rebranded as Tiger Data in 2025 — is the PostgreSQL data platform company behind TimescaleDB, the open-source PostgreSQL extension for time-series and real-time analytics, and Tiger Cloud, a fully managed PostgreSQL cloud service on AWS and Azure. The platform adds hypertables (automatic time-based partitioning), Hypercore hybrid row-columnar storage, native columnar compression, continuous aggregates, tiered storage to S3, database forks, read replica sets and connection pooling on top of standard PostgreSQL. The company also ships pg_textsearch (BM25 full-text search in Postgres), pgvectorscale and pgai for vector and AI workloads, the Tiger Cloud REST API for programmatic service management, the Tiger CLI with a built-in MCP server, and Ghost, an agent-oriented Postgres provisioning service at ghost.build.
 finops:
@@ -521,13 +704,13 @@ modified: '2026-10-06'
 name: Timescale
 nav: Providers
 network: true
-overview: 'Timescale publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Auth API, Feedback API, and 10 more. Tagged areas include Company, Database, PostgreSQL, Time Series, and Analytics.
+overview: 'Timescale publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Analytics API, Auth API, Feedback API, and 10 more. Tagged areas include Company, Database, PostgreSQL, Time Series, and Analytics.
 
 
   The Timescale catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Timescale''s developer surface includes authentication, CLI, changelog, release notes, sandbox, developer console, documentation, and 49 more developer resources.'
+  Timescale''s developer surface includes authentication, CLI, changelog, release notes, sandbox, developer console, documentation, and 55 more developer resources.'
 plans:
 - name: Timescale Plans Pricing
   plan_count: 3
@@ -555,9 +738,26 @@ rules:
   slug: timescale-rules
 score:
   band: exemplar
-  composite: 70.2
+  composite: 72.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.05
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 80.0
     catalog_earned_first_party: 12.0
     catalog_gap: 35.0
@@ -565,13 +765,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 19.7
-    contract_quality: 59.6
+    contract_quality: 65.6
     developer_ergonomics: 82.7
-    discoverability: 75.0
-    operational_transparency: 60.5
-  previous_composite: 70.2
+    discoverability: 85.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -596,8 +802,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

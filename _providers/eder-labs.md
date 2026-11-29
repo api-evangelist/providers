@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -134,6 +138,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/eder-labs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/eder-labs/terms/eder-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eder-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eder-labs/privacy/eder-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eder-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eder-labs/eligibility/eder-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eder-labs-eligibility.yml
 created: '2026-07-17'
 description: Eder Labs builds infrastructure for using personal data in safer, more human ways. Its current focus is Persona, an open-source (MIT) user-memory system for AI agents that turns a person's digital footprint into a Graph-Vector hybrid personal knowledge graph (Neo4j graph plus vector embeddings) and answers natural-language RAG queries or returns structured insights over that memory. Eder Labs also develops Fluid, a platform for exchanging sensitive intelligence and running data science inside secure enclaves without compromising trust. Persona ships as a self-hosted FastAPI service with a small REST API for creating users, ingesting content, and querying memory. Eder Labs is backed by Accel.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/eder-labs.png
@@ -142,14 +161,14 @@ modified: '2026-07-19'
 name: Eder Labs
 nav: Providers
 network: true
-overview: 'Eder Labs publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ingestion API, Meta API, Query API, and 1 more. Tagged areas include Company, Cloud Saas, AI Agents, Memory, and Knowledge Graph.
+overview: 'Eder Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Ingestion API, Meta API, Query API, and 1 more. Tagged areas include Company, Cloud Saas, AI Agents, Memory, and Knowledge Graph.
 
 
   The Eder Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Eder Labs'' developer surface includes documentation, getting-started guide, GitHub presence, support, and 8 more developer resources.'
-random_paper: 15
+  Eder Labs'' developer surface includes documentation, getting-started guide, GitHub presence, support, and 11 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -165,23 +184,40 @@ rules:
   slug: eder-labs-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 47.4
+    contract_quality: 56.1
     developer_ergonomics: 35.1
     discoverability: 64.3
-    operational_transparency: 5.3
-  previous_composite: 31.0
+    operational_transparency: 4.8
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -197,9 +233,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

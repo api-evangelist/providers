@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -50,16 +54,19 @@ api_count: 1
 apis:
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Public read API for the Ballerina Central package registry — list or search packages by keyword and organization, run a full-text search with suggestions and field highlighting, and list the published
   name: Ballerina Packages API
   slug: ballerina-packages-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Search the connector clients declared inside packages published to Ballerina Central — the outbound integration half of the registry, covering the 727 WSO2-maintained ballerinax connector packages. Ea
   name: Ballerina Connectors API
   slug: ballerina-connectors-api
 - baseURL: https://api.central.ballerina.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Search the event triggers and listeners declared inside packages published to Ballerina Central — the inbound, event-driven half of the registry, paired with the connector index. Each hit embeds the f
   name: Ballerina Triggers API
   slug: ballerina-triggers-api
@@ -279,6 +286,31 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/central-api-package-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/ballerina/terms/ballerina-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ballerina-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ballerina/privacy/ballerina-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ballerina-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ballerina/eligibility/ballerina-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ballerina-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ballerina/ai-preferences/ballerina-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ballerina-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ballerina/data-license/ballerina-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ballerina-data-license.yml
 created: '2025-06-05'
 description: 'Ballerina is an open-source programming language for the cloud, created and maintained by WSO2, whose type system, syntax and tooling are built around network interaction: services, clients, data transformation and integration are language constructs rather than framework add-ons. It ships first-party generators for OpenAPI, AsyncAPI, GraphQL, gRPC, WSDL, EDI and FHIR, a package registry called Ballerina Central with a public read API, and a first-party MCP server and Agent Skills for coding agents.'
 examples:
@@ -428,13 +460,13 @@ modified: '2026-09-04'
 name: Ballerina
 nav: Providers
 network: true
-overview: 'Ballerina publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Packages API, Connectors API, Triggers API, and 1 more. Tagged areas include Integration, Orchestration, Open Source, Programming Language, and Package Registry.
+overview: 'Ballerina publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Packages API, Connectors API, Triggers API, and 1 more. Tagged areas include Integration, Orchestration, Open Source, Programming Language, and Package Registry.
 
 
   The Ballerina catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ballerina''s developer surface includes engineering blog, documentation, getting-started guide, API reference, signup flow, support, CLI, and 36 more developer resources.'
+  Ballerina''s developer surface includes engineering blog, documentation, getting-started guide, API reference, signup flow, support, CLI, and 41 more developer resources.'
 plans:
 - name: Ballerina Plans Pricing
   plan_count: 0
@@ -469,24 +501,35 @@ rules:
     warn: 9
   slug: ballerina-spectral-rules
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 56.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 53.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.2
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 53.8
     catalog_earned_first_party: 0.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 65.0
+    contract_quality: 73.0
     developer_ergonomics: 71.4
     discoverability: 65.0
-    operational_transparency: 28.9
-  previous_composite: 51.2
+    operational_transparency: 28.6
+  previous_composite: 56.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -503,8 +546,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

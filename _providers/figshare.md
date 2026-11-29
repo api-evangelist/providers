@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 2
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://api.figshare.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The altmetric API from Figshare — 1 operation(s) for altmetric.
   name: Figshare Altmetric API
   slug: figshare-altmetric-api
 - baseURL: https://api.figshare.com/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: The articles API from Figshare — 34 operation(s) for articles.
   name: Figshare Articles API
   slug: figshare-articles-api
@@ -68,6 +74,7 @@ apis:
   slug: figshare-authors-api
 - baseURL: https://api.figshare.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The collections API from Figshare — 21 operation(s) for collections.
   name: Figshare Collections API
   slug: figshare-collections-api
@@ -78,6 +85,7 @@ apis:
   slug: figshare-institutions-api
 - baseURL: https://api.figshare.com/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: The other API from Figshare — 7 operation(s) for other.
   name: Figshare Other API
   slug: figshare-other-api
@@ -88,6 +96,7 @@ apis:
   slug: figshare-profiles-api
 - baseURL: https://api.figshare.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The projects API from Figshare — 17 operation(s) for projects.
   name: Figshare Projects API
   slug: figshare-projects-api
@@ -101,7 +110,7 @@ apis:
   description: The oauth API from Figshare — 1 operation(s) for oauth.
   name: Figshare OAUTH API
   slug: figshare-oauth-api
-artifact_total: 56
+artifact_total: 60
 collections:
 - collection_type: postman
   name: Figshare altmetric API
@@ -290,6 +299,9 @@ json_schemas:
 - name: Account
   property_count: 19
   slug: figshare-account
+- name: AltmetricInstitution
+  property_count: 3
+  slug: figshare-altmetric-institution
 - name: Article
   property_count: 16
   slug: figshare-article
@@ -308,15 +320,24 @@ json_schemas:
 - name: CollectionComplete
   property_count: 23
   slug: figshare-collectioncomplete
+- name: CreateOAuthToken
+  property_count: 7
+  slug: figshare-create-oauth-token
 - name: FundingInformation
   property_count: 6
   slug: figshare-fundinginformation
 - name: License
   property_count: 3
   slug: figshare-license
+- name: OAuthToken
+  property_count: 6
+  slug: figshare-oauth-token
 - name: PrivateFile
   property_count: 5
   slug: figshare-privatefile
+- name: ProfileUpdateData
+  property_count: 12
+  slug: figshare-profile-update-data
 - name: Project
   property_count: 5
   slug: figshare-project
@@ -336,7 +357,7 @@ modified: '2026-06-12'
 name: Figshare
 nav: Providers
 network: true
-overview: 'Figshare publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Altmetric API, Articles API, Authors API, and 7 more. Tagged areas include Research Data, Research Repository, Open Science, DOI, and Datasets.
+overview: 'Figshare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Altmetric API, Articles API, Authors API, and 7 more. Tagged areas include Research Data, Research Repository, Open Science, DOI, and Datasets.
 
 
   The Figshare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -347,7 +368,7 @@ plans:
 - name: Figshare Plans Pricing
   plan_count: 8
   slug: figshare-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 3
   name: Figshare Rate Limits
@@ -371,23 +392,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 38.7
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.95
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 67.8
     catalog_earned_first_party: 0.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 72.5
+    contract_quality: 79.7
     developer_ergonomics: 17.9
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 37.3
+    operational_transparency: 26.2
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     contracts:
@@ -400,9 +438,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

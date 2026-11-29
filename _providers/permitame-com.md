@@ -1,0 +1,183 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Permitame offering permit lookup and integration, referenced on the Pricing page.
+  name: Permitame API
+  slug: permitame-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/permitame-com/plans/permitame-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/permitame-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/permitame-com/well-known/permitame-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/permitame-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/permitame-com/hosts/permitame-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/permitame-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/permitame-com/vendors/permitame-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/permitame-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/permitame-com/security/permitame-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/permitame-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://permitame.com/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://permitame.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://permitame.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://permitame.com/pricing
+- group: start
+  title: ''
+  type: SignUp
+  url: https://permitame.com/login
+coverage:
+  checked: '2026-11-20'
+  detail: Pricing page provides API reference but no machine‑readable OpenAPI spec is available.
+  evidence:
+  - status: 200
+    url: https://permitame.com/pricing
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-20'
+description: Permitame provides AI-powered building permit lookup for Kitsap County, WA and surrounding cities. It answers user queries with official permit rules, citing sources, and offers free monthly lookups. The service integrates with Claude, ChatGPT, and other AI tools via MCP connectors, supporting developers to add permit knowledge to applications.
+image: https://permitame.com/brand/og.png
+layout: provider
+modified: '2026-11-20'
+name: Permitame
+nav: Providers
+network: true
+overview: 'Permitame is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Building Permits, Real Estate, WA, and Developer Tools.
+
+
+  Permitame''s developer surface includes pricing, signup flow, and 8 more developer resources.'
+plans:
+- name: Permitame Plans Pricing
+  plan_count: 5
+  slug: permitame-com-plans-pricing
+random_paper: 2
+score:
+  band: emerging
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 18.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.88
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Permitame Domain Security
+  slug: permitame-com-domain-security
+  summary_line: TLSv1.3
+slug: permitame-com
+tags:
+- Artificial Intelligence
+- Building Permits
+- Real Estate
+- WA
+- Developer Tools
+website: https://permitame.com/
+---

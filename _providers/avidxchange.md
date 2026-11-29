@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,26 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/avidxchange-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/avidxchange/terms/avidxchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avidxchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avidxchange/privacy/avidxchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avidxchange-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avidxchange/eligibility/avidxchange-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avidxchange-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/avidxchange/data-license/avidxchange-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avidxchange-data-license.yml
 created: '2026-07-17'
 description: AvidXchange is a fintech provider of AI-powered accounts payable (AP) and payment automation software for middle-market businesses. Its platform digitizes invoice capture, approval workflows, purchase orders, and supplier payments, integrating with more than 220 accounting and ERP systems and connecting buyers to a large supplier network for paperless, straight-through AP processing. AvidXchange publishes a partner and integration developer portal (ReadMe-hosted) for connecting ERP systems and building against its payment and invoice automation platform; the API reference is gated behind partner login. This profile was surfaced as a portfolio company of Bain Capital Ventures, QED Investors, and Sapphire Ventures and enriched by the API Evangelist pipeline.
 image: https://files.readme.io/a98d380d6b8afc3370c66a4bd00501cd5753fe6f70514eef58b7b6a610991985-small-avid-logo-blue-qi5xlb2zbac5uurrv7st1jyzt40kdjgu9w7ytsjeog.png
@@ -110,13 +134,24 @@ network: true
 overview: 'AvidXchange is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Accounts Payable, Payments, and Invoice Automation.
 
 
-  AvidXchange''s developer surface includes documentation, support, engineering blog, signup flow, and 10 more developer resources.'
-random_paper: 2
+  AvidXchange''s developer surface includes documentation, support, engineering blog, signup flow, and 14 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 18.0
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 18.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.26
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 18.0
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 19.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,15 +183,15 @@ score:
 screenshot: https://apis.io/screenshots/avidxchange/avidxchange-2026-07-25T201949.png
 security:
 - kind: domain-security
-  name: Avidxchange Domain Security
+  name: AvidXchange Domain Security
   slug: avidxchange-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Avidxchange Vulnerability Disclosure
+  name: AvidXchange Vulnerability Disclosure
   slug: avidxchange-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Avidxchange Trust Center
+  name: AvidXchange Trust Center
   slug: avidxchange-trust-center
   summary_line: SOC 1 Type 2, SOC 2 Type 2, PCI DSS v4.0.0, NIST CSF
 slug: avidxchange

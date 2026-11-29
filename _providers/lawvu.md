@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 54.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 45
+- acting_count: 12
   human_in_the_loop: 0
-  name: Lawvu Agentic Access
-  operation_count: 105
+  name: LawVu Agentic Access
+  operation_count: 32
   slug: lawvu-agentic-access
-  summary_line: 105 operations · 45 acting
+  summary_line: 32 operations · 12 acting
 api_count: 2
 apis:
 - baseURL: https://api.lawvu.com
@@ -355,12 +359,42 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/lawvu-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/lawvu/terms/lawvu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lawvu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lawvu/privacy/lawvu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lawvu-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/lawvu/deprecation/lawvu-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/lawvu-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lawvu/compliance/lawvu-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lawvu-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lawvu/eligibility/lawvu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lawvu-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lawvu/data-license/lawvu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lawvu-data-license.yml
 created: '2026-07-17'
 description: LawVu is a New Zealand-founded legal technology company whose LegalOS is a connected workspace for corporate in-house legal teams, bringing matter management, contract lifecycle management, legal request intake, spend management and e-billing, document management, reporting and embedded AI into a single platform. LawVu publishes a public REST developer platform — a v2 API covering matters, contracts, fields and files, and a set of legacy v1 product APIs covering accounts, users, organisations, email threads, invoices and webhook subscriptions — secured with OAuth 2.0 authorization code, documented with OpenAPI 3.0.1, returning RFC 9457 problem details, and filtered and paged with a subset of OData. It also ships a first-party MCP server for connecting AI assistants to the LegalOS, a Microsoft Power Platform connector, and a Workato connector. LawVu is backed by Insight Partners.
 finops:
 - has_sources: true
   method: derived
-  name: Lawvu Finops
+  name: LawVu Finops
   primary_unit: ''
   service_category: ''
   slug: lawvu-finops
@@ -375,18 +409,18 @@ modified: '2026-07-19'
 name: LawVu
 nav: Providers
 network: true
-overview: 'LawVu publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contracts API, Fields API, Files API, and 4 more. Tagged areas include Company, Legal, Legal Tech, Legal Operations, and Contract Lifecycle Management.
+overview: 'LawVu publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Contracts API, Fields API, Files API, and 4 more. Tagged areas include Company, Legal, Legal Tech, Legal Operations, and Contract Lifecycle Management.
 
 
   The LawVu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LawVu''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 33 more developer resources.'
+  LawVu''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
-- name: Lawvu Plans Pricing
+- name: LawVu Plans Pricing
   plan_count: 3
   slug: lawvu-plans-pricing
-random_paper: 7
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -402,23 +436,40 @@ rules:
   slug: lawvu-rules
 score:
   band: exemplar
-  composite: 68.3
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.75
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 60.9
     developer_ergonomics: 55.4
     discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 68.1
+    operational_transparency: 57.1
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -443,8 +494,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -452,19 +503,19 @@ score:
 screenshot: https://apis.io/screenshots/lawvu/lawvu-2026-07-25T224645.png
 security:
 - kind: authentication
-  name: Lawvu Authentication
+  name: LawVu Authentication
   slug: lawvu-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Lawvu Domain Security
+  name: LawVu Domain Security
   slug: lawvu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Lawvu Vulnerability Disclosure
+  name: LawVu Vulnerability Disclosure
   slug: lawvu-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Lawvu Trust Center
+  name: LawVu Trust Center
   slug: lawvu-trust-center
   summary_line: ISO 27001, SOC 1, SOC 2
 skill_count: 4

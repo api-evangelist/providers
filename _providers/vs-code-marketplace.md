@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Vs Code Marketplace Agentic Access
+  name: VS Code Marketplace Agentic Access
   operation_count: 3
   slug: vs-code-marketplace-agentic-access
   summary_line: 3 operations
@@ -182,15 +186,15 @@ created: '2024-01-01'
 description: VS Code Marketplace is Microsoft's official extension marketplace for Visual Studio Code, offering thousands of extensions for languages, debuggers, themes, and developer tools. It provides a Gallery API for programmatically searching, discovering, and retrieving extension metadata, enabling integration with editors, tooling, and automation workflows.
 examples:
 - key_count: 5
-  name: Vs Code Marketplace Downloadextension Example
+  name: VS Code Marketplace Downloadextension Example
   slug: vs-code-marketplace-downloadExtension-example
 - key_count: 4
-  name: Vs Code Marketplace Queryextensions Example
+  name: VS Code Marketplace Queryextensions Example
   slug: vs-code-marketplace-queryExtensions-example
 finops:
 - has_sources: false
   method: generated
-  name: Vs Code Marketplace Finops
+  name: VS Code Marketplace Finops
   primary_unit: request
   service_category: API
   slug: vs-code-marketplace-finops
@@ -201,7 +205,7 @@ json_schemas:
   property_count: 14
   slug: vs-code-marketplace-extension
 json_structures:
-- name: Vs Code Marketplace Extension Structure
+- name: VS Code Marketplace Extension Structure
   property_count: 0
   slug: vs-code-marketplace-extension-structure
 jsonld:
@@ -214,7 +218,7 @@ modified: '2026-05-19'
 name: VS Code Marketplace
 nav: Providers
 network: true
-overview: 'VS Code Marketplace publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Assets API, Extensions API, and Publishers API. Tagged areas include Developer Tools, Extensions, IDE, and Microsoft.
+overview: 'VS Code Marketplace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Assets API, Extensions API, and Publishers API. Tagged areas include Developer Tools, Extensions, IDE, and Microsoft.
 
 
   The VS Code Marketplace catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -222,13 +226,13 @@ overview: 'VS Code Marketplace publishes 3 API contracts indexed on the [APIs.io
 
   VS Code Marketplace''s developer surface includes documentation, developer portal, getting-started guide, changelog, engineering blog, GitHub presence, Stack Overflow tag, and 17 more developer resources.'
 plans:
-- name: Vs Code Marketplace Plans Pricing
+- name: VS Code Marketplace Plans Pricing
   plan_count: 3
   slug: vs-code-marketplace-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Vs Code Marketplace Rate Limits
+  name: VS Code Marketplace Rate Limits
   slug: vs-code-marketplace-rate-limits
 rules:
 - authorship: generated
@@ -256,7 +260,24 @@ rules:
   slug: vs-code-marketplace-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.29
   coverage:
     artifact_dirs: 18
     catalog_earned: 44.5
@@ -266,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 49.1
+    contract_quality: 54.4
     developer_ergonomics: 39.3
     discoverability: 51.8
-    operational_transparency: 28.9
-  previous_composite: 36.3
+    operational_transparency: 26.2
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,7 +316,7 @@ score:
 screenshot: https://apis.io/screenshots/vs-code-marketplace/vs-code-marketplace-2026-06-20T201145.png
 security:
 - kind: domain-security
-  name: Vs Code Marketplace Domain Security
+  name: VS Code Marketplace Domain Security
   slug: vs-code-marketplace-domain-security
   summary_line: TLSv1.3
 slug: vs-code-marketplace

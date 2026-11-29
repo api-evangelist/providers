@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://www.oeb.ca
@@ -100,6 +104,7 @@ apis:
   slug: ontario-energy-board-records-api
 - baseURL: https://www.rds.oeb.ca/CMWebDrawer
   baseurl_source: declared
+  conformant_ops: 0
   description: The machine-readable query vocabulary the RDS search form itself loads.
   name: Ontario Energy Board Search Metadata API
   slug: ontario-energy-board-search-metadata-api
@@ -266,6 +271,11 @@ common:
   title: ''
   type: Reference
   url: https://www.oeb.ca/sites/default/files/Open-Data-Guide-XML-Excel-20221215.pdf
+- group: other
+  href: https://artifacts.apis.io/ontario-energy-board/privacy/ontario-energy-board-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ontario-energy-board-privacy-policy.yml
 created: '2026-07-27'
 description: The Ontario Energy Board (OEB) is the independent regulator of Ontario's electricity and natural gas sectors, licensing and rate-regulating roughly 60 electricity distributors, the province's transmitters, storage and generation licensees, unit sub-meter providers, energy retailers and gas marketers, and Enbridge Gas. It sits above the wires-and-pipes layer of Canada's largest provincial energy market — it does not own assets, does not run the wholesale market (that is IESO) and holds no customer meter data — so everything it publishes is regulatory, rate and utility-performance data rather than consumption data. Its API posture is the sharpest consumer-versus-market split this series has recorded in Canada. On market data it is genuinely open — an Open Data programme launched September 2022 under Ontario's Digital and Data Directive publishes 40 datasets - 198 individual files, verified by crawl on 2026-07-27; the programme's own earlier count was 18 - as anonymous, key-free
   XML, XLSX and GIS files under the Open Government Licence – Ontario, covering every open application before the Board (updated daily), current electricity and natural gas rates, distributor service-territory boundaries, the distributor performance scorecard, consumer complaints, and thirteen Reporting and Record-keeping Requirements (RRR) filings series going back to 2015. On consumer data it publishes nothing at all, because it holds nothing — it is instead the supervisor of the consumer-data mandate. Ontario is the only Canadian jurisdiction with a compulsory energy-data-sharing rule — O. Reg. 633/21 (Energy Data) under the Electricity Act, 1998 required rate-regulated electricity and natural gas utilities to implement Green Button Download My Data and Connect My Data to NAESB REQ.21 ESPI v3.3 by 1 November 2023 — and the OEB is the body that ran the consultation (EB-2021-0183), amended the Retail Settlement Code, collected quarterly progress reports and publishes the implementation
@@ -290,14 +300,14 @@ modified: '2026-07-27'
 name: Ontario Energy Board
 nav: Providers
 network: true
-overview: 'Ontario Energy Board publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications before the OEB API, Current Electricity Rates (General Service < 50 kW Rate Class) API, Current Electricity Rates (Residential Rate Class) API, and 9 more. Tagged areas include Energy, Canada, Ontario, Utilities, and Electricity.
+overview: 'Ontario Energy Board publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Applications before the OEB API, Current Electricity Rates (General Service < 50 kW Rate Class) API, Current Electricity Rates (Residential Rate Class) API, and 9 more. Tagged areas include Energy, Canada, Ontario, Utilities, and Electricity.
 
 
   The Ontario Energy Board catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ontario Energy Board''s developer surface includes documentation, developer portal, support, engineering blog, authentication, changelog, and 28 more developer resources.'
-random_paper: 8
+  Ontario Energy Board''s developer surface includes documentation, developer portal, support, engineering blog, authentication, changelog, and 29 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -313,9 +323,20 @@ rules:
   slug: ontario-energy-board-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.85
+      facet: regulatory
+      mean: 13.2
+      score: 18.9
+      weight: 0.15
+    base: 44.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.61
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 46.9
     catalog_earned_first_party: 5.0
     catalog_gap: 53.1
@@ -323,12 +344,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.6
+    access_clarity: 26.1
     contract_governance: 47.0
-    contract_quality: 51.6
+    contract_quality: 58.2
     developer_ergonomics: 58.9
     discoverability: 57.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -336,7 +357,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.4
+  previous_composite: 45.6
   provenance:
     conformance: first-party
     contracts:
@@ -351,9 +372,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 23.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

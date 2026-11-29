@@ -15,37 +15,41 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 49.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Attomdata Agentic Access
+  name: ATTOM Agentic Access
   operation_count: 47
   slug: attomdata-agentic-access
   summary_line: 47 operations
@@ -66,8 +70,8 @@ apis:
   description: Automated Valuation Model — current AVM, AVM history, and rental AVM.
   name: ATTOM AVM API
   slug: attomdata-avm-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: GeoJSON boundary polygons by geography identifier.
   name: ATTOM Boundary API
   slug: attomdata-boundary-api
@@ -76,13 +80,13 @@ apis:
   description: Building permit records associated with a property.
   name: ATTOM Building Permits API
   slug: attomdata-building-permits-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Neighborhood community profile (demographics, crime, weather, commute).
   name: ATTOM Community API
   slug: attomdata-community-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Geographic hierarchy lookup from coordinates.
   name: ATTOM Hierarchy API
   slug: attomdata-hierarchy-api
@@ -91,28 +95,28 @@ apis:
   description: Estimated home equity calculations.
   name: ATTOM Home Equity API
   slug: attomdata-home-equity-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Resolve a location by geoIdV4.
   name: ATTOM Location API
   slug: attomdata-location-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Lookup of state, county, CBSA, and geoID metadata.
   name: ATTOM Lookup API
   slug: attomdata-lookup-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Vector parcel boundary tiles.
   name: ATTOM Parcel Tiles API
   slug: attomdata-parcel-tiles-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Lookup of POI categories, lines of business, and industries.
   name: ATTOM POI Categories API
   slug: attomdata-poi-categories-api
-- baseURL: https://api.gateway.attomdata.com/propertyapi/v1.0.0
-  baseurl_source: declared
+- baseURL: https://api.gateway.attomdata.com
+  baseurl_source: contract
   description: Search points of interest by point or address.
   name: ATTOM POI Search API
   slug: attomdata-poi-search-api
@@ -384,7 +388,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Attomdata Finops
+  name: ATTOM Finops
   primary_unit: ''
   service_category: ''
   slug: attomdata-finops
@@ -419,7 +423,7 @@ modified: '2026-09-15'
 name: ATTOM
 nav: Providers
 network: true
-overview: 'ATTOM publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including All Events API, Assessment API, AVM API, and 15 more. Tagged areas include Real Estate, Property Data, Property Intelligence, Mortgage, and AVM.
+overview: 'ATTOM publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including All Events API, Assessment API, AVM API, and 15 more. Tagged areas include Real Estate, Property Data, Property Intelligence, Mortgage, and AVM.
 
 
   The ATTOM catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -427,13 +431,13 @@ overview: 'ATTOM publishes 18 API contracts indexed on the [APIs.io](https://api
 
   ATTOM''s developer surface includes authentication, developer portal, documentation, signup flow, engineering blog, support, GitHub presence, and 29 more developer resources.'
 plans:
-- name: Attomdata Plans Pricing
+- name: ATTOM Plans Pricing
   plan_count: 4
   slug: attomdata-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Attomdata Rate Limits
+  name: ATTOM Rate Limits
   slug: attomdata-rate-limits
 rules:
 - authorship: generated
@@ -461,9 +465,20 @@ rules:
   slug: attomdata-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 16.6
+      score: 9.6
+      weight: 0.15
+    base: 45.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.51
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -471,13 +486,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 65.5
+    contract_quality: 74.0
     developer_ergonomics: 59.5
-    discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 43.3
+    discoverability: 78.6
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     contracts:
@@ -490,9 +511,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 14.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -501,11 +522,11 @@ score:
 screenshot: https://apis.io/screenshots/attomdata/attomdata-2026-06-20T172541.png
 security:
 - kind: authentication
-  name: Attomdata Authentication
+  name: ATTOM Authentication
   slug: attomdata-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Attomdata Domain Security
+  name: ATTOM Domain Security
   slug: attomdata-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: attomdata

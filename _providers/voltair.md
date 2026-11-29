@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.voltairlabs.com
@@ -288,14 +292,14 @@ modified: '2026-07-21'
 name: Voltair
 nav: Providers
 network: true
-overview: 'Voltair publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Clusters API, ClusterVisits API, and 13 more. Tagged areas include Drones, Earth Observation, Infrastructure Inspection, Utilities, and Energy.
+overview: 'Voltair publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Assets API, Clusters API, ClusterVisits API, and 13 more. Tagged areas include Drones, Earth Observation, Infrastructure Inspection, Utilities, and Energy.
 
 
   The Voltair catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Voltair''s developer surface includes documentation, API reference, authentication, and 19 more developer resources.'
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Voltair Rate Limits
@@ -315,23 +319,40 @@ rules:
   slug: voltair-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 31.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.8
+    contract_quality: 60.7
     developer_ergonomics: 30.4
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.4
+    operational_transparency: 11.9
+  previous_composite: 33.0
   provenance:
     conformance: derived
     contracts:
@@ -346,9 +367,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

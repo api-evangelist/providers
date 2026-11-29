@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -60,46 +64,127 @@ apis:
   baseurl_source: declared
   description: Read comments attached to entries.
   name: Wufoo Comments API
+  phrasing_intents:
+  - id: listFormComments
+    intent: List comments on entries
+    question: How do I see the comments people left on entries for a form?
+  - id: countFormComments
+    intent: Count comments on a form
+    question: How many comments have been left on a form?
+  phrasing_ops: 2
   slug: wufoo-comments-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Read and create form submissions.
   name: Wufoo Entries API
+  phrasing_intents:
+  - id: listFormEntries
+    intent: List submissions to a form
+    question: What entries have been sent to a particular Wufoo form?
+  - id: submitFormEntry
+    intent: Submit a new entry to a form
+    question: How do I submit a new submission to a form?
+  - id: countFormEntries
+    intent: Count a form's submissions
+    question: How many entries has a form received?
+  - id: listReportEntries
+    intent: List entries matching report criteria
+    question: How do I see the entries that match a saved report?
+  - id: countReportEntries
+    intent: Count entries in a report
+    question: How many entries are in a saved report?
+  phrasing_ops: 5
   slug: wufoo-entries-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Read the field structure of a form or report.
   name: Wufoo Fields API
+  phrasing_intents:
+  - id: listFormFields
+    intent: Get the fields of a form
+    question: What fields does a particular Wufoo form have?
+  - id: listReportFields
+    intent: Get the fields of a report
+    question: Which fields does a report use to build its summary?
+  phrasing_ops: 2
   slug: wufoo-fields-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Read forms and their metadata.
   name: Wufoo Forms API
+  phrasing_intents:
+  - id: listForms
+    intent: List all forms
+    question: Which online forms do I have in Wufoo?
+  - id: getForm
+    intent: Get a form by hash or title
+    question: How do I look up one form by its title?
+  phrasing_ops: 2
   slug: wufoo-forms-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Exchange credentials for an API key.
   name: Wufoo Login API
+  phrasing_intents:
+  - id: login
+    intent: Exchange user credentials for a Wufoo API key
+    question: Can I get a user's Wufoo API key from their email and password?
+  phrasing_ops: 1
   slug: wufoo-login-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Read reports built on top of forms.
   name: Wufoo Reports API
+  phrasing_intents:
+  - id: listReports
+    intent: List all reports in the account
+    question: Which reports are available in my Wufoo account?
+  - id: getReport
+    intent: Get one report by hash or title
+    question: How do I fetch a single report by its hash?
+  - id: listReportEntries
+    intent: List entries matching a report's criteria
+    question: How do I pull the entries that a report matches?
+  - id: countReportEntries
+    intent: Count entries matching a report
+    question: How many entries does a report match?
+  - id: listReportFields
+    intent: List the field structure of a report
+    question: What fields make up a report's structure?
+  phrasing_ops: 5
   slug: wufoo-reports-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Read account user information.
   name: Wufoo Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in a Wufoo account
+    question: Which users have access to my Wufoo account?
+  phrasing_ops: 1
   slug: wufoo-users-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Subscribe to and unsubscribe from form submission webhooks.
   name: Wufoo Webhooks API
+  phrasing_intents:
+  - id: putFormWebhook
+    intent: Subscribe a URL to form submissions
+    question: How do I send every form submission to a webhook URL?
+  - id: deleteFormWebhook
+    intent: Unsubscribe a form webhook
+    question: How do I stop a webhook from receiving form submissions?
+  phrasing_ops: 2
   slug: wufoo-webhooks-api
 - baseURL: https://{subdomain}.wufoo.com/api/v3
   baseurl_source: declared
   description: Read widgets inside reports.
   name: Wufoo Widgets API
+  phrasing_intents:
+  - id: listReportWidgets
+    intent: List the widgets on a report
+    question: What widgets make up a report in Wufoo?
+  phrasing_ops: 1
   slug: wufoo-widgets-api
 arazzos:
 - description: Confirm a form exists, then subscribe a URL to its submission webhook.
@@ -374,6 +459,11 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/wufoo/Wufoo-jQuery-API-Wrapper
+- group: other
+  href: https://artifacts.apis.io/wufoo/privacy/wufoo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wufoo-privacy-policy.yml
 created: '2026-05-23'
 description: Wufoo is an online form-builder owned by SurveyMonkey Inc. It lets non-developers build registration forms, surveys, contact forms, application forms, and payment forms through a drag-and-drop interface, then collect and report on submissions. Wufoo exposes a v3 REST API (Basic Auth, JSON/XML) over Forms, Entries, Fields, Users, Reports, Widgets, Comments, and Webhooks, plus push webhooks that POST form data to subscriber URLs at submission time.
 examples:
@@ -440,13 +530,13 @@ modified: '2026-05-23'
 name: Wufoo
 nav: Providers
 network: true
-overview: 'Wufoo publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Comments API, Entries API, and 7 more. Tagged areas include Forms, Form Builder, Surveys, Data Collection, and Webhook.
+overview: 'Wufoo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Webhooks, Comments API, Entries API, and 7 more. Tagged areas include Forms, Form Builder, Surveys, Data Collection, and Webhook.
 
 
   The Wufoo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Wufoo''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 34 more developer resources.'
+  Wufoo''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, signup flow, pricing, and 35 more developer resources.'
 plans:
 - name: Wufoo Plans Pricing
   plan_count: 5
@@ -454,7 +544,7 @@ plans:
 - name: Wufoo Price Estimates
   plan_count: 0
   slug: wufoo-price-estimates
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Wufoo Rate Limits
@@ -497,9 +587,26 @@ rules:
   slug: wufoo-rest-v3-rules
 score:
   band: strong
-  composite: 56.7
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 19.5
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.32
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
@@ -507,13 +614,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 63.8
     contract_governance: 27.3
     contract_quality: 67.3
     developer_ergonomics: 75.0
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 56.7
+    operational_transparency: 19.0
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     contracts:
@@ -526,9 +633,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -18,22 +18,24 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
-    error_semantics: verified
+    dynamic_client_registration: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Adt Agentic Access
+  name: ADT Agentic Access
   operation_count: 18
   slug: adt-agentic-access
   summary_line: 18 operations · 5 acting · 1 human-in-the-loop
@@ -59,8 +62,8 @@ apis:
   description: Manage access codes and user permissions
   name: ADT Access Codes API
   slug: adt-access-codes-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Manage access control panels, credentials, and schedules
   name: ADT Access Control API
   slug: adt-access-control-api
@@ -79,8 +82,8 @@ apis:
   description: Retrieve security events and alarm history
   name: ADT Events API
   slug: adt-events-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Generate security and compliance reports
   name: ADT Reports API
   slug: adt-reports-api
@@ -89,13 +92,13 @@ apis:
   description: Manage security systems and arming states
   name: ADT Security Systems API
   slug: adt-security-systems-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Manage business site security systems
   name: ADT Sites API
   slug: adt-sites-api
-- baseURL: https://api.adt.com/v1
-  baseurl_source: declared
+- baseURL: https://api.adt.com/business/v1
+  baseurl_source: contract
   description: Manage security system users and permissions
   name: ADT Users API
   slug: adt-users-api
@@ -356,7 +359,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Adt Finops
+  name: ADT Finops
   primary_unit: ''
   service_category: Security and Monitoring
   slug: adt-finops
@@ -530,7 +533,7 @@ overview: 'ADT is listed with 10 APIs on the [APIs.io](https://apis.io/) network
 
   ADT''s developer surface includes authentication, developer portal, support, engineering blog, signup flow, and 18 more developer resources.'
 plans:
-- name: Adt Plans Pricing
+- name: ADT Plans Pricing
   plan_count: 0
   slug: adt-plans-pricing
 press:
@@ -552,7 +555,7 @@ press:
 random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Adt Rate Limits
+  name: ADT Rate Limits
   slug: adt-rate-limits
 rules:
 - authorship: generated
@@ -579,15 +582,32 @@ rules:
     warn: 15
   slug: adt-spectral-rules
 scopes:
-- name: Adt Scopes
+- name: ADT Scopes
   scope_count: 36
   slug: adt-scopes
   summary_line: 36 scopes · authorizationCode
 score:
   band: thin
-  composite: 34.6
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.66
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
@@ -595,13 +615,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 45.5
-    contract_quality: 25.7
+    contract_quality: 29.5
     developer_ergonomics: 39.3
     discoverability: 71.4
     operational_transparency: 0.0
-  previous_composite: 34.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -616,9 +642,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -626,11 +652,11 @@ score:
 screenshot: https://apis.io/screenshots/adt/adt-2026-06-20T165203.png
 security:
 - kind: authentication
-  name: Adt Authentication
+  name: ADT Authentication
   slug: adt-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Adt Domain Security
+  name: ADT Domain Security
   slug: adt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adt

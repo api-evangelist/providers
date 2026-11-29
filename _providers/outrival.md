@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 52
-  human_in_the_loop: 52
-  name: Outrival Agentic Access
-  operation_count: 100
+- acting_count: 48
+  human_in_the_loop: 0
+  name: OutRival Agentic Access
+  operation_count: 92
   slug: outrival-agentic-access
-  summary_line: 100 operations · 52 acting · 52 human-in-the-loop
+  summary_line: 92 operations · 48 acting
 api_count: 2
 apis:
 - baseURL: https://api.outrival.com
@@ -401,6 +405,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outrival-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/outrival/terms/outrival-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outrival-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outrival/privacy/outrival-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outrival-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outrival/compliance/outrival-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/outrival-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/outrival/eligibility/outrival-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outrival-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/outrival/ai-preferences/outrival-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/outrival-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/outrival/data-license/outrival-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/outrival-data-license.yml
 created: '2026-07-17'
 description: OutRival is a conversational AI platform that deploys AI agents ("Digital Workers" / companions) to handle high-volume customer engagement across voice calls, SMS, and chat. Its REST API and Companion Builder let developers create and configure assistants, build multi-node conversation workflows, initiate outbound phone calls, upload knowledge files, manage organization API keys, and receive real-time server events over signed webhooks. OutRival serves higher education, travel, healthcare, insurance, home services, and financial services, and is SOC 2 Type 2 attested. Surfaced as a portfolio company of Initialized Capital and enriched into the API Evangelist network from its published OpenAPI (v1 and v2), docs, and SDK.
 image: https://www.outrival.com/assets/og_card.png
@@ -409,14 +443,14 @@ modified: '2026-07-20'
 name: OutRival
 nav: Providers
 network: true
-overview: 'OutRival publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ai Chat Sessions API, Assistants API, Assistants Chat Configuration API, and 22 more. Tagged areas include Company, Enterprise Saas, Conversational AI, AI Agents, and Voice.
+overview: 'OutRival publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Ai Chat Sessions API, Assistants API, Assistants Chat Configuration API, and 22 more. Tagged areas include Company, Enterprise Saas, Conversational AI, AI Agents, and Voice.
 
 
   The OutRival catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OutRival''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 26 more developer resources.'
-random_paper: 22
+  OutRival''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 32 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -432,9 +466,26 @@ rules:
   slug: outrival-rules
 score:
   band: developing
-  composite: 51.3
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.26
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -442,13 +493,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 53.1
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 51.3
+    operational_transparency: 21.4
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -465,8 +516,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -474,19 +525,19 @@ score:
 screenshot: https://apis.io/screenshots/outrival/outrival-2026-08-07T191105.png
 security:
 - kind: authentication
-  name: Outrival Authentication
+  name: OutRival Authentication
   slug: outrival-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Outrival Domain Security
+  name: OutRival Domain Security
   slug: outrival-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Outrival Vulnerability Disclosure
+  name: OutRival Vulnerability Disclosure
   slug: outrival-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Outrival Trust Center
+  name: OutRival Trust Center
   slug: outrival-trust-center
   summary_line: SOC 2
 skill_count: 3

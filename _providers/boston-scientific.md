@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -150,6 +154,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/boston-scientific-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/boston-scientific/terms/boston-scientific-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/boston-scientific-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/boston-scientific/privacy/boston-scientific-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/boston-scientific-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/boston-scientific/eligibility/boston-scientific-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/boston-scientific-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/boston-scientific/ai-preferences/boston-scientific-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/boston-scientific-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/boston-scientific/data-license/boston-scientific-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/boston-scientific-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: Boston Scientific's only published integration contract — the LATITUDE Integration IDCO and HL7 Specifications, which pins HL7 v2.6 / IHE PCD-09 / ISO-IEEE 11073-10103:2014 by name — ships exclusively as a 7 MB PDF on the eLabeling CDN, with no OpenAPI, AsyncAPI or schema anywhere alongside it.
@@ -175,7 +204,7 @@ network: true
 overview: 'Boston Scientific is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Medical Devices, Digital Health, Cardiology, Urology, and Endoscopy.
 
 
-  Boston Scientific''s developer surface includes documentation, support, engineering blog, signup flow, changelog, and 19 more developer resources.'
+  Boston Scientific''s developer surface includes documentation, support, engineering blog, signup flow, changelog, and 24 more developer resources.'
 plans:
 - name: Boston Scientific Plans Pricing
   plan_count: 0
@@ -196,16 +225,27 @@ press:
 - date: ''
   title: Using AI to predict and prevent cardiac emergencies
   url: https://news.bostonscientific.com/ai-diagnostic-heart-failure-symptoms-arrythmia
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Boston Scientific Rate Limits
   slug: boston-scientific-rate-limits
 score:
-  band: emerging
-  composite: 24.9
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 24.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -213,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 28.9
-  previous_composite: 24.9
+    operational_transparency: 28.6
+  previous_composite: 26.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -229,8 +269,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

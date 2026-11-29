@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Flight Mcp Com Agentic Access
+  name: flight-mcp-com Agentic Access
   operation_count: 6
   slug: flight-mcp-com-agentic-access
   summary_line: 6 operations
@@ -58,6 +62,7 @@ apis:
   slug: flight-mcp-com-flights-api
 - baseURL: https://flight-mcp.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Healthz API from flight-mcp-com — 1 operation(s) for healthz.
   name: flight-mcp-com Healthz API
   slug: flight-mcp-com-healthz-api
@@ -160,6 +165,21 @@ common:
   title: ''
   type: Support
   url: https://flight-mcp.com/support
+- group: commercial
+  href: https://artifacts.apis.io/flight-mcp-com/terms/flight-mcp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flight-mcp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flight-mcp-com/privacy/flight-mcp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flight-mcp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flight-mcp-com/eligibility/flight-mcp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flight-mcp-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -196,18 +216,18 @@ modified: '2026-10-30'
 name: flight-mcp-com
 nav: Providers
 network: true
-overview: 'flight-mcp-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Flights API and Healthz API. Tagged areas include Travel, Flights, MCP, and Search.
+overview: 'flight-mcp-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Flights API and Healthz API. Tagged areas include Travel, Flights, MCP, and Search.
 
 
   The flight-mcp-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  flight-mcp-com''s developer surface includes sandbox, authentication, documentation, pricing, support, and 16 more developer resources.'
+  flight-mcp-com''s developer surface includes sandbox, authentication, documentation, pricing, support, and 19 more developer resources.'
 plans:
-- name: Flight Mcp Com Plans Pricing
+- name: flight-mcp-com Plans Pricing
   plan_count: 3
   slug: flight-mcp-com-plans-pricing
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -222,24 +242,47 @@ rules:
     warn: 1
   slug: flight-mcp-com-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.02
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 67.8
     catalog_earned_first_party: 12.0
     catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 57.7
-    developer_ergonomics: 22.6
-    discoverability: 53.6
+    contract_quality: 65.5
+    developer_ergonomics: 33.3
+    discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 46.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -254,22 +297,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/flight-mcp-com/flight-mcp-com-2026-11-03T132143.png
 security:
 - kind: authentication
-  name: Flight Mcp Com Authentication
+  name: flight-mcp-com Authentication
   slug: flight-mcp-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Flight Mcp Com Domain Security
+  name: flight-mcp-com Domain Security
   slug: flight-mcp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: flight-mcp-com

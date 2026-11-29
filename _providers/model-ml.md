@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -77,6 +81,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/model-ml-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/model-ml/terms/model-ml-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/model-ml-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/model-ml/privacy/model-ml-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/model-ml-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/model-ml/compliance/model-ml-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/model-ml-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/model-ml/eligibility/model-ml-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/model-ml-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/model-ml/ai-preferences/model-ml-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/model-ml-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/model-ml/data-license/model-ml-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/model-ml-data-license.yml
 created: '2026-07-17'
 description: Model ML is an AI-native platform for financial services that embeds an agentic "finance agent" into the tools professionals already use — Excel, PowerPoint, Outlook, its own app, and a firm's internal systems. It automates deliverables through Workflows, runs compound-intelligence analysis via Grids, performs document review and risk assessment, captures information with a Notetaker, and answers questions through Chat and agentic dashboards backed by real-time data connections. It targets investment banking, consulting, private equity and credit, and asset and wealth management. Model ML is a fintech company backed by QED Investors. The company publishes a trust center and a security program (ISO/IEC 27001, SOC 2 Type II, GDPR) but does not currently expose a public developer API, SDK, or API documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/model-ml.png
@@ -92,13 +126,24 @@ network: true
 overview: 'Model ML is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Artificial Intelligence, Financial Services, and AI Agents.
 
 
-  Model ML''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 23
+  Model ML''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 14.4
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 20.4
+      score: 14.1
+      weight: 0.15
+    base: 18.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.32
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,13 +151,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 51.7
-    operational_transparency: 10.5
-  previous_composite: 14.4
+    discoverability: 58.3
+    operational_transparency: 9.5
+  previous_composite: 17.3
   provenance:
     mcp: first-party
   regulatory:
@@ -121,8 +166,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 14.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,11 +176,11 @@ score:
 screenshot: https://apis.io/screenshots/model-ml/model-ml-2026-08-07T183924.png
 security:
 - kind: domain-security
-  name: Model Ml Domain Security
+  name: Model ML Domain Security
   slug: model-ml-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Model Ml Trust Center
+  name: Model ML Trust Center
   slug: model-ml-trust-center
   summary_line: ISO/IEC 27001, SOC 2 Type II, GDPR
 slug: model-ml

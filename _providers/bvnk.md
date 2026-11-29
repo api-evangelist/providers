@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.1
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 20
+- acting_count: 18
   human_in_the_loop: 0
-  name: Bvnk Agentic Access
+  name: BVNK Agentic Access
   operation_count: 54
   slug: bvnk-agentic-access
-  summary_line: 54 operations · 20 acting
+  summary_line: 54 operations · 18 acting
 api_count: 2
 apis:
 - description: The BVNK Cards API issues and manages virtual cards linked to BVNK wallets — card creation, renewal, cancellation, freeze/unfreeze, spend limits, eligibility checks, sensitive-card-detail tokens, card
@@ -69,6 +73,7 @@ apis:
   slug: bvnk-channels-api
 - baseURL: https://api.bvnk.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Currencies API from BVNK — 3 operation(s) for currencies.
   name: BVNK Currencies API
   slug: bvnk-currencies-api
@@ -382,6 +387,26 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/bvnk-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/bvnk/terms/bvnk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bvnk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bvnk/compliance/bvnk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bvnk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bvnk/eligibility/bvnk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bvnk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bvnk/data-license/bvnk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bvnk-data-license.yml
 created: '2026-08-08'
 description: BVNK is a stablecoin payments infrastructure company that lets businesses move money between fiat and stablecoins over a single API. The platform covers merchant crypto payment collection through payment links and blockchain channels, embedded stablecoin wallets and named virtual accounts (vIBAN) in EUR, GBP and USD, fiat pay-ins and payouts over SWIFT, ACH, Fedwire and local rails, on-ramp and off-ramp conversion, card issuing, treasury and trading, plus customer onboarding, compliance and Travel Rule workflows. Developers integrate over a REST API authenticated with Hawk HMAC-SHA256 request signing, with webhooks for every payment, wallet, card and onboarding lifecycle event, a full sandbox with a payment simulator, and a Postman collection generated from the OpenAPI. BVNK operates as a regulated EMI in the UK (FCA) and Malta (MFSA), is ISO 27001:2022 and SOC 2 Type II certified, and also runs the Layer1 institutional digital-asset platform.
 image: https://cdn.prod.website-files.com/66dacc76fb28939d860bf57c/66fc3ae406ca2e2c41d2ccff_og-image.png
@@ -394,14 +419,14 @@ modified: '2026-08-08'
 name: BVNK
 nav: Providers
 network: true
-overview: 'BVNK publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Asset Pool API, Channels API, and 14 more. Tagged areas include Company, Payments, Stablecoins, Cryptocurrency, and Wallets.
+overview: 'BVNK publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Address API, Asset Pool API, Channels API, and 14 more. Tagged areas include Company, Payments, Stablecoins, Cryptocurrency, and Wallets.
 
 
   The BVNK catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  BVNK''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 35 more developer resources.'
-random_paper: 1
+  BVNK''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 39 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -416,15 +441,32 @@ rules:
     warn: 9
   slug: bvnk-rules
 scopes:
-- name: Bvnk Scopes
+- name: BVNK Scopes
   scope_count: 156
   slug: bvnk-scopes
   summary_line: 156 scopes · clientCredentials
 score:
   band: strong
-  composite: 55.9
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 19.5
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.57
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -432,13 +474,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 57.0
+    contract_quality: 59.3
     developer_ergonomics: 75.6
     discoverability: 71.7
-    operational_transparency: 50.0
-  previous_composite: 55.9
+    operational_transparency: 47.6
+  previous_composite: 56.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -460,9 +502,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -470,15 +512,15 @@ score:
 screenshot: https://apis.io/screenshots/bvnk/bvnk-2026-08-17T080753.png
 security:
 - kind: authentication
-  name: Bvnk Authentication
+  name: BVNK Authentication
   slug: bvnk-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 4 schemes
 - kind: domain-security
-  name: Bvnk Domain Security
+  name: BVNK Domain Security
   slug: bvnk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Bvnk Trust Center
+  name: BVNK Trust Center
   slug: bvnk-trust-center
   summary_line: ISO 27001:2022, SOC 2 Type II
 skill_count: 6

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
-  name: Tradestation Agentic Access
+  name: TradeStation Agentic Access
   operation_count: 23
   slug: tradestation-agentic-access
-  summary_line: 23 operations · 7 acting
+  summary_line: 23 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://api.tradestation.com
@@ -106,6 +110,11 @@ collections:
   name: TradeStation Accounts Reference Data API
   slug: open-tradestation-reference-data-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tradestation/capabilities/tradestation-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tradestation-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/tradestation/plans/tradestation-plans-pricing.yml
   title: ''
@@ -185,15 +194,15 @@ created: '2026-03-24'
 description: TradeStation is a financial brokerage and trading platform offering a collection of RESTful brokerage and market data services for building trading applications for stocks, options, futures, and cryptocurrency. The API provides endpoints for account management, order placement and execution, real-time and historical market data, option chains, symbol information, and HTTP streaming for live market feeds. TradeStation supports advanced order types including bracket, OCO, OSO, and multi-leg options orders with OAuth2 authentication.
 examples:
 - key_count: 2
-  name: Tradestation Get Quotes Example
+  name: TradeStation Get Quotes Example
   slug: tradestation-get-quotes-example
 - key_count: 2
-  name: Tradestation Place Order Example
+  name: TradeStation Place Order Example
   slug: tradestation-place-order-example
 finops:
 - has_sources: false
   method: generated
-  name: Tradestation Finops
+  name: TradeStation Finops
   primary_unit: request
   service_category: API
   slug: tradestation-finops
@@ -204,7 +213,7 @@ json_schemas:
   property_count: 12
   slug: tradestation-order
 json_structures:
-- name: Tradestation Order Structure
+- name: TradeStation Order Structure
   property_count: 0
   slug: tradestation-order-structure
 jsonld:
@@ -217,21 +226,21 @@ modified: '2026-05-19'
 name: TradeStation
 nav: Providers
 network: true
-overview: 'TradeStation publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Streaming API, Accounts API, Market Data API, and 3 more. Tagged areas include Brokerage, Cryptocurrency, Finance, Futures, and Market Data.
+overview: 'TradeStation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Streaming API, Accounts API, Market Data API, and 3 more. Tagged areas include Brokerage, Cryptocurrency, Finance, Futures, and Market Data.
 
 
   The TradeStation catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  TradeStation''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 13 more developer resources.'
+  TradeStation''s developer surface includes authentication, documentation, GitHub presence, engineering blog, and 14 more developer resources.'
 plans:
-- name: Tradestation Plans Pricing
+- name: TradeStation Plans Pricing
   plan_count: 3
   slug: tradestation-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Tradestation Rate Limits
+  name: TradeStation Rate Limits
   slug: tradestation-rate-limits
 rules:
 - authorship: generated
@@ -270,15 +279,32 @@ rules:
     warn: 5
   slug: tradestation-rules
 scopes:
-- name: Tradestation Scopes
+- name: TradeStation Scopes
   scope_count: 3
   slug: tradestation-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 38.8
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.21
+      facet: regulatory
+      mean: 20.6
+      score: 28.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.49
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 62.4
     catalog_earned_first_party: 0.0
     catalog_gap: 52.6
@@ -286,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 66.8
+    contract_quality: 68.4
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 38.8
+    operational_transparency: 11.9
+  previous_composite: 37.5
   provenance:
     agentic_access: derived
     contracts:
@@ -305,9 +331,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,11 +341,11 @@ score:
 screenshot: https://apis.io/screenshots/tradestation/tradestation-2026-08-17T125935.png
 security:
 - kind: authentication
-  name: Tradestation Authentication
+  name: TradeStation Authentication
   slug: tradestation-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Tradestation Domain Security
+  name: TradeStation Domain Security
   slug: tradestation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tradestation

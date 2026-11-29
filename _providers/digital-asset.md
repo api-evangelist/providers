@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - baseURL: https://api.utilities.digitalasset.com
@@ -236,6 +240,21 @@ common:
   title: ''
   type: Overlay
   url: overlays/digital-asset-utilities-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/digital-asset/privacy/digital-asset-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digital-asset-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/digital-asset/deprecation/digital-asset-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/digital-asset-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digital-asset/compliance/digital-asset-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/digital-asset-compliance.yml
 created: '2026-08-04'
 description: 'Digital Asset is the company behind Canton, a privacy-enabled public blockchain built for regulated institutional finance, and Daml, the smart-contract language that runs on it. Its commercial products sit on top of the Canton Network: the DA Registry, a production platform for issuing, minting, burning, transferring and redeeming institutional-grade tokenized assets with credential-based allowlists, blocklists and proof-of-transfer; xReserve, which brings Circle''s USDC onto Canton; and a Covalidation Service for operating validator infrastructure. Its public developer surface is the Utilities (Operator Backend) API plus four Canton Token Standard (CIP-56) off-ledger APIs — token metadata, transfer instruction, allocation and allocation instruction — all published as OpenAPI 3.0 and served across MainNet, TestNet and DevNet environments. Digital Asset also publishes an A2A agent card and a packaged Agent Skill for its Registry workflows.'
 image: https://www.digitalasset.com/favicon.ico
@@ -244,14 +263,14 @@ modified: '2026-10-06'
 name: Digital Asset
 nav: Providers
 network: true
-overview: 'Digital Asset publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Common API, Operator API, Public API, and 1 more. Tagged areas include Blockchain, Tokenization, Digital Assets, Financial Services, and Distributed Ledger.
+overview: 'Digital Asset publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Common API, Operator API, Public API, and 1 more. Tagged areas include Blockchain, Tokenization, Digital Assets, Financial Services, and Distributed Ledger.
 
 
   The Digital Asset catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Digital Asset''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 28 more developer resources.'
-random_paper: 3
+  Digital Asset''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 31 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -267,23 +286,40 @@ rules:
   slug: digital-asset-rules
 score:
   band: developing
-  composite: 50.0
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.15
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 44.1
+    contract_quality: 48.0
     developer_ergonomics: 85.7
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 49.4
+    operational_transparency: 40.5
+  previous_composite: 52.1
   provenance:
     conformance: derived
     contracts:
@@ -299,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

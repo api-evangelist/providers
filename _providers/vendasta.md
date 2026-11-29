@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.2
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 128
+- acting_count: 127
   human_in_the_loop: 0
   name: Vendasta Agentic Access
   operation_count: 396
   slug: vendasta-agentic-access
-  summary_line: 396 operations · 128 acting
+  summary_line: 396 operations · 127 acting
 api_count: 31
 apis:
 - baseURL: https://developers.vendasta.com/api/v1
@@ -181,8 +185,8 @@ apis:
     question: Can I deprovision and remove a user from my partner account through SCIM?
   phrasing_ops: 9
   slug: vendasta-user-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/advertising
+  baseurl_source: contract
   description: The Account Stats API from Vendasta — 2 operation(s) for account stats.
   name: Vendasta Account Stats API
   phrasing_intents:
@@ -194,8 +198,8 @@ apis:
     question: What results did one specific connected ad account deliver?
   phrasing_ops: 2
   slug: vendasta-account-stats-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The AnalyticsService API from Vendasta — 2 operation(s) for analyticsservice.
   name: Vendasta Analytics Service API
   phrasing_intents:
@@ -207,8 +211,8 @@ apis:
     question: What are the top 10 businesses by review count this quarter?
   phrasing_ops: 2
   slug: vendasta-analyticsservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Assistants API from Vendasta — 1 operation(s) for assistants.
   name: Vendasta Assistants API
   phrasing_intents:
@@ -217,8 +221,8 @@ apis:
     question: Which AI Employees are set up on an account?
   phrasing_ops: 1
   slug: vendasta-assistants-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Automation Runs API from Vendasta — 1 operation(s) for automation runs.
   name: Vendasta Automation Runs API
   phrasing_intents:
@@ -230,8 +234,8 @@ apis:
     question: Which HTTP verbs does the automation runs endpoint accept for CORS?
   phrasing_ops: 2
   slug: vendasta-automation-runs-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Automations API from Vendasta — 2 operation(s) for automations.
   name: Vendasta Automations API
   phrasing_intents:
@@ -249,8 +253,8 @@ apis:
     question: What does a specific automation do and how is it set up?
   phrasing_ops: 4
   slug: vendasta-automations-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The BlogPostsService API from Vendasta — 2 operation(s) for blogpostsservice.
   name: Vendasta Blog Posts Service API
   phrasing_intents:
@@ -262,8 +266,8 @@ apis:
     question: Can I change the content of a blog post after it's been created?
   phrasing_ops: 2
   slug: vendasta-blogpostsservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Business Categories API from Vendasta — 1 operation(s) for business categories.
   name: Vendasta Business Categories API
   phrasing_intents:
@@ -275,8 +279,8 @@ apis:
     question: Which HTTP verbs does the business categories endpoint allow cross-origin?
   phrasing_ops: 2
   slug: vendasta-business-categories-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/reputation
+  baseurl_source: contract
   description: The Business Location Reviews API from Vendasta — 2 operation(s) for business location reviews.
   name: Vendasta Business Location Reviews API
   phrasing_intents:
@@ -291,8 +295,8 @@ apis:
     question: Can AI draft a response to a customer review for me?
   phrasing_ops: 3
   slug: vendasta-business-location-reviews-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Business Locations API from Vendasta — 2 operation(s) for business locations.
   name: Vendasta Business Locations API
   phrasing_intents:
@@ -316,8 +320,8 @@ apis:
     question: Can I change a location's details without resending every field?
   phrasing_ops: 6
   slug: vendasta-business-locations-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Cache API from Vendasta — 1 operation(s) for cache.
   name: Vendasta Cache API
   phrasing_intents:
@@ -326,8 +330,8 @@ apis:
     question: Why aren't my site changes showing, and can I clear the hosted site cache?
   phrasing_ops: 1
   slug: vendasta-cache-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/advertising
+  baseurl_source: contract
   description: The Campaign Info API from Vendasta — 2 operation(s) for campaign info.
   name: Vendasta Campaign Info API
   phrasing_intents:
@@ -339,8 +343,8 @@ apis:
     question: What details are available for one ad campaign?
   phrasing_ops: 2
   slug: vendasta-campaign-info-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/advertising
+  baseurl_source: contract
   description: The Campaign Stats API from Vendasta — 2 operation(s) for campaign stats.
   name: Vendasta Campaign Stats API
   phrasing_intents:
@@ -352,8 +356,8 @@ apis:
     question: What are the results for one particular advertising campaign?
   phrasing_ops: 2
   slug: vendasta-campaign-stats-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Citations API from Vendasta — 2 operation(s) for citations.
   name: Vendasta Citations API
   phrasing_intents:
@@ -368,8 +372,8 @@ apis:
     question: Which HTTP verbs does the citations endpoint allow for CORS?
   phrasing_ops: 3
   slug: vendasta-citations-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Composer API from Vendasta — 1 operation(s) for composer.
   name: Vendasta Composer API
   phrasing_intents:
@@ -378,8 +382,8 @@ apis:
     question: Can I edit several scheduled social posts in one request?
   phrasing_ops: 1
   slug: vendasta-composer-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/advertising
+  baseurl_source: contract
   description: The Connected Accounts API from Vendasta — 2 operation(s) for connected accounts.
   name: Vendasta Connected Accounts API
   phrasing_intents:
@@ -391,8 +395,8 @@ apis:
     question: Which advertising accounts are connected to a business location?
   phrasing_ops: 2
   slug: vendasta-connected-accounts-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The ConversationService API from Vendasta — 2 operation(s) for conversationservice.
   name: Vendasta Conversation Service API
   phrasing_intents:
@@ -404,8 +408,8 @@ apis:
     question: What chat widgets are configured in a namespace?
   phrasing_ops: 2
   slug: vendasta-conversationservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Countries API from Vendasta — 4 operation(s) for countries.
   name: Vendasta Countries API
   phrasing_intents:
@@ -435,8 +439,8 @@ apis:
     question: Which HTTP verbs does a single state or province endpoint permit?
   phrasing_ops: 8
   slug: vendasta-countries-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMAssociationService API from Vendasta — 6 operation(s) for crmassociationservice.
   name: Vendasta CRM Association Service API
   phrasing_intents:
@@ -460,8 +464,8 @@ apis:
     question: Can I tag an existing link between two CRM records?
   phrasing_ops: 6
   slug: vendasta-crmassociationservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMCompanyService API from Vendasta — 6 operation(s) for crmcompanyservice.
   name: Vendasta CRM Company Service API
   phrasing_intents:
@@ -485,8 +489,8 @@ apis:
     question: Can I change details on a company already in the CRM?
   phrasing_ops: 6
   slug: vendasta-crmcompanyservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMCustomObjectService API from Vendasta — 9 operation(s) for crmcustomobjectservice.
   name: Vendasta CRM Custom Object Service API
   phrasing_intents:
@@ -516,8 +520,8 @@ apis:
     question: Can I change only certain fields on an existing custom object?
   phrasing_ops: 9
   slug: vendasta-crmcustomobjectservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMCustomObjectTypeService API from Vendasta — 5 operation(s) for crmcustomobjecttypeservice.
   name: Vendasta CRM Custom Object Type Service API
   phrasing_intents:
@@ -538,8 +542,8 @@ apis:
     question: Can I rename or change the definition of a custom object type?
   phrasing_ops: 5
   slug: vendasta-crmcustomobjecttypeservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMFieldSchemaCustomizationService API from Vendasta — 5 operation(s) for crmfieldschemacustomizationservice.
   name: Vendasta CRM Field Schema Customization Service API
   phrasing_intents:
@@ -560,8 +564,8 @@ apis:
     question: Can I edit a field customization I already made?
   phrasing_ops: 5
   slug: vendasta-crmfieldschemacustomizationservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMFieldSchemaService API from Vendasta — 5 operation(s) for crmfieldschemaservice.
   name: Vendasta CRM Field Schema Service API
   phrasing_intents:
@@ -582,8 +586,8 @@ apis:
     question: Can I rename or change the settings of an existing CRM field?
   phrasing_ops: 5
   slug: vendasta-crmfieldschemaservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMOpportunityService API from Vendasta — 6 operation(s) for crmopportunityservice.
   name: Vendasta CRM Opportunity Service API
   phrasing_intents:
@@ -607,8 +611,8 @@ apis:
     question: Can I move an existing opportunity to a new stage or change its amount?
   phrasing_ops: 6
   slug: vendasta-crmopportunityservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The CRMService API from Vendasta — 6 operation(s) for crmservice.
   name: Vendasta CRM Service API
   phrasing_intents:
@@ -632,8 +636,8 @@ apis:
     question: Can I change a contact's phone number or email?
   phrasing_ops: 6
   slug: vendasta-crmservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/business
+  baseurl_source: contract
   description: The Customers API from Vendasta — 2 operation(s) for customers.
   name: Vendasta Customers API
   phrasing_intents:
@@ -660,8 +664,8 @@ apis:
     question: Which HTTP verbs are allowed on one customer resource?
   phrasing_ops: 7
   slug: vendasta-customers-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Drafts API from Vendasta — 8 operation(s) for drafts.
   name: Vendasta Drafts API
   phrasing_intents:
@@ -691,8 +695,8 @@ apis:
     question: Can I edit a set of multi-location drafts together?
   phrasing_ops: 8
   slug: vendasta-drafts-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Forms API from Vendasta — 9 operation(s) for forms.
   name: Vendasta Forms API
   phrasing_intents:
@@ -722,8 +726,8 @@ apis:
     question: How can I protect a form from spam with reCAPTCHA Enterprise?
   phrasing_ops: 9
   slug: vendasta-forms-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/glossary
+  baseurl_source: contract
   description: The Glossary-Contexts API from Vendasta — 3 operation(s) for glossary-contexts.
   name: Vendasta Glossary Contexts API
   phrasing_intents:
@@ -738,8 +742,8 @@ apis:
     question: Which glossary terms belong to a given context?
   phrasing_ops: 3
   slug: vendasta-glossary-contexts-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/glossary
+  baseurl_source: contract
   description: The Glossary-Terms API from Vendasta — 3 operation(s) for glossary-terms.
   name: Vendasta Glossary Terms API
   phrasing_intents:
@@ -754,8 +758,8 @@ apis:
     question: Which terms belong to a particular glossary context?
   phrasing_ops: 3
   slug: vendasta-glossary-terms-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/scim
+  baseurl_source: contract
   description: Group resource
   name: Vendasta Group API
   phrasing_intents:
@@ -770,8 +774,8 @@ apis:
     question: How do I add or remove members from a SCIM group?
   phrasing_ops: 3
   slug: vendasta-group-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Knowledge API from Vendasta — 5 operation(s) for knowledge.
   name: Vendasta Knowledge API
   phrasing_intents:
@@ -792,8 +796,8 @@ apis:
     question: Can I add text content to an AI Employee's knowledge base?
   phrasing_ops: 5
   slug: vendasta-knowledge-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/listings
+  baseurl_source: contract
   description: The Listing Profiles API from Vendasta — 1 operation(s) for listing profiles.
   name: Vendasta Listing Profiles API
   phrasing_intents:
@@ -805,8 +809,8 @@ apis:
     question: What business details are stored in a listing profile?
   phrasing_ops: 2
   slug: vendasta-listing-profiles-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/listings
+  baseurl_source: contract
   description: The Listing Scores API from Vendasta — 1 operation(s) for listing scores.
   name: Vendasta Listing Scores API
   phrasing_intents:
@@ -818,8 +822,8 @@ apis:
     question: Which HTTP verbs does the listing score endpoint accept cross-origin?
   phrasing_ops: 2
   slug: vendasta-listing-scores-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/listings
+  baseurl_source: contract
   description: The Listing Sync Listings API from Vendasta — 1 operation(s) for listing sync listings.
   name: Vendasta Listing Sync Listings API
   phrasing_intents:
@@ -831,8 +835,8 @@ apis:
     question: Which HTTP verbs does the listing sync endpoint accept for CORS?
   phrasing_ops: 2
   slug: vendasta-listing-sync-listings-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The ListingProductsService API from Vendasta — 1 operation(s) for listingproductsservice.
   name: Vendasta Listing Products Service API
   phrasing_intents:
@@ -841,8 +845,8 @@ apis:
     question: What is the listing sync status for my business across directories?
   phrasing_ops: 1
   slug: vendasta-listingproductsservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The ListingProfileService API from Vendasta — 1 operation(s) for listingprofileservice.
   name: Vendasta Listing Profile Service API
   phrasing_intents:
@@ -851,8 +855,8 @@ apis:
     question: Can I apply a set of edits to a business's listing profile keywords and details?
   phrasing_ops: 1
   slug: vendasta-listingprofileservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The ListingService API from Vendasta — 3 operation(s) for listingservice.
   name: Vendasta Listing Service API
   phrasing_intents:
@@ -867,8 +871,8 @@ apis:
     question: Which directory listings have been found for my business?
   phrasing_ops: 3
   slug: vendasta-listingservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The ListingSourceService API from Vendasta — 2 operation(s) for listingsourceservice.
   name: Vendasta Listing Source Service API
   phrasing_intents:
@@ -880,8 +884,8 @@ apis:
     question: Which listing sources are supported?
   phrasing_ops: 2
   slug: vendasta-listingsourceservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The MeetingExternal API from Vendasta — 9 operation(s) for meetingexternal.
   name: Vendasta Meeting External API
   phrasing_intents:
@@ -911,8 +915,8 @@ apis:
     question: What personal and team event types does one staff member have?
   phrasing_ops: 9
   slug: vendasta-meetingexternal-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/social
+  baseurl_source: contract
   description: The Messages API from Vendasta — 1 operation(s) for messages.
   name: Vendasta Messages API
   phrasing_intents:
@@ -927,8 +931,8 @@ apis:
     question: Can I schedule a social media message to go out later?
   phrasing_ops: 3
   slug: vendasta-messages-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Monitor API from Vendasta — 2 operation(s) for monitor.
   name: Vendasta Monitor API
   phrasing_intents:
@@ -940,8 +944,8 @@ apis:
     question: Was my site up or down over the last week?
   phrasing_ops: 2
   slug: vendasta-monitor-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The NetPromoterScoreService API from Vendasta — 4 operation(s) for netpromoterscoreservice.
   name: Vendasta Net Promoter Score Service API
   phrasing_intents:
@@ -959,8 +963,8 @@ apis:
     question: What NPS feedback has a business received from its customers?
   phrasing_ops: 4
   slug: vendasta-netpromoterscoreservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/advertising
+  baseurl_source: contract
   description: The Options API from Vendasta — 55 operation(s) for options.
   name: Vendasta Options API
   phrasing_intents:
@@ -990,8 +994,8 @@ apis:
     question: What methods does the statistics endpoint for a single campaign accept?
   phrasing_ops: 55
   slug: vendasta-options-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Order Custom Fields API from Vendasta — 1 operation(s) for order custom fields.
   name: Vendasta Order Custom Fields API
   phrasing_intents:
@@ -1006,8 +1010,8 @@ apis:
     question: Which HTTP verbs does an order custom fields record accept cross-origin?
   phrasing_ops: 3
   slug: vendasta-order-custom-fields-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Order Fulfillment Forms API from Vendasta — 3 operation(s) for order fulfillment forms.
   name: Vendasta Order Fulfillment Forms API
   phrasing_intents:
@@ -1031,8 +1035,8 @@ apis:
     question: Can I force a fulfillment form into review before every required field is filled?
   phrasing_ops: 6
   slug: vendasta-order-fulfillment-forms-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Orders API from Vendasta — 4 operation(s) for orders.
   name: Vendasta Orders API
   phrasing_intents:
@@ -1062,8 +1066,8 @@ apis:
     question: What custom field values were captured on an order?
   phrasing_ops: 9
   slug: vendasta-orders-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The PageSpeedService API from Vendasta — 1 operation(s) for pagespeedservice.
   name: Vendasta Page Speed Service API
   phrasing_intents:
@@ -1072,8 +1076,8 @@ apis:
     question: How fast does my website load on mobile compared to desktop?
   phrasing_ops: 1
   slug: vendasta-pagespeedservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Partner Activatable Products API from Vendasta — 2 operation(s) for partner activatable products.
   name: Vendasta Partner Activatable Products API
   phrasing_intents:
@@ -1091,8 +1095,8 @@ apis:
     question: Which HTTP verbs does the partnerActivatableProducts collection allow?
   phrasing_ops: 4
   slug: vendasta-partner-activatable-products-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Pipelines API from Vendasta — 5 operation(s) for pipelines.
   name: Vendasta Pipelines API
   phrasing_intents:
@@ -1113,8 +1117,8 @@ apis:
     question: Can I rename a pipeline or change its stages?
   phrasing_ops: 5
   slug: vendasta-pipelines-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Product Custom Fields API from Vendasta — 1 operation(s) for product custom fields.
   name: Vendasta Product Custom Fields API
   phrasing_intents:
@@ -1129,8 +1133,8 @@ apis:
     question: Which HTTP verbs are allowed on a product's custom fields endpoint?
   phrasing_ops: 3
   slug: vendasta-product-custom-fields-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Purchases API from Vendasta — 1 operation(s) for purchases.
   name: Vendasta Purchases API
   phrasing_intents:
@@ -1142,8 +1146,8 @@ apis:
     question: Which HTTP verbs does the purchases endpoint accept for CORS?
   phrasing_ops: 2
   slug: vendasta-purchases-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/org
+  baseurl_source: contract
   description: Endpoints related to Resource Operations
   name: Vendasta Resource Operations API
   phrasing_intents:
@@ -1173,8 +1177,8 @@ apis:
     question: Which contacts, companies or activities are stored in my CRM?
   phrasing_ops: 8
   slug: vendasta-resource-operations-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/reviews
+  baseurl_source: contract
   description: The Review Requests API from Vendasta — 1 operation(s) for review requests.
   name: Vendasta Review Requests API
   phrasing_intents:
@@ -1186,8 +1190,8 @@ apis:
     question: Which HTTP verbs does the reviewRequests endpoint allow cross-origin?
   phrasing_ops: 2
   slug: vendasta-review-requests-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The ReviewService API from Vendasta — 10 operation(s) for reviewservice.
   name: Vendasta Review Service API
   phrasing_intents:
@@ -1217,8 +1221,8 @@ apis:
     question: Are third-party reviews set to be published for these accounts?
   phrasing_ops: 10
   slug: vendasta-reviewservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Sales Account Custom Fields API from Vendasta — 1 operation(s) for sales account custom fields.
   name: Vendasta Sales Account Custom Fields API
   phrasing_intents:
@@ -1233,8 +1237,8 @@ apis:
     question: Which verbs can a browser use on a salesAccountCustomFields record?
   phrasing_ops: 3
   slug: vendasta-sales-account-custom-fields-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Sales Accounts API from Vendasta — 4 operation(s) for sales accounts.
   name: Vendasta Sales Accounts API
   phrasing_intents:
@@ -1264,8 +1268,8 @@ apis:
     question: Which verbs are allowed on the relationships/customFields link of a sales account?
   phrasing_ops: 10
   slug: vendasta-sales-accounts-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The SalesOrdersAuxiliaryFieldSchema API from Vendasta — 2 operation(s) for salesordersauxiliaryfieldschema.
   name: Vendasta Sales Orders Auxiliary Field Schema API
   phrasing_intents:
@@ -1277,8 +1281,8 @@ apis:
     question: Which custom fields has my partner defined for sales orders?
   phrasing_ops: 2
   slug: vendasta-salesordersauxiliaryfieldschema-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Send Welcome Email API from Vendasta — 1 operation(s) for send welcome email.
   name: Vendasta Send Welcome Email API
   phrasing_intents:
@@ -1290,8 +1294,8 @@ apis:
     question: Which HTTP verbs does the sendWelcomeEmail action allow for browsers?
   phrasing_ops: 2
   slug: vendasta-send-welcome-email-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The SEOService API from Vendasta — 2 operation(s) for seoservice.
   name: Vendasta SEO Service API
   phrasing_intents:
@@ -1303,8 +1307,8 @@ apis:
     question: Can I mark favorite keywords to track for a business?
   phrasing_ops: 2
   slug: vendasta-seoservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: Partner-facing endpoints for WordPress site information.
   name: Vendasta SiteDetail Service API
   phrasing_intents:
@@ -1313,8 +1317,8 @@ apis:
     question: What primary and alternate domains do my partner's WordPress sites use?
   phrasing_ops: 1
   slug: vendasta-sitedetail-service-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The SiteManager API from Vendasta — 5 operation(s) for sitemanager.
   name: Vendasta Site Manager API
   phrasing_intents:
@@ -1335,8 +1339,8 @@ apis:
     question: How much hosting resource did my site consume this month?
   phrasing_ops: 5
   slug: vendasta-sitemanager-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The SiteOptionsService API from Vendasta — 1 operation(s) for siteoptionsservice.
   name: Vendasta Site Options Service API
   phrasing_intents:
@@ -1345,8 +1349,8 @@ apis:
     question: Are there updates waiting to be applied on my hosted WordPress site?
   phrasing_ops: 1
   slug: vendasta-siteoptionsservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/social
+  baseurl_source: contract
   description: The Social Profiles API from Vendasta — 1 operation(s) for social profiles.
   name: Vendasta Social Profiles API
   phrasing_intents:
@@ -1358,8 +1362,8 @@ apis:
     question: Which HTTP verbs does the social profiles endpoint accept for CORS?
   phrasing_ops: 2
   slug: vendasta-social-profiles-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The SocialPostsV2 API from Vendasta — 2 operation(s) for socialpostsv2.
   name: Vendasta Social Posts V2 API
   phrasing_intents:
@@ -1371,8 +1375,8 @@ apis:
     question: How do I schedule posts across a business's social accounts?
   phrasing_ops: 2
   slug: vendasta-socialpostsv2-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Subscription Assignments API from Vendasta — 4 operation(s) for subscription assignments.
   name: Vendasta Subscription Assignments API
   phrasing_intents:
@@ -1402,8 +1406,8 @@ apis:
     question: Which verbs does the undoCancellation action endpoint accept from a browser?
   phrasing_ops: 8
   slug: vendasta-subscription-assignments-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Subscriptions API from Vendasta — 1 operation(s) for subscriptions.
   name: Vendasta Subscriptions API
   phrasing_intents:
@@ -1415,8 +1419,8 @@ apis:
     question: Which HTTP verbs does the subscriptions endpoint accept from a browser?
   phrasing_ops: 2
   slug: vendasta-subscriptions-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/scim
+  baseurl_source: contract
   description: System Operations
   name: Vendasta System Operations API
   phrasing_intents:
@@ -1440,8 +1444,8 @@ apis:
     question: Can I run many SCIM operations at once with a bulk request?
   phrasing_ops: 6
   slug: vendasta-system-operations-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/products/reviews
+  baseurl_source: contract
   description: The Templates API from Vendasta — 2 operation(s) for templates.
   name: Vendasta Templates API
   phrasing_intents:
@@ -1468,8 +1472,8 @@ apis:
     question: Which verbs can a browser use on a single review request template?
   phrasing_ops: 7
   slug: vendasta-templates-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/glossary
+  baseurl_source: contract
   description: The Terms API from Vendasta — 2 operation(s) for terms.
   name: Vendasta Terms API
   phrasing_intents:
@@ -1481,8 +1485,8 @@ apis:
     question: Can I change the definition of an existing glossary term?
   phrasing_ops: 2
   slug: vendasta-terms-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The User Custom Fields API from Vendasta — 2 operation(s) for user custom fields.
   name: Vendasta User Custom Fields API
   phrasing_intents:
@@ -1500,8 +1504,8 @@ apis:
     question: What verbs does the standalone userCustomFields record permit cross-origin?
   phrasing_ops: 4
   slug: vendasta-user-custom-fields-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/platform
+  baseurl_source: contract
   description: The Users API from Vendasta — 5 operation(s) for users.
   name: Vendasta Users API
   phrasing_intents:
@@ -1531,8 +1535,8 @@ apis:
     question: Which HTTP verbs does the user-to-location relationship endpoint support for CORS?
   phrasing_ops: 14
   slug: vendasta-users-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The VAnalytics API from Vendasta — 5 operation(s) for vanalytics.
   name: Vendasta V Analytics API
   phrasing_intents:
@@ -1553,8 +1557,8 @@ apis:
     question: Can I see the full details of a single metric data point?
   phrasing_ops: 5
   slug: vendasta-vanalytics-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The WordpressPluginService API from Vendasta — 1 operation(s) for wordpresspluginservice.
   name: Vendasta Wordpress Plugin Service API
   phrasing_intents:
@@ -1563,8 +1567,8 @@ apis:
     question: Can I publish a blog post straight to a business's WordPress site?
   phrasing_ops: 1
   slug: vendasta-wordpresspluginservice-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The WordpressService API from Vendasta — 3 operation(s) for wordpressservice.
   name: Vendasta Wordpress Service API
   phrasing_intents:
@@ -1589,8 +1593,8 @@ apis:
     question: How do I get an OAuth access token for server-to-server calls?
   phrasing_ops: 1
   slug: vendasta-oauth-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Sales Orders API from Vendasta — 3 operation(s) for sales orders.
   name: Vendasta Sales Orders API
   phrasing_intents:
@@ -1605,8 +1609,8 @@ apis:
     question: Which sales orders has my partner account received?
   phrasing_ops: 3
   slug: vendasta-sales-orders-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Search Service API from Vendasta — 2 operation(s) for search service.
   name: Vendasta Search Service API
   phrasing_intents:
@@ -1618,8 +1622,8 @@ apis:
     question: What does the site health report say for a WordPress site?
   phrasing_ops: 2
   slug: vendasta-search-service-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Site Info API from Vendasta — 1 operation(s) for site info.
   name: Vendasta Site Info API
   phrasing_intents:
@@ -1628,8 +1632,8 @@ apis:
     question: What hosted websites exist and what info is kept about them?
   phrasing_ops: 1
   slug: vendasta-site-info-api
-- baseURL: https://developers.vendasta.com/api/v1
-  baseurl_source: declared
+- baseURL: https://prod.apigateway.co/grpc
+  baseurl_source: contract
   description: The Social Posts API from Vendasta — 3 operation(s) for social posts.
   name: Vendasta Social Posts API
   phrasing_intents:
@@ -1886,6 +1890,16 @@ common:
   title: ''
   type: SCIM
   url: openapi/vendasta-scim-openapi.yml
+- group: operate
+  href: https://artifacts.apis.io/vendasta/deprecation/vendasta-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/vendasta-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vendasta/compliance/vendasta-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vendasta-compliance.yml
 created: '2026-07-17'
 description: 'Vendasta is an end-to-end commerce and operating platform that lets agencies, media companies, banks, telcos and other channel partners sell digital products and services to small and medium-sized businesses under their own brand. The platform bundles a white-label Marketplace of resellable products, a Business App client dashboard, CRM and sales pipeline, marketing automation, billing, managed WordPress hosting and a family of AI Employees. Vendasta exposes two distinct API surfaces. The API Gateway at prod.apigateway.co is the current one: 30 first-party OpenAPI documents covering Platform (business locations, users, orders, subscriptions, automations), CRM, SCIM 2.0 user provisioning, Local SEO, Reputation, Social, Customer Voice, Advertising Intelligence, AI Employees, AI Knowledge, Meetings, Forms and Website Pro — JSON:API over application/vnd.api+json, secured by OAuth2 with 73 published scopes, deliberately unversioned with per-operation x-lifecycle maturity. The legacy
   Marketplace API V1 at developers.vendasta.com/api/v1 remains for vendor apps: accounts, users, customers, add-ons, activities, executive reports and file groups, plus eight JWT-signed Marketplace webhooks. Headquartered in Saskatoon, Canada, Vendasta was founded in 2008.'
@@ -1903,13 +1917,13 @@ modified: '2026-10-06'
 name: Vendasta
 nav: Providers
 network: true
-overview: 'Vendasta publishes 87 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Activity API, Change Spend API, and 84 more. Tagged areas include Company, Software-as-a-Service, Marketplace, Small Business, and White Label.
+overview: 'Vendasta publishes 31 API contracts, indexed on the [APIs.io](https://apis.io/) network as 87 APIs, including Account API, Activity API, Change Spend API, and 84 more. Tagged areas include Company, Software-as-a-Service, Marketplace, Small Business, and White Label.
 
 
   The Vendasta catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Vendasta''s developer surface includes engineering blog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 39 more developer resources.'
+  Vendasta''s developer surface includes engineering blog, authentication, sandbox, documentation, API reference, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Vendasta Plans Pricing
   plan_count: 4
@@ -1917,7 +1931,7 @@ plans:
 - name: Vendasta Price Estimates
   plan_count: 0
   slug: vendasta-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Vendasta Rate Limits
@@ -1942,28 +1956,51 @@ scopes:
   summary_line: 73 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 81.2
+  composite: 77.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 67.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.49
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 67.5
     catalog_earned_first_party: 20.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.1
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 57.2
+    contract_quality: 57.6
     developer_ergonomics: 80.4
     discoverability: 78.6
-    operational_transparency: 81.6
+    operational_transparency: 81.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 77.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1980,9 +2017,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

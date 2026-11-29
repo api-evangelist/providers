@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.6
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -582,6 +586,26 @@ common:
   title: ''
   type: Pagination
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/meta/terms/meta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meta/privacy/meta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meta/eligibility/meta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meta-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/meta/data-license/meta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/meta-data-license.yml
 created: '2024-04-14T00:00:00.000Z'
 description: Collection of Meta (Facebook) platform APIs for social networking, messaging, advertising, content publishing, AI, and developer tools across Facebook, Instagram, WhatsApp, Threads, and Messenger.
 features:
@@ -644,12 +668,12 @@ overview: 'Meta is listed with 19 APIs on the [APIs.io](https://apis.io/) networ
   The Meta catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Meta''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 80 more developer resources.'
+  Meta''s developer surface includes authentication, changelog, CLI, sandbox, developer portal, documentation, getting-started guide, and 84 more developer resources.'
 plans:
 - name: Meta Plans Pricing
   plan_count: 3
   slug: meta-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Meta Rate Limits
@@ -673,9 +697,26 @@ scopes:
   summary_line: 15 scopes · implicit
 score:
   band: strong
-  composite: 56.5
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.95
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
@@ -683,13 +724,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 14.4
-    contract_quality: 46.8
+    contract_quality: 51.7
     developer_ergonomics: 89.3
     discoverability: 63.3
-    operational_transparency: 60.5
-  previous_composite: 56.5
+    operational_transparency: 54.8
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -705,8 +746,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

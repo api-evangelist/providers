@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.import2.com/api/v2.1
@@ -179,6 +183,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/import2-llms.txt
+- group: other
+  href: https://artifacts.apis.io/import2/compliance/import2-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/import2-compliance.yml
 created: '2026-07-17'
 description: Import2 is a fully automated data-migration platform that moves customer data between SaaS applications — CRM, helpdesk, and project-management tools — without CSV exports or custom development. Users connect a source and destination app and Import2 moves records, custom fields, pipelines, and deal stages directly over each app's API, processing data in real time on a temporary machine that is destroyed after the migration. It supports 50+ tools (Salesforce, HubSpot, Zendesk, Pipedrive, Asana, Monday.com, Jira and more) and offers a free sample migration before a full run. Import2 also exposes a partner/vendor API (v2.1) so SaaS vendors can create and track automated migrations programmatically, plus sibling tools ViaCSV and MyCRMBackup.
 image: https://cdn.prod.website-files.com/698e5a4787478ca03bb07614/699307813937eab1c0993d3d_webclip.png
@@ -187,14 +196,14 @@ modified: '2026-07-19'
 name: Import2
 nav: Providers
 network: true
-overview: 'Import2 publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Imports API and Tools API. Tagged areas include Company, Data Migration, Data Integration, CRM, and Help Desk.
+overview: 'Import2 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Imports API and Tools API. Tagged areas include Company, Data Migration, Data Integration, CRM, and Help Desk.
 
 
   The Import2 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Import2''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 19 more developer resources.'
-random_paper: 21
+  Import2''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, pricing, signup flow, and 20 more developer resources.'
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Import2 Rate Limits
@@ -213,10 +222,27 @@ rules:
     warn: 1
   slug: import2-rules
 score:
-  band: developing
-  composite: 40.1
+  band: thin
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.39
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -224,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 14.2
+    contract_quality: 15.5
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 40.1
+    operational_transparency: 23.8
+  previous_composite: 38.4
   provenance:
     conformance: derived
     contracts:
@@ -251,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

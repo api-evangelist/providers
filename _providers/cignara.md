@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -68,6 +72,31 @@ common:
   title: ''
   type: SignUp
   url: https://calendly.com/steve-cignara/30min
+- group: commercial
+  href: https://artifacts.apis.io/cignara/terms/cignara-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cignara-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cignara/privacy/cignara-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cignara-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cignara/compliance/cignara-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cignara-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cignara/eligibility/cignara-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cignara-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cignara/ai-preferences/cignara-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cignara-ai-preferences.yml
 created: '2026-07-17'
 description: Cignara is an enterprise AI platform that replaces traditional customer support (FAQ bots and IVR menus) with governed voice and chat AI agents that serve, sell, and grow. Its agents handle inbound and outbound phone and chat conversations end to end across 32+ languages, pulling customer context, applying business policy, executing transactions (checkout, scheduling, refunds, retention), and offering a real-time human copilot for support teams. The platform emphasizes in-region data sovereignty and hallucination-free, policy-bound actions grounded in each enterprise's own knowledge base. Founded 2026 (Y Combinator, Spring 2026) in San Francisco; legal entity ShopAdvisor Inc.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cignara.png
@@ -79,35 +108,47 @@ network: true
 overview: 'Cignara is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Conversational AI, Customer Service, and Voice Agents.
 
 
-  Cignara''s developer surface includes signup flow and 5 more developer resources.'
-random_paper: 5
+  Cignara''s developer surface includes signup flow and 10 more developer resources.'
+random_paper: 23
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 12.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 13.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.17
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 12.0
+  previous_composite: 12.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

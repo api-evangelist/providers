@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -100,6 +104,21 @@ common:
   title: ''
   type: Login
   url: https://app.marketingevolution.com/
+- group: commercial
+  href: https://artifacts.apis.io/marketing-evolution/terms/marketing-evolution-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marketing-evolution-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marketing-evolution/privacy/marketing-evolution-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/marketing-evolution-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/marketing-evolution/eligibility/marketing-evolution-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marketing-evolution-eligibility.yml
 coverage:
   checked: '2026-08-13'
   detail: Marketing Evolution markets "native connectors and APIs" on its Substrate page but publishes no developer portal, reference or spec anywhere in its 314-URL sitemap — the only route to the product is the /request-demo enterprise sales form, and the live API host api.marketingevolution.com answers every anonymous request, including /openapi.json and every /.well-known/ path, with 403 {"message":"Forbidden"}.
@@ -128,21 +147,32 @@ network: true
 overview: 'Marketing Evolution is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marketing, Analytics, Marketing Measurement, and Attribution.
 
 
-  Marketing Evolution''s developer surface includes engineering blog, support, and 11 more developer resources.'
+  Marketing Evolution''s developer surface includes engineering blog, support, and 14 more developer resources.'
 plans:
 - name: Marketing Evolution Plans Pricing
   plan_count: 0
   slug: marketing-evolution-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Marketing Evolution Rate Limits
   slug: marketing-evolution-rate-limits
 score:
   band: emerging
-  composite: 16.4
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 17.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.26
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -150,21 +180,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 16.4
+    operational_transparency: 14.3
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

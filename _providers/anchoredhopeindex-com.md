@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Anchoredhopeindex Com Agentic Access
+  name: Anchored Hope Index Agentic Access
   operation_count: 2
   slug: anchoredhopeindex-com-agentic-access
   summary_line: 2 operations · 1 acting
@@ -139,10 +143,10 @@ overview: 'Anchored Hope Index is listed with 1 API on the [APIs.io](https://api
 
 
   Anchored Hope Index''s developer surface includes documentation, API reference, engineering blog, and 11 more developer resources.'
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Anchoredhopeindex Com Rate Limits
+  name: Anchored Hope Index Rate Limits
   slug: anchoredhopeindex-com-rate-limits
 rules:
 - authorship: generated
@@ -158,29 +162,46 @@ rules:
     warn: 1
   slug: anchoredhopeindex-com-rules
 scopes:
-- name: Anchoredhopeindex Com Scopes
+- name: Anchored Hope Index Scopes
   scope_count: 0
   slug: anchoredhopeindex-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 20.3
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.76
+      facet: regulatory
+      mean: 12.1
+      score: 17.2
+      weight: 0.15
+    base: 23.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.93
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 20.7
-    discoverability: 65.0
+    contract_quality: 28.6
+    developer_ergonomics: 35.0
+    discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 23.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -191,9 +212,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +222,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Anchoredhopeindex Com Authentication
+  name: Anchored Hope Index Authentication
   slug: anchoredhopeindex-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Anchoredhopeindex Com Domain Security
+  name: Anchored Hope Index Domain Security
   slug: anchoredhopeindex-com-domain-security
   summary_line: TLSv1.3
 skill_count: 2

@@ -13,35 +13,39 @@ access_model:
 agent_readiness:
   band: agent-ready
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Debridge Com Agentic Access
+  name: deBridge Agentic Access
   operation_count: 38
   slug: debridge-com-agentic-access
   summary_line: 38 operations · 4 acting
@@ -112,7 +116,7 @@ apis:
   description: The Terms And Conditions API from deBridge — 3 operation(s) for terms and conditions.
   name: deBridge Terms And Conditions API
   slug: debridge-com-terms-and-conditions-api
-artifact_total: 25
+artifact_total: 46
 common:
 - group: agent
   href: https://artifacts.apis.io/debridge-com/agentic-access/debridge-com-agentic-access.yml
@@ -228,6 +232,9 @@ json_schemas:
 - name: ChainTransactionResponseV10
   property_count: 10
   slug: debridge-com-chain-transaction-response-v10
+- name: DailySatisticResponseDTO
+  property_count: 2
+  slug: debridge-com-daily-satistic-response-dto
 - name: DlnOrderCreateTxResponse
   property_count: 14
   slug: debridge-com-dln-order-create-tx-response
@@ -240,9 +247,69 @@ json_schemas:
 - name: DlnOrderStatusResponse
   property_count: 2
   slug: debridge-com-dln-order-status-response
+- name: ExtcallExecutionFullProgressDTO
+  property_count: 2
+  slug: debridge-com-extcall-execution-full-progress-dto
+- name: LockedAssetChainDTO
+  property_count: 2
+  slug: debridge-com-locked-asset-chain-dto
+- name: OrderDTO
+  property_count: 32
+  slug: debridge-com-order-dto
+- name: OrderGiveOfferRequestDTO
+  property_count: 5
+  slug: debridge-com-order-give-offer-request-dto
+- name: OrderGiveOfferResponseDTO
+  property_count: 2
+  slug: debridge-com-order-give-offer-response-dto
+- name: OrderIdsDTO
+  property_count: 1
+  slug: debridge-com-order-ids-dto
+- name: OrderLiteDTO
+  property_count: 19
+  slug: debridge-com-order-lite-dto
+- name: OrdersRequestDTO
+  property_count: 18
+  slug: debridge-com-orders-request-dto
+- name: OrdersSatisticsDTO
+  property_count: 10
+  slug: debridge-com-orders-satistics-dto
+- name: ReferralProgramLeaderboardRequestDTO
+  property_count: 3
+  slug: debridge-com-referral-program-leaderboard-request-dto
+- name: ReferralProgramLeaderboardResponseDTO
+  property_count: 3
+  slug: debridge-com-referral-program-leaderboard-response-dto
+- name: ReferralStatisticsDTO
+  property_count: 5
+  slug: debridge-com-referral-statistics-dto
+- name: ReferredUsersResponseDTO
+  property_count: 2
+  slug: debridge-com-referred-users-response-dto
+- name: SameChainSwapDTO
+  property_count: 12
+  slug: debridge-com-same-chain-swap-dto
+- name: SignConditionsRequestDTO
+  property_count: 2
+  slug: debridge-com-sign-conditions-request-dto
+- name: SolanaCreateOrderEventDTO
+  property_count: 9
+  slug: debridge-com-solana-create-order-event-dto
+- name: TermsAndConditionsDTO
+  property_count: 2
+  slug: debridge-com-terms-and-conditions-dto
 - name: TokenListResponse
   property_count: 1
   slug: debridge-com-token-list-response
+- name: TokensMetadataListResponseDTO
+  property_count: 2
+  slug: debridge-com-tokens-metadata-list-response-dto
+- name: UserLeaderboardRequestDTO
+  property_count: 3
+  slug: debridge-com-user-leaderboard-request-dto
+- name: UserLeaderboardResponseDTO
+  property_count: 3
+  slug: debridge-com-user-leaderboard-response-dto
 jsonld:
 - class_count: 94
   name: Debridge Com Context
@@ -253,14 +320,14 @@ modified: '2026-11-05'
 name: deBridge
 nav: Providers
 network: true
-overview: 'deBridge publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Controller V10 API, DLN API, Orders API, and 10 more. Tagged areas include Cross-Chain Bridge, DeFi Infrastructure, Crypto Swaps, and Analytics.
+overview: 'deBridge publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including App Controller V10 API, DLN API, Orders API, and 10 more. Tagged areas include Cross-Chain Bridge, DeFi Infrastructure, Crypto Swaps, and Analytics.
 
 
   The deBridge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   deBridge''s developer surface includes authentication, support, engineering blog, getting-started guide, API reference, and 18 more developer resources.'
-random_paper: 10
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -276,21 +343,40 @@ rules:
   slug: debridge-com-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.44
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 55.3
+    contract_quality: 60.4
     developer_ergonomics: 49.4
-    discoverability: 57.1
-    operational_transparency: 15.8
+    discoverability: 64.3
+    operational_transparency: 14.3
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,19 +393,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Debridge Com Authentication
+  name: deBridge Authentication
   slug: debridge-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Debridge Com Domain Security
+  name: deBridge Domain Security
   slug: debridge-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

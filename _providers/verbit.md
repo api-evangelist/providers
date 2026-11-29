@@ -13,33 +13,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Programmatic access to Verbit''s transcription and captioning platform: live booking / real-time captioning, post-production transcription jobs, caption control, search, and AI insights.'
@@ -206,12 +210,42 @@ common:
   title: ''
   type: Idempotency
   url: conventions/verbit-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/verbit/terms/verbit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verbit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/verbit/privacy/verbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verbit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/verbit/compliance/verbit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/verbit-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/verbit/eligibility/verbit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/verbit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/verbit/ai-preferences/verbit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/verbit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/verbit/data-license/verbit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/verbit-data-license.yml
 created: '2026-07-17'
 description: Verbit is an AI-based transcription and captioning company whose platform pairs a state-of-the-art automatic speech recognition (ASR) engine with professional human review to deliver accurate transcripts and captions for legal, courtroom, media & entertainment, higher education, corporate, and government use cases. Verbit exposes a developer platform (Verbit Platform API v3) covering live booking and real-time captioning over WebSocket, post-production transcription jobs, a Caption Control API for managing live sessions, a Search API for indexing caption/transcript assets, and an Insights (Gen V) API that generates AI summaries, keywords, quizzes, and chapters. Authentication uses a short-lived JWT bearer token minted from a customer API key. Backed by HV Capital and Sapphire Ventures.
 finops:
 - has_sources: true
   method: derived
-  name: Verbit Finops
+  name: VerbIT Finops
   primary_unit: ''
   service_category: ''
   slug: verbit-finops
@@ -228,31 +262,42 @@ overview: 'VerbIT is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The VerbIT catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  VerbIT''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, pricing, and 27 more developer resources.'
+  VerbIT''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, signup flow, pricing, and 33 more developer resources.'
 plans:
-- name: Verbit Plans Pricing
+- name: VerbIT Plans Pricing
   plan_count: 10
   slug: verbit-plans-pricing
-random_paper: 4
+random_paper: 2
 score:
   band: strong
-  composite: 56.9
+  composite: 56.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 55.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.63
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 67.9
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 53.8
+    operational_transparency: 47.6
+  previous_composite: 56.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -261,9 +306,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -272,15 +317,15 @@ score:
 screenshot: https://apis.io/screenshots/verbit/verbit-2026-08-17T082729.png
 security:
 - kind: authentication
-  name: Verbit Authentication
+  name: VerbIT Authentication
   slug: verbit-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Verbit Domain Security
+  name: VerbIT Domain Security
   slug: verbit-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Verbit Trust Center
+  name: VerbIT Trust Center
   slug: verbit-trust-center
   summary_line: SOC 2, ISO 27001
 slug: verbit

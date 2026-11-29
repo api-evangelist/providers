@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,16 +62,19 @@ apis:
   slug: dealroom-aggregate-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 3
   description: Company profiles — the `organization_subtype = company` subset of entities (excludes investors, universities, and gov/NGOs). Same response shape as the entity index, scoped to companies.
   name: Dealroom Companies API
   slug: dealroom-companies-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 4
   description: API root discovery and functional namespaces.
   name: Dealroom Discovery API
   slug: dealroom-discovery-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Companies, investors, people, universities, and other organisations. Filter, sort, and paginate the unified entity index. The term `investor` refers to the investment firm; `fund` refers to the capita
   name: Dealroom Entities API
   slug: dealroom-entities-api
@@ -83,36 +90,43 @@ apis:
   slug: dealroom-founders-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Funds — the capital vehicles investor firms raise (e.g. "Fund III", $200M, 2024). Browse/filter by manager, type, size, and vintage; each fund links to its manager (GP). Fund size (`amount`) converts '
   name: Dealroom Funds API
   slug: dealroom-funds-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Government bodies and NGOs — the `organization_subtype = gov_ngo` subset of entities.
   name: Dealroom Government & NGO API
   slug: dealroom-government-ngo-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Liveness probe (public, unauthenticated).
   name: Dealroom Health API
   slug: dealroom-health-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Investor profiles (VCs, corporates, angels, family offices, governments). Subset of entities where `is_investor = true`. An investor is the firm that makes investments; the capital vehicles it raises '
   name: Dealroom Investors API
   slug: dealroom-investors-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Active job openings posted by companies, with hiring-trend signals.
   name: Dealroom Jobs API
   slug: dealroom-jobs-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Curated news articles about companies, funds, deals, sectors, and events.
   name: Dealroom News API
   slug: dealroom-news-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: The Notes API from Dealroom — 2 operation(s) for notes.
   name: Dealroom Notes API
   slug: dealroom-notes-api
@@ -128,11 +142,13 @@ apis:
   slug: dealroom-search-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Funding rounds, equity events, debt, grants, exits, and other company-level financial events.
   name: Dealroom Transactions API
   slug: dealroom-transactions-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 2
   description: University profiles — the `organization_subtype = university` subset of entities. The `university` sub-object carries alumni metrics.
   name: Dealroom Universities API
   slug: dealroom-universities-api
@@ -143,10 +159,11 @@ apis:
   slug: dealroom-valuations-api
 - baseURL: https://api.dealroom.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Yearly entity metrics (employees, revenue, valuation).
   name: Dealroom Time Series API
   slug: dealroom-time-series-api
-artifact_total: 35
+artifact_total: 77
 common:
 - group: agent
   href: https://artifacts.apis.io/dealroom/agentic-access/dealroom-agentic-access.yml
@@ -305,15 +322,53 @@ common:
   title: ''
   type: Website
   url: https://dealroom.co
+- group: operate
+  href: https://artifacts.apis.io/dealroom/deprecation/dealroom-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/dealroom-deprecation-policy.yml
 created: '2026-10-14'
 description: 'Dealroom is a company surfaced via the API Evangelist harvest backlog (source: tag-qc) and added to the network as a stub for full-pipeline profiling.'
 json_schemas:
+- name: AggregateResponse
+  property_count: 3
+  slug: dealroom-aggregate-response
+- name: CompanyGeoResponse
+  property_count: 2
+  slug: dealroom-company-geo-response
+- name: DiscoveryResponse
+  property_count: 4
+  slug: dealroom-discovery-response
+- name: EntityDetailResponse
+  property_count: 2
+  slug: dealroom-entity-detail-response
 - name: EntityFundsResponse
   property_count: 3
   slug: dealroom-entity-funds-response
 - name: EntityInvestmentsResponse
   property_count: 3
   slug: dealroom-entity-investments-response
+- name: EntityInvestorsResponse
+  property_count: 3
+  slug: dealroom-entity-investors-response
+- name: EntityListResponse
+  property_count: 0
+  slug: dealroom-entity-list-response
+- name: EntityLpFundsResponse
+  property_count: 3
+  slug: dealroom-entity-lp-funds-response
+- name: EntityPatentsResponse
+  property_count: 2
+  slug: dealroom-entity-patents-response
+- name: EntityTeamResponse
+  property_count: 3
+  slug: dealroom-entity-team-response
+- name: EntityTransactionsResponse
+  property_count: 3
+  slug: dealroom-entity-transactions-response
+- name: EntityValuationsResponse
+  property_count: 3
+  slug: dealroom-entity-valuations-response
 - name: FilterSearchResponse
   property_count: 1
   slug: dealroom-filter-search-response
@@ -323,9 +378,102 @@ json_schemas:
 - name: FiltersResponse
   property_count: 1
   slug: dealroom-filters-response
+- name: FounderDetailResponse
+  property_count: 2
+  slug: dealroom-founder-detail-response
+- name: FounderListResponse
+  property_count: 0
+  slug: dealroom-founder-list-response
+- name: FundDetailResponse
+  property_count: 2
+  slug: dealroom-fund-detail-response
+- name: FundListResponse
+  property_count: 3
+  slug: dealroom-fund-list-response
+- name: GeoPointListResponse
+  property_count: 2
+  slug: dealroom-geo-point-list-response
+- name: GovNgoDetailResponse
+  property_count: 2
+  slug: dealroom-gov-ngo-detail-response
+- name: GovNgoGeoResponse
+  property_count: 2
+  slug: dealroom-gov-ngo-geo-response
+- name: GovNgoListResponse
+  property_count: 0
+  slug: dealroom-gov-ngo-list-response
+- name: HealthResponse
+  property_count: 3
+  slug: dealroom-health-response
+- name: JobDetailResponse
+  property_count: 2
+  slug: dealroom-job-detail-response
+- name: JobsListResponse
+  property_count: 3
+  slug: dealroom-jobs-list-response
+- name: Totals (no grouping)
+  property_count: 3
+  slug: dealroom-multi-metric-flat-response
+- name: Grouped by dimension
+  property_count: 3
+  slug: dealroom-multi-metric-grouped-response
+- name: NamespaceDiscoveryResponse
+  property_count: 6
+  slug: dealroom-namespace-discovery-response
+- name: NewsDetailResponse
+  property_count: 2
+  slug: dealroom-news-detail-response
+- name: NewsListResponse
+  property_count: 3
+  slug: dealroom-news-list-response
+- name: NoteDetailResponse
+  property_count: 2
+  slug: dealroom-note-detail-response
+- name: NotesListResponse
+  property_count: 3
+  slug: dealroom-notes-list-response
+- name: PersonCareerResponse
+  property_count: 3
+  slug: dealroom-person-career-response
+- name: PersonDetailResponse
+  property_count: 2
+  slug: dealroom-person-detail-response
+- name: PersonEducationResponse
+  property_count: 3
+  slug: dealroom-person-education-response
+- name: PersonListResponse
+  property_count: 0
+  slug: dealroom-person-list-response
 - name: SearchResponse
   property_count: 1
   slug: dealroom-search-response
+- name: TimeseriesResponse
+  property_count: 3
+  slug: dealroom-timeseries-response
+- name: TransactionDetailResponse
+  property_count: 2
+  slug: dealroom-transaction-detail-response
+- name: TransactionListResponse
+  property_count: 3
+  slug: dealroom-transaction-list-response
+- name: UniversityAlumniResponse
+  property_count: 3
+  slug: dealroom-university-alumni-response
+- name: UniversityDetailResponse
+  property_count: 2
+  slug: dealroom-university-detail-response
+- name: UniversityGeoResponse
+  property_count: 2
+  slug: dealroom-university-geo-response
+- name: UniversityListResponse
+  property_count: 0
+  slug: dealroom-university-list-response
+- name: ValuationDetailResponse
+  property_count: 2
+  slug: dealroom-valuation-detail-response
+- name: ValuationListResponse
+  property_count: 3
+  slug: dealroom-valuation-list-response
 jsonld:
 - class_count: 120
   name: Dealroom Context
@@ -340,14 +488,14 @@ modified: '2026-10-14'
 name: Dealroom
 nav: Providers
 network: true
-overview: 'Dealroom publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregate API, Companies API, Discovery API, and 17 more. Tagged areas include Company.
+overview: 'Dealroom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Aggregate API, Companies API, Discovery API, and 17 more. Tagged areas include Company.
 
 
   The Dealroom catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dealroom''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 28 more developer resources.'
-random_paper: 11
+  Dealroom''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, and 29 more developer resources.'
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Dealroom Rate Limits
@@ -372,23 +520,34 @@ scopes:
   summary_line: 12 scopes · clientCredentials
 score:
   band: developing
-  composite: 40.3
+  composite: 48.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    base: 46.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.62
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 58.8
     catalog_earned_first_party: 8.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 68.2
-    developer_ergonomics: 31.0
-    discoverability: 55.0
-    operational_transparency: 48.7
-  previous_composite: 44.2
+    contract_quality: 76.6
+    developer_ergonomics: 50.0
+    discoverability: 65.0
+    operational_transparency: 59.5
+  previous_composite: 48.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,8 +563,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

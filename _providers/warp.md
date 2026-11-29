@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -187,6 +191,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/warp-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/warp/compliance/warp-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/warp-compliance.yml
 created: '2026-06-12'
 description: Warp is an open-source, Rust-based, GPU-accelerated agentic development environment built on top of a modern terminal. It combines a high-performance terminal with AI-powered cloud agents (the Oz platform) to help developers build, test, deploy, and debug code autonomously. The Oz API lets external systems trigger and monitor cloud agent runs over HTTP, making it suitable for CI pipelines, backend services, and internal tooling. Warp also provides Warp Drive for team collaboration and workflow sharing, and supports MCP servers for extending agent capabilities with custom tools and data sources.
 examples:
@@ -228,13 +237,13 @@ modified: '2026-06-12'
 name: Warp
 nav: Providers
 network: true
-overview: 'Warp publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Harness Support API, Schedules API, and 2 more. Tagged areas include Developer Tools, Terminal, AI Agents, Cloud Agents, and Agentic Development.
+overview: 'Warp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent API, Harness Support API, Schedules API, and 2 more. Tagged areas include Developer Tools, Terminal, AI Agents, Cloud Agents, and Agentic Development.
 
 
   The Warp catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Warp''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 16 more developer resources.'
+  Warp''s developer surface includes authentication, documentation, engineering blog, changelog, pricing, and 17 more developer resources.'
 plans:
 - name: Warp Plans Pricing
   plan_count: 12
@@ -242,7 +251,7 @@ plans:
 - name: Warp Price Estimates
   plan_count: 0
   slug: warp-price-estimates
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Warp Rate Limits
@@ -261,9 +270,26 @@ rules:
   slug: warp-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.92
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
@@ -271,13 +297,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 51.1
     contract_governance: 23.5
-    contract_quality: 67.7
+    contract_quality: 73.7
     developer_ergonomics: 36.9
-    discoverability: 57.1
-    operational_transparency: 42.1
-  previous_composite: 50.2
+    discoverability: 64.3
+    operational_transparency: 40.5
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     contracts:
@@ -290,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

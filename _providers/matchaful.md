@@ -18,24 +18,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The store's Shopify-provided Universal Commerce Protocol agent-commerce surface — a live MCP shopping endpoint (search_catalog, create_cart, create_checkout, update_checkout, complete_checkout) docume
@@ -87,6 +91,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/matchaful/terms/matchaful-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matchaful-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matchaful/privacy/matchaful-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matchaful-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matchaful/eligibility/matchaful-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/matchaful-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/matchaful/ai-preferences/matchaful-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/matchaful-ai-preferences.yml
 created: '2026-07-17'
 description: 'Matchaful is a premium Japanese matcha brand selling single-origin, organically-grown ceremonial matcha from Shizuoka, Japan — ground to order, pesticide-free, and third-party tested under its Farm-to-Whisk program. It sells direct-to-consumer through a Shopify storefront and runs physical cafes, and is a Techstars portfolio company. Matchaful publishes no traditional developer REST API or OpenAPI, but its Shopify storefront exposes a live agent-commerce surface: an /llms.txt and /agents.md agent instruction set, a Universal Commerce Protocol (UCP, ucp.dev) merchant profile at /.well-known/ucp, a first-party MCP shopping endpoint at /api/ucp/mcp, and Shopify Customer Account OIDC/OAuth discovery documents served under the store domain.'
 image: https://www.matchaful.com/cdn/shop/files/matchaful-organic-matcha-website-hero.jpg?v=1780489902
@@ -102,13 +126,24 @@ network: true
 overview: 'Matchaful is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Matcha, Tea, Food and Beverage, and Consumer Packaged Goods.
 
 
-  Matchaful''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
+  Matchaful''s developer surface includes engineering blog, signup flow, support, and 11 more developer resources.'
 random_paper: 13
 score:
   band: emerging
-  composite: 17.0
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 18.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.23
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -116,13 +151,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 17.0
+  previous_composite: 18.2
   provenance:
     mcp: platform-generated
     skills: first-party
@@ -132,8 +167,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

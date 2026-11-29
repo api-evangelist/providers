@@ -11,37 +11,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.shapes.inc/v1/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Models API from Shapes — 1 operation(s) for models.
   name: Shapes Models API
   slug: shapes-models-api
@@ -67,6 +72,11 @@ collections:
   name: Chat Shapes API
   slug: open-shapes-shapes-api
 common:
+- group: other
+  href: https://artifacts.apis.io/shapes/capabilities/shapes-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/shapes-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -180,6 +190,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/shapes/privacy/shapes-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shapes-privacy-policy.yml
 created: '2026-07-17'
 description: Shapes, Inc. is a social AI platform where humans and AI characters ("Shapes") share the same group chats. Shapes are general-purpose social agents with rich personalities, voice, and short-term plus long-term memory that persists across platforms, running on 50+ free text, image, and voice models. Backed by Lightspeed Venture Partners, the company operates the consumer app at shapes.inc and previously offered an OpenAI-compatible developer API (api.shapes.inc) for building Shapes into any application; that developer API was deprecated on 2025-09-25 and the team has said building with Shapes will return. This profile captures the company identity plus the documented API surface, developer tooling, and security posture for the API Evangelist network.
 image: https://shapes.inc/og-image-1200x630.png
@@ -192,13 +207,13 @@ modified: '2026-10-06'
 name: Shapes
 nav: Providers
 network: true
-overview: 'Shapes publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Models API, Chat Completions API, and 1 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Chat, and Social.
+overview: 'Shapes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Models API, Chat Completions API, and 1 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Chat, and Social.
 
 
   The Shapes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Shapes'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 18 more developer resources.'
+  Shapes'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 20 more developer resources.'
 random_paper: 20
 rules:
 - authorship: generated
@@ -215,9 +230,26 @@ rules:
   slug: shapes-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.62
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -225,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 54.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 44.2
+    operational_transparency: 11.9
+  previous_composite: 43.6
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +278,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

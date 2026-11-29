@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 39.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 26
   human_in_the_loop: 0
   name: Pinch Payments Agentic Access
   operation_count: 56
   slug: pinch-payments-agentic-access
-  summary_line: 56 operations · 27 acting
+  summary_line: 56 operations · 26 acting
 api_count: 10
 apis:
 - baseURL: https://api.getpinch.com.au
@@ -390,6 +394,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/pinch-payments/terms/pinch-payments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pinch-payments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pinch-payments/privacy/pinch-payments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pinch-payments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pinch-payments/eligibility/pinch-payments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pinch-payments-eligibility.yml
 created: '2026-07-24'
 description: 'Pinch Payments is an Australian, Brisbane-based payment orchestration and payment-facilitator platform that automates invoice collection and receivables for service businesses, bookkeepers, and software platforms across Australia and New Zealand. Marketing itself as "Aussie-Made Payments Infrastructure," Pinch lets merchants accept direct debit (bank account) and card payments (Visa, Mastercard, American Express), build payment plans and subscriptions, tokenise payment sources client-side with its CaptureJS library, and reconcile settlements back into Xero, QuickBooks, and MYOB. Its Glassbox / Managed Merchants offering is a Payfac-as-a-Service seam with KYC, compliance, and sub-merchant onboarding for platforms acting as aggregators or marketplaces. Pinch is genuinely API-first: it ships a fully documented REST API (JSON, OAuth2 client-credentials auth), a ReadMe-hosted developer portal with a live API explorer, per-product OpenAPI 3.1 definitions, a published Postman collection,
   an official .NET SDK, Zapier/n8n/viaSocket no-code connectors, webhooks for real-time events, and an llms.txt + docs MCP server for AI-assisted integration.'
@@ -411,13 +430,13 @@ modified: '2026-10-06'
 name: Pinch Payments
 nav: Providers
 network: true
-overview: 'Pinch Payments publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Connect API, Contacts API, Events API, and 14 more. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Direct Debit.
+overview: 'Pinch Payments publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Connect API, Contacts API, Events API, and 14 more. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Direct Debit.
 
 
   The Pinch Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pinch Payments'' developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 34 more developer resources.'
+  Pinch Payments'' developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 37 more developer resources.'
 plans:
 - name: Pinch Payments Plans Pricing
   plan_count: 4
@@ -425,7 +444,7 @@ plans:
 - name: Pinch Payments Price Estimates
   plan_count: 0
   slug: pinch-payments-price-estimates
-random_paper: 16
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -446,22 +465,39 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: strong
-  composite: 65.4
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 61.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.66
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 53.4
+    contract_quality: 55.2
     developer_ergonomics: 78.0
     discoverability: 76.7
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -470,7 +506,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 61.8
+  previous_composite: 63.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -486,9 +522,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

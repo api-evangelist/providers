@@ -15,6 +15,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
@@ -23,28 +24,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 0
-  name: Apiacre Com Agentic Access
+  name: apiacre-com Agentic Access
   operation_count: 86
   slug: apiacre-com-agentic-access
   summary_line: 86 operations · 78 acting
@@ -57,6 +62,7 @@ apis:
   slug: apiacre-com-advertising-api
 - baseURL: https://apiacre.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from apiacre-com — 1 operation(s) for catalog.
   name: apiacre-com Catalog API
   slug: apiacre-com-catalog-api
@@ -82,6 +88,7 @@ apis:
   slug: apiacre-com-developer-api
 - baseURL: https://apiacre.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The discovery API from apiacre-com — 2 operation(s) for discovery.
   name: apiacre-com Discovery API
   slug: apiacre-com-discovery-api
@@ -92,6 +99,7 @@ apis:
   slug: apiacre-com-document-api
 - baseURL: https://apiacre.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from apiacre-com — 1 operation(s) for health.
   name: apiacre-com Health API
   slug: apiacre-com-health-api
@@ -102,6 +110,7 @@ apis:
   slug: apiacre-com-llms-txt-api
 - baseURL: https://apiacre.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pixel Acre API from apiacre-com — 4 operation(s) for pixel acre.
   name: apiacre-com Pixel Acre API
   slug: apiacre-com-pixel-acre-api
@@ -117,10 +126,11 @@ apis:
   slug: apiacre-com-web-api
 - baseURL: https://apiacre.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from apiacre-com — 1 operation(s) for .well known.
   name: apiacre-com .well Known API
   slug: apiacre-com-well-known-api
-artifact_total: 29
+artifact_total: 48
 common:
 - group: agent
   href: https://artifacts.apis.io/apiacre-com/agentic-access/apiacre-com-agentic-access.yml
@@ -223,21 +233,78 @@ json_schemas:
 - name: BaseEventLogsInput
   property_count: 5
   slug: apiacre-com-base-event-logs-input
+- name: BusinessDueDiligenceInput
+  property_count: 3
+  slug: apiacre-com-business-due-diligence-input
+- name: CodeChangeReviewInput
+  property_count: 4
+  slug: apiacre-com-code-change-review-input
+- name: DependencyAuditInput
+  property_count: 2
+  slug: apiacre-com-dependency-audit-input
+- name: DiffInput
+  property_count: 3
+  slug: apiacre-com-diff-input
+- name: DocumentInput
+  property_count: 2
+  slug: apiacre-com-document-input
 - name: EcbFxReferenceInput
   property_count: 4
   slug: apiacre-com-ecb-fx-reference-input
+- name: EmailAuthInput
+  property_count: 2
+  slug: apiacre-com-email-auth-input
+- name: ExtractInput
+  property_count: 2
+  slug: apiacre-com-extract-input
 - name: FederalRegisterSearchInput
   property_count: 6
   slug: apiacre-com-federal-register-search-input
+- name: LinksInput
+  property_count: 5
+  slug: apiacre-com-links-input
+- name: OpenApiTestGenerateInput
+  property_count: 8
+  slug: apiacre-com-open-api-test-generate-input
+- name: PixelClaimInput
+  property_count: 3
+  slug: apiacre-com-pixel-claim-input
+- name: PixelReservationRequest
+  property_count: 3
+  slug: apiacre-com-pixel-reservation-request
+- name: PixelStatusInput
+  property_count: 1
+  slug: apiacre-com-pixel-status-input
+- name: ProductPriceInput
+  property_count: 3
+  slug: apiacre-com-product-price-input
+- name: RecommendationRequest
+  property_count: 5
+  slug: apiacre-com-recommendation-request
+- name: RedactInput
+  property_count: 2
+  slug: apiacre-com-redact-input
 - name: SecCompanyEvidenceInput
   property_count: 10
   slug: apiacre-com-sec-company-evidence-input
+- name: ServiceResponse
+  property_count: 5
+  slug: apiacre-com-service-response
+- name: SqlChangeReviewInput
+  property_count: 2
+  slug: apiacre-com-sql-change-review-input
+- name: UrlInput
+  property_count: 1
+  slug: apiacre-com-url-input
 - name: UsContractSearchInput
   property_count: 6
   slug: apiacre-com-us-contract-search-input
 - name: UsWeatherForecastInput
   property_count: 10
   slug: apiacre-com-us-weather-forecast-input
+- name: X402PreflightInput
+  property_count: 5
+  slug: apiacre-com-x402-preflight-input
 jsonld:
 - class_count: 77
   name: Apiacre Com Context
@@ -248,7 +315,7 @@ modified: '2026-10-30'
 name: apiacre-com
 nav: Providers
 network: true
-overview: 'apiacre-com publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advertising API, Catalog API, Commerce API, and 11 more. Tagged areas include Company, Payments, Blockchain, Web3, and API Marketplace.
+overview: 'apiacre-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Advertising API, Catalog API, Commerce API, and 11 more. Tagged areas include Company, Payments, Blockchain, Web3, and API Marketplace.
 
 
   The apiacre-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -256,13 +323,13 @@ overview: 'apiacre-com publishes 14 API contracts indexed on the [APIs.io](https
 
   apiacre-com''s developer surface includes API reference, documentation, pricing, getting-started guide, and 16 more developer resources.'
 plans:
-- name: Apiacre Com Plans Pricing
+- name: apiacre-com Plans Pricing
   plan_count: 0
   slug: apiacre-com-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Apiacre Com Rate Limits
+  name: apiacre-com Rate Limits
   slug: apiacre-com-rate-limits
 rules:
 - authorship: generated
@@ -278,29 +345,52 @@ rules:
     warn: 3
   slug: apiacre-com-rules
 scopes:
-- name: Apiacre Com Scopes
+- name: apiacre-com Scopes
   scope_count: 0
   slug: apiacre-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.91
+      facet: regulatory
+      mean: 19.5
+      score: 13.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.33
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 59.9
-    developer_ergonomics: 20.7
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 33.9
+    contract_quality: 67.8
+    developer_ergonomics: 35.0
+    discoverability: 80.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,22 +406,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/apiacre-com/apiacre-com-2026-11-03T120933.png
 security:
 - kind: authentication
-  name: Apiacre Com Authentication
+  name: apiacre-com Authentication
   slug: apiacre-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Apiacre Com Domain Security
+  name: apiacre-com Domain Security
   slug: apiacre-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

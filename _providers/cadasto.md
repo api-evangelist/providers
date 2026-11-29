@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'Cadasto''s live, hosted, anonymous Model Context Protocol server for openEHR modelling work: 12 tools (CKM archetype and template search/get, openEHR terminology resolution, BMM type specification sear'
@@ -370,6 +374,11 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/cadasto-changelog.yml
+- group: other
+  href: https://artifacts.apis.io/cadasto/privacy/cadasto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cadasto-privacy-policy.yml
 created: '2026-09-02'
 description: 'Cadasto B.V. is a Dutch health-IT company (Alkmaar, Netherlands) that builds a vendor-neutral Clinical Data Repository on the openEHR standard. The Cadasto CDR stores structured care data as openEHR compositions and exposes the openEHR ITS-REST 1.0.3 API surface — EHR, Query (AQL), Definition, Demographic, Admin and System — plus a Cadasto-specific Additional API for Datamap (a simplified JSON projection of openEHR paths), episodes of care and terminology helpers, a bidirectional FHIR R3 facade, and SMART-on-openEHR app launch. Access is OAuth 2.0 client-credentials per tenant. Cadasto also publishes an unusually strong agent surface for its size: a live anonymous MCP server for openEHR modelling knowledge, eight packaged Agent Skills, a Claude Code plugin marketplace, an llms.txt, and a public openEHR conformance statement naming every specification version it does and does not implement.'
 finops:
@@ -390,18 +399,18 @@ modified: '2026-09-02'
 name: Cadasto
 nav: Providers
 network: true
-overview: 'Cadasto publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADL1.4 API, ADL2 API, Admin API, and 21 more. Tagged areas include Healthcare, Health IT, openEHR, Electronic Health Records, and Clinical Data Repository.
+overview: 'Cadasto publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including ADL1.4 API, ADL2 API, Admin API, and 21 more. Tagged areas include Healthcare, Health IT, openEHR, Electronic Health Records, and Clinical Data Repository.
 
 
   The Cadasto catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cadasto''s developer surface includes documentation, API reference, getting-started guide, authentication, FAQ, support, engineering blog, and 37 more developer resources.'
+  Cadasto''s developer surface includes documentation, API reference, getting-started guide, authentication, FAQ, support, engineering blog, and 38 more developer resources.'
 plans:
 - name: Cadasto Plans Pricing
   plan_count: 0
   slug: cadasto-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Cadasto Rate Limits
@@ -426,9 +435,26 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.1
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.19
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -436,12 +462,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 47.2
+    contract_quality: 54.2
     developer_ergonomics: 78.6
     discoverability: 80.0
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -450,7 +476,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 57.1
+  previous_composite: 58.2
   provenance:
     conformance: first-party
     contracts:
@@ -466,8 +492,8 @@ score:
     regime: Health
     regime_id: health
     score: 43.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

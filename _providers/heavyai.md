@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 6.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The developer interfaces to the HEAVY.AI platform: native SQL against the GPU-accelerated HeavyDB engine, an Apache Thrift API, JDBC/ODBC drivers, the heavysql CLI console, a Python client (heavyai) a'
@@ -139,10 +143,21 @@ overview: 'HEAVY.AI is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   HEAVY.AI''s developer surface includes documentation, API reference, getting-started guide, changelog, CLI, authentication, and 11 more developer resources.'
-random_paper: 23
+random_paper: 15
 score:
   band: emerging
-  composite: 21.0
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 21.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.22
   coverage:
     artifact_dirs: 13
     catalog_earned: 32.0
@@ -157,8 +172,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 63.3
-    operational_transparency: 18.4
-  previous_composite: 21.0
+    operational_transparency: 19.0
+  previous_composite: 20.2
   provenance:
     mcp: first-party
   regulatory:
@@ -166,9 +181,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,11 +192,11 @@ score:
 screenshot: https://apis.io/screenshots/heavyai/heavyai-2026-07-25T220902.png
 security:
 - kind: authentication
-  name: Heavyai Authentication
+  name: HEAVY.AI Authentication
   slug: heavyai-authentication
   summary_line: username-password/tls · 2 schemes
 - kind: domain-security
-  name: Heavyai Domain Security
+  name: HEAVY.AI Domain Security
   slug: heavyai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: heavyai

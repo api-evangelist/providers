@@ -46,15 +46,15 @@ overview: 'mcp.json is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   mcp.json''s developer surface includes engineering blog, documentation, and 3 more developer resources.'
-random_paper: 15
+random_paper: 1
 screenshot: https://apis.io/screenshots/mcp-json/mcp-json-2026-06-20T185109.png
 security:
 - kind: domain-security
-  name: Mcp Json Domain Security
+  name: mcp.json Domain Security
   slug: mcp-json-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mcp Json Vulnerability Disclosure
+  name: mcp.json Vulnerability Disclosure
   slug: mcp-json-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mcp-json

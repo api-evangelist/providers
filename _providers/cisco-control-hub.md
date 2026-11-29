@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,11 +11,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,33 +24,37 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
-  human_in_the_loop: 0
+- acting_count: 70
+  human_in_the_loop: 1
   name: Cisco Control Hub Agentic Access
-  operation_count: 17
+  operation_count: 166
   slug: cisco-control-hub-agentic-access
-  summary_line: 17 operations · 6 acting
-api_count: 1
+  summary_line: 166 operations · 70 acting · 1 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://webexapis.com/v1
   baseurl_source: declared
@@ -86,7 +91,16 @@ apis:
   description: The Admin Audit Events API from Cisco Control Hub — 1 operation(s) for admin audit events.
   name: Cisco Control Hub Admin Audit Events API
   slug: cisco-control-hub-admin-audit-events-api
-artifact_total: 23
+- baseURL: https://webexapis.com/v1
+  baseurl_source: declared
+  description: Cisco's published Webex Admin OpenAPI (webex/webex-openapi-specs, public-spec/webex-admin.json) — 149 operations behind Control Hub administration, including people, groups, SCIM 2 users and groups, o
+  name: Webex Admin API
+  slug: cisco-control-hub-webex-admin-api
+artifact_total: 35
+asyncapis:
+- description: ''
+  name: Cisco Control Hub Webhooks
+  slug: cisco-control-hub-webhooks
 collections:
 - collection_type: open
   name: Cisco Webex Control Hub Admin AdminAuditEvents API
@@ -113,6 +127,88 @@ collections:
   name: Cisco Webex Control Hub Admin API
   slug: open-cisco-control-hub
 common:
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/rules/cisco-control-hub-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/cisco-control-hub-rules.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/json-ld/cisco-control-hub-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/cisco-control-hub-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/vocabulary/cisco-control-hub-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/cisco-control-hub-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/asyncapi/cisco-control-hub-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/cisco-control-hub-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/data-model/cisco-control-hub-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/cisco-control-hub-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/conventions/cisco-control-hub-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/cisco-control-hub-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://developer.webex.com/docs/api/changelog
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.webex.com/
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/lifecycle/cisco-control-hub-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/cisco-control-hub-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/errors/cisco-control-hub-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cisco-control-hub-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/errors/cisco-control-hub-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/cisco-control-hub-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/cisco-control-hub/conformance/cisco-control-hub-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/cisco-control-hub-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/cisco-control-hub/llms/cisco-control-hub-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/cisco-control-hub-llms.txt
+- group: other
+  href: https://artifacts.apis.io/cisco-control-hub/hosts/cisco-control-hub-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/cisco-control-hub-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/cisco-control-hub/vendors/cisco-control-hub-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/cisco-control-hub-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.cisco.com/
+- group: auth
+  href: https://artifacts.apis.io/cisco-control-hub/scopes/cisco-control-hub-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/cisco-control-hub-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/cisco-control-hub/plans/cisco-control-hub-plans-pricing.yml
   title: ''
@@ -156,6 +252,34 @@ common:
   title: ''
   type: Blog
   url: https://blog.webex.com/feed/
+- group: company
+  title: ''
+  type: Website
+  url: https://help.webex.com/en-us/landing/ld-n100f0u-ControlHub/Control-Hub
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.webex.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.webex.com/admin/docs/getting-started
+- group: operate
+  title: ''
+  type: Support
+  url: https://developer.webex.com/support
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.webex.com/terms-of-service
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/webex
+- group: start
+  title: ''
+  type: Login
+  url: https://admin.webex.com/
 created: '2024-01-01'
 description: Cisco Control Hub is the administration console for Webex services. Programmatic access is delivered through the Webex Admin and adjacent REST APIs at webexapis.com — covering people, organizations, locations, workspaces, devices, licenses, calling configuration, audit events, and analytics reports. Authentication uses OAuth 2.0 access tokens or service-app tokens scoped to the organization.
 finops:
@@ -167,30 +291,58 @@ finops:
   slug: cisco-control-hub-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cisco-control-hub.png
+json_schemas:
+- name: AdminAuditEvent
+  property_count: 6
+  slug: cisco-control-hub-admin-audit-event
+- name: Event
+  property_count: 8
+  slug: cisco-control-hub-event
+- name: GetUserResponse
+  property_count: 22
+  slug: cisco-control-hub-get-user-response
+- name: Location
+  property_count: 6
+  slug: cisco-control-hub-location
+- name: Organization
+  property_count: 7
+  slug: cisco-control-hub-organization
+- name: Person
+  property_count: 18
+  slug: cisco-control-hub-person
+- name: PostUser
+  property_count: 20
+  slug: cisco-control-hub-post-user
+- name: PutUser
+  property_count: 19
+  slug: cisco-control-hub-put-user
+- name: RecordingObjectWithDirectDownloadLinks
+  property_count: 19
+  slug: cisco-control-hub-recording-object-with-direct-download-links
 jsonld:
 - class_count: 0
   name: Cisco Control Hub Context
   property_count: 7
   slug: cisco-control-hub-context
 layout: provider
-modified: '2026-08-19'
+modified: '2026-11-25'
 name: Cisco Control Hub
 nav: Providers
 network: true
-overview: 'Cisco Control Hub publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Licenses API, Locations API, and 4 more. Tagged areas include Administration, Calling, Collaboration, Communications, and Device Management.
+overview: 'Cisco Control Hub publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Devices API, Licenses API, Locations API, and 5 more. Tagged areas include Administration, Calling, Collaboration, Communications, and Device Management.
 
 
-  The Cisco Control Hub catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Cisco Control Hub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Cisco Control Hub''s developer surface includes authentication, engineering blog, and 7 more developer resources.'
+  Cisco Control Hub''s developer surface includes documentation, authentication, engineering blog, getting-started guide, support, and 28 more developer resources.'
 plans:
 - name: Cisco Control Hub Plans Pricing
   plan_count: 3
   slug: cisco-control-hub-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
-- limit_count: 5
+- limit_count: 2
   name: Cisco Control Hub Rate Limits
   slug: cisco-control-hub-rate-limits
 rules:
@@ -206,44 +358,68 @@ rules:
     info: 1
     warn: 4
   slug: cisco-control-hub-rules
+scopes:
+- name: Cisco Control Hub Scopes
+  scope_count: 1
+  slug: cisco-control-hub-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 28.2
+  band: strong
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 48.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.44
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 52.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 62.5
+    artifact_dirs: 31
+    catalog_earned: 67.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 47.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 18.2
   facets:
-    access_clarity: 7.9
-    contract_governance: 13.6
-    contract_quality: 52.1
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 28.2
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 67.0
+    developer_ergonomics: 50.0
+    discoverability: 73.2
+    operational_transparency: 52.4
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 8
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
-    score: 0.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/cisco-control-hub/cisco-control-hub-2026-06-20T174357.png
 security:
 - kind: authentication
@@ -265,4 +441,5 @@ tags:
 - Licenses
 - Reporting
 - Webex
+website: https://help.webex.com/en-us/landing/ld-n100f0u-ControlHub/Control-Hub
 ---

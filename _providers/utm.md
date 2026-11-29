@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: UTM's institutional knowledge repository, running DSpace-CRIS on utmik.utm.my (161.139.22.165, inside UTM's own APNIC allocation 161.139.0.0/16, netname UTM-MY). The OAI-PMH 2.0 endpoint answers anony
@@ -135,6 +139,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/utm/privacy/utm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/utm-privacy-policy.yml
 coverage:
   detail: 'UTM operates real institution-owned surfaces and they were read, but nothing it runs is consumable as an API by an unaffiliated caller. The two anonymously readable interfaces are metadata-harvesting protocols, not APIs UTM designed: OAI-PMH 2.0 on the UTMIK DSpace-CRIS repository and on the UTM Press OJS journal platform, both on UTM''s own APNIC allocation. Every REST interface behind them is closed — the OJS REST API v1 answers 401 with a JSON authorization error and publishes no route to request a token, and the DSpace REST collections answered 403 even though the HAL root is public. The one fully specified machine contract, UTM''s Microsoft Entra ID tenant, publishes signed SAML 2.0 metadata and an OIDC discovery document that anyone can read, but no registration_endpoint, so a client_id exists only if UTM Digital creates one. There is no developer portal: the www.utm.my sitemap contains exactly one policy page and no API, developer or open-data page, api.utm.my resolves
     and returns HTTP 200 with a 17-byte empty IIS document and 404s on every documented path, and no official UTM GitHub organization exists (the two name-matching orgs hold zero and one unrelated repository). Two limits are recorded rather than treated as findings about UTM. eprints.utm.my, the legacy EPrints repository still listed by ROAR, OpenDOAR and Sherpa, refused connections on both ports from three independent networks and is not credited as live. And utmik.utm.my answered fully at 17:26Z on 2026-09-01 — the OAI-PMH responseDate is the server''s own proof — then stopped answering this environment and two public proxies later the same day, so its pointers may grade dead on a re-probe while the surface is real. This is a correct thin profile, not a failed probe: more than fifty URLs were fetched successfully across eleven UTM hosts.'
@@ -221,7 +230,7 @@ description: 'Universiti Teknologi Malaysia (UTM) is a public research universit
 finops:
 - has_sources: true
   method: generated
-  name: Utm Finops
+  name: Universiti Teknologi Malaysia Finops
   primary_unit: ''
   service_category: Education
   slug: utm-finops
@@ -243,21 +252,32 @@ overview: 'Universiti Teknologi Malaysia is listed with 6 APIs on the [APIs.io](
   The Universiti Teknologi Malaysia catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Universiti Teknologi Malaysia''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
+  Universiti Teknologi Malaysia''s developer surface includes engineering blog, authentication, and 16 more developer resources.'
 plans:
-- name: Utm Plans Pricing
+- name: Universiti Teknologi Malaysia Plans Pricing
   plan_count: 2
   slug: utm-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Utm Rate Limits
+  name: Universiti Teknologi Malaysia Rate Limits
   slug: utm-rate-limits
 score:
   band: emerging
-  composite: 20.2
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 21.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.5
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -265,12 +285,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 17.3
+    contract_quality: 20.3
     developer_ergonomics: 29.8
     discoverability: 71.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -278,7 +298,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 20.2
+  previous_composite: 20.5
   provenance:
     conformance: first-party
   regulatory:
@@ -286,9 +306,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -297,11 +317,11 @@ score:
 screenshot: https://apis.io/screenshots/utm/utm-2026-06-20T200738.png
 security:
 - kind: authentication
-  name: Utm Authentication
+  name: Universiti Teknologi Malaysia Authentication
   slug: utm-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Utm Domain Security
+  name: Universiti Teknologi Malaysia Domain Security
   slug: utm-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: utm

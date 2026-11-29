@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 137
+- acting_count: 136
   human_in_the_loop: 0
   name: Arthur Online Agentic Access
-  operation_count: 317
+  operation_count: 316
   slug: arthur-online-agentic-access
-  summary_line: 317 operations · 137 acting
+  summary_line: 316 operations · 136 acting
 api_count: 32
 apis:
 - baseURL: https://api.arthuronline.co.uk/v2
@@ -590,6 +594,31 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/arthur-online-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthur-online/terms/arthur-online-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arthur-online-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arthur-online/privacy/arthur-online-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arthur-online-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arthur-online/eligibility/arthur-online-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arthur-online-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arthur-online/ai-preferences/arthur-online-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arthur-online-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arthur-online/data-license/arthur-online-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arthur-online-data-license.yml
 created: '2026-07-26'
 description: 'Arthur Online is a London-headquartered UK property management software platform, founded in 2008 and acquired by Aareon in January 2021, that gives letting agents, self-managing landlords, block and social housing managers, and student accommodation operators a cloud system of record for properties, units, tenancies, tenants, applicants, viewings, maintenance work orders, certificates, utilities and rental financials, with companion mobile apps for managers, tenants, contractors and owners. It sits in the middle of the UK residential lettings value chain: it is the agency-side operational system that pushes stock out to the Rightmove and Zoopla portals and pulls accounting into Xero and QuickBooks, rather than a listings marketplace or a data cooperative. Its API posture is unusually open for the sector but is not open data: the full Arthur API v2 reference is published without a login as a public Postman collection at developer.arthuronline.co.uk covering 324 documented requests
   across 16 resource areas, yet every call is tenant-scoped OAuth 2.0 Authorization Code plus an X-EntityID header, credentials are issued only from inside a paying Arthur account after contacting Arthur support, and no data is readable anonymously. There is no RESO posture at all — the United Kingdom has no MLS, no NAR, and no RESO Data Dictionary or Web API certification regime, so listings interoperability here is portal-to-CRM feeds rather than a certified machine-readable standard.'
@@ -613,7 +642,7 @@ overview: 'Arthur Online is listed with 32 APIs on the [APIs.io](https://apis.io
   The Arthur Online catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Arthur Online''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, support, engineering blog, and 49 more developer resources.'
+  Arthur Online''s developer surface includes authentication, developer portal, documentation, API reference, signup flow, support, engineering blog, and 54 more developer resources.'
 plans:
 - name: Arthur Online Plans
   plan_count: 3
@@ -621,7 +650,7 @@ plans:
 - name: Arthur Online Price Estimates
   plan_count: 0
   slug: arthur-online-price-estimates
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Arthur Online Rate Limits
@@ -641,9 +670,26 @@ rules:
   slug: arthur-online-rules
 score:
   band: developing
-  composite: 51.3
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.54
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.8
     catalog_earned_first_party: 20.0
     catalog_gap: 46.3
@@ -651,12 +697,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 27.7
+    contract_quality: 29.4
     developer_ergonomics: 63.7
     discoverability: 78.6
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -665,7 +711,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 51.3
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -685,9 +731,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

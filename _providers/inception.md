@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -61,6 +65,7 @@ apis:
   slug: inception-fim-api
 - baseURL: https://api.inceptionlabs.ai
   baseurl_source: declared
+  conformant_ops: 4
   description: List available models.
   name: Inception Models API
   slug: inception-models-api
@@ -249,6 +254,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/inception-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/inception/terms/inception-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inception-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inception/privacy/inception-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inception-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inception/eligibility/inception-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inception-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/inception/ai-preferences/inception-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/inception-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/inception/data-license/inception-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inception-data-license.yml
 created: '2026-07-17'
 description: Inception Labs builds diffusion-based large language models (dLLMs) branded Mercury. Unlike autoregressive models that emit tokens one at a time, Mercury generates many tokens in parallel through discrete diffusion, running 5-10x faster at roughly half the cost of comparable frontier models. The Inception API is OpenAI-compatible and exposes chat completions (Mercury 2, a reasoning dLLM with a 128K context, tool calling, and structured outputs), plus fill-in-the-middle and next-edit code completions (Mercury Edit 2) for IDE-style autocomplete. It ships official Python and TypeScript SDKs, a streaming/diffusion mode, and enterprise deployment via the Inception API, AWS Bedrock, and Azure AI Foundry. Backed by Amplify Partners.
 finops:
@@ -265,18 +295,18 @@ modified: '2026-07-19'
 name: Inception
 nav: Providers
 network: true
-overview: 'Inception publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Edit API, FIM API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Diffusion Models, and Code Completion.
+overview: 'Inception publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Edit API, FIM API, Models API, and 1 more. Tagged areas include Company, Artificial Intelligence, LLM, Diffusion Models, and Code Completion.
 
 
   The Inception catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Inception''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 27 more developer resources.'
+  Inception''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 32 more developer resources.'
 plans:
 - name: Inception Plans
   plan_count: 6
   slug: inception-plans
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Inception Rate Limits
@@ -296,23 +326,40 @@ rules:
   slug: inception-rules
 score:
   band: developing
-  composite: 51.1
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 71.3
     contract_governance: 18.2
-    contract_quality: 61.9
+    contract_quality: 69.6
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 49.5
+    operational_transparency: 4.8
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,9 +375,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

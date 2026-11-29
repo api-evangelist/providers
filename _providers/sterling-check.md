@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Sterling Check Agentic Access
+  name: Sterling Agentic Access
   operation_count: 15
   slug: sterling-check-agentic-access
   summary_line: 15 operations · 8 acting
@@ -175,7 +179,7 @@ description: Sterling (Sterling Check Corp) is a global background and identity 
 finops:
 - has_sources: true
   method: generated
-  name: Sterling Check Finops
+  name: Sterling Finops
   primary_unit: ''
   service_category: Background and Identity Screening
   slug: sterling-check-finops
@@ -186,7 +190,7 @@ modified: '2026-07-03'
 name: Sterling
 nav: Providers
 network: true
-overview: 'Sterling publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Candidates API, Invites API, and 4 more. Tagged areas include Background Screening, Identity Verification, Background Checks, Human Resources, and Compliance.
+overview: 'Sterling publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Candidates API, Invites API, and 4 more. Tagged areas include Background Screening, Identity Verification, Background Checks, Human Resources, and Compliance.
 
 
   The Sterling catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -194,13 +198,13 @@ overview: 'Sterling publishes 7 API contracts indexed on the [APIs.io](https://a
 
   Sterling''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Sterling Check Plans Pricing
+- name: Sterling Plans Pricing
   plan_count: 3
   slug: sterling-check-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 3
-  name: Sterling Check Rate Limits
+  name: Sterling Rate Limits
   slug: sterling-check-rate-limits
 rules:
 - authorship: generated
@@ -216,13 +220,30 @@ rules:
     warn: 2
   slug: sterling-check-rules
 scopes:
-- name: Sterling Check Scopes
+- name: Sterling Scopes
   scope_count: 0
   slug: sterling-check-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.9
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.47
+      facet: regulatory
+      mean: 18.8
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.65
   coverage:
     artifact_dirs: 16
     catalog_earned: 47.5
@@ -232,13 +253,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.4
+    contract_quality: 52.7
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 28.9
+    operational_transparency: 7.1
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -251,9 +272,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/sterling-check/sterling-check-2026-09-02T160857.png
 security:
 - kind: authentication
-  name: Sterling Check Authentication
+  name: Sterling Authentication
   slug: sterling-check-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sterling Check Domain Security
+  name: Sterling Domain Security
   slug: sterling-check-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: sterling-check

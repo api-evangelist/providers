@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -257,6 +261,11 @@ common:
   title: ''
   type: Blog
   url: https://www.rhythms.ai/blog/
+- group: other
+  href: https://artifacts.apis.io/rhythms/compliance/rhythms-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rhythms-compliance.yml
 created: '2026-07-17'
 description: Rhythms is an AI operating partner for teams, built by the team behind Ally.io and Microsoft Viva Goals. It automates business reviews, pre-briefs, reports, and OKR/goal tracking, surfaces execution risks early, and keeps organizational alignment visible across hundreds of connected business tools. Rhythms exposes a multi-tenant REST API (api.rhythms.ai) covering documents, teams, users, labels, OKR objectives and time periods, data sources, connector and access requests, and explorer views, with page-based pagination and a Ransack-based filtering DSL. It also supports custom Model Context Protocol (MCP) integrations so agents can connect to the platform. Backed by Accel.
 image: https://www.rhythms.ai/favicon.ico
@@ -265,14 +274,14 @@ modified: '2026-07-21'
 name: Rhythms
 nav: Providers
 network: true
-overview: 'Rhythms publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Requests API, Chat Refresh Threads API, Connector Requests API, and 10 more. Tagged areas include Company, Artificial Intelligence, Productivity, Goal Tracking, and OKRs.
+overview: 'Rhythms publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Access Requests API, Chat Refresh Threads API, Connector Requests API, and 10 more. Tagged areas include Company, Artificial Intelligence, Productivity, Goal Tracking, and OKRs.
 
 
   The Rhythms catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Rhythms'' developer surface includes authentication, signup flow, pricing, engineering blog, support, documentation, and 17 more developer resources.'
-random_paper: 15
+  Rhythms'' developer surface includes authentication, signup flow, pricing, engineering blog, support, documentation, and 18 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -288,23 +297,40 @@ rules:
   slug: rhythms-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 34.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 32.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 42.7
-    developer_ergonomics: 19.6
+    contract_quality: 46.5
+    developer_ergonomics: 25.6
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 30.7
+    operational_transparency: 14.3
+  previous_composite: 34.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,9 +346,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Tum Agentic Access
+  name: Technical University of Munich Agentic Access
   operation_count: 38
   slug: tum-agentic-access
   summary_line: 38 operations · 10 acting
@@ -48,6 +52,7 @@ api_count: 4
 apis:
 - baseURL: https://nav.tum.de/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Search and navigation API for TUM rooms, buildings and places — a Rust service over MeiliSearch, fully unauthenticated, documented with an OpenAPI 3 contract served live at https://nav.tum.de/api/open
   name: NavigaTUM
   slug: navigatum
@@ -67,6 +72,7 @@ apis:
   slug: eat-api
 - baseURL: https://api.tum.app/v1
   baseurl_source: declared
+  conformant_ops: 9
   description: The Campus API from Technical University of Munich — 19 operation(s) for campus.
   name: Technical University of Munich Campus API
   slug: tum-campus-api
@@ -228,23 +234,38 @@ common:
   title: ''
   type: x-json-ld
   url: json-ld/tum-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/tum/terms/tum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tum/privacy/tum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tum-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/tum/data-license/tum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tum-data-license.yml
 created: '2026-06-03'
 description: 'The Technical University of Munich (TUM) is a public technical research university in Munich, Germany, and one of Germany''s eleven Universities of Excellence. Its programmable footprint is real but small, and almost none of it comes from a central IT developer program: TUM operates no public developer portal, publishes no API terms of service, and lists no API on www.tum.de. What it does operate, verified live on 2026-08-19, is four machine-readable surfaces. Two are OpenAPI contracts built and run by Open Source @ TUM e.V. (TUM-Dev), a TUM-affiliated association: the TUM Campus App backend at api.tum.app (19 operations, Swagger 2.0 generated from tumdev/campus_backend.proto, also served over gRPC at api-grpc.tum.app, listed by TUM IT as an official TUM mobile app), and NavigaTUM at nav.tum.de (room, building and campus navigation, taken into productive operation by TUM as the official room finder). The other two are the surfaces a university operates by definition and rarely
   catalogues: a SAML 2.0 / Shibboleth identity provider publishing DFN-AAI-registered metadata at login.tum.de with SIRTFI2 assurance, and an OAI-PMH 2.0 endpoint on mediaTUM, TUM''s own institutional repository, harvestable back to 1959. Everything else is a tenant relationship on someone else''s platform: the student information system TUMonline runs CAMPUSonline on campus.tum.de (live unauthenticated course REST plus a full OIDC discovery document with 108 scopes), the research information system TUMFIS runs Elsevier Pure, and the canteen menu API eat-api is static JSON on GitHub Pages carrying Studierendenwerk data. No open data portal exists: data.tum.de and opendata.tum.de do not resolve.'
 examples:
 - key_count: 2
-  name: Tum Canteen Menu Example
+  name: Technical University of Munich Canteen Menu Example
   slug: tum-canteen-menu-example
 - key_count: 2
-  name: Tum Canteens Enum Example
+  name: Technical University of Munich Canteens Enum Example
   slug: tum-canteens-enum-example
 - key_count: 2
-  name: Tum Search Example
+  name: Technical University of Munich Search Example
   slug: tum-search-example
 finops:
 - has_sources: true
   method: generated
-  name: Tum Finops
+  name: Technical University of Munich Finops
   primary_unit: ''
   service_category: Education
   slug: tum-finops
@@ -258,10 +279,10 @@ json_schemas:
   property_count: 2
   slug: tum-search-response
 json_structures:
-- name: Tum Canteen Menu Structure
+- name: Technical University of Munich Canteen Menu Structure
   property_count: 3
   slug: tum-canteen-menu-structure
-- name: Tum Search Response Structure
+- name: Technical University of Munich Search Response Structure
   property_count: 2
   slug: tum-search-response-structure
 jsonld:
@@ -274,21 +295,21 @@ modified: '2026-08-19'
 name: Technical University of Munich
 nav: Providers
 network: true
-overview: 'Technical University of Munich publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including NavigaTUM, eat-api — Munich Student Canteen Menus, Campus API, and 3 more. Tagged areas include University, Higher Education, Education, Germany, and Technical University.
+overview: 'Technical University of Munich publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including NavigaTUM, eat-api — Munich Student Canteen Menus, Campus API, and 3 more. Tagged areas include University, Higher Education, Education, Germany, and Technical University.
 
 
   The Technical University of Munich catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Technical University of Munich''s developer surface includes engineering blog, support, and 27 more developer resources.'
+  Technical University of Munich''s developer surface includes engineering blog, support, and 30 more developer resources.'
 plans:
-- name: Tum Plans Pricing
+- name: Technical University of Munich Plans Pricing
   plan_count: 2
   slug: tum-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Tum Rate Limits
+  name: Technical University of Munich Rate Limits
   slug: tum-rate-limits
 rules:
 - authorship: generated
@@ -314,28 +335,45 @@ rules:
     warn: 4
   slug: tum-rules
 scopes:
-- name: Tum Scopes
+- name: Technical University of Munich Scopes
   scope_count: 108
   slug: tum-scopes
   summary_line: 108 scopes
 score:
   band: thin
-  composite: 35.9
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.39
+      facet: regulatory
+      mean: 18.4
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.1
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 55.3
     catalog_earned_first_party: 0.0
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 54.0
+    contract_quality: 59.1
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 18.4
+    discoverability: 78.6
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -344,7 +382,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 35.0
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -359,8 +397,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -368,15 +406,15 @@ score:
 screenshot: https://apis.io/screenshots/tum/tum-2026-06-20T195827.png
 security:
 - kind: authentication
-  name: Tum Authentication
+  name: Technical University of Munich Authentication
   slug: tum-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Tum Domain Security
+  name: Technical University of Munich Domain Security
   slug: tum-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tum Vulnerability Disclosure
+  name: Technical University of Munich Vulnerability Disclosure
   slug: tum-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tum

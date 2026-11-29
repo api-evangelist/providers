@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: About
   url: https://aurascape.ai/company/
+- group: commercial
+  href: https://artifacts.apis.io/aurascape/terms/aurascape-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aurascape-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aurascape/privacy/aurascape-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aurascape-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aurascape/eligibility/aurascape-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aurascape-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aurascape/ai-preferences/aurascape-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aurascape-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aurascape/data-license/aurascape-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aurascape-data-license.yml
 created: '2026-07-17'
 description: Aurascape is an AI-native security company (Santa Clara, CA) that gives enterprises real-time visibility, intent-based controls, and data protection for every AI interaction. Its AI-native cloud proxy sits inline to discover and monitor thousands of generative, embedded, and agentic AI applications across browsers, SaaS, copilots, and IDEs; classify and protect multimodal data (text, code, voice, video) in real time; and secure AI agents from development through production, including testing for prompt injection and data leakage and enforcing runtime guardrails through its Zero-Bypass MCP Gateway. Aurascape is a Menlo Ventures portfolio company profiled in the API Evangelist network.
 image: https://aurascape.ai/wp-content/uploads/2025/07/site-logo-1.png
@@ -93,13 +122,24 @@ network: true
 overview: 'Aurascape is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Security, Security, Artificial Intelligence, and AI Agents.
 
 
-  Aurascape''s developer surface includes engineering blog and 9 more developer resources.'
+  Aurascape''s developer surface includes engineering blog and 14 more developer resources.'
 random_paper: 13
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 13.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.85
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 10.2
+    operational_transparency: 4.8
+  previous_composite: 11.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

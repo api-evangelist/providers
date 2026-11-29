@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 18.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://crossandcovenant.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Programmatic catalog, recommendation, devotional, and one‑tap cart API for Cross + Covenant.
   name: Cross + Covenant Agent API
   slug: agent-api
@@ -123,6 +128,31 @@ common:
   title: ''
   type: Website
   url: https://crossandcovenant.co/
+- group: commercial
+  href: https://artifacts.apis.io/crossandcovenant-co/terms/crossandcovenant-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crossandcovenant-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crossandcovenant-co/privacy/crossandcovenant-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crossandcovenant-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crossandcovenant-co/eligibility/crossandcovenant-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crossandcovenant-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crossandcovenant-co/ai-preferences/crossandcovenant-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crossandcovenant-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossandcovenant-co/data-license/crossandcovenant-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crossandcovenant-co-data-license.yml
 created: '2026-10-29'
 description: Cross + Covenant is a faith‑focused apparel brand offering Christian‑themed t‑shirts, hoodies, and streetwear that spark conversations about Jesus. Their products feature scripture‑inspired designs and each purchase supports mission work, with 10 % of sales funding a monthly charity. The online store also provides a free Bible and daily devotional content, aiming to spread the gospel through fashion and digital resources. Founded in 2025 and based in Kalispell, Montana, the company serves customers across the United States.
 image: https://crossandcovenant.co/logo.png
@@ -135,11 +165,11 @@ modified: '2026-10-29'
 name: crossandcovenant-co
 nav: Providers
 network: true
-overview: 'crossandcovenant-co publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Cross + Covenant Agent API. Tagged areas include Apparel, Christian, E-Commerce, Faith, and Charity.
+overview: 'crossandcovenant-co publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Cross + Covenant Agent API. Tagged areas include Apparel, Christian, E-Commerce, Faith, and Charity.
 
 
   The crossandcovenant-co catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 10
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -154,23 +184,40 @@ rules:
     warn: 0
   slug: crossandcovenant-co-rules
 score:
-  band: emerging
-  composite: 23.8
+  band: thin
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.8
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 15.9
-    contract_quality: 39.2
-    developer_ergonomics: 4.8
-    discoverability: 75.0
-    operational_transparency: 10.5
+    contract_quality: 44.7
+    developer_ergonomics: 9.5
+    discoverability: 85.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -184,7 +231,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 27.4
+  previous_composite: 31.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -193,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -203,11 +250,11 @@ score:
 screenshot: https://apis.io/screenshots/crossandcovenant-co/crossandcovenant-co-2026-11-03T125636.png
 security:
 - kind: domain-security
-  name: Crossandcovenant Co Domain Security
+  name: crossandcovenant-co Domain Security
   slug: crossandcovenant-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crossandcovenant Co Vulnerability Disclosure
+  name: crossandcovenant-co Vulnerability Disclosure
   slug: crossandcovenant-co-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: crossandcovenant-co

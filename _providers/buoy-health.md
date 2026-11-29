@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 38.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Auth0-backed OAuth 2.0 / OpenID Connect authorization server that issues the bearer tokens the Buoy Symptom Checker API requires. Publishes anonymous RFC 8414 authorization-server metadata and OIDC di
@@ -224,6 +229,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/buoy-health-symptom-checker-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/buoy-health/terms/buoy-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buoy-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buoy-health/privacy/buoy-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buoy-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buoy-health/compliance/buoy-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/buoy-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/buoy-health/eligibility/buoy-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buoy-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buoy-health/ai-preferences/buoy-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buoy-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buoy-health/data-license/buoy-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buoy-health-data-license.yml
 created: '2026-08-08'
 description: Buoy Health is a Boston-based digital health company whose clinically-trained AI symptom checker and triage engine is offered to health systems, payers and employers as an embeddable API. The Buoy Symptom Checker API v2.0 exposes a conversational triage interview as REST resources — interviews, complaints, queries, intents, questions and results — so an integrator can create a de-identified anonymous interview from basic demographics, accept a chief complaint, walk an adaptively generated question sequence, and read back a differential diagnosis with a recommended level of care and customizable care-handoff destinations. The API is OAuth 2.0 protected against an Auth0-backed authorization server with separate sandbox and production environments, is documented on ReadMe with a published OpenAPI 3.0.1 definition and an llms.txt, and Buoy is HITRUST CSF certified.
 image: https://www.buoyhealth.com/cms/images/buoy_logo.svg
@@ -232,14 +267,14 @@ modified: '2026-08-08'
 name: Buoy Health
 nav: Providers
 network: true
-overview: 'Buoy Health publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Complaints API, Intents API, Interviews API, and 4 more. Tagged areas include Symptom Checker, medical-triage, Digital Health, Healthcare, and Clinical AI.
+overview: 'Buoy Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Complaints API, Intents API, Interviews API, and 4 more. Tagged areas include Symptom Checker, Medical Triage, Digital Health, Healthcare, and Clinical AI.
 
 
   The Buoy Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Buoy Health''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 22 more developer resources.'
-random_paper: 18
+  Buoy Health''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 28 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -260,22 +295,39 @@ scopes:
   summary_line: 14 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.8
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.93
+      facet: regulatory
+      mean: 12.1
+      score: 51.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.66
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 52.1
+    contract_quality: 57.0
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -283,7 +335,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.1
+  previous_composite: 51.7
   provenance:
     conformance: first-party
     contracts:
@@ -299,8 +351,8 @@ score:
     regime: Health
     regime_id: health
     score: 51.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -330,7 +382,7 @@ skills:
 slug: buoy-health
 tags:
 - Symptom Checker
-- medical-triage
+- Medical Triage
 - Digital Health
 - Healthcare
 - Clinical AI

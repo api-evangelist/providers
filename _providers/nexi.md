@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
@@ -48,41 +52,117 @@ apis:
   baseurl_source: declared
   description: The Build API from Nexi — 1 operation(s) for build.
   name: Nexi Build API
+  phrasing_intents:
+  - id: get_api_v1_build_buildid
+    intent: Get a build
+    question: How do I check the status of a build?
+  - id: post_api_v1_build_buildid
+    intent: Build a payment link
+    question: How do I generate a payment link for a customer?
+  phrasing_ops: 2
   slug: nexi-build-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Contract API from Nexi — 1 operation(s) for contract.
   name: Nexi Contract API
+  phrasing_intents:
+  - id: get_contract_contractid
+    intent: Get a contract
+    question: How do I look up a contract by its ID?
+  phrasing_ops: 1
   slug: nexi-contract-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Contracts API from Nexi — 2 operation(s) for contracts.
   name: Nexi Contracts API
+  phrasing_intents:
+  - id: get_contracts_customers_customerid
+    intent: List a customer's contracts
+    question: Which contracts are active for a customer?
+  - id: post_contracts_contractid_deactivation
+    intent: Deactivate a contract
+    question: How do I deactivate a contract?
+  phrasing_ops: 2
   slug: nexi-contracts-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Nexi API API from Nexi — 1 operation(s) for nexi api.
   name: Nexi Nexi API
+  phrasing_intents:
+  - id: post_merchantNotificationUrl
+    intent: Set a merchant notification URL
+    question: How do I tell Nexi where to send payment notifications?
+  phrasing_ops: 1
   slug: nexi-nexi-api-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Operations API from Nexi — 4 operation(s) for operations.
   name: Nexi Operations API
+  phrasing_intents:
+  - id: get_operations
+    intent: List operations
+    question: Which operations does the XPay CEE API support?
+  - id: get_operations_operationid
+    intent: Get an operation
+    question: What does a specific operation do?
+  - id: get_operations_operationid_actions
+    intent: List an operation's actions
+    question: What actions can I perform on an operation?
+  - id: post_operations_operationid_id
+    intent: Perform an operation
+    question: How do I run an operation on a payment?
+  phrasing_ops: 4
   slug: nexi-operations-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Orders API from Nexi — 8 operation(s) for orders.
   name: Nexi Orders API
+  phrasing_intents:
+  - id: get_api_v1_orders
+    intent: List XPay orders
+    question: How do I list all XPay orders?
+  - id: get_api_v1_orders_orderid
+    intent: Get an XPay order
+    question: How do I check the status of one XPay order?
+  - id: post_api_v1_orders_orderid
+    intent: Build an XPay order
+    question: How do I create an XPay order through the Build API?
+  - id: post_api_v1_orders_orderid_mit
+    intent: Send an MIT for an XPay order
+    question: How do I send an MIT for an XPay order?
+  - id: get_orders
+    intent: List CEE orders
+    question: How do I list orders from the CEE API?
+  - id: post_orders_3steps_3stepId
+    intent: Submit a 3-step order request
+    question: How do I send a request to the XPay CEE 3-steps order endpoint?
+  - id: get_orders_paybylink_linkid
+    intent: Get a pay-by-link order
+    question: How do I look up an order from a pay-by-link?
+  - id: post_orders_paybylink_linkid_renewals
+    intent: Renew a pay-by-link order
+    question: How do I renew a pay-by-link order?
+  phrasing_ops: 10
   slug: nexi-orders-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Paybylink API from Nexi — 1 operation(s) for paybylink.
   name: Nexi Paybylink API
+  phrasing_intents:
+  - id: post_paybylink_linkid_cancels
+    intent: Cancel a PaybyLink
+    question: How do I cancel a PaybyLink before it is paid?
+  phrasing_ops: 1
   slug: nexi-paybylink-api
 - baseURL: https://xpaysandbox.nexigroup.com/api/phoenix-0.0/psp
   baseurl_source: declared
   description: The Payment Methods API from Nexi — 1 operation(s) for payment methods.
   name: Nexi Payment Methods API
+  phrasing_intents:
+  - id: get_payment_methods
+    intent: List saved payment methods
+    question: Which saved cards or bank accounts does a customer have on file?
+  phrasing_ops: 1
   slug: nexi-payment-methods-api
 artifact_total: 14
 common:
@@ -172,6 +252,21 @@ common:
   title: ''
   type: Website
   url: https://www.nexigroup.com
+- group: commercial
+  href: https://artifacts.apis.io/nexi/terms/nexi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexi-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/nexi/ai-preferences/nexi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nexi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexi/data-license/nexi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexi-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -206,8 +301,8 @@ overview: 'Nexi is listed with 9 APIs on the [APIs.io](https://apis.io/) network
   The Nexi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nexi''s developer surface includes getting-started guide, documentation, and 17 more developer resources.'
-random_paper: 4
+  Nexi''s developer surface includes getting-started guide, documentation, and 20 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -222,29 +317,46 @@ rules:
     warn: 1
   slug: nexi-rules
 score:
-  band: emerging
-  composite: 20.9
+  band: thin
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.54
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 25.5
     contract_governance: 35.6
-    contract_quality: 20.2
-    developer_ergonomics: 15.5
-    discoverability: 58.9
-    operational_transparency: 7.9
+    contract_quality: 23.4
+    developer_ergonomics: 31.0
+    discoverability: 60.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 27.9
+  previous_composite: 28.5
   provenance:
     conformance: first-party
     contracts:
@@ -258,10 +370,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

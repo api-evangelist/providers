@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -91,6 +95,36 @@ common:
   title: ''
   type: Compliance
   url: https://trust.civicroundtable.com/
+- group: commercial
+  href: https://artifacts.apis.io/civic-roundtable/terms/civic-roundtable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/civic-roundtable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/civic-roundtable/privacy/civic-roundtable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/civic-roundtable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/civic-roundtable/compliance/civic-roundtable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/civic-roundtable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/civic-roundtable/eligibility/civic-roundtable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/civic-roundtable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/civic-roundtable/ai-preferences/civic-roundtable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/civic-roundtable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/civic-roundtable/data-license/civic-roundtable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/civic-roundtable-data-license.yml
 created: '2026-07-17'
 description: Civic Roundtable is a government operations platform that gives public sector organizations one place for the people, partners, and knowledge behind every mission. It combines Workspaces for cross-agency collaboration, a Knowledge Base for centralized search across systems, Communications for multi-channel stakeholder outreach, a CRM for contact and engagement tracking, Insights for data-driven decision analytics, and government-focused AI & Automation. The platform integrates with tools such as Microsoft Teams, SharePoint, Google Workspace, Slack, Salesforce, and HubSpot, runs on AWS GovCloud, and serves more than 4,000 organizations across all 50 U.S. states. It maintains SOC 2 Type II, FedRAMP High ATO, FIPS 140-2, and NIST 800-171 security posture. Civic Roundtable is backed by General Catalyst.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/civic-roundtable.png
@@ -102,13 +136,24 @@ network: true
 overview: 'Civic Roundtable is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, GovTech, Public Sector, and Government Operations.
 
 
-  Civic Roundtable''s developer surface includes signup flow, engineering blog, and 10 more developer resources.'
-random_paper: 11
+  Civic Roundtable''s developer surface includes signup flow, engineering blog, and 16 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 17.8
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 13.3
+      score: 24.5
+      weight: 0.15
+    base: 18.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.48
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 17.8
+    operational_transparency: 28.6
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

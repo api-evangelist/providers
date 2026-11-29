@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Tongji University's own SAML 2.0 identity provider, registered into eduGAIN by CARSI, the CERNET Authentication and Resource Sharing Infrastructure — China's national research and education identity f
@@ -68,6 +72,7 @@ apis:
   slug: tongji-library-api
 - baseURL: https://api.tongji.edu.cn
   baseurl_source: declared
+  conformant_ops: 10
   description: Openly callable code tables (metadata dictionaries) that define the controlled vocabularies used across every other Open Platform interface.
   name: Tongji University Reference Metadata API
   slug: tongji-reference-metadata-api
@@ -159,48 +164,48 @@ description: 'Tongji University (同济大学) is a public research university i
   anonymously callable, returning live JSON code tables; everything else is gated behind a faculty or student application-and-approval process. The university also runs its own Shibboleth SAML 2.0 identity provider, registered into eduGAIN through CARSI, China''s national research-and-education identity federation. What it does not have is a published contract: no OpenAPI, Swagger, Postman collection, sitemap, robots.txt, llms.txt or changelog is served anywhere on the platform, all documentation is Chinese-only, and there is no institutional repository, OAI-PMH endpoint, open-data portal, DataCite or Crossref membership. Every OpenAPI in this repo is API Evangelist''s derivation from Tongji''s published documentation, not a Tongji artifact.'
 examples:
 - key_count: 7
-  name: Tongji V1 Metadata Asset Campus Gate Example
+  name: Tongji University V1 Metadata Asset Campus Gate Example
   slug: tongji-v1-metadata-asset-campus-gate-example
 - key_count: 7
-  name: Tongji V1 Metadata Meeting Meeting Room Example
+  name: Tongji University V1 Metadata Meeting Meeting Room Example
   slug: tongji-v1-metadata-meeting-meeting-room-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Send User Types Example
+  name: Tongji University V1 Metadata Teacher Send User Types Example
   slug: tongji-v1-metadata-teacher-send-user-types-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Status Example
+  name: Tongji University V1 Metadata Teacher Status Example
   slug: tongji-v1-metadata-teacher-status-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Tech Job Code Example
+  name: Tongji University V1 Metadata Teacher Tech Job Code Example
   slug: tongji-v1-metadata-teacher-tech-job-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Tech Job Level Code Example
+  name: Tongji University V1 Metadata Teacher Tech Job Level Code Example
   slug: tongji-v1-metadata-teacher-tech-job-level-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Tech Level Of Workers Code Example
+  name: Tongji University V1 Metadata Teacher Tech Level Of Workers Code Example
   slug: tongji-v1-metadata-teacher-tech-level-of-workers-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Title Code Example
+  name: Tongji University V1 Metadata Teacher Title Code Example
   slug: tongji-v1-metadata-teacher-title-code-example
 - key_count: 7
-  name: Tongji V1 Metadata Teacher Types Example
+  name: Tongji University V1 Metadata Teacher Types Example
   slug: tongji-v1-metadata-teacher-types-example
 - key_count: 7
-  name: Tongji V1 Metadata User Person Idcard Type Example
+  name: Tongji University V1 Metadata User Person Idcard Type Example
   slug: tongji-v1-metadata-user-person-idcard-type-example
 - key_count: 7
-  name: Tongji V1 Metadata User Sex Code Example
+  name: Tongji University V1 Metadata User Sex Code Example
   slug: tongji-v1-metadata-user-sex-code-example
 - key_count: 7
-  name: Tongji V2 Metadata Student Accom Building Code Example
+  name: Tongji University V2 Metadata Student Accom Building Code Example
   slug: tongji-v2-metadata-student-accom-building-code-example
 - key_count: 7
-  name: Tongji V2 Metadata Student Accom Region Code Example
+  name: Tongji University V2 Metadata Student Accom Region Code Example
   slug: tongji-v2-metadata-student-accom-region-code-example
 finops:
 - has_sources: true
   method: generated
-  name: Tongji Finops
+  name: Tongji University Finops
   primary_unit: ''
   service_category: Education
   slug: tongji-finops
@@ -226,7 +231,7 @@ modified: '2026-09-01'
 name: Tongji University
 nav: Providers
 network: true
-overview: 'Tongji University publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Services API, Assets and Procurement API, Education Data Verification API, and 5 more. Tagged areas include University, Higher Education, Education, China, and Shanghai.
+overview: 'Tongji University publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI Services API, Assets and Procurement API, Education Data Verification API, and 5 more. Tagged areas include University, Higher Education, Education, China, and Shanghai.
 
 
   The Tongji University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -234,13 +239,13 @@ overview: 'Tongji University publishes 8 API contracts indexed on the [APIs.io](
 
   Tongji University''s developer surface includes documentation, API reference, authentication, support, and 13 more developer resources.'
 plans:
-- name: Tongji Plans Pricing
+- name: Tongji University Plans Pricing
   plan_count: 2
   slug: tongji-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Tongji Rate Limits
+  name: Tongji University Rate Limits
   slug: tongji-rate-limits
 rules:
 - authorship: derived
@@ -255,13 +260,30 @@ rules:
     warn: 0
   slug: tongji-open-platform-rules
 scopes:
-- name: Tongji Open Platform Scopes
+- name: Tongji University Open Platform Scopes
   scope_count: 0
   slug: tongji-open-platform-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 33.3
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.94
   coverage:
     artifact_dirs: 21
     catalog_earned: 75.5
@@ -271,12 +293,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 15.2
-    contract_quality: 27.7
+    contract_quality: 30.6
     developer_ergonomics: 42.9
     discoverability: 71.4
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -284,7 +306,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 33.3
+  previous_composite: 31.9
   provenance:
     conformance: first-party
     contracts:
@@ -297,9 +319,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -307,11 +329,11 @@ score:
 screenshot: https://apis.io/screenshots/tongji/tongji-2026-06-20T195456.png
 security:
 - kind: authentication
-  name: Tongji Open Platform Authentication
+  name: Tongji University Open Platform Authentication
   slug: tongji-open-platform-authentication
   summary_line: none/oauth2/openid-connect/bearer · 4 schemes
 - kind: domain-security
-  name: Tongji Domain Security
+  name: Tongji University Domain Security
   slug: tongji-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tongji

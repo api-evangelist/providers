@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.6
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Gptzero Agentic Access
+  name: GPTZero Agentic Access
   operation_count: 7
   slug: gptzero-agentic-access
   summary_line: 7 operations · 3 acting
@@ -79,6 +83,11 @@ collections:
   name: GPTZero Batch Documents API
   slug: open-gptzero-documents-api
 common:
+- group: other
+  href: https://artifacts.apis.io/gptzero/capabilities/gptzero-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/gptzero-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -225,12 +234,17 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/gptzero-agentic-access.yml
+- group: other
+  href: https://artifacts.apis.io/gptzero/privacy/gptzero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gptzero-privacy-policy.yml
 created: '2026-07-17'
 description: GPTZero is an AI content detection company whose v2 API analyzes text and uploaded documents to determine whether content was written by a human, by AI, or is a mix of both. The API returns document-, paragraph-, and sentence-level probabilities along with supporting perplexity and burstiness signals, plus asynchronous batch analysis and aggregate reporting. Authentication is via an X-API-Key header, requests are rate limited to 30,000 per hour, and API access is bundled with the Professional plan. GPTZero was surfaced as a portfolio company of Uncork Capital and has been enriched into the API Evangelist network from its public developer surface.
 finops:
 - has_sources: true
   method: derived
-  name: Gptzero Finops
+  name: GPTZero Finops
   primary_unit: subscription
   service_category: ''
   slug: gptzero-finops
@@ -241,24 +255,24 @@ modified: '2026-10-06'
 name: GPTZero
 nav: Providers
 network: true
-overview: 'GPTZero publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Batch API, Detection API, and Documents API. Tagged areas include Company, Artificial Intelligence, AI Detection, Content Moderation, and Machine Learning.
+overview: 'GPTZero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Batch API, Detection API, and Documents API. Tagged areas include Company, Artificial Intelligence, AI Detection, Content Moderation, and Machine Learning.
 
 
   The GPTZero catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GPTZero''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  GPTZero''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Gptzero Plans
+- name: GPTZero Plans
   plan_count: 4
   slug: gptzero-plans
-- name: Gptzero Price Estimates
+- name: GPTZero Price Estimates
   plan_count: 0
   slug: gptzero-price-estimates
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Gptzero Rate Limits
+  name: GPTZero Rate Limits
   slug: gptzero-rate-limits
 rules:
 - authorship: generated
@@ -275,9 +289,26 @@ rules:
   slug: gptzero-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 18.4
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.47
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -285,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 41.6
+    contract_quality: 45.3
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 52.4
+    operational_transparency: 38.1
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,9 +338,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -317,11 +348,11 @@ score:
 screenshot: https://apis.io/screenshots/gptzero/gptzero-2026-07-25T220147.png
 security:
 - kind: authentication
-  name: Gptzero Authentication
+  name: GPTZero Authentication
   slug: gptzero-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Gptzero Domain Security
+  name: GPTZero Domain Security
   slug: gptzero-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-06'
+  score: 61.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 101
   human_in_the_loop: 4
@@ -58,161 +62,636 @@ apis:
   baseurl_source: declared
   description: At this time, the API exposes some limited information about your account. However, `/whoami` is a good endpoint to hit to verify that you're hitting the API correctly and that your token is working a
   name: Coda Project Account API
+  phrasing_intents:
+  - id: whoami
+    intent: Get the current user's info
+    question: Which user am I authenticated as in Superhuman Docs?
+  phrasing_ops: 1
   slug: coda-project-account-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API offers analytics data for your docs and Packs over time.
   name: Coda Project Analytics API
+  phrasing_intents:
+  - id: listDocAnalytics
+    intent: List daily analytics for documents
+    question: How much daily activity do my Coda docs have?
+  - id: listPageAnalytics
+    intent: List daily page analytics for a doc
+    question: How do I get page-level analytics for one Coda doc?
+  - id: listDocAnalyticsSummary
+    intent: Summarize document analytics
+    question: Can I get a summary of document analytics?
+  - id: listPackAnalytics
+    intent: List daily analytics for Packs
+    question: How much daily activity do my Packs have?
+  - id: listPackAnalyticsSummary
+    intent: Summarize Pack analytics
+    question: Can I get a summary of Pack analytics?
+  - id: listPackFormulaAnalytics
+    intent: List daily analytics for Pack formulas
+    question: How do I get usage analytics for individual Pack formulas?
+  - id: getAnalyticsLastUpdated
+    intent: Get the last analytics update day
+    question: When were the analytics last updated?
+  phrasing_ops: 7
   slug: coda-project-analytics-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: View and revoke individual user API tokens within an organization.
   name: Coda Project API Tokens API
+  phrasing_intents:
+  - id: listOrgApiTokens
+    intent: List API tokens created by users
+    question: Which API tokens have users in my organization created?
+  - id: revokeApiToken
+    intent: Revoke an API token
+    question: How do I stop a leaked API token from being used?
+  phrasing_ops: 2
   slug: coda-project-api-tokens-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API allows you to trigger automations.
   name: Coda Project Automations API
+  phrasing_intents:
+  - id: triggerWebhookAutomation
+    intent: Trigger a webhook automation
+    question: How do I fire a webhook automation on a Coda doc?
+  phrasing_ops: 1
   slug: coda-project-automations-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: 'While columns in Superhuman Docs have user-friendly names, they also have immutable IDs that are used when reading and writing rows. These endpoints let you query the columns in a table and get basic '
   name: Coda Project Columns API
+  phrasing_intents:
+  - id: listColumns
+    intent: List the columns of a table
+    question: What columns exist in a table in a Superhuman Docs doc?
+  - id: getColumn
+    intent: Get a column of a table
+    question: How do I look up one column's details in a table?
+  phrasing_ops: 2
   slug: coda-project-columns-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Controls provide a user-friendly way to input a value that can affect other parts of the doc. This API lets you list controls and get their current values.
   name: Coda Project Controls API
+  phrasing_intents:
+  - id: listControls
+    intent: List controls in a document
+    question: What controls exist in a Coda document?
+  - id: getControl
+    intent: Get a control in a document
+    question: How do I look up one control by name in a document?
+  phrasing_ops: 2
   slug: coda-project-controls-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The CustomDocDomains API from Coda Project — 3 operation(s) for customdocdomains.
   name: Coda Project CustomDocDomains API
+  phrasing_intents:
+  - id: listCustomDocDomains
+    intent: List a published doc's custom domains
+    question: Which custom domains are attached to my published doc?
+  - id: addCustomDocDomain
+    intent: Add a custom domain to a published doc
+    question: How do I point a custom domain at my published doc?
+  - id: deleteCustomDocDomain
+    intent: Remove a custom domain from a published doc
+    question: How do I stop using a custom domain on my doc?
+  - id: updateCustomDocDomain
+    intent: Update a custom domain on a published doc
+    question: Can I change the settings of a custom domain on my doc?
+  - id: getCustomDocDomainProvider
+    intent: Find the provider of a custom domain
+    question: Which DNS provider hosts a custom domain I use for a doc?
+  phrasing_ops: 5
   slug: coda-project-customdocdomains-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Export docs for backup or ingestion into a DLP or eDiscovery system.
   name: Coda Project Doc Export API
+  phrasing_intents:
+  - id: exportDocV2
+    intent: Export a doc to a format
+    question: How do I export a Coda doc to PDF or Word?
+  - id: getExportRequestStatusV2
+    intent: Check a doc export request
+    question: Has my doc export finished yet?
+  - id: exportDoc
+    intent: Export a doc (legacy endpoint)
+    question: Is there an older endpoint that exports a doc to a format?
+  - id: getExportRequestStatus
+    intent: Check a doc export request (legacy endpoint)
+    question: Can I still check a doc export status with the older endpoint?
+  phrasing_ops: 4
   slug: coda-project-doc-export-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API lets you manage sharing and permissions for your docs.
   name: Coda Project Doc Permissions API
+  phrasing_intents:
+  - id: listDocPermissionsV2
+    intent: List a workspace doc's permissions (v2)
+    question: Who has access to a doc in a workspace, with the v2 ACL endpoint?
+  - id: addDocPermissionV2
+    intent: Add a permission to a workspace doc (v2)
+    question: How do I share a workspace document with a user or group using the v2 ACL endpoint?
+  - id: deleteDocPermissionV2
+    intent: Revoke a workspace doc permission (v2)
+    question: How do I remove someone's access to a workspace document with the v2 ACL endpoint?
+  - id: listDocPermissions
+    intent: List a doc's permissions
+    question: Who has access to a document in an organization?
+  - id: addDocPermission
+    intent: Add a permission to a document
+    question: How do I share a document with a user or group?
+  - id: deleteDocPermission
+    intent: Revoke a document permission
+    question: How do I remove someone's access to a document?
+  phrasing_ops: 6
   slug: coda-project-doc-permissions-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Documents are foundational, top-level collaborative projects that contain pages. The API lets you list and search your documents.
   name: Coda Project Docs API
+  phrasing_intents:
+  - id: listDocs
+    intent: List an organization's docs
+    question: Which documents exist in my organization?
+  - id: getDocV2
+    intent: Get a doc's metadata (workspace path)
+    question: How do I read the metadata of a doc in a specific workspace?
+  - id: deleteDocV2
+    intent: Delete a doc (workspace path)
+    question: How do I delete a doc using the workspace path?
+  - id: reviveDocV2
+    intent: Restore a deleted doc (workspace path)
+    question: How do I restore a doc I deleted from a workspace?
+  - id: moveDocV2
+    intent: Move a doc to another folder (workspace path)
+    question: How do I move a doc to a different folder in a workspace?
+  - id: getDoc
+    intent: Get a doc's metadata (org path)
+    question: How do I read the metadata of a doc using the organization path?
+  - id: deleteDoc
+    intent: Delete a doc (org path)
+    question: How do I delete a doc using the organization path?
+  - id: reviveDoc
+    intent: Restore a deleted doc (org path)
+    question: How do I restore a doc I deleted from an organization?
+  phrasing_ops: 14
   slug: coda-project-docs-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Provides access to audit events within an organization.
   name: Coda Project Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List audit events in an organization
+    question: Who changed what in our Coda organization recently?
+  phrasing_ops: 1
   slug: coda-project-events-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API lets you manage sharing and permissions for your folders.
   name: Coda Project Folder Permissions API
+  phrasing_intents:
+  - id: listFolderPermissions
+    intent: List a folder's sharing permissions
+    question: Who currently has access to a shared folder?
+  - id: addFolderPermission
+    intent: Share a folder with a person or group
+    question: How do I share a folder with someone?
+  - id: deleteFolderPermission
+    intent: Revoke a folder permission
+    question: How do I stop someone from accessing a folder?
+  phrasing_ops: 3
   slug: coda-project-folder-permissions-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Folders contain docs and enable folder members to access those docs.
   name: Coda Project Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders in a workspace
+    question: Which folders exist in a Coda workspace?
+  - id: getFolder
+    intent: Get a folder in a workspace
+    question: What are the details of one folder in a workspace?
+  - id: deleteFolder
+    intent: Delete an empty folder in a workspace
+    question: Can I delete a folder from a workspace?
+  - id: getFolders
+    intent: List my folders across workspaces
+    question: Which folders do I have access to across all my workspaces?
+  - id: createFolder
+    intent: Create a folder in a workspace
+    question: How do I create a new folder in a workspace?
+  - id: getFoldersByFolderId
+    intent: Get a folder by ID
+    question: What are the details of a folder when I only have its ID?
+  - id: updateFolder
+    intent: Rename or redescribe a folder
+    question: How do I rename a folder?
+  - id: deleteFoldersByFolderId
+    intent: Delete a folder by ID
+    question: Can I delete a folder from any workspace by its ID?
+  phrasing_ops: 8
   slug: coda-project-folders-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Formulas can be great for performing one-off computations, or used with tables and other formulas to compute a single value. With this API, you can discover formulas in a doc and obtain computed resul
   name: Coda Project Formulas API
+  phrasing_intents:
+  - id: listFormulas
+    intent: List formulas in a document
+    question: What formulas are defined in a Superhuman Docs document?
+  - id: getFormula
+    intent: Get a formula's definition
+    question: How do I read the definition of one formula in a document?
+  phrasing_ops: 2
   slug: coda-project-formulas-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The Go Links API from Coda Project — 1 operation(s) for go links.
   name: Coda Project Go Links API
+  phrasing_intents:
+  - id: addGoLink
+    intent: Add a go link to an organization
+    question: How do I create a go link that redirects to a URL?
+  phrasing_ops: 1
   slug: coda-project-go-links-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API lets you enumerate groups and group membership.
   name: Coda Project Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups in an organization
+    question: Which groups exist in my organization?
+  - id: getGroup
+    intent: Get one group
+    question: What are the details of a single group?
+  - id: listGroupMembers
+    intent: List members of a group
+    question: Who belongs to a particular group?
+  phrasing_ops: 3
   slug: coda-project-groups-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: These endpoints wouldn't fit anywhere else, but you may find them useful when working with Superhuman Docs.
   name: Coda Project Miscellaneous API
+  phrasing_intents:
+  - id: resolveBrowserLink
+    intent: Resolve a Superhuman Docs link
+    question: How do I turn a browser link to a Superhuman Docs page into an object ID?
+  - id: getMutationStatus
+    intent: Check an asynchronous mutation
+    question: How do I know if a background document mutation has finished?
+  phrasing_ops: 2
   slug: coda-project-miscellaneous-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API enables viewing and modifying user information at the Organization level.
   name: Coda Project Organization Users API
+  phrasing_intents:
+  - id: listOrgUsers
+    intent: List users in an organization
+    question: Which users are registered in my Coda organization?
+  - id: transferResources
+    intent: Transfer a deactivated user's resources
+    question: How do I hand over the documents and workspace membership of someone who left?
+  - id: activateOrgUser
+    intent: Reactivate a deactivated user
+    question: Can I bring back a deactivated user without re-inviting them?
+  - id: deactivateOrgUser
+    intent: Deactivate a user
+    question: How do I deactivate a user so they stop being paid and their docs can be reassigned?
+  phrasing_ops: 4
   slug: coda-project-organization-users-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Organizations are where Enterprise-level policy is set for users and workspaces.
   name: Coda Project Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations I administer
+    question: Which Coda organizations am I an admin of?
+  - id: getOrganization
+    intent: Get an organization
+    question: What details are stored for one organization?
+  phrasing_ops: 2
   slug: coda-project-organizations-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Pack configurations control fine grained access, scopes, feature sets, shareability of docs with installed Packs, and more settings.
   name: Coda Project Pack Configurations API
+  phrasing_intents:
+  - id: listOrganizationPackRequests
+    intent: List Pack connection requests
+    question: Which users have requested access to a Pack in our organization?
+  - id: listOrganizationPackConfigurations
+    intent: List Pack configurations
+    question: Which Packs are configured for our organization?
+  - id: addOrganizationPackConfiguration
+    intent: Configure a Pack for the organization
+    question: How do I let my organization use a Pack?
+  - id: getOrganizationPackConfiguration
+    intent: Get a Pack configuration
+    question: What policy does a particular Pack configuration apply?
+  - id: updateOrganizationPackConfiguration
+    intent: Update a Pack configuration
+    question: Can I change the policy on an existing Pack configuration?
+  - id: deleteOrganizationPackConfiguration
+    intent: Delete a Pack configuration
+    question: How do I stop the organization from using a Pack?
+  - id: listOrganizationPackConfigurationPermissions
+    intent: List who can use a Pack configuration
+    question: Which users or groups are allowed to use a Pack configuration?
+  - id: addOrganizationPackConfigurationPermission
+    intent: Grant a principal access to a Pack configuration
+    question: How do I let one user use a Pack configuration?
+  phrasing_ops: 13
   slug: coda-project-pack-configurations-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Pack controls govern access to Packs within an organization.
   name: Coda Project Pack Controls API
+  phrasing_intents:
+  - id: listOrganizationPackControls
+    intent: List Pack controls for an organization
+    question: Which Packs are controlled in my organization?
+  - id: setOrganizationPackControl
+    intent: Set a Pack's control for an organization
+    question: How do I restrict a Pack for my whole organization?
+  phrasing_ops: 2
   slug: coda-project-pack-controls-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Packs are integrations connecting Superhuman Docs to external data sources.
   name: Coda Project Packs API
+  phrasing_intents:
+  - id: listDocPackConnections
+    intent: List Pack connections on docs
+    question: Which Pack connections are linked to docs in my organization?
+  - id: listPacks
+    intent: List accessible Packs
+    question: What Packs can I access?
+  - id: createPack
+    intent: Create a new Pack
+    question: How do I register a new Pack ID before uploading its contents?
+  - id: getPack
+    intent: Get a Pack
+    question: What are the details of one Pack?
+  - id: updatePack
+    intent: Update a Pack's details
+    question: Can I change a Pack's name, logo or description?
+  - id: deletePack
+    intent: Delete a Pack
+    question: How do I delete a Pack I no longer need?
+  - id: getPackConfigurationSchema
+    intent: Get a Pack's configuration schema
+    question: What configuration fields does a Pack accept?
+  - id: listPackVersions
+    intent: List a Pack's versions
+    question: Which versions exist for a Pack?
+  phrasing_ops: 61
   slug: coda-project-packs-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Pages in Superhuman Docs offer canvases containing rich text, tables, controls, and other objects.
   name: Coda Project Pages API
+  phrasing_intents:
+  - id: listPagesV2
+    intent: List pages in a workspace doc
+    question: How do I list the pages in a doc inside a workspace?
+  - id: getPageV2
+    intent: Get a page in a workspace doc
+    question: How do I fetch one page from a doc in a workspace?
+  - id: listPageViewersV2
+    intent: List viewers of pages in a workspace doc
+    question: Who viewed the pages in a workspace doc last month?
+  - id: listPages
+    intent: List pages in an organization doc
+    question: How do I list the pages of a doc in my organization?
+  - id: getPage
+    intent: Get a page in an organization doc
+    question: How do I fetch a page from a doc in my organization?
+  - id: listPageViewers
+    intent: List viewers of pages in an organization doc
+    question: Who viewed the pages of an organization doc recently?
+  - id: getDocsByDocIdPages
+    intent: List pages in a document
+    question: How do I list the pages of a document?
+  - id: createPage
+    intent: Create a page in a document
+    question: How do I create a new page in a document?
+  phrasing_ops: 15
   slug: coda-project-pages-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API lets you manage sharing and permissions for your docs.
   name: Coda Project Permissions API
+  phrasing_intents:
+  - id: getSharingMetadata
+    intent: Get a document's sharing metadata
+    question: Who currently has access to a document and how is it shared?
+  - id: getPermissions
+    intent: List a document's permissions
+    question: What permissions are set on a document?
+  - id: addPermission
+    intent: Share a document with a user or group
+    question: How do I share a document with a colleague?
+  - id: deletePermission
+    intent: Revoke a document permission
+    question: How do I stop someone from editing a document?
+  - id: searchPrincipals
+    intent: Find users or groups to share a document with
+    question: Who can I share a document with?
+  - id: getAclSettings
+    intent: Get a document's ACL settings
+    question: What ACL settings are on a document?
+  - id: updateAclSettings
+    intent: Update a document's ACL settings
+    question: Can I stop editors from changing a document's permissions?
+  phrasing_ops: 7
   slug: coda-project-permissions-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Import preferences control how external entities are imported (exempt, owner, location), scoped to an organization and importer.
   name: Coda Project Preferences API
+  phrasing_intents:
+  - id: listImportPreferences
+    intent: List an importer's preferences
+    question: What preferences are set for a data importer in my organization?
+  - id: addImportPreference
+    intent: Create an importer preference
+    question: How do I add a preference for a data importer?
+  - id: getImportPreference
+    intent: Get an importer preference
+    question: What type and settings does one importer preference have?
+  - id: updateImportPreference
+    intent: Replace an importer preference
+    question: How do I change the type or settings of an existing preference?
+  - id: removeImportPreference
+    intent: Delete an importer preference
+    question: How do I remove a preference from a data importer?
+  phrasing_ops: 5
   slug: coda-project-preferences-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Documents can be published publicly and associated with categories to help the world discover them. This API lets you manage the publishing settings of your docs.
   name: Coda Project Publishing API
+  phrasing_intents:
+  - id: listCategories
+    intent: List doc categories
+    question: What categories are available for organizing my docs?
+  - id: publishDoc
+    intent: Publish a doc
+    question: How do I publish a doc so it's discoverable?
+  - id: unpublishDoc
+    intent: Unpublish a doc
+    question: How do I unpublish a doc I published by mistake?
+  phrasing_ops: 3
   slug: coda-project-publishing-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: You'll likely use this part of the API the most. These endpoints let you retrieve row data from tables in Superhuman Docs as well as create, upsert, update, and delete them. Most of these endpoints wo
   name: Coda Project Rows API
+  phrasing_intents:
+  - id: listRows
+    intent: List rows in a table
+    question: How do I read the rows of a table in a Coda doc?
+  - id: upsertRows
+    intent: Insert or upsert rows
+    question: How do I add new rows to a table?
+  - id: deleteRows
+    intent: Delete several rows
+    question: How do I delete multiple rows from a table at once?
+  - id: getRow
+    intent: Get one row
+    question: How do I read a single row from a table?
+  - id: updateRow
+    intent: Update a row
+    question: How do I change the values in one row?
+  - id: deleteRow
+    intent: Delete one row
+    question: How do I delete a single row from a table?
+  - id: pushButton
+    intent: Run a button on a row
+    question: How do I trigger a button on a row?
+  phrasing_ops: 7
   slug: coda-project-rows-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The Tables API from Coda Project — 2 operation(s) for tables.
   name: Coda Project Tables API
+  phrasing_intents:
+  - id: listTables
+    intent: List tables and views in a document
+    question: Which tables and views exist in a Superhuman Docs document?
+  - id: getTable
+    intent: Get a table or view
+    question: How do I look up one table or view by name in a document?
+  phrasing_ops: 2
   slug: coda-project-tables-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: The Webhooks API from Coda Project — 3 operation(s) for webhooks.
   name: Coda Project Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List an organization's webhooks
+    question: Which webhooks are subscribed in my organization?
+  - id: addWebhook
+    intent: Subscribe a webhook to a resource
+    question: How do I get notified when a page is updated by sending payloads to my URL?
+  - id: getWebhook
+    intent: Get a webhook subscription
+    question: What target and filters does a specific webhook use?
+  - id: updateWebhook
+    intent: Update a webhook subscription
+    question: How do I change the target URL of an existing webhook?
+  - id: removeWebhook
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from receiving events?
+  - id: resetWebhook
+    intent: Reset a webhook subscription
+    question: My webhook failed its initial handshake, can I restart it?
+  phrasing_ops: 6
   slug: coda-project-webhooks-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API enables viewing and modifying user membership within a workspace. It is accessible both to organization admins and workspace admins for the respective workspaces.
   name: Coda Project Workspace Users API
+  phrasing_intents:
+  - id: listWorkspaceUsers
+    intent: List users in a workspace
+    question: Who are the members of a workspace?
+  - id: addWorkspaceUser
+    intent: Add an existing user to a workspace
+    question: How do I invite an existing user to a workspace?
+  - id: updateWorkspaceUserRole
+    intent: Change a workspace user's role
+    question: How do I promote an existing workspace member to admin?
+  - id: removeWorkspaceUser
+    intent: Remove a user from a workspace
+    question: How do I take a user out of a workspace?
+  phrasing_ops: 4
   slug: coda-project-workspace-users-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: This API allows you to list and view your organization's workspaces.
   name: Coda Project Workspaces API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List workspaces in an organization
+    question: Which workspaces exist in my organization?
+  - id: getWorkspace
+    intent: Get a workspace
+    question: What are the details of one workspace?
+  - id: listWorkspaceMembers
+    intent: List members of a workspace
+    question: Who are the members of a workspace?
+  - id: changeUserRole
+    intent: Change a workspace user's role
+    question: How do I promote a teammate to admin in a workspace?
+  - id: listWorkspaceRoleActivity
+    intent: Track role counts over time in a workspace
+    question: How has the distribution of roles changed over time in a workspace?
+  phrasing_ops: 5
   slug: coda-project-workspaces-api
 - baseURL: https://coda.io/apis/v1
   baseurl_source: declared
   description: Legal holds are used to ensure a given set of docs cannot be deleted and enables simplified export management of doc content.
   name: Coda Project Legal Holds API
+  phrasing_intents:
+  - id: listLegalHolds
+    intent: List legal holds in an organization
+    question: Which users and documents are under legal hold in my organization?
+  - id: addLegalHold
+    intent: Create a legal hold
+    question: How do I preserve all documents for a set of users during an investigation?
+  - id: getLegalHold
+    intent: Get a legal hold
+    question: What date range and users does a specific legal hold cover?
+  - id: updateLegalHold
+    intent: Update a legal hold
+    question: Can I extend the end date of an existing legal hold?
+  - id: deleteLegalHold
+    intent: Delete a legal hold
+    question: How do I remove a legal hold I no longer need?
+  - id: listLegalHoldDocs
+    intent: List documents covered by a legal hold
+    question: Which documents are included in a given legal hold?
+  - id: listLegalHoldExports
+    intent: List exports of a legal hold
+    question: What exports have been created for a legal hold?
+  - id: addLegalHoldExport
+    intent: Create an export of a legal hold
+    question: How do I export the documents covered by a legal hold?
+  phrasing_ops: 12
   slug: coda-project-legal-holds-api
 arazzos:
 - description: Create a doc, add a page, then upsert rows and wait for the async mutation to complete.
@@ -627,6 +1106,16 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/coda-project-upsert-rows.yml
+- group: other
+  href: https://artifacts.apis.io/coda-project/privacy/coda-project-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coda-project-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coda-project/compliance/coda-project-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coda-project-compliance.yml
 created: '2026-07-17'
 description: Coda Project, Inc. is the maker of Coda (now branded Superhuman Docs), an all-in-one collaborative workspace that blends the flexibility of a document, the structure of a spreadsheet, the power of applications, and the intelligence of AI into a single canvas. Founded in 2014 by Shishir Mehrotra and Alex DeNeui and used by tens of thousands of teams, Coda exposes a RESTful Docs API that lets developers list and search docs, create and copy docs, discover pages, tables, formulas, and controls, and read, insert, upsert, update, and delete rows. A separate Admin API provides programmatic organization administration — workspaces, users, groups, legal holds, audit events, webhooks, and Pack governance. Coda also ships a first-party Packs SDK and CLI for extending the platform, an official remote MCP server for AI clients, OAuth 2.0 with dynamic client registration, and a public Postman workspace.
 finops:
@@ -647,13 +1136,13 @@ modified: '2026-09-16'
 name: Coda Project
 nav: Providers
 network: true
-overview: 'Coda Project publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analytics API, API Tokens API, and 29 more. Tagged areas include Company, Productivity, Documents, Spreadsheets, and Collaboration.
+overview: 'Coda Project publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Account API, Analytics API, API Tokens API, and 29 more. Tagged areas include Company, Productivity, Documents, Spreadsheets, and Collaboration.
 
 
   The Coda Project catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coda Project''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
+  Coda Project''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Coda Project Plans Pricing
   plan_count: 4
@@ -661,7 +1150,7 @@ plans:
 - name: Coda Project Price Estimates
   plan_count: 0
   slug: coda-project-price-estimates
-random_paper: 11
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Coda Project Rate Limits
@@ -686,9 +1175,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: exemplar
-  composite: 74.9
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 67.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.76
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -696,13 +1202,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 62.6
+    contract_quality: 64.8
     developer_ergonomics: 75.6
     discoverability: 75.0
-    operational_transparency: 68.4
-  previous_composite: 74.9
+    operational_transparency: 64.3
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -725,8 +1231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

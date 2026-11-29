@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -530,7 +534,7 @@ modified: '2026-06-13'
 name: Aserto
 nav: Providers
 network: true
-overview: 'Aserto publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Decision Logs API, Authorizer API, and 6 more. Tagged areas include Authorization, Fine-Grained Access Control, RBAC, ABAC, and ReBAC.
+overview: 'Aserto publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Decision Logs API, Authorizer API, and 6 more. Tagged areas include Authorization, Fine-Grained Access Control, RBAC, ABAC, and ReBAC.
 
 
   The Aserto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -541,7 +545,7 @@ plans:
 - name: Aserto Plans Pricing
   plan_count: 3
   slug: aserto-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Aserto Rate Limits
@@ -590,9 +594,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

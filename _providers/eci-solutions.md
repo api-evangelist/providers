@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 api_count: 18
 apis:
 - baseURL: https://api-erp.integrations.ecimanufacturing.com
@@ -1219,13 +1223,18 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/eci-software--solutions
+- group: other
+  href: https://artifacts.apis.io/eci-solutions/compliance/eci-solutions-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eci-solutions-compliance.yml
 created: '2025-03-01'
 description: 'ECI Software Solutions (ECI Solutions) is a global provider of industry-specific cloud business management software for small and medium-sized manufacturers, building-supply and industrial distributors, residential construction and trade contractors, field service organizations, and office technology / managed print dealers. Its portfolio spans ERP (JobBOSS², M1, Deacom, Macola, ProfitKey, Ridder iQ, Bemet, Spruce, DDMSPLUS, RockSolid MAX, e-automate, Khameleon), e-commerce (EvolutionX, Spruce eCommerce), CRM (Lasso, Sales Simplicity), payments (NET1), analytics (Cognytics, Lojic, Acsellerate) and MES/APS. ECI publishes a real, anonymously readable API program: the ECI Manufacturing Integration Engine at integrations.ecimanufacturing.com serves seventeen OpenAPI 3.0.1 contracts covering a product-agnostic ERP API plus JobBOSS², M1, authentication, integration management, payments, financial, e-commerce, e-invoicing, shipping, currency, AP/AR commerce, Office 365 and notification
   services, and Lasso CRM publishes its own OpenAPI 3.0.2 contract at platform.lassocrm.com. API activation itself is gated behind an ECI account manager.'
 finops:
 - has_sources: true
   method: derived
-  name: Eci Solutions Finops
+  name: ECI Solutions Finops
   primary_unit: ''
   service_category: ''
   slug: eci-solutions-finops
@@ -1236,21 +1245,21 @@ modified: '2026-09-06'
 name: ECI Solutions
 nav: Providers
 network: true
-overview: 'ECI Solutions publishes 194 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Vault API, Activation Code API, and 191 more. Tagged areas include Accounting, Building Supply, Business Management, CRM, and Construction.
+overview: 'ECI Solutions publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 194 APIs, including Account API, Account Vault API, Activation Code API, and 191 more. Tagged areas include Accounting, Building Supply, Business Management, CRM, and Construction.
 
 
   The ECI Solutions catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ECI Solutions'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 36 more developer resources.'
+  ECI Solutions'' developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 37 more developer resources.'
 plans:
-- name: Eci Solutions Plans Pricing
+- name: ECI Solutions Plans Pricing
   plan_count: 0
   slug: eci-solutions-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Eci Solutions Rate Limits
+  name: ECI Solutions Rate Limits
   slug: eci-solutions-rate-limits
 rules:
 - authorship: generated
@@ -1266,29 +1275,46 @@ rules:
     warn: 19
   slug: eci-solutions-rules
 scopes:
-- name: Eci Solutions Scopes
+- name: ECI Solutions Scopes
   scope_count: 1
   slug: eci-solutions-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 53.9
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 44.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 54.3
+    contract_quality: 54.7
     developer_ergonomics: 39.9
     discoverability: 78.6
-    operational_transparency: 65.8
-  previous_composite: 53.8
+    operational_transparency: 59.5
+  previous_composite: 52.9
   provenance:
     conformance: derived
     contracts:
@@ -1304,8 +1330,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1313,19 +1339,19 @@ score:
 screenshot: https://apis.io/screenshots/eci-solutions/eci-solutions-2026-06-20T180423.png
 security:
 - kind: authentication
-  name: Eci Solutions Authentication
+  name: ECI Solutions Authentication
   slug: eci-solutions-authentication
   summary_line: http/oauth2/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Eci Solutions Domain Security
+  name: ECI Solutions Domain Security
   slug: eci-solutions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Eci Solutions Vulnerability Disclosure
+  name: ECI Solutions Vulnerability Disclosure
   slug: eci-solutions-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Eci Solutions Trust Center
+  name: ECI Solutions Trust Center
   slug: eci-solutions-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR, CSA STAR
 skill_count: 4

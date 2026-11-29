@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 6
 common:
@@ -139,6 +143,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/flower-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/flower/terms/flower-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flower-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flower/compliance/flower-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flower-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flower/eligibility/flower-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flower-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/flower/ai-preferences/flower-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/flower-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/flower/data-license/flower-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flower-data-license.yml
 created: '2026-07-17'
 description: Flower Labs builds infrastructure for collaborative, decentralized AI. Its flagship open-source project, Flower (the `flwr` framework), is a friendly, framework-agnostic federated AI framework that lets organizations train and fine-tune machine-learning models on distributed, privacy-sensitive data without moving it across organizational boundaries — with support for PyTorch, TensorFlow, Hugging Face, scikit-learn, JAX, XGBoost, and more. Flower Intelligence extends this to on-device inference (TypeScript/JavaScript, Kotlin, and Swift SDKs) that can hand off to a confidential remote-compute service when extra capacity is needed. Flower also runs SuperGrid (federated AI networks), Flower Hub, and a hosted control plane accessed via the flwr CLI. Flower Labs is backed by Felicis, Northzone, and Y Combinator.
 finops:
@@ -158,7 +187,7 @@ network: true
 overview: 'Flower is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Federated Learning, Federated AI, Machine Learning, and Artificial Intelligence.
 
 
-  Flower''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 15 more developer resources.'
+  Flower''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, support, signup flow, and 20 more developer resources.'
 plans:
 - name: Flower Plans Pricing
   plan_count: 5
@@ -166,34 +195,46 @@ plans:
 - name: Flower Price Estimates
   plan_count: 0
   slug: flower-price-estimates
-random_paper: 7
+random_paper: 5
 score:
   band: developing
-  composite: 40.7
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 40.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.5
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 22
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 41.8
+    operational_transparency: 19.0
+  previous_composite: 40.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,86 +8,127 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: false
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: distinct
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
-  human_in_the_loop: 0
+- acting_count: 35
+  human_in_the_loop: 1
   name: Google Cloud Dataflow Agentic Access
-  operation_count: 29
+  operation_count: 65
   slug: google-cloud-dataflow-agentic-access
-  summary_line: 29 operations · 13 acting
-api_count: 1
+  summary_line: 65 operations · 35 acting · 1 human-in-the-loop
+api_count: 4
 apis:
 - baseURL: https://dataflow.googleapis.com
   baseurl_source: declared
-  description: Operations for retrieving debug configuration and submitting debug captures.
-  name: Google Cloud Dataflow Debug API
-  slug: google-cloud-dataflow-debug-api
+  description: The Folders API from Google Cloud Dataflow — 3 operation(s) for folders.
+  name: Google Cloud Dataflow Folders API
+  phrasing_intents:
+  - id: dataflow.folders.locations.configStoreSettings.list
+    intent: List config store settings in a folder
+    question: Which config store settings are configured in my folder?
+  - id: dataflow.folders.locations.configStoreSettings.create
+    intent: Create a config store setting
+    question: How do I add a new config store setting to a folder?
+  - id: dataflow.folders.locations.configStoreSettings.get
+    intent: Get a config store setting
+    question: What are the details of one config store setting?
+  - id: dataflow.folders.locations.configStoreSettings.delete
+    intent: Delete a config store setting
+    question: How do I remove a config store setting from a folder?
+  - id: dataflow.folders.locations.configStoreSettings.resolve
+    intent: Resolve a config store setting's effective value
+    question: What is the effective value of a config store setting?
+  phrasing_ops: 5
+  slug: google-cloud-dataflow-folders-api
 - baseURL: https://dataflow.googleapis.com
   baseurl_source: declared
-  description: Operations for launching Dataflow Flex Templates.
-  name: Google Cloud Dataflow Flex Templates API
-  slug: google-cloud-dataflow-flex-templates-api
+  description: The Organizations API from Google Cloud Dataflow — 3 operation(s) for organizations.
+  name: Google Cloud Dataflow Organizations API
+  phrasing_intents:
+  - id: dataflow.organizations.locations.configStoreSettings.create
+    intent: Create a config store setting
+    question: How do I add a new config store setting to a location?
+  - id: dataflow.organizations.locations.configStoreSettings.list
+    intent: List config store settings
+    question: Which config store settings are defined for my organization's location?
+  - id: dataflow.organizations.locations.configStoreSettings.resolve
+    intent: Resolve a config store setting's effective value
+    question: What value does a config store setting resolve to in my location?
+  - id: dataflow.organizations.locations.configStoreSettings.get
+    intent: Get a config store setting
+    question: How do I read one config store setting by ID?
+  - id: dataflow.organizations.locations.configStoreSettings.delete
+    intent: Delete a config store setting
+    question: How do I delete a config store setting?
+  phrasing_ops: 5
+  slug: google-cloud-dataflow-organizations-api
 - baseURL: https://dataflow.googleapis.com
   baseurl_source: declared
-  description: Operations for creating, managing, and monitoring Dataflow jobs.
-  name: Google Cloud Dataflow Jobs API
-  slug: google-cloud-dataflow-jobs-api
-- baseURL: https://dataflow.googleapis.com
-  baseurl_source: declared
-  description: Operations for retrieving job status messages and logs.
-  name: Google Cloud Dataflow Messages API
-  slug: google-cloud-dataflow-messages-api
-- baseURL: https://dataflow.googleapis.com
-  baseurl_source: declared
-  description: Operations for obtaining job and pipeline execution metrics.
-  name: Google Cloud Dataflow Metrics API
-  slug: google-cloud-dataflow-metrics-api
-- baseURL: https://dataflow.googleapis.com
-  baseurl_source: declared
-  description: Operations for creating, listing, getting, and deleting job snapshots.
-  name: Google Cloud Dataflow Snapshots API
-  slug: google-cloud-dataflow-snapshots-api
-- baseURL: https://dataflow.googleapis.com
-  baseurl_source: declared
-  description: Operations for retrieving stage-level execution details.
-  name: Google Cloud Dataflow Stages API
-  slug: google-cloud-dataflow-stages-api
-- baseURL: https://dataflow.googleapis.com
-  baseurl_source: declared
-  description: Operations for working with Dataflow classic templates.
-  name: Google Cloud Dataflow Templates API
-  slug: google-cloud-dataflow-templates-api
+  description: The Projects API from Google Cloud Dataflow — 44 operation(s) for projects.
+  name: Google Cloud Dataflow Projects API
+  phrasing_intents:
+  - id: dataflow.projects.workerMessages
+    intent: Send worker messages to the Dataflow service
+    question: How do I send worker messages to the Dataflow service for a project?
+  - id: dataflow.projects.deleteSnapshots
+    intent: Delete a snapshot
+    question: How do I delete a Dataflow snapshot?
+  - id: dataflow.projects.snapshots.list
+    intent: List snapshots in a project
+    question: Which snapshots exist in my Dataflow project?
+  - id: dataflow.projects.jobs.getMetrics
+    intent: Get metrics for a job
+    question: How do I get the metrics for a streaming job?
+  - id: dataflow.projects.jobs.snapshot
+    intent: Snapshot a streaming job
+    question: How do I take a snapshot of a streaming Dataflow job?
+  - id: dataflow.projects.jobs.get
+    intent: Get a job's state via the legacy endpoint
+    question: Can I get a Dataflow job's state from the legacy project-level endpoint?
+  - id: dataflow.projects.jobs.update
+    intent: Update a job's state
+    question: How do I pause or resume a running Dataflow job?
+  - id: dataflow.projects.jobs.list
+    intent: List jobs in a project
+    question: Which jobs are running in my project?
+  phrasing_ops: 55
+  slug: google-cloud-dataflow-projects-api
 arazzos:
 - description: Confirm a job is running, request cancellation, then poll until it is cancelled.
   name: Google Cloud Dataflow Cancel Running Job
@@ -119,7 +160,11 @@ arazzos:
 - description: Confirm a streaming job is running, take a snapshot, then read the snapshot back.
   name: Google Cloud Dataflow Snapshot Streaming Job
   slug: google-cloud-dataflow-snapshot-streaming-job-workflow
-artifact_total: 45
+artifact_total: 58
+asyncapis:
+- description: ''
+  name: Google Cloud Dataflow Webhooks
+  slug: google-cloud-dataflow-webhooks
 collections:
 - collection_type: postman
   name: Google Cloud Dataflow API
@@ -152,6 +197,108 @@ collections:
   name: Google Cloud Dataflow Debug Templates API
   slug: open-google-cloud-dataflow-templates-api
 common:
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cloud.google.com/cpp/docs/reference/dialogflow_es/2.33.0
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/rules/google-cloud-dataflow-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-dataflow-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/rules/google-cloud-dataflow-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-dataflow-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/json-ld/google-cloud-dataflow-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-dataflow-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/vocabulary/google-cloud-dataflow-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-dataflow-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/asyncapi/google-cloud-dataflow-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/google-cloud-dataflow-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/data-model/google-cloud-dataflow-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-dataflow-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-dataflow/cli/google-cloud-dataflow-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-dataflow-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-dataflow/changelog/google-cloud-dataflow-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-dataflow-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/conventions/google-cloud-dataflow-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-dataflow-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/terms/deprecation
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/lifecycle/google-cloud-dataflow-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-dataflow-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/errors/google-cloud-dataflow-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-dataflow-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-dataflow/conformance/google-cloud-dataflow-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-dataflow-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-dataflow/llms/google-cloud-dataflow-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-dataflow-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-dataflow/mcp/google-cloud-dataflow-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-dataflow-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-dataflow/mcp/google-cloud-dataflow-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-dataflow-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-dataflow/well-known/google-cloud-dataflow-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-dataflow-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-dataflow/hosts/google-cloud-dataflow-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-dataflow-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-dataflow/packages/google-cloud-dataflow-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-dataflow-packages.yml
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-dataflow/plans/google-cloud-dataflow-plans-pricing.yml
   title: ''
@@ -322,6 +469,26 @@ common:
   title: ''
   type: Security
   url: https://cloud.google.com/dataflow/docs/concepts/security-and-permissions
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-dataflow/terms/google-cloud-dataflow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-dataflow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-dataflow/privacy/google-cloud-dataflow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-cloud-dataflow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-dataflow/eligibility/google-cloud-dataflow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-dataflow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-dataflow/data-license/google-cloud-dataflow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-dataflow-data-license.yml
 created: '2024-01-01'
 description: Google Cloud Dataflow is a fully managed service for executing Apache Beam pipelines for batch and streaming data processing. It provides a serverless, fast, and cost-effective way to process data at scale.
 finops:
@@ -334,18 +501,63 @@ finops:
   template: false
 image: https://cloud.google.com/images/social-icon-google-cloud-1200-630.png
 json_schemas:
+- name: ConfigStoreSetting
+  property_count: 2
+  slug: google-cloud-dataflow-config-store-setting
+- name: Empty
+  property_count: 0
+  slug: google-cloud-dataflow-empty
 - name: Google Cloud Dataflow Environment
   property_count: 17
   slug: google-cloud-dataflow-environment
+- name: GoogleCloudDatapipelinesV1ListJobsResponse
+  property_count: 2
+  slug: google-cloud-dataflow-google-cloud-datapipelines-v1-list-jobs-response
+- name: GoogleCloudDatapipelinesV1ListPipelinesResponse
+  property_count: 2
+  slug: google-cloud-dataflow-google-cloud-datapipelines-v1-list-pipelines-response
+- name: GoogleCloudDatapipelinesV1Pipeline
+  property_count: 11
+  slug: google-cloud-dataflow-google-cloud-datapipelines-v1-pipeline
+- name: GoogleCloudDatapipelinesV1RunPipelineResponse
+  property_count: 1
+  slug: google-cloud-dataflow-google-cloud-datapipelines-v1-run-pipeline-response
+- name: GoogleCloudDatapipelinesV1StopPipelineRequest
+  property_count: 0
+  slug: google-cloud-dataflow-google-cloud-datapipelines-v1-stop-pipeline-request
+- name: GoogleProtobufEmpty
+  property_count: 0
+  slug: google-cloud-dataflow-google-protobuf-empty
 - name: Google Cloud Dataflow Job
   property_count: 24
   slug: google-cloud-dataflow-job
+- name: LaunchTemplateParameters
+  property_count: 5
+  slug: google-cloud-dataflow-launch-template-parameters
+- name: LeaseWorkItemRequest
+  property_count: 8
+  slug: google-cloud-dataflow-lease-work-item-request
+- name: ListConfigStoreSettingsResponse
+  property_count: 2
+  slug: google-cloud-dataflow-list-config-store-settings-response
+- name: ListJobsResponse
+  property_count: 3
+  slug: google-cloud-dataflow-list-jobs-response
 - name: Google Cloud Dataflow Job Metrics
   property_count: 2
   slug: google-cloud-dataflow-metrics
 - name: Google Cloud Dataflow Pipeline Description
   property_count: 3
   slug: google-cloud-dataflow-pipeline
+- name: ReportWorkItemStatusRequest
+  property_count: 6
+  slug: google-cloud-dataflow-report-work-item-status-request
+- name: ResolveConfigStoreSettingRequest
+  property_count: 0
+  slug: google-cloud-dataflow-resolve-config-store-setting-request
+- name: ResolveConfigStoreSettingResponse
+  property_count: 2
+  slug: google-cloud-dataflow-resolve-config-store-setting-response
 - name: Google Cloud Dataflow Snapshot
   property_count: 10
   slug: google-cloud-dataflow-snapshot
@@ -361,22 +573,26 @@ jsonld:
   property_count: 12
   slug: google-cloud-dataflow-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at dataflow.googleapis.com requiring OAuth; 3 tools listed.
+  name: Google Cloud Dataflow MCP server
+  slug: google-cloud-dataflow-mcp-server
 modified: '2026-05-19'
 name: Google Cloud Dataflow
 nav: Providers
 network: true
-overview: 'Google Cloud Dataflow publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Debug API, Flex Templates API, Jobs API, and 5 more. Tagged areas include Apache Beam, Batch Processing, Big Data, Data Processing, and ETL.
+overview: 'Google Cloud Dataflow publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Folders API, Organizations API, and Projects API. Tagged areas include Apache Beam, Batch Processing, Big Data, Data Processing, and ETL.
 
 
-  The Google Cloud Dataflow catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Dataflow catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Google Cloud Dataflow''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, support, changelog, and 31 more developer resources.'
+  Google Cloud Dataflow''s developer surface includes sandbox, API reference, CLI, changelog, authentication, developer portal, documentation, and 56 more developer resources.'
 plans:
 - name: Google Cloud Dataflow Plans Pricing
   plan_count: 17
   slug: google-cloud-dataflow-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Google Cloud Dataflow Rate Limits
@@ -393,45 +609,76 @@ rules:
     info: 2
     warn: 4
   slug: google-cloud-dataflow-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Cloud Dataflow API Rules
+  rule_count: 64
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-cloud-dataflow-rules
 scopes:
 - name: Google Cloud Dataflow Scopes
   scope_count: 3
   slug: google-cloud-dataflow-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 64.1
+  band: exemplar
+  composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.5
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 75.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 39.8
+    artifact_dirs: 46
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 66.1
-    developer_ergonomics: 75.0
-    discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 64.1
+    access_clarity: 70.2
+    contract_governance: 22.0
+    contract_quality: 76.8
+    developer_ergonomics: 82.1
+    discoverability: 80.0
+    operational_transparency: 85.7
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 8
+      marker_coverage: 25.0
+      total: 12
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

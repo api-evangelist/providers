@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 20.8
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://console.fyber.com
@@ -146,6 +150,16 @@ common:
   title: ''
   type: Pricing
   url: https://www.digitalturbine.com/legal/terms-of-use
+- group: other
+  href: https://artifacts.apis.io/digital-turbine/privacy/digital-turbine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digital-turbine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/digital-turbine/compliance/digital-turbine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/digital-turbine-compliance.yml
 coverage:
   checked: '2026-10-26'
   detail: Documentation is provided as markdown pages without a published OpenAPI or other machine‑readable contract.
@@ -192,8 +206,8 @@ overview: 'Digital Turbine (Fyber) is listed with 1 API on the [APIs.io](https:/
   The Digital Turbine (Fyber) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Digital Turbine (Fyber)''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 4
+  Digital Turbine (Fyber)''s developer surface includes authentication, getting-started guide, documentation, engineering blog, pricing, and 18 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -208,35 +222,46 @@ rules:
     warn: 0
   slug: digital-turbine-rules
 scopes:
-- name: Digital Turbine Scopes
+- name: Digital Turbine (Fyber) Scopes
   scope_count: 0
   slug: digital-turbine-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.0
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 35.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.81
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 33.3
-    contract_quality: 28.7
-    developer_ergonomics: 28.6
+    contract_quality: 28.1
+    developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.9
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     contracts:
@@ -254,25 +279,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/digital-turbine/digital-turbine-2026-11-03T130708.png
 security:
 - kind: authentication
-  name: Digital Turbine Authentication
+  name: Digital Turbine (Fyber) Authentication
   slug: digital-turbine-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Digital Turbine Domain Security
+  name: Digital Turbine (Fyber) Domain Security
   slug: digital-turbine-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Digital Turbine Trust Center
+  name: Digital Turbine (Fyber) Trust Center
   slug: digital-turbine-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: digital-turbine

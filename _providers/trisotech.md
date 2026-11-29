@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Public API of the Digital Enterprise Suite — 129 operations across 30 resource groups covering modeling places and their content, model promotion change requests, execution environments and deploy
@@ -230,6 +234,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/trisotech-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/trisotech/terms/trisotech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trisotech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trisotech/privacy/trisotech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trisotech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trisotech/compliance/trisotech-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trisotech-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/trisotech/eligibility/trisotech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trisotech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trisotech/ai-preferences/trisotech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trisotech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trisotech/data-license/trisotech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trisotech-data-license.yml
 created: '2026-09-02'
 description: 'Trisotech is a Montreal, Canada software company, founded in 1996, that builds the Digital Enterprise Suite — a standards-anchored low-code platform for modelling and automating business processes, cases and decisions. Its modelers implement the OMG trio of BPMN 2.0, CMMN 1.1 and DMN with FEEL, and its Digital Automation Suite executes those same models as live services. Trisotech''s founder chairs OMG work on those standards, and the product line reflects it: services publish themselves as OpenAPI, as containers, as CDS Hooks discovery endpoints and SMART on FHIR applications for healthcare, and as Model Context Protocol servers for AI agents. The platform is sold into healthcare, finance and the public sector, and the machine-readable surface is a 129-operation OAuth 2 Public API for repository, deployment, identity and administration work, plus a per-service Automation API and a SPARQL endpoint over the Digital Enterprise Graph.'
 finops:
@@ -256,12 +290,12 @@ overview: 'Trisotech is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Trisotech catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Trisotech''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Trisotech''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Trisotech Plans Pricing
   plan_count: 0
   slug: trisotech-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Trisotech Rate Limits
@@ -273,9 +307,20 @@ scopes:
   summary_line: 20 scopes · authorization_code/client_credentials
 score:
   band: strong
-  composite: 58.4
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.03
+      facet: regulatory
+      mean: 12.1
+      score: 52.3
+      weight: 0.15
+    base: 53.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.6
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -283,13 +328,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 66.1
     discoverability: 70.0
-    operational_transparency: 52.6
-  previous_composite: 58.4
+    operational_transparency: 50.0
+  previous_composite: 59.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -300,8 +345,8 @@ score:
     regime: Health
     regime_id: health
     score: 52.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

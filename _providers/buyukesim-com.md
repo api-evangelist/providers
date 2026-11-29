@@ -18,30 +18,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: documented
-    mcp_server: documented
+    idempotency: na
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Buyukesim Com Agentic Access
+  name: BuyUKeSIM Agentic Access
   operation_count: 9
   slug: buyukesim-com-agentic-access
   summary_line: 9 operations
@@ -64,6 +68,7 @@ apis:
   slug: buyukesim-com-payment-methods-php-api
 - baseURL: https://buyukesim.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Reviews List.php API from BuyUKeSIM — 1 operation(s) for reviews list.php.
   name: BuyUKeSIM Reviews List.php API
   slug: buyukesim-com-reviews-list-php-api
@@ -79,6 +84,7 @@ apis:
   slug: buyukesim-com-travel-crypto-quote-php-api
 - baseURL: https://buyukesim.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Travel Packages.php API from BuyUKeSIM — 1 operation(s) for travel packages.php.
   name: BuyUKeSIM Travel Packages.php API
   slug: buyukesim-com-travel-packages-php-api
@@ -89,11 +95,17 @@ apis:
   slug: buyukesim-com-vpn-crypto-quote-php-api
 - baseURL: https://buyukesim.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Vpn Plans.php API from BuyUKeSIM — 1 operation(s) for vpn plans.php.
   name: BuyUKeSIM Vpn Plans.php API
   slug: buyukesim-com-vpn-plans-php-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/buyukesim-com/capabilities/buyukesim-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/buyukesim-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/buyukesim-com/agentic-access/buyukesim-com-agentic-access.yml
   title: ''
@@ -204,6 +216,21 @@ common:
   title: ''
   type: Website
   url: https://buyukesim.com/
+- group: commercial
+  href: https://artifacts.apis.io/buyukesim-com/terms/buyukesim-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buyukesim-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buyukesim-com/privacy/buyukesim-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buyukesim-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buyukesim-com/eligibility/buyukesim-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buyukesim-com-eligibility.yml
 created: '2026-11-03'
 description: BuyUKeSIM provides UK virtual phone numbers and eSIM data plans without KYC, enabling anonymous verification for services worldwide. Users can purchase a UK +44 number instantly via crypto, receive SMS or calls, and access travel data eSIMs covering 190+ countries. The platform emphasizes privacy, crypto payments, and instant QR activation, catering to travelers and privacy‑focused users.
 image: https://buyukesim.com/og-default.webp
@@ -212,14 +239,14 @@ modified: '2026-11-03'
 name: BuyUKeSIM
 nav: Providers
 network: true
-overview: 'BuyUKeSIM publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bundle Crypto Quote.php API, Crypto Quote.php API, Payment Methods.php API, and 6 more. Tagged areas include eSIM, Cryptocurrency, Privacy, Telecommunications, and Travel.
+overview: 'BuyUKeSIM publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Bundle Crypto Quote.php API, Crypto Quote.php API, Payment Methods.php API, and 6 more. Tagged areas include eSIM, Cryptocurrency, Privacy, Telecommunications, and Travel.
 
 
   The BuyUKeSIM catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BuyUKeSIM''s developer surface includes authentication, signup flow, documentation, engineering blog, getting-started guide, API reference, and 18 more developer resources.'
-random_paper: 10
+  BuyUKeSIM''s developer surface includes authentication, signup flow, documentation, engineering blog, getting-started guide, API reference, and 22 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 64
@@ -234,22 +261,41 @@ rules:
     warn: 1
   slug: buyukesim-com-rules
 score:
-  band: thin
-  composite: 29.4
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    base: 41.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.86
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 39.0
-    developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 5.3
+    contract_quality: 44.4
+    developer_ergonomics: 52.4
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -264,24 +310,25 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Buyukesim Com Authentication
+  name: BuyUKeSIM Authentication
   slug: buyukesim-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Buyukesim Com Domain Security
+  name: BuyUKeSIM Domain Security
   slug: buyukesim-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Buyukesim Com Vulnerability Disclosure
+  name: BuyUKeSIM Vulnerability Disclosure
   slug: buyukesim-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: buyukesim-com

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 21.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Australian address autocomplete, validation and geocoding API.
@@ -144,6 +148,26 @@ common:
   title: ''
   type: SignUp
   url: https://locio.com.au/account/api
+- group: commercial
+  href: https://artifacts.apis.io/locio/terms/locio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/locio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/locio/privacy/locio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/locio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/locio/eligibility/locio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/locio-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/locio/data-license/locio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/locio-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -168,31 +192,42 @@ network: true
 overview: 'Locio is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Address, Geocoding, and MCP.
 
 
-  Locio''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 14 more developer resources.'
+  Locio''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 18 more developer resources.'
 plans:
 - name: Locio Plans Pricing
   plan_count: 4
   slug: locio-plans-pricing
-random_paper: 6
+random_paper: 14
 score:
   band: thin
-  composite: 26.9
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 35.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.68
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 40.5
-    discoverability: 66.7
+    developer_ergonomics: 61.9
+    discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 36.3
+  previous_composite: 35.7
   provenance:
     conformance: derived
     mcp: first-party
@@ -201,10 +236,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

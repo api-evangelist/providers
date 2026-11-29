@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -191,6 +195,31 @@ common:
   title: ''
   type: Website
   url: https://www.andel.org
+- group: commercial
+  href: https://artifacts.apis.io/andel/terms/andel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/andel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/andel/privacy/andel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/andel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/andel/eligibility/andel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/andel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/andel/ai-preferences/andel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/andel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/andel/data-license/andel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/andel-data-license.yml
 created: '2026-07-17'
 description: Andel is a cooperative marketplace for drug affordability that unlocks direct manufacturer pricing on high-spend specialty medications, connecting health plans, PBMs, and members without rebates, spreads, or intermediaries across neurology, immunology, dermatology, oncology, fertility, cardiometabolic, and rare/orphan therapeutic areas. Its Data Exchange API provides real-time, RFC 9457-compliant interchange of member purchase events between Andel and counterparty plans or PBMs, with OAuth 2.0 machine-to-machine authentication via Descope, per-plan authorization, cursor pagination, purchase.created webhooks, and Express Scripts (ESI) CDH accumulator-format compatibility.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/andel.png
@@ -203,14 +232,14 @@ modified: '2026-07-17'
 name: Andel
 nav: Providers
 network: true
-overview: 'Andel publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Purchases API and Webhooks API. Tagged areas include Company, Healthcare, Pharmacy, Pharmacy Benefits, and Drug Pricing.
+overview: 'Andel publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Purchases API and Webhooks API. Tagged areas include Company, Healthcare, Pharmacy, Pharmacy Benefits, and Drug Pricing.
 
 
   The Andel catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Andel''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 19 more developer resources.'
-random_paper: 12
+  Andel''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -231,23 +260,40 @@ scopes:
   summary_line: 1 scope
 score:
   band: developing
-  composite: 48.6
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.51
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 57.7
+    contract_quality: 59.7
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 47.4
+    operational_transparency: 19.0
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -263,9 +309,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

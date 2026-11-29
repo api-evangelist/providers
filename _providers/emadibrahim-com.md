@@ -1,0 +1,243 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 22.5
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Emad Ibrahim Agentic Access
+  operation_count: 2
+  slug: emadibrahim-com-agentic-access
+  summary_line: 2 operations
+api_count: 1
+apis:
+- baseURL: https://www.emadibrahim.com
+  baseurl_source: declared
+  description: The Bot Setup API from Emad Ibrahim — 2 operation(s) for bot setup.
+  name: Emad Ibrahim Bot Setup API
+  slug: emadibrahim-com-bot-setup-api
+artifact_total: 5
+common:
+- group: agent
+  href: https://artifacts.apis.io/emadibrahim-com/agentic-access/emadibrahim-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/emadibrahim-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/emadibrahim-com/rules/emadibrahim-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/emadibrahim-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/emadibrahim-com/conformance/emadibrahim-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/emadibrahim-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/emadibrahim-com/llms/emadibrahim-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/emadibrahim-com-llms.txt
+- group: build
+  href: https://artifacts.apis.io/emadibrahim-com/mcp/emadibrahim-com-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/emadibrahim-com-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/emadibrahim-com/mcp/emadibrahim-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/emadibrahim-com-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/emadibrahim-com/well-known/emadibrahim-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/emadibrahim-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/emadibrahim-com/hosts/emadibrahim-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/emadibrahim-com-hosts.yml
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://www.emadibrahim.com/remote-team-guide/trust
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.emadibrahim.com/k8s-guide/security
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://www.emadibrahim.com/bot-setup
+- group: auth
+  href: https://artifacts.apis.io/emadibrahim-com/security/emadibrahim-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/emadibrahim-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://www.emadibrahim.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.emadibrahim.com/blog
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/eibrahim
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.emadibrahim.com/blog
+created: '2026-11-06'
+description: Emad Ibrahim is a veteran software architect, CTO, and entrepreneur with over 25 years of experience building innovative solutions, leading technical teams, and delivering AI‑powered automation services. His personal site showcases projects, a dedicated Mac mini AI operator setup service, and thought leadership in system design, cloud architecture, and AI integration.
+image: https://www.emadibrahim.com/og-image.svg
+layout: provider
+mcp_servers:
+- description: Remote MCP server at www.emadibrahim.com.
+  name: Emad Ibrahim MCP Server
+  slug: emadibrahim-com-mcp-yml
+modified: '2026-11-06'
+name: Emad Ibrahim
+nav: Providers
+network: true
+overview: 'Emad Ibrahim publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Bot Setup API. Tagged areas include Software, Architecture, Artificial Intelligence, Entrepreneurship, and CTO.
+
+
+  The Emad Ibrahim catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Emad Ibrahim''s developer surface includes getting-started guide, engineering blog, and 14 more developer resources.'
+random_paper: 21
+rules:
+- authorship: generated
+  effective_rule_count: 67
+  extends:
+  - spectral:oas
+  name: Emad Ibrahim API Rules
+  rule_count: 26
+  severity_counts:
+    error: 24
+    hint: 0
+    info: 1
+    warn: 1
+  slug: emadibrahim-com-rules
+score:
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    base: 30.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.55
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 41.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 13.0
+    contract_governance: 31.8
+    contract_quality: 48.0
+    developer_ergonomics: 14.3
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.5
+  provenance:
+    agentic_access: derived
+    conformance: first-party
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: first-party
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    - jurisdiction: US
+      standard: hipaa
+    jurisdictions_satisfied: 2
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: domain-security
+  name: Emad Ibrahim Domain Security
+  slug: emadibrahim-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: emadibrahim-com
+tags:
+- Software
+- Architecture
+- Artificial Intelligence
+- Entrepreneurship
+- CTO
+website: https://www.emadibrahim.com/
+---

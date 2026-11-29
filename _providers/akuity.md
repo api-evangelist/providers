@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,14 +38,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://akuity.cloud/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The ArgoCDService API from Akuity — 111 operation(s) for argocdservice.
   name: Akuity Argo CD Service API
   phrasing_intents:
@@ -152,6 +157,7 @@ apis:
   slug: akuity-kargoservice-api
 - baseURL: https://akuity.cloud/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The OrganizationService API from Akuity — 153 operation(s) for organizationservice.
   name: Akuity Organization Service API
   phrasing_intents:
@@ -183,6 +189,7 @@ apis:
   slug: akuity-organizationservice-api
 - baseURL: https://akuity.cloud/api/v1
   baseurl_source: declared
+  conformant_ops: 11
   description: The SystemService API from Akuity — 14 operation(s) for systemservice.
   name: Akuity System Service API
   phrasing_intents:
@@ -239,6 +246,7 @@ apis:
   slug: akuity-api-key-service-api
 - baseURL: https://akuity.cloud/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Auth Service API from Akuity — 4 operation(s) for auth service.
   name: Akuity Auth Service API
   phrasing_intents:
@@ -465,6 +473,31 @@ common:
   title: ''
   type: Plans
   url: plans/akuity-plans.yml
+- group: commercial
+  href: https://artifacts.apis.io/akuity/terms/akuity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akuity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akuity/privacy/akuity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akuity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/akuity/compliance/akuity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/akuity-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/akuity/eligibility/akuity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/akuity-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/akuity/data-license/akuity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/akuity-data-license.yml
 created: '2026-08-06'
 description: 'Akuity is the enterprise software delivery company founded by the creators of Argo CD and Kargo. The Akuity Platform is its commercial, fully-managed offering: hosted, enterprise-grade Argo CD control planes for GitOps continuous delivery, managed Kargo for multi-stage progressive promotion, the Akuity Agent for connecting target Kubernetes clusters, and Akuity Intelligence — an AI layer adding multi-cluster insight dashboards, on-call and promotion advisor agents, and AI-assisted remediation. The platform is controlled by a REST API at https://akuity.cloud/api/v1/, an `akuity` CLI, a Terraform provider and a Crossplane provider, all of which speak the same grpc-gateway service surface. Akuity runs on AWS with US and EU data residency and maintains SOC 2 Type II, ISO 27001:2022, PCI DSS 4.0.1, HIPAA-aligned and CSA STAR Level 1 posture.'
 finops:
@@ -487,7 +520,7 @@ overview: 'Akuity publishes 8 API contracts indexed on the [APIs.io](https://api
   The Akuity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Akuity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Akuity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Akuity Plans
   plan_count: 2
@@ -495,7 +528,7 @@ plans:
 - name: Akuity Price Estimates
   plan_count: 0
   slug: akuity-price-estimates
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -511,9 +544,26 @@ rules:
   slug: akuity-rules
 score:
   band: exemplar
-  composite: 74.1
+  composite: 73.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 65.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.71
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
@@ -521,13 +571,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 89.4
     contract_governance: 31.8
     contract_quality: 58.3
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 74.1
+    operational_transparency: 50.0
+  previous_composite: 73.7
   provenance:
     conformance: first-party
     contracts:
@@ -543,8 +593,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

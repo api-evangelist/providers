@@ -14,32 +14,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Julep's agent-commerce surface. The storefront advertises a Universal Commerce Protocol merchant profile and a live JSON-RPC Model Context Protocol endpoint covering catalog search and lookup, cart, d
@@ -52,6 +57,7 @@ apis:
   slug: julep-beauty-cart-api
 - baseURL: https://www.julep.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Store metadata and agent-discovery documents.
   name: Julep Beauty Discovery API
   slug: julep-beauty-discovery-api
@@ -193,6 +199,26 @@ common:
   title: ''
   type: Website
   url: https://www.julep.com
+- group: commercial
+  href: https://artifacts.apis.io/julep-beauty/terms/julep-beauty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/julep-beauty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/julep-beauty/privacy/julep-beauty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/julep-beauty-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/julep-beauty/eligibility/julep-beauty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/julep-beauty-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/julep-beauty/data-license/julep-beauty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/julep-beauty-data-license.yml
 created: '2026-07-17'
 description: 'Julep is a direct-to-consumer beauty brand selling makeup, skincare, nail polish, and value sets, founded in Seattle by Jane Park and backed by Andreessen Horowitz, Maveron, and others before its 2016 acquisition. The brand positions itself around effortless, low-effort beauty for women who "do a lot but don''t want to spend a lot of time doing their makeup," with skincare inspired by its founder''s Korean heritage. Julep runs its storefront on Shopify at www.julep.com and also sells through Amazon and Target. It is not an API platform and publishes no developer program, but the storefront carries a substantive agent-facing surface: published agent instructions at /agents.md and /llms.txt, a Universal Commerce Protocol merchant profile at /.well-known/ucp, a live MCP commerce endpoint, OpenID Connect discovery for customer accounts, and a public read-only catalog JSON API.'
 image: https://www.julep.com/cdn/shop/files/Julep_Favicon.png?v=1631633077
@@ -211,8 +237,8 @@ overview: 'Julep Beauty is listed with 5 APIs on the [APIs.io](https://apis.io/)
   The Julep Beauty catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Julep Beauty''s developer surface includes authentication, documentation, support, engineering blog, signup flow, and 20 more developer resources.'
-random_paper: 15
+  Julep Beauty''s developer surface includes authentication, documentation, support, engineering blog, signup flow, and 24 more developer resources.'
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Julep Beauty Rate Limits
@@ -237,9 +263,20 @@ scopes:
   summary_line: 4 scopes · authorization_code/refresh_token/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: thin
-  composite: 30.2
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 29.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 34.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
@@ -247,13 +284,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 12.9
+    contract_quality: 16.0
     developer_ergonomics: 35.7
     discoverability: 60.0
-    operational_transparency: 2.6
-  previous_composite: 30.2
+    operational_transparency: 4.8
+  previous_composite: 31.7
   provenance:
     conformance: first-party
     contracts:
@@ -268,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

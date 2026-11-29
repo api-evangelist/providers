@@ -15,38 +15,42 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: mostly
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
-  human_in_the_loop: 0
-  name: Amazon Datazone Agentic Access
-  operation_count: 19
+- acting_count: 113
+  human_in_the_loop: 2
+  name: Amazon DataZone Agentic Access
+  operation_count: 195
   slug: amazon-datazone-agentic-access
-  summary_line: 19 operations · 10 acting
-api_count: 1
+  summary_line: 195 operations · 113 acting · 2 human-in-the-loop
+api_count: 38
 apis:
 - baseURL: https://datazone.amazonaws.com
   baseurl_source: declared
@@ -275,7 +279,7 @@ arazzos:
 - description: Confirm a project exists, delete it, then verify the delete via a 404 read-back.
   name: Amazon DataZone Teardown Project
   slug: amazon-datazone-teardown-project-workflow
-artifact_total: 118
+artifact_total: 314
 collections:
 - collection_type: postman
   name: Amazon DataZone API
@@ -302,6 +306,132 @@ collections:
   name: Amazon DataZone API
   slug: open-amazon-datazone
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/rules/amazon-datazone-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-datazone-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/rules/amazon-datazone-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-datazone-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/rules/amazon-datazone-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-datazone-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/vocabulary/amazon-datazone-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-datazone-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-datazone/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/data-model/amazon-datazone-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-datazone-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-datazone/cli/amazon-datazone-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-datazone-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-datazone/changelog/amazon-datazone-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-datazone-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/conventions/amazon-datazone-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-datazone-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/conventions/amazon-datazone-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-datazone-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/lifecycle/amazon-datazone-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-datazone-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/errors/amazon-datazone-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-datazone-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-datazone/conformance/amazon-datazone-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-datazone-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-datazone/llms/amazon-datazone-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-datazone-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-datazone/mcp/amazon-datazone-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-datazone-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-datazone/mcp/amazon-datazone-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-datazone-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-datazone/well-known/amazon-datazone-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-datazone-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-datazone/well-known/amazon-datazone-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-datazone-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datazone/hosts/amazon-datazone-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-datazone-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datazone/vendors/amazon-datazone-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-datazone-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-datazone/packages/amazon-datazone-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-datazone-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-datazone/packages/amazon-datazone-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-datazone-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-datazone/plans/amazon-datazone-plans-pricing.yml
   title: ''
@@ -477,6 +607,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-datazone-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-datazone/terms/amazon-datazone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-datazone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datazone/privacy/amazon-datazone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-datazone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datazone/compliance/amazon-datazone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-datazone-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-datazone/eligibility/amazon-datazone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-datazone-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-datazone/ai-preferences/amazon-datazone-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-datazone-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon DataZone is a data management service that helps you catalog, discover, govern, share, and analyze your data across your organization and beyond. It enables data producers and consumers to collaborate, with built-in governance, data catalog capabilities, and a business data catalog to organize and share data across your AWS environment. DataZone provides domain-based governance, project workspaces, subscription-based access control, and integration with AWS analytics services.
 examples:
@@ -534,13 +689,589 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Datazone Finops
+  name: Amazon DataZone Finops
   primary_unit: 100,000 requests
   service_category: ''
   slug: amazon-datazone-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-datazone.png
 json_schemas:
+- name: AcceptSubscriptionRequestOutput
+  property_count: 14
+  slug: amazon-datazone-accept-subscription-request-output
+- name: CreateAccountPoolInput
+  property_count: 5
+  slug: amazon-datazone-create-account-pool-input
+- name: CreateAccountPoolOutput
+  property_count: 11
+  slug: amazon-datazone-create-account-pool-output
+- name: CreateAssetFilterInput
+  property_count: 6
+  slug: amazon-datazone-create-asset-filter-input
+- name: CreateAssetFilterOutput
+  property_count: 11
+  slug: amazon-datazone-create-asset-filter-output
+- name: CreateAssetRevisionInput
+  property_count: 9
+  slug: amazon-datazone-create-asset-revision-input
+- name: CreateAssetRevisionOutput
+  property_count: 20
+  slug: amazon-datazone-create-asset-revision-output
+- name: CreateAssetTypeInput
+  property_count: 5
+  slug: amazon-datazone-create-asset-type-input
+- name: CreateAssetTypeOutput
+  property_count: 12
+  slug: amazon-datazone-create-asset-type-output
+- name: CreateConnectionInput
+  property_count: 10
+  slug: amazon-datazone-create-connection-input
+- name: CreateConnectionOutput
+  property_count: 12
+  slug: amazon-datazone-create-connection-output
+- name: CreateDataProductInput
+  property_count: 8
+  slug: amazon-datazone-create-data-product-input
+- name: CreateDataProductOutput
+  property_count: 14
+  slug: amazon-datazone-create-data-product-output
+- name: CreateDataProductRevisionInput
+  property_count: 8
+  slug: amazon-datazone-create-data-product-revision-input
+- name: CreateDataProductRevisionOutput
+  property_count: 14
+  slug: amazon-datazone-create-data-product-revision-output
+- name: CreateDataSourceInput
+  property_count: 14
+  slug: amazon-datazone-create-data-source-input
+- name: CreateDataSourceOutput
+  property_count: 21
+  slug: amazon-datazone-create-data-source-output
+- name: CreateDesignationInput
+  property_count: 5
+  slug: amazon-datazone-create-designation-input
+- name: CreateDesignationOutput
+  property_count: 10
+  slug: amazon-datazone-create-designation-output
+- name: CreateDomainUnitInput
+  property_count: 5
+  slug: amazon-datazone-create-domain-unit-input
+- name: CreateDomainUnitOutput
+  property_count: 9
+  slug: amazon-datazone-create-domain-unit-output
+- name: CreateEnvironmentActionInput
+  property_count: 5
+  slug: amazon-datazone-create-environment-action-input
+- name: CreateEnvironmentActionOutput
+  property_count: 6
+  slug: amazon-datazone-create-environment-action-output
+- name: CreateEnvironmentBlueprintInput
+  property_count: 6
+  slug: amazon-datazone-create-environment-blueprint-input
+- name: CreateEnvironmentBlueprintOutput
+  property_count: 11
+  slug: amazon-datazone-create-environment-blueprint-output
+- name: CreateEnvironmentProfileInput
+  property_count: 8
+  slug: amazon-datazone-create-environment-profile-input
+- name: CreateEnvironmentProfileOutput
+  property_count: 12
+  slug: amazon-datazone-create-environment-profile-output
+- name: CreateFormTypeInput
+  property_count: 6
+  slug: amazon-datazone-create-form-type-input
+- name: CreateFormTypeOutput
+  property_count: 7
+  slug: amazon-datazone-create-form-type-output
+- name: CreateGlossaryInput
+  property_count: 7
+  slug: amazon-datazone-create-glossary-input
+- name: CreateGlossaryOutput
+  property_count: 7
+  slug: amazon-datazone-create-glossary-output
+- name: CreateGlossaryTermInput
+  property_count: 8
+  slug: amazon-datazone-create-glossary-term-input
+- name: CreateGlossaryTermOutput
+  property_count: 9
+  slug: amazon-datazone-create-glossary-term-output
+- name: CreateGroupProfileInput
+  property_count: 4
+  slug: amazon-datazone-create-group-profile-input
+- name: CreateGroupProfileOutput
+  property_count: 6
+  slug: amazon-datazone-create-group-profile-output
+- name: CreateNotebookInput
+  property_count: 8
+  slug: amazon-datazone-create-notebook-input
+- name: CreateNotebookOutput
+  property_count: 21
+  slug: amazon-datazone-create-notebook-output
+- name: CreateProjectProfileInput
+  property_count: 9
+  slug: amazon-datazone-create-project-profile-input
+- name: CreateProjectProfileOutput
+  property_count: 13
+  slug: amazon-datazone-create-project-profile-output
+- name: CreateRuleInput
+  property_count: 8
+  slug: amazon-datazone-create-rule-input
+- name: CreateRuleOutput
+  property_count: 11
+  slug: amazon-datazone-create-rule-output
+- name: CreateSubscriptionGrantInput
+  property_count: 6
+  slug: amazon-datazone-create-subscription-grant-input
+- name: CreateSubscriptionGrantOutput
+  property_count: 12
+  slug: amazon-datazone-create-subscription-grant-output
+- name: CreateSubscriptionRequestInput
+  property_count: 8
+  slug: amazon-datazone-create-subscription-request-input
+- name: CreateSubscriptionRequestOutput
+  property_count: 14
+  slug: amazon-datazone-create-subscription-request-output
+- name: CreateSubscriptionTargetInput
+  property_count: 11
+  slug: amazon-datazone-create-subscription-target-input
+- name: CreateSubscriptionTargetOutput
+  property_count: 16
+  slug: amazon-datazone-create-subscription-target-output
+- name: CreateUserProfileInput
+  property_count: 5
+  slug: amazon-datazone-create-user-profile-input
+- name: CreateUserProfileOutput
+  property_count: 5
+  slug: amazon-datazone-create-user-profile-output
+- name: DeleteAssetTypeInput
+  property_count: 2
+  slug: amazon-datazone-delete-asset-type-input
+- name: DeleteAssetTypeOutput
+  property_count: 0
+  slug: amazon-datazone-delete-asset-type-output
+- name: DeleteDataExportConfigurationInput
+  property_count: 1
+  slug: amazon-datazone-delete-data-export-configuration-input
+- name: DeleteDataExportConfigurationOutput
+  property_count: 0
+  slug: amazon-datazone-delete-data-export-configuration-output
+- name: DeleteDataProductInput
+  property_count: 2
+  slug: amazon-datazone-delete-data-product-input
+- name: DeleteDataProductOutput
+  property_count: 0
+  slug: amazon-datazone-delete-data-product-output
+- name: DeleteDataSourceOutput
+  property_count: 22
+  slug: amazon-datazone-delete-data-source-output
+- name: DeleteEnvironmentBlueprintConfigurationInput
+  property_count: 2
+  slug: amazon-datazone-delete-environment-blueprint-configuration-input
+- name: DeleteFormTypeInput
+  property_count: 2
+  slug: amazon-datazone-delete-form-type-input
+- name: DeleteFormTypeOutput
+  property_count: 0
+  slug: amazon-datazone-delete-form-type-output
+- name: DeleteGlossaryInput
+  property_count: 2
+  slug: amazon-datazone-delete-glossary-input
+- name: DeleteGlossaryTermInput
+  property_count: 2
+  slug: amazon-datazone-delete-glossary-term-input
+- name: DeleteSubscriptionGrantOutput
+  property_count: 12
+  slug: amazon-datazone-delete-subscription-grant-output
+- name: DeleteTimeSeriesDataPointsInput
+  property_count: 5
+  slug: amazon-datazone-delete-time-series-data-points-input
+- name: GetAccountPoolOutput
+  property_count: 11
+  slug: amazon-datazone-get-account-pool-output
+- name: GetAssetFilterOutput
+  property_count: 11
+  slug: amazon-datazone-get-asset-filter-output
+- name: GetAssetTypeInput
+  property_count: 3
+  slug: amazon-datazone-get-asset-type-input
+- name: GetAssetTypeOutput
+  property_count: 12
+  slug: amazon-datazone-get-asset-type-output
+- name: GetConnectionOutput
+  property_count: 14
+  slug: amazon-datazone-get-connection-output
+- name: GetDataExportConfigurationInput
+  property_count: 1
+  slug: amazon-datazone-get-data-export-configuration-input
+- name: GetDataExportConfigurationOutput
+  property_count: 6
+  slug: amazon-datazone-get-data-export-configuration-output
+- name: GetDataProductInput
+  property_count: 3
+  slug: amazon-datazone-get-data-product-input
+- name: GetDataProductOutput
+  property_count: 14
+  slug: amazon-datazone-get-data-product-output
+- name: GetDataSourceOutput
+  property_count: 23
+  slug: amazon-datazone-get-data-source-output
+- name: GetDesignationOutput
+  property_count: 10
+  slug: amazon-datazone-get-designation-output
+- name: GetDomainUnitOutput
+  property_count: 10
+  slug: amazon-datazone-get-domain-unit-output
+- name: GetEnvironmentActionOutput
+  property_count: 6
+  slug: amazon-datazone-get-environment-action-output
+- name: GetEnvironmentBlueprintConfigurationOutput
+  property_count: 12
+  slug: amazon-datazone-get-environment-blueprint-configuration-output
+- name: GetEnvironmentBlueprintOutput
+  property_count: 11
+  slug: amazon-datazone-get-environment-blueprint-output
+- name: GetEnvironmentProfileOutput
+  property_count: 12
+  slug: amazon-datazone-get-environment-profile-output
+- name: GetFormTypeInput
+  property_count: 3
+  slug: amazon-datazone-get-form-type-input
+- name: GetFormTypeOutput
+  property_count: 12
+  slug: amazon-datazone-get-form-type-output
+- name: GetGlossaryOutput
+  property_count: 11
+  slug: amazon-datazone-get-glossary-output
+- name: GetGlossaryTermOutput
+  property_count: 13
+  slug: amazon-datazone-get-glossary-term-output
+- name: GetGroupProfileInput
+  property_count: 2
+  slug: amazon-datazone-get-group-profile-input
+- name: GetGroupProfileOutput
+  property_count: 6
+  slug: amazon-datazone-get-group-profile-output
+- name: GetLineageEventOutput
+  property_count: 7
+  slug: amazon-datazone-get-lineage-event-output
+- name: GetLineageNodeInput
+  property_count: 3
+  slug: amazon-datazone-get-lineage-node-input
+- name: GetLineageNodeOutput
+  property_count: 15
+  slug: amazon-datazone-get-lineage-node-output
+- name: GetMetadataGenerationRunInput
+  property_count: 3
+  slug: amazon-datazone-get-metadata-generation-run-input
+- name: GetMetadataGenerationRunOutput
+  property_count: 10
+  slug: amazon-datazone-get-metadata-generation-run-output
+- name: GetNotebookOutput
+  property_count: 21
+  slug: amazon-datazone-get-notebook-output
+- name: GetNotebookRunInput
+  property_count: 2
+  slug: amazon-datazone-get-notebook-run-input
+- name: GetNotebookRunOutput
+  property_count: 23
+  slug: amazon-datazone-get-notebook-run-output
+- name: GetProjectProfileOutput
+  property_count: 13
+  slug: amazon-datazone-get-project-profile-output
+- name: GetRuleInput
+  property_count: 3
+  slug: amazon-datazone-get-rule-input
+- name: GetRuleOutput
+  property_count: 14
+  slug: amazon-datazone-get-rule-output
+- name: GetSubscriptionGrantOutput
+  property_count: 12
+  slug: amazon-datazone-get-subscription-grant-output
+- name: GetSubscriptionRequestDetailsOutput
+  property_count: 14
+  slug: amazon-datazone-get-subscription-request-details-output
+- name: GetSubscriptionTargetOutput
+  property_count: 16
+  slug: amazon-datazone-get-subscription-target-output
+- name: GetTimeSeriesDataPointInput
+  property_count: 5
+  slug: amazon-datazone-get-time-series-data-point-input
+- name: GetTimeSeriesDataPointOutput
+  property_count: 5
+  slug: amazon-datazone-get-time-series-data-point-output
+- name: GetUserProfileInput
+  property_count: 4
+  slug: amazon-datazone-get-user-profile-input
+- name: GetUserProfileOutput
+  property_count: 5
+  slug: amazon-datazone-get-user-profile-output
+- name: ListAccountPoolsInput
+  property_count: 6
+  slug: amazon-datazone-list-account-pools-input
+- name: ListAssetFiltersInput
+  property_count: 5
+  slug: amazon-datazone-list-asset-filters-input
+- name: ListAssetFiltersOutput
+  property_count: 2
+  slug: amazon-datazone-list-asset-filters-output
+- name: ListAssetRevisionsInput
+  property_count: 4
+  slug: amazon-datazone-list-asset-revisions-input
+- name: ListConnectionsInput
+  property_count: 10
+  slug: amazon-datazone-list-connections-input
+- name: ListDataProductRevisionsInput
+  property_count: 4
+  slug: amazon-datazone-list-data-product-revisions-input
+- name: ListDataSourceRunsInput
+  property_count: 5
+  slug: amazon-datazone-list-data-source-runs-input
+- name: ListDataSourceRunsOutput
+  property_count: 2
+  slug: amazon-datazone-list-data-source-runs-output
+- name: ListDataSourcesInput
+  property_count: 9
+  slug: amazon-datazone-list-data-sources-input
+- name: ListDesignationsInput
+  property_count: 3
+  slug: amazon-datazone-list-designations-input
+- name: ListDomainUnitsForParentInput
+  property_count: 4
+  slug: amazon-datazone-list-domain-units-for-parent-input
+- name: ListDomainUnitsForParentOutput
+  property_count: 2
+  slug: amazon-datazone-list-domain-units-for-parent-output
+- name: ListEnvironmentActionsInput
+  property_count: 4
+  slug: amazon-datazone-list-environment-actions-input
+- name: ListEnvironmentActionsOutput
+  property_count: 2
+  slug: amazon-datazone-list-environment-actions-output
+- name: ListEnvironmentBlueprintConfigurationsInput
+  property_count: 3
+  slug: amazon-datazone-list-environment-blueprint-configurations-input
+- name: ListEnvironmentBlueprintConfigurationsOutput
+  property_count: 2
+  slug: amazon-datazone-list-environment-blueprint-configurations-output
+- name: ListEnvironmentBlueprintsInput
+  property_count: 5
+  slug: amazon-datazone-list-environment-blueprints-input
+- name: ListEnvironmentProfilesInput
+  property_count: 8
+  slug: amazon-datazone-list-environment-profiles-input
+- name: ListJobRunsInput
+  property_count: 6
+  slug: amazon-datazone-list-job-runs-input
+- name: ListJobRunsOutput
+  property_count: 2
+  slug: amazon-datazone-list-job-runs-output
+- name: ListLineageEventsInput
+  property_count: 7
+  slug: amazon-datazone-list-lineage-events-input
+- name: ListLineageEventsOutput
+  property_count: 2
+  slug: amazon-datazone-list-lineage-events-output
+- name: ListLineageNodeHistoryInput
+  property_count: 8
+  slug: amazon-datazone-list-lineage-node-history-input
+- name: ListMetadataGenerationRunsInput
+  property_count: 6
+  slug: amazon-datazone-list-metadata-generation-runs-input
+- name: ListMetadataGenerationRunsOutput
+  property_count: 2
+  slug: amazon-datazone-list-metadata-generation-runs-output
+- name: ListNotebookRunsInput
+  property_count: 8
+  slug: amazon-datazone-list-notebook-runs-input
+- name: ListNotebookRunsOutput
+  property_count: 2
+  slug: amazon-datazone-list-notebook-runs-output
+- name: ListNotebooksInput
+  property_count: 8
+  slug: amazon-datazone-list-notebooks-input
+- name: ListPolicyGrantsInput
+  property_count: 6
+  slug: amazon-datazone-list-policy-grants-input
+- name: ListProjectProfilesInput
+  property_count: 6
+  slug: amazon-datazone-list-project-profiles-input
+- name: ListRulesInput
+  property_count: 11
+  slug: amazon-datazone-list-rules-input
+- name: ListSubscriptionGrantsInput
+  property_count: 13
+  slug: amazon-datazone-list-subscription-grants-input
+- name: ListSubscriptionGrantsOutput
+  property_count: 2
+  slug: amazon-datazone-list-subscription-grants-output
+- name: ListSubscriptionRequestsInput
+  property_count: 12
+  slug: amazon-datazone-list-subscription-requests-input
+- name: ListSubscriptionRequestsOutput
+  property_count: 2
+  slug: amazon-datazone-list-subscription-requests-output
+- name: ListSubscriptionTargetsInput
+  property_count: 6
+  slug: amazon-datazone-list-subscription-targets-input
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-datazone-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-datazone-list-tags-for-resource-response
+- name: ListTimeSeriesDataPointsInput
+  property_count: 8
+  slug: amazon-datazone-list-time-series-data-points-input
+- name: ListTimeSeriesDataPointsOutput
+  property_count: 2
+  slug: amazon-datazone-list-time-series-data-points-output
+- name: PostLineageEventInput
+  property_count: 3
+  slug: amazon-datazone-post-lineage-event-input
+- name: PostTimeSeriesDataPointsInput
+  property_count: 5
+  slug: amazon-datazone-post-time-series-data-points-input
+- name: PutDataExportConfigurationInput
+  property_count: 4
+  slug: amazon-datazone-put-data-export-configuration-input
+- name: PutDataExportConfigurationOutput
+  property_count: 0
+  slug: amazon-datazone-put-data-export-configuration-output
+- name: PutEnvironmentBlueprintConfigurationInput
+  property_count: 11
+  slug: amazon-datazone-put-environment-blueprint-configuration-input
+- name: PutEnvironmentBlueprintConfigurationOutput
+  property_count: 12
+  slug: amazon-datazone-put-environment-blueprint-configuration-output
+- name: RejectSubscriptionRequestOutput
+  property_count: 14
+  slug: amazon-datazone-reject-subscription-request-output
+- name: StartDataSourceRunInput
+  property_count: 3
+  slug: amazon-datazone-start-data-source-run-input
+- name: StartDataSourceRunOutput
+  property_count: 13
+  slug: amazon-datazone-start-data-source-run-output
+- name: StartMetadataGenerationRunInput
+  property_count: 6
+  slug: amazon-datazone-start-metadata-generation-run-input
+- name: StartMetadataGenerationRunOutput
+  property_count: 8
+  slug: amazon-datazone-start-metadata-generation-run-output
+- name: StartNotebookRunInput
+  property_count: 12
+  slug: amazon-datazone-start-notebook-run-input
+- name: StartNotebookRunOutput
+  property_count: 23
+  slug: amazon-datazone-start-notebook-run-output
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-datazone-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-datazone-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-datazone-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-datazone-untag-resource-response
+- name: UpdateAccountPoolInput
+  property_count: 6
+  slug: amazon-datazone-update-account-pool-input
+- name: UpdateAccountPoolOutput
+  property_count: 11
+  slug: amazon-datazone-update-account-pool-output
+- name: UpdateAssetFilterOutput
+  property_count: 11
+  slug: amazon-datazone-update-asset-filter-output
+- name: UpdateConnectionInput
+  property_count: 6
+  slug: amazon-datazone-update-connection-input
+- name: UpdateConnectionOutput
+  property_count: 12
+  slug: amazon-datazone-update-connection-output
+- name: UpdateDataSourceOutput
+  property_count: 23
+  slug: amazon-datazone-update-data-source-output
+- name: UpdateDesignationInput
+  property_count: 6
+  slug: amazon-datazone-update-designation-input
+- name: UpdateDesignationOutput
+  property_count: 10
+  slug: amazon-datazone-update-designation-output
+- name: UpdateDomainUnitOutput
+  property_count: 10
+  slug: amazon-datazone-update-domain-unit-output
+- name: UpdateEnvironmentActionInput
+  property_count: 6
+  slug: amazon-datazone-update-environment-action-input
+- name: UpdateEnvironmentBlueprintInput
+  property_count: 6
+  slug: amazon-datazone-update-environment-blueprint-input
+- name: UpdateEnvironmentBlueprintOutput
+  property_count: 11
+  slug: amazon-datazone-update-environment-blueprint-output
+- name: UpdateEnvironmentProfileInput
+  property_count: 7
+  slug: amazon-datazone-update-environment-profile-input
+- name: UpdateEnvironmentProfileOutput
+  property_count: 12
+  slug: amazon-datazone-update-environment-profile-output
+- name: UpdateGlossaryInput
+  property_count: 6
+  slug: amazon-datazone-update-glossary-input
+- name: UpdateGlossaryOutput
+  property_count: 7
+  slug: amazon-datazone-update-glossary-output
+- name: UpdateGlossaryTermInput
+  property_count: 8
+  slug: amazon-datazone-update-glossary-term-input
+- name: UpdateGlossaryTermOutput
+  property_count: 9
+  slug: amazon-datazone-update-glossary-term-output
+- name: UpdateGroupProfileInput
+  property_count: 3
+  slug: amazon-datazone-update-group-profile-input
+- name: UpdateGroupProfileOutput
+  property_count: 6
+  slug: amazon-datazone-update-group-profile-output
+- name: UpdateNotebookInput
+  property_count: 11
+  slug: amazon-datazone-update-notebook-input
+- name: UpdateNotebookOutput
+  property_count: 21
+  slug: amazon-datazone-update-notebook-output
+- name: UpdateProjectProfileInput
+  property_count: 10
+  slug: amazon-datazone-update-project-profile-input
+- name: UpdateProjectProfileOutput
+  property_count: 13
+  slug: amazon-datazone-update-project-profile-output
+- name: UpdateRuleInput
+  property_count: 7
+  slug: amazon-datazone-update-rule-input
+- name: UpdateRuleOutput
+  property_count: 13
+  slug: amazon-datazone-update-rule-output
+- name: UpdateSubscriptionGrantStatusOutput
+  property_count: 12
+  slug: amazon-datazone-update-subscription-grant-status-output
+- name: UpdateSubscriptionRequestOutput
+  property_count: 14
+  slug: amazon-datazone-update-subscription-request-output
+- name: UpdateSubscriptionTargetInput
+  property_count: 10
+  slug: amazon-datazone-update-subscription-target-input
+- name: UpdateSubscriptionTargetOutput
+  property_count: 16
+  slug: amazon-datazone-update-subscription-target-output
+- name: UpdateUserProfileInput
+  property_count: 5
+  slug: amazon-datazone-update-user-profile-input
+- name: UpdateUserProfileOutput
+  property_count: 5
+  slug: amazon-datazone-update-user-profile-output
 - name: Asset
   property_count: 7
   slug: asset
@@ -620,28 +1351,32 @@ jsonld:
   property_count: 26
   slug: amazon-datazone-context
 layout: provider
+mcp_servers:
+- description: MCP server; 30 tools listed.
+  name: Amazon DataZone MCP server (community)
+  slug: amazon-datazone-mcp-server-community
 modified: '2026-09-16'
 name: Amazon DataZone
 nav: Providers
 network: true
-overview: 'Amazon DataZone publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Domains API, Environments API, and 35 more. Tagged areas include Amazon Web Services, Data Catalog, Data Governance, Data Management, and Data Sharing.
+overview: 'Amazon DataZone is listed with 38 APIs on the [APIs.io](https://apis.io/) network, including Assets API, Domains API, Environments API, and 35 more. Tagged areas include Amazon Web Services, Data Catalog, Data Governance, Data Management, and Data Sharing.
 
 
-  The Amazon DataZone catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon DataZone catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon DataZone''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 31 more developer resources.'
+  Amazon DataZone''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 62 more developer resources.'
 plans:
-- name: Amazon Datazone Plans Pricing
+- name: Amazon DataZone Plans Pricing
   plan_count: 5
   slug: amazon-datazone-plans-pricing
-- name: Amazon Datazone Price Estimates
+- name: Amazon DataZone Price Estimates
   plan_count: 0
   slug: amazon-datazone-price-estimates
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Amazon Datazone Rate Limits
+  name: Amazon DataZone Rate Limits
   slug: amazon-datazone-rate-limits
 rules:
 - authorship: generated
@@ -656,6 +1391,18 @@ rules:
     warn: 3
   slug: amazon-datazone-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon DataZone API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-datazone-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -668,44 +1415,64 @@ rules:
     warn: 10
   slug: amazon-datazone-spectral-rules
 score:
-  band: strong
-  composite: 65.4
+  band: exemplar
+  composite: 78.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.05
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 81.0
+    artifact_dirs: 49
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 34.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 72.9
-    developer_ergonomics: 65.5
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 82.8
+    developer_ergonomics: 81.5
+    discoverability: 88.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 64.2
+  previous_composite: 78.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 84.2
-      total: 38
+      marker_coverage: 97.4
+      total: 39
+    mcp: third-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -713,21 +1480,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-datazone/amazon-datazone-2026-06-20T171616.png
 security:
 - kind: authentication
-  name: Amazon Datazone Authentication
+  name: Amazon DataZone Authentication
   slug: amazon-datazone-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Datazone Domain Security
+  name: Amazon DataZone Domain Security
   slug: amazon-datazone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Datazone Vulnerability Disclosure
+  name: Amazon DataZone Vulnerability Disclosure
   slug: amazon-datazone-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Datazone Trust Center
+  name: Amazon DataZone Trust Center
   slug: amazon-datazone-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: amazon-datazone-catalog-and-publish-asset
+  slug: amazon-datazone-catalog-and-publish-asset
+- name: amazon-datazone-discover-and-subscribe
+  slug: amazon-datazone-discover-and-subscribe
 slug: amazon-datazone
 tags:
 - Amazon Web Services

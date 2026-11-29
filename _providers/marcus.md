@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Marcus by Goldman Sachs does not publish a first-party consumer developer API. Consumer-permissioned account data is available only through third-party open-finance aggregators. Plaid supports Marcus '
@@ -69,6 +73,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.marcus.com/us/en/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/marcus/terms/marcus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/marcus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/marcus/privacy/marcus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/marcus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/marcus/eligibility/marcus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/marcus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/marcus/data-license/marcus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/marcus-data-license.yml
 created: '2026-07-23'
 description: Marcus by Goldman Sachs is the U.S. consumer banking brand of The Goldman Sachs Group, launched in 2016 to offer no-fee high-yield Online Savings Accounts and Certificates of Deposit (CDs) directly to retail customers online. Deposits are held at Goldman Sachs Bank USA, a New York State-chartered bank and member of the Federal Reserve System, insured by the FDIC. After Goldman's broad retreat from consumer lending, Marcus no longer originates personal loans and now centers on digital deposit products. Marcus operates NO public first-party consumer developer API and runs no self-serve developer portal for its retail banking products; the Goldman Sachs Developer platform (developer.gs.com) serves institutional Transaction Banking and Marquee offerings, not Marcus consumer banking. Consumer-permissioned account data (balances, transactions, account/holder info) is reachable only through third-party open-finance aggregators such as Plaid, Flinks, and MX, not a documented Marcus
   API. As a bank chartered in the U.S., Goldman Sachs Bank USA is subject to the emerging CFPB Section 1033 personal financial data rights framework, but no first-party FDX-conformant Marcus developer interface is publicly documented as of this record.
@@ -81,13 +105,24 @@ network: true
 overview: 'Marcus by Goldman Sachs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Consumer Banking, and Neobank.
 
 
-  Marcus by Goldman Sachs'' developer surface includes support and 5 more developer resources.'
-random_paper: 3
+  Marcus by Goldman Sachs'' developer surface includes support and 9 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 11.4
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 14.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.42
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -95,7 +130,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -108,15 +143,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.4
+  previous_composite: 12.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -124,7 +160,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Marcus Domain Security
+  name: Marcus by Goldman Sachs Domain Security
   slug: marcus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: marcus

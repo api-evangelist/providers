@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Private platform API powering the Tem RED utility application. Served from an AWS API Gateway at api.tem.energy and gated behind OIDC authentication; no public OpenAPI, SDK, or developer documentation
@@ -81,6 +85,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/tem-energy/
+- group: commercial
+  href: https://artifacts.apis.io/tem/terms/tem-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tem-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tem/privacy/tem-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tem-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tem/eligibility/tem-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tem-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tem/ai-preferences/tem-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tem-ai-preferences.yml
 created: '2026-07-17'
 description: Tem (Tem-Energy Limited) is a UK-based energy technology company building AI-native transaction infrastructure for a modern energy market. Its RED platform is a modern utility that removes wholesale market markups to cut business electricity costs by up to 30%, provides transparent line-by-line billing from half-hourly meter data, and gives generators fairer earnings with renewable-energy traceability across 6,000+ sites. Backed by a February 2026 GBP 55M Series B led by Lightspeed Venture Partners. The customer-facing platform runs at app.tem.energy behind an OIDC login; the platform API at api.tem.energy is a private AWS API Gateway with no publicly documented developer surface at the time of profiling.
 image: https://app.tem.energy/assets/images/tem-symbol-orange.png
@@ -92,13 +116,24 @@ network: true
 overview: 'Tem is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Electricity, Utilities, and Sustainability.
 
 
-  Tem''s developer surface includes engineering blog, support, and 7 more developer resources.'
+  Tem''s developer surface includes engineering blog, support, and 11 more developer resources.'
 random_paper: 14
 score:
   band: emerging
-  composite: 15.7
+  composite: 16.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 17.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.8
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -106,12 +141,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 66.1
-    operational_transparency: 18.4
+    discoverability: 73.2
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -120,15 +155,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.7
+  previous_composite: 16.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

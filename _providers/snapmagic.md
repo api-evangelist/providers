@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: HTTP API that gives programmatic access to SnapMagic Search's library of electronic component symbols, PCB footprints, and 3D models. Access is provided on request via the get-api page.
@@ -103,6 +107,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.snapeda.com/about/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/snapmagic/terms/snapmagic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snapmagic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snapmagic/privacy/snapmagic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snapmagic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snapmagic/eligibility/snapmagic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snapmagic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snapmagic/ai-preferences/snapmagic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snapmagic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snapmagic/data-license/snapmagic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snapmagic-data-license.yml
 created: '2026-07-17'
 description: SnapMagic (formerly SnapEDA) is a Silicon Valley company building an AI operating system for electronics design, used by more than two million hardware engineers worldwide. Its SnapMagic Search product provides free, ready-to-use PCB footprints, schematic symbols, and 3D models for millions of electronic components, complete with datasheets and real-time pricing, plus plugins for Altium, KiCad, Eagle, Cadence, Fusion 360, and other CAD tools. SnapMagic also offers an AI copilot for circuit design (circuit auto-completion, natural-language schematic interaction, and bill-of-materials optimization) and an HTTP API that gives programmatic access to its symbol and footprint library. The company is backed by Y Combinator and serves component suppliers through syndication, analytics, and viewer tools.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/snapmagic.png
@@ -114,17 +143,28 @@ network: true
 overview: 'SnapMagic is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Electronics, PCB Design, Electronic Design Automation, and CAD.
 
 
-  SnapMagic''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 7 more developer resources.'
+  SnapMagic''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Snapmagic Plans Pricing
+- name: SnapMagic Plans Pricing
   plan_count: 5
   slug: snapmagic-plans-pricing
 random_paper: 11
 score:
   band: thin
-  composite: 30.9
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 31.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.42
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -132,21 +172,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 30.9
+    operational_transparency: 4.8
+  previous_composite: 30.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -155,7 +196,7 @@ score:
 screenshot: https://apis.io/screenshots/snapmagic/snapmagic-2026-09-02T160005.png
 security:
 - kind: domain-security
-  name: Snapmagic Domain Security
+  name: SnapMagic Domain Security
   slug: snapmagic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: snapmagic

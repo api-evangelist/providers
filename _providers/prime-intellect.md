@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 42
+- acting_count: 41
   human_in_the_loop: 0
   name: Prime Intellect Agentic Access
   operation_count: 86
   slug: prime-intellect-agentic-access
-  summary_line: 86 operations · 42 acting
+  summary_line: 86 operations · 41 acting
 api_count: 3
 apis:
 - baseURL: https://api.primeintellect.ai
@@ -462,7 +466,7 @@ modified: '2026-05-25'
 name: Prime Intellect
 nav: Providers
 network: true
-overview: 'Prime Intellect publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Sandbox API, Training API, Inference API, and 17 more. Tagged areas include Artificial Intelligence, Reinforcement Learning, GPU Compute, Decentralized Compute, and Foundation Models.
+overview: 'Prime Intellect publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Sandbox API, Training API, Inference API, and 17 more. Tagged areas include Artificial Intelligence, Reinforcement Learning, GPU Compute, Decentralized Compute, and Foundation Models.
 
 
   The Prime Intellect catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -473,7 +477,7 @@ plans:
 - name: Prime Intellect Plans Pricing
   plan_count: 12
   slug: prime-intellect-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 3
   name: Prime Intellect Rate Limits
@@ -492,9 +496,26 @@ rules:
   slug: prime-intellect-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 75.3
     catalog_earned_first_party: 12.0
     catalog_gap: 39.8
@@ -502,13 +523,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 60.7
+    contract_quality: 68.3
     developer_ergonomics: 70.2
-    discoverability: 71.4
-    operational_transparency: 23.7
-  previous_composite: 53.1
+    discoverability: 78.6
+    operational_transparency: 21.4
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     contracts:
@@ -522,12 +543,12 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/prime-intellect/prime-intellect-2026-06-20T192203.png
 security:
 - kind: authentication

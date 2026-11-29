@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Alpha REST API for Google's Jules autonomous coding agent. Exposes Sources (connected GitHub repositories), Sessions (units of work against a source with a prompt and optional plan-approval workflow),
@@ -109,6 +113,31 @@ common:
   title: ''
   type: Company
   url: https://about.google
+- group: commercial
+  href: https://artifacts.apis.io/jules-google/terms/jules-google-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jules-google-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jules-google/privacy/jules-google-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jules-google-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jules-google/eligibility/jules-google-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jules-google-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jules-google/ai-preferences/jules-google-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jules-google-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jules-google/data-license/jules-google-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jules-google-data-license.yml
 created: '2026-05-24'
 description: 'Jules is Google''s autonomous, asynchronous AI coding agent, developed inside Google Labs and powered by the Gemini family of models (currently Gemini 2.5 Pro on the free tier and Gemini 3 Pro on paid tiers). Jules connects to a user''s GitHub repositories, clones the target repo into a sandboxed Google Cloud VM, generates a multi-step plan, and then executes coding tasks such as bug fixes, refactors, dependency bumps, test authoring, and small feature builds, ultimately opening a pull request for human review. Jules ships three surfaces beyond the web app at jules.google.com: a documented REST API in alpha at jules.googleapis.com/v1alpha (Sources, Sessions, Activities) authenticated via X-Goog-Api-Key, a lightweight CLI called Jules Tools installable via npm, and a Gemini CLI extension that exposes Jules as a /jules slash command. Access is gated to Google account holders and the API is experimental. Jules is sold as part of the Google AI subscription bundles, with a free
   introductory plan (15 tasks/day, 3 concurrent), Google AI Pro at $19.99/month (100 tasks/day, 15 concurrent, Gemini 3 Pro), and Google AI Ultra at $124.99/month (300 tasks/day, 60 concurrent, priority Gemini 3 Pro access).'
@@ -121,13 +150,24 @@ network: true
 overview: 'Jules is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Coding Agents, Autonomous Agent, Asynchronous Agent, and Developer Tools.
 
 
-  Jules'' developer surface includes documentation, API reference, CLI, pricing, engineering blog, and 11 more developer resources.'
-random_paper: 5
+  Jules'' developer surface includes documentation, API reference, CLI, pricing, engineering blog, and 16 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 20.0
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 21.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.11
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -135,21 +175,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 20.0
+  previous_composite: 21.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,7 +199,7 @@ score:
 screenshot: https://apis.io/screenshots/jules-google/jules-google-2026-06-20T183823.png
 security:
 - kind: domain-security
-  name: Jules Google Domain Security
+  name: Jules Domain Security
   slug: jules-google-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: jules-google

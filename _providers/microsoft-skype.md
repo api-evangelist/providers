@@ -12,11 +12,10 @@ access_model:
   - plans
   - authentication
   - security
-  - '{''url'': ''https://www.skype.com/'', ''status'': 301, ''note'': ''declared website redirects to https://teams.live.com/free?source=skype — a different registrable domain (skype.com -> live.com), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
@@ -100,8 +103,23 @@ apis:
   description: The TypingNotifications API from Microsoft Skype — 1 operation(s) for typingnotifications.
   name: Microsoft Skype Typing Notifications API
   slug: microsoft-skype-typingnotifications-api
-artifact_total: 18
+artifact_total: 40
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-skype/json-ld/microsoft-skype-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-skype-context.jsonld
+- group: operate
+  href: https://artifacts.apis.io/microsoft-skype/lifecycle/microsoft-skype-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/microsoft-skype-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-skype/lifecycle/microsoft-skype-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-skype-lifecycle.yml
 - group: agent
   href: https://artifacts.apis.io/microsoft-skype/agentic-access/microsoft-skype-agentic-access.yml
   title: ''
@@ -223,6 +241,31 @@ common:
   title: ''
   type: Blog
   url: https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=skype_for_business_blog
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-skype/terms/microsoft-skype-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-skype-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-skype/privacy/microsoft-skype-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-skype-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-skype/eligibility/microsoft-skype-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-skype-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-skype/ai-preferences/microsoft-skype-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-skype-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-skype/data-license/microsoft-skype-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-skype-data-license.yml
 created: '2024-01-01'
 description: Microsoft Skype provides communication APIs for voice, video, and messaging. For new development, Azure Communication Services is the recommended successor, providing cloud-based communication capabilities including calling, SMS, chat, and email.
 finops:
@@ -234,18 +277,87 @@ finops:
   slug: microsoft-skype-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-skype.png
+json_schemas:
+- name: AddChatParticipantsRequest
+  property_count: 1
+  slug: microsoft-skype-add-chat-participants-request
+- name: AddChatParticipantsResult
+  property_count: 1
+  slug: microsoft-skype-add-chat-participants-result
+- name: ChatMessageReadReceiptsCollection
+  property_count: 2
+  slug: microsoft-skype-chat-message-read-receipts-collection
+- name: ChatMessage
+  property_count: 11
+  slug: microsoft-skype-chat-message
+- name: ChatMessagesCollection
+  property_count: 2
+  slug: microsoft-skype-chat-messages-collection
+- name: ChatParticipantsCollection
+  property_count: 2
+  slug: microsoft-skype-chat-participants-collection
+- name: ChatThreadProperties
+  property_count: 7
+  slug: microsoft-skype-chat-thread-properties
+- name: ChatThreadsItemCollection
+  property_count: 2
+  slug: microsoft-skype-chat-threads-item-collection
+- name: CommunicationIdentifierModel
+  property_count: 0
+  slug: microsoft-skype-communication-identifier-model
+- name: CreateChatThreadRequest
+  property_count: 4
+  slug: microsoft-skype-create-chat-thread-request
+- name: CreateChatThreadResult
+  property_count: 2
+  slug: microsoft-skype-create-chat-thread-result
+- name: DeliveryReport
+  property_count: 9
+  slug: microsoft-skype-delivery-report
+- name: OptOutRequest
+  property_count: 2
+  slug: microsoft-skype-opt-out-request
+- name: OptOutResponse
+  property_count: 1
+  slug: microsoft-skype-opt-out-response
+- name: SendChatMessageRequest
+  property_count: 4
+  slug: microsoft-skype-send-chat-message-request
+- name: SendChatMessageResult
+  property_count: 1
+  slug: microsoft-skype-send-chat-message-result
+- name: SendMessageRequest
+  property_count: 4
+  slug: microsoft-skype-send-message-request
+- name: SendTypingNotificationRequest
+  property_count: 1
+  slug: microsoft-skype-send-typing-notification-request
+- name: SmsSendResponse
+  property_count: 1
+  slug: microsoft-skype-sms-send-response
+- name: UpdateChatMessageRequest
+  property_count: 2
+  slug: microsoft-skype-update-chat-message-request
+- name: UpdateChatThreadRequest
+  property_count: 3
+  slug: microsoft-skype-update-chat-thread-request
+jsonld:
+- class_count: 40
+  name: Microsoft Skype Context
+  property_count: 67
+  slug: microsoft-skype-context
 layout: provider
 modified: '2026-04-28'
 name: Microsoft Skype
 nav: Providers
 network: true
-overview: 'Microsoft Skype publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Delivery Reports API, Messages API, Opt Outs Add API, and 7 more. Tagged areas include Communications, Messaging, Microsoft, Video, and Voice.
+overview: 'Microsoft Skype publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Delivery Reports API, Messages API, Opt Outs Add API, and 7 more. Tagged areas include Communications, Messaging, Microsoft, Video, and Voice.
 
 
-  The Microsoft Skype catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Microsoft Skype catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Skype''s developer surface includes authentication, developer portal, documentation, pricing, support, engineering blog, and 20 more developer resources.'
+  Microsoft Skype''s developer surface includes authentication, developer portal, documentation, pricing, support, engineering blog, and 28 more developer resources.'
 plans:
 - name: Microsoft Skype Plans Pricing
   plan_count: 3
@@ -257,16 +369,16 @@ rate_limits:
   slug: microsoft-skype-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 69
+  effective_rule_count: 94
   extends:
   - spectral:oas
   name: Microsoft Skype API Rules
-  rule_count: 28
+  rule_count: 53
   severity_counts:
-    error: 22
+    error: 41
     hint: 0
     info: 2
-    warn: 4
+    warn: 10
   slug: microsoft-skype-rules
 scopes:
 - name: Microsoft Skype Scopes
@@ -275,23 +387,40 @@ scopes:
   summary_line: 1 scope · implicit
 score:
   band: developing
-  composite: 39.5
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.53
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 46.8
+    artifact_dirs: 34
+    catalog_earned: 66.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 68.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 16.7
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 36.4
+    contract_quality: 57.3
     developer_ergonomics: 38.1
-    discoverability: 69.6
-    operational_transparency: 18.4
-  previous_composite: 22.8
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -307,13 +436,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/microsoft-skype/microsoft-skype-2026-06-20T185532.png
 security:
 - kind: authentication

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.3
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
-  name: Switchlabs Agentic Access
+  name: Switch Labs Agentic Access
   operation_count: 107
   slug: switchlabs-agentic-access
   summary_line: 107 operations · 62 acting
@@ -169,7 +173,7 @@ apis:
   description: The Webhooks API from Switch Labs — 2 operation(s) for webhooks.
   name: Switch Labs Webhooks API
   slug: switchlabs-webhooks-api
-artifact_total: 38
+artifact_total: 59
 asyncapis:
 - description: ''
   name: Switchlabs Webhooks
@@ -329,28 +333,121 @@ common:
   title: ''
   type: Login
   url: https://www.switchlabs.dev/login
+- group: commercial
+  href: https://artifacts.apis.io/switchlabs/terms/switchlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/switchlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/switchlabs/privacy/switchlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/switchlabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/switchlabs/eligibility/switchlabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/switchlabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/switchlabs/ai-preferences/switchlabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/switchlabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/switchlabs/data-license/switchlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/switchlabs-data-license.yml
 created: '2026-10-18'
 description: Switch Labs provides AI‑native SaaS solutions for real‑world business operations, offering a suite of products such as fleet management, credit reporting, identity verification, and AI‑driven customer support. Their platform processes over 10 million API requests, supports 30 000+ vehicles, and delivers tools like SwitchID, VerifyAI, and BureauRelay via robust REST APIs and webhooks. The company emphasizes security, scalability, and developer-friendly documentation, aiming to simplify integration of complex services for enterprises.
+finops:
+- has_sources: true
+  method: derived
+  name: Switch Labs Finops
+  primary_unit: ''
+  service_category: ''
+  slug: switchlabs-finops
+  template: true
 image: https://www.switchlabs.dev/og-image.png
 json_schemas:
+- name: Analytics
+  property_count: 0
+  slug: switchlabs-analytics
+- name: Article
+  property_count: 5
+  slug: switchlabs-article
+- name: Automation
+  property_count: 4
+  slug: switchlabs-automation
+- name: BusinessHours
+  property_count: 0
+  slug: switchlabs-business-hours
 - name: Campaign
   property_count: 14
   slug: switchlabs-campaign
+- name: Collection
+  property_count: 3
+  slug: switchlabs-collection
+- name: Conversation
+  property_count: 5
+  slug: switchlabs-conversation
+- name: Customer
+  property_count: 4
+  slug: switchlabs-customer
 - name: Deal
   property_count: 13
   slug: switchlabs-deal
+- name: Event
+  property_count: 3
+  slug: switchlabs-event
+- name: HelpCenter
+  property_count: 0
+  slug: switchlabs-help-center
+- name: Integration
+  property_count: 3
+  slug: switchlabs-integration
 - name: ListMembership
   property_count: 7
   slug: switchlabs-list-membership
+- name: Macro
+  property_count: 3
+  slug: switchlabs-macro
 - name: MarketingList
   property_count: 8
   slug: switchlabs-marketing-list
+- name: Notification
+  property_count: 3
+  slug: switchlabs-notification
+- name: PaginationMeta
+  property_count: 3
+  slug: switchlabs-pagination-meta
+- name: SavedView
+  property_count: 0
+  slug: switchlabs-saved-view
+- name: SearchResult
+  property_count: 0
+  slug: switchlabs-search-result
 - name: SequenceEnrollment
   property_count: 9
   slug: switchlabs-sequence-enrollment
 - name: Sequence
   property_count: 13
   slug: switchlabs-sequence
+- name: SlaPolicy
+  property_count: 3
+  slug: switchlabs-sla-policy
+- name: Tag
+  property_count: 2
+  slug: switchlabs-tag
+- name: Ticket
+  property_count: 6
+  slug: switchlabs-ticket
+- name: User
+  property_count: 4
+  slug: switchlabs-user
+- name: Webhook
+  property_count: 3
+  slug: switchlabs-webhook
 jsonld:
 - class_count: 23
   name: Switchlabs Context
@@ -361,21 +458,21 @@ modified: '2026-10-18'
 name: Switch Labs
 nav: Providers
 network: true
-overview: 'Switch Labs publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Articles API, Attachments API, and 21 more. Tagged areas include Company, Artificial Intelligence, Software-as-a-Service, Fleet Management, and Identity.
+overview: 'Switch Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Analytics API, Articles API, Attachments API, and 21 more. Tagged areas include Company, Artificial Intelligence, Software-as-a-Service, Fleet Management, and Identity.
 
 
   The Switch Labs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Switch Labs'' developer surface includes changelog, authentication, sandbox, API reference, getting-started guide, documentation, pricing, and 27 more developer resources.'
+  Switch Labs'' developer surface includes changelog, authentication, sandbox, API reference, getting-started guide, documentation, pricing, and 32 more developer resources.'
 plans:
-- name: Switchlabs Plans Pricing
+- name: Switch Labs Plans Pricing
   plan_count: 7
   slug: switchlabs-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Switchlabs Rate Limits
+  name: Switch Labs Rate Limits
   slug: switchlabs-rate-limits
 rules:
 - authorship: generated
@@ -391,24 +488,41 @@ rules:
     warn: 3
   slug: switchlabs-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.13
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
     contract_quality: 66.4
-    developer_ergonomics: 45.2
-    discoverability: 74.1
-    operational_transparency: 50.0
-  previous_composite: 66.0
+    developer_ergonomics: 71.4
+    discoverability: 75.0
+    operational_transparency: 64.3
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -423,21 +537,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/switchlabs/switchlabs-2026-11-03T144219.png
 security:
 - kind: authentication
-  name: Switchlabs Authentication
+  name: Switch Labs Authentication
   slug: switchlabs-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Switchlabs Domain Security
+  name: Switch Labs Domain Security
   slug: switchlabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: switchlabs

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Keyless, unauthenticated REST-style JSON API serving US tax, payroll, benefits, and wage figures with bundled provenance. Includes a self-describing catalog (index.json) and a bulk current-figures end
@@ -68,6 +72,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rates-and-limits-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rates-and-limits/terms/rates-and-limits-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rates-and-limits-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rates-and-limits/privacy/rates-and-limits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rates-and-limits-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/rates-and-limits/data-license/rates-and-limits-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rates-and-limits-data-license.yml
 created: '2026-09-14'
 description: 'A free, keyless open-data publisher exposing US federal and state tax, payroll, benefits, and wage figures as JSON. Every figure ships bundled with provenance: the exact quoted sentence from the governing government document, byte offsets, sha256-stamped source snapshots, and last-verified dates.'
 layout: provider
@@ -81,19 +100,30 @@ nav: Providers
 network: true
 overview: Rates and Limits is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Tax, Payroll, Benefits, IRS, and Minimum Wage.
 plans:
-- name: Rates And Limits Plans Pricing
+- name: Rates and Limits Plans Pricing
   plan_count: 0
   slug: rates-and-limits-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Rates And Limits Rate Limits
+  name: Rates and Limits Rate Limits
   slug: rates-and-limits-rate-limits
 score:
   band: emerging
-  composite: 18.3
+  composite: 18.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 13.3
+      score: 13.7
+      weight: 0.15
+    base: 18.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.69
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -101,13 +131,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 18.3
+  previous_composite: 18.7
   provenance:
     mcp: derived
   regulatory:
@@ -115,9 +145,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,11 +156,11 @@ score:
 screenshot: https://apis.io/screenshots/rates-and-limits/rates-and-limits-2026-10-11T113129.png
 security:
 - kind: authentication
-  name: Rates And Limits Authentication
+  name: Rates and Limits Authentication
   slug: rates-and-limits-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Rates And Limits Domain Security
+  name: Rates and Limits Domain Security
   slug: rates-and-limits-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rates-and-limits
@@ -147,6 +177,6 @@ tags:
 - Human Resources
 - Reference Data
 - JSON
-- Llms.txt
+- llms.txt
 website: https://ratesandlimits.com/
 ---

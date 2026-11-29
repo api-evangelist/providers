@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 51.3
-  scored_at: '2026-11-06'
+  score: 57.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -329,6 +333,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/permutive-cohorts-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/permutive/terms/permutive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/permutive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/permutive/privacy/permutive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/permutive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/permutive/compliance/permutive-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/permutive-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/permutive/eligibility/permutive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/permutive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/permutive/ai-preferences/permutive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/permutive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/permutive/data-license/permutive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/permutive-data-license.yml
 created: '2026-07-17'
 description: Permutive is a predictive data collaboration and activation platform for premium publishers, advertisers and agencies. Its platform spans a Data Management Platform, a Data Clean Room for privacy-safe collaboration with 150+ premium publishers, AI-curated audiences, and the Halo agentic suite that scales direct buying. The developer platform exposes six REST APIs — Events, Identity, Contextual, Custom Cohort Segmentation, Cohorts and Taxonomy — plus web, mobile and CTV SDKs, an anonymous documentation Model Context Protocol server, and an invitation-only audience-intelligence MCP server that makes cohort discovery, reach measurement and audience comparison available to AI agents. Authentication is a workspace-scoped API key; every call is bounded by the workspace that owns the key.
 finops:
@@ -349,18 +383,18 @@ modified: '2026-10-06'
 name: Permutive
 nav: Providers
 network: true
-overview: 'Permutive publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Contextual API, Cohorts API, Events API, and 4 more. Tagged areas include Company, Publishing, Advertising, AdTech, and MarTech.
+overview: 'Permutive publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Contextual API, Cohorts API, Events API, and 4 more. Tagged areas include Company, Publishing, Advertising, AdTech, and MarTech.
 
 
   The Permutive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Permutive''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, authentication, and 41 more developer resources.'
+  Permutive''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, authentication, and 47 more developer resources.'
 plans:
 - name: Permutive Plans Pricing
   plan_count: 0
   slug: permutive-plans-pricing
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Permutive Rate Limits
@@ -380,9 +414,26 @@ rules:
   slug: permutive-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.85
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -390,13 +441,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 23.6
+    contract_quality: 23.8
     developer_ergonomics: 66.7
     discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 48.9
+    operational_transparency: 50.0
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -419,8 +470,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

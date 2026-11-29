@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ai Visionary Xyz Agentic Access
+  name: AI Visionary Agentic Access
   operation_count: 5
   slug: ai-visionary-xyz-agentic-access
   summary_line: 5 operations
@@ -73,6 +77,7 @@ apis:
   slug: ai-visionary-xyz-search-api
 - baseURL: https://ai-visionary.xyz/api/aya
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from AI Visionary — 1 operation(s) for stats.
   name: AI Visionary Stats API
   slug: ai-visionary-xyz-stats-api
@@ -198,17 +203,17 @@ modified: '2026-11-01'
 name: AI Visionary
 nav: Providers
 network: true
-overview: 'AI Visionary publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Entity API, Live API, Llm API, and 2 more. Tagged areas include Artificial Intelligence, Data-Structuring, AI-Readiness, Knowledge-Representation, and Services.
+overview: 'AI Visionary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Entity API, Live API, Llm API, and 2 more. Tagged areas include Artificial Intelligence, Data-Structuring, AI Readiness, Knowledge-Representation, and Services.
 
 
   The AI Visionary catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   AI Visionary''s developer surface includes documentation, API reference, getting-started guide, support, and 18 more developer resources.'
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 1
-  name: Ai Visionary Xyz Rate Limits
+  name: AI Visionary Rate Limits
   slug: ai-visionary-xyz-rate-limits
 rules:
 - authorship: generated
@@ -224,29 +229,46 @@ rules:
     warn: 1
   slug: ai-visionary-xyz-rules
 scopes:
-- name: Ai Visionary Xyz Scopes
+- name: AI Visionary Scopes
   scope_count: 0
   slug: ai-visionary-xyz-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.7
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 35.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.69
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 45.3
-    developer_ergonomics: 27.9
-    discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 34.3
+    contract_quality: 51.3
+    developer_ergonomics: 49.3
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -262,21 +284,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Ai Visionary Xyz Authentication
+  name: AI Visionary Authentication
   slug: ai-visionary-xyz-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ai Visionary Xyz Domain Security
+  name: AI Visionary Domain Security
   slug: ai-visionary-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3
@@ -291,7 +313,7 @@ slug: ai-visionary-xyz
 tags:
 - Artificial Intelligence
 - Data-Structuring
-- AI-Readiness
+- AI Readiness
 - Knowledge-Representation
 - Services
 website: https://ai-visionary.xyz/

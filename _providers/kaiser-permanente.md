@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Kaiser Permanente provides a patient access FHIR API supporting the CMS Interoperability and Patient Access Final Rule. Authenticated members and their authorized third-party applications can retrieve
@@ -81,10 +85,21 @@ overview: 'Kaiser Permanente is listed with 1 API on the [APIs.io](https://apis.
 
 
   Kaiser Permanente''s developer surface includes developer portal, engineering blog, and 4 more developer resources.'
-random_paper: 3
+random_paper: 13
 score:
   band: minimal
-  composite: 7.3
+  composite: 6.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    base: 8.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.9
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -99,16 +114,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 7.3
+    operational_transparency: 4.8
+  previous_composite: 6.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

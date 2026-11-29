@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 36.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Linkedin Ads Agentic Access
+  name: LinkedIn Marketing API Agentic Access
   operation_count: 9
   slug: linkedin-ads-agentic-access
   summary_line: 9 operations · 4 acting
@@ -57,26 +61,63 @@ apis:
   baseurl_source: declared
   description: The AdBudgetPricing API from LinkedIn Marketing API — 1 operation(s) for adbudgetpricing.
   name: LinkedIn Marketing API AdBudgetPricing API
+  phrasing_intents:
+  - id: getAdBudgetPricing
+    intent: Get ad budget pricing for a campaign
+    question: How much will a campaign cost per impression or click?
+  phrasing_ops: 1
   slug: linkedin-ads-adbudgetpricing-api
 - baseURL: https://api.linkedin.com
   baseurl_source: declared
   description: The AdTargetingFacets API from LinkedIn Marketing API — 1 operation(s) for adtargetingfacets.
   name: LinkedIn Marketing API AdTargetingFacets API
+  phrasing_intents:
+  - id: listAdTargetingFacets
+    intent: List available ad targeting facets
+    question: What targeting facets like location, language or job title can I use to build an ad audience?
+  phrasing_ops: 1
   slug: linkedin-ads-adtargetingfacets-api
 - baseURL: https://api.linkedin.com/rest
   baseurl_source: declared
   description: The Ad Accounts API from LinkedIn Marketing API — 5 operation(s) for ad accounts.
   name: LinkedIn Marketing API Ad Accounts API
+  phrasing_intents:
+  - id: createAdAccount
+    intent: Create an ad account
+    question: How do I create a new ad account for my organization?
+  - id: getAdAccount
+    intent: Get an ad account
+    question: What are the details of one of my ad accounts?
+  - id: createAdCampaignGroup
+    intent: Create a campaign group
+    question: How do I group campaigns together into a campaign group?
+  - id: createAdCampaign
+    intent: Create an ad campaign
+    question: How do I launch a new ad campaign on LinkedIn?
+  - id: createCreative
+    intent: Create an ad creative
+    question: How do I create a new ad creative inside one of my ad accounts?
+  phrasing_ops: 5
   slug: linkedin-ads-ad-accounts-api
 - baseURL: https://api.linkedin.com/rest
   baseurl_source: declared
   description: The Ad Targeting Entities API from LinkedIn Marketing API — 1 operation(s) for ad targeting entities.
   name: LinkedIn Marketing API Ad Targeting Entities API
+  phrasing_intents:
+  - id: getAdTargetingEntities
+    intent: Discover targeting entity values for a facet
+    question: What seniorities can I target in a campaign?
+  phrasing_ops: 1
   slug: linkedin-ads-ad-targeting-entities-api
 - baseURL: https://api.linkedin.com/rest
   baseurl_source: declared
   description: The Audience Counts API from LinkedIn Marketing API — 1 operation(s) for audience counts.
   name: LinkedIn Marketing API Audience Counts API
+  phrasing_intents:
+  - id: getAudienceCounts
+    intent: Estimate how many people match a saved audience
+    question: How many people are in a saved audience?
+  phrasing_ops: 1
   slug: linkedin-ads-audience-counts-api
 artifact_total: 30
 asyncapis:
@@ -318,12 +359,42 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/linkedin-developer-apis/workspace/linkedin-marketing-solutions-versioned-apis/overview
+- group: commercial
+  href: https://artifacts.apis.io/linkedin-ads/terms/linkedin-ads-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linkedin-ads-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linkedin-ads/privacy/linkedin-ads-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linkedin-ads-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/linkedin-ads/deprecation/linkedin-ads-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/linkedin-ads-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linkedin-ads/eligibility/linkedin-ads-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linkedin-ads-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linkedin-ads/ai-preferences/linkedin-ads-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linkedin-ads-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linkedin-ads/data-license/linkedin-ads-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linkedin-ads-data-license.yml
 created: '2026-05-11'
 description: The LinkedIn Marketing API Program provides REST APIs that help businesses create LinkedIn marketing campaigns, report on campaign performance, manage leads from Lead Gen Forms, target matched audiences, and grow company Pages. It covers Advertising, Reporting and Analytics, Lead Sync, Matched Audiences, Audience Insights, Media Planning, Conversions, Community Management, Event Management, and Company Intelligence APIs. Authentication uses OAuth 2.0 three-legged (authorization code) flow with versioned API access.
 finops:
 - has_sources: true
   method: derived
-  name: Linkedin Ads Finops
+  name: LinkedIn Marketing API Finops
   primary_unit: ''
   service_category: ''
   slug: linkedin-ads-finops
@@ -352,21 +423,21 @@ modified: '2026-08-13'
 name: LinkedIn Marketing API
 nav: Providers
 network: true
-overview: 'LinkedIn Marketing API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AdBudgetPricing API, AdTargetingFacets API, Ad Accounts API, and 3 more. Tagged areas include Advertising, Marketing, LinkedIn, Lead Generation, and Audience Targeting.
+overview: 'LinkedIn Marketing API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AdBudgetPricing API, AdTargetingFacets API, Ad Accounts API, and 3 more. Tagged areas include Advertising, Marketing, LinkedIn, Lead Generation, and Audience Targeting.
 
 
   The LinkedIn Marketing API catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  LinkedIn Marketing API''s developer surface includes authentication, documentation, signup flow, engineering blog, sandbox, changelog, API reference, and 39 more developer resources.'
+  LinkedIn Marketing API''s developer surface includes authentication, documentation, signup flow, engineering blog, sandbox, changelog, API reference, and 45 more developer resources.'
 plans:
-- name: Linkedin Ads Plans Pricing
+- name: LinkedIn Marketing API Plans Pricing
   plan_count: 0
   slug: linkedin-ads-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Linkedin Ads Rate Limits
+  name: LinkedIn Marketing API Rate Limits
   slug: linkedin-ads-rate-limits
 rules:
 - authorship: generated
@@ -382,29 +453,46 @@ rules:
     warn: 1
   slug: linkedin-ads-rules
 scopes:
-- name: Linkedin Ads Scopes
+- name: LinkedIn Marketing API Scopes
   scope_count: 13
   slug: linkedin-ads-scopes
   summary_line: 13 scopes · authorizationCode
 score:
-  band: strong
-  composite: 65.7
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.69
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 47
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.5
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 35.6
-    contract_quality: 66.5
+    contract_quality: 68.5
     developer_ergonomics: 70.8
-    discoverability: 80.4
-    operational_transparency: 81.6
-  previous_composite: 59.2
+    discoverability: 73.2
+    operational_transparency: 81.0
+  previous_composite: 66.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -421,24 +509,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/linkedin-ads/linkedin-ads-2026-06-20T184545.png
 security:
 - kind: authentication
-  name: Linkedin Ads Authentication
+  name: LinkedIn Marketing API Authentication
   slug: linkedin-ads-authentication
   summary_line: oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Linkedin Ads Domain Security
+  name: LinkedIn Marketing API Domain Security
   slug: linkedin-ads-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Linkedin Ads Vulnerability Disclosure
+  name: LinkedIn Marketing API Vulnerability Disclosure
   slug: linkedin-ads-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

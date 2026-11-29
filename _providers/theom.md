@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -70,6 +74,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/theom-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/theom/terms/theom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theom/privacy/theom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theom/eligibility/theom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/theom-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/theom/data-license/theom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theom-data-license.yml
 created: '2026-07-17'
 description: Theom is a cloud Data & AI Operations Center that governs and secures enterprise data estates, providing automated data security, compliance, and safe generative-AI data activation across multi-cloud environments. Founded in December 2020 by former Cisco, Google, and Yahoo security practitioners (creators of Tetration Analytics), Theom detects active data breaches, maps real-time data lineage, analyzes identity-aware data usage and insider threats, and enforces data-usage policy agentlessly. Its product spans Theom Core (data security and lineage), Theom AI (GenAI leak prevention), and Theom Trust (real-time data contracts). Theom is backed by Wing Venture Capital, Ridge Ventures, Snowflake Ventures, Databricks Ventures, SentinelOne Ventures, and M12, and was named a Leader in the 2026 Forrester Wave for Sensitive Data Discovery and Classification. Theom is delivered as an enterprise platform; it does not publish a public developer API, SDKs, or API docs.
 image: https://cdn.prod.website-files.com/6821231191ad22b28df21ebb/6821231191ad22b28df21f14_small_theom-favicon.png
@@ -85,13 +109,24 @@ network: true
 overview: 'Theom is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Security, Data Governance, Compliance, and DSPM.
 
 
-  Theom''s developer surface includes engineering blog, pricing, and 5 more developer resources.'
-random_paper: 13
+  Theom''s developer surface includes engineering blog, pricing, and 9 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 12.3
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 13.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.8
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,13 +134,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 12.3
+  previous_composite: 12.8
   provenance:
     mcp: site-plugin
   regulatory:
@@ -113,9 +148,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

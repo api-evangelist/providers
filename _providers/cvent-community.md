@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -217,6 +221,26 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/cvent-community-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/cvent-community/terms/cvent-community-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cvent-community-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cvent-community/compliance/cvent-community-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cvent-community-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cvent-community/eligibility/cvent-community-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cvent-community-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cvent-community/data-license/cvent-community-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cvent-community-data-license.yml
 created: '2024-01-01'
 description: Cvent Community is Cvent's customer support, knowledge base, certification, and peer-to-peer forum hub at community.cvent.com. It is the 24/7 destination where event professionals learn Cvent products, search the Knowledge Base, take Cvent Academy training and certification courses, and exchange best practices with other users through Open Forum and product-specific learning centers (Attendee Hub, Registration, OnArrival, Surveys, Cvent Supplier Network, Event Diagramming, Cvent Studio, Cvent Webinar, Passkey). Cvent Community is not itself an API product; programmatic access to Cvent data is delivered via the Cvent Platform REST API at api-platform.cvent.com using OAuth 2.0 client credentials.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/cvent-community.png
@@ -228,12 +252,12 @@ network: true
 overview: 'Cvent Community is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Certification, Community, Customer Service, Cvent Academy, and Education.
 
 
-  Cvent Community''s developer surface includes training material, support, engineering blog, documentation, getting-started guide, changelog, pricing, and 33 more developer resources.'
+  Cvent Community''s developer surface includes training material, support, engineering blog, documentation, getting-started guide, changelog, pricing, and 37 more developer resources.'
 plans:
 - name: Cvent Community Plans Pricing
   plan_count: 0
   slug: cvent-community-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Cvent Community Rate Limits
@@ -245,9 +269,20 @@ scopes:
   summary_line: 36 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.7
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    base: 34.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.24
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -255,13 +290,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 55.4
-    operational_transparency: 50.0
-  previous_composite: 36.7
+    operational_transparency: 47.6
+  previous_composite: 38.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -271,8 +306,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

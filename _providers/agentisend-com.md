@@ -14,38 +14,41 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.0
-  scored_at: '2026-11-06'
+  score: 66.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 131
   human_in_the_loop: 14
-  name: Agentisend Com Agentic Access
+  name: agentisend-com Agentic Access
   operation_count: 251
   slug: agentisend-com-agentic-access
   summary_line: 251 operations · 131 acting · 14 human-in-the-loop
@@ -133,6 +136,7 @@ apis:
   slug: agentisend-com-logs-api
 - baseURL: https://api.agentisend.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The meta API from agentisend-com — 5 operation(s) for meta.
   name: agentisend-com Meta API
   slug: agentisend-com-meta-api
@@ -196,7 +200,7 @@ apis:
   description: The webhooks API from agentisend-com — 11 operation(s) for webhooks.
   name: agentisend-com Webhooks API
   slug: agentisend-com-webhooks-api
-artifact_total: 45
+artifact_total: 105
 common:
 - group: agent
   href: https://artifacts.apis.io/agentisend-com/agentic-access/agentisend-com-agentic-access.yml
@@ -343,6 +347,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentisend.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agentisend-com/terms/agentisend-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentisend-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentisend-com/privacy/agentisend-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentisend-com-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -360,18 +374,198 @@ created: '2026-10-30'
 description: AgentiSend provides a transactional email API designed specifically for AI agents, enabling them to send both transactional and marketing emails at scale. The platform offers per-key send budgets, approval queues, and a kill switch for account-wide control. It includes a rich set of features such as webhook event types, detailed deliverability analytics, DNS configuration assistance, and a developer-friendly OpenAPI specification. Pricing tiers range from a free tier with 5,000 emails per month to enterprise plans, and comprehensive documentation, pricing, and support pages are publicly available.
 image: https://agentisend.com/brand/lockup-horizontal-light.png
 json_schemas:
+- name: DeleteAccountReply
+  property_count: 5
+  slug: agentisend-com-delete-account-reply
+- name: DeleteDedicated_ipsBy_idReply
+  property_count: 2
+  slug: agentisend-com-delete-dedicated-ips-by-id-reply
+- name: GetAccountReply
+  property_count: 10
+  slug: agentisend-com-get-account-reply
+- name: GetAgent_actionsReply
+  property_count: 4
+  slug: agentisend-com-get-agent-actions-reply
+- name: GetApi_keysReply
+  property_count: 4
+  slug: agentisend-com-get-api-keys-reply
+- name: GetAppsumoLicenseReply
+  property_count: 1
+  slug: agentisend-com-get-appsumo-license-reply
+- name: GetAudiencesBy_audienceIdContactsReply
+  property_count: 4
+  slug: agentisend-com-get-audiences-by-audience-id-contacts-reply
+- name: GetAudit_logReply
+  property_count: 4
+  slug: agentisend-com-get-audit-log-reply
+- name: GetAutomationsBy_idRunsBy_run_idReply
+  property_count: 15
+  slug: agentisend-com-get-automations-by-id-runs-by-run-id-reply
+- name: GetAutomationsBy_idRunsReply
+  property_count: 4
+  slug: agentisend-com-get-automations-by-id-runs-reply
+- name: GetAutomationsReply
+  property_count: 4
+  slug: agentisend-com-get-automations-reply
 - name: GetBillingPlanReply
   property_count: 20
   slug: agentisend-com-get-billing-plan-reply
+- name: GetBroadcastsBy_idReply
+  property_count: 22
+  slug: agentisend-com-get-broadcasts-by-id-reply
+- name: GetBroadcastsReply
+  property_count: 4
+  slug: agentisend-com-get-broadcasts-reply
+- name: GetContactsReply
+  property_count: 4
+  slug: agentisend-com-get-contacts-reply
+- name: GetDedicated_ipsRampReply
+  property_count: 1
+  slug: agentisend-com-get-dedicated-ips-ramp-reply
+- name: GetDedicated_ipsReply
+  property_count: 4
+  slug: agentisend-com-get-dedicated-ips-reply
+- name: GetDedicated_ipsRoute_decisionBy_messageIdReply
+  property_count: 3
+  slug: agentisend-com-get-dedicated-ips-route-decision-by-message-id-reply
 - name: GetDeliverabilityDomainsBy_idReply
   property_count: 12
   slug: agentisend-com-get-deliverability-domains-by-id-reply
+- name: GetDomainsBy_idSetupReply
+  property_count: 10
+  slug: agentisend-com-get-domains-by-id-setup-reply
+- name: GetDomainsReply
+  property_count: 4
+  slug: agentisend-com-get-domains-reply
+- name: GetDomainsSetupBy_tokenReply
+  property_count: 11
+  slug: agentisend-com-get-domains-setup-by-token-reply
+- name: GetEmailsBy_idReply
+  property_count: 25
+  slug: agentisend-com-get-emails-by-id-reply
+- name: GetEmailsReceivingBy_idReply
+  property_count: 24
+  slug: agentisend-com-get-emails-receiving-by-id-reply
+- name: GetEmailsReceivingReply
+  property_count: 4
+  slug: agentisend-com-get-emails-receiving-reply
+- name: GetEmailsReply
+  property_count: 4
+  slug: agentisend-com-get-emails-reply
+- name: GetLimitsKeysReply
+  property_count: 4
+  slug: agentisend-com-get-limits-keys-reply
+- name: GetSegmentsBy_idContactsReply
+  property_count: 4
+  slug: agentisend-com-get-segments-by-id-contacts-reply
 - name: GetTrustStandingReply
   property_count: 12
   slug: agentisend-com-get-trust-standing-reply
 - name: GetUsageReply
   property_count: 11
   slug: agentisend-com-get-usage-reply
+- name: PatchAccountBody
+  property_count: 1
+  slug: agentisend-com-patch-account-body
+- name: PatchAccountOnboardingBody
+  property_count: 8
+  slug: agentisend-com-patch-account-onboarding-body
+- name: PatchApi_keysBy_idBody
+  property_count: 4
+  slug: agentisend-com-patch-api-keys-by-id-body
+- name: PatchApi_keysBy_idReply
+  property_count: 18
+  slug: agentisend-com-patch-api-keys-by-id-reply
+- name: PatchAutomationsBy_idBody
+  property_count: 5
+  slug: agentisend-com-patch-automations-by-id-body
+- name: PatchBroadcastsBy_idBody
+  property_count: 13
+  slug: agentisend-com-patch-broadcasts-by-id-body
+- name: PatchContactsBy_idBody
+  property_count: 7
+  slug: agentisend-com-patch-contacts-by-id-body
+- name: PatchDomainsBy_idBody
+  property_count: 12
+  slug: agentisend-com-patch-domains-by-id-body
+- name: PostAgent_actionsBy_idApproveReply
+  property_count: 3
+  slug: agentisend-com-post-agent-actions-by-id-approve-reply
+- name: PostAgent_actionsBy_idRejectBody
+  property_count: 1
+  slug: agentisend-com-post-agent-actions-by-id-reject-body
+- name: PostAgent_actionsBy_idRejectReply
+  property_count: 10
+  slug: agentisend-com-post-agent-actions-by-id-reject-reply
+- name: PostAgentSign_upBody
+  property_count: 2
+  slug: agentisend-com-post-agent-sign-up-body
+- name: PostAgentSign_upReply
+  property_count: 7
+  slug: agentisend-com-post-agent-sign-up-reply
+- name: PostAgentVerifyBody
+  property_count: 1
+  slug: agentisend-com-post-agent-verify-body
+- name: PostAgentVerifyReply
+  property_count: 3
+  slug: agentisend-com-post-agent-verify-reply
+- name: PostApi_keysBody
+  property_count: 5
+  slug: agentisend-com-post-api-keys-body
+- name: PostApi_keysBy_idRotateReply
+  property_count: 19
+  slug: agentisend-com-post-api-keys-by-id-rotate-reply
+- name: PostApi_keysReply
+  property_count: 19
+  slug: agentisend-com-post-api-keys-reply
+- name: PostAppsumoRedeemBody
+  property_count: 2
+  slug: agentisend-com-post-appsumo-redeem-body
+- name: PostAppsumoRedeemReply
+  property_count: 3
+  slug: agentisend-com-post-appsumo-redeem-reply
+- name: PostAppsumoWebhookReply
+  property_count: 2
+  slug: agentisend-com-post-appsumo-webhook-reply
+- name: PostAutomationsBody
+  property_count: 5
+  slug: agentisend-com-post-automations-body
+- name: PostAutomationsReply
+  property_count: 11
+  slug: agentisend-com-post-automations-reply
+- name: PostBroadcastsBody
+  property_count: 15
+  slug: agentisend-com-post-broadcasts-body
+- name: PostBroadcastsBy_idSendReply
+  property_count: 5
+  slug: agentisend-com-post-broadcasts-by-id-send-reply
+- name: PostBroadcastsReply
+  property_count: 25
+  slug: agentisend-com-post-broadcasts-reply
+- name: PostContactsBody
+  property_count: 10
+  slug: agentisend-com-post-contacts-body
+- name: PostContactsReply
+  property_count: 12
+  slug: agentisend-com-post-contacts-reply
+- name: PostDedicated_ipsBody
+  property_count: 2
+  slug: agentisend-com-post-dedicated-ips-body
+- name: PostDedicated_ipsReply
+  property_count: 7
+  slug: agentisend-com-post-dedicated-ips-reply
+- name: PostDomainsBody
+  property_count: 14
+  slug: agentisend-com-post-domains-body
+- name: PostDomainsReply
+  property_count: 23
+  slug: agentisend-com-post-domains-reply
+- name: PostEmailsBatchBody
+  property_count: 0
+  slug: agentisend-com-post-emails-batch-body
+- name: PostEmailsBody
+  property_count: 21
+  slug: agentisend-com-post-emails-body
 - name: PostTemplatesBy_idPublishReply
   property_count: 4
   slug: agentisend-com-post-templates-by-id-publish-reply
@@ -388,21 +582,21 @@ modified: '2026-10-30'
 name: agentisend-com
 nav: Providers
 network: true
-overview: 'agentisend-com publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Agent Actions API, Agents API, and 26 more. Tagged areas include Email, Transactional Email, AI Agents, and Software-as-a-Service.
+overview: 'agentisend-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Accounts API, Agent Actions API, Agents API, and 26 more. Tagged areas include Email, Transactional Email, AI Agents, and Software-as-a-Service.
 
 
   The agentisend-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  agentisend-com''s developer surface includes sandbox, changelog, getting-started guide, documentation, API reference, support, engineering blog, and 25 more developer resources.'
+  agentisend-com''s developer surface includes sandbox, changelog, getting-started guide, documentation, API reference, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Agentisend Com Plans Pricing
+- name: agentisend-com Plans Pricing
   plan_count: 0
   slug: agentisend-com-plans-pricing
-random_paper: 6
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Agentisend Com Rate Limits
+  name: agentisend-com Rate Limits
   slug: agentisend-com-rate-limits
 rules:
 - authorship: generated
@@ -418,29 +612,52 @@ rules:
     warn: 2
   slug: agentisend-com-rules
 scopes:
-- name: Agentisend Com Scopes
+- name: agentisend-com Scopes
   scope_count: 0
   slug: agentisend-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.4
+  band: strong
+  composite: 64.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 55.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.78
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.9
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 66.3
-    developer_ergonomics: 35.1
-    discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 54.3
+    contract_quality: 80.9
+    developer_ergonomics: 61.3
+    discoverability: 75.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -456,26 +673,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 61.1
 screenshot: https://apis.io/screenshots/agentisend-com/agentisend-com-2026-11-03T120401.png
 security:
 - kind: authentication
-  name: Agentisend Com Authentication
+  name: agentisend-com Authentication
   slug: agentisend-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentisend Com Domain Security
+  name: agentisend-com Domain Security
   slug: agentisend-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentisend Com Vulnerability Disclosure
+  name: agentisend-com Vulnerability Disclosure
   slug: agentisend-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

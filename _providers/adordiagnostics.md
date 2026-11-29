@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A live, unauthenticated Model Context Protocol endpoint served from the www.adordx.com host and advertised in the company's own llms.txt. It is provided by the Wix site platform rather than authored b
@@ -108,6 +112,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://equityzen.com/company/adordiagnostics
+- group: commercial
+  href: https://artifacts.apis.io/adordiagnostics/terms/adordiagnostics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adordiagnostics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adordiagnostics/privacy/adordiagnostics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adordiagnostics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adordiagnostics/eligibility/adordiagnostics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adordiagnostics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adordiagnostics/ai-preferences/adordiagnostics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adordiagnostics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adordiagnostics/data-license/adordiagnostics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adordiagnostics-data-license.yml
 created: '2026-09-07'
 description: 'ADOR Diagnostics is an in-vitro diagnostics (IVD) company developing syndromic multiplex molecular diagnostics for infectious disease, headquartered in Guidonia Montecelio, Italy with operations in Israel and Cyprus. Its NATlab platform pairs a bench-top modular analyser with a disposable all-included microfluidic cartridge to run fully automated sample-to-answer testing of crude clinical specimens in roughly 30-60 minutes, detecting up to 100 multiplexed targets per sample. The assay chemistry is a patented isothermal rolling circle amplification (RCA) protocol read by a proprietary carbon array sensor embedded in the cartridge, rather than PCR, and the system is aimed at small and mid-sized laboratories, doctor offices, point-of-care and near-bed testing, rural labs and mobile care units. The company markets an optional connectivity feature linking NATlab units across sites for geographic mapping of results and outbreak detection, but publishes no technical documentation
   for it. ADOR is a diagnostics instrument and assay manufacturer, not a software vendor: it operates no developer program, publishes no public API, SDK or machine-readable API contract, and the only machine-readable surfaces on its own host are an llms.txt and the Wix-platform site MCP endpoint that llms.txt advertises.'
@@ -124,17 +153,28 @@ network: true
 overview: 'ADOR Diagnostics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Medical Devices, In Vitro Diagnostics, and Molecular Diagnostics.
 
 
-  ADOR Diagnostics'' developer surface includes authentication, engineering blog, and 12 more developer resources.'
+  ADOR Diagnostics'' developer surface includes authentication, engineering blog, and 17 more developer resources.'
 plans:
-- name: Adordiagnostics Plans Pricing
+- name: ADOR Diagnostics Plans Pricing
   plan_count: 0
   slug: adordiagnostics-plans-pricing
-random_paper: 14
+random_paper: 12
 score:
   band: emerging
-  composite: 16.2
+  composite: 17.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.69
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -142,7 +182,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -153,7 +193,7 @@ score:
     countries:
     - italy
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 16.2
+  previous_composite: 17.7
   provenance:
     conformance: derived
     mcp: platform-generated
@@ -162,9 +202,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/adordiagnostics/adordiagnostics-2026-10-11T092834.png
 security:
 - kind: authentication
-  name: Adordiagnostics Authentication
+  name: ADOR Diagnostics Authentication
   slug: adordiagnostics-authentication
   summary_line: none/bearer-token · 2 schemes
 - kind: domain-security
-  name: Adordiagnostics Domain Security
+  name: ADOR Diagnostics Domain Security
   slug: adordiagnostics-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: adordiagnostics

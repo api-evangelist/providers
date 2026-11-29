@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -159,13 +163,13 @@ apis:
   description: Environmental, Social, and Governance data and scores
   name: Refinitiv Eikon ESG API
   slug: refinitiv-eikon-esg-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: On-demand and managed data extractions
   name: Refinitiv Eikon Extractions API
   slug: refinitiv-eikon-extractions-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: Extracted file management and download
   name: Refinitiv Eikon Files API
   slug: refinitiv-eikon-files-api
@@ -174,13 +178,13 @@ apis:
   description: Historical price data including interday and intraday summaries
   name: Refinitiv Eikon Historical Pricing API
   slug: refinitiv-eikon-historical-pricing-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: Management of instrument lists for extractions
   name: Refinitiv Eikon Instrument Lists API
   slug: refinitiv-eikon-instrument-lists-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: Extraction job management and status monitoring
   name: Refinitiv Eikon Jobs API
   slug: refinitiv-eikon-jobs-api
@@ -189,18 +193,18 @@ apis:
   description: Financial news headlines and stories from Reuters and other sources
   name: Refinitiv Eikon News API
   slug: refinitiv-eikon-news-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: Immediate tick data extraction requests
   name: Refinitiv Eikon On-Demand Extractions API
   slug: refinitiv-eikon-on-demand-extractions-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: Configuration of extraction report templates
   name: Refinitiv Eikon Report Templates API
   slug: refinitiv-eikon-report-templates-api
-- baseURL: https://api.refinitiv.com
-  baseurl_source: declared
+- baseURL: https://selectapi.datascope.refinitiv.com/RestApi/v1
+  baseurl_source: contract
   description: Scheduled extraction management
   name: Refinitiv Eikon Schedules API
   slug: refinitiv-eikon-schedules-api
@@ -532,6 +536,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/refinitiv-eikon-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/refinitiv-eikon/terms/refinitiv-eikon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/refinitiv-eikon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/refinitiv-eikon/privacy/refinitiv-eikon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/refinitiv-eikon-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/refinitiv-eikon/deprecation/refinitiv-eikon-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/refinitiv-eikon-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/refinitiv-eikon/eligibility/refinitiv-eikon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/refinitiv-eikon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/refinitiv-eikon/ai-preferences/refinitiv-eikon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/refinitiv-eikon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/refinitiv-eikon/data-license/refinitiv-eikon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/refinitiv-eikon-data-license.yml
 created: '2024-01-01'
 description: Refinitiv Eikon provides financial professionals with access to real-time market data, news, analytics, and trading capabilities. The Eikon Data API allows programmatic access to financial data including prices, fundamentals, reference data, and time series. Eikon was withdrawn from the LSEG product line on June 30, 2025, and has been succeeded by LSEG Workspace.
 examples:
@@ -649,18 +683,18 @@ modified: '2026-05-29'
 name: Refinitiv Eikon
 nav: Providers
 network: true
-overview: 'Refinitiv Eikon publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including LSEG WebSocket API, Authentication API, ESG API, and 44 more. Tagged areas include Analytics, Financial Data, Financial News, Market Data, and Real-Time Data.
+overview: 'Refinitiv Eikon publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including LSEG WebSocket API, Authentication API, ESG API, and 44 more. Tagged areas include Analytics, Financial Data, Financial News, Market Data, and Real-Time Data.
 
 
   The Refinitiv Eikon catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Refinitiv Eikon''s developer surface includes authentication, developer portal, getting-started guide, documentation, signup flow, engineering blog, support, and 36 more developer resources.'
+  Refinitiv Eikon''s developer surface includes authentication, developer portal, getting-started guide, documentation, signup flow, engineering blog, support, and 42 more developer resources.'
 plans:
 - name: Refinitiv Eikon Plans Pricing
   plan_count: 1
   slug: refinitiv-eikon-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Refinitiv Eikon Rate Limits
@@ -703,23 +737,46 @@ rules:
   slug: refinitiv-eikon-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.73
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 66.5
+    contract_quality: 68.2
     developer_ergonomics: 58.3
     discoverability: 71.4
-    operational_transparency: 39.5
-  previous_composite: 48.3
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     contracts:
@@ -732,9 +789,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

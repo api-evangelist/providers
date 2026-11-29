@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 1
-  name: Domainlab App Agentic Access
+  name: Domain Lab Agentic Access
   operation_count: 25
   slug: domainlab-app-agentic-access
   summary_line: 25 operations · 8 acting · 1 human-in-the-loop
@@ -99,7 +103,7 @@ apis:
   description: The Registrar Connections API from Domain Lab — 2 operation(s) for registrar connections.
   name: Domain Lab Registrar Connections API
   slug: domainlab-app-registrar-connections-api
-artifact_total: 25
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Domainlab App Webhooks
@@ -243,6 +247,14 @@ common:
   url: https://domainlab.app/
 created: '2026-11-05'
 description: Domain Lab provides AI‑powered domain, DNS and SSL monitoring with smart alerts. It tracks changes to domains, records, certificates and explains events in plain English, offering automated integrations with tools like Claude, ChatGPT, n8n, Lindy and Zapier.
+finops:
+- has_sources: true
+  method: derived
+  name: Domain Lab Finops
+  primary_unit: ''
+  service_category: ''
+  slug: domainlab-app-finops
+  template: true
 json_schemas:
 - name: Alert
   property_count: 9
@@ -272,7 +284,7 @@ modified: '2026-11-05'
 name: Domain Lab
 nav: Providers
 network: true
-overview: 'Domain Lab publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alerts API, Domain Status API, and 7 more. Tagged areas include Domain Monitoring, DNS Monitoring, SSL Monitoring, AI Alerts, and Automation Integration.
+overview: 'Domain Lab publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Alerts API, Domain Status API, and 7 more. Tagged areas include Domain Monitoring, DNS Monitoring, SSL Monitoring, AI Alerts, and Automation Integration.
 
 
   The Domain Lab catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -280,10 +292,10 @@ overview: 'Domain Lab publishes 10 API contracts indexed on the [APIs.io](https:
 
   Domain Lab''s developer surface includes authentication, support, pricing, getting-started guide, API reference, and 24 more developer resources.'
 plans:
-- name: Domainlab App Plans Pricing
+- name: Domain Lab Plans Pricing
   plan_count: 3
   slug: domainlab-app-plans-pricing
-random_paper: 5
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -299,21 +311,46 @@ rules:
   slug: domainlab-app-rules
 score:
   band: developing
-  composite: 51.2
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 69.9
+    contract_quality: 75.0
     developer_ergonomics: 37.5
-    discoverability: 62.5
-    operational_transparency: 18.4
+    discoverability: 80.4
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -330,23 +367,23 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Domainlab App Authentication
+  name: Domain Lab Authentication
   slug: domainlab-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Domainlab App Domain Security
+  name: Domain Lab Domain Security
   slug: domainlab-app-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Domainlab App Vulnerability Disclosure
+  name: Domain Lab Vulnerability Disclosure
   slug: domainlab-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

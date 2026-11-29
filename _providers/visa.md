@@ -22,34 +22,38 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bound
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.4
-  scored_at: '2026-11-06'
+  score: 56.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 86
-  human_in_the_loop: 9
+- acting_count: 85
+  human_in_the_loop: 6
   name: Visa Agentic Access
   operation_count: 129
   slug: visa-agentic-access
-  summary_line: 129 operations · 86 acting · 9 human-in-the-loop
+  summary_line: 129 operations · 85 acting · 6 human-in-the-loop
 api_count: 22
 apis:
 - description: The Visa Government Insights Hub is a platform that provides government agencies with valuable information and resources to help them make informed decisions and improve their operations. Through data
@@ -164,241 +168,712 @@ apis:
   baseurl_source: spec
   description: 'The Account Management web services are used to manage payment controls for existing card accounts and to request virtual accounts while setting controls. The endpoints allow the user to retrieve the '
   name: Visa Account Management service API
+  phrasing_intents:
+  - id: GetSecurityCode
+    intent: Get a card's CVV2 security code
+    question: Can I get the CVV2 for a card account?
+  - id: GetRequisitionDetails
+    intent: Get details of a virtual card requisition
+    question: What are the details of a virtual card requisition I submitted?
+  - id: GetPaymentControls
+    intent: Get a card's authorization rules (v2)
+    question: What authorization rules apply to a card account?
+  - id: ManagePaymentControls
+    intent: Manage a card account's authorization controls
+    question: How do I allow or block a card account from paying a vendor?
+  - id: GetAccountStatus
+    intent: Check the status of a card account request
+    question: Has the card account I requested been issued yet?
+  - id: GetFundingAccountDetails
+    intent: Get a funding account's details
+    question: What are the details of a funding account?
+  - id: RequestVirtualAccount
+    intent: Request a virtual card
+    question: How do I request a virtual card for an employee?
+  - id: VirtualCardRequisition
+    intent: Requisition a virtual card for an employee
+    question: Can I requisition a virtual card for an employee?
+  phrasing_ops: 12
   slug: visa-account-management-service-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Retrieve notification history for accounts and manage customer profiles for alert delivery.
   name: Visa Alert History API
+  phrasing_intents:
+  - id: getAlertHistory
+    intent: Get VTC alert history for an account
+    question: What transaction alerts has a cardholder received under Transaction Controls?
+  phrasing_ops: 1
   slug: visa-alert-history-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Manage cardholder alert delivery preferences including mobile numbers, email addresses, and device identifiers for notification delivery.
   name: Visa Alerts Preference Management API
+  phrasing_intents:
+  - id: manageAlertsPreference
+    intent: Set alert delivery preferences
+    question: How do I get transaction alerts sent to my phone or email?
+  phrasing_ops: 1
   slug: visa-alerts-preference-management-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Search for Visa and Plus ATM locations by geographic coordinates, address, or other criteria to help cardholders find nearby cash access points.
   name: Visa ATM Locator API
+  phrasing_intents:
+  - id: findNearbyAtmTotals
+    intent: Count nearby ATMs by filter
+    question: How many ATMs are near me, broken down by filter?
+  - id: findNearbyAtms
+    intent: Find nearby ATMs with details
+    question: Which ATMs are near my location, and what features do they have?
+  - id: findGeocodes
+    intent: Geocode an address to coordinates
+    question: How do I turn an address into latitude and longitude?
+  phrasing_ops: 3
   slug: visa-atm-locator-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Data API will provide the APIs to expose the commercial data (i.e. card financial, invoice data) and authorization data through RESTful Services. The idea is to create an Enterprise Service with Restf
   name: Visa Authorization Data API
+  phrasing_intents:
+  - id: getAuthDataUsingPOST
+    intent: Get authorization data for transactions
+    question: How do I pull authorization data for transactions within a date range?
+  phrasing_ops: 1
   slug: visa-authorization-data-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Initiate, track, and manage large-value cross-border B2B payment transactions with direct settlement capabilities.
   name: Visa B2B Connect API
+  phrasing_intents:
+  - id: initiatePayment
+    intent: Initiate a cross-border B2B payment
+    question: How do I send a large cross-border payment between two financial institutions?
+  - id: getPaymentStatus
+    intent: Check a B2B payment's status
+    question: Has my cross-border payment been settled yet?
+  - id: acknowledgePayment
+    intent: Acknowledge a received B2B payment
+    question: How does the beneficiary confirm receipt of a B2B payment?
+  phrasing_ops: 3
   slug: visa-b2b-connect-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Transfer Account/Token Range File
   name: Visa BIN File Transfer API
+  phrasing_intents:
+  - id: BinFileTransfer-POST
+    intent: Download the BIN account and token range file
+    question: How do I get the BIN account and token range file as a CSV?
+  phrasing_ops: 1
   slug: visa-bin-file-transfer-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Get Bin Files Metadata including number of files, file names, sizes, checksum, creation date.
   name: Visa BIN Files Metadata API
+  phrasing_intents:
+  - id: BinFilesMetadataLookupUsingPOST
+    intent: Get BIN file metadata
+    question: How many BIN files were delivered and what are their sizes and checksums?
+  phrasing_ops: 1
   slug: visa-bin-files-metadata-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Commercial Data API will provide the APIs to expose the commercial data i.e. card financial and invoice data through RESTful Services. The idea is to create an Enterprise Service with Restful architec
   name: Visa Business Data Corporate Setup API
+  phrasing_intents:
+  - id: GetStarterData
+    intent: Get starter commercial data
+    question: Can I pull starter-level commercial data for a card issuer?
+  phrasing_ops: 1
   slug: visa-business-data-corporate-setup-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Commercial Data API will provide the APIs to expose the commercial data i.e. card financial and invoice data through RESTful Services. The idea is to create an Enterprise Service with Restful architec
   name: Visa Business Data Transactions API
+  phrasing_intents:
+  - id: getTransactionDataDetail
+    intent: Get card transaction data
+    question: How do I get the transaction data for a card account?
+  - id: fetchTransactionData
+    intent: Get transaction and enhanced data
+    question: How do I pull transaction data with enhanced fields for a company?
+  phrasing_ops: 2
   slug: visa-business-data-transactions-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Buyer Service provides self-service capabilities that simplify and reduce the implementation process for new VPA buyers (and other downstream systems). Buyers can be created from scratch or from a
   name: Visa Buyer Management Service API
+  phrasing_intents:
+  - id: GetBuyerTemplateV2
+    intent: Get a VPA buyer template (v2)
+    question: What does a VPA buyer template contain, including defaults, in the v2 API?
+  - id: GetBuyerDetails
+    intent: Get a VPA buyer profile (v1)
+    question: What does the v1 API return for a VPA buyer's profile?
+  - id: CreateBuyerTemplate
+    intent: Create a VPA buyer template
+    question: How do I create a new buyer template for VPA buyers?
+  - id: UpdateBuyerTemplate
+    intent: Update a VPA buyer template
+    question: How do I change an existing buyer template?
+  - id: UpdateBuyer
+    intent: Update a B2B virtual account buyer
+    question: How do I update an existing B2B virtual account buyer's profile?
+  - id: CreateBuyer
+    intent: Create a B2B virtual account buyer
+    question: How do I onboard a new buyer for B2B virtual accounts?
+  - id: GetBuyerDetailsV2
+    intent: Get a B2B virtual account buyer's profile
+    question: Can I see everything configured on an existing buyer's profile?
+  - id: GetBuyerTemplate
+    intent: Get a buyer template
+    question: How do I view the template used to create a buyer?
+  phrasing_ops: 8
   slug: visa-buyer-management-service-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Retrieve information about where a cardholder's Visa payment credentials are stored on file with participating merchants.
   name: Visa Card on File Data Inquiry API
+  phrasing_intents:
+  - id: inquireCardOnFileData
+    intent: List merchants with a card on file
+    question: Which merchants have my card stored on file?
+  phrasing_ops: 1
   slug: visa-card-on-file-data-inquiry-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Click to Pay Checkout API enables merchants to initiate and complete checkout transactions using stored Visa credentials, providing consumers with a seamless and secure payment experience.
   name: Visa CTP Checkout API
+  phrasing_intents:
+  - id: initiateCheckout
+    intent: Start a Click to Pay checkout
+    question: How do I start a Click to Pay checkout for a shopper?
+  - id: getCheckoutStatus
+    intent: Check a Click to Pay checkout session
+    question: Has the shopper finished the Click to Pay checkout I started?
+  phrasing_ops: 2
   slug: visa-ctp-checkout-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Consumer Management API allows SRC Initiators to manage consumer profiles, including enrollment, identity verification, and credential management within the Click to Pay ecosystem.
   name: Visa CTP Consumer Management API
+  phrasing_intents:
+  - id: enrollConsumer
+    intent: Enroll a consumer in Click to Pay
+    question: How do I enroll a new shopper in Click to Pay?
+  - id: addConsumerCredential
+    intent: Add a card to a consumer's profile
+    question: How do I add a card to a shopper's Click to Pay profile?
+  phrasing_ops: 2
   slug: visa-ctp-consumer-management-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Register consumer accounts and manage payment rules and thresholds that define which transaction types to block or alert on.
   name: Visa Customer Rules API
+  phrasing_intents:
+  - id: createCustomerRules
+    intent: Register a cardholder's transaction controls
+    question: How do I register a cardholder for transaction controls?
+  - id: getCustomerRules
+    intent: Get a cardholder's transaction controls
+    question: What transaction controls are set up for this cardholder?
+  - id: updateCustomerRules
+    intent: Update a cardholder's transaction controls
+    question: How do I change the spending rules on a cardholder's account?
+  - id: deleteCustomerRules
+    intent: Remove a cardholder's transaction controls
+    question: How do I unregister a cardholder from transaction controls?
+  phrasing_ops: 4
   slug: visa-customer-rules-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Retrieve tokenized data signals and insights from Visa's payment network for use in personalization, risk assessment, and business analytics.
   name: Visa Data Tokens API
+  phrasing_intents:
+  - id: requestDataToken
+    intent: Request a data token with insights
+    question: How do I get a data token for a cardholder's spending signals?
+  - id: getDataToken
+    intent: Retrieve a data token's insights
+    question: How do I read the insights in a data token I already requested?
+  phrasing_ops: 2
   slug: visa-data-tokens-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Foreign Exchange Rates API provides an easy access to the Visas currency conversion rate for a given currency pair.
   name: Visa Foreign Exchange Rates API
+  phrasing_intents:
+  - id: ForeignExchangeRates
+    intent: Get conversion rates for a currency pair
+    question: What is the Visa conversion rate for USD to EUR today?
+  - id: postForexratesV1Foreignexchangerates
+    intent: Calculate a destination amount from a source amount
+    question: How many Japanese yen will I get for 100 US dollars?
+  phrasing_ops: 2
   slug: visa-foreign-exchange-rates-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Access a complete list of all of the Visa BINs and their associated BIN Attributes
   name: Visa Full BIN List API
+  phrasing_intents:
+  - id: BinRangeDetailsUsingPOSTV2
+    intent: Look up BIN attributes (v2)
+    question: What issuer country and currency does a BIN range belong to?
+  - id: BinRangeDetailsUsingPOSTV1
+    intent: Look up BIN attributes (v1)
+    question: Which v1 endpoint returns BIN issuer country and currency?
+  phrasing_ops: 2
   slug: visa-full-bin-list-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Push and pull funds to and from Visa accounts for real-time money movement use cases including person-to-person transfers, business disbursements, and account funding transactions.
   name: Visa Funds Transfer API
+  phrasing_intents:
+  - id: pushFunds
+    intent: Push funds to a recipient's Visa account
+    question: How do I send money to someone's Visa card in real time?
+  - id: pullFunds
+    intent: Pull funds from a sender's Visa account
+    question: How do I collect money from a sender's Visa card?
+  - id: multiPushFunds
+    intent: Push funds to many recipients at once
+    question: Can I disburse money to a large number of recipients in one request?
+  - id: multiPullFunds
+    intent: Pull funds from many sender accounts at once
+    question: Can I collect money from many sender accounts in a single request?
+  - id: reverseFunds
+    intent: Reverse a funds transfer
+    question: How do I reverse a payment that went wrong?
+  phrasing_ops: 5
   slug: visa-funds-transfer-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Funds Transfer Attributes Inquiry API is often used with a funds transfer to/from a Visa payment account to determine key characteristics of a recipient card before initiating the transfer like co
   name: Visa Funds Transfer Attributes Inquiry API
+  phrasing_intents:
+  - id: FundsTransferInquiry
+    intent: Check a card's attributes before a funds transfer
+    question: Can I check a recipient card's country, card type and block status before sending money?
+  - id: postPaaiFundstransferattinqV2CardattributesFundstransferinquiry
+    intent: Check a card's attributes (v2)
+    question: Can I get a card's attributes for a funds transfer using the v2 endpoint?
+  - id: fundsTransferInquiry
+    intent: Check a card's attributes (v1)
+    question: Can I check a card's attributes using the v1 funds transfer inquiry?
+  phrasing_ops: 3
   slug: visa-funds-transfer-attributes-inquiry-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: In-App Provisioning for Apple Pay
   name: Visa In-App Provisioning for Apple Pay API
+  phrasing_intents:
+  - id: provisionForApplePayUsingPOST
+    intent: Provision a Visa card for Apple Pay
+    question: How do I add a Visa card to Apple Pay using a vCard ID?
+  phrasing_ops: 1
   slug: visa-in-app-provisioning-for-apple-pay-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: In-App Provisioning for Google Pay
   name: Visa In-App Provisioning for Google Pay API
+  phrasing_intents:
+  - id: provisionForGooglePayUsingPOST
+    intent: Provision a Visa card for Google Pay
+    question: How do I add a Visa card to Google Pay from my app?
+  phrasing_ops: 1
   slug: visa-in-app-provisioning-for-google-pay-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: In-App Provisioning for Samsung Pay
   name: Visa In-App Provisioning for Samsung Pay API
+  phrasing_intents:
+  - id: provisionForSamsungPayUsingPOST
+    intent: Provision a Visa card for Samsung Pay
+    question: How do I add a Visa card to Samsung Pay through my app?
+  phrasing_ops: 1
   slug: visa-in-app-provisioning-for-samsung-pay-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: API that enables issuers to source acquirer BIN data directly from Visa
   name: Visa Issuer API
+  phrasing_intents:
+  - id: VBASSFilesMetadataLookupUsingPOST
+    intent: Get VBASS file metadata
+    question: How many files are available in VBASS and when were they created?
+  - id: VBASSFileTransfer-POST
+    intent: Download a VBASS file
+    question: How do I download the VBASS file?
+  phrasing_ops: 2
   slug: visa-issuer-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Issuers can place stop advices in VAU to block specific merchants from receiving an automatic VAU credential update (e.g., following reported fraud) while still allowing their cardholder to transact w
   name: Visa Issuer Stop Advice API
+  phrasing_intents:
+  - id: stopAdviceUsingPOST
+    intent: Place a stop advice on VAU
+    question: How do I stop VAU from updating a cardholder's credentials for a merchant?
+  phrasing_ops: 1
   slug: visa-issuer-stop-advice-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Search for merchants by name and location to retrieve Visa merchant identifiers and related details.
   name: Visa Merchant Search API
+  phrasing_intents:
+  - id: searchMerchants
+    intent: Search merchants by name and location
+    question: How do I find a merchant by name and location?
+  phrasing_ops: 1
   slug: visa-merchant-search-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Discover nearby Visa-accepting merchants based on geographic coordinates or address information.
   name: Visa Nearby Merchants API
+  phrasing_intents:
+  - id: findNearbyMerchants
+    intent: Find merchants near a location
+    question: Which Visa-accepting stores are near a given latitude and longitude?
+  phrasing_ops: 1
   slug: visa-nearby-merchants-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Retrieve offer data available to the caller, filtered by various offer attributes such as merchant, category, location, and date range.
   name: Visa Offers Data API
+  phrasing_intents:
+  - id: getAllOffers
+    intent: List all merchant offers
+    question: What offers are available across all merchants?
+  - id: getOfferById
+    intent: Get a merchant offer by ID
+    question: How do I look up one offer by its ID?
+  - id: getOffersByFilter
+    intent: Find offers by business segment or card type
+    question: Which offers target a particular business segment?
+  phrasing_ops: 3
   slug: visa-offers-data-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Payment Account Validation API allows applications to run validations of the payment account before processing a transaction ensuring greater probability of success and allowing for a more seamles
   name: Visa Payment Account Validation API
+  phrasing_intents:
+  - id: CardValidation
+    intent: Validate a card account
+    question: Is this card number valid and in good standing?
+  phrasing_ops: 1
   slug: visa-payment-account-validation-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Payment web service is used for processing payments and sending payment remittance information to the appropriate suppliers.
   name: Visa Payment Service API
+  phrasing_intents:
+  - id: GetPaymentDetailURL
+    intent: Get the payment detail URL for a payment
+    question: How do I get the URL to view the details of a payment I sent?
+  - id: GetPaymentDetails
+    intent: Get details of a payment
+    question: What are the details of a payment I sent?
+  - id: ResendPayment
+    intent: Resend a payment instruction
+    question: How do I resend a payment instruction to a supplier?
+  - id: postPopV1RecipesProcessPayment
+    intent: Process a payment through a recipe
+    question: Can I process a payment using a recipe?
+  - id: CancelPayment
+    intent: Cancel a payment
+    question: How do I cancel a payment that hasn't been paid yet?
+  - id: ProcessPayments
+    intent: Process a batch of payments
+    question: How do I send several payments in one request?
+  phrasing_ops: 6
   slug: visa-payment-service-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: 'PushNotification is a generic data channel to send Commercial Data to the end user over VDP. This API has capability to send Authorization data sets, Enhanced Data , Transaction data and Starter Data '
   name: Visa Push Authorization Data API
+  phrasing_intents:
+  - id: sendAuthDataUsingPOST
+    intent: Push an authorization response to the cardholder
+    question: How does a cardholder get an authorization result pushed to their device?
+  phrasing_ops: 1
   slug: visa-push-authorization-data-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Retrieve reference data values used for offer filtering criteria including merchant categories, countries, and offer types.
   name: Visa Reference Data API
+  phrasing_intents:
+  - id: getCategories
+    intent: List offer categories
+    question: What offer categories are available for filtering offers?
+  - id: getCountries
+    intent: List countries with offers
+    question: In which countries are merchant offers available?
+  - id: getMerchants
+    intent: List merchants with offers
+    question: Which merchants have offers in the VMORC system?
+  phrasing_ops: 3
   slug: visa-reference-data-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Self Registration web services are used to register the new users.
   name: Visa Registered User Details Service API
+  phrasing_intents:
+  - id: RegisteredUserDetails
+    intent: Get registered user details
+    question: How do I pull the registered user details for a client?
+  phrasing_ops: 1
   slug: visa-registered-user-details-service-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Lookup BIN Attributes for a single Payment Account or BIN
   name: Visa Single BIN Lookup API
+  phrasing_intents:
+  - id: PANTOKENLookupUsingPOSTV1
+    intent: Look up a PAN or token
+    question: Can I get the issuer and currency for a card number?
+  - id: PANTOKENLookupUsingPOSTV2
+    intent: Look up a single card's BIN attributes
+    question: What issuer country and product ID does a card number belong to?
+  phrasing_ops: 2
   slug: visa-single-bin-lookup-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: 'The Proxy web service is used for managing a pool of Single-Use Accounts (SUAs) linked to a proxy. With this web service, you can create proxy pool(s) for a buyer, update details of the proxy, delete '
   name: Visa Single Use Account Pool Maintenance Service API
+  phrasing_intents:
+  - id: UpdateProxyPool
+    intent: Update a proxy pool
+    question: How do I change the credit limit on a proxy pool?
+  - id: GetProxyPool
+    intent: Get a proxy pool's details
+    question: How many single-use accounts are still available in my proxy pool?
+  - id: ManageProxy
+    intent: Create or update a single-use account proxy
+    question: How do I add a single-use account to a proxy pool?
+  - id: SUAGetAccountStatus
+    intent: Check a single-use account's status
+    question: Has the single-use account been created yet?
+  - id: DeleteProxyPool
+    intent: Delete a proxy pool
+    question: How do I remove a proxy pool I no longer use?
+  - id: CreateProxyPool
+    intent: Create a proxy pool
+    question: How do I create a new pool of single-use accounts?
+  phrasing_ops: 6
   slug: visa-single-use-account-pool-maintenance-service-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The Supplier web service is used for creating and maintaining a supplier.
   name: Visa Supplier Service API
+  phrasing_intents:
+  - id: DisableSupplier
+    intent: Disable a supplier
+    question: How do I deactivate a supplier so they can no longer receive payments?
+  - id: ManageSupplierAccount
+    intent: Enable or disable a supplier's card account
+    question: How do I turn off a supplier's card account without deleting the supplier?
+  - id: GetSupplierDetails
+    intent: Get supplier details (v2)
+    question: How do I look up a supplier's details with the v2 API?
+  - id: postVpaV1SupplierGetSupplierDetails
+    intent: Get supplier details (v1)
+    question: What does the older v1 API return for a supplier's details?
+  - id: UpdateSupplier
+    intent: Update a supplier
+    question: How do I change a supplier's name, address or currency?
+  - id: CreateSupplier
+    intent: Create a supplier
+    question: How do I add a new supplier to Visa Payables Automation?
+  phrasing_ops: 6
   slug: visa-supplier-service-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Termination Inquiry API allows Acquirers to identify Merchants and Agents terminated by other Acquirers and pull the termination details directly from the Terminated Listing Database.
   name: Visa Termination Inquiry APIs API
+  phrasing_intents:
+  - id: RetroActiveAlertOfTerminatedMerchantsOrAgent
+    intent: Get retroactive alerts for terminated merchants
+    question: Can I get a retroactive alert for merchants terminated by other acquirers?
+  - id: SearchTerminatedMerchantsOrAgent
+    intent: Search terminated merchants or agents
+    question: Which merchants or agents were terminated by other acquirers?
+  phrasing_ops: 2
   slug: visa-termination-inquiry-apis-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Enrich transaction data with additional merchant information including street addresses, URLs, logos, and contact details.
   name: Visa Transaction Enrichment API
+  phrasing_intents:
+  - id: enrichTransaction
+    intent: Enrich a transaction with merchant details
+    question: How do I get the street address and website of the merchant on a transaction?
+  phrasing_ops: 1
   slug: visa-transaction-enrichment-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Universal Card Enrollment
   name: Visa Universal Card Enrollment API
+  phrasing_intents:
+  - id: CreateCustomer
+    intent: Create a customer for card enrollment
+    question: How do I create a customer record before enrolling a card?
+  - id: GetCustomer
+    intent: Get a customer's enrollment record
+    question: What details are stored for a customer enrolled for card enrollment?
+  - id: UpdateCustomer
+    intent: Update a customer's enrollment record
+    question: Can I change a customer's address or phone number after enrollment?
+  - id: DeleteCustomer
+    intent: Delete a customer's enrollment record
+    question: Can I remove a customer's enrollment record entirely?
+  - id: RetrieveCard
+    intent: Get a virtual card
+    question: How do I check the status of a virtual card?
+  - id: DeleteCard
+    intent: Remove an enrolled card
+    question: Can I remove a card from a customer's enrollment?
+  - id: EnrollCardForCustomer
+    intent: Enroll a card for a customer
+    question: How do I enroll a card for a customer who already has a customer record?
+  - id: EnrollCardOnBehalfOfPartner
+    intent: Enroll a card on behalf of a partner
+    question: Can a partner enroll a card on behalf of a customer?
+  phrasing_ops: 8
   slug: visa-universal-card-enrollment-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: URL Generation API
   name: Visa URL Generation API
+  phrasing_intents:
+  - id: postInappProvisionAppclipUrl
+    intent: Generate a VDE Lite app clip URL
+    question: How do I create an app clip URL for a cardholder to provision into Apple Pay?
+  phrasing_ops: 1
   slug: visa-url-generation-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: The API is used to onboard and register companies, users and cards in Commercial Space
   name: Visa VCS Enrollment API
+  phrasing_intents:
+  - id: putVocsV1Register
+    intent: Register cards and users with an existing company
+    question: How do I add a card to a company that already has a VCS account?
+  - id: postVocsV1Register
+    intent: Enroll a new company and its primary card
+    question: How do I enroll a brand-new company with its primary card?
+  - id: getCPRWebGetUserStatus
+    intent: Check a user's registration status
+    question: Has a user been registered for a service yet?
+  phrasing_ops: 3
   slug: visa-vcs-enrollment-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Visa Account Updater Acquirer API
   name: Visa Account Updater Acquirer API
+  phrasing_intents:
+  - id: inquiryUsingPOST
+    intent: Inquire new PANs for old card numbers
+    question: How do I get the new card numbers for a list of old PANs?
+  phrasing_ops: 1
   slug: visa-visa-account-updater-acquirer-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Visa Account Updater Merchant API for merchant enrollment and search.
   name: Visa Account Updater Merchant API
+  phrasing_intents:
+  - id: merchantSearchUsingPOST
+    intent: Search merchants enrolled in VAU
+    question: Which merchants are enrolled in Visa Account Updater?
+  - id: merchantEnrolmentUsingPOST
+    intent: Enroll new merchants in VAU
+    question: How do I enroll new merchants in Visa Account Updater?
+  phrasing_ops: 2
   slug: visa-visa-account-updater-merchant-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: 'VCPE supports issuers that want to offer instant/digital issuance or re-issuance; as well as allow their cardholders to upgrade and downgrade cards in their banking app and enjoy new rewards programs '
   name: Visa Card Program Enrollment API
+  phrasing_intents:
+  - id: enrollmentV2UsingPOST
+    intent: Enroll a card program
+    question: How do I enroll a card program with a handover message?
+  phrasing_ops: 1
   slug: visa-visa-card-program-enrollment-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Visa Consent Management API
   name: Visa Consent Management API
+  phrasing_intents:
+  - id: postVcmsV1ConsentsByConsentIDRevoke
+    intent: Revoke a consent
+    question: How do I revoke a consent the user granted?
+  - id: putVcmsV1ConsentsByConsentIDConstraintsRemainingNumberUses
+    intent: Set the remaining uses of a multi-use consent
+    question: How do I cap how many times a multi-use consent can still be used?
+  - id: postVcmsV1Consents
+    intent: Save a consent
+    question: How do I save a consent a user granted?
+  - id: getVcmsV1ConsentsByConsentID
+    intent: Get a consent
+    question: What are the details of a consent?
+  - id: patchVcmsV1ConsentsByConsentID
+    intent: Update a consent
+    question: How do I change the status of an existing consent?
+  - id: postVcmsV1ConsentsByConsentIDValidate
+    intent: Validate a consent against a user ID
+    question: How does a resource provider check that a consent is recorded for a user?
+  - id: putVcmsV1ConsentsByConsentIDStatus
+    intent: Pause, resume or consume a consent via its status
+    question: How do I pause a consent and later reactivate it?
+  phrasing_ops: 7
   slug: visa-visa-consent-management-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Visa Supplier Matching Service
   name: Visa Supplier Matching Service API
+  phrasing_intents:
+  - id: MatchSuppliersToVisaMerchants
+    intent: Find suppliers that accept Visa
+    question: Which suppliers accept Visa cards in a given country?
+  phrasing_ops: 1
   slug: visa-visa-supplier-matching-service-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: VISA Supplier Matching Service
   name: Visa Supplier Matching Service Bulk API
+  phrasing_intents:
+  - id: Status
+    intent: Check a bulk supplier match file status
+    question: Has my bulk supplier match file finished processing?
+  - id: Upload
+    intent: Upload a bulk supplier match file
+    question: How do I upload a batch of supplier invoices for matching?
+  - id: Download
+    intent: Download matched supplier results
+    question: Where do I download the matched supplier results after a bulk upload?
+  phrasing_ops: 3
   slug: visa-visa-supplier-matching-service-bulk-api-api
 - baseURL: https://sandbox.api.visa.com
   baseurl_source: spec
   description: Workflows
   name: Visa Workflows API
+  phrasing_intents:
+  - id: healthCheck
+    intent: Check the application health
+    question: Is the application up and responding?
+  - id: recipes-payments
+    intent: Process, resend or cancel payments
+    question: How do I resend a payment that failed?
+  - id: getPaymentDetails
+    intent: Get payment details for a buyer
+    question: What are the details of payments made by a buyer?
+  - id: postPopV1RegisterClient
+    intent: Register a client for auth
+    question: How do I enable authentication for my accounting software client?
+  - id: notification-generate
+    intent: Send a notification
+    question: How do I send a payment reminder notification to a buyer?
+  phrasing_ops: 5
   slug: visa-workflows-api
 artifact_total: 177
 collections:
@@ -713,6 +1188,16 @@ common:
   title: ''
   type: SpectralRules
   url: rules/visa-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/visa/terms/visa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/visa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/visa/eligibility/visa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/visa-eligibility.yml
 created: '2024-11-15T00:00:00.000Z'
 description: Visa is a global payment technology company that facilitates electronic funds transfers by providing consumers, businesses, and governments with secure, convenient, and reliable payment solutions. Through its network of financial institutions and partners, Visa enables individuals to make purchases, transfer money, and access other financial services in over 200 countries and territories worldwide. The Visa Developer platform provides APIs for money movement (Visa Direct), merchant intelligence, account validation, transaction controls, foreign exchange, digital wallets, tokenization, and more.
 examples:
@@ -774,13 +1259,13 @@ modified: '2026-09-16'
 name: Visa
 nav: Providers
 network: true
-overview: 'Visa publishes 84 API contracts indexed on the [APIs.io](https://apis.io/) network, including Government Insights Hub, Payment Account Reference Inquiry, Pilot Program Enablement, and 81 more. Tagged areas include Visa, Account, Banking, Credit Cards, and Digital Commerce.
+overview: 'Visa publishes 22 API contracts, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Government Insights Hub, Payment Account Reference Inquiry, Pilot Program Enablement, and 81 more. Tagged areas include Visa, Account, Banking, Credit Cards, and Digital Commerce.
 
 
   The Visa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Visa''s developer surface includes pricing, authentication, getting-started guide, support, and 18 more developer resources.'
+  Visa''s developer surface includes pricing, authentication, getting-started guide, support, and 20 more developer resources.'
 plans:
 - name: Visa Plans Pricing
   plan_count: 4
@@ -804,7 +1289,7 @@ press:
 - date: ''
   title: Visa's 30-Year AI Legacy Fuels Launch of New Global AI ...
   url: https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.20076.html
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 1
   name: Visa Rate Limits
@@ -835,23 +1320,40 @@ rules:
   slug: visa-rules
 score:
   band: developing
-  composite: 44.2
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.86
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 66.0
     catalog_earned_first_party: 12.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 53.5
+    contract_quality: 58.4
     developer_ergonomics: 47.6
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 45.3
+    operational_transparency: 9.5
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     contracts:
@@ -864,9 +1366,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

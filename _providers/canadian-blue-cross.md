@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -143,6 +147,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/canadian-blue-cross/terms/canadian-blue-cross-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canadian-blue-cross-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canadian-blue-cross/privacy/canadian-blue-cross-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canadian-blue-cross-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/canadian-blue-cross/data-license/canadian-blue-cross-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canadian-blue-cross-data-license.yml
 created: '2026-07-25'
 description: 'Blue Cross Canada (bluecross.ca) is the national consumer-facing brand of the Canadian Association of Blue Cross Plans, the association that owns the Blue Cross trademark in Canada and coordinates a federation of independent, largely not-for-profit regional Blue Cross plans — Alberta Blue Cross, Pacific Blue Cross, Manitoba Blue Cross, Saskatchewan Blue Cross, Ontario and Quebec Blue Cross (Canassurance), and Medavie Blue Cross. Operating in Canada since 1938, the federation covers roughly eight million Canadians a year across supplementary health and dental benefits, group and employee benefits, retiree plans, travel medical insurance, and term life and critical illness cover, and several member plans also administer public health programs on behalf of provincial and federal governments. Its API posture is partner-gated and effectively non-existent as a public surface: bluecross.ca is a WordPress marketing and region-routing site with no developer portal, no API reference,
   and no published OpenAPI, and the developer/developers/docs/api subdomains do not resolve at all. Members, plan sponsors, brokers, and health-care providers integrate through authenticated member portals, mobile apps, group-benefit employer portals, and third-party health-claim rails rather than through any self-serve API. Canada offers no forcing function that would change this — OSFI supervises prudentially, the provinces (FSRA, AMF) regulate market conduct, there is no open-insurance mandate, and Consumer-Driven Banking explicitly excludes insurance.'
@@ -155,18 +174,29 @@ network: true
 overview: 'Blue Cross Canada is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Health Insurance, Dental Benefits, and Travel Insurance.
 
 
-  Blue Cross Canada''s developer surface includes product news, engineering blog, support, authentication, and 18 more developer resources.'
+  Blue Cross Canada''s developer surface includes product news, engineering blog, support, authentication, and 21 more developer resources.'
 random_paper: 11
 scopes:
-- name: Canadian Blue Cross Scopes
+- name: Blue Cross Canada Scopes
   scope_count: 2
   slug: canadian-blue-cross-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: emerging
-  composite: 19.5
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 18.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.89
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -174,7 +204,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -187,7 +217,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.5
+  previous_composite: 20.9
   provenance:
     conformance: first-party
   regulatory:
@@ -195,9 +225,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -206,11 +236,11 @@ score:
 screenshot: https://apis.io/screenshots/canadian-blue-cross/canadian-blue-cross-2026-10-11T183811.png
 security:
 - kind: authentication
-  name: Canadian Blue Cross Authentication
+  name: Blue Cross Canada Authentication
   slug: canadian-blue-cross-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Canadian Blue Cross Domain Security
+  name: Blue Cross Canada Domain Security
   slug: canadian-blue-cross-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: canadian-blue-cross

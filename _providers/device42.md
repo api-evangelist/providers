@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 290
-  human_in_the_loop: 1
+- acting_count: 293
+  human_in_the_loop: 0
   name: Device42 Agentic Access
-  operation_count: 471
+  operation_count: 475
   slug: device42-agentic-access
-  summary_line: 471 operations · 290 acting · 1 human-in-the-loop
+  summary_line: 475 operations · 293 acting
 api_count: 1
 apis:
 - baseURL: https://api.device42.com/
@@ -302,7 +306,7 @@ apis:
   description: The Vendors API from Device42 — 4 operation(s) for vendors.
   name: Device42 Vendors API
   slug: device42-vendors-api
-artifact_total: 67
+artifact_total: 118
 common:
 - group: commercial
   href: https://artifacts.apis.io/device42/plans/device42-plans-pricing.yml
@@ -417,6 +421,11 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/device42
+- group: other
+  href: https://artifacts.apis.io/device42/privacy/device42-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/device42-privacy-policy.yml
 created: '2026-10-14'
 description: Device42, a Freshworks company, provides a comprehensive, agentless discovery and dependency mapping solution that spans legacy mainframes to cloud containers. It helps IT teams automatically discover, map, and manage their infrastructure, applications, and services, delivering real-time visibility and insights for better operations and planning.
 finops:
@@ -429,24 +438,177 @@ finops:
   template: true
 image: https://www.device42.com/wp-content/uploads/2024/06/D42-Freshworks.jpg
 json_schemas:
+- name: api_client
+  property_count: 9
+  slug: device42-api-client
 - name: AppGroupCalcRuleGet
   property_count: 22
   slug: device42-app-group-calc-rule-get
 - name: AppGroupCalcTemplate
   property_count: 15
   slug: device42-app-group-calc-template
+- name: Appcomps_Custom_fields
+  property_count: 3
+  slug: device42-appcomps-custom-fields
+- name: Assets
+  property_count: 24
+  slug: device42-assets
 - name: auto_discoveryPortscan
   property_count: 58
   slug: device42-auto-discovery-portscan
+- name: aws_role_account
+  property_count: 3
+  slug: device42-aws-role-account
+- name: aws_role
+  property_count: 5
+  slug: device42-aws-role
+- name: building
+  property_count: 11
+  slug: device42-building
+- name: buildings
+  property_count: 0
+  slug: device42-buildings
+- name: businessapps_connection
+  property_count: 5
+  slug: device42-businessapps-connection
+- name: businessapps_element_delete
+  property_count: 2
+  slug: device42-businessapps-element-delete
+- name: businessapps_element
+  property_count: 5
+  slug: device42-businessapps-element
+- name: Cable
+  property_count: 24
+  slug: device42-cable
+- name: custom_fields
+  property_count: 0
+  slug: device42-custom-fields
+- name: Customers
+  property_count: 9
+  slug: device42-customers
+- name: Device_os
+  property_count: 13
+  slug: device42-device-os
 - name: devicesAll
   property_count: 4
   slug: device42-devices-all
+- name: Get_all_Circuits
+  property_count: 16
+  slug: device42-get-all-circuits
+- name: Get_all_Power_Circuits
+  property_count: 13
+  slug: device42-get-all-power-circuits
+- name: Get_all_Vendors
+  property_count: 10
+  slug: device42-get-all-vendors
+- name: getAuditLogs
+  property_count: 4
+  slug: device42-get-audit-logs
+- name: Get_certificate_instances
+  property_count: 14
+  slug: device42-get-certificate-instances
+- name: Get_certificates
+  property_count: 25
+  slug: device42-get-certificates
+- name: getHistory
+  property_count: 6
+  slug: device42-get-history
 - name: get_power_unit_return
   property_count: 3
   slug: device42-get-power-unit-return
 - name: get_power_unit_return_single
   property_count: 16
   slug: device42-get-power-unit-return-single
+- name: Get_Software_Component_details
+  property_count: 16
+  slug: device42-get-software-component-details
+- name: Get_Software_details
+  property_count: 16
+  slug: device42-get-software-details
+- name: Get_Software_License_Keys
+  property_count: 6
+  slug: device42-get-software-license-keys
+- name: HardwareModels
+  property_count: 15
+  slug: device42-hardware-models
+- name: healthstat_status
+  property_count: 10
+  slug: device42-healthstat-status
+- name: IPAMips_1
+  property_count: 14
+  slug: device42-ipamips-1
+- name: IPAMips_2_device
+  property_count: 14
+  slug: device42-ipamips-2-device
+- name: IPAMips_2_resource
+  property_count: 15
+  slug: device42-ipamips-2-resource
+- name: IPAMmacs_port
+  property_count: 14
+  slug: device42-ipammacs-port
+- name: IPAMsubnets
+  property_count: 26
+  slug: device42-ipamsubnets
+- name: IPAMtap_ports
+  property_count: 16
+  slug: device42-ipamtap-ports
+- name: Listener_connection_stats
+  property_count: 4
+  slug: device42-listener-connection-stats
+- name: objectArchive
+  property_count: 0
+  slug: device42-object-archive
+- name: object_categories
+  property_count: 3
+  slug: device42-object-categories
+- name: OperatingSystems
+  property_count: 11
+  slug: device42-operating-systems
+- name: Partmodels
+  property_count: 4
+  slug: device42-partmodels
+- name: Parts
+  property_count: 16
+  slug: device42-parts
+- name: Patch_panel_port
+  property_count: 13
+  slug: device42-patch-panel-port
+- name: Patch_panel
+  property_count: 30
+  slug: device42-patch-panel
+- name: Purchases
+  property_count: 1
+  slug: device42-purchases
+- name: RackDevices
+  property_count: 10
+  slug: device42-rack-devices
+- name: racks
+  property_count: 22
+  slug: device42-racks
+- name: RoomsRacks
+  property_count: 1
+  slug: device42-rooms-racks
+- name: rooms
+  property_count: 0
+  slug: device42-rooms
+- name: savedDOQLQueries
+  property_count: 0
+  slug: device42-saved-doqlqueries
+- name: Service_client_connections
+  property_count: 4
+  slug: device42-service-client-connections
+- name: Service_instance
+  property_count: 19
+  slug: device42-service-instance
+- name: Service_instances
+  property_count: 0
+  slug: device42-service-instances
+- name: Service_schedule
+  property_count: 24
+  slug: device42-service-schedule
+- name: Service_schedules
+  property_count: 0
+  slug: device42-service-schedules
 jsonld:
 - class_count: 76
   name: Device42 Context
@@ -457,18 +619,18 @@ modified: '2026-10-14'
 name: Device42
 nav: Providers
 network: true
-overview: 'Device42 publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin Users-Groups API, API Client Keys API, API Clients API, and 48 more. Tagged areas include IT Asset Management, IT Discovery, CMDB, Data Center Infrastructure Management, and IT Operations.
+overview: 'Device42 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Admin Users-Groups API, API Client Keys API, API Clients API, and 48 more. Tagged areas include IT Asset Management, IT Discovery, CMDB, Data Center Infrastructure Management, and IT Operations.
 
 
   The Device42 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Device42''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 18 more developer resources.'
+  Device42''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
 plans:
 - name: Device42 Plans Pricing
   plan_count: 0
   slug: device42-plans-pricing
-random_paper: 6
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -484,23 +646,40 @@ rules:
   slug: device42-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 42.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.13
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 64.1
-    developer_ergonomics: 33.9
-    discoverability: 67.9
-    operational_transparency: 2.6
-  previous_composite: 46.5
+    contract_quality: 70.3
+    developer_ergonomics: 54.2
+    discoverability: 69.6
+    operational_transparency: 4.8
+  previous_composite: 47.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -516,10 +695,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Betsolutions Agentic Access
+  name: BetSolutions Agentic Access
   operation_count: 6
   slug: betsolutions-agentic-access
   summary_line: 6 operations · 2 acting
@@ -154,22 +158,22 @@ created: '2025-02-24'
 description: BetSolutions provides a casino and gaming platform API offering a two-way HTTP API with JSON data format for implementing requests and responses for slots, single and multiplayer games, and other casino platform services. The platform supports transfer and seamless wallet integration modes, slot campaigns with freespins, table games, provably fair games, poker, and third-party sportsbook integrations. Authentication uses SHA-256 hash-based signing with merchant secret keys.
 examples:
 - key_count: 6
-  name: Betsolutions Authenticateplayer Example
+  name: BetSolutions Authenticateplayer Example
   slug: betsolutions-authenticateplayer-example
 - key_count: 6
-  name: Betsolutions Depositfunds Example
+  name: BetSolutions Depositfunds Example
   slug: betsolutions-depositfunds-example
 - key_count: 6
-  name: Betsolutions Getbalance Example
+  name: BetSolutions Getbalance Example
   slug: betsolutions-getbalance-example
 - key_count: 6
-  name: Betsolutions Getgamelist Example
+  name: BetSolutions Getgamelist Example
   slug: betsolutions-getgamelist-example
 - key_count: 6
-  name: Betsolutions Getplayerinfo Example
+  name: BetSolutions Getplayerinfo Example
   slug: betsolutions-getplayerinfo-example
 - key_count: 6
-  name: Betsolutions Withdrawfunds Example
+  name: BetSolutions Withdrawfunds Example
   slug: betsolutions-withdrawfunds-example
 - key_count: 3
   name: Wallet Api Auth Response Example
@@ -233,7 +237,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Betsolutions Finops
+  name: BetSolutions Finops
   primary_unit: GGR
   service_category: iGaming Platform / Casino APIs
   slug: betsolutions-finops
@@ -322,7 +326,7 @@ json_schemas:
   property_count: 6
   slug: wallet-api-withdraw-request
 json_structures:
-- name: Betsolutions Structure
+- name: BetSolutions Structure
   property_count: 0
   slug: betsolutions-structure
 - name: Wallet Api Auth Response Structure
@@ -379,13 +383,13 @@ overview: 'BetSolutions is listed with 7 APIs on the [APIs.io](https://apis.io/)
 
   BetSolutions'' developer surface includes authentication, documentation, and 13 more developer resources.'
 plans:
-- name: Betsolutions Plans Pricing
+- name: BetSolutions Plans Pricing
   plan_count: 1
   slug: betsolutions-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Betsolutions Rate Limits
+  name: BetSolutions Rate Limits
   slug: betsolutions-rate-limits
 rules:
 - authorship: generated
@@ -413,7 +417,24 @@ rules:
   slug: betsolutions-spectral-rules
 score:
   band: emerging
-  composite: 24.0
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.73
   coverage:
     artifact_dirs: 18
     catalog_earned: 62.0
@@ -423,13 +444,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 27.3
-    contract_quality: 22.4
+    contract_quality: 25.9
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 7.9
-  previous_composite: 24.0
+    operational_transparency: 9.5
+  previous_composite: 23.7
   provenance:
     agentic_access: derived
     contracts:
@@ -442,9 +463,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -452,11 +473,11 @@ score:
 screenshot: https://apis.io/screenshots/betsolutions/betsolutions-2026-06-20T173201.png
 security:
 - kind: authentication
-  name: Betsolutions Authentication
+  name: BetSolutions Authentication
   slug: betsolutions-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Betsolutions Domain Security
+  name: BetSolutions Domain Security
   slug: betsolutions-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: betsolutions

@@ -22,25 +22,29 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: true
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 54.2
-  scored_at: '2026-11-06'
+  score: 62.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.banksync.io
@@ -173,7 +177,7 @@ apis:
   description: The Workspace API from BankSync — 1 operation(s) for workspace.
   name: BankSync Workspace API
   slug: banksync-io-workspace-api
-artifact_total: 33
+artifact_total: 34
 common:
 - group: operate
   href: https://artifacts.apis.io/banksync-io/rate-limits/banksync-io-rate-limits.yml
@@ -311,8 +315,41 @@ common:
   title: ''
   type: GettingStarted
   url: https://banksync.io/docs
+- group: commercial
+  href: https://artifacts.apis.io/banksync-io/terms/banksync-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/banksync-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/banksync-io/privacy/banksync-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/banksync-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/banksync-io/eligibility/banksync-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/banksync-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/banksync-io/ai-preferences/banksync-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/banksync-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/banksync-io/data-license/banksync-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/banksync-io-data-license.yml
 created: '2026-11-02'
 description: BankSync syncs supported transactions, balances, holdings, trades, and loans from institutions across Australia, the US, Canada, the UK, and Europe to Google Sheets, Notion, Airtable, and Excel, or to AI agents like Claude and ChatGPT via the BankSync MCP server. Available data types depend on the provider and account.
+finops:
+- has_sources: true
+  method: derived
+  name: BankSync Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: banksync-io-finops
+  template: false
 image: https://cdn.banksync.io/brand/logo.8f1a222055cd039d.png
 layout: provider
 mcp_servers:
@@ -323,43 +360,60 @@ modified: '2026-11-02'
 name: BankSync
 nav: Providers
 network: true
-overview: 'BankSync publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account security API, Accounts API, API Keys API, and 23 more. Tagged areas include Finance, Banking, Automation, and Artificial Intelligence.
+overview: 'BankSync publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account security API, Accounts API, API Keys API, and 23 more. Tagged areas include Finance, Banking, Automation, and Artificial Intelligence.
 
 
-  BankSync''s developer surface includes authentication, changelog, documentation, pricing, engineering blog, support, API reference, and 23 more developer resources.'
+  BankSync''s developer surface includes authentication, changelog, documentation, pricing, engineering blog, support, API reference, and 28 more developer resources.'
 plans:
-- name: Banksync Io Plans Pricing
+- name: BankSync Plans Pricing
   plan_count: 5
   slug: banksync-io-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 7
-  name: Banksync Io Rate Limits
+  name: BankSync Rate Limits
   slug: banksync-io-rate-limits
 scopes:
-- name: Banksync Io Scopes
+- name: BankSync Scopes
   scope_count: 34
   slug: banksync-io-scopes
   summary_line: 34 scopes
 score:
-  band: developing
-  composite: 47.3
+  band: strong
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.61
+      facet: regulatory
+      mean: 20.4
+      score: 31.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 59.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.49
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 56.0
+    artifact_dirs: 33
+    catalog_earned: 59.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 59.0
+    catalog_gap: 56.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 50.1
-    developer_ergonomics: 48.1
-    discoverability: 56.7
-    operational_transparency: 51.3
-  previous_composite: 58.8
+    contract_quality: 55.1
+    developer_ergonomics: 70.7
+    discoverability: 66.7
+    operational_transparency: 64.3
+  previous_composite: 64.2
   provenance:
     conformance: first-party
     contracts:
@@ -374,21 +428,20 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 50.0
 security:
 - kind: authentication
-  name: Banksync Io Authentication
+  name: BankSync Authentication
   slug: banksync-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Banksync Io Domain Security
+  name: BankSync Domain Security
   slug: banksync-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

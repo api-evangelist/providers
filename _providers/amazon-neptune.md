@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 35.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 7
@@ -49,149 +53,110 @@ agentic_access:
   operation_count: 130
   slug: amazon-neptune-agentic-access
   summary_line: 130 operations · 69 acting · 7 human-in-the-loop
-api_count: 9
+api_count: 31
 apis:
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: The Amazon Neptune Management API API from Amazon Neptune — 2 operation(s) for amazon neptune management api.
   name: Amazon Neptune Amazon Neptune Management API
   phrasing_intents:
-  - id: addTagsToResource
+  - id: AddTagsToResource
     intent: Tag a Neptune resource
     question: How do I add cost-allocation tags to a Neptune cluster or instance?
-  - id: listTagsForResource
-    intent: List the tags on a Neptune resource
-    question: Which tags are currently applied to my Neptune cluster?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: amazon-neptune-amazon-neptune-management-api-api
-- baseURL: https://neptune-graph.{region}.amazonaws.com
-  baseurl_source: declared
-  description: ML data processing job operations
-  name: Amazon Neptune Data Processing API
-  phrasing_intents:
-  - id: createDataProcessingJob
-    intent: Start an ML data processing job
-    question: How do I export and prepare my graph data for Neptune ML model training?
-  - id: listDataProcessingJobs
-    intent: List active ML data processing jobs
-    question: Which Neptune ML data processing jobs are running right now?
-  - id: getDataProcessingJobStatus
-    intent: Check an ML data processing job's status
-    question: Has my Neptune ML data processing job finished yet?
-  - id: stopDataProcessingJob
-    intent: Stop an ML data processing job
-    question: Can I stop a data processing job that is still running?
-  phrasing_ops: 4
-  slug: amazon-neptune-data-processing-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing Neptune DB clusters
   name: Amazon Neptune DB Clusters API
   phrasing_intents:
-  - id: describeDBClusters
-    intent: Describe Neptune DB clusters
-    question: What Neptune DB clusters do I have provisioned?
-  - id: createDBCluster
-    intent: Create a Neptune DB cluster
-    question: How do I provision a new Amazon Neptune database cluster?
-  - id: deleteDBCluster
+  - id: DeleteDBCluster
     intent: Delete a Neptune DB cluster
     question: What happens to my automated backups when I delete a Neptune cluster?
-  - id: modifyDBCluster
+  - id: ModifyDBCluster
     intent: Change settings on a Neptune DB cluster
     question: Can I rename an existing Neptune cluster or change its backup retention?
-  - id: startDBCluster
+  - id: StartDBCluster
     intent: Start a stopped Neptune cluster
     question: How do I bring a stopped Neptune cluster back online?
-  - id: stopDBCluster
+  - id: StopDBCluster
     intent: Stop a running Neptune cluster
     question: Can I pause a Neptune cluster so I only pay for storage?
-  - id: failoverDBCluster
-    intent: Force a failover on a Neptune cluster
-    question: Can I promote a read replica to primary in my Neptune cluster?
-  - id: addRoleToDBCluster
+  - id: AddRoleToDBCluster
     intent: Associate an IAM role with a cluster
     question: How do I let my Neptune cluster access S3 or other AWS services on my behalf?
-  phrasing_ops: 9
+  - id: RemoveRoleFromDBCluster
+    intent: Remove an IAM role from a cluster
+    question: Can I detach an IAM role that my Neptune cluster no longer needs?
+  - id: FailoverDBCluster
+    intent: Force a failover on a Neptune cluster
+    question: Can I promote a read replica to primary in my Neptune cluster?
+  phrasing_ops: 7
   slug: amazon-neptune-db-clusters-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing Neptune DB instances
   name: Amazon Neptune DB Instances API
   phrasing_intents:
-  - id: createDBInstance
+  - id: CreateDBInstance
     intent: Add a DB instance to a Neptune cluster
     question: How do I add a new instance or read replica to my Neptune cluster?
-  - id: deleteDBInstance
+  - id: DeleteDBInstance
     intent: Delete a Neptune DB instance
     question: Will deleting a Neptune instance also remove its automated backups?
-  - id: describeDBInstances
-    intent: Describe Neptune DB instances
-    question: Which Neptune DB instances are provisioned in my account?
-  - id: modifyDBInstance
+  - id: ModifyDBInstance
     intent: Change settings on a Neptune DB instance
     question: How do I resize a Neptune instance to a bigger instance class?
-  - id: rebootDBInstance
+  - id: RebootDBInstance
     intent: Reboot a Neptune DB instance
     question: Can I restart a Neptune instance, and will there be downtime?
-  phrasing_ops: 5
+  phrasing_ops: 4
   slug: amazon-neptune-db-instances-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for querying engine version information
   name: Amazon Neptune Engine API
-  phrasing_intents:
-  - id: describeDBEngineVersions
-    intent: List available Neptune engine versions
-    question: Which Neptune engine versions can I run right now?
-  phrasing_ops: 1
   slug: amazon-neptune-engine-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing event subscriptions and viewing events
   name: Amazon Neptune Events API
   phrasing_intents:
-  - id: createEventSubscription
+  - id: CreateEventSubscription
     intent: Subscribe to Neptune event notifications
     question: How do I get notified through SNS when something happens to my Neptune cluster?
-  - id: describeEvents
-    intent: Review recent Neptune events
-    question: What happened to my Neptune cluster over the last few days?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: amazon-neptune-events-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing Neptune global database clusters
   name: Amazon Neptune Global Clusters API
   phrasing_intents:
-  - id: createGlobalCluster
+  - id: CreateGlobalCluster
     intent: Create a Neptune global database
     question: How do I spread my Neptune database across multiple AWS Regions?
-  - id: describeGlobalClusters
-    intent: Describe Neptune global databases
-    question: Which Neptune global databases do I have?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: amazon-neptune-global-clusters-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing graph snapshots
   name: Amazon Neptune Graph Snapshots API
   phrasing_intents:
-  - id: createGraphSnapshot
-    intent: Snapshot a Neptune Analytics graph
-    question: How do I back up a Neptune Analytics graph?
-  - id: listGraphSnapshots
-    intent: List Neptune Analytics graph snapshots
-    question: What Neptune Analytics graph snapshots exist in my account?
-  - id: getGraphSnapshot
-    intent: Get details of a graph snapshot
-    question: What is the status of a particular graph snapshot?
-  - id: deleteGraphSnapshot
-    intent: Delete a graph snapshot
-    question: Can I remove an old Neptune Analytics snapshot I no longer need?
-  - id: restoreGraphFromSnapshot
+  - id: RestoreGraphFromSnapshot
     intent: Restore a new graph from a snapshot
     question: How do I bring back a Neptune Analytics graph from one of its snapshots?
+  - id: CreateGraphSnapshot
+    intent: Snapshot a Neptune Analytics graph
+    question: How do I back up a Neptune Analytics graph?
+  - id: ListGraphSnapshots
+    intent: List Neptune Analytics graph snapshots
+    question: What Neptune Analytics graph snapshots exist in my account?
+  - id: DeleteGraphSnapshot
+    intent: Delete a graph snapshot
+    question: Can I remove an old Neptune Analytics snapshot I no longer need?
+  - id: GetGraphSnapshot
+    intent: Get details of a graph snapshot
+    question: What is the status of a particular graph snapshot?
   phrasing_ops: 5
   slug: amazon-neptune-graph-snapshots-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
@@ -199,49 +164,46 @@ apis:
   description: Operations for managing Neptune Analytics graph resources
   name: Amazon Neptune Graphs API
   phrasing_intents:
-  - id: createGraph
+  - id: CreateGraph
     intent: Create a Neptune Analytics graph
     question: How do I create an empty Neptune Analytics graph for openCypher and vector search?
-  - id: listGraphs
+  - id: ListGraphs
     intent: List Neptune Analytics graphs
     question: Which Neptune Analytics graphs do I have in my account?
-  - id: getGraph
-    intent: Get details of a Neptune Analytics graph
-    question: What is the status and memory size of one of my analytics graphs?
-  - id: updateGraph
-    intent: Update a Neptune Analytics graph's settings
-    question: How do I change the provisioned memory of an existing analytics graph?
-  - id: deleteGraph
+  - id: DeleteGraph
     intent: Delete a Neptune Analytics graph
     question: Can I delete an analytics graph without taking a final snapshot?
-  - id: resetGraph
-    intent: Wipe all data from an analytics graph
-    question: Can I empty all nodes and edges from a graph but keep the graph itself?
-  phrasing_ops: 6
+  - id: GetGraph
+    intent: Get details of a Neptune Analytics graph
+    question: What is the status and memory size of one of my analytics graphs?
+  - id: UpdateGraph
+    intent: Update a Neptune Analytics graph's settings
+    question: How do I change the provisioned memory of an existing analytics graph?
+  phrasing_ops: 5
   slug: amazon-neptune-graphs-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Execute Gremlin graph traversal queries
   name: Amazon Neptune Gremlin API
   phrasing_intents:
-  - id: executeGremlinQuery
-    intent: Run a Gremlin query against Neptune
-    question: How do I run a Gremlin traversal against my Neptune graph through the data API?
-  - id: executeGremlinExplainQuery
-    intent: Explain a Gremlin query's execution plan
-    question: Can I see how Neptune would execute a Gremlin traversal without actually running it?
-  - id: executeGremlinProfileQuery
-    intent: Profile a Gremlin query with runtime stats
-    question: How long does each step of my Gremlin traversal actually take?
-  - id: getGremlinQueryStatus
-    intent: List running and queued Gremlin queries
-    question: Which Gremlin queries are running or waiting on my Neptune cluster right now?
-  - id: getGremlinQueryStatusById
-    intent: Check the status of one Gremlin query
-    question: Is a particular Gremlin query still running?
-  - id: cancelGremlinQuery
+  - id: CancelGremlinQuery
     intent: Cancel a running Gremlin query
     question: Can I kill a long-running Gremlin traversal?
+  - id: GetGremlinQueryStatus
+    intent: Check the status of one Gremlin query
+    question: Is a particular Gremlin query still running?
+  - id: ExecuteGremlinExplainQuery
+    intent: Explain a Gremlin query's execution plan
+    question: Can I see how Neptune would execute a Gremlin traversal without actually running it?
+  - id: ExecuteGremlinProfileQuery
+    intent: Profile a Gremlin query with runtime stats
+    question: How long does each step of my Gremlin traversal actually take?
+  - id: ExecuteGremlinQuery
+    intent: Run a Gremlin query against Neptune
+    question: How do I run a Gremlin traversal against my Neptune graph through the data API?
+  - id: ListGremlinQueries
+    intent: List running and queued Gremlin queries
+    question: Which Gremlin queries are running or waiting on my Neptune cluster right now?
   phrasing_ops: 6
   slug: amazon-neptune-gremlin-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
@@ -249,56 +211,37 @@ apis:
   description: Operations for importing data into graphs
   name: Amazon Neptune Import Tasks API
   phrasing_intents:
-  - id: createGraphUsingImportTask
-    intent: Create a graph and load it from S3
-    question: How do I create a Neptune Analytics graph and load data from S3 in one step?
-  - id: listImportTasks
-    intent: List Neptune Analytics import tasks
-    question: What import tasks have run in my Neptune Analytics account?
-  - id: getImportTask
-    intent: Get details of an import task
-    question: How far along is my graph import task?
-  - id: cancelImportTask
+  - id: CancelImportTask
     intent: Cancel a running import task
     question: Can I stop a graph import that is still in progress?
+  - id: GetImportTask
+    intent: Get details of an import task
+    question: How far along is my graph import task?
+  - id: CreateGraphUsingImportTask
+    intent: Create a graph and load it from S3
+    question: How do I create a Neptune Analytics graph and load data from S3 in one step?
+  - id: ListImportTasks
+    intent: List Neptune Analytics import tasks
+    question: What import tasks have run in my Neptune Analytics account?
   phrasing_ops: 4
   slug: amazon-neptune-import-tasks-api
-- baseURL: https://neptune-graph.{region}.amazonaws.com
-  baseurl_source: declared
-  description: ML inference endpoint management operations
-  name: Amazon Neptune Inference Endpoints API
-  phrasing_intents:
-  - id: createInferenceEndpoint
-    intent: Deploy an ML inference endpoint
-    question: How do I deploy a trained Neptune ML model for real-time predictions?
-  - id: listInferenceEndpoints
-    intent: List active ML inference endpoints
-    question: Which Neptune ML inference endpoints are active?
-  - id: getInferenceEndpointStatus
-    intent: Check an ML inference endpoint's status
-    question: Is my Neptune ML inference endpoint ready to serve predictions?
-  - id: deleteInferenceEndpoint
-    intent: Delete an ML inference endpoint
-    question: Can I tear down an inference endpoint I'm no longer using?
-  phrasing_ops: 4
-  slug: amazon-neptune-inference-endpoints-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Bulk data loading operations
   name: Amazon Neptune Loader API
   phrasing_intents:
-  - id: startLoaderJob
-    intent: Bulk load data from S3 into Neptune
-    question: How do I bulk load CSV or RDF files from S3 into Neptune?
-  - id: listLoaderJobs
-    intent: List Neptune bulk loader jobs
-    question: What bulk load jobs have run against my Neptune cluster?
-  - id: getLoaderJobStatus
-    intent: Check a bulk load job's progress
-    question: How far along is my Neptune bulk load?
-  - id: cancelLoaderJob
+  - id: CancelLoaderJob
     intent: Cancel a bulk load job
     question: Can I stop a bulk load that is still in progress?
+  - id: GetLoaderJobStatus
+    intent: Check a bulk load job's progress
+    question: How far along is my Neptune bulk load?
+  - id: ListLoaderJobs
+    intent: List Neptune bulk loader jobs
+    question: What bulk load jobs have run against my Neptune cluster?
+  - id: StartLoaderJob
+    intent: Bulk load data from S3 into Neptune
+    question: How do I bulk load CSV or RDF files from S3 into Neptune?
   phrasing_ops: 4
   slug: amazon-neptune-loader-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
@@ -306,197 +249,102 @@ apis:
   description: Operations for managing pending maintenance actions
   name: Amazon Neptune Maintenance API
   phrasing_intents:
-  - id: describePendingMaintenanceActions
-    intent: List pending maintenance actions
-    question: Are any Neptune resources waiting on maintenance or upgrades?
-  - id: applyPendingMaintenanceAction
+  - id: ApplyPendingMaintenanceAction
     intent: Apply a pending maintenance action
     question: How do I apply a pending Neptune upgrade now instead of waiting?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: amazon-neptune-maintenance-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Machine learning operations
   name: Amazon Neptune ML API
   phrasing_intents:
-  - id: startMLDataProcessingJob
-    intent: Start an ML data processing job
-    question: How do I prepare graph data in S3 for Neptune ML training?
-  - id: listMLDataProcessingJobs
+  - id: CreateMLEndpoint
+    intent: Create an ML inference endpoint
+    question: How do I serve predictions from a Neptune ML model?
+  - id: ListMLEndpoints
+    intent: List ML inference endpoints
+    question: Which Neptune ML inference endpoints are deployed?
+  - id: ListMLDataProcessingJobs
     intent: List ML data processing jobs
     question: Which data processing jobs is Neptune ML running for me?
-  - id: getMLDataProcessingJobStatus
-    intent: Check an ML data processing job
-    question: Is my ML data processing job done?
-  - id: cancelMLDataProcessingJob
-    intent: Cancel an ML data processing job
-    question: Can I cancel a data processing job that's taking too long?
-  - id: startMLModelTrainingJob
-    intent: Start an ML model training job
-    question: How do I train a model on my processed graph data?
-  - id: listMLModelTrainingJobs
+  - id: StartMLDataProcessingJob
+    intent: Start an ML data processing job
+    question: How do I prepare graph data in S3 for Neptune ML training?
+  - id: ListMLModelTrainingJobs
     intent: List ML model training jobs
     question: Which model training jobs are running in Neptune ML?
-  - id: getMLModelTrainingJobStatus
-    intent: Check an ML model training job
-    question: Has my model finished training?
-  - id: cancelMLModelTrainingJob
-    intent: Cancel an ML model training job
-    question: Can I abort a model training job partway through?
-  phrasing_ops: 16
+  - id: StartMLModelTrainingJob
+    intent: Start an ML model training job
+    question: How do I train a model on my processed graph data?
+  - id: ListMLModelTransformJobs
+    intent: List ML model transform jobs
+    question: Which model transform jobs are active in Neptune ML?
+  - id: StartMLModelTransformJob
+    intent: Start an ML model transform job
+    question: How do I generate embeddings and inference artifacts from a trained model?
+  phrasing_ops: 8
   slug: amazon-neptune-ml-api
-- baseURL: https://neptune-graph.{region}.amazonaws.com
-  baseurl_source: declared
-  description: ML model training job operations
-  name: Amazon Neptune Model Training API
-  phrasing_intents:
-  - id: createModelTrainingJob
-    intent: Train a graph neural network model
-    question: How do I train a graph neural network on data from a finished processing job?
-  - id: listModelTrainingJobs
-    intent: List active model training jobs
-    question: Which Neptune ML model training jobs are active right now?
-  - id: getModelTrainingJobStatus
-    intent: Check a model training job's status
-    question: Is my graph model still training?
-  - id: stopModelTrainingJob
-    intent: Stop a model training job
-    question: Can I stop a model training job that is running too long?
-  phrasing_ops: 4
-  slug: amazon-neptune-model-training-api
-- baseURL: https://neptune-graph.{region}.amazonaws.com
-  baseurl_source: declared
-  description: ML model transform job operations
-  name: Amazon Neptune Model Transform API
-  phrasing_intents:
-  - id: createModelTransformJob
-    intent: Generate model artifacts for inference
-    question: How do I create the embeddings needed to deploy my trained model to an endpoint?
-  - id: listModelTransformJobs
-    intent: List active model transform jobs
-    question: Which Neptune ML model transform jobs are active?
-  - id: getModelTransformJobStatus
-    intent: Check a model transform job's status
-    question: Has my model transform job completed?
-  - id: stopModelTransformJob
-    intent: Stop a model transform job
-    question: Can I stop a running model transform job?
-  phrasing_ops: 4
-  slug: amazon-neptune-model-transform-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing DB and cluster parameter groups
   name: Amazon Neptune Parameter Groups API
   phrasing_intents:
-  - id: createDBParameterGroup
-    intent: Create an instance-level DB parameter group
-    question: How do I create a custom parameter group for my Neptune instances?
-  - id: createDBClusterParameterGroup
+  - id: CreateDBClusterParameterGroup
     intent: Create a cluster-wide parameter group
     question: Can I define parameters that apply to every instance in a Neptune cluster?
-  - id: describeDBParameterGroups
-    intent: List instance DB parameter groups
-    question: Which instance-level parameter groups exist in my account?
-  - id: describeDBClusterParameterGroups
-    intent: List cluster parameter groups
-    question: Which cluster parameter groups do I have for Neptune?
-  phrasing_ops: 4
+  - id: CreateDBParameterGroup
+    intent: Create an instance-level DB parameter group
+    question: How do I create a custom parameter group for my Neptune instances?
+  phrasing_ops: 2
   slug: amazon-neptune-parameter-groups-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing private graph endpoints in VPCs
   name: Amazon Neptune Private Graph Endpoints API
-  phrasing_intents:
-  - id: createPrivateGraphEndpoint
-    intent: Create a private VPC endpoint for a graph
-    question: How do I reach a Neptune Analytics graph without going over the public internet?
-  - id: listPrivateGraphEndpoints
-    intent: List private endpoints for a graph
-    question: Which VPC private endpoints exist for my analytics graph?
-  - id: getPrivateGraphEndpoint
-    intent: Get a graph's private endpoint in a VPC
-    question: What are the details of the private endpoint my graph has in a given VPC?
-  - id: deletePrivateGraphEndpoint
-    intent: Delete a graph's private endpoint
-    question: Can I remove a graph's private endpoint from one of my VPCs?
-  phrasing_ops: 4
   slug: amazon-neptune-private-graph-endpoints-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Change data capture for property graph (Gremlin/openCypher) data
   name: Amazon Neptune Property Graph Stream API
   phrasing_intents:
-  - id: getPropertyGraphStream
+  - id: GetPropertygraphStream
     intent: Read property graph change records
     question: How do I capture changes made to my Gremlin or openCypher data?
-  - id: getPropertyGraphStreamAlias
-    intent: Read property graph changes via short path
-    question: Is there a shorter /pg/stream path for the property graph change log?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: amazon-neptune-property-graph-stream-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Submit Gremlin graph traversal queries
   name: Amazon Neptune Query API
-  phrasing_intents:
-  - id: executeGremlinTraversal
-    intent: Run a Gremlin traversal via HTTP POST
-    question: How do I POST a Gremlin traversal to the Neptune HTTP REST endpoint?
-  - id: executeGremlinTraversalGet
-    intent: Run a Gremlin traversal via a GET URL
-    question: Can I send a simple Gremlin traversal as a URL query parameter?
-  - id: executeOpenCypherQuery
-    intent: Run an openCypher query via HTTP POST form
-    question: How do I POST a form-encoded openCypher query to Neptune?
-  - id: executeOpenCypherQueryGet
-    intent: Run an openCypher query via a GET URL
-    question: Can I run an openCypher query by putting it in the URL?
-  - id: executeSparqlQuery
-    intent: Run a SPARQL query or update via POST
-    question: How do I run a SPARQL update that inserts or deletes triples?
-  - id: executeSparqlQueryGet
-    intent: Run a read-only SPARQL query via GET
-    question: Which SPARQL query forms can I send with an HTTP GET?
-  phrasing_ops: 6
   slug: amazon-neptune-query-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Operations for managing cluster snapshots
   name: Amazon Neptune Snapshots API
   phrasing_intents:
-  - id: createDBClusterSnapshot
-    intent: Snapshot a Neptune DB cluster
-    question: How do I take a manual backup of my Neptune cluster?
-  - id: describeDBClusterSnapshots
-    intent: List Neptune DB cluster snapshots
-    question: Which snapshots exist for my Neptune clusters?
-  - id: deleteDBClusterSnapshot
-    intent: Delete a Neptune cluster snapshot
-    question: Can I delete an old manual cluster snapshot?
-  - id: restoreDBClusterFromSnapshot
+  - id: RestoreDBClusterFromSnapshot
     intent: Restore a cluster from a snapshot
     question: How do I restore a Neptune cluster from a snapshot?
-  phrasing_ops: 4
+  - id: CreateDBClusterSnapshot
+    intent: Snapshot a Neptune DB cluster
+    question: How do I take a manual backup of my Neptune cluster?
+  - id: DeleteDBClusterSnapshot
+    intent: Delete a Neptune cluster snapshot
+    question: Can I delete an old manual cluster snapshot?
+  phrasing_ops: 3
   slug: amazon-neptune-snapshots-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Execute SPARQL queries against RDF data
   name: Amazon Neptune SPARQL API
-  phrasing_intents:
-  - id: executeSparqlQuery
-    intent: Run a SPARQL query through the data API
-    question: How do I query my Neptune RDF graph with SPARQL through the data API?
-  - id: getSparqlQueryStatus
-    intent: List running SPARQL queries
-    question: Which SPARQL queries are running or waiting on my cluster?
-  phrasing_ops: 2
   slug: amazon-neptune-sparql-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Change data capture for RDF (SPARQL) data
   name: Amazon Neptune SPARQL Stream API
   phrasing_intents:
-  - id: getSparqlStream
+  - id: GetSparqlStream
     intent: Read RDF change stream records
     question: How do I track triples added to or removed from my RDF graph?
   phrasing_ops: 1
@@ -506,41 +354,38 @@ apis:
   description: Query engine status and statistics
   name: Amazon Neptune Status API
   phrasing_intents:
-  - id: getEngineStatus
+  - id: GetEngineStatus
     intent: Check Neptune instance health
     question: Is my Neptune instance healthy and what engine version is it running?
-  - id: getPropertygraphStatistics
-    intent: Get property graph statistics
-    question: How many nodes and edges are in my property graph?
-  - id: managePropertygraphStatistics
-    intent: Start or delete property graph statistics
-    question: Can I trigger a refresh of the property graph statistics?
-  - id: getSparqlStatistics
-    intent: Get RDF graph statistics
-    question: How many triples are stored in my RDF graph?
-  - id: manageSparqlStatistics
-    intent: Start or delete RDF statistics
-    question: Can I trigger a refresh of the RDF statistics?
-  - id: getGremlinQueryStatus
-    intent: List all running Gremlin queries
-    question: Which Gremlin queries are running or waiting right now?
-  - id: getGremlinQueryStatusById
-    intent: Check one Gremlin query's status
-    question: Is a specific Gremlin query still running?
-  - id: cancelGremlinQuery
+  - id: CancelGremlinQuery
     intent: Cancel a Gremlin query
     question: Can I cancel a Gremlin query that's still waiting in the queue?
-  phrasing_ops: 14
+  - id: GetGremlinQueryStatus
+    intent: Check one Gremlin query's status
+    question: Is a specific Gremlin query still running?
+  - id: GetPropertygraphStatistics
+    intent: Get property graph statistics
+    question: How many nodes and edges are in my property graph?
+  - id: ManagePropertygraphStatistics
+    intent: Start or delete property graph statistics
+    question: Can I trigger a refresh of the property graph statistics?
+  - id: GetSparqlStatistics
+    intent: Get RDF graph statistics
+    question: How many triples are stored in my RDF graph?
+  - id: ManageSparqlStatistics
+    intent: Start or delete RDF statistics
+    question: Can I trigger a refresh of the RDF statistics?
+  phrasing_ops: 7
   slug: amazon-neptune-status-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Change data capture stream operations
   name: Amazon Neptune Streams API
   phrasing_intents:
-  - id: getPropertygraphStream
+  - id: GetPropertygraphStream
     intent: Read the property graph change log
     question: How do I see what was added to or removed from my property graph?
-  - id: getSparqlStream
+  - id: GetSparqlStream
     intent: Read the RDF triple change log
     question: How do I see which RDF triples were added or removed?
   phrasing_ops: 2
@@ -550,34 +395,182 @@ apis:
   description: Operations for managing DB subnet groups
   name: Amazon Neptune Subnet Groups API
   phrasing_intents:
-  - id: createDBSubnetGroup
+  - id: CreateDBSubnetGroup
     intent: Create a Neptune DB subnet group
     question: How do I set up a subnet group so Neptune can run in my VPC?
-  - id: describeDBSubnetGroups
-    intent: List Neptune DB subnet groups
-    question: Which DB subnet groups exist in my account?
-  phrasing_ops: 2
+  phrasing_ops: 1
   slug: amazon-neptune-subnet-groups-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Db Cluster Endpoint API from Amazon Neptune — 4 operation(s) for neptune db cluster endpoint.
+  name: Amazon Neptune Neptune Db Cluster Endpoint API
+  phrasing_intents:
+  - id: CreateDBClusterEndpoint
+    intent: Create a custom endpoint for a Neptune cluster
+    question: How do I add a custom reader endpoint to my Neptune cluster?
+  - id: DeleteDBClusterEndpoint
+    intent: Delete a custom endpoint from a Neptune cluster
+    question: How do I remove a custom endpoint I added to a Neptune cluster?
+  - id: DescribeDBClusterEndpoints
+    intent: List endpoints for a Neptune cluster
+    question: Which endpoints exist for my Neptune cluster?
+  - id: ModifyDBClusterEndpoint
+    intent: Change a custom endpoint's properties
+    question: How do I change which instances a custom endpoint points to?
+  phrasing_ops: 4
+  slug: amazon-neptune-db-cluster-endpoint-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Db Cluster Parameter Group API from Amazon Neptune — 3 operation(s) for neptune db cluster parameter group.
+  name: Amazon Neptune Neptune Db Cluster Parameter Group API
+  phrasing_intents:
+  - id: CreateDBClusterParameterGroup
+    intent: Create a DB cluster parameter group
+    question: How do I create a parameter group for my Neptune DB clusters?
+  - id: DeleteDBClusterParameterGroup
+    intent: Delete a DB cluster parameter group
+    question: How do I delete a cluster parameter group that no DB cluster uses?
+  - id: DescribeDBClusterParameterGroups
+    intent: List DB cluster parameter groups
+    question: Which cluster parameter groups exist for my Neptune clusters?
+  - id: ModifyDBClusterParameterGroup
+    intent: Change parameters in a cluster parameter group
+    question: How do I change a parameter value in a cluster parameter group?
+  - id: ResetDBClusterParameterGroup
+    intent: Reset a cluster parameter group to defaults
+    question: How do I reset a cluster parameter group back to its default values?
+  phrasing_ops: 5
+  slug: amazon-neptune-db-cluster-parameter-group-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Db Parameter Group API from Amazon Neptune — 3 operation(s) for neptune db parameter group.
+  name: Amazon Neptune Neptune Db Parameter Group API
+  phrasing_intents:
+  - id: CreateDBParameterGroup
+    intent: Create a Neptune DB parameter group
+    question: How do I create a custom parameter group for my Neptune DB instances?
+  - id: DeleteDBParameterGroup
+    intent: Delete a Neptune DB parameter group
+    question: How do I delete a DB parameter group I no longer use?
+  - id: DescribeDBParameterGroups
+    intent: List Neptune DB parameter groups
+    question: Which DB parameter groups exist in my account?
+  - id: ModifyDBParameterGroup
+    intent: Change parameters in a Neptune DB parameter group
+    question: How do I change the values of parameters in a DB parameter group?
+  - id: ResetDBParameterGroup
+    intent: Reset a Neptune DB parameter group to defaults
+    question: How do I reset a DB parameter group back to the default engine values?
+  phrasing_ops: 5
+  slug: amazon-neptune-db-parameter-group-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Event Subscription API from Amazon Neptune — 3 operation(s) for neptune event subscription.
+  name: Amazon Neptune Neptune Event Subscription API
+  phrasing_intents:
+  - id: CreateEventSubscription
+    intent: Subscribe Neptune events to an SNS topic
+    question: How do I get Neptune instance events pushed to an SNS topic?
+  - id: DeleteEventSubscription
+    intent: Delete an event subscription
+    question: How do I stop getting Neptune event notifications?
+  - id: DescribeEventSubscriptions
+    intent: List event subscriptions
+    question: Which Neptune event subscriptions exist for my account?
+  - id: ModifyEventSubscription
+    intent: Change an event subscription's topic or categories
+    question: How do I change the SNS topic an event subscription sends to?
+  phrasing_ops: 4
+  slug: amazon-neptune-event-subscription-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Exporttasks API from Amazon Neptune — 2 operation(s) for neptune exporttasks.
+  name: Amazon Neptune Neptune Exporttasks API
+  phrasing_intents:
+  - id: CancelExportTask
+    intent: Cancel a graph export task
+    question: How do I stop an export task that is still running?
+  - id: GetExportTask
+    intent: Get a graph export task
+    question: How do I check the status of an export task?
+  - id: ListExportTasks
+    intent: List graph export tasks
+    question: Which export tasks have I started?
+  - id: StartExportTask
+    intent: Export a graph to S3
+    question: How do I export a Neptune Analytics graph to Amazon S3?
+  phrasing_ops: 4
+  slug: amazon-neptune-exporttasks-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Operations API from Amazon Neptune — 30 operation(s) for neptune operations.
+  name: Amazon Neptune Neptune Operations API
+  phrasing_intents:
+  - id: CopyDBClusterParameterGroup
+    intent: Copy a DB cluster parameter group
+    question: How do I duplicate a Neptune cluster parameter group?
+  - id: CopyDBClusterSnapshot
+    intent: Copy a DB cluster snapshot
+    question: How do I copy a Neptune cluster snapshot to another region?
+  - id: CopyDBParameterGroup
+    intent: Copy a DB instance parameter group
+    question: How do I duplicate an existing DB instance parameter group in Neptune?
+  - id: FailoverDBCluster
+    intent: Fail over a DB cluster
+    question: How do I force a failover to a read replica in a Neptune cluster?
+  - id: FailoverGlobalCluster
+    intent: Fail over a Neptune global database
+    question: How do I promote a secondary cluster to primary in a Neptune global database?
+  - id: PromoteReadReplicaDBCluster
+    intent: Promote a read replica cluster (not supported)
+    question: Can I promote a Neptune read replica cluster to a standalone cluster?
+  - id: RebootDBInstance
+    intent: Reboot a DB instance
+    question: How do I reboot a Neptune DB instance for maintenance?
+  - id: RemoveFromGlobalCluster
+    intent: Detach a cluster from a Neptune global database
+    question: How do I detach a secondary cluster from a Neptune global database?
+  phrasing_ops: 33
+  slug: amazon-neptune-operations-api
+- baseURL: https://neptune-graph.{region}.amazonaws.com
+  baseurl_source: declared
+  description: The Neptune Storage API from Amazon Neptune — 3 operation(s) for neptune storage.
+  name: Amazon Neptune Neptune Storage API
+  phrasing_intents:
+  - id: GetIndexRebuildStatus
+    intent: Check an index rebuild's status
+    question: Has my index rebuild finished?
+  - id: GetStorageInfo
+    intent: Get approximate storage usage per category
+    question: How much storage is my Neptune instance using, broken down by category?
+  - id: ListIndexRebuilds
+    intent: List all index rebuild jobs
+    question: Which index rebuild jobs have run on my instance?
+  - id: StartIndexRebuild
+    intent: Rebuild indexes to optimize storage
+    question: How do I reorganize indexes to reclaim space and improve query performance?
+  phrasing_ops: 4
+  slug: amazon-neptune-storage-api
 - baseURL: https://neptune-graph.{region}.amazonaws.com
   baseurl_source: declared
   description: Execute openCypher graph queries
   name: Amazon Neptune open Cypher API
   phrasing_intents:
-  - id: executeOpenCypherQuery
-    intent: Run an openCypher query against Neptune
-    question: How do I run an openCypher query against my Neptune graph through the data API?
-  - id: executeOpenCypherExplainQuery
-    intent: Explain an openCypher query's plan
-    question: Can I see the execution plan for an openCypher query without running it?
-  - id: getOpenCypherQueryStatus
-    intent: List running openCypher queries
-    question: Which openCypher queries are running or queued right now?
-  - id: getOpenCypherQueryStatusById
-    intent: Check the status of one openCypher query
-    question: Is a specific openCypher query still running?
-  - id: cancelOpenCypherQuery
+  - id: CancelOpenCypherQuery
     intent: Cancel a running openCypher query
     question: Can I kill an openCypher query that is taking too long?
+  - id: GetOpenCypherQueryStatus
+    intent: Check the status of one openCypher query
+    question: Is a specific openCypher query still running?
+  - id: ExecuteOpenCypherExplainQuery
+    intent: Explain an openCypher query's plan
+    question: Can I see the execution plan for an openCypher query without running it?
+  - id: ExecuteOpenCypherQuery
+    intent: Run an openCypher query against Neptune
+    question: How do I run an openCypher query against my Neptune graph through the data API?
+  - id: ListOpenCypherQueries
+    intent: List running openCypher queries
+    question: Which openCypher queries are running or queued right now?
   phrasing_ops: 5
   slug: amazon-neptune-open-cypher-api
 arazzos:
@@ -656,7 +649,7 @@ arazzos:
 - description: Run a SPARQL INSERT DATA update, then run a SELECT query to confirm the triples landed.
   name: Amazon Neptune SPARQL Update and Verify
   slug: amazon-neptune-sparql-update-and-verify-workflow
-artifact_total: 607
+artifact_total: 756
 collections:
 - collection_type: postman
   name: Amazon Neptune Neptune Analytics API
@@ -800,6 +793,109 @@ collections:
   name: Amazon Neptune Neptune Analytics ?Action=AddTagsToResource ?Action=AddTagsToResource Subnet Groups API
   slug: open-amazon-neptune-subnet-groups-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/rules/amazon-neptune-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-neptune-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/rules/amazon-neptune-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-neptune-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/rules/amazon-neptune-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-neptune-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/vocabulary/amazon-neptune-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-neptune-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/data-model/amazon-neptune-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-neptune-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/conventions/amazon-neptune-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-neptune-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/errors/amazon-neptune-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-neptune-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-neptune/conformance/amazon-neptune-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-neptune-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-neptune/overlays/amazon-neptune-amazon-neptune-management-api-api-phrasing-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/amazon-neptune-amazon-neptune-management-api-api-phrasing-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/amazon-neptune/llms/amazon-neptune-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-neptune-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-neptune/mcp/amazon-neptune-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-neptune-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-neptune/mcp/amazon-neptune-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-neptune-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-neptune/well-known/amazon-neptune-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-neptune-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-neptune/well-known/amazon-neptune-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-neptune-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-neptune/well-known/amazon-neptune-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-neptune-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-neptune/hosts/amazon-neptune-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-neptune-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-neptune/integrations/amazon-neptune-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-neptune-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-neptune/vendors/amazon-neptune-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-neptune-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-neptune/packages/amazon-neptune-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-neptune-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: operate
   href: https://artifacts.apis.io/amazon-neptune/rate-limits/amazon-neptune-rate-limits.yml
   title: ''
@@ -1165,6 +1261,31 @@ common:
   title: Streams Context
   type: JSONLD
   url: json-ld/amazon-neptune-streams-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-neptune/terms/amazon-neptune-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-neptune-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-neptune/privacy/amazon-neptune-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-neptune-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-neptune/compliance/amazon-neptune-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-neptune-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-neptune/eligibility/amazon-neptune-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-neptune-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-neptune/ai-preferences/amazon-neptune-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-neptune-ai-preferences.yml
 created: '2024'
 description: Amazon Neptune is a fast, reliable, fully managed graph database service that makes it easy to build and run applications that work with highly connected datasets. It supports property graph and RDF models, with multiple query languages including Gremlin, SPARQL, and openCypher.
 examples:
@@ -1733,9 +1854,96 @@ finops:
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: AddTagsToResourceMessage
+  property_count: 2
+  slug: amazon-neptune-add-tags-to-resource-message
 - name: Amazon Neptune Analytics Graph
   property_count: 17
   slug: amazon-neptune-analytics-graph
+- name: CancelExportTaskOutput
+  property_count: 9
+  slug: amazon-neptune-cancel-export-task-output
+- name: CancelImportTaskOutput
+  property_count: 7
+  slug: amazon-neptune-cancel-import-task-output
+- name: CancelMLModelTrainingJobInput
+  property_count: 3
+  slug: amazon-neptune-cancel-mlmodel-training-job-input
+- name: CancelOpenCypherQueryInput
+  property_count: 2
+  slug: amazon-neptune-cancel-open-cypher-query-input
+- name: CancelQueryInput
+  property_count: 2
+  slug: amazon-neptune-cancel-query-input
+- name: CopyDBClusterParameterGroupMessage
+  property_count: 4
+  slug: amazon-neptune-copy-dbcluster-parameter-group-message
+- name: CopyDBClusterSnapshotMessage
+  property_count: 6
+  slug: amazon-neptune-copy-dbcluster-snapshot-message
+- name: CreateDBClusterEndpointMessage
+  property_count: 6
+  slug: amazon-neptune-create-dbcluster-endpoint-message
+- name: CreateDBClusterEndpointOutput
+  property_count: 10
+  slug: amazon-neptune-create-dbcluster-endpoint-output
+- name: CreateDBClusterMessage
+  property_count: 29
+  slug: amazon-neptune-create-dbcluster-message
+- name: CreateDBClusterParameterGroupMessage
+  property_count: 4
+  slug: amazon-neptune-create-dbcluster-parameter-group-message
+- name: CreateDBClusterSnapshotMessage
+  property_count: 3
+  slug: amazon-neptune-create-dbcluster-snapshot-message
+- name: CreateDBInstanceMessage
+  property_count: 43
+  slug: amazon-neptune-create-dbinstance-message
+- name: CreateDBParameterGroupMessage
+  property_count: 4
+  slug: amazon-neptune-create-dbparameter-group-message
+- name: CreateDBSubnetGroupMessage
+  property_count: 4
+  slug: amazon-neptune-create-dbsubnet-group-message
+- name: CreateDBSubnetGroupResult
+  property_count: 1
+  slug: amazon-neptune-create-dbsubnet-group-result
+- name: CreateEventSubscriptionMessage
+  property_count: 7
+  slug: amazon-neptune-create-event-subscription-message
+- name: CreateEventSubscriptionResult
+  property_count: 1
+  slug: amazon-neptune-create-event-subscription-result
+- name: CreateGlobalClusterMessage
+  property_count: 8
+  slug: amazon-neptune-create-global-cluster-message
+- name: CreateGlobalClusterResult
+  property_count: 1
+  slug: amazon-neptune-create-global-cluster-result
+- name: CreateGraphInput
+  property_count: 8
+  slug: amazon-neptune-create-graph-input
+- name: CreateGraphOutput
+  property_count: 15
+  slug: amazon-neptune-create-graph-output
+- name: CreateGraphSnapshotOutput
+  property_count: 7
+  slug: amazon-neptune-create-graph-snapshot-output
+- name: CreateGraphUsingImportTaskInput
+  property_count: 16
+  slug: amazon-neptune-create-graph-using-import-task-input
+- name: CreateGraphUsingImportTaskOutput
+  property_count: 8
+  slug: amazon-neptune-create-graph-using-import-task-output
+- name: CreateMLEndpointInput
+  property_count: 9
+  slug: amazon-neptune-create-mlendpoint-input
+- name: CreatePrivateGraphEndpointInput
+  property_count: 4
+  slug: amazon-neptune-create-private-graph-endpoint-input
+- name: CreatePrivateGraphEndpointOutput
+  property_count: 4
+  slug: amazon-neptune-create-private-graph-endpoint-output
 - name: CreateDataProcessingJobRequest
   property_count: 16
   slug: amazon-neptune-createdataprocessingjobrequest
@@ -1775,6 +1983,12 @@ json_schemas:
 - name: Amazon Neptune DB Instance
   property_count: 21
   slug: amazon-neptune-db-instance
+- name: DBClusterParameterGroupNameMessage
+  property_count: 1
+  slug: amazon-neptune-dbcluster-parameter-group-name-message
+- name: DBClusterParameterGroupsMessage
+  property_count: 2
+  slug: amazon-neptune-dbcluster-parameter-groups-message
 - name: DBCluster
   property_count: 22
   slug: amazon-neptune-dbcluster
@@ -1787,12 +2001,102 @@ json_schemas:
 - name: DBClusterSnapshot
   property_count: 13
   slug: amazon-neptune-dbclustersnapshot
+- name: DBEngineVersionMessage
+  property_count: 2
+  slug: amazon-neptune-dbengine-version-message
+- name: DBInstanceMessage
+  property_count: 2
+  slug: amazon-neptune-dbinstance-message
 - name: DBInstance
   property_count: 14
   slug: amazon-neptune-dbinstance
+- name: DBParameterGroupNameMessage
+  property_count: 1
+  slug: amazon-neptune-dbparameter-group-name-message
+- name: DBParameterGroupsMessage
+  property_count: 2
+  slug: amazon-neptune-dbparameter-groups-message
+- name: DBSubnetGroupMessage
+  property_count: 2
+  slug: amazon-neptune-dbsubnet-group-message
 - name: DBSubnetGroup
   property_count: 6
   slug: amazon-neptune-dbsubnetgroup
+- name: DeleteDBClusterEndpointOutput
+  property_count: 10
+  slug: amazon-neptune-delete-dbcluster-endpoint-output
+- name: DeleteDBClusterMessage
+  property_count: 3
+  slug: amazon-neptune-delete-dbcluster-message
+- name: DeleteDBClusterParameterGroupMessage
+  property_count: 1
+  slug: amazon-neptune-delete-dbcluster-parameter-group-message
+- name: DeleteDBInstanceMessage
+  property_count: 3
+  slug: amazon-neptune-delete-dbinstance-message
+- name: DeleteDBParameterGroupMessage
+  property_count: 1
+  slug: amazon-neptune-delete-dbparameter-group-message
+- name: DeleteEventSubscriptionMessage
+  property_count: 1
+  slug: amazon-neptune-delete-event-subscription-message
+- name: DeleteEventSubscriptionResult
+  property_count: 1
+  slug: amazon-neptune-delete-event-subscription-result
+- name: DeleteGlobalClusterMessage
+  property_count: 1
+  slug: amazon-neptune-delete-global-cluster-message
+- name: DeleteGraphOutput
+  property_count: 15
+  slug: amazon-neptune-delete-graph-output
+- name: DeleteGraphSnapshotOutput
+  property_count: 7
+  slug: amazon-neptune-delete-graph-snapshot-output
+- name: DeletePrivateGraphEndpointOutput
+  property_count: 4
+  slug: amazon-neptune-delete-private-graph-endpoint-output
+- name: DeleteSparqlStatisticsOutput
+  property_count: 3
+  slug: amazon-neptune-delete-sparql-statistics-output
+- name: DescribeDBClusterEndpointsMessage
+  property_count: 5
+  slug: amazon-neptune-describe-dbcluster-endpoints-message
+- name: DescribeDBClusterParameterGroupsMessage
+  property_count: 4
+  slug: amazon-neptune-describe-dbcluster-parameter-groups-message
+- name: DescribeDBClusterSnapshotsMessage
+  property_count: 8
+  slug: amazon-neptune-describe-dbcluster-snapshots-message
+- name: DescribeDBClustersMessage
+  property_count: 4
+  slug: amazon-neptune-describe-dbclusters-message
+- name: DescribeDBEngineVersionsMessage
+  property_count: 9
+  slug: amazon-neptune-describe-dbengine-versions-message
+- name: DescribeDBInstancesMessage
+  property_count: 4
+  slug: amazon-neptune-describe-dbinstances-message
+- name: DescribeDBParameterGroupsMessage
+  property_count: 4
+  slug: amazon-neptune-describe-dbparameter-groups-message
+- name: DescribeDBSubnetGroupsMessage
+  property_count: 4
+  slug: amazon-neptune-describe-dbsubnet-groups-message
+- name: DescribeEventSubscriptionsMessage
+  property_count: 4
+  slug: amazon-neptune-describe-event-subscriptions-message
+- name: DescribeEventsMessage
+  property_count: 9
+  slug: amazon-neptune-describe-events-message
+- name: DescribeGlobalClustersMessage
+  property_count: 3
+  slug: amazon-neptune-describe-global-clusters-message
+- name: DescribeOrderableDBInstanceOptionsMessage
+  property_count: 8
+  slug: amazon-neptune-describe-orderable-dbinstance-options-message
+- name: DescribePendingMaintenanceActionsMessage
+  property_count: 4
+  slug: amazon-neptune-describe-pending-maintenance-actions-message
 - name: DescribeDBClusterSnapshotsResponse
   property_count: 2
   slug: amazon-neptune-describedbclustersnapshotsresponse
@@ -1820,6 +2124,33 @@ json_schemas:
 - name: ErrorResponse
   property_count: 3
   slug: amazon-neptune-errorresponse
+- name: EventSubscriptionsMessage
+  property_count: 2
+  slug: amazon-neptune-event-subscriptions-message
+- name: EventsMessage
+  property_count: 2
+  slug: amazon-neptune-events-message
+- name: ExecuteGremlinProfileQueryInput
+  property_count: 5
+  slug: amazon-neptune-execute-gremlin-profile-query-input
+- name: ExecuteGremlinProfileQueryOutput
+  property_count: 1
+  slug: amazon-neptune-execute-gremlin-profile-query-output
+- name: ExecuteGremlinQueryInput
+  property_count: 2
+  slug: amazon-neptune-execute-gremlin-query-input
+- name: ExecuteGremlinQueryOutput
+  property_count: 4
+  slug: amazon-neptune-execute-gremlin-query-output
+- name: ExecuteOpenCypherExplainQueryInput
+  property_count: 3
+  slug: amazon-neptune-execute-open-cypher-explain-query-input
+- name: ExecuteOpenCypherQueryInput
+  property_count: 2
+  slug: amazon-neptune-execute-open-cypher-query-input
+- name: ExecuteQueryInput
+  property_count: 7
+  slug: amazon-neptune-execute-query-input
 - name: ExecuteGremlinProfileInput
   property_count: 5
   slug: amazon-neptune-executegremlinprofileinput
@@ -1841,6 +2172,75 @@ json_schemas:
 - name: ExecuteSparqlQueryInput
   property_count: 2
   slug: amazon-neptune-executesparqlqueryinput
+- name: GetEngineStatusOutput
+  property_count: 13
+  slug: amazon-neptune-get-engine-status-output
+- name: GetExportTaskOutput
+  property_count: 11
+  slug: amazon-neptune-get-export-task-output
+- name: GetGraphOutput
+  property_count: 15
+  slug: amazon-neptune-get-graph-output
+- name: GetGraphSnapshotOutput
+  property_count: 7
+  slug: amazon-neptune-get-graph-snapshot-output
+- name: GetGremlinQueryStatusOutput
+  property_count: 3
+  slug: amazon-neptune-get-gremlin-query-status-output
+- name: GetImportTaskOutput
+  property_count: 11
+  slug: amazon-neptune-get-import-task-output
+- name: GetIndexRebuildStatusInput
+  property_count: 1
+  slug: amazon-neptune-get-index-rebuild-status-input
+- name: GetIndexRebuildStatusOutput
+  property_count: 9
+  slug: amazon-neptune-get-index-rebuild-status-output
+- name: GetLoaderJobStatusInput
+  property_count: 5
+  slug: amazon-neptune-get-loader-job-status-input
+- name: GetLoaderJobStatusOutput
+  property_count: 2
+  slug: amazon-neptune-get-loader-job-status-output
+- name: GetMLModelTrainingJobOutput
+  property_count: 6
+  slug: amazon-neptune-get-mlmodel-training-job-output
+- name: GetOpenCypherQueryStatusOutput
+  property_count: 3
+  slug: amazon-neptune-get-open-cypher-query-status-output
+- name: GetPrivateGraphEndpointOutput
+  property_count: 4
+  slug: amazon-neptune-get-private-graph-endpoint-output
+- name: GetPropertygraphStatisticsOutput
+  property_count: 2
+  slug: amazon-neptune-get-propertygraph-statistics-output
+- name: GetPropertygraphStreamInput
+  property_count: 5
+  slug: amazon-neptune-get-propertygraph-stream-input
+- name: GetPropertygraphStreamOutput
+  property_count: 5
+  slug: amazon-neptune-get-propertygraph-stream-output
+- name: GetQueryInput
+  property_count: 2
+  slug: amazon-neptune-get-query-input
+- name: GetQueryOutput
+  property_count: 5
+  slug: amazon-neptune-get-query-output
+- name: GetSparqlStatisticsOutput
+  property_count: 2
+  slug: amazon-neptune-get-sparql-statistics-output
+- name: GetSparqlStreamInput
+  property_count: 5
+  slug: amazon-neptune-get-sparql-stream-input
+- name: GetSparqlStreamOutput
+  property_count: 5
+  slug: amazon-neptune-get-sparql-stream-output
+- name: GetStorageOutput
+  property_count: 8
+  slug: amazon-neptune-get-storage-output
+- name: GlobalClustersMessage
+  property_count: 2
+  slug: amazon-neptune-global-clusters-message
 - name: Amazon Neptune Graph Element
   property_count: 0
   slug: amazon-neptune-graph-element
@@ -1883,6 +2283,51 @@ json_schemas:
 - name: JobStatusResponse
   property_count: 3
   slug: amazon-neptune-jobstatusresponse
+- name: ListExportTasksInput
+  property_count: 3
+  slug: amazon-neptune-list-export-tasks-input
+- name: ListExportTasksOutput
+  property_count: 2
+  slug: amazon-neptune-list-export-tasks-output
+- name: ListGraphSnapshotsInput
+  property_count: 3
+  slug: amazon-neptune-list-graph-snapshots-input
+- name: ListGremlinQueriesOutput
+  property_count: 3
+  slug: amazon-neptune-list-gremlin-queries-output
+- name: ListIndexRebuildsOutput
+  property_count: 1
+  slug: amazon-neptune-list-index-rebuilds-output
+- name: ListLoaderJobsInput
+  property_count: 2
+  slug: amazon-neptune-list-loader-jobs-input
+- name: ListLoaderJobsOutput
+  property_count: 2
+  slug: amazon-neptune-list-loader-jobs-output
+- name: ListOpenCypherQueriesInput
+  property_count: 1
+  slug: amazon-neptune-list-open-cypher-queries-input
+- name: ListOpenCypherQueriesOutput
+  property_count: 3
+  slug: amazon-neptune-list-open-cypher-queries-output
+- name: ListPrivateGraphEndpointsInput
+  property_count: 3
+  slug: amazon-neptune-list-private-graph-endpoints-input
+- name: ListPrivateGraphEndpointsOutput
+  property_count: 2
+  slug: amazon-neptune-list-private-graph-endpoints-output
+- name: ListQueriesInput
+  property_count: 3
+  slug: amazon-neptune-list-queries-input
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-neptune-list-tags-for-resource-input
+- name: ListTagsForResourceMessage
+  property_count: 2
+  slug: amazon-neptune-list-tags-for-resource-message
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-neptune-list-tags-for-resource-output
 - name: ListGraphSnapshotsOutput
   property_count: 2
   slug: amazon-neptune-listgraphsnapshotsoutput
@@ -1913,6 +2358,15 @@ json_schemas:
 - name: LoaderStatusResponse
   property_count: 2
   slug: amazon-neptune-loaderstatusresponse
+- name: ManagePropertygraphStatisticsInput
+  property_count: 1
+  slug: amazon-neptune-manage-propertygraph-statistics-input
+- name: ManageSparqlStatisticsInput
+  property_count: 1
+  slug: amazon-neptune-manage-sparql-statistics-input
+- name: ManageSparqlStatisticsOutput
+  property_count: 2
+  slug: amazon-neptune-manage-sparql-statistics-output
 - name: Amazon Neptune ML Job
   property_count: 0
   slug: amazon-neptune-ml-job
@@ -1922,6 +2376,36 @@ json_schemas:
 - name: MLJobStatusOutput
   property_count: 3
   slug: amazon-neptune-mljobstatusoutput
+- name: ModifyDBClusterEndpointMessage
+  property_count: 4
+  slug: amazon-neptune-modify-dbcluster-endpoint-message
+- name: ModifyDBClusterEndpointOutput
+  property_count: 10
+  slug: amazon-neptune-modify-dbcluster-endpoint-output
+- name: ModifyDBClusterMessage
+  property_count: 21
+  slug: amazon-neptune-modify-dbcluster-message
+- name: ModifyDBClusterParameterGroupMessage
+  property_count: 2
+  slug: amazon-neptune-modify-dbcluster-parameter-group-message
+- name: ModifyDBClusterSnapshotAttributeMessage
+  property_count: 4
+  slug: amazon-neptune-modify-dbcluster-snapshot-attribute-message
+- name: ModifyDBInstanceMessage
+  property_count: 37
+  slug: amazon-neptune-modify-dbinstance-message
+- name: ModifyDBParameterGroupMessage
+  property_count: 2
+  slug: amazon-neptune-modify-dbparameter-group-message
+- name: ModifyEventSubscriptionMessage
+  property_count: 5
+  slug: amazon-neptune-modify-event-subscription-message
+- name: ModifyEventSubscriptionResult
+  property_count: 1
+  slug: amazon-neptune-modify-event-subscription-result
+- name: ModifyGlobalClusterMessage
+  property_count: 5
+  slug: amazon-neptune-modify-global-cluster-message
 - name: ModifyDBClusterRequest
   property_count: 11
   slug: amazon-neptune-modifydbclusterrequest
@@ -1970,6 +2454,30 @@ json_schemas:
 - name: PropertyGraphStreamResponse
   property_count: 5
   slug: amazon-neptune-propertygraphstreamresponse
+- name: RebootDBInstanceMessage
+  property_count: 2
+  slug: amazon-neptune-reboot-dbinstance-message
+- name: ResetDBClusterParameterGroupMessage
+  property_count: 3
+  slug: amazon-neptune-reset-dbcluster-parameter-group-message
+- name: ResetDBParameterGroupMessage
+  property_count: 3
+  slug: amazon-neptune-reset-dbparameter-group-message
+- name: ResetGraphOutput
+  property_count: 15
+  slug: amazon-neptune-reset-graph-output
+- name: RestoreDBClusterFromSnapshotMessage
+  property_count: 20
+  slug: amazon-neptune-restore-dbcluster-from-snapshot-message
+- name: RestoreDBClusterToPointInTimeMessage
+  property_count: 18
+  slug: amazon-neptune-restore-dbcluster-to-point-in-time-message
+- name: RestoreGraphFromSnapshotInput
+  property_count: 7
+  slug: amazon-neptune-restore-graph-from-snapshot-input
+- name: RestoreGraphFromSnapshotOutput
+  property_count: 15
+  slug: amazon-neptune-restore-graph-from-snapshot-output
 - name: RestoreDBClusterFromSnapshotRequest
   property_count: 9
   slug: amazon-neptune-restoredbclusterfromsnapshotrequest
@@ -2006,6 +2514,42 @@ json_schemas:
 - name: SparqlStreamResponse
   property_count: 5
   slug: amazon-neptune-sparqlstreamresponse
+- name: StartExportTaskInput
+  property_count: 8
+  slug: amazon-neptune-start-export-task-input
+- name: StartExportTaskOutput
+  property_count: 10
+  slug: amazon-neptune-start-export-task-output
+- name: StartGraphOutput
+  property_count: 15
+  slug: amazon-neptune-start-graph-output
+- name: StartImportTaskInput
+  property_count: 8
+  slug: amazon-neptune-start-import-task-input
+- name: StartImportTaskOutput
+  property_count: 8
+  slug: amazon-neptune-start-import-task-output
+- name: StartIndexRebuildInput
+  property_count: 4
+  slug: amazon-neptune-start-index-rebuild-input
+- name: StartIndexRebuildOutput
+  property_count: 5
+  slug: amazon-neptune-start-index-rebuild-output
+- name: StartLoaderJobInput
+  property_count: 13
+  slug: amazon-neptune-start-loader-job-input
+- name: StartLoaderJobOutput
+  property_count: 2
+  slug: amazon-neptune-start-loader-job-output
+- name: StartMLDataProcessingJobInput
+  property_count: 15
+  slug: amazon-neptune-start-mldata-processing-job-input
+- name: StartMLModelTrainingJobInput
+  property_count: 18
+  slug: amazon-neptune-start-mlmodel-training-job-input
+- name: StartMLModelTransformJobInput
+  property_count: 14
+  slug: amazon-neptune-start-mlmodel-transform-job-input
 - name: StartLoaderJobInput
   property_count: 12
   slug: amazon-neptune-startloaderjobinput
@@ -2021,12 +2565,21 @@ json_schemas:
 - name: StartMLModelTransformJobInput
   property_count: 15
   slug: amazon-neptune-startmlmodeltransformjobinput
+- name: StopGraphOutput
+  property_count: 15
+  slug: amazon-neptune-stop-graph-output
 - name: Amazon Neptune Stream Record
   property_count: 5
   slug: amazon-neptune-stream-record
 - name: StreamEventId
   property_count: 2
   slug: amazon-neptune-streameventid
+- name: TagListMessage
+  property_count: 1
+  slug: amazon-neptune-tag-list-message
+- name: UpdateGraphOutput
+  property_count: 15
+  slug: amazon-neptune-update-graph-output
 - name: UpdateGraphInput
   property_count: 3
   slug: amazon-neptune-updategraphinput
@@ -2649,22 +3202,26 @@ jsonld:
   property_count: 20
   slug: amazon-neptune-streams-context
 layout: provider
+mcp_servers:
+- description: MCP server; 4 tools listed.
+  name: Amazon Neptune MCP Server
+  slug: amazon-neptune-mcp-server
 modified: '2026-09-16'
 name: Amazon Neptune
 nav: Providers
 network: true
-overview: 'Amazon Neptune publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon Neptune Management API, Data Processing API, DB Clusters API, and 25 more. Tagged areas include Amazon Web Services, Database, Graph Database, Gremlin, and Neptune.
+overview: 'Amazon Neptune is listed with 31 APIs on the [APIs.io](https://apis.io/) network, including Amazon Neptune Management API, DB Clusters API, DB Instances API, and 28 more. Tagged areas include Amazon Web Services, Database, Graph Database, Gremlin, and Neptune.
 
 
-  The Amazon Neptune catalog on APIs.io includes 10 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon Neptune catalog on APIs.io includes 10 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Neptune''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, release notes, and 71 more developer resources.'
+  Amazon Neptune''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, release notes, and 97 more developer resources.'
 plans:
 - name: Amazon Neptune Plans Pricing
   plan_count: 3
   slug: amazon-neptune-plans-pricing
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 4
   name: Amazon Neptune Rate Limits
@@ -2682,6 +3239,18 @@ rules:
     warn: 4
   slug: amazon-neptune-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Amazon Neptune API Rules
+  rule_count: 56
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-neptune-rules
+- authorship: generated
   effective_rule_count: 73
   extends:
   - spectral:oas
@@ -2695,43 +3264,62 @@ rules:
   slug: amazon-neptune-spectral-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 77.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.09
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 73.0
+    artifact_dirs: 46
+    catalog_earned: 82.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 42.0
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 59.7
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 79.3
     developer_ergonomics: 82.1
-    discoverability: 62.5
-    operational_transparency: 52.6
+    discoverability: 80.0
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 68.5
+  previous_composite: 77.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 28
+      marker_coverage: 70.5
+      total: 44
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

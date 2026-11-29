@@ -22,30 +22,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
-  name: Inaturalist Agentic Access
+  name: iNaturalist Agentic Access
   operation_count: 105
   slug: inaturalist-agentic-access
   summary_line: 105 operations · 51 acting
@@ -851,7 +855,7 @@ modified: '2026-06-13'
 name: iNaturalist
 nav: Providers
 network: true
-overview: 'iNaturalist publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotations API, Comments API, Controlled Terms API, and 18 more. Tagged areas include Biodiversity, Nature, Citizen Science, Wildlife, and Observations.
+overview: 'iNaturalist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Annotations API, Comments API, Controlled Terms API, and 18 more. Tagged areas include Biodiversity, Nature, Citizen Science, Wildlife, and Observations.
 
 
   The iNaturalist catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -862,7 +866,7 @@ plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 0
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Rate Limits
@@ -882,6 +886,23 @@ rules:
 score:
   band: thin
   composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.2
   coverage:
     artifact_dirs: 18
     catalog_earned: 52.3
@@ -889,15 +910,15 @@ score:
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 52.8
+    contract_quality: 57.6
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 37.1
+    operational_transparency: 9.5
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     contracts:
@@ -910,9 +931,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -920,11 +941,11 @@ score:
 screenshot: https://apis.io/screenshots/inaturalist/inaturalist-2026-06-20T183309.png
 security:
 - kind: authentication
-  name: Inaturalist Authentication
+  name: iNaturalist Authentication
   slug: inaturalist-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Inaturalist Domain Security
+  name: iNaturalist Domain Security
   slug: inaturalist-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: inaturalist

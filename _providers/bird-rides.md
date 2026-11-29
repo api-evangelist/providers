@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bird Rides Agentic Access
+  name: Bird Agentic Access
   operation_count: 10
   slug: bird-rides-agentic-access
   summary_line: 10 operations
@@ -58,36 +62,43 @@ apis:
   slug: bird-mobile-app-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 2
   description: GBFS auto-discovery and version metadata
   name: Bird Discovery API
   slug: bird-rides-discovery-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 1
   description: No-ride / no-parking polygon zones
   name: Bird Geofencing API
   slug: bird-rides-geofencing-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 1
   description: Rider-facing pricing plans
   name: Bird Pricing API
   slug: bird-rides-pricing-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 2
   description: Real-time feeds with 60-second TTL
   name: Bird Realtime API
   slug: bird-rides-realtime-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 2
   description: Docking-station information (mostly empty for free-floating Bird markets)
   name: Bird Stations API
   slug: bird-rides-stations-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 2
   description: System-level information and regions
   name: Bird System API
   slug: bird-rides-system-api
 - baseURL: https://mds.bird.co/gbfs/v2/public/{city}
   baseurl_source: declared
+  conformant_ops: 2
   description: Vehicle inventory and real-time availability
   name: Bird Vehicles API
   slug: bird-rides-vehicles-api
@@ -272,6 +283,31 @@ common:
   title: ''
   type: FinOps
   url: finops/bird-rides-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/bird-rides/terms/bird-rides-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bird-rides-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bird-rides/privacy/bird-rides-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bird-rides-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bird-rides/eligibility/bird-rides-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bird-rides-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bird-rides/ai-preferences/bird-rides-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bird-rides-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bird-rides/data-license/bird-rides-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bird-rides-data-license.yml
 created: '2026-05-25'
 description: Bird is a shared electric scooter and bike micromobility operator headquartered in Miami, Florida and operating as the global anchor brand of Third Lane Mobility, Inc. Founded in 2017 by Travis VanderZanden, Bird pioneered the dockless electric scooter category in Santa Monica, California and rapidly expanded to hundreds of cities across North America, Europe, and the Middle East. After overstating revenue, delisting from the NYSE in September 2023 (ticker BRDS), and filing Chapter 11 bankruptcy in December 2023, Bird emerged in April 2024 under the new private parent company Third Lane Mobility, Inc., which also owns the Spin brand acquired from TIER in September 2023. Bird operates the Bird Three e-scooter and a Bird Bikeshare service, plus the Bird Platform white-label program for independent fleet operators and a Cities partner program that ships "in-depth APIs" and operator dashboards to municipal partners. Bird publishes public General Bikeshare Feed Specification (GBFS)
   auto-discovery feeds at mds.bird.co for 88+ cities across 12 countries (AT, BE, CA, CH, DE, ES, FI, FR, IL, IT, PT, US), and operates a private city-data portal at city-data.bird.co for credentialed municipal API access. There is no public consumer / 3rd-party developer API or SDK — the consumer surface is the iOS and Android Bird apps, the Bird Three product site, and the Bikeshare site. The undocumented mobile backend at api.birdapp.com / api-auth.prod.birdapp.com is well-documented in the community WoBike project but is not officially sanctioned for third-party use.
@@ -301,7 +337,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Bird Rides Finops
+  name: Bird Finops
   primary_unit: ''
   service_category: ''
   slug: bird-rides-finops
@@ -327,21 +363,21 @@ modified: '2026-05-25'
 name: Bird
 nav: Providers
 network: true
-overview: 'Bird publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Geofencing API, Pricing API, and 7 more. Tagged areas include Micromobility, Shared Mobility, Electric Scooters, E-Scooter, and E-Bikes.
+overview: 'Bird publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Discovery API, Geofencing API, Pricing API, and 7 more. Tagged areas include Micromobility, Shared Mobility, Electric Scooters, E-Scooter, and E-Bikes.
 
 
   The Bird catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bird''s developer surface includes documentation, support, engineering blog, terms of service, privacy policy, and 32 more developer resources.'
+  Bird''s developer surface includes documentation, support, engineering blog, terms of service, privacy policy, and 37 more developer resources.'
 plans:
-- name: Bird Rides Plans Pricing
+- name: Bird Plans Pricing
   plan_count: 4
   slug: bird-rides-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Bird Rides Rate Limits
+  name: Bird Rate Limits
   slug: bird-rides-rate-limits
 rules:
 - authorship: generated
@@ -357,9 +393,20 @@ rules:
   slug: bird-rides-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 37.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.87
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -367,12 +414,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 29.8
     contract_governance: 23.5
-    contract_quality: 59.9
+    contract_quality: 67.2
     developer_ergonomics: 25.0
-    discoverability: 58.0
-    operational_transparency: 2.6
+    discoverability: 66.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -380,7 +427,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.6
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -393,9 +440,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -404,7 +451,7 @@ score:
 screenshot: https://apis.io/screenshots/bird-rides/bird-rides-2026-06-20T173255.png
 security:
 - kind: domain-security
-  name: Bird Rides Domain Security
+  name: Bird Domain Security
   slug: bird-rides-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bird-rides

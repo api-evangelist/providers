@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -71,6 +75,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/estateguru
+- group: commercial
+  href: https://artifacts.apis.io/estateguru/terms/estateguru-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/estateguru-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/estateguru/privacy/estateguru-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/estateguru-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/estateguru/eligibility/estateguru-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/estateguru-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/estateguru/ai-preferences/estateguru-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/estateguru-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/estateguru/data-license/estateguru-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/estateguru-data-license.yml
 created: '2026-07-17'
 description: Estateguru is a pan-European property-backed crowdfunding and P2P lending platform headquartered in Tallinn, Estonia. Founded in 2013, it connects retail and institutional investors with short-to-medium-term business loans secured by registered mortgages on real estate, operating across Estonia, Latvia, Lithuania, Finland, Germany, Spain and Portugal. The platform has facilitated over EUR 935 million in funding for 150,000+ investors from more than 100 countries and holds an EU ECSPR crowdservice-provider licence. Estateguru operates as a consumer investment product through its website and iOS/Android mobile apps; it publishes no public developer API, OpenAPI definition, SDKs, or agent surface. This profile was added to the API Evangelist network as a portfolio lead of Speedinvest and enriched with its genuinely published company link properties.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/estateguru.png
@@ -82,13 +111,24 @@ network: true
 overview: 'Estateguru is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Crowdfunding, P2P Lending, and Fintech.
 
 
-  Estateguru''s developer surface includes engineering blog, signup flow, support, and 5 more developer resources.'
-random_paper: 17
+  Estateguru''s developer surface includes engineering blog, signup flow, support, and 10 more developer resources.'
+random_paper: 5
 score:
   band: minimal
-  composite: 4.2
+  composite: 6.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 8.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.16
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -96,12 +136,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -116,15 +156,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 4.2
+  previous_composite: 6.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

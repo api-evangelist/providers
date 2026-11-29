@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Quissly's REST API powers AI product search (QSearch) and the conversational shopping assistant (QChat) for any e-commerce platform, alongside native Shopify, WooCommerce and CS-Cart plugins.
@@ -133,6 +137,31 @@ common:
   title: ''
   type: Security
   url: security/quissly-inc-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/quissly-inc/terms/quissly-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quissly-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quissly-inc/privacy/quissly-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quissly-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quissly-inc/eligibility/quissly-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quissly-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/quissly-inc/ai-preferences/quissly-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/quissly-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/quissly-inc/data-license/quissly-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quissly-inc-data-license.yml
 created: '2026-07-17'
 description: Quissly, Inc. is a Delaware-based SaaS company building an AI-powered search and conversational commerce platform for online stores. Its two products, QSearch and QChat, replace keyword search with semantic AI that understands natural-language queries like "something to wear to a beach wedding" and maps them to relevant products. QSearch offers semantic and visual similarity search, synonym/typo handling, voice search, AI recommendations, custom merchandising rules and a real-time analytics dashboard across 40+ languages; QChat is a conversational shopping assistant with product Q&A, guided shopping, personalization, and omnichannel/live-chat human handoff. Quissly is a fully managed SaaS with sub-100ms search, a REST API, and native Shopify, WooCommerce and CS-Cart plugins, surfaced in the API Evangelist network as a 500 Global portfolio company.
 image: https://quissly.com/images/og-default.png
@@ -144,17 +173,28 @@ network: true
 overview: 'Quissly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Search, Artificial Intelligence, and Conversational Commerce.
 
 
-  Quissly''s developer surface includes documentation, pricing, signup flow, engineering blog, changelog, and 15 more developer resources.'
+  Quissly''s developer surface includes documentation, pricing, signup flow, engineering blog, changelog, and 20 more developer resources.'
 plans:
-- name: Quissly Inc Plans
+- name: Quissly Plans
   plan_count: 10
   slug: quissly-inc-plans
-random_paper: 1
+random_paper: 9
 score:
   band: thin
-  composite: 29.2
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.56
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -162,12 +202,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -175,15 +215,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.2
+  previous_composite: 28.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,11 +233,11 @@ score:
 screenshot: https://apis.io/screenshots/quissly-inc/quissly-inc-2026-09-02T152710.png
 security:
 - kind: domain-security
-  name: Quissly Inc Domain Security
+  name: Quissly Domain Security
   slug: quissly-inc-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Quissly Inc Vulnerability Disclosure
+  name: Quissly Vulnerability Disclosure
   slug: quissly-inc-vulnerability-disclosure
   summary_line: contact published
 slug: quissly-inc

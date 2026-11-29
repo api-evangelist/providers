@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for patient outreach, consent checking and auditing, record-location search, test-patient creation, and usage reporting, plus a FHIR R4 server ($everything) for standards-based access to a co
@@ -175,6 +179,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/healthex/compliance/healthex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/healthex-compliance.yml
 created: '2026-07-17'
 description: HealthEx is a patient-centric health-data-rights platform that securely unifies an individual's medical records across places of care into one connected history, and lets them share that record — under explicit, patient-initiated consent — with providers, apps, and AI services. It operates as an Information Access Services (IAS) Provider on the TEFCA network, complies with HIPAA privacy rules, and reaches records across more than 80% of U.S. care providers. For developers HealthEx exposes a REST admin API (patient outreach, consent checking and auditing, record-location search, usage), a FHIR R4 server ($everything, USCDIv3), and a hosted Model Context Protocol server that gives AI agents governed, consent-scoped access to a patient's health record.
 image: https://framerusercontent.com/assets/91Fl8WPMZvfgNsG45g8tmHf88w.png
@@ -190,18 +199,29 @@ network: true
 overview: 'HealthEx is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Records, FHIR, and Patient Consent.
 
 
-  HealthEx''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 11
+  HealthEx''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 22 more developer resources.'
+random_paper: 19
 scopes:
-- name: Healthex Scopes
+- name: HealthEx Scopes
   scope_count: 5
   slug: healthex-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.2
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.69
+      facet: regulatory
+      mean: 12.1
+      score: 36.7
+      weight: 0.15
+    base: 32.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.85
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -209,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 37.2
+    operational_transparency: 28.6
+  previous_composite: 35.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -229,9 +249,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -240,15 +260,15 @@ score:
 screenshot: https://apis.io/screenshots/healthex/healthex-2026-07-25T220838.png
 security:
 - kind: authentication
-  name: Healthex Authentication
+  name: HealthEx Authentication
   slug: healthex-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Healthex Domain Security
+  name: HealthEx Domain Security
   slug: healthex-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Healthex Trust Center
+  name: HealthEx Trust Center
   slug: healthex-trust-center
   summary_line: HIPAA, TEFCA
 skill_count: 3

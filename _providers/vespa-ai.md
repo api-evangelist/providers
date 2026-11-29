@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bound
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 23.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Vespa Ai Agentic Access
+  name: Vespa Agentic Access
   operation_count: 18
   slug: vespa-ai-agentic-access
   summary_line: 18 operations · 8 acting
@@ -280,14 +284,24 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://blog.vespa.ai/public-mcp-interns/
+- group: commercial
+  href: https://artifacts.apis.io/vespa-ai/terms/vespa-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vespa-ai-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/vespa-ai/data-license/vespa-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vespa-ai-data-license.yml
 created: '2026-05-25'
 description: Vespa is an open-source AI search engine, big-data serving engine, and vector database originally developed inside Yahoo and spun out as Vespa.ai AS. Vespa combines vector search, text search (BM25), structured filtering, and machine-learned ranking — including native tensor inference — into a single distributed serving engine that scales to billions of documents with sub-100ms latency. Vespa Cloud is the fully managed commercial offering operated by the Vespa.ai team across AWS and GCP, with Startup, Basic, Commercial, and Enterprise plans plus a Self-Managed option for customers running the open-source engine on their own infrastructure. Vespa is widely used at Spotify, Perplexity, Yahoo, Farfetch, and Elicit for search, recommendation, personalization, and Retrieval-Augmented Generation (RAG).
 examples:
 - key_count: 2
-  name: Vespa Ai Document Put Example
+  name: Vespa Document Put Example
   slug: vespa-ai-document-put-example
 - key_count: 2
-  name: Vespa Ai Query Example
+  name: Vespa Query Example
   slug: vespa-ai-query-example
 features:
 - Open-source under Apache 2.0
@@ -313,7 +327,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Vespa Ai Finops
+  name: Vespa Finops
   primary_unit: vcpu hour
   service_category: ''
   slug: vespa-ai-finops
@@ -340,7 +354,7 @@ json_schemas:
   property_count: 10
   slug: vespa-ai-query
 json_structures:
-- name: Vespa Ai Document Structure
+- name: Vespa Document Structure
   property_count: 0
   slug: vespa-ai-document-structure
 jsonld:
@@ -353,21 +367,21 @@ modified: '2026-09-13'
 name: Vespa
 nav: Providers
 network: true
-overview: 'Vespa publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Query API, Documents API, Visit API, and 6 more. Tagged areas include Artificial Intelligence, Search, Vector Search, Big Data, and Machine Learning.
+overview: 'Vespa publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Query API, Documents API, Visit API, and 6 more. Tagged areas include Artificial Intelligence, Search, Vector Search, Big Data, and Machine Learning.
 
 
   The Vespa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vespa''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, developer console, support, and 35 more developer resources.'
+  Vespa''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, developer console, support, and 37 more developer resources.'
 plans:
-- name: Vespa Ai Plans Pricing
+- name: Vespa Plans Pricing
   plan_count: 5
   slug: vespa-ai-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 6
-  name: Vespa Ai Rate Limits
+  name: Vespa Rate Limits
   slug: vespa-ai-rate-limits
 rules:
 - authorship: generated
@@ -395,9 +409,31 @@ rules:
   slug: vespa-ai-rules
 score:
   band: developing
-  composite: 52.5
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: base
+      contribution: 3.59
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.82
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 70.0
     catalog_earned_first_party: 12.0
     catalog_gap: 45.0
@@ -405,16 +441,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 51.8
+    contract_quality: 56.4
     developer_ergonomics: 53.6
     discoverability: 69.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 52.5
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     contracts:
@@ -428,8 +464,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -437,15 +473,15 @@ score:
 screenshot: https://apis.io/screenshots/vespa-ai/vespa-ai-2026-06-20T201005.png
 security:
 - kind: authentication
-  name: Vespa Ai Authentication
+  name: Vespa Authentication
   slug: vespa-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Vespa Ai Domain Security
+  name: Vespa Domain Security
   slug: vespa-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Vespa Ai Vulnerability Disclosure
+  name: Vespa Vulnerability Disclosure
   slug: vespa-ai-vulnerability-disclosure
   summary_line: Intigriti · security.txt · contact published
 slug: vespa-ai

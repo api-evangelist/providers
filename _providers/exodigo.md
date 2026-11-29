@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -110,6 +114,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/exodigo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/exodigo/terms/exodigo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exodigo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exodigo/privacy/exodigo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exodigo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exodigo/eligibility/exodigo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exodigo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/exodigo/ai-preferences/exodigo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/exodigo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/exodigo/data-license/exodigo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exodigo-data-license.yml
 created: '2026-08-04'
 description: Exodigo is a subsurface intelligence company that maps what is underground and above ground without digging. Founded in 2021 by former Israeli intelligence officers and headquartered in the San Francisco Bay Area, it fuses ground-penetrating radar, electromagnetic (TDEM/FDEM), magnetic gradiometry and electrical sensing with GPS-RTK positioning, then processes the combined signal with AI to produce geolocated 3D maps of buried utilities, foundations and geotechnical conditions. Products span ExoInfo remote data intelligence (AI compilation of public records, engineering documents and imagery), on-site reality capture, AI engineering and digitization, and utility relocation services. Deliverables are handed to customers as GIS and CAD artifacts (Esri ArcGIS, AutoCAD, BIM) and through a client portal rather than a public developer API — as of this profiling pass Exodigo publishes no developer portal, API documentation, OpenAPI/AsyncAPI specification, SDK or MCP server. Customers
   include LA Metro, Caltrans, National Grid, VINCI Construction and state DOTs.
@@ -122,13 +151,24 @@ network: true
 overview: 'Exodigo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Subsurface, Underground Mapping, Geophysics, and Infrastructure.
 
 
-  Exodigo''s developer surface includes engineering blog, support, YouTube channel, and 13 more developer resources.'
-random_paper: 7
+  Exodigo''s developer surface includes engineering blog, support, YouTube channel, and 18 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 11.0
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 13.2
+      score: 6.2
+      weight: 0.15
+    base: 13.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.46
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -136,21 +176,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 11.0
+  previous_composite: 12.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

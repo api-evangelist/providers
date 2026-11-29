@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -109,6 +113,11 @@ collections:
   name: Sound Transit OneBusAway Agencies Vehicles API
   slug: open-sound-transit-vehicles-api
 common:
+- group: other
+  href: https://artifacts.apis.io/sound-transit/capabilities/sound-transit-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sound-transit-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/sound-transit/plans/sound-transit-plans-pricing.yml
   title: ''
@@ -190,6 +199,21 @@ common:
   title: ''
   type: Real-Time Coverage
   url: https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd
+- group: commercial
+  href: https://artifacts.apis.io/sound-transit/terms/sound-transit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sound-transit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sound-transit/eligibility/sound-transit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sound-transit-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sound-transit/data-license/sound-transit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sound-transit-data-license.yml
 created: '2026-03-16'
 description: Sound Transit is a regional transit authority serving the Seattle-Puget Sound area of Washington State, operating light rail, commuter rail, and express bus services. The Sound Transit Open Transit Data (OTD) program provides GTFS static and real-time data feeds, OneBusAway API access, and GTFS-RT service alerts for transit application developers and researchers.
 examples:
@@ -226,18 +250,18 @@ modified: '2026-05-19'
 name: Sound Transit
 nav: Providers
 network: true
-overview: 'Sound Transit publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agencies API, Arrivals And Departures API, Routes API, and 4 more. Tagged areas include Transit, Transportation, GTFS, Real-Time, and Public Transit.
+overview: 'Sound Transit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agencies API, Arrivals And Departures API, Routes API, and 4 more. Tagged areas include Transit, Transportation, GTFS, Real-Time, and Public Transit.
 
 
   The Sound Transit catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sound Transit''s developer surface includes developer portal, support, and 17 more developer resources.'
+  Sound Transit''s developer surface includes developer portal, support, and 21 more developer resources.'
 plans:
 - name: Sound Transit Plans Pricing
   plan_count: 3
   slug: sound-transit-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 5
   name: Sound Transit Rate Limits
@@ -268,9 +292,20 @@ rules:
   slug: sound-transit-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 34.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 58.5
     catalog_earned_first_party: 0.0
     catalog_gap: 56.5
@@ -278,13 +313,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 52.4
+    contract_quality: 57.0
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.8
+    operational_transparency: 11.9
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -297,9 +332,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

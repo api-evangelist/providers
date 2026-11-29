@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.9
-  scored_at: '2026-11-06'
+  score: 49.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public HTTP envelope for admitted agent apps.
@@ -45,11 +49,17 @@ apis:
   slug: rails-agent-api
 - baseURL: https://rails.so
   baseurl_source: declared
+  conformant_ops: 1
   description: Public HTTP envelope for admitted agent apps. OAuth issuer is rails.so; each MCP resource has its own audience. Tool names and schemas are release-bound and come from authenticated tools/list, not thi
   name: Agent Rails public MCP and OAuth HTTP API API
   slug: agent-rails-public-mcp-and-oauth-http-api-api
 artifact_total: 9
 common:
+- group: agent
+  href: https://artifacts.apis.io/rails-so/mcp/rails-so-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/rails-so-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/rails-so/rules/rails-so-rules.yml
   title: ''
@@ -125,6 +135,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://rails.so/privacy
+- group: commercial
+  href: https://artifacts.apis.io/rails-so/terms/rails-so-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rails-so-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rails-so/privacy/rails-so-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rails-so-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rails-so/eligibility/rails-so-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rails-so-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rails-so/ai-preferences/rails-so-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rails-so-ai-preferences.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -168,14 +198,14 @@ modified: '2026-10-29'
 name: rails-so
 nav: Providers
 network: true
-overview: 'rails-so publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Rails public MCP and OAuth HTTP API API, and 1 more. Tagged areas include Artificial Intelligence, Automation, Productivity, Collaboration, and ChatGPT.
+overview: 'rails-so publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Agent Rails public MCP and OAuth HTTP API API, and 1 more. Tagged areas include Artificial Intelligence, Automation, Productivity, Collaboration, and ChatGPT.
 
 
   The rails-so catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  rails-so''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 18
+  rails-so''s developer surface includes documentation and 20 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -191,21 +221,38 @@ rules:
   slug: rails-so-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.92
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 52.8
-    developer_ergonomics: 11.2
-    discoverability: 73.2
+    contract_quality: 59.5
+    developer_ergonomics: 16.0
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -213,26 +260,26 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.4
+  previous_composite: 35.9
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: domain-security
-  name: Rails So Domain Security
+  name: rails-so Domain Security
   slug: rails-so-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rails-so

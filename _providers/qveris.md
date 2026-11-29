@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Qveris Agentic Access
+  name: QVeris Agentic Access
   operation_count: 2
   slug: qveris-agentic-access
   summary_line: 2 operations · 2 acting
@@ -206,6 +210,21 @@ common:
   title: ''
   type: HelpCenter
   url: https://qveris.ai/help
+- group: commercial
+  href: https://artifacts.apis.io/qveris/terms/qveris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qveris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qveris/privacy/qveris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qveris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qveris/eligibility/qveris-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qveris-eligibility.yml
 created: '2026-10-30'
 description: QVeris AI, LLC provides a unified platform that aggregates professional data services and tools, enabling AI applications to discover, inspect, and invoke data sources directly within their existing workflows. The platform offers a Model Connectivity Protocol (MCP) server, CLI, SDKs, and a sandboxed execution environment, delivering structured JSON results, usage tracking, and credit‑based billing. By connecting to finance, research, product, and other data providers, QVeris empowers developers to enrich AI models with reliable, up‑to‑date information.
 image: https://qveris.ai/logo-color.png
@@ -237,15 +256,15 @@ overview: 'QVeris publishes 1 API contract indexed on the [APIs.io](https://apis
   The QVeris catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  QVeris'' developer surface includes CLI, authentication, sandbox, changelog, API reference, documentation, getting-started guide, and 26 more developer resources.'
+  QVeris'' developer surface includes CLI, authentication, sandbox, changelog, API reference, documentation, getting-started guide, and 29 more developer resources.'
 plans:
-- name: Qveris Plans Pricing
+- name: QVeris Plans Pricing
   plan_count: 0
   slug: qveris-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Qveris Rate Limits
+  name: QVeris Rate Limits
   slug: qveris-rate-limits
 rules:
 - authorship: generated
@@ -261,35 +280,52 @@ rules:
     warn: 1
   slug: qveris-rules
 scopes:
-- name: Qveris Scopes
+- name: QVeris Scopes
   scope_count: 0
   slug: qveris-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 42.4
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.65
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 55.1
-    developer_ergonomics: 47.6
+    contract_quality: 62.0
+    developer_ergonomics: 69.0
     discoverability: 75.0
-    operational_transparency: 15.8
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.4
+  previous_composite: 54.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -304,25 +340,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/qveris/qveris-2026-11-03T141845.png
 security:
 - kind: authentication
-  name: Qveris Authentication
+  name: QVeris Authentication
   slug: qveris-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Qveris Domain Security
+  name: QVeris Domain Security
   slug: qveris-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Qveris Vulnerability Disclosure
+  name: QVeris Vulnerability Disclosure
   slug: qveris-vulnerability-disclosure
   summary_line: no policy recorded
 slug: qveris

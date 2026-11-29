@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The core open-source Tuva dbt package that transforms healthcare data from the Tuva Input Layer into the Tuva Core Data Model and Data Marts, including data-quality tests, normalization, claims prepro
@@ -251,6 +255,31 @@ common:
   title: ''
   type: Community
   url: https://thetuvaproject.com/community/community-overview
+- group: commercial
+  href: https://artifacts.apis.io/tuva-health/terms/tuva-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tuva-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tuva-health/privacy/tuva-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tuva-health-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/tuva-health/deprecation/tuva-health-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/tuva-health-deprecation-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/tuva-health/ai-preferences/tuva-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tuva-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tuva-health/data-license/tuva-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tuva-health-data-license.yml
 created: '2026-07-24'
 description: 'Tuva Health, Inc. is a United States healthcare data company behind The Tuva Project, an open-source, warehouse-native data-transformation platform that harmonizes, validates, normalizes, and enriches raw healthcare data - medical and pharmacy claims, EHR clinical data, ADT feeds, and HL7 FHIR sources - into an analytics-ready Core Data Model and a library of Data Marts (AHRQ measures, readmissions, quality measures, chronic conditions, CCSR, pharmacy). It is delivered primarily as a dbt package plus Python utilities (FHIR Inferno) and a family of source connectors that run inside the customer''s own cloud data warehouse - Snowflake, Databricks, Google BigQuery, Amazon Redshift, or Microsoft Fabric - rather than as a hosted service. Tuva is not a FHIR API vendor: FHIR R4 is a supported input format that Tuva flattens and maps into its Input Layer, not a live FHIR server it operates. It does ship one HTTP API - Tuva EMPI, an Apache-2.0 enterprise master patient index with a
   documented OpenAPI 3.0.3 contract - but that too is customer-deployed from OCI images, so there is no Tuva-operated API host. The company pairs the open-source project with a commercial Core Platform and named services. Home market is the United States.'
@@ -268,18 +297,18 @@ modified: '2026-10-06'
 name: Tuva Health
 nav: Providers
 network: true
-overview: 'Tuva Health publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Config API, Data Sources API, Check API, and 8 more. Tagged areas include Healthcare, United States, Health Data, FHIR, and Interoperability.
+overview: 'Tuva Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Config API, Data Sources API, Check API, and 8 more. Tagged areas include Healthcare, United States, Health Data, FHIR, and Interoperability.
 
 
   The Tuva Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tuva Health''s developer surface includes engineering blog, documentation, getting-started guide, changelog, support, API reference, authentication, and 28 more developer resources.'
+  Tuva Health''s developer surface includes engineering blog, documentation, getting-started guide, changelog, support, API reference, authentication, and 33 more developer resources.'
 plans:
 - name: Tuva Health Plans Pricing
   plan_count: 0
   slug: tuva-health-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Tuva Health Rate Limits
@@ -299,9 +328,26 @@ rules:
   slug: tuva-health-rules
 score:
   band: developing
-  composite: 43.6
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.09
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -309,12 +355,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 37.0
+    contract_quality: 40.3
     developer_ergonomics: 80.4
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -322,7 +368,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 43.6
+  previous_composite: 46.1
   provenance:
     conformance: first-party
     contracts:
@@ -337,9 +383,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

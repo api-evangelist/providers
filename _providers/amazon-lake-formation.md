@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
-  human_in_the_loop: 1
+- acting_count: 44
+  human_in_the_loop: 2
   name: Amazon Lake Formation Agentic Access
-  operation_count: 7
+  operation_count: 69
   slug: amazon-lake-formation-agentic-access
-  summary_line: 7 operations · 4 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 69 operations · 44 acting · 2 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://lakeformation.amazonaws.com
   baseurl_source: declared
@@ -76,7 +81,7 @@ arazzos:
 - description: Revoke a principal's permissions on a resource and verify they were removed.
   name: Amazon Lake Formation Revoke Permissions and Verify
   slug: amazon-lake-formation-revoke-and-verify-workflow
-artifact_total: 36
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Amazon Lake Formation API
@@ -88,6 +93,107 @@ collections:
   name: Amazon Lake Formation API
   slug: open-amazon-lake-formation
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/rules/amazon-lake-formation-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-lake-formation-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/rules/amazon-lake-formation-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-lake-formation-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/rules/amazon-lake-formation-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-lake-formation-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/vocabulary/amazon-lake-formation-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-lake-formation-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/data-model/amazon-lake-formation-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-lake-formation-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-lake-formation/cli/amazon-lake-formation-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-lake-formation-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-lake-formation/changelog/amazon-lake-formation-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-lake-formation-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/lifecycle/amazon-lake-formation-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-lake-formation-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/errors/amazon-lake-formation-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-lake-formation-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/errors/amazon-lake-formation-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-lake-formation-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-lake-formation/conformance/amazon-lake-formation-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-lake-formation-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-lake-formation/llms/amazon-lake-formation-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-lake-formation-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-lake-formation/well-known/amazon-lake-formation-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-lake-formation-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-lake-formation/well-known/amazon-lake-formation-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-lake-formation-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lake-formation/hosts/amazon-lake-formation-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-lake-formation-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lake-formation/vendors/amazon-lake-formation-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-lake-formation-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-lake-formation/packages/amazon-lake-formation-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-lake-formation-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: other
   href: https://artifacts.apis.io/amazon-lake-formation/capabilities/amazon-lake-formation-capability-edges.yml
   title: ''
@@ -215,10 +321,6 @@ common:
   title: ''
   type: Pricing
   url: https://aws.amazon.com/lake-formation/pricing/
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://aws.amazon.com/lake-formation/getting-started/
 - group: operate
   title: ''
   type: FAQ
@@ -249,6 +351,21 @@ common:
   title: ''
   type: Portal
   url: https://aws.amazon.com/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-lake-formation/terms/amazon-lake-formation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-lake-formation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-lake-formation/compliance/amazon-lake-formation-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-lake-formation-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-lake-formation/ai-preferences/amazon-lake-formation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-lake-formation-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Lake Formation is a service that makes it easy to set up a secure data lake in days, providing centralized governance and security for data stored in Amazon S3 and other AWS data stores with fine-grained access control.
 examples:
@@ -279,12 +396,30 @@ finops:
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: CreateLakeFormationIdentityCenterConfigurationRequest
+  property_count: 5
+  slug: amazon-lake-formation-create-lake-formation-identity-center-configuration-request
+- name: DescribeLakeFormationIdentityCenterConfigurationResponse
+  property_count: 7
+  slug: amazon-lake-formation-describe-lake-formation-identity-center-configuration-response
+- name: GetTableObjectsRequest
+  property_count: 8
+  slug: amazon-lake-formation-get-table-objects-request
+- name: GetTemporaryGluePartitionCredentialsRequest
+  property_count: 6
+  slug: amazon-lake-formation-get-temporary-glue-partition-credentials-request
+- name: GetTemporaryGlueTableCredentialsRequest
+  property_count: 7
+  slug: amazon-lake-formation-get-temporary-glue-table-credentials-request
 - name: Permission
   property_count: 3
   slug: amazon-lake-formation-permission
 - name: DataLakeResource
   property_count: 3
   slug: amazon-lake-formation-resource
+- name: UpdateLakeFormationIdentityCenterConfigurationRequest
+  property_count: 5
+  slug: amazon-lake-formation-update-lake-formation-identity-center-configuration-request
 json_structures:
 - name: Amazon Lake Formation Permission Structure
   property_count: 3
@@ -302,20 +437,20 @@ modified: '2026-09-16'
 name: Amazon Lake Formation
 nav: Providers
 network: true
-overview: 'Amazon Lake Formation publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Resources API and Lake Formation Operations API. Tagged areas include Access Control, Analytics, Amazon Web Services, Data Governance, and Data Lake.
+overview: 'Amazon Lake Formation is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Resources API and Lake Formation Operations API. Tagged areas include Access Control, Analytics, Amazon Web Services, Data Governance, and Data Lake.
 
 
-  The Amazon Lake Formation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Lake Formation catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Lake Formation''s developer surface includes authentication, engineering blog, support, developer console, CLI, developer portal, documentation, and 29 more developer resources.'
+  Amazon Lake Formation''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, engineering blog, support, and 52 more developer resources.'
 plans:
 - name: Amazon Lake Formation Plans Pricing
   plan_count: 0
   slug: amazon-lake-formation-plans-pricing
-random_paper: 12
+random_paper: 18
 rate_limits:
-- limit_count: 5
+- limit_count: 7
   name: Amazon Lake Formation Rate Limits
   slug: amazon-lake-formation-rate-limits
 rules:
@@ -331,6 +466,18 @@ rules:
     warn: 3
   slug: amazon-lake-formation-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Amazon Lake Formation API Rules
+  rule_count: 55
+  severity_counts:
+    error: 53
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-lake-formation-rules
+- authorship: generated
   effective_rule_count: 63
   extends:
   - spectral:oas
@@ -343,44 +490,63 @@ rules:
     warn: 13
   slug: amazon-lake-formation-spectral-rules
 score:
-  band: strong
-  composite: 59.5
+  band: exemplar
+  composite: 68.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.19
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 44
+    catalog_earned: 72.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 27.3
-    contract_quality: 64.5
+    access_clarity: 59.6
+    contract_governance: 31.8
+    contract_quality: 74.8
     developer_ergonomics: 67.9
-    discoverability: 73.2
-    operational_transparency: 36.8
+    discoverability: 85.7
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.1
+  previous_composite: 68.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 66.7
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

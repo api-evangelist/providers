@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 13.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ringback missed‑call text‑back service documentation
@@ -45,6 +49,11 @@ apis:
   slug: ringback
 artifact_total: 4
 common:
+- group: agent
+  href: https://artifacts.apis.io/0xpi-com/mcp/0xpi-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/0xpi-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/0xpi-com/plans/0xpi-com-plans-pricing.yml
   title: ''
@@ -108,6 +117,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/daleweaver1981
+- group: other
+  href: https://artifacts.apis.io/0xpi-com/privacy/0xpi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0xpi-com-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation exists but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec is published.
@@ -127,34 +141,45 @@ network: true
 overview: '0xpi-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Tools, SEO, Software, and Marketing.
 
 
-  0xpi-com''s developer surface includes documentation, getting-started guide, engineering blog, and 11 more developer resources.'
+  0xpi-com''s developer surface includes documentation, getting-started guide, engineering blog, and 13 more developer resources.'
 plans:
-- name: 0Xpi Com Plans Pricing
+- name: 0xpi-com Plans Pricing
   plan_count: 2
   slug: 0xpi-com-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: 0Xpi Com Rate Limits
+  name: 0xpi-com Rate Limits
   slug: 0xpi-com-rate-limits
 score:
   band: emerging
-  composite: 15.5
+  composite: 19.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.66
+      facet: regulatory
+      mean: 18.4
+      score: 7.3
+      weight: 0.15
+    base: 21.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.49
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 64.3
-    operational_transparency: 2.6
+    developer_ergonomics: 31.0
+    discoverability: 66.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -168,18 +193,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.9
+  previous_composite: 19.5
   provenance:
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -187,7 +212,7 @@ score:
 screenshot: https://apis.io/screenshots/0xpi-com/0xpi-com-2026-11-03T120057.png
 security:
 - kind: domain-security
-  name: 0Xpi Com Domain Security
+  name: 0xpi-com Domain Security
   slug: 0xpi-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 0xpi-com

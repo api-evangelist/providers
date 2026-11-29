@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 1.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful API for the Litmos learning management system enabling management of users, teams, courses, learning paths, enrollments, assessments, and completion records. Supports JSON and XML data formats
@@ -129,14 +133,25 @@ plans:
 - name: Litmos Plans Pricing
   plan_count: 3
   slug: litmos-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 2
   name: Litmos Rate Limits
   slug: litmos-rate-limits
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.76
+      facet: regulatory
+      mean: 18.4
+      score: 0.0
+      weight: 0.15
+    base: 18.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.61
   coverage:
     artifact_dirs: 10
     catalog_earned: 42.0
@@ -146,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 15.7
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Education & Research
     regime_id: education
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

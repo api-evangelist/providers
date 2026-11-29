@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -130,6 +134,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/apiway/workspace
+- group: commercial
+  href: https://artifacts.apis.io/apiway/terms/apiway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiway/privacy/apiway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apiway/eligibility/apiway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apiway/ai-preferences/apiway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apiway-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiway/data-license/apiway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiway-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -150,37 +179,48 @@ network: true
 overview: 'Apiway is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Workspace, Automation, and No-Code.
 
 
-  Apiway''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 13 more developer resources.'
+  Apiway''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
 plans:
 - name: Apiway Plans Pricing
   plan_count: 7
   slug: apiway-plans-pricing
-random_paper: 3
+random_paper: 1
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 35.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.74
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 36.9
+    developer_ergonomics: 61.9
     discoverability: 55.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 35.7
+  previous_composite: 34.7
   provenance:
     mcp: unknown
   regulatory:
@@ -188,10 +228,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

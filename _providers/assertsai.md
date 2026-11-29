@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/assertsai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/assertsai/terms/assertsai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/assertsai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/assertsai/privacy/assertsai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/assertsai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/assertsai/eligibility/assertsai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/assertsai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/assertsai/ai-preferences/assertsai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/assertsai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/assertsai/data-license/assertsai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/assertsai-data-license.yml
 created: '2026-07-17'
 description: Asserts.ai is an observability intelligence platform for Prometheus and OpenTelemetry that automatically models the entities in your infrastructure and application metrics, applies golden-signal and SLO PromQL rules to surface anomalies, and correlates related failures into root-cause workbenches to cut mean-time-to-resolution. It also ships a Data Distiller for reducing metric cardinality and observability cost. Asserts was acquired by Grafana Labs in November 2023 and is now delivered as part of Grafana Cloud; its standalone website, docs, and GitHub organization are archived and no longer maintained.
 image: https://storage.ghost.io/c/00/4c/004c629c-fae8-4899-adc3-1d46a93ea53e/content/images/2023/04/Share-1.png
@@ -89,13 +118,24 @@ network: true
 overview: 'Asserts.ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Observability, Monitoring, Prometheus, and OpenTelemetry.
 
 
-  Asserts.ai''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
-random_paper: 15
+  Asserts.ai''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 12.6
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.83
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 55.4
-    operational_transparency: 5.3
-  previous_composite: 12.6
+    operational_transparency: 4.8
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,7 +167,7 @@ score:
 screenshot: https://apis.io/screenshots/assertsai/assertsai-2026-07-25T201438.png
 security:
 - kind: domain-security
-  name: Assertsai Domain Security
+  name: Asserts.ai Domain Security
   slug: assertsai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: assertsai

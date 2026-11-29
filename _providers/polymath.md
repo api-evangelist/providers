@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 4
-  name: Polymath Agentic Access
+  name: Polymath Robotics Agentic Access
   operation_count: 37
   slug: polymath-agentic-access
   summary_line: 37 operations · 18 acting · 4 human-in-the-loop
@@ -239,6 +243,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/polymath/terms/polymath-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/polymath-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/polymath/privacy/polymath-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/polymath-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/polymath/eligibility/polymath-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/polymath-eligibility.yml
 created: '2026-07-17'
 description: 'Polymath Robotics builds general autonomy and safety software for off-highway and industrial vehicles such as tractors, loaders, dozers, and mining trucks. Its Synapse REST API lets developers command a real or simulated Polymath-powered vehicle: sending GPS and relative waypoints, issuing motion and vehicle commands, reading combined autonomy, navigation, and vehicle feedback, managing exclusive teleoperation control leases, and streaming media over LiveKit. Caladan, its browser-based simulation environment, lets teams build and test autonomous behaviors in Python without ROS, Gazebo, or Linux before deploying to physical machines. Founded in 2021 (YC S22), San Francisco.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/polymath.png
@@ -247,14 +266,14 @@ modified: '2026-10-06'
 name: Polymath Robotics
 nav: Providers
 network: true
-overview: 'Polymath Robotics publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including CANBus API, Filesystem API, Health Check API, and 7 more. Tagged areas include Robotics, Autonomy, Industrial Vehicles, Off-Highway, and Machine Learning.
+overview: 'Polymath Robotics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including CANBus API, Filesystem API, Health Check API, and 7 more. Tagged areas include Robotics, Autonomy, Industrial Vehicles, Off-Highway, and Machine Learning.
 
 
   The Polymath Robotics catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Polymath Robotics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 17 more developer resources.'
-random_paper: 14
+  Polymath Robotics'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, sandbox, and 20 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -269,10 +288,27 @@ rules:
     warn: 9
   slug: polymath-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.46
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -280,13 +316,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 43.8
+    contract_quality: 47.8
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 38.7
+    operational_transparency: 4.8
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -302,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -312,11 +348,11 @@ score:
 screenshot: https://apis.io/screenshots/polymath/polymath-2026-09-02T151709.png
 security:
 - kind: authentication
-  name: Polymath Authentication
+  name: Polymath Robotics Authentication
   slug: polymath-authentication
   summary_line: oauth2/http · 1 scheme
 - kind: domain-security
-  name: Polymath Domain Security
+  name: Polymath Robotics Domain Security
   slug: polymath-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

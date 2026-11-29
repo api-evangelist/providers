@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +111,16 @@ common:
   title: ''
   type: Website
   url: https://validis.com/
+- group: other
+  href: https://artifacts.apis.io/validis/privacy/validis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/validis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/validis/compliance/validis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/validis-compliance.yml
 coverage:
   checked: '2026-10-21'
   detail: API documentation page returns HTML without a machine‑readable OpenAPI spec.
@@ -125,33 +139,44 @@ network: true
 overview: 'Validis is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Audit, Commercial Lending, Specialist Lending, M&A Due Diligence, and Financial Data Infrastructure.
 
 
-  Validis'' developer surface includes support, engineering blog, documentation, and 12 more developer resources.'
-random_paper: 4
+  Validis'' developer surface includes support, engineering blog, documentation, and 14 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 11.3
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 18.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.58
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.8
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 51.8
-    operational_transparency: 13.2
+    developer_ergonomics: 16.7
+    discoverability: 62.5
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.1
+  previous_composite: 18.6
   provenance:
     mcp: unknown
   regulatory:
@@ -159,10 +184,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

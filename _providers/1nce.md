@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 58
+- acting_count: 57
   human_in_the_loop: 2
-  name: 1Nce Agentic Access
-  operation_count: 116
+  name: 1NCE Agentic Access
+  operation_count: 115
   slug: 1nce-agentic-access
-  summary_line: 116 operations · 58 acting · 2 human-in-the-loop
+  summary_line: 115 operations · 57 acting · 2 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://api.1nce.com/management-api
@@ -513,7 +517,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: 1Nce Finops
+  name: 1NCE Finops
   primary_unit: sim
   service_category: ''
   slug: 1nce-finops
@@ -536,7 +540,7 @@ modified: '2026-05-25'
 name: 1NCE
 nav: Providers
 network: true
-overview: '1NCE publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration Logs API, Agreements API, Bearer Authorization API, and 19 more. Tagged areas include IoT, Connectivity, SIM, Cellular, and NB-IoT.
+overview: '1NCE publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Administration Logs API, Agreements API, Bearer Authorization API, and 19 more. Tagged areas include IoT, Connectivity, SIM, Cellular, and NB-IoT.
 
 
   The 1NCE catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -544,16 +548,16 @@ overview: '1NCE publishes 22 API contracts indexed on the [APIs.io](https://apis
 
   1NCE''s developer surface includes authentication, developer portal, documentation, getting-started guide, sandbox, signup flow, code examples, and 34 more developer resources.'
 plans:
-- name: 1Nce Plans Pricing
+- name: 1NCE Plans Pricing
   plan_count: 10
   slug: 1nce-plans-pricing
-- name: 1Nce Price Estimates
+- name: 1NCE Price Estimates
   plan_count: 0
   slug: 1nce-price-estimates
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: 1Nce Rate Limits
+  name: 1NCE Rate Limits
   slug: 1nce-rate-limits
 rules:
 - authorship: generated
@@ -569,22 +573,39 @@ rules:
   slug: 1nce-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 51.9
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.79
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 70.3
     catalog_earned_first_party: 12.0
     catalog_gap: 44.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 59.6
     contract_governance: 9.8
-    contract_quality: 71.2
+    contract_quality: 78.9
     developer_ergonomics: 48.8
     discoverability: 62.5
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -607,8 +628,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -616,15 +637,15 @@ score:
 screenshot: https://apis.io/screenshots/1nce/1nce-2026-06-20T162509.png
 security:
 - kind: authentication
-  name: 1Nce Authentication
+  name: 1NCE Authentication
   slug: 1nce-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: 1Nce Domain Security
+  name: 1NCE Domain Security
   slug: 1nce-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 1Nce Vulnerability Disclosure
+  name: 1NCE Vulnerability Disclosure
   slug: 1nce-vulnerability-disclosure
   summary_line: no policy recorded
 slug: 1nce

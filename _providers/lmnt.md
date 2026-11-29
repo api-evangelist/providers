@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Lmnt Agentic Access
+  name: LMNT Agentic Access
   operation_count: 14
   slug: lmnt-agentic-access
   summary_line: 14 operations · 8 acting
@@ -169,19 +173,24 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/lmnt-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/lmnt/compliance/lmnt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lmnt-compliance.yml
 created: 2026-06-12
 description: LMNT is a text-to-speech API platform delivering ultra-low latency voice synthesis with streaming audio output designed for real-time conversational AI applications. The platform provides a Speech API for standard text-to-speech generation and a Speech Sessions API for WebSocket-based real-time streaming integrated with LLM pipelines, achieving latency under 300 milliseconds. LMNT supports 31 languages and offers voice cloning from as little as five seconds of audio, with its Blizzard 2 model optimized for accuracy, expressiveness, and pronunciation. Authentication uses API keys managed via the app dashboard, with SDKs available for Python, TypeScript, and Go.
 examples:
 - key_count: 7
-  name: Lmnt Speech Synthesis Request
+  name: LMNT Speech Synthesis Request
   slug: lmnt-speech-synthesis-request
 - key_count: 1
-  name: Lmnt Voice List Response
+  name: LMNT Voice List Response
   slug: lmnt-voice-list-response
 finops:
 - has_sources: false
   method: generated
-  name: Lmnt Finops
+  name: LMNT Finops
   primary_unit: ''
   service_category: ''
   slug: lmnt-finops
@@ -200,25 +209,25 @@ jsonld:
   property_count: 24
   slug: lmnt-context
 layout: provider
-modified: 2026-06-12
+modified: '2026-06-12'
 name: LMNT
 nav: Providers
 network: true
-overview: 'LMNT publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ai API, Health Check API, Speech API, and 1 more. Tagged areas include Text-to-Speech, Voice Synthesis, Voice Cloning, Audio Streaming, and Conversational AI.
+overview: 'LMNT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Ai API, Health Check API, Speech API, and 1 more. Tagged areas include Text-to-Speech, Voice Synthesis, Voice Cloning, Audio Streaming, and Conversational AI.
 
 
   The LMNT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LMNT''s developer surface includes authentication, documentation, pricing, changelog, and 15 more developer resources.'
+  LMNT''s developer surface includes authentication, documentation, pricing, changelog, and 16 more developer resources.'
 plans:
-- name: Lmnt Plans Pricing
+- name: LMNT Plans Pricing
   plan_count: 5
   slug: lmnt-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Lmnt Rate Limits
+  name: LMNT Rate Limits
   slug: lmnt-rate-limits
 rules:
 - authorship: generated
@@ -234,9 +243,26 @@ rules:
   slug: lmnt-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.42
+      facet: regulatory
+      mean: 17.9
+      score: 15.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.33
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -244,13 +270,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 23.5
-    contract_quality: 53.5
+    contract_quality: 58.2
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 35.2
+    operational_transparency: 23.8
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -263,9 +289,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -273,15 +299,15 @@ score:
 screenshot: https://apis.io/screenshots/lmnt/lmnt-2026-06-20T184626.png
 security:
 - kind: authentication
-  name: Lmnt Authentication
+  name: LMNT Authentication
   slug: lmnt-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lmnt Domain Security
+  name: LMNT Domain Security
   slug: lmnt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Lmnt Trust Center
+  name: LMNT Trust Center
   slug: lmnt-trust-center
   summary_line: SOC 2
 slug: lmnt

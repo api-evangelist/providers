@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Med Reveal Com Agentic Access
+  name: MedReveal Agentic Access
   operation_count: 16
   slug: med-reveal-com-agentic-access
   summary_line: 16 operations · 3 acting
@@ -87,7 +91,7 @@ apis:
   description: 📈 API usage statistics
   name: MedReveal Usage API
   slug: med-reveal-com-usage-api-api
-artifact_total: 20
+artifact_total: 22
 common:
 - group: agent
   href: https://artifacts.apis.io/med-reveal-com/agentic-access/med-reveal-com-agentic-access.yml
@@ -237,9 +241,15 @@ json_schemas:
 - name: ProviderSearchRatesResponse
   property_count: 6
   slug: med-reveal-com-provider-search-rates-response
+- name: TaxonomyResponse
+  property_count: 5
+  slug: med-reveal-com-taxonomy-response
 - name: TinSearchRequest
   property_count: 7
   slug: med-reveal-com-tin-search-request
+- name: UsageResponse
+  property_count: 3
+  slug: med-reveal-com-usage-response
 jsonld:
 - class_count: 116
   name: Med Reveal Com Context
@@ -250,14 +260,14 @@ modified: '2026-11-05'
 name: MedReveal
 nav: Providers
 network: true
-overview: 'MedReveal publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Benchmarking API, Health API, Market API, and 5 more. Tagged areas include Company, Healthcare, Pricing, Data Analytics, and MCP.
+overview: 'MedReveal publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Benchmarking API, Health API, Market API, and 5 more. Tagged areas include Company, Healthcare, Pricing, Data Analytics, and MCP.
 
 
   The MedReveal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   MedReveal''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 24 more developer resources.'
-random_paper: 14
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -273,21 +283,46 @@ rules:
   slug: med-reveal-com-rules
 score:
   band: developing
-  composite: 46.3
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.02
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 54.2
+    contract_quality: 61.0
     developer_ergonomics: 40.5
-    discoverability: 66.1
-    operational_transparency: 10.5
+    discoverability: 83.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -303,23 +338,23 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Med Reveal Com Domain Security
+  name: MedReveal Domain Security
   slug: med-reveal-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Med Reveal Com Vulnerability Disclosure
+  name: MedReveal Vulnerability Disclosure
   slug: med-reveal-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Med Reveal Com Trust Center
+  name: MedReveal Trust Center
   slug: med-reveal-com-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA
 slug: med-reveal-com

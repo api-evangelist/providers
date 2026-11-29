@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,56 +40,57 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 17
   human_in_the_loop: 0
   name: Spliceforms Agentic Access
   operation_count: 39
   slug: spliceforms-agentic-access
-  summary_line: 39 operations · 19 acting
+  summary_line: 39 operations · 17 acting
 api_count: 5
 apis:
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/inquiry
+  baseurl_source: contract
   description: Endpoints to inquire customer accounts information
   name: Spliceforms account data inquiry API
   slug: spliceforms-account-data-inquiry-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/data
+  baseurl_source: contract
   description: Endpoints for retrieving and managing bank branch information.
   name: Spliceforms Branches API
   slug: spliceforms-branches-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/inquiry
+  baseurl_source: contract
   description: Endpoints to fetch calculator results
   name: Spliceforms Calculators API
   slug: spliceforms-calculators-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/data
+  baseurl_source: contract
   description: Endpoints to retrieve codesets information
   name: Spliceforms Codesets API
   slug: spliceforms-codesets-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/data
+  baseurl_source: contract
   description: Endpoints dealing with consent management and definitions.
   name: Spliceforms Consents API
   slug: spliceforms-consents-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/inquiry
+  baseurl_source: contract
   description: Endpoints to verify customer information
   name: Spliceforms data validations API
   slug: spliceforms-data-validations-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/capture
+  baseurl_source: contract
   description: API endpoints for filling the application form information and submit for processing
   name: Spliceforms Form Capture API
   slug: spliceforms-form-capture-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/data
+  baseurl_source: contract
   description: Endpoints related to geographical locations, including states and cities.
   name: Spliceforms Location API
   slug: spliceforms-location-api
@@ -95,18 +99,23 @@ apis:
   description: API endpoints for token issuance on successful OTP authentication
   name: Spliceforms OTP Auth API
   slug: spliceforms-otp-auth-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.spliceforms.com/capture
+  baseurl_source: contract
   description: API endpoints for tracking the status of application processing
   name: Spliceforms Status Tracking API
   slug: spliceforms-status-tracking-api
-- baseURL: https://api.stitch.spliceforms.com/auth
-  baseurl_source: declared
+- baseURL: https://api.stitch.com/processing
+  baseurl_source: contract
   description: API endpoints to initiate the application processing
   name: Spliceforms Submission API
   slug: spliceforms-submission-api
 artifact_total: 47
 common:
+- group: other
+  href: https://artifacts.apis.io/spliceforms/capabilities/spliceforms-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/spliceforms-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/spliceforms/agentic-access/spliceforms-agentic-access.yml
   title: ''
@@ -295,18 +304,18 @@ modified: '2026-10-09'
 name: Spliceforms
 nav: Providers
 network: true
-overview: 'Spliceforms publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including account data inquiry API, Branches API, Calculators API, and 8 more. Tagged areas include Company, API Banking, Open Banking, Embedded Banking, and Fintech.
+overview: 'Spliceforms publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including account data inquiry API, Branches API, Calculators API, and 8 more. Tagged areas include Company, API Banking, Open Banking, Embedded Banking, and Fintech.
 
 
   The Spliceforms catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spliceforms'' developer surface includes engineering blog, support, and 20 more developer resources.'
+  Spliceforms'' developer surface includes engineering blog, support, and 21 more developer resources.'
 plans:
 - name: Spliceforms Plans Pricing
   plan_count: 0
   slug: spliceforms-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Spliceforms Rate Limits
@@ -338,22 +347,39 @@ rules:
   slug: spliceforms-stoplight-projects-spectral-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.48
+      facet: regulatory
+      mean: 20.4
+      score: 3.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.24
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 79.3
     catalog_earned_first_party: 18.0
     catalog_gap: 35.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 62.9
-    contract_quality: 58.5
-    developer_ergonomics: 5.4
+    contract_quality: 69.3
+    developer_ergonomics: 8.9
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -361,14 +387,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 29.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
-      derived: 1
-      marker_coverage: 9.1
+      derived: 0
+      marker_coverage: 0.0
       total: 11
     mcp: derived
     skills: derived
@@ -377,9 +409,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 8.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

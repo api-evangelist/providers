@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Kudosity Agentic Access
   operation_count: 57
   slug: kudosity-agentic-access
-  summary_line: 57 operations · 31 acting · 1 human-in-the-loop
+  summary_line: 57 operations · 31 acting
 api_count: 2
 apis:
 - baseURL: https://api.transmitsms.com
@@ -104,8 +108,8 @@ apis:
   description: Our webhooks API allows you to subscribe to events for SMS, MMS, and RCS messages. Using them requires you to have URLs (https) configured on your account that can receive POST requests over the inter
   name: Kudosity Webhook API
   slug: kudosity-webhook-api
-- baseURL: https://api.transmitsms.com
-  baseurl_source: declared
+- baseURL: https://api.transmitmessage.com
+  baseurl_source: contract
   description: The Whats App API from Kudosity — 2 operation(s) for whats app.
   name: Kudosity Whats App API
   slug: kudosity-whats-app-api
@@ -359,6 +363,26 @@ common:
   title: ''
   type: WellKnown
   url: well-known/kudosity-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/kudosity/terms/kudosity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kudosity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kudosity/privacy/kudosity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kudosity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kudosity/eligibility/kudosity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kudosity-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kudosity/data-license/kudosity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kudosity-data-license.yml
 created: '2026-07-11'
 description: 'Kudosity is an Australian business messaging platform — formerly Burst SMS / TransmitSMS — running two live public REST APIs on two hosts. The Transmit Message API (v2) covers SMS, MMS, WhatsApp and RCS with API-managed webhooks and sender registration; the Transmit SMS API (v1) carries contacts, lists, dedicated virtual numbers, keywords, email-to-SMS and all reporting. Both share one account, one set of senders and one bill. Both ship public OpenAPI documents. What makes Kudosity unusual for its size is the agent-native surface layered on top: a hosted MCP server whose tools/list answers without credentials, llms.txt on both the docs and marketing hosts with per-section fan-out, and five published agent integrations — a Claude Code plugin, a GitHub Copilot extension, a Gemini CLI extension, an OpenClaw channel plugin and an SMS GitHub Action — all open source in a public GitHub organization. RCS is in beta; there is no voice product, no sandbox and no idempotency key.'
 finops:
@@ -379,18 +403,18 @@ modified: '2026-09-03'
 name: Kudosity
 nav: Providers
 network: true
-overview: 'Kudosity publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Contacts & Lists API, Email SMS API, and 9 more. Tagged areas include Messaging, SMS, MMS, RCS, and WhatsApp.
+overview: 'Kudosity publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Account API, Contacts & Lists API, Email SMS API, and 9 more. Tagged areas include Messaging, SMS, MMS, RCS, and WhatsApp.
 
 
   The Kudosity catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kudosity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 46 more developer resources.'
+  Kudosity''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 50 more developer resources.'
 plans:
 - name: Kudosity Plans
   plan_count: 2
   slug: kudosity-plans
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Kudosity Rate Limits
@@ -410,22 +434,39 @@ rules:
   slug: kudosity-rules
 score:
   band: strong
-  composite: 63.7
+  composite: 63.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.02
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.0
+  delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 64.1
+    contract_quality: 59.5
     developer_ergonomics: 58.9
-    discoverability: 75.0
-    operational_transparency: 50.0
+    discoverability: 85.0
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -433,14 +474,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 58.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 91.7
+      marker_coverage: 0.0
       total: 12
     mcp: first-party
     skills: derived
@@ -454,9 +501,9 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

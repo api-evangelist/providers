@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,67 +11,87 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 35.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 3
   human_in_the_loop: 0
   name: Google Safe Browsing Agentic Access
-  operation_count: 4
+  operation_count: 13
   slug: google-safe-browsing-agentic-access
-  summary_line: 4 operations · 1 acting
-api_count: 1
+  summary_line: 13 operations · 3 acting
+api_count: 8
 apis:
-- baseURL: https://safebrowsing.googleapis.com/v4
+- baseURL: https://safebrowsing.googleapis.com
   baseurl_source: declared
-  description: The fullHashes:find API from Google Safe Browsing — 1 operation(s) for fullhashes:find.
-  name: Google Safe Browsing fullHashes:find API
-  slug: google-safe-browsing-fullhashes-find-api
-- baseURL: https://safebrowsing.googleapis.com/v4
+  description: The Hashes API from Google Safe Browsing — 2 operation(s) for hashes.
+  name: Google Safe Browsing Hashes API
+  slug: google-safe-browsing-hashes-api
+- baseURL: https://safebrowsing.googleapis.com
   baseurl_source: declared
-  description: The threatLists API from Google Safe Browsing — 1 operation(s) for threatlists.
+  description: The HashList API from Google Safe Browsing — 1 operation(s) for hashlist.
+  name: Google Safe Browsing Hash List API
+  slug: google-safe-browsing-hashlist-api
+- baseURL: https://safebrowsing.googleapis.com
+  baseurl_source: declared
+  description: The HashLists API from Google Safe Browsing — 2 operation(s) for hashlists.
+  name: Google Safe Browsing Hash Lists API
+  slug: google-safe-browsing-hashlists-api
+- baseURL: https://webrisk.googleapis.com
+  baseurl_source: declared
+  description: The Projects API from Google Safe Browsing — 4 operation(s) for projects.
+  name: Google Safe Browsing Projects API
+  slug: google-safe-browsing-projects-api
+- baseURL: https://webrisk.googleapis.com
+  baseurl_source: declared
+  description: The ThreatLists API from Google Safe Browsing — 1 operation(s) for threatlists.
   name: Google Safe Browsing Threat Lists API
   slug: google-safe-browsing-threatlists-api
-- baseURL: https://safebrowsing.googleapis.com/v4
+- baseURL: https://webrisk.googleapis.com
   baseurl_source: declared
-  description: The threatListUpdates:fetch API from Google Safe Browsing — 1 operation(s) for threatlistupdates:fetch.
-  name: Google Safe Browsing Threat List Updates:fetch API
-  slug: google-safe-browsing-threatlistupdates-fetch-api
-- baseURL: https://safebrowsing.googleapis.com/v4
+  description: The Uris API from Google Safe Browsing — 1 operation(s) for uris.
+  name: Google Safe Browsing Uris API
+  slug: google-safe-browsing-uris-api
+- baseURL: https://safebrowsing.googleapis.com
   baseurl_source: declared
-  description: The threatMatches:find API from Google Safe Browsing — 1 operation(s) for threatmatches:find.
-  name: Google Safe Browsing Threat Matches:find API
-  slug: google-safe-browsing-threatmatches-find-api
-artifact_total: 23
+  description: The Urls API from Google Safe Browsing — 1 operation(s) for urls.
+  name: Google Safe Browsing URLs API
+  slug: google-safe-browsing-urls-api
+artifact_total: 42
 collections:
 - collection_type: postman
   name: Google Safe Browsing fullHashes:find API
@@ -101,6 +121,98 @@ collections:
   name: Google Safe Browsing API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/rules/google-safe-browsing-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-safe-browsing-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/rules/google-safe-browsing-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-safe-browsing-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/json-ld/google-safe-browsing-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-safe-browsing-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/vocabulary/google-safe-browsing-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-safe-browsing-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/data-model/google-safe-browsing-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-safe-browsing-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/conventions/google-safe-browsing-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-safe-browsing-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/lifecycle/google-safe-browsing-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-safe-browsing-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/errors/google-safe-browsing-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-safe-browsing-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-safe-browsing/conformance/google-safe-browsing-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-safe-browsing-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-safe-browsing/llms/google-safe-browsing-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-safe-browsing-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-safe-browsing/well-known/google-safe-browsing-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-safe-browsing-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-safe-browsing/well-known/google-safe-browsing-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-safe-browsing-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-safe-browsing/hosts/google-safe-browsing-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-safe-browsing-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-safe-browsing/packages/google-safe-browsing-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-safe-browsing-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-safe-browsing/packages/google-safe-browsing-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-safe-browsing-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S86639944:1794453674501095
+- group: auth
+  href: https://artifacts.apis.io/google-safe-browsing/scopes/google-safe-browsing-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-safe-browsing-scopes.yml
 - group: commercial
   href: https://artifacts.apis.io/google-safe-browsing/plans/google-safe-browsing-plans-pricing.yml
   title: ''
@@ -181,23 +293,44 @@ common:
   title: ''
   type: StatusPage
   url: https://status.cloud.google.com/
-- group: operate
-  title: ''
-  type: Support
-  url: https://developers.google.com/safe-browsing/v4/support
 - group: design
   href: https://artifacts.apis.io/google-safe-browsing/json-ld/context.jsonld
   title: ''
   type: JSONLD
   url: json-ld/context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-safe-browsing/terms/google-safe-browsing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-safe-browsing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-safe-browsing/eligibility/google-safe-browsing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-safe-browsing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-safe-browsing/ai-preferences/google-safe-browsing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-safe-browsing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-safe-browsing/data-license/google-safe-browsing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-safe-browsing-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/google-safe-browsing/privacy/google-safe-browsing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-safe-browsing-privacy-policy.yml
 created: '2026-03-13'
 description: The Google Safe Browsing API enables client applications to check web resources (most commonly URLs) against Google-generated lists of unsafe web resources including malware, social engineering, unwanted software, and potentially harmful applications.
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Google Safe Browsing Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: google-safe-browsing-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-safe-browsing.png
@@ -205,30 +338,73 @@ json_schemas:
 - name: Google Safe Browsing Threat Match
   property_count: 6
   slug: ThreatMatch
+- name: GoogleCloudWebriskV1ComputeThreatListDiffResponse
+  property_count: 6
+  slug: google-safe-browsing-google-cloud-webrisk-v1-compute-threat-list-diff-response
+- name: GoogleCloudWebriskV1SearchHashesResponse
+  property_count: 2
+  slug: google-safe-browsing-google-cloud-webrisk-v1-search-hashes-response
+- name: GoogleCloudWebriskV1SearchUrisResponse
+  property_count: 1
+  slug: google-safe-browsing-google-cloud-webrisk-v1-search-uris-response
+- name: GoogleCloudWebriskV1Submission
+  property_count: 1
+  slug: google-safe-browsing-google-cloud-webrisk-v1-submission
+- name: GoogleLongrunningCancelOperationRequest
+  property_count: 0
+  slug: google-safe-browsing-google-longrunning-cancel-operation-request
+- name: GoogleLongrunningListOperationsResponse
+  property_count: 3
+  slug: google-safe-browsing-google-longrunning-list-operations-response
+- name: GoogleLongrunningOperation
+  property_count: 5
+  slug: google-safe-browsing-google-longrunning-operation
+- name: GoogleProtobufEmpty
+  property_count: 0
+  slug: google-safe-browsing-google-protobuf-empty
+- name: GoogleSecuritySafebrowsingV5BatchGetHashListsResponse
+  property_count: 1
+  slug: google-safe-browsing-google-security-safebrowsing-v5-batch-get-hash-lists-response
+- name: GoogleSecuritySafebrowsingV5HashList
+  property_count: 11
+  slug: google-safe-browsing-google-security-safebrowsing-v5-hash-list
+- name: GoogleSecuritySafebrowsingV5ListHashListsResponse
+  property_count: 2
+  slug: google-safe-browsing-google-security-safebrowsing-v5-list-hash-lists-response
+- name: GoogleSecuritySafebrowsingV5SearchHashesResponse
+  property_count: 2
+  slug: google-safe-browsing-google-security-safebrowsing-v5-search-hashes-response
+- name: GoogleSecuritySafebrowsingV5SearchUrlsResponse
+  property_count: 2
+  slug: google-safe-browsing-google-security-safebrowsing-v5-search-urls-response
 jsonld:
 - class_count: 9
   name: context Context
   property_count: 1
   slug: context
+- class_count: 29
+  name: Google Safe Browsing Context
+  property_count: 62
+  slug: google-safe-browsing-context
 layout: provider
 modified: '2026-05-19'
 name: Google Safe Browsing
 nav: Providers
 network: true
-overview: 'Google Safe Browsing publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including fullHashes:find API, Threat Lists API, Threat List Updates:fetch API, and 1 more. Tagged areas include Google, Malware, Safe Browsing, Security, and Threats.
+overview: 'Google Safe Browsing publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Hashes API, Hash List API, Hash Lists API, and 4 more. Tagged areas include Google, Malware, Safe Browsing, Security, and Threats.
 
 
-  The Google Safe Browsing catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Safe Browsing catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Safe Browsing''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, and 15 more developer resources.'
+  Google Safe Browsing''s developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, and 38 more developer resources.'
 plans:
 - name: Google Safe Browsing Plans Pricing
-  plan_count: 3
+  plan_count: 4
   slug: google-safe-browsing-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
-- limit_count: 5
+- limit_count: 6
   name: Google Safe Browsing Rate Limits
   slug: google-safe-browsing-rate-limits
 rules:
@@ -243,40 +419,76 @@ rules:
     info: 2
     warn: 3
   slug: google-safe-browsing-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Safe Browsing API Rules
+  rule_count: 64
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 3
+  slug: google-safe-browsing-rules
+scopes:
+- name: Google Safe Browsing Scopes
+  scope_count: 1
+  slug: google-safe-browsing-scopes
+  summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 43.0
+  band: strong
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.33
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 59.7
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.4
+    artifact_dirs: 43
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
-    contract_governance: 9.8
-    contract_quality: 57.2
-    developer_ergonomics: 44.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 43.0
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 76.0
+    developer_ergonomics: 58.3
+    discoverability: 89.3
+    operational_transparency: 57.1
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 58.3
+      total: 12
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-06'
+  score: 65.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Replynodes Com Agentic Access
+  name: replynodes-com Agentic Access
   operation_count: 81
   slug: replynodes-com-agentic-access
   summary_line: 81 operations · 5 acting
@@ -63,21 +67,25 @@ apis:
   slug: replynodes-com-companychanges-api
 - baseURL: https://api.replynodes.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The discovery API from replynodes-com — 2 operation(s) for discovery.
   name: replynodes-com Discovery API
   slug: replynodes-com-discovery-api
 - baseURL: https://api.replynodes.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Fetcher API from replynodes-com — 2 operation(s) for fetcher.
   name: replynodes-com Fetcher API
   slug: replynodes-com-fetcher-api
 - baseURL: https://api.replynodes.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The googleplay API from replynodes-com — 11 operation(s) for googleplay.
   name: replynodes-com Googleplay API
   slug: replynodes-com-googleplay-api
 - baseURL: https://api.replynodes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Hackernews API from replynodes-com — 10 operation(s) for hackernews.
   name: replynodes-com Hackernews API
   slug: replynodes-com-hackernews-api
@@ -133,11 +141,17 @@ apis:
   slug: replynodes-com-youtube-api
 - baseURL: https://api.replynodes.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The App Store API from replynodes-com — 9 operation(s) for app store.
   name: replynodes-com App Store API
   slug: replynodes-com-app-store-api
-artifact_total: 34
+artifact_total: 49
 common:
+- group: agent
+  href: https://artifacts.apis.io/replynodes-com/mcp/replynodes-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/replynodes-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/replynodes-com/agentic-access/replynodes-com-agentic-access.yml
   title: ''
@@ -289,28 +303,98 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://replynodes.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/replynodes-com/terms/replynodes-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replynodes-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replynodes-com/privacy/replynodes-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replynodes-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/replynodes-com/eligibility/replynodes-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/replynodes-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/replynodes-com/data-license/replynodes-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/replynodes-com-data-license.yml
 created: '2026-10-30'
 description: ReplyNodes provides a read‑only web context API for AI agents, enabling them to search, scrape and read public web, social and app data through a single REST API or remote MCP server. It offers endpoints for logo retrieval, markdown conversion, brand data, and Clearbit‑style logo alternatives. The service is designed for teams building AI products, agents, and workflows, delivering structured web data without the need for custom scraping infrastructure.
+finops:
+- has_sources: true
+  method: derived
+  name: replynodes-com Finops
+  primary_unit: ''
+  service_category: ''
+  slug: replynodes-com-finops
+  template: true
 image: https://replynodes.com/og-image.png
 json_schemas:
 - name: AgentStatus
   property_count: 2
   slug: replynodes-com-agent-status
+- name: AppResponse
+  property_count: 2
+  slug: replynodes-com-app-response
 - name: BrandRetrieveResponse
   property_count: 2
   slug: replynodes-com-brand-retrieve-response
 - name: BrandStyleguideResponse
   property_count: 2
   slug: replynodes-com-brand-styleguide-response
+- name: CCIEventEnvelope
+  property_count: 2
+  slug: replynodes-com-ccievent-envelope
+- name: CCIEventPage
+  property_count: 2
+  slug: replynodes-com-ccievent-page
+- name: CCIHistoryEnvelope
+  property_count: 2
+  slug: replynodes-com-ccihistory-envelope
+- name: CCIIntelligenceEnvelope
+  property_count: 2
+  slug: replynodes-com-cciintelligence-envelope
+- name: GatewayResponseMeta
+  property_count: 8
+  slug: replynodes-com-gateway-response-meta
+- name: JobSearchResponse
+  property_count: 2
+  slug: replynodes-com-job-search-response
 - name: MarkdownJsonResponse
   property_count: 2
   slug: replynodes-com-markdown-json-response
 - name: MonitorUpdateRequest
   property_count: 3
   slug: replynodes-com-monitor-update-request
+- name: RedditResponse
+  property_count: 0
+  slug: replynodes-com-reddit-response
+- name: ResearchWorkflowResponse
+  property_count: 2
+  slug: replynodes-com-research-workflow-response
+- name: WatchCreateRequest
+  property_count: 4
+  slug: replynodes-com-watch-create-request
+- name: WatchEnvelope
+  property_count: 2
+  slug: replynodes-com-watch-envelope
+- name: WatchPage
+  property_count: 2
+  slug: replynodes-com-watch-page
+- name: WatchUpdateRequest
+  property_count: 4
+  slug: replynodes-com-watch-update-request
 - name: WebContextBrandResponse
   property_count: 2
   slug: replynodes-com-web-context-brand-response
+- name: WebSearchResponse
+  property_count: 2
+  slug: replynodes-com-web-search-response
 jsonld:
 - class_count: 87
   name: Replynodes Com Context
@@ -325,21 +409,21 @@ modified: '2026-10-30'
 name: replynodes-com
 nav: Providers
 network: true
-overview: 'replynodes-com publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand API, Company Changes API, Discovery API, and 14 more. Tagged areas include Company, Artificial Intelligence, Web Data, MCP, and Read Only.
+overview: 'replynodes-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Brand API, Company Changes API, Discovery API, and 14 more. Tagged areas include Company, Artificial Intelligence, Web Data, MCP, and Read Only.
 
 
   The replynodes-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  replynodes-com''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  replynodes-com''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Replynodes Com Plans Pricing
+- name: replynodes-com Plans Pricing
   plan_count: 3
   slug: replynodes-com-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Replynodes Com Rate Limits
+  name: replynodes-com Rate Limits
   slug: replynodes-com-rate-limits
 rules:
 - authorship: generated
@@ -355,29 +439,46 @@ rules:
     warn: 4
   slug: replynodes-com-rules
 scopes:
-- name: Replynodes Com Scopes
+- name: replynodes-com Scopes
   scope_count: 0
   slug: replynodes-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.28
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 61.6
-    developer_ergonomics: 55.2
-    discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 63.9
+    contract_quality: 67.1
+    developer_ergonomics: 77.9
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -393,27 +494,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/replynodes-com/replynodes-com-2026-11-03T142157.png
 security:
 - kind: authentication
-  name: Replynodes Com Authentication
+  name: replynodes-com Authentication
   slug: replynodes-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Replynodes Com Domain Security
+  name: replynodes-com Domain Security
   slug: replynodes-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Replynodes Com Trust Center
+  name: replynodes-com Trust Center
   slug: replynodes-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 skill_count: 1
 skills:
 - name: search

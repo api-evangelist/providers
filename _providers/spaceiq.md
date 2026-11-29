@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SpaceIQ's (SiQ) GraphQL API. A single endpoint at https://api.spaceiq.com/queries accepts POST requests with a JSON query body and an access-token bearer header. Read operations cover companies, build
@@ -182,10 +186,21 @@ overview: 'SpaceIQ is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   SpaceIQ''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, support, authentication, and 21 more developer resources.'
-random_paper: 22
+random_paper: 14
 score:
   band: thin
-  composite: 35.6
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 30.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.42
   coverage:
     artifact_dirs: 15
     catalog_earned: 37.0
@@ -195,13 +210,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 38.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 35.6
+    operational_transparency: 23.8
+  previous_composite: 33.4
   provenance:
     conformance: derived
     mcp: derived
@@ -212,8 +227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -222,19 +237,19 @@ score:
 screenshot: https://apis.io/screenshots/spaceiq/spaceiq-2026-09-02T160308.png
 security:
 - kind: authentication
-  name: Spaceiq Authentication
+  name: SpaceIQ Authentication
   slug: spaceiq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spaceiq Domain Security
+  name: SpaceIQ Domain Security
   slug: spaceiq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Spaceiq Vulnerability Disclosure
+  name: SpaceIQ Vulnerability Disclosure
   slug: spaceiq-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Spaceiq Trust Center
+  name: SpaceIQ Trust Center
   slug: spaceiq-trust-center
   summary_line: ISO 27001, FedRAMP, GDPR
 skill_count: 2

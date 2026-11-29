@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://farmer.vuestorefront.cloud
@@ -324,12 +328,17 @@ common:
   title: ''
   type: DomainSecurity
   url: security/alokai-formerly-vue-storefront-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/alokai-formerly-vue-storefront/privacy/alokai-formerly-vue-storefront-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alokai-formerly-vue-storefront-privacy-policy.yml
 created: '2026-07-17'
 description: Alokai (formerly Vue Storefront) is a Frontend-as-a-Service platform for composable, headless commerce. It connects enterprise ecommerce backends (SAP Commerce Cloud, Salesforce, Adobe Commerce/Magento, commercetools, BigCommerce, Shopware and others) to fast, customizable storefronts through the Alokai SDK, a server-side Middleware layer, a Unified Data Layer, the StorefrontUI component library, and Alokai Cloud hosting managed via the Alokai Console. The Alokai Cloud API ("farmer", OpenAPI 3.0) programmatically manages cloud instances, deployments, pods, ingresses, CDN cache and environment variables, authenticated with X-Api-Key and X-User-Id headers.
 finops:
 - has_sources: true
   method: derived
-  name: Alokai Formerly Vue Storefront Finops
+  name: Alokai (formerly Vue Storefront) Finops
   primary_unit: ''
   service_category: ''
   slug: alokai-formerly-vue-storefront-finops
@@ -340,18 +349,18 @@ modified: '2026-07-17'
 name: Alokai (formerly Vue Storefront)
 nav: Providers
 network: true
-overview: 'Alokai (formerly Vue Storefront) publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including cdn API, deploy_check API, Flush Cache API, and 15 more. Tagged areas include Company, Software-as-a-Service, E-Commerce, Composable Commerce, and Headless Commerce.
+overview: 'Alokai (formerly Vue Storefront) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including cdn API, deploy_check API, Flush Cache API, and 15 more. Tagged areas include Company, Software-as-a-Service, E-Commerce, Composable Commerce, and Headless Commerce.
 
 
   The Alokai (formerly Vue Storefront) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alokai (formerly Vue Storefront)''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 23 more developer resources.'
+  Alokai (formerly Vue Storefront)''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
 plans:
-- name: Alokai Formerly Vue Storefront Plans Pricing
+- name: Alokai (formerly Vue Storefront) Plans Pricing
   plan_count: 1
   slug: alokai-formerly-vue-storefront-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -367,9 +376,26 @@ rules:
   slug: alokai-formerly-vue-storefront-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.07
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -377,13 +403,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 39.9
+    contract_quality: 44.0
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 52.4
+    operational_transparency: 33.3
+  previous_composite: 49.1
   provenance:
     conformance: derived
     contracts:
@@ -398,9 +424,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,11 +434,11 @@ score:
 screenshot: https://apis.io/screenshots/alokai-formerly-vue-storefront/alokai-formerly-vue-storefront-2026-07-25T195748.png
 security:
 - kind: authentication
-  name: Alokai Formerly Vue Storefront Authentication
+  name: Alokai (formerly Vue Storefront) Authentication
   slug: alokai-formerly-vue-storefront-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Alokai Formerly Vue Storefront Domain Security
+  name: Alokai (formerly Vue Storefront) Domain Security
   slug: alokai-formerly-vue-storefront-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

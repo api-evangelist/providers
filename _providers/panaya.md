@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Panaya's REST API surface, including the Test Dynamix APIs (Transaction, Cycles, Folder, Business Process, Test, Test Step, Step Run, Defect, Requirements — each supporting get-all/get/create/update),
@@ -165,6 +169,36 @@ common:
   title: ''
   type: Login
   url: https://my.panaya.com/site/rdx
+- group: commercial
+  href: https://artifacts.apis.io/panaya/terms/panaya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/panaya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/panaya/privacy/panaya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/panaya-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/panaya/compliance/panaya-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/panaya-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/panaya/eligibility/panaya-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/panaya-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/panaya/ai-preferences/panaya-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/panaya-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/panaya/data-license/panaya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/panaya-data-license.yml
 created: '2026-07-17'
 description: Panaya is an enterprise change-intelligence and agentic-testing platform for business applications, helping organizations de-risk changes to SAP (including S/4HANA migrations and upgrades), Oracle (EBS, Cloud, NetSuite), Salesforce, Workday, ServiceNow and SuccessFactors. Its platform combines change impact analysis, test management and AI-driven test automation, with an agentic layer ("Seemore") that analyzes changes, generates and fixes tests, and guides teams. Panaya exposes a REST API (the Test Dynamix APIs plus code/patch upload and mass-export endpoints) with token-based authentication, documented rate limits, outbound webhooks via its Automation Rules Center, and integrations with Jira, SAP ChaRM and SAP Cloud ALM. Panaya is owned by Infosys and was previously backed by Battery Ventures.
 image: https://www.panaya.com/wp-content/uploads/2021/01/panaya-logo.png
@@ -179,7 +213,7 @@ overview: 'Panaya is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Panaya catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Panaya''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 19 more developer resources.'
+  Panaya''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 25 more developer resources.'
 random_paper: 10
 rate_limits:
 - limit_count: 7
@@ -187,9 +221,20 @@ rate_limits:
   slug: panaya-rate-limits
 score:
   band: developing
-  composite: 49.4
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 49.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.08
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -197,13 +242,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 65.8
-  previous_composite: 49.4
+    operational_transparency: 59.5
+  previous_composite: 52.1
   provenance:
     conformance: first-party
   regulatory:
@@ -218,8 +263,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -16,22 +16,24 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 83
+- acting_count: 87
   human_in_the_loop: 2
   name: Axway Agentic Access
-  operation_count: 141
+  operation_count: 145
   slug: axway-agentic-access
-  summary_line: 141 operations · 83 acting · 2 human-in-the-loop
+  summary_line: 145 operations · 87 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: Axway Amplify Central is the unified API management hub that enables discovery, consumption, and governance of APIs across the enterprise. It provides a central catalog for registering APIs from any g
@@ -113,6 +116,7 @@ apis:
   slug: axway-app-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The auth API from Axway — 26 operation(s) for auth.
   name: Axway Auth API
   slug: axway-auth-api
@@ -158,6 +162,7 @@ apis:
   slug: axway-provider-api
 - baseURL: https://platform.axway.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The role API from Axway — 2 operation(s) for role.
   name: Axway Role API
   slug: axway-role-api
@@ -541,6 +546,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.axway.com/en/legal/privacy-statement
+- group: other
+  href: https://artifacts.apis.io/axway/compliance/axway-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/axway-compliance.yml
 created: '2026-03-16'
 description: Axway provides API management, integration, and security solutions enabling organizations to connect, secure, and manage APIs across hybrid IT environments. Axway offers the Amplify platform for API management and a range of integration and security products for enterprises.
 examples:
@@ -3024,18 +3034,18 @@ modified: '2026-05-30'
 name: Axway
 nav: Providers
 network: true
-overview: 'Axway publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aca API, Activity API, Analytics API, and 30 more. Tagged areas include API Management, Enterprise, Integration, Security, and Managed File Transfer.
+overview: 'Axway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 33 APIs, including Aca API, Activity API, Analytics API, and 30 more. Tagged areas include API Management, Enterprise, Integration, Security, and Managed File Transfer.
 
 
   The Axway catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Axway''s developer surface includes changelog, signup flow, authentication, developer portal, documentation, getting-started guide, developer console, and 43 more developer resources.'
+  Axway''s developer surface includes changelog, signup flow, authentication, developer portal, documentation, getting-started guide, developer console, and 44 more developer resources.'
 plans:
 - name: Axway Plans Pricing
   plan_count: 3
   slug: axway-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Axway Rate Limits
@@ -3082,29 +3092,46 @@ scopes:
   slug: axway-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode/implicit
 score:
-  band: developing
-  composite: 52.1
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.35
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 40
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 68.6
-    developer_ergonomics: 66.1
-    discoverability: 65.2
-    operational_transparency: 39.5
+    contract_quality: 76.7
+    developer_ergonomics: 72.0
+    discoverability: 66.1
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.6
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3120,9 +3147,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

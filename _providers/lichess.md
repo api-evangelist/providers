@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 38.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 83
   human_in_the_loop: 4
@@ -58,6 +62,7 @@ apis:
   slug: lichess-account-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Access Lichess cloud evaluations database. <https://lichess.org/analysis>
   name: Lichess Analysis API
   slug: lichess-analysis-api
@@ -73,6 +78,7 @@ apis:
   slug: lichess-bot-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Relay chess events on Lichess. [Official broadcasts](https://lichess.org/broadcast) are maintained by Lichess, but you can [create your own broadcasts](https://lichess.org/broadcast/new) to cover any '
   name: Lichess Broadcasts API
   slug: lichess-broadcasts-api
@@ -93,6 +99,7 @@ apis:
   slug: lichess-external-engine-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 0
   description: FIDE players and federations from [their public download](https://ratings.fide.com/download_lists.phtml). <https://lichess.org/fide>
   name: Lichess FIDE API
   slug: lichess-fide-api
@@ -108,11 +115,13 @@ apis:
   slug: lichess-messaging-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 0
   description: Lookup positions from the [Lichess opening explorer](https://lichess.org/analysis#explorer). Runs <https://github.com/lichess-org/lila-openingexplorer>. > [!important] > The hostname for these endpoin
   name: Lichess Opening Explorer API
   slug: lichess-opening-explorer-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 2
   description: Fetch and solve [puzzles](https://lichess.org/training), view your puzzle history and dashboard. Our collection of puzzles is in the public domain, you can [download it here](https://database.lichess.
   name: Lichess Puzzles API
   slug: lichess-puzzles-api
@@ -123,6 +132,7 @@ apis:
   slug: lichess-relations-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Access simuls played on Lichess. <https://lichess.org/simul>
   name: Lichess Simuls API
   slug: lichess-simuls-api
@@ -138,11 +148,13 @@ apis:
   slug: lichess-tablebase-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 2
   description: Access and manage Lichess teams and their members. <https://lichess.org/team>
   name: Lichess Teams API
   slug: lichess-teams-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Access Arena tournaments played on Lichess. [Official Arena tournaments](https://lichess.org/tournament) are maintained by Lichess, but you can [create your own Arena tournaments](https://lichess.org/
   name: Lichess Tournaments (Arena) API
   slug: lichess-tournaments-arena-api
@@ -153,11 +165,13 @@ apis:
   slug: lichess-tournaments-swiss-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 1
   description: Access Lichess TV channels and games. <https://lichess.org/tv> & <https://lichess.org/games>
   name: Lichess TV API
   slug: lichess-tv-api
 - baseURL: https://lichess.org
   baseurl_source: declared
+  conformant_ops: 3
   description: 'Access registered users on Lichess. <https://lichess.org/player> - Each user blog exposes an atom (RSS) feed, like <https://lichess.org/@/thibault/blog.atom> - User blogs mashup feed: https://lichess.'
   name: Lichess Users API
   slug: lichess-users-api
@@ -521,6 +535,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/lichess-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/lichess/terms/lichess-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lichess-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lichess/privacy/lichess-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lichess-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lichess/eligibility/lichess-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lichess-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lichess/ai-preferences/lichess-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lichess-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lichess/data-license/lichess-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lichess-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Lichess is a free, ad-free, open-source online chess server operated by a French nonprofit and powered entirely by volunteers and donations. It serves millions of games per day with live play, tournaments, puzzles, studies, broadcasts, analysis, and a public API. The server (lila), engine library (scalachess), mobile app, board UI (chessground), and distributed Stockfish analysis network (fishnet) are all open source under AGPL-3.0, MIT, and GPL-3.0 licenses. The Lichess API provides 185 documented operations across 23 functional areas including Account, Users, Games, Puzzles, Teams, Board, Bot, Challenges, Arena and Swiss Tournaments, Simuls, Studies, Broadcasts, Messaging, OAuth, FIDE, Opening Explorer, Tablebase, External Engine, and Cloud Analysis, with comprehensive ND-JSON streaming support.
 features:
@@ -568,18 +607,18 @@ modified: '2026-05-25'
 name: Lichess
 nav: Providers
 network: true
-overview: 'Lichess publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analysis API, Board API, and 20 more. Tagged areas include Chess, Games, Open Source, Non-Profit, and Tournaments.
+overview: 'Lichess publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, Analysis API, Board API, and 20 more. Tagged areas include Chess, Games, Open Source, Non-Profit, and Tournaments.
 
 
   The Lichess catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Lichess'' developer surface includes authentication, developer portal, documentation, sandbox, tooling, code examples, engineering blog, and 43 more developer resources.'
+  Lichess'' developer surface includes authentication, developer portal, documentation, sandbox, tooling, code examples, engineering blog, and 48 more developer resources.'
 plans:
 - name: Lichess Plans Pricing
   plan_count: 2
   slug: lichess-plans-pricing
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 16
   name: Lichess Rate Limits
@@ -626,23 +665,40 @@ scopes:
   summary_line: 23 scopes · authorizationCode
 score:
   band: strong
-  composite: 54.4
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.5
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 66.5
     catalog_earned_first_party: 0.0
     catalog_gap: 48.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 80.3
+    contract_quality: 82.8
     developer_ergonomics: 63.1
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 53.0
+    operational_transparency: 35.7
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     contracts:
@@ -656,8 +712,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

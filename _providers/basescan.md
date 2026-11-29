@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -53,16 +57,19 @@ api_count: 1
 apis:
 - baseURL: https://api.basescan.org/api
   baseurl_source: declared
+  conformant_ops: 12
   description: The Accounts API from Basescan — 12 operation(s) for accounts.
   name: Basescan Accounts API
   slug: basescan-accounts-api
 - baseURL: https://api.basescan.org/api
   baseurl_source: declared
+  conformant_ops: 20
   description: The API PRO Endpoints API from Basescan — 20 operation(s) for api pro endpoints.
   name: Basescan API PRO Endpoints API
   slug: basescan-api-pro-endpoints-api
 - baseURL: https://api.basescan.org/api
   baseurl_source: declared
+  conformant_ops: 8
   description: The Blocks API from Basescan — 8 operation(s) for blocks.
   name: Basescan Blocks API
   slug: basescan-blocks-api
@@ -208,7 +215,7 @@ modified: '2026-09-16'
 name: Basescan
 nav: Providers
 network: true
-overview: 'Basescan publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API PRO Endpoints API, Blocks API, and 7 more. Tagged areas include Blockchain, Base, Layer 2, Explorer, and Ethereum.
+overview: 'Basescan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, API PRO Endpoints API, Blocks API, and 7 more. Tagged areas include Blockchain, Base, Layer 2, Explorer, and Ethereum.
 
 
   The Basescan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -219,7 +226,7 @@ plans:
 - name: Plans
   plan_count: 7
   slug: plans
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 7
   name: Rate Limits
@@ -239,9 +246,26 @@ rules:
   slug: basescan-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.9
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -249,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 52.4
+    contract_quality: 59.0
     developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 36.0
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     contracts:
@@ -268,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

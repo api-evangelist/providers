@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Edgrapi Agentic Access
+  name: Paper and Beyond Agentic Access
   operation_count: 33
   slug: edgrapi-agentic-access
   summary_line: 33 operations · 4 acting
@@ -267,12 +271,22 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/edgrapi/workspace
+- group: commercial
+  href: https://artifacts.apis.io/edgrapi/terms/edgrapi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edgrapi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edgrapi/privacy/edgrapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edgrapi-privacy-policy.yml
 created: '2026-10-16'
 description: Paper and Beyond provides a US Government Data API for developers and AI agents, aggregating data from SAM.gov contracts, USAspending awards, Grants.gov, Congress trades, and SEC EDGAR into a single JSON schema. The service offers a hosted MCP server with a free tier, no credit card required, and supports REST access. It targets AI agents and developers needing comprehensive federal data via a unified API.
 finops:
 - has_sources: true
   method: derived
-  name: Edgrapi Finops
+  name: Paper and Beyond Finops
   primary_unit: subscription
   service_category: ''
   slug: edgrapi-finops
@@ -292,24 +306,24 @@ modified: '2026-10-16'
 name: Paper and Beyond
 nav: Providers
 network: true
-overview: 'Paper and Beyond publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activist API, Events API, Filings API, and 9 more. Tagged areas include Company, Data, Government, and Artificial Intelligence.
+overview: 'Paper and Beyond publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Activist API, Events API, Filings API, and 9 more. Tagged areas include Company, Data, Government, and Artificial Intelligence.
 
 
   The Paper and Beyond catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Paper and Beyond''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  Paper and Beyond''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
 plans:
-- name: Edgrapi Plans Pricing
+- name: Paper and Beyond Plans Pricing
   plan_count: 8
   slug: edgrapi-plans-pricing
-- name: Edgrapi Price Estimates
+- name: Paper and Beyond Price Estimates
   plan_count: 0
   slug: edgrapi-price-estimates
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Edgrapi Rate Limits
+  name: Paper and Beyond Rate Limits
   slug: edgrapi-rate-limits
 rules:
 - authorship: generated
@@ -325,23 +339,40 @@ rules:
     warn: 2
   slug: edgrapi-rules
 score:
-  band: developing
-  composite: 46.9
+  band: strong
+  composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.24
+      facet: regulatory
+      mean: 13.3
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.57
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 60.8
     catalog_earned_first_party: 20.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 45.8
-    developer_ergonomics: 45.8
-    discoverability: 58.3
-    operational_transparency: 34.2
+    contract_quality: 47.6
+    developer_ergonomics: 70.8
+    discoverability: 68.3
+    operational_transparency: 47.6
   previous_composite: 58.6
   provenance:
     agentic_access: derived
@@ -358,25 +389,25 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/edgrapi/edgrapi-2026-11-03T131314.png
 security:
 - kind: authentication
-  name: Edgrapi Authentication
+  name: Paper and Beyond Authentication
   slug: edgrapi-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Edgrapi Domain Security
+  name: Paper and Beyond Domain Security
   slug: edgrapi-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Edgrapi Vulnerability Disclosure
+  name: Paper and Beyond Vulnerability Disclosure
   slug: edgrapi-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

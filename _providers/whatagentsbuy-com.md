@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Independent trust, discovery and delivery data for the APIs behind agentic commerce.
@@ -44,6 +48,7 @@ apis:
   slug: what-agents-buy-api
 - baseURL: https://whatagentsbuy.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Independent trust, discovery and delivery data for the APIs behind agentic commerce. Free JSON endpoints plus one paid x402 lookup. No key required for the free data.
   name: What Agents Buy API API
   slug: what-agents-buy-api-api
@@ -118,14 +123,14 @@ modified: '2026-10-31'
 name: whatagentsbuy-com
 nav: Providers
 network: true
-overview: 'whatagentsbuy-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including What Agents Buy API API, and 1 more. Tagged areas include Artificial Intelligence, Commerce, Blockchain, Data, and Transparency.
+overview: 'whatagentsbuy-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including What Agents Buy API API, and 1 more. Tagged areas include Artificial Intelligence, Commerce, Blockchain, Data, and Transparency.
 
 
   The whatagentsbuy-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   whatagentsbuy-com''s developer surface includes documentation, getting-started guide, and 10 more developer resources.'
-random_paper: 2
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -141,23 +146,40 @@ rules:
   slug: whatagentsbuy-com-rules
 score:
   band: emerging
-  composite: 18.8
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 24.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.42
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 33.3
-    developer_ergonomics: 17.1
-    discoverability: 56.7
+    contract_quality: 38.3
+    developer_ergonomics: 27.9
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 21.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 22.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -167,17 +189,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Whatagentsbuy Com Domain Security
+  name: whatagentsbuy-com Domain Security
   slug: whatagentsbuy-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: whatagentsbuy-com

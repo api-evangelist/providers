@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: near-conformant
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 5.1
+  scored_at: '2026-11-28'
 api_count: 17
 apis:
 - description: The authoritative protocol definition for the Model Context Protocol, maintained at modelcontextprotocol.io and in the modelcontextprotocol/ specification GitHub repository. The TypeScript schema (sch
@@ -165,37 +169,37 @@ created: '2026-05-22'
 description: Model Context Protocol is an open, JSON-RPC 2.0 protocol from Anthropic that standardizes how AI applications (hosts) connect to external systems via servers that expose tools, resources, and prompts. MCP is positioned as "a USB-C port for AI applications" and has become the de-facto integration layer for Claude, ChatGPT, Cursor, Visual Studio Code, and a growing ecosystem of agent runtimes. This topic repo catalogs the canonical specification, the official multi-language SDKs, the reference server collection, community registries (Smithery, Pulse MCP, Naftiko Sandbox), and major MCP-aware clients, plus the vocabulary, JSON Schema, JSON-LD, and example payloads needed to reason about the protocol.
 examples:
 - key_count: 3
-  name: Mcp Error Response Example
+  name: Model Context Protocol (MCP) Error Response Example
   slug: mcp-error-response-example
 - key_count: 4
-  name: Mcp Initialize Request Example
+  name: Model Context Protocol (MCP) Initialize Request Example
   slug: mcp-initialize-request-example
 - key_count: 3
-  name: Mcp Initialize Result Example
+  name: Model Context Protocol (MCP) Initialize Result Example
   slug: mcp-initialize-result-example
 - key_count: 3
-  name: Mcp Progress Notification Example
+  name: Model Context Protocol (MCP) Progress Notification Example
   slug: mcp-progress-notification-example
 - key_count: 2
-  name: Mcp Prompts Get Example
+  name: Model Context Protocol (MCP) Prompts Get Example
   slug: mcp-prompts-get-example
 - key_count: 2
-  name: Mcp Resources List Example
+  name: Model Context Protocol (MCP) Resources List Example
   slug: mcp-resources-list-example
 - key_count: 2
-  name: Mcp Resources Read Example
+  name: Model Context Protocol (MCP) Resources Read Example
   slug: mcp-resources-read-example
 - key_count: 2
-  name: Mcp Roots List Example
+  name: Model Context Protocol (MCP) Roots List Example
   slug: mcp-roots-list-example
 - key_count: 2
-  name: Mcp Sampling Create Message Example
+  name: Model Context Protocol (MCP) Sampling Create Message Example
   slug: mcp-sampling-create-message-example
 - key_count: 2
-  name: Mcp Tools Call Example
+  name: Model Context Protocol (MCP) Tools Call Example
   slug: mcp-tools-call-example
 - key_count: 2
-  name: Mcp Tools List Example
+  name: Model Context Protocol (MCP) Tools List Example
   slug: mcp-tools-list-example
 features:
 - description: MCP defines request, response, and notification message shapes on top of JSON-RPC 2.0 with strict rules on IDs and structure.
@@ -290,7 +294,18 @@ rules:
   slug: mcp-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 28.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.47
   coverage:
     artifact_dirs: 15
     catalog_earned: 57.2
@@ -302,19 +317,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 21.9
+    contract_quality: 26.0
     developer_ergonomics: 42.9
-    discoverability: 58.9
-    operational_transparency: 28.9
-  previous_composite: 26.8
+    discoverability: 66.1
+    operational_transparency: 28.6
+  previous_composite: 28.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -323,11 +339,11 @@ score:
 screenshot: https://apis.io/screenshots/mcp/mcp-2026-06-20T185104.png
 security:
 - kind: domain-security
-  name: Mcp Domain Security
+  name: Model Context Protocol (MCP) Domain Security
   slug: mcp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mcp Vulnerability Disclosure
+  name: Model Context Protocol (MCP) Vulnerability Disclosure
   slug: mcp-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: mcp

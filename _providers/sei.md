@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -197,7 +201,7 @@ modified: '2026-06-13'
 name: Sei
 nav: Providers
 network: true
-overview: 'Sei publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including ABCI API, Events API, Evidence API, and 7 more. Tagged areas include Blockchain, Layer 1, EVM, DeFi, and Decentralized Exchange.
+overview: 'Sei publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including ABCI API, Events API, Evidence API, and 7 more. Tagged areas include Blockchain, Layer 1, EVM, DeFi, and Decentralized Exchange.
 
 
   The Sei catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -227,9 +231,26 @@ rules:
   slug: sei-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.4
+      facet: regulatory
+      mean: 20.6
+      score: 4.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.83
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -239,11 +260,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 43.6
+    contract_quality: 48.6
     developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 27.0
+    discoverability: 73.2
+    operational_transparency: 19.0
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +277,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 10.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

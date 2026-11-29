@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -120,13 +124,13 @@ overview: 'StackPath is profiled on the [APIs.io](https://apis.io/) network. Tag
 
   StackPath''s developer surface includes CLI and 9 more developer resources.'
 plans:
-- name: Stackpath Plans Pricing
+- name: StackPath Plans Pricing
   plan_count: 0
   slug: stackpath-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Stackpath Rate Limits
+  name: StackPath Rate Limits
   slug: stackpath-rate-limits
 score:
   band: minimal
@@ -155,14 +159,15 @@ score:
     - north-america
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/stackpath/stackpath-2026-09-02T160712.png
 security:
 - kind: domain-security
-  name: Stackpath Domain Security
+  name: StackPath Domain Security
   slug: stackpath-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: stackpath

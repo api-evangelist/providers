@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 42.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -166,7 +170,7 @@ apis:
   description: Esta seção apresenta os endpoints relacionados ao gerenciamento do serviço de notificações acerca de recorrências. ---
   name: Banco Inter Webhook de Recorrências API
   slug: banco-inter-webhook-de-recorr-ncias-api
-artifact_total: 81
+artifact_total: 86
 asyncapis:
 - description: ''
   name: Banco Inter Webhooks
@@ -368,6 +372,11 @@ common:
   title: ''
   type: Security
   url: https://inter.co/en/security/
+- group: other
+  href: https://artifacts.apis.io/banco-inter/privacy/banco-inter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/banco-inter-privacy-policy.yml
 created: '2026-10-18'
 description: 'Banco Inter (Inter&Co, Nasdaq: INTR) is a Brazilian digital bank and financial super app offering free digital checking accounts, payments, Pix, credit, investments, insurance and an international Global Account. Its Inter Empresas developer portal (developers.inter.co) documents business banking APIs secured with mTLS certificates and OAuth 2.0: statements (Extrato), balances (Saldos), payments, Pix Cobrança, Pix Pagamento, Pix Automático and boleto collection (Cobrança), plus webhooks, a sandbox environment, SDKs (Java, C#, Python, PHP), CNAB file tooling and an MCP server.'
 image: https://developers.inter.co/img/inter-empresas-logo.svg
@@ -442,8 +451,17 @@ json_schemas:
   property_count: 4
   slug: banco-inter-pagamento-pix-response
 - name: Location do Payload Completa
+  property_count: 5
+  slug: banco-inter-payload-location-completa
+- name: Locations Consultadas
+  property_count: 2
+  slug: banco-inter-payload-location-consultadas
+- name: Location do Payload Completa
   property_count: 3
   slug: banco-inter-payload-location-rec-gerada
+- name: Location do Payload
+  property_count: 4
+  slug: banco-inter-payload-location
 - name: Pix
   property_count: 8
   slug: banco-inter-pix
@@ -480,9 +498,15 @@ json_schemas:
 - name: UpdatePublicationRequestBody
   property_count: 3
   slug: banco-inter-update-publication-request-body
+- name: Webhook Base
+  property_count: 2
+  slug: banco-inter-webhook-cob-rcompleto
 - name: Webhook
   property_count: 3
   slug: banco-inter-webhook-completo
+- name: Webhook Base
+  property_count: 2
+  slug: banco-inter-webhook-rec-completo
 jsonld:
 - class_count: 120
   name: Banco Inter Context
@@ -497,18 +521,18 @@ modified: '2026-10-18'
 name: Banco Inter
 nav: Providers
 network: true
-overview: 'Banco Inter publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boletos API, Cobrança API, Cobrança com Vencimento API, and 20 more. Tagged areas include Company, Banking, Fintech, Payments, and Pix.
+overview: 'Banco Inter publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Boletos API, Cobrança API, Cobrança com Vencimento API, and 20 more. Tagged areas include Company, Banking, Fintech, Payments, and Pix.
 
 
   The Banco Inter catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Banco Inter''s developer surface includes changelog, authentication, documentation, API reference, sandbox, FAQ, support, and 36 more developer resources.'
+  Banco Inter''s developer surface includes changelog, authentication, documentation, API reference, sandbox, FAQ, support, and 37 more developer resources.'
 plans:
 - name: Banco Inter Plans Pricing
   plan_count: 0
   slug: banco-inter-plans-pricing
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 4
   name: Banco Inter Rate Limits
@@ -533,22 +557,39 @@ scopes:
   summary_line: 2 scopes · clientCredentials
 score:
   band: developing
-  composite: 41.0
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.51
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 39
     catalog_earned: 68.8
     catalog_earned_first_party: 0.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 68.1
-    developer_ergonomics: 41.1
-    discoverability: 74.2
-    operational_transparency: 31.6
+    contract_quality: 69.0
+    developer_ergonomics: 61.3
+    discoverability: 75.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -562,7 +603,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.4
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -578,10 +619,10 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 28.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

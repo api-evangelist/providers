@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Citation generation API as documented on the CiteMe site.
@@ -144,6 +148,31 @@ common:
   title: ''
   type: Website
   url: https://citeme.app/
+- group: commercial
+  href: https://artifacts.apis.io/citeme-app/terms/citeme-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/citeme-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/citeme-app/privacy/citeme-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/citeme-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/citeme-app/eligibility/citeme-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/citeme-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/citeme-app/ai-preferences/citeme-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/citeme-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/citeme-app/data-license/citeme-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/citeme-app-data-license.yml
 created: '2026-11-03'
 description: CiteMe (citeme.app) offers a free online citation generator that helps students, researchers, and professionals create accurate references in APA, MLA, Chicago, Harvard, and over 60 other styles. Users can paste a DOI, ISBN, URL, or title, and the tool formats the citation instantly without requiring signup, making academic writing faster and more reliable.
 image: https://citeme.app/en/opengraph-image-ds8rmm?3949d840ca5d2e7c
@@ -155,29 +184,48 @@ network: true
 overview: 'CiteMe is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Citations, Academic, Tool, Free, and Web App.
 
 
-  CiteMe''s developer surface includes support, signup flow, pricing, documentation, API reference, and 17 more developer resources.'
+  CiteMe''s developer surface includes support, signup flow, pricing, documentation, API reference, and 22 more developer resources.'
 plans:
-- name: Citeme App Plans Pricing
+- name: CiteMe Plans Pricing
   plan_count: 4
   slug: citeme-app-plans-pricing
-random_paper: 13
+random_paper: 9
 score:
-  band: emerging
-  composite: 23.0
+  band: thin
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 32.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.92
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 67.0
-    operational_transparency: 7.9
+    developer_ergonomics: 28.6
+    discoverability: 85.7
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.9
   provenance:
     conformance: derived
     mcp: derived
@@ -186,20 +234,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Citeme App Domain Security
+  name: CiteMe Domain Security
   slug: citeme-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Citeme App Vulnerability Disclosure
+  name: CiteMe Vulnerability Disclosure
   slug: citeme-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: citeme-app

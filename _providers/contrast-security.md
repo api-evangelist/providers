@@ -15,8 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.1
-  scored_at: '2026-11-06'
+  score: 59.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -287,6 +290,11 @@ common:
   title: ''
   type: Signup
   url: https://www.contrastsecurity.com/contrast-free-tools
+- group: other
+  href: https://artifacts.apis.io/contrast-security/compliance/contrast-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/contrast-security-compliance.yml
 coverage:
   checked: '2026-10-04'
   detail: No OpenAPI or other machine‑readable contract found on the API host despite probing common spec endpoints.
@@ -339,13 +347,13 @@ modified: '2026-07-12'
 name: Contrast Security
 nav: Providers
 network: true
-overview: 'Contrast Security publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Organizations API, Rules API, and 2 more. Tagged areas include Application Security, AppSec, IAST, RASP, and Software Composition Analysis.
+overview: 'Contrast Security publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Applications API, Organizations API, Rules API, and 2 more. Tagged areas include Application Security, AppSec, IAST, RASP, and Software Composition Analysis.
 
 
   The Contrast Security catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Contrast Security''s developer surface includes pricing, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 35 more developer resources.'
+  Contrast Security''s developer surface includes pricing, changelog, support, getting-started guide, authentication, documentation, engineering blog, and 36 more developer resources.'
 plans:
 - name: Contrast Security Plans Pricing
   plan_count: 3
@@ -353,7 +361,7 @@ plans:
 - name: Contrast Security Price Estimates
   plan_count: 0
   slug: contrast-security-price-estimates
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -368,24 +376,35 @@ rules:
     warn: 1
   slug: contrast-security-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 61.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 59.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.18
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 69.2
-    developer_ergonomics: 44.0
-    discoverability: 75.8
-    operational_transparency: 39.5
-  previous_composite: 60.2
+    contract_quality: 71.0
+    developer_ergonomics: 57.1
+    discoverability: 86.7
+    operational_transparency: 50.0
+  previous_composite: 61.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -400,10 +419,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

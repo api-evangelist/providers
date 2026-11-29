@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful JSON API to manage the TrojAI platform programmatically (users, groups, roles/permissions, datasets, models, firewall policies/configs, firewall events, red team jobs and results, and secrets)
@@ -143,6 +147,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/trojai-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/trojai/terms/trojai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trojai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trojai/privacy/trojai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trojai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trojai/eligibility/trojai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trojai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trojai/ai-preferences/trojai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trojai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trojai/data-license/trojai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trojai-data-license.yml
 created: '2026-07-17'
 description: TrojAI is an enterprise AI security platform (acquired by A10 Networks) that lets organizations deploy AI models and agents safely. Its two products — TrojAI Detect (generative-AI red teaming, model robustness stress-testing, and integrity/risk audits for tabular and NLP models) and TrojAI Defend (a runtime firewall / proxy that inspects prompts and tool calls for prompt injection, jailbreaks, data leakage, toxic content, and rogue MCP/tool abuse) — are managed through a self-hosted RESTful platform API (/api/v2, authenticated with the x-trojai-api-key header), a Firewall Proxy API, a Python SDK (trojai-sdk), and a Keycloak-backed web application. It deploys as Cloud or Enterprise (Helm/Kubernetes).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trojai.png
@@ -161,13 +190,24 @@ network: true
 overview: 'TrojAI is listed with 1 API on the [APIs.io](https://apis.io/) network: Platform API. Tagged areas include Company, AI Security, Machine Learning, LLM Security, and Red Teaming.
 
 
-  TrojAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 15 more developer resources.'
-random_paper: 1
+  TrojAI''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 20 more developer resources.'
+random_paper: 25
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 39.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 38.1
+    operational_transparency: 23.8
+  previous_composite: 41.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -191,8 +231,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,15 +241,15 @@ score:
 screenshot: https://apis.io/screenshots/trojai/trojai-2026-09-02T164312.png
 security:
 - kind: authentication
-  name: Trojai Authentication
+  name: TrojAI Authentication
   slug: trojai-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Trojai Domain Security
+  name: TrojAI Domain Security
   slug: trojai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Trojai Vulnerability Disclosure
+  name: TrojAI Vulnerability Disclosure
   slug: trojai-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: trojai

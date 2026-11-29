@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Hummingbot API is a FastAPI backend service (default port 8000) that orchestrates multiple trading bots and exposes REST routers for accounts and exchange credentials, trading (orders, positions, '
@@ -176,6 +180,11 @@ collections:
   slug: open-hummingbot-wallet-api
 common:
 - group: other
+  href: https://artifacts.apis.io/hummingbot/capabilities/hummingbot-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hummingbot-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/hummingbot/overlays/hummingbot-gateway-overlay.yaml
   title: ''
   type: Overlay
@@ -290,6 +299,16 @@ common:
   title: ''
   type: Conformance
   url: conformance/hummingbot-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/hummingbot/terms/hummingbot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hummingbot-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/hummingbot/data-license/hummingbot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hummingbot-data-license.yml
 created: '2026-07-17'
 description: 'Hummingbot is an open source Python framework, maintained by the Hummingbot Foundation, that lets traders build and run automated, high-frequency crypto trading strategies across both centralized (CEX) and decentralized (DEX) venues. The project ships several developer-facing components: the Hummingbot client (a CLI trading bot), Gateway (a TypeScript middleware that standardizes DEX/blockchain endpoints behind one REST API on port 15888, documented with a published OpenAPI spec), the Hummingbot API (a FastAPI REST server on port 8000 that orchestrates multiple bots, accounts, portfolios, and market data), an async Python API client, an official Model Context Protocol (MCP) server, and a set of open Agent Skills for AI trading agents. With 300+ exchange connectors and Apache-2.0 licensing, Hummingbot reports having facilitated tens of billions of dollars in trade volume across 100K+ deployed instances.'
 image: https://github.com/hummingbot.png
@@ -302,14 +321,14 @@ modified: '2026-07-19'
 name: Hummingbot
 nav: Providers
 network: true
-overview: 'Hummingbot publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including /chain/ethereum API, /chain/solana API, /config API, and 14 more. Tagged areas include Company, Cryptocurrency, Trading, Blockchain, and DeFi.
+overview: 'Hummingbot publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including /chain/ethereum API, /chain/solana API, /config API, and 14 more. Tagged areas include Company, Cryptocurrency, Trading, Blockchain, and DeFi.
 
 
   The Hummingbot catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hummingbot''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 18 more developer resources.'
-random_paper: 2
+  Hummingbot''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, changelog, authentication, and 21 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Hummingbot Rate Limits
@@ -328,10 +347,27 @@ rules:
     warn: 7
   slug: hummingbot-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.53
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
@@ -339,13 +375,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
-    contract_quality: 38.2
+    contract_quality: 41.6
     developer_ergonomics: 78.6
     discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 37.6
+    operational_transparency: 38.1
+  previous_composite: 39.5
   provenance:
     conformance: derived
     contracts:
@@ -361,8 +397,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 47.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 9
   human_in_the_loop: 0
-  name: Iproov Agentic Access
+  name: iProov Agentic Access
   operation_count: 12
   slug: iproov-agentic-access
-  summary_line: 12 operations · 10 acting
+  summary_line: 12 operations · 9 acting
 api_count: 1
 apis:
 - description: 'Machine-to-machine management API for iPortal: a service account exchanges its key and secret (HTTP Basic) at POST /auth/token for a 15-minute JWT, then creates service providers (POST /service-provid'
@@ -72,7 +76,7 @@ apis:
   description: Verify an enrolled user with iProov.
   name: iProov Verify API
   slug: iproov-verify-api
-artifact_total: 23
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/iproov/agentic-access/iproov-agentic-access.yml
@@ -267,10 +271,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/iproov/
+- group: commercial
+  href: https://artifacts.apis.io/iproov/terms/iproov-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iproov-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iproov/privacy/iproov-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iproov-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/iproov/ai-preferences/iproov-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/iproov-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/iproov/data-license/iproov-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iproov-data-license.yml
 created: '2026-10-18'
 description: 'iProov is a biometric identity verification, onboarding, and authentication company that uses science-based facial liveness detection to protect organizations from deepfakes, identity fraud, and AI-generated attacks. It provides biometric capture, matching, and liveness capabilities for remote onboarding and authentication, delivered through a server REST API and client SDKs for iOS, Android, Web, Flutter, React Native and .NET MAUI, with the iPortal customer portal for configuration. Legal entity: iProov Ltd.'
 image: https://www.iproov.com/wp-content/uploads/2024/01/iProov-Approved-Logo-v1.svg
 json_schemas:
+- name: AuthTokenResponse
+  property_count: 4
+  slug: iproov-auth-token-response
+- name: AvailabilityResponse
+  property_count: 1
+  slug: iproov-availability-response
 - name: ClaimResponse
   property_count: 6
   slug: iproov-claim-response
@@ -283,9 +313,21 @@ json_schemas:
 - name: EnrolValidateRequest
   property_count: 6
   slug: iproov-enrol-validate-request
+- name: InvalidateClaimRequest
+  property_count: 1
+  slug: iproov-invalidate-claim-request
+- name: InvalidateClaimResponse
+  property_count: 2
+  slug: iproov-invalidate-claim-response
 - name: ServerClaimRequest
   property_count: 5
   slug: iproov-server-claim-request
+- name: UpdateUserRequest
+  property_count: 2
+  slug: iproov-update-user-request
+- name: UserResponse
+  property_count: 5
+  slug: iproov-user-response
 - name: VerifyResponse
   property_count: 6
   slug: iproov-verify-response
@@ -299,21 +341,21 @@ modified: '2026-10-18'
 name: iProov
 nav: Providers
 network: true
-overview: 'iProov publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Enrol API, Management API, User API, and 2 more. Tagged areas include Company, Biometrics, Identity Verification, Authentication, and Liveness Detection.
+overview: 'iProov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Enrol API, Management API, User API, and 2 more. Tagged areas include Company, Biometrics, Identity Verification, Authentication, and Liveness Detection.
 
 
   The iProov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  iProov''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, support, engineering blog, and 35 more developer resources.'
+  iProov''s developer surface includes changelog, authentication, documentation, getting-started guide, API reference, support, engineering blog, and 39 more developer resources.'
 plans:
-- name: Iproov Plans Pricing
+- name: iProov Plans Pricing
   plan_count: 0
   slug: iproov-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Iproov Rate Limits
+  name: iProov Rate Limits
   slug: iproov-rate-limits
 rules:
 - authorship: generated
@@ -329,35 +371,52 @@ rules:
     warn: 0
   slug: iproov-rules
 scopes:
-- name: Iproov Scopes
+- name: iProov Scopes
   scope_count: 2
   slug: iproov-scopes
   summary_line: 2 scopes · clientCredentials
 score:
-  band: developing
-  composite: 47.0
+  band: strong
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 17.9
+      score: 27.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.0
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 70.0
     catalog_earned_first_party: 8.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 33.3
-    contract_quality: 65.0
-    developer_ergonomics: 43.5
-    discoverability: 75.0
-    operational_transparency: 47.4
+    contract_quality: 73.7
+    developer_ergonomics: 66.1
+    discoverability: 76.8
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 54.7
+  previous_composite: 58.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -373,21 +432,21 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 29.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/iproov/iproov-2026-11-03T134037.png
 security:
 - kind: authentication
-  name: Iproov Authentication
+  name: iProov Authentication
   slug: iproov-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Iproov Domain Security
+  name: iProov Domain Security
   slug: iproov-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

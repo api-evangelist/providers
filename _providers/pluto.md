@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://pluto.health/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/pluto/terms/pluto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pluto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pluto/privacy/pluto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pluto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pluto/compliance/pluto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pluto-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pluto/eligibility/pluto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pluto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pluto/ai-preferences/pluto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pluto-ai-preferences.yml
 created: '2026-07-17'
 description: Pluto (Pluto Health, trypluto.com now pluto.health) is an AI-powered clinical intelligence and care-delivery platform that unifies fragmented health data from roughly 90% of US health systems. It aggregates medical records, insurance data, and social determinants of health, then applies AI-driven clinical intelligence to surface care gaps, coordinate preventive care, screenings, vaccines and at-home lab testing, and match patients to clinical trials. Pluto offers turnkey, white-label, or API-based deployment of its clinical operations. It is backed by Sierra Ventures. As of this enrichment pass the company publishes no public developer portal, API reference, SDKs, or documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/pluto.png
@@ -85,13 +114,24 @@ network: true
 overview: 'Pluto is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Healthcare, Clinical Intelligence, and Health Data.
 
 
-  Pluto''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 12
+  Pluto''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 13.9
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.23
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +139,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 13.9
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

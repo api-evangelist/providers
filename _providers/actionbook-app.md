@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 11.7
-  scored_at: '2026-11-06'
+  score: 9.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Actionbook provides AI‑powered coworker features accessible via its web dashboard and integrations.
@@ -138,6 +142,26 @@ common:
   title: ''
   type: SignUp
   url: https://actionbook.app/sign-up
+- group: commercial
+  href: https://artifacts.apis.io/actionbook-app/terms/actionbook-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actionbook-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actionbook-app/privacy/actionbook-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actionbook-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/actionbook-app/eligibility/actionbook-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/actionbook-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/actionbook-app/data-license/actionbook-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/actionbook-app-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: The OpenAPI file found in the GitHub repo is a sample Plant Store spec, not related to Actionbook, so no valid contract belongs to this provider.
@@ -157,31 +181,48 @@ network: true
 overview: 'Actionbook is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Productivity, Browser, and Dashboards.
 
 
-  Actionbook''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 13 more developer resources.'
+  Actionbook''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Actionbook App Plans Pricing
+- name: Actionbook Plans Pricing
   plan_count: 3
   slug: actionbook-app-plans-pricing
-random_paper: 15
+random_paper: 1
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 35.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.9
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 43.3
-    discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 34.4
+    developer_ergonomics: 61.2
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.9
   provenance:
     mcp: unknown
     skills: unknown
@@ -190,21 +231,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Actionbook App Authentication
+  name: Actionbook Authentication
   slug: actionbook-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Actionbook App Domain Security
+  name: Actionbook Domain Security
   slug: actionbook-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: actionbook-app

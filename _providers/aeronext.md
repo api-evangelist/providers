@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -90,6 +94,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aeronext-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/aeronext/privacy/aeronext-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeronext-privacy-policy.yml
 coverage:
   checked: '2026-09-10'
   detail: 'Aeronext licenses drone airframe technology (4D GRAVITY) to manufacturers and, through NEXT DELIVERY Inc., sells the SkyHub logistics service and its TMS to municipalities - it runs software but ships no developer program: /developers, /api and /docs all 404 on aeronext.com, the SkyHub TMS app at tms.skyhub.jp is a sign-in-only React SPA that returns the same index.html for /openapi.json and /api-docs, and its only public integration (SkyHub TMS to KDDI Smart Drone UTM) was arranged bilaterally with no published contract.'
@@ -123,21 +132,32 @@ network: true
 overview: 'Aeronext is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Drones, UAV, Logistics, and Last Mile Delivery.
 
 
-  Aeronext''s developer surface includes engineering blog, support, and 9 more developer resources.'
+  Aeronext''s developer surface includes engineering blog, support, and 10 more developer resources.'
 plans:
 - name: Aeronext Plans Pricing
   plan_count: 0
   slug: aeronext-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Aeronext Rate Limits
   slug: aeronext-rate-limits
 score:
   band: minimal
-  composite: 8.6
+  composite: 8.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 10.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.46
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -145,12 +165,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -158,15 +178,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 8.6
+  previous_composite: 8.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

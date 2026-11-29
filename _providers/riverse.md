@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -151,6 +155,11 @@ common:
   title: ''
   type: Compliance
   url: https://docs.rainbowstandard.io/other/administrative-oversight
+- group: operate
+  href: https://artifacts.apis.io/riverse/deprecation/riverse-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/riverse-deprecation-policy.yml
 coverage:
   checked: '2026-08-17'
   detail: Rainbow's own published fee schedule confirms an API exists — "Rainbow does not charge additional costs for retirement, transfers or API connections" — but the connection is only available to Arc/Registry account holders and not one of the 163 public documentation pages describes an endpoint, base URL, auth model or spec.
@@ -179,21 +188,32 @@ network: true
 overview: 'Rainbow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Carbon Credits, Carbon Removal, Carbon Markets, and Sustainability.
 
 
-  Rainbow''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, changelog, and 19 more developer resources.'
+  Rainbow''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, changelog, and 20 more developer resources.'
 plans:
-- name: Riverse Plans Pricing
+- name: Rainbow Plans Pricing
   plan_count: 4
   slug: riverse-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Riverse Rate Limits
+  name: Rainbow Rate Limits
   slug: riverse-rate-limits
 score:
   band: thin
-  composite: 36.3
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 31.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.45
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 40.3
     catalog_earned_first_party: 12.0
     catalog_gap: 74.8
@@ -201,13 +221,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 34.2
-  previous_composite: 36.3
+    operational_transparency: 35.7
+  previous_composite: 33.4
   provenance:
     conformance: first-party
   regulatory:
@@ -216,8 +236,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -226,15 +246,15 @@ score:
 screenshot: https://apis.io/screenshots/riverse/riverse-2026-09-02T153933.png
 security:
 - kind: domain-security
-  name: Riverse Domain Security
+  name: Rainbow Domain Security
   slug: riverse-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Riverse Vulnerability Disclosure
+  name: Rainbow Vulnerability Disclosure
   slug: riverse-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Riverse Trust Center
+  name: Rainbow Trust Center
   slug: riverse-trust-center
   summary_line: note, programme, information_security
 slug: riverse

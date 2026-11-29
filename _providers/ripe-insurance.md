@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -217,6 +221,26 @@ common:
   title: ''
   type: OpenIDConnectDiscovery
   url: https://www.ripeinsurance.co.uk/.well-known/openid-configuration
+- group: commercial
+  href: https://artifacts.apis.io/ripe-insurance/terms/ripe-insurance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ripe-insurance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ripe-insurance/privacy/ripe-insurance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ripe-insurance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ripe-insurance/eligibility/ripe-insurance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ripe-insurance-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ripe-insurance/data-license/ripe-insurance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ripe-insurance-data-license.yml
 created: '2026-07-25'
 description: Ripe Insurance Services Limited, trading as Ripe and part of Ripe Thinking Limited, is a Stockport-based United Kingdom digital Managing General Agent and specialist insurance intermediary authorised and regulated by the Financial Conduct Authority (FRN 313411). Founded in 1997 and majority-backed by Aquiline Capital Partners, Ripe underwrites and distributes niche personal and small-commercial lines direct to consumers through its own brands — Cycleplan, Golf Care, Insure4Boats, Insure4Sport and Ripe Caravans — covering caravans and motorhomes, park homes and holiday homes, photography and music equipment, valuables, shooting, golf, cycling, boats, over 400 sports, personal trainers, hair and beauty businesses, clubs and leisure organisations, and small business. It reports more than 400,000 policyholders. Ripe's API posture is honestly assessed as partner-gated with no public developer surface — there is no developer portal, no self-serve API programme, no published quote,
   bind, issue or FNOL API, and no ACORD reference anywhere on its estate. Its in-house platform is marketed as flexible and fast to integrate, but partnering is a business-development contact form on ripethinking.co.uk rather than a technical onboarding path. The only anonymously reachable, machine-readable API surface across the Ripe brand estate is the Umbraco CMS Content Delivery API that ships with its .NET content management system — read-only content and media, incidental infrastructure rather than an insurance product API. Its April 2026 Cycleplan ChatGPT app delivers real-time cycling quotes conversationally, but is a first-party consumer channel with no published API, MCP server, or spec.
@@ -232,8 +256,8 @@ overview: 'Ripe Insurance publishes 2 API contracts indexed on the [APIs.io](htt
   The Ripe Insurance catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ripe Insurance''s developer surface includes authentication, support, product news, engineering blog, and 29 more developer resources.'
-random_paper: 5
+  Ripe Insurance''s developer surface includes authentication, support, product news, engineering blog, and 33 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -254,9 +278,20 @@ scopes:
   summary_line: 2 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: developing
-  composite: 41.7
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 40.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -264,12 +299,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 60.9
     contract_governance: 18.2
-    contract_quality: 39.2
+    contract_quality: 42.7
     developer_ergonomics: 37.5
-    discoverability: 74.1
-    operational_transparency: 2.6
+    discoverability: 75.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -278,7 +313,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.7
+  previous_composite: 42.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,9 +329,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 36.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

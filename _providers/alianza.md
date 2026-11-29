@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 232
+- acting_count: 231
   human_in_the_loop: 7
   name: Alianza Agentic Access
   operation_count: 476
   slug: alianza-agentic-access
-  summary_line: 476 operations · 232 acting · 7 human-in-the-loop
+  summary_line: 476 operations · 231 acting · 7 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.alianza.com
@@ -200,6 +204,7 @@ apis:
   slug: alianza-ivr-api
 - baseURL: https://api.alianza.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Language Reference API from Alianza — 1 operation(s) for language reference.
   name: Alianza Language Reference API
   slug: alianza-language-reference-api
@@ -265,6 +270,7 @@ apis:
   slug: alianza-service-activation-api
 - baseURL: https://api.alianza.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations for managing SSO
   name: Alianza Single Sign On - SSO API
   slug: alianza-single-sign-on-sso-api
@@ -675,6 +681,26 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/alianza_stock/
+- group: commercial
+  href: https://artifacts.apis.io/alianza/terms/alianza-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alianza-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alianza/privacy/alianza-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alianza-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alianza/eligibility/alianza-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alianza-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alianza/data-license/alianza-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alianza-data-license.yml
 created: '2026-08-02'
 description: Alianza is a cloud communications software company founded in 2009 and headquartered in Utah, providing a full-stack cloud voice and communications platform to more than 1,000 communications service providers across 81 countries. Its Intelligent Communications Fabric spans an experience layer, an orchestration layer, and an infrastructure layer, packaged as Alianza One (multi-tenant cloud voice), Alianza Core (physical, virtual and containerized network functions including MetaSphere, MaX UC, Perimeta SBC and Clearwater Core IMS), and Alianza Fusion (hosted core communications systems). Service providers use the platform for residential voice, business cloud communications, SIP trunking, business lines, managed specialty lines (POTS replacement), business text messaging, contact center, Microsoft Teams Direct Routing, robocall blocking and voice interconnect. The Alianza Public API is a JSON REST API over the Alianza One platform covering partition, account, end user, device,
   telephone number, porting, SIP trunk, calling plan, voicemail, CDR and reporting orchestration.
@@ -684,14 +710,14 @@ modified: '2026-08-02'
 name: Alianza
 nav: Providers
 network: true
-overview: 'Alianza publishes 60 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Device API, Account Device Line API, and 57 more. Tagged areas include Company, Communications, Cloud Communications, Voice, and VoIP.
+overview: 'Alianza publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 60 APIs, including Account API, Account Device API, Account Device Line API, and 57 more. Tagged areas include Company, Communications, Cloud Communications, Voice, and VoIP.
 
 
   The Alianza catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Alianza''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, legal docs, authentication, and 24 more developer resources.'
-random_paper: 16
+  Alianza''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, legal docs, authentication, and 28 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -706,23 +732,40 @@ rules:
     warn: 14
   slug: alianza-rules
 score:
-  band: thin
-  composite: 37.1
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.22
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 53.4
+    contract_quality: 58.7
     developer_ergonomics: 51.8
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -730,7 +773,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.9
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -746,9 +789,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

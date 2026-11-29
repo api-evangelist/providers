@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Ofox Agentic Access
+  name: NICE TALK Agentic Access
   operation_count: 3
   slug: ofox-agentic-access
   summary_line: 3 operations · 2 acting
@@ -51,7 +55,7 @@ apis:
 - description: Unified API platform aggregating 100+ LLMs
   name: OfoxAI API
   slug: ofoxai-api
-artifact_total: 10
+artifact_total: 11
 asyncapis:
 - description: ''
   name: Ofox Webhooks
@@ -212,8 +216,46 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/ofoxai
+- group: commercial
+  href: https://artifacts.apis.io/ofox/terms/ofox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ofox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ofox/privacy/ofox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ofox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ofox/compliance/ofox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ofox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ofox/eligibility/ofox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ofox-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ofox/ai-preferences/ofox-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ofox-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ofox/data-license/ofox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ofox-data-license.yml
 created: '2026-10-18'
 description: NICE TALK, operating as OfoxAI, provides a unified API platform that aggregates access to over 100 large language models including GPT, Claude, Gemini, and specialized models like GLM-5.3 and Qwen3.8. The service offers developers streamlined integration through OpenAI‑compatible endpoints, comprehensive documentation, and tools for model selection, pricing, and enterprise deployment, enabling rapid AI application development across text, image, video, and multimodal tasks.
+finops:
+- has_sources: true
+  method: derived
+  name: NICE TALK Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ofox-finops
+  template: true
 image: https://ofox.ai/en/opengraph-image?2cf3f2a2897fe6c8
 jsonld:
 - class_count: 5
@@ -231,12 +273,12 @@ overview: 'NICE TALK is listed with 1 API on the [APIs.io](https://apis.io/) net
   The NICE TALK catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  NICE TALK''s developer surface includes CLI, changelog, authentication, signup flow, documentation, API reference, getting-started guide, and 27 more developer resources.'
+  NICE TALK''s developer surface includes CLI, changelog, authentication, signup flow, documentation, API reference, getting-started guide, and 33 more developer resources.'
 plans:
-- name: Ofox Plans Pricing
+- name: NICE TALK Plans Pricing
   plan_count: 1
   slug: ofox-plans-pricing
-random_paper: 12
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -251,24 +293,35 @@ rules:
     warn: 0
   slug: ofox-rules
 score:
-  band: developing
-  composite: 48.5
+  band: strong
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 60.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 56.0
     catalog_earned_first_party: 8.0
     catalog_gap: 59.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.3
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 85.1
     contract_governance: 33.3
     contract_quality: 53.2
-    developer_ergonomics: 39.3
-    discoverability: 64.3
-    operational_transparency: 31.6
-  previous_composite: 61.8
+    developer_ergonomics: 59.5
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 62.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -282,29 +335,29 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Ofox Authentication
+  name: NICE TALK Authentication
   slug: ofox-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Ofox Domain Security
+  name: NICE TALK Domain Security
   slug: ofox-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ofox Vulnerability Disclosure
+  name: NICE TALK Vulnerability Disclosure
   slug: ofox-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ofox Trust Center
+  name: NICE TALK Trust Center
   slug: ofox-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
 slug: ofox

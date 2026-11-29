@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,62 +11,121 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: distinct
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 48
   human_in_the_loop: 0
-  name: Google Cloud Kms Agentic Access
-  operation_count: 9
+  name: Google Cloud KMS Agentic Access
+  operation_count: 91
   slug: google-cloud-kms-agentic-access
-  summary_line: 9 operations · 5 acting
-api_count: 1
+  summary_line: 91 operations · 48 acting
+api_count: 5
 apis:
 - baseURL: https://cloudkms.googleapis.com
   baseurl_source: declared
-  description: The Crypto Keys API from Google Cloud KMS — 2 operation(s) for crypto keys.
-  name: Google Cloud KMS Crypto Keys API
-  slug: google-cloud-kms-crypto-keys-api
+  description: The Folders API from Google Cloud KMS — 3 operation(s) for folders.
+  name: Google Cloud KMS Folders API
+  phrasing_intents:
+  - id: cloudkms.folders.updateKajPolicyConfig
+    intent: Update a folder's key access justification policy
+    question: How do I change the default access justification policy on a folder?
+  - id: cloudkms.folders.getKajPolicyConfig
+    intent: Get a folder's key access justification policy
+    question: What access justification policy is set on a folder?
+  - id: cloudkms.folders.getAutokeyConfig
+    intent: Get a folder's Autokey configuration
+    question: Where does Autokey create keys for a folder's descendant projects?
+  - id: cloudkms.folders.updateAutokeyConfig
+    intent: Update a folder's Autokey configuration
+    question: How do I point Autokey to a different key project for a folder?
+  - id: cloudkms.folders.showEffectiveAutokeyConfig
+    intent: Show the effective Autokey config for a folder
+    question: What Autokey configuration actually applies to a folder's projects?
+  phrasing_ops: 5
+  slug: google-cloud-kms-folders-api
 - baseURL: https://cloudkms.googleapis.com
   baseurl_source: declared
-  description: The Crypto Operations API from Google Cloud KMS — 2 operation(s) for crypto operations.
-  name: Google Cloud KMS Crypto Operations API
-  slug: google-cloud-kms-crypto-operations-api
+  description: The Organizations API from Google Cloud KMS — 2 operation(s) for organizations.
+  name: Google Cloud KMS Organizations API
+  phrasing_intents:
+  - id: cloudkms.organizations.getKajPolicyConfig
+    intent: Get the KeyAccessJustifications policy config
+    question: What default justification reasons are set for key access in my organization?
+  - id: cloudkms.organizations.updateKajPolicyConfig
+    intent: Update the KeyAccessJustifications policy config
+    question: How do I change the default justification reasons for key access in an organization?
+  - id: kmsinventory.organizations.protectedResources.search
+    intent: Find resources protected by a CryptoKey
+    question: Which resources in my organization are protected by a given CryptoKey?
+  phrasing_ops: 3
+  slug: google-cloud-kms-organizations-api
 - baseURL: https://cloudkms.googleapis.com
   baseurl_source: declared
-  description: The Key Rings API from Google Cloud KMS — 2 operation(s) for key rings.
-  name: Google Cloud KMS Key Rings API
-  slug: google-cloud-kms-key-rings-api
-artifact_total: 21
+  description: The Projects API from Google Cloud KMS — 65 operation(s) for projects.
+  name: Google Cloud KMS Projects API
+  phrasing_intents:
+  - id: cloudkms.projects.showEffectiveKeyAccessJustificationsEnrollmentConfig
+    intent: Get the key access justification enrollment config
+    question: Is key access justification enrollment turned on for my project?
+  - id: cloudkms.projects.getKajPolicyConfig
+    intent: Get the key access justification policy config
+    question: What key access justification policy is set on my project?
+  - id: cloudkms.projects.updateKajPolicyConfig
+    intent: Update the key access justification policy config
+    question: How do I change the key access justification policy on a project?
+  - id: cloudkms.projects.showEffectiveKeyAccessJustificationsPolicyConfig
+    intent: Get the effective key access justification policy
+    question: Which key access justification policy applies to my project?
+  - id: cloudkms.projects.showEffectiveAutokeyConfig
+    intent: Get the effective Autokey config
+    question: What Autokey configuration applies to my project?
+  - id: cloudkms.projects.getAutokeyConfig
+    intent: Get the Autokey config
+    question: Where does Autokey create keys for my project?
+  - id: cloudkms.projects.updateAutokeyConfig
+    intent: Update the Autokey config
+    question: How do I change where Autokey creates keys for a folder?
+  - id: cloudkms.projects.locations.getEkmConfig
+    intent: Get the EKM config for a location
+    question: Which external key manager connection is the default for a location?
+  phrasing_ops: 83
+  slug: google-cloud-kms-projects-api
+artifact_total: 32
 collections:
 - collection_type: postman
   name: Google Cloud KMS Crypto Keys API
@@ -90,6 +149,142 @@ collections:
   name: Google Cloud KMS API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/rules/google-cloud-kms-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-kms-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/rules/google-cloud-kms-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-kms-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/json-ld/google-cloud-kms-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-kms-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/vocabulary/google-cloud-kms-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-kms-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-kms/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/data-model/google-cloud-kms-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-kms-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-kms/cli/google-cloud-kms-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-kms-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-kms/changelog/google-cloud-kms-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-kms-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/conventions/google-cloud-kms-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-kms-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/terms/deprecation
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/lifecycle/google-cloud-kms-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-kms-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/errors/google-cloud-kms-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-kms-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-kms/conformance/google-cloud-kms-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-kms-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/grpc/google-cloud-kms-service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-kms-service.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/grpc/google-cloud-kms-resources.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-kms-resources.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/grpc/google-cloud-kms-hsm_management.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-kms-hsm_management.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/grpc/google-cloud-kms-ekm_service.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-kms-ekm_service.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/grpc/google-cloud-kms-autokey_admin.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-kms-autokey_admin.proto
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/grpc/google-cloud-kms-autokey.proto
+  title: ''
+  type: Protobuf
+  url: grpc/google-cloud-kms-autokey.proto
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-kms/llms/google-cloud-kms-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-kms-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-kms/well-known/google-cloud-kms-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-kms-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-kms/well-known/google-cloud-kms-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-kms-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-kms/hosts/google-cloud-kms-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-kms-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-kms/packages/google-cloud-kms-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-kms-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-kms/packages/google-cloud-kms-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-kms-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-936399807:1794450185646659
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-kms/plans/google-cloud-kms-plans-pricing.yml
   title: ''
@@ -188,12 +383,22 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-kms/terms/google-cloud-kms-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-kms-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-kms/data-license/google-cloud-kms-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-cloud-kms-data-license.yml
 created: '2026-03-13'
 description: Google Cloud Key Management Service (KMS) allows you to create, import, and manage cryptographic keys and perform cryptographic operations in a central cloud service. It supports encryption, decryption, signing, and verification using symmetric and asymmetric keys for securing data and workloads.
 finops:
 - has_sources: true
   method: derived
-  name: Google Cloud Kms Finops
+  name: Google Cloud KMS Finops
   primary_unit: active key version per hour
   service_category: ''
   slug: google-cloud-kms-finops
@@ -203,31 +408,56 @@ json_schemas:
 - name: CryptoKey
   property_count: 10
   slug: crypto-key
+- name: AutokeyConfig
+  property_count: 5
+  slug: google-cloud-kms-autokey-config
+- name: GoogleCloudKmsInventoryV1ListCryptoKeysResponse
+  property_count: 2
+  slug: google-cloud-kms-google-cloud-kms-inventory-v1-list-crypto-keys-response
+- name: GoogleCloudKmsInventoryV1ProtectedResourcesSummary
+  property_count: 7
+  slug: google-cloud-kms-google-cloud-kms-inventory-v1-protected-resources-summary
+- name: GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse
+  property_count: 2
+  slug: google-cloud-kms-google-cloud-kms-inventory-v1-search-protected-resources-response
+- name: KeyAccessJustificationsPolicyConfig
+  property_count: 3
+  slug: google-cloud-kms-key-access-justifications-policy-config
+- name: KeyRing
+  property_count: 2
+  slug: google-cloud-kms-key-ring
+- name: ShowEffectiveAutokeyConfigResponse
+  property_count: 3
+  slug: google-cloud-kms-show-effective-autokey-config-response
 jsonld:
 - class_count: 3
   name: context Context
   property_count: 0
   slug: context
+- class_count: 98
+  name: Google Cloud Kms Context
+  property_count: 202
+  slug: google-cloud-kms-context
 layout: provider
 modified: '2026-05-19'
 name: Google Cloud KMS
 nav: Providers
 network: true
-overview: 'Google Cloud KMS publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Crypto Keys API, Crypto Operations API, and Key Rings API. Tagged areas include Cryptography, Encryption, Google Cloud, Key Management, and KMS.
+overview: 'Google Cloud KMS publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Folders API, Organizations API, and Projects API. Tagged areas include Cryptography, Encryption, Google Cloud, Key Management, and KMS.
 
 
-  The Google Cloud KMS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud KMS catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Cloud KMS''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, and 16 more developer resources.'
+  Google Cloud KMS''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 45 more developer resources.'
 plans:
-- name: Google Cloud Kms Plans Pricing
+- name: Google Cloud KMS Plans Pricing
   plan_count: 9
   slug: google-cloud-kms-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
-- limit_count: 5
-  name: Google Cloud Kms Rate Limits
+- limit_count: 3
+  name: Google Cloud KMS Rate Limits
   slug: google-cloud-kms-rate-limits
 rules:
 - authorship: generated
@@ -241,45 +471,77 @@ rules:
     info: 2
     warn: 3
   slug: google-cloud-kms-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 107
+  extends:
+  - spectral:oas
+  name: Google Cloud KMS API Rules
+  rule_count: 66
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-cloud-kms-rules
 scopes:
-- name: Google Cloud Kms Scopes
+- name: Google Cloud KMS Scopes
   scope_count: 2
   slug: google-cloud-kms-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 53.2
+  band: exemplar
+  composite: 73.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.05
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 68.7
-    catalog_earned_first_party: 12.0
-    catalog_gap: 46.4
+    artifact_dirs: 44
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 54.2
-    developer_ergonomics: 48.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 53.2
+    access_clarity: 74.5
+    contract_governance: 22.0
+    contract_quality: 75.6
+    developer_ergonomics: 72.0
+    discoverability: 89.3
+    operational_transparency: 78.6
+  previous_composite: 73.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 42.9
+      total: 7
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -287,17 +549,23 @@ score:
 screenshot: https://apis.io/screenshots/google-cloud-kms/google-cloud-kms-2026-06-20T182123.png
 security:
 - kind: authentication
-  name: Google Cloud Kms Authentication
+  name: Google Cloud KMS Authentication
   slug: google-cloud-kms-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Google Cloud Kms Domain Security
+  name: Google Cloud KMS Domain Security
   slug: google-cloud-kms-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Google Cloud Kms Vulnerability Disclosure
+  name: Google Cloud KMS Vulnerability Disclosure
   slug: google-cloud-kms-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: google-cloud-kms-destroy-restore-key-version
+  slug: google-cloud-kms-destroy-restore-key-version
+- name: google-cloud-kms-encrypt-decrypt
+  slug: google-cloud-kms-encrypt-decrypt
 slug: google-cloud-kms
 tags:
 - Cryptography

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 3.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Infraspeak's public REST API (v3) for programmatic access to facilities and maintenance management resources — assets, work orders, failures, preventive maintenance, stock, suppliers, and more. Docume
@@ -133,6 +137,31 @@ common:
   title: ''
   type: Conventions
   url: conventions/infraspeak-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/infraspeak/terms/infraspeak-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infraspeak-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infraspeak/privacy/infraspeak-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infraspeak-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infraspeak/compliance/infraspeak-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/infraspeak-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/infraspeak/eligibility/infraspeak-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infraspeak-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/infraspeak/data-license/infraspeak-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infraspeak-data-license.yml
 created: '2026-07-17'
 description: Infraspeak is an intelligent facilities and maintenance management platform (CMMS/IWMS/IFM) founded in Porto, Portugal, that connects an entire operation with end-to-end collaboration, complete asset visibility, and intelligent automation. Facility and maintenance teams use Infraspeak to manage assets, work orders, preventive maintenance schedules, failures, stock, suppliers, and contracts across buildings and sites. The platform exposes a public REST API (currently v3) hosted at api.infraspeak.com and documented on Stoplight, plus a growing integrations layer ("Infraspeak Hub") with connectors for ERP, PMS, BMS, energy, and collaboration systems such as SAP, Xero, and Opera. Infraspeak is backed by 500 Global and other investors.
 image: https://a.storyblok.com/f/166232/1920x1080/a21027f7df/thumb-infraspeak.jpg
@@ -144,13 +173,24 @@ network: true
 overview: 'Infraspeak is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Facilities Management, Maintenance, CMMS, and IWMS.
 
 
-  Infraspeak''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 14 more developer resources.'
-random_paper: 4
+  Infraspeak''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 19 more developer resources.'
+random_paper: 20
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 27.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.33
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -158,13 +198,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 25.7
+    operational_transparency: 4.8
+  previous_composite: 27.3
   provenance:
     conformance: first-party
   regulatory:
@@ -176,9 +216,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

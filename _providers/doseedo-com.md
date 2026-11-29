@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Doseedo provides a session suite for music creators with tools for audio conversion, separation, transcription, and editing across DAWs.
@@ -207,10 +211,10 @@ overview: 'Doseedo is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
   Doseedo''s developer surface includes support, documentation, pricing, engineering blog, signup flow, and 19 more developer resources.'
 plans:
-- name: Doseedo Com Plans Pricing
+- name: Doseedo Plans Pricing
   plan_count: 4
   slug: doseedo-com-plans-pricing
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -226,21 +230,40 @@ rules:
   slug: doseedo-com-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 34.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.13
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 35.6
-    contract_quality: 21.4
+    contract_quality: 23.9
     developer_ergonomics: 16.7
-    discoverability: 56.7
-    operational_transparency: 10.5
+    discoverability: 76.7
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     contracts:
@@ -255,19 +278,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Doseedo Com Domain Security
+  name: Doseedo Domain Security
   slug: doseedo-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Doseedo Com Vulnerability Disclosure
+  name: Doseedo Vulnerability Disclosure
   slug: doseedo-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: doseedo-com

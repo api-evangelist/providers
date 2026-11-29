@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: APIwiz is a low-code, end-to-end API management platform enabling the complete API lifecycle including design, build, security, governance, observability, and monetization. It provides a visual API de
@@ -156,6 +160,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/getapiwiz
+- group: commercial
+  href: https://artifacts.apis.io/apiwiz/terms/apiwiz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiwiz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiwiz/privacy/apiwiz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiwiz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apiwiz/compliance/apiwiz-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apiwiz-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apiwiz/eligibility/apiwiz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiwiz-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiwiz/data-license/apiwiz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiwiz-data-license.yml
 created: '2025-01-08'
 description: APIwiz is a federated API management platform that streamlines the complete API lifecycle from design through monetization. The low-code platform provides centralized control for organizations managing APIs across multiple cloud environments, with federated gateway control, automated governance, security pipeline, compliance monitoring, and API marketplace capabilities. Trusted by 25K+ managed APIs and 10B+ API volume. Gartner Magic Quadrant Honorable Mention (2023).
 features:
@@ -184,7 +213,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apiwiz Finops
+  name: APIwiz Finops
   primary_unit: request
   service_category: API
   slug: apiwiz-finops
@@ -225,21 +254,32 @@ network: true
 overview: 'APIwiz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Design, API Gateway, API Governance, API Lifecycle, and API Management.
 
 
-  APIwiz''s developer surface includes engineering blog, documentation, API reference, developer portal, support, YouTube channel, and 19 more developer resources.'
+  APIwiz''s developer surface includes engineering blog, documentation, API reference, developer portal, support, YouTube channel, and 24 more developer resources.'
 plans:
-- name: Apiwiz Plans Pricing
+- name: APIwiz Plans Pricing
   plan_count: 0
   slug: apiwiz-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Apiwiz Rate Limits
+  name: APIwiz Rate Limits
   slug: apiwiz-rate-limits
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 26.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.81
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -247,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 24.6
+    operational_transparency: 4.8
+  previous_composite: 26.8
   provenance:
     conformance: first-party
   regulatory:
@@ -269,9 +309,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -280,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/apiwiz/apiwiz-2026-06-20T172301.png
 security:
 - kind: domain-security
-  name: Apiwiz Domain Security
+  name: APIwiz Domain Security
   slug: apiwiz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Apiwiz Trust Center
+  name: APIwiz Trust Center
   slug: apiwiz-trust-center
   summary_line: ISO 27001, SOC 2 Type 1, SOC 2 Type 2, SOC 3, HIPAA, CSA STAR Level 1, GDPR, CCPA
 slug: apiwiz

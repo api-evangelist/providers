@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,21 +41,23 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 59.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Gridstatus Agentic Access
-  operation_count: 25
+  name: Grid Status Agentic Access
+  operation_count: 37
   slug: gridstatus-agentic-access
-  summary_line: 25 operations
+  summary_line: 37 operations
 api_count: 1
 apis:
 - baseURL: https://api.gridstatus.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: API name and version.
   name: Grid Status API Info API
   slug: gridstatus-api-info-api
@@ -205,7 +210,7 @@ description: Grid Status is a United States electricity grid and power market da
 finops:
 - has_sources: true
   method: generated
-  name: Gridstatus Finops
+  name: Grid Status Finops
   primary_unit: ''
   service_category: Analytics and Data
   slug: gridstatus-finops
@@ -220,7 +225,7 @@ modified: '2026-07-11'
 name: Grid Status
 nav: Providers
 network: true
-overview: 'Grid Status publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Info API, API Usage API, Block Pricing Data API, and 9 more. Tagged areas include Day-Ahead Prices, Electricity, Grid Data, Energy Markets, and LMP.
+overview: 'Grid Status publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including API Info API, API Usage API, Block Pricing Data API, and 9 more. Tagged areas include Day-Ahead Prices, Electricity, Grid Data, Energy Markets, and LMP.
 
 
   The Grid Status catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -228,13 +233,13 @@ overview: 'Grid Status publishes 12 API contracts indexed on the [APIs.io](https
 
   Grid Status'' developer surface includes authentication, documentation, engineering blog, and 8 more developer resources.'
 plans:
-- name: Gridstatus Plans Pricing
+- name: Grid Status Plans Pricing
   plan_count: 4
   slug: gridstatus-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 7
-  name: Gridstatus Rate Limits
+  name: Grid Status Rate Limits
   slug: gridstatus-rate-limits
 rules:
 - authorship: generated
@@ -251,23 +256,34 @@ rules:
   slug: gridstatus-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 13.2
+      score: 4.9
+      weight: 0.15
+    base: 32.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.09
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.9
+    contract_quality: 56.7
     developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 28.9
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -281,9 +297,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -292,11 +308,11 @@ score:
 screenshot: https://apis.io/screenshots/gridstatus/gridstatus-2026-07-25T220330.png
 security:
 - kind: authentication
-  name: Gridstatus Authentication
+  name: Grid Status Authentication
   slug: gridstatus-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Gridstatus Domain Security
+  name: Grid Status Domain Security
   slug: gridstatus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: gridstatus

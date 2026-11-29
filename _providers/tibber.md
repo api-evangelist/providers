@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -55,21 +59,44 @@ apis:
   baseurl_source: declared
   description: IoT devices linked to a home, exposed across vehicles, chargers, thermostats, inverters, and energy systems.
   name: Tibber Devices API
+  phrasing_intents:
+  - id: listDevicesForHome
+    intent: List devices in a home
+    question: Which devices are linked to my home?
+  - id: getDevice
+    intent: Get one device's details
+    question: What capabilities does a specific device have?
+  phrasing_ops: 2
   slug: tibber-devices-api
 - baseURL: https://api.tibber.com/v1-beta/gql
   baseurl_source: declared
   description: Historical time series at quarter-hour, hourly, daily, and monthly resolution.
   name: Tibber History API
+  phrasing_intents:
+  - id: getDeviceHistory
+    intent: Get a device's historical time series
+    question: How do I pull historical energy readings from a smart meter?
+  phrasing_ops: 1
   slug: tibber-history-api
 - baseURL: https://api.tibber.com/v1-beta/gql
   baseurl_source: declared
   description: Tibber customer homes the calling client has been granted access to.
   name: Tibber Homes API
+  phrasing_intents:
+  - id: listHomes
+    intent: List my homes
+    question: Which homes do I have access to in Tibber?
+  phrasing_ops: 1
   slug: tibber-homes-api
 - baseURL: https://api.tibber.com/v1-beta/gql
   baseurl_source: declared
   description: Single GraphQL endpoint serving Query, RootMutation, and RootSubscription.
   name: Tibber Graph QL API
+  phrasing_intents:
+  - id: executeGraphQL
+    intent: Run a GraphQL query against the Tibber API
+    question: How do I get hourly electricity prices for my home?
+  phrasing_ops: 1
   slug: tibber-graph-ql-api
 arazzos:
 - description: Discover the viewer's homes over GraphQL, then pull the most recent hourly consumption nodes with cost for the chosen home.
@@ -330,6 +357,16 @@ common:
   title: ''
   type: FinOps
   url: finops/tibber-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/tibber/terms/tibber-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tibber-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tibber/privacy/tibber-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tibber-privacy-policy.yml
 created: '2026-05-25'
 description: 'Tibber is a fully-digital Nordic and European retail electricity provider operating in Norway, Sweden, Germany, and the Netherlands. Founded in 2016 by Daniel Lindén and Edgeir Vårdal Aksnes, the company passes Nord Pool / EPEX hourly spot prices through to customers at cost and overlays software-driven optimisation for EV charging, heat pumps, and rooftop solar to shift load to cheap and clean grid hours. Tibber publishes two distinct developer APIs: the long-standing GraphQL endpoint at api.tibber.com/v1-beta/gql for customer, subscription, price, consumption, production, and real-time `liveMeasurement` data streamed from the Tibber Pulse; and the newer OAuth 2.0 Data API at data-api.tibber.com that exposes normalised time series for third-party IoT devices (vehicles, chargers, thermostats / heat pumps, inverters, home batteries) linked through the Tibber mobile app.'
 examples:
@@ -445,13 +482,13 @@ modified: '2026-09-16'
 name: Tibber
 nav: Providers
 network: true
-overview: 'Tibber publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, History API, Homes API, and 1 more. Tagged areas include Energy, Smart Home, Smart Meter, ElectricityPricing, and EV Charging.
+overview: 'Tibber publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Devices API, History API, Homes API, and 1 more. Tagged areas include Energy, Smart Home, Smart Meter, Electricity Pricing, and EV Charging.
 
 
   The Tibber catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Tibber''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, changelog, and 41 more developer resources.'
+  Tibber''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, support, changelog, and 43 more developer resources.'
 plans:
 - name: Tibber Plans Pricing
   plan_count: 4
@@ -492,9 +529,31 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.6
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: base
+      contribution: -5.45
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.77
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 71.0
     catalog_earned_first_party: 0.0
     catalog_gap: 44.0
@@ -502,12 +561,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 65.1
+    contract_quality: 70.9
     developer_ergonomics: 60.7
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -517,7 +576,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 50.6
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     contracts:
@@ -530,9 +589,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -559,10 +618,10 @@ tags:
 - Energy
 - Smart Home
 - Smart Meter
-- ElectricityPricing
+- Electricity Pricing
 - EV Charging
-- HeatPump
-- SolarInverter
+- Heat Pump
+- Solar Inverter
 - Home Battery
 - GraphQL
 - OAuth

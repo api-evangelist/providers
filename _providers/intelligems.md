@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-06'
+  score: 52.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -289,6 +293,31 @@ common:
   title: ''
   type: Website
   url: https://intelligems.io/
+- group: commercial
+  href: https://artifacts.apis.io/intelligems/terms/intelligems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intelligems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intelligems/privacy/intelligems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intelligems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/intelligems/eligibility/intelligems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/intelligems-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/intelligems/ai-preferences/intelligems-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/intelligems-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/intelligems/data-license/intelligems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intelligems-data-license.yml
 created: '2026-07-17'
 description: Intelligems is an AI-powered A/B testing, pricing optimization, and personalization platform for ecommerce stores, built primarily as a Shopify app. Merchants use it to test and personalize product and subscription pricing, discounts and offers, shipping strategies, content and landing pages, the checkout experience, and post-purchase offers, then measure the profit impact with built-in analytics. For developers, Intelligems publishes a REST External API (v25-10-beta) that manages experiences, defines custom events, and pulls experiment, sitewide and seasonal-benchmark analytics — with its own OpenAPI 3.1 published inside the reference — plus signed webhooks for the experience lifecycle, a client-side JavaScript API (window.igData), a headless React SDK (@intelligems/headless), and an official hosted MCP server with 46 OAuth-authenticated tools that connects experiments, Shopify store data, and analytics to Claude, ChatGPT, and Gemini.
 finops:
@@ -309,13 +338,13 @@ modified: '2026-08-13'
 name: Intelligems
 nav: Providers
 network: true
-overview: 'Intelligems publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Create Custom Event API, Create Experience API, Fetch Experience Data API, and 7 more. Tagged areas include Company, A/B Testing, E-Commerce, Pricing, and Personalization.
+overview: 'Intelligems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Create Custom Event API, Create Experience API, Fetch Experience Data API, and 7 more. Tagged areas include Company, A/B Testing, E-Commerce, Pricing, and Personalization.
 
 
   The Intelligems catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Intelligems'' developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
+  Intelligems'' developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, and 35 more developer resources.'
 plans:
 - name: Intelligems Plans Pricing
   plan_count: 4
@@ -323,7 +352,7 @@ plans:
 - name: Intelligems Price Estimates
   plan_count: 0
   slug: intelligems-price-estimates
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Intelligems Rate Limits
@@ -347,24 +376,41 @@ scopes:
   slug: intelligems-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: exemplar
-  composite: 67.4
+  band: strong
+  composite: 65.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 63.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.77
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 63.0
+    contract_quality: 63.8
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 66.0
+    operational_transparency: 50.0
+  previous_composite: 65.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

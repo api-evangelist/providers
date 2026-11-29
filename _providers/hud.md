@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Hud Agentic Access
+  name: HUD - US Department of Housing and Urban Development Agentic Access
   operation_count: 8
   slug: hud-agentic-access
   summary_line: 8 operations
@@ -289,22 +293,37 @@ common:
   title: ''
   type: FinOps
   url: finops/hud-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/hud/terms/hud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hud/privacy/hud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hud-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/hud/data-license/hud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hud-data-license.yml
 created: '2026-06-13'
 description: The U.S. Department of Housing and Urban Development (HUD) provides public REST APIs for fair housing data, Fair Market Rents, Income Limits, USPS ZIP code crosswalk files, Comprehensive Housing Affordability Strategy (CHAS) data, and housing counseling agency search. All HUD User dataset APIs require a free bearer token obtained from the HUD User portal; the Housing Counselor search API is publicly accessible without authentication.
 examples:
 - key_count: 1
-  name: Hud Fair Market Rent Example
+  name: HUD - US Department of Housing and Urban Development Fair Market Rent Example
   slug: hud-fair-market-rent-example
 - key_count: 1
-  name: Hud Income Limits Example
+  name: HUD - US Department of Housing and Urban Development Income Limits Example
   slug: hud-income-limits-example
 - key_count: 1
-  name: Hud Usps Zip Crosswalk Example
+  name: HUD - US Department of Housing and Urban Development Usps Zip Crosswalk Example
   slug: hud-usps-zip-crosswalk-example
 finops:
 - has_sources: false
   method: generated
-  name: Hud Finops
+  name: HUD - US Department of Housing and Urban Development Finops
   primary_unit: ''
   service_category: ''
   slug: hud-finops
@@ -330,21 +349,21 @@ modified: '2026-10-06'
 name: HUD - US Department of Housing and Urban Development
 nav: Providers
 network: true
-overview: 'HUD - US Department of Housing and Urban Development publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including CHAS API, Fair Market Rents API, Housing Counseling API, and 7 more. Tagged areas include Housing, Government, Fair Market Rent, Mortgage, and Community Development.
+overview: 'HUD - US Department of Housing and Urban Development publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including CHAS API, Fair Market Rents API, Housing Counseling API, and 7 more. Tagged areas include Housing, Government, Fair Market Rent, Mortgage, and Community Development.
 
 
   The HUD - US Department of Housing and Urban Development catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  HUD - US Department of Housing and Urban Development''s developer surface includes product news, support, API reference, getting-started guide, signup flow, authentication, documentation, and 34 more developer resources.'
+  HUD - US Department of Housing and Urban Development''s developer surface includes product news, support, API reference, getting-started guide, signup flow, authentication, documentation, and 37 more developer resources.'
 plans:
-- name: Hud Plans Pricing
+- name: HUD - US Department of Housing and Urban Development Plans Pricing
   plan_count: 2
   slug: hud-plans-pricing
 random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Hud Rate Limits
+  name: HUD - US Department of Housing and Urban Development Rate Limits
   slug: hud-rate-limits
 rules:
 - authorship: generated
@@ -359,10 +378,21 @@ rules:
     warn: 3
   slug: hud-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    base: 39.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.02
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 55.3
     catalog_earned_first_party: 0.0
     catalog_gap: 59.8
@@ -370,13 +400,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 28.0
-    contract_quality: 55.8
+    contract_quality: 63.1
     developer_ergonomics: 14.3
     discoverability: 80.4
-    operational_transparency: 34.2
-  previous_composite: 37.8
+    operational_transparency: 33.3
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -392,8 +422,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -402,15 +432,15 @@ score:
 screenshot: https://apis.io/screenshots/hud/hud-2026-06-20T182921.png
 security:
 - kind: authentication
-  name: Hud Authentication
+  name: HUD - US Department of Housing and Urban Development Authentication
   slug: hud-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Hud Domain Security
+  name: HUD - US Department of Housing and Urban Development Domain Security
   slug: hud-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hud Vulnerability Disclosure
+  name: HUD - US Department of Housing and Urban Development Vulnerability Disclosure
   slug: hud-vulnerability-disclosure
   summary_line: Hackerone
 slug: hud

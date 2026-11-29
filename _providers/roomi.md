@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/roomi-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/roomi/terms/roomi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roomi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roomi/eligibility/roomi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roomi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roomi/ai-preferences/roomi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roomi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roomi/data-license/roomi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roomi-data-license.yml
 created: '2026-07-17'
 description: Roomi is a consumer roommate- and room-rental matching platform that connects verified renters looking for roommates with people posting available rooms, sublets, spare rooms, and monthly rentals across more than 200 cities. The service offers a searchable listing experience with filters for amenities, duration, and property type, roommate verification and ID/background checks, an in-app booking and messaging system, and a safety-check service. Roomi is delivered primarily through free iOS and Android mobile apps and a web experience built on Bubble.io, monetized through premium features such as background checks and listing boosts. It exposes no public developer API, developer portal, SDK, or documentation; this profile was added to the API Evangelist network as a portfolio-company lead of DCM Ventures.
 image: https://23b4d640964e3d924b540388bada03d0.cdn.bubble.io/cdn-cgi/image/w=,h=,f=auto,dpr=1,fit=contain/f1671607919659x391386461595229800/Roomi%20r%20logo.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Roomi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Real Estate, Rentals, and Roommates.
 
 
-  Roomi''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 22
+  Roomi''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 4
 score:
   band: minimal
-  composite: 10.3
+  composite: 10.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.69
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 10.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

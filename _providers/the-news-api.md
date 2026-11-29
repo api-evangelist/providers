@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: The News Api Agentic Access
+  name: The News API Agentic Access
   operation_count: 6
   slug: the-news-api-agentic-access
   summary_line: 6 operations
@@ -105,6 +109,11 @@ collections:
   name: The News API
   slug: open-the-news-api
 common:
+- group: other
+  href: https://artifacts.apis.io/the-news-api/capabilities/the-news-api-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/the-news-api-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/the-news-api/plans/the-news-api-plans-pricing.yml
   title: ''
@@ -175,12 +184,12 @@ created: '2025-02-09'
 description: The News API provides free access to search worldwide news and top stories from over 40,000 sources in 50 countries. Access live and historical news articles with advanced filtering by keyword, category, language, country, domain, and date. The API supports boolean search operators, pagination, and returns structured article data including headlines, descriptions, images, and category classifications.
 examples:
 - key_count: 2
-  name: The News Api Top Stories Example
+  name: The News API Top Stories Example
   slug: the-news-api-top-stories-example
 finops:
 - has_sources: false
   method: generated
-  name: The News Api Finops
+  name: The News API Finops
   primary_unit: request
   service_category: API
   slug: the-news-api-finops
@@ -191,7 +200,7 @@ json_schemas:
   property_count: 14
   slug: the-news-api-article
 json_structures:
-- name: The News Api Article Structure
+- name: The News API Article Structure
   property_count: 0
   slug: the-news-api-article-structure
 jsonld:
@@ -204,21 +213,21 @@ modified: '2026-05-19'
 name: The News API
 nav: Providers
 network: true
-overview: 'The News API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including All News API, Articles API, Headlines API, and 3 more. Tagged areas include Articles, Headlines, News, Media, and Search.
+overview: 'The News API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including All News API, Articles API, Headlines API, and 3 more. Tagged areas include Articles, Headlines, News, Media, and Search.
 
 
   The The News API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The News API''s developer surface includes authentication, documentation, signup flow, pricing, and 10 more developer resources.'
+  The News API''s developer surface includes authentication, documentation, signup flow, pricing, and 11 more developer resources.'
 plans:
-- name: The News Api Plans Pricing
+- name: The News API Plans Pricing
   plan_count: 3
   slug: the-news-api-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: The News Api Rate Limits
+  name: The News API Rate Limits
   slug: the-news-api-rate-limits
 rules:
 - authorship: generated
@@ -246,9 +255,20 @@ rules:
   slug: the-news-api-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 34.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.19
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -256,18 +276,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 53.8
+    contract_quality: 58.6
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 35.2
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -280,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -291,11 +311,11 @@ score:
 screenshot: https://apis.io/screenshots/the-news-api/the-news-api-2026-06-20T195226.png
 security:
 - kind: authentication
-  name: The News Api Authentication
+  name: The News API Authentication
   slug: the-news-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: The News Api Domain Security
+  name: The News API Domain Security
   slug: the-news-api-domain-security
   summary_line: TLSv1.3 · DNSSEC
 slug: the-news-api

@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 21
   human_in_the_loop: 5
   name: Captions Agentic Access
-  operation_count: 23
+  operation_count: 37
   slug: captions-agentic-access
-  summary_line: 23 operations · 11 acting · 5 human-in-the-loop
+  summary_line: 37 operations · 21 acting · 5 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.mirage.app
@@ -207,11 +211,6 @@ common:
   title: ''
   type: Compliance
   url: https://captions.ai/solutions/enterprise
-- group: docs
-  href: https://artifacts.apis.io/captions/openapi/_original/captions-mirage-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/captions-mirage-openapi-original.json
 - group: agent
   href: https://artifacts.apis.io/captions/llms/captions-llms.txt
   title: ''
@@ -304,6 +303,36 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/captions-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/captions/terms/captions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/captions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/captions/privacy/captions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/captions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/captions/compliance/captions-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/captions-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/captions/eligibility/captions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/captions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/captions/ai-preferences/captions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/captions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/captions/data-license/captions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/captions-data-license.yml
 created: '2026-07-17'
 description: 'Captions is an AI video editor and generator built by Mirage, an AI research company headquartered in New York City. The consumer and enterprise apps automate the most time-consuming parts of video production — cutting scenes, adding B-roll, inserting music and sound effects, generating and styling captions, dubbing into 30+ languages, correcting eye contact, and generating entirely new videos from a text prompt or a selfie via AI Avatars, AI Actors, and AI Twins. The Mirage Video API (api.mirage.app) exposes this pipeline to developers: asynchronous AI video generation, adding stylized captions to videos, caption-template discovery, text-to-speech audio, and meta text overlays. Authentication is a simple x-api-key header, keys are minted in the Mirage platform dashboard, and long-running jobs are polled for status.'
 examples:
@@ -345,13 +374,13 @@ modified: '2026-08-08'
 name: Captions
 nav: Providers
 network: true
-overview: 'Captions publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Health API, Internal API, and 9 more. Tagged areas include Company, Video, Artificial Intelligence, Video Editing, and Video Generation.
+overview: 'Captions publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Audio API, Health API, Internal API, and 9 more. Tagged areas include Company, Video, Artificial Intelligence, Video Editing, and Video Generation.
 
 
   The Captions catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Captions'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
+  Captions'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Captions Plans Pricing
   plan_count: 6
@@ -359,7 +388,7 @@ plans:
 - name: Captions Plans
   plan_count: 5
   slug: captions-plans
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 6
   name: Captions Rate Limits
@@ -378,28 +407,45 @@ rules:
   slug: captions-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 55.2
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.12
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 41.7
-    contract_quality: 51.2
+    contract_quality: 57.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 54.6
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -415,9 +461,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 40.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 0
-  name: Alto Vebra Agentic Access
+  name: Alto (Vebra / Zoopla) Agentic Access
   operation_count: 121
   slug: alto-vebra-agentic-access
   summary_line: 121 operations · 48 acting
@@ -457,6 +461,26 @@ common:
   title: ''
   type: HelpCenter
   url: https://support.zoopla.co.uk/hc/en-gb
+- group: commercial
+  href: https://artifacts.apis.io/alto-vebra/terms/alto-vebra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alto-vebra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alto-vebra/privacy/alto-vebra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alto-vebra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alto-vebra/eligibility/alto-vebra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alto-vebra-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alto-vebra/data-license/alto-vebra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alto-vebra-data-license.yml
 created: '2026-07-26'
 description: 'Alto — formerly Vebra Alto, and still trading through vebra.com — is the United Kingdom''s most widely deployed estate agency CRM, used by more than 6,000 sales and lettings agency branches to run valuations, listings, applicant matching, offers, sales and lettings progression, tenancies, property management, work orders and client accounting. It is owned by Houseful Limited, the parent of the Zoopla portal, which places Alto at the exact chokepoint of the UK residential market — the country has no MLS, so listings reach Rightmove and Zoopla through agency CRM software rather than a shared cooperative database, and Alto is the largest of those pipes. Its API posture is genuinely strong on the contract side and closed on the access side: Alto publishes an open, unauthenticated developer portal at developers.vebraalto.com carrying a complete OpenAPI 3.0.4 document (95 paths, 112 operations across 27 resource families) served verbatim from api-docs.vebraalto.com, alongside 26
   documented CloudEvents 1.0 webhook event types and 101 published OAuth scope strings. But credentials are partner-only — a developer must register an integration in Alto Connect, be bound by an existing contract with Vebra Solutions, and then wait for an individual agency to activate the integration and issue an AgencyRef before a single call can be made. Sibling Zoopla portal product APIs (Leads, Premium Listing Activations, Weekly Featured Property) are documented publicly at developers.zoopla.co.uk with downloadable specs but are likewise restricted to contracted Zoopla agency customers. There is no SDK, CLI, Postman collection, MCP server or status page anywhere in the estate, and no RESO Web API or Data Dictionary certification exists — RESO is a North American NAR-driven standard with no UK counterpart. Alto publishes no open data; the UK''s open property layer sits with HM Land Registry and Ordnance Survey, not with the private CRM duopoly feeders.'
@@ -651,14 +675,14 @@ modified: '2026-07-26'
 name: Alto (Vebra / Zoopla)
 nav: Providers
 network: true
-overview: 'Alto (Vebra / Zoopla) publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Appraisals API, Branches API, and 26 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Listings, and CRM.
+overview: 'Alto (Vebra / Zoopla) publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Appointments API, Appraisals API, Branches API, and 26 more. Tagged areas include Real Estate, United Kingdom, PropTech, Property Listings, and CRM.
 
 
   The Alto (Vebra / Zoopla) catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Alto (Vebra / Zoopla)''s developer surface includes authentication, documentation, developer portal, engineering blog, support, changelog, sandbox, and 45 more developer resources.'
-random_paper: 21
+  Alto (Vebra / Zoopla)''s developer surface includes authentication, documentation, developer portal, engineering blog, support, changelog, sandbox, and 49 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -673,28 +697,45 @@ rules:
     warn: 14
   slug: alto-vebra-rules
 scopes:
-- name: Alto Vebra Scopes
+- name: Alto (Vebra / Zoopla) Scopes
   scope_count: 104
   slug: alto-vebra-scopes
   summary_line: 104 scopes · clientCredentials
 score:
   band: strong
-  composite: 57.1
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.23
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 72.3
+    contract_quality: 72.6
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -703,7 +744,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 51.1
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -720,24 +761,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/alto-vebra/alto-vebra-2026-08-07T161256.png
 security:
 - kind: authentication
-  name: Alto Vebra Authentication
+  name: Alto (Vebra / Zoopla) Authentication
   slug: alto-vebra-authentication
   summary_line: apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Alto Vebra Domain Security
+  name: Alto (Vebra / Zoopla) Domain Security
   slug: alto-vebra-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Alto Vebra Vulnerability Disclosure
+  name: Alto (Vebra / Zoopla) Vulnerability Disclosure
   slug: alto-vebra-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 6

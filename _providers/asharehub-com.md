@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 21.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API providing Chinese A-share market data as documented in the public API reference.
@@ -179,13 +183,13 @@ overview: 'asharehub-com is listed with 2 APIs on the [APIs.io](https://apis.io/
 
   asharehub-com''s developer surface includes changelog, authentication, documentation, getting-started guide, pricing, signup flow, and 15 more developer resources.'
 plans:
-- name: Asharehub Com Plans Pricing
+- name: asharehub-com Plans Pricing
   plan_count: 3
   slug: asharehub-com-plans-pricing
-random_paper: 15
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Asharehub Com Rate Limits
+  name: asharehub-com Rate Limits
   slug: asharehub-com-rate-limits
 rules:
 - authorship: generated
@@ -201,29 +205,46 @@ rules:
     warn: 1
   slug: asharehub-com-rules
 scopes:
-- name: Asharehub Com Scopes
+- name: asharehub-com Scopes
   scope_count: 0
   slug: asharehub-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.9
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 20.6
+      score: 25.0
+      weight: 0.15
+    base: 34.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.57
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 61.8
     catalog_earned_first_party: 24.0
     catalog_gap: 53.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 7.8
-    developer_ergonomics: 29.8
-    discoverability: 56.7
-    operational_transparency: 50.0
-  previous_composite: 37.8
+    contract_quality: 9.5
+    developer_ergonomics: 40.5
+    discoverability: 66.7
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.6
   provenance:
     conformance: derived
     contracts:
@@ -237,9 +258,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/asharehub-com/asharehub-com-2026-11-03T121153.png
 security:
 - kind: authentication
-  name: Asharehub Com Authentication
+  name: asharehub-com Authentication
   slug: asharehub-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Asharehub Com Domain Security
+  name: asharehub-com Domain Security
   slug: asharehub-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: asharehub-com

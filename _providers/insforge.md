@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 api_count: 14
 apis:
 - baseURL: https://api.insforge.dev
@@ -303,6 +307,31 @@ common:
   title: ''
   type: Security
   url: well-known/insforge-security.txt
+- group: commercial
+  href: https://artifacts.apis.io/insforge/terms/insforge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insforge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insforge/privacy/insforge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insforge-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insforge/eligibility/insforge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insforge-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/insforge/ai-preferences/insforge-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/insforge-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/insforge/data-license/insforge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/insforge-data-license.yml
 created: '2026-07-17'
 description: InsForge is an open-source (Apache-2.0), agent-native cloud infrastructure platform built so that AI coding agents can provision and operate an entire backend end to end through a CLI and packaged agent skills instead of a human clicking through a dashboard. A single project bundles a Postgres database with schema management and row-level security, authentication (users, sessions, OAuth, JWT), S3-compatible object storage, Deno-based edge functions with cron, a unified AI model gateway, realtime subscriptions and webhooks, long-lived custom compute, frontend hosting via Vercel, transactional email, and payments via Stripe and Razorpay. The REST API is documented as fourteen OpenAPI 3.0 service specifications and is driven by an official TypeScript SDK, CLI, and hosted MCP server. InsForge is a Y Combinator company.
 finops:
@@ -323,13 +352,13 @@ modified: '2026-07-19'
 name: Insforge
 nav: Providers
 network: true
-overview: 'Insforge publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Channels API, Client API, and 8 more. Tagged areas include Company, Backend-as-a-Service, Agent-Native, Cloud Infrastructure, and Database.
+overview: 'Insforge publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Admin API, Channels API, Client API, and 8 more. Tagged areas include Company, Backend-as-a-Service, Agent-Native, Cloud Infrastructure, and Database.
 
 
   The Insforge catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Insforge''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 29 more developer resources.'
+  Insforge''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 34 more developer resources.'
 plans:
 - name: Insforge Plans Pricing
   plan_count: 14
@@ -337,7 +366,7 @@ plans:
 - name: Insforge Price Estimates
   plan_count: 0
   slug: insforge-price-estimates
-random_paper: 21
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -358,23 +387,40 @@ scopes:
   summary_line: 11 scopes · authorizationCode/deviceCode
 score:
   band: strong
-  composite: 64.0
+  composite: 63.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 58.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.91
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 50.6
+    contract_quality: 51.3
     developer_ergonomics: 78.6
     discoverability: 76.7
-    operational_transparency: 28.9
-  previous_composite: 63.0
+    operational_transparency: 28.6
+  previous_composite: 63.9
   provenance:
     conformance: derived
     contracts:
@@ -390,8 +436,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 36.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

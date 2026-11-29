@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,26 +38,27 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Trm Labs Agentic Access
+  name: TRM Labs Agentic Access
   operation_count: 5
   slug: trm-labs-agentic-access
   summary_line: 5 operations · 2 acting
 api_count: 2
 apis:
-- baseURL: https://api.trmlabs.com
-  baseurl_source: declared
+- baseURL: https://api.chainabuse.com/v0
+  baseurl_source: contract
   description: Contribute, retrieve, and look up scam reports.
   name: TRM Labs Reports API
   slug: trm-labs-reports-api
-- baseURL: https://api.trmlabs.com
-  baseurl_source: declared
+- baseURL: https://api.chainabuse.com/v0
+  baseurl_source: contract
   description: Check whether an address is sanctioned.
   name: TRM Labs Sanctions API
   slug: trm-labs-sanctions-api
@@ -211,6 +215,11 @@ common:
   title: ''
   type: Website
   url: https://www.trmlabs.com/
+- group: other
+  href: https://artifacts.apis.io/trm-labs/privacy/trm-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trm-labs-privacy-policy.yml
 created: '2026-07-17'
 description: TRM Labs is a blockchain intelligence company that helps financial institutions, crypto businesses, and government agencies detect and investigate crypto-related fraud, money laundering, and sanctions violations. Its public API surface includes the TRM Sanctions API for screening blockchain addresses against sanctions lists, and the Chainabuse Public API (community-sourced scam reporting) for contributing, retrieving, and looking up reports of malicious addresses, tokens, transactions, and domains. Both APIs use HTTP Basic authentication and are documented at docs.trmlabs.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trm-labs.png
@@ -219,17 +228,17 @@ modified: '2026-10-06'
 name: TRM Labs
 nav: Providers
 network: true
-overview: 'TRM Labs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Reports API, Sanctions API, and Sanctions Screening API. Tagged areas include Company, Cryptocurrency, Blockchain, Compliance, and Sanctions.
+overview: 'TRM Labs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Reports API, Sanctions API, and Sanctions Screening API. Tagged areas include Company, Cryptocurrency, Blockchain, Compliance, and Sanctions.
 
 
   The TRM Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  TRM Labs'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 23 more developer resources.'
-random_paper: 10
+  TRM Labs'' developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, signup flow, and 24 more developer resources.'
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Trm Labs Rate Limits
+  name: TRM Labs Rate Limits
   slug: trm-labs-rate-limits
 rules:
 - authorship: generated
@@ -246,9 +255,26 @@ rules:
   slug: trm-labs-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.29
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -256,13 +282,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 51.4
+    contract_quality: 58.0
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 49.7
+    operational_transparency: 57.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,8 +315,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -292,19 +324,19 @@ score:
 screenshot: https://apis.io/screenshots/trm-labs/trm-labs-2026-08-17T082443.png
 security:
 - kind: authentication
-  name: Trm Labs Authentication
+  name: TRM Labs Authentication
   slug: trm-labs-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Trm Labs Domain Security
+  name: TRM Labs Domain Security
   slug: trm-labs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Trm Labs Vulnerability Disclosure
+  name: TRM Labs Vulnerability Disclosure
   slug: trm-labs-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Trm Labs Trust Center
+  name: TRM Labs Trust Center
   slug: trm-labs-trust-center
   summary_line: SOC 2, ISO 27001, FedRAMP
 skill_count: 2

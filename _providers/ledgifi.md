@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: true
+    consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,10 +105,21 @@ overview: 'LedgiFi is profiled on the [APIs.io](https://apis.io/) network. Tagge
 
 
   LedgiFi''s developer surface includes documentation, support, getting-started guide, engineering blog, and 7 more developer resources.'
-random_paper: 4
+random_paper: 22
 score:
   band: minimal
-  composite: 10.9
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 12.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.54
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -119,7 +134,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -127,15 +142,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 10.9
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -144,7 +160,7 @@ score:
 screenshot: https://apis.io/screenshots/ledgifi/ledgifi-2026-07-25T224819.png
 security:
 - kind: domain-security
-  name: Ledgifi Domain Security
+  name: LedgiFi Domain Security
   slug: ledgifi-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ledgifi

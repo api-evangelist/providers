@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Bureau Of Consular Affairs Agentic Access
+  name: Bureau of Consular Affairs Agentic Access
   operation_count: 18
   slug: bureau-of-consular-affairs-agentic-access
   summary_line: 18 operations · 3 acting
@@ -227,12 +231,27 @@ common:
   title: ''
   type: RSS
   url: https://travel.state.gov/_res/rss/TAsTWs.xml
+- group: commercial
+  href: https://artifacts.apis.io/bureau-of-consular-affairs/terms/bureau-of-consular-affairs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bureau-of-consular-affairs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bureau-of-consular-affairs/eligibility/bureau-of-consular-affairs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bureau-of-consular-affairs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bureau-of-consular-affairs/data-license/bureau-of-consular-affairs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bureau-of-consular-affairs-data-license.yml
 created: '2024-11-25'
 description: The Bureau of Consular Affairs (CA) is a bureau of the United States Department of State responsible for administering laws, formulating regulations, and implementing policies related to consular services and immigration. CA provides travel advisories, passport and visa information, and publishes datasets through its data catalog accessible via the CKAN API.
 finops:
 - has_sources: false
   method: generated
-  name: Bureau Of Consular Affairs Finops
+  name: Bureau of Consular Affairs Finops
   primary_unit: request
   service_category: API
   slug: bureau-of-consular-affairs-finops
@@ -243,21 +262,21 @@ modified: '2026-09-05'
 name: Bureau of Consular Affairs
 nav: Providers
 network: true
-overview: 'Bureau of Consular Affairs publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datastore API, Discovery API, Write API, and 5 more. Tagged areas include Federal Government, Passports, Travel, Travel Advisories, and Visa.
+overview: 'Bureau of Consular Affairs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Datastore API, Discovery API, Write API, and 5 more. Tagged areas include Federal Government, Passports, Travel, Travel Advisories, and Visa.
 
 
   The Bureau of Consular Affairs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bureau of Consular Affairs'' developer surface includes authentication, developer portal, and 26 more developer resources.'
+  Bureau of Consular Affairs'' developer surface includes authentication, developer portal, and 29 more developer resources.'
 plans:
-- name: Bureau Of Consular Affairs Plans Pricing
+- name: Bureau of Consular Affairs Plans Pricing
   plan_count: 0
   slug: bureau-of-consular-affairs-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Bureau Of Consular Affairs Rate Limits
+  name: Bureau of Consular Affairs Rate Limits
   slug: bureau-of-consular-affairs-rate-limits
 rules:
 - authorship: generated
@@ -274,9 +293,26 @@ rules:
   slug: bureau-of-consular-affairs-rules
 score:
   band: thin
-  composite: 34.0
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.2
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -284,18 +320,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 50.7
     developer_ergonomics: 32.7
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.0
+  previous_composite: 36.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,8 +348,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -321,15 +357,15 @@ score:
 screenshot: https://apis.io/screenshots/bureau-of-consular-affairs/bureau-of-consular-affairs-2026-06-20T173807.png
 security:
 - kind: authentication
-  name: Bureau Of Consular Affairs Authentication
+  name: Bureau of Consular Affairs Authentication
   slug: bureau-of-consular-affairs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bureau Of Consular Affairs Domain Security
+  name: Bureau of Consular Affairs Domain Security
   slug: bureau-of-consular-affairs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bureau Of Consular Affairs Vulnerability Disclosure
+  name: Bureau of Consular Affairs Vulnerability Disclosure
   slug: bureau-of-consular-affairs-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.squint.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/squint/terms/squint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/squint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/squint/privacy/squint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/squint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/squint/eligibility/squint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/squint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/squint/ai-preferences/squint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/squint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/squint/data-license/squint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/squint-data-license.yml
 created: '2026-07-17'
 description: Squint is a Manufacturing Intelligence platform that uses AI and augmented reality to help industrial and frontline operations teams lower downtime and improve quality at scale. Its mobile app captures and digitizes tribal knowledge from video and real work, orchestrates workflows and work assignments across employees and locations, provides AI-powered troubleshooting and expert guidance, and delivers analytics on performance across teams and sites. Founded by Devin Bhushan, Squint began in manufacturing and serves automotive, food and beverage, oil and gas, heavy industrials, equipment, consumer packaged goods, and energy customers, expanding into healthcare and hospitality. Backed by Menlo Ventures. As of this enrichment pass Squint exposes no public developer API; its documentation and application are gated behind a Squint workspace login.
 image: https://cdn.prod.website-files.com/650d89844a661d79c18d6d47/698e278a895cd8ac4b5a8425_(x2).png
@@ -80,13 +109,24 @@ network: true
 overview: 'Squint is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing Intelligence, Industrial AI, Frontline Operations, and Augmented Reality.
 
 
-  Squint''s developer surface includes documentation, engineering blog, and 5 more developer resources.'
-random_paper: 4
+  Squint''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
+random_paper: 0
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.73
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +134,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.6
+  previous_composite: 12.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

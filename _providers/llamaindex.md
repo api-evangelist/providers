@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Llamaindex Agentic Access
   operation_count: 42
   slug: llamaindex-agentic-access
-  summary_line: 42 operations · 20 acting · 2 human-in-the-loop
+  summary_line: 42 operations · 20 acting
 api_count: 4
 apis:
 - description: LlamaIndex is an open-source Python framework for building LLM-powered applications including agents, RAG pipelines, and custom workflows. It provides data connectors for ingesting data from various s
@@ -429,7 +433,7 @@ modified: '2026-09-16'
 name: Llamaindex
 nav: Providers
 network: true
-overview: 'Llamaindex publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data Sources API, Extraction Agents API, Extraction Jobs API, and 17 more. Tagged areas include Agents, Framework, LLM, Open Source, and RAG.
+overview: 'Llamaindex publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Data Sources API, Extraction Agents API, Extraction Jobs API, and 17 more. Tagged areas include Agents, Framework, LLM, Open Source, and RAG.
 
 
   The Llamaindex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -440,7 +444,7 @@ plans:
 - name: Llamaindex Plans Pricing
   plan_count: 4
   slug: llamaindex-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Llamaindex Rate Limits
@@ -459,7 +463,24 @@ rules:
   slug: llamaindex-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 35.8
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.26
   coverage:
     artifact_dirs: 23
     catalog_earned: 55.3
@@ -469,13 +490,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 9.8
-    contract_quality: 56.1
+    contract_quality: 63.1
     developer_ergonomics: 23.8
     discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 35.8
+    operational_transparency: 11.9
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     contracts:
@@ -489,9 +510,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

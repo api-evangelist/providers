@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/splitty-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/splitty/terms/splitty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/splitty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/splitty/privacy/splitty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/splitty-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/splitty/eligibility/splitty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/splitty-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/splitty/ai-preferences/splitty-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/splitty-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/splitty/data-license/splitty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/splitty-data-license.yml
 created: '2026-07-17'
 description: Splitty (splittytravel.com) is a Techstars-backed online travel company that offered discounted hotel bookings by algorithmically splitting a single multi-night stay across separate reservations to surface lower nightly rates. The consumer service has since been wound down and now operates as "Splitty by trivago DEALS Ltd." - it no longer accepts new bookings and only lets existing customers manage their reservations, redirecting new hotel searches to trivago DEALS (trivago.DEALS). Splitty publishes no public developer program, API, or documentation surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/splitty.png
@@ -76,13 +105,13 @@ network: true
 overview: 'Splitty is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Hotels, Booking, and Consumer.
 
 
-  Splitty''s developer surface includes support and 4 more developer resources.'
-random_paper: 1
+  Splitty''s developer surface includes support and 9 more developer resources.'
+random_paper: 13
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,14 +127,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

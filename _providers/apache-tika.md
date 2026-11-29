@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -54,61 +58,184 @@ apis:
   baseurl_source: spec
   description: The Apache Tika Server REST API API from Apache Tika — 1 operation(s) for apache tika server rest api.
   name: Apache Tika Apache Tika Server REST API
+  phrasing_intents:
+  - id: getRoot
+    intent: Open the Tika server welcome page
+    question: What does the Tika server welcome page say?
+  phrasing_ops: 1
   slug: apache-tika-apache-tika-server-rest-api-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Detect API from Apache Tika — 1 operation(s) for detect.
   name: Apache Tika Detect API
+  phrasing_intents:
+  - id: putDetectStream
+    intent: Detect the MIME type of a stream
+    question: How do I detect the MIME type of a file I upload as a stream?
+  phrasing_ops: 1
   slug: apache-tika-detect-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Detectors API from Apache Tika — 1 operation(s) for detectors.
   name: Apache Tika Detectors API
+  phrasing_intents:
+  - id: getDetectors
+    intent: List the detectors Tika can use
+    question: Which detectors are registered on my Tika server?
+  phrasing_ops: 1
   slug: apache-tika-detectors-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Language API from Apache Tika — 2 operation(s) for language.
   name: Apache Tika Language API
+  phrasing_intents:
+  - id: putLanguageStream
+    intent: Detect the language of a stream
+    question: How do I detect the language of a file I upload as a stream?
+  - id: postLanguageStream
+    intent: Detect the language of a stream (POST)
+    question: Can I POST a document stream to detect its language?
+  - id: putLanguageString
+    intent: Detect the language of a text string
+    question: How do I detect the language of a plain text string?
+  - id: postLanguageString
+    intent: Detect the language of a text string (POST)
+    question: Can I POST a text string to detect its language?
+  phrasing_ops: 4
   slug: apache-tika-language-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Meta API from Apache Tika — 3 operation(s) for meta.
   name: Apache Tika Meta API
+  phrasing_intents:
+  - id: getMeta
+    intent: Get the Tika server metadata identity
+    question: What does the Tika server report about itself?
+  - id: putMeta
+    intent: Extract metadata from a document
+    question: How do I extract metadata from a document with Tika?
+  - id: getMetaByKey
+    intent: Get a metadata key
+    question: Can I fetch one metadata key by its name?
+  - id: putMetaByKey
+    intent: Extract a specific metadata key
+    question: Can I extract just one metadata key from a document?
+  - id: postMetaForm
+    intent: Extract metadata from a multipart form upload
+    question: How do I upload a file as a multipart form to extract metadata?
+  phrasing_ops: 5
   slug: apache-tika-meta-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Mime Types API from Apache Tika — 1 operation(s) for mime types.
   name: Apache Tika Mime Types API
+  phrasing_intents:
+  - id: getMimeTypes
+    intent: List MIME types Tika supports
+    question: Which MIME types does Apache Tika recognize?
+  phrasing_ops: 1
   slug: apache-tika-mime-types-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Parsers API from Apache Tika — 2 operation(s) for parsers.
   name: Apache Tika Parsers API
+  phrasing_intents:
+  - id: getParsers
+    intent: List parsers registered on the server
+    question: Which parsers are registered on the Tika server?
+  - id: getParsersDetails
+    intent: Get detailed parser information
+    question: What does each registered parser support and how do I configure it?
+  phrasing_ops: 2
   slug: apache-tika-parsers-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Rmeta API from Apache Tika — 5 operation(s) for rmeta.
   name: Apache Tika Rmeta API
+  phrasing_intents:
+  - id: getRmeta
+    intent: Get recursive metadata identity
+    question: What does the recursive metadata endpoint return for a file?
+  - id: putRmeta
+    intent: Extract recursive metadata
+    question: How do I extract metadata recursively from a file?
+  - id: putRmetaText
+    intent: Extract metadata with plain text
+    question: Can I get plain text along with metadata from a file?
+  - id: putRmetaHtml
+    intent: Extract metadata with HTML
+    question: Can I get HTML content along with metadata?
+  - id: putRmetaIgnore
+    intent: Extract metadata without content
+    question: Is there a way to get metadata without returning the file content?
+  - id: postRmetaForm
+    intent: Upload a file and get recursive metadata
+    question: How do I upload a file and get its recursive metadata in one request?
+  phrasing_ops: 6
   slug: apache-tika-rmeta-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Status API from Apache Tika — 1 operation(s) for status.
   name: Apache Tika Status API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the Tika server status
+    question: Is the Tika server up and running?
+  phrasing_ops: 1
   slug: apache-tika-status-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Tika API from Apache Tika — 4 operation(s) for tika.
   name: Apache Tika API
+  phrasing_intents:
+  - id: getTika
+    intent: Check the Tika server status
+    question: Is the Tika server up and responding?
+  - id: putTika
+    intent: Extract content and metadata from a document
+    question: How do I extract text and metadata from a PDF or Word file?
+  - id: putTikaMain
+    intent: Extract only the main text of a document
+    question: Can I get just the main body text of a document without metadata?
+  - id: putTikaText
+    intent: Extract plain text from a document
+    question: How do I get plain text without any formatting or metadata?
+  - id: postTikaForm
+    intent: Upload a file via multipart form for extraction
+    question: Can I upload a file as a multipart form to extract its content?
+  phrasing_ops: 5
   slug: apache-tika-tika-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Translate API from Apache Tika — 2 operation(s) for translate.
   name: Apache Tika Translate API
+  phrasing_intents:
+  - id: putTranslateAllByTranslatorBySrcByDest
+    intent: Translate text with a named translator (PUT)
+    question: Can I POST a text translation request to Tika with a specific translator?
+  - id: postTranslateAllByTranslatorBySrcByDest
+    intent: Translate text with a named translator (POST)
+    question: How do I POST a translation to Tika using a specific translator?
+  - id: putTranslateAllBySrcByDest
+    intent: Translate text with the default translator (PUT)
+    question: Can I PUT a translation request to Tika without naming a translator?
+  - id: postTranslateAllBySrcByDest
+    intent: Translate text with the default translator (POST)
+    question: How do I POST a translation to Tika without naming a translator?
+  phrasing_ops: 4
   slug: apache-tika-translate-api
 - baseURL: http://localhost:9998
   baseurl_source: spec
   description: The Unpack API from Apache Tika — 2 operation(s) for unpack.
   name: Apache Tika Unpack API
+  phrasing_intents:
+  - id: putUnpack
+    intent: Unpack embedded resources of an archive
+    question: How do I extract the files inside an archive I upload?
+  - id: putUnpackAll
+    intent: Unpack every embedded resource recursively
+    question: Can I unpack all embedded resources of an archive, including nested archives?
+  phrasing_ops: 2
   slug: apache-tika-unpack-api
 artifact_total: 49
 collections:
@@ -152,6 +279,11 @@ collections:
   name: Apache Tika Server REST API
   slug: open-apache-tika
 common:
+- group: other
+  href: https://artifacts.apis.io/apache-tika/capabilities/apache-tika-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/apache-tika-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/apache-tika/plans/apache-tika-plans-pricing.yml
   title: ''
@@ -282,12 +414,12 @@ overview: 'Apache Tika is listed with 13 APIs on the [APIs.io](https://apis.io/)
   The Apache Tika catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apache Tika''s developer surface includes documentation, developer portal, getting-started guide, release notes, support, and 14 more developer resources.'
+  Apache Tika''s developer surface includes documentation, developer portal, getting-started guide, release notes, support, and 15 more developer resources.'
 plans:
 - name: Apache Tika Plans Pricing
   plan_count: 3
   slug: apache-tika-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Apache Tika Rate Limits
@@ -307,9 +439,31 @@ rules:
   slug: apache-tika-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: base
+      contribution: 4.38
+      facet: open_source
+      score: 75.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.0
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -317,16 +471,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 33.7
+    contract_quality: 42.0
     developer_ergonomics: 26.2
     discoverability: 62.5
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 75.0
-  previous_composite: 34.2
+  previous_composite: 35.0
   provenance:
     agentic_access: derived
     contracts:
@@ -340,8 +494,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

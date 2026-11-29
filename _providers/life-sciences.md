@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -105,16 +109,19 @@ apis:
   slug: ga4gh-apis-htsget-drs-wes-tes-beacon
 - baseURL: https://clinicaltrials.gov/api/v2/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from Life Sciences — 1 operation(s) for stats.
   name: Life Sciences Stats API
   slug: life-sciences-stats-api
 - baseURL: https://clinicaltrials.gov/api/v2/
   baseurl_source: declared
+  conformant_ops: 2
   description: The Studies API from Life Sciences — 3 operation(s) for studies.
   name: Life Sciences Studies API
   slug: life-sciences-studies-api
 - baseURL: https://clinicaltrials.gov/api/v2/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Version API from Life Sciences — 1 operation(s) for version.
   name: Life Sciences Version API
   slug: life-sciences-version-api
@@ -197,11 +204,11 @@ modified: '2026-05-23'
 name: Life Sciences
 nav: Providers
 network: true
-overview: 'Life Sciences publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Stats API, Studies API, Version API, and 19 more. Tagged areas include Life Sciences, Biotechnology, Pharma, Healthcare, and Clinical Trials.
+overview: 'Life Sciences publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Stats API, Studies API, Version API, and 19 more. Tagged areas include Life Sciences, Biotechnology, Pharma, Healthcare, and Clinical Trials.
 
 
   The Life Sciences catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -215,10 +222,21 @@ rules:
     warn: 3
   slug: life-sciences-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    base: 28.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.62
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 56.7
     catalog_earned_first_party: 0.0
     catalog_gap: 43.4
@@ -228,11 +246,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 9.8
-    contract_quality: 59.2
+    contract_quality: 66.4
     developer_ergonomics: 9.5
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 26.0
+    operational_transparency: 14.3
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -246,8 +264,8 @@ score:
     regime: Health
     regime_id: health
     score: 8.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

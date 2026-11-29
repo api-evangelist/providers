@@ -21,32 +21,36 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 53.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 529
+- acting_count: 527
   human_in_the_loop: 18
   name: Opply Agentic Access
   operation_count: 943
   slug: opply-agentic-access
-  summary_line: 943 operations · 529 acting · 18 human-in-the-loop
+  summary_line: 943 operations · 527 acting · 18 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.opply.com
@@ -557,6 +561,26 @@ common:
   title: ''
   type: Website
   url: https://opply.com/
+- group: commercial
+  href: https://artifacts.apis.io/opply/terms/opply-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opply-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opply/privacy/opply-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opply-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opply/eligibility/opply-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opply-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/opply/data-license/opply-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opply-data-license.yml
 created: '2026-07-17'
 description: Opply is a supply chain operations platform for food and beverage brands that automates ingredient and packaging sourcing, ordering, logistics, and supplier payments. Founded in 2021 and headquartered in London, Opply draws on a database of over 1.2 million suppliers and uses AI agents overseen by F&B specialists to place and track orders, consolidate every supplier order into a single monthly invoice, and offer extended interest-free payment terms. Opply exposes a production REST API at api.opply.com spanning orders, catalog, companies, CRM, payments, agreements, onboarding, insights and recommendations, fronted by an OAuth 2.1 authorization server (RFC 8414 / RFC 9728 metadata, PKCE, dynamic client registration) and a hosted Model Context Protocol (MCP) server for agent access.
 image: https://opply.com/wp-content/uploads/2023/01/cropped-Opply-Favicon-Small-Version-32x32.png
@@ -569,14 +593,14 @@ modified: '2026-10-06'
 name: Opply
 nav: Providers
 network: true
-overview: 'Opply publishes 53 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Feed API, Admin panel API, Agents API, and 50 more. Tagged areas include Company, Food and Beverage, Supply Chain, Procurement, and Ordering.
+overview: 'Opply publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 53 APIs, including Activity Feed API, Admin panel API, Agents API, and 50 more. Tagged areas include Company, Food and Beverage, Supply Chain, Procurement, and Ordering.
 
 
   The Opply catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Opply''s developer surface includes authentication, engineering blog, and 19 more developer resources.'
-random_paper: 12
+  Opply''s developer surface includes authentication, engineering blog, and 23 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -597,9 +621,26 @@ scopes:
   summary_line: 29 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.8
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 34.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.62
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -607,9 +648,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 42.8
+    contract_quality: 47.0
     developer_ergonomics: 16.1
     discoverability: 75.0
     operational_transparency: 0.0
@@ -619,7 +660,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 41.8
+  previous_composite: 44.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -635,9 +676,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

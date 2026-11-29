@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/e-peas-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/e-peas/terms/e-peas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/e-peas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/e-peas/privacy/e-peas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/e-peas-privacy-policy.yml
 created: '2026-07-17'
 description: e-peas is a Belgian fabless semiconductor company founded in 2014 in Louvain-la-Neuve that designs power management integrated circuits (PMICs) for energy harvesting, enabling battery-free and battery-assisted IoT devices to power themselves from ambient energy. Its flagship Ambient Energy Manager (AEM) family harvests from photovoltaic (light), thermal, vibration/piezoelectric, radio-frequency, and hybrid multi-source inputs, and the company also develops ultra-low-power microcontrollers for autonomous data acquisition. e-peas positions itself as a pioneer of the "Ambient IoT" concept serving smart buildings, industrial IoT, consumer electronics, and wearables, with an ecosystem of 30+ partners including Panasonic, TDK, Vishay, and Silicon Labs. This is a hardware/silicon company that does not currently publish a public developer API, SDK, or API documentation.
 image: https://e-peas.com/wp-content/uploads/2024/02/logo-container.svg
@@ -76,13 +90,24 @@ network: true
 overview: 'E-Peas is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy Harvesting, Semiconductors, PMIC, and IoT.
 
 
-  E-Peas'' developer surface includes support, engineering blog, and 4 more developer resources.'
-random_paper: 19
+  E-Peas'' developer surface includes support, engineering blog, and 6 more developer resources.'
+random_paper: 25
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 11.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.35
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +115,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -101,15 +126,16 @@ score:
     countries:
     - belgium
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 10.2
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -118,7 +144,7 @@ score:
 screenshot: https://apis.io/screenshots/e-peas/e-peas-2026-07-25T212626.png
 security:
 - kind: domain-security
-  name: E Peas Domain Security
+  name: E-Peas Domain Security
   slug: e-peas-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: e-peas

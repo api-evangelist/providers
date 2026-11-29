@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -253,6 +257,26 @@ common:
   title: ''
   type: Website
   url: https://beeper.com/
+- group: commercial
+  href: https://artifacts.apis.io/beeper/terms/beeper-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beeper-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beeper/privacy/beeper-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beeper-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beeper/eligibility/beeper-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beeper-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beeper/ai-preferences/beeper-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beeper-ai-preferences.yml
 created: '2026-07-17'
 description: 'Beeper is a universal chat app that brings 12+ messaging networks — WhatsApp, Instagram, Telegram, Signal, Messenger, X, Google Messages, Google Chat, Google Voice, LinkedIn, Discord and Slack — into a single unified inbox across macOS, Windows, Linux, iOS and Android. Built on the Matrix protocol and owned by Automattic, Beeper connects to networks on-device for privacy. For developers Beeper ships the Beeper Desktop API: a local-first REST API and built-in Model Context Protocol (MCP) server that runs entirely on the user''s machine, letting agents and apps search chats, read and send messages, react, manage reminders and control the app. Official SDKs are published for JavaScript, Python, Go and PHP, alongside bridges for self-hosting and Android intents/content-providers.'
 image: https://www.beeper.com/wp-content/themes/beeper-site/assets/img/opengraph-image.png
@@ -265,13 +289,13 @@ modified: '2026-10-06'
 name: Beeper
 nav: Providers
 network: true
-overview: 'Beeper publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, App API, Chats API, and 4 more. Tagged areas include Company, Consumer, Messaging, Chat, and Communications.
+overview: 'Beeper publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Accounts API, App API, Chats API, and 4 more. Tagged areas include Company, Consumer, Messaging, Chat, and Communications.
 
 
   The Beeper catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Beeper''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 24 more developer resources.'
+  Beeper''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, engineering blog, support, and 28 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -293,9 +317,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.5
+  composite: 49.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.21
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -303,13 +344,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 52.9
+    contract_quality: 55.9
     developer_ergonomics: 66.1
     discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 47.5
+    operational_transparency: 31.0
+  previous_composite: 49.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -325,9 +366,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

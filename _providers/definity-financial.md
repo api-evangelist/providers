@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -152,6 +156,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/definity-financial-economical-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/definity-financial/terms/definity-financial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/definity-financial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/definity-financial/privacy/definity-financial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/definity-financial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/definity-financial/eligibility/definity-financial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/definity-financial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/definity-financial/ai-preferences/definity-financial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/definity-financial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/definity-financial/data-license/definity-financial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/definity-financial-data-license.yml
 created: '2026-07-25'
 description: 'Definity Financial Corporation is a Canadian property and casualty insurance group headquartered in Waterloo, Ontario and listed on the Toronto Stock Exchange (DFY). It is the demutualized successor to Economical Mutual Insurance Company, founded in 1871 in Berlin (now Kitchener), Ontario; policyholders approved demutualization in May 2021 and the company completed its IPO in November 2021, renaming the operating carrier Definity Insurance Company. Definity underwrites personal and commercial property, automobile, farm, and pet lines across Canada through four brands: Economical (broker-distributed home, auto, farm and business insurance), Sonnet (described by the company as the largest fully digital direct-to-consumer insurance business in Canada), Family Insurance Solutions, and Petline/Petsecure (pet insurance). It is one of the Big Few Canadian P&C carriers and reported roughly $6.3B in gross written premiums on a trailing-twelve-month pro-forma basis including its Travelers
   Canada acquisition. Its API posture is partner-gated and honest to state plainly: Definity publishes no public, self-serve developer portal and no downloadable OpenAPI, Swagger, GraphQL, or AsyncAPI definition on any first-party host. Every developer-shaped subdomain of definityfinancial.com fails to resolve, an api.definity.com host exists behind Imperva but answers HTTP 404 with an empty body to every anonymous path including OAuth and OpenID discovery, and the only reachable broker surface, broker.economical.com, is a Docebo learning management system for broker training rather than an API reference. The gated API is nonetheless real and independently attested: CSIO, Canada''s property-and-casualty data-standards body and the domestic counterpart to ACORD, certified Definity against its API Security Standards on 27 November 2024 — the industry''s standard authentication and authorization API model for insurer-to-broker-management-system connectivity, requiring confirmed mitigation of
@@ -165,13 +194,24 @@ network: true
 overview: 'Definity Financial is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Canada, Property and Casualty, Carrier, and Underwriting.
 
 
-  Definity Financial''s developer surface includes engineering blog, support, signup flow, authentication, and 21 more developer resources.'
-random_paper: 14
+  Definity Financial''s developer surface includes engineering blog, support, signup flow, authentication, and 26 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 21.9
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 21.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.46
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -179,7 +219,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
@@ -192,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.9
+  previous_composite: 22.5
   provenance:
     conformance: first-party
   regulatory:
@@ -200,9 +240,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

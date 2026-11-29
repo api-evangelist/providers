@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.1
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -388,7 +392,7 @@ modified: '2026-08-15'
 name: Zocdoc
 nav: Providers
 network: true
-overview: 'Zocdoc publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointments API, Calendar Integration Timeslots API, Credentials API, and 10 more. Tagged areas include Healthcare, Appointments, Booking, Providers, and Insurance.
+overview: 'Zocdoc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Appointments API, Calendar Integration Timeslots API, Credentials API, and 10 more. Tagged areas include Healthcare, Appointments, Booking, Providers, and Insurance.
 
 
   The Zocdoc catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -423,9 +427,26 @@ scopes:
   summary_line: 10 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 58.3
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.1
+      facet: regulatory
+      mean: 12.1
+      score: 32.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.2
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 39
     catalog_earned: 60.8
     catalog_earned_first_party: 8.0
     catalog_gap: 54.3
@@ -433,18 +454,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 47.9
     contract_governance: 28.0
-    contract_quality: 64.4
+    contract_quality: 65.1
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.3
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -460,9 +481,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

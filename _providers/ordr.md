@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -83,6 +87,36 @@ common:
   title: ''
   type: WellKnown
   url: well-known/ordr-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/ordr/terms/ordr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ordr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ordr/privacy/ordr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ordr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ordr/compliance/ordr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ordr-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ordr/eligibility/ordr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ordr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ordr/ai-preferences/ordr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ordr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ordr/data-license/ordr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ordr-data-license.yml
 created: '2026-07-17'
 description: Ordr provides AI-powered security for connected devices, delivering a Cyber Asset Attack Surface Management (CAASM) platform that discovers, classifies, and secures IT, IoT, OT, and IoMT devices across enterprise networks. The platform combines device intelligence, risk and vulnerability management, network segmentation, and zero-trust enforcement to move organizations from visibility to action. Ordr integrates with existing security and networking infrastructure (Cisco, Palo Alto Networks, CrowdStrike, SentinelOne, Fortinet, Aruba, Juniper) and serves healthcare, manufacturing, financial services, government, and retail sectors. The company is headquartered in Santa Clara, California. This profile was surfaced as a portfolio company of Battery Ventures and enriched from Ordr's public web surface; Ordr does not publish a public developer API or developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ordr.png
@@ -94,13 +128,24 @@ network: true
 overview: 'Ordr is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Connected Device Security, and IoT.
 
 
-  Ordr''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 7
+  Ordr''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 14.0
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.46
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,11 +153,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -121,15 +166,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.0
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

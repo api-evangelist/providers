@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://vivid.money/en-eu/legal-documents/
+- group: commercial
+  href: https://artifacts.apis.io/vivid/terms/vivid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vivid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vivid/eligibility/vivid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vivid-eligibility.yml
 created: '2026-07-17'
 description: Vivid Money is a European fintech company operating a mobile-first financial super-app for individuals and businesses across the EU. Through its regulated entities Vivid Money S.A. (payments/e-money) and Vivid Money B.V. (investments), it offers business and personal accounts, physical and virtual cards, SEPA and card payments, cashback rewards, savings/interest pockets, stock and ETF investing, and crypto services. For businesses it adds expense management, sub-accounts, and open-banking connectivity to accounting tools such as DATEV, sevDesk, Lexware Office, FastBill, and Agicap. Vivid is backed by SoftBank Vision Fund. As of this profile Vivid does not publish a public developer API, developer portal, or SDKs; its 'open banking' is consumer-consent connectivity to third-party financial apps rather than an outbound public API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/vivid.png
@@ -80,13 +94,24 @@ network: true
 overview: 'Vivid is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Banking, Neobank, and Payments.
 
 
-  Vivid''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 18
+  Vivid''s developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 0
 score:
   band: minimal
-  composite: 9.1
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 11.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.53
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,26 +119,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 9.1
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

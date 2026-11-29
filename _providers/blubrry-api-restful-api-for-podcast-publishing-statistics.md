@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 10
   human_in_the_loop: 0
-  name: Blubrry Api Restful Api For Podcast Publishing Statistics Agentic Access
-  operation_count: 27
+  name: Blubrry API Agentic Access
+  operation_count: 31
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-agentic-access
-  summary_line: 27 operations · 8 acting
+  summary_line: 31 operations · 10 acting
 api_count: 2
 apis:
 - description: The Blubrry Podcast Media Hosting API enables uploading and managing podcast media files through third-party applications. Supports listing shows, retrieving unpublished media files, deleting media, a
@@ -69,16 +73,91 @@ apis:
   baseurl_source: declared
   description: Read, create, and update episodes for shows hosted on Blubrry.
   name: Blubrry API Episode API
+  phrasing_intents:
+  - id: listEpisodes
+    intent: List a show's recent episodes
+    question: What episodes has my show published recently?
+  - id: getEpisode
+    intent: Get one episode
+    question: How do I look up a single episode by its ID?
+  - id: createEpisode
+    intent: Publish, schedule or save an episode
+    question: How do I publish a new episode for my show?
+  - id: updateEpisode
+    intent: Edit an existing episode
+    question: Can I change the title or summary of an episode I already published?
+  - id: updateEpisodeImage
+    intent: Set an episode's image
+    question: How do I upload a cover image for an episode?
+  - id: deleteEpisodeImage
+    intent: Remove an episode's image
+    question: How do I clear the cover image from an episode?
+  - id: getEpisodes
+    intent: List episodes with limit and offset
+    question: Can I fetch episodes of a show a page at a time with limit and offset?
+  phrasing_ops: 7
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-episode-api
 - baseURL: https://api.blubrry.com/2
   baseurl_source: declared
   description: Upload and manage media files hosted on Blubrry.
   name: Blubrry API Media API
+  phrasing_intents:
+  - id: listShows
+    intent: List shows I have access to
+    question: Which shows does my Blubrry account have access to?
+  - id: listShowMedia
+    intent: List a show's unpublished media
+    question: What unpublished media files does a show have?
+  - id: getMedia
+    intent: Get a media file's metadata
+    question: What metadata is stored for a media file?
+  - id: uploadMedia
+    intent: Upload or replace a media file
+    question: How do I upload a new episode file?
+  - id: deleteMedia
+    intent: Delete a media file
+    question: Can I delete a media file I uploaded?
+  - id: migrateAddMedia
+    intent: Queue a file for migration into Blubrry hosting
+    question: How do I queue an external file for migration into Blubrry?
+  - id: migrateRemoveMedia
+    intent: Remove a migration request
+    question: Can I cancel a queued migration request?
+  - id: getMigrationStatus
+    intent: Check a show's migration status
+    question: Is my show's migration complete?
+  phrasing_ops: 11
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-media-api
 - baseURL: https://api.blubrry.com/2
   baseurl_source: declared
   description: Podcast download statistics.
   name: Blubrry API Statistics API
+  phrasing_intents:
+  - id: listStatsShows
+    intent: List shows with statistics access
+    question: Which of my shows can I pull statistics for?
+  - id: getShowStatsSummary
+    intent: Get a show's overall download summary
+    question: How many downloads has my show had in total?
+  - id: getShowEpisodeStats
+    intent: Get episode-level downloads for a show
+    question: How many downloads did each episode of my show get?
+  - id: getShowMonthlyStats
+    intent: Break down a show's downloads by month
+    question: How have my show's downloads trended month by month?
+  - id: getShowCountryStats
+    intent: Show a show's downloads by country
+    question: Which countries listen to my show most?
+  - id: getShowAppTypeStats
+    intent: Show a show's downloads by application type
+    question: How many of my show's downloads came from mobile apps versus desktop?
+  - id: getShowAppStats
+    intent: Show a show's downloads by application
+    question: Which specific apps have played my show?
+  - id: listStatsEpisodes
+    intent: List episodes with statistics for a show
+    question: Which episodes of my show have statistics available?
+  phrasing_ops: 13
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-statistics-api
 artifact_total: 23
 collections:
@@ -260,12 +339,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/blubrry-api-restful-api-for-podcast-publishing-statistics-podcaster-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/blubrry-api-restful-api-for-podcast-publishing-statistics/terms/blubrry-api-restful-api-for-podcast-publishing-statistics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blubrry-api-restful-api-for-podcast-publishing-statistics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blubrry-api-restful-api-for-podcast-publishing-statistics/privacy/blubrry-api-restful-api-for-podcast-publishing-statistics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blubrry-api-restful-api-for-podcast-publishing-statistics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blubrry-api-restful-api-for-podcast-publishing-statistics/eligibility/blubrry-api-restful-api-for-podcast-publishing-statistics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blubrry-api-restful-api-for-podcast-publishing-statistics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blubrry-api-restful-api-for-podcast-publishing-statistics/ai-preferences/blubrry-api-restful-api-for-podcast-publishing-statistics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blubrry-api-restful-api-for-podcast-publishing-statistics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blubrry-api-restful-api-for-podcast-publishing-statistics/data-license/blubrry-api-restful-api-for-podcast-publishing-statistics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blubrry-api-restful-api-for-podcast-publishing-statistics-data-license.yml
 created: '2025-05-02'
 description: Blubrry is a podcast hosting and statistics platform providing a RESTful API for podcast publishing, media management, episode management, audience statistics, and podcast network functionality. The API uses OAuth 2.0 authentication and enables third-party applications to integrate with podcast hosting workflows.
 finops:
 - has_sources: true
   method: derived
-  name: Blubrry Api Restful Api For Podcast Publishing Statistics Finops
+  name: Blubrry API Finops
   primary_unit: subscription
   service_category: ''
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-finops
@@ -276,24 +380,24 @@ modified: '2026-09-16'
 name: Blubrry API
 nav: Providers
 network: true
-overview: 'Blubrry API publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Episode API, Media API, Statistics API, and 4 more. Tagged areas include Podcasts, Audio, Media, Publishing, and Statistics.
+overview: 'Blubrry API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Episode API, Media API, Statistics API, and 4 more. Tagged areas include Podcasts, Audio, Media, Publishing, and Statistics.
 
 
   The Blubrry API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Blubrry API''s developer surface includes authentication, developer portal, documentation, engineering blog, API reference, getting-started guide, support, and 29 more developer resources.'
+  Blubrry API''s developer surface includes authentication, developer portal, documentation, engineering blog, API reference, getting-started guide, support, and 34 more developer resources.'
 plans:
-- name: Blubrry Api Restful Api For Podcast Publishing Statistics Plans Pricing
+- name: Blubrry API Plans Pricing
   plan_count: 9
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-plans-pricing
-- name: Blubrry Api Restful Api For Podcast Publishing Statistics Price Estimates
+- name: Blubrry API Price Estimates
   plan_count: 0
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-price-estimates
-random_paper: 3
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Blubrry Api Restful Api For Podcast Publishing Statistics Rate Limits
+  name: Blubrry API Rate Limits
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-rate-limits
 rules:
 - authorship: generated
@@ -309,29 +413,46 @@ rules:
     warn: 4
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-rules
 scopes:
-- name: Blubrry Api Restful Api For Podcast Publishing Statistics Scopes
+- name: Blubrry API Scopes
   scope_count: 0
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
   composite: 58.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.06
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 48.4
+    contract_quality: 52.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 57.7
+    operational_transparency: 4.8
+  previous_composite: 58.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -347,9 +468,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,11 +478,11 @@ score:
 screenshot: https://apis.io/screenshots/blubrry-api-restful-api-for-podcast-publishing-statistics/blubrry-api-restful-api-for-podcast-publishing-statistics-2026-06-20T173526.png
 security:
 - kind: authentication
-  name: Blubrry Api Restful Api For Podcast Publishing Statistics Authentication
+  name: Blubrry API Authentication
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Blubrry Api Restful Api For Podcast Publishing Statistics Domain Security
+  name: Blubrry API Domain Security
   slug: blubrry-api-restful-api-for-podcast-publishing-statistics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

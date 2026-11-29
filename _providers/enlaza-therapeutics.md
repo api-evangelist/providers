@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -57,6 +61,31 @@ common:
   title: ''
   type: TermsOfService
   url: http://enlazatx.com/wp-content/uploads/2022/12/Enlaza_Therapeutics_Terms_of_Use_Website.pdf
+- group: commercial
+  href: https://artifacts.apis.io/enlaza-therapeutics/terms/enlaza-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enlaza-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enlaza-therapeutics/privacy/enlaza-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enlaza-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enlaza-therapeutics/eligibility/enlaza-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enlaza-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/enlaza-therapeutics/ai-preferences/enlaza-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/enlaza-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/enlaza-therapeutics/data-license/enlaza-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enlaza-therapeutics-data-license.yml
 created: '2026-07-17'
 description: Enlaza Therapeutics is a clinical-stage biopharmaceutical company in La Jolla, California developing first-in-class covalent protein biologics for cancer and other serious diseases. Its proprietary War-Lock technology uses engineered unnatural amino acids to enable protein drugs — including antibody-drug conjugates and T-cell engagers — to bind their disease targets irreversibly, aiming for sustained target occupancy and a prolonged biologic effect with minimal systemic exposure across oncology and immuno-oncology applications. The company was surfaced as a portfolio company of Lightspeed Venture Partners and added to the API Evangelist network; it publishes a corporate website but no public developer API surface.
 image: https://enlazatx.com/wp-content/uploads/2022/12/Enlaza_logo.svg
@@ -66,12 +95,23 @@ name: Enlaza Therapeutics
 nav: Providers
 network: true
 overview: Enlaza Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Therapeutics, and Oncology.
-random_paper: 9
+random_paper: 1
 score:
   band: minimal
-  composite: 8.9
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.33
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -79,21 +119,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.9
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

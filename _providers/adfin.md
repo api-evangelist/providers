@@ -14,7 +14,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.1
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Invoicing, payments and credit-control API — customers, invoices, payment requests, direct-debit mandates, payments and signed webhooks.
@@ -178,6 +181,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/adfin-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/adfin/privacy/adfin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adfin-privacy-policy.yml
 created: '2026-07-17'
 description: Adfin is a London-based fintech that combines payment collection and AI-powered credit control so businesses get paid faster. Its developer platform exposes invoicing, payments and credit-control APIs — create and activate invoices, issue payment requests with hosted payment pages, set up direct-debit mandates, and reconcile payments — plus signed webhooks for real-time invoice, mandate and payment events. Authentication is OAuth 2.0 (client-credentials for platforms, authorization-code for biller authorization), with an official Node.js SDK and a first-party MCP server for agent-driven invoicing. Adfin is a portfolio company of Index Ventures.
 finops:
@@ -204,7 +212,7 @@ overview: 'Adfin is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Adfin catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Adfin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 21 more developer resources.'
+  Adfin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, pricing, and 22 more developer resources.'
 plans:
 - name: Adfin Plans Pricing
   plan_count: 11
@@ -212,12 +220,23 @@ plans:
 - name: Adfin Price Estimates
   plan_count: 0
   slug: adfin-price-estimates
-random_paper: 10
+random_paper: 20
 score:
   band: developing
-  composite: 50.8
+  composite: 46.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    base: 46.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.83
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -225,12 +244,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +258,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 50.8
+  previous_composite: 46.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,9 +267,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

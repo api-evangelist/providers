@@ -25,33 +25,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.8
-  scored_at: '2026-11-06'
+  score: 56.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 73
-  human_in_the_loop: 1
+- acting_count: 103
+  human_in_the_loop: 3
   name: Netlify Agentic Access
-  operation_count: 133
+  operation_count: 180
   slug: netlify-agentic-access
-  summary_line: 133 operations · 73 acting · 1 human-in-the-loop
+  summary_line: 180 operations · 103 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.netlify.com/api/v1/
@@ -700,6 +704,7 @@ apis:
   slug: netlify-account-membership-api
 - baseURL: https://api.netlify.com/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The AI Gateway API from Netlify — 3 operation(s) for ai gateway.
   name: Netlify AI Gateway API
   phrasing_intents:
@@ -1383,6 +1388,31 @@ common:
   title: ''
   type: AgentSkillSource
   url: https://github.com/netlify/context-and-tools
+- group: commercial
+  href: https://artifacts.apis.io/netlify/terms/netlify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netlify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netlify/privacy/netlify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netlify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/netlify/compliance/netlify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/netlify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/netlify/eligibility/netlify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netlify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/netlify/data-license/netlify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/netlify-data-license.yml
 created: '2023-11-14'
 description: 'Netlify is a cloud platform for building, deploying and scaling modern web applications, with continuous deployment from Git, serverless and edge functions, a global CDN, forms, identity, Postgres storage and an image CDN. Its public REST API at https://api.netlify.com/api/v1 is described by an OpenAPI that Netlify maintains in the open at github.com/netlify/open-api and serves at open-api.netlify.com, covering deploys, sites, DNS, builds, forms, environment variables and split tests. Netlify also ships an unusually complete agent surface: an RFC 9727 API catalog at the domain root, an OAuth-gated remote MCP server, fifteen published Agent Skills, an llms.txt, and a Markdown twin of every documentation page.'
 features:
@@ -1642,13 +1672,13 @@ modified: '2026-08-27'
 name: Netlify
 nav: Providers
 network: true
-overview: 'Netlify publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Type API, Asset API, Asset Public Signature API, and 38 more. Tagged areas include CDN, Cloud, Continuous Deployment, Developer Tools, and Edge Computing.
+overview: 'Netlify publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Account Type API, Asset API, Asset Public Signature API, and 38 more. Tagged areas include CDN, Cloud, Continuous Deployment, Developer Tools, and Edge Computing.
 
 
   The Netlify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 2 Spectral governance rulesets.
 
 
-  Netlify''s developer surface includes authentication, engineering blog, changelog, support, signup flow, developer portal, pricing, and 71 more developer resources.'
+  Netlify''s developer surface includes authentication, engineering blog, changelog, support, signup flow, developer portal, pricing, and 76 more developer resources.'
 plans:
 - name: Netlify Plans Pricing
   plan_count: 11
@@ -1656,7 +1686,7 @@ plans:
 - name: Netlify Price Estimates
   plan_count: 0
   slug: netlify-price-estimates
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Netlify Rate Limits
@@ -1692,22 +1722,44 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 72.8
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: -0.38
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.22
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 73.0
     catalog_earned_first_party: 24.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 55.5
     developer_ergonomics: 79.8
     discoverability: 75.0
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1716,7 +1768,7 @@ score:
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 72.0
+  previous_composite: 72.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1733,8 +1785,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

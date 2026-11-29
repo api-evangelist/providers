@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The SkyWalking GraphQL Query API provides a comprehensive query interface for retrieving observability data including traces, metrics, logs, alarms, topology maps, and profiling results. It supports m
@@ -178,7 +182,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Skywalking Finops
+  name: Apache SkyWalking Finops
   primary_unit: request
   service_category: API
   slug: apache-skywalking-finops
@@ -215,17 +219,28 @@ overview: 'Apache SkyWalking is listed with 3 APIs on the [APIs.io](https://apis
 
   Apache SkyWalking''s developer surface includes documentation, developer portal, engineering blog, release notes, support, and 19 more developer resources.'
 plans:
-- name: Apache Skywalking Plans Pricing
+- name: Apache SkyWalking Plans Pricing
   plan_count: 3
   slug: apache-skywalking-plans-pricing
-random_paper: 19
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Apache Skywalking Rate Limits
+  name: Apache SkyWalking Rate Limits
   slug: apache-skywalking-rate-limits
 score:
   band: emerging
-  composite: 22.4
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 21.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.58
   coverage:
     artifact_dirs: 10
     catalog_earned: 41.0
@@ -235,21 +250,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 22.4
+    operational_transparency: 35.7
+  previous_composite: 21.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -258,11 +274,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-skywalking/apache-skywalking-2026-06-20T172144.png
 security:
 - kind: domain-security
-  name: Apache Skywalking Domain Security
+  name: Apache SkyWalking Domain Security
   slug: apache-skywalking-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Skywalking Vulnerability Disclosure
+  name: Apache SkyWalking Vulnerability Disclosure
   slug: apache-skywalking-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-skywalking

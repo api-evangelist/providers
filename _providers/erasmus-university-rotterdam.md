@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'An EUR-operated Kong API gateway. It is unambiguously live and unambiguously closed: the root returns 401 application/json {"message":"Unauthorized"} with WWW-Authenticate: Basic realm="kong", HSTS ma'
@@ -65,6 +69,11 @@ apis:
   slug: erasmus-university-rotterdam-oai-pmh-api
 artifact_total: 14
 common:
+- group: other
+  href: https://artifacts.apis.io/erasmus-university-rotterdam/capabilities/erasmus-university-rotterdam-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/erasmus-university-rotterdam-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -183,6 +192,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/erasmus-university-rotterdam/terms/erasmus-university-rotterdam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/erasmus-university-rotterdam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/erasmus-university-rotterdam/privacy/erasmus-university-rotterdam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/erasmus-university-rotterdam-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/erasmus-university-rotterdam/ai-preferences/erasmus-university-rotterdam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/erasmus-university-rotterdam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/erasmus-university-rotterdam/data-license/erasmus-university-rotterdam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/erasmus-university-rotterdam-data-license.yml
 coverage:
   detail: 'Erasmus University Rotterdam publishes no API of its own — no OpenAPI, no developer portal, no API reference, no open data portal, no llms.txt. It operates exactly one public, callable, keyless API — the RePub OAI-PMH 2.0 harvesting endpoint — and it publishes no machine-readable contract for it. The OpenAPI in this repo is DERIVED by API Evangelist from live probes, not published by EUR. Everything else is either a vendor platform running under an eur.nl hostname or a gateway that exposes nothing to an unauthenticated caller. Nothing blocked us: sixty-plus hosts and paths were probed successfully and the thinness is the institution''s, not a fetch failure. Verified institution-operated and live: https://repub.eur.nl/oai answers Identify (repositoryName "Erasmus University OAIPMH Feed", adminEmail opdecoul@ubib.eur.nl and vanhuisstede@ubib.eur.nl, earliestDatestamp 2023-11-24T00:00:00Z, deletedRecord transient), ListMetadataFormats (oai_dc, mods, nl_didl), ListSets (openaire,
     nwo) and ListIdentifiers, all 200, all keyless; repub.eur.nl is a CNAME to bib-app01.ubib.eur.nl -> 145.5.2.24 with no vendor in the chain. Institution-operated but closed: https://api.eur.nl/ returns 401 with WWW-Authenticate: Basic realm="kong" and {"message":"Unauthorized"}, and every probed path returns Kong''s {"message":"no Route matched with those values"} — a real EUR-run API gateway (api.eur.nl -> api2.eur.nl -> 145.5.1.16) whose entire route table, documentation and contract are private; /openapi.json, /swagger.json, /docs, /v1, /api, /health and /status were all probed. Institution-operated non-API surfaces: a live RFC 9116 https://www.eur.nl/.well-known/security.txt (Contact mailto:cert@eur.nl, Expires 2026-12-07, policy and hall-of-fame URLs, both 200) and a status page at status.eur.nl (200, "Status: Erasmus University Rotterdam", on Netlify, with no JSON feed — /api/v2/status.json and /index.json both 404). Verified live but tenant-operated: pure.eur.nl (CNAME erasmus.elsevierpure.com
@@ -289,18 +318,18 @@ modified: '2026-08-30'
 name: Erasmus University Rotterdam
 nav: Providers
 network: true
-overview: 'Erasmus University Rotterdam publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Oai Pmh API, and 6 more. Tagged areas include University, Higher Education, Education, Netherlands, and Rotterdam.
+overview: 'Erasmus University Rotterdam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Oai Pmh API, and 6 more. Tagged areas include University, Higher Education, Education, Netherlands, and Rotterdam.
 
 
   The Erasmus University Rotterdam catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Erasmus University Rotterdam''s developer surface includes authentication, code examples, status page, GitHub presence, documentation, and 22 more developer resources.'
+  Erasmus University Rotterdam''s developer surface includes authentication, code examples, status page, GitHub presence, documentation, and 27 more developer resources.'
 plans:
 - name: Erasmus University Rotterdam Plans Pricing
   plan_count: 2
   slug: erasmus-university-rotterdam-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Erasmus University Rotterdam Rate Limits
@@ -319,10 +348,21 @@ rules:
     warn: 1
   slug: erasmus-university-rotterdam-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 39.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.6
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
@@ -330,12 +370,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 52.6
+    contract_quality: 59.0
     developer_ergonomics: 21.4
     discoverability: 76.8
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -344,7 +384,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 38.7
+  previous_composite: 41.6
   provenance:
     conformance: first-party
     contracts:
@@ -358,8 +398,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://platform.rise.ai
@@ -154,7 +158,7 @@ overview: 'Rise.ai is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Rise.ai''s developer surface includes authentication, documentation, and 13 more developer resources.'
-random_paper: 10
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -170,23 +174,34 @@ rules:
   slug: rise-ai-rules
 score:
   band: emerging
-  composite: 16.6
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 18.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.97
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.2
     catalog_earned_first_party: 0.0
     catalog_gap: 73.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 18.1
-    developer_ergonomics: 23.8
+    contract_quality: 20.3
+    developer_ergonomics: 28.6
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 17.6
+  previous_composite: 18.0
   provenance:
     conformance: derived
     contracts:
@@ -200,21 +215,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/rise-ai/rise-ai-2026-11-03T142319.png
 security:
 - kind: authentication
-  name: Rise Ai Authentication
+  name: Rise.ai Authentication
   slug: rise-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Rise Ai Domain Security
+  name: Rise.ai Domain Security
   slug: rise-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: rise-ai

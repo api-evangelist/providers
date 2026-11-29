@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Southwest Gas My Account API powers the online customer portal and mobile application for natural gas utility customers in Arizona, Nevada, and California. Customers can view usage history, pay bi
@@ -174,7 +178,7 @@ press:
 - date: ''
   title: 2024 Sustainability Report
   url: https://www.swgas.com/1409224719685/SWG-2024-SR.pdf
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 1
   name: Southwest Gas Rate Limits
@@ -193,7 +197,18 @@ rules:
   slug: southwest-gas-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.8
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 18.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.05
   coverage:
     artifact_dirs: 16
     catalog_earned: 63.8
@@ -203,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 23.5
-    contract_quality: 26.7
+    contract_quality: 31.7
     developer_ergonomics: 2.4
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,15 +231,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.8
+  previous_composite: 17.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

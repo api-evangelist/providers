@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cheniere Energy's corporate website. It carries no developer documentation and no API reference; supplier and contractor integration is handled through a dedicated portal. The company's one public API
@@ -44,11 +48,13 @@ apis:
   slug: website
 - baseURL: https://lngconnectionapi.cheniere.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Operationally available and unsubscribed capacity postings by nomination cycle.
   name: Cheniere Energy Capacity API
   slug: cheniere-energy-capacity-api
 - baseURL: https://lngconnectionapi.cheniere.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The posting page tree and the TSPs served.
   name: Cheniere Energy Discovery API
   slug: cheniere-energy-discovery-api
@@ -64,11 +70,13 @@ apis:
   slug: cheniere-energy-gas-quality-api
 - baseURL: https://lngconnectionapi.cheniere.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Posted imbalance reports.
   name: Cheniere Energy Imbalances API
   slug: cheniere-energy-imbalances-api
 - baseURL: https://lngconnectionapi.cheniere.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Quarterly Index of Customers postings.
   name: Cheniere Energy Index of Customers API
   slug: cheniere-energy-index-of-customers-api
@@ -239,6 +247,11 @@ common:
   title: ''
   type: Support
   url: https://www.cheniere.com/letstalk
+- group: commercial
+  href: https://artifacts.apis.io/cheniere-energy/terms/cheniere-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cheniere-energy-terms-of-service.yml
 created: '2026-03-21'
 description: 'Cheniere Energy, Inc. is an international energy company headquartered in Houston, Texas, and the leading producer and exporter of liquefied natural gas (LNG) in the United States, operating the Sabine Pass terminal in Louisiana and the Corpus Christi terminal in Texas. It also owns two FERC-regulated interstate natural gas pipelines, Cheniere Creole Trail Pipeline and Cheniere Corpus Christi Pipeline. Cheniere runs no developer program and publishes no API documentation, yet it does operate one public, unauthenticated JSON API: the LNG Connection informational-postings API at lngconnectionapi.cheniere.com, serving the pipeline capacity, transactional reporting, Index of Customers, gas quality, imbalance and notice postings that FERC 18 CFR 284.13 requires, in the NAESB Wholesale Gas Quadrant data model.'
 finops:
@@ -259,18 +272,18 @@ modified: '2026-09-16'
 name: Cheniere Energy
 nav: Providers
 network: true
-overview: 'Cheniere Energy publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capacity API, Discovery API, Documents API, and 8 more. Tagged areas include Corpus Christi, Energy, Export, FERC, and Houston.
+overview: 'Cheniere Energy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Capacity API, Discovery API, Documents API, and 8 more. Tagged areas include Corpus Christi, Energy, Export, FERC, and Houston.
 
 
   The Cheniere Energy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cheniere Energy''s developer surface includes authentication, support, and 28 more developer resources.'
+  Cheniere Energy''s developer surface includes authentication, support, and 29 more developer resources.'
 plans:
 - name: Cheniere Energy Plans Pricing
   plan_count: 0
   slug: cheniere-energy-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Cheniere Energy Rate Limits
@@ -290,9 +303,26 @@ rules:
   slug: cheniere-energy-rules
 score:
   band: emerging
-  composite: 21.1
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.9
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -300,11 +330,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 31.8
-    contract_quality: 12.6
+    contract_quality: 14.3
     developer_ergonomics: 18.5
-    discoverability: 58.0
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -313,7 +343,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.1
+  previous_composite: 20.9
   provenance:
     conformance: first-party
     contracts:
@@ -328,9 +358,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

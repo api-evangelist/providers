@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.4
-  scored_at: '2026-11-06'
+  score: 58.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 163
   human_in_the_loop: 3
@@ -1455,7 +1459,7 @@ modified: '2026-08-29'
 name: Chronosphere
 nav: Providers
 network: true
-overview: 'Chronosphere publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bucket API, ClassicDashboard API, Collection API, and 54 more. Tagged areas include Observability, AIOps, Monitoring, Metrics, and Logging.
+overview: 'Chronosphere publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Bucket API, ClassicDashboard API, Collection API, and 54 more. Tagged areas include Observability, AIOps, Monitoring, Metrics, and Logging.
 
 
   The Chronosphere catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -1466,7 +1470,7 @@ plans:
 - name: Chronosphere Plans Pricing
   plan_count: 0
   slug: chronosphere-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Chronosphere Rate Limits
@@ -1491,23 +1495,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.0
+  composite: 59.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 56.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.46
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 41
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 35.6
     contract_quality: 72.0
     developer_ergonomics: 69.0
-    discoverability: 65.8
-    operational_transparency: 81.6
-  previous_composite: 60.9
+    discoverability: 66.7
+    operational_transparency: 76.2
+  previous_composite: 59.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1523,9 +1544,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1569,7 +1590,6 @@ tags:
 - SLO
 - Infrastructure as Code
 - MCP
-- Agent Ready
 - A2A
 website: https://chronosphere.io
 ---

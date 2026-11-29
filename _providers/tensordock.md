@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 17
   human_in_the_loop: 3
-  name: Tensordock Agentic Access
+  name: TensorDock Agentic Access
   operation_count: 33
   slug: tensordock-agentic-access
-  summary_line: 33 operations · 19 acting · 3 human-in-the-loop
+  summary_line: 33 operations · 17 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://dashboard.tensordock.com
@@ -336,23 +340,48 @@ common:
   title: ''
   type: Pricing
   url: https://marketplace.tensordock.com
+- group: commercial
+  href: https://artifacts.apis.io/tensordock/terms/tensordock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tensordock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tensordock/privacy/tensordock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tensordock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tensordock/eligibility/tensordock-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tensordock-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tensordock/ai-preferences/tensordock-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tensordock-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tensordock/data-license/tensordock-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tensordock-data-license.yml
 created: '2026-05-25'
 description: TensorDock operates a global GPU cloud marketplace that connects independent hardware hosts with customers needing affordable on-demand and spot GPU compute. The platform exposes two REST APIs — the original Marketplace API (v0) at marketplace.tensordock.com and the newer Instances API (v2) at dashboard.tensordock.com — to deploy, manage, and scale virtual machines across 100+ locations in 20+ countries with 42+ GPU models ranging from consumer RTX cards to H100 SXM5. TensorDock targets AI startups, researchers, rendering shops, and gaming services that need cost-effective compute (advertised at up to 80% less than hyperscalers) without quotas or long-term commitments.
 examples:
 - key_count: 2
-  name: Tensordock Create Instance Example
+  name: TensorDock Create Instance Example
   slug: tensordock-create-instance-example
 - key_count: 2
-  name: Tensordock Create Secret Example
+  name: TensorDock Create Secret Example
   slug: tensordock-create-secret-example
 - key_count: 2
-  name: Tensordock List Hostnodes Example
+  name: TensorDock List Hostnodes Example
   slug: tensordock-list-hostnodes-example
 - key_count: 2
-  name: Tensordock List Instances Example
+  name: TensorDock List Instances Example
   slug: tensordock-list-instances-example
 - key_count: 2
-  name: Tensordock Spot Validate New Example
+  name: TensorDock Spot Validate New Example
   slug: tensordock-spot-validate-new-example
 features:
 - GPU marketplace aggregating 30,000+ GPUs across 100+ locations in 20+ countries
@@ -377,7 +406,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Tensordock Finops
+  name: TensorDock Finops
   primary_unit: hour
   service_category: ''
   slug: tensordock-finops
@@ -400,21 +429,21 @@ modified: '2026-05-25'
 name: TensorDock
 nav: Providers
 network: true
-overview: 'TensorDock publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Instances API, Secrets API, Authorization API, and 6 more. Tagged areas include GPU, Cloud, Marketplace, Compute, and Virtual Machines.
+overview: 'TensorDock publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Instances API, Secrets API, Authorization API, and 6 more. Tagged areas include GPU, Cloud, Marketplace, Compute, and Virtual Machines.
 
 
   The TensorDock catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TensorDock''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, sandbox, signup flow, and 43 more developer resources.'
+  TensorDock''s developer surface includes authentication, developer portal, documentation, getting-started guide, developer console, sandbox, signup flow, and 48 more developer resources.'
 plans:
-- name: Tensordock Plans Pricing
+- name: TensorDock Plans Pricing
   plan_count: 5
   slug: tensordock-plans-pricing
-random_paper: 4
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Tensordock Rate Limits
+  name: TensorDock Rate Limits
   slug: tensordock-rate-limits
 rules:
 - authorship: generated
@@ -442,9 +471,26 @@ rules:
   slug: tensordock-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.33
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 63.9
     catalog_earned_first_party: 12.0
     catalog_gap: 51.1
@@ -452,13 +498,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 55.0
+    contract_quality: 61.9
     developer_ergonomics: 65.5
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 54.8
+    operational_transparency: 9.5
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     contracts:
@@ -471,9 +517,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -481,11 +527,11 @@ score:
 screenshot: https://apis.io/screenshots/tensordock/tensordock-2026-06-20T195118.png
 security:
 - kind: authentication
-  name: Tensordock Authentication
+  name: TensorDock Authentication
   slug: tensordock-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tensordock Domain Security
+  name: TensorDock Domain Security
   slug: tensordock-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tensordock

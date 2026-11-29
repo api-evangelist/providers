@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 6.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Crawlee JavaScript SDK is a Node.js/TypeScript library for building reliable web scrapers and crawlers. It provides a family of crawler classes - BasicCrawler, HttpCrawler, CheerioCrawler, JSDOMCr
@@ -178,6 +182,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlee/terms/crawlee-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crawlee-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/crawlee/data-license/crawlee-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crawlee-data-license.yml
 created: '2025-02-08'
 description: Crawlee is an open-source web scraping and crawling library maintained by Apify, providing a unified set of crawler classes, request queues, datasets, and key-value stores for building reliable scrapers. It is available for both JavaScript/TypeScript (Node.js) and Python, offering HTTP, Cheerio, JSDOM, LinkeDOM, Puppeteer, Playwright, and Stagehand crawler implementations along with proxy and session management utilities for production-grade scraping.
 finops:
@@ -197,21 +211,37 @@ network: true
 overview: 'Crawlee is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Apache 2.0, Apify, Browser Automation, Crawlers, and Harvesting.
 
 
-  Crawlee''s developer surface includes documentation, engineering blog, changelog, CLI, and 24 more developer resources.'
+  Crawlee''s developer surface includes documentation, engineering blog, changelog, CLI, and 26 more developer resources.'
 plans:
 - name: Crawlee Plans Pricing
   plan_count: 0
   slug: crawlee-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Crawlee Rate Limits
   slug: crawlee-rate-limits
 score:
   band: thin
-  composite: 26.8
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 2.34
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    base: 26.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.45
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -219,16 +249,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 64.3
+    developer_ergonomics: 66.7
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 26.8
+  previous_composite: 27.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -238,9 +268,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

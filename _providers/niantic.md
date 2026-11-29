@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: NSDK 4.x is Niantic Spatial's unified, SDK-first developer platform for Unity, Swift, Android, and ROS 2, exposing VPS 2.0 visual positioning (centimeter-level 6DoF localization), semantic understandi
@@ -130,6 +134,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/niantic-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/niantic/terms/niantic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/niantic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/niantic/privacy/niantic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/niantic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/niantic/eligibility/niantic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/niantic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/niantic/ai-preferences/niantic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/niantic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/niantic/data-license/niantic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/niantic-data-license.yml
 created: '2026-07-17'
 description: Niantic Spatial, Inc. (spun out of Niantic, Inc. in 2025 after the sale of its games division to Scopely) builds real-world foundation models for physical AI. Its Large Geospatial Model (LGM), trained on 30+ billion posed real-world images, powers a three-part geospatial platform — Reconstruct (3D models via Gaussian splats and meshes), Localize (VPS, centimeter-level 6DoF visual positioning that works indoors, outdoors, and in GPS-denied environments), and Understand (semantic querying of 3D maps). Developers build on the Niantic Spatial Development Kit (NSDK 4.x, formerly the Lightship ARDK) across Unity, Swift, Android, and ROS 2, connecting to Scaniverse and VPS 2.0. Enterprise focus areas include robotics, defense and intelligence, and oil and gas.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/niantic.png
@@ -141,13 +170,24 @@ network: true
 overview: 'Niantic is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Geospatial, Augmented Reality, Computer Vision, and Visual Positioning.
 
 
-  Niantic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 12 more developer resources.'
-random_paper: 22
+  Niantic''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 17 more developer resources.'
+random_paper: 14
 score:
   band: thin
-  composite: 30.4
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.31
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,21 +195,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 30.4
+    operational_transparency: 26.2
+  previous_composite: 31.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

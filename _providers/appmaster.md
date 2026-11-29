@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -154,6 +158,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://appmaster.io/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/appmaster/terms/appmaster-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appmaster-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appmaster/privacy/appmaster-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appmaster-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appmaster/eligibility/appmaster-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appmaster-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appmaster/data-license/appmaster-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appmaster-data-license.yml
 created: '2026-10-20'
 description: AppMaster.io provides a no‑code development platform that enables users to build web and mobile applications through a visual drag‑and‑drop interface. It offers data modeling, business process automation, integrations with popular services, and deployment options for both cloud and on‑premises environments. The platform targets enterprises and developers seeking rapid application delivery without writing code, supporting a range of industries with customizable templates and extensive documentation.
 image: https://appmaster.io/images/appmaster.png
@@ -165,37 +189,48 @@ network: true
 overview: 'AppMaster.io is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, No-Code, Platform, Automation, and Integration.
 
 
-  AppMaster.io''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 19 more developer resources.'
+  AppMaster.io''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Appmaster Plans Pricing
+- name: AppMaster.io Plans Pricing
   plan_count: 4
   slug: appmaster-plans-pricing
-random_paper: 13
+random_paper: 11
 score:
   band: thin
-  composite: 28.6
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 35.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.35
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 15.8
+    developer_ergonomics: 35.7
+    discoverability: 69.6
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 38.1
+  previous_composite: 38.4
   provenance:
     conformance: first-party
     mcp: unknown
@@ -204,10 +239,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -215,19 +250,19 @@ score:
 screenshot: https://apis.io/screenshots/appmaster/appmaster-2026-11-03T121032.png
 security:
 - kind: authentication
-  name: Appmaster Authentication
+  name: AppMaster.io Authentication
   slug: appmaster-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Appmaster Domain Security
+  name: AppMaster.io Domain Security
   slug: appmaster-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Appmaster Vulnerability Disclosure
+  name: AppMaster.io Vulnerability Disclosure
   slug: appmaster-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Appmaster Trust Center
+  name: AppMaster.io Trust Center
   slug: appmaster-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 slug: appmaster

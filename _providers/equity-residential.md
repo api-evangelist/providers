@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -93,6 +97,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/equity-residential-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/equity-residential/terms/equity-residential-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/equity-residential-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/equity-residential/privacy/equity-residential-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/equity-residential-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/equity-residential/eligibility/equity-residential-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/equity-residential-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/equity-residential/ai-preferences/equity-residential-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/equity-residential-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/equity-residential/data-license/equity-residential-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/equity-residential-data-license.yml
 coverage:
   checked: '2026-09-06'
   detail: 'Equity Residential is an apartment REIT with no developer program of any kind: six hosts were probed for the full /.well-known/ discovery set plus /apis.json, /apis.yml and /openapi.json and not one document was served, the first-party GitHub organization has zero public repositories, and the only api.* host in the namespace (api.eqr.com) is an undocumented F5 BIG-IP gateway that rejects every unauthenticated request.'
@@ -120,7 +149,7 @@ network: true
 overview: 'Equity Residential is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Apartments, Fortune 500, Housing, Multifamily, and Property Management.
 
 
-  Equity Residential''s developer surface includes engineering blog and 11 more developer resources.'
+  Equity Residential''s developer surface includes engineering blog and 16 more developer resources.'
 plans:
 - name: Equity Residential Plans Pricing
   plan_count: 0
@@ -147,10 +176,21 @@ rate_limits:
   name: Equity Residential Rate Limits
   slug: equity-residential-rate-limits
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 13.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 14.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.35
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -158,21 +198,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 10.9
+    operational_transparency: 4.8
+  previous_composite: 13.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

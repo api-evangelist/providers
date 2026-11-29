@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 4.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Craft Connect exposes a user's Craft Space, Daily Notes, tasks, and selected documents over REST as part of the Imagine platform, so tools like Apple Shortcuts, n8n, Zapier, Replit, and custom code ca
@@ -160,6 +164,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/craft-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/craft/terms/craft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/craft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/craft/privacy/craft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/craft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/craft/compliance/craft-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/craft-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/craft/eligibility/craft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/craft-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/craft/ai-preferences/craft-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/craft-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/craft/data-license/craft-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/craft-data-license.yml
 created: '2026-07-17'
 description: 'Craft (Craft Docs Ltd.) is a consumer and team productivity app that combines notes, documents, tasks, and daily planning in a single cross-platform workspace for macOS, iOS, iPadOS, Windows, and web. Beyond the end-user app, Craft exposes a developer surface through its "Imagine" platform: an official eXtension API (a TypeScript/JavaScript SDK, @craftdocs/craft-extension-api, for building extensions that run inside Craft), a Craft Connect REST API that exposes a user''s Space, Daily Notes, tasks, and selected documents, and an official remote MCP server that connects Craft to Claude, ChatGPT, Cursor, and other MCP clients. Documentation is published on a Mintlify help center with a machine-readable llms.txt, and the company states SOC 2, ISO 27001, and GDPR compliance.'
 image: https://github.com/craftdocs.png
@@ -175,13 +209,24 @@ network: true
 overview: 'craft is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Productivity, Notes, and Documents.
 
 
-  craft''s developer surface includes documentation, API reference, support, engineering blog, pricing, changelog, and 20 more developer resources.'
-random_paper: 0
+  craft''s developer surface includes documentation, API reference, support, engineering blog, pricing, changelog, and 26 more developer resources.'
+random_paper: 8
 score:
   band: thin
-  composite: 34.6
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 34.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.34
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -189,13 +234,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 34.6
+    operational_transparency: 42.9
+  previous_composite: 36.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -209,8 +254,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -219,15 +264,15 @@ score:
 screenshot: https://apis.io/screenshots/craft/craft-2026-07-25T210634.png
 security:
 - kind: domain-security
-  name: Craft Domain Security
+  name: craft Domain Security
   slug: craft-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Craft Vulnerability Disclosure
+  name: craft Vulnerability Disclosure
   slug: craft-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Craft Trust Center
+  name: craft Trust Center
   slug: craft-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: craft

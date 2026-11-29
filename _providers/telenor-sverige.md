@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: verified
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.5
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 76
-  human_in_the_loop: 2
+- acting_count: 465
+  human_in_the_loop: 9
   name: Telenor Sverige Agentic Access
-  operation_count: 172
+  operation_count: 981
   slug: telenor-sverige-agentic-access
-  summary_line: 172 operations · 76 acting · 2 human-in-the-loop
+  summary_line: 981 operations · 465 acting · 9 human-in-the-loop
 api_count: 70
 apis:
 - baseURL: https://apis.telenor.se/
@@ -233,7 +237,7 @@ apis:
   description: Endpoints for managing VPNs.
   name: Telenor Sverige VPN API
   slug: telenor-sverige-vpn-api
-artifact_total: 92
+artifact_total: 132
 common:
 - group: other
   href: https://artifacts.apis.io/telenor-sverige/capabilities/telenor-sverige-capability-edges.yml
@@ -363,6 +367,9 @@ common:
 created: '2026-10-15'
 description: 'Telenor Sverige is the Swedish arm of the Telenor Group, a mobile, broadband and fixed-network operator serving consumers and businesses. Its developer portal at developer.telenor.se publishes OpenAPI contracts for corporate and partner integrations: mobile subscription ordering and administration, fixed-network quotation, product catalog, ordering and install base, product inventory, geographic sites, partner communication (user, catalog, CSTA, status), content charging and event notifications.'
 json_schemas:
+- name: Absence
+  property_count: 11
+  slug: telenor-sverige-absence
 - name: AccessType
   property_count: 4
   slug: telenor-sverige-access-type
@@ -378,6 +385,9 @@ json_schemas:
 - name: AddContactResponse
   property_count: 7
   slug: telenor-sverige-add-contact-response
+- name: AddLanPortRequest
+  property_count: 3
+  slug: telenor-sverige-add-lan-port-request
 - name: AddVpnNcmcRequest
   property_count: 12
   slug: telenor-sverige-add-vpn-ncmc-request
@@ -405,9 +415,15 @@ json_schemas:
 - name: CloseCase
   property_count: 11
   slug: telenor-sverige-close-case-dto
+- name: Contact
+  property_count: 37
+  slug: telenor-sverige-contact
 - name: CoreApi.BillingAccount.AccountOrderInput
   property_count: 11
   slug: telenor-sverige-core-api-billing-account-account-order-input
+- name: CoreApi.Controllers.SimExchangeDeliveryOrderInput
+  property_count: 9
+  slug: telenor-sverige-core-api-controllers-sim-exchange-delivery-order-input
 - name: CoreApi.CustomerLog.HistoryCreate
   property_count: 13
   slug: telenor-sverige-core-api-customer-log-history-create
@@ -417,21 +433,93 @@ json_schemas:
 - name: CoreApi.CustomerLog.HistoryItem
   property_count: 16
   slug: telenor-sverige-core-api-customer-log-history-item
+- name: CoreApi.Invoices.Invoice.Models.CreateInvoiceInput
+  property_count: 8
+  slug: telenor-sverige-core-api-invoices-invoice-models-create-invoice-input
+- name: CoreApi.Invoices.Invoice.Models.InvoiceSettingsView
+  property_count: 4
+  slug: telenor-sverige-core-api-invoices-invoice-models-invoice-settings-view
+- name: CoreApi.Invoices.Invoice.Models.InvoicesView
+  property_count: 2
+  slug: telenor-sverige-core-api-invoices-invoice-models-invoices-view
+- name: CoreApi.Invoices.Invoice.Models.RenameCostCentreInput
+  property_count: 4
+  slug: telenor-sverige-core-api-invoices-invoice-models-rename-cost-centre-input
+- name: CoreApi.Invoices.Invoice.Models.UpdateInvoiceInput
+  property_count: 4
+  slug: telenor-sverige-core-api-invoices-invoice-models-update-invoice-input
+- name: CoreApi.Invoices.UpdateSingleInvoice.Models.UpdateSingleInvoiceInput
+  property_count: 2
+  slug: telenor-sverige-core-api-invoices-update-single-invoice-models-update-single-invoice-input
+- name: CoreApi.ProductCatalog.EF.AgreementStructureItem
+  property_count: 5
+  slug: telenor-sverige-core-api-product-catalog-ef-agreement-structure-item
 - name: CoreApi.ProductCatalog.PC.Views.ServiceRulesView
   property_count: 7
   slug: telenor-sverige-core-api-product-catalog-pc-views-service-rules-view
+- name: CoreApi.ProductOrdering.Churn.ChurnOrder
+  property_count: 5
+  slug: telenor-sverige-core-api-product-ordering-churn-churn-order
+- name: CoreApi.ProductOrdering.ESimReservation.ESimQrCode
+  property_count: 3
+  slug: telenor-sverige-core-api-product-ordering-esim-reservation-esim-qr-code
+- name: CoreApi.ProductOrdering.ESimReservation.ESimReservationBatchResult
+  property_count: 3
+  slug: telenor-sverige-core-api-product-ordering-esim-reservation-esim-reservation-batch-result
+- name: CoreApi.ProductOrdering.ESimReservation.ESimReservationResult
+  property_count: 7
+  slug: telenor-sverige-core-api-product-ordering-esim-reservation-esim-reservation-result
+- name: CoreApi.ProductOrdering.Services.ServiceOrder
+  property_count: 3
+  slug: telenor-sverige-core-api-product-ordering-services-service-order
+- name: CoreApi.ProductOrdering.Subscriptions.Order
+  property_count: 3
+  slug: telenor-sverige-core-api-product-ordering-subscriptions-order
+- name: CoreApi.Resources.NationalDestinationCode
+  property_count: 2
+  slug: telenor-sverige-core-api-resources-national-destination-code
+- name: CoreApi.ServiceConfigurationManagement.CF.CoreCallForwardingItem
+  property_count: 7
+  slug: telenor-sverige-core-api-service-configuration-management-cf-core-call-forwarding-item
 - name: CoreApi.SubscriptionInventory.SubscriptionLight
   property_count: 18
   slug: telenor-sverige-core-api-subscription-inventory-subscription-light
+- name: CoreApi.UsageConsumption.SubscriptionUsageConsumptionView
+  property_count: 3
+  slug: telenor-sverige-core-api-usage-consumption-subscription-usage-consumption-view
+- name: corporate_agreement_ef.Model.NumberRanges.NumberRange
+  property_count: 6
+  slug: telenor-sverige-corporate-agreement-ef-model-number-ranges-number-range
+- name: corporate_agreement_ef.Model.Services.CliSettings
+  property_count: 6
+  slug: telenor-sverige-corporate-agreement-ef-model-services-cli-settings
+- name: corporate_order_rule_engine.Core.Numbers.RangeValidationResult
+  property_count: 2
+  slug: telenor-sverige-corporate-order-rule-engine-core-numbers-range-validation-result
+- name: corporate_order_rule_engine.SPD.CF.CallForward
+  property_count: 3
+  slug: telenor-sverige-corporate-order-rule-engine-spd-cf-call-forward
+- name: corporate_order_rule_engine.SPD.Sim.SpdSimStatusResult
+  property_count: 7
+  slug: telenor-sverige-corporate-order-rule-engine-spd-sim-spd-sim-status-result
 - name: CreateSiteRequestV2
   property_count: 6
   slug: telenor-sverige-create-site-request-v2
+- name: Department
+  property_count: 3
+  slug: telenor-sverige-department
 - name: DhcpRelayResponse
   property_count: 10
   slug: telenor-sverige-dhcp-relay-response
+- name: EventsResponse
+  property_count: 1
+  slug: telenor-sverige-events-response
 - name: FixedNetworkOffer
   property_count: 4
   slug: telenor-sverige-fixed-network-offer
+- name: LanPortResponse
+  property_count: 8
+  slug: telenor-sverige-lan-port-response
 - name: LanQuoteRequest
   property_count: 19
   slug: telenor-sverige-lan-quote-request
@@ -447,6 +535,39 @@ json_schemas:
 - name: OrderResponse
   property_count: 11
   slug: telenor-sverige-order-response
+- name: PaginatedSitesResponse
+  property_count: 2
+  slug: telenor-sverige-paginated-sites-response
+- name: PartnerAbsenceReasonsResponse
+  property_count: 1
+  slug: telenor-sverige-partner-absence-reasons-response
+- name: PartnerAbsenceResponse
+  property_count: 1
+  slug: telenor-sverige-partner-absence-response
+- name: PartnerAbsenceTimelineEntryResponse
+  property_count: 1
+  slug: telenor-sverige-partner-absence-timeline-entry-response
+- name: PartnerAbsenceTimelineResponse
+  property_count: 1
+  slug: telenor-sverige-partner-absence-timeline-response
+- name: PartnerCallForwardingSettingsResponse
+  property_count: 1
+  slug: telenor-sverige-partner-call-forwarding-settings-response
+- name: PartnerChangedContactsResponse
+  property_count: 2
+  slug: telenor-sverige-partner-changed-contacts-response
+- name: PartnerContactResponse
+  property_count: 1
+  slug: telenor-sverige-partner-contact-response
+- name: PartnerContactsResponse
+  property_count: 1
+  slug: telenor-sverige-partner-contacts-response
+- name: PartnerTokenResponse
+  property_count: 1
+  slug: telenor-sverige-partner-token-response
+- name: PartnerUserInfoResponse
+  property_count: 1
+  slug: telenor-sverige-partner-user-info-response
 - name: ProductType
   property_count: 3
   slug: telenor-sverige-product-type
@@ -480,6 +601,9 @@ json_schemas:
 - name: SidWithProviderConnection
   property_count: 19
   slug: telenor-sverige-sid-with-provider-connection-dto
+- name: Site
+  property_count: 8
+  slug: telenor-sverige-site-dto
 - name: SiteMigrationQuoteRequest
   property_count: 16
   slug: telenor-sverige-site-migration-quote-request
@@ -514,7 +638,7 @@ modified: '2026-10-28'
 name: Telenor Sverige
 nav: Providers
 network: true
-overview: 'Telenor Sverige publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Agreement Management API, Customer Log API, and 34 more. Tagged areas include Company, Fixed Network, Mobile, Ordering, and Product Catalog.
+overview: 'Telenor Sverige publishes 70 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Account Management API, Agreement Management API, Customer Log API, and 34 more. Tagged areas include Company, Fixed Network, Mobile, Ordering, and Product Catalog.
 
 
   The Telenor Sverige catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -545,22 +669,39 @@ rules:
   slug: telenor-sverige-rules
 score:
   band: developing
-  composite: 41.3
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.4
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 35.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.16
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 61.4
-    developer_ergonomics: 29.8
-    discoverability: 68.8
-    operational_transparency: 10.5
+    contract_quality: 63.7
+    developer_ergonomics: 40.5
+    discoverability: 80.4
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -569,14 +710,14 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 42.7
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 80.9
       derived: 22
-      marker_coverage: 74.5
+      marker_coverage: 23.4
       total: 94
     mcp: derived
   regulatory:
@@ -585,12 +726,12 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/telenor-sverige/telenor-sverige-2026-11-03T144416.png
 security:
 - kind: authentication

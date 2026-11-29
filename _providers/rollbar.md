@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
@@ -60,71 +64,243 @@ apis:
   baseurl_source: declared
   description: Manage project access tokens used for authentication and authorization when interacting with the API.
   name: Rollbar Access Tokens API
+  phrasing_intents:
+  - id: listProjectAccessTokens
+    intent: List a project's access tokens
+    question: Which access tokens exist for a Rollbar project?
+  - id: createProjectAccessToken
+    intent: Create an access token for a project
+    question: How do I create a new access token for a project?
+  - id: updateProjectAccessToken
+    intent: Update a project access token
+    question: Can I rename an existing project access token?
+  phrasing_ops: 3
   slug: rollbar-access-tokens-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Manage deployment records in Rollbar. Report new deploys, update their status, and retrieve deployment history for a project.
   name: Rollbar Deploys API
+  phrasing_intents:
+  - id: createDeploy
+    intent: Report a deployment
+    question: How do I tell Rollbar which Git revision was deployed?
+  - id: getDeploy
+    intent: Get a deployment
+    question: What status is a particular deployment in?
+  - id: updateDeploy
+    intent: Mark a deployment as succeeded or failed
+    question: How do I mark a long-running deploy as succeeded?
+  - id: listDeploys
+    intent: List deployments
+    question: Which deploys went out to production?
+  phrasing_ops: 4
   slug: rollbar-deploys-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Manage invitations to join teams within a Rollbar account.
   name: Rollbar Invites API
+  phrasing_intents:
+  - id: listTeamInvites
+    intent: List pending team invitations
+    question: Who has been invited to my team but hasn't accepted yet?
+  - id: inviteUserToTeam
+    intent: Invite a user to a team
+    question: How do I invite a teammate to a Rollbar team?
+  - id: getInvite
+    intent: Get a team invitation
+    question: Has a particular team invite been sent?
+  - id: cancelInvite
+    intent: Cancel a pending team invitation
+    question: Can I withdraw an invitation before the person accepts?
+  phrasing_ops: 4
   slug: rollbar-invites-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Manage error and message items tracked by Rollbar. Items represent unique errors or messages grouped by fingerprint.
   name: Rollbar Items API
+  phrasing_intents:
+  - id: createItem
+    intent: Report an error or message to Rollbar
+    question: How do I send an error or message to Rollbar from my own code?
+  - id: listAllItems
+    intent: List all items in the project
+    question: What errors have been reported in my project?
+  - id: getItemById
+    intent: Get an item by its internal ID
+    question: How do I look up an item using its internal item ID?
+  - id: updateItem
+    intent: Resolve, mute or reassign an item
+    question: How do I mark an error as resolved?
+  - id: getItemByCounter
+    intent: Get an item by its project counter
+    question: How do I open an item using the number from its URL?
+  phrasing_ops: 5
   slug: rollbar-items-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Query metrics for specific items including occurrence counts and aggregate statistics.
   name: Rollbar Items Metrics API
+  phrasing_intents:
+  - id: getItemsMetrics
+    intent: Get metrics for a list of items
+    question: How do I get resolution time and occurrence counts for a list of items?
+  phrasing_ops: 1
   slug: rollbar-items-metrics-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Manage webhook notification rules and configuration for a project.
   name: Rollbar Notifications API
+  phrasing_intents:
+  - id: getWebhookConfig
+    intent: Get the webhook notification URL
+    question: What URL is Rollbar sending webhook notifications to?
+  - id: updateWebhookConfig
+    intent: Change the webhook notification URL
+    question: How do I point Rollbar webhooks at a new URL?
+  - id: listWebhookRules
+    intent: List webhook notification rules
+    question: Which webhook rules are configured for my project?
+  - id: createWebhookRule
+    intent: Create a webhook notification rule
+    question: How do I send webhooks only for errors from one environment?
+  - id: getWebhookRule
+    intent: Get one webhook notification rule
+    question: How do I see the filters on a single webhook rule?
+  - id: updateWebhookRule
+    intent: Update a webhook notification rule
+    question: How do I change the filters on an existing webhook rule?
+  - id: deleteWebhookRule
+    intent: Delete a webhook notification rule
+    question: How do I stop Rollbar from sending webhooks for a rule?
+  phrasing_ops: 7
   slug: rollbar-notifications-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Retrieve individual occurrences of errors and messages. Each occurrence represents a single instance of an item happening.
   name: Rollbar Occurrences API
+  phrasing_intents:
+  - id: listItemOccurrences
+    intent: List all occurrences of an item
+    question: How do I see every occurrence of one error item?
+  - id: listProjectOccurrences
+    intent: List all occurrences in a project
+    question: What are all the occurrences across my whole project?
+  - id: getOccurrence
+    intent: Get one occurrence
+    question: How do I look up a single occurrence by its instance ID?
+  phrasing_ops: 3
   slug: rollbar-occurrences-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Query occurrence count metrics over time with filtering, grouping, and aggregation capabilities.
   name: Rollbar Occurrences Metrics API
+  phrasing_intents:
+  - id: getOccurrencesMetrics
+    intent: Get error occurrence metrics over time
+    question: How many errors occurred in my app over a time range?
+  phrasing_ops: 1
   slug: rollbar-occurrences-metrics-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Manage projects within a Rollbar account. Projects are the top-level organizational unit for error tracking.
   name: Rollbar Projects API
+  phrasing_intents:
+  - id: listAllProjects
+    intent: List all projects in the account
+    question: Which Rollbar projects exist in my account?
+  - id: createProject
+    intent: Create a new project
+    question: How do I create a new Rollbar project?
+  - id: getProject
+    intent: Get a project's details
+    question: What are the details of one project?
+  - id: deleteProject
+    intent: Delete a project and its data
+    question: How do I delete a project and all of its data?
+  phrasing_ops: 4
   slug: rollbar-projects-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Query time-to-resolution metrics for projects, filterable by environment, level, and framework.
   name: Rollbar Resolution Time Metrics API
+  phrasing_intents:
+  - id: getResolutionTimeMetrics
+    intent: Get time-to-resolve metrics for projects
+    question: How long do my errors take to resolve across projects?
+  phrasing_ops: 1
   slug: rollbar-resolution-time-metrics-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Submit, list, and retrieve results for RQL (Rollbar Query Language) jobs. RQL provides a SQL-like interface for querying error and deployment data.
   name: Rollbar RQL Jobs API
+  phrasing_intents:
+  - id: listRqlJobs
+    intent: List RQL query jobs
+    question: Which RQL jobs have I run against my project?
+  - id: createRqlJob
+    intent: Run an RQL query as a job
+    question: How do I run a SQL-like query against my error and deployment data?
+  - id: getRqlJob
+    intent: Get an RQL job
+    question: Has my RQL query job finished yet?
+  - id: getRqlJobResults
+    intent: Get results of a completed RQL job
+    question: Where do I get the rows returned by a finished RQL query?
+  phrasing_ops: 4
   slug: rollbar-rql-jobs-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Upload JavaScript source maps to enable readable stack traces for minified code.
   name: Rollbar Source Maps API
+  phrasing_intents:
+  - id: uploadSourceMap
+    intent: Upload a JavaScript source map
+    question: How do I map minified JavaScript stack traces back to my source code?
+  phrasing_ops: 1
   slug: rollbar-source-maps-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Manage teams and team membership within a Rollbar account. Teams control access to projects.
   name: Rollbar Teams API
+  phrasing_intents:
+  - id: listAllTeams
+    intent: List all teams in the account
+    question: Which teams exist in my Rollbar account?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team for my account?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of one team?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I delete a team?
+  - id: listTeamProjects
+    intent: List a team's projects
+    question: Which projects does a team have access to?
+  - id: assignProjectToTeam
+    intent: Assign a project to a team
+    question: How do I give a team access to a project?
+  - id: removeProjectFromTeam
+    intent: Remove a project from a team
+    question: How do I revoke a team's access to a project?
+  - id: assignUserToTeam
+    intent: Assign a user to a team
+    question: How do I add a user to a team?
+  phrasing_ops: 10
   slug: rollbar-teams-api
 - baseURL: https://api.rollbar.com/api/1
   baseurl_source: declared
   description: Retrieve user information within a Rollbar account.
   name: Rollbar Users API
+  phrasing_intents:
+  - id: listAllUsers
+    intent: List all users in the account
+    question: Who are all the users in my Rollbar account?
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up one user's details by their user ID?
+  phrasing_ops: 2
   slug: rollbar-users-api
 artifact_total: 83
 asyncapis:
@@ -370,6 +546,26 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.rollbar.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/rollbar/terms/rollbar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rollbar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rollbar/privacy/rollbar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rollbar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rollbar/eligibility/rollbar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rollbar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rollbar/ai-preferences/rollbar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rollbar-ai-preferences.yml
 created: '2026-05-02'
 description: Rollbar is a real-time error tracking and monitoring platform for software teams. It automatically captures exceptions and errors from web, mobile, and server-side applications, groups them by root cause, and provides actionable alerts to speed up debugging. Rollbar provides SDKs for over a dozen platforms including JavaScript, Python, PHP, Ruby, Go, Swift, .NET, and Java. The REST API enables programmatic management of projects, items, occurrences, deployments, teams, notifications, and source maps. The RQL (Rollbar Query Language) provides SQL-like queries for error analysis.
 examples:
@@ -439,18 +635,18 @@ modified: '2026-05-19'
 name: Rollbar
 nav: Providers
 network: true
-overview: 'Rollbar publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Access Tokens API, Deploys API, and 12 more. Tagged areas include Error Tracking, Monitoring, Debugging, DevOps, and Application Performance.
+overview: 'Rollbar publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Webhooks, Access Tokens API, Deploys API, and 12 more. Tagged areas include Error Tracking, Monitoring, Debugging, DevOps, and Application Performance.
 
 
   The Rollbar catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Rollbar''s developer surface includes authentication, engineering blog, documentation, developer portal, pricing, support, and 25 more developer resources.'
+  Rollbar''s developer surface includes authentication, engineering blog, documentation, developer portal, pricing, support, and 29 more developer resources.'
 plans:
 - name: Rollbar Plans Pricing
   plan_count: 4
   slug: rollbar-plans-pricing
-random_paper: 6
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Rollbar Rate Limits
@@ -493,23 +689,40 @@ rules:
   slug: rollbar-rules
 score:
   band: developing
-  composite: 49.4
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.0
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 67.5
     catalog_earned_first_party: 12.0
     catalog_gap: 47.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 13.6
-    contract_quality: 61.0
+    contract_quality: 64.4
     developer_ergonomics: 39.3
     discoverability: 80.0
-    operational_transparency: 13.2
-  previous_composite: 48.4
+    operational_transparency: 11.9
+  previous_composite: 49.0
   provenance:
     agentic_access: derived
     contracts:
@@ -523,9 +736,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

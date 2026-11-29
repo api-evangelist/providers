@@ -1,0 +1,169 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Free personal football database API providing results, draw rates, no‑draw streaks, league tables, head‑to‑head records and a 1v1 browser game.
+  name: FDB4 API
+  slug: fdb4-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/fdb4-io/llms/fdb4-io-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/fdb4-io-llms.txt
+- group: other
+  href: https://artifacts.apis.io/fdb4-io/hosts/fdb4-io-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/fdb4-io-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/fdb4-io/vendors/fdb4-io-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/fdb4-io-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://fdb4.io/terms
+- group: operate
+  title: ''
+  type: Support
+  url: https://fdb4.io/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://fdb4.io/privacy
+- group: other
+  title: ''
+  type: Leadership
+  url: https://fdb4.io/team/qpr
+- group: auth
+  href: https://artifacts.apis.io/fdb4-io/security/fdb4-io-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/fdb4-io-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://fdb4.io/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://fdb4.io/api
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://fdb4.io/api
+created: '2026-11-07'
+description: FDB4 provides a free personal football database offering results, draw rates, no‑draw streaks, league tables, head‑to‑head records and a 1v1 browser game. It aims to give football fans easy access to historical match data and simple statistical tools.
+layout: provider
+modified: '2026-11-07'
+name: FDB4
+nav: Providers
+network: true
+overview: 'FDB4 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Football, Sports, Database, and Free.
+
+
+  FDB4''s developer surface includes support, documentation, API reference, and 8 more developer resources.'
+random_paper: 15
+score:
+  band: emerging
+  composite: 12.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.84
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 21.4
+    discoverability: 62.5
+    operational_transparency: 0.0
+  previous_composite: 12.8
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: FDB4 Domain Security
+  slug: fdb4-io-domain-security
+  summary_line: TLSv1.3
+slug: fdb4-io
+tags:
+- Company
+- Football
+- Sports
+- Database
+- Free
+website: https://fdb4.io/
+---

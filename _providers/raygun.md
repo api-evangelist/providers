@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 2
@@ -139,7 +143,7 @@ arazzos:
 - description: Inspect an error group and its latest occurrence, then record a triage comment.
   name: Raygun Triage Error Group and Add Comment
   slug: raygun-triage-error-group-comment-workflow
-artifact_total: 90
+artifact_total: 105
 collections:
 - collection_type: postman
   name: Raygun Applications API
@@ -441,6 +445,36 @@ common:
   title: ''
   type: SpectralRules
   url: rules/raygun-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/raygun/terms/raygun-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raygun-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raygun/privacy/raygun-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raygun-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raygun/compliance/raygun-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/raygun-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/raygun/eligibility/raygun-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raygun-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/raygun/ai-preferences/raygun-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/raygun-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/raygun/data-license/raygun-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/raygun-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Raygun is an application monitoring platform that combines Crash Reporting, Real User Monitoring (RUM), and Application Performance Monitoring (APM) into a single observability product for web, mobile, and server applications. The Raygun Public API (v3) is a documented OpenAPI 3.0 surface at api.raygun.com/v3 covering applications, error groups, error instances, deployments, source maps, sessions, pages, customers, metrics, Flutter symbols, teams, invitations, and plans — authenticated with a Personal Access Token. A separate ingestion endpoint at api.raygun.com/entries accepts crash payloads from a broad fleet of native SDKs (JavaScript, .NET, Node, Python, Ruby, PHP, Android, Flutter, React Native, MAUI, Blazor) plus the Raygun CLI. Pricing is tiered (Basic, Team, Business, Enterprise) per product with on-demand per-event overages, 14-day free trial, and 180-day error retention.
 examples:
@@ -491,12 +525,57 @@ integrations:
 - Azure DevOps
 - Jira
 json_schemas:
+- name: application
+  property_count: 8
+  slug: raygun-application
+- name: comment
+  property_count: 4
+  slug: raygun-comment
+- name: customer
+  property_count: 9
+  slug: raygun-customer
 - name: Raygun Deployment
   property_count: 10
   slug: raygun-deployment
 - name: Raygun Error Group
   property_count: 0
   slug: raygun-error-group
+- name: error-instance
+  property_count: 15
+  slug: raygun-error-instance
+- name: error-instance-summary
+  property_count: 2
+  slug: raygun-error-instance-summary
+- name: flutter-symbol
+  property_count: 6
+  slug: raygun-flutter-symbol
+- name: invitation
+  property_count: 7
+  slug: raygun-invitation
+- name: mobile-page
+  property_count: 5
+  slug: raygun-mobile-page
+- name: plan
+  property_count: 1
+  slug: raygun-plan
+- name: session-error
+  property_count: 3
+  slug: raygun-session-error
+- name: page-view
+  property_count: 3
+  slug: raygun-session-page-view
+- name: session
+  property_count: 18
+  slug: raygun-session
+- name: source-map
+  property_count: 9
+  slug: raygun-source-map
+- name: team
+  property_count: 4
+  slug: raygun-team
+- name: web-page
+  property_count: 5
+  slug: raygun-web-page
 jsonld:
 - class_count: 0
   name: Raygun Context
@@ -507,13 +586,13 @@ modified: '2026-05-30'
 name: Raygun
 nav: Providers
 network: true
-overview: 'Raygun publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Errors API, Deployments API, and 12 more. Tagged areas include Observability, Crash Reporting, Real User Monitoring, Application Performance Monitoring, and Error Tracking.
+overview: 'Raygun publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Applications API, Errors API, Deployments API, and 12 more. Tagged areas include Observability, Crash Reporting, Real User Monitoring, Application Performance Monitoring, and Error Tracking.
 
 
   The Raygun catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Raygun''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, getting-started guide, pricing, and 44 more developer resources.'
+  Raygun''s developer surface includes authentication, developer portal, documentation, changelog, engineering blog, getting-started guide, pricing, and 50 more developer resources.'
 plans:
 - name: Raygun Plans Pricing
   plan_count: 15
@@ -521,7 +600,7 @@ plans:
 - name: Raygun Price Estimates
   plan_count: 0
   slug: raygun-price-estimates
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Raygun Rate Limits
@@ -552,23 +631,40 @@ rules:
   slug: raygun-rules
 score:
   band: strong
-  composite: 63.5
+  composite: 64.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.19
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 69.4
+    artifact_dirs: 32
+    catalog_earned: 73.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.6
+    catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 27.3
-    contract_quality: 70.2
+    contract_quality: 72.4
     developer_ergonomics: 63.1
     discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 62.3
+    operational_transparency: 33.3
+  previous_composite: 64.2
   provenance:
     agentic_access: derived
     contracts:
@@ -582,8 +678,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

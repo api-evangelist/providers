@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 690
-  human_in_the_loop: 37
-  name: Folio Agentic Access
-  operation_count: 1341
+- acting_count: 648
+  human_in_the_loop: 12
+  name: FOLIO Agentic Access
+  operation_count: 1281
   slug: folio-agentic-access
-  summary_line: 1341 operations · 690 acting · 37 human-in-the-loop
+  summary_line: 1281 operations · 648 acting · 12 human-in-the-loop
 api_count: 101
 apis:
 - description: 'FOLIO edge-oai-pmh module API, described in RAML (no OpenAPI published for this module). FOLIO is self-hosted: each library deployment exposes these endpoints through its own Okapi/Kong gateway URL.'
@@ -1578,7 +1582,7 @@ apis:
   description: The work flow controller API from FOLIO — 9 operation(s) for work flow controller.
   name: FOLIO work flow controller API
   slug: folio-work-flow-controller-api
-artifact_total: 484
+artifact_total: 544
 common:
 - group: other
   href: https://artifacts.apis.io/folio/capabilities/folio-capability-edges.yml
@@ -1690,11 +1694,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/folio-folio-org-security.txt
-- group: auth
-  href: https://artifacts.apis.io/folio/well-known/folio-api-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/folio-api-security.txt
 - group: agent
   href: https://artifacts.apis.io/folio/well-known/folio-well-known.yml
   title: ''
@@ -1790,12 +1789,17 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UC4Vs5mb1qgOXPZgso1LESUw
+- group: other
+  href: https://artifacts.apis.io/folio/privacy/folio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/folio-privacy-policy.yml
 created: '2026-10-09'
 description: FOLIO (Future of Libraries is Open) is an open source library services platform (LSP) built by a community of libraries, developers and vendors. Developer documentation and an API reference are published on the FOLIO developer portal (dev.folio.org), user documentation at docs.folio.org, and source code in the folio-org GitHub organization.
 finops:
 - has_sources: true
   method: derived
-  name: Folio Finops
+  name: FOLIO Finops
   primary_unit: ''
   service_category: ''
   slug: folio-finops
@@ -1808,6 +1812,18 @@ json_schemas:
 - name: accessionItem
   property_count: 23
   slug: folio-accession-item
+- name: accessionQueue
+  property_count: 24
+  slug: folio-accession-queue
+- name: accessionQueues
+  property_count: 2
+  slug: folio-accession-queues
+- name: accessionRequest
+  property_count: 2
+  slug: folio-accession-request
+- name: agencyLocationMappingDTO
+  property_count: 5
+  slug: folio-agency-location-mapping-dto
 - name: Agreement
   property_count: 28
   slug: folio-agreement
@@ -1835,9 +1851,24 @@ json_schemas:
 - name: asrRequests
   property_count: 1
   slug: folio-asr-requests
+- name: assignmentCheckDto
+  property_count: 2
+  slug: folio-assignment-check-dto
+- name: assignmentCheckResponseDto
+  property_count: 2
+  slug: folio-assignment-check-response-dto
+- name: authorityBrowseResult
+  property_count: 4
+  slug: folio-authority-browse-result
 - name: authorityDto
   property_count: 81
   slug: folio-authority-dto
+- name: authorityHeadingTypeDtoCollection
+  property_count: 2
+  slug: folio-authority-heading-type-dto-collection
+- name: authorityIdentifierTypeDtoCollection
+  property_count: 2
+  slug: folio-authority-identifier-type-dto-collection
 - name: authorityNoteTypeDto
   property_count: 4
   slug: folio-authority-note-type-dto
@@ -1853,12 +1884,27 @@ json_schemas:
 - name: baseCircRequestDTO
   property_count: 5
   slug: folio-base-circ-request-dto
+- name: baseUrl
+  property_count: 1
+  slug: folio-base-url
 - name: BatchHoldingsResponse
   property_count: 2
   slug: folio-batch-holdings-response
+- name: batchJobStatusDto
+  property_count: 9
+  slug: folio-batch-job-status-dto
 - name: bffRequest
   property_count: 22
   slug: folio-bff-request
+- name: bibInfoResponseDTO
+  property_count: 4
+  slug: folio-bib-info-response-dto
+- name: browseConfigCollection
+  property_count: 2
+  slug: folio-browse-config-collection
+- name: browseConfig
+  property_count: 3
+  slug: folio-browse-config
 - name: BulkOperationDto
   property_count: 40
   slug: folio-bulk-operation-dto
@@ -1868,15 +1914,66 @@ json_schemas:
 - name: calendar
   property_count: 8
   slug: folio-calendar
+- name: callNumberBrowseResult
+  property_count: 4
+  slug: folio-call-number-browse-result
+- name: Capabilities Object Schema
+  property_count: 2
+  slug: folio-capabilities
+- name: Capability Set Object Schema
+  property_count: 14
+  slug: folio-capability
+- name: Capability Set Object Schema
+  property_count: 12
+  slug: folio-capability-set
+- name: Capability Sets Object Schema
+  property_count: 2
+  slug: folio-capability-sets
+- name: centralPatronTypeMappingsDTO
+  property_count: 2
+  slug: folio-central-patron-type-mappings-dto
+- name: centralServerAgenciesDTO
+  property_count: 2
+  slug: folio-central-server-agencies-dto
+- name: centralServerDTO
+  property_count: 14
+  slug: folio-central-server-dto
+- name: centralServerItemTypesDTO
+  property_count: 2
+  slug: folio-central-server-item-types-dto
+- name: centralServerPatronTypesDTO
+  property_count: 2
+  slug: folio-central-server-patron-types-dto
+- name: centralServersDTO
+  property_count: 2
+  slug: folio-central-servers-dto
 - name: channel
   property_count: 13
   slug: folio-channel
+- name: ChargeResultsArray
+  property_count: 0
+  slug: folio-charge-results-array
+- name: ChargeResults
+  property_count: 7
+  slug: folio-charge-results
+- name: Charge
+  property_count: 19
+  slug: folio-charge
 - name: checkInResponse
   property_count: 3
   slug: folio-check-in-response
 - name: checkOutResponse
   property_count: 19
   slug: folio-check-out-response
+- name: ChecklistItemDefinitionResultsArray
+  property_count: 0
+  slug: folio-checklist-item-definition-results-array
+- name: ChecklistItemDefinitionResults
+  property_count: 7
+  slug: folio-checklist-item-definition-results
+- name: ChecklistItemDefinition
+  property_count: 7
+  slug: folio-checklist-item-definition
 - name: circulationItem
   property_count: 10
   slug: folio-circulation-item
@@ -1886,9 +1983,42 @@ json_schemas:
 - name: Loan
   property_count: 33
   slug: folio-circulation-loan
+- name: claimItemReturnedRequest
+  property_count: 2
+  slug: folio-claim-item-returned-request
+- name: classificationNumberBrowseResult
+  property_count: 4
+  slug: folio-classification-number-browse-result
+- name: config
+  property_count: 2
+  slug: folio-config
 - name: ContentsRequest
   property_count: 5
   slug: folio-contents-request
+- name: contributionCriteriaDTO
+  property_count: 6
+  slug: folio-contribution-criteria-dto
+- name: contributionDTO
+  property_count: 15
+  slug: folio-contribution-dto
+- name: contributionsDTO
+  property_count: 2
+  slug: folio-contributions-dto
+- name: contributorBrowseResult
+  property_count: 4
+  slug: folio-contributor-browse-result
+- name: CorrespondenceResultsArray
+  property_count: 0
+  slug: folio-correspondence-results-array
+- name: CorrespondenceResults
+  property_count: 7
+  slug: folio-correspondence-results
+- name: Correspondence
+  property_count: 9
+  slug: folio-correspondence
+- name: Credential Existence Schema
+  property_count: 1
+  slug: folio-credentials-existence
 - name: Custom Entity Type Schema
   property_count: 21
   slug: folio-custom-entity-type
@@ -1901,6 +2031,15 @@ json_schemas:
 - name: dataRefreshResponse
   property_count: 2
   slug: folio-data-refresh-response
+- name: declareClaimedReturnedItemAsMissingRequest
+  property_count: 1
+  slug: folio-declare-claimed-returned-item-as-missing-request
+- name: declareItemLostRequest
+  property_count: 3
+  slug: folio-declare-item-lost-request
+- name: DeploymentDescriptor
+  property_count: 5
+  slug: folio-deployment-descriptor
 - name: Tenant Desired State Request Schema
   property_count: 2
   slug: folio-desired-state-request-body
@@ -1943,6 +2082,12 @@ json_schemas:
 - name: failedRecord
   property_count: 11
   slug: folio-failed-record
+- name: featureConfig
+  property_count: 2
+  slug: folio-feature-config
+- name: featureConfigs
+  property_count: 2
+  slug: folio-feature-configs
 - name: fileDefinition
   property_count: 8
   slug: folio-file-definition
@@ -1964,6 +2109,15 @@ json_schemas:
 - name: instructors
   property_count: 2
   slug: folio-instructors
+- name: InternalContactResultsArray
+  property_count: 0
+  slug: folio-internal-contact-results-array
+- name: InternalContactResults
+  property_count: 7
+  slug: folio-internal-contact-results
+- name: InternalContact
+  property_count: 4
+  slug: folio-internal-contact
 - name: itemShippedDTO
   property_count: 13
   slug: folio-item-shipped-dto
@@ -1973,6 +2127,12 @@ json_schemas:
 - name: Kb
   property_count: 18
   slug: folio-kb
+- name: languageConfig
+  property_count: 2
+  slug: folio-language-config
+- name: languageConfigs
+  property_count: 2
+  slug: folio-language-configs
 - name: License
   property_count: 20
   slug: folio-license
@@ -1988,6 +2148,9 @@ json_schemas:
 - name: localHoldDTO
   property_count: 15
   slug: folio-local-hold-dto
+- name: Login Credentials Schema
+  property_count: 3
+  slug: folio-login-credentials
 - name: mappingProfile
   property_count: 14
   slug: folio-mapping-profile
@@ -2006,6 +2169,9 @@ json_schemas:
 - name: Module Reinstall Request Schema
   property_count: 3
   slug: folio-module-reinstall-request-body
+- name: PackageIngestResult
+  property_count: 9
+  slug: folio-package-ingest-result
 - name: pagingSlipsDTO
   property_count: 2
   slug: folio-paging-slips-dto
@@ -2039,6 +2205,12 @@ json_schemas:
 - name: refreshToken
   property_count: 1
   slug: folio-refresh-token
+- name: reindexJobDtoCollection
+  property_count: 2
+  slug: folio-reindex-job-dto-collection
+- name: reindexJobDto
+  property_count: 5
+  slug: folio-reindex-job-dto
 - name: reportCost
   property_count: 11
   slug: folio-report-cost
@@ -2087,6 +2259,15 @@ json_schemas:
 - name: step
   property_count: 6
   slug: folio-step
+- name: storageConfiguration
+  property_count: 11
+  slug: folio-storage-configuration
+- name: storageConfigurations
+  property_count: 2
+  slug: folio-storage-configurations
+- name: subjectBrowseResult
+  property_count: 4
+  slug: folio-subject-browse-result
 - name: SubmitQuery
   property_count: 5
   slug: folio-submit-query
@@ -2138,6 +2319,9 @@ json_schemas:
 - name: updateAsrItem
   property_count: 3
   slug: folio-update-asr-item
+- name: Update Credentials Schema
+  property_count: 4
+  slug: folio-update-credentials
 - name: UpdateUsedByRequest
   property_count: 2
   slug: folio-update-used-by-request
@@ -2163,7 +2347,7 @@ modified: '2026-10-09'
 name: FOLIO
 nav: Providers
 network: true
-overview: 'FOLIO publishes 352 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control API, Accessions API, Action Controller API, and 349 more. Tagged areas include Company, Library, Library Services Platform, Open Source, and Microservices.
+overview: 'FOLIO publishes 101 API contracts, indexed on the [APIs.io](https://apis.io/) network as 352 APIs, including Access Control API, Accessions API, Action Controller API, and 349 more. Tagged areas include Company, Library, Library Services Platform, Open Source, and Microservices.
 
 
   The FOLIO catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -2171,13 +2355,13 @@ overview: 'FOLIO publishes 352 API contracts indexed on the [APIs.io](https://ap
 
   FOLIO''s developer surface includes CLI, changelog, sandbox, authentication, documentation, API reference, getting-started guide, and 38 more developer resources.'
 plans:
-- name: Folio Plans Pricing
+- name: FOLIO Plans Pricing
   plan_count: 0
   slug: folio-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Folio Rate Limits
+  name: FOLIO Rate Limits
   slug: folio-rate-limits
 rules:
 - authorship: provider
@@ -2205,24 +2389,41 @@ rules:
     warn: 4
   slug: folio-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 60.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 55.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.95
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 65.3
     catalog_earned_first_party: 18.0
     catalog_gap: 49.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 76.5
-    contract_quality: 55.3
-    developer_ergonomics: 56.5
-    discoverability: 63.4
-    operational_transparency: 39.5
-  previous_composite: 57.6
+    contract_quality: 60.9
+    developer_ergonomics: 78.0
+    discoverability: 75.0
+    operational_transparency: 40.5
+  previous_composite: 60.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2238,21 +2439,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 50.0
 screenshot: https://apis.io/screenshots/folio/folio-2026-10-11T104602.png
 security:
 - kind: authentication
-  name: Folio Authentication
+  name: FOLIO Authentication
   slug: folio-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Folio Domain Security
+  name: FOLIO Domain Security
   slug: folio-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 6

@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 54.7
-  scored_at: '2026-11-06'
+  score: 53.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 3
-  name: Lambdatest Agentic Access
+  name: TestMu AI Agentic Access
   operation_count: 52
   slug: lambdatest-agentic-access
   summary_line: 52 operations · 20 acting · 3 human-in-the-loop
@@ -105,6 +109,7 @@ apis:
   slug: lambdatest-organisation-api
 - baseURL: https://api.lambdatest.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The platforms API from LambdaTest — 1 operation(s) for platforms.
   name: LambdaTest Platforms API
   slug: lambdatest-platforms-api
@@ -396,22 +401,52 @@ common:
   title: ''
   type: FinOps
   url: finops/lambdatest-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/lambdatest/terms/lambdatest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lambdatest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lambdatest/privacy/lambdatest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lambdatest-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lambdatest/compliance/lambdatest-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lambdatest-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lambdatest/eligibility/lambdatest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lambdatest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lambdatest/ai-preferences/lambdatest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lambdatest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lambdatest/data-license/lambdatest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lambdatest-data-license.yml
 created: '2026-06-12'
 description: TestMu AI (formerly LambdaTest; testmuai.com) is a cloud-based AI-powered test execution platform that enables developers and QA teams to run Selenium, Cypress, Playwright, and Appium automation tests across 3,000+ browser and OS combinations at scale. The platform provides live interactive cross-browser and real device testing, visual regression testing with SmartUI, and AI-native test orchestration via HyperExecute. LambdaTest exposes a suite of REST APIs for managing test sessions, uploading mobile apps, retrieving test results, and controlling tunnel connections, all secured with HTTP Basic Authentication using a username and access key. The platform serves over 2 million developers and testers across 10,000+ enterprise customers in 130 countries.
 examples:
 - key_count: 1
-  name: Lambdatest Get Session Example
+  name: TestMu AI Get Session Example
   slug: lambdatest-get-session-example
 - key_count: 2
-  name: Lambdatest List Builds Example
+  name: TestMu AI List Builds Example
   slug: lambdatest-list-builds-example
 - key_count: 2
-  name: Lambdatest Smartui Build Status Example
+  name: TestMu AI Smartui Build Status Example
   slug: lambdatest-smartui-build-status-example
 finops:
 - has_sources: true
   method: generated
-  name: Lambdatest Finops
+  name: TestMu AI Finops
   primary_unit: ''
   service_category: Developer Tools / Quality Engineering
   slug: lambdatest-finops
@@ -570,21 +605,21 @@ modified: '2026-06-12'
 name: TestMu AI
 nav: Providers
 network: true
-overview: 'TestMu AI publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including LambdaTest Autoheal Command Logs API, LambdaTest Build API, LambdaTest Extensions API, and 17 more. Tagged areas include Testing, Cross-Browser Testing, Selenium, Cypress, and Playwright.
+overview: 'TestMu AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including LambdaTest Autoheal Command Logs API, LambdaTest Build API, LambdaTest Extensions API, and 17 more. Tagged areas include Testing, Cross-Browser Testing, Selenium, Cypress, and Playwright.
 
 
   The TestMu AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  TestMu AI''s developer surface includes CLI, support, getting-started guide, authentication, documentation, engineering blog, pricing, and 35 more developer resources.'
+  TestMu AI''s developer surface includes CLI, support, getting-started guide, authentication, documentation, engineering blog, pricing, and 41 more developer resources.'
 plans:
-- name: Lambdatest Plans Pricing
+- name: TestMu AI Plans Pricing
   plan_count: 12
   slug: lambdatest-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Lambdatest Rate Limits
+  name: TestMu AI Rate Limits
   slug: lambdatest-rate-limits
 rules:
 - authorship: generated
@@ -611,24 +646,41 @@ rules:
     warn: 5
   slug: lambdatest-rules
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.75
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 61.9
-    developer_ergonomics: 45.8
-    discoverability: 75.8
-    operational_transparency: 23.7
-  previous_composite: 57.6
+    contract_quality: 69.7
+    developer_ergonomics: 58.9
+    discoverability: 76.7
+    operational_transparency: 28.6
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -644,25 +696,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/lambdatest/lambdatest-2026-06-20T184255.png
 security:
 - kind: authentication
-  name: Lambdatest Authentication
+  name: TestMu AI Authentication
   slug: lambdatest-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lambdatest Domain Security
+  name: TestMu AI Domain Security
   slug: lambdatest-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Lambdatest Trust Center
+  name: TestMu AI Trust Center
   slug: lambdatest-trust-center
   summary_line: GDPR
 skill_count: 71

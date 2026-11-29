@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Rubygems Agentic Access
+  name: RubyGems Agentic Access
   operation_count: 28
   slug: rubygems-agentic-access
   summary_line: 28 operations · 9 acting
@@ -81,8 +85,8 @@ apis:
   description: Endpoints for retrieving user profile information from RubyGems.org.
   name: RubyGems Profiles API
   slug: rubygems-profiles-api
-- baseURL: https://rubygems.org/api/v1
-  baseurl_source: declared
+- baseURL: https://rubygems.org/api/v2
+  baseurl_source: contract
   description: Endpoints for querying detailed version information for specific gem versions, including metadata, dependencies, checksums, and platform-specific builds.
   name: RubyGems Versions API
   slug: rubygems-versions-api
@@ -194,15 +198,15 @@ created: '2025-01-01'
 description: RubyGems.org is the Ruby community's primary gem hosting service, providing the infrastructure for publishing, discovering, and installing Ruby gems. The RubyGems API enables programmatic access to gem metadata, version information, download statistics, search, owner management, webhooks, and the compact index used by Bundler for dependency resolution. RubyGems.org hosts over 160,000 gems with billions of total downloads.
 examples:
 - key_count: 2
-  name: Rubygems Get Gem Info Example
+  name: RubyGems Get Gem Info Example
   slug: rubygems-get-gem-info-example
 - key_count: 2
-  name: Rubygems Search Gems Example
+  name: RubyGems Search Gems Example
   slug: rubygems-search-gems-example
 finops:
 - has_sources: true
   method: generated
-  name: Rubygems Finops
+  name: RubyGems Finops
   primary_unit: ''
   service_category: Developer Tools / Package Registry
   slug: rubygems-finops
@@ -213,7 +217,7 @@ json_schemas:
   property_count: 23
   slug: rubygems-gem
 json_structures:
-- name: Rubygems Structure
+- name: RubyGems Structure
   property_count: 0
   slug: rubygems-structure
 jsonld:
@@ -226,7 +230,7 @@ modified: '2026-05-19'
 name: RubyGems
 nav: Providers
 network: true
-overview: 'RubyGems publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gems API, Downloads API, Search API, and 6 more. Tagged areas include Ruby, Package Manager, Open Source, and Developer Tools.
+overview: 'RubyGems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Gems API, Downloads API, Search API, and 6 more. Tagged areas include Ruby, Package Manager, Open Source, and Developer Tools.
 
 
   The RubyGems catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -234,13 +238,13 @@ overview: 'RubyGems publishes 9 API contracts indexed on the [APIs.io](https://a
 
   RubyGems'' developer surface includes authentication, developer portal, documentation, GitHub presence, engineering blog, and 10 more developer resources.'
 plans:
-- name: Rubygems Plans Pricing
+- name: RubyGems Plans Pricing
   plan_count: 1
   slug: rubygems-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 6
-  name: Rubygems Rate Limits
+  name: RubyGems Rate Limits
   slug: rubygems-rate-limits
 rules:
 - authorship: generated
@@ -280,9 +284,26 @@ rules:
   slug: rubygems-spectral-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.54
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -290,13 +311,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 58.9
+    contract_quality: 61.1
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 33.8
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.5
   provenance:
     agentic_access: derived
     contracts:
@@ -309,9 +336,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +346,11 @@ score:
 screenshot: https://apis.io/screenshots/rubygems/rubygems-2026-06-20T193246.png
 security:
 - kind: authentication
-  name: Rubygems Authentication
+  name: RubyGems Authentication
   slug: rubygems-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Rubygems Domain Security
+  name: RubyGems Domain Security
   slug: rubygems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: rubygems

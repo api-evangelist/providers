@@ -18,6 +18,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Modernized REST API shipped with TeamConnect Enterprise 7.2 and later, served from each customer's own TeamConnect instance at /webservice/enterprise/. Exposes Accounts, Appointments, Contacts, Docume
@@ -89,6 +94,7 @@ apis:
   slug: mitratech-workflows-api
 - baseURL: https://{your-tc-instance}/webservice/enterprise/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health Check API from Mitratech — 1 operation(s) for health check.
   name: Mitratech Health Check API
   slug: mitratech-health-check-api
@@ -246,6 +252,11 @@ common:
   title: ''
   type: Examples
   url: https://github.com/ThinkSmart/API_Examples
+- group: other
+  href: https://artifacts.apis.io/mitratech/privacy/mitratech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mitratech-privacy-policy.yml
 created: '2026-09-13'
 description: 'Mitratech is an Austin, Texas based enterprise software company supplying legal operations, governance, risk and compliance, and HR compliance software to corporate legal departments, compliance teams and human resources organizations. Its platform spans enterprise legal management and matter management (TeamConnect), legal spend and e-billing, no-code workflow automation and intake (TAP Workflow Automation, acquired with ThinkSmart), policy and risk management (PolicyHub, Alyne), immigration case management (INSZoom), HR compliance, talent and background screening (Mineral, Trakstar, AssureHire, Circa), and contract lifecycle management. Programmatic access is delivered per-product and per-tenant rather than through a single public developer portal: TAP publishes an OData-style REST API with a live Swagger 2.0 API Explorer, TeamConnect 7.2+ ships a modernized OAuth 2.0 REST API on each customer instance, and mitratech.com itself serves an OAuth-protected Model Context Protocol
   server.'
@@ -267,18 +278,18 @@ modified: '2026-09-13'
 name: Mitratech
 nav: Providers
 network: true
-overview: 'Mitratech publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboard API, Files API, Grid Configurations API, and 7 more. Tagged areas include Legal, Legal Operations, Enterprise Legal Management, Matter Management, and Governance Risk and Compliance.
+overview: 'Mitratech publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Dashboard API, Files API, Grid Configurations API, and 7 more. Tagged areas include Legal, Legal Operations, Enterprise Legal Management, Matter Management, and Governance Risk and Compliance.
 
 
   The Mitratech catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mitratech''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 26 more developer resources.'
+  Mitratech''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 27 more developer resources.'
 plans:
 - name: Mitratech Plans Pricing
   plan_count: 0
   slug: mitratech-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Mitratech Rate Limits
@@ -303,9 +314,26 @@ scopes:
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 48.5
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.07
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -313,13 +341,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 44.7
+    contract_quality: 48.6
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 48.5
+    operational_transparency: 28.6
+  previous_composite: 48.1
   provenance:
     conformance: first-party
     contracts:
@@ -334,9 +362,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

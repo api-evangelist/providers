@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Abundanceapis Com Agentic Access
+  name: abundanceapis-com Agentic Access
   operation_count: 9
   slug: abundanceapis-com-agentic-access
   summary_line: 9 operations · 2 acting
@@ -156,6 +160,16 @@ common:
   title: ''
   type: GettingStarted
   url: https://abundanceapis.com/guides
+- group: commercial
+  href: https://artifacts.apis.io/abundanceapis-com/terms/abundanceapis-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abundanceapis-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abundanceapis-com/privacy/abundanceapis-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abundanceapis-com-privacy-policy.yml
 created: '2026-10-30'
 description: Abundance APIs offers a catalog of over 25 developer APIs covering web utilities, data validation, geolocation, finance math, text analysis, privacy tooling, and more. Each API runs on a hardened, stateless backend with typical latency under 100 ms. Design principles include no third‑party data resale, no scraping, and no per‑call upstream fees, keeping prices low. Billing and API keys are managed via RapidAPI, with free tiers of 1,000 requests per month and paid plans starting at $5/month. Uptime is monitored every 15 minutes with automated alerts.
 image: https://abundanceapis.com/icon.png
@@ -168,21 +182,21 @@ modified: '2026-10-30'
 name: abundanceapis-com
 nav: Providers
 network: true
-overview: 'abundanceapis-com publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: CORS Proxy API, System API, and Tools API. Tagged areas include Developer Tools, Data Validation, Geolocation, Finance, and Utilities.
+overview: 'abundanceapis-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: CORS Proxy API, System API, and Tools API. Tagged areas include Developer Tools, Data Validation, Geolocation, Finance, and Utilities.
 
 
   The abundanceapis-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  abundanceapis-com''s developer surface includes API reference, documentation, support, getting-started guide, and 16 more developer resources.'
+  abundanceapis-com''s developer surface includes API reference, documentation, support, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Abundanceapis Com Plans Pricing
+- name: abundanceapis-com Plans Pricing
   plan_count: 2
   slug: abundanceapis-com-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Abundanceapis Com Rate Limits
+  name: abundanceapis-com Rate Limits
   slug: abundanceapis-com-rate-limits
 rules:
 - authorship: generated
@@ -198,29 +212,52 @@ rules:
     warn: 1
   slug: abundanceapis-com-rules
 scopes:
-- name: Abundanceapis Com Scopes
+- name: abundanceapis-com Scopes
   scope_count: 0
   slug: abundanceapis-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 32.5
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 13.2
+      score: 24.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.54
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 53.8
     catalog_earned_first_party: 16.0
     catalog_gap: 61.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 34.1
-    developer_ergonomics: 23.1
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 38.4
+    contract_quality: 37.1
+    developer_ergonomics: 39.8
+    discoverability: 66.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -236,22 +273,21 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 26.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/abundanceapis-com/abundanceapis-com-2026-11-03T120143.png
 security:
 - kind: authentication
-  name: Abundanceapis Com Authentication
+  name: abundanceapis-com Authentication
   slug: abundanceapis-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Abundanceapis Com Domain Security
+  name: abundanceapis-com Domain Security
   slug: abundanceapis-com-domain-security
   summary_line: TLSv1.3
 slug: abundanceapis-com

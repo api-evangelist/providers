@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 50
-  human_in_the_loop: 50
+- acting_count: 49
+  human_in_the_loop: 3
   name: Earnipay Agentic Access
   operation_count: 69
   slug: earnipay-agentic-access
-  summary_line: 69 operations · 50 acting · 50 human-in-the-loop
+  summary_line: 69 operations · 49 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://e-invoicing.earnipay.com/v1
@@ -255,14 +259,14 @@ modified: '2026-10-06'
 name: Earnipay
 nav: Providers
 network: true
-overview: 'Earnipay publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including App API, APP Provider API, Authentication API, and 10 more. Tagged areas include Company, E-Invoicing, Invoicing, FIRS, and NRS.
+overview: 'Earnipay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including App API, APP Provider API, Authentication API, and 10 more. Tagged areas include Company, E-Invoicing, Invoicing, FIRS, and NRS.
 
 
   The Earnipay catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Earnipay''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, and 15 more developer resources.'
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -278,9 +282,26 @@ rules:
   slug: earnipay-rules
 score:
   band: emerging
-  composite: 24.2
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -290,10 +311,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.3
+    contract_quality: 49.6
     developer_ergonomics: 23.2
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -301,7 +322,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 24.2
+  previous_composite: 25.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +338,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

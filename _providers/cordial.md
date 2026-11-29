@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 61.2
-  scored_at: '2026-11-06'
+  score: 64.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 124
   human_in_the_loop: 0
@@ -447,6 +451,36 @@ common:
   title: ''
   type: Plans
   url: plans/cordial-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/cordial/terms/cordial-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cordial-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cordial/privacy/cordial-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cordial-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cordial/compliance/cordial-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cordial-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cordial/eligibility/cordial-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cordial-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cordial/ai-preferences/cordial-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cordial-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cordial/data-license/cordial-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cordial-data-license.yml
 created: '2026-08-04'
 description: 'Cordial is a cross-channel marketing and customer data platform headquartered in San Diego, California, used by consumer brands to unify customer data and orchestrate personalized messaging across email, SMS/MMS, RCS, mobile app (push, in-app, mobile inbox), website, and any external channel reachable over REST. The platform combines a native customer data platform built on a document database, real-time journey orchestration, identity resolution, and the Cordial Edge AI suite of brand-specific predictive models. Cordial is API-first: a documented Swagger 2.0 REST API at api.cordial.io exposes 106 operations across 24 resource groups covering contacts, contact activities, orders, products, supplements, lists, attributes, batch messages, automation templates, orchestrations, data jobs, imports/exports, alerts, and analytics. Alongside REST it publishes a hosted Model Context Protocol server with 56 read tools over 17 domains, a first-party npm CLI, mobile SDKs for iOS, Android,
   React Native and Expo, an embedded JavaScript listener, configurable outbound webhooks, and an open-source cookbook of packaged Claude Agent Skills.'
@@ -468,18 +502,18 @@ modified: '2026-10-06'
 name: Cordial
 nav: Providers
 network: true
-overview: 'Cordial publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including account attributes API, account lists API, account monitor export API, and 22 more. Tagged areas include Company, Marketing, Marketing Automation, Messaging, and Email.
+overview: 'Cordial publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including account attributes API, account lists API, account monitor export API, and 22 more. Tagged areas include Company, Marketing, Marketing Automation, Messaging, and Email.
 
 
   The Cordial catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Cordial''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 35 more developer resources.'
+  Cordial''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 41 more developer resources.'
 plans:
 - name: Cordial Plans Pricing
   plan_count: 0
   slug: cordial-plans-pricing
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 1
   name: Cordial Rate Limits
@@ -504,9 +538,26 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: strong
-  composite: 59.8
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 20.4
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.87
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -514,12 +565,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 56.6
     developer_ergonomics: 76.2
     discoverability: 75.0
-    operational_transparency: 63.2
+    operational_transparency: 59.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -527,7 +578,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.8
+  previous_composite: 60.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -549,9 +600,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

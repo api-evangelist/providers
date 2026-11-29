@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.gradium.ai/api
@@ -270,6 +274,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.gradium.ai/privacy
+- group: other
+  href: https://artifacts.apis.io/gradium/compliance/gradium-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gradium-compliance.yml
 created: '2026-07-17'
 description: Gradium is a voice AI lab (Paris and Silicon Valley) building audio language models for real-time, low-latency Text-to-Speech, Speech-to-Text, and Speech-to-Speech translation. Founded in 2025 by ex-DeepMind / Meta / Kyutai researchers (Neil Zeghidour, Olivier Teboul, Laurent Mazaré, Alexandre Défossez), Gradium exposes a developer API over REST and WebSocket featuring instant voice cloning from a 10-second sample, custom pronunciation dictionaries, sub-300ms time-to-first-token streaming, and multilingual support (English, French, German, Spanish, Portuguese). It ships first-party Python and Rust SDKs, a `gradium` CLI, and the open-source gradbot voice-agent framework, and is available on AWS Marketplace / SageMaker. Backed by a $70M seed round with participation from Amplify Partners, Eric Schmidt, and Xavier Niel.
 finops:
@@ -286,13 +295,13 @@ modified: '2026-10-06'
 name: Gradium
 nav: Providers
 network: true
-overview: 'Gradium publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metering API, Pronunciations API, S2S API, and 3 more. Tagged areas include Company, Artificial Intelligence, Voice AI, Text-to-Speech, and Speech-to-Text.
+overview: 'Gradium publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Metering API, Pronunciations API, S2S API, and 3 more. Tagged areas include Company, Artificial Intelligence, Voice AI, Text-to-Speech, and Speech-to-Text.
 
 
   The Gradium catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Gradium''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, changelog, sandbox, and 31 more developer resources.'
+  Gradium''s developer surface includes documentation, API reference, getting-started guide, CLI, authentication, changelog, sandbox, and 32 more developer resources.'
 plans:
 - name: Gradium Plans Pricing
   plan_count: 6
@@ -300,7 +309,7 @@ plans:
 - name: Gradium Price Estimates
   plan_count: 0
   slug: gradium-price-estimates
-random_paper: 1
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -316,9 +325,26 @@ rules:
   slug: gradium-rules
 score:
   band: strong
-  composite: 56.5
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.58
+      facet: regulatory
+      mean: 17.9
+      score: 14.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.66
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -326,13 +352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 53.0
-    developer_ergonomics: 78.0
+    contract_quality: 54.8
+    developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 56.5
+    operational_transparency: 33.3
+  previous_composite: 54.7
   provenance:
     conformance: derived
     contracts:
@@ -347,9 +373,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 19.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

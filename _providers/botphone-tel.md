@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for BotPhone AI receptionist services
@@ -111,6 +115,26 @@ common:
   title: ''
   type: Website
   url: https://botphone.tel/
+- group: commercial
+  href: https://artifacts.apis.io/botphone-tel/terms/botphone-tel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/botphone-tel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/botphone-tel/privacy/botphone-tel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/botphone-tel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/botphone-tel/eligibility/botphone-tel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/botphone-tel-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/botphone-tel/data-license/botphone-tel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/botphone-tel-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable spec discovery.
@@ -127,32 +151,51 @@ modified: '2026-11-02'
 name: BotPhone
 nav: Providers
 network: true
-overview: 'BotPhone is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Telephony, Receptionist, Software-as-a-Service, and BotPhone.
+overview: 'BotPhone is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Telephony, Receptionist, Software-as-a-Service, and Bot Phone.
 
 
-  BotPhone''s developer surface includes authentication, pricing, documentation, and 11 more developer resources.'
+  BotPhone''s developer surface includes authentication, pricing, documentation, and 15 more developer resources.'
 plans:
-- name: Botphone Tel Plans Pricing
+- name: BotPhone Plans Pricing
   plan_count: 2
   slug: botphone-tel-plans-pricing
-random_paper: 9
+random_paper: 11
 score:
   band: emerging
-  composite: 19.2
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 23.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.28
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 57.1
+    developer_ergonomics: 21.4
+    discoverability: 64.3
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.3
   provenance:
     conformance: first-party
     mcp: unknown
@@ -167,20 +210,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Botphone Tel Authentication
+  name: BotPhone Authentication
   slug: botphone-tel-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Botphone Tel Domain Security
+  name: BotPhone Domain Security
   slug: botphone-tel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: botphone-tel
@@ -189,6 +233,6 @@ tags:
 - Telephony
 - Receptionist
 - Software-as-a-Service
-- BotPhone
+- Bot Phone
 website: https://botphone.tel/
 ---

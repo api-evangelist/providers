@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Open Journal Systems v1 REST API on the university's own journal host. Present and answering — /index.php/{journal}/api/v1/* returns a structured JSON 403 ({"error":"api.403.unauthorized"}) rather
@@ -162,7 +166,7 @@ description: 'Universidad de los Andes (Uniandes) is a private research universi
 finops:
 - has_sources: true
   method: generated
-  name: University Of Los Andes Colombia Finops
+  name: University of Los Andes Colombia Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-los-andes-colombia-finops
@@ -178,7 +182,7 @@ modified: '2026-09-16'
 name: University of Los Andes Colombia
 nav: Providers
 network: true
-overview: 'University of Los Andes Colombia publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, and 11 more. Tagged areas include University, Higher Education, Education, Colombia, and Latin America.
+overview: 'University of Los Andes Colombia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including OAI PMH API, and 11 more. Tagged areas include University, Higher Education, Education, Colombia, and Latin America.
 
 
   The University of Los Andes Colombia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -186,13 +190,13 @@ overview: 'University of Los Andes Colombia publishes 12 API contracts indexed o
 
   University of Los Andes Colombia''s developer surface includes engineering blog, authentication, and 14 more developer resources.'
 plans:
-- name: University Of Los Andes Colombia Plans Pricing
+- name: University of Los Andes Colombia Plans Pricing
   plan_count: 2
   slug: university-of-los-andes-colombia-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: University Of Los Andes Colombia Rate Limits
+  name: University of Los Andes Colombia Rate Limits
   slug: university-of-los-andes-colombia-rate-limits
 rules:
 - authorship: generated
@@ -209,7 +213,18 @@ rules:
   slug: university-of-los-andes-colombia-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 32.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.76
   coverage:
     artifact_dirs: 14
     catalog_earned: 43.5
@@ -217,14 +232,14 @@ score:
     catalog_gap: 71.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 31.8
-    contract_quality: 57.9
+    contract_quality: 68.5
     developer_ergonomics: 23.8
-    discoverability: 48.2
-    operational_transparency: 5.3
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -232,7 +247,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 29.3
+  previous_composite: 32.8
   provenance:
     conformance: first-party
     contracts:
@@ -245,9 +260,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-los-andes-colombia/university-of-los-andes-colombia-2026-06-20T200202.png
 security:
 - kind: authentication
-  name: University Of Los Andes Colombia Authentication
+  name: University of Los Andes Colombia Authentication
   slug: university-of-los-andes-colombia-authentication
   summary_line: openIdConnect/saml2/none · 3 schemes
 - kind: domain-security
-  name: University Of Los Andes Colombia Domain Security
+  name: University of Los Andes Colombia Domain Security
   slug: university-of-los-andes-colombia-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-los-andes-colombia

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,6 +102,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/raya-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/raya/terms/raya-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raya-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raya/privacy/raya-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raya-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raya/eligibility/raya-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raya-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/raya/ai-preferences/raya-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/raya-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/raya/data-license/raya-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/raya-data-license.yml
 created: '2026-08-02'
 description: 'Raya (legal entity Raya App Inc) is a private, membership-based global community for dating, friendship, and professional networking, founded by Daniel Gendelman in 2014 and launched in February 2015 out of Los Angeles, California. Membership is application-only: applications are reviewed on an ongoing basis by a global committee, an Instagram handle is required for identity verification, and accepted members choose a 1, 6, or 12 month paid subscription. The product is iOS-only (App Store id 957215308, minimum iOS 17.0) and is known for photo-slideshow profiles set to music, screenshot detection, and a community drawn heavily from creative industries. Public sources report roughly $15.5M raised from investors including Cowboy Ventures, Dreamers VC and S32, and the company appears on secondary marketplaces such as Forge Global and EquityZen. It is a consumer application company, not an API provider: enrichment probed rayatheapp.com, raya.co, api.rayatheapp.com, api.raya.co and
   icecream.rayatheapp.com and found no developer portal, no documentation, no OpenAPI/GraphQL/AsyncAPI contract, no MCP server, and no A2A agent card. The api.rayatheapp.com host is a private first-party mobile backend that returns 404 to every unauthenticated path. This profile is identity-only pending a public API surface.'
@@ -110,13 +139,24 @@ network: true
 overview: 'Raya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Social Network, Dating, and Community.
 
 
-  Raya''s developer surface includes pricing, signup flow, support, and 11 more developer resources.'
-random_paper: 21
+  Raya''s developer surface includes pricing, signup flow, support, and 16 more developer resources.'
+random_paper: 13
 score:
   band: minimal
-  composite: 7.6
+  composite: 9.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 11.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.54
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -124,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 7.6
+    operational_transparency: 4.8
+  previous_composite: 9.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

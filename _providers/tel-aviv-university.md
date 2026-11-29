@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'Open Archives Initiative Protocol for Metadata Harvesting 2.0 service for the Tel Aviv University library record, served from TAU''s Ex Libris Alma tenant. Verified live and keyless on 2026-08-30: Iden'
@@ -134,6 +138,26 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/tel-aviv-university/terms/tel-aviv-university-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tel-aviv-university-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tel-aviv-university/eligibility/tel-aviv-university-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tel-aviv-university-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tel-aviv-university/ai-preferences/tel-aviv-university-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tel-aviv-university-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tel-aviv-university/data-license/tel-aviv-university-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tel-aviv-university-data-license.yml
 coverage:
   detail: 'Every surface class the university pipeline hunts was probed on 2026-08-30 and Tel Aviv University operates no institution-owned public API. A 90-name DNS sweep of tau.ac.il found no api., developer., opendata., services., swagger., graphql. or rest. host; data.tau.ac.il and digital.tau.ac.il exist only as vanity redirects (data. lands on the Ex Libris Primo tenant). dspace.tau.ac.il and idp.tau.ac.il resolve to campus addresses but refuse connections on 80 and 443 from the public internet, so neither is a public surface. The library and research surfaces are all real and all tenant: Alma OAI-PMH 2.0 and SRU 1.2 on tau.alma.exlibrisgroup.com (both live, keyless, verified), Primo VE discovery on tau.primo.exlibrisgroup.com, and the Elsevier Pure CRIS at cris.tau.ac.il whose OAI-PMH Identify names "Pure OAI Repository" and purehosted@elsevier.com — an Elsevier-hosted deployment on a TAU-branded CNAME, not TAU engineering. Its Pure Web Service returns 401 without an institution key
     and cris.tau.ac.il/en/datasets/ is behind a Cloudflare interstitial (HTTP 403), while the /ws/oai path is unchallenged. Identity federation is a real find and a negative one: TAU has no eduGAIN-registered entity, only a tau.ac.il shibMD:Scope on the IUCC national proxy IdP. The only machine-readable documents TAU serves from its own hosts are two Drupal RSS 2.0 feeds (www.tau.ac.il/rss.xml, english.tau.ac.il/rss.xml, both 200 and populated); the public course search at www.ims.tau.ac.il/Tal/KR/Search_P.aspx is an HTML form that POSTs to Search_L.aspx and returns HTML. No llms.txt, no /.well-known/security.txt, no apis.json and no sitemap.xml are served. Two entries carried by the June 2026 profile were removed in this run as misattributions rather than gaps: an "Alma / OAI-PMH" entry whose only URL was Ex Libris''s own generic vendor documentation, now re-based on the real live TAU tenant endpoint; and an "Unofficial tau-tools" API entry plus a GitHubOrganization pointer at github.com/arazimproject
@@ -209,21 +233,32 @@ overview: 'Tel Aviv University is listed with 5 APIs on the [APIs.io](https://ap
   The Tel Aviv University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Tel Aviv University''s developer surface includes engineering blog and 17 more developer resources.'
+  Tel Aviv University''s developer surface includes engineering blog and 21 more developer resources.'
 plans:
 - name: Tel Aviv University Plans Pricing
   plan_count: 2
   slug: tel-aviv-university-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Tel Aviv University Rate Limits
   slug: tel-aviv-university-rate-limits
 score:
   band: emerging
-  composite: 19.1
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 18.4
+      score: 16.7
+      weight: 0.15
+    base: 20.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.2
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -231,12 +266,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 11.7
+    contract_quality: 13.8
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +280,7 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 19.1
+  previous_composite: 20.2
   provenance:
     conformance: first-party
   regulatory:
@@ -253,9 +288,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

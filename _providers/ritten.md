@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.ritten.io/v1
@@ -241,6 +245,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ritten-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ritten/terms/ritten-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ritten-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ritten/privacy/ritten-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ritten-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ritten/compliance/ritten-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ritten-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ritten/eligibility/ritten-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ritten-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ritten/data-license/ritten-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ritten-data-license.yml
 created: '2026-07-17'
 description: Ritten is a cloud-based electronic medical record (EMR), CRM and revenue-cycle platform built specifically for behavioral health and substance-use treatment organizations - detox, residential, PHP/IOP, and outpatient providers. Its browser-based product covers clinical documentation (group and individual notes, AI-assisted charting), scheduling, revenue-cycle management (claims, billing, authorizations), a HIPAA-compliant patient portal, treatment planning, compliance tooling (audit trails, signature routing), and outcomes reporting. Ritten publishes a public REST contract for integrating partners - the Ritten External API - documented with an OpenAPI 3.1.0 definition covering 56 paths, 71 operations and 93 schemas across patients, contacts, CRM cases, programs, facilities, organizations, tasks, encounters, forms, insurance payers, users and a 17-operation insights and reporting family, plus six webhook events. Authentication is OAuth 2.0 client_credentials with a required X-Ritten-Tenant
   header selecting the clinic instance; credentials are provisioned by Ritten to partners rather than self-service. Ritten is built for HIPAA-regulated and 42 CFR Part 2 confidentiality requirements with role-based access controls and audit logs, and supports operational integrations for e-prescribing, labs, eligibility/billing clearinghouses, and telehealth. Backed by 8VC and Threshold Ventures; based in Philadelphia, PA.
@@ -258,18 +287,18 @@ modified: '2026-08-15'
 name: Ritten
 nav: Providers
 network: true
-overview: 'Ritten publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar API, Cases API, Contacts API, and 12 more. Tagged areas include Company, Behavioral Health, Electronic Health Records, Healthcare, and Practice Management.
+overview: 'Ritten publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Calendar API, Cases API, Contacts API, and 12 more. Tagged areas include Company, Behavioral Health, Electronic Health Records, Healthcare, and Practice Management.
 
 
   The Ritten catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ritten''s developer surface includes engineering blog, support, documentation, API reference, authentication, sandbox, and 20 more developer resources.'
+  Ritten''s developer surface includes engineering blog, support, documentation, API reference, authentication, sandbox, and 25 more developer resources.'
 plans:
 - name: Ritten Plans Pricing
   plan_count: 0
   slug: ritten-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 3
   name: Ritten Rate Limits
@@ -288,29 +317,46 @@ rules:
     warn: 10
   slug: ritten-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 55.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.99
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 54.7
+    contract_quality: 57.8
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.9
+  previous_composite: 55.0
   provenance:
     conformance: first-party
     contracts:
@@ -329,9 +375,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

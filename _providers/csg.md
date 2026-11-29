@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Csg Agentic Access
+  name: CSG Systems Agentic Access
   operation_count: 12
   slug: csg-agentic-access
   summary_line: 12 operations · 6 acting
@@ -61,21 +65,65 @@ apis:
   baseurl_source: declared
   description: Customer record management
   name: CSG Systems Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers at a location
+    question: Which customers are registered at my location?
+  - id: createCustomer
+    intent: Create a customer record
+    question: How do I add a new customer to store their card?
+  - id: getCustomer
+    intent: Get a customer's details
+    question: What payment methods are stored for a customer?
+  - id: updateCustomer
+    intent: Update a customer record
+    question: Can I change a customer's email or phone number?
+  - id: deleteCustomer
+    intent: Delete a customer and their payment methods
+    question: How do I permanently remove a customer and all their stored cards?
+  phrasing_ops: 5
   slug: csg-customers-api
 - baseURL: https://api.forte.net/v3
   baseurl_source: declared
   description: Payment method tokenization and management
   name: CSG Systems Payment Methods API
+  phrasing_intents:
+  - id: listPaymentMethods
+    intent: List stored payment methods
+    question: Which credit cards and eChecks are saved at my location?
+  - id: createPaymentMethod
+    intent: Tokenize a card or eCheck for reuse
+    question: How do I save a customer's card so I can charge it later?
+  phrasing_ops: 2
   slug: csg-payment-methods-api
 - baseURL: https://api.forte.net/v3
   baseurl_source: declared
   description: Settlement query and reconciliation
   name: CSG Systems Settlements API
+  phrasing_intents:
+  - id: listSettlements
+    intent: List settlements for a location
+    question: How much did my location settle last month?
+  phrasing_ops: 1
   slug: csg-settlements-api
 - baseURL: https://api.forte.net/v3
   baseurl_source: declared
   description: Payment transaction processing (credit card, echeck, scheduled)
   name: CSG Systems Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List transactions at a location
+    question: Which transactions were processed at one of my locations last month?
+  - id: createTransaction
+    intent: Process a payment transaction
+    question: How do I charge a customer's card or echeck through the API?
+  - id: getTransaction
+    intent: Get a transaction's details
+    question: What are the full details of a specific transaction?
+  - id: updateTransaction
+    intent: Void, capture or credit a transaction
+    question: How do I capture an authorization I already took?
+  phrasing_ops: 4
   slug: csg-transactions-api
 artifact_total: 23
 collections:
@@ -209,7 +257,7 @@ description: CSG is a global provider of customer engagement, revenue management
 finops:
 - has_sources: true
   method: generated
-  name: Csg Finops
+  name: CSG Systems Finops
   primary_unit: ''
   service_category: Billing & Revenue Management
   slug: csg-finops
@@ -228,7 +276,7 @@ modified: '2026-05-19'
 name: CSG Systems
 nav: Providers
 network: true
-overview: 'CSG Systems publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Payment Methods API, Settlements API, and 4 more. Tagged areas include Billing, Customer Engagement, Payments, Revenue Management, and Telecommunications.
+overview: 'CSG Systems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Customers API, Payment Methods API, Settlements API, and 4 more. Tagged areas include Billing, Customer Engagement, Payments, Revenue Management, and Telecommunications.
 
 
   The CSG Systems catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -236,13 +284,13 @@ overview: 'CSG Systems publishes 7 API contracts indexed on the [APIs.io](https:
 
   CSG Systems'' developer surface includes authentication, developer portal, documentation, support, changelog, getting-started guide, engineering blog, and 17 more developer resources.'
 plans:
-- name: Csg Plans Pricing
+- name: CSG Systems Plans Pricing
   plan_count: 1
   slug: csg-plans-pricing
 random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Csg Rate Limits
+  name: CSG Systems Rate Limits
   slug: csg-rate-limits
 rules:
 - authorship: unmarked
@@ -270,9 +318,26 @@ rules:
   slug: csg-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 46.0
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.4
+      score: 19.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 64.4
     catalog_earned_first_party: 0.0
     catalog_gap: 50.6
@@ -280,13 +345,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 62.1
+    contract_quality: 69.6
     developer_ergonomics: 71.4
     discoverability: 62.5
-    operational_transparency: 50.0
-  previous_composite: 46.0
+    operational_transparency: 47.6
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     contracts:
@@ -300,8 +365,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -309,15 +374,15 @@ score:
 screenshot: https://apis.io/screenshots/csg/csg-2026-06-20T175316.png
 security:
 - kind: authentication
-  name: Csg Authentication
+  name: CSG Systems Authentication
   slug: csg-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Csg Domain Security
+  name: CSG Systems Domain Security
   slug: csg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Csg Vulnerability Disclosure
+  name: CSG Systems Vulnerability Disclosure
   slug: csg-vulnerability-disclosure
   summary_line: no policy recorded
 slug: csg

@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -63,6 +67,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/porotech/
+- group: commercial
+  href: https://artifacts.apis.io/porotech/terms/porotech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/porotech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/porotech/privacy/porotech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/porotech-privacy-policy.yml
 created: '2026-07-17'
 description: Porotech (Poro Technologies Ltd) is a Cambridge University deep-tech spinout, founded in 2018 by Dr. Tongtong Zhu, Dr. Yingjun Liu, and Professor Rachel Oliver, that develops gallium nitride (GaN) semiconductor materials and MicroLED display technology. Its proprietary PoroGaN porous-InGaN epitaxy enables full-color MicroLED production on 4-to-12-inch wafers using a single material system, and its Dynamic Pixel Tuning (DPT) technology generates any visible color from a single LED chip. Porotech supplies epitaxy, micro displays, and light-engine products for AR/VR/MR applications, and has established mass-production partnerships with Foxconn, PSMC (Powerchip), and GIS. The company is backed by Speedinvest. Porotech is a hardware and semiconductor manufacturer and publishes no public API, SDK, developer portal, or event/streaming surface; this record is maintained for company-level discovery within the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/porotech.png
@@ -72,12 +86,23 @@ name: Porotech
 nav: Providers
 network: true
 overview: Porotech is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Micro-LED, Displays, Semiconductors, and GaN.
-random_paper: 4
+random_paper: 10
 score:
   band: minimal
-  composite: 2.6
+  composite: 4.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 6.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.26
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 4
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -85,7 +110,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 8.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -97,15 +122,16 @@ score:
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 2.6
+  previous_composite: 4.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

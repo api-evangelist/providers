@@ -1,0 +1,210 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.1
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/pageree-com/plans/pageree-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/pageree-com-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/pageree-com/llms/pageree-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/pageree-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/pageree-com/well-known/pageree-com-mcp-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pageree-com-mcp-security.txt
+- group: auth
+  href: https://artifacts.apis.io/pageree-com/well-known/pageree-com-api-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pageree-com-api-security.txt
+- group: agent
+  href: https://artifacts.apis.io/pageree-com/well-known/pageree-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/pageree-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/pageree-com/hosts/pageree-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/pageree-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/pageree-com/vendors/pageree-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/pageree-com-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://pageree.com/press/
+- group: start
+  title: ''
+  type: SignUp
+  url: https://console.pageree.com/signup
+- group: auth
+  href: https://artifacts.apis.io/pageree-com/security/pageree-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/pageree-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://pageree.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pageree.com/docs/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://pageree.com/pricing/
+- group: operate
+  title: ''
+  type: Support
+  url: https://pageree.com/support/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://pageree.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://pageree.com/terms
+coverage:
+  checked: '2026-11-20'
+  detail: Documentation pages are rendered HTML with no machine‑readable spec available.
+  evidence:
+  - status: 200
+    url: https://pageree.com/docs/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-20'
+description: Pageree provides an AI‑powered landing page builder that integrates with ChatGPT, Claude, Cursor and Codex. Users can request AI assistants to create, publish, and optimise landing pages, personal pages, listings and product launch pages. The service offers a free tier for up to three pages and paid plans with premium images, form submissions and analytics. It includes submission‑rule filters, webhook lead delivery, and supports custom domains. Pageree aims to simplify web presence creation for businesses and individuals without coding.
+image: https://pageree.com/images/og/pageree-loop.png
+layout: provider
+modified: '2026-11-20'
+name: Pageree
+nav: Providers
+network: true
+overview: 'Pageree is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include AI landing page builder, Lead Capture, First‑party analytics, ChatGPT integration, and No‑code publishing.
+
+
+  Pageree''s developer surface includes signup flow, documentation, pricing, support, and 12 more developer resources.'
+plans:
+- name: Pageree Plans Pricing
+  plan_count: 5
+  slug: pageree-com-plans-pricing
+random_paper: 1
+score:
+  band: emerging
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 23.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.9
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 14.3
+    discoverability: 67.9
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.9
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Pageree Domain Security
+  slug: pageree-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: pageree-com
+tags:
+- AI landing page builder
+- Lead Capture
+- First‑party analytics
+- ChatGPT integration
+- No‑code publishing
+- Software-as-a-Service
+website: https://pageree.com/
+---

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Thefork Agentic Access
+  name: TheFork Agentic Access
   operation_count: 29
   slug: thefork-agentic-access
   summary_line: 29 operations · 14 acting · 1 human-in-the-loop
@@ -218,23 +222,43 @@ common:
   title: ''
   type: APIReference
   url: https://docs.thefork.io/B2B-API/API%20specifications/get-v-1-customers
+- group: commercial
+  href: https://artifacts.apis.io/thefork/terms/thefork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thefork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thefork/eligibility/thefork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thefork-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/thefork/ai-preferences/thefork-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/thefork-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/thefork/data-license/thefork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/thefork-data-license.yml
 created: '2026-06-02'
 description: TheFork is a leading European restaurant reservations marketplace, part of Tripadvisor, connecting diners with tens of thousands of restaurants across Europe and beyond. Through its developers portal, TheFork exposes a public REST API surface for restaurants, point-of-sale systems, and third-party partners to integrate with TheFork Management platform. The API enables partners to build custom booking flows, create and manage reservations with full detail such as meal date, party size, and customer data, surface preset menus and curated dining experiences, and access personalized guest data including allergies, dietary restrictions, and seating preferences. Offerings include a B2B API for restaurants and a POS API for point-of-sale providers.
 examples:
 - key_count: 2
-  name: Thefork B2B Create Reservation Example
+  name: TheFork B2B Create Reservation Example
   slug: thefork-b2b-create-reservation-example
 - key_count: 2
-  name: Thefork B2B Find Customer By Phone Example
+  name: TheFork B2B Find Customer By Phone Example
   slug: thefork-b2b-find-customer-by-phone-example
 - key_count: 2
-  name: Thefork B2B Get Reservation Example
+  name: TheFork B2B Get Reservation Example
   slug: thefork-b2b-get-reservation-example
 - key_count: 2
-  name: Thefork B2B Get Review Example
+  name: TheFork B2B Get Review Example
   slug: thefork-b2b-get-review-example
 - key_count: 2
-  name: Thefork Pos Create Order Example
+  name: TheFork Pos Create Order Example
   slug: thefork-pos-create-order-example
 features:
 - description: Build a custom booking flow with real-time availability, offers, and preset menus, then create reservations directly against a restaurant.
@@ -254,7 +278,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Thefork Finops
+  name: TheFork Finops
   primary_unit: ''
   service_category: Restaurant Reservations
   slug: thefork-finops
@@ -316,10 +340,10 @@ json_schemas:
   property_count: 2
   slug: thefork-pos-table
 json_structures:
-- name: Thefork B2B Reservation Structure
+- name: TheFork B2B Reservation Structure
   property_count: 9
   slug: thefork-b2b-reservation-structure
-- name: Thefork Pos Order Structure
+- name: TheFork Pos Order Structure
   property_count: 9
   slug: thefork-pos-order-structure
 jsonld:
@@ -340,21 +364,21 @@ modified: '2026-06-03'
 name: TheFork
 nav: Providers
 network: true
-overview: 'TheFork publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Orders API, Reservations API, and 7 more. Tagged areas include Restaurant, Reservations, Booking, Dining, and Point-of-Sale.
+overview: 'TheFork publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Customers API, Orders API, Reservations API, and 7 more. Tagged areas include Restaurant, Reservations, Booking, Dining, and Point-of-Sale.
 
 
   The TheFork catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  TheFork''s developer surface includes authentication, documentation, developer portal, getting-started guide, signup flow, engineering blog, API reference, and 13 more developer resources.'
+  TheFork''s developer surface includes authentication, documentation, developer portal, getting-started guide, signup flow, engineering blog, API reference, and 17 more developer resources.'
 plans:
-- name: Thefork Plans Pricing
+- name: TheFork Plans Pricing
   plan_count: 1
   slug: thefork-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 2
-  name: Thefork Rate Limits
+  name: TheFork Rate Limits
   slug: thefork-rate-limits
 rules:
 - authorship: generated
@@ -380,15 +404,32 @@ rules:
     warn: 6
   slug: thefork-rules
 scopes:
-- name: Thefork Scopes
+- name: TheFork Scopes
   scope_count: 0
   slug: thefork-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.5
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.13
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 71.8
     catalog_earned_first_party: 0.0
     catalog_gap: 43.3
@@ -396,13 +437,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 23.5
-    contract_quality: 41.6
+    contract_quality: 43.1
     developer_ergonomics: 53.6
     discoverability: 71.4
-    operational_transparency: 15.8
-  previous_composite: 40.5
+    operational_transparency: 16.7
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     contracts:
@@ -415,9 +456,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -425,11 +466,11 @@ score:
 screenshot: https://apis.io/screenshots/thefork/thefork-2026-06-20T195245.png
 security:
 - kind: authentication
-  name: Thefork Authentication
+  name: TheFork Authentication
   slug: thefork-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Thefork Domain Security
+  name: TheFork Domain Security
   slug: thefork-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: thefork

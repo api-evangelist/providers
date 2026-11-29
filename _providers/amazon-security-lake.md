@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 24
   human_in_the_loop: 0
   name: Amazon Security Lake Agentic Access
-  operation_count: 13
+  operation_count: 35
   slug: amazon-security-lake-agentic-access
-  summary_line: 13 operations · 8 acting
+  summary_line: 35 operations · 24 acting
 api_count: 5
 apis:
 - baseURL: https://securitylake.{region}.amazonaws.com
@@ -98,7 +102,7 @@ arazzos:
 - description: Find a subscriber by name, confirm it, and update its name and description.
   name: Amazon Security Lake Rename Subscriber
   slug: amazon-security-lake-rename-subscriber-workflow
-artifact_total: 51
+artifact_total: 64
 collections:
 - collection_type: postman
   name: Amazon Security Lake API
@@ -116,6 +120,98 @@ collections:
   name: Amazon Security Lake API
   slug: open-amazon-security-lake
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/rules/amazon-security-lake-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-security-lake-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/rules/amazon-security-lake-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-security-lake-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/rules/amazon-security-lake-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-security-lake-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/vocabulary/amazon-security-lake-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-security-lake-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/data-model/amazon-security-lake-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-security-lake-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/conventions/amazon-security-lake-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-security-lake-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/errors/amazon-security-lake-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-security-lake-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-security-lake/conformance/amazon-security-lake-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-security-lake-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-security-lake/llms/amazon-security-lake-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-security-lake-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-security-lake/well-known/amazon-security-lake-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-security-lake-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-security-lake/well-known/amazon-security-lake-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-security-lake-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-security-lake/well-known/amazon-security-lake-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-security-lake-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-security-lake/hosts/amazon-security-lake-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-security-lake-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-security-lake/vendors/amazon-security-lake-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-security-lake-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-security-lake/packages/amazon-security-lake-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-security-lake-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-security-lake/packages/amazon-security-lake-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-security-lake-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-security-lake/plans/amazon-security-lake-plans-pricing.yml
   title: ''
@@ -316,6 +412,26 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-security-lake-subscriber-example.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-security-lake/terms/amazon-security-lake-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-security-lake-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-security-lake/privacy/amazon-security-lake-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-security-lake-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-security-lake/compliance/amazon-security-lake-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-security-lake-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-security-lake/data-license/amazon-security-lake-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-security-lake-data-license.yml
 created: '2026-03-16'
 description: Amazon Security Lake is a service that automatically centralizes an organization's security data from cloud, on-premises, and custom sources into a purpose-built data lake stored in your own Amazon S3. It manages the data lifecycle to help you optimize storage and supports OCSF (Open Cybersecurity Schema Framework) for normalized security data analysis.
 examples:
@@ -355,15 +471,51 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-security-lake.png
 json_schemas:
+- name: CreateSubscriberNotificationRequest
+  property_count: 2
+  slug: amazon-security-lake-create-subscriber-notification-request
+- name: CreateSubscriberNotificationResponse
+  property_count: 1
+  slug: amazon-security-lake-create-subscriber-notification-response
 - name: DataLake
   property_count: 6
   slug: amazon-security-lake-data-lake
+- name: DeleteSubscriberNotificationRequest
+  property_count: 1
+  slug: amazon-security-lake-delete-subscriber-notification-request
+- name: DeleteSubscriberNotificationResponse
+  property_count: 0
+  slug: amazon-security-lake-delete-subscriber-notification-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-security-lake-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-security-lake-list-tags-for-resource-response
 - name: LogSource
   property_count: 3
   slug: amazon-security-lake-log-source
 - name: Subscriber
   property_count: 9
   slug: amazon-security-lake-subscriber
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-security-lake-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-security-lake-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-security-lake-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-security-lake-untag-resource-response
+- name: UpdateSubscriberNotificationRequest
+  property_count: 2
+  slug: amazon-security-lake-update-subscriber-notification-request
+- name: UpdateSubscriberNotificationResponse
+  property_count: 1
+  slug: amazon-security-lake-update-subscriber-notification-response
 json_structures:
 - name: Amazon Security Lake Data Lake Structure
   property_count: 6
@@ -380,22 +532,22 @@ jsonld:
   property_count: 18
   slug: amazon-security-lake-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Amazon Security Lake
 nav: Providers
 network: true
 overview: 'Amazon Security Lake is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Data Lakes API, Log Sources API, Subscribers API, and 2 more. Tagged areas include Amazon Web Services, Data Lake, Security, SIEM, and Threat Detection.
 
 
-  The Amazon Security Lake catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Security Lake catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Security Lake''s developer surface includes authentication, developer portal, getting-started guide, documentation, API reference, developer console, signup flow, and 37 more developer resources.'
+  Amazon Security Lake''s developer surface includes signup flow, authentication, developer portal, getting-started guide, documentation, API reference, developer console, and 60 more developer resources.'
 plans:
 - name: Amazon Security Lake Plans Pricing
   plan_count: 4
   slug: amazon-security-lake-plans-pricing
-random_paper: 21
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Amazon Security Lake Rate Limits
@@ -413,6 +565,18 @@ rules:
     warn: 3
   slug: amazon-security-lake-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Security Lake API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-security-lake-rules
+- authorship: generated
   effective_rule_count: 68
   extends:
   - spectral:oas
@@ -426,38 +590,57 @@ rules:
   slug: amazon-security-lake-spectral-rules
 score:
   band: exemplar
-  composite: 72.4
+  composite: 76.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 70.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.52
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 42
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 100.0
-    contract_governance: 27.3
-    contract_quality: 68.7
-    developer_ergonomics: 65.5
-    discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 70.3
+    access_clarity: 95.7
+    contract_governance: 31.8
+    contract_quality: 76.3
+    developer_ergonomics: 72.6
+    discoverability: 91.1
+    operational_transparency: 35.7
+  previous_composite: 76.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 1
-  name: Mysql Agentic Access
+  name: MySQL Agentic Access
   operation_count: 4
   slug: mysql-agentic-access
   summary_line: 4 operations · 2 acting · 1 human-in-the-loop
@@ -64,6 +68,20 @@ apis:
   baseurl_source: spec_template
   description: MRS authentication endpoints (SCRAM and OAuth2).
   name: MySQL Authentication API
+  phrasing_intents:
+  - id: mrsLogin
+    intent: Log in to MySQL REST Service with SCRAM
+    question: How do I authenticate against MySQL REST Service using SCRAM?
+  - id: oauthLogin
+    intent: Start an OAuth2 login flow
+    question: How do I log in to MySQL REST Service with my Google or Facebook account?
+  - id: mrsLogout
+    intent: Log out of MySQL REST Service
+    question: How do I end my current session on MySQL REST Service?
+  - id: mrsAuthStatus
+    intent: Check my current authentication session
+    question: Is my session on MySQL REST Service still valid?
+  phrasing_ops: 4
   slug: mysql-authentication-api
 artifact_total: 13
 collections:
@@ -149,7 +167,7 @@ description: MySQL is the world's most popular open-source relational database m
 finops:
 - has_sources: false
   method: generated
-  name: Mysql Finops
+  name: MySQL Finops
   primary_unit: request
   service_category: API
   slug: mysql-finops
@@ -160,7 +178,7 @@ modified: '2026-09-16'
 name: MySQL
 nav: Providers
 network: true
-overview: 'MySQL publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, and 3 more. Tagged areas include Database, Open Source, RDBMS, Relational Database, and SQL.
+overview: 'MySQL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Authentication API, and 3 more. Tagged areas include Database, Open Source, RDBMS, Relational Database, and SQL.
 
 
   The MySQL catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -168,13 +186,13 @@ overview: 'MySQL publishes 4 API contracts indexed on the [APIs.io](https://apis
 
   MySQL''s developer surface includes authentication, getting-started guide, documentation, engineering blog, Stack Overflow tag, and 11 more developer resources.'
 plans:
-- name: Mysql Plans Pricing
+- name: MySQL Plans Pricing
   plan_count: 3
   slug: mysql-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: Mysql Rate Limits
+  name: MySQL Rate Limits
   slug: mysql-rate-limits
 rules:
 - authorship: generated
@@ -191,9 +209,26 @@ rules:
   slug: mysql-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.08
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -201,13 +236,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 36.1
-    developer_ergonomics: 38.1
-    discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 31.8
+    contract_quality: 41.3
+    developer_ergonomics: 40.5
+    discoverability: 57.1
+    operational_transparency: 11.9
+  previous_composite: 31.1
   provenance:
     agentic_access: derived
     contracts:
@@ -220,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -230,11 +265,11 @@ score:
 screenshot: https://apis.io/screenshots/mysql/mysql-2026-06-20T185918.png
 security:
 - kind: authentication
-  name: Mysql Authentication
+  name: MySQL Authentication
   slug: mysql-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Mysql Domain Security
+  name: MySQL Domain Security
   slug: mysql-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mysql

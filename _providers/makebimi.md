@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Single unauthenticated endpoint that validates a remotely hosted SVG for BIMI suitability (SVG Tiny P/S). Described by the provider's own llms.txt as "the unauthenticated SVG validation endpoint", con
@@ -100,6 +104,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://veribimi.com/privacy
+- group: other
+  href: https://artifacts.apis.io/makebimi/privacy/makebimi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/makebimi-privacy-policy.yml
 created: '2026-08-21'
 description: makeBIMI is a free web tool for preparing and validating brand logos for BIMI (Brand Indicators for Message Identification). It converts supported image inputs to SVG Tiny P/S, checks SVG suitability, audits a domain's DMARC configuration, and suggests a BIMI DNS TXT record. It does not issue certificates and does not guarantee mailbox-provider logo display. The public API is a single unauthenticated endpoint, GET /api/validate, for validating a remotely hosted SVG in an automated workflow. Operated alongside veriBIMI, an independent BIMI certificate-brokerage and implementation-support service, and DMARCSwiss, a Swiss-hosted DMARC monitoring service.
 layout: provider
@@ -110,39 +119,51 @@ network: true
 overview: 'makeBIMI is listed with 1 API on the [APIs.io](https://apis.io/) network: SVG Validation API. Tagged areas include BIMI, DMARC, Email Authentication, SVG, and brand indicators.
 
 
-  makeBIMI''s developer surface includes pricing, documentation, support, and 9 more developer resources.'
+  makeBIMI''s developer surface includes pricing, documentation, support, and 10 more developer resources.'
 plans:
-- name: Makebimi Plans Pricing
+- name: makeBIMI Plans Pricing
   plan_count: 1
   slug: makebimi-plans-pricing
-random_paper: 15
+random_paper: 25
 score:
   band: emerging
-  composite: 23.7
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 25.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.79
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 38.0
     catalog_earned_first_party: 8.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 14.3
-    discoverability: 60.7
-    operational_transparency: 10.5
-  previous_composite: 23.0
+    discoverability: 67.9
+    operational_transparency: 9.5
+  previous_composite: 25.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,11 +172,11 @@ score:
 screenshot: https://apis.io/screenshots/makebimi/makebimi-2026-09-02T150427.png
 security:
 - kind: domain-security
-  name: Makebimi Domain Security
+  name: makeBIMI Domain Security
   slug: makebimi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Makebimi Vulnerability Disclosure
+  name: makeBIMI Vulnerability Disclosure
   slug: makebimi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: makebimi

@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The core Bloomberg API providing real-time market data, reference data, historical data, and intraday tick data. SDKs available for C++, Java, Python, C#/.NET, and Perl. Connects to Bloomberg Terminal
@@ -52,8 +56,47 @@ apis:
 - description: High-performance server-side API for enterprise programmatic access to Bloomberg data without a Terminal session. Enables integration into trading, risk, and analytics systems.
   name: Bloomberg Server API (SAPI)
   slug: server-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-enterprise/well-known/bloomberg-enterprise-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-enterprise-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-enterprise/well-known/bloomberg-enterprise-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-enterprise-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-enterprise/well-known/bloomberg-enterprise-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-enterprise-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-enterprise/hosts/bloomberg-enterprise-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-enterprise-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-enterprise/vendors/bloomberg-enterprise-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-enterprise-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-enterprise/packages/bloomberg-enterprise-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-enterprise-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-enterprise/security/bloomberg-enterprise-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-enterprise-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-enterprise/plans/bloomberg-enterprise-plans-pricing.yml
   title: ''
@@ -98,6 +141,14 @@ common:
   title: ''
   type: Portal
   url: https://www.bloomberg.com/professional/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.bloomberg.com/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://bloomberg.github.io/blpapi-docs/
 - group: docs
   title: ''
   type: Documentation
@@ -118,8 +169,28 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-enterprise/terms/bloomberg-enterprise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-enterprise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-enterprise/eligibility/bloomberg-enterprise-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-enterprise-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-enterprise/ai-preferences/bloomberg-enterprise-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-enterprise-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-enterprise/data-license/bloomberg-enterprise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-enterprise-data-license.yml
 created: '2024-01-01'
-description: Bloomberg Enterprise provides enterprise-grade financial data distribution, analytics, and connectivity solutions for large institutions. It includes B-PIPE for managed data feeds, the Server API for programmatic data access, and Bloomberg Data License for bulk data delivery across trading, risk, compliance, and operations workflows.
+description: Bloomberg Enterprise (Bloomberg L.P.'s Enterprise Data business) provides enterprise-grade financial data distribution, analytics, and connectivity solutions for large institutions. It includes B-PIPE for managed data feeds, the Server API for programmatic data access, and Bloomberg Data License for bulk data delivery across trading, risk, compliance, and operations workflows.
 features:
 - description: Distribute real-time market data across enterprise systems using B-PIPE and BLPAPI.
   name: Real-Time Data Distribution
@@ -148,43 +219,55 @@ network: true
 overview: 'Bloomberg Enterprise is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise Data, Financial Data, B-PIPE, Data Distribution, and Market Data.
 
 
-  Bloomberg Enterprise''s developer surface includes developer portal, documentation, support, and 12 more developer resources.'
+  Bloomberg Enterprise''s developer surface includes developer portal, API reference, documentation, support, and 25 more developer resources.'
 plans:
 - name: Bloomberg Enterprise Plans Pricing
   plan_count: 3
   slug: bloomberg-enterprise-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Bloomberg Enterprise Rate Limits
   slug: bloomberg-enterprise-rate-limits
 score:
   band: emerging
-  composite: 19.3
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 24.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.87
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 15
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.1
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 19.3
+    developer_ergonomics: 38.1
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 22.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,6 +279,10 @@ security:
   name: Bloomberg Enterprise Domain Security
   slug: bloomberg-enterprise-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Enterprise Vulnerability Disclosure
+  slug: bloomberg-enterprise-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-enterprise
 tags:
 - Enterprise Data
@@ -204,6 +291,7 @@ tags:
 - Data Distribution
 - Market Data
 - Bloomberg
+- SDK
 use_cases:
 - description: Feed real-time Bloomberg data into order management and execution systems.
   name: Trading Systems Integration

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.9
-  scored_at: '2026-11-06'
+  score: 40.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Companycam Agentic Access
+  name: CompanyCam Agentic Access
   operation_count: 62
   slug: companycam-agentic-access
   summary_line: 62 operations · 32 acting
@@ -55,51 +59,197 @@ apis:
   baseurl_source: declared
   description: The Checklists API from CompanyCam — 1 operation(s) for checklists.
   name: CompanyCam Checklists API
+  phrasing_intents:
+  - id: listChecklists
+    intent: List inspection checklists
+    question: What checklists are available for site inspections?
+  phrasing_ops: 1
   slug: companycam-checklists-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Company API from CompanyCam — 1 operation(s) for company.
   name: CompanyCam Company API
+  phrasing_intents:
+  - id: getCurrentCompany
+    intent: Get my company's details
+    question: What company details does the API return for my account?
+  phrasing_ops: 1
   slug: companycam-company-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Groups API from CompanyCam — 2 operation(s) for groups.
   name: CompanyCam Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List groups
+    question: Which groups have been created in CompanyCam?
+  - id: createGroup
+    intent: Create a group
+    question: How do I create a new group?
+  - id: getGroup
+    intent: Retrieve a group
+    question: What are the details of a group?
+  - id: updateGroup
+    intent: Update a group
+    question: How do I rename or change a group?
+  - id: deleteGroup
+    intent: Delete a group
+    question: How do I delete a group?
+  phrasing_ops: 5
   slug: companycam-groups-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Photos API from CompanyCam — 5 operation(s) for photos.
   name: CompanyCam Photos API
+  phrasing_intents:
+  - id: listPhotos
+    intent: List photos taken on site
+    question: Which photos were taken on a project between two dates?
+  - id: getPhoto
+    intent: Get a photo
+    question: How do I fetch one photo by its ID?
+  - id: updatePhoto
+    intent: Update a photo
+    question: Can I change the details of an existing photo?
+  - id: deletePhoto
+    intent: Delete a photo
+    question: How do I delete a photo from a project?
+  - id: listPhotoTags
+    intent: List tags on a photo
+    question: Which tags are attached to a particular photo?
+  - id: createPhotoTags
+    intent: Add tags to a photo
+    question: How do I tag a photo with new labels?
+  - id: listPhotoComments
+    intent: List comments on a photo
+    question: Who has commented on a photo and what did they say?
+  - id: createPhotoComment
+    intent: Comment on a photo
+    question: How do I leave a comment on a photo?
+  phrasing_ops: 9
   slug: companycam-photos-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Projects API from CompanyCam — 17 operation(s) for projects.
   name: CompanyCam Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List construction projects
+    question: Which construction projects do we have in CompanyCam?
+  - id: createProject
+    intent: Create a construction project
+    question: How do I create a new construction project?
+  - id: getProject
+    intent: Retrieve a construction project
+    question: What are the details of one construction project?
+  - id: updateProject
+    intent: Update a construction project
+    question: How do I change the address or geofence of an existing project?
+  - id: deleteProject
+    intent: Delete a construction project
+    question: How do I permanently delete a construction project?
+  - id: archiveProject
+    intent: Archive a construction project
+    question: How do I archive a project instead of deleting it?
+  - id: restoreProject
+    intent: Restore an archived construction project
+    question: How do I bring back an archived project?
+  - id: listProjectPhotos
+    intent: List photos taken at a project
+    question: Which photos have been taken at a construction site?
+  phrasing_ops: 27
   slug: companycam-projects-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Tags API from CompanyCam — 2 operation(s) for tags.
   name: CompanyCam Tags API
+  phrasing_intents:
+  - id: listTags
+    intent: List all tags
+    question: What tags have been created in CompanyCam?
+  - id: createTag
+    intent: Create a tag
+    question: How do I add a new tag for organizing photos?
+  - id: getTag
+    intent: Retrieve a tag
+    question: What is the name and ID of a specific tag?
+  - id: updateTag
+    intent: Update a tag
+    question: Can I rename an existing tag?
+  - id: deleteTag
+    intent: Delete a tag
+    question: How do I remove a tag I no longer use?
+  phrasing_ops: 5
   slug: companycam-tags-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Templates API from CompanyCam — 1 operation(s) for templates.
   name: CompanyCam Templates API
+  phrasing_intents:
+  - id: listChecklistTemplates
+    intent: List checklist templates
+    question: What checklist templates are available for creating new checklists?
+  phrasing_ops: 1
   slug: companycam-templates-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Users API from CompanyCam — 3 operation(s) for users.
   name: CompanyCam Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the signed-in user
+    question: Who am I logged in as?
+  - id: listUsers
+    intent: List all users
+    question: Which users exist in the account?
+  - id: createUser
+    intent: Create a user
+    question: How do I add a new user to the account?
+  - id: getUser
+    intent: Get a user
+    question: What are the details of one user?
+  - id: updateUser
+    intent: Update a user
+    question: How do I change a user's email or phone number?
+  - id: deleteUser
+    intent: Delete a user
+    question: How do I remove a user from the account?
+  phrasing_ops: 6
   slug: companycam-users-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Videos API from CompanyCam — 2 operation(s) for videos.
   name: CompanyCam Videos API
+  phrasing_intents:
+  - id: listVideos
+    intent: List videos captured on site
+    question: Which videos were captured on a construction site?
+  - id: getVideo
+    intent: Get a video's playback URL
+    question: How do I get the playback URL for a video?
+  phrasing_ops: 2
   slug: companycam-videos-api
 - baseURL: https://api.companycam.com/v2
   baseurl_source: declared
   description: The Webhooks API from CompanyCam — 2 operation(s) for webhooks.
   name: CompanyCam Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I send CompanyCam events to my own endpoint?
+  - id: getWebhook
+    intent: Retrieve a webhook
+    question: What URL and scopes does a particular webhook have?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop events being sent to an endpoint I no longer use?
+  phrasing_ops: 5
   slug: companycam-webhooks-api
 artifact_total: 34
 asyncapis:
@@ -326,12 +476,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/companycam-openapi-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/companycam/terms/companycam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/companycam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/companycam/privacy/companycam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/companycam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/companycam/eligibility/companycam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/companycam-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/companycam/ai-preferences/companycam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/companycam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/companycam/data-license/companycam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/companycam-data-license.yml
 created: '2026-07-17'
 description: CompanyCam is a photo-based job-site documentation platform for contractors and the trades — roofing, restoration, solar, home services and construction. Its mobile apps capture location- and time-stamped photos and videos that sync to a shared, project-organized workspace so crews, offices and clients stay aligned. The CompanyCam Core API (v2) is a REST API over projects, photos, videos, users, groups, tags, comments, documents, checklists and webhooks, secured with Bearer access tokens or OAuth 2.0 (authorization-code with PKCE and refresh tokens). It publishes an official OpenAPI 3.0 description, a Postman collection, granular per-resource OAuth scopes advertised via RFC 8414 metadata, HMAC-signed webhooks, and per-method rate limits. CompanyCam is backed by Insight Partners.
 finops:
 - has_sources: true
   method: derived
-  name: Companycam Finops
+  name: CompanyCam Finops
   primary_unit: subscription
   service_category: ''
   slug: companycam-finops
@@ -342,21 +517,21 @@ modified: '2026-07-18'
 name: CompanyCam
 nav: Providers
 network: true
-overview: 'CompanyCam publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checklists API, Company API, Groups API, and 7 more. Tagged areas include Company, Construction, Photos, Field Service Management, and Project Management.
+overview: 'CompanyCam publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Checklists API, Company API, Groups API, and 7 more. Tagged areas include Company, Construction, Photos, Field Service Management, and Project Management.
 
 
   The CompanyCam catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CompanyCam''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 33 more developer resources.'
+  CompanyCam''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 38 more developer resources.'
 plans:
-- name: Companycam Plans Pricing
+- name: CompanyCam Plans Pricing
   plan_count: 4
   slug: companycam-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 4
-  name: Companycam Rate Limits
+  name: CompanyCam Rate Limits
   slug: companycam-rate-limits
 rules:
 - authorship: generated
@@ -372,29 +547,46 @@ rules:
     warn: 4
   slug: companycam-rules
 scopes:
-- name: Companycam Scopes
+- name: CompanyCam Scopes
   scope_count: 54
   slug: companycam-scopes
   summary_line: 54 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 71.3
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.32
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.2
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 31.8
     contract_quality: 63.4
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 84.2
-  previous_composite: 65.1
+    operational_transparency: 78.6
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -411,24 +603,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/companycam/companycam-2026-07-25T210145.png
 security:
 - kind: authentication
-  name: Companycam Authentication
+  name: CompanyCam Authentication
   slug: companycam-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Companycam Domain Security
+  name: CompanyCam Domain Security
   slug: companycam-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Companycam Vulnerability Disclosure
+  name: CompanyCam Vulnerability Disclosure
   slug: companycam-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

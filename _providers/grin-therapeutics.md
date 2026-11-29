@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the GRIN Therapeutics website at grintherapeutics.com: the route index of the site''s content management system, catalogued as one site surface rather than as'
@@ -164,6 +168,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/grin-therapeutics/privacy/grin-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grin-therapeutics-privacy-policy.yml
 created: '2026-08-04'
 description: GRIN Therapeutics, Inc. is a clinical-stage biotechnology company dedicated to the research and development of precision therapeutics for pediatric neurodevelopmental disorders caused by NMDA receptor dysfunction. It is an affiliate of Neurvati Neurosciences, a Blackstone Life Sciences portfolio company, and traces its founding to Dr. Pierandrea Muglia's attendance at the 2019 CFERV Conference on GRIN Variants at Emory University. Its lead investigational asset is radiprodil, an orally bioavailable selective negative allosteric modulator of the GluN2B subunit of the NMDA receptor, designed to fine-tune dysregulated receptor activity rather than fully block the channel. Radiprodil is in development for GRIN-related neurodevelopmental disorder (GRIN-NDD) arising from gain-of-function variants in GRIN1, GRIN2A, GRIN2B and GRIN2D, and for tuberous sclerosis complex (TSC) and focal cortical dysplasia (FCD) type II. The clinical programme comprises the completed Phase 1b/2a Honeycomb
   trial, the enrolling global Phase 3 Beeline registrational trial, the Phase 1b/2a Astroscape trial in TSC and FCD type II, and a GRIN-NDD natural history study; radiprodil carries FDA Breakthrough Therapy, Orphan Drug and Rare Pediatric Disease designations and EMA PRIME and Orphan Drug designations. In May 2025 GRIN Therapeutics entered an exclusive collaboration with Angelini Pharma to develop and commercialise radiprodil outside North America. GRIN Therapeutics runs no developer program and publishes no product API, no developer portal and no API documentation; the only machine-readable surface reachable without credentials is the WordPress REST content API behind grintherapeutics.com, catalogued here.
@@ -176,27 +185,38 @@ network: true
 overview: 'GRIN Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Neuroscience, and Rare Disease.
 
 
-  GRIN Therapeutics'' developer surface includes product news, support, authentication, and 24 more developer resources.'
-random_paper: 22
+  GRIN Therapeutics'' developer surface includes product news, support, authentication, and 25 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 13.7
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    base: 14.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.53
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 23.2
-    discoverability: 58.0
+    developer_ergonomics: 28.0
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 14.7
+  previous_composite: 14.5
   provenance:
     conformance: derived
     skills: derived
@@ -205,9 +225,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -216,11 +236,11 @@ score:
 screenshot: https://apis.io/screenshots/grin-therapeutics/grin-therapeutics-2026-08-07T165843.png
 security:
 - kind: authentication
-  name: Grin Therapeutics Authentication
+  name: GRIN Therapeutics Authentication
   slug: grin-therapeutics-authentication
   summary_line: none/http · 3 schemes
 - kind: domain-security
-  name: Grin Therapeutics Domain Security
+  name: GRIN Therapeutics Domain Security
   slug: grin-therapeutics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -243,6 +263,6 @@ tags:
 - Pediatrics
 - Epilepsy
 - Life Sciences
-- content-api
+- Content API
 website: https://grintherapeutics.com/
 ---

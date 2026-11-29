@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,21 +42,22 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 166
+- acting_count: 170
   human_in_the_loop: 4
   name: Armor Agentic Access
-  operation_count: 426
+  operation_count: 444
   slug: armor-agentic-access
-  summary_line: 426 operations · 166 acting · 4 human-in-the-loop
+  summary_line: 444 operations · 170 acting · 4 human-in-the-loop
 api_count: 17
 apis:
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://api.logs.armor.com
+  baseurl_source: contract
   description: Operations for managing ACLs (deprecated)
   name: Armor Access Control Lists API
   slug: armor-access-control-lists-api
@@ -82,18 +86,18 @@ apis:
   description: The Advanced Backup API from Armor — 38 operation(s) for advanced backup.
   name: Armor Advanced Backup API
   slug: armor-advanced-backup-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Threat intelligence data for security entities
   name: Armor AIP - Entity Intelligence API
   slug: armor-aip-entity-intelligence-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: AI-processed incident data and analytics
   name: Armor AIP - Incident Data API
   slug: armor-aip-incident-data-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: Assessment account management
   name: Armor Assessments API
   slug: armor-assessments-api
@@ -112,68 +116,68 @@ apis:
   description: Connector management operations
   name: Armor Connector API
   slug: armor-connector-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: Cloud Security Posture Management cloud connectors
   name: Armor CSPM Connector API
   slug: armor-cspm-connector-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM control remediation information
   name: Armor CSPM Control Remediation API
   slug: armor-cspm-control-remediation-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM policy management
   name: Armor CSPM Policies API
   slug: armor-cspm-policies-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM policy controls management
   name: Armor CSPM Policy Controls API
   slug: armor-cspm-policy-controls-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM report operations
   name: Armor CSPM Report API
   slug: armor-cspm-report-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM report configuration management
   name: Armor CSPM Report Configuration API
   slug: armor-cspm-report-configuration-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM resource management
   name: Armor CSPM Resources API
   slug: armor-cspm-resources-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM cloud connector summary
   name: Armor CSPM Summary API
   slug: armor-cspm-summary-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: CSPM cloud connector usage
   name: Armor CSPM Usage API
   slug: armor-cspm-usage-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Investigation package and live response operations
   name: Armor Defender - Investigation API
   slug: armor-defender-investigation-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Execute and manage actions on Microsoft Defender machines
   name: Armor Defender - Machine Actions API
   slug: armor-defender-machine-actions-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Microsoft Defender machine/device management
   name: Armor Defender - Machines API
   slug: armor-defender-machines-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Operations for retrieving and managing detection rules
   name: Armor Detection Rules API
   slug: armor-detection-rules-api
@@ -192,13 +196,13 @@ apis:
   description: The event-type resource enables an API user to maintain the event types.
   name: Armor Events API
   slug: armor-events-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://api.logs.armor.com
+  baseurl_source: contract
   description: Operations for managing flow sources
   name: Armor Flow Sources API
   slug: armor-flow-sources-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Service health and monitoring endpoints
   name: Armor Health API
   slug: armor-health-api
@@ -217,23 +221,23 @@ apis:
   description: The Infrastructure API from Armor — 35 operation(s) for infrastructure.
   name: Armor Infrastructure API
   slug: armor-infrastructure-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Security incident management
   name: Armor JSM - Incidents API
   slug: armor-jsm-incidents-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Metrics aggregation and reporting
   name: Armor JSM - Metrics API
   slug: armor-jsm-metrics-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: JSM organization management
   name: Armor JSM - Organizations API
   slug: armor-jsm-organizations-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Service request management
   name: Armor JSM - Service Requests API
   slug: armor-jsm-service-requests-api
@@ -242,18 +246,18 @@ apis:
   description: The Keys API from Armor — 2 operation(s) for keys.
   name: Armor Keys API
   slug: armor-keys-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://api.logs.armor.com
+  baseurl_source: contract
   description: Operations for managing log endpoints
   name: Armor Log Endpoints API
   slug: armor-log-endpoints-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://api.logs.armor.com
+  baseurl_source: contract
   description: Operations for managing log groups
   name: Armor Log Groups API
   slug: armor-log-groups-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://api.logs.armor.com
+  baseurl_source: contract
   description: Operations for managing log sources
   name: Armor Log Sources API
   slug: armor-log-sources-api
@@ -262,8 +266,8 @@ apis:
   description: Malware configuration APIs. These APIs are only available for specific partners.
   name: Armor Malware Configuration API
   slug: armor-malware-configuration-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://api.logs.armor.com
+  baseurl_source: contract
   description: Meta resources and utility operations
   name: Armor Meta API
   slug: armor-meta-api
@@ -287,8 +291,8 @@ apis:
   description: Registry management operations
   name: Armor Registry API
   slug: armor-registry-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Monthly Security Report file management and retrieval
   name: Armor Reports - MSR API
   slug: armor-reports-msr-api
@@ -347,18 +351,18 @@ apis:
   description: Tag management operations
   name: Armor Tags API
   slug: armor-tags-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Customer-specific threat intelligence
   name: Armor TI - Customer Intelligence API
   slug: armor-ti-customer-intelligence-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Proxy endpoint for OpenCTI GraphQL queries
   name: Armor TI - GraphQL API
   slug: armor-ti-graphql-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://mdr.api.secure-prod.services
+  baseurl_source: contract
   description: Retrieve threat actor intelligence data
   name: Armor TI - Threat Actors API
   slug: armor-ti-threat-actors-api
@@ -382,18 +386,18 @@ apis:
   description: The Utilization API from Armor — 2 operation(s) for utilization.
   name: Armor Utilization API
   slug: armor-utilization-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: Vulnerability scan exclusions management
   name: Armor VS Exclusions API
   slug: armor-vs-exclusions-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: Vulnerability scan reports
   name: Armor VS Reports API
   slug: armor-vs-reports-api
-- baseURL: https://api.armor.com
-  baseurl_source: declared
+- baseURL: https://compliance.api.secure-prod.services
+  baseurl_source: contract
   description: Vulnerability scanning operations
   name: Armor Vulnerability Scanning API
   slug: armor-vulnerability-scanning-api
@@ -776,6 +780,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/armor/terms/armor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/armor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/armor/privacy/armor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/armor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/armor/eligibility/armor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/armor-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/armor/data-license/armor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/armor-data-license.yml
 created: '2026-08-06'
 description: 'Armor (legal name Armor Defense Inc.) is a cybersecurity company headquartered in Plano, Texas, founded as FireHost in 2009 by Chris Drake and rebranded as Armor as its portfolio expanded from secure cloud hosting into managed security. Armor sells vendor-agnostic, cloud-native managed detection and response (Armor MDR), compliant managed private cloud (Armor Enterprise Cloud), the Armor Agent workload protection agent (formerly Armor Anywhere), and compliance and offensive-security professional services, to more than 1,700 organizations across 40 countries with a 24/7 follow-the-sun SOC operating from Plano, London, Singapore and Pune. Armor publishes a public developer portal at developer.armor.com that serves sixteen machine-readable contracts through ReDoc: four Swagger 2.0 documents for the original v1 Armor Services API on api.armor.com (account management, infrastructure, security and support, 254 operations) and twelve OpenAPI 3.0.3 documents for the v2 platform on
   *.api.secure-prod.services (accounts, agent management, compliance and CSPM, container security, incident management, infrastructure management, log management, notifications, webhooks, the unified MDR public API, and the ARMOR-PSK and FH-AUTH authentication contracts). Armor also publishes a detailed first-party llms.txt at armor.com/llms.txt and holds SOC 2 Type II, HITRUST CSF, PCI DSS Level 1 Service Provider, ISO 27001, TX-RAMP Level 2, HIPAA and Data Privacy Framework attestations.'
@@ -793,13 +817,13 @@ modified: '2026-08-06'
 name: Armor
 nav: Providers
 network: true
-overview: 'Armor publishes 73 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control Lists API, Account API, Account Management API, and 70 more. Tagged areas include Company, Cybersecurity, Managed Detection and Response, Cloud Security, and Compliance.
+overview: 'Armor publishes 17 API contracts, indexed on the [APIs.io](https://apis.io/) network as 73 APIs, including Access Control Lists API, Account API, Account Management API, and 70 more. Tagged areas include Company, Cybersecurity, Managed Detection and Response, Cloud Security, and Compliance.
 
 
   The Armor catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Armor''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 24 more developer resources.'
+  Armor''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 28 more developer resources.'
 plans:
 - name: Armor Plans Pricing
   plan_count: 4
@@ -807,7 +831,7 @@ plans:
 - name: Armor Price Estimates
   plan_count: 0
   slug: armor-price-estimates
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -828,22 +852,39 @@ scopes:
   summary_line: 4 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 64.4
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 56.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.64
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 81.9
     contract_governance: 31.8
-    contract_quality: 58.1
+    contract_quality: 58.5
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 18.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -851,7 +892,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 63.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -867,9 +914,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

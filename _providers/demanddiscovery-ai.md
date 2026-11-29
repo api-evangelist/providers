@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
+  score: 8.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote MCP connector (streamable HTTP, server demand-discovery-ai v1.3.26, protocol 2025-03-26) that lets founders validate a startup idea inside Claude, ChatGPT, Cursor, Replit, Lovable, v0, Bolt and
@@ -120,6 +124,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/demanddiscovery-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/demanddiscovery-ai/terms/demanddiscovery-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/demanddiscovery-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/demanddiscovery-ai/privacy/demanddiscovery-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demanddiscovery-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/demanddiscovery-ai/eligibility/demanddiscovery-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/demanddiscovery-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/demanddiscovery-ai/ai-preferences/demanddiscovery-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/demanddiscovery-ai-ai-preferences.yml
 created: '2026-11-05'
 description: Demand Discovery AI (styled Demand Discovery AI™, demanddiscovery.ai) is an evidence-based startup idea validation platform for founders and vibe coders. Its reports compile real people, quoted in their own words and linked to the source, asking for what a founder wants to build, drawn from public content on Reddit, YouTube, Hacker News, Product Hunt, X and Indie Hackers, plus a Startup Demand Score, free market research, landing pages and prospect outreach drafts. It is also delivered as an MCP server (mcp.demanddiscovery.ai) usable from Claude, ChatGPT, Cursor, Replit, Lovable, v0, Bolt and Base44. Its Terms of Service are governed by the laws of Delaware, United States.
 image: https://demanddiscovery.ai/og-image.png
@@ -138,33 +162,52 @@ network: true
 overview: 'Demand Discovery AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Startup Idea Validation, Market Research, Demand Discovery, and Artificial Intelligence.
 
 
-  Demand Discovery AI''s developer surface includes authentication, documentation, pricing, engineering blog, and 13 more developer resources.'
+  Demand Discovery AI''s developer surface includes authentication, documentation, pricing, engineering blog, and 17 more developer resources.'
 plans:
-- name: Demanddiscovery Ai Plans Pricing
+- name: Demand Discovery AI Plans Pricing
   plan_count: 5
   slug: demanddiscovery-ai-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Demanddiscovery Ai Rate Limits
+  name: Demand Discovery AI Rate Limits
   slug: demanddiscovery-ai-rate-limits
 score:
   band: emerging
-  composite: 26.0
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 25.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.62
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 71.7
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.6
   provenance:
     mcp: first-party
   regulatory:
@@ -172,20 +215,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Demanddiscovery Ai Authentication
+  name: Demand Discovery AI Authentication
   slug: demanddiscovery-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Demanddiscovery Ai Domain Security
+  name: Demand Discovery AI Domain Security
   slug: demanddiscovery-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: demanddiscovery-ai

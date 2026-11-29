@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,13 +37,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
+- group: agent
+  href: https://artifacts.apis.io/noveum-ai/mcp/noveum-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/noveum-ai-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/noveum-ai/plans/noveum-ai-plans-pricing.yml
   title: ''
@@ -114,6 +123,31 @@ common:
   title: ''
   type: Support
   url: https://noveum.ai/en/contact
+- group: commercial
+  href: https://artifacts.apis.io/noveum-ai/terms/noveum-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noveum-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noveum-ai/privacy/noveum-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/noveum-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/noveum-ai/eligibility/noveum-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noveum-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/noveum-ai/ai-preferences/noveum-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/noveum-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/noveum-ai/data-license/noveum-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/noveum-ai-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -133,48 +167,59 @@ network: true
 overview: 'noveum-ai is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Evaluation, Observability, and Enterprise.
 
 
-  noveum-ai''s developer surface includes signup flow, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 10 more developer resources.'
+  noveum-ai''s developer surface includes signup flow, changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 16 more developer resources.'
 plans:
-- name: Noveum Ai Plans Pricing
+- name: noveum-ai Plans Pricing
   plan_count: 6
   slug: noveum-ai-plans-pricing
-random_paper: 1
+random_paper: 3
 score:
-  band: emerging
-  composite: 21.8
+  band: thin
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 32.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.69
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 55.4
-    operational_transparency: 7.9
+    developer_ergonomics: 45.2
+    discoverability: 58.3
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.4
+  previous_composite: 31.7
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -182,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/noveum-ai/noveum-ai-2026-11-03T140337.png
 security:
 - kind: domain-security
-  name: Noveum Ai Domain Security
+  name: noveum-ai Domain Security
   slug: noveum-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: noveum-ai

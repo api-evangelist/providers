@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for the OCUDU Ecosystem Foundation, providing programmatic access to the open collaboration platform for Radio Access Network reference implementations and AI-based RAN algorithms.
@@ -87,7 +91,7 @@ description: The OCUDU Ecosystem Foundation is a Linux Foundation project announ
 finops:
 - has_sources: false
   method: generated
-  name: Ocudu Finops
+  name: OCUDU Ecosystem Foundation Finops
   primary_unit: request
   service_category: API
   slug: ocudu-finops
@@ -103,17 +107,28 @@ overview: 'OCUDU Ecosystem Foundation is listed with 1 API on the [APIs.io](http
 
   OCUDU Ecosystem Foundation''s developer surface includes documentation, engineering blog, and 6 more developer resources.'
 plans:
-- name: Ocudu Plans Pricing
+- name: OCUDU Ecosystem Foundation Plans Pricing
   plan_count: 3
   slug: ocudu-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Ocudu Rate Limits
+  name: OCUDU Ecosystem Foundation Rate Limits
   slug: ocudu-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.65
+      facet: regulatory
+      mean: 20.4
+      score: 9.4
+      weight: 0.15
+    base: 11.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.61
   coverage:
     artifact_dirs: 7
     catalog_earned: 33.0
@@ -123,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 48.2
-    operational_transparency: 23.7
-  previous_composite: 10.2
+    operational_transparency: 21.4
+  previous_composite: 9.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
     score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,11 +162,11 @@ score:
 screenshot: https://apis.io/screenshots/ocudu/ocudu-2026-06-20T190617.png
 security:
 - kind: domain-security
-  name: Ocudu Domain Security
+  name: OCUDU Ecosystem Foundation Domain Security
   slug: ocudu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ocudu Vulnerability Disclosure
+  name: OCUDU Ecosystem Foundation Vulnerability Disclosure
   slug: ocudu-vulnerability-disclosure
   summary_line: no policy recorded
 slug: ocudu

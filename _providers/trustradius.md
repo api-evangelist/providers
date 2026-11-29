@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Trustradius Agentic Access
+  name: TrustRadius Agentic Access
   operation_count: 11
   slug: trustradius-agentic-access
   summary_line: 11 operations
@@ -288,42 +292,42 @@ description: TrustRadius is a B2B buyer intelligence and software review platfor
   data is designed to be activated in Salesforce, HubSpot, 6sense, Demandbase, LinkedIn, Marketo, and Snowflake.
 examples:
 - key_count: 8
-  name: Trustradius Account Details Example
+  name: TrustRadius Account Details Example
   slug: trustradius-account-details-example
 - key_count: 8
-  name: Trustradius Get Traffic Page Types Example
+  name: TrustRadius Get Traffic Page Types Example
   slug: trustradius-get-traffic-page-types-example
 - key_count: 8
-  name: Trustradius Get Traffic Products Example
+  name: TrustRadius Get Traffic Products Example
   slug: trustradius-get-traffic-products-example
 - key_count: 8
-  name: Trustradius Intent Data Example
+  name: TrustRadius Intent Data Example
   slug: trustradius-intent-data-example
 - key_count: 8
-  name: Trustradius Product Ids Get Example
+  name: TrustRadius Product Ids Get Example
   slug: trustradius-product-ids-get-example
 - key_count: 8
-  name: Trustradius Product Scores Example
+  name: TrustRadius Product Scores Example
   slug: trustradius-product-scores-example
 - key_count: 8
-  name: Trustradius Tags Get Example
+  name: TrustRadius Tags Get Example
   slug: trustradius-tags-get-example
 - key_count: 8
-  name: Trustradius Tqw Pages Get Example
+  name: TrustRadius Tqw Pages Get Example
   slug: trustradius-tqw-pages-get-example
 - key_count: 8
-  name: Trustradius Trustquotes Get Example
+  name: TrustRadius Trustquotes Get Example
   slug: trustradius-trustquotes-get-example
 - key_count: 8
-  name: Trustradius Visitor Insights Report Example
+  name: TrustRadius Visitor Insights Report Example
   slug: trustradius-visitor-insights-report-example
 - key_count: 8
-  name: Trustradius Visitor Insights Report Pages Get Example
+  name: TrustRadius Visitor Insights Report Pages Get Example
   slug: trustradius-visitor-insights-report-pages-get-example
 finops:
 - has_sources: true
   method: searched
-  name: Trustradius Finops
+  name: TrustRadius Finops
   primary_unit: ''
   service_category: B2B Software Reviews
   slug: trustradius-finops
@@ -382,10 +386,10 @@ json_schemas:
   property_count: 22
   slug: trustradius-VisitorInsightsPages
 json_structures:
-- name: Trustradius Product Scores Structure
+- name: TrustRadius Product Scores Structure
   property_count: 0
   slug: trustradius-product-scores-structure
-- name: Trustradius Trustquote Structure
+- name: TrustRadius Trustquote Structure
   property_count: 0
   slug: trustradius-trustquote-structure
 jsonld:
@@ -398,7 +402,7 @@ modified: '2026-08-14'
 name: TrustRadius
 nav: Providers
 network: true
-overview: 'TrustRadius publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Product Data API, Downstream Intent Data API, TrustQuotes Content Syndication API, and 2 more. Tagged areas include B2B Software Reviews, Buyer Intelligence, Intent Data, Software Reviews, and Reviews.
+overview: 'TrustRadius publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Product Data API, Downstream Intent Data API, TrustQuotes Content Syndication API, and 2 more. Tagged areas include B2B Software Reviews, Buyer Intelligence, Intent Data, Software Reviews, and Reviews.
 
 
   The TrustRadius catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -406,16 +410,16 @@ overview: 'TrustRadius publishes 5 API contracts indexed on the [APIs.io](https:
 
   TrustRadius'' developer surface includes authentication, sandbox, code examples, documentation, API reference, getting-started guide, FAQ, and 38 more developer resources.'
 plans:
-- name: Trustradius Plans Pricing
+- name: TrustRadius Plans Pricing
   plan_count: 2
   slug: trustradius-plans-pricing
-- name: Trustradius Price Estimates
+- name: TrustRadius Price Estimates
   plan_count: 0
   slug: trustradius-price-estimates
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Trustradius Rate Limits
+  name: TrustRadius Rate Limits
   slug: trustradius-rate-limits
 rules:
 - authorship: generated
@@ -442,10 +446,21 @@ rules:
     warn: 7
   slug: trustradius-rules
 score:
-  band: strong
-  composite: 56.5
+  band: developing
+  composite: 54.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 53.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.04
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 37
     catalog_earned: 73.0
     catalog_earned_first_party: 16.0
     catalog_gap: 42.0
@@ -453,12 +468,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 58.4
+    contract_quality: 63.6
     developer_ergonomics: 67.3
     discoverability: 66.1
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -466,7 +481,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.5
+  previous_composite: 54.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -482,9 +497,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -493,11 +508,11 @@ score:
 screenshot: https://apis.io/screenshots/trustradius/trustradius-2026-06-20T195813.png
 security:
 - kind: authentication
-  name: Trustradius Authentication
+  name: TrustRadius Authentication
   slug: trustradius-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Trustradius Domain Security
+  name: TrustRadius Domain Security
   slug: trustradius-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

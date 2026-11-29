@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.1
-  scored_at: '2026-11-06'
+  score: 44.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 71
   human_in_the_loop: 3
-  name: Firma Dev Agentic Access
+  name: Firma.dev Agentic Access
   operation_count: 115
   slug: firma-dev-agentic-access
   summary_line: 115 operations · 71 acting · 3 human-in-the-loop
@@ -288,12 +292,32 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/firma-dev/workspace
+- group: commercial
+  href: https://artifacts.apis.io/firma-dev/terms/firma-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/firma-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/firma-dev/privacy/firma-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/firma-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/firma-dev/compliance/firma-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/firma-dev-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/firma-dev/eligibility/firma-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/firma-dev-eligibility.yml
 created: '2026-09-25'
 description: Firma.dev provides an electronic signature API for developers, with pay-as-you-go pricing starting at €0.049 per envelope and no minimums or contracts. It offers embeddable signing with custom branding - template and signing-request editors and the signing experience embed in the customer's own product, with isolated customer workspaces. It is built for ESIGN, UETA and eIDAS with audit trails, supports SOC 2 and ISO/IEC 27001, and addresses GDPR. It offers a REST API described in OpenAPI, webhook events, and sample apps for embedding e-signatures directly into applications.
 finops:
 - has_sources: true
   method: derived
-  name: Firma Dev Finops
+  name: Firma.dev Finops
   primary_unit: ''
   service_category: ''
   slug: firma-dev-finops
@@ -488,21 +512,21 @@ modified: '2026-10-06'
 name: Firma.dev
 nav: Providers
 network: true
-overview: 'Firma.dev publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Company API, Custom Fields API, Email Domains API, and 9 more. Tagged areas include Company, E-Signature, Developer Tools, and LowCost.
+overview: 'Firma.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Company API, Custom Fields API, Email Domains API, and 9 more. Tagged areas include Company, E-Signature, Developer Tools, and Low Cost.
 
 
   The Firma.dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Firma.dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 31 more developer resources.'
+  Firma.dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 35 more developer resources.'
 plans:
-- name: Firma Dev Plans Pricing
+- name: Firma.dev Plans Pricing
   plan_count: 2
   slug: firma-dev-plans-pricing
-- name: Firma Dev Price Estimates
+- name: Firma.dev Price Estimates
   plan_count: 0
   slug: firma-dev-price-estimates
-random_paper: 3
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -517,24 +541,41 @@ rules:
     warn: 3
   slug: firma-dev-rules
 score:
-  band: developing
-  composite: 52.0
+  band: strong
+  composite: 64.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 59.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.38
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 55.8
     catalog_earned_first_party: 8.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.3
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 81.7
-    developer_ergonomics: 33.9
-    discoverability: 50.8
-    operational_transparency: 17.1
-  previous_composite: 63.3
+    contract_quality: 83.0
+    developer_ergonomics: 54.2
+    discoverability: 51.7
+    operational_transparency: 31.0
+  previous_composite: 64.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -550,25 +591,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/firma-dev/firma-dev-2026-10-11T104506.png
 security:
 - kind: authentication
-  name: Firma Dev Authentication
+  name: Firma.dev Authentication
   slug: firma-dev-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Firma Dev Domain Security
+  name: Firma.dev Domain Security
   slug: firma-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Firma Dev Trust Center
+  name: Firma.dev Trust Center
   slug: firma-dev-trust-center
   summary_line: GDPR
 skill_count: 3
@@ -584,6 +625,6 @@ tags:
 - Company
 - E-Signature
 - Developer Tools
-- LowCost
+- Low Cost
 website: https://firma.dev/
 ---

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.2
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Social posting infrastructure for AI agents.
@@ -126,6 +130,21 @@ common:
   title: ''
   type: Website
   url: https://clawpost.net/
+- group: commercial
+  href: https://artifacts.apis.io/clawpost-net/terms/clawpost-net-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clawpost-net-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clawpost-net/privacy/clawpost-net-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clawpost-net-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clawpost-net/eligibility/clawpost-net-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clawpost-net-eligibility.yml
 created: '2026-11-03'
 description: Claw Post provides AI‑agent‑driven social media posting for platforms like X, LinkedIn, Facebook, TikTok and Instagram. Agents publish from a logged‑in desktop Chrome without exposing API keys, offering a low‑cost (~1¢ per post) and zero‑account‑bans solution for automated content distribution.
 json_schemas:
@@ -148,7 +167,7 @@ modified: '2026-11-03'
 name: Claw Post
 nav: Providers
 network: true
-overview: 'Claw Post publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Company, Artificial Intelligence, Social Media, Automation, and Posting.
+overview: 'Claw Post publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Company, Artificial Intelligence, Social Media, Automation, and Posting.
 
 
   The Claw Post catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
@@ -167,22 +186,41 @@ rules:
     warn: 1
   slug: clawpost-net-rules
 score:
-  band: emerging
-  composite: 25.7
+  band: thin
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.52
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 51.4
+    contract_quality: 57.9
     developer_ergonomics: 6.4
-    discoverability: 62.5
+    discoverability: 69.6
     operational_transparency: 0.0
+  previous_composite: 30.5
   provenance:
     conformance: derived
     mcp: derived
@@ -192,16 +230,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Clawpost Net Domain Security
+  name: Claw Post Domain Security
   slug: clawpost-net-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

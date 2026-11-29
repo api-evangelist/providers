@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://sg.sobot.io
@@ -227,6 +231,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/sobot-voice-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/sobot/terms/sobot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sobot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sobot/privacy/sobot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sobot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sobot/eligibility/sobot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sobot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sobot/ai-preferences/sobot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sobot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sobot/data-license/sobot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sobot-data-license.yml
 created: '2026-07-17'
 description: Sobot is an all-in-one AI-powered contact center and customer engagement platform used by more than 100,000 companies worldwide. Its products span an omnichannel Live Chat workspace, a multilingual AI Chatbot, cloud Voice / call-center with global numbers, a collaborative Ticketing system, a WhatsApp Business API, and outbound Voicebot / telemarketing. Sobot exposes developer APIs for online chat sessions, agent and department management, and voice extension administration, plus first-party SDKs for Android, iOS, HarmonyOS NEXT, Flutter, and Web (JavaScript) so teams can embed chat, voice, and ticketing into their own applications. The developer surface is documented on a Mintlify docs site and secured with HTTP bearer tokens.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sobot.png
@@ -235,14 +264,14 @@ modified: '2026-10-06'
 name: Sobot
 nav: Providers
 network: true
-overview: 'Sobot publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, basic-public/service/坐席信息管理 API, Exts API, and 2 more. Tagged areas include Company, Enterprise, Contact Center, Customer Service, and Live Chat.
+overview: 'Sobot publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agent API, basic-public/service/坐席信息管理 API, Exts API, and 2 more. Tagged areas include Company, Enterprise, Contact Center, Customer Service, and Live Chat.
 
 
   The Sobot catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sobot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 24 more developer resources.'
-random_paper: 23
+  Sobot''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 29 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -257,24 +286,41 @@ rules:
     warn: 4
   slug: sobot-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.45
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 51.4
+    contract_quality: 53.2
     developer_ergonomics: 28.0
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 37.1
+    operational_transparency: 21.4
+  previous_composite: 39.5
   provenance:
     conformance: derived
     contracts:
@@ -289,9 +335,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

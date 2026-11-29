@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://1ndex.1token.tech/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Public API from 1Token — 1 operation(s) for public.
   name: 1Token Public API
   slug: 1token-public-api
@@ -206,6 +211,11 @@ common:
   title: ''
   type: Login
   url: https://1ndex.1token.tech/login
+- group: other
+  href: https://artifacts.apis.io/1token/compliance/1token-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/1token-compliance.yml
 created: '2026-09-05'
 description: 1Token builds institutional digital asset infrastructure for crypto funds, fund-of-funds, prime brokers, lenders, fund platforms, fund administrators and auditors. Its main platform, 1Token CAM, covers post-trade portfolio management, real-time risk (PnL, exposure, Greeks, collateral, alerts, stress testing, VaR), exchange/custody/wallet data collection and trade reconciliation, performance intelligence and verification, and investor-ready analysis and reporting across 84 CeFi venues, 164 DeFi chains and 4,290 DeFi protocols. A sister platform, 1Token 1ndex, is an institutional crypto strategy discovery service for allocators and trading teams. 1Token publishes exactly one supported public API — an anonymous, read-only 1ndex strategy overview endpoint described by an OpenAPI 3.1.1 document and discoverable through an RFC 9727 API Catalog at the domain root; the CAM product interfaces are documented behind a customer login.
 finops:
@@ -228,12 +238,12 @@ overview: '1Token publishes 1 API contract indexed on the [APIs.io](https://apis
   The 1Token catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  1Token''s developer surface includes documentation, API reference, engineering blog, changelog, authentication, support, and 26 more developer resources.'
+  1Token''s developer surface includes documentation, API reference, engineering blog, changelog, authentication, support, and 27 more developer resources.'
 plans:
 - name: 1Token Plans Pricing
   plan_count: 0
   slug: 1token-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: 1Token Rate Limits
@@ -253,23 +263,34 @@ rules:
   slug: 1token-rules
 score:
   band: developing
-  composite: 42.6
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.63
+      facet: regulatory
+      mean: 20.6
+      score: 31.5
+      weight: 0.15
+    base: 43.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.54
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 54.4
+    contract_quality: 61.5
     developer_ergonomics: 44.6
     discoverability: 83.9
-    operational_transparency: 13.2
-  previous_composite: 41.2
+    operational_transparency: 14.3
+  previous_composite: 45.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -286,8 +307,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 31.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

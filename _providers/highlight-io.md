@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Highlight Io Agentic Access
+  name: Highlight (highlight.io) Agentic Access
   operation_count: 5
   slug: highlight-io-agentic-access
   summary_line: 5 operations · 5 acting
@@ -485,7 +489,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Highlight Io Finops
+  name: Highlight (highlight.io) Finops
   primary_unit: session
   service_category: Observability
   slug: highlight-io-finops
@@ -515,7 +519,7 @@ modified: '2026-09-16'
 name: Highlight (highlight.io)
 nav: Providers
 network: true
-overview: 'Highlight (highlight.io) publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Logs API, Metrics API, Sessions API, and 4 more. Tagged areas include Observability, Session Replay, Error Monitoring, APM, and Logging.
+overview: 'Highlight (highlight.io) publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Logs API, Metrics API, Sessions API, and 4 more. Tagged areas include Observability, Session Replay, Error Monitoring, APM, and Logging.
 
 
   The Highlight (highlight.io) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -523,13 +527,13 @@ overview: 'Highlight (highlight.io) publishes 7 API contracts indexed on the [AP
 
   Highlight (highlight.io)''s developer surface includes developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, changelog, and 64 more developer resources.'
 plans:
-- name: Highlight Io Plans Pricing
+- name: Highlight (highlight.io) Plans Pricing
   plan_count: 6
   slug: highlight-io-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 7
-  name: Highlight Io Rate Limits
+  name: Highlight (highlight.io) Rate Limits
   slug: highlight-io-rate-limits
 rules:
 - authorship: generated
@@ -557,9 +561,26 @@ rules:
   slug: highlight-io-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.88
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
@@ -567,13 +588,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 55.3
     contract_governance: 27.3
-    contract_quality: 56.2
+    contract_quality: 63.2
     developer_ergonomics: 56.0
     discoverability: 62.5
-    operational_transparency: 60.5
-  previous_composite: 56.9
+    operational_transparency: 59.5
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     contracts:
@@ -587,8 +608,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -596,7 +617,7 @@ score:
 screenshot: https://apis.io/screenshots/highlight-io/highlight-io-2026-06-20T182728.png
 security:
 - kind: domain-security
-  name: Highlight Io Domain Security
+  name: Highlight (highlight.io) Domain Security
   slug: highlight-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: highlight-io

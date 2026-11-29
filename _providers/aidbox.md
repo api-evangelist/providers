@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.6
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Aidbox's HL7 FHIR REST API for creating, reading, updating, deleting, and searching clinical and administrative resources. Supports FHIR R4 (4.0.1), R5, and R6, with standard FHIR interactions, transa
@@ -260,6 +264,11 @@ common:
   title: ''
   type: Plans
   url: plans/aidbox-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/aidbox/privacy/aidbox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aidbox-privacy-policy.yml
 created: '2026-07-24'
 description: Aidbox is a production-ready FHIR platform and clinical data backend from Health Samurai, used by digital health startups, providers, payers, and life-sciences teams to build interoperable healthcare products in the United States and globally. Built on PostgreSQL, Aidbox exposes a full HL7 FHIR REST API (R4, R5, and R6) plus Aidbox-native SQL search, SQL-on-FHIR, a GraphQL API, Bulk Data export/import, topic-based Subscriptions, and terminology services. It is self-hosted or Aidbox-hosted software rather than a single public multi-tenant endpoint, so each deployment serves its own FHIR base and its own CapabilityStatement; a public sandbox (sandbox.aidbox.app) exposes a live FHIR R4 CapabilityStatement and a SMART-on-FHIR / OpenID .well-known configuration. Authentication is OAuth 2.0 with SMART-on-FHIR support (patient/user/system scopes, EHR and standalone launch, client-confidential and client-public flows). Aidbox aligns with US interoperability needs (US Core, SMART App
   Launch, Bulk Data) and is HIPAA-oriented, HITRUST and SOC 2 focused. This profile catalogs the documented, real API surface only.
@@ -287,7 +296,7 @@ overview: 'Aidbox is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
   The Aidbox catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Aidbox''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, signup flow, and 34 more developer resources.'
+  Aidbox''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, signup flow, and 35 more developer resources.'
 plans:
 - name: Aidbox Plans Pricing
   plan_count: 5
@@ -304,9 +313,20 @@ scopes:
   summary_line: 12 scopes · authorizationCode/clientCredentials/implicit/password
 score:
   band: strong
-  composite: 64.1
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.86
+      facet: regulatory
+      mean: 12.1
+      score: 44.5
+      weight: 0.15
+    base: 56.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.67
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -314,12 +334,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 44.2
     developer_ergonomics: 78.6
     discoverability: 76.7
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -327,7 +347,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 64.1
+  previous_composite: 61.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -344,8 +364,8 @@ score:
     regime: Health
     regime_id: health
     score: 44.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.confidentcannabis.com
@@ -249,6 +253,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.confidentlims.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/confident-cannabis/terms/confident-cannabis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/confident-cannabis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/confident-cannabis/privacy/confident-cannabis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/confident-cannabis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/confident-cannabis/compliance/confident-cannabis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/confident-cannabis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/confident-cannabis/eligibility/confident-cannabis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/confident-cannabis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/confident-cannabis/ai-preferences/confident-cannabis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/confident-cannabis-ai-preferences.yml
 created: '2026-07-17'
 description: Confident Cannabis (CC Software LLC, operating as Confident LIMS) is a cloud-based Laboratory Information Management System for analytical testing labs and their clients across cannabis and hemp, food and beverage, environmental, agriculture, nutraceuticals, cosmetics, oil and gas, and industrial chemical testing. Its public v0 REST API lets labs manage samples, orders, and the order-status lifecycle, submit per-compound test results, and upload Certificates of Analysis, while testing clients read their labs, orders, samples, and results. Authentication is API-key based with optional HMAC-SHA256 request signing. Founded 2015 and backed by Bullpen Capital, the platform serves 100+ labs and 15,000+ active testing clients.
 finops:
@@ -265,13 +294,13 @@ modified: '2026-07-18'
 name: Confident Cannabis
 nav: Providers
 network: true
-overview: 'Confident Cannabis publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client Info API, Clients API, Lab Info API, and 7 more. Tagged areas include Company, Cannabis, Laboratory, LIMS, and Testing.
+overview: 'Confident Cannabis publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Client Info API, Clients API, Lab Info API, and 7 more. Tagged areas include Company, Cannabis, Laboratory, LIMS, and Testing.
 
 
   The Confident Cannabis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Confident Cannabis'' developer surface includes documentation, API reference, authentication, engineering blog, support, pricing, signup flow, and 20 more developer resources.'
+  Confident Cannabis'' developer surface includes documentation, API reference, authentication, engineering blog, support, pricing, signup flow, and 25 more developer resources.'
 plans:
 - name: Confident Cannabis Plans Pricing
   plan_count: 18
@@ -279,7 +308,7 @@ plans:
 - name: Confident Cannabis Price Estimates
   plan_count: 0
   slug: confident-cannabis-price-estimates
-random_paper: 6
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -295,23 +324,40 @@ rules:
   slug: confident-cannabis-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.11
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.7
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 20.8
     discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 50.4
+    operational_transparency: 4.8
+  previous_composite: 48.1
   provenance:
     conformance: first-party
     contracts:
@@ -326,9 +372,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 api_count: 15
 apis:
 - description: REST API for Bitrue spot trading -- market data (depth, trades, klines, tickers), exchange info, account, order placement and cancellation, trade history, deposits and withdrawals, plus a listenKey us
@@ -109,7 +113,7 @@ apis:
   description: The Withdraw API from Bitrue — 1 operation(s) for withdraw.
   name: Bitrue Withdraw API
   slug: bitrue-withdraw-api
-artifact_total: 25
+artifact_total: 34
 common:
 - group: operate
   href: https://artifacts.apis.io/bitrue/rate-limits/bitrue-rate-limits.yml
@@ -207,6 +211,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://support.bitrue.com/hc/en-001/articles/4405473185945
+- group: other
+  href: https://artifacts.apis.io/bitrue/privacy/bitrue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitrue-privacy-policy.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -218,24 +227,51 @@ created: '2026-10-13'
 description: Bitrue is a centralized cryptocurrency exchange offering spot trading, USDT-margined and coin-margined perpetual futures, copy trading and a crypto wallet. It publishes public REST and WebSocket APIs for market data, account and order management, deposits and withdrawals, with HMAC-SHA256 signed requests, documented at www.bitrue.com/api-docs and in the Bitrue-exchange GitHub organization.
 image: https://static.bitrue.com/img/website/uniframe/logo-20221119.png
 json_schemas:
+- name: DeleteApiV1OrderResponse
+  property_count: 4
+  slug: bitrue-delete-api-v1-order-response
+- name: DeletePoseidonApiV1ListenkeyListenkeyResponse
+  property_count: 2
+  slug: bitrue-delete-poseidon-api-v1-listenkey-listenkey-response
 - name: GetApiV1EtfNetValueSymbolResponse
   property_count: 9
   slug: bitrue-get-api-v1-etf-net-value-symbol-response
+- name: GetApiV1MarketKlineResponse
+  property_count: 3
+  slug: bitrue-get-api-v1-market-kline-response
 - name: GetApiV1TickerTickeridResponse
   property_count: 19
   slug: bitrue-get-api-v1-ticker-tickerid-response
+- name: GetApiV1V1IdHistoryResponse
+  property_count: 3
+  slug: bitrue-get-api-v1-v1-id-history-response
 - name: GetApiV1V1IdResponse
   property_count: 9
   slug: bitrue-get-api-v1-v1-id-response
 - name: GetApiV2MytradesResponse
   property_count: 12
   slug: bitrue-get-api-v2-mytrades-response
+- name: PostApiV1OrderResponse
+  property_count: 1
+  slug: bitrue-post-api-v1-order-response
+- name: PostApiV1WithdrawCommitResponse
+  property_count: 3
+  slug: bitrue-post-api-v1-withdraw-commit-response
 - name: PostFapiV1OrderRequest
   property_count: 5
   slug: bitrue-post-fapi-v1-order-request
+- name: PostPoseidonApiV1ListenkeyResponse
+  property_count: 3
+  slug: bitrue-post-poseidon-api-v1-listenkey-response
 - name: PostSapiV1OrderRequest
   property_count: 5
   slug: bitrue-post-sapi-v1-order-request
+- name: PostUserStreamApiV1ListenkeyResponse
+  property_count: 1
+  slug: bitrue-post-user-stream-api-v1-listenkey-response
+- name: PutPoseidonApiV1ListenkeyListenkeyResponse
+  property_count: 2
+  slug: bitrue-put-poseidon-api-v1-listenkey-listenkey-response
 jsonld:
 - class_count: 17
   name: Bitrue Context
@@ -252,8 +288,8 @@ overview: 'Bitrue is listed with 15 APIs on the [APIs.io](https://apis.io/) netw
   The Bitrue catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bitrue''s developer surface includes documentation, engineering blog, signup flow, support, and 17 more developer resources.'
-random_paper: 3
+  Bitrue''s developer surface includes documentation, engineering blog, signup flow, support, and 18 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 2
   name: Bitrue Rate Limits
@@ -272,24 +308,41 @@ rules:
     warn: 0
   slug: bitrue-rules
 score:
-  band: emerging
-  composite: 22.7
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.85
+      facet: regulatory
+      mean: 20.6
+      score: 8.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.01
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 73.0
     catalog_earned_first_party: 8.0
     catalog_gap: 42.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 19.7
-    contract_quality: 25.6
-    developer_ergonomics: 13.1
+    contract_quality: 29.3
+    developer_ergonomics: 26.2
     discoverability: 78.6
-    operational_transparency: 23.7
-  previous_composite: 28.3
+    operational_transparency: 23.8
+  previous_composite: 28.0
   provenance:
     conformance: derived
     contracts:
@@ -303,10 +356,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 12.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: Feign Core is the base library that processes annotated Java interfaces into templated HTTP requests. It defines the contract, encoder, decoder, and client abstractions used across the entire OpenFeig
@@ -120,6 +124,16 @@ common:
   title: ''
   type: Maven Central
   url: https://central.sonatype.com/namespace/io.github.openfeign
+- group: commercial
+  href: https://artifacts.apis.io/feign/terms/feign-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feign-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/feign/data-license/feign-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feign-data-license.yml
 created: '2026-03-27'
 description: Feign (OpenFeign) is a declarative Java HTTP client binder inspired by Retrofit, JAX-RS, and WebSocket. It turns annotated interfaces into templated HTTP requests with pluggable encoders, decoders, error handlers, and HTTP transports. The OpenFeign organization maintains a large set of modules covering serialization (Jackson, Gson, Moshi, FastJSON2, JAXB, SAX, SOAP), HTTP transports (OkHttp, Apache HttpClient, Java 11 client, Ribbon), JAX-RS contracts, resilience (Hystrix), logging (SLF4J), form encoding, GraphQL, and metrics.
 finops:
@@ -139,21 +153,32 @@ network: true
 overview: 'Feign is listed with 12 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include HTTP Client, Java, JVM, Open Source, and REST.
 
 
-  Feign''s developer surface includes documentation, release notes, and 8 more developer resources.'
+  Feign''s developer surface includes documentation, release notes, and 10 more developer resources.'
 plans:
 - name: Feign Plans Pricing
   plan_count: 3
   slug: feign-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Feign Rate Limits
   slug: feign-rate-limits
 score:
   band: emerging
-  composite: 13.3
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 17.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.94
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -161,21 +186,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
-    discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 13.3
+    discoverability: 69.6
+    operational_transparency: 26.2
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

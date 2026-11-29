@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -42,14 +45,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 45.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
-  name: Appyway Agentic Access
+  name: AppyWay Agentic Access
   operation_count: 88
   slug: appyway-agentic-access
   summary_line: 88 operations · 69 acting
@@ -170,8 +174,8 @@ apis:
   description: The RestrictionTypes API from AppyWay — 1 operation(s) for restrictiontypes.
   name: AppyWay RestrictionTypes API
   slug: appyway-restrictiontypes-api
-- baseURL: https://api.appyway.com/v1/explorer
-  baseurl_source: declared
+- baseURL: https://api.appyway.com/v1/availability-realtime
+  baseurl_source: contract
   description: The Status API from AppyWay — 1 operation(s) for status.
   name: AppyWay Status API
   slug: appyway-status-api
@@ -185,27 +189,27 @@ apis:
   description: The ZoneTypes API from AppyWay — 1 operation(s) for zonetypes.
   name: AppyWay ZoneTypes API
   slug: appyway-zonetypes-api
-- baseURL: https://api.appyway.com/v1/explorer
-  baseurl_source: declared
+- baseURL: https://api.appyway.com/v1/reference
+  baseurl_source: contract
   description: The Activity Types API from AppyWay — 1 operation(s) for activity types.
   name: AppyWay Activity Types API
   slug: appyway-activity-types-api
-- baseURL: https://api.appyway.com/v1/explorer
-  baseurl_source: declared
+- baseURL: https://api.appyway.com/v1/reference
+  baseurl_source: contract
   description: The Payment Methods API from AppyWay — 1 operation(s) for payment methods.
   name: AppyWay Payment Methods API
   slug: appyway-payment-methods-api
-- baseURL: https://api.appyway.com/v1/explorer
-  baseurl_source: declared
+- baseURL: https://api.appyway.com/v1/reference
+  baseurl_source: contract
   description: The Payment Providers API from AppyWay — 1 operation(s) for payment providers.
   name: AppyWay Payment Providers API
   slug: appyway-payment-providers-api
-- baseURL: https://api.appyway.com/v1/explorer
-  baseurl_source: declared
+- baseURL: https://api.appyway.com/v1/reference
+  baseurl_source: contract
   description: The Vehicle Types API from AppyWay — 1 operation(s) for vehicle types.
   name: AppyWay Vehicle Types API
   slug: appyway-vehicle-types-api
-artifact_total: 83
+artifact_total: 133
 collections:
 - collection_type: open
   name: AppyWay Availability RealTime ActivityTypes API
@@ -532,6 +536,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://appyway.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/appyway/privacy/appyway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appyway-privacy-policy.yml
 created: '2025-02-08'
 description: AppyWay leverages innovative technology to transform outdated parking systems and urban mobility infrastructure. By providing real-time data and insights, they enable cities and businesses to optimize traffic flow, reduce congestion, and improve access to parking. Through their smart parking solutions, AppyWay simplifies the parking experience for drivers while also helping to create more sustainable and efficient urban environments.
 examples:
@@ -541,13 +550,163 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Appyway Finops
+  name: AppyWay Finops
   primary_unit: ''
   service_category: ''
   slug: appyway-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/appyway.png
 json_schemas:
+- name: AuthorityIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-authority-iread-only-collection-ok-response
+- name: AuthorityListResult
+  property_count: 2
+  slug: appyway-authority-list-result
+- name: AuthoritySnapshotInfoDocOkResponse
+  property_count: 2
+  slug: appyway-authority-snapshot-info-doc-ok-response
+- name: AuthorityTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-authority-type-iread-only-collection-ok-response
+- name: BaseMapIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-base-map-iread-only-collection-ok-response
+- name: ChangeCountrySpecialDaysCommand
+  property_count: 2
+  slug: appyway-change-country-special-days-command
+- name: ChangeRegionVenuesCommand
+  property_count: 2
+  slug: appyway-change-region-venues-command
+- name: CountryIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-country-iread-only-collection-ok-response
+- name: CountryOkResponse
+  property_count: 2
+  slug: appyway-country-ok-response
+- name: EntitlementTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-entitlement-type-iread-only-collection-ok-response
+- name: ExceptionTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-exception-type-iread-only-collection-ok-response
+- name: ExemptionTimeTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-exemption-time-type-iread-only-collection-ok-response
+- name: ExemptionTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-exemption-type-iread-only-collection-ok-response
+- name: FacilityTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-facility-type-iread-only-collection-ok-response
+- name: FetchCountryByIdQuery
+  property_count: 1
+  slug: appyway-fetch-country-by-id-query
+- name: FetchEntitiesByIdsQuery
+  property_count: 2
+  slug: appyway-fetch-entities-by-ids-query
+- name: FetchFullAuthorityBySlugQuery
+  property_count: 1
+  slug: appyway-fetch-full-authority-by-slug-query
+- name: FetchFullAuthorityInfoBySlugQuery
+  property_count: 2
+  slug: appyway-fetch-full-authority-info-by-slug-query
+- name: FetchOperatingHoursByIdQuery
+  property_count: 9
+  slug: appyway-fetch-operating-hours-by-id-query
+- name: FetchOperatingHoursByIdsQuery
+  property_count: 9
+  slug: appyway-fetch-operating-hours-by-ids-query
+- name: FetchRegionByIdQuery
+  property_count: 1
+  slug: appyway-fetch-region-by-id-query
+- name: FetchZoneByIdQuery
+  property_count: 1
+  slug: appyway-fetch-zone-by-id-query
+- name: FetchZoneDefaultRulesByIdQuery
+  property_count: 5
+  slug: appyway-fetch-zone-default-rules-by-id-query
+- name: FindAuthorityIdsByViewportQuery
+  property_count: 1
+  slug: appyway-find-authority-ids-by-viewport-query
+- name: FindParkingEntitiesByCentreAndViewportSizeQuery
+  property_count: 6
+  slug: appyway-find-parking-entities-by-centre-and-viewport-size-query
+- name: FindParkingEntitiesByViewportQuery
+  property_count: 5
+  slug: appyway-find-parking-entities-by-viewport-query
+- name: FindParkingQuotesByCentreAndViewportSizeQuery
+  property_count: 8
+  slug: appyway-find-parking-quotes-by-centre-and-viewport-size-query
+- name: FindParkingQuotesByViewportQuery
+  property_count: 7
+  slug: appyway-find-parking-quotes-by-viewport-query
+- name: FindZoneDefaultRulesByViewportQuery
+  property_count: 6
+  slug: appyway-find-zone-default-rules-by-viewport-query
+- name: FuelTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-fuel-type-iread-only-collection-ok-response
+- name: GeoJsonExportStreamResultOkResponse
+  property_count: 2
+  slug: appyway-geo-json-export-stream-result-ok-response
+- name: MapEntitiesResponseOkResponse
+  property_count: 2
+  slug: appyway-map-entities-response-ok-response
+- name: MovingExceptionTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-moving-exception-type-iread-only-collection-ok-response
+- name: MovingRestrictionTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-moving-restriction-type-iread-only-collection-ok-response
+- name: NoteVisibilityTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-note-visibility-type-iread-only-collection-ok-response
+- name: OnStreetParkingTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-on-street-parking-type-iread-only-collection-ok-response
+- name: PaymentMethodIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-payment-method-iread-only-collection-ok-response
+- name: PaymentProviderIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-payment-provider-iread-only-collection-ok-response
+- name: PermitTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-permit-type-iread-only-collection-ok-response
+- name: PermittedVehicleIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-permitted-vehicle-iread-only-collection-ok-response
+- name: RegionIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-region-iread-only-collection-ok-response
+- name: RegionOkResponse
+  property_count: 2
+  slug: appyway-region-ok-response
+- name: RestrictionTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-restriction-type-iread-only-collection-ok-response
+- name: StringOkResponse
+  property_count: 2
+  slug: appyway-string-ok-response
+- name: VehicleTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-vehicle-type-iread-only-collection-ok-response
+- name: WfsStreamActionResultOkResponse
+  property_count: 2
+  slug: appyway-wfs-stream-action-result-ok-response
+- name: ZoneDefaultRulesResultOkResponse
+  property_count: 2
+  slug: appyway-zone-default-rules-result-ok-response
+- name: ZoneOkResponse
+  property_count: 2
+  slug: appyway-zone-ok-response
+- name: ZoneSearchResponseOkResponse
+  property_count: 2
+  slug: appyway-zone-search-response-ok-response
+- name: ZoneTypeIReadOnlyCollectionOkResponse
+  property_count: 2
+  slug: appyway-zone-type-iread-only-collection-ok-response
 - name: ParkingAvailability
   property_count: 9
   slug: parking-availability
@@ -565,21 +724,21 @@ modified: '2026-09-04'
 name: AppyWay
 nav: Providers
 network: true
-overview: 'AppyWay publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorities API, AuthorityTypes API, Availability API, and 27 more. Tagged areas include Parking, Traffic, Urban Mobility, Smart Cities, and EV Charging.
+overview: 'AppyWay publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Authorities API, AuthorityTypes API, Availability API, and 27 more. Tagged areas include Parking, Traffic, Urban Mobility, Smart Cities, and EV Charging.
 
 
   The AppyWay catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AppyWay''s developer surface includes authentication, engineering blog, changelog, sandbox, API reference, getting-started guide, support, and 39 more developer resources.'
+  AppyWay''s developer surface includes authentication, engineering blog, changelog, sandbox, API reference, getting-started guide, support, and 40 more developer resources.'
 plans:
-- name: Appyway Plans Pricing
+- name: AppyWay Plans Pricing
   plan_count: 1
   slug: appyway-plans-pricing
-random_paper: 11
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Appyway Rate Limits
+  name: AppyWay Rate Limits
   slug: appyway-rate-limits
 rules:
 - authorship: generated
@@ -606,28 +765,51 @@ rules:
     warn: 17
   slug: appyway-spectral-rules
 scopes:
-- name: Appyway Scopes
+- name: AppyWay Scopes
   scope_count: 0
   slug: appyway-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 54.9
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.62
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 78.4
+    artifact_dirs: 41
+    catalog_earned: 82.0
     catalog_earned_first_party: 16.0
-    catalog_gap: 36.6
+    catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.9
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 45.5
-    contract_quality: 60.9
+    contract_quality: 68.9
     developer_ergonomics: 67.3
     discoverability: 73.2
-    operational_transparency: 39.5
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 54.7
   provenance:
     agentic_access: derived
@@ -644,9 +826,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -654,11 +836,11 @@ score:
 screenshot: https://apis.io/screenshots/appyway/appyway-2026-06-20T172339.png
 security:
 - kind: authentication
-  name: Appyway Authentication
+  name: AppyWay Authentication
   slug: appyway-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Appyway Domain Security
+  name: AppyWay Domain Security
   slug: appyway-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

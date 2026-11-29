@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -65,6 +69,11 @@ common:
   title: ''
   type: Plans
   url: https://www.govenda.com/pricing/
+- group: other
+  href: https://artifacts.apis.io/govenda/compliance/govenda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/govenda-compliance.yml
 created: '2026-07-05'
 description: Govenda (formerly BoardBookit, acquired by OnBoard in 2024) is board management and governance software - a secure board portal for scheduling and running board and committee meetings, distributing board books and documents, managing directors and members, capturing votes and minutes, and reporting to administrators. Access is delivered through web and mobile applications for board professionals, administrators, directors, and executives. As of this cataloging, Govenda does NOT publish a public or partner developer API, an API reference, or developer documentation. Integration is limited to identity and productivity connectors - single sign-on (for example Okta), Microsoft 365 in-browser collaboration, calendar connectivity, two-factor authentication, and biometric login. Any programmatic or SCIM/provisioning access would need to be arranged directly with Govenda/OnBoard sales; there is no self-serve, documented API surface to model. This entry is therefore a stub - no API endpoints
   are claimed or modeled.
@@ -75,12 +84,23 @@ name: Govenda
 nav: Providers
 network: true
 overview: Govenda is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Board Management, Governance, Meetings, and Documents.
-random_paper: 20
+random_paper: 12
 score:
   band: minimal
-  composite: 4.9
+  composite: 4.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 6.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.52
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
@@ -88,21 +108,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 4.9
+  previous_composite: 4.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

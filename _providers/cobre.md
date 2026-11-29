@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.cobre.co
@@ -162,6 +166,11 @@ common:
   title: ''
   type: DataModel
   url: data-model/cobre-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/cobre/compliance/cobre-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cobre-compliance.yml
 created: '2026-07-17'
 description: Cobre is a Latin American B2B payments and treasury platform that gives finance teams, fintechs, PSPs and banks a single API and portal to move money in and out of Colombia and Mexico (and via Fedwire in the United States) and across borders. Its modular products cover Local Payments (Bre-B, Fast Pay, ACH and PSE in Colombia; SPEI and CLABEs in Mexico), Cross Border Payments with FX quotes, Global Payouts in stablecoins, and Connect for centralizing and reconciling bank accounts. The developer API is a REST platform (v1) with bearer-JWT auth via a credential exchange, required idempotency on money movements, page-based pagination, a 30 TPS rate limit, HMAC-signed webhook notifications, and a full portal for maker-checker approvals, reconciliation and reporting. Cobre is a QED Investors portfolio company.
 image: https://cdn.prod.website-files.com/67e310fc26a7ea5ef01f179f/68517f73899598147cb51036_banner_site.avif
@@ -180,17 +189,28 @@ overview: 'Cobre is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Cobre catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Cobre''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, sandbox, and 16 more developer resources.'
-random_paper: 19
+  Cobre''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, sandbox, and 17 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Cobre Rate Limits
   slug: cobre-rate-limits
 score:
-  band: developing
-  composite: 39.3
+  band: thin
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.4
+      score: 12.6
+      weight: 0.15
+    base: 39.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.58
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -198,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 40.6
     developer_ergonomics: 64.3
     discoverability: 71.7
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -212,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 39.3
+  previous_composite: 38.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -221,9 +241,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

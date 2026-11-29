@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Bank Of America Agentic Access
+  name: Bank of America Agentic Access
   operation_count: 11
   slug: bank-of-america-agentic-access
   summary_line: 11 operations · 2 acting
@@ -52,31 +56,76 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Bank of America — 2 operation(s) for accounts.
   name: Bank of America Accounts API
+  phrasing_intents:
+  - id: listAccounts
+    intent: List CashPro accounts
+    question: Which checking and savings accounts does my CashPro client have?
+  - id: getAccount
+    intent: Get a CashPro account's balance
+    question: What is the current balance of one of my CashPro accounts?
+  phrasing_ops: 2
   slug: bank-of-america-accounts-api
 - baseURL: https://api.bankofamerica.com/cashpro/v1
   baseurl_source: declared
   description: The Balances API from Bank of America — 1 operation(s) for balances.
   name: Bank of America Balances API
+  phrasing_intents:
+  - id: getAccountBalances
+    intent: Get a cash account's balances
+    question: What is the current and available balance of a cash account?
+  phrasing_ops: 1
   slug: bank-of-america-balances-api
-- baseURL: https://api.bankofamerica.com/cashpro/v1
-  baseurl_source: declared
+- baseURL: https://api.bankofamerica.com
+  baseurl_source: contract
   description: Banking operations
   name: Bank of America Banking API
+  phrasing_intents:
+  - id: getStatus
+    intent: Check the API status
+    question: Is the API up and running right now?
+  phrasing_ops: 1
   slug: bank-of-america-banking-api
 - baseURL: https://api.bankofamerica.com/cashpro/v1
   baseurl_source: declared
   description: The Payments API from Bank of America — 2 operation(s) for payments.
   name: Bank of America Payments API
+  phrasing_intents:
+  - id: initiatePayment
+    intent: Initiate a payment
+    question: How do I send a wire or ACH payment from my account?
+  - id: listPayments
+    intent: List payment transactions
+    question: Which payments went out between two dates?
+  - id: getPayment
+    intent: Get a payment's status
+    question: Has my payment been processed yet?
+  - id: cancelPayment
+    intent: Cancel a pending payment
+    question: Can I stop a payment that hasn't gone out yet?
+  phrasing_ops: 4
   slug: bank-of-america-payments-api
 - baseURL: https://api.bankofamerica.com/cashpro/v1
   baseurl_source: declared
   description: The Statements API from Bank of America — 2 operation(s) for statements.
   name: Bank of America Statements API
+  phrasing_intents:
+  - id: listStatements
+    intent: List account statements
+    question: Which account statements are available for download?
+  - id: getStatement
+    intent: Get an account statement
+    question: How do I download a specific statement?
+  phrasing_ops: 2
   slug: bank-of-america-statements-api
 - baseURL: https://api.bankofamerica.com/cashpro/v1
   baseurl_source: declared
   description: The Transactions API from Bank of America — 1 operation(s) for transactions.
   name: Bank of America Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List transactions for an account
+    question: What transactions have posted to an account this month?
+  phrasing_ops: 1
   slug: bank-of-america-transactions-api
 artifact_total: 85
 collections:
@@ -264,7 +313,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Bank Of America Finops
+  name: Bank of America Finops
   primary_unit: transaction
   service_category: Corporate Banking / Treasury Services
   slug: bank-of-america-finops
@@ -368,7 +417,7 @@ modified: '2026-05-19'
 name: Bank of America
 nav: Providers
 network: true
-overview: 'Bank of America publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Balances API, Banking API, and 3 more. Tagged areas include Banking, Corporate Banking, Finance, Payments, and Treasury.
+overview: 'Bank of America publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Balances API, Banking API, and 3 more. Tagged areas include Banking, Corporate Banking, Finance, Payments, and Treasury.
 
 
   The Bank of America catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -376,7 +425,7 @@ overview: 'Bank of America publishes 6 API contracts indexed on the [APIs.io](ht
 
   Bank of America''s developer surface includes support, authentication, documentation, signup flow, engineering blog, and 16 more developer resources.'
 plans:
-- name: Bank Of America Plans Pricing
+- name: Bank of America Plans Pricing
   plan_count: 1
   slug: bank-of-america-plans-pricing
 press:
@@ -395,10 +444,10 @@ press:
 - date: ''
   title: Bank of America's Moynihan Says AI's Economic Benefit Is ' ...
   url: https://www.bloomberg.com/news/articles/2025-12-22/bofa-s-moynihan-says-ai-s-economic-benefit-is-kicking-in-more
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Bank Of America Rate Limits
+  name: Bank of America Rate Limits
   slug: bank-of-america-rate-limits
 rules:
 - authorship: generated
@@ -425,15 +474,32 @@ rules:
     warn: 13
   slug: bank-of-america-spectral-rules
 scopes:
-- name: Bank Of America Scopes
+- name: Bank of America Scopes
   scope_count: 4
   slug: bank-of-america-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: thin
-  composite: 38.3
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -441,13 +507,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 59.0
+    contract_quality: 64.3
     developer_ergonomics: 20.2
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 38.3
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.7
   provenance:
     agentic_access: derived
     contracts:
@@ -460,9 +532,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -470,11 +542,11 @@ score:
 screenshot: https://apis.io/screenshots/bank-of-america/bank-of-america-2026-06-20T172951.png
 security:
 - kind: authentication
-  name: Bank Of America Authentication
+  name: Bank of America Authentication
   slug: bank-of-america-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Bank Of America Domain Security
+  name: Bank of America Domain Security
   slug: bank-of-america-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bank-of-america
@@ -484,7 +556,7 @@ tags:
 - Finance
 - Payments
 - Treasury
-- CashPro
+- Cash Pro
 - Fortune 100
 - Consumer Banking
 use_cases:

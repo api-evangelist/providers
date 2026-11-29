@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Us Space Comman Agentic Access
+  name: US Space Command Agentic Access
   operation_count: 8
   slug: us-space-comman-agentic-access
   summary_line: 8 operations · 1 acting
@@ -151,7 +155,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Us Space Comman Finops
+  name: US Space Command Finops
   primary_unit: request
   service_category: API
   slug: us-space-comman-finops
@@ -175,7 +179,7 @@ modified: '2026-05-19'
 name: US Space Command
 nav: Providers
 network: true
-overview: 'US Space Command publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Conjunction Data API, Decay and Reentry API, and 3 more. Tagged areas include Federal Government, Space, Space Situational Awareness, Satellite Tracking, and Open Data.
+overview: 'US Space Command publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authentication API, Conjunction Data API, Decay and Reentry API, and 3 more. Tagged areas include Federal Government, Space, Space Situational Awareness, Satellite Tracking, and Open Data.
 
 
   The US Space Command catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -183,13 +187,13 @@ overview: 'US Space Command publishes 6 API contracts indexed on the [APIs.io](h
 
   US Space Command''s developer surface includes authentication and 6 more developer resources.'
 plans:
-- name: Us Space Comman Plans Pricing
+- name: US Space Command Plans Pricing
   plan_count: 3
   slug: us-space-comman-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Us Space Comman Rate Limits
+  name: US Space Command Rate Limits
   slug: us-space-comman-rate-limits
 rules:
 - authorship: generated
@@ -217,7 +221,24 @@ rules:
   slug: us-space-comman-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.81
   coverage:
     artifact_dirs: 16
     catalog_earned: 50.5
@@ -227,18 +248,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 55.6
+    contract_quality: 60.6
     developer_ergonomics: 31.0
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.9
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -251,9 +272,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -261,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/us-space-comman/us-space-comman-2026-06-20T200629.png
 security:
 - kind: authentication
-  name: Us Space Comman Authentication
+  name: US Space Command Authentication
   slug: us-space-comman-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Us Space Comman Domain Security
+  name: US Space Command Domain Security
   slug: us-space-comman-domain-security
   summary_line: TLSv1.3
 slug: us-space-comman

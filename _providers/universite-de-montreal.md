@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Université de Montréal''s campus single sign-on, published as machine-readable SAML 2.0 entity metadata. The document declares an IDPSSODescriptor supporting SAML 2.0, SAML 1.1 and the legacy urn:mace:'
@@ -57,21 +61,25 @@ apis:
   slug: worldcat-discovery
 - baseURL: https://www.recherche.umontreal.ca/vitrine/rest/api/1.8/umontreal
   baseurl_source: declared
+  conformant_ops: 0
   description: Persistent identifier (idsadvr) lookup for individuals and research units.
   name: Université de Montréal Identifiants API
   slug: universite-de-montreal-identifiants-api
 - baseURL: https://www.recherche.umontreal.ca/vitrine/rest/api/1.8/umontreal
   baseurl_source: declared
+  conformant_ops: 0
   description: Full record retrieval by persistent identifier.
   name: Université de Montréal Informations API
   slug: universite-de-montreal-informations-api
 - baseURL: https://www.recherche.umontreal.ca/vitrine/rest/api/1.8/umontreal
   baseurl_source: declared
+  conformant_ops: 2
   description: SOLR-backed search across the Vitrine-Recherche showcases.
   name: Université de Montréal Recherche API
   slug: universite-de-montreal-recherche-api
 - baseURL: https://www.recherche.umontreal.ca/vitrine/rest/api/1.8/umontreal
   baseurl_source: declared
+  conformant_ops: 9
   description: Controlled reference values used to filter the identifier services.
   name: Université de Montréal Ressources API
   slug: universite-de-montreal-ressources-api
@@ -183,26 +191,41 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/universite-de-montreal/terms/universite-de-montreal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/universite-de-montreal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/universite-de-montreal/privacy/universite-de-montreal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/universite-de-montreal-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/universite-de-montreal/data-license/universite-de-montreal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/universite-de-montreal-data-license.yml
 created: '2026-06-03'
 description: Université de Montréal (UdeM) is Québec's largest French-language public research university and, with its two affiliated schools, the second-largest research complex in Canada. Its programmable footprint is small, real, and almost entirely research-facing — and it is important to say plainly what UdeM does and does not operate, because this profile previously claimed 36 APIs it does not have. UdeM genuinely operates two machine-readable surfaces. The first is the SADVR REST API (Service d'accès aux données de la Vitrine-Recherche), built in-house by the Centre d'expertise numérique pour la recherche and serving UdeM's faculties, departments, job titles, programmes, disciplines, research-expertise keywords and its own persistent identifiers (idsadvr) for 3,516 indexed researchers and 429 research units — read-only, keyless, French-first, documented on the institution's own wiki, and confirmed live on 2026-08-30. The second is UdeM's Shibboleth Identity Provider, which publishes
   SAML 2.0 entity metadata under the institution's own domain; it is institution-operated by definition and is the kind of surface this cohort systematically fails to catalogue. Everything else in UdeM's footprint is a tenancy. PAPYRUS, the institutional repository, moved to Scholaris, the CRKN-hosted national DSpace service, so its OAI-PMH and DSpace REST contracts are DSpace's. UdeM's research data lives in a collection on Borealis, the shared Canadian Dataverse operated by Scholars Portal, so that contract is Dataverse's. Library discovery runs on OCLC WorldCat, and the LMS is Moodle. The data in all four is UdeM's; the engineering is not. There is no central developer portal, no self-service credential, no OAuth authorization server and no published status page. api.umontreal.ca resolves and answers, but returns HTTP 400 with an empty body on every anonymous path and is documented nowhere — an internal gateway, not a public API.
 examples:
 - key_count: 9
-  name: Universite De Montreal Sadvr Ressource Domaineetude Example
+  name: Université de Montréal Sadvr Ressource Domaineetude Example
   slug: universite-de-montreal-sadvr-ressource-domaineetude-example
 - key_count: 9
-  name: Universite De Montreal Sadvr Ressource Faculte Example
+  name: Université de Montréal Sadvr Ressource Faculte Example
   slug: universite-de-montreal-sadvr-ressource-faculte-example
 - key_count: 9
-  name: Universite De Montreal Sadvr Ressource Langue Example
+  name: Université de Montréal Sadvr Ressource Langue Example
   slug: universite-de-montreal-sadvr-ressource-langue-example
 - key_count: 9
-  name: Universite De Montreal Sadvr Ressource Typeuniterech Example
+  name: Université de Montréal Sadvr Ressource Typeuniterech Example
   slug: universite-de-montreal-sadvr-ressource-typeuniterech-example
 finops:
 - has_sources: true
   method: generated
-  name: Universite De Montreal Finops
+  name: Université de Montréal Finops
   primary_unit: ''
   service_category: Education
   slug: universite-de-montreal-finops
@@ -231,15 +254,15 @@ overview: 'Université de Montréal publishes 1 API contract indexed on the [API
   The Université de Montréal catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Université de Montréal''s developer surface includes documentation, API reference, engineering blog, authentication, and 20 more developer resources.'
+  Université de Montréal''s developer surface includes documentation, API reference, engineering blog, authentication, and 23 more developer resources.'
 plans:
-- name: Universite De Montreal Plans Pricing
+- name: Université de Montréal Plans Pricing
   plan_count: 2
   slug: universite-de-montreal-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Universite De Montreal Rate Limits
+  name: Université de Montréal Rate Limits
   slug: universite-de-montreal-rate-limits
 rules:
 - authorship: derived
@@ -254,15 +277,26 @@ rules:
     warn: 6
   slug: universite-de-montreal-sadvr-rules
 scopes:
-- name: Universite De Montreal Scopes
+- name: Université de Montréal Scopes
   scope_count: 0
   slug: universite-de-montreal-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.5
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 29.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.59
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -270,12 +304,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 21.2
-    contract_quality: 25.6
+    contract_quality: 28.1
     developer_ergonomics: 31.0
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -283,7 +317,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.5
+  previous_composite: 30.6
   provenance:
     conformance: first-party
     contracts:
@@ -296,9 +330,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -307,11 +341,11 @@ score:
 screenshot: https://apis.io/screenshots/universite-de-montreal/universite-de-montreal-2026-06-20T200115.png
 security:
 - kind: authentication
-  name: Universite De Montreal Authentication
+  name: Université de Montréal Authentication
   slug: universite-de-montreal-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Universite De Montreal Domain Security
+  name: Université de Montréal Domain Security
   slug: universite-de-montreal-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: universite-de-montreal

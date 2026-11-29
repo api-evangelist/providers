@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/imile-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/imile/terms/imile-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/imile-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/imile/privacy/imile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/imile-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/imile/data-license/imile-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/imile-data-license.yml
 created: '2026-07-17'
 description: iMile is a technology-driven last-mile delivery and e-commerce logistics company founded in 2017 and headquartered in Dubai, United Arab Emirates. Led by founder and CEO Rita Huang, iMile provides express parcel delivery, cash-on-delivery (COD), domestic and international express, dropshipping, order fulfillment, warehousing, storage, and reverse logistics / return management across more than 30 countries spanning the Middle East, China, Latin America, Africa, Europe, and Australia. The company operates its own routing, tracking, and delivery technology and employs over 20,000 people. iMile assigns each shipment a 13-digit tracking number; parcel tracking is available on imile.com and through major third-party tracking aggregators. iMile does not currently publish a first-party public developer API or open platform, so this profile captures its identity and domain-security posture.
 image: https://www.imile.com/favicon.png
@@ -80,13 +99,24 @@ network: true
 overview: 'iMile is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logistics, Last Mile Delivery, E-Commerce, and Couriers.
 
 
-  iMile''s developer surface includes support, engineering blog, and 5 more developer resources.'
-random_paper: 0
+  iMile''s developer surface includes support, engineering blog, and 8 more developer resources.'
+random_paper: 8
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.41
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,11 +124,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -108,15 +138,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 10.3
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +156,7 @@ score:
 screenshot: https://apis.io/screenshots/imile/imile-2026-07-25T222136.png
 security:
 - kind: domain-security
-  name: Imile Domain Security
+  name: iMile Domain Security
   slug: imile-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: imile

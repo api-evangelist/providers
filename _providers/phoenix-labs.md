@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://phxlabs.ca/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/phoenix-labs/terms/phoenix-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phoenix-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phoenix-labs/privacy/phoenix-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phoenix-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phoenix-labs/eligibility/phoenix-labs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phoenix-labs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/phoenix-labs/ai-preferences/phoenix-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/phoenix-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/phoenix-labs/data-license/phoenix-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/phoenix-labs-data-license.yml
 created: '2026-07-17'
 description: Phoenix Labs is an independent video game developer with studios in Vancouver and Montreal, building immersive online worlds and community-driven games. Its titles include the free-to-play action RPG Dauntless and the cozy life-sim Fae Farm. The studio operates player-facing support and account services for its games but does not publish a public developer platform, API program, or SDKs. This profile was surfaced as a portfolio company of Sapphire Ventures and enriched into the API Evangelist network; its API surface is currently none.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/phoenix-labs.png
@@ -76,13 +105,24 @@ network: true
 overview: 'Phoenix Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Video Games, Game Development, and Entertainment.
 
 
-  Phoenix Labs'' developer surface includes support and 5 more developer resources.'
-random_paper: 2
+  Phoenix Labs'' developer surface includes support and 10 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.07
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

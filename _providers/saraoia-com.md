@@ -1,0 +1,164 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/saraoia-com/llms/saraoia-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/saraoia-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/saraoia-com/mcp/saraoia-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/saraoia-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/saraoia-com/hosts/saraoia-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/saraoia-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/saraoia-com/vendors/saraoia-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/saraoia-com-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/saraoia-com/security/saraoia-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/saraoia-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://saraoia.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://saraoia.com/privacidad
+coverage:
+  checked: '2026-11-23'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contract was found; only an MCP endpoint is present.
+  evidence:
+  - status: 200
+    url: https://saraoia.com/mcp
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-23'
+description: Sarao is a community platform that aggregates free AI and machine‑learning meetups, hackathons, workshops and talks across Spain. It curates weekly events, allows organizers to propose gatherings, and provides a newsletter and sponsorship options. The site emphasizes open, in‑person learning without commercial courses or paid events.
+image: https://saraoia.com/og.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at saraoia.com.
+  name: Sarao MCP Server
+  slug: saraoia-com-mcp-yml
+modified: '2026-11-23'
+name: Sarao
+nav: Providers
+network: true
+overview: Sarao is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Community, Event, and Spain.
+random_paper: 8
+score:
+  band: minimal
+  composite: 5.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 7.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.81
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 27.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 88.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 58.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Sarao Domain Security
+  slug: saraoia-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: saraoia-com
+tags:
+- Company
+- Artificial Intelligence
+- Community
+- Event
+- Spain
+- Meetups
+website: https://saraoia.com/
+---

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Simetrik''s hosted remote Model Context Protocol server. An MCP client adds one URL and signs in with a Simetrik account over OAuth 2.1 (authorization code + PKCE, dynamic client registration) - there '
@@ -187,6 +191,16 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/simetrik-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/simetrik/privacy/simetrik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simetrik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simetrik/compliance/simetrik-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/simetrik-compliance.yml
 created: '2026-08-27'
 description: 'Simetrik is an AI-powered financial control and reconciliation platform, founded in Bogota, Colombia, that sits underneath a company''s finance stack and reconciles transactions across payment gateways, banks, card networks, ERPs, internal ledgers and operational systems. The platform pairs a no-code reconciliation engine (native sources, segments, calculated columns, unions, joins, groups, standard and advanced reconciliations, sweeps, compensations, consolidations, opening records and data exports) with an Accounting Translator, an Operation Center, scheduling, alarms and approvals. Its developer surface is deliberately agent-first rather than REST-first: Simetrik publishes a cross-platform `simetrik` CLI, a versioned Claude Agent Skill bundle shipped in lockstep with that CLI, and a hosted remote MCP server at https://mcp.us.simetrik.com/mcp that an MCP client connects to with a single URL and an OAuth sign-in, with no API key to create or rotate. Customers are concentrated
   in payments and financial services: PSPs, acquirers, issuers, marketplaces, neobanks, banks and retailers.'
@@ -211,12 +225,12 @@ network: true
 overview: 'Simetrik is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reconciliation, Financial Operations, Payments, and Accounting.
 
 
-  Simetrik''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 24 more developer resources.'
+  Simetrik''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 26 more developer resources.'
 plans:
 - name: Simetrik Plans Pricing
   plan_count: 0
   slug: simetrik-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 3
   name: Simetrik Rate Limits
@@ -228,9 +242,20 @@ scopes:
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 46.3
+  composite: 45.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.43
+      facet: regulatory
+      mean: 19.5
+      score: 35.7
+      weight: 0.15
+    base: 43.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.46
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -238,18 +263,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 76.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 46.3
+  previous_composite: 45.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -260,8 +285,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 35.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

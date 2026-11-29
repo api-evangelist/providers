@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Linear App Agentic Access
+  name: Linear Agentic Access
   operation_count: 2
   slug: linear-app-agentic-access
   summary_line: 2 operations · 2 acting
@@ -212,6 +216,36 @@ common:
   title: ''
   type: LlmsText
   url: https://linear.app/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/linear-app/terms/linear-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linear-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linear-app/privacy/linear-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linear-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linear-app/compliance/linear-app-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/linear-app-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/linear-app/eligibility/linear-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linear-app-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linear-app/ai-preferences/linear-app-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linear-app-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linear-app/data-license/linear-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linear-app-data-license.yml
 created: '2026-05-23'
 description: Linear is an issue tracking and product development platform for software teams covering Intake, Plan, Build, Diffs (code review), and Monitor. The public developer surface is a GraphQL API at https://api.linear.app/graphql with OAuth 2.0 and personal API key auth, signed webhooks, a TypeScript SDK, an Agent SDK / Agent Interaction Guidelines for AI agents, and integrations with GitHub, Slack, Figma, Cursor, Codex, GitHub Copilot, and others. Serves 25,000+ product teams.
 features:
@@ -231,7 +265,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Linear App Finops
+  name: Linear Finops
   primary_unit: ''
   service_category: API
   slug: linear-app-finops
@@ -253,26 +287,37 @@ network: true
 overview: 'Linear is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Project Management, Issue Tracking, Productivity, Software-as-a-Service, and GraphQL.
 
 
-  Linear''s developer surface includes signup flow, documentation, API reference, authentication, pricing, changelog, engineering blog, and 29 more developer resources.'
+  Linear''s developer surface includes signup flow, documentation, API reference, authentication, pricing, changelog, engineering blog, and 35 more developer resources.'
 plans:
-- name: Linear App Plans Pricing
+- name: Linear Plans Pricing
   plan_count: 1
   slug: linear-app-plans-pricing
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Linear App Rate Limits
+  name: Linear Rate Limits
   slug: linear-app-rate-limits
 scopes:
-- name: Linear App Scopes
+- name: Linear Scopes
   scope_count: 4
   slug: linear-app-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.1
+  band: developing
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 35.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.61
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 34.0
     catalog_earned_first_party: 0.0
     catalog_gap: 81.0
@@ -280,13 +325,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 63.3
-    operational_transparency: 60.5
-  previous_composite: 38.1
+    operational_transparency: 59.5
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     mcp: first-party
@@ -296,8 +341,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -306,15 +351,15 @@ score:
 screenshot: https://apis.io/screenshots/linear-app/linear-app-2026-06-20T184548.png
 security:
 - kind: domain-security
-  name: Linear App Domain Security
+  name: Linear Domain Security
   slug: linear-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Linear App Vulnerability Disclosure
+  name: Linear Vulnerability Disclosure
   slug: linear-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Linear App Trust Center
+  name: Linear Trust Center
   slug: linear-app-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: linear-app

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -107,6 +111,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.getboon.ai/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/getboon-ai/terms/getboon-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getboon-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getboon-ai/privacy/getboon-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getboon-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getboon-ai/compliance/getboon-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/getboon-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/getboon-ai/eligibility/getboon-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getboon-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getboon-ai/ai-preferences/getboon-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getboon-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/getboon-ai/data-license/getboon-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getboon-ai-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: No public machine‑readable API specification (OpenAPI, GraphQL, AsyncAPI, or gRPC) was found on the provider's API host.
@@ -126,38 +160,49 @@ network: true
 overview: 'Boon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Construction, Estimating, Software, and Startups.
 
 
-  Boon''s developer surface includes engineering blog, pricing, support, and 12 more developer resources.'
-random_paper: 13
+  Boon''s developer surface includes engineering blog, pricing, support, and 18 more developer resources.'
+random_paper: 9
 scopes:
-- name: Getboon Ai Scopes
+- name: Boon Scopes
   scope_count: 0
   slug: getboon-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.2
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 21.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.07
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.4
+  previous_composite: 22.1
   provenance:
     conformance: unknown
     mcp: derived
@@ -166,10 +211,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -177,15 +222,15 @@ score:
 screenshot: https://apis.io/screenshots/getboon-ai/getboon-ai-2026-11-03T132650.png
 security:
 - kind: authentication
-  name: Getboon Ai Authentication
+  name: Boon Authentication
   slug: getboon-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Getboon Ai Domain Security
+  name: Boon Domain Security
   slug: getboon-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Getboon Ai Trust Center
+  name: Boon Trust Center
   slug: getboon-ai-trust-center
   summary_line: SOC 2, GDPR
 slug: getboon-ai

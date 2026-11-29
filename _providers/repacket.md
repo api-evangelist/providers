@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -113,6 +117,21 @@ common:
   title: ''
   type: WellKnown
   url: well-known/repacket-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/repacket/terms/repacket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/repacket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/repacket/privacy/repacket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/repacket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/repacket/eligibility/repacket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/repacket-eligibility.yml
 created: '2026-07-17'
 description: Repacket is an AI-native Secure Web Gateway (SWG) that makes endpoint security simple by blocking the majority of online threats by default. It protects organizations from phishing, malware, and sensitive-data leaks while giving teams visibility and control over AI usage and file uploads. Repacket runs as a managed client on Windows and macOS (deployable via MDM such as Intune, Jamf, and Kandji) and enforces traffic policy through modules for content filtering, data loss prevention (DLP), firewall/category access control, app discovery, phishing and session protection, just-in-time exceptions, and audit logging. Policy is expressed through a Protocol Buffers configuration schema. Backed by Initialized Capital.
 image: https://cdn.prod.website-files.com/6793e21cbf750f00f470df62/688a5c5d6c71954566bc66a1_image%20(5).png
@@ -124,13 +143,24 @@ network: true
 overview: 'Repacket is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Saas, Security, Secure Web Gateway, and Data Loss Prevention.
 
 
-  Repacket''s developer surface includes documentation, getting-started guide, engineering blog, support, pricing, signup flow, changelog, and 10 more developer resources.'
-random_paper: 7
+  Repacket''s developer surface includes documentation, getting-started guide, engineering blog, support, pricing, signup flow, changelog, and 13 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 30.3
+  composite: 31.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 32.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.05
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -138,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 38.1
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 30.3
+    operational_transparency: 19.0
+  previous_composite: 31.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

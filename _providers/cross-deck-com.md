@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.cross-deck.com
@@ -46,7 +50,7 @@ apis:
   description: 'Crossdeck API as documented publicly: 33 operations. Contract generated from the documentation by API Evangelist (2026-11-04); not the provider''s own document.'
   name: Crossdeck API
   slug: cross-deck-com-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Cross Deck Com Webhooks
@@ -198,6 +202,14 @@ coverage:
   state: unreadable
 created: '2026-11-04'
 description: Crossdeck provides a unified SDK for subscription revenue, product analytics, and error tracking across platforms. It consolidates signals into a single customer timeline, supporting Apple, Google Play, Stripe, and web integrations. The service offers a free tier until your app generates revenue, aiming to simplify monetization and insight for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: Crossdeck Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: cross-deck-com-finops
+  template: false
 image: https://cross-deck.com/assets/og-card.jpg
 json_schemas:
 - name: GetV1ConfigResponse
@@ -236,10 +248,10 @@ overview: 'Crossdeck is listed with 1 API on the [APIs.io](https://apis.io/) net
 
   Crossdeck''s developer surface includes CLI, changelog, authentication, getting-started guide, documentation, API reference, pricing, and 23 more developer resources.'
 plans:
-- name: Cross Deck Com Plans Pricing
+- name: Crossdeck Plans Pricing
   plan_count: 5
   slug: cross-deck-com-plans-pricing
-random_paper: 2
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -255,21 +267,40 @@ rules:
   slug: cross-deck-com-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 52.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.67
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 29
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 84.2
+    access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 36.1
+    contract_quality: 36.8
     developer_ergonomics: 54.8
-    discoverability: 66.1
-    operational_transparency: 50.0
+    discoverability: 73.2
+    operational_transparency: 45.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.4
   provenance:
     conformance: first-party
     contracts:
@@ -288,19 +319,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Cross Deck Com Authentication
+  name: Crossdeck Authentication
   slug: cross-deck-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cross Deck Com Domain Security
+  name: Crossdeck Domain Security
   slug: cross-deck-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: cross-deck-com

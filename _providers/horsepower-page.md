@@ -1,0 +1,208 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Horsepower yard management platform, documented at the guides page.
+  name: Horsepower API
+  slug: horsepower-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/horsepower-page/plans/horsepower-page-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/horsepower-page-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/horsepower-page/conformance/horsepower-page-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/horsepower-page-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/horsepower-page/llms/horsepower-page-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/horsepower-page-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/horsepower-page/well-known/horsepower-page-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/horsepower-page-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/horsepower-page/hosts/horsepower-page-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/horsepower-page-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://horsepower.page/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://horsepower.page/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://horsepower.page/media
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://horsepower.page/guides
+- group: auth
+  href: https://artifacts.apis.io/horsepower-page/security/horsepower-page-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/horsepower-page-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://horsepower.page/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://horsepower.page/plans
+- group: start
+  title: ''
+  type: SignUp
+  url: https://horsepower.page/signup
+- group: start
+  title: ''
+  type: Login
+  url: https://horsepower.page/login
+coverage:
+  checked: '2026-11-11'
+  detail: Documentation pages are HTML only and no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 200
+    url: https://horsepower.page/guides
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-11'
+description: Horsepower provides a comprehensive yard and stable management application designed for livery yards, riding schools, racing yards, and horse owners. The platform enables tracking of horses, treatments, feeds, fields, shared calendars, billing, and team collaboration. It offers a free tier for small yards and paid plans for larger operations, aiming to streamline stable management and improve operational efficiency.
+image: https://horsepower.page/og-image.png?v=2
+layout: provider
+modified: '2026-11-11'
+name: Horsepower
+nav: Providers
+network: true
+overview: 'Horsepower is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Stable Management, Yard Software, Horse Owners, and Free Tier.
+
+
+  Horsepower''s developer surface includes documentation, pricing, signup flow, and 11 more developer resources.'
+plans:
+- name: Horsepower Plans Pricing
+  plan_count: 4
+  slug: horsepower-page-plans-pricing
+random_paper: 0
+score:
+  band: emerging
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 23.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.56
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 44.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 71.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 66.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.6
+  provenance:
+    conformance: first-party
+    mcp: unknown
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Horsepower Domain Security
+  slug: horsepower-page-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: horsepower-page
+tags:
+- Company
+- Stable Management
+- Yard Software
+- Horse Owners
+- Free Tier
+website: https://horsepower.page/
+---

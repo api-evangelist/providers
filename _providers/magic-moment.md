@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 0
@@ -48,38 +52,38 @@ agentic_access:
   summary_line: 111 operations · 51 acting
 api_count: 10
 apis:
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The aggregate API from Magic Moment — 2 operation(s) for aggregate.
   name: Magic Moment Aggregate API
   slug: magic-moment-aggregate-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://suite.magicmoment.co.jp
+  baseurl_source: contract
   description: The calendars API from Magic Moment — 4 operation(s) for calendars.
   name: Magic Moment Calendars API
   slug: magic-moment-calendars-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://call.magicmoment.co.jp
+  baseurl_source: contract
   description: The call-log API from Magic Moment — 2 operation(s) for call-log.
   name: Magic Moment Call Log API
   slug: magic-moment-call-log-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://call.magicmoment.co.jp
+  baseurl_source: contract
   description: The capability API from Magic Moment — 1 operation(s) for capability.
   name: Magic Moment Capability API
   slug: magic-moment-capability-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://call.magicmoment.co.jp
+  baseurl_source: contract
   description: The conference API from Magic Moment — 3 operation(s) for conference.
   name: Magic Moment Conference API
   slug: magic-moment-conference-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://hubspot.magicmoment.co.jp
+  baseurl_source: contract
   description: The engagement_sync_settings API from Magic Moment — 2 operation(s) for engagement_sync_settings.
   name: Magic Moment Engagement Sync Settings API
   slug: magic-moment-engagement-sync-settings-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://hubspot.magicmoment.co.jp
+  baseurl_source: contract
   description: The fetch_hubspot API from Magic Moment — 3 operation(s) for fetch_hubspot.
   name: Magic Moment Fetch Hubspot API
   slug: magic-moment-fetch-hubspot-api
@@ -88,53 +92,53 @@ apis:
   description: The fetch_sfdc API from Magic Moment — 3 operation(s) for fetch_sfdc.
   name: Magic Moment Fetch Sfdc API
   slug: magic-moment-fetch-sfdc-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://suite.magicmoment.co.jp
+  baseurl_source: contract
   description: The mail API from Magic Moment — 5 operation(s) for mail.
   name: Magic Moment Mail API
   slug: magic-moment-mail-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://hubspot.magicmoment.co.jp
+  baseurl_source: contract
   description: The mappings API from Magic Moment — 2 operation(s) for mappings.
   name: Magic Moment Mappings API
   slug: magic-moment-mappings-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://suite.magicmoment.co.jp
+  baseurl_source: contract
   description: The microsoft365 API from Magic Moment — 2 operation(s) for microsoft365.
   name: Magic Moment Microsoft365 API
   slug: magic-moment-microsoft365-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The performance API from Magic Moment — 9 operation(s) for performance.
   name: Magic Moment Performance API
   slug: magic-moment-performance-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The performance-target API from Magic Moment — 2 operation(s) for performance-target.
   name: Magic Moment Performance Target API
   slug: magic-moment-performance-target-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The playbook-phase API from Magic Moment — 4 operation(s) for playbook-phase.
   name: Magic Moment Playbook Phase API
   slug: magic-moment-playbook-phase-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://suite.magicmoment.co.jp
+  baseurl_source: contract
   description: The profiles API from Magic Moment — 1 operation(s) for profiles.
   name: Magic Moment Profiles API
   slug: magic-moment-profiles-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The sales API from Magic Moment — 2 operation(s) for sales.
   name: Magic Moment Sales API
   slug: magic-moment-sales-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://call.magicmoment.co.jp
+  baseurl_source: contract
   description: The settings API from Magic Moment — 8 operation(s) for settings.
   name: Magic Moment Settings API
   slug: magic-moment-settings-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://hubspot.magicmoment.co.jp
+  baseurl_source: contract
   description: The sync_hubspot API from Magic Moment — 2 operation(s) for sync_hubspot.
   name: Magic Moment Sync Hubspot API
   slug: magic-moment-sync-hubspot-api
@@ -143,28 +147,28 @@ apis:
   description: The sync_sfdc API from Magic Moment — 2 operation(s) for sync_sfdc.
   name: Magic Moment Sync Sfdc API
   slug: magic-moment-sync-sfdc-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://call.magicmoment.co.jp
+  baseurl_source: contract
   description: The utils API from Magic Moment — 1 operation(s) for utils.
   name: Magic Moment Utils API
   slug: magic-moment-utils-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The value API from Magic Moment — 1 operation(s) for value.
   name: Magic Moment Value API
   slug: magic-moment-value-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://suite.magicmoment.co.jp
+  baseurl_source: contract
   description: The zoom API from Magic Moment — 6 operation(s) for zoom.
   name: Magic Moment Zoom API
   slug: magic-moment-zoom-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://hubspot.magicmoment.co.jp
+  baseurl_source: contract
   description: The oauth2 API from Magic Moment — 7 operation(s) for oauth2.
   name: Magic Moment Oauth2 API
   slug: magic-moment-oauth2-api
-- baseURL: https://sfdc.magicmoment.co.jp/
-  baseurl_source: declared
+- baseURL: https://report.magicmoment.co.jp
+  baseurl_source: contract
   description: The Health Check API from Magic Moment — 1 operation(s) for health check.
   name: Magic Moment Health Check API
   slug: magic-moment-health-check-api
@@ -297,6 +301,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/magic-moment/privacy/magic-moment-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/magic-moment-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/magic-moment/compliance/magic-moment-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/magic-moment-compliance.yml
 created: '2026-07-17'
 description: Magic Moment is a Tokyo-based AI sales-automation company whose Magic Moment Playbook platform captures real business facts from deals, calls, email, and meetings and writes them back into Salesforce, HubSpot, and other CRMs as structured sales data. Products include Magic Moment Playbook (AI auto-recording SFA/CRM), Playbook Capture, MM Claw, the Revenue Platform performance-based demand service, and the Magic Moment X managed AI department. The company publishes a Playbook API for developers and partners (announced 2024-04-03, documented at developer.magicmoment.co.jp behind the product login) and serves five anonymous Swagger 2.0 contracts for its Playbook integration services on its production hosts — Salesforce, HubSpot, Office suite (Google Workspace / Microsoft 365), call integration (MiiTel, Zoom Phone), and the reporting/aggregation service. The company is ISO/IEC 27001:2022 certified and publishes an llms.txt.
 finops:
@@ -313,18 +327,18 @@ modified: '2026-08-13'
 name: Magic Moment
 nav: Providers
 network: true
-overview: 'Magic Moment publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aggregate API, Calendars API, Call Log API, and 21 more. Tagged areas include Company, Enterprise, Sales, Artificial Intelligence, and CRM.
+overview: 'Magic Moment publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Aggregate API, Calendars API, Call Log API, and 21 more. Tagged areas include Company, Enterprise, Sales, Artificial Intelligence, and CRM.
 
 
   The Magic Moment catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Magic Moment''s developer surface includes authentication, engineering blog, support, pricing, and 23 more developer resources.'
+  Magic Moment''s developer surface includes authentication, engineering blog, support, pricing, and 25 more developer resources.'
 plans:
 - name: Magic Moment Plans Pricing
   plan_count: 2
   slug: magic-moment-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Magic Moment Rate Limits
@@ -344,9 +358,26 @@ rules:
   slug: magic-moment-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.52
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
@@ -354,9 +385,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 72.4
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 45.7
+    contract_quality: 50.0
     developer_ergonomics: 25.6
     discoverability: 78.6
     operational_transparency: 0.0
@@ -367,7 +398,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 43.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -383,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

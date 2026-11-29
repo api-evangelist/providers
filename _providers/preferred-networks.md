@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.7
-  scored_at: '2026-11-06'
+  score: 9.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The PLaMo API is Preferred Networks' cloud service for its domestically developed PLaMo large language models. Its interface is compatible with the OpenAI API, so existing OpenAI/LangChain client code
@@ -183,6 +187,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/preferred-networks-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/preferred-networks/terms/preferred-networks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/preferred-networks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/preferred-networks/privacy/preferred-networks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/preferred-networks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/preferred-networks/compliance/preferred-networks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/preferred-networks-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/preferred-networks/eligibility/preferred-networks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/preferred-networks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/preferred-networks/ai-preferences/preferred-networks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/preferred-networks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/preferred-networks/data-license/preferred-networks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/preferred-networks-data-license.yml
 created: '2026-08-26'
 description: Preferred Networks, Inc. (PFN) is a Tokyo-based AI company founded in March 2014 that vertically integrates the AI value chain from its own MN-Core AI processors and supercomputing infrastructure through to generative-AI foundation models, solutions and products. PFN develops PLaMo, a Japanese large language model built fully from scratch, and offers it commercially through the cloud-hosted PLaMo API — an OpenAI-compatible chat-completions, tokenize and models service at api.platform.preferredai.jp — alongside on-premises, Amazon Bedrock Marketplace, Snowflake and edge (PLaMo Lite) deployment options. PFN also maintains widely used open-source machine-learning software including Optuna, Chainer, PFRL, pytorch-pfn-extras and the PLaMo Translate CLI, which doubles as a locally hosted MCP server.
 finops:
@@ -206,21 +240,32 @@ network: true
 overview: 'Preferred Networks is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, LLM, and Generative AI.
 
 
-  Preferred Networks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Preferred Networks'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 28 more developer resources.'
 plans:
 - name: Preferred Networks Plans Pricing
   plan_count: 6
   slug: preferred-networks-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 7
   name: Preferred Networks Rate Limits
   slug: preferred-networks-rate-limits
 score:
   band: developing
-  composite: 41.2
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 17.9
+      score: 18.2
+      weight: 0.15
+    base: 41.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.96
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -228,12 +273,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 6.5
+    contract_quality: 7.8
     developer_ergonomics: 54.8
     discoverability: 65.0
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -241,7 +286,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 41.2
+  previous_composite: 42.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -250,9 +295,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

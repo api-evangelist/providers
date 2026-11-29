@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'BeReach API: the agentic API for outreach, a REST API with 80+ operations for searching, retrieving profiles, emails, and sending messages.'
@@ -180,6 +184,26 @@ common:
   title: ''
   type: Support
   url: https://bereach.ai/contact
+- group: commercial
+  href: https://artifacts.apis.io/bereach-ai/terms/bereach-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bereach-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bereach-ai/privacy/bereach-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bereach-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bereach-ai/eligibility/bereach-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bereach-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bereach-ai/ai-preferences/bereach-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bereach-ai-ai-preferences.yml
 coverage:
   checked: '2026-11-02'
   detail: The public API documentation describes endpoints but provides no machine‑readable OpenAPI, GraphQL, or other spec.
@@ -215,15 +239,15 @@ overview: 'BeReach is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The BeReach catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BeReach''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, support, and 21 more developer resources.'
+  BeReach''s developer surface includes changelog, authentication, getting-started guide, documentation, engineering blog, pricing, support, and 25 more developer resources.'
 plans:
-- name: Bereach Ai Plans Pricing
+- name: BeReach Plans Pricing
   plan_count: 3
   slug: bereach-ai-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Bereach Ai Rate Limits
+  name: BeReach Rate Limits
   slug: bereach-ai-rate-limits
 rules:
 - authorship: generated
@@ -239,27 +263,40 @@ rules:
     warn: 1
   slug: bereach-ai-rules
 scopes:
-- name: Bereach Ai Scopes
+- name: BeReach Scopes
   scope_count: 0
   slug: bereach-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 43.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.74
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 68.2
     catalog_earned_first_party: 20.0
     catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 18.6
-    developer_ergonomics: 38.1
-    discoverability: 56.7
-    operational_transparency: 28.9
+    contract_quality: 20.9
+    developer_ergonomics: 57.1
+    discoverability: 66.7
+    operational_transparency: 33.3
+  previous_composite: 44.7
   provenance:
     conformance: derived
     contracts:
@@ -273,20 +310,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Bereach Ai Authentication
+  name: BeReach Authentication
   slug: bereach-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bereach Ai Domain Security
+  name: BeReach Domain Security
   slug: bereach-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bereach-ai

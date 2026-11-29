@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 88
+- acting_count: 44
   human_in_the_loop: 0
-  name: Tubearchivist Agentic Access
-  operation_count: 186
+  name: Tube Archivist Agentic Access
+  operation_count: 93
   slug: tubearchivist-agentic-access
-  summary_line: 186 operations · 88 acting
+  summary_line: 93 operations · 44 acting
 api_count: 1
 apis:
 - description: The Appsettings API from Tube Archivist — 12 operation(s) for appsettings.
@@ -92,7 +96,7 @@ apis:
 - description: The Watched API from Tube Archivist — 1 operation(s) for watched.
   name: Tube Archivist Watched API
   slug: tubearchivist-watched-api
-artifact_total: 27
+artifact_total: 45
 common:
 - group: agent
   href: https://artifacts.apis.io/tubearchivist/agentic-access/tubearchivist-agentic-access.yml
@@ -177,24 +181,78 @@ common:
 created: '2026-10-28'
 description: Tube Archivist provides a self‑hosted YouTube media server that lets you subscribe to channels, download, index, search and play videos offline via a web interface. It includes a companion browser extension for one‑click archiving and integrates with Docker for easy deployment.
 json_schemas:
+- name: AppConfig
+  property_count: 3
+  slug: tubearchivist-app-config
+- name: AsyncTaskResponse
+  property_count: 4
+  slug: tubearchivist-async-task-response
+- name: BackupFile
+  property_count: 5
+  slug: tubearchivist-backup-file
+- name: BiggestChannelItem
+  property_count: 6
+  slug: tubearchivist-biggest-channel-item
 - name: Channel
   property_count: 15
   slug: tubearchivist-channel
+- name: ChannelStats
+  property_count: 5
+  slug: tubearchivist-channel-stats
+- name: CookieValidation
+  property_count: 4
+  slug: tubearchivist-cookie-validation
 - name: DownloadItem
   property_count: 15
   slug: tubearchivist-download-item
+- name: DownloadStats
+  property_count: 5
+  slug: tubearchivist-download-stats
 - name: DynamicDict
   property_count: 13
   slug: tubearchivist-dynamic-dict
+- name: MembershipProfile
+  property_count: 6
+  slug: tubearchivist-membership-profile
+- name: Notification
+  property_count: 9
+  slug: tubearchivist-notification
+- name: Ping
+  property_count: 4
+  slug: tubearchivist-ping
 - name: Playlist
   property_count: 14
   slug: tubearchivist-playlist
+- name: PlaylistStats
+  property_count: 5
+  slug: tubearchivist-playlist-stats
+- name: RefreshAddData
+  property_count: 3
+  slug: tubearchivist-refresh-add-data
+- name: RefreshResponse
+  property_count: 5
+  slug: tubearchivist-refresh-response
+- name: SnapshotItem
+  property_count: 7
+  slug: tubearchivist-snapshot-item
+- name: SnapshotList
+  property_count: 4
+  slug: tubearchivist-snapshot-list
 - name: UserMeConfig
   property_count: 18
   slug: tubearchivist-user-me-config
 - name: Video
   property_count: 23
   slug: tubearchivist-video
+- name: VideoStats
+  property_count: 9
+  slug: tubearchivist-video-stats
+- name: WatchStats
+  property_count: 3
+  slug: tubearchivist-watch-stats
+- name: WatchedData
+  property_count: 2
+  slug: tubearchivist-watched-data
 jsonld:
 - class_count: 114
   name: Tubearchivist Context
@@ -205,14 +263,14 @@ modified: '2026-10-28'
 name: Tube Archivist
 nav: Providers
 network: true
-overview: 'Tube Archivist publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appsettings API, Channel API, Download API, and 12 more. Tagged areas include Company, Self-Hosted, YouTube, Media Server, and Open Source.
+overview: 'Tube Archivist publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Appsettings API, Channel API, Download API, and 12 more. Tagged areas include Company, Self-Hosted, YouTube, Media Server, and Open Source.
 
 
   The Tube Archivist catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Tube Archivist''s developer surface includes authentication, changelog, documentation, getting-started guide, and 13 more developer resources.'
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -228,29 +286,46 @@ rules:
   slug: tubearchivist-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.39
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 59.7
-    developer_ergonomics: 24.4
+    contract_quality: 65.0
+    developer_ergonomics: 35.1
     discoverability: 53.6
-    operational_transparency: 13.2
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 32.2
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -266,9 +341,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -276,11 +351,11 @@ score:
 screenshot: https://apis.io/screenshots/tubearchivist/tubearchivist-2026-11-03T145216.png
 security:
 - kind: authentication
-  name: Tubearchivist Authentication
+  name: Tube Archivist Authentication
   slug: tubearchivist-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Tubearchivist Domain Security
+  name: Tube Archivist Domain Security
   slug: tubearchivist-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

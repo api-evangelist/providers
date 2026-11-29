@@ -4,6 +4,6 @@ layout: provider
 name: allianz-technology-standards
 nav: Providers
 network: true
-random_paper: 5
+random_paper: 25
 slug: allianz-technology-standards
 ---

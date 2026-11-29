@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -63,7 +67,7 @@ apis:
   description: The VPC Attachments API from Amazon Transit Gateway — 1 operation(s) for vpc attachments.
   name: Amazon Transit Gateway VPC Attachments API
   slug: amazon-transit-gateway-vpc-attachments-api
-artifact_total: 31
+artifact_total: 32
 collections:
 - collection_type: postman
   name: Amazon Transit Gateway Route Tables API
@@ -87,6 +91,87 @@ collections:
   name: Amazon Transit Gateway API
   slug: open-amazon-transit-gateway
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-transit-gateway/rules/amazon-transit-gateway-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-transit-gateway-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transit-gateway/rules/amazon-transit-gateway-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-transit-gateway-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transit-gateway/rules/amazon-transit-gateway-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-transit-gateway-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transit-gateway/vocabulary/amazon-transit-gateway-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-transit-gateway-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-transit-gateway/data-model/amazon-transit-gateway-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-transit-gateway-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-transit-gateway/cli/amazon-transit-gateway-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-transit-gateway-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-transit-gateway/conformance/amazon-transit-gateway-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-transit-gateway-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-transit-gateway/llms/amazon-transit-gateway-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-transit-gateway-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-transit-gateway/well-known/amazon-transit-gateway-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-transit-gateway-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-transit-gateway/well-known/amazon-transit-gateway-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-transit-gateway-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-transit-gateway/well-known/amazon-transit-gateway-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-transit-gateway-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transit-gateway/hosts/amazon-transit-gateway-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-transit-gateway-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transit-gateway/vendors/amazon-transit-gateway-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-transit-gateway-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/vpc/latest/tgw/tgw-getting-started.html
 - group: operate
   href: https://artifacts.apis.io/amazon-transit-gateway/rate-limits/amazon-transit-gateway-rate-limits.yml
   title: ''
@@ -212,6 +297,31 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/amazon-transit-gateway/refs/heads/main/vocabulary/amazon-transit-gateway-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-transit-gateway/terms/amazon-transit-gateway-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-transit-gateway-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transit-gateway/privacy/amazon-transit-gateway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-transit-gateway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transit-gateway/compliance/amazon-transit-gateway-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-transit-gateway-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-transit-gateway/eligibility/amazon-transit-gateway-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-transit-gateway-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-transit-gateway/ai-preferences/amazon-transit-gateway-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-transit-gateway-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Transit Gateway connects VPCs and on-premises networks through a central hub, simplifying network architecture and reducing operational complexity for large-scale cloud deployments.
 examples:
@@ -262,18 +372,18 @@ modified: '2026-05-19'
 name: Amazon Transit Gateway
 nav: Providers
 network: true
-overview: 'Amazon Transit Gateway publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Route Tables API, Transit Gateways API, and VPC Attachments API. Tagged areas include Amazon Web Services, Cloud Networking, Network Hub, Networking, and Transit Gateway.
+overview: 'Amazon Transit Gateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Route Tables API, Transit Gateways API, and VPC Attachments API. Tagged areas include Amazon Web Services, Cloud Networking, Network Hub, Networking, and Transit Gateway.
 
 
-  The Amazon Transit Gateway catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Transit Gateway catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Transit Gateway''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 22 more developer resources.'
+  Amazon Transit Gateway''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 44 more developer resources.'
 plans:
 - name: Amazon Transit Gateway Plans Pricing
   plan_count: 2
   slug: amazon-transit-gateway-plans-pricing
-random_paper: 7
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Amazon Transit Gateway Rate Limits
@@ -291,6 +401,18 @@ rules:
     warn: 3
   slug: amazon-transit-gateway-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Transit Gateway API Rules
+  rule_count: 60
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-transit-gateway-rules
+- authorship: generated
   effective_rule_count: 55
   extends:
   - spectral:oas
@@ -303,10 +425,21 @@ rules:
     warn: 10
   slug: amazon-transit-gateway-spectral-rules
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 64.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.6
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 40
     catalog_earned: 68.4
     catalog_earned_first_party: 8.0
     catalog_gap: 46.6
@@ -314,33 +447,35 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 60.5
-    developer_ergonomics: 60.7
-    discoverability: 64.3
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 67.9
+    developer_ergonomics: 67.9
+    discoverability: 76.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 59.8
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

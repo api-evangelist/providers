@@ -12,33 +12,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -265,6 +270,21 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/certifaction-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/certifaction/terms/certifaction-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/certifaction-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/certifaction/privacy/certifaction-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/certifaction-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/certifaction/compliance/certifaction-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/certifaction-compliance.yml
 created: '2026-07-17'
 description: 'Certifaction is a privacy-first digital signature platform built around a Zero Document Knowledge model: documents are hashed and end-to-end encrypted on the client so they can be signed and verified without Certifaction ever seeing their content. It offers Simple, Advanced, and Qualified Electronic Signatures (SES/AES/QES) compliant with eIDAS, ZertES, UETA and ESIGN, delivered through a client-hosted CLI and Local API plus an Admin API for organization, user, role and team-space management, with EU / Switzerland / on-premises data residency and ISO/IEC 27001:2022 certification.'
 finops:
@@ -281,18 +301,18 @@ modified: '2026-07-18'
 name: Certifaction
 nav: Providers
 network: true
-overview: 'Certifaction publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Documents API, Organization API, and 3 more. Tagged areas include Company, Ai Enterprise Software, E-Signature, Digital Signature, and Qualified Electronic Signature.
+overview: 'Certifaction publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Documents API, Organization API, and 3 more. Tagged areas include Company, Ai Enterprise Software, E-Signature, Digital Signature, and Qualified Electronic Signature.
 
 
   The Certifaction catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Certifaction''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
+  Certifaction''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, authentication, and 31 more developer resources.'
 plans:
 - name: Certifaction Plans Pricing
   plan_count: 1
   slug: certifaction-plans-pricing
-random_paper: 3
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -307,10 +327,27 @@ rules:
     warn: 4
   slug: certifaction-rules
 score:
-  band: strong
-  composite: 57.5
+  band: developing
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.49
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -318,12 +355,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 51.1
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -332,7 +369,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 57.5
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -354,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

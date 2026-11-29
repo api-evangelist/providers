@@ -25,14 +25,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.7
-  scored_at: '2026-11-06'
+  score: 66.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 416
-  human_in_the_loop: 4
+- acting_count: 415
+  human_in_the_loop: 3
   name: Jira Agentic Access
   operation_count: 814
   slug: jira-agentic-access
-  summary_line: 814 operations · 416 acting · 4 human-in-the-loop
+  summary_line: 814 operations · 415 acting · 3 human-in-the-loop
 api_count: 4
 apis:
 - description: Version 2 of the Jira Cloud platform REST API, offering the same operations as v3 but without Atlassian Document Format support.
@@ -701,6 +705,7 @@ apis:
   slug: jira-customer-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 2
   description: This resource represents dashboards. Use it to obtain the details of dashboards as well as get, create, update, or remove item properties and gadgets from dashboards.
   name: Jira Dashboards API
   phrasing_intents:
@@ -920,6 +925,7 @@ apis:
   slug: jira-filter-sharing-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 1
   description: This resource represents [filters](https://confluence.atlassian.com/x/eQiiLQ). Use it to get, create, update, or delete filters. Also use it to configure the columns for a filter and set favorite filt
   name: Jira Filters API
   phrasing_intents:
@@ -961,6 +967,7 @@ apis:
   slug: jira-group-and-user-picker-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 0
   description: 'This resource represents groups of users. Use it to get, create, find, and delete groups as well as add and remove users from groups. (\[WARNING\] The standard Atlassian group names are default names '
   name: Jira Groups API
   phrasing_intents:
@@ -992,6 +999,7 @@ apis:
   slug: jira-groups-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Info API from Jira — 1 operation(s) for info.
   name: Jira Info API
   phrasing_intents:
@@ -1021,6 +1029,7 @@ apis:
   slug: jira-issue-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 1
   description: This resource represents issue attachments and the attachment settings for Jira. Use it to get the metadata for an attachment, delete an attachment, and view the metadata for the contents of an attach
   name: Jira Issue attachments API
   phrasing_intents:
@@ -1265,6 +1274,7 @@ apis:
   slug: jira-issue-field-configurations-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 1
   description: This resource represents issue fields, both system and custom fields. Use it to get fields, field configurations, and create custom fields.
   name: Jira Issue fields API
   phrasing_intents:
@@ -1296,6 +1306,7 @@ apis:
   slug: jira-issue-fields-api
 - baseURL: https://your-domain.atlassian.net/rest/api/2
   baseurl_source: declared
+  conformant_ops: 0
   description: This resource represents [issue link](#api-group-Issue-links) types. Use it to get, create, update, and delete link issue types as well as get lists of all link issue types. To use it, the site must h
   name: Jira Issue link types API
   phrasing_intents:
@@ -3340,6 +3351,36 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/jira-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/jira/terms/jira-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jira-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jira/privacy/jira-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jira-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/jira/deprecation/jira-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/jira-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jira/compliance/jira-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jira-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/jira/eligibility/jira-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jira-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/jira/data-license/jira-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jira-data-license.yml
 created: '2024'
 description: APIs for Atlassian Jira project management and issue tracking platform.
 examples:
@@ -3802,13 +3843,13 @@ modified: '2026-06-20'
 name: Jira
 nav: Providers
 network: true
-overview: 'Jira publishes 132 API contracts indexed on the [APIs.io](https://apis.io/) network, including Issue Comments API, Issue Priorities API, Issue Search API, and 129 more. Tagged areas include Agile, Issue Tracking, ITSM, Project Management, and Service Management.
+overview: 'Jira publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 132 APIs, including Issue Comments API, Issue Priorities API, Issue Search API, and 129 more. Tagged areas include Agile, Issue Tracking, ITSM, Project Management, and Service Management.
 
 
   The Jira catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Jira''s developer surface includes documentation, pricing, sandbox, API reference, signup flow, changelog, CLI, and 67 more developer resources.'
+  Jira''s developer surface includes documentation, pricing, sandbox, API reference, signup flow, changelog, CLI, and 73 more developer resources.'
 plans:
 - name: Jira Plans Pricing
   plan_count: 4
@@ -3816,7 +3857,7 @@ plans:
 - name: Jira Price Estimates
   plan_count: 0
   slug: jira-price-estimates
-random_paper: 14
+random_paper: 6
 rate_limits:
 - limit_count: 4
   name: Jira Rate Limits
@@ -3864,28 +3905,45 @@ scopes:
   summary_line: 5 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 82.6
+  composite: 82.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.2
+      facet: regulatory
+      mean: 15.1
+      score: 43.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 72.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.22
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 49
     catalog_earned: 65.5
     catalog_earned_first_party: 12.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 72.6
+    contract_quality: 74.6
     developer_ergonomics: 81.5
-    discoverability: 78.3
-    operational_transparency: 73.7
+    discoverability: 71.7
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - australia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 81.6
+  previous_composite: 82.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3902,8 +3960,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

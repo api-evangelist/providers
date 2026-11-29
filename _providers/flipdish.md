@@ -22,16 +22,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,460 +42,1882 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 320
-  human_in_the_loop: 10
+- acting_count: 323
+  human_in_the_loop: 9
   name: Flipdish Agentic Access
-  operation_count: 591
+  operation_count: 597
   slug: flipdish-agentic-access
-  summary_line: 591 operations · 320 acting · 10 human-in-the-loop
-api_count: 11
+  summary_line: 597 operations · 323 acting · 9 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Accounts.
   name: Flipdish Accounts API
+  phrasing_intents:
+  - id: GetAccountDetails
+    intent: Get my account details
+    question: What are the details of my Flipdish account?
+  - id: UpdateAccount
+    intent: Update my account settings
+    question: How do I change the language my account uses?
+  - id: CreateAccount
+    intent: Create a new account
+    question: How do I create a new Flipdish account for a store?
+  - id: GetLocalisedTimeZones
+    intent: List time zones for my account
+    question: Which time zones can I choose for my account?
+  - id: ChangePassword
+    intent: Change my account password
+    question: How do I change the password on my account?
+  - id: PasswordResetWithToken
+    intent: Reset my password with a token
+    question: How do I reset my password using a reset token?
+  - id: Login
+    intent: Log in to my account
+    question: How do I log in to my Flipdish account?
+  - id: Logout
+    intent: Log out of my account
+    question: How do I log out of my account?
+  phrasing_ops: 14
   slug: flipdish-accounts-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Address.
   name: Flipdish Address API
+  phrasing_intents:
+  - id: GetCountries
+    intent: List countries for address forms
+    question: Which countries can I offer for addresses in my app?
+  - id: FormByApp
+    intent: Get the address form for an app
+    question: What does the address form look like for a particular app?
+  - id: FormByCountry
+    intent: Get the address form for a country
+    question: What fields does the address form ask for in a given country?
+  - id: AddressTemplates
+    intent: Create address templates
+    question: How do I save a reusable address template for a country?
+  - id: FormatGoogleAddress
+    intent: Format a Google Places address result
+    question: How do I turn a Google Places result into a formatted address?
+  phrasing_ops: 5
   slug: flipdish-address-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Apm.
   name: Flipdish Apm API
+  phrasing_intents:
+  - id: GetApmStatus
+    intent: Get APM status for an app
+    question: Is the application performance monitoring for my app up?
+  - id: GetBasicStatistics
+    intent: Get basic APM statistics
+    question: What are the basic APM statistics for my app?
+  - id: GetCalendarWeekStatistics
+    intent: Get APM statistics by calendar week
+    question: How are APM calls distributed across calendar weeks?
+  - id: GetPaginatedCallList
+    intent: List APM calls
+    question: Which APM calls has my app made?
+  - id: GetCallsStatistics
+    intent: Get APM call statistics
+    question: How many APM calls did my app make, grouped by day or week?
+  - id: GetOrderStatistics
+    intent: Get APM order statistics
+    question: How are APM orders distributed over time?
+  phrasing_ops: 6
   slug: flipdish-apm-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations for Apps.
   name: Flipdish Apps API
+  phrasing_intents:
+  - id: GetApp
+    intent: Get an app by ID
+    question: How do I look up an app's details from its app ID?
+  - id: GetAppName
+    intent: Get an app's name
+    question: What is the name of a given app?
+  - id: GetSupportedCountries
+    intent: List countries an app can be used in
+    question: Which countries can an app be deployed in?
+  - id: GetCompliance
+    intent: Check an app's compliance
+    question: Is my app compliant with the latest requirements?
+  - id: SetCompliance
+    intent: Set an app's compliance type
+    question: How do I mark an app as compliant with a given standard?
+  - id: GetPanaceaVanityUrl
+    intent: Get an app's Panacea vanity URL
+    question: What vanity URL is set for an app's Panacea website?
+  - id: SetPanaceaVanityUrl
+    intent: Set an app's Panacea vanity URL
+    question: How do I give an app its own vanity URL on Panacea?
+  - id: LookupByWhitelabelId
+    intent: Look up an app by its whitelabel ID
+    question: How do I find an app from its whitelabel ID?
+  phrasing_ops: 21
   slug: flipdish-apps-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for App Store Configurations.
   name: Flipdish AppStoreConfigurations API
+  phrasing_intents:
+  - id: GetConfiguredApps
+    intent: List app store apps configured for a store
+    question: Which app store apps are configured for my store?
+  - id: GetConfiguredAppSingleApp
+    intent: Get one app store app for a store
+    question: What are the settings of one app store app on my store?
+  - id: AppStoreConfigurations_AppStoreHandleOauthResponseCode
+    intent: Complete OAuth for an app store app
+    question: How do I finish the OAuth setup for an app store app?
+  - id: GetAppStoreConfig
+    intent: Get an app store app's configuration
+    question: What settings does an app store app use?
+  - id: UpdateAppStoreConfig
+    intent: Enable or disable an app store app
+    question: How do I turn an app store app on or off?
+  - id: DeleteAppStoreConfig
+    intent: Delete an app store app configuration
+    question: How do I remove an app store app's configuration?
+  - id: CreateAppStoreConfig
+    intent: Create an app store app configuration
+    question: How do I set up a new app store app for my store?
+  - id: ExecuteConfigurationAction
+    intent: Run an action on an app store app config
+    question: How do I trigger an action on an app store app's configuration?
+  phrasing_ops: 9
   slug: flipdish-appstoreconfigurations-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for App Store Developer.
   name: Flipdish AppStoreDeveloper API
+  phrasing_intents:
+  - id: GetAppExternalProduct
+    intent: Get an app's external product
+    question: What external product does my app store app use?
+  - id: UpdateExternalProduct
+    intent: Update an app's external product
+    question: How do I change the external product of an app store app?
+  - id: GetExternalFunctionSigningKey
+    intent: Get an app's external function signing key
+    question: Where do I find the signing key for an app's external function?
+  - id: UpdateAppStoreApp
+    intent: Update an app store app
+    question: Can I change an app's name, description or countries in the app store?
+  - id: DeleteAppStoreApp
+    intent: Delete an app store app
+    question: How do I remove an app from the app store?
+  - id: AppVerificationUpdate
+    intent: Update an app's verification status
+    question: How do I mark an app as verified or rejected?
+  - id: CreateAppStoreApp
+    intent: Create an app store app
+    question: How do I list my app on the app store?
+  - id: UploadAppStoreAppLogo
+    intent: Upload an app store app logo
+    question: How do I upload a logo for my app store app?
+  phrasing_ops: 8
   slug: flipdish-appstoredeveloper-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for App Store Entitlements.
   name: Flipdish AppStoreEntitlements API
+  phrasing_intents:
+  - id: GetAppStoreAppEntitlements
+    intent: Get an app store app's entitlements
+    question: Which app store apps does a given app have access to?
+  phrasing_ops: 1
   slug: flipdish-appstoreentitlements-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Campaigns.
   name: Flipdish Campaigns API
+  phrasing_intents:
+  - id: GetLoyaltyCampaignsForApp
+    intent: List loyalty campaigns for an app
+    question: Which loyalty campaigns are set up for my app?
+  - id: CreateLoyaltyCampaign
+    intent: Create a loyalty campaign
+    question: How do I reward customers with a voucher after a set number of orders?
+  - id: GetRetentionCampaignsForApp
+    intent: List retention campaigns for an app
+    question: Which customer retention campaigns exist for my app?
+  - id: CreateRetentionCampaign
+    intent: Create a customer retention campaign
+    question: How do I send a discount to customers who haven't ordered for a while?
+  - id: GetLoyaltyCampaignsForStore
+    intent: List loyalty campaigns for a store
+    question: Which loyalty campaigns run in a specific store?
+  - id: GetRetentionCampaignsForStore
+    intent: List retention campaigns for a store
+    question: Which customer retention campaigns run in a specific store?
+  - id: GetStoreList
+    intent: List stores in an app
+    question: Which stores are set up in my app?
+  - id: UpdateLoyaltyCampaign
+    intent: Update a loyalty campaign
+    question: How do I change the discount amount of an existing loyalty campaign?
+  phrasing_ops: 10
   slug: flipdish-campaigns-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Card Readers.
   name: Flipdish CardReaders API
+  phrasing_intents:
+  - id: GetStripeConnectionToken
+    intent: Get a Stripe connection token for a kiosk
+    question: How do I get a Stripe connection token for a kiosk device?
+  - id: CardReaders_GetReader
+    intent: Get a Stripe card reader
+    question: What is the status of a Stripe card reader?
+  - id: GetKioskStripeLocation
+    intent: Get the Stripe location of a kiosk
+    question: Which Stripe location is a kiosk device registered to?
+  - id: GetBluetoothTerminalStatus
+    intent: Check a kiosk's Bluetooth terminal status
+    question: Is the Bluetooth terminal on a kiosk connected?
+  - id: GenerateStripeTerminalLocation
+    intent: Generate a Stripe location for a kiosk
+    question: How do I create a Stripe location for a kiosk device?
+  - id: RegisterStripeTerminal
+    intent: Register a Stripe card reader
+    question: How do I register a Stripe card reader with a kiosk?
+  - id: CancelReaderAction
+    intent: Cancel a Stripe reader action
+    question: How do I cancel an action a Stripe reader is in the middle of?
+  - id: InitiateReaderProcessPaymentIntent
+    intent: Process a payment intent on a Stripe reader
+    question: How do I start a payment on a Stripe card reader?
+  phrasing_ops: 14
   slug: flipdish-cardreaders-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Catalog Changes.
   name: Flipdish CatalogChanges API
+  phrasing_intents:
+  - id: GetPendingMenuChangesSummaries
+    intent: Summarize pending menu changes
+    question: What changes are waiting to be published to my menus?
+  - id: GetPendingMenuChanges
+    intent: List pending menu changes
+    question: Which menu items have pending changes?
+  - id: PublishPendingMenuChanges
+    intent: Publish pending menu changes
+    question: How do I publish the pending changes to my menus?
+  phrasing_ops: 3
   slug: flipdish-catalogchanges-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Catalog Images.
   name: Flipdish CatalogImages API
+  phrasing_intents:
+  - id: UploadCatalogImage
+    intent: Upload a catalog image
+    question: How do I upload an image for a menu item?
+  phrasing_ops: 1
   slug: flipdish-catalogimages-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Channels.
   name: Flipdish Channels API
+  phrasing_intents:
+  - id: GetChannels
+    intent: List sales channels
+    question: Which sales channels are set up for my app?
+  - id: GetChannel
+    intent: Get a sales channel
+    question: What are the settings of one sales channel?
+  - id: GetAssignedChannels
+    intent: List channels assigned to my app
+    question: Which channels has my app been assigned to?
+  - id: GetAvailableChannels
+    intent: List channels available to an app
+    question: Which delivery and pickup channels can I add to my app?
+  - id: GetStoresBySalesChannel
+    intent: List stores on a sales channel
+    question: Which stores are on a given sales channel?
+  - id: DetachAllStoresFromSalesChannel
+    intent: Remove all stores from a sales channel
+    question: How do I detach every store from a sales channel?
+  - id: GetStoresAssignedToChannel
+    intent: List stores assigned to a channel
+    question: Which stores are assigned to a sales channel?
+  - id: AssignAppIdToSalesChannel
+    intent: Assign an app ID to a sales channel
+    question: How do I assign an app ID to a sales channel?
+  phrasing_ops: 12
   slug: flipdish-channels-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Clients.
   name: Flipdish Clients API
+  phrasing_intents:
+  - id: GetClient
+    intent: Get a client
+    question: How do I look up a client by ID?
+  - id: SetStripeCustomerId
+    intent: Link a client to a Stripe customer
+    question: How do I connect a client to a Stripe customer?
+  - id: SetSalesForceContactId
+    intent: Link a client to a Salesforce contact
+    question: How do I connect a client to a Salesforce contact?
+  phrasing_ops: 3
   slug: flipdish-clients-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Content Security Policy.
   name: Flipdish ContentSecurityPolicy API
+  phrasing_intents:
+  - id: ContentSecurityPolicy_Report
+    intent: Report a content security policy violation
+    question: How do I send a browser Content-Security-Policy violation report to Flipdish?
+  phrasing_ops: 1
   slug: flipdish-contentsecuritypolicy-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Cross Sell.
   name: Flipdish CrossSell API
+  phrasing_intents:
+  - id: GetCrossSellMenuItems
+    intent: Get a cross-sell item for a menu
+    question: Which cross-sell items can I show on a menu?
+  phrasing_ops: 1
   slug: flipdish-crosssell-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Customers.
   name: Flipdish Customers API
+  phrasing_intents:
+  - id: GetCustomerById
+    intent: Get a customer by id
+    question: How do I look up a customer's profile by their id?
+  - id: UpdateCustomerById
+    intent: Update a customer's settings
+    question: How do I stop a customer from placing card orders?
+  - id: GetCustomers
+    intent: Find a customer by phone number
+    question: How do I find a customer by their phone number?
+  - id: CreateCustomer
+    intent: Create a customer
+    question: How do I add a new customer to an app?
+  phrasing_ops: 4
   slug: flipdish-customers-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Delivery Zone.
   name: Flipdish DeliveryZone API
+  phrasing_intents:
+  - id: GetDeliveryZones
+    intent: List a store's delivery zones
+    question: Which areas does my store deliver to?
+  - id: AddDeliveryZone
+    intent: Add a delivery zone
+    question: How do I add a new delivery zone to a store?
+  - id: UpdateDeliveryZone
+    intent: Update a delivery zone
+    question: Can I change the radius or minimum order amount of an existing delivery zone?
+  - id: RemoveDeliveryZone
+    intent: Remove a delivery zone
+    question: How do I stop delivering to an area?
+  phrasing_ops: 4
   slug: flipdish-deliveryzone-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Device.
   name: Flipdish Device API
+  phrasing_intents:
+  - id: GetDeviceDetails
+    intent: Get a device's details
+    question: What are the details of a specific device model and ID?
+  - id: SearchDevices
+    intent: Search devices by model or store
+    question: Which iPads are enrolled at a store?
+  - id: AssignDevice
+    intent: Assign a device to a store
+    question: How do I assign a device to a store?
+  - id: EnrollDevice
+    intent: Enroll a device
+    question: How do I enroll a new iPad as a device?
+  phrasing_ops: 4
   slug: flipdish-device-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Drivers.
   name: Flipdish Drivers API
+  phrasing_intents:
+  - id: Drivers_GetDriverProfile
+    intent: Get my driver profile
+    question: What profile details are stored for me as a driver?
+  - id: Drivers_UpdateDriverProfile
+    intent: Update my driver profile
+    question: How do I change my name on my driver profile?
+  - id: Drivers_GetStoresForDriver
+    intent: List stores assigned to me
+    question: Which stores am I assigned to as a driver?
+  - id: Drivers_DriverRequestLoginCodeSms
+    intent: Request a login code by SMS
+    question: How do I get a login code sent to my phone?
+  - id: Drivers_DriverLogin
+    intent: Log in with a phone and code
+    question: How do I log in to my driver account with a code?
+  - id: Drivers_AddDriverNotificationToken
+    intent: Add a push notification token
+    question: How do I register a push token so I get driver notifications?
+  - id: Drivers_RemoveDriverNotificationToken
+    intent: Remove a push notification token
+    question: How do I stop push notifications by removing my token?
+  - id: Drivers_SetDriverProfileImage
+    intent: Upload a driver profile image
+    question: How do I upload a photo for my driver profile?
+  phrasing_ops: 11
   slug: flipdish-drivers-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Events.
   name: Flipdish Events API
+  phrasing_intents:
+  - id: GetEventsById
+    intent: Get one event by id
+    question: How do I fetch a single event by its id?
+  - id: GetMenuEvents
+    intent: Get events for a menu
+    question: How do I see the events that happened on a menu?
+  - id: GetUserEvents
+    intent: Get events for a user
+    question: How do I see all the events a user has had?
+  - id: GetOrderEvents
+    intent: Get events for an order
+    question: How do I see the events that happened on an order?
+  - id: GetStoreEvents
+    intent: Get events for a store
+    question: How do I see the events that happened at a store?
+  - id: GetCustomerEvents
+    intent: Get events for a customer
+    question: How do I see the events a customer has had?
+  - id: GetWhiteLabelEvents
+    intent: Get events for a white label
+    question: How do I see the events that happened under a white label?
+  - id: GetOrderEventsByCustomer
+    intent: List order events for a customer
+    question: What order events has a particular customer generated?
+  phrasing_ops: 9
   slug: flipdish-events-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Features.
   name: Flipdish Features API
+  phrasing_intents:
+  - id: EnableFeatures
+    intent: Enable features on an app
+    question: How do I turn on a feature for a Flipdish app?
+  - id: DisableFeatures
+    intent: Disable features on an app
+    question: How do I turn off a feature for a Flipdish app?
+  phrasing_ops: 2
   slug: flipdish-features-api
-- baseURL: https://api.flipdish.co
-  baseurl_source: declared
-  description: Operations for Files.
-  name: Flipdish Files API
-  slug: flipdish-files-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Firebase Apps.
   name: Flipdish FirebaseApps API
+  phrasing_intents:
+  - id: FirebaseApps_GetFirebaseApp
+    intent: Get a Firebase app for a whitelabel
+    question: Which Firebase app is configured for my whitelabel?
+  - id: FirebaseApps_AddFirebaseApp
+    intent: Add a Firebase app to a whitelabel
+    question: How do I connect a Firebase app to my whitelabel?
+  - id: FirebaseApps_DeleteFirebaseApp
+    intent: Remove a Firebase app from a whitelabel
+    question: How do I disconnect a Firebase app from a whitelabel?
+  phrasing_ops: 3
   slug: flipdish-firebaseapps-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Fpm.
   name: Flipdish Fpm API
+  phrasing_intents:
+  - id: GetFpmForStore
+    intent: Get a store's free-phone number
+    question: What free-phone number is set up for my store?
+  - id: CreateFpmForStore
+    intent: Set up a free-phone number for a store
+    question: How do I set up a free-phone number for a store?
+  - id: DeleteFpmForStore
+    intent: Remove a store's free-phone number
+    question: How do I remove the free-phone number from a store?
+  - id: EditFpmForStore
+    intent: Edit a store's free-phone number settings
+    question: Can I change the phone number a store's free-phone number uses?
+  phrasing_ops: 4
   slug: flipdish-fpm-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Fulfillment State Configuration.
   name: Flipdish FulfillmentStateConfiguration API
+  phrasing_intents:
+  - id: SearchFulfillmentStatesConfigurations
+    intent: List fulfillment states configurations
+    question: Which fulfillment states configurations are set up for my app?
+  - id: CreateFulfillmentStatesConfig
+    intent: Create a fulfillment states configuration
+    question: How do I define the order states for a set of stores?
+  - id: GetFulfillmentStatesConfigurationTemplate
+    intent: Get the fulfillment states template
+    question: What does the default order state configuration template look like?
+  - id: GetFulfillmentStatesConfiguration
+    intent: Get a fulfillment states configuration
+    question: What states and transitions are in a particular fulfillment states config?
+  - id: UpdateFulfillmentStatesConfig
+    intent: Update a fulfillment states configuration
+    question: Can I change the states or store selector on an existing fulfillment states config?
+  - id: DeleteFulfillmentStatesConfig
+    intent: Delete a fulfillment states configuration
+    question: How do I remove an order state configuration I no longer use?
+  phrasing_ops: 6
   slug: flipdish-fulfillmentstateconfiguration-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations for Heartbeat.
   name: Flipdish Heartbeat API
+  phrasing_intents:
+  - id: Ping
+    intent: Ping the API to check it is up
+    question: Is the Flipdish API up right now?
+  - id: HeadPing
+    intent: Send a HEAD request to the heartbeat endpoint
+    question: Can I send a HEAD request to the heartbeat URL to check it responds?
+  - id: Hostname
+    intent: Get the server hostname from the heartbeat endpoint
+    question: Which server hostname does the heartbeat endpoint report?
+  - id: HeadHostname
+    intent: Send a HEAD request to the hostname heartbeat endpoint
+    question: Can I send a HEAD request to the hostname heartbeat URL?
+  phrasing_ops: 4
   slug: flipdish-heartbeat-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations for Home.
   name: Flipdish Home API
+  phrasing_intents:
+  - id: GetHomeActions
+    intent: Get the home screen actions for an app
+    question: What tasks does the home screen show for my app?
+  - id: GetOktaPortalFeatureFlag
+    intent: Check whether the Okta portal is enabled
+    question: Is the Okta portal feature flag turned on?
+  - id: GetHomeStatistics
+    intent: Get home screen statistics for an app
+    question: What are the home screen statistics for my app?
+  - id: CompleteHomeAction
+    intent: Mark a home action as completed
+    question: How do I mark an onboarding task on the home screen as done?
+  phrasing_ops: 4
   slug: flipdish-home-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Hydra.
   name: Flipdish Hydra API
+  phrasing_intents:
+  - id: GetSettings
+    intent: Get the Hydra settings
+    question: What Hydra settings are configured for my app?
+  - id: GetAblyToken
+    intent: Get an Ably token for Hydra
+    question: How do I get an Ably token for my Hydra app?
+  - id: GetRegistration
+    intent: Get the Hydra registration
+    question: Has my Hydra app been registered yet?
+  - id: Hydra_GetEmvsForAppId
+    intent: List EMV terminals attached to an app
+    question: Which EMV terminals are attached to my Hydra app?
+  - id: Hydra_CreateEmv
+    intent: Register a new EMV terminal
+    question: How do I register a new card terminal with Hydra?
+  - id: GetEMVTerminalDetails
+    intent: Get details of an EMV terminal
+    question: What are the details of a specific card terminal?
+  - id: GetKioskSettings
+    intent: Get kiosk settings for a device
+    question: What settings are configured for a kiosk device?
+  - id: UpdateKioskSettings
+    intent: Update kiosk settings
+    question: How do I hide the logo on a kiosk's front page?
+  phrasing_ops: 24
   slug: flipdish-hydra-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Intercom.
   name: Flipdish Intercom API
+  phrasing_intents:
+  - id: UserHash
+    intent: Get an Intercom user hash
+    question: How do I get a hash for a customer to link them to Intercom?
+  phrasing_ops: 1
   slug: flipdish-intercom-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Invoices.
   name: Flipdish Invoices API
+  phrasing_intents:
+  - id: InvoicePdf
+    intent: Download an invoice as a PDF
+    question: How do I download a Flipdish invoice as a PDF?
+  - id: ListInvoices
+    intent: List invoices for a store
+    question: How do I get the invoices for one store?
+  - id: GetInvoices
+    intent: Search invoices with date and number filters
+    question: Can I search invoices by date range or invoice number?
+  - id: ListSubscriptionInvoices
+    intent: List a subscription's invoices
+    question: What invoices has one subscription generated?
+  phrasing_ops: 4
   slug: flipdish-invoices-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Kiosk Entitlements.
   name: Flipdish KioskEntitlements API
+  phrasing_intents:
+  - id: QueryKioskEntitlementsByOrgId
+    intent: List kiosk entitlements for an organization
+    question: Which kiosks are entitled to my restaurant's menu?
+  phrasing_ops: 1
   slug: flipdish-kioskentitlements-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Kiosk Iot.
   name: Flipdish KioskIot API
+  phrasing_intents:
+  - id: GetKioskIotConnection
+    intent: Connect to a kiosk's IoT stream
+    question: How do I connect to a kiosk's IoT telemetry stream?
+  - id: QueryTelemetrySeries
+    intent: Query kiosk IoT telemetry time series
+    question: Can I get a kiosk's IoT sensor readings as a time series?
+  phrasing_ops: 2
   slug: flipdish-kioskiot-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Lightspeed.
   name: Flipdish Lightspeed API
+  phrasing_intents:
+  - id: Lightspeed_GetStoreSettings
+    intent: Get a store's Lightspeed settings
+    question: What Lightspeed settings are configured for my store?
+  - id: Lightspeed_SaveStoreSettings
+    intent: Save a store's Lightspeed settings
+    question: How do I set the estimated delivery time for a store?
+  - id: Lightspeed_GenerateMenu
+    intent: Generate a store's Lightspeed menu
+    question: How do I generate a Lightspeed menu for a store?
+  phrasing_ops: 3
   slug: flipdish-lightspeed-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Location.
   name: Flipdish Location API
+  phrasing_intents:
+  - id: CreateLocation
+    intent: Create a location in a location area
+    question: How do I add a new location to a location area?
+  - id: UpdateLocation
+    intent: Update a location's name or display order
+    question: Can I rename an existing location or change its display order?
+  - id: MoveLocation
+    intent: Move a location to another location area
+    question: Can I move a location from one location area to another?
+  - id: MapLocationToExternalId
+    intent: Map a location to an external system ID
+    question: Can I link a location to an ID from my POS or inventory system?
+  - id: DeleteLocation
+    intent: Delete a location
+    question: How do I delete a location I no longer use?
+  phrasing_ops: 5
   slug: flipdish-location-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Looker Dashboard.
   name: Flipdish LookerDashboard API
+  phrasing_intents:
+  - id: LookerDashboard.GetAll
+    intent: List Looker dashboards
+    question: Which Looker dashboards are available for my app?
+  phrasing_ops: 1
   slug: flipdish-lookerdashboard-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Looker Single Sign On.
   name: Flipdish LookerSingleSignOn API
+  phrasing_intents:
+  - id: GetSSOEndpoint
+    intent: Get a Looker SSO endpoint
+    question: How do I get the Looker single sign-on endpoint for an app?
+  phrasing_ops: 1
   slug: flipdish-lookersinglesignon-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menu Option Set Items.
   name: Flipdish MenuOptionSetItems API
+  phrasing_intents:
+  - id: GetMenuItemOptionSetItems
+    intent: List the options in a menu item option set
+    question: What options are available on a menu item's option set?
+  - id: AddMenuItemOptionSetItem
+    intent: Add an option to a menu item option set
+    question: How do I add a new option to a menu item's option set?
+  - id: GetMenuItemOptionSetItemById
+    intent: Get one option from a menu item option set
+    question: What price and image does a specific option in a menu item option set have?
+  - id: UpdateMenuItemOptionSetItem
+    intent: Update an option in a menu item option set
+    question: How do I change the price of an option on a menu item?
+  - id: RemoveMenuItemOptionSetItem
+    intent: Remove an option from a menu item option set
+    question: How do I delete an option from a menu item option set?
+  - id: UploadOptionSetItemImage
+    intent: Upload an image for a menu item option
+    question: How do I add a photo to an option on a menu item?
+  - id: DeleteOptionSetItemImage
+    intent: Remove the image from a menu item option
+    question: How do I remove the photo from an option on a menu item?
+  - id: SetOptionSetItemTax
+    intent: Set a tax rate on a menu item option
+    question: How do I apply a tax rate to an option on a menu item?
+  phrasing_ops: 8
   slug: flipdish-menuoptionsetitems-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menu Option Sets.
   name: Flipdish MenuOptionSets API
+  phrasing_intents:
+  - id: GetMenuItemOptionSets
+    intent: List option sets on a menu item
+    question: What option sets are available on a menu item?
+  - id: CreateMenuItemOptionSet
+    intent: Create an option set on a menu item
+    question: How do I add a choice like size or add-ons to a menu item?
+  - id: GetMenuItemOptionSetById
+    intent: Get one option set on a menu item
+    question: How do I look up a single option set on a menu item?
+  - id: UpdateMenuItemOptionSet
+    intent: Update an option set on a menu item
+    question: Can I change the choices offered on a menu item?
+  - id: DeleteMenuItemOptionSet
+    intent: Delete an option set from a menu item
+    question: How do I remove a choice from a menu item?
+  - id: UploadOptionSetImage
+    intent: Upload an image to an option set
+    question: Can I add a picture to a menu item choice?
+  - id: DeleteOptionSetImage
+    intent: Remove an image from an option set
+    question: How do I take a picture off a menu item choice?
+  phrasing_ops: 7
   slug: flipdish-menuoptionsets-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menus.
   name: Flipdish Menus API
+  phrasing_intents:
+  - id: GetMenusByAppId
+    intent: List menus for an app
+    question: Which menus are available for my app?
+  - id: CreateNewMenuForApp
+    intent: Create a menu (deprecated sync)
+    question: Can I still create a menu with the older sync endpoint?
+  - id: GetMenuById
+    intent: Get a menu
+    question: What sections and tax rates does a particular menu have?
+  - id: UpdateMenu
+    intent: Update a menu
+    question: Can I change the tax type or section behaviour of an existing menu?
+  - id: DeleteMenu
+    intent: Mark a menu as deleted
+    question: How do I delete a menu so it's no longer shown?
+  - id: GetMenuTaxDetails
+    intent: Get a menu's tax details
+    question: What tax rates apply to a menu?
+  - id: GetMenuName
+    intent: Get a menu's name
+    question: What is the name of a particular menu?
+  - id: SetMenuName
+    intent: Rename a menu
+    question: How do I rename a menu's name?
+  phrasing_ops: 31
   slug: flipdish-menus-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menu Section Items.
   name: Flipdish MenuSectionItems API
+  phrasing_intents:
+  - id: GetMenuItems
+    intent: List items in a menu section
+    question: What items are in a particular section of my menu?
+  - id: CreateMenuSectionItem
+    intent: Add an item to a menu section
+    question: How do I add a new dish to a section of my menu?
+  - id: GetMenuItemById
+    intent: Get one item from a menu section
+    question: How do I look up a single item in a menu section by its ID?
+  - id: UpdateMenuSectionItem
+    intent: Update an item in a menu section
+    question: How do I change the price or description of an item already in a menu section?
+  - id: DeleteMenuSectionItem
+    intent: Remove an item from a menu section
+    question: How do I remove a dish from a menu section?
+  - id: CreateMenuSectionItemFromCatalogItems
+    intent: Add several catalog items to a menu section
+    question: Can I add a batch of catalog items to a menu section at once?
+  - id: CloneMenuSectionItem
+    intent: Clone a menu section item
+    question: How do I duplicate an existing menu item into the same section?
+  - id: UploadMenuSectionItemImage
+    intent: Upload an image to a menu section item
+    question: How do I upload a photo for a menu item?
+  phrasing_ops: 11
   slug: flipdish-menusectionitems-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menu Sections.
   name: Flipdish MenuSections API
+  phrasing_intents:
+  - id: GetMenuSections
+    intent: List sections of a menu
+    question: What sections are in a menu?
+  - id: CreateMenuSection
+    intent: Add a section to a menu
+    question: How do I add a new section to a menu?
+  - id: GetMenuSectionById
+    intent: Get a menu section
+    question: How do I look up one section of a menu by ID?
+  - id: UpdateMenuSection
+    intent: Update a menu section
+    question: Can I hide a menu section from customers?
+  - id: DeleteMenuSection
+    intent: Delete a menu section
+    question: How do I remove a section from a menu?
+  - id: CloneMenuSection
+    intent: Clone a menu section
+    question: Can I duplicate a section to another menu?
+  - id: UploadMenuSectionImage
+    intent: Upload an image for a menu section
+    question: How do I add a picture to a menu section?
+  - id: DeleteMenuSectionImage
+    intent: Remove a menu section's image
+    question: How do I clear the picture from a menu section?
+  phrasing_ops: 11
   slug: flipdish-menusections-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menus Nutrition Info.
   name: Flipdish MenusNutritionInfo API
+  phrasing_intents:
+  - id: GetMenuNutritionInfoByMenuId
+    intent: Get a menu's nutrition info
+    question: What allergens and nutrition facts are on a menu?
+  - id: AddOrUpdateMenuNutritionInfoByMenuId
+    intent: Add or update a menu's nutrition info
+    question: How do I add or update the nutrition facts for an entire menu?
+  - id: DeleteMenuNutritionInfoByMenuId
+    intent: Delete a menu's nutrition info
+    question: How do I remove all nutrition information from a menu?
+  - id: GetAllergens
+    intent: List allergens for a menu app
+    question: What allergens are supported for a menu app?
+  - id: AddOrUpdateMenuItemNutritionInfo
+    intent: Add or update a menu item's nutrition info
+    question: How do I add nutrition facts to a single menu item?
+  - id: AddOrUpdateMenuItemOptionSetItemNutritionInfo
+    intent: Add or update an optionset item's nutrition info
+    question: How do I add or update the nutrition info for a single optionset item on a menu item?
+  phrasing_ops: 6
   slug: flipdish-menusnutritioninfo-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menus Nutrition Info V2.
   name: Flipdish MenusNutritionInfoV2 API
+  phrasing_intents:
+  - id: GetMenuNutritionInfoV2ByMenuId
+    intent: Get a menu's nutrition info
+    question: What nutrition facts are on a menu, like calories and allergens?
+  - id: GetAllergensV2
+    intent: List allergens
+    question: Which allergens are supported for menu nutrition?
+  - id: AddOrUpdateMenuItemNutritionInfoV2
+    intent: Add or update a menu item's nutrition
+    question: How do I add allergens to a menu item?
+  - id: AddOrUpdateMenuItemOptionSetItemNutritionInfoV2
+    intent: Add or update an option set item's nutrition
+    question: How do I add allergens to an option set item?
+  phrasing_ops: 4
   slug: flipdish-menusnutritioninfov2-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Menu Zones.
   name: Flipdish MenuZones API
+  phrasing_intents:
+  - id: GetMenuZonesForMenuId
+    intent: List the zones on a menu
+    question: What zones are set up on a menu?
+  - id: AddMenuZone
+    intent: Add a zone to a menu
+    question: How do I add a new zone to a menu?
+  - id: GetMenuZone
+    intent: Get one menu zone
+    question: What name and image does a specific menu zone have?
+  - id: UpdateMenuZone
+    intent: Update a menu zone
+    question: How do I rename an existing menu zone?
+  - id: DeleteMenuZone
+    intent: Delete a menu zone
+    question: How do I remove a zone from a menu?
+  - id: SetMenuZoneDescription
+    intent: Set a menu zone's description
+    question: How do I add a description to a menu zone?
+  - id: FlipMenuZones
+    intent: Swap two menu zones
+    question: How do I swap the positions of two menu zones?
+  - id: SetMenuZoneName
+    intent: Rename a menu zone
+    question: How can I change the title of a zone on one of my menus?
+  phrasing_ops: 11
   slug: flipdish-menuzones-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Metafield Definitions.
   name: Flipdish MetafieldDefinitions API
+  phrasing_intents:
+  - id: GetOwnerEntityConfigurations
+    intent: List metafield definitions for an app
+    question: Which metafield definitions are available for my app?
+  - id: GetMetafieldDefinitionByKey
+    intent: Get one metafield definition
+    question: What type and behaviors does a particular metafield definition have?
+  - id: UpdateMetafieldDefinition
+    intent: Update a metafield definition
+    question: Can I rename or change the description of an existing metafield definition?
+  - id: GetMetafieldDefinitions
+    intent: List metafield definitions for an owner entity
+    question: What metafield definitions exist for a given entity like menu or order?
+  - id: CreateMetafieldDefinition
+    intent: Create a metafield definition
+    question: How do I add a custom metafield to an owner entity?
+  - id: GetOwnerEntityRecommendations
+    intent: Get MetafieldDefinition recommendations for an owner entity
+    question: Which metafield definitions are recommended for a given owner entity?
+  phrasing_ops: 6
   slug: flipdish-metafielddefinitions-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Onboarding.
   name: Flipdish Onboarding API
+  phrasing_intents:
+  - id: Onboarding_GetOnboardingConfig
+    intent: Get the onboarding config for a client
+    question: Is onboarding enabled for my client?
+  - id: Onboarding_UpdateOnboardingConfig
+    intent: Update the onboarding config for a client
+    question: How do I turn on onboarding for a client?
+  - id: Onboarding_GetOnboardingConfigs
+    intent: List onboarding configs for a client
+    question: Which onboarding configs exist for a client?
+  - id: Onboarding_GetOnboardingItems
+    intent: Get onboarding items for a store
+    question: What onboarding tasks are left for a store?
+  - id: Onboarding_GetOnboardingItemsV2
+    intent: List a store's onboarding items
+    question: What tasks does the onboarding checklist for a store need to complete?
+  - id: Onboarding_UpdateOnboardingConfigById
+    intent: Update an onboarding config by id
+    question: Can I change one onboarding config by its id?
+  - id: Onboarding_UpdateOnboardingItem
+    intent: Set a store onboarding item's status
+    question: How do I mark a store onboarding task as complete?
+  - id: Onboarding_UpdateOnboardingItemV2
+    intent: Mark an app-wide onboarding item done
+    question: Can I tick off an onboarding item across all stores?
+  phrasing_ops: 8
   slug: flipdish-onboarding-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Order Batching Configuration.
   name: Flipdish OrderBatchingConfiguration API
+  phrasing_intents:
+  - id: Get
+    intent: Get a store's order batching configuration
+    question: What order batching interval is set for my store?
+  - id: Post
+    intent: Set a store's order batching configuration
+    question: How do I change the order batching interval for a store?
+  phrasing_ops: 2
   slug: flipdish-orderbatchingconfiguration-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Orders.
   name: Flipdish Orders API
+  phrasing_intents:
+  - id: GetOrderById
+    intent: Get an order
+    question: Can I fetch one order by its ID?
+  - id: GetDeliveryInformation
+    intent: Get an order's delivery information
+    question: What delivery address and tracking info is on an order?
+  - id: UpdateDeliveryInformation
+    intent: Update an order's delivery information
+    question: Can I update the delivery status of an order?
+  - id: GetFulfillmentState
+    intent: Get an order's fulfillment state
+    question: What fulfillment state is an order in?
+  - id: UpdateFulfillmentState
+    intent: Update an order's fulfillment state
+    question: Can I change an order's fulfillment status?
+  - id: GetFulfillmentStatusWithDetailsAndActions
+    intent: Get fulfillment status with details and actions
+    question: What actions can I take on an order's fulfillment state?
+  - id: SearchFulfillmentStatuses
+    intent: Look up fulfillment statuses for orders
+    question: Can I check the fulfillment status of several orders at once?
+  - id: GetReadyToProcess
+    intent: List orders ready to process
+    question: Which orders are ready for the kitchen to process?
+  phrasing_ops: 15
   slug: flipdish-orders-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Payments.
   name: Flipdish Payments API
+  phrasing_intents:
+  - id: GetOrderPaymentInformation
+    intent: Check how much of an order can be refunded
+    question: How much of an order can I still refund?
+  phrasing_ops: 1
   slug: flipdish-payments-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Payout Reports.
   name: Flipdish PayoutReports API
+  phrasing_intents:
+  - id: GetPayoutReport3Overview
+    intent: Get the overview of a payout report
+    question: What does the overall payout report for a bank account look like?
+  - id: GetPayoutReport3Stores
+    intent: List stores in a payout report
+    question: Which stores are included in a payout report?
+  - id: GetPayoutReport3Details
+    intent: Get details of a payout report
+    question: Can I see the individual transactions behind a payout?
+  - id: GetPayoutReport3RefundedOrders
+    intent: List refunded orders in a payout report
+    question: Which refunded orders were included in a payout?
+  - id: GetPayoutReport3PropertyDetails
+    intent: Get property totals on a payout report
+    question: What are the property totals on a payout report?
+  phrasing_ops: 5
   slug: flipdish-payoutreports-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Payouts.
   name: Flipdish Payouts API
+  phrasing_intents:
+  - id: GetPayout
+    intent: Get one payout
+    question: How do I see the details of a single payout?
+  - id: GetPayoutSummaries
+    intent: Summarize payouts
+    question: How much has been paid out to each bank account?
+  - id: GetPayouts
+    intent: List payouts
+    question: Which payouts have been made to my bank accounts?
+  - id: GetPayoutOrders
+    intent: List orders in a payout
+    question: Which orders made up a particular payout?
+  - id: GetPayoutRefunds
+    intent: List refunds on a payout
+    question: Which refunds were issued against a payout?
+  - id: GetPayoutChargebacks
+    intent: List chargebacks on a payout
+    question: Which chargebacks were raised against a payout?
+  - id: GetPayoutOtherCharges
+    intent: List other charges on a payout
+    question: Which other charges were applied to a payout?
+  phrasing_ops: 7
   slug: flipdish-payouts-api
-- baseURL: https://api.flipdish.co
-  baseurl_source: declared
-  description: Operations for Payouts Export.
-  name: Flipdish PayoutsExport API
-  slug: flipdish-payoutsexport-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Processing Fee Configs.
   name: Flipdish ProcessingFeeConfigs API
+  phrasing_intents:
+  - id: GetProcessingFeeConfigsByStoreIds
+    intent: Get processing fee configs for stores
+    question: What processing fee config applies to each of my stores?
+  phrasing_ops: 1
   slug: flipdish-processingfeeconfigs-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Receipts.
   name: Flipdish Receipts API
+  phrasing_intents:
+  - id: GetReceipt
+    intent: Get a receipt for an order
+    question: Can I get the receipt for a completed order?
+  phrasing_ops: 1
   slug: flipdish-receipts-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Restaurant Vouchers Pay Green.
   name: Flipdish RestaurantVouchersPayGreen API
+  phrasing_intents:
+  - id: GetPayGreenConfigurations
+    intent: Get the PayGreen configuration
+    question: What PayGreen configuration is set up for my restaurant?
+  - id: CreatePayGreenConfiguration
+    intent: Create a PayGreen configuration
+    question: How do I set up PayGreen for my restaurant?
+  - id: GetElegibleStores
+    intent: List stores eligible for PayGreen
+    question: Which stores can use PayGreen?
+  - id: GetStorePayGreenConfiguration
+    intent: Get a store's PayGreen configuration
+    question: Which PayGreen configuration is a specific store using?
+  - id: UpdateStorePayGreenConfiguration
+    intent: Activate or deactivate a store's PayGreen
+    question: How do I turn PayGreen on or off for one store?
+  - id: ListPayGreenConfigurations
+    intent: Get one PayGreen configuration
+    question: What are the details of a particular PayGreen configuration?
+  - id: UpdatePayGreenConfiguration
+    intent: Rename or reassign a PayGreen configuration
+    question: Can I rename a PayGreen configuration?
+  - id: DeletePayGreenConfiguration
+    intent: Delete a PayGreen configuration
+    question: How do I remove a PayGreen configuration?
+  phrasing_ops: 9
   slug: flipdish-restaurantvoucherspaygreen-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Search.
   name: Flipdish Search API
+  phrasing_intents:
+  - id: SearchRestaurants
+    intent: Search restaurants by keyword
+    question: Which restaurants serve pizza in a given country?
+  phrasing_ops: 1
   slug: flipdish-search-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Sms Provider Credentials.
   name: Flipdish SmsProviderCredentials API
+  phrasing_intents:
+  - id: GetBrandSmsProviderCredentials
+    intent: Get a brand's SMS provider credentials
+    question: What SMS credentials are configured for my brand?
+  - id: GetBrandSmsProviderCredentialByServiceType
+    intent: Get one SMS provider credential for a brand
+    question: What sender ID is set for a specific SMS service type on my brand?
+  - id: SmsProviderCredentialUpdate
+    intent: Update a brand's SMS provider credential
+    question: How do I change the sender ID or auth token for a brand's SMS provider?
+  - id: SmsProviderCredentialDelete
+    intent: Delete a brand's SMS provider credential
+    question: Can I remove the SMS credentials for a brand?
+  - id: SmsProviderCredentialsBulkUpsert
+    intent: Bulk upsert SMS provider credentials
+    question: Can I set SMS credentials for many brands in one request?
+  phrasing_ops: 5
   slug: flipdish-smsprovidercredentials-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Store Groups.
   name: Flipdish StoreGroups API
+  phrasing_intents:
+  - id: GetStoreGroup
+    intent: Get a store group
+    question: How do I look up one store group by its ID?
+  - id: UpdateStoreGroup
+    intent: Rename or change a store group's currency
+    question: Can I rename a store group or change the currency it uses?
+  - id: RemoveStoreGroup
+    intent: Delete a store group
+    question: How do I delete a store group?
+  - id: GetStoreGroups
+    intent: List a store group app's store groups
+    question: Which store groups belong to my app?
+  - id: CreateStoreGroup
+    intent: Create a store group
+    question: How do I create a new store group for my app?
+  - id: GetStoreGroupsExtended
+    intent: List store groups with radius filtering
+    question: Can I list store groups grouped within a radius of a location?
+  - id: SetCustomerMessages
+    intent: Set delivery and pickup messages for a store group
+    question: How do I show a custom message on the delivery menu for a store group?
+  - id: AssignStoresToStoreGroup
+    intent: Assign stores to a store group
+    question: How do I add stores to an existing store group?
+  phrasing_ops: 8
   slug: flipdish-storegroups-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Store Order Capacity.
   name: Flipdish StoreOrderCapacity API
+  phrasing_intents:
+  - id: GetStoreOrderCapacity
+    intent: Get a store's order capacity
+    question: How many orders can a store take each day?
+  - id: UpdateStoreOrderCapacityConfig
+    intent: Update a store's order capacity periods
+    question: How do I change the order capacity periods for one of my stores in Flipdish?
+  phrasing_ops: 2
   slug: flipdish-storeordercapacity-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Stores.
   name: Flipdish Stores API
+  phrasing_intents:
+  - id: GetStoreById
+    intent: Get a store's details
+    question: What are the details of a specific store?
+  - id: UpdateStore
+    intent: Update a store's settings
+    question: How do I change a store's phone number or hours?
+  - id: GetStoreFeeConfig
+    intent: Get a store's fee configuration
+    question: What are the fees configured for a store?
+  - id: GetStoreLeadTimes
+    intent: Get a store's lead times
+    question: How long does it take to prepare food for a store?
+  - id: SetStoreLeadTimes
+    intent: Set a store's lead times
+    question: How do I change how long it takes for a store to prepare orders?
+  - id: GetBankAccountForStore
+    intent: Get a store's bank account
+    question: What bank account is linked to a store?
+  - id: GetStoreServiceCharge
+    intent: Get a store's service charge
+    question: What service charge is set on a store?
+  - id: ConfigureStoreServiceCharge
+    intent: Configure a store's service charge
+    question: How do I turn on a service charge for a store?
+  phrasing_ops: 40
   slug: flipdish-stores-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Stripe Custom Connect.
   name: Flipdish StripeCustomConnect API
+  phrasing_intents:
+  - id: GetCustomConnect
+    intent: Get a store's custom Stripe connect details
+    question: Which Stripe connected account is linked to my store?
+  - id: StripeCustomConnect_Refresh
+    intent: Refresh a Stripe custom connect link
+    question: How do I get a new Stripe connect link for a link request?
+  - id: CreateBankAccountAndConnectedAccount
+    intent: Create a bank account and connected account
+    question: How do I add a new bank account and create a connected Stripe account?
+  - id: CreateStripeConnectedAccount
+    intent: Create a connected account from a bank account
+    question: How do I turn a bank account into a Stripe connected account?
+  - id: SetBankAccountBusinessType
+    intent: Set a connected bank account's business type
+    question: How do I mark a Stripe-connected bank account as a business account?
+  - id: UpdateBankAccountDetails
+    intent: Update a bank account's details
+    question: How do I correct the IBAN on a bank account?
+  - id: CreateStripeConnectedAccountLink
+    intent: Create a link to onboard a connected account
+    question: How do I send a merchant a link to set up their connected account?
+  - id: UpdatePayoutSchedule
+    intent: Change a connected account's payout schedule
+    question: How do I change a connected account's payout schedule?
+  phrasing_ops: 8
   slug: flipdish-stripecustomconnect-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Stuart.
   name: Flipdish Stuart API
+  phrasing_intents:
+  - id: Stuart_GetStuartSettings
+    intent: Get Stuart delivery settings for a store
+    question: What Stuart delivery settings are configured for my store?
+  - id: Stuart_PostStuartSettings
+    intent: Set Stuart delivery settings for a store
+    question: How do I connect Stuart to my store?
+  - id: Stuart_GetJob
+    intent: Get a Stuart delivery job
+    question: What is the status of a Stuart delivery job?
+  - id: Stuart_CancelJob
+    intent: Cancel a Stuart delivery job
+    question: How do I cancel a Stuart delivery job?
+  phrasing_ops: 4
   slug: flipdish-stuart-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Subscriptions.
   name: Flipdish Subscriptions API
+  phrasing_intents:
+  - id: GetSubscriptionById
+    intent: Get a subscription
+    question: How do I look up one subscription by its ID?
+  - id: HasCustomerGotPaymentMethodOnFile
+    intent: Check if a customer has a payment method
+    question: Does a customer have a payment method on file?
+  - id: GetSubscriptionsForApp
+    intent: List subscriptions for an app
+    question: Which subscriptions exist in my app?
+  phrasing_ops: 3
   slug: flipdish-subscriptions-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Teammates.
   name: Flipdish Teammates API
+  phrasing_intents:
+  - id: GetTeammatesByAppId
+    intent: List the team members of an app
+    question: Who are the team members of my Flipdish app?
+  - id: CreateTeammate
+    intent: Invite a teammate to an app
+    question: How do I invite a new teammate to my app?
+  - id: GetTeammateByAppIdAndTeammateId
+    intent: Get one teammate of an app
+    question: What access level does a specific teammate have?
+  - id: UpdateTeammate
+    intent: Change a teammate's access
+    question: How do I change a teammate's access level?
+  - id: DeleteTeammate
+    intent: Remove a teammate from an app
+    question: How do I remove a teammate from my app?
+  - id: Teammates_PendingInvitations
+    intent: List pending teammate invitations
+    question: Which teammate invitations are still pending?
+  - id: Teammates_AcceptInvitation
+    intent: Accept a teammate invitation
+    question: How do I accept a teammate invitation from the mobile app?
+  - id: RedeemInvitation
+    intent: Redeem a teammate invitation
+    question: Can I redeem a teammate invitation code?
+  phrasing_ops: 11
   slug: flipdish-teammates-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Terminal Iot.
   name: Flipdish TerminalIot API
+  phrasing_intents:
+  - id: GetTerminalIotConnection
+    intent: Connect a terminal to IoT
+    question: How do I connect a terminal to the IoT service?
+  phrasing_ops: 1
   slug: flipdish-terminaliot-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Tips.
   name: Flipdish Tips API
+  phrasing_intents:
+  - id: TipConfig.Get
+    intent: Get a store's tip settings
+    question: Are tips enabled for this store?
+  - id: TipConfig.Upsert
+    intent: Set a store's tip settings
+    question: How do I turn on tips for a store?
+  phrasing_ops: 2
   slug: flipdish-tips-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Users.
   name: Flipdish Users API
+  phrasing_intents:
+  - id: GetRoles
+    intent: List user roles
+    question: Which user roles exist in Flipdish?
+  - id: GetUserById
+    intent: Get a user
+    question: How do I look up a user by their ID?
+  - id: GetRolesAndUnassignedRoles
+    intent: List a user's roles and unassigned roles
+    question: Which roles is a user assigned, and which are still unassigned?
+  - id: GetUserNotes
+    intent: Get a user's notes
+    question: What notes have been added about a user?
+  - id: GetUserOrderByIdForAdmin
+    intent: Get an order placed by a user
+    question: How do I pull up one order a user placed?
+  - id: GetRestaurantUserStores
+    intent: List stores a restaurant user has access to
+    question: Which stores can a restaurant user see?
+  - id: GetRestaurantUserAccounts
+    intent: List restaurant accounts a restaurant user has
+    question: What restaurant accounts does a restaurant user have?
+  - id: GetPreviousOrderCountForStore
+    intent: Get a user's previous order count at a store
+    question: How many times has a user ordered at a store before?
+  phrasing_ops: 32
   slug: flipdish-users-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Vouchers.
   name: Flipdish Vouchers API
+  phrasing_intents:
+  - id: GetVoucherById
+    intent: Get a voucher by id
+    question: How do I look up a voucher's details from its id?
+  - id: UpdateVoucher
+    intent: Update a voucher's details
+    question: How do I change the discount amount on an existing voucher?
+  - id: GetVoucherByCode
+    intent: Look up a voucher by code
+    question: Is a particular promotional voucher still valid?
+  - id: GetVouchersByCustomerForApp
+    intent: List a customer's vouchers
+    question: Which vouchers have been issued to a particular customer?
+  - id: GetVoucherValidityPeriods
+    intent: Get a voucher's validity periods
+    question: When is a voucher valid each day?
+  - id: GetVoucherStatsById
+    intent: Get a voucher's redemption stats
+    question: How many times has a voucher been redeemed?
+  - id: GetVouchers
+    intent: List vouchers
+    question: How do I list all vouchers in an app?
+  - id: CreateVoucher
+    intent: Create a voucher
+    question: How do I create a new discount voucher?
+  phrasing_ops: 10
   slug: flipdish-vouchers-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Webhooks.
   name: Flipdish Webhooks API
+  phrasing_intents:
+  - id: GetWebhookEventNames
+    intent: List webhook event names
+    question: Which events can I subscribe a webhook to?
+  - id: GetWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: What webhook subscriptions exist for my OAuth app?
+  - id: CreateWebhookSubscription
+    intent: Subscribe to webhook events
+    question: How do I get Flipdish to POST order events to my server?
+  - id: GetWebhookEventNamesBySubscriptionId
+    intent: List events on a webhook subscription
+    question: Which events are enabled on a particular webhook subscription?
+  - id: GetWebhookEventSample
+    intent: Get a sample webhook payload
+    question: Can I see what a webhook payload looks like before subscribing?
+  - id: GetWebhookLogs
+    intent: Get webhook delivery logs
+    question: Did my webhook subscription receive the events it subscribed to?
+  - id: UpdateWebhookSubscription
+    intent: Update a webhook subscription
+    question: How do I change the callback URL of an existing webhook subscription?
+  - id: DeleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop webhook events from being sent to my server?
+  phrasing_ops: 10
   slug: flipdish-webhooks-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: Operations for Website.
   name: Flipdish Website API
+  phrasing_intents:
+  - id: GetIndexConfiguration
+    intent: Get the website index configuration
+    question: How do I see which sections are enabled on my restaurant's website?
+  - id: SetIndexConfiguration
+    intent: Configure sections on the website
+    question: How do I turn on the contact form section on my website?
+  - id: Website_CheckNow
+    intent: Check the website DNS settings
+    question: How do I verify my website's DNS records?
+  - id: AddTestimonial
+    intent: Add a testimonial to the website
+    question: How do I add a customer testimonial to my restaurant's website?
+  - id: UploadWebsiteImage
+    intent: Upload an image to the website
+    question: How do I upload a logo image to my website?
+  - id: EditTestimonial
+    intent: Edit a testimonial on the website
+    question: How do I change the message of an existing testimonial?
+  - id: DeleteTestimonial
+    intent: Delete a testimonial from the website
+    question: How do I remove a testimonial from my website?
+  - id: DeleteWebsiteImage
+    intent: Delete an image from the website
+    question: How do I remove a logo image from my website?
+  phrasing_ops: 8
   slug: flipdish-website-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations for White Label Builds.
   name: Flipdish WhiteLabelBuilds API
+  phrasing_intents:
+  - id: HealthCheck
+    intent: Check the white label builds service
+    question: Is the white label builds service up?
+  - id: SubmitAndroidBuild
+    intent: Submit an Android build for an app
+    question: How do I build an Android app for a white label?
+  - id: SubmitIosApps
+    intent: Submit iOS builds for several apps
+    question: Can I submit iOS builds for multiple white label apps at once?
+  - id: SubmitIosBuild
+    intent: Submit an iOS build for an app
+    question: How do I submit an iOS build for a white label app?
+  - id: SubmitAndroidApps
+    intent: Submit white label Android apps for build
+    question: How do I get my white label Android apps built?
+  phrasing_ops: 5
   slug: flipdish-whitelabelbuilds-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Operations for White Label Config.
   name: Flipdish WhiteLabelConfig API
+  phrasing_intents:
+  - id: HealthCheck
+    intent: Check the white label config service
+    question: Is the white label config service up?
+  - id: GetWhiteLabelConfig
+    intent: Get a white label config by ID
+    question: How do I fetch the white label config for a white label ID?
+  - id: GetWhiteLabelConfigByAppNameId
+    intent: Get a white label config by app name ID
+    question: Can I look up a white label config by its app name ID?
+  - id: GetAppGeneralConfig
+    intent: Get an app's general white label settings
+    question: What general settings are configured for an app's white label?
+  - id: UpdateAppGeneralConfig
+    intent: Update an app's general white label settings
+    question: How do I turn on delivery for an app's white label?
+  - id: GetAppStoreConfig
+    intent: Get an app's App Store settings
+    question: What App Store settings are configured for an app?
+  - id: UpdateAppStoreConfig
+    intent: Update an app's App Store settings
+    question: How do I set the App Store name for an app?
+  - id: GetPlayStoreConfig
+    intent: Get a white-labeled Android Play Store config
+    question: How do I see the Play Store metadata Flipdish configures for my white-labeled app?
+  phrasing_ops: 10
   slug: flipdish-whitelabelconfig-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The EndUserFees API from Flipdish — 2 operation(s) for enduserfees.
   name: Flipdish End User Fees API
+  phrasing_intents:
+  - id: GetEndUserFeesForStore
+    intent: List end user fees for a store
+    question: What end user fees are set up for my store?
+  - id: CreateEndUserFeeConfig
+    intent: Add an end user fee for a channel and payment method
+    question: How do I charge a percentage fee on card payments?
+  - id: SetV2FeeCalculation
+    intent: Enable tiered end user fee calculation
+    question: Can I turn on the tiered fee calculation for end user fees?
+  phrasing_ops: 3
   slug: flipdish-enduserfees-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The IntegrationMetadataCatalogue API from Flipdish — 1 operation(s) for integrationmetadatacatalogue.
   name: Flipdish Integration Metadata Catalogue API
+  phrasing_intents:
+  - id: IntegrationMetadataCatalogue.GetPixelPointProducts
+    intent: List Pixel Point products for a store
+    question: Which Pixel Point products are available in a store?
+  phrasing_ops: 1
   slug: flipdish-integrationmetadatacatalogue-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The WhiteLabelContactFormType API from Flipdish — 1 operation(s) for whitelabelcontactformtype.
   name: Flipdish White Label Contact Form Type API
+  phrasing_intents:
+  - id: GetAppContactFormType
+    intent: Get the contact form type for a white-label app
+    question: Which contact form type is set up for my white-label app?
+  - id: UpdateAppContactFormType
+    intent: Set the contact form type for a white-label app
+    question: How do I change the contact form type on my white-label app?
+  phrasing_ops: 2
   slug: flipdish-whitelabelcontactformtype-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The App Store API from Flipdish — 2 operation(s) for app store.
   name: Flipdish App Store API
+  phrasing_intents:
+  - id: GetAppStoreApp
+    intent: Get an app store app
+    question: How do I look up one app in the app store by its ID?
+  - id: GetAppStoreApps
+    intent: Search the app store
+    question: Which apps are available in the app store?
+  phrasing_ops: 2
   slug: flipdish-app-store-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Audit Logs API from Flipdish — 2 operation(s) for audit logs.
   name: Flipdish Audit Logs API
+  phrasing_intents:
+  - id: AddOrderAuditLog
+    intent: Add an audit log entry for an order
+    question: How do I log an action taken on an order for compliance?
+  - id: AddStoreAuditLogEvent
+    intent: Add an audit log event for a store
+    question: How do I record a store-level action in the audit log?
+  phrasing_ops: 2
   slug: flipdish-audit-logs-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Authorization Tokens API from Flipdish — 2 operation(s) for authorization tokens.
   name: Flipdish Authorization Tokens API
+  phrasing_intents:
+  - id: GetAuthorizationTokens
+    intent: Get authorization tokens for an OAuth app
+    question: Which authorization tokens exist for a Flipdish OAuth app?
+  - id: RevokeToken
+    intent: Revoke an authorization token
+    question: How do I revoke an OAuth token?
+  phrasing_ops: 2
   slug: flipdish-authorization-tokens-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Bank Account API from Flipdish — 6 operation(s) for bank account.
   name: Flipdish Bank Account API
+  phrasing_intents:
+  - id: GetBankAccounts
+    intent: List bank accounts
+    question: Which bank accounts are set up for my app?
+  - id: CreateBankAccount
+    intent: Create a payout bank account
+    question: How do I add a new payout bank account to my Flipdish app?
+  - id: GetBankAccountById
+    intent: Get a bank account
+    question: What are the details of one bank account?
+  - id: UpdateBankAccount
+    intent: Update a bank account
+    question: How do I change the IBAN on an existing bank account?
+  - id: DeleteBankAccount
+    intent: Delete a bank account
+    question: How do I remove a bank account?
+  - id: GetFieldDefinitions
+    intent: List bank account field definitions
+    question: What fields does a bank account need?
+  - id: GetCountriesWithFieldDefinitions
+    intent: List countries with bank account fields
+    question: Which countries have bank account field definitions?
+  - id: UpdateBankAccountState
+    intent: Change a bank account state
+    question: How do I approve a bank account's verification?
+  phrasing_ops: 9
   slug: flipdish-bank-account-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Catalog Groups API from Flipdish — 4 operation(s) for catalog groups.
   name: Flipdish Catalog Groups API
+  phrasing_intents:
+  - id: GetGroupById
+    intent: Get a catalog group
+    question: How do I look up one menu group by its ID?
+  - id: UpdateGroup
+    intent: Update a catalog group
+    question: Can I change the products in an existing menu group?
+  - id: GetGroups
+    intent: List catalog groups
+    question: Which menu groups are available for a given app?
+  - id: CreateGroup
+    intent: Create a catalog group
+    question: How do I add a new menu group to my app?
+  - id: ArchiveGroup
+    intent: Archive a catalog group
+    question: Can I archive a menu group so it stops showing?
+  - id: DuplicateGroup
+    intent: Duplicate a catalog group
+    question: Can I copy an existing menu group to make a new one?
+  phrasing_ops: 6
   slug: flipdish-catalog-groups-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Catalog Items API from Flipdish — 4 operation(s) for catalog items.
   name: Flipdish Catalog Items API
+  phrasing_intents:
+  - id: GetCatalogItemById
+    intent: Get a catalog item
+    question: How do I look up one menu item by its ID?
+  - id: UpdateCatalogItem
+    intent: Update a catalog item
+    question: How do I change the price or name of an existing menu item?
+  - id: GetItems
+    intent: List catalog items of a type
+    question: How do I list all products or modifiers in a catalog app?
+  - id: CreateCatalogItem
+    intent: Add a catalog item
+    question: How do I add a new product to a catalog app?
+  - id: ArchiveCatalogItem
+    intent: Archive a catalog item
+    question: How do I hide a menu item from the catalog without deleting it?
+  - id: DuplicateCatalogItem
+    intent: Duplicate a catalog item
+    question: How do I make a copy of a menu item?
+  phrasing_ops: 6
   slug: flipdish-catalog-items-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Catalog Products API from Flipdish — 4 operation(s) for catalog products.
   name: Flipdish Catalog Products API
+  phrasing_intents:
+  - id: GetProductById
+    intent: Get a product by id
+    question: How do I look up one product in my catalog by its id?
+  - id: UpdateProduct
+    intent: Update a product
+    question: How do I change the price of an existing product?
+  - id: GetProducts
+    intent: List products of a type
+    question: How do I list all products of a given type in my app?
+  - id: CreateProduct
+    intent: Create a product
+    question: How do I add a new product to my menu?
+  - id: ArchiveProduct
+    intent: Archive a product
+    question: How do I remove a product from my menu without deleting it?
+  - id: DuplicateProduct
+    intent: Duplicate a product
+    question: How do I make a copy of an existing product?
+  phrasing_ops: 6
   slug: flipdish-catalog-products-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Location Areas API from Flipdish — 3 operation(s) for location areas.
   name: Flipdish Location Areas API
+  phrasing_intents:
+  - id: GetLocationAreasForStore
+    intent: List a store's location areas
+    question: Which location areas are set up for a store?
+  - id: CreateLocationArea
+    intent: Create a location area
+    question: How do I add a new zone to a store?
+  - id: GetLocationArea
+    intent: Get a location area
+    question: What is the name of one location area?
+  - id: UpdateLocationArea
+    intent: Rename or delete a location area
+    question: How do I rename an existing location area?
+  phrasing_ops: 4
   slug: flipdish-location-areas-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Mobile Apps API from Flipdish — 10 operation(s) for mobile apps.
   name: Flipdish Mobile Apps API
+  phrasing_intents:
+  - id: GetSubmissionDetails
+    intent: Get a mobile app submission's details
+    question: What details are recorded on a mobile app submission?
+  - id: GetAppConfigSalesChannel
+    intent: Get a mobile app's sales channel settings
+    question: What sales channel settings are configured for my mobile app?
+  - id: GetSubmissionStatus
+    intent: Check a mobile app submission's status
+    question: Has my mobile app submission been approved yet?
+  - id: UpdateSubmissionStatus
+    intent: Update a mobile app submission's status
+    question: Can I change the status of a mobile app submission?
+  - id: GetStatistics
+    intent: Get mobile app statistics
+    question: How many installs and revenue does my mobile app have?
+  - id: Submission
+    intent: Submit a mobile app
+    question: How do I submit a new mobile app for review?
+  - id: Resubmission
+    intent: Resubmit a mobile app
+    question: Can I resubmit a mobile app after it was rejected?
+  - id: UpdateAppConfigSalesChannel
+    intent: Update a mobile app's sales channel settings
+    question: Can I change how my mobile app collects customer email?
+  phrasing_ops: 11
   slug: flipdish-mobile-apps-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The OAuth Clients API from Flipdish — 7 operation(s) for oauth clients.
   name: Flipdish OAuth Clients API
+  phrasing_intents:
+  - id: OAuthClients_GetApplications
+    intent: List OAuth client names for an app
+    question: Which OAuth client names are registered for my app?
+  - id: GetOAuthClientByClientId
+    intent: Get an OAuth client by its ID
+    question: How do I look up one OAuth client by its client ID?
+  - id: UpdateOAuthApp
+    intent: Update an OAuth app
+    question: Can I change the redirect URIs or logo of an existing OAuth app?
+  - id: DeleteOAuthApp
+    intent: Delete an OAuth app
+    question: How do I remove an OAuth app I no longer use?
+  - id: GetOAuthClientSecret
+    intent: Get an OAuth app's client secret
+    question: Where do I find the client secret for an OAuth app?
+  - id: GetOauthAccessToken
+    intent: Get an OAuth app's access token
+    question: How do I fetch the current access token for an OAuth app?
+  - id: GetRedirectUris
+    intent: List an OAuth app's redirect URIs
+    question: Which redirect URIs are set on an OAuth app?
+  - id: AddRedirectUri
+    intent: Add a redirect URI to an OAuth app
+    question: How do I add a new redirect URL to an OAuth app?
+  phrasing_ops: 11
   slug: flipdish-oauth-clients-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Order Batches API from Flipdish — 2 operation(s) for order batches.
   name: Flipdish Order Batches API
+  phrasing_intents:
+  - id: GetOrderBatch
+    intent: Get one order batch
+    question: Can I fetch a single order batch by its ID?
+  - id: GetAllOrderBatches
+    intent: List order batches
+    question: Which order batches have been created in my app?
+  phrasing_ops: 2
   slug: flipdish-order-batches-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Payment Intents API from Flipdish — 1 operation(s) for payment intents.
   name: Flipdish Payment Intents API
+  phrasing_intents:
+  - id: GetPaymentIntent
+    intent: Get a payment intent
+    question: What is the status of a payment intent?
+  phrasing_ops: 1
   slug: flipdish-payment-intents-api
 - baseURL: https://api.flipdish.co
   baseurl_source: declared
   description: The Push Notifications API from Flipdish — 2 operation(s) for push notifications.
   name: Flipdish Push Notifications API
+  phrasing_intents:
+  - id: GetPushNotifications
+    intent: List scheduled push notifications
+    question: Which push notifications are scheduled for my app?
+  - id: SchedulePushNotification
+    intent: Schedule a push notification
+    question: How do I send a push notification to my app's users?
+  - id: UpdatePushNotification
+    intent: Update a scheduled push notification
+    question: Can I change the message of a scheduled push notification?
+  - id: DeletePushNotification
+    intent: Delete a scheduled push notification
+    question: How do I cancel a scheduled push notification?
+  phrasing_ops: 4
   slug: flipdish-push-notifications-api
-artifact_total: 1124
+artifact_total: 1122
 collections:
 - collection_type: postman
   name: Flipdish API - Apps Accounts API
@@ -3759,7 +5184,7 @@ modified: '2026-06-02'
 name: Flipdish
 nav: Providers
 network: true
-overview: 'Flipdish publishes 88 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Address API, Apm API, and 85 more. Tagged areas include Restaurant, Online Ordering, Mobile App, Point-of-Sale, and Order.
+overview: 'Flipdish publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 86 APIs, including Accounts API, Address API, Apm API, and 83 more. Tagged areas include Restaurant, Online Ordering, Mobile App, Point-of-Sale, and Order.
 
 
   The Flipdish catalog on APIs.io includes 10 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -3773,7 +5198,7 @@ plans:
 - name: Flipdish Price Estimates
   plan_count: 0
   slug: flipdish-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
   name: Flipdish Rate Limits
@@ -3822,39 +5247,62 @@ scopes:
   summary_line: 1 scope · implicit/clientCredentials
 score:
   band: developing
-  composite: 47.4
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 44.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.24
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 73.0
+    artifact_dirs: 31
+    catalog_earned: 70.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 42.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 54.6
+    contract_quality: 57.2
     developer_ergonomics: 50.0
-    discoverability: 80.0
-    operational_transparency: 7.9
-  previous_composite: 48.2
+    discoverability: 75.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 183
+      total: 181
     mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

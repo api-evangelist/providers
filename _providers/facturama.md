@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for generating, stamping, downloading, and cancelling CFDI 4.0 electronic invoices, payroll receipts, payment complements, and related Mexican tax documents, plus management of clients, produ
@@ -150,6 +154,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/facturama-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/facturama/terms/facturama-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/facturama-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/facturama/privacy/facturama-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/facturama-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/facturama/eligibility/facturama-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/facturama-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/facturama/ai-preferences/facturama-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/facturama-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/facturama/data-license/facturama-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/facturama-data-license.yml
 created: '2026-07-17'
 description: 'Facturama is a cloud-based Mexican electronic invoicing (CFDI) platform that lets businesses generate, stamp, download, and cancel digital tax receipts (Comprobante Fiscal Digital por Internet) through a REST API. It serves 55,000+ clients — mostly SMEs and startups — and exposes two API products: API Web (single issuer, tied to a Facturama account) and API Multiemisor (multi-issuer, for platforms that invoice on behalf of many taxpayers). The API supports CFDI 4.0 invoices, payroll receipts (nómina), payment complements (complemento de pago), credit notes, Carta Porte (cargo/transport), foreign trade (comercio exterior), and donation receipts, plus management of clients, products/services, branch offices, series, and SAT catalogs (postal codes, currencies, payment methods, tax regimes). Authentication is HTTP Basic. A sandbox environment and 15 free test invoices during a 30-day trial are available, along with first-party SDKs for PHP, Java, .NET, Node.js, JavaScript, Python,
   and Ruby and a public Postman collection.'
@@ -162,13 +191,24 @@ network: true
 overview: 'Facturama is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Invoicing, CFDI, Mexico, and Tax Compliance.
 
 
-  Facturama''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 17 more developer resources.'
+  Facturama''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 22 more developer resources.'
 random_paper: 12
 score:
   band: thin
-  composite: 33.9
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.03
+      facet: regulatory
+      mean: 18.8
+      score: 18.6
+      weight: 0.15
+    base: 34.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.6
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -176,12 +216,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -189,7 +229,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 33.9
+  previous_composite: 34.6
   provenance:
     conformance: first-party
   regulatory:
@@ -197,9 +237,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

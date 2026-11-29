@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,18 +39,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.4
-  scored_at: '2026-11-06'
+  score: 60.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 49
   human_in_the_loop: 0
-  name: Agentphone Agentic Access
-  operation_count: 67
+  name: AgentPhone Agentic Access
+  operation_count: 93
   slug: agentphone-agentic-access
-  summary_line: 67 operations · 32 acting
-api_count: 2
+  summary_line: 93 operations · 49 acting
+api_count: 1
 apis:
 - baseURL: https://api.agentphone.ai
   baseurl_source: declared
@@ -190,6 +194,11 @@ collections:
   name: API Reference agent webhooks API
   slug: open-agentphone-webhooks-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/agentphone/mcp/agentphone-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/agentphone-hosted-mcp.yml
 - group: company
   title: ''
   type: Blog
@@ -353,12 +362,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentphone.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agentphone/terms/agentphone-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentphone-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentphone/privacy/agentphone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentphone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentphone/eligibility/agentphone-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentphone-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentphone/ai-preferences/agentphone-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentphone-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentphone/data-license/agentphone-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentphone-data-license.yml
 created: '2026-07-17'
 description: AgentPhone is the telephony infrastructure layer for AI agents. A single REST API provisions real US/Canada phone numbers for agents with voice calling, SMS, MMS, and iMessage built in, plus unified webhooks, automatic conversation threading, real-time call transcription, hosted-LLM or webhook voice modes, and 10DLC/A2P compliance handled for you. Official Python and TypeScript SDKs and a published MCP server let agents buy numbers, place calls, and send messages through natural language. Founded 2026 (Y Combinator), used by teams at Google ADK, Replit, LangChain, Sim AI, and Alchemy.
 finops:
 - has_sources: true
   method: derived
-  name: Agentphone Finops
+  name: AgentPhone Finops
   primary_unit: ''
   service_category: ''
   slug: agentphone-finops
@@ -373,21 +407,21 @@ modified: '2026-10-06'
 name: AgentPhone
 nav: Providers
 network: true
-overview: 'AgentPhone publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Webhooks API, Agents API, Calls API, and 16 more. Tagged areas include Company, Telephony, Phone Numbers, SMS, and Voice.
+overview: 'AgentPhone publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Agent Webhooks API, Agents API, Calls API, and 16 more. Tagged areas include Company, Telephony, Phone Numbers, SMS, and Voice.
 
 
   The AgentPhone catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AgentPhone''s developer surface includes engineering blog, authentication, sandbox, documentation, getting-started guide, support, pricing, and 28 more developer resources.'
+  AgentPhone''s developer surface includes engineering blog, authentication, sandbox, documentation, getting-started guide, support, pricing, and 34 more developer resources.'
 plans:
-- name: Agentphone Plans Pricing
+- name: AgentPhone Plans Pricing
   plan_count: 0
   slug: agentphone-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Agentphone Rate Limits
+  name: AgentPhone Rate Limits
   slug: agentphone-rate-limits
 rules:
 - authorship: generated
@@ -403,24 +437,47 @@ rules:
     warn: 7
   slug: agentphone-rules
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 54.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 49.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.2
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 57.1
+    contract_quality: 59.2
     developer_ergonomics: 78.6
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 46.8
+    discoverability: 75.0
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -436,21 +493,21 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/agentphone/agentphone-2026-07-25T195242.png
 security:
 - kind: authentication
-  name: Agentphone Authentication
+  name: AgentPhone Authentication
   slug: agentphone-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Agentphone Domain Security
+  name: AgentPhone Domain Security
   slug: agentphone-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3
@@ -473,6 +530,6 @@ tags:
 - Communications
 - Webhook
 - MCP
-- iMessage
+- I Message
 website: https://www.agentphone.ai/
 ---

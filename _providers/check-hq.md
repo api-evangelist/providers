@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 90
+- acting_count: 88
   human_in_the_loop: 0
-  name: Check Hq Agentic Access
+  name: Check Agentic Access
   operation_count: 188
   slug: check-hq-agentic-access
-  summary_line: 188 operations · 90 acting
+  summary_line: 188 operations · 88 acting
 api_count: 1
 apis:
 - description: The Check Payroll API is a comprehensive REST API for embedding end-to-end U.S. payroll inside another platform. It models companies, workplaces, employees, contractors, pay schedules, paydays, payrol
@@ -429,6 +433,31 @@ common:
   title: ''
   type: MCPDocumentation
   url: https://docs.checkhq.com/docs/overview
+- group: commercial
+  href: https://artifacts.apis.io/check-hq/terms/check-hq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/check-hq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/check-hq/privacy/check-hq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/check-hq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/check-hq/eligibility/check-hq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/check-hq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/check-hq/ai-preferences/check-hq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/check-hq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/check-hq/data-license/check-hq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/check-hq-data-license.yml
 created: '2026-05-25'
 description: Check is an embedded payroll infrastructure platform that allows vertical SaaS, HR, workforce management, and financial services companies to natively offer payroll inside their own products. Check provides a comprehensive REST API, a library of white-labeled React components (Check Components and Check Onboard), a CLI, and a Model Context Protocol (MCP) server that together cover company and employee onboarding, pay schedules, payroll preview and approval, contractor payments, tax calculation, multi-state withholdings, tax filings, tax deposits, money movement, paystubs, garnishments, post-tax deductions, net pay splits, benefits (health, 401k, workers' comp), W-2 and 1099 generation, and webhook event delivery. Check operates in all 50 U.S. states plus D.C., has been incubated and led-funded by Stripe (Series B and Series C), and powers payroll for partners such as Homebase, ServiceTitan, 7shifts, Housecall Pro, Wave, Zoho, and Procare — collectively paying more than 1M employees
   across 35,000+ businesses and moving $15B+ annually.
@@ -457,14 +486,14 @@ modified: '2026-07-12'
 name: Check
 nav: Providers
 network: true
-overview: 'Check publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Agencies API, Bank Accounts API, and 42 more. Tagged areas include Payroll, Embedded Payroll, Payroll Infrastructure, Payroll API, and Tax Filing.
+overview: 'Check publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Addresses API, Agencies API, Bank Accounts API, and 42 more. Tagged areas include Payroll, Embedded Payroll, Payroll Infrastructure, Payroll API, and Tax Filing.
 
 
   The Check catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Check''s developer surface includes authentication, documentation, developer portal, developer console, sandbox, engineering blog, changelog, and 28 more developer resources.'
-random_paper: 4
+  Check''s developer surface includes authentication, documentation, developer portal, developer console, sandbox, engineering blog, changelog, and 33 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -480,23 +509,40 @@ rules:
   slug: check-hq-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 18.8
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.5
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 54.8
+    artifact_dirs: 31
+    catalog_earned: 51.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.3
+    catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 70.3
+    contract_quality: 69.9
     developer_ergonomics: 64.3
-    discoverability: 67.5
-    operational_transparency: 52.6
-  previous_composite: 47.7
+    discoverability: 68.3
+    operational_transparency: 50.0
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -512,24 +558,24 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/check-hq/check-hq-2026-06-20T174239.png
 security:
 - kind: authentication
-  name: Check Hq Authentication
+  name: Check Authentication
   slug: check-hq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Check Hq Domain Security
+  name: Check Domain Security
   slug: check-hq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Check Hq Vulnerability Disclosure
+  name: Check Vulnerability Disclosure
   slug: check-hq-vulnerability-disclosure
   summary_line: no policy recorded
 slug: check-hq

@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -132,6 +136,31 @@ common:
   title: ''
   type: Changelog
   url: https://ytapi.dev/changelog
+- group: commercial
+  href: https://artifacts.apis.io/ytapi-dev/terms/ytapi-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ytapi-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ytapi-dev/privacy/ytapi-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ytapi-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ytapi-dev/eligibility/ytapi-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ytapi-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ytapi-dev/ai-preferences/ytapi-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ytapi-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ytapi-dev/data-license/ytapi-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ytapi-dev-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -154,35 +183,52 @@ network: true
 overview: 'ytapi-dev is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, Transcripts, and YouTube.
 
 
-  ytapi-dev''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, pricing, changelog, and 13 more developer resources.'
+  ytapi-dev''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, pricing, changelog, and 18 more developer resources.'
 plans:
-- name: Ytapi Dev Plans Pricing
+- name: ytapi-dev Plans Pricing
   plan_count: 4
   slug: ytapi-dev-plans-pricing
-random_paper: 3
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Ytapi Dev Rate Limits
+  name: ytapi-dev Rate Limits
   slug: ytapi-dev-rate-limits
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 33.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.73
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 46.0
     catalog_earned_first_party: 24.0
     catalog_gap: 69.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 27.4
-    discoverability: 39.3
-    operational_transparency: 34.2
-  previous_composite: 34.1
+    developer_ergonomics: 42.9
+    discoverability: 57.1
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.7
   provenance:
     mcp: derived
   regulatory:
@@ -190,21 +236,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Ytapi Dev Authentication
+  name: ytapi-dev Authentication
   slug: ytapi-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ytapi Dev Domain Security
+  name: ytapi-dev Domain Security
   slug: ytapi-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ytapi-dev

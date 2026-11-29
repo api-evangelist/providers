@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,44 +38,94 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 5
   human_in_the_loop: 0
   name: Amazon Polly Agentic Access
-  operation_count: 15
+  operation_count: 10
   slug: amazon-polly-agentic-access
-  summary_line: 15 operations · 7 acting
-api_count: 2
+  summary_line: 10 operations · 5 acting
+api_count: 5
 apis:
 - baseURL: https://polly.amazonaws.com
   baseurl_source: declared
   description: The Lexicons API from Amazon Polly — 2 operation(s) for lexicons.
   name: Amazon Polly Lexicons API
+  phrasing_intents:
+  - id: DeleteLexicon
+    intent: Delete a pronunciation lexicon
+    question: Can I remove a custom pronunciation lexicon?
+  - id: GetLexicon
+    intent: Get a pronunciation lexicon
+    question: What does a stored pronunciation lexicon contain?
+  - id: PutLexicon
+    intent: Store a pronunciation lexicon
+    question: How do I add a custom pronunciation for a word?
+  - id: ListLexicons
+    intent: List pronunciation lexicons
+    question: Which custom pronunciation lexicons exist in my region?
+  phrasing_ops: 4
   slug: amazon-polly-lexicons-api
 - baseURL: https://polly.amazonaws.com
   baseurl_source: declared
   description: The Speech API from Amazon Polly — 1 operation(s) for speech.
   name: Amazon Polly Speech API
+  phrasing_intents:
+  - id: SynthesizeSpeech
+    intent: Convert text to speech
+    question: How do I turn plain text into spoken audio with Polly?
+  phrasing_ops: 1
   slug: amazon-polly-speech-api
 - baseURL: https://polly.amazonaws.com
   baseurl_source: declared
   description: The Voices API from Amazon Polly — 1 operation(s) for voices.
   name: Amazon Polly Voices API
+  phrasing_intents:
+  - id: DescribeVoices
+    intent: List the voices available for speech synthesis
+    question: Which voices can I use to turn text into speech with Amazon Polly?
+  phrasing_ops: 1
   slug: amazon-polly-voices-api
-- baseURL: https://polly.amazonaws.com
-  baseurl_source: declared
-  description: The Synthesis Tasks API from Amazon Polly — 2 operation(s) for synthesis tasks.
-  name: Amazon Polly Synthesis Tasks API
-  slug: amazon-polly-synthesis-tasks-api
 - baseURL: https://polly.amazonaws.com
   baseurl_source: declared
   description: The Polly Operations API from Amazon Polly — 1 operation(s) for polly operations.
   name: Amazon Polly Polly Operations API
+  phrasing_intents:
+  - id: ListTagsForResource
+    intent: List the tags on a lexicon
+    question: What tags are attached to my Polly lexicon?
+  - id: StartSpeechSynthesisStream
+    intent: Stream synthesized speech over HTTP/2
+    question: Can I stream synthesized speech over HTTP/2 instead of getting a file?
+  - id: TagResource
+    intent: Add tags to a lexicon
+    question: How do I tag a lexicon with metadata?
+  - id: UntagResource
+    intent: Remove tags from a lexicon
+    question: Can I remove tags from a lexicon?
+  phrasing_ops: 4
   slug: amazon-polly-operations-api
+- baseURL: https://polly.amazonaws.com
+  baseurl_source: declared
+  description: The Synthesis Tasks API from Amazon Polly — 2 operation(s) for synthesis tasks.
+  name: Amazon Polly Synthesis Tasks API
+  phrasing_intents:
+  - id: GetSpeechSynthesisTask
+    intent: Check a speech synthesis task
+    question: Has my speech synthesis task finished?
+  - id: ListSpeechSynthesisTasks
+    intent: List speech synthesis tasks
+    question: Which speech tasks have I started?
+  - id: StartSpeechSynthesisTask
+    intent: Start a speech synthesis task
+    question: How do I turn text into speech and save the audio to S3?
+  phrasing_ops: 3
+  slug: amazon-polly-synthesis-tasks-api
 arazzos:
 - description: Store a lexicon, start an async synthesis task applying it, then poll to completion.
   name: Amazon Polly Store Lexicon, Start Async Task, and Poll
@@ -101,7 +154,7 @@ arazzos:
 - description: Start an async speech synthesis task, then poll it until it completes.
   name: Amazon Polly Start Synthesis Task and Poll to Completion
   slug: amazon-polly-start-synthesis-task-poll-workflow
-artifact_total: 121
+artifact_total: 135
 collections:
 - collection_type: postman
   name: Amazon Polly Lexicons API
@@ -143,6 +196,102 @@ collections:
   name: Amazon Polly API
   slug: open-amazon-polly
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/rules/amazon-polly-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-polly-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/rules/amazon-polly-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-polly-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/rules/amazon-polly-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-polly-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/vocabulary/amazon-polly-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-polly-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/data-model/amazon-polly-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-polly-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/conventions/amazon-polly-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-polly-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/errors/amazon-polly-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-polly-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-polly/conformance/amazon-polly-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-polly-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-polly/llms/amazon-polly-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-polly-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-polly/well-known/amazon-polly-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-polly-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-polly/well-known/amazon-polly-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-polly-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-polly/hosts/amazon-polly-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-polly-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-polly/integrations/amazon-polly-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-polly-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-polly/vendors/amazon-polly-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-polly-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-polly/packages/amazon-polly-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-polly-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: auth
+  href: https://artifacts.apis.io/amazon-polly/security/amazon-polly-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-polly-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-polly/capabilities/amazon-polly-capability-edges.yml
   title: ''
@@ -639,6 +788,21 @@ common:
   title: ''
   type: Examples
   url: examples/amazon-polly-voice-example.json
+- group: commercial
+  href: https://artifacts.apis.io/amazon-polly/terms/amazon-polly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-polly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-polly/privacy/amazon-polly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-polly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-polly/compliance/amazon-polly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-polly-compliance.yml
 created: '2024-01-15'
 description: Amazon Polly is a cloud service that converts text into lifelike speech, enabling you to create applications that talk and build entirely new categories of speech-enabled products. Polly supports multiple voices, languages, and audio output formats including neural and generative engines for natural-sounding speech.
 examples:
@@ -728,6 +892,12 @@ integrations:
 - description: Power Amazon Connect contact center voice responses with Polly neural speech.
   name: Amazon Connect
 json_schemas:
+- name: DeleteLexiconInput
+  property_count: 1
+  slug: amazon-polly-delete-lexicon-input
+- name: DescribeVoicesInput
+  property_count: 4
+  slug: amazon-polly-describe-voices-input
 - name: DescribeVoicesOutput
   property_count: 2
   slug: amazon-polly-describe-voices-output
@@ -737,9 +907,15 @@ json_schemas:
 - name: Gender
   property_count: 0
   slug: amazon-polly-gender
+- name: GetLexiconInput
+  property_count: 1
+  slug: amazon-polly-get-lexicon-input
 - name: GetLexiconOutput
   property_count: 2
   slug: amazon-polly-get-lexicon-output
+- name: GetSpeechSynthesisTaskInput
+  property_count: 1
+  slug: amazon-polly-get-speech-synthesis-task-input
 - name: GetSpeechSynthesisTaskOutput
   property_count: 1
   slug: amazon-polly-get-speech-synthesis-task-output
@@ -755,12 +931,24 @@ json_schemas:
 - name: Lexicon
   property_count: 2
   slug: amazon-polly-lexicon
+- name: ListLexiconsInput
+  property_count: 1
+  slug: amazon-polly-list-lexicons-input
 - name: ListLexiconsOutput
   property_count: 2
   slug: amazon-polly-list-lexicons-output
+- name: ListSpeechSynthesisTasksInput
+  property_count: 3
+  slug: amazon-polly-list-speech-synthesis-tasks-input
 - name: ListSpeechSynthesisTasksOutput
   property_count: 2
   slug: amazon-polly-list-speech-synthesis-tasks-output
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-polly-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-polly-list-tags-for-resource-output
 - name: OutputFormat
   property_count: 0
   slug: amazon-polly-output-format
@@ -773,6 +961,12 @@ json_schemas:
 - name: SpeechMarkType
   property_count: 0
   slug: amazon-polly-speech-mark-type
+- name: StartSpeechSynthesisStreamInput
+  property_count: 7
+  slug: amazon-polly-start-speech-synthesis-stream-input
+- name: StartSpeechSynthesisStreamOutput
+  property_count: 1
+  slug: amazon-polly-start-speech-synthesis-stream-output
 - name: StartSpeechSynthesisTaskInput
   property_count: 12
   slug: amazon-polly-start-speech-synthesis-task-input
@@ -788,12 +982,18 @@ json_schemas:
 - name: SynthesizeSpeechOutput
   property_count: 1
   slug: amazon-polly-synthesize-speech-output
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-polly-tag-resource-input
 - name: TaskStatus
   property_count: 0
   slug: amazon-polly-task-status
 - name: TextType
   property_count: 0
   slug: amazon-polly-text-type
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-polly-untag-resource-input
 - name: VoiceId
   property_count: 0
   slug: amazon-polly-voice-id
@@ -883,13 +1083,13 @@ modified: '2026-09-16'
 name: Amazon Polly
 nav: Providers
 network: true
-overview: 'Amazon Polly publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lexicons API, Speech API, Voices API, and 2 more. Tagged areas include Artificial Intelligence, Amazon Web Services, Machine Learning, Speech Synthesis, and Text-to-Speech.
+overview: 'Amazon Polly is listed with 5 APIs on the [APIs.io](https://apis.io/) network, including Lexicons API, Speech API, Voices API, and 2 more. Tagged areas include Artificial Intelligence, Amazon Web Services, Machine Learning, Speech Synthesis, and Text-to-Speech.
 
 
-  The Amazon Polly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Polly catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Polly''s developer surface includes authentication, developer portal, engineering blog, support, CLI, documentation, pricing, and 96 more developer resources.'
+  Amazon Polly''s developer surface includes signup flow, sandbox, authentication, developer portal, engineering blog, support, CLI, and 119 more developer resources.'
 plans:
 - name: Amazon Polly Plans Pricing
   plan_count: 6
@@ -915,6 +1115,18 @@ rules:
     warn: 4
   slug: amazon-polly-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Amazon Polly API Rules
+  rule_count: 58
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-polly-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -928,43 +1140,62 @@ rules:
   slug: amazon-polly-spectral-rules
 score:
   band: exemplar
-  composite: 68.5
+  composite: 75.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 73.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.8
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 75.0
+    artifact_dirs: 43
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 72.9
-    developer_ergonomics: 72.6
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 83.7
+    developer_ergonomics: 79.8
+    discoverability: 91.1
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.9
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 5
+      marker_coverage: 71.4
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -982,7 +1213,11 @@ security:
 - kind: vulnerability-disclosure
   name: Amazon Polly Vulnerability Disclosure
   slug: amazon-polly-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Polly Trust Center
+  slug: amazon-polly-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-polly
 tags:
 - Artificial Intelligence

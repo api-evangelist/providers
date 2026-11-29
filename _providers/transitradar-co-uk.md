@@ -1,0 +1,168 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Live UK train and bus tracking API providing routes, departures, journeys, disruptions and performance data.
+  name: TransitRadar API
+  slug: transitradar-api
+artifact_total: 2
+common:
+- group: other
+  href: https://artifacts.apis.io/transitradar-co-uk/hosts/transitradar-co-uk-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/transitradar-co-uk-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/transitradar-co-uk/vendors/transitradar-co-uk-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/transitradar-co-uk-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://transitradar.co.uk/help
+- group: auth
+  href: https://artifacts.apis.io/transitradar-co-uk/security/transitradar-co-uk-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/transitradar-co-uk-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://transitradar.co.uk/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://transitradar.co.uk/get-key
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://transitradar.co.uk/get-key
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://transitradar.co.uk/privacy
+coverage:
+  checked: '2026-11-27'
+  detail: Main site returns Cloudflare bot challenge for root and key pages, preventing access to any machine‑readable spec.
+  evidence:
+  - status: 200
+    url: https://transitradar.co.uk/guides
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-26'
+description: TransitRadar provides live UK train and bus tracking, routes, departure boards and a free JSON API for developers. The service aggregates open data from Network Rail, National Rail Enquiries and the UK Department for Transport to deliver real‑time journeys, disruptions, performance metrics and historical archives for both rail and bus networks.
+image: https://transitradar.co.uk/og-image.png
+layout: provider
+modified: '2026-11-26'
+name: TransitRadar
+nav: Providers
+network: true
+overview: 'TransitRadar is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Transportation, Real-Time Data, United Kingdom, Public APIs, and Open Data.
+
+
+  TransitRadar''s developer surface includes support, documentation, and 6 more developer resources.'
+random_paper: 25
+score:
+  band: minimal
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.3
+      score: 3.9
+      weight: 0.15
+    base: 12.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.76
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 23.8
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Government & Public Sector
+    regime_id: government
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: TransitRadar Domain Security
+  slug: transitradar-co-uk-domain-security
+  summary_line: TLSv1.3
+slug: transitradar-co-uk
+tags:
+- Transportation
+- Real-Time Data
+- United Kingdom
+- Public APIs
+- Open Data
+website: https://transitradar.co.uk/
+---

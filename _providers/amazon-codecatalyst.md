@@ -1,15 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
   dimensions:
@@ -20,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 20
   human_in_the_loop: 2
-  name: Amazon Codecatalyst Agentic Access
-  operation_count: 33
+  name: Amazon CodeCatalyst Agentic Access
+  operation_count: 38
   slug: amazon-codecatalyst-agentic-access
-  summary_line: 33 operations · 19 acting · 2 human-in-the-loop
-api_count: 1
+  summary_line: 38 operations · 20 acting · 2 human-in-the-loop
+api_count: 7
 apis:
 - baseURL: https://codecatalyst.global.api.aws
   baseurl_source: declared
@@ -82,7 +91,7 @@ apis:
   description: The User Details API from Amazon CodeCatalyst — 1 operation(s) for user details.
   name: Amazon CodeCatalyst User Details API
   slug: amazon-codecatalyst-user-details-api
-artifact_total: 467
+artifact_total: 479
 collections:
 - collection_type: postman
   name: Amazon CodeCatalyst AccessTokens API
@@ -109,6 +118,97 @@ collections:
   name: Amazon CodeCatalyst AccessTokens UserDetails API
   slug: open-amazon-codecatalyst-userdetails-api
 common:
+- group: build
+  href: https://artifacts.apis.io/amazon-codecatalyst/integrations/amazon-codecatalyst-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-codecatalyst-integration-edges.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codecatalyst/rate-limits/amazon-codecatalyst-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-codecatalyst-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codecatalyst/plans/amazon-codecatalyst-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-codecatalyst-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/rules/amazon-codecatalyst-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codecatalyst-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/rules/amazon-codecatalyst-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codecatalyst-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/rules/amazon-codecatalyst-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-codecatalyst-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/vocabulary/amazon-codecatalyst-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-codecatalyst-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/data-model/amazon-codecatalyst-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-codecatalyst-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-codecatalyst/changelog/amazon-codecatalyst-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-codecatalyst-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/conventions/amazon-codecatalyst-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-codecatalyst-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-codecatalyst/conventions/amazon-codecatalyst-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-codecatalyst-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  href: https://artifacts.apis.io/amazon-codecatalyst/lifecycle/amazon-codecatalyst-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/amazon-codecatalyst-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codecatalyst/hosts/amazon-codecatalyst-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-codecatalyst-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codecatalyst/vendors/amazon-codecatalyst-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-codecatalyst-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-codecatalyst/packages/amazon-codecatalyst-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-codecatalyst-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: other
   href: https://artifacts.apis.io/amazon-codecatalyst/capabilities/amazon-codecatalyst-capability-edges.yml
   title: ''
@@ -168,7 +268,7 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://aws.amazon.com/codecatalyst/pricing/
+  url: https://codecatalyst.aws/explore/pricing
 - group: start
   title: ''
   type: Console
@@ -249,272 +349,292 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/amazon-codecatalyst-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-codecatalyst/terms/amazon-codecatalyst-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-codecatalyst-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codecatalyst/compliance/amazon-codecatalyst-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-codecatalyst-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-codecatalyst/eligibility/amazon-codecatalyst-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-codecatalyst-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-codecatalyst/ai-preferences/amazon-codecatalyst-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-codecatalyst-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon CodeCatalyst is a unified software development service that helps teams collaborate more effectively on software projects. It provides integrated tools for source code management, CI/CD workflows, issue tracking, and cloud-based development environments (Dev Environments). Teams can use CodeCatalyst to accelerate development velocity, standardize workflows, and integrate natively with AWS services and third-party tools.
 examples:
 - key_count: 3
-  name: Amazon Codecatalyst Access Token Summary Example
+  name: Amazon CodeCatalyst Access Token Summary Example
   slug: amazon-codecatalyst-access-token-summary-example
 - key_count: 2
-  name: Amazon Codecatalyst Create Access Token Request Example
+  name: Amazon CodeCatalyst Create Access Token Request Example
   slug: amazon-codecatalyst-create-access-token-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Create Access Token Response Example
+  name: Amazon CodeCatalyst Create Access Token Response Example
   slug: amazon-codecatalyst-create-access-token-response-example
 - key_count: 7
-  name: Amazon Codecatalyst Create Dev Environment Request Example
+  name: Amazon CodeCatalyst Create Dev Environment Request Example
   slug: amazon-codecatalyst-create-dev-environment-request-example
 - key_count: 3
-  name: Amazon Codecatalyst Create Dev Environment Response Example
+  name: Amazon CodeCatalyst Create Dev Environment Response Example
   slug: amazon-codecatalyst-create-dev-environment-response-example
 - key_count: 2
-  name: Amazon Codecatalyst Create Project Request Example
+  name: Amazon CodeCatalyst Create Project Request Example
   slug: amazon-codecatalyst-create-project-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Create Project Response Example
+  name: Amazon CodeCatalyst Create Project Response Example
   slug: amazon-codecatalyst-create-project-response-example
 - key_count: 1
-  name: Amazon Codecatalyst Create Source Repository Branch Request Example
+  name: Amazon CodeCatalyst Create Source Repository Branch Request Example
   slug: amazon-codecatalyst-create-source-repository-branch-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Create Source Repository Branch Response Example
+  name: Amazon CodeCatalyst Create Source Repository Branch Response Example
   slug: amazon-codecatalyst-create-source-repository-branch-response-example
 - key_count: 1
-  name: Amazon Codecatalyst Create Source Repository Request Example
+  name: Amazon CodeCatalyst Create Source Repository Request Example
   slug: amazon-codecatalyst-create-source-repository-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Create Source Repository Response Example
+  name: Amazon CodeCatalyst Create Source Repository Response Example
   slug: amazon-codecatalyst-create-source-repository-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Delete Access Token Request Example
+  name: Amazon CodeCatalyst Delete Access Token Request Example
   slug: amazon-codecatalyst-delete-access-token-request-example
 - key_count: 0
-  name: Amazon Codecatalyst Delete Access Token Response Example
+  name: Amazon CodeCatalyst Delete Access Token Response Example
   slug: amazon-codecatalyst-delete-access-token-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Delete Dev Environment Request Example
+  name: Amazon CodeCatalyst Delete Dev Environment Request Example
   slug: amazon-codecatalyst-delete-dev-environment-request-example
 - key_count: 3
-  name: Amazon Codecatalyst Delete Dev Environment Response Example
+  name: Amazon CodeCatalyst Delete Dev Environment Response Example
   slug: amazon-codecatalyst-delete-dev-environment-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Delete Project Request Example
+  name: Amazon CodeCatalyst Delete Project Request Example
   slug: amazon-codecatalyst-delete-project-request-example
 - key_count: 3
-  name: Amazon Codecatalyst Delete Project Response Example
+  name: Amazon CodeCatalyst Delete Project Response Example
   slug: amazon-codecatalyst-delete-project-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Delete Source Repository Request Example
+  name: Amazon CodeCatalyst Delete Source Repository Request Example
   slug: amazon-codecatalyst-delete-source-repository-request-example
 - key_count: 3
-  name: Amazon Codecatalyst Delete Source Repository Response Example
+  name: Amazon CodeCatalyst Delete Source Repository Response Example
   slug: amazon-codecatalyst-delete-source-repository-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Delete Space Request Example
+  name: Amazon CodeCatalyst Delete Space Request Example
   slug: amazon-codecatalyst-delete-space-request-example
 - key_count: 2
-  name: Amazon Codecatalyst Delete Space Response Example
+  name: Amazon CodeCatalyst Delete Space Response Example
   slug: amazon-codecatalyst-delete-space-response-example
 - key_count: 2
-  name: Amazon Codecatalyst Dev Environment Access Details Example
+  name: Amazon CodeCatalyst Dev Environment Access Details Example
   slug: amazon-codecatalyst-dev-environment-access-details-example
 - key_count: 2
-  name: Amazon Codecatalyst Dev Environment Repository Summary Example
+  name: Amazon CodeCatalyst Dev Environment Repository Summary Example
   slug: amazon-codecatalyst-dev-environment-repository-summary-example
 - key_count: 2
-  name: Amazon Codecatalyst Dev Environment Session Configuration Example
+  name: Amazon CodeCatalyst Dev Environment Session Configuration Example
   slug: amazon-codecatalyst-dev-environment-session-configuration-example
 - key_count: 5
-  name: Amazon Codecatalyst Dev Environment Session Summary Example
+  name: Amazon CodeCatalyst Dev Environment Session Summary Example
   slug: amazon-codecatalyst-dev-environment-session-summary-example
 - key_count: 8
-  name: Amazon Codecatalyst Dev Environment Summary Example
+  name: Amazon CodeCatalyst Dev Environment Summary Example
   slug: amazon-codecatalyst-dev-environment-summary-example
 - key_count: 2
-  name: Amazon Codecatalyst Email Address Example
+  name: Amazon CodeCatalyst Email Address Example
   slug: amazon-codecatalyst-email-address-example
 - key_count: 8
-  name: Amazon Codecatalyst Event Log Entry Example
+  name: Amazon CodeCatalyst Event Log Entry Example
   slug: amazon-codecatalyst-event-log-entry-example
 - key_count: 2
-  name: Amazon Codecatalyst Event Payload Example
+  name: Amazon CodeCatalyst Event Payload Example
   slug: amazon-codecatalyst-event-payload-example
 - key_count: 2
-  name: Amazon Codecatalyst Execute Command Session Configuration Example
+  name: Amazon CodeCatalyst Execute Command Session Configuration Example
   slug: amazon-codecatalyst-execute-command-session-configuration-example
 - key_count: 3
-  name: Amazon Codecatalyst Filter Example
+  name: Amazon CodeCatalyst Filter Example
   slug: amazon-codecatalyst-filter-example
 - key_count: 0
-  name: Amazon Codecatalyst Get Dev Environment Request Example
+  name: Amazon CodeCatalyst Get Dev Environment Request Example
   slug: amazon-codecatalyst-get-dev-environment-request-example
 - key_count: 8
-  name: Amazon Codecatalyst Get Dev Environment Response Example
+  name: Amazon CodeCatalyst Get Dev Environment Response Example
   slug: amazon-codecatalyst-get-dev-environment-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Get Project Request Example
+  name: Amazon CodeCatalyst Get Project Request Example
   slug: amazon-codecatalyst-get-project-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Get Project Response Example
+  name: Amazon CodeCatalyst Get Project Response Example
   slug: amazon-codecatalyst-get-project-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Get Source Repository Clone Urls Request Example
+  name: Amazon CodeCatalyst Get Source Repository Clone Urls Request Example
   slug: amazon-codecatalyst-get-source-repository-clone-urls-request-example
 - key_count: 1
-  name: Amazon Codecatalyst Get Source Repository Clone Urls Response Example
+  name: Amazon CodeCatalyst Get Source Repository Clone Urls Response Example
   slug: amazon-codecatalyst-get-source-repository-clone-urls-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Get Source Repository Request Example
+  name: Amazon CodeCatalyst Get Source Repository Request Example
   slug: amazon-codecatalyst-get-source-repository-request-example
 - key_count: 6
-  name: Amazon Codecatalyst Get Source Repository Response Example
+  name: Amazon CodeCatalyst Get Source Repository Response Example
   slug: amazon-codecatalyst-get-source-repository-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Get Space Request Example
+  name: Amazon CodeCatalyst Get Space Request Example
   slug: amazon-codecatalyst-get-space-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Get Space Response Example
+  name: Amazon CodeCatalyst Get Space Response Example
   slug: amazon-codecatalyst-get-space-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Get Subscription Request Example
+  name: Amazon CodeCatalyst Get Subscription Request Example
   slug: amazon-codecatalyst-get-subscription-request-example
 - key_count: 2
-  name: Amazon Codecatalyst Get Subscription Response Example
+  name: Amazon CodeCatalyst Get Subscription Response Example
   slug: amazon-codecatalyst-get-subscription-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Get User Details Request Example
+  name: Amazon CodeCatalyst Get User Details Request Example
   slug: amazon-codecatalyst-get-user-details-request-example
 - key_count: 5
-  name: Amazon Codecatalyst Get User Details Response Example
+  name: Amazon CodeCatalyst Get User Details Response Example
   slug: amazon-codecatalyst-get-user-details-response-example
 - key_count: 2
-  name: Amazon Codecatalyst Ide Configuration Example
+  name: Amazon CodeCatalyst Ide Configuration Example
   slug: amazon-codecatalyst-ide-configuration-example
 - key_count: 2
-  name: Amazon Codecatalyst Ide Example
+  name: Amazon CodeCatalyst Ide Example
   slug: amazon-codecatalyst-ide-example
 - key_count: 2
-  name: Amazon Codecatalyst List Access Tokens Request Example
+  name: Amazon CodeCatalyst List Access Tokens Request Example
   slug: amazon-codecatalyst-list-access-tokens-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Access Tokens Response Example
+  name: Amazon CodeCatalyst List Access Tokens Response Example
   slug: amazon-codecatalyst-list-access-tokens-response-example
 - key_count: 2
-  name: Amazon Codecatalyst List Dev Environment Sessions Request Example
+  name: Amazon CodeCatalyst List Dev Environment Sessions Request Example
   slug: amazon-codecatalyst-list-dev-environment-sessions-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Dev Environment Sessions Response Example
+  name: Amazon CodeCatalyst List Dev Environment Sessions Response Example
   slug: amazon-codecatalyst-list-dev-environment-sessions-response-example
 - key_count: 3
-  name: Amazon Codecatalyst List Dev Environments Request Example
+  name: Amazon CodeCatalyst List Dev Environments Request Example
   slug: amazon-codecatalyst-list-dev-environments-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Dev Environments Response Example
+  name: Amazon CodeCatalyst List Dev Environments Response Example
   slug: amazon-codecatalyst-list-dev-environments-response-example
 - key_count: 5
-  name: Amazon Codecatalyst List Event Logs Request Example
+  name: Amazon CodeCatalyst List Event Logs Request Example
   slug: amazon-codecatalyst-list-event-logs-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Event Logs Response Example
+  name: Amazon CodeCatalyst List Event Logs Response Example
   slug: amazon-codecatalyst-list-event-logs-response-example
 - key_count: 3
-  name: Amazon Codecatalyst List Projects Request Example
+  name: Amazon CodeCatalyst List Projects Request Example
   slug: amazon-codecatalyst-list-projects-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Projects Response Example
+  name: Amazon CodeCatalyst List Projects Response Example
   slug: amazon-codecatalyst-list-projects-response-example
 - key_count: 5
-  name: Amazon Codecatalyst List Source Repositories Item Example
+  name: Amazon CodeCatalyst List Source Repositories Item Example
   slug: amazon-codecatalyst-list-source-repositories-item-example
 - key_count: 2
-  name: Amazon Codecatalyst List Source Repositories Request Example
+  name: Amazon CodeCatalyst List Source Repositories Request Example
   slug: amazon-codecatalyst-list-source-repositories-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Source Repositories Response Example
+  name: Amazon CodeCatalyst List Source Repositories Response Example
   slug: amazon-codecatalyst-list-source-repositories-response-example
 - key_count: 4
-  name: Amazon Codecatalyst List Source Repository Branches Item Example
+  name: Amazon CodeCatalyst List Source Repository Branches Item Example
   slug: amazon-codecatalyst-list-source-repository-branches-item-example
 - key_count: 2
-  name: Amazon Codecatalyst List Source Repository Branches Request Example
+  name: Amazon CodeCatalyst List Source Repository Branches Request Example
   slug: amazon-codecatalyst-list-source-repository-branches-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Source Repository Branches Response Example
+  name: Amazon CodeCatalyst List Source Repository Branches Response Example
   slug: amazon-codecatalyst-list-source-repository-branches-response-example
 - key_count: 1
-  name: Amazon Codecatalyst List Spaces Request Example
+  name: Amazon CodeCatalyst List Spaces Request Example
   slug: amazon-codecatalyst-list-spaces-request-example
 - key_count: 2
-  name: Amazon Codecatalyst List Spaces Response Example
+  name: Amazon CodeCatalyst List Spaces Response Example
   slug: amazon-codecatalyst-list-spaces-response-example
 - key_count: 1
-  name: Amazon Codecatalyst Persistent Storage Configuration Example
+  name: Amazon CodeCatalyst Persistent Storage Configuration Example
   slug: amazon-codecatalyst-persistent-storage-configuration-example
 - key_count: 1
-  name: Amazon Codecatalyst Persistent Storage Example
+  name: Amazon CodeCatalyst Persistent Storage Example
   slug: amazon-codecatalyst-persistent-storage-example
 - key_count: 2
-  name: Amazon Codecatalyst Project Information Example
+  name: Amazon CodeCatalyst Project Information Example
   slug: amazon-codecatalyst-project-information-example
 - key_count: 3
-  name: Amazon Codecatalyst Project List Filter Example
+  name: Amazon CodeCatalyst Project List Filter Example
   slug: amazon-codecatalyst-project-list-filter-example
 - key_count: 3
-  name: Amazon Codecatalyst Project Summary Example
+  name: Amazon CodeCatalyst Project Summary Example
   slug: amazon-codecatalyst-project-summary-example
 - key_count: 2
-  name: Amazon Codecatalyst Repository Input Example
+  name: Amazon CodeCatalyst Repository Input Example
   slug: amazon-codecatalyst-repository-input-example
 - key_count: 4
-  name: Amazon Codecatalyst Space Summary Example
+  name: Amazon CodeCatalyst Space Summary Example
   slug: amazon-codecatalyst-space-summary-example
 - key_count: 3
-  name: Amazon Codecatalyst Start Dev Environment Request Example
+  name: Amazon CodeCatalyst Start Dev Environment Request Example
   slug: amazon-codecatalyst-start-dev-environment-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Start Dev Environment Response Example
+  name: Amazon CodeCatalyst Start Dev Environment Response Example
   slug: amazon-codecatalyst-start-dev-environment-response-example
 - key_count: 1
-  name: Amazon Codecatalyst Start Dev Environment Session Request Example
+  name: Amazon CodeCatalyst Start Dev Environment Session Request Example
   slug: amazon-codecatalyst-start-dev-environment-session-request-example
 - key_count: 5
-  name: Amazon Codecatalyst Start Dev Environment Session Response Example
+  name: Amazon CodeCatalyst Start Dev Environment Session Response Example
   slug: amazon-codecatalyst-start-dev-environment-session-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Stop Dev Environment Request Example
+  name: Amazon CodeCatalyst Stop Dev Environment Request Example
   slug: amazon-codecatalyst-stop-dev-environment-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Stop Dev Environment Response Example
+  name: Amazon CodeCatalyst Stop Dev Environment Response Example
   slug: amazon-codecatalyst-stop-dev-environment-response-example
 - key_count: 0
-  name: Amazon Codecatalyst Stop Dev Environment Session Request Example
+  name: Amazon CodeCatalyst Stop Dev Environment Session Request Example
   slug: amazon-codecatalyst-stop-dev-environment-session-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Stop Dev Environment Session Response Example
+  name: Amazon CodeCatalyst Stop Dev Environment Session Response Example
   slug: amazon-codecatalyst-stop-dev-environment-session-response-example
 - key_count: 5
-  name: Amazon Codecatalyst Update Dev Environment Request Example
+  name: Amazon CodeCatalyst Update Dev Environment Request Example
   slug: amazon-codecatalyst-update-dev-environment-request-example
 - key_count: 8
-  name: Amazon Codecatalyst Update Dev Environment Response Example
+  name: Amazon CodeCatalyst Update Dev Environment Response Example
   slug: amazon-codecatalyst-update-dev-environment-response-example
 - key_count: 1
-  name: Amazon Codecatalyst Update Project Request Example
+  name: Amazon CodeCatalyst Update Project Request Example
   slug: amazon-codecatalyst-update-project-request-example
 - key_count: 4
-  name: Amazon Codecatalyst Update Project Response Example
+  name: Amazon CodeCatalyst Update Project Response Example
   slug: amazon-codecatalyst-update-project-response-example
 - key_count: 1
-  name: Amazon Codecatalyst Update Space Request Example
+  name: Amazon CodeCatalyst Update Space Request Example
   slug: amazon-codecatalyst-update-space-request-example
 - key_count: 3
-  name: Amazon Codecatalyst Update Space Response Example
+  name: Amazon CodeCatalyst Update Space Response Example
   slug: amazon-codecatalyst-update-space-response-example
 - key_count: 4
-  name: Amazon Codecatalyst User Identity Example
+  name: Amazon CodeCatalyst User Identity Example
   slug: amazon-codecatalyst-user-identity-example
 - key_count: 1
-  name: Amazon Codecatalyst Verify Session Response Example
+  name: Amazon CodeCatalyst Verify Session Response Example
   slug: amazon-codecatalyst-verify-session-response-example
 features:
 - description: Cloud-based development environments pre-configured with your project code and tools enabling instant onboarding and eliminating local setup friction.
@@ -529,6 +649,14 @@ features:
   name: Spaces
 - description: Connect to GitHub repositories, Jira, Slack, and other third-party tools to incorporate CodeCatalyst into existing development workflows.
   name: Third-Party Integrations
+finops:
+- has_sources: true
+  method: derived
+  name: Amazon CodeCatalyst Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: amazon-codecatalyst-finops
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-codecatalyst.png
 integrations:
 - description: Connect GitHub repositories to CodeCatalyst projects and sync code.
@@ -759,6 +887,15 @@ json_schemas:
 - name: GetUserDetailsResponse
   property_count: 5
   slug: amazon-codecatalyst-get-user-details-response
+- name: GetWorkflowResponse
+  property_count: 11
+  slug: amazon-codecatalyst-get-workflow-response
+- name: GetWorkflowRunRequest
+  property_count: 3
+  slug: amazon-codecatalyst-get-workflow-run-request
+- name: GetWorkflowRunResponse
+  property_count: 9
+  slug: amazon-codecatalyst-get-workflow-run-response
 - name: IdeConfigurationList
   property_count: 0
   slug: amazon-codecatalyst-ide-configuration-list
@@ -894,6 +1031,15 @@ json_schemas:
 - name: ListSpacesResponse
   property_count: 2
   slug: amazon-codecatalyst-list-spaces-response
+- name: ListWorkflowRunsRequest
+  property_count: 6
+  slug: amazon-codecatalyst-list-workflow-runs-request
+- name: ListWorkflowRunsResponse
+  property_count: 2
+  slug: amazon-codecatalyst-list-workflow-runs-response
+- name: ListWorkflowsRequest
+  property_count: 5
+  slug: amazon-codecatalyst-list-workflows-request
 - name: NameString
   property_count: 0
   slug: amazon-codecatalyst-name-string
@@ -984,6 +1130,12 @@ json_schemas:
 - name: StartDevEnvironmentSessionResponseSessionIdString
   property_count: 0
   slug: amazon-codecatalyst-start-dev-environment-session-response-session-id-string
+- name: StartWorkflowRunRequest
+  property_count: 4
+  slug: amazon-codecatalyst-start-workflow-run-request
+- name: StartWorkflowRunResponse
+  property_count: 4
+  slug: amazon-codecatalyst-start-workflow-run-response
 - name: StatusReason
   property_count: 0
   slug: amazon-codecatalyst-status-reason
@@ -1057,514 +1209,514 @@ json_schemas:
   property_count: 1
   slug: amazon-codecatalyst-verify-session-response
 json_structures:
-- name: Amazon Codecatalyst Access Token Id Structure
+- name: Amazon CodeCatalyst Access Token Id Structure
   property_count: 0
   slug: amazon-codecatalyst-access-token-id-structure
-- name: Amazon Codecatalyst Access Token Name Structure
+- name: Amazon CodeCatalyst Access Token Name Structure
   property_count: 0
   slug: amazon-codecatalyst-access-token-name-structure
-- name: Amazon Codecatalyst Access Token Secret Structure
+- name: Amazon CodeCatalyst Access Token Secret Structure
   property_count: 0
   slug: amazon-codecatalyst-access-token-secret-structure
-- name: Amazon Codecatalyst Access Token Summaries Structure
+- name: Amazon CodeCatalyst Access Token Summaries Structure
   property_count: 0
   slug: amazon-codecatalyst-access-token-summaries-structure
-- name: Amazon Codecatalyst Access Token Summary Structure
+- name: Amazon CodeCatalyst Access Token Summary Structure
   property_count: 3
   slug: amazon-codecatalyst-access-token-summary-structure
-- name: Amazon Codecatalyst Boolean Structure
+- name: Amazon CodeCatalyst Boolean Structure
   property_count: 0
   slug: amazon-codecatalyst-boolean-structure
-- name: Amazon Codecatalyst Client Token Structure
+- name: Amazon CodeCatalyst Client Token Structure
   property_count: 0
   slug: amazon-codecatalyst-client-token-structure
-- name: Amazon Codecatalyst Comparison Operator Structure
+- name: Amazon CodeCatalyst Comparison Operator Structure
   property_count: 0
   slug: amazon-codecatalyst-comparison-operator-structure
-- name: Amazon Codecatalyst Create Access Token Request Structure
+- name: Amazon CodeCatalyst Create Access Token Request Structure
   property_count: 2
   slug: amazon-codecatalyst-create-access-token-request-structure
-- name: Amazon Codecatalyst Create Access Token Response Structure
+- name: Amazon CodeCatalyst Create Access Token Response Structure
   property_count: 4
   slug: amazon-codecatalyst-create-access-token-response-structure
-- name: Amazon Codecatalyst Create Dev Environment Request Alias String Structure
+- name: Amazon CodeCatalyst Create Dev Environment Request Alias String Structure
   property_count: 0
   slug: amazon-codecatalyst-create-dev-environment-request-alias-string-structure
-- name: Amazon Codecatalyst Create Dev Environment Request Structure
+- name: Amazon CodeCatalyst Create Dev Environment Request Structure
   property_count: 7
   slug: amazon-codecatalyst-create-dev-environment-request-structure
-- name: Amazon Codecatalyst Create Dev Environment Response Structure
+- name: Amazon CodeCatalyst Create Dev Environment Response Structure
   property_count: 3
   slug: amazon-codecatalyst-create-dev-environment-response-structure
-- name: Amazon Codecatalyst Create Project Request Structure
+- name: Amazon CodeCatalyst Create Project Request Structure
   property_count: 2
   slug: amazon-codecatalyst-create-project-request-structure
-- name: Amazon Codecatalyst Create Project Response Structure
+- name: Amazon CodeCatalyst Create Project Response Structure
   property_count: 4
   slug: amazon-codecatalyst-create-project-response-structure
-- name: Amazon Codecatalyst Create Source Repository Branch Request Structure
+- name: Amazon CodeCatalyst Create Source Repository Branch Request Structure
   property_count: 1
   slug: amazon-codecatalyst-create-source-repository-branch-request-structure
-- name: Amazon Codecatalyst Create Source Repository Branch Response Structure
+- name: Amazon CodeCatalyst Create Source Repository Branch Response Structure
   property_count: 4
   slug: amazon-codecatalyst-create-source-repository-branch-response-structure
-- name: Amazon Codecatalyst Create Source Repository Request Structure
+- name: Amazon CodeCatalyst Create Source Repository Request Structure
   property_count: 1
   slug: amazon-codecatalyst-create-source-repository-request-structure
-- name: Amazon Codecatalyst Create Source Repository Response Structure
+- name: Amazon CodeCatalyst Create Source Repository Response Structure
   property_count: 4
   slug: amazon-codecatalyst-create-source-repository-response-structure
-- name: Amazon Codecatalyst Delete Access Token Request Structure
+- name: Amazon CodeCatalyst Delete Access Token Request Structure
   property_count: 0
   slug: amazon-codecatalyst-delete-access-token-request-structure
-- name: Amazon Codecatalyst Delete Access Token Response Structure
+- name: Amazon CodeCatalyst Delete Access Token Response Structure
   property_count: 0
   slug: amazon-codecatalyst-delete-access-token-response-structure
-- name: Amazon Codecatalyst Delete Dev Environment Request Structure
+- name: Amazon CodeCatalyst Delete Dev Environment Request Structure
   property_count: 0
   slug: amazon-codecatalyst-delete-dev-environment-request-structure
-- name: Amazon Codecatalyst Delete Dev Environment Response Structure
+- name: Amazon CodeCatalyst Delete Dev Environment Response Structure
   property_count: 3
   slug: amazon-codecatalyst-delete-dev-environment-response-structure
-- name: Amazon Codecatalyst Delete Project Request Structure
+- name: Amazon CodeCatalyst Delete Project Request Structure
   property_count: 0
   slug: amazon-codecatalyst-delete-project-request-structure
-- name: Amazon Codecatalyst Delete Project Response Structure
+- name: Amazon CodeCatalyst Delete Project Response Structure
   property_count: 3
   slug: amazon-codecatalyst-delete-project-response-structure
-- name: Amazon Codecatalyst Delete Source Repository Request Structure
+- name: Amazon CodeCatalyst Delete Source Repository Request Structure
   property_count: 0
   slug: amazon-codecatalyst-delete-source-repository-request-structure
-- name: Amazon Codecatalyst Delete Source Repository Response Structure
+- name: Amazon CodeCatalyst Delete Source Repository Response Structure
   property_count: 3
   slug: amazon-codecatalyst-delete-source-repository-response-structure
-- name: Amazon Codecatalyst Delete Space Request Structure
+- name: Amazon CodeCatalyst Delete Space Request Structure
   property_count: 0
   slug: amazon-codecatalyst-delete-space-request-structure
-- name: Amazon Codecatalyst Delete Space Response Structure
+- name: Amazon CodeCatalyst Delete Space Response Structure
   property_count: 2
   slug: amazon-codecatalyst-delete-space-response-structure
-- name: Amazon Codecatalyst Dev Environment Access Details Structure
+- name: Amazon CodeCatalyst Dev Environment Access Details Structure
   property_count: 2
   slug: amazon-codecatalyst-dev-environment-access-details-structure
-- name: Amazon Codecatalyst Dev Environment Repository Summaries Structure
+- name: Amazon CodeCatalyst Dev Environment Repository Summaries Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-repository-summaries-structure
-- name: Amazon Codecatalyst Dev Environment Repository Summary Structure
+- name: Amazon CodeCatalyst Dev Environment Repository Summary Structure
   property_count: 2
   slug: amazon-codecatalyst-dev-environment-repository-summary-structure
-- name: Amazon Codecatalyst Dev Environment Session Configuration Structure
+- name: Amazon CodeCatalyst Dev Environment Session Configuration Structure
   property_count: 2
   slug: amazon-codecatalyst-dev-environment-session-configuration-structure
-- name: Amazon Codecatalyst Dev Environment Session Summary Id String Structure
+- name: Amazon CodeCatalyst Dev Environment Session Summary Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-session-summary-id-string-structure
-- name: Amazon Codecatalyst Dev Environment Session Summary Structure
+- name: Amazon CodeCatalyst Dev Environment Session Summary Structure
   property_count: 5
   slug: amazon-codecatalyst-dev-environment-session-summary-structure
-- name: Amazon Codecatalyst Dev Environment Session Type Structure
+- name: Amazon CodeCatalyst Dev Environment Session Type Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-session-type-structure
-- name: Amazon Codecatalyst Dev Environment Sessions Summary List Structure
+- name: Amazon CodeCatalyst Dev Environment Sessions Summary List Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-sessions-summary-list-structure
-- name: Amazon Codecatalyst Dev Environment Status Structure
+- name: Amazon CodeCatalyst Dev Environment Status Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-status-structure
-- name: Amazon Codecatalyst Dev Environment Summary Alias String Structure
+- name: Amazon CodeCatalyst Dev Environment Summary Alias String Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-summary-alias-string-structure
-- name: Amazon Codecatalyst Dev Environment Summary Creator Id String Structure
+- name: Amazon CodeCatalyst Dev Environment Summary Creator Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-summary-creator-id-string-structure
-- name: Amazon Codecatalyst Dev Environment Summary List Structure
+- name: Amazon CodeCatalyst Dev Environment Summary List Structure
   property_count: 0
   slug: amazon-codecatalyst-dev-environment-summary-list-structure
-- name: Amazon Codecatalyst Dev Environment Summary Structure
+- name: Amazon CodeCatalyst Dev Environment Summary Structure
   property_count: 13
   slug: amazon-codecatalyst-dev-environment-summary-structure
-- name: Amazon Codecatalyst Email Address Structure
+- name: Amazon CodeCatalyst Email Address Structure
   property_count: 2
   slug: amazon-codecatalyst-email-address-structure
-- name: Amazon Codecatalyst Event Log Entries Structure
+- name: Amazon CodeCatalyst Event Log Entries Structure
   property_count: 0
   slug: amazon-codecatalyst-event-log-entries-structure
-- name: Amazon Codecatalyst Event Log Entry Structure
+- name: Amazon CodeCatalyst Event Log Entry Structure
   property_count: 15
   slug: amazon-codecatalyst-event-log-entry-structure
-- name: Amazon Codecatalyst Event Payload Structure
+- name: Amazon CodeCatalyst Event Payload Structure
   property_count: 2
   slug: amazon-codecatalyst-event-payload-structure
-- name: Amazon Codecatalyst Execute Command Session Configuration Arguments Member String Structure
+- name: Amazon CodeCatalyst Execute Command Session Configuration Arguments Member String Structure
   property_count: 0
   slug: amazon-codecatalyst-execute-command-session-configuration-arguments-member-string-structure
-- name: Amazon Codecatalyst Execute Command Session Configuration Arguments Structure
+- name: Amazon CodeCatalyst Execute Command Session Configuration Arguments Structure
   property_count: 0
   slug: amazon-codecatalyst-execute-command-session-configuration-arguments-structure
-- name: Amazon Codecatalyst Execute Command Session Configuration Command String Structure
+- name: Amazon CodeCatalyst Execute Command Session Configuration Command String Structure
   property_count: 0
   slug: amazon-codecatalyst-execute-command-session-configuration-command-string-structure
-- name: Amazon Codecatalyst Execute Command Session Configuration Structure
+- name: Amazon CodeCatalyst Execute Command Session Configuration Structure
   property_count: 2
   slug: amazon-codecatalyst-execute-command-session-configuration-structure
-- name: Amazon Codecatalyst Filter Key Structure
+- name: Amazon CodeCatalyst Filter Key Structure
   property_count: 0
   slug: amazon-codecatalyst-filter-key-structure
-- name: Amazon Codecatalyst Filter Structure
+- name: Amazon CodeCatalyst Filter Structure
   property_count: 3
   slug: amazon-codecatalyst-filter-structure
-- name: Amazon Codecatalyst Filters Structure
+- name: Amazon CodeCatalyst Filters Structure
   property_count: 0
   slug: amazon-codecatalyst-filters-structure
-- name: Amazon Codecatalyst Get Dev Environment Request Structure
+- name: Amazon CodeCatalyst Get Dev Environment Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-dev-environment-request-structure
-- name: Amazon Codecatalyst Get Dev Environment Response Alias String Structure
+- name: Amazon CodeCatalyst Get Dev Environment Response Alias String Structure
   property_count: 0
   slug: amazon-codecatalyst-get-dev-environment-response-alias-string-structure
-- name: Amazon Codecatalyst Get Dev Environment Response Creator Id String Structure
+- name: Amazon CodeCatalyst Get Dev Environment Response Creator Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-get-dev-environment-response-creator-id-string-structure
-- name: Amazon Codecatalyst Get Dev Environment Response Structure
+- name: Amazon CodeCatalyst Get Dev Environment Response Structure
   property_count: 13
   slug: amazon-codecatalyst-get-dev-environment-response-structure
-- name: Amazon Codecatalyst Get Project Request Structure
+- name: Amazon CodeCatalyst Get Project Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-project-request-structure
-- name: Amazon Codecatalyst Get Project Response Structure
+- name: Amazon CodeCatalyst Get Project Response Structure
   property_count: 4
   slug: amazon-codecatalyst-get-project-response-structure
-- name: Amazon Codecatalyst Get Source Repository Clone Urls Request Structure
+- name: Amazon CodeCatalyst Get Source Repository Clone Urls Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-source-repository-clone-urls-request-structure
-- name: Amazon Codecatalyst Get Source Repository Clone Urls Response Structure
+- name: Amazon CodeCatalyst Get Source Repository Clone Urls Response Structure
   property_count: 1
   slug: amazon-codecatalyst-get-source-repository-clone-urls-response-structure
-- name: Amazon Codecatalyst Get Source Repository Request Structure
+- name: Amazon CodeCatalyst Get Source Repository Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-source-repository-request-structure
-- name: Amazon Codecatalyst Get Source Repository Response Structure
+- name: Amazon CodeCatalyst Get Source Repository Response Structure
   property_count: 6
   slug: amazon-codecatalyst-get-source-repository-response-structure
-- name: Amazon Codecatalyst Get Space Request Structure
+- name: Amazon CodeCatalyst Get Space Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-space-request-structure
-- name: Amazon Codecatalyst Get Space Response Structure
+- name: Amazon CodeCatalyst Get Space Response Structure
   property_count: 4
   slug: amazon-codecatalyst-get-space-response-structure
-- name: Amazon Codecatalyst Get Subscription Request Structure
+- name: Amazon CodeCatalyst Get Subscription Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-subscription-request-structure
-- name: Amazon Codecatalyst Get Subscription Response Structure
+- name: Amazon CodeCatalyst Get Subscription Response Structure
   property_count: 2
   slug: amazon-codecatalyst-get-subscription-response-structure
-- name: Amazon Codecatalyst Get User Details Request Id String Structure
+- name: Amazon CodeCatalyst Get User Details Request Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-get-user-details-request-id-string-structure
-- name: Amazon Codecatalyst Get User Details Request Structure
+- name: Amazon CodeCatalyst Get User Details Request Structure
   property_count: 0
   slug: amazon-codecatalyst-get-user-details-request-structure
-- name: Amazon Codecatalyst Get User Details Request User Name String Structure
+- name: Amazon CodeCatalyst Get User Details Request User Name String Structure
   property_count: 0
   slug: amazon-codecatalyst-get-user-details-request-user-name-string-structure
-- name: Amazon Codecatalyst Get User Details Response Structure
+- name: Amazon CodeCatalyst Get User Details Response Structure
   property_count: 5
   slug: amazon-codecatalyst-get-user-details-response-structure
-- name: Amazon Codecatalyst Ide Configuration List Structure
+- name: Amazon CodeCatalyst Ide Configuration List Structure
   property_count: 0
   slug: amazon-codecatalyst-ide-configuration-list-structure
-- name: Amazon Codecatalyst Ide Configuration Name String Structure
+- name: Amazon CodeCatalyst Ide Configuration Name String Structure
   property_count: 0
   slug: amazon-codecatalyst-ide-configuration-name-string-structure
-- name: Amazon Codecatalyst Ide Configuration Runtime String Structure
+- name: Amazon CodeCatalyst Ide Configuration Runtime String Structure
   property_count: 0
   slug: amazon-codecatalyst-ide-configuration-runtime-string-structure
-- name: Amazon Codecatalyst Ide Configuration Structure
+- name: Amazon CodeCatalyst Ide Configuration Structure
   property_count: 2
   slug: amazon-codecatalyst-ide-configuration-structure
-- name: Amazon Codecatalyst Ide Name String Structure
+- name: Amazon CodeCatalyst Ide Name String Structure
   property_count: 0
   slug: amazon-codecatalyst-ide-name-string-structure
-- name: Amazon Codecatalyst Ide Runtime String Structure
+- name: Amazon CodeCatalyst Ide Runtime String Structure
   property_count: 0
   slug: amazon-codecatalyst-ide-runtime-string-structure
-- name: Amazon Codecatalyst Ide Structure
+- name: Amazon CodeCatalyst Ide Structure
   property_count: 2
   slug: amazon-codecatalyst-ide-structure
-- name: Amazon Codecatalyst Ides Structure
+- name: Amazon CodeCatalyst Ides Structure
   property_count: 0
   slug: amazon-codecatalyst-ides-structure
-- name: Amazon Codecatalyst Inactivity Timeout Minutes Structure
+- name: Amazon CodeCatalyst Inactivity Timeout Minutes Structure
   property_count: 0
   slug: amazon-codecatalyst-inactivity-timeout-minutes-structure
-- name: Amazon Codecatalyst Instance Type Structure
+- name: Amazon CodeCatalyst Instance Type Structure
   property_count: 0
   slug: amazon-codecatalyst-instance-type-structure
-- name: Amazon Codecatalyst List Access Tokens Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Access Tokens Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-access-tokens-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Access Tokens Request Next Token String Structure
+- name: Amazon CodeCatalyst List Access Tokens Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-access-tokens-request-next-token-string-structure
-- name: Amazon Codecatalyst List Access Tokens Request Structure
+- name: Amazon CodeCatalyst List Access Tokens Request Structure
   property_count: 2
   slug: amazon-codecatalyst-list-access-tokens-request-structure
-- name: Amazon Codecatalyst List Access Tokens Response Structure
+- name: Amazon CodeCatalyst List Access Tokens Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-access-tokens-response-structure
-- name: Amazon Codecatalyst List Dev Environment Sessions Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Dev Environment Sessions Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-dev-environment-sessions-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Dev Environment Sessions Request Next Token String Structure
+- name: Amazon CodeCatalyst List Dev Environment Sessions Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-dev-environment-sessions-request-next-token-string-structure
-- name: Amazon Codecatalyst List Dev Environment Sessions Request Structure
+- name: Amazon CodeCatalyst List Dev Environment Sessions Request Structure
   property_count: 2
   slug: amazon-codecatalyst-list-dev-environment-sessions-request-structure
-- name: Amazon Codecatalyst List Dev Environment Sessions Response Structure
+- name: Amazon CodeCatalyst List Dev Environment Sessions Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-dev-environment-sessions-response-structure
-- name: Amazon Codecatalyst List Dev Environments Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Dev Environments Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-dev-environments-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Dev Environments Request Next Token String Structure
+- name: Amazon CodeCatalyst List Dev Environments Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-dev-environments-request-next-token-string-structure
-- name: Amazon Codecatalyst List Dev Environments Request Structure
+- name: Amazon CodeCatalyst List Dev Environments Request Structure
   property_count: 3
   slug: amazon-codecatalyst-list-dev-environments-request-structure
-- name: Amazon Codecatalyst List Dev Environments Response Structure
+- name: Amazon CodeCatalyst List Dev Environments Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-dev-environments-response-structure
-- name: Amazon Codecatalyst List Event Logs Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Event Logs Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-event-logs-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Event Logs Request Next Token String Structure
+- name: Amazon CodeCatalyst List Event Logs Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-event-logs-request-next-token-string-structure
-- name: Amazon Codecatalyst List Event Logs Request Structure
+- name: Amazon CodeCatalyst List Event Logs Request Structure
   property_count: 5
   slug: amazon-codecatalyst-list-event-logs-request-structure
-- name: Amazon Codecatalyst List Event Logs Response Structure
+- name: Amazon CodeCatalyst List Event Logs Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-event-logs-response-structure
-- name: Amazon Codecatalyst List Projects Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Projects Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-projects-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Projects Request Next Token String Structure
+- name: Amazon CodeCatalyst List Projects Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-projects-request-next-token-string-structure
-- name: Amazon Codecatalyst List Projects Request Structure
+- name: Amazon CodeCatalyst List Projects Request Structure
   property_count: 3
   slug: amazon-codecatalyst-list-projects-request-structure
-- name: Amazon Codecatalyst List Projects Response Structure
+- name: Amazon CodeCatalyst List Projects Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-projects-response-structure
-- name: Amazon Codecatalyst List Source Repositories Item Structure
+- name: Amazon CodeCatalyst List Source Repositories Item Structure
   property_count: 5
   slug: amazon-codecatalyst-list-source-repositories-item-structure
-- name: Amazon Codecatalyst List Source Repositories Items Structure
+- name: Amazon CodeCatalyst List Source Repositories Items Structure
   property_count: 0
   slug: amazon-codecatalyst-list-source-repositories-items-structure
-- name: Amazon Codecatalyst List Source Repositories Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Source Repositories Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-source-repositories-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Source Repositories Request Next Token String Structure
+- name: Amazon CodeCatalyst List Source Repositories Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-source-repositories-request-next-token-string-structure
-- name: Amazon Codecatalyst List Source Repositories Request Structure
+- name: Amazon CodeCatalyst List Source Repositories Request Structure
   property_count: 2
   slug: amazon-codecatalyst-list-source-repositories-request-structure
-- name: Amazon Codecatalyst List Source Repositories Response Structure
+- name: Amazon CodeCatalyst List Source Repositories Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-source-repositories-response-structure
-- name: Amazon Codecatalyst List Source Repository Branches Item Structure
+- name: Amazon CodeCatalyst List Source Repository Branches Item Structure
   property_count: 4
   slug: amazon-codecatalyst-list-source-repository-branches-item-structure
-- name: Amazon Codecatalyst List Source Repository Branches Items Structure
+- name: Amazon CodeCatalyst List Source Repository Branches Items Structure
   property_count: 0
   slug: amazon-codecatalyst-list-source-repository-branches-items-structure
-- name: Amazon Codecatalyst List Source Repository Branches Request Max Results Integer Structure
+- name: Amazon CodeCatalyst List Source Repository Branches Request Max Results Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-list-source-repository-branches-request-max-results-integer-structure
-- name: Amazon Codecatalyst List Source Repository Branches Request Next Token String Structure
+- name: Amazon CodeCatalyst List Source Repository Branches Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-source-repository-branches-request-next-token-string-structure
-- name: Amazon Codecatalyst List Source Repository Branches Request Structure
+- name: Amazon CodeCatalyst List Source Repository Branches Request Structure
   property_count: 2
   slug: amazon-codecatalyst-list-source-repository-branches-request-structure
-- name: Amazon Codecatalyst List Source Repository Branches Response Structure
+- name: Amazon CodeCatalyst List Source Repository Branches Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-source-repository-branches-response-structure
-- name: Amazon Codecatalyst List Spaces Request Next Token String Structure
+- name: Amazon CodeCatalyst List Spaces Request Next Token String Structure
   property_count: 0
   slug: amazon-codecatalyst-list-spaces-request-next-token-string-structure
-- name: Amazon Codecatalyst List Spaces Request Structure
+- name: Amazon CodeCatalyst List Spaces Request Structure
   property_count: 1
   slug: amazon-codecatalyst-list-spaces-request-structure
-- name: Amazon Codecatalyst List Spaces Response Structure
+- name: Amazon CodeCatalyst List Spaces Response Structure
   property_count: 2
   slug: amazon-codecatalyst-list-spaces-response-structure
-- name: Amazon Codecatalyst Name String Structure
+- name: Amazon CodeCatalyst Name String Structure
   property_count: 0
   slug: amazon-codecatalyst-name-string-structure
-- name: Amazon Codecatalyst Operation Type Structure
+- name: Amazon CodeCatalyst Operation Type Structure
   property_count: 0
   slug: amazon-codecatalyst-operation-type-structure
-- name: Amazon Codecatalyst Persistent Storage Configuration Size In Gi B Integer Structure
+- name: Amazon CodeCatalyst Persistent Storage Configuration Size In Gi B Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-persistent-storage-configuration-size-in-gi-b-integer-structure
-- name: Amazon Codecatalyst Persistent Storage Configuration Structure
+- name: Amazon CodeCatalyst Persistent Storage Configuration Structure
   property_count: 1
   slug: amazon-codecatalyst-persistent-storage-configuration-structure
-- name: Amazon Codecatalyst Persistent Storage Size In Gi B Integer Structure
+- name: Amazon CodeCatalyst Persistent Storage Size In Gi B Integer Structure
   property_count: 0
   slug: amazon-codecatalyst-persistent-storage-size-in-gi-b-integer-structure
-- name: Amazon Codecatalyst Persistent Storage Structure
+- name: Amazon CodeCatalyst Persistent Storage Structure
   property_count: 1
   slug: amazon-codecatalyst-persistent-storage-structure
-- name: Amazon Codecatalyst Project Description Structure
+- name: Amazon CodeCatalyst Project Description Structure
   property_count: 0
   slug: amazon-codecatalyst-project-description-structure
-- name: Amazon Codecatalyst Project Display Name Structure
+- name: Amazon CodeCatalyst Project Display Name Structure
   property_count: 0
   slug: amazon-codecatalyst-project-display-name-structure
-- name: Amazon Codecatalyst Project Information Structure
+- name: Amazon CodeCatalyst Project Information Structure
   property_count: 2
   slug: amazon-codecatalyst-project-information-structure
-- name: Amazon Codecatalyst Project List Filter Structure
+- name: Amazon CodeCatalyst Project List Filter Structure
   property_count: 3
   slug: amazon-codecatalyst-project-list-filter-structure
-- name: Amazon Codecatalyst Project List Filters Structure
+- name: Amazon CodeCatalyst Project List Filters Structure
   property_count: 0
   slug: amazon-codecatalyst-project-list-filters-structure
-- name: Amazon Codecatalyst Project Summaries Structure
+- name: Amazon CodeCatalyst Project Summaries Structure
   property_count: 0
   slug: amazon-codecatalyst-project-summaries-structure
-- name: Amazon Codecatalyst Project Summary Structure
+- name: Amazon CodeCatalyst Project Summary Structure
   property_count: 3
   slug: amazon-codecatalyst-project-summary-structure
-- name: Amazon Codecatalyst Region String Structure
+- name: Amazon CodeCatalyst Region String Structure
   property_count: 0
   slug: amazon-codecatalyst-region-string-structure
-- name: Amazon Codecatalyst Repositories Input Structure
+- name: Amazon CodeCatalyst Repositories Input Structure
   property_count: 0
   slug: amazon-codecatalyst-repositories-input-structure
-- name: Amazon Codecatalyst Repository Input Structure
+- name: Amazon CodeCatalyst Repository Input Structure
   property_count: 2
   slug: amazon-codecatalyst-repository-input-structure
-- name: Amazon Codecatalyst Sensitive String Structure
+- name: Amazon CodeCatalyst Sensitive String Structure
   property_count: 0
   slug: amazon-codecatalyst-sensitive-string-structure
-- name: Amazon Codecatalyst Source Repository Branch Ref String Structure
+- name: Amazon CodeCatalyst Source Repository Branch Ref String Structure
   property_count: 0
   slug: amazon-codecatalyst-source-repository-branch-ref-string-structure
-- name: Amazon Codecatalyst Source Repository Branch String Structure
+- name: Amazon CodeCatalyst Source Repository Branch String Structure
   property_count: 0
   slug: amazon-codecatalyst-source-repository-branch-string-structure
-- name: Amazon Codecatalyst Source Repository Description String Structure
+- name: Amazon CodeCatalyst Source Repository Description String Structure
   property_count: 0
   slug: amazon-codecatalyst-source-repository-description-string-structure
-- name: Amazon Codecatalyst Source Repository Id String Structure
+- name: Amazon CodeCatalyst Source Repository Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-source-repository-id-string-structure
-- name: Amazon Codecatalyst Source Repository Name String Structure
+- name: Amazon CodeCatalyst Source Repository Name String Structure
   property_count: 0
   slug: amazon-codecatalyst-source-repository-name-string-structure
-- name: Amazon Codecatalyst Space Description Structure
+- name: Amazon CodeCatalyst Space Description Structure
   property_count: 0
   slug: amazon-codecatalyst-space-description-structure
-- name: Amazon Codecatalyst Space Summaries Structure
+- name: Amazon CodeCatalyst Space Summaries Structure
   property_count: 0
   slug: amazon-codecatalyst-space-summaries-structure
-- name: Amazon Codecatalyst Space Summary Structure
+- name: Amazon CodeCatalyst Space Summary Structure
   property_count: 4
   slug: amazon-codecatalyst-space-summary-structure
-- name: Amazon Codecatalyst Start Dev Environment Request Structure
+- name: Amazon CodeCatalyst Start Dev Environment Request Structure
   property_count: 3
   slug: amazon-codecatalyst-start-dev-environment-request-structure
-- name: Amazon Codecatalyst Start Dev Environment Response Structure
+- name: Amazon CodeCatalyst Start Dev Environment Response Structure
   property_count: 4
   slug: amazon-codecatalyst-start-dev-environment-response-structure
-- name: Amazon Codecatalyst Start Dev Environment Session Request Structure
+- name: Amazon CodeCatalyst Start Dev Environment Session Request Structure
   property_count: 1
   slug: amazon-codecatalyst-start-dev-environment-session-request-structure
-- name: Amazon Codecatalyst Start Dev Environment Session Response Session Id String Structure
+- name: Amazon CodeCatalyst Start Dev Environment Session Response Session Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-start-dev-environment-session-response-session-id-string-structure
-- name: Amazon Codecatalyst Start Dev Environment Session Response Structure
+- name: Amazon CodeCatalyst Start Dev Environment Session Response Structure
   property_count: 5
   slug: amazon-codecatalyst-start-dev-environment-session-response-structure
-- name: Amazon Codecatalyst Status Reason Structure
+- name: Amazon CodeCatalyst Status Reason Structure
   property_count: 0
   slug: amazon-codecatalyst-status-reason-structure
-- name: Amazon Codecatalyst Stop Dev Environment Request Structure
+- name: Amazon CodeCatalyst Stop Dev Environment Request Structure
   property_count: 0
   slug: amazon-codecatalyst-stop-dev-environment-request-structure
-- name: Amazon Codecatalyst Stop Dev Environment Response Structure
+- name: Amazon CodeCatalyst Stop Dev Environment Response Structure
   property_count: 4
   slug: amazon-codecatalyst-stop-dev-environment-response-structure
-- name: Amazon Codecatalyst Stop Dev Environment Session Request Session Id String Structure
+- name: Amazon CodeCatalyst Stop Dev Environment Session Request Session Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-stop-dev-environment-session-request-session-id-string-structure
-- name: Amazon Codecatalyst Stop Dev Environment Session Request Structure
+- name: Amazon CodeCatalyst Stop Dev Environment Session Request Structure
   property_count: 0
   slug: amazon-codecatalyst-stop-dev-environment-session-request-structure
-- name: Amazon Codecatalyst Stop Dev Environment Session Response Session Id String Structure
+- name: Amazon CodeCatalyst Stop Dev Environment Session Response Session Id String Structure
   property_count: 0
   slug: amazon-codecatalyst-stop-dev-environment-session-response-session-id-string-structure
-- name: Amazon Codecatalyst Stop Dev Environment Session Response Structure
+- name: Amazon CodeCatalyst Stop Dev Environment Session Response Structure
   property_count: 4
   slug: amazon-codecatalyst-stop-dev-environment-session-response-structure
-- name: Amazon Codecatalyst String List Structure
+- name: Amazon CodeCatalyst String List Structure
   property_count: 0
   slug: amazon-codecatalyst-string-list-structure
-- name: Amazon Codecatalyst String Structure
+- name: Amazon CodeCatalyst String Structure
   property_count: 0
   slug: amazon-codecatalyst-string-structure
-- name: Amazon Codecatalyst Synthetic Timestamp_Date_Time Structure
+- name: Amazon CodeCatalyst Synthetic Timestamp_Date_Time Structure
   property_count: 0
   slug: amazon-codecatalyst-synthetic-timestamp_date_time-structure
-- name: Amazon Codecatalyst Timestamp Structure
+- name: Amazon CodeCatalyst Timestamp Structure
   property_count: 0
   slug: amazon-codecatalyst-timestamp-structure
-- name: Amazon Codecatalyst Update Dev Environment Request Alias String Structure
+- name: Amazon CodeCatalyst Update Dev Environment Request Alias String Structure
   property_count: 0
   slug: amazon-codecatalyst-update-dev-environment-request-alias-string-structure
-- name: Amazon Codecatalyst Update Dev Environment Request Structure
+- name: Amazon CodeCatalyst Update Dev Environment Request Structure
   property_count: 5
   slug: amazon-codecatalyst-update-dev-environment-request-structure
-- name: Amazon Codecatalyst Update Dev Environment Response Alias String Structure
+- name: Amazon CodeCatalyst Update Dev Environment Response Alias String Structure
   property_count: 0
   slug: amazon-codecatalyst-update-dev-environment-response-alias-string-structure
-- name: Amazon Codecatalyst Update Dev Environment Response Structure
+- name: Amazon CodeCatalyst Update Dev Environment Response Structure
   property_count: 8
   slug: amazon-codecatalyst-update-dev-environment-response-structure
-- name: Amazon Codecatalyst Update Project Request Structure
+- name: Amazon CodeCatalyst Update Project Request Structure
   property_count: 1
   slug: amazon-codecatalyst-update-project-request-structure
-- name: Amazon Codecatalyst Update Project Response Structure
+- name: Amazon CodeCatalyst Update Project Response Structure
   property_count: 4
   slug: amazon-codecatalyst-update-project-response-structure
-- name: Amazon Codecatalyst Update Space Request Structure
+- name: Amazon CodeCatalyst Update Space Request Structure
   property_count: 1
   slug: amazon-codecatalyst-update-space-request-structure
-- name: Amazon Codecatalyst Update Space Response Structure
+- name: Amazon CodeCatalyst Update Space Response Structure
   property_count: 3
   slug: amazon-codecatalyst-update-space-response-structure
-- name: Amazon Codecatalyst User Identity Structure
+- name: Amazon CodeCatalyst User Identity Structure
   property_count: 4
   slug: amazon-codecatalyst-user-identity-structure
-- name: Amazon Codecatalyst User Type Structure
+- name: Amazon CodeCatalyst User Type Structure
   property_count: 0
   slug: amazon-codecatalyst-user-type-structure
-- name: Amazon Codecatalyst Uuid Structure
+- name: Amazon CodeCatalyst Uuid Structure
   property_count: 0
   slug: amazon-codecatalyst-uuid-structure
-- name: Amazon Codecatalyst Verify Session Response Identity String Structure
+- name: Amazon CodeCatalyst Verify Session Response Identity String Structure
   property_count: 0
   slug: amazon-codecatalyst-verify-session-response-identity-string-structure
-- name: Amazon Codecatalyst Verify Session Response Structure
+- name: Amazon CodeCatalyst Verify Session Response Structure
   property_count: 1
   slug: amazon-codecatalyst-verify-session-response-structure
 jsonld:
@@ -1577,14 +1729,22 @@ modified: '2026-09-16'
 name: Amazon CodeCatalyst
 nav: Providers
 network: true
-overview: 'Amazon CodeCatalyst publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Session API, Spaces API, Codecatalyst Devenvironments API, and 4 more. Tagged areas include Amazon, Amazon Web Services, Developer Tools, CI/CD, and Collaboration.
+overview: 'Amazon CodeCatalyst is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Session API, Spaces API, Codecatalyst Devenvironments API, and 4 more. Tagged areas include Amazon, Amazon Web Services, Developer Tools, CI/CD, and Collaboration.
 
 
-  The Amazon CodeCatalyst catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon CodeCatalyst catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon CodeCatalyst''s developer surface includes authentication, getting-started guide, pricing, developer console, developer portal, documentation, engineering blog, and 24 more developer resources.'
-random_paper: 3
+  Amazon CodeCatalyst''s developer surface includes changelog, support, authentication, getting-started guide, pricing, developer console, developer portal, and 47 more developer resources.'
+plans:
+- name: Amazon CodeCatalyst Plans Pricing
+  plan_count: 3
+  slug: amazon-codecatalyst-plans-pricing
+random_paper: 21
+rate_limits:
+- limit_count: 2
+  name: Amazon CodeCatalyst Rate Limits
+  slug: amazon-codecatalyst-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -1598,6 +1758,18 @@ rules:
     warn: 3
   slug: amazon-codecatalyst-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon CodeCatalyst API Rules
+  rule_count: 62
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-codecatalyst-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -1610,32 +1782,49 @@ rules:
     warn: 11
   slug: amazon-codecatalyst-spectral-rules
 score:
-  band: developing
-  composite: 50.4
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.25
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 57.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 58.0
+    artifact_dirs: 46
+    catalog_earned: 92.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 23.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 1.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 66.9
-    developer_ergonomics: 53.6
-    discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 49.4
+    contract_quality: 84.4
+    developer_ergonomics: 65.5
+    discoverability: 80.4
+    operational_transparency: 69.0
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
-      total: 7
+      marker_coverage: 87.5
+      total: 8
     mcp: derived
   regulatory:
     applies: true
@@ -1643,8 +1832,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1652,19 +1841,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-codecatalyst/amazon-codecatalyst-2026-07-25T195952.png
 security:
 - kind: authentication
-  name: Amazon Codecatalyst Authentication
+  name: Amazon CodeCatalyst Authentication
   slug: amazon-codecatalyst-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Codecatalyst Domain Security
+  name: Amazon CodeCatalyst Domain Security
   slug: amazon-codecatalyst-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Codecatalyst Vulnerability Disclosure
+  name: Amazon CodeCatalyst Vulnerability Disclosure
   slug: amazon-codecatalyst-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Codecatalyst Trust Center
+  name: Amazon CodeCatalyst Trust Center
   slug: amazon-codecatalyst-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-codecatalyst

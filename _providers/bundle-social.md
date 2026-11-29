@@ -23,35 +23,39 @@ agent_readiness:
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 46.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 119
   human_in_the_loop: 2
-  name: Bundle Social Agentic Access
+  name: bundle.social Agentic Access
   operation_count: 195
   slug: bundle-social-agentic-access
   summary_line: 195 operations · 119 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://api.bundle.social
   baseurl_source: declared
@@ -60,6 +64,7 @@ apis:
   slug: bundle-social-analytics-api
 - baseURL: https://api.bundle.social
   baseurl_source: declared
+  conformant_ops: 1
   description: The app API from bundle.social — 1 operation(s) for app.
   name: bundle.social App API
   slug: bundle-social-app-api
@@ -123,8 +128,27 @@ apis:
   description: The upload API from bundle.social — 9 operation(s) for upload.
   name: bundle.social Upload API
   slug: bundle-social-upload-api
-artifact_total: 24
+artifact_total: 27
+asyncapis:
+- description: ''
+  name: Bundle Social Webhooks
+  slug: bundle-social-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/bundle-social/asyncapi/bundle-social-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/bundle-social-webhooks.yml
+- group: build
+  href: https://artifacts.apis.io/bundle-social/packages/bundle-social-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bundle-social-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bundle-social/packages/bundle-social-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bundle-social-packages.yml
 - group: auth
   href: https://artifacts.apis.io/bundle-social/well-known/bundle-social-vercel-security.txt
   title: ''
@@ -262,7 +286,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://bundle.social
+  url: https://bundle.social/social-media-api
 - group: docs
   title: ''
   type: Documentation
@@ -295,29 +319,187 @@ common:
   title: ''
   type: Pricing
   url: https://bundle.social/#pricing
+- group: commercial
+  href: https://artifacts.apis.io/bundle-social/terms/bundle-social-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bundle-social-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bundle-social/privacy/bundle-social-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bundle-social-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bundle-social/compliance/bundle-social-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bundle-social-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bundle-social/eligibility/bundle-social-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bundle-social-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bundle-social/ai-preferences/bundle-social-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bundle-social-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bundle-social/data-license/bundle-social-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bundle-social-data-license.yml
+- group: docs
+  title: ''
+  type: OpenAPI
+  url: https://api.bundle.social/swagger-json
+- group: docs
+  title: ''
+  type: OpenAPI
+  url: https://api.bundle.social/swagger-yaml
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://bundle.social/.well-known/api-catalog
+- group: build
+  title: ''
+  type: SDK
+  url: https://github.com/bundleglobal/bundlesocial-node
+- group: build
+  title: ''
+  type: SDK
+  url: https://www.npmjs.com/package/bundlesocial
+- group: docs
+  title: ''
+  type: SDKDocumentation
+  url: https://info.bundle.social/api-reference/sdk
+- group: build
+  title: ''
+  type: CLI
+  url: https://github.com/bundleglobal/bundlesocial-cli
+- group: docs
+  title: ''
+  type: CLIDocumentation
+  url: https://info.bundle.social/api-reference/cli
+- group: agent
+  title: ''
+  type: AgentSkill
+  url: https://github.com/bundleglobal/bundlesocial-cli/blob/main/SKILL.md
+- group: start
+  title: ''
+  type: Console
+  url: https://api.bundle.social/swagger
+- group: build
+  title: ''
+  type: Examples
+  url: https://github.com/bundleglobal/bundlesocial-examples
+- group: build
+  title: ''
+  type: Examples
+  url: https://info.bundle.social/api-reference/examples
+- group: commercial
+  title: ''
+  type: PricingMachineReadable
+  url: https://bundle.social/pricing.md
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://bundlesocial.betteruptime.com/
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://info.bundle.social/api-reference/webhooks
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://info.bundle.social/api-reference/direct-messages/webhooks
+- group: design
+  title: ''
+  type: Webhooks
+  url: https://info.bundle.social/api-reference/automations/webhooks
+- group: other
+  title: ''
+  type: DataRetention
+  url: https://info.bundle.social/api-reference/data-retention
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://bundle.social/llms.txt
+- group: agent
+  title: ''
+  type: LLMsFullTxt
+  url: https://bundle.social/llms-full.txt
+- group: agent
+  title: ''
+  type: LLMsTxt
+  url: https://info.bundle.social/llms.txt
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://github.com/bundleglobal/bundlesocial-mcp
+- group: docs
+  title: ''
+  type: MCPDocumentation
+  url: https://info.bundle.social/api-reference/mcp
+- group: other
+  title: ''
+  type: Subprocessors
+  url: https://bundle.social/trust#subprocessors
+- group: operate
+  title: ''
+  type: IncidentNotification
+  url: https://bundle.social/trust#faq
+- group: other
+  title: ''
+  type: DataSubjectRequest
+  url: https://bundle.social/privacy
+- group: docs
+  title: ''
+  type: ErrorDocumentation
+  url: https://info.bundle.social/api-reference/errors
+coverage:
+  checked: '2026-11-11'
+  detail: The provider's main site redirects to a JavaScript‑rendered Swagger UI, preventing reliable machine‑readable contract discovery.
+  evidence:
+  - status: 307
+    url: https://bundle.social/openapi.json
+  reason: js-rendered-docs
+  state: unreadable
 created: '2026-11-02'
-description: bundle.social provides a unified social media API that enables developers to publish content, retrieve analytics, and manage comments across platforms such as Instagram, TikTok, YouTube, Facebook, and more. The service offers API key authentication via the x-api-key header, a consistent /api/v1 prefix for endpoints, and clear rate-limit guidance. It positions itself as an unlimited-account alternative to Zernio and Ayrshare, targeting automation tools and developers seeking scalable social media integration.
+description: Bundle.social offers a unified social media API that lets developers publish content, retrieve analytics, manage comments, and handle direct messages and automations across major platforms including Instagram, TikTok, YouTube, Facebook and more. The service provides unlimited social accounts on paid plans, with tiered pricing and a free tier. It uses an API key in the x-api-key header for authentication and versioned endpoints under /api/v1. Documentation, SDKs, and examples are available for rapid integration.
+finops:
+- has_sources: true
+  method: derived
+  name: bundle.social Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: bundle-social-finops
+  template: false
 image: https://bundle.social/og.png
 layout: provider
-modified: '2026-11-02'
+mcp_servers:
+- description: ''
+  name: bundle.social MCP Server
+  slug: bundlesocial-mcp
+modified: '2026-11-11'
 name: bundle.social
 nav: Providers
 network: true
-overview: 'bundle.social publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, App API, Automation API, and 11 more. Tagged areas include Social, Media, Integration, Unlimited, and Automation.
+overview: 'bundle.social publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Analytics API, App API, Automation API, and 11 more. Tagged areas include Social, Media, Integration, Unlimited, and Automation.
 
 
-  The bundle.social catalog on APIs.io includes 1 Spectral governance ruleset.
+  The bundle.social catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  bundle.social''s developer surface includes CLI, changelog, authentication, signup flow, documentation, API reference, getting-started guide, and 30 more developer resources.'
+  bundle.social''s developer surface includes CLI, changelog, authentication, signup flow, documentation, API reference, getting-started guide, and 66 more developer resources.'
 plans:
-- name: Bundle Social Plans Pricing
+- name: bundle.social Plans Pricing
   plan_count: 4
   slug: bundle-social-plans-pricing
-random_paper: 18
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Bundle Social Rate Limits
+  name: bundle.social Rate Limits
   slug: bundle-social-rate-limits
 rules:
 - authorship: generated
@@ -333,27 +515,46 @@ rules:
     warn: 3
   slug: bundle-social-rules
 scopes:
-- name: Bundle Social Scopes
+- name: bundle.social Scopes
   scope_count: 0
   slug: bundle-social-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 55.5
+  band: exemplar
+  composite: 87.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.27
+      facet: regulatory
+      mean: 15.1
+      score: 56.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 75.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 87.5
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 66.8
+    artifact_dirs: 44
+    catalog_earned: 69.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 48.4
-    developer_ergonomics: 48.1
-    discoverability: 66.1
-    operational_transparency: 47.4
+    contract_quality: 60.5
+    developer_ergonomics: 94.5
+    discoverability: 81.7
+    operational_transparency: 78.6
+  previous_composite: 86.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -369,28 +570,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 56.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 61.1
 security:
 - kind: authentication
-  name: Bundle Social Authentication
+  name: bundle.social Authentication
   slug: bundle-social-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bundle Social Domain Security
+  name: bundle.social Domain Security
   slug: bundle-social-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bundle Social Vulnerability Disclosure
+  name: bundle.social Vulnerability Disclosure
   slug: bundle-social-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Bundle Social Trust Center
+  name: bundle.social Trust Center
   slug: bundle-social-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 1
@@ -404,5 +605,5 @@ tags:
 - Integration
 - Unlimited
 - Automation
-website: https://bundle.social
+website: https://bundle.social/social-media-api
 ---

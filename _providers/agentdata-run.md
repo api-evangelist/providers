@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API providing company data for AI agents, including company profiles, tools, and contacts.
@@ -45,6 +49,7 @@ apis:
   slug: agentdata-api
 - baseURL: https://agentdata.run
   baseurl_source: declared
+  conformant_ops: 0
   description: 'AgentData API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
   name: AgentData API
   slug: agentdata-run-api
@@ -137,6 +142,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://useagentdata.com/legal/terms
+- group: commercial
+  href: https://artifacts.apis.io/agentdata-run/terms/agentdata-run-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentdata-run-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentdata-run/privacy/agentdata-run-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentdata-run-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentdata-run/eligibility/agentdata-run-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentdata-run-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentdata-run/ai-preferences/agentdata-run-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentdata-run-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentdata-run/data-license/agentdata-run-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentdata-run-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -157,12 +187,12 @@ overview: 'AgentData is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The AgentData catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentData''s developer surface includes documentation, pricing, signup flow, engineering blog, and 15 more developer resources.'
+  AgentData''s developer surface includes documentation, pricing, signup flow, engineering blog, and 20 more developer resources.'
 plans:
-- name: Agentdata Run Plans Pricing
+- name: AgentData Plans Pricing
   plan_count: 3
   slug: agentdata-run-plans-pricing
-random_paper: 3
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -177,24 +207,35 @@ rules:
     warn: 1
   slug: agentdata-run-rules
 score:
-  band: emerging
-  composite: 24.6
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.12
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 20
     catalog_earned: 42.8
     catalog_earned_first_party: 12.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 12.9
-    developer_ergonomics: 13.1
-    discoverability: 44.6
+    contract_quality: 14.6
+    developer_ergonomics: 19.0
+    discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 30.8
+  previous_composite: 31.1
   provenance:
     conformance: derived
     contracts:
@@ -208,17 +249,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agentdata Run Domain Security
+  name: AgentData Domain Security
   slug: agentdata-run-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: agentdata-run

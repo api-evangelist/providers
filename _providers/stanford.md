@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Persistent URLs into the Stanford Digital Repository. GET /{druid} returns HTML, /{druid}.xml returns the cocina publicObject document, /{druid}.mods returns MODS 3.7. Open, no credential. Verified li
@@ -315,23 +319,48 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/stanford/terms/stanford-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stanford-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stanford/privacy/stanford-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stanford-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stanford/compliance/stanford-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/stanford-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/stanford/eligibility/stanford-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stanford-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/stanford/data-license/stanford-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/stanford-data-license.yml
 created: '2026-06-03'
 description: 'Stanford University is a private research university in Stanford, California. Unusually for a higher-education institution, essentially its entire programmable footprint is genuinely institution-operated rather than a vendor tenancy: every surface listed here runs on a stanford.edu host. Stanford Libraries (SUL-DLSS) publishes five first-party OpenAPI contracts for the Stanford Digital Repository — SDR, DOR Services, Technical Metadata, Preservation Catalog and SURI, 76 operations, Apache 2.0, on its own GitHub org — though the services themselves sit on the internal network. Public and open without credentials are PURL (XML/MODS/IIIF Presentation 2.1 off purl.stanford.edu), the Library Hours JSON:API, and the Registrar''s ExploreCourses XML query interface, which reports its own deprecation in every response body. University IT runs the certificate-gated MaIS Registry web services (Account, Person, Student, CourseClass, Privilege, Workgroup) and a metered AI API Gateway keyed
   to a Stanford billing account. Stanford also publishes signed Shibboleth SAML 2.0 identity-provider metadata at idp.stanford.edu — machine-readable identity federation that most universities never get catalogued. What is missing is equally clear: no OAI-PMH provider was found on any Stanford host, no institution-operated open-data portal, no OAuth scopes, no contact or terms in any contract, no examples on any of the 76 operations, and no unified developer portal spanning the Libraries and University IT surfaces.'
 examples:
 - key_count: 7
-  name: Stanford Embed Oembed Example
+  name: Stanford University Embed Oembed Example
   slug: stanford-embed-oembed-example
 - key_count: 7
-  name: Stanford Iiif Manifest Example
+  name: Stanford University Iiif Manifest Example
   slug: stanford-iiif-manifest-example
 - key_count: 7
-  name: Stanford Library Hours Example
+  name: Stanford University Library Hours Example
   slug: stanford-library-hours-example
 finops:
 - has_sources: true
   method: generated
-  name: Stanford Finops
+  name: Stanford University Finops
   primary_unit: ''
   service_category: Education
   slug: stanford-finops
@@ -363,21 +392,21 @@ modified: '2026-08-19'
 name: Stanford University
 nav: Providers
 network: true
-overview: 'Stanford University publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Authentication API, Catalog API, and 23 more. Tagged areas include University, Higher Education, Education, Research, and United States.
+overview: 'Stanford University publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including About API, Authentication API, Catalog API, and 23 more. Tagged areas include University, Higher Education, Education, Research, and United States.
 
 
   The Stanford University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Stanford University''s developer surface includes API reference, documentation, GitHub presence, authentication, status page, support, code examples, and 30 more developer resources.'
+  Stanford University''s developer surface includes API reference, documentation, GitHub presence, authentication, status page, support, code examples, and 35 more developer resources.'
 plans:
-- name: Stanford Plans Pricing
+- name: Stanford University Plans Pricing
   plan_count: 2
   slug: stanford-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Stanford Rate Limits
+  name: Stanford University Rate Limits
   slug: stanford-rate-limits
 rules:
 - authorship: derived
@@ -392,15 +421,32 @@ rules:
     warn: 0
   slug: stanford-rules
 scopes:
-- name: Stanford Scopes
+- name: Stanford University Scopes
   scope_count: 0
   slug: stanford-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.8
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.88
+      facet: regulatory
+      mean: 18.4
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.28
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 57.3
     catalog_earned_first_party: 0.0
     catalog_gap: 57.8
@@ -408,12 +454,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 3.8
-    contract_quality: 63.3
+    contract_quality: 69.4
     developer_ergonomics: 48.8
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -421,7 +467,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.8
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     contracts:
@@ -434,9 +480,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -444,15 +490,15 @@ score:
 screenshot: https://apis.io/screenshots/stanford/stanford-2026-06-20T194502.png
 security:
 - kind: authentication
-  name: Stanford Authentication
+  name: Stanford University Authentication
   slug: stanford-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Stanford Domain Security
+  name: Stanford University Domain Security
   slug: stanford-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Stanford Trust Center
+  name: Stanford University Trust Center
   slug: stanford-trust-center
   summary_line: HIPAA, GDPR
 slug: stanford

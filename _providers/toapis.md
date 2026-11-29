@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenAI-compatible REST API covering chat/completions, image generation, video generation, and model listing (plus Anthropic Messages and OpenAI Responses formats). Key-authenticated via Bearer token.
@@ -148,12 +152,32 @@ common:
   title: ''
   type: Support
   url: https://discord.gg/hvnszCrJ73
+- group: commercial
+  href: https://artifacts.apis.io/toapis/terms/toapis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toapis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toapis/privacy/toapis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toapis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toapis/eligibility/toapis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toapis-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/toapis/data-license/toapis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/toapis-data-license.yml
 created: '2026-09-07'
 description: An OpenAI-compatible AI API gateway/aggregator fronting 50+ text, image, and video models (GPT, Claude, Gemini, DeepSeek, Qwen, Sora/Veo/Kling, etc.) behind a single integration, with model routing, provider failover, unified usage tracking, and consolidated billing.
 finops:
 - has_sources: true
   method: derived
-  name: Toapis Finops
+  name: ToAPIs Finops
   primary_unit: second
   service_category: ''
   slug: toapis-finops
@@ -174,21 +198,32 @@ overview: 'ToAPIs is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The ToAPIs catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ToAPIs'' developer surface includes authentication, pricing, developer portal, support, and 17 more developer resources.'
+  ToAPIs'' developer surface includes authentication, pricing, developer portal, support, and 21 more developer resources.'
 plans:
-- name: Toapis Plans Pricing
+- name: ToAPIs Plans Pricing
   plan_count: 3
   slug: toapis-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 6
-  name: Toapis Rate Limits
+  name: ToAPIs Rate Limits
   slug: toapis-rate-limits
 score:
   band: developing
-  composite: 51.9
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 51.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -196,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
     discoverability: 70.0
-    operational_transparency: 42.1
-  previous_composite: 51.9
+    operational_transparency: 40.5
+  previous_composite: 51.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -212,9 +247,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,11 +258,11 @@ score:
 screenshot: https://apis.io/screenshots/toapis/toapis-2026-10-11T130955.png
 security:
 - kind: authentication
-  name: Toapis Authentication
+  name: ToAPIs Authentication
   slug: toapis-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Toapis Domain Security
+  name: ToAPIs Domain Security
   slug: toapis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Timely's REST API (version 1.1) at api.timelyapp.com, secured with OAuth 2.0, for programmatic access to accounts, projects, clients, users, events (time entries), labels and reports.
@@ -140,6 +144,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/memory-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/memory/terms/memory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/memory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/memory/privacy/memory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/memory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/memory/eligibility/memory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/memory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/memory/ai-preferences/memory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/memory-ai-preferences.yml
 created: '2026-07-17'
 description: Memory AS (operating as Timely, timely.com) is an Oslo, Norway based software company behind Timely, an AI-powered automatic time tracking and timesheet platform for consultancies, agencies, professional-services firms and SaaS teams. Its Memory tracking engine passively captures work across the apps a person uses and its AutoSheet feature auto-completes timesheets, letting teams auto-capture, auto-allocate and one-click approve time. Timely exposes a REST API at api.timelyapp.com (version 1.1) secured with OAuth 2.0 for building on accounts, projects, clients, users, events (time entries) and reports, and offers 90+ direct integrations with tools such as QuickBooks, Xero, Asana, Jira, GitHub, Slack, Google Calendar and Salesforce. The company is ISO 27001:2022 certified and GDPR-aligned, backed by 500 Global.
 finops:
@@ -159,7 +183,7 @@ network: true
 overview: 'Memory is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Time Tracking, Timesheets, Productivity, and Project Management.
 
 
-  Memory''s developer surface includes documentation, API reference, pricing, engineering blog, support, signup flow, authentication, and 14 more developer resources.'
+  Memory''s developer surface includes documentation, API reference, pricing, engineering blog, support, signup flow, authentication, and 18 more developer resources.'
 plans:
 - name: Memory Plans Pricing
   plan_count: 8
@@ -167,12 +191,23 @@ plans:
 - name: Memory Price Estimates
   plan_count: 0
   slug: memory-price-estimates
-random_paper: 17
+random_paper: 15
 score:
   band: developing
-  composite: 42.2
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 39.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.91
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 20
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -180,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 42.2
+    operational_transparency: 23.8
+  previous_composite: 40.9
   provenance:
     conformance: first-party
   regulatory:
@@ -199,8 +234,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

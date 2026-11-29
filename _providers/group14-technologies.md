@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.0
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -249,6 +253,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/group14-technologies-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/group14-technologies/terms/group14-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/group14-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/group14-technologies/privacy/group14-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/group14-technologies-privacy-policy.yml
 created: '2026-08-22'
 description: 'Group14 Technologies is a battery materials manufacturer headquartered in Woodinville, Washington, founded in 2015 by Rick Luebbe, Dr. Rick Costantino and Aaron Feaver as a spinout of EnerG2. It produces SCC55, a silicon-carbon composite anode material that replaces graphite in lithium-ion cells to raise energy density, shorten charge times and extend cycle life for electric mobility, grid-scale storage and consumer electronics. Manufacturing runs through its BAM (battery active materials) factory network — BAM-1 and the silane factory in Washington State, BAM-2 in Moses Lake, and BAM-3 operated by the SK materials Group14 joint venture in Sangju, South Korea — and the company reports more than 170 issued patents worldwide. Group14 is a materials manufacturer rather than a software vendor: it publishes no developer program, no API documentation, no SDKs and no pricing for machine access. The only machine-readable interfaces it exposes are the anonymously readable WordPress
   REST content API behind group14.technology, captured here for discovery purposes and read-only without credentials, and a WordPress MCP Adapter endpoint on the same host that is registered but authentication-gated.'
@@ -265,33 +279,44 @@ network: true
 overview: 'Group14 Technologies is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Materials Science, Battery Materials, Silicon Anode, and Lithium-Ion.
 
 
-  Group14 Technologies'' developer surface includes engineering blog, product news, authentication, code examples, and 38 more developer resources.'
+  Group14 Technologies'' developer surface includes engineering blog, product news, authentication, code examples, and 40 more developer resources.'
 plans:
 - name: Group14 Technologies Plans Pricing
   plan_count: 0
   slug: group14-technologies-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Group14 Technologies Rate Limits
   slug: group14-technologies-rate-limits
 score:
   band: emerging
-  composite: 20.8
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.2
+      score: 19.7
+      weight: 0.15
+    base: 21.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.02
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 4.5
-    contract_quality: 7.3
-    developer_ergonomics: 20.8
-    discoverability: 67.5
+    contract_quality: 8.7
+    developer_ergonomics: 25.6
+    discoverability: 68.3
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -300,7 +325,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.7
+  previous_composite: 22.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -316,9 +341,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

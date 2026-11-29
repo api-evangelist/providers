@@ -19,28 +19,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: documented
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aihot News Agentic Access
+  name: AIHOT Agentic Access
   operation_count: 25
   slug: aihot-news-agentic-access
   summary_line: 25 operations
@@ -183,6 +187,31 @@ common:
   title: ''
   type: Website
   url: https://aihot.news/
+- group: commercial
+  href: https://artifacts.apis.io/aihot-news/terms/aihot-news-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aihot-news-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aihot-news/privacy/aihot-news-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aihot-news-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aihot-news/eligibility/aihot-news-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aihot-news-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aihot-news/ai-preferences/aihot-news-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aihot-news-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aihot-news/data-license/aihot-news-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aihot-news-data-license.yml
 created: '2026-11-01'
 description: AIHOT aggregates AI industry news, providing daily curated newsletters and real-time updates from over 900 sources. The platform offers free, read‑only access to its API, RSS feeds, and MCP endpoints without requiring registration or API keys. It supports non‑commercial, nonprofit, and internal organizational use, while commercial usage requires prior authorization. Operated by Beijing Xushi Kongji Cultural Technology Co., Ltd., AIHOT aims to deliver timely AI insights while respecting source copyrights and user privacy.
 image: https://aihot.news/og/site.png
@@ -196,14 +225,14 @@ modified: '2026-11-01'
 name: AIHOT
 nav: Providers
 network: true
-overview: 'AIHOT publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Dailies API, Hot Topics API, and 5 more. Tagged areas include Company.
+overview: 'AIHOT publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent API, Dailies API, Hot Topics API, and 5 more. Tagged areas include Company.
 
 
   The AIHOT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIHOT''s developer surface includes changelog, API reference, and 18 more developer resources.'
-random_paper: 15
+  AIHOT''s developer surface includes changelog, API reference, and 23 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -218,24 +247,35 @@ rules:
     warn: 1
   slug: aihot-news-rules
 score:
-  band: emerging
-  composite: 26.1
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 41.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.11
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 43.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 71.3
-    catalog_max: 115.0
+    catalog_gap: 56.3
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 65.2
     contract_governance: 22.0
-    contract_quality: 50.5
-    developer_ergonomics: 3.6
-    discoverability: 48.2
-    operational_transparency: 18.4
-  previous_composite: 30.6
+    contract_quality: 59.6
+    developer_ergonomics: 7.1
+    discoverability: 66.1
+    operational_transparency: 23.8
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -250,21 +290,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Aihot News Domain Security
+  name: AIHOT Domain Security
   slug: aihot-news-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: vulnerability-disclosure
-  name: Aihot News Vulnerability Disclosure
+  name: AIHOT Vulnerability Disclosure
   slug: aihot-news-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aihot-news

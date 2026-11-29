@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The Bloomberg Open API (BLPAPI) enables programmatic access to Bloomberg Terminal data from applications running on the same machine or connecting via Bloomberg's network. Provides real-time data subs
@@ -58,8 +62,47 @@ apis:
 - description: Customizable Bloomberg Terminal display consisting of smaller panels for monitoring multiple securities, markets, and data streams simultaneously. Supports custom configurations for different workflow
   name: Bloomberg Launchpad
   slug: bloomberg-launchpad
-artifact_total: 26
+artifact_total: 27
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-terminal/well-known/bloomberg-terminal-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-terminal-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-terminal/well-known/bloomberg-terminal-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-terminal-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-terminal/well-known/bloomberg-terminal-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-terminal-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-terminal/hosts/bloomberg-terminal-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-terminal-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-terminal/vendors/bloomberg-terminal-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-terminal-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-terminal/packages/bloomberg-terminal-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-terminal-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-terminal/security/bloomberg-terminal-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-terminal-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-terminal/plans/bloomberg-terminal-plans-pricing.yml
   title: ''
@@ -113,10 +156,6 @@ common:
   type: GitHubOrganization
   url: https://github.com/bloomberg
 - group: build
-  title: Python SDK (blpapi)
-  type: SDKs
-  url: https://pypi.org/project/blpapi/
-- group: build
   title: Node.js SDK
   type: SDKs
   url: https://www.npmjs.com/package/blpapi
@@ -132,6 +171,26 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-terminal/terms/bloomberg-terminal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-terminal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-terminal/eligibility/bloomberg-terminal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-terminal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-terminal/ai-preferences/bloomberg-terminal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-terminal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-terminal/data-license/bloomberg-terminal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-terminal-data-license.yml
 created: '2024-01-01'
 description: The Bloomberg Terminal (Bloomberg Professional Service) is the flagship product of Bloomberg LP, providing financial professionals with real-time market data, news, analytics, trading capabilities, and secure messaging through a unified workstation. The Terminal connects over 325,000 subscribers globally and is the standard infrastructure for financial markets professionals. Developers can access Terminal data programmatically via the Bloomberg Open API (BLPAPI).
 features:
@@ -172,43 +231,55 @@ network: true
 overview: 'Bloomberg Terminal is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Terminal, Bloomberg Professional Service, Market Data, Financial Workstation, and Trading.
 
 
-  Bloomberg Terminal''s developer surface includes developer portal, documentation, support, and 14 more developer resources.'
+  Bloomberg Terminal''s developer surface includes developer portal, documentation, support, and 25 more developer resources.'
 plans:
 - name: Bloomberg Terminal Plans Pricing
   plan_count: 3
   slug: bloomberg-terminal-plans-pricing
-random_paper: 10
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Bloomberg Terminal Rate Limits
   slug: bloomberg-terminal-rate-limits
 score:
-  band: emerging
-  composite: 21.7
+  band: thin
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 25.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.83
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 15
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.6
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 42.9
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 21.7
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 25.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -219,7 +290,11 @@ security:
 - kind: domain-security
   name: Bloomberg Terminal Domain Security
   slug: bloomberg-terminal-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Terminal Vulnerability Disclosure
+  slug: bloomberg-terminal-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-terminal
 tags:
 - Terminal

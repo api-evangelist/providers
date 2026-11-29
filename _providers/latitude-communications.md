@@ -36,7 +36,7 @@ name: Latitude Communications
 nav: Providers
 network: true
 overview: Latitude Communications is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Conferencing, Web Conferencing, Voice Conferencing, and Unified Communications.
-random_paper: 18
+random_paper: 0
 screenshot: https://apis.io/screenshots/latitude-communications/latitude-communications-2026-07-25T224609.png
 slug: latitude-communications
 tags:

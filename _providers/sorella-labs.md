@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Decentralized JSON-RPC + WebSocket API for the Angstrom DEX. Every Angstrom node runs its own JSON-RPC server (there is no single central API); a load-balanced HTTPS/WebSocket endpoint is recommended '
@@ -141,10 +145,21 @@ overview: 'Sorella Labs is listed with 1 API on the [APIs.io](https://apis.io/) 
 
 
   Sorella Labs'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, and 13 more developer resources.'
-random_paper: 17
+random_paper: 21
 score:
   band: emerging
-  composite: 22.0
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 22.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.43
   coverage:
     artifact_dirs: 12
     catalog_earned: 37.0
@@ -159,8 +174,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 22.0
+    operational_transparency: 4.8
+  previous_composite: 21.4
   provenance:
     conformance: first-party
   regulatory:
@@ -168,9 +183,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -194,7 +209,6 @@ tags:
 - Decentralized Exchange
 - MEV
 - Ethereum
-- Uniswap V4
 - JSON-RPC
 - Blockchain
 - Trading

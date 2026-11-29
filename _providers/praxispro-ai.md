@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -114,6 +118,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/praxispro-ai/
+- group: other
+  href: https://artifacts.apis.io/praxispro-ai/privacy/praxispro-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/praxispro-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/praxispro-ai/compliance/praxispro-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/praxispro-ai-compliance.yml
 coverage:
   checked: '2026-08-14'
   detail: PraxisPro ships an enterprise life-sciences training SaaS with no developer program at all — its own 20-URL sitemap has no docs, pricing or developer page, and the one host named api.praxispro.ai is a CNAME to the third-party vendor api.rev.ai rather than a PraxisPro API.
@@ -141,21 +155,32 @@ network: true
 overview: 'PraxisPro AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Sales Training, Sales Enablement, and Life Sciences.
 
 
-  PraxisPro AI''s developer surface includes engineering blog, changelog, support, and 13 more developer resources.'
+  PraxisPro AI''s developer surface includes engineering blog, changelog, support, and 15 more developer resources.'
 plans:
-- name: Praxispro Ai Plans Pricing
+- name: PraxisPro AI Plans Pricing
   plan_count: 0
   slug: praxispro-ai-plans-pricing
-random_paper: 23
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Praxispro Ai Rate Limits
+  name: PraxisPro AI Rate Limits
   slug: praxispro-ai-rate-limits
 score:
   band: emerging
-  composite: 19.2
+  composite: 19.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.05
+      facet: regulatory
+      mean: 12.1
+      score: 19.1
+      weight: 0.15
+    base: 18.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.37
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -163,13 +188,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 19.2
+    operational_transparency: 23.8
+  previous_composite: 19.4
   provenance:
     conformance: first-party
   regulatory:
@@ -178,8 +203,8 @@ score:
     regime: Health
     regime_id: health
     score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -188,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/praxispro-ai/praxispro-ai-2026-09-02T151904.png
 security:
 - kind: domain-security
-  name: Praxispro Ai Domain Security
+  name: PraxisPro AI Domain Security
   slug: praxispro-ai-domain-security
   summary_line: no transport/DNS hardening detected
 - kind: vulnerability-disclosure
-  name: Praxispro Ai Vulnerability Disclosure
+  name: PraxisPro AI Vulnerability Disclosure
   slug: praxispro-ai-vulnerability-disclosure
   summary_line: contact published
 slug: praxispro-ai

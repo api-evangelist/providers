@@ -17,27 +17,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.1
-  scored_at: '2026-11-06'
+  score: 27.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'REST API for LunarCrush social and market intelligence. Endpoints cover trending topics, categories, creators, posts, coins, stocks, and NFTs, including summary snapshots, historical time series, top '
@@ -147,6 +151,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://lunarcrush.com/privacy
+- group: other
+  href: https://artifacts.apis.io/lunarcrush/privacy/lunarcrush-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lunarcrush-privacy-policy.yml
 created: '2026-07-17'
 description: 'LunarCrush is a real-time social intelligence platform for crypto, stocks, and trending topics. It aggregates billions of public posts from X (Twitter), Reddit, YouTube, TikTok, Instagram, and News across 4,000+ assets, runs them through topic classification, spam/bot filtering, sentiment scoring, and creator weighting, and turns them into proprietary metrics such as Galaxy Score, AltRank, TopicRank, CreatorRank, Social Dominance, and Sentiment. LunarCrush exposes this data through two developer surfaces: the LunarCrush API v4 (a REST API at lunarcrush.com/api4 for topics, categories, creators, posts, coins, stocks, and NFTs) and lunarcrush.ai (an AI/agent-native interface returning markdown/JSON/CSV, with a hosted Model Context Protocol server and a first-party CLI). Both use Bearer-token API-key authentication.'
 image: https://lunarcrush.com/apple-touch-icon.png
@@ -162,13 +171,24 @@ network: true
 overview: 'LunarCrush is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Social Intelligence, Cryptocurrency, Stocks, and Sentiment Analysis.
 
 
-  LunarCrush''s developer surface includes documentation, API reference, authentication, CLI, pricing, signup flow, engineering blog, and 15 more developer resources.'
-random_paper: 15
+  LunarCrush''s developer surface includes documentation, API reference, authentication, CLI, pricing, signup flow, engineering blog, and 16 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 28.5
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    base: 27.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.13
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -176,13 +196,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 54.2
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 28.5
+    operational_transparency: 4.8
+  previous_composite: 27.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -192,9 +212,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -203,11 +223,11 @@ score:
 screenshot: https://apis.io/screenshots/lunarcrush/lunarcrush-2026-07-25T225725.png
 security:
 - kind: authentication
-  name: Lunarcrush Authentication
+  name: LunarCrush Authentication
   slug: lunarcrush-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Lunarcrush Domain Security
+  name: LunarCrush Domain Security
   slug: lunarcrush-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

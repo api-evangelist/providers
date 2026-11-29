@@ -7,6 +7,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,30 +15,34 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.6
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 45
   human_in_the_loop: 1
@@ -190,8 +195,23 @@ apis:
   description: The VULNERABILITY INTELLIGENCE+ API from Kenna Security — 9 operation(s) for vulnerability intelligence+.
   name: Kenna Security VULNERABILITY INTELLIGENCE+ API
   slug: kenna-security-vulnerability-intelligence-api
-artifact_total: 46
+artifact_total: 113
 common:
+- group: operate
+  href: https://artifacts.apis.io/kenna-security/rate-limits/kenna-security-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/kenna-security-rate-limits.yml
+- group: agent
+  href: https://artifacts.apis.io/kenna-security/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/kenna-security/integrations/kenna-security-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/kenna-security-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kenna-security/agentic-access/kenna-security-agentic-access.yml
   title: ''
@@ -227,11 +247,6 @@ common:
   title: ''
   type: Conformance
   url: conformance/kenna-security-conformance.yml
-- group: other
-  href: https://artifacts.apis.io/kenna-security/a2a/kenna-security-a2a.yml
-  title: ''
-  type: AgentCard
-  url: a2a/kenna-security-a2a.yml
 - group: other
   href: https://artifacts.apis.io/kenna-security/hosts/kenna-security-hosts.yml
   title: ''
@@ -342,9 +357,102 @@ json_schemas:
 - name: 51612701083eea34cbeb0be66175b235566839e2376216d7ff4bab8b393d98fd_post_response_schema
   property_count: 0
   slug: kenna-security-51612701083eea34cbeb0be66175b235566839e2376216d7ff4bab8b393d98fd-post-response-schema
+- name: application_get_response_schema
+  property_count: 1
+  slug: kenna-security-application-get-response-schema
+- name: application_post_response_schema
+  property_count: 1
+  slug: kenna-security-application-post-response-schema
+- name: application_put_response_schema
+  property_count: 1
+  slug: kenna-security-application-put-response-schema
+- name: application_request_body_schema
+  property_count: 1
+  slug: kenna-security-application-request-body-schema
+- name: application_update_request_body_schema
+  property_count: 1
+  slug: kenna-security-application-update-request-body-schema
+- name: applications_findings_mttr_get_response_schema
+  property_count: 3
+  slug: kenna-security-applications-findings-mttr-get-response-schema
+- name: applications_historical_vuln_counts_by_risk_level_schema
+  property_count: 3
+  slug: kenna-security-applications-historical-vuln-counts-by-risk-level-schema
+- name: applications_vuln_mttr_get_response_schema
+  property_count: 3
+  slug: kenna-security-applications-vuln-mttr-get-response-schema
+- name: asset_group_get_response_schema
+  property_count: 20
+  slug: kenna-security-asset-group-get-response-schema
+- name: asset_group_post_response_schema
+  property_count: 13
+  slug: kenna-security-asset-group-post-response-schema
+- name: asset_group_request_body_schema
+  property_count: 3
+  slug: kenna-security-asset-group-request-body-schema
+- name: asset_groups_average_vuln_counts_by_risk_level_schema
+  property_count: 3
+  slug: kenna-security-asset-groups-average-vuln-counts-by-risk-level-schema
+- name: asset_groups_findings_mttr_by_risk_level_get_response_schema
+  property_count: 3
+  slug: kenna-security-asset-groups-findings-mttr-by-risk-level-get-response-schema
+- name: asset_groups_mttr_by_risk_level_schema
+  property_count: 3
+  slug: kenna-security-asset-groups-mttr-by-risk-level-schema
+- name: asset_groups_risk_meter_scores_schema
+  property_count: 3
+  slug: kenna-security-asset-groups-risk-meter-scores-schema
+- name: asset_groups_total_past_due_vulns_by_risk_level_schema
+  property_count: 3
+  slug: kenna-security-asset-groups-total-past-due-vulns-by-risk-level-schema
+- name: asset_groups_vulns_by_due_date_schema
+  property_count: 3
+  slug: kenna-security-asset-groups-vulns-by-due-date-schema
+- name: asset_request_body_schema
+  property_count: 1
+  slug: kenna-security-asset-request-body-schema
+- name: asset_tags_schema
+  property_count: 1
+  slug: kenna-security-asset-tags-schema
+- name: assets_bulk_request_body_schema
+  property_count: 3
+  slug: kenna-security-assets-bulk-request-body-schema
+- name: assets_get_response_schema
+  property_count: 32
+  slug: kenna-security-assets-get-response-schema
+- name: assets_zip_get_response_schema
+  property_count: 2
+  slug: kenna-security-assets-zip-get-response-schema
+- name: connector_request_body_schema
+  property_count: 7
+  slug: kenna-security-connector-request-body-schema
+- name: connector_run_status_schema
+  property_count: 18
+  slug: kenna-security-connector-run-status-schema
+- name: connectors_get_response_schema
+  property_count: 0
+  slug: kenna-security-connectors-get-response-schema
 - name: create_vulnerability_request_body_schema
   property_count: 23
   slug: kenna-security-create-vulnerability-request-body-schema
+- name: custom_permissions_request_body_schema
+  property_count: 1
+  slug: kenna-security-custom-permissions-request-body-schema
+- name: dashboard_group_get_response_schema
+  property_count: 13
+  slug: kenna-security-dashboard-group-get-response-schema
+- name: dashboard_group_post_request_body_schema
+  property_count: 1
+  slug: kenna-security-dashboard-group-post-request-body-schema
+- name: dashboard_group_put_request_body_schema
+  property_count: 1
+  slug: kenna-security-dashboard-group-put-request-body-schema
+- name: dashboard_groups_get_response_schema
+  property_count: 0
+  slug: kenna-security-dashboard-groups-get-response-schema
+- name: dashboard_groups_post_response_schema
+  property_count: 0
+  slug: kenna-security-dashboard-groups-post-response-schema
 - name: exported_finding
   property_count: 19
   slug: kenna-security-export-get-finding-response-schema
@@ -354,6 +462,42 @@ json_schemas:
 - name: export_settings_request_body_schema
   property_count: 52
   slug: kenna-security-export-settings-request-body-schema
+- name: file_request_body_schema
+  property_count: 3
+  slug: kenna-security-file-request-body-schema
+- name: file_upload_response_schema
+  property_count: 3
+  slug: kenna-security-file-upload-response-schema
+- name: finding_get_response_schema
+  property_count: 17
+  slug: kenna-security-finding-get-response-schema
+- name: finding_post_response_schema
+  property_count: 17
+  slug: kenna-security-finding-post-response-schema
+- name: finding_put_request_body_schema
+  property_count: 11
+  slug: kenna-security-finding-put-request-body-schema
+- name: finding_put_response_schema
+  property_count: 17
+  slug: kenna-security-finding-put-response-schema
+- name: finding_request_body_schema
+  property_count: 12
+  slug: kenna-security-finding-request-body-schema
+- name: findings_deleted_delete_response_schema
+  property_count: 0
+  slug: kenna-security-findings-deleted-delete-response-schema
+- name: fix_get_response_schema
+  property_count: 19
+  slug: kenna-security-fix-get-response-schema
+- name: fix_info_schema
+  property_count: 19
+  slug: kenna-security-fix-info-schema
+- name: history_get_response_schema
+  property_count: 0
+  slug: kenna-security-history-get-response-schema
+- name: id_put_response_schema
+  property_count: 0
+  slug: kenna-security-id-put-response-schema
 - name: microsoft_vuln_inferenece_post_response_schema
   property_count: 0
   slug: kenna-security-microsoft-vuln-inferenece-post-response-schema
@@ -363,6 +507,60 @@ json_schemas:
 - name: os_inference_response_schema
   property_count: 6
   slug: kenna-security-os-inference-response-schema
+- name: page_metadata
+  property_count: 1
+  slug: kenna-security-page-metadata
+- name: remediation_score_get_response_schema
+  property_count: 1
+  slug: kenna-security-remediation-score-get-response-schema
+- name: role_get_response_schema
+  property_count: 8
+  slug: kenna-security-role-get-response-schema
+- name: role_put_204_response_schema
+  property_count: 7
+  slug: kenna-security-role-put-204-response-schema
+- name: role_request_body_schema
+  property_count: 1
+  slug: kenna-security-role-request-body-schema
+- name: roles_get_response_schema
+  property_count: 0
+  slug: kenna-security-roles-get-response-schema
+- name: service_now_fix_get_response_schema
+  property_count: 9
+  slug: kenna-security-service-now-fix-get-response-schema
+- name: service_now_vulnerability_get_response_schema
+  property_count: 22
+  slug: kenna-security-service-now-vulnerability-get-response-schema
+- name: show_top_fix_groups_schema
+  property_count: 4
+  slug: kenna-security-show-top-fix-groups-schema
+- name: sla_adherence_get_response_schema
+  property_count: 3
+  slug: kenna-security-sla-adherence-get-response-schema
+- name: stack_get_response_schema
+  property_count: 4
+  slug: kenna-security-stack-get-response-schema
+- name: success_put_response_schema
+  property_count: 1
+  slug: kenna-security-success-put-response-schema
+- name: success_run_get_response_schema
+  property_count: 2
+  slug: kenna-security-success-run-get-response-schema
+- name: tags_get_response_schema
+  property_count: 2
+  slug: kenna-security-tags-get-response-schema
+- name: update_request_body_schema
+  property_count: 1
+  slug: kenna-security-update-request-body-schema
+- name: users_get_response_schema
+  property_count: 11
+  slug: kenna-security-users-get-response-schema
+- name: users_post_request_body_schema
+  property_count: 1
+  slug: kenna-security-users-post-request-body-schema
+- name: users_put_request_body_schema
+  property_count: 1
+  slug: kenna-security-users-put-request-body-schema
 - name: v3_os_inference_response_schema
   property_count: 8
   slug: kenna-security-v3-os-inference-response-schema
@@ -372,6 +570,12 @@ json_schemas:
 - name: vulnerability_definition_with_mitre_attack_schema
   property_count: 49
   slug: kenna-security-vulnerability-definition-with-mitre-attack-schema
+- name: vulnerability_densities_get_response_schema
+  property_count: 3
+  slug: kenna-security-vulnerability-densities-get-response-schema
+- name: vulnerability_get_response_schema
+  property_count: 41
+  slug: kenna-security-vulnerability-get-response-schema
 - name: windows_os_inference_request_body_schema
   property_count: 0
   slug: kenna-security-windows-os-inference-request-body-schema
@@ -385,46 +589,71 @@ modified: '2026-08-19'
 name: Kenna Security
 nav: Providers
 network: true
-overview: 'Kenna Security publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including APPLICATION REPORTING API, APPLICATIONS API, ASSET GROUP REPORTING API, and 26 more. Tagged areas include Company, Cybersecurity, Vulnerability Management, Risk-Based Prioritization, and Threat Intelligence.
+overview: 'Kenna Security publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including APPLICATION REPORTING API, APPLICATIONS API, ASSET GROUP REPORTING API, and 26 more. Tagged areas include Company, Cybersecurity, Vulnerability Management, Risk-Based Prioritization, and Threat Intelligence.
 
 
   The Kenna Security catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kenna Security''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, support, authentication, and 24 more developer resources.'
-random_paper: 18
+  Kenna Security''s developer surface includes documentation, API reference, getting-started guide, changelog, engineering blog, support, authentication, and 26 more developer resources.'
+plans:
+- name: Kenna Security Plans Pricing
+  plan_count: 0
+  slug: kenna-security-plans-pricing
+random_paper: 2
+rate_limits:
+- limit_count: 1
+  name: Kenna Security Rate Limits
+  slug: kenna-security-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 97
   extends:
   - spectral:oas
   name: Kenna Security API Rules
-  rule_count: 14
+  rule_count: 56
   severity_counts:
-    error: 8
+    error: 36
     hint: 0
-    info: 1
-    warn: 5
+    info: 4
+    warn: 16
   slug: kenna-security-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 46.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.22
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 62.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    artifact_dirs: 35
+    catalog_earned: 70.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 2.8
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 69.7
-    developer_ergonomics: 48.8
+    contract_quality: 75.9
+    developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 42.1
+    operational_transparency: 59.5
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -434,14 +663,15 @@ score:
       marker_coverage: 100.0
       total: 28
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -455,7 +685,13 @@ security:
 - kind: domain-security
   name: Kenna Security Domain Security
   slug: kenna-security-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: export-data
+  slug: kenna-security-export-data
+- name: triage-vulnerabilities
+  slug: kenna-security-triage-vulnerabilities
 slug: kenna-security
 tags:
 - Company

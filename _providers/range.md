@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JSON-over-REST API for managing Range Teams, Users, and Check-ins (Updates). API-key (HTTP Basic) or OAuth 2.0 bearer authentication; HTTPS/TLS 1.2+ required.
@@ -169,6 +173,16 @@ common:
   title: ''
   type: TrustCenter
   url: security/range-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/range/privacy/range-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/range-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/range/compliance/range-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/range-compliance.yml
 created: '2026-07-17'
 description: Range is team-communication and collaboration software from Range Labs that centralizes how teams stay in sync. It replaces status meetings with asynchronous daily check-ins, runs meetings with shared agendas and notes, tracks OKRs and goals against daily work, and provides a team directory, connecting to 75+ workplace tools including Slack, Microsoft Teams, Zoom, GitHub, Jira, Asana, and Google Workspace. Range publishes a JSON-over-REST API (base https://api.range.co/v1) for managing Teams, Users, and Check-ins (Updates), authenticated with API keys over HTTP Basic or OAuth 2.0 bearer tokens, plus an official Node.js SDK (range-sdk). It is backed by Bloomberg Beta and Scale Venture Partners.
 image: https://www.range.co/img/apple-icon.png
@@ -180,13 +194,24 @@ network: true
 overview: 'Range is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Team Collaboration, Async Communication, Standups, and Check-in.
 
 
-  Range''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 21 more developer resources.'
-random_paper: 21
+  Range''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 23 more developer resources.'
+random_paper: 5
 score:
   band: thin
-  composite: 38.3
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 33.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.83
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -194,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 38.3
+    operational_transparency: 28.6
+  previous_composite: 36.8
   provenance:
     conformance: derived
     mcp: derived
@@ -210,8 +235,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

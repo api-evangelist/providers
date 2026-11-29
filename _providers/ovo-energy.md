@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -139,6 +143,21 @@ common:
   title: ''
   type: Careers
   url: https://careers.ovo.com/
+- group: commercial
+  href: https://artifacts.apis.io/ovo-energy/terms/ovo-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ovo-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ovo-energy/privacy/ovo-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ovo-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ovo-energy/eligibility/ovo-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ovo-energy-eligibility.yml
 created: '2026-07-27'
 description: 'OVO Energy is a United Kingdom household electricity and gas supplier founded in Bristol in 2009 by Stephen Fitzpatrick, and — after absorbing SSE''s household energy business in January 2020 — the third-largest domestic supplier in Great Britain with roughly four million home energy customers. It sits at the retail end of the GB energy value chain: buying wholesale, holding an Ofgem supply licence, settling through Elexon, reading SMETS2 smart meters over the licensed Smart DCC network, and billing the customer, alongside solar, home battery, heat pump, EV smart-charging (Charge Anytime) and demand-flexibility (Power Move) propositions. Its parent OVO Group also owns Kaluza, an API-first energy intelligence platform licensed to utilities worldwide — the direct British analogue to Octopus Energy''s Kraken — but that platform is a separate brand on a separate domain, and none of its API surface is published under OVO Energy. OVO Energy''s own API posture is closed: no developer
   portal, no API documentation, no machine-readable contract, and no third-party route to a customer''s usage or billing data. developer.ovoenergy.com, developers.ovoenergy.com, docs.ovoenergy.com and data.ovoenergy.com do not resolve; /developers, /api, /docs, /openapi.json and /.well-known/openid-configuration all return 404; api.ovoenergy.com resolves and is live but answers every path with a bare text/plain 404 ("No context-path matches the request URI"). The only consumer data surface found is undocumented and unsupported — smartpaymapi.ovoenergy.com/usage/api/half-hourly returns HTTP 401 JSON to an anonymous caller and serves half-hourly smart-meter consumption only to a signed-in OVO customer session. Britain mandated the metering INFRASTRUCTURE, not a data right: OVO is bound by the Smart Energy Code and the DCC, which is live and implemented, but no consumer data-portability mandate equivalent to Australia''s Consumer Data Right or Ontario''s Green Button applies to it. The Australian
@@ -152,13 +171,24 @@ network: true
 overview: 'OVO Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, United Kingdom, Utilities, Electricity, and Gas.
 
 
-  OVO Energy''s developer surface includes engineering blog, support, signup flow, pricing, and 19 more developer resources.'
-random_paper: 3
+  OVO Energy''s developer surface includes engineering blog, support, signup flow, pricing, and 22 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 18.5
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 13.2
+      score: 20.5
+      weight: 0.15
+    base: 18.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.09
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,12 +196,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -180,7 +210,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 18.5
+  previous_composite: 19.1
   provenance:
     conformance: derived
   regulatory:
@@ -189,8 +219,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -199,11 +229,11 @@ score:
 screenshot: https://apis.io/screenshots/ovo-energy/ovo-energy-2026-08-07T191145.png
 security:
 - kind: domain-security
-  name: Ovo Energy Domain Security
+  name: OVO Energy Domain Security
   slug: ovo-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ovo Energy Vulnerability Disclosure
+  name: OVO Energy Vulnerability Disclosure
   slug: ovo-energy-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: ovo-energy

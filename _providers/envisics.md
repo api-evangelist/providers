@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -199,6 +203,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/envisics/terms/envisics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/envisics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/envisics/privacy/envisics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/envisics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/envisics/eligibility/envisics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/envisics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/envisics/data-license/envisics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/envisics-data-license.yml
 created: '2026-08-12'
 description: 'Envisics is a British deep-technology company headquartered in Milton Keynes, United Kingdom, that pioneers dynamic holography for automotive augmented-reality head-up displays (AR HUD). The work began with Dr Jamieson Christmas'' PhD at Cambridge University in 2004, continued through Two Trees Photonics (founded 2010, acquired by DAQRI in 2015) which built the world''s first laser holographic HUD for Jaguar Land Rover, and was spun out as the independent company Envisics on 1 January 2018. Its Dynamic Holography Platform and next-generation Holographic Waveguide Technology combine proprietary algorithms with simpler, fewer and more robust optics to deliver multi-plane AR imagery at under 10% of the optical power of conventional systems; first-generation technology shipped in over 150,000 Jaguar and Land Rover vehicles and second-generation technology was slated for the Cadillac LYRIQ-V and 2026 Cadillac VISTIQ. Investors included Hyundai Mobis, General Motors Ventures, Stellantis,
   InMotion Ventures (Jaguar Land Rover) and Tarsadia Investments. Envisics is an automotive hardware and optics supplier rather than a software vendor: it publishes no commercial or developer-facing product API, no developer portal, and no SDKs. The only machine-readable interface it exposes is the WordPress REST content API behind its corporate website at envisics.com, captured here for discovery purposes and anonymously readable but read-only. Envisics Ltd. entered administration on 22 April 2026 under the Insolvency Act 1986, with Geoff Rowley and Simon Carvill-Biggs of FRP Advisory Trading Limited appointed as Joint Administrators.'
@@ -211,33 +235,44 @@ network: true
 overview: 'Envisics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Augmented Reality, Holography, and Head-Up Display.
 
 
-  Envisics'' developer surface includes engineering blog, YouTube channel, authentication, code examples, and 27 more developer resources.'
+  Envisics'' developer surface includes engineering blog, YouTube channel, authentication, code examples, and 31 more developer resources.'
 plans:
 - name: Envisics Plans Pricing
   plan_count: 0
   slug: envisics-plans-pricing
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Envisics Rate Limits
   slug: envisics-rate-limits
 score:
   band: emerging
-  composite: 18.7
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 20.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.93
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 7.3
-    developer_ergonomics: 20.8
-    discoverability: 65.2
+    contract_quality: 8.7
+    developer_ergonomics: 25.6
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -247,7 +282,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.6
+  previous_composite: 20.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -263,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

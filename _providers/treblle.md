@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -79,31 +83,79 @@ apis:
   baseurl_source: declared
   description: Retrieve performance metrics, usage statistics, error rates, and geographic distribution data for monitored APIs.
   name: Treblle Analytics API
+  phrasing_intents:
+  - id: getProjectAnalytics
+    intent: Get aggregated analytics for a project
+    question: What is the error rate and average response time for my project?
+  phrasing_ops: 1
   slug: treblle-analytics-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: View auto-discovered endpoints detected by Treblle from live traffic, including documentation and schema data.
   name: Treblle Endpoints API
+  phrasing_intents:
+  - id: listEndpoints
+    intent: List endpoints discovered in a project
+    question: Which endpoints has Treblle auto-discovered from my API traffic?
+  phrasing_ops: 1
   slug: treblle-endpoints-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Run automated API governance checks against OpenAPI specifications, scoring APIs on design, security, and performance dimensions.
   name: Treblle Governance API
+  phrasing_intents:
+  - id: runGovernanceCheck
+    intent: Score an OpenAPI spec against governance rules
+    question: How do I check an OpenAPI spec against Treblle's governance rules?
+  phrasing_ops: 1
   slug: treblle-governance-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Manage project team members and access permissions.
   name: Treblle Members API
+  phrasing_intents:
+  - id: listMembers
+    intent: List members of a project
+    question: Who has access to my project?
+  - id: inviteMember
+    intent: Invite a member to a project
+    question: How do I add a teammate to a project?
+  phrasing_ops: 2
   slug: treblle-members-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Create and manage Treblle API projects. Each project corresponds to a monitored API and generates an API ID and SDK token.
   name: Treblle Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List API projects in the workspace
+    question: Which API projects are monitored in my Treblle workspace?
+  - id: createProject
+    intent: Create an API project
+    question: How do I start monitoring a new API in Treblle?
+  - id: getProject
+    intent: Get an API project's details
+    question: What configuration and monitoring stats does one project have?
+  - id: updateProject
+    intent: Update an API project's configuration
+    question: Can I rename an existing API project or change its environment?
+  - id: deleteProject
+    intent: Delete an API project
+    question: How do I delete a project and its data?
+  phrasing_ops: 5
   slug: treblle-projects-api
 - baseURL: https://app.treblle.com/api/v1
   baseurl_source: declared
   description: Access real-time API request and response logs captured by Treblle SDK instrumentation across all monitored APIs.
   name: Treblle Requests API
+  phrasing_intents:
+  - id: listRequests
+    intent: List API requests captured for a project
+    question: Which requests did my API capture in a date range?
+  - id: getRequest
+    intent: Get a captured API request
+    question: What headers, body and response did one captured request include?
+  phrasing_ops: 2
   slug: treblle-requests-api
 arazzos:
 - description: List workspace projects, select the first one, and retrieve its analytics over a date range.
@@ -386,6 +438,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/treblle-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/treblle/terms/treblle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/treblle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/treblle/privacy/treblle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/treblle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/treblle/eligibility/treblle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/treblle-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/treblle/ai-preferences/treblle-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/treblle-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/treblle/data-license/treblle-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/treblle-data-license.yml
 coverage:
   checked: '2026-10-04'
   detail: Documentation at docs.treblle.com is rendered via Nextra and provides no machine‑readable OpenAPI spec.
@@ -472,13 +549,13 @@ modified: '2026-05-19'
 name: Treblle
 nav: Providers
 network: true
-overview: 'Treblle publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Endpoints API, Governance API, and 12 more. Tagged areas include Analytics, Artificial Intelligence, Developer Experience, Documentation, and Governance.
+overview: 'Treblle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Analytics API, Endpoints API, Governance API, and 12 more. Tagged areas include Analytics, Artificial Intelligence, Developer Experience, Documentation, and Governance.
 
 
   The Treblle catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Treblle''s developer surface includes changelog, authentication, pricing, documentation, getting-started guide, engineering blog, support, and 43 more developer resources.'
+  Treblle''s developer surface includes changelog, authentication, pricing, documentation, getting-started guide, engineering blog, support, and 48 more developer resources.'
 plans:
 - name: Treblle Plans Pricing
   plan_count: 3
@@ -486,7 +563,7 @@ plans:
 - name: Treblle Price Estimates
   plan_count: 0
   slug: treblle-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Treblle Rate Limits
@@ -517,23 +594,40 @@ rules:
   slug: treblle-rules
 score:
   band: exemplar
-  composite: 66.8
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.43
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
-    access_clarity: 96.1
+    access_clarity: 95.7
     contract_governance: 45.5
-    contract_quality: 69.7
+    contract_quality: 77.9
     developer_ergonomics: 60.1
     discoverability: 57.1
-    operational_transparency: 47.4
-  previous_composite: 68.9
+    operational_transparency: 50.0
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -557,9 +651,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -596,5 +690,10 @@ tags:
 - Platform
 - Security
 - Testing
+- API Analytics
+- API Documentation
+- API Governance
+- API Observability
+- API Security
 website: https://www.treblle.com/
 ---

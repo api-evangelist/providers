@@ -12,33 +12,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -108,7 +112,7 @@ apis:
   description: Web sites are a core entity of IIS that determine where and how requests will be handled. The web site API allows consumers to create, read, delete, or update their web sites.
   name: Microsoft Windows Server Websites API
   slug: microsoft-windows-server-websites-api
-artifact_total: 172
+artifact_total: 175
 collections:
 - collection_type: postman
   name: IIS Administration Application Pools API
@@ -132,6 +136,21 @@ collections:
   name: IIS Administration Application Pools Web Sites API
   slug: open-microsoft-windows-server-web-sites-api
 common:
+- group: agent
+  href: https://artifacts.apis.io/microsoft-windows-server/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-windows-server/cli/microsoft-windows-server-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-windows-server-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-windows-server/conventions/microsoft-windows-server-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-windows-server-conventions.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-windows-server/rules/microsoft-windows-server-spectral-rules.yml
   title: ''
@@ -348,6 +367,16 @@ common:
   title: ''
   type: Login
   url: https://account.microsoft.com/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-windows-server/terms/microsoft-windows-server-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-windows-server-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-windows-server/privacy/microsoft-windows-server-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-windows-server-privacy-policy.yml
 created: '2024'
 description: 'Microsoft Windows Server is Microsoft''s server operating system (current release Windows Server 2025, Standard and Datacenter editions). Its programmable surfaces are self-hosted on each server rather than called on a Microsoft host: PowerShell and WMI, Windows Remote Management (WS-Management/SOAP), the IIS Administration REST API (default https://localhost:55539), Active Directory over LDAP, Hyper-V, WSUS, DNS/DHCP management and Windows Admin Center extensibility.'
 examples:
@@ -443,10 +472,10 @@ examples:
   slug: iis-administration-web-site-update-example
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Microsoft Windows Server Finops
-  primary_unit: ''
-  service_category: Operating System / Server
+  primary_unit: subscription
+  service_category: ''
   slug: microsoft-windows-server-finops
   template: false
 image: /assets/icons/microsoft-windows-server.png
@@ -779,13 +808,13 @@ modified: '2026-11-04'
 name: Microsoft Windows Server
 nav: Providers
 network: true
-overview: 'Microsoft Windows Server publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Pools API, Applications API, Websites API, and 15 more. Tagged areas include Data Center, Enterprise, Infrastructure, Microsoft, and Operating System.
+overview: 'Microsoft Windows Server publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Application Pools API, Applications API, Websites API, and 15 more. Tagged areas include Data Center, Enterprise, Infrastructure, Microsoft, and Operating System.
 
 
   The Microsoft Windows Server catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Windows Server''s developer surface includes getting-started guide, authentication, developer portal, documentation, engineering blog, release notes, support, and 41 more developer resources.'
+  Microsoft Windows Server''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, engineering blog, release notes, and 46 more developer resources.'
 plans:
 - name: Microsoft Windows Server Plans Pricing
   plan_count: 3
@@ -833,23 +862,40 @@ rules:
   slug: microsoft-windows-server-spectral-rules
 score:
   band: exemplar
-  composite: 66.7
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.96
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 67.0
+    artifact_dirs: 39
+    catalog_earned: 70.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.0
+    catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.1
+  delta: 1.3
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 61.3
-    developer_ergonomics: 65.5
-    discoverability: 65.0
-    operational_transparency: 55.3
-  previous_composite: 46.6
+    contract_quality: 70.9
+    developer_ergonomics: 74.4
+    discoverability: 78.3
+    operational_transparency: 50.0
+  previous_composite: 69.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -859,15 +905,16 @@ score:
       marker_coverage: 0.0
       total: 3
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -889,6 +936,14 @@ security:
   name: Microsoft Windows Server Trust Center
   slug: microsoft-windows-server-trust-center
   summary_line: GDPR
+skill_count: 3
+skills:
+- name: manage-iis-application-pools
+  slug: microsoft-windows-server-manage-application-pools
+- name: manage-iis-applications
+  slug: microsoft-windows-server-manage-applications
+- name: manage-iis-websites
+  slug: microsoft-windows-server-manage-websites
 slug: microsoft-windows-server
 tags:
 - Data Center

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -103,6 +107,11 @@ common:
   title: ''
   type: GettingStarted
   url: https://alkemata.com/connect-ai-agent-alkemata-mcp/
+- group: other
+  href: https://artifacts.apis.io/alkemata-com/privacy/alkemata-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alkemata-com-privacy-policy.yml
 coverage:
   checked: '2026-11-01'
   detail: All probed spec endpoints returned 404 or no response, and the documented API reference URL also returned 404, indicating no machine‑readable specification is publicly available.
@@ -130,32 +139,49 @@ network: true
 overview: 'Alkemata is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Human-Centred, Technology, Public, and Institutions.
 
 
-  Alkemata''s developer surface includes authentication, getting-started guide, and 11 more developer resources.'
-random_paper: 20
+  Alkemata''s developer surface includes authentication, getting-started guide, and 12 more developer resources.'
+random_paper: 0
 scopes:
-- name: Alkemata Com Scopes
+- name: Alkemata Scopes
   scope_count: 0
   slug: alkemata-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 11.2
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 13.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.29
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 48.3
+    developer_ergonomics: 23.8
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 13.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -164,9 +190,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,11 +200,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Alkemata Com Authentication
+  name: Alkemata Authentication
   slug: alkemata-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Alkemata Com Domain Security
+  name: Alkemata Domain Security
   slug: alkemata-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: alkemata-com

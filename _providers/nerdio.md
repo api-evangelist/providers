@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
-  human_in_the_loop: 2
+  human_in_the_loop: 0
   name: Nerdio Agentic Access
   operation_count: 9
   slug: nerdio-agentic-access
-  summary_line: 9 operations · 4 acting · 2 human-in-the-loop
+  summary_line: 9 operations · 4 acting
 api_count: 1
 apis:
 - description: REST API for Nerdio Manager for Enterprise. The API is disabled by default and is enabled per install from System > Settings > Integrations, which provisions an Entra ID application under the nerdio-n
@@ -241,6 +245,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/nerdio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/nerdio/privacy/nerdio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nerdio-privacy-policy.yml
 created: '2026-08-01'
 description: Nerdio (Nerdio, Inc., founded 2017, Chicago) builds automation and cost-optimization software for Microsoft cloud desktop environments — Azure Virtual Desktop, Windows 365, Intune and Microsoft 365. Its two products are Nerdio Manager for Enterprise (NME), an Azure-hosted management layer that IT departments deploy into their own Azure subscription to provision AVD host pools, manage desktop images, run scripted actions and drive auto-scale, and Nerdio Manager for MSP (NMM), a multi-tenant console managed service providers use to run hundreds of client environments. Both products expose a REST API that customers enable per install (OAuth2 client-credentials against Microsoft Entra ID, with Swagger and a downloadable Postman collection served from the install itself), and Nerdio additionally operates a public, internet-facing Distributor API used by NMM distributors to register, suspend, reactivate and cancel partner installs and to pull usage and invoice data. Nerdio publishes
   a first-party PowerShell module generated from the NME API specification with AutoRest.
@@ -250,13 +259,13 @@ modified: '2026-10-06'
 name: Nerdio
 nav: Providers
 network: true
-overview: 'Nerdio publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, Install API, Invoices API, and 3 more. Tagged areas include Company, Azure Virtual Desktop, Windows 365, Virtual Desktop Infrastructure, and Cloud Desktop Management.
+overview: 'Nerdio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Health API, Install API, Invoices API, and 3 more. Tagged areas include Company, Azure Virtual Desktop, Windows 365, Virtual Desktop Infrastructure, and Cloud Desktop Management.
 
 
   The Nerdio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nerdio''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 28 more developer resources.'
+  Nerdio''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -273,23 +282,40 @@ rules:
   slug: nerdio-rules
 score:
   band: developing
-  composite: 52.7
+  composite: 50.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.19
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 49.7
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 51.7
+    operational_transparency: 33.3
+  previous_composite: 50.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +331,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

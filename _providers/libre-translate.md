@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Libre Translate Agentic Access
+  name: LibreTranslate Agentic Access
   operation_count: 7
   slug: libre-translate-agentic-access
   summary_line: 7 operations · 4 acting
@@ -51,11 +55,36 @@ apis:
   baseurl_source: spec
   description: The misc API from LibreTranslate — 3 operation(s) for misc.
   name: LibreTranslate Misc API
+  phrasing_intents:
+  - id: getHealth
+    intent: Check the translation service health
+    question: Is the LibreTranslate service up and responding?
+  - id: postSuggest
+    intent: Suggest a better translation
+    question: How do I suggest a better translation for a phrase?
+  - id: getFrontendSettings
+    intent: Get the frontend settings
+    question: What frontend settings does the translation interface use?
+  phrasing_ops: 3
   slug: libre-translate-misc-api
 - baseURL: /
   baseurl_source: spec
   description: The translate API from LibreTranslate — 4 operation(s) for translate.
   name: LibreTranslate Translate API
+  phrasing_intents:
+  - id: getLanguages
+    intent: List supported languages
+    question: Which languages can I translate between?
+  - id: postDetect
+    intent: Detect the language of text
+    question: How do I find out which language a piece of text is in?
+  - id: postTranslate
+    intent: Translate text between languages
+    question: How do I translate text from English to French?
+  - id: postTranslateFile
+    intent: Translate an uploaded document file
+    question: How do I translate a whole document file into another language with LibreTranslate?
+  phrasing_ops: 4
   slug: libre-translate-translate-api
 artifact_total: 19
 collections:
@@ -66,6 +95,11 @@ collections:
   name: LibreTranslate misc translate API
   slug: open-libre-translate-translate-api
 common:
+- group: other
+  href: https://artifacts.apis.io/libre-translate/capabilities/libre-translate-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/libre-translate-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/libre-translate/agentic-access/libre-translate-agentic-access.yml
   title: ''
@@ -169,18 +203,18 @@ modified: '2026-08-08'
 name: LibreTranslate
 nav: Providers
 network: true
-overview: 'LibreTranslate publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Misc API and Translate API. Tagged areas include Translation, Machine Translation, Natural Language Processing, Open Source, and Self-Hosted.
+overview: 'LibreTranslate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Misc API and Translate API. Tagged areas include Translation, Machine Translation, Natural Language Processing, Open Source, and Self-Hosted.
 
 
   The LibreTranslate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LibreTranslate''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  LibreTranslate''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 9
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -198,10 +232,27 @@ rules:
     warn: 3
   slug: libre-translate-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 26.2
+  band: emerging
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.32
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
@@ -209,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 40.7
+    contract_quality: 44.8
     developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 26.2
+    operational_transparency: 19.0
+  previous_composite: 25.3
   provenance:
     agentic_access: derived
     contracts:
@@ -228,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -238,7 +289,7 @@ score:
 screenshot: https://apis.io/screenshots/libre-translate/libre-translate-2026-06-20T184504.png
 security:
 - kind: domain-security
-  name: Libre Translate Domain Security
+  name: LibreTranslate Domain Security
   slug: libre-translate-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: libre-translate

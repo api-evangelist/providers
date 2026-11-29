@@ -1,0 +1,215 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 5.8
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Stackrate Agentic Access
+  operation_count: 3
+  slug: stackrate-ai-agentic-access
+  summary_line: 3 operations · 1 acting
+api_count: 1
+apis:
+- description: Read-only access to published Stackrate comparisons.
+  name: Stackrate Public API
+  slug: stackrate-public-api
+artifact_total: 5
+common:
+- group: agent
+  href: https://artifacts.apis.io/stackrate-ai/agentic-access/stackrate-ai-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/stackrate-ai-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/stackrate-ai/rules/stackrate-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/stackrate-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/stackrate-ai/errors/stackrate-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/stackrate-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/stackrate-ai/conformance/stackrate-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/stackrate-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/stackrate-ai/llms/stackrate-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/stackrate-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/stackrate-ai/mcp/stackrate-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/stackrate-ai-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/stackrate-ai/hosts/stackrate-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/stackrate-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/stackrate-ai/vendors/stackrate-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/stackrate-ai-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/stackrate-ai/security/stackrate-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/stackrate-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://stackrate.ai/
+- group: company
+  title: ''
+  type: About
+  url: https://stackrate.ai/about
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://stackrate.ai/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://stackrate.ai/privacy
+- group: other
+  title: ''
+  type: Methodology
+  url: https://stackrate.ai/methodology
+created: '2026-11-25'
+description: Stackrate, Inc. provides a free, AI‑enhanced platform that evaluates finance and procurement software for CFOs. It compares products across categories such as ERP, AP automation, procurement, expense, and more, citing vendor documentation. The service is free for buyers, offers methodology transparency, and includes terms, privacy, and vendor‑terms pages.
+image: https://stackrate.ai/og-image.png
+layout: provider
+mcp_servers:
+- description: Remote MCP server at stackrate.ai.
+  name: Stackrate MCP Server
+  slug: stackrate-ai-mcp-yml
+modified: '2026-11-25'
+name: Stackrate
+nav: Providers
+network: true
+overview: 'Stackrate is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Procurement, Software Comparison, and Artificial Intelligence.
+
+
+  The Stackrate catalog on APIs.io includes 1 Spectral governance ruleset.'
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: Stackrate API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: stackrate-ai-rules
+score:
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 12.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.76
+  coverage:
+    artifact_dirs: 13
+    catalog_earned: 36.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 66.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Stackrate Domain Security
+  slug: stackrate-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: stackrate-ai
+tags:
+- Finance
+- Procurement
+- Software Comparison
+- Artificial Intelligence
+website: https://stackrate.ai/
+---

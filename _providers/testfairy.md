@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for managing TestFairy projects, builds, testers, tester groups, sites, webhooks, permissions, feedback, and audit trails. Authenticated with HTTP Basic (email:api-key) or OIDC bearer tokens.
@@ -206,12 +210,17 @@ common:
   title: ''
   type: DomainSecurity
   url: security/testfairy-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/testfairy/compliance/testfairy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/testfairy-compliance.yml
 created: '2026-07-17'
 description: TestFairy is a mobile app testing and distribution platform, now part of Sauce Labs, that lets teams upload iOS and Android builds, distribute them to beta testers, and record video sessions of testers using the app alongside device logs, crash reports, and CPU/memory/network telemetry for debugging. It exposes a REST API for managing projects, builds, testers, tester groups, sites, webhooks, and audit trails, plus a separate Upload API for pushing APK/AAB/IPA packages and symbol files from CI. Native SDKs (iOS, Android) and cross-platform wrappers (React Native, Flutter, Cordova, Unity, Xamarin, NativeScript) instrument apps, and command-line uploaders integrate with Jenkins, fastlane, Travis, and CircleCI. Authentication is HTTP Basic (email + API key) or OIDC bearer tokens.
 finops:
 - has_sources: true
   method: derived
-  name: Testfairy Finops
+  name: TestFairy Finops
   primary_unit: month, billed annually
   service_category: ''
   slug: testfairy-finops
@@ -228,20 +237,31 @@ overview: 'TestFairy is listed with 1 API on the [APIs.io](https://apis.io/) net
   The TestFairy catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  TestFairy''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 27 more developer resources.'
+  TestFairy''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, pricing, support, and 28 more developer resources.'
 plans:
-- name: Testfairy Plans Pricing
+- name: TestFairy Plans Pricing
   plan_count: 7
   slug: testfairy-plans-pricing
-- name: Testfairy Price Estimates
+- name: TestFairy Price Estimates
   plan_count: 0
   slug: testfairy-price-estimates
-random_paper: 3
+random_paper: 25
 score:
   band: strong
-  composite: 62.2
+  composite: 58.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 56.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.0
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -249,13 +269,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 62.2
+    operational_transparency: 47.6
+  previous_composite: 58.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -268,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -279,15 +299,15 @@ score:
 screenshot: https://apis.io/screenshots/testfairy/testfairy-2026-08-17T082325.png
 security:
 - kind: authentication
-  name: Testfairy Authentication
+  name: TestFairy Authentication
   slug: testfairy-authentication
   summary_line: http/bearer/apiKey · 3 schemes
 - kind: domain-security
-  name: Testfairy Domain Security
+  name: TestFairy Domain Security
   slug: testfairy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Testfairy Trust Center
+  name: TestFairy Trust Center
   slug: testfairy-trust-center
   summary_line: SOC 2 Type II, ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 42001, GDPR, CCPA, CSA, FSQS (EMEA financial services)
 slug: testfairy

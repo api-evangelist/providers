@@ -1,7 +1,7 @@
 ---
 access_model:
   confidence: low
-  gated_conflict: 'x-api-posture: private but 23 published API entries'
+  gated_conflict: 'x-api-posture: private but 38 published API entries'
   label: Unknown
   onboarding: unknown
   pricing: unknown
@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,24 +39,20 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 11
   human_in_the_loop: 0
   name: Kamino Agentic Access
-  operation_count: 85
+  operation_count: 169
   slug: kamino-agentic-access
-  summary_line: 85 operations · 10 acting
+  summary_line: 169 operations · 11 acting
 api_count: 3
 apis:
-- baseURL: https://api.kamino.finance
-  baseurl_source: declared
-  description: The Airdrop API from Kamino — 2 operation(s) for airdrop.
-  name: Kamino Airdrop API
-  slug: kamino-airdrop-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
   description: The Farms API from Kamino — 3 operation(s) for farms.
@@ -76,6 +75,7 @@ apis:
   slug: kamino-kamino-earn-vault-metadata-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: The Kamino Earn Vaults API from Kamino — 8 operation(s) for kamino earn vaults.
   name: Kamino Earn Vaults API
   slug: kamino-kamino-earn-vaults-api
@@ -101,6 +101,7 @@ apis:
   slug: kamino-kamino-lend-deposit-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: The Kamino Lend Markets API from Kamino — 7 operation(s) for kamino lend markets.
   name: Kamino Lend Markets API
   slug: kamino-kamino-lend-markets-api
@@ -126,16 +127,19 @@ apis:
   slug: kamino-kamino-lend-withdraw-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: The Kamino Lend Yield API from Kamino — 7 operation(s) for kamino lend yield.
   name: Kamino Lend Yield API
   slug: kamino-kamino-lend-yield-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lookup Tables API from Kamino — 5 operation(s) for lookup tables.
   name: Kamino Lookup Tables API
   slug: kamino-lookup-tables-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 4
   description: The Other API from Kamino — 4 operation(s) for other.
   name: Kamino Other API
   slug: kamino-other-api
@@ -146,21 +150,25 @@ apis:
   slug: kamino-portfolio-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 2
   description: The Private Credit API from Kamino — 2 operation(s) for private credit.
   name: Kamino Private Credit API
   slug: kamino-private-credit-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 2
   description: The Season Rewards API from Kamino — 5 operation(s) for season rewards.
   name: Kamino Season Rewards API
   slug: kamino-season-rewards-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 3
   description: The Staking Yields API from Kamino — 3 operation(s) for staking yields.
   name: Kamino Staking Yields API
   slug: kamino-staking-yields-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: The Yields API from Kamino — 2 operation(s) for yields.
   name: Kamino Yields API
   slug: kamino-yields-api
@@ -186,16 +194,19 @@ apis:
   slug: kamino-leaderboard-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 0
   description: The Limo API from Kamino — 8 operation(s) for limo.
   name: Kamino Limo API
   slug: kamino-limo-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 0
   description: The Points API from Kamino — 4 operation(s) for points.
   name: Kamino Points API
   slug: kamino-points-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 1
   description: The Prices API from Kamino — 2 operation(s) for prices.
   name: Kamino Prices API
   slug: kamino-prices-api
@@ -211,11 +222,13 @@ apis:
   slug: kamino-simulator-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 2
   description: The Staking API from Kamino — 7 operation(s) for staking.
   name: Kamino Staking API
   slug: kamino-staking-api
 - baseURL: https://api.kamino.finance
   baseurl_source: declared
+  conformant_ops: 0
   description: The Strategies API from Kamino — 25 operation(s) for strategies.
   name: Kamino Strategies API
   slug: kamino-strategies-api
@@ -239,6 +252,12 @@ apis:
   description: The Whirlpools API from Kamino — 3 operation(s) for whirlpools.
   name: Kamino Whirlpools API
   slug: kamino-whirlpools-api
+- baseURL: https://api.kamino.finance
+  baseurl_source: declared
+  conformant_ops: 0
+  description: The Airdrop API from Kamino — 4 operation(s) for airdrop.
+  name: Kamino Airdrop API
+  slug: kamino-airdrop-api
 artifact_total: 70
 collections:
 - collection_type: open
@@ -311,6 +330,11 @@ collections:
   name: Kamino Public Airdrop Yields API
   slug: open-kamino-yields-api
 common:
+- group: other
+  href: https://artifacts.apis.io/kamino/capabilities/kamino-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kamino-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/kamino/overlays/kamino-public-overlay.yaml
   title: ''
@@ -451,6 +475,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/kamino/terms/kamino-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kamino-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kamino/eligibility/kamino-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kamino-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kamino/data-license/kamino-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kamino-data-license.yml
 created: '2026-07-17'
 description: Kamino Finance is a Solana DeFi protocol for lending and borrowing (Kamino Lend / klend), automated concentrated-liquidity and yield vaults (Kamino Earn / kvault), leveraged 'Multiply' strategies, limit orders, token swaps, and the Scope price-oracle aggregator. The Kamino Public API exposes language-agnostic HTTPS/JSON endpoints for reading real-time and historical protocol data, user positions, rewards, portfolio values, oracle prices and staking yields, plus a Transactions API that builds UNSIGNED Solana transactions for deposit, borrow, repay, withdraw and vault operations that clients sign with their own wallet. First-party TypeScript SDKs are published under the @kamino-finance npm org.
 image: https://raw.githubusercontent.com/api-evangelist/kamino/refs/heads/main/apis.yml
@@ -459,13 +498,13 @@ modified: '2026-09-16'
 name: Kamino
 nav: Providers
 network: true
-overview: 'Kamino publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airdrop API, Farms API, Earn Deposit API, and 35 more. Tagged areas include Company, Web3, DeFi, Solana, and Lending.
+overview: 'Kamino publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Farms API, Earn Deposit API, Earn User API, and 35 more. Tagged areas include Company, Web3, DeFi, Solana, and Lending.
 
 
   The Kamino catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kamino''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 23 more developer resources.'
+  Kamino''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, authentication, sandbox, and 27 more developer resources.'
 random_paper: 15
 rules:
 - authorship: generated
@@ -482,23 +521,46 @@ rules:
   slug: kamino-rules
 score:
   band: developing
-  composite: 41.6
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.16
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 45.9
+    contract_quality: 50.1
     developer_ergonomics: 78.0
     discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 42.4
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -515,8 +577,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

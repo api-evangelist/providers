@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 19.0
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://staging-messenger.haptikapi.com
@@ -74,7 +78,7 @@ apis:
   description: The User API from Haptik — 2 operation(s) for user.
   name: Haptik User API
   slug: haptik-user-api
-artifact_total: 18
+artifact_total: 19
 asyncapis:
 - description: ''
   name: Haptik Webhooks
@@ -176,6 +180,26 @@ common:
   title: ''
   type: Website
   url: https://www.haptik.ai
+- group: commercial
+  href: https://artifacts.apis.io/haptik/terms/haptik-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/haptik-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/haptik/privacy/haptik-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/haptik-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/haptik/eligibility/haptik-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/haptik-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/haptik/data-license/haptik-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/haptik-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Documentation is public but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL files were found on the provider's hosts.
@@ -202,6 +226,9 @@ json_schemas:
 - name: PostV10UserRequest
   property_count: 6
   slug: haptik-post-v10-user-request
+- name: PostV10V10IdRequest
+  property_count: 4
+  slug: haptik-post-v10-v10-id-request
 - name: PutV10UserRequest2
   property_count: 6
   slug: haptik-put-v10-user-request2
@@ -221,7 +248,7 @@ overview: 'Haptik is listed with 7 APIs on the [APIs.io](https://apis.io/) netwo
   The Haptik catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Haptik''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, and 16 more developer resources.'
+  Haptik''s developer surface includes changelog, support, engineering blog, getting-started guide, documentation, and 20 more developer resources.'
 random_paper: 17
 rules:
 - authorship: generated
@@ -238,23 +265,40 @@ rules:
   slug: haptik-rules
 score:
   band: thin
-  composite: 29.1
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 35.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.1
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 58.8
     catalog_earned_first_party: 0.0
     catalog_gap: 56.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 33.3
-    developer_ergonomics: 14.3
+    contract_quality: 34.5
+    developer_ergonomics: 28.6
     discoverability: 58.9
-    operational_transparency: 15.8
-  previous_composite: 36.7
+    operational_transparency: 21.4
+  previous_composite: 37.1
   provenance:
     conformance: first-party
     contracts:
@@ -272,10 +316,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

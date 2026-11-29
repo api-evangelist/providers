@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -105,10 +109,21 @@ press:
 - date: ''
   title: Manufacturer - 🔥Fueling Growth is almost here! Join Paul ...
   url: https://m.facebook.com/ManufacturerandBusinessAssociation/photos/fueling-growth-is-almost-herejoin-paul-rankin-of-united-refining-company-and-ste/1148620823948063/
-random_paper: 8
+random_paper: 10
 score:
   band: minimal
-  composite: 9.0
+  composite: 8.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 10.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.74
   coverage:
     artifact_dirs: 9
     catalog_earned: 39.5
@@ -120,7 +135,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
@@ -129,15 +144,16 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 9.0
+  previous_composite: 8.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,7 +162,7 @@ score:
 screenshot: https://apis.io/screenshots/united-refining/united-refining-2026-06-20T200045.png
 security:
 - kind: domain-security
-  name: United Refining Domain Security
+  name: United Refining Company Domain Security
   slug: united-refining-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: united-refining

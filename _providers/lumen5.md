@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 47.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -50,9 +54,40 @@ api_count: 1
 apis:
 - description: The Video Creation API from Lumen5 — 13 operation(s) for video creation.
   name: Lumen5 Video Creation API
+  phrasing_intents:
+  - id: v1_video_creation_blueprints_list
+    intent: List video creation blueprints
+    question: What video templates can I use to turn my content into videos?
+  - id: v1_video_creation_brand_kits_list
+    intent: List brand kits
+    question: Which brand kits are available for video creation?
+  - id: v1_video_creation_projects_list
+    intent: List video creation projects
+    question: Which video projects can I put videos into?
+  - id: v1_video_creation_recipes_list
+    intent: List video recipes
+    question: What kinds of video can I request?
+  - id: v1_video_creation_requests_list
+    intent: List video creation requests
+    question: Which video creation requests have I made?
+  - id: v1_video_creation_requests_create
+    intent: Create a video creation request
+    question: How do I turn my content into a video?
+  - id: v1_video_creation_requests_retrieve
+    intent: Get a video creation request
+    question: What's the status of a video request I made?
+  - id: v1_video_creation_resolve_create
+    intent: Validate a video request without creating it
+    question: Can I check what a video request would store before I send it?
+  phrasing_ops: 15
   slug: lumen5-video-creation-api
 artifact_total: 6
 common:
+- group: other
+  href: https://artifacts.apis.io/lumen5/capabilities/lumen5-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lumen5-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/lumen5/agentic-access/lumen5-agentic-access.yml
   title: ''
@@ -173,6 +208,31 @@ common:
   title: ''
   type: Website
   url: https://lumen5.com/
+- group: commercial
+  href: https://artifacts.apis.io/lumen5/terms/lumen5-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lumen5-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lumen5/privacy/lumen5-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lumen5-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lumen5/eligibility/lumen5-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lumen5-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lumen5/ai-preferences/lumen5-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lumen5-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lumen5/data-license/lumen5-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lumen5-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Lumen5 developer pages load content via JavaScript, preventing machine-readable discovery.
@@ -200,8 +260,8 @@ overview: 'Lumen5 publishes 1 API contract indexed on the [APIs.io](https://apis
   The Lumen5 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lumen5''s developer surface includes support, pricing, documentation, authentication, and 22 more developer resources.'
-random_paper: 22
+  Lumen5''s developer surface includes support, pricing, documentation, authentication, and 28 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -216,24 +276,41 @@ rules:
     warn: 0
   slug: lumen5-rules
 score:
-  band: thin
-  composite: 29.8
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.89
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 28
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 46.8
     contract_governance: 19.7
-    contract_quality: 46.1
-    developer_ergonomics: 31.0
-    discoverability: 39.3
-    operational_transparency: 10.5
-  previous_composite: 38.5
+    contract_quality: 51.7
+    developer_ergonomics: 42.9
+    discoverability: 46.4
+    operational_transparency: 19.0
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -248,10 +325,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

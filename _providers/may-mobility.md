@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A WebSocket streaming API that delivers live May Mobility vehicle data in two modes. Telemetry mode streams JSON messages for a comma-separated list of per-vehicle topics (GPS, POSE, DRIVE_STATUS, RUN
@@ -198,6 +202,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/may-mobility-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/may-mobility/terms/may-mobility-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/may-mobility-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/may-mobility/privacy/may-mobility-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/may-mobility-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/may-mobility/eligibility/may-mobility-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/may-mobility-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/may-mobility/ai-preferences/may-mobility-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/may-mobility-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/may-mobility/data-license/may-mobility-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/may-mobility-data-license.yml
 created: '2026-08-01'
 description: May Mobility is an American autonomous vehicle technology company headquartered in Ann Arbor, Michigan, founded in 2017 by Edwin Olson, Alisyn Malek and Steve Vozar. It develops and operates self-driving shuttle, microtransit and robotaxi services in partnership with cities, transit agencies, commercial sites and ride-hail networks including Uber and Lyft, using a proprietary Multi-Policy Decision Making (MPDM) autonomy stack. For fleet partners May Mobility publishes a Fleet API at docs.maymobility.com consisting of a Realtime API (WebSocket streaming of vehicle telemetry topics and exterior camera video, the latter as serialized protobuf) and a Batch REST API that returns historical telemetry, LiDAR ROSBAG exports, vehicle shift timings and last-active status. Access is provisioned per account by the Fleet API team and authenticated with AWS Cognito OAuth 2.0 client-credentials tokens. May Mobility also operates its own autonomous system (AS398351) with a public NOC documentation
   site, peering policy, responsible-disclosure program and internal PKI.
@@ -213,8 +242,8 @@ overview: 'May Mobility is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The May Mobility catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  May Mobility''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 24 more developer resources.'
-random_paper: 21
+  May Mobility''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 29 more developer resources.'
+random_paper: 23
 scopes:
 - name: May Mobility Scopes
   scope_count: 0
@@ -222,9 +251,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 48.1
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 44.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.49
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -232,12 +272,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -245,7 +285,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 48.1
+  previous_composite: 49.5
   provenance:
     conformance: derived
   regulatory:
@@ -254,8 +294,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

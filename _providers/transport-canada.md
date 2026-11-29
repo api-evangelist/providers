@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Transport Canada's only first-party public REST API. Returns safety-related recall records for vehicles, tires and child restraints recorded by the Defect Investigations and Recalls Division. The serv
@@ -176,6 +180,16 @@ common:
   title: ''
   type: Documentation
   url: https://open.canada.ca/en/access-our-application-programming-interface-api
+- group: commercial
+  href: https://artifacts.apis.io/transport-canada/terms/transport-canada-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/transport-canada-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/transport-canada/data-license/transport-canada-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/transport-canada-data-license.yml
 created: '2026-07-28'
 description: 'Transport Canada (Transports Canada) is the federal department that regulates aviation, marine, rail and road transportation in Canada under the Aeronautics Act and the Canadian Aviation Regulations. In travel it is the safety-and-security regulator rather than a participant in distribution — it certifies air operators, registers aircraft on the Canadian Civil Aircraft Register, licenses pilots and drone operators, runs the Civil Aviation Daily Occurrence Reporting System (CADORS) and the Air Cargo Security program, and publishes the Canadian airports layer. It sits entirely outside the GDS/NDC distribution chain; airline economic licensing, all-in fare advertising and the Air Passenger Protection Regulations belong to the separate Canadian Transportation Agency. Its API posture is thin but genuinely open — no developer portal exists at tc.canada.ca, developer./developers./docs. subdomains do not resolve, and no OpenAPI is published anywhere. What does exist is real and ungated:
   a self-describing JSON/XML Vehicle Recalls Database API at data.tc.gc.ca, an ArcGIS REST and OGC WMS service for Canadian airports with air navigation services, and bulk CSV/XML extracts of CADORS, the Air Cargo Security members list and the vessel registers, all indexed through the Treasury-Board-operated open.canada.ca CKAN Action API under the Open Government Licence – Canada. No key, no account, no accreditation, no contract.'
@@ -188,13 +202,24 @@ network: true
 overview: 'Transport Canada is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Canada, Aviation, Regulator, and Government.
 
 
-  Transport Canada''s developer surface includes authentication, documentation, support, product news, and 24 more developer resources.'
-random_paper: 18
+  Transport Canada''s developer surface includes authentication, documentation, support, product news, and 26 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 21.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.19
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -202,12 +227,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 4.5
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 33.3
-    discoverability: 72.3
-    operational_transparency: 2.6
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -215,7 +240,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 22.0
+  previous_composite: 22.2
   provenance:
     conformance: derived
   regulatory:
@@ -223,9 +248,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

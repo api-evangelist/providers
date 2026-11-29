@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The publisher ingest API for the Gist Content Network. Publisher partners push articles to ProRata in real time (POST /ingest/article) or in bulk for archived content (POST /ingest/multiple_articles),
@@ -80,7 +84,7 @@ apis:
   description: The Threads API from ProRata.ai — 2 operation(s) for threads.
   name: ProRata.ai Threads API
   slug: prorataai-threads-api
-artifact_total: 17
+artifact_total: 18
 common:
 - group: other
   href: https://artifacts.apis.io/prorataai/overlays/prorataai-openapi-overlay.yaml
@@ -212,8 +216,41 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/prorataai/terms/prorataai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prorataai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prorataai/privacy/prorataai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prorataai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prorataai/eligibility/prorataai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prorataai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prorataai/ai-preferences/prorataai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prorataai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prorataai/data-license/prorataai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prorataai-data-license.yml
 created: '2026-08-26'
 description: ProRata.ai is an AI attribution, search and advertising company founded in 2024 by Idealab founder Bill Gross. It operates the Gist family of products — Gist Answers (an embeddable, publisher-hosted AI answer widget), Gist Content Network (a licensed publisher content corpus with revenue share), Gist Ads (advertising placed inside AI answer surfaces) and Gist GEO (generative-engine-optimization visibility tracking). Its developer surface is the Gist Developer Hub at platform.gist.ai, which publishes a public OpenAPI 3.0 contract — the "Prorata API Service" — covering chat, streaming completions, citations and attributions, threads, recommended and related questions, document summarization, publisher lookup and service health, served from https://api.gist.ai behind a Bearer API key issued at the Publisher Group level.
+finops:
+- has_sources: true
+  method: derived
+  name: ProRata.ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: prorataai-finops
+  template: true
 image: https://prorata.ai/wp-content/uploads/2026/01/prorata-OGshare-OS-1.webp
 layout: provider
 mcp_servers:
@@ -224,21 +261,21 @@ modified: '2026-08-26'
 name: ProRata.ai
 nav: Providers
 network: true
-overview: 'ProRata.ai publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Health API, Publishers API, and 5 more. Tagged areas include Artificial Intelligence, Search, Content, Publishing, and Advertising.
+overview: 'ProRata.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Chat API, Health API, Publishers API, and 5 more. Tagged areas include Artificial Intelligence, Search, Content, Publishing, and Advertising.
 
 
   The ProRata.ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ProRata.ai''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, sandbox, and 21 more developer resources.'
+  ProRata.ai''s developer surface includes documentation, getting-started guide, support, engineering blog, signup flow, authentication, sandbox, and 26 more developer resources.'
 plans:
-- name: Prorataai Plans Pricing
+- name: ProRata.ai Plans Pricing
   plan_count: 0
   slug: prorataai-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Prorataai Rate Limits
+  name: ProRata.ai Rate Limits
   slug: prorataai-rate-limits
 rules:
 - authorship: generated
@@ -255,23 +292,40 @@ rules:
   slug: prorataai-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 45.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.61
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 45.6
+    contract_quality: 49.6
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 40.2
+    operational_transparency: 23.8
+  previous_composite: 45.6
   provenance:
     conformance: first-party
     contracts:
@@ -286,9 +340,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -296,11 +350,11 @@ score:
 screenshot: https://apis.io/screenshots/prorataai/prorataai-2026-09-02T152208.png
 security:
 - kind: authentication
-  name: Prorataai Authentication
+  name: ProRata.ai Authentication
   slug: prorataai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Prorataai Domain Security
+  name: ProRata.ai Domain Security
   slug: prorataai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

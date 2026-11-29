@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 18.7
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://api.kite.trade
@@ -74,7 +78,7 @@ apis:
   description: The User API from Zerodha — 2 operation(s) for user.
   name: Zerodha User API
   slug: zerodha-user-api
-artifact_total: 16
+artifact_total: 18
 common:
 - group: design
   href: https://artifacts.apis.io/zerodha/rules/zerodha-rules.yml
@@ -188,6 +192,31 @@ common:
   title: ''
   type: SignUp
   url: https://developers.kite.trade/signup
+- group: commercial
+  href: https://artifacts.apis.io/zerodha/terms/zerodha-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zerodha-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zerodha/privacy/zerodha-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zerodha-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zerodha/eligibility/zerodha-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zerodha-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zerodha/ai-preferences/zerodha-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zerodha-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zerodha/data-license/zerodha-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zerodha-data-license.yml
 created: '2026-10-13'
 description: Zerodha is India’s leading retail stock‑broking platform offering a suite of developer‑focused APIs called Kite Connect. The APIs provide REST endpoints and WebSocket streams for order execution, portfolio management, market data, mutual funds, margins, and more. Built for traders, platforms and fintechs, they enable automation of trading strategies and integration with third‑party services, backed by extensive SDKs and documentation.
 image: https://zerodha.com/static/images/kite-trade/kite-connect-og.png
@@ -198,6 +227,12 @@ json_schemas:
 - name: PostAlertsRequest
   property_count: 9
   slug: zerodha-post-alerts-request
+- name: PostGttTriggersRequest
+  property_count: 3
+  slug: zerodha-post-gtt-triggers-request
+- name: PostGttTriggersResponse
+  property_count: 2
+  slug: zerodha-post-gtt-triggers-response
 - name: PostOrdersVarietyRequest
   property_count: 17
   slug: zerodha-post-orders-variety-request
@@ -226,8 +261,8 @@ overview: 'Zerodha is listed with 7 APIs on the [APIs.io](https://apis.io/) netw
   The Zerodha catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zerodha''s developer surface includes pricing, changelog, documentation, API reference, getting-started guide, support, signup flow, and 18 more developer resources.'
-random_paper: 5
+  Zerodha''s developer surface includes pricing, changelog, documentation, API reference, getting-started guide, support, signup flow, and 23 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -242,24 +277,41 @@ rules:
     warn: 0
   slug: zerodha-rules
 score:
-  band: emerging
-  composite: 25.6
+  band: thin
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.38
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 19.7
-    contract_quality: 28.2
-    developer_ergonomics: 28.6
-    discoverability: 63.4
-    operational_transparency: 10.5
-  previous_composite: 36.4
+    contract_quality: 32.2
+    developer_ergonomics: 50.0
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 38.4
   provenance:
     conformance: derived
     contracts:
@@ -273,10 +325,10 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

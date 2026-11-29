@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 92
   human_in_the_loop: 6
-  name: Passivelogic Agentic Access
+  name: PassiveLogic Agentic Access
   operation_count: 197
   slug: passivelogic-agentic-access
   summary_line: 197 operations · 92 acting · 6 human-in-the-loop
@@ -327,6 +331,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/passivelogic/terms/passivelogic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/passivelogic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/passivelogic/eligibility/passivelogic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/passivelogic-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/passivelogic/data-license/passivelogic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/passivelogic-data-license.yml
 created: '2026-08-04'
 description: PassiveLogic builds a physics-based autonomy platform for buildings and industrial systems — the Hive, Hive Mini and Cell edge controllers, the Sense wireless sensor line, and the Autonomy Suite design/operate applications (Blueprint, Creator, Lens, Live, Portfolio, Qortex). Its software core is Quantum, an open physics-based digital twin ontology and data model for autonomous systems, developed with the U.S. Department of Energy and the Quantum Alliance consortium. The Quantum API is exposed as a GraphQL query and subscription surface over the digital twin graph, sat behind a documented HTTP REST API covering authentication, API-key issuance, organizations, auth groups, images, bindings, device registration, CSV property-history export and QuantumSync WebSocket data sync. Authentication is handled by an external Keycloak identity provider (OpenID Connect) with JWT, XSRF-protected session tokens and long-lived PL API keys.
 image: https://framerusercontent.com/assets/L5gk3b8Fq6q5IinWJOFtKMlivU.png
@@ -335,14 +354,14 @@ modified: '2026-09-16'
 name: PassiveLogic
 nav: Providers
 network: true
-overview: 'PassiveLogic publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, App API, Auth Groups API, and 16 more. Tagged areas include Company, Digital Twin, Building Automation, HVAC, and Smart Buildings.
+overview: 'PassiveLogic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Account API, App API, Auth Groups API, and 16 more. Tagged areas include Company, Digital Twin, Building Automation, HVAC, and Smart Buildings.
 
 
   The PassiveLogic catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  PassiveLogic''s developer surface includes documentation, API reference, support, engineering blog, signup flow, changelog, sandbox, and 20 more developer resources.'
-random_paper: 17
+  PassiveLogic''s developer surface includes documentation, API reference, support, engineering blog, signup flow, changelog, sandbox, and 23 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -357,29 +376,46 @@ rules:
     warn: 5
   slug: passivelogic-rules
 scopes:
-- name: Passivelogic Scopes
+- name: PassiveLogic Scopes
   scope_count: 13
   slug: passivelogic-scopes
   summary_line: 13 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: developing
-  composite: 42.6
+  composite: 44.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 41.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.0
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 52.8
+    contract_quality: 58.1
     developer_ergonomics: 44.6
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 38.5
+    operational_transparency: 26.2
+  previous_composite: 44.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,9 +430,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -404,11 +440,11 @@ score:
 screenshot: https://apis.io/screenshots/passivelogic/passivelogic-2026-08-07T191536.png
 security:
 - kind: authentication
-  name: Passivelogic Authentication
+  name: PassiveLogic Authentication
   slug: passivelogic-authentication
   summary_line: apiKey/http/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Passivelogic Domain Security
+  name: PassiveLogic Domain Security
   slug: passivelogic-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

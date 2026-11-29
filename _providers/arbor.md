@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.joinarbor.com/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/arbor/terms/arbor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arbor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arbor/privacy/arbor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arbor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arbor/eligibility/arbor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arbor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arbor/ai-preferences/arbor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arbor-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arbor/data-license/arbor-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arbor-data-license.yml
 created: '2026-07-17'
 description: Arbor is a consumer energy savings service operating in deregulated electricity markets across 13 states in the U.S. Northeast, Midwest, and Texas. The Arbor app analyzes a household's current electricity supply rate, matches the customer with vetted alternative suppliers, and automatically switches them to a lower-cost plan when one becomes available, all without changing the utility provider, interrupting service, or charging the customer. Arbor earns revenue through referral fees from energy suppliers rather than from consumers. Founded in 2022 by Andrew Meyer (previously co-founder of Swell Energy), Arbor is backed by First Round Capital, Obvious Ventures, Spring Tide Capital, and Blisce. Arbor is a consumer-facing application and does not currently publish a public API, developer portal, or technical documentation.
 image: https://cdn.prod.website-files.com/639048f907672b4a8ce23e82/67d03e2b5b1a3d6fa24a3c06_Arbor-Favicon.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Arbor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Electricity, Utilities, and Sustainability.
 
 
-  Arbor''s developer surface includes signup flow, engineering blog, support, and 5 more developer resources.'
-random_paper: 6
+  Arbor''s developer surface includes signup flow, engineering blog, support, and 10 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 12.8
+  composite: 14.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 15.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.49
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.8
+  previous_composite: 14.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

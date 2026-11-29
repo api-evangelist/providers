@@ -1,16 +1,12 @@
 ---
 access_model:
-  confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Self-serve signup
-  onboarding: self-serve
+  confidence: medium
+  label: Partner onboarding · Treasury API Banking (sandbox + OAuth2)
+  onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - authentication
-  - security
+  - developer-portal
   trial: false
   try_now: false
 agent_readiness:
@@ -23,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Move Money Transfer is First Horizon's RESTful payments-initiation API for Treasury Management clients, used to originate and manage funds transfers programmatically from an ERP, accounting, or treasu
@@ -200,10 +200,21 @@ overview: 'First Horizon is listed with 5 APIs on the [APIs.io](https://apis.io/
 
 
   First Horizon''s developer surface includes documentation, authentication, and 29 more developer resources.'
-random_paper: 6
+random_paper: 22
 score:
   band: emerging
-  composite: 11.6
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    base: 13.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.29
   coverage:
     artifact_dirs: 8
     catalog_earned: 35.0
@@ -217,8 +228,8 @@ score:
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 15.5
-    discoverability: 70.5
-    operational_transparency: 2.6
+    discoverability: 71.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -226,7 +237,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.6
+  previous_composite: 11.3
   provenance:
     conformance: first-party
   regulatory:
@@ -234,9 +245,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

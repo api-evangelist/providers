@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Netstock provides inventory management and planning tools, but no machine‑readable API contract was found.
@@ -117,6 +121,11 @@ common:
   title: ''
   type: Website
   url: https://netstock.com/
+- group: other
+  href: https://artifacts.apis.io/netstock/privacy/netstock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netstock-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: Documentation pages are HTML only and no OpenAPI/AsyncAPI/GraphQL spec could be located.
@@ -136,12 +145,12 @@ network: true
 overview: 'Netstock is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Supply Chain Planning, Inventory, Demand Planning, Artificial Intelligence, and ERP Integration.
 
 
-  Netstock''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 10 more developer resources.'
+  Netstock''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 11 more developer resources.'
 plans:
 - name: Netstock Plans Pricing
   plan_count: 1
   slug: netstock-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Netstock Rate Limits
@@ -153,23 +162,34 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 20.0
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 23.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.37
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
-    discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 25.2
+    developer_ergonomics: 28.6
+    discoverability: 66.1
+    operational_transparency: 9.5
+  previous_composite: 25.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -178,10 +198,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

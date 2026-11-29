@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.3
-  scored_at: '2026-11-06'
+  score: 60.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Postonce Agentic Access
+  name: PostOnce Agentic Access
   operation_count: 22
   slug: postonce-agentic-access
   summary_line: 22 operations · 14 acting
@@ -77,8 +81,13 @@ apis:
   description: The Workflows API from PostOnce — 2 operation(s) for workflows.
   name: PostOnce Workflows API
   slug: postonce-workflows-api
-artifact_total: 21
+artifact_total: 24
 common:
+- group: agent
+  href: https://artifacts.apis.io/postonce/mcp/postonce-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/postonce-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/postonce/agentic-access/postonce-agentic-access.yml
   title: ''
@@ -233,6 +242,26 @@ common:
   title: ''
   type: Pricing
   url: https://postonce.to/pricing
+- group: commercial
+  href: https://artifacts.apis.io/postonce/terms/postonce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postonce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postonce/privacy/postonce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postonce-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/postonce/ai-preferences/postonce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postonce-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postonce/data-license/postonce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postonce-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -251,7 +280,7 @@ description: PostOnce is a cross‑posting platform that lets creators and busin
 finops:
 - has_sources: true
   method: derived
-  name: Postonce Finops
+  name: PostOnce Finops
   primary_unit: seat
   service_category: ''
   slug: postonce-finops
@@ -264,9 +293,18 @@ json_schemas:
 - name: ConnectAccountResponse
   property_count: 1
   slug: postonce-connect-account-response
+- name: DraftMediaInput
+  property_count: 9
+  slug: postonce-draft-media-input
+- name: Draft
+  property_count: 10
+  slug: postonce-draft
 - name: MediaInput
   property_count: 7
   slug: postonce-media-input
+- name: Media
+  property_count: 3
+  slug: postonce-media
 - name: PostTargetInput
   property_count: 3
   slug: postonce-post-target-input
@@ -286,24 +324,24 @@ modified: '2026-10-14'
 name: PostOnce
 nav: Providers
 network: true
-overview: 'PostOnce publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Drafts API, Media API, and 3 more. Tagged areas include Company, Social Media, Automation, and Marketing.
+overview: 'PostOnce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Drafts API, Media API, and 3 more. Tagged areas include Company, Social Media, Automation, and Marketing.
 
 
   The PostOnce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  PostOnce''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  PostOnce''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Postonce Plans Pricing
+- name: PostOnce Plans Pricing
   plan_count: 6
   slug: postonce-plans-pricing
-- name: Postonce Price Estimates
+- name: PostOnce Price Estimates
   plan_count: 0
   slug: postonce-price-estimates
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Postonce Rate Limits
+  name: PostOnce Rate Limits
   slug: postonce-rate-limits
 rules:
 - authorship: generated
@@ -319,24 +357,41 @@ rules:
     warn: 4
   slug: postonce-rules
 score:
-  band: developing
-  composite: 52.3
+  band: strong
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 58.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.49
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 80.8
     catalog_earned_first_party: 20.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 67.7
-    developer_ergonomics: 29.8
-    discoverability: 64.3
-    operational_transparency: 39.5
-  previous_composite: 61.0
+    contract_quality: 75.7
+    developer_ergonomics: 47.6
+    discoverability: 66.7
+    operational_transparency: 38.1
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,27 +400,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/postonce/postonce-2026-11-03T141425.png
 security:
 - kind: authentication
-  name: Postonce Authentication
+  name: PostOnce Authentication
   slug: postonce-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Postonce Domain Security
+  name: PostOnce Domain Security
   slug: postonce-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: postonce

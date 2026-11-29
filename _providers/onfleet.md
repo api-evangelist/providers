@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.3
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
@@ -53,46 +57,220 @@ apis:
   baseurl_source: declared
   description: Create, list, fetch, update, clone, force-complete, and delete pickup/dropoff tasks. Tasks are the atomic unit of work in Onfleet — each has a destination, recipient, completion window, optional depen
   name: Onfleet Tasks API
+  phrasing_intents:
+  - id: createTask
+    intent: Create a pickup or dropoff task
+    question: How do I create a delivery task with a destination and recipient?
+  - id: createTaskBatch
+    intent: Create up to 100 tasks in one request
+    question: Can I create many tasks in a single request?
+  - id: listTasks
+    intent: List tasks
+    question: Which tasks were created between two dates?
+  - id: getTask
+    intent: Get a task
+    question: What is the status of a specific task?
+  - id: updateTask
+    intent: Update a task
+    question: Can I change the completion window of an existing task?
+  - id: deleteTask
+    intent: Delete a task
+    question: Can I remove a task I no longer need?
+  - id: getTaskByShortId
+    intent: Get a task by its short ID
+    question: Can I find a task using its short ID?
+  - id: cloneTask
+    intent: Clone a task
+    question: Can I duplicate a task to create a similar one?
+  phrasing_ops: 10
   slug: onfleet-tasks-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Manage drivers — create, list, update, delete, fetch a worker's assigned tasks, and pull a delivery manifest for compliance reporting. Workers are bound to teams, have vehicle metadata (CAR/MOTORCYCLE
   name: Onfleet Workers API
+  phrasing_intents:
+  - id: listWorkers
+    intent: List delivery workers
+    question: Which delivery workers are on duty right now?
+  - id: createWorker
+    intent: Add a delivery worker
+    question: How do I add a new delivery driver to Onfleet?
+  - id: getWorker
+    intent: Get a delivery worker
+    question: What phone number and team is a specific worker on?
+  - id: updateWorker
+    intent: Update a delivery worker
+    question: How do I change a worker's phone number or team?
+  - id: deleteWorker
+    intent: Delete a delivery worker
+    question: How do I remove a worker who left the company?
+  - id: listWorkerAssignedTasks
+    intent: List tasks assigned to a worker
+    question: Which tasks are assigned to a specific worker?
+  - id: getDeliveryManifest
+    intent: Get a worker's delivery route
+    question: What deliveries are on a worker's route today?
+  phrasing_ops: 7
   slug: onfleet-workers-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Create and manage route plans — ordered sequences of tasks assigned to a worker for a time window — and kick off asynchronous route optimization jobs (task-based, vehicle-based, or auto-dispatch). Opt
   name: Onfleet Route Plans API
+  phrasing_intents:
+  - id: listRoutePlans
+    intent: List route plans for a time window
+    question: How do I get the route plans for a team's drivers between two dates?
+  - id: createRoutePlan
+    intent: Create a route plan
+    question: How do I create a route plan for a worker?
+  - id: getRoutePlan
+    intent: Get a route plan
+    question: What tasks are in a given route plan?
+  - id: updateRoutePlan
+    intent: Update a route plan
+    question: How do I change the start time of an existing route plan?
+  - id: deleteRoutePlan
+    intent: Delete a route plan
+    question: How do I delete a route plan?
+  - id: addTasksToRoutePlan
+    intent: Add tasks to a route plan
+    question: How do I add tasks to an existing route plan?
+  phrasing_ops: 6
   slug: onfleet-route-plans-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Orders represent a pickup-dropoff task pair shared between a courier organization and its clients on the Onfleet Connect network. Clients can quote, create, update, clone, cancel, or reject orders; co
   name: Onfleet Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a task order
+    question: How do I create a new delivery order with a pickup and dropoff?
+  - id: getOrder
+    intent: Get a task order
+    question: What pickup and dropoff tasks does an order have?
+  - id: updateOrder
+    intent: Update a task order
+    question: Can I change the price or currency of an existing order?
+  - id: cancelOrder
+    intent: Cancel a task order
+    question: How do I cancel an order that hasn't been assigned yet?
+  - id: rejectOrder
+    intent: Reject an order
+    question: How do I reject an order and give a reason?
+  - id: cloneOrders
+    intent: Clone several task orders
+    question: Can I duplicate a batch of orders at once?
+  - id: quoteOrder
+    intent: Get a quote for a task order
+    question: How much would a delivery cost for a pickup and dropoff?
+  phrasing_ops: 7
   slug: onfleet-orders-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Look up your own organization and connected delegatee organizations on Onfleet Connect, manage administrators (Super and Standard, optionally read-only), create and list teams, and trigger Team Auto-D
   name: Onfleet Organizations & Teams API
+  phrasing_intents:
+  - id: getOwnOrganization
+    intent: Get my organization's details
+    question: What are the details of my own organization?
+  - id: getDelegateeOrganization
+    intent: Get a delegatee organization's details
+    question: How do I look up the details of a delegatee organization?
+  - id: listAdmins
+    intent: List administrators
+    question: Who are the administrators of my organization?
+  - id: createAdmin
+    intent: Add an administrator
+    question: How do I add a new admin user?
+  - id: listTeams
+    intent: List teams
+    question: Which teams exist in my organization?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new delivery team?
+  - id: teamAutoDispatch
+    intent: Auto-dispatch a team's open tasks
+    question: How do I trigger auto-dispatch for a team?
+  phrasing_ops: 7
   slug: onfleet-organizations-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Create and look up end customers (recipients) by ID, name, or E.164 phone number. Recipients carry SMS notification preferences and metadata, and can be reused across tasks.
   name: Onfleet Recipients API
+  phrasing_intents:
+  - id: createRecipient
+    intent: Add a recipient
+    question: How do I add a new recipient for deliveries?
+  - id: getRecipient
+    intent: Get a recipient
+    question: What phone and notes does a recipient have?
+  - id: updateRecipient
+    intent: Update a recipient
+    question: How do I change a recipient's phone number?
+  - id: getRecipientByName
+    intent: Find a recipient by name
+    question: Which recipient has a given name?
+  - id: getRecipientByPhone
+    intent: Find a recipient by phone number
+    question: Which recipient has a given phone number?
+  phrasing_ops: 5
   slug: onfleet-recipients-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Manage geocoded physical addresses used as task pickup/dropoff locations. Accepts a parsed address structure or a single `unparsed` field; coordinates are returned as GeoJSON [longitude, latitude].
   name: Onfleet Destinations API
+  phrasing_intents:
+  - id: createDestination
+    intent: Create a destination
+    question: How do I save a delivery address so I can reuse it across tasks?
+  - id: getDestination
+    intent: Get a destination
+    question: What address and location does a saved destination have?
+  phrasing_ops: 2
   slug: onfleet-destinations-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: Register HTTPS callbacks against 27 trigger types covering task lifecycle, worker duty/CRUD, route plan state changes, SMS recipient events, and async job completions (auto-dispatch, task batch create
   name: Onfleet Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are currently configured for my Onfleet account?
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I get Onfleet to send delivery status updates to my server?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from firing?
+  - id: getWebhookSecret
+    intent: Get the webhook signing secret
+    question: Where do I find the secret used to verify webhook signatures?
+  phrasing_ops: 5
   slug: onfleet-webhooks-api
 - baseURL: https://onfleet.com/api/v2
   baseurl_source: declared
   description: The Route Optimization API from Onfleet — 5 operation(s) for route optimization.
   name: Onfleet Route Optimization API
+  phrasing_intents:
+  - id: initializeOptimization
+    intent: Start a scheduled route optimization job
+    question: How do I start a route optimization job for a team or set of workers?
+  - id: startOptimization
+    intent: Start an optimization job
+    question: How do I kick off an optimization job that's already been initialized?
+  - id: getOptimizationStatus
+    intent: Check an optimization job's status
+    question: Has my route optimization job finished yet?
+  - id: applyOptimization
+    intent: Apply an optimization's results
+    question: How do I turn an optimized route plan into actual tasks?
+  - id: abortOptimization
+    intent: Abort an optimization job
+    question: How do I stop an optimization job that's still running?
+  phrasing_ops: 5
   slug: onfleet-route-optimization-api
 arazzos:
 - description: Create a task and explicitly assign it to a worker's container, then verify.
@@ -425,6 +603,36 @@ common:
   title: ''
   type: Rules
   url: rules/onfleet-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/onfleet/terms/onfleet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/onfleet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/onfleet/privacy/onfleet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onfleet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onfleet/compliance/onfleet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onfleet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/onfleet/eligibility/onfleet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/onfleet-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/onfleet/ai-preferences/onfleet-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/onfleet-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/onfleet/data-license/onfleet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/onfleet-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Onfleet is an AI-powered last-mile delivery management platform that orchestrates fleet operations, dispatch, route optimization, and customer experience across internal and outsourced delivery fleets. The platform powers 400M+ deliveries for brands including Eaze, Total Wine & More, Pizza Hut, Kroger, and Urbanstems across industries from prepared meals and grocery to cannabis, pharmacy, and furniture. Onfleet exposes a comprehensive REST API v2.7 for tasks, workers, route plans, route optimization, orders, recipients, destinations, organizations/teams, and webhooks — backed by official SDKs in Python, Node.js, PHP, Java, and Go, plus the 150+ courier Onfleet Connect network.
 examples:
@@ -513,7 +721,7 @@ overview: 'Onfleet is listed with 9 APIs on the [APIs.io](https://apis.io/) netw
   The Onfleet catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Onfleet''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, signup flow, and 45 more developer resources.'
+  Onfleet''s developer surface includes authentication, developer portal, documentation, getting-started guide, changelog, engineering blog, signup flow, and 51 more developer resources.'
 plans:
 - name: Onfleet Plans Pricing
   plan_count: 4
@@ -521,7 +729,7 @@ plans:
 - name: Onfleet Price Estimates
   plan_count: 0
   slug: onfleet-price-estimates
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Onfleet Rate Limits
@@ -563,29 +771,46 @@ rules:
     warn: 5
   slug: onfleet-rules
 score:
-  band: strong
-  composite: 65.3
+  band: exemplar
+  composite: 67.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 80.4
     catalog_earned_first_party: 12.0
     catalog_gap: 34.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.2
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 85.1
     contract_governance: 27.3
-    contract_quality: 70.4
+    contract_quality: 75.2
     developer_ergonomics: 67.9
-    discoverability: 73.3
-    operational_transparency: 44.7
+    discoverability: 80.0
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 62.1
+  previous_composite: 67.6
   provenance:
     agentic_access: derived
     contracts:
@@ -600,8 +825,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

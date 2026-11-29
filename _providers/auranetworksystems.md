@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API reference for AURA Network Systems aviation communications services.
@@ -103,6 +107,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://auranetworksystems.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/auranetworksystems/terms/auranetworksystems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/auranetworksystems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/auranetworksystems/privacy/auranetworksystems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auranetworksystems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/auranetworksystems/eligibility/auranetworksystems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/auranetworksystems-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/auranetworksystems/ai-preferences/auranetworksystems-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/auranetworksystems-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/auranetworksystems/data-license/auranetworksystems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/auranetworksystems-data-license.yml
 coverage:
   checked: 2026-09-26
   detail: Provider website lists API reference but no machine‑readable OpenAPI/AsyncAPI/GraphQL spec was found.
@@ -122,27 +151,38 @@ network: true
 overview: 'Auranetworksystems is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Aviation, Communications, Infrastructure, Unmanned, and BVLOS.
 
 
-  Auranetworksystems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 9 more developer resources.'
-random_paper: 3
+  Auranetworksystems'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 14 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 11.0
+  composite: 19.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 20.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.66
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 58.0
-    operational_transparency: 2.6
-  previous_composite: 17.7
+    developer_ergonomics: 35.7
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 19.7
   provenance:
     mcp: unknown
   regulatory:
@@ -150,10 +190,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

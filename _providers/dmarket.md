@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.dmarket.com
@@ -183,6 +187,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://dmarket.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/dmarket/terms/dmarket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dmarket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dmarket/privacy/dmarket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dmarket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dmarket/eligibility/dmarket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dmarket-eligibility.yml
 created: '2026-07-17'
 description: 'DMarket is a marketplace for trading in-game items and skins across titles like CS2 (CS:GO), Dota 2, Team Fortress 2, and Rust. It offers a public JSON-based Trading API that lets developers programmatically manage their DMarket inventory: read account balance, sync and deposit items from linked game inventories, create and manage sell offers, place standing buy orders (targets), buy and withdraw assets, read aggregated market prices, and pull sales history. Requests authenticate with a public API key plus a per-request Ed25519 signature. DMarket was surfaced as a portfolio company of Pantera Capital. Sector: crypto / gaming.'
 image: https://dmarket.com/apple-touch-icon.png
@@ -191,14 +210,14 @@ modified: '2026-10-06'
 name: DMarket
 nav: Providers
 network: true
-overview: 'DMarket publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Aggregator API, Buy items API, and 3 more. Tagged areas include Company, Cryptocurrency, Gaming, Marketplace, and Trading.
+overview: 'DMarket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Aggregator API, Buy items API, and 3 more. Tagged areas include Company, Cryptocurrency, Gaming, Marketplace, and Trading.
 
 
   The DMarket catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DMarket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 14 more developer resources.'
-random_paper: 0
+  DMarket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -214,9 +233,26 @@ rules:
   slug: dmarket-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.45
+      facet: regulatory
+      mean: 20.6
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.01
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -224,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 48.0
+    contract_quality: 52.8
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 37.0
+    operational_transparency: 4.8
+  previous_composite: 39.0
   provenance:
     conformance: derived
     contracts:
@@ -245,9 +281,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -255,11 +291,11 @@ score:
 screenshot: https://apis.io/screenshots/dmarket/dmarket-2026-07-25T212204.png
 security:
 - kind: authentication
-  name: Dmarket Authentication
+  name: DMarket Authentication
   slug: dmarket-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Dmarket Domain Security
+  name: DMarket Domain Security
   slug: dmarket-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

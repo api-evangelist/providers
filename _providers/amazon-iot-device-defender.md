@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 131
+- acting_count: 130
   human_in_the_loop: 2
-  name: Amazon Iot Device Defender Agentic Access
+  name: Amazon IoT Device Defender Agentic Access
   operation_count: 238
   slug: amazon-iot-device-defender-agentic-access
-  summary_line: 238 operations · 131 acting · 2 human-in-the-loop
+  summary_line: 238 operations · 130 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://iot.amazonaws.com
@@ -378,7 +383,7 @@ apis:
   description: The V2 Logging Options API from Amazon IoT Device Defender — 1 operation(s) for v2 logging options.
   name: Amazon IoT Device Defender V2 Logging Options API
   slug: amazon-iot-device-defender-v2-logging-options-api
-artifact_total: 822
+artifact_total: 1000
 collections:
 - collection_type: postman
   name: AWS IoT Accept Certificate Transfer API
@@ -795,6 +800,107 @@ collections:
   name: AWS IoT Accept Certificate Transfer Violations API
   slug: open-amazon-iot-device-defender-violations-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/rules/amazon-iot-device-defender-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-device-defender-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/rules/amazon-iot-device-defender-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-device-defender-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/rules/amazon-iot-device-defender-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-iot-device-defender-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/vocabulary/amazon-iot-device-defender-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-iot-device-defender-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/data-model/amazon-iot-device-defender-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-iot-device-defender-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-device-defender/cli/amazon-iot-device-defender-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-iot-device-defender-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/conventions/amazon-iot-device-defender-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-iot-device-defender-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/lifecycle/amazon-iot-device-defender-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-iot-device-defender-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/errors/amazon-iot-device-defender-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-iot-device-defender-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-iot-device-defender/conformance/amazon-iot-device-defender-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-iot-device-defender-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-device-defender/llms/amazon-iot-device-defender-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-iot-device-defender-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-iot-device-defender/well-known/amazon-iot-device-defender-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-iot-device-defender-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-iot-device-defender/well-known/amazon-iot-device-defender-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-iot-device-defender-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-device-defender/hosts/amazon-iot-device-defender-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-iot-device-defender-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-device-defender/vendors/amazon-iot-device-defender-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-iot-device-defender-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-device-defender/packages/amazon-iot-device-defender-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-iot-device-defender-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-iot-device-defender/packages/amazon-iot-device-defender-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-iot-device-defender-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-iot-device-defender/rate-limits/amazon-iot-device-defender-rate-limits.yml
   title: ''
@@ -915,6 +1021,21 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-iot-device-defender-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-iot-device-defender/terms/amazon-iot-device-defender-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-iot-device-defender-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-device-defender/privacy/amazon-iot-device-defender-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-iot-device-defender-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-iot-device-defender/eligibility/amazon-iot-device-defender-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-iot-device-defender-eligibility.yml
 created: '2026-03-16'
 description: AWS IoT Device Defender is a security service that lets you continuously audit your IoT configurations to detect deviations from security best practices. It also lets you detect abnormal device behavior through ML-based anomaly detection and take actions to mitigate security risks.
 examples:
@@ -1521,7 +1642,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Iot Device Defender Finops
+  name: Amazon IoT Device Defender Finops
   primary_unit: 100k metric datapoints
   service_category: ''
   slug: amazon-iot-device-defender-finops
@@ -1535,6 +1656,537 @@ integrations:
 - description: Publishes IoT security findings to Security Hub.
   name: AWS Security Hub
 json_schemas:
+- name: ActionList
+  property_count: 0
+  slug: amazon-iot-device-defender-action-list
+- name: Action
+  property_count: 23
+  slug: amazon-iot-device-defender-action
+- name: AddThingsToThingGroupParams
+  property_count: 2
+  slug: amazon-iot-device-defender-add-things-to-thing-group-params
+- name: AggregationTypeName
+  property_count: 0
+  slug: amazon-iot-device-defender-aggregation-type-name
+- name: AggregationTypeValues
+  property_count: 0
+  slug: amazon-iot-device-defender-aggregation-type-values
+- name: AlertTarget
+  property_count: 2
+  slug: amazon-iot-device-defender-alert-target
+- name: AssociateTargetsWithJobResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-associate-targets-with-job-response
+- name: AttributePayload
+  property_count: 2
+  slug: amazon-iot-device-defender-attribute-payload
+- name: AuditNotificationTarget
+  property_count: 3
+  slug: amazon-iot-device-defender-audit-notification-target
+- name: AuthInfo
+  property_count: 2
+  slug: amazon-iot-device-defender-auth-info
+- name: AwsIotSqlVersion
+  property_count: 0
+  slug: amazon-iot-device-defender-aws-iot-sql-version
+- name: BehaviorName
+  property_count: 0
+  slug: amazon-iot-device-defender-behavior-name
+- name: Behavior
+  property_count: 5
+  slug: amazon-iot-device-defender-behavior
+- name: CancelJobResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-cancel-job-response
+- name: ClearDefaultAuthorizerResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-clear-default-authorizer-response
+- name: Configuration
+  property_count: 1
+  slug: amazon-iot-device-defender-configuration
+- name: ConfirmTopicRuleDestinationResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-confirm-topic-rule-destination-response
+- name: CreateAuthorizerResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-create-authorizer-response
+- name: CreateBillingGroupResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-billing-group-response
+- name: CreateCertificateFromCsrResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-certificate-from-csr-response
+- name: CreateCustomMetricResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-create-custom-metric-response
+- name: CreateDimensionResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-create-dimension-response
+- name: CreateDynamicThingGroupResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-create-dynamic-thing-group-response
+- name: CreateFleetMetricResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-create-fleet-metric-response
+- name: CreateJobResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-job-response
+- name: CreateJobTemplateResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-create-job-template-response
+- name: CreateKeysAndCertificateResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-create-keys-and-certificate-response
+- name: CreatePolicyResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-create-policy-response
+- name: CreatePolicyVersionResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-create-policy-version-response
+- name: CreateProvisioningClaimResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-create-provisioning-claim-response
+- name: CreateProvisioningTemplateResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-provisioning-template-response
+- name: CreateProvisioningTemplateVersionResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-create-provisioning-template-version-response
+- name: CreateRoleAliasResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-create-role-alias-response
+- name: CreateStreamResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-create-stream-response
+- name: CreateThingGroupResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-thing-group-response
+- name: CreateThingResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-thing-response
+- name: CreateThingTypeResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-create-thing-type-response
+- name: CreateTopicRuleDestinationResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-create-topic-rule-destination-response
+- name: DeleteCACertificateResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-delete-cacertificate-response
+- name: DeleteCustomMetricResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-delete-custom-metric-response
+- name: DeleteDynamicThingGroupResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-delete-dynamic-thing-group-response
+- name: DeleteRoleAliasResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-delete-role-alias-response
+- name: DeleteThingTypeResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-delete-thing-type-response
+- name: DeleteTopicRuleDestinationResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-delete-topic-rule-destination-response
+- name: DeprecateThingTypeResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-deprecate-thing-type-response
+- name: DescribeAccountAuditConfigurationResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-describe-account-audit-configuration-response
+- name: DescribeAuditMitigationActionsTaskResponse
+  property_count: 7
+  slug: amazon-iot-device-defender-describe-audit-mitigation-actions-task-response
+- name: DescribeAuditSuppressionResponse
+  property_count: 5
+  slug: amazon-iot-device-defender-describe-audit-suppression-response
+- name: DescribeAuditTaskResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-describe-audit-task-response
+- name: DescribeAuthorizerResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-authorizer-response
+- name: DescribeBillingGroupResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-describe-billing-group-response
+- name: DescribeCACertificateResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-describe-cacertificate-response
+- name: DescribeCertificateResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-certificate-response
+- name: DescribeCustomMetricResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-describe-custom-metric-response
+- name: DescribeDefaultAuthorizerResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-default-authorizer-response
+- name: DescribeDetectMitigationActionsTaskResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-detect-mitigation-actions-task-response
+- name: DescribeDimensionResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-describe-dimension-response
+- name: DescribeDomainConfigurationResponse
+  property_count: 9
+  slug: amazon-iot-device-defender-describe-domain-configuration-response
+- name: DescribeEndpointResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-endpoint-response
+- name: DescribeEventConfigurationsResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-describe-event-configurations-response
+- name: DescribeFleetMetricResponse
+  property_count: 13
+  slug: amazon-iot-device-defender-describe-fleet-metric-response
+- name: DescribeIndexResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-describe-index-response
+- name: DescribeJobTemplateResponse
+  property_count: 12
+  slug: amazon-iot-device-defender-describe-job-template-response
+- name: DescribeManagedJobTemplateResponse
+  property_count: 7
+  slug: amazon-iot-device-defender-describe-managed-job-template-response
+- name: DescribeMitigationActionResponse
+  property_count: 8
+  slug: amazon-iot-device-defender-describe-mitigation-action-response
+- name: DescribeProvisioningTemplateResponse
+  property_count: 11
+  slug: amazon-iot-device-defender-describe-provisioning-template-response
+- name: DescribeProvisioningTemplateVersionResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-describe-provisioning-template-version-response
+- name: DescribeRoleAliasResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-role-alias-response
+- name: DescribeScheduledAuditResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-describe-scheduled-audit-response
+- name: DescribeSecurityProfileResponse
+  property_count: 10
+  slug: amazon-iot-device-defender-describe-security-profile-response
+- name: DescribeStreamResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-describe-stream-response
+- name: DescribeThingGroupResponse
+  property_count: 10
+  slug: amazon-iot-device-defender-describe-thing-group-response
+- name: DescribeThingRegistrationTaskResponse
+  property_count: 12
+  slug: amazon-iot-device-defender-describe-thing-registration-task-response
+- name: DescribeThingResponse
+  property_count: 8
+  slug: amazon-iot-device-defender-describe-thing-response
+- name: DescribeThingTypeResponse
+  property_count: 5
+  slug: amazon-iot-device-defender-describe-thing-type-response
+- name: DeviceDefenderIndexingMode
+  property_count: 0
+  slug: amazon-iot-device-defender-device-defender-indexing-mode
+- name: DimensionStringValue
+  property_count: 0
+  slug: amazon-iot-device-defender-dimension-string-value
+- name: EnableIoTLoggingParams
+  property_count: 2
+  slug: amazon-iot-device-defender-enable-io-tlogging-params
+- name: ExponentialRolloutRate
+  property_count: 3
+  slug: amazon-iot-device-defender-exponential-rollout-rate
+- name: Fields
+  property_count: 0
+  slug: amazon-iot-device-defender-fields
+- name: GetBehaviorModelTrainingSummariesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-get-behavior-model-training-summaries-response
+- name: GetBucketsAggregationResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-get-buckets-aggregation-response
+- name: GetEffectivePoliciesResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-get-effective-policies-response
+- name: GetIndexingConfigurationResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-get-indexing-configuration-response
+- name: GetPolicyResponse
+  property_count: 7
+  slug: amazon-iot-device-defender-get-policy-response
+- name: GetPolicyVersionResponse
+  property_count: 8
+  slug: amazon-iot-device-defender-get-policy-version-response
+- name: GetRegistrationCodeResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-get-registration-code-response
+- name: GetStatisticsResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-get-statistics-response
+- name: GetTopicRuleDestinationResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-get-topic-rule-destination-response
+- name: GetTopicRuleResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-get-topic-rule-response
+- name: HttpHeaders
+  property_count: 0
+  slug: amazon-iot-device-defender-http-headers
+- name: HttpUrlDestinationConfiguration
+  property_count: 1
+  slug: amazon-iot-device-defender-http-url-destination-configuration
+- name: IndexingFilter
+  property_count: 1
+  slug: amazon-iot-device-defender-indexing-filter
+- name: IsDisabled
+  property_count: 0
+  slug: amazon-iot-device-defender-is-disabled
+- name: ListActiveViolationsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-active-violations-response
+- name: ListAttachedPoliciesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-attached-policies-response
+- name: ListAuthorizersResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-authorizers-response
+- name: ListBillingGroupsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-billing-groups-response
+- name: ListCACertificatesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-cacertificates-response
+- name: ListCertificatesByCAResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-certificates-by-caresponse
+- name: ListCertificatesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-certificates-response
+- name: ListCustomMetricsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-custom-metrics-response
+- name: ListDetectMitigationActionsExecutionsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-detect-mitigation-actions-executions-response
+- name: ListDetectMitigationActionsTasksResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-detect-mitigation-actions-tasks-response
+- name: ListDimensionsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-dimensions-response
+- name: ListFleetMetricsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-fleet-metrics-response
+- name: ListIndicesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-indices-response
+- name: ListJobExecutionsForJobResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-job-executions-for-job-response
+- name: ListJobExecutionsForThingResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-job-executions-for-thing-response
+- name: ListJobTemplatesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-job-templates-response
+- name: ListManagedJobTemplatesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-managed-job-templates-response
+- name: ListMetricValuesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-metric-values-response
+- name: ListOutgoingCertificatesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-outgoing-certificates-response
+- name: ListPoliciesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-policies-response
+- name: ListPolicyPrincipalsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-policy-principals-response
+- name: ListPrincipalPoliciesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-principal-policies-response
+- name: ListPrincipalThingsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-principal-things-response
+- name: ListRoleAliasesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-role-aliases-response
+- name: ListSecurityProfilesForTargetResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-security-profiles-for-target-response
+- name: ListSecurityProfilesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-security-profiles-response
+- name: ListStreamsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-streams-response
+- name: ListTagsForResourceResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-tags-for-resource-response
+- name: ListTargetsForPolicyResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-targets-for-policy-response
+- name: ListThingGroupsForThingResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-thing-groups-for-thing-response
+- name: ListThingGroupsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-thing-groups-response
+- name: ListThingPrincipalsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-thing-principals-response
+- name: ListThingRegistrationTaskReportsResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-list-thing-registration-task-reports-response
+- name: ListThingRegistrationTasksResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-thing-registration-tasks-response
+- name: ListThingTypesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-thing-types-response
+- name: ListThingsInBillingGroupResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-things-in-billing-group-response
+- name: ListThingsInThingGroupResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-things-in-thing-group-response
+- name: ListThingsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-things-response
+- name: ListTopicRuleDestinationsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-topic-rule-destinations-response
+- name: ListTopicRulesResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-topic-rules-response
+- name: ListViolationEventsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-list-violation-events-response
+- name: MaintenanceWindow
+  property_count: 2
+  slug: amazon-iot-device-defender-maintenance-window
+- name: MetricToRetain
+  property_count: 2
+  slug: amazon-iot-device-defender-metric-to-retain
+- name: PolicyName
+  property_count: 0
+  slug: amazon-iot-device-defender-policy-name
+- name: PublishFindingToSnsParams
+  property_count: 1
+  slug: amazon-iot-device-defender-publish-finding-to-sns-params
+- name: PutVerificationStateOnViolationResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-put-verification-state-on-violation-response
+- name: RegisterCACertificateResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-register-cacertificate-response
+- name: RegisterCertificateResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-register-certificate-response
+- name: RegisterCertificateWithoutCAResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-register-certificate-without-caresponse
+- name: SearchIndexResponse
+  property_count: 3
+  slug: amazon-iot-device-defender-search-index-response
+- name: SetDefaultAuthorizerResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-set-default-authorizer-response
+- name: StartDetectMitigationActionsTaskResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-start-detect-mitigation-actions-task-response
+- name: StartThingRegistrationTaskResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-start-thing-registration-task-response
+- name: StopThingRegistrationTaskResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-stop-thing-registration-task-response
+- name: StreamFile
+  property_count: 2
+  slug: amazon-iot-device-defender-stream-file
+- name: TagKey
+  property_count: 0
+  slug: amazon-iot-device-defender-tag-key
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-tag-resource-response
+- name: Tag
+  property_count: 2
+  slug: amazon-iot-device-defender-tag
+- name: TargetViolationIdsForDetectMitigationActions
+  property_count: 0
+  slug: amazon-iot-device-defender-target-violation-ids-for-detect-mitigation-actions
+- name: TemplateBody
+  property_count: 0
+  slug: amazon-iot-device-defender-template-body
+- name: TemplateName
+  property_count: 0
+  slug: amazon-iot-device-defender-template-name
+- name: TermsAggregation
+  property_count: 1
+  slug: amazon-iot-device-defender-terms-aggregation
+- name: TestAuthorizationResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-test-authorization-response
+- name: TestInvokeAuthorizerResponse
+  property_count: 5
+  slug: amazon-iot-device-defender-test-invoke-authorizer-response
+- name: ThingConnectivityIndexingMode
+  property_count: 0
+  slug: amazon-iot-device-defender-thing-connectivity-indexing-mode
+- name: ThingGroupDescription
+  property_count: 0
+  slug: amazon-iot-device-defender-thing-group-description
+- name: ThingIndexingMode
+  property_count: 0
+  slug: amazon-iot-device-defender-thing-indexing-mode
+- name: TransferCertificateResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-transfer-certificate-response
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-untag-resource-response
+- name: UpdateAuthorizerResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-update-authorizer-response
+- name: UpdateBillingGroupResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-update-billing-group-response
+- name: UpdateCACertificateParams
+  property_count: 1
+  slug: amazon-iot-device-defender-update-cacertificate-params
+- name: UpdateCustomMetricResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-update-custom-metric-response
+- name: UpdateDeviceCertificateParams
+  property_count: 1
+  slug: amazon-iot-device-defender-update-device-certificate-params
+- name: UpdateDimensionResponse
+  property_count: 6
+  slug: amazon-iot-device-defender-update-dimension-response
+- name: UpdateDomainConfigurationResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-update-domain-configuration-response
+- name: UpdateDynamicThingGroupResponse
+  property_count: 1
+  slug: amazon-iot-device-defender-update-dynamic-thing-group-response
+- name: UpdateEventConfigurationsResponse
+  property_count: 0
+  slug: amazon-iot-device-defender-update-event-configurations-response
+- name: UpdateRoleAliasResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-update-role-alias-response
+- name: UpdateSecurityProfileResponse
+  property_count: 10
+  slug: amazon-iot-device-defender-update-security-profile-response
+- name: UpdateStreamResponse
+  property_count: 4
+  slug: amazon-iot-device-defender-update-stream-response
+- name: ValidateSecurityProfileBehaviorsResponse
+  property_count: 2
+  slug: amazon-iot-device-defender-validate-security-profile-behaviors-response
+- name: VpcDestinationConfiguration
+  property_count: 4
+  slug: amazon-iot-device-defender-vpc-destination-configuration
 - name: AbortCriteriaList
   property_count: 0
   slug: iot-device-defender-abort-criteria-list
@@ -2746,21 +3398,21 @@ modified: '2026-05-19'
 name: Amazon IoT Device Defender
 nav: Providers
 network: true
-overview: 'Amazon IoT Device Defender publishes 66 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accept Certificate Transfer API, Active Violations API, Attached Policies API, and 63 more. Tagged areas include Amazon Web Services, Compliance, IoT, Security, and Vulnerability Management.
+overview: 'Amazon IoT Device Defender publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 66 APIs, including Accept Certificate Transfer API, Active Violations API, Attached Policies API, and 63 more. Tagged areas include Amazon Web Services, Compliance, IoT, Security, and Vulnerability Management.
 
 
-  The Amazon IoT Device Defender catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon IoT Device Defender catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon IoT Device Defender''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 20 more developer resources.'
+  Amazon IoT Device Defender''s developer surface includes CLI, getting-started guide, pricing, authentication, developer portal, documentation, support, and 44 more developer resources.'
 plans:
-- name: Amazon Iot Device Defender Plans Pricing
+- name: Amazon IoT Device Defender Plans Pricing
   plan_count: 4
   slug: amazon-iot-device-defender-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
-- limit_count: 5
-  name: Amazon Iot Device Defender Rate Limits
+- limit_count: 75
+  name: Amazon IoT Device Defender Rate Limits
   slug: amazon-iot-device-defender-rate-limits
 rules:
 - authorship: generated
@@ -2775,6 +3427,18 @@ rules:
     warn: 3
   slug: amazon-iot-device-defender-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 110
+  extends:
+  - spectral:oas
+  name: Amazon IoT Device Defender API Rules
+  rule_count: 69
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 2
+    warn: 12
+  slug: amazon-iot-device-defender-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2787,44 +3451,63 @@ rules:
     warn: 10
   slug: amazon-iot-device-defender-spectral-rules
 score:
-  band: strong
-  composite: 61.0
+  band: exemplar
+  composite: 73.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.18
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 75.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    artifact_dirs: 41
+    catalog_earned: 93.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 60.9
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 91.5
+    contract_governance: 31.8
+    contract_quality: 72.9
+    developer_ergonomics: 72.6
+    discoverability: 85.7
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 60.1
+  previous_composite: 73.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 66
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2832,19 +3515,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-iot-device-defender/amazon-iot-device-defender-2026-06-20T171707.png
 security:
 - kind: authentication
-  name: Amazon Iot Device Defender Authentication
+  name: Amazon IoT Device Defender Authentication
   slug: amazon-iot-device-defender-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Iot Device Defender Domain Security
+  name: Amazon IoT Device Defender Domain Security
   slug: amazon-iot-device-defender-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Iot Device Defender Vulnerability Disclosure
+  name: Amazon IoT Device Defender Vulnerability Disclosure
   slug: amazon-iot-device-defender-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Iot Device Defender Trust Center
+  name: Amazon IoT Device Defender Trust Center
   slug: amazon-iot-device-defender-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-iot-device-defender

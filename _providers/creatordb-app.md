@@ -17,22 +17,24 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Creatordb App Agentic Access
+  name: creatordb-app Agentic Access
   operation_count: 42
   slug: creatordb-app-agentic-access
   summary_line: 42 operations · 4 acting
@@ -83,7 +86,7 @@ apis:
   description: YouTube creator data endpoints including basic metrics, historical data, and detailed analytics.
   name: creatordb-app YouTube API
   slug: creatordb-app-youtube-api
-artifact_total: 27
+artifact_total: 34
 common:
 - group: agent
   href: https://artifacts.apis.io/creatordb-app/agentic-access/creatordb-app-agentic-access.yml
@@ -244,8 +247,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://creatordb.app/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/creatordb-app/privacy/creatordb-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/creatordb-app-privacy-policy.yml
 created: '2026-10-30'
 description: CreatorDB provides a global creator data API and influencer marketing platform, offering real-time analytics on over 30 million YouTube, Instagram, and TikTok profiles. Founded in 2021, the service focuses on Asian markets with deep coverage, delivering proprietary engagement metrics, audience demographics, fake-follower detection, sponsorship history, and time-series data to brands and agencies worldwide.
+finops:
+- has_sources: true
+  method: derived
+  name: creatordb-app Finops
+  primary_unit: ''
+  service_category: ''
+  slug: creatordb-app-finops
+  template: true
 image: https://creatordb.app/logo.png
 json_schemas:
 - name: InstagramPerformanceData
@@ -257,6 +273,24 @@ json_schemas:
 - name: InstagramSponsorshipData
   property_count: 1
   slug: creatordb-app-instagram-sponsorship-data
+- name: TiktokAudienceData
+  property_count: 4
+  slug: creatordb-app-tiktok-audience-data
+- name: TiktokContactData
+  property_count: 1
+  slug: creatordb-app-tiktok-contact-data
+- name: TiktokContentDetailData
+  property_count: 1
+  slug: creatordb-app-tiktok-content-detail-data
+- name: TiktokPerformanceData
+  property_count: 4
+  slug: creatordb-app-tiktok-performance-data
+- name: TiktokPerformanceHistoryData
+  property_count: 1
+  slug: creatordb-app-tiktok-performance-history-data
+- name: TiktokProfileData
+  property_count: 22
+  slug: creatordb-app-tiktok-profile-data
 - name: YoutubePerformanceData
   property_count: 10
   slug: creatordb-app-youtube-performance-data
@@ -280,21 +314,21 @@ modified: '2026-10-30'
 name: creatordb-app
 nav: Providers
 network: true
-overview: 'creatordb-app publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Search API, General Operations API, Instagram API, and 3 more. Tagged areas include Company, Creator Data, Influencer Marketing, Analytics, and Asia.
+overview: 'creatordb-app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI Search API, General Operations API, Instagram API, and 3 more. Tagged areas include Company, Creator Data, Influencer Marketing, Analytics, and Asia.
 
 
   The creatordb-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  creatordb-app''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
+  creatordb-app''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
 plans:
-- name: Creatordb App Plans Pricing
+- name: creatordb-app Plans Pricing
   plan_count: 4
   slug: creatordb-app-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Creatordb App Rate Limits
+  name: creatordb-app Rate Limits
   slug: creatordb-app-rate-limits
 rules:
 - authorship: generated
@@ -310,29 +344,52 @@ rules:
     warn: 1
   slug: creatordb-app-rules
 scopes:
-- name: Creatordb App Scopes
+- name: creatordb-app Scopes
   scope_count: 0
   slug: creatordb-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.3
+  band: strong
+  composite: 55.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.92
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 40
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 65.5
-    developer_ergonomics: 45.7
-    discoverability: 65.8
-    operational_transparency: 31.6
-  previous_composite: 56.2
+    contract_quality: 73.4
+    developer_ergonomics: 61.2
+    discoverability: 76.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -348,22 +405,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/creatordb-app/creatordb-app-2026-11-03T125541.png
 security:
 - kind: authentication
-  name: Creatordb App Authentication
+  name: creatordb-app Authentication
   slug: creatordb-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Creatordb App Domain Security
+  name: creatordb-app Domain Security
   slug: creatordb-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 6

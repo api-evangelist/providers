@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: documented
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Use MotaWord API to post and track your translation projects.
@@ -45,11 +50,17 @@ apis:
   slug: motaword-api
 - baseURL: https://api.motaword.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Use MotaWord API to post and track your translation projects.
   name: MotaWord API API
   slug: motaword-api-api
-artifact_total: 12
+artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/motaword/mcp/motaword-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/motaword-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/motaword/rules/motaword-rules.yml
   title: ''
@@ -168,6 +179,31 @@ common:
   title: ''
   type: Support
   url: https://www.motaword.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/motaword/terms/motaword-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/motaword-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/motaword/privacy/motaword-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/motaword-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/motaword/eligibility/motaword-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/motaword-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/motaword/ai-preferences/motaword-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/motaword-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/motaword/data-license/motaword-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/motaword-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -185,6 +221,14 @@ coverage:
   state: gated
 created: '2026-10-28'
 description: MotaWord provides professional document translation, AI‑powered machine translation, localization, and interpretation services for businesses and individuals. Their platform supports human translation, post‑editing, academic evaluation, certified legal translation, and a suite of AI tools for continuous localization in CI/CD pipelines. MotaWord also offers integrations with popular legal and practice management software, enabling seamless workflow automation.
+finops:
+- has_sources: true
+  method: derived
+  name: MotaWord Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: motaword-finops
+  template: false
 image: https://d1qrzs23hpns6w.cloudfront.net/f/84976/2400x1350/3a6c6e19c2/motaword-home-page-og.png
 json_schemas:
 - name: ActiveWidget
@@ -215,18 +259,18 @@ modified: '2026-10-28'
 name: MotaWord
 nav: Providers
 network: true
-overview: 'MotaWord publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Translation, Localization, Artificial Intelligence, Software-as-a-Service, and Enterprise.
+overview: 'MotaWord publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Translation, Localization, Artificial Intelligence, Software-as-a-Service, and Enterprise.
 
 
   The MotaWord catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MotaWord''s developer surface includes pricing, engineering blog, documentation, API reference, getting-started guide, support, and 20 more developer resources.'
+  MotaWord''s developer surface includes pricing, engineering blog, documentation, API reference, getting-started guide, support, and 26 more developer resources.'
 plans:
-- name: Motaword Plans Pricing
+- name: MotaWord Plans Pricing
   plan_count: 2
   slug: motaword-plans-pricing
-random_paper: 13
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -242,48 +286,65 @@ rules:
   slug: motaword-rules
 score:
   band: developing
-  composite: 39.5
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 49.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.37
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 70.8
+    artifact_dirs: 31
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 1.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 45.5
-    developer_ergonomics: 29.8
-    discoverability: 73.2
-    operational_transparency: 2.6
+    contract_quality: 49.1
+    developer_ergonomics: 52.4
+    discoverability: 85.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.4
+  previous_composite: 51.1
   provenance:
     conformance: derived
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/motaword/motaword-2026-11-03T135849.png
 security:
 - kind: domain-security
-  name: Motaword Domain Security
+  name: MotaWord Domain Security
   slug: motaword-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: motaword

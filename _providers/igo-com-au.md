@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,26 @@ common:
   title: ''
   type: Leadership
   url: https://igo.com.au/site/our-business/leadership
+- group: commercial
+  href: https://artifacts.apis.io/igo-com-au/terms/igo-com-au-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/igo-com-au-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/igo-com-au/privacy/igo-com-au-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/igo-com-au-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/igo-com-au/eligibility/igo-com-au-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/igo-com-au-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/igo-com-au/data-license/igo-com-au-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/igo-com-au-data-license.yml
 created: '2026-10-21'
 description: IGO Limited is an ASX 100 listed Western Australian mining company focused on discovering, developing and delivering the critical minerals needed for clean energy and electrification. It owns and operates the Nova nickel-copper-cobalt operation in the Fraser Range and holds a lithium joint venture with Tianqi Lithium Corporation comprising a 51% stake in the Greenbushes Lithium Mine and the Kwinana lithium hydroxide refinery. No public developer API, documentation or developer portal was found on igo.com.au (surfaced via the australia-apidays-2026 harvest).
 image: https://igo.com.au/site/irmcustomizationfile/38/logo_crop_trans.png
@@ -94,25 +118,36 @@ network: true
 overview: 'IGO Limited is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Mining, Critical Minerals, Lithium, and Nickel.
 
 
-  IGO Limited''s developer surface includes support, product news, and 8 more developer resources.'
+  IGO Limited''s developer surface includes support, product news, and 12 more developer resources.'
 random_paper: 6
 score:
-  band: minimal
-  composite: 6.8
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 12.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.11
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 50.0
+    developer_ergonomics: 4.8
+    discoverability: 51.8
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -127,7 +162,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 10.1
+  previous_composite: 11.1
   provenance:
     mcp: derived
   regulatory:
@@ -135,9 +170,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,7 +181,7 @@ score:
 screenshot: https://apis.io/screenshots/igo-com-au/igo-com-au-2026-11-03T133645.png
 security:
 - kind: domain-security
-  name: Igo Com Au Domain Security
+  name: IGO Limited Domain Security
   slug: igo-com-au-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: igo-com-au

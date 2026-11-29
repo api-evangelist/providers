@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -67,6 +71,11 @@ common:
   title: ''
   type: Website
   url: https://nsgic.org/
+- group: other
+  href: https://artifacts.apis.io/national-states-geographic-information-council-nsgic/privacy/national-states-geographic-information-council-nsgic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/national-states-geographic-information-council-nsgic-privacy-policy.yml
 coverage:
   checked: '2026-10-23'
   detail: The provider's website returns HTML pages but no discoverable OpenAPI, GraphQL, or other machine‑readable API specifications.
@@ -84,24 +93,35 @@ name: National States Geographic Information Council (NSGIC)
 nav: Providers
 network: true
 overview: National States Geographic Information Council (NSGIC) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Geospatial, GIS, Government, and Standards.
-random_paper: 3
+random_paper: 7
 score:
   band: minimal
-  composite: 5.1
+  composite: 6.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.3
+      score: 3.9
+      weight: 0.15
+    base: 7.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.15
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -109,7 +129,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 6.6
+  previous_composite: 6.2
   provenance:
     mcp: unknown
   regulatory:
@@ -117,9 +137,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -128,7 +148,7 @@ score:
 screenshot: https://apis.io/screenshots/national-states-geographic-information-council-nsgic/national-states-geographic-information-council-nsgic-2026-11-03T140013.png
 security:
 - kind: domain-security
-  name: National States Geographic Information Council Nsgic Domain Security
+  name: National States Geographic Information Council (NSGIC) Domain Security
   slug: national-states-geographic-information-council-nsgic-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: national-states-geographic-information-council-nsgic

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 52
+- acting_count: 54
   human_in_the_loop: 2
-  name: Mux Com Agentic Access
-  operation_count: 124
+  name: Mux Agentic Access
+  operation_count: 128
   slug: mux-com-agentic-access
-  summary_line: 124 operations · 52 acting · 2 human-in-the-loop
+  summary_line: 128 operations · 54 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - description: Mux Webhooks deliver signed HTTP callbacks for asset, upload, live stream, and robots job lifecycle events (video.asset.created, video.asset.ready, video.live_stream.active, video.upload.asset_created
@@ -1161,6 +1165,36 @@ common:
   title: ''
   type: OpenAPI
   url: https://www.mux.com/api-spec.json
+- group: commercial
+  href: https://artifacts.apis.io/mux-com/terms/mux-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mux-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/privacy/mux-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mux-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/compliance/mux-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mux-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mux-com/eligibility/mux-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mux-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mux-com/ai-preferences/mux-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mux-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mux-com/data-license/mux-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mux-com-data-license.yml
 created: '2026-05-25'
 description: Mux is a video infrastructure platform that gives developers an end-to-end API for ingesting, encoding, storing, delivering, and analyzing video. The platform spans Mux Video (on-demand and live streaming), Mux Data (quality-of-experience analytics), Mux Robots (AI workflows for captions, chapters, summarization, and moderation), and Mux Player (drop-in playback components). Mux exposes a unified REST API at api.mux.com plus delivery hosts at stream.mux.com, image.mux.com, and stats.mux.com, backed by official SDKs in Node, Python, Ruby, PHP, Go, and Elixir, a CLI, and player integrations across web, iOS, Android, Roku, and major HTML5 players.
 features:
@@ -1195,7 +1229,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Mux Com Finops
+  name: Mux Finops
   primary_unit: minute
   service_category: ''
   slug: mux-com-finops
@@ -1246,24 +1280,24 @@ modified: '2026-09-16'
 name: Mux
 nav: Providers
 network: true
-overview: 'Mux publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Animated Images API, Annotations API, Ask Questions API, and 35 more. Tagged areas include Video Infrastructure, Video Streaming, Live Streaming, Video Analytics, and Video AI.
+overview: 'Mux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Animated Images API, Annotations API, Ask Questions API, and 35 more. Tagged areas include Video Infrastructure, Video Streaming, Live Streaming, Video Analytics, and Video AI.
 
 
   The Mux catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mux''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, signup flow, pricing, and 68 more developer resources.'
+  Mux''s developer surface includes authentication, documentation, API reference, getting-started guide, developer console, signup flow, pricing, and 74 more developer resources.'
 plans:
-- name: Mux Com Plans Pricing
+- name: Mux Plans Pricing
   plan_count: 11
   slug: mux-com-plans-pricing
-- name: Mux Com Price Estimates
+- name: Mux Price Estimates
   plan_count: 0
   slug: mux-com-price-estimates
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Mux Com Rate Limits
+  name: Mux Rate Limits
   slug: mux-com-rate-limits
 rules:
 - authorship: unmarked
@@ -1280,9 +1314,26 @@ rules:
   slug: mux-com-rules
 score:
   band: exemplar
-  composite: 72.2
+  composite: 73.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 68.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.66
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 71.3
     catalog_earned_first_party: 12.0
     catalog_gap: 43.8
@@ -1290,18 +1341,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 25.0
-    contract_quality: 60.1
+    contract_quality: 67.5
     developer_ergonomics: 79.8
     discoverability: 75.0
-    operational_transparency: 55.3
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.2
+  previous_composite: 73.7
   provenance:
     agentic_access: derived
     contracts:
@@ -1316,8 +1367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1325,19 +1376,19 @@ score:
 screenshot: https://apis.io/screenshots/mux-com/mux-com-2026-08-07T184502.png
 security:
 - kind: authentication
-  name: Mux Com Authentication
+  name: Mux Authentication
   slug: mux-com-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Mux Com Domain Security
+  name: Mux Domain Security
   slug: mux-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mux Com Vulnerability Disclosure
+  name: Mux Vulnerability Disclosure
   slug: mux-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Mux Com Trust Center
+  name: Mux Trust Center
   slug: mux-com-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: mux-com

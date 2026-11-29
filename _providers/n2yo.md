@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: N2Yo Agentic Access
+  name: N2YO Agentic Access
   operation_count: 5
   slug: n2yo-agentic-access
   summary_line: 5 operations
@@ -160,7 +164,7 @@ description: N2YO.com is a website that provides real-time tracking and informat
 finops:
 - has_sources: false
   method: generated
-  name: N2Yo Finops
+  name: N2YO Finops
   primary_unit: request
   service_category: API
   slug: n2yo-finops
@@ -171,7 +175,7 @@ modified: '2026-05-19'
 name: N2YO
 nav: Providers
 network: true
-overview: 'N2YO publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Above API, Positions API, Radio Passes API, and 2 more. Tagged areas include Satellite, Space, Tracking, and Satellite Tracking.
+overview: 'N2YO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Above API, Positions API, Radio Passes API, and 2 more. Tagged areas include Satellite, Space, Tracking, and Satellite Tracking.
 
 
   The N2YO catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -179,13 +183,13 @@ overview: 'N2YO publishes 5 API contracts indexed on the [APIs.io](https://apis.
 
   N2YO''s developer surface includes authentication, signup flow, and 11 more developer resources.'
 plans:
-- name: N2Yo Plans Pricing
+- name: N2YO Plans Pricing
   plan_count: 3
   slug: n2yo-plans-pricing
-random_paper: 8
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: N2Yo Rate Limits
+  name: N2YO Rate Limits
   slug: n2yo-rate-limits
 rules:
 - authorship: generated
@@ -202,7 +206,18 @@ rules:
   slug: n2yo-rules
 score:
   band: thin
-  composite: 26.7
+  composite: 26.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 28.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.8
   coverage:
     artifact_dirs: 14
     catalog_earned: 37.5
@@ -212,13 +227,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 45.9
+    contract_quality: 50.0
     developer_ergonomics: 21.4
-    discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 26.7
+    discoverability: 48.2
+    operational_transparency: 11.9
+  previous_composite: 26.8
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +246,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,11 +257,11 @@ score:
 screenshot: https://apis.io/screenshots/n2yo/n2yo-2026-06-20T185921.png
 security:
 - kind: authentication
-  name: N2Yo Authentication
+  name: N2YO Authentication
   slug: n2yo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: N2Yo Domain Security
+  name: N2YO Domain Security
   slug: n2yo-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: n2yo

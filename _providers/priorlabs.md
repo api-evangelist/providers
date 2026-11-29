@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-06'
+  score: 53.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Priorlabs Agentic Access
+  name: Prior Labs Agentic Access
   operation_count: 7
   slug: priorlabs-agentic-access
   summary_line: 7 operations · 6 acting
@@ -213,12 +217,32 @@ common:
   title: ''
   type: Website
   url: https://priorlabs.ai/
+- group: commercial
+  href: https://artifacts.apis.io/priorlabs/terms/priorlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/priorlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/priorlabs/privacy/priorlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/priorlabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/priorlabs/eligibility/priorlabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/priorlabs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/priorlabs/data-license/priorlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/priorlabs-data-license.yml
 created: '2026-07-17'
 description: Prior Labs builds TabPFN, a tabular foundation model that delivers strong predictions on structured/tabular data in seconds — no dataset-specific training, tuning, or ML pipelines required. TabPFN-3 handles classification, regression, time-series forecasting, anomaly detection, synthetic data generation, embeddings, and uncertainty quantification via in-context learning, scaling to 1M rows, 2,000 columns, and 160 classes. Prior Labs exposes TabPFN through a cloud REST API (api.priorlabs.ai), Python and R client SDKs, a Model Context Protocol server for AI agents, and private deployments on AWS SageMaker, Databricks, and Azure AI Foundry. The company was published in Nature and is now part of SAP.
 finops:
 - has_sources: true
   method: derived
-  name: Priorlabs Finops
+  name: Prior Labs Finops
   primary_unit: ''
   service_category: ''
   slug: priorlabs-finops
@@ -233,18 +257,18 @@ modified: '2026-07-20'
 name: Prior Labs
 nav: Providers
 network: true
-overview: 'Prior Labs publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Prediction API and Training API. Tagged areas include Company, Machine Learning, Artificial Intelligence, Tabular Data, and Foundation Models.
+overview: 'Prior Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Prediction API and Training API. Tagged areas include Company, Machine Learning, Artificial Intelligence, Tabular Data, and Foundation Models.
 
 
   The Prior Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Prior Labs'' developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, support, and 24 more developer resources.'
+  Prior Labs'' developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, support, and 28 more developer resources.'
 plans:
-- name: Priorlabs Plans Pricing
+- name: Prior Labs Plans Pricing
   plan_count: 7
   slug: priorlabs-plans-pricing
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -260,23 +284,40 @@ rules:
   slug: priorlabs-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.95
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 55.7
+    contract_quality: 62.7
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 52.9
+    operational_transparency: 26.2
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,9 +333,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,11 +343,11 @@ score:
 screenshot: https://apis.io/screenshots/priorlabs/priorlabs-2026-08-17T081338.png
 security:
 - kind: authentication
-  name: Priorlabs Authentication
+  name: Prior Labs Authentication
   slug: priorlabs-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Priorlabs Domain Security
+  name: Prior Labs Domain Security
   slug: priorlabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

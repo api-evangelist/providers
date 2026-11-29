@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The Traceloop SDK is the developer-facing entry point for OpenLLMetry. A single Traceloop.init() call configures OpenTelemetry, registers all available LLM/vector-DB/framework instrumentations, and st
@@ -134,6 +138,16 @@ common:
   title: ''
   type: SemanticConventions
   url: https://opentelemetry.io/docs/specs/semconv/gen-ai/
+- group: commercial
+  href: https://artifacts.apis.io/openllmetry/terms/openllmetry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openllmetry-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/openllmetry/data-license/openllmetry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openllmetry-data-license.yml
 created: '2026-05-25'
 description: OpenLLMetry is an open-source observability framework for LLM and generative AI applications, built on top of OpenTelemetry. Maintained by Traceloop under the Apache 2.0 license, it provides drop-in instrumentation for 30+ LLM providers, vector databases, and agent frameworks, and emits standardized GenAI traces over OTLP to any observability backend (Datadog, Grafana, Honeycomb, New Relic, Splunk, Langfuse, LangSmith, Braintrust, and the Traceloop platform). Its semantic conventions for LLMs have been upstreamed into the OpenTelemetry GenAI semantic conventions.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/openllmetry.png
@@ -145,17 +159,33 @@ network: true
 overview: 'OpenLLMetry is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM, Observability, Open Source, and OpenTelemetry.
 
 
-  OpenLLMetry''s developer surface includes pricing, documentation, engineering blog, getting-started guide, and 14 more developer resources.'
+  OpenLLMetry''s developer surface includes pricing, documentation, engineering blog, getting-started guide, and 16 more developer resources.'
 plans:
-- name: Openllmetry Plans Pricing
+- name: OpenLLMetry Plans Pricing
   plan_count: 2
   slug: openllmetry-plans-pricing
-random_paper: 11
+random_paper: 15
 score:
   band: thin
-  composite: 29.1
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: base
+      contribution: 7.7
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 23.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.85
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 43.0
     catalog_earned_first_party: 8.0
     catalog_gap: 72.0
@@ -163,24 +193,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 62.5
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 29.1
+  previous_composite: 28.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,7 +220,7 @@ score:
 screenshot: https://apis.io/screenshots/openllmetry/openllmetry-2026-06-20T191014.png
 security:
 - kind: domain-security
-  name: Openllmetry Domain Security
+  name: OpenLLMetry Domain Security
   slug: openllmetry-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: openllmetry

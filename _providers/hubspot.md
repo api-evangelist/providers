@@ -28,31 +28,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.7
-  scored_at: '2026-11-06'
+  score: 55.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 676
+- acting_count: 674
   human_in_the_loop: 7
-  name: Hubspot Agentic Access
+  name: HubSpot Agentic Access
   operation_count: 1058
   slug: hubspot-agentic-access
-  summary_line: 1058 operations · 676 acting · 7 human-in-the-loop
+  summary_line: 1058 operations · 674 acting · 7 human-in-the-loop
 api_count: 107
 apis:
 - description: 'URL redirects allow you to redirect traffic from a HubSpot-hosted page or blog post to any URL. You can also update URL redirects in bulk and use a flexible pattern redirect to dynamically update the '
@@ -205,6 +209,7 @@ apis:
   slug: hubspot-actors-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Advanced API from HubSpot — 56 operation(s) for advanced.
   name: HubSpot Advanced API
   phrasing_intents:
@@ -252,6 +257,7 @@ apis:
   slug: hubspot-assets-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 29
   description: The Basic API from HubSpot — 271 operation(s) for basic.
   name: HubSpot Basic API
   phrasing_intents:
@@ -534,6 +540,7 @@ apis:
   slug: hubspot-exchange-rates-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The files API allows you to upload, manage, and organize files in HubSpot's file manager. You can upload files, organize them into folders, control file accessibility and privacy settings, retrieve fi
   name: HubSpot Files API
   phrasing_intents:
@@ -565,6 +572,7 @@ apis:
   slug: hubspot-files-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 3
   description: The Folders API from HubSpot — 11 operation(s) for folders.
   name: HubSpot Folders API
   phrasing_intents:
@@ -691,6 +699,7 @@ apis:
   slug: hubspot-labels-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Landing pages API from HubSpot — 7 operation(s) for landing pages.
   name: HubSpot Landing pages API
   phrasing_intents:
@@ -722,6 +731,7 @@ apis:
   slug: hubspot-landing-pages-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Limits API from HubSpot — 5 operation(s) for limits.
   name: HubSpot Limits API
   phrasing_intents:
@@ -1135,6 +1145,7 @@ apis:
   slug: hubspot-users-api
 - baseURL: https://api.hubapi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Website pages API from HubSpot — 7 operation(s) for website pages.
   name: HubSpot Website pages API
   phrasing_intents:
@@ -1878,11 +1889,6 @@ common:
   type: Arazzo
   url: arazzo/hubspot-manage-hubdb-table-workflow.yml
 - group: design
-  href: https://artifacts.apis.io/hubspot/arazzo/hubspot-manage-subscription-workflow.yml
-  title: ''
-  type: Arazzo
-  url: arazzo/hubspot-manage-subscription-workflow.yml
-- group: design
   href: https://artifacts.apis.io/hubspot/arazzo/hubspot-oauth-token-lifecycle-workflow.yml
   title: ''
   type: Arazzo
@@ -2430,6 +2436,36 @@ common:
   title: ''
   type: APIReference
   url: https://developers.hubspot.com/docs/reference/api/other-resources/error-handling
+- group: commercial
+  href: https://artifacts.apis.io/hubspot/terms/hubspot-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hubspot-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hubspot/privacy/hubspot-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hubspot-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hubspot/compliance/hubspot-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hubspot-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hubspot/eligibility/hubspot-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hubspot-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hubspot/ai-preferences/hubspot-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hubspot-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hubspot/data-license/hubspot-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hubspot-data-license.yml
 created: 2023/11/14
 description: HubSpot is an AI-native customer platform built around the Smart CRM, unifying marketing, sales, customer service, content, commerce and operations on a single shared customer record. Its developer platform exposes that record through a broad REST surface at api.hubapi.com covering CRM objects and associations, engagements, lists and segments, marketing and transactional email, CMS pages, blogs and HubDB, conversations, commerce payments and subscriptions, custom workflow actions, webhooks and analytics events. HubSpot ships first-party Node, Python, Ruby and PHP clients, a CLI, OAuth 2.0 with a granular scope model, a public developer changelog, date-based API versioning and a hosted MCP server for agents.
 examples:
@@ -3400,1141 +3436,1141 @@ examples:
   name: Engagement Tasks Api Task Example
   slug: engagement-tasks-api-task-example
 - key_count: 5
-  name: Hubspot Analytics Events Error Detail Example
+  name: HubSpot Analytics Events Error Detail Example
   slug: hubspot-analytics-events-error-detail-example
 - key_count: 7
-  name: Hubspot Analytics Events Error Example
+  name: HubSpot Analytics Events Error Example
   slug: hubspot-analytics-events-error-example
 - key_count: 2
-  name: Hubspot Analytics Events Event Instance Collection Example
+  name: HubSpot Analytics Events Event Instance Collection Example
   slug: hubspot-analytics-events-event-instance-collection-example
 - key_count: 6
-  name: Hubspot Analytics Events Event Instance Example
+  name: HubSpot Analytics Events Event Instance Example
   slug: hubspot-analytics-events-event-instance-example
 - key_count: 1
-  name: Hubspot Analytics Events Event Type Collection Example
+  name: HubSpot Analytics Events Event Type Collection Example
   slug: hubspot-analytics-events-event-type-collection-example
 - key_count: 2
-  name: Hubspot Analytics Events Paging Example
+  name: HubSpot Analytics Events Paging Example
   slug: hubspot-analytics-events-paging-example
 - key_count: 2
-  name: Hubspot Analytics Events Paging Next Example
+  name: HubSpot Analytics Events Paging Next Example
   slug: hubspot-analytics-events-paging-next-example
 - key_count: 2
-  name: Hubspot Analytics Events Paging Previous Example
+  name: HubSpot Analytics Events Paging Previous Example
   slug: hubspot-analytics-events-paging-previous-example
 - key_count: 4
-  name: Hubspot Authors Attach To Language Group Request Example
+  name: HubSpot Authors Attach To Language Group Request Example
   slug: hubspot-authors-attach-to-language-group-request-example
 - key_count: 1
-  name: Hubspot Authors Batch Archive Input Example
+  name: HubSpot Authors Batch Archive Input Example
   slug: hubspot-authors-batch-archive-input-example
 - key_count: 1
-  name: Hubspot Authors Batch Create Input Example
+  name: HubSpot Authors Batch Create Input Example
   slug: hubspot-authors-batch-create-input-example
 - key_count: 1
-  name: Hubspot Authors Batch Input Example
+  name: HubSpot Authors Batch Input Example
   slug: hubspot-authors-batch-input-example
 - key_count: 2
-  name: Hubspot Authors Batch Input Item Example
+  name: HubSpot Authors Batch Input Item Example
   slug: hubspot-authors-batch-input-item-example
 - key_count: 1
-  name: Hubspot Authors Batch Read Input Example
+  name: HubSpot Authors Batch Read Input Example
   slug: hubspot-authors-batch-read-input-example
 - key_count: 6
-  name: Hubspot Authors Batch Response Example
+  name: HubSpot Authors Batch Response Example
   slug: hubspot-authors-batch-response-example
 - key_count: 0
-  name: Hubspot Authors Batch Response With Errors Example
+  name: HubSpot Authors Batch Response With Errors Example
   slug: hubspot-authors-batch-response-with-errors-example
 - key_count: 3
-  name: Hubspot Authors Blog Author Collection Example
+  name: HubSpot Authors Blog Author Collection Example
   slug: hubspot-authors-blog-author-collection-example
 - key_count: 15
-  name: Hubspot Authors Blog Author Example
+  name: HubSpot Authors Blog Author Example
   slug: hubspot-authors-blog-author-example
 - key_count: 9
-  name: Hubspot Authors Blog Author Input Example
+  name: HubSpot Authors Blog Author Input Example
   slug: hubspot-authors-blog-author-input-example
 - key_count: 2
-  name: Hubspot Authors Create Language Variation Request Example
+  name: HubSpot Authors Create Language Variation Request Example
   slug: hubspot-authors-create-language-variation-request-example
 - key_count: 1
-  name: Hubspot Authors Detach From Language Group Request Example
+  name: HubSpot Authors Detach From Language Group Request Example
   slug: hubspot-authors-detach-from-language-group-request-example
 - key_count: 5
-  name: Hubspot Authors Error Detail Example
+  name: HubSpot Authors Error Detail Example
   slug: hubspot-authors-error-detail-example
 - key_count: 7
-  name: Hubspot Authors Error Example
+  name: HubSpot Authors Error Example
   slug: hubspot-authors-error-example
 - key_count: 1
-  name: Hubspot Authors Paging Example
+  name: HubSpot Authors Paging Example
   slug: hubspot-authors-paging-example
 - key_count: 2
-  name: Hubspot Authors Paging Next Example
+  name: HubSpot Authors Paging Next Example
   slug: hubspot-authors-paging-next-example
 - key_count: 1
-  name: Hubspot Authors Set Language Primary Request Example
+  name: HubSpot Authors Set Language Primary Request Example
   slug: hubspot-authors-set-language-primary-request-example
 - key_count: 7
-  name: Hubspot Authors Standard Error Example
+  name: HubSpot Authors Standard Error Example
   slug: hubspot-authors-standard-error-example
 - key_count: 4
-  name: Hubspot Blog Posts Attach To Language Group Request Example
+  name: HubSpot Blog Posts Attach To Language Group Request Example
   slug: hubspot-blog-posts-attach-to-language-group-request-example
 - key_count: 1
-  name: Hubspot Blog Posts Batch Input Example
+  name: HubSpot Blog Posts Batch Input Example
   slug: hubspot-blog-posts-batch-input-example
 - key_count: 1
-  name: Hubspot Blog Posts Batch Input Item Example
+  name: HubSpot Blog Posts Batch Input Item Example
   slug: hubspot-blog-posts-batch-input-item-example
 - key_count: 6
-  name: Hubspot Blog Posts Batch Response Example
+  name: HubSpot Blog Posts Batch Response Example
   slug: hubspot-blog-posts-batch-response-example
 - key_count: 0
-  name: Hubspot Blog Posts Batch Response With Errors Example
+  name: HubSpot Blog Posts Batch Response With Errors Example
   slug: hubspot-blog-posts-batch-response-with-errors-example
 - key_count: 3
-  name: Hubspot Blog Posts Blog Post Collection Example
+  name: HubSpot Blog Posts Blog Post Collection Example
   slug: hubspot-blog-posts-blog-post-collection-example
 - key_count: 32
-  name: Hubspot Blog Posts Blog Post Example
+  name: HubSpot Blog Posts Blog Post Example
   slug: hubspot-blog-posts-blog-post-example
 - key_count: 15
-  name: Hubspot Blog Posts Blog Post Input Example
+  name: HubSpot Blog Posts Blog Post Input Example
   slug: hubspot-blog-posts-blog-post-input-example
 - key_count: 1
-  name: Hubspot Blog Posts Clone Request Example
+  name: HubSpot Blog Posts Clone Request Example
   slug: hubspot-blog-posts-clone-request-example
 - key_count: 2
-  name: Hubspot Blog Posts Create Language Variation Request Example
+  name: HubSpot Blog Posts Create Language Variation Request Example
   slug: hubspot-blog-posts-create-language-variation-request-example
 - key_count: 1
-  name: Hubspot Blog Posts Detach From Language Group Request Example
+  name: HubSpot Blog Posts Detach From Language Group Request Example
   slug: hubspot-blog-posts-detach-from-language-group-request-example
 - key_count: 5
-  name: Hubspot Blog Posts Error Detail Example
+  name: HubSpot Blog Posts Error Detail Example
   slug: hubspot-blog-posts-error-detail-example
 - key_count: 7
-  name: Hubspot Blog Posts Error Example
+  name: HubSpot Blog Posts Error Example
   slug: hubspot-blog-posts-error-example
 - key_count: 2
-  name: Hubspot Blog Posts Paging Example
+  name: HubSpot Blog Posts Paging Example
   slug: hubspot-blog-posts-paging-example
 - key_count: 2
-  name: Hubspot Blog Posts Paging Next Example
+  name: HubSpot Blog Posts Paging Next Example
   slug: hubspot-blog-posts-paging-next-example
 - key_count: 2
-  name: Hubspot Blog Posts Paging Previous Example
+  name: HubSpot Blog Posts Paging Previous Example
   slug: hubspot-blog-posts-paging-previous-example
 - key_count: 1
-  name: Hubspot Blog Posts Push Live Request Example
+  name: HubSpot Blog Posts Push Live Request Example
   slug: hubspot-blog-posts-push-live-request-example
 - key_count: 1
-  name: Hubspot Blog Posts Reset Draft Request Example
+  name: HubSpot Blog Posts Reset Draft Request Example
   slug: hubspot-blog-posts-reset-draft-request-example
 - key_count: 2
-  name: Hubspot Blog Posts Restore Previous Version Request Example
+  name: HubSpot Blog Posts Restore Previous Version Request Example
   slug: hubspot-blog-posts-restore-previous-version-request-example
 - key_count: 2
-  name: Hubspot Blog Posts Schedule Request Example
+  name: HubSpot Blog Posts Schedule Request Example
   slug: hubspot-blog-posts-schedule-request-example
 - key_count: 1
-  name: Hubspot Blog Posts Set Language Primary Request Example
+  name: HubSpot Blog Posts Set Language Primary Request Example
   slug: hubspot-blog-posts-set-language-primary-request-example
 - key_count: 7
-  name: Hubspot Blog Posts Standard Error Example
+  name: HubSpot Blog Posts Standard Error Example
   slug: hubspot-blog-posts-standard-error-example
 - key_count: 4
-  name: Hubspot Blog Posts Version History Example
+  name: HubSpot Blog Posts Version History Example
   slug: hubspot-blog-posts-version-history-example
 - key_count: 2
-  name: Hubspot Cms Hubdb Collection Response Hub Db Row Example
+  name: HubSpot Cms Hubdb Collection Response Hub Db Row Example
   slug: hubspot-cms-hubdb-collection-response-hub-db-row-example
 - key_count: 2
-  name: Hubspot Cms Hubdb Collection Response Hub Db Table Example
+  name: HubSpot Cms Hubdb Collection Response Hub Db Table Example
   slug: hubspot-cms-hubdb-collection-response-hub-db-table-example
 - key_count: 4
-  name: Hubspot Cms Hubdb Error Example
+  name: HubSpot Cms Hubdb Error Example
   slug: hubspot-cms-hubdb-error-example
 - key_count: 5
-  name: Hubspot Cms Hubdb Hub Db Column Example
+  name: HubSpot Cms Hubdb Hub Db Column Example
   slug: hubspot-cms-hubdb-hub-db-column-example
 - key_count: 1
-  name: Hubspot Cms Hubdb Hub Db Row Create Request Example
+  name: HubSpot Cms Hubdb Hub Db Row Create Request Example
   slug: hubspot-cms-hubdb-hub-db-row-create-request-example
 - key_count: 4
-  name: Hubspot Cms Hubdb Hub Db Row Example
+  name: HubSpot Cms Hubdb Hub Db Row Example
   slug: hubspot-cms-hubdb-hub-db-row-example
 - key_count: 3
-  name: Hubspot Cms Hubdb Hub Db Table Create Request Example
+  name: HubSpot Cms Hubdb Hub Db Table Create Request Example
   slug: hubspot-cms-hubdb-hub-db-table-create-request-example
 - key_count: 9
-  name: Hubspot Cms Hubdb Hub Db Table Example
+  name: HubSpot Cms Hubdb Hub Db Table Example
   slug: hubspot-cms-hubdb-hub-db-table-example
 - key_count: 1
-  name: Hubspot Cms Hubdb Paging Example
+  name: HubSpot Cms Hubdb Paging Example
   slug: hubspot-cms-hubdb-paging-example
 - key_count: 2
-  name: Hubspot Cms Pages Collection Response Page Example
+  name: HubSpot Cms Pages Collection Response Page Example
   slug: hubspot-cms-pages-collection-response-page-example
 - key_count: 4
-  name: Hubspot Cms Pages Error Example
+  name: HubSpot Cms Pages Error Example
   slug: hubspot-cms-pages-error-example
 - key_count: 8
-  name: Hubspot Cms Pages Page Create Request Example
+  name: HubSpot Cms Pages Page Create Request Example
   slug: hubspot-cms-pages-page-create-request-example
 - key_count: 16
-  name: Hubspot Cms Pages Page Example
+  name: HubSpot Cms Pages Page Example
   slug: hubspot-cms-pages-page-example
 - key_count: 5
-  name: Hubspot Cms Pages Page Update Request Example
+  name: HubSpot Cms Pages Page Update Request Example
   slug: hubspot-cms-pages-page-update-request-example
 - key_count: 1
-  name: Hubspot Cms Pages Paging Example
+  name: HubSpot Cms Pages Paging Example
   slug: hubspot-cms-pages-paging-example
 - key_count: 2
-  name: Hubspot Commerce Payments Association Input Example
+  name: HubSpot Commerce Payments Association Input Example
   slug: hubspot-commerce-payments-association-input-example
 - key_count: 2
-  name: Hubspot Commerce Payments Association Result Example
+  name: HubSpot Commerce Payments Association Result Example
   slug: hubspot-commerce-payments-association-result-example
 - key_count: 2
-  name: Hubspot Commerce Payments Association Type Example
+  name: HubSpot Commerce Payments Association Type Example
   slug: hubspot-commerce-payments-association-type-example
 - key_count: 1
-  name: Hubspot Commerce Payments Batch Archive Request Example
+  name: HubSpot Commerce Payments Batch Archive Request Example
   slug: hubspot-commerce-payments-batch-archive-request-example
 - key_count: 1
-  name: Hubspot Commerce Payments Batch Create Request Example
+  name: HubSpot Commerce Payments Batch Create Request Example
   slug: hubspot-commerce-payments-batch-create-request-example
 - key_count: 8
-  name: Hubspot Commerce Payments Batch Create Response Example
+  name: HubSpot Commerce Payments Batch Create Response Example
   slug: hubspot-commerce-payments-batch-create-response-example
 - key_count: 8
-  name: Hubspot Commerce Payments Batch Error Example
+  name: HubSpot Commerce Payments Batch Error Example
   slug: hubspot-commerce-payments-batch-error-example
 - key_count: 1
-  name: Hubspot Commerce Payments Batch Read Input Item Example
+  name: HubSpot Commerce Payments Batch Read Input Item Example
   slug: hubspot-commerce-payments-batch-read-input-item-example
 - key_count: 4
-  name: Hubspot Commerce Payments Batch Read Request Example
+  name: HubSpot Commerce Payments Batch Read Request Example
   slug: hubspot-commerce-payments-batch-read-request-example
 - key_count: 8
-  name: Hubspot Commerce Payments Batch Read Response Example
+  name: HubSpot Commerce Payments Batch Read Response Example
   slug: hubspot-commerce-payments-batch-read-response-example
 - key_count: 3
-  name: Hubspot Commerce Payments Batch Update Input Item Example
+  name: HubSpot Commerce Payments Batch Update Input Item Example
   slug: hubspot-commerce-payments-batch-update-input-item-example
 - key_count: 1
-  name: Hubspot Commerce Payments Batch Update Request Example
+  name: HubSpot Commerce Payments Batch Update Request Example
   slug: hubspot-commerce-payments-batch-update-request-example
 - key_count: 8
-  name: Hubspot Commerce Payments Batch Update Response Example
+  name: HubSpot Commerce Payments Batch Update Response Example
   slug: hubspot-commerce-payments-batch-update-response-example
 - key_count: 2
-  name: Hubspot Commerce Payments Commerce Payment Collection Example
+  name: HubSpot Commerce Payments Commerce Payment Collection Example
   slug: hubspot-commerce-payments-commerce-payment-collection-example
 - key_count: 8
-  name: Hubspot Commerce Payments Commerce Payment Example
+  name: HubSpot Commerce Payments Commerce Payment Example
   slug: hubspot-commerce-payments-commerce-payment-example
 - key_count: 2
-  name: Hubspot Commerce Payments Commerce Payment Input Example
+  name: HubSpot Commerce Payments Commerce Payment Input Example
   slug: hubspot-commerce-payments-commerce-payment-input-example
 - key_count: 1
-  name: Hubspot Commerce Payments Commerce Payment Patch Example
+  name: HubSpot Commerce Payments Commerce Payment Patch Example
   slug: hubspot-commerce-payments-commerce-payment-patch-example
 - key_count: 5
-  name: Hubspot Commerce Payments Error Detail Example
+  name: HubSpot Commerce Payments Error Detail Example
   slug: hubspot-commerce-payments-error-detail-example
 - key_count: 7
-  name: Hubspot Commerce Payments Error Example
+  name: HubSpot Commerce Payments Error Example
   slug: hubspot-commerce-payments-error-example
 - key_count: 5
-  name: Hubspot Commerce Payments Filter Example
+  name: HubSpot Commerce Payments Filter Example
   slug: hubspot-commerce-payments-filter-example
 - key_count: 1
-  name: Hubspot Commerce Payments Filter Group Example
+  name: HubSpot Commerce Payments Filter Group Example
   slug: hubspot-commerce-payments-filter-group-example
 - key_count: 2
-  name: Hubspot Commerce Payments Paging Example
+  name: HubSpot Commerce Payments Paging Example
   slug: hubspot-commerce-payments-paging-example
 - key_count: 6
-  name: Hubspot Commerce Payments Property History Example
+  name: HubSpot Commerce Payments Property History Example
   slug: hubspot-commerce-payments-property-history-example
 - key_count: 6
-  name: Hubspot Commerce Payments Search Request Example
+  name: HubSpot Commerce Payments Search Request Example
   slug: hubspot-commerce-payments-search-request-example
 - key_count: 3
-  name: Hubspot Commerce Payments Search Response Example
+  name: HubSpot Commerce Payments Search Response Example
   slug: hubspot-commerce-payments-search-response-example
 - key_count: 2
-  name: Hubspot Commerce Payments Sort Option Example
+  name: HubSpot Commerce Payments Sort Option Example
   slug: hubspot-commerce-payments-sort-option-example
 - key_count: 2
-  name: Hubspot Commerce Subscriptions Association Example
+  name: HubSpot Commerce Subscriptions Association Example
   slug: hubspot-commerce-subscriptions-association-example
 - key_count: 1
-  name: Hubspot Commerce Subscriptions Batch Create Input Example
+  name: HubSpot Commerce Subscriptions Batch Create Input Example
   slug: hubspot-commerce-subscriptions-batch-create-input-example
 - key_count: 2
-  name: Hubspot Commerce Subscriptions Batch Read Input Example
+  name: HubSpot Commerce Subscriptions Batch Read Input Example
   slug: hubspot-commerce-subscriptions-batch-read-input-example
 - key_count: 3
-  name: Hubspot Commerce Subscriptions Batch Response Subscription Example
+  name: HubSpot Commerce Subscriptions Batch Response Subscription Example
   slug: hubspot-commerce-subscriptions-batch-response-subscription-example
 - key_count: 1
-  name: Hubspot Commerce Subscriptions Batch Update Input Example
+  name: HubSpot Commerce Subscriptions Batch Update Input Example
   slug: hubspot-commerce-subscriptions-batch-update-input-example
 - key_count: 2
-  name: Hubspot Commerce Subscriptions Collection Response Association Example
+  name: HubSpot Commerce Subscriptions Collection Response Association Example
   slug: hubspot-commerce-subscriptions-collection-response-association-example
 - key_count: 2
-  name: Hubspot Commerce Subscriptions Collection Response Subscription Example
+  name: HubSpot Commerce Subscriptions Collection Response Subscription Example
   slug: hubspot-commerce-subscriptions-collection-response-subscription-example
 - key_count: 4
-  name: Hubspot Commerce Subscriptions Error Example
+  name: HubSpot Commerce Subscriptions Error Example
   slug: hubspot-commerce-subscriptions-error-example
 - key_count: 3
-  name: Hubspot Commerce Subscriptions Filter Example
+  name: HubSpot Commerce Subscriptions Filter Example
   slug: hubspot-commerce-subscriptions-filter-example
 - key_count: 1
-  name: Hubspot Commerce Subscriptions Filter Group Example
+  name: HubSpot Commerce Subscriptions Filter Group Example
   slug: hubspot-commerce-subscriptions-filter-group-example
 - key_count: 1
-  name: Hubspot Commerce Subscriptions Paging Example
+  name: HubSpot Commerce Subscriptions Paging Example
   slug: hubspot-commerce-subscriptions-paging-example
 - key_count: 6
-  name: Hubspot Commerce Subscriptions Search Request Example
+  name: HubSpot Commerce Subscriptions Search Request Example
   slug: hubspot-commerce-subscriptions-search-request-example
 - key_count: 1
-  name: Hubspot Commerce Subscriptions Simple Public Object Input Example
+  name: HubSpot Commerce Subscriptions Simple Public Object Input Example
   slug: hubspot-commerce-subscriptions-simple-public-object-input-example
 - key_count: 6
-  name: Hubspot Commerce Subscriptions Subscription Example
+  name: HubSpot Commerce Subscriptions Subscription Example
   slug: hubspot-commerce-subscriptions-subscription-example
 - key_count: 2
-  name: Hubspot Conversations Actor Collection Example
+  name: HubSpot Conversations Actor Collection Example
   slug: hubspot-conversations-actor-collection-example
 - key_count: 5
-  name: Hubspot Conversations Actor Example
+  name: HubSpot Conversations Actor Example
   slug: hubspot-conversations-actor-example
 - key_count: 5
-  name: Hubspot Conversations Attachment Example
+  name: HubSpot Conversations Attachment Example
   slug: hubspot-conversations-attachment-example
 - key_count: 2
-  name: Hubspot Conversations Channel Collection Example
+  name: HubSpot Conversations Channel Collection Example
   slug: hubspot-conversations-channel-collection-example
 - key_count: 5
-  name: Hubspot Conversations Channel Example
+  name: HubSpot Conversations Channel Example
   slug: hubspot-conversations-channel-example
 - key_count: 5
-  name: Hubspot Conversations Error Detail Example
+  name: HubSpot Conversations Error Detail Example
   slug: hubspot-conversations-error-detail-example
 - key_count: 7
-  name: Hubspot Conversations Error Example
+  name: HubSpot Conversations Error Example
   slug: hubspot-conversations-error-example
 - key_count: 3
-  name: Hubspot Conversations Inbox Collection Example
+  name: HubSpot Conversations Inbox Collection Example
   slug: hubspot-conversations-inbox-collection-example
 - key_count: 6
-  name: Hubspot Conversations Inbox Example
+  name: HubSpot Conversations Inbox Example
   slug: hubspot-conversations-inbox-example
 - key_count: 2
-  name: Hubspot Conversations Message Collection Example
+  name: HubSpot Conversations Message Collection Example
   slug: hubspot-conversations-message-collection-example
 - key_count: 13
-  name: Hubspot Conversations Message Example
+  name: HubSpot Conversations Message Example
   slug: hubspot-conversations-message-example
 - key_count: 1
-  name: Hubspot Conversations Message Recipient Example
+  name: HubSpot Conversations Message Recipient Example
   slug: hubspot-conversations-message-recipient-example
 - key_count: 1
-  name: Hubspot Conversations Message Status Example
+  name: HubSpot Conversations Message Status Example
   slug: hubspot-conversations-message-status-example
 - key_count: 1
-  name: Hubspot Conversations Paging Example
+  name: HubSpot Conversations Paging Example
   slug: hubspot-conversations-paging-example
 - key_count: 2
-  name: Hubspot Conversations Paging Next Example
+  name: HubSpot Conversations Paging Next Example
   slug: hubspot-conversations-paging-next-example
 - key_count: 7
-  name: Hubspot Conversations Send Message Request Example
+  name: HubSpot Conversations Send Message Request Example
   slug: hubspot-conversations-send-message-request-example
 - key_count: 2
-  name: Hubspot Conversations Thread Collection Example
+  name: HubSpot Conversations Thread Collection Example
   slug: hubspot-conversations-thread-collection-example
 - key_count: 14
-  name: Hubspot Conversations Thread Example
+  name: HubSpot Conversations Thread Example
   slug: hubspot-conversations-thread-example
 - key_count: 2
-  name: Hubspot Conversations Update Thread Request Example
+  name: HubSpot Conversations Update Thread Request Example
   slug: hubspot-conversations-update-thread-request-example
 - key_count: 2
-  name: Hubspot Crm Associations Association Definition Collection Example
+  name: HubSpot Crm Associations Association Definition Collection Example
   slug: hubspot-crm-associations-association-definition-collection-example
 - key_count: 7
-  name: Hubspot Crm Associations Association Definition Example
+  name: HubSpot Crm Associations Association Definition Example
   slug: hubspot-crm-associations-association-definition-example
 - key_count: 2
-  name: Hubspot Crm Associations Association Example
+  name: HubSpot Crm Associations Association Example
   slug: hubspot-crm-associations-association-example
 - key_count: 2
-  name: Hubspot Crm Associations Association Label Collection Example
+  name: HubSpot Crm Associations Association Label Collection Example
   slug: hubspot-crm-associations-association-label-collection-example
 - key_count: 3
-  name: Hubspot Crm Associations Association Label Example
+  name: HubSpot Crm Associations Association Label Example
   slug: hubspot-crm-associations-association-label-example
 - key_count: 3
-  name: Hubspot Crm Associations Association Result Example
+  name: HubSpot Crm Associations Association Result Example
   slug: hubspot-crm-associations-association-result-example
 - key_count: 3
-  name: Hubspot Crm Associations Association Type Example
+  name: HubSpot Crm Associations Association Type Example
   slug: hubspot-crm-associations-association-type-example
 - key_count: 2
-  name: Hubspot Crm Associations Association Type Input Example
+  name: HubSpot Crm Associations Association Type Input Example
   slug: hubspot-crm-associations-association-type-input-example
 - key_count: 1
-  name: Hubspot Crm Associations Batch Association Archive Input Example
+  name: HubSpot Crm Associations Batch Association Archive Input Example
   slug: hubspot-crm-associations-batch-association-archive-input-example
 - key_count: 3
-  name: Hubspot Crm Associations Batch Association Archive Item Example
+  name: HubSpot Crm Associations Batch Association Archive Item Example
   slug: hubspot-crm-associations-batch-association-archive-item-example
 - key_count: 1
-  name: Hubspot Crm Associations Batch Association Create Input Example
+  name: HubSpot Crm Associations Batch Association Create Input Example
   slug: hubspot-crm-associations-batch-association-create-input-example
 - key_count: 3
-  name: Hubspot Crm Associations Batch Association Create Item Example
+  name: HubSpot Crm Associations Batch Association Create Item Example
   slug: hubspot-crm-associations-batch-association-create-item-example
 - key_count: 1
-  name: Hubspot Crm Associations Batch Association Read Input Example
+  name: HubSpot Crm Associations Batch Association Read Input Example
   slug: hubspot-crm-associations-batch-association-read-input-example
 - key_count: 8
-  name: Hubspot Crm Associations Batch Association Response Example
+  name: HubSpot Crm Associations Batch Association Response Example
   slug: hubspot-crm-associations-batch-association-response-example
 - key_count: 2
-  name: Hubspot Crm Associations Create Association Input Example
+  name: HubSpot Crm Associations Create Association Input Example
   slug: hubspot-crm-associations-create-association-input-example
 - key_count: 3
-  name: Hubspot Crm Associations Create Label Input Example
+  name: HubSpot Crm Associations Create Label Input Example
   slug: hubspot-crm-associations-create-label-input-example
 - key_count: 5
-  name: Hubspot Crm Associations Error Detail Example
+  name: HubSpot Crm Associations Error Detail Example
   slug: hubspot-crm-associations-error-detail-example
 - key_count: 7
-  name: Hubspot Crm Associations Error Example
+  name: HubSpot Crm Associations Error Example
   slug: hubspot-crm-associations-error-example
 - key_count: 1
-  name: Hubspot Crm Associations Object Reference Example
+  name: HubSpot Crm Associations Object Reference Example
   slug: hubspot-crm-associations-object-reference-example
 - key_count: 1
-  name: Hubspot Crm Associations Paging Example
+  name: HubSpot Crm Associations Paging Example
   slug: hubspot-crm-associations-paging-example
 - key_count: 2
-  name: Hubspot Crm Associations Paging Next Example
+  name: HubSpot Crm Associations Paging Next Example
   slug: hubspot-crm-associations-paging-next-example
 - key_count: 7
-  name: Hubspot Crm Associations Standard Error Example
+  name: HubSpot Crm Associations Standard Error Example
   slug: hubspot-crm-associations-standard-error-example
 - key_count: 2
-  name: Hubspot Crm Companies Association Example
+  name: HubSpot Crm Companies Association Example
   slug: hubspot-crm-companies-association-example
 - key_count: 1
-  name: Hubspot Crm Companies Batch Archive Input Example
+  name: HubSpot Crm Companies Batch Archive Input Example
   slug: hubspot-crm-companies-batch-archive-input-example
 - key_count: 1
-  name: Hubspot Crm Companies Batch Create Input Example
+  name: HubSpot Crm Companies Batch Create Input Example
   slug: hubspot-crm-companies-batch-create-input-example
 - key_count: 2
-  name: Hubspot Crm Companies Batch Read Input Example
+  name: HubSpot Crm Companies Batch Read Input Example
   slug: hubspot-crm-companies-batch-read-input-example
 - key_count: 3
-  name: Hubspot Crm Companies Batch Response Company Example
+  name: HubSpot Crm Companies Batch Response Company Example
   slug: hubspot-crm-companies-batch-response-company-example
 - key_count: 1
-  name: Hubspot Crm Companies Batch Update Input Example
+  name: HubSpot Crm Companies Batch Update Input Example
   slug: hubspot-crm-companies-batch-update-input-example
 - key_count: 2
-  name: Hubspot Crm Companies Collection Response Association Example
+  name: HubSpot Crm Companies Collection Response Association Example
   slug: hubspot-crm-companies-collection-response-association-example
 - key_count: 2
-  name: Hubspot Crm Companies Collection Response Company Example
+  name: HubSpot Crm Companies Collection Response Company Example
   slug: hubspot-crm-companies-collection-response-company-example
 - key_count: 6
-  name: Hubspot Crm Companies Company Example
+  name: HubSpot Crm Companies Company Example
   slug: hubspot-crm-companies-company-example
 - key_count: 4
-  name: Hubspot Crm Companies Error Example
+  name: HubSpot Crm Companies Error Example
   slug: hubspot-crm-companies-error-example
 - key_count: 3
-  name: Hubspot Crm Companies Filter Example
+  name: HubSpot Crm Companies Filter Example
   slug: hubspot-crm-companies-filter-example
 - key_count: 1
-  name: Hubspot Crm Companies Filter Group Example
+  name: HubSpot Crm Companies Filter Group Example
   slug: hubspot-crm-companies-filter-group-example
 - key_count: 1
-  name: Hubspot Crm Companies Paging Example
+  name: HubSpot Crm Companies Paging Example
   slug: hubspot-crm-companies-paging-example
 - key_count: 6
-  name: Hubspot Crm Companies Search Request Example
+  name: HubSpot Crm Companies Search Request Example
   slug: hubspot-crm-companies-search-request-example
 - key_count: 1
-  name: Hubspot Crm Companies Simple Public Object Input Example
+  name: HubSpot Crm Companies Simple Public Object Input Example
   slug: hubspot-crm-companies-simple-public-object-input-example
 - key_count: 2
-  name: Hubspot Crm Contacts Association Example
+  name: HubSpot Crm Contacts Association Example
   slug: hubspot-crm-contacts-association-example
 - key_count: 1
-  name: Hubspot Crm Contacts Batch Archive Input Example
+  name: HubSpot Crm Contacts Batch Archive Input Example
   slug: hubspot-crm-contacts-batch-archive-input-example
 - key_count: 1
-  name: Hubspot Crm Contacts Batch Create Input Example
+  name: HubSpot Crm Contacts Batch Create Input Example
   slug: hubspot-crm-contacts-batch-create-input-example
 - key_count: 2
-  name: Hubspot Crm Contacts Batch Read Input Example
+  name: HubSpot Crm Contacts Batch Read Input Example
   slug: hubspot-crm-contacts-batch-read-input-example
 - key_count: 3
-  name: Hubspot Crm Contacts Batch Response Contact Example
+  name: HubSpot Crm Contacts Batch Response Contact Example
   slug: hubspot-crm-contacts-batch-response-contact-example
 - key_count: 1
-  name: Hubspot Crm Contacts Batch Update Input Example
+  name: HubSpot Crm Contacts Batch Update Input Example
   slug: hubspot-crm-contacts-batch-update-input-example
 - key_count: 2
-  name: Hubspot Crm Contacts Collection Response Association Example
+  name: HubSpot Crm Contacts Collection Response Association Example
   slug: hubspot-crm-contacts-collection-response-association-example
 - key_count: 2
-  name: Hubspot Crm Contacts Collection Response Contact Example
+  name: HubSpot Crm Contacts Collection Response Contact Example
   slug: hubspot-crm-contacts-collection-response-contact-example
 - key_count: 6
-  name: Hubspot Crm Contacts Contact Example
+  name: HubSpot Crm Contacts Contact Example
   slug: hubspot-crm-contacts-contact-example
 - key_count: 4
-  name: Hubspot Crm Contacts Error Example
+  name: HubSpot Crm Contacts Error Example
   slug: hubspot-crm-contacts-error-example
 - key_count: 3
-  name: Hubspot Crm Contacts Filter Example
+  name: HubSpot Crm Contacts Filter Example
   slug: hubspot-crm-contacts-filter-example
 - key_count: 1
-  name: Hubspot Crm Contacts Filter Group Example
+  name: HubSpot Crm Contacts Filter Group Example
   slug: hubspot-crm-contacts-filter-group-example
 - key_count: 1
-  name: Hubspot Crm Contacts Paging Example
+  name: HubSpot Crm Contacts Paging Example
   slug: hubspot-crm-contacts-paging-example
 - key_count: 6
-  name: Hubspot Crm Contacts Search Request Example
+  name: HubSpot Crm Contacts Search Request Example
   slug: hubspot-crm-contacts-search-request-example
 - key_count: 1
-  name: Hubspot Crm Contacts Simple Public Object Input Example
+  name: HubSpot Crm Contacts Simple Public Object Input Example
   slug: hubspot-crm-contacts-simple-public-object-input-example
 - key_count: 2
-  name: Hubspot Crm Deals Association Example
+  name: HubSpot Crm Deals Association Example
   slug: hubspot-crm-deals-association-example
 - key_count: 1
-  name: Hubspot Crm Deals Batch Archive Input Example
+  name: HubSpot Crm Deals Batch Archive Input Example
   slug: hubspot-crm-deals-batch-archive-input-example
 - key_count: 1
-  name: Hubspot Crm Deals Batch Create Input Example
+  name: HubSpot Crm Deals Batch Create Input Example
   slug: hubspot-crm-deals-batch-create-input-example
 - key_count: 2
-  name: Hubspot Crm Deals Batch Read Input Example
+  name: HubSpot Crm Deals Batch Read Input Example
   slug: hubspot-crm-deals-batch-read-input-example
 - key_count: 3
-  name: Hubspot Crm Deals Batch Response Deal Example
+  name: HubSpot Crm Deals Batch Response Deal Example
   slug: hubspot-crm-deals-batch-response-deal-example
 - key_count: 1
-  name: Hubspot Crm Deals Batch Update Input Example
+  name: HubSpot Crm Deals Batch Update Input Example
   slug: hubspot-crm-deals-batch-update-input-example
 - key_count: 2
-  name: Hubspot Crm Deals Collection Response Association Example
+  name: HubSpot Crm Deals Collection Response Association Example
   slug: hubspot-crm-deals-collection-response-association-example
 - key_count: 2
-  name: Hubspot Crm Deals Collection Response Deal Example
+  name: HubSpot Crm Deals Collection Response Deal Example
   slug: hubspot-crm-deals-collection-response-deal-example
 - key_count: 6
-  name: Hubspot Crm Deals Deal Example
+  name: HubSpot Crm Deals Deal Example
   slug: hubspot-crm-deals-deal-example
 - key_count: 4
-  name: Hubspot Crm Deals Error Example
+  name: HubSpot Crm Deals Error Example
   slug: hubspot-crm-deals-error-example
 - key_count: 3
-  name: Hubspot Crm Deals Filter Example
+  name: HubSpot Crm Deals Filter Example
   slug: hubspot-crm-deals-filter-example
 - key_count: 1
-  name: Hubspot Crm Deals Filter Group Example
+  name: HubSpot Crm Deals Filter Group Example
   slug: hubspot-crm-deals-filter-group-example
 - key_count: 1
-  name: Hubspot Crm Deals Paging Example
+  name: HubSpot Crm Deals Paging Example
   slug: hubspot-crm-deals-paging-example
 - key_count: 6
-  name: Hubspot Crm Deals Search Request Example
+  name: HubSpot Crm Deals Search Request Example
   slug: hubspot-crm-deals-search-request-example
 - key_count: 1
-  name: Hubspot Crm Deals Simple Public Object Input Example
+  name: HubSpot Crm Deals Simple Public Object Input Example
   slug: hubspot-crm-deals-simple-public-object-input-example
 - key_count: 1
-  name: Hubspot Crm Feature Flags Batch Delete Input Example
+  name: HubSpot Crm Feature Flags Batch Delete Input Example
   slug: hubspot-crm-feature-flags-batch-delete-input-example
 - key_count: 1
-  name: Hubspot Crm Feature Flags Batch Delete Input Item Example
+  name: HubSpot Crm Feature Flags Batch Delete Input Item Example
   slug: hubspot-crm-feature-flags-batch-delete-input-item-example
 - key_count: 4
-  name: Hubspot Crm Feature Flags Batch Error Example
+  name: HubSpot Crm Feature Flags Batch Error Example
   slug: hubspot-crm-feature-flags-batch-error-example
 - key_count: 1
-  name: Hubspot Crm Feature Flags Batch Portal Flag State Input Example
+  name: HubSpot Crm Feature Flags Batch Portal Flag State Input Example
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-input-example
 - key_count: 2
-  name: Hubspot Crm Feature Flags Batch Portal Flag State Input Item Example
+  name: HubSpot Crm Feature Flags Batch Portal Flag State Input Item Example
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-input-item-example
 - key_count: 4
-  name: Hubspot Crm Feature Flags Batch Portal Flag State Response Example
+  name: HubSpot Crm Feature Flags Batch Portal Flag State Response Example
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-response-example
 - key_count: 5
-  name: Hubspot Crm Feature Flags Batch Portal Flag State Response With Errors Example
+  name: HubSpot Crm Feature Flags Batch Portal Flag State Response With Errors Example
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-response-with-errors-example
 - key_count: 5
-  name: Hubspot Crm Feature Flags Error Detail Example
+  name: HubSpot Crm Feature Flags Error Detail Example
   slug: hubspot-crm-feature-flags-error-detail-example
 - key_count: 7
-  name: Hubspot Crm Feature Flags Error Example
+  name: HubSpot Crm Feature Flags Error Example
   slug: hubspot-crm-feature-flags-error-example
 - key_count: 4
-  name: Hubspot Crm Feature Flags Feature Flag Example
+  name: HubSpot Crm Feature Flags Feature Flag Example
   slug: hubspot-crm-feature-flags-feature-flag-example
 - key_count: 1
-  name: Hubspot Crm Feature Flags Feature Flag Input Example
+  name: HubSpot Crm Feature Flags Feature Flag Input Example
   slug: hubspot-crm-feature-flags-feature-flag-input-example
 - key_count: 1
-  name: Hubspot Crm Feature Flags Paging Example
+  name: HubSpot Crm Feature Flags Paging Example
   slug: hubspot-crm-feature-flags-paging-example
 - key_count: 2
-  name: Hubspot Crm Feature Flags Paging Next Example
+  name: HubSpot Crm Feature Flags Paging Next Example
   slug: hubspot-crm-feature-flags-paging-next-example
 - key_count: 2
-  name: Hubspot Crm Feature Flags Portal Flag State Collection Example
+  name: HubSpot Crm Feature Flags Portal Flag State Collection Example
   slug: hubspot-crm-feature-flags-portal-flag-state-collection-example
 - key_count: 4
-  name: Hubspot Crm Feature Flags Portal Flag State Example
+  name: HubSpot Crm Feature Flags Portal Flag State Example
   slug: hubspot-crm-feature-flags-portal-flag-state-example
 - key_count: 1
-  name: Hubspot Crm Feature Flags Portal Flag State Input Example
+  name: HubSpot Crm Feature Flags Portal Flag State Input Example
   slug: hubspot-crm-feature-flags-portal-flag-state-input-example
 - key_count: 2
-  name: Hubspot Crm Lists Collection Response List Example
+  name: HubSpot Crm Lists Collection Response List Example
   slug: hubspot-crm-lists-collection-response-list-example
 - key_count: 2
-  name: Hubspot Crm Lists Collection Response Membership Example
+  name: HubSpot Crm Lists Collection Response Membership Example
   slug: hubspot-crm-lists-collection-response-membership-example
 - key_count: 4
-  name: Hubspot Crm Lists Error Example
+  name: HubSpot Crm Lists Error Example
   slug: hubspot-crm-lists-error-example
 - key_count: 4
-  name: Hubspot Crm Lists List Create Request Example
+  name: HubSpot Crm Lists List Create Request Example
   slug: hubspot-crm-lists-list-create-request-example
 - key_count: 9
-  name: Hubspot Crm Lists List Example
+  name: HubSpot Crm Lists List Example
   slug: hubspot-crm-lists-list-example
 - key_count: 2
-  name: Hubspot Crm Lists Membership Change Request Example
+  name: HubSpot Crm Lists Membership Change Request Example
   slug: hubspot-crm-lists-membership-change-request-example
 - key_count: 4
-  name: Hubspot Crm Lists Membership Change Response Example
+  name: HubSpot Crm Lists Membership Change Response Example
   slug: hubspot-crm-lists-membership-change-response-example
 - key_count: 2
-  name: Hubspot Crm Lists Membership Example
+  name: HubSpot Crm Lists Membership Example
   slug: hubspot-crm-lists-membership-example
 - key_count: 1
-  name: Hubspot Crm Lists Paging Example
+  name: HubSpot Crm Lists Paging Example
   slug: hubspot-crm-lists-paging-example
 - key_count: 5
-  name: Hubspot Crm Search Crm Object Example
+  name: HubSpot Crm Search Crm Object Example
   slug: hubspot-crm-search-crm-object-example
 - key_count: 5
-  name: Hubspot Crm Search Error Example
+  name: HubSpot Crm Search Error Example
   slug: hubspot-crm-search-error-example
 - key_count: 5
-  name: Hubspot Crm Search Filter Example
+  name: HubSpot Crm Search Filter Example
   slug: hubspot-crm-search-filter-example
 - key_count: 1
-  name: Hubspot Crm Search Filter Group Example
+  name: HubSpot Crm Search Filter Group Example
   slug: hubspot-crm-search-filter-group-example
 - key_count: 1
-  name: Hubspot Crm Search Paging Example
+  name: HubSpot Crm Search Paging Example
   slug: hubspot-crm-search-paging-example
 - key_count: 6
-  name: Hubspot Crm Search Search Request Example
+  name: HubSpot Crm Search Search Request Example
   slug: hubspot-crm-search-search-request-example
 - key_count: 3
-  name: Hubspot Crm Search Search Response Example
+  name: HubSpot Crm Search Search Response Example
   slug: hubspot-crm-search-search-response-example
 - key_count: 2
-  name: Hubspot Crm Search Sort Example
+  name: HubSpot Crm Search Sort Example
   slug: hubspot-crm-search-sort-example
 - key_count: 2
-  name: Hubspot Crm Tickets Association Example
+  name: HubSpot Crm Tickets Association Example
   slug: hubspot-crm-tickets-association-example
 - key_count: 1
-  name: Hubspot Crm Tickets Batch Archive Input Example
+  name: HubSpot Crm Tickets Batch Archive Input Example
   slug: hubspot-crm-tickets-batch-archive-input-example
 - key_count: 1
-  name: Hubspot Crm Tickets Batch Create Input Example
+  name: HubSpot Crm Tickets Batch Create Input Example
   slug: hubspot-crm-tickets-batch-create-input-example
 - key_count: 2
-  name: Hubspot Crm Tickets Batch Read Input Example
+  name: HubSpot Crm Tickets Batch Read Input Example
   slug: hubspot-crm-tickets-batch-read-input-example
 - key_count: 3
-  name: Hubspot Crm Tickets Batch Response Ticket Example
+  name: HubSpot Crm Tickets Batch Response Ticket Example
   slug: hubspot-crm-tickets-batch-response-ticket-example
 - key_count: 1
-  name: Hubspot Crm Tickets Batch Update Input Example
+  name: HubSpot Crm Tickets Batch Update Input Example
   slug: hubspot-crm-tickets-batch-update-input-example
 - key_count: 2
-  name: Hubspot Crm Tickets Collection Response Association Example
+  name: HubSpot Crm Tickets Collection Response Association Example
   slug: hubspot-crm-tickets-collection-response-association-example
 - key_count: 2
-  name: Hubspot Crm Tickets Collection Response Ticket Example
+  name: HubSpot Crm Tickets Collection Response Ticket Example
   slug: hubspot-crm-tickets-collection-response-ticket-example
 - key_count: 4
-  name: Hubspot Crm Tickets Error Example
+  name: HubSpot Crm Tickets Error Example
   slug: hubspot-crm-tickets-error-example
 - key_count: 3
-  name: Hubspot Crm Tickets Filter Example
+  name: HubSpot Crm Tickets Filter Example
   slug: hubspot-crm-tickets-filter-example
 - key_count: 1
-  name: Hubspot Crm Tickets Filter Group Example
+  name: HubSpot Crm Tickets Filter Group Example
   slug: hubspot-crm-tickets-filter-group-example
 - key_count: 1
-  name: Hubspot Crm Tickets Paging Example
+  name: HubSpot Crm Tickets Paging Example
   slug: hubspot-crm-tickets-paging-example
 - key_count: 6
-  name: Hubspot Crm Tickets Search Request Example
+  name: HubSpot Crm Tickets Search Request Example
   slug: hubspot-crm-tickets-search-request-example
 - key_count: 1
-  name: Hubspot Crm Tickets Simple Public Object Input Example
+  name: HubSpot Crm Tickets Simple Public Object Input Example
   slug: hubspot-crm-tickets-simple-public-object-input-example
 - key_count: 6
-  name: Hubspot Crm Tickets Ticket Example
+  name: HubSpot Crm Tickets Ticket Example
   slug: hubspot-crm-tickets-ticket-example
 - key_count: 2
-  name: Hubspot Custom Workflow Actions Action Definition Collection Example
+  name: HubSpot Custom Workflow Actions Action Definition Collection Example
   slug: hubspot-custom-workflow-actions-action-definition-collection-example
 - key_count: 10
-  name: Hubspot Custom Workflow Actions Action Definition Example
+  name: HubSpot Custom Workflow Actions Action Definition Example
   slug: hubspot-custom-workflow-actions-action-definition-example
 - key_count: 7
-  name: Hubspot Custom Workflow Actions Action Definition Input Example
+  name: HubSpot Custom Workflow Actions Action Definition Input Example
   slug: hubspot-custom-workflow-actions-action-definition-input-example
 - key_count: 7
-  name: Hubspot Custom Workflow Actions Action Definition Patch Example
+  name: HubSpot Custom Workflow Actions Action Definition Patch Example
   slug: hubspot-custom-workflow-actions-action-definition-patch-example
 - key_count: 2
-  name: Hubspot Custom Workflow Actions Action Definition Revision Collection Example
+  name: HubSpot Custom Workflow Actions Action Definition Revision Collection Example
   slug: hubspot-custom-workflow-actions-action-definition-revision-collection-example
 - key_count: 3
-  name: Hubspot Custom Workflow Actions Action Definition Revision Example
+  name: HubSpot Custom Workflow Actions Action Definition Revision Example
   slug: hubspot-custom-workflow-actions-action-definition-revision-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Action Function Collection Example
+  name: HubSpot Custom Workflow Actions Action Function Collection Example
   slug: hubspot-custom-workflow-actions-action-function-collection-example
 - key_count: 3
-  name: Hubspot Custom Workflow Actions Action Function Example
+  name: HubSpot Custom Workflow Actions Action Function Example
   slug: hubspot-custom-workflow-actions-action-function-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Action Function Input Example
+  name: HubSpot Custom Workflow Actions Action Function Input Example
   slug: hubspot-custom-workflow-actions-action-function-input-example
 - key_count: 2
-  name: Hubspot Custom Workflow Actions Action Function Reference Example
+  name: HubSpot Custom Workflow Actions Action Function Reference Example
   slug: hubspot-custom-workflow-actions-action-function-reference-example
 - key_count: 4
-  name: Hubspot Custom Workflow Actions Action Labels Example
+  name: HubSpot Custom Workflow Actions Action Labels Example
   slug: hubspot-custom-workflow-actions-action-labels-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Batch Callback Completion Request Example
+  name: HubSpot Custom Workflow Actions Batch Callback Completion Request Example
   slug: hubspot-custom-workflow-actions-batch-callback-completion-request-example
 - key_count: 3
-  name: Hubspot Custom Workflow Actions Batch Callback Error Example
+  name: HubSpot Custom Workflow Actions Batch Callback Error Example
   slug: hubspot-custom-workflow-actions-batch-callback-error-example
 - key_count: 2
-  name: Hubspot Custom Workflow Actions Batch Callback Input Example
+  name: HubSpot Custom Workflow Actions Batch Callback Input Example
   slug: hubspot-custom-workflow-actions-batch-callback-input-example
 - key_count: 2
-  name: Hubspot Custom Workflow Actions Batch Callback Response Example
+  name: HubSpot Custom Workflow Actions Batch Callback Response Example
   slug: hubspot-custom-workflow-actions-batch-callback-response-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Callback Completion Request Example
+  name: HubSpot Custom Workflow Actions Callback Completion Request Example
   slug: hubspot-custom-workflow-actions-callback-completion-request-example
 - key_count: 5
-  name: Hubspot Custom Workflow Actions Error Detail Example
+  name: HubSpot Custom Workflow Actions Error Detail Example
   slug: hubspot-custom-workflow-actions-error-detail-example
 - key_count: 7
-  name: Hubspot Custom Workflow Actions Error Example
+  name: HubSpot Custom Workflow Actions Error Example
   slug: hubspot-custom-workflow-actions-error-example
 - key_count: 3
-  name: Hubspot Custom Workflow Actions Field Option Example
+  name: HubSpot Custom Workflow Actions Field Option Example
   slug: hubspot-custom-workflow-actions-field-option-example
 - key_count: 6
-  name: Hubspot Custom Workflow Actions Field Type Definition Example
+  name: HubSpot Custom Workflow Actions Field Type Definition Example
   slug: hubspot-custom-workflow-actions-field-type-definition-example
 - key_count: 3
-  name: Hubspot Custom Workflow Actions Input Field Example
+  name: HubSpot Custom Workflow Actions Input Field Example
   slug: hubspot-custom-workflow-actions-input-field-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Object Request Options Example
+  name: HubSpot Custom Workflow Actions Object Request Options Example
   slug: hubspot-custom-workflow-actions-object-request-options-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Output Field Example
+  name: HubSpot Custom Workflow Actions Output Field Example
   slug: hubspot-custom-workflow-actions-output-field-example
 - key_count: 1
-  name: Hubspot Custom Workflow Actions Paging Example
+  name: HubSpot Custom Workflow Actions Paging Example
   slug: hubspot-custom-workflow-actions-paging-example
 - key_count: 3
-  name: Hubspot Domains Domain Collection Response Example
+  name: HubSpot Domains Domain Collection Response Example
   slug: hubspot-domains-domain-collection-response-example
 - key_count: 21
-  name: Hubspot Domains Domain Example
+  name: HubSpot Domains Domain Example
   slug: hubspot-domains-domain-example
 - key_count: 5
-  name: Hubspot Domains Error Detail Example
+  name: HubSpot Domains Error Detail Example
   slug: hubspot-domains-error-detail-example
 - key_count: 7
-  name: Hubspot Domains Error Example
+  name: HubSpot Domains Error Example
   slug: hubspot-domains-error-example
 - key_count: 1
-  name: Hubspot Domains Forward Paging Example
+  name: HubSpot Domains Forward Paging Example
   slug: hubspot-domains-forward-paging-example
 - key_count: 2
-  name: Hubspot Domains Next Page Example
+  name: HubSpot Domains Next Page Example
   slug: hubspot-domains-next-page-example
 - key_count: 2
-  name: Hubspot Engagement Calls Association Input Example
+  name: HubSpot Engagement Calls Association Input Example
   slug: hubspot-engagement-calls-association-input-example
 - key_count: 2
-  name: Hubspot Engagement Calls Association Type Example
+  name: HubSpot Engagement Calls Association Type Example
   slug: hubspot-engagement-calls-association-type-example
 - key_count: 1
-  name: Hubspot Engagement Calls Batch Archive Calls Request Example
+  name: HubSpot Engagement Calls Batch Archive Calls Request Example
   slug: hubspot-engagement-calls-batch-archive-calls-request-example
 - key_count: 7
-  name: Hubspot Engagement Calls Batch Calls Response Example
+  name: HubSpot Engagement Calls Batch Calls Response Example
   slug: hubspot-engagement-calls-batch-calls-response-example
 - key_count: 1
-  name: Hubspot Engagement Calls Batch Create Calls Request Example
+  name: HubSpot Engagement Calls Batch Create Calls Request Example
   slug: hubspot-engagement-calls-batch-create-calls-request-example
 - key_count: 5
-  name: Hubspot Engagement Calls Batch Error Example
+  name: HubSpot Engagement Calls Batch Error Example
   slug: hubspot-engagement-calls-batch-error-example
 - key_count: 4
-  name: Hubspot Engagement Calls Batch Read Calls Request Example
+  name: HubSpot Engagement Calls Batch Read Calls Request Example
   slug: hubspot-engagement-calls-batch-read-calls-request-example
 - key_count: 1
-  name: Hubspot Engagement Calls Batch Read Input Example
+  name: HubSpot Engagement Calls Batch Read Input Example
   slug: hubspot-engagement-calls-batch-read-input-example
 - key_count: 1
-  name: Hubspot Engagement Calls Batch Update Calls Request Example
+  name: HubSpot Engagement Calls Batch Update Calls Request Example
   slug: hubspot-engagement-calls-batch-update-calls-request-example
 - key_count: 2
-  name: Hubspot Engagement Calls Batch Update Input Example
+  name: HubSpot Engagement Calls Batch Update Input Example
   slug: hubspot-engagement-calls-batch-update-input-example
 - key_count: 2
-  name: Hubspot Engagement Calls Call Collection Response Example
+  name: HubSpot Engagement Calls Call Collection Response Example
   slug: hubspot-engagement-calls-call-collection-response-example
 - key_count: 2
-  name: Hubspot Engagement Calls Call Create Request Example
+  name: HubSpot Engagement Calls Call Create Request Example
   slug: hubspot-engagement-calls-call-create-request-example
 - key_count: 7
-  name: Hubspot Engagement Calls Call Example
+  name: HubSpot Engagement Calls Call Example
   slug: hubspot-engagement-calls-call-example
 - key_count: 6
-  name: Hubspot Engagement Calls Call Search Request Example
+  name: HubSpot Engagement Calls Call Search Request Example
   slug: hubspot-engagement-calls-call-search-request-example
 - key_count: 3
-  name: Hubspot Engagement Calls Call Search Response Example
+  name: HubSpot Engagement Calls Call Search Response Example
   slug: hubspot-engagement-calls-call-search-response-example
 - key_count: 1
-  name: Hubspot Engagement Calls Call Update Request Example
+  name: HubSpot Engagement Calls Call Update Request Example
   slug: hubspot-engagement-calls-call-update-request-example
 - key_count: 5
-  name: Hubspot Engagement Calls Error Detail Example
+  name: HubSpot Engagement Calls Error Detail Example
   slug: hubspot-engagement-calls-error-detail-example
 - key_count: 7
-  name: Hubspot Engagement Calls Error Example
+  name: HubSpot Engagement Calls Error Example
   slug: hubspot-engagement-calls-error-example
 - key_count: 5
-  name: Hubspot Engagement Calls Filter Example
+  name: HubSpot Engagement Calls Filter Example
   slug: hubspot-engagement-calls-filter-example
 - key_count: 1
-  name: Hubspot Engagement Calls Filter Group Example
+  name: HubSpot Engagement Calls Filter Group Example
   slug: hubspot-engagement-calls-filter-group-example
 - key_count: 2
-  name: Hubspot Engagement Calls Gdpr Delete Request Example
+  name: HubSpot Engagement Calls Gdpr Delete Request Example
   slug: hubspot-engagement-calls-gdpr-delete-request-example
 - key_count: 2
-  name: Hubspot Engagement Calls Next Page Example
+  name: HubSpot Engagement Calls Next Page Example
   slug: hubspot-engagement-calls-next-page-example
 - key_count: 1
-  name: Hubspot Engagement Calls Paging Example
+  name: HubSpot Engagement Calls Paging Example
   slug: hubspot-engagement-calls-paging-example
 - key_count: 6
-  name: Hubspot Engagement Calls Property History Example
+  name: HubSpot Engagement Calls Property History Example
   slug: hubspot-engagement-calls-property-history-example
 - key_count: 2
-  name: Hubspot Engagement Calls Sort Option Example
+  name: HubSpot Engagement Calls Sort Option Example
   slug: hubspot-engagement-calls-sort-option-example
 - key_count: 2
-  name: Hubspot Engagement Emails Association Example
+  name: HubSpot Engagement Emails Association Example
   slug: hubspot-engagement-emails-association-example
 - key_count: 1
-  name: Hubspot Engagement Emails Batch Create Input Example
+  name: HubSpot Engagement Emails Batch Create Input Example
   slug: hubspot-engagement-emails-batch-create-input-example
 - key_count: 2
-  name: Hubspot Engagement Emails Batch Read Input Example
+  name: HubSpot Engagement Emails Batch Read Input Example
   slug: hubspot-engagement-emails-batch-read-input-example
 - key_count: 1
-  name: Hubspot Engagement Emails Batch Update Input Example
+  name: HubSpot Engagement Emails Batch Update Input Example
   slug: hubspot-engagement-emails-batch-update-input-example
 - key_count: 2
-  name: Hubspot Engagement Emails Collection Response Association Example
+  name: HubSpot Engagement Emails Collection Response Association Example
   slug: hubspot-engagement-emails-collection-response-association-example
 - key_count: 4
-  name: Hubspot Engagement Emails Error Example
+  name: HubSpot Engagement Emails Error Example
   slug: hubspot-engagement-emails-error-example
 - key_count: 3
-  name: Hubspot Engagement Emails Filter Example
+  name: HubSpot Engagement Emails Filter Example
   slug: hubspot-engagement-emails-filter-example
 - key_count: 1
-  name: Hubspot Engagement Emails Filter Group Example
+  name: HubSpot Engagement Emails Filter Group Example
   slug: hubspot-engagement-emails-filter-group-example
 - key_count: 1
-  name: Hubspot Engagement Emails Paging Example
+  name: HubSpot Engagement Emails Paging Example
   slug: hubspot-engagement-emails-paging-example
 - key_count: 6
-  name: Hubspot Engagement Emails Search Request Example
+  name: HubSpot Engagement Emails Search Request Example
   slug: hubspot-engagement-emails-search-request-example
 - key_count: 1
-  name: Hubspot Engagement Emails Simple Public Object Input Example
+  name: HubSpot Engagement Emails Simple Public Object Input Example
   slug: hubspot-engagement-emails-simple-public-object-input-example
 - key_count: 2
-  name: Hubspot Engagement Meetings Association Example
+  name: HubSpot Engagement Meetings Association Example
   slug: hubspot-engagement-meetings-association-example
 - key_count: 1
-  name: Hubspot Engagement Meetings Batch Create Input Example
+  name: HubSpot Engagement Meetings Batch Create Input Example
   slug: hubspot-engagement-meetings-batch-create-input-example
 - key_count: 2
-  name: Hubspot Engagement Meetings Batch Read Input Example
+  name: HubSpot Engagement Meetings Batch Read Input Example
   slug: hubspot-engagement-meetings-batch-read-input-example
 - key_count: 3
-  name: Hubspot Engagement Meetings Batch Response Meeting Example
+  name: HubSpot Engagement Meetings Batch Response Meeting Example
   slug: hubspot-engagement-meetings-batch-response-meeting-example
 - key_count: 1
-  name: Hubspot Engagement Meetings Batch Update Input Example
+  name: HubSpot Engagement Meetings Batch Update Input Example
   slug: hubspot-engagement-meetings-batch-update-input-example
 - key_count: 2
-  name: Hubspot Engagement Meetings Collection Response Association Example
+  name: HubSpot Engagement Meetings Collection Response Association Example
   slug: hubspot-engagement-meetings-collection-response-association-example
 - key_count: 2
-  name: Hubspot Engagement Meetings Collection Response Meeting Example
+  name: HubSpot Engagement Meetings Collection Response Meeting Example
   slug: hubspot-engagement-meetings-collection-response-meeting-example
 - key_count: 4
-  name: Hubspot Engagement Meetings Error Example
+  name: HubSpot Engagement Meetings Error Example
   slug: hubspot-engagement-meetings-error-example
 - key_count: 3
-  name: Hubspot Engagement Meetings Filter Example
+  name: HubSpot Engagement Meetings Filter Example
   slug: hubspot-engagement-meetings-filter-example
 - key_count: 1
-  name: Hubspot Engagement Meetings Filter Group Example
+  name: HubSpot Engagement Meetings Filter Group Example
   slug: hubspot-engagement-meetings-filter-group-example
 - key_count: 6
-  name: Hubspot Engagement Meetings Meeting Example
+  name: HubSpot Engagement Meetings Meeting Example
   slug: hubspot-engagement-meetings-meeting-example
 - key_count: 1
-  name: Hubspot Engagement Meetings Paging Example
+  name: HubSpot Engagement Meetings Paging Example
   slug: hubspot-engagement-meetings-paging-example
 - key_count: 6
-  name: Hubspot Engagement Meetings Search Request Example
+  name: HubSpot Engagement Meetings Search Request Example
   slug: hubspot-engagement-meetings-search-request-example
 - key_count: 1
-  name: Hubspot Engagement Meetings Simple Public Object Input Example
+  name: HubSpot Engagement Meetings Simple Public Object Input Example
   slug: hubspot-engagement-meetings-simple-public-object-input-example
 - key_count: 2
-  name: Hubspot Engagement Notes Association Input Example
+  name: HubSpot Engagement Notes Association Input Example
   slug: hubspot-engagement-notes-association-input-example
 - key_count: 2
-  name: Hubspot Engagement Notes Association Type Example
+  name: HubSpot Engagement Notes Association Type Example
   slug: hubspot-engagement-notes-association-type-example
 - key_count: 1
-  name: Hubspot Engagement Notes Batch Archive Notes Request Example
+  name: HubSpot Engagement Notes Batch Archive Notes Request Example
   slug: hubspot-engagement-notes-batch-archive-notes-request-example
 - key_count: 1
-  name: Hubspot Engagement Notes Batch Create Notes Request Example
+  name: HubSpot Engagement Notes Batch Create Notes Request Example
   slug: hubspot-engagement-notes-batch-create-notes-request-example
 - key_count: 5
-  name: Hubspot Engagement Notes Batch Error Example
+  name: HubSpot Engagement Notes Batch Error Example
   slug: hubspot-engagement-notes-batch-error-example
 - key_count: 7
-  name: Hubspot Engagement Notes Batch Notes Response Example
+  name: HubSpot Engagement Notes Batch Notes Response Example
   slug: hubspot-engagement-notes-batch-notes-response-example
 - key_count: 1
-  name: Hubspot Engagement Notes Batch Read Input Example
+  name: HubSpot Engagement Notes Batch Read Input Example
   slug: hubspot-engagement-notes-batch-read-input-example
 - key_count: 4
-  name: Hubspot Engagement Notes Batch Read Notes Request Example
+  name: HubSpot Engagement Notes Batch Read Notes Request Example
   slug: hubspot-engagement-notes-batch-read-notes-request-example
 - key_count: 2
-  name: Hubspot Engagement Notes Batch Update Input Example
+  name: HubSpot Engagement Notes Batch Update Input Example
   slug: hubspot-engagement-notes-batch-update-input-example
 - key_count: 1
-  name: Hubspot Engagement Notes Batch Update Notes Request Example
+  name: HubSpot Engagement Notes Batch Update Notes Request Example
   slug: hubspot-engagement-notes-batch-update-notes-request-example
 - key_count: 5
-  name: Hubspot Engagement Notes Error Detail Example
+  name: HubSpot Engagement Notes Error Detail Example
   slug: hubspot-engagement-notes-error-detail-example
 - key_count: 7
-  name: Hubspot Engagement Notes Error Example
+  name: HubSpot Engagement Notes Error Example
   slug: hubspot-engagement-notes-error-example
 - key_count: 5
-  name: Hubspot Engagement Notes Filter Example
+  name: HubSpot Engagement Notes Filter Example
   slug: hubspot-engagement-notes-filter-example
 - key_count: 1
-  name: Hubspot Engagement Notes Filter Group Example
+  name: HubSpot Engagement Notes Filter Group Example
   slug: hubspot-engagement-notes-filter-group-example
 - key_count: 2
-  name: Hubspot Engagement Notes Gdpr Delete Request Example
+  name: HubSpot Engagement Notes Gdpr Delete Request Example
   slug: hubspot-engagement-notes-gdpr-delete-request-example
 - key_count: 2
-  name: Hubspot Engagement Notes Next Page Example
+  name: HubSpot Engagement Notes Next Page Example
   slug: hubspot-engagement-notes-next-page-example
 - key_count: 2
-  name: Hubspot Engagement Notes Note Collection Response Example
+  name: HubSpot Engagement Notes Note Collection Response Example
   slug: hubspot-engagement-notes-note-collection-response-example
 - key_count: 2
-  name: Hubspot Engagement Notes Note Create Request Example
+  name: HubSpot Engagement Notes Note Create Request Example
   slug: hubspot-engagement-notes-note-create-request-example
 - key_count: 7
-  name: Hubspot Engagement Notes Note Example
+  name: HubSpot Engagement Notes Note Example
   slug: hubspot-engagement-notes-note-example
 - key_count: 6
-  name: Hubspot Engagement Notes Note Search Request Example
+  name: HubSpot Engagement Notes Note Search Request Example
   slug: hubspot-engagement-notes-note-search-request-example
 - key_count: 3
-  name: Hubspot Engagement Notes Note Search Response Example
+  name: HubSpot Engagement Notes Note Search Response Example
   slug: hubspot-engagement-notes-note-search-response-example
 - key_count: 1
-  name: Hubspot Engagement Notes Note Update Request Example
+  name: HubSpot Engagement Notes Note Update Request Example
   slug: hubspot-engagement-notes-note-update-request-example
 - key_count: 1
-  name: Hubspot Engagement Notes Paging Example
+  name: HubSpot Engagement Notes Paging Example
   slug: hubspot-engagement-notes-paging-example
 - key_count: 6
-  name: Hubspot Engagement Notes Property History Example
+  name: HubSpot Engagement Notes Property History Example
   slug: hubspot-engagement-notes-property-history-example
 - key_count: 2
-  name: Hubspot Engagement Notes Sort Option Example
+  name: HubSpot Engagement Notes Sort Option Example
   slug: hubspot-engagement-notes-sort-option-example
 - key_count: 2
-  name: Hubspot Engagement Tasks Association Example
+  name: HubSpot Engagement Tasks Association Example
   slug: hubspot-engagement-tasks-association-example
 - key_count: 1
-  name: Hubspot Engagement Tasks Batch Create Input Example
+  name: HubSpot Engagement Tasks Batch Create Input Example
   slug: hubspot-engagement-tasks-batch-create-input-example
 - key_count: 2
-  name: Hubspot Engagement Tasks Batch Read Input Example
+  name: HubSpot Engagement Tasks Batch Read Input Example
   slug: hubspot-engagement-tasks-batch-read-input-example
 - key_count: 3
-  name: Hubspot Engagement Tasks Batch Response Task Example
+  name: HubSpot Engagement Tasks Batch Response Task Example
   slug: hubspot-engagement-tasks-batch-response-task-example
 - key_count: 1
-  name: Hubspot Engagement Tasks Batch Update Input Example
+  name: HubSpot Engagement Tasks Batch Update Input Example
   slug: hubspot-engagement-tasks-batch-update-input-example
 - key_count: 2
-  name: Hubspot Engagement Tasks Collection Response Association Example
+  name: HubSpot Engagement Tasks Collection Response Association Example
   slug: hubspot-engagement-tasks-collection-response-association-example
 - key_count: 2
-  name: Hubspot Engagement Tasks Collection Response Task Example
+  name: HubSpot Engagement Tasks Collection Response Task Example
   slug: hubspot-engagement-tasks-collection-response-task-example
 - key_count: 4
-  name: Hubspot Engagement Tasks Error Example
+  name: HubSpot Engagement Tasks Error Example
   slug: hubspot-engagement-tasks-error-example
 - key_count: 3
-  name: Hubspot Engagement Tasks Filter Example
+  name: HubSpot Engagement Tasks Filter Example
   slug: hubspot-engagement-tasks-filter-example
 - key_count: 1
-  name: Hubspot Engagement Tasks Filter Group Example
+  name: HubSpot Engagement Tasks Filter Group Example
   slug: hubspot-engagement-tasks-filter-group-example
 - key_count: 1
-  name: Hubspot Engagement Tasks Paging Example
+  name: HubSpot Engagement Tasks Paging Example
   slug: hubspot-engagement-tasks-paging-example
 - key_count: 6
-  name: Hubspot Engagement Tasks Search Request Example
+  name: HubSpot Engagement Tasks Search Request Example
   slug: hubspot-engagement-tasks-search-request-example
 - key_count: 1
-  name: Hubspot Engagement Tasks Simple Public Object Input Example
+  name: HubSpot Engagement Tasks Simple Public Object Input Example
   slug: hubspot-engagement-tasks-simple-public-object-input-example
 - key_count: 6
-  name: Hubspot Engagement Tasks Task Example
+  name: HubSpot Engagement Tasks Task Example
   slug: hubspot-engagement-tasks-task-example
 - key_count: 5
-  name: Hubspot Marketing Emal Error Detail Example
+  name: HubSpot Marketing Emal Error Detail Example
   slug: hubspot-marketing-emal-error-detail-example
 - key_count: 7
-  name: Hubspot Marketing Emal Error Example
+  name: HubSpot Marketing Emal Error Example
   slug: hubspot-marketing-emal-error-example
 - key_count: 2
-  name: Hubspot Marketing Emal Next Page Example
+  name: HubSpot Marketing Emal Next Page Example
   slug: hubspot-marketing-emal-next-page-example
 - key_count: 1
-  name: Hubspot Marketing Emal Paging Example
+  name: HubSpot Marketing Emal Paging Example
   slug: hubspot-marketing-emal-paging-example
 - key_count: 2
-  name: Hubspot Marketing Emal Smtp Token Collection Response Example
+  name: HubSpot Marketing Emal Smtp Token Collection Response Example
   slug: hubspot-marketing-emal-smtp-token-collection-response-example
 - key_count: 2
-  name: Hubspot Marketing Emal Smtp Token Create Request Example
+  name: HubSpot Marketing Emal Smtp Token Create Request Example
   slug: hubspot-marketing-emal-smtp-token-create-request-example
 - key_count: 6
-  name: Hubspot Marketing Emal Smtp Token Example
+  name: HubSpot Marketing Emal Smtp Token Example
   slug: hubspot-marketing-emal-smtp-token-example
 - key_count: 7
-  name: Hubspot Marketing Emal Smtp Token With Password Example
+  name: HubSpot Marketing Emal Smtp Token With Password Example
   slug: hubspot-marketing-emal-smtp-token-with-password-example
 - key_count: 9
-  name: Hubspot Oauth Access Token Metadata Example
+  name: HubSpot Oauth Access Token Metadata Example
   slug: hubspot-oauth-access-token-metadata-example
 - key_count: 5
-  name: Hubspot Oauth Error Detail Example
+  name: HubSpot Oauth Error Detail Example
   slug: hubspot-oauth-error-detail-example
 - key_count: 7
-  name: Hubspot Oauth Error Example
+  name: HubSpot Oauth Error Example
   slug: hubspot-oauth-error-example
 - key_count: 6
-  name: Hubspot Oauth Refresh Token Metadata Example
+  name: HubSpot Oauth Refresh Token Metadata Example
   slug: hubspot-oauth-refresh-token-metadata-example
 - key_count: 6
-  name: Hubspot Oauth Token Request Example
+  name: HubSpot Oauth Token Request Example
   slug: hubspot-oauth-token-request-example
 - key_count: 5
-  name: Hubspot Oauth Token Response Example
+  name: HubSpot Oauth Token Response Example
   slug: hubspot-oauth-token-response-example
 - key_count: 5
-  name: Hubspot Source Code Action Response Example
+  name: HubSpot Source Code Action Response Example
   slug: hubspot-source-code-action-response-example
 - key_count: 8
-  name: Hubspot Source Code Asset File Metadata Example
+  name: HubSpot Source Code Asset File Metadata Example
   slug: hubspot-source-code-asset-file-metadata-example
 - key_count: 5
-  name: Hubspot Source Code Error Detail Example
+  name: HubSpot Source Code Error Detail Example
   slug: hubspot-source-code-error-detail-example
 - key_count: 7
-  name: Hubspot Source Code Error Example
+  name: HubSpot Source Code Error Example
   slug: hubspot-source-code-error-example
 - key_count: 1
-  name: Hubspot Source Code File Extract Request Example
+  name: HubSpot Source Code File Extract Request Example
   slug: hubspot-source-code-file-extract-request-example
 - key_count: 1
-  name: Hubspot Source Code File Upload Request Example
+  name: HubSpot Source Code File Upload Request Example
   slug: hubspot-source-code-file-upload-request-example
 - key_count: 2
-  name: Hubspot Source Code Task Locator Example
+  name: HubSpot Source Code Task Locator Example
   slug: hubspot-source-code-task-locator-example
 - key_count: 6
   name: Marketing Emal Api Email Message Example
@@ -4619,7 +4655,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Hubspot Finops
+  name: HubSpot Finops
   primary_unit: seat
   service_category: ''
   slug: hubspot-finops
@@ -7844,1171 +7880,1171 @@ json_structures:
 - name: Engagement Tasks Api Task Structure
   property_count: 6
   slug: engagement-tasks-api-task-structure
-- name: Hubspot Analytics Events Error Detail Structure
+- name: HubSpot Analytics Events Error Detail Structure
   property_count: 5
   slug: hubspot-analytics-events-error-detail-structure
-- name: Hubspot Analytics Events Error Structure
+- name: HubSpot Analytics Events Error Structure
   property_count: 7
   slug: hubspot-analytics-events-error-structure
-- name: Hubspot Analytics Events Event Instance Collection Structure
+- name: HubSpot Analytics Events Event Instance Collection Structure
   property_count: 2
   slug: hubspot-analytics-events-event-instance-collection-structure
-- name: Hubspot Analytics Events Event Instance Structure
+- name: HubSpot Analytics Events Event Instance Structure
   property_count: 6
   slug: hubspot-analytics-events-event-instance-structure
-- name: Hubspot Analytics Events Event Type Collection Structure
+- name: HubSpot Analytics Events Event Type Collection Structure
   property_count: 1
   slug: hubspot-analytics-events-event-type-collection-structure
-- name: Hubspot Analytics Events Paging Next Structure
+- name: HubSpot Analytics Events Paging Next Structure
   property_count: 2
   slug: hubspot-analytics-events-paging-next-structure
-- name: Hubspot Analytics Events Paging Previous Structure
+- name: HubSpot Analytics Events Paging Previous Structure
   property_count: 2
   slug: hubspot-analytics-events-paging-previous-structure
-- name: Hubspot Analytics Events Paging Structure
+- name: HubSpot Analytics Events Paging Structure
   property_count: 2
   slug: hubspot-analytics-events-paging-structure
-- name: Hubspot Authors Attach To Language Group Request Structure
+- name: HubSpot Authors Attach To Language Group Request Structure
   property_count: 4
   slug: hubspot-authors-attach-to-language-group-request-structure
-- name: Hubspot Authors Batch Archive Input Structure
+- name: HubSpot Authors Batch Archive Input Structure
   property_count: 1
   slug: hubspot-authors-batch-archive-input-structure
-- name: Hubspot Authors Batch Create Input Structure
+- name: HubSpot Authors Batch Create Input Structure
   property_count: 1
   slug: hubspot-authors-batch-create-input-structure
-- name: Hubspot Authors Batch Input Item Structure
+- name: HubSpot Authors Batch Input Item Structure
   property_count: 2
   slug: hubspot-authors-batch-input-item-structure
-- name: Hubspot Authors Batch Input Structure
+- name: HubSpot Authors Batch Input Structure
   property_count: 1
   slug: hubspot-authors-batch-input-structure
-- name: Hubspot Authors Batch Read Input Structure
+- name: HubSpot Authors Batch Read Input Structure
   property_count: 1
   slug: hubspot-authors-batch-read-input-structure
-- name: Hubspot Authors Batch Response Structure
+- name: HubSpot Authors Batch Response Structure
   property_count: 6
   slug: hubspot-authors-batch-response-structure
-- name: Hubspot Authors Batch Response With Errors Structure
+- name: HubSpot Authors Batch Response With Errors Structure
   property_count: 0
   slug: hubspot-authors-batch-response-with-errors-structure
-- name: Hubspot Authors Blog Author Collection Structure
+- name: HubSpot Authors Blog Author Collection Structure
   property_count: 3
   slug: hubspot-authors-blog-author-collection-structure
-- name: Hubspot Authors Blog Author Input Structure
+- name: HubSpot Authors Blog Author Input Structure
   property_count: 9
   slug: hubspot-authors-blog-author-input-structure
-- name: Hubspot Authors Blog Author Structure
+- name: HubSpot Authors Blog Author Structure
   property_count: 15
   slug: hubspot-authors-blog-author-structure
-- name: Hubspot Authors Create Language Variation Request Structure
+- name: HubSpot Authors Create Language Variation Request Structure
   property_count: 2
   slug: hubspot-authors-create-language-variation-request-structure
-- name: Hubspot Authors Detach From Language Group Request Structure
+- name: HubSpot Authors Detach From Language Group Request Structure
   property_count: 1
   slug: hubspot-authors-detach-from-language-group-request-structure
-- name: Hubspot Authors Error Detail Structure
+- name: HubSpot Authors Error Detail Structure
   property_count: 5
   slug: hubspot-authors-error-detail-structure
-- name: Hubspot Authors Error Structure
+- name: HubSpot Authors Error Structure
   property_count: 7
   slug: hubspot-authors-error-structure
-- name: Hubspot Authors Paging Next Structure
+- name: HubSpot Authors Paging Next Structure
   property_count: 2
   slug: hubspot-authors-paging-next-structure
-- name: Hubspot Authors Paging Structure
+- name: HubSpot Authors Paging Structure
   property_count: 1
   slug: hubspot-authors-paging-structure
-- name: Hubspot Authors Set Language Primary Request Structure
+- name: HubSpot Authors Set Language Primary Request Structure
   property_count: 1
   slug: hubspot-authors-set-language-primary-request-structure
-- name: Hubspot Authors Standard Error Structure
+- name: HubSpot Authors Standard Error Structure
   property_count: 7
   slug: hubspot-authors-standard-error-structure
-- name: Hubspot Blog Posts Attach To Language Group Request Structure
+- name: HubSpot Blog Posts Attach To Language Group Request Structure
   property_count: 4
   slug: hubspot-blog-posts-attach-to-language-group-request-structure
-- name: Hubspot Blog Posts Batch Input Item Structure
+- name: HubSpot Blog Posts Batch Input Item Structure
   property_count: 1
   slug: hubspot-blog-posts-batch-input-item-structure
-- name: Hubspot Blog Posts Batch Input Structure
+- name: HubSpot Blog Posts Batch Input Structure
   property_count: 1
   slug: hubspot-blog-posts-batch-input-structure
-- name: Hubspot Blog Posts Batch Response Structure
+- name: HubSpot Blog Posts Batch Response Structure
   property_count: 6
   slug: hubspot-blog-posts-batch-response-structure
-- name: Hubspot Blog Posts Batch Response With Errors Structure
+- name: HubSpot Blog Posts Batch Response With Errors Structure
   property_count: 0
   slug: hubspot-blog-posts-batch-response-with-errors-structure
-- name: Hubspot Blog Posts Blog Post Collection Structure
+- name: HubSpot Blog Posts Blog Post Collection Structure
   property_count: 3
   slug: hubspot-blog-posts-blog-post-collection-structure
-- name: Hubspot Blog Posts Blog Post Input Structure
+- name: HubSpot Blog Posts Blog Post Input Structure
   property_count: 15
   slug: hubspot-blog-posts-blog-post-input-structure
-- name: Hubspot Blog Posts Blog Post Structure
+- name: HubSpot Blog Posts Blog Post Structure
   property_count: 32
   slug: hubspot-blog-posts-blog-post-structure
-- name: Hubspot Blog Posts Clone Request Structure
+- name: HubSpot Blog Posts Clone Request Structure
   property_count: 1
   slug: hubspot-blog-posts-clone-request-structure
-- name: Hubspot Blog Posts Create Language Variation Request Structure
+- name: HubSpot Blog Posts Create Language Variation Request Structure
   property_count: 2
   slug: hubspot-blog-posts-create-language-variation-request-structure
-- name: Hubspot Blog Posts Detach From Language Group Request Structure
+- name: HubSpot Blog Posts Detach From Language Group Request Structure
   property_count: 1
   slug: hubspot-blog-posts-detach-from-language-group-request-structure
-- name: Hubspot Blog Posts Error Detail Structure
+- name: HubSpot Blog Posts Error Detail Structure
   property_count: 5
   slug: hubspot-blog-posts-error-detail-structure
-- name: Hubspot Blog Posts Error Structure
+- name: HubSpot Blog Posts Error Structure
   property_count: 7
   slug: hubspot-blog-posts-error-structure
-- name: Hubspot Blog Posts Paging Next Structure
+- name: HubSpot Blog Posts Paging Next Structure
   property_count: 2
   slug: hubspot-blog-posts-paging-next-structure
-- name: Hubspot Blog Posts Paging Previous Structure
+- name: HubSpot Blog Posts Paging Previous Structure
   property_count: 2
   slug: hubspot-blog-posts-paging-previous-structure
-- name: Hubspot Blog Posts Paging Structure
+- name: HubSpot Blog Posts Paging Structure
   property_count: 2
   slug: hubspot-blog-posts-paging-structure
-- name: Hubspot Blog Posts Push Live Request Structure
+- name: HubSpot Blog Posts Push Live Request Structure
   property_count: 1
   slug: hubspot-blog-posts-push-live-request-structure
-- name: Hubspot Blog Posts Reset Draft Request Structure
+- name: HubSpot Blog Posts Reset Draft Request Structure
   property_count: 1
   slug: hubspot-blog-posts-reset-draft-request-structure
-- name: Hubspot Blog Posts Restore Previous Version Request Structure
+- name: HubSpot Blog Posts Restore Previous Version Request Structure
   property_count: 2
   slug: hubspot-blog-posts-restore-previous-version-request-structure
-- name: Hubspot Blog Posts Schedule Request Structure
+- name: HubSpot Blog Posts Schedule Request Structure
   property_count: 2
   slug: hubspot-blog-posts-schedule-request-structure
-- name: Hubspot Blog Posts Set Language Primary Request Structure
+- name: HubSpot Blog Posts Set Language Primary Request Structure
   property_count: 1
   slug: hubspot-blog-posts-set-language-primary-request-structure
-- name: Hubspot Blog Posts Standard Error Structure
+- name: HubSpot Blog Posts Standard Error Structure
   property_count: 7
   slug: hubspot-blog-posts-standard-error-structure
-- name: Hubspot Blog Posts Version History Structure
+- name: HubSpot Blog Posts Version History Structure
   property_count: 4
   slug: hubspot-blog-posts-version-history-structure
-- name: Hubspot Cms Hubdb Collection Response Hub Db Row Structure
+- name: HubSpot Cms Hubdb Collection Response Hub Db Row Structure
   property_count: 2
   slug: hubspot-cms-hubdb-collection-response-hub-db-row-structure
-- name: Hubspot Cms Hubdb Collection Response Hub Db Table Structure
+- name: HubSpot Cms Hubdb Collection Response Hub Db Table Structure
   property_count: 2
   slug: hubspot-cms-hubdb-collection-response-hub-db-table-structure
-- name: Hubspot Cms Hubdb Error Structure
+- name: HubSpot Cms Hubdb Error Structure
   property_count: 4
   slug: hubspot-cms-hubdb-error-structure
-- name: Hubspot Cms Hubdb Hub Db Column Structure
+- name: HubSpot Cms Hubdb Hub Db Column Structure
   property_count: 5
   slug: hubspot-cms-hubdb-hub-db-column-structure
-- name: Hubspot Cms Hubdb Hub Db Row Create Request Structure
+- name: HubSpot Cms Hubdb Hub Db Row Create Request Structure
   property_count: 1
   slug: hubspot-cms-hubdb-hub-db-row-create-request-structure
-- name: Hubspot Cms Hubdb Hub Db Row Structure
+- name: HubSpot Cms Hubdb Hub Db Row Structure
   property_count: 4
   slug: hubspot-cms-hubdb-hub-db-row-structure
-- name: Hubspot Cms Hubdb Hub Db Table Create Request Structure
+- name: HubSpot Cms Hubdb Hub Db Table Create Request Structure
   property_count: 3
   slug: hubspot-cms-hubdb-hub-db-table-create-request-structure
-- name: Hubspot Cms Hubdb Hub Db Table Structure
+- name: HubSpot Cms Hubdb Hub Db Table Structure
   property_count: 9
   slug: hubspot-cms-hubdb-hub-db-table-structure
-- name: Hubspot Cms Hubdb Paging Structure
+- name: HubSpot Cms Hubdb Paging Structure
   property_count: 1
   slug: hubspot-cms-hubdb-paging-structure
-- name: Hubspot Cms Pages Collection Response Page Structure
+- name: HubSpot Cms Pages Collection Response Page Structure
   property_count: 2
   slug: hubspot-cms-pages-collection-response-page-structure
-- name: Hubspot Cms Pages Error Structure
+- name: HubSpot Cms Pages Error Structure
   property_count: 4
   slug: hubspot-cms-pages-error-structure
-- name: Hubspot Cms Pages Page Create Request Structure
+- name: HubSpot Cms Pages Page Create Request Structure
   property_count: 8
   slug: hubspot-cms-pages-page-create-request-structure
-- name: Hubspot Cms Pages Page Structure
+- name: HubSpot Cms Pages Page Structure
   property_count: 16
   slug: hubspot-cms-pages-page-structure
-- name: Hubspot Cms Pages Page Update Request Structure
+- name: HubSpot Cms Pages Page Update Request Structure
   property_count: 5
   slug: hubspot-cms-pages-page-update-request-structure
-- name: Hubspot Cms Pages Paging Structure
+- name: HubSpot Cms Pages Paging Structure
   property_count: 1
   slug: hubspot-cms-pages-paging-structure
-- name: Hubspot Commerce Payments Association Input Structure
+- name: HubSpot Commerce Payments Association Input Structure
   property_count: 2
   slug: hubspot-commerce-payments-association-input-structure
-- name: Hubspot Commerce Payments Association Result Structure
+- name: HubSpot Commerce Payments Association Result Structure
   property_count: 2
   slug: hubspot-commerce-payments-association-result-structure
-- name: Hubspot Commerce Payments Association Type Structure
+- name: HubSpot Commerce Payments Association Type Structure
   property_count: 2
   slug: hubspot-commerce-payments-association-type-structure
-- name: Hubspot Commerce Payments Batch Archive Request Structure
+- name: HubSpot Commerce Payments Batch Archive Request Structure
   property_count: 1
   slug: hubspot-commerce-payments-batch-archive-request-structure
-- name: Hubspot Commerce Payments Batch Create Request Structure
+- name: HubSpot Commerce Payments Batch Create Request Structure
   property_count: 1
   slug: hubspot-commerce-payments-batch-create-request-structure
-- name: Hubspot Commerce Payments Batch Create Response Structure
+- name: HubSpot Commerce Payments Batch Create Response Structure
   property_count: 8
   slug: hubspot-commerce-payments-batch-create-response-structure
-- name: Hubspot Commerce Payments Batch Error Structure
+- name: HubSpot Commerce Payments Batch Error Structure
   property_count: 8
   slug: hubspot-commerce-payments-batch-error-structure
-- name: Hubspot Commerce Payments Batch Read Input Item Structure
+- name: HubSpot Commerce Payments Batch Read Input Item Structure
   property_count: 1
   slug: hubspot-commerce-payments-batch-read-input-item-structure
-- name: Hubspot Commerce Payments Batch Read Request Structure
+- name: HubSpot Commerce Payments Batch Read Request Structure
   property_count: 4
   slug: hubspot-commerce-payments-batch-read-request-structure
-- name: Hubspot Commerce Payments Batch Read Response Structure
+- name: HubSpot Commerce Payments Batch Read Response Structure
   property_count: 8
   slug: hubspot-commerce-payments-batch-read-response-structure
-- name: Hubspot Commerce Payments Batch Update Input Item Structure
+- name: HubSpot Commerce Payments Batch Update Input Item Structure
   property_count: 3
   slug: hubspot-commerce-payments-batch-update-input-item-structure
-- name: Hubspot Commerce Payments Batch Update Request Structure
+- name: HubSpot Commerce Payments Batch Update Request Structure
   property_count: 1
   slug: hubspot-commerce-payments-batch-update-request-structure
-- name: Hubspot Commerce Payments Batch Update Response Structure
+- name: HubSpot Commerce Payments Batch Update Response Structure
   property_count: 8
   slug: hubspot-commerce-payments-batch-update-response-structure
-- name: Hubspot Commerce Payments Commerce Payment Collection Structure
+- name: HubSpot Commerce Payments Commerce Payment Collection Structure
   property_count: 2
   slug: hubspot-commerce-payments-commerce-payment-collection-structure
-- name: Hubspot Commerce Payments Commerce Payment Input Structure
+- name: HubSpot Commerce Payments Commerce Payment Input Structure
   property_count: 2
   slug: hubspot-commerce-payments-commerce-payment-input-structure
-- name: Hubspot Commerce Payments Commerce Payment Patch Structure
+- name: HubSpot Commerce Payments Commerce Payment Patch Structure
   property_count: 1
   slug: hubspot-commerce-payments-commerce-payment-patch-structure
-- name: Hubspot Commerce Payments Commerce Payment Structure
+- name: HubSpot Commerce Payments Commerce Payment Structure
   property_count: 8
   slug: hubspot-commerce-payments-commerce-payment-structure
-- name: Hubspot Commerce Payments Error Detail Structure
+- name: HubSpot Commerce Payments Error Detail Structure
   property_count: 5
   slug: hubspot-commerce-payments-error-detail-structure
-- name: Hubspot Commerce Payments Error Structure
+- name: HubSpot Commerce Payments Error Structure
   property_count: 7
   slug: hubspot-commerce-payments-error-structure
-- name: Hubspot Commerce Payments Filter Group Structure
+- name: HubSpot Commerce Payments Filter Group Structure
   property_count: 1
   slug: hubspot-commerce-payments-filter-group-structure
-- name: Hubspot Commerce Payments Filter Structure
+- name: HubSpot Commerce Payments Filter Structure
   property_count: 5
   slug: hubspot-commerce-payments-filter-structure
-- name: Hubspot Commerce Payments Paging Structure
+- name: HubSpot Commerce Payments Paging Structure
   property_count: 2
   slug: hubspot-commerce-payments-paging-structure
-- name: Hubspot Commerce Payments Property History Structure
+- name: HubSpot Commerce Payments Property History Structure
   property_count: 6
   slug: hubspot-commerce-payments-property-history-structure
-- name: Hubspot Commerce Payments Search Request Structure
+- name: HubSpot Commerce Payments Search Request Structure
   property_count: 6
   slug: hubspot-commerce-payments-search-request-structure
-- name: Hubspot Commerce Payments Search Response Structure
+- name: HubSpot Commerce Payments Search Response Structure
   property_count: 3
   slug: hubspot-commerce-payments-search-response-structure
-- name: Hubspot Commerce Payments Sort Option Structure
+- name: HubSpot Commerce Payments Sort Option Structure
   property_count: 2
   slug: hubspot-commerce-payments-sort-option-structure
-- name: Hubspot Commerce Subscriptions Association Structure
+- name: HubSpot Commerce Subscriptions Association Structure
   property_count: 2
   slug: hubspot-commerce-subscriptions-association-structure
-- name: Hubspot Commerce Subscriptions Batch Create Input Structure
+- name: HubSpot Commerce Subscriptions Batch Create Input Structure
   property_count: 1
   slug: hubspot-commerce-subscriptions-batch-create-input-structure
-- name: Hubspot Commerce Subscriptions Batch Read Input Structure
+- name: HubSpot Commerce Subscriptions Batch Read Input Structure
   property_count: 2
   slug: hubspot-commerce-subscriptions-batch-read-input-structure
-- name: Hubspot Commerce Subscriptions Batch Response Subscription Structure
+- name: HubSpot Commerce Subscriptions Batch Response Subscription Structure
   property_count: 3
   slug: hubspot-commerce-subscriptions-batch-response-subscription-structure
-- name: Hubspot Commerce Subscriptions Batch Update Input Structure
+- name: HubSpot Commerce Subscriptions Batch Update Input Structure
   property_count: 1
   slug: hubspot-commerce-subscriptions-batch-update-input-structure
-- name: Hubspot Commerce Subscriptions Collection Response Association Structure
+- name: HubSpot Commerce Subscriptions Collection Response Association Structure
   property_count: 2
   slug: hubspot-commerce-subscriptions-collection-response-association-structure
-- name: Hubspot Commerce Subscriptions Collection Response Subscription Structure
+- name: HubSpot Commerce Subscriptions Collection Response Subscription Structure
   property_count: 2
   slug: hubspot-commerce-subscriptions-collection-response-subscription-structure
-- name: Hubspot Commerce Subscriptions Error Structure
+- name: HubSpot Commerce Subscriptions Error Structure
   property_count: 4
   slug: hubspot-commerce-subscriptions-error-structure
-- name: Hubspot Commerce Subscriptions Filter Group Structure
+- name: HubSpot Commerce Subscriptions Filter Group Structure
   property_count: 1
   slug: hubspot-commerce-subscriptions-filter-group-structure
-- name: Hubspot Commerce Subscriptions Filter Structure
+- name: HubSpot Commerce Subscriptions Filter Structure
   property_count: 3
   slug: hubspot-commerce-subscriptions-filter-structure
-- name: Hubspot Commerce Subscriptions Paging Structure
+- name: HubSpot Commerce Subscriptions Paging Structure
   property_count: 1
   slug: hubspot-commerce-subscriptions-paging-structure
-- name: Hubspot Commerce Subscriptions Search Request Structure
+- name: HubSpot Commerce Subscriptions Search Request Structure
   property_count: 6
   slug: hubspot-commerce-subscriptions-search-request-structure
-- name: Hubspot Commerce Subscriptions Simple Public Object Input Structure
+- name: HubSpot Commerce Subscriptions Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-commerce-subscriptions-simple-public-object-input-structure
-- name: Hubspot Commerce Subscriptions Subscription Structure
+- name: HubSpot Commerce Subscriptions Subscription Structure
   property_count: 6
   slug: hubspot-commerce-subscriptions-subscription-structure
-- name: Hubspot Conversations Actor Collection Structure
+- name: HubSpot Conversations Actor Collection Structure
   property_count: 2
   slug: hubspot-conversations-actor-collection-structure
-- name: Hubspot Conversations Actor Structure
+- name: HubSpot Conversations Actor Structure
   property_count: 5
   slug: hubspot-conversations-actor-structure
-- name: Hubspot Conversations Attachment Structure
+- name: HubSpot Conversations Attachment Structure
   property_count: 5
   slug: hubspot-conversations-attachment-structure
-- name: Hubspot Conversations Channel Collection Structure
+- name: HubSpot Conversations Channel Collection Structure
   property_count: 2
   slug: hubspot-conversations-channel-collection-structure
-- name: Hubspot Conversations Channel Structure
+- name: HubSpot Conversations Channel Structure
   property_count: 5
   slug: hubspot-conversations-channel-structure
-- name: Hubspot Conversations Error Detail Structure
+- name: HubSpot Conversations Error Detail Structure
   property_count: 5
   slug: hubspot-conversations-error-detail-structure
-- name: Hubspot Conversations Error Structure
+- name: HubSpot Conversations Error Structure
   property_count: 7
   slug: hubspot-conversations-error-structure
-- name: Hubspot Conversations Inbox Collection Structure
+- name: HubSpot Conversations Inbox Collection Structure
   property_count: 3
   slug: hubspot-conversations-inbox-collection-structure
-- name: Hubspot Conversations Inbox Structure
+- name: HubSpot Conversations Inbox Structure
   property_count: 6
   slug: hubspot-conversations-inbox-structure
-- name: Hubspot Conversations Message Collection Structure
+- name: HubSpot Conversations Message Collection Structure
   property_count: 2
   slug: hubspot-conversations-message-collection-structure
-- name: Hubspot Conversations Message Recipient Structure
+- name: HubSpot Conversations Message Recipient Structure
   property_count: 1
   slug: hubspot-conversations-message-recipient-structure
-- name: Hubspot Conversations Message Status Structure
+- name: HubSpot Conversations Message Status Structure
   property_count: 1
   slug: hubspot-conversations-message-status-structure
-- name: Hubspot Conversations Message Structure
+- name: HubSpot Conversations Message Structure
   property_count: 13
   slug: hubspot-conversations-message-structure
-- name: Hubspot Conversations Paging Next Structure
+- name: HubSpot Conversations Paging Next Structure
   property_count: 2
   slug: hubspot-conversations-paging-next-structure
-- name: Hubspot Conversations Paging Structure
+- name: HubSpot Conversations Paging Structure
   property_count: 1
   slug: hubspot-conversations-paging-structure
-- name: Hubspot Conversations Send Message Request Structure
+- name: HubSpot Conversations Send Message Request Structure
   property_count: 7
   slug: hubspot-conversations-send-message-request-structure
-- name: Hubspot Conversations Thread Collection Structure
+- name: HubSpot Conversations Thread Collection Structure
   property_count: 2
   slug: hubspot-conversations-thread-collection-structure
-- name: Hubspot Conversations Thread Structure
+- name: HubSpot Conversations Thread Structure
   property_count: 14
   slug: hubspot-conversations-thread-structure
-- name: Hubspot Conversations Update Thread Request Structure
+- name: HubSpot Conversations Update Thread Request Structure
   property_count: 2
   slug: hubspot-conversations-update-thread-request-structure
-- name: Hubspot Crm Associations Association Definition Collection Structure
+- name: HubSpot Crm Associations Association Definition Collection Structure
   property_count: 2
   slug: hubspot-crm-associations-association-definition-collection-structure
-- name: Hubspot Crm Associations Association Definition Structure
+- name: HubSpot Crm Associations Association Definition Structure
   property_count: 7
   slug: hubspot-crm-associations-association-definition-structure
-- name: Hubspot Crm Associations Association Label Collection Structure
+- name: HubSpot Crm Associations Association Label Collection Structure
   property_count: 2
   slug: hubspot-crm-associations-association-label-collection-structure
-- name: Hubspot Crm Associations Association Label Structure
+- name: HubSpot Crm Associations Association Label Structure
   property_count: 3
   slug: hubspot-crm-associations-association-label-structure
-- name: Hubspot Crm Associations Association Result Structure
+- name: HubSpot Crm Associations Association Result Structure
   property_count: 3
   slug: hubspot-crm-associations-association-result-structure
-- name: Hubspot Crm Associations Association Structure
+- name: HubSpot Crm Associations Association Structure
   property_count: 2
   slug: hubspot-crm-associations-association-structure
-- name: Hubspot Crm Associations Association Type Input Structure
+- name: HubSpot Crm Associations Association Type Input Structure
   property_count: 2
   slug: hubspot-crm-associations-association-type-input-structure
-- name: Hubspot Crm Associations Association Type Structure
+- name: HubSpot Crm Associations Association Type Structure
   property_count: 3
   slug: hubspot-crm-associations-association-type-structure
-- name: Hubspot Crm Associations Batch Association Archive Input Structure
+- name: HubSpot Crm Associations Batch Association Archive Input Structure
   property_count: 1
   slug: hubspot-crm-associations-batch-association-archive-input-structure
-- name: Hubspot Crm Associations Batch Association Archive Item Structure
+- name: HubSpot Crm Associations Batch Association Archive Item Structure
   property_count: 3
   slug: hubspot-crm-associations-batch-association-archive-item-structure
-- name: Hubspot Crm Associations Batch Association Create Input Structure
+- name: HubSpot Crm Associations Batch Association Create Input Structure
   property_count: 1
   slug: hubspot-crm-associations-batch-association-create-input-structure
-- name: Hubspot Crm Associations Batch Association Create Item Structure
+- name: HubSpot Crm Associations Batch Association Create Item Structure
   property_count: 3
   slug: hubspot-crm-associations-batch-association-create-item-structure
-- name: Hubspot Crm Associations Batch Association Read Input Structure
+- name: HubSpot Crm Associations Batch Association Read Input Structure
   property_count: 1
   slug: hubspot-crm-associations-batch-association-read-input-structure
-- name: Hubspot Crm Associations Batch Association Response Structure
+- name: HubSpot Crm Associations Batch Association Response Structure
   property_count: 8
   slug: hubspot-crm-associations-batch-association-response-structure
-- name: Hubspot Crm Associations Create Association Input Structure
+- name: HubSpot Crm Associations Create Association Input Structure
   property_count: 2
   slug: hubspot-crm-associations-create-association-input-structure
-- name: Hubspot Crm Associations Create Label Input Structure
+- name: HubSpot Crm Associations Create Label Input Structure
   property_count: 3
   slug: hubspot-crm-associations-create-label-input-structure
-- name: Hubspot Crm Associations Error Detail Structure
+- name: HubSpot Crm Associations Error Detail Structure
   property_count: 5
   slug: hubspot-crm-associations-error-detail-structure
-- name: Hubspot Crm Associations Error Structure
+- name: HubSpot Crm Associations Error Structure
   property_count: 7
   slug: hubspot-crm-associations-error-structure
-- name: Hubspot Crm Associations Object Reference Structure
+- name: HubSpot Crm Associations Object Reference Structure
   property_count: 1
   slug: hubspot-crm-associations-object-reference-structure
-- name: Hubspot Crm Associations Paging Next Structure
+- name: HubSpot Crm Associations Paging Next Structure
   property_count: 2
   slug: hubspot-crm-associations-paging-next-structure
-- name: Hubspot Crm Associations Paging Structure
+- name: HubSpot Crm Associations Paging Structure
   property_count: 1
   slug: hubspot-crm-associations-paging-structure
-- name: Hubspot Crm Associations Standard Error Structure
+- name: HubSpot Crm Associations Standard Error Structure
   property_count: 7
   slug: hubspot-crm-associations-standard-error-structure
-- name: Hubspot Crm Companies Association Structure
+- name: HubSpot Crm Companies Association Structure
   property_count: 2
   slug: hubspot-crm-companies-association-structure
-- name: Hubspot Crm Companies Batch Archive Input Structure
+- name: HubSpot Crm Companies Batch Archive Input Structure
   property_count: 1
   slug: hubspot-crm-companies-batch-archive-input-structure
-- name: Hubspot Crm Companies Batch Create Input Structure
+- name: HubSpot Crm Companies Batch Create Input Structure
   property_count: 1
   slug: hubspot-crm-companies-batch-create-input-structure
-- name: Hubspot Crm Companies Batch Read Input Structure
+- name: HubSpot Crm Companies Batch Read Input Structure
   property_count: 2
   slug: hubspot-crm-companies-batch-read-input-structure
-- name: Hubspot Crm Companies Batch Response Company Structure
+- name: HubSpot Crm Companies Batch Response Company Structure
   property_count: 3
   slug: hubspot-crm-companies-batch-response-company-structure
-- name: Hubspot Crm Companies Batch Update Input Structure
+- name: HubSpot Crm Companies Batch Update Input Structure
   property_count: 1
   slug: hubspot-crm-companies-batch-update-input-structure
-- name: Hubspot Crm Companies Collection Response Association Structure
+- name: HubSpot Crm Companies Collection Response Association Structure
   property_count: 2
   slug: hubspot-crm-companies-collection-response-association-structure
-- name: Hubspot Crm Companies Collection Response Company Structure
+- name: HubSpot Crm Companies Collection Response Company Structure
   property_count: 2
   slug: hubspot-crm-companies-collection-response-company-structure
-- name: Hubspot Crm Companies Company Structure
+- name: HubSpot Crm Companies Company Structure
   property_count: 6
   slug: hubspot-crm-companies-company-structure
-- name: Hubspot Crm Companies Error Structure
+- name: HubSpot Crm Companies Error Structure
   property_count: 4
   slug: hubspot-crm-companies-error-structure
-- name: Hubspot Crm Companies Filter Group Structure
+- name: HubSpot Crm Companies Filter Group Structure
   property_count: 1
   slug: hubspot-crm-companies-filter-group-structure
-- name: Hubspot Crm Companies Filter Structure
+- name: HubSpot Crm Companies Filter Structure
   property_count: 3
   slug: hubspot-crm-companies-filter-structure
-- name: Hubspot Crm Companies Paging Structure
+- name: HubSpot Crm Companies Paging Structure
   property_count: 1
   slug: hubspot-crm-companies-paging-structure
-- name: Hubspot Crm Companies Search Request Structure
+- name: HubSpot Crm Companies Search Request Structure
   property_count: 6
   slug: hubspot-crm-companies-search-request-structure
-- name: Hubspot Crm Companies Simple Public Object Input Structure
+- name: HubSpot Crm Companies Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-crm-companies-simple-public-object-input-structure
-- name: Hubspot Crm Contacts Association Structure
+- name: HubSpot Crm Contacts Association Structure
   property_count: 2
   slug: hubspot-crm-contacts-association-structure
-- name: Hubspot Crm Contacts Batch Archive Input Structure
+- name: HubSpot Crm Contacts Batch Archive Input Structure
   property_count: 1
   slug: hubspot-crm-contacts-batch-archive-input-structure
-- name: Hubspot Crm Contacts Batch Create Input Structure
+- name: HubSpot Crm Contacts Batch Create Input Structure
   property_count: 1
   slug: hubspot-crm-contacts-batch-create-input-structure
-- name: Hubspot Crm Contacts Batch Read Input Structure
+- name: HubSpot Crm Contacts Batch Read Input Structure
   property_count: 2
   slug: hubspot-crm-contacts-batch-read-input-structure
-- name: Hubspot Crm Contacts Batch Response Contact Structure
+- name: HubSpot Crm Contacts Batch Response Contact Structure
   property_count: 3
   slug: hubspot-crm-contacts-batch-response-contact-structure
-- name: Hubspot Crm Contacts Batch Update Input Structure
+- name: HubSpot Crm Contacts Batch Update Input Structure
   property_count: 1
   slug: hubspot-crm-contacts-batch-update-input-structure
-- name: Hubspot Crm Contacts Collection Response Association Structure
+- name: HubSpot Crm Contacts Collection Response Association Structure
   property_count: 2
   slug: hubspot-crm-contacts-collection-response-association-structure
-- name: Hubspot Crm Contacts Collection Response Contact Structure
+- name: HubSpot Crm Contacts Collection Response Contact Structure
   property_count: 2
   slug: hubspot-crm-contacts-collection-response-contact-structure
-- name: Hubspot Crm Contacts Contact Structure
+- name: HubSpot Crm Contacts Contact Structure
   property_count: 6
   slug: hubspot-crm-contacts-contact-structure
-- name: Hubspot Crm Contacts Error Structure
+- name: HubSpot Crm Contacts Error Structure
   property_count: 4
   slug: hubspot-crm-contacts-error-structure
-- name: Hubspot Crm Contacts Filter Group Structure
+- name: HubSpot Crm Contacts Filter Group Structure
   property_count: 1
   slug: hubspot-crm-contacts-filter-group-structure
-- name: Hubspot Crm Contacts Filter Structure
+- name: HubSpot Crm Contacts Filter Structure
   property_count: 3
   slug: hubspot-crm-contacts-filter-structure
-- name: Hubspot Crm Contacts Paging Structure
+- name: HubSpot Crm Contacts Paging Structure
   property_count: 1
   slug: hubspot-crm-contacts-paging-structure
-- name: Hubspot Crm Contacts Search Request Structure
+- name: HubSpot Crm Contacts Search Request Structure
   property_count: 6
   slug: hubspot-crm-contacts-search-request-structure
-- name: Hubspot Crm Contacts Simple Public Object Input Structure
+- name: HubSpot Crm Contacts Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-crm-contacts-simple-public-object-input-structure
-- name: Hubspot Crm Deals Association Structure
+- name: HubSpot Crm Deals Association Structure
   property_count: 2
   slug: hubspot-crm-deals-association-structure
-- name: Hubspot Crm Deals Batch Archive Input Structure
+- name: HubSpot Crm Deals Batch Archive Input Structure
   property_count: 1
   slug: hubspot-crm-deals-batch-archive-input-structure
-- name: Hubspot Crm Deals Batch Create Input Structure
+- name: HubSpot Crm Deals Batch Create Input Structure
   property_count: 1
   slug: hubspot-crm-deals-batch-create-input-structure
-- name: Hubspot Crm Deals Batch Read Input Structure
+- name: HubSpot Crm Deals Batch Read Input Structure
   property_count: 2
   slug: hubspot-crm-deals-batch-read-input-structure
-- name: Hubspot Crm Deals Batch Response Deal Structure
+- name: HubSpot Crm Deals Batch Response Deal Structure
   property_count: 3
   slug: hubspot-crm-deals-batch-response-deal-structure
-- name: Hubspot Crm Deals Batch Update Input Structure
+- name: HubSpot Crm Deals Batch Update Input Structure
   property_count: 1
   slug: hubspot-crm-deals-batch-update-input-structure
-- name: Hubspot Crm Deals Collection Response Association Structure
+- name: HubSpot Crm Deals Collection Response Association Structure
   property_count: 2
   slug: hubspot-crm-deals-collection-response-association-structure
-- name: Hubspot Crm Deals Collection Response Deal Structure
+- name: HubSpot Crm Deals Collection Response Deal Structure
   property_count: 2
   slug: hubspot-crm-deals-collection-response-deal-structure
-- name: Hubspot Crm Deals Deal Structure
+- name: HubSpot Crm Deals Deal Structure
   property_count: 6
   slug: hubspot-crm-deals-deal-structure
-- name: Hubspot Crm Deals Error Structure
+- name: HubSpot Crm Deals Error Structure
   property_count: 4
   slug: hubspot-crm-deals-error-structure
-- name: Hubspot Crm Deals Filter Group Structure
+- name: HubSpot Crm Deals Filter Group Structure
   property_count: 1
   slug: hubspot-crm-deals-filter-group-structure
-- name: Hubspot Crm Deals Filter Structure
+- name: HubSpot Crm Deals Filter Structure
   property_count: 3
   slug: hubspot-crm-deals-filter-structure
-- name: Hubspot Crm Deals Paging Structure
+- name: HubSpot Crm Deals Paging Structure
   property_count: 1
   slug: hubspot-crm-deals-paging-structure
-- name: Hubspot Crm Deals Search Request Structure
+- name: HubSpot Crm Deals Search Request Structure
   property_count: 6
   slug: hubspot-crm-deals-search-request-structure
-- name: Hubspot Crm Deals Simple Public Object Input Structure
+- name: HubSpot Crm Deals Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-crm-deals-simple-public-object-input-structure
-- name: Hubspot Crm Feature Flags Batch Delete Input Item Structure
+- name: HubSpot Crm Feature Flags Batch Delete Input Item Structure
   property_count: 1
   slug: hubspot-crm-feature-flags-batch-delete-input-item-structure
-- name: Hubspot Crm Feature Flags Batch Delete Input Structure
+- name: HubSpot Crm Feature Flags Batch Delete Input Structure
   property_count: 1
   slug: hubspot-crm-feature-flags-batch-delete-input-structure
-- name: Hubspot Crm Feature Flags Batch Error Structure
+- name: HubSpot Crm Feature Flags Batch Error Structure
   property_count: 4
   slug: hubspot-crm-feature-flags-batch-error-structure
-- name: Hubspot Crm Feature Flags Batch Portal Flag State Input Item Structure
+- name: HubSpot Crm Feature Flags Batch Portal Flag State Input Item Structure
   property_count: 2
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-input-item-structure
-- name: Hubspot Crm Feature Flags Batch Portal Flag State Input Structure
+- name: HubSpot Crm Feature Flags Batch Portal Flag State Input Structure
   property_count: 1
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-input-structure
-- name: Hubspot Crm Feature Flags Batch Portal Flag State Response Structure
+- name: HubSpot Crm Feature Flags Batch Portal Flag State Response Structure
   property_count: 4
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-response-structure
-- name: Hubspot Crm Feature Flags Batch Portal Flag State Response With Errors Structure
+- name: HubSpot Crm Feature Flags Batch Portal Flag State Response With Errors Structure
   property_count: 5
   slug: hubspot-crm-feature-flags-batch-portal-flag-state-response-with-errors-structure
-- name: Hubspot Crm Feature Flags Error Detail Structure
+- name: HubSpot Crm Feature Flags Error Detail Structure
   property_count: 5
   slug: hubspot-crm-feature-flags-error-detail-structure
-- name: Hubspot Crm Feature Flags Error Structure
+- name: HubSpot Crm Feature Flags Error Structure
   property_count: 7
   slug: hubspot-crm-feature-flags-error-structure
-- name: Hubspot Crm Feature Flags Feature Flag Input Structure
+- name: HubSpot Crm Feature Flags Feature Flag Input Structure
   property_count: 1
   slug: hubspot-crm-feature-flags-feature-flag-input-structure
-- name: Hubspot Crm Feature Flags Feature Flag Structure
+- name: HubSpot Crm Feature Flags Feature Flag Structure
   property_count: 4
   slug: hubspot-crm-feature-flags-feature-flag-structure
-- name: Hubspot Crm Feature Flags Flag State Structure
+- name: HubSpot Crm Feature Flags Flag State Structure
   property_count: 0
   slug: hubspot-crm-feature-flags-flag-state-structure
-- name: Hubspot Crm Feature Flags Paging Next Structure
+- name: HubSpot Crm Feature Flags Paging Next Structure
   property_count: 2
   slug: hubspot-crm-feature-flags-paging-next-structure
-- name: Hubspot Crm Feature Flags Paging Structure
+- name: HubSpot Crm Feature Flags Paging Structure
   property_count: 1
   slug: hubspot-crm-feature-flags-paging-structure
-- name: Hubspot Crm Feature Flags Portal Flag State Collection Structure
+- name: HubSpot Crm Feature Flags Portal Flag State Collection Structure
   property_count: 2
   slug: hubspot-crm-feature-flags-portal-flag-state-collection-structure
-- name: Hubspot Crm Feature Flags Portal Flag State Input Structure
+- name: HubSpot Crm Feature Flags Portal Flag State Input Structure
   property_count: 1
   slug: hubspot-crm-feature-flags-portal-flag-state-input-structure
-- name: Hubspot Crm Feature Flags Portal Flag State Structure
+- name: HubSpot Crm Feature Flags Portal Flag State Structure
   property_count: 4
   slug: hubspot-crm-feature-flags-portal-flag-state-structure
-- name: Hubspot Crm Lists Collection Response List Structure
+- name: HubSpot Crm Lists Collection Response List Structure
   property_count: 2
   slug: hubspot-crm-lists-collection-response-list-structure
-- name: Hubspot Crm Lists Collection Response Membership Structure
+- name: HubSpot Crm Lists Collection Response Membership Structure
   property_count: 2
   slug: hubspot-crm-lists-collection-response-membership-structure
-- name: Hubspot Crm Lists Error Structure
+- name: HubSpot Crm Lists Error Structure
   property_count: 4
   slug: hubspot-crm-lists-error-structure
-- name: Hubspot Crm Lists List Create Request Structure
+- name: HubSpot Crm Lists List Create Request Structure
   property_count: 4
   slug: hubspot-crm-lists-list-create-request-structure
-- name: Hubspot Crm Lists List Structure
+- name: HubSpot Crm Lists List Structure
   property_count: 9
   slug: hubspot-crm-lists-list-structure
-- name: Hubspot Crm Lists Membership Change Request Structure
+- name: HubSpot Crm Lists Membership Change Request Structure
   property_count: 2
   slug: hubspot-crm-lists-membership-change-request-structure
-- name: Hubspot Crm Lists Membership Change Response Structure
+- name: HubSpot Crm Lists Membership Change Response Structure
   property_count: 4
   slug: hubspot-crm-lists-membership-change-response-structure
-- name: Hubspot Crm Lists Membership Structure
+- name: HubSpot Crm Lists Membership Structure
   property_count: 2
   slug: hubspot-crm-lists-membership-structure
-- name: Hubspot Crm Lists Paging Structure
+- name: HubSpot Crm Lists Paging Structure
   property_count: 1
   slug: hubspot-crm-lists-paging-structure
-- name: Hubspot Crm Search Crm Object Structure
+- name: HubSpot Crm Search Crm Object Structure
   property_count: 5
   slug: hubspot-crm-search-crm-object-structure
-- name: Hubspot Crm Search Error Structure
+- name: HubSpot Crm Search Error Structure
   property_count: 5
   slug: hubspot-crm-search-error-structure
-- name: Hubspot Crm Search Filter Group Structure
+- name: HubSpot Crm Search Filter Group Structure
   property_count: 1
   slug: hubspot-crm-search-filter-group-structure
-- name: Hubspot Crm Search Filter Structure
+- name: HubSpot Crm Search Filter Structure
   property_count: 5
   slug: hubspot-crm-search-filter-structure
-- name: Hubspot Crm Search Paging Structure
+- name: HubSpot Crm Search Paging Structure
   property_count: 1
   slug: hubspot-crm-search-paging-structure
-- name: Hubspot Crm Search Search Request Structure
+- name: HubSpot Crm Search Search Request Structure
   property_count: 6
   slug: hubspot-crm-search-search-request-structure
-- name: Hubspot Crm Search Search Response Structure
+- name: HubSpot Crm Search Search Response Structure
   property_count: 3
   slug: hubspot-crm-search-search-response-structure
-- name: Hubspot Crm Search Sort Structure
+- name: HubSpot Crm Search Sort Structure
   property_count: 2
   slug: hubspot-crm-search-sort-structure
-- name: Hubspot Crm Tickets Association Structure
+- name: HubSpot Crm Tickets Association Structure
   property_count: 2
   slug: hubspot-crm-tickets-association-structure
-- name: Hubspot Crm Tickets Batch Archive Input Structure
+- name: HubSpot Crm Tickets Batch Archive Input Structure
   property_count: 1
   slug: hubspot-crm-tickets-batch-archive-input-structure
-- name: Hubspot Crm Tickets Batch Create Input Structure
+- name: HubSpot Crm Tickets Batch Create Input Structure
   property_count: 1
   slug: hubspot-crm-tickets-batch-create-input-structure
-- name: Hubspot Crm Tickets Batch Read Input Structure
+- name: HubSpot Crm Tickets Batch Read Input Structure
   property_count: 2
   slug: hubspot-crm-tickets-batch-read-input-structure
-- name: Hubspot Crm Tickets Batch Response Ticket Structure
+- name: HubSpot Crm Tickets Batch Response Ticket Structure
   property_count: 3
   slug: hubspot-crm-tickets-batch-response-ticket-structure
-- name: Hubspot Crm Tickets Batch Update Input Structure
+- name: HubSpot Crm Tickets Batch Update Input Structure
   property_count: 1
   slug: hubspot-crm-tickets-batch-update-input-structure
-- name: Hubspot Crm Tickets Collection Response Association Structure
+- name: HubSpot Crm Tickets Collection Response Association Structure
   property_count: 2
   slug: hubspot-crm-tickets-collection-response-association-structure
-- name: Hubspot Crm Tickets Collection Response Ticket Structure
+- name: HubSpot Crm Tickets Collection Response Ticket Structure
   property_count: 2
   slug: hubspot-crm-tickets-collection-response-ticket-structure
-- name: Hubspot Crm Tickets Error Structure
+- name: HubSpot Crm Tickets Error Structure
   property_count: 4
   slug: hubspot-crm-tickets-error-structure
-- name: Hubspot Crm Tickets Filter Group Structure
+- name: HubSpot Crm Tickets Filter Group Structure
   property_count: 1
   slug: hubspot-crm-tickets-filter-group-structure
-- name: Hubspot Crm Tickets Filter Structure
+- name: HubSpot Crm Tickets Filter Structure
   property_count: 3
   slug: hubspot-crm-tickets-filter-structure
-- name: Hubspot Crm Tickets Paging Structure
+- name: HubSpot Crm Tickets Paging Structure
   property_count: 1
   slug: hubspot-crm-tickets-paging-structure
-- name: Hubspot Crm Tickets Search Request Structure
+- name: HubSpot Crm Tickets Search Request Structure
   property_count: 6
   slug: hubspot-crm-tickets-search-request-structure
-- name: Hubspot Crm Tickets Simple Public Object Input Structure
+- name: HubSpot Crm Tickets Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-crm-tickets-simple-public-object-input-structure
-- name: Hubspot Crm Tickets Ticket Structure
+- name: HubSpot Crm Tickets Ticket Structure
   property_count: 6
   slug: hubspot-crm-tickets-ticket-structure
-- name: Hubspot Custom Workflow Actions Action Definition Collection Structure
+- name: HubSpot Custom Workflow Actions Action Definition Collection Structure
   property_count: 2
   slug: hubspot-custom-workflow-actions-action-definition-collection-structure
-- name: Hubspot Custom Workflow Actions Action Definition Input Structure
+- name: HubSpot Custom Workflow Actions Action Definition Input Structure
   property_count: 7
   slug: hubspot-custom-workflow-actions-action-definition-input-structure
-- name: Hubspot Custom Workflow Actions Action Definition Patch Structure
+- name: HubSpot Custom Workflow Actions Action Definition Patch Structure
   property_count: 7
   slug: hubspot-custom-workflow-actions-action-definition-patch-structure
-- name: Hubspot Custom Workflow Actions Action Definition Revision Collection Structure
+- name: HubSpot Custom Workflow Actions Action Definition Revision Collection Structure
   property_count: 2
   slug: hubspot-custom-workflow-actions-action-definition-revision-collection-structure
-- name: Hubspot Custom Workflow Actions Action Definition Revision Structure
+- name: HubSpot Custom Workflow Actions Action Definition Revision Structure
   property_count: 3
   slug: hubspot-custom-workflow-actions-action-definition-revision-structure
-- name: Hubspot Custom Workflow Actions Action Definition Structure
+- name: HubSpot Custom Workflow Actions Action Definition Structure
   property_count: 10
   slug: hubspot-custom-workflow-actions-action-definition-structure
-- name: Hubspot Custom Workflow Actions Action Function Collection Structure
+- name: HubSpot Custom Workflow Actions Action Function Collection Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-action-function-collection-structure
-- name: Hubspot Custom Workflow Actions Action Function Input Structure
+- name: HubSpot Custom Workflow Actions Action Function Input Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-action-function-input-structure
-- name: Hubspot Custom Workflow Actions Action Function Reference Structure
+- name: HubSpot Custom Workflow Actions Action Function Reference Structure
   property_count: 2
   slug: hubspot-custom-workflow-actions-action-function-reference-structure
-- name: Hubspot Custom Workflow Actions Action Function Structure
+- name: HubSpot Custom Workflow Actions Action Function Structure
   property_count: 3
   slug: hubspot-custom-workflow-actions-action-function-structure
-- name: Hubspot Custom Workflow Actions Action Labels Structure
+- name: HubSpot Custom Workflow Actions Action Labels Structure
   property_count: 4
   slug: hubspot-custom-workflow-actions-action-labels-structure
-- name: Hubspot Custom Workflow Actions Batch Callback Completion Request Structure
+- name: HubSpot Custom Workflow Actions Batch Callback Completion Request Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-batch-callback-completion-request-structure
-- name: Hubspot Custom Workflow Actions Batch Callback Error Structure
+- name: HubSpot Custom Workflow Actions Batch Callback Error Structure
   property_count: 3
   slug: hubspot-custom-workflow-actions-batch-callback-error-structure
-- name: Hubspot Custom Workflow Actions Batch Callback Input Structure
+- name: HubSpot Custom Workflow Actions Batch Callback Input Structure
   property_count: 2
   slug: hubspot-custom-workflow-actions-batch-callback-input-structure
-- name: Hubspot Custom Workflow Actions Batch Callback Response Structure
+- name: HubSpot Custom Workflow Actions Batch Callback Response Structure
   property_count: 2
   slug: hubspot-custom-workflow-actions-batch-callback-response-structure
-- name: Hubspot Custom Workflow Actions Callback Completion Request Structure
+- name: HubSpot Custom Workflow Actions Callback Completion Request Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-callback-completion-request-structure
-- name: Hubspot Custom Workflow Actions Error Detail Structure
+- name: HubSpot Custom Workflow Actions Error Detail Structure
   property_count: 5
   slug: hubspot-custom-workflow-actions-error-detail-structure
-- name: Hubspot Custom Workflow Actions Error Structure
+- name: HubSpot Custom Workflow Actions Error Structure
   property_count: 7
   slug: hubspot-custom-workflow-actions-error-structure
-- name: Hubspot Custom Workflow Actions Field Option Structure
+- name: HubSpot Custom Workflow Actions Field Option Structure
   property_count: 3
   slug: hubspot-custom-workflow-actions-field-option-structure
-- name: Hubspot Custom Workflow Actions Field Type Definition Structure
+- name: HubSpot Custom Workflow Actions Field Type Definition Structure
   property_count: 6
   slug: hubspot-custom-workflow-actions-field-type-definition-structure
-- name: Hubspot Custom Workflow Actions Input Field Structure
+- name: HubSpot Custom Workflow Actions Input Field Structure
   property_count: 3
   slug: hubspot-custom-workflow-actions-input-field-structure
-- name: Hubspot Custom Workflow Actions Object Request Options Structure
+- name: HubSpot Custom Workflow Actions Object Request Options Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-object-request-options-structure
-- name: Hubspot Custom Workflow Actions Output Field Structure
+- name: HubSpot Custom Workflow Actions Output Field Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-output-field-structure
-- name: Hubspot Custom Workflow Actions Paging Structure
+- name: HubSpot Custom Workflow Actions Paging Structure
   property_count: 1
   slug: hubspot-custom-workflow-actions-paging-structure
-- name: Hubspot Domains Domain Collection Response Structure
+- name: HubSpot Domains Domain Collection Response Structure
   property_count: 3
   slug: hubspot-domains-domain-collection-response-structure
-- name: Hubspot Domains Domain Structure
+- name: HubSpot Domains Domain Structure
   property_count: 21
   slug: hubspot-domains-domain-structure
-- name: Hubspot Domains Error Detail Structure
+- name: HubSpot Domains Error Detail Structure
   property_count: 5
   slug: hubspot-domains-error-detail-structure
-- name: Hubspot Domains Error Structure
+- name: HubSpot Domains Error Structure
   property_count: 7
   slug: hubspot-domains-error-structure
-- name: Hubspot Domains Forward Paging Structure
+- name: HubSpot Domains Forward Paging Structure
   property_count: 1
   slug: hubspot-domains-forward-paging-structure
-- name: Hubspot Domains Next Page Structure
+- name: HubSpot Domains Next Page Structure
   property_count: 2
   slug: hubspot-domains-next-page-structure
-- name: Hubspot Engagement Calls Association Input Structure
+- name: HubSpot Engagement Calls Association Input Structure
   property_count: 2
   slug: hubspot-engagement-calls-association-input-structure
-- name: Hubspot Engagement Calls Association Type Structure
+- name: HubSpot Engagement Calls Association Type Structure
   property_count: 2
   slug: hubspot-engagement-calls-association-type-structure
-- name: Hubspot Engagement Calls Batch Archive Calls Request Structure
+- name: HubSpot Engagement Calls Batch Archive Calls Request Structure
   property_count: 1
   slug: hubspot-engagement-calls-batch-archive-calls-request-structure
-- name: Hubspot Engagement Calls Batch Calls Response Structure
+- name: HubSpot Engagement Calls Batch Calls Response Structure
   property_count: 7
   slug: hubspot-engagement-calls-batch-calls-response-structure
-- name: Hubspot Engagement Calls Batch Create Calls Request Structure
+- name: HubSpot Engagement Calls Batch Create Calls Request Structure
   property_count: 1
   slug: hubspot-engagement-calls-batch-create-calls-request-structure
-- name: Hubspot Engagement Calls Batch Error Structure
+- name: HubSpot Engagement Calls Batch Error Structure
   property_count: 5
   slug: hubspot-engagement-calls-batch-error-structure
-- name: Hubspot Engagement Calls Batch Read Calls Request Structure
+- name: HubSpot Engagement Calls Batch Read Calls Request Structure
   property_count: 4
   slug: hubspot-engagement-calls-batch-read-calls-request-structure
-- name: Hubspot Engagement Calls Batch Read Input Structure
+- name: HubSpot Engagement Calls Batch Read Input Structure
   property_count: 1
   slug: hubspot-engagement-calls-batch-read-input-structure
-- name: Hubspot Engagement Calls Batch Update Calls Request Structure
+- name: HubSpot Engagement Calls Batch Update Calls Request Structure
   property_count: 1
   slug: hubspot-engagement-calls-batch-update-calls-request-structure
-- name: Hubspot Engagement Calls Batch Update Input Structure
+- name: HubSpot Engagement Calls Batch Update Input Structure
   property_count: 2
   slug: hubspot-engagement-calls-batch-update-input-structure
-- name: Hubspot Engagement Calls Call Collection Response Structure
+- name: HubSpot Engagement Calls Call Collection Response Structure
   property_count: 2
   slug: hubspot-engagement-calls-call-collection-response-structure
-- name: Hubspot Engagement Calls Call Create Request Structure
+- name: HubSpot Engagement Calls Call Create Request Structure
   property_count: 2
   slug: hubspot-engagement-calls-call-create-request-structure
-- name: Hubspot Engagement Calls Call Search Request Structure
+- name: HubSpot Engagement Calls Call Search Request Structure
   property_count: 6
   slug: hubspot-engagement-calls-call-search-request-structure
-- name: Hubspot Engagement Calls Call Search Response Structure
+- name: HubSpot Engagement Calls Call Search Response Structure
   property_count: 3
   slug: hubspot-engagement-calls-call-search-response-structure
-- name: Hubspot Engagement Calls Call Structure
+- name: HubSpot Engagement Calls Call Structure
   property_count: 7
   slug: hubspot-engagement-calls-call-structure
-- name: Hubspot Engagement Calls Call Update Request Structure
+- name: HubSpot Engagement Calls Call Update Request Structure
   property_count: 1
   slug: hubspot-engagement-calls-call-update-request-structure
-- name: Hubspot Engagement Calls Error Detail Structure
+- name: HubSpot Engagement Calls Error Detail Structure
   property_count: 5
   slug: hubspot-engagement-calls-error-detail-structure
-- name: Hubspot Engagement Calls Error Structure
+- name: HubSpot Engagement Calls Error Structure
   property_count: 7
   slug: hubspot-engagement-calls-error-structure
-- name: Hubspot Engagement Calls Filter Group Structure
+- name: HubSpot Engagement Calls Filter Group Structure
   property_count: 1
   slug: hubspot-engagement-calls-filter-group-structure
-- name: Hubspot Engagement Calls Filter Structure
+- name: HubSpot Engagement Calls Filter Structure
   property_count: 5
   slug: hubspot-engagement-calls-filter-structure
-- name: Hubspot Engagement Calls Gdpr Delete Request Structure
+- name: HubSpot Engagement Calls Gdpr Delete Request Structure
   property_count: 2
   slug: hubspot-engagement-calls-gdpr-delete-request-structure
-- name: Hubspot Engagement Calls Next Page Structure
+- name: HubSpot Engagement Calls Next Page Structure
   property_count: 2
   slug: hubspot-engagement-calls-next-page-structure
-- name: Hubspot Engagement Calls Paging Structure
+- name: HubSpot Engagement Calls Paging Structure
   property_count: 1
   slug: hubspot-engagement-calls-paging-structure
-- name: Hubspot Engagement Calls Property History Structure
+- name: HubSpot Engagement Calls Property History Structure
   property_count: 6
   slug: hubspot-engagement-calls-property-history-structure
-- name: Hubspot Engagement Calls Sort Option Structure
+- name: HubSpot Engagement Calls Sort Option Structure
   property_count: 2
   slug: hubspot-engagement-calls-sort-option-structure
-- name: Hubspot Engagement Emails Association Structure
+- name: HubSpot Engagement Emails Association Structure
   property_count: 2
   slug: hubspot-engagement-emails-association-structure
-- name: Hubspot Engagement Emails Batch Create Input Structure
+- name: HubSpot Engagement Emails Batch Create Input Structure
   property_count: 1
   slug: hubspot-engagement-emails-batch-create-input-structure
-- name: Hubspot Engagement Emails Batch Read Input Structure
+- name: HubSpot Engagement Emails Batch Read Input Structure
   property_count: 2
   slug: hubspot-engagement-emails-batch-read-input-structure
-- name: Hubspot Engagement Emails Batch Response Email Engagement Structure
+- name: HubSpot Engagement Emails Batch Response Email Engagement Structure
   property_count: 3
   slug: hubspot-engagement-emails-batch-response-email-engagement-structure
-- name: Hubspot Engagement Emails Batch Update Input Structure
+- name: HubSpot Engagement Emails Batch Update Input Structure
   property_count: 1
   slug: hubspot-engagement-emails-batch-update-input-structure
-- name: Hubspot Engagement Emails Collection Response Association Structure
+- name: HubSpot Engagement Emails Collection Response Association Structure
   property_count: 2
   slug: hubspot-engagement-emails-collection-response-association-structure
-- name: Hubspot Engagement Emails Collection Response Email Engagement Structure
+- name: HubSpot Engagement Emails Collection Response Email Engagement Structure
   property_count: 2
   slug: hubspot-engagement-emails-collection-response-email-engagement-structure
-- name: Hubspot Engagement Emails Email Engagement Structure
+- name: HubSpot Engagement Emails Email Engagement Structure
   property_count: 6
   slug: hubspot-engagement-emails-email-engagement-structure
-- name: Hubspot Engagement Emails Error Structure
+- name: HubSpot Engagement Emails Error Structure
   property_count: 4
   slug: hubspot-engagement-emails-error-structure
-- name: Hubspot Engagement Emails Filter Group Structure
+- name: HubSpot Engagement Emails Filter Group Structure
   property_count: 1
   slug: hubspot-engagement-emails-filter-group-structure
-- name: Hubspot Engagement Emails Filter Structure
+- name: HubSpot Engagement Emails Filter Structure
   property_count: 3
   slug: hubspot-engagement-emails-filter-structure
-- name: Hubspot Engagement Emails Paging Structure
+- name: HubSpot Engagement Emails Paging Structure
   property_count: 1
   slug: hubspot-engagement-emails-paging-structure
-- name: Hubspot Engagement Emails Search Request Structure
+- name: HubSpot Engagement Emails Search Request Structure
   property_count: 6
   slug: hubspot-engagement-emails-search-request-structure
-- name: Hubspot Engagement Emails Simple Public Object Input Structure
+- name: HubSpot Engagement Emails Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-engagement-emails-simple-public-object-input-structure
-- name: Hubspot Engagement Meetings Association Structure
+- name: HubSpot Engagement Meetings Association Structure
   property_count: 2
   slug: hubspot-engagement-meetings-association-structure
-- name: Hubspot Engagement Meetings Batch Create Input Structure
+- name: HubSpot Engagement Meetings Batch Create Input Structure
   property_count: 1
   slug: hubspot-engagement-meetings-batch-create-input-structure
-- name: Hubspot Engagement Meetings Batch Read Input Structure
+- name: HubSpot Engagement Meetings Batch Read Input Structure
   property_count: 2
   slug: hubspot-engagement-meetings-batch-read-input-structure
-- name: Hubspot Engagement Meetings Batch Response Meeting Structure
+- name: HubSpot Engagement Meetings Batch Response Meeting Structure
   property_count: 3
   slug: hubspot-engagement-meetings-batch-response-meeting-structure
-- name: Hubspot Engagement Meetings Batch Update Input Structure
+- name: HubSpot Engagement Meetings Batch Update Input Structure
   property_count: 1
   slug: hubspot-engagement-meetings-batch-update-input-structure
-- name: Hubspot Engagement Meetings Collection Response Association Structure
+- name: HubSpot Engagement Meetings Collection Response Association Structure
   property_count: 2
   slug: hubspot-engagement-meetings-collection-response-association-structure
-- name: Hubspot Engagement Meetings Collection Response Meeting Structure
+- name: HubSpot Engagement Meetings Collection Response Meeting Structure
   property_count: 2
   slug: hubspot-engagement-meetings-collection-response-meeting-structure
-- name: Hubspot Engagement Meetings Error Structure
+- name: HubSpot Engagement Meetings Error Structure
   property_count: 4
   slug: hubspot-engagement-meetings-error-structure
-- name: Hubspot Engagement Meetings Filter Group Structure
+- name: HubSpot Engagement Meetings Filter Group Structure
   property_count: 1
   slug: hubspot-engagement-meetings-filter-group-structure
-- name: Hubspot Engagement Meetings Filter Structure
+- name: HubSpot Engagement Meetings Filter Structure
   property_count: 3
   slug: hubspot-engagement-meetings-filter-structure
-- name: Hubspot Engagement Meetings Meeting Structure
+- name: HubSpot Engagement Meetings Meeting Structure
   property_count: 6
   slug: hubspot-engagement-meetings-meeting-structure
-- name: Hubspot Engagement Meetings Paging Structure
+- name: HubSpot Engagement Meetings Paging Structure
   property_count: 1
   slug: hubspot-engagement-meetings-paging-structure
-- name: Hubspot Engagement Meetings Search Request Structure
+- name: HubSpot Engagement Meetings Search Request Structure
   property_count: 6
   slug: hubspot-engagement-meetings-search-request-structure
-- name: Hubspot Engagement Meetings Simple Public Object Input Structure
+- name: HubSpot Engagement Meetings Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-engagement-meetings-simple-public-object-input-structure
-- name: Hubspot Engagement Notes Association Input Structure
+- name: HubSpot Engagement Notes Association Input Structure
   property_count: 2
   slug: hubspot-engagement-notes-association-input-structure
-- name: Hubspot Engagement Notes Association Type Structure
+- name: HubSpot Engagement Notes Association Type Structure
   property_count: 2
   slug: hubspot-engagement-notes-association-type-structure
-- name: Hubspot Engagement Notes Batch Archive Notes Request Structure
+- name: HubSpot Engagement Notes Batch Archive Notes Request Structure
   property_count: 1
   slug: hubspot-engagement-notes-batch-archive-notes-request-structure
-- name: Hubspot Engagement Notes Batch Create Notes Request Structure
+- name: HubSpot Engagement Notes Batch Create Notes Request Structure
   property_count: 1
   slug: hubspot-engagement-notes-batch-create-notes-request-structure
-- name: Hubspot Engagement Notes Batch Error Structure
+- name: HubSpot Engagement Notes Batch Error Structure
   property_count: 5
   slug: hubspot-engagement-notes-batch-error-structure
-- name: Hubspot Engagement Notes Batch Notes Response Structure
+- name: HubSpot Engagement Notes Batch Notes Response Structure
   property_count: 7
   slug: hubspot-engagement-notes-batch-notes-response-structure
-- name: Hubspot Engagement Notes Batch Read Input Structure
+- name: HubSpot Engagement Notes Batch Read Input Structure
   property_count: 1
   slug: hubspot-engagement-notes-batch-read-input-structure
-- name: Hubspot Engagement Notes Batch Read Notes Request Structure
+- name: HubSpot Engagement Notes Batch Read Notes Request Structure
   property_count: 4
   slug: hubspot-engagement-notes-batch-read-notes-request-structure
-- name: Hubspot Engagement Notes Batch Update Input Structure
+- name: HubSpot Engagement Notes Batch Update Input Structure
   property_count: 2
   slug: hubspot-engagement-notes-batch-update-input-structure
-- name: Hubspot Engagement Notes Batch Update Notes Request Structure
+- name: HubSpot Engagement Notes Batch Update Notes Request Structure
   property_count: 1
   slug: hubspot-engagement-notes-batch-update-notes-request-structure
-- name: Hubspot Engagement Notes Error Detail Structure
+- name: HubSpot Engagement Notes Error Detail Structure
   property_count: 5
   slug: hubspot-engagement-notes-error-detail-structure
-- name: Hubspot Engagement Notes Error Structure
+- name: HubSpot Engagement Notes Error Structure
   property_count: 7
   slug: hubspot-engagement-notes-error-structure
-- name: Hubspot Engagement Notes Filter Group Structure
+- name: HubSpot Engagement Notes Filter Group Structure
   property_count: 1
   slug: hubspot-engagement-notes-filter-group-structure
-- name: Hubspot Engagement Notes Filter Structure
+- name: HubSpot Engagement Notes Filter Structure
   property_count: 5
   slug: hubspot-engagement-notes-filter-structure
-- name: Hubspot Engagement Notes Gdpr Delete Request Structure
+- name: HubSpot Engagement Notes Gdpr Delete Request Structure
   property_count: 2
   slug: hubspot-engagement-notes-gdpr-delete-request-structure
-- name: Hubspot Engagement Notes Next Page Structure
+- name: HubSpot Engagement Notes Next Page Structure
   property_count: 2
   slug: hubspot-engagement-notes-next-page-structure
-- name: Hubspot Engagement Notes Note Collection Response Structure
+- name: HubSpot Engagement Notes Note Collection Response Structure
   property_count: 2
   slug: hubspot-engagement-notes-note-collection-response-structure
-- name: Hubspot Engagement Notes Note Create Request Structure
+- name: HubSpot Engagement Notes Note Create Request Structure
   property_count: 2
   slug: hubspot-engagement-notes-note-create-request-structure
-- name: Hubspot Engagement Notes Note Search Request Structure
+- name: HubSpot Engagement Notes Note Search Request Structure
   property_count: 6
   slug: hubspot-engagement-notes-note-search-request-structure
-- name: Hubspot Engagement Notes Note Search Response Structure
+- name: HubSpot Engagement Notes Note Search Response Structure
   property_count: 3
   slug: hubspot-engagement-notes-note-search-response-structure
-- name: Hubspot Engagement Notes Note Structure
+- name: HubSpot Engagement Notes Note Structure
   property_count: 7
   slug: hubspot-engagement-notes-note-structure
-- name: Hubspot Engagement Notes Note Update Request Structure
+- name: HubSpot Engagement Notes Note Update Request Structure
   property_count: 1
   slug: hubspot-engagement-notes-note-update-request-structure
-- name: Hubspot Engagement Notes Paging Structure
+- name: HubSpot Engagement Notes Paging Structure
   property_count: 1
   slug: hubspot-engagement-notes-paging-structure
-- name: Hubspot Engagement Notes Property History Structure
+- name: HubSpot Engagement Notes Property History Structure
   property_count: 6
   slug: hubspot-engagement-notes-property-history-structure
-- name: Hubspot Engagement Notes Sort Option Structure
+- name: HubSpot Engagement Notes Sort Option Structure
   property_count: 2
   slug: hubspot-engagement-notes-sort-option-structure
-- name: Hubspot Engagement Tasks Association Structure
+- name: HubSpot Engagement Tasks Association Structure
   property_count: 2
   slug: hubspot-engagement-tasks-association-structure
-- name: Hubspot Engagement Tasks Batch Create Input Structure
+- name: HubSpot Engagement Tasks Batch Create Input Structure
   property_count: 1
   slug: hubspot-engagement-tasks-batch-create-input-structure
-- name: Hubspot Engagement Tasks Batch Read Input Structure
+- name: HubSpot Engagement Tasks Batch Read Input Structure
   property_count: 2
   slug: hubspot-engagement-tasks-batch-read-input-structure
-- name: Hubspot Engagement Tasks Batch Response Task Structure
+- name: HubSpot Engagement Tasks Batch Response Task Structure
   property_count: 3
   slug: hubspot-engagement-tasks-batch-response-task-structure
-- name: Hubspot Engagement Tasks Batch Update Input Structure
+- name: HubSpot Engagement Tasks Batch Update Input Structure
   property_count: 1
   slug: hubspot-engagement-tasks-batch-update-input-structure
-- name: Hubspot Engagement Tasks Collection Response Association Structure
+- name: HubSpot Engagement Tasks Collection Response Association Structure
   property_count: 2
   slug: hubspot-engagement-tasks-collection-response-association-structure
-- name: Hubspot Engagement Tasks Collection Response Task Structure
+- name: HubSpot Engagement Tasks Collection Response Task Structure
   property_count: 2
   slug: hubspot-engagement-tasks-collection-response-task-structure
-- name: Hubspot Engagement Tasks Error Structure
+- name: HubSpot Engagement Tasks Error Structure
   property_count: 4
   slug: hubspot-engagement-tasks-error-structure
-- name: Hubspot Engagement Tasks Filter Group Structure
+- name: HubSpot Engagement Tasks Filter Group Structure
   property_count: 1
   slug: hubspot-engagement-tasks-filter-group-structure
-- name: Hubspot Engagement Tasks Filter Structure
+- name: HubSpot Engagement Tasks Filter Structure
   property_count: 3
   slug: hubspot-engagement-tasks-filter-structure
-- name: Hubspot Engagement Tasks Paging Structure
+- name: HubSpot Engagement Tasks Paging Structure
   property_count: 1
   slug: hubspot-engagement-tasks-paging-structure
-- name: Hubspot Engagement Tasks Search Request Structure
+- name: HubSpot Engagement Tasks Search Request Structure
   property_count: 6
   slug: hubspot-engagement-tasks-search-request-structure
-- name: Hubspot Engagement Tasks Simple Public Object Input Structure
+- name: HubSpot Engagement Tasks Simple Public Object Input Structure
   property_count: 1
   slug: hubspot-engagement-tasks-simple-public-object-input-structure
-- name: Hubspot Engagement Tasks Task Structure
+- name: HubSpot Engagement Tasks Task Structure
   property_count: 6
   slug: hubspot-engagement-tasks-task-structure
-- name: Hubspot Marketing Emal Email Message Structure
+- name: HubSpot Marketing Emal Email Message Structure
   property_count: 6
   slug: hubspot-marketing-emal-email-message-structure
-- name: Hubspot Marketing Emal Error Detail Structure
+- name: HubSpot Marketing Emal Error Detail Structure
   property_count: 5
   slug: hubspot-marketing-emal-error-detail-structure
-- name: Hubspot Marketing Emal Error Structure
+- name: HubSpot Marketing Emal Error Structure
   property_count: 7
   slug: hubspot-marketing-emal-error-structure
-- name: Hubspot Marketing Emal Next Page Structure
+- name: HubSpot Marketing Emal Next Page Structure
   property_count: 2
   slug: hubspot-marketing-emal-next-page-structure
-- name: Hubspot Marketing Emal Paging Structure
+- name: HubSpot Marketing Emal Paging Structure
   property_count: 1
   slug: hubspot-marketing-emal-paging-structure
-- name: Hubspot Marketing Emal Smtp Token Collection Response Structure
+- name: HubSpot Marketing Emal Smtp Token Collection Response Structure
   property_count: 2
   slug: hubspot-marketing-emal-smtp-token-collection-response-structure
-- name: Hubspot Marketing Emal Smtp Token Create Request Structure
+- name: HubSpot Marketing Emal Smtp Token Create Request Structure
   property_count: 2
   slug: hubspot-marketing-emal-smtp-token-create-request-structure
-- name: Hubspot Marketing Emal Smtp Token Structure
+- name: HubSpot Marketing Emal Smtp Token Structure
   property_count: 6
   slug: hubspot-marketing-emal-smtp-token-structure
-- name: Hubspot Marketing Emal Smtp Token With Password Structure
+- name: HubSpot Marketing Emal Smtp Token With Password Structure
   property_count: 7
   slug: hubspot-marketing-emal-smtp-token-with-password-structure
-- name: Hubspot Marketing Emal Transactional Email Request Structure
+- name: HubSpot Marketing Emal Transactional Email Request Structure
   property_count: 4
   slug: hubspot-marketing-emal-transactional-email-request-structure
-- name: Hubspot Marketing Emal Transactional Email Response Structure
+- name: HubSpot Marketing Emal Transactional Email Response Structure
   property_count: 6
   slug: hubspot-marketing-emal-transactional-email-response-structure
-- name: Hubspot Oauth Access Token Metadata Structure
+- name: HubSpot Oauth Access Token Metadata Structure
   property_count: 9
   slug: hubspot-oauth-access-token-metadata-structure
-- name: Hubspot Oauth Error Detail Structure
+- name: HubSpot Oauth Error Detail Structure
   property_count: 5
   slug: hubspot-oauth-error-detail-structure
-- name: Hubspot Oauth Error Structure
+- name: HubSpot Oauth Error Structure
   property_count: 7
   slug: hubspot-oauth-error-structure
-- name: Hubspot Oauth Refresh Token Metadata Structure
+- name: HubSpot Oauth Refresh Token Metadata Structure
   property_count: 6
   slug: hubspot-oauth-refresh-token-metadata-structure
-- name: Hubspot Oauth Token Request Structure
+- name: HubSpot Oauth Token Request Structure
   property_count: 6
   slug: hubspot-oauth-token-request-structure
-- name: Hubspot Oauth Token Response Structure
+- name: HubSpot Oauth Token Response Structure
   property_count: 5
   slug: hubspot-oauth-token-response-structure
-- name: Hubspot Source Code Action Response Structure
+- name: HubSpot Source Code Action Response Structure
   property_count: 5
   slug: hubspot-source-code-action-response-structure
-- name: Hubspot Source Code Asset File Metadata Structure
+- name: HubSpot Source Code Asset File Metadata Structure
   property_count: 8
   slug: hubspot-source-code-asset-file-metadata-structure
-- name: Hubspot Source Code Error Detail Structure
+- name: HubSpot Source Code Error Detail Structure
   property_count: 5
   slug: hubspot-source-code-error-detail-structure
-- name: Hubspot Source Code Error Structure
+- name: HubSpot Source Code Error Structure
   property_count: 7
   slug: hubspot-source-code-error-structure
-- name: Hubspot Source Code File Extract Request Structure
+- name: HubSpot Source Code File Extract Request Structure
   property_count: 1
   slug: hubspot-source-code-file-extract-request-structure
-- name: Hubspot Source Code File Upload Request Structure
+- name: HubSpot Source Code File Upload Request Structure
   property_count: 1
   slug: hubspot-source-code-file-upload-request-structure
-- name: Hubspot Source Code Task Locator Structure
+- name: HubSpot Source Code Task Locator Structure
   property_count: 2
   slug: hubspot-source-code-task-locator-structure
-- name: Hubspot Source Code Validation Error Structure
+- name: HubSpot Source Code Validation Error Structure
   property_count: 4
   slug: hubspot-source-code-validation-error-structure
-- name: Hubspot Source Code Validation Result Structure
+- name: HubSpot Source Code Validation Result Structure
   property_count: 3
   slug: hubspot-source-code-validation-result-structure
-- name: Hubspot Source Code Validation Warning Structure
+- name: HubSpot Source Code Validation Warning Structure
   property_count: 3
   slug: hubspot-source-code-validation-warning-structure
 - name: Marketing Emal Api Email Message Structure
@@ -9328,24 +9364,24 @@ modified: '2026-09-16'
 name: HubSpot
 nav: Providers
 network: true
-overview: 'HubSpot publishes 81 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, A/B tests API, Actors API, and 78 more. Tagged areas include Analytics, Commerce, Content, CRM, and Customer Service.
+overview: 'HubSpot publishes 107 API contracts, indexed on the [APIs.io](https://apis.io/) network as 81 APIs, including Webhooks API, A/B tests API, Actors API, and 78 more. Tagged areas include Analytics, Commerce, Content, CRM, and Customer Service.
 
 
   The HubSpot catalog on APIs.io includes 1 event-driven AsyncAPI specification, 61 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 178 more developer resources.'
+  HubSpot''s developer surface includes authentication, API reference, developer portal, documentation, changelog, support, engineering blog, and 183 more developer resources.'
 plans:
-- name: Hubspot Plans Pricing
+- name: HubSpot Plans Pricing
   plan_count: 4
   slug: hubspot-plans-pricing
-- name: Hubspot Price Estimates
+- name: HubSpot Price Estimates
   plan_count: 0
   slug: hubspot-price-estimates
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 13
-  name: Hubspot Rate Limits
+  name: HubSpot Rate Limits
   slug: hubspot-rate-limits
 rules:
 - authorship: generated
@@ -9396,34 +9432,51 @@ rules:
     warn: 7
   slug: hubspot-spectral-rules
 scopes:
-- name: Hubspot Scopes
+- name: HubSpot Scopes
   scope_count: 29
   slug: hubspot-scopes
   summary_line: 29 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 94.6
+  composite: 92.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 78.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 92.34
   coverage:
-    artifact_dirs: 46
-    catalog_earned: 87.0
+    artifact_dirs: 55
+    catalog_earned: 77.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.0
+    catalog_gap: 38.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 63.8
+    contract_quality: 65.4
     developer_ergonomics: 94.6
-    discoverability: 81.7
-    operational_transparency: 94.7
+    discoverability: 66.7
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 94.8
+  previous_composite: 92.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -9440,8 +9493,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -9449,19 +9502,19 @@ score:
 screenshot: https://apis.io/screenshots/hubspot/hubspot-2026-06-20T182920.png
 security:
 - kind: authentication
-  name: Hubspot Authentication
+  name: HubSpot Authentication
   slug: hubspot-authentication
   summary_line: apiKey/http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Hubspot Domain Security
+  name: HubSpot Domain Security
   slug: hubspot-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Hubspot Vulnerability Disclosure
+  name: HubSpot Vulnerability Disclosure
   slug: hubspot-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Hubspot Trust Center
+  name: HubSpot Trust Center
   slug: hubspot-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 5

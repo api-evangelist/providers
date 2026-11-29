@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -84,6 +88,16 @@ common:
   title: ''
   type: Website
   url: http://bloomsbury.ai
+- group: commercial
+  href: https://artifacts.apis.io/bloomsbury/terms/bloomsbury-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomsbury-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomsbury/data-license/bloomsbury-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomsbury-data-license.yml
 created: '2026-07-17'
 description: Bloomsbury AI was a London-based natural-language-processing startup, backed by Seedcamp, that built Cape — an API making it easy to build software that answers questions about the contents of documents (machine reading / document question answering). Bloomsbury AI was acquired by Facebook in 2018; the hosted Cape API is terminated and bloomsbury.ai now serves only a farewell page. The team open sourced the Cape stack (web services, document QA, machine reader, and clients) under the bloomsburyai GitHub organization, which remains publicly available as archival source. This API Evangelist profile preserves that identity and the open-source footprint.
 image: https://avatars.githubusercontent.com/u/35221555
@@ -93,12 +107,23 @@ name: Bloomsbury
 nav: Providers
 network: true
 overview: Bloomsbury is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Natural Language Processing, and Question Answering.
-random_paper: 22
+random_paper: 10
 score:
   band: minimal
-  composite: 5.1
+  composite: 5.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 8.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.88
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,12 +131,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -120,15 +145,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 5.1
+  previous_composite: 5.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

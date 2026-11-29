@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 1
@@ -54,6 +58,7 @@ apis:
   slug: api-manager-log-service-api
 - baseURL: https://harmony-api.na-east.jitterbit.com/{endpoint}
   baseurl_source: declared
+  conformant_ops: 0
   description: The Login API from Jitterbit — 1 operation(s) for login.
   name: Jitterbit Login API
   phrasing_intents:
@@ -341,6 +346,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/jitterbit/privacy/jitterbit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jitterbit-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/jitterbit/deprecation/jitterbit-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/jitterbit-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jitterbit/compliance/jitterbit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/jitterbit-compliance.yml
 created: '2026-03-16'
 description: Jitterbit is an enterprise integration platform as a service (iPaaS) vendor. Its Harmony platform spans application and data integration (Integration Studio and the legacy Design Studio), full API management (API Manager with a Jitterbit-hosted cloud API gateway and an installable private gateway), EDI with AS2 and X12/EDIFACT trading-partner management, low-code application development (App Builder, formerly Vinyl), a multi-tenant Message Queue service, a connector marketplace, and an AI layer of agents, assistants and a Model Context Protocol offering. Jitterbit publishes one machine-readable contract of its own — the Harmony platform APIs, an OpenAPI 3.0.3 document covering Integration Studio projects, project variables, operation logs and schedules — alongside a prose-documented Connector SDK REST API and an asynchronous API log service. The developer surface includes a Java Connector SDK with Javadocs, a Connector Builder, downloadable recipes and process templates, and
   the jbcli command line tool.
@@ -358,18 +378,18 @@ modified: '2026-08-27'
 name: Jitterbit
 nav: Providers
 network: true
-overview: 'Jitterbit publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Login API, Operations API, Projects API, and 3 more. Tagged areas include API Management, Automation, Integration, iPaaS, and EDI.
+overview: 'Jitterbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Login API, Operations API, Projects API, and 3 more. Tagged areas include API Management, Automation, Integration, iPaaS, and EDI.
 
 
   The Jitterbit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Jitterbit''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 38 more developer resources.'
+  Jitterbit''s developer surface includes developer portal, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 41 more developer resources.'
 plans:
 - name: Jitterbit Plans Pricing
   plan_count: 7
   slug: jitterbit-plans-pricing
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Jitterbit Rate Limits
@@ -389,23 +409,40 @@ rules:
   slug: jitterbit-rules
 score:
   band: exemplar
-  composite: 72.9
+  composite: 71.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.51
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 40
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 62.8
+    contract_quality: 63.3
     developer_ergonomics: 80.4
-    discoverability: 75.0
-    operational_transparency: 86.8
-  previous_composite: 72.5
+    discoverability: 76.8
+    operational_transparency: 90.5
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -422,8 +459,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

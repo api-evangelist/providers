@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -70,31 +74,115 @@ apis:
   baseurl_source: declared
   description: SmartApp registration and management.
   name: Samsung Apps API
+  phrasing_intents:
+  - id: listApps
+    intent: List SmartApps registered to my account
+    question: Which SmartApps have I registered to my SmartThings account?
+  - id: getApp
+    intent: Get details of one SmartApp
+    question: What are the details of a specific SmartApp?
+  phrasing_ops: 2
   slug: samsung-apps-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Connected device management and control.
   name: Samsung Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List my connected devices
+    question: Which smart devices do I have connected to SmartThings?
+  - id: getDevice
+    intent: Get a device's details
+    question: What type and model is a particular device?
+  - id: deleteDevice
+    intent: Remove a device from SmartThings
+    question: How do I remove a device I no longer use from my account?
+  - id: getDeviceStatus
+    intent: Get a device's current status
+    question: What are all the current values of a device's attributes right now?
+  - id: executeDeviceCommands
+    intent: Turn on or control a device
+    question: How do I turn on a light or lock a door with a command?
+  phrasing_ops: 5
   slug: samsung-devices-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Location and room management.
   name: Samsung Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List my SmartThings locations
+    question: Which SmartThings locations do I have set up?
+  - id: createLocation
+    intent: Create a SmartThings location
+    question: How do I add a new location to SmartThings?
+  - id: getLocation
+    intent: Get a SmartThings location
+    question: What are the details of one location?
+  - id: updateLocation
+    intent: Update a SmartThings location
+    question: How do I rename an existing location?
+  - id: deleteLocation
+    intent: Delete a SmartThings location
+    question: How do I delete a location and everything in it?
+  - id: listRooms
+    intent: List rooms in a location
+    question: What rooms are in one of my locations?
+  - id: createRoom
+    intent: Create a room in a location
+    question: How do I add a room to a location?
+  phrasing_ops: 7
   slug: samsung-locations-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Automation rule management.
   name: Samsung Rules API
+  phrasing_intents:
+  - id: listRules
+    intent: List automation rules
+    question: What automations have I set up in SmartThings?
+  - id: createRule
+    intent: Create an automation rule
+    question: How do I turn on the lights when the front door opens?
+  - id: getRule
+    intent: Get an automation rule
+    question: What triggers and actions does a particular rule have?
+  - id: updateRule
+    intent: Update an automation rule
+    question: Can I change the actions of an existing rule?
+  - id: deleteRule
+    intent: Delete an automation rule
+    question: How do I remove an automation rule I no longer use?
+  phrasing_ops: 5
   slug: samsung-rules-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Scene activation and management.
   name: Samsung Scenes API
+  phrasing_intents:
+  - id: listScenes
+    intent: List my SmartThings scenes
+    question: Which scenes have I saved in SmartThings?
+  - id: executeScene
+    intent: Run a SmartThings scene
+    question: How do I trigger a scene to turn on all the lights?
+  phrasing_ops: 2
   slug: samsung-scenes-api
 - baseURL: https://api.smartthings.com/v1
   baseurl_source: declared
   description: Device event subscriptions.
   name: Samsung Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List event subscriptions
+    question: Which event subscriptions has my app created?
+  - id: createSubscription
+    intent: Subscribe to device events
+    question: How do I get notified when a device capability changes?
+  - id: deleteSubscription
+    intent: Delete an event subscription
+    question: How do I stop receiving events for a subscription?
+  phrasing_ops: 3
   slug: samsung-subscriptions-api
 artifact_total: 54
 collections:
@@ -376,7 +464,7 @@ modified: '2026-05-19'
 name: Samsung
 nav: Providers
 network: true
-overview: 'Samsung publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Devices API, Locations API, and 9 more. Tagged areas include Consumer Electronics, Developer Platform, IoT, Mobile, and Smart Home.
+overview: 'Samsung publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Apps API, Devices API, Locations API, and 9 more. Tagged areas include Consumer Electronics, Developer Platform, IoT, Mobile, and Smart Home.
 
 
   The Samsung catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -387,7 +475,7 @@ plans:
 - name: Samsung Plans Pricing
   plan_count: 1
   slug: samsung-plans-pricing
-random_paper: 22
+random_paper: 12
 rate_limits:
 - limit_count: 1
   name: Samsung Rate Limits
@@ -418,28 +506,45 @@ rules:
   slug: samsung-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.05
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 31.8
-    contract_quality: 68.8
+    contract_quality: 74.9
     developer_ergonomics: 23.8
-    discoverability: 66.7
-    operational_transparency: 7.9
+    discoverability: 60.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 32.0
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -454,9 +559,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

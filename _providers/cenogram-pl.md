@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cenogram Pl Agentic Access
+  name: Cenogram Agentic Access
   operation_count: 51
   slug: cenogram-pl-agentic-access
   summary_line: 51 operations · 2 acting
@@ -64,6 +68,7 @@ apis:
   slug: cenogram-pl-infrastructure-api
 - baseURL: https://cenogram.pl
   baseurl_source: declared
+  conformant_ops: 0
   description: District and location discovery
   name: Cenogram Locations API
   slug: cenogram-pl-locations-api
@@ -74,6 +79,7 @@ apis:
   slug: cenogram-pl-parcels-api
 - baseURL: https://cenogram.pl
   baseurl_source: declared
+  conformant_ops: 0
   description: Geographic and polygon search
   name: Cenogram Spatial API
   slug: cenogram-pl-spatial-api
@@ -87,29 +93,13 @@ apis:
   description: Search and filter transactions
   name: Cenogram Transactions API
   slug: cenogram-pl-transactions-api
-- description: The Districts API from Cenogram — 2 operation(s) for districts.
-  name: Cenogram Districts API
-  slug: cenogram-pl-districts-api
-- description: The Infrastructure Signals API from Cenogram — 1 operation(s) for infrastructure signals.
-  name: Cenogram Infrastructure Signals API
-  slug: cenogram-pl-infrastructure-signals-api
-- description: The Permits API from Cenogram — 1 operation(s) for permits.
-  name: Cenogram Permits API
-  slug: cenogram-pl-permits-api
-- description: The Price Per M2 API from Cenogram — 1 operation(s) for price per m2.
-  name: Cenogram Price Per M2 API
-  slug: cenogram-pl-price-per-m2-api
-- description: The Stats API from Cenogram — 2 operation(s) for stats.
-  name: Cenogram Stats API
-  slug: cenogram-pl-stats-api
-- description: The Streets API from Cenogram — 1 operation(s) for streets.
-  name: Cenogram Streets API
-  slug: cenogram-pl-streets-api
-- description: The Valuations API from Cenogram — 2 operation(s) for valuations.
-  name: Cenogram Valuations API
-  slug: cenogram-pl-valuations-api
-artifact_total: 22
+artifact_total: 15
 common:
+- group: other
+  href: https://artifacts.apis.io/cenogram-pl/capabilities/cenogram-pl-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cenogram-pl-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/cenogram-pl/agentic-access/cenogram-pl-agentic-access.yml
   title: ''
@@ -190,6 +180,31 @@ common:
   title: ''
   type: Pricing
   url: https://cenogram.pl/api#cennik
+- group: commercial
+  href: https://artifacts.apis.io/cenogram-pl/terms/cenogram-pl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cenogram-pl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cenogram-pl/privacy/cenogram-pl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cenogram-pl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cenogram-pl/eligibility/cenogram-pl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cenogram-pl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cenogram-pl/ai-preferences/cenogram-pl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cenogram-pl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cenogram-pl/data-license/cenogram-pl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cenogram-pl-data-license.yml
 created: '2026-11-04'
 description: Cenogram provides a comprehensive database of real estate transaction prices across Poland, offering over 8 million transaction records from 2003 onward. Users can filter by region, date, and property type, view maps, and download comparable transaction sets for appraisal reports. The platform targets appraisers, analysts, and real estate professionals seeking accurate market data.
 image: https://cenogram.pl/og/s/home/og.png
@@ -210,18 +225,18 @@ modified: '2026-11-04'
 name: Cenogram
 nav: Providers
 network: true
-overview: 'Cenogram publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Demographics API, Infrastructure API, Locations API, and 11 more. Tagged areas include Company, Real Estate, Data, Analytics, and Poland.
+overview: 'Cenogram publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Demographics API, Infrastructure API, Locations API, and 4 more. Tagged areas include Company, Real Estate, Data, Analytics, and Poland.
 
 
   The Cenogram catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cenogram''s developer surface includes API reference, authentication, documentation, pricing, and 13 more developer resources.'
+  Cenogram''s developer surface includes API reference, authentication, documentation, pricing, and 19 more developer resources.'
 plans:
-- name: Cenogram Pl Plans Pricing
+- name: Cenogram Plans Pricing
   plan_count: 5
   slug: cenogram-pl-plans-pricing
-random_paper: 5
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -237,21 +252,39 @@ rules:
   slug: cenogram-pl-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.26
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 54.8
+    artifact_dirs: 28
+    catalog_earned: 59.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 60.3
+    catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 30.2
-    developer_ergonomics: 20.2
-    discoverability: 57.1
-    operational_transparency: 2.6
+    contract_quality: 38.1
+    developer_ergonomics: 28.6
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -260,6 +293,7 @@ score:
     regions:
     - cee
     - europe
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -274,20 +308,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Cenogram Pl Authentication
+  name: Cenogram Authentication
   slug: cenogram-pl-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cenogram Pl Domain Security
+  name: Cenogram Domain Security
   slug: cenogram-pl-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cenogram-pl

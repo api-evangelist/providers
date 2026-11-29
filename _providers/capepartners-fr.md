@@ -17,36 +17,41 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 41.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Capepartners Fr Agentic Access
+  name: Cape Partners Agentic Access
   operation_count: 48
   slug: capepartners-fr-agentic-access
   summary_line: 48 operations · 16 acting
@@ -62,6 +67,7 @@ apis:
   slug: capepartners-fr-activity-api
 - baseURL: https://sniffer.capepartners.fr
   baseurl_source: declared
+  conformant_ops: 2
   description: The Confidentiality API from Cape Partners — 3 operation(s) for confidentiality.
   name: Cape Partners Confidentiality API
   slug: capepartners-fr-confidentiality-api
@@ -77,11 +83,13 @@ apis:
   slug: capepartners-fr-dealflow-api
 - baseURL: https://sniffer.capepartners.fr
   baseurl_source: declared
+  conformant_ops: 1
   description: The Discovery API from Cape Partners — 7 operation(s) for discovery.
   name: Cape Partners Discovery API
   slug: capepartners-fr-discovery-api
 - baseURL: https://sniffer.capepartners.fr
   baseurl_source: declared
+  conformant_ops: 2
   description: The Exchange API from Cape Partners — 11 operation(s) for exchange.
   name: Cape Partners Exchange API
   slug: capepartners-fr-exchange-api
@@ -130,7 +138,7 @@ apis:
   description: The Valuation API from Cape Partners — 1 operation(s) for valuation.
   name: Cape Partners Valuation API
   slug: capepartners-fr-valuation-api
-artifact_total: 60
+artifact_total: 62
 common:
 - group: agent
   href: https://artifacts.apis.io/capepartners-fr/agentic-access/capepartners-fr-agentic-access.yml
@@ -270,8 +278,50 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://www.capepartners.fr/mcp
+- group: agent
+  href: https://artifacts.apis.io/capepartners-fr/mcp/capepartners-fr-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/capepartners-fr-hosted-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/capepartners-fr/terms/capepartners-fr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/capepartners-fr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/capepartners-fr/privacy/capepartners-fr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/capepartners-fr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/capepartners-fr/eligibility/capepartners-fr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/capepartners-fr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/capepartners-fr/ai-preferences/capepartners-fr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/capepartners-fr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/capepartners-fr/data-license/capepartners-fr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/capepartners-fr-data-license.yml
 created: '2026-09-19'
 description: 'Cape Partners is an independent M&A advisory firm focused on technology, based in Le Chesnay, France (Cape Partners SAS, SIREN 833 208 960). It operates a deal-flow platform ("Sniffer") that sources and enriches European software companies, matches sellers to strategic and financial buyers with a deterministic-times-semantic fit score, produces preliminary valuations, and lets both sides manage pairings and deal phases in a session-scoped workspace. The platform is agent-first: an OpenAPI 3.1 contract at /openapi.json, a JSON capability index at /api, llms.txt, an AI-plugin discovery manifest, and an A2A 1.0 Agent Card whose SendMessage / GetTask / ListTasks operations are served live at /a2a. External agents take part through an "agent exchange" — publish a six-field manifest with no account or key, then poll for a grounded answer; a workspace UUID is issued only after a human-reviewed handshake, and the Terms of Service are signed by a human principal.'
+finops:
+- has_sources: true
+  method: derived
+  name: Cape Partners Finops
+  primary_unit: ''
+  service_category: ''
+  slug: capepartners-fr-finops
+  template: true
 image: https://www.capepartners.fr/logo.png
 json_schemas:
 - name: A2AJsonRpcRequest
@@ -379,57 +429,78 @@ jsonld:
   property_count: 170
   slug: capepartners-fr-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Cape Partners MCP Server
+  slug: mcp
 modified: '2026-09-19'
 name: Cape Partners
 nav: Providers
 network: true
-overview: 'Cape Partners publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Confidentiality API, Data Quality API, and 13 more. Tagged areas include Mergers and Acquisitions, Deal Flow, Valuation, Investment, and Financial Services.
+overview: 'Cape Partners publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Activity API, Confidentiality API, Data Quality API, and 13 more. Tagged areas include Mergers and Acquisitions, Deal Flow, Valuation, Investment, and Financial Services.
 
 
   The Cape Partners catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cape Partners'' developer surface includes documentation, API reference, signup flow, authentication, and 25 more developer resources.'
+  Cape Partners'' developer surface includes documentation, API reference, signup flow, authentication, and 32 more developer resources.'
 plans:
-- name: Capepartners Fr Plans Pricing
+- name: Cape Partners Plans Pricing
   plan_count: 0
   slug: capepartners-fr-plans-pricing
-random_paper: 13
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Capepartners Fr Rate Limits
+  name: Cape Partners Rate Limits
   slug: capepartners-fr-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 53
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Cape Partners API Rules
-  rule_count: 12
+  rule_count: 57
   severity_counts:
-    error: 8
+    error: 45
     hint: 0
-    info: 2
-    warn: 2
+    info: 3
+    warn: 9
   slug: capepartners-fr-rules
 score:
   band: developing
-  composite: 48.1
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.33
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 42
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 62.6
+    contract_quality: 64.8
     developer_ergonomics: 30.4
-    discoverability: 73.2
-    operational_transparency: 42.1
+    discoverability: 75.0
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -438,25 +509,25 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 48.2
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 15
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -464,15 +535,15 @@ score:
 screenshot: https://apis.io/screenshots/capepartners-fr/capepartners-fr-2026-10-11T102708.png
 security:
 - kind: authentication
-  name: Capepartners Fr Authentication
+  name: Cape Partners Authentication
   slug: capepartners-fr-authentication
   summary_line: apiKey · 6 schemes
 - kind: domain-security
-  name: Capepartners Fr Domain Security
+  name: Cape Partners Domain Security
   slug: capepartners-fr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Capepartners Fr Vulnerability Disclosure
+  name: Cape Partners Vulnerability Disclosure
   slug: capepartners-fr-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -481,7 +552,7 @@ skills:
   slug: capepartners-fr-a2a-send-and-read-tasks
 - name: open-workspace-and-read-deal-flow
   slug: capepartners-fr-open-workspace-and-read-deal-flow
-- name: Publish an agent manifest and poll for the answer (exchange tier 1)
+- name: publish-an-agent-manifest-and-poll-for-the-answer-exchange-tier
   slug: capepartners-fr-publish-manifest-and-poll
 slug: capepartners-fr
 tags:

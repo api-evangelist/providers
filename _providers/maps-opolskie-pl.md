@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: DKAN API for Opolskie Open Data.
@@ -87,7 +91,7 @@ description: Opolskie Open Data is a regional government open-data portal for Po
 finops:
 - has_sources: false
   method: generated
-  name: Maps Opolskie Pl Finops
+  name: Opolskie Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: maps-opolskie-pl-finops
@@ -103,17 +107,28 @@ overview: 'Opolskie Open Data is listed with 1 API on the [APIs.io](https://apis
 
   Opolskie Open Data''s developer surface includes documentation and 7 more developer resources.'
 plans:
-- name: Maps Opolskie Pl Plans Pricing
+- name: Opolskie Open Data Plans Pricing
   plan_count: 0
   slug: maps-opolskie-pl-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Maps Opolskie Pl Rate Limits
+  name: Opolskie Open Data Rate Limits
   slug: maps-opolskie-pl-rate-limits
 score:
   band: minimal
-  composite: 8.8
+  composite: 8.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 13.3
+      score: 11.8
+      weight: 0.15
+    base: 8.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.62
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -128,7 +143,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -137,15 +152,16 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 8.8
+  previous_composite: 8.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,11 +170,11 @@ score:
 screenshot: https://apis.io/screenshots/maps-opolskie-pl/maps-opolskie-pl-2026-06-20T184952.png
 security:
 - kind: domain-security
-  name: Maps Opolskie Pl Domain Security
+  name: Opolskie Open Data Domain Security
   slug: maps-opolskie-pl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Maps Opolskie Pl Vulnerability Disclosure
+  name: Opolskie Open Data Vulnerability Disclosure
   slug: maps-opolskie-pl-vulnerability-disclosure
   summary_line: no policy recorded
 slug: maps-opolskie-pl

@@ -1,20 +1,16 @@
 ---
 access_model:
   confidence: low
-  gated: none
-  gated_source:
-  - onboarding
-  label: Self-serve signup
-  onboarding: self-serve
+  label: No public developer program identified
+  onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - authentication
-  - security
+  - website
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,24 +19,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -326,23 +326,28 @@ common:
   title: ''
   type: Compliance
   url: https://register.fca.org.uk/s/firm?id=0010X00004ksS6tQAE
+- group: other
+  href: https://artifacts.apis.io/monument-bank/privacy/monument-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monument-bank-privacy-policy.yml
 created: '2026-07-23'
 description: Monument Bank Limited is a UK challenger bank headquartered at 33 Cavendish Square, London, purpose-built for the "mass affluent" - professionals, entrepreneurs, and savers with substantial assets who have historically been underserved between mainstream retail banking and private banking. It received a full UK banking licence in November 2021, launched its first app-based savings products in early 2022, and in 2024 joined Tech Nation's Future Fifty cohort of leading pre-IPO companies. Monument is authorised by the Prudential Regulation Authority (PRA) and regulated by the Financial Conduct Authority (FCA) and PRA under FRN 849724, with eligible deposits protected by the FSCS. It is privately held (investors include Dubai Investments, which took a ~9% stake) and operates the technology it spun out as Monument Technology. Its current product suite is app-only savings - easy access accounts, cash ISAs, limited access savers, notice accounts, and fixed-term deposits - plus a planned
   move into buy-to-let and property lending. As a smaller, savings-and-lending-focused ASPSP it is NOT one of the CMA9 mandated banks and does not publish a public developer portal; where it participates in UK Open Banking it does so against the Open Banking Implementation Entity (OBIE) Open Data and Read/Write API Standards under the PSD2 / FCA framework, secured with FAPI-grade OAuth2/OIDC, mutual-TLS, and PSD2 strong customer authentication.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/apis-json-logo.jpg
 layout: provider
-modified: '2026-07-23T10:00:00Z'
+modified: '2026-07-23'
 name: Monument Bank
 nav: Providers
 network: true
-overview: 'Monument Bank publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Monument Bank publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Monument Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Monument Bank''s developer surface includes authentication, engineering blog, product news, support, FAQ, and 17 more developer resources.'
-random_paper: 20
+  Monument Bank''s developer surface includes authentication, engineering blog, product news, support, FAQ, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -363,9 +368,26 @@ scopes:
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 38.2
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.43
+      facet: regulatory
+      mean: 20.4
+      score: 43.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.96
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -373,11 +395,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 46.9
+    contract_quality: 53.3
     developer_ergonomics: 35.7
-    discoverability: 79.5
+    discoverability: 80.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -387,7 +409,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 38.2
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -405,9 +427,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 48.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

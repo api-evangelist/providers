@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Poynt Cloud API lets developers manage a merchant business''s orders, transactions, customers, products, catalogs, inventory and taxes, register webhooks for real-time events, and collect/tokenize '
@@ -172,10 +176,21 @@ overview: 'Poynt is listed with 1 API on the [APIs.io](https://apis.io/) network
 
 
   Poynt''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, authentication, and 17 more developer resources.'
-random_paper: 18
+random_paper: 24
 score:
   band: thin
-  composite: 36.0
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    base: 35.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.14
   coverage:
     artifact_dirs: 17
     catalog_earned: 37.0
@@ -190,8 +205,8 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 36.0
+    operational_transparency: 26.2
+  previous_composite: 35.1
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +214,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

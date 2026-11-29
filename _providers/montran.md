@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 31
+- acting_count: 30
   human_in_the_loop: 1
   name: Montran Agentic Access
-  operation_count: 73
+  operation_count: 71
   slug: montran-agentic-access
-  summary_line: 73 operations · 31 acting · 1 human-in-the-loop
+  summary_line: 71 operations · 30 acting · 1 human-in-the-loop
 api_count: 6
 apis:
 - description: A robust 24/7, high-capacity, retail-focused payment solution that processes individual payments in real-time with guaranteed end-to-end payment processing latency of a few seconds. Designed for centr
@@ -431,6 +435,31 @@ common:
   title: ''
   type: X
   url: https://x.com/montrancorp
+- group: commercial
+  href: https://artifacts.apis.io/montran/terms/montran-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/montran-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/montran/privacy/montran-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/montran-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/montran/eligibility/montran-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/montran-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/montran/ai-preferences/montran-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/montran-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/montran/data-license/montran-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/montran-data-license.yml
 created: '2025'
 description: Montran Corporation provides technologically advanced critical payments, cash management, and securities solutions to commercial banks, corporates, central banks, and clearing institutions in over 90 countries. With more than 45 years of innovation, Montran offers market infrastructure solutions including RTGS, ACH, instant payments, and central securities depository systems.
 finops:
@@ -745,18 +774,18 @@ modified: '2026-05-19'
 name: Montran
 nav: Providers
 network: true
-overview: 'Montran publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Information API, Account Structures API, Accounts API, and 40 more. Tagged areas include Banking, Central Banking, Financial Services, ISO 20022, and Market Infrastructure.
+overview: 'Montran publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Account Information API, Account Structures API, Accounts API, and 40 more. Tagged areas include Banking, Central Banking, Financial Services, ISO 20022, and Market Infrastructure.
 
 
   The Montran catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Montran''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 15 more developer resources.'
+  Montran''s developer surface includes authentication, developer portal, documentation, engineering blog, support, and 20 more developer resources.'
 plans:
 - name: Montran Plans Pricing
   plan_count: 1
   slug: montran-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Montran Rate Limits
@@ -779,10 +808,27 @@ scopes:
   slug: montran-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.67
+      facet: regulatory
+      mean: 20.4
+      score: 31.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -790,13 +836,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 9.8
-    contract_quality: 59.1
+    contract_quality: 66.3
     developer_ergonomics: 39.3
-    discoverability: 69.6
-    operational_transparency: 5.3
-  previous_composite: 38.4
+    discoverability: 62.5
+    operational_transparency: 4.8
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     contracts:
@@ -809,9 +855,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 36.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 31.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

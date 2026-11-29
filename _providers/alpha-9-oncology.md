@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/alpha9tx
+- group: commercial
+  href: https://artifacts.apis.io/alpha-9-oncology/terms/alpha-9-oncology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alpha-9-oncology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alpha-9-oncology/privacy/alpha-9-oncology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alpha-9-oncology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alpha-9-oncology/eligibility/alpha-9-oncology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alpha-9-oncology-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alpha-9-oncology/ai-preferences/alpha-9-oncology-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alpha-9-oncology-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alpha-9-oncology/data-license/alpha-9-oncology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alpha-9-oncology-data-license.yml
 created: '2026-07-17'
 description: Alpha-9 Oncology is a clinical-stage radiopharmaceutical company that spun out of the University of British Columbia and BC Cancer in 2019 to develop a portfolio of targeted cancer therapies. Alpha-9 engineers bespoke radiopharmaceutical molecules — optimizing the binder, linker, chelator, and radioisotope — to deliver radiation directly to tumor cells while limiting exposure to healthy tissue. The company operates purpose-built research facilities in Vancouver, BC and Boston, MA, and in October 2024 raised an oversubscribed $175M Series C led by Lightspeed Venture Partners and Ascenta Capital to advance its clinical pipeline. Alpha-9 is a drug developer and does not currently publish a public developer API; this profile captures its company identity and public-web surface for the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/alpha-9-oncology.png
@@ -88,13 +117,24 @@ network: true
 overview: 'Alpha-9 Oncology is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Oncology, Radiopharmaceuticals, and Biotechnology.
 
 
-  Alpha-9 Oncology''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 3
+  Alpha-9 Oncology''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 5
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.75
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -125,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/alpha-9-oncology/alpha-9-oncology-2026-07-25T195753.png
 security:
 - kind: domain-security
-  name: Alpha 9 Oncology Domain Security
+  name: Alpha-9 Oncology Domain Security
   slug: alpha-9-oncology-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: alpha-9-oncology

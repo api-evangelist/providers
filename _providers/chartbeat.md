@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Live audience and traffic data updated every three seconds — top pages, referrers, geographies, engaged time, loyalty, and live concurrent visitors — the data behind the Real-Time Dashboard. HTTP GET,
@@ -192,6 +196,36 @@ common:
   title: ''
   type: Components
   url: components/chartbeat-components.yml
+- group: commercial
+  href: https://artifacts.apis.io/chartbeat/terms/chartbeat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/chartbeat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/chartbeat/privacy/chartbeat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chartbeat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chartbeat/compliance/chartbeat-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chartbeat-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/chartbeat/eligibility/chartbeat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/chartbeat-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/chartbeat/ai-preferences/chartbeat-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/chartbeat-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/chartbeat/data-license/chartbeat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/chartbeat-data-license.yml
 created: '2026-07-17'
 description: 'Chartbeat is a real-time content analytics and audience-engagement platform built for digital publishers, media brands, and editorial teams. It measures how audiences read, watch, and engage with content the moment it is published, reporting live traffic, engaged time, loyalty, video engagement, and headline performance. Beyond its dashboards, Chartbeat exposes public HTTP APIs: a Real-Time API for live traffic and video data updated every three seconds, a Historical (Advanced Queries) API for summary traffic reporting, and Headline Testing, Conversion, and Data Lab APIs, plus JavaScript, iOS, Android, and React Native tracking SDKs for data collection. Authentication is via an account API key sent in the X-CB-AK header.'
 finops:
@@ -211,7 +245,7 @@ network: true
 overview: 'Chartbeat is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Analytics, Content Analytics, and Real-Time Analytics.
 
 
-  Chartbeat''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 23 more developer resources.'
+  Chartbeat''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
 plans:
 - name: Chartbeat Plans Pricing
   plan_count: 4
@@ -223,9 +257,20 @@ rate_limits:
   slug: chartbeat-rate-limits
 score:
   band: developing
-  composite: 44.5
+  composite: 42.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 42.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.62
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -233,13 +278,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 44.5
+    operational_transparency: 38.1
+  previous_composite: 42.6
   provenance:
     conformance: derived
     mcp: derived
@@ -254,9 +299,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

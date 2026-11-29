@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 3
   human_in_the_loop: 0
-  name: Naifgravity Com Agentic Access
+  name: naifgravity-com Agentic Access
   operation_count: 4
   slug: naifgravity-com-agentic-access
-  summary_line: 4 operations · 4 acting
+  summary_line: 4 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: https://naifgravity.com
@@ -53,6 +57,11 @@ apis:
   slug: naifgravity-com-x402-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/naifgravity-com/mcp/naifgravity-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/naifgravity-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/naifgravity-com/agentic-access/naifgravity-com-agentic-access.yml
   title: ''
@@ -121,7 +130,7 @@ common:
   type: Website
   url: https://naifgravity.com/
 created: '2026-10-30'
-description: NAIF Gravity provides technical services for APIs, webhooks, and AI agents, offering diagnostic, repair, and automation solutions. Their platform includes a catalog of services, free tools, and enterprise offerings, with transparent pricing and a focus on evidence‑first troubleshooting. The site hosts documentation, terms, privacy policy, and a trust center, reflecting a comprehensive approach to API lifecycle support.
+description: NAIF Gravity provides technical services for APIs, webhooks, and AI agents, offering diagnostic, repair, and automation solutions. Their platform includes a catalog of services, free tools, and enterprise offerings, with transparent pricing and a focus on evidence‑first troubleshooting. The site hosts documentation, terms, a privacy policy and a trust center. NAIF Gravity publishes its security controls and explicitly states that it does not hold SOC 2 or ISO 27001 certification.
 image: https://naifgravity.com/naif-gravity-logo.png
 layout: provider
 modified: '2026-10-30'
@@ -132,7 +141,7 @@ overview: 'naifgravity-com publishes 1 API contract indexed on the [APIs.io](htt
 
 
   The naifgravity-com catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 16
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -148,29 +157,46 @@ rules:
   slug: naifgravity-com-rules
 score:
   band: emerging
-  composite: 23.6
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.03
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 49.6
+    contract_quality: 56.0
     developer_ergonomics: 1.8
-    discoverability: 64.3
-    operational_transparency: 7.9
+    discoverability: 66.7
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 26.7
+  previous_composite: 26.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -179,16 +205,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -196,13 +222,13 @@ score:
 screenshot: https://apis.io/screenshots/naifgravity-com/naifgravity-com-2026-11-03T135947.png
 security:
 - kind: domain-security
-  name: Naifgravity Com Domain Security
+  name: naifgravity-com Domain Security
   slug: naifgravity-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Naifgravity Com Trust Center
+  name: naifgravity-com Trust Center
   slug: naifgravity-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 skill_count: 1
 skills:
 - name: naifgravity-com-validate-normalize-analyze-json

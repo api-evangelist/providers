@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 22.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Ambient Mesh provides a sidecar-less service mesh via the Kubernetes Gateway API and Istio ambient mode. It exposes configuration APIs for traffic management, security policies, resilience settings, a
@@ -239,7 +243,7 @@ plans:
 - name: Ambient Mesh Plans Pricing
   plan_count: 0
   slug: ambient-mesh-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Ambient Mesh Rate Limits
@@ -247,6 +251,22 @@ rate_limits:
 score:
   band: thin
   composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: base
+      contribution: 5.81
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    base: 26.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.78
   coverage:
     artifact_dirs: 19
     catalog_earned: 32.0
@@ -261,7 +281,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 66.7
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 85.0
@@ -275,8 +295,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

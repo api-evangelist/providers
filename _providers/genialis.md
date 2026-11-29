@@ -21,35 +21,40 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 140
-  human_in_the_loop: 17
+  human_in_the_loop: 4
   name: Genialis Agentic Access
   operation_count: 254
   slug: genialis-agentic-access
-  summary_line: 254 operations · 140 acting · 17 human-in-the-loop
+  summary_line: 254 operations · 140 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The about API from Genialis — 3 operation(s) for about.
   name: Genialis About API
   slug: genialis-about-api
@@ -65,6 +70,7 @@ apis:
   slug: genialis-rest-auth-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The saml-auth API from Genialis — 3 operation(s) for saml-auth.
   name: Genialis Saml Auth API
   slug: genialis-saml-auth-api
@@ -75,11 +81,13 @@ apis:
   slug: genialis-annotation-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Annotation Field API from Genialis — 2 operation(s) for annotation field.
   name: Genialis Annotation Field API
   slug: genialis-annotation-field-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Annotation Preset API from Genialis — 3 operation(s) for annotation preset.
   name: Genialis Annotation Preset API
   slug: genialis-annotation-preset-api
@@ -110,6 +118,7 @@ apis:
   slug: genialis-basket-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Billingaccount API from Genialis — 4 operation(s) for billingaccount.
   name: Genialis Billingaccount API
   slug: genialis-billingaccount-api
@@ -120,16 +129,19 @@ apis:
   slug: genialis-billingstatistics-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Collection API from Genialis — 11 operation(s) for collection.
   name: Genialis Collection API
   slug: genialis-collection-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Community API from Genialis — 1 operation(s) for community.
   name: Genialis Community API
   slug: genialis-community-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Configuration API from Genialis — 2 operation(s) for configuration.
   name: Genialis Configuration API
   slug: genialis-configuration-api
@@ -140,11 +152,13 @@ apis:
   slug: genialis-data-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Descriptorschema API from Genialis — 3 operation(s) for descriptorschema.
   name: Genialis Descriptorschema API
   slug: genialis-descriptorschema-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Group API from Genialis — 4 operation(s) for group.
   name: Genialis Group API
   slug: genialis-group-api
@@ -155,11 +169,13 @@ apis:
   slug: genialis-kb-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Modules API from Genialis — 17 operation(s) for modules.
   name: Genialis Modules API
   slug: genialis-modules-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Prediction Field API from Genialis — 2 operation(s) for prediction field.
   name: Genialis Prediction Field API
   slug: genialis-prediction-field-api
@@ -175,21 +191,25 @@ apis:
   slug: genialis-prediction-preset-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Prediction Value API from Genialis — 2 operation(s) for prediction value.
   name: Genialis Prediction Value API
   slug: genialis-prediction-value-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Process API from Genialis — 4 operation(s) for process.
   name: Genialis Process API
   slug: genialis-process-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Relation API from Genialis — 2 operation(s) for relation.
   name: Genialis Relation API
   slug: genialis-relation-api
 - baseURL: https://app.genialis.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Resdk Minimal Supported Version API from Genialis — 1 operation(s) for resdk minimal supported version.
   name: Genialis Resdk Minimal Supported Version API
   slug: genialis-resdk-minimal-supported-version-api
@@ -446,6 +466,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/genialis/terms/genialis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/genialis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/genialis/privacy/genialis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/genialis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/genialis/compliance/genialis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/genialis-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/genialis/eligibility/genialis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/genialis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/genialis/ai-preferences/genialis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/genialis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/genialis/data-license/genialis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/genialis-data-license.yml
 created: '2026-08-21'
 description: Genialis is a precision oncology company that builds AI models of cancer biology to find and validate biomarkers for drug developers. Its commercial platform, Genialis Expressions, is a multiomics and clinical data infrastructure for RNA-seq and related assays, and its Genialis Supermodel is a foundation model of cancer biology used for response prediction (krasID, adcID, DDR). The Expressions platform exposes a public Django REST Framework API at app.genialis.com covering data objects, samples, collections, processes, annotations, predictions and variants, published as a live OpenAPI 3.0.3 document, and is consumed programmatically through the open-source ReSDK Python client. Genialis also maintains the open-source Resolwe dataflow engine and Resolwe Bioinformatics pipelines that the platform is built on. Founded in Slovenia with offices in Boston, Houston and Ljubljana.
 finops:
@@ -822,18 +872,18 @@ modified: '2026-10-06'
 name: Genialis
 nav: Providers
 network: true
-overview: 'Genialis publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Health Check API, Rest Auth API, and 41 more. Tagged areas include Company, Bioinformatics, Precision Medicine, Genomics, and Life Sciences.
+overview: 'Genialis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including About API, Health Check API, Rest Auth API, and 41 more. Tagged areas include Company, Bioinformatics, Precision Medicine, Genomics, and Life Sciences.
 
 
   The Genialis catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Genialis'' developer surface includes documentation, getting-started guide, API reference, signup flow, support, engineering blog, authentication, and 31 more developer resources.'
+  Genialis'' developer surface includes documentation, getting-started guide, API reference, signup flow, support, engineering blog, authentication, and 37 more developer resources.'
 plans:
 - name: Genialis Plans Pricing
   plan_count: 0
   slug: genialis-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Genialis Rate Limits
@@ -852,10 +902,27 @@ rules:
     warn: 3
   slug: genialis-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 12.1
+      score: 21.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.22
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
@@ -863,13 +930,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 62.2
+    contract_quality: 68.3
     developer_ergonomics: 66.1
-    discoverability: 67.0
-    operational_transparency: 26.3
-  previous_composite: 51.9
+    discoverability: 67.9
+    operational_transparency: 26.2
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -885,9 +952,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

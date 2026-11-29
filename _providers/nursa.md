@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Nursa's OpenID Connect / OAuth 2.0 authorization server. Issues the JWT access tokens the Nursa Public API requires, supports the authorization code (with and without PKCE), resource owner password, i
@@ -334,6 +338,11 @@ common:
   title: ''
   type: Overlay
   url: overlays/nursa-public-api-v2-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/nursa/privacy/nursa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nursa-privacy-policy.yml
 created: '2026-08-04'
 description: Nursa is a healthcare staffing marketplace, founded in Salt Lake City in 2019, that connects credentialed per diem (PRN) clinicians — registered nurses, licensed practical nurses, certified nursing assistants, certified medication aides and allied professionals — directly with hospitals, skilled nursing facilities, long-term and post-acute care providers, removing the traditional staffing agency from the middle. Facilities post open shifts and set their own rates, clinicians browse and request shifts, and both sides settle through Nursa's shift-report flow. Nursa publishes a Public API V2 (REST, JWT bearer, with an OpenID Connect / OAuth 2.0 authorization server) so workforce-management and scheduling platforms can post shifts, review requests, schedule clinicians, read clinician credentials and subscribe to webhooks — the integration surface behind its Covr, StaffLion, Dropstat, Maple and UKG partnerships. The company is accredited by The Joint Commission and reports more than
   4,500 facilities and 500,000 clinicians nationwide.
@@ -351,18 +360,18 @@ modified: '2026-10-06'
 name: Nursa
 nav: Providers
 network: true
-overview: 'Nursa publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clinicians API, Downloads API, Facilities API, and 11 more. Tagged areas include Company, Healthcare, Health, Staffing, and Nursing.
+overview: 'Nursa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Clinicians API, Downloads API, Facilities API, and 11 more. Tagged areas include Company, Healthcare, Health, Staffing, and Nursing.
 
 
   The Nursa catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nursa''s developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, pricing, support, and 32 more developer resources.'
+  Nursa''s developer surface includes developer portal, documentation, API reference, getting-started guide, signup flow, pricing, support, and 33 more developer resources.'
 plans:
 - name: Nursa Plans Pricing
   plan_count: 0
   slug: nursa-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 1
   name: Nursa Rate Limits
@@ -387,9 +396,26 @@ scopes:
   summary_line: 26 scopes · authorizationCode/clientCredentials
 score:
   band: strong
-  composite: 57.3
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.1
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -397,13 +423,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 61.7
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 57.3
+    operational_transparency: 31.0
+  previous_composite: 55.1
   provenance:
     conformance: derived
     contracts:
@@ -418,9 +444,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

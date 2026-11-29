@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 42
   human_in_the_loop: 1
@@ -60,46 +64,193 @@ apis:
   baseurl_source: declared
   description: Methods for getting and setting bot information
   name: Telegram Bot Info API
+  phrasing_intents:
+  - id: getMe
+    intent: Check my own bot token
+    question: How do I test that my bot token is correct?
+  - id: getUserProfilePhotos
+    intent: Get a user's profile photos
+    question: How do I fetch the profile pictures of a Telegram user?
+  - id: getFile
+    intent: Get a file ready for download
+    question: How do I get the download link for a file my bot received?
+  - id: setMyCommands
+    intent: Set the bot's command list
+    question: How do I change the list of commands my bot shows?
+  - id: getMyCommands
+    intent: Get the bot's command list
+    question: What commands is my bot currently showing?
+  phrasing_ops: 5
   slug: telegram-bot-info-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for managing chats and chat settings
   name: Telegram Chat Management API
+  phrasing_intents:
+  - id: getChat
+    intent: Get chat information
+    question: How do I get the current title and photo of a group chat?
+  - id: getChatAdministrators
+    intent: List chat administrators
+    question: Who are the admins of a group chat?
+  - id: getChatMemberCount
+    intent: Count members in a chat
+    question: How many members are in a chat?
+  - id: getChatMember
+    intent: Get a chat member's status
+    question: What is a specific user's status in a chat?
+  - id: leaveChat
+    intent: Leave a chat
+    question: How do I make my bot leave a group or channel?
+  - id: setChatPhoto
+    intent: Set a chat profile photo
+    question: How do I upload a new profile photo to a group?
+  - id: deleteChatPhoto
+    intent: Delete a chat profile photo
+    question: How do I remove the profile photo from a chat?
+  - id: setChatTitle
+    intent: Rename a chat
+    question: How do I change the title of a group chat?
+  phrasing_ops: 11
   slug: telegram-chat-management-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for receiving incoming updates from Telegram
   name: Telegram Getting Updates API
+  phrasing_intents:
+  - id: getUpdates
+    intent: Poll for incoming updates
+    question: How do I fetch messages my bot has received?
+  - id: setWebhook
+    intent: Send updates to a webhook URL
+    question: How do I get messages sent to my bot delivered to my server?
+  - id: deleteWebhook
+    intent: Remove the webhook
+    question: How do I stop my bot from using a webhook?
+  - id: getWebhookInfo
+    intent: Check the webhook status
+    question: Is my bot currently using a webhook?
+  phrasing_ops: 4
   slug: telegram-getting-updates-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for managing chat invite links
   name: Telegram Invites API
+  phrasing_intents:
+  - id: exportChatInviteLink
+    intent: Generate the primary chat invite link
+    question: How do I get a new primary invite link for a chat?
+  - id: createChatInviteLink
+    intent: Create an additional chat invite link
+    question: Can I create a second invite link for a chat?
+  - id: revokeChatInviteLink
+    intent: Revoke a chat invite link
+    question: How do I revoke an invite link I created?
+  phrasing_ops: 3
   slug: telegram-invites-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for managing chat members and administrators
   name: Telegram Member Management API
+  phrasing_intents:
+  - id: banChatMember
+    intent: Ban a user from a group or channel
+    question: How do I ban a spammer from my Telegram group?
+  - id: unbanChatMember
+    intent: Unban a previously banned user
+    question: How do I lift a ban on someone who apologized?
+  - id: restrictChatMember
+    intent: Restrict a user in a supergroup
+    question: How do I restrict a user's ability to post in a supergroup?
+  - id: promoteChatMember
+    intent: Promote or demote a chat administrator
+    question: How do I make someone an admin of my supergroup?
+  - id: setChatAdministratorCustomTitle
+    intent: Set a custom admin title
+    question: Can I give an admin a custom title like 'Moderator'?
+  - id: approveChatJoinRequest
+    intent: Approve a pending chat join request
+    question: How do I accept a user who requested to join my group?
+  - id: declineChatJoinRequest
+    intent: Decline a pending chat join request
+    question: How do I turn down a user who asked to join my group?
+  phrasing_ops: 7
   slug: telegram-member-management-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for editing and deleting messages
   name: Telegram Message Editing API
+  phrasing_intents:
+  - id: editMessageText
+    intent: Edit the text of a message
+    question: How do I change the text of a message sent by my bot?
+  - id: editMessageCaption
+    intent: Change the caption on a media message
+    question: How do I change the caption of a photo or video my bot already sent?
+  - id: deleteMessage
+    intent: Delete a message
+    question: How do I delete a message my bot sent?
+  phrasing_ops: 3
   slug: telegram-message-editing-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for sending messages and media
   name: Telegram Messaging API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a text message to a chat
+    question: How do I send a plain text message to a user or group?
+  - id: forwardMessage
+    intent: Forward a message from one chat to another
+    question: How do I forward a message from a group to a user?
+  - id: copyMessage
+    intent: Copy a message without the forward marker
+    question: How do I copy a message so it looks like it was sent by me?
+  - id: sendPhoto
+    intent: Send a photo to a chat
+    question: How do I send a photo to a user or group?
+  - id: sendDocument
+    intent: Send a general file to a chat
+    question: How do I send a PDF or document to a chat?
+  - id: sendAudio
+    intent: Send an audio file as a music track
+    question: How do I send a song as a playable audio track?
+  - id: sendVideo
+    intent: Send a video file
+    question: How do I send a video to a chat?
+  - id: sendVoice
+    intent: Send an audio file as a voice message
+    question: How do I send a voice note instead of a music track?
+  phrasing_ops: 13
   slug: telegram-messaging-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for handling Telegram Payments
   name: Telegram Payments API
+  phrasing_intents:
+  - id: sendInvoice
+    intent: Send an invoice to a user
+    question: How do I send a payment invoice to a user in a chat?
+  - id: answerShippingQuery
+    intent: Respond to a shipping query
+    question: How do I tell a user whether my store ships to their address?
+  - id: answerPreCheckoutQuery
+    intent: Respond to a pre-checkout query
+    question: How do I confirm a user's order before payment?
+  phrasing_ops: 3
   slug: telegram-payments-api
 - baseURL: https://api.telegram.org/bot{token}
   baseurl_source: declared
   description: Methods for working with sticker sets
   name: Telegram Stickers API
+  phrasing_intents:
+  - id: createNewStickerSet
+    intent: Create a sticker set
+    question: How do I create a sticker set for my bot?
+  - id: addStickerToSet
+    intent: Add a sticker to a sticker set
+    question: How do I add a sticker to a sticker set I own?
+  phrasing_ops: 2
   slug: telegram-stickers-api
 artifact_total: 55
 asyncapis:
@@ -138,6 +289,11 @@ collections:
   name: Telegram Bot Bot Info Stickers API
   slug: open-telegram-stickers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/telegram/capabilities/telegram-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/telegram-capability-edges.yml
 - group: design
   href: https://artifacts.apis.io/telegram/rules/telegram-jsonschema-spectral-rules.yml
   title: ''
@@ -363,6 +519,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/TelegramMessenger
+- group: commercial
+  href: https://artifacts.apis.io/telegram/terms/telegram-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/telegram-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/telegram/privacy/telegram-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/telegram-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/telegram/eligibility/telegram-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/telegram-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/telegram/ai-preferences/telegram-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/telegram-ai-preferences.yml
 created: '2025-02-12'
 description: Telegram is a cloud-based instant messaging and voice-over-IP service that provides a comprehensive Bot API for developers to build bots, automate workflows, send notifications, and create interactive experiences on the Telegram platform. The platform supports text messages, media sharing, payments, inline keyboards, inline queries, webhooks, and live location sharing.
 examples:
@@ -376,11 +552,11 @@ examples:
   name: Telegram Send Poll Example
   slug: telegram-send-poll-example
 finops:
-- has_sources: false
-  method: generated
+- has_sources: true
+  method: derived
   name: Telegram Finops
-  primary_unit: request
-  service_category: API
+  primary_unit: ''
+  service_category: ''
   slug: telegram-finops
   template: true
 image: https://telegram.org/img/t_logo.png
@@ -459,18 +635,18 @@ modified: '2026-05-19'
 name: Telegram
 nav: Providers
 network: true
-overview: 'Telegram publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bot Info API, Chat Management API, Getting Updates API, and 7 more. Tagged areas include Bots, Chat, Messaging, Notification, and Payments.
+overview: 'Telegram publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Bot Info API, Chat Management API, Getting Updates API, and 7 more. Tagged areas include Bots, Chat, Messaging, Notification, and Payments.
 
 
   The Telegram catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Telegram''s developer surface includes CLI, changelog, sandbox, getting-started guide, FAQ, support, pricing, and 43 more developer resources.'
+  Telegram''s developer surface includes CLI, changelog, sandbox, getting-started guide, FAQ, support, pricing, and 48 more developer resources.'
 plans:
 - name: Telegram Plans Pricing
   plan_count: 2
   slug: telegram-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Telegram Rate Limits
@@ -513,26 +689,48 @@ rules:
   slug: telegram-rules
 score:
   band: strong
-  composite: 58.4
+  composite: 57.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: base
+      contribution: -6.5
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.42
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 22.0
     contract_quality: 69.8
     developer_ergonomics: 76.2
-    discoverability: 67.9
-    operational_transparency: 76.3
+    discoverability: 75.0
+    operational_transparency: 69.0
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 38.0
+  previous_composite: 57.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -547,10 +745,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

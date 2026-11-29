@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 1
@@ -172,7 +176,7 @@ modified: '2026-07-11'
 name: Trint
 nav: Providers
 network: true
-overview: 'Trint publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, Realtime API, Transcripts and Files API, and 3 more. Tagged areas include Audio Transcription, Transcription, Speech-to-Text, Media, and Journalism.
+overview: 'Trint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Export API, Realtime API, Transcripts and Files API, and 3 more. Tagged areas include Audio Transcription, Transcription, Speech-to-Text, Media, and Journalism.
 
 
   The Trint catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -186,7 +190,7 @@ plans:
 - name: Trint Price Estimates
   plan_count: 0
   slug: trint-price-estimates
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Trint Rate Limits
@@ -206,7 +210,24 @@ rules:
   slug: trint-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.21
   coverage:
     artifact_dirs: 18
     catalog_earned: 56.5
@@ -214,15 +235,15 @@ score:
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 50.5
+    contract_quality: 55.0
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 34.8
+    operational_transparency: 7.1
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -237,8 +258,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

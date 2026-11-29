@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 63
   human_in_the_loop: 0
   name: Aito Technologies Agentic Access
-  operation_count: 34
+  operation_count: 83
   slug: aito-technologies-agentic-access
-  summary_line: 34 operations · 25 acting
+  summary_line: 83 operations · 63 acting
 api_count: 1
 apis:
 - baseURL: https://shared.aito.ai
@@ -258,6 +262,31 @@ common:
   title: ''
   type: Website
   url: https://aito.ai
+- group: commercial
+  href: https://artifacts.apis.io/aito-technologies/terms/aito-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aito-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aito-technologies/privacy/aito-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aito-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aito-technologies/eligibility/aito-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aito-technologies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aito-technologies/ai-preferences/aito-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aito-technologies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aito-technologies/data-license/aito-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aito-technologies-data-license.yml
 created: '2026-07-17'
 description: Aito Technologies (Aito.ai, legal entity Episto Oy of Vantaa, Finland) builds a predictive database that delivers instant, calibrated machine-learning predictions from live business data with no model training. Its REST Query API exposes a SQL-like JSON interface for prediction, recommendation, similarity search, classification, pattern matching, and statistical relation over your own tables, alongside schema and data-management endpoints. Aito powers predictive accounting (GL coding, invoice routing, fraud detection), predictive ERP, and predictive e-commerce, and is delivered as an EU-hosted cloud service (Ireland, eu-west-1) or a self-hosted Docker container. Authentication is an x-api-key header with read-only and read/write key types.
 finops:
@@ -274,13 +303,13 @@ modified: '2026-07-17'
 name: Aito Technologies
 nav: Providers
 network: true
-overview: 'Aito Technologies publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Query API, Schema API, and 5 more. Tagged areas include Company, Predictive Database, Machine Learning, Artificial Intelligence, and Recommendations.
+overview: 'Aito Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Data API, Query API, Schema API, and 5 more. Tagged areas include Company, Predictive Database, Machine Learning, Artificial Intelligence, and Recommendations.
 
 
   The Aito Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aito Technologies'' developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 27 more developer resources.'
+  Aito Technologies'' developer surface includes authentication, CLI, sandbox, changelog, documentation, API reference, getting-started guide, and 32 more developer resources.'
 plans:
 - name: Aito Technologies Plans Pricing
   plan_count: 7
@@ -288,7 +317,7 @@ plans:
 - name: Aito Technologies Price Estimates
   plan_count: 0
   slug: aito-technologies-price-estimates
-random_paper: 6
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -305,22 +334,39 @@ rules:
 score:
   band: strong
   composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.56
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 31.8
-    contract_quality: 45.4
+    contract_quality: 49.8
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 59.8
+    operational_transparency: 19.0
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -340,9 +386,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

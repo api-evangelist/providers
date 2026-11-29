@@ -4,6 +4,6 @@ layout: provider
 name: cloud-storage
 nav: Providers
 network: true
-random_paper: 17
+random_paper: 11
 slug: cloud-storage
 ---

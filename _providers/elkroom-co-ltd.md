@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: GooglePlay
   url: https://play.google.com/store/apps/details?id=com.elkroom.gamelauncher
+- group: commercial
+  href: https://artifacts.apis.io/elkroom-co-ltd/terms/elkroom-co-ltd-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elkroom-co-ltd-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elkroom-co-ltd/privacy/elkroom-co-ltd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elkroom-co-ltd-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elkroom-co-ltd/eligibility/elkroom-co-ltd-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elkroom-co-ltd-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elkroom-co-ltd/ai-preferences/elkroom-co-ltd-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elkroom-co-ltd-ai-preferences.yml
 created: '2026-07-17'
 description: 'ELKROOM CO., LTD. is a consumer mobile-gaming studio and 500 Global portfolio company behind the OXO product family. Its flagship OXO Game Launcher is an Android game launcher and optimization tool that organizes a player''s games and automatically tracks play history, journals, monthly reports, rankings, and community activity, and has surpassed five million downloads on Google Play. The company also builds OXO Gameplay, an AI-powered gaming content and social platform for Android and iOS, and Stricer, a cloud-based AI video analysis and highlight-editing tool on the web. ELKROOM operates consumer applications rather than a public developer API; this profile captures its public identity, product surface, and legal/policy pages. Tagline: "You Chase Glory. We Make It Legendary."'
 image: https://elkroom.com/images/og/default.png
@@ -74,12 +98,23 @@ name: ELKROOM
 nav: Providers
 network: true
 overview: ELKROOM is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Gaming, Mobile, Consumer App, and Game Launcher.
-random_paper: 17
+random_paper: 7
 score:
   band: minimal
-  composite: 7.1
+  composite: 8.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.8
+      facet: regulatory
+      mean: 17.9
+      score: 5.9
+      weight: 0.15
+    base: 9.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.12
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -87,21 +122,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 7.1
+  previous_composite: 8.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -110,7 +146,7 @@ score:
 screenshot: https://apis.io/screenshots/elkroom-co-ltd/elkroom-co-ltd-2026-07-25T213146.png
 security:
 - kind: domain-security
-  name: Elkroom Co Ltd Domain Security
+  name: ELKROOM Domain Security
   slug: elkroom-co-ltd-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: elkroom-co-ltd

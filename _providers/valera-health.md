@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -92,6 +96,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/valera-health-llms.txt
+- group: other
+  href: https://artifacts.apis.io/valera-health/privacy/valera-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valera-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/valera-health/eligibility/valera-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/valera-health-eligibility.yml
 coverage:
   checked: '2026-09-02'
   detail: Valera Health is a virtual behavioral-health care provider, not a software vendor — it runs on NextGen Healthcare for its clinical record and patient portal, publishes no developer portal, docs subdomain or reference of any kind, and its only externally addressable API host, api.valerahealth.com, is the private Node/Express backend for its own patient app, which answered 404 for every discovery path probed.
@@ -117,13 +131,24 @@ network: true
 overview: 'Valera Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Behavioral Health, and Mental Health.
 
 
-  Valera Health''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 14
+  Valera Health''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 16.3
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.3
+      facet: regulatory
+      mean: 12.1
+      score: 14.1
+      weight: 0.15
+    base: 15.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.03
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,13 +156,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 16.3
+    operational_transparency: 4.8
+  previous_composite: 16.0
   provenance:
     conformance: first-party
   regulatory:
@@ -145,9 +170,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

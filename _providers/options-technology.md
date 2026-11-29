@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: WebSocket-based (WebAssembly) JavaScript/TypeScript market data API for browser and Node.js, installed as npm package '@activfinancial/one-api' (latest 1.1.4). Supports snapshots, real-time subscripti
@@ -153,6 +157,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/options-technology-llms.txt
+- group: other
+  href: https://artifacts.apis.io/options-technology/privacy/options-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/options-technology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/options-technology/compliance/options-technology-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/options-technology-compliance.yml
 created: '2026-07-21'
 description: Options Technology (Options IT) is a capital markets managed services and trading infrastructure provider founded in 1993, backed by private equity firm Abry Partners since 2019, serving over 550 firms globally. Its market data business, built on the 2021 acquisition of ACTIV Financial, sells low-latency raw and normalized exchange feeds delivered over colocated multicast and TCP, real-time streaming into AWS, GCP, and Azure, tickerplant snapshot and time-series services, and lossless data capture with raw .pcap files. The commercial relationship is sales-gated and entitlement-managed, but the ACTIV Web One API - a WebSocket plus WebAssembly JavaScript API distributed via npm - has genuinely public developer documentation, tutorials, and an in-browser playground at weboneapi.activfinancial.com.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/options-technology.png
@@ -164,13 +178,24 @@ network: true
 overview: 'Options Technology is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Market Data, Real-Time, Streaming, and Trading Infrastructure.
 
 
-  Options Technology''s developer surface includes developer portal, documentation, engineering blog, support, API reference, getting-started guide, authentication, and 17 more developer resources.'
-random_paper: 13
+  Options Technology''s developer surface includes developer portal, documentation, engineering blog, support, API reference, getting-started guide, authentication, and 19 more developer resources.'
+random_paper: 11
 score:
   band: thin
-  composite: 30.1
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.01
+      facet: regulatory
+      mean: 20.6
+      score: 13.9
+      weight: 0.15
+    base: 30.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.96
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,21 +203,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 30.1
+    operational_transparency: 26.2
+  previous_composite: 30.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 19.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

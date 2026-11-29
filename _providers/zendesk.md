@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 34.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 260
-  human_in_the_loop: 10
+- acting_count: 258
+  human_in_the_loop: 1
   name: Zendesk Agentic Access
   operation_count: 521
   slug: zendesk-agentic-access
-  summary_line: 521 operations · 260 acting · 10 human-in-the-loop
+  summary_line: 521 operations · 258 acting · 1 human-in-the-loop
 api_count: 76
 apis:
 - description: The Zendesk Help Center Articles API lets you programmatically manage knowledge base articles in your Help Center. You can create, read, update, and delete articles, manage their translations, set use
@@ -2890,6 +2894,31 @@ common:
   title: ''
   type: GitHubRepository
   url: https://github.com/zendesk/sunshine-conversations-api-spec
+- group: commercial
+  href: https://artifacts.apis.io/zendesk/terms/zendesk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zendesk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk/privacy/zendesk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zendesk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk/compliance/zendesk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zendesk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zendesk/eligibility/zendesk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zendesk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/zendesk/data-license/zendesk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zendesk-data-license.yml
 created: 2025-01-08 00:00:00+00:00
 description: Zendesk provides customer service and engagement software that helps businesses manage support tickets, automate workflows, and offer multi-channel supportincluding email, chat, social media, and phonethrough a unified platform.
 examples:
@@ -3082,13 +3111,13 @@ modified: '2026-06-20'
 name: Zendesk
 nav: Providers
 network: true
-overview: 'Zendesk publishes 150 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Account Settings API, Activity Stream API, and 147 more. Tagged areas include Chat, CRM, Help Center, Sell, and Support.
+overview: 'Zendesk publishes 76 API contracts, indexed on the [APIs.io](https://apis.io/) network as 150 APIs, including Webhooks API, Account Settings API, Activity Stream API, and 147 more. Tagged areas include Chat, CRM, Help Center, Sell, and Support.
 
 
   The Zendesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Zendesk''s developer surface includes pricing, authentication, changelog, CLI, engineering blog, signup flow, training material, and 66 more developer resources.'
+  Zendesk''s developer surface includes pricing, authentication, changelog, CLI, engineering blog, signup flow, training material, and 71 more developer resources.'
 plans:
 - name: Zendesk Plans Pricing
   plan_count: 7
@@ -3096,7 +3125,7 @@ plans:
 - name: Zendesk Price Estimates
   plan_count: 0
   slug: zendesk-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 22
   name: Zendesk Rate Limits
@@ -3144,9 +3173,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 72.8
+  composite: 73.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 63.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.59
   coverage:
-    artifact_dirs: 41
+    artifact_dirs: 49
     catalog_earned: 76.5
     catalog_earned_first_party: 24.0
     catalog_gap: 38.5
@@ -3154,18 +3200,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 53.0
+    contract_quality: 57.6
     developer_ergonomics: 58.3
-    discoverability: 71.4
-    operational_transparency: 78.9
+    discoverability: 78.6
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 72.8
+  previous_composite: 73.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -3181,8 +3227,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

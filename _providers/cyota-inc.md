@@ -19,7 +19,7 @@ name: Cyota, Inc
 nav: Providers
 network: true
 overview: Cyota, Inc is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Fraud Prevention, Authentication, and Anti-Phishing.
-random_paper: 15
+random_paper: 19
 slug: cyota-inc
 tags:
 - Company

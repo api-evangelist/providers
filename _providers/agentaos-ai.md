@@ -17,38 +17,42 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: flavored
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 44
-  human_in_the_loop: 4
-  name: Agentaos Ai Agentic Access
-  operation_count: 88
+- acting_count: 22
+  human_in_the_loop: 2
+  name: AgentaOS Agentic Access
+  operation_count: 44
   slug: agentaos-ai-agentic-access
-  summary_line: 88 operations · 44 acting · 4 human-in-the-loop
+  summary_line: 44 operations · 22 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.agentaos.ai/api/v1
@@ -96,12 +100,17 @@ apis:
   description: 'The unified activity feed: every inbound payment and outbound send, across every rail, in one list.'
   name: AgentaOS Transactions API
   slug: agentaos-ai-transactions-api
-artifact_total: 57
+artifact_total: 58
 asyncapis:
 - description: ''
   name: Agentaos Ai Webhooks
   slug: agentaos-ai-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/agentaos-ai/capabilities/agentaos-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/agentaos-ai-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/agentaos-ai/agentic-access/agentaos-ai-agentic-access.yml
   title: ''
@@ -252,8 +261,46 @@ common:
   title: ''
   type: GettingStarted
   url: https://agentaos.ai/about
+- group: commercial
+  href: https://artifacts.apis.io/agentaos-ai/terms/agentaos-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentaos-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentaos-ai/privacy/agentaos-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentaos-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentaos-ai/compliance/agentaos-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/agentaos-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/agentaos-ai/eligibility/agentaos-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentaos-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentaos-ai/ai-preferences/agentaos-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentaos-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentaos-ai/data-license/agentaos-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentaos-ai-data-license.yml
 created: '2026-10-31'
 description: AgentaOS provides borderless billing and payment processing for freelancers, agencies, and SaaS companies in the AI era. It acts as the official seller on every transaction, handling tax, invoices, and chargebacks across 190+ countries, without requiring the seller to have a registered company. Built by Aristokrates OÜ in Estonia, the platform offers flexible pricing, payout calculators, and compliance tools, aiming to simplify global commerce for AI-driven businesses.
+finops:
+- has_sources: true
+  method: derived
+  name: AgentaOS Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: agentaos-ai-finops
+  template: false
 image: https://agentaos.ai/og-image.png?v=20261003d
 json_schemas:
 - name: BankAccountRequirements
@@ -371,18 +418,18 @@ modified: '2026-10-31'
 name: AgentaOS
 nav: Providers
 network: true
-overview: 'AgentaOS publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, Businesses API, Checkouts API, and 6 more. Tagged areas include Payments, Billing, Software-as-a-Service, Freelancers, and Artificial Intelligence.
+overview: 'AgentaOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Bank Accounts API, Businesses API, Checkouts API, and 6 more. Tagged areas include Payments, Billing, Software-as-a-Service, Freelancers, and Artificial Intelligence.
 
 
   The AgentaOS catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AgentaOS''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, and 26 more developer resources.'
+  AgentaOS''s developer surface includes changelog, authentication, API reference, documentation, pricing, getting-started guide, and 33 more developer resources.'
 plans:
-- name: Agentaos Ai Plans Pricing
+- name: AgentaOS Plans Pricing
   plan_count: 6
   slug: agentaos-ai-plans-pricing
-random_paper: 17
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -397,24 +444,41 @@ rules:
     warn: 7
   slug: agentaos-ai-rules
 score:
-  band: developing
-  composite: 48.0
+  band: strong
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 19.5
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.18
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 69.8
+    artifact_dirs: 39
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 74.9
-    developer_ergonomics: 28.0
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 55.8
+    contract_quality: 79.5
+    developer_ergonomics: 42.3
+    discoverability: 64.3
+    operational_transparency: 31.0
+  previous_composite: 58.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -430,29 +494,28 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentaos Ai Authentication
+  name: AgentaOS Authentication
   slug: agentaos-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentaos Ai Domain Security
+  name: AgentaOS Domain Security
   slug: agentaos-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Agentaos Ai Vulnerability Disclosure
+  name: AgentaOS Vulnerability Disclosure
   slug: agentaos-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Agentaos Ai Trust Center
+  name: AgentaOS Trust Center
   slug: agentaos-ai-trust-center
   summary_line: PCI DSS, GDPR
 skill_count: 4

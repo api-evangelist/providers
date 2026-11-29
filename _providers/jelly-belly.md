@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -57,21 +61,25 @@ apis:
   slug: jelly-belly-beans-api
 - baseURL: https://jellybellywikiapi.onrender.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Combinations API from Jelly Belly — 2 operation(s) for combinations.
   name: Jelly Belly Combinations API
   slug: jelly-belly-combinations-api
 - baseURL: https://jellybellywikiapi.onrender.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Facts API from Jelly Belly — 2 operation(s) for facts.
   name: Jelly Belly Facts API
   slug: jelly-belly-facts-api
 - baseURL: https://jellybellywikiapi.onrender.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The MileStones API from Jelly Belly — 2 operation(s) for milestones.
   name: Jelly Belly MileStones API
   slug: jelly-belly-milestones-api
 - baseURL: https://jellybellywikiapi.onrender.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Recipes API from Jelly Belly — 2 operation(s) for recipes.
   name: Jelly Belly Recipes API
   slug: jelly-belly-recipes-api
@@ -157,6 +165,11 @@ common:
   title: ''
   type: Accessibility
   url: https://www.jellybelly.com/accessibility
+- group: other
+  href: https://artifacts.apis.io/jelly-belly/privacy/jelly-belly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jelly-belly-privacy-policy.yml
 created: '2024-11-14'
 description: Jelly Belly is the iconic American gourmet jelly bean candy company, owned by Ferrara Candy Company, known for its signature flavor assortments, themed collections, and historical association with American culture. This repository indexes the company's web properties and the community Jelly Belly Wiki API which catalogs Jelly Belly beans, flavors, recipes, facts, and milestones.
 finops:
@@ -173,7 +186,7 @@ modified: '2026-04-28'
 name: Jelly Belly
 nav: Providers
 network: true
-overview: 'Jelly Belly publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Beans API, Combinations API, Facts API, and 3 more. Tagged areas include Beans, Candy, Confectionery, Food, and Jelly Beans.
+overview: 'Jelly Belly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Beans API, Combinations API, Facts API, and 3 more. Tagged areas include Beans, Candy, Confectionery, Food, and Jelly Beans.
 
 
   The Jelly Belly catalog on APIs.io includes 1 Spectral governance ruleset.'
@@ -181,7 +194,7 @@ plans:
 - name: Jelly Belly Plans Pricing
   plan_count: 3
   slug: jelly-belly-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 5
   name: Jelly Belly Rate Limits
@@ -201,9 +214,20 @@ rules:
   slug: jelly-belly-rules
 score:
   band: emerging
-  composite: 23.5
+  composite: 24.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 25.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.11
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -211,18 +235,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 41.5
+    contract_quality: 47.2
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 23.5
+  previous_composite: 24.1
   provenance:
     agentic_access: derived
     contracts:
@@ -235,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

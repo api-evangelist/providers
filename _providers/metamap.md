@@ -15,7 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 51
   human_in_the_loop: 6
-  name: Metamap Agentic Access
+  name: MetaMap Agentic Access
   operation_count: 53
   slug: metamap-agentic-access
   summary_line: 53 operations · 51 acting · 6 human-in-the-loop
@@ -566,16 +570,16 @@ created: '2026-05-25'
 description: MetaMap (formerly Mati) is an identity verification platform founded in 2017 in San Francisco and headquartered there, serving 600+ companies across 50+ countries with a focus on Latin America, Africa, and other emerging markets. The platform combines document verification, biometric liveness, facematch, watchlist screening, behavioral risk signals, and 40+ government-database "GovChecks" to power KYC, AML compliance, customer onboarding, authentication, and financial risk management workflows for banks, fintechs, lenders, telcos, and transportation providers. Developers integrate via a REST API on api.prod.metamap.com, configurable workflows ("metamaps"), webhooks, and native SDKs for Web, iOS, Android, Flutter, React Native, Cordova, and Capacitor. MetaMap joined Incode in 2024 to expand identity-verification coverage globally.
 examples:
 - key_count: 2
-  name: Metamap Authentication Example
+  name: MetaMap Authentication Example
   slug: metamap-authentication-example
 - key_count: 2
-  name: Metamap Comply Advantage Example
+  name: MetaMap Comply Advantage Example
   slug: metamap-comply-advantage-example
 - key_count: 2
-  name: Metamap Govcheck Mexico Curp Example
+  name: MetaMap Govcheck Mexico Curp Example
   slug: metamap-govcheck-mexico-curp-example
 - key_count: 2
-  name: Metamap Start Verification Example
+  name: MetaMap Start Verification Example
   slug: metamap-start-verification-example
 features:
 - Customer onboarding with configurable verification workflows ("Metamaps")
@@ -620,7 +624,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Metamap Finops
+  name: MetaMap Finops
   primary_unit: verification
   service_category: Identity Verification and Compliance
   slug: metamap-finops
@@ -637,7 +641,7 @@ json_schemas:
   property_count: 7
   slug: metamap-webhook
 json_structures:
-- name: Metamap Verification Structure
+- name: MetaMap Verification Structure
   property_count: 10
   slug: metamap-verification-structure
 jsonld:
@@ -650,7 +654,7 @@ modified: '2026-05-25'
 name: MetaMap
 nav: Providers
 network: true
-overview: 'MetaMap publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Background Checks API, Credit Checks API, and 7 more. Tagged areas include Identity Verification, KYC, AML, Compliance, and Biometrics.
+overview: 'MetaMap publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Background Checks API, Credit Checks API, and 7 more. Tagged areas include Identity Verification, KYC, AML, Compliance, and Biometrics.
 
 
   The MetaMap catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -658,13 +662,13 @@ overview: 'MetaMap publishes 10 API contracts indexed on the [APIs.io](https://a
 
   MetaMap''s developer surface includes authentication, developer portal, documentation, signup flow, getting-started guide, FAQ, changelog, and 90 more developer resources.'
 plans:
-- name: Metamap Plans Pricing
+- name: MetaMap Plans Pricing
   plan_count: 2
   slug: metamap-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Metamap Rate Limits
+  name: MetaMap Rate Limits
   slug: metamap-rate-limits
 rules:
 - authorship: generated
@@ -692,29 +696,46 @@ rules:
   slug: metamap-rules
 score:
   band: developing
-  composite: 51.8
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 13.3
+      score: 14.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 54.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 0.7
   facets:
-    access_clarity: 47.4
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 59.8
+    contract_quality: 61.6
     developer_ergonomics: 67.9
     discoverability: 67.9
-    operational_transparency: 44.7
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
     - latin-america
-  previous_composite: 51.8
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     contracts:
@@ -724,12 +745,12 @@ score:
       total: 10
   regulatory:
     applies: true
-    matched_via: residual_tags
-    regime: AI & Biometrics
-    regime_id: ai_biometrics
-    score: 19.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    matched_via: tags
+    regime: Government & Public Sector
+    regime_id: government
+    score: 14.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -737,11 +758,11 @@ score:
 screenshot: https://apis.io/screenshots/metamap/metamap-2026-06-20T185250.png
 security:
 - kind: authentication
-  name: Metamap Authentication
+  name: MetaMap Authentication
   slug: metamap-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Metamap Domain Security
+  name: MetaMap Domain Security
   slug: metamap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: metamap
@@ -754,7 +775,7 @@ tags:
 - Document Verification
 - Face Matching
 - Liveness
-- GovCheck
+- Gov Check
 - Watchlist
 - Background Checks
 - Credit Check

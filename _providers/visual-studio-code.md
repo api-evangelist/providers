@@ -1,11 +1,12 @@
 ---
 access_model:
   confidence: low
-  label: Unknown
+  label: Free
   onboarding: unknown
-  pricing: unknown
+  pricing: free
   public: false
   source:
+  - plans
   - security
   trial: false
   try_now: false
@@ -19,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,17 +37,41 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Programmatic TypeScript / JavaScript API for building VS Code extensions. The Extension API exposes editor UI, language features, debugging adapters, themes, webviews, source control providers, tasks,
   name: Visual Studio Code Extension API
   slug: extension-api
-artifact_total: 2
+artifact_total: 4
 common:
+- group: commercial
+  href: https://artifacts.apis.io/visual-studio-code/plans/visual-studio-code-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/visual-studio-code-plans-pricing.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://github.com/microsoft/vscode/blob/main/SECURITY.md
+- group: auth
+  href: https://artifacts.apis.io/visual-studio-code/security/visual-studio-code-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/visual-studio-code-vulnerability-disclosure.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://code.visualstudio.com/docs/supporting/faq
+- group: design
+  href: https://artifacts.apis.io/visual-studio-code/lifecycle/visual-studio-code-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/visual-studio-code-lifecycle.yml
 - group: build
   href: https://artifacts.apis.io/visual-studio-code/cli/visual-studio-code-cli.yml
   title: ''
@@ -137,8 +165,11 @@ common:
   type: APIReference
   url: https://code.visualstudio.com/api/references/vscode-api
 coverage:
-  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  checked: '2026-11-12'
+  detail: VS Code's Extension API is an in-process TypeScript interface documented at code.visualstudio.com/api, with no HTTP contract, OpenAPI, GraphQL or MCP server published on any probed host.
   evidence:
+  - status: 200
+    url: https://code.visualstudio.com/api/references/vscode-api
   - status: 200
     url: https://code.visualstudio.com
   reason: no-machine-readable-spec
@@ -154,36 +185,52 @@ network: true
 overview: 'Visual Studio Code is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Code Editor, Developer Tools, IDE, Open Source, and Extension API.
 
 
-  Visual Studio Code''s developer surface includes CLI, changelog, signup flow, getting-started guide, documentation, GitHub presence, engineering blog, and 14 more developer resources.'
-random_paper: 1
+  Visual Studio Code''s developer surface includes CLI, changelog, signup flow, getting-started guide, documentation, GitHub presence, engineering blog, and 19 more developer resources.'
+plans:
+- name: Visual Studio Code Plans Pricing
+  plan_count: 1
+  slug: visual-studio-code-plans-pricing
+random_paper: 5
 score:
   band: emerging
-  composite: 19.5
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.16
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 32.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 83.0
+    artifact_dirs: 15
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.6
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 64.3
-    operational_transparency: 21.1
-  previous_composite: 11.9
+    operational_transparency: 35.7
+  previous_composite: 25.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -194,6 +241,10 @@ security:
   name: Visual Studio Code Domain Security
   slug: visual-studio-code-domain-security
   summary_line: TLSv1.3 · HSTS
+- kind: vulnerability-disclosure
+  name: Visual Studio Code Vulnerability Disclosure
+  slug: visual-studio-code-vulnerability-disclosure
+  summary_line: no policy recorded
 slug: visual-studio-code
 tags:
 - Code Editor

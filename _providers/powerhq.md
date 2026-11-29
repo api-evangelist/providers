@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 6.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Powerhq Agentic Access
+  name: PowerHQ Agentic Access
   operation_count: 1
   slug: powerhq-agentic-access
   summary_line: 1 operation · 1 acting
@@ -141,6 +145,31 @@ common:
   title: ''
   type: Documentation
   url: https://docs.powerhq.co
+- group: commercial
+  href: https://artifacts.apis.io/powerhq/terms/powerhq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/powerhq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/powerhq/privacy/powerhq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/powerhq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/powerhq/eligibility/powerhq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/powerhq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/powerhq/ai-preferences/powerhq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/powerhq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/powerhq/data-license/powerhq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/powerhq-data-license.yml
 created: '2026-10-02'
 description: PowerHQ provides infrastructure for retail electricity commerce, offering a marketplace, drop‑in storefront, and a standardized API that gives access to plan data, real‑time pricing, validation, and enrollment across deregulated markets. It serves energy providers, developers, partners, and brokers who want to list plans, integrate enrollment, or add energy shopping experiences to their sites with minimal IT effort.
 layout: provider
@@ -154,8 +183,8 @@ overview: 'PowerHQ is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The PowerHQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PowerHQ''s developer surface includes sandbox, authentication, pricing, API reference, getting-started guide, documentation, and 13 more developer resources.'
-random_paper: 6
+  PowerHQ''s developer surface includes sandbox, authentication, pricing, API reference, getting-started guide, documentation, and 18 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -170,24 +199,35 @@ rules:
     warn: 1
   slug: powerhq-rules
 score:
-  band: emerging
-  composite: 19.6
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 26.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.1
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 33.3
+    developer_ergonomics: 47.6
     discoverability: 69.6
     operational_transparency: 0.0
-  previous_composite: 26.1
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -197,10 +237,10 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -208,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/powerhq/powerhq-2026-10-11T112725.png
 security:
 - kind: authentication
-  name: Powerhq Authentication
+  name: PowerHQ Authentication
   slug: powerhq-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Powerhq Domain Security
+  name: PowerHQ Domain Security
   slug: powerhq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: powerhq

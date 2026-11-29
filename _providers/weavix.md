@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -255,6 +259,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/weavix/terms/weavix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/weavix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/weavix/eligibility/weavix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/weavix-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/weavix/ai-preferences/weavix-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/weavix-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/weavix/data-license/weavix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/weavix-data-license.yml
 created: '2026-07-17'
 description: 'weavix is the "Internet of Workers" frontline communication and workforce productivity platform, built around walt, a purpose-built smart radio for industrial deskless workers. It replaces traditional two-way radios with a connected system offering push-to-talk voice, picture and video messaging, real-time AI language translation across 40+ languages, man-down detection, location tracking, geofencing, mass alerts, and searchable conversation capture, running over existing Wi-Fi or LTE without FCC licensing. weavix serves manufacturing, construction, oil and gas, food and beverage, warehousing, logistics, aviation and other industrial sectors. Its public REST API lets administrators automate the platform from outside systems: sync users from HR/workforce systems, manage crafts, sites, geofences and permission groups, send messages to channels and individual users, pull message history and form submissions, and trigger mass alerts. weavix is headquartered in Wichita, Kansas and
   is backed by Insight Partners and Koch Disruptive Technologies.'
@@ -276,18 +300,18 @@ modified: '2026-10-06'
 name: Weavix
 nav: Providers
 network: true
-overview: 'Weavix publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Channels & Messaging API, Crafts API, Forms API, and 5 more. Tagged areas include Communications, Frontline Workers, Workforce Management, Messaging, and Push To Talk.
+overview: 'Weavix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Channels & Messaging API, Crafts API, Forms API, and 5 more. Tagged areas include Communications, Frontline Workers, Workforce Management, Messaging, and Push To Talk.
 
 
   The Weavix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Weavix''s developer surface includes pricing, documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 23 more developer resources.'
+  Weavix''s developer surface includes pricing, documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 27 more developer resources.'
 plans:
 - name: Weavix Plans Pricing
   plan_count: 4
   slug: weavix-plans-pricing
-random_paper: 12
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -303,22 +327,39 @@ rules:
   slug: weavix-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.44
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 21.5
+    contract_quality: 22.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +367,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 49.6
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +383,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

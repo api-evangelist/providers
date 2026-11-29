@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -130,6 +134,26 @@ common:
   title: ''
   type: Documentation
   url: https://www.buddy.insure/terms
+- group: commercial
+  href: https://artifacts.apis.io/iambuddycom/terms/iambuddycom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iambuddycom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iambuddycom/privacy/iambuddycom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iambuddycom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iambuddycom/eligibility/iambuddycom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iambuddycom-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/iambuddycom/data-license/iambuddycom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/iambuddycom-data-license.yml
 created: '2026-07-17'
 description: Buddy (iambuddy.com, now buddy.insure) is a digital insurance commerce platform that turns insurance product rules, pricing, and workflows into structured data via its Insurance Object Notation (ION) engine, so carriers, MGAs, brokers, and agents can sell P&C insurance online across direct, agent-assisted, embedded, and agentic channels without core-system changes. Its Offer Element embeddable checkout widget adds quote, apply, bind, and pay in a few lines of code, and Buddy MCP connects insurance products to AI assistants such as Claude for conversational selling. Founded by Charles Merritt and David Vogeleer in Richmond, Virginia, Buddy is licensed in all 50 states and is SOC 2 Type 2 and PCI DSS compliant, working with carriers including Allstate, Aon, W.R. Berkley, Chubb, Great American, and Starr.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/iambuddycom.png
@@ -145,27 +169,38 @@ network: true
 overview: 'iambuddy.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Embedded Insurance, and Insurance Commerce.
 
 
-  iambuddy.com''s developer surface includes engineering blog, support, documentation, and 18 more developer resources.'
-random_paper: 14
+  iambuddy.com''s developer surface includes engineering blog, support, documentation, and 22 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 20.8
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 16.6
+      score: 14.8
+      weight: 0.15
+    base: 22.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.01
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 26.2
     discoverability: 55.0
     operational_transparency: 0.0
-  previous_composite: 20.1
+  previous_composite: 22.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -174,9 +209,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,7 +220,7 @@ score:
 screenshot: https://apis.io/screenshots/iambuddycom/iambuddycom-2026-07-25T221948.png
 security:
 - kind: domain-security
-  name: Iambuddycom Domain Security
+  name: iambuddy.com Domain Security
   slug: iambuddycom-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: iambuddycom

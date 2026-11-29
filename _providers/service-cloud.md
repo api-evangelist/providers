@@ -16,29 +16,40 @@ agent_readiness:
   dimensions:
     agent_card: false
     agent_skills: derived
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: Salesforce Service Cloud APIs Agentic Access
+  operation_count: 5
+  slug: service-cloud-agentic-access
+  summary_line: 5 operations · 3 acting
 api_count: 1
 apis:
 - description: 'Core REST API for Service Cloud operations: sObject CRUD over Case, CaseComment, EmailMessage, Knowledge articles and every other standard and custom object, plus SOQL query, SOSL search and composite'
@@ -69,7 +80,7 @@ apis:
   name: Salesforce Hosted MCP Servers
   slug: salesforce-hosted-mcp-servers
 - baseURL: https://runtime-api-na-west.prod.chatbots.sfdc.sh
-  baseurl_source: spec
+  baseurl_source: declared
   description: The bot API from Salesforce Service Cloud APIs — 3 operation(s) for bot.
   name: Salesforce Service Cloud APIs Bot API
   phrasing_intents:
@@ -85,7 +96,8 @@ apis:
   phrasing_ops: 3
   slug: service-cloud-bot-api
 - baseURL: https://runtime-api-na-west.prod.chatbots.sfdc.sh
-  baseurl_source: spec
+  baseurl_source: declared
+  conformant_ops: 0
   description: The health API from Salesforce Service Cloud APIs — 1 operation(s) for health.
   name: Salesforce Service Cloud APIs Health API
   phrasing_intents:
@@ -95,7 +107,8 @@ apis:
   phrasing_ops: 1
   slug: service-cloud-health-api
 - baseURL: https://runtime-api-na-west.prod.chatbots.sfdc.sh
-  baseurl_source: spec
+  baseurl_source: declared
+  conformant_ops: 0
   description: The versions API from Salesforce Service Cloud APIs — 1 operation(s) for versions.
   name: Salesforce Service Cloud APIs Versions API
   phrasing_intents:
@@ -125,12 +138,55 @@ apis:
 - description: REST API for building and deploying AI-powered service agents using Agentforce, enabling headless agent interactions, session management, and seamless escalation from AI agents to human service repres
   name: Agentforce Service Agent API
   slug: agentforce-service-agent-api
-artifact_total: 33
+artifact_total: 37
 asyncapis:
 - description: ''
   name: Service Cloud Event Surface
   slug: service-cloud-event-surface
 common:
+- group: agent
+  href: https://artifacts.apis.io/service-cloud/agentic-access/service-cloud-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/service-cloud-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/service-cloud/rules/service-cloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/service-cloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/service-cloud/json-ld/service-cloud-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/service-cloud-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/service-cloud/vocabulary/service-cloud-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/service-cloud-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/service-cloud/hosts/service-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/service-cloud-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/service-cloud/integrations/service-cloud-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/service-cloud-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/service-cloud/vendors/service-cloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/service-cloud-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.salesforce.com/news/
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.salesforce.com/company/leadership/
 - group: commercial
   title: ''
   type: License
@@ -361,17 +417,39 @@ common:
   title: ''
   type: Overlay
   url: overlays/service-cloud-einstein-bots-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/service-cloud/privacy/service-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/service-cloud-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/service-cloud/data-license/service-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/service-cloud-data-license.yml
 created: '2024-01-15'
 description: 'Salesforce Service Cloud is the customer-service and contact-centre product on the Salesforce Platform, and its API surface is the Salesforce Platform API applied to service objects — Case, CaseComment, Knowledge articles, LiveChatTranscript, MessagingSession, entitlements and omni-channel routing — reached through the REST, SOAP, Bulk and Composite APIs. Alongside that record layer Salesforce ships purpose-built runtimes with their own contracts: an OpenAPI 3.0 document for the Einstein Bots Runtime API, a gRPC/protobuf contract for the Pub/Sub event API, a CometD Streaming API, and generally available hosted MCP servers that expose the sObject layer to AI agents over OAuth. There is no single global API host — every call is made against the customer''s own org at the instance_url returned with the OAuth token, on API version 67.0 (Summer ''26). Authentication is OAuth 2.0 only; Salesforce issues no API keys.'
 finops:
 - has_sources: true
   method: derived
-  name: Service Cloud Finops
+  name: Salesforce Service Cloud APIs Finops
   primary_unit: user
   service_category: ''
   slug: service-cloud-finops
   template: false
 image: https://wp.sfdcdigital.com/en-us/wp-content/uploads/sites/4/2024/11/logo-salesforce.svg
+json_schemas:
+- name: ChatMessageEnvelope
+  property_count: 2
+  slug: service-cloud-chat-message-envelope
+- name: InitMessageEnvelope
+  property_count: 7
+  slug: service-cloud-init-message-envelope
+jsonld:
+- class_count: 39
+  name: Service Cloud Context
+  property_count: 50
+  slug: service-cloud-context
 layout: provider
 mcp_servers:
 - description: Remote MCP server at api.salesforce.com requiring OAuth.
@@ -381,24 +459,24 @@ modified: '2026-09-16'
 name: Salesforce Service Cloud APIs
 nav: Providers
 network: true
-overview: 'Salesforce Service Cloud APIs publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bot API, Health API, Versions API, and 16 more. Tagged areas include Cloud, CRM, Customer Service, Enterprise, and Salesforce.
+overview: 'Salesforce Service Cloud APIs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Bot API, Health API, Versions API, and 16 more. Tagged areas include Cloud, CRM, Customer Service, Enterprise, and Salesforce.
 
 
-  The Salesforce Service Cloud APIs catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
+  The Salesforce Service Cloud APIs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Salesforce Service Cloud APIs'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 43 more developer resources.'
+  Salesforce Service Cloud APIs'' developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 54 more developer resources.'
 plans:
-- name: Service Cloud Plans Pricing
+- name: Salesforce Service Cloud APIs Plans Pricing
   plan_count: 7
   slug: service-cloud-plans-pricing
-- name: Service Cloud Price Estimates
+- name: Salesforce Service Cloud APIs Price Estimates
   plan_count: 0
   slug: service-cloud-price-estimates
-random_paper: 13
+random_paper: 7
 rate_limits:
 - limit_count: 6
-  name: Service Cloud Rate Limits
+  name: Salesforce Service Cloud APIs Rate Limits
   slug: service-cloud-rate-limits
 rules:
 - authorship: generated
@@ -414,35 +492,53 @@ rules:
     warn: 2
   slug: service-cloud-rules
 scopes:
-- name: Service Cloud Scopes
+- name: Salesforce Service Cloud APIs Scopes
   scope_count: 36
   slug: service-cloud-scopes
   summary_line: 36 scopes · authorizationCode/implicit
 score:
   band: exemplar
-  composite: 73.6
+  composite: 74.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.83
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 58.5
+    artifact_dirs: 44
+    catalog_earned: 79.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 56.5
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.1
   facets:
-    access_clarity: 100.0
-    contract_governance: 31.8
-    contract_quality: 50.8
+    access_clarity: 87.2
+    contract_governance: 35.6
+    contract_quality: 65.6
     developer_ergonomics: 82.7
-    discoverability: 58.3
-    operational_transparency: 84.2
+    discoverability: 61.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.6
+  previous_composite: 70.7
   provenance:
+    agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
@@ -457,8 +553,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -466,21 +562,21 @@ score:
 screenshot: https://apis.io/screenshots/service-cloud/service-cloud-2026-06-20T193724.png
 security:
 - kind: authentication
-  name: Service Cloud Authentication
+  name: Salesforce Service Cloud APIs Authentication
   slug: service-cloud-authentication
   summary_line: oauth2/openIdConnect/http-bearer · 4 schemes
 - kind: domain-security
-  name: Service Cloud Domain Security
+  name: Salesforce Service Cloud APIs Domain Security
   slug: service-cloud-domain-security
-  summary_line: TLSv1.3 · DNSSEC · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Service Cloud Vulnerability Disclosure
+  name: Salesforce Service Cloud APIs Vulnerability Disclosure
   slug: service-cloud-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Service Cloud Trust Center
+  name: Salesforce Service Cloud APIs Trust Center
   slug: service-cloud-trust-center
-  summary_line: note, observed, unverified_in_this_pass, unverified_note
+  summary_line: IRAP, PCI DSS, ACSC Essential 8, ENS
 skill_count: 2
 skills:
 - name: service-cloud-case-triage-via-mcp

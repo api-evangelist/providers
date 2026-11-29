@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 7.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The APIDynamics platform provides AI-driven API security and observability including API discovery, traffic analysis, real-time risk scoring, adaptive MFA, Zero Trust enforcement, shadow/zombie API de
@@ -151,7 +155,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Api Dynamics Finops
+  name: API Dynamics Finops
   primary_unit: request
   service_category: API
   slug: api-dynamics-finops
@@ -171,17 +175,28 @@ overview: 'API Dynamics is listed with 1 API on the [APIs.io](https://apis.io/) 
 
   API Dynamics'' developer surface includes engineering blog, signup flow, support, documentation, authentication, and 13 more developer resources.'
 plans:
-- name: Api Dynamics Plans Pricing
+- name: API Dynamics Plans Pricing
   plan_count: 0
   slug: api-dynamics-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Api Dynamics Rate Limits
+  name: API Dynamics Rate Limits
   slug: api-dynamics-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 20.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 20.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.33
   coverage:
     artifact_dirs: 16
     catalog_earned: 32.0
@@ -191,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 21.7
+  previous_composite: 20.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -206,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -217,11 +232,11 @@ score:
 screenshot: https://apis.io/screenshots/api-dynamics/api-dynamics-2026-06-20T172204.png
 security:
 - kind: authentication
-  name: Api Dynamics Authentication
+  name: API Dynamics Authentication
   slug: api-dynamics-authentication
   summary_line: apiKey/oauth2/openIdConnect/hmac/totp · 5 schemes
 - kind: domain-security
-  name: Api Dynamics Domain Security
+  name: API Dynamics Domain Security
   slug: api-dynamics-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: api-dynamics

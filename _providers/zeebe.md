@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -262,6 +266,11 @@ common:
   title: ''
   type: Forums
   url: https://forum.camunda.io/
+- group: other
+  href: https://artifacts.apis.io/zeebe/compliance/zeebe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zeebe-compliance.yml
 created: '2026-03-26'
 description: Zeebe is the cloud-native workflow engine that powers Camunda 8, providing scalable, resilient workflow automation and microservices orchestration without relying on a central database, enabling high throughput with horizontal scaling. It implements BPMN 2.0 process execution and provides a REST API for process deployment, instance management, job handling, message correlation, and cluster topology queries.
 examples:
@@ -364,18 +373,18 @@ modified: '2026-05-19'
 name: Zeebe
 nav: Providers
 network: true
-overview: 'Zeebe publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster API, Deployments API, Incidents API, and 6 more. Tagged areas include BPMN, Camunda, Cloud-Native, Distributed Systems, and Java.
+overview: 'Zeebe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Cluster API, Deployments API, Incidents API, and 6 more. Tagged areas include BPMN, Camunda, Cloud-Native, Distributed Systems, and Java.
 
 
   The Zeebe catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zeebe''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, pricing, engineering blog, changelog, and 18 more developer resources.'
+  Zeebe''s developer surface includes authentication, documentation, getting-started guide, GitHub presence, pricing, engineering blog, changelog, and 19 more developer resources.'
 plans:
 - name: Zeebe Plans Pricing
   plan_count: 3
   slug: zeebe-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Zeebe Rate Limits
@@ -405,9 +414,26 @@ rules:
   slug: zeebe-rules
 score:
   band: developing
-  composite: 53.2
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.22
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 76.2
     catalog_earned_first_party: 12.0
     catalog_gap: 38.9
@@ -415,13 +441,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 23.5
-    contract_quality: 62.2
+    contract_quality: 69.8
     developer_ergonomics: 59.5
-    discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 53.2
+    discoverability: 73.2
+    operational_transparency: 35.7
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     contracts:
@@ -435,8 +461,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

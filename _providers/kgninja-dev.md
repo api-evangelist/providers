@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Kgninja Dev Agentic Access
-  operation_count: 44
+  name: KG-NINJA Agentic Access
+  operation_count: 58
   slug: kgninja-dev-agentic-access
-  summary_line: 44 operations · 6 acting
+  summary_line: 58 operations · 6 acting
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://agent-economy.kgninja.dev/mcp — stateless Streamable HTTP, POST only (GET returns 405), serverInfo dev.kgninja/agent-verification-utility 0.4.3, protoco
@@ -259,7 +263,7 @@ modified: '2026-09-19'
 name: KG-NINJA
 nav: Providers
 network: true
-overview: 'KG-NINJA publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Decision Support API, Discovery API, and 7 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
+overview: 'KG-NINJA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including A2a API, Decision Support API, Discovery API, and 7 more. Tagged areas include Agents, Agentic Commerce, A2A, MCP, and x402.
 
 
   The KG-NINJA catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -267,13 +271,13 @@ overview: 'KG-NINJA publishes 10 API contracts indexed on the [APIs.io](https://
 
   KG-NINJA''s developer surface includes authentication, documentation, getting-started guide, API reference, FAQ, pricing, sandbox, and 24 more developer resources.'
 plans:
-- name: Kgninja Dev Plans Pricing
+- name: KG-NINJA Plans Pricing
   plan_count: 1
   slug: kgninja-dev-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Kgninja Dev Rate Limits
+  name: KG-NINJA Rate Limits
   slug: kgninja-dev-rate-limits
 rules:
 - authorship: generated
@@ -289,8 +293,25 @@ rules:
     warn: 4
   slug: kgninja-dev-rules
 score:
-  band: thin
-  composite: 37.3
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.97
   coverage:
     artifact_dirs: 28
     catalog_earned: 49.5
@@ -298,14 +319,14 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 31.8
-    contract_quality: 46.9
-    developer_ergonomics: 40.5
-    discoverability: 75.0
-    operational_transparency: 2.6
+    contract_quality: 53.3
+    developer_ergonomics: 54.8
+    discoverability: 85.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -313,7 +334,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 39.4
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -329,9 +350,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -339,11 +360,11 @@ score:
 screenshot: https://apis.io/screenshots/kgninja-dev/kgninja-dev-2026-10-11T110121.png
 security:
 - kind: authentication
-  name: Kgninja Dev Authentication
+  name: KG-NINJA Authentication
   slug: kgninja-dev-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Kgninja Dev Domain Security
+  name: KG-NINJA Domain Security
   slug: kgninja-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 1

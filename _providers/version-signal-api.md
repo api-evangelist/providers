@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://version-signal.inboxtzdjqv.workers.dev
@@ -127,13 +131,13 @@ overview: 'Version Signal publishes 1 API contract indexed on the [APIs.io](http
 
   Version Signal''s developer surface includes documentation, authentication, and 11 more developer resources.'
 plans:
-- name: Version Signal Api Plans Pricing
+- name: Version Signal Plans Pricing
   plan_count: 1
   slug: version-signal-api-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Version Signal Api Rate Limits
+  name: Version Signal Rate Limits
   slug: version-signal-api-rate-limits
 rules:
 - authorship: generated
@@ -150,7 +154,18 @@ rules:
   slug: version-signal-api-rules
 score:
   band: emerging
-  composite: 25.0
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 26.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.57
   coverage:
     artifact_dirs: 20
     catalog_earned: 39.5
@@ -158,15 +173,15 @@ score:
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 38.6
-    developer_ergonomics: 18.5
+    contract_quality: 44.0
+    developer_ergonomics: 23.2
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 25.9
+  previous_composite: 25.6
   provenance:
     conformance: derived
     contracts:
@@ -181,9 +196,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,11 +207,11 @@ score:
 screenshot: https://apis.io/screenshots/version-signal-api/version-signal-api-2026-10-11T132907.png
 security:
 - kind: authentication
-  name: Version Signal Api Authentication
+  name: Version Signal Authentication
   slug: version-signal-api-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Version Signal Api Domain Security
+  name: Version Signal Domain Security
   slug: version-signal-api-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

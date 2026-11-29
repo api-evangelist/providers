@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The institution's own SAML 2.0 identity provider, entityID https://idp.shef.ac.uk/shibboleth, serving live Shibboleth metadata from Sheffield's own domain. Machine-readable, institution-operated by de
@@ -238,26 +242,46 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-sheffield/terms/university-of-sheffield-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-sheffield-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-sheffield/privacy/university-of-sheffield-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-sheffield-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-sheffield/eligibility/university-of-sheffield-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-sheffield-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-sheffield/data-license/university-of-sheffield-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-sheffield-data-license.yml
 created: '2026-06-03'
 description: 'The University of Sheffield is a public research university in Sheffield, United Kingdom, and a member of the Russell Group. Its programmable footprint is small, decentralised and mostly indirect, and this profile says so rather than padding it. There is no central developer portal, no API gateway, no self-service key issuance and no documented course, timetable or student-information API. What the institution genuinely operates is one first-party research API — the Sheffield Solar API at api.solar.sheffield.ac.uk, which publishes its own OpenAPI 3.1 document and serves keyless PV_Live estimates of GB solar generation — and its own Shibboleth SAML identity provider at idp.shef.ac.uk, the authentication surface through which every bought platform is reached. Everything else that looks like a Sheffield API is a vendor''s contract running under Sheffield''s name: ORDA is figshare, White Rose Research Online and White Rose eTheses Online are EPrints instances shared with Leeds
   and York, and library discovery is Ex Libris Primo. Those are recorded here as tenant relationships, which they are, and not as Sheffield engineering, which they are not.'
 examples:
 - key_count: 6
-  name: University Of Sheffield Pvforecast Auth Required Example
+  name: University of Sheffield Pvforecast Auth Required Example
   slug: university-of-sheffield-pvforecast-auth-required-example
 - key_count: 6
-  name: University Of Sheffield Pvlive Gsp Example
+  name: University of Sheffield Pvlive Gsp Example
   slug: university-of-sheffield-pvlive-gsp-example
 - key_count: 6
-  name: University Of Sheffield Pvlive Peakgeneration Example
+  name: University of Sheffield Pvlive Peakgeneration Example
   slug: university-of-sheffield-pvlive-peakgeneration-example
 - key_count: 6
-  name: University Of Sheffield Pvlive Pes List Example
+  name: University of Sheffield Pvlive Pes List Example
   slug: university-of-sheffield-pvlive-pes-list-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Sheffield Finops
+  name: University of Sheffield Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-sheffield-finops
@@ -280,21 +304,21 @@ modified: '2026-10-06'
 name: University of Sheffield
 nav: Providers
 network: true
-overview: 'University of Sheffield publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, API Auth API, Auth API, and 11 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
+overview: 'University of Sheffield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Admin API, API Auth API, Auth API, and 11 more. Tagged areas include University, Higher Education, Education, United Kingdom, and Russell Group.
 
 
   The University of Sheffield catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Sheffield''s developer surface includes engineering blog, API reference, documentation, support, status page, authentication, and 25 more developer resources.'
+  University of Sheffield''s developer surface includes engineering blog, API reference, documentation, support, status page, authentication, and 29 more developer resources.'
 plans:
-- name: University Of Sheffield Plans Pricing
+- name: University of Sheffield Plans Pricing
   plan_count: 2
   slug: university-of-sheffield-plans-pricing
-random_paper: 11
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: University Of Sheffield Rate Limits
+  name: University of Sheffield Rate Limits
   slug: university-of-sheffield-rate-limits
 rules:
 - authorship: derived
@@ -309,28 +333,45 @@ rules:
     warn: 7
   slug: university-of-sheffield-rules
 scopes:
-- name: University Of Sheffield Scopes
+- name: University of Sheffield Scopes
   scope_count: 0
   slug: university-of-sheffield-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.02
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 11.4
-    contract_quality: 50.3
+    contract_quality: 56.7
     developer_ergonomics: 45.2
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -339,7 +380,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 36.5
+  previous_composite: 40.0
   provenance:
     conformance: first-party
     contracts:
@@ -352,9 +393,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -362,11 +403,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-sheffield/university-of-sheffield-2026-06-20T200244.png
 security:
 - kind: authentication
-  name: University Of Sheffield Authentication
+  name: University of Sheffield Authentication
   slug: university-of-sheffield-authentication
   summary_line: oauth2/apiKey/http/saml2 · 5 schemes
 - kind: domain-security
-  name: University Of Sheffield Domain Security
+  name: University of Sheffield Domain Security
   slug: university-of-sheffield-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-sheffield

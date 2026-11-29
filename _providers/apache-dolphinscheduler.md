@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The DolphinScheduler REST API enables programmatic management of projects, workflow definitions (DAGs), workflow instances, task types, schedules, resources, data sources, alerts, tenants, and users. '
@@ -130,20 +134,25 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/apache-dolphinscheduler/refs/heads/main/vocabulary/apache-dolphinscheduler-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-dolphinscheduler/data-license/apache-dolphinscheduler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-dolphinscheduler-data-license.yml
 created: '2026-03-16'
 description: Apache DolphinScheduler is a modern distributed and extensible data orchestration platform governed by the Apache Software Foundation. It provides a DAG-based visual workflow designer, multi-master/multi-worker architecture for horizontal scaling, and a comprehensive REST API for programmatic control. It supports dozens of task types (Shell, Spark, Flink, SQL, Python, HTTP, etc.), multi-cloud deployments, multi-tenancy, backfill, and a Python SDK (PyDolphinScheduler).
 examples:
 - key_count: 9
-  name: Apache Dolphinscheduler Schedule Example
+  name: Apache DolphinScheduler Schedule Example
   slug: apache-dolphinscheduler-schedule-example
 - key_count: 12
-  name: Apache Dolphinscheduler Task Definition Example
+  name: Apache DolphinScheduler Task Definition Example
   slug: apache-dolphinscheduler-task-definition-example
 - key_count: 12
-  name: Apache Dolphinscheduler Workflow Definition Example
+  name: Apache DolphinScheduler Workflow Definition Example
   slug: apache-dolphinscheduler-workflow-definition-example
 - key_count: 10
-  name: Apache Dolphinscheduler Workflow Instance Example
+  name: Apache DolphinScheduler Workflow Instance Example
   slug: apache-dolphinscheduler-workflow-instance-example
 features:
 - description: Web-based drag-and-drop interface for building directed acyclic graph (DAG) workflows with real-time execution visualization.
@@ -165,7 +174,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Dolphinscheduler Finops
+  name: Apache DolphinScheduler Finops
   primary_unit: request
   service_category: API
   slug: apache-dolphinscheduler-finops
@@ -200,16 +209,16 @@ json_schemas:
   property_count: 10
   slug: apache-dolphinscheduler-workflow-instance
 json_structures:
-- name: Apache Dolphinscheduler Schedule Structure
+- name: Apache DolphinScheduler Schedule Structure
   property_count: 9
   slug: apache-dolphinscheduler-schedule-structure
-- name: Apache Dolphinscheduler Task Definition Structure
+- name: Apache DolphinScheduler Task Definition Structure
   property_count: 12
   slug: apache-dolphinscheduler-task-definition-structure
-- name: Apache Dolphinscheduler Workflow Definition Structure
+- name: Apache DolphinScheduler Workflow Definition Structure
   property_count: 12
   slug: apache-dolphinscheduler-workflow-definition-structure
-- name: Apache Dolphinscheduler Workflow Instance Structure
+- name: Apache DolphinScheduler Workflow Instance Structure
   property_count: 10
   slug: apache-dolphinscheduler-workflow-instance-structure
 jsonld:
@@ -228,15 +237,15 @@ overview: 'Apache DolphinScheduler is listed with 1 API on the [APIs.io](https:/
   The Apache DolphinScheduler catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apache DolphinScheduler''s developer surface includes developer portal, documentation, getting-started guide, and 17 more developer resources.'
+  Apache DolphinScheduler''s developer surface includes developer portal, documentation, getting-started guide, and 18 more developer resources.'
 plans:
-- name: Apache Dolphinscheduler Plans Pricing
+- name: Apache DolphinScheduler Plans Pricing
   plan_count: 3
   slug: apache-dolphinscheduler-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Apache Dolphinscheduler Rate Limits
+  name: Apache DolphinScheduler Rate Limits
   slug: apache-dolphinscheduler-rate-limits
 rules:
 - authorship: generated
@@ -252,9 +261,25 @@ rules:
   slug: apache-dolphinscheduler-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 7.36
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    base: 26.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.04
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 61.3
     catalog_earned_first_party: 0.0
     catalog_gap: 53.8
@@ -262,24 +287,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 8.5
     contract_governance: 9.8
-    contract_quality: 33.2
+    contract_quality: 39.5
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 32.6
+  previous_composite: 34.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -288,11 +314,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-dolphinscheduler/apache-dolphinscheduler-2026-06-20T172053.png
 security:
 - kind: domain-security
-  name: Apache Dolphinscheduler Domain Security
+  name: Apache DolphinScheduler Domain Security
   slug: apache-dolphinscheduler-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Dolphinscheduler Vulnerability Disclosure
+  name: Apache DolphinScheduler Vulnerability Disclosure
   slug: apache-dolphinscheduler-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-dolphinscheduler

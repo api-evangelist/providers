@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 36
+- acting_count: 33
   human_in_the_loop: 3
-  name: Abm Dev Agentic Access
+  name: abm-dev Agentic Access
   operation_count: 70
   slug: abm-dev-agentic-access
-  summary_line: 70 operations · 36 acting · 3 human-in-the-loop
+  summary_line: 70 operations · 33 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.abm.dev
@@ -74,6 +78,7 @@ apis:
   slug: abm-dev-field-configuration-api
 - baseURL: https://api.abm.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: System health monitoring
   name: abm-dev Health API
   slug: abm-dev-health-api
@@ -92,7 +97,7 @@ apis:
   description: Subscribe to real-time event notifications for enrichments, campaigns, and system events
   name: abm-dev Webhooks API
   slug: abm-dev-webhooks-api
-artifact_total: 23
+artifact_total: 28
 common:
 - group: auth
   title: ''
@@ -232,6 +237,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://abm.dev/privacy
+- group: other
+  href: https://artifacts.apis.io/abm-dev/privacy/abm-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abm-dev-privacy-policy.yml
 created: '2026-10-30'
 description: ABM.dev provides an account‑based marketing API designed for AI agents, delivering searchable, enriched B2B person and company data with source citations and confidence scores. The platform offers a single endpoint to search, enrich, and create outreach actions, supporting streaming results via SSE and integrating with tools like LinkedIn, Hunter, Perplexity, and Tavily. Public beta is available with flexible pricing per enrichment. The service aims to automate personalized marketing at scale for marketers, developers, and autonomous agents.
 image: https://abm.dev/logo.png
@@ -245,6 +255,18 @@ json_schemas:
 - name: EnrichmentConfiguration
   property_count: 6
   slug: abm-dev-enrichment-configuration
+- name: EnrichmentInput
+  property_count: 12
+  slug: abm-dev-enrichment-input
+- name: EnrichmentResult
+  property_count: 8
+  slug: abm-dev-enrichment-result
+- name: EnrichmentSummary
+  property_count: 4
+  slug: abm-dev-enrichment-summary
+- name: FieldConfig
+  property_count: 7
+  slug: abm-dev-field-config
 - name: PersonFinderCandidate
   property_count: 10
   slug: abm-dev-person-finder-candidate
@@ -254,6 +276,9 @@ json_schemas:
 - name: SignupOrganizationResponse
   property_count: 8
   slug: abm-dev-signup-organization-response
+- name: WebhookSubscription
+  property_count: 7
+  slug: abm-dev-webhook-subscription
 jsonld:
 - class_count: 13
   name: Abm Dev Context
@@ -264,14 +289,14 @@ modified: '2026-10-30'
 name: abm-dev
 nav: Providers
 network: true
-overview: 'abm-dev publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, CRM API, Enrichment API, and 6 more. Tagged areas include Account Based Marketing, AI Agents, Data Enrichment, B2B, and Marketing API.
+overview: 'abm-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Campaigns API, CRM API, Enrichment API, and 6 more. Tagged areas include Account Based Marketing, AI Agents, Data Enrichment, B2B, and Marketing API.
 
 
   The abm-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  abm-dev''s developer surface includes authentication, signup flow, sandbox, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
-random_paper: 20
+  abm-dev''s developer surface includes authentication, signup flow, sandbox, documentation, API reference, getting-started guide, support, and 24 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -286,29 +311,52 @@ rules:
     warn: 1
   slug: abm-dev-rules
 scopes:
-- name: Abm Dev Scopes
+- name: abm-dev Scopes
   scope_count: 0
   slug: abm-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.4
+  band: strong
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 50.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.85
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 61.8
-    developer_ergonomics: 46.9
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 50.4
+    contract_quality: 69.8
+    developer_ergonomics: 68.3
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,26 +372,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 50.0
 screenshot: https://apis.io/screenshots/abm-dev/abm-dev-2026-11-03T120142.png
 security:
 - kind: authentication
-  name: Abm Dev Authentication
+  name: abm-dev Authentication
   slug: abm-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Abm Dev Domain Security
+  name: abm-dev Domain Security
   slug: abm-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Abm Dev Vulnerability Disclosure
+  name: abm-dev Vulnerability Disclosure
   slug: abm-dev-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

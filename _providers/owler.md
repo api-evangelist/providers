@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -197,6 +201,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/owler-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/owler/terms/owler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/owler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/owler/privacy/owler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/owler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/owler/eligibility/owler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/owler-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/owler/ai-preferences/owler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/owler-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/owler/data-license/owler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/owler-data-license.yml
 created: '2026-07-17'
 description: 'Owler is a crowdsourced competitive- and business-intelligence platform that maintains real-time profiles on more than 20 million public and private companies, tracking firmographics, funding, and news across 45M+ competitive relationships contributed and validated by a community of 5M+ business professionals. It is delivered as web and mobile apps (Owler Community, Pro, and Max), a Chrome extension, and CRM and collaboration integrations (Salesforce, HubSpot, Slack, Microsoft Teams, ChatGPT). The Owler Enterprise API is a real, publicly documented REST API: a Swagger UI developer portal at developers.owler.com renders an OpenAPI 3.0.1 definition (six read operations across Company Premium, Competitor Premium and Feed, served from https://apiv2.owler.com, authenticated with an x-api-key header) that is fetchable at https://developers-v3.owler.com/apis/api3-swagger.json. Access to the data itself is sold through the data-licensing sales motion rather than self-serve signup,
   and Owler ships no first-party SDKs, CLI or MCP server. Owler was acquired by Meltwater in 2021. Added to the API Evangelist network from the Norwest Venture Partners portfolio.'
@@ -214,18 +243,18 @@ modified: '2026-08-14'
 name: Owler
 nav: Providers
 network: true
-overview: 'Owler publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Company Premium API, Competitor Premium API, and Feed API. Tagged areas include Company, Company Intelligence, Sales Intelligence, Competitive Intelligence, and Business Data.
+overview: 'Owler publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Company Premium API, Competitor Premium API, and Feed API. Tagged areas include Company, Company Intelligence, Sales Intelligence, Competitive Intelligence, and Business Data.
 
 
   The Owler catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Owler''s developer surface includes engineering blog, support, pricing, documentation, API reference, and 24 more developer resources.'
+  Owler''s developer surface includes engineering blog, support, pricing, documentation, API reference, and 29 more developer resources.'
 plans:
 - name: Owler Plans Pricing
   plan_count: 0
   slug: owler-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Owler Rate Limits
@@ -245,23 +274,34 @@ rules:
   slug: owler-rules
 score:
   band: developing
-  composite: 44.5
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 46.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.46
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 56.5
+    contract_quality: 61.5
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 43.1
+    operational_transparency: 14.3
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,9 +317,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

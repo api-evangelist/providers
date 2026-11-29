@@ -10,21 +10,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -32,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 38.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted MCP server over Streamable HTTP exposing nine tools — get_config, list_jurisdictions, verify_business, search_entities, check_job_status, get_entity, get_entity_history, get_account and purchas
@@ -174,6 +179,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://bizverify.co/terms
+- group: commercial
+  href: https://artifacts.apis.io/bizverify/terms/bizverify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bizverify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bizverify/privacy/bizverify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bizverify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bizverify/eligibility/bizverify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bizverify-eligibility.yml
 created: '2026-08-02'
 description: 'BizVerify is a business entity verification (KYB) API built for AI agents as much as for developers. It confirms business registrations, status, good standing and available public company details across supported US and international jurisdictions, through a REST API and a hosted MCP server that exposes the same capability as nine tools. The agent surface is the unusual part for a provider this size: alongside the OpenAPI it publishes an llms.txt, a proper RFC 9727 API catalog served as application/linkset+json, per-vendor tool manifests at /tools/openai.json and /tools/anthropic.json, and an open-source MCP client repository. Access is credit-based with a free-tier allowance, and the MCP server answers tools/list without credentials.'
 layout: provider
@@ -185,14 +205,14 @@ modified: '2026-08-02'
 name: BizVerify
 nav: Providers
 network: true
-overview: 'BizVerify publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Auth API, Billing API, and 7 more. Tagged areas include Business Verification, KYB, Entity Verification, Compliance, and MCP.
+overview: 'BizVerify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Account API, Auth API, Billing API, and 7 more. Tagged areas include Business Verification, KYB, Entity Verification, Compliance, and MCP.
 
 
   The BizVerify catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BizVerify''s developer surface includes documentation and 12 more developer resources.'
-random_paper: 2
+  BizVerify''s developer surface includes documentation and 15 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -208,23 +228,40 @@ rules:
   slug: bizverify-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.49
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 13.6
-    contract_quality: 46.0
+    contract_quality: 50.0
     developer_ergonomics: 16.0
     discoverability: 76.7
-    operational_transparency: 5.3
-  previous_composite: 28.6
+    operational_transparency: 4.8
+  previous_composite: 31.5
   provenance:
     contracts:
       callable: 0.0
@@ -238,8 +275,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

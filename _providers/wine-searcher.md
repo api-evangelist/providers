@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.8
-  scored_at: '2026-11-06'
+  score: 17.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Wine Searcher Agentic Access
+  name: Wine-Searcher Agentic Access
   operation_count: 2
   slug: wine-searcher-agentic-access
   summary_line: 2 operations
@@ -138,15 +142,15 @@ created: '2025-02-24'
 description: Wine-Searcher is the world's leading wine search engine and marketplace, providing access to prices, availability, and data on over 15 million wines from retailers worldwide. The Wine-Searcher API allows developers to integrate wine pricing data, merchant listings, critic scores, vintage availability, and wine details directly into websites and applications. Typical API consumers include wine apps, websites, blogs, market research companies, wine investment platforms, and insurance services.
 examples:
 - key_count: 6
-  name: Wine Searcher Market Price Example
+  name: Wine-Searcher Market Price Example
   slug: wine-searcher-market-price-example
 - key_count: 6
-  name: Wine Searcher Wine Check Example
+  name: Wine-Searcher Wine Check Example
   slug: wine-searcher-wine-check-example
 finops:
 - has_sources: false
   method: generated
-  name: Wine Searcher Finops
+  name: Wine-Searcher Finops
   primary_unit: request
   service_category: API
   slug: wine-searcher-finops
@@ -169,7 +173,7 @@ modified: '2026-05-19'
 name: Wine-Searcher
 nav: Providers
 network: true
-overview: 'Wine-Searcher publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Market Price API and Wine Check API. Tagged areas include Data, Marketplace, Wine, Prices, and Merchants.
+overview: 'Wine-Searcher publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Market Price API and Wine Check API. Tagged areas include Data, Marketplace, Wine, Prices, and Merchants.
 
 
   The Wine-Searcher catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -177,13 +181,13 @@ overview: 'Wine-Searcher publishes 2 API contracts indexed on the [APIs.io](http
 
   Wine-Searcher''s developer surface includes documentation, pricing, FAQ, and 12 more developer resources.'
 plans:
-- name: Wine Searcher Plans Pricing
+- name: Wine-Searcher Plans Pricing
   plan_count: 3
   slug: wine-searcher-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Wine Searcher Rate Limits
+  name: Wine-Searcher Rate Limits
   slug: wine-searcher-rate-limits
 rules:
 - authorship: generated
@@ -211,7 +215,18 @@ rules:
   slug: wine-searcher-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.25
+      facet: regulatory
+      mean: 19.5
+      score: 4.5
+      weight: 0.15
+    base: 31.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.21
   coverage:
     artifact_dirs: 15
     catalog_earned: 63.0
@@ -221,13 +236,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 27.3
-    contract_quality: 51.0
+    contract_quality: 55.5
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 29.7
+    operational_transparency: 7.1
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     contracts:
@@ -240,9 +255,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,7 +266,7 @@ score:
 screenshot: https://apis.io/screenshots/wine-searcher/wine-searcher-2026-06-20T201514.png
 security:
 - kind: domain-security
-  name: Wine Searcher Domain Security
+  name: Wine-Searcher Domain Security
   slug: wine-searcher-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: wine-searcher

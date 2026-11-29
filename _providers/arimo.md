@@ -19,7 +19,7 @@ name: Arimo
 nav: Providers
 network: true
 overview: Arimo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Deep Learning, and Big Data.
-random_paper: 8
+random_paper: 16
 slug: arimo
 tags:
 - Company

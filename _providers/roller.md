@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: General-purpose real-time REST API for the ROLLER platform. Retrieve products, sessions and availability, and create and manage real-time bookings to power external checkout and booking journeys. Auth
@@ -190,12 +194,42 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/roller-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/roller/terms/roller-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/roller-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/roller/privacy/roller-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/roller-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/roller/compliance/roller-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/roller-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/roller/eligibility/roller-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/roller-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/roller/ai-preferences/roller-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/roller-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/roller/data-license/roller-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/roller-data-license.yml
 created: '2026-07-17'
 description: ROLLER is a cloud-based venue management platform for the attractions and leisure industry — trampoline parks, family entertainment centers, museums, zoos, aquariums, water parks and amusement venues. It unifies ticketing and online bookings, point of sale, memberships and passes, digital waivers, integrated payments, a CRM and guest experience score, self-serve kiosks and gift cards in a single system. ROLLER exposes two public APIs — a real-time REST API for products, sessions, availability and bookings, and a Reporting (Data) API for extracting venue data to external warehouses and BI tools — plus webhooks for event-driven integrations and OCTO API compatibility for channel/distribution partners. API access is an add-on to a ROLLER subscription and is authenticated with OAuth2 client credentials.
 finops:
 - has_sources: true
   method: derived
-  name: Roller Finops
+  name: ROLLER Finops
   primary_unit: ''
   service_category: ''
   slug: roller-finops
@@ -212,21 +246,32 @@ overview: 'ROLLER is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The ROLLER catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  ROLLER''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 23 more developer resources.'
+  ROLLER''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 29 more developer resources.'
 plans:
-- name: Roller Plans Pricing
+- name: ROLLER Plans Pricing
   plan_count: 4
   slug: roller-plans-pricing
-random_paper: 8
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Roller Rate Limits
+  name: ROLLER Rate Limits
   slug: roller-rate-limits
 score:
   band: strong
-  composite: 59.1
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    base: 57.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.53
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 57.0
     catalog_earned_first_party: 20.0
     catalog_gap: 58.0
@@ -234,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 59.1
+    operational_transparency: 52.4
+  previous_composite: 58.5
   provenance:
     conformance: first-party
   regulatory:
@@ -248,9 +293,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,15 +304,15 @@ score:
 screenshot: https://apis.io/screenshots/roller/roller-2026-08-17T081633.png
 security:
 - kind: authentication
-  name: Roller Authentication
+  name: ROLLER Authentication
   slug: roller-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Roller Domain Security
+  name: ROLLER Domain Security
   slug: roller-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Roller Trust Center
+  name: ROLLER Trust Center
   slug: roller-trust-center
   summary_line: SOC 2, PCI DSS
 slug: roller

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -163,6 +167,36 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/apkudo_stock/
+- group: commercial
+  href: https://artifacts.apis.io/apkudo/terms/apkudo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apkudo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apkudo/privacy/apkudo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apkudo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apkudo/compliance/apkudo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apkudo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apkudo/eligibility/apkudo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apkudo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apkudo/ai-preferences/apkudo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apkudo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apkudo/data-license/apkudo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apkudo-data-license.yml
 created: '2026-08-02'
 description: Apkudo is a Baltimore, Maryland based company operating the Device Passport Platform for the connected device supply chain, combining software, AI and advanced robotics to capture trusted data at every stage of a device's life. The platform spans Launch (device certification and testing), Trade In (consumer trade-in and diagnostics), Recover (enterprise IT asset recovery), Process (automated functional and cosmetic grading) and Monetize (liquidation and resale routing), and is built on Device Passport, Device AI and DeviceOS. Apkudo sells a Full Automation Line, a Standalone Automation Unit and a Diagnostic SDK that partners embed into consumer and retail applications; integrations with customer systems are delivered privately under commercial agreement rather than through a public developer program.
 image: https://cdn.prod.website-files.com/666887fafa6e4363bb3e0e91/666b7b7d70124a550fa37236_apkudo-OG-image.png
@@ -174,13 +208,24 @@ network: true
 overview: 'Apkudo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Connected Devices, Mobile Devices, Circular Economy, and Sustainability.
 
 
-  Apkudo''s developer surface includes engineering blog, support, legal docs, and 26 more developer resources.'
+  Apkudo''s developer surface includes engineering blog, support, legal docs, and 32 more developer resources.'
 random_paper: 20
 score:
   band: emerging
-  composite: 20.4
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 20.4
+      score: 25.0
+      weight: 0.15
+    base: 22.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.08
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -188,13 +233,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 56.3
-    operational_transparency: 13.2
-  previous_composite: 20.4
+    discoverability: 57.1
+    operational_transparency: 14.3
+  previous_composite: 23.1
   provenance:
     conformance: first-party
   regulatory:
@@ -209,8 +254,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

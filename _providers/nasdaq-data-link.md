@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API for tables data (datatables) — row and column filtered access to hundreds of financial, economic, and alternative datasets, with JSON, XML, and CSV formats, cursor-based pagination, and an as
@@ -175,6 +179,31 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: commercial
+  href: https://artifacts.apis.io/nasdaq-data-link/terms/nasdaq-data-link-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nasdaq-data-link-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nasdaq-data-link/privacy/nasdaq-data-link-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nasdaq-data-link-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nasdaq-data-link/eligibility/nasdaq-data-link-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nasdaq-data-link-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nasdaq-data-link/ai-preferences/nasdaq-data-link-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nasdaq-data-link-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nasdaq-data-link/data-license/nasdaq-data-link-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nasdaq-data-link-data-license.yml
 created: '2026-05-28'
 description: Nasdaq Data Link (formerly Quandl) is Nasdaq's financial, economic, and alternative data platform, offering hundreds of free and premium datasets from publishers like Zacks, Sharadar, QuoteMedia, and the World Bank. Data is delivered through a REST API for tables data, a REST API for real-time or delayed exchange data, and a streaming API (Nasdaq Cloud Data Service), with official Python, R, Excel, and CLI tooling.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nasdaq-data-link.png
@@ -190,7 +219,7 @@ network: true
 overview: 'Nasdaq Data Link is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including REST API for Real-Time or Delayed Data, and 2 more. Tagged areas include Financial Data, Stock Market, Market Data, Economic Data, and Alternative Data.
 
 
-  Nasdaq Data Link''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, CLI, authentication, and 20 more developer resources.'
+  Nasdaq Data Link''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, CLI, authentication, and 25 more developer resources.'
 random_paper: 2
 rate_limits:
 - limit_count: 10
@@ -203,23 +232,34 @@ scopes:
   summary_line: 9 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 34.4
+  composite: 35.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 20.6
+      score: 30.6
+      weight: 0.15
+    base: 34.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.56
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 33.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
-    discoverability: 83.3
-    operational_transparency: 50.0
-  previous_composite: 36.6
+    discoverability: 76.7
+    operational_transparency: 47.6
+  previous_composite: 35.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -229,8 +269,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

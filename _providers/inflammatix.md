@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.8
-  scored_at: '2026-11-06'
+  score: 4.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Inflammatix website at inflammatix.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate A'
@@ -180,6 +184,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/inflammatix/terms/inflammatix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inflammatix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inflammatix/privacy/inflammatix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inflammatix-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inflammatix/compliance/inflammatix-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inflammatix-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/inflammatix/eligibility/inflammatix-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inflammatix-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inflammatix/data-license/inflammatix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inflammatix-data-license.yml
 created: '2026-08-01'
 description: Inflammatix is a molecular diagnostics company headquartered in Sunnyvale, California that reads the patient's own immune response to speed up decisions in emergency and critical care. Its FDA-cleared TriVerity Test System measures a 29-mRNA host-response panel from whole blood on the benchtop Myrna instrument using RT-LAMP, returning three machine-learning-derived scores — bacterial infection likelihood, viral infection likelihood, and risk of severe illness within seven days — in about 30 minutes, with under a minute of no-prep sample handling. The company was co-founded out of Stanford by Tim Sweeney and Purvesh Khatri, is backed by Khosla Ventures, Northpond Ventures, Think.Health Ventures, Iberis Capital, OSF HealthCare and Vesalius BioCapital plus federal funding from NIH, BARDA, DRIVe and DARPA, and holds ISO 13485:2016 certification and a State of California medical device manufacturing license. Inflammatix publishes no developer API for its clinical products; the Myrna
   instrument advertises "multiple LIS connectivity options" and remote notification, but no public interface specification. The machine-readable surfaces it does serve are the WordPress REST content APIs behind inflammatix.com and its customer support/training portal, which expose the company's peer-reviewed publication library and the TriVerity/Myrna course catalogue as JSON.
@@ -195,8 +224,8 @@ overview: 'Inflammatix is listed with 2 APIs on the [APIs.io](https://apis.io/) 
   The Inflammatix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Inflammatix''s developer surface includes support, engineering blog, authentication, and 25 more developer resources.'
-random_paper: 2
+  Inflammatix''s developer surface includes support, engineering blog, authentication, and 30 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -211,23 +240,34 @@ rules:
     warn: 4
   slug: inflammatix-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    base: 27.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.68
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 31.8
-    contract_quality: 1.7
-    developer_ergonomics: 25.6
-    discoverability: 65.2
-    operational_transparency: 5.3
+    contract_quality: 2.0
+    developer_ergonomics: 30.4
+    discoverability: 66.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -235,7 +275,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.1
+  previous_composite: 28.7
   provenance:
     conformance: first-party
     contracts:
@@ -250,9 +290,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,30 +21,34 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Lamatic API as documented publicly: 5 operations. Contract generated from the documentation by API Evangelist (2026-10-20); not the provider''s own document.'
   name: Lamatic API
   slug: lamatic-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: commercial
   href: https://artifacts.apis.io/lamatic/plans/lamatic-plans-pricing.yml
@@ -232,6 +236,36 @@ common:
   title: ''
   type: Support
   url: https://lamatic.ai/docs/support
+- group: commercial
+  href: https://artifacts.apis.io/lamatic/terms/lamatic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lamatic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lamatic/privacy/lamatic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lamatic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lamatic/compliance/lamatic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lamatic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/lamatic/eligibility/lamatic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lamatic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lamatic/ai-preferences/lamatic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lamatic-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lamatic/data-license/lamatic-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lamatic-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: Documentation is HTML only and no OpenAPI/AsyncAPI/GraphQL spec is publicly accessible.
@@ -242,6 +276,14 @@ coverage:
   state: unreadable
 created: '2026-10-20'
 description: Lamatic AI provides a platform to build, deploy, and optimize agentic applications powered by generative AI. It offers a visual builder, middleware for integration, and tools for monitoring and scaling AI-driven services. Targeting enterprises, agencies, and developers, Lamatic aims to simplify the creation of reliable AI agents with features like RAG, prompt engineering, and real-time analytics. The platform emphasizes security, compliance, and extensibility through a rich set of integrations and SDKs.
+finops:
+- has_sources: true
+  method: derived
+  name: Lamatic Finops
+  primary_unit: seat
+  service_category: ''
+  slug: lamatic-finops
+  template: false
 image: https://cdn.prod.website-files.com/68f8ccad7279343c42017bd3/6919f5be7535c4f23585f88a_Frame%202147259045.png
 json_schemas:
 - name: GetResponse
@@ -272,12 +314,12 @@ overview: 'Lamatic is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Lamatic catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Lamatic''s developer surface includes CLI, changelog, authentication, signup flow, documentation, getting-started guide, pricing, and 33 more developer resources.'
+  Lamatic''s developer surface includes CLI, changelog, authentication, signup flow, documentation, getting-started guide, pricing, and 39 more developer resources.'
 plans:
 - name: Lamatic Plans Pricing
   plan_count: 4
   slug: lamatic-plans-pricing
-random_paper: 11
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -292,24 +334,35 @@ rules:
     warn: 1
   slug: lamatic-rules
 score:
-  band: developing
-  composite: 41.1
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    base: 53.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.82
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 63.8
+    artifact_dirs: 35
+    catalog_earned: 66.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 51.3
+    catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 100.0
     contract_governance: 35.6
-    contract_quality: 20.3
-    developer_ergonomics: 40.5
-    discoverability: 64.3
-    operational_transparency: 26.3
-  previous_composite: 52.5
+    contract_quality: 22.4
+    developer_ergonomics: 54.8
+    discoverability: 75.0
+    operational_transparency: 40.5
+  previous_composite: 54.5
   provenance:
     conformance: first-party
     contracts:
@@ -327,13 +380,14 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/lamatic/lamatic-2026-11-03T134624.png
 security:
 - kind: authentication

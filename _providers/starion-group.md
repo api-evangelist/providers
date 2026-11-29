@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -101,6 +105,21 @@ common:
   title: ''
   type: x-coverage
   url: https://api.stariongroup.eu/openapi.json
+- group: commercial
+  href: https://artifacts.apis.io/starion-group/terms/starion-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/starion-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/starion-group/privacy/starion-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/starion-group-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/starion-group/data-license/starion-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/starion-group-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -121,27 +140,38 @@ network: true
 overview: 'Starion Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Space, Defence, Engineering, and Critical Infrastructure.
 
 
-  Starion Group''s developer surface includes support, engineering blog, and 12 more developer resources.'
-random_paper: 2
+  Starion Group''s developer surface includes support, engineering blog, and 15 more developer resources.'
+random_paper: 18
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 15.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.93
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 10.7
-    discoverability: 49.1
-    operational_transparency: 7.9
-  previous_composite: 14.8
+    developer_ergonomics: 14.3
+    discoverability: 50.0
+    operational_transparency: 14.3
+  previous_composite: 15.9
   provenance:
     mcp: unknown
   regulatory:
@@ -149,9 +179,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

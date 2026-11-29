@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.3
-  scored_at: '2026-11-06'
+  score: 62.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 1
-  name: Kawaa Com Agentic Access
+  name: kawaa-com Agentic Access
   operation_count: 38
   slug: kawaa-com-agentic-access
   summary_line: 38 operations · 14 acting · 1 human-in-the-loop
@@ -84,6 +88,7 @@ apis:
   slug: kawaa-com-exports-api
 - baseURL: https://api.kawaa.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Is the API up.
   name: kawaa-com Health API
   slug: kawaa-com-health-api
@@ -107,7 +112,7 @@ apis:
   description: 'Be told when work finishes instead of polling. **Verifying a delivery.** Every signed delivery carries `X-Kawaa-Signature-V2: t=<unix seconds>,v1=<hex>`. `t` is when that request was sent and `v1` is '
   name: kawaa-com Webhooks API
   slug: kawaa-com-webhooks-api
-artifact_total: 32
+artifact_total: 40
 asyncapis:
 - description: ''
   name: Kawaa Com Webhooks
@@ -299,6 +304,21 @@ common:
   title: ''
   type: SignUp
   url: https://kawaa.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/kawaa-com/terms/kawaa-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kawaa-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kawaa-com/privacy/kawaa-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kawaa-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kawaa-com/eligibility/kawaa-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kawaa-com-eligibility.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -318,17 +338,43 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Kawaa offers a comprehensive email verification and bulk validation platform tailored for developers, marketers, agencies, and SaaS teams. The service provides real‑time email address checks, list monitoring, and a robust playground for testing integrations. It includes SDKs for multiple languages, webhook notifications, and detailed documentation covering API reference, quick‑start guides, pricing, and support resources, enabling users to maintain high deliverability and clean mailing lists across their applications.
+finops:
+- has_sources: true
+  method: derived
+  name: kawaa-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: kawaa-com-finops
+  template: false
 image: https://kawaa.com/og-image.png
 json_schemas:
 - name: Account
   property_count: 9
   slug: kawaa-com-account
+- name: ActivityData
+  property_count: 8
+  slug: kawaa-com-activity-data
+- name: ApiKeySummary
+  property_count: 7
+  slug: kawaa-com-api-key-summary
 - name: BatchAccepted
   property_count: 16
   slug: kawaa-com-batch-accepted
 - name: DeliverabilityCheck
   property_count: 21
   slug: kawaa-com-deliverability-check
+- name: EmailActivity
+  property_count: 6
+  slug: kawaa-com-email-activity
+- name: Envelope
+  property_count: 2
+  slug: kawaa-com-envelope
+- name: FindBulkRequest
+  property_count: 2
+  slug: kawaa-com-find-bulk-request
+- name: FindRequest
+  property_count: 3
+  slug: kawaa-com-find-request
 - name: Job
   property_count: 22
   slug: kawaa-com-job
@@ -338,6 +384,9 @@ json_schemas:
 - name: VerificationResult
   property_count: 23
   slug: kawaa-com-verification-result
+- name: VerificationStatus
+  property_count: 0
+  slug: kawaa-com-verification-status
 jsonld:
 - class_count: 28
   name: Kawaa Com Context
@@ -348,21 +397,21 @@ modified: '2026-10-30'
 name: kawaa-com
 nav: Providers
 network: true
-overview: 'kawaa-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Activity API, API keys API, and 8 more. Tagged areas include Company, Email Verification, Software-as-a-Service, and Marketing.
+overview: 'kawaa-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Activity API, API keys API, and 8 more. Tagged areas include Company, Email Verification, Software-as-a-Service, and Marketing.
 
 
   The kawaa-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  kawaa-com''s developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, pricing, and 33 more developer resources.'
+  kawaa-com''s developer surface includes getting-started guide, authentication, documentation, API reference, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Kawaa Com Plans Pricing
+- name: kawaa-com Plans Pricing
   plan_count: 5
   slug: kawaa-com-plans-pricing
-random_paper: 17
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Kawaa Com Rate Limits
+  name: kawaa-com Rate Limits
   slug: kawaa-com-rate-limits
 rules:
 - authorship: generated
@@ -378,29 +427,52 @@ rules:
     warn: 5
   slug: kawaa-com-rules
 scopes:
-- name: Kawaa Com Scopes
+- name: kawaa-com Scopes
   scope_count: 21
   slug: kawaa-com-scopes
   summary_line: 21 scopes · authorizationCode
 score:
-  band: strong
-  composite: 57.4
+  band: exemplar
+  composite: 70.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.6
   coverage:
-    artifact_dirs: 34
-    catalog_earned: 81.8
+    artifact_dirs: 42
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 73.8
-    developer_ergonomics: 43.5
-    discoverability: 57.1
-    operational_transparency: 48.7
-  previous_composite: 70.1
+    contract_quality: 76.3
+    developer_ergonomics: 66.1
+    discoverability: 75.0
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -420,26 +492,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/kawaa-com/kawaa-com-2026-11-03T134334.png
 security:
 - kind: authentication
-  name: Kawaa Com Authentication
+  name: kawaa-com Authentication
   slug: kawaa-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Kawaa Com Domain Security
+  name: kawaa-com Domain Security
   slug: kawaa-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Kawaa Com Vulnerability Disclosure
+  name: kawaa-com Vulnerability Disclosure
   slug: kawaa-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

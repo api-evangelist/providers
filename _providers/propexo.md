@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Unified API aggregating property data from multiple PMS connectors.
@@ -192,6 +196,31 @@ common:
   title: ''
   type: Blog
   url: https://propexo.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/propexo/terms/propexo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/propexo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/propexo/privacy/propexo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/propexo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/propexo/compliance/propexo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/propexo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/propexo/eligibility/propexo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/propexo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/propexo/data-license/propexo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/propexo-data-license.yml
 coverage:
   checked: '2026-10-18'
   detail: Documentation pages are HTML rendered via JavaScript, no machine‑readable spec found.
@@ -238,8 +267,8 @@ overview: 'Propexo is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
   The Propexo catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Propexo''s developer surface includes getting-started guide, changelog, sandbox, authentication, documentation, API reference, pricing, and 23 more developer resources.'
-random_paper: 13
+  Propexo''s developer surface includes getting-started guide, changelog, sandbox, authentication, documentation, API reference, pricing, and 28 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Propexo Rate Limits
@@ -258,24 +287,35 @@ rules:
     warn: 2
   slug: propexo-rules
 score:
-  band: thin
-  composite: 36.2
+  band: developing
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 48.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.64
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 33.1
-    developer_ergonomics: 34.5
-    discoverability: 65.2
-    operational_transparency: 47.4
-  previous_composite: 48.0
+    contract_quality: 33.6
+    developer_ergonomics: 50.0
+    discoverability: 76.8
+    operational_transparency: 59.5
+  previous_composite: 49.6
   provenance:
     conformance: derived
     contracts:
@@ -288,13 +328,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/propexo/propexo-2026-11-03T141630.png
 security:
 - kind: authentication

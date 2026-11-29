@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -54,33 +58,33 @@ apis:
   description: Large Language Model chat completion services
   name: Simplismart Chat Completion API
   slug: simplismart-chat-completion-api
-- baseURL: https://api.simplismart.live
-  baseurl_source: declared
+- baseURL: https://training-suite.simplismart.ai
+  baseurl_source: contract
   description: Flux model training endpoints
   name: Simplismart Flux Training API
   slug: simplismart-flux-training-api
-- baseURL: https://api.simplismart.live
-  baseurl_source: declared
+- baseURL: https://training-suite.simplismart.ai
+  baseurl_source: contract
   description: The Llm API from Simplismart — 1 operation(s) for llm.
   name: Simplismart Llm API
   slug: simplismart-llm-api
-- baseURL: https://api.simplismart.live
-  baseurl_source: declared
+- baseURL: https://http.llm.proxy.prod.s9t.link
+  baseurl_source: contract
   description: Performance and usage metrics for LLM requests
   name: Simplismart Metrics API
   slug: simplismart-metrics-api
-- baseURL: https://api.simplismart.live
-  baseurl_source: declared
+- baseURL: https://http.flux.proxy.prod.s9t.link
+  baseurl_source: contract
   description: The Model API from Simplismart — 1 operation(s) for model.
   name: Simplismart Model API
   slug: simplismart-model-api
-- baseURL: https://api.simplismart.live
-  baseurl_source: declared
+- baseURL: https://http.whisper.proxy.prod.s9t.link
+  baseurl_source: contract
   description: The Speech to Text API from Simplismart — 2 operation(s) for speech to text.
   name: Simplismart Speech to Text API
   slug: simplismart-speech-to-text-api
-- baseURL: https://api.simplismart.live
-  baseurl_source: declared
+- baseURL: https://training-suite.app.simplismart.ai
+  baseurl_source: contract
   description: LLM/VLM model training endpoints
   name: Simplismart Training API
   slug: simplismart-training-api
@@ -254,6 +258,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/simplismart-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/simplismart/terms/simplismart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simplismart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simplismart/privacy/simplismart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simplismart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simplismart/compliance/simplismart-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/simplismart-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/simplismart/eligibility/simplismart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simplismart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simplismart/ai-preferences/simplismart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simplismart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simplismart/data-license/simplismart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simplismart-data-license.yml
 created: '2026-07-17'
 description: Simplismart is an AI inference and model-deployment platform that lets teams run, fine-tune, and self-host generative AI models on optimized GPU infrastructure. It offers OpenAI-compatible LLM chat inference (Llama, Qwen, Gemma, Mixtral, DeepSeek), Whisper speech-to-text transcription, and Flux image generation as shared or dedicated endpoints, plus a Training Suite for fine-tuning LLM/VLM and Flux models. A Model Suite handles model compilation, clusters (own-cloud EKS/Kubernetes / bring-your-own-compute), deployments with autoscaling, secrets, quotas, and observability (alerting and metric export to Datadog, New Relic, Prometheus). A Python SDK and `simplismart` CLI cover the full MLOps lifecycle. Simplismart is backed by Accel.
 finops:
@@ -270,18 +304,18 @@ modified: '2026-07-21'
 name: Simplismart
 nav: Providers
 network: true
-overview: 'Simplismart publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat Completion API, Flux Training API, Llm API, and 4 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
+overview: 'Simplismart publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Chat Completion API, Flux Training API, Llm API, and 4 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Inference, and LLM.
 
 
   The Simplismart catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Simplismart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  Simplismart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Simplismart Plans Pricing
   plan_count: 24
   slug: simplismart-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -297,9 +331,26 @@ rules:
   slug: simplismart-rules
 score:
   band: strong
-  composite: 60.2
+  composite: 60.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -309,11 +360,17 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 53.4
+    contract_quality: 58.2
     developer_ergonomics: 80.4
     discoverability: 78.6
     operational_transparency: 0.0
-  previous_composite: 60.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -335,9 +392,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

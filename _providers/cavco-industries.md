@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -100,6 +104,11 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/cavco-industries-regulatory-posture.yml
+- group: other
+  href: https://artifacts.apis.io/cavco-industries/privacy/cavco-industries-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cavco-industries-privacy-policy.yml
 coverage:
   checked: '2026-09-19'
   detail: 'Cavco Industries builds and sells factory-built homes, and software is not a product it sells: the developer.cavco.com and api.cavco.com hosts a prior profile recorded are NXDOMAIN, no api./docs./dev. host, OpenAPI, GraphQL, MCP, agent card, llms.txt, well-known document, GitHub organization or package exists on any of its seven live hosts, and its only integration property is the login-gated CavConnect Angular retailer portal whose backend host cavconnectdata.cavco.com (named in the portal''s public bundle) does not resolve from the public internet — the one open JSON surface, www.cavcohomes.com/resourceapi/*, is the stock Bloomreach CMS page-delivery API the site''s SPA renders from, not a Cavco-designed API.'
@@ -145,21 +154,32 @@ network: true
 overview: 'Cavco Industries is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Manufactured Homes, Housing, Modular Homes, Park Model RVs, and Homebuilding.
 
 
-  Cavco Industries'' developer surface includes support and 12 more developer resources.'
+  Cavco Industries'' developer surface includes support and 13 more developer resources.'
 plans:
 - name: Cavco Industries Plans Pricing
   plan_count: 1
   slug: cavco-industries-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Cavco Industries Rate Limits
   slug: cavco-industries-rate-limits
 score:
   band: minimal
-  composite: 9.9
+  composite: 9.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 10.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.43
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 31.0
     catalog_earned_first_party: 0.0
     catalog_gap: 84.0
@@ -167,21 +187,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 9.9
+    discoverability: 58.9
+    operational_transparency: 4.8
+  previous_composite: 9.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

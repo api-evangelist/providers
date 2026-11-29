@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'First-party hosted Model Context Protocol server that exposes the same ad index to AI assistants (Claude, Codex, Cursor, Gemini). Streamable HTTP at https://api.adsmom.com/mcp, protected by OAuth 2.0 '
@@ -251,13 +255,38 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/adsmom
+- group: commercial
+  href: https://artifacts.apis.io/adsmom-inc/terms/adsmom-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adsmom-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adsmom-inc/privacy/adsmom-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adsmom-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adsmom-inc/eligibility/adsmom-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adsmom-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adsmom-inc/ai-preferences/adsmom-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adsmom-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adsmom-inc/data-license/adsmom-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adsmom-inc-data-license.yml
 created: '2026-07-17'
 description: Adsmom (SIA Adsmom) is a Latvia-based AI-powered ad intelligence platform that indexes 200M+ ads from Meta, TikTok and Google, decodes them with AI, and gives brands, agencies and research teams a clear read on what competitors are running and what is actually working. The platform covers ad search across a competitor library, spend and creative-strategy insights, an AI chat analyst ("Sense"), real-time competitor alerts, and branded reporting. Adsmom exposes its ad index programmatically via both a hosted Model Context Protocol (MCP) server — for connecting AI assistants such as Claude, Codex, Cursor and Gemini — and a REST API for server-to-server pipelines, internal tools and scheduled jobs. API and MCP access are included on all paid tiers. The REST API publishes a public OpenAPI 3.0.0 description at api.adsmom.com covering 78 operations across four paid-ad platforms (Meta, TikTok, Google, LinkedIn) plus TikTok and Instagram organic accounts, grouped into Explore (ad search
   and hydration), Insights (tracked-advertiser management, AI summaries, weekly reports) and Analytics (reach, activity, share of voice, runtime, creative mix, targeting). Adsmom is a 500 Global portfolio company and raised ~$610K in early 2025.
 finops:
 - has_sources: true
   method: derived
-  name: Adsmom Inc Finops
+  name: Adsmom Finops
   primary_unit: ''
   service_category: ''
   slug: adsmom-inc-finops
@@ -272,24 +301,24 @@ modified: '2026-09-16'
 name: Adsmom
 nav: Providers
 network: true
-overview: 'Adsmom publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inc. Account API, Inc. Analytics · Google API, Inc. Analytics · Meta API, and 12 more. Tagged areas include Company, Advertising, Ad Intelligence, Competitive Intelligence, and Marketing.
+overview: 'Adsmom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Inc. Account API, Inc. Analytics · Google API, Inc. Analytics · Meta API, and 12 more. Tagged areas include Company, Advertising, Ad Intelligence, Competitive Intelligence, and Marketing.
 
 
   The Adsmom catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Adsmom''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Adsmom''s developer surface includes documentation, API reference, authentication, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Adsmom Inc Plans
+- name: Adsmom Plans
   plan_count: 3
   slug: adsmom-inc-plans
-- name: Adsmom Inc Price Estimates
+- name: Adsmom Price Estimates
   plan_count: 0
   slug: adsmom-inc-price-estimates
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Adsmom Inc Rate Limits
+  name: Adsmom Rate Limits
   slug: adsmom-inc-rate-limits
 rules:
 - authorship: generated
@@ -305,15 +334,32 @@ rules:
     warn: 4
   slug: adsmom-inc-rules
 scopes:
-- name: Adsmom Inc Scopes
+- name: Adsmom Scopes
   scope_count: 4
   slug: adsmom-inc-scopes
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 43.3
+  composite: 44.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.68
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 55.5
     catalog_earned_first_party: 12.0
     catalog_gap: 59.5
@@ -321,18 +367,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 40.1
+    contract_quality: 45.6
     developer_ergonomics: 32.7
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - latvia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 43.3
+  previous_composite: 44.7
   provenance:
     conformance: first-party
     contracts:
@@ -347,9 +393,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -357,11 +403,11 @@ score:
 screenshot: https://apis.io/screenshots/adsmom-inc/adsmom-inc-2026-07-25T181702.png
 security:
 - kind: authentication
-  name: Adsmom Inc Authentication
+  name: Adsmom Authentication
   slug: adsmom-inc-authentication
   summary_line: http/oauth2 · 1 scheme
 - kind: domain-security
-  name: Adsmom Inc Domain Security
+  name: Adsmom Domain Security
   slug: adsmom-inc-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

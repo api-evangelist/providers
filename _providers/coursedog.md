@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,6 +84,11 @@ common:
   title: ''
   type: Website
   url: https://www.coursedog.com
+- group: other
+  href: https://artifacts.apis.io/coursedog/privacy/coursedog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coursedog-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -95,36 +104,47 @@ modified: '2026-10-22'
 name: Coursedog
 nav: Providers
 network: true
-overview: 'Coursedog is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Software-as-a-Service, AcademicOperations, and Scheduling.
+overview: 'Coursedog is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, Software-as-a-Service, Academic Operations, and Scheduling.
 
 
-  Coursedog''s developer surface includes documentation and 8 more developer resources.'
-random_paper: 11
+  Coursedog''s developer surface includes documentation and 9 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 7.5
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 18.4
+      score: 9.8
+      weight: 0.15
+    base: 11.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.46
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 9.5
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 19.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.2
+  previous_composite: 10.5
   provenance:
     mcp: derived
   regulatory:
@@ -132,9 +152,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,7 +171,7 @@ tags:
 - Company
 - Education
 - Software-as-a-Service
-- AcademicOperations
+- Academic Operations
 - Scheduling
 website: https://www.coursedog.com
 ---

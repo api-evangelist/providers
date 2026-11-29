@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/theretailequation-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/theretailequation/terms/theretailequation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/theretailequation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/theretailequation/privacy/theretailequation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/theretailequation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/theretailequation/eligibility/theretailequation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/theretailequation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/theretailequation/ai-preferences/theretailequation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/theretailequation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/theretailequation/data-license/theretailequation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/theretailequation-data-license.yml
 created: '2026-07-17'
 description: The Retail Equation (TRE) is an Irvine, California software and analytics company that helps retailers detect and prevent fraudulent transactions and reduce return/exchange policy abuse. Its core Transaction Authorization service analyzes a shopper's linked purchase, return, and exchange history in real time and returns an approve, warn, or deny recommendation at the point of return — scoring transaction frequency, value, and receipt status while explicitly excluding demographic factors. TRE is part of Appriss Retail. The public web presence is a marketing and consumer-inquiry site plus an authenticated retailer Return Activity Report (RAR) portal; no public developer program, API documentation, SDKs, or OpenAPI surface is published.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/theretailequation.png
@@ -72,13 +101,24 @@ network: true
 overview: 'Theretailequation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, Returns, Fraud Prevention, and Transaction Authorization.
 
 
-  Theretailequation''s developer surface includes support and 4 more developer resources.'
-random_paper: 8
+  Theretailequation''s developer surface includes support and 9 more developer resources.'
+random_paper: 12
 score:
-  band: minimal
-  composite: 9.8
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.07
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 42.0
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Remote MCP server that lets any MCP-compatible assistant query the NordStellar platform in natural language. Clients connect through the open-source nordstellar-mcp auth proxy (PyPI, run via uvx, or a
@@ -482,6 +486,26 @@ common:
   title: ''
   type: Protobuf
   url: grpc/nord-security-llt-ens.proto
+- group: commercial
+  href: https://artifacts.apis.io/nord-security/terms/nord-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nord-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nord-security/compliance/nord-security-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nord-security-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nord-security/eligibility/nord-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nord-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nord-security/ai-preferences/nord-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nord-security-ai-preferences.yml
 created: '2026-08-01'
 description: Nord Security is a Lithuania-founded digital security and privacy company whose consumer and business portfolio spans NordVPN, NordPass, NordLocker, NordLayer (network access security for business), NordProtect/Coveron, Saily (eSIM) and NordStellar (external threat exposure management). Its developer-facing surface is concentrated in NordStellar, which publishes five OpenAPI-described enterprise APIs — the Enterprise Data (Dark Web) API, Company Risk Scoring API, Cybersec API, Partners API and Platform Integrations API — plus a remote MCP server, sixteen provider-published agent skills, an n8n community node and SIEM integrations (Microsoft Sentinel, CrowdStrike). NordLayer adds SCIM 2.0 user provisioning and a partner/MSP API key surface, while the NordSecurity GitHub organization publishes the NordVPN Linux client together with 43 gRPC/protobuf service definitions covering the daemon, meshnet, fileshare, norduser and telemetry surfaces.
 finops:
@@ -502,13 +526,13 @@ modified: '2026-10-06'
 name: Nord Security
 nav: Providers
 network: true
-overview: 'Nord Security publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including API User Management API, Applications API, AUC API, and 32 more. Tagged areas include Cybersecurity, Threat Intelligence, Dark Web Monitoring, Attack Surface Management, and Breach Intelligence.
+overview: 'Nord Security publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including API User Management API, Applications API, AUC API, and 32 more. Tagged areas include Cybersecurity, Threat Intelligence, Dark Web Monitoring, Attack Surface Management, and Breach Intelligence.
 
 
   The Nord Security catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nord Security''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 48 more developer resources.'
+  Nord Security''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 52 more developer resources.'
 plans:
 - name: Nord Security Plans Pricing
   plan_count: 3
@@ -516,7 +540,7 @@ plans:
 - name: Nord Security Price Estimates
   plan_count: 0
   slug: nord-security-price-estimates
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Nord Security Rate Limits
@@ -535,10 +559,32 @@ rules:
     warn: 19
   slug: nord-security-rules
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: 3.98
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.53
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -546,12 +592,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 52.6
+    contract_quality: 58.1
     developer_ergonomics: 71.4
     discoverability: 80.0
-    operational_transparency: 31.6
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -560,7 +606,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 65.5
+  previous_composite: 66.5
   provenance:
     conformance: derived
     contracts:
@@ -576,8 +622,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

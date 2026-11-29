@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Toronto Hydro's Green Button Download My Data (DMD) implementation, also required by O. Reg. 633/21 and built to NAESB REQ.21 ESPI v3.3. A Toronto Hydro customer signs in to their own account and down
@@ -217,6 +221,31 @@ common:
   title: ''
   type: Youtube
   url: https://www.youtube.com/user/TorontoHydro
+- group: commercial
+  href: https://artifacts.apis.io/toronto-hydro/terms/toronto-hydro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toronto-hydro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toronto-hydro/eligibility/toronto-hydro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toronto-hydro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/toronto-hydro/ai-preferences/toronto-hydro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/toronto-hydro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/toronto-hydro/data-license/toronto-hydro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/toronto-hydro-data-license.yml
+- group: other
+  href: https://artifacts.apis.io/toronto-hydro/privacy/toronto-hydro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toronto-hydro-privacy-policy.yml
 created: '2026-07-27'
 description: Toronto Hydro is the municipally owned local electricity distribution company (LDC) for the City of Toronto, delivering power to roughly 800,000 residential and business customers across Canada's largest city. It sits in the wires-and-meters layer of Ontario's electricity value chain — it does not generate power and it does not run the wholesale market (that is IESO) — so the only customer-facing data it owns is smart-meter consumption, billing and account data. Its API posture is a clean example of a mandate that produced an implementation but not a developer product — Ontario's O. Reg. 633/21 under the Electricity Act, 1998 compelled rate-regulated electricity and gas utilities to offer Green Button Download My Data and Connect My Data conforming to NAESB REQ.21 ESPI v3.3 by 1 November 2023, and Toronto Hydro runs both — customer-facing Download My Data and Connect My Data pages behind its account login, a published third-party terms-and-conditions document, and a live third-party
   onboarding portal operated by its platform vendor Savage Data Systems. But there is no developer.torontohydro.com, no docs. or api. subdomain, no published base URI, no OpenAPI, and no self-serve keys. Consumer data is available only to companies that apply, pass a connectivity test and sign the third-party terms; market and grid data are not published openly at all. Mandated, implemented, and completely gated.
@@ -226,14 +255,14 @@ modified: '2026-07-27'
 name: Toronto Hydro
 nav: Providers
 network: true
-overview: 'Toronto Hydro publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Information API, Authorization API, Batch API, and 2 more. Tagged areas include Energy, Canada, Utilities, Electricity, and Smart Metering.
+overview: 'Toronto Hydro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Application Information API, Authorization API, Batch API, and 2 more. Tagged areas include Energy, Canada, Utilities, Electricity, and Smart Metering.
 
 
   The Toronto Hydro catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Toronto Hydro''s developer surface includes authentication, documentation, signup flow, getting-started guide, legal docs, support, FAQ, and 26 more developer resources.'
-random_paper: 16
+  Toronto Hydro''s developer surface includes authentication, documentation, signup flow, getting-started guide, legal docs, support, FAQ, and 31 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -254,9 +283,20 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.9
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 27.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -264,12 +304,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 11.1
+    contract_quality: 12.1
     developer_ergonomics: 42.3
     discoverability: 57.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +317,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.9
+  previous_composite: 30.1
   provenance:
     conformance: derived
     contracts:
@@ -291,9 +331,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: 'The core Lucky Cart API. POST /cart/ticket submits a validated shopping cart — cart identifier, shopper identifier, gross and net amounts, and product lines — and Lucky Cart determines whether a game '
@@ -151,6 +155,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/lucky-cart-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/lucky-cart/terms/lucky-cart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lucky-cart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lucky-cart/privacy/lucky-cart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lucky-cart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lucky-cart/compliance/lucky-cart-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/lucky-cart-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/lucky-cart/data-license/lucky-cart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lucky-cart-data-license.yml
 created: '2026-07-17'
 description: 'Lucky Cart is a French MarTech company specializing in retail media and smart commerce for grocery and consumer-goods retailers. It combines first-party transactional data with e-retail media, machine learning, and AI to power personalized shopper engagement, gamified promotions, and the monetization of retailer audiences at scale. Lucky Cart works with major French grocery retailers and CPG brands to activate transactional data into targeted advertising, loyalty, and measurable campaigns. Its integration surface is a set of HTTP APIs consumed through three first-party SDKs published on GitHub — a shopper-event ingest, a promotional banner displayer, a cart-to-ticket endpoint that mints the post-purchase game, and a hosted game experience. Lucky Cart publishes no OpenAPI, no developer portal and no self-service signup: API keys are issued manually by its integration team to contracted retailers, and its Help Centre is access-restricted.'
 image: https://cdn.prod.website-files.com/68c2baa88e31954e039031a7/68d2e246b13b0428fe573013_lucky-cart-share.avif
@@ -162,21 +186,32 @@ network: true
 overview: 'Lucky Cart is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail Media, MarTech, E-Commerce, and Advertising.
 
 
-  Lucky Cart''s developer surface includes support, engineering blog, documentation, authentication, and 16 more developer resources.'
+  Lucky Cart''s developer surface includes support, engineering blog, documentation, authentication, and 20 more developer resources.'
 plans:
 - name: Lucky Cart Plans Pricing
   plan_count: 0
   slug: lucky-cart-plans-pricing
-random_paper: 15
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Lucky Cart Rate Limits
   slug: lucky-cart-rate-limits
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 26.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -184,12 +219,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 71.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -198,7 +233,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 26.0
+  previous_composite: 28.1
   provenance:
     conformance: first-party
   regulatory:
@@ -206,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

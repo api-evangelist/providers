@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 30
-  human_in_the_loop: 4
+- acting_count: 77
+  human_in_the_loop: 6
   name: Amazon Inspector Agentic Access
-  operation_count: 49
+  operation_count: 125
   slug: amazon-inspector-agentic-access
-  summary_line: 49 operations · 30 acting · 4 human-in-the-loop
-api_count: 2
+  summary_line: 125 operations · 77 acting · 6 human-in-the-loop
+api_count: 31
 apis:
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
@@ -155,10 +159,59 @@ apis:
   slug: amazon-inspector-vulnerabilities-api
 - baseURL: https://inspector2.amazonaws.com
   baseurl_source: declared
+  description: The Inspector Assessment Run API from Amazon Inspector — 5 operation(s) for inspector assessment run.
+  name: Amazon Inspector Inspector Assessment Run API
+  slug: amazon-inspector-assessment-run-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Assessment Target API from Amazon Inspector — 5 operation(s) for inspector assessment target.
+  name: Amazon Inspector Inspector Assessment Target API
+  slug: amazon-inspector-assessment-target-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Assessment Template API from Amazon Inspector — 4 operation(s) for inspector assessment template.
+  name: Amazon Inspector Inspector Assessment Template API
+  slug: amazon-inspector-assessment-template-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Cis API from Amazon Inspector — 9 operation(s) for inspector cis.
+  name: Amazon Inspector Inspector Cis API
+  slug: amazon-inspector-cis-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Cissession API from Amazon Inspector — 4 operation(s) for inspector cissession.
+  name: Amazon Inspector Inspector Cissession API
+  slug: amazon-inspector-cissession-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Codesecurity API from Amazon Inspector — 15 operation(s) for inspector codesecurity.
+  name: Amazon Inspector Inspector Codesecurity API
+  slug: amazon-inspector-codesecurity-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Connector API from Amazon Inspector — 4 operation(s) for inspector connector.
+  name: Amazon Inspector Inspector Connector API
+  slug: amazon-inspector-connector-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Ondemand API from Amazon Inspector — 3 operation(s) for inspector ondemand.
+  name: Amazon Inspector Inspector Ondemand API
+  slug: amazon-inspector-ondemand-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
+  description: The Inspector Operations API from Amazon Inspector — 23 operation(s) for inspector operations.
+  name: Amazon Inspector Inspector Operations API
+  slug: amazon-inspector-operations-api
+- baseURL: https://inspector2.amazonaws.com
+  baseurl_source: declared
   description: The Organization Configuration API from Amazon Inspector — 2 operation(s) for organization configuration.
   name: Amazon Inspector Organization Configuration API
   slug: amazon-inspector-organization-configuration-api
-artifact_total: 663
+artifact_total: 808
+asyncapis:
+- description: ''
+  name: Amazon Inspector Webhooks
+  slug: amazon-inspector-webhooks
 collections:
 - collection_type: postman
   name: Inspector2 Accountpermissions API
@@ -296,6 +349,102 @@ collections:
   name: Amazon Inspector API
   slug: open-amazon-inspector
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/rules/amazon-inspector-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-inspector-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/rules/amazon-inspector-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-inspector-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/rules/amazon-inspector-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-inspector-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/vocabulary/amazon-inspector-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-inspector-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/asyncapi/amazon-inspector-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/amazon-inspector-webhooks.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/data-model/amazon-inspector-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-inspector-data-model.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/errors/amazon-inspector-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-inspector-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-inspector/conformance/amazon-inspector-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-inspector-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-inspector/llms/amazon-inspector-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-inspector-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-inspector/well-known/amazon-inspector-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-inspector-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-inspector/well-known/amazon-inspector-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-inspector-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-inspector/hosts/amazon-inspector-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-inspector-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-inspector/integrations/amazon-inspector-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-inspector-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-inspector/vendors/amazon-inspector-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-inspector-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-inspector/packages/amazon-inspector-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-inspector-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-inspector/packages/amazon-inspector-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-inspector-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-inspector/plans/amazon-inspector-plans-pricing.yml
   title: ''
@@ -412,6 +561,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-inspector-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-inspector/terms/amazon-inspector-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-inspector-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-inspector/compliance/amazon-inspector-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-inspector-compliance.yml
 created: '2026-03-16'
 description: Amazon Inspector is an automated vulnerability management service that continually scans AWS workloads for software vulnerabilities and unintended network exposure, providing detailed findings and prioritized remediation guidance.
 examples:
@@ -959,9 +1118,411 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-inspector.png
 json_schemas:
+- name: AssociateMemberRequest
+  property_count: 1
+  slug: amazon-inspector-associate-member-request
+- name: AssociateMemberResponse
+  property_count: 1
+  slug: amazon-inspector-associate-member-response
+- name: BatchGetAccountStatusRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-account-status-request
+- name: BatchGetAccountStatusResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-account-status-response
+- name: BatchGetCodeSnippetRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-code-snippet-request
+- name: BatchGetCodeSnippetResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-code-snippet-response
+- name: BatchGetFreeTrialInfoRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-free-trial-info-request
+- name: BatchGetFreeTrialInfoResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-free-trial-info-response
+- name: BatchGetMemberEc2DeepInspectionStatusRequest
+  property_count: 1
+  slug: amazon-inspector-batch-get-member-ec2-deep-inspection-status-request
+- name: BatchGetMemberEc2DeepInspectionStatusResponse
+  property_count: 2
+  slug: amazon-inspector-batch-get-member-ec2-deep-inspection-status-response
+- name: BatchUpdateMemberEc2DeepInspectionStatusRequest
+  property_count: 1
+  slug: amazon-inspector-batch-update-member-ec2-deep-inspection-status-request
+- name: BatchUpdateMemberEc2DeepInspectionStatusResponse
+  property_count: 2
+  slug: amazon-inspector-batch-update-member-ec2-deep-inspection-status-response
+- name: CancelSbomExportRequest
+  property_count: 1
+  slug: amazon-inspector-cancel-sbom-export-request
+- name: CancelSbomExportResponse
+  property_count: 1
+  slug: amazon-inspector-cancel-sbom-export-response
+- name: CreateAssessmentTargetRequest
+  property_count: 2
+  slug: amazon-inspector-create-assessment-target-request
+- name: CreateAssessmentTemplateRequest
+  property_count: 5
+  slug: amazon-inspector-create-assessment-template-request
+- name: CreateAssessmentTemplateResponse
+  property_count: 1
+  slug: amazon-inspector-create-assessment-template-response
+- name: CreateCisScanConfigurationRequest
+  property_count: 5
+  slug: amazon-inspector-create-cis-scan-configuration-request
+- name: CreateConnectorRequest
+  property_count: 6
+  slug: amazon-inspector-create-connector-request
+- name: CreateConnectorResponse
+  property_count: 1
+  slug: amazon-inspector-create-connector-response
+- name: CreateFilterRequest
+  property_count: 6
+  slug: amazon-inspector-create-filter-request
+- name: CreateFilterResponse
+  property_count: 1
+  slug: amazon-inspector-create-filter-response
+- name: CreateFindingsReportRequest
+  property_count: 3
+  slug: amazon-inspector-create-findings-report-request
+- name: CreateSbomExportRequest
+  property_count: 3
+  slug: amazon-inspector-create-sbom-export-request
+- name: CreateSbomExportResponse
+  property_count: 1
+  slug: amazon-inspector-create-sbom-export-response
+- name: DeleteAssessmentTemplateRequest
+  property_count: 1
+  slug: amazon-inspector-delete-assessment-template-request
+- name: DeleteConnectorRequest
+  property_count: 1
+  slug: amazon-inspector-delete-connector-request
+- name: DeleteFilterResponse
+  property_count: 1
+  slug: amazon-inspector-delete-filter-response
+- name: DescribeAssessmentRunsRequest
+  property_count: 1
+  slug: amazon-inspector-describe-assessment-runs-request
+- name: DescribeAssessmentRunsResponse
+  property_count: 2
+  slug: amazon-inspector-describe-assessment-runs-response
+- name: DescribeAssessmentTargetsRequest
+  property_count: 1
+  slug: amazon-inspector-describe-assessment-targets-request
+- name: DescribeAssessmentTargetsResponse
+  property_count: 2
+  slug: amazon-inspector-describe-assessment-targets-response
+- name: DescribeAssessmentTemplatesResponse
+  property_count: 2
+  slug: amazon-inspector-describe-assessment-templates-response
+- name: DescribeOrganizationConfigurationRequest
+  property_count: 0
+  slug: amazon-inspector-describe-organization-configuration-request
+- name: DescribeOrganizationConfigurationResponse
+  property_count: 2
+  slug: amazon-inspector-describe-organization-configuration-response
+- name: DisableDelegatedAdminAccountRequest
+  property_count: 1
+  slug: amazon-inspector-disable-delegated-admin-account-request
+- name: DisableDelegatedAdminAccountResponse
+  property_count: 1
+  slug: amazon-inspector-disable-delegated-admin-account-response
+- name: DisableRequest
+  property_count: 2
+  slug: amazon-inspector-disable-request
+- name: DisableResponse
+  property_count: 2
+  slug: amazon-inspector-disable-response
+- name: DisassociateMemberResponse
+  property_count: 1
+  slug: amazon-inspector-disassociate-member-response
+- name: EnableDelegatedAdminAccountRequest
+  property_count: 2
+  slug: amazon-inspector-enable-delegated-admin-account-request
+- name: EnableDelegatedAdminAccountResponse
+  property_count: 1
+  slug: amazon-inspector-enable-delegated-admin-account-response
+- name: EnableRequest
+  property_count: 3
+  slug: amazon-inspector-enable-request
+- name: EnableResponse
+  property_count: 2
+  slug: amazon-inspector-enable-response
+- name: GetCisScanResultDetailsRequest
+  property_count: 8
+  slug: amazon-inspector-get-cis-scan-result-details-request
+- name: GetCodeSecurityIntegrationResponse
+  property_count: 9
+  slug: amazon-inspector-get-code-security-integration-response
+- name: GetCodeSecurityScanConfigurationResponse
+  property_count: 8
+  slug: amazon-inspector-get-code-security-scan-configuration-response
+- name: GetCodeSecurityScanResponse
+  property_count: 8
+  slug: amazon-inspector-get-code-security-scan-response
+- name: GetConfigurationRequest
+  property_count: 1
+  slug: amazon-inspector-get-configuration-request
+- name: GetConfigurationResponse
+  property_count: 3
+  slug: amazon-inspector-get-configuration-response
+- name: GetEc2DeepInspectionConfigurationRequest
+  property_count: 0
+  slug: amazon-inspector-get-ec2-deep-inspection-configuration-request
+- name: GetEc2DeepInspectionConfigurationResponse
+  property_count: 4
+  slug: amazon-inspector-get-ec2-deep-inspection-configuration-response
+- name: GetEncryptionKeyRequest
+  property_count: 2
+  slug: amazon-inspector-get-encryption-key-request
+- name: GetEncryptionKeyResponse
+  property_count: 1
+  slug: amazon-inspector-get-encryption-key-response
+- name: GetExclusionsPreviewRequest
+  property_count: 5
+  slug: amazon-inspector-get-exclusions-preview-request
+- name: GetExclusionsPreviewResponse
+  property_count: 3
+  slug: amazon-inspector-get-exclusions-preview-response
+- name: GetFindingsReportStatusResponse
+  property_count: 6
+  slug: amazon-inspector-get-findings-report-status-response
+- name: GetMemberRequest
+  property_count: 1
+  slug: amazon-inspector-get-member-request
+- name: GetOnDemandScanStatusRequest
+  property_count: 3
+  slug: amazon-inspector-get-on-demand-scan-status-request
+- name: GetOnDemandScanStatusResponse
+  property_count: 7
+  slug: amazon-inspector-get-on-demand-scan-status-response
+- name: GetSbomExportRequest
+  property_count: 1
+  slug: amazon-inspector-get-sbom-export-request
+- name: GetSbomExportResponse
+  property_count: 7
+  slug: amazon-inspector-get-sbom-export-response
+- name: InspectorListFindingsRequest
+  property_count: 4
+  slug: amazon-inspector-inspector-list-findings-request
+- name: InspectorListFindingsResponse
+  property_count: 2
+  slug: amazon-inspector-inspector-list-findings-response
+- name: InspectorListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-inspector-inspector-list-tags-for-resource-request
+- name: InspectorListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-inspector-inspector-list-tags-for-resource-response
+- name: ListAccountPermissionsRequest
+  property_count: 3
+  slug: amazon-inspector-list-account-permissions-request
+- name: ListAccountPermissionsResponse
+  property_count: 2
+  slug: amazon-inspector-list-account-permissions-response
+- name: ListAssessmentRunAgentsRequest
+  property_count: 4
+  slug: amazon-inspector-list-assessment-run-agents-request
+- name: ListAssessmentRunsRequest
+  property_count: 4
+  slug: amazon-inspector-list-assessment-runs-request
+- name: ListAssessmentRunsResponse
+  property_count: 2
+  slug: amazon-inspector-list-assessment-runs-response
+- name: ListAssessmentTargetsRequest
+  property_count: 3
+  slug: amazon-inspector-list-assessment-targets-request
+- name: ListAssessmentTargetsResponse
+  property_count: 2
+  slug: amazon-inspector-list-assessment-targets-response
+- name: ListAssessmentTemplatesRequest
+  property_count: 4
+  slug: amazon-inspector-list-assessment-templates-request
+- name: ListAssessmentTemplatesResponse
+  property_count: 2
+  slug: amazon-inspector-list-assessment-templates-response
+- name: ListCisScanConfigurationsRequest
+  property_count: 5
+  slug: amazon-inspector-list-cis-scan-configurations-request
+- name: ListCisScanResultsAggregatedByChecksRequest
+  property_count: 6
+  slug: amazon-inspector-list-cis-scan-results-aggregated-by-checks-request
+- name: ListCisScanResultsAggregatedByTargetResourceRequest
+  property_count: 6
+  slug: amazon-inspector-list-cis-scan-results-aggregated-by-target-resource-request
+- name: ListCisScansRequest
+  property_count: 6
+  slug: amazon-inspector-list-cis-scans-request
+- name: ListCodeSecurityScanConfigurationAssociationsRequest
+  property_count: 3
+  slug: amazon-inspector-list-code-security-scan-configuration-associations-request
+- name: ListConnectorsRequest
+  property_count: 3
+  slug: amazon-inspector-list-connectors-request
+- name: ListConnectorsResponse
+  property_count: 2
+  slug: amazon-inspector-list-connectors-response
+- name: ListCoverageRequest
+  property_count: 3
+  slug: amazon-inspector-list-coverage-request
+- name: ListCoverageResponse
+  property_count: 2
+  slug: amazon-inspector-list-coverage-response
+- name: ListCoverageStatisticsRequest
+  property_count: 3
+  slug: amazon-inspector-list-coverage-statistics-request
+- name: ListCoverageStatisticsResponse
+  property_count: 3
+  slug: amazon-inspector-list-coverage-statistics-response
+- name: ListDelegatedAdminAccountsRequest
+  property_count: 2
+  slug: amazon-inspector-list-delegated-admin-accounts-request
+- name: ListDelegatedAdminAccountsResponse
+  property_count: 2
+  slug: amazon-inspector-list-delegated-admin-accounts-response
+- name: ListEventSubscriptionsRequest
+  property_count: 3
+  slug: amazon-inspector-list-event-subscriptions-request
+- name: ListExclusionsRequest
+  property_count: 3
+  slug: amazon-inspector-list-exclusions-request
+- name: ListFiltersRequest
+  property_count: 4
+  slug: amazon-inspector-list-filters-request
+- name: ListFiltersResponse
+  property_count: 2
+  slug: amazon-inspector-list-filters-response
+- name: ListFindingAggregationsRequest
+  property_count: 5
+  slug: amazon-inspector-list-finding-aggregations-request
+- name: ListFindingAggregationsResponse
+  property_count: 3
+  slug: amazon-inspector-list-finding-aggregations-response
+- name: ListFindingsRequest
+  property_count: 4
+  slug: amazon-inspector-list-findings-request
+- name: ListFindingsResponse
+  property_count: 2
+  slug: amazon-inspector-list-findings-response
+- name: ListMembersRequest
+  property_count: 3
+  slug: amazon-inspector-list-members-request
+- name: ListMembersResponse
+  property_count: 2
+  slug: amazon-inspector-list-members-response
+- name: ListOnDemandScansRequest
+  property_count: 4
+  slug: amazon-inspector-list-on-demand-scans-request
+- name: ListOnDemandScansResponse
+  property_count: 2
+  slug: amazon-inspector-list-on-demand-scans-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-inspector-list-tags-for-resource-request
+- name: ListUsageTotalsRequest
+  property_count: 3
+  slug: amazon-inspector-list-usage-totals-request
+- name: ListUsageTotalsResponse
+  property_count: 2
+  slug: amazon-inspector-list-usage-totals-response
+- name: PreviewAgentsRequest
+  property_count: 3
+  slug: amazon-inspector-preview-agents-request
+- name: ResetEncryptionKeyRequest
+  property_count: 2
+  slug: amazon-inspector-reset-encryption-key-request
+- name: ResetEncryptionKeyResponse
+  property_count: 0
+  slug: amazon-inspector-reset-encryption-key-response
 - name: Amazon Inspector Finding Definition
   property_count: 15
   slug: amazon-inspector
+- name: SearchVulnerabilitiesRequest
+  property_count: 2
+  slug: amazon-inspector-search-vulnerabilities-request
+- name: SearchVulnerabilitiesResponse
+  property_count: 2
+  slug: amazon-inspector-search-vulnerabilities-response
+- name: SendCisSessionHealthRequest
+  property_count: 2
+  slug: amazon-inspector-send-cis-session-health-request
+- name: SendCisSessionHealthResponse
+  property_count: 0
+  slug: amazon-inspector-send-cis-session-health-response
+- name: SendCisSessionTelemetryRequest
+  property_count: 3
+  slug: amazon-inspector-send-cis-session-telemetry-request
+- name: SendCisSessionTelemetryResponse
+  property_count: 0
+  slug: amazon-inspector-send-cis-session-telemetry-response
+- name: SetTagsForResourceRequest
+  property_count: 2
+  slug: amazon-inspector-set-tags-for-resource-request
+- name: StartAssessmentRunRequest
+  property_count: 2
+  slug: amazon-inspector-start-assessment-run-request
+- name: StartCisSessionRequest
+  property_count: 2
+  slug: amazon-inspector-start-cis-session-request
+- name: StartOnDemandScanRequest
+  property_count: 3
+  slug: amazon-inspector-start-on-demand-scan-request
+- name: StartOnDemandScanResponse
+  property_count: 1
+  slug: amazon-inspector-start-on-demand-scan-response
+- name: StopAssessmentRunRequest
+  property_count: 2
+  slug: amazon-inspector-stop-assessment-run-request
+- name: StopCisSessionRequest
+  property_count: 3
+  slug: amazon-inspector-stop-cis-session-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-inspector-tag-resource-request
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-inspector-untag-resource-request
+- name: UpdateAssessmentTargetRequest
+  property_count: 3
+  slug: amazon-inspector-update-assessment-target-request
+- name: UpdateConfigurationRequest
+  property_count: 5
+  slug: amazon-inspector-update-configuration-request
+- name: UpdateConfigurationResponse
+  property_count: 0
+  slug: amazon-inspector-update-configuration-response
+- name: UpdateConnectorRequest
+  property_count: 3
+  slug: amazon-inspector-update-connector-request
+- name: UpdateEc2DeepInspectionConfigurationRequest
+  property_count: 2
+  slug: amazon-inspector-update-ec2-deep-inspection-configuration-request
+- name: UpdateEc2DeepInspectionConfigurationResponse
+  property_count: 4
+  slug: amazon-inspector-update-ec2-deep-inspection-configuration-response
+- name: UpdateEncryptionKeyRequest
+  property_count: 3
+  slug: amazon-inspector-update-encryption-key-request
+- name: UpdateEncryptionKeyResponse
+  property_count: 0
+  slug: amazon-inspector-update-encryption-key-response
+- name: UpdateFilterRequest
+  property_count: 6
+  slug: amazon-inspector-update-filter-request
+- name: UpdateOrgEc2DeepInspectionConfigurationRequest
+  property_count: 1
+  slug: amazon-inspector-update-org-ec2-deep-inspection-configuration-request
+- name: UpdateOrgEc2DeepInspectionConfigurationResponse
+  property_count: 0
+  slug: amazon-inspector-update-org-ec2-deep-inspection-configuration-response
+- name: UpdateOrganizationConfigurationRequest
+  property_count: 1
+  slug: amazon-inspector-update-organization-configuration-request
+- name: UpdateOrganizationConfigurationResponse
+  property_count: 1
+  slug: amazon-inspector-update-organization-configuration-response
 - name: AccountAggregationResponse
   property_count: 2
   slug: inspector-account-aggregation-response
@@ -2176,13 +2737,13 @@ modified: '2026-05-19'
 name: Amazon Inspector
 nav: Providers
 network: true
-overview: 'Amazon Inspector publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accountpermissions API, Codesnippet API, Configuration API, and 19 more. Tagged areas include Amazon Web Services, Compliance, Container Security, EC2, and Lambda.
+overview: 'Amazon Inspector is listed with 31 APIs on the [APIs.io](https://apis.io/) network, including Accountpermissions API, Codesnippet API, Configuration API, and 28 more. Tagged areas include Amazon Web Services, Compliance, Container Security, EC2, and Lambda.
 
 
-  The Amazon Inspector catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Inspector catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Amazon Inspector''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon Inspector''s developer surface includes getting-started guide, authentication, developer portal, documentation, support, engineering blog, developer console, and 41 more developer resources.'
 plans:
 - name: Amazon Inspector Plans Pricing
   plan_count: 11
@@ -2190,7 +2751,7 @@ plans:
 - name: Amazon Inspector Price Estimates
   plan_count: 0
   slug: amazon-inspector-price-estimates
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: Amazon Inspector Rate Limits
@@ -2208,6 +2769,18 @@ rules:
     warn: 4
   slug: amazon-inspector-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Amazon Inspector API Rules
+  rule_count: 65
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 2
+    warn: 4
+  slug: amazon-inspector-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2220,39 +2793,58 @@ rules:
     warn: 10
   slug: amazon-inspector-spectral-rules
 score:
-  band: strong
-  composite: 61.3
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.28
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 40
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 62.2
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 61.3
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 81.9
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 42.9
+  previous_composite: 72.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 22
+      marker_coverage: 93.9
+      total: 33
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

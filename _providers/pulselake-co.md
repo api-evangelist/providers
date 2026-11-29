@@ -11,6 +11,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: PulseLake provides an AI‑native operating system for market research and insights.
@@ -47,11 +52,11 @@ apis:
   slug: pulselake-co-api
 artifact_total: 6
 common:
-- group: auth
-  href: https://artifacts.apis.io/pulselake-co/well-known/pulselake-co-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/pulselake-co/mcp/pulselake-co-hosted-mcp.yml
   title: ''
-  type: SecurityTxt
-  url: well-known/pulselake-co-www-security.txt
+  type: X-MCPManifest
+  url: mcp/pulselake-co-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/pulselake-co/rules/pulselake-co-rules.yml
   title: ''
@@ -126,6 +131,31 @@ common:
   title: ''
   type: Support
   url: https://www.pulselake.co/contact
+- group: commercial
+  href: https://artifacts.apis.io/pulselake-co/terms/pulselake-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pulselake-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pulselake-co/privacy/pulselake-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pulselake-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pulselake-co/eligibility/pulselake-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pulselake-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pulselake-co/ai-preferences/pulselake-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pulselake-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pulselake-co/data-license/pulselake-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pulselake-co-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Public documentation exists but no machine-readable OpenAPI/AsyncAPI/GraphQL spec is published.
@@ -157,8 +187,8 @@ overview: 'pulselake-co is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The pulselake-co catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pulselake-co''s developer surface includes getting-started guide, engineering blog, support, and 14 more developer resources.'
-random_paper: 21
+  pulselake-co''s developer surface includes getting-started guide, engineering blog, support, and 19 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 67
@@ -174,29 +204,40 @@ rules:
   slug: pulselake-co-rules
 score:
   band: emerging
-  composite: 18.4
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 24.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.42
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 48.2
     catalog_earned_first_party: 0.0
     catalog_gap: 66.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 16.4
-    developer_ergonomics: 9.5
-    discoverability: 64.3
-    operational_transparency: 10.5
+    contract_quality: 18.4
+    developer_ergonomics: 19.0
+    discoverability: 66.7
+    operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 23.0
+  previous_composite: 24.4
   provenance:
     conformance: derived
     contracts:
@@ -204,23 +245,24 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/pulselake-co/pulselake-co-2026-11-03T141711.png
 security:
 - kind: domain-security
-  name: Pulselake Co Domain Security
+  name: pulselake-co Domain Security
   slug: pulselake-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pulselake-co

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 22.0
+  scored_at: '2026-11-28'
 api_count: 23
 apis:
 - description: Public API providing workforce management data such as audits, budgets, and authentication.
@@ -156,7 +160,7 @@ apis:
   description: The WebhooksConsumer API from Rotageek — 1 operation(s) for webhooksconsumer.
   name: Rotageek Webhooks Consumer API
   slug: rotageek-webhooksconsumer-api
-artifact_total: 32
+artifact_total: 71
 asyncapis:
 - description: ''
   name: Rotageek Webhooks
@@ -269,6 +273,11 @@ common:
   title: ''
   type: Support
   url: https://www.rotageek.com/support
+- group: other
+  href: https://artifacts.apis.io/rotageek/privacy/rotageek-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rotageek-privacy-policy.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -288,12 +297,129 @@ json_schemas:
 - name: GetApiV1ScheduleUsersUseridResponse
   property_count: 29
   slug: rotageek-get-api-v1-schedule-users-userid-response
+- name: Microsoft.AspNetCore.JsonPatch.Operations.Operation
+  property_count: 5
+  slug: rotageek-microsoft-asp-net-core-json-patch-operations-operation
 - name: PostApiV1AuthRequest
   property_count: 4
   slug: rotageek-post-api-v1-auth-request
 - name: PostApiV1AuthResponse
   property_count: 4
   slug: rotageek-post-api-v1-auth-response
+- name: RotaGeek.BL.Leave.CaffeNero.Dto.CaffeNeroDataSet1Response
+  property_count: 8
+  slug: rotageek-rota-geek-bl-leave-caffe-nero-dto-caffe-nero-data-set1-response
+- name: RotaGeek.BL.Leave.CaffeNero.Dto.CaffeNeroDataSet2Response
+  property_count: 21
+  slug: rotageek-rota-geek-bl-leave-caffe-nero-dto-caffe-nero-data-set2-response
+- name: RotaGeek.BL.Models.LeaveTypeResponseModel
+  property_count: 8
+  slug: rotageek-rota-geek-bl-models-leave-type-response-model
+- name: RotaGeek.BL.Models.UserConfigurableFieldDto
+  property_count: 2
+  slug: rotageek-rota-geek-bl-models-user-configurable-field-dto
+- name: Rotageek.AspNetCore.PublicApi.Models.AddUsersModel
+  property_count: 1
+  slug: rotageek-rotageek-asp-net-core-public-api-models-add-users-model
+- name: Rotageek.AspNetCore.PublicApi.Models.AdjustedDemandResultModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-adjusted-demand-result-model
+- name: Rotageek.AspNetCore.PublicApi.Models.AssignGapModel
+  property_count: 4
+  slug: rotageek-rotageek-asp-net-core-public-api-models-assign-gap-model
+- name: Rotageek.AspNetCore.PublicApi.Models.AvailabilityModel
+  property_count: 3
+  slug: rotageek-rotageek-asp-net-core-public-api-models-availability-model
+- name: Rotageek.AspNetCore.PublicApi.Models.BudgetModel
+  property_count: 4
+  slug: rotageek-rotageek-asp-net-core-public-api-models-budget-model
+- name: Rotageek.AspNetCore.PublicApi.Models.CreateLeaveRequestModel
+  property_count: 10
+  slug: rotageek-rotageek-asp-net-core-public-api-models-create-leave-request-model
+- name: Rotageek.AspNetCore.PublicApi.Models.CreateLocationModel
+  property_count: 10
+  slug: rotageek-rotageek-asp-net-core-public-api-models-create-location-model
+- name: Rotageek.AspNetCore.PublicApi.Models.CreatePositionModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-create-position-model
+- name: Rotageek.AspNetCore.PublicApi.Models.DayDemandModel
+  property_count: 3
+  slug: rotageek-rotageek-asp-net-core-public-api-models-day-demand-model
+- name: Rotageek.AspNetCore.PublicApi.Models.EmployeeTypeResponseModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-employee-type-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.LeaveRequestResponseModel
+  property_count: 15
+  slug: rotageek-rotageek-asp-net-core-public-api-models-leave-request-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.BudgetModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-budget-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.GapRecordResponseModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-gap-record-response-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.LeaveRequestResponseModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-leave-request-response-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.LocationItemListModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-location-item-list-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.SalesTotalModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-sales-total-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.UserIdResponseModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-user-id-response-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.ListWrapperModel_1__Rotageek.AspNetCore.PublicApi.Models.v1.AuditLogResponseModel__Rotageek.AspNetCore.PublicApi__Version_2026.10.9.7962__Culture_neutral__PublicKeyToken_null
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-list-wrapper-model-1-rotageek-asp-net-core-public-api-models-v1-audit-log-response-model-rotageek-asp-net-core-public-api-version-2026-10-9-7962-culture-neutral-public-key-token-null
+- name: Rotageek.AspNetCore.PublicApi.Models.LocationResponseModel
+  property_count: 10
+  slug: rotageek-rotageek-asp-net-core-public-api-models-location-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.NewTimeSheetModel
+  property_count: 1
+  slug: rotageek-rotageek-asp-net-core-public-api-models-new-time-sheet-model
+- name: Rotageek.AspNetCore.PublicApi.Models.PositionResponseModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-position-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.SalesTotalModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-sales-total-model
+- name: Rotageek.AspNetCore.PublicApi.Models.TaskListingModel
+  property_count: 7
+  slug: rotageek-rotageek-asp-net-core-public-api-models-task-listing-model
+- name: Rotageek.AspNetCore.PublicApi.Models.TaskModel
+  property_count: 9
+  slug: rotageek-rotageek-asp-net-core-public-api-models-task-model
+- name: Rotageek.AspNetCore.PublicApi.Models.TimeSheetResponseModel
+  property_count: 6
+  slug: rotageek-rotageek-asp-net-core-public-api-models-time-sheet-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.UnassignGapModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-unassign-gap-model
+- name: Rotageek.AspNetCore.PublicApi.Models.UserClassificationRequestModel
+  property_count: 3
+  slug: rotageek-rotageek-asp-net-core-public-api-models-user-classification-request-model
+- name: Rotageek.AspNetCore.PublicApi.Models.UserClassificationResponseModel
+  property_count: 3
+  slug: rotageek-rotageek-asp-net-core-public-api-models-user-classification-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.UserEmployeeTypeRequestModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-user-employee-type-request-model
+- name: Rotageek.AspNetCore.PublicApi.Models.v1.ContractTypeResponseModel
+  property_count: 2
+  slug: rotageek-rotageek-asp-net-core-public-api-models-v1-contract-type-response-model
+- name: Rotageek.AspNetCore.PublicApi.Models.v1.UserListItemModel
+  property_count: 9
+  slug: rotageek-rotageek-asp-net-core-public-api-models-v1-user-list-item-model
+- name: Rotageek.AspNetCore.PublicApi.Models.v1.VisaTypes.CreateVisaTypeModel
+  property_count: 4
+  slug: rotageek-rotageek-asp-net-core-public-api-models-v1-visa-types-create-visa-type-model
+- name: Rotageek.AspNetCore.PublicApi.Models.v1.VisaTypes.UpdateVisaTypeModel
+  property_count: 3
+  slug: rotageek-rotageek-asp-net-core-public-api-models-v1-visa-types-update-visa-type-model
+- name: Rotageek.AspNetCore.PublicApi.Models.v1.VisaTypes.VisaTypeResponseModel
+  property_count: 5
+  slug: rotageek-rotageek-asp-net-core-public-api-models-v1-visa-types-visa-type-response-model
 jsonld:
 - class_count: 4
   name: Rotageek Context
@@ -310,8 +436,8 @@ overview: 'Rotageek is listed with 23 APIs on the [APIs.io](https://apis.io/) ne
   The Rotageek catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Rotageek''s developer surface includes changelog, authentication, getting-started guide, engineering blog, support, and 18 more developer resources.'
-random_paper: 10
+  Rotageek''s developer surface includes changelog, authentication, getting-started guide, engineering blog, support, and 19 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -327,23 +453,40 @@ rules:
   slug: rotageek-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 41.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.09
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.8
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 22.0
-    contract_quality: 55.1
-    developer_ergonomics: 21.4
-    discoverability: 79.5
-    operational_transparency: 44.7
-  previous_composite: 46.2
+    contract_quality: 59.4
+    developer_ergonomics: 31.0
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 48.1
   provenance:
     conformance: derived
     contracts:
@@ -357,9 +500,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

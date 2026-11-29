@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.8
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -265,6 +269,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/litescrape
+- group: commercial
+  href: https://artifacts.apis.io/litescrape/terms/litescrape-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/litescrape-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/litescrape/privacy/litescrape-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/litescrape-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/litescrape/deprecation/litescrape-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/litescrape-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/litescrape/eligibility/litescrape-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/litescrape-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/litescrape/ai-preferences/litescrape-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/litescrape-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/litescrape/data-license/litescrape-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/litescrape-data-license.yml
 created: '2026-10-07'
 description: Litescrape is a search-results and web-data API from Litescrape LLC (Sheridan, Wyoming) that returns structured JSON from Google Search, Google AI Overview and AI Mode, Google Maps and reviews, Google Shopping, Bing, DuckDuckGo, Apple Maps, Yelp, Tripadvisor, Google Play and the Apple App Store, plus a browser-rendered Fetch and Screenshot API, billed at a flat $0.15 per 1,000 requests on prepaid credits with no subscription. It ships Python and TypeScript SDKs, an n8n node, a hosted MCP server at mcp.litescrape.com with a free keyless allowance, and a ZeroClick agent storefront at agents.litescrape.com that publishes its OpenAPI.
 finops:
@@ -290,13 +324,13 @@ modified: '2026-10-07'
 name: Litescrape
 nav: Providers
 network: true
-overview: 'Litescrape publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apple API, Bing API, Duckduckgo API, and 5 more. Tagged areas include Company, SERP, Web Scraping, Search, and Google Maps.
+overview: 'Litescrape publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Apple API, Bing API, Duckduckgo API, and 5 more. Tagged areas include Company, SERP, Web Scraping, Search, and Google Maps.
 
 
   The Litescrape catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Litescrape''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, pricing, and 31 more developer resources.'
+  Litescrape''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, pricing, and 37 more developer resources.'
 plans:
 - name: Litescrape Plans Pricing
   plan_count: 1
@@ -304,7 +338,7 @@ plans:
 - name: Litescrape Price Estimates
   plan_count: 0
   slug: litescrape-price-estimates
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Litescrape Rate Limits
@@ -323,31 +357,48 @@ rules:
     warn: 3
   slug: litescrape-rules
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.94
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 63.8
     catalog_earned_first_party: 16.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 56.8
-    developer_ergonomics: 33.9
+    contract_quality: 58.4
+    developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 48.7
-  previous_composite: 52.4
+    operational_transparency: 59.5
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 7
     mcp: first-party
     skills: derived
@@ -356,10 +407,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/myfavorito-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/myfavorito/terms/myfavorito-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/myfavorito-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/myfavorito/privacy/myfavorito-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/myfavorito-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/myfavorito/eligibility/myfavorito-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/myfavorito-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/myfavorito/ai-preferences/myfavorito-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/myfavorito-ai-preferences.yml
 created: '2026-07-17'
 description: MyFavorito is a fan-empowered sports sponsorship platform that turns fan loyalty into revenue for sports clubs. Fans choose their favorite club, brands activate campaigns, and clubs earn money through a digital marketplace that connects sponsors, clubs, and supporters. The platform combines sponsorship, fan engagement, and CRM tooling for grassroots clubs, top clubs, and brands. Backed by 500 Global and surfaced in the API Evangelist network as a company profile; no public developer API surface was found during enrichment (no api/developer/docs host, OpenAPI, well-known, or llms.txt), so this profile captures identity and domain-security posture only.
 image: https://myfavorito-public.s3.amazonaws.com/logo_images/2019/myfavorito-stadium.png
@@ -89,16 +113,27 @@ modified: '2026-07-20'
 name: MyFavorito
 nav: Providers
 network: true
-overview: 'MyFavorito is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Sponsorship, Fan Engagement, and SportsTech.
+overview: 'MyFavorito is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Sponsorship, Fan Engagement, and Sports Tech.
 
 
-  MyFavorito''s developer surface includes pricing, support, signup flow, engineering blog, and 6 more developer resources.'
-random_paper: 0
+  MyFavorito''s developer surface includes pricing, support, signup flow, engineering blog, and 10 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 15.0
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.93
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 15.0
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -129,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/myfavorito/myfavorito-2026-08-07T184520.png
 security:
 - kind: domain-security
-  name: Myfavorito Domain Security
+  name: MyFavorito Domain Security
   slug: myfavorito-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: myfavorito
@@ -138,7 +174,7 @@ tags:
 - Sports
 - Sponsorship
 - Fan Engagement
-- SportsTech
+- Sports Tech
 - CRM
 - Marketing
 - Software-as-a-Service

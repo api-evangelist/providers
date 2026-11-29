@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,18 +39,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 101
+- acting_count: 100
   human_in_the_loop: 0
   name: Hostfully Agentic Access
   operation_count: 176
   slug: hostfully-agentic-access
-  summary_line: 176 operations · 101 acting
-api_count: 2
+  summary_line: 176 operations · 100 acting
+api_count: 1
 apis:
 - description: Hostfully Property Management Platform REST API v3.x covering properties (single and multi-unit), leads (inquiries, booking requests, bookings, group bookings, holds, cancellations, rebooking), orders
   name: Hostfully REST API
@@ -310,8 +314,13 @@ apis:
   description: The Graph QL API from Hostfully — 1 operation(s) for graph ql.
   name: Hostfully Graph QL API
   slug: hostfully-graph-ql-api
-artifact_total: 87
+artifact_total: 147
 common:
+- group: other
+  href: https://artifacts.apis.io/hostfully/capabilities/hostfully-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/hostfully-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/hostfully/plans/hostfully-plans-pricing.yml
   title: ''
@@ -480,6 +489,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@Hostfully
+- group: commercial
+  href: https://artifacts.apis.io/hostfully/terms/hostfully-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hostfully-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hostfully/privacy/hostfully-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hostfully-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hostfully/eligibility/hostfully-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hostfully-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hostfully/data-license/hostfully-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hostfully-data-license.yml
 created: '2026-05-25'
 description: Hostfully is a San Francisco-based short-term rental (STR) property management platform serving vacation rental managers, property managers, and hospitality operators worldwide. The Hostfully Property Management Platform (PMP) provides a channel manager that syncs listings across 60+ booking channels including Airbnb, Vrbo, and Booking.com (where Hostfully holds preferred/elite partner status), a central calendar, unified inbox with InboxAI for guest communication, direct booking site builder, automation and task management, multi-unit and group-booking management, payment processing via Stripe/PayPal/VRP, owner portal, mobile apps for iOS and Android, and digital guidebooks. The platform manages 62,000+ properties for 40,000+ customers, processing 96,000+ bookings monthly. Hostfully exposes a developer-grade public REST API (v3.3) and a GraphQL API for partners and property managers, supporting OAuth 2.0 authorization-code, basic auth, and X-HOSTFULLY-APIKEY authentication,
   cursor-based pagination, webhooks for agency/booking/property/messaging/custom-data events, and a 10,000 calls/hour per-client rate limit. The API is offered as an add-on across the Growth, Pro, and Enterprise Property Management Software plans.
@@ -518,12 +547,192 @@ graphqls:
   slug: hostfully-graphql
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/hostfully.png
 json_schemas:
+- name: AgenciesApiV3ResponseWrapper
+  property_count: 2
+  slug: hostfully-agencies-api-v3-response-wrapper
+- name: AgencyApiV3ResponseWrapper
+  property_count: 1
+  slug: hostfully-agency-api-v3-response-wrapper
+- name: AgencyDbsResponseWrapper
+  property_count: 1
+  slug: hostfully-agency-dbs-response-wrapper
 - name: AmenityAddingApi3Dto
   property_count: 6
   slug: hostfully-amenity-adding-api3-dto
+- name: AvailableAmenitiesApiResponseWrapper
+  property_count: 2
+  slug: hostfully-available-amenities-api-response-wrapper
+- name: CustomAmenitiesApiResponseWrapper
+  property_count: 2
+  slug: hostfully-custom-amenities-api-response-wrapper
+- name: CustomAmenityAddingApi3Dto
+  property_count: 3
+  slug: hostfully-custom-amenity-adding-api3-dto
+- name: CustomAmenityApiResponseWrapper
+  property_count: 1
+  slug: hostfully-custom-amenity-api-response-wrapper
+- name: CustomDataAddingApi3Dto
+  property_count: 4
+  slug: hostfully-custom-data-adding-api3-dto
+- name: CustomDataApiResponseWrapperCustomDataApi3_1Dto
+  property_count: 1
+  slug: hostfully-custom-data-api-response-wrapper-custom-data-api3-1-dto
+- name: CustomDataApi3ResponseWrapperCustomDataApi3_1Dto
+  property_count: 2
+  slug: hostfully-custom-data-api3-response-wrapper-custom-data-api3-1-dto
+- name: CustomDataFieldAddingApi3Dto
+  property_count: 8
+  slug: hostfully-custom-data-field-adding-api3-dto
+- name: CustomDataFieldApiResponseWrapper
+  property_count: 1
+  slug: hostfully-custom-data-field-api-response-wrapper
+- name: CustomDataV32ResponseWrapper
+  property_count: 3
+  slug: hostfully-custom-data-v32-response-wrapper
+- name: DbsPropertyDtoWrapper
+  property_count: 1
+  slug: hostfully-dbs-property-dto-wrapper
+- name: EmployeeApiResponseWrapper
+  property_count: 1
+  slug: hostfully-employee-api-response-wrapper
+- name: EmployeeApi3UpdatingDto
+  property_count: 6
+  slug: hostfully-employee-api3-updating-dto
+- name: EmployeesApiResponseWrapper
+  property_count: 2
+  slug: hostfully-employees-api-response-wrapper
+- name: ExtraGuestsApiV3ResponseWrapper
+  property_count: 2
+  slug: hostfully-extra-guests-api-v3-response-wrapper
 - name: FeeSavingApi3_3Dto
   property_count: 18
   slug: hostfully-fee-saving-api3-3-dto
+- name: GuestsApi3ResponseWrapper
+  property_count: 2
+  slug: hostfully-guests-api3-response-wrapper
+- name: HotelApi3_1PaginatedListWrapper
+  property_count: 3
+  slug: hostfully-hotel-api3-1-paginated-list-wrapper
+- name: HotelApi3_1SingleResourceWrapper
+  property_count: 1
+  slug: hostfully-hotel-api3-1-single-resource-wrapper
+- name: HotelCreationRequestApi3_1Dto
+  property_count: 9
+  slug: hostfully-hotel-creation-request-api3-1-dto
+- name: HotelUpdateRequestApi3_1Dto
+  property_count: 8
+  slug: hostfully-hotel-update-request-api3-1-dto
+- name: ICalsApiResponseWrapper
+  property_count: 2
+  slug: hostfully-icals-api-response-wrapper
+- name: JobApiResponseWrapperJobApi3_1Dto
+  property_count: 1
+  slug: hostfully-job-api-response-wrapper-job-api3-1-dto
+- name: JobApi3_1AddingDto
+  property_count: 8
+  slug: hostfully-job-api3-1-adding-dto
+- name: JobApi3_1UpdatingDto
+  property_count: 5
+  slug: hostfully-job-api3-1-updating-dto
+- name: JobsApiResponseWrapperJobApi3_1Dto
+  property_count: 2
+  slug: hostfully-jobs-api-response-wrapper-job-api3-1-dto
+- name: LeadApiV3_1AlterationRequestDto
+  property_count: 11
+  slug: hostfully-lead-api-v3-1-alteration-request-dto
+- name: LeadApiV3_1CreationDto
+  property_count: 16
+  slug: hostfully-lead-api-v3-1-creation-dto
+- name: LeadApiV3GroupBookingCreationDto
+  property_count: 18
+  slug: hostfully-lead-api-v3-group-booking-creation-dto
+- name: LeadApiV3GroupBookingDto
+  property_count: 23
+  slug: hostfully-lead-api-v3-group-booking-dto
+- name: LeadApiV3PatchDto
+  property_count: 3
+  slug: hostfully-lead-api-v3-patch-dto
+- name: LeadApiV3RentalConditionsDto
+  property_count: 1
+  slug: hostfully-lead-api-v3-rental-conditions-dto
+- name: LeadApi3ListOfResourcesResponseLeadApiV3_1Dto
+  property_count: 3
+  slug: hostfully-lead-api3-list-of-resources-response-lead-api-v3-1-dto
+- name: LeadApi3ListOfResourcesResponseLeadApiV3GroupBookingDto
+  property_count: 3
+  slug: hostfully-lead-api3-list-of-resources-response-lead-api-v3-group-booking-dto
+- name: MessageCreationApi3_2Dto
+  property_count: 4
+  slug: hostfully-message-creation-api3-2-dto
+- name: MessagesApiListOfResourcesResponseWrapperMessagesApi3_2ResponseDto
+  property_count: 3
+  slug: hostfully-messages-api-list-of-resources-response-wrapper-messages-api3-2-response-dto
+- name: MessagesApiResponseWrapperMessagesApi3_2ResponseDto
+  property_count: 1
+  slug: hostfully-messages-api-response-wrapper-messages-api3-2-response-dto
+- name: OrderAdjustmentItemAddingApi3Dto
+  property_count: 4
+  slug: hostfully-order-adjustment-item-adding-api3-dto
+- name: OrderAdjustmentItemApi3ResponseWrapper
+  property_count: 1
+  slug: hostfully-order-adjustment-item-api3-response-wrapper
+- name: OrderAdjustmentsResponseWrapper
+  property_count: 2
+  slug: hostfully-order-adjustments-response-wrapper
+- name: OrdersApiResponseWrapper
+  property_count: 2
+  slug: hostfully-orders-api-response-wrapper
+- name: OwnerAdjustmentApiResponseWrapper
+  property_count: 1
+  slug: hostfully-owner-adjustment-api-response-wrapper
+- name: OwnerAdjustmentSavingApi3Dto
+  property_count: 10
+  slug: hostfully-owner-adjustment-saving-api3-dto
+- name: OwnerAdjustmentsApiResponseWrapper
+  property_count: 2
+  slug: hostfully-owner-adjustments-api-response-wrapper
+- name: OwnerApiResponseWrapper
+  property_count: 1
+  slug: hostfully-owner-api-response-wrapper
+- name: OwnerUpdatingApi3Dto
+  property_count: 14
+  slug: hostfully-owner-updating-api3-dto
+- name: OwnersApiResponseWrapper
+  property_count: 2
+  slug: hostfully-owners-api-response-wrapper
+- name: PhotoAddingApi3Dto
+  property_count: 7
+  slug: hostfully-photo-adding-api3-dto
+- name: PhotoApiResponseWrapper
+  property_count: 1
+  slug: hostfully-photo-api-response-wrapper
+- name: PhotoUpdatingApi3Dto
+  property_count: 4
+  slug: hostfully-photo-updating-api3-dto
+- name: PhotosApiResponseWrapper
+  property_count: 2
+  slug: hostfully-photos-api-response-wrapper
+- name: PinCodeAddingApi3_1Dto
+  property_count: 8
+  slug: hostfully-pin-code-adding-api3-1-dto
+- name: PinCodeApi3ResponseWrapperPinCodeApi3_1Dto
+  property_count: 1
+  slug: hostfully-pin-code-api3-response-wrapper-pin-code-api3-1-dto
+- name: PinCodesApi3ResponseWrapperPinCodeApi3_1Dto
+  property_count: 2
+  slug: hostfully-pin-codes-api3-response-wrapper-pin-code-api3-1-dto
+- name: PricingPeriodApiResponseWrapper
+  property_count: 1
+  slug: hostfully-pricing-period-api-response-wrapper
+- name: PricingPeriodModificationApi3Dto
+  property_count: 2
+  slug: hostfully-pricing-period-modification-api3-dto
+- name: PricingPeriodsApiResponseWrapper
+  property_count: 2
+  slug: hostfully-pricing-periods-api-response-wrapper
+- name: PricingPeriodsBulkUpdatesApi3Dto
+  property_count: 1
+  slug: hostfully-pricing-periods-bulk-updates-api3-dto
 - name: PropertiesCreationApi3Dto
   property_count: 37
   slug: hostfully-properties-creation-api3-dto
@@ -546,18 +755,18 @@ modified: '2026-05-25'
 name: Hostfully
 nav: Providers
 network: true
-overview: 'Hostfully publishes 53 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agencies API, Amenities API, Available Amenities API, and 50 more. Tagged areas include Short-Term Rental, Vacation Rentals, Property Management, PMS, and Hospitality.
+overview: 'Hostfully publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 53 APIs, including Agencies API, Amenities API, Available Amenities API, and 50 more. Tagged areas include Short-Term Rental, Vacation Rentals, Property Management, PMS, and Hospitality.
 
 
   The Hostfully catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hostfully''s developer surface includes authentication, documentation, pricing, engineering blog, YouTube channel, and 32 more developer resources.'
+  Hostfully''s developer surface includes authentication, documentation, pricing, engineering blog, YouTube channel, and 37 more developer resources.'
 plans:
 - name: Hostfully Plans Pricing
   plan_count: 3
   slug: hostfully-plans-pricing
-random_paper: 18
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -573,22 +782,39 @@ rules:
   slug: hostfully-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.87
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 67.2
+    contract_quality: 62.5
     developer_ergonomics: 38.1
-    discoverability: 65.2
-    operational_transparency: 21.1
+    discoverability: 76.8
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -596,14 +822,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 98.1
+      marker_coverage: 0.0
       total: 52
     mcp: derived
   regulatory:
@@ -612,8 +844,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -644,6 +876,7 @@ tags:
 - Guest Communication
 - Webhook
 - GraphQL
+- OAuth
 - Authentication
 website: https://www.hostfully.com
 ---

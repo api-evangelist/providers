@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: US Central Command (CENTCOM) does not offer a public developer API. Public information resources include press releases, news articles, official statements, and media content accessible through the of
@@ -74,7 +78,7 @@ description: US Central Command (CENTCOM) is a unified combatant command of the 
 finops:
 - has_sources: false
   method: generated
-  name: Us Central Command Finops
+  name: US Central Command Finops
   primary_unit: request
   service_category: API
   slug: us-central-command-finops
@@ -95,17 +99,28 @@ overview: 'US Central Command is listed with 1 API on the [APIs.io](https://apis
 
   The US Central Command catalog on APIs.io includes 1 JSON-LD context.'
 plans:
-- name: Us Central Command Plans Pricing
+- name: US Central Command Plans Pricing
   plan_count: 3
   slug: us-central-command-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Us Central Command Rate Limits
+  name: US Central Command Rate Limits
   slug: us-central-command-rate-limits
 score:
   band: emerging
-  composite: 11.7
+  composite: 11.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 12.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.02
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -115,26 +130,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 9.5
-    discoverability: 49.1
-    operational_transparency: 7.9
+    discoverability: 50.0
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.7
+  previous_composite: 11.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,7 +159,7 @@ score:
 screenshot: https://apis.io/screenshots/us-central-command/us-central-command-2026-06-20T200558.png
 security:
 - kind: domain-security
-  name: Us Central Command Domain Security
+  name: US Central Command Domain Security
   slug: us-central-command-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: us-central-command

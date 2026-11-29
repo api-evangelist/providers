@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API generated from the GraphQL schema
@@ -137,18 +141,29 @@ modified: '2026-11-05'
 name: Decision Log
 nav: Providers
 network: true
-overview: 'Decision Log is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include DecisionLog, Artificial Intelligence, Knowledge Management, Audit Trail, and Collaboration.
+overview: 'Decision Log is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Decision Log, Artificial Intelligence, Knowledge Management, Audit Trail, and Collaboration.
 
 
   Decision Log''s developer surface includes CLI, sandbox, documentation, getting-started guide, pricing, signup flow, and 11 more developer resources.'
 plans:
-- name: Decisionlog Ai Plans Pricing
+- name: Decision Log Plans Pricing
   plan_count: 2
   slug: decisionlog-ai-plans-pricing
-random_paper: 23
+random_paper: 11
 score:
   band: emerging
-  composite: 23.6
+  composite: 22.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    base: 23.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.44
   coverage:
     artifact_dirs: 14
     catalog_earned: 46.3
@@ -156,13 +171,15 @@ score:
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 36.2
     contract_governance: 8.3
     contract_quality: 0.0
     developer_ergonomics: 35.7
-    discoverability: 65.0
+    discoverability: 78.3
     operational_transparency: 0.0
+  previous_composite: 22.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -171,21 +188,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Decisionlog Ai Domain Security
+  name: Decision Log Domain Security
   slug: decisionlog-ai-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: decisionlog-ai
 tags:
-- DecisionLog
+- Decision Log
 - Artificial Intelligence
 - Knowledge Management
 - Audit Trail

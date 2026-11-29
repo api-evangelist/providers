@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 21
+- acting_count: 19
   human_in_the_loop: 0
-  name: Billdesk Agentic Access
+  name: BillDesk Agentic Access
   operation_count: 31
   slug: billdesk-agentic-access
-  summary_line: 31 operations · 21 acting
+  summary_line: 31 operations · 19 acting
 api_count: 14
 apis:
 - description: Pre-built hosted checkout solution for one-time and recurring online payments. Merchants redirect customers to BillDesk-hosted pages, minimizing PCI DSS scope.
@@ -61,64 +65,186 @@ apis:
   baseurl_source: declared
   description: The Authentication API from BillDesk — 3 operation(s) for authentication.
   name: BillDesk Authentication API
+  phrasing_intents:
+  - id: createAuthentication
+    intent: Start a 3D Secure authentication for a payment
+    question: How do I begin a 3D Secure authentication request for a card payment?
+  - id: retrieveAuthentication
+    intent: Get a 3D Secure authentication
+    question: What are the details of a 3D Secure authentication I started?
+  - id: validateAuthentication
+    intent: Validate a 3D Secure authentication
+    question: How do I validate the 3D Secure result a customer returned?
+  phrasing_ops: 3
   slug: billdesk-authentication-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Card Account API from BillDesk — 4 operation(s) for card account.
   name: BillDesk Card Account API
+  phrasing_intents:
+  - id: createCardAccount
+    intent: Tokenize a card for a customer
+    question: How do I tokenize a card so I can charge a customer later?
+  - id: deleteCardAccount
+    intent: Delete a saved card account
+    question: How do I remove a stored card from a customer's account?
+  - id: listCardAccount
+    intent: List a customer's stored cards
+    question: Which cards are stored for a customer?
+  - id: retrieveCardAccount
+    intent: Get a stored card token
+    question: How do I look up one stored card token?
+  phrasing_ops: 4
   slug: billdesk-card-account-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Guest Checkout (AltID) API from BillDesk — 1 operation(s) for guest checkout (altid).
   name: BillDesk Guest Checkout (AltID) API
+  phrasing_intents:
+  - id: retrievealtid
+    intent: Fetch a guest checkout AltID
+    question: How do I get the AltID for a guest checkout transaction?
+  phrasing_ops: 1
   slug: billdesk-guest-checkout-altid-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Invoice API from BillDesk — 2 operation(s) for invoice.
   name: BillDesk Invoice API
+  phrasing_intents:
+  - id: createInvoice
+    intent: Create a subscription invoice
+    question: How do I create an invoice for a recurring subscription?
+  - id: retriveInvoice
+    intent: Retrieve a subscription invoice
+    question: Can I fetch a subscription invoice by its number?
+  phrasing_ops: 2
   slug: billdesk-invoice-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Mandate API from BillDesk — 6 operation(s) for mandate.
   name: BillDesk Mandate API
+  phrasing_intents:
+  - id: createMandate
+    intent: Create a recurring mandate
+    question: How do I set up a recurring subscription using a card or UPI mandate?
+  - id: deleteMandate
+    intent: Delete a mandate
+    question: How do I cancel a customer's recurring mandate?
+  - id: retrieveMandate
+    intent: Get a mandate's details
+    question: What are the details of a specific mandate?
+  - id: listMandates
+    intent: List a customer's mandates
+    question: Which mandates have been created for a customer?
+  - id: modifyMandate
+    intent: Modify a mandate
+    question: How do I change the amount or end date of an existing mandate?
+  - id: updateMandate
+    intent: Re-authorize a card mandate
+    question: How do I re-authorize a card mandate before a recurring charge?
+  phrasing_ops: 6
   slug: billdesk-mandate-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Order API from BillDesk — 3 operation(s) for order.
   name: BillDesk Order API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create a payment order
+    question: How do I start a payment for a customer with a payment order?
+  - id: createMandateToken
+    intent: Create a mandate for a subscription
+    question: How do I collect a customer's mandate for a recurring subscription?
+  - id: modify-mandate-token
+    intent: Modify or delete a mandate
+    question: How do I change the amount or end date of an existing mandate?
+  phrasing_ops: 3
   slug: billdesk-order-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Payment Links API from BillDesk — 4 operation(s) for payment links.
   name: BillDesk Payment Links API
+  phrasing_intents:
+  - id: create-link
+    intent: Create a payment link
+    question: How do I generate a payment link a customer can pay from?
+  - id: delete-link
+    intent: Delete a payment link
+    question: How do I remove a payment link I no longer need?
+  - id: retrieve-link
+    intent: Check a payment link's status
+    question: Has a customer paid on a payment link?
+  - id: resend-link
+    intent: Resend a payment link
+    question: How do I send a payment link again to a customer?
+  phrasing_ops: 4
   slug: billdesk-payment-links-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Penny Drop API from BillDesk — 1 operation(s) for penny drop.
   name: BillDesk Penny Drop API
+  phrasing_intents:
+  - id: pennydrop
+    intent: Validate a bank account with a penny drop
+    question: How do I confirm a customer's bank account is valid before collecting money?
+  phrasing_ops: 1
   slug: billdesk-penny-drop-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Refund API from BillDesk — 2 operation(s) for refund.
   name: BillDesk Refund API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a payment
+    question: How do I refund a customer's transaction?
+  - id: retrieveRefund
+    intent: Get a refund's details
+    question: What is the status of a refund I requested?
+  phrasing_ops: 2
   slug: billdesk-refund-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Settlement API from BillDesk — 1 operation(s) for settlement.
   name: BillDesk Settlement API
+  phrasing_intents:
+  - id: retrieve-settlement
+    intent: List settlements for a date range
+    question: How do I get the settlements created between two dates?
+  phrasing_ops: 1
   slug: billdesk-settlement-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Transaction API from BillDesk — 3 operation(s) for transaction.
   name: BillDesk Transaction API
+  phrasing_intents:
+  - id: createTransaction
+    intent: Create a payment transaction
+    question: How do I charge a customer through the payment gateway?
+  - id: post-payments-v1_2-transactions-get
+    intent: Retrieve a transaction
+    question: What is the status of a transaction I created?
+  - id: updateTransaction
+    intent: Authorize an existing transaction
+    question: How do I authorize a transaction that was already created?
+  phrasing_ops: 3
   slug: billdesk-transaction-api
 - baseURL: https://api.billdesk.com/payments/ve1_2
   baseurl_source: declared
   description: The Validate VPA API from BillDesk — 1 operation(s) for validate vpa.
   name: BillDesk Validate VPA API
+  phrasing_intents:
+  - id: validatVPA
+    intent: Validate a UPI Virtual Payment Address
+    question: How do I check that a UPI Virtual Payment Address exists before collecting a payment?
+  phrasing_ops: 1
   slug: billdesk-validate-vpa-api
 artifact_total: 51
 common:
+- group: other
+  href: https://artifacts.apis.io/billdesk/capabilities/billdesk-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/billdesk-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/billdesk/agentic-access/billdesk-agentic-access.yml
   title: ''
@@ -226,7 +352,7 @@ description: BillDesk is an Indian integrated payment solutions platform founded
 finops:
 - has_sources: false
   method: generated
-  name: Billdesk Finops
+  name: BillDesk Finops
   primary_unit: ''
   service_category: ''
   slug: billdesk-finops
@@ -330,21 +456,21 @@ modified: '2026-06-13'
 name: BillDesk
 nav: Providers
 network: true
-overview: 'BillDesk publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Card Account API, Guest Checkout (AltID) API, and 12 more. Tagged areas include Payments, India, Payment Gateway, UPI, and Recurring Payments.
+overview: 'BillDesk publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Authentication API, Card Account API, Guest Checkout (AltID) API, and 12 more. Tagged areas include Payments, India, Payment Gateway, UPI, and Recurring Payments.
 
 
   The BillDesk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BillDesk''s developer surface includes documentation, engineering blog, pricing, and 19 more developer resources.'
+  BillDesk''s developer surface includes documentation, engineering blog, pricing, and 20 more developer resources.'
 plans:
-- name: Billdesk Plans Pricing
+- name: BillDesk Plans Pricing
   plan_count: 1
   slug: billdesk-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Billdesk Rate Limits
+  name: BillDesk Rate Limits
   slug: billdesk-rate-limits
 rules:
 - authorship: generated
@@ -361,22 +487,39 @@ rules:
   slug: billdesk-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 35.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.24
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 70.8
     catalog_earned_first_party: 0.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 4.3
     contract_governance: 22.0
-    contract_quality: 71.8
+    contract_quality: 78.2
     developer_ergonomics: 19.0
     discoverability: 71.4
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -384,7 +527,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 34.0
+  previous_composite: 35.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,9 +542,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -409,7 +552,7 @@ score:
 screenshot: https://apis.io/screenshots/billdesk/billdesk-2026-06-20T173307.png
 security:
 - kind: domain-security
-  name: Billdesk Domain Security
+  name: BillDesk Domain Security
   slug: billdesk-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: billdesk

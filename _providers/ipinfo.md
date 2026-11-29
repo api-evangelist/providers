@@ -16,36 +16,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 52.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Ipinfo Agentic Access
+  name: IPinfo Agentic Access
   operation_count: 53
   slug: ipinfo-agentic-access
   summary_line: 53 operations · 3 acting
@@ -55,86 +60,250 @@ apis:
   baseurl_source: declared
   description: Abuse Contact API.
   name: IPinfo Abuse API
+  phrasing_intents:
+  - id: getAbuse
+    intent: Look up the abuse contact for an IP
+    question: Who is the abuse contact for a given IP address?
+  phrasing_ops: 1
   slug: ipinfo-abuse-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: ASN API.
   name: IPinfo Asn API
+  phrasing_intents:
+  - id: getAsn
+    intent: Get information about an autonomous system
+    question: Which prefixes and peers belong to an AS number?
+  phrasing_ops: 1
   slug: ipinfo-asn-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IP to Phone Carrier Detection API.
   name: IPinfo Carrier API
+  phrasing_intents:
+  - id: getCarrier
+    intent: Detect whether an IP is a mobile carrier IP
+    question: Is this IP address being used by a mobile carrier?
+  phrasing_ops: 1
   slug: ipinfo-carrier-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IP to Company API.
   name: IPinfo Company API
+  phrasing_intents:
+  - id: getCompany
+    intent: Get the company behind an IP address
+    question: Which company operates a given IP address?
+  phrasing_ops: 1
   slug: ipinfo-company-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: Hosted Domains API.
   name: IPinfo Domains API
+  phrasing_intents:
+  - id: getDomains
+    intent: List domains hosted on an IP
+    question: Which websites are hosted on a given IP address?
+  phrasing_ops: 1
   slug: ipinfo-domains-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
+  conformant_ops: 0
   description: General API.
   name: IPinfo General API
+  phrasing_intents:
+  - id: getCurrentInformation
+    intent: Look up information about my own IP
+    question: What location and timezone is my own IP address in?
+  - id: getInformationByIp
+    intent: Look up information about an IP address
+    question: Which country, city and timezone is a given IP address in?
+  - id: getMe
+    intent: Check my API token limits and access
+    question: How many requests does my API token have left?
+  - id: batch
+    intent: Bulk enrich a list of IP addresses
+    question: Can I enrich a whole list of IP addresses in one request?
+  - id: summarize
+    intent: Summarize up to 500,000 IP addresses
+    question: Can I get a summary of up to 500,000 IP addresses with top cities and ASNs?
+  - id: map
+    intent: Map up to 500,000 IP addresses on a map
+    question: Can I visualize up to 500,000 IP addresses on an interactive map?
+  phrasing_ops: 6
   slug: ipinfo-general-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IPinfo Core API - Core IP information service.
   name: IPinfo Core API
+  phrasing_intents:
+  - id: getCurrentCoreInformation
+    intent: Look up core IP info for my IP
+    question: What geolocation and ASN details does IPinfo have about the IP my browser is using?
+  - id: getCoreInformationByIp
+    intent: Look up core IP info for an IP
+    question: How do I get geolocation and ASN details for a specific IP address?
+  - id: getCurrentCoreField
+    intent: Get one field from my IP's core info
+    question: Can I fetch just the country field from the core IP info for my IP?
+  - id: getCoreFieldByIp
+    intent: Get one field from an IP's core info
+    question: Can I fetch just the city field from core IP info for a given IP?
+  phrasing_ops: 4
   slug: ipinfo-ipinfo-core-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IPinfo Lite API - IPinfo's free API service for country and ASN information.
   name: IPinfo Lite API
+  phrasing_intents:
+  - id: getCurrentLiteInformation
+    intent: Get lightweight info about my IP
+    question: What country and continent is my own IP address in?
+  - id: getLiteInformationByIp
+    intent: Get lightweight info about an IP
+    question: What country and continent is a given IP address in?
+  - id: getCurrentLiteField
+    intent: Get one field from my IP's lightweight info
+    question: What ASN is my own IP address in?
+  - id: getLiteFieldByIp
+    intent: Get one field from an IP's lightweight info
+    question: What ASN does a given IP address belong to?
+  phrasing_ops: 4
   slug: ipinfo-ipinfo-lite-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IPinfo Max API - Most comprehensive IP intelligence with residential proxy detection.
   name: IPinfo Max API
+  phrasing_intents:
+  - id: getMaxInformationByIp
+    intent: Get full IP intelligence for an IP
+    question: Can I get geolocation, ASN and privacy flags for an IP in one call?
+  phrasing_ops: 1
   slug: ipinfo-ipinfo-max-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IPinfo Plus API - Enhanced IP information service with mobile and anonymity detection.
   name: IPinfo Plus API
+  phrasing_intents:
+  - id: getCurrentPlusInformation
+    intent: Get full Plus IP info for my IP
+    question: What does my own IP address look like to IPinfo Plus?
+  - id: getPlusInformationByIp
+    intent: Get full Plus IP info for an IP
+    question: What geolocation and ASN details does a given IP address have?
+  - id: getCurrentPlusField
+    intent: Get one Plus field for my IP
+    question: Is my current IP address from a mobile network?
+  - id: getPlusFieldByIp
+    intent: Get one Plus field for an IP
+    question: Which carrier is a given IP address on?
+  phrasing_ops: 4
   slug: ipinfo-ipinfo-plus-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IPinfo Places API - Building-level IP intelligence for physical locations.
   name: IPinfo Places API
+  phrasing_intents:
+  - id: getPlaceByIp
+    intent: Get the building-level place for an IP
+    question: Which venue is an IP address located at, like a hotel or airport?
+  phrasing_ops: 1
   slug: ipinfo-places-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: Privacy Detection Standard API.
   name: IPinfo privacy detection API
+  phrasing_intents:
+  - id: getPrivacyInformationByIp
+    intent: Detect whether an IP uses a VPN, proxy or Tor
+    question: Is this IP address using a VPN or proxy?
+  phrasing_ops: 1
   slug: ipinfo-privacy-detection-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: Privacy Detection Extended API with detailed methodologies.
   name: IPinfo privacy detection extended API
+  phrasing_intents:
+  - id: getPrivacyExtendedByIp
+    intent: Get extended privacy flags for an IP
+    question: Is this IP address a VPN, proxy or Tor node?
+  phrasing_ops: 1
   slug: ipinfo-privacy-detection-extended-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IP Ranges API.
   name: IPinfo Ranges API
+  phrasing_intents:
+  - id: getRanges
+    intent: Get IP ranges for a domain
+    question: Which IP ranges does a company operate?
+  phrasing_ops: 1
   slug: ipinfo-ranges-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: Residential Proxy Detection API.
   name: IPinfo residential proxy detection API
+  phrasing_intents:
+  - id: getResidentialProxyByIp
+    intent: Detect residential proxy activity for an IP
+    question: Is this IP address a residential proxy?
+  phrasing_ops: 1
   slug: ipinfo-residential-proxy-detection-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: Single info API.
   name: IPinfo Single API
+  phrasing_intents:
+  - id: getCurrentIp
+    intent: Get my own public IP address
+    question: What public IP address is my current connection using?
+  - id: getIpByIp
+    intent: Look up a public IP address
+    question: How do I get the geolocation of a public IP address?
+  - id: getCurrentHostname
+    intent: Get the hostname of my current IP
+    question: What hostname is my current IP address resolved to?
+  - id: getHostnameByIp
+    intent: Look up the hostname of a public IP
+    question: How do I find the hostname associated with a public IP address?
+  - id: getCurrentCity
+    intent: Get the city of my current IP
+    question: Which city is my current IP address located in?
+  - id: getCityByIp
+    intent: Look up the city of a public IP
+    question: How do I get the city name for a given public IP address?
+  - id: getCurrentRegion
+    intent: Get the region of my current IP
+    question: Which region or state is my current IP address located in?
+  - id: getRegionByIp
+    intent: Get the region for an IP
+    question: Which region was the IP address located in?
+  phrasing_ops: 18
   slug: ipinfo-single-api
 - baseURL: https://api.ipinfo.io
   baseurl_source: declared
   description: IP WHOIS API
   name: IPinfo Whois API
+  phrasing_intents:
+  - id: getWhoisNetByWhoisnetid
+    intent: Look up WHOIS for a network by net ID
+    question: How do I get the WHOIS record for a network using its net ID?
+  - id: getWhoisNetByWhoisip
+    intent: Look up WHOIS for a network by IP
+    question: Which organization owns a given IP address?
+  - id: getWhoisNetByDomain
+    intent: Look up WHOIS records for an organization domain
+    question: Who owns the network behind a given organization domain?
+  - id: getWhoisNetAS{asn}
+    intent: Look up WHOIS for a network by ASN
+    question: How do I get the WHOIS record for an autonomous system number?
+  - id: getWhoisOrgByWhoisorgid
+    intent: Look up WHOIS for an organization by org ID
+    question: How do I get the WHOIS record for an organization using its org ID?
+  - id: getWhoisPocByWhoispoc
+    intent: Look up WHOIS for a point of contact
+    question: How do I find the contact details for a point of contact?
+  phrasing_ops: 6
   slug: ipinfo-whois-api
 arazzos:
 - description: Resolve an IP to its abuse contact and the domains hosted on it.
@@ -266,6 +435,11 @@ collections:
   name: IPinfo.io OpenAPI Specification
   slug: open-ipinfo
 common:
+- group: other
+  href: https://artifacts.apis.io/ipinfo/capabilities/ipinfo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ipinfo-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/ipinfo/plans/ipinfo-plans-pricing.yml
   title: ''
@@ -490,80 +664,105 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: commercial
+  href: https://artifacts.apis.io/ipinfo/terms/ipinfo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ipinfo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ipinfo/privacy/ipinfo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ipinfo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ipinfo/eligibility/ipinfo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ipinfo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ipinfo/ai-preferences/ipinfo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ipinfo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ipinfo/data-license/ipinfo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ipinfo-data-license.yml
 created: '2026-05-28'
 description: IPinfo is an IP address data and intelligence platform that provides geolocation (country, region, city, coordinates, postal, timezone), ASN data, company association, mobile carrier identification, hosted domains lookup, privacy detection (VPN, proxy, Tor, relay, hosting), residential proxy detection, WHOIS, IP ranges, abuse contacts, and an IP-to-Places product. Data is available via a unified REST API (Lite, Core, Plus, Max, Enterprise tiers), a Batch Enrichment endpoint, and downloadable databases (CSV, MMDB, JSON, Parquet). Authentication uses access tokens via Basic Auth, Bearer Token, or query parameter; dual-stack IPv4/IPv6 endpoints are available.
 examples:
 - key_count: 6
-  name: Ipinfo Abuse Response Example
+  name: IPinfo Abuse Response Example
   slug: ipinfo-abuse-response-example
 - key_count: 14
-  name: Ipinfo Asn Response Example
+  name: IPinfo Asn Response Example
   slug: ipinfo-asn-response-example
 - key_count: 3
-  name: Ipinfo Carrier Response Example
+  name: IPinfo Carrier Response Example
   slug: ipinfo-carrier-response-example
 - key_count: 3
-  name: Ipinfo Company Response Example
+  name: IPinfo Company Response Example
   slug: ipinfo-company-response-example
 - key_count: 9
-  name: Ipinfo Core Response Example
+  name: IPinfo Core Response Example
   slug: ipinfo-core-response-example
 - key_count: 4
-  name: Ipinfo Domains Response Example
+  name: IPinfo Domains Response Example
   slug: ipinfo-domains-response-example
 - key_count: 15
-  name: Ipinfo Full Response Example
+  name: IPinfo Full Response Example
   slug: ipinfo-full-response-example
 - key_count: 8
-  name: Ipinfo Lite Response Example
+  name: IPinfo Lite Response Example
   slug: ipinfo-lite-response-example
 - key_count: 11
-  name: Ipinfo Max Response Example
+  name: IPinfo Max Response Example
   slug: ipinfo-max-response-example
 - key_count: 3
-  name: Ipinfo Me Response Example
+  name: IPinfo Me Response Example
   slug: ipinfo-me-response-example
 - key_count: 6
-  name: Ipinfo Places Response Example
+  name: IPinfo Places Response Example
   slug: ipinfo-places-response-example
 - key_count: 10
-  name: Ipinfo Plus Response Example
+  name: IPinfo Plus Response Example
   slug: ipinfo-plus-response-example
 - key_count: 7
-  name: Ipinfo Prefix Example
+  name: IPinfo Prefix Example
   slug: ipinfo-prefix-example
 - key_count: 7
-  name: Ipinfo Prefix6 Example
+  name: IPinfo Prefix6 Example
   slug: ipinfo-prefix6-example
 - key_count: 16
-  name: Ipinfo Privacy Extended Response Example
+  name: IPinfo Privacy Extended Response Example
   slug: ipinfo-privacy-extended-response-example
 - key_count: 6
-  name: Ipinfo Privacy Response Example
+  name: IPinfo Privacy Response Example
   slug: ipinfo-privacy-response-example
 - key_count: 4
-  name: Ipinfo Ranges Response Example
+  name: IPinfo Ranges Response Example
   slug: ipinfo-ranges-response-example
 - key_count: 4
-  name: Ipinfo Residential Proxy Response Example
+  name: IPinfo Residential Proxy Response Example
   slug: ipinfo-residential-proxy-response-example
 - key_count: 4
-  name: Ipinfo Whois Asn Response Example
+  name: IPinfo Whois Asn Response Example
   slug: ipinfo-whois-asn-response-example
 - key_count: 4
-  name: Ipinfo Whois Domain Response Example
+  name: IPinfo Whois Domain Response Example
   slug: ipinfo-whois-domain-response-example
 - key_count: 4
-  name: Ipinfo Whois Ip Response Example
+  name: IPinfo Whois Ip Response Example
   slug: ipinfo-whois-ip-response-example
 - key_count: 4
-  name: Ipinfo Whois Net Id Response Example
+  name: IPinfo Whois Net Id Response Example
   slug: ipinfo-whois-net-id-response-example
 - key_count: 4
-  name: Ipinfo Whois Org Response Example
+  name: IPinfo Whois Org Response Example
   slug: ipinfo-whois-org-response-example
 - key_count: 4
-  name: Ipinfo Whois Poc Response Example
+  name: IPinfo Whois Poc Response Example
   slug: ipinfo-whois-poc-response-example
 features:
 - description: City, region, country, postal code, coordinates, and timezone for any IP.
@@ -597,7 +796,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ipinfo Finops
+  name: IPinfo Finops
   primary_unit: database download
   service_category: ''
   slug: ipinfo-finops
@@ -696,76 +895,76 @@ json_schemas:
   property_count: 4
   slug: ipinfo-whois-poc-response
 json_structures:
-- name: Ipinfo Abuse Response Structure
+- name: IPinfo Abuse Response Structure
   property_count: 6
   slug: ipinfo-abuse-response-structure
-- name: Ipinfo Asn Response Structure
+- name: IPinfo Asn Response Structure
   property_count: 14
   slug: ipinfo-asn-response-structure
-- name: Ipinfo Carrier Response Structure
+- name: IPinfo Carrier Response Structure
   property_count: 3
   slug: ipinfo-carrier-response-structure
-- name: Ipinfo Company Response Structure
+- name: IPinfo Company Response Structure
   property_count: 3
   slug: ipinfo-company-response-structure
-- name: Ipinfo Core Response Structure
+- name: IPinfo Core Response Structure
   property_count: 9
   slug: ipinfo-core-response-structure
-- name: Ipinfo Domains Response Structure
+- name: IPinfo Domains Response Structure
   property_count: 4
   slug: ipinfo-domains-response-structure
-- name: Ipinfo Full Response Structure
+- name: IPinfo Full Response Structure
   property_count: 15
   slug: ipinfo-full-response-structure
-- name: Ipinfo Lite Response Structure
+- name: IPinfo Lite Response Structure
   property_count: 8
   slug: ipinfo-lite-response-structure
-- name: Ipinfo Max Response Structure
+- name: IPinfo Max Response Structure
   property_count: 11
   slug: ipinfo-max-response-structure
-- name: Ipinfo Me Response Structure
+- name: IPinfo Me Response Structure
   property_count: 3
   slug: ipinfo-me-response-structure
-- name: Ipinfo Places Response Structure
+- name: IPinfo Places Response Structure
   property_count: 6
   slug: ipinfo-places-response-structure
-- name: Ipinfo Plus Response Structure
+- name: IPinfo Plus Response Structure
   property_count: 10
   slug: ipinfo-plus-response-structure
-- name: Ipinfo Prefix Structure
+- name: IPinfo Prefix Structure
   property_count: 7
   slug: ipinfo-prefix-structure
-- name: Ipinfo Prefix6 Structure
+- name: IPinfo Prefix6 Structure
   property_count: 7
   slug: ipinfo-prefix6-structure
-- name: Ipinfo Privacy Extended Response Structure
+- name: IPinfo Privacy Extended Response Structure
   property_count: 16
   slug: ipinfo-privacy-extended-response-structure
-- name: Ipinfo Privacy Response Structure
+- name: IPinfo Privacy Response Structure
   property_count: 6
   slug: ipinfo-privacy-response-structure
-- name: Ipinfo Ranges Response Structure
+- name: IPinfo Ranges Response Structure
   property_count: 4
   slug: ipinfo-ranges-response-structure
-- name: Ipinfo Residential Proxy Response Structure
+- name: IPinfo Residential Proxy Response Structure
   property_count: 4
   slug: ipinfo-residential-proxy-response-structure
-- name: Ipinfo Whois Asn Response Structure
+- name: IPinfo Whois Asn Response Structure
   property_count: 4
   slug: ipinfo-whois-asn-response-structure
-- name: Ipinfo Whois Domain Response Structure
+- name: IPinfo Whois Domain Response Structure
   property_count: 4
   slug: ipinfo-whois-domain-response-structure
-- name: Ipinfo Whois Ip Response Structure
+- name: IPinfo Whois Ip Response Structure
   property_count: 4
   slug: ipinfo-whois-ip-response-structure
-- name: Ipinfo Whois Net Id Response Structure
+- name: IPinfo Whois Net Id Response Structure
   property_count: 4
   slug: ipinfo-whois-net-id-response-structure
-- name: Ipinfo Whois Org Response Structure
+- name: IPinfo Whois Org Response Structure
   property_count: 4
   slug: ipinfo-whois-org-response-structure
-- name: Ipinfo Whois Poc Response Structure
+- name: IPinfo Whois Poc Response Structure
   property_count: 4
   slug: ipinfo-whois-poc-response-structure
 jsonld:
@@ -782,24 +981,24 @@ modified: '2026-09-16'
 name: IPinfo
 nav: Providers
 network: true
-overview: 'IPinfo publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abuse API, Asn API, Carrier API, and 14 more. Tagged areas include IP Intelligence, IP Geolocation, ASN, Privacy Detection, and VPN Detection.
+overview: 'IPinfo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Abuse API, Asn API, Carrier API, and 14 more. Tagged areas include IP Intelligence, IP Geolocation, ASN, Privacy Detection, and VPN Detection.
 
 
   The IPinfo catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  IPinfo''s developer surface includes authentication, CLI, signup flow, pricing, developer console, engineering blog, support, and 43 more developer resources.'
+  IPinfo''s developer surface includes authentication, CLI, signup flow, pricing, developer console, engineering blog, support, and 49 more developer resources.'
 plans:
-- name: Ipinfo Plans Pricing
+- name: IPinfo Plans Pricing
   plan_count: 5
   slug: ipinfo-plans-pricing
-- name: Ipinfo Price Estimates
+- name: IPinfo Price Estimates
   plan_count: 0
   slug: ipinfo-price-estimates
 random_paper: 21
 rate_limits:
 - limit_count: 9
-  name: Ipinfo Rate Limits
+  name: IPinfo Rate Limits
   slug: ipinfo-rate-limits
 rules:
 - authorship: generated
@@ -827,30 +1026,53 @@ rules:
   slug: ipinfo-spectral-rules
 score:
   band: strong
-  composite: 63.2
+  composite: 64.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.85
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 80.4
     catalog_earned_first_party: 12.0
     catalog_gap: 34.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 31.8
-    contract_quality: 67.0
+    contract_quality: 72.0
     developer_ergonomics: 89.3
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 62.5
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 64.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 48.6
+      marker_coverage: 0.0
       total: 35
     mcp: first-party
   regulatory:
@@ -858,9 +1080,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -868,11 +1090,11 @@ score:
 screenshot: https://apis.io/screenshots/ipinfo/ipinfo-2026-06-20T183555.png
 security:
 - kind: authentication
-  name: Ipinfo Authentication
+  name: IPinfo Authentication
   slug: ipinfo-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Ipinfo Domain Security
+  name: IPinfo Domain Security
   slug: ipinfo-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ipinfo

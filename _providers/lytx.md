@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 1
@@ -53,183 +57,183 @@ apis:
   description: The Consent API from Lytx — 2 operation(s) for consent.
   name: Lytx Consent API
   slug: lytx-consent-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com/v1
+  baseurl_source: contract
   description: The Devices (DriveCam) API from Lytx — 3 operation(s) for devices (drivecam).
   name: Lytx Devices (DriveCam) API
   slug: lytx-devices-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Devices (GO9) API from Lytx — 1 operation(s) for devices (go9).
   name: Lytx Devices (GO9) API
   slug: lytx-devices-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The DeviceStatusInfo (GO9) API from Lytx — 1 operation(s) for devicestatusinfo (go9).
   name: Lytx DeviceStatusInfo (GO9) API
   slug: lytx-devicestatusinfo-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Diagnostics (GO9) API from Lytx — 1 operation(s) for diagnostics (go9).
   name: Lytx Diagnostics (GO9) API
   slug: lytx-diagnostics-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://data.lytx.com
+  baseurl_source: contract
   description: The Distances (DriveCam) API from Lytx — 1 operation(s) for distances (drivecam).
   name: Lytx Distances (DriveCam) API
   slug: lytx-distances-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Driver Assignments (DriveCam) API from Lytx — 4 operation(s) for driver assignments (drivecam).
   name: Lytx Driver Assignments (DriveCam) API
   slug: lytx-driver-assignments-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://lytx-api.prod2.ph.lytx.com/driverId
+  baseurl_source: contract
   description: Legacy API to retrieve vehicle trips, including drivers and vehicles assigned to each trip. Uses obsolete X-APIKey authentication.
   name: Lytx Driver ID (DriveCam) API
   slug: lytx-driver-id-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Drivers (GO9) API from Lytx — 1 operation(s) for drivers (go9).
   name: Lytx Drivers (GO9) API
   slug: lytx-drivers-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The DVIR (DriveCam) API from Lytx — 4 operation(s) for dvir (drivecam).
   name: Lytx DVIR (DriveCam) API
   slug: lytx-dvir-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The DVIR (GO9) API from Lytx — 1 operation(s) for dvir (go9).
   name: Lytx DVIR (GO9) API
   slug: lytx-dvir-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://data.lytx.com
+  baseurl_source: contract
   description: The ECM API from Lytx — 1 operation(s) for ecm.
   name: Lytx ECM API
   slug: lytx-ecm-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://data.lytx.com
+  baseurl_source: contract
   description: The ECM (DriveCam) API from Lytx — 5 operation(s) for ecm (drivecam).
   name: Lytx ECM (DriveCam) API
   slug: lytx-ecm-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The ExceptionEvent (GO9) API from Lytx — 1 operation(s) for exceptionevent (go9).
   name: Lytx ExceptionEvent (GO9) API
   slug: lytx-exceptionevent-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The FaultData (GO9) API from Lytx — 1 operation(s) for faultdata (go9).
   name: Lytx FaultData (GO9) API
   slug: lytx-faultdata-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The FleetUtilization (GO9) API from Lytx — 1 operation(s) for fleetutilization (go9).
   name: Lytx FleetUtilization (GO9) API
   slug: lytx-fleetutilization-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Geofences (DriveCam) API from Lytx — 4 operation(s) for geofences (drivecam).
   name: Lytx Geofences (DriveCam) API
   slug: lytx-geofences-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://data.lytx.com
+  baseurl_source: contract
   description: The GPS (DriveCam) API from Lytx — 1 operation(s) for gps (drivecam).
   name: Lytx GPS (DriveCam) API
   slug: lytx-gps-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The GPS (GO9) API from Lytx — 1 operation(s) for gps (go9).
   name: Lytx GPS (GO9) API
   slug: lytx-gps-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com/v2
+  baseurl_source: contract
   description: The Groups API from Lytx — 2 operation(s) for groups.
   name: Lytx Groups API
   slug: lytx-groups-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com/v1
+  baseurl_source: contract
   description: The Groups (DriveCam) API from Lytx — 7 operation(s) for groups (drivecam).
   name: Lytx Groups (DriveCam) API
   slug: lytx-groups-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Groups (GO9) API from Lytx — 1 operation(s) for groups (go9).
   name: Lytx Groups (GO9) API
   slug: lytx-groups-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The HOS (DriveCam) API from Lytx — 4 operation(s) for hos (drivecam).
   name: Lytx HOS (DriveCam) API
   slug: lytx-hos-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The HOS (GO9) API from Lytx — 1 operation(s) for hos (go9).
   name: Lytx HOS (GO9) API
   slug: lytx-hos-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The IFTAReport (GO9) API from Lytx — 1 operation(s) for iftareport (go9).
   name: Lytx IFTAReport (GO9) API
   slug: lytx-iftareport-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The MaintenanceRecords (GO9) API from Lytx — 1 operation(s) for maintenancerecords (go9).
   name: Lytx MaintenanceRecords (GO9) API
   slug: lytx-maintenancerecords-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Rule (GO9) API from Lytx — 1 operation(s) for rule (go9).
   name: Lytx Rule (GO9) API
   slug: lytx-rule-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://lytx-api.prod2.ph.lytx.com/video
+  baseurl_source: contract
   description: Legacy API to retrieve vehicles events data. Uses obsolete X-APIKey authentication.
   name: Lytx Safety (DriveCam) API
   slug: lytx-safety-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com/v0/video/safety
+  baseurl_source: contract
   description: Retrieves vehicles events data
   name: Lytx Safety Events (DriveCam) API
   slug: lytx-safety-events-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The StatusData (GO9) API from Lytx — 1 operation(s) for statusdata (go9).
   name: Lytx StatusData (GO9) API
   slug: lytx-statusdata-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Trips (DriveCam) API from Lytx — 1 operation(s) for trips (drivecam).
   name: Lytx Trips (DriveCam) API
   slug: lytx-trips-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Trips (GO9) API from Lytx — 1 operation(s) for trips (go9).
   name: Lytx Trips (GO9) API
   slug: lytx-trips-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com/v1
+  baseurl_source: contract
   description: The Users (DriveCam) API from Lytx — 5 operation(s) for users (drivecam).
   name: Lytx Users (DriveCam) API
   slug: lytx-users-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Users (GO9) API from Lytx — 1 operation(s) for users (go9).
   name: Lytx Users (GO9) API
   slug: lytx-users-go9-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://lytx-api.prod2.ph.lytx.com/vehicles
+  baseurl_source: contract
   description: Legacy External Vehicles API. Uses obsolete X-APIKey authentication.
   name: Lytx Vehicles (DriveCam) API
   slug: lytx-vehicles-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://lytx-api.prod2.ph.lytx.com/video
+  baseurl_source: contract
   description: Legacy API to retrieve LVS vehicle data, LVS events or image data from a device. Uses obsolete X-APIKey authentication.
   name: Lytx Video (DriveCam) API
   slug: lytx-video-drivecam-api
-- baseURL: https://api.lytx.com/consent-management
-  baseurl_source: declared
+- baseURL: https://api.lytx.com
+  baseurl_source: contract
   description: The Zones (GO9) API from Lytx — 1 operation(s) for zones (go9).
   name: Lytx Zones (GO9) API
   slug: lytx-zones-go9-api
@@ -482,14 +486,14 @@ modified: '2026-10-06'
 name: Lytx
 nav: Providers
 network: true
-overview: 'Lytx publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including Consent API, Devices (DriveCam) API, Devices (GO9) API, and 34 more. Tagged areas include Company, Fleet Management, Video Telematics, Vehicle Safety, and GPS Tracking.
+overview: 'Lytx publishes 42 API contracts, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including Consent API, Devices (DriveCam) API, Devices (GO9) API, and 34 more. Tagged areas include Company, Fleet Management, Video Telematics, Vehicle Safety, and GPS Tracking.
 
 
   The Lytx catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Lytx''s developer surface includes engineering blog, documentation, getting-started guide, authentication, API reference, support, and 20 more developer resources.'
-random_paper: 9
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -505,9 +509,26 @@ rules:
   slug: lytx-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -515,13 +536,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 58.8
+    contract_quality: 59.0
     developer_ergonomics: 61.3
     discoverability: 80.0
-    operational_transparency: 23.7
-  previous_composite: 42.4
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -537,9 +564,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

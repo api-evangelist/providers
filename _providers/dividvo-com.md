@@ -14,38 +14,10 @@ access_model:
   - security
   trial: false
   try_now: true
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: false
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 11.4
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Dividvo Com Agentic Access
+  name: Dividvo Agentic Access
   operation_count: 1
   slug: dividvo-com-agentic-access
   summary_line: 1 operation · 1 acting
@@ -173,7 +145,7 @@ mcp_servers:
 - description: Remote MCP server at dividvo.com.
   name: Dividvo MCP Server
   slug: dividvo-com-mcp-yml
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: Dividvo
 nav: Providers
 network: true
@@ -185,10 +157,10 @@ overview: 'Dividvo is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
   Dividvo''s developer surface includes support, pricing, authentication, and 20 more developer resources.'
 plans:
-- name: Dividvo Com Plans Pricing
+- name: Dividvo Plans Pricing
   plan_count: 2
   slug: dividvo-com-plans-pricing
-random_paper: 17
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -202,50 +174,17 @@ rules:
     info: 1
     warn: 1
   slug: dividvo-com-rules
-score:
-  band: thin
-  composite: 26.7
-  coverage:
-    artifact_dirs: 16
-    catalog_earned: 50.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 64.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 52.6
-    contract_governance: 22.0
-    contract_quality: 0.0
-    developer_ergonomics: 16.7
-    discoverability: 65.0
-    operational_transparency: 10.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    mcp: first-party
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Dividvo Com Authentication
+  name: Dividvo Authentication
   slug: dividvo-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Dividvo Com Domain Security
+  name: Dividvo Domain Security
   slug: dividvo-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Dividvo Com Vulnerability Disclosure
+  name: Dividvo Vulnerability Disclosure
   slug: dividvo-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: dividvo-com

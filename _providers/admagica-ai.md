@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -90,6 +94,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/admagica-ai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/admagica-ai/terms/admagica-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/admagica-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/admagica-ai/privacy/admagica-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/admagica-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/admagica-ai/eligibility/admagica-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/admagica-ai-eligibility.yml
 coverage:
   checked: '2026-08-12'
   detail: AdMagica AI ships an end-user marketing SaaS with no developer program at all — the sitemap lists only marketing, blog, case-study and signup routes, /docs and /redoc return the site's 200-with-404 Next.js shell, and the one live backend host (api.admagica.ai) is disallowed to crawlers in robots.txt, serves no OpenAPI at any conventional path, and answers 401 Authentication required on every non-pricing route.
@@ -123,34 +142,45 @@ network: true
 overview: 'AdMagica AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Marketing, Artificial Intelligence, and Creative.
 
 
-  AdMagica AI''s developer surface includes pricing, engineering blog, signup flow, and 8 more developer resources.'
+  AdMagica AI''s developer surface includes pricing, engineering blog, signup flow, and 11 more developer resources.'
 plans:
-- name: Admagica Ai Plans Pricing
+- name: AdMagica AI Plans Pricing
   plan_count: 37
   slug: admagica-ai-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Admagica Ai Rate Limits
+  name: AdMagica AI Rate Limits
   slug: admagica-ai-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 20.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.37
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 51.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -159,7 +189,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.6
+  previous_composite: 20.4
   provenance:
     mcp: first-party
   regulatory:
@@ -167,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -178,7 +208,7 @@ score:
 screenshot: https://apis.io/screenshots/admagica-ai/admagica-ai-2026-07-25T181639.png
 security:
 - kind: domain-security
-  name: Admagica Ai Domain Security
+  name: AdMagica AI Domain Security
   slug: admagica-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: admagica-ai

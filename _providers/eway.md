@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The eWAY Rapid API is a versioned HTTP payments API (v47) for processing card transactions. It exposes transaction creation (Direct Connection), AccessCode-based flows (Transparent Redirect / Responsi
@@ -187,13 +191,23 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/eway-llms.txt
+- group: other
+  href: https://artifacts.apis.io/eway/privacy/eway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eway-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eway/compliance/eway-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eway-compliance.yml
 created: '2026-07-24'
 description: eWAY (Eway) is an Australian online payment gateway founded in Sydney in 1998 and now part of Global Payments Oceania, providing card-not-present payment acceptance for e-commerce merchants across Australia, New Zealand, and Asia. Its flagship developer surface is the Rapid API, a versioned HTTP payments API (currently version 47) that processes purchases, pre-authorisations, MOTO and recurring transactions, and tokenised (stored-card) payments, offered through seven integration methods ranging from server-to-server Direct Connection to PCI-scope-reducing Transparent Redirect, Secure Fields, and the Responsive Shared Page. Merchants authenticate with an API key and password over HTTP Basic auth, and eWAY publishes open-source MIT-licensed SDKs for PHP, Java, .NET, Node.js, Ruby, Android, and iOS plus a free sandbox. The Rapid API is genuinely API-first and well documented, but eWAY does not publish a downloadable OpenAPI/Swagger definition, and no public OAuth, webhooks catalog,
   or AsyncAPI event stream is documented.
 finops:
 - has_sources: true
   method: derived
-  name: Eway Finops
+  name: eWAY Finops
   primary_unit: program
   service_category: ''
   slug: eway-finops
@@ -207,20 +221,31 @@ network: true
 overview: 'eWAY is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Australia, Payment Gateway, Payment Processing, and Card Payments.
 
 
-  eWAY''s developer surface includes documentation, API reference, pricing, engineering blog, support, signup flow, authentication, and 24 more developer resources.'
+  eWAY''s developer surface includes documentation, API reference, pricing, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
 plans:
-- name: Eway Plans Pricing
+- name: eWAY Plans Pricing
   plan_count: 3
   slug: eway-plans-pricing
-- name: Eway Price Estimates
+- name: eWAY Price Estimates
   plan_count: 0
   slug: eway-price-estimates
-random_paper: 6
+random_paper: 22
 score:
   band: developing
-  composite: 49.0
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    base: 43.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.55
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -228,12 +253,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -241,7 +266,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 49.0
+  previous_composite: 46.6
   provenance:
     conformance: first-party
   regulatory:
@@ -250,8 +275,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -260,11 +285,11 @@ score:
 screenshot: https://apis.io/screenshots/eway/eway-2026-07-25T213830.png
 security:
 - kind: authentication
-  name: Eway Authentication
+  name: eWAY Authentication
   slug: eway-authentication
   summary_line: http/apiKey · 2 schemes
 - kind: domain-security
-  name: Eway Domain Security
+  name: eWAY Domain Security
   slug: eway-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: eway

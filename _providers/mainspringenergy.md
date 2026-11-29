@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: Support
   url: https://www.mainspringenergy.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/mainspringenergy/terms/mainspringenergy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mainspringenergy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mainspringenergy/privacy/mainspringenergy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mainspringenergy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mainspringenergy/eligibility/mainspringenergy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mainspringenergy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mainspringenergy/ai-preferences/mainspringenergy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mainspringenergy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mainspringenergy/data-license/mainspringenergy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mainspringenergy-data-license.yml
 created: '2026-07-17'
 description: Mainspring Energy is a Menlo Park, California power-infrastructure company that designs, manufactures, and deploys the Linear Generator, a modular, fuel-flexible onsite power generation system. Its technology delivers firm, dispatchable, and low-emission electricity for data centers, utilities, and industrial and enterprise facilities, running today on natural gas and biogas with a seamless transition to zero-carbon fuels such as hydrogen and ammonia. Backed by Khosla Ventures and other investors, Mainspring has more than one gigawatt of Linear Generator capacity in late-stage development and operation. Mainspring is a hardware and power-systems company and does not currently publish a public developer API, SDK, or developer portal; this profile captures its corporate, security, and compliance surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mainspringenergy.png
@@ -89,13 +118,24 @@ network: true
 overview: 'Mainspring Energy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Power Generation, Clean Energy, and Distributed Energy.
 
 
-  Mainspring Energy''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 2
+  Mainspring Energy''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 14.0
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.2
+      score: 10.7
+      weight: 0.15
+    base: 15.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.81
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.0
+  previous_composite: 14.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,11 +167,11 @@ score:
 screenshot: https://apis.io/screenshots/mainspringenergy/mainspringenergy-2026-07-25T225921.png
 security:
 - kind: domain-security
-  name: Mainspringenergy Domain Security
+  name: Mainspring Energy Domain Security
   slug: mainspringenergy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Mainspringenergy Trust Center
+  name: Mainspring Energy Trust Center
   slug: mainspringenergy-trust-center
   summary_line: SOC 2, ISO 27001
 slug: mainspringenergy

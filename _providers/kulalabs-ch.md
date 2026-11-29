@@ -20,38 +20,45 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: verified
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 49.2
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://jobflow.kulalabs.ch
   baseurl_source: declared
+  conformant_ops: 0
   description: JOBFLOW provides end‑to‑end order management for Swiss trades, handling request, assignment, on‑site work, invoicing and payment.
   name: Jobflow API
   slug: jobflow-api
 - baseURL: https://pazair.kulalabs.ch
   baseurl_source: declared
+  conformant_ops: 0
   description: PazAIr is a marketplace for AI agents to buy and sell services, with signed delivery receipts.
   name: PazAIr API
   slug: pazair-api
 - baseURL: https://agents.kulalabs.ch
   baseurl_source: declared
+  conformant_ops: 0
   description: Agents API provides internal tooling endpoints for Kula Labs services.
   name: Agents API
   slug: agents-api
@@ -190,14 +197,14 @@ modified: '2026-10-30'
 name: kulalabs-ch
 nav: Providers
 network: true
-overview: 'kulalabs-ch publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Jobflow API, PazAIr API, and Agents API. Tagged areas include Software, Artificial Intelligence, Water, Switzerland, and Automation.
+overview: 'kulalabs-ch publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Jobflow API, PazAIr API, and Agents API. Tagged areas include Software, Artificial Intelligence, Water, Switzerland, and Automation.
 
 
   The kulalabs-ch catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   kulalabs-ch''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 21 more developer resources.'
-random_paper: 15
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -212,23 +219,40 @@ rules:
     warn: 1
   slug: kulalabs-ch-rules
 score:
-  band: emerging
-  composite: 25.8
+  band: thin
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.41
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 24.5
-    developer_ergonomics: 23.1
-    discoverability: 75.0
-    operational_transparency: 10.5
+    contract_quality: 28.6
+    developer_ergonomics: 37.4
+    discoverability: 85.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +267,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.7
+  previous_composite: 28.4
   provenance:
     conformance: derived
     mcp: first-party
@@ -254,20 +278,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/kulalabs-ch/kulalabs-ch-2026-11-03T134548.png
 security:
 - kind: domain-security
-  name: Kulalabs Ch Domain Security
+  name: kulalabs-ch Domain Security
   slug: kulalabs-ch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kulalabs Ch Vulnerability Disclosure
+  name: kulalabs-ch Vulnerability Disclosure
   slug: kulalabs-ch-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

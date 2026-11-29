@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Govinfo Agentic Access
+  name: GovInfo Agentic Access
   operation_count: 11
   slug: govinfo-agentic-access
   summary_line: 11 operations
@@ -171,12 +175,22 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.govinfo.gov/privacy
+- group: commercial
+  href: https://artifacts.apis.io/govinfo/terms/govinfo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/govinfo-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/govinfo/data-license/govinfo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/govinfo-data-license.yml
 created: '2024-11-14'
 description: The GovInfo API, provided by the U.S. Government Publishing Office (GPO), provides services for developers and webmasters to access GovInfo content and metadata, including search, packages, granules, collections, related items, and published documents.
 finops:
 - has_sources: false
   method: generated
-  name: Govinfo Finops
+  name: GovInfo Finops
   primary_unit: request
   service_category: API
   slug: govinfo-finops
@@ -187,21 +201,21 @@ modified: '2026-10-06'
 name: GovInfo
 nav: Providers
 network: true
-overview: 'GovInfo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Packages API, Published API, and 2 more. Tagged areas include Federal Government, Government Publishing, Documents, and Open Data.
+overview: 'GovInfo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Collections API, Packages API, Published API, and 2 more. Tagged areas include Federal Government, Government Publishing, Documents, and Open Data.
 
 
   The GovInfo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GovInfo''s developer surface includes authentication, developer portal, documentation, signup flow, GitHub presence, and 12 more developer resources.'
+  GovInfo''s developer surface includes authentication, developer portal, documentation, signup flow, GitHub presence, and 14 more developer resources.'
 plans:
-- name: Govinfo Plans Pricing
+- name: GovInfo Plans Pricing
   plan_count: 3
   slug: govinfo-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 5
-  name: Govinfo Rate Limits
+  name: GovInfo Rate Limits
   slug: govinfo-rate-limits
 rules:
 - authorship: generated
@@ -218,28 +232,39 @@ rules:
   slug: govinfo-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 13.3
+      score: 5.9
+      weight: 0.15
+    base: 35.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.34
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 48.8
+    contract_quality: 53.2
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.6
+  previous_composite: 34.3
   provenance:
     agentic_access: derived
     contracts:
@@ -252,9 +277,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -263,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/govinfo/govinfo-2026-06-20T182303.png
 security:
 - kind: authentication
-  name: Govinfo Authentication
+  name: GovInfo Authentication
   slug: govinfo-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Govinfo Domain Security
+  name: GovInfo Domain Security
   slug: govinfo-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: govinfo

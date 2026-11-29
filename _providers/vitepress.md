@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The VitePress Runtime API provides Vue composition functions and helper utilities for use in custom themes, Vue components, and Markdown pages. Key composables include useData() for accessing site and
@@ -113,15 +117,15 @@ created: '2026-03-18'
 description: VitePress is a Vite and Vue powered static site generator widely used for developer documentation. It converts Markdown content into fast, beautiful documentation sites with support for Vue components embedded directly in Markdown pages. VitePress ships a polished default theme with built-in dark mode, mobile-responsive layout, full-text local search, Algolia DocSearch integration, internationalization, and automatic sitemap generation. VitePress is the official documentation framework used by Vue, Vite, Rollup, Pinia, and many CNCF and open source projects.
 examples:
 - key_count: 5
-  name: Vitepress Config Example
+  name: VitePress Config Example
   slug: vitepress-config-example
 - key_count: 5
-  name: Vitepress Frontmatter Example
+  name: VitePress Frontmatter Example
   slug: vitepress-frontmatter-example
 finops:
 - has_sources: false
   method: generated
-  name: Vitepress Finops
+  name: VitePress Finops
   primary_unit: request
   service_category: API
   slug: vitepress-finops
@@ -135,7 +139,7 @@ json_schemas:
   property_count: 15
   slug: vitepress-frontmatter
 json_structures:
-- name: Vitepress Config Structure
+- name: VitePress Config Structure
   property_count: 0
   slug: vitepress-config-structure
 jsonld:
@@ -156,13 +160,13 @@ overview: 'VitePress is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
   VitePress'' developer surface includes documentation, GitHub presence, and 11 more developer resources.'
 plans:
-- name: Vitepress Plans Pricing
+- name: VitePress Plans Pricing
   plan_count: 3
   slug: vitepress-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Vitepress Rate Limits
+  name: VitePress Rate Limits
   slug: vitepress-rate-limits
 rules:
 - authorship: generated
@@ -178,7 +182,18 @@ rules:
   slug: vitepress-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.9
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 17.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.86
   coverage:
     artifact_dirs: 14
     catalog_earned: 50.8
@@ -188,21 +203,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 16.7
     discoverability: 64.3
-    operational_transparency: 13.2
-  previous_composite: 16.9
+    operational_transparency: 11.9
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -211,7 +227,7 @@ score:
 screenshot: https://apis.io/screenshots/vitepress/vitepress-2026-06-20T201107.png
 security:
 - kind: domain-security
-  name: Vitepress Domain Security
+  name: VitePress Domain Security
   slug: vitepress-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: vitepress

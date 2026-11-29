@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Footprint Agentic Access
+  name: Footprint Analytics Agentic Access
   operation_count: 16
   slug: footprint-agentic-access
   summary_line: 16 operations · 4 acting
@@ -225,7 +229,7 @@ modified: '2026-06-14'
 name: Footprint Analytics
 nav: Providers
 network: true
-overview: 'Footprint Analytics publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chain API, DeFi API, Events API, and 5 more. Tagged areas include Blockchain, DeFi, NFT, GameFi, and Token Analytics.
+overview: 'Footprint Analytics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Chain API, DeFi API, Events API, and 5 more. Tagged areas include Blockchain, DeFi, NFT, Game FI, and Token Analytics.
 
 
   The Footprint Analytics catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -236,7 +240,7 @@ plans:
 - name: Plans
   plan_count: 3
   slug: plans
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -255,7 +259,24 @@ rules:
   slug: footprint-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.09
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.3
@@ -263,15 +284,15 @@ score:
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 57.0
+    contract_quality: 66.1
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 27.5
+    operational_transparency: 19.0
+  previous_composite: 29.1
   provenance:
     agentic_access: derived
     contracts:
@@ -284,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -294,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/footprint/footprint-2026-06-20T181412.png
 security:
 - kind: authentication
-  name: Footprint Authentication
+  name: Footprint Analytics Authentication
   slug: footprint-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Footprint Domain Security
+  name: Footprint Analytics Domain Security
   slug: footprint-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: footprint
@@ -306,7 +327,7 @@ tags:
 - Blockchain
 - DeFi
 - NFT
-- GameFi
+- Game FI
 - Token Analytics
 - On-Chain Data
 - Web3

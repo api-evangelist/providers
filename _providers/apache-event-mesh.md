@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Apache Event Mesh Agentic Access
+  name: Apache EventMesh Agentic Access
   operation_count: 10
   slug: apache-event-mesh-agentic-access
   summary_line: 10 operations · 4 acting
@@ -80,7 +84,7 @@ apis:
   description: The Topic API from Apache EventMesh — 3 operation(s) for topic.
   name: Apache EventMesh Topic API
   slug: apache-event-mesh-topic-api
-artifact_total: 53
+artifact_total: 56
 asyncapis:
 - description: Apache EventMesh provides event-driven messaging via multiple protocols including TCP, HTTP, and gRPC. Events follow the CloudEvents specification. EventMesh decouples event producers and consumers, s
   name: Apache EventMesh Messaging API
@@ -225,7 +229,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Event Mesh Finops
+  name: Apache EventMesh Finops
   primary_unit: request
   service_category: API
   slug: apache-event-mesh-finops
@@ -241,6 +245,15 @@ integrations:
 - description: Cloud-native deployment on Kubernetes with operator support for cluster management.
   name: Kubernetes
 json_schemas:
+- name: ApiResponse
+  property_count: 2
+  slug: apache-event-mesh-api-response
+- name: Client
+  property_count: 8
+  slug: apache-event-mesh-client
+- name: Subscription
+  property_count: 4
+  slug: apache-event-mesh-subscription
 - name: CloudEvents v1.0
   property_count: 10
   slug: cloudevent
@@ -279,7 +292,7 @@ modified: '2026-05-19'
 name: Apache EventMesh
 nav: Providers
 network: true
-overview: 'Apache EventMesh publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messaging API, Client API, Event API, and 4 more. Tagged areas include Apache, CloudEvents, Event-Driven, Messaging, and Open Source.
+overview: 'Apache EventMesh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Messaging API, Client API, Event API, and 4 more. Tagged areas include Apache, CloudEvents, Event-Driven, Messaging, and Open Source.
 
 
   The Apache EventMesh catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -287,13 +300,13 @@ overview: 'Apache EventMesh publishes 7 API contracts indexed on the [APIs.io](h
 
   Apache EventMesh''s developer surface includes documentation, getting-started guide, engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Apache Event Mesh Plans Pricing
+- name: Apache EventMesh Plans Pricing
   plan_count: 3
   slug: apache-event-mesh-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Apache Event Mesh Rate Limits
+  name: Apache EventMesh Rate Limits
   slug: apache-event-mesh-rate-limits
 rules:
 - authorship: generated
@@ -333,7 +346,29 @@ rules:
   slug: apache-event-mesh-spectral-rules
 score:
   band: thin
-  composite: 32.5
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 0.79
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.44
   coverage:
     artifact_dirs: 20
     catalog_earned: 63.4
@@ -343,16 +378,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 53.9
+    contract_quality: 55.5
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 32.5
+  previous_composite: 32.4
   provenance:
     agentic_access: derived
     contracts:
@@ -366,8 +401,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -375,11 +410,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-event-mesh/apache-event-mesh-2026-06-20T172059.png
 security:
 - kind: domain-security
-  name: Apache Event Mesh Domain Security
+  name: Apache EventMesh Domain Security
   slug: apache-event-mesh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Event Mesh Vulnerability Disclosure
+  name: Apache EventMesh Vulnerability Disclosure
   slug: apache-event-mesh-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-event-mesh

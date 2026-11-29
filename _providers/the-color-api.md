@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: The Color Api Agentic Access
+  name: The Color API Agentic Access
   operation_count: 2
   slug: the-color-api-agentic-access
   summary_line: 2 operations
@@ -49,11 +53,13 @@ api_count: 1
 apis:
 - baseURL: https://www.thecolorapi.com
   baseurl_source: spec
+  conformant_ops: 0
   description: Retrieve color information and format conversions for any color input.
   name: The Color API Colors API
   slug: the-color-api-colors-api
 - baseURL: https://www.thecolorapi.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Generate harmonious color palettes from a seed color using color theory.
   name: The Color API Schemes API
   slug: the-color-api-schemes-api
@@ -114,15 +120,15 @@ created: '2025-02-12'
 description: Pass in any valid color and get conversion into any other format, the name of the color, placeholder images and a multitude of schemes.
 examples:
 - key_count: 2
-  name: The Color Api Getcolorinfo Example
+  name: The Color API Getcolorinfo Example
   slug: the-color-api-getColorInfo-example
 - key_count: 2
-  name: The Color Api Getcolorscheme Example
+  name: The Color API Getcolorscheme Example
   slug: the-color-api-getColorScheme-example
 finops:
 - has_sources: false
   method: generated
-  name: The Color Api Finops
+  name: The Color API Finops
   primary_unit: request
   service_category: API
   slug: the-color-api-finops
@@ -133,7 +139,7 @@ json_schemas:
   property_count: 10
   slug: the-color-api-color
 json_structures:
-- name: The Color Api Scheme Response Structure
+- name: The Color API Scheme Response Structure
   property_count: 0
   slug: the-color-api-scheme-response-structure
 jsonld:
@@ -146,7 +152,7 @@ modified: '2026-05-19'
 name: The Color API
 nav: Providers
 network: true
-overview: 'The Color API publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Colors API and Schemes API. Tagged areas include Colors, Design, and Developer Tools.
+overview: 'The Color API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Colors API and Schemes API. Tagged areas include Colors, Design, and Developer Tools.
 
 
   The The Color API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -154,13 +160,13 @@ overview: 'The Color API publishes 2 API contracts indexed on the [APIs.io](http
 
   The Color API''s developer surface includes documentation and 8 more developer resources.'
 plans:
-- name: The Color Api Plans Pricing
+- name: The Color API Plans Pricing
   plan_count: 3
   slug: the-color-api-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 5
-  name: The Color Api Rate Limits
+  name: The Color API Rate Limits
   slug: the-color-api-rate-limits
 rules:
 - authorship: generated
@@ -188,7 +194,18 @@ rules:
   slug: the-color-api-rules
 score:
   band: emerging
-  composite: 23.2
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 24.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.41
   coverage:
     artifact_dirs: 17
     catalog_earned: 40.5
@@ -198,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 53.8
+    contract_quality: 58.6
     developer_ergonomics: 9.5
     discoverability: 39.3
-    operational_transparency: 10.5
-  previous_composite: 23.2
+    operational_transparency: 11.9
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     contracts:
@@ -217,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -228,7 +245,7 @@ score:
 screenshot: https://apis.io/screenshots/the-color-api/the-color-api-2026-06-20T195217.png
 security:
 - kind: domain-security
-  name: The Color Api Domain Security
+  name: The Color API Domain Security
   slug: the-color-api-domain-security
   summary_line: TLSv1.3
 slug: the-color-api

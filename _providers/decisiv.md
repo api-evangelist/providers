@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.4
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 108
+- acting_count: 107
   human_in_the_loop: 0
   name: Decisiv Agentic Access
-  operation_count: 272
+  operation_count: 269
   slug: decisiv-agentic-access
-  summary_line: 272 operations · 108 acting
+  summary_line: 269 operations · 107 acting
 api_count: 7
 apis:
 - description: The original XML Platform API for service providers and dealer systems, covering the lifecycle of a service case — assets, cases, estimates and line items, parts, VMRS, notes, attachments and estimate
@@ -627,6 +631,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/decisiv/terms/decisiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/decisiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/decisiv/privacy/decisiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/decisiv-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/decisiv/compliance/decisiv-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/decisiv-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/decisiv/eligibility/decisiv-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/decisiv-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/decisiv/ai-preferences/decisiv-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/decisiv-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/decisiv/data-license/decisiv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/decisiv-data-license.yml
 created: '2026-08-12'
 description: 'Decisiv is the Reston, Virginia company behind the commercial vehicle industry''s Service Relationship Management (SRM) platform — a cloud service that connects fleets, asset owners, OEMs, dealers, independent service providers and component suppliers around a single service event. The platform orchestrates the whole repair lifecycle: asset registration and VIN-based identification, service requests, case creation, estimates and line items with VMRS coding, parts, labor and additional charges, technician time tasks, notes, attachments, approvals, sublet work between shops, and telematics-driven fault codes and diagnostic readings. Decisiv exposes this through the SRM Gateway APIs — four JSON:API-shaped OpenAPI 3.1 modules (Account Management, Asset Management, Service Management, Telematics) — plus the older Global Assets and Service Provider Swagger 2.0 APIs and the XML Platform API. Access is OAuth 2.0 and provisioned per account; documentation is public but credentials come
   through sales.'
@@ -644,18 +678,18 @@ modified: '2026-08-12'
 name: Decisiv
 nav: Providers
 network: true
-overview: 'Decisiv publishes 70 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Roles API, Account User Roles API, Account Users API, and 67 more. Tagged areas include Company, commercial-vehicle, Fleet Management, service-relationship-management, and Telematics.
+overview: 'Decisiv publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 70 APIs, including Account Roles API, Account User Roles API, Account Users API, and 67 more. Tagged areas include Company, Commercial Vehicle, Fleet Management, Service Relationship Management, and Telematics.
 
 
   The Decisiv catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Decisiv''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 37 more developer resources.'
+  Decisiv''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 43 more developer resources.'
 plans:
 - name: Decisiv Plans Pricing
   plan_count: 0
   slug: decisiv-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Decisiv Rate Limits
@@ -680,23 +714,40 @@ scopes:
   summary_line: 5 scopes · authorizationCode/password
 score:
   band: strong
-  composite: 54.7
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.27
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 62.3
+    contract_quality: 64.3
     developer_ergonomics: 56.5
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 53.8
+    operational_transparency: 26.2
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -711,9 +762,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -745,12 +796,12 @@ skills:
 slug: decisiv
 tags:
 - Company
-- commercial-vehicle
+- Commercial Vehicle
 - Fleet Management
-- service-relationship-management
+- Service Relationship Management
 - Telematics
 - Asset Management
-- maintenance-and-repair
+- Maintenance and Repair
 - Heavy Duty Trucking
 - Transportation
 - Dealer Management

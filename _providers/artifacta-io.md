@@ -17,22 +17,24 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 12
   human_in_the_loop: 0
-  name: Artifacta Io Agentic Access
-  operation_count: 17
+  name: Artifacta Agentic Access
+  operation_count: 20
   slug: artifacta-io-agentic-access
-  summary_line: 17 operations · 10 acting
+  summary_line: 20 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.artifacta.io/v1
@@ -184,6 +187,31 @@ common:
   title: ''
   type: Website
   url: https://artifacta.io/
+- group: commercial
+  href: https://artifacts.apis.io/artifacta-io/terms/artifacta-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artifacta-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artifacta-io/privacy/artifacta-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artifacta-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artifacta-io/eligibility/artifacta-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artifacta-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/artifacta-io/ai-preferences/artifacta-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/artifacta-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/artifacta-io/data-license/artifacta-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artifacta-io-data-license.yml
 created: '2026-11-02'
 description: Artifacta provides durable, deduplicated, session-aware artifact storage for AI agents and LLM pipelines via MCP and API. It helps developers avoid building custom S3 wrappers, offering a reliable store for multi-agent pipelines and LLM workflows.
 image: https://artifacta.io/og-image.png
@@ -203,15 +231,15 @@ overview: 'Artifacta publishes 1 API contract indexed on the [APIs.io](https://a
   The Artifacta catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Artifacta''s developer surface includes support, pricing, getting-started guide, engineering blog, documentation, authentication, and 20 more developer resources.'
+  Artifacta''s developer surface includes support, pricing, getting-started guide, engineering blog, documentation, authentication, and 25 more developer resources.'
 plans:
-- name: Artifacta Io Plans Pricing
+- name: Artifacta Plans Pricing
   plan_count: 2
   slug: artifacta-io-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Artifacta Io Rate Limits
+  name: Artifacta Rate Limits
   slug: artifacta-io-rate-limits
 rules:
 - authorship: generated
@@ -227,24 +255,41 @@ rules:
     warn: 1
   slug: artifacta-io-rules
 score:
-  band: thin
-  composite: 33.8
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 63.8
     catalog_earned_first_party: 16.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 22.8
-    developer_ergonomics: 32.6
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 42.0
+    contract_quality: 23.3
+    developer_ergonomics: 46.9
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -260,21 +305,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Artifacta Io Authentication
+  name: Artifacta Authentication
   slug: artifacta-io-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Artifacta Io Domain Security
+  name: Artifacta Domain Security
   slug: artifacta-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

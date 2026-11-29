@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
+  score: 35.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Ch Robinson Worldwide Agentic Access
+  name: C.H. Robinson Agentic Access
   operation_count: 35
   slug: ch-robinson-worldwide-agentic-access
   summary_line: 35 operations · 24 acting
@@ -328,6 +332,26 @@ common:
   title: ''
   type: Plans
   url: plans/ch-robinson-worldwide-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/ch-robinson-worldwide/terms/ch-robinson-worldwide-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ch-robinson-worldwide-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ch-robinson-worldwide/eligibility/ch-robinson-worldwide-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ch-robinson-worldwide-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ch-robinson-worldwide/ai-preferences/ch-robinson-worldwide-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ch-robinson-worldwide-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ch-robinson-worldwide/data-license/ch-robinson-worldwide-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ch-robinson-worldwide-data-license.yml
 created: '2025-01-01'
 description: C.H. Robinson is one of the world's largest third-party logistics (3PL) providers, offering global freight transportation, supply chain management, customs brokerage, and sourcing of fresh produce. Its Navisphere transportation management system provides end-to-end supply chain planning, purchase order management, execution, freight payment, and business intelligence. C.H. Robinson exposes APIs that allow shippers and carriers to integrate quoting, booking, tracking, documents, and payment workflows directly into their own TMS or ERP platforms.
 features:
@@ -354,7 +378,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ch Robinson Worldwide Finops
+  name: C.H. Robinson Finops
   primary_unit: ''
   service_category: ''
   slug: ch-robinson-worldwide-finops
@@ -476,15 +500,15 @@ modified: '2026-09-16'
 name: C.H. Robinson
 nav: Providers
 network: true
-overview: 'C.H. Robinson publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Documents API, Events API, and 6 more. Tagged areas include Freight, Logistics, Shipping, Supply Chain, and Transportation.
+overview: 'C.H. Robinson publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Authentication API, Documents API, Events API, and 6 more. Tagged areas include Freight, Logistics, Shipping, Supply Chain, and Transportation.
 
 
   The C.H. Robinson catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  C.H. Robinson''s developer surface includes pricing, authentication, documentation, product news, API reference, getting-started guide, support, and 41 more developer resources.'
+  C.H. Robinson''s developer surface includes pricing, authentication, documentation, product news, API reference, getting-started guide, support, and 45 more developer resources.'
 plans:
-- name: Ch Robinson Worldwide Plans Pricing
+- name: C.H. Robinson Plans Pricing
   plan_count: 2
   slug: ch-robinson-worldwide-plans-pricing
 press:
@@ -503,10 +527,10 @@ press:
 - date: ''
   title: In-House Tech and AI Agents Expand Impact
   url: https://www.chrobinson.com/en-us/about-us/newsroom/news/2026/lean-ai-growing-shipper-impact/
-random_paper: 8
+random_paper: 12
 rate_limits:
 - limit_count: 1
-  name: Ch Robinson Worldwide Rate Limits
+  name: C.H. Robinson Rate Limits
   slug: ch-robinson-worldwide-rate-limits
 rules:
 - authorship: generated
@@ -523,23 +547,40 @@ rules:
   slug: ch-robinson-worldwide-rules
 score:
   band: developing
-  composite: 52.8
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.16
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 44
     catalog_earned: 78.8
     catalog_earned_first_party: 16.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 71.7
+    contract_quality: 72.4
     developer_ergonomics: 37.5
-    discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 55.3
+    discoverability: 76.8
+    operational_transparency: 31.0
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -555,9 +596,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -565,11 +606,11 @@ score:
 screenshot: https://apis.io/screenshots/ch-robinson-worldwide/ch-robinson-worldwide-2026-06-20T174153.png
 security:
 - kind: authentication
-  name: Ch Robinson Worldwide Authentication
+  name: C.H. Robinson Authentication
   slug: ch-robinson-worldwide-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Ch Robinson Worldwide Domain Security
+  name: C.H. Robinson Domain Security
   slug: ch-robinson-worldwide-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

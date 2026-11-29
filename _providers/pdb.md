@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Pdb Agentic Access
+  name: RCSB PDB Agentic Access
   operation_count: 28
   slug: pdb-agentic-access
   summary_line: 28 operations · 9 acting
@@ -170,7 +174,7 @@ description: RCSB Protein Data Bank (RCSB PDB) is a scientific data resource pro
 finops:
 - has_sources: true
   method: generated
-  name: Pdb Finops
+  name: RCSB PDB Finops
   primary_unit: request
   service_category: Open Scientific Data API
   slug: pdb-finops
@@ -185,7 +189,7 @@ modified: '2026-10-06'
 name: RCSB PDB
 nav: Providers
 network: true
-overview: 'RCSB PDB publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including General API, Metadata Service API, Search Service API, and 4 more. Tagged areas include Structural Biology, Proteomics, Bioinformatics, Genomics, and Life Sciences.
+overview: 'RCSB PDB publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including General API, Metadata Service API, Search Service API, and 4 more. Tagged areas include Structural Biology, Proteomics, Bioinformatics, Genomics, and Life Sciences.
 
 
   The RCSB PDB catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -193,13 +197,13 @@ overview: 'RCSB PDB publishes 7 API contracts indexed on the [APIs.io](https://a
 
   RCSB PDB''s developer surface includes engineering blog, documentation, getting-started guide, GitHub presence, and 13 more developer resources.'
 plans:
-- name: Pdb Plans Pricing
+- name: RCSB PDB Plans Pricing
   plan_count: 1
   slug: pdb-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 7
-  name: Pdb Rate Limits
+  name: RCSB PDB Rate Limits
   slug: pdb-rate-limits
 rules:
 - authorship: generated
@@ -216,7 +220,24 @@ rules:
   slug: pdb-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.82
+      facet: regulatory
+      mean: 12.1
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.41
   coverage:
     artifact_dirs: 17
     catalog_earned: 52.5
@@ -226,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 40.3
+    contract_quality: 43.5
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 28.2
+    operational_transparency: 26.2
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -245,9 +266,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -255,7 +276,7 @@ score:
 screenshot: https://apis.io/screenshots/pdb/pdb-2026-06-20T191514.png
 security:
 - kind: domain-security
-  name: Pdb Domain Security
+  name: RCSB PDB Domain Security
   slug: pdb-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pdb

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Kubit's hosted Model Context Protocol server. Exposes five tools — getUserContext, getSchema, createReport, getRawData, and searchKubit — that let an MCP-compatible IDE or assistant explore schemas, e
@@ -191,6 +195,36 @@ common:
   title: ''
   type: ChangeLog
   url: changelog/kubit-ai-inc-changelog.yml
+- group: commercial
+  href: https://artifacts.apis.io/kubit-ai-inc/terms/kubit-ai-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kubit-ai-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kubit-ai-inc/privacy/kubit-ai-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kubit-ai-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kubit-ai-inc/compliance/kubit-ai-inc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kubit-ai-inc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kubit-ai-inc/eligibility/kubit-ai-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kubit-ai-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kubit-ai-inc/ai-preferences/kubit-ai-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kubit-ai-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kubit-ai-inc/data-license/kubit-ai-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kubit-ai-inc-data-license.yml
 created: '2026-07-17'
 description: Kubit is a warehouse-native digital analytics platform that runs product analytics directly against a customer's cloud data warehouse with no ETL, and bridges that behavioral data with LLM observability. Kubit maps clickstream behavior, intent, and sentiment onto LLM traces so teams building AI agents can debug and optimize them where they already work. Its semantic layer applies business definitions, data models, and governance policies before any query reaches the warehouse. Kubit's programmatic surface is a hosted Model Context Protocol server at mcp.kubit.ai, protected by OAuth 2.1 with PKCE, plus first-party OpenTelemetry exporters and a set of published agent skills for Claude Code and Cursor. Kubit is backed by Insight Partners.
 image: https://kubit.ai/wp-content/uploads/2024/04/cropped-Kubit-Social-Profile-Image-300x300.png
@@ -206,32 +240,43 @@ network: true
 overview: 'Kubit AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Analytics, Product Analytics, Data Warehouse, and LLM Observability.
 
 
-  Kubit AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, CLI, and 25 more developer resources.'
-random_paper: 21
+  Kubit AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, support, CLI, and 31 more developer resources.'
+random_paper: 5
 scopes:
-- name: Kubit Ai Inc Scopes
+- name: Kubit AI Scopes
   scope_count: 2
   slug: kubit-ai-inc-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 40.8
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 37.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.64
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 37.7
+    operational_transparency: 19.0
+  previous_composite: 40.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -245,9 +290,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,15 +301,15 @@ score:
 screenshot: https://apis.io/screenshots/kubit-ai-inc/kubit-ai-inc-2026-07-25T224318.png
 security:
 - kind: authentication
-  name: Kubit Ai Inc Authentication
+  name: Kubit AI Authentication
   slug: kubit-ai-inc-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Kubit Ai Inc Domain Security
+  name: Kubit AI Domain Security
   slug: kubit-ai-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Kubit Ai Inc Trust Center
+  name: Kubit AI Trust Center
   slug: kubit-ai-inc-trust-center
   summary_line: enumerated, note
 skill_count: 7

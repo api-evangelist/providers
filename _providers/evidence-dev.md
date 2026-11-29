@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://evidence.dev
@@ -106,12 +110,17 @@ common:
   title: ''
   type: Blog
   url: https://evidence.dev/blog
+- group: other
+  href: https://artifacts.apis.io/evidence-dev/compliance/evidence-dev-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/evidence-dev-compliance.yml
 created: '2026-06-20'
 description: Evidence is an open-source (MIT) business-intelligence-as-code framework that turns SQL queries plus Markdown into fast, version-controlled static data apps and dashboards. It is built on Svelte/Vite, runs queries through a DuckDB-WASM "Universal SQL" engine, and is consumed as a framework/CLI rather than a hosted REST API. Evidence Cloud adds managed hosting, a managed query engine, scheduled data syncs, and AI authoring assistance.
 finops:
 - has_sources: true
   method: generated
-  name: Evidence Dev Finops
+  name: Evidence Finops
   primary_unit: ''
   service_category: Analytics and Business Intelligence
   slug: evidence-dev-finops
@@ -122,24 +131,35 @@ modified: '2026-06-20'
 name: Evidence
 nav: Providers
 network: true
-overview: 'Evidence publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Framework (SQL + Markdown), USQL / Query Layer, and Cloud. Tagged areas include Business Intelligence, BI-as-Code, SQL, Markdown, and Data Apps.
+overview: 'Evidence publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Framework (SQL + Markdown), USQL / Query Layer, and Cloud. Tagged areas include Business Intelligence, BI-as-Code, SQL, Markdown, and Data Apps.
 
 
-  Evidence''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  Evidence''s developer surface includes documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Evidence Dev Plans Pricing
+- name: Evidence Plans Pricing
   plan_count: 5
   slug: evidence-dev-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Evidence Dev Rate Limits
+  name: Evidence Rate Limits
   slug: evidence-dev-rate-limits
 score:
   band: emerging
-  composite: 21.4
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 23.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.88
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -147,21 +167,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 0.0
-    contract_quality: 32.1
+    contract_quality: 35.8
     developer_ergonomics: 19.0
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 21.4
+    operational_transparency: 11.9
+  previous_composite: 21.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,11 +191,11 @@ score:
 screenshot: https://apis.io/screenshots/evidence-dev/evidence-dev-2026-06-20T180912.png
 security:
 - kind: domain-security
-  name: Evidence Dev Domain Security
+  name: Evidence Domain Security
   slug: evidence-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Evidence Dev Trust Center
+  name: Evidence Trust Center
   slug: evidence-dev-trust-center
   summary_line: SOC 2
 slug: evidence-dev

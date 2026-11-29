@@ -21,120 +21,124 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 5
-  name: Mv Sistemas Agentic Access
+  name: MV sistemas Agentic Access
   operation_count: 79
   slug: mv-sistemas-agentic-access
   summary_line: 79 operations · 40 acting · 5 human-in-the-loop
 api_count: 18
 apis:
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: Criação e atualização de status de agendamentos
   name: MV sistemas Agendamento API
   slug: mv-sistemas-agendamento-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: Listagem e filtros de Agendamento de performance
   name: MV sistemas Agendamento de performance API
   slug: mv-sistemas-agendamento-de-performance-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect
+  baseurl_source: contract
   description: Cadastro de atendimentos
   name: MV sistemas Atendimento API
   slug: mv-sistemas-atendimento-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/hml/personal-health/api
+  baseurl_source: contract
   description: The Attendance API from MV sistemas — 1 operation(s) for attendance.
   name: MV sistemas Attendance API
   slug: mv-sistemas-attendance-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/patient-audit/api
+  baseurl_source: contract
   description: The Auditoria API from MV sistemas — 2 operation(s) for auditoria.
   name: MV sistemas Auditoria API
   slug: mv-sistemas-auditoria-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/personal-hub-operadora-api
+  baseurl_source: contract
   description: Geração de token temporário para fluxos que exigem validação adicional.
   name: MV sistemas Autenticação API
   slug: mv-sistemas-autentica-o-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/personal-hub-operadora-api
+  baseurl_source: contract
   description: Consulta de dados cadastrais, carteirinhas por CPF e dependentes do titular.
   name: MV sistemas Beneficiário e carteira API
   slug: mv-sistemas-benefici-rio-e-carteira-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/personal-hub-operadora-api
+  baseurl_source: contract
   description: Listas de estados, cidades, bairros, tipos de recurso e especialidades para filtros e formulários.
   name: MV sistemas Cadastros auxiliares API
   slug: mv-sistemas-cadastros-auxiliares-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Clínicas API from MV sistemas — 1 operation(s) for clínicas.
   name: MV sistemas Clínicas API
   slug: mv-sistemas-cl-nicas-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/shared-request-api
+  baseurl_source: contract
   description: The Compartilhamento de Dados API from MV sistemas — 5 operation(s) for compartilhamento de dados.
   name: MV sistemas Compartilhamento de Dados API
   slug: mv-sistemas-compartilhamento-de-dados-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Conta API from MV sistemas — 1 operation(s) for conta.
   name: MV sistemas Conta API
   slug: mv-sistemas-conta-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Convênios API from MV sistemas — 2 operation(s) for convênios.
   name: MV sistemas Convênios API
   slug: mv-sistemas-conv-nios-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: Endpoints relacionados à busca de exames (TUSS)
   name: MV sistemas Exames API
   slug: mv-sistemas-exames-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/personal-hub-operadora-api
+  baseurl_source: contract
   description: Histórico de interações com o relacionamento (call center).
   name: MV sistemas Financeiro e atendimento API
   slug: mv-sistemas-financeiro-e-atendimento-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/health-insurance-store
+  baseurl_source: contract
   description: Operações relacionadas ao cadastro de beneficiários.
   name: MV sistemas Gestão de Beneficiários API
   slug: mv-sistemas-gest-o-de-benefici-rios-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/event-checkin
+  baseurl_source: contract
   description: The Gestão de Eventos API from MV sistemas — 5 operation(s) for gestão de eventos.
   name: MV sistemas Gestão de Eventos API
   slug: mv-sistemas-gest-o-de-eventos-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/health-insurance-store
+  baseurl_source: contract
   description: Operações relacionadas à gestão de pendências e exames.
   name: MV sistemas Gestão de Pendências API
   slug: mv-sistemas-gest-o-de-pend-ncias-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/personal-hub-operadora-api
+  baseurl_source: contract
   description: Rede credenciada, guias e autorizações e acompanhamento de utilização do plano.
   name: MV sistemas Guias e utilização API
   slug: mv-sistemas-guias-e-utiliza-o-api
@@ -143,83 +147,83 @@ apis:
   description: The Horários Disponíveis API from MV sistemas — 1 operation(s) for horários disponíveis.
   name: MV sistemas Horários Disponíveis API
   slug: mv-sistemas-hor-rios-dispon-veis-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Importação de Dados API from MV sistemas — 1 operation(s) for importação de dados.
   name: MV sistemas Importação de Dados API
   slug: mv-sistemas-importa-o-de-dados-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/face-recognition
+  baseurl_source: contract
   description: The Importação de dados biométricos API from MV sistemas — 3 operation(s) for importação de dados biométricos.
   name: MV sistemas Importação de dados biométricos API
   slug: mv-sistemas-importa-o-de-dados-biom-tricos-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/one-touch
+  baseurl_source: contract
   description: The Movimentações de Visitantes API from MV sistemas — 2 operation(s) for movimentações de visitantes.
   name: MV sistemas Movimentações de Visitantes API
   slug: mv-sistemas-movimenta-es-de-visitantes-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/hml
+  baseurl_source: contract
   description: The News API from MV sistemas — 1 operation(s) for news.
   name: MV sistemas News API
   slug: mv-sistemas-news-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/hml
+  baseurl_source: contract
   description: The Notification API from MV sistemas — 2 operation(s) for notification.
   name: MV sistemas Notification API
   slug: mv-sistemas-notification-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/event-checkin
+  baseurl_source: contract
   description: The Parametrização API from MV sistemas — 1 operation(s) for parametrização.
   name: MV sistemas Parametrização API
   slug: mv-sistemas-parametriza-o-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/hml/personal-health/api
+  baseurl_source: contract
   description: The Person API from MV sistemas — 1 operation(s) for person.
   name: MV sistemas Person API
   slug: mv-sistemas-person-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Planos Obstétricos API from MV sistemas — 1 operation(s) for planos obstétricos.
   name: MV sistemas Planos Obstétricos API
   slug: mv-sistemas-planos-obst-tricos-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/hml/personal-health/api
+  baseurl_source: contract
   description: The Presigned API from MV sistemas — 1 operation(s) for presigned.
   name: MV sistemas Presigned API
   slug: mv-sistemas-presigned-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Prestadores/Usuários API from MV sistemas — 1 operation(s) for prestadores/usuários.
   name: MV sistemas Prestadores/Usuários API
   slug: mv-sistemas-prestadores-usu-rios-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/one-touch
+  baseurl_source: contract
   description: The Protocolo de Entrada API from MV sistemas — 2 operation(s) for protocolo de entrada.
   name: MV sistemas Protocolo de Entrada API
   slug: mv-sistemas-protocolo-de-entrada-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/face-recognition
+  baseurl_source: contract
   description: The Protocolo de reconhecimento API from MV sistemas — 1 operation(s) for protocolo de reconhecimento.
   name: MV sistemas Protocolo de reconhecimento API
   slug: mv-sistemas-protocolo-de-reconhecimento-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/prod/face-recognition
+  baseurl_source: contract
   description: The Reconhecimento Facial API from MV sistemas — 2 operation(s) for reconhecimento facial.
   name: MV sistemas Reconhecimento Facial API
   slug: mv-sistemas-reconhecimento-facial-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: Endpoints relacionados à regulação clínica
   name: MV sistemas Regulação API
   slug: mv-sistemas-regula-o-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/clinic-connect/api
+  baseurl_source: contract
   description: The Serviços API from MV sistemas — 1 operation(s) for serviços.
   name: MV sistemas Serviços API
   slug: mv-sistemas-servi-os-api
-- baseURL: https://api.globalhealth.mv/available-appointments/api
-  baseurl_source: declared
+- baseURL: https://api.globalhealth.mv/hml
+  baseurl_source: contract
   description: The User API from MV sistemas — 1 operation(s) for user.
   name: MV sistemas User API
   slug: mv-sistemas-user-api
@@ -438,6 +442,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mv-sistemas-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mv-sistemas/terms/mv-sistemas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mv-sistemas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mv-sistemas/eligibility/mv-sistemas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mv-sistemas-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mv-sistemas/ai-preferences/mv-sistemas-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mv-sistemas-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mv-sistemas/data-license/mv-sistemas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mv-sistemas-data-license.yml
 created: '2026-07-17'
 description: MV (MV Sistemas / MV Global Health) is a Brazilian healthcare technology company founded in 1987 in Recife, and one of Brazil's largest health-IT vendors. Its Global Health Conecta platform publishes a family of OpenAPI 3.0 integration APIs for hospitals, clinics, and health-plan operators — covering clinic scheduling and connectivity, clinical regulation, patient-care records, entry protocols, consent-based patient data sharing, events and check-in, beneficiary management, health-plan operator hubs, notifications, and facial-recognition biometrics. All APIs authenticate with an x-api-key header and require an active contract with MV Global Health.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mv-sistemas.png
@@ -446,14 +470,14 @@ modified: '2026-07-20'
 name: MV sistemas
 nav: Providers
 network: true
-overview: 'MV sistemas publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agendamento API, Agendamento de performance API, Atendimento API, and 32 more. Tagged areas include Company, Healthcare, Health IT, Hospitals, and Clinics.
+overview: 'MV sistemas publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Agendamento API, Agendamento de performance API, Atendimento API, and 32 more. Tagged areas include Company, Healthcare, Health IT, Hospitals, and Clinics.
 
 
   The MV sistemas catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  MV sistemas'' developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, and 16 more developer resources.'
-random_paper: 17
+  MV sistemas'' developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, and 20 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -469,22 +493,39 @@ rules:
   slug: mv-sistemas-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 43.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 12.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 40.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.33
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 59.8
+    contract_quality: 60.7
     developer_ergonomics: 53.0
     discoverability: 78.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -492,7 +533,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 41.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -508,9 +555,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 21.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -518,11 +565,11 @@ score:
 screenshot: https://apis.io/screenshots/mv-sistemas/mv-sistemas-2026-08-07T184458.png
 security:
 - kind: authentication
-  name: Mv Sistemas Authentication
+  name: MV sistemas Authentication
   slug: mv-sistemas-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Mv Sistemas Domain Security
+  name: MV sistemas Domain Security
   slug: mv-sistemas-domain-security
   summary_line: TLSv1.3
 skill_count: 3

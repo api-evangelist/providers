@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: Contact
   url: https://www.pdiessentials.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/skupos/terms/skupos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skupos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skupos/eligibility/skupos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skupos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/skupos/ai-preferences/skupos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/skupos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/skupos/data-license/skupos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skupos-data-license.yml
 created: '2026-07-17'
 description: Skupos is a retail technology platform for the convenience store industry that connects independent c-store retailers, distributors, and consumer brands through a single data network. Its SaaS platform delivers scan-data automation, back-office and financial management, tobacco scan-data incentives, digital loyalty and funded promotions, and GasBuddy integration. Founded in 2016 and backed by Insight Partners, Skupos was acquired by PDI Technologies in 2023 and now operates as part of the PDI Essentials product suite. Skupos runs an authenticated production API at api.skupos.com but publishes no public API specification, developer portal, or client SDKs.
 image: https://www.pdiessentials.com/_astro/logo-essentials.Rgnh57UP_ZhMMfU.webp
@@ -92,13 +116,24 @@ network: true
 overview: 'Skupos is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail Technology, Convenience Stores, Scan Data, and Loyalty.
 
 
-  Skupos'' developer surface includes support, pricing, and 7 more developer resources.'
-random_paper: 5
+  Skupos'' developer surface includes support, pricing, and 11 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 13.2
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.76
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 13.2
+  previous_composite: 14.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

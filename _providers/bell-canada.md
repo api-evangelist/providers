@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -291,6 +295,11 @@ common:
   title: ''
   type: Company
   url: https://www.bce.ca
+- group: other
+  href: https://artifacts.apis.io/bell-canada/privacy/bell-canada-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bell-canada-privacy-policy.yml
 created: '2026-07-25'
 description: 'Bell Canada is Canada''s largest communications company and the principal operating subsidiary of BCE Inc., providing wireless, wireline, internet, television and enterprise network services across Canada, and operating Bell Media as the country''s largest broadcaster. As a facilities-based mobile network operator and broadband carrier it sits at the connectivity layer of the telecom value chain, and its public API posture reflects that: Bell runs a real developer portal at developer.bell.ca whose only published API suite is a set of four TM Forum Open API aligned B2B service management interfaces — Trouble Ticket (TMF621), Service Order (TMF641), Resource Inventory (TMF639) and Change Management (TMF655) — for enterprise and wholesale partners integrating their ITSM systems with Bell. The Swagger 2.0 definitions and PDF specifications are downloadable without a login, but access to the sandbox and to any live endpoint requires a business registration form and manual approval;
   no base URL, no credential scheme and no self-serve key issuance is published, and the documented request examples redact the credential as a literal SECURITY_CREDENTIALS placeholder. Bell publishes no first-party CAMARA network APIs and runs no Open Gateway portal of its own. Its network APIs reach developers indirectly, through EnStream LP — the identity and fraud-signal joint venture Bell Mobility owns with Rogers and TELUS — which announced a partnership with Aduna, the Ericsson-and-carrier joint venture, on 27 February 2025 to distribute Canadian Number Verification and SIM Swap signals through Aduna''s CAMARA-aligned global channel. Bell is therefore an aggregator-mediated carrier: partner-gated on its own surface, reachable by developers only through a third party.'
@@ -300,14 +309,14 @@ modified: '2026-07-25'
 name: Bell Canada
 nav: Providers
 network: true
-overview: 'Bell Canada publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cancel Service Order API, Change Request API, events subscription API, and 6 more. Tagged areas include Telecommunications, Canada, Mobile Network Operator, Broadband, and 5G.
+overview: 'Bell Canada publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Cancel Service Order API, Change Request API, events subscription API, and 6 more. Tagged areas include Telecommunications, Canada, Mobile Network Operator, Broadband, and 5G.
 
 
   The Bell Canada catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bell Canada''s developer surface includes authentication, sandbox, code examples, getting-started guide, support, documentation, API reference, and 32 more developer resources.'
-random_paper: 4
+  Bell Canada''s developer surface includes authentication, sandbox, code examples, getting-started guide, support, documentation, API reference, and 33 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -323,22 +332,39 @@ rules:
   slug: bell-canada-rules
 score:
   band: developing
-  composite: 47.8
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.81
+      facet: regulatory
+      mean: 20.4
+      score: 25.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 44.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.35
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 54.6
     developer_ergonomics: 66.1
     discoverability: 62.5
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -346,7 +372,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 47.3
+  previous_composite: 47.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,8 +389,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

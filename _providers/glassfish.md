@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Built-in REST administration API exposed by the GlassFish Domain Administration Server (DAS) for managing domains, applications, JDBC and JMS resources, clusters, monitoring data, and configuration. S
@@ -105,10 +109,21 @@ overview: 'Eclipse GlassFish is listed with 1 API on the [APIs.io](https://apis.
 
 
   Eclipse GlassFish''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
-random_paper: 4
+random_paper: 2
 score:
   band: minimal
-  composite: 10.0
+  composite: 9.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 11.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.2
   coverage:
     artifact_dirs: 5
     catalog_earned: 37.0
@@ -123,16 +138,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 10.0
+    operational_transparency: 19.0
+  previous_composite: 9.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +157,7 @@ score:
 screenshot: https://apis.io/screenshots/glassfish/glassfish-2026-06-20T181901.png
 security:
 - kind: domain-security
-  name: Glassfish Domain Security
+  name: Eclipse GlassFish Domain Security
   slug: glassfish-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: glassfish

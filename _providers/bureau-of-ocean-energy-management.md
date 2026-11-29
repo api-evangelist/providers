@@ -1,12 +1,11 @@
 ---
 access_model:
-  confidence: high
-  label: Paid
+  confidence: low
+  label: Unknown
   onboarding: unknown
-  pricing: paid
+  pricing: unknown
   public: false
   source:
-  - finops
   - authentication
   - rate-limits
   - security
@@ -22,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bureau Of Ocean Energy Management Agentic Access
+  name: Bureau of Ocean Energy Management Agentic Access
   operation_count: 17
   slug: bureau-of-ocean-energy-management-agentic-access
   summary_line: 17 operations
@@ -57,45 +60,53 @@ apis:
   slug: espis
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Bureau of Ocean Energy Management — 1 operation(s) for catalog.
   name: Bureau of Ocean Energy Management Catalog API
   slug: bureau-of-ocean-energy-management-catalog-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 2
   description: The Collection API from Bureau of Ocean Energy Management — 2 operation(s) for collection.
   name: Bureau of Ocean Energy Management Collection API
   slug: bureau-of-ocean-energy-management-collection-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 2
   description: The Geoservice-Beta API from Bureau of Ocean Energy Management — 6 operation(s) for geoservice-beta.
   name: Bureau of Ocean Energy Management Geoservice Beta API
   slug: bureau-of-ocean-energy-management-geoservice-beta-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 2
   description: The OgcItem API from Bureau of Ocean Energy Management — 4 operation(s) for ogcitem.
   name: Bureau of Ocean Energy Management Ogc Item API
   slug: bureau-of-ocean-energy-management-ogcitem-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 1
   description: The OgcItemAggregation API from Bureau of Ocean Energy Management — 1 operation(s) for ogcitemaggregation.
   name: Bureau of Ocean Energy Management Ogc Item Aggregation API
   slug: bureau-of-ocean-energy-management-ogcitemaggregation-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 0
   description: The OgcRoot API from Bureau of Ocean Energy Management — 1 operation(s) for ogcroot.
   name: Bureau of Ocean Energy Management Ogc Root API
   slug: bureau-of-ocean-energy-management-ogcroot-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 1
   description: The OgcRootConformance API from Bureau of Ocean Energy Management — 1 operation(s) for ogcrootconformance.
   name: Bureau of Ocean Energy Management Ogc Root Conformance API
   slug: bureau-of-ocean-energy-management-ogcrootconformance-api
 - baseURL: https://hub.marinecadastre.gov/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Queryable API from Bureau of Ocean Energy Management — 1 operation(s) for queryable.
   name: Bureau of Ocean Energy Management Queryable API
   slug: bureau-of-ocean-energy-management-queryable-api
-artifact_total: 26
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/bureau-of-ocean-energy-management/agentic-access/bureau-of-ocean-energy-management-agentic-access.yml
@@ -259,18 +270,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/bureau-of-ocean-energy-management-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/bureau-of-ocean-energy-management/terms/bureau-of-ocean-energy-management-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bureau-of-ocean-energy-management-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/bureau-of-ocean-energy-management/data-license/bureau-of-ocean-energy-management-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bureau-of-ocean-energy-management-data-license.yml
 created: '2024-11-30'
 description: The Bureau of Ocean Energy Management (BOEM) manages the nation's offshore resources in an environmentally and economically responsible way. BOEM oversees the responsible development of U.S. Outer Continental Shelf energy and mineral resources while protecting the environment and conserving natural resources.
 finops:
-- has_sources: false
-  method: generated
-  name: Bureau Of Ocean Energy Management Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: Bureau of Ocean Energy Management Finops
+  primary_unit: ''
+  service_category: ''
   slug: bureau-of-ocean-energy-management-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bureau-of-ocean-energy-management.png
 json_schemas:
+- name: Catalog
+  property_count: 0
+  slug: bureau-of-ocean-energy-management-catalog
 - name: CollectionWithLinksDto
   property_count: 8
   slug: bureau-of-ocean-energy-management-collection-with-links-dto
@@ -283,6 +307,12 @@ json_schemas:
 - name: FeatureServerDto
   property_count: 35
   slug: bureau-of-ocean-energy-management-feature-server-dto
+- name: OgcApiConformancePageDto
+  property_count: 2
+  slug: bureau-of-ocean-energy-management-ogc-api-conformance-page-dto
+- name: OgcItemAggregationResponseDto
+  property_count: 3
+  slug: bureau-of-ocean-energy-management-ogc-item-aggregation-response-dto
 - name: OgcItemDto
   property_count: 5
   slug: bureau-of-ocean-energy-management-ogc-item-dto
@@ -303,21 +333,21 @@ modified: '2026-10-20'
 name: Bureau of Ocean Energy Management
 nav: Providers
 network: true
-overview: 'Bureau of Ocean Energy Management publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Collection API, Geoservice Beta API, and 7 more. Tagged areas include Energy, Federal Government, Marine, Ocean, and GIS.
+overview: 'Bureau of Ocean Energy Management publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Catalog API, Collection API, Geoservice Beta API, and 7 more. Tagged areas include Energy, Federal Government, Marine, Ocean, and GIS.
 
 
   The Bureau of Ocean Energy Management catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bureau of Ocean Energy Management''s developer surface includes developer portal, engineering blog, documentation, support, authentication, and 30 more developer resources.'
+  Bureau of Ocean Energy Management''s developer surface includes developer portal, engineering blog, documentation, support, authentication, and 32 more developer resources.'
 plans:
-- name: Bureau Of Ocean Energy Management Plans Pricing
+- name: Bureau of Ocean Energy Management Plans Pricing
   plan_count: 0
   slug: bureau-of-ocean-energy-management-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Bureau Of Ocean Energy Management Rate Limits
+  name: Bureau of Ocean Energy Management Rate Limits
   slug: bureau-of-ocean-energy-management-rate-limits
 rules:
 - authorship: generated
@@ -334,9 +364,20 @@ rules:
   slug: bureau-of-ocean-energy-management-rules
 score:
   band: developing
-  composite: 43.3
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    base: 43.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.03
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
@@ -344,18 +385,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 33.3
-    contract_quality: 55.0
+    contract_quality: 60.5
     developer_ergonomics: 45.2
-    discoverability: 74.1
-    operational_transparency: 18.4
+    discoverability: 85.7
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 43.3
+  previous_composite: 46.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -371,8 +412,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -381,15 +422,15 @@ score:
 screenshot: https://apis.io/screenshots/bureau-of-ocean-energy-management/bureau-of-ocean-energy-management-2026-06-20T173814.png
 security:
 - kind: authentication
-  name: Bureau Of Ocean Energy Management Authentication
+  name: Bureau of Ocean Energy Management Authentication
   slug: bureau-of-ocean-energy-management-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bureau Of Ocean Energy Management Domain Security
+  name: Bureau of Ocean Energy Management Domain Security
   slug: bureau-of-ocean-energy-management-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bureau Of Ocean Energy Management Vulnerability Disclosure
+  name: Bureau of Ocean Energy Management Vulnerability Disclosure
   slug: bureau-of-ocean-energy-management-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: bureau-of-ocean-energy-management

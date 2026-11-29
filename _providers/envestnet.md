@@ -1,43 +1,49 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
+  confidence: high
+  label: Enterprise
   onboarding: unknown
-  pricing: freemium
+  pricing: enterprise
   public: false
   source:
-  - plans
+  - finops
+  - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 76
   human_in_the_loop: 2
@@ -147,12 +153,21 @@ apis:
   description: The View API from Envestnet — 11 operation(s) for view.
   name: Envestnet View API
   slug: envestnet-view-api
+- description: 'REST APIs for the Envestnet wealth platform listed on the Envestnet Developer Portal: Account Opening (manage the account opening process for finalized proposals), Client Management and Client Managem'
+  name: Envestnet Platform APIs
+  slug: envestnet-platform-apis
+- description: 'Tamarac APIs on the Envestnet Developer Portal: the Batch API (generate and download bulk Tamarac data with pre-defined and customizable reports) and the External API (retrieve real-time Tamarac clien'
+  name: Envestnet Tamarac APIs
+  slug: envestnet-tamarac-apis
+- description: 'MoneyGuide financial-planning APIs on the Envestnet Developer Portal: Goals (summary of a client''s goals, expenses and assumptions, with create, edit and delete), Monte Carlo (display updated plan res'
+  name: Envestnet MoneyGuide APIs
+  slug: envestnet-moneyguide-apis
 - baseURL: /
   baseurl_source: spec
   description: Provider Accounts API
   name: Envestnet Provider Accounts API
   slug: envestnet-provider-accounts-api
-artifact_total: 446
+artifact_total: 535
 collections:
 - collection_type: open
   name: Envestnet Aggregation APIs Account Token API
@@ -218,16 +233,104 @@ collections:
   name: Envestnet Aggregation APIs Account Token View API
   slug: open-envestnet-view-api
 common:
+- group: design
+  href: https://artifacts.apis.io/envestnet/rules/envestnet-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/envestnet-rules.yml
+- group: design
+  href: https://artifacts.apis.io/envestnet/rules/envestnet-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/envestnet-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/envestnet/json-ld/envestnet-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/envestnet-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/envestnet/vocabulary/envestnet-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/envestnet-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/envestnet/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/envestnet/data-model/envestnet-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/envestnet-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/envestnet/conventions/envestnet-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/envestnet-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/envestnet/sandbox/envestnet-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/envestnet-sandbox.yml
+- group: auth
+  href: https://artifacts.apis.io/envestnet/authentication/envestnet-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/envestnet-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/envestnet/errors/envestnet-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/envestnet-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/envestnet/conformance/envestnet-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/envestnet-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/envestnet/overlays/envestnet-account-token-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/envestnet-account-token-api-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/envestnet/llms/envestnet-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/envestnet-llms.txt
+- group: other
+  href: https://artifacts.apis.io/envestnet/hosts/envestnet-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/envestnet-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/envestnet/integrations/envestnet-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/envestnet-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/envestnet/vendors/envestnet-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/envestnet-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/envestnet/packages/envestnet-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/envestnet-packages.yml
+- group: build
+  href: https://artifacts.apis.io/envestnet/packages/envestnet-packages.yml
+  title: ''
+  type: Packages
+  url: packages/envestnet-packages.yml
 - group: commercial
-  href: https://artifacts.apis.io/envestnet/plans/envestnet-plans-pricing.yml
   title: ''
-  type: Plans
-  url: plans/envestnet-plans-pricing.yml
-- group: operate
-  href: https://artifacts.apis.io/envestnet/rate-limits/envestnet-rate-limits.yml
+  type: Pricing
+  url: https://www.envestnet.com/wealth-management/pricing-innovation-good-manual-billing-can-be-painful
+- group: other
   title: ''
-  type: RateLimits
-  url: rate-limits/envestnet-rate-limits.yml
+  type: Leadership
+  url: https://www.envestnet.com/leadership
 - group: commercial
   href: https://artifacts.apis.io/envestnet/finops/envestnet-finops.yml
   title: ''
@@ -253,10 +356,6 @@ common:
   title: ''
   type: DomainSecurity
   url: security/envestnet-domain-security.yml
-- group: build
-  title: ''
-  type: GitHubOrganization
-  url: https://github.com/yodlee
 - group: company
   title: ''
   type: Website
@@ -265,6 +364,30 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.envestnet.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.envestnet.com/products/envestnet
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developer.envestnet.com/products/envestnet/client-management-docs
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.envestnet.com/
+- group: start
+  title: ''
+  type: Login
+  url: https://api.envestnet.com/secure/login/login.jsp
+- group: auth
+  title: ''
+  type: TrustCenter
+  url: https://trust.envestnet.com/en-US/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.envestnet.com/security
 - group: operate
   title: ''
   type: ReleaseNotes
@@ -277,6 +400,10 @@ common:
   title: ''
   type: Events
   url: https://developer.envestnet.com/resources?type=events
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.envestnet.com/blog
 - group: operate
   title: ''
   type: Contact
@@ -284,21 +411,33 @@ common:
 - group: company
   title: ''
   type: Press
-  url: https://www.envestnet.com/press
+  url: https://www.envestnet.com/newsroom
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://www.envestnet.com/privacy
+  url: https://trust.envestnet.com/en-US/privacy
 - group: commercial
   title: ''
   type: TermsOfService
-  url: https://www.envestnet.com/legal
+  url: https://trust.envestnet.com/en-US/legal
 - group: company
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/envestnet/
+coverage:
+  checked: '2026-11-11'
+  detail: Envestnet's developer portal lists its platform, Tamarac and MoneyGuide APIs publicly, but every /docs and /docs/api reference page 302-redirects to developer.envestnet.com/user/login, and the only route for outsiders is Contact Sales.
+  evidence:
+  - status: 302
+    url: https://developer.envestnet.com/products/envestnet/account-opening/docs/api
+  - status: 302
+    url: https://developer.envestnet.com/products/tamarac/external-api/docs/api
+  - status: 200
+    url: https://developer.envestnet.com/products/envestnet
+  reason: customer-only-docs
+  state: gated
 created: '2023-11-20'
-description: Envestnet is an ever-evolving network of data-driven services, products, tools, and technologies designed to enable the Intelligent Financial Life. Our robust financial wellness ecosystem offers solutions for every role in the financial advice industry, including the Yodlee account aggregation, verification, credit, insights, and personalized view APIs.
+description: Envestnet is a wealth management technology company whose Adaptive WealthTech platform serves financial advisors, enterprises and wealth firms with connected technology, data and AI solutions, including the Envestnet platform, MoneyGuide financial planning and Tamarac portfolio management and reporting. Its developer portal at developer.envestnet.com documents APIs for account opening, client management, data extracts, digital advice, insights, performance reporting, proposal prefill, service requests and single sign-on, plus MoneyGuide (goals, Monte Carlo) and Tamarac (batch and external) APIs. Envestnet completed the sale of Yodlee, Inc. to STG on 2025-09-02; the Yodlee aggregation APIs profiled here are now documented on Yodlee's own developer portal.
 finops:
 - has_sources: true
   method: generated
@@ -315,6 +454,15 @@ json_schemas:
 - name: AccessTokens
   property_count: 3
   slug: envestnet-accesstokens
+- name: AccountBalanceResponse
+  property_count: 1
+  slug: envestnet-account-balance-response
+- name: AccountHistoricalBalancesResponse
+  property_count: 1
+  slug: envestnet-account-historical-balances-response
+- name: AccountResponse
+  property_count: 1
+  slug: envestnet-account-response
 - name: Account
   property_count: 108
   slug: envestnet-account
@@ -369,6 +517,12 @@ json_schemas:
 - name: AmountRange
   property_count: 3
   slug: envestnet-amountrange
+- name: ApiKeyRequest
+  property_count: 1
+  slug: envestnet-api-key-request
+- name: ApiKeyResponse
+  property_count: 1
+  slug: envestnet-api-key-response
 - name: ApiKeyOutput
   property_count: 4
   slug: envestnet-apikeyoutput
@@ -498,6 +652,9 @@ json_schemas:
 - name: ChangeValue
   property_count: 7
   slug: envestnet-changevalue
+- name: ClientCredentialTokenResponse
+  property_count: 1
+  slug: envestnet-client-credential-token-response
 - name: ClientCredentialToken
   property_count: 3
   slug: envestnet-clientcredentialtoken
@@ -510,12 +667,21 @@ json_schemas:
 - name: ClientTrustedAdvisorTxt
   property_count: 1
   slug: envestnet-clienttrustedadvisortxt
+- name: ConfigsNotificationResponse
+  property_count: 1
+  slug: envestnet-configs-notification-response
 - name: ConfigsNotificationEvent
   property_count: 2
   slug: envestnet-configsnotificationevent
 - name: ConfigsNotificationResponse
   property_count: 1
   slug: envestnet-configsnotificationresponse
+- name: ConsentHistoryResponse
+  property_count: 1
+  slug: envestnet-consent-history-response
+- name: ConsentPreferencesResponse
+  property_count: 3
+  slug: envestnet-consent-preferences-response
 - name: Consent
   property_count: 25
   slug: envestnet-consent
@@ -555,6 +721,12 @@ json_schemas:
 - name: CoverageAmount
   property_count: 5
   slug: envestnet-coverageamount
+- name: CreateConfigsNotificationEventRequest
+  property_count: 1
+  slug: envestnet-create-configs-notification-event-request
+- name: CreateConsentRequest
+  property_count: 3
+  slug: envestnet-create-consent-request
 - name: CreateAccountInfo
   property_count: 13
   slug: envestnet-createaccountinfo
@@ -573,6 +745,9 @@ json_schemas:
 - name: CreateConsentRequest
   property_count: 3
   slug: envestnet-createconsentrequest
+- name: CreatedAccountResponse
+  property_count: 1
+  slug: envestnet-created-account-response
 - name: CreatedAccountInfo
   property_count: 3
   slug: envestnet-createdaccountinfo
@@ -582,6 +757,24 @@ json_schemas:
 - name: CreatedConsentResponse
   property_count: 1
   slug: envestnet-createdconsentresponse
+- name: CreditAcceleratorFileResponse
+  property_count: 5
+  slug: envestnet-credit-accelerator-file-response
+- name: CreditAcceleratorFile
+  property_count: 10
+  slug: envestnet-credit-accelerator-file
+- name: CreditAcceleratorGenerateRequest
+  property_count: 3
+  slug: envestnet-credit-accelerator-generate-request
+- name: CreditAcceleratorRefreshRequest
+  property_count: 1
+  slug: envestnet-credit-accelerator-refresh-request
+- name: CreditAcceleratorStatementResponse
+  property_count: 5
+  slug: envestnet-credit-accelerator-statement-response
+- name: CreditAcceleratorStatusResponse
+  property_count: 6
+  slug: envestnet-credit-accelerator-status-response
 - name: CreditAcceleratorAccount
   property_count: 110
   slug: envestnet-creditacceleratoraccount
@@ -762,6 +955,9 @@ json_schemas:
 - name: CustomDisplayData
   property_count: 5
   slug: envestnet-customdisplaydata
+- name: customerSubscriptions
+  property_count: 1
+  slug: envestnet-customer-subscriptions
 - name: CustomerConfiguration
   property_count: 6
   slug: envestnet-customerconfiguration
@@ -771,6 +967,12 @@ json_schemas:
 - name: customerSubscriptions
   property_count: 1
   slug: envestnet-customersubscriptions
+- name: DataExtractsEventResponse
+  property_count: 1
+  slug: envestnet-data-extracts-event-response
+- name: DataExtractsUserDataResponse
+  property_count: 1
+  slug: envestnet-data-extracts-user-data-response
 - name: DataExtractsAccount
   property_count: 105
   slug: envestnet-dataextractsaccount
@@ -816,6 +1018,15 @@ json_schemas:
 - name: DeletePreference
   property_count: 3
   slug: envestnet-deletepreference
+- name: DerivedHoldingSummaryResponse
+  property_count: 2
+  slug: envestnet-derived-holding-summary-response
+- name: DerivedNetworthResponse
+  property_count: 1
+  slug: envestnet-derived-networth-response
+- name: DerivedTransactionSummaryResponse
+  property_count: 2
+  slug: envestnet-derived-transaction-summary-response
 - name: DerivedCategorySummary
   property_count: 6
   slug: envestnet-derivedcategorysummary
@@ -870,6 +1081,12 @@ json_schemas:
 - name: DetailCategoryTrend
   property_count: 11
   slug: envestnet-detailcategorytrend
+- name: DocumentDownloadResponse
+  property_count: 1
+  slug: envestnet-document-download-response
+- name: DocumentResponse
+  property_count: 1
+  slug: envestnet-document-response
 - name: Document
   property_count: 8
   slug: envestnet-document
@@ -891,6 +1108,9 @@ json_schemas:
 - name: Email
   property_count: 2
   slug: envestnet-email
+- name: EntityDetailResponse
+  property_count: 1
+  slug: envestnet-entity-detail-response
 - name: entityconfig
   property_count: 2
   slug: envestnet-entityconfig
@@ -906,6 +1126,12 @@ json_schemas:
 - name: ErrorInfo
   property_count: 4
   slug: envestnet-errorinfo
+- name: EvaluateAddressRequest
+  property_count: 1
+  slug: envestnet-evaluate-address-request
+- name: EvaluateAddressResponse
+  property_count: 2
+  slug: envestnet-evaluate-address-response
 - name: EvaluateAccountAddress
   property_count: 10
   slug: envestnet-evaluateaccountaddress
@@ -953,10 +1179,31 @@ json_schemas:
   slug: envestnet-historicalbalance
 - name: HolderProfileResponse
   property_count: 1
+  slug: envestnet-holder-profile-response
+- name: HolderProfileResponse
+  property_count: 1
   slug: envestnet-holderprofileresponse
+- name: HoldingAssetClassificationListResponse
+  property_count: 1
+  slug: envestnet-holding-asset-classification-list-response
+- name: HoldingIdListResponse
+  property_count: 1
+  slug: envestnet-holding-id-list-response
+- name: HoldingRequest
+  property_count: 1
+  slug: envestnet-holding-request
+- name: HoldingResponse
+  property_count: 1
+  slug: envestnet-holding-response
 - name: Holding
   property_count: 41
   slug: envestnet-holding
+- name: HoldingSecuritiesResponse
+  property_count: 1
+  slug: envestnet-holding-securities-response
+- name: HoldingTypeListResponse
+  property_count: 1
+  slug: envestnet-holding-type-list-response
 - name: HoldingAssetClassificationListResponse
   property_count: 1
   slug: envestnet-holdingassetclassificationlistresponse
@@ -984,6 +1231,9 @@ json_schemas:
 - name: Identifier
   property_count: 2
   slug: envestnet-identifier
+- name: InsightDetailsResponse
+  property_count: 1
+  slug: envestnet-insight-details-response
 - name: InsightDetail
   property_count: 4
   slug: envestnet-insightdetail
@@ -1041,6 +1291,21 @@ json_schemas:
 - name: Option
   property_count: 3
   slug: envestnet-option
+- name: PaymentAccountBalanceResponse
+  property_count: 1
+  slug: envestnet-payment-account-balance-response
+- name: PaymentAccountHolderResponse
+  property_count: 1
+  slug: envestnet-payment-account-holder-response
+- name: PaymentAccountResponse
+  property_count: 1
+  slug: envestnet-payment-account-response
+- name: PaymentProcessorTokenRequest
+  property_count: 2
+  slug: envestnet-payment-processor-token-request
+- name: PaymentProcessorTokenResponse
+  property_count: 1
+  slug: envestnet-payment-processor-token-response
 - name: PaymentAccount
   property_count: 9
   slug: envestnet-paymentaccount
@@ -1077,6 +1342,9 @@ json_schemas:
 - name: PaymentProfile
   property_count: 3
   slug: envestnet-paymentprofile
+- name: PeerDataResponse
+  property_count: 1
+  slug: envestnet-peer-data-response
 - name: PeerData
   property_count: 8
   slug: envestnet-peerdata
@@ -1107,6 +1375,24 @@ json_schemas:
 - name: Preferences
   property_count: 5
   slug: envestnet-preferences
+- name: ProviderAccountDetailResponse
+  property_count: 1
+  slug: envestnet-provider-account-detail-response
+- name: ProviderAccountRefreshRequest
+  property_count: 2
+  slug: envestnet-provider-account-refresh-request
+- name: ProviderAccountRequest
+  property_count: 6
+  slug: envestnet-provider-account-request
+- name: ProviderAccountResponse
+  property_count: 1
+  slug: envestnet-provider-account-response
+- name: ProviderDetailResponse
+  property_count: 1
+  slug: envestnet-provider-detail-response
+- name: ProviderResponse
+  property_count: 1
+  slug: envestnet-provider-response
 - name: ProviderAccount
   property_count: 14
   slug: envestnet-provideraccount
@@ -1140,6 +1426,9 @@ json_schemas:
 - name: ProviderResponse
   property_count: 1
   slug: envestnet-providerresponse
+- name: ProvidersCountResponse
+  property_count: 1
+  slug: envestnet-providers-count-response
 - name: Providers
   property_count: 25
   slug: envestnet-providers
@@ -1155,6 +1444,9 @@ json_schemas:
 - name: RealEstateAccount
   property_count: 2
   slug: envestnet-realestateaccount
+- name: RecommendationResponse
+  property_count: 1
+  slug: envestnet-recommendation-response
 - name: Recommendation
   property_count: 3
   slug: envestnet-recommendation
@@ -1169,7 +1461,16 @@ json_schemas:
   slug: envestnet-recommendationresponse
 - name: RefreshProviderAccountResponse
   property_count: 1
+  slug: envestnet-refresh-provider-account-response
+- name: RefreshProviderAccountResponse
+  property_count: 1
   slug: envestnet-refreshprovideraccountresponse
+- name: RenewConsentRequest
+  property_count: 3
+  slug: envestnet-renew-consent-request
+- name: RenewConsentResponse
+  property_count: 3
+  slug: envestnet-renew-consent-response
 - name: Renewal
   property_count: 2
   slug: envestnet-renewal
@@ -1206,6 +1507,9 @@ json_schemas:
 - name: SegementationParameter
   property_count: 2
   slug: envestnet-segementationparameter
+- name: StatementResponse
+  property_count: 1
+  slug: envestnet-statement-response
 - name: Statement
   property_count: 19
   slug: envestnet-statement
@@ -1245,6 +1549,21 @@ json_schemas:
 - name: TotalCount
   property_count: 1
   slug: envestnet-totalcount
+- name: TransactionCategorizationRuleRequest
+  property_count: 1
+  slug: envestnet-transaction-categorization-rule-request
+- name: TransactionCategorizationRuleResponse
+  property_count: 1
+  slug: envestnet-transaction-categorization-rule-response
+- name: TransactionCategorizationRule
+  property_count: 6
+  slug: envestnet-transaction-categorization-rule
+- name: TransactionCategoryRequest
+  property_count: 3
+  slug: envestnet-transaction-category-request
+- name: TransactionCategoryResponse
+  property_count: 1
+  slug: envestnet-transaction-category-response
 - name: Transaction
   property_count: 43
   slug: envestnet-transaction
@@ -1323,6 +1642,21 @@ json_schemas:
 - name: Triggers
   property_count: 1
   slug: envestnet-triggers
+- name: UpdateCategoryRequest
+  property_count: 4
+  slug: envestnet-update-category-request
+- name: UpdateConfigsNotificationEventRequest
+  property_count: 1
+  slug: envestnet-update-configs-notification-event-request
+- name: UpdateConsentRequest
+  property_count: 3
+  slug: envestnet-update-consent-request
+- name: UpdateUserRequest
+  property_count: 1
+  slug: envestnet-update-user-request
+- name: UpdateVerificationRequest
+  property_count: 1
+  slug: envestnet-update-verification-request
 - name: UpdateAccountInfo
   property_count: 15
   slug: envestnet-updateaccountinfo
@@ -1344,6 +1678,9 @@ json_schemas:
 - name: UpdateConsentRequest
   property_count: 3
   slug: envestnet-updateconsentrequest
+- name: UpdatedProviderAccountResponse
+  property_count: 1
+  slug: envestnet-updated-provider-account-response
 - name: UpdatedConsentResponse
   property_count: 1
   slug: envestnet-updatedconsentresponse
@@ -1368,9 +1705,21 @@ json_schemas:
 - name: UpdateVerificationRequest
   property_count: 1
   slug: envestnet-updateverificationrequest
+- name: UserAccessTokensResponse
+  property_count: 1
+  slug: envestnet-user-access-tokens-response
+- name: UserDetailResponse
+  property_count: 1
+  slug: envestnet-user-detail-response
+- name: UserRequest
+  property_count: 1
+  slug: envestnet-user-request
 - name: User
   property_count: 6
   slug: envestnet-user
+- name: UserSubscriptions
+  property_count: 1
+  slug: envestnet-user-subscriptions
 - name: UserAccessToken
   property_count: 1
   slug: envestnet-useraccesstoken
@@ -1416,9 +1765,18 @@ json_schemas:
 - name: UserSubscriptions
   property_count: 1
   slug: envestnet-usersubscriptions
+- name: VerificationRequest
+  property_count: 1
+  slug: envestnet-verification-request
+- name: VerificationResponse
+  property_count: 1
+  slug: envestnet-verification-response
 - name: Verification
   property_count: 8
   slug: envestnet-verification
+- name: VerificationStatusResponse
+  property_count: 1
+  slug: envestnet-verification-status-response
 - name: VerificationAccount
   property_count: 5
   slug: envestnet-verificationaccount
@@ -1446,6 +1804,9 @@ json_schemas:
 - name: VerificationTransaction
   property_count: 2
   slug: envestnet-verificationtransaction
+- name: VerifiedAccountResponse
+  property_count: 5
+  slug: envestnet-verified-account-response
 - name: VerifiedAccount
   property_count: 8
   slug: envestnet-verifiedaccount
@@ -1455,6 +1816,12 @@ json_schemas:
 - name: VerifiedAccounts
   property_count: 21
   slug: envestnet-verifiedaccounts
+- name: VerifyAccountRequest
+  property_count: 3
+  slug: envestnet-verify-account-request
+- name: VerifyAccountResponse
+  property_count: 1
+  slug: envestnet-verify-account-response
 - name: VerifyAccount
   property_count: 2
   slug: envestnet-verifyaccount
@@ -1467,6 +1834,9 @@ json_schemas:
 - name: VerifyTransactionCriteria
   property_count: 7
   slug: envestnet-verifytransactioncriteria
+- name: ViewResponse
+  property_count: 1
+  slug: envestnet-view-response
 - name: View
   property_count: 10
   slug: envestnet-view
@@ -1501,25 +1871,30 @@ json_structures:
 - name: Envestnet Structure
   property_count: 0
   slug: envestnet-structure
+jsonld:
+- class_count: 120
+  name: Envestnet Context
+  property_count: 318
+  slug: envestnet-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Envestnet
 nav: Providers
 network: true
-overview: 'Envestnet publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Token API, Accounts API, Associated Details API, and 18 more. Tagged areas include Finance, Wealth Management, Open Banking, and Account Aggregation.
+overview: 'Envestnet publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account Token API, Accounts API, Associated Details API, and 21 more. Tagged areas include Finance, Wealth Management, Open Banking, Account Aggregation, and Wealth Technology.
 
 
-  The Envestnet catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Envestnet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Envestnet''s developer surface includes release notes, engineering blog, and 16 more developer resources.'
+  Envestnet''s developer surface includes sandbox, authentication, pricing, documentation, API reference, support, release notes, and 35 more developer resources.'
 plans:
 - name: Envestnet Plans Pricing
-  plan_count: 2
+  plan_count: 0
   slug: envestnet-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
-- limit_count: 2
+- limit_count: 0
   name: Envestnet Rate Limits
   slug: envestnet-rate-limits
 rules:
@@ -1534,46 +1909,82 @@ rules:
     info: 2
     warn: 3
   slug: envestnet-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Envestnet API Rules
+  rule_count: 58
+  severity_counts:
+    error: 41
+    hint: 0
+    info: 5
+    warn: 12
+  slug: envestnet-rules
 score:
-  band: thin
-  composite: 30.2
+  band: developing
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.19
+      facet: regulatory
+      mean: 20.4
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.73
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 37.3
+    artifact_dirs: 38
+    catalog_earned: 60.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 77.8
+    catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
-    contract_governance: 9.8
-    contract_quality: 47.3
-    developer_ergonomics: 11.9
-    discoverability: 54.5
-    operational_transparency: 34.2
-  previous_composite: 30.2
+    access_clarity: 42.6
+    contract_governance: 35.6
+    contract_quality: 66.3
+    developer_ergonomics: 51.8
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 21
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/envestnet/envestnet-2026-06-20T180737.png
 security:
+- kind: authentication
+  name: Envestnet Authentication
+  slug: envestnet-authentication
+  summary_line: 1 scheme
 - kind: domain-security
   name: Envestnet Domain Security
   slug: envestnet-domain-security
@@ -1582,11 +1993,29 @@ security:
   name: Envestnet Vulnerability Disclosure
   slug: envestnet-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 6
+skills:
+- name: find-a-provider
+  slug: envestnet-find-a-provider
+- name: generate-credit-accelerator-file
+  slug: envestnet-generate-credit-accelerator-file
+- name: payment-processor-account-read
+  slug: envestnet-payment-processor-account-read
+- name: read-accounts-and-balances
+  slug: envestnet-read-accounts-and-balances
+- name: sync-and-categorize-transactions
+  slug: envestnet-sync-and-categorize-transactions
+- name: verify-account-ownership
+  slug: envestnet-verify-account-ownership
 slug: envestnet
 tags:
 - Finance
 - Wealth Management
 - Open Banking
 - Account Aggregation
+- Wealth Technology
+- Financial Planning
+- Portfolio Management
+- Financial Advisors
 website: https://www.envestnet.com/
 ---

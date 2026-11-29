@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -90,6 +94,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/inscopehq-llms.txt
+- group: other
+  href: https://artifacts.apis.io/inscopehq/compliance/inscopehq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/inscopehq-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/inscopehq/terms/inscopehq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inscopehq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inscopehq/privacy/inscopehq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inscopehq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inscopehq/eligibility/inscopehq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inscopehq-eligibility.yml
 created: '2026-07-17'
 description: Inscope is an AI-powered financial reporting and automation platform for accounting firms and enterprise finance teams. It drafts accurate, GAAP-compliant financial statements, cash flow statements, and audit workpapers in minutes, keeping a human reviewer in the loop to review and sign off. The platform targets the financial close, reporting, and audit workflow, and states SOC 2 Type I and Type II certification with GDPR/CCPA compliance. Inscope is a private SaaS backed by Norwest Venture Partners; it publishes no public product API or developer portal today. Customer sign-in runs on a PropelAuth-hosted OpenID Connect tenant at auth.inscopehq.com.
 image: https://cdn.prod.website-files.com/6723db9c74aadf941c7051ab/673bd35683a5e10b646a07d1_Opengraph%20Image.png
@@ -101,13 +125,24 @@ network: true
 overview: 'Inscope is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Reporting, Accounting, Audit, and Artificial Intelligence.
 
 
-  Inscope''s developer surface includes engineering blog, authentication, and 9 more developer resources.'
-random_paper: 10
+  Inscope''s developer surface includes engineering blog, authentication, and 13 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 18.2
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 19.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.79
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,21 +150,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 18.2
+  previous_composite: 19.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,15 +174,15 @@ score:
 screenshot: https://apis.io/screenshots/inscopehq/inscopehq-2026-07-25T222520.png
 security:
 - kind: authentication
-  name: Inscopehq Authentication
+  name: Inscope Authentication
   slug: inscopehq-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Inscopehq Domain Security
+  name: Inscope Domain Security
   slug: inscopehq-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Inscopehq Trust Center
+  name: Inscope Trust Center
   slug: inscopehq-trust-center
   summary_line: SOC 2 Type I, SOC 2 Type II
 slug: inscopehq

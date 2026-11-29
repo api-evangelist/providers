@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 11.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Automate and schedule predictive query training and batch predictions. Retrain a predictive query (re-ingesting data from the source), trigger recurring batch predictions, monitor job status and evalu
@@ -204,11 +208,27 @@ overview: 'Kumo.AI is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 random_paper: 22
 rate_limits:
 - limit_count: 4
-  name: Kumoai Rate Limits
+  name: Kumo.AI Rate Limits
   slug: kumoai-rate-limits
 score:
   band: thin
-  composite: 37.0
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.68
+      facet: regulatory
+      mean: 17.9
+      score: 29.1
+      weight: 0.15
+    - against: base
+      contribution: -1.0
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 34.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.67
   coverage:
     artifact_dirs: 17
     catalog_earned: 49.0
@@ -218,16 +238,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 69.0
     discoverability: 73.2
-    operational_transparency: 60.5
+    operational_transparency: 57.1
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 37.0
+  previous_composite: 35.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -238,8 +258,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,19 +268,19 @@ score:
 screenshot: https://apis.io/screenshots/kumoai/kumoai-2026-07-25T224329.png
 security:
 - kind: authentication
-  name: Kumoai Authentication
+  name: Kumo.AI Authentication
   slug: kumoai-authentication
   summary_line: apiKey/snowflakeCredentials/http · 4 schemes
 - kind: domain-security
-  name: Kumoai Domain Security
+  name: Kumo.AI Domain Security
   slug: kumoai-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
-  name: Kumoai Vulnerability Disclosure
+  name: Kumo.AI Vulnerability Disclosure
   slug: kumoai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Kumoai Trust Center
+  name: Kumo.AI Trust Center
   slug: kumoai-trust-center
   summary_line: SOC 2
 skill_count: 2

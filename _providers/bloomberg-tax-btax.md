@@ -11,43 +11,60 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
-api_count: 2
-apis:
-- description: Access Bloomberg Tax data including tax rates, regulations, guidance, and compliance data for integration into enterprise tax technology systems and workflows. Covers federal, state, and international
-  name: Bloomberg Tax Data API
-  slug: btax-data-api
-- description: Specialized transfer pricing research and data platform providing comparables databases, country-by-country reporting data, and transfer pricing documentation tools for multinational tax compliance.
-  name: Bloomberg Tax Transfer Pricing
-  slug: btax-transfer-pricing
-artifact_total: 16
+  score: 14.7
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 14
 common:
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-tax-btax/well-known/bloomberg-tax-btax-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-tax-btax-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-tax-btax/well-known/bloomberg-tax-btax-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-tax-btax-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-tax-btax/hosts/bloomberg-tax-btax-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-tax-btax-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-tax-btax/vendors/bloomberg-tax-btax-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-tax-btax-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-tax-btax/plans/bloomberg-tax-btax-plans-pricing.yml
   title: ''
@@ -66,7 +83,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://bloombergtax.com
+  url: https://pro.bloombergtax.com/
 - group: other
   title: ''
   type: ParentCompany
@@ -84,10 +101,6 @@ common:
   title: ''
   type: Portal
   url: https://pro.bloombergtax.com/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://pro.bloombergtax.com/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -95,13 +108,55 @@ common:
 - group: commercial
   title: ''
   type: PrivacyPolicy
-  url: https://www.bloomberg.com/privacy/
+  url: https://www.bloombergindustry.com/privacy-policy/
 - group: operate
   title: ''
   type: Support
-  url: https://pro.bloombergtax.com/contact/
+  url: https://professional.bloomberg.com/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-tax-btax/terms/bloomberg-tax-btax-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-tax-btax-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-tax-btax/eligibility/bloomberg-tax-btax-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-tax-btax-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-tax-btax/ai-preferences/bloomberg-tax-btax-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-tax-btax-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-tax-btax/data-license/bloomberg-tax-btax-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-tax-btax-data-license.yml
+- group: company
+  title: ''
+  type: Blog
+  url: https://pro.bloombergtax.com/insights/
+- group: operate
+  title: ''
+  type: Contact
+  url: https://pro.bloombergtax.com/request-demo/
+coverage:
+  checked: '2026-11-25'
+  detail: Bloomberg Tax is sold as a subscription research web product at pro.bloombergtax.com; the previously recorded API host api.bloombergtax.com does not resolve in DNS and no developer docs, contract, llms.txt or MCP surface are published.
+  evidence:
+  - status: 0
+    url: https://api.bloombergtax.com/
+  - status: 200
+    url: https://pro.bloombergtax.com/
+  - status: 404
+    url: https://pro.bloombergtax.com/llms.txt
+  - status: 404
+    url: https://pro.bloombergtax.com/transfer-pricing/
+  reason: no-developer-program
+  state: none
 created: '2024-01-01'
-description: Bloomberg Tax (BTAX) is a comprehensive tax research, planning, and compliance platform providing tax professionals with authoritative primary sources, expert analysis, and practical tools. Bloomberg Tax covers federal, state, and international tax law and provides data APIs for integrating tax rates, regulations, and guidance into enterprise tax technology workflows.
+description: Bloomberg Tax (BTAX) is a comprehensive tax research, planning, and compliance platform providing tax professionals with authoritative primary sources, expert analysis, and practical tools. Bloomberg Tax covers federal, state, and international tax law and is sold as a subscription web product; it publishes no public developer API.
 features:
 - description: Access to IRC, regulations, rulings, and court decisions.
   name: Primary Tax Sources
@@ -118,57 +173,69 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bloomberg Tax Btax Finops
+  name: Bloomberg Tax (BTAX) Finops
   primary_unit: request
   service_category: API
   slug: bloomberg-tax-btax-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bloomberg-tax-btax.png
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-25'
 name: Bloomberg Tax (BTAX)
 nav: Providers
 network: true
-overview: 'Bloomberg Tax (BTAX) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Tax, Tax Research, Tax Compliance, Tax Planning, and Federal Tax.
+overview: 'Bloomberg Tax (BTAX) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Tax, Tax Research, Tax Compliance, Tax Planning, and Federal Tax.
 
 
-  Bloomberg Tax (BTAX)''s developer surface includes developer portal, documentation, support, and 9 more developer resources.'
+  Bloomberg Tax (BTAX)''s developer surface includes developer portal, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Bloomberg Tax Btax Plans Pricing
+- name: Bloomberg Tax (BTAX) Plans Pricing
   plan_count: 3
   slug: bloomberg-tax-btax-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Bloomberg Tax Btax Rate Limits
+  name: Bloomberg Tax (BTAX) Rate Limits
   slug: bloomberg-tax-btax-rate-limits
 score:
   band: emerging
-  composite: 17.3
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 13.3
+      score: 19.6
+      weight: 0.15
+    base: 17.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.19
   coverage:
-    artifact_dirs: 7
-    catalog_earned: 43.0
+    artifact_dirs: 15
+    catalog_earned: 33.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 72.0
+    catalog_gap: 82.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: -2.3
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 19.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 17.3
+    developer_ergonomics: 11.9
+    discoverability: 58.9
+    operational_transparency: 16.7
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -177,9 +244,9 @@ score:
 screenshot: https://apis.io/screenshots/bloomberg-tax-btax/bloomberg-tax-btax-2026-06-20T173507.png
 security:
 - kind: domain-security
-  name: Bloomberg Tax Btax Domain Security
+  name: Bloomberg Tax (BTAX) Domain Security
   slug: bloomberg-tax-btax-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: bloomberg-tax-btax
 tags:
 - Tax
@@ -198,5 +265,5 @@ use_cases:
   name: International Tax Compliance
 - description: Integrate Bloomberg Tax data into tax software and ERP systems.
   name: Tax Technology Integration
-website: https://bloombergtax.com
+website: https://pro.bloombergtax.com/
 ---

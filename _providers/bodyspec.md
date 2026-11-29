@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.8
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Bodyspec Agentic Access
+  name: BodySpec Agentic Access
   operation_count: 45
   slug: bodyspec-agentic-access
   summary_line: 45 operations · 10 acting
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://app.bodyspec.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Health check and monitoring endpoints
   name: BodySpec API Status API
   slug: bodyspec-api-status-api
@@ -60,6 +65,7 @@ apis:
   slug: bodyspec-appointments-api
 - baseURL: https://app.bodyspec.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Check appointment availability at locations
   name: BodySpec Availability API
   slug: bodyspec-availability-api
@@ -70,6 +76,7 @@ apis:
   slug: bodyspec-bodyspec-api-api
 - baseURL: https://app.bodyspec.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Browse and search scan locations
   name: BodySpec Locations API
   slug: bodyspec-locations-api
@@ -115,6 +122,7 @@ apis:
   slug: bodyspec-results-api
 - baseURL: https://app.bodyspec.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Available scan types and services
   name: BodySpec Services API
   slug: bodyspec-services-api
@@ -123,7 +131,7 @@ apis:
   description: Operations related to user management and profiles
   name: BodySpec Users API
   slug: bodyspec-users-api
-artifact_total: 32
+artifact_total: 45
 asyncapis:
 - description: ''
   name: Bodyspec Webhooks
@@ -240,6 +248,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bodyspec.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/bodyspec/terms/bodyspec-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bodyspec-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bodyspec/privacy/bodyspec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bodyspec-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bodyspec/eligibility/bodyspec-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bodyspec-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bodyspec/ai-preferences/bodyspec-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bodyspec-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bodyspec/data-license/bodyspec-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bodyspec-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -262,6 +295,9 @@ json_schemas:
 - name: Appointment
   property_count: 7
   slug: bodyspec-appointment
+- name: AvailabilityResponse
+  property_count: 3
+  slug: bodyspec-availability-response
 - name: DexaComposition
   property_count: 5
   slug: bodyspec-dexa-composition-response
@@ -271,12 +307,48 @@ json_schemas:
 - name: InteractiveFormatRequest
   property_count: 6
   slug: bodyspec-interactive-format-request
+- name: LocationResponse
+  property_count: 1
+  slug: bodyspec-location-response
+- name: LocationsListResponse
+  property_count: 2
+  slug: bodyspec-locations-list-response
+- name: MultiLocationAvailabilityResponse
+  property_count: 4
+  slug: bodyspec-multi-location-availability-response
 - name: OrderResponse
   property_count: 10
   slug: bodyspec-order-response
+- name: PartnerUsersListResponse
+  property_count: 2
+  slug: bodyspec-partner-users-list-response
 - name: PdfFormatRequest
   property_count: 6
   slug: bodyspec-pdf-format-request
+- name: ServiceResponse
+  property_count: 1
+  slug: bodyspec-service-response
+- name: ServicesListResponse
+  property_count: 2
+  slug: bodyspec-services-list-response
+- name: User
+  property_count: 5
+  slug: bodyspec-user-response
+- name: UserUpdateRequest
+  property_count: 3
+  slug: bodyspec-user-update-request
+- name: WebhookCreateRequest
+  property_count: 4
+  slug: bodyspec-webhook-create-request
+- name: WebhookResponse
+  property_count: 6
+  slug: bodyspec-webhook-response
+- name: WebhookUpdateRequest
+  property_count: 3
+  slug: bodyspec-webhook-update-request
+- name: WebhooksListResponse
+  property_count: 1
+  slug: bodyspec-webhooks-list-response
 jsonld:
 - class_count: 73
   name: Bodyspec Context
@@ -287,18 +359,18 @@ modified: '2026-10-02'
 name: BodySpec
 nav: Providers
 network: true
-overview: 'BodySpec publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Status API, Appointments API, Availability API, and 12 more. Tagged areas include Company, Health, Fitness, and Data.
+overview: 'BodySpec publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including API Status API, Appointments API, Availability API, and 12 more. Tagged areas include Company, Health, Fitness, and Data.
 
 
   The BodySpec catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  BodySpec''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  BodySpec''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Bodyspec Plans Pricing
+- name: BodySpec Plans Pricing
   plan_count: 0
   slug: bodyspec-plans-pricing
-random_paper: 17
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -313,29 +385,46 @@ rules:
     warn: 3
   slug: bodyspec-rules
 scopes:
-- name: Bodyspec Scopes
+- name: BodySpec Scopes
   scope_count: 3
   slug: bodyspec-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.0
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 73.3
-    developer_ergonomics: 29.2
+    contract_quality: 75.2
+    developer_ergonomics: 44.6
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 48.0
+    operational_transparency: 7.1
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,21 +440,21 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 29.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bodyspec/bodyspec-2026-11-03T122126.png
 security:
 - kind: authentication
-  name: Bodyspec Authentication
+  name: BodySpec Authentication
   slug: bodyspec-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Bodyspec Domain Security
+  name: BodySpec Domain Security
   slug: bodyspec-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

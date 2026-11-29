@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 50.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Casafari API provides methods for manipulating alerts feeds, accounts, and consulting a reference of available locations, features and conditions.
@@ -104,7 +108,7 @@ apis:
   description: The user-management---authentication API from Casafari API and MCP Platform — 2 operation(s) for user-management---authentication.
   name: Casafari API and MCP Platform User Management Authentication API
   slug: casafari-user-management-authentication-api
-artifact_total: 26
+artifact_total: 58
 common:
 - group: other
   href: https://artifacts.apis.io/casafari/capabilities/casafari-capability-edges.yml
@@ -236,18 +240,91 @@ common:
   title: ''
   type: Documentation
   url: https://developers.casafari.com
+- group: commercial
+  href: https://artifacts.apis.io/casafari/terms/casafari-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/casafari-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/casafari/privacy/casafari-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/casafari-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/casafari/eligibility/casafari-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/casafari-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/casafari/ai-preferences/casafari-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/casafari-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/casafari/data-license/casafari-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/casafari-data-license.yml
 created: '2026-10-15'
 description: Casafari provides the pioneering, cleanest, and largest real‑estate database in Europe, powered by AI. It enables and accelerates property deals by offering comprehensive property data, analytics, and AI‑driven insights across the continent. The platform includes an MCP for AI agents to query property information, valuations, trends, and recent sales, supporting developers with robust APIs and documentation.
 finops:
 - has_sources: true
   method: derived
-  name: Casafari Finops
+  name: Casafari API and MCP Platform Finops
   primary_unit: subscription
   service_category: ''
   slug: casafari-finops
   template: false
 image: https://www.casafari.com/wp-content/uploads/2022/07/laptop-and-report.png
 json_schemas:
+- name: CreateAlertFeedRequestSchema
+  property_count: 2
+  slug: casafari-alerts-api-create-alert-feed-request-schema
+- name: FeedDetailResponseSchema
+  property_count: 3
+  slug: casafari-alerts-api-feed-detail-response-schema
+- name: FeedListResponseSchema
+  property_count: 2
+  slug: casafari-alerts-api-feed-list-response-schema
+- name: RotateSecretRequestSchema
+  property_count: 1
+  slug: casafari-alerts-api-rotate-secret-request-schema
+- name: RotateSecretResponseSchema
+  property_count: 1
+  slug: casafari-alerts-api-rotate-secret-response-schema
+- name: SetWebhookRequestSchema
+  property_count: 1
+  slug: casafari-alerts-api-set-webhook-request-schema
+- name: SetWebhookResponseSchema
+  property_count: 2
+  slug: casafari-alerts-api-set-webhook-response-schema
+- name: SuccessResponseSchema
+  property_count: 1
+  slug: casafari-alerts-api-success-response-schema
+- name: ApiAlertDocumentsV1
+  property_count: 67
+  slug: casafari-api-alert-documents-v1
+- name: ApiAlertsFeedV1
+  property_count: 4
+  slug: casafari-api-alerts-feed-v1
+- name: ApiAlertsSearchFilterV1
+  property_count: 50
+  slug: casafari-api-alerts-search-filter-v1
+- name: ApiComparablesPricesRequestV1
+  property_count: 31
+  slug: casafari-api-comparables-prices-request-v1
+- name: ApiComparablesPricesV1
+  property_count: 2
+  slug: casafari-api-comparables-prices-v1
+- name: ApiGetLocationsV1
+  property_count: 4
+  slug: casafari-api-get-locations-v1
+- name: ApiLocationsTypeAheadFilterV1
+  property_count: 4
+  slug: casafari-api-locations-type-ahead-filter-v1
+- name: ApiLocationsV1
+  property_count: 1
+  slug: casafari-api-locations-v1
 - name: ApiPropertiesSearchResponseV1
   property_count: 64
   slug: casafari-api-properties-search-response-v1
@@ -257,6 +334,9 @@ json_schemas:
 - name: ApiPropertyDetailResponseV1
   property_count: 64
   slug: casafari-api-property-detail-response-v1
+- name: ApiReferenceLocationV1
+  property_count: 5
+  slug: casafari-api-reference-location-v1
 - name: ApiSearchComparablesRequestV1
   property_count: 37
   slug: casafari-api-search-comparables-request-v1
@@ -266,6 +346,51 @@ json_schemas:
 - name: ApiSearchComparablesResponseV2
   property_count: 7
   slug: casafari-api-search-comparables-response-v2
+- name: ApiTypeAheadV1
+  property_count: 1
+  slug: casafari-api-type-ahead-v1
+- name: ApiTypesV1
+  property_count: 2
+  slug: casafari-api-types-v1
+- name: AnalysisRequest
+  property_count: 17
+  slug: casafari-market-analytics-api-analysis-request
+- name: AnalysisResponse
+  property_count: 5
+  slug: casafari-market-analytics-api-analysis-response
+- name: BedroomsDistributionRequestSchema
+  property_count: 17
+  slug: casafari-market-analytics-api-bedrooms-distribution-request-schema
+- name: BedroomsDistributionUnitResponseSchema
+  property_count: 4
+  slug: casafari-market-analytics-api-bedrooms-distribution-unit-response-schema
+- name: PriceDistributionRequestSchema
+  property_count: 17
+  slug: casafari-market-analytics-api-price-distribution-request-schema
+- name: PropertiesDistributionRequestSchema
+  property_count: 17
+  slug: casafari-market-analytics-api-properties-distribution-request-schema
+- name: TimeOnMarketDistributionRequestSchema
+  property_count: 18
+  slug: casafari-market-analytics-api-time-on-market-distribution-request-schema
+- name: TimeOnMarketDistributionUnitResponseSchema
+  property_count: 5
+  slug: casafari-market-analytics-api-time-on-market-distribution-unit-response-schema
+- name: TimeSeriesRequestSchema
+  property_count: 20
+  slug: casafari-market-analytics-api-time-series-request-schema
+- name: TimeSeriesUnitResponseSchema
+  property_count: 2
+  slug: casafari-market-analytics-api-time-series-unit-response-schema
+- name: JWTRefreshTokenResponseSchema
+  property_count: 1
+  slug: casafari-user-management-jwtrefresh-token-response-schema
+- name: JWTTokenResponseSchema
+  property_count: 2
+  slug: casafari-user-management-jwttoken-response-schema
+- name: LoginRequestSchema
+  property_count: 2
+  slug: casafari-user-management-login-request-schema
 jsonld:
 - class_count: 120
   name: Casafari Context
@@ -280,21 +405,21 @@ modified: '2026-10-15'
 name: Casafari API and MCP Platform
 nav: Providers
 network: true
-overview: 'Casafari API and MCP Platform publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API Feeds API, Alerts API Webhooks API, API Alerts API, and 9 more. Tagged areas include Real Estate Data, Property Sourcing, Valuation, Market Analytics, and CRM.
+overview: 'Casafari API and MCP Platform publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Alerts API Feeds API, Alerts API Webhooks API, API Alerts API, and 9 more. Tagged areas include Real Estate Data, Property Sourcing, Valuation, Market Analytics, and CRM.
 
 
   The Casafari API and MCP Platform catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Casafari API and MCP Platform''s developer surface includes authentication, sandbox, pricing, getting-started guide, API reference, documentation, and 22 more developer resources.'
+  Casafari API and MCP Platform''s developer surface includes authentication, sandbox, pricing, getting-started guide, API reference, documentation, and 27 more developer resources.'
 plans:
-- name: Casafari Plans Pricing
+- name: Casafari API and MCP Platform Plans Pricing
   plan_count: 3
   slug: casafari-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 7
-  name: Casafari Rate Limits
+  name: Casafari API and MCP Platform Rate Limits
   slug: casafari-rate-limits
 rules:
 - authorship: generated
@@ -310,24 +435,41 @@ rules:
     warn: 3
   slug: casafari-rules
 score:
-  band: developing
-  composite: 51.5
+  band: strong
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.18
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 65.6
-    developer_ergonomics: 41.7
-    discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 61.1
+    contract_quality: 73.5
+    developer_ergonomics: 64.3
+    discoverability: 91.7
+    operational_transparency: 28.6
+  previous_composite: 63.2
   provenance:
     conformance: derived
     contracts:
@@ -341,21 +483,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/casafari/casafari-2026-11-03T123432.png
 security:
 - kind: authentication
-  name: Casafari Authentication
+  name: Casafari API and MCP Platform Authentication
   slug: casafari-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Casafari Domain Security
+  name: Casafari API and MCP Platform Domain Security
   slug: casafari-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: casafari

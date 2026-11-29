@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,11 @@ common:
   title: ''
   type: Login
   url: https://my.azarahealthcare.com
+- group: other
+  href: https://artifacts.apis.io/azara-healthcare/privacy/azara-healthcare-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/azara-healthcare-privacy-policy.yml
 created: '2026-07-17'
 description: Azara Healthcare provides population health management, data analytics, and quality reporting solutions for community health centers, safety-net providers, and physician practices. Its flagship platform, Azara DRVS (Data Reporting and Visualization System), aggregates clinical, claims, and social determinants of health (SDOH) data into unified dashboards, quality measures, eCQM and UDS (Uniform Data System) reporting, patient registries, and care-gap analytics. Related products include Azara Cost & Utilization, Azara Patient Outreach, Azara Care Connect, and value-based care reporting. Azara is backed by Insight Partners and serves the safety-net and federally qualified health center (FQHC) market. This profile was added to the API Evangelist network as a company lead; the provider publishes no public developer portal or API at this time.
 image: https://www.azarahealthcare.com/hs-fs/hubfs/AzaraHealthcare_Logo_RGB-1.png
@@ -80,13 +89,24 @@ network: true
 overview: 'Azara Healthcare is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Population Health, Analytics, and Quality Reporting.
 
 
-  Azara Healthcare''s developer surface includes engineering blog, support, and 5 more developer resources.'
-random_paper: 5
+  Azara Healthcare''s developer surface includes engineering blog, support, and 6 more developer resources.'
+random_paper: 1
 score:
   band: minimal
-  composite: 9.0
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 10.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.57
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +114,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.0
+  previous_composite: 9.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

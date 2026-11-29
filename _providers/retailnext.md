@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,6 +100,26 @@ common:
   title: ''
   type: Security
   url: https://retailnext.net/security-report
+- group: commercial
+  href: https://artifacts.apis.io/retailnext/terms/retailnext-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/retailnext-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/retailnext/privacy/retailnext-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/retailnext-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/retailnext/eligibility/retailnext-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/retailnext-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/retailnext/data-license/retailnext-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/retailnext-data-license.yml
 created: '2026-07-17'
 description: RetailNext is an AI-powered in-store retail analytics platform that helps physical retailers understand shopper behavior and optimize store operations. Its product suite spans traffic analytics (real-time foot-traffic counting and benchmarking across locations), shopper journey and zone insights (which layouts convert and where shoppers are lost), asset protection and loss prevention that combines video intelligence with shopper analytics, and Pulse AI, a conversational layer for answering retail questions in plain language. The platform is used by 600+ retailers across 100+ countries, including brands such as Macy's, Sephora, and Calvin Klein. RetailNext is a Battery Ventures portfolio company. It maintains a public GitHub organization of open-source infrastructure tooling and publishes a responsible-disclosure security program, but does not currently expose a publicly documented developer API or portal.
 image: https://retailnext.net/hubfs/RetailNext_Logo.png
@@ -107,13 +131,24 @@ network: true
 overview: 'RetailNext is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, Retail Analytics, In-Store Analytics, and Shopper Analytics.
 
 
-  RetailNext''s developer surface includes pricing, support, engineering blog, and 10 more developer resources.'
-random_paper: 8
+  RetailNext''s developer surface includes pricing, support, engineering blog, and 14 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 14.7
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 16.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.94
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 14.7
+    discoverability: 55.4
+    operational_transparency: 14.3
+  previous_composite: 16.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -144,11 +180,11 @@ score:
 screenshot: https://apis.io/screenshots/retailnext/retailnext-2026-09-02T153624.png
 security:
 - kind: domain-security
-  name: Retailnext Domain Security
+  name: RetailNext Domain Security
   slug: retailnext-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Retailnext Vulnerability Disclosure
+  name: RetailNext Vulnerability Disclosure
   slug: retailnext-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: retailnext

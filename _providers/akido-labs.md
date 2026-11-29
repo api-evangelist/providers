@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,16 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/akidolabs
+- group: commercial
+  href: https://artifacts.apis.io/akido-labs/terms/akido-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/akido-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/akido-labs/privacy/akido-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akido-labs-privacy-policy.yml
 created: '2026-07-17'
 description: Akido Labs is a Los Angeles-based healthcare technology company re-engineering care delivery with artificial intelligence. Its flagship system, Scope AI, is a clinical decision support platform trained on large volumes of healthcare data using reinforcement learning with human feedback (RLHF) to help physicians reach efficient diagnoses, order the right diagnostics, personalize treatment, and forecast health risks. Providers use Scope AI through the Akido Chart EMR to expand capacity for primary care and specialty visits. Akido also operates Akido Medical, a care network spanning dozens of locations and hundreds of providers serving hundreds of thousands of patients, with an emphasis on underserved and street-medicine populations. The company is venture-backed (including a Series B led by Oak HC/FT) and does not currently publish a public developer API surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/akido-labs.png
@@ -92,13 +106,24 @@ network: true
 overview: 'Akido Labs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Clinical Decision Support, and Primary Care.
 
 
-  Akido Labs'' developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 23
+  Akido Labs'' developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 11.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.81
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,12 +131,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
-    operational_transparency: 2.6
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -119,15 +144,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.6
+  previous_composite: 10.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/18birdies-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/18birdies/terms/18birdies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/18birdies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/18birdies/privacy/18birdies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/18birdies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/18birdies/eligibility/18birdies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/18birdies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/18birdies/ai-preferences/18birdies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/18birdies-ai-preferences.yml
 coverage:
   checked: '2026-09-05'
   detail: 18Birdies ships only an end-user golf app — its site has no /developers, /developer, /api or /docs page (all 404), its Help Scout knowledge base has no API or integration category, and the mobile backend at api.18birdies.com answers 403 at the root and 404 on every OpenAPI, Swagger, GraphQL and .well-known discovery path.
@@ -128,21 +152,32 @@ network: true
 overview: '18Birdies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Golf, Sports, Mobile App, Location, and Geolocation.
 
 
-  18Birdies'' developer surface includes support, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  18Birdies'' developer surface includes support, engineering blog, pricing, signup flow, and 13 more developer resources.'
 plans:
 - name: 18Birdies Plans Pricing
   plan_count: 4
   slug: 18birdies-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: 18Birdies Rate Limits
   slug: 18birdies-rate-limits
 score:
   band: emerging
-  composite: 22.0
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.67
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -150,21 +185,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 22.0
+    operational_transparency: 4.8
+  previous_composite: 20.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

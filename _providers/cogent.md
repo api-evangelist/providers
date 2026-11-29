@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.cogent.com/legal/terms
+- group: commercial
+  href: https://artifacts.apis.io/cogent/terms/cogent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cogent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cogent/privacy/cogent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cogent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cogent/eligibility/cogent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cogent-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cogent/ai-preferences/cogent-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cogent-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cogent/data-license/cogent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cogent-data-license.yml
 created: '2026-07-17'
 description: 'Cogent Security is an AI-driven vulnerability management platform whose AI agents discover, assess, remediate, and report on software vulnerabilities at machine speed, before attackers can exploit them. The platform spans the CTEM (Continuous Threat Exposure Management) lifecycle: Discover identifies vulnerable software quickly after disclosures, Assess risk-scores and prioritizes remediation, Remediate applies automated and assisted fixes, and Report produces evidence-backed documentation of risk reduction. It is powered by the Cogent AI Engine and Cogent Research with published safety guardrails and defined autonomy levels. Cogent is a venture-backed security company (Bain Capital Ventures, Greylock). Cogent publishes no public developer API, documentation, or SDKs at this time; this profile captures its public web, security, and trust surface for the API Evangelist network.'
 image: https://framerusercontent.com/images/Z4XHhprIzu14c3YRO991hAjqDpg.png
@@ -85,13 +114,24 @@ network: true
 overview: 'Cogent is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Vulnerability Management, CTEM, and Exposure Management.
 
 
-  Cogent''s developer surface includes engineering blog, support, and 6 more developer resources.'
+  Cogent''s developer surface includes engineering blog, support, and 11 more developer resources.'
 random_paper: 16
 score:
   band: emerging
-  composite: 14.1
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 15.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.82
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +139,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.1
+  previous_composite: 14.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

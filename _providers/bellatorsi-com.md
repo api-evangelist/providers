@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 90
+- acting_count: 51
   human_in_the_loop: 2
-  name: Bellatorsi Com Agentic Access
-  operation_count: 129
+  name: Bellator Schedule Intelligence Agentic Access
+  operation_count: 84
   slug: bellatorsi-com-agentic-access
-  summary_line: 129 operations · 90 acting · 2 human-in-the-loop
+  summary_line: 84 operations · 51 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.bellatorsi.com
@@ -153,8 +157,13 @@ apis:
   description: The webhooks API from Bellator Schedule Intelligence — 5 operation(s) for webhooks.
   name: Bellator Schedule Intelligence Webhooks API
   slug: bellatorsi-com-webhooks-api
-artifact_total: 35
+artifact_total: 70
 common:
+- group: other
+  href: https://artifacts.apis.io/bellatorsi-com/capabilities/bellatorsi-com-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bellatorsi-com-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bellatorsi-com/agentic-access/bellatorsi-com-agentic-access.yml
   title: ''
@@ -302,6 +311,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://bellatorsi.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/bellatorsi-com/terms/bellatorsi-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bellatorsi-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bellatorsi-com/privacy/bellatorsi-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bellatorsi-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bellatorsi-com/eligibility/bellatorsi-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bellatorsi-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bellatorsi-com/data-license/bellatorsi-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bellatorsi-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -317,26 +346,136 @@ coverage:
   state: gated
 created: '2026-11-02'
 description: Bellator Schedule Intelligence (BSI) provides APIs to analyze, validate, and optimize project schedules. The services detect logic errors, score schedule health, and surface critical path risks in milliseconds. A free tier is available without a credit card. BSI enables integration of schedule health scoring, critical path analysis, and earned value management into applications, supporting tools like Primavera P6.
+finops:
+- has_sources: true
+  method: derived
+  name: Bellator Schedule Intelligence Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: bellatorsi-com-finops
+  template: false
 image: https://bellatorsi.com/opengraph-image?aacd05b155208bfb
 json_schemas:
 - name: AccountTierResponse
   property_count: 6
   slug: bellatorsi-com-account-tier-response
+- name: APIKeyListItem
+  property_count: 8
+  slug: bellatorsi-com-apikey-list-item
+- name: APIKeyResponse
+  property_count: 8
+  slug: bellatorsi-com-apikey-response
+- name: BaselineCompareRequest
+  property_count: 4
+  slug: bellatorsi-com-baseline-compare-request
+- name: BellatorResponse[AsPlannedVsAsBuiltData]
+  property_count: 10
+  slug: bellatorsi-com-bellator-response-as-planned-vs-as-built-data
+- name: BellatorResponse[BaselineCompareData]
+  property_count: 10
+  slug: bellatorsi-com-bellator-response-baseline-compare-data
+- name: BellatorResponse[ChangeTrackingData]
+  property_count: 10
+  slug: bellatorsi-com-bellator-response-change-tracking-data
+- name: BellatorResponse[DelayAnalysisData]
+  property_count: 10
+  slug: bellatorsi-com-bellator-response-delay-analysis-data
+- name: BellatorResponse[ImportData]
+  property_count: 10
+  slug: bellatorsi-com-bellator-response-import-data
+- name: CheckoutReconcileRequest
+  property_count: 1
+  slug: bellatorsi-com-checkout-reconcile-request
+- name: CheckoutReconcileResponse
+  property_count: 5
+  slug: bellatorsi-com-checkout-reconcile-response
+- name: CheckoutSessionResponse
+  property_count: 2
+  slug: bellatorsi-com-checkout-session-response
+- name: ContactSubmissionRequest
+  property_count: 8
+  slug: bellatorsi-com-contact-submission-request
+- name: ContactSubmissionResponse
+  property_count: 4
+  slug: bellatorsi-com-contact-submission-response
 - name: DCMA14PointRequest
   property_count: 13
   slug: bellatorsi-com-dcma14-point-request
 - name: DCMADECMRequest
   property_count: 8
   slug: bellatorsi-com-dcmadecmrequest
+- name: EphemeralKeyResponse
+  property_count: 7
+  slug: bellatorsi-com-ephemeral-key-response
 - name: JobStatusResponse
   property_count: 12
   slug: bellatorsi-com-job-status-response
+- name: JobSubmissionResponse
+  property_count: 5
+  slug: bellatorsi-com-job-submission-response
+- name: KeyUsageInfoResponse
+  property_count: 7
+  slug: bellatorsi-com-key-usage-info-response
+- name: MppImportRequest
+  property_count: 2
+  slug: bellatorsi-com-mpp-import-request
+- name: PageFeedbackRequest
+  property_count: 3
+  slug: bellatorsi-com-page-feedback-request
+- name: PlaygroundFeedbackRequest
+  property_count: 4
+  slug: bellatorsi-com-playground-feedback-request
+- name: PortalSessionResponse
+  property_count: 1
+  slug: bellatorsi-com-portal-session-response
+- name: ResourceAllocationRequest
+  property_count: 2
+  slug: bellatorsi-com-resource-allocation-request
+- name: ResourceAllocationResponse
+  property_count: 2
+  slug: bellatorsi-com-resource-allocation-response
+- name: RevokeKeyResponse
+  property_count: 2
+  slug: bellatorsi-com-revoke-key-response
+- name: SandboxFixtureCatalog
+  property_count: 3
+  slug: bellatorsi-com-sandbox-fixture-catalog
 - name: ScheduleInput
   property_count: 3
   slug: bellatorsi-com-schedule-input
 - name: ScheduleRequest
   property_count: 8
   slug: bellatorsi-com-schedule-request
+- name: SubmissionTypeResponse
+  property_count: 4
+  slug: bellatorsi-com-submission-type-response
+- name: UpdateAPIKeyLabelRequest
+  property_count: 1
+  slug: bellatorsi-com-update-apikey-label-request
+- name: UsageKeyDetailResponse
+  property_count: 6
+  slug: bellatorsi-com-usage-key-detail-response
+- name: UsageMeResponse
+  property_count: 7
+  slug: bellatorsi-com-usage-me-response
+- name: UserProfileResponse
+  property_count: 3
+  slug: bellatorsi-com-user-profile-response
+- name: UserSignupRequest
+  property_count: 3
+  slug: bellatorsi-com-user-signup-request
+- name: UserSignupResponse
+  property_count: 3
+  slug: bellatorsi-com-user-signup-response
+- name: WaitlistTypeResponse
+  property_count: 4
+  slug: bellatorsi-com-waitlist-type-response
+- name: WebhookRegistration
+  property_count: 3
+  slug: bellatorsi-com-webhook-registration
+- name: XerImportRequest
+  property_count: 2
+  slug: bellatorsi-com-xer-import-request
 jsonld:
 - class_count: 120
   name: Bellatorsi Com Context
@@ -347,21 +486,21 @@ modified: '2026-11-02'
 name: Bellator Schedule Intelligence
 nav: Providers
 network: true
-overview: 'Bellator Schedule Intelligence publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analysis API, API Keys API, and 17 more. Tagged areas include Project Management, Scheduling, Analytics, and Construction.
+overview: 'Bellator Schedule Intelligence publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account API, Analysis API, API Keys API, and 17 more. Tagged areas include Project Management, Scheduling, Analytics, and Construction.
 
 
   The Bellator Schedule Intelligence catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bellator Schedule Intelligence''s developer surface includes changelog, authentication, API reference, engineering blog, documentation, getting-started guide, pricing, and 25 more developer resources.'
+  Bellator Schedule Intelligence''s developer surface includes changelog, authentication, API reference, engineering blog, documentation, getting-started guide, pricing, and 30 more developer resources.'
 plans:
-- name: Bellatorsi Com Plans Pricing
+- name: Bellator Schedule Intelligence Plans Pricing
   plan_count: 4
   slug: bellatorsi-com-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Bellatorsi Com Rate Limits
+  name: Bellator Schedule Intelligence Rate Limits
   slug: bellatorsi-com-rate-limits
 rules:
 - authorship: generated
@@ -377,27 +516,52 @@ rules:
     warn: 12
   slug: bellatorsi-com-rules
 scopes:
-- name: Bellatorsi Com Scopes
+- name: Bellator Schedule Intelligence Scopes
   scope_count: 0
   slug: bellatorsi-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 50.4
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.72
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 77.8
+    artifact_dirs: 40
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 57.3
-    developer_ergonomics: 44.5
-    discoverability: 57.1
-    operational_transparency: 31.6
+    contract_quality: 59.5
+    developer_ergonomics: 63.6
+    discoverability: 64.3
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -413,20 +577,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bellatorsi Com Authentication
+  name: Bellator Schedule Intelligence Authentication
   slug: bellatorsi-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Bellatorsi Com Domain Security
+  name: Bellator Schedule Intelligence Domain Security
   slug: bellatorsi-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

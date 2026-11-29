@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -124,7 +128,18 @@ rules:
   slug: rpc-jsonschema-spectral-rules
 score:
   band: minimal
-  composite: 10.2
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 11.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.93
   coverage:
     artifact_dirs: 11
     catalog_earned: 42.8
@@ -136,19 +151,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 23.5
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 9.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/rpc/rpc-2026-06-20T193232.png
 security:
 - kind: domain-security
-  name: Rpc Domain Security
+  name: RPC Domain Security
   slug: rpc-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: rpc

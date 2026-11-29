@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Backstory's hosted, remote Model Context Protocol server. It lets an AI client query a customer's own Backstory revenue-intelligence data — accounts, opportunities, recent activity, engaged people, sc
@@ -192,6 +196,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/backstory-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/backstory/terms/backstory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/backstory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/backstory/privacy/backstory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/backstory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/backstory/compliance/backstory-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/backstory-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/backstory/eligibility/backstory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/backstory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/backstory/ai-preferences/backstory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/backstory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/backstory/data-license/backstory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/backstory-data-license.yml
 created: '2026-07-17'
 description: 'Backstory (formerly People.ai, rebranded April 2026) is an AI revenue intelligence platform for sales leaders, CROs, and revenue teams. It automatically captures customer interactions across email, meetings, calls, chat, and CRM records, maps that activity to open deals, and reconstructs what is actually happening inside a deal or account — flagging which deals are losing momentum, where decision-makers are missing, whether a forecast is defensible, and the recommended next step. It integrates with Salesforce, Microsoft Dynamics, Oracle, Gmail, Outlook, Zoom, Teams, Webex, and Slack without requiring reps to change their workflow. Backstory''s public developer surface is agent-native rather than REST: it operates a hosted, remote MCP server at https://mcp.people.ai/mcp with thirteen documented tools, protected by OAuth 2.0 with PKCE and dynamic client registration, and documented for Claude, ChatGPT, Microsoft Copilot, Gemini CLI and n8n. A separate REST API exists but is documented
   only as admin-panel API key management, with no published reference or specification. Backstory is backed by ICONIQ Capital, Andreessen Horowitz, and Lightspeed Venture Partners.'
@@ -208,12 +242,12 @@ network: true
 overview: 'Backstory is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Revenue Intelligence, Sales, and CRM.
 
 
-  Backstory''s developer surface includes engineering blog, pricing, support, documentation, getting-started guide, changelog, authentication, and 25 more developer resources.'
+  Backstory''s developer surface includes engineering blog, pricing, support, documentation, getting-started guide, changelog, authentication, and 31 more developer resources.'
 plans:
 - name: Backstory Plans Pricing
   plan_count: 0
   slug: backstory-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Backstory Rate Limits
@@ -225,9 +259,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 36.6
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 36.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.46
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -235,13 +280,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.3
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 36.6
+    operational_transparency: 33.3
+  previous_composite: 38.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -251,9 +296,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

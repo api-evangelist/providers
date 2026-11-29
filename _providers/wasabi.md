@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Wasabi S3 API is a 100% bit-compatible implementation of the Amazon S3 REST API for creating and managing buckets, uploading and retrieving objects, controlling access, and managing lifecycle poli
@@ -115,6 +119,11 @@ common:
   title: ''
   type: FinOps
   url: finops/wasabi-finops.yml
+- group: other
+  href: https://artifacts.apis.io/wasabi/compliance/wasabi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wasabi-compliance.yml
 created: 2026-06-13
 description: Wasabi Hot Cloud Storage is an S3-compatible object storage service offering a REST API that mirrors the Amazon S3 API for storing, retrieving, and managing objects and buckets. Wasabi provides always-consistent storage at lower cost than hyperscale providers, with no egress fees, no API request fees, and enterprise-grade performance across multiple global regions.
 finops:
@@ -132,7 +141,7 @@ jsonld:
   property_count: 0
   slug: wasabi-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Wasabi
 nav: Providers
 network: true
@@ -142,7 +151,7 @@ overview: 'Wasabi is listed with 4 APIs on the [APIs.io](https://apis.io/) netwo
   The Wasabi catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Wasabi''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
+  Wasabi''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
 plans:
 - name: Wasabi Plans Pricing
   plan_count: 2
@@ -154,9 +163,20 @@ rate_limits:
   slug: wasabi-rate-limits
 score:
   band: emerging
-  composite: 24.0
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 23.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.73
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 50.0
     catalog_earned_first_party: 0.0
     catalog_gap: 65.0
@@ -164,21 +184,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 28.6
-    discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 24.0
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 23.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

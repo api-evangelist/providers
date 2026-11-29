@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -505,6 +509,31 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/solana-network-supply-economics-workflow.yml
+- group: commercial
+  href: https://artifacts.apis.io/solana/terms/solana-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solana-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/solana/privacy/solana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/solana/eligibility/solana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/solana-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/solana/ai-preferences/solana-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/solana-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/solana/data-license/solana-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/solana-data-license.yml
 created: '2026-06-13'
 description: Solana is a high-performance blockchain platform designed for fast, secure, and scalable decentralized applications and marketplaces. It exposes a JSON-RPC 2.0 API over HTTP and WebSocket for querying accounts, transactions, programs, token balances, blocks, and cluster state, as well as submitting and simulating transactions. Three public clusters are available — Mainnet, Devnet, and Testnet — with dedicated API nodes for each environment.
 examples:
@@ -551,13 +580,13 @@ modified: '2026-06-20'
 name: Solana
 nav: Providers
 network: true
-overview: 'Solana publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blocks API, Cluster API, and 9 more. Tagged areas include Solana, Blockchain, Cryptocurrency, Web3, and DeFi.
+overview: 'Solana publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Accounts API, Blocks API, Cluster API, and 9 more. Tagged areas include Solana, Blockchain, Cryptocurrency, Web3, and DeFi.
 
 
   The Solana catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Solana''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, engineering blog, sandbox, and 61 more developer resources.'
+  Solana''s developer surface includes developer portal, documentation, getting-started guide, authentication, changelog, engineering blog, sandbox, and 66 more developer resources.'
 plans:
 - name: Solana Plans
   plan_count: 3
@@ -581,9 +610,31 @@ rules:
   slug: solana-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 59.9
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 2.62
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.12
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
@@ -591,16 +642,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 28.0
-    contract_quality: 58.0
+    contract_quality: 63.1
     developer_ergonomics: 84.5
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 59.9
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -616,8 +667,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

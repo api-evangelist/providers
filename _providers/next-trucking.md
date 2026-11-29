@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 17.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The service gateway behind NEXT''s ATLAS transportation management system and its shipper, carrier and managed-carrier portals. Twenty-nine service paths were enumerated from the ATLAS web application '
@@ -140,6 +144,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/next-trucking-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/next-trucking/terms/next-trucking-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/next-trucking-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/next-trucking/privacy/next-trucking-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/next-trucking-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/next-trucking/eligibility/next-trucking-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/next-trucking-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/next-trucking/ai-preferences/next-trucking-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/next-trucking-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/next-trucking/data-license/next-trucking-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/next-trucking-data-license.yml
 coverage:
   checked: '2026-08-26'
   detail: NEXT's ATLAS service gateway is live and serves the springdoc Swagger UI shell for 22 services, but the OpenAPI documents that UI is configured to load (/<service>/v3/api-docs) are unrouted at the gateway and every service path returns nginx "401 Authorization Required" to an anonymous caller, so the contract is generated and then withheld behind a shipper/carrier agreement.
@@ -166,26 +195,37 @@ network: true
 overview: 'NEXT Trucking is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logistics, Freight, Trucking, and Drayage.
 
 
-  NEXT Trucking''s developer surface includes support, engineering blog, signup flow, authentication, and 17 more developer resources.'
+  NEXT Trucking''s developer surface includes support, engineering blog, signup flow, authentication, and 22 more developer resources.'
 plans:
-- name: Next Trucking Plans Pricing
+- name: NEXT Trucking Plans Pricing
   plan_count: 0
   slug: next-trucking-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Next Trucking Rate Limits
+  name: NEXT Trucking Rate Limits
   slug: next-trucking-rate-limits
 scopes:
-- name: Next Trucking Scopes
+- name: NEXT Trucking Scopes
   scope_count: 14
   slug: next-trucking-scopes
   summary_line: 14 scopes · authorization_code/client_credentials
 score:
   band: emerging
-  composite: 23.5
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.62
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -193,18 +233,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 74.1
-    operational_transparency: 2.6
+    discoverability: 75.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 23.5
+  previous_composite: 24.6
   provenance:
     conformance: first-party
   regulatory:
@@ -212,9 +252,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,11 +263,11 @@ score:
 screenshot: https://apis.io/screenshots/next-trucking/next-trucking-2026-09-02T150750.png
 security:
 - kind: authentication
-  name: Next Trucking Authentication
+  name: NEXT Trucking Authentication
   slug: next-trucking-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Next Trucking Domain Security
+  name: NEXT Trucking Domain Security
   slug: next-trucking-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: next-trucking

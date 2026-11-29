@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Readme Agentic Access
+  name: ReadMe Agentic Access
   operation_count: 44
   slug: readme-agentic-access
   summary_line: 44 operations · 25 acting
@@ -57,65 +61,221 @@ apis:
 - description: ReadMe's Personalized Docs Webhook is the outbound, customer-hosted webhook the developer hub calls at user sign-in to look up a reader's account data. ReadMe POSTs a JSON body containing the user's e
   name: ReadMe Personalized Docs Webhook
   slug: personalized-docs-webhook
-- baseURL: https://api.readme.com/v2
-  baseurl_source: declared
+- baseURL: https://metrics.readme.io/v1
+  baseurl_source: contract
   description: Page view, quality, and search analytics
   name: ReadMe Analytics API
+  phrasing_intents:
+  - id: getQuality
+    intent: Get page quality scores
+    question: How well are my documentation pages doing in Docs Audit?
+  - id: getPageviews
+    intent: Get page view statistics
+    question: Which documentation pages get the most views?
+  - id: getSearch
+    intent: Get search analytics
+    question: How are developers searching through my docs?
+  phrasing_ops: 3
   slug: readme-analytics-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage ReadMe API keys
   name: ReadMe API Keys API
+  phrasing_intents:
+  - id: getApikeys
+    intent: List API keys
+    question: Which API keys have been issued for my ReadMe account?
+  - id: postApikeys
+    intent: Create an API key
+    question: How do I generate a new API key for my ReadMe account?
+  - id: deleteApikeysById
+    intent: Delete an API key
+    question: How do I revoke an API key that was leaked?
+  phrasing_ops: 3
   slug: readme-api-keys-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage versions and branches
   name: ReadMe Branches API
+  phrasing_intents:
+  - id: getBranches
+    intent: List documentation branches
+    question: What branches exist in my ReadMe site?
+  - id: postBranches
+    intent: Create a documentation branch
+    question: How do I create a new version branch for my docs?
+  - id: getBranchesByBranch
+    intent: Get a documentation branch
+    question: How do I look up one branch by its name?
+  - id: putBranchesByBranch
+    intent: Update a documentation branch
+    question: How do I rename or change a documentation branch?
+  - id: deleteBranchesByBranch
+    intent: Delete a documentation branch
+    question: How do I delete an old documentation branch?
+  phrasing_ops: 5
   slug: readme-branches-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage sidebar groupings
   name: ReadMe Categories API
+  phrasing_intents:
+  - id: getBranchesByBranchCategories
+    intent: List a branch's categories
+    question: What categories are in my documentation branch?
+  - id: postBranchesByBranchCategories
+    intent: Create a category in a branch
+    question: How do I add a new category to my documentation?
+  - id: getBranchesByBranchCategoriesBySlug
+    intent: Get one category in a branch
+    question: How do I read a single category by its slug?
+  - id: putBranchesByBranchCategoriesBySlug
+    intent: Update a category in a branch
+    question: How do I rename or retitle a category?
+  - id: deleteBranchesByBranchCategoriesBySlug
+    intent: Delete a category from a branch
+    question: How do I remove a category from my documentation?
+  phrasing_ops: 5
   slug: readme-categories-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage changelog posts
   name: ReadMe Changelog API
+  phrasing_intents:
+  - id: getBranchesByBranchChangelogs
+    intent: List changelog posts for a branch
+    question: What release notes have been published for a version branch?
+  - id: postBranchesByBranchChangelogs
+    intent: Publish a changelog post
+    question: How do I publish a new release note for a branch?
+  - id: getBranchesByBranchChangelogsBySlug
+    intent: Get a changelog post
+    question: What does a specific changelog post say?
+  - id: putBranchesByBranchChangelogsBySlug
+    intent: Update a changelog post
+    question: How do I edit an existing changelog post?
+  - id: deleteBranchesByBranchChangelogsBySlug
+    intent: Delete a changelog post
+    question: How do I remove a release note from a branch?
+  phrasing_ops: 5
   slug: readme-changelog-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage custom documentation pages
   name: ReadMe Custom Pages API
+  phrasing_intents:
+  - id: getBranchesByBranchCustomPages
+    intent: List custom pages in a branch
+    question: What custom pages are published in a branch?
+  - id: postBranchesByBranchCustomPages
+    intent: Create a custom page
+    question: How do I add a custom page to my docs?
+  - id: getBranchesByBranchCustomPagesBySlug
+    intent: Get a custom page
+    question: How do I read the content of one custom page?
+  - id: putBranchesByBranchCustomPagesBySlug
+    intent: Update a custom page
+    question: How do I edit an existing custom page?
+  - id: deleteBranchesByBranchCustomPagesBySlug
+    intent: Delete a custom page
+    question: How do I remove a custom page from my docs?
+  phrasing_ops: 5
   slug: readme-custom-pages-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage knowledge base guide pages
   name: ReadMe Guides API
+  phrasing_intents:
+  - id: getBranchesByBranchGuides
+    intent: List the guides in a branch
+    question: What guides are published in a particular version of my hub?
+  - id: postBranchesByBranchGuides
+    intent: Create a guide page
+    question: How do I add a new guide to my developer hub?
+  - id: getBranchesByBranchGuidesBySlug
+    intent: Get a guide page
+    question: How do I fetch one guide page by its slug?
+  - id: putBranchesByBranchGuidesBySlug
+    intent: Update a guide page
+    question: How do I edit an existing guide page?
+  - id: deleteBranchesByBranchGuidesBySlug
+    intent: Delete a guide page
+    question: How do I remove a guide from my hub?
+  phrasing_ops: 5
   slug: readme-guides-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Upload and manage images
   name: ReadMe Images API
+  phrasing_intents:
+  - id: postImages
+    intent: Upload an image to the hub
+    question: How do I upload an image so it can be used in my API reference pages?
+  phrasing_ops: 1
   slug: readme-images-api
-- baseURL: https://api.readme.com/v2
-  baseurl_source: declared
+- baseURL: https://metrics.readme.io/v1
+  baseurl_source: contract
   description: Send API request metrics from server-side SDKs
   name: ReadMe Metrics API
+  phrasing_intents:
+  - id: postRequest
+    intent: Submit API request logs for analysis
+    question: How do I send my API request and response logs to ReadMe for analysis?
+  phrasing_ops: 1
   slug: readme-metrics-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage interactive recipe content
   name: ReadMe Recipes API
+  phrasing_intents:
+  - id: getRecipes
+    intent: List recipe examples
+    question: What example recipes are available for my API?
+  - id: postRecipes
+    intent: Create a recipe example
+    question: How do I add a new example recipe to my hub?
+  - id: getRecipesBySlug
+    intent: Get a recipe example
+    question: How do I read one example recipe by slug?
+  - id: putRecipesBySlug
+    intent: Update a recipe example
+    question: Can I edit an existing example recipe?
+  - id: deleteRecipesBySlug
+    intent: Delete a recipe example
+    question: How do I remove an example recipe?
+  phrasing_ops: 5
   slug: readme-recipes-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Search knowledge base content
   name: ReadMe Search API
+  phrasing_intents:
+  - id: getSearch
+    intent: Search the knowledge base
+    question: How do I search my developer hub's knowledge base for a term?
+  phrasing_ops: 1
   slug: readme-search-api
 - baseURL: https://api.readme.com/v2
   baseurl_source: declared
   description: Manage API definitions and reference pages
   name: ReadMe APIs API
+  phrasing_intents:
+  - id: getBranchesByBranchApis
+    intent: List API definitions on a branch
+    question: Which API definitions exist on a ReadMe branch?
+  - id: postBranchesByBranchApis
+    intent: Upload an API definition
+    question: How do I upload a new API definition to a ReadMe branch?
+  - id: getBranchesByBranchApisById
+    intent: Get an API definition
+    question: What are the details of one API definition on a branch?
+  - id: putBranchesByBranchApisById
+    intent: Update an API definition
+    question: How do I change an existing API definition on a branch?
+  - id: deleteBranchesByBranchApisById
+    intent: Delete an API definition
+    question: How do I remove an API definition from a branch?
+  phrasing_ops: 5
   slug: readme-apis-api
 arazzos:
 - description: Create a branch (version), add a category, and seed it with a first guide.
@@ -521,28 +681,53 @@ common:
   title: ''
   type: SpectralRules
   url: rules/readme-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/readme/terms/readme-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/readme-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/readme/privacy/readme-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/readme-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/readme/compliance/readme-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/readme-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/readme/eligibility/readme-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/readme-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/readme/data-license/readme-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/readme-data-license.yml
 created: '2025-01-08'
 description: ReadMe is a developer hub platform that helps companies design, document, and operate their APIs. The platform combines hosted API reference (OpenAPI-driven), guides and changelog, bi-directional Git sync (GitHub and GitLab), interactive API explorer, Try-It console, Developer Dashboard with real-time API logs, and a deep layer of AI tooling — including the ReadMe Agent for multi-page editing, Inline AI rewrites, the AI Linter for style-guide enforcement, Docs Audit, GitHub AI Writer for PR-triggered doc updates, Ask AI for end users, and Model Context Protocol (MCP) servers for both ReadMe itself and each customer project so AI tools can search, read, update docs, and call APIs.
 examples:
 - key_count: 2
-  name: Readme Create Changelog Example
+  name: ReadMe Create Changelog Example
   slug: readme-create-changelog-example
 - key_count: 2
-  name: Readme Create Guide Example
+  name: ReadMe Create Guide Example
   slug: readme-create-guide-example
 - key_count: 2
-  name: Readme List Apis Example
+  name: ReadMe List Apis Example
   slug: readme-list-apis-example
 - key_count: 2
-  name: Readme Metrics Request Example
+  name: ReadMe Metrics Request Example
   slug: readme-metrics-request-example
 - key_count: 2
-  name: Readme Search Example
+  name: ReadMe Search Example
   slug: readme-search-example
 finops:
 - has_sources: true
   method: derived
-  name: Readme Finops
+  name: ReadMe Finops
   primary_unit: add-on
   service_category: ''
   slug: readme-finops
@@ -565,7 +750,7 @@ json_schemas:
   property_count: 6
   slug: readme-metrics-request
 json_structures:
-- name: Readme Developer Hub Structure
+- name: ReadMe Developer Hub Structure
   property_count: 0
   slug: readme-developer-hub-structure
 jsonld:
@@ -582,24 +767,24 @@ modified: '2026-05-30'
 name: ReadMe
 nav: Providers
 network: true
-overview: 'ReadMe publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Personalized Docs Webhook, Analytics API, API Keys API, and 11 more. Tagged areas include Documentation, Developer Hub, API Reference, Portal, and Analytics.
+overview: 'ReadMe publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Personalized Docs Webhook, Analytics API, API Keys API, and 11 more. Tagged areas include Documentation, Developer Hub, API Reference, Portal, and Analytics.
 
 
   The ReadMe catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  ReadMe''s developer surface includes CLI, support, authentication, developer portal, getting-started guide, documentation, API reference, and 62 more developer resources.'
+  ReadMe''s developer surface includes CLI, support, authentication, developer portal, getting-started guide, documentation, API reference, and 67 more developer resources.'
 plans:
-- name: Readme Plans Pricing
+- name: ReadMe Plans Pricing
   plan_count: 5
   slug: readme-plans-pricing
-- name: Readme Price Estimates
+- name: ReadMe Price Estimates
   plan_count: 0
   slug: readme-price-estimates
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Readme Rate Limits
+  name: ReadMe Rate Limits
   slug: readme-rate-limits
 rules:
 - authorship: generated
@@ -638,24 +823,47 @@ rules:
     warn: 4
   slug: readme-rules
 score:
-  band: strong
-  composite: 65.7
+  band: exemplar
+  composite: 69.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.19
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 47
     catalog_earned: 71.4
     catalog_earned_first_party: 12.0
     catalog_gap: 43.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 91.5
     contract_governance: 31.8
-    contract_quality: 63.5
-    developer_ergonomics: 72.0
-    discoverability: 66.7
-    operational_transparency: 60.5
-  previous_composite: 63.2
+    contract_quality: 65.1
+    developer_ergonomics: 74.4
+    discoverability: 76.7
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -671,9 +879,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -681,11 +889,11 @@ score:
 screenshot: https://apis.io/screenshots/readme/readme-2026-06-20T192737.png
 security:
 - kind: authentication
-  name: Readme Authentication
+  name: ReadMe Authentication
   slug: readme-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Readme Domain Security
+  name: ReadMe Domain Security
   slug: readme-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,11 +52,13 @@ api_count: 1
 apis:
 - baseURL: https://api.savvly.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Comparisons API from Savvly — 2 operation(s) for comparisons.
   name: Savvly Comparisons API
   slug: savvly-comparisons-api
 - baseURL: https://api.savvly.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Product API from Savvly — 6 operation(s) for product.
   name: Savvly Product API
   slug: savvly-product-api
@@ -108,11 +114,11 @@ modified: '2026-07-17'
 name: Savvly
 nav: Providers
 network: true
-overview: 'Savvly publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Comparisons API, Product API, and Projections API. Tagged areas include Company and A2A.
+overview: 'Savvly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Comparisons API, Product API, and Projections API. Tagged areas include Company and A2A.
 
 
   The Savvly catalog on APIs.io includes 1 Spectral governance ruleset.'
-random_paper: 5
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -128,23 +134,34 @@ rules:
   slug: savvly-rules
 score:
   band: emerging
-  composite: 16.3
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 20.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.93
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 19.5
     catalog_earned_first_party: 0.0
     catalog_gap: 80.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 55.3
     developer_ergonomics: 1.8
     discoverability: 38.3
     operational_transparency: 0.0
-  previous_composite: 15.1
+  previous_composite: 17.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -161,8 +178,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

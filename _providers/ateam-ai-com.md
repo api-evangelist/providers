@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 2.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A-Team MCP provides endpoints for building, deploying, and managing AI applications.
@@ -101,6 +105,11 @@ common:
   title: ''
   type: SignUp
   url: https://get-started.ateam-ai.com
+- group: other
+  href: https://artifacts.apis.io/ateam-ai-com/privacy/ateam-ai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ateam-ai-com-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation pages are public but no machine‑readable API specification (OpenAPI/GraphQL/AsyncAPI) could be retrieved.
@@ -120,40 +129,57 @@ network: true
 overview: 'A-Team is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Platform, Low-Code, Integration, and Automation.
 
 
-  A-Team''s developer surface includes documentation, API reference, getting-started guide, signup flow, and 8 more developer resources.'
+  A-Team''s developer surface includes documentation, API reference, getting-started guide, signup flow, and 9 more developer resources.'
 plans:
-- name: Ateam Ai Com Plans Pricing
+- name: A-Team Plans Pricing
   plan_count: 0
   slug: ateam-ai-com-plans-pricing
-random_paper: 3
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Ateam Ai Com Rate Limits
+  name: A-Team Rate Limits
   slug: ateam-ai-com-rate-limits
 scopes:
-- name: Ateam Ai Com Scopes
+- name: A-Team Scopes
   scope_count: 0
   slug: ateam-ai-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.4
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 20.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 45.2
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 20.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 20.0
   provenance:
     conformance: unknown
     mcp: derived
@@ -162,21 +188,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Ateam Ai Com Authentication
+  name: A-Team Authentication
   slug: ateam-ai-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ateam Ai Com Domain Security
+  name: A-Team Domain Security
   slug: ateam-ai-com-domain-security
   summary_line: TLSv1.3
 slug: ateam-ai-com

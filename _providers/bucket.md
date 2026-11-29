@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 47.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 4
+- acting_count: 8
   human_in_the_loop: 0
   name: Bucket Agentic Access
-  operation_count: 12
+  operation_count: 16
   slug: bucket-agentic-access
-  summary_line: 12 operations · 4 acting
+  summary_line: 16 operations · 8 acting
 api_count: 1
 apis:
 - description: JSON-over-HTTP API browsers and backends use at runtime to fetch evaluated and enabled flags, and to send users, companies and feature-usage events. Publishable-key (client) or secret-key (server) bea
@@ -225,6 +229,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bucket/terms/bucket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bucket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bucket/privacy/bucket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bucket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bucket/eligibility/bucket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bucket-eligibility.yml
 created: '2026-07-17'
 description: Bucket (rebranded to Reflag in 2026, reflag.com) is a TypeScript-first feature management platform built for B2B SaaS teams. It provides feature flags with self-cleaning lifecycle automation, AI/agent integration via a hosted MCP server, strongly typed SDKs for React, React Native, Vue, Next.js, Node.js and the browser, OpenFeature providers, local flag evaluation for zero-latency and downtime protection, feature entitlements, in-app feedback collection, and deep integrations with Linear, Slack, GitHub, Datadog, Vercel and analytics tools. The platform exposes two APIs — a Runtime API for evaluating flags for users and companies at request time, and a Management API for programmatically managing apps, environments, flags and targeting rules from CI/CD. Backed by 500 Global and Creandum.
 finops:
@@ -241,13 +260,13 @@ modified: '2026-07-18'
 name: Bucket
 nav: Providers
 network: true
-overview: 'Bucket publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, and 1 more. Tagged areas include Company, Feature Flags, Feature Management, Feature Flagging, and Developer Tools.
+overview: 'Bucket publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Apps API, and 1 more. Tagged areas include Company, Feature Flags, Feature Management, Feature Flagging, and Developer Tools.
 
 
   The Bucket catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bucket''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 28 more developer resources.'
+  Bucket''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Bucket Plans Pricing
   plan_count: 3
@@ -271,23 +290,40 @@ rules:
   slug: bucket-rules
 score:
   band: strong
-  composite: 66.4
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 53.6
+    contract_quality: 60.5
     developer_ergonomics: 68.5
     discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 65.7
+    operational_transparency: 35.7
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -308,8 +344,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -331,7 +367,7 @@ security:
 - kind: trust-center
   name: Bucket Trust Center
   slug: bucket-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 2
 skills:
 - name: Create and configure a feature flag
@@ -349,6 +385,5 @@ tags:
 - Entitlements
 - Experimentation
 - MCP
-- Agent Ready
 website: https://reflag.com
 ---

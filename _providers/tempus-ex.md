@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.8
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://feed.fusion.tempus-ex.com/v2/
@@ -171,7 +175,18 @@ rate_limits:
   slug: tempus-ex-rate-limits
 score:
   band: thin
-  composite: 34.4
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 35.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.83
   coverage:
     artifact_dirs: 16
     catalog_earned: 37.0
@@ -183,11 +198,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 42.7
+    contract_quality: 47.9
     developer_ergonomics: 56.5
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 34.4
+    operational_transparency: 26.2
+  previous_composite: 34.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -197,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

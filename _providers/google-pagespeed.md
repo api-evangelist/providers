@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,14 +22,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,25 +40,26 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Google Pagespeed Agentic Access
+  name: Google PageSpeed Agentic Access
   operation_count: 1
   slug: google-pagespeed-agentic-access
   summary_line: 1 operation
-api_count: 2
+api_count: 1
 apis:
-- baseURL: https://www.googleapis.com/pagespeedonline/v5
+- baseURL: https://pagespeedonline.googleapis.com
   baseurl_source: declared
-  description: Page performance analysis
-  name: Google PageSpeed Analysis API
-  slug: google-pagespeed-analysis-api
-artifact_total: 17
+  description: The Pagespeed Pagespeedapi API from Google PageSpeed — 1 operation(s) for pagespeed pagespeedapi.
+  name: Google PageSpeed Pagespeed Pagespeedapi API
+  slug: google-pagespeed-pagespeedapi-api
+artifact_total: 19
 collections:
 - collection_type: postman
   name: Google PageSpeed PageSpeed Insights Analysis API
@@ -67,6 +71,41 @@ collections:
   name: Google PageSpeed PageSpeed Insights API
   slug: open-pagespeed-insights
 common:
+- group: design
+  href: https://artifacts.apis.io/google-pagespeed/rules/google-pagespeed-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-pagespeed-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-pagespeed/rules/google-pagespeed-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-pagespeed-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-pagespeed/vocabulary/google-pagespeed-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-pagespeed-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-pagespeed/well-known/google-pagespeed-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-pagespeed-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-pagespeed/hosts/google-pagespeed-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-pagespeed-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-pagespeed/integrations/google-pagespeed-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-pagespeed-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/google-pagespeed/overlays/google-pagespeed-analysis-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-pagespeed-analysis-api-overlay.yaml
 - group: commercial
   href: https://artifacts.apis.io/google-pagespeed/finops/google-pagespeed-finops.yml
   title: ''
@@ -172,11 +211,6 @@ common:
   title: ''
   type: Security
   url: https://g.co/vrp
-- group: agent
-  href: https://artifacts.apis.io/google-pagespeed/llms/google-pagespeed-llms.txt
-  title: ''
-  type: LLMsTxt
-  url: llms/google-pagespeed-llms.txt
 - group: design
   href: https://artifacts.apis.io/google-pagespeed/conformance/google-pagespeed-conformance.yml
   title: ''
@@ -221,11 +255,6 @@ common:
   title: ''
   type: DataModel
   url: data-model/google-pagespeed-data-model.yml
-- group: agent
-  href: https://artifacts.apis.io/google-pagespeed/skills/_index.yml
-  title: ''
-  type: AgentSkill
-  url: skills/_index.yml
 - group: commercial
   href: https://artifacts.apis.io/google-pagespeed/plans/google-pagespeed-plans-pricing.yml
   title: ''
@@ -246,18 +275,41 @@ common:
   title: ''
   type: PostmanCollection
   url: postman/google-pagespeed-analysis-api.postman_collection.json
+- group: commercial
+  href: https://artifacts.apis.io/google-pagespeed/terms/google-pagespeed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-pagespeed-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/google-pagespeed/deprecation/google-pagespeed-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/google-pagespeed-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-pagespeed/eligibility/google-pagespeed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-pagespeed-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-pagespeed/data-license/google-pagespeed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-pagespeed-data-license.yml
 created: '2026-03-13'
 description: Google PageSpeed Insights provides APIs for analyzing the performance of web pages on both mobile and desktop devices, returning performance scores, Core Web Vitals metrics, and actionable optimization recommendations powered by Lighthouse.
 finops:
 - has_sources: true
   method: derived
-  name: Google Pagespeed Finops
+  name: Google PageSpeed Finops
   primary_unit: ''
   service_category: ''
   slug: google-pagespeed-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-pagespeed.png
 json_schemas:
+- name: PagespeedApiPagespeedResponseV5
+  property_count: 8
+  slug: google-pagespeed-pagespeed-api-pagespeed-response-v5
 - name: PageSpeed Insights Result
   property_count: 5
   slug: google-pagespeed-result
@@ -271,21 +323,21 @@ modified: '2026-08-13'
 name: Google PageSpeed
 nav: Providers
 network: true
-overview: 'Google PageSpeed publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Analysis API. Tagged areas include Core Web Vitals, Google, Lighthouse, Page Speed, and SEO.
+overview: 'Google PageSpeed is listed with 1 API on the [APIs.io](https://apis.io/) network: Pagespeed Pagespeedapi API. Tagged areas include Core Web Vitals, Google, Lighthouse, Page Speed, and SEO.
 
 
-  The Google PageSpeed catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google PageSpeed catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google PageSpeed''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, developer console, API reference, and 32 more developer resources.'
+  Google PageSpeed''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, developer console, API reference, and 41 more developer resources.'
 plans:
-- name: Google Pagespeed Plans Pricing
+- name: Google PageSpeed Plans Pricing
   plan_count: 0
   slug: google-pagespeed-plans-pricing
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Google Pagespeed Rate Limits
+  name: Google PageSpeed Rate Limits
   slug: google-pagespeed-rate-limits
 rules:
 - authorship: generated
@@ -299,38 +351,61 @@ rules:
     info: 2
     warn: 4
   slug: google-pagespeed-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Google PageSpeed API Rules
+  rule_count: 59
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 2
+  slug: google-pagespeed-rules
 scopes:
-- name: Google Pagespeed Scopes
+- name: Google PageSpeed Scopes
   scope_count: 1
   slug: google-pagespeed-scopes
   summary_line: 1 scope
 score:
-  band: developing
-  composite: 50.5
+  band: strong
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 52.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.51
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 50.7
+    artifact_dirs: 46
+    catalog_earned: 53.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.4
+    catalog_gap: 61.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
-    contract_governance: 14.4
-    contract_quality: 58.5
-    developer_ergonomics: 63.7
-    discoverability: 66.1
-    operational_transparency: 52.6
-  previous_composite: 50.5
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 71.3
+    developer_ergonomics: 61.9
+    discoverability: 76.8
+    operational_transparency: 54.8
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 33.3
+      total: 3
     mcp: derived
     skills: derived
   regulatory:
@@ -339,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -349,22 +424,22 @@ score:
 screenshot: https://apis.io/screenshots/google-pagespeed/google-pagespeed-2026-06-20T182219.png
 security:
 - kind: authentication
-  name: Google Pagespeed Authentication
+  name: Google PageSpeed Authentication
   slug: google-pagespeed-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Google Pagespeed Domain Security
+  name: Google PageSpeed Domain Security
   slug: google-pagespeed-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Google Pagespeed Vulnerability Disclosure
+  name: Google PageSpeed Vulnerability Disclosure
   slug: google-pagespeed-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 skill_count: 2
 skills:
-- name: Audit a page with PageSpeed Insights
+- name: audit-a-page-with-pagespeed-insights
   slug: google-pagespeed-audit-page-performance
-- name: Track Core Web Vitals across a set of pages
+- name: track-core-web-vitals-across-a-set-of-pages
   slug: google-pagespeed-track-core-web-vitals
 slug: google-pagespeed
 tags:

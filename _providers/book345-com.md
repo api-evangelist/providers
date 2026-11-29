@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -63,6 +67,11 @@ common:
   title: ''
   type: Website
   url: https://book345.com/
+- group: other
+  href: https://artifacts.apis.io/book345-com/privacy/book345-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/book345-com-privacy-policy.yml
 coverage:
   checked: '2026-11-02'
   detail: The provider's site returns a JavaScript shell with no machine-readable documentation.
@@ -83,21 +92,34 @@ overview: 无名图书 is profiled on the [APIs.io](https://apis.io/) network. T
 random_paper: 11
 score:
   band: minimal
-  composite: 3.9
+  composite: 5.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 7.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.52
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 39.3
+    discoverability: 46.4
     operational_transparency: 0.0
+  previous_composite: 5.5
   provenance:
     mcp: derived
   regulatory:
@@ -105,16 +127,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Book345 Com Domain Security
+  name: 无名图书 Domain Security
   slug: book345-com-domain-security
   summary_line: TLSv1.3
 slug: book345-com

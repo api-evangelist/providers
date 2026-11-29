@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -34,178 +37,426 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 8
   human_in_the_loop: 0
   name: Flickr Agentic Access
-  operation_count: 53
+  operation_count: 78
   slug: flickr-agentic-access
-  summary_line: 53 operations · 7 acting
+  summary_line: 78 operations · 8 acting
 api_count: 2
 apis:
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Recent activity on the calling user's photos and contacts
   name: Flickr Activity API
+  phrasing_intents:
+  - id: activityUserPhotos
+    intent: Get recent activity on my photos
+    question: What has been happening on my own photos recently?
+  phrasing_ops: 1
   slug: flickr-activity-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: OAuth 1.0a token exchange
   name: Flickr Auth API
+  phrasing_intents:
+  - id: authOauthCheckToken
+    intent: Check an OAuth token
+    question: Which user and permissions does a given OAuth token belong to?
+  phrasing_ops: 1
   slug: flickr-auth-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Configured blogs and posting to them
   name: Flickr Blogs API
+  phrasing_intents:
+  - id: blogsGetList
+    intent: List configured blogging services
+    question: Which blogging services have I configured on Flickr?
+  phrasing_ops: 1
   slug: flickr-blogs-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Camera brand and model metadata
   name: Flickr Cameras API
+  phrasing_intents:
+  - id: camerasGetBrands
+    intent: List camera brands
+    question: Which camera brands are supported in the Flickr camera taxonomy?
+  - id: camerasGetBrandModels
+    intent: List camera models for a brand
+    question: What camera models exist for a given brand?
+  phrasing_ops: 2
   slug: flickr-cameras-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Hierarchical collections of photosets
   name: Flickr Collections API
+  phrasing_intents:
+  - id: collectionsGetTree
+    intent: Get a user's collection tree
+    question: How do I see all of a user's collections and sub-collections?
+  phrasing_ops: 1
   slug: flickr-collections-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Flickr Commons institutions
   name: Flickr Commons API
+  phrasing_intents:
+  - id: commonsGetInstitutions
+    intent: List institutions in Flickr Commons
+    question: Which museums and archives participate in Flickr Commons?
+  phrasing_ops: 1
   slug: flickr-commons-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Calling user's contacts and recent contact activity
   name: Flickr Contacts API
+  phrasing_intents:
+  - id: contactsGetList
+    intent: List my Flickr contacts
+    question: Who have I set as family contacts on Flickr?
+  phrasing_ops: 1
   slug: flickr-contacts-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Photos a user has marked as favorites
   name: Flickr Favorites API
+  phrasing_intents:
+  - id: favoritesGetList
+    intent: List my favorite photos
+    question: Which photos have I marked as favorites?
+  - id: favoritesAdd
+    intent: Mark a photo as a favorite
+    question: How do I mark a photo as a favorite?
+  phrasing_ops: 2
   slug: flickr-favorites-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Curated, themed galleries of photos
   name: Flickr Galleries API
+  phrasing_intents:
+  - id: galleriesGetList
+    intent: List a user's galleries
+    question: Which galleries has a user created?
+  - id: galleriesGetPhotos
+    intent: List the photos in a gallery
+    question: What photos are in a particular gallery?
+  phrasing_ops: 2
   slug: flickr-galleries-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Group metadata, membership, and pool management
   name: Flickr Groups API
+  phrasing_intents:
+  - id: groupsGetInfo
+    intent: Get information about a group
+    question: What are the details of a Flickr group?
+  - id: groupsSearch
+    intent: Search Flickr groups by keyword
+    question: Which Flickr groups exist about a given topic?
+  - id: groupsPoolsGetPhotos
+    intent: List photos in a group's pool
+    question: What photos are in a group's pool?
+  phrasing_ops: 3
   slug: flickr-groups-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Group discussion topics and replies
   name: Flickr Groups Discuss API
+  phrasing_intents:
+  - id: groupsDiscussTopicsGetList
+    intent: List discussion topics in a group
+    question: What discussion topics are being talked about in a Flickr group?
+  - id: groupsDiscussRepliesGetList
+    intent: List replies to a discussion topic
+    question: How do I read the replies in a group discussion thread?
+  phrasing_ops: 2
   slug: flickr-groups-discuss-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: The day's most interesting photos
   name: Flickr Interestingness API
+  phrasing_intents:
+  - id: interestingnessGetList
+    intent: List the most interesting photos
+    question: What were the most interesting photos on Flickr on a given day?
+  phrasing_ops: 1
   slug: flickr-interestingness-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Namespace, predicate, and value lookups for machine tags
   name: Flickr Machine Tags API
+  phrasing_intents:
+  - id: machinetagsGetNamespaces
+    intent: List machine tag namespaces
+    question: Which machine tag namespaces exist on Flickr?
+  phrasing_ops: 1
   slug: flickr-machine-tags-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: The Flickr Panda firehose of "interesting" photos
   name: Flickr Panda API
+  phrasing_intents:
+  - id: pandaGetList
+    intent: List Panda firehose feeds
+    question: Which Panda firehose feeds are available?
+  - id: pandaGetPhotos
+    intent: Get photos from a Panda feed
+    question: How do I get the photos from a Panda firehose feed?
+  phrasing_ops: 2
   slug: flickr-panda-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: People (users), their info, public photos, and groups
   name: Flickr People API
+  phrasing_intents:
+  - id: peopleGetInfo
+    intent: Get information about a Flickr user
+    question: What does Flickr know about a particular user?
+  - id: peopleGetPhotos
+    intent: List a user's photos
+    question: What photos has a Flickr user uploaded to their photostream?
+  - id: peopleFindByEmail
+    intent: Find a Flickr user by email
+    question: How do I find a Flickr user's account from their email address?
+  phrasing_ops: 3
   slug: flickr-people-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Core photo metadata, search, comments, and lifecycle
   name: Flickr Photos API
+  phrasing_intents:
+  - id: photosSearch
+    intent: Search public photos
+    question: How do I find public photos matching a keyword or tag?
+  - id: photosGetInfo
+    intent: Get details for one photo
+    question: Who uploaded a particular photo and when was it taken?
+  - id: photosGetSizes
+    intent: List sizes available for a photo
+    question: What image sizes are available for a photo?
+  - id: photosGetExif
+    intent: Get EXIF data for a photo
+    question: What EXIF, GPS or TIFF data is stored on a photo?
+  - id: photosGetRecent
+    intent: List recent public photos
+    question: What are the most recently uploaded public photos?
+  phrasing_ops: 5
   slug: flickr-photos-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Geotagging photos with latitude/longitude
   name: Flickr Photos Geo API
+  phrasing_intents:
+  - id: photosGeoSetLocation
+    intent: Set a photo's location
+    question: How do I set the latitude and longitude on a photo?
+  phrasing_ops: 1
   slug: flickr-photos-geo-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: License catalog and per-photo license assignment
   name: Flickr Photos Licenses API
+  phrasing_intents:
+  - id: photosLicensesGetInfo
+    intent: List available photo licenses
+    question: Which Creative Commons licenses can I choose from for my photos?
+  - id: photosLicensesSetLicense
+    intent: Set a license on a photo
+    question: How do I change the license on a photo?
+  phrasing_ops: 2
   slug: flickr-photos-licenses-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Notes drawn on photos
   name: Flickr Photos Notes API
+  phrasing_intents:
+  - id: photosNotesAdd
+    intent: Add a note to a photo
+    question: How do I annotate a specific area of a photo with text?
+  phrasing_ops: 1
   slug: flickr-photos-notes-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Rotate photos server-side
   name: Flickr Photos Transform API
+  phrasing_intents:
+  - id: photosTransformRotate
+    intent: Rotate a photo
+    question: How do I rotate a photo 90 degrees?
+  phrasing_ops: 1
   slug: flickr-photos-transform-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Asynchronous upload status polling
   name: Flickr Photos Upload API
+  phrasing_intents:
+  - id: photosUploadCheckTickets
+    intent: Check async upload tickets
+    question: How do I check whether my asynchronous photo uploads have finished?
+  - id: photosUpload
+    intent: Upload a photo or video
+    question: How do I upload a photo or video to Flickr?
+  phrasing_ops: 2
   slug: flickr-photos-upload-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Photo albums (photosets)
   name: Flickr Photosets API
+  phrasing_intents:
+  - id: photosetsGetList
+    intent: List a user's photosets
+    question: Which photo albums does a Flickr user have?
+  - id: photosetsGetPhotos
+    intent: List the photos in a photoset
+    question: What pictures are in a particular album?
+  - id: photosetsCreate
+    intent: Create a new photoset
+    question: How do I create a new photo album?
+  phrasing_ops: 3
   slug: flickr-photosets-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Place IDs, hierarchies, and resolution
   name: Flickr Places API
+  phrasing_intents:
+  - id: placesFind
+    intent: Find a place by text query
+    question: How do I find a place by name, like a city or landmark?
+  - id: placesFindByLatLon
+    intent: Find the place enclosing a latitude and longitude
+    question: How do I turn a latitude and longitude into a place name?
+  phrasing_ops: 2
   slug: flickr-places-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Calling user's posting preferences
   name: Flickr Prefs API
+  phrasing_intents:
+  - id: prefsGetPrivacy
+    intent: Get the default privacy preference
+    question: What default privacy level does the signed-in user have set?
+  phrasing_ops: 1
   slug: flickr-prefs-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: User profile fields
   name: Flickr Profile API
+  phrasing_intents:
+  - id: profileGetProfile
+    intent: Get a user's public profile
+    question: What public profile fields are available for a Flickr user?
+  phrasing_ops: 1
   slug: flickr-profile-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: The Public API from Flickr — 25 operation(s) for public.
   name: Flickr Public API
+  phrasing_intents:
+  - id: getFavoritesByPersonID
+    intent: List a user's favorite photos
+    question: Which photos has a Flickr user favorited?
+  - id: getMediaByPersonID
+    intent: List a user's photostream photos
+    question: What photos has a user uploaded to their photostream?
+  - id: getAlbumsByPersonID
+    intent: List a user's photo albums
+    question: What albums does a user have?
+  - id: getFavoritesContextByID
+    intent: Navigate favorites around a photo
+    question: Which photos come before and after a given photo in a user's favorites?
+  - id: getGroupByID
+    intent: Get information about a group
+    question: What are the details of a Flickr group?
+  - id: getGroupPhotosByID
+    intent: List photos in a group pool
+    question: Which photos are in a group's photo pool?
+  - id: getGroupDiscussionsByID
+    intent: List discussion topics in a group
+    question: What discussion topics exist in a group?
+  - id: getGroupTopicRepliesByID
+    intent: Get a reply to a group discussion topic
+    question: What did someone reply in a group discussion topic?
+  phrasing_ops: 25
   slug: flickr-public-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: PubSubHubbub push subscriptions
   name: Flickr Push API
+  phrasing_intents:
+  - id: pushGetTopics
+    intent: List push subscription topics
+    question: Which PubSubHubbub topics can I subscribe to for Flickr push notifications?
+  phrasing_ops: 1
   slug: flickr-push-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Programmatic discovery of available API methods
   name: Flickr Reflection API
+  phrasing_intents:
+  - id: invokeFlickrMethod
+    intent: Call any Flickr API method
+    question: How do I call a Flickr method like photos.search through the reflection endpoint?
+  - id: reflectionGetMethods
+    intent: List all Flickr API methods
+    question: Which Flickr API methods are available to my app?
+  - id: reflectionGetMethodInfo
+    intent: Get details of one Flickr method
+    question: What arguments and errors does a specific Flickr method take?
+  phrasing_ops: 3
   slug: flickr-reflection-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: View counts and referrers for photos/photosets/collections
   name: Flickr Stats API
+  phrasing_intents:
+  - id: statsGetPhotoStats
+    intent: Get a photo's view count for a date
+    question: How many views did a photo get on a specific day?
+  phrasing_ops: 1
   slug: flickr-stats-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Tag clusters, hot lists, and tag-based lookups
   name: Flickr Tags API
+  phrasing_intents:
+  - id: tagsGetHotList
+    intent: List currently hot tags
+    question: What tags are trending right now?
+  - id: tagsGetClusters
+    intent: Get related tag clusters
+    question: Which tags are related to a given tag?
+  phrasing_ops: 2
   slug: flickr-tags-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Echo, login, and null test methods
   name: Flickr Test API
+  phrasing_intents:
+  - id: testEcho
+    intent: Test API connectivity and authentication
+    question: How do I check that my API key works?
+  - id: testLogin
+    intent: Check the authenticated user
+    question: Who am I authenticated as?
+  phrasing_ops: 2
   slug: flickr-test-api
 - baseURL: https://api.flickr.com/services
   baseurl_source: declared
   description: Look up Flickr URLs by user, group, gallery
   name: Flickr URLs API
+  phrasing_intents:
+  - id: urlsLookupUser
+    intent: Find a user's NSID from their URL
+    question: How do I get a user's NSID from their Flickr profile URL?
+  phrasing_ops: 1
   slug: flickr-urls-api
 artifact_total: 307
 collections:
@@ -405,6 +656,11 @@ collections:
   name: Flickr API
   slug: open-flickr
 common:
+- group: other
+  href: https://artifacts.apis.io/flickr/capabilities/flickr-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/flickr-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -532,6 +788,26 @@ common:
   title: ''
   type: FinOps
   url: finops/flickr-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/flickr/terms/flickr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flickr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flickr/privacy/flickr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flickr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flickr/eligibility/flickr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flickr-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/flickr/data-license/flickr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flickr-data-license.yml
 created: '2026-05-28'
 description: Flickr is the long-running photo, group, people, place, tag, gallery, photoset, and Commons platform now owned by SmugMug. Its REST-like API dispatches every operation through a single endpoint (https://api.flickr.com/services/rest?method=flickr.{namespace}.{method}), spanning ~250 methods across 30 namespaces — covering activity, auth, blogs, cameras, collections, commons, contacts, favorites, galleries, groups, group discussions, interestingness, machine tags, panda, people, photos (plus photos.geo / photos.licenses / photos.notes / photos.transform / photos.upload), photosets, places, prefs, profile, push, reflection, stats, tags, test, and URLs. Authentication is API key + OAuth 1.0a (HMAC-SHA1). Commercial use requires a permission-granted commercial key.
 examples:
@@ -1110,13 +1386,13 @@ modified: '2026-05-30'
 name: Flickr
 nav: Providers
 network: true
-overview: 'Flickr publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, Auth API, Blogs API, and 29 more. Tagged areas include Photography, Photos, Social Media, and Public APIs.
+overview: 'Flickr publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Activity API, Auth API, Blogs API, and 29 more. Tagged areas include Photography, Photos, Social Media, and Public APIs.
 
 
   The Flickr catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Flickr''s developer surface includes authentication, developer portal, getting-started guide, signup flow, pricing, engineering blog, changelog, and 22 more developer resources.'
+  Flickr''s developer surface includes authentication, developer portal, getting-started guide, signup flow, pricing, engineering blog, changelog, and 27 more developer resources.'
 plans:
 - name: Flickr Plans Pricing
   plan_count: 0
@@ -1157,9 +1433,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.6
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.88
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 55.0
     catalog_earned_first_party: 0.0
     catalog_gap: 60.0
@@ -1167,13 +1460,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 27.3
-    contract_quality: 20.4
+    contract_quality: 22.2
     developer_ergonomics: 75.0
-    discoverability: 64.3
-    operational_transparency: 52.6
-  previous_composite: 48.6
+    discoverability: 57.1
+    operational_transparency: 50.0
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1187,8 +1480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

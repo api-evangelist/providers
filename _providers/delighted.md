@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -207,7 +211,7 @@ modified: '2026-06-13'
 name: Delighted
 nav: Providers
 network: true
-overview: 'Delighted publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autopilot API, Bounces API, Metrics API, and 3 more. Tagged areas include NPS, CSAT, CES, Customer Effort Score, and Surveys.
+overview: 'Delighted publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Autopilot API, Bounces API, Metrics API, and 3 more. Tagged areas include NPS, CSAT, CES, Customer Effort Score, and Surveys.
 
 
   The Delighted catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -237,7 +241,24 @@ rules:
   slug: delighted-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 23.7
+  composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 22.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.6
   coverage:
     artifact_dirs: 20
     catalog_earned: 51.3
@@ -247,13 +268,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 52.2
+    contract_quality: 52.6
     developer_ergonomics: 0.0
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 23.7
+    operational_transparency: 4.8
+  previous_composite: 22.6
   provenance:
     agentic_access: derived
     contracts:
@@ -266,9 +287,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -97,6 +101,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/artian-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/artian/terms/artian-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artian-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artian/privacy/artian-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artian-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artian/compliance/artian-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/artian-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/artian/eligibility/artian-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artian-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/artian/data-license/artian-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artian-data-license.yml
 created: '2026-07-17'
 description: Artian AI builds enterprise-grade agentic AI systems for financial services, letting banks, brokerages, insurers and other regulated institutions turn complex, business-critical workflows into autonomous multi-agent operations with humans fully in control. The platform pairs an AI Agent Builder and autonomous planner with domain-specific Workflow Agents, and ships governance as a first-class feature - end-to-end data lineage, model risk management, immutable audit logs, in-band policy guardrails and circuit breakers - so agents can operate safely inside strict regulatory and data-residency boundaries. Artian deploys on-prem or into a customer VPC on Kubernetes rather than as a public multi-tenant service, and interoperates via REST, MCP and A2A. Founded in 2023 and headquartered in New York, it is backed by Anthemis, Foxe Capital, Work-Bench and Wormhole Capital.
 image: http://static1.squarespace.com/static/64a501cd597afc605cffd0ee/t/69b62cacafc089273c1e18e4/1773546668817/Artian-Social-Light.png?format=1500w
@@ -112,13 +141,24 @@ network: true
 overview: 'Artian is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Financial Services, and Enterprise Software.
 
 
-  Artian''s developer surface includes documentation, engineering blog, support, and 10 more developer resources.'
+  Artian''s developer surface includes documentation, engineering blog, support, and 15 more developer resources.'
 random_paper: 15
 score:
   band: emerging
-  composite: 17.3
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.27
+      facet: regulatory
+      mean: 16.6
+      score: 14.8
+      weight: 0.15
+    base: 19.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.87
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -126,7 +166,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -139,7 +179,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.3
+  previous_composite: 18.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -148,9 +188,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

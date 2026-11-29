@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Coverage API performs real-time insurance eligibility and benefits verification for a patient against a payer. Clients submit provider NPI, payer ID, and member identity information and receive st
@@ -202,6 +206,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/eligible-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/eligible/terms/eligible-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eligible-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eligible/privacy/eligible-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eligible-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eligible/compliance/eligible-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/eligible-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/eligible/eligibility/eligible-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eligible-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eligible/data-license/eligible-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eligible-data-license.yml
 created: '2024-07-02'
 description: Eligible provides insurance billing APIs for healthcare businesses, enabling the integration of insurance billing experiences into healthcare applications. The platform supports eligibility verification, coverage discovery, claims submission and tracking, payment estimation, enrollment, and remittance processing across a large network of US payers.
 finops:
@@ -224,7 +253,7 @@ overview: 'Eligible is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The Eligible catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Eligible''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 24 more developer resources.'
+  Eligible''s developer surface includes documentation, API reference, engineering blog, support, pricing, signup flow, authentication, and 29 more developer resources.'
 plans:
 - name: Eligible Plans Pricing
   plan_count: 2
@@ -232,16 +261,27 @@ plans:
 - name: Eligible Price Estimates
   plan_count: 0
   slug: eligible-price-estimates
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Eligible Rate Limits
   slug: eligible-rate-limits
 score:
   band: developing
-  composite: 51.8
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 16.6
+      score: 21.1
+      weight: 0.15
+    base: 50.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 51.0
     catalog_earned_first_party: 8.0
     catalog_gap: 64.0
@@ -249,13 +289,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 51.8
+    operational_transparency: 26.2
+  previous_composite: 51.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -264,9 +304,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

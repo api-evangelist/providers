@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 4
@@ -50,84 +54,271 @@ apis:
   baseurl_source: declared
   description: The CloseShipment API from Asendia — 2 operation(s) for closeshipment.
   name: Asendia Close Shipment API
+  phrasing_intents:
+  - id: postApiA1CloseShipmentCloseShipment
+    intent: Close a shipment for a carrier
+    question: How do I close a shipment with a carrier using the A1 API?
+  - id: postApiA1CloseShipmentCloseDAShipment
+    intent: Close a DHL Express shipment
+    question: How do I close a DHL Express shipment?
+  phrasing_ops: 2
   slug: asendia-closeshipment-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The Consolidation API from Asendia — 1 operation(s) for consolidation.
   name: Asendia Consolidation API
+  phrasing_intents:
+  - id: postApiA1V10ConsolidationOrders
+    intent: Create a consolidation order
+    question: How do I create a consolidation order for several packages?
+  phrasing_ops: 1
   slug: asendia-consolidation-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The DPDTracking API from Asendia — 1 operation(s) for dpdtracking.
   name: Asendia DPD Tracking API
+  phrasing_intents:
+  - id: postApiA1V10DPDTrackingTTEvents
+    intent: Send DPD tracking events
+    question: How do I post DPD tracking events to the A1 API?
+  phrasing_ops: 1
   slug: asendia-dpdtracking-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The DWS API from Asendia — 8 operation(s) for dws.
   name: Asendia DWS API
+  phrasing_intents:
+  - id: postApiA1OperationDWSPreProcessParcel2
+    intent: Pre-process parcels for DWS (v2)
+    question: How do I pre-process several parcels for DWS with the v2 endpoint?
+  - id: postApiA1OperationDWSPreProcessParcel
+    intent: Pre-process parcels for DWS (legacy)
+    question: How do I pre-process parcels for DWS with the older endpoint?
+  - id: postApiA1OperationDWSGenericPreProcessParcel
+    intent: Pre-process a parcel on a DWS machine
+    question: How do I pre-process a parcel on a specific DWS machine?
+  - id: putApiA1OperationDWSPreProcessParcelSimulator
+    intent: Simulate DWS pre-processing
+    question: Can I simulate DWS pre-processing for testing?
+  - id: getApiA1OperationDWSPackageLabel
+    intent: Get a DWS package label
+    question: How do I get the label for a DWS parcel?
+  - id: getApiA1OperationDWSPackageLabelManagerOverride
+    intent: Get a DWS label with manager override
+    question: Can a manager override a DWS label?
+  - id: postApiA1OperationDWSVolumizerPreProcessParcel
+    intent: Pre-process parcels on a volumizer machine
+    question: How do I pre-process parcels on a volumizer machine?
+  - id: getApiA1OperationDWSVitronicDashboardItems
+    intent: List items on the Vitronic dashboard
+    question: What does the Vitronic dashboard show?
+  phrasing_ops: 8
   slug: asendia-dws-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The ExternalInvoiceImport API from Asendia — 1 operation(s) for externalinvoiceimport.
   name: Asendia External Invoice Import API
+  phrasing_intents:
+  - id: postApiA1V10ExternalInvoiceImportInvoice
+    intent: Import an external invoice
+    question: How do I import an invoice from a customer's billing system?
+  phrasing_ops: 1
   slug: asendia-externalinvoiceimport-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The Fulfillment API from Asendia — 4 operation(s) for fulfillment.
   name: Asendia Fulfillment API
+  phrasing_intents:
+  - id: getApiA1FulfillmentSalesOrder
+    intent: Get a fulfillment sales order
+    question: How do I look up a fulfillment sales order by its order number?
+  - id: postApiA1FulfillmentSalesOrder
+    intent: Create a fulfillment sales order
+    question: How do I ship a batch of packaged goods into the Asendia fulfillment network?
+  - id: putApiA1FulfillmentVoidSalesOrder
+    intent: Void a fulfillment sales order
+    question: How do I void a fulfillment sales order that was placed by mistake?
+  - id: getApiA1FulfillmentInventoryAdjustments
+    intent: Get inventory adjustments
+    question: What inventory adjustments were made to my fulfillment account last month?
+  - id: getApiA1FulfillmentPurchaseOrder
+    intent: Get a fulfillment purchase order
+    question: How do I look up a purchase order on my fulfillment account?
+  - id: postApiA1FulfillmentPurchaseOrder
+    intent: Create a fulfillment purchase order
+    question: How do I create a purchase order for items I'm receiving into fulfillment?
+  phrasing_ops: 6
   slug: asendia-fulfillment-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The IDMailInterface API from Asendia — 3 operation(s) for idmailinterface.
   name: Asendia ID Mail Interface API
+  phrasing_intents:
+  - id: postApiA1ExternalIDMailInterfaceInsertProcessingEntry
+    intent: Insert an entry into the ID Mail processing interface
+    question: How do I add a record to the ID Mail processing interface?
+  - id: putApiA1ExternalIDMailInterfaceCloseBag
+    intent: Close an ID Mail bag
+    question: How do I close an ID Mail bag and record the dispatcher?
+  - id: putApiA1ExternalIDMailInterfaceFinishRun
+    intent: Finish an ID Mail processing run
+    question: How do I mark an ID Mail processing run as finished?
+  phrasing_ops: 3
   slug: asendia-idmailinterface-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The NPI API from Asendia — 2 operation(s) for npi.
   name: Asendia NPI API
+  phrasing_intents:
+  - id: getApiA1OperationNPIBin
+    intent: Get the bin for a tracking number
+    question: Which bin is a given tracking number assigned to?
+  - id: putApiA1OperationNPIBin
+    intent: Assign a bin to a tracking number
+    question: How do I assign a bin to a tracking number?
+  - id: putApiA1OperationNPIBinClose
+    intent: Close an NPI bin
+    question: How do I close an NPI bin?
+  phrasing_ops: 3
   slug: asendia-npi-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The Parcel API from Asendia — 4 operation(s) for parcel.
   name: Asendia Parcel API
+  phrasing_intents:
+  - id: postApiA1V10ParcelCreateParcel
+    intent: Create a parcel with the A1 endpoint
+    question: How do I create a parcel using the A1 parcel create endpoint?
+  - id: postApiA1V10ParcelCustomerCreateParcel
+    intent: Create a parcel for a customer
+    question: Can a customer create their own parcel through the API?
+  - id: postApiA1V10ParcelUKCreateParcel
+    intent: Create a UK parcel
+    question: How do I create a UK parcel with A1?
+  - id: putApiA1V10ParcelUKCreateParcel
+    intent: Replace a UK parcel with the A1 endpoint
+    question: How do I replace a UK parcel using the A1 endpoint?
+  - id: putApiA1V10ParcelDeleteParcel
+    intent: Replace a parcel with the A1 endpoint
+    question: How do I delete a parcel using the A1 endpoint?
+  phrasing_ops: 5
   slug: asendia-parcel-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The PudoLocator API from Asendia — 1 operation(s) for pudolocator.
   name: Asendia Pudo Locator API
+  phrasing_intents:
+  - id: getApiA1V26PudoLocatorPudoLocation
+    intent: Find the nearest PUDO location
+    question: Which PUDO pickup locations are near a recipient's address?
+  phrasing_ops: 1
   slug: asendia-pudolocator-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The PutToLight API from Asendia — 2 operation(s) for puttolight.
   name: Asendia Put To Light API
+  phrasing_intents:
+  - id: postApiA1OperationPutToLightBarcode
+    intent: Send Put To Light barcodes to A1
+    question: How do I send scanned barcodes to the A1 Put To Light operation?
+  - id: postApiA1OperationPutToLightBarcode2
+    intent: Send Put To Light barcodes to A1 (Barcode2)
+    question: Is there a second A1 barcode endpoint that takes a subscription ID?
+  phrasing_ops: 2
   slug: asendia-puttolight-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The ReceptacleSorting API from Asendia — 2 operation(s) for receptaclesorting.
   name: Asendia Receptacle Sorting API
+  phrasing_intents:
+  - id: postApiA1V10ReceptacleSortingCreateReceptacle
+    intent: Create a receptacle for sorting
+    question: How do I register a new sorting receptacle with its weight and sender?
+  - id: getApiA1V10ReceptacleSortingGetReceptacle
+    intent: Get a sorting receptacle
+    question: What is the weight and sender of a sorting receptacle?
+  phrasing_ops: 2
   slug: asendia-receptaclesorting-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The ServiceNow API from Asendia — 2 operation(s) for servicenow.
   name: Asendia Service Now API
+  phrasing_intents:
+  - id: getApiA1V10ServiceNowAccount
+    intent: Look up a ServiceNow account
+    question: How do I get the ServiceNow account record for an account number?
+  - id: getApiA1V10ServiceNowContact
+    intent: Get a contact in ServiceNow
+    question: How do I look up a contact record in ServiceNow by account number?
+  phrasing_ops: 2
   slug: asendia-servicenow-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The ShippingPlatform API from Asendia — 6 operation(s) for shippingplatform.
   name: Asendia Shipping Platform API
+  phrasing_intents:
+  - id: postApiA1V10ShippingPlatformPackage
+    intent: Create a shipping package
+    question: How do I create a new package to ship?
+  - id: getApiA1V10ShippingPlatformPackage
+    intent: Get a package label
+    question: Can I get a shipping label for a package by its ID?
+  - id: deleteApiA1V10ShippingPlatformPackage
+    intent: Void a package
+    question: Can I cancel a package I already sent?
+  - id: postApiA1V10ShippingPlatformCloseDispatch
+    intent: Close a dispatch
+    question: How do I close a dispatch so it stops being processed?
+  - id: getApiA1V10ShippingPlatformShippingRate
+    intent: Get a shipping rate for a package
+    question: What will it cost to ship a package to a given postal code?
+  - id: postApiA1V10ShippingPlatformPreAlertDispatch
+    intent: Pre-alert a dispatch
+    question: How do I tell the carrier a dispatch is coming before it ships?
+  - id: postApiA1V10ShippingPlatformPreAlertDispatchWithReceptacle
+    intent: Pre-alert dispatch for a master airway bill
+    question: How do I pre-alert dispatch a master airway bill after closing receptacle tracking numbers?
+  - id: postApiA1V10ShippingPlatformCloseDirectShipmentDispatch
+    intent: Close a direct shipment dispatch
+    question: How do I close a direct air shipment dispatch?
+  phrasing_ops: 8
   slug: asendia-shippingplatform-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The ShippingPlatformBulk API from Asendia — 1 operation(s) for shippingplatformbulk.
   name: Asendia Shipping Platform Bulk API
+  phrasing_intents:
+  - id: postApiA1V10ShippingPlatformBulkPackage
+    intent: Create a shipping package and label
+    question: How do I create a package with a shipping label for an Asendia order?
+  phrasing_ops: 1
   slug: asendia-shippingplatformbulk-api
 - baseURL: https://a1api.asendiausa.com
   baseurl_source: declared
   description: The Tracking API from Asendia — 4 operation(s) for tracking.
   name: Asendia Tracking API
+  phrasing_intents:
+  - id: getApiA1V10TrackingDetail
+    intent: Get tracking details for a package
+    question: How do I see the full tracking history for a package?
+  - id: getApiA1V10TrackingMilestone
+    intent: Get tracking milestones for a package
+    question: What milestones has a package passed through?
+  - id: getApiA1V20TrackingDetail
+    intent: Get tracking details for a package
+    question: What is the status of my tracking number?
+  - id: getApiA1V20TrackingMilestone
+    intent: Get v2.0 milestones for tracking numbers
+    question: Where has my parcel been so far, according to the v2.0 milestone tracking?
+  phrasing_ops: 4
   slug: asendia-tracking-api
 artifact_total: 70
 common:
+- group: other
+  href: https://artifacts.apis.io/asendia/capabilities/asendia-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/asendia-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/asendia/agentic-access/asendia-agentic-access.yml
   title: ''
@@ -202,6 +393,11 @@ common:
   title: ''
   type: Website
   url: https://www.asendiausa.com/
+- group: other
+  href: https://artifacts.apis.io/asendia/privacy/asendia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asendia-privacy-policy.yml
 created: '2026-10-13'
 description: Asendia is a global cross-border e-commerce shipping and international mail carrier, a joint venture between La Poste and Swiss Post. Its US arm, Asendia USA, publishes the A1 Web Services as public OpenAPI 3.0 documents (parcel, shipping platform, tracking, PUDO locator, fulfillment and more) at a1api.asendiausa.com; the Asendia Sync shipping platform (asendia-sync.com) exposes an API whose Swagger documentation requires authentication.
 image: https://www.asendia.com/hubfs/Website%20Optimization%20Project/Consumer%20images/Asendia%20e-paq%20services%20view.jpg
@@ -372,8 +568,8 @@ overview: 'Asendia publishes 16 API contracts indexed on the [APIs.io](https://a
   The Asendia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Asendia''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 5
+  Asendia''s developer surface includes documentation and 17 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -388,31 +584,48 @@ rules:
     warn: 0
   slug: asendia-rules
 score:
-  band: emerging
-  composite: 25.2
+  band: thin
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.17
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 19.7
-    contract_quality: 50.5
-    developer_ergonomics: 4.8
-    discoverability: 79.5
+    contract_quality: 54.7
+    developer_ergonomics: 9.5
+    discoverability: 80.4
     operational_transparency: 0.0
-  previous_composite: 28.9
+  previous_composite: 29.2
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 6.3
+      marker_coverage: 0.0
       total: 16
     mcp: derived
   regulatory:
@@ -420,9 +633,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

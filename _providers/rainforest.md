@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,133 +39,429 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.7
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 53
+- acting_count: 54
   human_in_the_loop: 1
   name: Rainforest Agentic Access
-  operation_count: 82
+  operation_count: 83
   slug: rainforest-agentic-access
-  summary_line: 82 operations · 53 acting · 1 human-in-the-loop
+  summary_line: 83 operations · 54 acting · 1 human-in-the-loop
 api_count: 7
 apis:
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for ACH return functions.
   name: Rainforest ACH Returns API
+  phrasing_intents:
+  - id: get_ach_return
+    intent: Get an ACH return
+    question: What happened on an ACH return?
+  - id: update_ach_return_metadata
+    intent: Update metadata on an ACH return
+    question: How do I store a reference number on an ACH return?
+  - id: simulate_payin_ach_return
+    intent: Simulate an ACH return on a payin
+    question: Can I test how a payin handles an ACH return?
+  phrasing_ops: 3
   slug: rainforest-ach-returns-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for api key functions.
   name: Rainforest API Keys API
+  phrasing_intents:
+  - id: create_api_key
+    intent: Create an API key
+    question: How do I generate a new API key for my platform?
+  - id: list_api_keys
+    intent: List API keys
+    question: Which API keys have been issued for my account?
+  - id: get_api_key
+    intent: Get an API key's details
+    question: What are the details of a specific API key?
+  - id: delete_api_key
+    intent: Delete an API key
+    question: How do I permanently invalidate an API key?
+  - id: disable_api_key
+    intent: Disable an API key
+    question: How do I temporarily disable an API key without deleting it?
+  - id: enable_api_key
+    intent: Enable a disabled API key
+    question: How do I reactivate an API key I disabled earlier?
+  phrasing_ops: 6
   slug: rainforest-api-keys-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for billing profile functions.
   name: Rainforest Billing Profiles API
+  phrasing_intents:
+  - id: create_billing_profile
+    intent: Create a billing profile
+    question: How do I set up a new billing profile for my platform?
+  - id: list_billing_profiles
+    intent: List billing profiles
+    question: Which billing profiles exist on my platform?
+  - id: get_billing_profile
+    intent: Get a billing profile
+    question: What are the rates and fees in a billing profile?
+  - id: deactivate_billing_profile
+    intent: Deactivate a billing profile
+    question: How do I deactivate a billing profile that no merchant uses?
+  - id: update_merchant_billing_profile
+    intent: Assign a billing profile to a merchant
+    question: How do I change the billing profile on a merchant?
+  phrasing_ops: 5
   slug: rainforest-billing-profiles-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for BIN lookup functions.
   name: Rainforest BIN Lookups API
+  phrasing_intents:
+  - id: create_bin_lookup
+    intent: Look up a card's BIN details
+    question: How do I find out which card brand and country a BIN belongs to?
+  phrasing_ops: 1
   slug: rainforest-bin-lookups-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for chargeback functions.
   name: Rainforest Chargebacks API
+  phrasing_intents:
+  - id: get_chargeback
+    intent: Get a chargeback
+    question: What evidence has been submitted in a chargeback?
+  - id: accept_chargeback
+    intent: Accept a chargeback as a loss
+    question: How do I admit a chargeback was my fault?
+  - id: submit_chargeback
+    intent: Respond to a chargeback with evidence
+    question: How do I fight a chargeback by submitting evidence?
+  - id: update_chargeback_evidence
+    intent: Update a chargeback's evidence
+    question: Can I change the response on evidence I already submitted?
+  - id: update_chargeback_metadata
+    intent: Update a chargeback's metadata
+    question: Can I store notes on a chargeback?
+  - id: simulate_payin_chargeback
+    intent: Simulate a chargeback on a payin
+    question: Can I test how a chargeback affects a payin?
+  - id: simulate_chargeback
+    intent: Simulate a chargeback status change
+    question: Can I test what happens when a chargeback is decided?
+  phrasing_ops: 7
   slug: rainforest-chargebacks-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for deposit method config functions.
   name: Rainforest Deposit Method Configs API
+  phrasing_intents:
+  - id: create_deposit_method_config
+    intent: Create a deposit method config
+    question: How do I store a deposit method configuration before collecting the account number?
+  phrasing_ops: 1
   slug: rainforest-deposit-method-configs-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for deposit method functions.
   name: Rainforest Deposit Methods API
+  phrasing_intents:
+  - id: get_deposit_method
+    intent: Get a deposit method
+    question: What bank account and routing number is a deposit method set up with?
+  - id: create_deposit_method_payin
+    intent: Pay in to a deposit method
+    question: How do I pay money into a merchant's deposit method?
+  - id: create_deposit_method
+    intent: Create a deposit method
+    question: How do I set up a bank account as a merchant's deposit method?
+  phrasing_ops: 3
   slug: rainforest-deposit-methods-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for deposit functions.
   name: Rainforest Deposits API
+  phrasing_intents:
+  - id: list_deposits
+    intent: List a merchant's deposits
+    question: Which deposits have been processed for a merchant?
+  - id: get_deposit
+    intent: Get a deposit's details
+    question: What are the details of a specific deposit?
+  - id: get_deposit_activity
+    intent: List the activity within a deposit
+    question: What payins, refunds and chargebacks made up a deposit?
+  - id: simulate_deposit_status
+    intent: Simulate a deposit status change
+    question: Can I test what happens when a deposit status changes in sandbox?
+  - id: simulate_merchant_deposit
+    intent: Simulate a merchant deposit
+    question: Can I simulate a deposit being processed for a merchant?
+  phrasing_ops: 5
   slug: rainforest-deposits-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for device functions.
   name: Rainforest Devices API
+  phrasing_intents:
+  - id: create_device_registration
+    intent: Register a payment device
+    question: How do I register a new payment device for a merchant?
+  - id: list_device_registrations
+    intent: List registered payment devices
+    question: Which payment devices have I registered for processing?
+  - id: get_device_registration
+    intent: Get a registered device
+    question: What details are stored for one registered payment device?
+  - id: delete_device_registration
+    intent: Deregister a payment device
+    question: How do I deregister a payment device so it can be re-registered?
+  - id: create_device_payin
+    intent: Present a payin on a registered device
+    question: How do I present a payin on a registered device?
+  - id: create_device_payment_method
+    intent: Create a payment method on a registered device
+    question: How do I create a payment method on a registered device?
+  - id: cancel_device_presented
+    intent: Cancel a payin or payment method on a device
+    question: How do I cancel a payin or payment method that is currently presented on a device?
+  - id: simulate_on_device
+    intent: Simulate a device interaction in sandbox
+    question: How do I move a virtual device past the presenting status in sandbox?
+  phrasing_ops: 8
   slug: rainforest-devices-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for file upload config functions.
   name: Rainforest File Upload Configs API
+  phrasing_intents:
+  - id: create_file_upload_config
+    intent: Create a file upload configuration
+    question: How do I configure a file upload for a chargeback?
+  - id: get_file_upload_config
+    intent: Get a file upload configuration
+    question: What type and merchant does a file upload config have?
+  phrasing_ops: 2
   slug: rainforest-file-upload-configs-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for file upload functions.
   name: Rainforest File Uploads API
+  phrasing_intents:
+  - id: get_file_upload
+    intent: Get a file upload
+    question: How do I check the status of a file upload?
+  phrasing_ops: 1
   slug: rainforest-file-uploads-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for forwarding sensitive data to 3rd parties.
   name: Rainforest Forward Requests API
+  phrasing_intents:
+  - id: forward_payment_method
+    intent: Forward a payment method to a 3rd party
+    question: How do I send a customer's saved card details to a 3rd-party processor?
+  phrasing_ops: 1
   slug: rainforest-forward-requests-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for health functions.
   name: Rainforest Health API
+  phrasing_intents:
+  - id: get_health
+    intent: Check the status of the Rainforest API
+    question: Is the Rainforest API up and responding?
+  phrasing_ops: 1
   slug: rainforest-health-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for merchant application functions.
   name: Rainforest Merchant Applications API
+  phrasing_intents:
+  - id: list_merchant_applications
+    intent: List a merchant's applications
+    question: Which applications has a merchant submitted?
+  - id: get_merchant_application
+    intent: Get a merchant application
+    question: What are the details of one merchant application?
+  - id: update_merchant_application
+    intent: Update a merchant application
+    question: Can I change a merchant's business name or email on an application?
+  - id: verify_merchant_application
+    intent: Run real-time verifications on an application
+    question: Can I trigger real-time underwriting verifications on a merchant application?
+  - id: submit_merchant_application
+    intent: Submit a merchant application
+    question: How do I submit a merchant application for approval?
+  - id: simulate_merchant_application
+    intent: Simulate an application decision in sandbox
+    question: Can I simulate a declined application in sandbox?
+  phrasing_ops: 6
   slug: rainforest-merchant-applications-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for merchant functions.
   name: Rainforest Merchants API
+  phrasing_intents:
+  - id: create_merchant
+    intent: Create a merchant with an application
+    question: How do I onboard a new merchant with a merchant application?
+  - id: list_merchants
+    intent: List merchants
+    question: Which merchants are onboarding or have been deactivated?
+  - id: get_merchant
+    intent: Get a merchant's details
+    question: What are the details of a specific merchant?
+  - id: update_merchant
+    intent: Update a merchant's payout delays and billing
+    question: How do I change how many days it takes for card payments to settle?
+  - id: cancel_merchant
+    intent: Cancel a pending merchant
+    question: Can I cancel a merchant application that is still pending?
+  - id: update_merchant_billing_profile
+    intent: Change a merchant's billing profile
+    question: How do I assign a different billing profile to a merchant?
+  phrasing_ops: 6
   slug: rainforest-merchants-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for payin configs functions.
   name: Rainforest Payin Configs API
+  phrasing_intents:
+  - id: create_payin_config
+    intent: Create a payin configuration
+    question: How do I set up a payin config for a card or ACH payment?
+  - id: get_payin_config
+    intent: Get a payin configuration
+    question: What amount and currency does a payin config hold?
+  phrasing_ops: 2
   slug: rainforest-payin-configs-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for payin functions.
   name: Rainforest Payins API
+  phrasing_intents:
+  - id: list_payins
+    intent: List payins
+    question: Which payins have been authorized or failed?
+  - id: create_payin
+    intent: Create and process a payin
+    question: How do I process a card or ACH payment through a payin config?
+  - id: get_payin
+    intent: Get a payin
+    question: What are the details of a specific payin?
+  - id: update_payin_metadata
+    intent: Update a payin's metadata
+    question: Can I attach custom metadata to a payin?
+  - id: capture_payin
+    intent: Capture an authorized payin
+    question: How do I capture the funds from an authorized payin?
+  - id: void_or_refund_payin
+    intent: Void or refund a payin
+    question: Can I void a payin that is still processing?
+  phrasing_ops: 6
   slug: rainforest-payins-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for payment method configs functions.
   name: Rainforest Payment Method Configs API
+  phrasing_intents:
+  - id: create_payment_method_config
+    intent: Create a payment method config
+    question: How do I store a card or ACH payment method before collecting the card number?
+  - id: get_payment_method_config
+    intent: Get a payment method config
+    question: What billing contact is stored on a payment method config?
+  phrasing_ops: 2
   slug: rainforest-payment-method-configs-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for payment method domain functions.
   name: Rainforest Payment Method Domains API
+  phrasing_intents:
+  - id: list_payment_method_domains
+    intent: List domains registered for Apple Pay
+    question: Which domains have I registered for Apple Pay payment processing?
+  - id: create_payment_method_domain
+    intent: Register a domain for Apple Pay
+    question: How do I register a domain so Apple Pay works on my site?
+  - id: get_payment_method_domain
+    intent: Get a registered payment method domain
+    question: What status is a registered Apple Pay domain in?
+  - id: delete_payment_method_domain
+    intent: Remove a registered payment method domain
+    question: How do I stop Apple Pay from working on a domain?
+  - id: verify_payment_method_domain
+    intent: Verify a registered payment method domain
+    question: How do I verify a domain I registered for Apple Pay?
+  phrasing_ops: 5
   slug: rainforest-payment-method-domains-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for payment method functions.
   name: Rainforest Payment Methods API
+  phrasing_intents:
+  - id: list_payment_methods
+    intent: List saved payment methods
+    question: Which saved cards and bank accounts are on file for a merchant?
+  - id: create_payment_method
+    intent: Save a card or bank account
+    question: How do I save a customer's card for future payments?
+  - id: get_payment_method
+    intent: Get a saved payment method
+    question: What card number and expiry does a saved payment method show?
+  - id: update_payment_method
+    intent: Update a saved payment method
+    question: Can I change the billing contact on a saved card?
+  - id: create_payment_method_payin
+    intent: Pay a customer with a saved card
+    question: How do I charge a customer's saved card?
+  - id: deactivate_payment_method
+    intent: Deactivate a saved payment method
+    question: How do I stop a saved card from being charged?
+  phrasing_ops: 6
   slug: rainforest-payment-methods-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for payment functions.
   name: Rainforest Payments API
+  phrasing_intents:
+  - id: list_payments
+    intent: List payments
+    question: How do I see all payments, including refunds and chargebacks?
+  phrasing_ops: 1
   slug: rainforest-payments-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for refund functions.
   name: Rainforest Refunds API
+  phrasing_intents:
+  - id: get_refund
+    intent: Get a refund
+    question: Can I look up a refund by its ID?
+  - id: update_refund_metadata
+    intent: Update a refund's metadata
+    question: Can I store extra notes on a refund?
+  - id: void_refund
+    intent: Void a refund
+    question: Can I cancel a refund that hasn't gone through?
+  phrasing_ops: 3
   slug: rainforest-refunds-api
 - baseURL: https://api.rainforestpay.com
   baseurl_source: declared
   description: Resources for session functions.
   name: Rainforest Sessions API
+  phrasing_intents:
+  - id: create_session
+    intent: Create a temporary session for third-party permissions
+    question: How do I delegate temporary access to a third-party app?
+  - id: delete_session
+    intent: Delete a temporary session
+    question: How do I permanently invalidate a session?
+  phrasing_ops: 2
   slug: rainforest-sessions-api
 arazzos:
 - description: Create a payin config with an idempotency key, process the payin, and confirm its status.
@@ -330,6 +629,26 @@ common:
   title: ''
   type: PostmanWorkspace
   url: https://www.postman.com/kinlaneapi/rainforest/overview
+- group: commercial
+  href: https://artifacts.apis.io/rainforest/terms/rainforest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rainforest-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/rainforest/deprecation/rainforest-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/rainforest-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rainforest/compliance/rainforest-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rainforest-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/rainforest/eligibility/rainforest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rainforest-eligibility.yml
 - group: company
   title: ''
   type: Website
@@ -521,13 +840,13 @@ modified: '2026-07-20'
 name: Rainforest
 nav: Providers
 network: true
-overview: 'Rainforest publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACH Returns API, API Keys API, Billing Profiles API, and 20 more. Tagged areas include Company, Payments, Embedded Payments, Payment Facilitator, and Payment Processing.
+overview: 'Rainforest publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including ACH Returns API, API Keys API, Billing Profiles API, and 20 more. Tagged areas include Company, Payments, Embedded Payments, Payment Facilitator, and Payment Processing.
 
 
   The Rainforest catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rainforest''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 34 more developer resources.'
+  Rainforest''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 38 more developer resources.'
 plans:
 - name: Rainforest Plans Pricing
   plan_count: 14
@@ -535,7 +854,7 @@ plans:
 - name: Rainforest Price Estimates
   plan_count: 0
   slug: rainforest-price-estimates
-random_paper: 5
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -550,24 +869,41 @@ rules:
     warn: 13
   slug: rainforest-rules
 score:
-  band: exemplar
-  composite: 67.4
+  band: strong
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.37
+      facet: regulatory
+      mean: 19.5
+      score: 28.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.45
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.5
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 62.3
+    contract_quality: 64.4
     developer_ergonomics: 60.1
     discoverability: 78.6
-    operational_transparency: 50.0
-  previous_composite: 63.9
+    operational_transparency: 52.4
+  previous_composite: 63.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -583,13 +919,13 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/rainforest/rainforest-2026-08-17T081441.png
 security:
 - kind: authentication

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Persefoni's Integration Hub connects the CMAP platform to enterprise systems so emissions-relevant activity data flows in automatically rather than via manual upload. It bundles pre-built connectors f
@@ -114,6 +118,11 @@ common:
   title: ''
   type: Blog
   url: https://www.persefoni.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/persefoni/compliance/persefoni-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/persefoni-compliance.yml
 created: '2026-05-23'
 description: Persefoni is a climate management and accounting platform (CMAP) used by enterprises and financial institutions to measure, report, and reduce greenhouse gas emissions. The platform serves more than 9,000 sustainability teams and covers Scope 1, 2, and 3 emissions, financed emissions for financial services (PCAF), and disclosures aligned to SBTi, TCFD, CSRD, SEC, and SASB. Persefoni also ships PersefoniAI and the Persefoni Copilot for in-product carbon accounting expertise. An Integration Hub provides pre-built connectors to enterprise systems (AWS, SAP Concur, Expensify, Navan, Google Sheets, Coupa, NetSuite, Stripe, utilities). Persefoni does not publish a fully open, self-service API portal; programmatic access is delivered through customer and partner channels.
 finops:
@@ -133,21 +142,32 @@ network: true
 overview: 'Persefoni is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Climate, Carbon Accounting, CMAP, ESG, and Financed Emissions.
 
 
-  Persefoni''s developer surface includes engineering blog and 15 more developer resources.'
+  Persefoni''s developer surface includes engineering blog and 16 more developer resources.'
 plans:
 - name: Persefoni Plans Pricing
   plan_count: 1
   slug: persefoni-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 2
   name: Persefoni Rate Limits
   slug: persefoni-rate-limits
 score:
   band: minimal
-  composite: 10.2
+  composite: 10.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 11.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.38
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 36.0
     catalog_earned_first_party: 0.0
     catalog_gap: 79.0
@@ -155,21 +175,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 57.1
-    operational_transparency: 15.8
-  previous_composite: 10.2
+    operational_transparency: 14.3
+  previous_composite: 10.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 51.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 147
   human_in_the_loop: 2
@@ -79,11 +83,13 @@ apis:
   slug: hugging-face-transformers-buckets-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Use Collections to group repositories from the Hub (Models, Datasets, Spaces and Papers) on a dedicated page. You can learn more about it in the Collections [guide](https://huggingface.co/docs/hub/col
   name: Hugging Face Transformers Collections API
   slug: hugging-face-transformers-collections-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Get information from all datasets on the Hub.
   name: Hugging Face Transformers Datasets API
   slug: hugging-face-transformers-datasets-api
@@ -94,6 +100,7 @@ apis:
   slug: hugging-face-transformers-discussions-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints are for interacting with the Hub's documentation.
   name: Hugging Face Transformers Docs API
   slug: hugging-face-transformers-docs-api
@@ -104,6 +111,7 @@ apis:
   slug: hugging-face-transformers-inference-endpoints-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoints manage jobs.
   name: Hugging Face Transformers Jobs API
   slug: hugging-face-transformers-jobs-api
@@ -114,6 +122,7 @@ apis:
   slug: hugging-face-transformers-kernels-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: Get information from all models on the Hub.
   name: Hugging Face Transformers Models API
   slug: hugging-face-transformers-models-api
@@ -124,16 +133,19 @@ apis:
   slug: hugging-face-transformers-notifications-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 3
   description: The following endpoints let you interact with Hub Organizations and their members.
   name: Hugging Face Transformers Orgs API
   slug: hugging-face-transformers-orgs-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: The following endpoint gets information about papers.
   name: Hugging Face Transformers Papers API
   slug: hugging-face-transformers-papers-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 0
   description: The following endpoints help get information about models, datasets, and Spaces stored on the Hub.
   name: Hugging Face Transformers Repo Search API
   slug: hugging-face-transformers-repo-search-api
@@ -154,6 +166,7 @@ apis:
   slug: hugging-face-transformers-scim-api
 - baseURL: https://api-inference.huggingface.co
   baseurl_source: declared
+  conformant_ops: 1
   description: Get information from all Spaces on the Hub.
   name: Hugging Face Transformers Spaces API
   slug: hugging-face-transformers-spaces-api
@@ -439,6 +452,31 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/huggingface/transformers-to-mlx
+- group: commercial
+  href: https://artifacts.apis.io/hugging-face-transformers/terms/hugging-face-transformers-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hugging-face-transformers-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face-transformers/privacy/hugging-face-transformers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hugging-face-transformers-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hugging-face-transformers/eligibility/hugging-face-transformers-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hugging-face-transformers-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hugging-face-transformers/ai-preferences/hugging-face-transformers-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hugging-face-transformers-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hugging-face-transformers/data-license/hugging-face-transformers-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hugging-face-transformers-data-license.yml
 created: '2024'
 description: Hugging Face Transformers is an open-source machine learning library providing thousands of pretrained models and pipelines for Natural Language Processing, Computer Vision, Audio, and multimodal tasks. This index covers the Transformers library and the surrounding Hugging Face APIs that developers use to run inference, manage models, deploy demos, and serve LLMs at scale.
 finops:
@@ -459,13 +497,13 @@ modified: '2026-06-20'
 name: Hugging Face Transformers
 nav: Providers
 network: true
-overview: 'Hugging Face Transformers publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agentic Provisioning API, Auth API, Buckets API, and 24 more. Tagged areas include Artificial Intelligence, Computer Vision, Deep Learning, Machine Learning, and Natural Language Processing.
+overview: 'Hugging Face Transformers publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Agentic Provisioning API, Auth API, Buckets API, and 24 more. Tagged areas include Artificial Intelligence, Computer Vision, Deep Learning, Machine Learning, and Natural Language Processing.
 
 
   The Hugging Face Transformers catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Hugging Face Transformers'' developer surface includes authentication, changelog, CLI, engineering blog, documentation, YouTube channel, signup flow, and 34 more developer resources.'
+  Hugging Face Transformers'' developer surface includes authentication, changelog, CLI, engineering blog, documentation, YouTube channel, signup flow, and 39 more developer resources.'
 plans:
 - name: Hugging Face Transformers Plans Pricing
   plan_count: 14
@@ -473,7 +511,7 @@ plans:
 - name: Hugging Face Transformers Price Estimates
   plan_count: 0
   slug: hugging-face-transformers-price-estimates
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Hugging Face Transformers Rate Limits
@@ -497,10 +535,32 @@ scopes:
   slug: hugging-face-transformers-scopes
   summary_line: 15 scopes · authorizationCode/deviceCode
 score:
-  band: strong
-  composite: 65.8
+  band: exemplar
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: base
+      contribution: 4.65
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 53.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.87
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 54.5
     catalog_earned_first_party: 12.0
     catalog_gap: 60.5
@@ -508,12 +568,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 50.4
+    contract_quality: 56.8
     developer_ergonomics: 49.3
     discoverability: 60.0
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -522,7 +582,7 @@ score:
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 65.8
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -538,8 +598,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

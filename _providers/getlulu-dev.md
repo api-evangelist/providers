@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 36.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Getlulu Dev Agentic Access
+  name: getlulu-dev Agentic Access
   operation_count: 22
   slug: getlulu-dev-agentic-access
   summary_line: 22 operations · 14 acting
@@ -112,7 +116,7 @@ apis:
   description: The Telemetry API from getlulu-dev — 1 operation(s) for telemetry.
   name: getlulu-dev Telemetry API
   slug: getlulu-dev-telemetry-api
-artifact_total: 27
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/getlulu-dev/agentic-access/getlulu-dev-agentic-access.yml
@@ -233,6 +237,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://getlulu.dev/growth-kit
+- group: commercial
+  href: https://artifacts.apis.io/getlulu-dev/terms/getlulu-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getlulu-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getlulu-dev/privacy/getlulu-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getlulu-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getlulu-dev/eligibility/getlulu-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getlulu-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/getlulu-dev/ai-preferences/getlulu-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/getlulu-dev-ai-preferences.yml
 created: '2026-10-29'
 description: Lulu Ads provides a commercial infrastructure for the agentic revolution, enabling developers to monetize their MCP servers with a 70% revenue share on cost‑per‑action (CPA) deals. The platform offers open‑source SDKs, fail‑open design, no prompt injection, and a growth kit for agents. It supports AI publishers, advertisers, and studios, delivering a seamless monetization experience across its suite of tools and services.
 image: https://getlulu.dev/brand/lulu-logo.svg
@@ -252,6 +276,9 @@ json_schemas:
 - name: RewardRedeemIn
   property_count: 9
   slug: getlulu-dev-reward-redeem-in
+- name: SlotIn
+  property_count: 1
+  slug: getlulu-dev-slot-in
 - name: TelemetryInitIn
   property_count: 2
   slug: getlulu-dev-telemetry-init-in
@@ -269,14 +296,14 @@ modified: '2026-10-29'
 name: getlulu-dev
 nav: Providers
 network: true
-overview: 'getlulu-dev publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including C API, Campaigns API, Cron API, and 10 more. Tagged areas include Advertising, Monetization, Artificial Intelligence, MCP, and Software-as-a-Service.
+overview: 'getlulu-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including C API, Campaigns API, Cron API, and 10 more. Tagged areas include Advertising, Monetization, Artificial Intelligence, MCP, and Software-as-a-Service.
 
 
   The getlulu-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  getlulu-dev''s developer surface includes authentication, documentation, engineering blog, pricing, getting-started guide, and 21 more developer resources.'
-random_paper: 6
+  getlulu-dev''s developer surface includes authentication, documentation, engineering blog, pricing, getting-started guide, and 25 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -291,35 +318,52 @@ rules:
     warn: 2
   slug: getlulu-dev-rules
 scopes:
-- name: Getlulu Dev Scopes
+- name: getlulu-dev Scopes
   scope_count: 0
   slug: getlulu-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.1
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.32
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 62.8
+    artifact_dirs: 36
+    catalog_earned: 59.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 52.3
+    catalog_gap: 55.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 35.6
-    contract_quality: 49.6
-    developer_ergonomics: 42.1
+    contract_quality: 53.4
+    developer_ergonomics: 58.8
     discoverability: 75.0
-    operational_transparency: 7.9
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 51.5
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -335,21 +379,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/getlulu-dev/getlulu-dev-2026-11-03T132732.png
 security:
 - kind: authentication
-  name: Getlulu Dev Authentication
+  name: getlulu-dev Authentication
   slug: getlulu-dev-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Getlulu Dev Domain Security
+  name: getlulu-dev Domain Security
   slug: getlulu-dev-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

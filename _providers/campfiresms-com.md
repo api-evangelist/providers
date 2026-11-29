@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 1
-  name: Campfiresms Com Agentic Access
+  name: Campfire SMS Agentic Access
   operation_count: 42
   slug: campfiresms-com-agentic-access
   summary_line: 42 operations · 33 acting · 1 human-in-the-loop
@@ -103,7 +107,7 @@ apis:
   description: The Webhooks API from Campfire SMS — 2 operation(s) for webhooks.
   name: Campfire SMS Webhooks API
   slug: campfiresms-com-webhooks-api
-artifact_total: 24
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/campfiresms-com/agentic-access/campfiresms-com-agentic-access.yml
@@ -226,22 +230,49 @@ common:
   title: ''
   type: Pricing
   url: https://campfiresms.com/
+- group: commercial
+  href: https://artifacts.apis.io/campfiresms-com/terms/campfiresms-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/campfiresms-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/campfiresms-com/privacy/campfiresms-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/campfiresms-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/campfiresms-com/eligibility/campfiresms-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/campfiresms-com-eligibility.yml
 created: '2026-11-04'
 description: Campfire SMS provides a two-way SMS bridge that connects your phone with AI coding agents. It enables agents like ChatGPT, Grok Bot, Codex, Claude Code, and others to send and receive messages via SMS, allowing continuous task execution even when your computer is off. The platform offers phone verification, message queuing, routing, and integration with various AI tools, plus a free tier of 20 messages for new users.
 image: https://campfiresms.com/assets/campfiresms-social-card-v3.png
 json_schemas:
+- name: Body_check_login_verification_v1_auth_verification_check_post
+  property_count: 2
+  slug: campfiresms-com-body-check-login-verification-v1-auth-verification-check-post
 - name: Body_configure_account_grok_wake_v1_setup_grok_wake_post
   property_count: 3
   slug: campfiresms-com-body-configure-account-grok-wake-v1-setup-grok-wake-post
 - name: Body_configure_grok_wake_v1_setup_credentials__credential_id__grok_wake_post
   property_count: 2
   slug: campfiresms-com-body-configure-grok-wake-v1-setup-credentials-credential-id-grok-wake-post
+- name: Body_login_with_pin_v1_auth_pin_post
+  property_count: 2
+  slug: campfiresms-com-body-login-with-pin-v1-auth-pin-post
 - name: Body_set_setup_pin_v1_setup_pin_post
   property_count: 2
   slug: campfiresms-com-body-set-setup-pin-v1-setup-pin-post
+- name: Body_start_login_verification_v1_auth_verification_start_post
+  property_count: 1
+  slug: campfiresms-com-body-start-login-verification-v1-auth-verification-start-post
 - name: Body_update_setup_pin_v1_setup_pin_update_post
   property_count: 3
   slug: campfiresms-com-body-update-setup-pin-v1-setup-pin-update-post
+- name: ConsumeInstallRequest
+  property_count: 1
+  slug: campfiresms-com-consume-install-request
 - name: OpenBridgeRequest
   property_count: 3
   slug: campfiresms-com-open-bridge-request
@@ -258,14 +289,14 @@ modified: '2026-11-04'
 name: Campfire SMS
 nav: Providers
 network: true
-overview: 'Campfire SMS publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Bridges API, Credential API, and 8 more. Tagged areas include SMS, Artificial Intelligence, Automation, Messaging, and Integration.
+overview: 'Campfire SMS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Auth API, Bridges API, Credential API, and 8 more. Tagged areas include SMS, Artificial Intelligence, Automation, Messaging, and Integration.
 
 
   The Campfire SMS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Campfire SMS''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, and 21 more developer resources.'
-random_paper: 6
+  Campfire SMS''s developer surface includes authentication, getting-started guide, API reference, documentation, pricing, and 24 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -280,22 +311,41 @@ rules:
     warn: 2
   slug: campfiresms-com-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 44.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.57
+      facet: regulatory
+      mean: 20.4
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.39
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 49.8
-    developer_ergonomics: 32.6
-    discoverability: 66.1
-    operational_transparency: 13.2
+    contract_quality: 51.6
+    developer_ergonomics: 46.9
+    discoverability: 83.9
+    operational_transparency: 14.3
+  previous_composite: 44.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,24 +361,24 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Campfiresms Com Authentication
+  name: Campfire SMS Authentication
   slug: campfiresms-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Campfiresms Com Domain Security
+  name: Campfire SMS Domain Security
   slug: campfiresms-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Campfiresms Com Vulnerability Disclosure
+  name: Campfire SMS Vulnerability Disclosure
   slug: campfiresms-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

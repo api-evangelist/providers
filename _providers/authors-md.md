@@ -4,6 +4,6 @@ layout: provider
 name: authors-md
 nav: Providers
 network: true
-random_paper: 20
+random_paper: 14
 slug: authors-md
 ---

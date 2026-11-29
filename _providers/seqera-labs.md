@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.cloud.seqera.io
@@ -434,6 +438,16 @@ common:
   title: ''
   type: TrustCenter
   url: security/seqera-labs-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/seqera-labs/privacy/seqera-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seqera-labs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seqera-labs/compliance/seqera-labs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seqera-labs-compliance.yml
 created: '2026-07-17'
 description: Seqera (Seqera Labs) builds open, cloud-based software for scientific data analysis at scale. It is the company behind Nextflow, the widely adopted open-source workflow orchestration engine, and the Seqera Platform (formerly Nextflow Tower) for launching, monitoring, and governing data pipelines across cloud and HPC compute. Its product family also includes Wave (on-demand container provisioning), Fusion (a distributed file system for cloud pipelines), Data Studios (interactive analysis environments), and MultiQC. The Seqera Platform exposes a REST API (OpenAPI 3.0.1, 250 operations) plus a CLI (tw) and Python automation (seqerakit), and implements the GA4GH Workflow Execution Service (WES) standard.
 finops:
@@ -450,18 +464,18 @@ modified: '2026-07-21'
 name: Seqera Labs
 nav: Providers
 network: true
-overview: 'Seqera Labs publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Admin API, Agents API, and 25 more. Tagged areas include Company, Bioinformatics, Workflow Orchestration, Data Pipeline, and Scientific Computing.
+overview: 'Seqera Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Actions API, Admin API, Agents API, and 25 more. Tagged areas include Company, Bioinformatics, Workflow Orchestration, Data Pipeline, and Scientific Computing.
 
 
   The Seqera Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Seqera Labs'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 29 more developer resources.'
+  Seqera Labs'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 31 more developer resources.'
 plans:
 - name: Seqera Labs Plans Pricing
   plan_count: 8
   slug: seqera-labs-plans-pricing
-random_paper: 0
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -477,23 +491,40 @@ rules:
   slug: seqera-labs-rules
 score:
   band: strong
-  composite: 61.8
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.82
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 53.4
+    contract_quality: 64.1
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 60.6
+    operational_transparency: 50.0
+  previous_composite: 62.8
   provenance:
     conformance: derived
     contracts:
@@ -509,8 +540,8 @@ score:
     regime: Health
     regime_id: health
     score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://portal-admin.ethernovia.com/api
@@ -282,6 +286,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ethernovia/terms/ethernovia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ethernovia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ethernovia/privacy/ethernovia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ethernovia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ethernovia/compliance/ethernovia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ethernovia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ethernovia/eligibility/ethernovia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ethernovia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ethernovia/ai-preferences/ethernovia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ethernovia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ethernovia/data-license/ethernovia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ethernovia-data-license.yml
 created: '2026-08-04'
 description: 'Ethernovia is a San Jose, California semiconductor company building deterministic Ethernet networking silicon for software-defined vehicles, robotics and physical AI. Its portfolio spans single-pair (T1) Ethernet PHYs from 1G to 10G (ENT11100, ENT11025, ENT14100, ENT14025), deterministic packet processors and switches, and the High-Speed Sensor Bridge platform that bridges GMSL 2/3 cameras and CAN FD/XL onto 10GBASE-T1 Ethernet for NVIDIA Holoscan, Orin and Thor compute. Ethernovia publishes no public product API: its software binaries, source-code drivers, header files and plug-in APIs are distributed to customers under NDA and a separate EULA through the Ethernovia Customer Portal. The one machine-readable contract reachable without credentials is the Customer Portal''s own backend API, whose Swagger UI is served publicly at portal-admin.ethernovia.com/documentation.'
 image: https://www.ethernovia.com/wp-content/uploads/2026/02/ethernovia-physical-ai-networking-chips.jpg
@@ -290,14 +324,14 @@ modified: '2026-08-04'
 name: Ethernovia
 nav: Providers
 network: true
-overview: 'Ethernovia publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit User Trail API, Ec Document API, Ec Document Type API, and 12 more. Tagged areas include Company, Semiconductors, Automotive, Ethernet, and Networking.
+overview: 'Ethernovia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Audit User Trail API, Ec Document API, Ec Document Type API, and 12 more. Tagged areas include Company, Semiconductors, Automotive, Ethernet, and Networking.
 
 
   The Ethernovia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ethernovia''s developer surface includes developer portal, support, signup flow, engineering blog, product news, authentication, and 21 more developer resources.'
-random_paper: 21
+  Ethernovia''s developer surface includes developer portal, support, signup flow, engineering blog, product news, authentication, and 27 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -312,10 +346,27 @@ rules:
     warn: 8
   slug: ethernovia-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.44
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -323,13 +374,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 43.6
+    contract_quality: 47.5
     developer_ergonomics: 35.1
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 38.0
+  previous_composite: 40.4
   provenance:
     conformance: first-party
     contracts:
@@ -343,9 +394,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

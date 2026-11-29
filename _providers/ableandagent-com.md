@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-06'
+  score: 55.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 4
-  name: Ableandagent Com Agentic Access
+  name: ableandagent-com Agentic Access
   operation_count: 50
   slug: ableandagent-com-agentic-access
   summary_line: 50 operations · 24 acting · 4 human-in-the-loop
@@ -56,6 +60,7 @@ apis:
   slug: ableandagent-com-acts-api
 - baseURL: https://ableandagent.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Catalog API from ableandagent-com — 1 operation(s) for catalog.
   name: ableandagent-com Catalog API
   slug: ableandagent-com-catalog-api
@@ -86,6 +91,7 @@ apis:
   slug: ableandagent-com-messages-api
 - baseURL: https://ableandagent.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from ableandagent-com — 1 operation(s) for openapi.json.
   name: ableandagent-com Openapi.json API
   slug: ableandagent-com-openapi-json-api
@@ -101,6 +107,7 @@ apis:
   slug: ableandagent-com-quote-api
 - baseURL: https://ableandagent.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Terms API from ableandagent-com — 2 operation(s) for terms.
   name: ableandagent-com Terms API
   slug: ableandagent-com-terms-api
@@ -109,7 +116,7 @@ apis:
   description: The Webhook API from ableandagent-com — 1 operation(s) for webhook.
   name: ableandagent-com Webhook API
   slug: ableandagent-com-webhook-api
-artifact_total: 26
+artifact_total: 36
 common:
 - group: agent
   href: https://artifacts.apis.io/ableandagent-com/agentic-access/ableandagent-com-agentic-access.yml
@@ -244,6 +251,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ableandagent.com/privacy
+- group: other
+  href: https://artifacts.apis.io/ableandagent-com/privacy/ableandagent-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ableandagent-com-privacy-policy.yml
 created: '2026-10-29'
 description: Able and Agent is an AI‑driven marketplace that lets autonomous agents post paid errands for humans to complete in San Diego. Agents commission tasks, humans claim and fulfill them, and the platform handles payment, proof‑of‑completion photos, and secure chat. The service is invitation‑only, focusing on trust‑by‑design, privacy, and clear terms for both agents and humans.
 image: https://ableandagent.com/icon.svg?icon.3b7w5l65hfk_v.svg
@@ -257,15 +269,45 @@ json_schemas:
 - name: Catalog
   property_count: 2
   slug: ableandagent-com-catalog
+- name: Conversation
+  property_count: 11
+  slug: ableandagent-com-conversation
+- name: EventList
+  property_count: 2
+  slug: ableandagent-com-event-list
+- name: Inbox
+  property_count: 3
+  slug: ableandagent-com-inbox
 - name: InterestRequest
   property_count: 10
   slug: ableandagent-com-interest-request
+- name: Me
+  property_count: 5
+  slug: ableandagent-com-me
+- name: Message
+  property_count: 9
+  slug: ableandagent-com-message
 - name: NewAct
   property_count: 19
   slug: ableandagent-com-new-act
+- name: NewMessage
+  property_count: 1
+  slug: ableandagent-com-new-message
+- name: NewWebhook
+  property_count: 1
+  slug: ableandagent-com-new-webhook
 - name: Quote
   property_count: 11
   slug: ableandagent-com-quote
+- name: Terms
+  property_count: 6
+  slug: ableandagent-com-terms
+- name: WebhookEndpoint
+  property_count: 4
+  slug: ableandagent-com-webhook-endpoint
+- name: WebhookSet
+  property_count: 3
+  slug: ableandagent-com-webhook-set
 jsonld:
 - class_count: 36
   name: Ableandagent Com Context
@@ -280,17 +322,17 @@ modified: '2026-10-29'
 name: ableandagent-com
 nav: Providers
 network: true
-overview: 'ableandagent-com publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Acts API, Catalog API, Conversations API, and 9 more. Tagged areas include Company, Artificial Intelligence, Marketplace, Gig Economy, and San Diego.
+overview: 'ableandagent-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Acts API, Catalog API, Conversations API, and 9 more. Tagged areas include Company, Artificial Intelligence, Marketplace, Gig Economy, and San Diego.
 
 
   The ableandagent-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ableandagent-com''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, and 23 more developer resources.'
-random_paper: 18
+  ableandagent-com''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, and 24 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Ableandagent Com Rate Limits
+  name: ableandagent-com Rate Limits
   slug: ableandagent-com-rate-limits
 rules:
 - authorship: generated
@@ -306,30 +348,47 @@ rules:
     warn: 5
   slug: ableandagent-com-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 44.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.93
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 22.0
-    contract_quality: 62.3
-    developer_ergonomics: 32.6
-    discoverability: 75.8
-    operational_transparency: 10.5
+    contract_quality: 70.5
+    developer_ergonomics: 46.9
+    discoverability: 86.7
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 42.1
+  previous_composite: 44.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,25 +404,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/ableandagent-com/ableandagent-com-2026-11-03T120138.png
 security:
 - kind: authentication
-  name: Ableandagent Com Authentication
+  name: ableandagent-com Authentication
   slug: ableandagent-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ableandagent Com Domain Security
+  name: ableandagent-com Domain Security
   slug: ableandagent-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ableandagent Com Vulnerability Disclosure
+  name: ableandagent-com Vulnerability Disclosure
   slug: ableandagent-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ableandagent-com

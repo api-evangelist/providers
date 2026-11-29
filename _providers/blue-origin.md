@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 20.8
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: The Blue Origin Shop storefront exposes an anonymous Model Context Protocol endpoint at https://shop.blueorigin.com/api/mcp. A live tools/list returned five tools with full JSON Schema draft 2020-12 i
@@ -152,6 +156,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/blue-origin/terms/blue-origin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blue-origin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blue-origin/privacy/blue-origin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blue-origin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blue-origin/eligibility/blue-origin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blue-origin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blue-origin/ai-preferences/blue-origin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blue-origin-ai-preferences.yml
 created: '2026-08-02'
 description: Blue Origin is an American private aerospace manufacturer and spaceflight services company founded in 2000 by Jeff Bezos and headquartered in Kent, Washington. It builds and flies the reusable New Shepard suborbital vehicle, the heavy-lift New Glenn orbital launch vehicle, the BE-3 and BE-4 rocket engines, the Blue Moon lunar lander and the Blue Ring orbital transfer vehicle, and it owns Honeybee Robotics. Blue Origin publishes no public developer portal, no API documentation and no machine-readable API description for any of its space products; customer, payload and supplier relationships run through authenticated portals — payloads.blueorigin.com and bodp.blueorigin.com on Salesforce Experience Cloud, and supplierportal.blueorigin.com on AWS GovCloud. The only genuinely agent-addressable surface on a blueorigin.com host is the Blue Origin Shop, a Shopify storefront that publishes a real llms.txt and agents.md, a Universal Commerce Protocol (UCP) merchant profile, RFC 9728
   protected-resource metadata, and an anonymous MCP server at /api/mcp exposing five tools. The corporate site itself sits behind a Vercel Security Checkpoint that answers HTTP 429 to every non-browser request, including /robots.txt.
@@ -168,8 +192,8 @@ network: true
 overview: 'Blue Origin is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Aerospace, Space, Spaceflight, and Launch Services.
 
 
-  Blue Origin''s developer surface includes engineering blog, signup flow, authentication, and 18 more developer resources.'
-random_paper: 13
+  Blue Origin''s developer surface includes engineering blog, signup flow, authentication, and 22 more developer resources.'
+random_paper: 25
 scopes:
 - name: Blue Origin Scopes
   scope_count: 38
@@ -177,9 +201,20 @@ scopes:
   summary_line: 38 scopes · authorizationCode
 score:
   band: emerging
-  composite: 20.5
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 20.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.58
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -187,18 +222,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.9
     discoverability: 80.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 20.5
+  previous_composite: 21.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -208,9 +243,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

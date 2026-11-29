@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.6
-  scored_at: '2026-11-06'
+  score: 18.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: A Shibboleth SAML 2.0 service provider that Curtin Library runs on its own Kubernetes cluster, serving its entity metadata unauthenticated as application/samlmetadata+xml at the standard Shibboleth.ss
@@ -68,11 +72,13 @@ apis:
   slug: curtin-edu-au-website-wordpress-rest
 - baseURL: https://auth.lis.curtin.edu.au/Shibboleth.sso
   baseurl_source: declared
+  conformant_ops: 2
   description: The Countries API from Curtin University — 2 operation(s) for countries.
   name: Curtin University Countries API
   slug: curtin-countries-api
 - baseURL: https://auth.lis.curtin.edu.au/Shibboleth.sso
   baseurl_source: declared
+  conformant_ops: 1
   description: The Institutions API from Curtin University — 2 operation(s) for institutions.
   name: Curtin University Institutions API
   slug: curtin-institutions-api
@@ -212,29 +218,44 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/curtin/terms/curtin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/curtin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/curtin/privacy/curtin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/curtin-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/curtin/data-license/curtin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/curtin-data-license.yml
 created: '2026-06-03'
 description: 'Curtin University is a public research university in Perth, Western Australia, and the largest university in the state. Its programmable footprint is small, real, and almost entirely unadvertised: Curtin operates no developer portal, publishes no OpenAPI, and issues no API keys, yet three institution-operated surfaces answer unauthenticated requests today. The first is `mimas/v1`, the bespoke REST namespace registered by Curtin''s own WordPress theme on www.curtin.edu.au, whose `search/elastic` endpoint is a keyless proxy onto Curtin''s Elasticsearch cluster indexing `curtin-learning-offerings-prod-*` — the university''s course and unit catalog. The second is the Curtin Open Knowledge Initiative''s open-access analytics API at api.coki.ac, which serves CORS-open JSON for 60,562 institutions and every country with a 26-year time series, and is the most substantial API Curtin engineers itself. The third is identity: Curtin Library runs a Shibboleth SAML 2.0 service provider on
   its own Kubernetes cluster, registered in the Australian Access Federation and therefore eduGAIN, serving its entity metadata publicly. Curtin''s matching Identity Provider carries a curtin.edu.au hostname but CNAMEs into AAF''s managed IdP service, so it is recorded as a tenant, a distinction only DNS resolution reveals. Beyond those, Curtin is a buyer rather than a producer. The research repository at curate.curtin.edu.au is a Figshare tenant — espace.curtin.edu.au, which this profile previously described as an Ex Libris Primo/Esploro repository, now hard-redirects there. Library discovery is an Ex Libris Primo/Alma tenant, the LMS is a Blackboard tenant, and the service desk is ServiceNow. Those relationships are recorded here as tenant surfaces because they are genuine institutional facts; the contracts behind them belong to the vendors and are deliberately not saved under Curtin''s name.'
 examples:
 - key_count: 2
-  name: Curtin Coki Institution 02N415Q13
+  name: Curtin University Coki Institution 02N415Q13
   slug: curtin-coki-institution-02n415q13
 - key_count: 2
-  name: Curtin Coki Search Curtin
+  name: Curtin University Coki Search Curtin
   slug: curtin-coki-search-curtin
 - key_count: 2
-  name: Curtin Web Global Menu
+  name: Curtin University Web Global Menu
   slug: curtin-web-global-menu
 - key_count: 3
-  name: Curtin Web Header 403
+  name: Curtin University Web Header 403
   slug: curtin-web-header-403
 - key_count: 2
-  name: Curtin Web Search Elastic Engineering
+  name: Curtin University Web Search Elastic Engineering
   slug: curtin-web-search-elastic-engineering
 finops:
 - has_sources: true
   method: generated
-  name: Curtin Finops
+  name: Curtin University Finops
   primary_unit: ''
   service_category: Education
   slug: curtin-finops
@@ -257,21 +278,21 @@ modified: '2026-08-30'
 name: Curtin University
 nav: Providers
 network: true
-overview: 'Curtin University publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Countries API, Institutions API, Search API, and 9 more. Tagged areas include University, Higher Education, Education, Research, and Open Access.
+overview: 'Curtin University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Countries API, Institutions API, Search API, and 9 more. Tagged areas include University, Higher Education, Education, Research, and Open Access.
 
 
   The Curtin University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Curtin University''s developer surface includes API reference, support, engineering blog, authentication, and 26 more developer resources.'
+  Curtin University''s developer surface includes API reference, support, engineering blog, authentication, and 29 more developer resources.'
 plans:
-- name: Curtin Plans Pricing
+- name: Curtin University Plans Pricing
   plan_count: 2
   slug: curtin-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Curtin Rate Limits
+  name: Curtin University Rate Limits
   slug: curtin-rate-limits
 rules:
 - authorship: generated
@@ -288,9 +309,20 @@ rules:
   slug: curtin-rules
 score:
   band: thin
-  composite: 26.3
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 27.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.71
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 43.5
     catalog_earned_first_party: 0.0
     catalog_gap: 71.5
@@ -298,12 +330,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 22.0
+    contract_quality: 25.9
     developer_ergonomics: 35.7
     discoverability: 48.2
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -311,7 +343,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 26.3
+  previous_composite: 27.7
   provenance:
     conformance: unknown
     contracts:
@@ -324,9 +356,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -335,11 +367,11 @@ score:
 screenshot: https://apis.io/screenshots/curtin/curtin-2026-06-20T175346.png
 security:
 - kind: authentication
-  name: Curtin Authentication
+  name: Curtin University Authentication
   slug: curtin-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Curtin Domain Security
+  name: Curtin University Domain Security
   slug: curtin-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: curtin

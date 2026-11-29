@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 3
@@ -125,12 +129,17 @@ apis:
   description: Redeem vouchers
   name: Plugsurfing Vouchers API
   slug: plugsurfing-vouchers-api
-artifact_total: 28
+artifact_total: 43
 asyncapis:
 - description: ''
   name: Plugsurfing Webhooks
   slug: plugsurfing-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/plugsurfing/capabilities/plugsurfing-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/plugsurfing-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/plugsurfing/agentic-access/plugsurfing-agentic-access.yml
   title: ''
@@ -264,6 +273,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://plugsurfing.com/legal/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/plugsurfing/terms/plugsurfing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plugsurfing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plugsurfing/privacy/plugsurfing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plugsurfing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plugsurfing/eligibility/plugsurfing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plugsurfing-eligibility.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -278,24 +302,69 @@ coverage:
 created: '2026-10-14'
 description: Plugsurfing provides a seamless EV charging experience across Europe, offering drivers access to a large network of charging stations through its mobile app and white‑label solutions for businesses. The platform supports roaming via the OCPI 2.2.1 protocol, enabling operators to connect to the Plugsurfing network with real‑time charger data, tariffs, and availability. It also offers APIs for developers to embed charging functionality into apps, in‑car navigation, and other digital services, fostering a more integrated electric mobility ecosystem.
 json_schemas:
+- name: ChargingKeyConfigurationResponse
+  property_count: 1
+  slug: plugsurfing-charging-key-configuration-response
+- name: ChargingKeyOrderReceiptResponse
+  property_count: 1
+  slug: plugsurfing-charging-key-order-receipt-response
+- name: ChargingKeyOrderRequest
+  property_count: 3
+  slug: plugsurfing-charging-key-order-request
+- name: ChargingKeyOrderResponse
+  property_count: 3
+  slug: plugsurfing-charging-key-order-response
+- name: ChargingKeyOrdersListResponse
+  property_count: 0
+  slug: plugsurfing-charging-key-orders-list-response
 - name: ChargingKey
   property_count: 11
   slug: plugsurfing-charging-key
+- name: CreateUser
+  property_count: 2
+  slug: plugsurfing-create-user
 - name: EmpChargingKeyOrdersProduct
   property_count: 10
   slug: plugsurfing-emp-charging-key-orders-product
 - name: EmpChargingKeyPostRequest
   property_count: 8
   slug: plugsurfing-emp-charging-key-post-request
+- name: EmpFleetCreationRequest
+  property_count: 2
+  slug: plugsurfing-emp-fleet-creation-request
+- name: EmpFleetCreationResponse
+  property_count: 2
+  slug: plugsurfing-emp-fleet-creation-response
+- name: EmpFleetInvitationCodeResponse
+  property_count: 0
+  slug: plugsurfing-emp-fleet-invitation-code-response
+- name: EmpFleetRenameRequest
+  property_count: 1
+  slug: plugsurfing-emp-fleet-rename-request
 - name: Location
   property_count: 17
   slug: plugsurfing-location
 - name: PrepaidBalance
   property_count: 2
   slug: plugsurfing-prepaid-balance
+- name: Product
+  property_count: 0
+  slug: plugsurfing-product
 - name: Session
   property_count: 15
   slug: plugsurfing-session
+- name: SessionStartRequest
+  property_count: 1
+  slug: plugsurfing-session-start-request
+- name: SessionStartResponse
+  property_count: 2
+  slug: plugsurfing-session-start-response
+- name: UpdateUser
+  property_count: 3
+  slug: plugsurfing-update-user
+- name: UserInfo
+  property_count: 6
+  slug: plugsurfing-user-info
 jsonld:
 - class_count: 103
   name: Plugsurfing Context
@@ -306,14 +375,14 @@ modified: '2026-10-14'
 name: Plugsurfing
 nav: Providers
 network: true
-overview: 'Plugsurfing publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charging Key Orders API, Charging Keys API, Drive API, and 13 more. Tagged areas include Company, EV Charging, Roaming, and Europe.
+overview: 'Plugsurfing publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Charging Key Orders API, Charging Keys API, Drive API, and 13 more. Tagged areas include Company, EV Charging, Roaming, and Europe.
 
 
   The Plugsurfing catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Plugsurfing''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
-random_paper: 6
+  Plugsurfing''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -329,28 +398,45 @@ rules:
   slug: plugsurfing-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.69
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 74.6
-    developer_ergonomics: 34.5
-    discoverability: 60.7
-    operational_transparency: 36.8
+    contract_quality: 76.4
+    developer_ergonomics: 57.1
+    discoverability: 71.4
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 49.5
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -365,10 +451,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

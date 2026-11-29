@@ -15,33 +15,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Real-time WebSocket session API used by the Web SDK to connect a browser client to a Digital Person running on the Soul Machines session server. A session is authenticated with either an API key (conf
@@ -168,6 +172,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/soul-machines-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/soul-machines/terms/soul-machines-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/soul-machines-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/soul-machines/privacy/soul-machines-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/soul-machines-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/soul-machines/eligibility/soul-machines-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/soul-machines-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/soul-machines/data-license/soul-machines-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/soul-machines-data-license.yml
 created: '2026-07-17'
 description: Soul Machines builds autonomously animated "Digital People" — AI-driven interactive avatars that combine a real-time facial/gesture animation engine with conversational AI so brands can deploy human-like agents for customer experience, sales, education, and health. Developers integrate Digital People through the Web SDK (a JavaScript library that renders and drives a Digital Person in the browser over a WebSocket session to the dh.soulmachines.cloud session server) and the Skills API (a REST/callback contract for building web services that supply the conversational responses a Digital Person speaks). Personas, API keys, and content are configured in DDNA Studio. Soul Machines was founded in Auckland, New Zealand and is a portfolio company of the SoftBank Vision Fund.
 finops:
@@ -194,7 +218,7 @@ overview: 'Soul Machines is listed with 2 APIs on the [APIs.io](https://apis.io/
   The Soul Machines catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Soul Machines'' developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 18 more developer resources.'
+  Soul Machines'' developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, authentication, and 22 more developer resources.'
 plans:
 - name: Soul Machines Plans Pricing
   plan_count: 9
@@ -202,12 +226,23 @@ plans:
 - name: Soul Machines Price Estimates
   plan_count: 0
   slug: soul-machines-price-estimates
-random_paper: 16
+random_paper: 10
 score:
   band: developing
-  composite: 43.5
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 42.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.93
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -215,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 23.8
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 43.5
+    operational_transparency: 26.2
+  previous_composite: 41.9
   provenance:
     mcp: platform-generated
   regulatory:
@@ -229,9 +264,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

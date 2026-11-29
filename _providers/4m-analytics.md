@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The 4M WFS API is an OGC Web Feature Service that streams 4M's validated subsurface utility data (line and point features) in real time into GIS platforms such as ArcGIS and QGIS, eliminating manual f
@@ -109,6 +113,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/4m-analytics-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/4m-analytics/terms/4m-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4m-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/4m-analytics/privacy/4m-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4m-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4m-analytics/eligibility/4m-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/4m-analytics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/4m-analytics/data-license/4m-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/4m-analytics-data-license.yml
 created: '2026-07-17'
 description: 4M Analytics is a utility AI mapping company that builds the "Google Maps of underground infrastructure." Its platform compiles millions of scattered public utility records into a single, validated subsurface map, using an AI conflation engine, satellite imagery, computer-vision object detection, and geospatial experts to identify known and unknown underground utilities before design and construction. Teams use 4M to speed utility record research, reduce excavation risk, and avoid costly conflicts during planning, pre-construction, and design. The platform exposes utility data through the 4M web application (4Map) and a WFS (OGC Web Feature Service) API that streams line and point utility features directly into GIS and CAD tools (ArcGIS, QGIS, AutoCAD, Autodesk, Bentley), with exports to PDF, SHP, KML, GPKG, DWG, DXF, and DGN. Founded in 2019 (Austin, TX and Tel Aviv) and backed by Insight Partners, 4M is added to the API Evangelist network and enriched here.
 image: https://cdn.prod.website-files.com/67d5dab5ed5716afa710d2ba/67ed3bcf477318fa89194ecc_OG%20Image%20-%20Option%202.webp
@@ -120,13 +144,24 @@ network: true
 overview: '4M Analytics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Geospatial, GIS, Mapping, and Utilities.
 
 
-  4M Analytics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 8 more developer resources.'
-random_paper: 22
+  4M Analytics'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 12 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 26.5
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.2
+      score: 14.6
+      weight: 0.15
+    base: 25.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.2
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -134,13 +169,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 26.5
+  previous_composite: 26.2
   provenance:
     conformance: first-party
   regulatory:
@@ -148,9 +183,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 19.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

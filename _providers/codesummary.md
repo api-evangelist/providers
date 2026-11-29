@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Code Summary API provides endpoints for managing documentation, knowledge extraction, and integration with code repositories.
@@ -99,6 +103,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://codesummary.io/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/codesummary/terms/codesummary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/codesummary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/codesummary/privacy/codesummary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/codesummary-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/codesummary/eligibility/codesummary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/codesummary-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/codesummary/ai-preferences/codesummary-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/codesummary-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/codesummary/data-license/codesummary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/codesummary-data-license.yml
 coverage:
   checked: '2026-10-16'
   detail: OpenAPI endpoints return HTML pages instead of machine‑readable JSON/YAML, preventing contract discovery.
@@ -119,31 +148,42 @@ network: true
 overview: 'Code Summary is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Documentation, Artificial Intelligence, Knowledge, and Platform.
 
 
-  Code Summary''s developer surface includes pricing, engineering blog, and 10 more developer resources.'
+  Code Summary''s developer surface includes pricing, engineering blog, and 15 more developer resources.'
 plans:
-- name: Codesummary Plans Pricing
+- name: Code Summary Plans Pricing
   plan_count: 3
   slug: codesummary-plans-pricing
-random_paper: 17
+random_paper: 23
 score:
   band: emerging
-  composite: 17.0
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 21.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.51
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
+    developer_ergonomics: 2.4
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 22.3
+  previous_composite: 21.5
   provenance:
     mcp: unknown
   regulatory:
@@ -151,10 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -162,7 +202,7 @@ score:
 screenshot: https://apis.io/screenshots/codesummary/codesummary-2026-11-03T124729.png
 security:
 - kind: domain-security
-  name: Codesummary Domain Security
+  name: Code Summary Domain Security
   slug: codesummary-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: codesummary

@@ -1,0 +1,273 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 21.2
+  scored_at: '2026-11-28'
+api_count: 2
+apis:
+- description: 'Run your NutsGrowth listing from an agent: personal API tokens for its positioning, images, posts, offers and blog drafts.'
+  name: NutsGrowth API
+  slug: nutsgrowth-api
+- description: 'NutsGrowth API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-11-19); not the provider''s own document.'
+  name: NutsGrowth API
+  slug: nutsgrowth-com-api
+artifact_total: 12
+common:
+- group: design
+  href: https://artifacts.apis.io/nutsgrowth-com/rules/nutsgrowth-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nutsgrowth-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/nutsgrowth-com/json-ld/nutsgrowth-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/nutsgrowth-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/nutsgrowth-com/vocabulary/nutsgrowth-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/nutsgrowth-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/nutsgrowth-com/data-model/nutsgrowth-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/nutsgrowth-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/nutsgrowth-com/changelog/nutsgrowth-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/nutsgrowth-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/nutsgrowth-com/conformance/nutsgrowth-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nutsgrowth-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/nutsgrowth-com/mcp/nutsgrowth-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/nutsgrowth-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/nutsgrowth-com/hosts/nutsgrowth-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nutsgrowth-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nutsgrowth-com/vendors/nutsgrowth-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nutsgrowth-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://nutsgrowth.com/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://nutsgrowth.com/categories/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://nutsgrowth.com/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://nutsgrowth.com/categories/media
+- group: start
+  title: ''
+  type: Login
+  url: https://nutsgrowth.com/admin/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://nutsgrowth.com/docs/api
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://nutsgrowth.com/audiences/developers
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://nutsgrowth.com/docs/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://nutsgrowth.com/blog
+- group: auth
+  href: https://artifacts.apis.io/nutsgrowth-com/security/nutsgrowth-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nutsgrowth-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nutsgrowth.com/
+coverage:
+  checked: '2026-11-19'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the provider's documented API pages.
+  evidence:
+  - status: 200
+    url: https://nutsgrowth.com/docs/api
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: NutsGrowth is a curated directory of startups and SaaS tools, providing honest reviews, pricing information, and user feedback. It helps users discover what each tool does, its costs, and recent activity, aiming to simplify SaaS selection for businesses and individuals.
+image: https://nutsgrowth.com/og/default.png
+json_schemas:
+- name: PatchApiBlogPostsIdRequest
+  property_count: 6
+  slug: nutsgrowth-com-patch-api-blog-posts-id-request
+- name: PatchApiListingsSlugPostsIdRequest
+  property_count: 7
+  slug: nutsgrowth-com-patch-api-listings-slug-posts-id-request
+- name: PostApiBlogPostsRequest
+  property_count: 7
+  slug: nutsgrowth-com-post-api-blog-posts-request
+- name: PostApiListingsSlugCouponsRequest
+  property_count: 6
+  slug: nutsgrowth-com-post-api-listings-slug-coupons-request
+- name: PostApiListingsSlugPostsRequest
+  property_count: 7
+  slug: nutsgrowth-com-post-api-listings-slug-posts-request
+- name: PostApiListingsSlugPriceRequest
+  property_count: 12
+  slug: nutsgrowth-com-post-api-listings-slug-price-request
+jsonld:
+- class_count: 13
+  name: Nutsgrowth Com Context
+  property_count: 33
+  slug: nutsgrowth-com-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at nutsgrowth.com.
+  name: NutsGrowth MCP Server
+  slug: nutsgrowth-com-mcp-yml
+modified: '2026-11-19'
+name: NutsGrowth
+nav: Providers
+network: true
+overview: 'NutsGrowth is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Software-as-a-Service, Directory, Reviews, Startups, and Tools.
+
+
+  The NutsGrowth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  NutsGrowth''s developer surface includes changelog, documentation, engineering blog, and 17 more developer resources.'
+random_paper: 7
+rules:
+- authorship: generated
+  effective_rule_count: 81
+  extends:
+  - spectral:oas
+  name: NutsGrowth API Rules
+  rule_count: 40
+  severity_counts:
+    error: 38
+    hint: 0
+    info: 1
+    warn: 1
+  slug: nutsgrowth-com-rules
+score:
+  band: thin
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 28.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.1
+  coverage:
+    artifact_dirs: 18
+    catalog_earned: 57.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 57.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 27.4
+    developer_ergonomics: 21.4
+    discoverability: 61.7
+    operational_transparency: 23.8
+  previous_composite: 29.1
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: NutsGrowth Domain Security
+  slug: nutsgrowth-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+slug: nutsgrowth-com
+tags:
+- Software-as-a-Service
+- Directory
+- Reviews
+- Startups
+- Tools
+website: https://nutsgrowth.com/
+---

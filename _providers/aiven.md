@@ -22,16 +22,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: documented
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 244
-  human_in_the_loop: 14
+- acting_count: 257
+  human_in_the_loop: 15
   name: Aiven Agentic Access
-  operation_count: 457
+  operation_count: 495
   slug: aiven-agentic-access
-  summary_line: 457 operations · 244 acting · 14 human-in-the-loop
-api_count: 2
+  summary_line: 495 operations · 257 acting · 15 human-in-the-loop
+api_count: 1
 apis:
 - baseURL: https://api.aiven.io/v1
   baseurl_source: declared
@@ -79,6 +83,7 @@ apis:
   slug: aiven-billinggroup-api
 - baseURL: https://api.aiven.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Cloud_platforms API from Aiven — 4 operation(s) for cloud_platforms.
   name: Aiven Cloud_platforms API
   slug: aiven-cloud-platforms-api
@@ -154,6 +159,7 @@ apis:
   slug: aiven-secrets-api
 - baseURL: https://api.aiven.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Service API from Aiven — 34 operation(s) for service.
   name: Aiven Service API
   slug: aiven-service-api
@@ -184,6 +190,7 @@ apis:
   slug: aiven-service-kafka-mirrormaker-api
 - baseURL: https://api.aiven.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service:_MySQL API from Aiven — 5 operation(s) for service:_mysql.
   name: Aiven Service:_MySQL API
   slug: aiven-service-mysql-api
@@ -194,6 +201,7 @@ apis:
   slug: aiven-service-opensearch-api
 - baseURL: https://api.aiven.io/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Service:_PostgreSQL API from Aiven — 9 operation(s) for service:_postgresql.
   name: Aiven Service:_PostgreSQL API
   slug: aiven-service-postgresql-api
@@ -247,7 +255,7 @@ apis:
   description: The Service:_Managed_Agents API from Aiven — 8 operation(s) for service:_managed_agents.
   name: 'Aiven Service: Managed Agents API'
   slug: aiven-service-managed-agents-api
-artifact_total: 97
+artifact_total: 157
 collections:
 - collection_type: open
   name: Aiven API Documentation Account API
@@ -475,21 +483,201 @@ json_schemas:
 - name: AccountAuthenticationMethodCreateRequestBody
   property_count: 20
   slug: aiven-account-auth
+- name: ApplicationUserAccessTokenCreateRequestBody
+  property_count: 5
+  slug: aiven-application-user-access-token-create-request-body
+- name: ApplicationUserAccessTokensListResponse
+  property_count: 1
+  slug: aiven-application-user-access-tokens-list-response
+- name: ApplicationUserCreateResponse
+  property_count: 5
+  slug: aiven-application-user-create-response
+- name: ApplicationUserGetResponse
+  property_count: 5
+  slug: aiven-application-user-get-response
+- name: ApplicationUserUpdateResponse
+  property_count: 5
+  slug: aiven-application-user-update-response
+- name: ApplicationUsersListResponse
+  property_count: 1
+  slug: aiven-application-users-list-response
+- name: BankTransferGetResponse
+  property_count: 7
+  slug: aiven-bank-transfer-get-response
+- name: BankTransferListResponse
+  property_count: 1
+  slug: aiven-bank-transfer-list-response
 - name: BillingGroupCreateRequestBody
   property_count: 17
   slug: aiven-billing-group
+- name: CreditCardCreateResponse
+  property_count: 10
+  slug: aiven-credit-card-create-response
+- name: CreditCardDeleteResponse
+  property_count: 10
+  slug: aiven-credit-card-delete-response
+- name: CreditCardGetResponse
+  property_count: 10
+  slug: aiven-credit-card-get-response
+- name: CreditCardListResponse
+  property_count: 1
+  slug: aiven-credit-card-list-response
+- name: CustomCloudEnvironmentCreateRequestBody
+  property_count: 7
+  slug: aiven-custom-cloud-environment-create-request-body
+- name: CustomCloudEnvironmentCreateResponse
+  property_count: 3
+  slug: aiven-custom-cloud-environment-create-response
+- name: CustomCloudEnvironmentGetResponse
+  property_count: 3
+  slug: aiven-custom-cloud-environment-get-response
+- name: CustomCloudEnvironmentProvisionResponse
+  property_count: 3
+  slug: aiven-custom-cloud-environment-provision-response
+- name: CustomCloudEnvironmentUpdateRequestBody
+  property_count: 10
+  slug: aiven-custom-cloud-environment-update-request-body
+- name: CustomCloudEnvironmentUpdateResponse
+  property_count: 3
+  slug: aiven-custom-cloud-environment-update-response
+- name: ListCloudsResponse
+  property_count: 3
+  slug: aiven-list-clouds-response
+- name: ListProjectCloudsResponse
+  property_count: 3
+  slug: aiven-list-project-clouds-response
+- name: OrganizationAuthDomainLinkRequestBody
+  property_count: 1
+  slug: aiven-organization-auth-domain-link-request-body
+- name: OrganizationAuthDomainListResponse
+  property_count: 1
+  slug: aiven-organization-auth-domain-list-response
+- name: OrganizationBillingGroupCreateResponse
+  property_count: 11
+  slug: aiven-organization-billing-group-create-response
+- name: OrganizationBillingGroupGetResponse
+  property_count: 11
+  slug: aiven-organization-billing-group-get-response
+- name: OrganizationBillingGroupListResponse
+  property_count: 1
+  slug: aiven-organization-billing-group-list-response
+- name: OrganizationBillingGroupUpdateResponse
+  property_count: 11
+  slug: aiven-organization-billing-group-update-response
+- name: OrganizationBillingInvoiceGetResponse
+  property_count: 14
+  slug: aiven-organization-billing-invoice-get-response
+- name: OrganizationBillingInvoiceListResponse
+  property_count: 1
+  slug: aiven-organization-billing-invoice-list-response
 - name: OrganizationAddressCreateRequestBody
   property_count: 6
   slug: aiven-organization-create
+- name: OrganizationDomainAddRequestBody
+  property_count: 2
+  slug: aiven-organization-domain-add-request-body
+- name: OrganizationDomainAddResponse
+  property_count: 8
+  slug: aiven-organization-domain-add-response
+- name: OrganizationDomainUpdateRequestBody
+  property_count: 1
+  slug: aiven-organization-domain-update-request-body
+- name: OrganizationDomainUpdateResponse
+  property_count: 8
+  slug: aiven-organization-domain-update-response
+- name: OrganizationDomainVerifyResponse
+  property_count: 8
+  slug: aiven-organization-domain-verify-response
+- name: OrganizationDomainsListResponse
+  property_count: 1
+  slug: aiven-organization-domains-list-response
+- name: OrganizationEmissionsGetResponse
+  property_count: 4
+  slug: aiven-organization-emissions-get-response
+- name: OrganizationGovernanceAccessCreateResponse
+  property_count: 1
+  slug: aiven-organization-governance-access-create-response
+- name: OrganizationGovernanceAccessGetResponse
+  property_count: 1
+  slug: aiven-organization-governance-access-get-response
+- name: OrganizationGovernanceAccessListResponse
+  property_count: 6
+  slug: aiven-organization-governance-access-list-response
+- name: OrganizationProjectsCreateResponse
+  property_count: 10
+  slug: aiven-organization-projects-create-response
+- name: OrganizationProjectsListResponse
+  property_count: 2
+  slug: aiven-organization-projects-list-response
+- name: OrganizationProjectsUpdateResponse
+  property_count: 10
+  slug: aiven-organization-projects-update-response
+- name: PermissionsGetResponse
+  property_count: 1
+  slug: aiven-permissions-get-response
+- name: PermissionsSetRequestBody
+  property_count: 1
+  slug: aiven-permissions-set-request-body
+- name: PermissionsUpdateRequestBody
+  property_count: 2
+  slug: aiven-permissions-update-request-body
 - name: ProjectCreateRequestBody
   property_count: 23
   slug: aiven-project-create
+- name: ProjectCreditsClaimResponse
+  property_count: 3
+  slug: aiven-project-credits-claim-response
+- name: ProjectCreditsListResponse
+  property_count: 3
+  slug: aiven-project-credits-list-response
+- name: ProjectInvoiceListResponse
+  property_count: 3
+  slug: aiven-project-invoice-list-response
+- name: ProjectKmsGetCAResponse
+  property_count: 3
+  slug: aiven-project-kms-get-caresponse
+- name: PublicPrivatelinkAvailabilityListResponse
+  property_count: 3
+  slug: aiven-public-privatelink-availability-list-response
+- name: PublicStaticIPAvailabilityListResponse
+  property_count: 3
+  slug: aiven-public-static-ipavailability-list-response
 - name: ServiceCreateRequestBody
   property_count: 16
   slug: aiven-service-create
 - name: ServiceListResponse
   property_count: 3
   slug: aiven-service-list
+- name: UserCreditCardAddResponse
+  property_count: 3
+  slug: aiven-user-credit-card-add-response
+- name: UserCreditCardDeleteResponse
+  property_count: 2
+  slug: aiven-user-credit-card-delete-response
+- name: UserCreditCardUpdateResponse
+  property_count: 3
+  slug: aiven-user-credit-card-update-response
+- name: UserCreditCardsListResponse
+  property_count: 3
+  slug: aiven-user-credit-cards-list-response
+- name: UserGroupCreateResponse
+  property_count: 6
+  slug: aiven-user-group-create-response
+- name: UserGroupGetResponse
+  property_count: 6
+  slug: aiven-user-group-get-response
+- name: UserGroupMemberListResponse
+  property_count: 1
+  slug: aiven-user-group-member-list-response
+- name: UserGroupMembersUpdateRequestBody
+  property_count: 2
+  slug: aiven-user-group-members-update-request-body
+- name: UserGroupUpdateResponse
+  property_count: 6
+  slug: aiven-user-group-update-response
+- name: UserGroupsListResponse
+  property_count: 1
+  slug: aiven-user-groups-list-response
 - name: UserInfoResponse
   property_count: 3
   slug: aiven-user-info
@@ -510,7 +698,7 @@ modified: '2026-07-12'
 name: Aiven
 nav: Providers
 network: true
-overview: 'Aiven publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Application_Users API, Authentication_Methods API, and 36 more. Tagged areas include Managed Data Infrastructure, Apache Kafka, PostgreSQL, OpenSearch, and ClickHouse.
+overview: 'Aiven publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Account API, Application_Users API, Authentication_Methods API, and 36 more. Tagged areas include Managed Data Infrastructure, Apache Kafka, PostgreSQL, OpenSearch, and ClickHouse.
 
 
   The Aiven catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -524,7 +712,7 @@ plans:
 - name: Aiven Price Estimates
   plan_count: 0
   slug: aiven-price-estimates
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Aiven Rate Limits
@@ -548,29 +736,52 @@ scopes:
   summary_line: 34 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.8
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.04
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 76.8
     catalog_earned_first_party: 12.0
     catalog_gap: 38.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 23.5
-    contract_quality: 66.8
+    contract_quality: 78.4
     developer_ergonomics: 23.8
-    discoverability: 65.0
-    operational_transparency: 31.6
-  previous_composite: 46.7
+    discoverability: 71.7
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 1.4
       total: 74
   regulatory:
     applies: true
@@ -578,8 +789,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

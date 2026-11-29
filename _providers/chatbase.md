@@ -15,33 +15,38 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,26 +60,84 @@ apis:
   baseurl_source: declared
   description: Message an agent and receive a response, with optional streaming.
   name: Chatbase Chat API
+  phrasing_intents:
+  - id: chat
+    intent: Message a chatbot and get a response
+    question: How do I send a user message to a chatbot and get its reply?
+  phrasing_ops: 1
   slug: chatbase-chat-api
 - baseURL: https://www.chatbase.co/api/v1
   baseurl_source: declared
   description: Create, retrain, configure, list, and delete chatbots/agents.
   name: Chatbase Chatbots API
+  phrasing_intents:
+  - id: createChatbot
+    intent: Create a chatbot from training text
+    question: How do I build a new chatbot from my own training text?
+  - id: updateChatbotData
+    intent: Retrain a chatbot with new text
+    question: How do I retrain an existing chatbot with new training text?
+  - id: updateChatbotSettings
+    intent: Change a chatbot's model or temperature
+    question: How do I make an existing chatbot more creative by changing its temperature?
+  - id: getChatbots
+    intent: List my chatbots
+    question: Which chatbots have I built on Chatbase?
+  - id: deleteChatbot
+    intent: Delete a chatbot and its data
+    question: How do I permanently delete a chatbot and all of its training data?
+  phrasing_ops: 5
   slug: chatbase-chatbots-api
 - baseURL: https://www.chatbase.co/api/v1
   baseurl_source: declared
   description: Manage contacts and custom attributes for a chatbot.
   name: Chatbase Contacts API
+  phrasing_intents:
+  - id: createContacts
+    intent: Create contacts for a chatbot
+    question: How do I add new contacts to my chatbot?
+  - id: listContacts
+    intent: List contacts for a chatbot
+    question: Who are the contacts my chatbot has interacted with?
+  - id: getContact
+    intent: Get a chatbot contact
+    question: What name and email are stored for a particular contact?
+  - id: updateContact
+    intent: Update a chatbot contact
+    question: How do I change a contact's name or phone number?
+  - id: deleteContact
+    intent: Delete a chatbot contact
+    question: How do I remove a contact from my chatbot?
+  - id: createCustomAttribute
+    intent: Add a custom attribute to contacts
+    question: How do I add a new field to a chatbot's contact records?
+  - id: getCustomAttributes
+    intent: Get the contact custom-attribute schema
+    question: Which custom attributes are defined on my chatbot's contacts?
+  - id: updateCustomAttribute
+    intent: Rename or retyp a custom contact attribute
+    question: How do I rename a custom attribute on contacts?
+  phrasing_ops: 8
   slug: chatbase-contacts-api
 - baseURL: https://www.chatbase.co/api/v1
   baseurl_source: declared
   description: Retrieve conversation history for a chatbot.
   name: Chatbase Conversations API
+  phrasing_intents:
+  - id: getConversations
+    intent: List a chatbot's conversations
+    question: How do I pull all conversations for one chatbot?
+  phrasing_ops: 1
   slug: chatbase-conversations-api
 - baseURL: https://www.chatbase.co/api/v1
   baseurl_source: declared
   description: Retrieve leads captured by a chatbot.
   name: Chatbase Leads API
+  phrasing_intents:
+  - id: getLeads
+    intent: Get leads captured by a chatbot
+    question: How do I pull the leads a chatbot captured from its lead form?
+  phrasing_ops: 1
   slug: chatbase-leads-api
 artifact_total: 20
 collections:
@@ -166,6 +229,11 @@ common:
   title: ''
   type: Blog
   url: https://www.chatbase.co/blog
+- group: other
+  href: https://artifacts.apis.io/chatbase/compliance/chatbase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chatbase-compliance.yml
 created: '2026-06-20'
 description: Chatbase is a custom AI chatbot and AI agent platform for customer support. Teams train an agent on their own content (websites, files, Q&A), embed it on their site, and connect it to channels and tools. The Chatbase REST API lets developers message agents (with streaming), create and update chatbots/agents, retrieve conversations and leads, and manage contacts.
 finops:
@@ -182,18 +250,18 @@ modified: '2026-06-20'
 name: Chatbase
 nav: Providers
 network: true
-overview: 'Chatbase publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chat API, Chatbots API, Contacts API, and 2 more. Tagged areas include Artificial Intelligence, Chatbots, AI Agents, Customer Service, and Conversational AI.
+overview: 'Chatbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Chat API, Chatbots API, Contacts API, and 2 more. Tagged areas include Artificial Intelligence, Chatbots, AI Agents, Customer Service, and Conversational AI.
 
 
   The Chatbase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Chatbase''s developer surface includes pricing, authentication, documentation, engineering blog, and 11 more developer resources.'
+  Chatbase''s developer surface includes pricing, authentication, documentation, engineering blog, and 12 more developer resources.'
 plans:
 - name: Chatbase Plans Pricing
   plan_count: 8
   slug: chatbase-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Chatbase Rate Limits
@@ -213,23 +281,40 @@ rules:
   slug: chatbase-rules
 score:
   band: thin
-  composite: 37.2
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.12
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 54.8
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 38.3
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     contracts:
@@ -243,8 +328,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

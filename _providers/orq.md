@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 69.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 185
-  human_in_the_loop: 6
-  name: Orq Agentic Access
+- acting_count: 182
+  human_in_the_loop: 3
+  name: Orq.ai Agentic Access
   operation_count: 330
   slug: orq-agentic-access
-  summary_line: 330 operations · 185 acting · 6 human-in-the-loop
+  summary_line: 330 operations · 182 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://my.orq.ai
@@ -81,6 +85,7 @@ apis:
   slug: orq-annotations-api
 - baseURL: https://my.orq.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: API keys authenticate programmatic access to the workspace. They expose opaque tokens, per-domain access grants, and budget and rate-limit constraints.
   name: Orq.ai API keys API
   slug: orq-api-keys-api
@@ -186,6 +191,7 @@ apis:
   slug: orq-logs-api
 - baseURL: https://my.orq.ai
   baseurl_source: declared
+  conformant_ops: 1
   description: Management keys are workspace-scoped credentials that authenticate programmatic access to workspace administration surfaces (API keys, budgets). Unlike project-scoped API keys, a management key always
   name: Orq.ai Management keys API
   slug: orq-management-keys-api
@@ -201,6 +207,7 @@ apis:
   slug: orq-memory-stores-api
 - baseURL: https://my.orq.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: 'Browse the orq.ai model catalog: every model orq offers, across every provider, with pricing, capabilities and benchmark data. List endpoints only return models that are not deprecated. This API is pu'
   name: Orq.ai Model Catalog API
   slug: orq-model-catalog-api
@@ -344,12 +351,17 @@ apis:
   description: Create and manage persistent file systems that agents and MCP clients read from and write to.
   name: Orq.ai Filesystems API
   slug: orq-filesystems-api
-artifact_total: 75
+artifact_total: 136
 asyncapis:
 - description: ''
   name: Orq Webhooks
   slug: orq-webhooks
 common:
+- group: agent
+  href: https://artifacts.apis.io/orq/mcp/orq-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/orq-hosted-mcp.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -503,8 +515,36 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/orq/workspace
+- group: commercial
+  href: https://artifacts.apis.io/orq/terms/orq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/orq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/orq/privacy/orq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/orq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/orq/eligibility/orq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/orq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/orq/ai-preferences/orq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/orq-ai-preferences.yml
 created: '2026-10-21'
 description: Orq.ai provides a sovereign AI gateway and software factory enabling enterprises to build, govern, and deploy AI-driven applications with robust observability, risk management, and compliance features. The platform offers AI model management, policy enforcement, and a unified API to integrate large language models, tools, and custom agents, targeting use cases from coding assistants to enterprise AI governance.
+finops:
+- has_sources: true
+  method: derived
+  name: Orq.ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: orq-finops
+  template: true
 image: https://framerusercontent.com/images/2WPqC5CejT04oQzpwkTC8lYFeL0.jpg
 json_schemas:
 - name: Agent Started Event
@@ -513,18 +553,198 @@ json_schemas:
 - name: Agent Thought Event
   property_count: 3
   slug: orq-agent-thought-streaming-event
+- name: AnnotationQueueItem
+  property_count: 8
+  slug: orq-annotation-queue-item
+- name: AnnotationQueue
+  property_count: 11
+  slug: orq-annotation-queue
+- name: ApiKeyResponse
+  property_count: 23
+  slug: orq-api-key-response
+- name: ClassifyAnswer
+  property_count: 0
+  slug: orq-classify-answer
+- name: ClassifyAsset
+  property_count: 3
+  slug: orq-classify-asset
+- name: ClassifyCacheConfig
+  property_count: 2
+  slug: orq-classify-cache-config
+- name: ClassifyRetryConfig
+  property_count: 2
+  slug: orq-classify-retry-config
+- name: ClassifyUsage
+  property_count: 6
+  slug: orq-classify-usage
+- name: Constraints
+  property_count: 1
+  slug: orq-constraints
+- name: CreateAlertRequest
+  property_count: 9
+  slug: orq-create-alert-request
+- name: CreateAlertResponse
+  property_count: 1
+  slug: orq-create-alert-response
+- name: CreateAnnotationQueueRequest
+  property_count: 3
+  slug: orq-create-annotation-queue-request
+- name: CreateBudgetRequest
+  property_count: 7
+  slug: orq-create-budget-request
+- name: CreateBudgetResponse
+  property_count: 1
+  slug: orq-create-budget-response
+- name: CreateFileRequest
+  property_count: 5
+  slug: orq-create-file-request
+- name: Domain
+  property_count: 7
+  slug: orq-domain
+- name: EmbeddingCacheConfig
+  property_count: 2
+  slug: orq-embedding-cache-config
+- name: EmbeddingLoadBalancerConfig
+  property_count: 2
+  slug: orq-embedding-load-balancer-config
+- name: EmbeddingOrqParams
+  property_count: 8
+  slug: orq-embedding-orq-params
+- name: EmbeddingRetryConfig
+  property_count: 2
+  slug: orq-embedding-retry-config
+- name: Function
+  property_count: 11
+  slug: orq-evaluator-response-function
+- name: HTTP
+  property_count: 14
+  slug: orq-evaluator-response-http
+- name: JSON
+  property_count: 11
+  slug: orq-evaluator-response-json-schema
+- name: LLM
+  property_count: 18
+  slug: orq-evaluator-response-llm
+- name: Ragas
+  property_count: 12
+  slug: orq-evaluator-response-ragas
+- name: Typescript
+  property_count: 11
+  slug: orq-evaluator-response-typescript
+- name: GetBudgetResponse
+  property_count: 1
+  slug: orq-get-budget-response
+- name: GetFileContentResponse
+  property_count: 1
+  slug: orq-get-file-content-response
+- name: GetFileResponse
+  property_count: 1
+  slug: orq-get-file-response
 - name: InvokeDeploymentRequest
   property_count: 14
   slug: orq-invoke-deployment-request
+- name: ListAlertTriggerEventsResponse
+  property_count: 3
+  slug: orq-list-alert-trigger-events-response
+- name: ListAlertTriggersResponse
+  property_count: 3
+  slug: orq-list-alert-triggers-response
+- name: ListAlertsResponse
+  property_count: 3
+  slug: orq-list-alerts-response
+- name: ListAnnotationQueueItemsResponse
+  property_count: 3
+  slug: orq-list-annotation-queue-items-response
+- name: ListAnnotationQueuesResponse
+  property_count: 3
+  slug: orq-list-annotation-queues-response
+- name: ListBudgetsResponse
+  property_count: 3
+  slug: orq-list-budgets-response
+- name: ListFilesResponse
+  property_count: 3
+  slug: orq-list-files-response
 - name: ModelMetadata
   property_count: 124
   slug: orq-model-metadata
+- name: Owner
+  property_count: 2
+  slug: orq-owner
+- name: ParseResponse
+  property_count: 1
+  slug: orq-parse-response
+- name: PII redaction plugin
+  property_count: 7
+  slug: orq-piiredaction-plugin
+- name: ProjectScope
+  property_count: 2
+  slug: orq-project-scope
+- name: PublicContact
+  property_count: 6
+  slug: orq-public-contact
+- name: PublicEmbeddingData
+  property_count: 3
+  slug: orq-public-embedding-data
+- name: PublicEmbeddingUsage
+  property_count: 2
+  slug: orq-public-embedding-usage
+- name: PublicIdentity
+  property_count: 6
+  slug: orq-public-identity
+- name: PublicSchedulePayload
+  property_count: 4
+  slug: orq-public-schedule-payload
+- name: PublicSchedule
+  property_count: 15
+  slug: orq-public-schedule
+- name: QueryAuditLogsRequest
+  property_count: 3
+  slug: orq-query-audit-logs-request
+- name: QueryAuditLogsResponse
+  property_count: 3
+  slug: orq-query-audit-logs-response
+- name: ResetBudgetConsumptionResponse
+  property_count: 1
+  slug: orq-reset-budget-consumption-response
+- name: ResponseIdentity
+  property_count: 5
+  slug: orq-response-identity
 - name: Response Stream Event
   property_count: 0
   slug: orq-response-stream-event
 - name: SearchKnowledgeRequest
   property_count: 9
   slug: orq-search-knowledge-request
+- name: SubmitFeedbackRequest
+  property_count: 4
+  slug: orq-submit-feedback-request
+- name: SubmitFeedbackResponse
+  property_count: 1
+  slug: orq-submit-feedback-response
+- name: Thinking config adaptive
+  property_count: 1
+  slug: orq-thinking-config-adaptive-schema
+- name: Thinking config disabled
+  property_count: 1
+  slug: orq-thinking-config-disabled-schema
+- name: Thinking config enabled
+  property_count: 3
+  slug: orq-thinking-config-enabled-schema
+- name: UpdateAlertRequest
+  property_count: 8
+  slug: orq-update-alert-request
+- name: UpdateAnnotationQueueRequest
+  property_count: 4
+  slug: orq-update-annotation-queue-request
+- name: UpdateBudgetRequest
+  property_count: 8
+  slug: orq-update-budget-request
+- name: UpdateFileRequest
+  property_count: 1
+  slug: orq-update-file-request
+- name: UpdateFileResponse
+  property_count: 1
+  slug: orq-update-file-response
 jsonld:
 - class_count: 120
   name: Orq Context
@@ -535,18 +755,18 @@ modified: '2026-10-21'
 name: Orq.ai
 nav: Providers
 network: true
-overview: 'Orq.ai publishes 59 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Feedback API, Agent Schedules API, Agents API, and 56 more. Tagged areas include Artificial Intelligence, Platform, Enterprise, Governance, and SoftwareFactory.
+overview: 'Orq.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 59 APIs, including Agent Feedback API, Agent Schedules API, Agents API, and 56 more. Tagged areas include Artificial Intelligence, Platform, Enterprise, Governance, and Software Factory.
 
 
   The Orq.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Orq.ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  Orq.ai''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Orq Plans Pricing
+- name: Orq.ai Plans Pricing
   plan_count: 1
   slug: orq-plans-pricing
-random_paper: 2
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -562,29 +782,46 @@ rules:
   slug: orq-rules
 score:
   band: strong
-  composite: 55.8
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.67
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 75.1
-    developer_ergonomics: 33.9
-    discoverability: 73.2
-    operational_transparency: 39.5
+    contract_quality: 76.7
+    developer_ergonomics: 54.2
+    discoverability: 85.0
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.1
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -593,7 +830,7 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 59
-    mcp: derived
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -606,25 +843,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/orq/orq-2026-11-03T140733.png
 security:
 - kind: authentication
-  name: Orq Authentication
+  name: Orq.ai Authentication
   slug: orq-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Orq Domain Security
+  name: Orq.ai Domain Security
   slug: orq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Orq Vulnerability Disclosure
+  name: Orq.ai Vulnerability Disclosure
   slug: orq-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -639,6 +876,6 @@ tags:
 - Platform
 - Enterprise
 - Governance
-- SoftwareFactory
+- Software Factory
 website: https://orq.ai/
 ---

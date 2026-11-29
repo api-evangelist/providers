@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for managing features, components, products, notes (customer feedback), users, companies, objectives, releases, and webhooks within Productboard. Supports both v1 and v2 endpoints. Authentica
@@ -186,6 +190,11 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.productboard.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/productboard/compliance/productboard-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/productboard-compliance.yml
 created: '2026-05-11'
 description: Productboard is a product management platform that helps product teams capture user feedback, prioritize features, build product roadmaps, and align engineering, design, and go-to-market stakeholders around what to build next. The Productboard Public REST API (v1 and v2) provides programmatic access to features, components, products, notes, users, companies, objectives, releases, and webhooks at https://api.productboard.com, with authentication via a Public API Access token (Bearer) or OAuth2.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/productboard.png
@@ -198,14 +207,14 @@ modified: '2026-05-11'
 name: Productboard
 nav: Providers
 network: true
-overview: 'Productboard publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Public API, Entities API, Entity Field Values API, and 8 more. Tagged areas include Product Management, Roadmapping, Customer Feedback, Prioritization, and Product Operations.
+overview: 'Productboard publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Public API, Entities API, Entity Field Values API, and 8 more. Tagged areas include Product Management, Roadmapping, Customer Feedback, Prioritization, and Product Operations.
 
 
   The Productboard catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Productboard''s developer surface includes documentation, pricing, signup flow, support, engineering blog, and 9 more developer resources.'
-random_paper: 17
+  Productboard''s developer surface includes documentation, pricing, signup flow, support, engineering blog, and 10 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -221,23 +230,40 @@ rules:
   slug: productboard-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 38.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.19
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 46.3
+    contract_quality: 52.4
     developer_ergonomics: 33.3
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 37.9
+    operational_transparency: 28.6
+  previous_composite: 41.2
   provenance:
     contracts:
       callable: 100.0
@@ -251,8 +277,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

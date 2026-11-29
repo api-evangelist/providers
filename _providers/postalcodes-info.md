@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Postalcodes Info Agentic Access
+  name: PostalCodes.info Agentic Access
   operation_count: 5
   slug: postalcodes-info-agentic-access
   summary_line: 5 operations
@@ -166,34 +170,59 @@ common:
   title: ''
   type: CoverageBenchmark
   url: https://zenodo.org/records/19930688
+- group: commercial
+  href: https://artifacts.apis.io/postalcodes-info/terms/postalcodes-info-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/postalcodes-info-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/postalcodes-info/privacy/postalcodes-info-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postalcodes-info-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/postalcodes-info/eligibility/postalcodes-info-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/postalcodes-info-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/postalcodes-info/ai-preferences/postalcodes-info-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/postalcodes-info-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/postalcodes-info/data-license/postalcodes-info-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/postalcodes-info-data-license.yml
 created: '2026-05-16'
 description: Postal-code lookup, search, country exports, and address validation worldwide. PostalCodes.info publishes a same-origin reference API and bulk CSV / JSON / XLSX downloads for 123+ countries, anchored on GeoNames and national open-data feeds, released under the Open Database License (ODbL) 1.0.
 examples:
 - key_count: 6
-  name: Postalcodes Info Create Download Token Example
+  name: PostalCodes.info Create Download Token Example
   slug: postalcodes-info-create-download-token-example
 - key_count: 7
-  name: Postalcodes Info Download Country Dataset Example
+  name: PostalCodes.info Download Country Dataset Example
   slug: postalcodes-info-download-country-dataset-example
 - key_count: 6
-  name: Postalcodes Info Get Country Lookup Page Example
+  name: PostalCodes.info Get Country Lookup Page Example
   slug: postalcodes-info-get-country-lookup-page-example
 - key_count: 2
-  name: Postalcodes Info Postal Record Example
+  name: PostalCodes.info Postal Record Example
   slug: postalcodes-info-postal-record-example
 - key_count: 5
-  name: Postalcodes Info Preview Country Records Example
+  name: PostalCodes.info Preview Country Records Example
   slug: postalcodes-info-preview-country-records-example
 - key_count: 5
-  name: Postalcodes Info Search Postal Codes Example
+  name: PostalCodes.info Search Postal Codes Example
   slug: postalcodes-info-search-postal-codes-example
 - key_count: 2
-  name: Postalcodes Info Search Suggestion Example
+  name: PostalCodes.info Search Suggestion Example
   slug: postalcodes-info-search-suggestion-example
 finops:
 - has_sources: false
   method: generated
-  name: Postalcodes Info Finops
+  name: PostalCodes.info Finops
   primary_unit: ''
   service_category: ''
   slug: postalcodes-info-finops
@@ -210,7 +239,7 @@ json_schemas:
   property_count: 4
   slug: postalcodes-info-search-suggestion
 json_structures:
-- name: Postalcodes Info Postal Record Structure
+- name: PostalCodes.info Postal Record Structure
   property_count: 0
   slug: postalcodes-info-postal-record-structure
 jsonld:
@@ -223,21 +252,21 @@ modified: '2026-05-19'
 name: PostalCodes.info
 nav: Providers
 network: true
-overview: 'PostalCodes.info publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Downloads API, Lookup Pages API, and Search API. Tagged areas include Postal Codes, Geocoding, Open Data, Address Validation, and Logistics.
+overview: 'PostalCodes.info publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Downloads API, Lookup Pages API, and Search API. Tagged areas include Postal Codes, Geocoding, Open Data, Address Validation, and Logistics.
 
 
   The PostalCodes.info catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  PostalCodes.info''s developer surface includes documentation, GitHub presence, and 19 more developer resources.'
+  PostalCodes.info''s developer surface includes documentation, GitHub presence, and 24 more developer resources.'
 plans:
-- name: Postalcodes Info Plans Pricing
+- name: PostalCodes.info Plans Pricing
   plan_count: 1
   slug: postalcodes-info-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Postalcodes Info Rate Limits
+  name: PostalCodes.info Rate Limits
   slug: postalcodes-info-rate-limits
 rules:
 - authorship: generated
@@ -265,23 +294,34 @@ rules:
   slug: postalcodes-info-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 13.3
+      score: 12.7
+      weight: 0.15
+    base: 37.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.83
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 27.3
-    contract_quality: 64.2
+    contract_quality: 73.8
     developer_ergonomics: 9.5
-    discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 32.4
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 37.8
   provenance:
     agentic_access: derived
     contracts:
@@ -294,9 +334,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -305,7 +345,7 @@ score:
 screenshot: https://apis.io/screenshots/postalcodes-info/postalcodes-info-2026-06-20T191947.png
 security:
 - kind: domain-security
-  name: Postalcodes Info Domain Security
+  name: PostalCodes.info Domain Security
   slug: postalcodes-info-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: postalcodes-info

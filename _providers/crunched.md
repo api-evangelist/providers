@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 3.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -87,6 +91,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/crunched-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/crunched/terms/crunched-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crunched-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crunched/privacy/crunched-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crunched-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crunched/compliance/crunched-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/crunched-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/crunched/eligibility/crunched-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crunched-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crunched/ai-preferences/crunched-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crunched-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crunched/data-license/crunched-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crunched-data-license.yml
 created: '2026-07-17'
 description: Crunched is an AI Excel analyst for power users in management consulting, investment banking, private equity, and corporate finance. Working as a native Microsoft Excel add-in (Mac and PC) and a companion PowerPoint deck reviewer, it builds fully linked financial models (DCFs, LBOs, cohort and scenario analyses) from plain-English instructions, error-checks entire workbooks, extracts and structures data from PDFs and web sources, formats spreadsheets, and generates client-ready slides with full workbook context. Every edit is tracked with a full audit trail and cited sources. Founded by Philip Borge and Michael Sakowski (ex-McKinsey private equity), Crunched is ISO 27001 and SOC 2 Type II certified and GDPR compliant, and is backed by Y Combinator, First Round Capital, and 20VC. It is distributed through the Microsoft AppSource marketplace and does not currently publish a public developer API.
 image: https://www.usecrunched.com/Crunched_logo_new.png
@@ -102,13 +136,24 @@ network: true
 overview: 'Crunched is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Finance, Excel, and Spreadsheets.
 
 
-  Crunched''s developer surface includes engineering blog, documentation, support, and 8 more developer resources.'
-random_paper: 4
+  Crunched''s developer surface includes engineering blog, documentation, support, and 14 more developer resources.'
+random_paper: 12
 score:
-  band: minimal
-  composite: 8.7
+  band: emerging
+  composite: 12.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 15.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.39
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -116,13 +161,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 8.7
+  previous_composite: 12.4
   provenance:
     mcp: first-party
   regulatory:
@@ -130,9 +175,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

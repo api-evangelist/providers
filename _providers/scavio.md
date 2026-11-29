@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.3
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Unified Scraper API providing endpoints for social media, search engines, e‑commerce platforms and more.
@@ -51,6 +55,11 @@ apis:
   slug: scavio-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/scavio/mcp/scavio-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/scavio-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/scavio/plans/scavio-plans-pricing.yml
   title: ''
@@ -148,6 +157,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://scavio.dev/privacy
+- group: commercial
+  href: https://artifacts.apis.io/scavio/terms/scavio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scavio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scavio/privacy/scavio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scavio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scavio/eligibility/scavio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scavio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/scavio/ai-preferences/scavio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scavio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scavio/data-license/scavio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scavio-data-license.yml
 coverage:
   checked: '2026-10-18'
   detail: The API reference page provides HTML documentation but no OpenAPI, GraphQL, AsyncAPI, or other machine‑readable contract.
@@ -194,7 +228,7 @@ overview: 'Scavio is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Scavio catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Scavio''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 16 more developer resources.'
+  Scavio''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 22 more developer resources.'
 plans:
 - name: Scavio Plans Pricing
   plan_count: 7
@@ -214,24 +248,35 @@ rules:
     warn: 1
   slug: scavio-rules
 score:
-  band: thin
-  composite: 31.9
+  band: developing
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 40.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.92
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 22.0
-    contract_quality: 27.0
-    developer_ergonomics: 38.1
-    discoverability: 55.4
+    contract_quality: 30.0
+    developer_ergonomics: 57.1
+    discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 39.4
+  previous_composite: 40.9
   provenance:
     conformance: derived
     contracts:
@@ -239,19 +284,20 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/scavio/scavio-2026-11-03T142802.png
 security:
 - kind: authentication

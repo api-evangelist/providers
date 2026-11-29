@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: false
+    pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
-  human_in_the_loop: 4
+- acting_count: 65
+  human_in_the_loop: 0
   name: Digio Agentic Access
-  operation_count: 10
+  operation_count: 93
   slug: digio-agentic-access
-  summary_line: 10 operations · 6 acting · 4 human-in-the-loop
+  summary_line: 93 operations · 65 acting
 api_count: 1
 apis:
 - description: Fetch government-issued documents (Aadhaar, PAN, driving licence and others) directly from India's DigiLocker with citizen consent for KYC.
@@ -72,10 +76,30 @@ apis:
   slug: digio-kyc-api
 - baseURL: https://api.digio.in
   baseurl_source: declared
+  description: The Client API from Digio — 74 operation(s) for client.
+  name: Digio Client API
+  slug: digio-client-api
+- baseURL: https://api.digio.in
+  baseurl_source: declared
+  description: The Form API from Digio — 1 operation(s) for form.
+  name: Digio Form API
+  slug: digio-form-api
+- baseURL: https://api.digio.in
+  baseurl_source: declared
+  description: The Sign API from Digio — 2 operation(s) for sign.
+  name: Digio Sign API
+  slug: digio-sign-api
+- baseURL: https://api.digio.in
+  baseurl_source: declared
+  description: The User API from Digio — 1 operation(s) for user.
+  name: Digio User API
+  slug: digio-user-api
+- baseURL: https://api.digio.in
+  baseurl_source: declared
   description: DigiSign - Aadhaar and OTP based legally-valid electronic signatures.
   name: Digio e Sign API
   slug: digio-e-sign-api
-artifact_total: 28
+artifact_total: 32
 asyncapis:
 - description: ''
   name: Digio Webhooks
@@ -274,6 +298,11 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/digio-sandbox.yml
+- group: other
+  href: https://artifacts.apis.io/digio/compliance/digio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/digio-compliance.yml
 created: '2026-07-17'
 description: Digio is an India-based digital trust and paperwork automation platform. Its REST APIs deliver legally-valid Aadhaar and OTP eSign, eStamping, KYC (CKYC, KRA, DigiLocker, offline Aadhaar, and Video KYC), eNACH/NACH eMandates and UPI Autopay recurring payments, AML/CFT screening, and template-based document and agreement management. All endpoints use HTTPS with HTTP Basic authentication.
 finops:
@@ -290,18 +319,18 @@ modified: '2026-06-20'
 name: Digio
 nav: Providers
 network: true
-overview: 'Digio publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, eMandate API, KYC API, and 3 more. Tagged areas include E-Signature, KYC, eNACH, eMandate, and Digital Signature.
+overview: 'Digio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Documents API, eMandate API, KYC API, and 7 more. Tagged areas include E-Signature, KYC, eNACH, E Mandate, and Digital Signature.
 
 
   The Digio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Digio''s developer surface includes authentication, documentation, engineering blog, support, pricing, signup flow, sandbox, and 29 more developer resources.'
+  Digio''s developer surface includes authentication, documentation, engineering blog, support, pricing, signup flow, sandbox, and 30 more developer resources.'
 plans:
 - name: Digio Plans Pricing
   plan_count: 1
   slug: digio-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 3
   name: Digio Rate Limits
@@ -321,22 +350,39 @@ rules:
   slug: digio-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.15
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 59.3
+    contract_quality: 53.2
     developer_ergonomics: 48.2
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -344,14 +390,20 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 48.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 30.8
+      marker_coverage: 0.0
       total: 13
     mcp: derived
     skills: derived
@@ -361,8 +413,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -400,7 +452,7 @@ tags:
 - E-Signature
 - KYC
 - eNACH
-- eMandate
+- E Mandate
 - Digital Signature
 - India
 - Fintech

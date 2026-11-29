@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -132,6 +136,26 @@ common:
   title: ''
   type: Blog
   url: https://www.kry.se/press/nyheter/
+- group: commercial
+  href: https://artifacts.apis.io/kry-livi/terms/kry-livi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kry-livi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kry-livi/privacy/kry-livi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kry-livi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kry-livi/compliance/kry-livi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kry-livi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kry-livi/eligibility/kry-livi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kry-livi-eligibility.yml
 created: '2026-07-17'
 description: KRY International AB is Europe's largest digital-first healthcare provider, founded in Stockholm in 2015 by Johannes Schildt. It delivers primary and specialist care through a mobile and web app — video and chat consultations with doctors, nurses, psychologists and physiotherapists — combined with a network of physical clinics. The company trades as KRY in Sweden, Norway and Germany and as Livi in the United Kingdom and France, and reports more than 14 million patient appointments, 4,000+ healthcare professionals and 60+ clinics. Alongside consumer care it sells digital clinical capacity to public payers (including the NHS and Swedish regions), employers, insurers and Employee Assistance Programmes. KRY publishes no public developer portal, API reference or SDKs; its consumer and partner surfaces are app- and contract-based, and patient authentication in Sweden runs on BankID.
 image: https://www.kry.se/apple-touch-icon.png
@@ -143,13 +167,24 @@ network: true
 overview: 'KRY | LIVI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Digital Health, Telehealth, and Primary Care.
 
 
-  KRY | LIVI''s developer surface includes support, engineering blog, pricing, signup flow, and 18 more developer resources.'
-random_paper: 7
+  KRY | LIVI''s developer surface includes support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 22.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.72
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -157,12 +192,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -173,7 +208,7 @@ score:
     - europe
     - nordics
     - united-kingdom-ireland
-  previous_composite: 22.9
+  previous_composite: 23.7
   provenance:
     conformance: first-party
   regulatory:
@@ -186,8 +221,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,11 +231,11 @@ score:
 screenshot: https://apis.io/screenshots/kry-livi/kry-livi-2026-07-25T224308.png
 security:
 - kind: domain-security
-  name: Kry Livi Domain Security
+  name: KRY | LIVI Domain Security
   slug: kry-livi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kry Livi Vulnerability Disclosure
+  name: KRY | LIVI Vulnerability Disclosure
   slug: kry-livi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: kry-livi

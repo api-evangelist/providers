@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: VistaCenter, VitalConnect's cloud clinician application, transmits events to third-party application servers by POSTing to a subscriber-supplied Target URL. Event classes are patient notifications, ne
@@ -116,6 +120,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/vitalconnect-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/vitalconnect/terms/vitalconnect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vitalconnect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vitalconnect/privacy/vitalconnect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vitalconnect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vitalconnect/compliance/vitalconnect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/vitalconnect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/vitalconnect/eligibility/vitalconnect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vitalconnect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vitalconnect/ai-preferences/vitalconnect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vitalconnect-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vitalconnect/data-license/vitalconnect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vitalconnect-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: 'The FDA-cleared VitalPatch Instructions For Use state that the device works with software built on "the VitalConnect Application Programming Interface (API)" and then direct the reader to contact VitalConnect, Inc. to obtain MAN-001, the VitalConnect Platform Integration Manual - Developer Guide — so the reference exists, is named in a regulatory filing, and is published nowhere: vitalconnect.com has no /developers or /api page, api. and developer.vitalconnect.com do not resolve, docs.vitalconnect.com is an internal Google Drive share behind an hd=vitalconnect.com sign-in, and every named /.well-known/ and spec path 404s.'
@@ -151,21 +185,32 @@ overview: 'VitalConnect is listed with 1 API on the [APIs.io](https://apis.io/) 
   The VitalConnect catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  VitalConnect''s developer surface includes documentation, support, engineering blog, and 12 more developer resources.'
+  VitalConnect''s developer surface includes documentation, support, engineering blog, and 18 more developer resources.'
 plans:
-- name: Vitalconnect Plans Pricing
+- name: VitalConnect Plans Pricing
   plan_count: 0
   slug: vitalconnect-plans-pricing
-random_paper: 18
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Vitalconnect Rate Limits
+  name: VitalConnect Rate Limits
   slug: vitalconnect-rate-limits
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 28.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 28.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.96
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -173,21 +218,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 26.0
+    operational_transparency: 7.1
+  previous_composite: 28.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,7 +242,7 @@ score:
 screenshot: https://apis.io/screenshots/vitalconnect/vitalconnect-2026-10-11T133048.png
 security:
 - kind: domain-security
-  name: Vitalconnect Domain Security
+  name: VitalConnect Domain Security
   slug: vitalconnect-domain-security
   summary_line: TLSv1.3
 slug: vitalconnect

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
-  human_in_the_loop: 3
+- acting_count: 249
+  human_in_the_loop: 6
   name: Codefresh Agentic Access
-  operation_count: 27
+  operation_count: 439
   slug: codefresh-agentic-access
-  summary_line: 27 operations · 11 acting · 3 human-in-the-loop
+  summary_line: 439 operations · 249 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - description: REST API for managing Codefresh pipelines, builds, clusters, environments, repositories, and audit data. Authentication uses API key tokens passed via the Authorization header, with granular scopes in
@@ -471,7 +475,7 @@ modified: '2026-05-11'
 name: Codefresh
 nav: Providers
 network: true
-overview: 'Codefresh publishes 64 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Annotations API, Audit API, and 61 more. Tagged areas include CI/CD, Continuous Delivery, GitOps, Argo, and Kubernetes.
+overview: 'Codefresh publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Accounts API, Annotations API, Audit API, and 61 more. Tagged areas include CI/CD, Continuous Delivery, GitOps, Argo, and Kubernetes.
 
 
   The Codefresh catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -494,23 +498,40 @@ rules:
   slug: codefresh-rules
 score:
   band: thin
-  composite: 33.6
+  composite: 33.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 33.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.16
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 49.3
+    contract_quality: 53.7
     developer_ergonomics: 31.0
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 32.6
+    operational_transparency: 4.8
+  previous_composite: 33.2
   provenance:
     agentic_access: derived
     contracts:
@@ -523,9 +544,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

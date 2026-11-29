@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -121,6 +125,36 @@ common:
   title: ''
   type: Compliance
   url: https://www.bezi.com/security
+- group: commercial
+  href: https://artifacts.apis.io/bezi/terms/bezi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bezi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bezi/privacy/bezi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bezi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bezi/compliance/bezi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bezi-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bezi/eligibility/bezi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bezi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bezi/ai-preferences/bezi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bezi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bezi/data-license/bezi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bezi-data-license.yml
 created: '2026-07-17'
 description: Bezi is an AI agent for Unity game developers that runs directly inside the Unity Editor. It indexes a project's scripts, assets, scenes, packages and documentation in real time to deliver context-aware debugging, code generation, shader creation, scene building and no-code Unity tool automation that follows each project's own conventions. Bezi supports multiple frontier models (Claude Sonnet, GPT, GLM and others), a Skills system for packaging repeatable workflows, MCP connections for external context (Blender, Miro, Notion, Perforce and more), and real-time collaborative team workspaces. The company is SOC 2 Type II certified and backed by Bessemer Venture Partners and Uncork Capital. Bezi ships an in-editor product and desktop/plugin experience rather than a public HTTP API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bezi.png
@@ -136,13 +170,24 @@ network: true
 overview: 'Bezi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Game Development, Unity, and Developer Tools.
 
 
-  Bezi''s developer surface includes documentation, getting-started guide, quickstart, engineering blog, pricing, signup flow, support, and 12 more developer resources.'
-random_paper: 18
+  Bezi''s developer surface includes documentation, getting-started guide, quickstart, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 31.7
+  composite: 33.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 31.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.52
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -150,13 +195,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 61.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 58.3
-    operational_transparency: 28.9
-  previous_composite: 31.7
+    operational_transparency: 28.6
+  previous_composite: 33.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -166,8 +211,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

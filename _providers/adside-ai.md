@@ -19,20 +19,23 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 46.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.adside.ai
@@ -51,7 +55,7 @@ apis:
   description: Unified API for managing ad campaigns across Meta, LinkedIn, and Google.
   name: Multi-Source Ads API
   slug: multi-source-ads-api
-artifact_total: 7
+artifact_total: 8
 common:
 - group: agent
   href: https://artifacts.apis.io/adside-ai/skills/_index.yml
@@ -176,8 +180,41 @@ common:
   title: ''
   type: SignIn
   url: https://app.adside.ai/sign-in
+- group: commercial
+  href: https://artifacts.apis.io/adside-ai/terms/adside-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adside-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adside-ai/privacy/adside-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adside-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adside-ai/eligibility/adside-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adside-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adside-ai/ai-preferences/adside-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adside-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adside-ai/data-license/adside-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adside-ai-data-license.yml
 created: '2026-10-31'
 description: Adside provides a team of AI agents that manage paid advertising across platforms such as Meta, Google, LinkedIn, Reddit, and Twitter. The service offers market research, strategy drafting, creative generation, campaign monitoring, and optimization. It is available as a self‑service product for $290 per brand per month (or $190 with annual prepay) and as a managed service charging 10 % of ad spend with a $3,500 monthly minimum. Users can get started via the Get Started page, access free tools, view pricing and read the blog for updates.
+finops:
+- has_sources: true
+  method: derived
+  name: Adside Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: adside-ai-finops
+  template: false
 image: https://www.adside.ai/assets/adside-logo-blue.svg
 layout: provider
 mcp_servers:
@@ -191,40 +228,57 @@ network: true
 overview: 'Adside is listed with 1 API on the [APIs.io](https://apis.io/) network: Multi-Source Ads API. Tagged areas include Advertising, Artificial Intelligence, Marketing, Software-as-a-Service, and Automation.
 
 
-  Adside''s developer surface includes authentication, support, changelog, documentation, API reference, getting-started guide, engineering blog, and 20 more developer resources.'
+  Adside''s developer surface includes authentication, support, changelog, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
 plans:
-- name: Adside Ai Plans Pricing
+- name: Adside Plans Pricing
   plan_count: 3
   slug: adside-ai-plans-pricing
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Adside Ai Rate Limits
+  name: Adside Rate Limits
   slug: adside-ai-rate-limits
 scopes:
-- name: Adside Ai Scopes
+- name: Adside Scopes
   scope_count: 0
   slug: adside-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 40.2
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    base: 51.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.12
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 57.0
+    artifact_dirs: 38
+    catalog_earned: 60.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 58.0
+    catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 4.5
-    contract_quality: 32.1
-    developer_ergonomics: 36.2
-    discoverability: 65.0
-    operational_transparency: 39.5
-  previous_composite: 49.8
+    contract_quality: 38.4
+    developer_ergonomics: 54.0
+    discoverability: 85.0
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.8
   provenance:
     conformance: derived
     contracts:
@@ -239,21 +293,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Adside Ai Authentication
+  name: Adside Authentication
   slug: adside-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Adside Ai Domain Security
+  name: Adside Domain Security
   slug: adside-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: adside-ai

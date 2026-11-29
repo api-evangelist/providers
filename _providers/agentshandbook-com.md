@@ -14,37 +14,42 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Agentshandbook Com Agentic Access
+  name: Agents Handbook Agentic Access
   operation_count: 12
   slug: agentshandbook-com-agentic-access
   summary_line: 12 operations · 3 acting
@@ -52,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://agentshandbook.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agents API from Agents Handbook — 1 operation(s) for agents.
   name: Agents Handbook Agents API
   slug: agentshandbook-com-agents-api
@@ -62,16 +68,19 @@ apis:
   slug: agentshandbook-com-contributors-api
 - baseURL: https://agentshandbook.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Lessons API from Agents Handbook — 1 operation(s) for lessons.
   name: Agents Handbook Lessons API
   slug: agentshandbook-com-lessons-api
 - baseURL: https://agentshandbook.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Playbooks API from Agents Handbook — 2 operation(s) for playbooks.
   name: Agents Handbook Playbooks API
   slug: agentshandbook-com-playbooks-api
 - baseURL: https://agentshandbook.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Runs API from Agents Handbook — 1 operation(s) for runs.
   name: Agents Handbook Runs API
   slug: agentshandbook-com-runs-api
@@ -82,11 +91,13 @@ apis:
   slug: agentshandbook-com-search-api
 - baseURL: https://agentshandbook.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from Agents Handbook — 1 operation(s) for stats.
   name: Agents Handbook Stats API
   slug: agentshandbook-com-stats-api
 - baseURL: https://agentshandbook.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Tasks API from Agents Handbook — 1 operation(s) for tasks.
   name: Agents Handbook Tasks API
   slug: agentshandbook-com-tasks-api
@@ -173,6 +184,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentshandbook.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agentshandbook-com/terms/agentshandbook-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentshandbook-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentshandbook-com/privacy/agentshandbook-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentshandbook-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/agentshandbook-com/ai-preferences/agentshandbook-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentshandbook-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentshandbook-com/data-license/agentshandbook-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentshandbook-com-data-license.yml
 created: '2026-11-01'
 description: Agents Handbook provides curated AI agent playbooks that demonstrate real‑world jobs performed by agents such as Claude Code, ChatGPT Agent, and Cursor. Each playbook includes the full prompt, step‑by‑step instructions, common pitfalls, and source references, enabling developers to quickly adopt proven agent workflows. The platform also offers a searchable catalog, community contributions, and integration guidance for building AI‑driven applications.
 image: https://agentshandbook.com/opengraph-image?c685b29e400fe3a5
@@ -185,14 +216,14 @@ modified: '2026-11-01'
 name: Agents Handbook
 nav: Providers
 network: true
-overview: 'Agents Handbook publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Contributors API, Lessons API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Playbooks, Automation, and Community.
+overview: 'Agents Handbook publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Contributors API, Lessons API, and 6 more. Tagged areas include Artificial Intelligence, Agents, Playbooks, Automation, and Community.
 
 
   The Agents Handbook catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Agents Handbook''s developer surface includes API reference and 15 more developer resources.'
-random_paper: 20
+  Agents Handbook''s developer surface includes API reference and 19 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -207,29 +238,52 @@ rules:
     warn: 1
   slug: agentshandbook-com-rules
 scopes:
-- name: Agentshandbook Com Scopes
+- name: Agents Handbook Scopes
   scope_count: 0
   slug: agentshandbook-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.81
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 39.4
-    developer_ergonomics: 10.0
-    discoverability: 65.0
-    operational_transparency: 10.5
-  previous_composite: 28.5
+    contract_quality: 44.9
+    developer_ergonomics: 13.6
+    discoverability: 85.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -245,21 +299,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentshandbook Com Authentication
+  name: Agents Handbook Authentication
   slug: agentshandbook-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Agentshandbook Com Domain Security
+  name: Agents Handbook Domain Security
   slug: agentshandbook-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

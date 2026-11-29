@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 9.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Messaging API providing SMS, voice, email, WhatsApp, and OTP services.
@@ -45,6 +49,11 @@ apis:
   slug: msg91-api
 artifact_total: 3
 common:
+- group: agent
+  href: https://artifacts.apis.io/msg91/mcp/msg91-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/msg91-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/msg91/plans/msg91-plans-pricing.yml
   title: ''
@@ -124,6 +133,21 @@ common:
   title: ''
   type: Pricing
   url: https://msg91.com/pricing/hello
+- group: commercial
+  href: https://artifacts.apis.io/msg91/terms/msg91-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/msg91-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/msg91/privacy/msg91-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/msg91-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/msg91/eligibility/msg91-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/msg91-eligibility.yml
 coverage:
   checked: '2026-10-14'
   detail: API documentation returns 403/404 for common OpenAPI URLs, no machine-readable spec found.
@@ -143,42 +167,53 @@ network: true
 overview: 'MSG91 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Communications, Cloud, Messaging, and SMS.
 
 
-  MSG91''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 13 more developer resources.'
+  MSG91''s developer surface includes documentation, API reference, getting-started guide, support, pricing, and 17 more developer resources.'
 plans:
-- name: Msg91 Plans Pricing
+- name: MSG91 Plans Pricing
   plan_count: 5
   slug: msg91-plans-pricing
-random_paper: 1
+random_paper: 17
 score:
-  band: emerging
-  composite: 21.6
+  band: thin
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 32.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.0
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 64.3
-    operational_transparency: 3.9
-  previous_composite: 31.4
+    developer_ergonomics: 50.0
+    discoverability: 66.7
+    operational_transparency: 7.1
+  previous_composite: 30.0
   provenance:
-    mcp: unknown
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -186,7 +221,7 @@ score:
 screenshot: https://apis.io/screenshots/msg91/msg91-2026-11-03T135912.png
 security:
 - kind: domain-security
-  name: Msg91 Domain Security
+  name: MSG91 Domain Security
   slug: msg91-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: msg91

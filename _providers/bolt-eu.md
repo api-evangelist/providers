@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,33 +38,91 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 43
+- acting_count: 42
   human_in_the_loop: 0
-  name: Bolt Eu Agentic Access
+  name: Bolt Agentic Access
   operation_count: 45
   slug: bolt-eu-agentic-access
-  summary_line: 45 operations · 43 acting
+  summary_line: 45 operations · 42 acting
 api_count: 3
 apis:
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
   description: The GenericClient API from Bolt — 17 operation(s) for genericclient.
   name: Bolt GenericClient API
+  phrasing_intents:
+  - id: genericClient-pushMenu
+    intent: Push a menu to a store
+    question: How do I push a new menu to a store through the generic client?
+  - id: genericClient-getMenu
+    intent: Get a store's menu
+    question: What items are on my store's menu?
+  - id: genericClient-updateMenuItemAvailability
+    intent: Update menu item availability
+    question: How do I make a menu item temporarily unavailable?
+  - id: genericClient-acceptOrder
+    intent: Accept an order
+    question: How do I accept an order that came in for my store?
+  - id: genericClient-rejectOrder
+    intent: Reject an order
+    question: How do I reject an order I can't fulfill?
+  - id: genericClient-markOrderAsReadyForPickup
+    intent: Mark an order ready for pickup
+    question: How do I tell customers their order is ready to pick up?
+  - id: genericClient-markOrderAsPickedUp
+    intent: Mark an order picked up
+    question: How do I record that a customer picked up their order?
+  - id: genericClient-markOrderAsDelivered
+    intent: Mark an order delivered
+    question: How do I mark an order delivered after the courier leaves?
+  phrasing_ops: 17
   slug: bolt-eu-genericclient-api
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
   description: The Pim API from Bolt — 27 operation(s) for pim.
   name: Bolt Pim API
+  phrasing_intents:
+  - id: pim-v1-products-import-create
+    intent: Import a batch of products into PIM
+    question: How do I bulk import new products into the product information management system?
+  - id: pim-v1-products-import-edit
+    intent: Edit products already in PIM
+    question: Can I update products that are already in the product information management system?
+  - id: pim-v1-products-import-status-retrieve
+    intent: Check a product import job's status
+    question: Has my product import finished processing?
+  - id: pim-v1-products-import-apply
+    intent: Apply a product import job
+    question: How do I make a product import job go live?
+  - id: pim-v1-products-import-cancel
+    intent: Cancel a product import job
+    question: Can I cancel a product import job before it applies?
+  - id: pim-v1-timetable-createInBatch
+    intent: Create store timetables in bulk
+    question: Can I set store opening and closing times for many stores at once?
+  - id: pim-v1-timetable-list
+    intent: List store timetables
+    question: Which stores have timetables set up?
+  - id: pim-v1-products-delist
+    intent: Delist products from PIM
+    question: How do I remove products from PIM?
+  phrasing_ops: 27
   slug: bolt-eu-pim-api
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
   description: The ValidateLoyaltyCard API from Bolt — 1 operation(s) for validateloyaltycard.
   name: Bolt ValidateLoyaltyCard API
+  phrasing_intents:
+  - id: validateLoyaltyCard
+    intent: Validate a loyalty card
+    question: How do I check whether a customer's loyalty card is valid?
+  phrasing_ops: 1
   slug: bolt-eu-validateloyaltycard-api
 - baseURL: https://node.bolt.eu/delivery-provider-pos
   baseurl_source: declared
@@ -149,6 +210,11 @@ common:
   title: ''
   type: ProductPage
   url: https://fleets.bolt.eu/
+- group: other
+  href: https://artifacts.apis.io/bolt-eu/compliance/bolt-eu-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bolt-eu-compliance.yml
 created: '2026-07-11'
 description: Bolt (bolt.eu) is the Estonian mobility super-app operating ride-hailing, ride booking, scooter and e-bike rentals, car-sharing, and food and grocery delivery across 50+ countries in Europe and Africa. This is NOT Bolt the US checkout/payments company (bolt.com). Bolt does not offer a public ride-booking API - the company states it has no public or private APIs for ride-hailing, and business ride booking happens through the Ride Booker web tool and private travel-platform partnerships. Its documented developer surface at developer.bolt.eu is partner-gated and covers the delivery side of the platform - Food, Stores, and Delivery APIs for POS, menu, order, warehouse, and PIM integration - plus a fleet API whose credentials are issued in the Fleet Portal but whose endpoints are not publicly documented.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bolt-eu.png
@@ -157,18 +223,18 @@ modified: '2026-09-16'
 name: Bolt
 nav: Providers
 network: true
-overview: 'Bolt publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including GenericClient API, Pim API, ValidateLoyaltyCard API, and 3 more. Tagged areas include Ride Booking, Ride Hailing, Mobility, Transportation, and Food Delivery.
+overview: 'Bolt publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including GenericClient API, Pim API, ValidateLoyaltyCard API, and 3 more. Tagged areas include Ride Booking, Ride Hailing, Mobility, Transportation, and Food Delivery.
 
 
   The Bolt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bolt''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Bolt''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Bolt Eu Plans Pricing
+- name: Bolt Plans Pricing
   plan_count: 3
   slug: bolt-eu-plans-pricing
-random_paper: 0
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -184,9 +250,26 @@ rules:
   slug: bolt-eu-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.76
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -194,18 +277,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 49.6
+    contract_quality: 56.0
     developer_ergonomics: 15.5
     discoverability: 71.4
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - estonia
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 31.8
+  previous_composite: 33.8
   provenance:
     agentic_access: derived
     contracts:
@@ -219,8 +302,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -228,19 +311,19 @@ score:
 screenshot: https://apis.io/screenshots/bolt-eu/bolt-eu-2026-07-25T203541.png
 security:
 - kind: authentication
-  name: Bolt Eu Authentication
+  name: Bolt Authentication
   slug: bolt-eu-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bolt Eu Domain Security
+  name: Bolt Domain Security
   slug: bolt-eu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Bolt Eu Vulnerability Disclosure
+  name: Bolt Vulnerability Disclosure
   slug: bolt-eu-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Bolt Eu Trust Center
+  name: Bolt Trust Center
   slug: bolt-eu-trust-center
   summary_line: ISO 27001, PCI DSS, GDPR
 slug: bolt-eu

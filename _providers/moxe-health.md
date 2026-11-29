@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -273,6 +277,31 @@ common:
   title: ''
   type: LLMsTxt
   url: https://developer.moxehealth.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/moxe-health/terms/moxe-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moxe-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moxe-health/privacy/moxe-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moxe-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moxe-health/compliance/moxe-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moxe-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/moxe-health/eligibility/moxe-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/moxe-health-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/moxe-health/data-license/moxe-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/moxe-health-data-license.yml
 created: '2026-07-24'
 description: Moxe Health is a United States healthcare data interoperability company, headquartered in Madison, Wisconsin, that operates the Clinical Data Clearinghouse for secure clinical data exchange between health plans (payers) and health systems (providers). Moxe's API-first platform ingests release-of-information (ROI) requests, searches connected electronic health records (EHRs) to extract the minimum-necessary contextual clinical data for a specified patient and date range, and securely delivers that data to the partner's system. Its Chart Retrieval API supports risk adjustment, quality improvement, claim management, payment integrity, care management, and forecasting use cases. The public developer portal documents a REST (OpenAPI 3.0.1) Chart Retrieval API secured with OAuth2 client-credentials plus an x-api-key header; retrieved charts are returned to a predetermined location via SFTP. Moxe is HIPAA and SOC 2 Type 2 compliant and was named number 1 Best in KLAS for Payer-Provider
   Data Exchange. The documented API is REST/JSON rather than HL7 FHIR, and full access is granted through a partner onboarding agreement.
@@ -290,18 +319,18 @@ modified: '2026-10-06'
 name: Moxe Health
 nav: Providers
 network: true
-overview: 'Moxe Health publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Claims API and Patient API. Tagged areas include Healthcare, United States, Interoperability, Clinical Data, and Payers.
+overview: 'Moxe Health publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Claims API and Patient API. Tagged areas include Healthcare, United States, Interoperability, Clinical Data, and Payers.
 
 
   The Moxe Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Moxe Health''s developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, engineering blog, support, and 35 more developer resources.'
+  Moxe Health''s developer surface includes authentication, documentation, getting-started guide, API reference, signup flow, engineering blog, support, and 40 more developer resources.'
 plans:
 - name: Moxe Health Plans Pricing
   plan_count: 0
   slug: moxe-health-plans-pricing
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Moxe Health Rate Limits
@@ -326,22 +355,39 @@ scopes:
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 51.5
+  composite: 54.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.1
+      facet: regulatory
+      mean: 12.1
+      score: 46.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.19
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 31.8
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -349,7 +395,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.2
+  previous_composite: 54.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -372,9 +418,9 @@ score:
     regime: Health
     regime_id: health
     score: 46.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

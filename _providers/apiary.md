@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API Blueprint is a high-level API design language created by Apiary for designing and documenting web APIs. It uses a Markdown-based syntax that is human-readable and machine-parseable, enabling teams
@@ -230,6 +234,21 @@ common:
   title: ''
   type: BlogRSS
   url: https://blog.apiary.io/feed.xml
+- group: commercial
+  href: https://artifacts.apis.io/apiary/terms/apiary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiary/eligibility/apiary-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiary-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiary/data-license/apiary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiary-data-license.yml
 created: '2026-03-25'
 description: Apiary is an API design and documentation platform, now part of Oracle Cloud Infrastructure. With 486,000+ users and 591,000+ APIs managed, it uses API Blueprint and Swagger/OpenAPI specifications to produce interactive API documentation, mock servers, automated testing, and collaborative API design workflows. Apiary enables teams to design APIs before writing code, generate documentation automatically, and validate implementations against specifications.
 features:
@@ -282,13 +301,13 @@ modified: '2026-09-02'
 name: Apiary
 nav: Providers
 network: true
-overview: 'Apiary publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including API List API, Authentication API, Blueprint API, and 2 more. Tagged areas include API Blueprint, API Design, API Testing, Collaboration, and Design-First.
+overview: 'Apiary publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including API List API, Authentication API, Blueprint API, and 2 more. Tagged areas include API Blueprint, API Design, API Testing, Collaboration, and Design-First.
 
 
   The Apiary catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Apiary''s developer surface includes authentication, CLI, changelog, sandbox, documentation, engineering blog, pricing, and 28 more developer resources.'
+  Apiary''s developer surface includes authentication, CLI, changelog, sandbox, documentation, engineering blog, pricing, and 31 more developer resources.'
 plans:
 - name: Apiary Plans Pricing
   plan_count: 3
@@ -313,9 +332,31 @@ rules:
   slug: apiary-rules
 score:
   band: developing
-  composite: 44.0
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: -2.09
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.63
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 65.5
     catalog_earned_first_party: 20.0
     catalog_gap: 49.5
@@ -323,16 +364,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 19.8
+    contract_quality: 22.2
     developer_ergonomics: 67.3
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 44.0
+  previous_composite: 43.6
   provenance:
     conformance: derived
     contracts:
@@ -347,9 +388,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.4
-  scored_at: '2026-11-06'
+  score: 47.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Sesame Hr Agentic Access
+  name: Sesame HR Agentic Access
   operation_count: 33
   slug: sesame-hr-agentic-access
   summary_line: 33 operations · 18 acting
@@ -55,36 +59,146 @@ apis:
   baseurl_source: declared
   description: Vacation and absence calendars, day-off requests, holidays, and leave.
   name: Sesame HR Absences and Leave API
+  phrasing_intents:
+  - id: listVacationDayOffRequests
+    intent: List vacation day-off requests
+    question: Which vacation day-off requests are pending for an employee?
+  - id: createVacationDayOffRequest
+    intent: Request a vacation day-off
+    question: How do I request a vacation day-off for an employee?
+  - id: acceptVacationDayOffRequest
+    intent: Approve a vacation day-off request
+    question: How do I approve a pending vacation day-off request?
+  - id: rejectVacationDayOffRequest
+    intent: Reject a vacation day-off request
+    question: How do I reject a vacation day-off request?
+  - id: listHolidays
+    intent: List company holidays
+    question: What holidays are defined across the company's calendars?
+  phrasing_ops: 5
   slug: sesame-hr-absences-and-leave-api
 - baseURL: https://api-eu1.sesametime.com/core/v3
   baseurl_source: declared
   description: Departments, offices, and the organization chart.
   name: Sesame HR Departments and Org API
+  phrasing_intents:
+  - id: listDepartments
+    intent: List company departments
+    question: Which departments exist in our company?
+  - id: createDepartment
+    intent: Create a department
+    question: How do I create a new department?
+  - id: updateDepartment
+    intent: Rename a department
+    question: How do I rename an existing department?
+  - id: deleteDepartment
+    intent: Delete a department
+    question: How do I remove a department?
+  - id: listEmployeeDepartments
+    intent: List an employee's department assignments
+    question: Which departments is a given employee assigned to?
+  - id: assignEmployeeDepartment
+    intent: Assign an employee to a department
+    question: How do I put an employee in a department?
+  - id: listOffices
+    intent: List company offices
+    question: Which offices or work centers does the company have?
+  - id: createOffice
+    intent: Create an office
+    question: How do I add a new office?
+  phrasing_ops: 9
   slug: sesame-hr-departments-and-org-api
 - baseURL: https://api-eu1.sesametime.com/core/v3
   baseurl_source: declared
   description: Employee records and their manager relationships.
   name: Sesame HR Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Who are the employees in our company?
+  - id: createEmployee
+    intent: Add an employee
+    question: How do I add a new employee to the company?
+  - id: getEmployee
+    intent: Get an employee
+    question: What are the details of a specific employee?
+  - id: updateEmployee
+    intent: Update an employee
+    question: How do I change an employee's phone number?
+  - id: deleteEmployee
+    intent: Delete an employee
+    question: How do I remove an employee from the company?
+  - id: listEmployeeManagers
+    intent: List an employee's managers
+    question: Who are the managers assigned to an employee?
+  - id: assignEmployeeManager
+    intent: Assign a manager to an employee
+    question: How do I assign a manager to an employee?
+  phrasing_ops: 7
   slug: sesame-hr-employees-api
 - baseURL: https://api-eu1.sesametime.com/core/v3
   baseurl_source: declared
   description: Token and account metadata.
   name: Sesame HR Meta API
+  phrasing_intents:
+  - id: getTokenInfo
+    intent: Check my API token and company
+    question: Is my Sesame HR API token still valid?
+  phrasing_ops: 1
   slug: sesame-hr-meta-api
 - baseURL: https://api-eu1.sesametime.com/core/v3
   baseurl_source: declared
   description: Planners, shifts, and schedule templates.
   name: Sesame HR Scheduling API
+  phrasing_intents:
+  - id: listPlanners
+    intent: List scheduling planners
+    question: Who are the company's scheduling planners?
+  - id: assignPlannerShifts
+    intent: Assign shifts to employees
+    question: How do I assign shifts to employees within a planner?
+  - id: listShifts
+    intent: List shift definitions
+    question: What shift definitions exist in the company?
+  - id: createShift
+    intent: Create a shift definition
+    question: How do I create a new shift definition?
+  - id: listScheduleTemplates
+    intent: List schedule templates
+    question: Which reusable schedule templates are available?
+  phrasing_ops: 5
   slug: sesame-hr-scheduling-api
 - baseURL: https://api-eu1.sesametime.com/core/v3
   baseurl_source: declared
   description: Clock in / out, work entries, and worked-hours analytics.
   name: Sesame HR Time Tracking API
+  phrasing_intents:
+  - id: clockIn
+    intent: Clock an employee in
+    question: How do I record an employee's check-in?
+  - id: clockOut
+    intent: Clock an employee out
+    question: How do I record an employee's check-out?
+  - id: listWorkEntries
+    intent: List an employee's time-clock records
+    question: What did an employee clock in and out for on a given day?
+  - id: createWorkEntry
+    intent: Add a manual time-clock record
+    question: How do I add a corrected check-in and check-out for an employee?
+  - id: listWorkedHours
+    intent: Get worked hours totals per employee
+    question: How many hours has each employee worked this month?
+  phrasing_ops: 5
   slug: sesame-hr-time-tracking-api
 - baseURL: https://api-eu1.sesametime.com/core/v3
   baseurl_source: declared
   description: Webhook subscription management.
   name: Sesame HR Webhooks API
+  phrasing_intents:
+  - id: manageWebhooks
+    intent: Subscribe to Sesame HR events
+    question: How do I get notified when employees clock in or out?
+  phrasing_ops: 1
   slug: sesame-hr-webhooks-api
 artifact_total: 22
 collections:
@@ -164,7 +278,7 @@ description: Sesame HR is an all-in-one HR and time-tracking platform used by sm
 finops:
 - has_sources: true
   method: generated
-  name: Sesame Hr Finops
+  name: Sesame HR Finops
   primary_unit: ''
   service_category: Human Resources and Workforce Management
   slug: sesame-hr-finops
@@ -179,7 +293,7 @@ modified: '2026-10-06'
 name: Sesame HR
 nav: Providers
 network: true
-overview: 'Sesame HR publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absences and Leave API, Departments and Org API, Employees API, and 4 more. Tagged areas include Human Resources, HRIS, Time Tracking, Workforce Management, and Employee Management.
+overview: 'Sesame HR publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Absences and Leave API, Departments and Org API, Employees API, and 4 more. Tagged areas include Human Resources, HRIS, Time Tracking, Workforce Management, and Employee Management.
 
 
   The Sesame HR catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -187,13 +301,13 @@ overview: 'Sesame HR publishes 7 API contracts indexed on the [APIs.io](https://
 
   Sesame HR''s developer surface includes engineering blog, authentication, documentation, and 7 more developer resources.'
 plans:
-- name: Sesame Hr Plans Pricing
+- name: Sesame HR Plans Pricing
   plan_count: 4
   slug: sesame-hr-plans-pricing
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: Sesame Hr Rate Limits
+  name: Sesame HR Rate Limits
   slug: sesame-hr-rate-limits
 rules:
 - authorship: generated
@@ -210,9 +324,26 @@ rules:
   slug: sesame-hr-rules
 score:
   band: thin
-  composite: 27.8
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.32
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -220,13 +351,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 53.3
+    contract_quality: 58.0
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 27.8
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -241,8 +372,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -250,7 +381,7 @@ score:
 screenshot: https://apis.io/screenshots/sesame-hr/sesame-hr-2026-09-02T155017.png
 security:
 - kind: authentication
-  name: Sesame Hr Authentication
+  name: Sesame HR Authentication
   slug: sesame-hr-authentication
   summary_line: http · 1 scheme
 slug: sesame-hr

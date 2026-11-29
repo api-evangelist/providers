@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -35,22 +38,24 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'CAVATICA is a pediatric-research data analysis platform Seven Bridges operates with the Children''s Hospital of Philadelphia and the NIH Common Fund. It exposes the same v2 REST API surface on its own '
   name: Seven Bridges CAVATICA API
   slug: seven-bridges-cavatica-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Action API from Seven Bridges — 3 operation(s) for action.
   name: Seven Bridges Action API
   slug: seven-bridges-action-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
+  conformant_ops: 0
   description: The API Settings API from Seven Bridges — 1 operation(s) for api settings.
   name: Seven Bridges API Settings API
   slug: seven-bridges-api-settings-api
@@ -59,28 +64,28 @@ apis:
   description: The Apps API from Seven Bridges — 8 operation(s) for apps.
   name: Seven Bridges Apps API
   slug: seven-bridges-apps-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Billing API from Seven Bridges — 8 operation(s) for billing.
   name: Seven Bridges Billing API
   slug: seven-bridges-billing-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Bulk API from Seven Bridges — 1 operation(s) for bulk.
   name: Seven Bridges Bulk API
   slug: seven-bridges-bulk-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Files API from Seven Bridges — 10 operation(s) for files.
   name: Seven Bridges Files API
   slug: seven-bridges-files-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: 'The Https: API from Seven Bridges — 1 operation(s) for https:.'
   name: 'Seven Bridges Https: API'
   slug: seven-bridges-https-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Projects API from Seven Bridges — 9 operation(s) for projects.
   name: Seven Bridges Projects API
   slug: seven-bridges-projects-api
@@ -96,21 +101,22 @@ apis:
   slug: seven-bridges-search-api
 - baseURL: https://api.sbgenomics.com/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Seven Bridges Platform API from Seven Bridges — 1 operation(s) for seven bridges platform.
   name: Seven Bridges Seven Bridges Platform API
   slug: seven-bridges-seven-bridges-platform-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Storage API from Seven Bridges — 14 operation(s) for storage.
   name: Seven Bridges Storage API
   slug: seven-bridges-storage-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Tasks API from Seven Bridges — 8 operation(s) for tasks.
   name: Seven Bridges Tasks API
   slug: seven-bridges-tasks-api
-- baseURL: https://api.sbgenomics.com/v2
-  baseurl_source: declared
+- baseURL: https://cgc-api.sbgenomics.com/v2
+  baseurl_source: contract
   description: The Upload API from Seven Bridges — 8 operation(s) for upload.
   name: Seven Bridges Upload API
   slug: seven-bridges-upload-api
@@ -260,6 +266,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/seven-bridges-platform-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/seven-bridges/terms/seven-bridges-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/seven-bridges-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/seven-bridges/privacy/seven-bridges-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seven-bridges-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seven-bridges/compliance/seven-bridges-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seven-bridges-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/seven-bridges/eligibility/seven-bridges-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/seven-bridges-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/seven-bridges/ai-preferences/seven-bridges-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/seven-bridges-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/seven-bridges/data-license/seven-bridges-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/seven-bridges-data-license.yml
 created: '2026-08-27'
 description: Seven Bridges (a Velsera company) is a biomedical data analysis company whose cloud platform lets research organizations store, organize and analyze genomic and multi-omic data at scale. The Seven Bridges Platform exposes a public REST API at api.sbgenomics.com/v2 (AWS US) and eu-api.sbgenomics.com/v2 (AWS EU) covering projects, members and permissions, files and folders, file metadata and tags, multipart uploads, cloud storage volumes with import/export jobs, CWL and Nextflow apps and their revisions, task creation/execution/batching, billing groups, invoices and cost breakdowns, plus rate limit and advanced file search. The same API powers two NIH/NCI-funded deployments Seven Bridges operates - the Cancer Genomics Cloud (cgc-api.sbgenomics.com) and CAVATICA (cavatica-api.sbgenomics.com). Authentication is a per-user X-SBG-Auth-Token header, first-party Python and R client libraries and an `sb` command line interface are published, and the API is documented on a ReadMe developer
   hub that also serves an llms.txt index.
@@ -277,18 +313,18 @@ modified: '2026-08-27'
 name: Seven Bridges
 nav: Providers
 network: true
-overview: 'Seven Bridges publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action API, API Settings API, Apps API, and 14 more. Tagged areas include Genomics, Bioinformatics, Life Sciences, Healthcare, and Cloud Computing.
+overview: 'Seven Bridges publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Action API, API Settings API, Apps API, and 14 more. Tagged areas include Genomics, Bioinformatics, Life Sciences, Healthcare, and Cloud Computing.
 
 
   The Seven Bridges catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Seven Bridges'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 22 more developer resources.'
+  Seven Bridges'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 28 more developer resources.'
 plans:
 - name: Seven Bridges Plans Pricing
   plan_count: 0
   slug: seven-bridges-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Seven Bridges Rate Limits
@@ -308,23 +344,46 @@ rules:
   slug: seven-bridges-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.72
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 47.5
+    contract_quality: 53.7
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 48.7
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     conformance: first-party
     contracts:
@@ -339,9 +398,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

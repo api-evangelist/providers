@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Iisc Agentic Access
+  name: Indian Institute of Science Bangalore Agentic Access
   operation_count: 8
   slug: iisc-agentic-access
   summary_line: 8 operations
@@ -182,18 +186,18 @@ description: 'The Indian Institute of Science (IISc) Bangalore, founded 1909, is
   every path since roughly May 2026, and ePrints@IISc sits behind an Azure WAF that 403s every automated client including the Internet Archive. IISc is registered in ROR (04dese585) and the Crossref Open Funder Registry (100007780) but is not a DataCite or Crossref member. Its public code lives in departmental GitHub organisations (val-iisc, csl-iisc, cni-iisc), not in a central institutional org — github.com/IISc exists but holds zero public repositories.'
 examples:
 - key_count: 5
-  name: Iisc Listcollections Example
+  name: Indian Institute of Science Bangalore Listcollections Example
   slug: iisc-listCollections-example
 - key_count: 5
-  name: Iisc Listcommunities Example
+  name: Indian Institute of Science Bangalore Listcommunities Example
   slug: iisc-listCommunities-example
 - key_count: 5
-  name: Iisc Listitems Example
+  name: Indian Institute of Science Bangalore Listitems Example
   slug: iisc-listItems-example
 finops:
 - has_sources: true
   method: generated
-  name: Iisc Finops
+  name: Indian Institute of Science Bangalore Finops
   primary_unit: ''
   service_category: Education
   slug: iisc-finops
@@ -213,10 +217,10 @@ json_schemas:
   property_count: 11
   slug: iisc-item
 json_structures:
-- name: Iisc Community Structure
+- name: Indian Institute of Science Bangalore Community Structure
   property_count: 10
   slug: iisc-community-structure
-- name: Iisc Item Structure
+- name: Indian Institute of Science Bangalore Item Structure
   property_count: 10
   slug: iisc-item-structure
 jsonld:
@@ -229,7 +233,7 @@ modified: '2026-09-01'
 name: Indian Institute of Science Bangalore
 nav: Providers
 network: true
-overview: 'Indian Institute of Science Bangalore publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including ETD@IISc DSpace 6 REST API, and 6 more. Tagged areas include Education, Higher Education, University, India, and Institute of Eminence.
+overview: 'Indian Institute of Science Bangalore publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including ETD@IISc DSpace 6 REST API, and 6 more. Tagged areas include Education, Higher Education, University, India, and Institute of Eminence.
 
 
   The Indian Institute of Science Bangalore catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -237,13 +241,13 @@ overview: 'Indian Institute of Science Bangalore publishes 7 API contracts index
 
   Indian Institute of Science Bangalore''s developer surface includes API reference, documentation, and 19 more developer resources.'
 plans:
-- name: Iisc Plans Pricing
+- name: Indian Institute of Science Bangalore Plans Pricing
   plan_count: 2
   slug: iisc-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Iisc Rate Limits
+  name: Indian Institute of Science Bangalore Rate Limits
   slug: iisc-rate-limits
 rules:
 - authorship: generated
@@ -271,6 +275,17 @@ rules:
 score:
   band: thin
   composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 30.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.8
   coverage:
     artifact_dirs: 20
     catalog_earned: 52.3
@@ -278,14 +293,14 @@ score:
     catalog_gap: 62.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 28.0
-    contract_quality: 56.2
+    contract_quality: 61.0
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +308,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 28.6
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -307,9 +322,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -318,7 +333,7 @@ score:
 screenshot: https://apis.io/screenshots/iisc/iisc-2026-06-20T183226.png
 security:
 - kind: domain-security
-  name: Iisc Domain Security
+  name: Indian Institute of Science Bangalore Domain Security
   slug: iisc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: iisc

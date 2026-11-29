@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The API surface behind the Klarys tenant application at klarys.app. Klarys markets API and EDI integration with customer ERP, accounting and product-reference systems, and the application serves an an
@@ -173,6 +177,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/klarys-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/klarys/terms/klarys-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klarys-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/klarys/eligibility/klarys-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/klarys-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/klarys/data-license/klarys-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klarys-data-license.yml
 coverage:
   checked: '2026-08-17'
   detail: Klarys runs a Django REST Framework API with a live OpenAPI schema endpoint, but https://klarys.app/api/schema/?format=json answers HTTP 401 {"code":1003,"error":"User is unauthenticated"} with Content-Type application/vnd.oai.openapi+json — the spec is real and served only to an authenticated tenant, and there is no developer portal, API reference or pricing page anywhere on www.klarys.io (all 134 sitemap URLs walked).
@@ -199,12 +218,12 @@ network: true
 overview: 'Klarys is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, eProcurement, Procurement, and Supply Chain.
 
 
-  Klarys'' developer surface includes support, engineering blog, legal docs, YouTube channel, authentication, and 23 more developer resources.'
+  Klarys'' developer surface includes support, engineering blog, legal docs, YouTube channel, authentication, and 26 more developer resources.'
 plans:
 - name: Klarys Plans Pricing
   plan_count: 0
   slug: klarys-plans-pricing
-random_paper: 14
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Klarys Rate Limits
@@ -216,9 +235,20 @@ scopes:
   summary_line: 6 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 23.5
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.19
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -226,12 +256,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 67.0
-    operational_transparency: 18.4
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -240,7 +270,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 23.5
+  previous_composite: 25.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -249,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

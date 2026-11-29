@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/chipagents-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/chipagents/privacy/chipagents-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chipagents-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/chipagents/compliance/chipagents-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/chipagents-compliance.yml
 created: '2026-07-17'
 description: ChipAgents is the Agentic AI Chip Design Environment, helping semiconductor engineers iterate on chip design and verification up to 10x faster by collaborating with AI agents inside their favorite code editor. The platform spans design and verification workflows, coverage analysis, and Root Cause Analysis (RCA), surfaced through a project dashboard and the ChipAgents CLI, and is powered by the company's first model, Renoir. ChipAgents is delivered as a managed, authenticated web application (agent.chipagents.ai) rather than a public API; the company holds a SOC 2 Type II attestation and is backed by Micron, Samsung, MediaTek, and Bessemer Venture Partners, with a team drawn from Cadence, Synopsys, and Mentor Graphics.
 image: https://chipagents.ai/images/opengraph-image.webp
@@ -85,13 +99,24 @@ network: true
 overview: 'ChipAgents is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Semiconductors, Chip Design, and EDA.
 
 
-  ChipAgents'' developer surface includes engineering blog and 7 more developer resources.'
-random_paper: 6
+  ChipAgents'' developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 14.5
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 15.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.2
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,13 +124,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.5
+  previous_composite: 15.2
   provenance:
     conformance: first-party
   regulatory:
@@ -113,9 +138,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -124,11 +149,11 @@ score:
 screenshot: https://apis.io/screenshots/chipagents/chipagents-2026-07-25T205240.png
 security:
 - kind: domain-security
-  name: Chipagents Domain Security
+  name: ChipAgents Domain Security
   slug: chipagents-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Chipagents Trust Center
+  name: ChipAgents Trust Center
   slug: chipagents-trust-center
   summary_line: SOC 2 Type II
 slug: chipagents

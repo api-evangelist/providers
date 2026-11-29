@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Programmatic access to Bloomberg''s secure IB messaging network for sending and receiving messages within the Bloomberg Terminal ecosystem. Supports integration with trading and compliance systems for '
@@ -46,8 +50,42 @@ apis:
 - description: Bloomberg's enterprise communication platform extending the Bloomberg messaging network to broader enterprise connectivity, enabling compliant communication with financial counterparties outside the B
   name: Bloomberg B-Chat
   slug: bloomberg-bchat
-artifact_total: 16
+artifact_total: 17
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/well-known/bloomberg-instant-messaging-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-instant-messaging-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/well-known/bloomberg-instant-messaging-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-instant-messaging-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/well-known/bloomberg-instant-messaging-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-instant-messaging-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/hosts/bloomberg-instant-messaging-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-instant-messaging-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/vendors/bloomberg-instant-messaging-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-instant-messaging-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/security/bloomberg-instant-messaging-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-instant-messaging-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-instant-messaging/plans/bloomberg-instant-messaging-plans-pricing.yml
   title: ''
@@ -96,6 +134,26 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/terms/bloomberg-instant-messaging-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-instant-messaging-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/eligibility/bloomberg-instant-messaging-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-instant-messaging-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/ai-preferences/bloomberg-instant-messaging-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-instant-messaging-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-instant-messaging/data-license/bloomberg-instant-messaging-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-instant-messaging-data-license.yml
 created: '2024-01-01'
 description: Bloomberg Instant Messaging (IB) is a secure, compliant messaging platform embedded in the Bloomberg Terminal and accessible via Bloomberg Anywhere. It enables real-time communication between financial professionals globally, with message archiving, compliance monitoring, and integration capabilities. Bloomberg also provides B-Chat for broader enterprise messaging connectivity.
 features:
@@ -128,43 +186,55 @@ network: true
 overview: 'Bloomberg Instant Messaging is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Messaging, Instant Messaging, Compliance, Financial Communication, and Bloomberg IB.
 
 
-  Bloomberg Instant Messaging''s developer surface includes developer portal, documentation, support, and 8 more developer resources.'
+  Bloomberg Instant Messaging''s developer surface includes developer portal, documentation, support, and 19 more developer resources.'
 plans:
 - name: Bloomberg Instant Messaging Plans Pricing
   plan_count: 3
   slug: bloomberg-instant-messaging-plans-pricing
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Bloomberg Instant Messaging Rate Limits
   slug: bloomberg-instant-messaging-rate-limits
 score:
   band: emerging
-  composite: 17.1
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 20.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.08
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 14
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 17.1
+    discoverability: 67.9
+    operational_transparency: 16.7
+  previous_composite: 20.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,6 +246,10 @@ security:
   name: Bloomberg Instant Messaging Domain Security
   slug: bloomberg-instant-messaging-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Instant Messaging Vulnerability Disclosure
+  slug: bloomberg-instant-messaging-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-instant-messaging
 tags:
 - Messaging

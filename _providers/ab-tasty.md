@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Ab Tasty Agentic Access
+  name: AB Tasty Agentic Access
   operation_count: 4
   slug: ab-tasty-agentic-access
   summary_line: 4 operations · 4 acting
@@ -58,16 +62,34 @@ apis:
   baseurl_source: spec
   description: The Activate API from AB Tasty — 1 operation(s) for activate.
   name: AB Tasty Activate API
+  phrasing_intents:
+  - id: postActivate
+    intent: Assign a visitor to a variation
+    question: How do I manually activate a campaign variation for a visitor?
+  phrasing_ops: 1
   slug: ab-tasty-activate-api
 - baseURL: https://decision.flagship.io/v2
   baseurl_source: spec
   description: Campaign assignment operations
   name: AB Tasty Campaigns API
+  phrasing_intents:
+  - id: postEnvironmentidCampaigns
+    intent: Get campaign decisions for a visitor
+    question: Which experiments and personalizations should this visitor see?
+  - id: postEnvironmentidCampaignsCampaignid
+    intent: Get one campaign assignment for a visitor
+    question: What variation did a specific visitor get in one campaign?
+  phrasing_ops: 2
   slug: ab-tasty-campaigns-api
 - baseURL: https://decision.flagship.io/v2
   baseurl_source: spec
   description: The Environments API from AB Tasty — 3 operation(s) for environments.
   name: AB Tasty Environments API
+  phrasing_intents:
+  - id: postEnvironmentidFlags
+    intent: Get flag values for a visitor
+    question: How do I get the flag values a visitor qualifies for in a given environment?
+  phrasing_ops: 1
   slug: ab-tasty-environments-api
 artifact_total: 88
 collections:
@@ -274,7 +296,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Ab Tasty Finops
+  name: AB Tasty Finops
   primary_unit: ''
   service_category: ''
   slug: ab-tasty-finops
@@ -391,7 +413,7 @@ modified: '2026-05-19'
 name: AB Tasty
 nav: Providers
 network: true
-overview: 'AB Tasty publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activate API, Campaigns API, Environments API, and 2 more. Tagged areas include Aggregation, Experimentation, Feature Flags, Personalization, and A/B Testing.
+overview: 'AB Tasty publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Activate API, Campaigns API, Environments API, and 2 more. Tagged areas include Aggregation, Experimentation, Feature Flags, Personalization, and A/B Testing.
 
 
   The AB Tasty catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -399,13 +421,13 @@ overview: 'AB Tasty publishes 5 API contracts indexed on the [APIs.io](https://a
 
   AB Tasty''s developer surface includes pricing, authentication, developer portal, documentation, support, legal docs, CLI, and 18 more developer resources.'
 plans:
-- name: Ab Tasty Plans Pricing
+- name: AB Tasty Plans Pricing
   plan_count: 3
   slug: ab-tasty-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 1
-  name: Ab Tasty Rate Limits
+  name: AB Tasty Rate Limits
   slug: ab-tasty-rate-limits
 rules:
 - authorship: generated
@@ -433,23 +455,40 @@ rules:
   slug: ab-tasty-spectral-rules
 score:
   band: developing
-  composite: 41.2
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.07
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 75.0
     catalog_earned_first_party: 12.0
     catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 31.6
+    contract_quality: 35.0
     developer_ergonomics: 63.1
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 42.2
+    operational_transparency: 9.5
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     contracts:
@@ -462,9 +501,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -472,11 +511,11 @@ score:
 screenshot: https://apis.io/screenshots/ab-tasty/ab-tasty-2026-06-20T163043.png
 security:
 - kind: authentication
-  name: Ab Tasty Authentication
+  name: AB Tasty Authentication
   slug: ab-tasty-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ab Tasty Domain Security
+  name: AB Tasty Domain Security
   slug: ab-tasty-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ab-tasty

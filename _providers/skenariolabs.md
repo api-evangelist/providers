@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/skenariolabs-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/skenariolabs/terms/skenariolabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/skenariolabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/skenariolabs/privacy/skenariolabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skenariolabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skenariolabs/eligibility/skenariolabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/skenariolabs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/skenariolabs/data-license/skenariolabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/skenariolabs-data-license.yml
 created: '2026-07-17'
 description: SkenarioLabs is a Helsinki-based real estate finance data intelligence company (founded 2015) that turns fragmented building data into auditable, asset-level intelligence for European banks and financial institutions. From a single address it reconstructs complete building profiles covering automated valuation, climate and transition risk, energy performance, technical condition, and renovation potential — aligned with CRREM, EU Taxonomy, ECB, EBA, CRR3, MEPS, and SFDR frameworks. It serves 200+ institutional clients monitoring over 60 billion euros of collateral and scores more than one million assets monthly. SkenarioLabs delivers its intelligence ad hoc into loan origination, portfolio audit, and continuous risk-monitoring workflows rather than through a public self-serve developer API.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/skenariolabs.png
@@ -94,13 +118,24 @@ network: true
 overview: 'SkenarioLabs is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, PropTech, Property Valuation, and Climate Risk.
 
 
-  SkenarioLabs'' developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 6
+  SkenarioLabs'' developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 11.3
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.12
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,7 +143,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -122,7 +157,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 11.3
+  previous_composite: 12.1
   provenance:
     mcp: first-party
   regulatory:
@@ -130,9 +165,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -141,7 +176,7 @@ score:
 screenshot: https://apis.io/screenshots/skenariolabs/skenariolabs-2026-09-02T155711.png
 security:
 - kind: domain-security
-  name: Skenariolabs Domain Security
+  name: SkenarioLabs Domain Security
   slug: skenariolabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: skenariolabs

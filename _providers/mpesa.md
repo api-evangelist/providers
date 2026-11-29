@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.2
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Mpesa Agentic Access
+  name: M-Pesa (Safaricom Daraja) Agentic Access
   operation_count: 14
   slug: mpesa-agentic-access
   summary_line: 14 operations · 10 acting
@@ -56,56 +60,120 @@ apis:
   baseurl_source: declared
   description: The Account Balance API from M-Pesa (Safaricom Daraja) — 1 operation(s) for account balance.
   name: M-Pesa (Safaricom Daraja) Account Balance API
+  phrasing_intents:
+  - id: accountBalance
+    intent: Check a business shortcode's balance
+    question: How much money is in my M-Pesa business shortcode?
+  phrasing_ops: 1
   slug: mpesa-account-balance-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The Authorization API from M-Pesa (Safaricom Daraja) — 1 operation(s) for authorization.
   name: M-Pesa (Safaricom Daraja) Authorization API
+  phrasing_intents:
+  - id: generateAccessToken
+    intent: Get an OAuth access token
+    question: How do I get a short-lived access token to call the M-Pesa Daraja API?
+  phrasing_ops: 1
   slug: mpesa-authorization-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The B2C API from M-Pesa (Safaricom Daraja) — 1 operation(s) for b2c.
   name: M-Pesa (Safaricom Daraja) B2C API
+  phrasing_intents:
+  - id: b2cPaymentRequest
+    intent: Pay a customer from a business shortcode
+    question: How do I pay a customer from my business shortcode?
+  phrasing_ops: 1
   slug: mpesa-b2c-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The C2B API from M-Pesa (Safaricom Daraja) — 2 operation(s) for c2b.
   name: M-Pesa (Safaricom Daraja) C2B API
+  phrasing_intents:
+  - id: c2bRegisterURL
+    intent: Register C2B callback URLs
+    question: How do I tell M-Pesa where to send my C2B payment confirmations?
+  - id: c2bSimulate
+    intent: Simulate an inbound C2B payment
+    question: Can I test a C2B payment in the sandbox?
+  phrasing_ops: 2
   slug: mpesa-c2b-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The Dynamic QR API from M-Pesa (Safaricom Daraja) — 1 operation(s) for dynamic qr.
   name: M-Pesa (Safaricom Daraja) Dynamic QR API
+  phrasing_intents:
+  - id: dynamicQR
+    intent: Generate a dynamic M-Pesa QR code
+    question: How do I generate a QR code for a customer to pay a specific amount?
+  phrasing_ops: 1
   slug: mpesa-dynamic-qr-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The M-Pesa Express API from M-Pesa (Safaricom Daraja) — 2 operation(s) for m-pesa express.
   name: M-Pesa (Safaricom Daraja) M-Pesa Express API
+  phrasing_intents:
+  - id: stkPush
+    intent: Prompt a customer to pay by STK Push
+    question: How do I prompt a customer's phone to pay a merchant?
+  - id: stkPushQuery
+    intent: Check an STK Push payment prompt
+    question: Has the customer paid for an STK Push prompt?
+  phrasing_ops: 2
   slug: mpesa-m-pesa-express-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The Reversal API from M-Pesa (Safaricom Daraja) — 1 operation(s) for reversal.
   name: M-Pesa (Safaricom Daraja) Reversal API
+  phrasing_intents:
+  - id: reversal
+    intent: Reverse a failed M-Pesa transaction
+    question: Can I reverse a transaction that was charged to the wrong account?
+  phrasing_ops: 1
   slug: mpesa-reversal-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The Standing Order API from M-Pesa (Safaricom Daraja) — 1 operation(s) for standing order.
   name: M-Pesa (Safaricom Daraja) Standing Order API
+  phrasing_intents:
+  - id: createStandingOrder
+    intent: Create an external standing order
+    question: How do I set up a recurring payment from a customer's M-Pesa account?
+  phrasing_ops: 1
   slug: mpesa-standing-order-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The Tax Remittance API from M-Pesa (Safaricom Daraja) — 1 operation(s) for tax remittance.
   name: M-Pesa (Safaricom Daraja) Tax Remittance API
+  phrasing_intents:
+  - id: taxRemittance
+    intent: Remit taxes to the Kenya Revenue Authority
+    question: How do I pay my company's taxes to KRA through M-Pesa?
+  phrasing_ops: 1
   slug: mpesa-tax-remittance-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The Transaction Status API from M-Pesa (Safaricom Daraja) — 1 operation(s) for transaction status.
   name: M-Pesa (Safaricom Daraja) Transaction Status API
+  phrasing_intents:
+  - id: transactionStatus
+    intent: Check the status of an M-Pesa transaction
+    question: Has my M-Pesa transaction been completed yet?
+  phrasing_ops: 1
   slug: mpesa-transaction-status-api
 - baseURL: https://api.safaricom.co.ke
   baseurl_source: declared
   description: The B2B API from M-Pesa (Safaricom Daraja) — 2 operation(s) for b2b.
   name: M-Pesa (Safaricom Daraja) B2B API
+  phrasing_intents:
+  - id: b2bPaymentRequest
+    intent: Pay a business short code from another short code
+    question: How do I pay a business short code from my own short code?
+  - id: b2bExpressCheckout
+    intent: Push a B2B Express Checkout USSD prompt to a till
+    question: How do I prompt a till operator to pay a business short code?
+  phrasing_ops: 2
   slug: mpesa-b2-b-api
 artifact_total: 47
 asyncapis:
@@ -359,12 +427,22 @@ common:
   title: ''
   type: Postman
   url: collections/mpesa.postman_collection.json
+- group: other
+  href: https://artifacts.apis.io/mpesa/privacy/mpesa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mpesa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mpesa/eligibility/mpesa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mpesa-eligibility.yml
 created: '2026-07-17'
 description: M-Pesa is Safaricom's mobile-money platform for Kenya, exposed to developers through the Daraja API. The Daraja REST APIs let businesses collect payments (M-Pesa Express / STK Push, C2B), disburse funds (B2C, B2B), query transactions and balances, reverse payments, generate dynamic QR codes, and run standing orders — authorized with OAuth bearer tokens minted from Basic credentials, priced in Kenyan Shillings (KES).
 finops:
 - has_sources: true
   method: generated
-  name: Mpesa Finops
+  name: M-Pesa (Safaricom Daraja) Finops
   primary_unit: ''
   service_category: Payments and Financial Services
   slug: mpesa-finops
@@ -375,21 +453,21 @@ modified: '2026-07-17'
 name: M-Pesa (Safaricom Daraja)
 nav: Providers
 network: true
-overview: 'M-Pesa (Safaricom Daraja) publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Balance API, Authorization API, B2C API, and 8 more. Tagged areas include Mobile Money, Payments, Fintech, Kenya, and Africa.
+overview: 'M-Pesa (Safaricom Daraja) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account Balance API, Authorization API, B2C API, and 8 more. Tagged areas include Mobile Money, Payments, Fintech, Kenya, and Africa.
 
 
   The M-Pesa (Safaricom Daraja) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  M-Pesa (Safaricom Daraja)''s developer surface includes authentication, documentation, sandbox, API reference, getting-started guide, support, signup flow, and 31 more developer resources.'
+  M-Pesa (Safaricom Daraja)''s developer surface includes authentication, documentation, sandbox, API reference, getting-started guide, support, signup flow, and 33 more developer resources.'
 plans:
-- name: Mpesa Plans Pricing
+- name: M-Pesa (Safaricom Daraja) Plans Pricing
   plan_count: 3
   slug: mpesa-plans-pricing
-random_paper: 6
+random_paper: 14
 rate_limits:
 - limit_count: 3
-  name: Mpesa Rate Limits
+  name: M-Pesa (Safaricom Daraja) Rate Limits
   slug: mpesa-rate-limits
 rules:
 - authorship: generated
@@ -406,9 +484,26 @@ rules:
   slug: mpesa-rules
 score:
   band: developing
-  composite: 49.0
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.97
+      facet: regulatory
+      mean: 19.5
+      score: 39.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.11
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -416,12 +511,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 51.9
+    contract_quality: 52.2
     developer_ergonomics: 48.2
     discoverability: 66.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -429,7 +524,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 49.0
+  previous_composite: 48.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -446,8 +541,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -455,19 +550,19 @@ score:
 screenshot: https://apis.io/screenshots/mpesa/mpesa-2026-08-07T184414.png
 security:
 - kind: authentication
-  name: Mpesa Authentication
+  name: M-Pesa (Safaricom Daraja) Authentication
   slug: mpesa-authentication
   summary_line: http · 3 schemes
 - kind: domain-security
-  name: Mpesa Domain Security
+  name: M-Pesa (Safaricom Daraja) Domain Security
   slug: mpesa-domain-security
   summary_line: HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mpesa Vulnerability Disclosure
+  name: M-Pesa (Safaricom Daraja) Vulnerability Disclosure
   slug: mpesa-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Mpesa Trust Center
+  name: M-Pesa (Safaricom Daraja) Trust Center
   slug: mpesa-trust-center
   summary_line: PCI DSS v4, ISO/IEC 27001, ISO/IEC 27701, GDPR-aligned / Kenya Data Protection Act 2019
 skill_count: 4

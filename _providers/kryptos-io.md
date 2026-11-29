@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Kryptos provides a Crypto Tax, Portfolio Tracker & Finance API that connects to over 5,000 integrations across exchanges, wallets, and blockchains.
@@ -48,6 +52,7 @@ apis:
   slug: kryptos-api
 - baseURL: https://api-v2.kryptos.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'kryptos-io api API as documented publicly: 49 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: kryptos-io api API
   slug: api-api
@@ -58,6 +63,7 @@ apis:
   slug: authentication-api
 - baseURL: https://api-v2.kryptos.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'kryptos-io core API as documented publicly: 3 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: kryptos-io core API
   slug: core-api
@@ -213,6 +219,36 @@ common:
   title: ''
   type: APIReference
   url: https://docs.kryptos.io/docs/api/overview
+- group: commercial
+  href: https://artifacts.apis.io/kryptos-io/terms/kryptos-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kryptos-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kryptos-io/privacy/kryptos-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kryptos-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kryptos-io/compliance/kryptos-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kryptos-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kryptos-io/eligibility/kryptos-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kryptos-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kryptos-io/ai-preferences/kryptos-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kryptos-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kryptos-io/data-license/kryptos-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kryptos-io-data-license.yml
 created: '2026-10-30'
 description: Kryptos provides a Crypto Tax, Portfolio Tracker and Finance API that connects to over 5,000 integrations across exchanges, wallets, and blockchains. It enables developers to pull holdings, transactions, DeFi, NFT and tax data through a unified endpoint, serving individuals, enterprises, and developers.
 image: https://cdn.sanity.io/images/69b8yewa/production/be302a2ed72e23acfcedc055c2b46c37ff2d79b8-1200x630.png?auto=format
@@ -287,8 +323,8 @@ overview: 'kryptos-io is listed with 6 APIs on the [APIs.io](https://apis.io/) n
   The kryptos-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  kryptos-io''s developer surface includes authentication, support, signup flow, changelog, getting-started guide, documentation, engineering blog, and 24 more developer resources.'
-random_paper: 1
+  kryptos-io''s developer surface includes authentication, support, signup flow, changelog, getting-started guide, documentation, engineering blog, and 30 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -303,29 +339,46 @@ rules:
     warn: 1
   slug: kryptos-io-rules
 scopes:
-- name: Kryptos Io Scopes
+- name: kryptos-io Scopes
   scope_count: 0
   slug: kryptos-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.62
+      facet: regulatory
+      mean: 15.1
+      score: 39.2
+      weight: 0.15
+    base: 47.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.82
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 55.8
     catalog_earned_first_party: 0.0
     catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 25.5
-    developer_ergonomics: 41.7
-    discoverability: 54.5
-    operational_transparency: 21.1
-  previous_composite: 48.1
+    contract_quality: 28.2
+    developer_ergonomics: 64.3
+    discoverability: 73.2
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.8
   provenance:
     conformance: derived
     contracts:
@@ -339,10 +392,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -350,15 +403,15 @@ score:
 screenshot: https://apis.io/screenshots/kryptos-io/kryptos-io-2026-11-03T134538.png
 security:
 - kind: authentication
-  name: Kryptos Io Authentication
+  name: kryptos-io Authentication
   slug: kryptos-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Kryptos Io Domain Security
+  name: kryptos-io Domain Security
   slug: kryptos-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Kryptos Io Trust Center
+  name: kryptos-io Trust Center
   slug: kryptos-io-trust-center
   summary_line: SOC 2, ISO 27001
 slug: kryptos-io

@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://app.dadan.io
@@ -54,7 +58,7 @@ apis:
 - description: 'Remote MCP server (Streamable HTTP, OAuth 2.1, scopes dadan:full and dadan:read) that lets AI agents search, edit, publish, caption and analyze videos in a Dadan library; tools/list returns 401 until '
   name: Dadan MCP
   slug: dadan-mcp
-artifact_total: 13
+artifact_total: 14
 common:
 - group: commercial
   href: https://artifacts.apis.io/dadan-io/plans/dadan-io-plans-pricing.yml
@@ -260,8 +264,36 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UC93eE9Ruvr5vDQ6lPdsi9XQ
+- group: commercial
+  href: https://artifacts.apis.io/dadan-io/terms/dadan-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dadan-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dadan-io/privacy/dadan-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dadan-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dadan-io/eligibility/dadan-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dadan-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dadan-io/data-license/dadan-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dadan-io-data-license.yml
 created: '2026-11-05'
 description: Dadan (dadan, Inc.) is a video communication platform for recording, editing, hosting and sharing screen and camera videos. It offers interactive videos, engagement analytics, meeting recaps, clipping, caption translation and lead capture, plus desktop apps and business integrations. Dadan MCP connects the platform to AI agents such as Claude and ChatGPT so users can work with their videos and analytics in plain language.
+finops:
+- has_sources: true
+  method: derived
+  name: Dadan Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dadan-io-finops
+  template: false
 image: https://www.dadan.io/wp-content/uploads/dadan-og-3.png
 json_schemas:
 - name: PostApiV1UsedadanRequestrecordingRequest
@@ -287,15 +319,15 @@ overview: 'Dadan is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Dadan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Dadan''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 37 more developer resources.'
+  Dadan''s developer surface includes changelog, authentication, documentation, getting-started guide, support, engineering blog, pricing, and 41 more developer resources.'
 plans:
-- name: Dadan Io Plans Pricing
+- name: Dadan Plans Pricing
   plan_count: 4
   slug: dadan-io-plans-pricing
-random_paper: 21
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Dadan Io Rate Limits
+  name: Dadan Rate Limits
   slug: dadan-io-rate-limits
 rules:
 - authorship: generated
@@ -311,27 +343,40 @@ rules:
     warn: 1
   slug: dadan-io-rules
 scopes:
-- name: Dadan Io Scopes
+- name: Dadan Scopes
   scope_count: 2
   slug: dadan-io-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 48.3
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 47.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.63
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 65.2
+    artifact_dirs: 39
+    catalog_earned: 68.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 49.9
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 63.2
+    access_clarity: 70.2
     contract_governance: 35.6
-    contract_quality: 19.0
+    contract_quality: 21.2
     developer_ergonomics: 49.4
-    discoverability: 65.0
-    operational_transparency: 50.0
+    discoverability: 85.0
+    operational_transparency: 45.2
+  previous_composite: 50.4
   provenance:
     conformance: first-party
     contracts:
@@ -347,23 +392,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dadan Io Authentication
+  name: Dadan Authentication
   slug: dadan-io-authentication
   summary_line: apiKey/oauth2/publicAppId · 3 schemes
 - kind: domain-security
-  name: Dadan Io Domain Security
+  name: Dadan Domain Security
   slug: dadan-io-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Dadan Io Vulnerability Disclosure
+  name: Dadan Vulnerability Disclosure
   slug: dadan-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

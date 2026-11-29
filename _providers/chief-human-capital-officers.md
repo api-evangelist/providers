@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The CHCO Council publishes its charter, leadership roster, working group output, policy memoranda, and federal human capital guidance through chcoc.gov (now hosted under opm.gov). The Council does not
@@ -131,6 +135,11 @@ common:
   title: ''
   type: Standards
   url: ''
+- group: other
+  href: https://artifacts.apis.io/chief-human-capital-officers/privacy/chief-human-capital-officers-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chief-human-capital-officers-privacy-policy.yml
 coverage:
   checked: '2026-09-05'
   detail: The CHCO Council is a statutory interagency policy forum (5 U.S.C. 1401-1402), not a software producer — it publishes HR policy memos, annual reports and a member roster as web pages and PDFs, its own chcoc.gov domain 301s wholesale into https://www.opm.gov/chcoc, and full STEP 0b contract discovery across chcoc.gov, www.chcoc.gov, beta.chcoc.gov, opm.gov, www.opm.gov and data.opm.gov turned up no OpenAPI, GraphQL, MCP, agent card or /.well-known/ document of any kind.
@@ -163,7 +172,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Chief Human Capital Officers Finops
+  name: Chief Human Capital Officers Council Finops
   primary_unit: request
   service_category: API
   slug: chief-human-capital-officers-finops
@@ -177,21 +186,32 @@ network: true
 overview: 'Chief Human Capital Officers Council is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CHCO, Federal Government, HR Policy, Human Capital, and Human Resources.
 
 
-  Chief Human Capital Officers Council''s developer surface includes engineering blog, support, and 15 more developer resources.'
+  Chief Human Capital Officers Council''s developer surface includes engineering blog, support, and 16 more developer resources.'
 plans:
-- name: Chief Human Capital Officers Plans Pricing
+- name: Chief Human Capital Officers Council Plans Pricing
   plan_count: 0
   slug: chief-human-capital-officers-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Chief Human Capital Officers Rate Limits
+  name: Chief Human Capital Officers Council Rate Limits
   slug: chief-human-capital-officers-rate-limits
 score:
   band: emerging
-  composite: 13.8
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.3
+      score: 15.7
+      weight: 0.15
+    base: 13.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.1
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -199,26 +219,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.8
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -227,11 +248,11 @@ score:
 screenshot: https://apis.io/screenshots/chief-human-capital-officers/chief-human-capital-officers-2026-06-20T174308.png
 security:
 - kind: domain-security
-  name: Chief Human Capital Officers Domain Security
+  name: Chief Human Capital Officers Council Domain Security
   slug: chief-human-capital-officers-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Chief Human Capital Officers Vulnerability Disclosure
+  name: Chief Human Capital Officers Council Vulnerability Disclosure
   slug: chief-human-capital-officers-vulnerability-disclosure
   summary_line: Bugcrowd
 slug: chief-human-capital-officers

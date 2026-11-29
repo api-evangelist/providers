@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 0
-  name: Ncr Agentic Access
+  name: NCR Voyix Agentic Access
   operation_count: 43
   slug: ncr-agentic-access
   summary_line: 43 operations · 22 acting
@@ -55,36 +59,170 @@ apis:
   baseurl_source: declared
   description: Item, item-price, and item-attribute management plus item-details search.
   name: NCR Catalog API
+  phrasing_intents:
+  - id: listCatalogItems
+    intent: List catalog items
+    question: What items are in my catalog?
+  - id: createCatalogItems
+    intent: Create or update catalog items
+    question: How do I add a batch of products into the product catalog?
+  - id: getCatalogItem
+    intent: Get a catalog item
+    question: What are the details of one catalog item?
+  - id: putCatalogItem
+    intent: Create or update a catalog item
+    question: How do I add a new item to the catalog?
+  - id: createCatalogItemPrices
+    intent: Create or update catalog item prices
+    question: Can I bulk-load prices for many catalog items?
+  - id: updateItemPriceByItemCode
+    intent: Set a site price for a catalog item
+    question: How do I set a price for a catalog item at a specific location?
+  - id: getMultipleItemPrices
+    intent: Get prices for several items at a site
+    question: What are the prices of a list of items at one location?
+  - id: getMultipleItemAttributes
+    intent: Get attributes for several items at a site
+    question: What attributes do a list of items have at one location?
+  phrasing_ops: 11
   slug: ncr-catalog-api
 - baseURL: https://api.ncr.com
   baseurl_source: declared
   description: Catalog category-node hierarchy and group management.
   name: NCR Category API
+  phrasing_intents:
+  - id: listCategoryNodes
+    intent: List category nodes
+    question: How do I list the categories and subcategories in the product catalog?
+  - id: putCategoryNode
+    intent: Create or update a category node
+    question: How do I add a new category or subcategory to the catalog?
+  - id: getCategoryNode
+    intent: Get a category node
+    question: How do I look up one category node by its ID?
+  - id: getCategoryNodeAncestors
+    intent: Get a category node's ancestors
+    question: How do I find the parent categories of a category node?
+  - id: listGroups
+    intent: List catalog groups
+    question: How do I list the merchandising groups in the catalog?
+  - id: putGroup
+    intent: Create or update a merchandising group
+    question: How do I create a new group to bundle items together?
+  - id: getGroup
+    intent: Get a merchandising group
+    question: How do I look up one merchandising group by its ID?
+  phrasing_ops: 7
   slug: ncr-category-api
 - baseURL: https://api.ncr.com
   baseurl_source: declared
   description: Order creation, lookup, update, and search.
   name: NCR Order API
+  phrasing_intents:
+  - id: createOrder
+    intent: Create an order at a site
+    question: How do I create an order at a specific location?
+  - id: getOrderById
+    intent: Get an order by ID
+    question: Can I fetch one order by its ID?
+  - id: updateOrderById
+    intent: Update an existing order
+    question: Can I change the customer or lines on an order I already placed?
+  - id: findOrders
+    intent: Find orders by customer email
+    question: How do I find orders placed by a customer email?
+  phrasing_ops: 4
   slug: ncr-order-api
 - baseURL: https://api.ncr.com
   baseurl_source: declared
   description: Platform user creation and user profile management.
   name: NCR Provisioning API
+  phrasing_intents:
+  - id: createUser
+    intent: Create a new platform user
+    question: How do I add a new employee as a platform user?
+  - id: updateCurrentUser
+    intent: Update the current user's profile
+    question: How do I change the email on the user I'm signed in as?
+  - id: getCurrentUserProfile
+    intent: Get the current user's profile
+    question: What profile details are stored for the user I'm signed in as?
+  phrasing_ops: 3
   slug: ncr-provisioning-api
 - baseURL: https://api.ncr.com
   baseurl_source: declared
   description: Authentication, authorization, and user password management.
   name: NCR Security API
+  phrasing_intents:
+  - id: authenticateUser
+    intent: Log in to the platform
+    question: How do I get a session token for a platform user?
+  - id: exchangeToken
+    intent: Exchange a session token for an org token
+    question: How do I turn a session token into an authorization token scoped to my organization?
+  - id: setUserPassword
+    intent: Set or reset a user's password
+    question: How do I reset a platform user's password?
+  - id: getSelfEffectiveRoles
+    intent: List my effective roles
+    question: Which roles do I hold in the platform?
+  phrasing_ops: 4
   slug: ncr-security-api
 - baseURL: https://api.ncr.com
   baseurl_source: declared
   description: Selling Service shopping carts and cart line items.
   name: NCR Selling API
+  phrasing_intents:
+  - id: createCart
+    intent: Create a shopping cart
+    question: How do I start a new shopping cart for a customer?
+  - id: getCartById
+    intent: Get a shopping cart
+    question: What is in a customer's cart?
+  - id: updateCart
+    intent: Update a cart's status
+    question: Can I change a cart's status, like from open to closed?
+  - id: deleteCart
+    intent: Delete a shopping cart
+    question: Can I clear a customer's cart before checkout?
+  - id: getCartItems
+    intent: List the items in a cart
+    question: Which products are in a customer's cart?
+  - id: addItemToCart
+    intent: Add a product to a cart
+    question: How do I add an item to a shopping cart?
+  - id: updateItemInCart
+    intent: Update an item in a cart
+    question: Can I change the quantity of an item already in a cart?
+  - id: removeItemFromCart
+    intent: Remove an item from a cart
+    question: How do I remove a line item from a cart?
+  phrasing_ops: 8
   slug: ncr-selling-api
 - baseURL: https://api.ncr.com
   baseurl_source: declared
   description: Site (location) provisioning, lookup, and geospatial search.
   name: NCR Site API
+  phrasing_intents:
+  - id: createSite
+    intent: Create a new site
+    question: How do I add a new store location to the platform?
+  - id: getSiteById
+    intent: Get a site by its ID
+    question: How do I look up a site when I only have its site ID?
+  - id: updateSite
+    intent: Update a site
+    question: How do I change the name or address of an existing site?
+  - id: findSitesByCriteria
+    intent: Search sites by criteria
+    question: How do I find sites matching certain criteria?
+  - id: findNearbySites
+    intent: Find sites near a coordinate
+    question: Which sites are within a radius of a given latitude and longitude?
+  - id: getSiteByReferenceId
+    intent: Get a site by reference ID
+    question: How do I find a site when I only know its external reference ID?
+  phrasing_ops: 6
   slug: ncr-site-api
 artifact_total: 115
 collections:
@@ -116,6 +254,11 @@ collections:
   name: NCR Voyix Commerce Platform APIs
   slug: open-ncr-voyix-commerce-platform
 common:
+- group: other
+  href: https://artifacts.apis.io/ncr/capabilities/ncr-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ncr-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -203,96 +346,96 @@ created: '2026-03-24'
 description: 'NCR Corporation separated in October 2023 into two independent public companies: NCR Voyix, a global provider of digital commerce solutions for retailers and restaurants, and NCR Atleos, a leader in expanding self-directed banking through ATM networks. NCR Voyix operates the Voyix Commerce Platform, an API-based cloud architecture (the Business Services Platform) that powers unified-commerce POS, ecommerce, and payments for retail and restaurants. Developers access it at developer.ncrvoyix.com using AccessKey (HMAC SHA-512) authentication against api.ncr.com.'
 examples:
 - key_count: 5
-  name: Ncr Voyix Commerce Platform Address Example
+  name: NCR Voyix Voyix Commerce Platform Address Example
   slug: ncr-voyix-commerce-platform-address-example
 - key_count: 4
-  name: Ncr Voyix Commerce Platform Cart Example
+  name: NCR Voyix Voyix Commerce Platform Cart Example
   slug: ncr-voyix-commerce-platform-cart-example
 - key_count: 5
-  name: Ncr Voyix Commerce Platform Cart Line Example
+  name: NCR Voyix Voyix Commerce Platform Cart Line Example
   slug: ncr-voyix-commerce-platform-cart-line-example
 - key_count: 3
-  name: Ncr Voyix Commerce Platform Cart Line Input Example
+  name: NCR Voyix Voyix Commerce Platform Cart Line Input Example
   slug: ncr-voyix-commerce-platform-cart-line-input-example
 - key_count: 6
-  name: Ncr Voyix Commerce Platform Category Node Example
+  name: NCR Voyix Voyix Commerce Platform Category Node Example
   slug: ncr-voyix-commerce-platform-category-node-example
 - key_count: 2
-  name: Ncr Voyix Commerce Platform Coordinates Example
+  name: NCR Voyix Voyix Commerce Platform Coordinates Example
   slug: ncr-voyix-commerce-platform-coordinates-example
 - key_count: 3
-  name: Ncr Voyix Commerce Platform Customer Example
+  name: NCR Voyix Voyix Commerce Platform Customer Example
   slug: ncr-voyix-commerce-platform-customer-example
 - key_count: 5
-  name: Ncr Voyix Commerce Platform Group Example
+  name: NCR Voyix Voyix Commerce Platform Group Example
   slug: ncr-voyix-commerce-platform-group-example
 - key_count: 1
-  name: Ncr Voyix Commerce Platform Item Code List Example
+  name: NCR Voyix Voyix Commerce Platform Item Code List Example
   slug: ncr-voyix-commerce-platform-item-code-list-example
 - key_count: 7
-  name: Ncr Voyix Commerce Platform Item Example
+  name: NCR Voyix Voyix Commerce Platform Item Example
   slug: ncr-voyix-commerce-platform-item-example
 - key_count: 7
-  name: Ncr Voyix Commerce Platform Item Input Example
+  name: NCR Voyix Voyix Commerce Platform Item Input Example
   slug: ncr-voyix-commerce-platform-item-input-example
 - key_count: 1
-  name: Ncr Voyix Commerce Platform Item Page Example
+  name: NCR Voyix Voyix Commerce Platform Item Page Example
   slug: ncr-voyix-commerce-platform-item-page-example
 - key_count: 6
-  name: Ncr Voyix Commerce Platform Item Price Example
+  name: NCR Voyix Voyix Commerce Platform Item Price Example
   slug: ncr-voyix-commerce-platform-item-price-example
 - key_count: 5
-  name: Ncr Voyix Commerce Platform Item Price Input Example
+  name: NCR Voyix Voyix Commerce Platform Item Price Input Example
   slug: ncr-voyix-commerce-platform-item-price-input-example
 - key_count: 1
-  name: Ncr Voyix Commerce Platform Localized Text Example
+  name: NCR Voyix Voyix Commerce Platform Localized Text Example
   slug: ncr-voyix-commerce-platform-localized-text-example
 - key_count: 2
-  name: Ncr Voyix Commerce Platform Login Request Example
+  name: NCR Voyix Voyix Commerce Platform Login Request Example
   slug: ncr-voyix-commerce-platform-login-request-example
 - key_count: 6
-  name: Ncr Voyix Commerce Platform Order Example
+  name: NCR Voyix Voyix Commerce Platform Order Example
   slug: ncr-voyix-commerce-platform-order-example
 - key_count: 4
-  name: Ncr Voyix Commerce Platform Order Input Example
+  name: NCR Voyix Voyix Commerce Platform Order Input Example
   slug: ncr-voyix-commerce-platform-order-input-example
 - key_count: 3
-  name: Ncr Voyix Commerce Platform Order Line Example
+  name: NCR Voyix Voyix Commerce Platform Order Line Example
   slug: ncr-voyix-commerce-platform-order-line-example
 - key_count: 2
-  name: Ncr Voyix Commerce Platform Order Search Example
+  name: NCR Voyix Voyix Commerce Platform Order Search Example
   slug: ncr-voyix-commerce-platform-order-search-example
 - key_count: 2
-  name: Ncr Voyix Commerce Platform Product Id Example
+  name: NCR Voyix Voyix Commerce Platform Product Id Example
   slug: ncr-voyix-commerce-platform-product-id-example
 - key_count: 3
-  name: Ncr Voyix Commerce Platform Quantity Example
+  name: NCR Voyix Voyix Commerce Platform Quantity Example
   slug: ncr-voyix-commerce-platform-quantity-example
 - key_count: 9
-  name: Ncr Voyix Commerce Platform Site Example
+  name: NCR Voyix Voyix Commerce Platform Site Example
   slug: ncr-voyix-commerce-platform-site-example
 - key_count: 8
-  name: Ncr Voyix Commerce Platform Site Input Example
+  name: NCR Voyix Voyix Commerce Platform Site Input Example
   slug: ncr-voyix-commerce-platform-site-input-example
 - key_count: 2
-  name: Ncr Voyix Commerce Platform Site Search Example
+  name: NCR Voyix Voyix Commerce Platform Site Search Example
   slug: ncr-voyix-commerce-platform-site-search-example
 - key_count: 2
-  name: Ncr Voyix Commerce Platform Token Response Example
+  name: NCR Voyix Voyix Commerce Platform Token Response Example
   slug: ncr-voyix-commerce-platform-token-response-example
 - key_count: 5
-  name: Ncr Voyix Commerce Platform User Example
+  name: NCR Voyix Voyix Commerce Platform User Example
   slug: ncr-voyix-commerce-platform-user-example
 - key_count: 4
-  name: Ncr Voyix Commerce Platform User Input Example
+  name: NCR Voyix Voyix Commerce Platform User Input Example
   slug: ncr-voyix-commerce-platform-user-input-example
 - key_count: 5
-  name: Ncr Voyix Commerce Platform User Profile Example
+  name: NCR Voyix Voyix Commerce Platform User Profile Example
   slug: ncr-voyix-commerce-platform-user-profile-example
 finops:
 - has_sources: true
   method: generated
-  name: Ncr Finops
+  name: NCR Voyix Finops
   primary_unit: ''
   service_category: Commerce + Point of Sale + Payments
   slug: ncr-finops
@@ -390,94 +533,94 @@ json_schemas:
   property_count: 5
   slug: ncr-voyix-commerce-platform-user
 json_structures:
-- name: Ncr Voyix Commerce Platform Address Structure
+- name: NCR Voyix Voyix Commerce Platform Address Structure
   property_count: 5
   slug: ncr-voyix-commerce-platform-address-structure
-- name: Ncr Voyix Commerce Platform Cart Line Input Structure
+- name: NCR Voyix Voyix Commerce Platform Cart Line Input Structure
   property_count: 3
   slug: ncr-voyix-commerce-platform-cart-line-input-structure
-- name: Ncr Voyix Commerce Platform Cart Line Structure
+- name: NCR Voyix Voyix Commerce Platform Cart Line Structure
   property_count: 5
   slug: ncr-voyix-commerce-platform-cart-line-structure
-- name: Ncr Voyix Commerce Platform Cart Structure
+- name: NCR Voyix Voyix Commerce Platform Cart Structure
   property_count: 4
   slug: ncr-voyix-commerce-platform-cart-structure
-- name: Ncr Voyix Commerce Platform Category Node Structure
+- name: NCR Voyix Voyix Commerce Platform Category Node Structure
   property_count: 6
   slug: ncr-voyix-commerce-platform-category-node-structure
-- name: Ncr Voyix Commerce Platform Coordinates Structure
+- name: NCR Voyix Voyix Commerce Platform Coordinates Structure
   property_count: 2
   slug: ncr-voyix-commerce-platform-coordinates-structure
-- name: Ncr Voyix Commerce Platform Customer Structure
+- name: NCR Voyix Voyix Commerce Platform Customer Structure
   property_count: 3
   slug: ncr-voyix-commerce-platform-customer-structure
-- name: Ncr Voyix Commerce Platform Group Structure
+- name: NCR Voyix Voyix Commerce Platform Group Structure
   property_count: 5
   slug: ncr-voyix-commerce-platform-group-structure
-- name: Ncr Voyix Commerce Platform Item Code List Structure
+- name: NCR Voyix Voyix Commerce Platform Item Code List Structure
   property_count: 1
   slug: ncr-voyix-commerce-platform-item-code-list-structure
-- name: Ncr Voyix Commerce Platform Item Input Structure
+- name: NCR Voyix Voyix Commerce Platform Item Input Structure
   property_count: 7
   slug: ncr-voyix-commerce-platform-item-input-structure
-- name: Ncr Voyix Commerce Platform Item Page Structure
+- name: NCR Voyix Voyix Commerce Platform Item Page Structure
   property_count: 1
   slug: ncr-voyix-commerce-platform-item-page-structure
-- name: Ncr Voyix Commerce Platform Item Price Input Structure
+- name: NCR Voyix Voyix Commerce Platform Item Price Input Structure
   property_count: 5
   slug: ncr-voyix-commerce-platform-item-price-input-structure
-- name: Ncr Voyix Commerce Platform Item Price Structure
+- name: NCR Voyix Voyix Commerce Platform Item Price Structure
   property_count: 6
   slug: ncr-voyix-commerce-platform-item-price-structure
-- name: Ncr Voyix Commerce Platform Item Structure
+- name: NCR Voyix Voyix Commerce Platform Item Structure
   property_count: 7
   slug: ncr-voyix-commerce-platform-item-structure
-- name: Ncr Voyix Commerce Platform Localized Text Structure
+- name: NCR Voyix Voyix Commerce Platform Localized Text Structure
   property_count: 1
   slug: ncr-voyix-commerce-platform-localized-text-structure
-- name: Ncr Voyix Commerce Platform Login Request Structure
+- name: NCR Voyix Voyix Commerce Platform Login Request Structure
   property_count: 2
   slug: ncr-voyix-commerce-platform-login-request-structure
-- name: Ncr Voyix Commerce Platform Order Input Structure
+- name: NCR Voyix Voyix Commerce Platform Order Input Structure
   property_count: 4
   slug: ncr-voyix-commerce-platform-order-input-structure
-- name: Ncr Voyix Commerce Platform Order Line Structure
+- name: NCR Voyix Voyix Commerce Platform Order Line Structure
   property_count: 3
   slug: ncr-voyix-commerce-platform-order-line-structure
-- name: Ncr Voyix Commerce Platform Order Search Structure
+- name: NCR Voyix Voyix Commerce Platform Order Search Structure
   property_count: 2
   slug: ncr-voyix-commerce-platform-order-search-structure
-- name: Ncr Voyix Commerce Platform Order Structure
+- name: NCR Voyix Voyix Commerce Platform Order Structure
   property_count: 6
   slug: ncr-voyix-commerce-platform-order-structure
-- name: Ncr Voyix Commerce Platform Product Id Structure
+- name: NCR Voyix Voyix Commerce Platform Product Id Structure
   property_count: 2
   slug: ncr-voyix-commerce-platform-product-id-structure
-- name: Ncr Voyix Commerce Platform Quantity Structure
+- name: NCR Voyix Voyix Commerce Platform Quantity Structure
   property_count: 3
   slug: ncr-voyix-commerce-platform-quantity-structure
-- name: Ncr Voyix Commerce Platform Site Input Structure
+- name: NCR Voyix Voyix Commerce Platform Site Input Structure
   property_count: 8
   slug: ncr-voyix-commerce-platform-site-input-structure
-- name: Ncr Voyix Commerce Platform Site Search Structure
+- name: NCR Voyix Voyix Commerce Platform Site Search Structure
   property_count: 2
   slug: ncr-voyix-commerce-platform-site-search-structure
-- name: Ncr Voyix Commerce Platform Site Structure
+- name: NCR Voyix Voyix Commerce Platform Site Structure
   property_count: 9
   slug: ncr-voyix-commerce-platform-site-structure
-- name: Ncr Voyix Commerce Platform Status Structure
+- name: NCR Voyix Voyix Commerce Platform Status Structure
   property_count: 0
   slug: ncr-voyix-commerce-platform-status-structure
-- name: Ncr Voyix Commerce Platform Token Response Structure
+- name: NCR Voyix Voyix Commerce Platform Token Response Structure
   property_count: 2
   slug: ncr-voyix-commerce-platform-token-response-structure
-- name: Ncr Voyix Commerce Platform User Input Structure
+- name: NCR Voyix Voyix Commerce Platform User Input Structure
   property_count: 4
   slug: ncr-voyix-commerce-platform-user-input-structure
-- name: Ncr Voyix Commerce Platform User Profile Structure
+- name: NCR Voyix Voyix Commerce Platform User Profile Structure
   property_count: 5
   slug: ncr-voyix-commerce-platform-user-profile-structure
-- name: Ncr Voyix Commerce Platform User Structure
+- name: NCR Voyix Voyix Commerce Platform User Structure
   property_count: 5
   slug: ncr-voyix-commerce-platform-user-structure
 jsonld:
@@ -496,9 +639,9 @@ overview: 'NCR Voyix is listed with 7 APIs on the [APIs.io](https://apis.io/) ne
   The NCR Voyix catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  NCR Voyix''s developer surface includes engineering blog, authentication, documentation, and 15 more developer resources.'
+  NCR Voyix''s developer surface includes engineering blog, authentication, documentation, and 16 more developer resources.'
 plans:
-- name: Ncr Plans Pricing
+- name: NCR Voyix Plans Pricing
   plan_count: 2
   slug: ncr-plans-pricing
 press:
@@ -529,7 +672,7 @@ press:
 random_paper: 11
 rate_limits:
 - limit_count: 2
-  name: Ncr Rate Limits
+  name: NCR Voyix Rate Limits
   slug: ncr-rate-limits
 rules:
 - authorship: generated
@@ -568,9 +711,26 @@ rules:
   slug: ncr-voyix-commerce-platform-spectral-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.76
+      facet: regulatory
+      mean: 20.4
+      score: 8.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 28.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.8
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 64.0
     catalog_earned_first_party: 0.0
     catalog_gap: 51.0
@@ -578,13 +738,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 25.9
+    contract_quality: 29.7
     developer_ergonomics: 36.9
     discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 27.5
+    operational_transparency: 9.5
+  previous_composite: 27.8
   provenance:
     agentic_access: derived
     contracts:
@@ -597,9 +757,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 13.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -607,11 +767,11 @@ score:
 screenshot: https://apis.io/screenshots/ncr/ncr-2026-06-20T190112.png
 security:
 - kind: authentication
-  name: Ncr Authentication
+  name: NCR Voyix Authentication
   slug: ncr-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ncr Domain Security
+  name: NCR Voyix Domain Security
   slug: ncr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ncr

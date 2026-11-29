@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 18
   human_in_the_loop: 0
-  name: Idphoto Ai Agentic Access
+  name: idphoto-ai Agentic Access
   operation_count: 34
   slug: idphoto-ai-agentic-access
-  summary_line: 34 operations · 19 acting
+  summary_line: 34 operations · 18 acting
 api_count: 1
 apis:
 - baseURL: https://api-us.idphotoapp.com
@@ -66,7 +70,7 @@ apis:
   description: The misc API from idphoto-ai — 4 operation(s) for misc.
   name: idphoto-ai Misc API
   slug: idphoto-ai-misc-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/idphoto-ai/agentic-access/idphoto-ai-agentic-access.yml
@@ -173,6 +177,21 @@ common:
   title: ''
   type: SignUp
   url: https://dashboard.idphoto.ai/
+- group: commercial
+  href: https://artifacts.apis.io/idphoto-ai/terms/idphoto-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/idphoto-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/idphoto-ai/privacy/idphoto-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/idphoto-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/idphoto-ai/eligibility/idphoto-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/idphoto-ai-eligibility.yml
 created: '2026-10-30'
 description: IDPhoto.ai provides an AI-powered API that generates passport, visa, and other identity document photos from a single portrait image. The service automatically removes backgrounds, crops to the exact specifications of over 300 photo standards across more than 200 countries, and performs quality checks to ensure compliance. Designed for integration into mobile apps, kiosks, travel platforms, and any system needing fast, accurate ID-photo processing, with pricing starting at $0.20 per photo.
 image: https://idphoto.ai/imgs/og-image.png
@@ -192,6 +211,9 @@ json_schemas:
 - name: PhotoEnhanceIn
   property_count: 7
   slug: idphoto-ai-photo-enhance-in
+- name: QueryDailyUsageIn
+  property_count: 4
+  slug: idphoto-ai-query-daily-usage-in
 - name: ReMakePhotoIn
   property_count: 8
   slug: idphoto-ai-re-make-photo-in
@@ -205,21 +227,21 @@ modified: '2026-10-30'
 name: idphoto-ai
 nav: Providers
 network: true
-overview: 'idphoto-ai publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: ID Photo API V1 API, ID Photo API V2 API, and Misc API. Tagged areas include Artificial Intelligence, Photos, Identity, Passport, and Visa.
+overview: 'idphoto-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: ID Photo API V1 API, ID Photo API V2 API, and Misc API. Tagged areas include Artificial Intelligence, Photos, Identity, Passport, and Visa.
 
 
   The idphoto-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  idphoto-ai''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, signup flow, and 17 more developer resources.'
+  idphoto-ai''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, signup flow, and 20 more developer resources.'
 plans:
-- name: Idphoto Ai Plans Pricing
+- name: idphoto-ai Plans Pricing
   plan_count: 1
   slug: idphoto-ai-plans-pricing
-random_paper: 22
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Idphoto Ai Rate Limits
+  name: idphoto-ai Rate Limits
   slug: idphoto-ai-rate-limits
 rules:
 - authorship: generated
@@ -235,29 +257,52 @@ rules:
     warn: 1
   slug: idphoto-ai-rules
 scopes:
-- name: Idphoto Ai Scopes
+- name: idphoto-ai Scopes
   scope_count: 0
   slug: idphoto-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 46.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.41
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 36
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 50.1
-    developer_ergonomics: 26.7
-    discoverability: 66.1
+    contract_quality: 56.6
+    developer_ergonomics: 46.9
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 46.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -273,22 +318,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/idphoto-ai/idphoto-ai-2026-11-03T133633.png
 security:
 - kind: authentication
-  name: Idphoto Ai Authentication
+  name: idphoto-ai Authentication
   slug: idphoto-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Idphoto Ai Domain Security
+  name: idphoto-ai Domain Security
   slug: idphoto-ai-domain-security
   summary_line: TLSv1.3
 skill_count: 1

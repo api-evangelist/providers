@@ -22,27 +22,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.1
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Universal Commerce Protocol endpoint served from the Create Wellness storefront, exposed over the Model Context Protocol. Thirteen tools cover catalog search and lookup, cart create/read/update/ca
@@ -138,6 +142,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://trycreate.co/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/create-wellness/terms/create-wellness-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/create-wellness-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/create-wellness/privacy/create-wellness-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/create-wellness-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/create-wellness/eligibility/create-wellness-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/create-wellness-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/create-wellness/ai-preferences/create-wellness-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/create-wellness-ai-preferences.yml
 created: '2026-08-11'
 description: 'Create Wellness is a New York based direct-to-consumer supplement brand, founded in 2022, that makes creatine monohydrate gummies and drink mixes — NSF Certified for Sport, vegan, gluten-free and non-GMO — sold through its own Shopify storefront at trycreate.co and through Amazon, Target, Walmart, GNC and The Vitamin Shoppe. It is not a software company and publishes no developer programme, but its storefront serves a live, anonymous agent-commerce surface: a Universal Commerce Protocol endpoint exposed over the Model Context Protocol at /api/ucp/mcp with thirteen catalog, cart, checkout and order tools, advertised from the store''s own robots.txt, llms.txt and agents.md, and governed by a stated human-approval-before-payment rule.'
 image: https://cdn.shopify.com/s/files/1/0611/9204/4732/files/Create_Wellness_Logo.png?v=1733357143
@@ -153,12 +177,12 @@ network: true
 overview: 'Create Wellness is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health and Wellness, Supplements, Consumer Products, and E-Commerce.
 
 
-  Create Wellness'' developer surface includes documentation, authentication, support, and 16 more developer resources.'
+  Create Wellness'' developer surface includes documentation, authentication, support, and 20 more developer resources.'
 plans:
 - name: Create Wellness Plans Pricing
   plan_count: 0
   slug: create-wellness-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Create Wellness Rate Limits
@@ -170,9 +194,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 23.6
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 23.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.43
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -180,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.0
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 23.6
+  previous_composite: 25.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -196,9 +231,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

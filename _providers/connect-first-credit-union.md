@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -102,15 +106,26 @@ overview: 'connectFirst Credit Union is profiled on the [APIs.io](https://apis.i
 
 
   connectFirst Credit Union''s developer surface includes authentication, engineering blog, and 8 more developer resources.'
-random_paper: 5
+random_paper: 21
 scopes:
-- name: Connect First Credit Union Scopes
+- name: connectFirst Credit Union Scopes
   scope_count: 2
   slug: connect-first-credit-union-scopes
   summary_line: 2 scopes · authorization_code
 score:
   band: emerging
-  composite: 13.2
+  composite: 12.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    base: 10.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.07
   coverage:
     artifact_dirs: 11
     catalog_earned: 27.0
@@ -120,7 +135,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 14.3
@@ -133,7 +148,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.2
+  previous_composite: 12.1
   provenance:
     conformance: derived
   regulatory:
@@ -141,9 +156,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,11 +167,11 @@ score:
 screenshot: https://apis.io/screenshots/connect-first-credit-union/connect-first-credit-union-2026-07-25T210259.png
 security:
 - kind: authentication
-  name: Connect First Credit Union Authentication
+  name: connectFirst Credit Union Authentication
   slug: connect-first-credit-union-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Connect First Credit Union Domain Security
+  name: connectFirst Credit Union Domain Security
   slug: connect-first-credit-union-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: connect-first-credit-union

@@ -16,22 +16,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,19 +42,26 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.openkrill.app
   baseurl_source: declared
+  conformant_ops: 0
   description: 'openkrill-app API as documented publicly: 18 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: openkrill-app API
   slug: openkrill-app-api
 artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/openkrill-app/mcp/openkrill-app-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/openkrill-app-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/openkrill-app/plans/openkrill-app-plans-pricing.yml
   title: ''
@@ -171,6 +181,21 @@ common:
   title: ''
   type: Website
   url: https://openkrill.app/
+- group: commercial
+  href: https://artifacts.apis.io/openkrill-app/terms/openkrill-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openkrill-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openkrill-app/privacy/openkrill-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openkrill-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openkrill-app/eligibility/openkrill-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openkrill-app-eligibility.yml
 created: '2026-10-29'
 description: OpenKrill App provides a platform for managing and analyzing krill population data, offering APIs for data ingestion, retrieval, and visualization. The service targets marine biologists, environmental researchers, and conservation organizations, enabling them to integrate krill metrics into broader ecological models and dashboards. OpenKrill App emphasizes open data standards, robust authentication, and scalable cloud infrastructure to support large datasets and real-time analytics across global research initiatives.
 image: https://tools.openkrill.app/og/home-54efed70.jpg
@@ -203,21 +228,21 @@ modified: '2026-10-29'
 name: openkrill-app
 nav: Providers
 network: true
-overview: 'openkrill-app is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MarineBiology, Data Analytics, EnvironmentalResearch, and Open Data.
+overview: 'openkrill-app is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Marine Biology, Data Analytics, Environmental Research, and Open Data.
 
 
   The openkrill-app catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  openkrill-app''s developer surface includes changelog, support, pricing, engineering blog, documentation, and 21 more developer resources.'
+  openkrill-app''s developer surface includes changelog, support, pricing, engineering blog, documentation, and 25 more developer resources.'
 plans:
-- name: Openkrill App Plans Pricing
+- name: openkrill-app Plans Pricing
   plan_count: 1
   slug: openkrill-app-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Openkrill App Rate Limits
+  name: openkrill-app Rate Limits
   slug: openkrill-app-rate-limits
 rules:
 - authorship: generated
@@ -233,35 +258,46 @@ rules:
     warn: 1
   slug: openkrill-app-rules
 scopes:
-- name: Openkrill App Scopes
+- name: openkrill-app Scopes
   scope_count: 0
   slug: openkrill-app-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 35.1
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.15
+      facet: regulatory
+      mean: 13.3
+      score: 34.3
+      weight: 0.15
+    base: 43.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.68
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 82.8
     catalog_earned_first_party: 20.0
     catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 26.0
-    developer_ergonomics: 13.1
-    discoverability: 73.2
-    operational_transparency: 52.6
+    contract_quality: 28.9
+    developer_ergonomics: 26.2
+    discoverability: 85.0
+    operational_transparency: 71.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.0
+  previous_composite: 46.7
   provenance:
     conformance: derived
     contracts:
@@ -269,32 +305,33 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/openkrill-app/openkrill-app-2026-11-03T140642.png
 security:
 - kind: authentication
-  name: Openkrill App Authentication
+  name: openkrill-app Authentication
   slug: openkrill-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Openkrill App Domain Security
+  name: openkrill-app Domain Security
   slug: openkrill-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Openkrill App Vulnerability Disclosure
+  name: openkrill-app Vulnerability Disclosure
   slug: openkrill-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -308,9 +345,9 @@ skills:
 slug: openkrill-app
 tags:
 - Company
-- MarineBiology
+- Marine Biology
 - Data Analytics
-- EnvironmentalResearch
+- Environmental Research
 - Open Data
 website: https://openkrill.app/
 ---

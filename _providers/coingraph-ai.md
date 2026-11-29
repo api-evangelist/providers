@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 42.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 1
-  name: Coingraph Ai Agentic Access
+  name: CoinGraph Agentic Access
   operation_count: 25
   slug: coingraph-ai-agentic-access
   summary_line: 25 operations · 10 acting · 1 human-in-the-loop
@@ -79,7 +83,7 @@ apis:
   description: Get told when something changes.
   name: CoinGraph Watch API
   slug: coingraph-ai-watch-api
-artifact_total: 20
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/coingraph-ai/agentic-access/coingraph-ai-agentic-access.yml
@@ -196,8 +200,25 @@ coverage:
   state: gated
 created: '2026-11-04'
 description: CoinGraph provides provable cryptocurrency data for AI agents, covering trades, tokens, wallets, and markets. Built in Singapore by BlockEXC Pte. Ltd., it offers real‑time market insights, token analytics, and secure data APIs for developers and autonomous agents.
+finops:
+- has_sources: true
+  method: derived
+  name: CoinGraph Finops
+  primary_unit: seat
+  service_category: ''
+  slug: coingraph-ai-finops
+  template: false
 image: https://coingraph.ai/opengraph-image?3fe3b41e8b8e1f36
 json_schemas:
+- name: AgentCard
+  property_count: 0
+  slug: coingraph-ai-agent-card
+- name: AgentList
+  property_count: 0
+  slug: coingraph-ai-agent-list
+- name: AgentRun
+  property_count: 9
+  slug: coingraph-ai-agent-run
 - name: Brief
   property_count: 13
   slug: coingraph-ai-brief
@@ -213,9 +234,24 @@ json_schemas:
 - name: MonitorRequest
   property_count: 3
   slug: coingraph-ai-monitor-request
+- name: Proof
+  property_count: 0
+  slug: coingraph-ai-proof
+- name: Record
+  property_count: 0
+  slug: coingraph-ai-record
 - name: ResponseProof
   property_count: 4
   slug: coingraph-ai-response-proof
+- name: ServiceStatus
+  property_count: 0
+  slug: coingraph-ai-service-status
+- name: Source
+  property_count: 3
+  slug: coingraph-ai-source
+- name: TokenList
+  property_count: 0
+  slug: coingraph-ai-token-list
 jsonld:
 - class_count: 9
   name: Coingraph Ai Context
@@ -226,7 +262,7 @@ modified: '2026-11-04'
 name: CoinGraph
 nav: Providers
 network: true
-overview: 'CoinGraph publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Decide API, Discover API, and 3 more. Tagged areas include Crypto Data, AI Agents, trading agents, Wallets, and On-Chain Data.
+overview: 'CoinGraph publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, Decide API, Discover API, and 3 more. Tagged areas include Crypto Data, AI Agents, Trading Agents, Wallets, and On-Chain Data.
 
 
   The CoinGraph catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -234,10 +270,10 @@ overview: 'CoinGraph publishes 6 API contracts indexed on the [APIs.io](https://
 
   CoinGraph''s developer surface includes authentication, pricing, documentation, getting-started guide, API reference, and 17 more developer resources.'
 plans:
-- name: Coingraph Ai Plans Pricing
+- name: CoinGraph Plans Pricing
   plan_count: 4
   slug: coingraph-ai-plans-pricing
-random_paper: 2
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -253,21 +289,40 @@ rules:
   slug: coingraph-ai-rules
 score:
   band: developing
-  composite: 49.8
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.28
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 74.8
+    artifact_dirs: 26
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 65.5
+    contract_quality: 73.3
     developer_ergonomics: 42.3
-    discoverability: 66.1
+    discoverability: 73.2
     operational_transparency: 0.0
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -283,20 +338,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Coingraph Ai Authentication
+  name: CoinGraph Authentication
   slug: coingraph-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Coingraph Ai Domain Security
+  name: CoinGraph Domain Security
   slug: coingraph-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -309,7 +364,7 @@ slug: coingraph-ai
 tags:
 - Crypto Data
 - AI Agents
-- trading agents
+- Trading Agents
 - Wallets
 - On-Chain Data
 - Market Data

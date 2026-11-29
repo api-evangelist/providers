@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Fideo''s real-time REST API for identity verification, fraud risk scoring, and identity intelligence. Two endpoints share a common multi-field request schema: POST /verify runs a comprehensive suite of'
@@ -138,6 +142,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/fideointelligence
+- group: commercial
+  href: https://artifacts.apis.io/fideo/terms/fideo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fideo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fideo/privacy/fideo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fideo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fideo/eligibility/fideo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fideo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fideo/ai-preferences/fideo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fideo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fideo/data-license/fideo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fideo-data-license.yml
 created: '2026-07-17'
 description: Fideo Intelligence is a Denver-based identity intelligence and fraud-prevention platform, spun out of FullContact in 2024 and backed by Foundry Group, Baird Capital, and Blue Note Ventures. Fideo turns fragmented personal identifiers — email, phone, SSN, name, postal address, IP address, and social handles — into real-time fraud and identity-verification signals drawn from an identity graph spanning billions of identities. Its two products, Verify (a single-call, real-time identity-verification and risk-scoring API that runs dozens of checks across breach, sanctions/watchlist, email, phone, location, device, and synthetic-identity dimensions) and Signals (modular identity-intelligence bundles that enrich existing fraud models), serve banks, credit unions, neobanks, fintechs, payments companies, and financial-crime and compliance teams for KYC, AML, onboarding, account-takeover, and payment-fraud use cases. The REST API is served at https://api.fideo.ai with bearer API-key authentication
   and JSON payloads, and is documented on a ReadMe developer hub.
@@ -150,26 +179,37 @@ network: true
 overview: 'Fideo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Identity Verification, Fraud Prevention, and Identity Intelligence.
 
 
-  Fideo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, changelog, and 14 more developer resources.'
-random_paper: 15
+  Fideo''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, support, changelog, and 19 more developer resources.'
+random_paper: 25
 score:
   band: thin
-  composite: 34.7
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 34.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.01
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -177,7 +217,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 30.8
+  previous_composite: 35.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -186,9 +226,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

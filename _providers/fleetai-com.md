@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 41.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 67
   human_in_the_loop: 0
-  name: Fleetai Com Agentic Access
+  name: Fleet Agentic Access
   operation_count: 139
   slug: fleetai-com-agentic-access
   summary_line: 139 operations · 67 acting
@@ -112,7 +116,7 @@ apis:
   description: The verifiers API from Fleet — 9 operation(s) for verifiers.
   name: Fleet Verifiers API
   slug: fleetai-com-verifiers-api
-artifact_total: 32
+artifact_total: 60
 common:
 - group: other
   href: https://artifacts.apis.io/fleetai-com/capabilities/fleetai-com-capability-edges.yml
@@ -297,10 +301,59 @@ common:
   title: ''
   type: CookiePolicy
   url: https://fleetai.com/cookies
+- group: commercial
+  href: https://artifacts.apis.io/fleetai-com/terms/fleetai-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fleetai-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fleetai-com/privacy/fleetai-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fleetai-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fleetai-com/eligibility/fleetai-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fleetai-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fleetai-com/ai-preferences/fleetai-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fleetai-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fleetai-com/data-license/fleetai-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fleetai-com-data-license.yml
 created: '2026-10-27'
 description: 'Fleet (Fleet AI, Inc.) is an applied research lab that builds environments: diverse, high-fidelity simulated training gyms that model real-world work so AI agents can practice tasks while humans provide supervision. It works with frontier labs, hyperscalers and enterprises on evals and environments for agents, and is backed by Sequoia Capital, Menlo Ventures and SV Angel. Its public site lists no public API; its documentation host (docs.fleetai.com) redirects to a login page.'
 image: https://fleetai.com/images/OG-Image.jpg
 json_schemas:
+- name: AccountResponse
+  property_count: 7
+  slug: fleetai-com-account-response
+- name: APIKeyIdentity
+  property_count: 2
+  slug: fleetai-com-apikey-identity
+- name: ArtifactOut
+  property_count: 10
+  slug: fleetai-com-artifact-out
+- name: AttachmentListResponse
+  property_count: 1
+  slug: fleetai-com-attachment-list-response
+- name: AuditList
+  property_count: 1
+  slug: fleetai-com-audit-list
+- name: AuditReceipt
+  property_count: 9
+  slug: fleetai-com-audit-receipt
+- name: BrowserMcpToolsResource
+  property_count: 4
+  slug: fleetai-com-browser-mcp-tools-resource
+- name: BrowserResource
+  property_count: 14
+  slug: fleetai-com-browser-resource
 - name: CounselDeskTaskQAStateResponse
   property_count: 20
   slug: fleetai-com-counsel-desk-task-qastate-response
@@ -313,9 +366,69 @@ json_schemas:
 - name: JobCreateRequestPayload
   property_count: 85
   slug: fleetai-com-job-create-request-payload
+- name: NetworkNdjsonReplayRequest
+  property_count: 2
+  slug: fleetai-com-network-ndjson-replay-request
+- name: NetworkNdjsonReplayResponse
+  property_count: 19
+  slug: fleetai-com-network-ndjson-replay-response
+- name: PreflightRequest
+  property_count: 1
+  slug: fleetai-com-preflight-request
+- name: PublicBrowserCreateRequest
+  property_count: 6
+  slug: fleetai-com-public-browser-create-request
+- name: ResumeRequest
+  property_count: 9
+  slug: fleetai-com-resume-request
+- name: RetryRequest
+  property_count: 3
+  slug: fleetai-com-retry-request
+- name: RunRequest
+  property_count: 11
+  slug: fleetai-com-run-request
+- name: SalesProductOptionsResponse
+  property_count: 1
+  slug: fleetai-com-sales-product-options-response
+- name: SeedDownloadURLResponse
+  property_count: 6
+  slug: fleetai-com-seed-download-urlresponse
+- name: SeedGenCandidateDetail
+  property_count: 17
+  slug: fleetai-com-seed-gen-candidate-detail
+- name: SeedGenReview
+  property_count: 4
+  slug: fleetai-com-seed-gen-review
+- name: SeedGenRunDetail
+  property_count: 14
+  slug: fleetai-com-seed-gen-run-detail
+- name: SeedGenSeedView
+  property_count: 7
+  slug: fleetai-com-seed-gen-seed-view
+- name: SeedGenTableRows
+  property_count: 7
+  slug: fleetai-com-seed-gen-table-rows
+- name: SessionGradingResponse
+  property_count: 1
+  slug: fleetai-com-session-grading-response
+- name: SessionReferenceTracesResponse
+  property_count: 9
+  slug: fleetai-com-session-reference-traces-response
+- name: StuckCancellationRequest
+  property_count: 1
+  slug: fleetai-com-stuck-cancellation-request
+- name: TaskGroupCreateRequest
+  property_count: 4
+  slug: fleetai-com-task-group-create-request
+- name: TaskGroupResponse
+  property_count: 11
+  slug: fleetai-com-task-group-response
 - name: TaskRequest
   property_count: 23
   slug: fleetai-com-task-request
+- name: UploadAudit
+  property_count: 2
+  slug: fleetai-com-upload-audit
 - name: VerifiersExecuteRequest
   property_count: 29
   slug: fleetai-com-verifiers-execute-request
@@ -333,21 +446,21 @@ modified: '2026-10-27'
 name: Fleet
 nav: Providers
 network: true
-overview: 'Fleet publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Browsers API, Cost Attribution API, and 10 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Reinforcement Learning Environments, and Evaluation.
+overview: 'Fleet publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Browsers API, Cost Attribution API, and 10 more. Tagged areas include Company, Artificial Intelligence, AI Agents, Reinforcement Learning Environments, and Evaluation.
 
 
   The Fleet catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Fleet''s developer surface includes CLI, authentication, and 37 more developer resources.'
+  Fleet''s developer surface includes CLI, authentication, and 42 more developer resources.'
 plans:
-- name: Fleetai Com Plans Pricing
+- name: Fleet Plans Pricing
   plan_count: 0
   slug: fleetai-com-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Fleetai Com Rate Limits
+  name: Fleet Rate Limits
   slug: fleetai-com-rate-limits
 rules:
 - authorship: generated
@@ -364,29 +477,46 @@ rules:
   slug: fleetai-com-rules
 score:
   band: developing
-  composite: 43.1
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 49.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.14
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.4
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 61.9
-    developer_ergonomics: 32.7
-    discoverability: 65.0
-    operational_transparency: 21.1
+    contract_quality: 69.4
+    developer_ergonomics: 37.5
+    discoverability: 75.0
+    operational_transparency: 33.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.5
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -402,25 +532,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 38.9
+    score: 11.1
 screenshot: https://apis.io/screenshots/fleetai-com/fleetai-com-2026-11-03T132130.png
 security:
 - kind: authentication
-  name: Fleetai Com Authentication
+  name: Fleet Authentication
   slug: fleetai-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fleetai Com Domain Security
+  name: Fleet Domain Security
   slug: fleetai-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Fleetai Com Vulnerability Disclosure
+  name: Fleet Vulnerability Disclosure
   slug: fleetai-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

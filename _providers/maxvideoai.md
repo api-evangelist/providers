@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote MCP server (streamable-http, OAuth 2.1) exposing 14 tools to plan, compare and price AI video/image models, prepare an exact quote, approve a single paid generation, and recover results into a '
@@ -198,6 +202,31 @@ common:
   title: ''
   type: Subprocessors
   url: https://maxvideoai.com/legal/subprocessors
+- group: commercial
+  href: https://artifacts.apis.io/maxvideoai/terms/maxvideoai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maxvideoai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maxvideoai/privacy/maxvideoai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maxvideoai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maxvideoai/eligibility/maxvideoai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maxvideoai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/maxvideoai/ai-preferences/maxvideoai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maxvideoai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/maxvideoai/data-license/maxvideoai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maxvideoai-data-license.yml
 coverage:
   checked: '2026-09-28'
   detail: Documentation at https://maxvideoai.com/docs/mcp is HTML with no discoverable OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts.
@@ -221,39 +250,50 @@ network: true
 overview: 'MaxVideoAI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Video Generation, Image Generation, MCP, and Agent-Native.
 
 
-  MaxVideoAI''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, authentication, changelog, and 25 more developer resources.'
+  MaxVideoAI''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, authentication, changelog, and 30 more developer resources.'
 plans:
-- name: Maxvideoai Plans Pricing
+- name: MaxVideoAI Plans Pricing
   plan_count: 0
   slug: maxvideoai-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Maxvideoai Rate Limits
+  name: MaxVideoAI Rate Limits
   slug: maxvideoai-rate-limits
 scopes:
-- name: Maxvideoai Scopes
+- name: MaxVideoAI Scopes
   scope_count: 4
   slug: maxvideoai-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 28.4
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 17.9
+      score: 30.0
+      weight: 0.15
+    base: 37.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.89
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 34.0
     catalog_earned_first_party: 0.0
     catalog_gap: 81.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 46.4
+    developer_ergonomics: 66.7
     discoverability: 70.0
-    operational_transparency: 26.3
+    operational_transparency: 33.3
   previous_composite: 38.9
   provenance:
     conformance: first-party
@@ -264,10 +304,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -275,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/maxvideoai/maxvideoai-2026-10-11T110838.png
 security:
 - kind: authentication
-  name: Maxvideoai Authentication
+  name: MaxVideoAI Authentication
   slug: maxvideoai-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Maxvideoai Domain Security
+  name: MaxVideoAI Domain Security
   slug: maxvideoai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

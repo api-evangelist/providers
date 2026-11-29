@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 154
   human_in_the_loop: 0
-  name: Lianlian Global Agentic Access
+  name: LianLian Global Agentic Access
   operation_count: 316
   slug: lianlian-global-agentic-access
   summary_line: 316 operations · 154 acting
@@ -690,6 +694,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/lianlian-global-triplink-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/lianlian-global/terms/lianlian-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lianlian-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lianlian-global/privacy/lianlian-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lianlian-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lianlian-global/eligibility/lianlian-global-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lianlian-global-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lianlian-global/data-license/lianlian-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lianlian-global-data-license.yml
 created: '2026-07-17'
 description: LianLian Global (连连国际) is the cross-border payments arm of LianLian DigiTech, providing licensed collection, disbursement, foreign exchange and card issuing rails for e-commerce sellers, marketplaces, travel platforms and B2B traders moving money between China and the rest of the world. Its developer platform publishes 18 distinct API products on a Stoplight portal at developer.lianlianglobal.com — covering B2C marketplace collection, multi-currency e-wallets, global payout, B2B import/export settlement, standard remittance, tuition and travel payments, embedded Connect accounts, virtual and physical card issuing, and the OAuth 2.0 LPPE platform surface — backed by 173 published OpenAPI/Swagger specifications describing more than 550 operations. LianLian authenticates with API keys and OAuth 2.0, signs every request and webhook with RSA SHA-256 via the LLPAY-Signature header, and ships first-party Java and TypeScript SDKs, a Python sandbox CLI and three published AI agent skills
   from its LLGlobal GitHub organization.
@@ -699,14 +723,14 @@ modified: '2026-07-19'
 name: LianLian Global
 nav: Providers
 network: true
-overview: 'LianLian Global publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Agreement API, and 42 more. Tagged areas include Payments, Cross-Border Payments, Foreign Exchange, E-Commerce, and Card Issuing.
+overview: 'LianLian Global publishes 173 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Account API, Accounts API, Agreement API, and 42 more. Tagged areas include Payments, Cross-Border Payments, Foreign Exchange, E-Commerce, and Card Issuing.
 
 
   The LianLian Global catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 49 more developer resources.'
-random_paper: 22
+  LianLian Global''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 53 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -721,15 +745,32 @@ rules:
     warn: 15
   slug: lianlian-global-rules
 scopes:
-- name: Lianlian Global Scopes
+- name: LianLian Global Scopes
   scope_count: 1
   slug: lianlian-global-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 45.1
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.86
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -737,12 +778,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 52.6
+    contract_quality: 54.1
     developer_ergonomics: 85.7
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -750,7 +791,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 45.1
+  previous_composite: 45.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -766,9 +807,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -776,11 +817,11 @@ score:
 screenshot: https://apis.io/screenshots/lianlian-global/lianlian-global-2026-07-25T225015.png
 security:
 - kind: authentication
-  name: Lianlian Global Authentication
+  name: LianLian Global Authentication
   slug: lianlian-global-authentication
   summary_line: apiKey/http/oauth2 · 6 schemes
 - kind: domain-security
-  name: Lianlian Global Domain Security
+  name: LianLian Global Domain Security
   slug: lianlian-global-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

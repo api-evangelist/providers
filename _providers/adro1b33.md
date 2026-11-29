@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 54.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 187
   human_in_the_loop: 3
-  name: Adro1B33 Agentic Access
+  name: ADRO Agentic Access
   operation_count: 334
   slug: adro1b33-agentic-access
   summary_line: 334 operations · 187 acting · 3 human-in-the-loop
@@ -273,7 +277,7 @@ apis:
   description: The student_team API from ADRO — 1 operation(s) for student_team.
   name: ADRO Student Team API
   slug: adro1b33-student-team-api
-artifact_total: 169
+artifact_total: 170
 common:
 - group: agent
   href: https://artifacts.apis.io/adro1b33/agentic-access/adro1b33-agentic-access.yml
@@ -458,8 +462,41 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/adro1b33-scopes.yml
+- group: commercial
+  href: https://artifacts.apis.io/adro1b33/terms/adro1b33-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/adro1b33-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/adro1b33/privacy/adro1b33-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adro1b33-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/adro1b33/eligibility/adro1b33-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/adro1b33-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/adro1b33/ai-preferences/adro1b33-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/adro1b33-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/adro1b33/data-license/adro1b33-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/adro1b33-data-license.yml
 created: '2026-09-07'
 description: ADRO, Inc. (에이드로) is a South Korean mobility aerotech company in Yongin-si, Gyeonggi-do that designs and manufactures aerospace-grade carbon-fiber aerodynamic components for global automotive brands, and that has extended into software with AOX (Aerodynamic Optimization eXperience) — a web-based, GPU- and HPC-backed aerodynamic design and optimization platform operated at aoxlabs.com that takes a CAD or STL geometry through meshing, CFD simulation, shape optimization and post-processing without requiring CFD expertise. The AOX platform is backed by a public Django REST Framework contract at api.aoxlabs.com serving a 231-operation OpenAPI 3.0.3 document covering projects, jobs, LES runs, sketch sessions, patches, artifacts, assets, teams, credits, plans, subscriptions and payments. The company's US direct-to-consumer parts storefront at adro.com is a Shopify store that serves an agent-facing llms.txt and a live Universal Commerce Protocol (UCP) MCP endpoint.
+finops:
+- has_sources: true
+  method: derived
+  name: ADRO Finops
+  primary_unit: ''
+  service_category: ''
+  slug: adro1b33-finops
+  template: true
 image: https://aoxlabs.com/logos/AOX_Main_dark.png
 json_schemas:
 - name: AgentAttachmentInitResponse
@@ -809,21 +846,21 @@ modified: '2026-10-20'
 name: ADRO
 nav: Providers
 network: true
-overview: 'ADRO publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, AI API, Announcements API, and 42 more. Tagged areas include Aerodynamics, Computational Fluid Dynamics, Simulation, Automotive, and Engineering.
+overview: 'ADRO publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Accounts API, AI API, Announcements API, and 42 more. Tagged areas include Aerodynamics, Computational Fluid Dynamics, Simulation, Automotive, and Engineering.
 
 
   The ADRO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ADRO''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, changelog, and 32 more developer resources.'
+  ADRO''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, changelog, and 37 more developer resources.'
 plans:
-- name: Adro1B33 Plans Pricing
+- name: ADRO Plans Pricing
   plan_count: 5
   slug: adro1b33-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Adro1B33 Rate Limits
+  name: ADRO Rate Limits
   slug: adro1b33-rate-limits
 rules:
 - authorship: generated
@@ -839,28 +876,45 @@ rules:
     warn: 1
   slug: adro1b33-rules
 scopes:
-- name: Adro1B33 Scopes
+- name: ADRO Scopes
   scope_count: 4
   slug: adro1b33-scopes
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 41.9
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 53.1
+    contract_quality: 57.8
     developer_ergonomics: 23.2
     discoverability: 66.7
-    operational_transparency: 28.9
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -868,7 +922,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 41.3
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -884,9 +938,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -894,15 +948,15 @@ score:
 screenshot: https://apis.io/screenshots/adro1b33/adro1b33-2026-10-11T092845.png
 security:
 - kind: authentication
-  name: Adro1B33 Authentication
+  name: ADRO Authentication
   slug: adro1b33-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Adro1B33 Domain Security
+  name: ADRO Domain Security
   slug: adro1b33-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Adro1B33 Trust Center
+  name: ADRO Trust Center
   slug: adro1b33-trust-center
   summary_line: ISO/IEC 27001:2022, TISAX
 skill_count: 3

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 175
   human_in_the_loop: 10
@@ -215,6 +219,7 @@ apis:
   slug: fortanix-marketplace-api
 - baseURL: https://amer.smartkey.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The Misc API from Fortanix — 9 operation(s) for misc.
   name: Fortanix Misc API
   slug: fortanix-misc-api
@@ -250,6 +255,7 @@ apis:
   slug: fortanix-stats-api
 - baseURL: https://ccm.fortanix.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Fortanix — 1 operation(s) for system.
   name: Fortanix System API
   slug: fortanix-system-api
@@ -498,14 +504,14 @@ modified: '2026-08-01'
 name: Fortanix
 nav: Providers
 network: true
-overview: 'Fortanix publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Confidential Computing Manager REST API, Account Extensions API, Accounts API, and 47 more. Tagged areas include Company, Security, Encryption, Key Management, and Cryptography.
+overview: 'Fortanix publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Confidential Computing Manager REST API, Account Extensions API, Accounts API, and 47 more. Tagged areas include Company, Security, Encryption, Key Management, and Cryptography.
 
 
   The Fortanix catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Fortanix''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, developer console, and 32 more developer resources.'
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -526,23 +532,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 55.2
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.59
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.4
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 48.8
+    contract_quality: 53.2
     developer_ergonomics: 80.4
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 45.8
+    operational_transparency: 42.9
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -559,9 +582,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

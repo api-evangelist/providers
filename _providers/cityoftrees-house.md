@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Cityoftrees House Agentic Access
+  name: City of Trees House Agentic Access
   operation_count: 4
   slug: cityoftrees-house-agentic-access
   summary_line: 4 operations · 1 acting
@@ -48,6 +52,7 @@ api_count: 2
 apis:
 - baseURL: https://cityoftrees.house
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agent API from City of Trees House — 4 operation(s) for agent.
   name: City of Trees House Agent API
   slug: cityoftrees-house-agent-api
@@ -144,6 +149,26 @@ common:
   title: ''
   type: Blog
   url: https://cityoftrees.house/blog
+- group: commercial
+  href: https://artifacts.apis.io/cityoftrees-house/terms/cityoftrees-house-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cityoftrees-house-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cityoftrees-house/privacy/cityoftrees-house-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cityoftrees-house-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cityoftrees-house/eligibility/cityoftrees-house-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cityoftrees-house-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cityoftrees-house/ai-preferences/cityoftrees-house-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cityoftrees-house-ai-preferences.yml
 created: '2026-11-03'
 description: City of Trees House is a West Sacramento family‑run vacation rental offering a house for groups of up to 10. Guests enjoy a full kitchen, hot tub, game room, and live availability booking directly through the site. The hosts, Ryan and Ashley, emphasize hospitality, local experiences, and a personal touch, providing a comfortable, tree‑filled retreat for travelers seeking a home‑like stay in the Sacramento area.
 image: https://cityoftrees.house/city-of-trees-photos/living-room-tv-and-conversation-seating.webp
@@ -174,14 +199,14 @@ modified: '2026-11-03'
 name: City of Trees House
 nav: Providers
 network: true
-overview: 'City of Trees House publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Agent API. Tagged areas include Vacation Rentals, West Sacramento, Family Run, Hospitality, and Vacation Home.
+overview: 'City of Trees House publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: Agent API. Tagged areas include Vacation Rentals, West Sacramento, Family Run, Hospitality, and Vacation Home.
 
 
   The City of Trees House catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  City of Trees House''s developer surface includes engineering blog and 18 more developer resources.'
-random_paper: 18
+  City of Trees House''s developer surface includes engineering blog and 22 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -196,22 +221,47 @@ rules:
     warn: 2
   slug: cityoftrees-house-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.75
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 56.5
-    developer_ergonomics: 3.0
-    discoverability: 65.0
+    contract_quality: 63.5
+    developer_ergonomics: 4.2
+    discoverability: 75.0
     operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -227,16 +277,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Cityoftrees House Domain Security
+  name: City of Trees House Domain Security
   slug: cityoftrees-house-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

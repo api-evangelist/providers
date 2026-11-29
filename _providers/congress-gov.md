@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.3
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Congress Gov Agentic Access
+  name: Congress.gov API Agentic Access
   operation_count: 108
   slug: congress-gov-agentic-access
   summary_line: 108 operations
@@ -285,33 +289,33 @@ created: '2026-06-13'
 description: The official REST API for the United States Congress, provided by the Library of Congress. It offers public access to machine-readable legislative data including bills, amendments, laws, committee reports, the Congressional Record, nominations, treaties, CRS reports, house votes, hearings, and member information. The API is free to use and requires a key obtained via the Data.gov signup page. Responses are available in JSON or XML format, with version 3 (v3) as the current release.
 examples:
 - key_count: 3
-  name: Congress Gov Amendment List Example
+  name: Congress.gov API Amendment List Example
   slug: congress-gov-amendment-list-example
 - key_count: 2
-  name: Congress Gov Bill Detail Example
+  name: Congress.gov API Bill Detail Example
   slug: congress-gov-bill-detail-example
 - key_count: 3
-  name: Congress Gov Bill List Example
+  name: Congress.gov API Bill List Example
   slug: congress-gov-bill-list-example
 - key_count: 3
-  name: Congress Gov Committee List Example
+  name: Congress.gov API Committee List Example
   slug: congress-gov-committee-list-example
 - key_count: 1
-  name: Congress Gov Congressional Record Example
+  name: Congress.gov API Congressional Record Example
   slug: congress-gov-congressional-record-example
 - key_count: 3
-  name: Congress Gov Member List Example
+  name: Congress.gov API Member List Example
   slug: congress-gov-member-list-example
 - key_count: 3
-  name: Congress Gov Nomination List Example
+  name: Congress.gov API Nomination List Example
   slug: congress-gov-nomination-list-example
 - key_count: 3
-  name: Congress Gov Treaty List Example
+  name: Congress.gov API Treaty List Example
   slug: congress-gov-treaty-list-example
 finops:
 - has_sources: false
   method: generated
-  name: Congress Gov Finops
+  name: Congress.gov API Finops
   primary_unit: ''
   service_category: ''
   slug: congress-gov-finops
@@ -733,7 +737,7 @@ modified: '2026-06-13'
 name: Congress.gov API
 nav: Providers
 network: true
-overview: 'Congress.gov API publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amendments API, Bill API, Bound Congressional Record API, and 17 more. Tagged areas include Government, Legislative, Congress, Bills, and Amendments.
+overview: 'Congress.gov API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Amendments API, Bill API, Bound Congressional Record API, and 17 more. Tagged areas include Government, Legislative, Congress, Bills, and Amendments.
 
 
   The Congress.gov API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -741,13 +745,13 @@ overview: 'Congress.gov API publishes 20 API contracts indexed on the [APIs.io](
 
   Congress.gov API''s developer surface includes authentication, documentation, engineering blog, pricing, signup flow, changelog, and 9 more developer resources.'
 plans:
-- name: Congress Gov Plans Pricing
+- name: Congress.gov API Plans Pricing
   plan_count: 1
   slug: congress-gov-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 3
-  name: Congress Gov Rate Limits
+  name: Congress.gov API Rate Limits
   slug: congress-gov-rate-limits
 rules:
 - authorship: generated
@@ -763,7 +767,18 @@ rules:
   slug: congress-gov-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.0
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 35.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.92
   coverage:
     artifact_dirs: 19
     catalog_earned: 53.3
@@ -773,13 +788,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 49.6
+    contract_quality: 54.8
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 36.0
+    operational_transparency: 26.2
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -792,9 +807,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -803,11 +818,11 @@ score:
 screenshot: https://apis.io/screenshots/congress-gov/congress-gov-2026-06-20T174909.png
 security:
 - kind: authentication
-  name: Congress Gov Authentication
+  name: Congress.gov API Authentication
   slug: congress-gov-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Congress Gov Domain Security
+  name: Congress.gov API Domain Security
   slug: congress-gov-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: congress-gov

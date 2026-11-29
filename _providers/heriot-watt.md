@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: The university's own institutional repository of theses and research outputs, running DSpace 8 on www.ros.hw.ac.uk — a host under Heriot-Watt's registrable domain with a matching PTR record, an open.a
@@ -151,13 +155,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/heriot-watt/terms/heriot-watt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heriot-watt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heriot-watt/privacy/heriot-watt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heriot-watt-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/heriot-watt/data-license/heriot-watt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heriot-watt-data-license.yml
 created: '2026-06-03'
 description: 'Heriot-Watt University is a public research university based in Edinburgh, Scotland, with further campuses in the Scottish Borders, Orkney, Dubai and Malaysia, ROR 04mghma93. Its programmable footprint is small but — unusually for this cohort — not empty and not entirely rented. Two surfaces are genuinely institution-operated and openly callable without credentials: the Research Output Service (ROS) at www.ros.hw.ac.uk, a DSpace 8 deployment on the university''s own domain with a live OAI-PMH 2.0 endpoint and an unauthenticated DSpace REST/HAL API over its theses and research outputs; and the university''s SAML 2.0 identity provider, registered in the UK Access Management Federation as Heriot-Watt University, whose signed metadata is machine-readable through the federation''s MDQ service. Everything else that looks like a Heriot-Watt API is a vendor platform the university rents under its own name and is recorded here as a tenant relationship, not as Heriot-Watt engineering:
   the research portal at researchportal.hw.ac.uk is Elsevier Pure (the host CNAMEs to hwu.elsevierpure.com), library discovery at discovery.hw.ac.uk is Ex Libris Primo, canvas.hw.ac.uk is Instructure Canvas, and hw.ac.libcal.com is Springshare LibCal. Heriot-Watt operates no central developer portal, no public API documentation, no open-data portal and no course-catalog or timetabling API; the programme search at hw.ac.uk is server-rendered HTML with no JSON backend, and timetable.hw.ac.uk, though on the university''s own network, exposes no reachable public endpoint.'
 finops:
 - has_sources: true
   method: generated
-  name: Heriot Watt Finops
+  name: Heriot-Watt University Finops
   primary_unit: ''
   service_category: Education
   slug: heriot-watt-finops
@@ -179,21 +198,32 @@ overview: 'Heriot-Watt University is listed with 6 APIs on the [APIs.io](https:/
   The Heriot-Watt University catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Heriot-Watt University''s developer surface includes status page, engineering blog, support, API reference, and 17 more developer resources.'
+  Heriot-Watt University''s developer surface includes status page, engineering blog, support, API reference, and 20 more developer resources.'
 plans:
-- name: Heriot Watt Plans Pricing
+- name: Heriot-Watt University Plans Pricing
   plan_count: 2
   slug: heriot-watt-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Heriot Watt Rate Limits
+  name: Heriot-Watt University Rate Limits
   slug: heriot-watt-rate-limits
 score:
-  band: emerging
-  composite: 25.0
+  band: thin
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.92
+      facet: regulatory
+      mean: 18.4
+      score: 24.5
+      weight: 0.15
+    base: 25.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.55
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -201,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 23.8
     discoverability: 62.5
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -215,7 +245,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 25.0
+  previous_composite: 26.5
   provenance:
     conformance: first-party
   regulatory:
@@ -224,8 +254,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -234,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/heriot-watt/heriot-watt-2026-06-20T182645.png
 security:
 - kind: domain-security
-  name: Heriot Watt Domain Security
+  name: Heriot-Watt University Domain Security
   slug: heriot-watt-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Heriot Watt Vulnerability Disclosure
+  name: Heriot-Watt University Vulnerability Disclosure
   slug: heriot-watt-vulnerability-disclosure
   summary_line: security.txt
 slug: heriot-watt

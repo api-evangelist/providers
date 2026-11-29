@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 63.4
-  scored_at: '2026-11-06'
+  score: 66.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 4
-  name: Affiliatebase Io Agentic Access
+  name: AffiliateBase Agentic Access
   operation_count: 57
   slug: affiliatebase-io-agentic-access
   summary_line: 57 operations · 37 acting · 4 human-in-the-loop
@@ -104,7 +108,7 @@ apis:
   description: The Referrals API from AffiliateBase — 2 operation(s) for referrals.
   name: AffiliateBase Referrals API
   slug: affiliatebase-io-referrals-api
-artifact_total: 28
+artifact_total: 39
 asyncapis:
 - description: ''
   name: Affiliatebase Io Webhooks
@@ -279,6 +283,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.affiliatebase.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/affiliatebase-io/terms/affiliatebase-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affiliatebase-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affiliatebase-io/privacy/affiliatebase-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affiliatebase-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/affiliatebase-io/eligibility/affiliatebase-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affiliatebase-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/affiliatebase-io/ai-preferences/affiliatebase-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/affiliatebase-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/affiliatebase-io/data-license/affiliatebase-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/affiliatebase-io-data-license.yml
 created: '2026-11-01'
 description: AffiliateBase provides a modern SaaS affiliate marketing platform that integrates tightly with Stripe to track referrals, calculate recurring commissions, and automate payouts via Stripe, PayPal, or Wise. Businesses can create custom affiliate portals, manage affiliates, view real-time analytics, and access a robust REST API and webhooks for deeper integration. The service emphasizes ease of use, transparent reporting, and flexible commission structures for subscription-based companies.
 image: https://www.affiliatebase.io/og/index.png
@@ -289,15 +318,48 @@ json_schemas:
 - name: Affiliate
   property_count: 11
   slug: affiliatebase-io-affiliate
+- name: ApiKey
+  property_count: 10
+  slug: affiliatebase-io-api-key
 - name: CampaignWrite
   property_count: 28
   slug: affiliatebase-io-campaign-write
+- name: Commission
+  property_count: 8
+  slug: affiliatebase-io-commission
 - name: Coupon
   property_count: 15
   slug: affiliatebase-io-coupon
 - name: Invitation
   property_count: 11
   slug: affiliatebase-io-invitation
+- name: JsonObject
+  property_count: 0
+  slug: affiliatebase-io-json-object
+- name: Link
+  property_count: 7
+  slug: affiliatebase-io-link
+- name: PaginatedApiKeys
+  property_count: 2
+  slug: affiliatebase-io-paginated-api-keys
+- name: PaginatedCommissions
+  property_count: 2
+  slug: affiliatebase-io-paginated-commissions
+- name: PaginatedLinks
+  property_count: 2
+  slug: affiliatebase-io-paginated-links
+- name: PaginatedPayouts
+  property_count: 2
+  slug: affiliatebase-io-paginated-payouts
+- name: PayoutExport
+  property_count: 11
+  slug: affiliatebase-io-payout-export
+- name: PayoutRun
+  property_count: 9
+  slug: affiliatebase-io-payout-run
+- name: Payout
+  property_count: 8
+  slug: affiliatebase-io-payout
 - name: Referral
   property_count: 8
   slug: affiliatebase-io-referral
@@ -311,21 +373,21 @@ modified: '2026-11-01'
 name: AffiliateBase
 nav: Providers
 network: true
-overview: 'AffiliateBase publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Affiliate Coupons API, Affiliates API, API Keys API, and 8 more. Tagged areas include Software-as-a-Service, Affiliate Marketing, Stripe, Payments, and Marketing Automation.
+overview: 'AffiliateBase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Affiliate Coupons API, Affiliates API, API Keys API, and 8 more. Tagged areas include Software-as-a-Service, Affiliate Marketing, Stripe, Payments, and Marketing Automation.
 
 
   The AffiliateBase catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AffiliateBase''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, pricing, and 29 more developer resources.'
+  AffiliateBase''s developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, support, pricing, and 34 more developer resources.'
 plans:
-- name: Affiliatebase Io Plans Pricing
+- name: AffiliateBase Plans Pricing
   plan_count: 0
   slug: affiliatebase-io-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: Affiliatebase Io Rate Limits
+  name: AffiliateBase Rate Limits
   slug: affiliatebase-io-rate-limits
 rules:
 - authorship: generated
@@ -341,29 +403,52 @@ rules:
     warn: 4
   slug: affiliatebase-io-rules
 scopes:
-- name: Affiliatebase Io Scopes
+- name: AffiliateBase Scopes
   scope_count: 0
   slug: affiliatebase-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.9
+  band: strong
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.29
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 66.8
-    developer_ergonomics: 35.1
-    discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 53.5
+    contract_quality: 74.2
+    developer_ergonomics: 56.5
+    discoverability: 83.9
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -379,25 +464,24 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Affiliatebase Io Authentication
+  name: AffiliateBase Authentication
   slug: affiliatebase-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Affiliatebase Io Domain Security
+  name: AffiliateBase Domain Security
   slug: affiliatebase-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Affiliatebase Io Vulnerability Disclosure
+  name: AffiliateBase Vulnerability Disclosure
   slug: affiliatebase-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

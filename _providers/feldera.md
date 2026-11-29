@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
@@ -267,6 +271,11 @@ common:
   title: ''
   type: Website
   url: https://www.feldera.com
+- group: operate
+  href: https://artifacts.apis.io/feldera/deprecation/feldera-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/feldera-deprecation-policy.yml
 created: '2026-07-17'
 description: Feldera is an incremental compute engine for running complex SQL data pipelines in real time. Rather than reprocessing entire datasets, it updates materialized views proportionally to the changes in the input data, delivering low-latency, low-cost results for use cases such as fraud detection, feature engineering, change data capture, and real-time dashboards. Feldera is built on the DBSP incremental computation theory and is available as an open-source engine, a self-hosted enterprise platform, and a hosted online sandbox (try.feldera.com). Developers define pipelines as SQL programs with input/output connectors and manage them through the Feldera REST API, a Python client, and the fda CLI. Backed by Costanoa Ventures.
 finops:
@@ -283,18 +292,18 @@ modified: '2026-07-19'
 name: Feldera
 nav: Providers
 network: true
-overview: 'Feldera publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Input Connectors API, Metrics & Debugging API, Output Connectors API, and 3 more. Tagged areas include Company, Data Infrastructure, Streaming, SQL, and Incremental View Maintenance.
+overview: 'Feldera publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Input Connectors API, Metrics & Debugging API, Output Connectors API, and 3 more. Tagged areas include Company, Data Infrastructure, Streaming, SQL, and Incremental View Maintenance.
 
 
   The Feldera catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Feldera''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 29 more developer resources.'
+  Feldera''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 30 more developer resources.'
 plans:
 - name: Feldera Plans Pricing
   plan_count: 2
   slug: feldera-plans-pricing
-random_paper: 3
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -310,9 +319,26 @@ rules:
   slug: feldera-rules
 score:
   band: strong
-  composite: 64.4
+  composite: 62.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 59.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.53
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -320,13 +346,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 52.2
+    contract_quality: 57.2
     developer_ergonomics: 86.9
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 64.4
+    operational_transparency: 45.2
+  previous_composite: 62.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -342,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -14,6 +14,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Adlumininc Agentic Access
+  name: Adlumin Agentic Access
   operation_count: 11
   slug: adlumininc-agentic-access
   summary_line: 11 operations · 1 acting
@@ -262,7 +267,7 @@ description: Adlumin is an N-able company providing a cloud-native security oper
 finops:
 - has_sources: true
   method: derived
-  name: Adlumininc Finops
+  name: Adlumin Finops
   primary_unit: ''
   service_category: ''
   slug: adlumininc-finops
@@ -277,7 +282,7 @@ modified: '2026-10-06'
 name: Adlumin
 nav: Providers
 network: true
-overview: 'Adlumin publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including At-Risk Assets API, Compliance API, Detections API, and 4 more. Tagged areas include Security, Cybersecurity, Managed Detection and Response, Extended Detection and Response, and SIEM.
+overview: 'Adlumin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including At-Risk Assets API, Compliance API, Detections API, and 4 more. Tagged areas include Security, Cybersecurity, Managed Detection and Response, Extended Detection and Response, and SIEM.
 
 
   The Adlumin catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -285,13 +290,13 @@ overview: 'Adlumin publishes 7 API contracts indexed on the [APIs.io](https://ap
 
   Adlumin''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 31 more developer resources.'
 plans:
-- name: Adlumininc Plans Pricing
+- name: Adlumin Plans Pricing
   plan_count: 0
   slug: adlumininc-plans-pricing
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Adlumininc Rate Limits
+  name: Adlumin Rate Limits
   slug: adlumininc-rate-limits
 rules:
 - authorship: generated
@@ -308,23 +313,40 @@ rules:
   slug: adlumininc-rules
 score:
   band: developing
-  composite: 51.0
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.35
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 40.4
     contract_governance: 31.8
-    contract_quality: 53.3
+    contract_quality: 58.0
     developer_ergonomics: 49.4
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 45.3
+    operational_transparency: 42.9
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -341,24 +363,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/adlumininc/adlumininc-2026-10-11T092815.png
 security:
 - kind: authentication
-  name: Adlumininc Authentication
+  name: Adlumin Authentication
   slug: adlumininc-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Adlumininc Domain Security
+  name: Adlumin Domain Security
   slug: adlumininc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Adlumininc Vulnerability Disclosure
+  name: Adlumin Vulnerability Disclosure
   slug: adlumininc-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

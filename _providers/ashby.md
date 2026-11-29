@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.9
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 164
   human_in_the_loop: 0
@@ -53,266 +57,804 @@ apis:
   baseurl_source: spec
   description: The API Key API from Ashby — 1 operation(s) for api key.
   name: Ashby API Key API
+  phrasing_intents:
+  - id: apiKeyInfo
+    intent: Get information about the current API key
+    question: Which API key is my current request using?
+  phrasing_ops: 1
   slug: ashby-api-key-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Application API from Ashby — 12 operation(s) for application.
   name: Ashby Application API
+  phrasing_intents:
+  - id: applicationChangeSource
+    intent: Change an application's source
+    question: How do I change which source a candidate application came from?
+  - id: applicationChangeStage
+    intent: Move an application to a new stage
+    question: How do I advance a candidate's application to a new interview stage?
+  - id: applicationCreate
+    intent: Submit a candidate for a job
+    question: How do I submit a candidate for a job posting from my ATS?
+  - id: applicationInfo
+    intent: Get details of a single application
+    question: How do I pull up the full details of one candidate application in Ashby?
+  - id: applicationList
+    intent: List all applications
+    question: Which applications are still in progress across the company?
+  - id: applicationTransfer
+    intent: Move an application to another job
+    question: How do I transfer an application to a different job posting?
+  - id: applicationUpdate
+    intent: Update an application
+    question: How do I move a candidate's application to a new source?
+  - id: applicationUpdateHistory
+    intent: Change an application's history entries
+    question: How do I set or clear the entered stage time on an application?
+  phrasing_ops: 12
   slug: ashby-application-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Application Feedback API from Ashby — 2 operation(s) for application feedback.
   name: Ashby Application Feedback API
+  phrasing_intents:
+  - id: applicationFeedbackList
+    intent: List interview feedback for an application
+    question: What feedback forms and scores were submitted for a candidate's application?
+  - id: applicationfeedbacksubmit
+    intent: Submit interview feedback for an application
+    question: How do I submit interview feedback for a candidate?
+  phrasing_ops: 2
   slug: ashby-application-feedback-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Application Form API from Ashby — 1 operation(s) for application form.
   name: Ashby Application Form API
+  phrasing_intents:
+  - id: applicationformsubmit
+    intent: Submit an application form for a job
+    question: How do I apply to a job posting through the careers page?
+  phrasing_ops: 1
   slug: ashby-application-form-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Application Hiring Team Role API from Ashby — 1 operation(s) for application hiring team role.
   name: Ashby Application Hiring Team Role API
+  phrasing_intents:
+  - id: applicationHiringTeamRoleList
+    intent: List hiring team roles for applications
+    question: What hiring team roles are available for applications in my organization?
+  phrasing_ops: 1
   slug: ashby-application-hiring-team-role-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Approval API from Ashby — 1 operation(s) for approval.
   name: Ashby Approval API
+  phrasing_intents:
+  - id: approvalList
+    intent: List approvals in the organization
+    question: Which approvals exist across my organization?
+  phrasing_ops: 1
   slug: ashby-approval-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Approval Definition API from Ashby — 1 operation(s) for approval definition.
   name: Ashby Approval Definition API
+  phrasing_intents:
+  - id: approvalDefinitionUpdate
+    intent: Create or update an approval definition
+    question: How do I require approval for a candidate or offer?
+  phrasing_ops: 1
   slug: ashby-approval-definition-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Archive Reason API from Ashby — 1 operation(s) for archive reason.
   name: Ashby Archive Reason API
+  phrasing_intents:
+  - id: archivereasonlist
+    intent: List archive reasons
+    question: What archive reasons are set up for archiving interview plans?
+  phrasing_ops: 1
   slug: ashby-archive-reason-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Assessment API from Ashby — 6 operation(s) for assessment.
   name: Ashby Assessment API
+  phrasing_intents:
+  - id: assessmentAddCompletedToCandidate
+    intent: Add a completed assessment to a candidate
+    question: How do I record a completed assessment for a candidate?
+  - id: assessmentStart
+    intent: Start an assessment for a candidate
+    question: How do I kick off an assessment for a candidate?
+  - id: assessmentList
+    intent: List assessments the partner supports
+    question: Which assessment types does my partner support?
+  - id: assessmentUpdate
+    intent: Update an assessment's status
+    question: How do I report an assessment as passed or failed?
+  - id: assessmentCancel
+    intent: Cancel an assessment
+    question: How do I cancel an assessment that's no longer needed?
+  - id: assessmentPartnerCustomFieldList
+    intent: List custom fields for assessments
+    question: Which custom fields can I sync for assessments?
+  phrasing_ops: 6
   slug: ashby-assessment-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Brand API from Ashby — 1 operation(s) for brand.
   name: Ashby Brand API
+  phrasing_intents:
+  - id: brandList
+    intent: List the organization's brands
+    question: Which brand templates exist for our organization?
+  phrasing_ops: 1
   slug: ashby-brand-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Candidate API from Ashby — 19 operation(s) for candidate.
   name: Ashby Candidate API
+  phrasing_intents:
+  - id: candidateAddEmailMessage
+    intent: Add an email to a candidate's profile
+    question: How do I import an email from our email provider into a candidate's profile?
+  - id: candidateaddproject
+    intent: Add a candidate to a project
+    question: How do I put a candidate into a project?
+  - id: candidateAddTag
+    intent: Add a tag to a candidate
+    question: How do I tag a candidate?
+  - id: candidateAnonymize
+    intent: Anonymize a candidate
+    question: How do I anonymize a candidate's profile?
+  - id: candidateCreate
+    intent: Create a candidate
+    question: How do I add a new candidate to the database?
+  - id: candidateCreateNote
+    intent: Add a note to a candidate
+    question: How do I leave a note on a candidate's profile?
+  - id: candidateInfo
+    intent: Get a single candidate
+    question: How do I look up one candidate by their id?
+  - id: candidateList
+    intent: List all candidates
+    question: Who are all the candidates in our organization?
+  phrasing_ops: 19
   slug: ashby-candidate-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Candidate Tag API from Ashby — 3 operation(s) for candidate tag.
   name: Ashby Candidate Tag API
+  phrasing_intents:
+  - id: candidateTagArchive
+    intent: Archive a candidate tag
+    question: How do I archive a candidate tag that's no longer used?
+  - id: candidatetagcreate
+    intent: Create a candidate tag
+    question: How do I create a new tag for categorizing candidates?
+  - id: candidateTagList
+    intent: List candidate tags
+    question: What candidate tags exist in my hiring process?
+  phrasing_ops: 3
   slug: ashby-candidate-tag-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Close Reason API from Ashby — 1 operation(s) for close reason.
   name: Ashby Close Reason API
+  phrasing_intents:
+  - id: closeReasonList
+    intent: List job close reasons
+    question: What close reasons are used to close job offers?
+  phrasing_ops: 1
   slug: ashby-close-reason-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Communication Template API from Ashby — 1 operation(s) for communication template.
   name: Ashby Communication Template API
+  phrasing_intents:
+  - id: communicationTemplateList
+    intent: List enabled communication templates
+    question: Which communication templates are enabled in my Ashby instance?
+  phrasing_ops: 1
   slug: ashby-communication-template-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Custom Field API from Ashby — 6 operation(s) for custom field.
   name: Ashby Custom Field API
+  phrasing_intents:
+  - id: customFieldCreate
+    intent: Create a custom field
+    question: How do I add a new custom field to a candidate record?
+  - id: customFieldInfo
+    intent: Get a custom field
+    question: What type and values does a custom field have?
+  - id: customFieldList
+    intent: List custom fields
+    question: What custom fields exist in my Ashby instance?
+  - id: customFieldSetValue
+    intent: Set one custom field value
+    question: How do I set a single custom field on a candidate?
+  - id: customFieldSetValues
+    intent: Set several custom fields at once
+    question: How do I update multiple custom fields on one object in one call?
+  - id: customFieldUpdateSelectableValues
+    intent: Update a custom field's values
+    question: How do I add or remove options on a select custom field?
+  phrasing_ops: 6
   slug: ashby-custom-field-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Department API from Ashby — 2 operation(s) for department.
   name: Ashby Department API
+  phrasing_intents:
+  - id: departmentInfo
+    intent: Get a department's details
+    question: What are the details of a department by its ID?
+  - id: departmentList
+    intent: List all departments
+    question: Which departments exist in my organization?
+  phrasing_ops: 2
   slug: ashby-department-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Department & Team API from Ashby — 5 operation(s) for department & team.
   name: Ashby Department & Team API
+  phrasing_intents:
+  - id: departmentcreate
+    intent: Create a department
+    question: How do I create a new department in Ashby?
+  - id: departmentarchive
+    intent: Archive a department
+    question: How do I archive a department I no longer use?
+  - id: departmentrestore
+    intent: Restore an archived department
+    question: How do I bring back a department I archived?
+  - id: departmentmove
+    intent: Move a department under another parent
+    question: How do I move a department under a different parent?
+  - id: departmentupdate
+    intent: Rename a department
+    question: How do I rename an existing department?
+  phrasing_ops: 5
   slug: ashby-department-team-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Feedback Form Definition API from Ashby — 2 operation(s) for feedback form definition.
   name: Ashby Feedback Form Definition API
+  phrasing_intents:
+  - id: feedbackFormDefinitionInfo
+    intent: Get one feedback form definition
+    question: What questions does a particular feedback form ask?
+  - id: feedbackFormDefinitionList
+    intent: List feedback form definitions
+    question: Which feedback forms are configured in our hiring process?
+  phrasing_ops: 2
   slug: ashby-feedback-form-definition-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The File API from Ashby — 2 operation(s) for file.
   name: Ashby File API
+  phrasing_intents:
+  - id: fileInfo
+    intent: Get a file's download URL
+    question: How do I get the download link for a file attached to a candidate?
+  - id: fileCreateFileUploadHandle
+    intent: Create a presigned upload URL for a file
+    question: How do I upload a resume or file directly to storage without sending bytes through the API?
+  phrasing_ops: 2
   slug: ashby-file-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Hiring Team API from Ashby — 2 operation(s) for hiring team.
   name: Ashby Hiring Team API
+  phrasing_intents:
+  - id: hiringteamaddmember
+    intent: Add a user to a hiring team
+    question: How do I add a recruiter to a hiring team for an application?
+  - id: hiringteamremovemember
+    intent: Remove a user from a hiring team
+    question: How do I take a recruiter off a hiring team?
+  phrasing_ops: 2
   slug: ashby-hiring-team-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Hiring Team Role API from Ashby — 1 operation(s) for hiring team role.
   name: Ashby Hiring Team Role API
+  phrasing_intents:
+  - id: hiringteamrolelist
+    intent: List hiring team roles
+    question: What hiring team roles exist in our organization?
+  phrasing_ops: 1
   slug: ashby-hiring-team-role-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interview API from Ashby — 2 operation(s) for interview.
   name: Ashby Interview API
+  phrasing_intents:
+  - id: interviewInfo
+    intent: Get an interview's details
+    question: How do I look up the details of one interview?
+  - id: interviewList
+    intent: List all interviews
+    question: Which interviews are scheduled across the company?
+  phrasing_ops: 2
   slug: ashby-interview-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interview Event API from Ashby — 1 operation(s) for interview event.
   name: Ashby Interview Event API
+  phrasing_intents:
+  - id: interviewEventList
+    intent: List interview events for a schedule
+    question: What interview events are scheduled for a given interview schedule?
+  phrasing_ops: 1
   slug: ashby-interview-event-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interview Plan API from Ashby — 1 operation(s) for interview plan.
   name: Ashby Interview Plan API
+  phrasing_intents:
+  - id: interviewPlanList
+    intent: List published interview plans
+    question: Which interview plans have been published for interviews?
+  phrasing_ops: 1
   slug: ashby-interview-plan-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interview Schedule API from Ashby — 4 operation(s) for interview schedule.
   name: Ashby Interview Schedule API
+  phrasing_intents:
+  - id: interviewScheduleCancel
+    intent: Cancel an interview schedule
+    question: Can I cancel an interview schedule and allow it to be rescheduled?
+  - id: interviewScheduleCreate
+    intent: Schedule an interview for an application
+    question: How do I schedule a panel interview for a candidate?
+  - id: interviewScheduleList
+    intent: List interview schedules
+    question: Which interview schedules are set up in our organization?
+  - id: interviewScheduleUpdate
+    intent: Update or cancel interview events on a schedule
+    question: Can I add a new interview event to an existing schedule?
+  phrasing_ops: 4
   slug: ashby-interview-schedule-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interview Stage API from Ashby — 2 operation(s) for interview stage.
   name: Ashby Interview Stage API
+  phrasing_intents:
+  - id: interviewStageList
+    intent: List interview stages in an interview plan
+    question: What interview stages are in an interview plan?
+  - id: interviewStageInfo
+    intent: Get an interview stage's details
+    question: What are the details of a single interview stage?
+  phrasing_ops: 2
   slug: ashby-interview-stage-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interview Stage Group API from Ashby — 1 operation(s) for interview stage group.
   name: Ashby Interview Stage Group API
+  phrasing_intents:
+  - id: interviewStageGroupList
+    intent: List interview plan stages in order
+    question: What interview stages are in an interview plan, in the order they should be completed?
+  phrasing_ops: 1
   slug: ashby-interview-stage-group-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Interviewer Pool API from Ashby — 8 operation(s) for interviewer pool.
   name: Ashby Interviewer Pool API
+  phrasing_intents:
+  - id: interviewerPoolList
+    intent: List interviewer pools
+    question: Which interviewer pools exist in my hiring process?
+  - id: interviewerPoolInfo
+    intent: Get an interviewer pool
+    question: What title and training requirement does a given interviewer pool have?
+  - id: interviewerPoolCreate
+    intent: Create an interviewer pool
+    question: How do I create a new pool of interviewers?
+  - id: interviewerPoolUpdate
+    intent: Update an interviewer pool
+    question: Can I rename an existing interviewer pool?
+  - id: interviewerPoolArchive
+    intent: Archive an interviewer pool
+    question: How do I archive an interviewer pool?
+  - id: interviewerPool.restore
+    intent: Restore an archived interviewer pool
+    question: How do I bring back an interviewer pool I archived?
+  - id: interviewerPoolAddUser
+    intent: Add a user to an interviewer pool
+    question: How do I add an interviewer to a pool?
+  - id: interviewerPoolRemoveUser
+    intent: Remove a user from an interviewer pool
+    question: How do I take an interviewer out of a pool?
+  phrasing_ops: 8
   slug: ashby-interviewer-pool-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Job API from Ashby — 7 operation(s) for job.
   name: Ashby Job API
+  phrasing_intents:
+  - id: jobCreate
+    intent: Create a job
+    question: How do I create a new job in Ashby?
+  - id: jobInfo
+    intent: Get a job's details
+    question: What are the details of a specific job?
+  - id: jobList
+    intent: List jobs
+    question: Which jobs are open, closed or archived?
+  - id: jobSetStatus
+    intent: Change a job's status
+    question: How do I close a job or archive it?
+  - id: jobUpdate
+    intent: Update a job
+    question: How do I rename an existing job?
+  - id: jobUpdateCompensation
+    intent: Update a job's compensation tiers
+    question: How do I set the pay ranges for an existing job?
+  - id: jobSearch
+    intent: Search jobs by title or requisition ID
+    question: How do I find a job by its title?
+  phrasing_ops: 7
   slug: ashby-job-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Job Board API from Ashby — 1 operation(s) for job board.
   name: Ashby Job Board API
+  phrasing_intents:
+  - id: jobBoardList
+    intent: List enabled job boards
+    question: Which job boards are enabled in my Ashby instance?
+  phrasing_ops: 1
   slug: ashby-job-board-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Job Interview Plan API from Ashby — 1 operation(s) for job interview plan.
   name: Ashby Job Interview Plan API
+  phrasing_intents:
+  - id: jobInterviewPlanInfo
+    intent: Get a job's interview plan
+    question: What activities and interviews are scheduled for each stage of a job?
+  phrasing_ops: 1
   slug: ashby-job-interview-plan-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Job Posting API from Ashby — 3 operation(s) for job posting.
   name: Ashby Job Posting API
+  phrasing_intents:
+  - id: jobPostingInfo
+    intent: Get one job posting's details
+    question: How do I fetch the full details of a single job posting?
+  - id: jobPostingList
+    intent: List published job postings
+    question: Which job postings are published on my career site?
+  - id: jobPostingUpdate
+    intent: Update a job posting
+    question: How do I change the title or workplace type of a job posting?
+  phrasing_ops: 3
   slug: ashby-job-posting-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Job Template API from Ashby — 1 operation(s) for job template.
   name: Ashby Job Template API
+  phrasing_intents:
+  - id: jobTemplateList
+    intent: List job templates
+    question: What job templates exist in my Ashby instance?
+  phrasing_ops: 1
   slug: ashby-job-template-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Location API from Ashby — 10 operation(s) for location.
   name: Ashby Location API
+  phrasing_intents:
+  - id: locationarchive
+    intent: Archive a location
+    question: How do I archive a location that is no longer used?
+  - id: locationcreate
+    intent: Create a location
+    question: How do I add a new office location?
+  - id: locationInfo
+    intent: Get a location's details
+    question: What address and workplace type does a location have?
+  - id: locationlist
+    intent: List locations
+    question: Which offices are set up in the organization?
+  - id: locationmove
+    intent: Move a location in the hierarchy
+    question: How do I move a location under a different parent?
+  - id: locationrestore
+    intent: Restore an archived location
+    question: How do I bring back a location I archived by mistake?
+  - id: locationupdateaddress
+    intent: Update a location's address
+    question: How do I correct the address of an office?
+  - id: locationupdateName
+    intent: Rename a location
+    question: How do I rename an office location?
+  phrasing_ops: 10
   slug: ashby-location-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Notetaker Transcript API from Ashby — 1 operation(s) for notetaker transcript.
   name: Ashby Notetaker Transcript API
+  phrasing_intents:
+  - id: notetakerTranscriptInfo
+    intent: Download an AI Notetaker transcript
+    question: How do I get the recording and transcript of an AI Notetaker session?
+  phrasing_ops: 1
   slug: ashby-notetaker-transcript-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Offer API from Ashby — 7 operation(s) for offer.
   name: Ashby Offer API
+  phrasing_intents:
+  - id: offerApprove
+    intent: Approve an offer or an approval step
+    question: How do I force an offer through approval when an approver is missing?
+  - id: offerCreate
+    intent: Create an offer from a form
+    question: How do I create a new offer for a candidate?
+  - id: offerInfo
+    intent: Get an offer's details
+    question: What are the details of a specific offer?
+  - id: offerList
+    intent: List offers
+    question: Which offers are still pending acceptance?
+  - id: offerStart
+    intent: Start a new offer version
+    question: How do I begin filling out an offer form for a candidate?
+  - id: offerStartApprovalProcess
+    intent: Start an offer's approval process
+    question: How do I kick off the approval process for an offer?
+  - id: offerUpdate
+    intent: Update an existing offer
+    question: How do I change an offer that's already been submitted?
+  phrasing_ops: 7
   slug: ashby-offer-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Offer Process API from Ashby — 1 operation(s) for offer process.
   name: Ashby Offer Process API
+  phrasing_intents:
+  - id: offerProcess.start
+    intent: Start an offer process for a candidate
+    question: How do I kick off an offer process for a candidate?
+  phrasing_ops: 1
   slug: ashby-offer-process-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Openings API from Ashby — 11 operation(s) for openings.
   name: Ashby Openings API
+  phrasing_intents:
+  - id: openinginfo
+    intent: Get one job opening
+    question: How do I look up a single job opening by its UUID?
+  - id: openinglist
+    intent: List job openings
+    question: Which job openings exist in our ATS?
+  - id: openingsearch
+    intent: Find a job opening by identifier
+    question: How do I find a job opening using its identifier?
+  - id: openingcreate
+    intent: Create a job opening
+    question: How do I create a new job opening?
+  - id: openingaddjob
+    intent: Add a job to an opening
+    question: How do I attach an existing job to an opening?
+  - id: openingremovejob
+    intent: Remove a job from an opening
+    question: How do I detach a job from a job opening?
+  - id: openingaddlocation
+    intent: Add a location to an opening
+    question: How do I add a location to a job opening?
+  - id: openingremovelocation
+    intent: Remove a location from an opening
+    question: How do I remove a location from a job opening?
+  phrasing_ops: 11
   slug: ashby-openings-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Project API from Ashby — 3 operation(s) for project.
   name: Ashby Project API
+  phrasing_intents:
+  - id: projectinfo
+    intent: Get a project by UUID
+    question: How do I look up a project's details from its UUID?
+  - id: projectlist
+    intent: List projects
+    question: Which projects exist in our instance?
+  - id: projectSearch
+    intent: Search projects by title
+    question: How do I find projects whose title matches a word?
+  phrasing_ops: 3
   slug: ashby-project-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Referral API from Ashby — 1 operation(s) for referral.
   name: Ashby Referral API
+  phrasing_intents:
+  - id: referralCreate
+    intent: Create a referral
+    question: How do I create a referral for a candidate?
+  phrasing_ops: 1
   slug: ashby-referral-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Referral Form API from Ashby — 1 operation(s) for referral form.
   name: Ashby Referral Form API
+  phrasing_intents:
+  - id: referralFormInfo
+    intent: Get or create the default referral form
+    question: What does the default referral form look like?
+  phrasing_ops: 1
   slug: ashby-referral-form-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Report API from Ashby — 2 operation(s) for report.
   name: Ashby Report API
+  phrasing_intents:
+  - id: reportGenerate
+    intent: Generate a report asynchronously
+    question: How do I kick off a report that takes a while to generate?
+  - id: reportSynchronous
+    intent: Get report data within 30 seconds
+    question: Can I fetch report data synchronously and time out after 30 seconds?
+  phrasing_ops: 2
   slug: ashby-report-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Source API from Ashby — 1 operation(s) for source.
   name: Ashby Source API
+  phrasing_intents:
+  - id: sourcelist
+    intent: List candidate sources
+    question: What candidate sources are set up in our Ashby instance?
+  phrasing_ops: 1
   slug: ashby-source-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Source Tracking Links API from Ashby — 1 operation(s) for source tracking links.
   name: Ashby Source Tracking Links API
+  phrasing_intents:
+  - id: sourcetrackinglinklist
+    intent: List source tracking links
+    question: Which candidate sourcing tracking links are set up in Ashby?
+  phrasing_ops: 1
   slug: ashby-source-tracking-links-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Survey Form Definition API from Ashby — 2 operation(s) for survey form definition.
   name: Ashby Survey Form Definition API
+  phrasing_intents:
+  - id: surveyFormDefinitionInfo
+    intent: Get one survey form definition
+    question: How do I look up a single survey form definition by id?
+  - id: surveyFormDefinitionList
+    intent: List survey form definitions
+    question: Which survey forms are defined in our hiring process?
+  phrasing_ops: 2
   slug: ashby-survey-form-definition-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Survey Request API from Ashby — 2 operation(s) for survey request.
   name: Ashby Survey Request API
+  phrasing_intents:
+  - id: surveyRequestCreate
+    intent: Send a candidate a survey link
+    question: How do I get a candidate to fill in a survey form?
+  - id: surveyRequestList
+    intent: List survey requests for a survey type
+    question: Which candidates have been sent a survey of a given type?
+  phrasing_ops: 2
   slug: ashby-survey-request-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Survey Submission API from Ashby — 2 operation(s) for survey submission.
   name: Ashby Survey Submission API
+  phrasing_intents:
+  - id: surveySubmissionCreate
+    intent: Submit a candidate survey response
+    question: How do I record a candidate's answers to a survey form?
+  - id: surveySubmissionList
+    intent: List survey submissions for a survey type
+    question: Which candidates have submitted a particular survey type?
+  phrasing_ops: 2
   slug: ashby-survey-submission-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The User API from Ashby — 8 operation(s) for user.
   name: Ashby User API
+  phrasing_intents:
+  - id: userInfo
+    intent: Get an Ashby user by id
+    question: Can I look up a single recruiter's profile by their user id?
+  - id: userList
+    intent: List all users in the organization
+    question: How do I get every user in my organization?
+  - id: userSearch
+    intent: Find a user by email
+    question: How do I find a recruiter's user id from their email?
+  - id: userInterviewerSettings
+    intent: Get an interviewer's interview limits
+    question: What daily and weekly interview limits are set on a recruiter?
+  - id: userUpdateInterviewerSettings
+    intent: Set an interviewer's daily or weekly limit
+    question: How do I cap how many interviews a recruiter does per day?
+  - id: userCreateInterviewerPause
+    intent: Pause an interviewer from being scheduled
+    question: How do I stop a recruiter from being scheduled for interviews?
+  - id: userListInterviewerPauses
+    intent: List an interviewer's pauses
+    question: Is a recruiter currently on pause or scheduled to pause?
+  - id: userDeleteInterviewerPause
+    intent: Remove an interviewer pause
+    question: How do I lift an interviewer pause on a candidate?
+  phrasing_ops: 8
   slug: ashby-user-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Webhook API from Ashby — 4 operation(s) for webhook.
   name: Ashby Webhook API
+  phrasing_intents:
+  - id: webhookcreate
+    intent: Create a webhook setting
+    question: How do I set up a webhook to receive candidate events?
+  - id: webhookInfo
+    intent: Get a webhook setting
+    question: Is a particular webhook enabled?
+  - id: webhookupdate
+    intent: Update a webhook setting
+    question: How do I change the URL a webhook posts to?
+  - id: webhookdelete
+    intent: Delete a webhook setting
+    question: How do I stop a webhook from firing?
+  phrasing_ops: 4
   slug: ashby-webhook-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Workflow.info API from Ashby — 1 operation(s) for workflow.info.
   name: Ashby Workflow.info API
+  phrasing_intents:
+  - id: workflowinfo
+    intent: Get detailed workflow information
+    question: Can I get detailed information about a workflow template?
+  phrasing_ops: 1
   slug: ashby-workflow-info-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Workflow.list API from Ashby — 1 operation(s) for workflow.list.
   name: Ashby Workflow.list API
+  phrasing_intents:
+  - id: workflowlist
+    intent: List workflows
+    question: What workflows are available in Ashby?
+  phrasing_ops: 1
   slug: ashby-workflow-list-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Workflow.start API from Ashby — 1 operation(s) for workflow.start.
   name: Ashby Workflow.start API
+  phrasing_intents:
+  - id: workflowstart
+    intent: Start an external workflow
+    question: How do I kick off a workflow from a template I already built?
+  phrasing_ops: 1
   slug: ashby-workflow-start-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
   description: The Workflow.update API from Ashby — 1 operation(s) for workflow.update.
   name: Ashby Workflow.update API
+  phrasing_intents:
+  - id: workflowupdate
+    intent: Report a partner workflow status change
+    question: How does a partner tell Ashby when a candidate's workflow status changed?
+  phrasing_ops: 1
   slug: ashby-workflow-update-api
 - baseURL: https://api.ashbyhq.com
   baseurl_source: spec
@@ -592,6 +1134,26 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.ashbyhq.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ashby/terms/ashby-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ashby-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ashby/privacy/ashby-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ashby-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ashby/eligibility/ashby-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ashby-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ashby/data-license/ashby-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ashby-data-license.yml
 created: '2026-05-08'
 description: Ashby is an all-in-one talent strategy platform combining ATS, sourcing, scheduling, and analytics. The Ashby API exposes candidates, applications, jobs, openings, offers, interviews, hiring teams, surveys, custom fields, and webhooks for recruiting operations teams.
 features:
@@ -618,13 +1180,13 @@ modified: '2026-05-19'
 name: Ashby
 nav: Providers
 network: true
-overview: 'Ashby publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Key API, Application API, Application Feedback API, and 51 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Analytics, and Sourcing.
+overview: 'Ashby publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including API Key API, Application API, Application Feedback API, and 51 more. Tagged areas include Human Resources, Applicant Tracking, Recruiting, Analytics, and Sourcing.
 
 
   The Ashby catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ashby''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 18 more developer resources.'
+  Ashby''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, and 22 more developer resources.'
 plans:
 - name: Ashby Plans Pricing
   plan_count: 5
@@ -632,7 +1194,7 @@ plans:
 - name: Ashby Price Estimates
   plan_count: 0
   slug: ashby-price-estimates
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Ashby Rate Limits
@@ -652,23 +1214,40 @@ rules:
   slug: ashby-rules
 score:
   band: developing
-  composite: 52.4
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.74
+      facet: regulatory
+      mean: 18.8
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.61
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 54.5
     catalog_earned_first_party: 20.0
     catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 87.2
     contract_governance: 13.6
-    contract_quality: 49.8
+    contract_quality: 50.8
     developer_ergonomics: 35.7
     discoverability: 55.4
-    operational_transparency: 57.9
-  previous_composite: 49.0
+    operational_transparency: 54.8
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     contracts:
@@ -682,8 +1261,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

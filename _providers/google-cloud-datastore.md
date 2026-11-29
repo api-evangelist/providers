@@ -1,46 +1,52 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Self-serve signup
+  label: Freemium · Self-serve signup
   onboarding: self-serve
-  pricing: unknown
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -48,7 +54,7 @@ agentic_access:
   operation_count: 9
   slug: google-cloud-datastore-agentic-access
   summary_line: 9 operations · 7 acting
-api_count: 1
+api_count: 3
 apis:
 - description: Stable REST API for Google Cloud Datastore / Firestore in Datastore mode. Provides entity lookup, commit, rollback, allocateIds, reserveIds, runQuery, and runAggregationQuery operations against a Goog
   name: Cloud Datastore API v1
@@ -61,7 +67,7 @@ apis:
   description: The Projects API from Google Cloud Datastore — 9 operation(s) for projects.
   name: Google Cloud Datastore Projects API
   slug: google-cloud-datastore-projects-api
-artifact_total: 11
+artifact_total: 17
 collections:
 - collection_type: open
   name: Cloud Datastore Projects API
@@ -70,6 +76,130 @@ collections:
   name: Cloud Datastore API
   slug: open-google-cloud-datastore
 common:
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-datastore/rate-limits/google-cloud-datastore-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/google-cloud-datastore-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-datastore/plans/google-cloud-datastore-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/google-cloud-datastore-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/rules/google-cloud-datastore-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-datastore-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/json-ld/google-cloud-datastore-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-cloud-datastore-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/vocabulary/google-cloud-datastore-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-datastore-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/data-model/google-cloud-datastore-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-datastore-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-datastore/changelog/google-cloud-datastore-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-datastore-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/conventions/google-cloud-datastore-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-datastore-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/datastore/docs/release-notes
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/lifecycle/google-cloud-datastore-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-datastore-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/errors/google-cloud-datastore-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-datastore-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-datastore/conformance/google-cloud-datastore-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-datastore-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-datastore/llms/google-cloud-datastore-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-datastore-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-datastore/well-known/google-cloud-datastore-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-datastore-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-datastore/hosts/google-cloud-datastore-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-datastore-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-datastore/packages/google-cloud-datastore-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-datastore-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-datastore/packages/google-cloud-datastore-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-datastore-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://firebase.google.com/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1942239337:1794444114339225
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.cloud.google.com/release-notes
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://firebase.google.com/docs/reference/apphosting/rest
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://firebase.google.com/docs/unity/setup.md.txt
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/datastore/docs
 - group: agent
   href: https://artifacts.apis.io/google-cloud-datastore/agentic-access/google-cloud-datastore-agentic-access.yml
   title: ''
@@ -130,19 +260,42 @@ common:
 created: '2026-05-11'
 description: Google Cloud Datastore is a fully managed, schemaless, highly scalable NoSQL document database for web and mobile applications, originally based on Google's Bigtable / Megastore stack. The service has since been rebranded as Firestore in Datastore mode, which preserves the Datastore API and data model while running on Firestore's storage layer for strong consistency and higher throughput. The Cloud Datastore REST API provides entity lookups, queries (including GQL), transactions, and project operations against datastore.googleapis.com, authenticated with Google OAuth 2.0 / service-account credentials.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-datastore.png
+json_schemas:
+- name: EntityResult
+  property_count: 3
+  slug: google-cloud-datastore-entity-result
+- name: Key
+  property_count: 2
+  slug: google-cloud-datastore-key
+- name: Mutation
+  property_count: 5
+  slug: google-cloud-datastore-mutation
+jsonld:
+- class_count: 4
+  name: Google Cloud Datastore Context
+  property_count: 12
+  slug: google-cloud-datastore-context
 layout: provider
 modified: '2026-05-11'
 name: Google Cloud Datastore
 nav: Providers
 network: true
-overview: 'Google Cloud Datastore publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Projects API, and 2 more. Tagged areas include NoSQL, Database, Document Database, Google Cloud, and Firestore.
+overview: 'Google Cloud Datastore is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Projects API, and 2 more. Tagged areas include NoSQL, Database, Document Database, Google Cloud, and Firestore.
 
 
-  The Google Cloud Datastore catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Google Cloud Datastore catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Cloud Datastore''s developer surface includes authentication, documentation, pricing, signup flow, developer console, and 8 more developer resources.'
-random_paper: 21
+  Google Cloud Datastore''s developer surface includes changelog, support, engineering blog, API reference, getting-started guide, authentication, documentation, and 33 more developer resources.'
+plans:
+- name: Google Cloud Datastore Plans Pricing
+  plan_count: 2
+  slug: google-cloud-datastore-plans-pricing
+random_paper: 19
+rate_limits:
+- limit_count: 5
+  name: Google Cloud Datastore Rate Limits
+  slug: google-cloud-datastore-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -162,39 +315,58 @@ scopes:
   slug: google-cloud-datastore-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 34.0
+  band: exemplar
+  composite: 66.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 62.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.84
   coverage:
-    artifact_dirs: 10
-    catalog_earned: 41.5
-    catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    artifact_dirs: 32
+    catalog_earned: 82.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 32.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
-    contract_governance: 13.6
-    contract_quality: 42.9
-    developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 34.0
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 73.8
+    developer_ergonomics: 64.3
+    discoverability: 78.6
+    operational_transparency: 78.6
+  previous_composite: 66.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 50.0
+      total: 2
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

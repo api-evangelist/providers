@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Deploy HTML or a ZIP, then list, edit and delete sites and manage forms, data, bookings and media with the Dplooy REST API.
@@ -48,7 +52,7 @@ apis:
   description: 'dplooy API as documented publicly: 27 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: dplooy API
   slug: dplooy-com-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: commercial
   href: https://artifacts.apis.io/dplooy-com/plans/dplooy-com-plans-pricing.yml
@@ -152,6 +156,14 @@ coverage:
   state: gated
 created: '2026-11-05'
 description: dplooy provides free website hosting for HTML and static sites, offering SSL, custom domains, forms, bookings, and an AI chatbot. Users can upload files, ZIPs, or folders and get a live site in seconds without credit card or signup. The service targets developers and hobbyists seeking simple, fast deployment.
+finops:
+- has_sources: true
+  method: derived
+  name: dplooy Finops
+  primary_unit: seat
+  service_category: ''
+  slug: dplooy-com-finops
+  template: false
 image: https://www.dplooy.com/og-image.png
 json_schemas:
 - name: GetApiV1ProjectsA1B2C3D4Response
@@ -190,10 +202,10 @@ overview: 'dplooy is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
 
   dplooy''s developer surface includes signup flow, pricing, documentation, engineering blog, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Dplooy Com Plans Pricing
+- name: dplooy Plans Pricing
   plan_count: 3
   slug: dplooy-com-plans-pricing
-random_paper: 19
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -208,22 +220,35 @@ rules:
     warn: 2
   slug: dplooy-com-rules
 score:
-  band: developing
-  composite: 39.8
+  band: thin
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 38.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.73
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 69.8
+    artifact_dirs: 22
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 26.0
+    contract_quality: 28.9
     developer_ergonomics: 33.3
-    discoverability: 57.1
+    discoverability: 64.3
     operational_transparency: 0.0
+  previous_composite: 37.5
   provenance:
     conformance: first-party
     contracts:
@@ -243,16 +268,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Dplooy Com Domain Security
+  name: dplooy Domain Security
   slug: dplooy-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: dplooy-com

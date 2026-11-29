@@ -1,37 +1,35 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Open access
-  onboarding: open
-  pricing: unknown
+  confidence: high
+  label: Open public market data · Member-gated participant APIs
+  onboarding: unknown
+  pricing: free
   public: true
   source:
-  - authentication
-  - security
-  - sandbox
+  - probe
+  - documentation
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +37,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'SPP''s officially documented programmatic interface to its public data. The SPP Public Data Access guide (v3.0, July 2023) names FTP as the programmatic access path for Integrated Marketplace, Western '
@@ -233,18 +232,38 @@ common:
   title: ''
   type: Twitter
   url: https://www.twitter.com/spporg
+- group: commercial
+  href: https://artifacts.apis.io/spp/terms/spp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spp/privacy/spp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spp/eligibility/spp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/spp/data-license/spp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spp-data-license.yml
 created: '2026-07-27'
 description: 'Southwest Power Pool (SPP) is a nonprofit Regional Transmission Organization regulated by the Federal Energy Regulatory Commission and headquartered in Little Rock, Arkansas. Founded in 1941 and approved as an RTO in 2004, SPP operates the Integrated Marketplace day-ahead and real-time balancing markets, the Western Energy Imbalance Service (WEIS) market, Western Reliability Coordination services, and is building the Markets+ day-ahead market for the West with a targeted 2027 go-live. SPP sits at the wholesale layer of the United States energy value chain: it dispatches generation, prices congestion, plans transmission, and settles the market for its member utilities — it has no retail customers, so no consumer energy-data mandate such as Green Button applies to it. Its API posture is a clean split. Market and grid data is genuinely open: locational marginal prices, market clearing prices, operating reserves, load, generation mix, VER curtailments and outage capacity are served
   anonymously as CSV from the SPP Portal file browser and from an anonymous public FTP site, with an Esri ArcGIS REST price-contour service alongside — no account, no key, no licence click-through. Everything a market participant actually transacts against is the opposite: the Integrated Marketplace SOAP web services, the Settlement Management System API, and the FERC Order 881 LEP/TROLIE ratings API are member-only, require an OATI webCARES x.509 digital certificate plus an SPP UAA role, and SPP publishes no base URL and no OpenAPI for them.'
 examples:
 - key_count: 5
-  name: Spp Arcgis Rest Info
+  name: Southwest Power Pool Arcgis Rest Info
   slug: spp-arcgis-rest-info
 - key_count: 36
-  name: Spp Arcgis Rtbm Lmp Mapserver
+  name: Southwest Power Pool Arcgis Rtbm Lmp Mapserver
   slug: spp-arcgis-rtbm-lmp-mapserver
 - key_count: 3
-  name: Spp Chart Api Gen Mix
+  name: Southwest Power Pool Chart Api Gen Mix
   slug: spp-chart-api-gen-mix
 image: https://www.spp.org/logo.png
 layout: provider
@@ -252,17 +271,17 @@ modified: '2026-07-27'
 name: Southwest Power Pool
 nav: Providers
 network: true
-overview: 'Southwest Power Pool publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Forecasting API, Monitoring Sets API, Seasonal API, and 8 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Grid.
+overview: 'Southwest Power Pool publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Forecasting API, Monitoring Sets API, Seasonal API, and 8 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Grid.
 
 
   The Southwest Power Pool catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Southwest Power Pool''s developer surface includes authentication, sandbox, code examples, developer portal, documentation, getting-started guide, signup flow, and 23 more developer resources.'
-random_paper: 3
+  Southwest Power Pool''s developer surface includes authentication, sandbox, code examples, developer portal, documentation, getting-started guide, signup flow, and 27 more developer resources.'
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Spp Rate Limits
+  name: Southwest Power Pool Rate Limits
   slug: spp-rate-limits
 rules:
 - authorship: generated
@@ -278,15 +297,32 @@ rules:
     warn: 5
   slug: spp-rules
 scopes:
-- name: Spp Scopes
+- name: Southwest Power Pool Scopes
   scope_count: 15
   slug: spp-scopes
   summary_line: 15 scopes · clientCredentials
 score:
   band: developing
-  composite: 46.8
+  composite: 48.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.23
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -294,12 +330,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 56.9
+    contract_quality: 62.0
     developer_ergonomics: 62.5
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -307,7 +343,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 46.8
+  previous_composite: 48.2
   provenance:
     conformance: derived
     contracts:
@@ -321,9 +357,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -331,11 +367,11 @@ score:
 screenshot: https://apis.io/screenshots/spp/spp-2026-08-17T082042.png
 security:
 - kind: authentication
-  name: Spp Authentication
+  name: Southwest Power Pool Authentication
   slug: spp-authentication
   summary_line: none/apiKey/mutualTLS/oauth2/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Spp Domain Security
+  name: Southwest Power Pool Domain Security
   slug: spp-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 2

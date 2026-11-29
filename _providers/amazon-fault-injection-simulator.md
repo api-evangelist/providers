@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 11
   human_in_the_loop: 2
   name: Amazon Fault Injection Simulator Agentic Access
-  operation_count: 18
+  operation_count: 26
   slug: amazon-fault-injection-simulator-agentic-access
-  summary_line: 18 operations · 8 acting · 2 human-in-the-loop
+  summary_line: 26 operations · 11 acting · 2 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://fis.amazonaws.com
@@ -110,7 +115,7 @@ arazzos:
 - description: Fetch an existing experiment template, update its description, and start an experiment from the revised template.
   name: AWS FIS Update Template Then Run
   slug: amazon-fault-injection-simulator-update-template-then-run-workflow
-artifact_total: 79
+artifact_total: 99
 collections:
 - collection_type: postman
   name: AWS Fault Injection Simulator API
@@ -137,6 +142,121 @@ collections:
   name: AWS Fault Injection Simulator API
   slug: open-amazon-fis
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/rules/amazon-fis-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fis-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/rules/amazon-fault-injection-simulator-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fault-injection-simulator-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/rules/amazon-fault-injection-simulator-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fault-injection-simulator-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/rules/amazon-fault-injection-simulator-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-fault-injection-simulator-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/json-ld/amazon-fault-injection-simulator-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-fault-injection-simulator-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/vocabulary/amazon-fault-injection-simulator-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-fault-injection-simulator-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/data-model/amazon-fault-injection-simulator-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-fault-injection-simulator-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/cli/amazon-fault-injection-simulator-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-fault-injection-simulator-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/changelog/amazon-fault-injection-simulator-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-fault-injection-simulator-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/conventions/amazon-fault-injection-simulator-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-fault-injection-simulator-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/conventions/amazon-fault-injection-simulator-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-fault-injection-simulator-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/lifecycle/amazon-fault-injection-simulator-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-fault-injection-simulator-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/errors/amazon-fault-injection-simulator-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-fault-injection-simulator-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/conformance/amazon-fault-injection-simulator-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-fault-injection-simulator-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/llms/amazon-fault-injection-simulator-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-fault-injection-simulator-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/well-known/amazon-fault-injection-simulator-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-fault-injection-simulator-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/well-known/amazon-fault-injection-simulator-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-fault-injection-simulator-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/hosts/amazon-fault-injection-simulator-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-fault-injection-simulator-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/vendors/amazon-fault-injection-simulator-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-fault-injection-simulator-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-fault-injection-simulator/plans/amazon-fault-injection-simulator-plans-pricing.yml
   title: ''
@@ -283,6 +403,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-fis-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/terms/amazon-fault-injection-simulator-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-fault-injection-simulator-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/privacy/amazon-fault-injection-simulator-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-fault-injection-simulator-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/compliance/amazon-fault-injection-simulator-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-fault-injection-simulator-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-fault-injection-simulator/ai-preferences/amazon-fault-injection-simulator-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-fault-injection-simulator-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Fault Injection Simulator (FIS) is a fully managed service for running fault injection experiments on AWS. It allows you to improve an application's performance, observability, and resiliency by identifying and fixing weaknesses through controlled chaos engineering experiments.
 examples:
@@ -343,6 +483,60 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-fault-injection-simulator.png
 json_schemas:
+- name: CreateTargetAccountConfigurationRequest
+  property_count: 5
+  slug: amazon-fault-injection-simulator-create-target-account-configuration-request
+- name: DeleteTargetAccountConfigurationRequest
+  property_count: 2
+  slug: amazon-fault-injection-simulator-delete-target-account-configuration-request
+- name: GetTargetResourceTypeRequest
+  property_count: 1
+  slug: amazon-fault-injection-simulator-get-target-resource-type-request
+- name: GetTargetResourceTypeResponse
+  property_count: 1
+  slug: amazon-fault-injection-simulator-get-target-resource-type-response
+- name: ListExperimentResolvedTargetsRequest
+  property_count: 4
+  slug: amazon-fault-injection-simulator-list-experiment-resolved-targets-request
+- name: ListExperimentResolvedTargetsResponse
+  property_count: 2
+  slug: amazon-fault-injection-simulator-list-experiment-resolved-targets-response
+- name: ListExperimentTargetAccountConfigurationsResponse
+  property_count: 2
+  slug: amazon-fault-injection-simulator-list-experiment-target-account-configurations-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-fault-injection-simulator-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-fault-injection-simulator-list-tags-for-resource-response
+- name: ListTargetAccountConfigurationsRequest
+  property_count: 3
+  slug: amazon-fault-injection-simulator-list-target-account-configurations-request
+- name: ListTargetAccountConfigurationsResponse
+  property_count: 2
+  slug: amazon-fault-injection-simulator-list-target-account-configurations-response
+- name: ListTargetResourceTypesRequest
+  property_count: 2
+  slug: amazon-fault-injection-simulator-list-target-resource-types-request
+- name: ListTargetResourceTypesResponse
+  property_count: 2
+  slug: amazon-fault-injection-simulator-list-target-resource-types-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-fault-injection-simulator-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-fault-injection-simulator-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-fault-injection-simulator-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-fault-injection-simulator-untag-resource-response
+- name: UpdateTargetAccountConfigurationRequest
+  property_count: 4
+  slug: amazon-fault-injection-simulator-update-target-account-configuration-request
 - name: Action
   property_count: 6
   slug: amazon-fis-action
@@ -405,27 +599,31 @@ json_structures:
   property_count: 3
   slug: amazon-fis-target-resource-type-structure
 jsonld:
+- class_count: 120
+  name: Amazon Fault Injection Simulator Context
+  property_count: 75
+  slug: amazon-fault-injection-simulator-context
 - class_count: 13
   name: Amazon Fis Context
   property_count: 23
   slug: amazon-fis-context
 layout: provider
-modified: '2026-05-19'
+modified: '2026-11-11'
 name: Amazon Fault Injection Simulator
 nav: Providers
 network: true
 overview: 'Amazon Fault Injection Simulator is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Actions API, Experiment Templates API, Experiments API, and 5 more. Tagged areas include Amazon Web Services, Chaos Engineering, DevOps, and Resilience Testing.
 
 
-  The Amazon Fault Injection Simulator catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Amazon Fault Injection Simulator catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  Amazon Fault Injection Simulator''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 25 more developer resources.'
+  Amazon Fault Injection Simulator''s developer surface includes CLI, changelog, signup flow, getting-started guide, authentication, developer portal, documentation, and 53 more developer resources.'
 plans:
 - name: Amazon Fault Injection Simulator Plans Pricing
   plan_count: 3
   slug: amazon-fault-injection-simulator-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Amazon Fault Injection Simulator Rate Limits
@@ -442,6 +640,18 @@ rules:
     info: 2
     warn: 3
   slug: amazon-fault-injection-simulator-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Fault Injection Simulator API Rules
+  rule_count: 59
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 2
+  slug: amazon-fault-injection-simulator-rules
 - authorship: generated
   effective_rule_count: 52
   extends:
@@ -466,39 +676,58 @@ rules:
     warn: 16
   slug: amazon-fis-spectral-rules
 score:
-  band: strong
-  composite: 64.3
+  band: exemplar
+  composite: 74.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.34
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 82.0
-    catalog_earned_first_party: 12.0
-    catalog_gap: 33.0
+    artifact_dirs: 45
+    catalog_earned: 87.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 27.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 74.3
-    developer_ergonomics: 53.6
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 63.0
+    access_clarity: 95.7
+    contract_governance: 22.0
+    contract_quality: 82.4
+    developer_ergonomics: 60.7
+    discoverability: 82.1
+    operational_transparency: 71.4
+  previous_composite: 74.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 1
       marker_coverage: 100.0
       total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

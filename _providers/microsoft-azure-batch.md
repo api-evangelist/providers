@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 63
   human_in_the_loop: 11
@@ -47,7 +51,7 @@ agentic_access:
   operation_count: 114
   slug: microsoft-azure-batch-agentic-access
   summary_line: 114 operations · 63 acting · 11 human-in-the-loop
-api_count: 2
+api_count: 4
 apis:
 - baseURL: https://{account}.{region}.batch.azure.com
   baseurl_source: declared
@@ -393,6 +397,26 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/Azure/azure-rest-api-specs/tree/main/specification/batch
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-batch/terms/microsoft-azure-batch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-batch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-batch/eligibility/microsoft-azure-batch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-batch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-batch/ai-preferences/microsoft-azure-batch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-batch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-batch/data-license/microsoft-azure-batch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-batch-data-license.yml
 created: '2026-03-13'
 description: 'Azure Batch is Microsoft’s managed job-scheduling and cluster-management service for large-scale parallel and high-performance computing workloads. You describe pools of virtual machines, jobs and tasks through a REST API; Batch allocates the compute, schedules the work across it, retries failures, and scales the pool up and down against a formula you supply. Microsoft publishes two machine-readable contracts for it in the open azure-rest-api-specs repository: a 72-operation data plane per Batch account, and a 42-operation Azure Resource Manager control plane for the accounts themselves. There is no charge for Batch; you pay for the virtual machines, storage and networking the pools consume, with Spot VMs as the discount lever. Authentication is Microsoft Entra ID OAuth 2.0 (or a legacy shared key), and effective permission comes from Azure RBAC rather than from OAuth scopes.'
 finops:
@@ -580,31 +604,31 @@ modified: '2026-09-17'
 name: Microsoft Azure Batch
 nav: Providers
 network: true
-overview: 'Microsoft Azure Batch publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including microsoft-azure-batch Jobs API, microsoft-azure-batch Pools API, microsoft-azure-batch Tasks API, and 13 more. Tagged areas include Batch, Compute, Job Scheduling, High Performance Computing, and Cloud.
+overview: 'Microsoft Azure Batch publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including microsoft-azure-batch Jobs API, microsoft-azure-batch Pools API, microsoft-azure-batch Tasks API, and 13 more. Tagged areas include Batch, Compute, Job Scheduling, High Performance Computing, and Cloud.
 
 
   The Microsoft Azure Batch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Azure Batch''s developer surface includes authentication, developer portal, pricing, support, engineering blog, documentation, API reference, and 46 more developer resources.'
+  Microsoft Azure Batch''s developer surface includes authentication, developer portal, pricing, support, engineering blog, documentation, API reference, and 50 more developer resources.'
 plans:
 - name: Microsoft Azure Batch Plans Pricing
   plan_count: 0
   slug: microsoft-azure-batch-plans-pricing
-random_paper: 1
+random_paper: 5
 rate_limits:
 - limit_count: 11
   name: Microsoft Azure Batch Rate Limits
   slug: microsoft-azure-batch-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 99
   extends:
   - spectral:oas
   name: Microsoft Azure Batch API Rules
-  rule_count: 53
+  rule_count: 58
   severity_counts:
-    error: 44
+    error: 49
     hint: 0
     info: 3
     warn: 6
@@ -616,31 +640,48 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 67.9
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.68
   coverage:
-    artifact_dirs: 35
-    catalog_earned: 74.8
+    artifact_dirs: 44
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 35.6
-    contract_quality: 61.3
+    contract_quality: 66.9
     developer_ergonomics: 73.2
-    discoverability: 67.9
-    operational_transparency: 84.2
-  previous_composite: 63.8
+    discoverability: 91.1
+    operational_transparency: 78.6
+  previous_composite: 70.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 64.7
+      callable: 63.9
       derived: 0
       marker_coverage: 0.0
-      total: 17
+      total: 36
     mcp: derived
     skills: derived
   regulatory:
@@ -649,8 +690,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

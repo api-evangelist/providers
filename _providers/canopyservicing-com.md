@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 37.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 142
-  human_in_the_loop: 4
-  name: Canopyservicing Com Agentic Access
-  operation_count: 276
+- acting_count: 73
+  human_in_the_loop: 2
+  name: Canopy Agentic Access
+  operation_count: 148
   slug: canopyservicing-com-agentic-access
-  summary_line: 276 operations · 142 acting · 4 human-in-the-loop
+  summary_line: 148 operations · 73 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: Contact sales to enable your sandbox
@@ -336,6 +340,31 @@ common:
   title: ''
   type: Website
   url: https://canopyservicing.com
+- group: commercial
+  href: https://artifacts.apis.io/canopyservicing-com/terms/canopyservicing-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canopyservicing-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canopyservicing-com/privacy/canopyservicing-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canopyservicing-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canopyservicing-com/compliance/canopyservicing-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/canopyservicing-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/canopyservicing-com/eligibility/canopyservicing-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canopyservicing-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/canopyservicing-com/data-license/canopyservicing-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canopyservicing-com-data-license.yml
 created: '2026-10-22'
 description: Canopy provides a leading loan management system for B2B lenders, offering a flexible API platform that enables scaling of multiple loan products, servicing, and servicing automation. The platform supports comprehensive loan servicing, underwriting, and portfolio management, delivering robust tools for lenders to improve efficiency and compliance across the loan lifecycle.
 image: https://www.canopyservicing.com/wp-content/uploads/2024/02/OpenGraph-1-1024x538.jpg
@@ -530,14 +559,14 @@ modified: '2026-10-22'
 name: Canopy
 nav: Providers
 network: true
-overview: 'Canopy publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account External Fields API, Account System Tags API, Account User Tags API, and 29 more. Tagged areas include Company, B2B, Loan Management, Fintech, and API Platform.
+overview: 'Canopy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Account External Fields API, Account System Tags API, Account User Tags API, and 29 more. Tagged areas include Company, B2B, Loan Management, Fintech, and API Platform.
 
 
   The Canopy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Canopy''s developer surface includes authentication, changelog, engineering blog, API reference, getting-started guide, documentation, and 21 more developer resources.'
-random_paper: 16
+  Canopy''s developer surface includes authentication, changelog, engineering blog, API reference, getting-started guide, documentation, and 26 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -552,30 +581,47 @@ rules:
     warn: 16
   slug: canopyservicing-com-rules
 score:
-  band: thin
-  composite: 38.4
+  band: developing
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 29.2
-    discoverability: 55.4
-    operational_transparency: 30.3
+    contract_quality: 66.2
+    developer_ergonomics: 44.6
+    discoverability: 66.1
+    operational_transparency: 45.2
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.4
+  previous_composite: 51.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -591,25 +637,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/canopyservicing-com/canopyservicing-com-2026-11-03T123136.png
 security:
 - kind: authentication
-  name: Canopyservicing Com Authentication
+  name: Canopy Authentication
   slug: canopyservicing-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Canopyservicing Com Domain Security
+  name: Canopy Domain Security
   slug: canopyservicing-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Canopyservicing Com Trust Center
+  name: Canopy Trust Center
   slug: canopyservicing-com-trust-center
   summary_line: SOC 2, PCI DSS
 skill_count: 2

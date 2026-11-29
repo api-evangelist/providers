@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -102,6 +106,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/la-fraise-pro-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/la-fraise-pro/terms/la-fraise-pro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/la-fraise-pro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/la-fraise-pro/privacy/la-fraise-pro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/la-fraise-pro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/la-fraise-pro/eligibility/la-fraise-pro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/la-fraise-pro-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/la-fraise-pro/data-license/la-fraise-pro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/la-fraise-pro-data-license.yml
 created: '2026-07-17'
 description: 'La Fraise (LA FRAISE PRO SAS) is a French SaaS platform that digitizes the administrative patient journey for dental practices and dental centers: interactive treatment quotes (devis), patient-education video, informed consent, mutual-insurer coverage requests, and compliant electronic signature, all handled remotely. The product integrates natively with the French dental practice-management market — LOGOSw, Julie, Veasy, CS Trophy, Visiodent, Ardion, WeClever, Desmos, Galaxie and Effigie — with real-time bidirectional sync for LOGOSw, Veasy and Desmos. More than 3,500 dentists are equipped. Patient data is hosted on HDS-certified AWS infrastructure in the European Union, in line with article L.1111-8 of the French Code de la sante publique, and electronic signature follows Agence du Numerique en Sante (ANS) norms. La Fraise publishes no public developer API; practice-management integrations are provisioned by its own technical team.'
 image: https://lafraise.pro/favicon.png
@@ -113,13 +137,24 @@ network: true
 overview: 'La Fraise Pro is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Dental, Healthcare, Health Tech, and E-Signature.
 
 
-  La Fraise Pro''s developer surface includes engineering blog, documentation, pricing, and 11 more developer resources.'
+  La Fraise Pro''s developer surface includes engineering blog, documentation, pricing, and 15 more developer resources.'
 random_paper: 18
 score:
   band: emerging
-  composite: 12.3
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.18
+      facet: regulatory
+      mean: 12.1
+      score: 13.3
+      weight: 0.15
+    base: 14.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.97
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -127,12 +162,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -141,7 +176,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 12.3
+  previous_composite: 15.0
   provenance:
     conformance: first-party
   regulatory:
@@ -149,9 +184,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

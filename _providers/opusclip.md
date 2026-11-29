@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-06'
+  score: 58.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
-  human_in_the_loop: 13
-  name: Opusclip Agentic Access
+  human_in_the_loop: 0
+  name: OpusClip Agentic Access
   operation_count: 22
   slug: opusclip-agentic-access
-  summary_line: 22 operations · 13 acting · 13 human-in-the-loop
+  summary_line: 22 operations · 13 acting
 api_count: 1
 apis:
 - baseURL: https://api.opus.pro
@@ -312,12 +316,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/opusclip-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/opusclip/terms/opusclip-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opusclip-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opusclip/privacy/opusclip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opusclip-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opusclip/eligibility/opusclip-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opusclip-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opusclip/ai-preferences/opusclip-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opusclip-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/opusclip/data-license/opusclip-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/opusclip-data-license.yml
 created: '2026-07-17'
 description: 'OpusClip (opus.pro), operated by Opusclip Inc. of Mountain View, California, is an AI video platform used by 16M+ creators and businesses. It spans two products: OpusClip, an AI video-clipping tool that turns long-form videos into viral short clips with animated captions, AI reframing, virality scoring, AI B-roll, and multi-platform scheduling; and Agent Opus, an end-to-end AI video agent. OpusClip ships a public REST "Clip API" (https://api.opus.pro) authenticated with Bearer API keys, a hosted MCP server exposing 26 tools, a bundled CLI, a published Agent Skill, webhooks signed with HMAC-SHA256, an OpenAPI 3.0 spec, llms.txt, and security.txt. API access requires an Enterprise, Pro (Beta), or Max plan.'
 finops:
 - has_sources: true
   method: derived
-  name: Opusclip Finops
+  name: OpusClip Finops
   primary_unit: account
   service_category: ''
   slug: opusclip-finops
@@ -332,24 +361,24 @@ modified: '2026-07-20'
 name: OpusClip
 nav: Providers
 network: true
-overview: 'OpusClip publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Brand Templates API, Censor Jobs API, Clip Project API, and 6 more. Tagged areas include Company, Consumer, Video, Artificial Intelligence, and Video Editing.
+overview: 'OpusClip publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Brand Templates API, Censor Jobs API, Clip Project API, and 6 more. Tagged areas include Company, Consumer, Video, Artificial Intelligence, and Video Editing.
 
 
   The OpusClip catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OpusClip''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, pricing, and 31 more developer resources.'
+  OpusClip''s developer surface includes documentation, API reference, getting-started guide, engineering blog, changelog, support, pricing, and 36 more developer resources.'
 plans:
-- name: Opusclip Plans Pricing
+- name: OpusClip Plans Pricing
   plan_count: 5
   slug: opusclip-plans-pricing
-- name: Opusclip Price Estimates
+- name: OpusClip Price Estimates
   plan_count: 0
   slug: opusclip-price-estimates
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Opusclip Rate Limits
+  name: OpusClip Rate Limits
   slug: opusclip-rate-limits
 rules:
 - authorship: generated
@@ -366,9 +395,26 @@ rules:
   slug: opusclip-rules
 score:
   band: strong
-  composite: 63.6
+  composite: 63.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.84
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -376,18 +422,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 52.1
+    contract_quality: 53.4
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.6
+  previous_composite: 63.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -404,8 +450,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -413,15 +459,15 @@ score:
 screenshot: https://apis.io/screenshots/opusclip/opusclip-2026-08-07T190820.png
 security:
 - kind: authentication
-  name: Opusclip Authentication
+  name: OpusClip Authentication
   slug: opusclip-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Opusclip Domain Security
+  name: OpusClip Domain Security
   slug: opusclip-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Opusclip Vulnerability Disclosure
+  name: OpusClip Vulnerability Disclosure
   slug: opusclip-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: opusclip

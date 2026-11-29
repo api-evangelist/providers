@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://public.sofy.ai
@@ -193,12 +197,37 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://sofy.ai/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/sofy/terms/sofy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sofy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sofy/privacy/sofy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sofy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sofy/eligibility/sofy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sofy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sofy/ai-preferences/sofy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sofy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sofy/data-license/sofy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sofy-data-license.yml
 created: '2026-07-17'
 description: 'SOFY is an AI-powered software testing platform that autonomously writes, executes, and maintains no-code tests across mobile, web, API, and enterprise applications. Testers describe intent in natural language and SOFY''s AI agents generate and self-heal the automation as the app changes, running against 2,000+ real devices in the cloud plus web and ERP surfaces (SAP, Dynamics 365). SOFY exposes a public REST API at https://public.sofy.ai for CI/CD automation (GitHub Actions, GitLab, Jenkins, Azure DevOps): upload application builds, trigger scheduled test runs, poll status, and abort runs, with outbound webhooks on run completion. SOFY is a portfolio company of 500 Global.'
 finops:
 - has_sources: true
   method: derived
-  name: Sofy Finops
+  name: SOFY Finops
   primary_unit: subscription
   service_category: ''
   slug: sofy-finops
@@ -209,21 +238,21 @@ modified: '2026-07-21'
 name: SOFY
 nav: Providers
 network: true
-overview: 'SOFY publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API and Scheduled Runs API. Tagged areas include Company, AI Testing, Test Automation, Mobile Testing, and QA.
+overview: 'SOFY publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Applications API and Scheduled Runs API. Tagged areas include Company, AI Testing, Test Automation, Mobile Testing, and QA.
 
 
   The SOFY catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SOFY''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 21 more developer resources.'
+  SOFY''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 26 more developer resources.'
 plans:
-- name: Sofy Plans Pricing
+- name: SOFY Plans Pricing
   plan_count: 6
   slug: sofy-plans-pricing
-- name: Sofy Price Estimates
+- name: SOFY Price Estimates
   plan_count: 0
   slug: sofy-price-estimates
-random_paper: 17
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -239,23 +268,40 @@ rules:
   slug: sofy-rules
 score:
   band: strong
-  composite: 54.7
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.3
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 61.7
+    contract_quality: 63.8
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 53.4
+    operational_transparency: 21.4
+  previous_composite: 54.3
   provenance:
     conformance: derived
     contracts:
@@ -270,9 +316,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -280,11 +326,11 @@ score:
 screenshot: https://apis.io/screenshots/sofy/sofy-2026-08-17T081948.png
 security:
 - kind: authentication
-  name: Sofy Authentication
+  name: SOFY Authentication
   slug: sofy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sofy Domain Security
+  name: SOFY Domain Security
   slug: sofy-domain-security
   summary_line: TLSv1.3
 skill_count: 2

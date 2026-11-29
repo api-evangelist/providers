@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.5
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1985
   human_in_the_loop: 18
@@ -81,6 +85,7 @@ apis:
   slug: discount-function-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Shopify webhooks enable apps to receive notifications about particular events in a shop. They are useful for keeping your app in sync with Shopify data or as a trigger to perform additional actions af
   name: Shopify Webhooks API
   phrasing_intents:
@@ -961,6 +966,7 @@ apis:
   slug: shopify-collection-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Retrieve collection data
   name: Shopify Collections API
   phrasing_intents:
@@ -1266,6 +1272,7 @@ apis:
   slug: shopify-currencies-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Manage manual collections
   name: Shopify Custom Collections API
   phrasing_intents:
@@ -1321,6 +1328,7 @@ apis:
   slug: shopify-customer-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 5
   description: Manage customer records
   name: Shopify Customers API
   phrasing_intents:
@@ -1528,6 +1536,7 @@ apis:
   slug: shopify-fulfillment-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 0
   description: Manage fulfillment workflows
   name: Shopify Fulfillment Orders API
   phrasing_intents:
@@ -1664,6 +1673,7 @@ apis:
   slug: shopify-inventory-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Manage inventory item records
   name: Shopify Inventory Items API
   phrasing_intents:
@@ -1725,6 +1735,7 @@ apis:
   slug: shopify-lists-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 2
   description: Retrieve store locations
   name: Shopify Locations API
   phrasing_intents:
@@ -1770,6 +1781,7 @@ apis:
   slug: shopify-order-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Manage orders
   name: Shopify Orders API
   phrasing_intents:
@@ -1840,6 +1852,7 @@ apis:
   slug: shopify-product-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Manage images associated with products
   name: Shopify Product Images API
   phrasing_intents:
@@ -1875,6 +1888,7 @@ apis:
   slug: shopify-product-recommendations-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Manage product variants
   name: Shopify Product Variants API
   phrasing_intents:
@@ -1888,6 +1902,7 @@ apis:
   slug: shopify-product-variants-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 1
   description: Manage products in a Shopify store
   name: Shopify Products API
   phrasing_intents:
@@ -2101,6 +2116,7 @@ apis:
   slug: shopify-script-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 0
   description: Retrieve shop configuration
   name: Shopify Shop API
   phrasing_intents:
@@ -2111,6 +2127,7 @@ apis:
   slug: shopify-shop-api
 - baseURL_template: https://{store}.myshopify.com/admin/api/2025-01
   baseurl_source: spec_template
+  conformant_ops: 0
   description: Manage automated collections
   name: Shopify Smart Collections API
   phrasing_intents:
@@ -3344,6 +3361,31 @@ common:
   title: ''
   type: APIReference
   url: https://shopify.dev/docs/api
+- group: commercial
+  href: https://artifacts.apis.io/shopify/terms/shopify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shopify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shopify/privacy/shopify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shopify-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/shopify/deprecation/shopify-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/shopify-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shopify/eligibility/shopify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shopify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/shopify/ai-preferences/shopify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/shopify-ai-preferences.yml
 created: '2024-04-14'
 description: Shopify is a complete commerce platform that lets you start, grow, and manage a business, selling online, in person, on marketplaces, through social channels, and now inside AI chats. Its developer platform exposes GraphQL Admin, Storefront and Customer Account APIs, a legacy Admin REST surface, 206 webhook topics, Shopify Functions, Hydrogen and the Shopify CLI, so apps and integrations can extend Shopify for merchants and buyers alike. Shopify also runs four MCP servers bound to the Universal Commerce Protocol, letting AI agents search a cross-merchant catalog, build carts, complete checkouts and track orders.
 examples:
@@ -3428,13 +3470,13 @@ modified: '2026-09-16'
 name: Shopify
 nav: Providers
 network: true
-overview: 'Shopify publishes 102 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Multipass API, About API, and 99 more. Tagged areas include Commerce, E-Commerce, Payments, Retail, and Shopping Cart.
+overview: 'Shopify publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 102 APIs, including Webhooks API, Multipass API, About API, and 99 more. Tagged areas include Commerce, E-Commerce, Payments, Retail, and Shopping Cart.
 
 
   The Shopify catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Shopify''s developer surface includes authentication, documentation, CLI, developer portal, changelog, support, signup flow, and 97 more developer resources.'
+  Shopify''s developer surface includes authentication, documentation, CLI, developer portal, changelog, support, signup flow, and 102 more developer resources.'
 plans:
 - name: Shopify Plans Pricing
   plan_count: 9
@@ -3442,7 +3484,7 @@ plans:
 - name: Shopify Price Estimates
   plan_count: 0
   slug: shopify-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 7
   name: Shopify Rate Limits
@@ -3490,9 +3532,26 @@ scopes:
   summary_line: 137 scopes · authorization_code/token_exchange
 score:
   band: exemplar
-  composite: 84.6
+  composite: 83.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 81.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 83.78
   coverage:
-    artifact_dirs: 46
+    artifact_dirs: 55
     catalog_earned: 91.5
     catalog_earned_first_party: 29.0
     catalog_gap: 23.5
@@ -3500,12 +3559,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 47.0
     contract_quality: 70.7
     developer_ergonomics: 96.4
-    discoverability: 71.7
-    operational_transparency: 94.7
+    discoverability: 81.7
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -3513,7 +3572,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 84.6
+  previous_composite: 83.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -3530,8 +3589,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

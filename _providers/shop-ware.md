@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
-  name: Shop Ware Agentic Access
+  name: Shop-Ware Agentic Access
   operation_count: 104
   slug: shop-ware-agentic-access
   summary_line: 104 operations · 41 acting
@@ -425,12 +429,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/shop-ware/privacy/shop-ware-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shop-ware-privacy-policy.yml
 created: '2026-07-17'
 description: 'Shop-Ware is cloud-based auto repair shop management software for independent automotive repair shops, backed by Insight Partners. It runs the digital workflow of a shop: digital vehicle inspections, repair orders, estimates, canned jobs and services, parts inventory and purchasing, customer and vehicle records, staff time clocks and pay rates, and integrated payments. Shop-Ware exposes a multi-tenant Partner API (V1 and V2, OpenAPI 3.0.1) that lets integrators read and manage these resources per shop (tenant) using two partner header credentials, plus an HTTPS webhook surface delivering object_type.event_action events (created / updated / deleted, and customer.merged) for near-real-time synchronization.'
 finops:
 - has_sources: true
   method: derived
-  name: Shop Ware Finops
+  name: Shop-Ware Finops
   primary_unit: location
   service_category: ''
   slug: shop-ware-finops
@@ -441,21 +450,21 @@ modified: '2026-10-06'
 name: Shop-Ware
 nav: Providers
 network: true
-overview: 'Shop-Ware publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Partners API, Appointments API, Assignments API, and 27 more. Tagged areas include Company, Automotive, Auto Repair, Shop Management, and Repair Orders.
+overview: 'Shop-Ware publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including API Partners API, Appointments API, Assignments API, and 27 more. Tagged areas include Company, Automotive, Auto Repair, Shop Management, and Repair Orders.
 
 
   The Shop-Ware catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Shop-Ware''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 22 more developer resources.'
+  Shop-Ware''s developer surface includes documentation, API reference, support, engineering blog, signup flow, authentication, and 23 more developer resources.'
 plans:
-- name: Shop Ware Plans Pricing
+- name: Shop-Ware Plans Pricing
   plan_count: 9
   slug: shop-ware-plans-pricing
-- name: Shop Ware Price Estimates
+- name: Shop-Ware Price Estimates
   plan_count: 0
   slug: shop-ware-price-estimates
-random_paper: 6
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -471,23 +480,40 @@ rules:
   slug: shop-ware-rules
 score:
   band: developing
-  composite: 50.7
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 55.5
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 53.9
+    operational_transparency: 26.2
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -503,9 +529,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -513,11 +539,11 @@ score:
 screenshot: https://apis.io/screenshots/shop-ware/shop-ware-2026-08-17T081834.png
 security:
 - kind: authentication
-  name: Shop Ware Authentication
+  name: Shop-Ware Authentication
   slug: shop-ware-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Shop Ware Domain Security
+  name: Shop-Ware Domain Security
   slug: shop-ware-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

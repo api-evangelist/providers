@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rialo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rialo/terms/rialo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rialo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rialo/privacy/rialo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rialo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rialo/eligibility/rialo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rialo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rialo/data-license/rialo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rialo-data-license.yml
 created: '2026-07-17'
 description: 'Rialo is an early-stage Layer 1 blockchain building high-throughput infrastructure with configurable privacy for real-world finance and the emerging agent economy. Developed by Subzero Labs and backed by Pantera Capital, Rialo positions itself as the infrastructure for the next generation of intelligent systems, replacing the fragile stack of off-chain automation with native, event-driven execution. Its architecture spans several first-class capabilities: the Rialo Omni Account (one account that transacts across multiple networks), Rialo Interop (native, fast, cheap cross-chain interoperability), Rialo IPC (Identity, Privacy, and Compliance built in), Rialo Stream (native data feeds for DeFi and real-world assets), and an event-driven Execution Engine supporting reactive transactions and conditional automation. The project is pre-mainnet; its developer surface consists of a dev portal, gated technical documentation, an interactive playground, a Learn hub of technical demos,
   and an active engineering blog.'
@@ -93,13 +117,24 @@ network: true
 overview: 'Rialo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cryptocurrency, Blockchain, Layer 1, and Infrastructure.
 
 
-  Rialo''s developer surface includes documentation, engineering blog, sandbox, support, and 6 more developer resources.'
-random_paper: 7
+  Rialo''s developer surface includes documentation, engineering blog, sandbox, support, and 10 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 13.9
+  composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.07
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 13.9
+    operational_transparency: 4.8
+  previous_composite: 15.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

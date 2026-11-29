@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Lbank Agentic Access
+  name: LBank Agentic Access
   operation_count: 19
   slug: lbank-agentic-access
   summary_line: 19 operations · 4 acting
@@ -61,21 +65,88 @@ apis:
   baseurl_source: declared
   description: Account balance and transaction history
   name: LBank Account API
+  phrasing_intents:
+  - id: getUserInfo
+    intent: Get my account balances
+    question: How much money do I have across all my LBank balances?
+  - id: getTransactionHistory
+    intent: Get my trade fill history
+    question: Which trades have filled against my account recently?
+  phrasing_ops: 2
   slug: lbank-account-api
 - baseURL: https://api.lbkex.com
   baseurl_source: declared
+  conformant_ops: 4
   description: Public market data endpoints for ticker, depth, trades, and K-line data
   name: LBank Market Data API
+  phrasing_intents:
+  - id: getMarketTicker
+    intent: Get 24-hour ticker data for a pair
+    question: What is the 24-hour high, low and volume for BTC/USDT?
+  - id: getCurrencyPairs
+    intent: List available spot trading pairs
+    question: Which spot trading pairs does LBank support?
+  - id: getMarketDepth
+    intent: Get the order book depth for a pair
+    question: What are the best bid and ask prices for ETH/BTC right now?
+  - id: getHistoricalTrades
+    intent: Get recent trade history for a pair
+    question: What were the last trades on BTC/USDT?
+  - id: getKlineData
+    intent: Get candlestick data for a pair
+    question: What were the hourly OHLCV candles for ETH/BTC yesterday?
+  - id: getTradingPairInfo
+    intent: Get price and quantity accuracy for pairs
+    question: How many decimal places does each trading pair quote price and amount to?
+  - id: getUsdToCnyRate
+    intent: Get the USD to CNY exchange rate
+    question: What is today's USD to CNY rate?
+  phrasing_ops: 7
   slug: lbank-market-data-api
 - baseURL: https://api.lbkex.com
   baseurl_source: declared
   description: Order placement, cancellation, and query
   name: LBank Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place a spot buy or sell order
+    question: How do I buy or sell a cryptocurrency with a limit or market order?
+  - id: cancelOrder
+    intent: Cancel an open order
+    question: Can I cancel an order that hasn't filled yet?
+  - id: getOrderInfo
+    intent: Check the status of an order
+    question: Has my order been filled yet?
+  - id: getOrderHistory
+    intent: List my order history
+    question: What trades have I made on a pair over the last week?
+  - id: getOpenOrders
+    intent: List my unfilled orders
+    question: Which of my orders are still open and waiting to fill?
+  - id: getOrderTransactionDetail
+    intent: Get fill details for an order
+    question: How many trades filled my order and at what prices?
+  phrasing_ops: 6
   slug: lbank-orders-api
 - baseURL: https://api.lbkex.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Deposit and withdrawal management endpoints
   name: LBank Wallet API
+  phrasing_intents:
+  - id: getWithdrawConfigs
+    intent: Get withdrawal settings for an asset
+    question: What is the minimum withdrawal amount and fee for BTC?
+  - id: withdraw
+    intent: Withdraw cryptocurrency
+    question: How do I withdraw BTC to my wallet address?
+  - id: cancelWithdraw
+    intent: Cancel a pending withdrawal
+    question: How do I stop a withdrawal that is still pending?
+  - id: getWithdrawalHistory
+    intent: List withdrawal history for an asset
+    question: What BTC withdrawals have I made recently?
+  phrasing_ops: 4
   slug: lbank-wallet-api
 artifact_total: 37
 collections:
@@ -92,6 +163,11 @@ collections:
   name: LBank Spot Market REST Account Wallet API
   slug: open-lbank-wallet-api
 common:
+- group: other
+  href: https://artifacts.apis.io/lbank/capabilities/lbank-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/lbank-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -195,7 +271,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Lbank Finops
+  name: LBank Finops
   primary_unit: ''
   service_category: Financial Services / Trading
   slug: lbank-finops
@@ -218,21 +294,21 @@ modified: '2026-10-06'
 name: LBank
 nav: Providers
 network: true
-overview: 'LBank publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Market Data API, Orders API, and 3 more. Tagged areas include Cryptocurrency, Exchange, Trading, Market Data, and Finance.
+overview: 'LBank publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, Market Data API, Orders API, and 3 more. Tagged areas include Cryptocurrency, Exchange, Trading, Market Data, and Finance.
 
 
   The LBank catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LBank''s developer surface includes engineering blog, authentication, developer portal, documentation, and 11 more developer resources.'
+  LBank''s developer surface includes engineering blog, authentication, developer portal, documentation, and 12 more developer resources.'
 plans:
-- name: Lbank Plans Pricing
+- name: LBank Plans Pricing
   plan_count: 3
   slug: lbank-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Lbank Rate Limits
+  name: LBank Rate Limits
   slug: lbank-rate-limits
 rules:
 - authorship: generated
@@ -248,9 +324,26 @@ rules:
   slug: lbank-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 32.8
+  composite: 33.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.1
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
@@ -258,13 +351,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 52.4
+    contract_quality: 57.5
     developer_ergonomics: 33.3
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 32.8
+    operational_transparency: 11.9
+  previous_composite: 33.1
   provenance:
     agentic_access: derived
     contracts:
@@ -277,9 +370,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -287,11 +380,11 @@ score:
 screenshot: https://apis.io/screenshots/lbank/lbank-2026-06-20T184341.png
 security:
 - kind: authentication
-  name: Lbank Authentication
+  name: LBank Authentication
   slug: lbank-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Lbank Domain Security
+  name: LBank Domain Security
   slug: lbank-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: lbank

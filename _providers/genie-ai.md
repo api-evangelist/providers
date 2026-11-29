@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -101,6 +105,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/genie-ai-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/genie-ai/terms/genie-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/genie-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/genie-ai/privacy/genie-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/genie-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/genie-ai/eligibility/genie-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/genie-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/genie-ai/ai-preferences/genie-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/genie-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/genie-ai/data-license/genie-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/genie-ai-data-license.yml
 created: '2026-07-17'
 description: Genie AI is a legal-AI platform that helps business and legal teams draft, review, edit, and negotiate contracts autonomously. Founded in 2017 by founders trained by Google DeepMind, Genie is built on a patent-pending architecture called Eidetic Intelligence that gives its agents effectively unlimited memory across documents, negotiations, and organizational knowledge to reduce hallucination. The product ships autonomous contract drafting and review, multi-document deal management, risk analysis against organizational playbooks, tracked-changes negotiation, template automation, and one of the world's largest open legal libraries (500+ customizable templates and thousands of clauses across 150+ jurisdictions). Genie exposes an API and MCP connectors plus native integrations with email, CRM, cloud storage, and eSign on its Enterprise tier. The company is ISO 27001 and SOC 2 Type 2 certified, does not train on customer data, and raised a Series A led by GV (Google Ventures) with
   Khosla Ventures.
@@ -113,17 +142,28 @@ network: true
 overview: 'Genie AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Legal, Legal Tech, and Contracts.
 
 
-  Genie AI''s developer surface includes pricing, engineering blog, signup flow, support, and 10 more developer resources.'
+  Genie AI''s developer surface includes pricing, engineering blog, signup flow, support, and 15 more developer resources.'
 plans:
-- name: Genie Ai Plans Pricing
+- name: Genie AI Plans Pricing
   plan_count: 6
   slug: genie-ai-plans-pricing
-random_paper: 23
+random_paper: 13
 score:
   band: emerging
-  composite: 25.0
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 24.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.35
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -131,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 25.0
+  previous_composite: 24.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,11 +195,11 @@ score:
 screenshot: https://apis.io/screenshots/genie-ai/genie-ai-2026-07-25T215617.png
 security:
 - kind: domain-security
-  name: Genie Ai Domain Security
+  name: Genie AI Domain Security
   slug: genie-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Genie Ai Trust Center
+  name: Genie AI Trust Center
   slug: genie-ai-trust-center
   summary_line: ISO 27001, SOC 2 Type 2, GDPR
 slug: genie-ai

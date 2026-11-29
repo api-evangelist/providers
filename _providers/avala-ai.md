@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 64
   human_in_the_loop: 0
-  name: Avala Ai Agentic Access
+  name: Avala AI, Inc. Agentic Access
   operation_count: 115
   slug: avala-ai-agentic-access
   summary_line: 115 operations · 64 acting
@@ -112,7 +116,7 @@ apis:
   description: The webhooks API from Avala AI, Inc. — 3 operation(s) for webhooks.
   name: Avala AI, Inc. Webhooks API
   slug: avala-ai-webhooks-api
-artifact_total: 27
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/avala-ai/agentic-access/avala-ai-agentic-access.yml
@@ -295,13 +299,69 @@ common:
   title: ''
   type: Login
   url: https://avala.ai/login
+- group: other
+  href: https://artifacts.apis.io/avala-ai/compliance/avala-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/avala-ai-compliance.yml
 created: '2026-11-02'
 description: Turn fleet data into better Physical AI models. Avala AI, Inc. provides a fleet learning infrastructure that ingests MCAP and RRD, imports LeRobot and ROS bag streams via SDKs, connects custom formats with adapters, and publishes traceable training releases. The platform offers versioned, traceable datasets, labeling with full audit, quality control, and model feedback loops, enabling organizations to turn their sensor data into continuously improving AI models.
 image: https://avala.ai/api/og?title=Fleet+Learning+Infrastructure+for+Physical+AI&description=Turn+fleet+data+into+better+Physical+AI+models.+Ingest+MCAP+and+RRD%2C+publish+traceable+training+releases+and+trace+model+failures+to+the+data+that+shaped+them.
 json_schemas:
+- name: AgentRegistrationCreate
+  property_count: 11
+  slug: avala-ai-agent-registration-create
+- name: AgentRegistrationDetail
+  property_count: 11
+  slug: avala-ai-agent-registration-detail
+- name: AgentRegistration
+  property_count: 10
+  slug: avala-ai-agent-registration
+- name: Alert
+  property_count: 14
+  slug: avala-ai-alert
+- name: CaptureExample
+  property_count: 4
+  slug: avala-ai-capture-example
+- name: CustomerTask
+  property_count: 7
+  slug: avala-ai-customer-task
 - name: DatasetItem
   property_count: 20
   slug: avala-ai-dataset-item
+- name: DeviceCreate
+  property_count: 11
+  slug: avala-ai-device-create
+- name: EventCreate
+  property_count: 13
+  slug: avala-ai-event-create
+- name: Event
+  property_count: 13
+  slug: avala-ai-event
+- name: ExportFormats
+  property_count: 1
+  slug: avala-ai-export-formats
+- name: InferenceProviderConfigCreate
+  property_count: 6
+  slug: avala-ai-inference-provider-config-create
+- name: InferenceProviderConfig
+  property_count: 11
+  slug: avala-ai-inference-provider-config
+- name: ModelPrediction
+  property_count: 3
+  slug: avala-ai-model-prediction
+- name: ModelProviderConfig
+  property_count: 7
+  slug: avala-ai-model-provider-config
+- name: ModelRunCreationItem
+  property_count: 3
+  slug: avala-ai-model-run-creation-item
+- name: ModelRun
+  property_count: 7
+  slug: avala-ai-model-run
+- name: Model
+  property_count: 8
+  slug: avala-ai-model
 - name: OrganizationDetail
   property_count: 31
   slug: avala-ai-organization-detail
@@ -314,9 +374,30 @@ json_schemas:
 - name: QualityTarget
   property_count: 16
   slug: avala-ai-quality-target
+- name: Recording
+  property_count: 12
+  slug: avala-ai-recording
+- name: RecordingUpdate
+  property_count: 11
+  slug: avala-ai-recording-update
+- name: ResultExport
+  property_count: 15
+  slug: avala-ai-result-export
 - name: StorageConfigList
   property_count: 20
   slug: avala-ai-storage-config-list
+- name: WebhookDelivery
+  property_count: 13
+  slug: avala-ai-webhook-delivery
+- name: WebhookSubscriptionCreate
+  property_count: 7
+  slug: avala-ai-webhook-subscription-create
+- name: WebhookSubscription
+  property_count: 6
+  slug: avala-ai-webhook-subscription
+- name: WebhookSubscriptionUpdate
+  property_count: 6
+  slug: avala-ai-webhook-subscription-update
 jsonld:
 - class_count: 81
   name: Avala Ai Context
@@ -327,14 +408,14 @@ modified: '2026-11-02'
 name: Avala AI, Inc.
 nav: Providers
 network: true
-overview: 'Avala AI, Inc. publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Exports API, Fleet API, and 10 more. Tagged areas include Artificial Intelligence, Fleet Management, Data, Platform, and Machine Learning.
+overview: 'Avala AI, Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agents API, Exports API, Fleet API, and 10 more. Tagged areas include Artificial Intelligence, Fleet Management, Data, Platform, and Machine Learning.
 
 
   The Avala AI, Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Avala AI, Inc.''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 33 more developer resources.'
-random_paper: 20
+  Avala AI, Inc.''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -349,24 +430,47 @@ rules:
     warn: 5
   slug: avala-ai-rules
 score:
-  band: developing
-  composite: 46.9
+  band: strong
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.44
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 61.1
-    developer_ergonomics: 48.1
-    discoverability: 67.0
-    operational_transparency: 18.4
-  previous_composite: 60.0
+    contract_quality: 70.2
+    developer_ergonomics: 70.7
+    discoverability: 85.7
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -386,31 +490,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Avala Ai Authentication
+  name: Avala AI, Inc. Authentication
   slug: avala-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Avala Ai Domain Security
+  name: Avala AI, Inc. Domain Security
   slug: avala-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Avala Ai Vulnerability Disclosure
+  name: Avala AI, Inc. Vulnerability Disclosure
   slug: avala-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Avala Ai Trust Center
+  name: Avala AI, Inc. Trust Center
   slug: avala-ai-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 1
 skills:
 - name: agents-list

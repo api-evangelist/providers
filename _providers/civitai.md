@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: documented
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -61,16 +65,19 @@ apis:
   slug: civitai-blobs-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
+  conformant_ops: 1
   description: Users who publish models.
   name: Civitai Creators API
   slug: civitai-creators-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: Enumerations used throughout the API.
   name: Civitai Enums API
   slug: civitai-enums-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: Community-shared generation outputs.
   name: Civitai Images API
   slug: civitai-images-api
@@ -86,11 +93,13 @@ apis:
   slug: civitai-permissions-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
+  conformant_ops: 1
   description: Catalog tag taxonomy.
   name: Civitai Tags API
   slug: civitai-tags-api
 - baseURL: https://civitai.com/api/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: User accounts.
   name: Civitai Users API
   slug: civitai-users-api
@@ -430,6 +439,31 @@ common:
   title: ''
   type: FinOps
   url: finops/civitai-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/civitai/terms/civitai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/civitai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/civitai/privacy/civitai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/civitai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/civitai/eligibility/civitai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/civitai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/civitai/ai-preferences/civitai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/civitai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/civitai/data-license/civitai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/civitai-data-license.yml
 created: '2026-05-25'
 description: Civitai is the largest open community for Stable Diffusion, SDXL, Flux, and video AI models — hosting over a million model checkpoints, LoRAs, embeddings, and VAEs uploaded and rated by creators. Beyond hosting, Civitai operates a hosted AI image, video, audio, and language generation service through its Orchestration API, which races workflows across providers (Flux 1/2, SDXL, SD1, Z-Image, Qwen, Seedream, Grok, WAN 2.1-2.7, Kling, LTX2, Vidu, Veo 3, HunyuanVideo) and supports LoRA training jobs. The Site API exposes the public catalog plus user vault, permissions, and AIR identifier resolution. OAuth 2.0 with PKCE and per-app Buzz spend caps lets third parties build delegated experiences without owning a user's full credit balance. Generation is metered in Buzz, a virtual credit topped up via memberships or one-off packs.
 examples:
@@ -495,18 +529,18 @@ modified: '2026-05-25'
 name: Civitai
 nav: Providers
 network: true
-overview: 'Civitai publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blobs API, Creators API, Enums API, and 9 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Stable Diffusion, and SDXL.
+overview: 'Civitai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Blobs API, Creators API, Enums API, and 9 more. Tagged areas include Artificial Intelligence, Image Generation, Video Generation, Stable Diffusion, and SDXL.
 
 
   The Civitai catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Civitai''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, support, engineering blog, and 46 more developer resources.'
+  Civitai''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, support, engineering blog, and 51 more developer resources.'
 plans:
 - name: Civitai Plans Pricing
   plan_count: 7
   slug: civitai-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Civitai Rate Limits
@@ -537,9 +571,26 @@ rules:
   slug: civitai-rules
 score:
   band: developing
-  composite: 49.7
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.13
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 65.5
     catalog_earned_first_party: 0.0
     catalog_gap: 49.5
@@ -547,13 +598,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 13.6
-    contract_quality: 64.4
+    contract_quality: 66.2
     developer_ergonomics: 58.3
     discoverability: 56.7
-    operational_transparency: 28.9
-  previous_composite: 49.7
+    operational_transparency: 28.6
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     contracts:
@@ -567,8 +618,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

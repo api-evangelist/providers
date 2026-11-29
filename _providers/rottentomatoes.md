@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rottentomatoes Agentic Access
+  name: Rotten Tomatoes Agentic Access
   operation_count: 18
   slug: rottentomatoes-agentic-access
   summary_line: 18 operations
@@ -153,6 +157,26 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/api-evangelist/rotten-tomatoes
+- group: commercial
+  href: https://artifacts.apis.io/rottentomatoes/terms/rottentomatoes-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rottentomatoes-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rottentomatoes/eligibility/rottentomatoes-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rottentomatoes-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rottentomatoes/ai-preferences/rottentomatoes-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rottentomatoes-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rottentomatoes/data-license/rottentomatoes-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rottentomatoes-data-license.yml
 created: '2026-06-13'
 description: Rotten Tomatoes is the leading movie and TV review aggregation platform, providing Tomatometer scores, Audience Scores, critic consensus summaries, and review snippets for movies and television shows. The Rotten Tomatoes API enables approved partners to access Tomatometer and Audience scores, critic and audience reviews, box office lists, movie details, cast information, DVD release data, and search capabilities. API access is managed through the Fandango Developer Network and requires an approved application and a paid license agreement starting at $60,000 annually.
 examples:
@@ -200,18 +224,18 @@ modified: '2026-06-13'
 name: Rotten Tomatoes
 nav: Providers
 network: true
-overview: 'Rotten Tomatoes publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Detailed Info API, DVD Lists API, Movie Lists API, and 2 more. Tagged areas include Movies, Television, Reviews, Ratings, and Tomatometer.
+overview: 'Rotten Tomatoes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Detailed Info API, DVD Lists API, Movie Lists API, and 2 more. Tagged areas include Movies, Television, Reviews, Ratings, and Tomatometer.
 
 
   The Rotten Tomatoes catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rotten Tomatoes'' developer surface includes authentication, engineering blog, documentation, GitHub presence, and 10 more developer resources.'
+  Rotten Tomatoes'' developer surface includes authentication, engineering blog, documentation, GitHub presence, and 14 more developer resources.'
 plans:
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -230,9 +254,20 @@ rules:
   slug: rottentomatoes-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 31.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 31.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.67
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 47.3
     catalog_earned_first_party: 0.0
     catalog_gap: 67.8
@@ -240,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 42.6
+    contract_quality: 46.4
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 30.6
+    operational_transparency: 4.8
+  previous_composite: 31.7
   provenance:
     agentic_access: derived
     contracts:
@@ -259,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -270,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/rottentomatoes/rottentomatoes-2026-08-17T081638.png
 security:
 - kind: authentication
-  name: Rottentomatoes Authentication
+  name: Rotten Tomatoes Authentication
   slug: rottentomatoes-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Rottentomatoes Domain Security
+  name: Rotten Tomatoes Domain Security
   slug: rottentomatoes-domain-security
   summary_line: DMARC
 slug: rottentomatoes

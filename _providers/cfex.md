@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Billing and settlement solution for AI products and services.
@@ -76,6 +80,11 @@ common:
   title: ''
   type: Website
   url: https://cfex.ai/
+- group: other
+  href: https://artifacts.apis.io/cfex/compliance/cfex-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cfex-compliance.yml
 coverage:
   checked: '2026-10-08'
   detail: Main site returns HTML but no machine‑readable API spec; attempts to fetch common OpenAPI paths returned 404.
@@ -93,26 +102,37 @@ name: CFEX
 nav: Providers
 network: true
 overview: CFEX is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Billing, Settlement, Energy, Compute, and Artificial Intelligence.
-random_paper: 14
+random_paper: 6
 score:
   band: minimal
-  composite: 7.8
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 13.2
+      score: 8.5
+      weight: 0.15
+    base: 10.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.64
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.7
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 9.5
+    operational_transparency: 9.5
+  previous_composite: 9.6
   provenance:
     mcp: derived
   regulatory:
@@ -120,9 +140,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 6.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,11 +151,11 @@ score:
 screenshot: https://apis.io/screenshots/cfex/cfex-2026-11-03T123737.png
 security:
 - kind: domain-security
-  name: Cfex Domain Security
+  name: CFEX Domain Security
   slug: cfex-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Cfex Trust Center
+  name: CFEX Trust Center
   slug: cfex-trust-center
   summary_line: SOC 2
 slug: cfex

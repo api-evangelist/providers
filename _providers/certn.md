@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,31 +59,85 @@ apis:
   baseurl_source: declared
   description: Invite or instantly screen applicants and list applications (HR and PM surfaces).
   name: Certn Applications API
+  phrasing_intents:
+  - id: inviteHrApplicant
+    intent: Invite an HR applicant to screen
+    question: How do I send an HR applicant a link to fill in their screening information?
+  - id: quickScreenHrApplicant
+    intent: Screen an HR applicant instantly
+    question: Can I screen an HR applicant without emailing them first?
+  - id: listHrApplicants
+    intent: List HR applications
+    question: Which HR applications have been submitted?
+  - id: invitePmApplicant
+    intent: Invite a property-management applicant
+    question: How do I invite a property management applicant to complete a screening?
+  - id: quickScreenPmApplicant
+    intent: Screen a property management applicant instantly
+    question: Can I screen a rental applicant with just their email?
+  - id: listPmApplicants
+    intent: List property-management applications
+    question: Which property management applications have been submitted?
+  phrasing_ops: 6
   slug: certn-applications-api
 - baseURL: https://api.certn.co/api/v1
   baseurl_source: declared
   description: Individual check types requested and returned within an application.
   name: Certn Checks API
+  phrasing_intents:
+  - id: listAvailableChecks
+    intent: List background check types
+    question: Which background check types can I order for a candidate?
+  phrasing_ops: 1
   slug: certn-checks-api
 - baseURL: https://api.certn.co/api/v1
   baseurl_source: declared
   description: Predefined bundles of checks and application upgrades.
   name: Certn Packages API
+  phrasing_intents:
+  - id: upgradeHrApplication
+    intent: Add checks to an existing HR application
+    question: Can I add more screening checks to an applicant's application after the first report?
+  - id: listPackages
+    intent: List screening packages
+    question: Which screening packages are available for my team?
+  phrasing_ops: 2
   slug: certn-packages-api
 - baseURL: https://api.certn.co/api/v1
   baseurl_source: declared
   description: Consolidated applicant screening reports and results.
   name: Certn Reports API
+  phrasing_intents:
+  - id: getApplicantReport
+    intent: Get an applicant's consolidated screening report
+    question: What does the overall risk assessment say about a candidate?
+  phrasing_ops: 1
   slug: certn-reports-api
 - baseURL: https://api.certn.co/api/v1
   baseurl_source: declared
   description: Organizational hierarchy - Superteams, Teams, Users, reference templates.
   name: Certn Teams and Users API
+  phrasing_intents:
+  - id: listUsers
+    intent: List users in my account
+    question: Who are the users in my Certn account?
+  - id: listTeams
+    intent: List teams in my account
+    question: What teams exist in my account?
+  - id: getAddressReferenceTemplates
+    intent: List address reference templates for a team
+    question: What address reference templates are configured for a team?
+  phrasing_ops: 3
   slug: certn-teams-and-users-api
 - baseURL: https://api.certn.co/api/v1
   baseurl_source: declared
   description: Signed server-to-server callbacks for screening status updates.
   name: Certn Webhooks API
+  phrasing_intents:
+  - id: receiveWebhook
+    intent: Receive screening status updates
+    question: How does Certn notify me when a background check completes?
+  phrasing_ops: 1
   slug: certn-webhooks-api
 artifact_total: 21
 collections:
@@ -185,7 +243,7 @@ modified: '2026-10-06'
 name: Certn
 nav: Providers
 network: true
-overview: 'Certn publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Checks API, Packages API, and 3 more. Tagged areas include Background Checks, Identity Verification, Criminal Record Check, Screening, and Human Resources.
+overview: 'Certn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Applications API, Checks API, Packages API, and 3 more. Tagged areas include Background Checks, Identity Verification, Criminal Record Check, Screening, and Human Resources.
 
 
   The Certn catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -196,7 +254,7 @@ plans:
 - name: Certn Plans Pricing
   plan_count: 4
   slug: certn-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Certn Rate Limits
@@ -216,9 +274,26 @@ rules:
   slug: certn-rules
 score:
   band: thin
-  composite: 26.5
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 18.8
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.99
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -226,18 +301,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 33.6
+    contract_quality: 36.6
     developer_ergonomics: 32.1
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - canada
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 26.5
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     contracts:
@@ -251,8 +326,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

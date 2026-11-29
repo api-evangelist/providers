@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -71,10 +75,21 @@ name: Shef
 nav: Providers
 network: true
 overview: Shef is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Meal Delivery, Homemade Food, Local Chefs, Dietary Preferences, and Free Delivery.
-random_paper: 8
+random_paper: 2
 score:
   band: minimal
-  composite: 2.6
+  composite: 1.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 3.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 1.67
   coverage:
     artifact_dirs: 7
     catalog_earned: 22.0
@@ -96,7 +111,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 2.6
+  previous_composite: 1.7
   provenance:
     mcp: unknown
   regulatory:
@@ -104,9 +119,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -114,7 +129,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Myshef Com Domain Security
+  name: Shef Domain Security
   slug: myshef-com-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: myshef-com

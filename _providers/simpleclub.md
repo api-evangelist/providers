@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,36 @@ common:
   title: ''
   type: TermsOfService
   url: https://simpleclub.com/nutzungsbedingungen
+- group: commercial
+  href: https://artifacts.apis.io/simpleclub/terms/simpleclub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simpleclub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simpleclub/privacy/simpleclub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simpleclub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simpleclub/compliance/simpleclub-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/simpleclub-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/simpleclub/eligibility/simpleclub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simpleclub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simpleclub/ai-preferences/simpleclub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simpleclub-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simpleclub/data-license/simpleclub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simpleclub-data-license.yml
 created: '2026-07-17'
 description: Simpleclub is a German digital learning platform serving over two million students (grades 5-13), apprentices, and organizations across school, vocational training (Ausbildung), continuing education, retraining, and workforce upskilling. The product pairs curriculum-aligned content (including IHK-aligned vocational tracks) with an AI-powered learning assistant, trainer/learning-management tooling, and the ability for organizations to upload custom content. It counts 750+ corporate clients such as Deutsche Bahn, Bosch, and Vodafone. Simpleclub maintains a public GitHub organization of open-source Flutter tooling (math keyboard, flutter_math, design-token builder) but publishes no public developer API, developer portal, or machine-readable API specification; this profile is an end-user/EdTech company record rather than an API provider.
 image: https://cdn.prod.website-files.com/611e5a5da418c8b50790ad21/6919b5ba8cb71ce431a8e6fd_simpleclub-logo-white.svg
@@ -93,13 +127,24 @@ network: true
 overview: 'Simpleclub is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Ai Enterprise Software, Education, E-Learning, and EdTech.
 
 
-  Simpleclub''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 16
+  Simpleclub''s developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 14.2
+  composite: 16.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 18.4
+      score: 11.8
+      weight: 0.15
+    base: 17.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.85
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,12 +152,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -121,15 +166,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 14.2
+  previous_composite: 16.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

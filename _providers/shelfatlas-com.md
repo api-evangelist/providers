@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.9
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Shelfatlas Com Agentic Access
+  name: shelfatlas-com Agentic Access
   operation_count: 24
   slug: shelfatlas-com-agentic-access
   summary_line: 24 operations · 4 acting
@@ -84,11 +88,13 @@ apis:
   slug: shelfatlas-com-products-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The SeoTerms API from shelfatlas-com — 1 operation(s) for seoterms.
   name: shelfatlas-com Seo Terms API
   slug: shelfatlas-com-seoterms-api
 - baseURL: https://api.shelfatlas.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from shelfatlas-com — 1 operation(s) for stats.
   name: shelfatlas-com Stats API
   slug: shelfatlas-com-stats-api
@@ -97,7 +103,7 @@ apis:
   description: The Stores API from shelfatlas-com — 5 operation(s) for stores.
   name: shelfatlas-com Stores API
   slug: shelfatlas-com-stores-api
-artifact_total: 21
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/shelfatlas-com/agentic-access/shelfatlas-com-agentic-access.yml
@@ -195,13 +201,45 @@ common:
   title: ''
   type: Website
   url: https://shelfatlas.com/
+- group: commercial
+  href: https://artifacts.apis.io/shelfatlas-com/terms/shelfatlas-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shelfatlas-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shelfatlas-com/privacy/shelfatlas-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shelfatlas-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shelfatlas-com/eligibility/shelfatlas-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shelfatlas-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/shelfatlas-com/data-license/shelfatlas-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/shelfatlas-com-data-license.yml
 created: '2026-10-31'
 description: ShelfAtlas provides a Danish grocery catalog and price data API, aggregating offers from over 20 chains such as Netto, Rema 1000, Føtex, Bilka, and Lidl. The service offers REST endpoints and webhooks delivering real‑time shelf intelligence, enabling businesses to replace manual spreadsheet tracking with up‑to‑date product, pricing, and store information across Denmark.
 image: https://shelfatlas.com/opengraph-image
 json_schemas:
+- name: Chain
+  property_count: 6
+  slug: shelfatlas-com-chain
 - name: NearbyLocalPrices
   property_count: 2
   slug: shelfatlas-com-nearby-local-prices
+- name: ObservationRequest
+  property_count: 10
+  slug: shelfatlas-com-observation-request
+- name: ObservationResult
+  property_count: 3
+  slug: shelfatlas-com-observation-result
+- name: ObservedPrice
+  property_count: 7
+  slug: shelfatlas-com-observed-price
 - name: OfferHistorySummary
   property_count: 5
   slug: shelfatlas-com-offer-history-summary
@@ -211,6 +249,27 @@ json_schemas:
 - name: PriceDrop
   property_count: 25
   slug: shelfatlas-com-price-drop
+- name: PriceHistoryPoint
+  property_count: 4
+  slug: shelfatlas-com-price-history-point
+- name: SeoTerm
+  property_count: 7
+  slug: shelfatlas-com-seo-term
+- name: ShelfLabelReadRequest
+  property_count: 3
+  slug: shelfatlas-com-shelf-label-read-request
+- name: ShelfLabelReadResult
+  property_count: 4
+  slug: shelfatlas-com-shelf-label-read-result
+- name: Stats
+  property_count: 9
+  slug: shelfatlas-com-stats
+- name: SteeringEventRequest
+  property_count: 4
+  slug: shelfatlas-com-steering-event-request
+- name: SteeringEventResult
+  property_count: 2
+  slug: shelfatlas-com-steering-event-result
 - name: TermHistorySummary
   property_count: 14
   slug: shelfatlas-com-term-history-summary
@@ -227,14 +286,14 @@ modified: '2026-10-31'
 name: shelfatlas-com
 nav: Providers
 network: true
-overview: 'shelfatlas-com publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chains API, MCP API, Observations API, and 7 more. Tagged areas include Company, Grocery, Denmark, and Retail.
+overview: 'shelfatlas-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Chains API, MCP API, Observations API, and 7 more. Tagged areas include Company, Grocery, Denmark, and Retail.
 
 
   The shelfatlas-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  shelfatlas-com''s developer surface includes signup flow, pricing, documentation, API reference, authentication, and 16 more developer resources.'
-random_paper: 11
+  shelfatlas-com''s developer surface includes signup flow, pricing, documentation, API reference, authentication, and 20 more developer resources.'
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 59
@@ -249,23 +308,40 @@ rules:
     warn: 3
   slug: shelfatlas-com-rules
 score:
-  band: thin
-  composite: 34.6
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.02
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.2
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 61.6
-    developer_ergonomics: 20.2
-    discoverability: 57.1
-    operational_transparency: 11.8
+    contract_quality: 63.4
+    developer_ergonomics: 28.6
+    discoverability: 64.3
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -274,7 +350,13 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 43.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -289,22 +371,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/shelfatlas-com/shelfatlas-com-2026-11-03T143122.png
 security:
 - kind: authentication
-  name: Shelfatlas Com Authentication
+  name: shelfatlas-com Authentication
   slug: shelfatlas-com-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Shelfatlas Com Domain Security
+  name: shelfatlas-com Domain Security
   slug: shelfatlas-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: shelfatlas-com

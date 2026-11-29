@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.5
-  scored_at: '2026-11-06'
+  score: 55.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Reevo's permission-scoped public REST API. Endpoints cover account and contact upsert, accounts (create/update/get/search-by-domain), contacts (get/search), opportunities (create/update/get/search/shi
@@ -196,6 +200,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/reevo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/reevo/terms/reevo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/reevo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/reevo/privacy/reevo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/reevo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/reevo/compliance/reevo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reevo-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/reevo/eligibility/reevo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/reevo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/reevo/ai-preferences/reevo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/reevo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/reevo/data-license/reevo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/reevo-data-license.yml
 created: '2026-07-17'
 description: 'Reevo is an AI-native revenue platform ("revenue operating system") that consolidates the sales workflow into one system across four products: Find (lead sourcing, enrichment, routing and scoring), Engage (email sequences, dialing, inbox and meeting prep), Win (deal monitoring, smart task logging and coaching) and Foundation (a native CRM with an AI copilot, reporting, workflows and integrations). It helps GTM teams eliminate tool sprawl and automate repetitive sales work. Backed by Kleiner Perkins and Khosla Ventures. Reevo ships two callable surfaces: a permission-scoped public REST API at https://api.reevo.ai/api/v1/public authenticated with an x-api-key header (accounts, contacts, opportunities, tasks, manual activities, users, mailboxes and sequence enrollments), and a remote Model Context Protocol server at https://mcp.reevo.ai/mcp that exposes roughly 30 CRM tools over streamable-HTTP with OAuth 2.0 and granular read/create/update scopes. Neither surface publishes an
   OpenAPI or AsyncAPI definition — the contract is documented in prose in the Reevo Knowledge Base.'
@@ -223,12 +257,12 @@ overview: 'Reevo is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Reevo catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Reevo''s developer surface includes documentation, API reference, getting-started guide, support, pricing, engineering blog, changelog, and 24 more developer resources.'
+  Reevo''s developer surface includes documentation, API reference, getting-started guide, support, pricing, engineering blog, changelog, and 30 more developer resources.'
 plans:
 - name: Reevo Plans Pricing
   plan_count: 3
   slug: reevo-plans-pricing
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Reevo Rate Limits
@@ -240,9 +274,20 @@ scopes:
   summary_line: 22 scopes · authorizationCode
 score:
   band: developing
-  composite: 52.5
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 15.1
+      score: 30.9
+      weight: 0.15
+    base: 49.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.91
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -250,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 52.5
+    operational_transparency: 26.2
+  previous_composite: 51.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -266,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 34.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 3
-  name: Bubblio Dev Agentic Access
+  name: bubblio-dev Agentic Access
   operation_count: 27
   slug: bubblio-dev-agentic-access
   summary_line: 27 operations · 15 acting · 3 human-in-the-loop
@@ -59,6 +63,7 @@ apis:
   slug: bubblio-dev-approvals-api
 - baseURL: https://api.bubblio.dev
   baseurl_source: declared
+  conformant_ops: 4
   description: Credential-free discovery — directory, manifests, llms.txt signposts.
   name: bubblio-dev Discovery API
   slug: bubblio-dev-discovery-api
@@ -77,7 +82,7 @@ apis:
   description: The code-declared action registry sync (shapes only, never policy).
   name: bubblio-dev Platform Sync API
   slug: bubblio-dev-platform-sync-api
-artifact_total: 23
+artifact_total: 24
 asyncapis:
 - description: ''
   name: Bubblio Dev Webhooks
@@ -208,6 +213,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://bubblio.dev/docs
+- group: commercial
+  href: https://artifacts.apis.io/bubblio-dev/terms/bubblio-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bubblio-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bubblio-dev/privacy/bubblio-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bubblio-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bubblio-dev/eligibility/bubblio-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bubblio-dev-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bubblio-dev/ai-preferences/bubblio-dev-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bubblio-dev-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bubblio-dev/data-license/bubblio-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bubblio-dev-data-license.yml
 created: '2026-10-29'
 description: Bubblio provides an AI‑agent gateway that lets agents discover, negotiate, and pay for services on your platform with human‑approved consent. It includes a public directory, passkey‑based consent flow, exact‑once Stripe payments, tiered free and pro plans, and a machine‑readable llms.txt summary. The API hub is reachable at https://api.bubblio.dev/agent/hub/mcp, and the platform emphasizes transparent pricing and honest accounting.
 image: https://bubblio.dev/opengraph-image.png?321b57904a27d711
@@ -215,6 +245,9 @@ json_schemas:
 - name: AgentKeyInfo
   property_count: 7
   slug: bubblio-dev-agent-key-info
+- name: ApprovalId
+  property_count: 0
+  slug: bubblio-dev-approval-id
 - name: DoorId
   property_count: 0
   slug: bubblio-dev-door-id
@@ -244,21 +277,21 @@ modified: '2026-10-29'
 name: bubblio-dev
 nav: Providers
 network: true
-overview: 'bubblio-dev publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Keys API, Approvals API, Discovery API, and 3 more. Tagged areas include Artificial Intelligence, Payments, Automation, Platform, and Agents.
+overview: 'bubblio-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agent Keys API, Approvals API, Discovery API, and 3 more. Tagged areas include Artificial Intelligence, Payments, Automation, Platform, and Agents.
 
 
   The bubblio-dev catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  bubblio-dev''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, signup flow, getting-started guide, and 20 more developer resources.'
+  bubblio-dev''s developer surface includes changelog, authentication, API reference, documentation, engineering blog, signup flow, getting-started guide, and 25 more developer resources.'
 plans:
-- name: Bubblio Dev Plans Pricing
+- name: bubblio-dev Plans Pricing
   plan_count: 0
   slug: bubblio-dev-plans-pricing
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Bubblio Dev Rate Limits
+  name: bubblio-dev Rate Limits
   slug: bubblio-dev-rate-limits
 rules:
 - authorship: generated
@@ -274,35 +307,52 @@ rules:
     warn: 2
   slug: bubblio-dev-rules
 scopes:
-- name: Bubblio Dev Scopes
+- name: bubblio-dev Scopes
   scope_count: 0
   slug: bubblio-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.1
+  composite: 51.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 19.5
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.99
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 69.7
-    developer_ergonomics: 33.8
+    contract_quality: 71.3
+    developer_ergonomics: 49.3
     discoverability: 75.0
-    operational_transparency: 23.7
+    operational_transparency: 35.7
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 50.1
+  previous_composite: 51.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,21 +368,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 25.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bubblio-dev/bubblio-dev-2026-11-03T122722.png
 security:
 - kind: authentication
-  name: Bubblio Dev Authentication
+  name: bubblio-dev Authentication
   slug: bubblio-dev-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Bubblio Dev Domain Security
+  name: bubblio-dev Domain Security
   slug: bubblio-dev-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

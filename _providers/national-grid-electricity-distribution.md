@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The public CKAN 2.9.8 Action API behind National Grid Electricity Distribution's Connected Data Portal, documented by NGED on its own API Guidance page. Exposes the DNO's open data catalogue — 91 data
@@ -200,6 +204,26 @@ common:
   title: ''
   type: Documentation
   url: https://www.nationalgrid.co.uk/electricity-distribution
+- group: commercial
+  href: https://artifacts.apis.io/national-grid-electricity-distribution/terms/national-grid-electricity-distribution-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/national-grid-electricity-distribution-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/national-grid-electricity-distribution/privacy/national-grid-electricity-distribution-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/national-grid-electricity-distribution-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/national-grid-electricity-distribution/eligibility/national-grid-electricity-distribution-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/national-grid-electricity-distribution-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/national-grid-electricity-distribution/data-license/national-grid-electricity-distribution-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/national-grid-electricity-distribution-data-license.yml
 created: '2026-07-27'
 description: 'National Grid Electricity Distribution (NGED) is the licensed electricity distribution network operator for the Midlands, the South West of England and South Wales — the poles-and-wires DNO that delivers power to over 7.9 million customers across roughly 55,500 square kilometres, formed when National Grid acquired Western Power Distribution in 2021. It sits between the transmission network and the retail suppliers, owning the physical network, the connection queue and the low-voltage measurement estate, while selling nothing to consumers directly. Its home market is the United Kingdom, where there is no consumer data-portability mandate equivalent to Australia''s Consumer Data Right: individual household smart-meter data flows through the licensed Smart DCC monopoly and the energy suppliers, not through the distributor. What Britain mandated instead lands squarely on NGED — Ofgem''s Data Best Practice Guidance is a licence condition on every DNO, and NGED has actually implemented
   it. The Connected Data Portal at connecteddata.nationalgrid.co.uk is a live CKAN 2.9.8 instance carrying 91 datasets and 8,687 resources under a genuine open licence derived from the Open Government Licence v3.0, with a documented public CKAN Action API, published API-token guidance, and DCAT catalogue exports in JSON-LD, Turtle, N3 and RDF/XML. The posture is therefore the inverse of most utilities in this study: open, documented and machine-readable on grid and market data — including the Ofgem-mandated aggregated smart-meter consumption data at LV feeder and secondary substation level — and completely absent on individual consumer data, which the distributor is neither obliged nor equipped to expose. Anonymous callers get the full catalogue and 774 resource payloads; the other 7,913 are redacted behind a free, self-serve, email-verified account.'
@@ -220,13 +244,24 @@ overview: 'National Grid Electricity Distribution is listed with 2 APIs on the [
   The National Grid Electricity Distribution catalog on APIs.io includes 1 JSON-LD context.
 
 
-  National Grid Electricity Distribution''s developer surface includes authentication, API reference, getting-started guide, FAQ, developer portal, documentation, signup flow, and 28 more developer resources.'
-random_paper: 20
+  National Grid Electricity Distribution''s developer surface includes authentication, API reference, getting-started guide, FAQ, developer portal, documentation, signup flow, and 32 more developer resources.'
+random_paper: 8
 score:
   band: thin
-  composite: 29.8
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 30.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.63
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
@@ -234,9 +269,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 54.8
     discoverability: 66.1
     operational_transparency: 0.0
@@ -248,7 +283,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 29.8
+  previous_composite: 30.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -257,9 +292,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

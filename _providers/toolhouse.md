@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 1
@@ -336,6 +340,31 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/toolhouseai/toolhouse-mcp
+- group: commercial
+  href: https://artifacts.apis.io/toolhouse/terms/toolhouse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/toolhouse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/toolhouse/privacy/toolhouse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/toolhouse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/toolhouse/eligibility/toolhouse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/toolhouse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/toolhouse/ai-preferences/toolhouse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/toolhouse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/toolhouse/data-license/toolhouse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/toolhouse-data-license.yml
 created: '2026-03-26'
 description: 'Toolhouse is a Backend-as-a-Service platform for building, deploying, and managing "AI workers" (Toolhouse''s current product noun, used interchangeably with "AI agents"). The homepage frames the value proposition as "Turn your AI chats into affordable and reliable AI workers that do work while you''re busy," and the docs define a worker as "a system that carries out a task with three components: a trigger, a process that may include specialized skills, and tools or systems it can connect to." Builders describe a task in plain language in the Agent Editor and ship a worker to production; developers can do the same programmatically via SDKs. Every worker is automatically wired into Toolhouse''s pre-integrated capabilities, including web and social media search, scraping, Toolhouse RAG, persistent memory, the Virtual Computer code-execution sandbox, image generation/editing and vision, document parsing, file download, and MCP Discovery for connecting to thousands of MCP servers
   at runtime. The platform exposes a Workers API (agents.toolhouse.ai) for invoking deployed workers over REST with text and NDJSON streaming and stateful conversation continuity (X-Toolhouse-Run-ID), a Platform API for full worker and run lifecycle management, scheduling (10-minute minimum cadence), metrics, monetization, and integrations, plus no-code workflow integration through Zapier and Toolhouse n8n Nodes. Toolhouse runs on a broad model substrate including OpenAI, Anthropic, Together AI, Groq, and NVIDIA model offerings. The current public pricing surface is Business ($500/mo, 25,000 credits, 50 workers), Business Max ($1,200/mo, 80,000 credits, 500 workers), and custom Enterprise — all plans include "free unlimited tokens" and a 14-day free trial. Toolhouse reports 7,000+ teams on the platform and 40+ integrations and is backed by NextGenerationEU funding.'
@@ -431,14 +460,14 @@ modified: '2026-09-16'
 name: Toolhouse
 nav: Providers
 network: true
-overview: 'Toolhouse publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Runs API, API Keys API, Backoffice API, and 5 more. Tagged areas include Agent Infrastructure, AI Agents, AI Workers, Backend-as-a-Service, and MCP.
+overview: 'Toolhouse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent Runs API, API Keys API, Backoffice API, and 5 more. Tagged areas include Agent Infrastructure, AI Agents, AI Workers, Backend-as-a-Service, and MCP.
 
 
   The Toolhouse catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Toolhouse''s developer surface includes authentication, documentation, engineering blog, pricing, YouTube channel, support, tooling, and 41 more developer resources.'
-random_paper: 10
+  Toolhouse''s developer surface includes authentication, documentation, engineering blog, pricing, YouTube channel, support, tooling, and 46 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 10
   name: Toolhouse Rate Limits
@@ -469,9 +498,26 @@ rules:
   slug: toolhouse-rules
 score:
   band: developing
-  composite: 50.3
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 49.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
@@ -479,13 +525,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 27.3
-    contract_quality: 51.7
+    contract_quality: 58.3
     developer_ergonomics: 46.4
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 50.3
+    operational_transparency: 40.5
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     contracts:
@@ -498,9 +544,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

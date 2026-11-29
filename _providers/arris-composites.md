@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,6 +84,31 @@ common:
   title: ''
   type: Website
   url: https://arriscomposites.com/
+- group: commercial
+  href: https://artifacts.apis.io/arris-composites/terms/arris-composites-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arris-composites-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arris-composites/privacy/arris-composites-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arris-composites-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arris-composites/eligibility/arris-composites-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arris-composites-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arris-composites/ai-preferences/arris-composites-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arris-composites-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arris-composites/data-license/arris-composites-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arris-composites-data-license.yml
 coverage:
   checked: 2026-09-26
   detail: The company site is built with Webflow and returns HTML shells for typical spec URLs, providing no machine‑readable API contracts.
@@ -97,25 +126,36 @@ modified: '2026-10-06'
 name: Arris Composites
 nav: Providers
 network: true
-overview: Arris Composites is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Composites, AdditiveMolding, and Advanced Materials.
-random_paper: 4
+overview: Arris Composites is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Composites, Additive Molding, and Advanced Materials.
+random_paper: 20
 score:
   band: minimal
-  composite: 6.7
+  composite: 10.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 11.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.81
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 45.5
+    discoverability: 46.4
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -124,7 +164,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.5
+  previous_composite: 10.8
   provenance:
     mcp: unknown
   regulatory:
@@ -132,9 +172,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,7 +191,7 @@ tags:
 - Company
 - Manufacturing
 - Composites
-- AdditiveMolding
+- Additive Molding
 - Advanced Materials
 website: https://arriscomposites.com/
 ---

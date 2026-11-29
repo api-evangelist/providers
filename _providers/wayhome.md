@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -88,6 +92,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/wayhome-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/wayhome/terms/wayhome-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wayhome-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wayhome/privacy/wayhome-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wayhome-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wayhome/eligibility/wayhome-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wayhome-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wayhome/ai-preferences/wayhome-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wayhome-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wayhome/data-license/wayhome-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wayhome-data-license.yml
 created: '2026-07-17'
 description: Wayhome (formerly Unmortgage) is a London-based property technology company founded in 2016 by Nigel Purves and Josef Wasinski. It offers "Gradual Homeownership" — a part-buy, part-rent alternative to a traditional mortgage in which a customer buys at least 5% of a home and pays rent on the remainder, gradually increasing their ownership stake over time. Wayhome pairs aspiring homeowners with institutional investors (including Allianz), letting people who can afford rent but cannot secure a conventional mortgage move into a home of their choice with a deposit as low as 5%. Wayhome is authorised and regulated in the United Kingdom. It is backed by fintech venture investors including Anthemis, Augmentum Fintech, Allianz X and Accelerated Digital Ventures. Wayhome operates as a consumer-facing service and does not publish a public developer API; this profile captures its public web, security, and domain-security surface.
 image: https://wayhome.co.uk/opengraph-image.png
@@ -99,13 +128,24 @@ network: true
 overview: 'Wayhome is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, PropTech, Fintech, Real Estate, and Homeownership.
 
 
-  Wayhome''s developer surface includes engineering blog, support, signup flow, and 8 more developer resources.'
-random_paper: 18
+  Wayhome''s developer surface includes engineering blog, support, signup flow, and 13 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 15.1
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.67
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,12 +153,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -127,15 +167,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 15.1
+  previous_composite: 16.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

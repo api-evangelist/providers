@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
-  human_in_the_loop: 26
-  name: Beam Ai Agentic Access
+  human_in_the_loop: 0
+  name: Beam AI Agentic Access
   operation_count: 48
   slug: beam-ai-agentic-access
-  summary_line: 48 operations · 26 acting · 26 human-in-the-loop
+  summary_line: 48 operations · 26 acting
 api_count: 1
 apis:
 - baseURL: https://api.beamstudio.ai
@@ -102,7 +106,7 @@ apis:
   description: The User API from Beam AI — 1 operation(s) for user.
   name: Beam AI User API
   slug: beam-ai-user-api
-artifact_total: 24
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/beam-ai/agentic-access/beam-ai-agentic-access.yml
@@ -240,10 +244,33 @@ common:
   title: ''
   type: Pricing
   url: https://beam.ai/roi-calculator
+- group: commercial
+  href: https://artifacts.apis.io/beam-ai/terms/beam-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beam-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beam-ai/privacy/beam-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beam-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beam-ai/eligibility/beam-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beam-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/beam-ai/data-license/beam-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beam-ai-data-license.yml
 created: '2026-10-13'
 description: Beam AI provides a leading platform for agentic automation and AI agents, enabling enterprises to create self‑learning AI agents that automate operations, reduce costs, and improve efficiency. Their solutions include AI‑driven workflows, integrations with databases and SaaS tools, and a suite of industry‑specific applications for finance, healthcare, and customer service. Beam AI serves Fortune 500 companies and scale‑ups, offering a no‑code interface, robust security, and customizable agents that can learn from SOPs and execute tasks autonomously.
 image: https://framerusercontent.com/assets/K1wsaUBWV7twBiKRliuySFqiHE.png
 json_schemas:
+- name: AgentGraphCompleteDto
+  property_count: 4
+  slug: beam-ai-agent-graph-complete-dto
 - name: AgentGraphNode
   property_count: 30
   slug: beam-ai-agent-graph-node
@@ -253,15 +280,51 @@ json_schemas:
 - name: AgentToolConfigurationOutputParams
   property_count: 13
   slug: beam-ai-agent-tool-configuration-output-params
+- name: CreateAgentGraphResponseDto
+  property_count: 4
+  slug: beam-ai-create-agent-graph-response-dto
+- name: DownloadContextFileResponseDto
+  property_count: 1
+  slug: beam-ai-download-context-file-response-dto
+- name: GptModel
+  property_count: 11
+  slug: beam-ai-gpt-model
+- name: ImportSkillResponseDto
+  property_count: 3
+  slug: beam-ai-import-skill-response-dto
+- name: ListRecordsResponseDto
+  property_count: 2
+  slug: beam-ai-list-records-response-dto
 - name: MinimalAgentGraphNodeDto
   property_count: 26
   slug: beam-ai-minimal-agent-graph-node-dto
 - name: MinimalAgentTaskDto
   property_count: 24
   slug: beam-ai-minimal-agent-task-dto
+- name: OptimizedAgentListResponseDto
+  property_count: 2
+  slug: beam-ai-optimized-agent-list-response-dto
 - name: SetupBeamAgentDTO
   property_count: 4
   slug: beam-ai-setup-beam-agent-dto
+- name: UpdateAgentDto
+  property_count: 20
+  slug: beam-ai-update-agent-dto
+- name: UpdateAgentGraphDto
+  property_count: 4
+  slug: beam-ai-update-agent-graph-dto
+- name: UpdateAgentGraphResponseDto
+  property_count: 3
+  slug: beam-ai-update-agent-graph-response-dto
+- name: UserResponseDto
+  property_count: 11
+  slug: beam-ai-user-response-dto
+- name: ViewListResponseDto
+  property_count: 2
+  slug: beam-ai-view-list-response-dto
+- name: ViewResponseDto
+  property_count: 9
+  slug: beam-ai-view-response-dto
 jsonld:
 - class_count: 120
   name: Beam Ai Context
@@ -272,14 +335,14 @@ modified: '2026-10-13'
 name: Beam AI
 nav: Providers
 network: true
-overview: 'Beam AI publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Context Files API, Agent Graph API, Agent Setup API, and 8 more. Tagged areas include Company, Artificial Intelligence, Automation, Enterprise, and Platform.
+overview: 'Beam AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agent Context Files API, Agent Graph API, Agent Setup API, and 8 more. Tagged areas include Company, Artificial Intelligence, Automation, Enterprise, and Platform.
 
 
   The Beam AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Beam AI''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 23 more developer resources.'
-random_paper: 4
+  Beam AI''s developer surface includes changelog, authentication, API reference, documentation, getting-started guide, support, engineering blog, and 27 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -294,24 +357,41 @@ rules:
     warn: 3
   slug: beam-ai-rules
 score:
-  band: thin
-  composite: 38.5
+  band: developing
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.81
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.2
+  delta: 0.0
   facets:
-    access_clarity: 19.7
+    access_clarity: 44.7
     contract_governance: 35.6
-    contract_quality: 54.8
-    developer_ergonomics: 36.3
-    discoverability: 74.1
-    operational_transparency: 13.2
-  previous_composite: 49.7
+    contract_quality: 60.4
+    developer_ergonomics: 58.9
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -333,21 +413,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/beam-ai/beam-ai-2026-11-03T121622.png
 security:
 - kind: authentication
-  name: Beam Ai Authentication
+  name: Beam AI Authentication
   slug: beam-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Beam Ai Domain Security
+  name: Beam AI Domain Security
   slug: beam-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

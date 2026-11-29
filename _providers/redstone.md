@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Public HTTP gateway that serves signed data packages and historical token prices aggregated by the RedStone oracle network. Read-only and unauthenticated; responses carry ECDSA signatures and the prov
@@ -139,6 +143,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/redstone-llms.txt
+- group: other
+  href: https://artifacts.apis.io/redstone/privacy/redstone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/redstone-privacy-policy.yml
 created: '2026-07-17'
 description: 'RedStone is a modular blockchain oracle infrastructure provider delivering tamper-proof price feeds and off-chain data to smart contracts across 100+ EVM and non-EVM networks. It aggregates data from 20+ centralized and decentralized exchanges, signs each data package with the provider''s key, and delivers it through three models: Pull (Core, on-demand data injected into a transaction via the EVM connector), Push (on-chain relayers that write prices to a feed contract), and a Hybrid ERC-7412 flow. RedStone also runs a public HTTP cache/gateway API for reading signed data packages and historical prices, publishes SDKs (TypeScript, Rust), chain connectors (EVM, Starknet, TON, Fuel, Radix, Casper), a CLI, and on-chain example contracts. It secures billions of dollars of value for 200+ DeFi protocols and supports Proof of Reserve and MEV-resistant (OEV) products.'
 image: https://cdn.prod.website-files.com/67519197ce9eaef4601a6287/677f9f8bb6ae73e45b28a6fb_Variant2%20(3).png
@@ -150,13 +159,24 @@ network: true
 overview: 'RedStone is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Blockchain, Oracle, and DeFi.
 
 
-  RedStone''s developer surface includes engineering blog, documentation, getting-started guide, support, CLI, authentication, and 14 more developer resources.'
-random_paper: 4
+  RedStone''s developer surface includes engineering blog, documentation, getting-started guide, support, CLI, authentication, and 15 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 25.0
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    base: 24.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.57
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -164,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 25.0
+    operational_transparency: 14.3
+  previous_composite: 25.6
   provenance:
     mcp: derived
   regulatory:
@@ -179,8 +199,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,15 +209,15 @@ score:
 screenshot: https://apis.io/screenshots/redstone/redstone-2026-09-02T153202.png
 security:
 - kind: authentication
-  name: Redstone Authentication
+  name: RedStone Authentication
   slug: redstone-authentication
   summary_line: none · 1 scheme
 - kind: domain-security
-  name: Redstone Domain Security
+  name: RedStone Domain Security
   slug: redstone-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Redstone Vulnerability Disclosure
+  name: RedStone Vulnerability Disclosure
   slug: redstone-vulnerability-disclosure
   summary_line: disclosure policy published
 slug: redstone

@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Bettercloud Agentic Access
+  name: BetterCloud Agentic Access
   operation_count: 18
   slug: bettercloud-agentic-access
   summary_line: 18 operations · 9 acting
@@ -199,73 +203,73 @@ created: '2026-03-16'
 description: BetterCloud is the end-to-end SaaS management platform that enables IT teams to discover, manage, and secure the growing SaaS environment. The platform provides automated workflows, security policies, and management capabilities for SaaS applications in enterprise environments, handling billions of API calls per day across 100+ SaaS application integrations.
 examples:
 - key_count: 6
-  name: Bettercloud Event Example
+  name: BetterCloud Event Example
   slug: bettercloud-event-example
 - key_count: 1
-  name: Bettercloud Event List Response Example
+  name: BetterCloud Event List Response Example
   slug: bettercloud-event-list-response-example
 - key_count: 3
-  name: Bettercloud Group Create Request Example
+  name: BetterCloud Group Create Request Example
   slug: bettercloud-group-create-request-example
 - key_count: 7
-  name: Bettercloud Group Example
+  name: BetterCloud Group Example
   slug: bettercloud-group-example
 - key_count: 1
-  name: Bettercloud Group List Response Example
+  name: BetterCloud Group List Response Example
   slug: bettercloud-group-list-response-example
 - key_count: 2
-  name: Bettercloud Group Member Add Request Example
+  name: BetterCloud Group Member Add Request Example
   slug: bettercloud-group-member-add-request-example
 - key_count: 4
-  name: Bettercloud Group Member Example
+  name: BetterCloud Group Member Example
   slug: bettercloud-group-member-example
 - key_count: 1
-  name: Bettercloud Group Member List Response Example
+  name: BetterCloud Group Member List Response Example
   slug: bettercloud-group-member-list-response-example
 - key_count: 0
-  name: Bettercloud Group Member Response Example
+  name: BetterCloud Group Member Response Example
   slug: bettercloud-group-member-response-example
 - key_count: 0
-  name: Bettercloud Group Response Example
+  name: BetterCloud Group Response Example
   slug: bettercloud-group-response-example
 - key_count: 5
-  name: Bettercloud Integration Example
+  name: BetterCloud Integration Example
   slug: bettercloud-integration-example
 - key_count: 1
-  name: Bettercloud Integration List Response Example
+  name: BetterCloud Integration List Response Example
   slug: bettercloud-integration-list-response-example
 - key_count: 3
-  name: Bettercloud Meta Response Example
+  name: BetterCloud Meta Response Example
   slug: bettercloud-meta-response-example
 - key_count: 11
-  name: Bettercloud User Example
+  name: BetterCloud User Example
   slug: bettercloud-user-example
 - key_count: 1
-  name: Bettercloud User List Response Example
+  name: BetterCloud User List Response Example
   slug: bettercloud-user-list-response-example
 - key_count: 0
-  name: Bettercloud User Response Example
+  name: BetterCloud User Response Example
   slug: bettercloud-user-response-example
 - key_count: 5
-  name: Bettercloud User Update Request Example
+  name: BetterCloud User Update Request Example
   slug: bettercloud-user-update-request-example
 - key_count: 4
-  name: Bettercloud Workflow Create Request Example
+  name: BetterCloud Workflow Create Request Example
   slug: bettercloud-workflow-create-request-example
 - key_count: 8
-  name: Bettercloud Workflow Example
+  name: BetterCloud Workflow Example
   slug: bettercloud-workflow-example
 - key_count: 1
-  name: Bettercloud Workflow List Response Example
+  name: BetterCloud Workflow List Response Example
   slug: bettercloud-workflow-list-response-example
 - key_count: 0
-  name: Bettercloud Workflow Response Example
+  name: BetterCloud Workflow Response Example
   slug: bettercloud-workflow-response-example
 - key_count: 1
-  name: Bettercloud Workflow Run Request Example
+  name: BetterCloud Workflow Run Request Example
   slug: bettercloud-workflow-run-request-example
 - key_count: 1
-  name: Bettercloud Workflow Run Response Example
+  name: BetterCloud Workflow Run Response Example
   slug: bettercloud-workflow-run-response-example
 features:
 - description: Automate user onboarding and offboarding workflows across all connected SaaS applications.
@@ -287,7 +291,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Bettercloud Finops
+  name: BetterCloud Finops
   primary_unit: request
   service_category: API
   slug: bettercloud-finops
@@ -379,73 +383,73 @@ json_schemas:
   property_count: 8
   slug: bettercloud-workflow
 json_structures:
-- name: Bettercloud Event List Response Structure
+- name: BetterCloud Event List Response Structure
   property_count: 2
   slug: bettercloud-event-list-response-structure
-- name: Bettercloud Event Structure
+- name: BetterCloud Event Structure
   property_count: 6
   slug: bettercloud-event-structure
-- name: Bettercloud Group Create Request Structure
+- name: BetterCloud Group Create Request Structure
   property_count: 3
   slug: bettercloud-group-create-request-structure
-- name: Bettercloud Group List Response Structure
+- name: BetterCloud Group List Response Structure
   property_count: 2
   slug: bettercloud-group-list-response-structure
-- name: Bettercloud Group Member Add Request Structure
+- name: BetterCloud Group Member Add Request Structure
   property_count: 2
   slug: bettercloud-group-member-add-request-structure
-- name: Bettercloud Group Member List Response Structure
+- name: BetterCloud Group Member List Response Structure
   property_count: 1
   slug: bettercloud-group-member-list-response-structure
-- name: Bettercloud Group Member Response Structure
+- name: BetterCloud Group Member Response Structure
   property_count: 1
   slug: bettercloud-group-member-response-structure
-- name: Bettercloud Group Member Structure
+- name: BetterCloud Group Member Structure
   property_count: 4
   slug: bettercloud-group-member-structure
-- name: Bettercloud Group Response Structure
+- name: BetterCloud Group Response Structure
   property_count: 1
   slug: bettercloud-group-response-structure
-- name: Bettercloud Group Structure
+- name: BetterCloud Group Structure
   property_count: 7
   slug: bettercloud-group-structure
-- name: Bettercloud Integration List Response Structure
+- name: BetterCloud Integration List Response Structure
   property_count: 1
   slug: bettercloud-integration-list-response-structure
-- name: Bettercloud Integration Structure
+- name: BetterCloud Integration Structure
   property_count: 5
   slug: bettercloud-integration-structure
-- name: Bettercloud Meta Response Structure
+- name: BetterCloud Meta Response Structure
   property_count: 3
   slug: bettercloud-meta-response-structure
-- name: Bettercloud User List Response Structure
+- name: BetterCloud User List Response Structure
   property_count: 2
   slug: bettercloud-user-list-response-structure
-- name: Bettercloud User Response Structure
+- name: BetterCloud User Response Structure
   property_count: 1
   slug: bettercloud-user-response-structure
-- name: Bettercloud User Structure
+- name: BetterCloud User Structure
   property_count: 11
   slug: bettercloud-user-structure
-- name: Bettercloud User Update Request Structure
+- name: BetterCloud User Update Request Structure
   property_count: 5
   slug: bettercloud-user-update-request-structure
-- name: Bettercloud Workflow Create Request Structure
+- name: BetterCloud Workflow Create Request Structure
   property_count: 4
   slug: bettercloud-workflow-create-request-structure
-- name: Bettercloud Workflow List Response Structure
+- name: BetterCloud Workflow List Response Structure
   property_count: 2
   slug: bettercloud-workflow-list-response-structure
-- name: Bettercloud Workflow Response Structure
+- name: BetterCloud Workflow Response Structure
   property_count: 1
   slug: bettercloud-workflow-response-structure
-- name: Bettercloud Workflow Run Request Structure
+- name: BetterCloud Workflow Run Request Structure
   property_count: 1
   slug: bettercloud-workflow-run-request-structure
-- name: Bettercloud Workflow Run Response Structure
+- name: BetterCloud Workflow Run Response Structure
   property_count: 1
   slug: bettercloud-workflow-run-response-structure
-- name: Bettercloud Workflow Structure
+- name: BetterCloud Workflow Structure
   property_count: 8
   slug: bettercloud-workflow-structure
 jsonld:
@@ -466,13 +470,13 @@ overview: 'BetterCloud is listed with 5 APIs on the [APIs.io](https://apis.io/) 
 
   BetterCloud''s developer surface includes authentication, developer portal, getting-started guide, pricing, engineering blog, support, signup flow, and 13 more developer resources.'
 plans:
-- name: Bettercloud Plans Pricing
+- name: BetterCloud Plans Pricing
   plan_count: 3
   slug: bettercloud-plans-pricing
-random_paper: 5
+random_paper: 11
 rate_limits:
 - limit_count: 5
-  name: Bettercloud Rate Limits
+  name: BetterCloud Rate Limits
   slug: bettercloud-rate-limits
 rules:
 - authorship: provider
@@ -515,23 +519,40 @@ rules:
   slug: bettercloud-spectral-rules
 score:
   band: thin
-  composite: 29.7
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.76
   coverage:
     artifact_dirs: 21
-    catalog_earned: 66.0
+    catalog_earned: 63.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 49.0
+    catalog_gap: 51.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
-    contract_governance: 27.3
-    contract_quality: 22.1
+    access_clarity: 25.5
+    contract_governance: 19.7
+    contract_quality: 25.5
     developer_ergonomics: 39.3
-    discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 29.7
+    discoverability: 78.6
+    operational_transparency: 11.9
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -544,9 +565,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -554,11 +575,11 @@ score:
 screenshot: https://apis.io/screenshots/bettercloud/bettercloud-2026-06-20T173204.png
 security:
 - kind: authentication
-  name: Bettercloud Authentication
+  name: BetterCloud Authentication
   slug: bettercloud-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bettercloud Domain Security
+  name: BetterCloud Domain Security
   slug: bettercloud-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: bettercloud

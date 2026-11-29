@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 54.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Crunchbase Data Agentic Access
+  name: Crunchbase Agentic Access
   operation_count: 109
   slug: crunchbase-data-agentic-access
   summary_line: 109 operations
@@ -304,13 +308,38 @@ common:
   title: ''
   type: Blog
   url: https://www.crunchbase.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/crunchbase-data/terms/crunchbase-data-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crunchbase-data-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crunchbase-data/privacy/crunchbase-data-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crunchbase-data-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crunchbase-data/eligibility/crunchbase-data-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crunchbase-data-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crunchbase-data/ai-preferences/crunchbase-data-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crunchbase-data-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crunchbase-data/data-license/crunchbase-data-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crunchbase-data-data-license.yml
 created: '2026-07-11'
 description: Crunchbase is a leading source of private and public company, funding, and investor data - firmographics, funding rounds, acquisitions, investors, people, events, and AI-generated predictions and insights across the global startup and business landscape. The Crunchbase Data API (REST v4, base https://api.crunchbase.com/v4/data) exposes this graph programmatically through Entity Lookup, Search, Autocomplete, and Deleted Entities across 43 entity collections, and is published as six package-scoped OpenAPI 3.0.1 documents - Firmographic, Core Financials, Advanced Financials, Insights, Predictions, and Predictions & Insights - discoverable through an RFC 9727 api-catalog at data.crunchbase.com. Crunchbase also ships a first-party remote MCP server at mcp.crunchbase.com over Streamable HTTP with fourteen documented tools, authenticated with OAuth 2.1 + PKCE and sold as per-user MCP seats. The REST API is read-only and authenticated with a single account-level API key (user_key query
   parameter or X-cb-user-key header); which of the six packages that key is provisioned against determines which operations it can call. Access is subscription-gated with no published pricing - the full API requires a Crunchbase Enterprise or Applications licence, with a reduced Basic API for Crunchbase Basic plan holders.
 finops:
 - has_sources: true
   method: derived
-  name: Crunchbase Data Finops
+  name: Crunchbase Finops
   primary_unit: ''
   service_category: ''
   slug: crunchbase-data-finops
@@ -331,15 +360,15 @@ overview: 'Crunchbase publishes 6 API contracts indexed on the [APIs.io](https:/
   The Crunchbase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Crunchbase''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 38 more developer resources.'
+  Crunchbase''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 43 more developer resources.'
 plans:
-- name: Crunchbase Data Plans Pricing
+- name: Crunchbase Plans Pricing
   plan_count: 8
   slug: crunchbase-data-plans-pricing
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 5
-  name: Crunchbase Data Rate Limits
+  name: Crunchbase Rate Limits
   slug: crunchbase-data-rate-limits
 rules:
 - authorship: generated
@@ -355,29 +384,46 @@ rules:
     warn: 7
   slug: crunchbase-data-rules
 scopes:
-- name: Crunchbase Data Scopes
+- name: Crunchbase Scopes
   scope_count: 2
   slug: crunchbase-data-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.2
+  band: strong
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.39
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.2
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 18.2
-    contract_quality: 24.3
+    contract_quality: 26.5
     developer_ergonomics: 58.9
     discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 50.0
+    operational_transparency: 57.1
+  previous_composite: 54.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,8 +440,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -403,15 +449,15 @@ score:
 screenshot: https://apis.io/screenshots/crunchbase-data/crunchbase-data-2026-07-25T210816.png
 security:
 - kind: authentication
-  name: Crunchbase Data Authentication
+  name: Crunchbase Authentication
   slug: crunchbase-data-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Crunchbase Data Domain Security
+  name: Crunchbase Domain Security
   slug: crunchbase-data-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crunchbase Data Vulnerability Disclosure
+  name: Crunchbase Vulnerability Disclosure
   slug: crunchbase-data-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4
@@ -431,7 +477,7 @@ tags:
 - Funding Data
 - Firmographics
 - B2B Data
-- investor-data
+- Investor Data
 - Reference Data
 - Private Markets
 - Predictions

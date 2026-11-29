@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.3
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -49,11 +53,13 @@ api_count: 1
 apis:
 - baseURL: https://v2.prod.halliday.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: Asset information, discovery, and supported asset pairs
   name: Halliday Assets API
   slug: halliday-assets-api
 - baseURL: https://v2.prod.halliday.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: Blockchain network information and configuration
   name: Halliday Chains API
   slug: halliday-chains-api
@@ -232,6 +238,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/halliday/terms/halliday-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/halliday-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/halliday/privacy/halliday-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/halliday-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/halliday/eligibility/halliday-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/halliday-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/halliday/ai-preferences/halliday-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/halliday-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/halliday/data-license/halliday-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/halliday-data-license.yml
 created: '2026-07-17'
 description: Halliday is a web3 payments and agentic-workflow company (a16z crypto Series A) building the end-to-end onchain deposit platform. Its Agentic Workflow Protocol (AWP) lets developers compose high-level, AI-executable workflows behind immutable guardrails without writing smart-contract code. The flagship product, Halliday Payments, is a unified cross-chain payments API and drop-in widget that lets users onramp from fiat, bridge, and swap to acquire any asset on any chain in a fully self-custodial way, routing intelligently across onramps (MoonPay, Transak, Stripe), swaps, and bridges. The Halliday API V2 (https://v2.prod.halliday.xyz) exposes chains, assets, quotes, payments, balances, withdrawals, and signed workflow webhooks, authenticated with publishable API keys, alongside JS/React/React Native SDKs and a published Claude Code integration skill.
 image: https://halliday.xyz/opengraph-image
@@ -240,14 +271,14 @@ modified: '2026-10-06'
 name: Halliday
 nav: Providers
 network: true
-overview: 'Halliday publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Chains API, Payments API, and 1 more. Tagged areas include Company, Payments, Cryptocurrency, Blockchain, and Web3.
+overview: 'Halliday publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Assets API, Chains API, Payments API, and 1 more. Tagged areas include Company, Payments, Cryptocurrency, Blockchain, and Web3.
 
 
   The Halliday catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Halliday''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, sandbox, and 25 more developer resources.'
-random_paper: 0
+  Halliday''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, sandbox, and 30 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -263,9 +294,26 @@ rules:
   slug: halliday-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -273,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 64.8
+    contract_quality: 66.6
     developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 49.6
+    operational_transparency: 11.9
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -295,9 +343,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

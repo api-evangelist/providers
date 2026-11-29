@@ -17,8 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -27,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -41,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The primary protocol for KurrentDB. The published protocol buffer definitions cover the v2 streams service (multi-stream appends, reads), the schema registry service, the secondary index service, and '
@@ -367,6 +370,31 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/kurrent-kurrentdb-http-api-openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/kurrent/terms/kurrent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kurrent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kurrent/privacy/kurrent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kurrent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kurrent/compliance/kurrent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kurrent-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kurrent/eligibility/kurrent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kurrent-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kurrent/data-license/kurrent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kurrent-data-license.yml
 created: '2026-07-17'
 description: Kurrent — formerly Event Store Ltd — builds KurrentDB, an event-native database purpose-built to store, process and deliver application state changes as an immutable, append-only log of events. Where a traditional CRUD database overwrites rows and discards the history that produced them, KurrentDB retains every state change as a first-class event, giving applications a complete audit trail, temporal queries and the ability to replay history to rebuild state or seed new read models. The product line spans KurrentDB (open-source and commercial, self-hosted), Kurrent Cloud (managed clusters on AWS, Azure and Google Cloud), Kurrent Enterprise, and Capacitor, a shared memory layer for agentic coding. Developers integrate over a primary gRPC protocol with official client SDKs for .NET, Java, Node.js, Python, Go and Rust, or over the native AtomPub-style HTTP API. Connectors move events in and out of Kafka, MongoDB, Elasticsearch, RabbitMQ, Pulsar, SQL and HTTP endpoints. KurrentDB
   is widely used for event sourcing, CQRS, event-driven microservices, change data capture and, increasingly, as durable memory for AI agents.
@@ -388,13 +416,13 @@ modified: '2026-10-06'
 name: Kurrent
 nav: Providers
 network: true
-overview: 'Kurrent publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Gossip API, Info API, and 6 more. Tagged areas include Company, Database, Event Sourcing, Event Streaming, and Event-Driven Architecture.
+overview: 'Kurrent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Admin API, Gossip API, Info API, and 6 more. Tagged areas include Company, Database, Event Sourcing, Event Streaming, and Event-Driven Architecture.
 
 
   The Kurrent catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kurrent''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Kurrent''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 47 more developer resources.'
 plans:
 - name: Kurrent Plans Pricing
   plan_count: 3
@@ -402,7 +430,7 @@ plans:
 - name: Kurrent Price Estimates
   plan_count: 0
   slug: kurrent-price-estimates
-random_paper: 11
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -423,9 +451,26 @@ scopes:
   summary_line: 14 scopes · authorizationCode/clientCredentials/deviceCode
 score:
   band: strong
-  composite: 56.3
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.65
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -433,13 +478,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 79.8
     contract_governance: 18.2
-    contract_quality: 21.4
+    contract_quality: 21.9
     developer_ergonomics: 86.9
     discoverability: 71.7
-    operational_transparency: 50.0
-  previous_composite: 56.3
+    operational_transparency: 47.6
+  previous_composite: 55.6
   provenance:
     conformance: derived
     contracts:
@@ -454,9 +499,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

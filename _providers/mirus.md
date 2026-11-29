@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -95,6 +99,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mirus-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mirus/terms/mirus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mirus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mirus/privacy/mirus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mirus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mirus/eligibility/mirus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mirus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mirus/ai-preferences/mirus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mirus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mirus/data-license/mirus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mirus-data-license.yml
 coverage:
   checked: '2026-08-25'
   detail: 'Every route of the GALILEO / "Mirus Analytics" backend at rpm.mirusmed.com/api/ — including its FHIR endpoint and the /api/v1/fhir/metadata CapabilityStatement — answers 401 with WWW-Authenticate: Bearer to anonymous callers, and MiRus publishes no developer portal, reference, OpenAPI, SDK or .well-known document anywhere else on its public surface.'
@@ -122,21 +151,32 @@ network: true
 overview: 'MiRus is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Healthcare, Life Sciences, and Spine.
 
 
-  MiRus'' developer surface includes engineering blog, support, and 10 more developer resources.'
+  MiRus'' developer surface includes engineering blog, support, and 15 more developer resources.'
 plans:
-- name: Mirus Plans Pricing
+- name: MiRus Plans Pricing
   plan_count: 0
   slug: mirus-plans-pricing
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Mirus Rate Limits
+  name: MiRus Rate Limits
   slug: mirus-rate-limits
 score:
-  band: minimal
-  composite: 10.9
+  band: emerging
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 11.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.33
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,13 +184,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 3.6
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 10.9
+  previous_composite: 12.3
   provenance:
     conformance: first-party
   regulatory:
@@ -158,9 +198,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,11 +209,11 @@ score:
 screenshot: https://apis.io/screenshots/mirus/mirus-2026-09-02T150552.png
 security:
 - kind: authentication
-  name: Mirus Authentication
+  name: MiRus Authentication
   slug: mirus-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mirus Domain Security
+  name: MiRus Domain Security
   slug: mirus-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mirus

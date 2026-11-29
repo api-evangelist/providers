@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -316,6 +320,31 @@ common:
   title: ''
   type: Blog
   url: https://blog.segmind.com/feed
+- group: commercial
+  href: https://artifacts.apis.io/segmind/terms/segmind-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/segmind-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/segmind/privacy/segmind-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/segmind-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/segmind/eligibility/segmind-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/segmind-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/segmind/ai-preferences/segmind-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/segmind-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/segmind/data-license/segmind-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/segmind-data-license.yml
 created: '2025-03-01'
 description: Segmind is a serverless GPU inference platform that puts 200+ generative AI models — image, video, audio, 3D and LLM — behind one REST gateway with a single API key. Calls are metered per GPU-second or per generation against a prepaid credit balance, with the cost of every request reported inline on the response. The v2 asynchronous API is a submit-poll-fetch job contract built for long-running video and upscaling work, while the v1 synchronous route remains for fast models. Alongside the gateway, PixelFlow is a visual workflow builder that chains models on a canvas and publishes any workflow as its own production REST API, and dedicated endpoints run a chosen model on reserved GPUs with autoscaling. A first-party Python SDK, a browser playground, media-editing endpoints and a weekly dated changelog round out the developer surface.
 finops:
@@ -332,13 +361,13 @@ modified: '2026-08-27'
 name: Segmind
 nav: Providers
 network: true
-overview: 'Segmind publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inference API, Account API, Storage API, and 4 more. Tagged areas include Artificial Intelligence, Machine Learning, Generative AI, Inference, and Image Generation.
+overview: 'Segmind publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Inference API, Account API, Storage API, and 4 more. Tagged areas include Artificial Intelligence, Machine Learning, Generative AI, Inference, and Image Generation.
 
 
   The Segmind catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Segmind''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 30 more developer resources.'
+  Segmind''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, changelog, and 35 more developer resources.'
 plans:
 - name: Segmind Plans Pricing
   plan_count: 15
@@ -346,7 +375,7 @@ plans:
 - name: Segmind Price Estimates
   plan_count: 0
   slug: segmind-price-estimates
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 7
   name: Segmind Rate Limits
@@ -371,9 +400,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 70.1
+  composite: 69.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 17.9
+      score: 30.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.22
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -381,13 +427,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 52.8
+    contract_quality: 54.6
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 70.1
+    operational_transparency: 73.8
+  previous_composite: 69.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -403,9 +449,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 61
   human_in_the_loop: 0
@@ -432,8 +436,8 @@ apis:
     question: Which journals changed their titles in a given year?
   phrasing_ops: 7
   slug: clarivate-journals-api
-- baseURL: https://api.clarivate.com
-  baseurl_source: declared
+- baseURL: https://incites-api.clarivate.com/api/incites
+  baseurl_source: contract
   description: Response in json format
   name: Clarivate JSON API
   phrasing_intents:
@@ -971,8 +975,8 @@ apis:
     question: How do I get the reviewer recommendations for a search I already submitted?
   phrasing_ops: 2
   slug: clarivate-web-of-science-reviewer-locator-api-api
-- baseURL: https://api.clarivate.com
-  baseurl_source: declared
+- baseURL: https://incites-api.clarivate.com/api/incites
+  baseurl_source: contract
   description: Response in xml format
   name: Clarivate XML API
   phrasing_intents:
@@ -1365,6 +1369,16 @@ common:
   title: ''
   type: X-GraphQLGated
   url: graphql/clarivate-graphql.yml
+- group: other
+  href: https://artifacts.apis.io/clarivate/privacy/clarivate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clarivate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clarivate/compliance/clarivate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/clarivate-compliance.yml
 created: '2024-12-16'
 description: Clarivate is a global information services company providing data, insights and analytics across academia and government, life sciences and healthcare, and intellectual property. It publishes 26 machine-readable API contracts through one developer portal at developer.clarivate.com, each fetchable at developer.clarivate.com/apis/<api>/swagger, and serves them through a single gateway at api.clarivate.com. The estate spans Web of Science publication and citation data, Journal Citation Reports metrics, InCites benchmarking, Derwent patent and trademark intelligence, Converis research information management, Cortellis life sciences intelligence, and COUNTER R5 usage reporting over NISO SUSHI. Access is by API key or OAuth 2.0 client credentials, issued per registered application; every plan but the Web of Science Starter Free Trial is entitled from an institutional subscription and approved by Clarivate.
 finops:
@@ -1675,13 +1689,13 @@ modified: '2026-09-05'
 name: Clarivate
 nav: Providers
 network: true
-overview: 'Clarivate publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration - User data API, Administration - User Delegations API, Audit Info API, and 58 more. Tagged areas include Analytics, Bibliometrics, Citations, Data, and Drug Pipeline.
+overview: 'Clarivate publishes 26 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Administration - User data API, Administration - User Delegations API, Audit Info API, and 58 more. Tagged areas include Analytics, Bibliometrics, Citations, Data, and Drug Pipeline.
 
 
   The Clarivate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clarivate''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, engineering blog, and 67 more developer resources.'
+  Clarivate''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, engineering blog, and 69 more developer resources.'
 plans:
 - name: Clarivate Plans Pricing
   plan_count: 13
@@ -1711,23 +1725,46 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 73.5
+  composite: 72.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.4
+      facet: regulatory
+      mean: 12.1
+      score: 41.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.94
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 40
     catalog_earned: 86.0
     catalog_earned_first_party: 24.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 74.5
     contract_governance: 33.3
-    contract_quality: 67.6
+    contract_quality: 74.1
     developer_ergonomics: 66.1
     discoverability: 83.9
-    operational_transparency: 84.2
-  previous_composite: 72.1
+    operational_transparency: 78.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1744,8 +1781,8 @@ score:
     regime: Health
     regime_id: health
     score: 41.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

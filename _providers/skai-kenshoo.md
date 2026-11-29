@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: First-party hosted, remote Model Context Protocol servers exposing the Skai platform to AI assistants. The Reporting MCP is read-only and publishes five tools — fetch_report, relevant_columns, get_tod
@@ -459,13 +463,23 @@ common:
   title: ''
   type: Overlay
   url: overlays/skai-kenshoo-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/skai-kenshoo/privacy/skai-kenshoo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/skai-kenshoo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/skai-kenshoo/compliance/skai-kenshoo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/skai-kenshoo-compliance.yml
 created: '2026-07-17'
 description: Skai (formerly Kenshoo) is an AI-powered commerce media platform that helps brands and agencies centralize retail media, paid search, and paid social data, then plan, activate, optimize, and measure omnichannel marketing campaigns across Amazon, Google, Microsoft, Meta, Walmart, Instacart, Kroger, Target and 120+ other publishers and marketplaces. Skai publishes a real, anonymously readable OpenAPI 3.0.0 contract — 117 paths, 158 operations, 155 schemas — served through a Redoc developer hub at developers.skai.io and callable at services.kenshoo.com, covering reporting (synchronous and asynchronous), bulk entity management, campaigns, ad groups, ads, portfolios, product groups, custom columns, incrementality testing and budget pacing. Alongside the REST API, Skai runs first-party hosted MCP servers at mcp.kenshoo.com — a read-only Reporting MCP and a write-access Operations MCP for bid, budget and status changes with preview and approval — authenticated with OAuth 2.0 or a 90-day
   personal access token. Products include Celeste AI (a GenAI commerce-media agent), the Skai Data Hub, Retail Media, Search & Social, Omnichannel Planning, and Digital Shelf Optimization.
 finops:
 - has_sources: true
   method: derived
-  name: Skai Kenshoo Finops
+  name: Skai (Kenshoo) Finops
   primary_unit: subscription
   service_category: ''
   slug: skai-kenshoo-finops
@@ -480,24 +494,24 @@ modified: '2026-08-12'
 name: Skai (Kenshoo)
 nav: Providers
 network: true
-overview: 'Skai (Kenshoo) publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Ad Groups API, Add Ons API, and 47 more. Tagged areas include Company, Commerce, Advertising, Marketing, and Retail Media.
+overview: 'Skai (Kenshoo) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Accounts API, Ad Groups API, Add Ons API, and 47 more. Tagged areas include Company, Commerce, Advertising, Marketing, and Retail Media.
 
 
   The Skai (Kenshoo) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Skai (Kenshoo)''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, authentication, and 29 more developer resources.'
+  Skai (Kenshoo)''s developer surface includes documentation, API reference, getting-started guide, pricing, engineering blog, support, authentication, and 31 more developer resources.'
 plans:
-- name: Skai Kenshoo Plans Pricing
+- name: Skai (Kenshoo) Plans Pricing
   plan_count: 5
   slug: skai-kenshoo-plans-pricing
-- name: Skai Kenshoo Price Estimates
+- name: Skai (Kenshoo) Price Estimates
   plan_count: 0
   slug: skai-kenshoo-price-estimates
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Skai Kenshoo Rate Limits
+  name: Skai (Kenshoo) Rate Limits
   slug: skai-kenshoo-rate-limits
 rules:
 - authorship: generated
@@ -513,15 +527,32 @@ rules:
     warn: 10
   slug: skai-kenshoo-rules
 scopes:
-- name: Skai Kenshoo Scopes
+- name: Skai (Kenshoo) Scopes
   scope_count: 0
   slug: skai-kenshoo-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
   composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 56.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.51
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -529,12 +560,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 42.0
+    contract_quality: 46.5
     developer_ergonomics: 53.0
     discoverability: 68.3
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   previous_composite: 63.5
   provenance:
     conformance: first-party
@@ -551,8 +582,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -560,19 +591,19 @@ score:
 screenshot: https://apis.io/screenshots/skai-kenshoo/skai-kenshoo-2026-08-17T081910.png
 security:
 - kind: authentication
-  name: Skai Kenshoo Authentication
+  name: Skai (Kenshoo) Authentication
   slug: skai-kenshoo-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Skai Kenshoo Domain Security
+  name: Skai (Kenshoo) Domain Security
   slug: skai-kenshoo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Skai Kenshoo Vulnerability Disclosure
+  name: Skai (Kenshoo) Vulnerability Disclosure
   slug: skai-kenshoo-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Skai Kenshoo Trust Center
+  name: Skai (Kenshoo) Trust Center
   slug: skai-kenshoo-trust-center
   summary_line: ISO/IEC 27001:2013, SOC 2 Type 2, ISO 9001:2015
 skill_count: 4

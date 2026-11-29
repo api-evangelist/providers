@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -94,6 +98,26 @@ common:
   title: ''
   type: Blog
   url: https://www.kkr.com/insights
+- group: commercial
+  href: https://artifacts.apis.io/kkr/terms/kkr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kkr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kkr/eligibility/kkr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kkr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kkr/ai-preferences/kkr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kkr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kkr/data-license/kkr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kkr-data-license.yml
 created: '2026-03-21'
 description: KKR & Co. Inc. is a leading global investment firm offering solutions in alternative assets spanning real estate, private credit, private equity, and infrastructure, as well as liquid credit, capital markets and insurance. KKR does not currently publish a public developer portal or open API program; this repository tracks the company in the API Evangelist Network for context, common properties, and future developer resource discovery.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/kkr.png
@@ -105,7 +129,7 @@ network: true
 overview: 'KKR is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 500, Private Equity, Asset Management, Investment, and Finance.
 
 
-  KKR''s developer surface includes product news, engineering blog, and 11 more developer resources.'
+  KKR''s developer surface includes product news, engineering blog, and 15 more developer resources.'
 press:
 - date: ''
   title: Coder Secures $90M Series C Led by KKR to Advance ...
@@ -125,9 +149,20 @@ press:
 random_paper: 16
 score:
   band: minimal
-  composite: 8.9
+  composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 10.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.63
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -135,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 10.5
-  previous_composite: 8.9
+    discoverability: 50.0
+    operational_transparency: 9.5
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,11 +194,11 @@ score:
 screenshot: https://apis.io/screenshots/kkr/kkr-2026-06-20T184054.png
 security:
 - kind: domain-security
-  name: Kkr Domain Security
+  name: KKR Domain Security
   slug: kkr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kkr Vulnerability Disclosure
+  name: KKR Vulnerability Disclosure
   slug: kkr-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: kkr

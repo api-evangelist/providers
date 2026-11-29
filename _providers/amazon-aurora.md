@@ -1,12 +1,14 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -14,30 +16,34 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
@@ -77,7 +83,7 @@ apis:
   description: Operations for managing Aurora Global Databases
   name: Amazon Aurora Global Clusters API
   slug: amazon-aurora-global-clusters-api
-artifact_total: 209
+artifact_total: 215
 collections:
 - collection_type: open
   name: Amazon Aurora DB Cluster Endpoints API
@@ -98,6 +104,187 @@ collections:
   name: Amazon Aurora DB Cluster Endpoints Global Clusters API
   slug: open-amazon-aurora-global-clusters-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon-aurora/rate-limits/amazon-aurora-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-aurora-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-aurora/plans/amazon-aurora-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-aurora-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/rules/amazon-aurora-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-aurora-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/rules/amazon-aurora-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-aurora-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/rules/amazon-aurora-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-aurora-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/json-ld/amazon-aurora-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-aurora-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/vocabulary/amazon-aurora-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-aurora-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/data-model/amazon-aurora-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-aurora-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora/cli/amazon-aurora-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-aurora-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-aurora/changelog/amazon-aurora-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-aurora-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/conventions/amazon-aurora-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-aurora-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.Support.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/lifecycle/amazon-aurora-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-aurora-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/errors/amazon-aurora-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-aurora-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-aurora/conformance/amazon-aurora-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-aurora-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora/llms/amazon-aurora-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-aurora-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora/mcp/amazon-aurora-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-aurora-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-aurora/well-known/amazon-aurora-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-aurora-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-aurora/well-known/amazon-aurora-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-aurora-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-aurora/hosts/amazon-aurora-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-aurora-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora/integrations/amazon-aurora-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-aurora-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-aurora/vendors/amazon-aurora-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-aurora-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora/packages/amazon-aurora-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-aurora-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-aurora/packages/amazon-aurora-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-aurora-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/rds/aurora/pricing/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-aurora/security/amazon-aurora-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-aurora-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-aurora/capabilities/amazon-aurora-capability-edges.yml
   title: ''
@@ -132,30 +319,14 @@ common:
   title: ''
   type: Authentication
   url: authentication/amazon-aurora-authentication.yml
-- group: build
+- group: docs
   title: ''
-  type: Packages
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora/refs/heads/main/packages/amazon-aurora-packages.yml
-- group: agent
+  type: APIReference
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/Welcome.html
+- group: start
   title: ''
-  type: MCPServer
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora/refs/heads/main/mcp/amazon-aurora-mcp.yml
-- group: agent
-  title: ''
-  type: WellKnown
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora/refs/heads/main/well-known/amazon-aurora-well-known.yml
-- group: auth
-  title: ''
-  type: SecurityTxt
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora/refs/heads/main/well-known/amazon-aurora-security.txt
-- group: agent
-  title: ''
-  type: LLMsTxt
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora/refs/heads/main/llms/amazon-aurora-llms.txt
-- group: design
-  title: ''
-  type: Lifecycle
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-aurora/refs/heads/main/lifecycle/amazon-aurora-lifecycle.yml
+  type: Login
+  url: https://console.aws.amazon.com/
 created: '2024-01-15'
 description: Amazon Aurora is a MySQL and PostgreSQL-compatible relational database built for the cloud that combines the performance and availability of traditional enterprise databases with the simplicity and cost-effectiveness of open source databases.
 examples:
@@ -683,18 +854,26 @@ mcp_servers:
 - description: ''
   name: Amazon Aurora MCP Server
   slug: amazon-aurora-mcp-yml
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Amazon Aurora
 nav: Providers
 network: true
-overview: 'Amazon Aurora publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including DB Cluster Endpoints API, DB Cluster Parameter Groups API, DB Cluster Snapshots API, and 3 more. Tagged areas include Amazon Aurora, MySQL, PostgreSQL, Relational Database, and Amazon Web Services.
+overview: 'Amazon Aurora publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including DB Cluster Endpoints API, DB Cluster Parameter Groups API, DB Cluster Snapshots API, and 3 more. Tagged areas include Amazon Aurora, MySQL, PostgreSQL, Relational Database, and Amazon Web Services.
 
 
-  The Amazon Aurora catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Aurora catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Aurora''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 21
+  Amazon Aurora''s developer surface includes CLI, changelog, support, signup flow, sandbox, pricing, getting-started guide, and 41 more developer resources.'
+plans:
+- name: Amazon Aurora Plans Pricing
+  plan_count: 2
+  slug: amazon-aurora-plans-pricing
+random_paper: 15
+rate_limits:
+- limit_count: 2
+  name: Amazon Aurora Rate Limits
+  slug: amazon-aurora-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -708,6 +887,18 @@ rules:
     warn: 4
   slug: amazon-aurora-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon Aurora API Rules
+  rule_count: 61
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-aurora-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -720,24 +911,41 @@ rules:
     warn: 11
   slug: amazon-aurora-spectral-rules
 score:
-  band: thin
-  composite: 32.2
+  band: exemplar
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.67
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 60.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.0
+    artifact_dirs: 35
+    catalog_earned: 76.0
+    catalog_earned_first_party: 16.0
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 65.5
-    developer_ergonomics: 11.9
-    discoverability: 81.7
-    operational_transparency: 10.5
-  previous_composite: 32.2
+    contract_quality: 73.3
+    developer_ergonomics: 68.5
+    discoverability: 73.3
+    operational_transparency: 69.0
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -747,14 +955,15 @@ score:
       marker_coverage: 0.0
       total: 6
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -773,6 +982,16 @@ security:
   name: Amazon Aurora Vulnerability Disclosure
   slug: amazon-aurora-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Aurora Trust Center
+  slug: amazon-aurora-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: provision-aurora-cluster
+  slug: amazon-aurora-provision-cluster
+- name: snapshot-and-restore-cluster
+  slug: amazon-aurora-snapshot-restore
 slug: amazon-aurora
 tags:
 - Amazon Aurora

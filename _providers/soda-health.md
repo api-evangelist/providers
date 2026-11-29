@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://docs.evermoreoutcomes.com
@@ -155,14 +159,14 @@ modified: '2026-09-16'
 name: Soda Health
 nav: Providers
 network: true
-overview: 'Soda Health publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Docs API, Docs Auth API, Evermore Docs Portal API, and 1 more. Tagged areas include Company, Healthcare, Health Benefits, Medicare Advantage, and Medicaid.
+overview: 'Soda Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Docs API, Docs Auth API, Evermore Docs Portal API, and 1 more. Tagged areas include Company, Healthcare, Health Benefits, Medicare Advantage, and Medicaid.
 
 
   The Soda Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Soda Health''s developer surface includes documentation, API reference, authentication, and 12 more developer resources.'
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -178,9 +182,26 @@ rules:
   slug: soda-health-rules
 score:
   band: emerging
-  composite: 23.6
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.36
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -190,11 +211,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 41.9
+    contract_quality: 47.7
     developer_ergonomics: 20.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 23.6
+  previous_composite: 24.4
   provenance:
     conformance: derived
     contracts:
@@ -209,9 +230,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

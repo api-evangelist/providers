@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -124,6 +128,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/graphitehealth-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/graphitehealth/terms/graphitehealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/graphitehealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/graphitehealth/privacy/graphitehealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/graphitehealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/graphitehealth/compliance/graphitehealth-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/graphitehealth-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/graphitehealth/eligibility/graphitehealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/graphitehealth-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/graphitehealth/ai-preferences/graphitehealth-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/graphitehealth-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/graphitehealth/data-license/graphitehealth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/graphitehealth-data-license.yml
 coverage:
   checked: '2026-09-02'
   detail: Graphite Health markets developer APIs, an SDK and a data sandbox on /platform and /marketplace, but /developers is a 308 redirect to that marketing page whose only call to action is a contact form — and the three API-shaped hosts that do exist in DNS (fhir.graphitehealth.io, labs-core.graphitehealth.io, id.graphitehealth.io) all refuse TCP 443 from the public internet, so the platform is reachable only from inside member health-system networks.
@@ -149,21 +183,32 @@ network: true
 overview: 'Graphite Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Health Data, Interoperability, and Clinical Data.
 
 
-  Graphite Health''s developer surface includes support, engineering blog, and 16 more developer resources.'
+  Graphite Health''s developer surface includes support, engineering blog, and 22 more developer resources.'
 plans:
-- name: Graphitehealth Plans Pricing
+- name: Graphite Health Plans Pricing
   plan_count: 0
   slug: graphitehealth-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Graphitehealth Rate Limits
+  name: Graphite Health Rate Limits
   slug: graphitehealth-rate-limits
 score:
   band: emerging
-  composite: 19.9
+  composite: 22.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    base: 20.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.48
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -171,13 +216,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 19.9
+    operational_transparency: 14.3
+  previous_composite: 22.5
   provenance:
     conformance: first-party
   regulatory:
@@ -186,8 +231,8 @@ score:
     regime: Health
     regime_id: health
     score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,15 +241,15 @@ score:
 screenshot: https://apis.io/screenshots/graphitehealth/graphitehealth-2026-10-11T105017.png
 security:
 - kind: domain-security
-  name: Graphitehealth Domain Security
+  name: Graphite Health Domain Security
   slug: graphitehealth-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Graphitehealth Vulnerability Disclosure
+  name: Graphite Health Vulnerability Disclosure
   slug: graphitehealth-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Graphitehealth Trust Center
+  name: Graphite Health Trust Center
   slug: graphitehealth-trust-center
   summary_line: SSAE 18 SOC 2 Type 1, SSAE 18 SOC 2 Type 2
 slug: graphitehealth

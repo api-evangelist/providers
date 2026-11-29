@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A cloud-based text-to-speech API. When using the API from within your software or application, you simply send text to the ReadSpeaker speechCloud API servers and receive audio data in the file format
@@ -105,12 +109,17 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.readspeaker.com/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/readspeaker/privacy/readspeaker-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/readspeaker-privacy-policy.yml
 created: '2025-02-06'
 description: ReadSpeaker provides text-to-speech (TTS) cloud and embedded solutions used to add voice to websites, mobile apps, e-learning, transportation systems, and more. The speechCloud API converts text into high-quality audio in multiple languages and voices that can be returned in formats such as MP3 for use within applications.
 finops:
 - has_sources: false
   method: generated
-  name: Readspeaker Finops
+  name: ReadSpeaker Finops
   primary_unit: request
   service_category: API
   slug: readspeaker-finops
@@ -124,21 +133,32 @@ network: true
 overview: 'ReadSpeaker is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Text-to-Speech, Speech, Audio, Voice, and Artificial Intelligence.
 
 
-  ReadSpeaker''s developer surface includes developer portal, support, engineering blog, and 11 more developer resources.'
+  ReadSpeaker''s developer surface includes developer portal, support, engineering blog, and 12 more developer resources.'
 plans:
-- name: Readspeaker Plans Pricing
+- name: ReadSpeaker Plans Pricing
   plan_count: 3
   slug: readspeaker-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 5
-  name: Readspeaker Rate Limits
+  name: ReadSpeaker Rate Limits
   slug: readspeaker-rate-limits
 score:
   band: emerging
-  composite: 14.7
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.14
+      facet: regulatory
+      mean: 17.9
+      score: 3.6
+      weight: 0.15
+    base: 17.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.89
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -146,21 +166,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 14.7
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,7 +190,7 @@ score:
 screenshot: https://apis.io/screenshots/readspeaker/readspeaker-2026-06-20T192643.png
 security:
 - kind: domain-security
-  name: Readspeaker Domain Security
+  name: ReadSpeaker Domain Security
   slug: readspeaker-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: readspeaker

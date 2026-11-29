@@ -1,0 +1,154 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.5
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: agent
+  href: https://artifacts.apis.io/surl-tw/llms/surl-tw-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/surl-tw-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/surl-tw/well-known/surl-tw-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/surl-tw-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/surl-tw/hosts/surl-tw-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/surl-tw-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/surl-tw/vendors/surl-tw-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/surl-tw-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/surl-tw/security/surl-tw-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/surl-tw-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://surl.tw/
+coverage:
+  checked: '2026-11-25'
+  detail: No public API documentation or machine‑readable contracts were found for any sub‑domain.
+  evidence:
+  - status: 200
+    url: https://surl.tw/
+  reason: no-developer-program
+  state: none
+created: '2026-11-25'
+description: SURL Services provides an all‑in‑one online toolbox offering free utilities such as news summarization, AI model updates, image processing, background removal, SVG conversion, and a suite of niche web tools. It hosts multiple sub‑domains for specialized services like SURL News, AI News, BioNews, WebGuide, and various utility portals, all operating client‑side without uploading user data. The platform also offers an MCP gateway for domain verification and a range of community‑focused applications including a limited‑time image sharing service, coupon distribution, travel expense splitting, AI‑driven job matching, and educational courses.
+layout: provider
+modified: '2026-11-25'
+name: SURL Services
+nav: Providers
+network: true
+overview: SURL Services is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Toolbox, Free, Utilities, Artificial Intelligence, and Community.
+random_paper: 6
+score:
+  band: minimal
+  composite: 3.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.98
+      facet: regulatory
+      mean: 13.2
+      score: 0.0
+      weight: 0.15
+    base: 5.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.2
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 0.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 51.8
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Energy & Utilities
+    regime_id: energy_utilities
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: SURL Services Domain Security
+  slug: surl-tw-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: surl-tw
+tags:
+- Toolbox
+- Free
+- Utilities
+- Artificial Intelligence
+- Community
+website: https://surl.tw/
+---

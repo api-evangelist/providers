@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
-    operation_distinctiveness: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 13
   human_in_the_loop: 0
   name: Amazon Resource Explorer Agentic Access
-  operation_count: 14
+  operation_count: 32
   slug: amazon-resource-explorer-agentic-access
-  summary_line: 14 operations · 7 acting
-api_count: 1
+  summary_line: 32 operations · 13 acting
+api_count: 6
 apis:
 - baseURL: https://resource-explorer-2.amazonaws.com
   baseurl_source: declared
@@ -78,7 +83,7 @@ apis:
   description: The Resource Explorer Operations API from Amazon Resource Explorer — 18 operation(s) for resource explorer operations.
   name: Amazon Resource Explorer Resource Explorer Operations API
   slug: amazon-resource-explorer-operations-api
-artifact_total: 47
+artifact_total: 77
 collections:
 - collection_type: postman
   name: Amazon Resource Explorer Index API
@@ -114,6 +119,122 @@ collections:
   name: Amazon Resource Explorer API
   slug: open-amazon-resource-explorer
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/rules/amazon-resource-explorer-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-resource-explorer-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/rules/amazon-resource-explorer-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-resource-explorer-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/rules/amazon-resource-explorer-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-resource-explorer-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/json-ld/amazon-resource-explorer-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-resource-explorer-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/vocabulary/amazon-resource-explorer-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-resource-explorer-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/data-model/amazon-resource-explorer-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-resource-explorer-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-resource-explorer/cli/amazon-resource-explorer-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-resource-explorer-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-resource-explorer/changelog/amazon-resource-explorer-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-resource-explorer-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/conventions/amazon-resource-explorer-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-resource-explorer-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/conventions/amazon-resource-explorer-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-resource-explorer-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/lifecycle/amazon-resource-explorer-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-resource-explorer-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/errors/amazon-resource-explorer-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-resource-explorer-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-resource-explorer/conformance/amazon-resource-explorer-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-resource-explorer-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-resource-explorer/llms/amazon-resource-explorer-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-resource-explorer-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-resource-explorer/well-known/amazon-resource-explorer-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-resource-explorer-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-resource-explorer/well-known/amazon-resource-explorer-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-resource-explorer-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resource-explorer/hosts/amazon-resource-explorer-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-resource-explorer-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resource-explorer/vendors/amazon-resource-explorer-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-resource-explorer-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-resource-explorer/packages/amazon-resource-explorer-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-resource-explorer-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-resource-explorer/packages/amazon-resource-explorer-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-resource-explorer-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: commercial
   href: https://artifacts.apis.io/amazon-resource-explorer/plans/amazon-resource-explorer-plans-pricing.yml
   title: ''
@@ -166,10 +287,6 @@ common:
   title: ''
   type: Portal
   url: https://aws.amazon.com/resourceexplorer/
-- group: start
-  title: ''
-  type: Portal
-  url: https://aws.amazon.com/resourceexplorer/
 - group: docs
   title: ''
   type: Documentation
@@ -186,10 +303,6 @@ common:
   title: ''
   type: Support
   url: https://aws.amazon.com/premiumsupport/
-- group: company
-  title: ''
-  type: Blog
-  url: https://aws.amazon.com/blogs/mt/tag/aws-resource-explorer/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -210,6 +323,14 @@ common:
   title: ''
   type: StatusPage
   url: https://health.aws.amazon.com/health/status
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/resource-explorer/latest/apireference/Welcome.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/resource-explorer/latest/userguide/getting-started.html
 - group: operate
   title: ''
   type: Contact
@@ -325,10 +446,35 @@ common:
   type: Vocabulary
   url: vocabulary/amazon-resource-explorer-vocabulary.yaml
 - group: docs
-  href: https://artifacts.apis.io/amazon-resource-explorer/openapi/_original/amazon-resource-explorer-openapi.yml
+  href: https://artifacts.apis.io/amazon-resource-explorer/openapi/_superseded/amazon-resource-explorer-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/amazon-resource-explorer-openapi.yml
+  url: openapi/_superseded/amazon-resource-explorer-openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-resource-explorer/terms/amazon-resource-explorer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-resource-explorer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resource-explorer/privacy/amazon-resource-explorer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-resource-explorer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resource-explorer/compliance/amazon-resource-explorer-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-resource-explorer-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-resource-explorer/eligibility/amazon-resource-explorer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-resource-explorer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-resource-explorer/ai-preferences/amazon-resource-explorer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-resource-explorer-ai-preferences.yml
 created: '2026-03-16'
 description: AWS Resource Explorer is a resource search and discovery service. With Resource Explorer, you can explore your resources across AWS Regions using an internet search-like experience. It provides a unified view of your AWS resources and helps you understand your resource inventory.
 examples:
@@ -357,6 +503,72 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-resource-explorer.png
 json_schemas:
+- name: BatchGetViewInput
+  property_count: 1
+  slug: amazon-resource-explorer-batch-get-view-input
+- name: BatchGetViewOutput
+  property_count: 2
+  slug: amazon-resource-explorer-batch-get-view-output
+- name: CreateIndexInput
+  property_count: 2
+  slug: amazon-resource-explorer-create-index-input
+- name: CreateIndexOutput
+  property_count: 3
+  slug: amazon-resource-explorer-create-index-output
+- name: CreateResourceExplorerSetupInput
+  property_count: 3
+  slug: amazon-resource-explorer-create-resource-explorer-setup-input
+- name: CreateViewInput
+  property_count: 6
+  slug: amazon-resource-explorer-create-view-input
+- name: DeleteIndexOutput
+  property_count: 3
+  slug: amazon-resource-explorer-delete-index-output
+- name: GetIndexOutput
+  property_count: 8
+  slug: amazon-resource-explorer-get-index-output
+- name: GetViewOutput
+  property_count: 2
+  slug: amazon-resource-explorer-get-view-output
+- name: ListIndexesForMembersInput
+  property_count: 3
+  slug: amazon-resource-explorer-list-indexes-for-members-input
+- name: ListIndexesInput
+  property_count: 4
+  slug: amazon-resource-explorer-list-indexes-input
+- name: ListIndexesOutput
+  property_count: 2
+  slug: amazon-resource-explorer-list-indexes-output
+- name: ListManagedViewsInput
+  property_count: 3
+  slug: amazon-resource-explorer-list-managed-views-input
+- name: ListResourcesInput
+  property_count: 4
+  slug: amazon-resource-explorer-list-resources-input
+- name: ListStreamingAccessForServicesInput
+  property_count: 2
+  slug: amazon-resource-explorer-list-streaming-access-for-services-input
+- name: ListStreamingAccessForServicesOutput
+  property_count: 2
+  slug: amazon-resource-explorer-list-streaming-access-for-services-output
+- name: ListSupportedResourceTypesInput
+  property_count: 2
+  slug: amazon-resource-explorer-list-supported-resource-types-input
+- name: ListSupportedResourceTypesOutput
+  property_count: 2
+  slug: amazon-resource-explorer-list-supported-resource-types-output
+- name: ListTagsForResourceInput
+  property_count: 1
+  slug: amazon-resource-explorer-list-tags-for-resource-input
+- name: ListTagsForResourceOutput
+  property_count: 1
+  slug: amazon-resource-explorer-list-tags-for-resource-output
+- name: ListViewsInput
+  property_count: 2
+  slug: amazon-resource-explorer-list-views-input
+- name: ListViewsOutput
+  property_count: 2
+  slug: amazon-resource-explorer-list-views-output
 - name: Index
   property_count: 3
   slug: amazon-resource-explorer-openapi-index
@@ -372,6 +584,24 @@ json_schemas:
 - name: View
   property_count: 3
   slug: amazon-resource-explorer-openapi-view
+- name: SearchInput
+  property_count: 4
+  slug: amazon-resource-explorer-search-input
+- name: SearchOutput
+  property_count: 4
+  slug: amazon-resource-explorer-search-output
+- name: TagResourceInput
+  property_count: 2
+  slug: amazon-resource-explorer-tag-resource-input
+- name: TagResourceOutput
+  property_count: 0
+  slug: amazon-resource-explorer-tag-resource-output
+- name: UntagResourceInput
+  property_count: 2
+  slug: amazon-resource-explorer-untag-resource-input
+- name: UntagResourceOutput
+  property_count: 0
+  slug: amazon-resource-explorer-untag-resource-output
 json_structures:
 - name: Amazon Resource Explorer Openapi Index Structure
   property_count: 3
@@ -389,6 +619,10 @@ json_structures:
   property_count: 3
   slug: amazon-resource-explorer-openapi-view-structure
 jsonld:
+- class_count: 81
+  name: Amazon Resource Explorer Context
+  property_count: 68
+  slug: amazon-resource-explorer-context
 - class_count: 1
   name: Amazon Resource Explorer Openapi Index Context
   property_count: 3
@@ -414,20 +648,20 @@ modified: '2026-09-16'
 name: Amazon Resource Explorer
 nav: Providers
 network: true
-overview: 'Amazon Resource Explorer publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Index API, Resources API, Search API, and 3 more. Tagged areas include Amazon Web Services, Discovery, Inventory, and Resource Management.
+overview: 'Amazon Resource Explorer is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Index API, Resources API, Search API, and 3 more. Tagged areas include Amazon Web Services, Discovery, Inventory, and Resource Management.
 
 
-  The Amazon Resource Explorer catalog on APIs.io includes 5 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon Resource Explorer catalog on APIs.io includes 6 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon Resource Explorer''s developer surface includes authentication, developer portal, documentation, support, engineering blog, signup flow, code examples, and 39 more developer resources.'
+  Amazon Resource Explorer''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, documentation, support, and 68 more developer resources.'
 plans:
 - name: Amazon Resource Explorer Plans Pricing
   plan_count: 1
   slug: amazon-resource-explorer-plans-pricing
-random_paper: 17
+random_paper: 19
 rate_limits:
-- limit_count: 5
+- limit_count: 3
   name: Amazon Resource Explorer Rate Limits
   slug: amazon-resource-explorer-rate-limits
 rules:
@@ -443,6 +677,18 @@ rules:
     warn: 4
   slug: amazon-resource-explorer-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Resource Explorer API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-resource-explorer-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -455,39 +701,58 @@ rules:
     warn: 16
   slug: amazon-resource-explorer-spectral-rules
 score:
-  band: developing
-  composite: 51.0
+  band: exemplar
+  composite: 74.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.38
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 57.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 58.0
+    artifact_dirs: 45
+    catalog_earned: 84.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 67.1
-    contract_governance: 27.3
-    contract_quality: 56.4
-    developer_ergonomics: 36.9
-    discoverability: 57.1
-    operational_transparency: 36.8
-  previous_composite: 51.6
+    access_clarity: 83.0
+    contract_governance: 31.8
+    contract_quality: 84.2
+    developer_ergonomics: 65.5
+    discoverability: 82.1
+    operational_transparency: 71.4
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 16.7
-      total: 6
+      marker_coverage: 85.7
+      total: 7
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

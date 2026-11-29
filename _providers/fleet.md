@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,6 +59,20 @@ apis:
   baseurl_source: declared
   description: The Fleet API from Fleet — 2 operation(s) for fleet.
   name: Fleet API
+  phrasing_intents:
+  - id: getApiV1FleetTeams
+    intent: List teams
+    question: Which teams exist in Fleet?
+  - id: postApiV1FleetTeams
+    intent: Create a team
+    question: How do I create a new team?
+  - id: getApiV1FleetTeamsById
+    intent: Get a team
+    question: What are the details of one team?
+  - id: deleteApiV1FleetTeamsById
+    intent: Delete a team
+    question: How do I delete a team?
+  phrasing_ops: 4
   slug: fleet-fleet-api
 artifact_total: 12
 asyncapis:
@@ -221,6 +239,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fleet-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/fleet/terms/fleet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fleet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fleet/privacy/fleet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fleet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fleet/compliance/fleet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fleet-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fleet/eligibility/fleet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fleet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fleet/data-license/fleet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fleet-data-license.yml
 created: '2026-07-17'
 description: Fleet is an open-source device management platform built on osquery. It provides cross-platform MDM, endpoint telemetry, vulnerability and patch management, software inventory, and GitOps-driven configuration for macOS, Windows, Linux, iOS, and Android fleets. Fleet exposes a versioned REST API (/api/v1/fleet, bearer-token auth), the fleetctl CLI for live queries and config-as-code, and outbound webhook automations. It is developed in the open at github.com/fleetdm/fleet and backed by CRV.
 finops:
@@ -243,12 +286,12 @@ overview: 'Fleet publishes 1 API contract indexed on the [APIs.io](https://apis.
   The Fleet catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Fleet''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Fleet''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
 - name: Fleet Plans Pricing
   plan_count: 3
   slug: fleet-plans-pricing
-random_paper: 0
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -264,9 +307,26 @@ rules:
   slug: fleet-rules
 score:
   band: strong
-  composite: 64.7
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.99
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -274,13 +334,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 44.9
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 64.7
+    operational_transparency: 50.0
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -297,8 +357,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

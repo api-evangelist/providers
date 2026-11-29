@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 2
-  name: Horizoniq Agentic Access
+  name: HorizonIQ Agentic Access
   operation_count: 54
   slug: horizoniq-agentic-access
   summary_line: 54 operations · 21 acting · 2 human-in-the-loop
@@ -264,12 +268,22 @@ common:
   title: ''
   type: Website
   url: https://www.horizoniq.com/
+- group: other
+  href: https://artifacts.apis.io/horizoniq/privacy/horizoniq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/horizoniq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/horizoniq/compliance/horizoniq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/horizoniq-compliance.yml
 created: '2026-07-17'
 description: HorizonIQ (formerly INAP / Internap) is a US infrastructure provider delivering fully managed private cloud, bare metal servers, and GPU dedicated servers, along with block and object storage, backup and recovery, connectivity, load balancing, firewalls, and DDoS mitigation across its data center footprint. Its Compass platform gives customers self-service provisioning, monitoring, and automation, exposed programmatically through the Compass REST API for managing servers, devices, managed firewalls, OS images, SSL certificates, billing, users, action items, and support cases. HorizonIQ holds SOC 2 Type II, ISO 27001, and PCI DSS certifications.
 finops:
 - has_sources: true
   method: derived
-  name: Horizoniq Finops
+  name: HorizonIQ Finops
   primary_unit: server
   service_category: ''
   slug: horizoniq-finops
@@ -280,21 +294,21 @@ modified: '2026-10-06'
 name: HorizonIQ
 nav: Providers
 network: true
-overview: 'HorizonIQ publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Items API, Billing API, Devices API, and 6 more. Tagged areas include Company, Enterprise, Cloud, Bare Metal, and Infrastructure.
+overview: 'HorizonIQ publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Action Items API, Billing API, Devices API, and 6 more. Tagged areas include Company, Enterprise, Cloud, Bare Metal, and Infrastructure.
 
 
   The HorizonIQ catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HorizonIQ''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 24 more developer resources.'
+  HorizonIQ''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, pricing, and 26 more developer resources.'
 plans:
-- name: Horizoniq Plans Pricing
+- name: HorizonIQ Plans Pricing
   plan_count: 9
   slug: horizoniq-plans-pricing
-- name: Horizoniq Price Estimates
+- name: HorizonIQ Price Estimates
   plan_count: 0
   slug: horizoniq-price-estimates
-random_paper: 11
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -310,23 +324,40 @@ rules:
   slug: horizoniq-rules
 score:
   band: developing
-  composite: 53.6
+  composite: 51.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.83
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 94.7
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 47.7
+    contract_quality: 51.9
     developer_ergonomics: 58.9
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 49.8
+  previous_composite: 51.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -352,15 +383,15 @@ score:
 screenshot: https://apis.io/screenshots/horizoniq/horizoniq-2026-07-25T221431.png
 security:
 - kind: authentication
-  name: Horizoniq Authentication
+  name: HorizonIQ Authentication
   slug: horizoniq-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Horizoniq Domain Security
+  name: HorizonIQ Domain Security
   slug: horizoniq-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Horizoniq Trust Center
+  name: HorizonIQ Trust Center
   slug: horizoniq-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 skill_count: 3

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 2
@@ -89,6 +93,7 @@ apis:
   slug: paperspace-activity-api
 - baseURL: https://api.paperspace.com/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: The Authentication API from Paperspace — 1 operation(s) for authentication.
   name: Paperspace Authentication API
   slug: paperspace-authentication-api
@@ -124,6 +129,7 @@ apis:
   slug: paperspace-machine-types-api
 - baseURL: https://api.paperspace.com/v1
   baseurl_source: spec
+  conformant_ops: 0
   description: The OS Templates API from Paperspace — 1 operation(s) for os templates.
   name: Paperspace OS Templates API
   slug: paperspace-os-templates-api
@@ -540,6 +546,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/paperspace-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/paperspace/terms/paperspace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paperspace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paperspace/privacy/paperspace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paperspace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paperspace/compliance/paperspace-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/paperspace-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/paperspace/eligibility/paperspace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paperspace-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/paperspace/data-license/paperspace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paperspace-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Paperspace is a GPU cloud platform for AI, ML, and 3D rendering workloads, acquired by DigitalOcean in 2023. The platform combines on-demand GPU/CPU machines (Core), the Gradient ML workflow stack (Notebooks, Datasets, Models, Workflows), and container-as-a-service Deployments under a single team-scoped REST API at api.paperspace.com/v1. Compute is billed per second across H100, A100, A6000, V100, A5000, A4000, and P6000 SKUs, with Bearer-token authentication using team-scoped API keys.
 examples:
@@ -594,13 +625,13 @@ modified: '2026-05-25'
 name: Paperspace
 nav: Providers
 network: true
-overview: 'Paperspace publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Machines API, Deployments API, Projects API, and 22 more. Tagged areas include GPU, Cloud, Artificial Intelligence, Machine Learning, and Deep Learning.
+overview: 'Paperspace publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Machines API, Deployments API, Projects API, and 22 more. Tagged areas include GPU, Cloud, Artificial Intelligence, Machine Learning, and Deep Learning.
 
 
   The Paperspace catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Paperspace''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, developer console, engineering blog, and 40 more developer resources.'
+  Paperspace''s developer surface includes authentication, developer portal, documentation, pricing, signup flow, developer console, engineering blog, and 45 more developer resources.'
 plans:
 - name: Paperspace Plans Pricing
   plan_count: 29
@@ -608,7 +639,7 @@ plans:
 - name: Paperspace Price Estimates
   plan_count: 0
   slug: paperspace-price-estimates
-random_paper: 4
+random_paper: 20
 rate_limits:
 - limit_count: 6
   name: Paperspace Rate Limits
@@ -639,9 +670,26 @@ rules:
   slug: paperspace-rules
 score:
   band: strong
-  composite: 65.7
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.85
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 84.4
     catalog_earned_first_party: 24.0
     catalog_gap: 30.6
@@ -649,18 +697,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 91.5
     contract_governance: 27.3
-    contract_quality: 61.3
+    contract_quality: 66.8
     developer_ergonomics: 63.1
     discoverability: 62.5
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.7
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
     contracts:
@@ -673,9 +721,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

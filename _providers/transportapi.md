@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Transportapi Agentic Access
+  name: TransportAPI Agentic Access
   operation_count: 7
   slug: transportapi-agentic-access
   summary_line: 7 operations
@@ -147,22 +151,22 @@ created: '2025-05-02'
 description: TransportAPI is a managed data service provider for UK public transport, offering real-time and scheduled bus, rail, and multimodal transport data via REST and WebSocket APIs to power apps, websites, analytics, and data-mining workflows.
 examples:
 - key_count: 2
-  name: Transportapi Get Bus Stop Live Departures Example
+  name: TransportAPI Get Bus Stop Live Departures Example
   slug: transportapi-get-bus-stop-live-departures-example
 - key_count: 2
-  name: Transportapi Plan Journey Example
+  name: TransportAPI Plan Journey Example
   slug: transportapi-plan-journey-example
 finops:
 - has_sources: false
   method: generated
-  name: Transportapi Finops
+  name: TransportAPI Finops
   primary_unit: request
   service_category: API
   slug: transportapi-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/transportapi.png
 json_structures:
-- name: Transportapi Departure Structure
+- name: TransportAPI Departure Structure
   property_count: 0
   slug: transportapi-departure-structure
 jsonld:
@@ -175,7 +179,7 @@ modified: '2026-05-19'
 name: TransportAPI
 nav: Providers
 network: true
-overview: 'TransportAPI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bus Information API, Journey Planner API, Places API, and 1 more. Tagged areas include Public Transit, Transport, United Kingdom, Real-Time, and Journey Planning.
+overview: 'TransportAPI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Bus Information API, Journey Planner API, Places API, and 1 more. Tagged areas include Public Transit, Transport, United Kingdom, Real-Time, and Journey Planning.
 
 
   The TransportAPI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -183,13 +187,13 @@ overview: 'TransportAPI publishes 4 API contracts indexed on the [APIs.io](https
 
   TransportAPI''s developer surface includes authentication, documentation, signup flow, GitHub presence, engineering blog, and 7 more developer resources.'
 plans:
-- name: Transportapi Plans Pricing
+- name: TransportAPI Plans Pricing
   plan_count: 3
   slug: transportapi-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Transportapi Rate Limits
+  name: TransportAPI Rate Limits
   slug: transportapi-rate-limits
 rules:
 - authorship: unmarked
@@ -206,7 +210,18 @@ rules:
   slug: transportapi-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 34.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.22
   coverage:
     artifact_dirs: 18
     catalog_earned: 60.0
@@ -216,12 +231,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 56.1
+    contract_quality: 61.1
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -230,7 +245,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 34.8
+  previous_composite: 34.2
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +258,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +269,11 @@ score:
 screenshot: https://apis.io/screenshots/transportapi/transportapi-2026-06-20T195629.png
 security:
 - kind: authentication
-  name: Transportapi Authentication
+  name: TransportAPI Authentication
   slug: transportapi-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Transportapi Domain Security
+  name: TransportAPI Domain Security
   slug: transportapi-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: transportapi

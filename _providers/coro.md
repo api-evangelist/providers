@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.6
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Coro's REST API (v1) for managing workspaces, subscriptions, tickets, devices, protected users, portal users, usage, audit logs, and webhooks across the Coro cybersecurity platform. OAuth 2.0 client-c
@@ -171,6 +175,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.coro.net/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/coro/terms/coro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coro/privacy/coro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coro/eligibility/coro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coro/ai-preferences/coro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coro-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coro/data-license/coro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coro-data-license.yml
 created: '2026-07-17'
 description: Coro is a cybersecurity company that consolidates endpoint protection, email security, network protection (ZTNA, VPN, encryption), cloud app security, data protection, and security awareness training into a single AI-driven platform built for lean IT teams, growing organizations, and managed service providers (MSPs). Coro's public REST API (v1) exposes the same workspace security data through region-specific hosts (US, Canada, Germany), organized around workspaces as tenant containers with subscriptions, tickets, devices, protected users, portal users, usage metrics, audit logs, and webhook configurations. It authenticates with OAuth 2.0 client credentials and offers real-time webhooks and an official MCP server so AI tools can query Coro securely. Coro was surfaced as a portfolio company of Balderton Capital.
 finops:
@@ -197,17 +226,28 @@ overview: 'Coro is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Coro catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Coro''s developer surface includes documentation, getting-started guide, authentication, changelog, support, engineering blog, pricing, and 19 more developer resources.'
+  Coro''s developer surface includes documentation, getting-started guide, authentication, changelog, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: Coro Plans Pricing
   plan_count: 4
   slug: coro-plans-pricing
-random_paper: 3
+random_paper: 19
 score:
   band: developing
-  composite: 50.4
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 46.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.52
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -215,13 +255,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 70.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 50.0
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 50.4
+    operational_transparency: 21.4
+  previous_composite: 47.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -236,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

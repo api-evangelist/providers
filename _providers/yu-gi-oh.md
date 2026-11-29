@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 27.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Yu Gi Oh Agentic Access
+  name: YGOPRODeck Agentic Access
   operation_count: 7
   slug: yu-gi-oh-agentic-access
   summary_line: 7 operations
@@ -48,26 +52,31 @@ api_count: 5
 apis:
 - baseURL: https://db.ygoprodeck.com/api/v7
   baseurl_source: declared
+  conformant_ops: 1
   description: Recognised Yu-Gi-Oh! archetype catalog.
   name: YGOPRODeck Archetypes API
   slug: yu-gi-oh-archetypes-api
 - baseURL: https://db.ygoprodeck.com/api/v7
   baseurl_source: declared
+  conformant_ops: 2
   description: Yu-Gi-Oh! card set catalog and per-print details.
   name: YGOPRODeck Card Sets API
   slug: yu-gi-oh-card-sets-api
 - baseURL: https://db.ygoprodeck.com/api/v7
   baseurl_source: declared
+  conformant_ops: 0
   description: Card search, filtering, and metadata retrieval.
   name: YGOPRODeck Cards API
   slug: yu-gi-oh-cards-api
 - baseURL: https://db.ygoprodeck.com/api/v7
   baseurl_source: declared
+  conformant_ops: 1
   description: Database version and freshness information.
   name: YGOPRODeck Database API
   slug: yu-gi-oh-database-api
 - baseURL: https://db.ygoprodeck.com/api/v7
   baseurl_source: declared
+  conformant_ops: 1
   description: Valid value enumerations used by the search engine.
   name: YGOPRODeck Reference Data API
   slug: yu-gi-oh-reference-data-api
@@ -327,7 +336,7 @@ overview: 'YGOPRODeck is listed with 5 APIs on the [APIs.io](https://apis.io/) n
 
 
   YGOPRODeck''s developer surface includes engineering blog, documentation, pricing, tooling, and 14 more developer resources.'
-random_paper: 7
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -353,10 +362,21 @@ rules:
     warn: 16
   slug: yu-gi-oh-rules
 score:
-  band: thin
-  composite: 28.1
+  band: emerging
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 27.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.79
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
@@ -364,13 +384,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 23.4
+    contract_quality: 24.7
     developer_ergonomics: 28.6
-    discoverability: 78.6
-    operational_transparency: 7.9
-  previous_composite: 28.1
+    discoverability: 71.4
+    operational_transparency: 7.1
+  previous_composite: 25.8
   provenance:
     agentic_access: derived
     contracts:
@@ -383,9 +403,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -394,7 +414,7 @@ score:
 screenshot: https://apis.io/screenshots/yu-gi-oh/yu-gi-oh-2026-06-20T201751.png
 security:
 - kind: domain-security
-  name: Yu Gi Oh Domain Security
+  name: YGOPRODeck Domain Security
   slug: yu-gi-oh-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: yu-gi-oh

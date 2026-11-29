@@ -35,7 +35,7 @@ created: '2025-01-01'
 description: AGENT.md is a vendor-neutral AI coding agent configuration file format providing project context and instructions for AI agents. It serves as an alternative to AGENTS.md, unifying agent guidance across tools like GitHub Copilot, Cursor, Claude, and other AI coding assistants.
 examples:
 - key_count: 9
-  name: Agent Md Example
+  name: AGENT.md Example
   slug: agent-md-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/agent-md.png
 json_schemas:
@@ -43,7 +43,7 @@ json_schemas:
   property_count: 9
   slug: agent-md
 json_structures:
-- name: Agent Md Structure
+- name: AGENT.md Structure
   property_count: 9
   slug: agent-md-structure
 jsonld:
@@ -63,7 +63,7 @@ overview: 'AGENT.md is profiled on the [APIs.io](https://apis.io/) network. Tagg
 
 
   AGENT.md''s developer surface includes documentation and 4 more developer resources.'
-random_paper: 13
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 5

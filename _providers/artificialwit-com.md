@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 1
-  name: Artificialwit Com Agentic Access
+  name: Artificial Wit Agentic Access
   operation_count: 86
   slug: artificialwit-com-agentic-access
   summary_line: 86 operations · 59 acting · 1 human-in-the-loop
@@ -134,7 +138,7 @@ apis:
   description: The website API from Artificial Wit — 2 operation(s) for website.
   name: Artificial Wit Website API
   slug: artificialwit-com-website-api
-artifact_total: 36
+artifact_total: 59
 common:
 - group: agent
   href: https://artifacts.apis.io/artificialwit-com/agentic-access/artificialwit-com-agentic-access.yml
@@ -269,19 +273,112 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.artificialwit.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/artificialwit-com/terms/artificialwit-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artificialwit-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artificialwit-com/privacy/artificialwit-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artificialwit-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artificialwit-com/eligibility/artificialwit-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artificialwit-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/artificialwit-com/ai-preferences/artificialwit-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/artificialwit-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/artificialwit-com/data-license/artificialwit-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artificialwit-com-data-license.yml
 created: '2026-11-01'
 description: Artificial Wit builds AI-enabled layers for legacy enterprise systems, wrapping ERPs, CRMs, APIs and knowledge bases into a single MCP-ready AI platform. It offers an AI Assistant, procurement and asset operations, and a sales pipeline, all sharing one tenant for seamless integration and rapid deployment.
+finops:
+- has_sources: true
+  method: derived
+  name: Artificial Wit Finops
+  primary_unit: ''
+  service_category: ''
+  slug: artificialwit-com-finops
+  template: true
 image: https://www.artificialwit.com/images/og-image-03-08-26.png
 json_schemas:
+- name: Body_oauth_authorize_submit_credentials_oauth_authorize_submit_credentials_post
+  property_count: 6
+  slug: artificialwit-com-body-oauth-authorize-submit-credentials-oauth-authorize-submit-credentials-post
+- name: Body_oauth_authorize_submit_oauth_authorize_submit_post
+  property_count: 5
+  slug: artificialwit-com-body-oauth-authorize-submit-oauth-authorize-submit-post
+- name: Body_oauth_token_oauth_token_post
+  property_count: 5
+  slug: artificialwit-com-body-oauth-token-oauth-token-post
+- name: Body_saml_acs_auth_saml_acs_post
+  property_count: 2
+  slug: artificialwit-com-body-saml-acs-auth-saml-acs-post
+- name: Body_upload_file_file_upload__bucket__post
+  property_count: 1
+  slug: artificialwit-com-body-upload-file-file-upload-bucket-post
+- name: Body_upload_file_file_upload_post
+  property_count: 1
+  slug: artificialwit-com-body-upload-file-file-upload-post
+- name: CancelSubscription
+  property_count: 2
+  slug: artificialwit-com-cancel-subscription
+- name: ChangePassword
+  property_count: 2
+  slug: artificialwit-com-change-password
 - name: ChatRequest
   property_count: 4
   slug: artificialwit-com-chat-request
 - name: ChatResponse
   property_count: 5
   slug: artificialwit-com-chat-response
+- name: ContactRequest
+  property_count: 5
+  slug: artificialwit-com-contact-request
+- name: CreateRazorpayOrder
+  property_count: 3
+  slug: artificialwit-com-create-razorpay-order
+- name: CreateStripeCheckout
+  property_count: 4
+  slug: artificialwit-com-create-stripe-checkout
+- name: CreateUser
+  property_count: 4
+  slug: artificialwit-com-create-user
+- name: EmbedKnowledgeItemResponse
+  property_count: 4
+  slug: artificialwit-com-embed-knowledge-item-response
+- name: EmbedRequest
+  property_count: 1
+  slug: artificialwit-com-embed-request
+- name: ForgotPassword
+  property_count: 2
+  slug: artificialwit-com-forgot-password
+- name: HubSendRequest
+  property_count: 4
+  slug: artificialwit-com-hub-send-request
 - name: InviteMember
   property_count: 7
   slug: artificialwit-com-invite-member
+- name: MobileOtpVerify
+  property_count: 2
+  slug: artificialwit-com-mobile-otp-verify
+- name: RenderRequest
+  property_count: 2
+  slug: artificialwit-com-render-request
+- name: ResponseMessage
+  property_count: 5
+  slug: artificialwit-com-response-message
+- name: _RpcRequest
+  property_count: 4
+  slug: artificialwit-com-rpc-request
 - name: ScimGroup
   property_count: 6
   slug: artificialwit-com-scim-group
@@ -291,6 +388,12 @@ json_schemas:
 - name: SendMessageRequest
   property_count: 4
   slug: artificialwit-com-send-message-request
+- name: SignupRequest
+  property_count: 5
+  slug: artificialwit-com-signup-request
+- name: VerifyRazorpayPayment
+  property_count: 5
+  slug: artificialwit-com-verify-razorpay-payment
 jsonld:
 - class_count: 54
   name: Artificialwit Com Context
@@ -301,21 +404,21 @@ modified: '2026-11-02'
 name: Artificial Wit
 nav: Providers
 network: true
-overview: 'Artificial Wit publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Agent API, Auth API, Chat API, and 14 more. Tagged areas include Artificial Intelligence, Enterprise, Legacy Systems, MCP, and Integration.
+overview: 'Artificial Wit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AI Agent API, Auth API, Chat API, and 14 more. Tagged areas include Artificial Intelligence, Enterprise, Legacy Systems, MCP, and Integration.
 
 
   The Artificial Wit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Artificial Wit''s developer surface includes authentication, signup flow, documentation, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
+  Artificial Wit''s developer surface includes authentication, signup flow, documentation, getting-started guide, support, engineering blog, pricing, and 27 more developer resources.'
 plans:
-- name: Artificialwit Com Plans Pricing
+- name: Artificial Wit Plans Pricing
   plan_count: 3
   slug: artificialwit-com-plans-pricing
-random_paper: 0
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Artificialwit Com Rate Limits
+  name: Artificial Wit Rate Limits
   slug: artificialwit-com-rate-limits
 rules:
 - authorship: generated
@@ -331,29 +434,52 @@ rules:
     warn: 10
   slug: artificialwit-com-rules
 scopes:
-- name: Artificialwit Com Scopes
+- name: Artificial Wit Scopes
   scope_count: 0
   slug: artificialwit-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 46.8
+  band: strong
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.76
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 41
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 54.9
-    developer_ergonomics: 32.6
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 56.8
+    contract_quality: 62.4
+    developer_ergonomics: 46.9
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -369,29 +495,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 security:
 - kind: authentication
-  name: Artificialwit Com Authentication
+  name: Artificial Wit Authentication
   slug: artificialwit-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Artificialwit Com Domain Security
+  name: Artificial Wit Domain Security
   slug: artificialwit-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Artificialwit Com Vulnerability Disclosure
+  name: Artificial Wit Vulnerability Disclosure
   slug: artificialwit-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Artificialwit Com Trust Center
+  name: Artificial Wit Trust Center
   slug: artificialwit-com-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 3

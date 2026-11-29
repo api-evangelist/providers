@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Servicedesk Plus Agentic Access
+  name: ManageEngine ServiceDesk Plus Agentic Access
   operation_count: 6
   slug: servicedesk-plus-agentic-access
   summary_line: 6 operations · 4 acting
@@ -212,7 +216,7 @@ description: ManageEngine ServiceDesk Plus is a comprehensive IT service managem
 finops:
 - has_sources: true
   method: derived
-  name: Servicedesk Plus Finops
+  name: ManageEngine ServiceDesk Plus Finops
   primary_unit: seat
   service_category: ''
   slug: servicedesk-plus-finops
@@ -223,7 +227,7 @@ modified: '2026-05-11'
 name: ManageEngine ServiceDesk Plus
 nav: Providers
 network: true
-overview: 'ManageEngine ServiceDesk Plus publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Requests API, and 1 more. Tagged areas include ITSM, Help Desk, Incident Management, Asset Management, and CMDB.
+overview: 'ManageEngine ServiceDesk Plus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Requests API, and 1 more. Tagged areas include ITSM, Help Desk, Incident Management, Asset Management, and CMDB.
 
 
   The ManageEngine ServiceDesk Plus catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -231,10 +235,10 @@ overview: 'ManageEngine ServiceDesk Plus publishes 2 API contracts indexed on th
 
   ManageEngine ServiceDesk Plus'' developer surface includes signup flow, authentication, documentation, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Servicedesk Plus Plans Pricing
+- name: ManageEngine ServiceDesk Plus Plans Pricing
   plan_count: 3
   slug: servicedesk-plus-plans-pricing
-random_paper: 17
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 76
@@ -249,29 +253,46 @@ rules:
     warn: 1
   slug: servicedesk-plus-rules
 scopes:
-- name: Servicedesk Plus Scopes
+- name: ManageEngine ServiceDesk Plus Scopes
   scope_count: 5
   slug: servicedesk-plus-scopes
   summary_line: 5 scopes · authorizationCode
 score:
   band: developing
-  composite: 48.1
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.61
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 31
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 42.9
+    contract_quality: 48.7
     developer_ergonomics: 25.6
-    discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 42.8
+    discoverability: 85.7
+    operational_transparency: 28.6
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -288,28 +309,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/servicedesk-plus/servicedesk-plus-2026-06-20T193729.png
 security:
 - kind: authentication
-  name: Servicedesk Plus Authentication
+  name: ManageEngine ServiceDesk Plus Authentication
   slug: servicedesk-plus-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Servicedesk Plus Domain Security
+  name: ManageEngine ServiceDesk Plus Domain Security
   slug: servicedesk-plus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Servicedesk Plus Vulnerability Disclosure
+  name: ManageEngine ServiceDesk Plus Vulnerability Disclosure
   slug: servicedesk-plus-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Servicedesk Plus Trust Center
+  name: ManageEngine ServiceDesk Plus Trust Center
   slug: servicedesk-plus-trust-center
   summary_line: ISO 27001, HIPAA, GDPR
 skill_count: 1

@@ -12,10 +12,12 @@ access_model:
   - authentication
   - rate-limits
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +26,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.7
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
+- acting_count: 2047
+  human_in_the_loop: 4
   name: Microsoft 365 Agentic Access
-  operation_count: 18
+  operation_count: 4150
   slug: microsoft-365-agentic-access
-  summary_line: 18 operations · 5 acting
+  summary_line: 4150 operations · 2047 acting · 4 human-in-the-loop
 api_count: 7
 apis:
 - description: Unified REST API providing a single endpoint to access data and intelligence across Microsoft 365, Microsoft Entra ID, Windows, and Enterprise Mobility + Security. Supports OAuth 2.0 authentication an
@@ -560,7 +566,7 @@ apis:
   description: The users.userTeamwork API from Microsoft 365 — 15 operation(s) for users.userteamwork.
   name: Microsoft 365 Users.user Teamwork API
   slug: microsoft-365-users-userteamwork-api
-artifact_total: 151
+artifact_total: 215
 collections:
 - collection_type: open
   name: Microsoft 365 (Microsoft Graph API) Calendar API
@@ -587,6 +593,16 @@ collections:
   name: Microsoft 365 (Microsoft Graph API)
   slug: open-microsoft-365
 common:
+- group: build
+  href: https://artifacts.apis.io/microsoft-365/cli/microsoft-365-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-365-cli.yml
+- group: start
+  href: https://artifacts.apis.io/microsoft-365/sandbox/microsoft-365-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/microsoft-365-sandbox.yml
 - group: operate
   href: https://artifacts.apis.io/microsoft-365/rate-limits/microsoft-365-rate-limits.yml
   title: ''
@@ -801,19 +817,66 @@ common:
   title: ''
   type: Support
   url: https://support.microsoft.com/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-365/terms/microsoft-365-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-365-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-365/deprecation/microsoft-365-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-365-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-365/compliance/microsoft-365-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-365-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-365/eligibility/microsoft-365-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-365-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-365/ai-preferences/microsoft-365-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-365-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-365/data-license/microsoft-365-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-365-data-license.yml
 created: '2026-05-11'
 description: Microsoft 365 is Microsoft's productivity and collaboration suite, including Word, Excel, PowerPoint, Outlook, Teams, OneDrive, SharePoint, and OneNote, along with identity, security, and device management services. Developers access Microsoft 365 data and intelligence programmatically through Microsoft Graph, a unified REST API that exposes users, mail, calendar, files, Teams messages, sites, devices, and more across the Microsoft cloud.
+finops:
+- has_sources: true
+  method: derived
+  name: Microsoft 365 Finops
+  primary_unit: ''
+  service_category: ''
+  slug: microsoft-365-finops
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-365.png
 json_schemas:
+- name: actionResultPart
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-action-result-part
 - name: microsoft.graph.application
   property_count: 53
   slug: microsoft-365-microsoft-graph-application
+- name: assignedLicense
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-assigned-license
 - name: attachmentItem
   property_count: 6
   slug: microsoft-365-microsoft-graph-attachment-item
 - name: microsoft.graph.attachment
   property_count: 6
   slug: microsoft-365-microsoft-graph-attachment
+- name: microsoft.graph.building
+  property_count: 14
+  slug: microsoft-365-microsoft-graph-building
 - name: microsoft.graph.calendarPermission
   property_count: 6
   slug: microsoft-365-microsoft-graph-calendar-permission
@@ -823,69 +886,249 @@ json_schemas:
 - name: microsoft.graph.channel
   property_count: 21
   slug: microsoft-365-microsoft-graph-channel
+- name: microsoft.graph.chatMessageHostedContent
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-chat-message-hosted-content
+- name: microsoft.graph.chatMessageInfo
+  property_count: 7
+  slug: microsoft-365-microsoft-graph-chat-message-info
 - name: microsoft.graph.chatMessage
   property_count: 25
   slug: microsoft-365-microsoft-graph-chat-message
 - name: microsoft.graph.chat
   property_count: 20
   slug: microsoft-365-microsoft-graph-chat
+- name: checkInClaim
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-check-in-claim
+- name: clonableTeamParts
+  property_count: 0
+  slug: microsoft-365-microsoft-graph-clonable-team-parts
 - name: microsoft.graph.columnDefinition
   property_count: 33
   slug: microsoft-365-microsoft-graph-column-definition
 - name: microsoft.graph.contentType
   property_count: 20
   slug: microsoft-365-microsoft-graph-content-type
+- name: microsoft.graph.conversationMember
+  property_count: 4
+  slug: microsoft-365-microsoft-graph-conversation-member
+- name: microsoft.graph.conversation
+  property_count: 7
+  slug: microsoft-365-microsoft-graph-conversation
+- name: microsoft.graph.conversationThread
+  property_count: 10
+  slug: microsoft-365-microsoft-graph-conversation-thread
+- name: dateTimeTimeZone
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-date-time-time-zone
+- name: microsoft.graph.deletedChat
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-deleted-chat
+- name: microsoft.graph.desk
+  property_count: 16
+  slug: microsoft-365-microsoft-graph-desk
 - name: microsoft.graph.device
   property_count: 37
   slug: microsoft-365-microsoft-graph-device
+- name: microsoft.graph.directoryObject
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-directory-object
+- name: microsoft.graph.documentSetVersion
+  property_count: 10
+  slug: microsoft-365-microsoft-graph-document-set-version
 - name: microsoft.graph.driveItem
   property_count: 45
   slug: microsoft-365-microsoft-graph-drive-item
+- name: driveRecipient
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-drive-recipient
+- name: microsoft.graph.drive
+  property_count: 23
+  slug: microsoft-365-microsoft-graph-drive
 - name: microsoft.graph.event
   property_count: 49
   slug: microsoft-365-microsoft-graph-event
+- name: microsoft.graph.extensionProperty
+  property_count: 8
+  slug: microsoft-365-microsoft-graph-extension-property
+- name: microsoft.graph.extension
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-extension
+- name: microsoft.graph.groupLifecyclePolicy
+  property_count: 4
+  slug: microsoft-365-microsoft-graph-group-lifecycle-policy
 - name: microsoft.graph.group
   property_count: 81
   slug: microsoft-365-microsoft-graph-group
+- name: microsoft.graph.groupSetting
+  property_count: 4
+  slug: microsoft-365-microsoft-graph-group-setting
+- name: microsoft.graph.groupSettingTemplate
+  property_count: 5
+  slug: microsoft-365-microsoft-graph-group-setting-template
+- name: microsoft.graph.itemActivityStat
+  property_count: 11
+  slug: microsoft-365-microsoft-graph-item-activity-stat
+- name: itemBody
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-item-body
+- name: itemReference
+  property_count: 8
+  slug: microsoft-365-microsoft-graph-item-reference
+- name: keyValuePair
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-key-value-pair
+- name: microsoft.graph.levelMap
+  property_count: 6
+  slug: microsoft-365-microsoft-graph-level-map
+- name: microsoft.graph.listItem
+  property_count: 21
+  slug: microsoft-365-microsoft-graph-list-item
 - name: microsoft.graph.mailFolder
   property_count: 12
   slug: microsoft-365-microsoft-graph-mail-folder
+- name: mailboxSettings
+  property_count: 9
+  slug: microsoft-365-microsoft-graph-mailbox-settings
 - name: microsoft.graph.messageRule
   property_count: 9
   slug: microsoft-365-microsoft-graph-message-rule
 - name: microsoft.graph.message
   property_count: 35
   slug: microsoft-365-microsoft-graph-message
+- name: microsoft.graph.offerShiftRequest
+  property_count: 17
+  slug: microsoft-365-microsoft-graph-offer-shift-request
+- name: microsoft.graph.onPremisesSyncBehavior
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-on-premises-sync-behavior
 - name: microsoft.graph.orgContact
   property_count: 22
   slug: microsoft-365-microsoft-graph-org-contact
+- name: microsoft.graph.permission
+  property_count: 12
+  slug: microsoft-365-microsoft-graph-permission
+- name: microsoft.graph.pinnedChatMessageInfo
+  property_count: 2
+  slug: microsoft-365-microsoft-graph-pinned-chat-message-info
 - name: microsoft.graph.place
   property_count: 11
   slug: microsoft-365-microsoft-graph-place
+- name: microsoft.graph.post
+  property_count: 18
+  slug: microsoft-365-microsoft-graph-post
+- name: microsoft.graph.profilePhoto
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-profile-photo
+- name: recipient
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-recipient
+- name: microsoft.graph.resourceSpecificPermissionGrant
+  property_count: 7
+  slug: microsoft-365-microsoft-graph-resource-specific-permission-grant
+- name: microsoft.graph.roomList
+  property_count: 14
+  slug: microsoft-365-microsoft-graph-room-list
 - name: microsoft.graph.room
   property_count: 22
   slug: microsoft-365-microsoft-graph-room
+- name: scheduleInformation
+  property_count: 5
+  slug: microsoft-365-microsoft-graph-schedule-information
 - name: microsoft.graph.schedule
   property_count: 25
   slug: microsoft-365-microsoft-graph-schedule
+- name: microsoft.graph.schedulingGroup
+  property_count: 9
+  slug: microsoft-365-microsoft-graph-scheduling-group
 - name: microsoft.graph.servicePrincipal
   property_count: 56
   slug: microsoft-365-microsoft-graph-service-principal
+- name: microsoft.graph.sharedDriveItem
+  property_count: 20
+  slug: microsoft-365-microsoft-graph-shared-drive-item
 - name: microsoft.graph.site
   property_count: 33
   slug: microsoft-365-microsoft-graph-site
 - name: microsoft.graph.subscription
   property_count: 15
   slug: microsoft-365-microsoft-graph-subscription
+- name: microsoft.graph.targetedChatMessage
+  property_count: 26
+  slug: microsoft-365-microsoft-graph-targeted-chat-message
 - name: microsoft.graph.team
   property_count: 30
   slug: microsoft-365-microsoft-graph-team
+- name: teamVisibilityType
+  property_count: 0
+  slug: microsoft-365-microsoft-graph-team-visibility-type
+- name: microsoft.graph.teamsAppDefinition
+  property_count: 11
+  slug: microsoft-365-microsoft-graph-teams-app-definition
+- name: microsoft.graph.teamsAppInstallation
+  property_count: 4
+  slug: microsoft-365-microsoft-graph-teams-app-installation
+- name: teamsAppPermissionSet
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-teams-app-permission-set
+- name: microsoft.graph.teamsApp
+  property_count: 5
+  slug: microsoft-365-microsoft-graph-teams-app
+- name: microsoft.graph.teamsAppSettings
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-teams-app-settings
+- name: microsoft.graph.teamsAsyncOperation
+  property_count: 9
+  slug: microsoft-365-microsoft-graph-teams-async-operation
+- name: microsoft.graph.teamsTab
+  property_count: 5
+  slug: microsoft-365-microsoft-graph-teams-tab
+- name: microsoft.graph.teamsTemplate
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-teams-template
+- name: teamworkActivityTopic
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-teamwork-activity-topic
+- name: microsoft.graph.teamworkBot
+  property_count: 1
+  slug: microsoft-365-microsoft-graph-teamwork-bot
+- name: teamworkNotificationRecipient
+  property_count: 0
+  slug: microsoft-365-microsoft-graph-teamwork-notification-recipient
+- name: microsoft.graph.teamwork
+  property_count: 7
+  slug: microsoft-365-microsoft-graph-teamwork
+- name: microsoft.graph.teamworkTagMember
+  property_count: 4
+  slug: microsoft-365-microsoft-graph-teamwork-tag-member
+- name: microsoft.graph.teamworkTag
+  property_count: 7
+  slug: microsoft-365-microsoft-graph-teamwork-tag
+- name: microsoft.graph.teamworkUserIdentity
+  property_count: 3
+  slug: microsoft-365-microsoft-graph-teamwork-user-identity
+- name: microsoft.graph.timeCard
+  property_count: 13
+  slug: microsoft-365-microsoft-graph-time-card
+- name: microsoft.graph.timeOffReason
+  property_count: 9
+  slug: microsoft-365-microsoft-graph-time-off-reason
+- name: microsoft.graph.timeOffRequest
+  property_count: 16
+  slug: microsoft-365-microsoft-graph-time-off-request
 - name: uploadSession
   property_count: 3
   slug: microsoft-365-microsoft-graph-upload-session
 - name: microsoft.graph.user
   property_count: 138
   slug: microsoft-365-microsoft-graph-user
+- name: microsoft.graph.workforceIntegration
+  property_count: 12
+  slug: microsoft-365-microsoft-graph-workforce-integration
+- name: microsoft.graph.workspace
+  property_count: 16
+  slug: microsoft-365-microsoft-graph-workspace
 - name: User
   property_count: 7
   slug: microsoft-365-user
@@ -903,34 +1146,34 @@ modified: '2026-11-04'
 name: Microsoft 365
 nav: Providers
 network: true
-overview: 'Microsoft 365 publishes 103 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calendar API, Files API, Groups API, and 100 more. Tagged areas include Productivity, Collaboration, Email, Calendar, and File.
+overview: 'Microsoft 365 publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 103 APIs, including Calendar API, Files API, Groups API, and 100 more. Tagged areas include Productivity, Collaboration, Email, Calendar, and File.
 
 
   The Microsoft 365 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft 365''s developer surface includes engineering blog, getting-started guide, authentication, documentation, signup flow, pricing, changelog, and 40 more developer resources.'
+  Microsoft 365''s developer surface includes CLI, sandbox, engineering blog, getting-started guide, authentication, documentation, signup flow, and 48 more developer resources.'
 plans:
 - name: Microsoft 365 Plans Pricing
   plan_count: 0
   slug: microsoft-365-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 1
   name: Microsoft 365 Rate Limits
   slug: microsoft-365-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Microsoft 365 API Rules
-  rule_count: 56
+  rule_count: 57
   severity_counts:
-    error: 45
+    error: 44
     hint: 0
-    info: 3
-    warn: 8
+    info: 2
+    warn: 11
   slug: microsoft-365-rules
 scopes:
 - name: Microsoft 365 Scopes
@@ -938,24 +1181,41 @@ scopes:
   slug: microsoft-365-scopes
   summary_line: 8 scopes · authorizationCode/clientCredentials
 score:
-  band: strong
-  composite: 64.4
+  band: exemplar
+  composite: 77.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 67.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.98
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 44
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 23.3
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 66.1
-    discoverability: 78.3
-    operational_transparency: 78.9
-  previous_composite: 41.1
+    contract_quality: 68.2
+    developer_ergonomics: 80.4
+    discoverability: 91.7
+    operational_transparency: 78.6
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -972,12 +1232,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 61.1
 screenshot: https://apis.io/screenshots/microsoft-365/microsoft-365-2026-06-20T185401.png
 security:
 - kind: authentication

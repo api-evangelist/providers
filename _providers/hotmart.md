@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'The Hotmart authorization server. Exchanges a developer credential (client_id/client_secret, presented with HTTP Basic) for a short-lived OAuth 2.0 client_credentials access token, which is then sent '
@@ -235,6 +239,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/hotmart-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/hotmart/terms/hotmart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hotmart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hotmart/privacy/hotmart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hotmart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hotmart/eligibility/hotmart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hotmart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hotmart/ai-preferences/hotmart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hotmart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hotmart/data-license/hotmart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hotmart-data-license.yml
 created: '2026-08-04'
 description: 'Hotmart is a Brazilian creator-economy platform for producing, selling and delivering digital products — online courses, ebooks, mentorships, paid communities, events and, more recently, physical products. It bundles a hosted checkout, a marketplace, an affiliate network, a members-area LMS (Hotmart Club) and payment processing as merchant of record (HotPay), and sells into more than 180 countries. Hotmart Developers is the public REST API over that platform: OAuth 2.0 client-credentials authentication, product-area path prefixes (/payments, /club, /products, /physicalproducts, /events, /accounts, /user), cursor pagination, a sparse-fieldset `select` parameter, a 500-request-per-minute rate limit, a full-parity sandbox host, and a per-product webhook (postback) event surface carrying purchase, subscription, members-area and logistics events on two independently versioned payload schemas. Hotmart publishes no OpenAPI, no SDK and no CLI — the contract an integrator works from
   is prose documentation plus per-endpoint cURL, Node and Java request samples.'
@@ -262,21 +291,32 @@ overview: 'Hotmart is listed with 8 APIs on the [APIs.io](https://apis.io/) netw
   The Hotmart catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Hotmart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  Hotmart''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 34 more developer resources.'
 plans:
 - name: Hotmart Plans Pricing
   plan_count: 0
   slug: hotmart-plans-pricing
-random_paper: 23
+random_paper: 13
 rate_limits:
 - limit_count: 1
   name: Hotmart Rate Limits
   slug: hotmart-rate-limits
 score:
   band: developing
-  composite: 50.7
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    base: 50.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.11
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
@@ -284,12 +324,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 45.3
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 65.8
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -297,7 +337,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 50.7
+  previous_composite: 52.1
   provenance:
     conformance: derived
     mcp: derived
@@ -308,8 +348,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

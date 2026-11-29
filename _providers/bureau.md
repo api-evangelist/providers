@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Bureau provides AI‑powered real‑time fraud prevention and identity decisioning platform.
@@ -96,6 +100,31 @@ common:
   title: ''
   type: Contact
   url: https://bureau.id/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/bureau/terms/bureau-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bureau-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bureau/privacy/bureau-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bureau-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bureau/eligibility/bureau-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bureau-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bureau/ai-preferences/bureau-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bureau-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bureau/data-license/bureau-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bureau-data-license.yml
 coverage:
   checked: '2026-10-06'
   detail: Docs redirect to a login page at accounts.prism.bureau.id requiring authentication.
@@ -115,27 +144,38 @@ network: true
 overview: 'Bureau is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fraud Prevention, Identity Verification, KYC, AML, and Fintech.
 
 
-  Bureau''s developer surface includes support, getting-started guide, documentation, engineering blog, and 8 more developer resources.'
+  Bureau''s developer surface includes support, getting-started guide, documentation, engineering blog, and 13 more developer resources.'
 random_paper: 20
 score:
   band: emerging
-  composite: 12.8
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.63
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 14.3
+    developer_ergonomics: 28.6
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 18.4
+  previous_composite: 19.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -144,10 +184,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

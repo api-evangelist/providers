@@ -15,6 +15,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
@@ -23,28 +24,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 39.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aiwebsignals Com Agentic Access
+  name: AIWebSignals Agentic Access
   operation_count: 19
   slug: aiwebsignals-com-agentic-access
   summary_line: 19 operations
@@ -52,21 +57,25 @@ api_count: 1
 apis:
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Experience API from AIWebSignals — 1 operation(s) for agent experience.
   name: AIWebSignals Agent Experience API
   slug: aiwebsignals-com-agent-experience-api
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent Reflective API from AIWebSignals — 1 operation(s) for agent reflective.
   name: AIWebSignals Agent Reflective API
   slug: aiwebsignals-com-agent-reflective-api
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Machine-readable service discovery and pricing.
   name: AIWebSignals Discovery API
   slug: aiwebsignals-com-discovery-api
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Machine-readable related-property discovery.
   name: AIWebSignals Network API
   slug: aiwebsignals-com-network-api
@@ -77,16 +86,19 @@ apis:
   slug: aiwebsignals-com-readiness-api
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Research API from AIWebSignals — 3 operation(s) for research.
   name: AIWebSignals Research API
   slug: aiwebsignals-com-research-api
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Self Observation API from AIWebSignals — 1 operation(s) for self observation.
   name: AIWebSignals Self Observation API
   slug: aiwebsignals-com-self-observation-api
 - baseURL: https://aiwebsignals.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from AIWebSignals — 3 operation(s) for .well known.
   name: AIWebSignals .well Known API
   slug: aiwebsignals-com-well-known-api
@@ -207,6 +219,26 @@ common:
   title: ''
   type: About
   url: https://aiwebsignals.com/about
+- group: commercial
+  href: https://artifacts.apis.io/aiwebsignals-com/terms/aiwebsignals-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aiwebsignals-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aiwebsignals-com/privacy/aiwebsignals-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aiwebsignals-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aiwebsignals-com/eligibility/aiwebsignals-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aiwebsignals-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aiwebsignals-com/data-license/aiwebsignals-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aiwebsignals-com-data-license.yml
 created: '2026-11-01'
 description: AIWebSignals (AI Web Signals) provides evidence-first AI website readiness, first-party AI traffic intelligence, agent observability, and machine-access tooling. AI Web Signals helps websites measure AI crawler readiness, observe first-party AI traffic, analyze agent journeys, and manage machine access.
 image: https://aiwebsignals.com/assets/aiwebsignals-social-preview.jpg
@@ -224,21 +256,21 @@ modified: '2026-11-01'
 name: AIWebSignals
 nav: Providers
 network: true
-overview: 'AIWebSignals publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Experience API, Agent Reflective API, Discovery API, and 5 more. Tagged areas include Artificial Intelligence, Web, Signals, Analytics, and Machine Access.
+overview: 'AIWebSignals publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Agent Experience API, Agent Reflective API, Discovery API, and 5 more. Tagged areas include Artificial Intelligence, Web, Signals, Analytics, and Machine Access.
 
 
   The AIWebSignals catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AIWebSignals'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+  AIWebSignals'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Aiwebsignals Com Plans Pricing
+- name: AIWebSignals Plans Pricing
   plan_count: 0
   slug: aiwebsignals-com-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Aiwebsignals Com Rate Limits
+  name: AIWebSignals Rate Limits
   slug: aiwebsignals-com-rate-limits
 rules:
 - authorship: generated
@@ -254,29 +286,46 @@ rules:
     warn: 1
   slug: aiwebsignals-com-rules
 scopes:
-- name: Aiwebsignals Com Scopes
+- name: AIWebSignals Scopes
   scope_count: 0
   slug: aiwebsignals-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 28.9
+  composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 38.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.09
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 47.8
     catalog_earned_first_party: 0.0
     catalog_gap: 67.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 42.4
-    developer_ergonomics: 24.3
-    discoverability: 65.0
+    contract_quality: 48.0
+    developer_ergonomics: 42.1
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 36.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -292,21 +341,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Aiwebsignals Com Authentication
+  name: AIWebSignals Authentication
   slug: aiwebsignals-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Aiwebsignals Com Domain Security
+  name: AIWebSignals Domain Security
   slug: aiwebsignals-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4
@@ -326,6 +375,6 @@ tags:
 - Signals
 - Analytics
 - Machine Access
-- CrawlerReadiness
+- Crawler Readiness
 website: https://aiwebsignals.com/
 ---

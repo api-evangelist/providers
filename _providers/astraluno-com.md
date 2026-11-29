@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Astraluno Com Agentic Access
+  name: Astraluno Agentic Access
   operation_count: 9
   slug: astraluno-com-agentic-access
   summary_line: 9 operations · 1 acting
@@ -61,21 +65,25 @@ apis:
   slug: astraluno-com-chart-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Ingresses API from Astraluno — 1 operation(s) for ingresses.
   name: Astraluno Ingresses API
   slug: astraluno-com-ingresses-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lunations API from Astraluno — 1 operation(s) for lunations.
   name: Astraluno Lunations API
   slug: astraluno-com-lunations-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from Astraluno — 1 operation(s) for openapi.json.
   name: Astraluno Openapi.json API
   slug: astraluno-com-openapi-json-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Places API from Astraluno — 1 operation(s) for places.
   name: Astraluno Places API
   slug: astraluno-com-places-api
@@ -86,16 +94,19 @@ apis:
   slug: astraluno-com-readings-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Retrogrades API from Astraluno — 1 operation(s) for retrogrades.
   name: Astraluno Retrogrades API
   slug: astraluno-com-retrogrades-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Sky API from Astraluno — 1 operation(s) for sky.
   name: Astraluno Sky API
   slug: astraluno-com-sky-api
 - baseURL: https://astraluno.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Sun Sign API from Astraluno — 1 operation(s) for sun sign.
   name: Astraluno Sun Sign API
   slug: astraluno-com-sun-sign-api
@@ -176,6 +187,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://astraluno.com/terms/
+- group: commercial
+  href: https://artifacts.apis.io/astraluno-com/terms/astraluno-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astraluno-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astraluno-com/privacy/astraluno-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astraluno-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astraluno-com/eligibility/astraluno-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astraluno-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/astraluno-com/data-license/astraluno-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astraluno-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: The provider’s public developer portal describes an API but no OpenAPI, AsyncAPI, GraphQL, or other machine‑readable spec is published.
@@ -196,18 +227,18 @@ modified: '2026-11-01'
 name: Astraluno
 nav: Providers
 network: true
-overview: 'Astraluno publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chart API, Ingresses API, Lunations API, and 7 more. Tagged areas include Astrology, BirthChart, and Horoscope.
+overview: 'Astraluno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Chart API, Ingresses API, Lunations API, and 7 more. Tagged areas include Astrology, Birth Chart, and Horoscope.
 
 
   The Astraluno catalog on APIs.io includes 1 Spectral governance ruleset.'
 plans:
-- name: Astraluno Com Plans Pricing
+- name: Astraluno Plans Pricing
   plan_count: 0
   slug: astraluno-com-plans-pricing
-random_paper: 5
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Astraluno Com Rate Limits
+  name: Astraluno Rate Limits
   slug: astraluno-com-rate-limits
 rules:
 - authorship: generated
@@ -223,29 +254,52 @@ rules:
     warn: 2
   slug: astraluno-com-rules
 scopes:
-- name: Astraluno Com Scopes
+- name: Astraluno Scopes
   scope_count: 0
   slug: astraluno-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.9
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.96
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 8.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.5
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 46.2
-    developer_ergonomics: 11.2
-    discoverability: 56.7
-    operational_transparency: 21.1
-  previous_composite: 32.4
+    contract_quality: 52.3
+    developer_ergonomics: 16.0
+    discoverability: 66.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -261,21 +315,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Astraluno Com Authentication
+  name: Astraluno Authentication
   slug: astraluno-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Astraluno Com Domain Security
+  name: Astraluno Domain Security
   slug: astraluno-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 10
@@ -303,7 +356,7 @@ skills:
 slug: astraluno-com
 tags:
 - Astrology
-- BirthChart
+- Birth Chart
 - Horoscope
 website: https://astraluno.com/
 ---

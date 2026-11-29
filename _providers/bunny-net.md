@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 30
-  human_in_the_loop: 4
-  name: Bunny Net Agentic Access
-  operation_count: 47
+- acting_count: 87
+  human_in_the_loop: 12
+  name: Bunny.net Agentic Access
+  operation_count: 126
   slug: bunny-net-agentic-access
-  summary_line: 47 operations · 30 acting · 4 human-in-the-loop
-api_count: 2
+  summary_line: 126 operations · 87 acting · 12 human-in-the-loop
+api_count: 1
 apis:
 - description: REST API for managing account-level bunny.net resources - Pull Zones, Storage Zones, DNS Zones, Stream Video Libraries, statistics, billing, purge, API keys, and reference data (countries, regions).
   name: Bunny.net Core Platform API
@@ -98,11 +102,6 @@ apis:
   slug: regions
 - baseURL: https://api.bunny.net
   baseurl_source: declared
-  description: The Billing API from Bunny.net — 3 operation(s) for billing.
-  name: Bunny.net Billing API
-  slug: bunny-net-billing-api
-- baseURL: https://api.bunny.net
-  baseurl_source: declared
   description: The Countries API from Bunny.net — 1 operation(s) for countries.
   name: Bunny.net Countries API
   slug: bunny-net-countries-api
@@ -118,29 +117,19 @@ apis:
   slug: bunny-net-purge-api
 - baseURL: https://api.bunny.net
   baseurl_source: declared
-  description: The Regions API from Bunny.net — 1 operation(s) for regions.
-  name: Bunny.net Regions API
-  slug: bunny-net-regions-api
-- baseURL: https://api.bunny.net
-  baseurl_source: declared
   description: The Statistics API from Bunny.net — 3 operation(s) for statistics.
   name: Bunny.net Statistics API
   slug: bunny-net-statistics-api
 - baseURL: https://api.bunny.net
   baseurl_source: declared
-  description: The StorageZones API from Bunny.net — 4 operation(s) for storagezones.
-  name: Bunny.net StorageZones API
-  slug: bunny-net-storagezones-api
-- baseURL: https://api.bunny.net
-  baseurl_source: declared
-  description: The Stream API from Bunny.net — 2 operation(s) for stream.
-  name: Bunny.net Stream API
-  slug: bunny-net-stream-api
-- baseURL: https://api.bunny.net
-  baseurl_source: declared
   description: The API Keys API from Bunny.net — 1 operation(s) for api keys.
   name: Bunny.net API Keys API
   slug: bunny-net-api-keys-api
+- baseURL: https://api.bunny.net
+  baseurl_source: declared
+  description: The DNS Zones API from Bunny.net — 6 operation(s) for dns zones.
+  name: Bunny.net DNS Zones API
+  slug: bunny-net-dns-zones-api
 - baseURL: https://api.bunny.net
   baseurl_source: declared
   description: The DNS Zone API from Bunny.net — 12 operation(s) for dns zone.
@@ -153,6 +142,7 @@ apis:
   slug: bunny-net-pull-zone-api
 - baseURL: https://api.bunny.net
   baseurl_source: declared
+  conformant_ops: 1
   description: The Region API from Bunny.net — 1 operation(s) for region.
   name: Bunny.net Region API
   slug: bunny-net-region-api
@@ -176,12 +166,7 @@ apis:
   description: The User API from Bunny.net — 2 operation(s) for user.
   name: Bunny.net User API
   slug: bunny-net-user-api
-- baseURL: https://api.bunny.net
-  baseurl_source: declared
-  description: The DNS Zones API from Bunny.net — 6 operation(s) for dns zones.
-  name: Bunny.net DNS Zones API
-  slug: bunny-net-dns-zones-api
-artifact_total: 53
+artifact_total: 49
 asyncapis:
 - description: AsyncAPI definition of the Bunny Stream webhook surface. Bunny Stream sends a signed HTTP POST callback to the `WebhookUrl` configured on a Video Library whenever the state of a video changes (upload,
   name: Bunny.net Stream Webhooks
@@ -298,7 +283,7 @@ description: 'Bunny.net is a content-delivery and edge platform offering a globa
 finops:
 - has_sources: false
   method: generated
-  name: Bunny Net Finops
+  name: Bunny.net Finops
   primary_unit: ''
   service_category: API
   slug: bunny-net-finops
@@ -309,7 +294,7 @@ modified: '2026-05-30'
 name: Bunny.net
 nav: Providers
 network: true
-overview: 'Bunny.net publishes 33 API contracts indexed on the [APIs.io](https://apis.io/) network, including Stream Webhooks, Billing API, Countries API, and 30 more. Tagged areas include CDN, Edge, Video, Storage, and DNS.
+overview: 'Bunny.net publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Stream Webhooks, Countries API, PullZones API, and 26 more. Tagged areas include CDN, Edge, Video, Storage, and DNS.
 
 
   The Bunny.net catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -317,16 +302,16 @@ overview: 'Bunny.net publishes 33 API contracts indexed on the [APIs.io](https:/
 
   Bunny.net''s developer surface includes authentication, documentation, GitHub presence, status page, pricing, engineering blog, and 10 more developer resources.'
 plans:
-- name: Bunny Net Plans Pricing
+- name: Bunny.net Plans Pricing
   plan_count: 9
   slug: bunny-net-plans-pricing
-- name: Bunny Net Price Estimates
+- name: Bunny.net Price Estimates
   plan_count: 0
   slug: bunny-net-price-estimates
-random_paper: 16
+random_paper: 18
 rate_limits:
 - limit_count: 2
-  name: Bunny Net Rate Limits
+  name: Bunny.net Rate Limits
   slug: bunny-net-rate-limits
 rules:
 - authorship: generated
@@ -343,38 +328,61 @@ rules:
   slug: bunny-net-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 39.1
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 36.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.14
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 50.5
     catalog_earned_first_party: 12.0
     catalog_gap: 64.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 61.9
+    contract_quality: 60.6
     developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 38.2
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 28
+      total: 25
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -382,11 +390,11 @@ score:
 screenshot: https://apis.io/screenshots/bunny-net/bunny-net-2026-06-20T173805.png
 security:
 - kind: authentication
-  name: Bunny Net Authentication
+  name: Bunny.net Authentication
   slug: bunny-net-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bunny Net Domain Security
+  name: Bunny.net Domain Security
   slug: bunny-net-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bunny-net

@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for the Sonrai Cloud Permissions Firewall platform — exempt, protect, quarantine, and disable cloud IAM access. Bearer-token authenticated; reference documentation is gated behind the Auth
@@ -118,6 +122,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/sonrai-security-llms.txt
+- group: other
+  href: https://artifacts.apis.io/sonrai-security/privacy/sonrai-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sonrai-security-privacy-policy.yml
 created: '2026-07-17'
 description: Sonrai Security is a cloud identity and access security company whose Cloud Permissions Firewall (CPF) enforces least-privilege access across AWS, Azure, and Google Cloud by quarantining unused IAM identities, protecting sensitive permissions, and disabling unused services and regions without disrupting developers. The platform also ships WALLy, an AI-driven Cloud PAM agent that grants just-in-time privileged access through Slack and Teams, and offers agentic AI security consulting. Sonrai exposes a GraphQL API for the platform (endpoint https://app.sonraisecurity.com/graphql), documented in its CPF developer docs; platform and API access authenticate through an Auth0-backed OpenID Connect identity provider at login.sonraisecurity.com. Sonrai Security is backed by Menlo Ventures.
 image: https://sonraisecurity.com/wp-content/uploads/sonrai-logo-sharing.png
@@ -129,13 +138,24 @@ network: true
 overview: 'Sonrai Security is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cloud Security, Identity and Access Management, and CIEM.
 
 
-  Sonrai Security''s developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 11 more developer resources.'
-random_paper: 1
+  Sonrai Security''s developer surface includes documentation, pricing, signup flow, engineering blog, support, authentication, and 12 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 18.3
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 17.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.24
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -143,13 +163,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 4.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 34.5
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.3
+    operational_transparency: 4.8
+  previous_composite: 17.2
   provenance:
     conformance: first-party
   regulatory:
@@ -157,9 +177,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

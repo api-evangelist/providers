@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 38.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 2
@@ -51,7 +55,7 @@ agentic_access:
   operation_count: 122
   slug: microsoft-azure-cdn-agentic-access
   summary_line: 122 operations · 78 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -92,7 +96,7 @@ apis:
   - id: Profiles_CdnMigrateToAfd
     intent: Prepare a CDN profile's migration to Front Door
     question: How do I migrate a CDN profile to Azure Front Door Standard or Premium?
-  phrasing_ops: 28
+  phrasing_ops: 24
   slug: microsoft-azure-cdn-profiles-api
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -422,6 +426,84 @@ apis:
   slug: microsoft-azure-cdn-subscriptions-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
+  description: The EdgeActionExecutionFilters API from Microsoft Azure Cdn — 2 operation(s) for edgeactionexecutionfilters.
+  name: Microsoft Azure Cdn Edge Action Execution Filters API
+  phrasing_intents:
+  - id: EdgeActionExecutionFilters_ListByEdgeAction
+    intent: List execution filters on an edge action
+    question: Which execution filters are attached to a given edge action?
+  - id: EdgeActionExecutionFilters_Get
+    intent: Get an edge action execution filter
+    question: How do I read one execution filter on an edge action?
+  - id: EdgeActionExecutionFilters_Create
+    intent: Create an edge action execution filter
+    question: How do I add a new execution filter to an edge action?
+  - id: EdgeActionExecutionFilters_Update
+    intent: Update an edge action execution filter
+    question: Can I change the tags on an existing execution filter?
+  - id: EdgeActionExecutionFilters_Delete
+    intent: Delete an edge action execution filter
+    question: How do I remove an execution filter from an edge action?
+  phrasing_ops: 5
+  slug: microsoft-azure-cdn-edgeactionexecutionfilters-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The EdgeActions API from Microsoft Azure Cdn — 3 operation(s) for edgeactions.
+  name: Microsoft Azure Cdn Edge Actions API
+  phrasing_intents:
+  - id: EdgeActions_ListBySubscription
+    intent: List CDN edge actions in a subscription
+    question: Which CDN edge actions exist across my whole subscription?
+  - id: EdgeActions_ListByResourceGroup
+    intent: List CDN edge actions in a resource group
+    question: What edge actions are deployed in one resource group?
+  - id: EdgeActions_Get
+    intent: Get a CDN edge action
+    question: How do I look up one CDN edge action by name?
+  - id: EdgeActions_Create
+    intent: Create a CDN edge action
+    question: How do I deploy a new edge action to cache requests at the CDN edge?
+  - id: EdgeActions_Update
+    intent: Update tags on a CDN edge action
+    question: How do I change the tags on an existing edge action?
+  - id: EdgeActions_Delete
+    intent: Delete a CDN edge action
+    question: How do I remove an edge action from my CDN?
+  phrasing_ops: 6
+  slug: microsoft-azure-cdn-edgeactions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The EdgeActionVersions API from Microsoft Azure Cdn — 5 operation(s) for edgeactionversions.
+  name: Microsoft Azure Cdn Edge Action Versions API
+  phrasing_intents:
+  - id: EdgeActionVersions_ListByEdgeAction
+    intent: List versions of an edge action
+    question: Which versions exist for a given edge action?
+  - id: EdgeActionVersions_Get
+    intent: Get one edge action version
+    question: What are the properties of a specific version of an edge action?
+  - id: EdgeActionVersions_Create
+    intent: Create an edge action version
+    question: How do I create a new version of an edge action?
+  - id: EdgeActionVersions_Update
+    intent: Update tags on an edge action version
+    question: Can I change the tags on an existing edge action version?
+  - id: EdgeActionVersions_Delete
+    intent: Delete an edge action version
+    question: Can I delete an old version of an edge action?
+  - id: EdgeActionVersions_DeployVersionCode
+    intent: Deploy version code to an edge action version
+    question: How do I deploy the version code into an edge action version?
+  - id: EdgeActionVersions_GetVersionCode
+    intent: Get the version code of an edge action version
+    question: What version code is deployed on an edge action version?
+  - id: EdgeActionVersions_SwapDefault
+    intent: Swap the default version of an edge action
+    question: Can I make a different version the default for an edge action?
+  phrasing_ops: 8
+  slug: microsoft-azure-cdn-edgeactionversions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
   description: The Custom Domains API from Microsoft Azure Cdn — 4 operation(s) for custom domains.
   name: Microsoft Azure Cdn Custom Domains API
   phrasing_intents:
@@ -467,7 +549,7 @@ apis:
     question: What happens to WAF protection when I delete a security policy?
   phrasing_ops: 5
   slug: microsoft-azure-cdn-security-policies-api
-artifact_total: 95
+artifact_total: 108
 collections:
 - collection_type: open
   name: Azure CDN REST Operations API
@@ -722,16 +804,41 @@ common:
   title: ''
   type: Support
   url: https://azure.microsoft.com/en-us/support/options/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-cdn/terms/microsoft-azure-cdn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-cdn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cdn/compliance/microsoft-azure-cdn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-azure-cdn-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-cdn/eligibility/microsoft-azure-cdn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-azure-cdn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-azure-cdn/ai-preferences/microsoft-azure-cdn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-azure-cdn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-cdn/data-license/microsoft-azure-cdn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-cdn-data-license.yml
 created: '2026-03-13'
 description: 'Azure Content Delivery Network (CDN) caches static web content at strategically placed edge locations to deliver it to users with maximum throughput and minimum latency. The product is operated through the Microsoft.Cdn Azure Resource Manager resource provider, a 115-operation REST contract on management.azure.com that manages CDN profiles, delivery endpoints, origins, origin groups, custom domains and web application firewall policies, and that also serves the Azure Front Door Standard and Premium resource family. Authentication is Microsoft Entra ID OAuth 2.0 with authorization decided by Azure RBAC. Azure CDN Standard from Microsoft (classic) is on a published retirement path: it stopped accepting new instances in 2025 and retires on 30 September 2027, with Microsoft directing customers to Azure Front Door and shipping a validate/migrate/commit API path for the move.'
 finops:
 - has_sources: true
   method: derived
   name: Microsoft Azure Cdn Finops
-  primary_unit: ''
+  primary_unit: gb_transferred
   service_category: ''
   slug: microsoft-azure-cdn-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-azure-cdn.png
 json_schemas:
 - name: AfdPurgeParameters
@@ -806,6 +913,33 @@ json_schemas:
 - name: CustomDomain
   property_count: 1
   slug: microsoft-azure-cdn-custom-domain
+- name: EdgeActionExecutionFilterListResult
+  property_count: 2
+  slug: microsoft-azure-cdn-edge-action-execution-filter-list-result
+- name: EdgeActionExecutionFilter
+  property_count: 3
+  slug: microsoft-azure-cdn-edge-action-execution-filter
+- name: EdgeActionExecutionFilterUpdate
+  property_count: 2
+  slug: microsoft-azure-cdn-edge-action-execution-filter-update
+- name: EdgeActionListResult
+  property_count: 2
+  slug: microsoft-azure-cdn-edge-action-list-result
+- name: EdgeAction
+  property_count: 4
+  slug: microsoft-azure-cdn-edge-action
+- name: EdgeActionUpdate
+  property_count: 3
+  slug: microsoft-azure-cdn-edge-action-update
+- name: EdgeActionVersionListResult
+  property_count: 2
+  slug: microsoft-azure-cdn-edge-action-version-list-result
+- name: EdgeActionVersion
+  property_count: 3
+  slug: microsoft-azure-cdn-edge-action-version
+- name: EdgeActionVersionUpdate
+  property_count: 2
+  slug: microsoft-azure-cdn-edge-action-version-update
 - name: EdgenodeResult
   property_count: 2
   slug: microsoft-azure-cdn-edgenode-result
@@ -908,6 +1042,9 @@ json_schemas:
 - name: ValidateSecretInput
   property_count: 3
   slug: microsoft-azure-cdn-validate-secret-input
+- name: VersionCode
+  property_count: 2
+  slug: microsoft-azure-cdn-version-code
 jsonld:
 - class_count: 120
   name: Microsoft Azure Cdn Context
@@ -922,34 +1059,34 @@ modified: '2026-09-17'
 name: Microsoft Azure Cdn
 nav: Providers
 network: true
-overview: 'Microsoft Azure Cdn publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including microsoft-azure-cdn Operations API, microsoft-azure-cdn Profiles API, AFD Domains API, and 15 more. Tagged areas include CDN, Edge, Caching, Cloud Infrastructure, and Networking.
+overview: 'Microsoft Azure Cdn publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including microsoft-azure-cdn Operations API, microsoft-azure-cdn Profiles API, AFD Domains API, and 18 more. Tagged areas include CDN, Edge, Caching, Cloud Infrastructure, and Networking.
 
 
   The Microsoft Azure Cdn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Azure Cdn''s developer surface includes authentication, developer portal, pricing, support, engineering blog, documentation, API reference, and 45 more developer resources.'
+  Microsoft Azure Cdn''s developer surface includes authentication, developer portal, pricing, support, engineering blog, documentation, API reference, and 50 more developer resources.'
 plans:
 - name: Microsoft Azure Cdn Plans Pricing
   plan_count: 3
   slug: microsoft-azure-cdn-plans-pricing
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 6
   name: Microsoft Azure Cdn Rate Limits
   slug: microsoft-azure-cdn-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 98
+  effective_rule_count: 102
   extends:
   - spectral:oas
   name: Microsoft Azure Cdn API Rules
-  rule_count: 57
+  rule_count: 61
   severity_counts:
-    error: 42
+    error: 45
     hint: 0
-    info: 6
-    warn: 9
+    info: 5
+    warn: 11
   slug: microsoft-azure-cdn-rules
 scopes:
 - name: Microsoft Azure Cdn Scopes
@@ -958,23 +1095,40 @@ scopes:
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 76.9
+  composite: 79.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 73.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.73
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 86.8
+    artifact_dirs: 45
+    catalog_earned: 92.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.0
+  delta: 1.2
   facets:
-    access_clarity: 92.1
+    access_clarity: 95.7
     contract_governance: 35.6
-    contract_quality: 59.8
+    contract_quality: 65.1
     developer_ergonomics: 73.2
-    discoverability: 76.7
-    operational_transparency: 84.2
-  previous_composite: 72.9
+    discoverability: 91.7
+    operational_transparency: 78.6
+  previous_composite: 78.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -982,7 +1136,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 46
     mcp: first-party
     skills: derived
   regulatory:
@@ -991,8 +1145,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

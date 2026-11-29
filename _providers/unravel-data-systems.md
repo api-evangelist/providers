@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the Unravel data observability platform. Query and collect data from your monitored clusters and workspaces over HTTP/HTTPS with JSON requests and responses. Endpoint groups cover applica
@@ -166,6 +170,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/unravel-data-systems-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/unravel-data-systems/terms/unravel-data-systems-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unravel-data-systems-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unravel-data-systems/privacy/unravel-data-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unravel-data-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unravel-data-systems/compliance/unravel-data-systems-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unravel-data-systems-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unravel-data-systems/eligibility/unravel-data-systems-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unravel-data-systems-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unravel-data-systems/data-license/unravel-data-systems-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unravel-data-systems-data-license.yml
 created: '2026-07-17'
 description: Unravel Data Systems is an AI-powered data observability and FinOps platform that helps data teams optimize performance, cost, and reliability across modern data stacks including Databricks, Snowflake, BigQuery, Amazon EMR, and Cloudera. The self-hosted and SaaS platform exposes a REST API (JSON over HTTP, session-token authentication via /signIn, RBAC-scoped) for querying application performance, cluster operations, chargeback, anomaly detection, and pipeline data collected by its observability engine.
 finops:
@@ -188,17 +217,28 @@ overview: 'Unravel Data Systems is listed with 1 API on the [APIs.io](https://ap
   The Unravel Data Systems catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Unravel Data Systems'' developer surface includes YouTube channel, documentation, engineering blog, support, pricing, authentication, changelog, and 19 more developer resources.'
+  Unravel Data Systems'' developer surface includes YouTube channel, documentation, engineering blog, support, pricing, authentication, changelog, and 24 more developer resources.'
 plans:
 - name: Unravel Data Systems Plans
   plan_count: 0
   slug: unravel-data-systems-plans
-random_paper: 17
+random_paper: 3
 score:
   band: developing
-  composite: 44.2
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 44.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.7
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -206,13 +246,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 44.2
+    operational_transparency: 26.2
+  previous_composite: 45.7
   provenance:
     conformance: first-party
   regulatory:
@@ -220,9 +260,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

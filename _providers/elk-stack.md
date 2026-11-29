@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1104
-  human_in_the_loop: 57
-  name: Elk Stack Agentic Access
-  operation_count: 1923
+- acting_count: 1095
+  human_in_the_loop: 54
+  name: Elastic Stack Agentic Access
+  operation_count: 1929
   slug: elk-stack-agentic-access
-  summary_line: 1923 operations · 1104 acting · 57 human-in-the-loop
+  summary_line: 1929 operations · 1095 acting · 54 human-in-the-loop
 api_count: 11
 apis:
 - baseURL: https://api.elastic-cloud.com/api/v1
@@ -3556,12 +3560,42 @@ common:
   title: ''
   type: FinOps
   url: finops/elk-stack-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/elk-stack/terms/elk-stack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elk-stack-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elk-stack/privacy/elk-stack-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elk-stack-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elk-stack/compliance/elk-stack-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elk-stack-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elk-stack/eligibility/elk-stack-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elk-stack-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elk-stack/ai-preferences/elk-stack-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elk-stack-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elk-stack/data-license/elk-stack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elk-stack-data-license.yml
 created: '2024-01-01'
 description: 'The Elastic Stack (formerly known as the ELK Stack) is the collection of open-source products from Elastic — Elasticsearch, Logstash, Kibana, and Beats/Elastic Agent — designed for taking data from any source, in any format, and searching, analyzing, and visualizing it in real time. It is widely used for log management, observability, security analytics (SIEM), and increasingly as a vector database and retrieval layer for RAG and agentic AI applications. Elastic publishes machine-readable OpenAPI descriptions for all three of its programmable surfaces: the Elasticsearch REST API, the Kibana APIs, and the Elastic Cloud control-plane API. The stack is deployment-hosted — self-managed, Elastic Cloud Hosted, or Elastic Cloud Serverless — so the Elasticsearch and Kibana base URLs are always specific to the customer''s own cluster or project.'
 finops:
 - has_sources: true
   method: derived
-  name: Elk Stack Finops
+  name: Elastic Stack Finops
   primary_unit: subscription
   service_category: ''
   slug: elk-stack-finops
@@ -3576,21 +3610,21 @@ modified: '2026-08-27'
 name: Elastic Stack
 nav: Providers
 network: true
-overview: 'Elastic Stack publishes 133 API contracts indexed on the [APIs.io](https://apis.io/) network, including Elastic Cloud API, (ELK Stack) Accounts API, (ELK Stack) Actions API, and 130 more. Tagged areas include Analytics, Logging, Monitoring, Observability, and Search.
+overview: 'Elastic Stack publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 133 APIs, including Elastic Cloud API, (ELK Stack) Accounts API, (ELK Stack) Actions API, and 130 more. Tagged areas include Analytics, Logging, Monitoring, Observability, and Search.
 
 
   The Elastic Stack catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Elastic Stack''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
+  Elastic Stack''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 48 more developer resources.'
 plans:
-- name: Elk Stack Plans Pricing
+- name: Elastic Stack Plans Pricing
   plan_count: 4
   slug: elk-stack-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Elk Stack Rate Limits
+  name: Elastic Stack Rate Limits
   slug: elk-stack-rate-limits
 rules:
 - authorship: generated
@@ -3608,8 +3642,25 @@ rules:
 score:
   band: exemplar
   composite: 80.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 68.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 80.2
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -3619,10 +3670,10 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 56.6
+    contract_quality: 57.0
     developer_ergonomics: 80.4
-    discoverability: 80.0
-    operational_transparency: 60.5
+    discoverability: 83.3
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -3645,8 +3696,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3654,19 +3705,19 @@ score:
 screenshot: https://apis.io/screenshots/elk-stack/elk-stack-2026-06-20T180610.png
 security:
 - kind: authentication
-  name: Elk Stack Authentication
+  name: Elastic Stack Authentication
   slug: elk-stack-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Elk Stack Domain Security
+  name: Elastic Stack Domain Security
   slug: elk-stack-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Elk Stack Vulnerability Disclosure
+  name: Elastic Stack Vulnerability Disclosure
   slug: elk-stack-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Elk Stack Trust Center
+  name: Elastic Stack Trust Center
   slug: elk-stack-trust-center
   summary_line: FedRAMP High, FedRAMP Moderate, PCI DSS (Level 1 Service Provider), CSA STAR, ISO/IEC 27001, ISO/IEC 27017, ISO/IEC 27018, SOC 2, SOC 3, TISAX, HIPAA, Cyber Essentials Plus, IRAP Assessed — Protected B, GDPR
 skill_count: 4

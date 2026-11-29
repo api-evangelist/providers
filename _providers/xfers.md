@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,24 +37,26 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
+  conformant_ops: 0
   description: API to manage Bank Account
   name: Xfers Bank Account API
   slug: xfers-bank-account-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for Charges
   name: Xfers Charge API
   slug: xfers-charge-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Convenience Store Transfers API from Xfers — 1 operation(s) for convenience store transfers.
   name: Xfers Convenience Store Transfers API
   slug: xfers-convenience-store-transfers-api
@@ -60,83 +65,83 @@ apis:
   description: The cutting_edge API from Xfers — 2 operation(s) for cutting_edge.
   name: Xfers Cutting Edge API
   slug: xfers-cutting-edge-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Direct Bank Transfer Payments API from Xfers — 1 operation(s) for direct bank transfer payments.
   name: Xfers Direct Bank Transfer Payments API
   slug: xfers-direct-bank-transfer-payments-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for Disbursement
   name: Xfers Disbursements API
   slug: xfers-disbursements-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Fixed Virtual Account Bank Transfers API from Xfers — 2 operation(s) for fixed virtual account bank transfers.
   name: Xfers Fixed Virtual Account Bank Transfers API
   slug: xfers-fixed-virtual-account-bank-transfers-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: '**For user case 1:** When a user is performing a top-up via [GET /transfer_info](http://docs.xfers.io/#get-transfer-info), they might forget to enter their contact number which is needed for our syste'
   name: Xfers Intents API
   slug: xfers-intents-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: Loans Management
   name: Xfers Loans API
   slug: xfers-loans-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Modify Payments API from Xfers — 1 operation(s) for modify payments.
   name: Xfers Modify Payments API
   slug: xfers-modify-payments-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Payment Queries API from Xfers — 1 operation(s) for payment queries.
   name: Xfers Payment Queries API
   slug: xfers-payment-queries-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Payment Queries (Hide first) API from Xfers — 1 operation(s) for payment queries (hide first).
   name: Xfers Payment Queries (Hide first) API
   slug: xfers-payment-queries-hide-first-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for Payout
   name: Xfers Payout API
   slug: xfers-payout-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: Register and verify new users.
   name: Xfers Registration API
   slug: xfers-registration-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for Repayment
   name: Xfers Repayments API
   slug: xfers-repayments-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for testing purposes
   name: Xfers Testing API
   slug: xfers-testing-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: The Unique Amount Bank Transfers API from Xfers — 1 operation(s) for unique amount bank transfers.
   name: Xfers Unique Amount Bank Transfers API
   slug: xfers-unique-amount-bank-transfers-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: Manage User and Accounts
   name: Xfers User Account API
   slug: xfers-user-account-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for Withdrawal
   name: Xfers Withdraw API
   slug: xfers-withdraw-api
-- baseURL: https://www.xfers.io/api
-  baseurl_source: declared
+- baseURL: https://id.xfers.com/api
+  baseurl_source: contract
   description: API for e-signature
   name: Xfers E Signature API
   slug: xfers-esignature-api
@@ -263,14 +268,14 @@ modified: '2026-07-21'
 name: Xfers
 nav: Providers
 network: true
-overview: 'Xfers publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Account API, Charge API, Convenience Store Transfers API, and 17 more. Tagged areas include Payments, Fintech, Bank Transfers, Digital Wallet, and Lending.
+overview: 'Xfers publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Bank Account API, Charge API, Convenience Store Transfers API, and 17 more. Tagged areas include Payments, Fintech, Bank Transfers, Digital Wallet, and Lending.
 
 
   The Xfers catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Xfers'' developer surface includes authentication, documentation, API reference, support, and 8 more developer resources.'
-random_paper: 0
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -286,9 +291,26 @@ rules:
   slug: xfers-rules
 score:
   band: thin
-  composite: 30.3
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 19.5
+      score: 8.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 30.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.82
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 17
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -298,10 +320,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 50.6
+    contract_quality: 55.4
     developer_ergonomics: 26.2
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -310,7 +332,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 30.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.8
   provenance:
     contracts:
       callable: 100.0
@@ -323,9 +351,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

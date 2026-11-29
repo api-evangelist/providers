@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API and Python SDK for tick-level synthetic market data — L1 quotes, L2 order book depth, trades, and individual order events at millisecond resolution, returned as Polars DataFrames. Free tier a
@@ -119,6 +123,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/simudyne-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/simudyne/terms/simudyne-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simudyne-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simudyne/privacy/simudyne-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simudyne-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simudyne/eligibility/simudyne-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simudyne-eligibility.yml
 created: '2026-07-17'
 description: Simudyne is a London-based enterprise simulation software company that builds AI-powered, agent-based (multi-agent) simulation technology for financial services and other industries. Its platform spans Simudyne Horizon (automated model discovery, calibration, and validation), Simudyne Pulse (multi-agent market simulation), and Simudyne Nexus (reasoning environments for training and optimization). Its developer-facing product, Pulse, is a synthetic market data platform exposing a REST API and a Python SDK that deliver tick-level L1/L2 synthetic order book data, order events, and trades at millisecond resolution for backtesting, algo development, market-impact studies, pre-trade TCA, and ML/reinforcement-learning training. Simudyne also maintains classic Java/Scala agent-based modeling SDK starter projects and runs on Google Cloud, AWS, Oracle, Red Hat, and NVIDIA infrastructure.
 image: https://simudyne.com/
@@ -130,13 +149,24 @@ network: true
 overview: 'Simudyne is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Simulation, Agent-Based Modeling, Synthetic Data, and Market Data.
 
 
-  Simudyne''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, authentication, and 11 more developer resources.'
-random_paper: 14
+  Simudyne''s developer surface includes documentation, getting-started guide, signup flow, support, engineering blog, authentication, and 14 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 25.4
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.28
+      facet: regulatory
+      mean: 20.6
+      score: 12.1
+      weight: 0.15
+    base: 27.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.75
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -144,12 +174,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -158,15 +188,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 25.4
+  previous_composite: 25.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

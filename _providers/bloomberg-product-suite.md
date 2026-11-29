@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 14.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The core API providing programmatic access to the Bloomberg data ecosystem including real-time prices, reference data, news, analytics, and Terminal functions.
@@ -49,8 +53,52 @@ apis:
 - description: Remote access service extending Bloomberg Terminal capabilities to any internet-connected device, enabling mobile and remote access to Bloomberg data, analytics, and messaging.
   name: Bloomberg Anywhere
   slug: bloomberg-anywhere
-artifact_total: 17
+artifact_total: 18
 common:
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.bloomberg.com/responsible-disclosure
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-product-suite/well-known/bloomberg-product-suite-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-product-suite-security.txt
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-product-suite/well-known/bloomberg-product-suite-bloomberg-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-product-suite-bloomberg-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-product-suite/well-known/bloomberg-product-suite-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-product-suite-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-product-suite/hosts/bloomberg-product-suite-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-product-suite-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-product-suite/vendors/bloomberg-product-suite-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-product-suite-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-product-suite/packages/bloomberg-product-suite-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/bloomberg-product-suite-packages.yml
+- group: build
+  href: https://artifacts.apis.io/bloomberg-product-suite/packages/bloomberg-product-suite-packages.yml
+  title: ''
+  type: Packages
+  url: packages/bloomberg-product-suite-packages.yml
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-product-suite/security/bloomberg-product-suite-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/bloomberg-product-suite-vulnerability-disclosure.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-product-suite/plans/bloomberg-product-suite-plans-pricing.yml
   title: ''
@@ -103,6 +151,38 @@ common:
   title: ''
   type: Support
   url: https://www.bloomberg.com/professional/support/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-product-suite/terms/bloomberg-product-suite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-product-suite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-product-suite/eligibility/bloomberg-product-suite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-product-suite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-product-suite/ai-preferences/bloomberg-product-suite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-product-suite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-product-suite/data-license/bloomberg-product-suite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-product-suite-data-license.yml
+coverage:
+  checked: '2026-11-25'
+  detail: developer.bloomberg.com exposes only a Log In link (wisp/login) and api.bloomberg.com/mcp answers 401; the only public material is the BLPAPI SDK reference on bloomberg.github.io with no OpenAPI.
+  evidence:
+  - status: 200
+    url: https://developer.bloomberg.com/
+  - status: 401
+    url: https://api.bloomberg.com/mcp
+  - status: 200
+    url: https://bloomberg.github.io/blpapi-docs/
+  reason: partner-login
+  state: gated
 created: '2024-01-01'
 description: Bloomberg's Product Suite encompasses the complete portfolio of Bloomberg professional products including the Bloomberg Terminal, data products, analytics solutions, trading platforms, media, and technology infrastructure. The suite serves financial professionals across asset management, banking, insurance, government, and corporate sectors with integrated data, analytics, and workflow tools.
 features:
@@ -135,43 +215,55 @@ network: true
 overview: 'Bloomberg Product Suite is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Product Suite, Terminal, Data, Analytics, and Trading.
 
 
-  Bloomberg Product Suite''s developer surface includes developer portal, documentation, support, and 9 more developer resources.'
+  Bloomberg Product Suite''s developer surface includes developer portal, documentation, support, and 22 more developer resources.'
 plans:
 - name: Bloomberg Product Suite Plans Pricing
   plan_count: 3
   slug: bloomberg-product-suite-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Bloomberg Product Suite Rate Limits
   slug: bloomberg-product-suite-rate-limits
 score:
   band: emerging
-  composite: 17.8
+  composite: 24.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.35
+      facet: regulatory
+      mean: 20.6
+      score: 29.6
+      weight: 0.15
+    base: 23.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.45
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 15
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.2
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 10.5
-  previous_composite: 17.8
+    developer_ergonomics: 31.0
+    discoverability: 73.2
+    operational_transparency: 21.4
+  previous_composite: 21.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 18.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -182,7 +274,11 @@ security:
 - kind: domain-security
   name: Bloomberg Product Suite Domain Security
   slug: bloomberg-product-suite-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: Bloomberg Product Suite Vulnerability Disclosure
+  slug: bloomberg-product-suite-vulnerability-disclosure
+  summary_line: security.txt · contact published
 slug: bloomberg-product-suite
 tags:
 - Product Suite

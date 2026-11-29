@@ -48,7 +48,7 @@ overview: 'Varada is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
 
   Varada''s developer surface includes CLI and 4 more developer resources.'
-random_paper: 23
+random_paper: 25
 security:
 - kind: domain-security
   name: Varada Domain Security

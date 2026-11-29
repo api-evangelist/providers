@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
-  name: Clearstreet8E71 Agentic Access
+  name: Clearstreet8e71 Agentic Access
   operation_count: 72
   slug: clearstreet8e71-agentic-access
   summary_line: 72 operations · 26 acting
@@ -54,6 +58,7 @@ apis:
   slug: clearstreet8e71-accounts-api
 - baseURL: https://api.clearstreet.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints for API service metadata.
   name: Clearstreet8e71 API version API
   slug: clearstreet8e71-api-version-api
@@ -102,8 +107,13 @@ apis:
   description: Create and manage watchlists.
   name: Clearstreet8e71 Watchlist API
   slug: clearstreet8e71-watchlist-api
-artifact_total: 25
+artifact_total: 46
 common:
+- group: other
+  href: https://artifacts.apis.io/clearstreet8e71/capabilities/clearstreet8e71-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clearstreet8e71-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/clearstreet8e71/agentic-access/clearstreet8e71-agentic-access.yml
   title: ''
@@ -240,18 +250,81 @@ json_schemas:
 - name: AccountWithPersonalDetails
   property_count: 4
   slug: clearstreet8e71-account-with-personal-details
+- name: BaseResponse
+  property_count: 2
+  slug: clearstreet8e71-base-response
+- name: Catalog
+  property_count: 9
+  slug: clearstreet8e71-catalog
+- name: ClockDetail
+  property_count: 1
+  slug: clearstreet8e71-clock-detail
+- name: CompanyDetail
+  property_count: 9
+  slug: clearstreet8e71-company-detail
+- name: CreateEntitlementsRequest
+  property_count: 3
+  slug: clearstreet8e71-create-entitlements-request
+- name: CreateFeedbackRequest
+  property_count: 4
+  slug: clearstreet8e71-create-feedback-request
+- name: CreateIoiRequest
+  property_count: 3
+  slug: clearstreet8e71-create-ioi-request
+- name: CreateMessageRequest
+  property_count: 4
+  slug: clearstreet8e71-create-message-request
+- name: CreateScreenerRequest
+  property_count: 5
+  slug: clearstreet8e71-create-screener-request
+- name: CreateThreadRequest
+  property_count: 7
+  slug: clearstreet8e71-create-thread-request
+- name: EconomicEventList
+  property_count: 0
+  slug: clearstreet8e71-economic-event-list
 - name: InstrumentFundamentals
   property_count: 15
   slug: clearstreet8e71-instrument-fundamentals
 - name: Instrument
   property_count: 24
   slug: clearstreet8e71-instrument
+- name: MarketHoursDetailList
+  property_count: 0
+  slug: clearstreet8e71-market-hours-detail-list
+- name: Message
+  property_count: 9
+  slug: clearstreet8e71-message
+- name: OfferingDetail
+  property_count: 22
+  slug: clearstreet8e71-offering-detail
 - name: Order
   property_count: 34
   slug: clearstreet8e71-order
+- name: PatchScreenerRequest
+  property_count: 5
+  slug: clearstreet8e71-patch-screener-request
 - name: PositionInstruction
   property_count: 14
   slug: clearstreet8e71-position-instruction
+- name: Response
+  property_count: 7
+  slug: clearstreet8e71-response
+- name: ScreenerEntry
+  property_count: 8
+  slug: clearstreet8e71-screener-entry
+- name: ScreenerSearchRequest
+  property_count: 6
+  slug: clearstreet8e71-screener-search-request
+- name: SpvDetail
+  property_count: 23
+  slug: clearstreet8e71-spv-detail
+- name: UpdateIoiRequest
+  property_count: 2
+  slug: clearstreet8e71-update-ioi-request
+- name: Version
+  property_count: 1
+  slug: clearstreet8e71-version
 jsonld:
 - class_count: 120
   name: Clearstreet8E71 Context
@@ -262,14 +335,14 @@ modified: '2026-10-08'
 name: Clearstreet8e71
 nav: Providers
 network: true
-overview: 'Clearstreet8e71 publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API version API, Calendar API, and 8 more. Tagged areas include Company, Fintech, Brokerage, and Institutional.
+overview: 'Clearstreet8e71 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Accounts API, API version API, Calendar API, and 8 more. Tagged areas include Company, Fintech, Brokerage, and Institutional.
 
 
   The Clearstreet8e71 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Clearstreet8e71''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 21 more developer resources.'
-random_paper: 3
+  Clearstreet8e71''s developer surface includes CLI, changelog, authentication, documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -285,23 +358,40 @@ rules:
   slug: clearstreet8e71-rules
 score:
   band: developing
-  composite: 42.4
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 49.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.4
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 70.1
-    developer_ergonomics: 43.5
-    discoverability: 58.0
-    operational_transparency: 21.1
-  previous_composite: 50.0
+    contract_quality: 78.3
+    developer_ergonomics: 61.3
+    discoverability: 58.9
+    operational_transparency: 28.6
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,21 +407,21 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/clearstreet8e71/clearstreet8e71-2026-11-03T124354.png
 security:
 - kind: authentication
-  name: Clearstreet8E71 Authentication
+  name: Clearstreet8e71 Authentication
   slug: clearstreet8e71-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Clearstreet8E71 Domain Security
+  name: Clearstreet8e71 Domain Security
   slug: clearstreet8e71-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

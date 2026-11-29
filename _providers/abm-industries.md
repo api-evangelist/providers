@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 11.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ABM Connect is a data intelligence platform that unifies facility, financial, equipment, IoT, and service-delivery data into a real-time, action-focused view. It aggregates data from front-line team m
@@ -135,6 +139,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/user/ABMindustries
+- group: commercial
+  href: https://artifacts.apis.io/abm-industries/terms/abm-industries-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abm-industries-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abm-industries/privacy/abm-industries-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abm-industries-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abm-industries/eligibility/abm-industries-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abm-industries-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/abm-industries/data-license/abm-industries-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abm-industries-data-license.yml
 created: '2026-03-21'
 description: ABM Industries provides facility, engineering and infrastructure, and mobility solutions helping organizations with health and safety, resilience, productivity, and sustainability. ABM serves over 100,000 employees across industries including aerospace, aviation, commercial real estate, data centers, healthcare, and more. ABM Connect is their data intelligence platform that unifies facility, financial, equipment, IoT, and service-delivery data.
 features:
@@ -153,7 +177,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Abm Industries Finops
+  name: ABM Industries Finops
   primary_unit: ''
   service_category: Facilities Management
   slug: abm-industries-finops
@@ -182,9 +206,9 @@ overview: 'ABM Industries is listed with 1 API on the [APIs.io](https://apis.io/
   The ABM Industries catalog on APIs.io includes 1 JSON-LD context.
 
 
-  ABM Industries'' developer surface includes developer portal, engineering blog, YouTube channel, and 16 more developer resources.'
+  ABM Industries'' developer surface includes developer portal, engineering blog, YouTube channel, and 20 more developer resources.'
 plans:
-- name: Abm Industries Plans Pricing
+- name: ABM Industries Plans Pricing
   plan_count: 0
   slug: abm-industries-plans-pricing
 press:
@@ -203,21 +227,32 @@ press:
 - date: ''
   title: ABM Expands Position and Capabilities in Fast-Growing ...
   url: https://investor.abm.com/news-releases/news-release-details/abm-expands-position-and-capabilities-fast-growing-data-center
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Abm Industries Rate Limits
+  name: ABM Industries Rate Limits
   slug: abm-industries-rate-limits
 scopes:
-- name: Abm Industries Scopes
+- name: ABM Industries Scopes
   scope_count: 2
   slug: abm-industries-scopes
   summary_line: 2 scopes
 score:
   band: thin
-  composite: 28.6
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 28.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.13
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 52.5
     catalog_earned_first_party: 0.0
     catalog_gap: 62.5
@@ -225,13 +260,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 31.8
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 33.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 28.6
+  previous_composite: 30.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -240,9 +275,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -251,11 +286,11 @@ score:
 screenshot: https://apis.io/screenshots/abm-industries/abm-industries-2026-06-20T163238.png
 security:
 - kind: authentication
-  name: Abm Industries Authentication
+  name: ABM Industries Authentication
   slug: abm-industries-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Abm Industries Domain Security
+  name: ABM Industries Domain Security
   slug: abm-industries-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: abm-industries

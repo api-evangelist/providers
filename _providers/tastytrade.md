@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Tastytrade Agentic Access
+  name: tastytrade Agentic Access
   operation_count: 96
   slug: tastytrade-agentic-access
   summary_line: 96 operations · 20 acting
@@ -105,6 +109,7 @@ apis:
   slug: tastytrade-margin-requirements-api
 - baseURL: https://api.tastyworks.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations about margin-requirements-public-configurations
   name: tastytrade Margin Requirements Public Configuration API
   slug: tastytrade-margin-requirements-public-configuration-api
@@ -120,6 +125,7 @@ apis:
   slug: tastytrade-market-metrics-api
 - baseURL: https://api.tastyworks.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Operations about market-times
   name: tastytrade Market Time API
   slug: tastytrade-market-time-api
@@ -272,6 +278,11 @@ collections:
   name: Account Status accounts user-watchlists API
   slug: open-tastytrade-user-watchlists-api
 common:
+- group: other
+  href: https://artifacts.apis.io/tastytrade/capabilities/tastytrade-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tastytrade-capability-edges.yml
 - group: company
   title: ''
   type: Blog
@@ -349,6 +360,26 @@ common:
   title: ''
   type: FinOps
   url: finops/finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/tastytrade/terms/tastytrade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tastytrade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tastytrade/eligibility/tastytrade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tastytrade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tastytrade/ai-preferences/tastytrade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tastytrade-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tastytrade/data-license/tastytrade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tastytrade-data-license.yml
 created: '2026-06-13'
 description: tastytrade is an options-focused brokerage offering a public Open API that provides full read and write access to real-time account data, positions, balances, transaction history, market data, option chains, and order execution across equities, options, futures, and crypto. The API uses REST over HTTPS with JSON payloads for synchronous operations and WebSocket connections (DXLink for market data, dedicated account streamer for real-time account updates). OAuth 2.0 and session-token authentication are both supported, with a safe sandbox environment for development and testing.
 examples:
@@ -688,18 +719,18 @@ modified: '2026-10-06'
 name: tastytrade
 nav: Providers
 network: true
-overview: 'tastytrade publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Quote Tokens API, Available Dates API, and 26 more. Tagged areas include Finance, Brokerage, Trading, Options, and Futures.
+overview: 'tastytrade publishes 16 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Accounts API, API Quote Tokens API, Available Dates API, and 26 more. Tagged areas include Finance, Brokerage, Trading, Options, and Futures.
 
 
   The tastytrade catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  tastytrade''s developer surface includes engineering blog, developer portal, documentation, authentication, sandbox, FAQ, changelog, and 11 more developer resources.'
+  tastytrade''s developer surface includes engineering blog, developer portal, documentation, authentication, sandbox, FAQ, changelog, and 16 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Rate Limits
@@ -718,23 +749,40 @@ rules:
   slug: tastytrade-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 40.4
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 20.6
+      score: 19.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.85
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 27
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 23.4
     contract_governance: 23.5
-    contract_quality: 49.8
+    contract_quality: 54.2
     developer_ergonomics: 57.1
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 40.2
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     contracts:
@@ -747,9 +795,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -757,7 +805,7 @@ score:
 screenshot: https://apis.io/screenshots/tastytrade/tastytrade-2026-06-20T194927.png
 security:
 - kind: domain-security
-  name: Tastytrade Domain Security
+  name: tastytrade Domain Security
   slug: tastytrade-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tastytrade

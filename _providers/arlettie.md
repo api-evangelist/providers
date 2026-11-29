@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Live, unauthenticated Model Context Protocol endpoint on the Les échappées storefront implementing the Universal Commerce Protocol (UCP) 2026-04-08. tools/list returns 13 tools with full JSON Schema i
@@ -191,6 +195,31 @@ common:
   title: ''
   type: Packages
   url: packages/arlettie-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/arlettie/terms/arlettie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arlettie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arlettie/privacy/arlettie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arlettie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/arlettie/eligibility/arlettie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/arlettie-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/arlettie/ai-preferences/arlettie-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/arlettie-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/arlettie/data-license/arlettie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/arlettie-data-license.yml
 created: '2026-08-17'
 description: 'Arlettie is a Paris-founded (1994) operator of invitation-only luxury and contemporary fashion private sales — "ventes privées" / sample sales — running showroom events in Paris, London, Milan and New York for more than 220 brand partners, alongside its online outlet store "Les échappées". Its machine-readable surface is not a developer program: it is an agent-commerce surface on the Les échappées storefront, which runs on Shopify and therefore serves a live unauthenticated UCP/MCP endpoint, agent instructions at /agents.md and /llms.txt, RFC 8414 + RFC 9728 OAuth discovery documents, and an introspectable Storefront GraphQL API — all on hosts Arlettie controls.'
 image: https://static.arlettie.com/website/header-logo-paris.svg
@@ -206,12 +235,12 @@ network: true
 overview: 'Arlettie is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Fashion.
 
 
-  Arlettie''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
+  Arlettie''s developer surface includes documentation, engineering blog, support, signup flow, authentication, and 31 more developer resources.'
 plans:
 - name: Arlettie Plans Pricing
   plan_count: 0
   slug: arlettie-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 2
   name: Arlettie Rate Limits
@@ -223,9 +252,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.7
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 29.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -233,13 +273,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 30.7
+    operational_transparency: 31.0
+  previous_composite: 31.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -249,9 +289,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

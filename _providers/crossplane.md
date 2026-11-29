@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -266,6 +270,16 @@ common:
   title: ''
   type: CNCF
   url: https://www.cncf.io/projects/crossplane/
+- group: commercial
+  href: https://artifacts.apis.io/crossplane/terms/crossplane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crossplane-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossplane/data-license/crossplane-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crossplane-data-license.yml
 created: '2025-01-01'
 description: Crossplane is a graduated CNCF open-source Kubernetes add-on that transforms a cluster into a universal control plane for cloud infrastructure, services, and applications. Crossplane introduces custom resources including CompositeResourceDefinitions (XRDs), Compositions, Claims, Providers, ProviderConfigs, Configurations, Functions, and EnvironmentConfigs, allowing platform teams to author self-service platform APIs that compose managed resources across AWS, GCP, Azure, and other providers using Kubernetes-style declarative configuration.
 finops:
@@ -297,18 +311,18 @@ modified: '2026-05-19'
 name: Crossplane
 nav: Providers
 network: true
-overview: 'Crossplane publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including CompositeResourceDefinitions API, Compositions API, Configurations API, and 4 more. Tagged areas include Apache 2.0, CNCF, Cloud-Native, COMPOSITION, and Control Plane.
+overview: 'Crossplane publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including CompositeResourceDefinitions API, Compositions API, Configurations API, and 4 more. Tagged areas include Apache 2.0, CNCF, Cloud-Native, COMPOSITION, and Control Plane.
 
 
   The Crossplane catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Crossplane''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, and 25 more developer resources.'
+  Crossplane''s developer surface includes authentication, documentation, getting-started guide, engineering blog, changelog, and 27 more developer resources.'
 plans:
 - name: Crossplane Plans Pricing
   plan_count: 3
   slug: crossplane-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Crossplane Rate Limits
@@ -339,9 +353,31 @@ rules:
   slug: crossplane-kubernetes-api-rules
 score:
   band: developing
-  composite: 45.8
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 5.64
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.77
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
@@ -349,16 +385,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 66.7
-    developer_ergonomics: 36.9
+    contract_quality: 74.6
+    developer_ergonomics: 39.3
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 45.8
+  previous_composite: 48.8
   provenance:
     agentic_access: derived
     contracts:
@@ -372,8 +408,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

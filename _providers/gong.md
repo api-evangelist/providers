@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,28 +38,63 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.5
-  scored_at: '2026-11-06'
+  score: 54.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 33
   human_in_the_loop: 1
   name: Gong Agentic Access
-  operation_count: 57
+  operation_count: 83
   slug: gong-agentic-access
-  summary_line: 57 operations · 24 acting · 1 human-in-the-loop
+  summary_line: 83 operations · 33 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - baseURL: https://api.gong.io/v2
   baseurl_source: declared
   description: List calls, retrieve metadata, transcripts, recordings and trackers.
   name: Gong Calls API
+  phrasing_intents:
+  - id: listCalls
+    intent: List calls by date range
+    question: How do I pull all calls that happened between two dates?
+  - id: addCall
+    intent: Add a call with recording details
+    question: How do I add a call to Gong when I already have the recording?
+  - id: addCallRecording
+    intent: Upload a call's recording
+    question: How do I upload the actual audio or video file for a call I already added?
+  - id: getCall
+    intent: Get one call's details
+    question: What are the details of a single call?
+  - id: listCallsExtensive
+    intent: List calls with filters and content selector
+    question: Can I list calls filtered by user or call IDs with a content selector?
+  - id: getCallTranscripts
+    intent: Get transcripts for a date range
+    question: How do I get transcripts for calls that happened in a date range?
+  phrasing_ops: 6
   slug: gong-calls-api
 - baseURL: https://api.gong.io/v2
   baseurl_source: declared
   description: Read user, manager and team data.
   name: Gong Users API
+  phrasing_intents:
+  - id: listMultipleUsers
+    intent: List users with a filter
+    question: How do I find users matching a filter, like those with a certain role?
+  - id: listUsers
+    intent: List all company users
+    question: Who are all the users in my company's Gong instance?
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up one user's profile by their ID?
+  - id: getUserHistory
+    intent: Get a user's settings history
+    question: How do I see the change history of a user's settings?
+  phrasing_ops: 4
   slug: gong-users-api
 - description: Push CRM-style account, contact, deal and engagement data into Gong.
   name: Gong CRM Integration API
@@ -68,116 +106,408 @@ apis:
   baseurl_source: declared
   description: Access and organize library folders and shared call collections.
   name: Gong Library API
+  phrasing_intents:
+  - id: getLibraryStructure
+    intent: List public library folders
+    question: Which public folders exist in the Gong library?
+  - id: getCallsInSpecificFolder
+    intent: List calls in a library folder
+    question: What calls are stored in a particular library folder?
+  phrasing_ops: 2
   slug: gong-library-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: Operations for managing and retrieving call data
   name: Gong Calls API
+  phrasing_intents:
+  - id: listCalls
+    intent: List calls by date range
+    question: How do I pull all calls that happened between two dates?
+  - id: addCall
+    intent: Add a call with recording details
+    question: How do I add a call to Gong when I already have the recording?
+  - id: addCallRecording
+    intent: Upload a call's recording
+    question: How do I upload the actual audio or video file for a call I already added?
+  - id: getCall
+    intent: Get one call's details
+    question: What are the details of a single call?
+  - id: listCallsExtensive
+    intent: List calls with filters and content selector
+    question: Can I list calls filtered by user or call IDs with a content selector?
+  - id: getCallTranscripts
+    intent: Get transcripts for a date range
+    question: How do I get transcripts for calls that happened in a date range?
+  phrasing_ops: 6
   slug: gong-calls-api
 - baseURL: https://api.gong.io/v2
   baseurl_source: declared
   description: Operations for data privacy management and compliance
   name: Gong Data Privacy API
+  phrasing_intents:
+  - id: retrieveEmailReferences
+    intent: Find records referencing an email address
+    question: Which calls, meetings and records reference a given email address?
+  - id: retrievePhoneReferences
+    intent: Find where a phone number is referenced
+    question: Which calls, meetings and records reference a given phone number?
+  - id: deleteEmailAddressData
+    intent: Erase all data for an email address
+    question: How do I delete every record tied to an email address?
+  - id: deletePhoneNumberData
+    intent: Erase a phone number and data
+    question: How do I delete a phone number and its call transcripts from Gong?
+  - id: purgePhoneNumber
+    intent: Erase a phone number and its contacts
+    question: How do I delete a phone number and its leads and contacts from Gong?
+  - id: purgeEmailAddress
+    intent: Erase an email address and its leads and contacts
+    question: How do I delete an email address and its leads and contacts from Gong?
+  - id: findAllReferencesToPhoneNumber
+    intent: List everything referencing a phone number
+    question: What leads, contacts and calls reference a phone number?
+  - id: findAllReferencesToEmailAddress
+    intent: Find where an email address is referenced
+    question: Which calls and emails mention a specific email address?
+  phrasing_ops: 8
   slug: gong-data-privacy-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: Operations for posting digital interaction data
   name: Gong Digital Interactions API
+  phrasing_intents:
+  - id: addDigitalInteraction
+    intent: Record a digital interaction event
+    question: How do I log a page view or link click from my CRM into Gong?
+  phrasing_ops: 1
   slug: gong-digital-interactions-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: Operations for browsing and retrieving library content
   name: Gong Library API
+  phrasing_intents:
+  - id: getLibraryStructure
+    intent: List public library folders
+    question: Which public folders exist in the Gong library?
+  - id: getCallsInSpecificFolder
+    intent: List calls in a library folder
+    question: What calls are stored in a particular library folder?
+  phrasing_ops: 2
   slug: gong-library-api
 - baseURL: https://api.gong.io/v2
   baseurl_source: declared
   description: Operations for managing permission profiles
   name: Gong Permission Profiles API
+  phrasing_intents:
+  - id: listPermissionProfiles
+    intent: List permission profiles in a workspace
+    question: What permission profiles are defined in my workspace?
+  - id: createPermissionProfile
+    intent: Create a permission profile
+    question: How do I create a new permission profile with its own set of capabilities?
+  - id: getPermissionProfile
+    intent: Get a permission profile
+    question: What capabilities and access levels does a given permission profile grant?
+  - id: updatePermissionProfile
+    intent: Update a permission profile
+    question: Can I change the permissions on an existing permission profile?
+  - id: listUsersByPermissionProfile
+    intent: List users assigned to a permission profile
+    question: Which users have a particular permission profile assigned?
+  phrasing_ops: 5
   slug: gong-permission-profiles-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: Operations for managing and retrieving user data
   name: Gong Users API
+  phrasing_intents:
+  - id: listMultipleUsers
+    intent: List users with a filter
+    question: How do I find users matching a filter, like those with a certain role?
+  - id: listUsers
+    intent: List all company users
+    question: Who are all the users in my company's Gong instance?
+  - id: getUser
+    intent: Get a user by ID
+    question: How do I look up one user's profile by their ID?
+  - id: getUserHistory
+    intent: Get a user's settings history
+    question: How do I see the change history of a user's settings?
+  phrasing_ops: 4
   slug: gong-users-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Accounts Enrich” API endpoints allow you to enrich your account records with Gong's data.</h3> <p>Enrichment is asynchronous and works in two steps:</p> <ol> <li> Submit up to 10 accounts,
   name: Gong Accounts Enrich API
+  phrasing_intents:
+  - id: accountsEnrich
+    intent: Enrich company accounts with data
+    question: How do I enrich company accounts with firmographics and LinkedIn data?
+  - id: getAccountsEnrichResults
+    intent: Get account enrichment results
+    question: Did my account enrichment job finish?
+  phrasing_ops: 2
   slug: gong-accounts-enrich-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Auditing” API endpoints allow you to request the following log types from Gong:</h3> <ul> <li> Access Log - This log is preserved for 14 days only </li> <li> User Activity Log - The data i
   name: Gong Auditing API
+  phrasing_intents:
+  - id: listLogs
+    intent: List audit log entries for a time range
+    question: Who changed what in Gong and when?
+  phrasing_ops: 1
   slug: gong-auditing-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: The Coaching API from Gong — 1 operation(s) for coaching.
   name: Gong Coaching API
+  phrasing_intents:
+  - id: listUsers_1
+    intent: List a manager's coaching metrics
+    question: How do I see the coaching metrics a manager has given to reps?
+  phrasing_ops: 1
   slug: gong-coaching-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Contacts Enrich” API endpoints allow you to enrich your contact records with Gong's data.</h3> <p>Enrichment is asynchronous and works in two steps:</p> <ol> <li> Submit up to 10 contacts,
   name: Gong Contacts Enrich API
+  phrasing_intents:
+  - id: contactsEnrich
+    intent: Enrich up to ten contacts
+    question: How do I enrich several people's profiles from my CRM?
+  - id: getContactsEnrichResults
+    intent: Get contact enrichment results
+    question: Where do I fetch the enriched contact profiles?
+  phrasing_ops: 2
   slug: gong-contacts-enrich-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: '<style>.public-api-info { background: rgb(222, 235, 255);}.public-api-tip { background: rgb(227, 252, 239);}.public-api-parameter { background: rgba(9,30,66,0.08);}.public-api-note { background: rgb(2'
   name: Gong CRM API
+  phrasing_intents:
+  - id: listGenericCrmIntegration
+    intent: Get the CRM integration
+    question: Which CRM integration is set up for my account?
+  - id: registerGenericCrmIntegration
+    intent: Register a CRM integration
+    question: How do I connect my CRM to Gong?
+  - id: deleteGenericCrmIntegration
+    intent: Delete a CRM integration
+    question: How do I disconnect my CRM integration from Gong?
+  - id: listCrmSchemaFields
+    intent: List CRM object schema fields
+    question: What fields does a given CRM object type have?
+  - id: uploadCrmSchemaField
+    intent: Upload a CRM object schema
+    question: How do I add custom fields to my CRM entities?
+  - id: getCrmObjects
+    intent: Get CRM objects
+    question: How do I look up specific CRM records by their IDs?
+  - id: uploadCrmData
+    intent: Upload CRM data
+    question: How do I push my CRM data into Gong?
+  - id: getRequestStatus
+    intent: Check a CRM request status
+    question: Has my CRM upload or delete finished?
+  phrasing_ops: 8
   slug: gong-crm-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Flows” API endpoints allow you to:</h3> <ul> <li> View a list of relevant Gong Engage flows to choose from and the current flow assignment status </li> <li> Add prospects to Gong Engage fl
   name: Gong Engage Flows API
+  phrasing_intents:
+  - id: getFlowSteps
+    intent: Get the steps of an Engage flow
+    question: How do I see the steps inside an Engage flow?
+  - id: getProspectsAssignedFlows
+    intent: List Engage flows assigned to prospects
+    question: Which Engage flows are open for a given prospect?
+  - id: unassignFlows
+    intent: Remove prospects from flow instances
+    question: How do I remove a prospect from several flow instances at once?
+  - id: unassignProspectFlows
+    intent: Remove a prospect from a flow
+    question: How do I take a prospect out of a specific Engage flow?
+  - id: submitFlowProspectsBulkAssignment
+    intent: Submit a bulk assignment of prospects to a flow
+    question: How do I assign many prospects to a flow in one request?
+  - id: assignProspects
+    intent: Assign prospects to an Engage flow
+    question: How do I add contacts or leads to an Engage flow?
+  - id: assignProspectsCoolOffOverrides
+    intent: Assign prospects to a flow regardless of cool-off
+    question: How do I assign prospects to a flow even if they are still on cool-off?
+  - id: listFlows
+    intent: List Engage flows
+    question: Which Engage flows are available to a user?
+  phrasing_ops: 11
   slug: gong-engage-flows-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Limited release - contact <a href="mailto:integration.requests@gong.io">integration.requests@gong.io</a> for more information. </h3> <h3>Gong’s "Engagement" API endpoints allow you to push engagem
   name: Gong Engagement (Legacy – See “Digital Interactions”) API
+  phrasing_intents:
+  - id: contentViewed
+    intent: Report that a prospect viewed shared content
+    question: How do I log when a prospect opens a contract I shared with them?
+  - id: contentShared
+    intent: Report that a user shared content with prospects
+    question: How do I track when an account executive shares a proposal with a prospect?
+  - id: customAction
+    intent: Report a custom engagement action
+    question: How do I log when a prospect signs a contract?
+  phrasing_ops: 3
   slug: gong-engagement-legacy-see-digital-interactions-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong's “Entity” endpoints allow you to:</h3> <ul> <li> Ask questions in natural language about CRM entities (accounts, contacts, deals, leads) and get AI-generated insights based on data from call
   name: Gong Entities API
+  phrasing_intents:
+  - id: generateBrief
+    intent: Get an AI brief for a CRM entity
+    question: Can I get an AI-generated brief summarizing calls and emails for a deal?
+  - id: askEntity
+    intent: Answer a question about a CRM entity
+    question: Can I ask a question about a contact and get an answer from their calls?
+  phrasing_ops: 2
   slug: gong-entities-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <p>Configure your integration settings for displaying your company data in iFrames. For example, use this API to configure dynamic links as the iFrame source. This endpoint includes validation mechani
   name: Gong Integration Settings API
+  phrasing_intents:
+  - id: integrationSettings
+    intent: Set dynamic call origins for a company
+    question: How do I add dynamic call recording origins for my company?
+  phrasing_ops: 1
   slug: gong-integration-settings-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Consent Meeting” API endpoints allow you to:</h3> <ul> <li> Request creating a Gong Consent meeting link </li> <li> Update a Consent Meeting’s details </li> <li> Delete a Consent Meeting <
   name: Gong Meetings (in Beta Phase) API
+  phrasing_intents:
+  - id: updateMeeting
+    intent: Update a meeting's time and invitees
+    question: Can I change the start and end time of a meeting I already created?
+  - id: deleteMeeting
+    intent: Delete a meeting
+    question: How do I remove a meeting from Gong?
+  - id: addMeeting
+    intent: Create a meeting
+    question: How do I create a new meeting in Gong?
+  - id: integrationStatus
+    intent: Check the meeting integration status
+    question: Is the meeting sync integration working for my users?
+  phrasing_ops: 4
   slug: gong-meetings-in-beta-phase-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: The Outcomes API from Gong — 1 operation(s) for outcomes.
   name: Gong Outcomes API
+  phrasing_intents:
+  - id: listCallOutcomes
+    intent: List call outcomes
+    question: What call outcomes are defined for my account?
+  phrasing_ops: 1
   slug: gong-outcomes-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s "Permission" API endpoints allow you to:</h3> <ul> <li> List all permission profiles in a given workspace </li> <li> Create permission profile </li> <li> Get a permission profile </li> <li>
   name: Gong Permissions API
+  phrasing_intents:
+  - id: getPermissionProfile
+    intent: Get a permission profile
+    question: What calls and library access does a given permission profile grant?
+  - id: updatePermissionProfile
+    intent: Update a permission profile
+    question: How do I change the calls access on an existing permission profile?
+  - id: createPermissionProfile
+    intent: Create a permission profile
+    question: How do I create a new permission profile for a workspace?
+  - id: addUsersAccessToCalls
+    intent: Give individual users access to calls
+    question: How do I share a call with a specific user through the API?
+  - id: getUsersAccessToCalls
+    intent: List users with individual call access
+    question: Which users have been given individual access to specific calls?
+  - id: deleteUsersAccessToCalls
+    intent: Remove individual users' access to calls
+    question: How do I revoke a user's individual access to a call?
+  - id: listPermissionProfileUsers
+    intent: List users on a permission profile
+    question: Who are the users assigned to a given permission profile?
+  - id: listPermissionProfile
+    intent: List all permission profiles
+    question: What permission profiles exist in my workspace?
+  phrasing_ops: 8
   slug: gong-permissions-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Settings” API endpoints allow you to:</h3> <ul> <li> Request all the scorecards within the Gong system. </li> <li> Request all the workspaces including their details. </li> </ul>
   name: Gong Settings API
+  phrasing_intents:
+  - id: listWorkspaces
+    intent: List company workspaces
+    question: Which workspaces exist in my company's account?
+  - id: listTrackers
+    intent: List keyword trackers
+    question: What keyword trackers are set up in my account?
+  - id: listScorecards
+    intent: List scorecards
+    question: Which scorecards are configured in Gong?
+  - id: listBriefs
+    intent: List AI brief settings
+    question: What AI brief settings are configured in my account?
+  phrasing_ops: 4
   slug: gong-settings-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: <h3>Gong’s “Stats” API endpoints allow you to:</h3> <ul> <li> Request user activity </li> <li> Request scorecards activity </li> <li> Request interaction stats on calls that have Whisper turned on </l
   name: Gong Stats API
+  phrasing_intents:
+  - id: listInteractionStats
+    intent: Get interaction stats for users with Whisper
+    question: How many calls did my team have with Whisper turned on?
+  - id: listAnsweredScorecards
+    intent: List answered scorecard answers
+    question: What did reviewers answer on scorecards for calls in a date range?
+  - id: listMultipleUsersDayByDayActivity
+    intent: List daily activity for several users
+    question: How did each of my team members perform day by day?
+  - id: listMultipleUsersAggregateActivity
+    intent: Aggregate activity for several users
+    question: What is the total activity for each of my team members?
+  - id: listMultipleUsersAggregateByPeriod
+    intent: Aggregate user activity by period
+    question: How many actions did my team take on calls per week or month?
+  phrasing_ops: 5
   slug: gong-stats-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: The Targets API from Gong — 2 operation(s) for targets.
   name: Gong Targets API
+  phrasing_intents:
+  - id: uploadAssignments
+    intent: Upload target assignments from a CSV
+    question: How do I load a CSV of target assignments into Gong?
+  - id: listTargetDefinitions
+    intent: List targets in a workspace
+    question: What targets are configured in my workspace?
+  phrasing_ops: 2
   slug: gong-targets-api
-- baseURL: https://api.gong.io/v2
-  baseurl_source: declared
+- baseURL: https://127.0.0.1:8443
+  baseurl_source: contract
   description: The Tasks API from Gong — 2 operation(s) for tasks.
   name: Gong Tasks API
+  phrasing_intents:
+  - id: listTasks
+    intent: List a user's Engage tasks
+    question: Which Engage tasks are assigned to a given user?
+  - id: updateReminder
+    intent: Update a task's status or due date
+    question: How do I mark an Engage task as done?
+  phrasing_ops: 2
   slug: gong-tasks-api
 artifact_total: 177
 asyncapis:
@@ -582,6 +912,16 @@ common:
   title: ''
   type: HelpCenter
   url: https://help.gong.io/
+- group: other
+  href: https://artifacts.apis.io/gong/privacy/gong-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gong-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gong/compliance/gong-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gong-compliance.yml
 created: '2026-05-08'
 description: Gong is the revenue intelligence platform that captures and analyzes customer interactions across calls, emails, meetings and web conferencing, then applies AI to surface deal risk, coaching signal and forecast correction for B2B go-to-market teams. Its public REST v2 API at api.gong.io exposes 57 operations covering calls, transcripts, recordings, users, permission profiles, workspaces, statistics, scorecards, trackers, library content, Engage flows and prospects, engagement events, meetings, audit logs, generic CRM ingestion and GDPR/CCPA data-privacy erasure. Gong also runs an official remote MCP server at mcp.gong.io for external AI agents, a rule-driven outbound webhook surface for calls, and a frontend SDK for partner apps embedded in the Gong UI.
 finops:
@@ -903,18 +1243,18 @@ modified: '2026-08-13'
 name: Gong
 nav: Providers
 network: true
-overview: 'Gong publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Calls API, Users API, Library API, and 24 more. Tagged areas include Sales, Revenue Intelligence, Conversations, Analytics, and Artificial Intelligence.
+overview: 'Gong publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Calls API, Users API, Library API, and 24 more. Tagged areas include Sales, Revenue Intelligence, Conversations, Analytics, and Artificial Intelligence.
 
 
   The Gong catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Gong''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, status page, and 57 more developer resources.'
+  Gong''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, status page, and 59 more developer resources.'
 plans:
 - name: Gong Plans Pricing
   plan_count: 0
   slug: gong-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Gong Rate Limits
@@ -937,29 +1277,52 @@ scopes:
   slug: gong-scopes
   summary_line: 6 scopes
 score:
-  band: strong
-  composite: 66.1
+  band: exemplar
+  composite: 66.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 60.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.47
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 42
     catalog_earned: 59.3
     catalog_earned_first_party: 8.0
     catalog_gap: 55.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 48.9
     contract_governance: 28.0
     contract_quality: 65.7
     developer_ergonomics: 67.3
     discoverability: 80.0
-    operational_transparency: 81.6
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 65.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 66.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -976,8 +1339,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 38.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

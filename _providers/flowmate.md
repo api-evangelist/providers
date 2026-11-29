@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.0
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'FlowMate API as documented publicly: 15 operations. Contract generated from the documentation by API Evangelist (2026-10-20); not the provider''s own document.'
@@ -154,6 +158,31 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/flowmate/workspace
+- group: commercial
+  href: https://artifacts.apis.io/flowmate/terms/flowmate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/flowmate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/flowmate/privacy/flowmate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flowmate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flowmate/compliance/flowmate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flowmate-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/flowmate/eligibility/flowmate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/flowmate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/flowmate/data-license/flowmate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/flowmate-data-license.yml
 coverage:
   checked: '2026-10-20'
   detail: API documentation is provided as markdown pages without an OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
@@ -200,12 +229,12 @@ overview: 'FlowMate is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The FlowMate catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FlowMate''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  FlowMate''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
 plans:
-- name: Flowmate Plans Pricing
+- name: FlowMate Plans Pricing
   plan_count: 4
   slug: flowmate-plans-pricing
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -220,24 +249,35 @@ rules:
     warn: 1
   slug: flowmate-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 43.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.97
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 24.1
-    developer_ergonomics: 34.5
+    contract_quality: 26.7
+    developer_ergonomics: 57.1
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 44.1
+    operational_transparency: 4.8
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -251,27 +291,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/flowmate/flowmate-2026-11-03T132157.png
 security:
 - kind: authentication
-  name: Flowmate Authentication
+  name: FlowMate Authentication
   slug: flowmate-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Flowmate Domain Security
+  name: FlowMate Domain Security
   slug: flowmate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Flowmate Trust Center
+  name: FlowMate Trust Center
   slug: flowmate-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: GDPR
 slug: flowmate
 tags:
 - Company

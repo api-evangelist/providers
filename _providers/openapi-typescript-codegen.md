@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The openapi CLI and Node.js library. Consumes an OpenAPI 2.0 or 3.0 specification and writes a typed TypeScript client (models, services, and core runtime) for fetch, node-fetch, XHR, Axios, or Angula
@@ -142,6 +146,16 @@ common:
   title: ''
   type: Plans
   url: plans/openapi-typescript-codegen-plans-pricing.yml
+- group: operate
+  href: https://artifacts.apis.io/openapi-typescript-codegen/deprecation/openapi-typescript-codegen-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/openapi-typescript-codegen-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/openapi-typescript-codegen/data-license/openapi-typescript-codegen-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openapi-typescript-codegen-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: OpenAPI TypeScript Codegen is a build-time npm CLI that generates clients from someone else's OpenAPI — it ships no API, no baseURL, and no domain of its own, so there is no host to probe for a spec, /.well-known, MCP, or an agent card; the artifacts here describe the tool (npm package, CLI flags, changelog, deprecation notice) rather than a service.
@@ -161,7 +175,7 @@ description: 'OpenAPI TypeScript Codegen is an MIT-licensed Node.js library and 
 finops:
 - has_sources: true
   method: derived
-  name: Openapi Typescript Codegen Finops
+  name: OpenAPI TypeScript Codegen Finops
   primary_unit: ''
   service_category: Developer Tools
   slug: openapi-typescript-codegen-finops
@@ -175,38 +189,54 @@ network: true
 overview: 'OpenAPI TypeScript Codegen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Code Generation, OpenAPI, Swagger, SDK, and TypeScript.
 
 
-  OpenAPI TypeScript Codegen''s developer surface includes pricing, documentation, getting-started guide, support, changelog, CLI, and 16 more developer resources.'
+  OpenAPI TypeScript Codegen''s developer surface includes pricing, documentation, getting-started guide, support, changelog, CLI, and 18 more developer resources.'
 plans:
-- name: Openapi Typescript Codegen Plans Pricing
+- name: OpenAPI TypeScript Codegen Plans Pricing
   plan_count: 1
   slug: openapi-typescript-codegen-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Openapi Typescript Codegen Rate Limits
+  name: OpenAPI TypeScript Codegen Rate Limits
   slug: openapi-typescript-codegen-rate-limits
 score:
   band: thin
-  composite: 26.5
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    - against: base
+      contribution: 4.02
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 24.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.33
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 26.3
+    operational_transparency: 31.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 27.5
+  previous_composite: 27.3
   provenance:
     conformance: first-party
   regulatory:
@@ -215,8 +245,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 4.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

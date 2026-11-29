@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.1
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Meld Agentic Access
+  name: Meld.io Agentic Access
   operation_count: 9
   slug: meld-agentic-access
   summary_line: 9 operations · 5 acting
@@ -195,6 +199,21 @@ common:
   title: ''
   type: Pricing
   url: https://www.meld.io/partner-application
+- group: commercial
+  href: https://artifacts.apis.io/meld/terms/meld-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/meld-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/meld/privacy/meld-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/meld-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/meld/eligibility/meld-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/meld-eligibility.yml
 created: '2026-10-21'
 description: Meld.io provides a modern data integration platform that enables businesses to connect, transform, and orchestrate data flows across a wide variety of sources and destinations. The platform offers real-time streaming, batch processing, and powerful transformation capabilities, all accessible via a robust RESTful API. Meld.io focuses on security, scalability, and ease of use, allowing developers to build data pipelines quickly while maintaining compliance with industry standards. With extensive documentation, SDKs, and support, Meld.io aims to simplify complex data integration challenges for enterprises of all sizes.
 image: https://meld.io/images/meld-icon-wordmark.png
@@ -245,14 +264,14 @@ modified: '2026-10-21'
 name: Meld.io
 nav: Providers
 network: true
-overview: 'Meld.io publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Headless API and Retail Ramp API. Tagged areas include Data Integration, Fintech, API Platform, Stablecoins, and Digital Assets.
+overview: 'Meld.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Headless API and Retail Ramp API. Tagged areas include Data Integration, Fintech, API Platform, Stablecoins, and Digital Assets.
 
 
   The Meld.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Meld.io''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 21 more developer resources.'
-random_paper: 10
+  Meld.io''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -267,30 +286,47 @@ rules:
     warn: 3
   slug: meld-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.07
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 30
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 73.7
-    developer_ergonomics: 36.9
+    contract_quality: 75.8
+    developer_ergonomics: 54.8
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,21 +341,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/meld/meld-2026-11-03T135443.png
 security:
 - kind: authentication
-  name: Meld Authentication
+  name: Meld.io Authentication
   slug: meld-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Meld Domain Security
+  name: Meld.io Domain Security
   slug: meld-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: meld

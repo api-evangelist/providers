@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Betterment investment and cash account data is accessible to third-party developers via the Plaid open banking aggregator. Through Plaid, developers can retrieve account balances, holdings, transactio
@@ -122,6 +126,16 @@ common:
   title: ''
   type: ProductPage
   url: https://www.betterment.com/work/payroll-integrations
+- group: other
+  href: https://artifacts.apis.io/betterment/privacy/betterment-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betterment-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/betterment/compliance/betterment-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/betterment-compliance.yml
 created: 2026-06-13
 description: Betterment is a robo-advisor and financial planning platform offering automated investment management, tax-loss harvesting, retirement planning, and goal-based portfolio rebalancing. Founded in 2010, Betterment serves individual investors through its Digital and Premium Advisory plans, and employers through Betterment at Work — a 401(k) plan administration product that integrates with 350+ payroll providers via a private partner API. Betterment does not offer a public developer API; third-party application developers access Betterment account data through open banking aggregators such as Plaid and BankSync. Betterment Engineering maintains an active open-source presence on GitHub, publishing internal tools for background job processing, split testing, Flutter golden testing, and Rails security.
 finops:
@@ -141,21 +155,32 @@ network: true
 overview: 'Betterment is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Robo-Advisor, Automated Investing, Financial Planning, Tax-Loss Harvesting, and Retirement Planning.
 
 
-  Betterment''s developer surface includes engineering blog, pricing, and 16 more developer resources.'
+  Betterment''s developer surface includes engineering blog, pricing, and 18 more developer resources.'
 plans:
 - name: Plans
   plan_count: 4
   slug: plans
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Rate Limits
   slug: rate-limits
 score:
   band: emerging
-  composite: 18.0
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 20.4
+      score: 10.2
+      weight: 0.15
+    base: 19.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.15
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -163,21 +188,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 18.0
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 18.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 15.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

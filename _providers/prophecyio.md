@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.8
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://app.prophecy.io/api
@@ -231,12 +235,17 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/prophecyio/deprecation/prophecyio-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/prophecyio-deprecation-policy.yml
 created: '2026-07-17'
 description: Prophecy is an AI-native, low-code data engineering and analytics platform for building, running, and managing data pipelines across SQL and Apache Spark environments on Databricks, Snowflake, and BigQuery. Data teams compose pipelines visually with gems (or natural language via the AI Copilot), and Prophecy generates clean Spark/SQL code committed to Git. The platform exposes a REST API (the Prophecy Orchestration/Deployment API) for programmatically managing fabrics, connections, secrets, deploying projects, and triggering pipeline runs and data tests, authenticated with per-user Personal Access Tokens. A companion CLI, the Prophecy Build Tool (PBT), integrates Prophecy projects into external CI/CD such as GitHub Actions and Jenkins.
 finops:
 - has_sources: true
   method: derived
-  name: Prophecyio Finops
+  name: Prophecy.io Finops
   primary_unit: user
   service_category: ''
   slug: prophecyio-finops
@@ -253,15 +262,15 @@ overview: 'Prophecy.io publishes 5 API contracts indexed on the [APIs.io](https:
   The Prophecy.io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Prophecy.io''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 25 more developer resources.'
+  Prophecy.io''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 26 more developer resources.'
 plans:
-- name: Prophecyio Plans Pricing
+- name: Prophecy.io Plans Pricing
   plan_count: 4
   slug: prophecyio-plans-pricing
-- name: Prophecyio Price Estimates
+- name: Prophecy.io Price Estimates
   plan_count: 0
   slug: prophecyio-price-estimates
-random_paper: 10
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -277,9 +286,26 @@ rules:
   slug: prophecyio-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.93
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -287,13 +313,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 41.1
+    contract_quality: 44.8
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 34.2
-  previous_composite: 50.2
+    operational_transparency: 42.9
+  previous_composite: 48.9
   provenance:
     conformance: derived
     contracts:
@@ -312,9 +338,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -322,15 +348,15 @@ score:
 screenshot: https://apis.io/screenshots/prophecyio/prophecyio-2026-08-17T081352.png
 security:
 - kind: authentication
-  name: Prophecyio Authentication
+  name: Prophecy.io Authentication
   slug: prophecyio-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Prophecyio Domain Security
+  name: Prophecy.io Domain Security
   slug: prophecyio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Prophecyio Trust Center
+  name: Prophecy.io Trust Center
   slug: prophecyio-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 skill_count: 2

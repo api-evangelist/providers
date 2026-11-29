@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Limitless Ai Agentic Access
+  name: Limitless Agentic Access
   operation_count: 8
   slug: limitless-ai-agentic-access
   summary_line: 8 operations · 2 acting
@@ -278,12 +282,22 @@ common:
   title: ''
   type: Overlay
   url: overlays/limitless-ai-developer-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/limitless-ai/privacy/limitless-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/limitless-ai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/limitless-ai/deprecation/limitless-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/limitless-ai-deprecation-policy.yml
 created: '2026-05-23'
 description: Limitless is a personalized AI for meetings with a software assistant and the Limitless Pendant wearable that captures conversations as Lifelogs. The Limitless Developer API gives users programmatic access to their own Lifelogs, Ask AI chat history, and audio downloads, with an MCP endpoint that lets Claude and other MCP-compatible tools query Limitless memory directly. The OpenAPI spec is published and example code is hosted on GitHub.
 finops:
 - has_sources: false
   method: generated
-  name: Limitless Ai Finops
+  name: Limitless Finops
   primary_unit: ''
   service_category: API
   slug: limitless-ai-finops
@@ -298,21 +312,21 @@ modified: '2026-09-16'
 name: Limitless
 nav: Providers
 network: true
-overview: 'Limitless publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chats API, Download Audio API, Lifelogs API, and 4 more. Tagged areas include Artificial Intelligence, Wearables, Pendant, Meeting Notes, and Lifelogs.
+overview: 'Limitless publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Chats API, Download Audio API, Lifelogs API, and 4 more. Tagged areas include Artificial Intelligence, Wearables, Pendant, Meeting Notes, and Lifelogs.
 
 
   The Limitless catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Limitless'' developer surface includes GitHub presence, documentation, API reference, getting-started guide, signup flow, support, privacy policy, and 33 more developer resources.'
+  Limitless'' developer surface includes GitHub presence, documentation, API reference, getting-started guide, signup flow, support, privacy policy, and 35 more developer resources.'
 plans:
-- name: Limitless Ai Plans Pricing
+- name: Limitless Plans Pricing
   plan_count: 1
   slug: limitless-ai-plans-pricing
-random_paper: 5
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Limitless Ai Rate Limits
+  name: Limitless Rate Limits
   slug: limitless-ai-rate-limits
 rules:
 - authorship: generated
@@ -328,29 +342,40 @@ rules:
     warn: 1
   slug: limitless-ai-rules
 scopes:
-- name: Limitless Ai Scopes
+- name: Limitless Scopes
   scope_count: 4
   slug: limitless-ai-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.2
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 41.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.11
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 49.1
+    contract_quality: 53.5
     developer_ergonomics: 56.5
     discoverability: 66.7
-    operational_transparency: 15.8
-  previous_composite: 41.1
+    operational_transparency: 21.4
+  previous_composite: 43.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,9 +391,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -377,11 +402,11 @@ score:
 screenshot: https://apis.io/screenshots/limitless-ai/limitless-ai-2026-07-25T225205.png
 security:
 - kind: authentication
-  name: Limitless Ai Authentication
+  name: Limitless Authentication
   slug: limitless-ai-authentication
   summary_line: apiKey/oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Limitless Ai Domain Security
+  name: Limitless Domain Security
   slug: limitless-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

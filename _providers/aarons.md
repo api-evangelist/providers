@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Aaron's online lease application and approval system enabling customers to apply for lease-to-own financing before shopping. Provides instant approval decisions and leasing power discovery for furnitu
@@ -87,6 +91,7 @@ apis:
   slug: aarons-memorytokenguid-api
 - baseURL: https://api.aarons.com/onboarding
   baseurl_source: declared
+  conformant_ops: 1
   description: The ping API from Aaron's — 2 operation(s) for ping.
   name: Aaron's Ping API
   slug: aarons-ping-api
@@ -249,6 +254,31 @@ common:
   title: ''
   type: Signup
   url: https://www.aarons.com/apply
+- group: commercial
+  href: https://artifacts.apis.io/aarons/terms/aarons-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aarons-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aarons/privacy/aarons-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aarons-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aarons/eligibility/aarons-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aarons-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aarons/ai-preferences/aarons-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aarons-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aarons/data-license/aarons-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aarons-data-license.yml
 created: '2026-04-19'
 description: Aaron's is a lease-to-own retailer of furniture, consumer electronics, home appliances, and accessories serving customers across the United States and Canada. They provide flexible payment options including rent-to-own leasing with instant approval, online account management, and EZPay automatic payments.
 features:
@@ -269,7 +299,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Aarons Finops
+  name: Aaron's Finops
   primary_unit: ''
   service_category: Retail / Consumer Finance
   slug: aarons-finops
@@ -295,15 +325,15 @@ modified: '2026-09-16'
 name: Aaron's
 nav: Providers
 network: true
-overview: 'Aaron''s publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorize Session API, Auto Pay Customer Retry API, Create Token API, and 14 more. Tagged areas include Lease-to-Own, Retail, Furniture, Electronics, and Appliances.
+overview: 'Aaron''s publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Authorize Session API, Auto Pay Customer Retry API, Create Token API, and 14 more. Tagged areas include Lease-to-Own, Retail, Furniture, Electronics, and Appliances.
 
 
   The Aaron''s catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Aaron''s'' developer surface includes authentication, support, signup flow, and 22 more developer resources.'
+  Aaron''s'' developer surface includes authentication, support, signup flow, and 27 more developer resources.'
 plans:
-- name: Aarons Plans Pricing
+- name: Aaron's Plans Pricing
   plan_count: 0
   slug: aarons-plans-pricing
 press:
@@ -325,7 +355,7 @@ press:
 random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Aarons Rate Limits
+  name: Aaron's Rate Limits
   slug: aarons-rate-limits
 rules:
 - authorship: generated
@@ -341,29 +371,46 @@ rules:
     warn: 5
   slug: aarons-rules
 scopes:
-- name: Aarons Scopes
+- name: Aaron's Scopes
   scope_count: 0
   slug: aarons-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 36.7
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.68
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 31.8
     contract_quality: 55.3
     developer_ergonomics: 18.5
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 35.6
+    operational_transparency: 7.1
+  previous_composite: 38.7
   provenance:
     conformance: first-party
     contracts:
@@ -378,9 +425,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -388,11 +435,11 @@ score:
 screenshot: https://apis.io/screenshots/aarons/aarons-2026-06-20T163019.png
 security:
 - kind: authentication
-  name: Aarons Authentication
+  name: Aaron's Authentication
   slug: aarons-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Aarons Domain Security
+  name: Aaron's Domain Security
   slug: aarons-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

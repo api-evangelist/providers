@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Accept cashless payments through the Seed API — debit and credit cards, mobile and digital wallets, and NFC — with Cantaloupe acting as a single gateway to the major card brands and wallet providers.
@@ -163,6 +167,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/seed-platform-llms.txt
+- group: other
+  href: https://artifacts.apis.io/seed-platform/privacy/seed-platform-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/seed-platform-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/seed-platform/compliance/seed-platform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/seed-platform-compliance.yml
 coverage:
   checked: '2026-08-28'
   detail: Cantaloupe markets the Seed API on a product page with no reference, no base URL and no sign-up — only "Contact Us" and a phone number — and the live Cantaloupe-operated API host api.seedlive.com is an AWS API Gateway that answers every anonymous request, /openapi.json included, with 403 {"message":"Missing Authentication Token"}.
@@ -183,7 +197,7 @@ description: 'Seed is Cantaloupe''s cloud platform for self-service and unattend
 finops:
 - has_sources: false
   method: generated
-  name: Seed Platform Finops
+  name: Seed Finops
   primary_unit: request
   service_category: API
   slug: seed-platform-finops
@@ -197,21 +211,32 @@ network: true
 overview: 'Seed is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Cashless Payments, Vending, Micro Markets, and Unattended Retail.
 
 
-  Seed''s developer surface includes documentation, support, engineering blog, pricing, changelog, and 20 more developer resources.'
+  Seed''s developer surface includes documentation, support, engineering blog, pricing, changelog, and 22 more developer resources.'
 plans:
-- name: Seed Platform Plans Pricing
+- name: Seed Plans Pricing
   plan_count: 3
   slug: seed-platform-plans-pricing
-random_paper: 11
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Seed Platform Rate Limits
+  name: Seed Rate Limits
   slug: seed-platform-rate-limits
 score:
   band: thin
-  composite: 36.2
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    base: 34.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.13
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
@@ -219,13 +244,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 69.6
-    operational_transparency: 42.1
-  previous_composite: 36.2
+    operational_transparency: 38.1
+  previous_composite: 35.1
   provenance:
     conformance: first-party
   regulatory:
@@ -234,8 +259,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -244,15 +269,15 @@ score:
 screenshot: https://apis.io/screenshots/seed-platform/seed-platform-2026-06-20T193637.png
 security:
 - kind: domain-security
-  name: Seed Platform Domain Security
+  name: Seed Domain Security
   slug: seed-platform-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Seed Platform Vulnerability Disclosure
+  name: Seed Vulnerability Disclosure
   slug: seed-platform-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Seed Platform Trust Center
+  name: Seed Trust Center
   slug: seed-platform-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001:2022, PCI DSS, Point-to-Point Encryption (P2PE)
 slug: seed-platform

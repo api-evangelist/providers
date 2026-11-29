@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 50
+- acting_count: 52
   human_in_the_loop: 3
-  name: Phala Agentic Access
-  operation_count: 102
+  name: Phala Network Agentic Access
+  operation_count: 110
   slug: phala-agentic-access
-  summary_line: 102 operations · 50 acting · 3 human-in-the-loop
+  summary_line: 110 operations · 52 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: OpenAI-compatible confidential inference API (chat completions, responses, Anthropic-format messages, completions, embeddings, models) served from GPU TEEs, plus attestation report, signed receipt and
@@ -71,6 +75,7 @@ apis:
   slug: phala-apps-pending-updates-api
 - baseURL: https://cloud-api.phala.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Remote attestation and TEE verification endpoints
   name: Phala Network Attestations API
   slug: phala-attestations-api
@@ -86,11 +91,13 @@ apis:
   slug: phala-cvms-network-config-api
 - baseURL: https://cloud-api.phala.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Available hardware configurations for CVM deployment
   name: Phala Network Instance Types API
   slug: phala-instance-types-api
 - baseURL: https://cloud-api.phala.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Key Management Service — key derivation, on-chain anchoring, and inspection
   name: Phala Network KMS API
   slug: phala-kms-api
@@ -104,7 +111,7 @@ apis:
   description: Manage webhook endpoints and monitor delivery history
   name: Phala Network Webhooks API
   slug: phala-webhooks-api
-artifact_total: 26
+artifact_total: 53
 common:
 - group: other
   href: https://artifacts.apis.io/phala/capabilities/phala-capability-edges.yml
@@ -271,27 +278,109 @@ common:
   title: ''
   type: TermsOfService
   url: https://phala.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/phala/terms/phala-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/phala-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/phala/privacy/phala-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/phala-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/phala/compliance/phala-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/phala-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/phala/eligibility/phala-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/phala-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/phala/ai-preferences/phala-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/phala-ai-preferences.yml
 created: '2026-10-13'
 description: Phala Network (Phala Cloud) runs confidential computing infrastructure built on Trusted Execution Environments (Intel TDX, NVIDIA GPU TEE) and the open-source dstack framework. Developers deploy Docker workloads as confidential VMs (CVMs) through the Phala Cloud API, CLI and SDKs, verify them with remote attestation and on-chain KMS, and call attested Private AI models through an OpenAI-compatible inference API at inference.phala.com.
 finops:
 - has_sources: true
   method: derived
-  name: Phala Finops
+  name: Phala Network Finops
   primary_unit: hour
   service_category: ''
   slug: phala-finops
   template: false
 image: https://phala.com/favicon.ico
 json_schemas:
+- name: AllFamiliesResponse
+  property_count: 1
+  slug: phala-all-families-response
+- name: AppKmsInfoResponse
+  property_count: 8
+  slug: phala-app-kms-info-response
+- name: Body_handle_upload_and_verify_api_v1_attestations_verify_post
+  property_count: 2
+  slug: phala-body-handle-upload-and-verify-api-v1-attestations-verify-post
 - name: CVMInfoDetail
   property_count: 33
   slug: phala-cvminfo-detail
+- name: FamilyInstanceTypesResponse
+  property_count: 3
+  slug: phala-family-instance-types-response
+- name: FirewallStatusResponse
+  property_count: 2
+  slug: phala-firewall-status-response
+- name: GithubProfileImportRequest
+  property_count: 1
+  slug: phala-github-profile-import-request
+- name: GithubProfileImportResponse
+  property_count: 4
+  slug: phala-github-profile-import-response
+- name: GithubSyncResponse
+  property_count: 5
+  slug: phala-github-sync-response
+- name: KmsInspectResponse
+  property_count: 11
+  slug: phala-kms-inspect-response
+- name: KmsListResponse
+  property_count: 5
+  slug: phala-kms-list-response
+- name: KMSInfo
+  property_count: 7
+  slug: phala-kmsinfo
+- name: NetworkConfigResponse
+  property_count: 3
+  slug: phala-network-config-response
+- name: NodeRef
+  property_count: 9
+  slug: phala-node-ref
+- name: OnChainKmsResponse
+  property_count: 3
+  slug: phala-on-chain-kms-response
+- name: PendingUpdatePreview
+  property_count: 4
+  slug: phala-pending-update-preview
+- name: PendingUpdatesResponse
+  property_count: 1
+  slug: phala-pending-updates-response
+- name: PortMappingResponse
+  property_count: 5
+  slug: phala-port-mapping-response
 - name: ProvisionComposeFileUpdateRequest
   property_count: 22
   slug: phala-provision-compose-file-update-request
 - name: ProvisionDstackAppRequestV2
   property_count: 25
   slug: phala-provision-dstack-app-request-v2
+- name: SshKeyCreateRequest
+  property_count: 2
+  slug: phala-ssh-key-create-request
+- name: SshKeyResponse
+  property_count: 11
+  slug: phala-ssh-key-response
 - name: CvmBasicInfo
   property_count: 28
   slug: phala-teehouse-api-routes-cvms-management-cvm-basic-info
@@ -301,6 +390,30 @@ json_schemas:
 - name: UpdateCvmRequest
   property_count: 15
   slug: phala-update-cvm-request
+- name: UpdateNetworkConfigRequest
+  property_count: 3
+  slug: phala-update-network-config-request
+- name: UpdatePortMappingsRequest
+  property_count: 1
+  slug: phala-update-port-mappings-request
+- name: VerificationResponse
+  property_count: 10
+  slug: phala-verification-response
+- name: WebhookCreateRequest
+  property_count: 4
+  slug: phala-webhook-create-request
+- name: WebhookDeliveryResponse
+  property_count: 12
+  slug: phala-webhook-delivery-response
+- name: WebhookResponse
+  property_count: 8
+  slug: phala-webhook-response
+- name: WebhookStatsResponse
+  property_count: 7
+  slug: phala-webhook-stats-response
+- name: WebhookUpdateRequest
+  property_count: 4
+  slug: phala-webhook-update-request
 jsonld:
 - class_count: 120
   name: Phala Context
@@ -311,18 +424,18 @@ modified: '2026-10-13'
 name: Phala Network
 nav: Providers
 network: true
-overview: 'Phala Network publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Apps Kms Info API, Apps Pending Updates API, and 8 more. Tagged areas include Company, Confidential Computing, Trusted Execution Environments, Inference, and Cloud Infrastructure.
+overview: 'Phala Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Apps API, Apps Kms Info API, Apps Pending Updates API, and 8 more. Tagged areas include Company, Confidential Computing, Trusted Execution Environments, Inference, and Cloud Infrastructure.
 
 
   The Phala Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Phala Network''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 29 more developer resources.'
+  Phala Network''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, pricing, and 34 more developer resources.'
 plans:
-- name: Phala Plans Pricing
+- name: Phala Network Plans Pricing
   plan_count: 10
   slug: phala-plans-pricing
-random_paper: 14
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -337,36 +450,53 @@ rules:
     warn: 1
   slug: phala-rules
 scopes:
-- name: Phala Scopes
+- name: Phala Network Scopes
   scope_count: 0
   slug: phala-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 53.1
+  band: strong
+  composite: 65.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 61.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.5
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 97.9
     contract_governance: 22.0
-    contract_quality: 67.0
-    developer_ergonomics: 39.3
-    discoverability: 74.1
-    operational_transparency: 7.9
-  previous_composite: 63.2
+    contract_quality: 69.4
+    developer_ergonomics: 59.5
+    discoverability: 85.7
+    operational_transparency: 14.3
+  previous_composite: 65.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 10
     mcp: derived
   regulatory:
@@ -374,25 +504,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/phala/phala-2026-11-03T141144.png
 security:
 - kind: authentication
-  name: Phala Authentication
+  name: Phala Network Authentication
   slug: phala-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Phala Domain Security
+  name: Phala Network Domain Security
   slug: phala-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Phala Trust Center
+  name: Phala Network Trust Center
   slug: phala-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: phala

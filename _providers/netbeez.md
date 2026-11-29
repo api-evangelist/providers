@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Administrator-facing API for integrating NetBeez network-performance telemetry with external tools. v2 is a JSON API (read-write: create targets, run ad-hoc tests) documented on Postman at api.netbeez'
@@ -98,6 +102,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/netbeez-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/netbeez/privacy/netbeez-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/netbeez-privacy-policy.yml
 created: '2026-07-17'
 description: 'NetBeez is a network performance monitoring platform that measures the end-user experience across distributed enterprise, remote-worker, and Wi-Fi networks. Hardware and software agents (including Raspberry Pi, Docker, and network-device-hosted agents on Cisco, Extreme, Cumulus, and Nutanix gear) run continuous and ad-hoc tests — ping, HTTP, DNS, traceroute, path analysis, Wi-Fi, and cellular — and report granular one-second-interval metrics to a central dashboard for real-time alerting and historical troubleshooting. The NetBeez API lets dashboard administrators integrate this telemetry with external tools, reporting, and analytics: a JSON-based v2 API documented on Postman at api.netbeez.net supports read and write operations (create targets, run ad-hoc tests), while a deprecated read-only v1 Swagger API is served per-instance. Alerting integrates outbound via webhooks and pre-built connectors for PagerDuty, Slack, Splunk, Microsoft Teams, ServiceNow, SNMP, syslog, and email.
   NetBeez was surfaced as a portfolio company of Partech.'
@@ -113,13 +122,24 @@ overview: 'Netbeez is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Netbeez catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Netbeez''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 5 more developer resources.'
-random_paper: 5
+  Netbeez''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, changelog, and 6 more developer resources.'
+random_paper: 21
 score:
   band: thin
-  composite: 37.2
+  composite: 35.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 35.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -127,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 37.2
+    operational_transparency: 28.6
+  previous_composite: 35.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

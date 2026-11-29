@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 1
-  name: Codeproject Agentic Access
+  name: CodeProject Agentic Access
   operation_count: 42
   slug: codeproject-agentic-access
   summary_line: 42 operations · 22 acting · 1 human-in-the-loop
@@ -275,7 +279,7 @@ description: CodeProject is a long-running online community for software develop
 finops:
 - has_sources: false
   method: generated
-  name: Codeproject Finops
+  name: CodeProject Finops
   primary_unit: request
   service_category: API
   slug: codeproject-finops
@@ -291,7 +295,7 @@ modified: '2026-05-19'
 name: CodeProject
 nav: Providers
 network: true
-overview: 'CodeProject publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Articles API, Audio API, ForumMessages API, and 10 more. Tagged areas include Artificial Intelligence, Articles, Community, Computer Vision, and Developer Community.
+overview: 'CodeProject publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Articles API, Audio API, ForumMessages API, and 10 more. Tagged areas include Artificial Intelligence, Articles, Community, Computer Vision, and Developer Community.
 
 
   The CodeProject catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -299,13 +303,13 @@ overview: 'CodeProject publishes 13 API contracts indexed on the [APIs.io](https
 
   CodeProject''s developer surface includes authentication, documentation, code examples, support, developer portal, GitHub presence, and 18 more developer resources.'
 plans:
-- name: Codeproject Plans Pricing
+- name: CodeProject Plans Pricing
   plan_count: 3
   slug: codeproject-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 5
-  name: Codeproject Rate Limits
+  name: CodeProject Rate Limits
   slug: codeproject-rate-limits
 rules:
 - authorship: unmarked
@@ -321,13 +325,30 @@ rules:
     warn: 3
   slug: codeproject-rules
 scopes:
-- name: Codeproject Scopes
+- name: CodeProject Scopes
   scope_count: 1
   slug: codeproject-scopes
   summary_line: 1 scope · clientCredentials/authorizationCode/implicit
 score:
   band: thin
   composite: 39.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.13
+      facet: regulatory
+      mean: 17.9
+      score: 25.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.09
   coverage:
     artifact_dirs: 16
     catalog_earned: 52.5
@@ -337,12 +358,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 46.1
+    contract_quality: 52.2
     developer_ergonomics: 42.9
-    discoverability: 66.1
-    operational_transparency: 28.9
+    discoverability: 73.2
+    operational_transparency: 26.2
   previous_composite: 39.1
   provenance:
     agentic_access: derived
@@ -356,9 +377,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 30.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -366,11 +387,11 @@ score:
 screenshot: https://apis.io/screenshots/codeproject/codeproject-2026-06-20T174804.png
 security:
 - kind: authentication
-  name: Codeproject Authentication
+  name: CodeProject Authentication
   slug: codeproject-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Codeproject Domain Security
+  name: CodeProject Domain Security
   slug: codeproject-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: codeproject

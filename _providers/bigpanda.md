@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.0
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 161
   human_in_the_loop: 2
-  name: Bigpanda Agentic Access
+  name: BigPanda Agentic Access
   operation_count: 261
   slug: bigpanda-agentic-access
   summary_line: 261 operations · 161 acting · 2 human-in-the-loop
@@ -573,6 +577,7 @@ apis:
   slug: bigpanda-users-api
 - baseURL: https://api.bigpanda.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Agents (MCP & A2A) API from BigPanda — 3 operation(s) for agents (mcp & a2a).
   name: BigPanda Agents (MCP & A2A) API
   phrasing_intents:
@@ -761,6 +766,11 @@ collections:
   name: BigPanda API
   slug: open-bigpanda
 common:
+- group: other
+  href: https://artifacts.apis.io/bigpanda/capabilities/bigpanda-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bigpanda-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/bigpanda/overlays/bigpanda-agents-overlay.yaml
   title: ''
@@ -984,50 +994,75 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.bigpanda.io/feed/
+- group: commercial
+  href: https://artifacts.apis.io/bigpanda/terms/bigpanda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bigpanda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bigpanda/privacy/bigpanda-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bigpanda-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bigpanda/eligibility/bigpanda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bigpanda-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bigpanda/ai-preferences/bigpanda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bigpanda-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bigpanda/data-license/bigpanda-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bigpanda-data-license.yml
 created: '2025-01-08'
 description: 'BigPanda is an agentic IT operations (AIOps) platform that ingests alerts from monitoring and observability tools, correlates them into a small number of actionable incidents, links those incidents to the deployment and configuration changes that caused them, and increasingly acts on them through AI agents. Its public API is large and current: 263 operations across 165 paths, published as OpenAPI 3.0.1 on BigPanda''s own API reference, covering alert ingestion and enrichment, correlation patterns, incidents, environments, changes and root cause, maintenance plans, topology, outbound webhooks, SCIM 2.0 user provisioning, SSO, roles and API keys, plus a Biggy assistant surface with a remote Model Context Protocol server and an A2A agent endpoint.'
 examples:
 - key_count: 6
-  name: Bigpanda Alert Request Example
+  name: BigPanda Alert Request Example
   slug: bigpanda-alert-request-example
 - key_count: 2
-  name: Bigpanda Alert Response Example
+  name: BigPanda Alert Response Example
   slug: bigpanda-alert-response-example
 - key_count: 4
-  name: Bigpanda Audit Log Entry Example
+  name: BigPanda Audit Log Entry Example
   slug: bigpanda-audit-log-entry-example
 - key_count: 1
-  name: Bigpanda Audit Logs Response Example
+  name: BigPanda Audit Logs Response Example
   slug: bigpanda-audit-logs-response-example
 - key_count: 5
-  name: Bigpanda Change Request Example
+  name: BigPanda Change Request Example
   slug: bigpanda-change-request-example
 - key_count: 2
-  name: Bigpanda Change Response Example
+  name: BigPanda Change Response Example
   slug: bigpanda-change-response-example
 - key_count: 4
-  name: Bigpanda Environment Example
+  name: BigPanda Environment Example
   slug: bigpanda-environment-example
 - key_count: 3
-  name: Bigpanda Environment Request Example
+  name: BigPanda Environment Request Example
   slug: bigpanda-environment-request-example
 - key_count: 1
-  name: Bigpanda Environments Response Example
+  name: BigPanda Environments Response Example
   slug: bigpanda-environments-response-example
 - key_count: 6
-  name: Bigpanda Incident Example
+  name: BigPanda Incident Example
   slug: bigpanda-incident-example
 - key_count: 1
-  name: Bigpanda Incidents Response Example
+  name: BigPanda Incidents Response Example
   slug: bigpanda-incidents-response-example
 - key_count: 5
-  name: Bigpanda Maintenance Plan Example
+  name: BigPanda Maintenance Plan Example
   slug: bigpanda-maintenance-plan-example
 - key_count: 4
-  name: Bigpanda Maintenance Plan Request Example
+  name: BigPanda Maintenance Plan Request Example
   slug: bigpanda-maintenance-plan-request-example
 - key_count: 1
-  name: Bigpanda Maintenance Plans Response Example
+  name: BigPanda Maintenance Plans Response Example
   slug: bigpanda-maintenance-plans-response-example
 features:
 - description: ML-powered correlation of alerts from 200+ monitoring tools into actionable incidents.
@@ -1049,7 +1084,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Bigpanda Finops
+  name: BigPanda Finops
   primary_unit: ''
   service_category: ''
   slug: bigpanda-finops
@@ -1099,46 +1134,46 @@ json_schemas:
   property_count: 1
   slug: bigpanda-maintenance-plans-response
 json_structures:
-- name: Bigpanda Alert Request Structure
+- name: BigPanda Alert Request Structure
   property_count: 6
   slug: bigpanda-alert-request-structure
-- name: Bigpanda Alert Response Structure
+- name: BigPanda Alert Response Structure
   property_count: 2
   slug: bigpanda-alert-response-structure
-- name: Bigpanda Audit Log Entry Structure
+- name: BigPanda Audit Log Entry Structure
   property_count: 4
   slug: bigpanda-audit-log-entry-structure
-- name: Bigpanda Audit Logs Response Structure
+- name: BigPanda Audit Logs Response Structure
   property_count: 1
   slug: bigpanda-audit-logs-response-structure
-- name: Bigpanda Change Request Structure
+- name: BigPanda Change Request Structure
   property_count: 5
   slug: bigpanda-change-request-structure
-- name: Bigpanda Change Response Structure
+- name: BigPanda Change Response Structure
   property_count: 2
   slug: bigpanda-change-response-structure
-- name: Bigpanda Environment Request Structure
+- name: BigPanda Environment Request Structure
   property_count: 3
   slug: bigpanda-environment-request-structure
-- name: Bigpanda Environment Structure
+- name: BigPanda Environment Structure
   property_count: 4
   slug: bigpanda-environment-structure
-- name: Bigpanda Environments Response Structure
+- name: BigPanda Environments Response Structure
   property_count: 1
   slug: bigpanda-environments-response-structure
-- name: Bigpanda Incident Structure
+- name: BigPanda Incident Structure
   property_count: 6
   slug: bigpanda-incident-structure
-- name: Bigpanda Incidents Response Structure
+- name: BigPanda Incidents Response Structure
   property_count: 1
   slug: bigpanda-incidents-response-structure
-- name: Bigpanda Maintenance Plan Request Structure
+- name: BigPanda Maintenance Plan Request Structure
   property_count: 4
   slug: bigpanda-maintenance-plan-request-structure
-- name: Bigpanda Maintenance Plan Structure
+- name: BigPanda Maintenance Plan Structure
   property_count: 5
   slug: bigpanda-maintenance-plan-structure
-- name: Bigpanda Maintenance Plans Response Structure
+- name: BigPanda Maintenance Plans Response Structure
   property_count: 1
   slug: bigpanda-maintenance-plans-response-structure
 jsonld:
@@ -1161,15 +1196,15 @@ overview: 'BigPanda is listed with 29 APIs on the [APIs.io](https://apis.io/) ne
   The BigPanda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  BigPanda''s developer surface includes authentication, developer portal, API reference, documentation, getting-started guide, changelog, pricing, and 42 more developer resources.'
+  BigPanda''s developer surface includes authentication, developer portal, API reference, documentation, getting-started guide, changelog, pricing, and 48 more developer resources.'
 plans:
-- name: Bigpanda Plans Pricing
+- name: BigPanda Plans Pricing
   plan_count: 0
   slug: bigpanda-plans-pricing
-random_paper: 6
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Bigpanda Rate Limits
+  name: BigPanda Rate Limits
   slug: bigpanda-rate-limits
 rules:
 - authorship: generated
@@ -1196,34 +1231,51 @@ rules:
     warn: 21
   slug: bigpanda-spectral-rules
 scopes:
-- name: Bigpanda Scopes
+- name: BigPanda Scopes
   scope_count: 1
   slug: bigpanda-scopes
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 72.8
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 68.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.97
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 72.0
     catalog_earned_first_party: 12.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 45.5
-    contract_quality: 71.6
+    contract_quality: 76.7
     developer_ergonomics: 55.4
-    discoverability: 80.0
-    operational_transparency: 92.1
+    discoverability: 90.0
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.6
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1239,9 +1291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1249,15 +1301,15 @@ score:
 screenshot: https://apis.io/screenshots/bigpanda/bigpanda-2026-06-20T173234.png
 security:
 - kind: authentication
-  name: Bigpanda Authentication
+  name: BigPanda Authentication
   slug: bigpanda-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Bigpanda Domain Security
+  name: BigPanda Domain Security
   slug: bigpanda-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Bigpanda Trust Center
+  name: BigPanda Trust Center
   slug: bigpanda-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 5

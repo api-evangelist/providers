@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 75
+- acting_count: 72
   human_in_the_loop: 0
-  name: Akash Agentic Access
-  operation_count: 283
+  name: Akash Network Agentic Access
+  operation_count: 282
   slug: akash-agentic-access
-  summary_line: 283 operations · 75 acting
+  summary_line: 282 operations · 72 acting
 api_count: 4
 apis:
 - description: REST API for programmatic deployment management on Akash Network with managed wallets and credit-card billing. Supports creating, listing, updating, and closing deployments via SDL manifests. Includes
@@ -474,6 +478,11 @@ common:
   title: ''
   type: SDKs
   url: https://github.com/akash-network/chain-sdk
+- group: other
+  href: https://artifacts.apis.io/akash/privacy/akash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/akash-privacy-policy.yml
 created: '2026-06-13'
 description: Akash Network is a decentralized cloud computing marketplace that connects users with underutilized compute capacity from data centers and bare-metal providers worldwide. It enables deploying containerized workloads at 60-85% lower cost than traditional cloud providers. The platform offers REST APIs for deployment management, provider discovery, GPU availability, AI inference, and direct blockchain interaction via Cosmos SDK modules.
 finops:
@@ -495,18 +504,18 @@ modified: '2026-06-13'
 name: Akash Network
 nav: Providers
 network: true
-overview: 'Akash Network publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including AkashML Inference API, Addresses API, Alert API, and 46 more. Tagged areas include Cloud Computing, Decentralized, Blockchain, Kubernetes, and GPU.
+overview: 'Akash Network publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including AkashML Inference API, Addresses API, Alert API, and 46 more. Tagged areas include Cloud Computing, Decentralized, Blockchain, Kubernetes, and GPU.
 
 
   The Akash Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Akash Network''s developer surface includes pricing, authentication, documentation, GitHub presence, engineering blog, status page, changelog, and 14 more developer resources.'
+  Akash Network''s developer surface includes pricing, authentication, documentation, GitHub presence, engineering blog, status page, changelog, and 15 more developer resources.'
 plans:
 - name: Plans
   plan_count: 27
   slug: plans
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -526,38 +535,55 @@ rules:
   slug: akash-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 48.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.88
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 64.5
     catalog_earned_first_party: 12.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 53.2
     contract_governance: 13.6
-    contract_quality: 48.9
-    developer_ergonomics: 56.0
+    contract_quality: 52.6
+    developer_ergonomics: 61.9
     discoverability: 73.2
-    operational_transparency: 21.1
-  previous_composite: 49.2
+    operational_transparency: 19.0
+  previous_composite: 48.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 75.6
       derived: 0
-      marker_coverage: 9.8
+      marker_coverage: 0.0
       total: 41
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -565,11 +591,11 @@ score:
 screenshot: https://apis.io/screenshots/akash/akash-2026-06-20T171446.png
 security:
 - kind: authentication
-  name: Akash Authentication
+  name: Akash Network Authentication
   slug: akash-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Akash Domain Security
+  name: Akash Network Domain Security
   slug: akash-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: akash

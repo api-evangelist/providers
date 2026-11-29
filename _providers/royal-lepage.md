@@ -1,12 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: No published developer access · Licensed listing data via CREA DDF
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - security
+  - website
+  - terms-of-service
   trial: false
   try_now: false
 agent_readiness:
@@ -19,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -141,6 +146,11 @@ common:
   title: ''
   type: Packages
   url: packages/royal-lepage-packages.yml
+- group: other
+  href: https://artifacts.apis.io/royal-lepage/privacy/royal-lepage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/royal-lepage-privacy-policy.yml
 created: '2026-07-26'
 description: 'Royal LePage is Canada''s largest residential real estate brokerage brand, founded in Toronto in 1913 as A.E. LePage and operated today under franchise and corporately-owned brokerages by Bridgemarq Real Estate Services (TSX: BRE), an affiliate of Brookfield. It spans roughly 20,000 licensed REALTORS across 600-plus offices nationwide, and sits in the value chain as a brokerage/franchisor rather than as a data platform. Its consumer search at royallepage.ca is a downstream CONSUMER of listing data, not a publisher of it - the site states its inventory is "226,755 active MLS listings via the CREA DDF network," meaning the machine-readable feed belongs to the Canadian Real Estate Association''s Data Distribution Facility, not to Royal LePage. On API posture the honest finding is that there is none published for developers - no developer portal, no documented API, no OpenAPI or OData $metadata, no RESO Web API or Data Dictionary certification anywhere in evidence (RESO is a US
   NAR-adjacent regime and is simply absent from the Canadian brokerage layer), and no SDKs, webhooks, or Postman collections. Account registration on the site creates a Virtual Office Website (VOW) relationship with Royal LePage Real Estate Services, Brokerage that restricts data to personal, non-commercial use, and the legal notice expressly forbids "spiders, robots, crawlers, data mining tools, or the like." Any programmatic access to the underlying Canadian listing record runs through CREA membership and the DDF licence, not through Royal LePage.'
@@ -161,13 +171,24 @@ overview: 'Royal LePage is profiled on the [APIs.io](https://apis.io/) network. 
   The Royal LePage catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Royal LePage''s developer surface includes developer portal, support, YouTube channel, and 21 more developer resources.'
-random_paper: 18
+  Royal LePage''s developer surface includes developer portal, support, YouTube channel, and 22 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 15.4
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.29
+      facet: regulatory
+      mean: 20.6
+      score: 12.0
+      weight: 0.15
+    base: 16.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.99
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -175,11 +196,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 14.3
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -188,7 +209,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.4
+  previous_composite: 15.0
   provenance:
     conformance: first-party
   regulatory:
@@ -196,9 +217,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -207,7 +228,7 @@ score:
 screenshot: https://apis.io/screenshots/royal-lepage/royal-lepage-2026-09-02T154148.png
 security:
 - kind: domain-security
-  name: Royal Lepage Domain Security
+  name: Royal LePage Domain Security
   slug: royal-lepage-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: royal-lepage

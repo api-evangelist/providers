@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: F.N.B. Corporation publishes no first-party developer API. Consumer-permissioned account, balance and transaction data for First National Bank of Pennsylvania is available only through third-party dat
@@ -82,6 +86,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fnb-corp-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/fnb-corp/terms/fnb-corp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fnb-corp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fnb-corp/privacy/fnb-corp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fnb-corp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fnb-corp/eligibility/fnb-corp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fnb-corp-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fnb-corp/data-license/fnb-corp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fnb-corp-data-license.yml
 created: '2026-07-23'
 description: 'F.N.B. Corporation (NYSE: FNB) is a diversified financial services holding company headquartered in Pittsburgh, Pennsylvania, and the parent of First National Bank of Pennsylvania, an FDIC-insured, state-chartered commercial bank. With roughly $50 billion in total assets at year-end 2025, FNB is a regional super-community bank operating around 350 branches across seven states and Washington, D.C. (Pennsylvania, Ohio, Maryland, West Virginia, North Carolina, South Carolina and Virginia), offering commercial banking, consumer banking and wealth management through its eStore digital platform. On open finance, FNB exposes NO first-party public developer portal or documented API: the developer/api subdomains of fnb-online.com redirect to the marketing homepage and no developer documentation is published. Consumer-permissioned account and transaction data is reachable only through third-party aggregators (notably Plaid), not a first-party FNB API. No direct Financial Data Exchange
   (FDX) membership or public CFPB Section 1033 posture is documented by the institution as of this profile.'
@@ -94,13 +118,24 @@ network: true
 overview: 'F.N.B. Corporation is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Regional Bank, and Consumer Banking.
 
 
-  F.N.B. Corporation''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 23
+  F.N.B. Corporation''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 13.9
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 17.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.74
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -108,7 +143,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -121,15 +156,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.9
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,7 +174,7 @@ score:
 screenshot: https://apis.io/screenshots/fnb-corp/fnb-corp-2026-07-25T214900.png
 security:
 - kind: domain-security
-  name: Fnb Corp Domain Security
+  name: F.N.B. Corporation Domain Security
   slug: fnb-corp-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: fnb-corp

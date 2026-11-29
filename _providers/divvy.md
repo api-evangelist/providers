@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: true
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.7
-  scored_at: '2026-11-06'
+  score: 59.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 208
+- acting_count: 206
   human_in_the_loop: 0
   name: Divvy Agentic Access
-  operation_count: 326
+  operation_count: 325
   slug: divvy-agentic-access
-  summary_line: 326 operations · 208 acting
+  summary_line: 325 operations · 206 acting
 api_count: 2
 apis:
 - baseURL: https://gateway.stage.bill.com/connect
@@ -125,6 +129,7 @@ apis:
   slug: divvy-funding-accounts-api
 - baseURL: https://gateway.stage.bill.com/connect
   baseurl_source: spec
+  conformant_ops: 1
   description: The health API from Divvy — 1 operation(s) for health.
   name: Divvy Health API
   slug: divvy-health-api
@@ -228,7 +233,7 @@ apis:
   description: The vendors API from Divvy — 8 operation(s) for vendors.
   name: Divvy Vendors API
   slug: divvy-vendors-api
-artifact_total: 57
+artifact_total: 117
 asyncapis:
 - description: ''
   name: Divvy Spend Expense Webhooks
@@ -431,6 +436,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/divvy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/divvy/terms/divvy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/divvy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/divvy/privacy/divvy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/divvy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/divvy/eligibility/divvy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/divvy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/divvy/ai-preferences/divvy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/divvy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/divvy/data-license/divvy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/divvy-data-license.yml
 created: '2026-07-17'
 description: Divvy is a corporate card and spend-management platform (free software plus business credit cards) that was acquired by BILL and now operates as BILL Spend & Expense; getdivvy.com redirects to bill.com. Its API for budgets, users, virtual cards, transactions, and reimbursements is delivered through the BILL developer platform (developer.bill.com) as part of the BILL v3 API, authenticated with a Spend & Expense API token, with a documented webhook event surface, dated changelog, sandbox environment, and per-token rate limits. This profile was surfaced as an Insight Partners portfolio company and has been enriched from BILL's public developer surface.
 finops:
@@ -443,27 +473,192 @@ finops:
   template: false
 image: https://www.bill.com/product/spend-and-expense
 json_schemas:
+- name: APCardResponseDto
+  property_count: 7
+  slug: divvy-apcard-response-dto
+- name: AttachmentResponseDto
+  property_count: 4
+  slug: divvy-attachment-response-dto
+- name: BillApprovalPolicyRequestDto
+  property_count: 3
+  slug: divvy-bill-approval-policy-request-dto
+- name: BillApprovalPolicyResponseDto
+  property_count: 5
+  slug: divvy-bill-approval-policy-response-dto
+- name: BillApproveDenyActionRequestDto
+  property_count: 3
+  slug: divvy-bill-approve-deny-action-request-dto
+- name: BillCreateRequestDto
+  property_count: 12
+  slug: divvy-bill-create-request-dto
+- name: BillReadResponseDto
+  property_count: 27
+  slug: divvy-bill-read-response-dto
+- name: BillResponseDto
+  property_count: 24
+  slug: divvy-bill-response-dto
+- name: BillUpdateRequestDto
+  property_count: 12
+  slug: divvy-bill-update-request-dto
+- name: BillWithoutApproversResponseDto
+  property_count: 23
+  slug: divvy-bill-without-approvers-response-dto
 - name: BudgetCreateDto
   property_count: 21
   slug: divvy-budget-create-dto
+- name: CardAccountResponseDto
+  property_count: 13
+  slug: divvy-card-account-response-dto
+- name: CardPanTokenResponseDto
+  property_count: 1
+  slug: divvy-card-pan-token-response-dto
+- name: CardResponseDto
+  property_count: 19
+  slug: divvy-card-response-dto
+- name: ClassificationAccountingClassResponseDto
+  property_count: 8
+  slug: divvy-classification-accounting-class-response-dto
+- name: ClassificationChartOfAccountsResponseDto
+  property_count: 8
+  slug: divvy-classification-chart-of-accounts-response-dto
+- name: ClassificationItemResponseDto
+  property_count: 16
+  slug: divvy-classification-item-response-dto
+- name: CreateCardRequestDto
+  property_count: 7
+  slug: divvy-create-card-request-dto
+- name: CreateClassificationItemRequestDto
+  property_count: 12
+  slug: divvy-create-classification-item-request-dto
+- name: CreateCreditMemoRequestDto
+  property_count: 9
+  slug: divvy-create-credit-memo-request-dto
+- name: CreateCustomFieldRequestDto
+  property_count: 10
+  slug: divvy-create-custom-field-request-dto
+- name: CreateCustomFieldValueRequestDto
+  property_count: 1
+  slug: divvy-create-custom-field-value-request-dto
+- name: CreateCustomerBankAccountRequestDto
+  property_count: 6
+  slug: divvy-create-customer-bank-account-request-dto
+- name: CreditMemoResponseDto
+  property_count: 18
+  slug: divvy-credit-memo-response-dto
+- name: CreditMemoWithUsageResponseDto
+  property_count: 19
+  slug: divvy-credit-memo-with-usage-response-dto
+- name: CustomFieldResponseDto
+  property_count: 16
+  slug: divvy-custom-field-response-dto
+- name: CustomFieldValueResponseDto
+  property_count: 4
+  slug: divvy-custom-field-value-response-dto
+- name: CustomerBankAccountResponseDto
+  property_count: 11
+  slug: divvy-customer-bank-account-response-dto
+- name: CustomerContactResponseDto
+  property_count: 11
+  slug: divvy-customer-contact-response-dto
+- name: CustomerCreateRequestDto
+  property_count: 13
+  slug: divvy-customer-create-request-dto
+- name: CustomerResponseDto
+  property_count: 20
+  slug: divvy-customer-response-dto
+- name: CustomerUpdateRequestDto
+  property_count: 13
+  slug: divvy-customer-update-request-dto
+- name: DeleteCustomFieldValuesRequestDto
+  property_count: 1
+  slug: divvy-delete-custom-field-values-request-dto
+- name: DocumentCreateResponseDto
+  property_count: 1
+  slug: divvy-document-create-response-dto
+- name: DocumentResponseDto
+  property_count: 6
+  slug: divvy-document-response-dto
+- name: DocumentUploadStatusResponseDto
+  property_count: 4
+  slug: divvy-document-upload-status-response-dto
 - name: EventDto
   property_count: 7
   slug: divvy-event-dto
+- name: ExportDownloadLinkResponseDto
+  property_count: 1
+  slug: divvy-export-download-link-response-dto
+- name: HealthCheckDto
+  property_count: 1
+  slug: divvy-health-check-dto
 - name: InvoiceReplaceRequestDto
   property_count: 14
   slug: divvy-invoice-replace-request-dto
 - name: InvoiceResponseDto
   property_count: 28
   slug: divvy-invoice-response-dto
+- name: ListAllOrganizationsResponseDto
+  property_count: 3
+  slug: divvy-list-all-organizations-response-dto
+- name: ListAttachmentResponseDto
+  property_count: 3
+  slug: divvy-list-attachment-response-dto
+- name: ListBillUserApprovalsResponseDto
+  property_count: 1
+  slug: divvy-list-bill-user-approvals-response-dto
+- name: ListDocumentResponseDto
+  property_count: 3
+  slug: divvy-list-document-response-dto
+- name: ListExportResponseDto
+  property_count: 3
+  slug: divvy-list-export-response-dto
+- name: LoginRequestDto
+  property_count: 7
+  slug: divvy-login-request-dto
+- name: LoginResponseDto
+  property_count: 4
+  slug: divvy-login-response-dto
+- name: MfaChallengeValidateRequestDto
+  property_count: 5
+  slug: divvy-mfa-challenge-validate-request-dto
+- name: OrganizationBankAccountCreateRequestDto
+  property_count: 8
+  slug: divvy-organization-bank-account-create-request-dto
+- name: OrganizationBankAccountResponseDto
+  property_count: 15
+  slug: divvy-organization-bank-account-response-dto
+- name: OrganizationBankAccountUpdateRequestDto
+  property_count: 6
+  slug: divvy-organization-bank-account-update-request-dto
+- name: OrganizationBankAccountUserResponseDto
+  property_count: 7
+  slug: divvy-organization-bank-account-user-response-dto
+- name: PaginatedCardsResponseDto
+  property_count: 3
+  slug: divvy-paginated-cards-response-dto
 - name: PaymentRequestDto
   property_count: 12
   slug: divvy-payment-request-dto
 - name: PaymentResponseDto
   property_count: 28
   slug: divvy-payment-response-dto
+- name: RecordPaymentResponseDto
+  property_count: 24
+  slug: divvy-record-payment-response-dto
+- name: ReplaceCreditMemoRequestDto
+  property_count: 9
+  slug: divvy-replace-credit-memo-request-dto
+- name: ReplaceCreditMemoWithIdRequestDto
+  property_count: 10
+  slug: divvy-replace-credit-memo-with-id-request-dto
 - name: SendTestEventRequestDto
   property_count: 12
   slug: divvy-send-test-event-request-dto
+- name: SessionInfoResponseDto
+  property_count: 4
+  slug: divvy-session-info-response-dto
+- name: StatusDto
+  property_count: 1
+  slug: divvy-status-dto
 - name: SubscriptionRequestDto
   property_count: 4
   slug: divvy-subscription-request-dto
@@ -479,6 +674,21 @@ json_schemas:
 - name: TransactionResponseDto
   property_count: 54
   slug: divvy-transaction-response-dto
+- name: UpdateCardRequestDto
+  property_count: 7
+  slug: divvy-update-card-request-dto
+- name: UpdateClassificationItemRequestDto
+  property_count: 12
+  slug: divvy-update-classification-item-request-dto
+- name: UpdateClassificationItemWithIdRequestDto
+  property_count: 13
+  slug: divvy-update-classification-item-with-id-request-dto
+- name: UpdateCreditMemoRequestDto
+  property_count: 9
+  slug: divvy-update-credit-memo-request-dto
+- name: UpdateCustomFieldRequestDto
+  property_count: 8
+  slug: divvy-update-custom-field-request-dto
 jsonld:
 - class_count: 120
   name: Divvy Context
@@ -489,13 +699,13 @@ modified: '2026-07-18'
 name: Divvy
 nav: Providers
 network: true
-overview: 'Divvy publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attachments API, Authentication API, Bill Approvals API, and 32 more. Tagged areas include Company, Payments, Spend Management, Corporate Cards, and Expense Management.
+overview: 'Divvy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Attachments API, Authentication API, Bill Approvals API, and 32 more. Tagged areas include Company, Payments, Spend Management, Corporate Cards, and Expense Management.
 
 
   The Divvy catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Divvy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
+  Divvy''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 41 more developer resources.'
 plans:
 - name: Divvy Plans Pricing
   plan_count: 7
@@ -503,7 +713,7 @@ plans:
 - name: Divvy Price Estimates
   plan_count: 0
   slug: divvy-price-estimates
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Divvy Rate Limits
@@ -523,23 +733,40 @@ rules:
   slug: divvy-rules
 score:
   band: exemplar
-  composite: 66.6
+  composite: 68.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 66.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 79.8
     catalog_earned_first_party: 24.0
     catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 71.8
+    contract_quality: 74.4
     developer_ergonomics: 66.7
-    discoverability: 50.0
-    operational_transparency: 68.4
-  previous_composite: 60.9
+    discoverability: 62.5
+    operational_transparency: 66.7
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -555,9 +782,9 @@ score:
     regime: Payments
     regime_id: payments
     score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2

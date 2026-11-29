@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.9
-  scored_at: '2026-11-06'
+  score: 24.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://ci.woodpecker-ci.org/api
@@ -60,6 +64,7 @@ apis:
   slug: woodpecker-ci-events-api
 - baseURL: https://ci.woodpecker-ci.org/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Forges API from Woodpecker CI — 2 operation(s) for forges.
   name: Woodpecker CI Forges API
   slug: woodpecker-ci-forges-api
@@ -70,6 +75,7 @@ apis:
   slug: woodpecker-ci-organization-api
 - baseURL: https://ci.woodpecker-ci.org/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Organization permissions API from Woodpecker CI — 1 operation(s) for organization permissions.
   name: Woodpecker CI Organization permissions API
   slug: woodpecker-ci-organization-permissions-api
@@ -140,6 +146,7 @@ apis:
   slug: woodpecker-ci-secrets-api
 - baseURL: https://ci.woodpecker-ci.org/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Woodpecker CI — 5 operation(s) for system.
   name: Woodpecker CI System API
   slug: woodpecker-ci-system-api
@@ -314,12 +321,17 @@ common:
   title: ''
   type: Protobuf
   url: grpc/woodpecker-ci-rpc.proto
+- group: operate
+  href: https://artifacts.apis.io/woodpecker-ci/deprecation/woodpecker-ci-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/woodpecker-ci-deprecation-policy.yml
 created: '2026-08-27'
 description: 'Woodpecker CI is a free, open-source (Apache-2.0) continuous integration and delivery engine, forked from Drone and maintained by a community organization on GitHub. It is self-hosted: an operator runs a Woodpecker server plus one or more agents (Docker, Kubernetes, or local backends) against a Git forge — GitHub, GitLab, Gitea, Forgejo, or Bitbucket. Pipelines are declared in `.woodpecker/` YAML workflow files validated by a published JSON Schema, and every server exposes a documented Swagger 2.0 REST API under /api covering repositories, pipelines, secrets, registries, crons, agents, forges, orgs and users, plus Server-Sent Event streams for pipeline events and step logs. Agents talk to the server over a published gRPC/protobuf contract. A first-party Go client library (woodpecker-go), a woodpecker-cli command line tool, DEB/RPM packages, container images and a Helm chart are all published by the project.'
 finops:
 - has_sources: true
   method: derived
-  name: Woodpecker Ci Finops
+  name: Woodpecker CI Finops
   primary_unit: ''
   service_category: ''
   slug: woodpecker-ci-finops
@@ -334,21 +346,21 @@ modified: '2026-08-27'
 name: Woodpecker CI
 nav: Providers
 network: true
-overview: 'Woodpecker CI publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Badges API, Events API, and 19 more. Tagged areas include Company, Continuous Integration, Continuous Delivery, DevOps, and Developer Tools.
+overview: 'Woodpecker CI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Agents API, Badges API, Events API, and 19 more. Tagged areas include Company, Continuous Integration, Continuous Delivery, DevOps, and Developer Tools.
 
 
   The Woodpecker CI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Woodpecker CI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 26 more developer resources.'
+  Woodpecker CI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, changelog, authentication, and 27 more developer resources.'
 plans:
-- name: Woodpecker Ci Plans Pricing
+- name: Woodpecker CI Plans Pricing
   plan_count: 0
   slug: woodpecker-ci-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Woodpecker Ci Rate Limits
+  name: Woodpecker CI Rate Limits
   slug: woodpecker-ci-rate-limits
 rules:
 - authorship: generated
@@ -365,9 +377,26 @@ rules:
   slug: woodpecker-ci-rules
 score:
   band: developing
-  composite: 43.5
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.92
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -380,8 +409,8 @@ score:
     contract_quality: 49.8
     developer_ergonomics: 80.4
     discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 43.5
+    operational_transparency: 47.6
+  previous_composite: 43.9
   provenance:
     conformance: derived
     contracts:
@@ -397,8 +426,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -406,15 +435,15 @@ score:
 screenshot: https://apis.io/screenshots/woodpecker-ci/woodpecker-ci-2026-09-02T170920.png
 security:
 - kind: authentication
-  name: Woodpecker Ci Authentication
+  name: Woodpecker CI Authentication
   slug: woodpecker-ci-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Woodpecker Ci Domain Security
+  name: Woodpecker CI Domain Security
   slug: woodpecker-ci-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Woodpecker Ci Vulnerability Disclosure
+  name: Woodpecker CI Vulnerability Disclosure
   slug: woodpecker-ci-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

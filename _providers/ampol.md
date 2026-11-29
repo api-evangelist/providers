@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -79,6 +83,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.ampol.com.au/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/ampol/terms/ampol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ampol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ampol/privacy/ampol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ampol-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ampol/data-license/ampol-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ampol-data-license.yml
 created: '2026-10-21'
 description: 'Ampol is an Australian transport fuels and convenience retailer, operating since 1900, that describes itself as Australia''s leader in transport fuels. Its network of service stations supplies petrol and diesel, AmpCharge EV charging, AmpolCard fuel cards and business solutions, wholesale fuel with published terminal gate pricing, Foodary convenience food, everyday rewards and Mobil lubricants. Surfaced via the API Evangelist harvest backlog (source: australia-apidays-2026).'
 image: https://www.ampol.com.au/stardust/logos/ampol_nav_logo.svg
@@ -90,32 +109,43 @@ network: true
 overview: 'Ampol is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Fuel, Retail, and EV Charging.
 
 
-  Ampol''s developer surface includes support, pricing, engineering blog, and 6 more developer resources.'
+  Ampol''s developer surface includes support, pricing, engineering blog, and 9 more developer resources.'
 plans:
 - name: Ampol Plans Pricing
   plan_count: 0
   slug: ampol-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Ampol Rate Limits
   slug: ampol-rate-limits
 score:
-  band: minimal
-  composite: 8.0
+  band: emerging
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 13.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.49
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -131,7 +161,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.3
+  previous_composite: 12.5
   provenance:
     mcp: derived
   regulatory:
@@ -139,9 +169,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

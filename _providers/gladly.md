@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 40
   human_in_the_loop: 0
@@ -72,106 +76,358 @@ apis:
   baseurl_source: declared
   description: An **Agent** represents the user profile of a person who helps customers in Gladly. The API allows you to lookup Agents who participated in conversations with customers.
   name: Gladly Agents API
+  phrasing_intents:
+  - id: getAgents
+    intent: List agents
+    question: Which agents are set up in our Gladly account?
+  - id: getAgent
+    intent: Get an agent profile
+    question: What are the details of a specific agent?
+  - id: getAgentCallRecording
+    intent: Check an agent's call recording status
+    question: Is call recording currently on for a particular agent?
+  - id: updateAgentCallRecording
+    intent: Turn call recording on or off for an agent
+    question: How do I start recording calls for an agent?
+  phrasing_ops: 4
   slug: gladly-agents-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: The **Answer Management API** allows you to create, update, and delete Answers in Gladly. To create an Answer with content, two calls would be needed. One call to create an Answer and subsequent call(
   name: Gladly Answer Management API
+  phrasing_intents:
+  - id: addAnswer
+    intent: Add a knowledge base answer
+    question: How do I add a new answer to the knowledge base?
+  - id: getAnswerById
+    intent: Get a knowledge base answer
+    question: What does a particular knowledge base answer contain?
+  - id: updateAnswer
+    intent: Update a knowledge base answer
+    question: Can I change the description of an existing knowledge base answer?
+  - id: deleteAnswer
+    intent: Delete a knowledge base answer
+    question: How do I remove an answer from the knowledge base?
+  - id: getAnswerContentByLanguageAndType
+    intent: Get an answer's content in a language
+    question: What does a knowledge base answer say in a given language?
+  - id: addAnswerContentByLanguageAndType
+    intent: Add or update an answer's content in a language
+    question: How do I add the English version of an answer?
+  - id: deleteAnswerContentByLanguageAndType
+    intent: Delete an answer's content in a language
+    question: How do I remove an answer's content in a specific language?
+  phrasing_ops: 7
   slug: gladly-answer-management-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: An **Audience** represents a brand (or segment) specially for a multi-brand company. They are used to categorize Answers, Help Centers and Chats for the specific brands. The API allows you to lookup t
   name: Gladly Audiences API
+  phrasing_intents:
+  - id: getAudiences
+    intent: List audiences
+    question: Which audiences are defined in my Gladly account?
+  phrasing_ops: 1
   slug: gladly-audiences-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: '**Business Hours** define the operating schedule for your organization. They determine when your organization is available to handle customer communications and can be used to control routing, auto-re'
   name: Gladly Business Hours API
+  phrasing_intents:
+  - id: getBusinessHours
+    intent: List business hours configurations
+    question: What business hours configurations exist in my organization?
+  - id: createBusinessHours
+    intent: Create a business hours configuration
+    question: How do I add a new set of business hours for a team?
+  - id: getBusinessHoursById
+    intent: Get a business hours configuration
+    question: What office hours are set for a particular configuration?
+  - id: updateBusinessHours
+    intent: Update a business hours configuration
+    question: How do I change the office hours on an existing configuration?
+  - id: deleteBusinessHours
+    intent: Delete a business hours configuration
+    question: Can I delete a business hours configuration?
+  phrasing_ops: 5
   slug: gladly-business-hours-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: 'Communications API enables you to programmatically send messages to your customers. These messages are non-routable and non-searchable. ### Agent View ![Agent View](assets/agent-sms.png) ### Consumer '
   name: Gladly Communications API
+  phrasing_intents:
+  - id: sendSMS
+    intent: Send an SMS to a customer
+    question: How do I text a customer a one-off message from a phone number?
+  - id: sendEmail
+    intent: Send an email to a customer
+    question: How do I email a customer without starting a conversation?
+  phrasing_ops: 2
   slug: gladly-communications-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: '## Conversation A **Conversation** in Gladly contains the timeline of activity for a customer including communications to and from your organization along with other internal and external activity. Co'
   name: Gladly Conversations API
+  phrasing_intents:
+  - id: getConversations
+    intent: List a customer's conversations
+    question: What conversations has a customer had with our support?
+  - id: getConversation
+    intent: Get a conversation's metadata
+    question: Who is assigned to a conversation and what topics does it have?
+  - id: patchConversation
+    intent: Assign or close a conversation
+    question: How do I reassign a conversation to another agent?
+  - id: createItem
+    intent: Add a non-routable item to a customer's timeline
+    question: How do I add a note to a customer's timeline without creating a conversation?
+  - id: getItem
+    intent: Get a conversation item
+    question: What content is stored in a conversation item?
+  - id: deleteItem
+    intent: Delete a customer activity item
+    question: Can I delete a customer activity item from the timeline?
+  - id: getMedia
+    intent: Download a recording attached to an item
+    question: How do I download the audio recording of a voicemail item?
+  - id: getVoiceTranscript
+    intent: Get a voicemail or call transcript
+    question: Can I get a transcript of a phone call or voicemail?
+  phrasing_ops: 19
   slug: gladly-conversations-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A **Customer** in Gladly represents information about a customer of your organization including their profile, contact information, notes, and transactions. Customers API allows you to add, update, an
   name: Gladly Customers API
+  phrasing_intents:
+  - id: createCustomer
+    intent: Create a customer profile
+    question: How do I create a new customer profile in Gladly?
+  - id: findCustomers
+    intent: Find a customer profile
+    question: How do I look up a customer by phone number?
+  - id: getCustomer
+    intent: Get a customer profile
+    question: What are the details of a specific customer?
+  - id: updateCustomer
+    intent: Update a customer profile
+    question: How do I change a customer's email address?
+  - id: deleteCustomer
+    intent: Delete a customer and their conversations
+    question: How do I delete a customer and all their conversations?
+  phrasing_ops: 5
   slug: gladly-customers-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: An **Event** is something that has happened in Gladly. The Events API allows you to extract event details from the past 24 hours.
   name: Gladly Events API
+  phrasing_intents:
+  - id: getApiV1Events
+    intent: Stream agent status and availability events
+    question: How do I see agent status and availability changes in real time?
+  phrasing_ops: 1
   slug: gladly-events-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: Export API is a simple, comprehensive, file-based data export. You can export the lifetime of your customers' conversations in Gladly to a central data repository such as your data warehouse or data l
   name: Gladly Export API
+  phrasing_intents:
+  - id: findSchedules
+    intent: List data export schedules
+    question: Which data export schedules are configured for my organization?
+  - id: findJobs
+    intent: List data export jobs
+    question: Which data export jobs ran in the last 14 days?
+  - id: getJob
+    intent: Get a data export job
+    question: What is the status of a specific data export job?
+  - id: deleteJob
+    intent: Delete a data export job
+    question: Can I delete an export job that has already finished?
+  - id: getFile
+    intent: Download a file from an export job
+    question: How do I download a file generated by a data export job?
+  phrasing_ops: 5
   slug: gladly-export-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: Freeform Topics allow you to associate granular data like Order Number to a Conversation. This data can be accessed for analysis via APIs, Webhooks, and AWS EventBridge. They are powered by custom att
   name: Gladly Freeform Topics API
+  phrasing_intents:
+  - id: getCustomAttribute
+    intent: Look up a custom attribute
+    question: How do I read a custom attribute by its ID?
+  phrasing_ops: 1
   slug: gladly-freeform-topics-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: An **Inbox** receives customer communications in Gladly. The communications route to the inbox according to channel and destination endpoint configuration. For example, all calls to a specific phone n
   name: Gladly Inboxes API
+  phrasing_intents:
+  - id: getInboxes
+    intent: List inboxes
+    question: Which inboxes exist in my account?
+  - id: getInbox
+    intent: Get an inbox
+    question: What are the details of one inbox?
+  phrasing_ops: 2
   slug: gladly-inboxes-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: An **Organization** contains metadata about your company that Gladly is configured with.
   name: Gladly Organization API
+  phrasing_intents:
+  - id: getOrganization
+    intent: Get my organization's metadata
+    question: What metadata is stored about my organization?
+  phrasing_ops: 1
   slug: gladly-organization-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: The Payloads API from Gladly — 1 operation(s) for payloads.
   name: Gladly Payloads API
+  phrasing_intents:
+  - id: Events
+    intent: Receive Gladly webhook events
+    question: How does Gladly notify my service of events?
+  phrasing_ops: 1
   slug: gladly-payloads-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A proactive conversation consists of a **campaign** and **recipients**. This APIs intended use-case would be to provide status updates to a customer and not for marketing purposes.
   name: Gladly Proactive Conversations API
+  phrasing_intents:
+  - id: createRecipientCollection
+    intent: Create a recipient collection for a proactive campaign
+    question: How do I add a batch of contacts to a proactive campaign?
+  phrasing_ops: 1
   slug: gladly-proactive-conversations-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A **Public Answer** in Gladly represents a consumer-facing Answer. The Public Answers API allows you to search and retrieve Public Answers (created directly in the Gladly UI), which you can display in
   name: Gladly Public Answer API
+  phrasing_intents:
+  - id: searchAnswers
+    intent: Search public help center answers
+    question: How do I find help center answers that match a customer's search?
+  - id: listAnswers
+    intent: List public answers for an audience
+    question: What public answers are available to a given audience?
+  - id: getAnswerTitles
+    intent: List Help Center answer titles
+    question: What answer titles are configured in a Help Center's sections?
+  - id: getAnswer
+    intent: Get a public answer
+    question: How do I fetch the full text of one public answer?
+  phrasing_ops: 4
   slug: gladly-public-answer-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A **Report** in Gladly contains metrics that you need to run the contact center. Reports API allows you to access Gladly's reports programatically.
   name: Gladly Reports API
+  phrasing_intents:
+  - id: postApiV1Reports
+    intent: Generate a report from a metric set
+    question: How do I download a report as CSV for a date range?
+  - id: postApiV1ReportsWorkSessionEvents
+    intent: Report work session events
+    question: How do I get the work session events report for a time range?
+  phrasing_ops: 2
   slug: gladly-reports-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A task is a way to create and do internal follow-up work for a customer within Gladly. Tasks have a due date, an assignee, a description of what is needed for a customer, and can be commented on. Thes
   name: Gladly Tasks API
+  phrasing_intents:
+  - id: createTaskAndCustomer
+    intent: Create a task and customer at the same time
+    question: How do I add a task to a customer's timeline and create the customer if they don't exist?
+  - id: createTask
+    intent: Add a task to an existing customer's timeline
+    question: How do I add a follow-up task to a customer's existing timeline?
+  - id: getTasks
+    intent: List a customer's tasks
+    question: What tasks are open on a customer's timeline?
+  - id: updateTask
+    intent: Update a task
+    question: How do I change the due date of an existing task?
+  - id: getTask
+    intent: Get a task
+    question: What is the status and due date of a specific task?
+  - id: createTaskComment
+    intent: Comment on a task
+    question: How do I add a comment to a task?
+  - id: getTaskComments
+    intent: List comments on a task
+    question: What comments have been left on a task?
+  - id: getTaskComment
+    intent: Get a task comment
+    question: What did a specific agent write in a task comment?
+  phrasing_ops: 8
   slug: gladly-tasks-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A **Team** represents a group of Agents. They may handle particular **Inboxes** or types of work within Gladly.
   name: Gladly Teams API
+  phrasing_intents:
+  - id: getTeams
+    intent: List support teams
+    question: Which support teams exist in our Gladly account?
+  - id: getTeam
+    intent: Get a support team
+    question: How do I look up one support team by its ID?
+  phrasing_ops: 2
   slug: gladly-teams-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A **Topic** is a way of labeling a conversation in Gladly for specific business purposes. For example, an agent may apply the topic "Return" to a conversation where a customer returns merchandise. Top
   name: Gladly Topics API
+  phrasing_intents:
+  - id: getTopics
+    intent: List conversation topics
+    question: What topics are available for routing customer conversations?
+  - id: addTopic
+    intent: Add a conversation topic
+    question: How do I add a new topic for routing customer conversations?
+  - id: getTopic
+    intent: Get a conversation topic
+    question: What is the name and parent of a specific topic?
+  - id: updateTopic
+    intent: Rename or re-parent a topic
+    question: How do I rename a topic?
+  phrasing_ops: 4
   slug: gladly-topics-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: The User Identity API from Gladly — 1 operation(s) for user identity.
   name: Gladly User Identity API
+  phrasing_intents:
+  - id: createUserIdentityJWT
+    intent: Create a JWT for a customer identity
+    question: How do I authenticate a customer with Chat using their identity?
+  phrasing_ops: 1
   slug: gladly-user-identity-api
 - baseURL: https://organization.gladly.com/api/v1
   baseurl_source: declared
   description: A **Webhook** is a way to send notifications about Gladly events as a POST request to the endpoint of your choice.
   name: Gladly Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Create a webhook
+    question: How do I set up a new webhook to receive events?
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are configured for my organization?
+  - id: updateWebhook
+    intent: Update a webhook
+    question: How do I change the URL a webhook posts to?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events permanently?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What events and URL does a specific webhook use?
+  phrasing_ops: 5
   slug: gladly-webhooks-api
 artifact_total: 171
 collections:
@@ -423,6 +679,26 @@ common:
   title: ''
   type: Customers
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/gladly/terms/gladly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gladly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gladly/privacy/gladly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gladly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gladly/eligibility/gladly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gladly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/gladly/data-license/gladly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gladly-data-license.yml
 created: '2026-05-24'
 description: Gladly is a San Francisco–based people-centered customer service AI platform. The Gladly Hero agent workspace unifies voice, chat, SMS, email, and social into a single, channel-agnostic conversation per Customer, while Gladly Sidekick AI handles routine resolutions, drafts replies, and hands off to humans with full context. Brands integrate via the REST API, the Chat SDK (Web/iOS/Android), the Help Center widget, the embedded App Platform, webhooks, and a brand-hosted Lookup API. Customers include JetBlue, Allbirds, Crate & Barrel, Warby Parker, Ulta, Nordstrom, TUMI, UGG, Tory Burch, and Breeze Airways.
 examples:
@@ -621,13 +897,13 @@ modified: '2026-09-16'
 name: Gladly
 nav: Providers
 network: true
-overview: 'Gladly publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Answer Management API, Audiences API, and 25 more. Tagged areas include Customer Service, Customer Experience, Contact Center, AI Customer Service, and Conversations.
+overview: 'Gladly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Agents API, Answer Management API, Audiences API, and 25 more. Tagged areas include Customer Service, Customer Experience, Contact Center, AI Customer Service, and Conversations.
 
 
   The Gladly catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Gladly''s developer surface includes authentication, developer portal, documentation, API reference, support, getting-started guide, pricing, and 19 more developer resources.'
+  Gladly''s developer surface includes authentication, developer portal, documentation, API reference, support, getting-started guide, pricing, and 23 more developer resources.'
 plans:
 - name: Gladly Plans Pricing
   plan_count: 0
@@ -663,9 +939,26 @@ rules:
   slug: gladly-rules
 score:
   band: developing
-  composite: 50.8
+  composite: 53.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 52.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.4
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 31
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
@@ -673,13 +966,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 64.6
+    contract_quality: 70.2
     developer_ergonomics: 82.1
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 50.8
+    discoverability: 64.3
+    operational_transparency: 9.5
+  previous_composite: 53.4
   provenance:
     agentic_access: derived
     contracts:
@@ -692,9 +985,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -105,6 +109,16 @@ common:
   title: ''
   type: SecondaryMarketListing
   url: https://forgeglobal.com/flexgen-power-systems_stock/
+- group: other
+  href: https://artifacts.apis.io/flexgen-power-systems/privacy/flexgen-power-systems-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flexgen-power-systems-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flexgen-power-systems/compliance/flexgen-power-systems-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flexgen-power-systems-compliance.yml
 coverage:
   checked: '2026-08-16'
   detail: FlexGen markets "automated APIs" and "historian data API access" as HybridOS features but publishes no developer portal or reference anywhere on flexgen.com — api./docs./developer. subdomains do not resolve in DNS, and the only route to HybridOS documentation is the login-gated Noloco customer portal at portal.flexgen.com, which requires an active tenant.
@@ -132,21 +146,32 @@ network: true
 overview: 'FlexGen Power Systems is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Energy Storage, Battery Energy Storage, and Energy Management.
 
 
-  FlexGen Power Systems'' developer surface includes engineering blog, support, and 12 more developer resources.'
+  FlexGen Power Systems'' developer surface includes engineering blog, support, and 14 more developer resources.'
 plans:
-- name: Flexgen Power Systems Plans Pricing
+- name: FlexGen Power Systems Plans Pricing
   plan_count: 0
   slug: flexgen-power-systems-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Flexgen Power Systems Rate Limits
+  name: FlexGen Power Systems Rate Limits
   slug: flexgen-power-systems-rate-limits
 score:
   band: emerging
-  composite: 14.5
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 13.2
+      score: 11.5
+      weight: 0.15
+    base: 15.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.75
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -154,13 +179,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 2.6
-  previous_composite: 14.5
+    operational_transparency: 4.8
+  previous_composite: 14.8
   provenance:
     conformance: first-party
   regulatory:
@@ -168,9 +193,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -179,11 +204,11 @@ score:
 screenshot: https://apis.io/screenshots/flexgen-power-systems/flexgen-power-systems-2026-09-02T145524.png
 security:
 - kind: domain-security
-  name: Flexgen Power Systems Domain Security
+  name: FlexGen Power Systems Domain Security
   slug: flexgen-power-systems-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Flexgen Power Systems Trust Center
+  name: FlexGen Power Systems Trust Center
   slug: flexgen-power-systems-trust-center
   summary_line: ISO 9001:2015
 slug: flexgen-power-systems

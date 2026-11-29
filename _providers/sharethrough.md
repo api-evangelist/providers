@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST-ish reporting API enabling publishers to pull programmatic performance data for their Sharethrough inventory. A single POST /v2/programmatic endpoint takes a query object (startDate, endDate, gro
@@ -173,6 +177,26 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/sharethrough-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/sharethrough/terms/sharethrough-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sharethrough-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sharethrough/privacy/sharethrough-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sharethrough-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sharethrough/eligibility/sharethrough-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sharethrough-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharethrough/data-license/sharethrough-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sharethrough-data-license.yml
 created: '2026-06-13'
 description: 'Sharethrough is an omnichannel programmatic advertising exchange (SSP) for native, display, video and CTV inventory, and one of the largest independent ad marketplaces. Publishers monetise through the Prebid.js header-bidding adapter and server-to-server OpenRTB; demand partners buy through the exchange. Two API surfaces exist: a bearer-token Publisher Reporting API at publisher-api.sharethrough.com/v2 whose public reference is now behind a support-site sign-in, and the unauthenticated OpenRTB bid endpoint at btlr.sharethrough.com/universal/v1 used by the Prebid adapter. The company''s richest machine-readable artifact is its IAB sellers.json (5,189 sellers). Sharethrough merged with Equativ in 2024 and has operated under the Equativ brand since June 2025; the Sharethrough exchange and its endpoints continue to run.'
 finops:
@@ -200,21 +224,32 @@ overview: 'Sharethrough is listed with 2 APIs on the [APIs.io](https://apis.io/)
   The Sharethrough catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Sharethrough''s developer surface includes documentation, support, engineering blog, authentication, and 22 more developer resources.'
+  Sharethrough''s developer surface includes documentation, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
 - name: Sharethrough Plans Pricing
   plan_count: 2
   slug: sharethrough-plans-pricing
-random_paper: 4
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Sharethrough Rate Limits
   slug: sharethrough-rate-limits
 score:
   band: thin
-  composite: 30.7
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 30.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.41
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 56.0
     catalog_earned_first_party: 8.0
     catalog_gap: 59.0
@@ -222,13 +257,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 18.2
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 30.7
+    operational_transparency: 4.8
+  previous_composite: 31.4
   provenance:
     conformance: first-party
   regulatory:
@@ -236,9 +271,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

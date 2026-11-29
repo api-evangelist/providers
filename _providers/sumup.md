@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.3
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
-  name: Sumup Agentic Access
+  name: SumUp Agentic Access
   operation_count: 39
   slug: sumup-agentic-access
   summary_line: 39 operations · 19 acting · 1 human-in-the-loop
@@ -56,51 +60,188 @@ apis:
   baseurl_source: declared
   description: Checkouts represent online payment sessions that you create before attempting to charge a payer. A checkout captures the payment intent, such as the amount, currency, merchant, and optional customer o
   name: SumUp Checkouts API
+  phrasing_intents:
+  - id: GetPaymentMethods
+    intent: List payment methods available for a checkout
+    question: Which card and digital wallet payment methods can I offer a customer?
+  - id: CreateCheckout
+    intent: Create a payment checkout
+    question: How do I create a checkout for a customer to pay me?
+  - id: ListCheckouts
+    intent: List checkouts
+    question: Which checkouts have I created?
+  - id: GetCheckout
+    intent: Retrieve a checkout
+    question: Has a customer paid the checkout I sent them?
+  - id: ProcessCheckout
+    intent: Charge a customer's payment method
+    question: How do I charge a customer's card after they pay a checkout?
+  - id: DeactivateCheckout
+    intent: Deactivate a checkout
+    question: Can I cancel a checkout before it is paid?
+  - id: CreateApplePaySession
+    intent: Create an Apple Pay session for a checkout
+    question: How do I start Apple Pay for a checkout in a browser?
+  phrasing_ops: 7
   slug: sumup-checkouts-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: 'Allow your regular customers to save their information with the Customers model. This will prevent re-entering payment instrument information for recurring payments on your platform. Depending on the '
   name: SumUp Customers API
+  phrasing_intents:
+  - id: CreateCustomer
+    intent: Save a customer
+    question: How do I save a customer's details so I can charge them later?
+  - id: GetCustomer
+    intent: Look up a saved customer
+    question: How do I retrieve a customer I already saved?
+  - id: UpdateCustomer
+    intent: Update a saved customer
+    question: Can I change a saved customer's name or email?
+  - id: ListPaymentInstruments
+    intent: List a customer's saved cards
+    question: Which cards are saved for a customer?
+  - id: DeactivatePaymentInstrument
+    intent: Remove a saved card
+    question: How do I remove a card from a customer's saved instruments?
+  phrasing_ops: 5
   slug: sumup-customers-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: Endpoints to manage account members. Members are users that have membership within merchant accounts.
   name: SumUp Members API
+  phrasing_intents:
+  - id: ListMerchantMembers
+    intent: List members of a merchant
+    question: Who are the members of my merchant?
+  - id: CreateMerchantMember
+    intent: Add a member to a merchant
+    question: How do I add a new person to my merchant?
+  - id: GetMerchantMember
+    intent: Get a merchant member
+    question: What roles does a specific member have?
+  - id: UpdateMerchantMember
+    intent: Update a merchant member
+    question: How do I change a member's roles?
+  - id: DeleteMerchantMember
+    intent: Remove a member from a merchant
+    question: How do I remove someone from my merchant?
+  phrasing_ops: 5
   slug: sumup-members-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: Endpoints to manage user's memberships. Memberships are used to connect the user to merchant accounts and to grant them access to the merchant's resources via roles.
   name: SumUp Memberships API
+  phrasing_intents:
+  - id: ListMemberships
+    intent: List memberships
+    question: Which memberships do I have access to?
+  phrasing_ops: 1
   slug: sumup-memberships-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: Merchant account represents a single business entity at SumUp.
   name: SumUp Merchants API
+  phrasing_intents:
+  - id: GetMerchant
+    intent: Look up a merchant
+    question: How do I look up a merchant's details by its code?
+  - id: ListPersons
+    intent: List a merchant's persons
+    question: Who are the persons linked to a merchant?
+  - id: GetPerson
+    intent: Look up one person on a merchant
+    question: How do I fetch a single person on a merchant account?
+  phrasing_ops: 3
   slug: sumup-merchants-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: The Payouts model will allow you to track funds you’ve received from SumUp. You can receive a detailed payouts list with information like dates, fees, references and statuses, using the `List payouts`
   name: SumUp Payouts API
+  phrasing_intents:
+  - id: ListPayoutsV1
+    intent: List payouts and deductions
+    question: How much has been paid out to me and what was deducted?
+  phrasing_ops: 1
   slug: sumup-payouts-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: A reader represents a device that accepts payments. You can use the SumUp Solo to accept in-person payments.
   name: SumUp Readers API
+  phrasing_intents:
+  - id: ListReaders
+    intent: List card readers on a merchant account
+    question: Which card readers are registered to my merchant account?
+  - id: CreateReader
+    intent: Pair a new card reader to a merchant
+    question: How do I pair a new card reader to my account?
+  - id: GetReader
+    intent: Retrieve a card reader
+    question: What is the current status and battery level of one of my readers?
+  - id: DeleteReader
+    intent: Remove a card reader from a merchant
+    question: How do I unpair a card reader I no longer use?
+  - id: UpdateReader
+    intent: Rename or update a reader
+    question: Can I rename a card reader to make it easier to identify?
+  - id: CreateReaderCheckout
+    intent: Start a payment on a card reader
+    question: How do I start a card payment on a reader?
+  - id: GetReaderStatus
+    intent: Check a reader's status and screen
+    question: What screen is my card reader currently showing?
+  - id: CreateReaderTerminate
+    intent: Cancel a payment on a card reader
+    question: How do I cancel a payment that is still waiting on a reader?
+  phrasing_ops: 8
   slug: sumup-readers-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: The Receipts model obtains receipt-like details for specific transactions.
   name: SumUp Receipts API
+  phrasing_intents:
+  - id: GetReceipt
+    intent: Get a receipt for a transaction
+    question: Can I pull the receipt details for a transaction?
+  phrasing_ops: 1
   slug: sumup-receipts-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: Endpoints to manage custom roles. Custom roles allow you to tailor roles from individual permissions to match your needs. Once created, you can assign your custom roles to your merchant account member
   name: SumUp Roles API
+  phrasing_intents:
+  - id: ListMerchantRoles
+    intent: List a merchant's custom roles
+    question: Which custom roles have been defined for my merchant?
+  - id: CreateMerchantRole
+    intent: Create a custom role
+    question: How do I create a custom role with specific permissions for my staff?
+  - id: GetMerchantRole
+    intent: Retrieve a custom role
+    question: What permissions does a particular role grant?
+  - id: DeleteMerchantRole
+    intent: Delete a custom role
+    question: Can I remove a custom role I no longer use?
+  - id: UpdateMerchantRole
+    intent: Update a custom role
+    question: Can I change the permissions on an existing role?
+  phrasing_ops: 5
   slug: sumup-roles-api
 - baseURL: https://api.sumup.com
   baseurl_source: declared
   description: Transactions represent completed or attempted payment operations processed for a merchant account. A transaction contains the core payment result, such as the amount, currency, payment method, creatio
   name: SumUp Transactions API
+  phrasing_intents:
+  - id: RefundTransaction
+    intent: Refund a transaction
+    question: How do I refund a customer's card payment?
+  - id: GetTransactionV2.1
+    intent: Get a transaction
+    question: What are the full details of one transaction?
+  - id: ListTransactionsV2.1
+    intent: List a merchant's transaction history
+    question: What transactions have been processed on my account?
+  phrasing_ops: 3
   slug: sumup-transactions-api
 artifact_total: 143
 collections:
@@ -281,7 +422,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Sumup Finops
+  name: SumUp Finops
   primary_unit: in-person transaction
   service_category: ''
   slug: sumup-finops
@@ -594,7 +735,7 @@ modified: '2026-06-13'
 name: SumUp
 nav: Providers
 network: true
-overview: 'SumUp publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkouts API, Customers API, Members API, and 7 more. Tagged areas include Payments, Point-of-Sale, Card Reader, Checkout, and Fintech.
+overview: 'SumUp publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Checkouts API, Customers API, Members API, and 7 more. Tagged areas include Payments, Point-of-Sale, Card Reader, Checkout, and Fintech.
 
 
   The SumUp catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -602,16 +743,16 @@ overview: 'SumUp publishes 10 API contracts indexed on the [APIs.io](https://api
 
   SumUp''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, and 18 more developer resources.'
 plans:
-- name: Sumup Plans Pricing
+- name: SumUp Plans Pricing
   plan_count: 7
   slug: sumup-plans-pricing
-- name: Sumup Price Estimates
+- name: SumUp Price Estimates
   plan_count: 0
   slug: sumup-price-estimates
-random_paper: 18
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Sumup Rate Limits
+  name: SumUp Rate Limits
   slug: sumup-rate-limits
 rules:
 - authorship: generated
@@ -626,38 +767,60 @@ rules:
     warn: 4
   slug: sumup-jsonschema-spectral-rules
 scopes:
-- name: Sumup Scopes
+- name: SumUp Scopes
   scope_count: 10
   slug: sumup-scopes
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 46.3
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: base
+      contribution: 0.69
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.88
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 57.3
     catalog_earned_first_party: 12.0
     catalog_gap: 57.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 60.9
+    contract_quality: 60.3
     developer_ergonomics: 28.6
     discoverability: 68.3
-    operational_transparency: 52.6
+    operational_transparency: 47.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 45.0
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 10
     mcp: first-party
   regulatory:
@@ -666,8 +829,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -675,15 +838,15 @@ score:
 screenshot: https://apis.io/screenshots/sumup/sumup-2026-06-20T194647.png
 security:
 - kind: authentication
-  name: Sumup Authentication
+  name: SumUp Authentication
   slug: sumup-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Sumup Domain Security
+  name: SumUp Domain Security
   slug: sumup-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sumup Vulnerability Disclosure
+  name: SumUp Vulnerability Disclosure
   slug: sumup-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: sumup

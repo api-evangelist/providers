@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,21 +39,22 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.9
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 0
-  name: Danske Bank Uk Agentic Access
-  operation_count: 81
+  name: Danske Bank (UK) Agentic Access
+  operation_count: 82
   slug: danske-bank-uk-agentic-access
-  summary_line: 81 operations · 26 acting
+  summary_line: 82 operations · 26 acting
 api_count: 12
 apis:
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Account Access API from Danske Bank (UK) — 2 operation(s) for account access.
   name: Danske Bank (UK) Account Access API
   slug: danske-bank-uk-account-access-api
@@ -59,8 +63,8 @@ apis:
   description: 'Provides access to account-related data services including: * Transaction history for a specified account with booking status ''booked'', including balances when available. * A list of addressable accou'
   name: Danske Bank (UK) Account Information Service (AIS) API
   slug: danske-bank-uk-account-information-service-ais-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Accounts API from Danske Bank (UK) — 2 operation(s) for accounts.
   name: Danske Bank (UK) Accounts API
   slug: danske-bank-uk-accounts-api
@@ -69,23 +73,25 @@ apis:
   description: The ATM API from Danske Bank (UK) — 1 operation(s) for atm.
   name: Danske Bank (UK) ATM API
   slug: danske-bank-uk-atm-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Balances API from Danske Bank (UK) — 1 operation(s) for balances.
   name: Danske Bank (UK) Balances API
   slug: danske-bank-uk-balances-api
 - baseURL: https://obp-data.danskebank.com/v2.2
   baseurl_source: declared
+  conformant_ops: 1
   description: The BCA API from Danske Bank (UK) — 1 operation(s) for bca.
   name: Danske Bank (UK) BCA API
   slug: danske-bank-uk-bca-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Beneficiaries API from Danske Bank (UK) — 1 operation(s) for beneficiaries.
   name: Danske Bank (UK) Beneficiaries API
   slug: danske-bank-uk-beneficiaries-api
 - baseURL: https://obp-data.danskebank.com/v2.2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Branch API from Danske Bank (UK) — 1 operation(s) for branch.
   name: Danske Bank (UK) Branch API
   slug: danske-bank-uk-branch-api
@@ -94,8 +100,8 @@ apis:
   description: The CCC API from Danske Bank (UK) — 1 operation(s) for ccc.
   name: Danske Bank (UK) CCC API
   slug: danske-bank-uk-ccc-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Direct Debits API from Danske Bank (UK) — 1 operation(s) for direct debits.
   name: Danske Bank (UK) Direct Debits API
   slug: danske-bank-uk-direct-debits-api
@@ -104,43 +110,43 @@ apis:
   description: The Documents API from Danske Bank (UK) — 5 operation(s) for documents.
   name: Danske Bank (UK) Documents API
   slug: danske-bank-uk-documents-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The Domestic Payments API from Danske Bank (UK) — 5 operation(s) for domestic payments.
   name: Danske Bank (UK) Domestic Payments API
   slug: danske-bank-uk-domestic-payments-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The Domestic Scheduled Payments API from Danske Bank (UK) — 4 operation(s) for domestic scheduled payments.
   name: Danske Bank (UK) Domestic Scheduled Payments API
   slug: danske-bank-uk-domestic-scheduled-payments-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: Danske Bank only supports GBP standing orders for one fixed amount on a specified frequency for a defined period or open-ended. Standing Orders can only be requested on GBP current accounts and are on
   name: Danske Bank (UK) Domestic Standing Orders API
   slug: danske-bank-uk-domestic-standing-orders-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The Domestic VRP Consents API from Danske Bank (UK) — 3 operation(s) for domestic vrp consents.
   name: Danske Bank (UK) Domestic VRP Consents API
   slug: danske-bank-uk-domestic-vrp-consents-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The Domestic VRPs API from Danske Bank (UK) — 2 operation(s) for domestic vrps.
   name: Danske Bank (UK) Domestic VRPs API
   slug: danske-bank-uk-domestic-vrps-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0
+  baseurl_source: contract
   description: The Events API from Danske Bank (UK) — 1 operation(s) for events.
   name: Danske Bank (UK) Events API
   slug: danske-bank-uk-events-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The File Payments API from Danske Bank (UK) — 6 operation(s) for file payments.
   name: Danske Bank (UK) File Payments API
   slug: danske-bank-uk-file-payments-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/cbpii
+  baseurl_source: contract
   description: The Funds Confirmations API from Danske Bank (UK) — 3 operation(s) for funds confirmations.
   name: Danske Bank (UK) Funds Confirmations API
   slug: danske-bank-uk-funds-confirmations-api
@@ -149,23 +155,24 @@ apis:
   description: Trade Report for Premium API users
   name: Danske Bank (UK) FX Trade Report API
   slug: danske-bank-uk-fx-trade-report-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The International Payments API from Danske Bank (UK) — 5 operation(s) for international payments.
   name: Danske Bank (UK) International Payments API
   slug: danske-bank-uk-international-payments-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/pisp
+  baseurl_source: contract
   description: The International Scheduled Payments API from Danske Bank (UK) — 5 operation(s) for international scheduled payments.
   name: Danske Bank (UK) International Scheduled Payments API
   slug: danske-bank-uk-international-scheduled-payments-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Parties API from Danske Bank (UK) — 1 operation(s) for parties.
   name: Danske Bank (UK) Parties API
   slug: danske-bank-uk-parties-api
 - baseURL: https://obp-data.danskebank.com/v2.2
   baseurl_source: declared
+  conformant_ops: 1
   description: The PCA API from Danske Bank (UK) — 1 operation(s) for pca.
   name: Danske Bank (UK) PCA API
   slug: danske-bank-uk-pca-api
@@ -179,23 +186,24 @@ apis:
   description: The Premium Payment Initiation API API from Danske Bank (UK) — 1 operation(s) for premium payment initiation api.
   name: Danske Bank (UK) Premium Payment Initiation API
   slug: danske-bank-uk-premium-payment-initiation-api-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Products API from Danske Bank (UK) — 1 operation(s) for products.
   name: Danske Bank (UK) Products API
   slug: danske-bank-uk-products-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Scheduled Payments API from Danske Bank (UK) — 1 operation(s) for scheduled payments.
   name: Danske Bank (UK) Scheduled Payments API
   slug: danske-bank-uk-scheduled-payments-api
 - baseURL: https://obp-data.danskebank.com/v2.2
   baseurl_source: declared
+  conformant_ops: 1
   description: The SME API from Danske Bank (UK) — 1 operation(s) for sme.
   name: Danske Bank (UK) SME API
   slug: danske-bank-uk-sme-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Standing Orders API from Danske Bank (UK) — 1 operation(s) for standing orders.
   name: Danske Bank (UK) Standing Orders API
   slug: danske-bank-uk-standing-orders-api
@@ -214,8 +222,8 @@ apis:
   description: The Trade execution API from Danske Bank (UK) — 1 operation(s) for trade execution.
   name: Danske Bank (UK) Trade execution API
   slug: danske-bank-uk-trade-execution-api
-- baseURL: https://obp-data.danskebank.com/v2.2
-  baseurl_source: declared
+- baseURL: https://obp-api.danskebank.com/open-banking/v4.0/aisp
+  baseurl_source: contract
   description: The Transactions API from Danske Bank (UK) — 1 operation(s) for transactions.
   name: Danske Bank (UK) Transactions API
   slug: danske-bank-uk-transactions-api
@@ -397,6 +405,26 @@ common:
   title: ''
   type: Cookies
   url: https://www.danskebank.co.uk/personal/help/cookie-policy
+- group: commercial
+  href: https://artifacts.apis.io/danske-bank-uk/terms/danske-bank-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/danske-bank-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/danske-bank-uk/privacy/danske-bank-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/danske-bank-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/danske-bank-uk/eligibility/danske-bank-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/danske-bank-uk-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/danske-bank-uk/data-license/danske-bank-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/danske-bank-uk-data-license.yml
 created: '2026-07-23'
 description: 'Danske Bank (UK) is the trading name of Northern Bank Limited, a retail and commercial bank headquartered in Belfast and the largest bank in Northern Ireland. It is a wholly owned subsidiary of Denmark''s Danske Bank Group and is authorised by the UK Prudential Regulation Authority and regulated by the Financial Conduct Authority and PRA. As "Northern Bank Limited t/a Danske Bank" it is one of the CMA9 - the nine largest current-account providers mandated by the UK Competition and Markets Authority to implement the Open Banking standard - and an FCA-authorised ASPSP under PSD2. It publishes the UK Open Banking (OBIE) API family: a public, unauthenticated Open Data API (ATMs, branches, personal and business current accounts, unsecured SME loans, commercial credit cards) and the FAPI-secured Read/Write APIs for Account and Transaction Information (AIS), Payment Initiation (PIS), Confirmation of Funds (CBPII), Variable Recurring Payments (VRP), and Events, alongside a suite of
   premium corporate APIs (account transaction and balance reporting, payment collection, corporate payment initiation, and FX trade reporting and execution) exposed through the Danske Bank developer portal.'
@@ -406,14 +434,14 @@ modified: '2026-07-23'
 name: Danske Bank (UK)
 nav: Providers
 network: true
-overview: 'Danske Bank (UK) publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access API, Account Information Service (AIS) API, Accounts API, and 32 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Danske Bank (UK) publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account Access API, Account Information Service (AIS) API, Accounts API, and 32 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Danske Bank (UK) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Danske Bank (UK)''s developer surface includes authentication, sandbox, documentation, getting-started guide, engineering blog, support, and 23 more developer resources.'
-random_paper: 12
+  Danske Bank (UK)''s developer surface includes authentication, sandbox, documentation, getting-started guide, engineering blog, support, and 27 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -428,28 +456,45 @@ rules:
     warn: 10
   slug: danske-bank-uk-rules
 scopes:
-- name: Danske Bank Uk Scopes
+- name: Danske Bank (UK) Scopes
   scope_count: 4
   slug: danske-bank-uk-scopes
   summary_line: 4 scopes
 score:
   band: developing
-  composite: 46.0
+  composite: 46.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 20.4
+      score: 46.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 53.8
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -458,7 +503,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 44.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -478,9 +529,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 51.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 46.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -488,11 +539,11 @@ score:
 screenshot: https://apis.io/screenshots/danske-bank-uk/danske-bank-uk-2026-07-25T211205.png
 security:
 - kind: authentication
-  name: Danske Bank Uk Authentication
+  name: Danske Bank (UK) Authentication
   slug: danske-bank-uk-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Danske Bank Uk Domain Security
+  name: Danske Bank (UK) Domain Security
   slug: danske-bank-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: OceanMedallion is Carnival Corporation's wearable IoT device and experience platform deployed across Princess Cruises and being adopted across other Carnival brands. The medallion enables keyless stat
@@ -131,10 +135,21 @@ overview: 'Carnival is listed with 5 APIs on the [APIs.io](https://apis.io/) net
 
 
   Carnival''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 5
+random_paper: 13
 score:
   band: minimal
-  composite: 7.3
+  composite: 6.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 8.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.37
   coverage:
     artifact_dirs: 5
     catalog_earned: 35.0
@@ -150,15 +165,16 @@ score:
     developer_ergonomics: 11.9
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 7.3
+  previous_composite: 6.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/carnival-corporation/carnival-corporation-2026-06-20T174014.png
 security:
 - kind: domain-security
-  name: Carnival Corporation Domain Security
+  name: Carnival Domain Security
   slug: carnival-corporation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: carnival-corporation

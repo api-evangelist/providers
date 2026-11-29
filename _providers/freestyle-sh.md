@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 62
-  human_in_the_loop: 6
-  name: Freestyle Sh Agentic Access
-  operation_count: 129
+- acting_count: 142
+  human_in_the_loop: 7
+  name: Freestyle Agentic Access
+  operation_count: 268
   slug: freestyle-sh-agentic-access
-  summary_line: 129 operations · 62 acting · 6 human-in-the-loop
+  summary_line: 268 operations · 142 acting · 7 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://api.freestyle.sh
@@ -439,6 +443,11 @@ common:
   title: ''
   type: FinOps
   url: finops/freestyle-sh-finops.yml
+- group: other
+  href: https://artifacts.apis.io/freestyle-sh/privacy/freestyle-sh-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freestyle-sh-privacy-policy.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Freestyle is the infrastructure for code you didn't write — VMs and Git for AI agents. The platform provides Linux microVMs that boot in under 600ms with live-fork, pause-resume, and persistent snapshots; a multi-tenant Git service with branchable filesystems, GitHub Sync, full-text search, and webhook triggers; an Execute (Serverless Runs) API for ephemeral JavaScript/TypeScript code; a Web Deployments API for hosted Node.js apps and static sites; Cron schedules; custom Domains with wildcard SSL; an Identity service for scoped per-user and per-agent access tokens; and Observability logs. Freestyle is a direct sandbox option for AI app builders, background agents, code review bots, and long-running assistants — a usage-priced alternative to running Anthropic's hosted Code Execution tool or building bespoke microVM infrastructure on Firecracker, Modal, or E2B.
 features:
@@ -466,7 +475,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Freestyle Sh Finops
+  name: Freestyle Finops
   primary_unit: hour of vcpu
   service_category: ''
   slug: freestyle-sh-finops
@@ -502,24 +511,24 @@ modified: '2026-05-25'
 name: Freestyle
 nav: Providers
 network: true
-overview: 'Freestyle publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Certs API, Cron API, and 17 more. Tagged areas include Artificial Intelligence, Agents, Sandbox, VMs, and MicroVM.
+overview: 'Freestyle publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Auth API, Certs API, Cron API, and 17 more. Tagged areas include Artificial Intelligence, Agents, Sandbox, VMs, and MicroVM.
 
 
   The Freestyle catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Freestyle''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 45 more developer resources.'
+  Freestyle''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 46 more developer resources.'
 plans:
-- name: Freestyle Sh Plans Pricing
+- name: Freestyle Plans Pricing
   plan_count: 8
   slug: freestyle-sh-plans-pricing
-- name: Freestyle Sh Price Estimates
+- name: Freestyle Price Estimates
   plan_count: 0
   slug: freestyle-sh-price-estimates
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Freestyle Sh Rate Limits
+  name: Freestyle Rate Limits
   slug: freestyle-sh-rate-limits
 rules:
 - authorship: generated
@@ -535,23 +544,40 @@ rules:
   slug: freestyle-sh-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 56.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.05
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 73.3
     catalog_earned_first_party: 12.0
     catalog_gap: 41.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 63.8
     contract_governance: 9.8
-    contract_quality: 67.4
+    contract_quality: 76.4
     developer_ergonomics: 67.9
-    discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 55.6
+    discoverability: 69.6
+    operational_transparency: 26.2
+  previous_composite: 56.1
   provenance:
     agentic_access: derived
     contracts:
@@ -564,9 +590,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -574,11 +600,11 @@ score:
 screenshot: https://apis.io/screenshots/freestyle-sh/freestyle-sh-2026-06-20T181533.png
 security:
 - kind: authentication
-  name: Freestyle Sh Authentication
+  name: Freestyle Authentication
   slug: freestyle-sh-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Freestyle Sh Domain Security
+  name: Freestyle Domain Security
   slug: freestyle-sh-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: freestyle-sh

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.8
-  scored_at: '2026-11-06'
+  score: 56.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 95
   human_in_the_loop: 6
-  name: Actionbox Cloud Agentic Access
+  name: actionbox-cloud Agentic Access
   operation_count: 145
   slug: actionbox-cloud-agentic-access
   summary_line: 145 operations · 95 acting · 6 human-in-the-loop
@@ -64,6 +68,7 @@ apis:
   slug: actionbox-cloud-analytics-api
 - baseURL: https://api.actionbox.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The auth API from actionbox-cloud — 22 operation(s) for auth.
   name: actionbox-cloud Auth API
   slug: actionbox-cloud-auth-api
@@ -84,6 +89,7 @@ apis:
   slug: actionbox-cloud-devices-api
 - baseURL: https://api.actionbox.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The documentation API from actionbox-cloud — 1 operation(s) for documentation.
   name: actionbox-cloud Documentation API
   slug: actionbox-cloud-documentation-api
@@ -114,6 +120,7 @@ apis:
   slug: actionbox-cloud-sources-api
 - baseURL: https://api.actionbox.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: The system API from actionbox-cloud — 4 operation(s) for system.
   name: actionbox-cloud System API
   slug: actionbox-cloud-system-api
@@ -132,7 +139,7 @@ apis:
   description: The workspaces API from actionbox-cloud — 18 operation(s) for workspaces.
   name: actionbox-cloud Workspaces API
   slug: actionbox-cloud-workspaces-api
-artifact_total: 34
+artifact_total: 60
 common:
 - group: agent
   href: https://artifacts.apis.io/actionbox-cloud/agentic-access/actionbox-cloud-agentic-access.yml
@@ -307,25 +314,128 @@ common:
   title: ''
   type: StatusPage
   url: https://actionbox.cloud/status
+- group: commercial
+  href: https://artifacts.apis.io/actionbox-cloud/terms/actionbox-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/actionbox-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/actionbox-cloud/privacy/actionbox-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/actionbox-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/actionbox-cloud/eligibility/actionbox-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/actionbox-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/actionbox-cloud/ai-preferences/actionbox-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/actionbox-cloud-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/actionbox-cloud/data-license/actionbox-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/actionbox-cloud-data-license.yml
 created: '2026-10-30'
 description: ActionBox provides a server‑authoritative human decision layer for automation and AI agents, offering a durable Human Approval API that lets developers add typed approval gates to scripts, CI/CD pipelines, and background jobs. The platform includes an inbox for reviewers, Slack integration, a mobile app, and robust webhook callbacks, enabling secure, auditable human‑in‑the‑loop workflows.
 image: https://actionbox.cloud/brand/appbox-mark.png
 json_schemas:
+- name: AccountDeleteRequest
+  property_count: 1
+  slug: actionbox-cloud-account-delete-request
 - name: ActionCreate
   property_count: 24
   slug: actionbox-cloud-action-create
 - name: ActionPatch
   property_count: 12
   slug: actionbox-cloud-action-patch
+- name: AnalyticsEventRequest
+  property_count: 4
+  slug: actionbox-cloud-analytics-event-request
+- name: AppleAuthorizationCodeLoginRequest
+  property_count: 4
+  slug: actionbox-cloud-apple-authorization-code-login-request
+- name: Body_workspace_audit_verify_checkpoint_endpoint_v1_workspaces_audit_events_integrity_verify_post
+  property_count: 1
+  slug: actionbox-cloud-body-workspace-audit-verify-checkpoint-endpoint-v1-workspaces-audit-events-integrity-verify-post
+- name: CheckoutRequest
+  property_count: 3
+  slug: actionbox-cloud-checkout-request
+- name: CodeInput
+  property_count: 1
+  slug: actionbox-cloud-code-input
 - name: DecisionRequest
   property_count: 5
   slug: actionbox-cloud-decision-request
+- name: DeviceCreate
+  property_count: 4
+  slug: actionbox-cloud-device-create
+- name: DeviceHeartbeat
+  property_count: 1
+  slug: actionbox-cloud-device-heartbeat
+- name: GroupMembersReplace
+  property_count: 2
+  slug: actionbox-cloud-group-members-replace
+- name: GroupRename
+  property_count: 2
+  slug: actionbox-cloud-group-rename
+- name: InvitationCreate
+  property_count: 3
+  slug: actionbox-cloud-invitation-create
+- name: LinkInput
+  property_count: 1
+  slug: actionbox-cloud-link-input
+- name: ManagedPolicyCreate
+  property_count: 6
+  slug: actionbox-cloud-managed-policy-create
+- name: ManagedPolicyUpdate
+  property_count: 6
+  slug: actionbox-cloud-managed-policy-update
+- name: NativeAppleLoginRequest
+  property_count: 4
+  slug: actionbox-cloud-native-apple-login-request
+- name: NativeGoogleLoginRequest
+  property_count: 2
+  slug: actionbox-cloud-native-google-login-request
 - name: NotificationPreferenceUpdate
   property_count: 11
   slug: actionbox-cloud-notification-preference-update
+- name: PasskeyInput
+  property_count: 1
+  slug: actionbox-cloud-passkey-input
+- name: PasskeyRegistrationInput
+  property_count: 2
+  slug: actionbox-cloud-passkey-registration-input
+- name: ProductFeedbackCreate
+  property_count: 5
+  slug: actionbox-cloud-product-feedback-create
 - name: ResolveRequest
   property_count: 6
   slug: actionbox-cloud-resolve-request
+- name: RouteInput
+  property_count: 4
+  slug: actionbox-cloud-route-input
+- name: RunComplete
+  property_count: 3
+  slug: actionbox-cloud-run-complete
+- name: RunCreate
+  property_count: 9
+  slug: actionbox-cloud-run-create
+- name: RunProgress
+  property_count: 4
+  slug: actionbox-cloud-run-progress
+- name: SourceCreate
+  property_count: 3
+  slug: actionbox-cloud-source-create
+- name: SourcePolicyBindingSet
+  property_count: 2
+  slug: actionbox-cloud-source-policy-binding-set
+- name: SourceUpdate
+  property_count: 3
+  slug: actionbox-cloud-source-update
 - name: UserWatchCreate
   property_count: 11
   slug: actionbox-cloud-user-watch-create
@@ -343,21 +453,21 @@ modified: '2026-10-30'
 name: actionbox-cloud
 nav: Providers
 network: true
-overview: 'actionbox-cloud publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Actions API, Analytics API, and 14 more. Tagged areas include Artificial Intelligence, Human-in-the-Loop, Automation, Approval, and Cloud.
+overview: 'actionbox-cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Actions API, Analytics API, and 14 more. Tagged areas include Artificial Intelligence, Human-in-the-loop, Automation, Approval, and Cloud.
 
 
   The actionbox-cloud catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  actionbox-cloud''s developer surface includes CLI, authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
+  actionbox-cloud''s developer surface includes CLI, authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, and 35 more developer resources.'
 plans:
-- name: Actionbox Cloud Plans Pricing
+- name: actionbox-cloud Plans Pricing
   plan_count: 0
   slug: actionbox-cloud-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Actionbox Cloud Rate Limits
+  name: actionbox-cloud Rate Limits
   slug: actionbox-cloud-rate-limits
 rules:
 - authorship: generated
@@ -373,29 +483,52 @@ rules:
     warn: 2
   slug: actionbox-cloud-rules
 scopes:
-- name: Actionbox Cloud Scopes
+- name: actionbox-cloud Scopes
   scope_count: 0
   slug: actionbox-cloud-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.6
+  band: strong
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 57.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.18
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 35.6
-    contract_quality: 59.3
-    developer_ergonomics: 56.4
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 55.7
+    contract_quality: 67.4
+    developer_ergonomics: 80.2
+    discoverability: 85.0
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -411,26 +544,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 27.8
 screenshot: https://apis.io/screenshots/actionbox-cloud/actionbox-cloud-2026-11-03T120216.png
 security:
 - kind: authentication
-  name: Actionbox Cloud Authentication
+  name: actionbox-cloud Authentication
   slug: actionbox-cloud-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Actionbox Cloud Domain Security
+  name: actionbox-cloud Domain Security
   slug: actionbox-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Actionbox Cloud Vulnerability Disclosure
+  name: actionbox-cloud Vulnerability Disclosure
   slug: actionbox-cloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1
@@ -440,7 +572,7 @@ skills:
 slug: actionbox-cloud
 tags:
 - Artificial Intelligence
-- Human-in-the-Loop
+- Human-in-the-loop
 - Automation
 - Approval
 - Cloud

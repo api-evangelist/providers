@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.8
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'Read-only REST API over calls that have finished processing on the Allo-Media platform — transcription, redaction, analysis and tagging complete. Three operations: list calls with date/status filters '
@@ -215,12 +219,22 @@ common:
   title: ''
   type: DomainSecurity
   url: security/allo-media-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/allo-media/terms/allo-media-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allo-media-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/allo-media/data-license/allo-media-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/allo-media-data-license.yml
 created: '2026-08-17'
 description: 'Allo-Media, which now trades as uh!ive, is a French conversational-voice-AI company that transcribes and analyses telephone conversations in real time and in batch. Its platform pairs speech-to-text tuned for 8kHz telephony with named entity recognition and redaction, speech analytics (intent, emotion and compliance tagging) and call tracking, hosted in France. Developers integrate through four surfaces: a read-only Activate REST API over processed calls and their transcripts, a WebSocket Stream API for live human-to-human conversations, an MRCP/WebSocket Stream API for voicebots, and a browser call-tracking script (Hermes), plus SFTP batch ingestion (JUpload) and an HMAC-signed webhook. Authentication is OAuth 2.0 client_credentials against a Keycloak realm; credentials are issued by an account manager rather than self-service.'
 finops:
 - has_sources: true
   method: derived
-  name: Allo Media Finops
+  name: Allo-Media Finops
   primary_unit: ''
   service_category: ''
   slug: allo-media-finops
@@ -237,26 +251,37 @@ overview: 'Allo-Media is listed with 4 APIs on the [APIs.io](https://apis.io/) n
   The Allo-Media catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Allo-Media''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 27 more developer resources.'
+  Allo-Media''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, changelog, and 29 more developer resources.'
 plans:
-- name: Allo Media Plans Pricing
+- name: Allo-Media Plans Pricing
   plan_count: 0
   slug: allo-media-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 4
-  name: Allo Media Rate Limits
+  name: Allo-Media Rate Limits
   slug: allo-media-rate-limits
 scopes:
-- name: Allo Media Scopes
+- name: Allo-Media Scopes
   scope_count: 19
   slug: allo-media-scopes
   summary_line: 19 scopes · clientCredentials/authorizationCode/deviceCode/password/refreshToken/tokenExchange/jwtBearer/uma/ciba
 score:
   band: developing
   composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.76
+      facet: regulatory
+      mean: 17.9
+      score: 36.3
+      weight: 0.15
+    base: 47.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -264,12 +289,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 89.3
-    operational_transparency: 92.1
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -288,8 +313,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -298,15 +323,15 @@ score:
 screenshot: https://apis.io/screenshots/allo-media/allo-media-2026-09-02T144117.png
 security:
 - kind: authentication
-  name: Allo Media Authentication
+  name: Allo-Media Authentication
   slug: allo-media-authentication
   summary_line: oauth2/openIdConnect/http · 5 schemes
 - kind: domain-security
-  name: Allo Media Domain Security
+  name: Allo-Media Domain Security
   slug: allo-media-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Allo Media Vulnerability Disclosure
+  name: Allo-Media Vulnerability Disclosure
   slug: allo-media-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: allo-media

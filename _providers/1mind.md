@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 15.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -158,6 +162,26 @@ common:
   title: ''
   type: Security
   url: security/1mind-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/1mind/terms/1mind-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/1mind-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/1mind/privacy/1mind-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/1mind-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/1mind/eligibility/1mind-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/1mind-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/1mind/data-license/1mind-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/1mind-data-license.yml
 created: '2026-07-17'
 description: 1mind is an AI-Led Growth (AILG) platform that deploys multimodal AI "Superhumans" — combining a face, a voice, and a go-to-market brain — for enterprise B2B revenue teams. Its Superhumans qualify leads, deliver demos, handle objections, book meetings, and onboard customers 24/7 across websites, in-product surfaces, live video calls, and deal rooms. Founded by Amanda Kahlow (former founder and CEO of 6sense), 1mind publicly launched in November 2025 with $40M in total funding (Series A led by Battery Ventures, with Wing Venture Capital, Primary Ventures, Operator Collective, Harmonic Growth Partners, and Success Venture Partners participating). Customers include HubSpot, Boston Dynamics, Seismic, New Relic, ZoomInfo, Coupa, Nutanix, and Tealium. The platform is the exclusive AI successor to Drift within the Clari + Salesloft Predictive Revenue System and operates a US-region REST API, backed by SOC 2 Type II, ISO 27001, and ISO 42001 certifications.
 image: https://cdn.prod.website-files.com/65d7d10c65b6b8ee3d0ec99b/6a186235bd77904753603eaf_027bb9761980ac3e5a01859700fd10ed_Website-thumbnail.jpg
@@ -169,26 +193,37 @@ network: true
 overview: '1mind is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Sales, and Go-To-Market.
 
 
-  1mind''s developer surface includes engineering blog, support, signup flow, authentication, and 21 more developer resources.'
+  1mind''s developer surface includes engineering blog, support, signup flow, authentication, and 25 more developer resources.'
 plans:
-- name: 1Mind Plans Pricing
+- name: 1mind Plans Pricing
   plan_count: 0
   slug: 1mind-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: 1Mind Rate Limits
+  name: 1mind Rate Limits
   slug: 1mind-rate-limits
 scopes:
-- name: 1Mind Scopes
+- name: 1mind Scopes
   scope_count: 3
   slug: 1mind-scopes
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 31.6
+  composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    base: 28.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.56
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -196,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 55.4
-    operational_transparency: 50.0
-  previous_composite: 31.6
+    operational_transparency: 52.4
+  previous_composite: 32.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -212,8 +247,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -222,19 +257,19 @@ score:
 screenshot: https://apis.io/screenshots/1mind/1mind-2026-07-25T181118.png
 security:
 - kind: authentication
-  name: 1Mind Authentication
+  name: 1mind Authentication
   slug: 1mind-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 1Mind Domain Security
+  name: 1mind Domain Security
   slug: 1mind-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: 1Mind Vulnerability Disclosure
+  name: 1mind Vulnerability Disclosure
   slug: 1mind-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: 1Mind Trust Center
+  name: 1mind Trust Center
   slug: 1mind-trust-center
   summary_line: SOC 2 Type II, ISO 27001, ISO 42001
 slug: 1mind

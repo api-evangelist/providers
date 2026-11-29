@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 17.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.exploretock.com
@@ -162,6 +166,31 @@ common:
   title: ''
   type: Documentation
   url: https://tock.zendesk.com/hc/en-us/articles/25447494175508-API-FAQ
+- group: commercial
+  href: https://artifacts.apis.io/tock/terms/tock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tock/privacy/tock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tock/eligibility/tock-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tock-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tock/ai-preferences/tock-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tock-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tock/data-license/tock-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tock-data-license.yml
 created: '2026-05-08'
 description: Tock is a Chicago-founded reservation, ticketed events, takeout, and delivery management platform for restaurants, wineries, and hospitality venues. Founded in 2014 by Nick Kokonas, Brian Fitzpatrick, and Grant Achatz to support prepaid and ticketed dining (originated at Alinea Group), Tock pioneered the prepaid reservation model and expanded into takeout, wine delivery, and experience ticketing through the pandemic. Squarespace acquired Tock for approximately $400 million in 2021, then sold it to American Express in June 2024 as part of Amex's strategy to deepen its dining and premium-experience footprint. Tock is operated as an Amex-owned property today and continues to serve restaurants globally through exploretock.com. Tock publishes API documentation and data-model specifications at api.exploretock.com covering its Reservation and Guest data models. Programmatic access is delivered through a Data Exports API (twice-daily reservation and guest exports), a Guest Profile Ingest
   API (create/update of basic guest information), and a real-time Reservation Webhook. API and webhook access is an entitlement of the Premium and Premium Unlimited plans; partners request an API key by emailing integrate@tockhq.com from a Tock Dashboard Account Owner. There is no self-serve developer signup; deeper POS, CRM, marketing, loyalty, and ticketing integrations are coordinated through Tock's partnerships team.
@@ -629,18 +658,18 @@ modified: '2026-06-03'
 name: Tock
 nav: Providers
 network: true
-overview: 'Tock publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Reservation API, Guest API, and 4 more. Tagged areas include Hospitality, Reservations, Restaurant, Wineries, and Ticketed Events.
+overview: 'Tock publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Reservation API, Guest API, and 4 more. Tagged areas include Hospitality, Reservations, Restaurant, Wineries, and Ticketed Events.
 
 
   The Tock catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Tock''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 15 more developer resources.'
+  Tock''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 20 more developer resources.'
 plans:
 - name: Tock Plans Pricing
   plan_count: 2
   slug: tock-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 3
   name: Tock Rate Limits
@@ -658,10 +687,21 @@ rules:
     warn: 3
   slug: tock-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 41.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.27
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 61.2
     catalog_earned_first_party: 0.0
     catalog_gap: 53.9
@@ -669,21 +709,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 46.8
     contract_governance: 23.5
-    contract_quality: 56.1
+    contract_quality: 62.6
     developer_ergonomics: 33.3
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 38.6
+    operational_transparency: 11.9
+  previous_composite: 42.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

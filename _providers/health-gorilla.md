@@ -28,24 +28,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -59,51 +63,138 @@ apis:
   baseurl_source: declared
   description: Raw clinical document content.
   name: Health Gorilla Binary API
+  phrasing_intents:
+  - id: readBinary
+    intent: Get the raw content of a document
+    question: How do I fetch the raw bytes of a document stored in Health Gorilla?
+  phrasing_ops: 1
   slug: health-gorilla-binary-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Patient insurance coverage / eligibility.
   name: Health Gorilla Coverage API
+  phrasing_intents:
+  - id: searchCoverage
+    intent: Find a patient's insurance coverage
+    question: How do I check a patient's insurance coverage?
+  - id: readCoverage
+    intent: Get one coverage record
+    question: How do I read a single coverage record?
+  phrasing_ops: 2
   slug: health-gorilla-coverage-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Structured lab and radiology results.
   name: Health Gorilla DiagnosticReport API
+  phrasing_intents:
+  - id: searchDiagnosticReports
+    intent: Search diagnostic reports
+    question: How do I get lab or radiology results for a patient?
+  - id: readDiagnosticReport
+    intent: Get one diagnostic report
+    question: How do I read a single lab or radiology result?
+  phrasing_ops: 2
   slug: health-gorilla-diagnosticreport-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Individual result observations.
   name: Health Gorilla Observation API
+  phrasing_intents:
+  - id: searchObservations
+    intent: Search a patient's observations
+    question: How do I pull a patient's vital signs or lab results as observations?
+  phrasing_ops: 1
   slug: health-gorilla-observation-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Patient demographics and patient-scoped record retrieval.
   name: Health Gorilla Patient API
+  phrasing_intents:
+  - id: searchPatients
+    intent: Find a patient by name or birthdate
+    question: How do I find a patient by name or birthdate?
+  - id: createPatient
+    intent: Create a patient record
+    question: How do I add a new patient to the system?
+  - id: readPatient
+    intent: Read a patient record
+    question: How do I look up a patient's record by id?
+  - id: updatePatient
+    intent: Update a patient record
+    question: How do I correct a patient's address or phone number?
+  - id: patientEverything
+    intent: Get all records for a patient
+    question: How do I pull every record for a patient, including federated ones?
+  phrasing_ops: 5
   slug: health-gorilla-patient-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Ordering and rendering providers.
   name: Health Gorilla Practitioner API
+  phrasing_intents:
+  - id: searchPractitioners
+    intent: Find practitioners by name or identifier
+    question: How do I find a doctor by name in the national health network?
+  - id: readPractitioner
+    intent: Get a practitioner's profile
+    question: What details are in a practitioner's profile?
+  phrasing_ops: 2
   slug: health-gorilla-practitioner-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Parent diagnostic orders nesting individual ServiceRequest tests.
   name: Health Gorilla RequestGroup API
+  phrasing_intents:
+  - id: createRequestGroup
+    intent: Submit a diagnostic order
+    question: How do I order a lab test for a patient through a participating lab?
+  - id: searchRequestGroups
+    intent: Search diagnostic orders
+    question: What diagnostic orders have been placed for a patient?
+  - id: readRequestGroup
+    intent: Read a diagnostic order
+    question: What tests are included in a RequestGroup order?
+  phrasing_ops: 3
   slug: health-gorilla-requestgroup-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Diagnostic (lab and radiology) order requests.
   name: Health Gorilla ServiceRequest API
+  phrasing_intents:
+  - id: searchServiceRequests
+    intent: Search lab and imaging orders
+    question: Which lab or imaging orders have been placed for a patient?
+  - id: createServiceRequest
+    intent: Place a lab or imaging order
+    question: How do I order a blood test for a patient?
+  - id: readServiceRequest
+    intent: Get a lab or imaging order
+    question: What are the details of one lab order?
+  phrasing_ops: 3
   slug: health-gorilla-servicerequest-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
+  conformant_ops: 1
   description: FHIR server capability discovery.
   name: Health Gorilla Capability Statement API
+  phrasing_intents:
+  - id: getCapabilityStatement
+    intent: Get the FHIR server capability statement
+    question: Which FHIR resources and search parameters does the server support?
+  phrasing_ops: 1
   slug: health-gorilla-capability-statement-api
 - baseURL: https://api.healthgorilla.com/fhir/R4
   baseurl_source: declared
   description: Clinical document metadata.
   name: Health Gorilla Document Reference API
+  phrasing_intents:
+  - id: searchDocumentReferences
+    intent: Search a patient's documents
+    question: How do I find a patient's clinical documents?
+  - id: readDocumentReference
+    intent: Get one document reference
+    question: How do I read a single document reference?
+  phrasing_ops: 2
   slug: health-gorilla-document-reference-api
 arazzos:
 - description: Locate a patient, search their insurance Coverage resources, then read a single Coverage for full plan detail.
@@ -414,6 +505,26 @@ common:
   title: ''
   type: Login
   url: https://www.healthgorilla.com/login
+- group: commercial
+  href: https://artifacts.apis.io/health-gorilla/terms/health-gorilla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/health-gorilla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/health-gorilla/privacy/health-gorilla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/health-gorilla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/health-gorilla/compliance/health-gorilla-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/health-gorilla-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/health-gorilla/eligibility/health-gorilla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/health-gorilla-eligibility.yml
 created: '2026-06-21'
 description: Health Gorilla operates a national health-data interoperability network and a FHIR-first API suite for healthcare developers. Its HL7 FHIR R4 REST API provides access to patient records, person-authorized record retrieval across national exchange networks (QHIN / TEFCA), diagnostic (lab and radiology) ordering and results, clinical documents, and coverage/eligibility data under OAuth 2.0.
 finops:
@@ -470,18 +581,18 @@ modified: '2026-08-14'
 name: Health Gorilla
 nav: Providers
 network: true
-overview: 'Health Gorilla publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Binary API, Coverage API, DiagnosticReport API, and 7 more. Tagged areas include Health, Interoperability, FHIR, Clinical Data, and Lab Ordering.
+overview: 'Health Gorilla publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Binary API, Coverage API, DiagnosticReport API, and 7 more. Tagged areas include Health, Interoperability, FHIR, Clinical Data, and Lab Ordering.
 
 
   The Health Gorilla catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Health Gorilla''s developer surface includes pricing, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 47 more developer resources.'
+  Health Gorilla''s developer surface includes pricing, authentication, documentation, changelog, sandbox, API reference, getting-started guide, and 51 more developer resources.'
 plans:
 - name: Health Gorilla Plans Pricing
   plan_count: 3
   slug: health-gorilla-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 7
   name: Health Gorilla Rate Limits
@@ -507,22 +618,39 @@ scopes:
 score:
   band: exemplar
   composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 6.03
+      facet: regulatory
+      mean: 12.1
+      score: 52.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.48
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 47
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 80.3
+    access_clarity: 80.9
     contract_governance: 35.6
-    contract_quality: 65.5
+    contract_quality: 67.6
     developer_ergonomics: 69.6
-    discoverability: 75.8
-    operational_transparency: 84.2
-  previous_composite: 71.6
+    discoverability: 76.7
+    operational_transparency: 78.6
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -539,8 +667,8 @@ score:
     regime: Health
     regime_id: health
     score: 52.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

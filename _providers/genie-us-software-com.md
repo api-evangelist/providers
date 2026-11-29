@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.0
-  scored_at: '2026-11-06'
+  score: 3.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Six static, anonymous, read-only JSON documents the provider publishes for agents under /machine/ and /.well-known/, mapped by its commerce manifest: products (SKU, price, delivery), capabilities (wit'
@@ -152,6 +156,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/genie-us-software-com-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/genie-us-software-com/terms/genie-us-software-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/genie-us-software-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/genie-us-software-com/privacy/genie-us-software-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/genie-us-software-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/genie-us-software-com/eligibility/genie-us-software-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/genie-us-software-com-eligibility.yml
 created: '2026-09-19'
 description: 'Genie-us Software, Inc. sells CoreOS v1.0, a governance-first set of custom skills, operating instructions and boundaries installed into the AI environment a person already uses (ChatGPT as a Markdown install package, Claude Code as a skills ZIP) — no hosted runtime, one $499 one-time license per person, with DiscoveryPass as the free seven-day evaluation. Rather than an API, the company publishes a small machine-readable commercial discovery surface for agents: an A2A agent card at /.well-known/agent-card.json (discovery-only — no A2A endpoint is deployed), a commerce manifest, and static JSON documents for products, capabilities, evidence, health and a JSON Schema qualification request.'
 json_schemas:
@@ -166,21 +185,32 @@ network: true
 overview: 'Genie-us Software is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Governance, AI Agents, Agent Skills, and A2A.
 
 
-  Genie-us Software''s developer surface includes FAQ, pricing, signup flow, support, and 20 more developer resources.'
+  Genie-us Software''s developer surface includes FAQ, pricing, signup flow, support, and 23 more developer resources.'
 plans:
-- name: Genie Us Software Com Plans Pricing
+- name: Genie-us Software Plans Pricing
   plan_count: 2
   slug: genie-us-software-com-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Genie Us Software Com Rate Limits
+  name: Genie-us Software Rate Limits
   slug: genie-us-software-com-rate-limits
 score:
   band: thin
-  composite: 30.0
+  composite: 29.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    base: 28.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.08
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 48.4
     catalog_earned_first_party: 8.0
     catalog_gap: 66.6
@@ -188,13 +218,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 14.3
     discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 30.0
+    operational_transparency: 4.8
+  previous_composite: 29.1
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +232,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -213,7 +243,7 @@ score:
 screenshot: https://apis.io/screenshots/genie-us-software-com/genie-us-software-com-2026-10-11T104752.png
 security:
 - kind: domain-security
-  name: Genie Us Software Com Domain Security
+  name: Genie-us Software Domain Security
   slug: genie-us-software-com-domain-security
   summary_line: TLSv1.3
 slug: genie-us-software-com

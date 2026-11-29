@@ -16,41 +16,45 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 185
   human_in_the_loop: 0
   name: Microsoft Planner Agentic Access
-  operation_count: 22
+  operation_count: 318
   slug: microsoft-planner-agentic-access
-  summary_line: 22 operations · 11 acting
-api_count: 1
+  summary_line: 318 operations · 185 acting
+api_count: 2
 apis:
 - description: Beta version of the Planner API in Microsoft Graph providing access to preview features including plannerRoster resources, business scenarios integration, and expanded container type support.
   name: Microsoft Graph Planner API (Beta)
@@ -58,31 +62,41 @@ apis:
 - description: Beta API for integrating external business processes with Microsoft Planner through business scenarios, allowing creation of scenario-controlled Planner tasks and plans.
   name: Microsoft Graph Business Scenarios Planner API (Beta)
   slug: microsoft-graph-business-scenarios-planner-api-beta
-- baseURL: https://graph.microsoft.com/v1.0/planner
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing Planner buckets
-  name: Microsoft Planner Buckets API
-  slug: microsoft-planner-buckets-api
-- baseURL: https://graph.microsoft.com/v1.0/planner
+  description: The groups.plannerGroup API from Microsoft Planner — 22 operation(s) for groups.plannergroup.
+  name: Microsoft Planner Groups.planner Group API
+  slug: microsoft-planner-groups-plannergroup-api
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing additional plan details
-  name: Microsoft Planner Plan Details API
-  slug: microsoft-planner-plan-details-api
-- baseURL: https://graph.microsoft.com/v1.0/planner
+  description: The me.plannerUser API from Microsoft Planner — 29 operation(s) for me.planneruser.
+  name: Microsoft Planner Me.planner User API
+  slug: microsoft-planner-me-planneruser-api
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing Planner plans
-  name: Microsoft Planner Plans API
-  slug: microsoft-planner-plans-api
-- baseURL: https://graph.microsoft.com/v1.0/planner
+  description: The planner.planner API from Microsoft Planner — 1 operation(s) for planner.planner.
+  name: Microsoft Planner Planner.planner API
+  slug: microsoft-planner-planner-planner-api
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing additional task details
-  name: Microsoft Planner Task Details API
-  slug: microsoft-planner-task-details-api
-- baseURL: https://graph.microsoft.com/v1.0/planner
+  description: The planner.plannerBucket API from Microsoft Planner — 10 operation(s) for planner.plannerbucket.
+  name: Microsoft Planner Planner.planner Bucket API
+  slug: microsoft-planner-planner-plannerbucket-api
+- baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing Planner tasks
-  name: Microsoft Planner Tasks API
-  slug: microsoft-planner-tasks-api
+  description: The planner.plannerPlan API from Microsoft Planner — 21 operation(s) for planner.plannerplan.
+  name: Microsoft Planner Planner.planner Plan API
+  slug: microsoft-planner-planner-plannerplan-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The planner.plannerTask API from Microsoft Planner — 7 operation(s) for planner.plannertask.
+  name: Microsoft Planner Planner.planner Task API
+  slug: microsoft-planner-planner-plannertask-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.plannerUser API from Microsoft Planner — 29 operation(s) for users.planneruser.
+  name: Microsoft Planner Users.planner User API
+  slug: microsoft-planner-users-planneruser-api
 arazzos:
 - description: Confirm a plan exists, create a new bucket in it, then add a task to that bucket.
   name: Microsoft Planner Add a Bucket and Task to an Existing Plan
@@ -108,7 +122,7 @@ arazzos:
 - description: Read a plan and its details for ETags, rename the plan, then set category label descriptions.
   name: Microsoft Planner Rename a Plan and Describe Its Categories
   slug: microsoft-planner-rename-plan-workflow
-artifact_total: 199
+artifact_total: 210
 collections:
 - collection_type: postman
   name: Microsoft Planner Microsoft Graph Planner API
@@ -395,10 +409,10 @@ common:
   type: RateLimits
   url: https://learn.microsoft.com/en-us/graph/throttling
 - group: docs
-  href: https://artifacts.apis.io/microsoft-planner/openapi/_original/microsoft-planner-openapi.yml
+  href: https://artifacts.apis.io/microsoft-planner/openapi/_superseded/microsoft-planner-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/microsoft-planner-openapi.yml
+  url: openapi/_superseded/microsoft-planner-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/microsoft-planner/json-schema/microsoft-planner-task-schema.json
   title: ''
@@ -419,6 +433,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-planner-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-planner/terms/microsoft-planner-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-planner-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-planner/deprecation/microsoft-planner-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-planner-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-planner/compliance/microsoft-planner-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-planner-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-planner/eligibility/microsoft-planner-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-planner-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-planner/ai-preferences/microsoft-planner-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-planner-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-planner/data-license/microsoft-planner-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-planner-data-license.yml
 created: '2024-01-01'
 description: Microsoft Planner is a task management tool that helps teams organize work, assign tasks, share files, and collaborate on projects within Microsoft 365.
 examples:
@@ -605,6 +649,33 @@ json_schemas:
 - name: IdentitySet
   property_count: 3
   slug: microsoft-planner-identityset
+- name: microsoft.graph.plannerAssignedToTaskBoardTaskFormat
+  property_count: 4
+  slug: microsoft-planner-microsoft-graph-planner-assigned-to-task-board-task-format
+- name: microsoft.graph.plannerBucket
+  property_count: 6
+  slug: microsoft-planner-microsoft-graph-planner-bucket
+- name: microsoft.graph.plannerBucketTaskBoardTaskFormat
+  property_count: 3
+  slug: microsoft-planner-microsoft-graph-planner-bucket-task-board-task-format
+- name: microsoft.graph.plannerPlanDetails
+  property_count: 4
+  slug: microsoft-planner-microsoft-graph-planner-plan-details
+- name: microsoft.graph.plannerPlan
+  property_count: 10
+  slug: microsoft-planner-microsoft-graph-planner-plan
+- name: microsoft.graph.plannerProgressTaskBoardTaskFormat
+  property_count: 3
+  slug: microsoft-planner-microsoft-graph-planner-progress-task-board-task-format
+- name: microsoft.graph.planner
+  property_count: 5
+  slug: microsoft-planner-microsoft-graph-planner
+- name: microsoft.graph.plannerTaskDetails
+  property_count: 6
+  slug: microsoft-planner-microsoft-graph-planner-task-details
+- name: microsoft.graph.plannerTask
+  property_count: 27
+  slug: microsoft-planner-microsoft-graph-planner-task
 - name: ODataError
   property_count: 1
   slug: microsoft-planner-o-data-error
@@ -871,18 +942,18 @@ modified: '2026-05-19'
 name: Microsoft Planner
 nav: Providers
 network: true
-overview: 'Microsoft Planner publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buckets API, Plan Details API, Plans API, and 4 more. Tagged areas include Collaboration, Microsoft 365, Productivity, Project Management, and Task Management.
+overview: 'Microsoft Planner publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Groups.planner Group API, Me.planner User API, Planner.planner API, and 6 more. Tagged areas include Collaboration, Microsoft 365, Productivity, Project Management, and Task Management.
 
 
   The Microsoft Planner catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Microsoft Planner''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, documentation, support, FAQ, and 55 more developer resources.'
+  Microsoft Planner''s developer surface includes authentication, developer portal, getting-started guide, engineering blog, documentation, support, FAQ, and 61 more developer resources.'
 plans:
 - name: Microsoft Planner Plans Pricing
   plan_count: 4
   slug: microsoft-planner-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 2
   name: Microsoft Planner Rate Limits
@@ -900,16 +971,16 @@ rules:
     warn: 4
   slug: microsoft-planner-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 112
+  effective_rule_count: 82
   extends:
   - spectral:oas
   name: Microsoft Planner API Rules
-  rule_count: 71
+  rule_count: 41
   severity_counts:
-    error: 68
+    error: 36
     hint: 0
-    info: 2
-    warn: 1
+    info: 1
+    warn: 4
   slug: microsoft-planner-rules
 - authorship: generated
   effective_rule_count: 59
@@ -930,23 +1001,40 @@ scopes:
   summary_line: 6 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 67.0
+  composite: 70.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.42
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 62.4
+    artifact_dirs: 45
+    catalog_earned: 66.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 52.6
+    catalog_gap: 49.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 7.7
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 68.7
+    contract_quality: 65.9
     developer_ergonomics: 83.9
-    discoverability: 66.1
-    operational_transparency: 57.9
-  previous_composite: 59.3
+    discoverability: 76.8
+    operational_transparency: 66.7
+  previous_composite: 70.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -954,7 +1042,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 25
     mcp: derived
     skills: derived
   regulatory:
@@ -963,9 +1051,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

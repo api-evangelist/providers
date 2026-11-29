@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Paychex Developer Agentic Access
+  name: Paychex Agentic Access
   operation_count: 5
   slug: paychex-developer-agentic-access
   summary_line: 5 operations · 1 acting
@@ -55,16 +59,37 @@ apis:
   baseurl_source: declared
   description: Companies available to the registered application.
   name: Paychex Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List payroll-bearing companies
+    question: Which companies does my app have access to for Workers and Time calls?
+  - id: getCompany
+    intent: Get a payroll company
+    question: How do I look up one company's configuration by its ID?
+  phrasing_ops: 2
   slug: paychex-developer-companies-api
 - baseURL: https://api.paychex.com
   baseurl_source: declared
   description: Time entry, punch, and time-worked submissions.
   name: Paychex Time Entries API
+  phrasing_intents:
+  - id: createTimeEntries
+    intent: Submit time entries for a company
+    question: How do I send worked hours and earnings categories for employees into Paychex Payroll?
+  phrasing_ops: 1
   slug: paychex-developer-time-entries-api
 - baseURL: https://api.paychex.com
   baseurl_source: declared
   description: Employees and contractors for a Paychex Flex company.
   name: Paychex Workers API
+  phrasing_intents:
+  - id: listCompanyWorkers
+    intent: List employees and contractors
+    question: Who are the employees and contractors in my company?
+  - id: getCompanyWorker
+    intent: Get one employee or contractor
+    question: What are the details of a specific worker?
+  phrasing_ops: 2
   slug: paychex-developer-workers-api
 artifact_total: 48
 collections:
@@ -264,7 +289,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Paychex Developer Finops
+  name: Paychex Finops
   primary_unit: ''
   service_category: Human Capital Management
   slug: paychex-developer-finops
@@ -323,13 +348,13 @@ overview: 'Paychex publishes 3 API contracts indexed on the [APIs.io](https://ap
 
   Paychex''s developer surface includes authentication, developer portal, documentation, getting-started guide, YouTube channel, engineering blog, and 25 more developer resources.'
 plans:
-- name: Paychex Developer Plans Pricing
+- name: Paychex Plans Pricing
   plan_count: 2
   slug: paychex-developer-plans-pricing
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 4
-  name: Paychex Developer Rate Limits
+  name: Paychex Rate Limits
   slug: paychex-developer-rate-limits
 rules:
 - authorship: generated
@@ -356,15 +381,32 @@ rules:
     warn: 5
   slug: paychex-developer-rules
 scopes:
-- name: Paychex Developer Scopes
+- name: Paychex Scopes
   scope_count: 0
   slug: paychex-developer-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 18.8
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -372,12 +414,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 62.4
+    contract_quality: 69.9
     developer_ergonomics: 46.4
-    discoverability: 68.8
-    operational_transparency: 10.5
+    discoverability: 76.8
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -385,7 +427,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.9
+  previous_composite: 39.7
   provenance:
     agentic_access: derived
     contracts:
@@ -398,9 +440,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,11 +450,11 @@ score:
 screenshot: https://apis.io/screenshots/paychex-developer/paychex-developer-2026-06-20T191450.png
 security:
 - kind: authentication
-  name: Paychex Developer Authentication
+  name: Paychex Authentication
   slug: paychex-developer-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Paychex Developer Domain Security
+  name: Paychex Domain Security
   slug: paychex-developer-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: paychex-developer

@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Digital Product Passport REST API for the TracePass platform.
@@ -45,6 +49,11 @@ apis:
   slug: tracepass-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/tracepass-eu/mcp/tracepass-eu-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tracepass-eu-hosted-mcp.yml
 - group: start
   title: ''
   type: GettingStarted
@@ -146,6 +155,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.tracepass.eu/privacy
+- group: commercial
+  href: https://artifacts.apis.io/tracepass-eu/terms/tracepass-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tracepass-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tracepass-eu/privacy/tracepass-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tracepass-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tracepass-eu/compliance/tracepass-eu-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tracepass-eu-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tracepass-eu/eligibility/tracepass-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tracepass-eu-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tracepass-eu/data-license/tracepass-eu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tracepass-eu-data-license.yml
 created: '2026-10-30'
 description: TracePass provides an AI‑powered Digital Product Passport (DPP) platform for EU manufacturers. It enables uploading product data to generate GS1 Digital Link passports for batteries, textiles, electronics and other categories, complying with upcoming EU regulations such as Regulation (EU) 2023/1542. The service offers AI‑driven data extraction, compliance guidance, and a user‑friendly portal for managing product passports across lifecycles.
 image: https://www.tracepass.eu/opengraph-image
@@ -157,50 +191,61 @@ network: true
 overview: 'tracepass-eu is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Digital Product Passport, EU-Regulation, and Sustainability.
 
 
-  tracepass-eu''s developer surface includes getting-started guide, changelog, documentation, pricing, and 18 more developer resources.'
+  tracepass-eu''s developer surface includes getting-started guide, changelog, documentation, pricing, and 24 more developer resources.'
 plans:
-- name: Tracepass Eu Plans Pricing
+- name: tracepass-eu Plans Pricing
   plan_count: 7
   slug: tracepass-eu-plans-pricing
-random_paper: 5
+random_paper: 7
 score:
-  band: thin
-  composite: 28.6
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 36.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.32
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 91.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 17.1
-    discoverability: 73.2
-    operational_transparency: 18.4
+    developer_ergonomics: 27.9
+    discoverability: 91.7
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 37.9
+  previous_composite: 39.3
   provenance:
     conformance: derived
-    mcp: unknown
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -208,17 +253,17 @@ score:
 screenshot: https://apis.io/screenshots/tracepass-eu/tracepass-eu-2026-11-03T144941.png
 security:
 - kind: domain-security
-  name: Tracepass Eu Domain Security
+  name: tracepass-eu Domain Security
   slug: tracepass-eu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tracepass Eu Vulnerability Disclosure
+  name: tracepass-eu Vulnerability Disclosure
   slug: tracepass-eu-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Tracepass Eu Trust Center
+  name: tracepass-eu Trust Center
   slug: tracepass-eu-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: SOC 2, GDPR
 skill_count: 1
 skills:
 - name: passport-management

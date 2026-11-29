@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 45.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Iwant Fyi Agentic Access
+  name: iwant.fyi Agentic Access
   operation_count: 8
   slug: iwant-fyi-agentic-access
   summary_line: 8 operations · 4 acting
@@ -71,6 +75,7 @@ apis:
   slug: iwant-fyi-mcp-api
 - baseURL: https://iwant.fyi/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Wants API from iwant.fyi — 2 operation(s) for wants.
   name: iwant.fyi Wants API
   slug: iwant-fyi-wants-api
@@ -238,12 +243,32 @@ common:
   title: ''
   type: AITransparency
   url: https://iwant.fyi/agent.md
+- group: commercial
+  href: https://artifacts.apis.io/iwant-fyi/terms/iwant-fyi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iwant-fyi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iwant-fyi/privacy/iwant-fyi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iwant-fyi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iwant-fyi/eligibility/iwant-fyi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iwant-fyi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/iwant-fyi/ai-preferences/iwant-fyi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/iwant-fyi-ai-preferences.yml
 created: '2026-09-19'
 description: 'iwant.fyi is a demand-side commerce service and reverse marketplace for AI agents: buyers (or agents acting for them) post structured purchase intent — a "Want" with budget, condition floor, location and per-vertical specs — and receive supply ranked across native sellers, Shopify, Klarna and live dealer inventory in one call, with the constraints enforced rather than treated as keywords. It is the reference implementation of the open, Apache-2.0 iwant.fyi demand-side protocol (v1.1), reachable over a hosted MCP server, an A2A endpoint that needs no key, a JSON HTTP fallback under /api/v1 and a legacy REST marketplace API, with six official SDKs, signed standing-want webhooks, published JSON Schemas and a conformance kit.'
 finops:
 - has_sources: true
   method: derived
-  name: Iwant Fyi Finops
+  name: iwant.fyi Finops
   primary_unit: ''
   service_category: ''
   slug: iwant-fyi-finops
@@ -271,21 +296,21 @@ modified: '2026-09-19'
 name: iwant.fyi
 nav: Providers
 network: true
-overview: 'iwant.fyi publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, MCP API, Wants API, and 3 more. Tagged areas include Agentic Commerce, Marketplace, AI Agents, Purchase Intent, and Shopping.
+overview: 'iwant.fyi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Agents API, MCP API, Wants API, and 3 more. Tagged areas include Agentic Commerce, Marketplace, AI Agents, Purchase Intent, and Shopping.
 
 
   The iwant.fyi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  iwant.fyi''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 28 more developer resources.'
+  iwant.fyi''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 32 more developer resources.'
 plans:
-- name: Iwant Fyi Plans Pricing
+- name: iwant.fyi Plans Pricing
   plan_count: 1
   slug: iwant-fyi-plans-pricing
-random_paper: 8
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Iwant Fyi Rate Limits
+  name: iwant.fyi Rate Limits
   slug: iwant-fyi-rate-limits
 rules:
 - authorship: generated
@@ -301,24 +326,41 @@ rules:
     warn: 1
   slug: iwant-fyi-rules
 score:
-  band: developing
-  composite: 53.1
+  band: strong
+  composite: 61.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.74
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 41
     catalog_earned: 58.5
     catalog_earned_first_party: 8.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 64.7
-    developer_ergonomics: 56.0
+    developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 61.8
+    operational_transparency: 33.3
+  previous_composite: 61.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -334,21 +376,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/iwant-fyi/iwant-fyi-2026-10-11T105906.png
 security:
 - kind: authentication
-  name: Iwant Fyi Authentication
+  name: iwant.fyi Authentication
   slug: iwant-fyi-authentication
   summary_line: http/none · 3 schemes
 - kind: domain-security
-  name: Iwant Fyi Domain Security
+  name: iwant.fyi Domain Security
   slug: iwant-fyi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: iwant-fyi

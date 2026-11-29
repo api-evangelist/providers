@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -93,6 +97,11 @@ common:
   title: ''
   type: YouTube
   url: https://youtube.com/@idplanet
+- group: other
+  href: https://artifacts.apis.io/id-planet/privacy/id-planet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/id-planet-privacy-policy.yml
 coverage:
   checked: '2026-08-22'
   detail: ID Planet's GitBook whitepaper advertises an EVM-compatible "ID Planet Chain", an "ID Explorer" block explorer and asset APIs "easily accessible to third-party developers", but names no RPC URL, chain ID, explorer host, SDK or specification anywhere across its sixteen published pages, and idplanet.io returns a hard 404 for /llms.txt, /openapi.json and every /.well-known/ path -- the only machine-readable document on any ID Planet host is the llms.txt GitBook emits automatically for the whitepaper space.
@@ -119,24 +128,35 @@ modified: '2026-08-22'
 name: ID Planet
 nav: Providers
 network: true
-overview: 'ID Planet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Blockchain, Gaming, and GameFi.
+overview: 'ID Planet is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Web3, Blockchain, Gaming, and Game FI.
 
 
-  ID Planet''s developer surface includes documentation, engineering blog, support, YouTube channel, and 8 more developer resources.'
+  ID Planet''s developer surface includes documentation, engineering blog, support, YouTube channel, and 9 more developer resources.'
 plans:
-- name: Id Planet Plans Pricing
+- name: ID Planet Plans Pricing
   plan_count: 0
   slug: id-planet-plans-pricing
-random_paper: 6
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Id Planet Rate Limits
+  name: ID Planet Rate Limits
   slug: id-planet-rate-limits
 score:
   band: minimal
-  composite: 10.1
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.7
+      facet: regulatory
+      mean: 20.6
+      score: 9.3
+      weight: 0.15
+    base: 11.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.75
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -144,21 +164,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.1
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +188,7 @@ score:
 screenshot: https://apis.io/screenshots/id-planet/id-planet-2026-09-02T145827.png
 security:
 - kind: domain-security
-  name: Id Planet Domain Security
+  name: ID Planet Domain Security
   slug: id-planet-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: id-planet
@@ -176,7 +197,7 @@ tags:
 - Web3
 - Blockchain
 - Gaming
-- GameFi
+- Game FI
 - Cryptocurrency
 - NFT
 - Digital Wallet

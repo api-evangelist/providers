@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -211,6 +215,11 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/celsius-network_stock/
+- group: other
+  href: https://artifacts.apis.io/celsius-network/privacy/celsius-network-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/celsius-network-privacy-policy.yml
 created: '2026-08-02'
 description: 'Celsius Network LLC was a global cryptocurrency lending, custody and yield platform, founded in 2017, that let retail and institutional customers earn interest on crypto deposits, borrow US dollars and stablecoins against their holdings, and — through the Celsius Partner API — let third-party partners embed that earning power directly into their own applications. The Partner (Wallet) API exposed per-coin balances, accrued interest, transaction history, deposit addresses, withdrawals, KYC verification and utility reference data across three partnership models: Omnibus Integration, Omnibus Treasury, and Segmented Integration, where the partner created and managed a Celsius wallet for each of its own end users. Celsius froze withdrawals on 2022-06-12, filed for Chapter 11 bankruptcy on 2022-07-13, had its plan of reorganization confirmed on 2023-11-09, emerged on 2024-01-31 and shut down its mobile and web applications on 2024-02-29 as part of the wind-down of its business operations.
   The Partner API and the developer portal are retired and their hosts no longer resolve. The reorganized bitcoin-mining business was spun out as Ionic Digital, a separate company that listed on Nasdaq under IOND on 2026-07-28. This profile preserves the API contract as a historical record, derived entirely from first-party artifacts that are still publicly resolvable.'
@@ -220,13 +229,13 @@ modified: '2026-08-02'
 name: Celsius Network
 nav: Providers
 network: true
-overview: 'Celsius Network publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including KYC API, Users API, Utility API, and 1 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Financial Services, and Lending.
+overview: 'Celsius Network publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including KYC API, Users API, Utility API, and 1 more. Tagged areas include Company, Cryptocurrency, Digital Assets, Financial Services, and Lending.
 
 
   The Celsius Network catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Celsius Network''s developer surface includes documentation, API reference, support, authentication, changelog, sandbox, and 21 more developer resources.'
+  Celsius Network''s developer surface includes documentation, API reference, support, authentication, changelog, sandbox, and 22 more developer resources.'
 random_paper: 23
 rules:
 - authorship: generated
@@ -245,7 +254,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -275,9 +284,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: EVM-compatible Ethereum JSON-RPC endpoint for the Manta Pacific Layer-2 rollup (chain ID 169, currency ETH). Serves standard eth_* JSON-RPC methods; a WebSocket endpoint and public block explorers are
@@ -127,10 +131,21 @@ overview: 'Manta Network is listed with 2 APIs on the [APIs.io](https://apis.io/
 
 
   Manta Network''s developer surface includes documentation, API reference, getting-started guide, engineering blog, sandbox, and 10 more developer resources.'
-random_paper: 8
+random_paper: 0
 score:
   band: emerging
-  composite: 20.8
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 21.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.17
   coverage:
     artifact_dirs: 10
     catalog_earned: 37.0
@@ -145,8 +160,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 20.8
+    operational_transparency: 9.5
+  previous_composite: 20.2
   provenance:
     conformance: first-party
   regulatory:
@@ -154,9 +169,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

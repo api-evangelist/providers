@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 65.3
-  scored_at: '2026-11-06'
+  score: 64.0
+  scored_at: '2026-11-28'
 api_count: 18
 apis:
 - description: Hosted, remote Model Context Protocol server exposing the Feedly Real-Time Threat Graph to AI agents. Feedly documents 16 tools covering threat actors, malware, vulnerabilities, TTPs, IoCs and cyberat
@@ -50,146 +54,348 @@ apis:
   baseurl_source: declared
   description: The Alerts API API from Feedly — 1 operation(s) for alerts api.
   name: Feedly Alerts API
+  phrasing_intents:
+  - id: get-list-of-ai-feeds
+    intent: List AI feeds from the enterprise team
+    question: Which AI feeds are available to my enterprise team?
+  phrasing_ops: 1
   slug: feedly-alerts-api-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Annotations API API from Feedly — 1 operation(s) for annotations api.
   name: Feedly Annotations API
+  phrasing_intents:
+  - id: annotate-articles
+    intent: Add annotations to articles
+    question: How do I add a comment or highlight to an article in Feedly?
+  phrasing_ops: 1
   slug: feedly-annotations-api-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Contents API from Feedly — 2 operation(s) for contents.
   name: Feedly Contents API
+  phrasing_intents:
+  - id: trend-analysis-card
+    intent: Get a trend analysis card for a meme
+    question: How do I get the trend analysis card for a meme?
+  - id: search
+    intent: Search articles across streams
+    question: How do I search articles across my streams?
+  - id: collect-articles
+    intent: Collect articles from a stream
+    question: How do I pull articles from a stream?
+  phrasing_ops: 3
   slug: feedly-contents-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: '> 🚧 Alpha: Custom Agents is a new capability and still under active development. Endpoints, fields, and behavior may change without notice. Custom Agents let enterprise teams stand up their own tables'
   name: Feedly Custom Agents API
+  phrasing_intents:
+  - id: get-custom-agent
+    intent: Get the tracked entities of a custom agent
+    question: What data is each tracked entity returning for my custom agent?
+  - id: get-agents
+    intent: List Threat Intelligence Agents
+    question: Which Threat Intelligence Agents does my team have, including Custom Agents?
+  phrasing_ops: 2
   slug: feedly-custom-agents-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Detection Rules API from Feedly — 1 operation(s) for detection rules.
   name: Feedly Detection Rules API
+  phrasing_intents:
+  - id: get-malware-detection-rules
+    intent: Get a malware detection rule
+    question: What does a particular malware family's detection rule look for?
+  phrasing_ops: 1
   slug: feedly-detection-rules-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Entities API API from Feedly — 5 operation(s) for entities api.
   name: Feedly Entities API
+  phrasing_intents:
+  - id: cve-insights-card
+    intent: Get CVE metadata with articles
+    question: Can I see the references and chatter articles for a CVE?
+  - id: get-malware-metadata
+    intent: Get malware family metadata
+    question: What aliases and malware type does a malware family have?
+  - id: entity-lookup
+    intent: Look up a threat intelligence entity
+    question: Can I look up any entity by its ID?
+  - id: get-threat-actor-metadata
+    intent: Get threat actor metadata
+    question: What details are stored about a threat actor?
+  - id: company-metadata
+    intent: Get company metadata
+    question: What details are available about a company?
+  phrasing_ops: 5
   slug: feedly-entities-api-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Entities API from Feedly — 2 operation(s) for entities.
   name: Feedly Entities API
+  phrasing_intents:
+  - id: getEntityDetails
+    intent: Get IoC metadata and articles
+    question: Can I get the statistics and articles for an IOC?
+  - id: autocomplete-entities
+    intent: Suggest entities for a keyword
+    question: Which indicators of compromise match a keyword?
+  phrasing_ops: 2
   slug: feedly-entities-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: Manage and retrieve enterprise entity lists
   name: Feedly Entity Lists API
+  phrasing_intents:
+  - id: getEntityLists
+    intent: List intel profiles (entity lists)
+    question: Which entity lists are available in my enterprise account?
+  phrasing_ops: 1
   slug: feedly-entity-lists-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Entries API from Feedly — 1 operation(s) for entries.
   name: Feedly Entries API
+  phrasing_intents:
+  - id: get-article-metadata
+    intent: Get metadata for one article
+    question: Can I fetch the metadata for a single article by its entry ID?
+  phrasing_ops: 1
   slug: feedly-entries-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Folders API from Feedly — 1 operation(s) for folders.
   name: Feedly Folders API
+  phrasing_intents:
+  - id: getTeamFolders
+    intent: List team folders and feeds
+    question: Which team folders exist and what feeds are in each?
+  phrasing_ops: 1
   slug: feedly-folders-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Insight Cards API from Feedly — 1 operation(s) for insight cards.
   name: Feedly Insight Cards API
+  phrasing_intents:
+  - id: key-metrics
+    intent: Get key metrics for a company
+    question: What are the key data points for a company over the last 365 days?
+  phrasing_ops: 1
   slug: feedly-insight-cards-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Ioc? API from Feedly — 1 operation(s) for ioc?.
   name: Feedly Ioc? API
+  phrasing_intents:
+  - id: collect-iocs
+    intent: Export indicators of compromise from a feed
+    question: How do I pull all threat indicators referenced in articles of an AI feed?
+  phrasing_ops: 1
   slug: feedly-ioc-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Memes API from Feedly — 2 operation(s) for memes.
   name: Feedly Memes API
+  phrasing_intents:
+  - id: get-malware-article-graph
+    intent: Get malware article counts over time
+    question: How has malware activity for a family changed over time?
+  - id: article-counts
+    intent: Get article counts by category
+    question: How many articles have been posted in each category for a malware family?
+  - id: top-stories
+    intent: Get trending news about a company
+    question: What are the top trending news stories about a company?
+  phrasing_ops: 3
   slug: feedly-memes-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The .mget API from Feedly — 1 operation(s) for .mget.
   name: Feedly .mget API
+  phrasing_intents:
+  - id: get-multiple-cves
+    intent: Get CVE metadata for several CVEs
+    question: Can I fetch the metadata for a batch of CVEs in one call?
+  phrasing_ops: 1
   slug: feedly-mget-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Ner Gazetteer API from Feedly — 1 operation(s) for ner gazetteer.
   name: Feedly Ner Gazetteer API
+  phrasing_intents:
+  - id: resource-counts
+    intent: Get gazetteer resource counts
+    question: How many gazetteer resources does a company have?
+  phrasing_ops: 1
   slug: feedly-ner-gazetteer-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The New Malwares API from Feedly — 1 operation(s) for new malwares.
   name: Feedly New Malwares API
+  phrasing_intents:
+  - id: trending-new-malware
+    intent: List trending new malware
+    question: What new malware is trending on the threat landscape dashboard?
+  phrasing_ops: 1
   slug: feedly-new-malwares-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Prediction API from Feedly — 1 operation(s) for prediction.
   name: Feedly Prediction API
+  phrasing_intents:
+  - id: ai-actions-experimental
+    intent: Ask AI to summarize or answer questions about articles
+    question: Can I ask an AI to summarize a set of articles?
+  phrasing_ops: 1
   slug: feedly-prediction-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Rag API from Feedly — 1 operation(s) for rag.
   name: Feedly Rag API
+  phrasing_intents:
+  - id: search-ask-ai
+    intent: Ask AI over articles
+    question: Can I ask an AI agent to summarize recent cyber threat articles?
+  phrasing_ops: 1
   slug: feedly-rag-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Relationships API from Feedly — 5 operation(s) for relationships.
   name: Feedly Relationships API
+  phrasing_intents:
+  - id: get-malware-relationships
+    intent: Get relationships for a malware family
+    question: Which threat actors and IoCs are linked to a malware family?
+  - id: get-threat-actor-relationships
+    intent: Get relationships for a threat actor
+    question: What IoCs and TTPs are associated with a threat actor?
+  - id: get-cyber-attacks-agent
+    intent: Query the cyberattacks dashboard table
+    question: How do I pull structured cyber attack data from the cyberattacks dashboard?
+  - id: get-cyber-attacks-statistics
+    intent: Get cyberattack statistics
+    question: What are the top cyberattack types and victim industries?
+  - id: get-individual-cyber-attack-details
+    intent: Get details of one cyberattack
+    question: What happened in a specific cyberattack and when?
+  phrasing_ops: 5
   slug: feedly-relationships-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Tags API API from Feedly — 2 operation(s) for tags api.
   name: Feedly Tags API
+  phrasing_intents:
+  - id: add-articles-to-board
+    intent: Add articles to a team board
+    question: How do I save articles to a team board?
+  - id: delete-article-from-board
+    intent: Remove an article from a team board
+    question: How do I remove an article from a team board?
+  phrasing_ops: 2
   slug: feedly-tags-api-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Tags API from Feedly — 1 operation(s) for tags.
   name: Feedly Tags API
+  phrasing_intents:
+  - id: get-list-of-team-boards
+    intent: List team board stream IDs
+    question: Which team boards exist in our Feedly account?
+  phrasing_ops: 1
   slug: feedly-tags-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Threat Actors API from Feedly — 1 operation(s) for threat actors.
   name: Feedly Threat Actors API
+  phrasing_intents:
+  - id: trending-attackers
+    intent: List trending threat actors
+    question: Which threat actors are trending on the threat landscape dashboard?
+  phrasing_ops: 1
   slug: feedly-threat-actors-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Threats API from Feedly — 1 operation(s) for threats.
   name: Feedly Threats API
+  phrasing_intents:
+  - id: trending-articles
+    intent: Get trending cybersecurity threat articles
+    question: What are the most trending cybersecurity threat articles right now?
+  phrasing_ops: 1
   slug: feedly-threats-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Trend Discovery API from Feedly — 1 operation(s) for trend discovery.
   name: Feedly Trend Discovery API
+  phrasing_intents:
+  - id: emerging-trends
+    intent: Discover emerging trends for an industry
+    question: What emerging trends are showing up in a given industry?
+  phrasing_ops: 1
   slug: feedly-trend-discovery-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Triggers API from Feedly — 2 operation(s) for triggers.
   name: Feedly Triggers API
+  phrasing_intents:
+  - id: get-the-list-of-webhooks
+    intent: List webhooks
+    question: Which webhooks are configured on my Feedly account?
+  - id: create-or-update-a-webhook
+    intent: Create or update a webhook
+    question: How do I register a new webhook to receive Feedly events?
+  - id: delete-a-webhook
+    intent: Delete a webhook
+    question: How do I remove a webhook I no longer need?
+  phrasing_ops: 3
   slug: feedly-triggers-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Ttp Dashboard API from Feedly — 2 operation(s) for ttp dashboard.
   name: Feedly Ttp Dashboard API
+  phrasing_intents:
+  - id: list-ttps
+    intent: List TTPs from the TTP agent
+    question: Which TTPs does the TTP agent know about?
+  - id: collect-procedures
+    intent: Collect procedures and articles for a TTP
+    question: What procedures and articles are linked to a given TTP?
+  phrasing_ops: 2
   slug: feedly-ttp-dashboard-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Users API from Feedly — 1 operation(s) for users.
   name: Feedly Users API
+  phrasing_intents:
+  - id: listEnterpriseUsers
+    intent: List enterprise users with activity metrics
+    question: Which users are in my enterprise account and how active are they?
+  phrasing_ops: 1
   slug: feedly-users-api
 - baseURL: https://api.feedly.com/v3
   baseurl_source: declared
   description: The Vulnerabilities API from Feedly — 1 operation(s) for vulnerabilities.
   name: Feedly Vulnerabilities API
+  phrasing_intents:
+  - id: trending-cves
+    intent: Get trending vulnerabilities
+    question: What vulnerabilities are trending on the threat landscape dashboard?
+  phrasing_ops: 1
   slug: feedly-vulnerabilities-api
 - baseURL: https://mcp.feedly.com/mcp
   baseurl_source: declared
   description: The CVEs API from Feedly — 2 operation(s) for cves.
   name: Feedly CV Es API
+  phrasing_intents:
+  - id: getCveTimeline
+    intent: Get the timeline of events for a CVE
+    question: What has happened to a given CVE over time?
+  - id: getVulnerabilityAgent
+    intent: Query the Vulnerability Agent
+    question: How do I get the results of a Vulnerability Agent search programmatically?
+  phrasing_ops: 2
   slug: feedly-cves-api
 artifact_total: 62
 asyncapis:
@@ -510,6 +716,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/feedly-vulnerability-agent-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/feedly/terms/feedly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feedly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feedly/privacy/feedly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feedly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/feedly/eligibility/feedly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/feedly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/feedly/data-license/feedly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feedly-data-license.yml
 created: '2026-08-12'
 description: Feedly is a content aggregation and threat intelligence platform that reads millions of open sources and turns them into structured, machine-readable intelligence. Its consumer product is a feed reader built on RSS/Atom; its commercial product, Feedly Threat Intelligence, applies a family of AI models ("Leo") to build a Real-Time Threat Graph covering threat actors, malware families, CVEs, indicators of compromise, MITRE ATT&CK techniques, and cyberattacks. The Feedly API is a REST API over api.feedly.com/v3 that exposes those objects to security teams for SOAR/SIEM automation — collecting articles from AI Feeds, Folders and Boards, searching and asking questions of the corpus with LLMs, pulling CVE/malware/threat-actor insight cards and their relationships, exporting IoCs with context, and registering webhooks for saved-article and annotation events. Feedly also operates a hosted, OAuth-protected Model Context Protocol server over its Threat Graph, and publishes an open-source
   library of CTI Agent Skills and prompts for Claude.
@@ -531,13 +757,13 @@ modified: '2026-08-12'
 name: Feedly
 nav: Providers
 network: true
-overview: 'Feedly publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Annotations API, Contents API, and 27 more. Tagged areas include Threat Intelligence, Cybersecurity, Content Aggregation, RSS, and News.
+overview: 'Feedly publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Alerts API, Annotations API, Contents API, and 27 more. Tagged areas include Threat Intelligence, Cybersecurity, Content Aggregation, RSS, and News.
 
 
   The Feedly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Feedly''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 48 more developer resources.'
+  Feedly''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 52 more developer resources.'
 plans:
 - name: Feedly Plans Pricing
   plan_count: 2
@@ -561,29 +787,46 @@ rules:
     warn: 14
   slug: feedly-rules
 score:
-  band: exemplar
-  composite: 67.7
+  band: strong
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.4
+  delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 59.6
     contract_governance: 31.8
     contract_quality: 60.0
     developer_ergonomics: 71.4
-    discoverability: 80.0
-    operational_transparency: 73.7
+    discoverability: 90.0
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.3
+  previous_composite: 66.3
   provenance:
     conformance: first-party
     contracts:
@@ -599,9 +842,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
@@ -642,7 +885,7 @@ tags:
 - Indicators of Compromise
 - Malware
 - Threat Actors
-- mitre-attack
+- Mitre Attack
 - Security Automation
 - Artificial Intelligence
 - MCP

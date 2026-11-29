@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/outschool-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/outschool/terms/outschool-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/outschool-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/outschool/privacy/outschool-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/outschool-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/outschool/eligibility/outschool-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/outschool-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/outschool/ai-preferences/outschool-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/outschool-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/outschool/data-license/outschool-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/outschool-data-license.yml
 created: '2026-07-17'
 description: Outschool is an education-technology marketplace for live, small-group online classes for learners ages 3-18. It connects families and independent teachers across 140,000+ subjects — from math and coding to art, music, and hobbies — offered as one-time sessions, ongoing courses, camps, and social clubs delivered over live video. Outschool also serves schools and districts through its for-organizations program. Backed by Bond Capital, Lightspeed Venture Partners, Union Square Ventures, and Y Combinator, the platform is a consumer web application; it exposes no publicly documented developer API. The site is powered by an internal, undocumented GraphQL endpoint (outschool.com/graphql) used only by its own front end and largely blocked to crawlers. This profile is an API Evangelist network company record enriched from the provider's public web surface.
 image: https://static2.outschool.com/master/public/images/OS_Favicon_32px.75e56fd0248e0ab17d2405baba9a49df.svg
@@ -88,13 +117,24 @@ network: true
 overview: 'Outschool is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EdTech, E-Learning, Education, and Marketplace.
 
 
-  Outschool''s developer surface includes signup flow, support, engineering blog, and 6 more developer resources.'
-random_paper: 8
+  Outschool''s developer surface includes signup flow, support, engineering blog, and 11 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 11.1
+  composite: 11.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 12.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.03
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.1
+  previous_composite: 11.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

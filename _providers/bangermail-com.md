@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 56.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 206
-  human_in_the_loop: 10
-  name: Bangermail Com Agentic Access
+- acting_count: 194
+  human_in_the_loop: 9
+  name: BangerMail Inc. Agentic Access
   operation_count: 340
   slug: bangermail-com-agentic-access
-  summary_line: 340 operations · 206 acting · 10 human-in-the-loop
+  summary_line: 340 operations · 194 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.bangermail.com
@@ -61,7 +65,7 @@ apis:
   description: The Workspaces API from BangerMail Inc. — 262 operation(s) for workspaces.
   name: BangerMail Inc. Workspaces API
   slug: bangermail-com-workspaces-api
-artifact_total: 20
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/bangermail-com/agentic-access/bangermail-com-agentic-access.yml
@@ -208,8 +212,46 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/MuchBetterApps
+- group: commercial
+  href: https://artifacts.apis.io/bangermail-com/terms/bangermail-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bangermail-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bangermail-com/privacy/bangermail-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bangermail-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bangermail-com/compliance/bangermail-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bangermail-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/bangermail-com/eligibility/bangermail-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bangermail-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bangermail-com/ai-preferences/bangermail-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bangermail-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bangermail-com/data-license/bangermail-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bangermail-com-data-license.yml
 created: '2026-11-02'
 description: BangerMail Inc. provides AI‑driven email marketing automation for online stores and businesses, enabling personalized campaigns, automated scheduling, A/B testing, and detailed analytics. Users can start for free, integrate via a robust API, and scale with premium plans that offer unlimited sends and advanced features. The platform emphasizes AI‑generated content, high deliverability, and seamless integration with e‑commerce tools.
+finops:
+- has_sources: true
+  method: derived
+  name: BangerMail Inc. Finops
+  primary_unit: ''
+  service_category: ''
+  slug: bangermail-com-finops
+  template: true
 image: https://bangermail.com/assets/social/home-en.png?v=5
 json_schemas:
 - name: BillingSnapshot
@@ -240,21 +282,21 @@ modified: '2026-11-02'
 name: BangerMail Inc.
 nav: Providers
 network: true
-overview: 'BangerMail Inc. publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Forms API and Workspaces API. Tagged areas include Email Marketing, Artificial Intelligence, Automation, Software-as-a-Service, and Marketing.
+overview: 'BangerMail Inc. publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Forms API and Workspaces API. Tagged areas include Email Marketing, Artificial Intelligence, Automation, Software-as-a-Service, and Marketing.
 
 
   The BangerMail Inc. catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BangerMail Inc.''s developer surface includes authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, pricing, and 25 more developer resources.'
+  BangerMail Inc.''s developer surface includes authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, pricing, and 31 more developer resources.'
 plans:
-- name: Bangermail Com Plans Pricing
+- name: BangerMail Inc. Plans Pricing
   plan_count: 4
   slug: bangermail-com-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Bangermail Com Rate Limits
+  name: BangerMail Inc. Rate Limits
   slug: bangermail-com-rate-limits
 rules:
 - authorship: generated
@@ -270,29 +312,52 @@ rules:
     warn: 10
   slug: bangermail-com-rules
 scopes:
-- name: Bangermail Com Scopes
+- name: BangerMail Inc. Scopes
   scope_count: 0
   slug: bangermail-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 48.8
+  band: exemplar
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 62.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.73
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.7
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 58.3
-    developer_ergonomics: 41.0
-    discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 61.5
+    contract_quality: 69.2
+    developer_ergonomics: 63.6
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,25 +373,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 22.2
 security:
 - kind: authentication
-  name: Bangermail Com Authentication
+  name: BangerMail Inc. Authentication
   slug: bangermail-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Bangermail Com Domain Security
+  name: BangerMail Inc. Domain Security
   slug: bangermail-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Bangermail Com Vulnerability Disclosure
+  name: BangerMail Inc. Vulnerability Disclosure
   slug: bangermail-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

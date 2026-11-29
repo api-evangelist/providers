@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.5
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Fdic Agentic Access
+  name: FDIC Agentic Access
   operation_count: 8
   slug: fdic-agentic-access
   summary_line: 8 operations
@@ -163,18 +167,18 @@ created: '2026-06-13'
 description: The Federal Deposit Insurance Corporation (FDIC) provides the BankFind Suite REST API, offering developers programmatic access to publicly available data on FDIC-insured financial institutions. The API enables searching, filtering, and downloading information about bank institutions, branch locations, financial reports, structure change history, failed banks, and summary deposit data. All data is provided free of charge under the U.S. public domain license.
 examples:
 - key_count: 3
-  name: Fdic Failure Example
+  name: FDIC Failure Example
   slug: fdic-failure-example
 - key_count: 2
-  name: Fdic Financials Example
+  name: FDIC Financials Example
   slug: fdic-financials-example
 - key_count: 2
-  name: Fdic Institution Example
+  name: FDIC Institution Example
   slug: fdic-institution-example
 finops:
 - has_sources: false
   method: generated
-  name: Fdic Finops
+  name: FDIC Finops
   primary_unit: ''
   service_category: ''
   slug: fdic-finops
@@ -203,7 +207,7 @@ modified: '2026-06-13'
 name: FDIC
 nav: Providers
 network: true
-overview: 'FDIC publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Demographics API, Failures API, Financials API, and 4 more. Tagged areas include Banking, Finance, Government, FDIC, and Financial Data.
+overview: 'FDIC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Demographics API, Failures API, Financials API, and 4 more. Tagged areas include Banking, Finance, Government, FDIC, and Financial Data.
 
 
   The FDIC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -211,13 +215,13 @@ overview: 'FDIC publishes 7 API contracts indexed on the [APIs.io](https://apis.
 
   FDIC''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Fdic Plans Pricing
+- name: FDIC Plans Pricing
   plan_count: 1
   slug: fdic-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Fdic Rate Limits
+  name: FDIC Rate Limits
   slug: fdic-rate-limits
 rules:
 - authorship: generated
@@ -233,7 +237,18 @@ rules:
   slug: fdic-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.2
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.48
+      facet: regulatory
+      mean: 20.4
+      score: 3.9
+      weight: 0.15
+    base: 29.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.04
   coverage:
     artifact_dirs: 18
     catalog_earned: 55.3
@@ -241,15 +256,15 @@ score:
     catalog_gap: 59.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 57.1
+    contract_quality: 62.2
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.0
+    operational_transparency: 9.5
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     contracts:
@@ -262,9 +277,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 8.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -273,7 +288,7 @@ score:
 screenshot: https://apis.io/screenshots/fdic/fdic-2026-06-20T181105.png
 security:
 - kind: domain-security
-  name: Fdic Domain Security
+  name: FDIC Domain Security
   slug: fdic-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: fdic

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 2.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: GeekWire provides RSS feeds for its main news stream and individual topic categories including Microsoft, Space, Science, Real Estate, Games, Google, Mobile, GeekLife, Podcasts, and Apple. These Atom/
@@ -128,12 +132,37 @@ common:
   title: ''
   type: X
   url: https://x.com/geekwire
+- group: commercial
+  href: https://artifacts.apis.io/geekwire/terms/geekwire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geekwire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geekwire/privacy/geekwire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geekwire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/geekwire/eligibility/geekwire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/geekwire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/geekwire/ai-preferences/geekwire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/geekwire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/geekwire/data-license/geekwire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geekwire-data-license.yml
 created: '2026-03-24'
 description: GeekWire is a leading technology news site covering startups, innovation, and the Pacific Northwest tech scene. Founded in Seattle, GeekWire delivers breaking news, analysis, and commentary on technology, business, and entrepreneurship, with a particular focus on companies like Amazon, Microsoft, and the broader Seattle and Pacific Northwest startup ecosystem. GeekWire also operates GeekWork, a technology job board, and produces popular podcasts and weekly radio programming.
 finops:
 - has_sources: false
   method: generated
-  name: Geekwire Finops
+  name: GeekWire Finops
   primary_unit: request
   service_category: API
   slug: geekwire-finops
@@ -146,19 +175,30 @@ nav: Providers
 network: true
 overview: GeekWire is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Media, Startups, and Technology News.
 plans:
-- name: Geekwire Plans Pricing
+- name: GeekWire Plans Pricing
   plan_count: 3
   slug: geekwire-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Geekwire Rate Limits
+  name: GeekWire Rate Limits
   slug: geekwire-rate-limits
 score:
   band: emerging
-  composite: 12.8
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 15.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.94
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 28.0
     catalog_earned_first_party: 0.0
     catalog_gap: 87.0
@@ -166,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 39.3
-    operational_transparency: 10.5
-  previous_composite: 12.8
+    operational_transparency: 11.9
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,7 +230,7 @@ score:
 screenshot: https://apis.io/screenshots/geekwire/geekwire-2026-06-20T181712.png
 security:
 - kind: domain-security
-  name: Geekwire Domain Security
+  name: GeekWire Domain Security
   slug: geekwire-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: geekwire

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.5
-  scored_at: '2026-11-06'
+  score: 51.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 139
   human_in_the_loop: 10
@@ -191,336 +195,1058 @@ apis:
   baseurl_source: declared
   description: Operations related to About
   name: Google About API
+  phrasing_intents:
+  - id: googleDriveAboutGet
+    intent: Get user and Drive account info
+    question: How much storage does my Drive account have?
+  phrasing_ops: 1
   slug: google-about-api
 - baseURL: https://driveactivity.googleapis.com
   baseurl_source: declared
   description: Operations related to Activity
   name: Google Activity API
+  phrasing_intents:
+  - id: googleDriveactivityActivityQuery
+    intent: Query past Drive activity
+    question: Who changed a file in my Drive last week?
+  phrasing_ops: 1
   slug: google-activity-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Address
   name: Google Address API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdSettingsForwardingAddresses
+    intent: Create a forwarding address
+    question: How do I forward the mail of a Gmail user to another address?
+  phrasing_ops: 1
   slug: google-address-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Addresses
   name: Google Addresses API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdSettingsForwardingAddressesByForwardingEmail
+    intent: Get a forwarding address
+    question: How do I look up one forwarding address on a user's Gmail account?
+  - id: deleteGmailV1UsersByUserIdSettingsForwardingAddressesByForwardingEmail
+    intent: Delete a forwarding address
+    question: How do I stop forwarding mail by removing a forwarding address?
+  - id: getGmailV1UsersByUserIdSettingsForwardingAddresses
+    intent: List forwarding addresses
+    question: Which forwarding addresses are set up on a Gmail account?
+  phrasing_ops: 3
   slug: google-addresses-api
 - baseURL: https://sheets.googleapis.com
   baseurl_source: declared
   description: Operations related to Append
   name: Google Append API
+  phrasing_intents:
+  - id: postV4SpreadsheetsBySpreadsheetIdValues{range}:append
+    intent: Append rows to a spreadsheet range
+    question: How do I add a row of data to the bottom of a table in a spreadsheet?
+  phrasing_ops: 1
   slug: google-append-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: The Applications API from Google — 2 operation(s) for applications.
   name: Google Applications API
+  phrasing_intents:
+  - id: googleDriveAppsList
+    intent: List installed third-party apps
+    question: Which third-party apps have I installed on Drive?
+  - id: googleDriveAppsGet
+    intent: Get an installed app
+    question: How do I look up one installed app by its ID?
+  phrasing_ops: 2
   slug: google-applications-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Attachments
   name: Google Attachments API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdMessagesByMessageIdAttachmentsById
+    intent: Download an attachment from a message
+    question: How do I download a file that came in an email?
+  phrasing_ops: 1
   slug: google-attachments-api
 - baseURL: https://generativelanguage.googleapis.com/v1beta
   baseurl_source: declared
   description: Operations related to Audio Understanding
   name: Google Audio Understanding API
+  phrasing_intents:
+  - id: uploadFile
+    intent: Upload a large audio or video file
+    question: How do I upload an audio file larger than 20MB for understanding?
+  - id: countTokens
+    intent: Count tokens in audio or video content
+    question: How many tokens does an audio file contain?
+  - id: generateContent
+    intent: Generate text from audio or video
+    question: Can I get a transcript of an audio file with Gemini?
+  phrasing_ops: 3
   slug: google-audio-understanding-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Auto
   name: Google Auto API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdSettingsAutoForwarding
+    intent: Get auto-forwarding settings
+    question: Is mail being automatically forwarded from this account?
+  - id: putGmailV1UsersByUserIdSettingsAutoForwarding
+    intent: Update auto-forwarding settings
+    question: How do I turn on mail forwarding for a user?
+  phrasing_ops: 2
   slug: google-auto-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Batch
   name: Google Batch API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdMessagesBatchDelete
+    intent: Delete many Gmail messages by ID
+    question: How do I delete a batch of messages from a Gmail user's inbox by their IDs?
+  - id: postGmailV1UsersByUserIdMessagesBatchModify
+    intent: Apply label changes to many Gmail messages
+    question: How do I mark several Gmail messages as read or unread in one request?
+  - id: postV4SpreadsheetsBySpreadsheetIdValues:batchClear
+    intent: Clear values in spreadsheet ranges
+    question: How do I clear the values in several ranges of a spreadsheet without touching formatting?
+  - id: postV4SpreadsheetsBySpreadsheetIdValues:batchClearByDataFilter
+    intent: Clear cells matching data filters
+    question: How do I clear cells that match certain data filters in a spreadsheet?
+  - id: getV4SpreadsheetsBySpreadsheetIdValues:batchGet
+    intent: Read values from several spreadsheet ranges
+    question: How do I read the values from multiple ranges of a spreadsheet in one request?
+  - id: postV4SpreadsheetsBySpreadsheetIdValues:batchUpdate
+    intent: Write values into multiple spreadsheet ranges
+    question: How do I write values into several cell ranges of a Google Sheet in a single call?
+  - id: postV4Spreadsheets{spreadsheetId}:batchUpdate
+    intent: Apply multiple spreadsheet updates
+    question: How do I apply several updates to a spreadsheet in one request?
+  phrasing_ops: 7
   slug: google-batch-api
 - baseURL: https://www.googleapis.com/books/v1
   baseurl_source: declared
   description: The Bookshelves API from Google — 3 operation(s) for bookshelves.
   name: Google Bookshelves API
+  phrasing_intents:
+  - id: listBookshelves
+    intent: List a user's bookshelves
+    question: Which bookshelves has a user saved in Google Books?
+  - id: getBookshelf
+    intent: Get one bookshelf
+    question: What is the title and description of a specific bookshelf?
+  - id: listBookshelfVolumes
+    intent: List books in a bookshelf
+    question: Which books are in a particular bookshelf?
+  phrasing_ops: 3
   slug: google-bookshelves-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: The Calendar ACL Rules API from Google — 1 operation(s) for calendar acl rules.
   name: Google Calendar ACL Rules API
+  phrasing_intents:
+  - id: googleGetaccesscontrolrule
+    intent: Get a calendar access control rule
+    question: How do I read one ACL rule on a calendar?
+  - id: googleUpdateaccesscontrolrule
+    intent: Replace a calendar access control rule
+    question: How do I overwrite an existing ACL rule on a calendar?
+  - id: googlePatchaccesscontrolrule
+    intent: Change a calendar access control rule
+    question: How do I change just the role of an existing ACL rule?
+  - id: googleDeleteaccesscontrolrule
+    intent: Delete a calendar access control rule
+    question: How do I remove an ACL rule from a calendar?
+  phrasing_ops: 4
   slug: google-calendar-acl-rules-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: The Calendar ACLs API from Google — 2 operation(s) for calendar acls.
   name: Google Calendar ACLs API
+  phrasing_intents:
+  - id: googleReturnaccesscontrolrules
+    intent: List a calendar's access control rules
+    question: Who has access to my calendar and with what role?
+  - id: googleInsertaccesscontrolrule
+    intent: Add an access control rule to a calendar
+    question: How do I give someone edit access to a shared calendar?
+  - id: googleWatchaccesscontrolrules
+    intent: Watch a calendar's access control rules for changes
+    question: Can I get notified when someone changes who has access to my calendar?
+  phrasing_ops: 3
   slug: google-calendar-acls-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: Operations related to Calendarscalendaridevents
   name: Google Calendar Events API
+  phrasing_intents:
+  - id: googleGetevent
+    intent: Get one event from a calendar
+    question: How do I fetch a single event by its ID in Google Calendar?
+  - id: googleUpdateevent
+    intent: Replace an event's details
+    question: How do I overwrite an event's start and end times?
+  - id: googlePatchevent
+    intent: Change selected fields of an event
+    question: How do I change just the location of an event?
+  - id: googleDeleteevent
+    intent: Delete an event
+    question: How do I remove an event from a calendar?
+  - id: googleInsertevent
+    intent: List instances of a recurring event
+    question: How do I see all the occurrences of a recurring event?
+  - id: googleMoveevent
+    intent: Move an event to another calendar
+    question: How do I change which calendar an event belongs to?
+  - id: googleReturneventsfromcalendar
+    intent: List events on a calendar
+    question: How do I list all the events on a calendar?
+  - id: googleCreateanevent
+    intent: Create an event
+    question: How do I create a new event on a calendar?
+  phrasing_ops: 11
   slug: google-calendar-events-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: Operations related to Calendars
   name: Google Calendars API
+  phrasing_intents:
+  - id: googleGetcalendar
+    intent: Get a calendar's metadata
+    question: What are the details of a calendar, like its color and time zone?
+  - id: googleUpdatecalendar
+    intent: Replace a calendar's metadata
+    question: How do I change a calendar's color or description in one full update?
+  - id: googlePatchcalendar
+    intent: Partially update a calendar's metadata
+    question: Can I change just a calendar's color without resending all its metadata?
+  - id: googleDeletecalendar
+    intent: Delete a secondary calendar
+    question: How do I delete a secondary calendar I no longer use?
+  - id: googleClearcalendar
+    intent: Clear all events from a primary calendar
+    question: How do I wipe every event off my primary calendar?
+  - id: googleCalendar
+    intent: Create a secondary calendar
+    question: How do I create a new secondary calendar?
+  phrasing_ops: 6
   slug: google-calendars-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Changes
   name: Google Changes API
+  phrasing_intents:
+  - id: googleDriveChangesList
+    intent: List changes to my Drive files
+    question: What files have changed in my Drive since my last sync?
+  - id: googleDriveChangesGetstartpagetoken
+    intent: Get a start page token for changes
+    question: How do I get a fresh page token to start watching Drive changes?
+  - id: googleDriveChangesWatch
+    intent: Subscribe to Drive change notifications
+    question: How do I subscribe to real-time changes in my Drive?
+  phrasing_ops: 3
   slug: google-changes-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: The Channels API from Google — 1 operation(s) for channels.
   name: Google Channels API
+  phrasing_intents:
+  - id: googleStopcalendarchannel
+    intent: Stop a calendar channel
+    question: How do I stop watching calendar resources through a channel?
+  phrasing_ops: 1
   slug: google-channels-api
 - baseURL: https://sheets.googleapis.com
   baseurl_source: declared
   description: Operations related to Clear
   name: Google Clear API
+  phrasing_intents:
+  - id: postV4SpreadsheetsBySpreadsheetIdValues{range}:clear
+    intent: Clear values from a spreadsheet range
+    question: How do I wipe the data out of a range in a spreadsheet but keep the formatting?
+  phrasing_ops: 1
   slug: google-clear-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: Operations related to Default
   name: Google Colors API
+  phrasing_intents:
+  - id: googleGetcalendarcolors
+    intent: Get calendar and event colors
+    question: What colors can I use for my calendars and events?
+  phrasing_ops: 1
   slug: google-colors-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Comments
   name: Google Comments API
+  phrasing_intents:
+  - id: googleDriveCommentsList
+    intent: List comments on a file
+    question: What comments have been posted on a document?
+  - id: googleDriveCommentsCreate
+    intent: Comment on a file
+    question: How do I leave a comment on a Google Doc?
+  - id: googleDriveCommentsGet
+    intent: Get a comment on a file
+    question: How do I read one comment on a file?
+  - id: googleDriveCommentsUpdate
+    intent: Edit a comment on a file
+    question: How do I edit the text of an existing comment?
+  - id: googleDriveCommentsDelete
+    intent: Delete a comment on a file
+    question: How do I remove a comment from a document?
+  phrasing_ops: 5
   slug: google-comments-api
 - baseURL: https://generativelanguage.googleapis.com/v1beta
   baseurl_source: declared
   description: Operations related to Content Generation
   name: Google Content Generation API
+  phrasing_intents:
+  - id: streamGenerateContent
+    intent: Stream text generation from a model
+    question: Can I stream text responses back from a model as they are generated?
+  phrasing_ops: 1
   slug: google-content-generation-api
 - baseURL: https://sheets.googleapis.com
   baseurl_source: declared
   description: Operations related to Copy
   name: Google Copy API
+  phrasing_intents:
+  - id: postV4SpreadsheetsBySpreadsheetIdSheets{sheetId}:copyTo
+    intent: Copy a sheet to another spreadsheet
+    question: How do I duplicate one sheet into a different spreadsheet?
+  phrasing_ops: 1
   slug: google-copy-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Create
   name: Google Create API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdDrafts
+    intent: Create a draft email
+    question: How do I create a draft in Gmail that gets the DRAFT label?
+  - id: postGmailV1UsersByUserIdLabels
+    intent: Create a label
+    question: How do I create a new label in Gmail?
+  - id: postGmailV1UsersByUserIdSettingsSendAs
+    intent: Create a send-as alias
+    question: How do I add a custom from address to my Gmail account?
+  - id: postGmailV1UsersByUserIdSettingsCseKeypairs
+    intent: Upload a client-side encryption key
+    question: How do I upload an S/MIME public key and private key for client-side encryption?
+  - id: postGmailV1UsersByUserIdSettingsCseIdentities
+    intent: Create a client-side encryption identity
+    question: How do I create a client-side encryption identity authorized to send mail?
+  - id: postGmailV1UsersByUserIdSettingsFilters
+    intent: Create a filter
+    question: How do I create a filter to automatically label or archive incoming mail?
+  - id: postGmailV1UsersByUserIdSettingsDelegates
+    intent: Add a delegate
+    question: How do I let someone else send mail from my Gmail account?
+  - id: postV4Spreadsheets
+    intent: Create a spreadsheet
+    question: How do I create a new spreadsheet with the Sheets API?
+  phrasing_ops: 8
   slug: google-create-api
 - baseURL: https://sheets.googleapis.com
   baseurl_source: declared
   description: Operations related to Data
   name: Google Data API
+  phrasing_intents:
+  - id: postV4SpreadsheetsBySpreadsheetIdValues:batchGetByDataFilter
+    intent: Get values matching data filters
+    question: How do I read only the cells in a spreadsheet that match certain filter criteria?
+  - id: postV4SpreadsheetsBySpreadsheetIdValues:batchUpdateByDataFilter
+    intent: Update cells matching data filters
+    question: How do I overwrite cells in a spreadsheet that match a filter?
+  - id: postV4Spreadsheets{spreadsheetId}:getByDataFilter
+    intent: Get a spreadsheet filtered by data
+    question: Can I load only the parts of a spreadsheet that match certain filter criteria?
+  phrasing_ops: 3
   slug: google-data-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Delegates
   name: Google Delegates API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdSettingsDelegatesByDelegateEmail
+    intent: Get a delegate on an account
+    question: Is a particular delegate on a user's account verified?
+  - id: deleteGmailV1UsersByUserIdSettingsDelegatesByDelegateEmail
+    intent: Remove a delegate from an account
+    question: How do I stop a delegate from accessing an account?
+  - id: getGmailV1UsersByUserIdSettingsDelegates
+    intent: List delegates on an account
+    question: Who are the delegates on a user's account?
+  phrasing_ops: 3
   slug: google-delegates-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Deletes
   name: Google Deletes API
+  phrasing_intents:
+  - id: deleteGmailV1UsersByUserIdDraftsById
+    intent: Permanently delete a draft
+    question: How do I permanently delete a draft without trashing it?
+  - id: deleteGmailV1UsersByUserIdMessagesById
+    intent: Permanently delete a message
+    question: How do I permanently delete a message from a user's mailbox?
+  - id: deleteGmailV1UsersByUserIdLabelsById
+    intent: Permanently delete a label
+    question: How do I permanently delete a label and remove it from every message?
+  - id: deleteGmailV1UsersByUserIdThreadsById
+    intent: Permanently delete a thread
+    question: How do I permanently delete an entire email thread?
+  - id: deleteGmailV1UsersByUserIdSettingsSendAsBySendAsEmailSmimeInfoById
+    intent: Delete an S/MIME config for a send-as alias
+    question: How do I delete the S/MIME certificate for a send-as alias?
+  - id: deleteGmailV1UsersByUserIdSettingsSendAsBySendAsEmail
+    intent: Delete a send-as alias
+    question: How do I delete a send-as alias I no longer use?
+  - id: deleteGmailV1UsersByUserIdSettingsCseIdentitiesByCseEmailAddress
+    intent: Delete a client-side encryption identity
+    question: How do I delete a CSE identity so it can't be used to send encrypted mail?
+  - id: deleteGmailV1UsersByUserIdSettingsFiltersById
+    intent: Permanently delete a filter
+    question: How do I permanently delete a filter I no longer need?
+  phrasing_ops: 8
   slug: google-deletes-api
 - baseURL: https://sheets.googleapis.com
   baseurl_source: declared
   description: Operations related to Developer
   name: Google Developer API
+  phrasing_intents:
+  - id: getV4SpreadsheetsBySpreadsheetIdDeveloperMetadataByMetadataId
+    intent: Get a developer metadata entry
+    question: How do I read one developer metadata entry by its ID?
+  - id: postV4SpreadsheetsBySpreadsheetIdDeveloperMetadata:search
+    intent: Search developer metadata
+    question: How do I find developer metadata matching a region or filter?
+  phrasing_ops: 2
   slug: google-developer-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Disables
   name: Google Disables API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdSettingsCseKeypairs{keyPairId}:disable
+    intent: Disable a client-side encryption key pair
+    question: How do I stop a user from decrypting CSE messages with a key pair?
+  phrasing_ops: 1
   slug: google-disables-api
 - baseURL: https://docs.googleapis.com
   baseurl_source: declared
   description: Operations related to Documents
   name: Google Documents API
+  phrasing_intents:
+  - id: docs.documents.create
+    intent: Create a blank document
+    question: How do I create a blank Google Doc with a title?
+  - id: docs.documents.get
+    intent: Get a document's latest version
+    question: How do I fetch the latest version of a Google Doc?
+  - id: docs.documents.batchUpdate
+    intent: Apply edits to a document
+    question: How do I apply several edits to a document in one request?
+  phrasing_ops: 3
   slug: google-documents-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Drafts
   name: Google Drafts API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdDraftsSend
+    intent: Send an existing draft email
+    question: How do I send a draft that's already saved in Gmail?
+  - id: getGmailV1UsersByUserIdDraftsById
+    intent: Get a draft
+    question: Can I fetch the content of one draft?
+  - id: putGmailV1UsersByUserIdDraftsById
+    intent: Replace a draft's content
+    question: How do I overwrite the text of a draft?
+  - id: getGmailV1UsersByUserIdDrafts
+    intent: List a user's drafts
+    question: Which drafts have I saved but not sent?
+  phrasing_ops: 4
   slug: google-drafts-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Drives
   name: Google Drives API
+  phrasing_intents:
+  - id: googleDriveDrivesList
+    intent: List shared drives
+    question: Which shared drives do I have access to?
+  - id: googleDriveDrivesCreate
+    intent: Create a shared drive
+    question: How do I create a shared drive for my team?
+  - id: googleDriveDrivesGet
+    intent: Get a shared drive's metadata
+    question: What are the details of a particular shared drive?
+  - id: googleDriveDrivesUpdate
+    intent: Update a shared drive's metadata
+    question: How do I rename a shared drive?
+  - id: googleDriveDrivesDelete
+    intent: Delete a shared drive
+    question: How do I permanently delete a shared drive?
+  - id: googleDriveDrivesHide
+    intent: Hide a shared drive from view
+    question: How do I hide a shared drive from the default view?
+  - id: googleDriveDrivesUnhide
+    intent: Show a hidden shared drive again
+    question: How do I bring a hidden shared drive back into view?
+  phrasing_ops: 7
   slug: google-drives-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Enables
   name: Google Enables API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdSettingsCseKeypairs{keyPairId}:enable
+    intent: Turn on a disabled CSE key pair
+    question: How do I reactivate a client-side encryption key pair I turned off?
+  phrasing_ops: 1
   slug: google-enables-api
 - baseURL: https://generativelanguage.googleapis.com/v1beta
   baseurl_source: declared
   description: Operations related to File Api
   name: Google File Api
+  phrasing_intents:
+  - id: getFile
+    intent: Get metadata for an uploaded file
+    question: Has my uploaded file finished processing?
+  phrasing_ops: 1
   slug: google-file-api-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Files
   name: Google Files API
+  phrasing_intents:
+  - id: googleDriveFilesList
+    intent: List the user's files
+    question: How do I list all the files in my Google Drive?
+  - id: googleDriveFilesCreate
+    intent: Create a new file
+    question: How do I upload a new file to Google Drive?
+  - id: googleDriveFilesGenerateids
+    intent: Generate file IDs for new files
+    question: Can I get a batch of new file IDs before creating files?
+  - id: googleDriveFilesEmptytrash
+    intent: Permanently empty the trash
+    question: How do I permanently delete every file in my trash?
+  - id: googleDriveFilesGet
+    intent: Get a file's metadata or content
+    question: How do I download the content of a file by its ID?
+  - id: googleDriveFilesUpdate
+    intent: Update a file's metadata or content
+    question: How do I rename a file or change its description in Drive?
+  - id: googleDriveFilesDelete
+    intent: Permanently delete a file
+    question: How do I permanently delete a file from my Drive without moving it to trash?
+  - id: googleDriveFilesCopy
+    intent: Copy a file
+    question: How do I make a copy of a document?
+  phrasing_ops: 12
   slug: google-files-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: The Free Busy API from Google — 1 operation(s) for free busy.
   name: Google Free Busy API
+  phrasing_intents:
+  - id: googleQueryfreebusy
+    intent: Get free and busy time for calendars
+    question: How do I find when a set of people are free or busy?
+  phrasing_ops: 1
   slug: google-free-busy-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Get
   name: Google Get API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdProfile
+    intent: Get a Gmail user's profile
+    question: How many messages and threads does a user have in Gmail?
+  - id: getGmailV1UsersByUserIdMessagesById
+    intent: Get a Gmail message
+    question: How do I read a single email by its ID?
+  - id: getGmailV1UsersByUserIdLabelsById
+    intent: Get a Gmail label
+    question: How do I look up a Gmail label by its ID?
+  - id: getGmailV1UsersByUserIdThreadsById
+    intent: Get a Gmail thread
+    question: How do I read the full conversation thread of a Gmail message?
+  - id: getGmailV1UsersByUserIdSettingsImap
+    intent: Get a user's IMAP settings
+    question: How do I check whether IMAP is enabled on a Gmail account?
+  - id: getGmailV1UsersByUserIdSettingsPop
+    intent: Get a user's POP settings
+    question: How do I check whether POP is enabled on a Gmail account?
+  - id: getGmailV1UsersByUserIdSettingsVacation
+    intent: Get a user's vacation responder
+    question: How do I check whether a vacation auto-reply is on for a Gmail account?
+  - id: getGmailV1UsersByUserIdSettingsLanguage
+    intent: Get a user's language settings
+    question: What language is a Gmail account set to?
+  phrasing_ops: 16
   slug: google-get-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to History
   name: Google History API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdHistory
+    intent: List changes to a mailbox
+    question: How do I see every change made to a user's mailbox?
+  phrasing_ops: 1
   slug: google-history-api
 - baseURL: https://generativelanguage.googleapis.com/v1beta
   baseurl_source: declared
   description: Operations related to Image Generation
   name: Google Image Generation API
+  phrasing_intents:
+  - id: generateImage
+    intent: Generate an image from text or image input
+    question: How do I generate an image from a text prompt with Gemini?
+  phrasing_ops: 1
   slug: google-image-generation-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Import
   name: Google Import API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdMessagesImport
+    intent: Import an email into a user's mailbox
+    question: How do I import an email into a user's mailbox as if it was delivered by SMTP?
+  phrasing_ops: 1
   slug: google-import-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Info
   name: Google Info API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdSettingsSendAsBySendAsEmailSmimeInfo
+    intent: List S/MIME configs for a send-as alias
+    question: Which S/MIME certificates are configured for a send-as alias?
+  - id: postGmailV1UsersByUserIdSettingsSendAsBySendAsEmailSmimeInfo
+    intent: Upload an S/MIME config for a send-as alias
+    question: How do I upload an S/MIME certificate for a send-as alias?
+  phrasing_ops: 2
   slug: google-info-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Insert
   name: Google Insert API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdMessages
+    intent: Insert a message into a mailbox
+    question: How do I append an email to a user's mailbox without sending it?
+  phrasing_ops: 1
   slug: google-insert-api
 - baseURL: https://drivelabels.googleapis.com
   baseurl_source: declared
   description: Operations related to Labels
   name: Google Labels API
+  phrasing_intents:
+  - id: googleDrivelabelsLabelsList
+    intent: List Drive labels
+    question: What labels are defined in my Drive account?
+  - id: googleDrivelabelsLabelsCreate
+    intent: Create a Drive label
+    question: How do I create a new label for Drive items?
+  - id: googleDrivelabelsLabelsRevisionsPermissionsDelete
+    intent: Revoke a label's permission
+    question: How do I revoke a user's permission on a label?
+  - id: googleDrivelabelsLabelsDelta
+    intent: Apply draft changes to a label
+    question: How do I apply a batch of update requests to a label's draft?
+  - id: googleDrivelabelsLabelsDisable
+    intent: Disable a published label
+    question: How do I disable a label that's already published?
+  - id: googleDrivelabelsLabelsEnable
+    intent: Re-enable a disabled label
+    question: How do I bring a disabled label back to its published state?
+  - id: googleDrivelabelsLabelsPublish
+    intent: Publish a label's draft changes
+    question: How do I publish the draft changes to a label?
+  - id: googleDrivelabelsLabelsUpdatelabelcopymode
+    intent: Change how a label copies on Drive items
+    question: How do I make a label's field values copy when a Drive item is copied?
+  phrasing_ops: 17
   slug: google-labels-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Language
   name: Google Language API
+  phrasing_intents:
+  - id: putGmailV1UsersByUserIdSettingsLanguage
+    intent: Set the Gmail display language
+    question: How do I change the language Gmail shows to a user?
+  phrasing_ops: 1
   slug: google-language-api
 - baseURL: https://drivelabels.googleapis.com
   baseurl_source: declared
   description: Operations related to Limits
   name: Google Limits API
+  phrasing_intents:
+  - id: googleDrivelabelsLimitsGetlabel
+    intent: Get Drive Label structure limits
+    question: What is the maximum number of fields a Drive Label can have?
+  phrasing_ops: 1
   slug: google-limits-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Lists
   name: Google Lists API
+  phrasing_intents:
+  - id: getGmailV1UsersByUserIdMessages
+    intent: List a user's messages
+    question: How do I list all the messages in a Gmail user's mailbox?
+  - id: getGmailV1UsersByUserIdThreads
+    intent: List a user's message threads
+    question: How do I list the conversation threads in a Gmail user's mailbox?
+  - id: getGmailV1UsersByUserIdSettingsCseKeypairs
+    intent: List client-side encryption key pairs
+    question: Which client-side encryption key pairs are set up for a user?
+  - id: getGmailV1UsersByUserIdSettingsCseIdentities
+    intent: List client-side encrypted identities
+    question: What client-side encrypted identities does a user have?
+  - id: getGmailV1UsersByUserIdSettingsFilters
+    intent: List a user's message filters
+    question: How do I list the filters a Gmail user has set up?
+  phrasing_ops: 5
   slug: google-lists-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Messages
   name: Google Messages API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdMessagesByIdUntrash
+    intent: Remove a message from the trash
+    question: How do I restore an email from the trash?
+  - id: postGmailV1UsersByUserIdMessagesByIdModify
+    intent: Change labels on a message
+    question: How do I move an email to a different label?
+  - id: postGmailV1UsersByUserIdMessagesSend
+    intent: Send an email
+    question: How do I send an email through Gmail programmatically?
+  phrasing_ops: 3
   slug: google-messages-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Modify
   name: Google Modify API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdThreadsByIdModify
+    intent: Apply labels to a thread
+    question: How do I mark a whole conversation with labels?
+  phrasing_ops: 1
   slug: google-modify-api
 - baseURL: https://www.googleapis.com/books/v1
   baseurl_source: declared
   description: The My Library API from Google — 7 operation(s) for my library.
   name: Google My Library API
+  phrasing_intents:
+  - id: listMyBookshelves
+    intent: List my bookshelves
+    question: Which bookshelves do I have in my Google Books library?
+  - id: getMyBookshelf
+    intent: Get a bookshelf
+    question: What are the details of one of my bookshelves?
+  - id: addVolumeToBookshelf
+    intent: Add a book to a bookshelf
+    question: How do I add a book to one of my shelves?
+  - id: clearVolumesFromBookshelf
+    intent: Empty a bookshelf
+    question: Can I empty a bookshelf of all its books?
+  - id: moveVolumeInBookshelf
+    intent: Move a book within a shelf
+    question: How do I reorder books on a shelf?
+  - id: removeVolumeFromBookshelf
+    intent: Remove a book from a bookshelf
+    question: How do I take a book off a shelf?
+  - id: listMyBookshelfVolumes
+    intent: List the books on a bookshelf
+    question: Which books are on a particular shelf?
+  phrasing_ops: 7
   slug: google-my-library-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Notifications
   name: Google Notifications API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdStop
+    intent: Stop Gmail push notifications for a user
+    question: How do I stop push notifications for a user's mailbox?
+  phrasing_ops: 1
   slug: google-notifications-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Obliterate
   name: Google Obliterate API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdSettingsCseKeypairs{keyPairId}:obliterate
+    intent: Permanently delete a CSE key pair
+    question: Can I permanently delete a client-side encryption key pair?
+  phrasing_ops: 1
   slug: google-obliterate-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Patch
   name: Google Patch API
+  phrasing_intents:
+  - id: patchGmailV1UsersByUserIdSettingsSendAsBySendAsEmail
+    intent: Update a send-as alias
+    question: How do I change the reply address on a send-as alias?
+  - id: patchGmailV1UsersByUserIdSettingsCseIdentitiesByEmailAddress
+    intent: Rotate the key pair of a CSE identity
+    question: How do I rotate the key pair on a client-side encryption identity?
+  phrasing_ops: 2
   slug: google-patch-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Permissions
   name: Google Permissions API
+  phrasing_intents:
+  - id: googleDrivePermissionsList
+    intent: List the permissions on a file or shared drive
+    question: Who has access to a particular file in my Drive?
+  - id: googleDrivePermissionsCreate
+    intent: Share a file or shared drive with someone
+    question: How do I share a file with a colleague by email?
+  - id: googleDrivePermissionsGet
+    intent: Get a permission on a file
+    question: What role does a specific permission grant on a file?
+  - id: googleDrivePermissionsUpdate
+    intent: Change a permission on a file
+    question: Can I change the role of an existing permission on a file?
+  - id: googleDrivePermissionsDelete
+    intent: Revoke a permission on a file
+    question: How do I stop someone from accessing a file by removing their permission?
+  phrasing_ops: 5
   slug: google-permissions-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Pop
   name: Google Pop API
+  phrasing_intents:
+  - id: putGmailV1UsersByUserIdSettingsPop
+    intent: Update POP settings
+    question: How do I turn POP on or off for a user's mailbox?
+  phrasing_ops: 1
   slug: google-pop-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Replies
   name: Google Replies API
+  phrasing_intents:
+  - id: googleDriveRepliesList
+    intent: List replies to a comment
+    question: What replies have been posted on a comment in a file?
+  - id: googleDriveRepliesCreate
+    intent: Reply to a comment
+    question: How do I reply to a comment on a file?
+  - id: googleDriveRepliesGet
+    intent: Get a comment reply
+    question: What does a specific reply to a comment say?
+  - id: googleDriveRepliesUpdate
+    intent: Edit a comment reply
+    question: How do I edit a reply I already posted to a comment?
+  - id: googleDriveRepliesDelete
+    intent: Delete a comment reply
+    question: How do I delete a reply to a comment?
+  phrasing_ops: 5
   slug: google-replies-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Revisions
   name: Google Revisions API
+  phrasing_intents:
+  - id: googleDriveRevisionsList
+    intent: List a file's revisions
+    question: What revisions exist for a file in Google Drive?
+  - id: googleDriveRevisionsGet
+    intent: Get a revision's metadata or content
+    question: How do I fetch the content of one file revision?
+  - id: googleDriveRevisionsUpdate
+    intent: Update a file revision
+    question: Can I change the keep-forever setting on a revision?
+  - id: googleDriveRevisionsDelete
+    intent: Permanently delete a file revision
+    question: Can I delete an old version of a file?
+  phrasing_ops: 4
   slug: google-revisions-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Send
   name: Google Send API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdSettingsSendAsBySendAsEmailVerify
+    intent: Send a verification email to a send-as alias
+    question: How do I get a verification email sent to a send-as alias address?
+  - id: putGmailV1UsersByUserIdSettingsSendAsBySendAsEmail
+    intent: Update a send-as alias
+    question: How do I change the reply name or signature on a send-as address?
+  phrasing_ops: 2
   slug: google-send-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Sets
   name: Google Sets API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdSettingsSendAsBySendAsEmailSmimeInfoByIdSetDefault
+    intent: Set the default S/MIME config for a send-as alias
+    question: How do I make a particular S/MIME certificate the default for a send-as alias?
+  phrasing_ops: 1
   slug: google-sets-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Settings
   name: Google Settings API
+  phrasing_intents:
+  - id: putGmailV1UsersByUserIdSettingsVacation
+    intent: Turn on or off the vacation responder
+    question: How do I set up an auto-reply for when I'm on vacation?
+  phrasing_ops: 1
   slug: google-settings-api
 - baseURL: https://generativelanguage.googleapis.com/v1beta
   baseurl_source: declared
   description: Operations related to Speech Generation
   name: Google Speech Generation API
+  phrasing_intents:
+  - id: generateSpeech
+    intent: Generate speech from text
+    question: How do I turn a script into spoken audio with Gemini?
+  phrasing_ops: 1
   slug: google-speech-generation-api
 - baseURL: https://www.googleapis.com/drive/v3
   baseurl_source: declared
   description: Operations related to Teamdrives
   name: Google Team Drives API
+  phrasing_intents:
+  - id: googleDriveTeamdrivesList
+    intent: List team drives (deprecated)
+    question: Can I still list team drives with the deprecated teamdrives endpoint?
+  - id: googleDriveTeamdrivesCreate
+    intent: Create a team drive (deprecated)
+    question: Can I still create a team drive with the deprecated teamdrives endpoint?
+  - id: googleDriveTeamdrivesGet
+    intent: Get a team drive (deprecated)
+    question: Can I still fetch a team drive with the deprecated teamdrives endpoint?
+  - id: googleDriveTeamdrivesUpdate
+    intent: Update a team drive's name or background
+    question: Can I rename a team drive?
+  - id: googleDriveTeamdrivesDelete
+    intent: Delete a team drive (deprecated)
+    question: Can I still delete a team drive with the deprecated teamdrives endpoint?
+  phrasing_ops: 5
   slug: google-team-drives-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Threads
   name: Google Threads API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdThreadsByIdTrash
+    intent: Move a thread to the trash
+    question: How do I move a Gmail thread to the trash?
+  phrasing_ops: 1
   slug: google-threads-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Trash
   name: Google Trash API
+  phrasing_intents:
+  - id: postGmailV1UsersByUserIdMessagesByIdTrash
+    intent: Move a message to the trash
+    question: How do I move a single Gmail message to the trash?
+  phrasing_ops: 1
   slug: google-trash-api
 - baseURL: https://gmail.googleapis.com
   baseurl_source: declared
   description: Operations related to Update
   name: Google Update API
+  phrasing_intents:
+  - id: putGmailV1UsersByUserIdSettingsImap
+    intent: Update IMAP settings for a Gmail user
+    question: How do I turn IMAP on or off for a Gmail user?
+  - id: putV4SpreadsheetsBySpreadsheetIdValuesByRange
+    intent: Overwrite values in a spreadsheet range
+    question: How do I overwrite the data in a cell range of a Google Sheet?
+  phrasing_ops: 2
   slug: google-update-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: Operations related to Usersmecalendarlist
   name: Google User Calendars API
+  phrasing_intents:
+  - id: googleGetcalendarlist
+    intent: Get one calendar from my list
+    question: How do I look up a single calendar on my calendar list by its ID?
+  - id: googleUpdatecalendarlist
+    intent: Replace a calendar on my list
+    question: Can I overwrite a calendar entry on my calendar list with a full update?
+  - id: googlePatchcalendarlist
+    intent: Patch a calendar on my list
+    question: Can I change just the color of a calendar on my list?
+  - id: googleRemovecalendaronlist
+    intent: Remove a calendar from my list
+    question: How do I take a calendar off my calendar list?
+  - id: googleInsertcalendaronlist
+    intent: Add an existing calendar to my list
+    question: How do I add a calendar I already have to my calendar list?
+  - id: googleListcalendars
+    intent: List calendars on a user's list
+    question: Which calendars are on a user's calendar list?
+  - id: googleWatchcalendarlist
+    intent: Watch my calendar list for changes
+    question: Can I get notified when calendars are added or removed from my list?
+  phrasing_ops: 7
   slug: google-user-calendars-api
 - baseURL: https://www.googleapis.com/calendar/v3
   baseurl_source: declared
   description: Operations related to Usersmesettings
   name: Google User Settings API
+  phrasing_intents:
+  - id: googleListcalendarsettings
+    intent: List all calendar user settings
+    question: What calendar settings does the signed-in user have?
+  - id: googleGetcalendarsettings
+    intent: Get one calendar user setting
+    question: How do I read a single calendar setting by name?
+  - id: googleWatchcalendarsettings
+    intent: Watch calendar settings for changes
+    question: Can I get notified when a calendar setting changes?
+  phrasing_ops: 3
   slug: google-user-settings-api
 - baseURL: https://drivelabels.googleapis.com
   baseurl_source: declared
   description: Operations related to Users
   name: Google Users API
+  phrasing_intents:
+  - id: googleDrivelabelsUsersGetcapabilities
+    intent: Get a user's capabilities
+    question: What can a user do in Drive labels?
+  - id: postGmailV1UsersByUserIdWatch
+    intent: Watch a user's mailbox for changes
+    question: How do I get push notifications when a user receives new mail?
+  phrasing_ops: 2
   slug: google-users-api
 - baseURL: https://www.googleapis.com/books/v1
   baseurl_source: declared
   description: The Volumes API from Google — 2 operation(s) for volumes.
   name: Google Volumes API
+  phrasing_intents:
+  - id: listVolumes
+    intent: Search books by keyword
+    question: How do I find books about a given topic?
+  - id: getVolume
+    intent: Get a book's details
+    question: How do I look up one book by its ID?
+  phrasing_ops: 2
   slug: google-volumes-api
 artifact_total: 441
 asyncapis:
@@ -796,6 +1522,21 @@ collections:
   name: Google Books About Watch API
   slug: open-google-watch-api
 common:
+- group: other
+  href: https://artifacts.apis.io/google/overlays/google-colors-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-colors-api-certification-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/google/mcp/google-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-tool-crosswalk.yml
+- group: auth
+  href: https://artifacts.apis.io/google/well-known/google-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-www-security.txt
 - group: build
   href: https://artifacts.apis.io/google/cli/google-cli.yml
   title: ''
@@ -1081,6 +1822,21 @@ common:
   title: ''
   type: DataPolicy
   url: https://developers.google.com/terms/api-services-user-data-policy
+- group: commercial
+  href: https://artifacts.apis.io/google/terms/google-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google/privacy/google-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/google/data-license/google-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-data-license.yml
 created: '2023-11-08'
 description: Google is the parent of the Google API estate, publishing public APIs across Google Cloud (compute, data, AI and the Apigee API platform), Google Workspace (Gmail, Drive, Docs, Calendar, Meet), Maps, YouTube, Ads, Analytics, Firebase and Android. Its APIs are documented at developers.google.com and described machine-readably through the Google APIs Discovery Service.
 features:
@@ -1690,13 +2446,13 @@ modified: '2026-09-16'
 name: Google
 nav: Providers
 network: true
-overview: 'Google publishes 113 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Activity API, Address API, and 110 more. Tagged areas include Advertising, Cloud, Developers, Google, and Platform.
+overview: 'Google publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 113 APIs, including About API, Activity API, Address API, and 110 more. Tagged areas include Advertising, Cloud, Developers, Google, and Platform.
 
 
   The Google catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Google''s developer surface includes CLI, changelog, documentation, pricing, authentication, engineering blog, developer console, and 57 more developer resources.'
+  Google''s developer surface includes CLI, changelog, documentation, pricing, authentication, engineering blog, developer console, and 63 more developer resources.'
 plans:
 - name: Google Plans Pricing
   plan_count: 10
@@ -1726,28 +2482,45 @@ scopes:
   summary_line: 18 scopes · implicit/authorizationCode
 score:
   band: exemplar
-  composite: 68.8
+  composite: 70.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 66.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.33
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 67.4
+    contract_quality: 69.3
     developer_ergonomics: 80.4
-    discoverability: 53.6
-    operational_transparency: 63.2
+    discoverability: 63.3
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.1
+  previous_composite: 70.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1764,8 +2537,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

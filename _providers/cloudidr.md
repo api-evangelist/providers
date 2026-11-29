@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 1
@@ -166,6 +170,21 @@ common:
   title: ''
   type: Website
   url: https://cloudidr.com/
+- group: commercial
+  href: https://artifacts.apis.io/cloudidr/terms/cloudidr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudidr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudidr/privacy/cloudidr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudidr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudidr/eligibility/cloudidr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudidr-eligibility.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -197,12 +216,12 @@ overview: 'Cloudidr publishes 1 API contract indexed on the [APIs.io](https://ap
   The Cloudidr catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cloudidr''s developer surface includes authentication, pricing, engineering blog, signup flow, getting-started guide, documentation, API reference, and 17 more developer resources.'
+  Cloudidr''s developer surface includes authentication, pricing, engineering blog, signup flow, getting-started guide, documentation, API reference, and 20 more developer resources.'
 plans:
 - name: Cloudidr Plans Pricing
   plan_count: 4
   slug: cloudidr-plans-pricing
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -218,23 +237,40 @@ rules:
   slug: cloudidr-rules
 score:
   band: developing
-  composite: 40.5
+  composite: 48.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.35
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 51.2
-    developer_ergonomics: 27.4
+    contract_quality: 57.8
+    developer_ergonomics: 42.9
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 48.2
+  previous_composite: 48.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -249,10 +285,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

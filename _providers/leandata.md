@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.3
-  scored_at: '2026-11-06'
+  score: 51.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Leandata Agentic Access
+  name: LeanData Agentic Access
   operation_count: 16
   slug: leandata-agentic-access
   summary_line: 16 operations · 12 acting
@@ -415,6 +419,21 @@ common:
   title: ''
   type: Overlay
   url: overlays/leandata-availability-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/leandata/terms/leandata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leandata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leandata/privacy/leandata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leandata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leandata/eligibility/leandata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leandata-eligibility.yml
 created: '2026-05-25'
 description: LeanData is a Sunnyvale, California revenue orchestration platform built on the Salesforce ecosystem. The company is best known for inventing lead-to- account matching and lead routing for B2B revenue teams; its managed package on the Salesforce AppExchange has been deployed by more than 1,000 B2B companies including Uber, Palo Alto Networks, Shopify, Zoom, New Relic, Snowflake, and DocuSign. The current platform spans four product lines — Orchestration (lead/contact/account routing, deduplication, SLAs, signal workflows), BookIt (forms, handoff, and links-based scheduling), Buying Groups (multi-stakeholder pipeline and engagement), and Revenue Insights (reporting and analytics). LeanData exposes four developer APIs that wrap the platform's core capabilities — the Matching API (real-time lead / contact / account identification from external systems), the Round Robin API (advanced weighted distribution, working hours, and vacation-aware assignment), the BookIt API (scheduling
   inputs, availability, and meeting CRUD for custom UIs), and the Graph API (one-time routing and routing-graph metadata for custom orchestration). The Matching and Round Robin APIs are Salesforce-native and dispatched through the managed package's Apex REST endpoint at /services/apexrest/LeanData/LeanDataAPI, authenticated with the customer's own Salesforce OAuth 2.0 Connected App; BookIt and Graph are hosted at api.leandata.com behind AWS API Gateway and authenticated with a server-side API key in an X-Api-Key header. Since the Q2 2026 release LeanData also runs a hosted BookIt MCP server at https://mcp.leandata.com/mcp — currently labelled beta — which exposes BookIt scheduling and operational data to MCP-compatible AI clients under OAuth 2.1 with PKCE and dynamic client registration, with admin, user and partner scopes and tool visibility filtered by the caller's BookIt permission set. Developer documentation is published as a public Postman collection at docs.leandata.com. Commercial
@@ -422,7 +441,7 @@ description: LeanData is a Sunnyvale, California revenue orchestration platform 
 finops:
 - has_sources: true
   method: derived
-  name: Leandata Finops
+  name: LeanData Finops
   primary_unit: ''
   service_category: ''
   slug: leandata-finops
@@ -437,21 +456,21 @@ modified: '2026-08-13'
 name: LeanData
 nav: Providers
 network: true
-overview: 'LeanData publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including 🗓️ Availability API, Legacy (still supported) API, Matching API, and 6 more. Tagged areas include Revenue Operations, Lead Routing, Lead to Account Matching, Salesforce, and Sales Engagement.
+overview: 'LeanData publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including 🗓️ Availability API, Legacy (still supported) API, Matching API, and 6 more. Tagged areas include Revenue Operations, Lead Routing, Lead to Account Matching, Salesforce, and Sales Engagement.
 
 
   The LeanData catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LeanData''s developer surface includes developer portal, documentation, changelog, pricing, training material, engineering blog, YouTube channel, and 57 more developer resources.'
+  LeanData''s developer surface includes developer portal, documentation, changelog, pricing, training material, engineering blog, YouTube channel, and 60 more developer resources.'
 plans:
-- name: Leandata Plans Pricing
+- name: LeanData Plans Pricing
   plan_count: 8
   slug: leandata-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Leandata Rate Limits
+  name: LeanData Rate Limits
   slug: leandata-rate-limits
 rules:
 - authorship: generated
@@ -467,15 +486,32 @@ rules:
     warn: 1
   slug: leandata-rules
 scopes:
-- name: Leandata Scopes
+- name: LeanData Scopes
   scope_count: 4
   slug: leandata-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 61.8
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.14
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -483,13 +519,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 42.3
+    contract_quality: 46.1
     developer_ergonomics: 61.3
-    discoverability: 80.8
-    operational_transparency: 50.0
-  previous_composite: 61.8
+    discoverability: 81.7
+    operational_transparency: 47.6
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -512,8 +548,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -521,19 +557,19 @@ score:
 screenshot: https://apis.io/screenshots/leandata/leandata-2026-06-20T184358.png
 security:
 - kind: authentication
-  name: Leandata Authentication
+  name: LeanData Authentication
   slug: leandata-authentication
   summary_line: apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Leandata Domain Security
+  name: LeanData Domain Security
   slug: leandata-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Leandata Vulnerability Disclosure
+  name: LeanData Vulnerability Disclosure
   slug: leandata-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Leandata Trust Center
+  name: LeanData Trust Center
   slug: leandata-trust-center
   summary_line: SOC 2 Type 2, GDPR, CCPA
 skill_count: 5
@@ -564,6 +600,6 @@ tags:
 - Signal Orchestration
 - Go-To-Market
 - CRM
-- AppExchange
+- App Exchange
 website: https://www.leandata.com
 ---

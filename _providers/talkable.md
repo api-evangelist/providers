@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.3
-  scored_at: '2026-11-06'
+  score: 59.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
@@ -443,6 +447,36 @@ common:
   title: ''
   type: Support
   url: https://www.talkable.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/talkable/terms/talkable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/talkable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/talkable/privacy/talkable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/talkable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/talkable/compliance/talkable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/talkable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/talkable/eligibility/talkable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/talkable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/talkable/ai-preferences/talkable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/talkable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/talkable/data-license/talkable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/talkable-data-license.yml
 created: '2026-07-17'
 description: Talkable is a referral marketing and loyalty platform that helps e-commerce and subscription brands acquire and retain customers through referral programs, loyalty campaigns, and advocacy incentives. It provides a RESTful JSON API (v2) for origins (off-site purchase and event ingestion), offers and shares, referrals, people, coupons, loyalty members, metrics, assets, and traffic sources; native iOS and Android SDKs plus an official Ruby gem; a nine-event webhook surface; and a customer-facing hosted MCP server that lets AI agents operate a Talkable program over the Model Context Protocol using OAuth 2.1 or API keys. Talkable is backed by 500 Global.
 finops:
@@ -463,18 +497,18 @@ modified: '2026-08-13'
 name: Talkable
 nav: Providers
 network: true
-overview: 'Talkable publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Advocate Offers API, Advocate Signup API, Assets API, and 23 more. Tagged areas include Company, Referral Marketing, Loyalty, Marketing, and E-Commerce.
+overview: 'Talkable publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Advocate Offers API, Advocate Signup API, Assets API, and 23 more. Tagged areas include Company, Referral Marketing, Loyalty, Marketing, and E-Commerce.
 
 
   The Talkable catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Talkable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, changelog, and 31 more developer resources.'
+  Talkable''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, authentication, changelog, and 37 more developer resources.'
 plans:
 - name: Talkable Plans Pricing
   plan_count: 4
   slug: talkable-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Talkable Rate Limits
@@ -499,23 +533,40 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.1
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 62.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.66
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 44
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 56.7
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 62.9
+    operational_transparency: 38.1
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -531,9 +582,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

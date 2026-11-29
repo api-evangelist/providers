@@ -1,0 +1,218 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 1.1
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/priomate-com/plans/priomate-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/priomate-com-plans-pricing.yml
+- group: auth
+  href: https://artifacts.apis.io/priomate-com/security/priomate-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/priomate-com-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/priomate-com/conformance/priomate-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/priomate-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/priomate-com/llms/priomate-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/priomate-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/priomate-com/well-known/priomate-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/priomate-com-security.txt
+- group: auth
+  href: https://artifacts.apis.io/priomate-com/well-known/priomate-com-docs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/priomate-com-docs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/priomate-com/well-known/priomate-com-app-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/priomate-com-app-security.txt
+- group: agent
+  href: https://artifacts.apis.io/priomate-com/well-known/priomate-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/priomate-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/priomate-com/hosts/priomate-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/priomate-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/priomate-com/vendors/priomate-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/priomate-com-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://priomate.com/de/datenschutz
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://priomate.com/en/pricing
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.priomate.com/
+- group: auth
+  href: https://artifacts.apis.io/priomate-com/security/priomate-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/priomate-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/priomate-com/security/priomate-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/priomate-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://priomate.com/
+coverage:
+  checked: '2026-11-21'
+  detail: Docs are served as a JavaScript single‑page app with no machine‑readable OpenAPI spec.
+  evidence:
+  - status: 200
+    url: https://docs.priomate.com/de
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-21'
+description: Priomate is a web‑based productivity application that combines personal task management with team project collaboration in a single app. It offers a free tier for individual users and paid plans for teams, stores data in Supabase within the EU, and is founded by Simon van der Horst. The service emphasizes simplicity, data privacy, and seamless switching between personal and collaborative workspaces.
+image: https://priomate.com/og-image-preview.png
+layout: provider
+modified: '2026-11-21'
+name: Priomate
+nav: Providers
+network: true
+overview: 'Priomate is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Productivity, Task Management, Team Collaboration, Software-as-a-Service, and German.
+
+
+  Priomate''s developer surface includes pricing, documentation, and 14 more developer resources.'
+plans:
+- name: Priomate Plans Pricing
+  plan_count: 3
+  slug: priomate-com-plans-pricing
+random_paper: 7
+score:
+  band: emerging
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 20.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.27
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 39.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 76.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 42.6
+    contract_governance: 18.2
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 66.1
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: first-party
+  regulatory:
+    applies: true
+    jurisdictions:
+    - jurisdiction: EU
+      standard: gdpr
+    jurisdictions_satisfied: 1
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Priomate Domain Security
+  slug: priomate-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Priomate Vulnerability Disclosure
+  slug: priomate-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: priomate-com
+tags:
+- Productivity
+- Task Management
+- Team Collaboration
+- Software-as-a-Service
+- German
+website: https://priomate.com/
+---

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 21.4
-  scored_at: '2026-11-06'
+  score: 18.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SmileStory builds technology for everyone — AI (WIA SOOM), publishing (WIA Book), news (The Korean Today) and accessibility tools, available in 88 languages. Founded in Seoul in 2009.
@@ -99,6 +103,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/WIA-Official
+- group: commercial
+  href: https://artifacts.apis.io/smilestory-ai/terms/smilestory-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smilestory-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smilestory-ai/privacy/smilestory-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smilestory-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smilestory-ai/eligibility/smilestory-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smilestory-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/smilestory-ai/ai-preferences/smilestory-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/smilestory-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/smilestory-ai/data-license/smilestory-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/smilestory-ai-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: Access to the API endpoint https://smilestory.ai/api/ returns HTTP 403 Forbidden, indicating a gated access wall.
@@ -120,30 +149,41 @@ name: smilestory-ai
 nav: Providers
 network: true
 overview: smilestory-ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Storytelling, Korean, and Platform.
-random_paper: 18
+random_paper: 10
 scopes:
-- name: Smilestory Ai Scopes
+- name: smilestory-ai Scopes
   scope_count: 0
   slug: smilestory-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 11.8
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 15.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.1
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.7
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -155,7 +195,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 14.8
+  previous_composite: 16.1
   provenance:
     mcp: first-party
   regulatory:
@@ -163,9 +203,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -173,11 +213,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Smilestory Ai Authentication
+  name: smilestory-ai Authentication
   slug: smilestory-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Smilestory Ai Domain Security
+  name: smilestory-ai Domain Security
   slug: smilestory-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: smilestory-ai

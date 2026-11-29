@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -172,6 +176,21 @@ common:
   title: ''
   type: Robots
   url: https://www.ebix.com/robots.txt
+- group: commercial
+  href: https://artifacts.apis.io/ebix/terms/ebix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ebix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ebix/privacy/ebix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ebix-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ebix/data-license/ebix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ebix-data-license.yml
 created: '2026-07-25'
 description: 'Ebix is a United States insurance software and exchange company headquartered in Johns Creek, Georgia, operating as market infrastructure between carriers, MGAs, brokers and agencies rather than as a carrier itself. Its portfolio spans property and casualty agency management (EbixASP), P&C policy administration and broker systems (EbixEvolution, PlacingHub, Sunrise Exchange, iClose), life insurance and annuity distribution connectivity (EbixExchange), health insurance and employee benefits administration, health content, risk and compliance (RiskEnvision, WCExchange), and — through the EbixCash arm — travel, payments and forex services. Its core P&C plumbing is ACORD-native rather than API-native: TEAM-UP moves policy, claims and direct-bill commission download to agency management systems as ACORD-standard AL3 files, its Translation Services practice converts carrier-proprietary formats into ACORD AL3 and ACORD XML using Java/XML/XSLT, EbixASP maintains a continuously updated
   ACORD forms library with bi-directional exchange against ACORD applications, and the EbixASP Real-Time Interface synchronizes carrier credentials and service transactions with IVANS. Ebix markets API-driven quote-to-bind workflows and, since October 2025, a plug-and-play connector platform built with 1SilverBullet that exposes quoting, eApp, enrollment, underwriting checks, payments and policy servicing as modular APIs with "a standardized connector fabric with pre-built mappings and a developer portal" — but no public self-serve developer portal, API reference or machine-readable specification could be confirmed as of 2026-07-25. Every probed developer path on ebix.com (/developers, /api, /developer, /partners, /integrations) returns the site''s single-page-app homepage shell rather than a developer surface; developer.ebix.com and docs.ebix.com do not resolve; api.ebix.com answers with a JSON 404 and no documented routes; and the live EbixCash API Hub at api.ebixcash.com serves an OpenAPI
@@ -185,13 +204,24 @@ network: true
 overview: 'Ebix is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Property and Casualty, Life Insurance, and Health Insurance.
 
 
-  Ebix''s developer surface includes documentation, support, engineering blog, and 29 more developer resources.'
-random_paper: 16
+  Ebix''s developer surface includes documentation, support, engineering blog, and 32 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 15.3
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 16.6
+      score: 11.4
+      weight: 0.15
+    base: 16.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.82
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -199,7 +229,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -212,7 +242,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.3
+  previous_composite: 15.8
   provenance:
     conformance: first-party
   regulatory:
@@ -220,9 +250,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

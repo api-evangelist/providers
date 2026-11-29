@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: Security
   url: https://www.cars24.com/security/
+- group: commercial
+  href: https://artifacts.apis.io/cars24/terms/cars24-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cars24-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cars24/privacy/cars24-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cars24-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cars24/eligibility/cars24-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cars24-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cars24/ai-preferences/cars24-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cars24-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cars24/data-license/cars24-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cars24-data-license.yml
 created: '2026-07-17'
 description: Cars24 (CARS24 Services Private Limited) is one of India's largest auto-tech companies and an online marketplace for buying and selling used cars, operating across India, the UAE, and Australia. Founded in 2015 and headquartered in Gurgaon, Haryana, Cars24 is an RBI-registered NBFC that combines a used-car transaction platform with financing, insurance, and vehicle-management services. Its offerings include buying and selling pre-owned cars with 300+ point inspections, fixed transparent pricing, warranties, and doorstep delivery; AI-driven used-car valuation; new-car discovery; traffic challan checking and payment; pre-delivery inspections across 220+ cities; vehicle history and service-history reports; car scrapping; FASTag recharge; and used-car loans, loan-against-car, and personal-loan products through Bikes24, Insure24, and related brands. Cars24 is backed by SoftBank Vision Fund and 500 Global. It is a consumer platform and does not publish a public developer API; this
   profile captures its identity, agent-facing llms.txt, and security posture.
@@ -112,13 +141,24 @@ network: true
 overview: 'Cars24 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Used Cars, Marketplace, and Auto Finance.
 
 
-  Cars24''s developer surface includes engineering blog, support, and 11 more developer resources.'
-random_paper: 23
+  Cars24''s developer surface includes engineering blog, support, and 16 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 13.5
+  composite: 15.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 14.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.54
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -126,12 +166,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -139,7 +179,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 13.5
+  previous_composite: 15.5
   provenance:
     mcp: first-party
   regulatory:
@@ -148,8 +188,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

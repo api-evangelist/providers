@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation for Betr platform
@@ -90,6 +94,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.betr.app/terms-and-conditions/betr-privacy-policy
+- group: other
+  href: https://artifacts.apis.io/betr364d/privacy/betr364d-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/betr364d-privacy-policy.yml
 coverage:
   checked: '2026-09-28'
   detail: Documentation is available at https://help.betr.app/en/ but no machine‑readable OpenAPI, GraphQL, AsyncAPI or other contract was found.
@@ -109,13 +118,24 @@ network: true
 overview: 'Betr364d is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Sports, Social, Betting, and App.
 
 
-  Betr364d''s developer surface includes documentation, support, and 8 more developer resources.'
-random_paper: 14
+  Betr364d''s developer surface includes documentation, support, and 9 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 12.0
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 14.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.36
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -123,13 +143,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
-    discoverability: 64.3
-    operational_transparency: 10.5
-  previous_composite: 12.0
+    discoverability: 75.0
+    operational_transparency: 9.5
+  previous_composite: 13.4
   provenance:
     mcp: unknown
   regulatory:
@@ -138,8 +158,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -148,7 +168,7 @@ score:
 screenshot: https://apis.io/screenshots/betr364d/betr364d-2026-10-11T102004.png
 security:
 - kind: domain-security
-  name: Betr364D Domain Security
+  name: Betr364d Domain Security
   slug: betr364d-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: betr364d

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The production JSON API behind the Sdui school-communication platform, serving the Sdui web app, the iOS/Android clients and the WebUntis messenger integration. Every resource path probed (/v1/users, '
@@ -135,6 +139,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/sdui-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/sdui/terms/sdui-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sdui-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sdui/privacy/sdui-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sdui-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sdui/eligibility/sdui-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sdui-eligibility.yml
 created: '2026-08-26'
 description: Sdui is a Koblenz, Germany based education-technology company (Sdui GmbH, part of the Sdui Group / Seven Education) that builds GDPR-compliant digital communication, organisation and administration software for schools, preschools and school authorities across Germany, Switzerland, France and Spain. The platform spans three suites — Communication and Organisation (the Sdui messenger app, chat, video conferencing, calendar and announcements), Planning and Administration (timetabling, resource planning, an AI timetable planner and document management), and Learning and Grade Management (digital gradebook and lesson planning) — and the group also operates the Pupil, Additio, Konecto, Fox Education and OSS Messenger brands. Sdui runs a production JSON API at https://api.sdui.app/v1 that powers its own web and mobile clients and its WebUntis messenger integration, but it publishes no public developer portal, API reference or machine-readable specification; integration access is arranged
   through the partner and sales channel.
@@ -151,12 +170,12 @@ network: true
 overview: 'Sdui is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Schools, and Communications.
 
 
-  Sdui''s developer surface includes support, engineering blog, signup flow, and 15 more developer resources.'
+  Sdui''s developer surface includes support, engineering blog, signup flow, and 18 more developer resources.'
 plans:
 - name: Sdui Plans Pricing
   plan_count: 0
   slug: sdui-plans-pricing
-random_paper: 5
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Sdui Rate Limits
@@ -168,9 +187,20 @@ scopes:
   summary_line: 1 scope · authorization_code
 score:
   band: emerging
-  composite: 23.7
+  composite: 25.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    base: 22.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.72
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,12 +208,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 68.3
-    operational_transparency: 26.3
+    discoverability: 78.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -192,7 +222,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 23.7
+  previous_composite: 25.7
   provenance:
     conformance: first-party
     mcp: site-plugin
@@ -206,8 +236,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

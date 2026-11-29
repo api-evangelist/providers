@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Solar Edge Agentic Access
-  operation_count: 23
+  name: SolarEdge Agentic Access
+  operation_count: 34
   slug: solar-edge-agentic-access
-  summary_line: 23 operations
+  summary_line: 34 operations
 api_count: 2
 apis:
 - baseURL: https://monitoringapi.solaredge.com
@@ -260,24 +264,24 @@ created: '2026-06-13'
 description: SolarEdge Technologies provides a cloud-based Monitoring API that enables web services and third-party applications to access real-time and historical solar production data stored on the SolarEdge monitoring server. The REST API delivers site energy measurements, power flow data, inverter technical telemetry, battery storage status, equipment inventory, and environmental benefit metrics for SolarEdge-connected systems. Authentication is handled via an API key generated through the SolarEdge monitoring portal, and all requests are made over HTTPS with responses returned in JSON format. The platform supports both site-level and account-level queries, with bulk call options allowing developers to retrieve data across multiple sites in a single request. SolarEdge serves residential, commercial, and utility-scale solar installations globally, making their API central to energy management integrations, home automation platforms, and fleet monitoring solutions.
 examples:
 - key_count: 1
-  name: Solar Edge Energy Example
+  name: SolarEdge Energy Example
   slug: solar-edge-energy-example
 - key_count: 1
-  name: Solar Edge Env Benefits Example
+  name: SolarEdge Env Benefits Example
   slug: solar-edge-env-benefits-example
 - key_count: 1
-  name: Solar Edge Power Flow Example
+  name: SolarEdge Power Flow Example
   slug: solar-edge-power-flow-example
 - key_count: 1
-  name: Solar Edge Site List Example
+  name: SolarEdge Site List Example
   slug: solar-edge-site-list-example
 - key_count: 1
-  name: Solar Edge Site Overview Example
+  name: SolarEdge Site Overview Example
   slug: solar-edge-site-overview-example
 finops:
 - has_sources: false
   method: generated
-  name: Solar Edge Finops
+  name: SolarEdge Finops
   primary_unit: ''
   service_category: ''
   slug: solar-edge-finops
@@ -303,7 +307,7 @@ modified: '2026-08-08'
 name: SolarEdge
 nav: Providers
 network: true
-overview: 'SolarEdge publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Energy API, Environmental API, and 6 more. Tagged areas include Solar, Energy, Monitoring, PV, and Inverters.
+overview: 'SolarEdge publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Energy API, Environmental API, and 6 more. Tagged areas include Solar, Energy, Monitoring, PV, and Inverters.
 
 
   The SolarEdge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -311,13 +315,13 @@ overview: 'SolarEdge publishes 9 API contracts indexed on the [APIs.io](https://
 
   SolarEdge''s developer surface includes authentication, documentation, engineering blog, pricing, API reference, support, signup flow, and 22 more developer resources.'
 plans:
-- name: Solar Edge Plans Pricing
+- name: SolarEdge Plans Pricing
   plan_count: 1
   slug: solar-edge-plans-pricing
-random_paper: 11
+random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Solar Edge Rate Limits
+  name: SolarEdge Rate Limits
   slug: solar-edge-rate-limits
 rules:
 - authorship: generated
@@ -333,9 +337,20 @@ rules:
   slug: solar-edge-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    base: 44.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.53
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 32
     catalog_earned: 56.3
     catalog_earned_first_party: 0.0
     catalog_gap: 58.8
@@ -343,13 +358,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 14.4
-    contract_quality: 58.6
+    contract_quality: 65.8
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 45.2
+    operational_transparency: 11.9
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,9 +379,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -375,11 +390,11 @@ score:
 screenshot: https://apis.io/screenshots/solar-edge/solar-edge-2026-06-20T194200.png
 security:
 - kind: authentication
-  name: Solar Edge Authentication
+  name: SolarEdge Authentication
   slug: solar-edge-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Solar Edge Domain Security
+  name: SolarEdge Domain Security
   slug: solar-edge-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: solar-edge

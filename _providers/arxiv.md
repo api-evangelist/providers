@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Arxiv Agentic Access
+  name: arXiv Agentic Access
   operation_count: 3
   slug: arxiv-agentic-access
   summary_line: 3 operations
@@ -60,11 +64,24 @@ apis:
   baseurl_source: declared
   description: OAI-PMH v2.0 verbs for metadata harvesting.
   name: arXiv OAI-PMH API
+  phrasing_intents:
+  - id: oaiVerb
+    intent: Harvest arXiv metadata via OAI-PMH
+    question: How do I harvest arXiv metadata in bulk?
+  phrasing_ops: 1
   slug: arxiv-oai-pmh-api
 - baseURL: https://export.arxiv.org/api/query
   baseurl_source: declared
   description: Search and retrieve article metadata from arXiv.
   name: arXiv Query API
+  phrasing_intents:
+  - id: queryArticles
+    intent: Search arXiv articles
+    question: How do I find papers on a given topic in arXiv?
+  - id: queryArticlesPost
+    intent: Search arXiv articles with a POST body
+    question: Can I send a long arXiv search query in a POST body?
+  phrasing_ops: 2
   slug: arxiv-query-api
 artifact_total: 44
 collections:
@@ -225,14 +242,24 @@ common:
   title: arxiv-canonical (JSON schema for arXiv metadata)
   type: GitHubRepository
   url: https://github.com/arXiv/arxiv-canonical
+- group: commercial
+  href: https://artifacts.apis.io/arxiv/terms/arxiv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/arxiv-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/arxiv/privacy/arxiv-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/arxiv-privacy-policy.yml
 created: '2026-05-28'
 description: 'arXiv is the open-access e-print repository operated by Cornell Tech, hosting more than two million preprints across physics, mathematics, computer science, quantitative biology, quantitative finance, statistics, electrical engineering, and economics. arXiv exposes two principal programmatic interfaces: a REST Query API that returns Atom 1.0 XML and an OAI-PMH v2.0 endpoint for bulk metadata harvesting, plus daily RSS feeds and Amazon S3 / Kaggle distributions for full-text corpora.'
 examples:
 - key_count: 2
-  name: Arxiv Oaipmh Listrecords Example
+  name: arXiv Oaipmh Listrecords Example
   slug: arxiv-oaipmh-listrecords-example
 - key_count: 2
-  name: Arxiv Query Articles Example
+  name: arXiv Query Articles Example
   slug: arxiv-query-articles-example
 features:
 - description: Targeted search across title, author, abstract, comment, journal reference, category, report number, and ID.
@@ -272,7 +299,7 @@ json_schemas:
   property_count: 14
   slug: arxiv-article
 json_structures:
-- name: Arxiv Article Structure
+- name: arXiv Article Structure
   property_count: 14
   slug: arxiv-article-structure
 jsonld:
@@ -285,21 +312,21 @@ modified: '2026-05-29'
 name: arXiv
 nav: Providers
 network: true
-overview: 'arXiv publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI-PMH API, Query API, and 2 more. Tagged areas include Scholarly Publishing, Preprints, Open Access, Research, and Open Source.
+overview: 'arXiv publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including OAI-PMH API, Query API, and 2 more. Tagged areas include Scholarly Publishing, Preprints, Open Access, Research, and Open Source.
 
 
   The arXiv catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  arXiv''s developer surface includes documentation, engineering blog, support, changelog, tooling, and 29 more developer resources.'
+  arXiv''s developer surface includes documentation, engineering blog, support, changelog, tooling, and 31 more developer resources.'
 plans:
-- name: Arxiv Plans Pricing
+- name: arXiv Plans Pricing
   plan_count: 1
   slug: arxiv-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Arxiv Rate Limits
+  name: arXiv Rate Limits
   slug: arxiv-rate-limits
 rules:
 - authorship: generated
@@ -328,9 +355,20 @@ rules:
   slug: arxiv-rules
 score:
   band: developing
-  composite: 44.6
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.85
+      facet: regulatory
+      mean: 18.4
+      score: 12.7
+      weight: 0.15
+    base: 46.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.35
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 61.4
     catalog_earned_first_party: 0.0
     catalog_gap: 53.6
@@ -338,13 +376,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 27.3
-    contract_quality: 55.3
+    contract_quality: 62.2
     developer_ergonomics: 52.4
-    discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 44.6
+    discoverability: 66.1
+    operational_transparency: 33.3
+  previous_composite: 45.4
   provenance:
     agentic_access: derived
     contracts:
@@ -357,9 +395,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -368,7 +406,7 @@ score:
 screenshot: https://apis.io/screenshots/arxiv/arxiv-2026-06-20T172448.png
 security:
 - kind: domain-security
-  name: Arxiv Domain Security
+  name: arXiv Domain Security
   slug: arxiv-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: arxiv

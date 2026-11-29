@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 68
+- acting_count: 66
   human_in_the_loop: 0
   name: Togai Agentic Access
   operation_count: 121
   slug: togai-agentic-access
-  summary_line: 121 operations · 68 acting
+  summary_line: 121 operations · 66 acting
 api_count: 1
 apis:
 - baseURL: https://api.togai.com
@@ -462,7 +466,7 @@ modified: '2026-05-19'
 name: Togai
 nav: Providers
 network: true
-overview: 'Togai publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Aliases API, Authentication API, and 22 more. Tagged areas include Billing, Metering, Usage-Based Pricing, Revenue Management, and Software-as-a-Service.
+overview: 'Togai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Accounts API, Aliases API, Authentication API, and 22 more. Tagged areas include Billing, Metering, Usage-Based Pricing, Revenue Management, and Software-as-a-Service.
 
 
   The Togai catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -473,7 +477,7 @@ plans:
 - name: Togai Plans Pricing
   plan_count: 3
   slug: togai-plans-pricing
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Togai Rate Limits
@@ -504,9 +508,26 @@ rules:
   slug: togai-rules
 score:
   band: developing
-  composite: 48.9
+  composite: 48.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.74
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 25
     catalog_earned: 65.4
     catalog_earned_first_party: 0.0
     catalog_gap: 49.6
@@ -514,13 +535,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 61.7
+    contract_quality: 69.4
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 48.9
+    operational_transparency: 26.2
+  previous_composite: 48.7
   provenance:
     agentic_access: derived
     contracts:
@@ -533,9 +554,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

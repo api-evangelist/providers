@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.5
-  scored_at: '2026-11-06'
+  score: 17.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -68,13 +72,14 @@ apis:
   description: Endpoints for managing providers within a box version, including creating providers and uploading box files.
   name: Vagrant Providers API
   slug: vagrant-providers-api
-- baseURL: https://app.vagrantup.com/api/v2
-  baseurl_source: declared
+- baseURL: https://api.cloud.hashicorp.com
+  baseurl_source: contract
   description: Endpoints for managing Vagrant box registries. A registry is a namespace that holds boxes and forms the first segment of a box tag such as hashicorp in hashicorp/vagrant.
   name: Vagrant Registries API
   slug: vagrant-registries-api
 - baseURL: https://app.vagrantup.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints for searching the public Vagrant box catalog by query, provider, and other filters.
   name: Vagrant Search API
   slug: vagrant-search-api
@@ -208,6 +213,26 @@ common:
   title: ''
   type: Vocabulary
   url: https://raw.githubusercontent.com/api-evangelist/vagrant/refs/heads/main/vocabulary/vagrant-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/vagrant/terms/vagrant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vagrant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vagrant/privacy/vagrant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vagrant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vagrant/eligibility/vagrant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vagrant-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/vagrant/data-license/vagrant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vagrant-data-license.yml
 created: '2026-03-20'
 description: Vagrant, by HashiCorp, is a tool for building and managing virtualized development environments. Their developer platform provides APIs and SDKs for interacting with Vagrant Cloud and the HCP Vagrant Box Registry, enabling automation of box lifecycle management, plugin development, and integration with CI/CD pipelines.
 examples:
@@ -244,18 +269,18 @@ modified: '2026-05-19'
 name: Vagrant
 nav: Providers
 network: true
-overview: 'Vagrant publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Boxes API, Providers API, Registries API, and 4 more. Tagged areas include DevOps, Virtualization, Developer Environments, Box, and Cloud.
+overview: 'Vagrant publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Boxes API, Providers API, Registries API, and 4 more. Tagged areas include DevOps, Virtualization, Developer Environments, Box, and Cloud.
 
 
   The Vagrant catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Vagrant''s developer surface includes authentication, developer portal, documentation, support, engineering blog, GitHub presence, and 14 more developer resources.'
+  Vagrant''s developer surface includes authentication, developer portal, documentation, support, engineering blog, GitHub presence, and 18 more developer resources.'
 plans:
 - name: Vagrant Plans Pricing
   plan_count: 3
   slug: vagrant-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Vagrant Rate Limits
@@ -285,10 +310,27 @@ rules:
     warn: 5
   slug: vagrant-rules
 score:
-  band: thin
-  composite: 38.7
+  band: developing
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.99
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 0.0
     catalog_gap: 63.0
@@ -296,13 +338,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 55.2
+    contract_quality: 62.1
     developer_ergonomics: 45.2
     discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 38.7
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.0
   provenance:
     agentic_access: derived
     contracts:
@@ -315,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

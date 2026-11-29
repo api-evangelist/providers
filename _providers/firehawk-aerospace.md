@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,12 +100,23 @@ overview: 'Firehawk Aerospace is profiled on the [APIs.io](https://apis.io/) net
 
 
   Firehawk Aerospace''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 17
+random_paper: 21
 score:
   band: minimal
-  composite: 4.5
+  composite: 3.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 5.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.65
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -115,7 +130,7 @@ score:
     developer_ergonomics: 0.0
     discoverability: 51.8
     operational_transparency: 0.0
-  previous_composite: 4.5
+  previous_composite: 3.6
   provenance:
     conformance: derived
   regulatory:
@@ -123,9 +138,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

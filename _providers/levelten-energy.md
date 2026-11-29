@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The authenticated API behind the LevelTen Energy Marketplace. The host at api.levelten.energy self-identifies as "the API for LevelTen Energy" and directs callers to log in at marketplace.levelten.ene
@@ -78,6 +82,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/levelten-energy-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/levelten-energy/terms/levelten-energy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/levelten-energy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/levelten-energy/privacy/levelten-energy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/levelten-energy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/levelten-energy/eligibility/levelten-energy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/levelten-energy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/levelten-energy/data-license/levelten-energy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/levelten-energy-data-license.yml
 created: '2026-07-17'
 description: LevelTen Energy operates a two-sided digital marketplace and transaction platform for carbon-free energy, describing itself as the transaction infrastructure for the energy transition. Clean energy buyers, advisors, project developers, utilities and financiers use the LevelTen Energy Marketplace to compare thousands of power purchase agreement (PPA) offers, run NPV and settlement cashflow analysis, evaluate risk scenarios and track a Development Maturity Score across projects in North America and Europe. The platform also covers granular certificates, hybrid and storage PPAs, and performance monitoring, alongside market intelligence products including MarketPulse, the LevelTen PPA Price Index and Market Transparency Reports. The marketplace is served by an authenticated API at api.levelten.energy, which is gated behind marketplace login and publishes no public developer documentation, SDKs or machine-readable specification at this time.
 image: https://cdn.prod.website-files.com/5f9c624f18a34099c088258c/6053b1699e518e2ceaaf6a26_LTE_Webclip.png
@@ -89,13 +113,24 @@ network: true
 overview: 'LevelTen Energy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Renewable Energy, Power Purchase Agreements, and Marketplace.
 
 
-  LevelTen Energy''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 22
+  LevelTen Energy''s developer surface includes engineering blog, support, and 10 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 14.0
+  composite: 15.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 16.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.83
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -103,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 14.0
+  previous_composite: 15.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,7 +162,7 @@ score:
 screenshot: https://apis.io/screenshots/levelten-energy/levelten-energy-2026-07-25T224950.png
 security:
 - kind: domain-security
-  name: Levelten Energy Domain Security
+  name: LevelTen Energy Domain Security
   slug: levelten-energy-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: levelten-energy

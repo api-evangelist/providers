@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -107,6 +111,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/porter-airlines-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/porter-airlines/terms/porter-airlines-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/porter-airlines-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/porter-airlines/privacy/porter-airlines-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/porter-airlines-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/porter-airlines/eligibility/porter-airlines-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/porter-airlines-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/porter-airlines/ai-preferences/porter-airlines-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/porter-airlines-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/porter-airlines/data-license/porter-airlines-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/porter-airlines-data-license.yml
 created: '2026-07-28'
 description: 'Porter Airlines is a Canadian carrier headquartered in Toronto, operating as Porter Airlines (Canada) Limited and Porter Airlines Inc. under IATA designator PD, IATA ticketing plate 451, and ICAO code POE. It is the challenger to the Air Canada / WestJet duopoly in Canada, flying an Embraer E195-E2 and De Havilland Dash 8 fleet across domestic, transborder and sun destinations, and it joined IATA as a member in 2026 following IOSA certification. Porter sits in the distribution chain as a conventional GDS-intermediated carrier: agencies reach its inventory through the GDSs (Sabre is named explicitly in Porter''s agency terms, and Travelport is the channel Duffel uses to resell Porter content) or through Porter''s own ticketless Travel Agency Portal on flyporter.com. Porter''s API posture is honestly stated as none-published. There is no developer portal, no public or partner API documentation, no OpenAPI, and no NDC endpoint of any kind. The developer, developers and apis subdomains
   do not resolve; api.flyporter.com resolves but does not answer on 80 or 443; docs.flyporter.com redirects to an internal Google Drive. Every well-known spec path returns 404 and the whole site sits behind a Cloudflare bot challenge with ai-train=no content signals. Access is accreditation-gated: an agency must hold ARC accreditation or an IATA Passenger Sales Agency Agreement, register on flyporter.com, and accept Porter''s Agency Terms and Conditions, which assert Porter ownership of all Porter Data, prohibit scraping and redistribution, and revoke all data rights the moment an appointment is suspended or terminated. There is no exit path beyond a written PIPEDA access request to Porter''s Privacy Officer.'
@@ -119,13 +148,24 @@ network: true
 overview: 'Porter Airlines is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, Canada, Aviation, Airlines, and Flights.
 
 
-  Porter Airlines'' developer surface includes signup flow, support, and 14 more developer resources.'
+  Porter Airlines'' developer surface includes signup flow, support, and 19 more developer resources.'
 random_paper: 8
 score:
   band: emerging
-  composite: 14.5
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 15.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.37
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -133,11 +173,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -146,7 +186,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.5
+  previous_composite: 15.4
   provenance:
     conformance: derived
   regulatory:
@@ -158,9 +198,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

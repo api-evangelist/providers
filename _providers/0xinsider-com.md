@@ -20,35 +20,39 @@ access_model:
 agent_readiness:
   band: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 75.7
-  scored_at: '2026-11-06'
+  score: 74.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 1
-  name: 0Xinsider Com Agentic Access
+  name: 0xinsider Agentic Access
   operation_count: 94
   slug: 0xinsider-com-agentic-access
   summary_line: 94 operations · 19 acting · 1 human-in-the-loop
@@ -116,6 +120,7 @@ apis:
   slug: 0xinsider-com-onboarding-api
 - baseURL: https://api.0xinsider.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'One sourced sharp-money call a day: the side profitable wallets are backing, with pre-game odds, the holders, and the track record.'
   name: 0xinsider Pick of the Day API
   slug: 0xinsider-com-pick-of-the-day-api
@@ -141,6 +146,7 @@ apis:
   slug: 0xinsider-com-suspicious-trades-api
 - baseURL: https://api.0xinsider.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Health and operational status checks.
   name: 0xinsider System API
   slug: 0xinsider-com-system-api
@@ -159,7 +165,7 @@ apis:
   description: Signed builder webhook destinations and delivery controls.
   name: 0xinsider Webhooks API
   slug: 0xinsider-com-webhooks-api
-artifact_total: 39
+artifact_total: 70
 asyncapis:
 - description: ''
   name: 0Xinsider Com Webhooks
@@ -359,16 +365,101 @@ common:
   title: ''
   type: GettingStarted
   url: https://docs.0xinsider.com/quickstart.md
+- group: other
+  href: https://artifacts.apis.io/0xinsider-com/privacy/0xinsider-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0xinsider-com-privacy-policy.yml
 created: '2026-10-31'
 description: 0xinsider provides Polymarket sports and esports analytics via a public API. It offers wallet grades, market activity, daily picks, large trade data, and statistical insights across major US leagues and esports. The platform delivers real‑time data, performance metrics, and a sandbox for developers to explore without an API key.
+finops:
+- has_sources: true
+  method: derived
+  name: 0xinsider Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: 0xinsider-com-finops
+  template: false
 image: https://0xinsider.com/opengraph-image
 json_schemas:
+- name: AccountIdentity
+  property_count: 3
+  slug: 0xinsider-com-account-identity
+- name: AgentRegistration
+  property_count: 6
+  slug: 0xinsider-com-agent-registration
+- name: ApiDiscovery
+  property_count: 7
+  slug: 0xinsider-com-api-discovery
+- name: ComboFillsResponse
+  property_count: 11
+  slug: 0xinsider-com-combo-fills-response
+- name: ComboResponse
+  property_count: 3
+  slug: 0xinsider-com-combo-response
+- name: CombosSummaryResponse
+  property_count: 3
+  slug: 0xinsider-com-combos-summary-response
+- name: ContentSearchResult
+  property_count: 6
+  slug: 0xinsider-com-content-search-result
+- name: CounterpartyAnalysis
+  property_count: 9
+  slug: 0xinsider-com-counterparty-analysis
+- name: CounterpartyMakerPage
+  property_count: 5
+  slug: 0xinsider-com-counterparty-maker-page
+- name: CreateWebhookRequest
+  property_count: 4
+  slug: 0xinsider-com-create-webhook-request
+- name: DataQuality
+  property_count: 3
+  slug: 0xinsider-com-data-quality
+- name: EventReplayEvent
+  property_count: 9
+  slug: 0xinsider-com-event-replay-event
+- name: EventReplayMeta
+  property_count: 7
+  slug: 0xinsider-com-event-replay-meta
+- name: Game
+  property_count: 15
+  slug: 0xinsider-com-game
+- name: GamesCoverage
+  property_count: 3
+  slug: 0xinsider-com-games-coverage
+- name: LargePosition
+  property_count: 19
+  slug: 0xinsider-com-large-position
+- name: LargeTradeHistoryMeta
+  property_count: 5
+  slug: 0xinsider-com-large-trade-history-meta
+- name: LargeTrade
+  property_count: 16
+  slug: 0xinsider-com-large-trade
+- name: LeaderboardEntry
+  property_count: 16
+  slug: 0xinsider-com-leaderboard-entry
 - name: MarketSnapshot
   property_count: 6
   slug: 0xinsider-com-market-snapshot
 - name: PickOfTheDay
   property_count: 64
   slug: 0xinsider-com-pick-of-the-day
+- name: Platforms
+  property_count: 1
+  slug: 0xinsider-com-platforms
+- name: Position
+  property_count: 16
+  slug: 0xinsider-com-position
+- name: ReportSnapshot
+  property_count: 7
+  slug: 0xinsider-com-report-snapshot
+- name: ResponseMeta
+  property_count: 19
+  slug: 0xinsider-com-response-meta
+- name: SuspiciousTrade
+  property_count: 8
+  slug: 0xinsider-com-suspicious-trade
 - name: TraderContext
   property_count: 4
   slug: 0xinsider-com-trader-context
@@ -381,6 +472,24 @@ json_schemas:
 - name: Trader
   property_count: 21
   slug: 0xinsider-com-trader
+- name: TrendingWallet
+  property_count: 20
+  slug: 0xinsider-com-trending-wallet
+- name: Usage
+  property_count: 3
+  slug: 0xinsider-com-usage
+- name: WebhookDelivery
+  property_count: 12
+  slug: 0xinsider-com-webhook-delivery
+- name: WebhookEndpoint
+  property_count: 16
+  slug: 0xinsider-com-webhook-endpoint
+- name: WebhookEventDescriptor
+  property_count: 4
+  slug: 0xinsider-com-webhook-event-descriptor
+- name: WebhookVerificationAttempt
+  property_count: 15
+  slug: 0xinsider-com-webhook-verification-attempt
 jsonld:
 - class_count: 120
   name: 0Xinsider Com Context
@@ -395,21 +504,21 @@ modified: '2026-10-31'
 name: 0xinsider
 nav: Providers
 network: true
-overview: '0xinsider publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Combos API, Content API, and 18 more. Tagged areas include Sports, Esports, Analytics, and Finance.
+overview: '0xinsider publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Account API, Combos API, Content API, and 18 more. Tagged areas include Sports, Esports, Analytics, and Finance.
 
 
   The 0xinsider catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  0xinsider''s developer surface includes CLI, changelog, sandbox, authentication, signup flow, pricing, documentation, and 34 more developer resources.'
+  0xinsider''s developer surface includes CLI, changelog, sandbox, authentication, signup flow, pricing, documentation, and 35 more developer resources.'
 plans:
-- name: 0Xinsider Com Plans Pricing
+- name: 0xinsider Plans Pricing
   plan_count: 3
   slug: 0xinsider-com-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: 0Xinsider Com Rate Limits
+  name: 0xinsider Rate Limits
   slug: 0xinsider-com-rate-limits
 rules:
 - authorship: generated
@@ -425,29 +534,52 @@ rules:
     warn: 2
   slug: 0xinsider-com-rules
 scopes:
-- name: 0Xinsider Com Scopes
+- name: 0xinsider Scopes
   scope_count: 4
   slug: 0xinsider-com-scopes
   summary_line: 4 scopes
 score:
-  band: strong
-  composite: 60.6
+  band: exemplar
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.69
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 81.8
+    artifact_dirs: 38
+    catalog_earned: 84.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 33.3
+    catalog_gap: 30.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 1.3
   facets:
-    access_clarity: 48.7
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 75.0
-    developer_ergonomics: 55.2
-    discoverability: 56.7
-    operational_transparency: 63.2
-  previous_composite: 70.7
+    contract_quality: 78.3
+    developer_ergonomics: 77.9
+    discoverability: 76.7
+    operational_transparency: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -463,25 +595,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 0Xinsider Com Authentication
+  name: 0xinsider Authentication
   slug: 0xinsider-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: 0Xinsider Com Domain Security
+  name: 0xinsider Domain Security
   slug: 0xinsider-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 0Xinsider Com Vulnerability Disclosure
+  name: 0xinsider Vulnerability Disclosure
   slug: 0xinsider-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

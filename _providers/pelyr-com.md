@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 3.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: ''
@@ -112,6 +116,11 @@ common:
   title: ''
   type: Website
   url: https://pelyr.com
+- group: other
+  href: https://artifacts.apis.io/pelyr-com/privacy/pelyr-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pelyr-com-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -138,31 +147,42 @@ network: true
 overview: 'Pelyr is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Maritime, AIS, and Data.
 
 
-  Pelyr''s developer surface includes documentation and 13 more developer resources.'
+  Pelyr''s developer surface includes documentation and 14 more developer resources.'
 plans:
-- name: Pelyr Com Plans Pricing
+- name: Pelyr Plans Pricing
   plan_count: 9
   slug: pelyr-com-plans-pricing
-random_paper: 8
+random_paper: 10
 score:
   band: emerging
-  composite: 19.1
+  composite: 21.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 20.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.47
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 22.2
+    developer_ergonomics: 9.5
+    discoverability: 76.7
+    operational_transparency: 9.5
+  previous_composite: 21.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -175,9 +195,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -186,11 +206,11 @@ score:
 screenshot: https://apis.io/screenshots/pelyr-com/pelyr-com-2026-11-03T141103.png
 security:
 - kind: domain-security
-  name: Pelyr Com Domain Security
+  name: Pelyr Domain Security
   slug: pelyr-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pelyr Com Vulnerability Disclosure
+  name: Pelyr Vulnerability Disclosure
   slug: pelyr-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: pelyr-com

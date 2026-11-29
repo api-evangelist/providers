@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
@@ -53,46 +57,214 @@ apis:
   baseurl_source: declared
   description: Actions that manage API Keys.
   name: Pinecone API Keys API
+  phrasing_intents:
+  - id: list_project_api_keys
+    intent: List API keys in a project
+    question: Which API keys exist in my Pinecone project?
+  - id: create_api_key
+    intent: Create an API key for a project
+    question: How do I create a new API key for my project?
+  - id: fetch_api_key
+    intent: Get an API key's details
+    question: What roles does a given API key have?
+  - id: delete_api_key
+    intent: Delete an API key
+    question: How do I revoke an API key from a project?
+  - id: update_api_key
+    intent: Rename or re-role an API key
+    question: Can I change the name of an existing API key?
+  phrasing_ops: 5
   slug: pinecone-api-keys-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: The Bulk Operations API from Pinecone — 2 operation(s) for bulk operations.
   name: Pinecone Bulk Operations API
+  phrasing_intents:
+  - id: listBulkImports
+    intent: List recent and ongoing bulk imports
+    question: Which bulk import operations have been running recently?
+  - id: startBulkImport
+    intent: Start a bulk import of vectors
+    question: How do I load vectors from object storage into an index in bulk?
+  - id: describeBulkImport
+    intent: Describe a bulk import operation
+    question: What is the status of a bulk import I started?
+  - id: cancelBulkImport
+    intent: Cancel a bulk import
+    question: Can I stop a bulk import that hasn't finished yet?
+  phrasing_ops: 4
   slug: pinecone-bulk-operations-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Model inference
   name: Pinecone Inference API
+  phrasing_intents:
+  - id: embed
+    intent: Generate vector embeddings for text
+    question: How do I turn a batch of text into vectors for my Pinecone index?
+  - id: rerank
+    intent: Rerank documents by relevance to a query
+    question: How do I rank a list of documents against a search query?
+  - id: list_models
+    intent: List hosted embedding and reranking models
+    question: Which embedding and reranking models does Pinecone host?
+  - id: get_model
+    intent: Describe a hosted model
+    question: What does a specific hosted model support, like its dimensions and vector type?
+  phrasing_ops: 4
   slug: pinecone-inference-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage Assistants
   name: Pinecone Manage Assistants API
+  phrasing_intents:
+  - id: list_assistants
+    intent: List all assistants in a project
+    question: Which assistants are defined in my Pinecone project?
+  - id: create_assistant
+    intent: Create an assistant
+    question: How do I create a new assistant that uses a specific model?
+  - id: get_assistant
+    intent: Check an assistant's status
+    question: Is my assistant ready to use yet?
+  - id: delete_assistant
+    intent: Delete an assistant
+    question: How do I delete an assistant I no longer need?
+  - id: update_assistant
+    intent: Update an assistant's instructions
+    question: Can I change the instructions an existing assistant uses?
+  - id: list_files
+    intent: List files in an assistant
+    question: Which files have I uploaded to an assistant?
+  - id: upload_file
+    intent: Upload a file to an assistant
+    question: How do I upload a PDF so an assistant can read it?
+  - id: describe_file
+    intent: Describe an uploaded assistant file
+    question: What is the status and metadata of a file I uploaded to an assistant?
+  phrasing_ops: 12
   slug: pinecone-manage-assistants-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage indexes
   name: Pinecone Manage Indexes API
+  phrasing_intents:
+  - id: list_indexes
+    intent: List vector indexes in a project
+    question: Which indexes exist in my Pinecone project?
+  - id: create_index
+    intent: Create a regular index
+    question: How do I create a new index with a cloud spec?
+  - id: describe_index
+    intent: Describe an index
+    question: What are the details of one index?
+  - id: delete_index
+    intent: Delete an index
+    question: How do I delete an index I no longer need?
+  - id: configure_index
+    intent: Configure an existing index
+    question: How do I turn on deletion protection for an existing index?
+  - id: list_index_backups
+    intent: List backups of one index
+    question: What backups exist for a single index?
+  - id: create_backup
+    intent: Back up an index
+    question: How do I back up an index before deleting it?
+  - id: list_collections
+    intent: List collections in a project
+    question: What collections are in my project?
+  phrasing_ops: 18
   slug: pinecone-manage-indexes-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: The Namespace Operations API from Pinecone — 2 operation(s) for namespace operations.
   name: Pinecone Namespace Operations API
+  phrasing_intents:
+  - id: listNamespacesOperation
+    intent: List namespaces in a serverless index
+    question: Which namespaces exist in my serverless index?
+  - id: createNamespace
+    intent: Create a namespace
+    question: How do I create a new namespace to organize my vectors?
+  - id: describeNamespace
+    intent: Describe a namespace
+    question: How many vectors are in a particular namespace?
+  - id: deleteNamespace
+    intent: Delete a namespace
+    question: Is deleting a namespace reversible?
+  phrasing_ops: 4
   slug: pinecone-namespace-operations-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage organizations.
   name: Pinecone Organizations API
+  phrasing_intents:
+  - id: list_organizations
+    intent: List organizations on my account
+    question: Which organizations are associated with my account?
+  - id: fetch_organization
+    intent: Get an organization's details
+    question: What are the details of a specific organization?
+  - id: delete_organization
+    intent: Delete an organization
+    question: How do I delete an organization and its configuration?
+  - id: update_organization
+    intent: Rename an organization
+    question: Can I rename an organization?
+  phrasing_ops: 4
   slug: pinecone-organizations-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: Actions that manage projects.
   name: Pinecone Projects API
+  phrasing_intents:
+  - id: list_projects
+    intent: List all projects in an organization
+    question: Which projects exist in my Pinecone organization?
+  - id: create_project
+    intent: Create a new project
+    question: How do I create a new project?
+  - id: fetch_project
+    intent: Get a project's details
+    question: What are the details of a specific project?
+  - id: delete_project
+    intent: Delete a project and its configuration
+    question: How do I delete a project?
+  - id: update_project
+    intent: Update a project's configuration
+    question: Can I rename a project?
+  phrasing_ops: 5
   slug: pinecone-projects-api
 - baseURL: https://api.pinecone.io
   baseurl_source: declared
   description: The Vector Operations API from Pinecone — 10 operation(s) for vector operations.
   name: Pinecone Vector Operations API
+  phrasing_intents:
+  - id: describeIndexStats
+    intent: Get statistics about an index
+    question: How full is my Pinecone index, and how many vectors are in each namespace?
+  - id: queryVectors
+    intent: Search an index with a vector
+    question: How do I find the most similar vectors to a query vector?
+  - id: deleteVectors
+    intent: Delete vectors by ID
+    question: How do I remove specific vectors from a namespace?
+  - id: fetchVectors
+    intent: Fetch vectors by ID
+    question: How do I retrieve the vector values and metadata for a few IDs?
+  - id: fetch_vectors_by_metadata
+    intent: Fetch vectors matching metadata
+    question: How do I pull vectors whose metadata fields match a filter?
+  - id: listVectors
+    intent: List vector IDs in a namespace
+    question: Which vector IDs exist in a namespace?
+  - id: updateVector
+    intent: Update a vector's values or metadata
+    question: How do I change the vector values of a single vector?
+  - id: upsertVectors
+    intent: Upsert vectors into a namespace
+    question: How do I insert or overwrite vectors in a namespace?
+  phrasing_ops: 10
   slug: pinecone-vector-operations-api
 artifact_total: 237
 collections:
@@ -280,6 +452,16 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.pinecone.io/llms.txt
+- group: other
+  href: https://artifacts.apis.io/pinecone/privacy/pinecone-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pinecone-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pinecone/compliance/pinecone-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pinecone-compliance.yml
 created: '2024-07-02'
 description: With its vector database at the core, Pinecone is the leading knowledge platform for building accurate, secure, and scalable AI applications. The Pinecone APIs cover Database (vector storage and search), Inference (embeddings and reranking), Assistant (RAG over documents), and Admin (organization and project management).
 examples:
@@ -872,13 +1054,13 @@ modified: '2026-05-19'
 name: Pinecone
 nav: Providers
 network: true
-overview: 'Pinecone publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Bulk Operations API, Inference API, and 6 more. Tagged areas include Vector Search, Artificial Intelligence, Embeddings, RAG, and Database.
+overview: 'Pinecone publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including API Keys API, Bulk Operations API, Inference API, and 6 more. Tagged areas include Vector Search, Artificial Intelligence, Embeddings, RAG, and Database.
 
 
   The Pinecone catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Pinecone''s developer surface includes authentication, pricing, engineering blog, documentation, getting-started guide, code examples, changelog, and 23 more developer resources.'
+  Pinecone''s developer surface includes authentication, pricing, engineering blog, documentation, getting-started guide, code examples, changelog, and 25 more developer resources.'
 plans:
 - name: Pinecone Plans Pricing
   plan_count: 6
@@ -886,7 +1068,7 @@ plans:
 - name: Pinecone Price Estimates
   plan_count: 0
   slug: pinecone-price-estimates
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 4
   name: Pinecone Rate Limits
@@ -905,23 +1087,40 @@ rules:
   slug: pinecone-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 61.2
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.61
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 61.3
     catalog_earned_first_party: 12.0
     catalog_gap: 53.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 83.0
     contract_governance: 9.8
-    contract_quality: 60.4
+    contract_quality: 66.4
     developer_ergonomics: 44.0
-    discoverability: 80.8
-    operational_transparency: 55.3
-  previous_composite: 60.0
+    discoverability: 81.7
+    operational_transparency: 50.0
+  previous_composite: 61.6
   provenance:
     agentic_access: derived
     contracts:
@@ -936,8 +1135,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

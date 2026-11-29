@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -247,14 +251,14 @@ modified: '2026-08-02'
 name: Positron
 nav: Providers
 network: true
-overview: 'Positron publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Tokens API, Completion API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Inference, Inference Hardware, AI Accelerators, and LLM.
+overview: 'Positron publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Access Tokens API, Completion API, Models API, and 2 more. Tagged areas include Artificial Intelligence, Inference, Inference Hardware, AI Accelerators, and LLM.
 
 
   The Positron catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Positron''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, and 25 more developer resources.'
-random_paper: 6
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -270,9 +274,26 @@ rules:
   slug: positron-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -282,10 +303,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.8
+    contract_quality: 50.8
     developer_ergonomics: 56.5
-    discoverability: 74.1
-    operational_transparency: 18.4
+    discoverability: 75.0
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +314,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.8
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +330,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -346,7 +367,7 @@ tags:
 - Machine Learning
 - Semiconductors
 - Data Center
-- llm-serving
+- Llm Serving
 - Model Hosting
 website: https://www.positron.ai/
 ---

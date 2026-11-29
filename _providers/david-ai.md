@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/david-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/david-ai/terms/david-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/david-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/david-ai/privacy/david-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/david-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/david-ai/eligibility/david-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/david-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/david-ai/ai-preferences/david-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/david-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/david-ai/data-license/david-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/david-ai-data-license.yml
 created: '2026-07-17'
 description: David AI is an audio data research company building high-quality speech and conversational datasets to bring AI into the real world through voice. Using a rigorous six-step research process (hypothesize, design, experiment, evaluate, productionize, release), the team produces datasets such as Converse (channel-separated two-speaker English conversations), Atlas (multilingual data spanning 15+ languages with dialect and accent metadata), Chorus (multi-speaker conversations for speaker separation and diarization), and Dialog (expert domain conversations). Its data is licensed to Fortune 100 companies and research labs working on speech recognition, translation, synthesis, and conversational AI. Access is arranged through samples, consultation, and a data license agreement rather than a self-serve API. David AI is backed by Amplify Partners. This profile was added to the API Evangelist network as a portfolio lead and enriched from the company's public web presence.
 image: https://cdn.prod.website-files.com/680b78a664218f03c0d6cce0/68148b899ab2660e77765509_logo-icon.svg
@@ -76,13 +105,24 @@ network: true
 overview: 'David AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Audio Data, and Speech Recognition.
 
 
-  David AI''s developer surface includes support, engineering blog, and 4 more developer resources.'
-random_paper: 23
+  David AI''s developer surface includes support, engineering blog, and 9 more developer resources.'
+random_paper: 13
 score:
-  band: minimal
-  composite: 9.7
+  band: emerging
+  composite: 11.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 12.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.03
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +130,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.7
+  previous_composite: 11.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,7 +154,7 @@ score:
 screenshot: https://apis.io/screenshots/david-ai/david-ai-2026-07-25T211430.png
 security:
 - kind: domain-security
-  name: David Ai Domain Security
+  name: David AI Domain Security
   slug: david-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: david-ai

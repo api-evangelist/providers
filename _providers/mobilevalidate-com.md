@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 47.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
+- acting_count: 7
   human_in_the_loop: 0
-  name: Mobilevalidate Com Agentic Access
-  operation_count: 38
+  name: mobilevalidate-com Agentic Access
+  operation_count: 19
   slug: mobilevalidate-com-agentic-access
-  summary_line: 38 operations · 16 acting
+  summary_line: 19 operations · 7 acting
 api_count: 1
 apis:
 - baseURL: https://api.mobilevalidate.com/v1
@@ -55,6 +59,7 @@ apis:
   slug: mobilevalidate-com-account-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Service catalog (GET /v1/services is authoritative at run time). **Spam reputation (`number.spam`, alias `spam`).** Whether a phone number appears in spam and nuisance-call reports: telecom-regulator '
   name: mobilevalidate-com Catalog API
   slug: mobilevalidate-com-catalog-api
@@ -75,6 +80,7 @@ apis:
   slug: mobilevalidate-com-lookup-api
 - baseURL: https://api.mobilevalidate.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health.
   name: mobilevalidate-com System API
   slug: mobilevalidate-com-system-api
@@ -83,7 +89,7 @@ apis:
   description: Signed notifications (Standard Webhooks) when lookups and jobs finish. See the `webhooks` section for the event payloads and https://mobilevalidate.com/docs/webhooks for signature verification.
   name: mobilevalidate-com Webhooks API
   slug: mobilevalidate-com-webhooks-api
-artifact_total: 23
+artifact_total: 26
 asyncapis:
 - description: ''
   name: Mobilevalidate Com Webhooks
@@ -263,6 +269,36 @@ common:
   title: ''
   type: Support
   url: https://mobilevalidate.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/mobilevalidate-com/terms/mobilevalidate-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mobilevalidate-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mobilevalidate-com/privacy/mobilevalidate-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mobilevalidate-com-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/mobilevalidate-com/deprecation/mobilevalidate-com-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/mobilevalidate-com-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mobilevalidate-com/eligibility/mobilevalidate-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mobilevalidate-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mobilevalidate-com/ai-preferences/mobilevalidate-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mobilevalidate-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mobilevalidate-com/data-license/mobilevalidate-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mobilevalidate-com-data-license.yml
 created: '2026-10-30'
 description: MobileValidate provides a comprehensive phone and email verification API designed to help businesses prevent fraud, improve deliverability, and enhance user onboarding. The service offers carrier lookups, HLR checks, spam reputation, MNP data, and email mailbox existence verification, supporting integration with messaging apps and consumer platforms.
 image: https://mobilevalidate.com/media/og/know-before-you-send-light.jpg
@@ -279,12 +315,21 @@ json_schemas:
 - name: LookupRequest
   property_count: 9
   slug: mobilevalidate-com-lookup-request
+- name: Money
+  property_count: 2
+  slug: mobilevalidate-com-money
 - name: ResultItem
   property_count: 11
   slug: mobilevalidate-com-result-item
 - name: Service
   property_count: 20
   slug: mobilevalidate-com-service
+- name: WebhookEndpoint
+  property_count: 7
+  slug: mobilevalidate-com-webhook-endpoint
+- name: WebhookEvent
+  property_count: 0
+  slug: mobilevalidate-com-webhook-event
 jsonld:
 - class_count: 19
   name: Mobilevalidate Com Context
@@ -295,18 +340,18 @@ modified: '2026-10-30'
 name: mobilevalidate-com
 nav: Providers
 network: true
-overview: 'mobilevalidate-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Catalog API, Jobs API, and 4 more. Tagged areas include Fraud Prevention, Phone Validation, Email Verification, API Service, and Telecommunications.
+overview: 'mobilevalidate-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Catalog API, Jobs API, and 4 more. Tagged areas include Fraud Prevention, Phone Validation, Email Verification, API Service, and Telecommunications.
 
 
   The mobilevalidate-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  mobilevalidate-com''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, pricing, and 31 more developer resources.'
+  mobilevalidate-com''s developer surface includes CLI, changelog, authentication, engineering blog, documentation, API reference, pricing, and 37 more developer resources.'
 plans:
-- name: Mobilevalidate Com Plans Pricing
+- name: mobilevalidate-com Plans Pricing
   plan_count: 0
   slug: mobilevalidate-com-plans-pricing
-random_paper: 14
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -321,24 +366,41 @@ rules:
     warn: 1
   slug: mobilevalidate-com-rules
 score:
-  band: developing
-  composite: 46.4
+  band: strong
+  composite: 63.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.16
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.9
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 57.4
     contract_governance: 22.0
-    contract_quality: 73.2
-    developer_ergonomics: 43.5
-    discoverability: 66.1
-    operational_transparency: 32.9
-  previous_composite: 60.3
+    contract_quality: 77.1
+    developer_ergonomics: 66.1
+    discoverability: 83.9
+    operational_transparency: 57.1
+  previous_composite: 63.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,26 +416,25 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/mobilevalidate-com/mobilevalidate-com-2026-11-03T135717.png
 security:
 - kind: authentication
-  name: Mobilevalidate Com Authentication
+  name: mobilevalidate-com Authentication
   slug: mobilevalidate-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mobilevalidate Com Domain Security
+  name: mobilevalidate-com Domain Security
   slug: mobilevalidate-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Mobilevalidate Com Vulnerability Disclosure
+  name: mobilevalidate-com Vulnerability Disclosure
   slug: mobilevalidate-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

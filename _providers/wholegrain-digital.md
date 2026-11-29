@@ -1,0 +1,179 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/wholegrain-digital/hosts/wholegrain-digital-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/wholegrain-digital-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/wholegrain-digital/vendors/wholegrain-digital-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/wholegrain-digital-vendors.yml
+- group: other
+  title: ''
+  type: Leadership
+  url: https://www.wholegraindigital.com/team/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/wholegraindigital
+- group: auth
+  href: https://artifacts.apis.io/wholegrain-digital/security/wholegrain-digital-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/wholegrain-digital-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://wholegraindigital.com/
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.wholegraindigital.com/blog/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.wholegraindigital.com/privacy-policy-2025/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.wholegraindigital.com/terms/
+- group: operate
+  title: ''
+  type: Support
+  url: https://www.wholegraindigital.com/contact/
+- group: company
+  title: ''
+  type: LinkedIn
+  url: https://www.linkedin.com/company/eatwholegrain/
+coverage:
+  checked: '2026-11-24'
+  detail: Wholegrain Digital is a WordPress design agency whose site (generic WordPress wp-json only) publishes no API docs, llms.txt or OpenAPI, and api.wholegraindigital.com does not resolve.
+  evidence:
+  - status: 200
+    url: https://www.wholegraindigital.com/
+  - status: 404
+    url: https://www.wholegraindigital.com/openapi.json
+  - status: 404
+    url: https://www.wholegraindigital.com/llms.txt
+  reason: no-developer-program
+  state: none
+created: '2026-11-24'
+description: Wholegrain Digital is a London-based WordPress web design and development agency focused on digital sustainability, web performance and UX/UI design, building low-carbon websites for purpose-driven organisations such as C40 Cities, Good Energy and Operation Smile. It publishes no public API, developer portal or machine-readable contract; its site is a standard WordPress install.
+layout: provider
+modified: '2026-11-24'
+name: Wholegrain Digital
+nav: Providers
+network: true
+overview: 'Wholegrain Digital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agency, WordPress, Web Design, and Digital Sustainability.
+
+
+  Wholegrain Digital''s developer surface includes engineering blog, support, and 9 more developer resources.'
+random_paper: 5
+score:
+  band: minimal
+  composite: 9.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 10.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.99
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 25.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 90.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.1
+    discoverability: 46.4
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Wholegrain Digital Domain Security
+  slug: wholegrain-digital-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: wholegrain-digital
+tags:
+- Company
+- Agency
+- WordPress
+- Web Design
+- Digital Sustainability
+- Web Performance
+website: https://wholegraindigital.com/
+---

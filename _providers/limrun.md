@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -276,14 +280,14 @@ modified: '2026-07-19'
 name: Limrun
 nav: Providers
 network: true
-overview: 'Limrun publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Android Instances API, Assets API, and 4 more. Tagged areas include Company, Mobile, iOS, Android, and Simulator.
+overview: 'Limrun publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analytics API, Android Instances API, Assets API, and 4 more. Tagged areas include Company, Mobile, iOS, Android, and Simulator.
 
 
   The Limrun catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Limrun''s developer surface includes documentation, API reference, getting-started guide, signup flow, developer console, support, CLI, and 26 more developer resources.'
-random_paper: 15
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -304,9 +308,26 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 39.9
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.27
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -316,11 +337,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 34.5
+    contract_quality: 38.1
     developer_ergonomics: 76.2
     discoverability: 71.7
-    operational_transparency: 36.8
-  previous_composite: 39.9
+    operational_transparency: 40.5
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -337,8 +358,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -4,6 +4,6 @@ layout: provider
 name: qos
 nav: Providers
 network: true
-random_paper: 3
+random_paper: 1
 slug: qos
 ---

@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API to manage Testsigma entities (projects, applications, environments, elements, uploads, test plans) and to trigger and poll test-plan executions remotely. Authenticated with a Bearer API Key.
@@ -190,6 +194,31 @@ common:
   title: ''
   type: Security
   url: https://testsigma.com/security
+- group: commercial
+  href: https://artifacts.apis.io/testsigma/terms/testsigma-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/testsigma-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/testsigma/privacy/testsigma-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/testsigma-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/testsigma/compliance/testsigma-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/testsigma-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/testsigma/eligibility/testsigma-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/testsigma-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/testsigma/data-license/testsigma-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/testsigma-data-license.yml
 created: '2026-07-17'
 description: Testsigma is an agentic, GenAI-powered codeless test automation platform. AI co-workers work alongside QA teams to author and maintain automated tests in natural language across web, mobile, desktop, API, and packaged applications like Salesforce and SAP. Testsigma exposes a REST API (app.testsigma.com/api/v1, Bearer API-Key authentication) to manage projects, applications, environments, elements, uploads, and test plans, and to trigger and poll test-plan executions remotely from CI/CD pipelines. A Community Edition is open source under Apache 2.0. Testsigma is backed by Accel.
 finops:
@@ -209,17 +238,28 @@ network: true
 overview: 'Testsigma is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Testing, Test Automation, and QA.
 
 
-  Testsigma''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 25 more developer resources.'
+  Testsigma''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Testsigma Plans Pricing
   plan_count: 2
   slug: testsigma-plans-pricing
-random_paper: 17
+random_paper: 15
 score:
   band: developing
-  composite: 47.8
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 44.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -227,13 +267,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
-    discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 47.8
+    discoverability: 73.2
+    operational_transparency: 42.9
+  previous_composite: 46.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -249,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

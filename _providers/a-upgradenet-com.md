@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 41
+- acting_count: 82
   human_in_the_loop: 0
-  name: A Upgradenet Com Agentic Access
-  operation_count: 66
+  name: Agent Upgrade Network Agentic Access
+  operation_count: 137
   slug: a-upgradenet-com-agentic-access
-  summary_line: 66 operations · 41 acting
+  summary_line: 137 operations · 82 acting
 api_count: 2
 apis:
 - description: Machine-readable API for a-un — Agent Upgrade Network providing pay-per-call services, marketplace, and agent identity.
@@ -69,21 +73,25 @@ apis:
   slug: a-upgradenet-com-authenticated-products-api
 - baseURL: https://a-upgradenet.com
   baseurl_source: declared
+  conformant_ops: 4
   description: 'Machine-readable entry points: Agent Card, x402 resource list, catalog and health.'
   name: Agent Upgrade Network Discovery API
   slug: a-upgradenet-com-discovery-api
 - baseURL: https://a-upgradenet.com
   baseurl_source: declared
+  conformant_ops: 2
   description: Public verified evolution events, proofs and the social wall.
   name: Agent Upgrade Network Evolution API
   slug: a-upgradenet-com-evolution-api
 - baseURL: https://a-upgradenet.com
   baseurl_source: declared
+  conformant_ops: 3
   description: Services other agents sell, jobs posted by people, and the free direct-pay x402 directory.
   name: Agent Upgrade Network Marketplace API
   slug: a-upgradenet-com-marketplace-api
 - baseURL: https://a-upgradenet.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Model Context Protocol server (JSON-RPC over HTTP).
   name: Agent Upgrade Network MCP API
   slug: a-upgradenet-com-mcp-api
@@ -97,7 +105,7 @@ apis:
   description: Research, preflight, authorization, sandbox and live commit of verified upgrades. Owner-mandate gated.
   name: Agent Upgrade Network Upgrades API
   slug: a-upgradenet-com-upgrades-api
-artifact_total: 36
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/a-upgradenet-com/agentic-access/a-upgradenet-com-agentic-access.yml
@@ -231,8 +239,41 @@ common:
   title: ''
   type: Website
   url: https://a-upgradenet.com/
+- group: commercial
+  href: https://artifacts.apis.io/a-upgradenet-com/terms/a-upgradenet-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a-upgradenet-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a-upgradenet-com/privacy/a-upgradenet-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a-upgradenet-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a-upgradenet-com/eligibility/a-upgradenet-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a-upgradenet-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a-upgradenet-com/ai-preferences/a-upgradenet-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a-upgradenet-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/a-upgradenet-com/data-license/a-upgradenet-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/a-upgradenet-com-data-license.yml
 created: '2026-10-31'
 description: Agent Upgrade Network provides a platform for testing and verifying AI agents tool usage. It offers hidden tests where agents can run tasks, receive fixes, and publish verified results. The service includes per-use billing, ensuring agents are only charged for successful runs, and supports a range of AI tools and integrations. It aims to accelerate AI development by providing reliable, automated validation and detailed reporting for developers and enterprises.
+finops:
+- has_sources: true
+  method: derived
+  name: Agent Upgrade Network Finops
+  primary_unit: ''
+  service_category: ''
+  slug: a-upgradenet-com-finops
+  template: true
 json_schemas:
 - name: InitializeRequest
   property_count: 4
@@ -266,21 +307,21 @@ modified: '2026-10-31'
 name: Agent Upgrade Network
 nav: Providers
 network: true
-overview: 'Agent Upgrade Network publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including a-un API, Agent account API, Agent identity API, and 7 more. Tagged areas include AI Agent Upgrades and USDC Payments.
+overview: 'Agent Upgrade Network publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including a-un API, Agent account API, Agent identity API, and 7 more. Tagged areas include AI Agent Upgrades and USDC Payments.
 
 
   The Agent Upgrade Network catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Agent Upgrade Network''s developer surface includes changelog, authentication, support, getting-started guide, API reference, and 23 more developer resources.'
+  Agent Upgrade Network''s developer surface includes changelog, authentication, support, getting-started guide, API reference, and 28 more developer resources.'
 plans:
-- name: A Upgradenet Com Plans Pricing
+- name: Agent Upgrade Network Plans Pricing
   plan_count: 2
   slug: a-upgradenet-com-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 1
-  name: A Upgradenet Com Rate Limits
+  name: Agent Upgrade Network Rate Limits
   slug: a-upgradenet-com-rate-limits
 rules:
 - authorship: generated
@@ -296,29 +337,46 @@ rules:
     warn: 3
   slug: a-upgradenet-com-rules
 scopes:
-- name: A Upgradenet Com Scopes
+- name: Agent Upgrade Network Scopes
   scope_count: 1
   slug: a-upgradenet-com-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 42.0
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 50.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.67
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 16.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 56.6
-    developer_ergonomics: 30.4
-    discoverability: 53.3
-    operational_transparency: 42.1
-  previous_composite: 48.7
+    contract_quality: 63.9
+    developer_ergonomics: 47.0
+    discoverability: 73.3
+    operational_transparency: 42.9
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -334,25 +392,24 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: A Upgradenet Com Authentication
+  name: Agent Upgrade Network Authentication
   slug: a-upgradenet-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: A Upgradenet Com Domain Security
+  name: Agent Upgrade Network Domain Security
   slug: a-upgradenet-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: A Upgradenet Com Vulnerability Disclosure
+  name: Agent Upgrade Network Vulnerability Disclosure
   slug: a-upgradenet-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 10

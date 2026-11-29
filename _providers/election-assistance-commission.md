@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 37.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The EAC''s federal open-data inventory, served at https://www.eac.gov/data.json and declaring conformance to the Project Open Data / DCAT-US v1.1 schema in the document itself. Probed 2026-09-06: HTTP '
@@ -50,56 +54,67 @@ apis:
   slug: election-assistance-commission-block-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 8
   description: Reusable content blocks.
   name: Election Assistance Commission Block Content API
   slug: election-assistance-commission-block-content-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Contact form definitions.
   name: Election Assistance Commission Contact Form API
   slug: election-assistance-commission-contact-form-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Site date format configuration.
   name: Election Assistance Commission Date Format API
   slug: election-assistance-commission-date-format-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: File entities backing media items.
   name: Election Assistance Commission File API
   slug: election-assistance-commission-file-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 6
   description: Media entities — documents (PDF reports, certifications, test reports), images and remote video.
   name: Election Assistance Commission Media API
   slug: election-assistance-commission-media-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Media bundle definitions.
   name: Election Assistance Commission Media Type API
   slug: election-assistance-commission-media-type-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Site menus.
   name: Election Assistance Commission Menu API
   slug: election-assistance-commission-menu-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 37
   description: Content nodes — the EAC's substantive records (voting systems, manufacturers, test labs, NVRA, grants, news, FAQs).
   name: Election Assistance Commission Node API
   slug: election-assistance-commission-node-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Node bundle definitions.
   name: Election Assistance Commission Node Type API
   slug: election-assistance-commission-node-type-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 34
   description: Layout paragraph components composing EAC landing pages.
   name: Election Assistance Commission Paragraph API
   slug: election-assistance-commission-paragraph-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 2
   description: Paragraph bundle definitions.
   name: Election Assistance Commission Paragraphs Type API
   slug: election-assistance-commission-paragraphs-type-api
@@ -110,6 +125,7 @@ apis:
   slug: election-assistance-commission-search-page-api
 - baseURL: https://www.eac.gov/jsonapi
   baseurl_source: declared
+  conformant_ops: 70
   description: Controlled vocabularies the EAC maintains — states, certification statuses, manufacturer types, test lab statuses, document and news categories.
   name: Election Assistance Commission Taxonomy Term API
   slug: election-assistance-commission-taxonomy-term-api
@@ -224,6 +240,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/u-s-election-assistance-commission
+- group: other
+  href: https://artifacts.apis.io/election-assistance-commission/privacy/election-assistance-commission-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/election-assistance-commission-privacy-policy.yml
 created: '2024-12-03'
 description: 'The U.S. Election Assistance Commission (EAC) is an independent, bipartisan federal commission established by the Help America Vote Act of 2002 (HAVA). It adopts the Voluntary Voting System Guidelines, accredits voting system test laboratories, certifies voting systems, administers and audits HAVA grant funds, and is the national clearinghouse for election administration information. The EAC publishes no developer portal, no API documentation and no API key programme, but serves two real anonymous machine surfaces it does not advertise: a live read-only JSON:API 1.0 at https://www.eac.gov/jsonapi (Drupal 10, 216 resource types) carrying the certified voting system register, accredited test labs, manufacturers, Engineering Change Orders, Notices of Clarification, NVRA state pages, per-state registration deadlines, HAVA grant financials and 561 Clearinghouse Awards; and a Project Open Data v1.1 catalog at https://www.eac.gov/data.json listing the EAVS bulk datasets. Both verified.'
 examples:
@@ -262,18 +283,18 @@ modified: '2026-09-06'
 name: Election Assistance Commission
 nav: Providers
 network: true
-overview: 'Election Assistance Commission publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Block API, Block Content API, Contact Form API, and 12 more. Tagged areas include Federal Government, Elections, Voting, Open Data, and Voting Systems.
+overview: 'Election Assistance Commission publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Block API, Block Content API, Contact Form API, and 12 more. Tagged areas include Federal Government, Elections, Voting, Open Data, and Voting Systems.
 
 
   The Election Assistance Commission catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Election Assistance Commission''s developer surface includes documentation, engineering blog, support, and 22 more developer resources.'
+  Election Assistance Commission''s developer surface includes documentation, engineering blog, support, and 23 more developer resources.'
 plans:
 - name: Election Assistance Commission Plans Pricing
   plan_count: 0
   slug: election-assistance-commission-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Election Assistance Commission Rate Limits
@@ -293,28 +314,39 @@ rules:
   slug: election-assistance-commission-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    base: 35.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.66
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 5.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 47.0
-    contract_quality: 46.7
+    contract_quality: 54.6
     developer_ergonomics: 30.4
     discoverability: 58.9
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.4
+  previous_composite: 37.7
   provenance:
     conformance: first-party
     contracts:
@@ -330,8 +362,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

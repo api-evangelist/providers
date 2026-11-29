@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -93,6 +97,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/desjardins-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/desjardins/terms/desjardins-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/desjardins-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/desjardins/privacy/desjardins-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/desjardins-privacy-policy.yml
 created: '2026-07-23'
 description: Desjardins Group (Mouvement Desjardins) is the largest cooperative financial group in North America, founded in 1900 in Lévis, Quebec by Alphonse Desjardins. It is a federation of caisses populaires (member-owned credit unions) rather than a share-capital chartered bank, comprising the Fédération des caisses Desjardins du Québec and its subsidiaries, the caisses in Quebec and the Caisse Desjardins Ontario Credit Union, regulated in Quebec by the Autorité des marchés financiers (AMF). It holds roughly CAD $470 billion in assets and serves more than 7.8 million members and clients with personal, business, wealth-management and insurance products. On open finance, Desjardins publishes no first-party public developer portal or downloadable API specification; developer.desjardins.com and other API-portal subdomains do not resolve, and consumer financial-data access is delivered today through third-party aggregators (Flinks, Plaid, Finicity, Tink) via screen-scraping/aggregator connectivity
   rather than a documented Desjardins API. Canada's Consumer-Driven Banking (open-banking) framework is legislated (Budget 2024/2025, overseen by the FCAC) but not yet operational; as a cooperative outside the Big Six, Desjardins may opt in to Phase 1 rather than being mandated.
@@ -105,13 +119,24 @@ network: true
 overview: 'Desjardins Group is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, Canada, Credit Union, and Caisse Populaire.
 
 
-  Desjardins Group''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 7
+  Desjardins Group''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 23
 score:
   band: emerging
-  composite: 11.8
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 20.4
+      score: 15.7
+      weight: 0.15
+    base: 13.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.59
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -119,12 +144,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,15 +157,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 11.8
+  previous_composite: 12.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,11 +175,11 @@ score:
 screenshot: https://apis.io/screenshots/desjardins/desjardins-2026-07-25T211754.png
 security:
 - kind: domain-security
-  name: Desjardins Domain Security
+  name: Desjardins Group Domain Security
   slug: desjardins-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Desjardins Vulnerability Disclosure
+  name: Desjardins Group Vulnerability Disclosure
   slug: desjardins-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: desjardins

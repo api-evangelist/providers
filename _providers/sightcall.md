@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 13.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: SightCall's REST API is used by application back ends to request session tokens, manage users and sessions, provision providers and pull reporting. Authentication is by API key in the Authorization he
@@ -144,6 +148,31 @@ common:
   title: ''
   type: Plans
   url: plans/sightcall-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/sightcall/terms/sightcall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sightcall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sightcall/privacy/sightcall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sightcall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sightcall/eligibility/sightcall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sightcall-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sightcall/ai-preferences/sightcall-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sightcall-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sightcall/data-license/sightcall-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sightcall-data-license.yml
 coverage:
   checked: '2026-08-27'
   detail: SightCall's entire developer surface moved behind the tenant console - every path on docs.sightcall.com now returns HTTP 307 to the admin.sightcall.com login, and SightCall's own llms.txt states the developer portal requires contacting the company for access, so the REST API reference, SDK docs and any spec are unreadable without a customer account.
@@ -177,21 +206,32 @@ network: true
 overview: 'SightCall is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Video, WebRTC, Remote Support, and Field Service Management.
 
 
-  SightCall''s developer surface includes support, engineering blog, pricing, signup flow, and 17 more developer resources.'
+  SightCall''s developer surface includes support, engineering blog, pricing, signup flow, and 22 more developer resources.'
 plans:
-- name: Sightcall Plans Pricing
+- name: SightCall Plans Pricing
   plan_count: 0
   slug: sightcall-plans-pricing
 random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Sightcall Rate Limits
+  name: SightCall Rate Limits
   slug: sightcall-rate-limits
 score:
   band: thin
-  composite: 27.4
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 16.6
+      score: 19.7
+      weight: 0.15
+    base: 27.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.51
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -199,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 27.4
+    operational_transparency: 11.9
+  previous_composite: 27.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -214,9 +254,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -225,15 +265,15 @@ score:
 screenshot: https://apis.io/screenshots/sightcall/sightcall-2026-09-02T155421.png
 security:
 - kind: authentication
-  name: Sightcall Authentication
+  name: SightCall Authentication
   slug: sightcall-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Sightcall Domain Security
+  name: SightCall Domain Security
   slug: sightcall-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Sightcall Trust Center
+  name: SightCall Trust Center
   slug: sightcall-trust-center
   summary_line: SOC 2, HIPAA, GDPR, CSA STAR
 slug: sightcall

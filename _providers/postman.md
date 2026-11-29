@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 54.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 155
   human_in_the_loop: 1
@@ -57,8 +61,9 @@ apis:
   description: Postman is the single platform for collaborative API development used by 35+ million developers. It covers the entire API lifecycle - design, build, test, document, mock, monitor, and govern - and now
   name: Postman
   slug: postman
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 6
   description: The Collections API lets you programmatically create, read, update, and delete Postman Collections including requests, folders, scripts, and environments. Powers CI/CD integration, sync, and collectio
   name: Postman Collections API
   phrasing_intents:
@@ -88,8 +93,9 @@ apis:
     question: How do I fetch the full contents of one collection by its ID?
   phrasing_ops: 34
   slug: collections-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 6
   description: Manage personal, team, partner, public, and private workspaces. Control visibility, membership, roles, and the elements (collections, environments, mocks, monitors, APIs) attached to each workspace.
   name: Postman Workspaces API
   phrasing_intents:
@@ -119,8 +125,9 @@ apis:
     question: What has changed recently in this workspace and who did it?
   phrasing_ops: 19
   slug: workspaces-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 5
   description: The Environments API enables programmatic management of Postman environments and global variables, including secret variables stored in the Postman Vault, so you can scope work to dev/staging/prod env
   name: Postman Environments API
   phrasing_intents:
@@ -150,8 +157,9 @@ apis:
     question: How do I fork an environment into a workspace?
   phrasing_ops: 10
   slug: environments-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: 'The Monitors API runs Postman Collections on a recurring schedule to validate API health, performance, and contract conformance. Surfaces metrics, test results, and notification webhooks for incident '
   name: Postman Monitors API
   phrasing_intents:
@@ -181,8 +189,8 @@ apis:
     question: When did my monitor runner last poll, and how deep is its run queue?
   phrasing_ops: 8
   slug: monitors-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Webhooks API creates webhooks that trigger collection runs with custom payloads, integrating Postman with external systems (GitHub, Slack, custom triggers) for event-driven automation.
   name: Postman Webhooks API
   phrasing_intents:
@@ -191,8 +199,9 @@ apis:
     question: Can I run a collection whenever an external system calls a URL?
   phrasing_ops: 1
   slug: webhooks-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Tags API manages tags applied to APIs, collections, and workspaces for organization, governance reporting, and discoverability across the Private and Public API Networks.
   name: Postman Tags API
   phrasing_intents:
@@ -228,13 +237,15 @@ apis:
 - description: Postman Flows is a visual workflow builder that chains API calls, transformations, and conditional logic. Flows are executable, debuggable, and cloneable documentation that powers AI agent orchestrati
   name: Postman Flows
   slug: flows-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 3
   description: Operations for creating and managing mock servers.
   name: Postman Mocks API
   slug: postman-mocks-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The analytics API from Postman — 2 operation(s) for analytics.
   name: Postman Analytics API
   phrasing_intents:
@@ -246,8 +257,9 @@ apis:
     question: What analytics resources and metrics can I query?
   phrasing_ops: 2
   slug: postman-analytics-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: The apiCatalog API from Postman — 11 operation(s) for apicatalog.
   name: Postman API Catalog API
   phrasing_intents:
@@ -277,8 +289,9 @@ apis:
     question: How many governance issues did the latest spec lint find on a service?
   phrasing_ops: 16
   slug: postman-apicatalog-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The billing API from Postman — 2 operation(s) for billing.
   name: Postman Billing API
   phrasing_intents:
@@ -290,8 +303,8 @@ apis:
     question: Which invoices are on my billing account?
   phrasing_ops: 2
   slug: postman-billing-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The comments API from Postman — 1 operation(s) for comments.
   name: Postman Comments API
   phrasing_intents:
@@ -300,8 +313,9 @@ apis:
     question: Can I mark a comment thread and its replies as resolved?
   phrasing_ops: 1
   slug: postman-comments-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The components API from Postman — 5 operation(s) for components.
   name: Postman Components API
   phrasing_intents:
@@ -331,8 +345,9 @@ apis:
     question: How do I publish the current draft of a component as a new version?
   phrasing_ops: 9
   slug: postman-components-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The groups API from Postman — 2 operation(s) for groups.
   name: Postman Groups API
   phrasing_intents:
@@ -344,8 +359,8 @@ apis:
     question: Who belongs to a particular user group?
   phrasing_ops: 2
   slug: postman-groups-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The import API from Postman — 1 operation(s) for import.
   name: Postman Import API
   phrasing_intents:
@@ -354,8 +369,8 @@ apis:
     question: Can I turn an OpenAPI file into a Postman Collection through the API?
   phrasing_ops: 1
   slug: postman-import-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The postbot API from Postman — 1 operation(s) for postbot.
   name: Postman Postbot API
   phrasing_intents:
@@ -364,8 +379,9 @@ apis:
     question: Can I generate AI agent tool code from a public collection request?
   phrasing_ops: 1
   slug: postman-postbot-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: The scim API from Postman — 6 operation(s) for scim.
   name: Postman SCIM API
   phrasing_intents:
@@ -395,8 +411,8 @@ apis:
     question: Which team members are provisioned through SCIM?
   phrasing_ops: 12
   slug: postman-scim-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The search API from Postman — 1 operation(s) for search.
   name: Postman Search API
   phrasing_intents:
@@ -405,8 +421,8 @@ apis:
     question: Where can I find a collection or request across all of Postman by keyword?
   phrasing_ops: 1
   slug: postman-search-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The specs API from Postman — 14 operation(s) for specs.
   name: Postman Specs API
   phrasing_intents:
@@ -436,8 +452,8 @@ apis:
     question: How do I create a new OpenAPI or AsyncAPI specification in Spec Hub?
   phrasing_ops: 24
   slug: postman-specs-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The teams API from Postman — 6 operation(s) for teams.
   name: Postman Teams API
   phrasing_intents:
@@ -467,8 +483,9 @@ apis:
     question: How do I remove users from my team?
   phrasing_ops: 10
   slug: postman-teams-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 3
   description: The users API from Postman — 3 operation(s) for users.
   name: Postman Users API
   phrasing_intents:
@@ -616,8 +633,8 @@ apis:
     question: Can I delete a custom server response so the mock falls back to collection examples?
   phrasing_ops: 4
   slug: postman-server-responses-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The sdKs API from Postman — 6 operation(s) for sdks.
   name: Postman SDKs API
   phrasing_intents:
@@ -647,8 +664,8 @@ apis:
     question: Which SDK version is currently on the target branch of a Git connection?
   phrasing_ops: 10
   slug: postman-sdks-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Apis API from Postman — 16 operation(s) for apis.
   name: Postman APIs API
   phrasing_intents:
@@ -678,8 +695,8 @@ apis:
     question: What have reviewers commented on the collection attached to my API?
   phrasing_ops: 28
   slug: postman-apis-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The API Security API from Postman — 1 operation(s) for api security.
   name: Postman API Security API
   phrasing_intents:
@@ -688,8 +705,9 @@ apis:
     question: Does my OpenAPI definition violate any of our configured security and governance rules?
   phrasing_ops: 1
   slug: postman-api-security-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Audit Logs API from Postman — 2 operation(s) for audit logs.
   name: Postman Audit Logs API
   phrasing_intents:
@@ -701,8 +719,9 @@ apis:
     question: What kinds of actions are recorded in audit logs?
   phrasing_ops: 2
   slug: postman-audit-logs-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Collection Access Keys API from Postman — 2 operation(s) for collection access keys.
   name: Postman Collection Access Keys API
   phrasing_intents:
@@ -714,8 +733,8 @@ apis:
     question: How do I revoke a collection access key I shared?
   phrasing_ops: 2
   slug: postman-collection-access-keys-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Collection Folders API from Postman — 2 operation(s) for collection folders.
   name: Postman Collection Folders API
   phrasing_intents:
@@ -733,8 +752,8 @@ apis:
     question: How do I delete a comment from a folder?
   phrasing_ops: 4
   slug: postman-collection-folders-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Collection Items API from Postman — 6 operation(s) for collection items.
   name: Postman Collection Items API
   phrasing_intents:
@@ -764,8 +783,8 @@ apis:
     question: Can I change a saved request's URL or method?
   phrasing_ops: 12
   slug: postman-collection-items-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Collection Requests API from Postman — 2 operation(s) for collection requests.
   name: Postman Collection Requests API
   phrasing_intents:
@@ -783,8 +802,8 @@ apis:
     question: How do I remove a comment from a request?
   phrasing_ops: 4
   slug: postman-collection-requests-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Collection Responses API from Postman — 2 operation(s) for collection responses.
   name: Postman Collection Responses API
   phrasing_intents:
@@ -802,8 +821,8 @@ apis:
     question: How do I delete a comment on an example response?
   phrasing_ops: 4
   slug: postman-collection-responses-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The OAuth 2.0 API from Postman — 2 operation(s) for oauth 2.0.
   name: Postman OAuth 2.0 API
   phrasing_intents:
@@ -815,8 +834,9 @@ apis:
     question: Can a revoked OAuth token be restored?
   phrasing_ops: 2
   slug: postman-oauth-2-0-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
+  conformant_ops: 2
   description: The Private API Network API from Postman — 4 operation(s) for private api network.
   name: Postman Private API Network API
   phrasing_intents:
@@ -840,8 +860,8 @@ apis:
     question: Who can approve a request to add a workspace to the Private API Network?
   phrasing_ops: 6
   slug: postman-private-api-network-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Pull Requests API from Postman — 2 operation(s) for pull requests.
   name: Postman Pull Requests API
   phrasing_intents:
@@ -856,8 +876,8 @@ apis:
     question: How do I approve a pull request on a forked collection?
   phrasing_ops: 3
   slug: postman-pull-requests-api
-- baseURL: https://api.getpostman.com
-  baseurl_source: declared
+- baseURL: https://api.postman.com
+  baseurl_source: contract
   description: The Service Accounts API from Postman — 1 operation(s) for service accounts.
   name: Postman Service Accounts API
   phrasing_intents:
@@ -1544,6 +1564,16 @@ common:
   title: ''
   type: AgentSkills
   url: https://github.com/postmanlabs/postman-skills-2
+- group: other
+  href: https://artifacts.apis.io/postman/privacy/postman-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/postman-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/postman/compliance/postman-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/postman-compliance.yml
 created: '2025-01-08T00:00:00.000Z'
 description: Postman is the world's leading API platform, used by 35+ million developers to design, build, test, document, mock, monitor, and govern APIs across the entire API lifecycle. The platform spans Collections, Workspaces, the API Client, Spec Hub, Mock Servers, Monitors, the Postman CLI, Newman, Flows, AI Agent Builder, the Postman MCP Server and MCP Generator, API Governance, the Private API Network, Live Collections, Insights, and a public Postman API Network with millions of public workspaces.
 examples:
@@ -2097,13 +2127,13 @@ modified: '2026-09-16'
 name: Postman
 nav: Providers
 network: true
-overview: 'Postman publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including Postman, Collections API, Workspaces API, and 40 more. Tagged areas include Environment, Flow, Specification, Workspace, and Postman.
+overview: 'Postman publishes 21 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Postman, Collections API, Workspaces API, and 40 more. Tagged areas include Environment, Flow, Specification, Workspace, and Postman.
 
 
   The Postman catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Postman''s developer surface includes authentication, pricing, documentation, getting-started guide, engineering blog, support, changelog, and 94 more developer resources.'
+  Postman''s developer surface includes authentication, pricing, documentation, getting-started guide, engineering blog, support, changelog, and 96 more developer resources.'
 plans:
 - name: Postman Plans Pricing
   plan_count: 8
@@ -2111,7 +2141,7 @@ plans:
 - name: Postman Price Estimates
   plan_count: 0
   slug: postman-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 6
   name: Postman Rate Limits
@@ -2155,28 +2185,51 @@ rules:
   slug: postman-rules
 score:
   band: exemplar
-  composite: 83.5
+  composite: 82.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 74.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 82.9
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 42
     catalog_earned: 82.0
     catalog_earned_first_party: 12.0
     catalog_gap: 33.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 89.4
     contract_governance: 45.5
-    contract_quality: 77.3
-    developer_ergonomics: 68.5
+    contract_quality: 79.1
+    developer_ergonomics: 78.0
     discoverability: 83.3
-    operational_transparency: 63.2
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - india
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 84.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 82.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -2199,8 +2252,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

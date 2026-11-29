@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Spin Ai Agentic Access
+  name: Spin.AI Agentic Access
   operation_count: 3
   slug: spin-ai-agentic-access
   summary_line: 3 operations · 2 acting
@@ -164,19 +168,49 @@ common:
   title: ''
   type: LlmsText
   url: https://spin.ai/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/spin-ai/terms/spin-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spin-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spin-ai/privacy/spin-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spin-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spin-ai/compliance/spin-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spin-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spin-ai/eligibility/spin-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spin-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spin-ai/ai-preferences/spin-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spin-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spin-ai/data-license/spin-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spin-ai-data-license.yml
 created: '2026-03-27'
 description: Spin.AI is a SaaS security platform providing data protection, ransomware detection, and compliance management for cloud applications including Google Workspace, Microsoft 365, Salesforce, and Slack. The SpinOne Public API enables programmatic integration for managing backup entity lifecycle across enterprise SaaS environments.
 examples:
 - key_count: 2
-  name: Spin Ai Get All Entities Example
+  name: Spin.AI Get All Entities Example
   slug: spin-ai-get-all-entities-example
 - key_count: 2
-  name: Spin Ai Update Entity Status Example
+  name: Spin.AI Update Entity Status Example
   slug: spin-ai-update-entity-status-example
 finops:
 - has_sources: true
   method: derived
-  name: Spin Ai Finops
+  name: Spin.AI Finops
   primary_unit: user
   service_category: ''
   slug: spin-ai-finops
@@ -187,7 +221,7 @@ json_schemas:
   property_count: 11
   slug: spin-ai-entity
 json_structures:
-- name: Spin Ai Entity Structure
+- name: Spin.AI Entity Structure
   property_count: 0
   slug: spin-ai-entity-structure
 jsonld:
@@ -206,18 +240,18 @@ overview: 'Spin.AI publishes 1 API contract indexed on the [APIs.io](https://api
   The Spin.AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Spin.AI''s developer surface includes authentication, documentation, developer portal, support, engineering blog, and 17 more developer resources.'
+  Spin.AI''s developer surface includes authentication, documentation, developer portal, support, engineering blog, and 23 more developer resources.'
 plans:
-- name: Spin Ai Plans Pricing
+- name: Spin.AI Plans Pricing
   plan_count: 8
   slug: spin-ai-plans-pricing
-- name: Spin Ai Price Estimates
+- name: Spin.AI Price Estimates
   plan_count: 0
   slug: spin-ai-price-estimates
-random_paper: 17
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Spin Ai Rate Limits
+  name: Spin.AI Rate Limits
   slug: spin-ai-rate-limits
 rules:
 - authorship: generated
@@ -245,9 +279,26 @@ rules:
   slug: spin-ai-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.94
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 32
     catalog_earned: 67.0
     catalog_earned_first_party: 12.0
     catalog_gap: 48.0
@@ -255,13 +306,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 74.5
     contract_governance: 27.3
-    contract_quality: 56.9
+    contract_quality: 63.9
     developer_ergonomics: 39.3
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 50.2
+    operational_transparency: 16.7
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     contracts:
@@ -275,8 +326,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -284,19 +335,19 @@ score:
 screenshot: https://apis.io/screenshots/spin-ai/spin-ai-2026-06-20T194315.png
 security:
 - kind: authentication
-  name: Spin Ai Authentication
+  name: Spin.AI Authentication
   slug: spin-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Spin Ai Domain Security
+  name: Spin.AI Domain Security
   slug: spin-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Spin Ai Vulnerability Disclosure
+  name: Spin.AI Vulnerability Disclosure
   slug: spin-ai-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Spin Ai Trust Center
+  name: Spin.AI Trust Center
   slug: spin-ai-trust-center
   summary_line: SOC 2, PCI DSS, HIPAA, GDPR
 slug: spin-ai

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: OpenAI‑compatible TTS API providing voice generation, MP3/WAV download, speed control, and voice cloning.
@@ -46,7 +50,7 @@ apis:
 - description: 'EasyVoice API as documented publicly: 11 operations. Contract generated from the documentation by API Evangelist (2026-11-06); not the provider''s own document.'
   name: EasyVoice API
   slug: easyvoice-ae-api
-artifact_total: 13
+artifact_total: 14
 common:
 - group: commercial
   href: https://artifacts.apis.io/easyvoice-ae/plans/easyvoice-ae-plans-pricing.yml
@@ -163,6 +167,14 @@ coverage:
   state: unreadable
 created: '2026-11-06'
 description: EasyVoice provides free text-to-speech services with 66 AI voices across 9 languages, including Arabic. Users can start without sign‑up and upgrade to a Pro plan for $9.99 /mo unlimited characters, voice cloning and podcasts. The platform offers an OpenAI‑compatible API, MP3/WAV download, speed control, and generous free tier limits. Founded in March 2026 in Dubai, EasyVoice aims to make high‑quality TTS accessible to developers and creators worldwide.
+finops:
+- has_sources: true
+  method: derived
+  name: EasyVoice Finops
+  primary_unit: ''
+  service_category: ''
+  slug: easyvoice-ae-finops
+  template: true
 image: https://easyvoice.ae/logo.png
 json_schemas:
 - name: GetApiV1JobsIdResponse
@@ -201,10 +213,10 @@ overview: 'EasyVoice is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
 
   EasyVoice''s developer surface includes getting-started guide, engineering blog, API reference, pricing, and 19 more developer resources.'
 plans:
-- name: Easyvoice Ae Plans Pricing
+- name: EasyVoice Plans Pricing
   plan_count: 3
   slug: easyvoice-ae-plans-pricing
-random_paper: 11
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -220,21 +232,48 @@ rules:
   slug: easyvoice-ae-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    base: 37.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.28
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 64.8
     catalog_earned_first_party: 12.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 24.7
+    contract_quality: 27.4
     developer_ergonomics: 31.0
-    discoverability: 48.2
-    operational_transparency: 26.3
+    discoverability: 66.1
+    operational_transparency: 23.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - united-arab-emirates
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - mena
+    - middle-east
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 39.3
   provenance:
     conformance: derived
     contracts:
@@ -249,19 +288,20 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Easyvoice Ae Domain Security
+  name: EasyVoice Domain Security
   slug: easyvoice-ae-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Easyvoice Ae Vulnerability Disclosure
+  name: EasyVoice Vulnerability Disclosure
   slug: easyvoice-ae-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: easyvoice-ae

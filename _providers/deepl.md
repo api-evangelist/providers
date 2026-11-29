@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,93 +41,307 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 33
   human_in_the_loop: 0
-  name: Deepl Agentic Access
-  operation_count: 15
+  name: DeepL Agentic Access
+  operation_count: 63
   slug: deepl-agentic-access
-  summary_line: 15 operations · 6 acting
+  summary_line: 63 operations · 33 acting
 api_count: 1
 apis:
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: The DeepL Voice API provides real-time speech transcription and translation. A POST to /v3/voice/realtime issues an ephemeral token and WebSocket streaming URL; clients then open a WSS channel to stre
   name: DeepL Voice API
+  phrasing_intents:
+  - id: requestVoiceSession
+    intent: Start a real-time voice translation session
+    question: How do I start a live voice translation session?
+  - id: reconnectVoiceSession
+    intent: Reconnect to a real-time voice session
+    question: How do I reconnect to a voice session I already started?
+  phrasing_ops: 2
   slug: deepl-voice-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: Endpoints for organization administrators to manage API keys and retrieve usage analytics.
   name: DeepL Admin API
+  phrasing_intents:
+  - id: adminGetAnalytics
+    intent: Get organization usage statistics
+    question: How many characters has my organization used this month?
+  - id: adminGetCustomTagAnalytics
+    intent: Get usage statistics by custom tag
+    question: How much has each custom tag been used?
+  - id: adminCreateDeveloperKey
+    intent: Create a developer key
+    question: How do I create a new developer key for a team member?
+  - id: adminGetDeveloperKeys
+    intent: List all developer keys
+    question: Which developer keys exist in my organization?
+  - id: adminDeactivateDeveloperKey
+    intent: Deactivate a developer key
+    question: How do I permanently disable a leaked developer key?
+  - id: adminRenameDeveloperKey
+    intent: Rename a developer key
+    question: Can I relabel a developer key for better bookkeeping?
+  - id: adminSetDeveloperKeyUsageLimits
+    intent: Set usage limits on a developer key
+    question: How do I cap how many characters a developer key can use?
+  phrasing_ops: 7
   slug: deepl-adminapi-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: The `correct` endpoint fixes spelling and grammar errors without broader rephrasing. Use it when you want a minimal-change correction pass rather than the broader rewriting performed by `rephrase`.
   name: DeepL Correct Text API
+  phrasing_intents:
+  - id: correctText
+    intent: Correct spelling and grammar errors in text
+    question: How do I fix spelling and grammar mistakes in a sentence?
+  phrasing_ops: 1
   slug: deepl-correcttext-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: Please note that this is the spec for the (old) v2 glossary endpoint. We recommend users switch to the newer v3 glossary endpoints, which support editability and multilinguality. The *glossary* functi
   name: DeepL Manage Glossaries API
+  phrasing_intents:
+  - id: listGlossaryLanguages
+    intent: List languages supported by glossaries
+    question: Which source and target language pairs can I use for glossaries?
+  - id: createGlossary
+    intent: Create a glossary
+    question: How do I create a glossary for a single language pair?
+  - id: listGlossaries
+    intent: List my glossaries
+    question: What glossaries have I created?
+  - id: getGlossary
+    intent: Get a glossary's details
+    question: What language pair and name does a glossary have?
+  - id: deleteGlossary
+    intent: Delete a glossary
+    question: How do I delete a glossary I no longer need?
+  - id: getGlossaryEntries
+    intent: List a glossary's entries
+    question: What terms are in a glossary?
+  phrasing_ops: 6
   slug: deepl-manageglossaries-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: The *glossary* functions allow you to create, inspect, edit and delete glossaries. Glossaries created with the glossary function can be used in translate requests by specifying the `glossary_id` param
   name: DeepL Manage Multilingual Glossaries API
+  phrasing_intents:
+  - id: createMultilingualGlossary
+    intent: Create a multilingual glossary
+    question: How do I create a glossary with my own preferred translations?
+  - id: listMultilingualGlossaries
+    intent: List multilingual glossaries
+    question: Which multilingual glossaries have I created?
+  - id: getMultilingualGlossary
+    intent: Get a multilingual glossary
+    question: What dictionaries are in a particular glossary?
+  - id: patchMultilingualGlossary
+    intent: Edit a multilingual glossary
+    question: Can I rename a multilingual glossary?
+  - id: deleteMultilingualGlossary
+    intent: Delete a multilingual glossary
+    question: How do I delete a multilingual glossary I no longer need?
+  - id: getMultilingualGlossaryEntries
+    intent: List a glossary's entries
+    question: What translation entries are in a glossary for one language pair?
+  - id: deleteDictionary
+    intent: Delete one glossary dictionary
+    question: How do I remove just the English-to-German dictionary from a glossary?
+  - id: replaceDictionary
+    intent: Replace a glossary dictionary's entries
+    question: How do I overwrite all entries in a glossary dictionary?
+  phrasing_ops: 8
   slug: deepl-managemultilingualglossaries-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: 'The *Spoken Terms* functions allow you to create, inspect, edit and delete Spoken Terms collections. Spoken Terms improve speech recognition in the Voice API: they ensure specific words and phrases, s'
   name: DeepL Manage Spoken Terms API
+  phrasing_intents:
+  - id: createSpokenTerms
+    intent: Create a Spoken Terms collection
+    question: How do I create a new Spoken Terms collection for a language?
+  - id: listSpokenTerms
+    intent: List Spoken Terms collections
+    question: Which Spoken Terms collections exist for my account?
+  - id: getSpokenTerms
+    intent: Get a Spoken Terms collection
+    question: What metadata does a Spoken Terms collection have?
+  - id: patchSpokenTerms
+    intent: Rename or merge a Spoken Terms collection
+    question: Can I rename a Spoken Terms collection?
+  - id: deleteSpokenTerms
+    intent: Delete a Spoken Terms collection
+    question: How do I delete a Spoken Terms collection?
+  - id: getSpokenTermsEntries
+    intent: Get the terms in a language
+    question: What terms are in a Spoken Terms collection for one language?
+  - id: putSpokenTermsList
+    intent: Replace a term list for a language
+    question: How do I overwrite the terms for one language in a collection?
+  - id: deleteSpokenTermsList
+    intent: Delete a term list from a collection
+    question: How do I remove the terms for one language from a collection?
+  phrasing_ops: 8
   slug: deepl-managespokenterms-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: Information about API usage and value ranges
   name: DeepL Meta Information API
+  phrasing_intents:
+  - id: getUsage
+    intent: Check character and minute usage
+    question: How many characters and minutes have I used this billing period?
+  - id: getLanguagesV2
+    intent: List deprecated supported languages
+    question: Which languages does the older v2 endpoint list?
+  - id: getLanguageResources
+    intent: List API resources and their language features
+    question: Which features require source or target language support?
+  - id: getLanguages
+    intent: List languages for an API resource
+    question: Which languages can I translate text into with the v3 API?
+  phrasing_ops: 4
   slug: deepl-metainformation-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: '**Beta.** Retrieve a quality evaluation report for a document DeepL has translated. Reports are requested with `enable_quality_evaluation` on `POST /v2/document` and polled here. A report lists per-se'
   name: DeepL Quality Evaluation API
+  phrasing_intents:
+  - id: pollQualityEvaluation
+    intent: Check a quality evaluation job
+    question: Has my quality evaluation finished?
+  phrasing_ops: 1
   slug: deepl-qualityevaluation-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: The `rephrase` endpoint is used to make corrections and adjustments to texts based on style or tone.
   name: DeepL Rephrase Text API
+  phrasing_intents:
+  - id: rephraseText
+    intent: Rewrite text to improve fluency and tone
+    question: How do I make my writing sound more natural or fluent?
+  phrasing_ops: 1
   slug: deepl-rephrasetext-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: The Style Rules API from DeepL — 5 operation(s) for style rules.
   name: DeepL Style Rules API
+  phrasing_intents:
+  - id: getStyleRuleLists
+    intent: List style rule lists
+    question: Which custom style rule lists do I have in my account?
+  - id: createStyleRuleList
+    intent: Create a style rule list
+    question: How do I create a custom style rule list for a language?
+  - id: getStyleRuleList
+    intent: Get a style rule list
+    question: What rules and custom instructions are in a style rule list?
+  - id: updateStyleRuleList
+    intent: Rename a style rule list
+    question: Can I rename a style rule list without touching its rules?
+  - id: deleteStyleRuleList
+    intent: Delete a style rule list
+    question: How do I delete a style rule list I no longer use?
+  - id: updateStyleRuleConfiguredRules
+    intent: Replace a style list's rules
+    question: How do I replace all the configured rules on a style list?
+  - id: createCustomInstruction
+    intent: Add a custom instruction to a style list
+    question: How do I add a custom style preference a predefined rule doesn't cover?
+  - id: getCustomInstruction
+    intent: Get a custom instruction
+    question: What does one custom instruction on a style list say?
+  phrasing_ops: 10
   slug: deepl-style-rules-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: 'The document translation API allows you to translate whole documents and supports the following file types and extensions: * `docx` - Microsoft Word Document * `pptx` - Microsoft PowerPoint Document *'
   name: DeepL Translate Documents API
+  phrasing_intents:
+  - id: translateDocument
+    intent: Upload and translate a document
+    question: How do I translate a Word or PDF document into another language?
+  - id: getDocumentStatus
+    intent: Check a document translation's status
+    question: Has my uploaded document finished translating yet?
+  - id: downloadDocument
+    intent: Download a translated document
+    question: How do I download the translated document once it's ready?
+  phrasing_ops: 3
   slug: deepl-translatedocuments-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: The text-translation API currently consists of a single endpoint, `translate`, which is described below.
   name: DeepL Translate Text API
+  phrasing_intents:
+  - id: translateText
+    intent: Translate text into another language
+    question: How do I translate a sentence from English into French?
+  phrasing_ops: 1
   slug: deepl-translatetext-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: 'The translation memory endpoints allow you to manage your account''s translation memories, used to store and reuse previously created translations. You can list and retrieve translation memories, page '
   name: DeepL Translation Memories API
+  phrasing_intents:
+  - id: listTranslationMemories
+    intent: List my translation memories
+    question: Which translation memories do I have in my account?
+  - id: createTranslationMemoryImport
+    intent: Import a TMX file as a translation memory
+    question: How do I import a TMX file to create a translation memory?
+  - id: getTranslationMemoryJob
+    intent: Check a translation memory import or export job
+    question: Has my translation memory import finished processing?
+  - id: getTranslationMemory
+    intent: Get a translation memory
+    question: What languages and segment count does a translation memory have?
+  - id: deleteTranslationMemory
+    intent: Delete a translation memory
+    question: Can I permanently delete a translation memory and its segments?
+  - id: getTranslationMemorySegments
+    intent: List segments in a translation memory
+    question: What source and target segments are stored in a translation memory?
+  - id: createTranslationMemoryExport
+    intent: Export a translation memory as a TMX file
+    question: How do I export a translation memory as a TMX file?
+  phrasing_ops: 7
   slug: deepl-translationmemories-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: 'The Voice API provides real-time voice transcription and translation services. Use a two-step flow: first request a streaming URL via REST, then establish a WebSocket connection for streaming audio an'
   name: DeepL Voice API
+  phrasing_intents:
+  - id: getVoiceStreamingUrl
+    intent: Start a real-time voice session
+    question: How do I start a real-time voice session for transcription and translation?
+  - id: requestReconnection
+    intent: Reconnect to a dropped voice session
+    question: How do I reconnect to a voice session after the WebSocket dropped?
+  phrasing_ops: 2
   slug: deepl-voiceapi-api
 - baseURL: https://api.deepl.com/v3
   baseurl_source: declared
   description: '**Alpha.** Async voice translation jobs. This API may change without notice.'
   name: DeepL Voice Translate Job API
+  phrasing_intents:
+  - id: createVoiceTranslateJob
+    intent: Start a voice translation job
+    question: How do I translate an audio file into another language asynchronously?
+  - id: getVoiceTranslateJobStatus
+    intent: Check a voice translation job's status
+    question: Has my voice translation job finished yet?
+  phrasing_ops: 2
   slug: deepl-voicetranslatejob-api
 artifact_total: 47
 asyncapis:
@@ -178,6 +395,11 @@ collections:
   name: DeepL Translation Documents Write API
   slug: open-deepl-write-api
 common:
+- group: other
+  href: https://artifacts.apis.io/deepl/capabilities/deepl-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deepl-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/deepl/plans/deepl-plans-pricing.yml
   title: ''
@@ -280,12 +502,42 @@ common:
   title: ''
   type: Blog
   url: https://www.deepl.com/en/blog/rss.xml
+- group: commercial
+  href: https://artifacts.apis.io/deepl/terms/deepl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepl/privacy/deepl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepl/compliance/deepl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/deepl-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/deepl/eligibility/deepl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepl-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepl/ai-preferences/deepl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepl-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepl/data-license/deepl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepl-data-license.yml
 created: '2024-11-07'
 description: DeepL is an AI-powered translation service that delivers high-quality machine translation between dozens of languages, with support for context-aware translation, document translation, glossaries, and rephrasing/improvement via DeepL Write. The DeepL API is offered in Pro and Free tiers and exposes endpoints for text translation, document translation, glossaries, language metadata, usage, and write/rephrase.
 finops:
 - has_sources: true
   method: derived
-  name: Deepl Finops
+  name: DeepL Finops
   primary_unit: user/month
   service_category: ''
   slug: deepl-finops
@@ -312,24 +564,24 @@ modified: '2026-05-30'
 name: DeepL
 nav: Providers
 network: true
-overview: 'DeepL publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Voice API, Admin API, Correct Text API, and 12 more. Tagged areas include Artificial Intelligence, Deep Learning, Glossary, Localization, and Machine Learning.
+overview: 'DeepL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Voice API, Admin API, Correct Text API, and 12 more. Tagged areas include Artificial Intelligence, Deep Learning, Glossary, Localization, and Machine Learning.
 
 
   The DeepL catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  DeepL''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, and 18 more developer resources.'
+  DeepL''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, and 25 more developer resources.'
 plans:
-- name: Deepl Plans Pricing
+- name: DeepL Plans Pricing
   plan_count: 6
   slug: deepl-plans-pricing
-- name: Deepl Price Estimates
+- name: DeepL Price Estimates
   plan_count: 0
   slug: deepl-price-estimates
-random_paper: 18
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Deepl Rate Limits
+  name: DeepL Rate Limits
   slug: deepl-rate-limits
 rules:
 - authorship: generated
@@ -369,23 +621,40 @@ rules:
   slug: deepl-translation-api-rules
 score:
   band: strong
-  composite: 60.8
+  composite: 61.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.45
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 34
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 76.0
+    contract_quality: 76.4
     developer_ergonomics: 48.8
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 59.8
+    operational_transparency: 16.7
+  previous_composite: 61.5
   provenance:
     agentic_access: derived
     contracts:
@@ -400,8 +669,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -409,19 +678,19 @@ score:
 screenshot: https://apis.io/screenshots/deepl/deepl-2026-06-20T175808.png
 security:
 - kind: authentication
-  name: Deepl Authentication
+  name: DeepL Authentication
   slug: deepl-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Deepl Domain Security
+  name: DeepL Domain Security
   slug: deepl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Deepl Vulnerability Disclosure
+  name: DeepL Vulnerability Disclosure
   slug: deepl-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Deepl Trust Center
+  name: DeepL Trust Center
   slug: deepl-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 slug: deepl

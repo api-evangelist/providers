@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,11 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/biowink-gmbh
+- group: other
+  href: https://artifacts.apis.io/clue-app/privacy/clue-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clue-app-privacy-policy.yml
 created: '2026-05-23'
 description: Clue, operated by BioWink GmbH in Berlin, Germany, is a science-driven menstrual, ovulation, pregnancy, and reproductive health tracking app with 100M+ downloads across 190+ countries. The product portfolio spans Clue (free tier), Clue Plus (subscription), Clue Conceive, Clue Pregnancy, Clue Perimenopause, and a "Clue (No Period)" mode for non-bleeding hormonal cycles. Clue Connect provides partner sharing. The company contributes anonymized real-world data to academic research partnerships with Stanford, University of Oxford, UC Berkeley, MIT, and the Bill & Melinda Gates Foundation. Clue is a consumer mobile product; no public developer API or partner API portal has been identified. This entry catalogs the company surface for the API Evangelist index.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clue-app.png
@@ -85,13 +94,24 @@ network: true
 overview: 'Clue (BioWink) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Femtech, Women''s Health, Reproductive Health, Period Tracker, and Cycle Tracking.
 
 
-  Clue (BioWink)''s developer surface includes support and 7 more developer resources.'
-random_paper: 23
+  Clue (BioWink)''s developer surface includes support and 8 more developer resources.'
+random_paper: 11
 score:
   band: minimal
-  composite: 8.8
+  composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 12.1
+      score: 12.5
+      weight: 0.15
+    base: 9.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.11
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 4
     catalog_earned: 24.0
     catalog_earned_first_party: 0.0
     catalog_gap: 91.0
@@ -99,21 +119,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 42.9
-    operational_transparency: 10.5
-  previous_composite: 8.8
+    operational_transparency: 9.5
+  previous_composite: 9.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
     score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -122,11 +143,11 @@ score:
 screenshot: https://apis.io/screenshots/clue-app/clue-app-2026-06-20T174623.png
 security:
 - kind: domain-security
-  name: Clue App Domain Security
+  name: Clue (BioWink) Domain Security
   slug: clue-app-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clue App Vulnerability Disclosure
+  name: Clue (BioWink) Vulnerability Disclosure
   slug: clue-app-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: clue-app

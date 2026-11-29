@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.2
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://playcanvas.com/api
@@ -87,6 +91,7 @@ apis:
   slug: playcanvas-splats-api
 - baseURL: https://playcanvas.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Account rate-limit inspection.
   name: PlayCanvas Rate Limits API
   slug: playcanvas-rate-limits-api
@@ -262,12 +267,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/playcanvas/terms/playcanvas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/playcanvas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/playcanvas/privacy/playcanvas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/playcanvas-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/playcanvas/eligibility/playcanvas-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/playcanvas-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/playcanvas/ai-preferences/playcanvas-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/playcanvas-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/playcanvas/data-license/playcanvas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/playcanvas-data-license.yml
 created: '2026-07-17'
 description: PlayCanvas is an open-source WebGL/WebGPU 3D engine and cloud platform for building games, product configurators, and interactive 3D experiences that run in any web browser. It offers a browser-based collaborative Editor, a standalone engine on npm/CDN, React components, and Web Components, plus the SuperSplat toolchain for Gaussian-splat capture and publishing. PlayCanvas exposes a REST API (beta) for automating the platform — managing project assets, version-control branches and checkpoints, listing scenes, exporting projects, downloading self-hostable apps, polling asynchronous jobs, and publishing splats — authenticated with Bearer access tokens over HTTPS.
 finops:
 - has_sources: true
   method: derived
-  name: Playcanvas Finops
+  name: PlayCanvas Finops
   primary_unit: seat
   service_category: ''
   slug: playcanvas-finops
@@ -278,24 +308,24 @@ modified: '2026-10-06'
 name: PlayCanvas
 nav: Providers
 network: true
-overview: 'PlayCanvas publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Assets API, Branches API, and 6 more. Tagged areas include Company, 3D, Game Engine, WebGL, and WebGPU.
+overview: 'PlayCanvas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Apps API, Assets API, Branches API, and 6 more. Tagged areas include Company, 3D, Game Engine, WebGL, and WebGPU.
 
 
   The PlayCanvas catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PlayCanvas'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
+  PlayCanvas'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Playcanvas Plans Pricing
+- name: PlayCanvas Plans Pricing
   plan_count: 3
   slug: playcanvas-plans-pricing
-- name: Playcanvas Price Estimates
+- name: PlayCanvas Price Estimates
   plan_count: 0
   slug: playcanvas-price-estimates
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 6
-  name: Playcanvas Rate Limits
+  name: PlayCanvas Rate Limits
   slug: playcanvas-rate-limits
 rules:
 - authorship: generated
@@ -312,9 +342,26 @@ rules:
   slug: playcanvas-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 60.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.38
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -322,13 +369,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 53.5
+    contract_quality: 60.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 60.1
+    operational_transparency: 47.6
+  previous_composite: 60.4
   provenance:
     conformance: derived
     contracts:
@@ -343,9 +390,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -353,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/playcanvas/playcanvas-2026-08-17T081259.png
 security:
 - kind: authentication
-  name: Playcanvas Authentication
+  name: PlayCanvas Authentication
   slug: playcanvas-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Playcanvas Domain Security
+  name: PlayCanvas Domain Security
   slug: playcanvas-domain-security
   summary_line: TLSv1.3
 skill_count: 3

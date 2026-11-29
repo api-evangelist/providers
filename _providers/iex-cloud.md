@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Real-time and historical US equity quotes, intraday and historical prices, OHLCV charts, news, dividends, splits, options chains, fundamentals, and corporate actions. Pricing was message-based: each e'
@@ -136,12 +140,17 @@ common:
   title: ''
   type: FinOps
   url: finops/iex-cloud-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/iex-cloud/deprecation/iex-cloud-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/iex-cloud-deprecation-policy.yml
 created: '2026-05-08'
 description: IEX Cloud was a cloud-based financial data platform from IEX Group offering market data, fundamentals, news, options, and reference APIs at https://cloud.iexapis.com/v1. The service was sunset on August 31, 2024 by IEX Group. The entry below is preserved as historical reference for migration patterns; endpoints are no longer reachable.
 finops:
 - has_sources: true
   method: generated
-  name: Iex Cloud Finops
+  name: IEX Cloud Finops
   primary_unit: ''
   service_category: Fintech
   slug: iex-cloud-finops
@@ -155,21 +164,21 @@ network: true
 overview: 'IEX Cloud is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Market Data, Stocks, Reference, and Historical.
 
 
-  IEX Cloud''s developer surface includes developer portal, documentation, changelog, authentication, and 15 more developer resources.'
+  IEX Cloud''s developer surface includes developer portal, documentation, changelog, authentication, and 16 more developer resources.'
 plans:
-- name: Iex Cloud Plans Pricing
+- name: IEX Cloud Plans Pricing
   plan_count: 4
   slug: iex-cloud-plans-pricing
-random_paper: 18
+random_paper: 22
 rate_limits:
 - limit_count: 3
-  name: Iex Cloud Rate Limits
+  name: IEX Cloud Rate Limits
   slug: iex-cloud-rate-limits
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
@@ -185,14 +194,15 @@ score:
     operational_transparency: 0.0
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -201,11 +211,11 @@ score:
 screenshot: https://apis.io/screenshots/iex-cloud/iex-cloud-2026-06-20T183213.png
 security:
 - kind: authentication
-  name: Iex Cloud Authentication
+  name: IEX Cloud Authentication
   slug: iex-cloud-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Iex Cloud Domain Security
+  name: IEX Cloud Domain Security
   slug: iex-cloud-domain-security
   summary_line: TLSv1.3
 slug: iex-cloud

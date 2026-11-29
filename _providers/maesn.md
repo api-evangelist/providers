@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 29.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 0
@@ -73,7 +77,7 @@ apis:
   description: The webhook API from Maesn — 2 operation(s) for webhook.
   name: Maesn Webhook API
   slug: maesn-webhook-api
-artifact_total: 20
+artifact_total: 32
 common:
 - group: start
   title: ''
@@ -228,28 +232,89 @@ common:
   title: ''
   type: Blog
   url: https://www.maesn.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/maesn/terms/maesn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maesn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maesn/privacy/maesn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maesn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maesn/compliance/maesn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/maesn-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/maesn/eligibility/maesn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maesn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/maesn/data-license/maesn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maesn-data-license.yml
 created: '2026-10-20'
 description: Maesn provides a unified REST API that connects to major ERP and accounting systems such as DATEV, Sage, and Exact Online. It offers normalized data, authentication, and webhook support, enabling developers to integrate multiple financial platforms through a single endpoint.
 image: https://www.maesn.com/images/brand/maesn-logo.svg
 json_schemas:
+- name: BaseResponseDto
+  property_count: 2
+  slug: maesn-base-response-dto
 - name: BillResponseDto
   property_count: 32
   slug: maesn-bill-response-dto
+- name: CallbackUrlRegistrationDto
+  property_count: 2
+  slug: maesn-callback-url-registration-dto
+- name: CompanyResponseDto
+  property_count: 6
+  slug: maesn-company-response-dto
 - name: CreateBillRequestDto
   property_count: 29
   slug: maesn-create-bill-request-dto
+- name: CreateEndUserRequestDto
+  property_count: 8
+  slug: maesn-create-end-user-request-dto
 - name: CreateVendorCreditRequestDto
   property_count: 29
   slug: maesn-create-vendor-credit-request-dto
+- name: CreateWebhookRequestDto
+  property_count: 3
+  slug: maesn-create-webhook-request-dto
+- name: EndUserResponseDto
+  property_count: 4
+  slug: maesn-end-user-response-dto
+- name: EnvironmentResponseDto
+  property_count: 5
+  slug: maesn-environment-response-dto
 - name: InvoiceResponseDto
   property_count: 30
   slug: maesn-invoice-response-dto
+- name: PostAuthRequestDto
+  property_count: 7
+  slug: maesn-post-auth-request-dto
+- name: SystemRegistrationDto
+  property_count: 3
+  slug: maesn-system-registration-dto
 - name: UpdateBillRequestDto
   property_count: 29
   slug: maesn-update-bill-request-dto
+- name: UserInfoDto
+  property_count: 4
+  slug: maesn-user-info-dto
 - name: VendorCreditResponseDto
   property_count: 32
   slug: maesn-vendor-credit-response-dto
+- name: WebhookResponseDto
+  property_count: 5
+  slug: maesn-webhook-response-dto
+- name: WebhookResponseDtoWithSecret
+  property_count: 6
+  slug: maesn-webhook-response-dto-with-secret
 jsonld:
 - class_count: 120
   name: Maesn Context
@@ -260,14 +325,14 @@ modified: '2026-10-20'
 name: Maesn
 nav: Providers
 network: true
-overview: 'Maesn publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Auth API, Tenants API, and 2 more. Tagged areas include ERP, Accounting, Integration, and Software-as-a-Service.
+overview: 'Maesn publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounting API, Auth API, Tenants API, and 2 more. Tagged areas include ERP, Accounting, Integration, and Software-as-a-Service.
 
 
   The Maesn catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Maesn''s developer surface includes getting-started guide, documentation, changelog, authentication, API reference, pricing, engineering blog, and 26 more developer resources.'
-random_paper: 4
+  Maesn''s developer surface includes getting-started guide, documentation, changelog, authentication, API reference, pricing, engineering blog, and 31 more developer resources.'
+random_paper: 12
 rate_limits:
 - limit_count: 9
   name: Maesn Rate Limits
@@ -287,23 +352,40 @@ rules:
   slug: maesn-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 54.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.13
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 55.3
     contract_governance: 22.0
-    contract_quality: 53.7
-    developer_ergonomics: 36.3
+    contract_quality: 59.1
+    developer_ergonomics: 51.8
     discoverability: 64.3
-    operational_transparency: 47.4
-  previous_composite: 52.0
+    operational_transparency: 57.1
+  previous_composite: 54.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,10 +401,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

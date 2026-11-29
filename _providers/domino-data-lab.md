@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST Platform API exposing apps, projects, model serving, environments, workspaces, cost, users, orgs, extensions, and data sources.
@@ -191,6 +195,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/domino-data-lab-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/domino-data-lab/terms/domino-data-lab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/domino-data-lab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/domino-data-lab/privacy/domino-data-lab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/domino-data-lab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/domino-data-lab/eligibility/domino-data-lab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/domino-data-lab-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/domino-data-lab/ai-preferences/domino-data-lab-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/domino-data-lab-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/domino-data-lab/data-license/domino-data-lab-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/domino-data-lab-data-license.yml
 coverage:
   detail: The provider's documentation pages are HTML without a published OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract.
   evidence:
@@ -213,31 +242,42 @@ network: true
 overview: 'Domino Data Lab is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, MLOps, Data Science, Machine Learning, and AI Platform.
 
 
-  Domino Data Lab''s developer surface includes CLI, changelog, support, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
+  Domino Data Lab''s developer surface includes CLI, changelog, support, documentation, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
 plans:
 - name: Domino Data Lab Plans Pricing
   plan_count: 3
   slug: domino-data-lab-plans-pricing
-random_paper: 9
+random_paper: 19
 score:
   band: thin
-  composite: 32.7
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    base: 36.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.29
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 69.0
+    developer_ergonomics: 73.8
     discoverability: 63.3
-    operational_transparency: 10.5
-  previous_composite: 35.9
+    operational_transparency: 19.0
+  previous_composite: 36.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -252,9 +292,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

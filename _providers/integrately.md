@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Integrately platform connects 1500+ SaaS applications through a catalog of 20 million+ pre-built one-click automations covering common business workflows such as lead capture, CRM sync, marketing '
@@ -171,6 +175,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/integrately-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/integrately/terms/integrately-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/integrately-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/integrately/privacy/integrately-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/integrately-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/integrately/eligibility/integrately-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/integrately-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/integrately/data-license/integrately-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/integrately-data-license.yml
 created: '2026-03-27'
 description: Integrately is a one-click workflow automation platform offering 20 million+ ready-to-use automations across 1500+ applications. It positions itself as a no-code, lower-cost alternative to other iPaaS and workflow tools, using SmartConnect technology to auto-detect connections between apps and bundle expert-built automations at no extra cost.
 finops:
@@ -193,7 +217,7 @@ overview: 'Integrately is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Integrately catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Integrately''s developer surface includes documentation, pricing, engineering blog, signup flow, privacy policy, YouTube channel, getting-started guide, and 20 more developer resources.'
+  Integrately''s developer surface includes documentation, pricing, engineering blog, signup flow, privacy policy, YouTube channel, getting-started guide, and 24 more developer resources.'
 plans:
 - name: Integrately Plans Pricing
   plan_count: 5
@@ -201,7 +225,7 @@ plans:
 - name: Integrately Price Estimates
   plan_count: 0
   slug: integrately-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 10
   name: Integrately Rate Limits
@@ -220,9 +244,20 @@ rules:
   slug: integrately-rules
 score:
   band: developing
-  composite: 45.7
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 45.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.44
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -230,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 39.0
-    developer_ergonomics: 26.2
+    developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 45.7
+    operational_transparency: 35.7
+  previous_composite: 45.4
   provenance:
     conformance: first-party
   regulatory:
@@ -244,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

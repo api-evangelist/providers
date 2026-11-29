@@ -15,33 +15,37 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.4
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,41 +59,117 @@ apis:
   baseurl_source: declared
   description: Manage campaigns and drafts
   name: Mailjet Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List email campaigns
+    question: Which email campaigns have I sent?
+  - id: listCampaignDrafts
+    intent: List email campaign drafts
+    question: What campaign drafts do I have?
+  - id: createCampaignDraft
+    intent: Create an email campaign draft
+    question: How do I start a new email campaign draft?
+  - id: sendCampaignDraft
+    intent: Send an email campaign draft
+    question: How do I send a campaign draft?
+  phrasing_ops: 4
   slug: mailjet-campaigns-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Manage contact lists and recipients
   name: Mailjet Contact Lists API
+  phrasing_intents:
+  - id: listContactsLists
+    intent: List contact lists
+    question: Which contact lists do I have in Mailjet?
+  - id: createContactsList
+    intent: Create a contact list
+    question: How do I create a new contact list for my newsletter?
+  - id: getContactsList
+    intent: Get a contact list
+    question: How many subscribers are in a particular contact list?
+  - id: deleteContactsList
+    intent: Delete a contact list
+    question: How do I delete a contact list I no longer use?
+  - id: manageManyContacts
+    intent: Add or remove contacts in bulk
+    question: How do I add many contacts to a list at once?
+  phrasing_ops: 5
   slug: mailjet-contact-lists-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Manage contacts and properties
   name: Mailjet Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I see all the contacts in my Mailjet account?
+  - id: createContact
+    intent: Add a contact
+    question: How do I add a new subscriber to my contact list?
+  - id: getContact
+    intent: Get a contact
+    question: How do I look up one contact by ID?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change a contact's email or name?
+  phrasing_ops: 4
   slug: mailjet-contacts-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Retrieve real-time event data
   name: Mailjet Event API
+  phrasing_intents:
+  - id: getMessageHistory
+    intent: Get the event history of a message
+    question: What happened to a particular email I sent, like opens and clicks?
+  phrasing_ops: 1
   slug: mailjet-event-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Send transactional and marketing emails
   name: Mailjet Send API
+  phrasing_intents:
+  - id: sendEmail
+    intent: Send transactional emails
+    question: How do I send a transactional email to a customer?
+  phrasing_ops: 1
   slug: mailjet-send-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Manage verified sender addresses
   name: Mailjet Senders API
+  phrasing_intents:
+  - id: listSenders
+    intent: List sender addresses
+    question: Which sender addresses are set up on my Mailjet account?
+  - id: createSender
+    intent: Add a sender address
+    question: How do I add a new email address I can send from?
+  phrasing_ops: 2
   slug: mailjet-senders-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Retrieve aggregated sending statistics
   name: Mailjet Statistics API
+  phrasing_intents:
+  - id: getStatCounters
+    intent: Get sending statistic counters
+    question: How many emails have I sent to a particular list?
+  phrasing_ops: 1
   slug: mailjet-statistics-api
 - baseURL: https://api.mailjet.com/v3
   baseurl_source: declared
   description: Manage reusable email templates
   name: Mailjet Templates API
+  phrasing_intents:
+  - id: listTemplates
+    intent: List email templates
+    question: Which email templates are available in my account?
+  - id: createTemplate
+    intent: Create an email template
+    question: How do I save a reusable email template?
+  phrasing_ops: 2
   slug: mailjet-templates-api
 artifact_total: 25
 collections:
@@ -204,6 +284,26 @@ common:
   title: ''
   type: Blog
   url: https://www.mailjet.com/blog/feed/
+- group: commercial
+  href: https://artifacts.apis.io/mailjet/terms/mailjet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailjet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailjet/privacy/mailjet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailjet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailjet/eligibility/mailjet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailjet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailjet/data-license/mailjet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailjet-data-license.yml
 created: '2026-03-16'
 description: Mailjet is an email service provider offering a powerful REST API for sending transactional and marketing emails. It provides an easy-to-integrate API with support for PHP, Python, Ruby, Java, Node.js, C#, and Go, along with SMTP relay and real-time email tracking.
 finops:
@@ -220,13 +320,13 @@ modified: '2026-05-19'
 name: Mailjet
 nav: Providers
 network: true
-overview: 'Mailjet publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Campaigns API, Contact Lists API, Contacts API, and 5 more. Tagged areas include Email, Email Delivery, Marketing Email, SMTP, and Transactional Email.
+overview: 'Mailjet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Campaigns API, Contact Lists API, Contacts API, and 5 more. Tagged areas include Email, Email Delivery, Marketing Email, SMTP, and Transactional Email.
 
 
   The Mailjet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mailjet''s developer surface includes authentication, developer portal, signup flow, support, pricing, engineering blog, and 13 more developer resources.'
+  Mailjet''s developer surface includes authentication, developer portal, signup flow, support, pricing, engineering blog, and 17 more developer resources.'
 plans:
 - name: Mailjet Plans Pricing
   plan_count: 5
@@ -234,7 +334,7 @@ plans:
 - name: Mailjet Price Estimates
   plan_count: 0
   slug: mailjet-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 5
   name: Mailjet Rate Limits
@@ -254,23 +354,40 @@ rules:
   slug: mailjet-rules
 score:
   band: developing
-  composite: 50.1
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.06
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 27
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 13.6
-    contract_quality: 46.3
+    contract_quality: 52.4
     developer_ergonomics: 57.1
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 48.1
+    operational_transparency: 31.0
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     contracts:
@@ -283,9 +400,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

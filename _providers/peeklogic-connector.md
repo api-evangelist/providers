@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -124,6 +128,11 @@ common:
   title: ''
   type: Website
   url: https://peeklogic-connector.com/
+- group: other
+  href: https://artifacts.apis.io/peeklogic-connector/privacy/peeklogic-connector-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/peeklogic-connector-privacy-policy.yml
 coverage:
   checked: '2026-10-21'
   detail: The provider's documentation site serves only HTML pages with no machine‑readable OpenAPI, GraphQL, AsyncAPI, gRPC or WSDL specifications.
@@ -143,31 +152,42 @@ network: true
 overview: 'Peeklogic is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Integration, Salesforce, Connector, Automation, and Enterprise.
 
 
-  Peeklogic''s developer surface includes pricing, documentation, engineering blog, getting-started guide, and 14 more developer resources.'
+  Peeklogic''s developer surface includes pricing, documentation, engineering blog, getting-started guide, and 15 more developer resources.'
 plans:
-- name: Peeklogic Connector Plans Pricing
+- name: Peeklogic Plans Pricing
   plan_count: 13
   slug: peeklogic-connector-plans-pricing
-random_paper: 19
+random_paper: 13
 score:
   band: emerging
-  composite: 19.7
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 24.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.97
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 55.4
-    operational_transparency: 5.3
-  previous_composite: 25.2
+    developer_ergonomics: 23.8
+    discoverability: 66.1
+    operational_transparency: 9.5
+  previous_composite: 25.0
   provenance:
     conformance: first-party
     mcp: unknown
@@ -182,10 +202,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -193,11 +213,11 @@ score:
 screenshot: https://apis.io/screenshots/peeklogic-connector/peeklogic-connector-2026-11-03T141049.png
 security:
 - kind: domain-security
-  name: Peeklogic Connector Domain Security
+  name: Peeklogic Domain Security
   slug: peeklogic-connector-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Peeklogic Connector Vulnerability Disclosure
+  name: Peeklogic Vulnerability Disclosure
   slug: peeklogic-connector-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: peeklogic-connector

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Auto-generated REST API built on top of any SQL database schema. Provides full CRUD operations on all collections, authentication endpoints, file management, user and role management, and system confi
@@ -143,6 +147,16 @@ common:
   title: ''
   type: Sandbox
   url: https://sandbox.directus.io
+- group: commercial
+  href: https://artifacts.apis.io/directus/terms/directus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/directus-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/directus/data-license/directus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/directus-data-license.yml
 created: '2026-06-14'
 description: Open-source data platform that wraps any SQL database with a REST and GraphQL API, auto-generated from the schema, plus a no-code admin app for data management. Directus turns any new or existing SQL database (PostgreSQL, MySQL, SQLite, MS SQL, OracleDB, CockroachDB) into an instant REST and GraphQL API with a visual Data Studio for non-technical users. The platform includes policy-based access control, an automation engine (Flows), a built-in AI assistant, digital asset management, real-time WebSockets, and an MCP server for AI agent integration. Deployable as a self-hosted open-source project or as Directus Cloud.
 graphqls:
@@ -158,13 +172,24 @@ network: true
 overview: 'Directus is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include GraphQL, REST API, Headless CMS, Data Platform, and Open Source.
 
 
-  Directus'' developer surface includes documentation, engineering blog, pricing, getting-started guide, API reference, YouTube channel, sandbox, and 16 more developer resources.'
-random_paper: 3
+  Directus'' developer surface includes documentation, engineering blog, pricing, getting-started guide, API reference, YouTube channel, sandbox, and 18 more developer resources.'
+random_paper: 9
 score:
-  band: emerging
-  composite: 23.7
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 27.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.27
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -172,21 +197,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 35.1
-    developer_ergonomics: 26.2
-    discoverability: 57.1
-    operational_transparency: 18.4
-  previous_composite: 23.7
+    contract_quality: 40.2
+    developer_ergonomics: 28.6
+    discoverability: 64.3
+    operational_transparency: 19.0
+  previous_composite: 26.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

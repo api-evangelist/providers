@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 46.0
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 466
-  human_in_the_loop: 13
-  name: Indigitall Agentic Access
-  operation_count: 808
+- acting_count: 465
+  human_in_the_loop: 8
+  name: indigitall Agentic Access
+  operation_count: 805
   slug: indigitall-agentic-access
-  summary_line: 808 operations · 466 acting · 13 human-in-the-loop
+  summary_line: 805 operations · 465 acting · 8 human-in-the-loop
 api_count: 4
 apis:
 - description: ''
@@ -153,6 +157,7 @@ apis:
   slug: indigitall-chat-integration-api
 - baseURL: https://indigitall.com/en/
   baseurl_source: declared
+  conformant_ops: 0
   description: Internal endpoints for chat-service-v2
   name: indigitall Chat Internal API
   slug: indigitall-chat-internal-api
@@ -178,6 +183,7 @@ apis:
   slug: indigitall-chat-stats-api
 - baseURL: https://indigitall.com/en/
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoint to check chat-service-v2 status
   name: indigitall Chat Status API
   slug: indigitall-chat-status-api
@@ -613,6 +619,7 @@ apis:
   slug: indigitall-stats-service-report-api
 - baseURL: https://indigitall.com/en/
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints for checking service status
   name: indigitall Status API
   slug: indigitall-status-api
@@ -731,6 +738,26 @@ common:
   title: ''
   type: Website
   url: https://indigitall.com
+- group: commercial
+  href: https://artifacts.apis.io/indigitall/terms/indigitall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/indigitall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/indigitall/privacy/indigitall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/indigitall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/indigitall/eligibility/indigitall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/indigitall-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/indigitall/data-license/indigitall-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/indigitall-data-license.yml
 created: '2026-10-21'
 description: indigitall is the only AI‑powered all‑in‑one customer engagement platform that unifies outbound and inbound digital channels, enabling businesses to manage interactions across messaging, email, voice, and social media from a single interface. The solution leverages artificial intelligence to personalize communications, automate workflows, and provide analytics that help improve customer experience and drive growth. Founded with backing from venture partners, indigitall serves enterprises seeking to streamline engagement and boost conversion rates through a unified, intelligent platform.
 jsonld:
@@ -743,14 +770,14 @@ modified: '2026-10-21'
 name: indigitall
 nav: Providers
 network: true
-overview: 'indigitall publishes 116 API contracts indexed on the [APIs.io](https://apis.io/) network, including A/B Testing API, Account API, Application API, and 113 more. Tagged areas include Company, Artificial Intelligence, Customer Engagement, Platform, and Software-as-a-Service.
+overview: 'indigitall publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 116 APIs, including A/B Testing API, Account API, Application API, and 113 more. Tagged areas include Company, Artificial Intelligence, Customer Engagement, Platform, and Software-as-a-Service.
 
 
   The indigitall catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  indigitall''s developer surface includes engineering blog, getting-started guide, documentation, authentication, and 18 more developer resources.'
-random_paper: 1
+  indigitall''s developer surface includes engineering blog, getting-started guide, documentation, authentication, and 22 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -765,30 +792,47 @@ rules:
     warn: 7
   slug: indigitall-rules
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 41.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.01
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 61.8
-    developer_ergonomics: 25.6
+    contract_quality: 69.1
+    developer_ergonomics: 37.5
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 41.1
+  previous_composite: 45.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -804,9 +848,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -814,11 +858,11 @@ score:
 screenshot: https://apis.io/screenshots/indigitall/indigitall-2026-11-03T133744.png
 security:
 - kind: authentication
-  name: Indigitall Authentication
+  name: indigitall Authentication
   slug: indigitall-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Indigitall Domain Security
+  name: indigitall Domain Security
   slug: indigitall-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 5

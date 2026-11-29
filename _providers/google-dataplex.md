@@ -1,104 +1,164 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: false
+    agent_skills: derived
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
+    pagination_ratio: partial
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
-api_count: 12
+  score: 43.4
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 123
+  human_in_the_loop: 0
+  name: Google Dataplex Agentic Access
+  operation_count: 206
+  slug: google-dataplex-agentic-access
+  summary_line: 206 operations · 123 acting
+api_count: 3
 apis:
 - description: Google Dataplex REST API for managing lakes, zones, and assets.
   name: Dataplex REST API
   slug: dataplex-rest-api
-- baseURL: https://packages.cloud.google.com
+- baseURL: https://dataplex.googleapis.com
   baseurl_source: declared
-  description: The Apt API from Google Dataplex — 1 operation(s) for apt.
-  name: Google Dataplex Apt API
-  slug: google-dataplex-apt-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Auth API from Google Dataplex — 1 operation(s) for auth.
-  name: Google Dataplex Auth API
-  slug: google-dataplex-auth-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Computemetadata API from Google Dataplex — 1 operation(s) for computemetadata.
-  name: Google Dataplex Computemetadata API
-  slug: google-dataplex-computemetadata-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Dl API from Google Dataplex — 2 operation(s) for dl.
-  name: Google Dataplex Dl API
-  slug: google-dataplex-dl-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Documents Analyzeentities API from Google Dataplex — 1 operation(s) for documents analyzeentities.
-  name: Google Dataplex Documents Analyzeentities API
-  slug: google-dataplex-documents-analyzeentities-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Drive API from Google Dataplex — 1 operation(s) for drive.
-  name: Google Dataplex Drive API
-  slug: google-dataplex-drive-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Google Dataplex API API from Google Dataplex — 2 operation(s) for google dataplex api.
-  name: Google Dataplex Google Dataplex API
-  slug: google-dataplex-google-dataplex-api-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Instance API from Google Dataplex — 1 operation(s) for instance.
-  name: Google Dataplex Instance API
-  slug: google-dataplex-instance-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Language API from Google Dataplex — 1 operation(s) for language.
-  name: Google Dataplex Language API
-  slug: google-dataplex-language-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Projects API from Google Dataplex — 4 operation(s) for projects.
+  description: The Projects API from Google Dataplex — 194 operation(s) for projects.
   name: Google Dataplex Projects API
   slug: google-dataplex-projects-api
-- baseURL: https://packages.cloud.google.com
+- baseURL: https://dataplex.googleapis.com
   baseurl_source: declared
-  description: The V1Beta API from Google Dataplex — 1 operation(s) for v1beta.
-  name: Google Dataplex V1Beta API
-  slug: google-dataplex-v1beta-api
-artifact_total: 21
+  description: The Dataplex Organizations API from Google Dataplex — 12 operation(s) for dataplex organizations.
+  name: Google Dataplex Dataplex Organizations API
+  slug: google-dataplex-organizations-api
+artifact_total: 31
 common:
+- group: agent
+  href: https://artifacts.apis.io/google-dataplex/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-dataplex/conventions/google-dataplex-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-dataplex-conventions.yml
+- group: agent
+  href: https://artifacts.apis.io/google-dataplex/agentic-access/google-dataplex-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/google-dataplex-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/google-dataplex/rate-limits/google-dataplex-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/google-dataplex-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-dataplex/plans/google-dataplex-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/google-dataplex-plans-pricing.yml
+- group: build
+  href: https://artifacts.apis.io/google-dataplex/cli/google-dataplex-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-dataplex-cli.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://g.co/vrp
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com/
+- group: design
+  href: https://artifacts.apis.io/google-dataplex/lifecycle/google-dataplex-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-dataplex-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-dataplex/errors/google-dataplex-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-dataplex-problem-types.yml
+- group: agent
+  href: https://artifacts.apis.io/google-dataplex/llms/google-dataplex-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-dataplex-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-dataplex/mcp/google-dataplex-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-dataplex-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-dataplex/mcp/google-dataplex-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-dataplex-mcp.yml
+- group: build
+  href: https://artifacts.apis.io/google-dataplex/packages/google-dataplex-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-dataplex-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-dataplex/packages/google-dataplex-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-dataplex-packages.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://docs.cloud.google.cn/knowledge-catalog/docs
+- group: auth
+  href: https://artifacts.apis.io/google-dataplex/scopes/google-dataplex-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-dataplex-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-dataplex/authentication/google-dataplex-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-dataplex-authentication.yml
 - group: design
   href: https://artifacts.apis.io/google-dataplex/rules/google-dataplex-rules.yml
   title: ''
@@ -143,26 +203,10 @@ common:
   title: ''
   type: TermsOfService
   url: https://policies.google.com/terms
-- group: auth
-  title: ''
-  type: Security
-  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://play.google.com/console/about/
 - group: commercial
   title: ''
   type: PrivacyPolicy
   url: https://policies.google.com/privacy
-- group: start
-  title: ''
-  type: Login
-  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1697375348:1791925185981580
-- group: start
-  title: ''
-  type: DeveloperPortal
-  url: https://developers.googleblog.com/
 - group: auth
   href: https://artifacts.apis.io/google-dataplex/security/google-dataplex-vulnerability-disclosure.yml
   title: ''
@@ -179,27 +223,65 @@ common:
   url: https://cloud.google.com/dataplex
 - group: docs
   title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/knowledge-catalog/docs/reference
+- group: start
+  title: ''
+  type: Login
+  url: https://console.cloud.google.com/dataplex
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloud.google.com/support
+- group: company
+  title: ''
+  type: Blog
+  url: https://cloud.google.com/blog/products/data-analytics
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/googleapis
+- group: docs
+  title: ''
   type: Documentation
   url: https://docs.cloud.google.com/knowledge-catalog/docs
 - group: start
   title: ''
   type: GettingStarted
-  url: https://cloud.google.com/dataplex/docs/quickstart-guide
+  url: https://docs.cloud.google.com/knowledge-catalog/docs/introduction
 - group: commercial
   title: ''
   type: Pricing
-  url: https://cloud.google.com/dataplex/pricing
+  url: https://cloud.google.com/products/knowledge-catalog/pricing
 - group: operate
   title: ''
   type: ReleaseNotes
-  url: https://cloud.google.com/dataplex/docs/release-notes
-coverage:
-  detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
-  evidence:
-  - status: 200
-    url: https://cloud.google.com/dataplex
-  reason: no-developer-program
-  state: none
+  url: https://docs.cloud.google.com/knowledge-catalog/docs/release-notes
+- group: commercial
+  href: https://artifacts.apis.io/google-dataplex/terms/google-dataplex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-dataplex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-dataplex/privacy/google-dataplex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-dataplex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-dataplex/eligibility/google-dataplex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-dataplex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-dataplex/ai-preferences/google-dataplex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-dataplex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-dataplex/data-license/google-dataplex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-dataplex-data-license.yml
 created: '2026-10-13'
 description: Google Dataplex, now known as Google Cloud Knowledge Catalog, is a unified data governance and metadata management service that helps organizations discover, curate, and manage data assets across Google Cloud services and external sources. It provides automated metadata harvesting, semantic enrichment, data lineage, and policy enforcement, enabling AI agents and users to reliably access high‑quality, contextualized data. The platform supports integration with BigQuery, Cloud Storage, Looker, and third‑party catalogs, offering searchable, governed data products for analytics and machine learning workloads.
 image: https://www.gstatic.com/bricks/image/cloud_google_com__static_cloud_images_social_icon_google_cloud_1200_630_png.png
@@ -207,6 +289,39 @@ json_schemas:
 - name: GetComputemetadataV1InstanceServiceAccountsDefaultDefaultidR
   property_count: 3
   slug: google-dataplex-get-computemetadata-v1-instance-service-accounts-default-defaultid-r
+- name: GoogleCloudDataplexV1ChangeRequest
+  property_count: 31
+  slug: google-dataplex-google-cloud-dataplex-v1-change-request
+- name: GoogleCloudDataplexV1DataProduct
+  property_count: 13
+  slug: google-dataplex-google-cloud-dataplex-v1-data-product
+- name: GoogleCloudDataplexV1DataScanJob
+  property_count: 17
+  slug: google-dataplex-google-cloud-dataplex-v1-data-scan-job
+- name: GoogleCloudDataplexV1DataScan
+  property_count: 21
+  slug: google-dataplex-google-cloud-dataplex-v1-data-scan
+- name: GoogleCloudDataplexV1EncryptionConfig
+  property_count: 8
+  slug: google-dataplex-google-cloud-dataplex-v1-encryption-config
+- name: GoogleCloudDataplexV1Entity
+  property_count: 18
+  slug: google-dataplex-google-cloud-dataplex-v1-entity
+- name: GoogleCloudDataplexV1ListEncryptionConfigsResponse
+  property_count: 3
+  slug: google-dataplex-google-cloud-dataplex-v1-list-encryption-configs-response
+- name: GoogleIamV1Policy
+  property_count: 4
+  slug: google-dataplex-google-iam-v1-policy
+- name: GoogleIamV1SetIamPolicyRequest
+  property_count: 2
+  slug: google-dataplex-google-iam-v1-set-iam-policy-request
+- name: GoogleLongrunningListOperationsResponse
+  property_count: 3
+  slug: google-dataplex-google-longrunning-list-operations-response
+- name: GoogleLongrunningOperation
+  property_count: 5
+  slug: google-dataplex-google-longrunning-operation
 - name: PostRequest
   property_count: 4
   slug: google-dataplex-post-request
@@ -225,72 +340,112 @@ jsonld:
   property_count: 12
   slug: google-dataplex-context
 layout: provider
-modified: '2026-10-13'
+mcp_servers:
+- description: Remote MCP server at dataplex.googleapis.com requiring OAuth; 28 tools listed.
+  name: Google Dataplex (Knowledge Catalog) MCP servers
+  slug: google-dataplex-knowledge-catalog-mcp-servers
+modified: '2026-11-12'
 name: Google Dataplex
 nav: Providers
 network: true
-overview: 'Google Dataplex is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Apt API, Auth API, Computemetadata API, and 9 more. Tagged areas include Company, Data Governance, Metadata Management, Google Cloud, and AI Agents.
+overview: 'Google Dataplex is listed with 3 APIs on the [APIs.io](https://apis.io/) network, including Projects API, Dataplex Organizations API, and 1 more. Tagged areas include Company, Data Governance, Metadata Management, Google Cloud, and AI Agents.
 
 
   The Google Dataplex catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Google Dataplex''s developer surface includes sandbox, documentation, getting-started guide, pricing, release notes, and 16 more developer resources.'
-random_paper: 21
+  Google Dataplex''s developer surface includes CLI, authentication, API reference, support, engineering blog, documentation, getting-started guide, and 38 more developer resources.'
+plans:
+- name: Google Dataplex Plans Pricing
+  plan_count: 5
+  slug: google-dataplex-plans-pricing
+random_paper: 25
+rate_limits:
+- limit_count: 4
+  name: Google Dataplex Rate Limits
+  slug: google-dataplex-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 51
+  effective_rule_count: 104
   extends:
   - spectral:oas
   name: Google Dataplex API Rules
-  rule_count: 10
+  rule_count: 63
   severity_counts:
-    error: 8
+    error: 55
     hint: 0
     info: 1
-    warn: 1
+    warn: 7
   slug: google-dataplex-rules
+scopes:
+- name: Google Dataplex Scopes
+  scope_count: 4
+  slug: google-dataplex-scopes
+  summary_line: 4 scopes · authorizationCode
 score:
-  band: thin
-  composite: 31.0
+  band: strong
+  composite: 60.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.92
   coverage:
-    artifact_dirs: 13
-    catalog_earned: 60.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 54.3
+    artifact_dirs: 37
+    catalog_earned: 89.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 25.7
-    developer_ergonomics: 23.8
-    discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 36.9
+    contract_quality: 31.9
+    developer_ergonomics: 73.2
+    discoverability: 80.0
+    operational_transparency: 71.4
+  previous_composite: 60.9
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 12
+      derived: 11
       marker_coverage: 100.0
-      total: 12
-    mcp: derived
+      total: 13
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-dataplex/google-dataplex-2026-11-03T132934.png
 security:
+- kind: authentication
+  name: Google Dataplex Authentication
+  slug: google-dataplex-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Dataplex Domain Security
   slug: google-dataplex-domain-security
@@ -299,6 +454,12 @@ security:
   name: Google Dataplex Vulnerability Disclosure
   slug: google-dataplex-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 2
+skills:
+- name: manage-data-products
+  slug: google-dataplex-manage-data-products
+- name: search-catalog
+  slug: google-dataplex-search-catalog
 slug: google-dataplex
 tags:
 - Company

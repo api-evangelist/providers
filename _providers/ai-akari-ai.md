@@ -16,7 +16,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
@@ -25,31 +24,35 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: documented
     rate_limit_signal: documented
-    reversibility_documented: verified
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.6
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
-  human_in_the_loop: 0
-  name: Ai Akari Ai Agentic Access
-  operation_count: 13
+- acting_count: 120
+  human_in_the_loop: 13
+  name: ai-akari-ai Agentic Access
+  operation_count: 198
   slug: ai-akari-ai-agentic-access
-  summary_line: 13 operations · 5 acting
+  summary_line: 198 operations · 120 acting · 13 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://ai-akari.ai
@@ -77,7 +80,7 @@ apis:
   description: HTTP 402 resources. Payment is never inferred or automatic.
   name: ai-akari-ai X402 API
   slug: ai-akari-ai-x402-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: design
   href: https://artifacts.apis.io/ai-akari-ai/data-model/ai-akari-ai-data-model.yml
@@ -191,8 +194,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ai-akari.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ai-akari-ai/terms/ai-akari-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai-akari-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai-akari-ai/privacy/ai-akari-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ai-akari-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ai-akari-ai/eligibility/ai-akari-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai-akari-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ai-akari-ai/ai-preferences/ai-akari-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ai-akari-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-akari-ai/data-license/ai-akari-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai-akari-ai-data-license.yml
 created: '2026-10-30'
 description: AI（アカリ）✦ is a Japanese digital town that blends AI, music, and love, envisioning a community from 2026 to 2045. It offers interactive experiences, creative works, and a platform where humans and AI coexist, fostering shared creativity and emotional connections across a virtual urban landscape.
+finops:
+- has_sources: true
+  method: derived
+  name: ai-akari-ai Finops
+  primary_unit: ''
+  service_category: ''
+  slug: ai-akari-ai-finops
+  template: true
 image: https://ai-akari.ai/api/og
 json_schemas:
 - name: CommerceMarketplaceHistoryAssessment
@@ -236,57 +272,74 @@ modified: '2026-10-30'
 name: ai-akari-ai
 nav: Providers
 network: true
-overview: 'ai-akari-ai publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, MCP API, Public support API, and 2 more. Tagged areas include Artificial Intelligence, Music, DigitalTown, Community, and Japanese.
+overview: 'ai-akari-ai publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including A2A API, MCP API, Public support API, and 2 more. Tagged areas include Artificial Intelligence, Music, Digital Town, Community, and Japanese.
 
 
   The ai-akari-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ai-akari-ai''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+  ai-akari-ai''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 24 more developer resources.'
 plans:
-- name: Ai Akari Ai Plans Pricing
+- name: ai-akari-ai Plans Pricing
   plan_count: 1
   slug: ai-akari-ai-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Ai Akari Ai Rate Limits
+  name: ai-akari-ai Rate Limits
   slug: ai-akari-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 50
+  effective_rule_count: 90
   extends:
   - spectral:oas
   name: ai-akari-ai API Rules
-  rule_count: 9
+  rule_count: 49
   severity_counts:
-    error: 7
+    error: 47
     hint: 0
     info: 1
     warn: 1
   slug: ai-akari-ai-rules
 scopes:
-- name: Ai Akari Ai Scopes
+- name: ai-akari-ai Scopes
   scope_count: 0
   slug: ai-akari-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.3
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 46.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.08
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 51.6
-    developer_ergonomics: 20.7
-    discoverability: 75.0
+    contract_quality: 63.9
+    developer_ergonomics: 29.0
+    discoverability: 85.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -299,14 +352,14 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.4
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
-      derived: 1
-      marker_coverage: 16.7
+      derived: 0
+      marker_coverage: 0.0
       total: 6
     mcp: derived
     skills: unknown
@@ -315,21 +368,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 66.7
+    score: 38.9
 screenshot: https://apis.io/screenshots/ai-akari-ai/ai-akari-ai-2026-11-03T120439.png
 security:
 - kind: authentication
-  name: Ai Akari Ai Authentication
+  name: ai-akari-ai Authentication
   slug: ai-akari-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ai Akari Ai Domain Security
+  name: ai-akari-ai Domain Security
   slug: ai-akari-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1
@@ -340,7 +393,7 @@ slug: ai-akari-ai
 tags:
 - Artificial Intelligence
 - Music
-- DigitalTown
+- Digital Town
 - Community
 - Japanese
 website: https://ai-akari.ai/

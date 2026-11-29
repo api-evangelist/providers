@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.2
-  scored_at: '2026-11-06'
+  score: 56.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
@@ -53,76 +57,268 @@ apis:
   baseurl_source: declared
   description: Perform 3D Secure authentications against payment methods
   name: Moneris 3D Secure API
+  phrasing_intents:
+  - id: createAuthentication
+    intent: Start a 3D Secure authentication
+    question: How do I start 3D Secure authentication for a cardholder?
+  - id: getAuthentication
+    intent: Get a 3D Secure authentication result
+    question: Has the 3D Secure authentication completed?
+  - id: authenticationValueLookup
+    intent: Submit a 3D Secure challenge response
+    question: How do I submit the cardholder's challenge response?
+  - id: cardLookup
+    intent: Look up a card for 3D Secure
+    question: Can I check whether a card supports 3D Secure before charging it?
+  phrasing_ops: 4
   slug: moneris-3d-secure-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage customers
   name: Moneris Customers API
+  phrasing_intents:
+  - id: createCustomers
+    intent: Create a customer
+    question: How do I add a new customer to my store?
+  - id: getCustomers
+    intent: List customers
+    question: Which customers have I stored in Moneris?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from my store?
+  - id: getCustomer
+    intent: Retrieve a customer
+    question: What address and phone number are on file for a customer?
+  - id: updateCustomer
+    intent: Update a customer's details
+    question: How do I change a customer's address or phone number?
+  phrasing_ops: 5
   slug: moneris-customers-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage Disputes
   name: Moneris Disputes API
+  phrasing_intents:
+  - id: getDisputeByCaseIdAndRecordNumber
+    intent: Get a chargeback dispute
+    question: Can I see the details of a specific chargeback case?
+  - id: acceptDispute
+    intent: Accept a chargeback dispute
+    question: How do I concede a chargeback I no longer want to fight?
+  - id: uploadDisputeImage
+    intent: Upload documents for a dispute
+    question: How do I upload evidence documents for a chargeback?
+  - id: getDisputeUploadStatus
+    intent: Check a dispute document upload
+    question: Has my evidence document upload finished?
+  phrasing_ops: 4
   slug: moneris-disputes-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage Installments
   name: Moneris Installments API
+  phrasing_intents:
+  - id: installmentLookup
+    intent: Look up installment plans for a cardholder
+    question: Which installment plans is a cardholder eligible for?
+  phrasing_ops: 1
   slug: moneris-installments-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage Kount risk assessment inquiries
   name: Moneris Kount API
+  phrasing_intents:
+  - id: createKountInquiry
+    intent: Submit a Kount risk inquiry
+    question: How do I send a new Kount risk inquiry for a suspicious order?
+  - id: getKountInquiries
+    intent: List Kount risk inquiries
+    question: Which Kount inquiries has my store received?
+  - id: getKountInquiryById
+    intent: Get one Kount inquiry
+    question: What did Kount score a specific inquiry?
+  - id: kountInquiryAssert
+    intent: Assert a Kount inquiry result
+    question: How do I tell Kount that a flagged inquiry was actually legitimate?
+  phrasing_ops: 4
   slug: moneris-kount-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Manage Merchants onboarding
   name: Moneris Merchant Onboarding API
+  phrasing_intents:
+  - id: createMerchant
+    intent: Onboard a new merchant
+    question: How do I onboard a new merchant into Moneris?
+  - id: getMerchantDetailsByMerchantId
+    intent: Get a merchant's onboarding details
+    question: What details are on file for a merchant I onboarded?
+  - id: updateMerchant
+    intent: Update a merchant's onboarding details
+    question: Can I change the banking details on a merchant I already onboarded?
+  - id: listMerchantSupplies
+    intent: List supplies a merchant has ordered
+    question: Which supplies has a merchant ordered?
+  phrasing_ops: 4
   slug: moneris-merchant-onboarding-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Retrieve Multi-Currency Pricing Rate Lookups
   name: Moneris Multi-Currency Pricing Rate Lookup API
+  phrasing_intents:
+  - id: mcpRate
+    intent: Look up a foreign exchange rate for pricing
+    question: How do I lock in an exchange rate for a multi-currency pricing transaction?
+  - id: getMultiCurrencyPricingRateById
+    intent: Retrieve a multi-currency pricing rate
+    question: Can I fetch the results of a pricing rate lookup by its ID?
+  phrasing_ops: 2
   slug: moneris-multi-currency-pricing-rate-lookup-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Create and Manage payment methods
   name: Moneris Payment Methods API
+  phrasing_intents:
+  - id: createPaymentMethod
+    intent: Create a payment method
+    question: How do I store a customer's card to charge later?
+  - id: getPaymentMethods
+    intent: List saved payment methods
+    question: Which cards and payment methods are saved for my customers?
+  - id: deletePaymentMethod
+    intent: Delete a saved payment method
+    question: How do I remove a card from a customer's saved methods?
+  - id: getPaymentMethod
+    intent: Retrieve a saved payment method
+    question: What details are stored on one saved payment method?
+  - id: updatePaymentMethod
+    intent: Update a saved payment method
+    question: Can I change the details of a payment method that has already been used in a transaction?
+  phrasing_ops: 5
   slug: moneris-payment-methods-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage payments
   name: Moneris Payments API
+  phrasing_intents:
+  - id: createPayments
+    intent: Charge a customer
+    question: How do I charge a customer's card?
+  - id: getPayments
+    intent: List payments
+    question: Which payments have I processed this month?
+  - id: getPayment
+    intent: Retrieve a payment
+    question: What is the status of a specific payment?
+  - id: cancelPayment
+    intent: Cancel a payment
+    question: How do I cancel a payment that hasn't been captured yet?
+  - id: completePayment
+    intent: Capture a pre-authorized payment
+    question: How do I capture the amount held in a pre-authorized payment?
+  - id: incrementPayment
+    intent: Increase a pre-authorized amount
+    question: How do I raise the amount held in a pre-authorized payment?
+  phrasing_ops: 6
   slug: moneris-payments-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Product recommendations
   name: Moneris Products API
+  phrasing_intents:
+  - id: getRecommenderProducts
+    intent: Get product recommendations for a merchant
+    question: Which payment products are recommended for my business?
+  phrasing_ops: 1
   slug: moneris-products-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage payment refunds
   name: Moneris Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a payment
+    question: Can I refund a card payment by its payment ID?
+  - id: getRefunds
+    intent: List refunds
+    question: Which refunds have I issued?
+  - id: getRefundById
+    intent: Get a refund
+    question: What happened to a specific refund?
+  phrasing_ops: 3
   slug: moneris-refunds-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage Subscriptions
   name: Moneris Subscriptions API
+  phrasing_intents:
+  - id: createSubscriptions
+    intent: Create a subscription
+    question: How do I set up a recurring subscription for a customer?
+  - id: getSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions are set up for my store?
+  - id: getSubscription
+    intent: Retrieve a subscription
+    question: What are the details of a specific subscription?
+  - id: updateSubscription
+    intent: Update a subscription
+    question: How do I change the amount of an existing subscription?
+  - id: cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a customer's subscription?
+  - id: extendSubscription
+    intent: Extend a subscription
+    question: How do I add more payments to a subscription?
+  - id: pauseSubscription
+    intent: Pause a subscription
+    question: How do I temporarily stop billing a subscription?
+  - id: resumeSubscription
+    intent: Resume a subscription
+    question: How do I start billing a paused subscription again?
+  phrasing_ops: 8
   slug: moneris-subscriptions-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: The Surcharge Lookup API from Moneris — 1 operation(s) for surcharge lookup.
   name: Moneris Surcharge Lookup API
+  phrasing_intents:
+  - id: surchargeLookUp
+    intent: Check if a card is eligible for a surcharge
+    question: Can I check whether a card is eligible for a surcharge before charging it?
+  phrasing_ops: 1
   slug: moneris-surcharge-lookup-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Manage Moneris Terminal & Service Orders
   name: Moneris Terminal & Service Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Submit a terminal order for a merchant
+    question: How do I order a terminal for a merchant?
+  - id: getOrderDetailsByOrderId
+    intent: Get a terminal order's details
+    question: What are the details of a terminal order?
+  - id: updateOrder
+    intent: Update a terminal order
+    question: Can I change a terminal order after it's submitted?
+  phrasing_ops: 3
   slug: moneris-terminal-service-orders-api
 - baseURL: https://api.moneris.io
   baseurl_source: declared
   description: Perform and Manage card validations
   name: Moneris Validations API
+  phrasing_intents:
+  - id: createValidation
+    intent: Validate a card
+    question: How do I check whether a card number is valid before charging it?
+  - id: getValidations
+    intent: List card validations
+    question: Which card validations have been run against a card?
+  - id: getValidation
+    intent: Retrieve a card validation
+    question: What was the result of a specific card validation?
+  phrasing_ops: 3
   slug: moneris-validations-api
 artifact_total: 29
 asyncapis:
@@ -298,6 +494,21 @@ common:
   title: ''
   type: Support
   url: https://www.moneris.com/en/support/contact
+- group: commercial
+  href: https://artifacts.apis.io/moneris/terms/moneris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/moneris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/moneris/privacy/moneris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/moneris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/moneris/compliance/moneris-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/moneris-compliance.yml
 created: '2026-07-23'
 description: 'Moneris (Moneris Solutions Corporation) is Canada''s largest payment processor and merchant-acquiring company, founded in December 2000 as a joint venture equally owned by Royal Bank of Canada (RBC) and Bank of Montreal (BMO). It is a payment-technology and card-acquiring company rather than a deposit-taking Schedule I bank, sitting in the payments-infrastructure layer of Canadian financial services: it serves roughly 325,000 points of commerce, processes close to five billion transactions a year, and handles on the order of one in three Canadian card transactions. In 2025-2026 RBC and BMO explored a sale of the venture, with Francisco Partners (owner of Verifone) reported as the lead buyer. Unlike its bank owners, Moneris is not subject to Canada''s coming Consumer-Driven Banking framework; its "open" surface is a commercial, self-serve first-party developer program. Moneris runs a real, public developer portal at developer.moneris.com documenting the Moneris Unified API (REST,
   OpenAPI 3.0.3, hosts api.moneris.io production / api.sb.moneris.io sandbox) covering payments, tokenized payment methods, refunds, recurring billing/subscriptions, 3-D Secure, Kount fraud/risk, disputes, multi-currency pricing, and third-party merchant onboarding, secured with OAuth 2.0 client credentials and API keys, with a published Postman workspace.'
@@ -319,13 +530,13 @@ modified: '2026-07-23'
 name: Moneris
 nav: Providers
 network: true
-overview: 'Moneris publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including 3D Secure API, Customers API, Disputes API, and 12 more. Tagged areas include Financial Services, Payments, Payment Processing, Card Payments, and Merchant Services.
+overview: 'Moneris publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including 3D Secure API, Customers API, Disputes API, and 12 more. Tagged areas include Financial Services, Payments, Payment Processing, Card Payments, and Merchant Services.
 
 
   The Moneris catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Moneris'' developer surface includes authentication, sandbox, getting-started guide, changelog, signup flow, documentation, engineering blog, and 29 more developer resources.'
+  Moneris'' developer surface includes authentication, sandbox, getting-started guide, changelog, signup flow, documentation, engineering blog, and 32 more developer resources.'
 plans:
 - name: Moneris Plans Pricing
   plan_count: 3
@@ -333,7 +544,7 @@ plans:
 - name: Moneris Price Estimates
   plan_count: 0
   slug: moneris-price-estimates
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -354,22 +565,39 @@ scopes:
   summary_line: 14 scopes · clientCredentials
 score:
   band: strong
-  composite: 65.7
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.51
+      facet: regulatory
+      mean: 19.5
+      score: 42.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.4
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 61.0
+    contract_quality: 62.5
     developer_ergonomics: 68.5
     discoverability: 75.0
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -377,7 +605,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 51.3
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -393,10 +621,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 48.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 42.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

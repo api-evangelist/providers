@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The university's own Shibboleth/SAML identity provider, published through RedIRIS's SIR2 national identity federation and interfederated into eduGAIN. This is the institution's strongest institution-o
@@ -153,13 +157,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-navarra/privacy/university-of-navarra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-navarra-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-navarra/ai-preferences/university-of-navarra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-navarra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-navarra/data-license/university-of-navarra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-navarra-data-license.yml
 created: '2026-06-03'
 description: 'The University of Navarra (Universidad de Navarra) is a private research university founded in 1952, headquartered in Pamplona, Spain, with campuses in San Sebastian, Madrid and Barcelona. Its programmable footprint is small, and most of it is bought rather than built: the library discovery layer is an Ex Libris Primo VE tenancy, the DADUN institutional repository runs on a hosted DSpace whose host CNAMEs to a third-party platform, the research portal is a Dialnet CRIS tenancy operated by Fundacion Dialnet, and the library guides are Springshare LibGuides. Three surfaces are genuinely the institution''s own. The Servicio de Publicaciones operates a self-hosted Open Journal Systems instance at revistas.unav.edu with a live, unauthenticated OAI-PMH 2.0 harvesting interface across 100 sets — the only institution-operated machine-readable API confirmed here. The university runs its own SAML Identity Provider, published through the RedIRIS SIR2 federation and interfederated into
   eduGAIN since 2018 with REFEDS Sirtfi declared. And it is a Crossref member with its own DOI prefix, 10.15581, covering more than 33,000 registered DOIs. There is no central developer portal, no open-data platform, no documented registrar, timetable or campus API, and no verifiable institutional GitHub organization.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Navarra Finops
+  name: University of Navarra Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-navarra-finops
@@ -181,15 +200,15 @@ overview: 'University of Navarra publishes 1 API contract indexed on the [APIs.i
   The University of Navarra catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Navarra''s developer surface includes documentation, authentication, code examples, and 16 more developer resources.'
+  University of Navarra''s developer surface includes documentation, authentication, code examples, and 19 more developer resources.'
 plans:
-- name: University Of Navarra Plans Pricing
+- name: University of Navarra Plans Pricing
   plan_count: 2
   slug: university-of-navarra-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: University Of Navarra Rate Limits
+  name: University of Navarra Rate Limits
   slug: university-of-navarra-rate-limits
 rules:
 - authorship: generated
@@ -206,9 +225,20 @@ rules:
   slug: university-of-navarra-rules
 score:
   band: emerging
-  composite: 18.7
+  composite: 19.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 20.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.77
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 48.5
     catalog_earned_first_party: 0.0
     catalog_gap: 66.5
@@ -216,12 +246,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 22.5
+    contract_quality: 24.4
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -230,7 +260,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 18.7
+  previous_composite: 19.8
   provenance:
     conformance: first-party
     contracts:
@@ -243,9 +273,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-navarra/university-of-navarra-2026-06-20T200213.png
 security:
 - kind: authentication
-  name: University Of Navarra Authentication
+  name: University of Navarra Authentication
   slug: university-of-navarra-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Navarra Domain Security
+  name: University of Navarra Domain Security
   slug: university-of-navarra-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: university-of-navarra

@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.7
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.supermemory.ai
@@ -47,7 +51,7 @@ apis:
   description: Memory API for the AI era, providing ingest, recall, and management of content.
   name: Supermemory API
   slug: supermemory-api
-artifact_total: 7
+artifact_total: 8
 common:
 - group: build
   href: https://artifacts.apis.io/supermemory/integrations/supermemory-integration-edges.yml
@@ -207,8 +211,36 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://console.supermemory.ai
+- group: commercial
+  href: https://artifacts.apis.io/supermemory/terms/supermemory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/supermemory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/supermemory/privacy/supermemory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/supermemory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/supermemory/eligibility/supermemory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/supermemory-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/supermemory/data-license/supermemory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/supermemory-data-license.yml
 created: '2026-10-18'
 description: Supermemory provides a memory and continual learning engine for AI agents, enabling them to store, retrieve, and update knowledge across interactions. Available via API, plugins, and a Managed Control Plane (MCP), it supports integration with models like ChatGPT, Claude, and others. The platform offers tools for graph‑based memory, self‑hosting, and seamless scaling, targeting developers building intelligent agents and applications.
+finops:
+- has_sources: true
+  method: derived
+  name: Supermemory Finops
+  primary_unit: seat
+  service_category: ''
+  slug: supermemory-finops
+  template: false
 image: https://supermemory.ai/og-image.png
 jsonld:
 - class_count: 2
@@ -230,31 +262,42 @@ overview: 'Supermemory is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Supermemory catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Supermemory''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, engineering blog, and 27 more developer resources.'
+  Supermemory''s developer surface includes CLI, changelog, authentication, getting-started guide, API reference, documentation, engineering blog, and 31 more developer resources.'
 plans:
 - name: Supermemory Plans Pricing
   plan_count: 4
   slug: supermemory-plans-pricing
-random_paper: 0
+random_paper: 2
 score:
-  band: developing
-  composite: 44.6
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 56.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.24
   coverage:
-    artifact_dirs: 25
-    catalog_earned: 55.3
+    artifact_dirs: 35
+    catalog_earned: 58.3
     catalog_earned_first_party: 12.0
-    catalog_gap: 59.8
+    catalog_gap: 56.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.2
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 38.0
-    developer_ergonomics: 46.4
-    discoverability: 75.0
-    operational_transparency: 36.8
-  previous_composite: 54.8
+    contract_quality: 45.0
+    developer_ergonomics: 66.7
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 57.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -269,10 +312,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CKAN API for Rome Open Data, ~365 datasets.
@@ -82,7 +86,7 @@ description: Rome Open Data is a municipal government open-data portal for Italy
 finops:
 - has_sources: false
   method: generated
-  name: Dati Comune Roma It Finops
+  name: Rome Open Data Finops
   primary_unit: ''
   service_category: ''
   slug: dati-comune-roma-it-finops
@@ -98,17 +102,28 @@ overview: 'Rome Open Data is listed with 1 API on the [APIs.io](https://apis.io/
 
   Rome Open Data''s developer surface includes documentation and 6 more developer resources.'
 plans:
-- name: Dati Comune Roma It Plans Pricing
+- name: Rome Open Data Plans Pricing
   plan_count: 0
   slug: dati-comune-roma-it-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Dati Comune Roma It Rate Limits
+  name: Rome Open Data Rate Limits
   slug: dati-comune-roma-it-rate-limits
 score:
   band: minimal
-  composite: 6.5
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 7.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.62
   coverage:
     artifact_dirs: 7
     catalog_earned: 32.0
@@ -132,15 +147,16 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 6.5
+  previous_composite: 5.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -149,7 +165,7 @@ score:
 screenshot: https://apis.io/screenshots/dati-comune-roma-it/dati-comune-roma-it-2026-06-20T175657.png
 security:
 - kind: domain-security
-  name: Dati Comune Roma It Domain Security
+  name: Rome Open Data Domain Security
   slug: dati-comune-roma-it-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: dati-comune-roma-it

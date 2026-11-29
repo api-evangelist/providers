@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 99
+- acting_count: 98
   human_in_the_loop: 1
-  name: Apipass Agentic Access
+  name: APIPASS API Marketplace Agentic Access
   operation_count: 176
   slug: apipass-agentic-access
-  summary_line: 176 operations · 99 acting · 1 human-in-the-loop
+  summary_line: 176 operations · 98 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.apipass.dev
@@ -163,7 +167,7 @@ apis:
   description: The Chat Completions API from APIPASS API Marketplace — 1 operation(s) for chat completions.
   name: APIPASS API Marketplace Chat Completions API
   slug: apipass-chat-completions-api
-artifact_total: 43
+artifact_total: 70
 common:
 - group: commercial
   href: https://artifacts.apis.io/apipass/plans/apipass-plans-pricing.yml
@@ -276,18 +280,57 @@ common:
   title: ''
   type: Support
   url: https://apipass.dev/app/api-logs
+- group: commercial
+  href: https://artifacts.apis.io/apipass/terms/apipass-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apipass-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apipass/privacy/apipass-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apipass-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apipass/compliance/apipass-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apipass-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/apipass/eligibility/apipass-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apipass-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apipass/ai-preferences/apipass-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apipass-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apipass/data-license/apipass-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apipass-data-license.yml
 created: '2026-10-15'
 description: APIPASS API Marketplace provides a platform that aggregates and resells access to various AI models at significantly reduced prices, offering developers a single integration point to leverage multiple large language and multimodal models. It features a unified API, transparent pricing, and tools for managing API keys, usage, and billing, targeting startups and enterprises seeking cost‑effective AI capabilities.
 finops:
 - has_sources: true
   method: derived
-  name: Apipass Finops
+  name: APIPASS API Marketplace Finops
   primary_unit: credits
   service_category: ''
   slug: apipass-finops
   template: false
 image: https://apipass.dev/social-preview.png
 json_schemas:
+- name: ActivationRequest
+  property_count: 2
+  slug: apipass-activation-request
+- name: AddCreditsRequest
+  property_count: 4
+  slug: apipass-add-credits-request
+- name: ApiKeyResponse
+  property_count: 13
+  slug: apipass-api-key-response
 - name: CalculateCreditsResponse
   property_count: 8
   slug: apipass-calculate-credits-response
@@ -297,15 +340,87 @@ json_schemas:
 - name: ClaudeMessagesRequest
   property_count: 15
   slug: apipass-claude-messages-request
+- name: CreateApiKeyRequest
+  property_count: 7
+  slug: apipass-create-api-key-request
+- name: CreateTaskRequest
+  property_count: 5
+  slug: apipass-create-task-request
+- name: CreateTaskResponse
+  property_count: 3
+  slug: apipass-create-task-response
+- name: CustomEnterprisePriceCreate
+  property_count: 10
+  slug: apipass-custom-enterprise-price-create
+- name: CustomEnterprisePriceUpdate
+  property_count: 9
+  slug: apipass-custom-enterprise-price-update
+- name: EnterpriseUserCreate
+  property_count: 6
+  slug: apipass-enterprise-user-create
+- name: EnterpriseUserUpdate
+  property_count: 5
+  slug: apipass-enterprise-user-update
+- name: ExchangeCodeRequest
+  property_count: 4
+  slug: apipass-exchange-code-request
+- name: ExchangeCodeResponse
+  property_count: 3
+  slug: apipass-exchange-code-response
+- name: GenerateOAuthUrlRequest
+  property_count: 1
+  slug: apipass-generate-oauth-url-request
+- name: GenerateOAuthUrlResponse
+  property_count: 2
+  slug: apipass-generate-oauth-url-response
+- name: GiftCreditsRequest
+  property_count: 3
+  slug: apipass-gift-credits-request
+- name: KeysNeedRefreshResponse
+  property_count: 4
+  slug: apipass-keys-need-refresh-response
+- name: ModelRequestCreate
+  property_count: 3
+  slug: apipass-model-request-create
 - name: ModelTypeDetail
   property_count: 19
   slug: apipass-model-type-detail
 - name: ModelTypeUpdate
   property_count: 16
   slug: apipass-model-type-update
+- name: ObfuscationRequest
+  property_count: 2
+  slug: apipass-obfuscation-request
 - name: PerplexitySearchRequest
   property_count: 9
   slug: apipass-perplexity-search-request
+- name: RecomputeRequest
+  property_count: 1
+  slug: apipass-recompute-request
+- name: RetryCallbackRequest
+  property_count: 1
+  slug: apipass-retry-callback-request
+- name: ReviewRequest
+  property_count: 2
+  slug: apipass-review-request
+- name: TaskRecordResponse
+  property_count: 3
+  slug: apipass-task-record-response
+- name: UnbanRequest
+  property_count: 3
+  slug: apipass-unban-request
+- name: UpdateApiKeyRequest
+  property_count: 7
+  slug: apipass-update-api-key-request
+- name: UpdateTokenRequest
+  property_count: 5
+  slug: apipass-update-token-request
+- name: UpdateTokenResponse
+  property_count: 3
+  slug: apipass-update-token-response
+- name: UserCodexAccountListResponse
+  property_count: 2
+  slug: apipass-user-codex-account-list-response
 jsonld:
 - class_count: 97
   name: Apipass Context
@@ -316,21 +431,21 @@ modified: '2026-10-15'
 name: APIPASS API Marketplace
 nav: Providers
 network: true
-overview: 'APIPASS API Marketplace publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Enterprise API, Admin - Risk API, and 20 more. Tagged areas include Company, Artificial Intelligence, Marketplace, and Pricing.
+overview: 'APIPASS API Marketplace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Admin API, Admin Enterprise API, Admin - Risk API, and 20 more. Tagged areas include Company, Artificial Intelligence, Marketplace, and Pricing.
 
 
   The APIPASS API Marketplace catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIPASS API Marketplace''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 19 more developer resources.'
+  APIPASS API Marketplace''s developer surface includes authentication, documentation, getting-started guide, pricing, support, and 25 more developer resources.'
 plans:
-- name: Apipass Plans Pricing
+- name: APIPASS API Marketplace Plans Pricing
   plan_count: 2
   slug: apipass-plans-pricing
-- name: Apipass Price Estimates
+- name: APIPASS API Marketplace Price Estimates
   plan_count: 0
   slug: apipass-price-estimates
-random_paper: 9
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -346,23 +461,40 @@ rules:
   slug: apipass-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.48
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 68.8
     catalog_earned_first_party: 8.0
     catalog_gap: 46.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 56.6
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 59.3
-    developer_ergonomics: 26.8
-    discoverability: 58.0
+    contract_quality: 61.1
+    developer_ergonomics: 39.9
+    discoverability: 58.9
     operational_transparency: 0.0
-  previous_composite: 52.7
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,25 +510,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 50.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/apipass/apipass-2026-11-03T120958.png
 security:
 - kind: authentication
-  name: Apipass Authentication
+  name: APIPASS API Marketplace Authentication
   slug: apipass-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Apipass Domain Security
+  name: APIPASS API Marketplace Domain Security
   slug: apipass-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Apipass Trust Center
+  name: APIPASS API Marketplace Trust Center
   slug: apipass-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 5

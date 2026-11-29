@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.2
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The other direction of the CI HUB platform. A DAM, MAM, PIM, CMS, stock or cloud-storage vendor writes an integration that translates its own proprietary API into CI HUB's handler format using defineI
@@ -58,6 +62,7 @@ apis:
   slug: ci-hub-assets-api
 - baseURL: https://live.ci-hub.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Auth API from CI HUB — 6 operation(s) for auth.
   name: CI HUB Auth API
   slug: ci-hub-auth-api
@@ -193,13 +198,28 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ci-hub/terms/ci-hub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ci-hub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ci-hub/privacy/ci-hub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ci-hub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ci-hub/eligibility/ci-hub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ci-hub-eligibility.yml
 created: '2026-08-12'
 description: 'CI HUB (CI HUB GmbH, Berlin) builds the connector layer between digital asset repositories and the applications creative and marketing teams actually work in. Its Connector plugs Adobe Creative Cloud, Microsoft 365, Google Workspace, Figma, Sketch, Canva, WordPress, SharePoint, Salesforce and Asana into more than 60 DAM, MAM, PIM, CMS, stock and cloud-storage systems through one uniform panel, so an asset is placed, relinked and version-checked without leaving the design or document. For developers CI HUB publishes two SDKs at developer.ci-hub.com. The Access SDK is an HTTP API under /api/v1 that lets a partner platform embed that same connectivity: a partner backend signs an RS256 JWT, exchanges it for a CI HUB session, connects an end user to a DAM provider, then browses, searches and reads assets over one contract regardless of which DAM is behind it. The Integration SDK runs the other direction, letting a DAM, PIM or storage vendor translate its own API into CI HUB''s handler
   format and appear in every CI HUB connector. CI HUB also operates a hosted MCP server (mcp.ci-hub.com, marketed as the Bright AI Connector) that exposes governed, permission-mapped DAM search and asset operations to ChatGPT, Claude, Gemini, Microsoft Copilot and any other MCP-compatible client.'
 finops:
 - has_sources: true
   method: derived
-  name: Ci Hub Finops
+  name: CI HUB Finops
   primary_unit: license (one person, up to 3 computers)
   service_category: ''
   slug: ci-hub-finops
@@ -214,24 +234,24 @@ modified: '2026-10-06'
 name: CI HUB
 nav: Providers
 network: true
-overview: 'CI HUB publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Auth API, System API, and 2 more. Tagged areas include Company, Digital Asset Management, Content Management, Product Information Management, and Integration.
+overview: 'CI HUB publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Assets API, Auth API, System API, and 2 more. Tagged areas include Company, Digital Asset Management, Content Management, Product Information Management, and Integration.
 
 
   The CI HUB catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CI HUB''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 20 more developer resources.'
+  CI HUB''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
 plans:
-- name: Ci Hub Plans Pricing
+- name: CI HUB Plans Pricing
   plan_count: 11
   slug: ci-hub-plans-pricing
-- name: Ci Hub Price Estimates
+- name: CI HUB Price Estimates
   plan_count: 0
   slug: ci-hub-price-estimates
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 2
-  name: Ci Hub Rate Limits
+  name: CI HUB Rate Limits
   slug: ci-hub-rate-limits
 rules:
 - authorship: generated
@@ -247,28 +267,45 @@ rules:
     warn: 1
   slug: ci-hub-rules
 scopes:
-- name: Ci Hub Scopes
+- name: CI HUB Scopes
   scope_count: 1
   slug: ci-hub-scopes
   summary_line: 1 scope
 score:
   band: strong
-  composite: 66.2
+  composite: 66.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.38
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 31.8
-    contract_quality: 58.6
+    contract_quality: 68.0
     developer_ergonomics: 80.4
     discoverability: 75.0
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -277,7 +314,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 64.7
+  previous_composite: 66.4
   provenance:
     conformance: first-party
     contracts:
@@ -292,9 +329,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,11 +339,11 @@ score:
 screenshot: https://apis.io/screenshots/ci-hub/ci-hub-2026-08-17T080817.png
 security:
 - kind: authentication
-  name: Ci Hub Authentication
+  name: CI HUB Authentication
   slug: ci-hub-authentication
   summary_line: http/apiKey/oauth2 · 0 schemes
 - kind: domain-security
-  name: Ci Hub Domain Security
+  name: CI HUB Domain Security
   slug: ci-hub-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

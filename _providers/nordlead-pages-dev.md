@@ -1,0 +1,149 @@
+---
+access_model:
+  confidence: low
+  label: Requires approval
+  onboarding: approval
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 1
+common:
+- group: other
+  href: https://artifacts.apis.io/nordlead-pages-dev/hosts/nordlead-pages-dev-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nordlead-pages-dev-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nordlead-pages-dev/vendors/nordlead-pages-dev-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nordlead-pages-dev-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/nordlead-pages-dev/security/nordlead-pages-dev-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nordlead-pages-dev-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nordlead.pages.dev
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://nordlead.pages.dev/pricing/
+- group: company
+  title: ''
+  type: Blog
+  url: https://nordlead.pages.dev/blog/
+- group: company
+  title: ''
+  type: About
+  url: https://nordlead.pages.dev/about/
+created: '2026-11-21'
+description: Nordlead provides B2B lead lists with financial data for companies across the Nordics, France, and the UK. Users can download ready‑made Excel or CSV files, or query the data via an API that returns revenue, profit, and other key metrics. The service offers pay‑per‑result pricing with free sample rows, and includes additional signals such as tender leads and hiring activity. It targets accountants, agencies, and sales teams needing up‑to‑date company information for market analysis and outreach.
+layout: provider
+modified: '2026-11-21'
+name: Nordlead
+nav: Providers
+network: true
+overview: 'Nordlead is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include B2B, Lead Lists, Financial Data, and Europe.
+
+
+  Nordlead''s developer surface includes pricing, engineering blog, and 5 more developer resources.'
+random_paper: 10
+score:
+  band: minimal
+  composite: 3.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.49
+  coverage:
+    artifact_dirs: 6
+    catalog_earned: 20.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 95.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 8.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 35.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Nordlead Domain Security
+  slug: nordlead-pages-dev-domain-security
+  summary_line: TLSv1.3
+slug: nordlead-pages-dev
+tags:
+- B2B
+- Lead Lists
+- Financial Data
+- Europe
+website: https://nordlead.pages.dev
+---

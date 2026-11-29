@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted mechanistic-interpretability API. OpenAI-compatible chat-completions sampling plus feature discovery (semantic/contrastive search, AutoSteer), feature inspection/context, and model-variant crea
@@ -157,6 +161,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/goodfire-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/goodfire/terms/goodfire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goodfire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goodfire/privacy/goodfire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/goodfire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/goodfire/compliance/goodfire-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/goodfire-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/goodfire/eligibility/goodfire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goodfire-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goodfire/ai-preferences/goodfire-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goodfire-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/goodfire/data-license/goodfire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goodfire-data-license.yml
 created: '2026-07-17'
 description: Goodfire is an AI interpretability research lab building tools to understand, debug, and intentionally design neural networks by surfacing the internal features (via sparse autoencoders) that drive model behavior. Its Ember API/SDK was the first hosted mechanistic-interpretability API, offering an OpenAI-compatible inference endpoint plus feature discovery, inspection, and steering over open models such as Llama 3.3 70B and Llama 3.1 8B. The company is now consolidating this interpretability work into its Silico platform, which spans large language models, life sciences, and robotics/vision. Backed by Lightspeed, Menlo Ventures, and Wing Venture Capital.
 finops:
@@ -176,7 +210,7 @@ network: true
 overview: 'Goodfire is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Machine Learning, Interpretability, and LLM.
 
 
-  Goodfire''s developer surface includes pricing, documentation, getting-started guide, signup flow, engineering blog, support, authentication, and 18 more developer resources.'
+  Goodfire''s developer surface includes pricing, documentation, getting-started guide, signup flow, engineering blog, support, authentication, and 24 more developer resources.'
 plans:
 - name: Goodfire Plans Pricing
   plan_count: 2
@@ -184,26 +218,37 @@ plans:
 - name: Goodfire Price Estimates
   plan_count: 0
   slug: goodfire-price-estimates
-random_paper: 7
+random_paper: 15
 score:
   band: developing
-  composite: 39.8
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 39.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.71
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 24
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 85.1
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 40.8
+    operational_transparency: 26.2
+  previous_composite: 40.7
   provenance:
     conformance: derived
   regulatory:
@@ -211,9 +256,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

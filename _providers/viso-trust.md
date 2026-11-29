@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.visotrust.com/api/v1
@@ -273,6 +277,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/viso-trust-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/viso-trust/terms/viso-trust-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viso-trust-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viso-trust/privacy/viso-trust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viso-trust-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viso-trust/compliance/viso-trust-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/viso-trust-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/viso-trust/eligibility/viso-trust-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viso-trust-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/viso-trust/data-license/viso-trust-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/viso-trust-data-license.yml
 created: '2026-07-17'
 description: VISO TRUST is an AI-powered third-party risk management (TPRM) platform that helps security teams assess and continuously monitor vendor risk across third, fourth, and nth parties. Its Artifact Intelligence AI engine reads vendor security documentation to automate assessments, and the platform covers vendor onboarding, questionnaires, external intelligence reports (SecurityScorecard, Recorded Future, BitSight), risk scoring, audit logging, and a VISO Chat agent. The public Client API (v1) exposes relationships, assessments, vendor risk summaries, questionnaires, users, and webhooks over HTTPS with bearer-token auth.
 image: https://visotrust.com/wp-content/uploads/2026/03/Viso-trust.png
@@ -281,14 +310,14 @@ modified: '2026-10-06'
 name: VISO Trust
 nav: Providers
 network: true
-overview: 'VISO Trust publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client API Assessment Rest Resource API, Client API Audit Log Rest Resource API, Client API Chat Rest Resource API, and 9 more. Tagged areas include Company, Security, Third-Party Risk Management, Vendor Risk, and Risk Management.
+overview: 'VISO Trust publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Client API Assessment Rest Resource API, Client API Audit Log Rest Resource API, Client API Chat Rest Resource API, and 9 more. Tagged areas include Company, Security, Third-Party Risk Management, Vendor Risk, and Risk Management.
 
 
   The VISO Trust catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VISO Trust''s developer surface includes documentation, API reference, quickstart, support, engineering blog, changelog, authentication, and 22 more developer resources.'
-random_paper: 16
+  VISO Trust''s developer surface includes documentation, API reference, quickstart, support, engineering blog, changelog, authentication, and 27 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -303,10 +332,27 @@ rules:
     warn: 7
   slug: viso-trust-rules
 score:
-  band: developing
-  composite: 51.9
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 50.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.18
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -314,13 +360,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 51.8
+    contract_quality: 53.6
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 51.9
+    operational_transparency: 50.0
+  previous_composite: 55.2
   provenance:
     conformance: derived
     contracts:
@@ -336,8 +382,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -345,15 +391,15 @@ score:
 screenshot: https://apis.io/screenshots/viso-trust/viso-trust-2026-08-17T082801.png
 security:
 - kind: authentication
-  name: Viso Trust Authentication
+  name: VISO Trust Authentication
   slug: viso-trust-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Viso Trust Domain Security
+  name: VISO Trust Domain Security
   slug: viso-trust-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Viso Trust Vulnerability Disclosure
+  name: VISO Trust Vulnerability Disclosure
   slug: viso-trust-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

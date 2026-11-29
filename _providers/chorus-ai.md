@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://chorus.ai/api/v1
@@ -128,6 +132,7 @@ apis:
   slug: chorus-ai-scorecards-api
 - baseURL: https://chorus.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Session management API from Chorus.ai — 3 operation(s) for session management.
   name: Chorus.ai Session management API
   slug: chorus-ai-session-management-api
@@ -311,7 +316,7 @@ description: Chorus.ai is a conversation intelligence platform, acquired by Zoom
 finops:
 - has_sources: true
   method: derived
-  name: Chorus Ai Finops
+  name: Chorus.ai Finops
   primary_unit: ''
   service_category: ''
   slug: chorus-ai-finops
@@ -322,7 +327,7 @@ modified: '2026-09-16'
 name: Chorus.ai
 nav: Providers
 network: true
-overview: 'Chorus.ai publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Conversations API, Emails API, and 19 more. Tagged areas include Sales, Revenue Intelligence, Conversations, Analytics, and ZoomInfo.
+overview: 'Chorus.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Auth API, Conversations API, Emails API, and 19 more. Tagged areas include Sales, Revenue Intelligence, Conversations, Analytics, and ZoomInfo.
 
 
   The Chorus.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -330,13 +335,13 @@ overview: 'Chorus.ai publishes 22 API contracts indexed on the [APIs.io](https:/
 
   Chorus.ai''s developer surface includes authentication, documentation, API reference, support, pricing, and 26 more developer resources.'
 plans:
-- name: Chorus Ai Plans Pricing
+- name: Chorus.ai Plans Pricing
   plan_count: 0
   slug: chorus-ai-plans-pricing
-random_paper: 19
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Chorus Ai Rate Limits
+  name: Chorus.ai Rate Limits
   slug: chorus-ai-rate-limits
 rules:
 - authorship: generated
@@ -353,23 +358,40 @@ rules:
   slug: chorus-ai-rules
 score:
   band: strong
-  composite: 56.1
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 46.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.19
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 63.7
+    contract_quality: 69.2
     developer_ergonomics: 33.9
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 54.7
+    operational_transparency: 31.0
+  previous_composite: 55.2
   provenance:
     conformance: first-party
     contracts:
@@ -385,8 +407,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -394,19 +416,19 @@ score:
 screenshot: https://apis.io/screenshots/chorus-ai/chorus-ai-2026-08-17T082957.png
 security:
 - kind: authentication
-  name: Chorus Ai Authentication
+  name: Chorus.ai Authentication
   slug: chorus-ai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Chorus Ai Domain Security
+  name: Chorus.ai Domain Security
   slug: chorus-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Chorus Ai Vulnerability Disclosure
+  name: Chorus.ai Vulnerability Disclosure
   slug: chorus-ai-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Chorus Ai Trust Center
+  name: Chorus.ai Trust Center
   slug: chorus-ai-trust-center
   summary_line: source, source_status, verified, quote, held, frameworks, explicitly_not_held
 skill_count: 4

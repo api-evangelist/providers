@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: 'Place title and escrow orders programmatically (into Qualia Core or to third-party systems) and track their status through the closing lifecycle. Modeled from Qualia''s public description of push/pull '
@@ -172,6 +176,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.qualia.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/qualia-title/terms/qualia-title-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qualia-title-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qualia-title/privacy/qualia-title-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qualia-title-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qualia-title/compliance/qualia-title-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/qualia-title-compliance.yml
 created: '2026-07-04'
 description: Qualia is a digital real estate closing platform for the title, escrow, and settlement industry, connecting title agents, lenders, real estate agents, and homebuyers on a single system for managing closings end to end. The Qualia API is an enterprise-grade, cloud-based GraphQL read-write API with a developer hub and sandbox. It lets real estate businesses and PropTech companies place and track title orders, send and receive messages and documents, and pull order, accounting, and contact data for custom reporting and to connect accounting, CRM, and BI systems. Access is partner-gated behind a secure authorization framework (capability gates, authorized organizations, HTTP authentication, and rate limiting); Qualia does not publish an open, unauthenticated developer portal, so the API areas below are modeled from Qualia's public product and press material rather than from a public GraphQL schema.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/qualia-title.png
@@ -183,21 +202,32 @@ network: true
 overview: 'Qualia is listed with 7 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Title Insurance, Escrow, Real Estate, Closing, and Settlement.
 
 
-  Qualia''s developer surface includes pricing, documentation, engineering blog, authentication, and 20 more developer resources.'
+  Qualia''s developer surface includes pricing, documentation, engineering blog, authentication, and 23 more developer resources.'
 plans:
-- name: Qualia Title Plans Pricing
+- name: Qualia Plans Pricing
   plan_count: 1
   slug: qualia-title-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 2
-  name: Qualia Title Rate Limits
+  name: Qualia Rate Limits
   slug: qualia-title-rate-limits
 score:
   band: thin
-  composite: 34.7
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 16.6
+      score: 27.2
+      weight: 0.15
+    base: 33.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.3
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 56.0
     catalog_earned_first_party: 16.0
     catalog_gap: 59.0
@@ -205,21 +235,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 57.9
-  previous_composite: 34.7
+    discoverability: 82.1
+    operational_transparency: 54.8
+  previous_composite: 35.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
     score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -228,19 +259,19 @@ score:
 screenshot: https://apis.io/screenshots/qualia-title/qualia-title-2026-09-02T152559.png
 security:
 - kind: authentication
-  name: Qualia Title Authentication
+  name: Qualia Authentication
   slug: qualia-title-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Qualia Title Domain Security
+  name: Qualia Domain Security
   slug: qualia-title-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Qualia Title Vulnerability Disclosure
+  name: Qualia Vulnerability Disclosure
   slug: qualia-title-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Qualia Title Trust Center
+  name: Qualia Trust Center
   slug: qualia-title-trust-center
   summary_line: SOC 2, ISO 27001
 slug: qualia-title

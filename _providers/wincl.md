@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 125
   human_in_the_loop: 1
-  name: Wincl Agentic Access
+  name: WinCL Agentic Access
   operation_count: 271
   slug: wincl-agentic-access
   summary_line: 271 operations · 125 acting · 1 human-in-the-loop
@@ -49,6 +53,7 @@ api_count: 1
 apis:
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Admin Controller
   name: WinCL Admin API
   slug: wincl-admin-api
@@ -59,6 +64,7 @@ apis:
   slug: wincl-admin-auth-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Admin Faq Controller
   name: WinCL Admin FAQ API
   slug: wincl-admin-faq-api
@@ -74,6 +80,7 @@ apis:
   slug: wincl-admin-info-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Admin News Controller
   name: WinCL Admin News API
   slug: wincl-admin-news-api
@@ -99,6 +106,7 @@ apis:
   slug: wincl-admin-product-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Admin Project Controller
   name: WinCL Admin Project API
   slug: wincl-admin-project-api
@@ -124,6 +132,7 @@ apis:
   slug: wincl-admin-user-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Admin Utils Controller
   name: WinCL Admin Utils API
   slug: wincl-admin-utils-api
@@ -164,21 +173,25 @@ apis:
   slug: wincl-dashboard-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Faq Controller
   name: WinCL FAQ API
   slug: wincl-faq-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Health Check Controller
   name: WinCL Health Check Controller API
   slug: wincl-health-check-controller-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Hedera Contract Controller
   name: WinCL Hedera Contract Info API
   slug: wincl-hedera-contract-info-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Info Controller
   name: WinCL Info API
   slug: wincl-info-api
@@ -189,6 +202,7 @@ apis:
   slug: wincl-internal-reward-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: News Controller
   name: WinCL News API
   slug: wincl-news-api
@@ -204,6 +218,7 @@ apis:
   slug: wincl-order-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Partner Controller
   name: WinCL Partner API
   slug: wincl-partner-api
@@ -214,6 +229,7 @@ apis:
   slug: wincl-payment-api
 - baseURL: https://api.wincl.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Product Controller
   name: WinCL Product API
   slug: wincl-product-api
@@ -487,14 +503,14 @@ modified: '2026-07-21'
 name: WinCL
 nav: Providers
 network: true
-overview: 'WinCL publishes 44 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Auth API, Admin FAQ API, and 41 more. Tagged areas include Company, Carbon Management, Sustainability, Greenhouse Gas, and Carbon Credits.
+overview: 'WinCL publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 44 APIs, including Admin API, Admin Auth API, Admin FAQ API, and 41 more. Tagged areas include Company, Carbon Management, Sustainability, Greenhouse Gas, and Carbon Credits.
 
 
   The WinCL catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   WinCL''s developer surface includes documentation, API reference, authentication, and 13 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -510,9 +526,26 @@ rules:
   slug: wincl-rules
 score:
   band: emerging
-  composite: 24.2
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.39
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -522,7 +555,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.8
+    contract_quality: 44.9
     developer_ergonomics: 23.2
     discoverability: 75.0
     operational_transparency: 0.0
@@ -531,7 +564,7 @@ score:
     countries:
     - south-korea
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 24.2
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -547,9 +580,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -557,11 +590,11 @@ score:
 screenshot: https://apis.io/screenshots/wincl/wincl-2026-09-02T170801.png
 security:
 - kind: authentication
-  name: Wincl Authentication
+  name: WinCL Authentication
   slug: wincl-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Wincl Domain Security
+  name: WinCL Domain Security
   slug: wincl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

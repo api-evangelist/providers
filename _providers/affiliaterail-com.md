@@ -23,28 +23,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 150
   human_in_the_loop: 2
-  name: Affiliaterail Com Agentic Access
+  name: AffiliateRail Agentic Access
   operation_count: 308
   slug: affiliaterail-com-agentic-access
   summary_line: 308 operations · 150 acting · 2 human-in-the-loop
@@ -175,7 +179,7 @@ apis:
   description: The Webhook endpoints API from AffiliateRail — 7 operation(s) for webhook endpoints.
   name: AffiliateRail Webhook endpoints API
   slug: affiliaterail-com-webhook-endpoints-api
-artifact_total: 41
+artifact_total: 102
 asyncapis:
 - description: ''
   name: Affiliaterail Com Webhooks
@@ -307,11 +311,6 @@ common:
   title: ''
   type: Documentation
   url: https://docs.affiliaterail.com/
-- group: docs
-  href: https://artifacts.apis.io/affiliaterail-com/openapi/affiliaterail-com-openapi.json
-  title: ''
-  type: OpenAPI
-  url: openapi/affiliaterail-com-openapi.json
 - group: commercial
   title: ''
   type: Pricing
@@ -332,28 +331,236 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://affiliaterail.com/privacy
+- group: other
+  href: https://artifacts.apis.io/affiliaterail-com/privacy/affiliaterail-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/affiliaterail-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/affiliaterail-com/terms/affiliaterail-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/affiliaterail-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/affiliaterail-com/eligibility/affiliaterail-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/affiliaterail-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/affiliaterail-com/ai-preferences/affiliaterail-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/affiliaterail-com-ai-preferences.yml
 created: '2026-10-31'
 description: AffiliateRail provides affiliate software for SaaS companies, offering a flat monthly price with no commission on payouts. It integrates with Stripe, Paddle, PayPal, Wise, and Payoneer, allowing businesses to track sales and pay affiliates directly. The platform includes a dashboard, affiliate portal, and detailed payout reporting, plus features like crypto payouts and partner programs. AffiliateRail aims to simplify affiliate program management for SaaS founders, delivering transparent pricing and comprehensive tools for growth.
+finops:
+- has_sources: true
+  method: derived
+  name: AffiliateRail Finops
+  primary_unit: seat
+  service_category: ''
+  slug: affiliaterail-com-finops
+  template: false
 image: https://affiliaterail.com/og-image.png
 json_schemas:
+- name: ApplicationList
+  property_count: 3
+  slug: affiliaterail-com-application-list
+- name: ApplicationReject
+  property_count: 1
+  slug: affiliaterail-com-application-reject
+- name: Application
+  property_count: 14
+  slug: affiliaterail-com-application
+- name: BalanceList
+  property_count: 3
+  slug: affiliaterail-com-balance-list
+- name: Balance
+  property_count: 8
+  slug: affiliaterail-com-balance
+- name: CampaignList
+  property_count: 3
+  slug: affiliaterail-com-campaign-list
+- name: Campaign
+  property_count: 11
+  slug: affiliaterail-com-campaign
+- name: CampaignSend
+  property_count: 1
+  slug: affiliaterail-com-campaign-send
+- name: ClickCreate
+  property_count: 10
+  slug: affiliaterail-com-click-create
+- name: ClickList
+  property_count: 3
+  slug: affiliaterail-com-click-list
+- name: Click
+  property_count: 12
+  slug: affiliaterail-com-click
 - name: Commission
   property_count: 21
   slug: affiliaterail-com-commission
+- name: CouponCreate
+  property_count: 5
+  slug: affiliaterail-com-coupon-create
+- name: CouponList
+  property_count: 3
+  slug: affiliaterail-com-coupon-list
+- name: Coupon
+  property_count: 10
+  slug: affiliaterail-com-coupon
+- name: CouponUpdate
+  property_count: 2
+  slug: affiliaterail-com-coupon-update
 - name: Customer
   property_count: 20
   slug: affiliaterail-com-customer
+- name: Deleted
+  property_count: 3
+  slug: affiliaterail-com-deleted
 - name: FinderCloneSearchCreate
   property_count: 5
   slug: affiliaterail-com-finder-clone-search-create
+- name: FinderWebhookDeliveryPage
+  property_count: 4
+  slug: affiliaterail-com-finder-webhook-delivery-page
+- name: FinderWebhookEndpointCreate
+  property_count: 4
+  slug: affiliaterail-com-finder-webhook-endpoint-create
+- name: FinderWebhookEndpointPage
+  property_count: 4
+  slug: affiliaterail-com-finder-webhook-endpoint-page
+- name: FinderWebhookEndpoint
+  property_count: 9
+  slug: affiliaterail-com-finder-webhook-endpoint
+- name: FinderWebhookReplay
+  property_count: 3
+  slug: affiliaterail-com-finder-webhook-replay
+- name: FinderWebhookTestResult
+  property_count: 4
+  slug: affiliaterail-com-finder-webhook-test-result
+- name: GroupCreate
+  property_count: 5
+  slug: affiliaterail-com-group-create
+- name: GroupList
+  property_count: 3
+  slug: affiliaterail-com-group-list
+- name: Group
+  property_count: 12
+  slug: affiliaterail-com-group
+- name: GroupUpdate
+  property_count: 5
+  slug: affiliaterail-com-group-update
+- name: InboundSigning
+  property_count: 3
+  slug: affiliaterail-com-inbound-signing
+- name: InboundSigningUpdate
+  property_count: 1
+  slug: affiliaterail-com-inbound-signing-update
+- name: LinkCreate
+  property_count: 6
+  slug: affiliaterail-com-link-create
+- name: LinkList
+  property_count: 3
+  slug: affiliaterail-com-link-list
+- name: Link
+  property_count: 15
+  slug: affiliaterail-com-link
+- name: LinkUpdate
+  property_count: 2
+  slug: affiliaterail-com-link-update
 - name: Partner
   property_count: 28
   slug: affiliaterail-com-partner
+- name: PayoutBatchCreate
+  property_count: 6
+  slug: affiliaterail-com-payout-batch-create
+- name: PayoutBatchList
+  property_count: 3
+  slug: affiliaterail-com-payout-batch-list
+- name: PayoutBatchRun
+  property_count: 6
+  slug: affiliaterail-com-payout-batch-run
+- name: PayoutBatch
+  property_count: 13
+  slug: affiliaterail-com-payout-batch
 - name: Payout
   property_count: 19
   slug: affiliaterail-com-payout
+- name: ProgramList
+  property_count: 3
+  slug: affiliaterail-com-program-list
+- name: Program
+  property_count: 26
+  slug: affiliaterail-com-program
+- name: ProgramUpdate
+  property_count: 13
+  slug: affiliaterail-com-program-update
+- name: ReferralList
+  property_count: 3
+  slug: affiliaterail-com-referral-list
+- name: Referral
+  property_count: 12
+  slug: affiliaterail-com-referral
+- name: Report
+  property_count: 10
+  slug: affiliaterail-com-report
+- name: ResourceCreate
+  property_count: 7
+  slug: affiliaterail-com-resource-create
+- name: ResourceList
+  property_count: 3
+  slug: affiliaterail-com-resource-list
+- name: Resource
+  property_count: 17
+  slug: affiliaterail-com-resource
+- name: ResourceUpdate
+  property_count: 6
+  slug: affiliaterail-com-resource-update
+- name: RiskFlagList
+  property_count: 3
+  slug: affiliaterail-com-risk-flag-list
+- name: RiskFlagResolve
+  property_count: 2
+  slug: affiliaterail-com-risk-flag-resolve
+- name: RiskFlag
+  property_count: 12
+  slug: affiliaterail-com-risk-flag
+- name: RuleCreate
+  property_count: 14
+  slug: affiliaterail-com-rule-create
+- name: RuleList
+  property_count: 3
+  slug: affiliaterail-com-rule-list
+- name: RuleRevisionList
+  property_count: 3
+  slug: affiliaterail-com-rule-revision-list
+- name: Rule
+  property_count: 20
+  slug: affiliaterail-com-rule
+- name: RuleUpdate
+  property_count: 13
+  slug: affiliaterail-com-rule-update
 - name: Sale
   property_count: 21
   slug: affiliaterail-com-sale
+- name: SequenceAction
+  property_count: 1
+  slug: affiliaterail-com-sequence-action
+- name: SequenceList
+  property_count: 3
+  slug: affiliaterail-com-sequence-list
+- name: Sequence
+  property_count: 11
+  slug: affiliaterail-com-sequence
+- name: TagCreate
+  property_count: 3
+  slug: affiliaterail-com-tag-create
+- name: TagList
+  property_count: 3
+  slug: affiliaterail-com-tag-list
+- name: Tag
+  property_count: 7
+  slug: affiliaterail-com-tag
 jsonld:
 - class_count: 120
   name: Affiliaterail Com Context
@@ -364,21 +571,21 @@ modified: '2026-10-31'
 name: AffiliateRail
 nav: Providers
 network: true
-overview: 'AffiliateRail publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including API keys API, Applications API, Balances API, and 22 more. Tagged areas include Affiliates, Software-as-a-Service, Marketing, Payments, and AffiliateSoftware.
+overview: 'AffiliateRail publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including API keys API, Applications API, Balances API, and 22 more. Tagged areas include Affiliates, Software-as-a-Service, Marketing, Payments, and Affiliate Software.
 
 
   The AffiliateRail catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AffiliateRail''s developer surface includes authentication, engineering blog, API reference, documentation, pricing, getting-started guide, support, and 26 more developer resources.'
+  AffiliateRail''s developer surface includes authentication, engineering blog, API reference, documentation, pricing, getting-started guide, support, and 29 more developer resources.'
 plans:
-- name: Affiliaterail Com Plans Pricing
+- name: AffiliateRail Plans Pricing
   plan_count: 4
   slug: affiliaterail-com-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Affiliaterail Com Rate Limits
+  name: AffiliateRail Rate Limits
   slug: affiliaterail-com-rate-limits
 rules:
 - authorship: generated
@@ -394,24 +601,47 @@ rules:
     warn: 1
   slug: affiliaterail-com-rules
 score:
-  band: developing
-  composite: 52.0
+  band: exemplar
+  composite: 72.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 64.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.2
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 82.8
+    artifact_dirs: 35
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 1.3
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 22.0
-    contract_quality: 71.0
-    developer_ergonomics: 34.5
-    discoverability: 66.1
-    operational_transparency: 30.3
-  previous_composite: 63.9
+    contract_quality: 78.4
+    developer_ergonomics: 57.1
+    discoverability: 73.2
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -426,38 +656,37 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 32.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 66.7
 security:
 - kind: authentication
-  name: Affiliaterail Com Authentication
+  name: AffiliateRail Authentication
   slug: affiliaterail-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Affiliaterail Com Domain Security
+  name: AffiliateRail Domain Security
   slug: affiliaterail-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Affiliaterail Com Vulnerability Disclosure
+  name: AffiliateRail Vulnerability Disclosure
   slug: affiliaterail-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Affiliaterail Com Trust Center
+  name: AffiliateRail Trust Center
   slug: affiliaterail-com-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: SOC 2
 slug: affiliaterail-com
 tags:
 - Affiliates
 - Software-as-a-Service
 - Marketing
 - Payments
-- AffiliateSoftware
+- Affiliate Software
 - Company
 website: https://affiliaterail.com/
 ---

@@ -1,0 +1,191 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.5
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: PromoStash provides a private marketing email swipe file service with AI integration.
+  name: PromoStash API
+  slug: promostash-api
+artifact_total: 3
+common:
+- group: commercial
+  href: https://artifacts.apis.io/promostash-app/plans/promostash-app-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/promostash-app-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/promostash-app/well-known/promostash-app-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/promostash-app-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/promostash-app/hosts/promostash-app-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/promostash-app-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/promostash-app/vendors/promostash-app-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/promostash-app-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.promostash.app/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.promostash.app/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.promostash.app/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://www.promostash.app/login
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://www.promostash.app/guides/email-swipe-file
+- group: company
+  title: ''
+  type: Blog
+  url: https://www.promostash.app/blog
+- group: auth
+  href: https://artifacts.apis.io/promostash-app/security/promostash-app-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/promostash-app-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://promostash.app/
+coverage:
+  checked: '2026-11-22'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the provider's hosts.
+  evidence:
+  - status: 0
+    url: https://api.promostash.app/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-21'
+description: PromoStash provides a private marketing email swipe file service that automatically collects marketing emails, organizes them into searchable collections, and integrates with AI tools like ChatGPT, Claude, and Cursor. Users can keep competitor emails out of personal inboxes without granting Gmail access, and browse archives by sender, brand, date, or content. The platform offers a secure, AI‑enhanced way to manage promotional email archives for marketing teams and professionals.
+image: https://www.promostash.app/brand/promostash-og.png
+layout: provider
+modified: '2026-11-21'
+name: PromoStash
+nav: Providers
+network: true
+overview: 'PromoStash is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Marketing, Email, Artificial Intelligence, Productivity, and Software-as-a-Service.
+
+
+  PromoStash''s developer surface includes pricing, documentation, engineering blog, and 9 more developer resources.'
+plans:
+- name: PromoStash Plans Pricing
+  plan_count: 2
+  slug: promostash-app-plans-pricing
+random_paper: 14
+score:
+  band: emerging
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 18.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.56
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 40.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 75.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 53.2
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 11.9
+    discoverability: 57.1
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: PromoStash Domain Security
+  slug: promostash-app-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: promostash-app
+tags:
+- Marketing
+- Email
+- Artificial Intelligence
+- Productivity
+- Software-as-a-Service
+website: https://promostash.app/
+---

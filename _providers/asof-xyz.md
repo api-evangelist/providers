@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 8.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for retrieving wallet holdings reports and related billing information.
@@ -112,6 +116,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://asof.xyz/mcp
+- group: commercial
+  href: https://artifacts.apis.io/asof-xyz/terms/asof-xyz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/asof-xyz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/asof-xyz/privacy/asof-xyz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asof-xyz-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asof-xyz/eligibility/asof-xyz-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/asof-xyz-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/asof-xyz/ai-preferences/asof-xyz-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/asof-xyz-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/asof-xyz/data-license/asof-xyz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/asof-xyz-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation is rendered via JavaScript and provides no machine‑readable API specification.
@@ -135,37 +164,48 @@ network: true
 overview: 'asof-xyz is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Cryptocurrency, Wallets, and Analytics.
 
 
-  asof-xyz''s developer surface includes documentation, pricing, getting-started guide, and 11 more developer resources.'
+  asof-xyz''s developer surface includes documentation, pricing, getting-started guide, and 16 more developer resources.'
 plans:
-- name: Asof Xyz Plans Pricing
+- name: asof-xyz Plans Pricing
   plan_count: 8
   slug: asof-xyz-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: Asof Xyz Rate Limits
+  name: asof-xyz Rate Limits
   slug: asof-xyz-rate-limits
 scopes:
-- name: Asof Xyz Scopes
+- name: asof-xyz Scopes
   scope_count: 0
   slug: asof-xyz-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 19.0
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 19.5
+      score: 16.1
+      weight: 0.15
+    base: 26.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.56
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
+    developer_ergonomics: 31.0
     discoverability: 66.7
     operational_transparency: 0.0
   needs_work:
@@ -174,7 +214,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 25.8
+  previous_composite: 25.6
   provenance:
     conformance: unknown
     mcp: first-party
@@ -183,10 +223,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -194,11 +234,11 @@ score:
 screenshot: https://apis.io/screenshots/asof-xyz/asof-xyz-2026-11-03T121205.png
 security:
 - kind: authentication
-  name: Asof Xyz Authentication
+  name: asof-xyz Authentication
   slug: asof-xyz-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Asof Xyz Domain Security
+  name: asof-xyz Domain Security
   slug: asof-xyz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: asof-xyz

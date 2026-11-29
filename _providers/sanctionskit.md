@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 58.6
-  scored_at: '2026-11-06'
+  score: 57.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://www.sanctionskit.com/api/v1
@@ -250,12 +254,37 @@ common:
   title: ''
   type: OAuthProtectedResource
   url: https://www.sanctionskit.com/.well-known/oauth-protected-resource/mcp
+- group: commercial
+  href: https://artifacts.apis.io/sanctionskit/terms/sanctionskit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sanctionskit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sanctionskit/privacy/sanctionskit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sanctionskit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sanctionskit/eligibility/sanctionskit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sanctionskit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sanctionskit/ai-preferences/sanctionskit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sanctionskit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sanctionskit/data-license/sanctionskit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sanctionskit-data-license.yml
 created: '2026-10-02'
 description: SanctionsKit provides a comprehensive sanctions screening API and compliance dashboard that enables businesses to screen individuals and organizations against global restricted‑party lists, manage investigations, and maintain audit trails. The platform offers batch and real‑time screening, case management, and ongoing monitoring with a free sandbox key for developers to test integrations. It serves financial services, fintech, trade, logistics, and marketplace sectors, delivering detailed source evidence and customizable alerts.
 finops:
 - has_sources: true
   method: derived
-  name: Sanctionskit Finops
+  name: SanctionsKit Finops
   primary_unit: seat
   service_category: ''
   slug: sanctionskit-finops
@@ -270,24 +299,24 @@ modified: '2026-10-05'
 name: SanctionsKit
 nav: Providers
 network: true
-overview: 'SanctionsKit publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches and files API, Counterparties API, Monitoring API, and 7 more. Tagged areas include Company, Sanctions, Compliance, Screening, and Fintech.
+overview: 'SanctionsKit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Batches and files API, Counterparties API, Monitoring API, and 7 more. Tagged areas include Company, Sanctions, Compliance, Screening, and Fintech.
 
 
   The SanctionsKit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SanctionsKit''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 27 more developer resources.'
+  SanctionsKit''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Sanctionskit Plans Pricing
+- name: SanctionsKit Plans Pricing
   plan_count: 3
   slug: sanctionskit-plans-pricing
-- name: Sanctionskit Price Estimates
+- name: SanctionsKit Price Estimates
   plan_count: 0
   slug: sanctionskit-price-estimates
-random_paper: 10
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Sanctionskit Rate Limits
+  name: SanctionsKit Rate Limits
   slug: sanctionskit-rate-limits
 rules:
 - authorship: generated
@@ -303,30 +332,47 @@ rules:
     warn: 11
   slug: sanctionskit-rules
 score:
-  band: developing
-  composite: 52.9
+  band: strong
+  composite: 62.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.83
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 65.3
-    developer_ergonomics: 42.9
+    contract_quality: 61.5
+    developer_ergonomics: 66.7
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 63.4
+    operational_transparency: 54.8
+  previous_composite: 62.8
   provenance:
     conformance: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 10
     mcp: first-party
   regulatory:
@@ -334,21 +380,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/sanctionskit/sanctionskit-2026-10-11T125521.png
 security:
 - kind: authentication
-  name: Sanctionskit Authentication
+  name: SanctionsKit Authentication
   slug: sanctionskit-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sanctionskit Domain Security
+  name: SanctionsKit Domain Security
   slug: sanctionskit-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: sanctionskit

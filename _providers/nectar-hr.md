@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Nectar Hr Agentic Access
+  name: Nectar Agentic Access
   operation_count: 9
   slug: nectar-hr-agentic-access
   summary_line: 9 operations · 3 acting
@@ -163,12 +167,17 @@ common:
   title: ''
   type: FinOps
   url: finops/nectar-hr-finops.yml
+- group: other
+  href: https://artifacts.apis.io/nectar-hr/compliance/nectar-hr-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nectar-hr-compliance.yml
 created: '2026-07-10'
 description: Nectar is an employee recognition and rewards platform that helps organizations build culture through peer-to-peer and manager recognition, a points-based global rewards catalog (gift cards, Amazon, swag, custom company rewards), automated milestone celebrations, and internal comms. Nectar exposes a documented Open API (base https://api.nectarhr.com, Swagger at /docs) covering users, the company recognition feed, custom awards, financial redemption analytics, and Flow triggers. The API is an account add-on - access is enabled by Nectar support/your account manager and then a scoped API key is generated in Settings > Integrations; all endpoints use Bearer (JWT) authentication.
 finops:
 - has_sources: true
   method: generated
-  name: Nectar Hr Finops
+  name: Nectar Finops
   primary_unit: ''
   service_category: HR and Employee Recognition
   slug: nectar-hr-finops
@@ -179,21 +188,21 @@ modified: '2026-10-06'
 name: Nectar
 nav: Providers
 network: true
-overview: 'Nectar publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Custom Awards API, Flows API, and 3 more. Tagged areas include Employee Recognition, Rewards, Points, Human Resources, and Employee Engagement.
+overview: 'Nectar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Custom Awards API, Flows API, and 3 more. Tagged areas include Employee Recognition, Rewards, Points, Human Resources, and Employee Engagement.
 
 
   The Nectar catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Nectar''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
+  Nectar''s developer surface includes engineering blog, authentication, documentation, and 11 more developer resources.'
 plans:
-- name: Nectar Hr Plans Pricing
+- name: Nectar Plans Pricing
   plan_count: 4
   slug: nectar-hr-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 6
-  name: Nectar Hr Rate Limits
+  name: Nectar Rate Limits
   slug: nectar-hr-rate-limits
 rules:
 - authorship: generated
@@ -210,9 +219,26 @@ rules:
   slug: nectar-hr-rules
 score:
   band: thin
-  composite: 34.4
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.55
+      facet: regulatory
+      mean: 18.8
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 34.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.82
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -220,13 +246,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 49.5
+    contract_quality: 56.1
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 34.4
+    discoverability: 73.2
+    operational_transparency: 16.7
+  previous_composite: 36.8
   provenance:
     agentic_access: derived
     contracts:
@@ -240,8 +266,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -249,19 +275,19 @@ score:
 screenshot: https://apis.io/screenshots/nectar-hr/nectar-hr-2026-08-07T184814.png
 security:
 - kind: authentication
-  name: Nectar Hr Authentication
+  name: Nectar Authentication
   slug: nectar-hr-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Nectar Hr Domain Security
+  name: Nectar Domain Security
   slug: nectar-hr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Nectar Hr Vulnerability Disclosure
+  name: Nectar Vulnerability Disclosure
   slug: nectar-hr-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Nectar Hr Trust Center
+  name: Nectar Trust Center
   slug: nectar-hr-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 slug: nectar-hr

@@ -15,23 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.0
-  scored_at: '2026-11-06'
+  score: 53.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Court Listener Agentic Access
+  name: CourtListener Agentic Access
   operation_count: 37
   slug: court-listener-agentic-access
   summary_line: 37 operations
@@ -293,24 +296,24 @@ created: '2026-06-13'
 description: CourtListener is a free legal research platform operated by the Free Law Project, a nonprofit organization. It provides a comprehensive REST API for accessing US court opinions, dockets, oral arguments, judge biographical data, financial disclosures, and citation networks from federal and state courts. The platform archives over 9 million case law decisions, 500 million PACER-related items, 3.4 million minutes of oral arguments, and data on 16,000+ judges. Access is available through a membership model with rate limits scaling by tier; an EDU tier is free for academic users.
 examples:
 - key_count: 16
-  name: Court Listener Audio Example
+  name: CourtListener Audio Example
   slug: court-listener-audio-example
 - key_count: 12
-  name: Court Listener Docket Example
+  name: CourtListener Docket Example
   slug: court-listener-docket-example
 - key_count: 14
-  name: Court Listener Opinion Example
+  name: CourtListener Opinion Example
   slug: court-listener-opinion-example
 - key_count: 17
-  name: Court Listener Person Example
+  name: CourtListener Person Example
   slug: court-listener-person-example
 - key_count: 4
-  name: Court Listener Search Example
+  name: CourtListener Search Example
   slug: court-listener-search-example
 finops:
 - has_sources: false
   method: generated
-  name: Court Listener Finops
+  name: CourtListener Finops
   primary_unit: ''
   service_category: ''
   slug: court-listener-finops
@@ -366,7 +369,7 @@ modified: '2026-06-13'
 name: CourtListener
 nav: Providers
 network: true
-overview: 'CourtListener publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Audio API, Citation API, and 19 more. Tagged areas include Legal, Court Data, Case Law, PACER, and Judicial.
+overview: 'CourtListener publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Alerts API, Audio API, Citation API, and 19 more. Tagged areas include Legal, Court Data, Case Law, PACER, and Judicial.
 
 
   The CourtListener catalog on APIs.io includes 3 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -374,13 +377,13 @@ overview: 'CourtListener publishes 22 API contracts indexed on the [APIs.io](htt
 
   CourtListener''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Court Listener Plans Pricing
+- name: CourtListener Plans Pricing
   plan_count: 7
   slug: court-listener-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Court Listener Rate Limits
+  name: CourtListener Rate Limits
   slug: court-listener-rate-limits
 rules:
 - authorship: generated
@@ -396,23 +399,34 @@ rules:
   slug: court-listener-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    base: 30.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.32
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 46.3
     catalog_earned_first_party: 0.0
     catalog_gap: 68.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.8
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 55.6
+    contract_quality: 60.6
     developer_ergonomics: 23.8
     discoverability: 60.0
-    operational_transparency: 5.3
-  previous_composite: 31.5
+    operational_transparency: 4.8
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     contracts:
@@ -426,9 +440,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -437,11 +451,11 @@ score:
 screenshot: https://apis.io/screenshots/court-listener/court-listener-2026-06-20T175112.png
 security:
 - kind: authentication
-  name: Court Listener Authentication
+  name: CourtListener Authentication
   slug: court-listener-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Court Listener Domain Security
+  name: CourtListener Domain Security
   slug: court-listener-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: court-listener
@@ -456,6 +470,6 @@ tags:
 - Federal Courts
 - State Courts
 - Open Data
-- FreeLaw
+- Free Law
 website: https://www.courtlistener.com/
 ---

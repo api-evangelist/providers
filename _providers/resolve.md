@@ -15,8 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.8
-  scored_at: '2026-11-06'
+  score: 72.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -398,6 +401,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/resolve/privacy/resolve-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/resolve-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/resolve/compliance/resolve-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/resolve-compliance.yml
 created: '2026-07-17'
 description: 'Resolve is a B2B commerce and payments platform that lets businesses offer flexible net terms (typically NET 30-60) to their buyers without carrying the credit risk or waiting on cash. It combines automated credit underwriting, invoicing, agentic collections, and payment processing: sellers are paid upfront while customers pay on terms. Resolve exposes a Merchant API (V5) for direct integrations (customers, credit checks, invoices, orders, charges, shipments, payments, payouts), a Partners API for platform/marketplace sub-merchant management, a browser Checkout SDK, and an official MCP server with full Merchant-API parity for AI assistants. Backed by Insight Partners, QED Investors, and Y Combinator.'
 finops:
@@ -423,18 +436,18 @@ modified: '2026-10-06'
 name: Resolve
 nav: Providers
 network: true
-overview: 'Resolve publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Keys API, Charges API, Credit Notes API, and 9 more. Tagged areas include Company, Payments, B2B, Net Terms, and Credit.
+overview: 'Resolve publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Access Keys API, Charges API, Credit Notes API, and 9 more. Tagged areas include Company, Payments, B2B, Net Terms, and Credit.
 
 
   The Resolve catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Resolve''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 38 more developer resources.'
+  Resolve''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 40 more developer resources.'
 plans:
 - name: Resolve Plans Pricing
   plan_count: 1
   slug: resolve-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 1
   name: Resolve Rate Limits
@@ -458,10 +471,27 @@ scopes:
   slug: resolve-scopes
   summary_line: 2 scopes
 score:
-  band: exemplar
-  composite: 67.6
+  band: strong
+  composite: 65.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.05
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 42
     catalog_earned: 69.8
     catalog_earned_first_party: 16.0
     catalog_gap: 45.3
@@ -469,13 +499,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 66.1
+    contract_quality: 68.1
     developer_ergonomics: 67.3
     discoverability: 75.0
-    operational_transparency: 55.3
-  previous_composite: 67.6
+    operational_transparency: 57.1
+  previous_composite: 65.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -491,9 +521,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

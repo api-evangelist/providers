@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Shippers Group provides third-party logistics services including warehousing, co-packaging, fulfillment, and transportation management. As a national 3PL provider operating across 12 US locations,
@@ -134,12 +138,12 @@ created: '2026-05-02'
 description: The Shippers Group is a leading national third-party logistics (3PL) company headquartered in Dallas, Texas. Founded in 1901, the company provides warehousing, co-packaging, fulfillment, and transportation management services across 12 locations totaling over 5 million square feet of space. The Shippers Group serves brand leaders and market innovators in industries including food, consumer packaged goods, and retail. The company was acquired by Kenco Group in December 2023. Client integrations are handled via EDI connections and logistics technology partnerships with warehouse management systems and transportation management systems.
 examples:
 - key_count: 13
-  name: Shippers Group Warehouse Example
+  name: The Shippers Group Warehouse Example
   slug: shippers-group-warehouse-example
 finops:
 - has_sources: false
   method: generated
-  name: Shippers Group Finops
+  name: The Shippers Group Finops
   primary_unit: request
   service_category: API
   slug: shippers-group-finops
@@ -150,7 +154,7 @@ json_schemas:
   property_count: 13
   slug: shippers-group-warehouse
 json_structures:
-- name: Shippers Group Warehouse Structure
+- name: The Shippers Group Warehouse Structure
   property_count: 0
   slug: shippers-group-warehouse-structure
 jsonld:
@@ -171,13 +175,13 @@ overview: 'The Shippers Group publishes no API. The 2 entries listed on the [API
 
   The Shippers Group''s developer surface includes code examples and 16 more developer resources.'
 plans:
-- name: Shippers Group Plans Pricing
+- name: The Shippers Group Plans Pricing
   plan_count: 3
   slug: shippers-group-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Shippers Group Rate Limits
+  name: The Shippers Group Rate Limits
   slug: shippers-group-rate-limits
 rules:
 - authorship: generated
@@ -193,7 +197,18 @@ rules:
   slug: shippers-group-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 16.7
+  composite: 16.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 17.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.23
   coverage:
     artifact_dirs: 13
     catalog_earned: 53.8
@@ -203,12 +218,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 17.2
+    contract_quality: 20.5
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,15 +231,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.7
+  previous_composite: 16.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -233,7 +249,7 @@ score:
 screenshot: https://apis.io/screenshots/shippers-group/shippers-group-2026-10-11T125825.png
 security:
 - kind: domain-security
-  name: Shippers Group Domain Security
+  name: The Shippers Group Domain Security
   slug: shippers-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shippers-group

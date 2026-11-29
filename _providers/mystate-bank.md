@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 32.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://public.cdr.mystate.com.au/cds-au/v1/banking/products
@@ -205,6 +209,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/mystate-bank/privacy/mystate-bank-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mystate-bank-privacy-policy.yml
 created: '2026-07-20'
 description: MyState Bank is an Australian retail bank headquartered in Hobart, Tasmania, and the principal banking brand of ASX-listed MyState Limited (ASX:MYS). It traces its origins to a Tasmanian credit union serving teachers, police and nurses, formed its current group in the 2009 merger of Tasmanian Perpetual Trustees and MyState Financial, was authorised to use the MyState Bank name in 2014, and in February 2025 completed a merger with Queensland regional lender Auswide Bank to create one of Australia's larger regional banking groups. As an authorised deposit-taking institution (ADI) it is a regulated data holder under the Australian Consumer Data Right (CDR / Open Banking) and exposes a public, unauthenticated Product Reference Data (PRD) API conforming to the Consumer Data Standards (CDS). Consumer data sharing beyond PRD is protected under the CDR's accredited-data-recipient model.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mystate-bank.png
@@ -213,14 +222,14 @@ modified: '2026-07-21'
 name: MyState Bank
 nav: Providers
 network: true
-overview: 'MyState Bank publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
+overview: 'MyState Bank publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Banking Account Balances API, Banking Account Direct Debits API, Banking Account Scheduled Payments API, and 4 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Data Right.
 
 
   The MyState Bank catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  MyState Bank''s developer surface includes support, documentation, authentication, and 19 more developer resources.'
-random_paper: 8
+  MyState Bank''s developer surface includes support, documentation, authentication, and 20 more developer resources.'
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 109
@@ -236,22 +245,33 @@ rules:
   slug: mystate-bank-rules
 score:
   band: thin
-  composite: 32.1
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.81
+      facet: regulatory
+      mean: 20.4
+      score: 15.0
+      weight: 0.15
+    base: 38.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.16
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
-    catalog_max: 115.0
+    catalog_gap: 58.5
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 43.5
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 51.3
     developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -259,7 +279,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 32.1
+  previous_composite: 38.2
   provenance:
     conformance: derived
     contracts:
@@ -274,21 +294,22 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 19.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/mystate-bank/mystate-bank-2026-07-21T130910.png
 security:
 - kind: authentication
-  name: Mystate Bank Authentication
+  name: MyState Bank Authentication
   slug: mystate-bank-authentication
   summary_line: none/oauth2/mutualTLS · 3 schemes
 - kind: domain-security
-  name: Mystate Bank Domain Security
+  name: MyState Bank Domain Security
   slug: mystate-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

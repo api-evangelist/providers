@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
+- acting_count: 20
   human_in_the_loop: 2
-  name: Abloatai Agentic Access
-  operation_count: 32
+  name: Ablo Agentic Access
+  operation_count: 33
   slug: abloatai-agentic-access
-  summary_line: 32 operations · 19 acting · 2 human-in-the-loop
+  summary_line: 33 operations · 20 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: A public, anonymous, stateless Streamable-HTTP MCP server Ablo runs on its own domain so an AI coding assistant writing an Ablo integration can search the real docs, inspect the actual SDK export surf
@@ -275,12 +279,37 @@ common:
   title: ''
   type: DomainSecurity
   url: security/abloatai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/abloatai/terms/abloatai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abloatai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abloatai/privacy/abloatai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abloatai-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/abloatai/deprecation/abloatai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/abloatai-deprecation-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/abloatai/ai-preferences/abloatai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abloatai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/abloatai/data-license/abloatai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abloatai-data-license.yml
 created: '2026-08-19'
 description: 'Ablo is collaboration infrastructure for AI agents: one API that lets agents, apps and people claim, change and confirm the same database rows without clobbering each other. Rows stay in the customer''s own Postgres — Ablo holds only an ordered transaction log and the coordination state — while durable claims (leases with a wait-line, which make a second writer wait and then hand it the fresh row rather than lock), guarded idempotent writes with stale premises, atomic batch commits and signed webhook delivery turn concurrent multi-agent editing into something that serializes instead of racing. The surface is a 32-operation OpenAPI 3.1 REST API, a WSS realtime stream, a TypeScript SDK and CLI released in lockstep with the API, and two MCP servers.'
 finops:
 - has_sources: true
   method: derived
-  name: Abloatai Finops
+  name: Ablo Finops
   primary_unit: operations
   service_category: ''
   slug: abloatai-finops
@@ -295,24 +324,24 @@ modified: '2026-08-19'
 name: Ablo
 nav: Providers
 network: true
-overview: 'Ablo publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Branches API, Claims API, Commits API, and 5 more. Tagged areas include Agent Infrastructure, Multi‑Agent Coordination, concurrency-control, State Management, and Database.
+overview: 'Ablo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Branches API, Claims API, Commits API, and 5 more. Tagged areas include Agent Infrastructure, Multi‑Agent Coordination, Concurrency Control, State Management, and Database.
 
 
   The Ablo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ablo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
+  Ablo''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
-- name: Abloatai Plans Pricing
+- name: Ablo Plans Pricing
   plan_count: 3
   slug: abloatai-plans-pricing
-- name: Abloatai Price Estimates
+- name: Ablo Price Estimates
   plan_count: 0
   slug: abloatai-price-estimates
-random_paper: 13
+random_paper: 23
 rate_limits:
 - limit_count: 6
-  name: Abloatai Rate Limits
+  name: Ablo Rate Limits
   slug: abloatai-rate-limits
 rules:
 - authorship: generated
@@ -329,23 +358,40 @@ rules:
   slug: abloatai-rules
 score:
   band: strong
-  composite: 65.8
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 61.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.28
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.6
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 75.5
     contract_governance: 18.2
-    contract_quality: 57.4
+    contract_quality: 59.4
     developer_ergonomics: 75.6
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 63.2
+    operational_transparency: 52.4
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -361,9 +407,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -371,11 +417,11 @@ score:
 screenshot: https://apis.io/screenshots/abloatai/abloatai-2026-09-02T144107.png
 security:
 - kind: authentication
-  name: Abloatai Authentication
+  name: Ablo Authentication
   slug: abloatai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Abloatai Domain Security
+  name: Ablo Domain Security
   slug: abloatai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3
@@ -390,13 +436,13 @@ slug: abloatai
 tags:
 - Agent Infrastructure
 - Multi‑Agent Coordination
-- concurrency-control
+- Concurrency Control
 - State Management
 - Database
 - PostgreSQL
-- real-time-sync
+- Real-time Sync
 - MCP
 - Developer Tools
-- backend-infrastructure
+- Backend Infrastructure
 website: https://www.abloatai.com/
 ---

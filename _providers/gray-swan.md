@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.grayswan.ai
@@ -197,6 +201,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/gray-swan-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/gray-swan/terms/gray-swan-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gray-swan-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gray-swan/privacy/gray-swan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gray-swan-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gray-swan/eligibility/gray-swan-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gray-swan-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/gray-swan/data-license/gray-swan-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gray-swan-data-license.yml
 created: '2026-07-17'
 description: Gray Swan AI is an AI security company that helps enterprises deploy AI with confidence. Its Cygnal product is a real-time, drop-in secure proxy that fronts LLM providers (OpenAI, Anthropic, and Gemini request formats) with input/output filtering and threat monitoring for jailbreaks and prompt injection, governed by versioned enforcement Policies managed over a REST API. Gray Swan also operates Shade (an adversarial red-teaming platform), Arena (a global adversarial red-teaming network), and adversarial model evaluations that frontier AI labs run before shipping. The company is SOC 2 Type 2 and Cyber Essentials certified.
 image: https://cdn.prod.website-files.com/6614467b00e631b0f073e2b7/66886e33ca0b8f284d3b3b40_ca18847e7b3f6e2e7038dac7bd3846ce_Gray%20Swan%3DWhite%20Horizontal.svg
@@ -205,14 +229,14 @@ modified: '2026-07-19'
 name: Gray Swan
 nav: Providers
 network: true
-overview: 'Gray Swan publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Activity API, Cygnal API, and Policies API. Tagged areas include Company, Artificial Intelligence, AI Security, LLM Security, and Guardrails.
+overview: 'Gray Swan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Activity API, Cygnal API, and Policies API. Tagged areas include Company, Artificial Intelligence, AI Security, LLM Security, and Guardrails.
 
 
   The Gray Swan catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Gray Swan''s developer surface includes documentation, API reference, quickstart, signup flow, engineering blog, authentication, and 22 more developer resources.'
-random_paper: 9
+  Gray Swan''s developer surface includes documentation, API reference, quickstart, signup flow, engineering blog, authentication, and 26 more developer resources.'
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Gray Swan Rate Limits
@@ -232,23 +256,40 @@ rules:
   slug: gray-swan-rules
 score:
   band: developing
-  composite: 44.8
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.81
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 53.8
+    contract_quality: 60.6
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 43.5
+    operational_transparency: 14.3
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -264,8 +305,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

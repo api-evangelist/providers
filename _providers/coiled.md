@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Token-authenticated REST API for submitting Coiled batch jobs (single job scripts) to run on cloud VMs and Dask clusters.
@@ -158,6 +162,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/coiled-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/coiled/terms/coiled-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coiled-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coiled/privacy/coiled-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coiled-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coiled/compliance/coiled-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coiled-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/coiled/eligibility/coiled-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coiled-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coiled/ai-preferences/coiled-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coiled-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coiled/data-license/coiled-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coiled-data-license.yml
 created: '2026-07-17'
 description: Coiled is a lightweight cloud compute platform that lets Python developers scale their code to thousands of cloud machines without managing Kubernetes, Docker, or infrastructure. Built by the maintainers of Dask, Coiled provisions cloud VMs and Dask clusters in a user's own AWS, GCP, or Azure account, automatically replicates the local software environment, runs the work across large clusters, and tears the resources back down when finished. It powers Dask clusters, serverless functions, batch jobs, hosted Jupyter notebooks, and interactive CLI jobs, and exposes a first-party Python client, a `coiled` command-line interface, and a token-authenticated REST API. Coiled was surfaced as a portfolio company of Bessemer Venture Partners.
 finops:
@@ -177,7 +211,7 @@ network: true
 overview: 'Coiled is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Cloud Computing, Data Science, and Dask.
 
 
-  Coiled''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 18 more developer resources.'
+  Coiled''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 24 more developer resources.'
 plans:
 - name: Coiled Plans Pricing
   plan_count: 10
@@ -188,9 +222,20 @@ plans:
 random_paper: 0
 score:
   band: developing
-  composite: 43.8
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 41.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.28
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 23
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -198,21 +243,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 43.8
+    operational_transparency: 19.0
+  previous_composite: 42.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

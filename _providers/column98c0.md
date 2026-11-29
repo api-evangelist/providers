@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Column provides banking infrastructure APIs for developers.
@@ -76,10 +80,21 @@ name: Column98c0
 nav: Providers
 network: true
 overview: Column98c0 is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Technology, and Services.
-random_paper: 2
+random_paper: 4
 score:
   band: minimal
-  composite: 5.3
+  composite: 4.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 5.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.37
   coverage:
     artifact_dirs: 7
     catalog_earned: 30.0
@@ -101,7 +116,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 5.3
+  previous_composite: 4.4
   provenance:
     conformance: derived
     mcp: unknown
@@ -110,9 +125,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -121,7 +136,7 @@ score:
 screenshot: https://apis.io/screenshots/column98c0/column98c0-2026-11-03T124907.png
 security:
 - kind: domain-security
-  name: Column98C0 Domain Security
+  name: Column98c0 Domain Security
   slug: column98c0-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: column98c0

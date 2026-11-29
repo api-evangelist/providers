@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 38.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,16 +60,19 @@ apis:
   slug: mylandgate-openid-connect
 - baseURL: https://public-services.slip.wa.gov.au/public/rest/services
   baseurl_source: declared
+  conformant_ops: 3
   description: Dataset (package) discovery and retrieval
   name: Landgate Datasets API
   slug: landgate-datasets-api
 - baseURL: https://public-services.slip.wa.gov.au/public/rest/services
   baseurl_source: declared
+  conformant_ops: 0
   description: Autocomplete, resource search and the DCAT catalog
   name: Landgate Discovery API
   slug: landgate-discovery-api
 - baseURL: https://public-services.slip.wa.gov.au/public/rest/services
   baseurl_source: declared
+  conformant_ops: 2
   description: Publishing organizations and groups
   name: Landgate Organizations API
   slug: landgate-organizations-api
@@ -86,6 +93,7 @@ apis:
   slug: landgate-services-api
 - baseURL: https://public-services.slip.wa.gov.au/public/rest/services
   baseurl_source: declared
+  conformant_ops: 4
   description: Catalogue-level status and reference lists
   name: Landgate Site API
   slug: landgate-site-api
@@ -270,6 +278,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.landgate.wa.gov.au/disclaimer
+- group: commercial
+  href: https://artifacts.apis.io/landgate/terms/landgate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/landgate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/landgate/privacy/landgate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/landgate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/landgate/eligibility/landgate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/landgate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/landgate/data-license/landgate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/landgate-data-license.yml
 created: '2026-07-26'
 description: Landgate is the Western Australian Land Information Authority — the WA government agency that maintains the state land titles register, values every rateable property in Western Australia, and curates the state's foundational location data (cadastre, tenure, property addresses, sales evidence, imagery, elevation, geographic names). In the Australian real estate value chain Landgate sits underneath the listing portals (REA Group's realestate.com.au and Domain) and underneath PEXA's electronic conveyancing rail as the authoritative source of the public land record for WA; since 2019 the automated land titling and registry operations have been operated under a commercial services arrangement while Landgate retains the Registrar of Titles function and the data custodianship. Its API posture is genuinely split and should not be overstated — a real, anonymously callable public surface exists (the SLIP Shared Location Information Platform ArcGIS REST directory plus OGC WMS/WFS services,
   and the Data WA CKAN Action API that Landgate operates for the whole WA public sector), while the richer registry and subscription data sits behind SLIP subscription, transaction, publication, broker, distributor and value-added-reseller licences that must be signed and, for bulk downloads, behind a MyLandgate account login. There is no developer portal, no published OpenAPI, no API key self-service, and no RESO involvement of any kind — RESO is a North American MLS standard and is absent from this Australian government registry.
@@ -285,8 +313,8 @@ overview: 'Landgate is listed with 10 APIs on the [APIs.io](https://apis.io/) ne
   The Landgate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Landgate''s developer surface includes documentation, pricing, support, developer portal, authentication, changelog, engineering blog, and 26 more developer resources.'
-random_paper: 16
+  Landgate''s developer surface includes documentation, pricing, support, developer portal, authentication, changelog, engineering blog, and 30 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -306,10 +334,21 @@ scopes:
   slug: landgate-scopes
   summary_line: 6 scopes · authorizationCode
 score:
-  band: thin
-  composite: 37.8
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.45
+      facet: regulatory
+      mean: 13.3
+      score: 36.3
+      weight: 0.15
+    base: 36.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.84
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 30
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -317,12 +356,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 14.5
+    contract_quality: 17.4
     developer_ergonomics: 47.0
     discoverability: 82.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -330,7 +369,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 37.8
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,9 +385,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 42.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

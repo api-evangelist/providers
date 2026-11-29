@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 79
+- acting_count: 87
   human_in_the_loop: 0
   name: Coperniq Agentic Access
-  operation_count: 155
+  operation_count: 174
   slug: coperniq-agentic-access
-  summary_line: 155 operations · 79 acting
+  summary_line: 174 operations · 87 acting
 api_count: 2
 apis:
 - baseURL: https://api.coperniq.io/v1
@@ -171,6 +175,26 @@ apis:
   slug: coperniq-workflows-api
 - baseURL: https://api.coperniq.io/v1
   baseurl_source: declared
+  description: The Folders API from Coperniq — 5 operation(s) for folders.
+  name: Coperniq Folders API
+  slug: coperniq-folders-api
+- baseURL: https://api.coperniq.io/v1
+  baseurl_source: declared
+  description: The Measurements API from Coperniq — 2 operation(s) for measurements.
+  name: Coperniq Measurements API
+  slug: coperniq-measurements-api
+- baseURL: https://api.coperniq.io/v1
+  baseurl_source: declared
+  description: The Timesheets API from Coperniq — 2 operation(s) for timesheets.
+  name: Coperniq Timesheets API
+  slug: coperniq-timesheets-api
+- baseURL: https://api.coperniq.io/v1
+  baseurl_source: declared
+  description: The Utilities API from Coperniq — 2 operation(s) for utilities.
+  name: Coperniq Utilities API
+  slug: coperniq-utilities-api
+- baseURL: https://api.coperniq.io/v1
+  baseurl_source: declared
   description: The Catalog Items API from Coperniq — 2 operation(s) for catalog items.
   name: Coperniq Catalog Items API
   slug: coperniq-catalog-items-api
@@ -189,7 +213,7 @@ apis:
   description: The Work Orders API from Coperniq — 9 operation(s) for work orders.
   name: Coperniq Work Orders API
   slug: coperniq-work-orders-api
-artifact_total: 69
+artifact_total: 73
 asyncapis:
 - description: ''
   name: Coperniq Webhooks
@@ -441,6 +465,36 @@ common:
   title: ''
   type: Website
   url: https://www.coperniq.io/
+- group: commercial
+  href: https://artifacts.apis.io/coperniq/terms/coperniq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coperniq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coperniq/privacy/coperniq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coperniq-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/coperniq/deprecation/coperniq-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/coperniq-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coperniq/eligibility/coperniq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coperniq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coperniq/ai-preferences/coperniq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coperniq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coperniq/data-license/coperniq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coperniq-data-license.yml
 created: '2026-07-17'
 description: 'Coperniq is an AI-powered operating system for residential and commercial contractors across solar, storage, HVAC, electrical, plumbing, and roofing trades, consolidating sales, project management, service operations, dispatch, and cashflow into one system. Its REST API (https://api.coperniq.io/v1) lets developers automate projects, opportunities, accounts, contacts, sites, assets, work orders, forms, quotes, invoices, bills, payments, and more, with API-key authentication, page-based pagination, per-key rate limiting, and outbound automation webhooks. Coperniq was surfaced as a portfolio company of Initialized Capital (sector: climate) and enriched into the API Evangelist network from its public developer surface.'
 finops:
@@ -461,13 +515,13 @@ modified: '2026-07-18'
 name: Coperniq
 nav: Providers
 network: true
-overview: 'Coperniq publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, ahJs API, Appointments API, and 25 more. Tagged areas include Company, Climate, Solar, Construction, and Field Service Management.
+overview: 'Coperniq publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including Accounts API, ahJs API, Appointments API, and 29 more. Tagged areas include Company, Climate, Solar, Construction, and Field Service Management.
 
 
   The Coperniq catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coperniq''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, pricing, and 28 more developer resources.'
+  Coperniq''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, pricing, and 34 more developer resources.'
 plans:
 - name: Coperniq Plans Pricing
   plan_count: 2
@@ -475,7 +529,7 @@ plans:
 - name: Coperniq Price Estimates
   plan_count: 0
   slug: coperniq-price-estimates
-random_paper: 1
+random_paper: 7
 rate_limits:
 - limit_count: 2
   name: Coperniq Rate Limits
@@ -495,30 +549,53 @@ rules:
   slug: coperniq-rules
 score:
   band: strong
-  composite: 59.2
+  composite: 57.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.36
+      facet: regulatory
+      mean: 13.2
+      score: 15.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.93
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 61.9
+    contract_quality: 61.5
     developer_ergonomics: 63.7
     discoverability: 71.7
-    operational_transparency: 60.5
-  previous_composite: 58.6
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 46.7
+      marker_coverage: 0.0
       total: 60
     mcp: first-party
     skills: derived
@@ -527,9 +604,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

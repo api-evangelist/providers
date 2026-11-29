@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.7
-  scored_at: '2026-11-06'
+  score: 14.3
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'NIP-01 defines the core Nostr protocol: event format (id, pubkey, created_at, kind, tags, content, sig), client-to-relay messages (EVENT, REQ, CLOSE), and relay-to-client messages (EVENT, OK, EOSE, CL'
@@ -157,7 +161,7 @@ plans:
 - name: Nostr Plans Pricing
   plan_count: 1
   slug: nostr-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 2
   name: Nostr Rate Limits
@@ -177,7 +181,23 @@ rules:
   slug: nostr-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 22.3
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    - against: base
+      contribution: 0.17
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 23.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.23
   coverage:
     artifact_dirs: 11
     catalog_earned: 47.8
@@ -187,24 +207,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 11.4
     contract_quality: 40.6
     developer_ergonomics: 0.0
     discoverability: 78.6
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 22.3
+  previous_composite: 21.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

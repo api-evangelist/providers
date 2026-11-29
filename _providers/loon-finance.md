@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.4
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -48,6 +52,7 @@ api_count: 1
 apis:
 - baseURL: https://loon.finance
   baseurl_source: spec
+  conformant_ops: 1
   description: Independent monthly reserve attestation reports.
   name: Loon Finance Attestations API
   slug: loon-finance-attestations-api
@@ -58,6 +63,7 @@ apis:
   slug: loon-finance-issuances-api
 - baseURL: https://loon.finance
   baseurl_source: spec
+  conformant_ops: 1
   description: Circulating and total CADC supply, overall and per chain.
   name: Loon Finance Supply API
   slug: loon-finance-supply-api
@@ -173,6 +179,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/loon-finance/terms/loon-finance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loon-finance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/loon-finance/privacy/loon-finance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loon-finance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/loon-finance/compliance/loon-finance-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/loon-finance-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/loon-finance/eligibility/loon-finance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/loon-finance-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/loon-finance/data-license/loon-finance-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loon-finance-data-license.yml
 created: '2026-07-17'
 description: Loon is a Calgary-based fintech and the issuer of CADC, a regulated, fiat-backed stablecoin pegged 1:1 to the Canadian dollar. Reserves are held in segregated cash deposits at ATB Financial and attested independently every month by HDCPA Professional Corporation, with FINTRAC compliance and a prospectus pre-filed with the Alberta Securities Commission. CADC is issued on Ethereum, Base, Polygon, Arbitrum, Linea, and Solana, and Loon acquired the token from Paytrie (launched 2021, $200M+ in cumulative volume). Loon publishes a small public, unauthenticated Transparency API exposing live circulating supply per chain, on-chain issuance (mint) events, and the monthly reserve-attestation history, backed by an llms.txt, a security.txt disclosure policy, and a public transparency dashboard.
 image: https://loon.finance/apple-touch-icon.png
@@ -181,14 +212,14 @@ modified: '2026-07-20'
 name: Loon Finance
 nav: Providers
 network: true
-overview: 'Loon Finance publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Attestations API, Issuances API, and Supply API. Tagged areas include Company, Fintech, Stablecoins, Cryptocurrency, and Payments.
+overview: 'Loon Finance publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Attestations API, Issuances API, and Supply API. Tagged areas include Company, Fintech, Stablecoins, Cryptocurrency, and Payments.
 
 
   The Loon Finance catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Loon Finance''s developer surface includes documentation, engineering blog, support, and 19 more developer resources.'
-random_paper: 9
+  Loon Finance''s developer surface includes documentation, engineering blog, support, and 24 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -204,9 +235,20 @@ rules:
   slug: loon-finance-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    base: 44.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.29
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 63.5
@@ -214,12 +256,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.6
+    access_clarity: 82.6
     contract_governance: 31.8
-    contract_quality: 45.5
+    contract_quality: 52.4
     developer_ergonomics: 18.5
     discoverability: 64.3
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +269,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 42.8
+  previous_composite: 45.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -244,8 +286,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

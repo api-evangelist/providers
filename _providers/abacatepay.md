@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,20 +39,21 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.2
-  scored_at: '2026-11-06'
+  score: 51.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 6
+- acting_count: 32
   human_in_the_loop: 0
-  name: Abacatepay Agentic Access
-  operation_count: 12
+  name: AbacatePay Agentic Access
+  operation_count: 68
   slug: abacatepay-agentic-access
-  summary_line: 12 operations · 6 acting
+  summary_line: 68 operations · 32 acting
 api_count: 1
 apis:
-- baseURL: https://api.abacatepay.com/v1
+- baseURL: https://api.abacatepay.com/v2
   baseurl_source: declared
   description: Outbound webhook event notifications (billing.created, billing.paid, billing.refunded, billing.failed, subscription.created, subscription.canceled) delivered with a webhookSecret query string and HMAC
   name: AbacatePay Webhooks
@@ -79,7 +83,72 @@ apis:
   description: Create, retrieve, and list withdrawals (payouts) to a Pix key.
   name: AbacatePay Withdraw API
   slug: abacatepay-withdraw-api
-artifact_total: 20
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Bank Statement API from AbacatePay — 1 operation(s) for bank statement.
+  name: AbacatePay Bank Statement API
+  slug: abacatepay-bank-statement-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Checkouts API from AbacatePay — 5 operation(s) for checkouts.
+  name: AbacatePay Checkouts API
+  slug: abacatepay-checkouts-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Coupons API from AbacatePay — 5 operation(s) for coupons.
+  name: AbacatePay Coupons API
+  slug: abacatepay-coupons-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Customer Portal API from AbacatePay — 1 operation(s) for customer portal.
+  name: AbacatePay Customer Portal API
+  slug: abacatepay-customer-portal-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Customers API from AbacatePay — 4 operation(s) for customers.
+  name: AbacatePay Customers API
+  slug: abacatepay-customers-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Payment Links API from AbacatePay — 5 operation(s) for payment links.
+  name: AbacatePay Payment Links API
+  slug: abacatepay-payment-links-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Payouts API from AbacatePay — 3 operation(s) for payouts.
+  name: AbacatePay Payouts API
+  slug: abacatepay-payouts-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Pix API from AbacatePay — 3 operation(s) for pix.
+  name: AbacatePay Pix API
+  slug: abacatepay-pix-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Products API from AbacatePay — 4 operation(s) for products.
+  name: AbacatePay Products API
+  slug: abacatepay-products-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Public Mrr API from AbacatePay — 4 operation(s) for public mrr.
+  name: AbacatePay Public Mrr API
+  slug: abacatepay-public-mrr-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Stores API from AbacatePay — 2 operation(s) for stores.
+  name: AbacatePay Stores API
+  slug: abacatepay-stores-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Subscriptions API from AbacatePay — 9 operation(s) for subscriptions.
+  name: AbacatePay Subscriptions API
+  slug: abacatepay-subscriptions-api
+- baseURL: https://api.abacatepay.com/v2
+  baseurl_source: declared
+  description: The Transparents API from AbacatePay — 6 operation(s) for transparents.
+  name: AbacatePay Transparents API
+  slug: abacatepay-transparents-api
+artifact_total: 33
 collections:
 - collection_type: open
   name: AbacatePay Billing API
@@ -160,7 +229,7 @@ description: AbacatePay is a Brazilian payment gateway built for developers and 
 finops:
 - has_sources: true
   method: generated
-  name: Abacatepay Finops
+  name: AbacatePay Finops
   primary_unit: ''
   service_category: Payment Processing
   slug: abacatepay-finops
@@ -175,7 +244,7 @@ modified: '2026-10-06'
 name: AbacatePay
 nav: Providers
 network: true
-overview: 'AbacatePay publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Billing API, Coupon API, and 3 more. Tagged areas include Payments, Pix, Brazil, Fintech, and Developers.
+overview: 'AbacatePay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Webhooks, Billing API, Coupon API, and 16 more. Tagged areas include Payments, Pix, Brazil, Fintech, and Developers.
 
 
   The AbacatePay catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -183,13 +252,13 @@ overview: 'AbacatePay publishes 6 API contracts indexed on the [APIs.io](https:/
 
   AbacatePay''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Abacatepay Plans Pricing
+- name: AbacatePay Plans Pricing
   plan_count: 2
   slug: abacatepay-plans-pricing
-random_paper: 3
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Abacatepay Rate Limits
+  name: AbacatePay Rate Limits
   slug: abacatepay-rate-limits
 rules:
 - authorship: generated
@@ -206,7 +275,24 @@ rules:
   slug: abacatepay-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 19.5
+      score: 5.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.41
   coverage:
     artifact_dirs: 19
     catalog_earned: 45.5
@@ -214,14 +300,14 @@ score:
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 51.3
+    contract_quality: 55.2
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 7.9
+    discoverability: 75.0
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -229,13 +315,19 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 30.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 20.0
+      marker_coverage: 0.0
       total: 25
     mcp: first-party
   regulatory:
@@ -243,9 +335,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 10.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -253,11 +345,11 @@ score:
 screenshot: https://apis.io/screenshots/abacatepay/abacatepay-2026-07-25T181328.png
 security:
 - kind: authentication
-  name: Abacatepay Authentication
+  name: AbacatePay Authentication
   slug: abacatepay-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Abacatepay Domain Security
+  name: AbacatePay Domain Security
   slug: abacatepay-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: abacatepay

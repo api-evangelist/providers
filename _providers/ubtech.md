@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.2
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: http://<robot-ip>:9090/v1
@@ -164,6 +168,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubtech/terms/ubtech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ubtech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ubtech/privacy/ubtech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ubtech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ubtech/eligibility/ubtech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ubtech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ubtech/ai-preferences/ubtech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ubtech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ubtech/data-license/ubtech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ubtech-data-license.yml
 created: '2026-07-17'
 description: UBTech Robotics is a Shenzhen-based robotics company building humanoid robots (the Walker series), commercial service robots (Cruzr, CADEBOT), AI education robots and kits (Yanshee, uKit, UGOT, Jimu), and consumer smart hardware (Alpha robots, AIRROBO). Its developer surface centers on the Yanshee educational humanoid, an open Raspberry Pi-based robot that exposes a device-local REST API (Yanshee Open ADK, Swagger 2.0) with an on-robot Swagger UI, a push-based subscription event surface, and Python, C, and Arduino SDKs published through the UBTEDU GitHub organization.
 image: https://avatars.githubusercontent.com/u/32864785?v=4
@@ -178,7 +207,7 @@ overview: 'UBTech publishes 1 API contract indexed on the [APIs.io](https://apis
   The UBTech catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  UBTech''s developer surface includes documentation, engineering blog, support, changelog, authentication, and 18 more developer resources.'
+  UBTech''s developer surface includes documentation, engineering blog, support, changelog, authentication, and 23 more developer resources.'
 random_paper: 11
 rules:
 - authorship: generated
@@ -195,22 +224,39 @@ rules:
   slug: ubtech-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.47
+      facet: regulatory
+      mean: 18.4
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.51
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 44.3
+    contract_quality: 46.7
     developer_ergonomics: 61.3
     discoverability: 66.1
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -218,7 +264,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 40.9
+  previous_composite: 44.5
   provenance:
     conformance: derived
     contracts:
@@ -234,8 +280,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -243,15 +289,15 @@ score:
 screenshot: https://apis.io/screenshots/ubtech/ubtech-2026-09-02T164832.png
 security:
 - kind: authentication
-  name: Ubtech Authentication
+  name: UBTech Authentication
   slug: ubtech-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Ubtech Domain Security
+  name: UBTech Domain Security
   slug: ubtech-domain-security
   summary_line: TLSv1.2 · DMARC
 - kind: vulnerability-disclosure
-  name: Ubtech Vulnerability Disclosure
+  name: UBTech Vulnerability Disclosure
   slug: ubtech-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 1

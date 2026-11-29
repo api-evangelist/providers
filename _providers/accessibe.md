@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.2
-  scored_at: '2026-11-06'
+  score: 44.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Accessibe Agentic Access
+  name: accessiBe Agentic Access
   operation_count: 7
   slug: accessibe-agentic-access
   summary_line: 7 operations · 4 acting
@@ -55,6 +59,29 @@ apis:
   baseurl_source: declared
   description: The Accounts API from accessiBe — 5 operation(s) for accounts.
   name: accessiBe Accounts API
+  phrasing_intents:
+  - id: getAccountsByAccountIdAccessWidgetLicensesByLicenseId
+    intent: Get an accessWidget license
+    question: What are the details of one accessWidget license for my account?
+  - id: patchAccountsByAccountIdAccessWidgetLicensesByLicenseId
+    intent: Update an accessWidget license
+    question: How do I change the plan or contact on an existing license?
+  - id: getAccountsByAccountIdAccessWidgetLicenses
+    intent: List accessWidget licenses
+    question: Which accessWidget licenses does my account have?
+  - id: postAccountsByAccountIdAccessWidgetLicenses
+    intent: Create an accessWidget license
+    question: How do I add a new accessWidget license for a customer?
+  - id: postAccountsByAccountIdAccessWidgetLicensesBatchCreate
+    intent: Create many accessWidget licenses at once
+    question: Can I create up to 150 licenses in one request?
+  - id: postAccountsByAccountIdAccessWidgetLicensesBatchUpdate
+    intent: Update many accessWidget licenses at once
+    question: Can I update several existing licenses in a single request?
+  - id: getAccountsByAccountIdAccessWidgetLicensesBatchByBatchId
+    intent: Check a batch license create or update
+    question: Did my batch license create succeed?
+  phrasing_ops: 7
   slug: accessibe-accounts-api
 artifact_total: 14
 common:
@@ -223,12 +250,42 @@ common:
   title: ''
   type: Overlay
   url: overlays/accessibe-partners-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/accessibe/terms/accessibe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/accessibe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/accessibe/privacy/accessibe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/accessibe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/accessibe/compliance/accessibe-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/accessibe-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/accessibe/eligibility/accessibe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/accessibe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/accessibe/ai-preferences/accessibe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/accessibe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/accessibe/data-license/accessibe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/accessibe-data-license.yml
 created: '2026-07-31'
 description: accessiBe is a web accessibility technology company whose products help organizations make websites and web applications usable by people with disabilities and compliant with WCAG, the ADA, Section 508, AODA and the European Accessibility Act. Its portfolio spans accessWidget (an AI-driven remediation layer and end-user accessibility interface installed via an embed script), accessScan (a free single-URL compliance checker), accessFlow (a developer-first accessibility testing and monitoring platform with an SDK for Playwright, Cypress and Selenium plus CI/CD integrations), and accessServices (expert audits, user testing by people with disabilities, file and PDF remediation, and VPAT authoring). Developer surfaces include a documented Partners API for programmatic accessWidget license management and a first-party accessFlow MCP server that connects IDE AI assistants to accessibility audit findings and remediation guidance.
 finops:
 - has_sources: true
   method: derived
-  name: Accessibe Finops
+  name: accessiBe Finops
   primary_unit: website
   service_category: ''
   slug: accessibe-finops
@@ -243,21 +300,21 @@ modified: '2026-07-31'
 name: accessiBe
 nav: Providers
 network: true
-overview: 'accessiBe publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, and 1 more. Tagged areas include Company, Accessibility, Web Accessibility, WCAG, and ADA Compliance.
+overview: 'accessiBe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Accounts API, and 1 more. Tagged areas include Company, Accessibility, Web Accessibility, WCAG, and ADA Compliance.
 
 
   The accessiBe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  accessiBe''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  accessiBe''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
-- name: Accessibe Plans Pricing
+- name: accessiBe Plans Pricing
   plan_count: 7
   slug: accessibe-plans-pricing
-- name: Accessibe Price Estimates
+- name: accessiBe Price Estimates
   plan_count: 0
   slug: accessibe-price-estimates
-random_paper: 18
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -274,22 +331,39 @@ rules:
 score:
   band: strong
   composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.7
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 18.2
-    contract_quality: 57.1
+    contract_quality: 62.2
     developer_ergonomics: 49.4
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 55.3
+    operational_transparency: 26.2
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +379,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,15 +389,15 @@ score:
 screenshot: https://apis.io/screenshots/accessibe/accessibe-2026-08-07T160757.png
 security:
 - kind: authentication
-  name: Accessibe Authentication
+  name: accessiBe Authentication
   slug: accessibe-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Accessibe Domain Security
+  name: accessiBe Domain Security
   slug: accessibe-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Accessibe Trust Center
+  name: accessiBe Trust Center
   slug: accessibe-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3

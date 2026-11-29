@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
-  name: Santander Uk Agentic Access
+  name: Santander UK Agentic Access
   operation_count: 86
   slug: santander-uk-agentic-access
   summary_line: 86 operations · 20 acting
@@ -358,14 +362,14 @@ modified: '2026-07-23'
 name: Santander UK
 nav: Providers
 network: true
-overview: 'Santander UK publishes 34 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
+overview: 'Santander UK publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 34 APIs, including Account Access Consents API, Accounts API, ATM API, and 31 more. Tagged areas include Financial Services, Banking, Open Banking, PSD2, and OBIE.
 
 
   The Santander UK catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Santander UK''s developer surface includes authentication, documentation, sandbox, and 23 more developer resources.'
-random_paper: 5
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 110
@@ -380,15 +384,32 @@ rules:
     warn: 7
   slug: santander-uk-rules
 scopes:
-- name: Santander Uk Scopes
+- name: Santander UK Scopes
   scope_count: 3
   slug: santander-uk-scopes
   summary_line: 3 scopes · clientCredentials/authorizationCode
 score:
   band: thin
-  composite: 37.0
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.29
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -396,12 +417,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 46.9
+    contract_quality: 53.3
     developer_ergonomics: 43.5
     discoverability: 78.6
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -410,7 +431,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.0
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -430,9 +451,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 40.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -440,11 +461,11 @@ score:
 screenshot: https://apis.io/screenshots/santander-uk/santander-uk-2026-09-02T154404.png
 security:
 - kind: authentication
-  name: Santander Uk Authentication
+  name: Santander UK Authentication
   slug: santander-uk-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Santander Uk Domain Security
+  name: Santander UK Domain Security
   slug: santander-uk-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

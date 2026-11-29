@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: conformant
     agent_skills: unknown
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 45.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 82
   human_in_the_loop: 0
-  name: Augur Trade Com Agentic Access
+  name: augur-trade-com Agentic Access
   operation_count: 87
   slug: augur-trade-com-agentic-access
   summary_line: 87 operations · 82 acting
@@ -59,6 +64,7 @@ apis:
   slug: augur-trade-com-forensics-lobe-api
 - baseURL: https://augur-trade.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Hub API from augur-trade-com — 6 operation(s) for hub.
   name: augur-trade-com Hub API
   slug: augur-trade-com-hub-api
@@ -104,6 +110,11 @@ apis:
   slug: augur-trade-com-world-map-api
 artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/augur-trade-com/mcp/augur-trade-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/augur-trade-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/augur-trade-com/agentic-access/augur-trade-com-agentic-access.yml
   title: ''
@@ -188,6 +199,21 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://augur-trade.com/hub/docs.html
+- group: commercial
+  href: https://artifacts.apis.io/augur-trade-com/terms/augur-trade-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/augur-trade-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/augur-trade-com/privacy/augur-trade-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/augur-trade-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/augur-trade-com/eligibility/augur-trade-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/augur-trade-com-eligibility.yml
 created: '2026-10-29'
 description: A.U.G.U.R is an autonomous trading agent platform for Solana and 13 EVM chains, offering AI‑driven token analysis, automated trade execution, copy‑trading, and risk management via a web app, Telegram integration, and Android app. Users can run tools via MCP or HTTP, pay per call in USDC or SOL, and access a live demo without sign‑up. The service provides a marketplace of tools for on‑chain data, price alerts, and AI insights, with a transparent fee structure (2% on buys, free sells) and holder revenue sharing.
 image: https://augur-trade.com/icon-512.png
@@ -196,14 +222,14 @@ modified: '2026-10-29'
 name: augur-trade-com
 nav: Providers
 network: true
-overview: 'augur-trade-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Chain Cortex API, Forensics Lobe API, Hub API, and 8 more. Tagged areas include Company, Finance, Cryptocurrency, Trading, and Automation.
+overview: 'augur-trade-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Chain Cortex API, Forensics Lobe API, Hub API, and 8 more. Tagged areas include Company, Finance, Cryptocurrency, Trading, and Automation.
 
 
   The augur-trade-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  augur-trade-com''s developer surface includes authentication, documentation, API reference, and 15 more developer resources.'
-random_paper: 21
+  augur-trade-com''s developer surface includes authentication, documentation, API reference, and 19 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -218,27 +244,44 @@ rules:
     warn: 5
   slug: augur-trade-com-rules
 scopes:
-- name: Augur Trade Com Scopes
+- name: augur-trade-com Scopes
   scope_count: 0
   slug: augur-trade-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 31.6
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.94
+      facet: regulatory
+      mean: 20.6
+      score: 26.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.27
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 27
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 51.2
-    developer_ergonomics: 31.4
-    discoverability: 73.2
+    contract_quality: 57.8
+    developer_ergonomics: 44.5
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -246,7 +289,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 36.9
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -255,27 +298,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 11
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 security:
 - kind: authentication
-  name: Augur Trade Com Authentication
+  name: augur-trade-com Authentication
   slug: augur-trade-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Augur Trade Com Domain Security
+  name: augur-trade-com Domain Security
   slug: augur-trade-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

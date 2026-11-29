@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Apache Pdfbox Agentic Access
+  name: Apache PDFBox Agentic Access
   operation_count: 8
   slug: apache-pdfbox-agentic-access
   summary_line: 8 operations · 4 acting
@@ -155,37 +159,37 @@ created: '2026-03-16'
 description: Apache PDFBox is an open-source Java library for working with PDF documents. It allows creation of new PDF documents, manipulation of existing documents, and the ability to extract content from documents with support for digital signatures.
 examples:
 - key_count: 3
-  name: Apache Pdfbox Create Document Request Example
+  name: Apache PDFBox Create Document Request Example
   slug: apache-pdfbox-create-document-request-example
 - key_count: 5
-  name: Apache Pdfbox Document Info Example
+  name: Apache PDFBox Document Info Example
   slug: apache-pdfbox-document-info-example
 - key_count: 7
-  name: Apache Pdfbox Document Metadata Example
+  name: Apache PDFBox Document Metadata Example
   slug: apache-pdfbox-document-metadata-example
 - key_count: 4
-  name: Apache Pdfbox Form Field Example
+  name: Apache PDFBox Form Field Example
   slug: apache-pdfbox-form-field-example
 - key_count: 2
-  name: Apache Pdfbox Form Fields Example
+  name: Apache PDFBox Form Fields Example
   slug: apache-pdfbox-form-fields-example
 - key_count: 2
-  name: Apache Pdfbox Merge Request Example
+  name: Apache PDFBox Merge Request Example
   slug: apache-pdfbox-merge-request-example
 - key_count: 4
-  name: Apache Pdfbox Page Info Example
+  name: Apache PDFBox Page Info Example
   slug: apache-pdfbox-page-info-example
 - key_count: 3
-  name: Apache Pdfbox Page List Example
+  name: Apache PDFBox Page List Example
   slug: apache-pdfbox-page-list-example
 - key_count: 4
-  name: Apache Pdfbox Sign Request Example
+  name: Apache PDFBox Sign Request Example
   slug: apache-pdfbox-sign-request-example
 - key_count: 1
-  name: Apache Pdfbox Split Request Example
+  name: Apache PDFBox Split Request Example
   slug: apache-pdfbox-split-request-example
 - key_count: 4
-  name: Apache Pdfbox Text Extraction Result Example
+  name: Apache PDFBox Text Extraction Result Example
   slug: apache-pdfbox-text-extraction-result-example
 features:
 - description: Extract plain text and structured content from PDF documents
@@ -205,7 +209,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Pdfbox Finops
+  name: Apache PDFBox Finops
   primary_unit: request
   service_category: API
   slug: apache-pdfbox-finops
@@ -255,37 +259,37 @@ json_schemas:
   property_count: 4
   slug: apache-pdfbox-text-extraction-result
 json_structures:
-- name: Apache Pdfbox Create Document Request Structure
+- name: Apache PDFBox Create Document Request Structure
   property_count: 3
   slug: apache-pdfbox-create-document-request-structure
-- name: Apache Pdfbox Document Info Structure
+- name: Apache PDFBox Document Info Structure
   property_count: 5
   slug: apache-pdfbox-document-info-structure
-- name: Apache Pdfbox Document Metadata Structure
+- name: Apache PDFBox Document Metadata Structure
   property_count: 7
   slug: apache-pdfbox-document-metadata-structure
-- name: Apache Pdfbox Form Field Structure
+- name: Apache PDFBox Form Field Structure
   property_count: 4
   slug: apache-pdfbox-form-field-structure
-- name: Apache Pdfbox Form Fields Structure
+- name: Apache PDFBox Form Fields Structure
   property_count: 2
   slug: apache-pdfbox-form-fields-structure
-- name: Apache Pdfbox Merge Request Structure
+- name: Apache PDFBox Merge Request Structure
   property_count: 2
   slug: apache-pdfbox-merge-request-structure
-- name: Apache Pdfbox Page Info Structure
+- name: Apache PDFBox Page Info Structure
   property_count: 4
   slug: apache-pdfbox-page-info-structure
-- name: Apache Pdfbox Page List Structure
+- name: Apache PDFBox Page List Structure
   property_count: 3
   slug: apache-pdfbox-page-list-structure
-- name: Apache Pdfbox Sign Request Structure
+- name: Apache PDFBox Sign Request Structure
   property_count: 4
   slug: apache-pdfbox-sign-request-structure
-- name: Apache Pdfbox Split Request Structure
+- name: Apache PDFBox Split Request Structure
   property_count: 1
   slug: apache-pdfbox-split-request-structure
-- name: Apache Pdfbox Text Extraction Result Structure
+- name: Apache PDFBox Text Extraction Result Structure
   property_count: 4
   slug: apache-pdfbox-text-extraction-result-structure
 jsonld:
@@ -306,13 +310,13 @@ overview: 'Apache PDFBox is listed with 5 APIs on the [APIs.io](https://apis.io/
 
   Apache PDFBox''s developer surface includes documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: Apache Pdfbox Plans Pricing
+- name: Apache PDFBox Plans Pricing
   plan_count: 3
   slug: apache-pdfbox-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Apache Pdfbox Rate Limits
+  name: Apache PDFBox Rate Limits
   slug: apache-pdfbox-rate-limits
 rules:
 - authorship: generated
@@ -340,7 +344,24 @@ rules:
   slug: apache-pdfbox-spectral-rules
 score:
   band: emerging
-  composite: 20.5
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 21.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.25
   coverage:
     artifact_dirs: 19
     catalog_earned: 61.0
@@ -350,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 19.0
+    contract_quality: 23.0
     developer_ergonomics: 11.9
     discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 20.5
+    operational_transparency: 21.4
+  previous_composite: 21.3
   provenance:
     agentic_access: derived
     contracts:
@@ -370,8 +391,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -379,11 +400,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-pdfbox/apache-pdfbox-2026-06-20T172133.png
 security:
 - kind: domain-security
-  name: Apache Pdfbox Domain Security
+  name: Apache PDFBox Domain Security
   slug: apache-pdfbox-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Pdfbox Vulnerability Disclosure
+  name: Apache PDFBox Vulnerability Disclosure
   slug: apache-pdfbox-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-pdfbox

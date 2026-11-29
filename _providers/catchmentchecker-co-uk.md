@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: false
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Catchmentchecker Co Uk Agentic Access
+  name: Catchment Checker Agentic Access
   operation_count: 5
   slug: catchmentchecker-co-uk-agentic-access
   summary_line: 5 operations · 4 acting
@@ -54,6 +26,7 @@ apis:
   slug: catchmentchecker-co-uk-guide-api
 - baseURL: https://catchmentchecker.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Catchment Checker — 1 operation(s) for mcp.
   name: Catchment Checker MCP API
   slug: catchmentchecker-co-uk-mcp-api
@@ -170,6 +143,26 @@ common:
   title: ''
   type: Documentation
   url: https://catchmentchecker.co.uk/waiting-lists-and-appeals/
+- group: commercial
+  href: https://artifacts.apis.io/catchmentchecker-co-uk/terms/catchmentchecker-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catchmentchecker-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/catchmentchecker-co-uk/privacy/catchmentchecker-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catchmentchecker-co-uk-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/catchmentchecker-co-uk/ai-preferences/catchmentchecker-co-uk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/catchmentchecker-co-uk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/catchmentchecker-co-uk/data-license/catchmentchecker-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/catchmentchecker-co-uk-data-license.yml
 created: '2026-11-04'
 description: Catchment Checker provides a school catchment area checking tool and map for England, explaining how councils publish maps and how admission criteria and oversubscription affect school placements. It offers guidance on finding catchment maps, understanding decision factors, and navigating waiting lists and appeals.
 image: https://catchmentchecker.co.uk/og.png
@@ -178,17 +171,17 @@ mcp_servers:
 - description: Remote MCP server at catchmentchecker.co.uk.
   name: Catchment Checker MCP Server
   slug: catchmentchecker-co-uk-mcp-yml
-modified: '2026-11-04'
+modified: '2026-11-09'
 name: Catchment Checker
 nav: Providers
 network: true
-overview: 'Catchment Checker publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Guide API and MCP API. Tagged areas include Education, United Kingdom, Schools, Catchment, and Mapping.
+overview: 'Catchment Checker publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Guide API and MCP API. Tagged areas include Education, United Kingdom, Schools, Catchment, and Mapping.
 
 
   The Catchment Checker catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Catchment Checker''s developer surface includes authentication, documentation, and 22 more developer resources.'
+  Catchment Checker''s developer surface includes authentication, documentation, and 26 more developer resources.'
 random_paper: 16
 rules:
 - authorship: generated
@@ -203,63 +196,17 @@ rules:
     info: 4
     warn: 1
   slug: catchmentchecker-co-uk-rules
-score:
-  band: thin
-  composite: 28.3
-  coverage:
-    artifact_dirs: 15
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 16.7
-    discoverability: 65.0
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-kingdom
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - europe
-    - united-kingdom-ireland
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Education & Research
-    regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Catchmentchecker Co Uk Authentication
+  name: Catchment Checker Authentication
   slug: catchmentchecker-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Catchmentchecker Co Uk Domain Security
+  name: Catchment Checker Domain Security
   slug: catchmentchecker-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Catchmentchecker Co Uk Vulnerability Disclosure
+  name: Catchment Checker Vulnerability Disclosure
   slug: catchmentchecker-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: catchmentchecker-co-uk

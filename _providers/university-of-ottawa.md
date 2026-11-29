@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.7
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The University of Ottawa''s own SAML 2.0 identity provider and its published federation metadata. Probed 2026-09-01: https://fca-caf.uottawa.ca/idp/shibboleth returns HTTP 200 application/xml (7,299 by'
@@ -62,31 +66,36 @@ apis:
   slug: ror
 - baseURL: https://ruor.uottawa.ca/server/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Authn API from University of Ottawa — 1 operation(s) for authn.
   name: University of Ottawa Authn API
   slug: university-of-ottawa-authn-api
 - baseURL: https://ruor.uottawa.ca/server/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Core API from University of Ottawa — 6 operation(s) for core.
   name: University of Ottawa Core API
   slug: university-of-ottawa-core-api
 - baseURL: https://ruor.uottawa.ca/server/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The Discover API from University of Ottawa — 1 operation(s) for discover.
   name: University of Ottawa Discover API
   slug: university-of-ottawa-discover-api
-- baseURL: https://ruor.uottawa.ca/server/api
-  baseurl_source: declared
+- baseURL: https://www.uottawa.ca/en/jsonapi
+  baseurl_source: contract
+  conformant_ops: 2
   description: The Node API from University of Ottawa — 3 operation(s) for node.
   name: University of Ottawa Node API
   slug: university-of-ottawa-node-api
-- baseURL: https://ruor.uottawa.ca/server/api
-  baseurl_source: declared
+- baseURL: https://ruor.uottawa.ca/server/oai
+  baseurl_source: contract
   description: The Request API from University of Ottawa — 1 operation(s) for request.
   name: University of Ottawa Request API
   slug: university-of-ottawa-request-api
-- baseURL: https://ruor.uottawa.ca/server/api
-  baseurl_source: declared
+- baseURL: https://www.uottawa.ca/en/jsonapi
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Taxonomy Term API from University of Ottawa — 1 operation(s) for taxonomy term.
   name: University of Ottawa Taxonomy Term API
   slug: university-of-ottawa-taxonomy-term-api
@@ -95,13 +104,19 @@ apis:
   description: The UO Research (Recherche UO Research) DSpace REST API API from University of Ottawa — 1 operation(s) for uo research (recherche uo research) dspace rest api.
   name: University of Ottawa UO Research (Recherche UO Research) DSpace REST API
   slug: university-of-ottawa-uo-research-recherche-uo-research-dspace-rest-api-api
-- baseURL: https://ruor.uottawa.ca/server/api
-  baseurl_source: declared
+- baseURL: https://www.uottawa.ca/en/jsonapi
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Uottawa.ca Content JSON:API API from University of Ottawa — 1 operation(s) for uottawa.ca content json:api.
   name: University of Ottawa Uottawa.ca Content JSON:API API
   slug: university-of-ottawa-uottawa-ca-content-json-api-api
 artifact_total: 26
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-ottawa/capabilities/university-of-ottawa-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-ottawa-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -229,20 +244,25 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-ottawa/privacy/university-of-ottawa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-ottawa-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Ottawa (uOttawa / Universite d''Ottawa) is a public bilingual research university in Ottawa, Ontario, Canada, and the largest English-French bilingual university in the world. Its programmable footprint is small, undocumented, and almost entirely a by-product of the platforms it runs rather than anything it sells or supports: uOttawa publishes no developer portal, no API gateway, no OpenAPI, no llms.txt and no security.txt, and api.uottawa.ca and developer.uottawa.ca do not resolve. What it does operate itself, on its own hosts, is worth naming precisely. uO Research (Recherche uO Research) at ruor.uottawa.ca is a self-hosted DSpace 8.3 institutional repository exposing a public REST/HATEOAS API and an OAI-PMH 2.0 provider with fourteen metadata formats; www.uottawa.ca serves an undocumented but fully anonymous Drupal JSON:API surface advertising 287 resource types; and fca-caf.uottawa.ca runs the institution''s own Shibboleth SAML 2.0 identity provider, registered
   in the Canadian Access Federation by CANARIE and interfederated through eduGAIN. Everything else that looks like a uOttawa API belongs to a vendor: the Omni library discovery layer is Ex Libris Primo VE via the OCUL consortium, the course catalogue at catalogue.uottawa.ca is Leepfrog CourseLeaf (CNAME uottawa-ca-public.courseleaf.com), and the research-data collection is a Borealis (Dataverse) tenancy. Those are recorded here as tenant relationships, never as uOttawa contracts. The institution is also a registrant in three identifier registries - DataCite (member UOTT, repository uott.library, prefix 10.20381), Crossref (members 7569 and 16151), and ROR (03c4mmv16) - which is a fact about uOttawa even though the registries'' own APIs are not.'
 examples:
 - key_count: 3
-  name: University Of Ottawa Ruor Communities Example
+  name: University of Ottawa Ruor Communities Example
   slug: university-of-ottawa-ruor-communities-example
 - key_count: 3
-  name: University Of Ottawa Www Jsonapi Article Example
+  name: University of Ottawa Www Jsonapi Article Example
   slug: university-of-ottawa-www-jsonapi-article-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Ottawa Finops
+  name: University of Ottawa Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-ottawa-finops
@@ -265,21 +285,21 @@ modified: '2026-09-16'
 name: University of Ottawa
 nav: Providers
 network: true
-overview: 'University of Ottawa publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authn API, Core API, Discover API, and 12 more. Tagged areas include University, Higher Education, Education, Canada, and Ontario.
+overview: 'University of Ottawa publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Authn API, Core API, Discover API, and 12 more. Tagged areas include University, Higher Education, Education, Canada, and Ontario.
 
 
   The University of Ottawa catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Ottawa''s developer surface includes GitHub presence, support, engineering blog, code examples, authentication, and 23 more developer resources.'
+  University of Ottawa''s developer surface includes GitHub presence, support, engineering blog, code examples, authentication, and 25 more developer resources.'
 plans:
-- name: University Of Ottawa Plans Pricing
+- name: University of Ottawa Plans Pricing
   plan_count: 2
   slug: university-of-ottawa-plans-pricing
-random_paper: 17
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: University Of Ottawa Rate Limits
+  name: University of Ottawa Rate Limits
   slug: university-of-ottawa-rate-limits
 rules:
 - authorship: generated
@@ -295,22 +315,33 @@ rules:
   slug: university-of-ottawa-rules
 score:
   band: thin
-  composite: 34.7
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 18.4
+      score: 22.5
+      weight: 0.15
+    base: 34.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.35
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 62.5
     catalog_earned_first_party: 5.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 15.2
-    contract_quality: 60.0
+    contract_quality: 65.5
     developer_ergonomics: 23.8
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -318,7 +349,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 33.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     conformance: first-party
     contracts:
@@ -331,9 +368,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -342,11 +379,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-ottawa/university-of-ottawa-2026-06-20T200215.png
 security:
 - kind: authentication
-  name: University Of Ottawa Authentication
+  name: University of Ottawa Authentication
   slug: university-of-ottawa-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: University Of Ottawa Domain Security
+  name: University of Ottawa Domain Security
   slug: university-of-ottawa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-ottawa

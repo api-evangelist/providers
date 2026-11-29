@@ -1,9 +1,9 @@
 ---
 access_model:
   confidence: medium
-  label: Requires approval
+  label: Enterprise · Requires approval
   onboarding: approval
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
   - authentication
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -96,7 +100,7 @@ apis:
   description: The service API from Isovalent — 2 operation(s) for service.
   name: Isovalent Service API
   slug: isovalent-service-api
-artifact_total: 26
+artifact_total: 57
 collections:
 - collection_type: open
   name: Cilium bgp API
@@ -126,6 +130,36 @@ collections:
   name: Cilium bgp service API
   slug: open-isovalent-service-api
 common:
+- group: design
+  href: https://artifacts.apis.io/isovalent/rules/isovalent-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/isovalent-rules.yml
+- group: design
+  href: https://artifacts.apis.io/isovalent/json-ld/isovalent-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/isovalent-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/isovalent/vocabulary/isovalent-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/isovalent-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/isovalent/hosts/isovalent-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/isovalent-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/isovalent/integrations/isovalent-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/isovalent-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/isovalent/vendors/isovalent-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/isovalent-vendors.yml
 - group: other
   href: https://artifacts.apis.io/isovalent/capabilities/isovalent-capability-edges.yml
   title: ''
@@ -283,10 +317,6 @@ common:
   url: https://docs.cilium.io/en/stable/community/roadmap/
 - group: operate
   title: ''
-  type: Support
-  url: https://isovalent.com/support/
-- group: operate
-  title: ''
   type: Community
   url: https://cilium.io/get-involved/
 - group: commercial
@@ -295,29 +325,128 @@ common:
   url: https://isovalent.com/pricing/
 - group: commercial
   title: ''
-  type: TermsOfService
-  url: https://isovalent.com/terms-of-service/
-- group: commercial
-  title: ''
   type: PrivacyPolicy
   url: https://isovalent.com/privacy-policy/
 created: '2026-07-17'
 description: Isovalent is the company founded in 2017 by the creators of Cilium, the eBPF-based networking, security, and observability platform for Kubernetes and cloud-native infrastructure. Isovalent builds and maintains the open source Cilium project (a CNCF graduated project), the Hubble observability layer, and the Tetragon runtime security engine, and offers commercial Isovalent Enterprise for Cilium and Isovalent Enterprise for Tetragon distributions with hardened builds, support, and advanced features. Cilium replaces kube-proxy and traditional CNI plugins with identity-aware, eBPF-powered dataplane networking, network policy, service mesh, multi-cluster mesh, and deep flow-level observability. The developer surface spans the JSON REST API served by the cilium-agent, the cilium-health connectivity API, the gRPC Hubble Observer/Relay flow APIs, first-party Go client packages, and the cilium and hubble command-line tools. Isovalent was acquired by Cisco in 2024 and its technology
   now underpins Cisco's cloud-native security portfolio.
+finops:
+- has_sources: true
+  method: derived
+  name: Isovalent Finops
+  primary_unit: ''
+  service_category: ''
+  slug: isovalent-finops
+  template: true
 image: https://isovalent.com/favicon.ico
+json_schemas:
+- name: BgpPeer
+  property_count: 18
+  slug: isovalent-bgp-peer
+- name: BgpRoutePolicy
+  property_count: 4
+  slug: isovalent-bgp-route-policy
+- name: BgpRoute
+  property_count: 4
+  slug: isovalent-bgp-route
+- name: ClusterNodeStatus
+  property_count: 4
+  slug: isovalent-cluster-node-status
+- name: DaemonConfiguration
+  property_count: 2
+  slug: isovalent-daemon-configuration
+- name: DaemonConfigurationSpec
+  property_count: 2
+  slug: isovalent-daemon-configuration-spec
+- name: DebugInfo
+  property_count: 11
+  slug: isovalent-debug-info
+- name: DNSLookup
+  property_count: 7
+  slug: isovalent-dnslookup
+- name: EndpointConfigurationSpec
+  property_count: 2
+  slug: isovalent-endpoint-configuration-spec
+- name: EndpointConfigurationStatus
+  property_count: 3
+  slug: isovalent-endpoint-configuration-status
+- name: EndpointHealth
+  property_count: 4
+  slug: isovalent-endpoint-health
+- name: Endpoint
+  property_count: 3
+  slug: isovalent-endpoint
+- name: HealthResponse
+  property_count: 3
+  slug: isovalent-health-response
+- name: HealthStatusResponse
+  property_count: 4
+  slug: isovalent-health-status-response
+- name: IdentityEndpoints
+  property_count: 2
+  slug: isovalent-identity-endpoints
+- name: Identity
+  property_count: 3
+  slug: isovalent-identity
+- name: IPAMResponse
+  property_count: 4
+  slug: isovalent-ipamresponse
+- name: IPListEntry
+  property_count: 5
+  slug: isovalent-iplist-entry
+- name: LabelConfiguration
+  property_count: 2
+  slug: isovalent-label-configuration
+- name: LabelConfigurationSpec
+  property_count: 1
+  slug: isovalent-label-configuration-spec
+- name: LRPSpec
+  property_count: 7
+  slug: isovalent-lrpspec
+- name: NameManager
+  property_count: 2
+  slug: isovalent-name-manager
+- name: NodeID
+  property_count: 2
+  slug: isovalent-node-id
+- name: Policy
+  property_count: 2
+  slug: isovalent-policy
+- name: Prefilter
+  property_count: 2
+  slug: isovalent-prefilter
+- name: Service
+  property_count: 2
+  slug: isovalent-service
+- name: StatusResponse
+  property_count: 31
+  slug: isovalent-status-response
+jsonld:
+- class_count: 120
+  name: Isovalent Context
+  property_count: 353
+  slug: isovalent-context
 layout: provider
 modified: '2026-08-19'
 name: Isovalent
 nav: Providers
 network: true
-overview: 'Isovalent publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bgp API, Connectivity API, Daemon API, and 7 more. Tagged areas include Company, Networking, Kubernetes, eBPF, and Security.
+overview: 'Isovalent publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Bgp API, Connectivity API, Daemon API, and 7 more. Tagged areas include Company, Networking, Kubernetes, eBPF, and Security.
 
 
-  The Isovalent catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Isovalent catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Isovalent''s developer surface includes CLI, authentication, changelog, sandbox, documentation, API reference, getting-started guide, and 31 more developer resources.'
-random_paper: 21
+  Isovalent''s developer surface includes CLI, authentication, changelog, sandbox, documentation, API reference, getting-started guide, and 35 more developer resources.'
+plans:
+- name: Isovalent Plans Pricing
+  plan_count: 0
+  slug: isovalent-plans-pricing
+random_paper: 19
+rate_limits:
+- limit_count: 0
+  name: Isovalent Rate Limits
+  slug: isovalent-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 82
@@ -333,23 +462,40 @@ rules:
   slug: isovalent-rules
 score:
   band: developing
-  composite: 42.8
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.67
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 41.5
+    artifact_dirs: 42
+    catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.5
+    catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 4.2
   facets:
-    access_clarity: 10.5
-    contract_governance: 18.2
-    contract_quality: 36.5
-    developer_ergonomics: 78.0
+    access_clarity: 8.5
+    contract_governance: 22.0
+    contract_quality: 54.5
+    developer_ergonomics: 75.6
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 42.8
+    operational_transparency: 40.5
+  previous_composite: 42.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -366,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -388,7 +534,7 @@ security:
   summary_line: contact published
 skill_count: 2
 skills:
-- name: Inspect Cilium endpoints and identities
+- name: inspect-cilium-endpoints-and-identities
   slug: isovalent-inspect-endpoints-and-identities
 - name: Observe network flows with Hubble
   slug: isovalent-observe-network-flows-with-hubble

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,18 +41,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 19
-  human_in_the_loop: 1
+- acting_count: 60
+  human_in_the_loop: 4
   name: Amazon Interactive Video Service Agentic Access
-  operation_count: 30
+  operation_count: 97
   slug: amazon-interactive-video-service-agentic-access
-  summary_line: 30 operations · 19 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 97 operations · 60 acting · 4 human-in-the-loop
+api_count: 29
 apis:
 - baseURL: https://ivs.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -191,12 +195,12 @@ apis:
   description: The UpdateChannel API from Amazon Interactive Video Service — 1 operation(s) for updatechannel.
   name: Amazon Interactive Video Service UpdateChannel API
   slug: amazon-interactive-video-service-updatechannel-api
-- baseURL: https://ivs.us-east-1.amazonaws.com
+- baseURL: https://ivsrealtime.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Interactive Video Service Operations API from Amazon Interactive Video Service — 67 operation(s) for interactive video service operations.
   name: Amazon Interactive Video Service Interactive Video Service Operations API
   slug: amazon-interactive-video-service-operations-api
-artifact_total: 419
+artifact_total: 480
 collections:
 - collection_type: postman
   name: Amazon Interactive Video Service BatchGetChannel API
@@ -367,6 +371,107 @@ collections:
   name: Amazon Interactive Video Service BatchGetChannel UpdateChannel API
   slug: open-amazon-interactive-video-service-updatechannel-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/rules/amazon-interactive-video-service-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-interactive-video-service-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/rules/amazon-interactive-video-service-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-interactive-video-service-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/rules/amazon-interactive-video-service-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-interactive-video-service-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/vocabulary/amazon-interactive-video-service-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-interactive-video-service-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/data-model/amazon-interactive-video-service-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-interactive-video-service-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-interactive-video-service/changelog/amazon-interactive-video-service-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-interactive-video-service-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/conventions/amazon-interactive-video-service-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-interactive-video-service-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/conventions/amazon-interactive-video-service-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-interactive-video-service-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/errors/amazon-interactive-video-service-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-interactive-video-service-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-interactive-video-service/conformance/amazon-interactive-video-service-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-interactive-video-service-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-interactive-video-service/llms/amazon-interactive-video-service-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-interactive-video-service-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-interactive-video-service/well-known/amazon-interactive-video-service-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-interactive-video-service-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-interactive-video-service/well-known/amazon-interactive-video-service-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-interactive-video-service-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/hosts/amazon-interactive-video-service-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-interactive-video-service-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/vendors/amazon-interactive-video-service-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-interactive-video-service-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-interactive-video-service/packages/amazon-interactive-video-service-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-interactive-video-service-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-interactive-video-service/packages/amazon-interactive-video-service-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-interactive-video-service-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-interactive-video-service/plans/amazon-interactive-video-service-plans-pricing.yml
   title: ''
@@ -483,6 +588,36 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/amazon-interactive-video-service-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/amazon-interactive-video-service/terms/amazon-interactive-video-service-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-interactive-video-service-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/privacy/amazon-interactive-video-service-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-interactive-video-service-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/compliance/amazon-interactive-video-service-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-interactive-video-service-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-interactive-video-service/eligibility/amazon-interactive-video-service-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-interactive-video-service-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-interactive-video-service/ai-preferences/amazon-interactive-video-service-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-interactive-video-service-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-interactive-video-service/data-license/amazon-interactive-video-service-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-interactive-video-service-data-license.yml
 created: '2026-03-16'
 description: Amazon Interactive Video Service (Amazon IVS) is a managed live streaming solution designed to provide interactive video experiences. It handles the operational complexity of live streaming so you can focus on building engaging applications.
 examples:
@@ -799,6 +934,186 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-interactive-video-service.png
 json_schemas:
+- name: BatchGetChannelRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-batch-get-channel-request
+- name: BatchGetChannelResponse
+  property_count: 9
+  slug: amazon-interactive-video-service-batch-get-channel-response
+- name: BatchGetStreamKeyRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-batch-get-stream-key-request
+- name: BatchGetStreamKeyResponse
+  property_count: 9
+  slug: amazon-interactive-video-service-batch-get-stream-key-response
+- name: BatchStartViewerSessionRevocationRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-batch-start-viewer-session-revocation-request
+- name: BatchStartViewerSessionRevocationResponse
+  property_count: 8
+  slug: amazon-interactive-video-service-batch-start-viewer-session-revocation-response
+- name: CreateChannelRequest
+  property_count: 13
+  slug: amazon-interactive-video-service-create-channel-request
+- name: CreateChannelResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-create-channel-response
+- name: CreateIngestConfigurationRequest
+  property_count: 8
+  slug: amazon-interactive-video-service-create-ingest-configuration-request
+- name: CreateRecordingConfigurationRequest
+  property_count: 6
+  slug: amazon-interactive-video-service-create-recording-configuration-request
+- name: CreateRecordingConfigurationResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-create-recording-configuration-response
+- name: CreateStreamKeyRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-create-stream-key-request
+- name: CreateStreamKeyResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-create-stream-key-response
+- name: DeleteChannelRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-channel-request
+- name: DeletePlaybackKeyPairRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-playback-key-pair-request
+- name: DeletePlaybackKeyPairResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-delete-playback-key-pair-response
+- name: DeleteRecordingConfigurationRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-recording-configuration-request
+- name: DeleteStreamKeyRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-delete-stream-key-request
+- name: GetChannelRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-channel-request
+- name: GetChannelResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-channel-response
+- name: GetPlaybackKeyPairRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-playback-key-pair-request
+- name: GetPlaybackKeyPairResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-playback-key-pair-response
+- name: GetRecordingConfigurationRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-recording-configuration-request
+- name: GetRecordingConfigurationResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-recording-configuration-response
+- name: GetRoomResponse
+  property_count: 10
+  slug: amazon-interactive-video-service-get-room-response
+- name: GetStreamKeyRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-key-request
+- name: GetStreamKeyResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-key-response
+- name: GetStreamRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-request
+- name: GetStreamResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-response
+- name: GetStreamSessionRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-get-stream-session-request
+- name: GetStreamSessionResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-get-stream-session-response
+- name: ImportPlaybackKeyPairRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-import-playback-key-pair-request
+- name: ImportPlaybackKeyPairResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-import-playback-key-pair-response
+- name: ListChannelsRequest
+  property_count: 7
+  slug: amazon-interactive-video-service-list-channels-request
+- name: ListChannelsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-channels-response
+- name: ListParticipantsRequest
+  property_count: 8
+  slug: amazon-interactive-video-service-list-participants-request
+- name: ListPlaybackKeyPairsRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-list-playback-key-pairs-request
+- name: ListPlaybackKeyPairsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-playback-key-pairs-response
+- name: ListRecordingConfigurationsRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-list-recording-configurations-request
+- name: ListRecordingConfigurationsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-recording-configurations-response
+- name: ListStreamKeysRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-list-stream-keys-request
+- name: ListStreamKeysResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-stream-keys-response
+- name: ListStreamSessionsRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-list-stream-sessions-request
+- name: ListStreamSessionsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-stream-sessions-response
+- name: ListStreamsRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-list-streams-request
+- name: ListStreamsResponse
+  property_count: 2
+  slug: amazon-interactive-video-service-list-streams-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-list-tags-for-resource-response
+- name: PutMetadataRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-put-metadata-request
+- name: StartViewerSessionRevocationRequest
+  property_count: 3
+  slug: amazon-interactive-video-service-start-viewer-session-revocation-request
+- name: StartViewerSessionRevocationResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-start-viewer-session-revocation-response
+- name: StopStreamRequest
+  property_count: 1
+  slug: amazon-interactive-video-service-stop-stream-request
+- name: StopStreamResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-stop-stream-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-interactive-video-service-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-interactive-video-service-untag-resource-response
+- name: UpdateChannelRequest
+  property_count: 13
+  slug: amazon-interactive-video-service-update-channel-request
+- name: UpdateChannelResponse
+  property_count: 1
+  slug: amazon-interactive-video-service-update-channel-response
+- name: UpdateRoomResponse
+  property_count: 10
+  slug: amazon-interactive-video-service-update-room-response
 - name: AudioConfiguration
   property_count: 4
   slug: ivs-audio-configuration
@@ -1464,18 +1779,18 @@ modified: '2026-05-19'
 name: Amazon Interactive Video Service
 nav: Providers
 network: true
-overview: 'Amazon Interactive Video Service publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including BatchGetChannel API, BatchGetStreamKey API, BatchStartViewerSessionRevocation API, and 26 more. Tagged areas include Amazon Web Services, Live Streaming, Media, Video, and Real-Time.
+overview: 'Amazon Interactive Video Service is listed with 29 APIs on the [APIs.io](https://apis.io/) network, including BatchGetChannel API, BatchGetStreamKey API, BatchStartViewerSessionRevocation API, and 26 more. Tagged areas include Amazon Web Services, Live Streaming, Media, Video, and Real-Time.
 
 
-  The Amazon Interactive Video Service catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Interactive Video Service catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Interactive Video Service''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 19 more developer resources.'
+  Amazon Interactive Video Service''s developer surface includes changelog, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 46 more developer resources.'
 plans:
 - name: Amazon Interactive Video Service Plans Pricing
   plan_count: 11
   slug: amazon-interactive-video-service-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Amazon Interactive Video Service Rate Limits
@@ -1493,6 +1808,18 @@ rules:
     warn: 3
   slug: amazon-interactive-video-service-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Interactive Video Service API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-interactive-video-service-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -1505,39 +1832,58 @@ rules:
     warn: 10
   slug: amazon-interactive-video-service-spectral-rules
 score:
-  band: strong
-  composite: 60.6
+  band: exemplar
+  composite: 75.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.08
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 75.0
+    artifact_dirs: 45
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 59.4
-    developer_ergonomics: 58.3
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 59.7
+    access_clarity: 100.0
+    contract_governance: 31.8
+    contract_quality: 80.9
+    developer_ergonomics: 65.5
+    discoverability: 91.1
+    operational_transparency: 50.0
+  previous_composite: 75.1
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 3.4
-      total: 29
+      marker_coverage: 96.7
+      total: 30
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

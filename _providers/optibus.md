@@ -12,32 +12,37 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 45.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -380,6 +385,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/optibus-llms.txt
+- group: other
+  href: https://artifacts.apis.io/optibus/privacy/optibus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/optibus-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/optibus/deprecation/optibus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/optibus-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/optibus/compliance/optibus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/optibus-compliance.yml
 created: '2026-07-17'
 description: Optibus is a cloud-native, end-to-end operating system for public transportation planning, scheduling, rostering and operations, used by transit agencies and operators in more than 3,000 cities. Its proprietary AI and optimization algorithms modernize network planning, vehicle and crew scheduling, driver rostering, fleet monitoring, payroll and depot management. The Optibus Operations API (OpenAPI 3.0.0, 58 operations) provides programmatic access to drivers, vehicles, absences, employment periods, operational plans, rosters, payroll and statistics, plus outbound HMAC-signed operational event webhooks, for integrating Optibus with external HR, payroll and fleet-management systems. Backed by Bessemer Venture Partners and Insight Partners.
 image: https://optibus.com/file/2026/01/Thumbnail-HP.png
@@ -388,14 +408,14 @@ modified: '2026-07-20'
 name: Optibus
 nav: Providers
 network: true
-overview: 'Optibus publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Driver Absences API, Driver App Notifications API, Driver Custom Attributes API, and 23 more. Tagged areas include Company, Vertical Software, Public Transportation, Transit, and Scheduling.
+overview: 'Optibus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Driver Absences API, Driver App Notifications API, Driver Custom Attributes API, and 23 more. Tagged areas include Company, Vertical Software, Public Transportation, Transit, and Scheduling.
 
 
   The Optibus catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Optibus'' developer surface includes documentation, API reference, engineering blog, support, changelog, authentication, and 20 more developer resources.'
-random_paper: 6
+  Optibus'' developer surface includes documentation, API reference, engineering blog, support, changelog, authentication, and 23 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -411,9 +431,26 @@ rules:
   slug: optibus-rules
 score:
   band: developing
-  composite: 46.7
+  composite: 47.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 45.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.86
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -421,13 +458,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 53.0
+    contract_quality: 53.8
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 56.6
-  previous_composite: 46.7
+    operational_transparency: 58.3
+  previous_composite: 47.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,8 +481,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

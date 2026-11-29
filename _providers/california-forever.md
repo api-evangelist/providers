@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://californiaforever.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/california-forever/terms/california-forever-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/california-forever-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/california-forever/privacy/california-forever-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/california-forever-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/california-forever/eligibility/california-forever-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/california-forever-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/california-forever/data-license/california-forever-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/california-forever-data-license.yml
 created: '2026-07-17'
 description: California Forever is a real estate and urban development company founded by Jan Sramek in 2017, backed by prominent Silicon Valley investors including Andreessen Horowitz (a16z), Laurene Powell Jobs, Reid Hoffman, Marc Andreessen, and Stripe co-founders Patrick and John Collison. Through its subsidiary Flannery Associates the company assembled roughly 60,000-70,000 acres of land in southeastern Solano County, California, and is planning a new walkable city for up to 400,000 residents alongside the Solano Foundry advanced manufacturing park and the Solano Shipyard. The company describes the effort as a $215 billion private investment intended to create hundreds of thousands of jobs, 170,000+ new homes, and billions in annual tax revenue over 40 years. California Forever is a physical-development and land-use company; it publishes no public API, developer portal, SDKs, or machine-readable interfaces at this time.
 image: https://californiaforever.com/wp-content/uploads/2025/12/CF-SocialShare.jpg
@@ -92,13 +116,24 @@ network: true
 overview: 'California Forever is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Urban Development, Construction, and Manufacturing.
 
 
-  California Forever''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 6
+  California Forever''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 8
 score:
-  band: minimal
-  composite: 10.3
+  band: emerging
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.29
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 10.3
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

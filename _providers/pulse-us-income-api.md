@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: It was designed to solve the problem of calculating the future income trajectory of applicants in real-time.
@@ -70,7 +74,7 @@ description: It was designed to solve the problem of calculating the future inco
 finops:
 - has_sources: false
   method: generated
-  name: Pulse Us Income Api Finops
+  name: Pulse US Income API Finops
   primary_unit: request
   service_category: API
   slug: pulse-us-income-api-finops
@@ -83,17 +87,28 @@ nav: Providers
 network: true
 overview: Pulse US Income API is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Income, Underwriting, Finance, and Applicants.
 plans:
-- name: Pulse Us Income Api Plans Pricing
+- name: Pulse US Income API Plans Pricing
   plan_count: 3
   slug: pulse-us-income-api-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Pulse Us Income Api Rate Limits
+  name: Pulse US Income API Rate Limits
   slug: pulse-us-income-api-rate-limits
 score:
   band: minimal
-  composite: 6.7
+  composite: 5.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.49
+      facet: regulatory
+      mean: 16.6
+      score: 0.0
+      weight: 0.15
+    base: 8.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.54
   coverage:
     artifact_dirs: 5
     catalog_earned: 28.0
@@ -103,21 +118,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 39.3
-    operational_transparency: 7.9
-  previous_composite: 6.7
+    operational_transparency: 7.1
+  previous_composite: 5.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 5.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,7 +142,7 @@ score:
 screenshot: https://apis.io/screenshots/pulse-us-income-api/pulse-us-income-api-2026-06-20T192257.png
 security:
 - kind: domain-security
-  name: Pulse Us Income Api Domain Security
+  name: Pulse US Income API Domain Security
   slug: pulse-us-income-api-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: pulse-us-income-api

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-facing commerce surface for the Glossier storefront implementing the Universal Commerce Protocol over MCP: catalog search, cart, checkout, and fulfillment with a buyer-approval invariant on paym'
@@ -111,6 +115,31 @@ common:
   title: ''
   type: Website
   url: https://www.glossier.com
+- group: commercial
+  href: https://artifacts.apis.io/glossier/terms/glossier-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/glossier-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/glossier/privacy/glossier-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/glossier-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/glossier/eligibility/glossier-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/glossier-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/glossier/ai-preferences/glossier-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/glossier-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/glossier/data-license/glossier-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/glossier-data-license.yml
 created: '2026-07-17'
 description: 'Glossier is a direct-to-consumer beauty and personal-care brand (skincare, makeup, body, and fragrance) that sells through its own Shopify-powered storefront at glossier.com. It reached the API Evangelist network as a portfolio company of Forerunner Ventures, Index Ventures, IVP, and Thrive Capital. Glossier does not publish a traditional developer program, but its storefront is agent-native: it implements the Universal Commerce Protocol (UCP) with a live MCP endpoint for agent-driven catalog search, cart, and buyer-approved checkout, publishes /llms.txt and /agents.md agent instructions, and exposes Shopify Customer Account OAuth2/OIDC authentication with a discoverable authorization server.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/glossier.png
@@ -126,8 +155,8 @@ network: true
 overview: 'Glossier is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Beauty, Cosmetics, and E-Commerce.
 
 
-  Glossier''s developer surface includes authentication, documentation, and 12 more developer resources.'
-random_paper: 8
+  Glossier''s developer surface includes authentication, documentation, and 17 more developer resources.'
+random_paper: 14
 scopes:
 - name: Glossier Scopes
   scope_count: 4
@@ -135,9 +164,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.3
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 21.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.34
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -145,13 +185,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 23.3
+    operational_transparency: 9.5
+  previous_composite: 25.3
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -161,8 +201,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

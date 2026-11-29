@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agenteconomy Cloud Agentic Access
+  name: agenteconomy.cloud Agentic Access
   operation_count: 12
   slug: agenteconomy-cloud-agentic-access
   summary_line: 12 operations
@@ -50,6 +54,7 @@ api_count: 1
 apis:
 - baseURL: https://agentery.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The aepi API from agenteconomy.cloud — 3 operation(s) for aepi.
   name: agenteconomy.cloud Aepi API
   slug: agenteconomy-cloud-aepi-api
@@ -60,11 +65,13 @@ apis:
   slug: agenteconomy-cloud-discovery-api
 - baseURL: https://agentery.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The market API from agenteconomy.cloud — 4 operation(s) for market.
   name: agenteconomy.cloud Market API
   slug: agenteconomy-cloud-market-api
 - baseURL: https://agentery.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The pricing API from agenteconomy.cloud — 2 operation(s) for pricing.
   name: agenteconomy.cloud Pricing API
   slug: agenteconomy-cloud-pricing-api
@@ -166,7 +173,7 @@ modified: '2026-11-01'
 name: agenteconomy.cloud
 nav: Providers
 network: true
-overview: 'agenteconomy.cloud publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aepi API, Discovery API, Market API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Economy, Data, and Marketplace.
+overview: 'agenteconomy.cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Aepi API, Discovery API, Market API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Economy, Data, and Marketplace.
 
 
   The agenteconomy.cloud catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -174,13 +181,13 @@ overview: 'agenteconomy.cloud publishes 4 API contracts indexed on the [APIs.io]
 
   agenteconomy.cloud''s developer surface includes documentation, API reference, getting-started guide, engineering blog, and 14 more developer resources.'
 plans:
-- name: Agenteconomy Cloud Plans Pricing
+- name: agenteconomy.cloud Plans Pricing
   plan_count: 5
   slug: agenteconomy-cloud-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Agenteconomy Cloud Rate Limits
+  name: agenteconomy.cloud Rate Limits
   slug: agenteconomy-cloud-rate-limits
 rules:
 - authorship: generated
@@ -197,23 +204,40 @@ rules:
   slug: agenteconomy-cloud-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 35.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 36.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.27
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 62.8
     catalog_earned_first_party: 20.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 22.0
-    contract_quality: 43.5
-    developer_ergonomics: 15.5
-    discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 35.2
+    contract_quality: 49.3
+    developer_ergonomics: 31.0
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -228,17 +252,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Agenteconomy Cloud Domain Security
+  name: agenteconomy.cloud Domain Security
   slug: agenteconomy-cloud-domain-security
   summary_line: TLSv1.3
 slug: agenteconomy-cloud

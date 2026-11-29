@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The signed-request platform API behind the UrbanLogiq community intelligence platform — data catalog objects, aggregate queries, and streams served in Apache Arrow, Parquet, CSV, XLSX, JSON, text, and
@@ -161,6 +165,36 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/urbanlogiq-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/urbanlogiq/terms/urbanlogiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/urbanlogiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/urbanlogiq/privacy/urbanlogiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/urbanlogiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/urbanlogiq/compliance/urbanlogiq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/urbanlogiq-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/urbanlogiq/eligibility/urbanlogiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/urbanlogiq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/urbanlogiq/ai-preferences/urbanlogiq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/urbanlogiq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/urbanlogiq/data-license/urbanlogiq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/urbanlogiq-data-license.yml
 created: '2026-07-17'
 description: UrbanLogiq (CommunityLogiq Software, Inc.) is a community intelligence platform that helps government leaders make faster, data-driven decisions by unifying siloed departmental data across transportation, planning, public safety, and economic development. The platform spans data integration, predictive modeling, cross-domain analytics, and governed generative AI (Ethica), and is served by a signed-request platform API with an official open source multi-language SDK (C++, Go, Java, Python, Rust, TypeScript) and CLI. Customers include the City of Toronto, Chicago DOT, the State of Hawaii, and Texas DOT; the service runs in separate US and Canada environments for data residency and is ISO/IEC 27001, 27701, 27017, and 27018 certified.
 image: https://storage.googleapis.com/gpt-engineer-file-uploads/iMsRxc6pmShB43YLqbITcQTBj7L2/social-images/social-1774310251571-colored_ul_logo.webp
@@ -172,13 +206,24 @@ network: true
 overview: 'UrbanLogiq is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, GovTech, Data, and Analytics.
 
 
-  UrbanLogiq''s developer surface includes documentation, engineering blog, support, CLI, authentication, sandbox, and 19 more developer resources.'
-random_paper: 20
+  UrbanLogiq''s developer surface includes documentation, engineering blog, support, CLI, authentication, sandbox, and 25 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 21.8
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 13.3
+      score: 20.9
+      weight: 0.15
+    base: 24.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.56
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 21.8
+    operational_transparency: 9.5
+  previous_composite: 25.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -210,8 +255,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -220,19 +265,19 @@ score:
 screenshot: https://apis.io/screenshots/urbanlogiq/urbanlogiq-2026-09-02T165205.png
 security:
 - kind: authentication
-  name: Urbanlogiq Authentication
+  name: UrbanLogiq Authentication
   slug: urbanlogiq-authentication
   summary_line: signedRequest/bearer · 2 schemes
 - kind: domain-security
-  name: Urbanlogiq Domain Security
+  name: UrbanLogiq Domain Security
   slug: urbanlogiq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Urbanlogiq Vulnerability Disclosure
+  name: UrbanLogiq Vulnerability Disclosure
   slug: urbanlogiq-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Urbanlogiq Trust Center
+  name: UrbanLogiq Trust Center
   slug: urbanlogiq-trust-center
   summary_line: ISO/IEC 27001:2022, ISO/IEC 27701:2019, ISO/IEC 27017:2015, ISO/IEC 27018:2019
 slug: urbanlogiq

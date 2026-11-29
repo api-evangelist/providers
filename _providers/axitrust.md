@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,21 @@ common:
   title: ''
   type: X
   url: https://x.com/AxiTrust
+- group: commercial
+  href: https://artifacts.apis.io/axitrust/terms/axitrust-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axitrust-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axitrust/privacy/axitrust-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axitrust-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axitrust/eligibility/axitrust-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axitrust-eligibility.yml
 created: '2026-07-17'
 description: axiTrust is a technology and consulting platform for the Indian surety-bond market, connecting IRDAI-licensed insurers, MSMEs, and government procurement bodies. Its platform unifies application processing, underwriting checks, and insurance surety bond issuance, with dashboards for tracking bonds, partners, and claims, plus integrations to financial, legal, banking, and ROC data sources. axiTrust also offers consulting services including discovery workshops, economic analysis comparing sureties to bank guarantees, and adoption support for enterprises and government departments. It is not an insurer or broker; all insurance surety bonds are issued by IRDAI-licensed insurance companies. axiTrust is a fintech backed by General Catalyst.
 image: https://static.wixstatic.com/media/01c8f6_2fc6a0be1f9d4705811a2c9fda00ebc1~mv2.png
@@ -93,13 +112,24 @@ network: true
 overview: 'axiTrust is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Insurance, Insurtech, and Surety.
 
 
-  axiTrust''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 12
+  axiTrust''s developer surface includes engineering blog, support, and 11 more developer resources.'
+random_paper: 16
 score:
-  band: minimal
-  composite: 10.5
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 12.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.06
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,7 +137,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -120,15 +150,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 10.5
+  previous_composite: 11.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,7 +168,7 @@ score:
 screenshot: https://apis.io/screenshots/axitrust/axitrust-2026-07-25T202058.png
 security:
 - kind: domain-security
-  name: Axitrust Domain Security
+  name: axiTrust Domain Security
   slug: axitrust-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: axitrust

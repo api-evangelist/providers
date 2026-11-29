@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ltse-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ltse/terms/ltse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ltse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ltse/eligibility/ltse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ltse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ltse/ai-preferences/ltse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ltse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ltse/data-license/ltse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ltse-data-license.yml
 created: '2026-07-17'
 description: The Long-Term Stock Exchange (LTSE) is a U.S. national securities exchange, approved by the SEC, built to help companies and investors focus on long-term value creation over short-term results. LTSE operates a stock exchange and trading platform with listing standards organized around five long-term principles covering stakeholders, strategy, executive compensation, board governance, and investor engagement. The company also publishes market and governance insights and produces The Eric Ries Show podcast. LTSE previously offered a cap-table management product (LTSE Equity, formerly Captable.io) which has since been sunset and transitioned to Astrella. LTSE exposes no public developer API, SDK, or developer portal; this profile captures its public web and security posture.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ltse.png
@@ -72,13 +96,24 @@ network: true
 overview: 'LTSE is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Stock Exchange, Capital Markets, Financial Services, and Governance.
 
 
-  LTSE''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 8
+  LTSE''s developer surface includes engineering blog and 8 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 8.4
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 20.6
+      score: 13.0
+      weight: 0.15
+    base: 10.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.7
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +121,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.4
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 13.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +145,7 @@ score:
 screenshot: https://apis.io/screenshots/ltse/ltse-2026-07-25T225632.png
 security:
 - kind: domain-security
-  name: Ltse Domain Security
+  name: LTSE Domain Security
   slug: ltse-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ltse

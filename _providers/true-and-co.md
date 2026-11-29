@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-facing commerce surface for the True & Co Shopify storefront: a hosted Universal Commerce Protocol (UCP) MCP endpoint for catalog search, cart, and checkout, backed by Shopify Customer Account O'
@@ -93,6 +97,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://trueandco.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/true-and-co/terms/true-and-co-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/true-and-co-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/true-and-co/privacy/true-and-co-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/true-and-co-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/true-and-co/eligibility/true-and-co-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/true-and-co-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/true-and-co/ai-preferences/true-and-co-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/true-and-co-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/true-and-co/data-license/true-and-co-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/true-and-co-data-license.yml
 created: '2026-07-17'
 description: 'True & Co is a direct-to-consumer women''s intimates and lingerie brand, originally venture-backed (Cowboy Ventures, Uncork Capital) and now operating under PVH Corp. It sells bras, underwear, and loungewear online through a Shopify-hosted storefront at trueandco.com. The store exposes no traditional developer API, but it does expose a modern agent-commerce surface: a hosted Universal Commerce Protocol (UCP) MCP endpoint for catalog, cart, and checkout, Shopify Customer Account OAuth 2.0 / OIDC for buyer identity, a public read-only storefront JSON surface, and an agent-facing llms.txt / agents.md.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/true-and-co.png
@@ -104,18 +133,29 @@ network: true
 overview: 'True & Co is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Retail, E-Commerce, and Apparel.
 
 
-  True & Co''s developer surface includes authentication and 9 more developer resources.'
-random_paper: 23
+  True & Co''s developer surface includes authentication and 14 more developer resources.'
+random_paper: 15
 scopes:
-- name: True And Co Scopes
+- name: True & Co Scopes
   scope_count: 4
   slug: true-and-co-scopes
   summary_line: 4 scopes · authorization_code (PKCE, S256)/refresh_token/urn:ietf:params:oauth:grant-type:jwt-bearer
 score:
   band: emerging
-  composite: 15.9
+  composite: 17.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 15.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.19
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -123,13 +163,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 71.7
     operational_transparency: 0.0
-  previous_composite: 15.9
+  previous_composite: 17.2
   provenance:
     mcp: platform-generated
   regulatory:
@@ -137,9 +177,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -148,11 +188,11 @@ score:
 screenshot: https://apis.io/screenshots/true-and-co/true-and-co-2026-09-02T164331.png
 security:
 - kind: authentication
-  name: True And Co Authentication
+  name: True & Co Authentication
   slug: true-and-co-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: True And Co Domain Security
+  name: True & Co Domain Security
   slug: true-and-co-domain-security
   summary_line: no transport/DNS hardening detected
 slug: true-and-co

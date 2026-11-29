@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 10.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Unlock website at www.unlock.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -174,6 +178,26 @@ common:
   title: ''
   type: Examples
   url: examples/unlock-social.json
+- group: commercial
+  href: https://artifacts.apis.io/unlock/terms/unlock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unlock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unlock/privacy/unlock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unlock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unlock/eligibility/unlock-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unlock-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/unlock/data-license/unlock-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unlock-data-license.yml
 created: '2026-09-02'
 description: 'Unlock Technologies, Inc. is a Tempe, Arizona fintech founded in 2020 by Jim Riccitelli, Dan Foster and Ryan Craft, with a branch office in Troy, Michigan. Its flagship product is the home equity agreement (HEA) — a homeowner receives a lump sum today, from $15,000 up to $500,000, in exchange for a share of the home''s future value, with no monthly payments and no interest, settled when the home is sold or refinanced or at the end of the ten-year term. Unlock charges an origination fee of up to 4.9% of the amount advanced, takes a share of the property capped at 49.9%, and caps its own return at 19.9% per year. The company is licensed in 26 US states and has raised roughly $52.6M in equity; its Series B included a $30M equity investment from D2 Asset Management, with Saluda Grade, Second Century Ventures and REACH also participating. Unlock sells to homeowners, not to developers: it publishes no developer program, no API reference, no SDKs, no key issuance and no partner API.
   The only machine-readable interfaces it exposes are the first-party WordPress REST namespaces behind www.unlock.com — `unlock/v1`, `unlock/v2` and `unlk/v1`, custom endpoints written for Unlock rather than WordPress core routes — plus the core `wp/v2` editorial content API. Both are captured here for discovery, are anonymously readable, and are read-only without credentials.'
@@ -193,38 +217,49 @@ modified: '2026-09-02'
 name: Unlock
 nav: Providers
 network: true
-overview: 'Unlock publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Home Equity, and Mortgage.
+overview: 'Unlock publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Financial Services, Fintech, Home Equity, and Mortgage.
 
 
-  Unlock''s developer surface includes engineering blog, support, pricing, signup flow, authentication, code examples, and 22 more developer resources.'
+  Unlock''s developer surface includes engineering blog, support, pricing, signup flow, authentication, code examples, and 26 more developer resources.'
 plans:
 - name: Unlock Plans Pricing
   plan_count: 0
   slug: unlock-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Unlock Rate Limits
   slug: unlock-rate-limits
 score:
   band: emerging
-  composite: 22.4
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 22.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.09
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 38.3
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 25.6
+    contract_quality: 7.8
+    developer_ergonomics: 30.4
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 23.3
+    operational_transparency: 4.8
+  previous_composite: 23.1
   provenance:
     conformance: derived
     mcp: derived
@@ -234,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

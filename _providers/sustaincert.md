@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -69,6 +73,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sustaincert-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sustaincert/terms/sustaincert-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sustaincert-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sustaincert/privacy/sustaincert-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sustaincert-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sustaincert/eligibility/sustaincert-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sustaincert-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sustaincert/ai-preferences/sustaincert-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sustaincert-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sustaincert/data-license/sustaincert-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sustaincert-data-license.yml
 created: '2026-07-17'
 description: SustainCERT is an independent, digitally-enabled climate impact verification company. It provides third-party validation and verification for carbon-market projects, corporate greenhouse-gas inventories and climate reporting, value-chain (Scope 3) decarbonization claims, and digital monitoring, reporting and verification (DMRV) for renewable energy and product carbon footprints. Customers work through the SustainCERT web platform; the company exposes no public developer API surface at this time. Added to the API Evangelist network from the Partech portfolio and enriched with domain-security probes and identity metadata.
 image: https://sustain-cert.com/favicon.ico
@@ -80,13 +109,24 @@ network: true
 overview: 'SustainCERT is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate, Carbon Markets, Verification, and Sustainability.
 
 
-  SustainCERT''s developer surface includes support, engineering blog, and 5 more developer resources.'
-random_paper: 5
+  SustainCERT''s developer surface includes support, engineering blog, and 10 more developer resources.'
+random_paper: 9
 score:
   band: minimal
-  composite: 4.8
+  composite: 7.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 9.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.66
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -94,21 +134,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 4.8
+  previous_composite: 7.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -117,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/sustaincert/sustaincert-2026-09-02T161327.png
 security:
 - kind: domain-security
-  name: Sustaincert Domain Security
+  name: SustainCERT Domain Security
   slug: sustaincert-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sustaincert

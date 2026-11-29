@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Memory Store Model Context Protocol (MCP) server exposes shared team memory to AI clients (Claude, ChatGPT, Cursor, Raycast). It lets agents record and recall organizational context, search memory
@@ -111,6 +115,16 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/memory-store-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/memory-store/eligibility/memory-store-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/memory-store-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/memory-store/ai-preferences/memory-store-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/memory-store-ai-preferences.yml
 created: '2026-07-17'
 description: Memory Store is a Y Combinator (Spring 2026) startup building a universal, shared memory layer for teams and AI agents. It automatically collects insights from communication and productivity tools — Gmail, Slack, Granola, Claude, ChatGPT and more — and synthesizes them into an organized, searchable "company brain." Memory Store is delivered primarily as a Model Context Protocol (MCP) server, letting AI clients such as Claude, ChatGPT, Cursor and Raycast record what matters and recall it anywhere without changing existing workflows. A signature feature, "Briefs," maintains self-updating living documents (decision logs, team status, customer requests) as new information arrives.
 image: https://memory.store/opengraph-image.png
@@ -126,13 +140,24 @@ network: true
 overview: 'Memory Store is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Memory, AI Agents, MCP, and Knowledge Management.
 
 
-  Memory Store''s developer surface includes documentation, getting-started guide, signup flow, pricing, engineering blog, support, and 10 more developer resources.'
+  Memory Store''s developer surface includes documentation, getting-started guide, signup flow, pricing, engineering blog, support, and 12 more developer resources.'
 random_paper: 19
 score:
   band: emerging
-  composite: 21.5
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.01
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -140,13 +165,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 56.7
-    operational_transparency: 15.8
-  previous_composite: 21.5
+    operational_transparency: 14.3
+  previous_composite: 20.0
   provenance:
     mcp: first-party
   regulatory:
@@ -154,9 +179,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

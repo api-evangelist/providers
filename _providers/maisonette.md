@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Maisonette''s agent-facing commerce surface: a Universal Commerce Protocol (2026-04-08) MCP server exposing thirteen tools across catalog search and lookup, cart, checkout and order. tools/list answers'
@@ -158,6 +162,31 @@ common:
   title: ''
   type: SignUp
   url: https://www.maisonette.com/account/register
+- group: commercial
+  href: https://artifacts.apis.io/maisonette/terms/maisonette-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/maisonette-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/maisonette/privacy/maisonette-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/maisonette-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/maisonette/eligibility/maisonette-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/maisonette-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/maisonette/ai-preferences/maisonette-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/maisonette-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/maisonette/data-license/maisonette-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/maisonette-data-license.yml
 created: '2026-08-25'
 description: 'Maisonette is a New York-based online marketplace for babies and children, founded in 2017 by Sylvana Ward Durrett and Luisana Mendoza de Roccia, selling clothing, toys, furniture and decor for ages 0-12 from a curated network of independent boutiques and 800+ brands. It is a marketplace rather than a single seller: each item ships directly from its brand and is returned separately. Maisonette publishes no OpenAPI and runs no developer program, but its Shopify-hosted storefront exposes a real, live, unauthenticated agent surface — a Universal Commerce Protocol MCP endpoint with thirteen catalog, cart, checkout and order tools, a five-tool storefront MCP endpoint, an llms.txt and agents.md with explicit agent instructions, an agent-discovery sitemap, and OAuth 2.0/OIDC and RFC 9728 discovery documents served from its own host.'
 image: https://www.maisonette.com/cdn/shop/files/Favicon_Maisonette_ac4c0de7-1fd8-4114-b034-f15a8d57ac59.png?v=1776358749&width=512
@@ -173,12 +202,12 @@ network: true
 overview: 'Maisonette is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Marketplace, and Shopping.
 
 
-  Maisonette''s developer surface includes documentation, authentication, support, signup flow, and 19 more developer resources.'
+  Maisonette''s developer surface includes documentation, authentication, support, signup flow, and 24 more developer resources.'
 plans:
 - name: Maisonette Plans Pricing
   plan_count: 0
   slug: maisonette-plans-pricing
-random_paper: 1
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Maisonette Rate Limits
@@ -190,9 +219,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: emerging
-  composite: 25.0
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.8
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -200,7 +240,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.0
@@ -213,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 25.0
+  previous_composite: 25.8
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -223,9 +263,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

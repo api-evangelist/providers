@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: StarIO.Online makes cloud printing simple—no servers, no firewalls, no headaches. With just one REST API call, developers can print to any CloudPRNT‑compatible device, while IT teams gain full visibil
@@ -100,6 +104,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/star-micronics
+- group: commercial
+  href: https://artifacts.apis.io/star-micronics/terms/star-micronics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/star-micronics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/star-micronics/privacy/star-micronics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/star-micronics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/star-micronics/eligibility/star-micronics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/star-micronics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/star-micronics/data-license/star-micronics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/star-micronics-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Developer documentation mentions a REST API call but provides no machine‑readable specification or base URL.
@@ -119,32 +143,43 @@ network: true
 overview: 'Star Micronics CloudPRNT is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Point-of-Sale, Hardware, Printing, and Cloud.
 
 
-  Star Micronics CloudPRNT''s developer surface includes documentation, support, engineering blog, and 9 more developer resources.'
-random_paper: 14
+  Star Micronics CloudPRNT''s developer surface includes documentation, support, engineering blog, and 13 more developer resources.'
+random_paper: 24
 scopes:
-- name: Star Micronics Scopes
+- name: Star Micronics CloudPRNT Scopes
   scope_count: 0
   slug: star-micronics-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 12.2
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 18.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.63
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 26.2
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 17.8
+    operational_transparency: 4.8
+  previous_composite: 18.6
   provenance:
     conformance: unknown
     mcp: derived
@@ -153,10 +188,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -164,11 +199,11 @@ score:
 screenshot: https://apis.io/screenshots/star-micronics/star-micronics-2026-11-03T143729.png
 security:
 - kind: authentication
-  name: Star Micronics Authentication
+  name: Star Micronics CloudPRNT Authentication
   slug: star-micronics-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Star Micronics Domain Security
+  name: Star Micronics CloudPRNT Domain Security
   slug: star-micronics-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: star-micronics

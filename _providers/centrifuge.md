@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 12.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Centrifuge provides a GraphQL API for interacting with asset pools and financing requests, as documented on the developer portal.
@@ -44,6 +48,7 @@ apis:
   slug: centrifuge-api-2
 - baseURL: https://api.centrifuge.io
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Centrifuge API as documented publicly: 7 operations. Contract generated from the documentation by API Evangelist (2026-10-29); not the provider''s own document.'
   name: Centrifuge API
   slug: centrifuge-api
@@ -160,6 +165,21 @@ common:
   title: ''
   type: GettingStarted
   url: https://api.centrifuge.io/
+- group: commercial
+  href: https://artifacts.apis.io/centrifuge/terms/centrifuge-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centrifuge-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centrifuge/eligibility/centrifuge-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centrifuge-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centrifuge/data-license/centrifuge-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centrifuge-data-license.yml
 created: '2026-10-29'
 description: Centrifuge is a decentralized finance (DeFi) platform that enables businesses to tokenize real‑world assets and obtain financing through blockchain technology. The company provides a GraphQL API that developers can use to interact with asset pools, submit financing requests, and retrieve on‑chain data. Backed by Crane Venture Partners, Centrifuge focuses on bridging traditional finance and decentralized ecosystems, offering tools for asset originators, investors, and developers.
 image: https://cdn.prod.website-files.com/6706324b4c48131ee537ff96/687e239782203000d816ce87_Centrifuge%20OpenGraph%20-%20Home.png
@@ -198,8 +218,8 @@ overview: 'Centrifuge is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The Centrifuge catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Centrifuge''s developer surface includes engineering blog, documentation, API reference, getting-started guide, and 20 more developer resources.'
-random_paper: 12
+  Centrifuge''s developer surface includes engineering blog, documentation, API reference, getting-started guide, and 23 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -214,30 +234,41 @@ rules:
     warn: 1
   slug: centrifuge-rules
 score:
-  band: emerging
-  composite: 23.2
+  band: thin
+  composite: 28.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 29.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.22
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 37.3
-    catalog_max: 100.0
+    catalog_gap: 52.3
+    catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 14.3
+    access_clarity: 17.0
     contract_governance: 22.0
-    contract_quality: 24.9
-    developer_ergonomics: 20.2
-    discoverability: 74.1
-    operational_transparency: 2.6
+    contract_quality: 27.6
+    developer_ergonomics: 40.5
+    discoverability: 75.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.8
+  previous_composite: 28.2
   provenance:
     conformance: derived
     contracts:
@@ -251,14 +282,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/centrifuge/centrifuge-2026-11-03T123656.png
 security:
 - kind: domain-security

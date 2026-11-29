@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Securely verifies client identity and issues access tokens via OAuth 2.0 client credentials grant for authenticating requests to all G-P APIs.
@@ -108,7 +112,7 @@ description: G-P (Globalization Partners) is the recognized leader in global emp
 finops:
 - has_sources: false
   method: generated
-  name: G P Finops
+  name: G-P Finops
   primary_unit: ''
   service_category: ''
   slug: g-p-finops
@@ -124,17 +128,28 @@ overview: 'G-P is listed with 3 APIs on the [APIs.io](https://apis.io/) network:
 
   G-P''s developer surface includes documentation, getting-started guide, engineering blog, pricing, and 8 more developer resources.'
 plans:
-- name: G P Plans Pricing
+- name: G-P Plans Pricing
   plan_count: 3
   slug: g-p-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: G P Rate Limits
+  name: G-P Rate Limits
   slug: g-p-rate-limits
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.82
+      facet: regulatory
+      mean: 18.8
+      score: 0.0
+      weight: 0.15
+    base: 23.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.55
   coverage:
     artifact_dirs: 10
     catalog_earned: 43.0
@@ -144,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 23.8
-    discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 20.3
+    discoverability: 78.6
+    operational_transparency: 4.8
+  previous_composite: 20.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -167,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/g-p/g-p-2026-06-20T181628.png
 security:
 - kind: domain-security
-  name: G P Domain Security
+  name: G-P Domain Security
   slug: g-p-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: g-p

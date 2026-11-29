@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -94,6 +98,16 @@ common:
   title: ''
   type: Blog
   url: https://duna.com/news
+- group: other
+  href: https://artifacts.apis.io/duna/privacy/duna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/duna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/duna/compliance/duna-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/duna-compliance.yml
 created: '2026-07-17'
 description: 'Duna is an AI-native business identity platform for KYB (Know Your Business), KYC (Know Your Customer), AML (Anti-Money Laundering), and lifecycle compliance. It accelerates enterprise business onboarding by turning compliance policy into auditable code via a policy engine, using AI agents for document verification and periodic reviews, with deep localization across 210+ business registries and 7+ languages. Duna serves fintechs, banks, and platforms including Plaid, Moss, and Bol, and is backed by Index Ventures. Note: docs.duna.com is password-protected, so no public API reference, OpenAPI, or developer portal was available at enrichment time.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/duna.png
@@ -105,13 +119,24 @@ network: true
 overview: 'Duna is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Compliance, KYB, and KYC.
 
 
-  Duna''s developer surface includes engineering blog and 11 more developer resources.'
-random_paper: 16
+  Duna''s developer surface includes engineering blog and 13 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 14.8
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 14.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.18
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -119,21 +144,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 14.8
+    operational_transparency: 23.8
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.6
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Oanda Agentic Access
+  name: OANDA Agentic Access
   operation_count: 40
   slug: oanda-agentic-access
   summary_line: 40 operations · 9 acting
@@ -334,7 +338,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Oanda Finops
+  name: OANDA Finops
   primary_unit: ''
   service_category: Financial Services
   slug: oanda-finops
@@ -819,7 +823,7 @@ modified: '2026-06-13'
 name: OANDA
 nav: Providers
 network: true
-overview: 'OANDA publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Instruments API, Pricing API, and 7 more. Tagged areas include Foreign Exchange, FX Trading, CFD Trading, Financial Services, and Trading APIs.
+overview: 'OANDA publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Accounts API, Instruments API, Pricing API, and 7 more. Tagged areas include Foreign Exchange, FX Trading, CFD Trading, Financial Services, and Trading APIs.
 
 
   The OANDA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -827,13 +831,13 @@ overview: 'OANDA publishes 10 API contracts indexed on the [APIs.io](https://api
 
   OANDA''s developer surface includes developer portal, documentation, getting-started guide, API reference, authentication, pricing, signup flow, and 15 more developer resources.'
 plans:
-- name: Oanda Plans Pricing
+- name: OANDA Plans Pricing
   plan_count: 6
   slug: oanda-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 6
-  name: Oanda Rate Limits
+  name: OANDA Rate Limits
   slug: oanda-rate-limits
 rules:
 - authorship: generated
@@ -849,7 +853,24 @@ rules:
   slug: oanda-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.6
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.54
   coverage:
     artifact_dirs: 18
     catalog_earned: 47.3
@@ -859,13 +880,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 50.7
+    contract_quality: 55.2
     developer_ergonomics: 50.0
     discoverability: 53.6
-    operational_transparency: 13.2
-  previous_composite: 36.6
+    operational_transparency: 11.9
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     contracts:
@@ -878,9 +899,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -888,7 +909,7 @@ score:
 screenshot: https://apis.io/screenshots/oanda/oanda-2026-06-20T190546.png
 security:
 - kind: domain-security
-  name: Oanda Domain Security
+  name: OANDA Domain Security
   slug: oanda-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: oanda

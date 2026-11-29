@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,6 +104,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/getaleph-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/getaleph/terms/getaleph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getaleph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getaleph/privacy/getaleph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getaleph-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/getaleph/data-license/getaleph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getaleph-data-license.yml
 created: '2026-07-17'
 description: Aleph (Getaleph) is an AI-native financial planning and analysis (FP&A) platform that automates finance busywork so teams can focus on strategic work. It consolidates data from 150+ ERP, CRM, and HRIS integrations using no-code tools, syncs live data into Excel and Google Sheets, and builds interactive dashboards for stakeholders. The Aleph Agent delivers instant, auditable answers in Slack, Teams, or Aleph, and the hosted Aleph Agent MCP server plugs governed financial data directly into Claude, ChatGPT, Cursor, and other MCP-compatible AI tools without CSV exports. Aleph is SOC 1 & 2 Type II certified and is backed by Khosla Ventures.
 image: https://cdn.prod.website-files.com/6778d1207e03199a243dafef/67a195074ba210ec502ca6d5_aleph-sg.png
@@ -115,13 +134,24 @@ network: true
 overview: 'Getaleph is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, FP&A, Financial Planning, and Data Consolidation.
 
 
-  Getaleph''s developer surface includes documentation, engineering blog, support, signup flow, and 10 more developer resources.'
-random_paper: 2
+  Getaleph''s developer surface includes documentation, engineering blog, support, signup flow, and 13 more developer resources.'
+random_paper: 10
 score:
   band: emerging
   composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 18.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -129,12 +159,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   previous_composite: 18.9
   provenance:
     conformance: first-party
@@ -144,9 +174,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

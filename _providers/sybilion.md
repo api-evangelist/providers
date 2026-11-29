@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 54.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -253,6 +257,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/sybilion-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/sybilion/privacy/sybilion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sybilion-privacy-policy.yml
 created: '2026-07-05'
 description: 'Sybilion is a decision layer for industrial companies, providing economic and causal forecasting that connects external market dynamics to internal exposure for procurement, trading and risk teams. It forecasts monthly business time series up to twelve months ahead with 80% and 90% quantile bands, ranks the external macroeconomic drivers that move a series with Granger lag relationships and feature-importance scores, backtests against the last twelve months, and raises alerts on the market movements turning relevant to a customer''s exposure right now. The same causal model is reachable two ways: an anonymously-specified OpenAPI 3.0.3 REST API at api.sybilion.dev using Bearer API keys, and a hosted OAuth MCP server at mcp.sybilion.dev that ChatGPT, Claude and the TradingView Remix extension connect to directly. Billing is a prepaid EUR-cent balance with expiring credit tranches and pre-flight holds. Official Python, Go, TypeScript and R SDKs are published.'
 finops:
@@ -273,18 +282,18 @@ modified: '2026-08-11'
 name: Sybilion
 nav: Providers
 network: true
-overview: 'Sybilion publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Categories API, Drivers API, and 7 more. Tagged areas include Industrial market intelligence, Commodity price forecasting, Economic Forecasting, Time-series forecasting, and Procurement.
+overview: 'Sybilion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Alerts API, Categories API, Drivers API, and 7 more. Tagged areas include Industrial market intelligence, Commodity price forecasting, Economic Forecasting, Time-series forecasting, and Procurement.
 
 
   The Sybilion catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sybilion''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 26 more developer resources.'
+  Sybilion''s developer surface includes pricing, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 27 more developer resources.'
 plans:
 - name: Sybilion Plans Pricing
   plan_count: 5
   slug: sybilion-plans-pricing
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Sybilion Rate Limits
@@ -309,23 +318,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 49.1
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.76
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 46.8
     contract_governance: 18.2
-    contract_quality: 53.2
+    contract_quality: 64.2
     developer_ergonomics: 56.5
     discoverability: 68.3
-    operational_transparency: 34.2
-  previous_composite: 48.8
+    operational_transparency: 33.3
+  previous_composite: 50.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -341,9 +367,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

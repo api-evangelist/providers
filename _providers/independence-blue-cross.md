@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Independence Blue Cross Agentic Access
-  operation_count: 60
+  operation_count: 120
   slug: independence-blue-cross-agentic-access
-  summary_line: 60 operations
+  summary_line: 120 operations
 api_count: 4
 apis:
 - description: 'Monthly machine-readable JSON files published under 45 CFR Part Â§147.211 / the Transparency in Coverage rule for three carrier brands operated by Independence Blue Cross: Keystone Health Plan East, Q'
@@ -58,11 +62,13 @@ apis:
   slug: transparency-in-coverage
 - baseURL: https://eapics.ibx.com/formulary/v1/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: Public Da Vinci USDF FHIR R4 drug formulary resources.
   name: Independence Blue Cross Formulary API
   slug: independence-blue-cross-formulary-api
 - baseURL: https://eapics.ibx.com/patient/v1/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: FHIR R4 Patient Access resources for member-authorized access.
   name: Independence Blue Cross Patient Access API
   slug: independence-blue-cross-patient-access-api
@@ -399,6 +405,36 @@ common:
   title: ''
   type: Blog
   url: https://news.ibx.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/independence-blue-cross/terms/independence-blue-cross-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/independence-blue-cross-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/independence-blue-cross/privacy/independence-blue-cross-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/independence-blue-cross-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/independence-blue-cross/compliance/independence-blue-cross-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/independence-blue-cross-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/independence-blue-cross/eligibility/independence-blue-cross-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/independence-blue-cross-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/independence-blue-cross/ai-preferences/independence-blue-cross-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/independence-blue-cross-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/independence-blue-cross/data-license/independence-blue-cross-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/independence-blue-cross-data-license.yml
 created: '2024-01-01'
 description: 'Independence Blue Cross (IBX) is the Blue Cross Blue Shield Association licensee for southeastern Pennsylvania (Bucks, Chester, Delaware, Montgomery, and Philadelphia counties) and a subsidiary of Independence Health Group, Inc., the parent holding company that consolidated IBX, AmeriHealth (commercial, including AmeriHealth New Jersey and the AmeriHealth Administrators TPA business), and the AmeriHealth Caritas family of Medicaid managed care plans in 2013. The company has called Philadelphia home for more than 85 years, serves nearly three million members directly, and — through Independence Health Group — supports roughly nine million covered lives across commercial, Medicare Advantage, Medicaid, CHIP, dental, vision, and behavioral health lines of business. Independence Health Group reported consolidated revenue of $36.3 billion for 2025. To satisfy the CMS Interoperability and Patient Access final rule (CMS-9115-F), IBX publishes three HL7 FHIR R4 (4.0.1) APIs from its
   `eapics.ibx.com` gateway and developer portal at `devportal.ibx.com`: a SMART-on-FHIR / OAuth 2.0 secured Patient Access API for Medicare Advantage and Keystone HMO CHIP members, a public Da Vinci PDex Plan-Net Provider Directory API, and a public Da Vinci US Drug Formulary (USDF) API. The provider also publishes monthly Transparency in Coverage machine-readable files (in-network rates, allowed amounts, prescription drugs) for three carrier brands — Keystone Health Plan East, QCC Insurance Company, and Independence Assurance Co, Inc.'
@@ -507,12 +543,12 @@ overview: 'Independence Blue Cross publishes 4 API contracts indexed on the [API
   The Independence Blue Cross catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Independence Blue Cross'' developer surface includes sandbox, getting-started guide, support, code examples, authentication, developer portal, documentation, and 59 more developer resources.'
+  Independence Blue Cross'' developer surface includes sandbox, getting-started guide, support, code examples, authentication, developer portal, documentation, and 65 more developer resources.'
 plans:
 - name: Independence Blue Cross Plans Pricing
   plan_count: 5
   slug: independence-blue-cross-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Independence Blue Cross Rate Limits
@@ -546,10 +582,21 @@ scopes:
   slug: independence-blue-cross-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 54.0
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    base: 53.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.63
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 70.5
     catalog_earned_first_party: 0.0
     catalog_gap: 44.5
@@ -557,13 +604,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 58.8
+    contract_quality: 64.0
     developer_ergonomics: 57.7
     discoverability: 78.6
-    operational_transparency: 15.8
-  previous_composite: 54.0
+    operational_transparency: 14.3
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -579,9 +626,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

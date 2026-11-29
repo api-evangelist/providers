@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.mooncard.co/en/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/mooncard/privacy/mooncard-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mooncard-privacy-policy.yml
 created: '2026-07-17'
 description: Mooncard is a French corporate expense-management platform that pairs a smart payment card, a mobile app, and accounting-automation software so finance teams can handle business spending end to end without manual data entry. It automates expense reports, VAT recovery, and mileage and per-diem calculations, then syncs transactions into accounting systems such as Sage, Cegid, SAP, Microsoft Dynamics, Exact Online, and Agicap. Mooncard also runs a developer program that offers API access plus a sandbox environment, though the API reference and OpenAPI are gated behind a developer-portal login and are not publicly discoverable.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mooncard.png
@@ -88,13 +97,24 @@ network: true
 overview: 'Mooncard is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Expense Management, Corporate Cards, and Fintech.
 
 
-  Mooncard''s developer surface includes engineering blog, signup flow, support, and 6 more developer resources.'
-random_paper: 11
+  Mooncard''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
+random_paper: 19
 score:
-  band: emerging
-  composite: 11.3
+  band: minimal
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.39
+      facet: regulatory
+      mean: 19.5
+      score: 3.6
+      weight: 0.15
+    base: 12.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.46
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,7 +122,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -113,15 +133,16 @@ score:
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 11.3
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 8.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -91,11 +95,22 @@ modified: '2026-10-11'
 name: Corpowerocean
 nav: Providers
 network: true
-overview: Corpowerocean is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, WavePower, Renewables, and Technology.
-random_paper: 7
+overview: Corpowerocean is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Energy, Wave Power, Renewables, and Technology.
+random_paper: 21
 score:
   band: minimal
-  composite: 6.3
+  composite: 5.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 13.2
+      score: 4.9
+      weight: 0.15
+    base: 6.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 5.58
   coverage:
     artifact_dirs: 10
     catalog_earned: 27.0
@@ -119,7 +134,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 6.3
+  previous_composite: 5.6
   provenance:
     mcp: derived
     skills: unknown
@@ -128,9 +143,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,7 +161,7 @@ slug: corpowerocean
 tags:
 - Company
 - Energy
-- WavePower
+- Wave Power
 - Renewables
 - Technology
 website: https://corpowerocean.com

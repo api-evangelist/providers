@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.attentivemobile.com/v1
@@ -54,8 +58,8 @@ apis:
     question: How do I turn an authorization code into an access token for my Attentive app?
   phrasing_ops: 1
   slug: attentive-access-token-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: The Bulk Segment Operations API from Attentive — 1 operation(s) for bulk segment operations.
   name: Attentive Bulk Segment Operations API
   phrasing_intents:
@@ -67,8 +71,8 @@ apis:
     question: How do I remove a large batch of people from an Attentive segment?
   phrasing_ops: 2
   slug: attentive-bulk-segment-operations-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: Endpoints for managing bulk data ingestion jobs. Use these endpoints to monitor the processing status asynchronously.
   name: Attentive Bulk Status API
   phrasing_intents:
@@ -77,8 +81,8 @@ apis:
     question: How do I check whether my bulk upload job has finished?
   phrasing_ops: 1
   slug: attentive-bulk-status-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: The Bulk User Operations API from Attentive — 1 operation(s) for bulk user operations.
   name: Attentive Bulk User Operations API
   phrasing_intents:
@@ -175,8 +179,8 @@ apis:
     question: How do I check the ingestion result of a specific catalog upload?
   phrasing_ops: 3
   slug: attentive-product-catalog-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: 'Endpoints for submitting bulk segment member additions and removals. Use these endpoints to manage segment memberships in bulk and monitor the processing status asynchronously. ## Processing Times The'
   name: Attentive Segments API
   phrasing_intents:
@@ -229,8 +233,8 @@ apis:
     question: How do I check that my Attentive API token works?
   phrasing_ops: 1
   slug: attentive-test-authentication-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: Use the V2 Test Authentication endpoint to test your unique token that you received from Attentive. Make sure to save your token because all API requests are authenticated using bearer tokens. The res
   name: Attentive Test Authentication V2 API
   phrasing_intents:
@@ -239,8 +243,8 @@ apis:
     question: How do I check that my token works against the v2 API?
   phrasing_ops: 1
   slug: attentive-test-authentication-v2-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: 'Endpoints for submitting bulk user attribute updates. Use these endpoints to upload large datasets of user data in a single request and monitor the processing status asynchronously. Typical use cases '
   name: Attentive User Attributes API
   phrasing_intents:
@@ -249,8 +253,8 @@ apis:
     question: Can I push attribute changes for up to 256 users at once?
   phrasing_ops: 1
   slug: attentive-user-attributes-api
-- baseURL: https://api.attentivemobile.com/v1
-  baseurl_source: declared
+- baseURL: https://api.attentivemobile.com
+  baseurl_source: contract
   description: 'This API will either create a new user if it doesn''t already exist or update an existing one with the attributes provided. You can then use these attributes as macros in messages or build segments to '
   name: Attentive User Properties API
   phrasing_intents:
@@ -589,6 +593,26 @@ common:
   title: ''
   type: Plans
   url: plans/attentive-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/attentive/terms/attentive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/attentive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/attentive/privacy/attentive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/attentive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/attentive/eligibility/attentive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/attentive-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/attentive/data-license/attentive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/attentive-data-license.yml
 created: '2026-07-17'
 description: Attentive is a martech SMS and email marketing platform for e-commerce and retail brands. Its developer platform exposes REST APIs (v1 and v2) plus a GraphQL API for managing subscribers and subscriptions, sending SMS/email and ecommerce events (product view, add-to-cart, purchase), setting custom attributes and custom events, uploading product catalogs, distributing offers/coupon codes, resolving identity across phone/email/Shopify/Klaviyo/custom identifiers, handling CCPA privacy deletion requests, and subscribing to webhooks. It also ships iOS, Android, and React Native SDKs and an on-site JavaScript Tag for creative rendering and event collection. Authentication is OAuth 2.0 (authorization code grant) or a bearer API token.
 finops:
@@ -609,18 +633,18 @@ modified: '2026-08-13'
 name: Attentive
 nav: Providers
 network: true
-overview: 'Attentive publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token API, Bulk Segment Operations API, Bulk Status API, and 16 more. Tagged areas include Company, MarTech, SMS Marketing, Email Marketing, and E-Commerce.
+overview: 'Attentive publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Access Token API, Bulk Segment Operations API, Bulk Status API, and 16 more. Tagged areas include Company, MarTech, SMS Marketing, Email Marketing, and E-Commerce.
 
 
   The Attentive catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Attentive''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 35 more developer resources.'
+  Attentive''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 39 more developer resources.'
 plans:
 - name: Attentive Plans Pricing
   plan_count: 8
   slug: attentive-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 7
   name: Attentive Rate Limits
@@ -645,23 +669,46 @@ scopes:
   summary_line: 14 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 77.4
+  composite: 75.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 66.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.92
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 58.6
+    contract_quality: 59.6
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 84.2
-  previous_composite: 73.6
+    operational_transparency: 78.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 75.9
   provenance:
     conformance: derived
     contracts:
@@ -683,8 +730,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

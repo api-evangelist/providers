@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -123,6 +127,11 @@ collections:
   name: InteleShare / Ambra v3 Services API (Modeled) HL7 Webhook API
   slug: open-intelerad-webhook-api
 common:
+- group: other
+  href: https://artifacts.apis.io/intelerad/capabilities/intelerad-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/intelerad-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -178,6 +187,11 @@ common:
   title: ''
   type: Blog
   url: https://www.intelerad.com/en/blog/
+- group: other
+  href: https://artifacts.apis.io/intelerad/compliance/intelerad-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/intelerad-compliance.yml
 created: '2026-07-05'
 description: Intelerad Medical Systems is an enterprise medical imaging company whose platform spans diagnostic PACS (IntelePACS), the InteleViewer / zero-footprint web viewer, a vendor-neutral archive (VNA), and the cloud image-exchange platform InteleShare - the product formed after Intelerad acquired Ambra Health (Ambra Image Exchange) in 2021. The InteleShare / Ambra platform exposes a documented public "v3 Services" REST-like API plus a Storage API for programmatically managing DICOM studies, patients, orders, reports, HL7 message flows, routing, and multi-tenant namespaces. Integration is built on medical-imaging interoperability standards - DICOM and DICOMweb (WADO / QIDO / STOW), HL7 v2 (ORM, ORU, ADT), and FHIR - with a Gateway that routes DICOM and HL7 between on-premise systems and the cloud, plus EHR/RIS integrations (Epic, Cerner, Athena). Core PACS/RIS APIs are partner- and contract-gated; the InteleShare / Ambra v3 API is the publicly documented developer surface.
 finops:
@@ -194,13 +208,13 @@ modified: '2026-10-06'
 name: Intelerad
 nav: Providers
 network: true
-overview: 'Intelerad publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including HL7 API, Namespace API, Order API, and 6 more. Tagged areas include Medical Imaging, PACS, Enterprise Imaging, Radiology, and DICOM.
+overview: 'Intelerad publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including HL7 API, Namespace API, Order API, and 6 more. Tagged areas include Medical Imaging, PACS, Enterprise Imaging, Radiology, and DICOM.
 
 
   The Intelerad catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Intelerad''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
+  Intelerad''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Intelerad Plans Pricing
   plan_count: 1
@@ -225,9 +239,26 @@ rules:
   slug: intelerad-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.53
+      facet: regulatory
+      mean: 12.1
+      score: 8.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.32
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -235,13 +266,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 42.2
+    contract_quality: 46.0
     developer_ergonomics: 31.0
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 28.1
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 29.3
   provenance:
     agentic_access: derived
     contracts:
@@ -254,9 +285,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 13.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

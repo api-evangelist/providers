@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -101,6 +105,36 @@ common:
   title: ''
   type: Website
   url: https://www.joinassembly.com
+- group: commercial
+  href: https://artifacts.apis.io/assembly/terms/assembly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/assembly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/assembly/privacy/assembly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/assembly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/assembly/compliance/assembly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/assembly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/assembly/eligibility/assembly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/assembly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/assembly/ai-preferences/assembly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/assembly-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/assembly/data-license/assembly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/assembly-data-license.yml
 created: '2026-07-17'
 description: Assembly (joinassembly.com, by Quantum Workplace) is an employee recognition, rewards, and engagement platform that helps organizations celebrate achievements, run peer-to-peer recognition, milestone and anniversary celebrations, custom awards, challenges, and an integrated rewards catalog to build company culture. Assembly connects to the HR and communications stack through 80+ prebuilt integrations (Slack, Microsoft Teams, BambooHR, Workday, ADP, Rippling, Okta, Google Workspace, and more). Assembly does not publish a self-service developer REST API; integration is via its prebuilt connector catalog. It was surfaced in the API Evangelist network as a portfolio company of Homebrew, Union Square Ventures, and Y Combinator.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/assembly.png
@@ -116,13 +150,24 @@ network: true
 overview: 'Assembly is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Employee Recognition, Employee Engagement, and Rewards.
 
 
-  Assembly''s developer surface includes pricing, support, engineering blog, signup flow, and 10 more developer resources.'
-random_paper: 0
+  Assembly''s developer surface includes pricing, support, engineering blog, signup flow, and 16 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 23.0
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.85
+      facet: regulatory
+      mean: 18.8
+      score: 24.5
+      weight: 0.15
+    base: 23.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.16
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -130,13 +175,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 51.7
-    operational_transparency: 26.3
-  previous_composite: 23.0
+    operational_transparency: 23.8
+  previous_composite: 24.2
   provenance:
     mcp: first-party
   regulatory:
@@ -145,8 +190,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

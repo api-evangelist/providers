@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - baseURL: https://api.crossengage.io
@@ -320,13 +324,28 @@ common:
   title: ''
   type: TermsOfService
   url: https://trust.spotler.com/general-terms-and-conditions-de
+- group: commercial
+  href: https://artifacts.apis.io/crossenagage/terms/crossenagage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crossenagage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crossenagage/eligibility/crossenagage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crossenagage-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/crossenagage/data-license/crossenagage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crossenagage-data-license.yml
 created: '2026-07-17'
 description: CrossEngage is a Berlin-based customer data and cross-channel marketing platform (a Customer Data Platform / CDP) founded in 2015 and backed by Earlybird Venture Capital. It unifies first-party customer data into 360-degree profiles, builds no-code predictive AI/ML models for customer lifetime value and behavior, manages audiences with drag-and-drop segmentation, and orchestrates real-time cross-channel customer journeys across email, push, SMS, WhatsApp and webhooks. Following its acquisition by Spotler, the product is sold as Spotler Activate Pro. CrossEngage exposes six REST APIs on api.crossengage.io — User Management v1 and v2, Product Feed, Raw Export, Statistics and File Attachments — totalling 37 operations. Five are published as API Blueprint documents and one (Product Feed) as Swagger 2.0, all served from Apiary and embedded in the reference site at api.documentation.crossengage.io. Authentication is a static X-XNG-AuthToken header paired with a required X-XNG-ApiVersion
   header; there is no OAuth surface. Product documentation is published at documentation.crossengage.io, which serves a first-party llms.txt index of all 219 pages.
 finops:
 - has_sources: true
   method: derived
-  name: Crossenagage Finops
+  name: CrossEngage Finops
   primary_unit: subscription
   service_category: ''
   slug: crossenagage-finops
@@ -337,24 +356,24 @@ modified: '2026-08-13'
 name: CrossEngage
 nav: Providers
 network: true
-overview: 'CrossEngage publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Event management API, Lead management API, Opt-out management API, and 10 more. Tagged areas include Company, Customer Data Platform, Marketing, Customer Engagement, and Marketing Automation.
+overview: 'CrossEngage publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Event management API, Lead management API, Opt-out management API, and 10 more. Tagged areas include Company, Customer Data Platform, Marketing, Customer Engagement, and Marketing Automation.
 
 
   The CrossEngage catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  CrossEngage''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, getting-started guide, and 34 more developer resources.'
+  CrossEngage''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, getting-started guide, and 37 more developer resources.'
 plans:
-- name: Crossenagage Plans Pricing
+- name: CrossEngage Plans Pricing
   plan_count: 3
   slug: crossenagage-plans-pricing
-- name: Crossenagage Price Estimates
+- name: CrossEngage Price Estimates
   plan_count: 0
   slug: crossenagage-price-estimates
 random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: Crossenagage Rate Limits
+  name: CrossEngage Rate Limits
   slug: crossenagage-rate-limits
 rules:
 - authorship: generated
@@ -370,10 +389,27 @@ rules:
     warn: 4
   slug: crossenagage-rules
 score:
-  band: exemplar
-  composite: 67.1
+  band: strong
+  composite: 66.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 60.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.14
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -381,12 +417,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 48.4
+    contract_quality: 48.5
     developer_ergonomics: 70.8
     discoverability: 78.6
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -395,7 +431,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 67.1
+  previous_composite: 66.1
   provenance:
     conformance: first-party
     contracts:
@@ -415,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -424,19 +460,19 @@ score:
 screenshot: https://apis.io/screenshots/crossenagage/crossenagage-2026-07-25T210755.png
 security:
 - kind: authentication
-  name: Crossenagage Authentication
+  name: CrossEngage Authentication
   slug: crossenagage-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Crossenagage Domain Security
+  name: CrossEngage Domain Security
   slug: crossenagage-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crossenagage Vulnerability Disclosure
+  name: CrossEngage Vulnerability Disclosure
   slug: crossenagage-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Crossenagage Trust Center
+  name: CrossEngage Trust Center
   slug: crossenagage-trust-center
   summary_line: ISO/IEC 27001:2022, CSA STAR Certification, GDPR
 skill_count: 4

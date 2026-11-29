@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -89,6 +93,7 @@ apis:
   slug: mention-tasks-api
 - baseURL: https://api.mention.net/api
   baseurl_source: declared
+  conformant_ops: 1
   description: 'The App API from Mention — 1 operation. GET /app/data returns the reference vocabularies every other Mention endpoint resolves its enumerated values against: alert sources, alert languages and countri'
   name: Mention App API
   slug: mention-app-api
@@ -287,6 +292,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/mention-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/mention/terms/mention-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mention-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mention/privacy/mention-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mention-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mention/eligibility/mention-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mention-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mention/ai-preferences/mention-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mention-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mention/data-license/mention-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mention-data-license.yml
 created: '2026-03-16'
 description: Mention is a media monitoring and social listening platform that watches over one billion sources in real time across 42 languages, covering social networks, news, blogs, forums, video and 75+ review sites. Its JSON-based RESTful API, documented at dev.mention.com, gives developers programmatic access to alerts (the standing keyword queries Mention crawls for), the mentions those alerts collect, curation by folder/tone/tag, mention tasks assigned to team mates, alert sharing and permissions, authors and influencer scoring, aggregate statistics, and a long-lived streaming endpoint for real-time delivery. Authentication is a bearer token obtained from a registered app or through an OAuth2 authorization-code flow, and the API version is selected per request with an Accept-Version header. Mention is sold by Agorapulse SAS; API access is a paid add-on rather than an included capability of the published plan.
 finops:
@@ -309,12 +339,12 @@ overview: 'Mention is listed with 9 APIs on the [APIs.io](https://apis.io/) netw
   The Mention catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mention''s developer surface includes documentation, API reference, getting-started guide, developer portal, support, engineering blog, pricing, and 29 more developer resources.'
+  Mention''s developer surface includes documentation, API reference, getting-started guide, developer portal, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Mention Plans Pricing
   plan_count: 1
   slug: mention-plans-pricing
-random_paper: 18
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Mention Rate Limits
@@ -339,9 +369,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.0
+  composite: 64.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.05
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 60.5
     catalog_earned_first_party: 16.0
     catalog_gap: 54.5
@@ -349,13 +396,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 48.8
+    contract_quality: 58.3
     developer_ergonomics: 58.9
     discoverability: 71.4
-    operational_transparency: 65.8
-  previous_composite: 62.0
+    operational_transparency: 61.9
+  previous_composite: 64.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -372,8 +419,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

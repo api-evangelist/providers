@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.8
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Konnectify offers a RESTful API for managing integrations, agents, and workflows. Documentation is available at the developer portal.
@@ -128,6 +132,36 @@ common:
   title: ''
   type: Login
   url: https://konnectify.co/login
+- group: commercial
+  href: https://artifacts.apis.io/konnectify/terms/konnectify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/konnectify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/konnectify/privacy/konnectify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/konnectify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/konnectify/compliance/konnectify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/konnectify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/konnectify/eligibility/konnectify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/konnectify-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/konnectify/ai-preferences/konnectify-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/konnectify-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/konnectify/data-license/konnectify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/konnectify-data-license.yml
 created: '2026-10-20'
 description: Konnectify provides an AI‑powered integration platform that enables businesses to connect SaaS applications, automate workflows, and embed AI agents directly into their products. The service offers a visual workflow builder, pre‑built connectors for popular tools like Salesforce, HubSpot, and ChatGPT, and a robust API for custom integrations. Konnectify emphasizes security with a dedicated Trust Center, transparent pricing, and extensive documentation to help developers get started quickly.
 layout: provider
@@ -138,31 +172,42 @@ network: true
 overview: 'Konnectify is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Integration Platform, Artificial Intelligence, Automation, Software-as-a-Service, and Low-Code.
 
 
-  Konnectify''s developer surface includes authentication, getting-started guide, documentation, support, pricing, signup flow, and 12 more developer resources.'
+  Konnectify''s developer surface includes authentication, getting-started guide, documentation, support, pricing, signup flow, and 18 more developer resources.'
 plans:
 - name: Konnectify Plans Pricing
   plan_count: 5
   slug: konnectify-plans-pricing
-random_paper: 2
+random_paper: 16
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 34.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.64
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 42.0
     catalog_earned_first_party: 12.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 87.2
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 36.2
+    developer_ergonomics: 54.0
     discoverability: 60.7
     operational_transparency: 0.0
-  previous_composite: 34.9
+  previous_composite: 34.6
   provenance:
     mcp: derived
     skills: unknown
@@ -171,10 +216,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

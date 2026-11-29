@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-06'
+  score: 59.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 98
+- acting_count: 97
   human_in_the_loop: 2
-  name: Instantly Ai Agentic Access
+  name: Instantly Agentic Access
   operation_count: 181
   slug: instantly-ai-agentic-access
-  summary_line: 181 operations · 98 acting · 2 human-in-the-loop
+  summary_line: 181 operations · 97 acting · 2 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.instantly.ai/api/v2
@@ -429,12 +433,42 @@ common:
   title: ''
   type: FinOps
   url: finops/instantly-ai-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/instantly-ai/deprecation/instantly-ai-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/instantly-ai-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/instantly-ai/terms/instantly-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/instantly-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/instantly-ai/privacy/instantly-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/instantly-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/instantly-ai/eligibility/instantly-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/instantly-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/instantly-ai/ai-preferences/instantly-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/instantly-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/instantly-ai/data-license/instantly-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/instantly-ai-data-license.yml
 created: '2026-05-23'
 description: Instantly is a cold email outbound platform that combines mailbox sending infrastructure, email warmup, a B2B lead database, deliverability tools, and a unified inbox for replies. The Instantly v2 REST API at api.instantly.ai/api/v2 publishes a 173-operation OpenAPI 3.1 covering campaigns and subsequences, leads and lead lists, sending accounts and warmup, email verification, inbox placement tests, SuperSearch enrichment, blocklists, custom tags, audit logs, background jobs, webhooks, analytics, API keys, workspaces and workspace groups. Authentication is a scoped Bearer API key backed by a full OAuth 2.0 authorization server with 178 published scopes, PKCE and dynamic client registration. Instantly also runs a hosted remote MCP server, publishes an A2A agent card, an llms.txt and first-party Agent Skills.
 finops:
 - has_sources: true
   method: derived
-  name: Instantly Ai Finops
+  name: Instantly Finops
   primary_unit: subscription
   service_category: ''
   slug: instantly-ai-finops
@@ -449,24 +483,24 @@ modified: '2026-08-13'
 name: Instantly
 nav: Providers
 network: true
-overview: 'Instantly publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Campaign Mapping API, Analytics API, and 26 more. Tagged areas include Cold Email, Outbound, Sales, Deliverability, and Lead Database.
+overview: 'Instantly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Account API, Account Campaign Mapping API, Analytics API, and 26 more. Tagged areas include Cold Email, Outbound, Sales, Deliverability, and Lead Database.
 
 
   The Instantly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Instantly''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 42 more developer resources.'
+  Instantly''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, signup flow, and 48 more developer resources.'
 plans:
-- name: Instantly Ai Plans Pricing
+- name: Instantly Plans Pricing
   plan_count: 20
   slug: instantly-ai-plans-pricing
-- name: Instantly Ai Price Estimates
+- name: Instantly Price Estimates
   plan_count: 0
   slug: instantly-ai-price-estimates
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 7
-  name: Instantly Ai Rate Limits
+  name: Instantly Rate Limits
   slug: instantly-ai-rate-limits
 rules:
 - authorship: generated
@@ -482,29 +516,46 @@ rules:
     warn: 16
   slug: instantly-ai-rules
 scopes:
-- name: Instantly Ai Scopes
+- name: Instantly Scopes
   scope_count: 178
   slug: instantly-ai-scopes
   summary_line: 178 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 68.7
+  composite: 68.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 65.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.34
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 66.5
+    contract_quality: 68.5
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 67.2
+    operational_transparency: 52.4
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -520,9 +571,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -530,11 +581,11 @@ score:
 screenshot: https://apis.io/screenshots/instantly-ai/instantly-ai-2026-06-20T183518.png
 security:
 - kind: authentication
-  name: Instantly Ai Authentication
+  name: Instantly Authentication
   slug: instantly-ai-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Instantly Ai Domain Security
+  name: Instantly Domain Security
   slug: instantly-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

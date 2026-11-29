@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -107,6 +111,21 @@ common:
   title: ''
   type: Security
   url: security/speero-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/speero/terms/speero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/speero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/speero/privacy/speero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/speero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/speero/eligibility/speero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/speero-eligibility.yml
 created: '2026-07-17'
 description: Speero (سبيرو) is Saudi Arabia's online marketplace for authentic automotive spare parts, accessories, and professional vehicle services. The platform helps car owners find OEM and aftermarket parts for their specific make and model across all major categories (engine, brakes, suspension, lighting, AC, exhaust, and more) and book maintenance, detailing, paint and dent repair, tinting, and tire care at trusted workshops across the Kingdom. It supports browse-by-vehicle, installment payment options, and WhatsApp-based customer support. Speero is a 500 Global portfolio company. It is a consumer marketplace and publishes no public developer API, but it does expose a machine-discovery surface (llms.txt, RFC 9116 security.txt, and an RFC 9727 api-catalog linkset).
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/speero.png
@@ -118,13 +137,24 @@ network: true
 overview: 'Speero is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Marketplace, E-Commerce, and Spare Parts.
 
 
-  Speero''s developer surface includes engineering blog, support, and 13 more developer resources.'
-random_paper: 6
+  Speero''s developer surface includes engineering blog, support, and 16 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 14.5
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 15.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.53
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -132,12 +162,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -146,15 +176,16 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 14.5
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

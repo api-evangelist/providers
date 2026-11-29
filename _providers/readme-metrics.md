@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Readme Metrics Agentic Access
+  name: ReadMe Metrics Agentic Access
   operation_count: 5
   slug: readme-metrics-agentic-access
   summary_line: 5 operations · 1 acting
@@ -184,7 +188,7 @@ description: ReadMe is an API documentation and developer hub platform that help
 finops:
 - has_sources: false
   method: generated
-  name: Readme Metrics Finops
+  name: ReadMe Metrics Finops
   primary_unit: request
   service_category: API
   slug: readme-metrics-finops
@@ -195,7 +199,7 @@ modified: '2026-04-28'
 name: ReadMe Metrics
 nav: Providers
 network: true
-overview: 'ReadMe Metrics publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api Registry API, Api Specification API, Changelogs API, and 2 more. Tagged areas include API Analytics, API Documentation, API Logs, API Metrics, and API Usage.
+overview: 'ReadMe Metrics publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Api Registry API, Api Specification API, Changelogs API, and 2 more. Tagged areas include API Analytics, API Documentation, API Logs, API Metrics, and API Usage.
 
 
   The ReadMe Metrics catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -203,13 +207,13 @@ overview: 'ReadMe Metrics publishes 5 API contracts indexed on the [APIs.io](htt
 
   ReadMe Metrics'' developer surface includes authentication, documentation, engineering blog, pricing, signup flow, support, GitHub presence, and 13 more developer resources.'
 plans:
-- name: Readme Metrics Plans Pricing
+- name: ReadMe Metrics Plans Pricing
   plan_count: 3
   slug: readme-metrics-plans-pricing
-random_paper: 10
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Readme Metrics Rate Limits
+  name: ReadMe Metrics Rate Limits
   slug: readme-metrics-rate-limits
 rules:
 - authorship: generated
@@ -226,7 +230,24 @@ rules:
   slug: readme-metrics-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.47
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.5
@@ -234,15 +255,15 @@ score:
     catalog_gap: 72.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 47.1
+    contract_quality: 53.3
     developer_ergonomics: 33.3
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 33.0
+    operational_transparency: 26.2
+  previous_composite: 34.5
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +276,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -265,11 +286,11 @@ score:
 screenshot: https://apis.io/screenshots/readme-metrics/readme-metrics-2026-06-20T192740.png
 security:
 - kind: authentication
-  name: Readme Metrics Authentication
+  name: ReadMe Metrics Authentication
   slug: readme-metrics-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Readme Metrics Domain Security
+  name: ReadMe Metrics Domain Security
   slug: readme-metrics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: readme-metrics

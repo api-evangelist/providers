@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: API for AIVA cloud platform to manage and execute automated web‑app tests.
@@ -201,10 +206,10 @@ overview: 'AIVA is listed with 3 APIs on the [APIs.io](https://apis.io/) network
 
   AIVA''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 15 more developer resources.'
 plans:
-- name: Aiva Works Plans Pricing
+- name: AIVA Plans Pricing
   plan_count: 4
   slug: aiva-works-plans-pricing
-random_paper: 20
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -220,23 +225,40 @@ rules:
   slug: aiva-works-rules
 score:
   band: thin
-  composite: 31.0
+  composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 15.1
+      score: 15.5
+      weight: 0.15
+    base: 37.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 63.2
     catalog_earned_first_party: 12.0
     catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 19.5
-    developer_ergonomics: 31.0
-    discoverability: 61.7
-    operational_transparency: 18.4
-  previous_composite: 38.2
+    contract_quality: 21.8
+    developer_ergonomics: 50.0
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.7
   provenance:
     conformance: derived
     contracts:
@@ -251,20 +273,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Aiva Works Authentication
+  name: AIVA Authentication
   slug: aiva-works-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aiva Works Domain Security
+  name: AIVA Domain Security
   slug: aiva-works-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: aiva-works

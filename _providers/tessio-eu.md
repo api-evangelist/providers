@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.5
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 1
-  name: Tessio Eu Agentic Access
+  name: tessio-eu Agentic Access
   operation_count: 12
   slug: tessio-eu-agentic-access
   summary_line: 12 operations · 4 acting · 1 human-in-the-loop
@@ -53,18 +57,60 @@ apis:
   baseurl_source: declared
   description: The Age Verification API from tessio-eu — 2 operation(s) for age verification.
   name: tessio-eu Age Verification API
+  phrasing_intents:
+  - id: postV1AgeChecks
+    intent: Start an age verification check
+    question: How do I send a person to an age verification page?
+  - id: getV1AgeChecks
+    intent: List age verification checks
+    question: Which age checks have I started in my project?
+  - id: getV1AgeChecksById
+    intent: Poll an age verification check
+    question: Has the person finished the age check?
+  phrasing_ops: 3
   slug: tessio-eu-age-verification-api
 - baseURL: https://api.tessio.eu
   baseurl_source: declared
   description: The Stats API from tessio-eu — 5 operation(s) for stats.
   name: tessio-eu Stats API
+  phrasing_intents:
+  - id: getV1StatsSummary
+    intent: Compare age check outcomes and rates over two periods
+    question: How did my age checks perform compared with the period before?
+  - id: getV1StatsTimeseries
+    intent: Chart a metric over time
+    question: Can I chart how many checks were created each day?
+  - id: getV1StatsFailures
+    intent: Count failed presentations by reason
+    question: Why are so many age checks failing?
+  - id: getV1StatsFunnel
+    intent: Track the funnel of age checks
+    question: How many checks reach each stage of the age check funnel?
+  - id: getV1StatsBreakdown
+    intent: Break down outcomes by a column
+    question: Which API keys or projects had the most checks?
+  phrasing_ops: 5
   slug: tessio-eu-stats-api
 - baseURL: https://api.tessio.eu
   baseurl_source: declared
   description: The Webhooks API from tessio-eu — 2 operation(s) for webhooks.
   name: tessio-eu Webhooks API
+  phrasing_intents:
+  - id: putV1Webhook
+    intent: Set the webhook endpoint
+    question: How do I register a webhook URL to receive age check events?
+  - id: getV1Webhook
+    intent: Get the webhook endpoint
+    question: Which URL is my project's webhook endpoint configured to?
+  - id: deleteV1Webhook
+    intent: Remove the webhook endpoint
+    question: How do I stop webhook deliveries by removing the endpoint?
+  - id: postV1WebhookSecret
+    intent: Replace the webhook signing secret
+    question: How do I rotate the webhook signing secret?
+  phrasing_ops: 4
   slug: tessio-eu-webhooks-api
-artifact_total: 18
+artifact_total: 19
 common:
 - group: agent
   href: https://artifacts.apis.io/tessio-eu/agentic-access/tessio-eu-agentic-access.yml
@@ -282,6 +328,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/tripledownab
+- group: commercial
+  href: https://artifacts.apis.io/tessio-eu/terms/tessio-eu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tessio-eu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tessio-eu/privacy/tessio-eu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tessio-eu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tessio-eu/eligibility/tessio-eu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tessio-eu-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tessio-eu/data-license/tessio-eu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tessio-eu-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -299,6 +365,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Tessio.Cloud provides an age verification API for the EU digital wallet ecosystem. It enables applications to verify that users are over 18 via the EU age verification app, returning a signed yes or no without storing personal ID data. The service is built by Triple Down AB in Stockholm, Sweden, and offers webhook callbacks and statistical endpoints.
+finops:
+- has_sources: true
+  method: derived
+  name: tessio-eu Finops
+  primary_unit: ''
+  service_category: ''
+  slug: tessio-eu-finops
+  template: true
 image: https://tessio.eu/favicon.svg
 json_schemas:
 - name: AgeCheckCreated
@@ -329,18 +403,18 @@ modified: '2026-10-31'
 name: tessio-eu
 nav: Providers
 network: true
-overview: 'tessio-eu publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Age Verification API, Stats API, and Webhooks API. Tagged areas include Company, Age Verification, EU, and Identity.
+overview: 'tessio-eu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Age Verification API, Stats API, and Webhooks API. Tagged areas include Company, Age Verification, EU, and Identity.
 
 
   The tessio-eu catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  tessio-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 40 more developer resources.'
+  tessio-eu''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 44 more developer resources.'
 plans:
-- name: Tessio Eu Plans Pricing
+- name: tessio-eu Plans Pricing
   plan_count: 4
   slug: tessio-eu-plans-pricing
-random_paper: 14
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -355,34 +429,57 @@ rules:
     warn: 2
   slug: tessio-eu-rules
 scopes:
-- name: Tessio Eu Scopes
+- name: tessio-eu Scopes
   scope_count: 2
   slug: tessio-eu-scopes
   summary_line: 2 scopes
 score:
-  band: developing
-  composite: 50.9
+  band: strong
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.64
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 87.2
     contract_governance: 22.0
-    contract_quality: 63.2
-    developer_ergonomics: 39.8
-    discoverability: 57.1
-    operational_transparency: 15.8
+    contract_quality: 70.8
+    developer_ergonomics: 61.2
+    discoverability: 75.0
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 64.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -398,32 +495,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/tessio-eu/tessio-eu-2026-11-03T144501.png
 security:
 - kind: authentication
-  name: Tessio Eu Authentication
+  name: tessio-eu Authentication
   slug: tessio-eu-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tessio Eu Domain Security
+  name: tessio-eu Domain Security
   slug: tessio-eu-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Tessio Eu Vulnerability Disclosure
+  name: tessio-eu Vulnerability Disclosure
   slug: tessio-eu-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Tessio Eu Trust Center
+  name: tessio-eu Trust Center
   slug: tessio-eu-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: tessio-eu
 tags:
 - Company

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: http://localhost:8080
@@ -218,6 +222,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/termius/terms/termius-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/termius-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/termius/privacy/termius-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/termius-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/termius/compliance/termius-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/termius-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/termius/eligibility/termius-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/termius-eligibility.yml
 created: '2026-07-17'
 description: Termius is a modern, cross-platform SSH client for DevOps professionals, network engineers, and infrastructure teams, available on Windows, macOS, Linux, iOS, iPadOS, and Android. It provides secure remote access with encrypted team vaults, shared and synced credentials, SSH keys, snippets, SFTP, port forwarding, jump hosts, and session organization. For programmatic use Termius ships the API Bridge — a self-hosted REST API (OpenAPI 3.0) that encrypts infrastructure data locally and pushes hosts and groups into a Termius Team vault — plus an official command-line client. The company also runs a Security Center with a SOC 2 report.
 finops:
@@ -234,13 +258,13 @@ modified: '2026-07-21'
 name: Termius
 nav: Providers
 network: true
-overview: 'Termius publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Group API and Host API. Tagged areas include Company, Enterprise Saas, SSH, SSH Client, and Terminal.
+overview: 'Termius publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Group API and Host API. Tagged areas include Company, Enterprise Saas, SSH, SSH Client, and Terminal.
 
 
   The Termius catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Termius'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
+  Termius'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
 plans:
 - name: Termius Plans Pricing
   plan_count: 5
@@ -248,7 +272,7 @@ plans:
 - name: Termius Price Estimates
   plan_count: 0
   slug: termius-price-estimates
-random_paper: 9
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -264,9 +288,26 @@ rules:
   slug: termius-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 54.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.94
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
@@ -274,13 +315,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 85.1
     contract_governance: 18.2
-    contract_quality: 42.9
+    contract_quality: 49.3
     developer_ergonomics: 56.5
     discoverability: 64.3
-    operational_transparency: 44.7
-  previous_composite: 58.9
+    operational_transparency: 42.9
+  previous_composite: 59.9
   provenance:
     conformance: derived
     contracts:
@@ -296,8 +337,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

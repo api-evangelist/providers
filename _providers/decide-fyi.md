@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Decide Fyi Agentic Access
+  name: decide-fyi Agentic Access
   operation_count: 28
   slug: decide-fyi-agentic-access
   summary_line: 28 operations · 10 acting
@@ -85,11 +89,13 @@ apis:
   slug: decide-fyi-crm-sync-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: Portable Decision Packet v1 exports that bundle a Decision Record with execution, outcome, intelligence, and audit-chain proof material.
   name: decide-fyi Decision Packets API
   slug: decide-fyi-decision-packets-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: Core decide, replay, diff, verification, readiness, and registry endpoints.
   name: decide-fyi Decision Protocol API
   slug: decide-fyi-decision-protocol-api
@@ -105,20 +111,23 @@ apis:
   slug: decide-fyi-outcome-tracking-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
+  conformant_ops: 1
   description: First-party Decision API pattern templates for common state-changing integrations.
   name: decide-fyi Policy Patterns API
   slug: decide-fyi-policy-patterns-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
+  conformant_ops: 2
   description: Receipt key and policy bundle registries.
   name: decide-fyi Registries API
   slug: decide-fyi-registries-api
 - baseURL: https://www.decide.fyi
   baseurl_source: declared
+  conformant_ops: 0
   description: Hosted and exported Decision Record verification.
   name: decide-fyi Verification API
   slug: decide-fyi-verification-api
-artifact_total: 29
+artifact_total: 40
 common:
 - group: agent
   href: https://artifacts.apis.io/decide-fyi/agentic-access/decide-fyi-agentic-access.yml
@@ -282,28 +291,91 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.decide.fyi/privacy
+- group: commercial
+  href: https://artifacts.apis.io/decide-fyi/terms/decide-fyi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/decide-fyi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/decide-fyi/privacy/decide-fyi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/decide-fyi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/decide-fyi/eligibility/decide-fyi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/decide-fyi-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/decide-fyi/ai-preferences/decide-fyi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/decide-fyi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/decide-fyi/data-license/decide-fyi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/decide-fyi-data-license.yml
 created: '2026-10-29'
 description: Decide provides a Decision API and a prepaid runtime that enables developers to evaluate business rules before actions are taken. The platform offers versioned rulebooks, schema validation, conformance indexes, and replayable decision records. Pricing includes a $10 per 1,000 decisions prepaid plan and additional enterprise options. Comprehensive documentation, quickstart guides, and API reference are hosted at https://www.decide.fyi/resources/docs. The service enforces rate limits of 20 requests per minute per API key and supports idempotent decision calls.
+finops:
+- has_sources: true
+  method: derived
+  name: decide-fyi Finops
+  primary_unit: ''
+  service_category: ''
+  slug: decide-fyi-finops
+  template: true
 image: https://www.decide.fyi/assets/social/20261014a-1fe80b709e396e2a/home.png
 json_schemas:
 - name: DecisionBenchmark
   property_count: 13
   slug: decide-fyi-decision-benchmark
+- name: DecisionChain
+  property_count: 11
+  slug: decide-fyi-decision-chain
+- name: DecisionConfidence
+  property_count: 21
+  slug: decide-fyi-decision-confidence
+- name: DecisionCrmSyncRequest
+  property_count: 18
+  slug: decide-fyi-decision-crm-sync-request
+- name: DecisionCrmSyncResult
+  property_count: 4
+  slug: decide-fyi-decision-crm-sync-result
+- name: DecisionCrmSync
+  property_count: 18
+  slug: decide-fyi-decision-crm-sync
 - name: DecisionExecution
   property_count: 37
   slug: decide-fyi-decision-execution
 - name: DecisionOutcome
   property_count: 30
   slug: decide-fyi-decision-outcome
+- name: DecisionPatternRegistry
+  property_count: 10
+  slug: decide-fyi-decision-pattern-registry
+- name: DecisionPatternResponse
+  property_count: 2
+  slug: decide-fyi-decision-pattern-response
 - name: DecisionRecord
   property_count: 47
   slug: decide-fyi-decision-record
 - name: PolicyAnomalyReport
   property_count: 20
   slug: decide-fyi-policy-anomaly-report
+- name: PolicyBundleRegistry
+  property_count: 6
+  slug: decide-fyi-policy-bundle-registry
 - name: PolicyEffectiveness
   property_count: 21
   slug: decide-fyi-policy-effectiveness
+- name: ReceiptKeyRegistry
+  property_count: 4
+  slug: decide-fyi-receipt-key-registry
+- name: RulebookRegistryMetadata
+  property_count: 12
+  slug: decide-fyi-rulebook-registry-metadata
 jsonld:
 - class_count: 56
   name: Decide Fyi Context
@@ -318,21 +390,21 @@ modified: '2026-10-29'
 name: decide-fyi
 nav: Providers
 network: true
-overview: 'decide-fyi publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action Execution API, Anomalies API, Audit Chain API, and 11 more. Tagged areas include Decision API, Rule Engine, Software-as-a-Service, Automation, and Runtime.
+overview: 'decide-fyi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Action Execution API, Anomalies API, Audit Chain API, and 11 more. Tagged areas include Decision API, Rule Engine, Software-as-a-Service, Automation, and Runtime.
 
 
   The decide-fyi catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  decide-fyi''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, and 29 more developer resources.'
+  decide-fyi''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, pricing, and 34 more developer resources.'
 plans:
-- name: Decide Fyi Plans Pricing
+- name: decide-fyi Plans Pricing
   plan_count: 4
   slug: decide-fyi-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Decide Fyi Rate Limits
+  name: decide-fyi Rate Limits
   slug: decide-fyi-rate-limits
 rules:
 - authorship: generated
@@ -348,30 +420,47 @@ rules:
     warn: 2
   slug: decide-fyi-rules
 score:
-  band: developing
-  composite: 51.4
+  band: strong
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.4
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.5
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 78.7
     contract_governance: 22.0
-    contract_quality: 61.9
-    developer_ergonomics: 39.9
+    contract_quality: 69.4
+    developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 21.1
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 62.9
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,27 +476,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/decide-fyi/decide-fyi-2026-11-03T130401.png
 security:
 - kind: authentication
-  name: Decide Fyi Authentication
+  name: decide-fyi Authentication
   slug: decide-fyi-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Decide Fyi Domain Security
+  name: decide-fyi Domain Security
   slug: decide-fyi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Decide Fyi Trust Center
+  name: decide-fyi Trust Center
   slug: decide-fyi-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA
+  summary_line: trust center published
 slug: decide-fyi
 tags:
 - Decision API

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 34.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 0
@@ -66,11 +70,13 @@ apis:
   slug: brandfolder-binary-upload-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: Brandfolders are nested directly underneath an Organization in the overall heirarchy. They can have many Collections, Sections, and Assets.
   name: Brandfolder Brandfolders API
   slug: brandfolder-brandfolders-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: Collections are nested under a Brandfolder and contain many Assets. They are mainly used as an additional way to organize, manage, share, and restrict access to a subset of Assets within your Brandfol
   name: Brandfolder Collections API
   slug: brandfolder-collections-api
@@ -91,6 +97,7 @@ apis:
   slug: brandfolder-labels-api
 - baseURL: https://brandfolder.com/api/v4
   baseurl_source: declared
+  conformant_ops: 0
   description: An Organization is the top level resource of all objects in Brandfolder. It can have many Brandfolders nested beneath it.
   name: Brandfolder Organizations API
   slug: brandfolder-organizations-api
@@ -309,11 +316,11 @@ mcp_servers:
 - description: Remote MCP server at developers.smartsheet.com over HTTP; 6 tools listed.
   name: Brandfolder MCP Server
   slug: smartsheet-developer-portal-docs-mcp
-modified: 2026-08-13
+modified: '2026-08-13'
 name: Brandfolder
 nav: Providers
 network: true
-overview: 'Brandfolder publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Attachments API, Binary Upload API, and 10 more. Tagged areas include Digital Asset Management, Brand Management, Assets, Media, and Collection.
+overview: 'Brandfolder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Assets API, Attachments API, Binary Upload API, and 10 more. Tagged areas include Digital Asset Management, Brand Management, Assets, Media, and Collection.
 
 
   The Brandfolder catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -324,7 +331,7 @@ plans:
 - name: Brandfolder Plans Pricing
   plan_count: 2
   slug: brandfolder-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Brandfolder Rate Limits
@@ -344,9 +351,26 @@ rules:
   slug: brandfolder-rules
 score:
   band: strong
-  composite: 57.5
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.39
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 35
     catalog_earned: 57.5
     catalog_earned_first_party: 8.0
     catalog_gap: 57.5
@@ -354,18 +378,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 61.2
+    contract_quality: 60.8
     developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.5
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -382,8 +406,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -11,33 +11,38 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 44.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -64,6 +69,7 @@ apis:
   slug: bee-maps-bursts-api
 - baseURL: https://beemaps.com/api/developer
   baseurl_source: spec
+  conformant_ops: 0
   description: Camera calibration data
   name: Bee Maps Devices API
   slug: bee-maps-devices-api
@@ -158,14 +164,14 @@ modified: '2026-09-27'
 name: Bee Maps
 nav: Providers
 network: true
-overview: 'Bee Maps publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, AI Events API, Bursts API, and 3 more. Tagged areas include Company, Mapping, GIS, Location, and Data.
+overview: 'Bee Maps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Account API, AI Events API, Bursts API, and 3 more. Tagged areas include Company, Mapping, GIS, Location, and Data.
 
 
   The Bee Maps catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Bee Maps'' developer surface includes authentication and 11 more developer resources.'
-random_paper: 10
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -181,9 +187,26 @@ rules:
   slug: bee-maps-rules
 score:
   band: emerging
-  composite: 23.1
+  composite: 23.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.45
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
@@ -193,7 +216,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 56.3
+    contract_quality: 61.3
     developer_ergonomics: 11.9
     discoverability: 44.6
     operational_transparency: 0.0
@@ -203,7 +226,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 23.1
+  previous_composite: 23.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -218,9 +241,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Teco Energy Agentic Access
+  name: TECO Energy Agentic Access
   operation_count: 11
   slug: teco-energy-agentic-access
   summary_line: 11 operations · 3 acting
@@ -163,15 +167,15 @@ created: '2026-03-24'
 description: TECO Energy is an energy holding company and subsidiary of Emera Inc., operating Tampa Electric (electric utility serving west central Florida) and Peoples Gas (natural gas utility serving Florida). TECO Energy provides a developer portal powered by Azure API Management at developer.tecoenergy.com, exposing APIs for outage management, account services, energy usage, billing, and grid operations. Tampa Electric serves approximately 800,000 customers across the Tampa Bay area and parts of central Florida.
 examples:
 - key_count: 2
-  name: Teco Energy Get Usage Example
+  name: TECO Energy Get Usage Example
   slug: teco-energy-get-usage-example
 - key_count: 2
-  name: Teco Energy List Outages Example
+  name: TECO Energy List Outages Example
   slug: teco-energy-list-outages-example
 finops:
 - has_sources: true
   method: generated
-  name: Teco Energy Finops
+  name: TECO Energy Finops
   primary_unit: ''
   service_category: Energy / Utilities
   slug: teco-energy-finops
@@ -185,7 +189,7 @@ json_schemas:
   property_count: 9
   slug: teco-energy-outage
 json_structures:
-- name: Teco Energy Outage Structure
+- name: TECO Energy Outage Structure
   property_count: 0
   slug: teco-energy-outage-structure
 jsonld:
@@ -198,7 +202,7 @@ modified: '2026-09-16'
 name: TECO Energy
 nav: Providers
 network: true
-overview: 'TECO Energy publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Billing API, Usage API, and 3 more. Tagged areas include Energy, Utilities, Electric, Natural Gas, and Smart Grid.
+overview: 'TECO Energy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Accounts API, Billing API, Usage API, and 3 more. Tagged areas include Energy, Utilities, Electric, Natural Gas, and Smart Grid.
 
 
   The TECO Energy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -206,7 +210,7 @@ overview: 'TECO Energy publishes 6 API contracts indexed on the [APIs.io](https:
 
   TECO Energy''s developer surface includes authentication, developer portal, and 11 more developer resources.'
 plans:
-- name: Teco Energy Plans Pricing
+- name: TECO Energy Plans Pricing
   plan_count: 1
   slug: teco-energy-plans-pricing
 press:
@@ -225,10 +229,10 @@ press:
 - date: ''
   title: Tampa Electric is warning customers about a growing ...
   url: https://www.facebook.com/FOX13TampaBay/posts/tampa-electric-is-warning-customers-about-a-growing-wave-of-utility-scams-using-/1458260039680854/
-random_paper: 18
+random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Teco Energy Rate Limits
+  name: TECO Energy Rate Limits
   slug: teco-energy-rate-limits
 rules:
 - authorship: generated
@@ -256,7 +260,24 @@ rules:
   slug: teco-energy-rules
 score:
   band: thin
-  composite: 31.2
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.34
   coverage:
     artifact_dirs: 22
     catalog_earned: 62.5
@@ -266,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 61.8
+    contract_quality: 67.3
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 31.2
+    operational_transparency: 19.0
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     contracts:
@@ -285,9 +306,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -295,11 +316,11 @@ score:
 screenshot: https://apis.io/screenshots/teco-energy/teco-energy-2026-06-20T195017.png
 security:
 - kind: authentication
-  name: Teco Energy Authentication
+  name: TECO Energy Authentication
   slug: teco-energy-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Teco Energy Domain Security
+  name: TECO Energy Domain Security
   slug: teco-energy-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: teco-energy

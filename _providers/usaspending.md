@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Usaspending Agentic Access
+  name: USAspending.gov Agentic Access
   operation_count: 14
   slug: usaspending-agentic-access
   summary_line: 14 operations · 3 acting
@@ -48,6 +52,7 @@ api_count: 1
 apis:
 - baseURL: https://api.usaspending.gov/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Per-agency profile, budget, and award data.
   name: USAspending.gov Agency API
   slug: usaspending-agency-api
@@ -58,6 +63,7 @@ apis:
   slug: usaspending-awards-search-api
 - baseURL: https://api.usaspending.gov/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Federal budget functional classification reference data.
   name: USAspending.gov Budget Functions API
   slug: usaspending-budget-functions-api
@@ -83,6 +89,7 @@ apis:
   slug: usaspending-recipient-api
 - baseURL: https://api.usaspending.gov/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Reference and typeahead/autocomplete lookup data.
   name: USAspending.gov References API
   slug: usaspending-references-api
@@ -175,17 +182,17 @@ modified: '2026-10-06'
 name: USAspending.gov
 nav: Providers
 network: true
-overview: 'USAspending.gov publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agency API, Awards Search API, Budget Functions API, and 7 more. Tagged areas include Government, Federal Spending, Open Data, Contracts, and Grants.
+overview: 'USAspending.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Agency API, Awards Search API, Budget Functions API, and 7 more. Tagged areas include Government, Federal Spending, Open Data, Contracts, and Grants.
 
 
   The USAspending.gov catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   USAspending.gov''s developer surface includes engineering blog, documentation, and 7 more developer resources.'
-random_paper: 9
+random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Usaspending Rate Limits
+  name: USAspending.gov Rate Limits
   slug: usaspending-rate-limits
 rules:
 - authorship: generated
@@ -202,9 +209,26 @@ rules:
   slug: usaspending-rules
 score:
   band: emerging
-  composite: 22.9
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -214,11 +238,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 45.4
+    contract_quality: 49.4
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 22.9
+    operational_transparency: 11.9
+  previous_composite: 23.2
   provenance:
     agentic_access: derived
     contracts:
@@ -231,9 +255,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -241,7 +265,7 @@ score:
 screenshot: https://apis.io/screenshots/usaspending/usaspending-2026-09-02T165227.png
 security:
 - kind: domain-security
-  name: Usaspending Domain Security
+  name: USAspending.gov Domain Security
   slug: usaspending-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 slug: usaspending

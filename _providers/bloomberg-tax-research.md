@@ -11,43 +11,64 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 14.7
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
-- description: Programmatic access to Bloomberg Tax research content including tax portfolios, practitioner analysis, primary sources, and tax news for integration into legal research and tax technology platforms.
+- description: Bloomberg Tax Research web application (subscription, login required). No public developer API, API documentation or machine-readable contract is published; the previously recorded api.bloombergtax.co
   name: Bloomberg Tax Research API
   slug: btax-research-api
-- description: State and local tax (SALT) research platform covering income, sales, property, and other state and local tax types with state-by-state analysis and guidance.
-  name: Bloomberg Tax SALT Research
-  slug: salt-research
-artifact_total: 16
+artifact_total: 15
 common:
+- group: auth
+  href: https://artifacts.apis.io/bloomberg-tax-research/well-known/bloomberg-tax-research-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/bloomberg-tax-research-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/bloomberg-tax-research/well-known/bloomberg-tax-research-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/bloomberg-tax-research-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-tax-research/hosts/bloomberg-tax-research-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bloomberg-tax-research-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-tax-research/vendors/bloomberg-tax-research-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bloomberg-tax-research-vendors.yml
 - group: commercial
   href: https://artifacts.apis.io/bloomberg-tax-research/plans/bloomberg-tax-research-plans-pricing.yml
   title: ''
@@ -66,7 +87,7 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://bloombergtax.com
+  url: https://pro.bloombergtax.com/products/research/
 - group: other
   title: ''
   type: ParentCompany
@@ -80,10 +101,6 @@ common:
   title: ''
   type: Portal
   url: https://pro.bloombergtax.com/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://pro.bloombergtax.com/tax-research/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -92,10 +109,54 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.bloomberg.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-tax-research/terms/bloomberg-tax-research-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bloomberg-tax-research-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bloomberg-tax-research/eligibility/bloomberg-tax-research-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bloomberg-tax-research-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bloomberg-tax-research/ai-preferences/bloomberg-tax-research-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bloomberg-tax-research-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bloomberg-tax-research/data-license/bloomberg-tax-research-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bloomberg-tax-research-data-license.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://pro.bloombergtax.com/products/research/
+- group: start
+  title: ''
+  type: Login
+  url: https://go.bloombergtax.com/tax_login?target=https%3A%2F%2Fwww.bloomberglaw.com%2Fproduct%2Ftax
 - group: operate
   title: ''
   type: Support
-  url: https://pro.bloombergtax.com/contact/
+  url: https://www.bloombergindustry.com/contact-us/
+- group: company
+  title: ''
+  type: Blog
+  url: https://pro.bloombergtax.com/insights/
+coverage:
+  checked: '2026-11-25'
+  detail: Bloomberg Tax Research is sold as a login-gated web application (go.bloombergtax.com login to bloomberglaw.com/product/tax); its product page names no API, and the previously recorded api.bloombergtax.com base does not resolve in DNS.
+  evidence:
+  - status: 200
+    url: https://pro.bloombergtax.com/products/research/
+  - status: 0
+    url: https://api.bloombergtax.com/
+  - status: 404
+    url: https://pro.bloombergtax.com/tax-research/
+  reason: no-developer-program
+  state: none
 created: '2024-01-01'
 description: Bloomberg Tax Research provides tax professionals with comprehensive access to primary sources, expert practitioner analysis, portfolios, and tax news for conducting in-depth tax research. The platform covers federal income tax, state and local tax (SALT), international tax, estate planning, benefits, payroll, and transfer pricing research.
 features:
@@ -121,50 +182,62 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/bloomberg-tax-research.png
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-25'
 name: Bloomberg Tax Research
 nav: Providers
 network: true
-overview: 'Bloomberg Tax Research is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Tax Research, Federal Tax, State Tax, International Tax, and Tax Analysis.
+overview: 'Bloomberg Tax Research is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Tax Research, Federal Tax, State Tax, International Tax, and Tax Analysis.
 
 
-  Bloomberg Tax Research''s developer surface includes developer portal, documentation, support, and 8 more developer resources.'
+  Bloomberg Tax Research''s developer surface includes developer portal, documentation, support, engineering blog, and 17 more developer resources.'
 plans:
 - name: Bloomberg Tax Research Plans Pricing
   plan_count: 3
   slug: bloomberg-tax-research-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Bloomberg Tax Research Rate Limits
   slug: bloomberg-tax-research-rate-limits
 score:
   band: emerging
-  composite: 15.4
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.95
+      facet: regulatory
+      mean: 13.3
+      score: 19.6
+      weight: 0.15
+    base: 21.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.12
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 15
     catalog_earned: 43.0
     catalog_earned_first_party: 0.0
     catalog_gap: 72.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 3.5
   facets:
-    access_clarity: 28.9
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 9.5
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 15.4
+    developer_ergonomics: 11.9
+    discoverability: 76.8
+    operational_transparency: 16.7
+  previous_composite: 18.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -193,5 +266,5 @@ use_cases:
   name: International Tax Planning
 - description: Research estate, gift, and generation-skipping transfer tax issues.
   name: Estate Planning
-website: https://bloombergtax.com
+website: https://pro.bloombergtax.com/products/research/
 ---

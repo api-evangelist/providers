@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -118,6 +122,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/aents-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/aents/terms/aents-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aents-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aents/privacy/aents-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aents-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aents/eligibility/aents-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aents-eligibility.yml
 coverage:
   checked: '2026-09-10'
   detail: 'AENTS sells AENTSCOPE as a tenant SaaS and an ESG consulting engagement, and its integration story runs INWARD — the platform consumes the KEPCO (한국전력) and Allbaro (올바로) APIs and customer ERP systems to collect activity data — so the company publishes no API of its own: /openapi.json, /swagger.json, /graphql, /llms.txt, /apis.json and every /.well-known/ path return the site''s own 404 page on both aents.co and www.aentscope.com, the only docs host (docs.aentscope.com, a GitBook space that historically served company PDFs) answers HTTP 401 on every path including a negative control, and the company GitHub org github.com/AENTS holds one public repository which is a front-end hiring assignment, not API code.'
@@ -148,21 +167,32 @@ network: true
 overview: 'AENTS is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Climate Tech, Carbon Accounting, Carbon Management, and ESG.
 
 
-  AENTS''s developer surface includes pricing, engineering blog, FAQ, and 15 more developer resources.'
+  AENTS''s developer surface includes pricing, engineering blog, FAQ, and 18 more developer resources.'
 plans:
-- name: Aents Plans Pricing
+- name: AENTS Plans Pricing
   plan_count: 0
   slug: aents-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Aents Rate Limits
+  name: AENTS Rate Limits
   slug: aents-rate-limits
 score:
   band: emerging
-  composite: 13.1
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 16.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.18
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -170,12 +200,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 57.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -183,15 +213,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 13.1
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -200,7 +231,7 @@ score:
 screenshot: https://apis.io/screenshots/aents/aents-2026-10-11T092915.png
 security:
 - kind: domain-security
-  name: Aents Domain Security
+  name: AENTS Domain Security
   slug: aents-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: aents

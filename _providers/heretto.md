@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 22.5
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://thunderbird.deploy.heretto.com
@@ -149,6 +153,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.heretto.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/heretto/privacy/heretto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heretto-privacy-policy.yml
 created: '2026-10-20'
 description: Heretto provides an All‑In‑One Content Operations platform for technical documentation, offering capabilities such as creating, managing, publishing, and governing structured content, translation management, support team enablement, and API documentation. The solution includes AI‑powered assistance, analytics, and a headless Deploy API for content delivery, targeting teams that need scalable, collaborative documentation workflows.
 json_schemas:
@@ -168,14 +177,14 @@ modified: '2026-10-20'
 name: Heretto
 nav: Providers
 network: true
-overview: 'Heretto is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, ContentOps, Documentation, Artificial Intelligence, and Collaboration.
+overview: 'Heretto is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Content Ops, Documentation, Artificial Intelligence, and Collaboration.
 
 
   The Heretto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Heretto''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
-random_paper: 19
+  Heretto''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 17 more developer resources.'
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -190,24 +199,35 @@ rules:
     warn: 1
   slug: heretto-rules
 score:
-  band: emerging
-  composite: 22.9
+  band: thin
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 32.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.33
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 20.9
-    developer_ergonomics: 22.6
+    contract_quality: 23.0
+    developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 10.5
-  previous_composite: 32.6
+    operational_transparency: 19.0
+  previous_composite: 32.3
   provenance:
     conformance: derived
     contracts:
@@ -221,13 +241,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/heretto/heretto-2026-11-03T133351.png
 security:
 - kind: domain-security
@@ -237,7 +258,7 @@ security:
 slug: heretto
 tags:
 - Company
-- ContentOps
+- Content Ops
 - Documentation
 - Artificial Intelligence
 - Collaboration

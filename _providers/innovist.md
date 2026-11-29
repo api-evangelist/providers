@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -100,6 +104,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/innovist-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/innovist/terms/innovist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/innovist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/innovist/privacy/innovist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/innovist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/innovist/eligibility/innovist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/innovist-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/innovist/ai-preferences/innovist-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/innovist-ai-preferences.yml
 created: '2026-07-17'
 description: 'Innovist is an Accel-backed, science-backed direct-to-consumer personal care house based in India, building and operating a portfolio of skincare, haircare and suncare brands including Chemist At Play, Bare Anatomy and Sunscoop. It sells direct to consumers through a Shopify-powered online store at innovist.com, offering free delivery and category-wide discounts across skin, hair and sun care. While Innovist does not publish a traditional developer API program, its storefront natively implements agent-facing commerce surfaces: a customer-account OpenID Connect identity layer, a published llms.txt / agents.md for AI shopping assistants, and a Universal Commerce Protocol (UCP) MCP endpoint that lets approved agents search the catalog, build carts and complete buyer-approved checkouts.'
 image: https://innovist.com/cdn/shop/files/1200_628.png?v=1724222722
@@ -115,8 +139,8 @@ network: true
 overview: 'Innovist is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Personal Care, Skincare, and Hair Care.
 
 
-  Innovist''s developer surface includes engineering blog, support, authentication, and 10 more developer resources.'
-random_paper: 2
+  Innovist''s developer surface includes engineering blog, support, authentication, and 14 more developer resources.'
+random_paper: 6
 scopes:
 - name: Innovist Scopes
   scope_count: 4
@@ -124,9 +148,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 17.3
+  composite: 19.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 17.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.97
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -134,7 +169,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -145,7 +180,7 @@ score:
     countries:
     - india
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 17.3
+  previous_composite: 19.0
   provenance:
     mcp: platform-generated
   regulatory:
@@ -153,9 +188,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

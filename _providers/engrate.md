@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 55.3
-  scored_at: '2026-11-06'
+  score: 54.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 17
   human_in_the_loop: 0
   name: Engrate Agentic Access
-  operation_count: 54
+  operation_count: 76
   slug: engrate-agentic-access
-  summary_line: 54 operations · 9 acting
+  summary_line: 76 operations · 17 acting
 api_count: 2
 apis:
 - baseURL: https://api.engrate.io
@@ -137,7 +141,7 @@ apis:
   description: The Time Series API from Engrate — 3 operation(s) for time series.
   name: Engrate Time Series API
   slug: engrate-time-series-api
-artifact_total: 41
+artifact_total: 72
 asyncapis:
 - description: ''
   name: Engrate Webhooks
@@ -289,19 +293,92 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://engrate.io/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/engrate/terms/engrate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/engrate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/engrate/privacy/engrate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/engrate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/engrate/eligibility/engrate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/engrate-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/engrate/ai-preferences/engrate-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/engrate-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/engrate/data-license/engrate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/engrate-data-license.yml
 created: '2026-10-15'
 description: Engrate provides a unified platform for energy market communication, enabling balance responsible parties and suppliers to integrate with multiple energy markets through a single API. The solution abstracts diverse market protocols, message formats, identifiers, and deadlines, allowing seamless asset trading across bidding zones. By offering a comprehensive market communication layer, Engrate reduces integration complexity, accelerates time‑to‑market, and supports cost‑of‑energy analysis, documentation, and developer tools. Book a demo or explore the docs to learn how Engrate simplifies energy market interactions.
 image: https://engrate.io/og/home.png
 json_schemas:
+- name: AggregateAllocationPage
+  property_count: 4
+  slug: engrate-aggregate-allocation-page
+- name: AggregateAllocationsResponse
+  property_count: 1
+  slug: engrate-aggregate-allocations-response
+- name: AllocationsResponse
+  property_count: 1
+  slug: engrate-allocations-response
+- name: AuditLogResponse
+  property_count: 11
+  slug: engrate-audit-log-response
 - name: ClearingCaseWrite
   property_count: 4
   slug: engrate-clearing-case-write
 - name: ClearingPeriodResponse
   property_count: 12
   slug: engrate-clearing-period-response
+- name: ExchangePriorityBalanceGroupResponse
+  property_count: 3
+  slug: engrate-exchange-priority-balance-group-response
+- name: ExchangePriorityCheckResponse
+  property_count: 3
+  slug: engrate-exchange-priority-check-response
+- name: GeoJsonFeatureCollection
+  property_count: 2
+  slug: engrate-geo-json-feature-collection
+- name: GetBiddingZonesResponse
+  property_count: 1
+  slug: engrate-get-bidding-zones-response
+- name: GetControlAreasResponse
+  property_count: 1
+  slug: engrate-get-control-areas-response
+- name: GetMeteringGridAreasResponse
+  property_count: 1
+  slug: engrate-get-metering-grid-areas-response
+- name: GetPartiesResponse
+  property_count: 1
+  slug: engrate-get-parties-response
+- name: GetSchedulingAreasResponse
+  property_count: 1
+  slug: engrate-get-scheduling-areas-response
+- name: HolidaysResponse
+  property_count: 1
+  slug: engrate-holidays-response
 - name: ImplementationStatus
   property_count: 3
   slug: engrate-implementation-status
+- name: LocationBundleDocument
+  property_count: 2
+  slug: engrate-location-bundle-document
+- name: LocationBundleList
+  property_count: 2
+  slug: engrate-location-bundle-list
+- name: LocationBundleWrite
+  property_count: 1
+  slug: engrate-location-bundle-write
 - name: MarketLocationDocument
   property_count: 2
   slug: engrate-market-location-document
@@ -311,9 +388,39 @@ json_schemas:
 - name: NetworkLocationDocument
   property_count: 2
   slug: engrate-network-location-document
+- name: NetworkOperatorChangePackageDocument
+  property_count: 2
+  slug: engrate-network-operator-change-package-document
+- name: NetworkOperatorChangeRequest
+  property_count: 3
+  slug: engrate-network-operator-change-request
+- name: NLImbalanceReportDetailResponse
+  property_count: 2
+  slug: engrate-nlimbalance-report-detail-response
+- name: NLImbalanceReportListResponse
+  property_count: 1
+  slug: engrate-nlimbalance-report-list-response
+- name: NLImbalanceSummaryResponse
+  property_count: 5
+  slug: engrate-nlimbalance-summary-response
+- name: NLImbalanceTimeSeriesListResponse
+  property_count: 1
+  slug: engrate-nlimbalance-time-series-list-response
 - name: ObjectionResponse
   property_count: 11
   slug: engrate-objection-response
+- name: PendingResult
+  property_count: 2
+  slug: engrate-pending-result
+- name: ProfileListResponse
+  property_count: 1
+  slug: engrate-profile-list-response
+- name: ProfileRequestBody
+  property_count: 8
+  slug: engrate-profile-request-body
+- name: ProfileResponse
+  property_count: 11
+  slug: engrate-profile-response
 - name: ScheduleSeriesResponse
   property_count: 9
   slug: engrate-schedule-series-response
@@ -323,12 +430,27 @@ json_schemas:
 - name: SimplifiedTariffResponse
   property_count: 3
   slug: engrate-simplified-tariff-response
+- name: StatusRequestCreate
+  property_count: 3
+  slug: engrate-status-request-create
+- name: StatusRequestResponse
+  property_count: 5
+  slug: engrate-status-request-response
 - name: SubscriptionWrite
   property_count: 3
   slug: engrate-subscription-write
 - name: Tariff
   property_count: 8
   slug: engrate-tariff
+- name: TimeSliceDocument
+  property_count: 2
+  slug: engrate-time-slice-document
+- name: TimeSliceList
+  property_count: 2
+  slug: engrate-time-slice-list
+- name: TimeSliceWrite
+  property_count: 4
+  slug: engrate-time-slice-write
 jsonld:
 - class_count: 120
   name: Engrate Context
@@ -339,14 +461,14 @@ modified: '2026-10-15'
 name: Engrate
 nav: Providers
 network: true
-overview: 'Engrate publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Logs API, Benachrichtigung API, Betrieb API, and 15 more. Tagged areas include Company, Energy, Platform, Integration, and Markets.
+overview: 'Engrate publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Audit Logs API, Benachrichtigung API, Betrieb API, and 15 more. Tagged areas include Company, Energy, Platform, Integration, and Markets.
 
 
   The Engrate catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Engrate''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 26 more developer resources.'
-random_paper: 22
+  Engrate''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, and 31 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -367,23 +489,40 @@ scopes:
   summary_line: 5 scopes · clientCredentials/authorizationCode
 score:
   band: developing
-  composite: 42.5
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.07
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.8
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 72.2
-    developer_ergonomics: 39.9
+    contract_quality: 75.2
+    developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 45.3
+    operational_transparency: 26.2
+  previous_composite: 52.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -399,9 +538,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

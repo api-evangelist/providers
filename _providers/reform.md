@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.3
-  scored_at: '2026-11-06'
+  score: 21.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Reform's public integration surface. It is not a REST management API — no endpoint exists to create, read or update forms and submissions. What Reform publishes is the hosted form host (forms.reform.a
@@ -175,6 +179,11 @@ common:
   title: ''
   type: FinOps
   url: https://raw.githubusercontent.com/api-evangelist/reform/refs/heads/main/finops/reform-finops.yml
+- group: other
+  href: https://artifacts.apis.io/reform/compliance/reform-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/reform-compliance.yml
 created: '2026-06-13'
 description: Reform is a conversion-focused, no-code form builder for B2B and SaaS teams, acquired by conversion-rate-optimization agency FunnelEnvy. It builds multi-step forms with conditional logic, lead qualification and enrichment, and syncs submissions to CRMs and marketing platforms. Reform publishes no REST API, SDK or OpenAPI definition; its integration surface is three published pieces — a signed outbound webhook (form.submitted, HMAC-SHA256), a CDN-hosted browser embed loader with a parent-page event API, and a headless mode that posts your own HTML form to Reform using answers[block-id] field naming.
 finops:
@@ -202,7 +211,7 @@ overview: 'Reform is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Reform catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Reform''s developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, authentication, and 21 more developer resources.'
+  Reform''s developer surface includes documentation, support, getting-started guide, engineering blog, pricing, signup flow, authentication, and 22 more developer resources.'
 plans:
 - name: Reform Plans Pricing
   plan_count: 7
@@ -210,16 +219,27 @@ plans:
 - name: Reform Price Estimates
   plan_count: 0
   slug: reform-price-estimates
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Reform Rate Limits
   slug: reform-rate-limits
 score:
   band: developing
-  composite: 50.4
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 46.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.87
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 60.0
     catalog_earned_first_party: 12.0
     catalog_gap: 55.0
@@ -227,13 +247,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 49.4
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 50.4
+    operational_transparency: 7.1
+  previous_composite: 46.9
   provenance:
     conformance: first-party
   regulatory:
@@ -245,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

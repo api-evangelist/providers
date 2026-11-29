@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Phonepe Agentic Access
+  name: PhonePe Agentic Access
   operation_count: 4
   slug: phonepe-agentic-access
   summary_line: 4 operations · 2 acting
@@ -109,16 +113,34 @@ apis:
   baseurl_source: declared
   description: Create payment orders.
   name: PhonePe Checkout API
+  phrasing_intents:
+  - id: createCheckoutPayment
+    intent: Start a checkout payment
+    question: How do I start a checkout payment for a customer?
+  phrasing_ops: 1
   slug: phonepe-checkout-api
 - baseURL: https://api.phonepe.com/apis/pg
   baseurl_source: declared
   description: Retrieve the status of a payment order.
   name: PhonePe Order Status API
+  phrasing_intents:
+  - id: getOrderStatus
+    intent: Get the payment status of a checkout order
+    question: Has the customer paid for a checkout order yet?
+  phrasing_ops: 1
   slug: phonepe-order-status-api
 - baseURL: https://api.phonepe.com/apis/pg
   baseurl_source: declared
   description: Initiate and track refunds.
   name: PhonePe Refunds API
+  phrasing_intents:
+  - id: createRefund
+    intent: Refund a completed transaction
+    question: How do I refund a customer's completed UPI, card or netbanking transaction?
+  - id: getRefundStatus
+    intent: Check a refund's status
+    question: Has my refund been processed yet?
+  phrasing_ops: 2
   slug: phonepe-refunds-api
 artifact_total: 33
 collections:
@@ -135,6 +157,11 @@ collections:
   name: PhonePe Payment Gateway API
   slug: open-phonepe
 common:
+- group: other
+  href: https://artifacts.apis.io/phonepe/capabilities/phonepe-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/phonepe-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/phonepe/plans/phonepe-plans-pricing.yml
   title: ''
@@ -199,7 +226,7 @@ description: PhonePe is India's largest UPI payments network, owned by Walmart. 
 finops:
 - has_sources: false
   method: generated
-  name: Phonepe Finops
+  name: PhonePe Finops
   primary_unit: ''
   service_category: API
   slug: phonepe-finops
@@ -210,21 +237,21 @@ modified: '2026-10-06'
 name: PhonePe
 nav: Providers
 network: true
-overview: 'PhonePe publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Checkout API, Order Status API, Refunds API, and 18 more. Tagged areas include Payments, Payment Gateway, UPI, QR, and EDC.
+overview: 'PhonePe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Checkout API, Order Status API, Refunds API, and 18 more. Tagged areas include Payments, Payment Gateway, UPI, QR, and EDC.
 
 
   The PhonePe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  PhonePe''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 9 more developer resources.'
+  PhonePe''s developer surface includes engineering blog, authentication, documentation, GitHub presence, and 10 more developer resources.'
 plans:
-- name: Phonepe Plans Pricing
+- name: PhonePe Plans Pricing
   plan_count: 1
   slug: phonepe-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Phonepe Rate Limits
+  name: PhonePe Rate Limits
   slug: phonepe-rate-limits
 rules:
 - authorship: generated
@@ -241,9 +268,26 @@ rules:
   slug: phonepe-rules
 score:
   band: thin
-  composite: 27.7
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 19.5
+      score: 16.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.85
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -251,12 +295,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.6
+    contract_quality: 57.1
     developer_ergonomics: 23.8
     discoverability: 60.7
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +308,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 27.7
+  previous_composite: 28.9
   provenance:
     agentic_access: derived
     contracts:
@@ -278,8 +322,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 16.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -287,15 +331,15 @@ score:
 screenshot: https://apis.io/screenshots/phonepe/phonepe-2026-06-20T191650.png
 security:
 - kind: authentication
-  name: Phonepe Authentication
+  name: PhonePe Authentication
   slug: phonepe-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Phonepe Domain Security
+  name: PhonePe Domain Security
   slug: phonepe-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Phonepe Vulnerability Disclosure
+  name: PhonePe Vulnerability Disclosure
   slug: phonepe-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: phonepe

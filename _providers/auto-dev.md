@@ -15,8 +15,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Auto Dev Agentic Access
+  name: Auto.dev Agentic Access
   operation_count: 5
   slug: auto-dev-agentic-access
   summary_line: 5 operations
@@ -158,7 +161,7 @@ description: Auto.dev provides automotive data APIs for developers and AI agents
 finops:
 - has_sources: true
   method: generated
-  name: Auto Dev Finops
+  name: Auto.dev Finops
   primary_unit: ''
   service_category: Web and Data
   slug: auto-dev-finops
@@ -173,7 +176,7 @@ modified: '2026-06-21'
 name: Auto.dev
 nav: Providers
 network: true
-overview: 'Auto.dev publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dealers API, Listings API, Market Value API, and 2 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Vehicle Listings, and Recalls.
+overview: 'Auto.dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Dealers API, Listings API, Market Value API, and 2 more. Tagged areas include Automotive, Vehicle Data, VIN Decoding, Vehicle Listings, and Recalls.
 
 
   The Auto.dev catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -181,13 +184,13 @@ overview: 'Auto.dev publishes 5 API contracts indexed on the [APIs.io](https://a
 
   Auto.dev''s developer surface includes authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Auto Dev Plans Pricing
+- name: Auto.dev Plans Pricing
   plan_count: 3
   slug: auto-dev-plans-pricing
-random_paper: 13
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Auto Dev Rate Limits
+  name: Auto.dev Rate Limits
   slug: auto-dev-rate-limits
 rules:
 - authorship: generated
@@ -204,9 +207,20 @@ rules:
   slug: auto-dev-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.75
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -214,13 +228,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.6
+    contract_quality: 51.9
     developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 10.5
-  previous_composite: 29.0
+    discoverability: 75.0
+    operational_transparency: 11.9
+  previous_composite: 29.8
   provenance:
     agentic_access: derived
     contracts:
@@ -234,9 +248,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,11 +259,11 @@ score:
 screenshot: https://apis.io/screenshots/auto-dev/auto-dev-2026-07-25T201815.png
 security:
 - kind: authentication
-  name: Auto Dev Authentication
+  name: Auto.dev Authentication
   slug: auto-dev-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Auto Dev Domain Security
+  name: Auto.dev Domain Security
   slug: auto-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: auto-dev

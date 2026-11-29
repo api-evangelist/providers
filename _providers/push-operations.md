@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 24.2
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Push Operations provides a cloud‑based platform for payroll, HR, scheduling, and workforce management via its API.
@@ -161,6 +165,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/pushoperations
+- group: commercial
+  href: https://artifacts.apis.io/push-operations/terms/push-operations-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/push-operations-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/push-operations/privacy/push-operations-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/push-operations-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/push-operations/eligibility/push-operations-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/push-operations-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/push-operations/data-license/push-operations-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/push-operations-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: API documentation requires a partner login to access the API reference.
@@ -183,12 +207,12 @@ overview: 'Push Operations is listed with 2 APIs on the [APIs.io](https://apis.i
   The Push Operations catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Push Operations'' developer surface includes authentication, documentation, getting-started guide, signup flow, pricing, support, engineering blog, and 18 more developer resources.'
+  Push Operations'' developer surface includes authentication, documentation, getting-started guide, signup flow, pricing, support, engineering blog, and 22 more developer resources.'
 plans:
 - name: Push Operations Plans Pricing
   plan_count: 0
   slug: push-operations-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Push Operations Rate Limits
@@ -212,24 +236,35 @@ scopes:
   slug: push-operations-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 30.7
+  band: developing
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 18.8
+      score: 39.2
+      weight: 0.15
+    base: 39.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.79
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 33
     catalog_earned: 45.8
     catalog_earned_first_party: 8.0
     catalog_gap: 69.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 9.4
-    developer_ergonomics: 33.3
-    discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 41.6
+    contract_quality: 10.7
+    developer_ergonomics: 54.8
+    discoverability: 67.9
+    operational_transparency: 33.3
+  previous_composite: 42.8
   provenance:
     conformance: derived
     contracts:
@@ -243,14 +278,14 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 39.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/push-operations/push-operations-2026-11-03T141724.png
 security:
 - kind: authentication

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -109,6 +113,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/hubsync-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/hubsync/terms/hubsync-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hubsync-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hubsync/privacy/hubsync-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hubsync-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hubsync/eligibility/hubsync-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hubsync-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hubsync/ai-preferences/hubsync-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hubsync-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hubsync/data-license/hubsync-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hubsync-data-license.yml
 coverage:
   checked: '2026-08-22'
   detail: 'HubSync markets an MCP server and bi-directional REST integrations with CCH Axcess, Thomson Reuters and SurePrep, but its only documentation host is a Docsie portal whose content API answers {"error": "Invalid token."} without a customer token, its Integrations and MCP shelves are absent from the public sitemap, and each CPA firm''s tenant at <firm>.hubsync.com refuses anonymous requests with HTTP 403 — so no contract, endpoint or tool list is reachable without an active firm subscription.'
@@ -139,21 +168,32 @@ network: true
 overview: 'HubSync is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tax, Accounting, Workflow Automation, and Document Management.
 
 
-  HubSync''s developer surface includes engineering blog, support, and 13 more developer resources.'
+  HubSync''s developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Hubsync Plans Pricing
+- name: HubSync Plans Pricing
   plan_count: 0
   slug: hubsync-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Hubsync Rate Limits
+  name: HubSync Rate Limits
   slug: hubsync-rate-limits
 score:
   band: emerging
-  composite: 16.2
+  composite: 17.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 17.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.58
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,18 +201,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 16.2
+  previous_composite: 17.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -181,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/hubsync/hubsync-2026-09-02T145749.png
 security:
 - kind: domain-security
-  name: Hubsync Domain Security
+  name: HubSync Domain Security
   slug: hubsync-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: hubsync

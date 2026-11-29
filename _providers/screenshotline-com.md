@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 23.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Screenshot API that captures web pages as images or markdown.
@@ -153,6 +157,11 @@ common:
   title: ''
   type: TermsOfService
   url: https://screenshotline.com/terms
+- group: commercial
+  href: https://artifacts.apis.io/screenshotline-com/terms/screenshotline-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/screenshotline-com-terms-of-service.yml
 coverage:
   checked: '2026-10-31'
   detail: Public documentation exists but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL spec is published.
@@ -191,9 +200,9 @@ overview: 'screenshotline-com is listed with 2 APIs on the [APIs.io](https://api
   The screenshotline-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  screenshotline-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 15 more developer resources.'
+  screenshotline-com''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 16 more developer resources.'
 plans:
-- name: Screenshotline Com Plans Pricing
+- name: screenshotline-com Plans Pricing
   plan_count: 4
   slug: screenshotline-com-plans-pricing
 random_paper: 2
@@ -211,29 +220,46 @@ rules:
     warn: 1
   slug: screenshotline-com-rules
 scopes:
-- name: Screenshotline Com Scopes
+- name: screenshotline-com Scopes
   scope_count: 0
   slug: screenshotline-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 30.9
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.99
+      facet: regulatory
+      mean: 17.9
+      score: 24.5
+      weight: 0.15
+    base: 36.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.5
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 63.8
     catalog_earned_first_party: 12.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 20.3
-    developer_ergonomics: 27.4
-    discoverability: 56.7
-    operational_transparency: 15.8
-  previous_composite: 38.5
+    contract_quality: 22.4
+    developer_ergonomics: 42.9
+    discoverability: 60.0
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.5
   provenance:
     conformance: derived
     contracts:
@@ -247,10 +273,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -258,11 +284,11 @@ score:
 screenshot: https://apis.io/screenshots/screenshotline-com/screenshotline-com-2026-11-03T142846.png
 security:
 - kind: authentication
-  name: Screenshotline Com Authentication
+  name: screenshotline-com Authentication
   slug: screenshotline-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Screenshotline Com Domain Security
+  name: screenshotline-com Domain Security
   slug: screenshotline-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: screenshotline-com

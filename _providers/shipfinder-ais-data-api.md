@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 32.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Shipfinder Ais Data Api Agentic Access
+  name: ShipFinder AIS Data API Agentic Access
   operation_count: 40
   slug: shipfinder-ais-data-api-agentic-access
   summary_line: 40 operations · 11 acting
@@ -318,13 +322,28 @@ common:
   title: ''
   type: DomainSecurity
   url: security/shipfinder-ais-data-api-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/shipfinder-ais-data-api/terms/shipfinder-ais-data-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shipfinder-ais-data-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shipfinder-ais-data-api/privacy/shipfinder-ais-data-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shipfinder-ais-data-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shipfinder-ais-data-api/eligibility/shipfinder-ais-data-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shipfinder-ais-data-api-eligibility.yml
 created: '2026-08-04'
 description: 'ShipFinder, operated by Singapore-based ELANE GLOBAL PTE. LTD., publishes a REST/HTTP maritime data API that turns the global AIS feed into queryable vessel intelligence. Forty documented operations are organised into seven datasets: AIS (single, multi and fleet vessel positions, vessel search, vessels nearby, vessels in a zone, flag information), Voyage (port information, currently berthed and anchored vessels, expected arrivals), History (position tracks, ship-to-ship rendezvous, port-call records by vessel and by port), Prediction (point-to-point and port-to-port route planning with deviation-node constraints, and ETA), Meteorology (global tropical cyclones, tide gauge stations, marine weather), China region coastline navigational warnings, and an Event dataset whose fleet, geofence and speed-alert operations drive seven documented webhook push streams. Authentication is a single API key carried as the "key" query parameter (or body property on writes); every response is
   JSON in a {status, msg, data} envelope where status 0 means success and errors arrive with HTTP 200. ShipFinder publishes per-endpoint OpenAPI 3.0.1 fragments on its documentation host plus an llms.txt index, and several controlled vocabularies (AIS vessel type, navigation status, sea areas, deviation nodes, AtoN types, service return codes).'
 finops:
 - has_sources: true
   method: derived
-  name: Shipfinder Ais Data Api Finops
+  name: ShipFinder AIS Data API Finops
   primary_unit: subscription
   service_category: ''
   slug: shipfinder-ais-data-api-finops
@@ -335,24 +354,24 @@ modified: '2026-08-09'
 name: ShipFinder AIS Data API
 nav: Providers
 network: true
-overview: 'ShipFinder AIS Data API publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including 1 AIS Dataset/1.1 Vessel Position API, 1 AIS Dataset API, 2 Voyage Dataset API, and 9 more. Tagged areas include AIS, Maritime Data, Vessel Tracking, Ship Tracking, and Vessel Data.
+overview: 'ShipFinder AIS Data API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including 1 AIS Dataset/1.1 Vessel Position API, 1 AIS Dataset API, 2 Voyage Dataset API, and 9 more. Tagged areas include AIS, Maritime Data, Vessel Tracking, Ship Tracking, and Vessel Data.
 
 
   The ShipFinder AIS Data API catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  ShipFinder AIS Data API''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, developer console, and 29 more developer resources.'
+  ShipFinder AIS Data API''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, pricing, developer console, and 32 more developer resources.'
 plans:
-- name: Shipfinder Ais Data Api Plans
+- name: ShipFinder AIS Data API Plans
   plan_count: 4
   slug: shipfinder-ais-data-api-plans
-- name: Shipfinder Ais Data Api Price Estimates
+- name: ShipFinder AIS Data API Price Estimates
   plan_count: 0
   slug: shipfinder-ais-data-api-price-estimates
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Shipfinder Ais Data Api Rate Limits
+  name: ShipFinder AIS Data API Rate Limits
   slug: shipfinder-ais-data-api-rate-limits
 rules:
 - authorship: generated
@@ -369,23 +388,40 @@ rules:
   slug: shipfinder-ais-data-api-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.56
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 36
     catalog_earned: 61.5
     catalog_earned_first_party: 17.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.7
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 33.3
-    contract_quality: 44.3
+    contract_quality: 44.1
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 51.0
+    operational_transparency: 7.1
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -401,9 +437,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -411,11 +447,11 @@ score:
 screenshot: https://apis.io/screenshots/shipfinder-ais-data-api/shipfinder-ais-data-api-2026-08-17T081834.png
 security:
 - kind: authentication
-  name: Shipfinder Ais Data Api Authentication
+  name: ShipFinder AIS Data API Authentication
   slug: shipfinder-ais-data-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Shipfinder Ais Data Api Domain Security
+  name: ShipFinder AIS Data API Domain Security
   slug: shipfinder-ais-data-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

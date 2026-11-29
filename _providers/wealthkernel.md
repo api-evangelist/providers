@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'All-in-one REST API for digital investing: onboarding, accounts (GIA/ISA/JISA/SIPP), funding, custody, trading, portfolio management, transfers, cash savings, valuations, performance and reporting. OA'
@@ -162,6 +166,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wealthkernel-llms.txt
+- group: other
+  href: https://artifacts.apis.io/wealthkernel/privacy/wealthkernel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wealthkernel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wealthkernel/compliance/wealthkernel-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wealthkernel-compliance.yml
 created: '2026-07-17'
 description: 'WealthKernel is a UK- and EU-regulated digital investing infrastructure provider that offers "investing as a service" through a single REST API. It supplies the building blocks fintechs, wealth managers and established businesses need to launch digital investing propositions: client onboarding with KYC/AML, tax-wrapper accounts (GIA, ISA, JISA, SIPP), account funding (BACS, CHAPS, open banking, direct debits), custody as a licensed UK custodian, fractional and multi-currency trading, portfolio management and rebalancing, cash savings, transfers, valuations, performance reporting and FCA transaction reporting. WealthKernel is authorised and regulated by the Financial Conduct Authority (FRN 723719), registered with Spain''s CNMV, and ISO 27001:2022 certified. The API is documented on Stoplight and secured with OAuth2 client-credentials via an OpenID Connect authorization server, with sandbox and production environments, webhooks and documented idempotency, pagination and eventual-consistency
   conventions.'
@@ -177,13 +191,24 @@ overview: 'WealthKernel is listed with 1 API on the [APIs.io](https://apis.io/) 
   The WealthKernel catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  WealthKernel''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 18 more developer resources.'
-random_paper: 14
+  WealthKernel''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, authentication, and 20 more developer resources.'
+random_paper: 12
 score:
   band: developing
-  composite: 44.4
+  composite: 43.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 20.4
+      score: 18.9
+      weight: 0.15
+    base: 44.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.82
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -191,12 +216,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -205,7 +230,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 44.4
+  previous_composite: 43.8
   provenance:
     conformance: first-party
   regulatory:
@@ -213,9 +238,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -224,11 +249,11 @@ score:
 screenshot: https://apis.io/screenshots/wealthkernel/wealthkernel-2026-08-17T082848.png
 security:
 - kind: authentication
-  name: Wealthkernel Authentication
+  name: WealthKernel Authentication
   slug: wealthkernel-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Wealthkernel Domain Security
+  name: WealthKernel Domain Security
   slug: wealthkernel-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: wealthkernel

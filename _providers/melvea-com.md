@@ -1,0 +1,260 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: derived
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 26.3
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 1
+  human_in_the_loop: 0
+  name: Melvea Agentic Access
+  operation_count: 6
+  slug: melvea-com-agentic-access
+  summary_line: 6 operations · 1 acting
+api_count: 1
+apis:
+- baseURL: https://api.melvea.com
+  baseurl_source: declared
+  description: The free API from Melvea — 1 operation(s) for free.
+  name: Melvea Free API
+  slug: melvea-com-free-api
+- baseURL: https://api.melvea.com
+  baseurl_source: declared
+  description: The x402 API from Melvea — 5 operation(s) for x402.
+  name: Melvea X402 API
+  slug: melvea-com-x402-api
+artifact_total: 6
+common:
+- group: agent
+  href: https://artifacts.apis.io/melvea-com/agentic-access/melvea-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/melvea-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/melvea-com/rules/melvea-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/melvea-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/melvea-com/vocabulary/melvea-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/melvea-com-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/melvea-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/melvea-com/errors/melvea-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/melvea-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/melvea-com/conformance/melvea-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/melvea-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/melvea-com/llms/melvea-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/melvea-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/melvea-com/well-known/melvea-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/melvea-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/melvea-com/hosts/melvea-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/melvea-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/melvea-com/vendors/melvea-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/melvea-com-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://melvea.com/farms/register-family-farm
+- group: auth
+  href: https://artifacts.apis.io/melvea-com/authentication/melvea-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/melvea-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/melvea-com/security/melvea-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/melvea-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://melvea.com/
+- group: company
+  title: ''
+  type: About
+  url: https://melvea.com/about
+- group: operate
+  title: ''
+  type: Contact
+  url: https://melvea.com/contact
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://melvea.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://melvea.com/terms-of-service
+created: '2026-11-18'
+description: Melvea is an independent honey‑focused media and data platform that provides editorial guides, variety scores, and transparent quality information about honey producers. The site offers honey‑finder tools, detailed variety pages, farm listings, recipes, and articles that help consumers discover and evaluate honey based on origin, flavor, and production standards. Melvea’s mission is to make honey discovery honest and accessible, with clear scoring methodology and independent standards.
+image: https://melvea.com/hero-poster.jpg
+layout: provider
+modified: '2026-11-18'
+name: Melvea
+nav: Providers
+network: true
+overview: 'Melvea publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Free API and X402 API. Tagged areas include Honey, Food, Media, Data, and Consumer.
+
+
+  The Melvea catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Melvea''s developer surface includes signup flow, authentication, and 16 more developer resources.'
+random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Melvea API Rules
+  rule_count: 53
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 2
+    warn: 1
+  slug: melvea-com-rules
+score:
+  band: thin
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.09
+  coverage:
+    artifact_dirs: 17
+    catalog_earned: 37.8
+    catalog_earned_first_party: 0.0
+    catalog_gap: 77.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 27.7
+    contract_governance: 22.0
+    contract_quality: 56.0
+    developer_ergonomics: 18.3
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 32.1
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 2
+    mcp: derived
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Melvea Authentication
+  slug: melvea-com-authentication
+  summary_line: http · 1 scheme
+- kind: domain-security
+  name: Melvea Domain Security
+  slug: melvea-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: melvea-com
+tags:
+- Honey
+- Food
+- Media
+- Data
+- Consumer
+website: https://melvea.com/
+---

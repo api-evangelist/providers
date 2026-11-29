@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -97,7 +101,7 @@ description: Heartland Financial USA, Inc. (HTLF) was a Denver, Colorado bank ho
 finops:
 - has_sources: true
   method: generated
-  name: Heartland Financial Usa Finops
+  name: Heartland Financial USA Finops
   primary_unit: varies
   service_category: Banking / Financial Services
   slug: heartland-financial-usa-finops
@@ -110,13 +114,13 @@ nav: Providers
 network: true
 overview: Heartland Financial USA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Banking, Financial Services, Commercial Banking, Treasury Management, and Acquired.
 plans:
-- name: Heartland Financial Usa Plans Pricing
+- name: Heartland Financial USA Plans Pricing
   plan_count: 0
   slug: heartland-financial-usa-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Heartland Financial Usa Rate Limits
+  name: Heartland Financial USA Rate Limits
   slug: heartland-financial-usa-rate-limits
 score:
   band: minimal
@@ -145,14 +149,15 @@ score:
     - north-america
   lifecycle: defunct
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 4.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,7 +166,7 @@ score:
 screenshot: https://apis.io/screenshots/heartland-financial-usa/heartland-financial-usa-2026-10-11T105155.png
 security:
 - kind: domain-security
-  name: Heartland Financial Usa Domain Security
+  name: Heartland Financial USA Domain Security
   slug: heartland-financial-usa-domain-security
   summary_line: DMARC
 slug: heartland-financial-usa
@@ -172,7 +177,7 @@ tags:
 - Treasury Management
 - Acquired
 - Defunct
-- Bank-Holding-Company
+- Bank Holding Company
 - United States
 website: https://www.umb.com
 ---

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for Cavyro, all endpoints under /api/v1
@@ -137,6 +141,26 @@ common:
   title: ''
   type: Website
   url: https://cavyro.com/
+- group: commercial
+  href: https://artifacts.apis.io/cavyro-com/terms/cavyro-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cavyro-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cavyro-com/privacy/cavyro-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cavyro-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cavyro-com/eligibility/cavyro-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cavyro-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cavyro-com/ai-preferences/cavyro-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cavyro-com-ai-preferences.yml
 created: '2026-11-04'
 description: Cavyro provides an agentic CRM platform built on Telegram, enabling sales teams to manage deals, meetings, automations and campaigns directly within the messaging app. The solution combines real‑time communication with CRM features, offering pricing tiers from $49 to $99 per month, and integrates with MCP for extended workflow automation. It targets teams seeking a conversational sales interface and leverages Telegram’s bot ecosystem to streamline customer interactions.
 image: https://cavyro.com/og.png
@@ -148,29 +172,48 @@ network: true
 overview: 'Cavyro is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include CRM, Telegram, Sales, Automation, and MCP.
 
 
-  Cavyro''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, API reference, and 15 more developer resources.'
+  Cavyro''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, API reference, and 19 more developer resources.'
 plans:
-- name: Cavyro Com Plans Pricing
+- name: Cavyro Plans Pricing
   plan_count: 3
   slug: cavyro-com-plans-pricing
-random_paper: 16
+random_paper: 10
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 37.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    base: 36.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.78
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 22.6
-    discoverability: 66.1
-    operational_transparency: 7.9
+    developer_ergonomics: 45.2
+    discoverability: 83.9
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.8
   provenance:
     conformance: first-party
     mcp: unknown
@@ -183,20 +226,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cavyro Com Domain Security
+  name: Cavyro Domain Security
   slug: cavyro-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cavyro Com Vulnerability Disclosure
+  name: Cavyro Vulnerability Disclosure
   slug: cavyro-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cavyro-com

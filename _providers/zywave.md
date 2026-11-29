@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.7
-  scored_at: '2026-11-06'
+  score: 46.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 138
-  human_in_the_loop: 3
+- acting_count: 152
+  human_in_the_loop: 0
   name: Zywave Agentic Access
-  operation_count: 334
+  operation_count: 348
   slug: zywave-agentic-access
-  summary_line: 334 operations · 138 acting · 3 human-in-the-loop
+  summary_line: 348 operations · 152 acting
 api_count: 15
 apis:
 - baseURL: https://api.zywave.com
@@ -467,7 +471,7 @@ apis:
   description: The Reference Data API from Zywave — 6 operation(s) for reference data.
   name: Zywave Reference Data API
   slug: zywave-reference-data-api
-artifact_total: 151
+artifact_total: 211
 common:
 - group: other
   href: https://artifacts.apis.io/zywave/capabilities/zywave-capability-edges.yml
@@ -619,6 +623,26 @@ common:
   title: ''
   type: RelatedProvider
   url: https://github.com/api-evangelist/turborater
+- group: commercial
+  href: https://artifacts.apis.io/zywave/terms/zywave-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zywave-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zywave/privacy/zywave-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zywave-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/zywave/ai-preferences/zywave-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zywave-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zywave/data-license/zywave-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zywave-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -650,6 +674,9 @@ json_schemas:
 - name: Activity
   property_count: 35
   slug: zywave-activity
+- name: ActualCommission
+  property_count: 6
+  slug: zywave-actual-commission
 - name: AgencyCollection
   property_count: 1
   slug: zywave-agency-collection
@@ -662,9 +689,57 @@ json_schemas:
 - name: AgencyUser
   property_count: 22
   slug: zywave-agency-user
+- name: AssignmentCreateInfo
+  property_count: 4
+  slug: zywave-assignment-create-info
+- name: Assignment
+  property_count: 13
+  slug: zywave-assignment
+- name: AssignmentUpdateInfo
+  property_count: 1
+  slug: zywave-assignment-update-info
+- name: AuditPagedResult
+  property_count: 7
+  slug: zywave-audit-paged-result
+- name: BenefitItem_2
+  property_count: 9
+  slug: zywave-benefit-item-2
+- name: BenefitItemClause
+  property_count: 3
+  slug: zywave-benefit-item-clause
+- name: BenefitItemOption
+  property_count: 3
+  slug: zywave-benefit-item-option
+- name: BenefitItemOptionType
+  property_count: 2
+  slug: zywave-benefit-item-option-type
+- name: BenefitItem
+  property_count: 11
+  slug: zywave-benefit-item
+- name: BenefitItemTier
+  property_count: 3
+  slug: zywave-benefit-item-tier
+- name: BenefitItemValueBaseInfo
+  property_count: 5
+  slug: zywave-benefit-item-value-base-info
+- name: BenefitItemValueInfo2
+  property_count: 6
+  slug: zywave-benefit-item-value-info2
+- name: BenefitItemValue
+  property_count: 7
+  slug: zywave-benefit-item-value
+- name: BenefitItemValueType
+  property_count: 4
+  slug: zywave-benefit-item-value-type
+- name: BillingMode
+  property_count: 3
+  slug: zywave-billing-mode
 - name: BrokerContact
   property_count: 32
   slug: zywave-broker-contact
+- name: CarrierCommissionToAgencyPaymentSchedule
+  property_count: 4
+  slug: zywave-carrier-commission-to-agency-payment-schedule
 - name: CarrierCompany
   property_count: 9
   slug: zywave-carrier-company
@@ -674,15 +749,48 @@ json_schemas:
 - name: Carrier
   property_count: 5
   slug: zywave-carrier
+- name: CobraRateRecordInfo
+  property_count: 1
+  slug: zywave-cobra-rate-record-info
+- name: CobraRateRecord
+  property_count: 3
+  slug: zywave-cobra-rate-record
+- name: CobraRateStrategyInfo
+  property_count: 2
+  slug: zywave-cobra-rate-strategy-info
+- name: CobraRatesWithStrategy
+  property_count: 2
+  slug: zywave-cobra-rates-with-strategy
 - name: CommercialDetails
   property_count: 11
   slug: zywave-commercial-details
 - name: CommercialSummary
   property_count: 8
   slug: zywave-commercial-summary
+- name: CommissionBillingBaseInfo
+  property_count: 13
+  slug: zywave-commission-billing-base-info
+- name: CommissionBilling
+  property_count: 19
+  slug: zywave-commission-billing
+- name: CommissionPeriodAuditInfo
+  property_count: 3
+  slug: zywave-commission-period-audit-info
+- name: CommissionPeriod
+  property_count: 4
+  slug: zywave-commission-period
 - name: CommissionSchedule
   property_count: 14
   slug: zywave-commission-schedule
+- name: CommissionSplitAuditInfo
+  property_count: 3
+  slug: zywave-commission-split-audit-info
+- name: CommissionSplit
+  property_count: 7
+  slug: zywave-commission-split
+- name: CommissionStatementSearchModel
+  property_count: 2
+  slug: zywave-commission-statement-search-model
 - name: CompanyContacts
   property_count: 2
   slug: zywave-company-contacts
@@ -698,9 +806,48 @@ json_schemas:
 - name: Content
   property_count: 13
   slug: zywave-content
+- name: ContributionInfo
+  property_count: 2
+  slug: zywave-contribution-info
+- name: ContributionRecord
+  property_count: 7
+  slug: zywave-contribution-record
+- name: ContributionRecordsWithStrategy
+  property_count: 2
+  slug: zywave-contribution-records-with-strategy
+- name: ContributionStrategyUpdateInfo
+  property_count: 3
+  slug: zywave-contribution-strategy-update-info
+- name: CourseCategoryCreateInfo
+  property_count: 2
+  slug: zywave-course-category-create-info
+- name: CourseCategory
+  property_count: 8
+  slug: zywave-course-category
+- name: CourseCategoryUpdateInfo
+  property_count: 1
+  slug: zywave-course-category-update-info
+- name: Course
+  property_count: 17
+  slug: zywave-course
+- name: CoverageType
+  property_count: 3
+  slug: zywave-coverage-type
+- name: DepartmentInfo
+  property_count: 2
+  slug: zywave-department-info
+- name: Department
+  property_count: 3
+  slug: zywave-department
 - name: DownloadRequest
   property_count: 8
   slug: zywave-download-request
+- name: EligibilityInfo
+  property_count: 11
+  slug: zywave-eligibility-info
+- name: Eligibility
+  property_count: 12
+  slug: zywave-eligibility
 - name: EmployeeRequest
   property_count: 9
   slug: zywave-employee-request
@@ -713,6 +860,15 @@ json_schemas:
 - name: Feature
   property_count: 6
   slug: zywave-feature
+- name: FeeInfo
+  property_count: 5
+  slug: zywave-fee-info
+- name: Fee
+  property_count: 6
+  slug: zywave-fee
+- name: FeeTypeInfo
+  property_count: 4
+  slug: zywave-fee-type-info
 - name: FileResponse
   property_count: 11
   slug: zywave-file-response
@@ -743,18 +899,57 @@ json_schemas:
 - name: PagedResultOfAgencyUser
   property_count: 7
   slug: zywave-paged-result-of-agency-user
+- name: PagedResultOfAssignment
+  property_count: 5
+  slug: zywave-paged-result-of-assignment
+- name: PagedResultOfBenefitItemClause
+  property_count: 7
+  slug: zywave-paged-result-of-benefit-item-clause
+- name: PagedResultOfBenefitItemOption
+  property_count: 7
+  slug: zywave-paged-result-of-benefit-item-option
+- name: PagedResultOfBenefitItemOptionType
+  property_count: 7
+  slug: zywave-paged-result-of-benefit-item-option-type
+- name: PagedResultOfBenefitItem
+  property_count: 7
+  slug: zywave-paged-result-of-benefit-item
+- name: PagedResultOfBenefitItemTier
+  property_count: 7
+  slug: zywave-paged-result-of-benefit-item-tier
+- name: PagedResultOfBillingMode
+  property_count: 7
+  slug: zywave-paged-result-of-billing-mode
+- name: PagedResultOfCarrierCommissionToAgencyPaymentSchedule
+  property_count: 7
+  slug: zywave-paged-result-of-carrier-commission-to-agency-payment-schedule
 - name: PagedResultOfCarrierCompany
   property_count: 7
   slug: zywave-paged-result-of-carrier-company
 - name: PagedResultOfCarrier
   property_count: 7
   slug: zywave-paged-result-of-carrier
+- name: PagedResultOfCommissionStatement
+  property_count: 7
+  slug: zywave-paged-result-of-commission-statement
 - name: PagedResultOfCompany
   property_count: 7
   slug: zywave-paged-result-of-company
 - name: PagedResultOfContent
   property_count: 7
   slug: zywave-paged-result-of-content
+- name: PagedResultOfCourseCategory
+  property_count: 5
+  slug: zywave-paged-result-of-course-category
+- name: PagedResultOfCourse
+  property_count: 5
+  slug: zywave-paged-result-of-course
+- name: PagedResultOfCoverageType
+  property_count: 7
+  slug: zywave-paged-result-of-coverage-type
+- name: PagedResultOfDepartment
+  property_count: 7
+  slug: zywave-paged-result-of-department
 - name: PagedResultOfEmployeeGroupResponse
   property_count: 5
   slug: zywave-paged-result-of-employee-group-response
@@ -773,6 +968,9 @@ json_schemas:
 - name: Plan
   property_count: 13
   slug: zywave-plan
+- name: PlanTypeBenefitItemTier
+  property_count: 6
+  slug: zywave-plan-type-benefit-item-tier
 - name: PolicyInfo
   property_count: 23
   slug: zywave-policy-info
@@ -800,6 +998,9 @@ json_schemas:
 - name: SearchResultOfQuotedPlanWithMemberRates
   property_count: 3
   slug: zywave-search-result-of-quoted-plan-with-member-rates
+- name: TieredRateBaseInfo
+  property_count: 3
+  slug: zywave-tiered-rate-base-info
 - name: ToolPackageRequest
   property_count: 7
   slug: zywave-tool-package-request
@@ -809,6 +1010,9 @@ json_schemas:
 - name: UserPrincipal
   property_count: 7
   slug: zywave-user-principal
+- name: VolumeRateInfo
+  property_count: 7
+  slug: zywave-volume-rate-info
 - name: WelfareSummary
   property_count: 28
   slug: zywave-welfare-summary
@@ -826,14 +1030,14 @@ modified: '2026-10-13'
 name: Zywave
 nav: Providers
 network: true
-overview: 'Zywave publishes 84 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Contact API, Account Contact Driver API, and 81 more. Tagged areas include Company, Insurance, Insurance Agencies, Brokerage, and Employee Benefits.
+overview: 'Zywave publishes 15 API contracts, indexed on the [APIs.io](https://apis.io/) network as 84 APIs, including Account API, Account Contact API, Account Contact Driver API, and 81 more. Tagged areas include Company, Insurance, Insurance Agencies, Brokerage, and Employee Benefits.
 
 
   The Zywave catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Zywave''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, support, and 27 more developer resources.'
-random_paper: 6
+  Zywave''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, support, and 31 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -854,23 +1058,40 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: developing
-  composite: 41.1
+  composite: 52.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 46.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.27
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 66.2
-    developer_ergonomics: 20.2
-    discoverability: 74.2
-    operational_transparency: 10.5
-  previous_composite: 50.6
+    contract_quality: 72.2
+    developer_ergonomics: 40.5
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -885,10 +1106,10 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 33.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 38.9

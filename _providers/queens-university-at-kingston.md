@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Queen's runs its own Shibboleth Identity Provider and publishes SAML 2.0 IdP metadata as application/xml at a stable, unauthenticated URL on its own registrable domain. The EntityDescriptor carries en
@@ -150,6 +154,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: docs
+  href: https://artifacts.apis.io/queens-university-at-kingston/ai-preferences/queens-university-at-kingston-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/queens-university-at-kingston-ai-preferences.yml
 coverage:
   detail: 'Queen''s operates no public API of its own. Every callable surface reachable under its name is a tenant deployment on a shared Ontario or Canadian platform: QSpace runs as DSpace 8.4 on Scholaris (OCUL / Scholars Portal) after qspace.library.queensu.ca was redirected to queensu.scholaris.ca, and the Queen''s University Dataverse Collection runs inside Borealis (Scholars Portal). Library discovery is Ex Libris Primo on the OCUL shared instance. Two surfaces ARE genuinely Queen''s own and are recorded as such: the Shibboleth / SAML 2.0 IdP metadata at login.queensu.ca, and a substantive authored llms.txt at www.queensu.ca. The one previously catalogued open-data API, the student-built Qmulus project, is dead — api.qmulus.io and manage.qmulus.io return NXDOMAIN and its GitHub org has not been pushed to since January 2023 — so its landing page is kept only as a CourseCatalog pointer and it is no longer listed as an API. No institution-operated OpenAPI exists, and none was generated;
     36 previously stored specs were the Dataverse product''s contract and were removed with everything derived from them.'
@@ -184,7 +193,7 @@ description: 'Queen''s University at Kingston is a public research university in
 finops:
 - has_sources: true
   method: generated
-  name: Queens University At Kingston Finops
+  name: Queen's University at Kingston Finops
   primary_unit: ''
   service_category: Education
   slug: queens-university-at-kingston-finops
@@ -198,21 +207,32 @@ network: true
 overview: 'Queen''s University at Kingston is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Canada, and Ontario.
 
 
-  Queen''s University at Kingston''s developer surface includes support, GitHub presence, engineering blog, authentication, and 18 more developer resources.'
+  Queen''s University at Kingston''s developer surface includes support, GitHub presence, engineering blog, authentication, and 19 more developer resources.'
 plans:
-- name: Queens University At Kingston Plans Pricing
+- name: Queen's University at Kingston Plans Pricing
   plan_count: 2
   slug: queens-university-at-kingston-plans-pricing
-random_paper: 4
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Queens University At Kingston Rate Limits
+  name: Queen's University at Kingston Rate Limits
   slug: queens-university-at-kingston-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    base: 19.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.54
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 44.0
     catalog_earned_first_party: 0.0
     catalog_gap: 71.0
@@ -220,12 +240,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 28.6
     discoverability: 78.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -233,7 +253,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.5
+  previous_composite: 18.5
   provenance:
     conformance: first-party
   regulatory:
@@ -241,9 +261,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -252,11 +272,11 @@ score:
 screenshot: https://apis.io/screenshots/queens-university-at-kingston/queens-university-at-kingston-2026-06-20T192420.png
 security:
 - kind: authentication
-  name: Queens University At Kingston Authentication
+  name: Queen's University at Kingston Authentication
   slug: queens-university-at-kingston-authentication
   summary_line: saml2 · 3 schemes
 - kind: domain-security
-  name: Queens University At Kingston Domain Security
+  name: Queen's University at Kingston Domain Security
   slug: queens-university-at-kingston-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: queens-university-at-kingston

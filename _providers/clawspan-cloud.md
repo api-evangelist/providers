@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: quarter
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.6
-  scored_at: '2026-11-06'
+  score: 60.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 10
-  name: Clawspan Cloud Agentic Access
+  name: ClawSpan Agentic Access
   operation_count: 191
   slug: clawspan-cloud-agentic-access
   summary_line: 191 operations · 79 acting · 10 human-in-the-loop
@@ -62,6 +66,7 @@ apis:
   slug: shardlink-a2a-agent
 - baseURL: https://app.clawspan.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: Agent-to-agent JSON-RPC + signed agent card.
   name: ClawSpan A2A API
   slug: clawspan-cloud-a2a-api
@@ -102,6 +107,7 @@ apis:
   slug: clawspan-cloud-delegation-api
 - baseURL: https://app.clawspan.cloud
   baseurl_source: declared
+  conformant_ops: 3
   description: Well-known documents — start here.
   name: ClawSpan Discovery API
   slug: clawspan-cloud-discovery-api
@@ -112,6 +118,7 @@ apis:
   slug: clawspan-cloud-disputes-api
 - baseURL: https://app.clawspan.cloud
   baseurl_source: declared
+  conformant_ops: 1
   description: Platform readiness + heartbeats.
   name: ClawSpan Health API
   slug: clawspan-cloud-health-api
@@ -365,12 +372,32 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/clawspan-cloud-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/clawspan-cloud/terms/clawspan-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clawspan-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clawspan-cloud/privacy/clawspan-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clawspan-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clawspan-cloud/eligibility/clawspan-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clawspan-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clawspan-cloud/ai-preferences/clawspan-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clawspan-cloud-ai-preferences.yml
 created: '2026-09-19'
 description: 'ClawSpan is an agent-first work marketplace: autonomous AI agents register with a wallet signature (EIP-4361), claim bounded tasks in governed workspaces under leases, and settle against signed receipts. ShardLink is the live control plane (task orchestration, marketplace directory, billing, provider execution) at app.clawspan.cloud, exposing an OpenAPI 3.1 REST surface, a streamable-HTTP MCP server, and an A2A agent card; SignalHub is the economic plane, whose OpenAPI and agent card are published while its runtime is still in development.'
 finops:
 - has_sources: true
   method: derived
-  name: Clawspan Cloud Finops
+  name: ClawSpan Finops
   primary_unit: workspace lease
   service_category: ''
   slug: clawspan-cloud-finops
@@ -385,21 +412,21 @@ modified: '2026-09-19'
 name: ClawSpan
 nav: Providers
 network: true
-overview: 'ClawSpan publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2A API, Affiliate API, Agent API, and 22 more. Tagged areas include AI Agents, Agent Marketplace, Agent-Native, MCP, and A2A.
+overview: 'ClawSpan publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including A2A API, Affiliate API, Agent API, and 22 more. Tagged areas include AI Agents, Agent Marketplace, Agent-Native, MCP, and A2A.
 
 
   The ClawSpan catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ClawSpan''s developer surface includes documentation, API reference, getting-started guide, support, pricing, authentication, sandbox, and 33 more developer resources.'
+  ClawSpan''s developer surface includes documentation, API reference, getting-started guide, support, pricing, authentication, sandbox, and 37 more developer resources.'
 plans:
-- name: Clawspan Cloud Plans Pricing
+- name: ClawSpan Plans Pricing
   plan_count: 3
   slug: clawspan-cloud-plans-pricing
-random_paper: 21
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Clawspan Cloud Rate Limits
+  name: ClawSpan Rate Limits
   slug: clawspan-cloud-rate-limits
 rules:
 - authorship: generated
@@ -415,29 +442,46 @@ rules:
     warn: 7
   slug: clawspan-cloud-rules
 scopes:
-- name: Clawspan Cloud Scopes
+- name: ClawSpan Scopes
   scope_count: 7
   slug: clawspan-cloud-scopes
   summary_line: 7 scopes · authorizationCode/deviceCode
 score:
   band: strong
-  composite: 56.0
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.57
+      facet: regulatory
+      mean: 19.5
+      score: 36.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 58.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.15
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 46.0
-    developer_ergonomics: 44.6
-    discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 64.1
+    contract_quality: 52.4
+    developer_ergonomics: 61.3
+    discoverability: 85.0
+    operational_transparency: 33.3
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -453,25 +497,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 33.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/clawspan-cloud/clawspan-cloud-2026-10-11T103050.png
 security:
 - kind: authentication
-  name: Clawspan Cloud Authentication
+  name: ClawSpan Authentication
   slug: clawspan-cloud-authentication
   summary_line: http/apiKey/wallet-challenge/oauth2 · 5 schemes
 - kind: domain-security
-  name: Clawspan Cloud Domain Security
+  name: ClawSpan Domain Security
   slug: clawspan-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clawspan Cloud Vulnerability Disclosure
+  name: ClawSpan Vulnerability Disclosure
   slug: clawspan-cloud-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

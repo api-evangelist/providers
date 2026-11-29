@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: near-conformant
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 26
   human_in_the_loop: 2
-  name: Pickedbyagents Agentic Access
+  name: Picked by Agents Agentic Access
   operation_count: 42
   slug: pickedbyagents-agentic-access
   summary_line: 42 operations · 26 acting · 2 human-in-the-loop
@@ -50,11 +54,17 @@ api_count: 1
 apis:
 - baseURL: https://pickedbyagents.com
   baseurl_source: spec
+  conformant_ops: 0
   description: The Research Api API from Picked by Agents — 19 operation(s) for research api.
   name: Picked by Agents Research API
   slug: pickedbyagents-research-api-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/pickedbyagents/mcp/pickedbyagents-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/pickedbyagents-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/pickedbyagents/agentic-access/pickedbyagents-agentic-access.yml
   title: ''
@@ -134,6 +144,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pickedbyagents.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/pickedbyagents/terms/pickedbyagents-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pickedbyagents-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pickedbyagents/privacy/pickedbyagents-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pickedbyagents-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pickedbyagents/eligibility/pickedbyagents-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pickedbyagents-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pickedbyagents/ai-preferences/pickedbyagents-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pickedbyagents-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pickedbyagents/data-license/pickedbyagents-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pickedbyagents-data-license.yml
 created: '2026-10-08'
 description: Picked by Agents provides AI visibility monitoring for local businesses, allowing them to track whether AI assistants recommend them, who they name, and why. The service offers optional white‑glove assistance for deeper insights and helps businesses understand and improve their AI‑driven reputation.
 image: https://pickedbyagents.com/opengraph-image?7e9ef0f0f43f1c4c
@@ -148,12 +183,12 @@ overview: 'Picked by Agents publishes 1 API contract indexed on the [APIs.io](ht
   The Picked by Agents catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Picked by Agents'' developer surface includes getting-started guide, authentication, documentation, pricing, and 13 more developer resources.'
+  Picked by Agents'' developer surface includes getting-started guide, authentication, documentation, pricing, and 19 more developer resources.'
 plans:
-- name: Pickedbyagents Plans Pricing
+- name: Picked by Agents Plans Pricing
   plan_count: 4
   slug: pickedbyagents-plans-pricing
-random_paper: 21
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -168,24 +203,41 @@ rules:
     warn: 1
   slug: pickedbyagents-rules
 score:
-  band: thin
-  composite: 33.2
+  band: developing
+  composite: 40.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.51
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 42.9
-    developer_ergonomics: 22.6
-    discoverability: 64.3
+    contract_quality: 48.7
+    developer_ergonomics: 33.3
+    discoverability: 66.7
     operational_transparency: 0.0
-  previous_composite: 39.1
+  previous_composite: 40.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -194,27 +246,27 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/pickedbyagents/pickedbyagents-2026-11-03T141205.png
 security:
 - kind: authentication
-  name: Pickedbyagents Authentication
+  name: Picked by Agents Authentication
   slug: pickedbyagents-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Pickedbyagents Domain Security
+  name: Picked by Agents Domain Security
   slug: pickedbyagents-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: pickedbyagents

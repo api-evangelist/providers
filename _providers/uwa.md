@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: UWA operates its own Shibboleth identity provider and publishes signed SAML 2.0 federation metadata at https://idp.uwa.edu.au/idp/shibboleth (200, 5,081 bytes). The document is an EntityDescriptor wit
@@ -154,13 +158,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/uwa/terms/uwa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uwa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uwa/privacy/uwa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uwa-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/uwa/data-license/uwa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uwa-data-license.yml
 created: '2026-06-03'
 description: 'The University of Western Australia (UWA) is a public research university in Perth, Western Australia, a member of the Group of Eight, and ranked in the top 100 of the QS World University Rankings. Its programmable footprint is small, and most of what appears to be a UWA API is not: the research repository at research-repository.uwa.edu.au runs on Elsevier Pure and its /ws/api/524 web service is Elsevier''s contract, and library discovery at onesearch.library.uwa.edu.au is Ex Libris Primo VE under tenant 61UWA_INST. Both are real UWA services and neither is UWA engineering. What UWA genuinely operates and exposes is narrower and more interesting: a fully open, unauthenticated OAI-PMH 2.0 harvesting endpoint at api.research-repository.uwa.edu.au/ws/oai serving 167 sets across five metadata formats with no key required, and a Shibboleth SAML 2.0 identity provider publishing signed federation metadata at idp.uwa.edu.au/idp/shibboleth. UWA also runs a Microsoft Azure API Management
   estate — a developer portal at api-portal.uwa.edu.au and a live gateway at api.uwa.edu.au — but the product catalog sits behind sign-in and the portal''s own signup path returns 404, so nothing there is publicly enumerable. No open data portal, no public course or timetable API, and no first-party OpenAPI of any kind was found.'
 finops:
 - has_sources: true
   method: generated
-  name: Uwa Finops
+  name: University of Western Australia Finops
   primary_unit: ''
   service_category: Education
   slug: uwa-finops
@@ -171,21 +190,21 @@ modified: '2026-08-30'
 name: University of Western Australia
 nav: Providers
 network: true
-overview: 'University of Western Australia publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Oai Pmh API, and 4 more. Tagged areas include Education, Higher Education, University, Australia, and Group of Eight.
+overview: 'University of Western Australia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Oai Pmh API, and 4 more. Tagged areas include Education, Higher Education, University, Australia, and Group of Eight.
 
 
   The University of Western Australia catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University of Western Australia''s developer surface includes engineering blog, support, authentication, and 19 more developer resources.'
+  University of Western Australia''s developer surface includes engineering blog, support, authentication, and 22 more developer resources.'
 plans:
-- name: Uwa Plans Pricing
+- name: University of Western Australia Plans Pricing
   plan_count: 2
   slug: uwa-plans-pricing
 random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Uwa Rate Limits
+  name: University of Western Australia Rate Limits
   slug: uwa-rate-limits
 rules:
 - authorship: generated
@@ -202,22 +221,33 @@ rules:
   slug: uwa-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 41.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 40.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.7
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 52.7
+    contract_quality: 59.3
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -225,7 +255,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 38.3
+  previous_composite: 41.7
   provenance:
     conformance: first-party
     contracts:
@@ -238,9 +268,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -249,11 +279,11 @@ score:
 screenshot: https://apis.io/screenshots/uwa/uwa-2026-06-20T200736.png
 security:
 - kind: authentication
-  name: Uwa Authentication
+  name: University of Western Australia Authentication
   slug: uwa-authentication
   summary_line: none/apiKey/saml2 · 3 schemes
 - kind: domain-security
-  name: Uwa Domain Security
+  name: University of Western Australia Domain Security
   slug: uwa-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 slug: uwa

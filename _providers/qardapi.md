@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 15.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Qard API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-10-21); not the provider''s own document.'
@@ -105,7 +109,7 @@ overview: 'Qard is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Qard''s developer surface includes authentication, getting-started guide, documentation, and 7 more developer resources.'
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -121,23 +125,34 @@ rules:
   slug: qardapi-rules
 score:
   band: emerging
-  composite: 14.8
+  composite: 16.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 17.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.74
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 30.8
     catalog_earned_first_party: 0.0
     catalog_gap: 84.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 10.5
-    developer_ergonomics: 22.6
+    contract_quality: 12.0
+    developer_ergonomics: 33.3
     discoverability: 44.6
-    operational_transparency: 2.6
-  previous_composite: 17.3
+    operational_transparency: 4.8
+  previous_composite: 16.7
   provenance:
     conformance: derived
     contracts:
@@ -151,22 +166,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/qardapi/qardapi-2026-11-03T141738.png
 security:
 - kind: authentication
-  name: Qardapi Authentication
+  name: Qard Authentication
   slug: qardapi-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Qardapi Domain Security
+  name: Qard Domain Security
   slug: qardapi-domain-security
   summary_line: DMARC
 slug: qardapi

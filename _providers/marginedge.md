@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.4
-  scored_at: '2026-11-06'
+  score: 62.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Marginedge Agentic Access
+  name: MarginEdge Agentic Access
   operation_count: 10
   slug: marginedge-agentic-access
   summary_line: 10 operations
@@ -168,6 +171,11 @@ common:
   title: ''
   type: FinOps
   url: finops/marginedge-finops.yml
+- group: other
+  href: https://artifacts.apis.io/marginedge/compliance/marginedge-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/marginedge-compliance.yml
 created: '2026-06-02'
 description: MarginEdge is a restaurant back-office platform that automates invoice processing, inventory, recipe costing, and bill payment, syncing daily food cost and sales data into a restaurant's accounting system. Founded in 2015, it serves over 7,000 restaurants across all 50 states. For developers, MarginEdge publishes a public API through a dedicated developer portal that lets authorized parties programmatically retrieve invoice and product data from the restaurants they are permitted to access. Typical consumers include multi-unit operators building custom reporting, accounting groups, and business intelligence providers contracting with MarginEdge customers to deliver data services.
 examples:
@@ -204,7 +212,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Marginedge Finops
+  name: MarginEdge Finops
   primary_unit: location-month
   service_category: Restaurant Back-Office Management
   slug: marginedge-finops
@@ -286,21 +294,21 @@ modified: '2026-06-02'
 name: MarginEdge
 nav: Providers
 network: true
-overview: 'MarginEdge publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Orders API, Products API, and 2 more. Tagged areas include Restaurant, Back Office, Invoices, Inventory, and Accounting.
+overview: 'MarginEdge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Categories API, Orders API, Products API, and 2 more. Tagged areas include Restaurant, Back Office, Invoices, Inventory, and Accounting.
 
 
   The MarginEdge catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  MarginEdge''s developer surface includes authentication, documentation, pricing, support, engineering blog, and 11 more developer resources.'
+  MarginEdge''s developer surface includes authentication, documentation, pricing, support, engineering blog, and 12 more developer resources.'
 plans:
-- name: Marginedge Plans Pricing
+- name: MarginEdge Plans Pricing
   plan_count: 3
   slug: marginedge-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Marginedge Rate Limits
+  name: MarginEdge Rate Limits
   slug: marginedge-rate-limits
 rules:
 - authorship: generated
@@ -328,9 +336,20 @@ rules:
   slug: marginedge-spectral-rules
 score:
   band: developing
-  composite: 39.6
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 39.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.54
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -338,13 +357,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 27.3
-    contract_quality: 60.1
+    contract_quality: 65.5
     developer_ergonomics: 29.8
     discoverability: 68.3
-    operational_transparency: 5.3
-  previous_composite: 39.6
+    operational_transparency: 4.8
+  previous_composite: 39.5
   provenance:
     agentic_access: derived
     contracts:
@@ -358,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -369,15 +388,15 @@ score:
 screenshot: https://apis.io/screenshots/marginedge/marginedge-2026-06-20T184941.png
 security:
 - kind: authentication
-  name: Marginedge Authentication
+  name: MarginEdge Authentication
   slug: marginedge-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Marginedge Domain Security
+  name: MarginEdge Domain Security
   slug: marginedge-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Marginedge Trust Center
+  name: MarginEdge Trust Center
   slug: marginedge-trust-center
   summary_line: SOC 2, PCI DSS
 slug: marginedge

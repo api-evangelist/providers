@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.2
-  scored_at: '2026-11-06'
+  score: 37.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 118
   human_in_the_loop: 1
@@ -269,6 +273,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://humanitec.com/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/humanitec/privacy/humanitec-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/humanitec-privacy-policy.yml
 created: '2026-03-16'
 description: Humanitec is a platform engineering company that provides an Internal Developer Platform (IDP) for managing applications, deployments, environments, and resources through self-service developer workflows. The Humanitec Platform Orchestrator API enables teams to programmatically manage organizations, applications, environments, deployments, workloads, resources, and integrations.
 finops:
@@ -285,13 +294,13 @@ modified: '2026-05-19'
 name: Humanitec
 nav: Providers
 network: true
-overview: 'Humanitec publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Agents API, Public API, and User Role API. Tagged areas include Deployment, DevOps, Internal Developer Platform, Platform Engineering, and Platform Orchestrator.
+overview: 'Humanitec publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Agents API, Public API, and User Role API. Tagged areas include Deployment, DevOps, Internal Developer Platform, Platform Engineering, and Platform Orchestrator.
 
 
   The Humanitec catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Humanitec''s developer surface includes developer portal, documentation, signup flow, engineering blog, and 11 more developer resources.'
+  Humanitec''s developer surface includes developer portal, documentation, signup flow, engineering blog, and 12 more developer resources.'
 plans:
 - name: Humanitec Plans Pricing
   plan_count: 3
@@ -316,9 +325,26 @@ rules:
   slug: humanitec-rules
 score:
   band: thin
-  composite: 32.9
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.38
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -326,13 +352,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 43.7
+    contract_quality: 49.9
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 32.9
+    operational_transparency: 11.9
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -345,9 +371,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

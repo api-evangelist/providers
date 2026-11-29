@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 32.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.compactif.ai
@@ -219,6 +223,26 @@ common:
   title: ''
   type: OpenAPI
   url: openapi/_original/multiverse-computing-compactifai-openapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/multiverse-computing/terms/multiverse-computing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/multiverse-computing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/multiverse-computing/privacy/multiverse-computing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/multiverse-computing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/multiverse-computing/eligibility/multiverse-computing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/multiverse-computing-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/multiverse-computing/data-license/multiverse-computing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/multiverse-computing-data-license.yml
 created: '2026-08-26'
 description: Multiverse Computing, S.L. is a Donostia-San Sebastian (Spain) quantum- and AI-software company whose commercial developer surface is the CompactifAI API — an OpenAI-compatible LLM inference service serving tensor-network-compressed versions of frontier open models (Hypernova 60B, Carina 60B, Mistral Small 3.1 Slim, Whisper Large V3 Turbo Slim) alongside uncompressed third-party models (GPT-OSS 120B, GLM 5.1/5.2, Quasar 438B, Qwen 3.6 27B, Nemotron 3 Nano Omni). The API is published at api.compactif.ai with regional EU and US endpoints, documented at docs.compactif.ai, billed pay-as-you-go per million tokens, and also sold through the AWS Marketplace. The company additionally sells Singularity, a quantum and quantum-inspired optimization product for finance, energy and manufacturing, which has no public developer documentation.
 finops:
@@ -235,13 +259,13 @@ modified: '2026-09-16'
 name: Multiverse Computing
 nav: Providers
 network: true
-overview: 'Multiverse Computing publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio API, Batches API, Completions API, and 3 more. Tagged areas include Artificial Intelligence, Machine Learning, Inference, Model Compression, and Quantum Computing.
+overview: 'Multiverse Computing publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audio API, Batches API, Completions API, and 3 more. Tagged areas include Artificial Intelligence, Machine Learning, Inference, Model Compression, and Quantum Computing.
 
 
   The Multiverse Computing catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Multiverse Computing''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
+  Multiverse Computing''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Multiverse Computing Plans Pricing
   plan_count: 7
@@ -249,7 +273,7 @@ plans:
 - name: Multiverse Computing Price Estimates
   plan_count: 0
   slug: multiverse-computing-price-estimates
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Multiverse Computing Rate Limits
@@ -269,9 +293,26 @@ rules:
   slug: multiverse-computing-rules
 score:
   band: developing
-  composite: 53.3
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.9
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -279,12 +320,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 48.0
+    contract_quality: 54.5
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -293,7 +334,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 53.3
+  previous_composite: 52.9
   provenance:
     conformance: derived
     contracts:
@@ -308,9 +349,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

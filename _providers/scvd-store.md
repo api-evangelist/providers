@@ -25,15 +25,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 64.1
-  scored_at: '2026-11-06'
+  score: 63.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
-  name: Scvd Store Agentic Access
+  name: SCVD General Store Agentic Access
   operation_count: 196
   slug: scvd-store-agentic-access
   summary_line: 196 operations · 34 acting
@@ -62,6 +66,7 @@ apis:
   slug: scvd-evidence-agent
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The A2a API from SCVD General Store — 4 operation(s) for a2a.
   name: SCVD General Store A2a API
   phrasing_intents:
@@ -84,6 +89,7 @@ apis:
   slug: scvd-store-a2a-api
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The A2a Desk.json API from SCVD General Store — 1 operation(s) for a2a desk.json.
   name: SCVD General Store A2a Desk.json API
   phrasing_intents:
@@ -94,6 +100,7 @@ apis:
   slug: scvd-store-a2a-desk-json-api
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The Almanac API from SCVD General Store — 3 operation(s) for almanac.
   name: SCVD General Store Almanac API
   phrasing_intents:
@@ -120,6 +127,7 @@ apis:
   slug: scvd-store-anchor-api
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 2
   description: The Ask API from SCVD General Store — 2 operation(s) for ask.
   name: SCVD General Store Ask API
   phrasing_intents:
@@ -136,6 +144,7 @@ apis:
   slug: scvd-store-ask-api
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Attestation API from SCVD General Store — 1 operation(s) for attestation.
   name: SCVD General Store Attestation API
   phrasing_intents:
@@ -156,6 +165,7 @@ apis:
   slug: scvd-store-auth-md-api
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 1
   description: The Before You Pay API from SCVD General Store — 1 operation(s) for before you pay.
   name: SCVD General Store Before You Pay API
   phrasing_intents:
@@ -215,6 +225,7 @@ apis:
   slug: scvd-store-bot-auth-card-api
 - baseURL: https://scvd.store/mcp
   baseurl_source: declared
+  conformant_ops: 2
   description: The Bounties API from SCVD General Store — 2 operation(s) for bounties.
   name: SCVD General Store Bounties API
   phrasing_intents:
@@ -1473,13 +1484,38 @@ common:
   title: ''
   type: ExitAssistance
   url: https://scvd.store/wind-down
+- group: commercial
+  href: https://artifacts.apis.io/scvd-store/terms/scvd-store-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scvd-store-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scvd-store/privacy/scvd-store-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scvd-store-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/scvd-store/deprecation/scvd-store-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/scvd-store-deprecation-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/scvd-store/ai-preferences/scvd-store-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/scvd-store-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/scvd-store/data-license/scvd-store-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scvd-store-data-license.yml
 created: '2026-09-19'
 description: 'Record Creative Co. LLC is the one-person Oak City, North Carolina company that operates scvd.store — "Sean-Claude Van Damme''s General Store", an evidence observatory for agentic commerce and a general store for AI agents. It independently verifies x402 payment endpoints, signed offers and receipts: a free preflight that checks whether any x402 door serves a well-formed, payable v2 challenge, a free conformance desk for any issuer''s JWS-signed offers and receipts, a named 31-class defect vocabulary, and a weekly Bitcoin-anchored, hash-chained corpus of the public x402 web. Paid instruments (35 doors from $0.001 to $1,500) — settlement attestations, endpoint watches, launch checks, conformance audits, A2A repair kits, agent memory anchors and the labor of a named human — are bought per call in USDC over x402 v2 on Base, Polygon, Arbitrum, World or Solana with no account, key or signup; every purchase ends in an Ed25519-signed artifact verifiable free forever. One host publishes
   the whole surface: a 196-operation OpenAPI 3.1 contract, three remote MCP servers (20 tools, MCP Apps cards), an A2A 0.3.0 agent card, a UCP business profile, an RFC 9727 API catalog, RFC 9728 protected-resource metadata, llms.txt, agents.md, SKILL.md files, an official CLI and nine more open-source packages.'
 finops:
 - has_sources: true
   method: derived
-  name: Scvd Store Finops
+  name: SCVD General Store Finops
   primary_unit: usdc fixed, one-off
   service_category: ''
   slug: scvd-store-finops
@@ -1500,21 +1536,21 @@ modified: '2026-09-19'
 name: SCVD General Store
 nav: Providers
 network: true
-overview: 'SCVD General Store publishes 91 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, A2a Desk.json API, Almanac API, and 88 more. Tagged areas include Agents, Agentic Commerce, x402, Payments, and Micropayments.
+overview: 'SCVD General Store publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 91 APIs, including A2a API, A2a Desk.json API, Almanac API, and 88 more. Tagged areas include Agents, Agentic Commerce, x402, Payments, and Micropayments.
 
 
   The SCVD General Store catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  SCVD General Store''s developer surface includes documentation, API reference, getting-started guide, sandbox, pricing, support, changelog, and 57 more developer resources.'
+  SCVD General Store''s developer surface includes documentation, API reference, getting-started guide, sandbox, pricing, support, changelog, and 62 more developer resources.'
 plans:
-- name: Scvd Store Plans Pricing
+- name: SCVD General Store Plans Pricing
   plan_count: 38
   slug: scvd-store-plans-pricing
-random_paper: 2
+random_paper: 20
 rate_limits:
 - limit_count: 3
-  name: Scvd Store Rate Limits
+  name: SCVD General Store Rate Limits
   slug: scvd-store-rate-limits
 rules:
 - authorship: generated
@@ -1530,23 +1566,40 @@ rules:
     warn: 13
   slug: scvd-store-rules
 score:
-  band: strong
-  composite: 65.9
+  band: exemplar
+  composite: 76.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.03
+      facet: regulatory
+      mean: 19.5
+      score: 46.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.13
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 62.5
-    developer_ergonomics: 61.9
+    contract_quality: 64.5
+    developer_ergonomics: 83.3
     discoverability: 85.0
-    operational_transparency: 77.6
+    operational_transparency: 95.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1554,7 +1607,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 75.4
+  previous_composite: 76.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1570,29 +1623,29 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 42.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 46.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/scvd-store/scvd-store-2026-10-11T125602.png
 security:
 - kind: authentication
-  name: Scvd Store Authentication
+  name: SCVD General Store Authentication
   slug: scvd-store-authentication
   summary_line: none (anonymous)/x402 payment signature (per-call)/http bearer (one narrow scope)/http basic (back office, not for agents) · 5 schemes
 - kind: domain-security
-  name: Scvd Store Domain Security
+  name: SCVD General Store Domain Security
   slug: scvd-store-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Scvd Store Vulnerability Disclosure
+  name: SCVD General Store Vulnerability Disclosure
   slug: scvd-store-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Scvd Store Trust Center
+  name: SCVD General Store Trust Center
   slug: scvd-store-trust-center
   summary_line: trust center published
 skill_count: 3

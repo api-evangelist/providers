@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Izotope Agentic Access
+  name: iZotope Agentic Access
   operation_count: 13
   slug: izotope-agentic-access
   summary_line: 13 operations · 9 acting
@@ -232,6 +236,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/izotope
+- group: commercial
+  href: https://artifacts.apis.io/izotope/terms/izotope-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/izotope-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/izotope/privacy/izotope-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/izotope-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/izotope/eligibility/izotope-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/izotope-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/izotope/data-license/izotope-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/izotope-data-license.yml
 created: '2026-05-25'
 description: 'iZotope is a Cambridge, Massachusetts audio software company founded in 2001 that builds professional plugins for music production, audio repair, mixing, and mastering, with deep investments in AI-assisted and machine-learning-driven audio processing. Its flagship products include RX (audio restoration and dialogue repair widely used in film, TV, and podcast post-production), Ozone (mastering suite with Master Assistant), Neutron (mixing suite with Mix Assistant and Track Assistant), Nectar (vocal processing with Vocal Assistant), Tonal Balance Control (cross-session referencing), and the Music Production Suite bundle. iZotope''s assistive technologies analyze incoming audio and propose starting-point chains, EQ curves, dynamics settings, and spectral repairs — historically among the first widely adopted AI features in the professional audio plugin market. iZotope announced on 2 July 2026 that it is joining Boris FX, leaving the Native Instruments / Soundwide group it had belonged
   to since 2024; it now sits in the Boris FX Pro Audio division alongside Sound Forge, Acid Pro, Sequoia, Samplitude and CrumplePop. Product distribution is via desktop plugin formats (VST3, AudioUnit, AAX) for DAWs such as Pro Tools, Logic, Ableton Live, Cubase, Studio One, and Reaper. iZotope publishes no OpenAPI and runs no developer platform for its DSP or machine-learning audio algorithms — those are licensed to OEM partners as contract-gated embedded SDKs. What it does operate is a real, publicly reachable AGENT COMMERCE surface on its own domain: an anonymous Model Context Protocol endpoint at https://www.izotope.com/api/ucp/mcp implementing the Universal Commerce Protocol (UCP 2026-04-08) with 13 catalog, cart, checkout and order tools carrying real JSON Schema 2020-12 input contracts, discoverable through /llms.txt, /agents.md and /.well-known/ucp, with OAuth 2.0 / OpenID Connect customer accounts at account.izotope.com. The commerce API is the storefront for the software, not a
@@ -249,26 +273,37 @@ network: true
 overview: 'iZotope is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Audio, Audio Software, Music Production, Mixing, and Mastering.
 
 
-  iZotope''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, YouTube channel, and 33 more developer resources.'
+  iZotope''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, support, YouTube channel, and 37 more developer resources.'
 plans:
-- name: Izotope Plans Pricing
+- name: iZotope Plans Pricing
   plan_count: 0
   slug: izotope-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Izotope Rate Limits
+  name: iZotope Rate Limits
   slug: izotope-rate-limits
 scopes:
-- name: Izotope Scopes
+- name: iZotope Scopes
   scope_count: 4
   slug: izotope-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
   composite: 29.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 27.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.8
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -276,12 +311,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
     discoverability: 66.7
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   previous_composite: 29.8
   provenance:
     agentic_access: derived
@@ -293,9 +328,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -304,11 +339,11 @@ score:
 screenshot: https://apis.io/screenshots/izotope/izotope-2026-08-07T170937.png
 security:
 - kind: authentication
-  name: Izotope Authentication
+  name: iZotope Authentication
   slug: izotope-authentication
   summary_line: oauth2/openIdConnect · 1 scheme
 - kind: domain-security
-  name: Izotope Domain Security
+  name: iZotope Domain Security
   slug: izotope-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -326,10 +361,10 @@ tags:
 - Mastering
 - Audio Restoration
 - Audio Repair
-- Post-Production
+- Post‑Production
 - Plugins
 - VST
-- AudioUnit
+- Audio Unit
 - AAX
 - AI Audio
 - Machine Learning Audio

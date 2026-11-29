@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://{infinibox_host}/api/rest
@@ -215,6 +219,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/infinidat-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/infinidat/terms/infinidat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infinidat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infinidat/privacy/infinidat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infinidat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infinidat/eligibility/infinidat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infinidat-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/infinidat/data-license/infinidat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infinidat-data-license.yml
 created: '2026-08-01'
 description: 'Infinidat is an enterprise storage vendor — a Lenovo company since April 2026 — building petabyte-scale primary storage, all-flash arrays and cyber-resilient backup appliances: InfiniBox and InfiniBox SSA for primary block and file workloads, InfiniGuard for backup and rapid recovery, and the InfiniSafe cyber-resilience layer with immutable snapshots, logical air-gapping, a fenced forensic environment and cyber detection. Every InfiniBox array serves its own management REST API (InfiniAPI) at https://<array>/api/rest, alongside the InfiniShell CLI and an HTML5 GUI. Infinidat publishes a first-party Postman collection for the InfiniBox 7.3 API, the InfiniSDK Python SDK, an Ansible collection, a Kubernetes CSI driver and an OpenStack Cinder driver on GitHub.'
 image: https://www.infinidat.com/themes/sitetheme/images/opengraph.jpg
@@ -229,7 +253,7 @@ overview: 'Infinidat is listed with 8 APIs on the [APIs.io](https://apis.io/) ne
   The Infinidat catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Infinidat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 20 more developer resources.'
+  Infinidat''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, CLI, authentication, and 24 more developer resources.'
 random_paper: 14
 rules:
 - authorship: generated
@@ -246,9 +270,26 @@ rules:
   slug: infinidat-rules
 score:
   band: thin
-  composite: 35.4
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.65
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -256,13 +297,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 20.6
+    contract_quality: 21.9
     developer_ergonomics: 68.0
     discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 35.4
+    operational_transparency: 19.0
+  previous_composite: 36.6
   provenance:
     conformance: derived
     contracts:
@@ -277,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

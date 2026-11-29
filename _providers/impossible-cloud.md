@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.4
-  scored_at: '2026-11-06'
+  score: 18.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -52,16 +56,71 @@ apis:
   baseurl_source: declared
   description: The Distributors API from Impossible Cloud — 11 operation(s) for distributors.
   name: Impossible Cloud Distributors API
+  phrasing_intents:
+  - id: getContractList
+    intent: List distributor contracts
+    question: Which distributor contracts are available to me?
+  - id: getContractByContractIDPartners
+    intent: List partners in a contract
+    question: Who are the partners in a specific contract?
+  - id: postPartner
+    intent: Create a partner in a contract
+    question: How do I add a new partner to a distributor contract?
+  - id: deletePartnerByPartnerID
+    intent: Delete an empty partner
+    question: Can I delete a partner that has no storage accounts?
+  - id: getPartnerByPartnerID
+    intent: Get a partner's details
+    question: What are the details of one partner?
+  - id: putPartnerByPartnerID
+    intent: Rename or change a partner's capacity
+    question: Can I rename a partner or change its capacity?
+  - id: postPartnerByPartnerIDMember
+    intent: Create a Management Console user for a partner
+    question: How do I create a Management Console user for a partner?
+  - id: deletePartnerByPartnerIDMemberByMemberID
+    intent: Remove a partner's Management Console user
+    question: How do I remove a partner's user from the Management Console?
+  phrasing_ops: 16
   slug: impossible-cloud-distributors-api
 - baseURL: https://api.partner.impossiblecloud.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Integrations API from Impossible Cloud — 1 operation(s) for integrations.
   name: Impossible Cloud Integrations API
+  phrasing_intents:
+  - id: getIntegrationRegionsList
+    intent: List regions available for integrations
+    question: Which regions can I run integrations in?
+  phrasing_ops: 1
   slug: impossible-cloud-integrations-api
 - baseURL: https://api.partner.impossiblecloud.com/v1
   baseurl_source: declared
   description: The Partners API from Impossible Cloud — 5 operation(s) for partners.
   name: Impossible Cloud Partners API
+  phrasing_intents:
+  - id: postStorageAccount
+    intent: Create a storage account
+    question: How do I create a storage account for a client?
+  - id: getStorageAccountList
+    intent: List storage accounts
+    question: Which storage accounts are available?
+  - id: deleteStorageAccountByAccountID
+    intent: Schedule a storage account for deletion
+    question: How do I delete a storage account?
+  - id: getStorageAccountByAccountID
+    intent: Get a storage account
+    question: What are the details of one storage account?
+  - id: patchStorageAccountByAccountID
+    intent: Update a storage account
+    question: Can I change the details of an existing storage account?
+  - id: getStorageAccountByAccountIDUsage
+    intent: Get usage of one storage account
+    question: How much storage has one account used over a period?
+  - id: getStorageAccountsUsage
+    intent: Get usage of all storage accounts
+    question: What is the total storage usage across all accounts?
+  phrasing_ops: 7
   slug: impossible-cloud-partners-api
 artifact_total: 14
 collections:
@@ -209,6 +268,31 @@ common:
   title: ''
   type: Compliance
   url: https://www.impossiblecloud.com/compliance
+- group: commercial
+  href: https://artifacts.apis.io/impossible-cloud/terms/impossible-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/impossible-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/impossible-cloud/privacy/impossible-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/impossible-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/impossible-cloud/compliance/impossible-cloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/impossible-cloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/impossible-cloud/eligibility/impossible-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/impossible-cloud-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/impossible-cloud/data-license/impossible-cloud-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/impossible-cloud-data-license.yml
 created: '2026-07-17'
 description: Impossible Cloud is a European sovereign cloud platform headquartered in Hamburg, Germany, providing S3-compatible object storage (11 nines durability, Object Lock/WORM, no egress or API-call fees), bare metal NVIDIA GPU servers, and managed AI services, all GDPR-ready by design and operated under EU jurisdiction with no US CLOUD Act exposure. For partners, distributors, and resellers it exposes the Management Console public API — a RESTful JSON API for automating storage-account provisioning, partner and member management, region discovery, and usage/billing reporting. The object storage service is fully AWS S3 API compatible, so existing AWS SDKs, the AWS CLI, and S3 tooling work against regional endpoints such as https://eu-central-2.storage.impossibleapi.net.
 finops:
@@ -225,13 +309,13 @@ modified: '2026-07-19'
 name: Impossible Cloud
 nav: Providers
 network: true
-overview: 'Impossible Cloud publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Distributors API, Integrations API, and Partners API. Tagged areas include Company, Cloud, Object Storage, S3, and Storage.
+overview: 'Impossible Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Distributors API, Integrations API, and Partners API. Tagged areas include Company, Cloud, Object Storage, S3, and Storage.
 
 
   The Impossible Cloud catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Impossible Cloud''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 23 more developer resources.'
+  Impossible Cloud''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 28 more developer resources.'
 plans:
 - name: Impossible Cloud Plans Pricing
   plan_count: 10
@@ -239,7 +323,7 @@ plans:
 - name: Impossible Cloud Price Estimates
   plan_count: 0
   slug: impossible-cloud-price-estimates
-random_paper: 3
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -255,22 +339,39 @@ rules:
   slug: impossible-cloud-rules
 score:
   band: strong
-  composite: 58.0
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.65
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 92.6
     contract_governance: 31.8
-    contract_quality: 51.7
+    contract_quality: 62.2
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -279,7 +380,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 56.8
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -298,9 +399,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

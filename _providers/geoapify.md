@@ -17,7 +17,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: verified
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,133 +42,291 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.3
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 9
   human_in_the_loop: 0
   name: Geoapify Agentic Access
-  operation_count: 1
+  operation_count: 37
   slug: geoapify-agentic-access
-  summary_line: 1 operation
+  summary_line: 37 operations · 9 acting
 api_count: 39
 apis:
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Forward Geocoding converts text addresses into lat-long coordinates. Search addresses, cities, postcodes (or zipcodes), call the API with Javascript, Java, Python, and other languages.
   name: Geoapify Geocode API
+  phrasing_intents:
+  - id: getGeocodeSearch
+    intent: Convert an address to coordinates
+    question: How do I turn a street address into latitude and longitude?
+  phrasing_ops: 1
   slug: geoapify-geocode-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Autocomplete partial addresses.
   name: Geoapify Address Autocomplete API
+  phrasing_intents:
+  - id: autocompleteAddress
+    intent: Suggest addresses as a user types
+    question: How do I show address suggestions while someone types?
+  phrasing_ops: 1
   slug: geoapify-address-autocomplete-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Submit asynchronous geocoding jobs and retrieve normalized geocoding batch results.
   name: Geoapify Batch Geocoding API
+  phrasing_intents:
+  - id: submitBatchGeocodeSearchJob
+    intent: Geocode a batch of addresses
+    question: How do I geocode a list of addresses in one batch?
+  - id: getBatchGeocodeSearchJob
+    intent: Get results of a batch geocoding job
+    question: Has my batch geocoding job finished and what did it return?
+  - id: submitBatchReverseGeocodeJob
+    intent: Submit a batch of coordinates for reverse geocoding
+    question: Can I reverse geocode up to 1000 coordinates in one batch?
+  - id: getBatchReverseGeocodeJob
+    intent: Get results of a batch reverse geocoding job
+    question: Did my batch reverse geocoding job complete?
+  phrasing_ops: 4
   slug: geoapify-batch-geocoding-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Find containing and contained administrative, postal, political, and related boundaries.
   name: Geoapify Boundaries API
+  phrasing_intents:
+  - id: getBoundariesPartOf
+    intent: Find boundaries containing a place
+    question: Which states and counties contain a given city?
+  - id: getBoundariesConsistsOf
+    intent: Find child boundaries of a place
+    question: What counties are inside a given state?
+  phrasing_ops: 2
   slug: geoapify-boundaries-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Retrieve terrain height and optional point-to-point distances for geographic locations.
   name: Geoapify Elevation API
+  phrasing_intents:
+  - id: getElevations
+    intent: Get terrain elevations for many locations
+    question: How do I get elevation for a batch of coordinates in one request?
+  phrasing_ops: 1
   slug: geoapify-elevation-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Store GeoJSON and combine stored or generated geometries by union or intersection.
   name: Geoapify Geometry API
+  phrasing_intents:
+  - id: calculateStoredGeometry
+    intent: Combine stored geometries
+    question: How do I merge two stored polygons into one area?
+  - id: storeGeometry
+    intent: Store a GeoJSON geometry
+    question: How do I save a polygon so I can use it later?
+  phrasing_ops: 2
   slug: geoapify-geometry-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Analyze, measure, combine, transform, cluster, and generate GeoJSON geometries.
   name: Geoapify Geometry Operations API
+  phrasing_intents:
+  - id: performGeometryOperation
+    intent: Run a spatial operation on GeoJSON geometries
+    question: How do I measure the length of a line in GeoJSON?
+  phrasing_ops: 1
   slug: geoapify-geometry-operations-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Get location by IP address to learn more about visitors
   name: Geoapify IP Geolocation API
+  phrasing_intents:
+  - id: getIpGeolocation
+    intent: Geolocate an IP address
+    question: How do I find the approximate location of an IPv4 or IPv6 address?
+  phrasing_ops: 1
   slug: geoapify-ip-geolocation-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: The Isolines API calculates isochrones and isodistances for a location. An isoline shows how far you can get from the place and area reachable within a specific time or distance.
   name: Geoapify Isoline API
+  phrasing_intents:
+  - id: calculateIsoline
+    intent: Calculate a travel-time or travel-distance isoline
+    question: How far can I drive from a point in 15 minutes?
+  phrasing_ops: 1
   slug: geoapify-isoline-api
 - baseURL: https://api.geoapify.com/v2
   baseurl_source: declared
   description: Render customizable map marker images.
   name: Geoapify Map Marker API
+  phrasing_intents:
+  - id: getMapMarker
+    intent: Generate a PNG map marker image
+    question: How do I create a custom pin icon for a map marker?
+  - id: getMapMarkerLayout
+    intent: Get map marker layout without the image
+    question: Can I get a marker's anchor point before downloading its image?
+  phrasing_ops: 2
   slug: geoapify-map-marker-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Map Matching API snaps given geographical coordinates (GPX) to the existing road network. The API also allows you to choose a desired travel mode for cars, trucks, pedestrians, etc.
   name: Geoapify Map Matching API
+  phrasing_intents:
+  - id: matchGpsTrace
+    intent: Snap GPS coordinates to a road route
+    question: How do I turn a GPS track into a snapped route on the map?
+  phrasing_ops: 1
   slug: geoapify-map-matching-api
 - baseURL: https://maps.geoapify.com/v1
   baseurl_source: declared
   description: Here is a list of Map Tiles URLs for OpenStreetMap maps. Check our code samples of using ZYX-tile server and style.json links to create a tile layer.
   name: Geoapify Map Tiles API
+  phrasing_intents:
+  - id: getMapTile
+    intent: Get a raster or vector map tile
+    question: How do I fetch a 256×256 raster tile of a map style at a zoom level?
+  - id: getHighResolutionMapTile
+    intent: Get a high-res raster tile at a scale
+    question: How do I get a 2x or 3x high-resolution PNG tile at a zoom level?
+  - id: getMapStyle
+    intent: Get a MapLibre style document
+    question: How do I download the MapLibre style JSON for a map style?
+  phrasing_ops: 3
   slug: geoapify-map-tiles-api
 - baseURL: https://api.geoapify.com/v2
   baseurl_source: declared
   description: Retrieve details, geometry, surroundings, and reachability features for a place.
   name: Geoapify Place Details API
+  phrasing_intents:
+  - id: getPlaceDetails
+    intent: Get details and geometry for a place
+    question: How do I get the geometry and details of a place by its ID?
+  phrasing_ops: 1
   slug: geoapify-place-details-api
 - baseURL: https://api.geoapify.com/v2
   baseurl_source: declared
   description: Retrieve categorized place information for coordinates or an OpenStreetMap object.
   name: Geoapify Place Info API
+  phrasing_intents:
+  - id: getPlaceInfo
+    intent: Get place information for a coordinate
+    question: What is the place name and category at a given latitude and longitude?
+  phrasing_ops: 1
   slug: geoapify-place-info-api
 - baseURL: https://api.geoapify.com/v2
   baseurl_source: declared
   description: The Places API helps to query places, amenities, and points of interest using more than 400 categories. We use the OpenStreetMap as the data source. Cache/store results with no limits.
   name: Geoapify Places API
+  phrasing_intents:
+  - id: searchPlaces
+    intent: Search places by category and location
+    question: How do I find restaurants or shops near a point?
+  - id: searchPlacesPost
+    intent: Search places with a JSON body
+    question: Can I send place categories and a geometry filter in a JSON body?
+  phrasing_ops: 2
   slug: geoapify-places-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Resolve coordinates to addresses.
   name: Geoapify Reverse Geocoding API
+  phrasing_intents:
+  - id: reverseGeocode
+    intent: Find the address at a coordinate
+    question: What is the address for a latitude and longitude?
+  phrasing_ops: 1
   slug: geoapify-reverse-geocoding-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Route Matrix API to calculate the time-distance matrix between multiple points
   name: Geoapify Route Matrix API
+  phrasing_intents:
+  - id: calculateRouteMatrix
+    intent: Calculate travel times and distances between locations
+    question: How long does it take to drive from a set of origins to a set of destinations?
+  phrasing_ops: 1
   slug: geoapify-route-matrix-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Route Planner API to calculate delivery route and manage agents
   name: Geoapify Route Planner API
+  phrasing_intents:
+  - id: planRoutes
+    intent: Optimize jobs and shipments across agents
+    question: How do I assign delivery jobs to my drivers and optimize their routes?
+  phrasing_ops: 1
   slug: geoapify-route-planner-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: A Routing API to calculate route and directions for vehicles of many types, including cars, trucks, buses, bicycles, pedestrians, and hikers.
   name: Geoapify Routing API
+  phrasing_intents:
+  - id: callCalculateRouteMatrix
+    intent: Compare travel times between many points
+    question: How do I compare travel times between a large number of source and target locations?
+  - id: calculateRoute
+    intent: Calculate a route between ordered waypoints
+    question: How do I get a driving route through several waypoints in order?
+  phrasing_ops: 2
   slug: geoapify-routing-api
 - baseURL: https://maps.geoapify.com/v1
   baseurl_source: declared
   description: Render static map images with markers, geometries, and GeoJSON overlays.
   name: Geoapify Static Maps API
+  phrasing_intents:
+  - id: getStaticMap
+    intent: Render a static map image with query parameters
+    question: How do I get a static map image with a marker using URL parameters?
+  - id: postStaticMap
+    intent: Render a static map image with a JSON body
+    question: Can I send markers and geometries in a JSON body instead of the URL?
+  phrasing_ops: 2
   slug: geoapify-static-maps-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: The Timezone API returns the time zone, exact UTC offset, and local time at coordinates, and lists daylight saving time changes.
   name: Geoapify Timezone API
+  phrasing_intents:
+  - id: getTimezone
+    intent: Get a timezone and UTC offset at a point
+    question: What timezone and UTC offset is a given latitude and longitude in right now?
+  - id: getTimezoneTransitions
+    intent: List timezone transitions over an interval
+    question: When does a location switch between daylight saving and standard time?
+  phrasing_ops: 2
   slug: geoapify-timezone-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: The Batch requests let to pack multiple API requests into one API call. As a result, pay up to 50% less for geospatial operations. Cache/store results with no limits.
   name: Geoapify Batch API
+  phrasing_intents:
+  - id: submitBatchJob
+    intent: Submit a batch of requests
+    question: How do I send up to 1000 requests to the same Geoapify API at once?
+  - id: getBatchJob
+    intent: Check a batch job's status
+    question: Has my batch job finished processing?
+  phrasing_ops: 2
   slug: geoapify-batch-api
 - baseURL: https://api.geoapify.com/v1
   baseurl_source: declared
   description: Search and list postcode results.
   name: Geoapify Post Code API
+  phrasing_intents:
+  - id: searchPostcodes
+    intent: Find postcodes by text or coordinates
+    question: How do I find the postcodes for a city or zip code?
+  - id: listPostcodes
+    intent: List postcodes with text or spatial filters
+    question: Can I list all postcodes in a country?
+  phrasing_ops: 2
   slug: geoapify-post-code-api
 artifact_total: 97
 collections:
@@ -383,6 +543,26 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/geoapify
+- group: commercial
+  href: https://artifacts.apis.io/geoapify/terms/geoapify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/geoapify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/geoapify/privacy/geoapify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/geoapify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/geoapify/eligibility/geoapify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/geoapify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/geoapify/data-license/geoapify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/geoapify-data-license.yml
 created: '2024-01-01'
 description: 'Geoapify Location Platform, operated by KEPTAGO LTD (Paphos, Cyprus), offers EU-hosted location APIs built on OpenStreetMap and other open data: forward, reverse and batch geocoding, address autocomplete, places and place details, boundaries, postcode and IP geolocation, timezone, routing, route matrix, route planner, map matching, isolines, elevation, GeoJSON geometry operations, map tiles, static maps and marker icons. All 23 APIs are described by provider-published OpenAPI 3.1 documents in a machine-readable catalog, authenticate with an API key (query parameter or x-api-key header), and are mirrored on an EU-only processing endpoint (api-eu.geoapify.com). A remote MCP server at api.geoapify.com/v1/mcp exposes 12 tools for AI assistants. Pricing is credit-based with a free tier of 3,000 credits per day.'
 features:
@@ -404,10 +584,10 @@ features:
 - OpenStreetMap-based data with global coverage
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Geoapify Finops
-  primary_unit: ''
-  service_category: Maps
+  primary_unit: subscription
+  service_category: ''
   slug: geoapify-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/geoapify.png
@@ -553,18 +733,18 @@ modified: '2026-11-05'
 name: Geoapify
 nav: Providers
 network: true
-overview: 'Geoapify publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Geocode API, Address Autocomplete API, Batch Geocoding API, and 20 more. Tagged areas include Geocoding, Geospatial, Location, Maps, and Routing.
+overview: 'Geoapify publishes 39 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Geocode API, Address Autocomplete API, Batch Geocoding API, and 20 more. Tagged areas include Geocoding, Geospatial, Location, Maps, and Routing.
 
 
   The Geoapify catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Geoapify''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, pricing, and 38 more developer resources.'
+  Geoapify''s developer surface includes changelog, authentication, signup flow, documentation, API reference, getting-started guide, pricing, and 42 more developer resources.'
 plans:
 - name: Geoapify Plans Pricing
   plan_count: 7
   slug: geoapify-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 15
   name: Geoapify Rate Limits
@@ -596,30 +776,47 @@ rules:
   slug: geoapify-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.0
   coverage:
-    artifact_dirs: 37
-    catalog_earned: 89.8
+    artifact_dirs: 46
+    catalog_earned: 90.3
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 24.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 35.0
+  delta: 1.3
   facets:
-    access_clarity: 55.3
-    contract_governance: 35.6
-    contract_quality: 74.4
-    developer_ergonomics: 56.5
+    access_clarity: 80.9
+    contract_governance: 28.0
+    contract_quality: 74.7
+    developer_ergonomics: 54.2
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 25.3
+    operational_transparency: 54.8
+  previous_composite: 62.7
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 95.7
+      marker_coverage: 0.0
       total: 23
     mcp: first-party
     skills: derived
@@ -632,10 +829,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -66,76 +70,168 @@ apis:
   baseurl_source: declared
   description: The Account API from Matrix — 1 operation(s) for account.
   name: Matrix Account API
+  phrasing_intents:
+  - id: whoami
+    intent: Get the user ID of the logged-in account
+    question: Which Matrix user ID am I logged in as?
+  phrasing_ops: 1
   slug: matrix-account-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Capabilities API from Matrix — 1 operation(s) for capabilities.
   name: Matrix Capabilities API
+  phrasing_intents:
+  - id: getCapabilities
+    intent: Query the server's capabilities
+    question: What features does my homeserver support?
+  phrasing_ops: 1
   slug: matrix-capabilities-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The CreateRoom API from Matrix — 1 operation(s) for createroom.
   name: Matrix CreateRoom API
+  phrasing_intents:
+  - id: createRoom
+    intent: Create a new room
+    question: How do I create a new Matrix room?
+  phrasing_ops: 1
   slug: matrix-createroom-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Devices API from Matrix — 1 operation(s) for devices.
   name: Matrix Devices API
+  phrasing_intents:
+  - id: listDevices
+    intent: List my own devices
+    question: Which devices have I registered on this account?
+  phrasing_ops: 1
   slug: matrix-devices-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Directory API from Matrix — 1 operation(s) for directory.
   name: Matrix Directory API
+  phrasing_intents:
+  - id: getRoomIdByAlias
+    intent: Look up a room ID by alias
+    question: How do I find the room ID behind a room alias?
+  phrasing_ops: 1
   slug: matrix-directory-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Join API from Matrix — 1 operation(s) for join.
   name: Matrix Join API
+  phrasing_intents:
+  - id: joinRoom
+    intent: Join a room by ID or alias
+    question: How do I join a room by its alias?
+  phrasing_ops: 1
   slug: matrix-join-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Keys API from Matrix — 1 operation(s) for keys.
   name: Matrix Keys API
+  phrasing_intents:
+  - id: uploadKeys
+    intent: Upload end-to-end encryption keys
+    question: How do I upload my device's end-to-end encryption keys to the homeserver?
+  phrasing_ops: 1
   slug: matrix-keys-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
+  conformant_ops: 0
   description: The Login API from Matrix — 1 operation(s) for login.
   name: Matrix Login API
+  phrasing_intents:
+  - id: getLoginFlows
+    intent: List login flows a homeserver supports
+    question: Which login flows does my homeserver support?
+  - id: login
+    intent: Log in and get an access token
+    question: How do I log in to a Matrix homeserver and get an access token?
+  phrasing_ops: 2
   slug: matrix-login-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Logout API from Matrix — 1 operation(s) for logout.
   name: Matrix Logout API
+  phrasing_intents:
+  - id: logout
+    intent: Invalidate the current access token
+    question: How do I log out of a Matrix client and invalidate my access token?
+  phrasing_ops: 1
   slug: matrix-logout-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Profile API from Matrix — 2 operation(s) for profile.
   name: Matrix Profile API
+  phrasing_intents:
+  - id: getProfile
+    intent: Get a user's profile
+    question: How do I see a user's display name and avatar?
+  - id: setProfileField
+    intent: Set a user's display name or avatar
+    question: How do I change my display name?
+  phrasing_ops: 2
   slug: matrix-profile-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
+  conformant_ops: 0
   description: The PublicRooms API from Matrix — 1 operation(s) for publicrooms.
   name: Matrix PublicRooms API
+  phrasing_intents:
+  - id: getPublicRooms
+    intent: List public rooms on the homeserver
+    question: Which public rooms are listed in my homeserver's directory?
+  phrasing_ops: 1
   slug: matrix-publicrooms-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Refresh API from Matrix — 1 operation(s) for refresh.
   name: Matrix Refresh API
+  phrasing_intents:
+  - id: refresh
+    intent: Refresh an access token
+    question: How do I get a new access token when the old one expired?
+  phrasing_ops: 1
   slug: matrix-refresh-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Register API from Matrix — 1 operation(s) for register.
   name: Matrix Register API
+  phrasing_intents:
+  - id: register
+    intent: Register a new user account
+    question: How do I sign up a new user on a Matrix homeserver?
+  phrasing_ops: 1
   slug: matrix-register-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Rooms API from Matrix — 4 operation(s) for rooms.
   name: Matrix Rooms API
+  phrasing_intents:
+  - id: leaveRoom
+    intent: Leave a room
+    question: How do I leave a room I no longer want to be in?
+  - id: inviteToRoom
+    intent: Invite a user to a room
+    question: How do I invite someone to a room?
+  - id: sendRoomEvent
+    intent: Send a message to a room
+    question: How do I send a message to a room?
+  - id: getRoomMessages
+    intent: Get a room's message history
+    question: How do I read the message history of a room?
+  phrasing_ops: 4
   slug: matrix-rooms-api
 - baseURL: https://matrix.org/_matrix/client
   baseurl_source: declared
   description: The Sync API from Matrix — 1 operation(s) for sync.
   name: Matrix Sync API
+  phrasing_intents:
+  - id: sync
+    intent: Synchronize client state with the server
+    question: How does a Matrix client pull new messages and events from the server?
+  phrasing_ops: 1
   slug: matrix-sync-api
 artifact_total: 42
 asyncapis:
@@ -192,6 +288,11 @@ collections:
   name: Matrix Client-Server API
   slug: open-matrix
 common:
+- group: other
+  href: https://artifacts.apis.io/matrix/capabilities/matrix-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/matrix-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/matrix/agentic-access/matrix-agentic-access.yml
   title: ''
@@ -252,14 +353,14 @@ modified: '2026-05-11'
 name: Matrix
 nav: Providers
 network: true
-overview: 'Matrix publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Capabilities API, CreateRoom API, and 17 more. Tagged areas include Messaging, Decentralized, Federated, Open Standard, and Real-Time Communication.
+overview: 'Matrix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Account API, Capabilities API, CreateRoom API, and 17 more. Tagged areas include Messaging, Decentralized, Federated, Open Standard, and Real-Time Communication.
 
 
   The Matrix catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Matrix''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 7 more developer resources.'
-random_paper: 13
+  Matrix''s developer surface includes authentication, documentation, signup flow, support, engineering blog, and 8 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 32
@@ -276,22 +377,39 @@ rules:
 score:
   band: thin
   composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.94
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 17.4
-    contract_quality: 49.7
+    contract_quality: 51.5
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 30.1
+    operational_transparency: 14.3
+  previous_composite: 30.9
   provenance:
     agentic_access: derived
     contracts:
@@ -305,8 +423,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

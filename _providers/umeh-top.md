@@ -1,0 +1,190 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: served
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 16.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Public API not available; the platform provides a web portal but no developer program.
+  name: UMHelper API
+  slug: umhelper-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/umeh-top/llms/umeh-top-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/umeh-top-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/umeh-top/well-known/umeh-top-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/umeh-top-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/umeh-top/hosts/umeh-top-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/umeh-top-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/umeh-top/vendors/umeh-top-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/umeh-top-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://umeh.top/course/NEWS
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/UMHelper
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.umeh.top/
+- group: auth
+  href: https://artifacts.apis.io/umeh-top/security/umeh-top-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/umeh-top-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://umeh.top/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://umeh.top/catalog
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://umeh.top/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://umeh.top/privacy-policy
+- group: operate
+  title: ''
+  type: Support
+  url: https://github.com/UMHelper/Feedback-and-Join-Us
+coverage:
+  checked: '2026-11-27'
+  detail: The UMHelper platform offers only a web portal with no public API or developer program.
+  evidence:
+  - status: 0
+    url: https://api.umeh.top/openapi.json
+  reason: tenant-only
+  state: none
+created: '2026-11-27'
+description: UMHelper operates the What2Reg platform, a student‑run course review and information service for the University of Macau community. It provides a web portal and iOS app where students can view course catalogs, timetables, and peer comments, and submit feedback. The service is open‑source, built with Next.js, and maintained by the UMHelper team.
+image: https://umeh.top/images/hero-1280.jpg
+layout: provider
+modified: '2026-11-27'
+name: UMHelper
+nav: Providers
+network: true
+overview: 'UMHelper is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Course Review, Student Platform, Macau, and Open Source.
+
+
+  UMHelper''s developer surface includes engineering blog, documentation, support, and 10 more developer resources.'
+random_paper: 9
+score:
+  band: emerging
+  composite: 13.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 18.4
+      score: 13.7
+      weight: 0.15
+    base: 13.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.27
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 16.7
+    discoverability: 66.1
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: tags
+    regime: Education & Research
+    regime_id: education
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: UMHelper Domain Security
+  slug: umeh-top-domain-security
+  summary_line: TLSv1.3 · DNSSEC · DMARC
+slug: umeh-top
+tags:
+- Education
+- Course Review
+- Student Platform
+- Macau
+- Open Source
+website: https://umeh.top/
+---

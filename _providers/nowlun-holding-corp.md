@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OAuth-protected Model Context Protocol server exposing Nowlun freight-forwarding capabilities to agents. Requires an access token holding the "mcp" scope.
@@ -98,6 +102,11 @@ common:
   title: ''
   type: Website
   url: https://nowlun.com
+- group: other
+  href: https://artifacts.apis.io/nowlun-holding-corp/privacy/nowlun-holding-corp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nowlun-holding-corp-privacy-policy.yml
 created: '2026-07-17'
 description: Nowlun is a digital freight-forwarding platform serving the Middle East and North Africa that lets businesses compare instant ocean-freight quotes from 30+ shipping lines, book FCL and bulk sea shipments, arrange inland trucking to and from ports, track cargo through transit, and handle customs clearance. Beyond its shipper-facing web application, Nowlun operates a live, OAuth-protected Model Context Protocol (MCP) server at https://nowlun.com/mcp, secured with RFC 8414 authorization-server and RFC 9728 protected-resource discovery (Authorization Code + PKCE, "mcp" scope). Surfaced as a 500 Global portfolio company and enriched into the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nowlun-holding-corp.png
@@ -113,18 +122,29 @@ network: true
 overview: 'Nowlun is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Logistics, Freight Forwarding, Shipping, and Supply Chain.
 
 
-  Nowlun''s developer surface includes authentication, signup flow, engineering blog, support, and 7 more developer resources.'
-random_paper: 22
+  Nowlun''s developer surface includes authentication, signup flow, engineering blog, support, and 8 more developer resources.'
+random_paper: 18
 scopes:
-- name: Nowlun Holding Corp Scopes
+- name: Nowlun Scopes
   scope_count: 3
   slug: nowlun-holding-corp-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: emerging
-  composite: 16.9
+  composite: 16.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 15.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.99
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -132,7 +152,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -143,7 +163,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
-  previous_composite: 16.9
+  previous_composite: 16.0
   provenance:
     mcp: first-party
   regulatory:
@@ -151,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +182,11 @@ score:
 screenshot: https://apis.io/screenshots/nowlun-holding-corp/nowlun-holding-corp-2026-08-07T185638.png
 security:
 - kind: authentication
-  name: Nowlun Holding Corp Authentication
+  name: Nowlun Authentication
   slug: nowlun-holding-corp-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Nowlun Holding Corp Domain Security
+  name: Nowlun Domain Security
   slug: nowlun-holding-corp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: nowlun-holding-corp

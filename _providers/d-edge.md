@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API documentation is behind a login wall; no public contract discovered.
@@ -106,6 +110,11 @@ common:
   title: ''
   type: Support
   url: https://www.d-edge.com/contact
+- group: other
+  href: https://artifacts.apis.io/d-edge/privacy/d-edge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/d-edge-privacy-policy.yml
 coverage:
   checked: 2026-09-23
   detail: API documentation requires login, returning a 302 redirect to a login page.
@@ -124,27 +133,38 @@ network: true
 overview: 'D-EDGE Hospitality Solutions is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Hospitality, Technology, Marketing, Software-as-a-Service, and Company.
 
 
-  D-EDGE Hospitality Solutions'' developer surface includes pricing, documentation, engineering blog, support, and 10 more developer resources.'
-random_paper: 22
+  D-EDGE Hospitality Solutions'' developer surface includes pricing, documentation, engineering blog, support, and 11 more developer resources.'
+random_paper: 4
 score:
-  band: minimal
-  composite: 10.7
+  band: emerging
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.79
+      facet: regulatory
+      mean: 15.1
+      score: 9.8
+      weight: 0.15
+    base: 15.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.21
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
+    developer_ergonomics: 23.8
     discoverability: 53.6
-    operational_transparency: 2.6
-  previous_composite: 15.1
+    operational_transparency: 4.8
+  previous_composite: 14.2
   provenance:
     mcp: unknown
   regulatory:
@@ -152,9 +172,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -163,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/d-edge/d-edge-2026-10-11T103446.png
 security:
 - kind: domain-security
-  name: D Edge Domain Security
+  name: D-EDGE Hospitality Solutions Domain Security
   slug: d-edge-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: d-edge

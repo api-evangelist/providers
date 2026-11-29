@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Purdue University Research Repository exposes an OAI-PMH 2.0 endpoint for harvesting research dataset metadata, supporting the standard verbs (Identify, ListSets, ListMetadataFormats, ListIdentifi
@@ -94,8 +98,8 @@ apis:
   description: The Issues API from Purdue University — 6 operation(s) for issues.
   name: Purdue University Issues API
   slug: purdue-issues-api
-- baseURL: https://www.rcac.purdue.edu/api
-  baseurl_source: declared
+- baseURL: https://api.hfs.purdue.edu/menus/v2
+  baseurl_source: contract
   description: Nutrition and allergen detail for a single menu item.
   name: Purdue University Items API
   slug: purdue-items-api
@@ -109,8 +113,8 @@ apis:
   description: The Listeners API from Purdue University — 2 operation(s) for listeners.
   name: Purdue University Listeners API
   slug: purdue-listeners-api
-- baseURL: https://www.rcac.purdue.edu/api
-  baseurl_source: declared
+- baseURL: https://api.hfs.purdue.edu/menus/v2
+  baseurl_source: contract
   description: Dining courts, quick-bite and on-the-go retail locations.
   name: Purdue University Locations API
   slug: purdue-locations-api
@@ -340,20 +344,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/purdue/terms/purdue-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/purdue-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/purdue/privacy/purdue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/purdue-privacy-policy.yml
 created: '2026-06-03'
 description: 'Purdue University is a public land-grant research university in West Lafayette, Indiana, United States, a member of the Association of American Universities and the Big Ten Academic Alliance. Purdue operates no central developer portal, no API gateway and no self-service key issuance, and its programmable footprint is small, scattered across service units, and almost entirely undocumented. Four surfaces were confirmed institution-operated by live probe: the Rosen Center for Advanced Computing (RCAC) publishes its own OpenAPI 3.0 document at www.rcac.purdue.edu/api covering 206 paths and 452 operations behind Purdue Web Authentication; Housing and Food Services runs an open, keyless dining menus API at api.hfs.purdue.edu/menus/v2; the Purdue University Research Repository exposes an OAI-PMH 2.0 endpoint at purr.purdue.edu/oaipmh; and Purdue runs its own Shibboleth identity provider, registered in InCommon, whose SAML 2.0 metadata is public. Three further surfaces are recorded
   as tenant relationships, not Purdue engineering - Purdue e-Pubs on bepress Digital Commons, the events calendar on Localist, and the community-built Purdue.io course-catalog API, which runs on a privately registered domain and DigitalOcean hosting with no evidence of institutional operation or endorsement. The Purdue Libraries API host resolves but has served only a placeholder page since at least June 2026.'
 examples:
 - key_count: 2
-  name: Purdue Hfs Location Menu Example
+  name: Purdue University Hfs Location Menu Example
   slug: purdue-hfs-location-menu-example
 - key_count: 2
-  name: Purdue Hfs Locations Example
+  name: Purdue University Hfs Locations Example
   slug: purdue-hfs-locations-example
 finops:
 - has_sources: true
   method: generated
-  name: Purdue Finops
+  name: Purdue University Finops
   primary_unit: ''
   service_category: Education
   slug: purdue-finops
@@ -371,21 +385,21 @@ modified: '2026-10-06'
 name: Purdue University
 nav: Providers
 network: true
-overview: 'Purdue University publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Allocations API, Contactreports API, Courses API, and 35 more. Tagged areas include University, Higher Education, Education, United States, and Indiana.
+overview: 'Purdue University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 38 APIs, including Allocations API, Contactreports API, Courses API, and 35 more. Tagged areas include University, Higher Education, Education, United States, and Indiana.
 
 
   The Purdue University catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Purdue University''s developer surface includes support, engineering blog, documentation, API reference, authentication, and 22 more developer resources.'
+  Purdue University''s developer surface includes support, engineering blog, documentation, API reference, authentication, and 24 more developer resources.'
 plans:
-- name: Purdue Plans Pricing
+- name: Purdue University Plans Pricing
   plan_count: 2
   slug: purdue-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: Purdue Rate Limits
+  name: Purdue University Rate Limits
   slug: purdue-rate-limits
 rules:
 - authorship: generated
@@ -402,22 +416,39 @@ rules:
   slug: purdue-openapi-spectral-rules
 score:
   band: thin
-  composite: 37.0
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 37.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.19
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 17.4
-    contract_quality: 54.1
+    contract_quality: 58.9
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -425,7 +456,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.2
   provenance:
     conformance: derived
     contracts:
@@ -438,9 +475,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -448,11 +485,11 @@ score:
 screenshot: https://apis.io/screenshots/purdue/purdue-2026-06-20T192313.png
 security:
 - kind: authentication
-  name: Purdue Authentication
+  name: Purdue University Authentication
   slug: purdue-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Purdue Domain Security
+  name: Purdue University Domain Security
   slug: purdue-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: purdue

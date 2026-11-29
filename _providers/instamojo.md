@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -94,6 +98,11 @@ collections:
   name: Instamojo Payments Authentication Refunds API
   slug: open-instamojo-refunds-api
 common:
+- group: other
+  href: https://artifacts.apis.io/instamojo/capabilities/instamojo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/instamojo-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/instamojo/agentic-access/instamojo-agentic-access.yml
   title: ''
@@ -190,18 +199,18 @@ modified: '2026-06-13'
 name: Instamojo
 nav: Providers
 network: true
-overview: 'Instamojo publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Orders API, Payment Requests API, and 2 more. Tagged areas include Payments, E-Commerce, India, Payment Gateway, and Payment Links.
+overview: 'Instamojo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Authentication API, Orders API, Payment Requests API, and 2 more. Tagged areas include Payments, E-Commerce, India, Payment Gateway, and Payment Links.
 
 
   The Instamojo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Instamojo''s developer surface includes authentication, documentation, engineering blog, pricing, and 9 more developer resources.'
+  Instamojo''s developer surface includes authentication, documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
 - name: Instamojo Plans Pricing
   plan_count: 8
   slug: instamojo-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Instamojo Rate Limits
@@ -220,22 +229,39 @@ rules:
   slug: instamojo-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.53
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 58.5
+    contract_quality: 63.7
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +269,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 29.9
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -256,9 +282,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

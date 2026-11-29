@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 23.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Wholesale reseller API for domain-name lookup, registration, transfer, renewal, DNS-zone management and TLS/SSL certificate ordering. An XML-over-HTTPS POST protocol authenticated with a reseller user
@@ -170,6 +174,21 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tucows-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tucows/terms/tucows-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tucows-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tucows/privacy/tucows-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tucows-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tucows/eligibility/tucows-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tucows-eligibility.yml
 created: '2026-07-17'
 description: Tucows is one of the world's largest internet-services and domain companies. Its OpenSRS division runs a wholesale reseller platform for domain-name registration, DNS, TLS/SSL certificates and hosted email, exposed through the OpenSRS API (an XML-over-HTTPS reseller protocol) and the OpenSRS Mail API (OMA). Tucows also operates Wavelo, a telecom BSS/OSS billing, provisioning and subscriber-management platform for communication service providers, and the Ting Internet fiber business. This profile captures the public OpenSRS developer surface — the domains/SSL API, the email provisioning API, authentication, error codes, sandbox, events and lifecycle. Tucows is a Union Square Ventures portfolio company.
 image: https://files.readme.io/fd0f1b4-small-OpenSRS_knowledgebase_1.png
@@ -184,27 +203,38 @@ overview: 'Tucows is listed with 2 APIs on the [APIs.io](https://apis.io/) netwo
   The Tucows catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tucows'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, authentication, and 19 more developer resources.'
-random_paper: 5
+  Tucows'' developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, authentication, and 22 more developer resources.'
+random_paper: 1
 score:
   band: developing
-  composite: 41.9
+  composite: 42.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    base: 43.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.91
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 46.8
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 39.1
+    operational_transparency: 26.2
+  previous_composite: 42.9
   provenance:
     conformance: derived
     mcp: derived
@@ -214,9 +244,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

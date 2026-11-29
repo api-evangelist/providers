@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.7
-  scored_at: '2026-11-06'
+  score: 33.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -245,6 +249,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/trusona-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/trusona/privacy/trusona-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trusona-privacy-policy.yml
 created: '2026-09-01'
 description: Trusona is a Scottsdale, Arizona identity impersonation detection company founded in 2015 by fraud-prevention expert Ori Eisen, funded by Kleiner Perkins and advised by Frank Abagnale. Its ATO Protect suite verifies that the person behind a help-desk call, account-recovery request, MFA reset, HR onboarding or wire approval is really who they claim to be — checking a government-issued ID against authoritative sources such as State DMVs over the AAMVA network and layering SIM-swap/port-out detection, patented man-in-the-middle detection (US Patent 10,601,859) and anti-replay technology, deliberately without a liveness selfie. Trusona publishes two OpenAPI 3.1 contracts at authcloud.trusona.net — the Verification API (v2.2.0) and the Driver License Verification API (v1.0.0) — a legacy AAMVA ID Proofing v2 REST surface, an Apache-2.0 Claude Agent Skill, an llms.txt, and server/mobile SDKs for Java, Ruby, JavaScript, .NET, C, iOS and Android.
 finops:
@@ -261,18 +270,18 @@ modified: '2026-09-01'
 name: Trusona
 nav: Providers
 network: true
-overview: 'Trusona publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Devices API, Documents API, Encrypted Verifications API, and 5 more. Tagged areas include Company, Authentication, Identity, Identity Verification, and Fraud Prevention.
+overview: 'Trusona publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Devices API, Documents API, Encrypted Verifications API, and 5 more. Tagged areas include Company, Authentication, Identity, Identity Verification, and Fraud Prevention.
 
 
   The Trusona catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Trusona''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 26 more developer resources.'
+  Trusona''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, sandbox, and 27 more developer resources.'
 plans:
 - name: Trusona Plans Pricing
   plan_count: 0
   slug: trusona-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Trusona Rate Limits
@@ -292,23 +301,40 @@ rules:
   slug: trusona-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.15
+      facet: regulatory
+      mean: 17.9
+      score: 18.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.6
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 31.8
-    contract_quality: 63.7
+    contract_quality: 66.6
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 51.7
+    operational_transparency: 26.2
+  previous_composite: 53.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -324,9 +350,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

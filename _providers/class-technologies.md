@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for the Class virtual classroom platform. Manage classes, enrollments, schedules, templates, and non-learner users; generate per-user launch URLs; and pull attendance and activity reporting. '
@@ -142,6 +146,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/class-technologies-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/class-technologies/terms/class-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/class-technologies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/class-technologies/privacy/class-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/class-technologies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/class-technologies/eligibility/class-technologies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/class-technologies-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/class-technologies/data-license/class-technologies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/class-technologies-data-license.yml
 created: '2026-07-17'
 description: Class Technologies Inc. builds Class, a virtual instructor-led learning platform that layers a full classroom experience on top of Zoom and Microsoft Teams, plus the web-based Class Collaborate. It gives instructors breakout rooms, whiteboards, polling, chat, attendance, transcription, a gradebook, engagement scoring, and deep LMS integration for K-12, higher education, corporate training, government (FedRAMP), healthcare (HIPAA), and financial services. Class exposes a REST API (developer.class.com) for managing classes, enrollments, schedules, templates, users, launch URLs, and attendance/activity reporting, secured with scoped API-key bearer tokens.
 image: https://www.class.com/wp-content/uploads/2024/03/class-virtual-classroom-featured.png
@@ -153,8 +177,8 @@ network: true
 overview: 'Class Technologies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EdTech, Education, Virtual Classroom, and E-Learning.
 
 
-  Class Technologies'' developer surface includes getting-started guide, documentation, API reference, support, engineering blog, signup flow, authentication, and 15 more developer resources.'
-random_paper: 15
+  Class Technologies'' developer surface includes getting-started guide, documentation, API reference, support, engineering blog, signup flow, authentication, and 19 more developer resources.'
+random_paper: 17
 scopes:
 - name: Class Technologies Scopes
   scope_count: 12
@@ -162,9 +186,20 @@ scopes:
   summary_line: 12 scopes
 score:
   band: thin
-  composite: 32.7
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 18.4
+      score: 28.4
+      weight: 0.15
+    base: 30.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.28
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 32.7
+    operational_transparency: 14.3
+  previous_composite: 32.3
   provenance:
     mcp: derived
   regulatory:
@@ -186,9 +221,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

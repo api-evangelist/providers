@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -79,6 +83,31 @@ common:
   title: ''
   type: Website
   url: https://www.bppulse.com/
+- group: commercial
+  href: https://artifacts.apis.io/bp-pulse/terms/bp-pulse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bp-pulse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bp-pulse/privacy/bp-pulse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bp-pulse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bp-pulse/eligibility/bp-pulse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bp-pulse-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bp-pulse/ai-preferences/bp-pulse-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bp-pulse-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bp-pulse/data-license/bp-pulse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bp-pulse-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -99,27 +128,38 @@ network: true
 overview: 'bp pulse is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, EV Charging, Fleet Management, Sustainability, and Energy.
 
 
-  bp pulse''s developer surface includes support, pricing, and 7 more developer resources.'
-random_paper: 16
+  bp pulse''s developer surface includes support, pricing, and 12 more developer resources.'
+random_paper: 2
 score:
-  band: minimal
-  composite: 7.8
+  band: emerging
+  composite: 13.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 14.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.05
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
-    discoverability: 49.1
+    developer_ergonomics: 4.8
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 12.0
+  previous_composite: 13.1
   provenance:
     mcp: derived
   regulatory:
@@ -127,9 +167,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 8.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -137,7 +177,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Bp Pulse Domain Security
+  name: bp pulse Domain Security
   slug: bp-pulse-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: bp-pulse

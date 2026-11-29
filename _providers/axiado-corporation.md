@@ -17,27 +17,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The SecureStack Application Development Kit is Axiado's public API for building secure applications on the AX3000 / AX2000 TCU family. It exposes thread-safe engine interfaces for crypto (AES, SHA/SHA
@@ -170,6 +174,31 @@ common:
   title: ''
   type: Authentication
   url: authentication/axiado-corporation-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/axiado-corporation/terms/axiado-corporation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/axiado-corporation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/axiado-corporation/privacy/axiado-corporation-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/axiado-corporation-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/axiado-corporation/eligibility/axiado-corporation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/axiado-corporation-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/axiado-corporation/ai-preferences/axiado-corporation-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/axiado-corporation-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/axiado-corporation/data-license/axiado-corporation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/axiado-corporation-data-license.yml
 created: '2026-07-31'
 description: Axiado Corporation is a San Jose, California semiconductor company building hardware-anchored, AI-driven platform security for AI data centers, cloud infrastructure, 5G networks and disaggregated compute. Its flagship Trusted Control/Compute Unit (TCU) — the AX3000 family and the second-generation AX3080 — collapses the baseboard management controller (BMC), hardware root of trust, trusted platform module (TPM), hardware security module, firewall and LAN-on-motherboard into a single system-on-chip with on-die AI/ML engines for dynamic threat management. Axiado ships OCP DC-SCM secure control modules (Smart-SCM3002, SCM3003, SCM3080-MT) alongside the SecureStack ADK, a Zephyr RTOS software development kit whose public API reference documents crypto, key management, X.509 certificate, BMC control, flash, SPI, DMA and OS-abstraction engines, plus OpenBMC-based out-of-band management running on the TCU. Developer documentation is published at devhub.axiado.com. The API surface is
   an embedded C/C++ SDK and on-device management interface — Axiado publishes no hosted public web API and no OpenAPI definition.
@@ -182,27 +211,38 @@ network: true
 overview: 'Axiado is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Semiconductors, Hardware Security, Platform Security, Data Center, and Cybersecurity.
 
 
-  Axiado''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 23 more developer resources.'
+  Axiado''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, authentication, and 28 more developer resources.'
 random_paper: 3
 score:
   band: thin
-  composite: 28.7
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.14
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 64.3
-    operational_transparency: 2.6
-  previous_composite: 24.9
+    operational_transparency: 4.8
+  previous_composite: 31.1
   provenance:
     conformance: first-party
   regulatory:
@@ -210,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -221,11 +261,11 @@ score:
 screenshot: https://apis.io/screenshots/axiado-corporation/axiado-corporation-2026-08-07T162032.png
 security:
 - kind: authentication
-  name: Axiado Corporation Authentication
+  name: Axiado Authentication
   slug: axiado-corporation-authentication
   summary_line: application-privilege/code-signing · 3 schemes
 - kind: domain-security
-  name: Axiado Corporation Domain Security
+  name: Axiado Domain Security
   slug: axiado-corporation-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: axiado-corporation

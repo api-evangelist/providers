@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Hosted, OAuth-secured Model Context Protocol server that lets supported AI assistants work inside Martini projects using the signed-in user''s account permissions — browse projects, canvases, subjects '
@@ -141,6 +145,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/martini-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/martini/terms/martini-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/martini-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/martini/privacy/martini-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/martini-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/martini/eligibility/martini-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/martini-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/martini/ai-preferences/martini-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/martini-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/martini/data-license/martini-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/martini-data-license.yml
 created: '2026-07-17'
 description: Martini is a collaborative, AI-native filmmaking platform — "Figma for filmmaking" — that lets teams generate, direct, and edit AI video in real time and export to professional editing software (Adobe Premiere Pro, DaVinci Resolve) via XML. Filmmakers compose shots with virtual camera control, keep characters consistent across shots using reusable Subjects, and generate footage across leading models (Google Veo 3.1, Kling 3.0 Pro, OpenAI Sora 2, MiniMax Hailuo 02, ByteDance Seedance, Nano Banana Pro, Flux 2). Its developer surface is a hosted, OAuth-secured Model Context Protocol (MCP) connector at https://www.martini.film/mcp that lets AI assistants (Claude Desktop/Code, Gemini CLI, ChatGPT, Cursor) browse projects, organize canvases and subjects, upload references, and run approved generation inside a user's own account. Martini also publishes open Agent Skills on GitHub, including a Blender-to-Martini camera-faithful handoff. Built by C47 Inc.; Y Combinator Winter 2026.
 image: https://www.martini.film/marketing/uisample-3.jpg
@@ -156,31 +185,42 @@ network: true
 overview: 'Martini is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video, Filmmaking, and Generative AI.
 
 
-  Martini''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 14 more developer resources.'
+  Martini''s developer surface includes engineering blog, documentation, API reference, pricing, signup flow, support, authentication, and 19 more developer resources.'
 plans:
 - name: Martini Plans Pricing
   plan_count: 5
   slug: martini-plans-pricing
-random_paper: 12
+random_paper: 2
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.45
+      facet: regulatory
+      mean: 17.9
+      score: 20.9
+      weight: 0.15
+    base: 24.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.81
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 20.7
+    operational_transparency: 4.8
+  previous_composite: 24.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -191,8 +231,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

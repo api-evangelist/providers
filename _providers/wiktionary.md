@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.0
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -51,56 +55,152 @@ apis:
   baseurl_source: declared
   description: Wiktionary-specific structured multilingual definition endpoint
   name: Wiktionary Definition API
+  phrasing_intents:
+  - id: getDefinition
+    intent: Get a multilingual definition for a word
+    question: What does a word mean in each of its languages?
+  phrasing_ops: 1
   slug: wiktionary-definition-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: action=expandtemplates — Expand wikitext templates server-side
   name: Wiktionary ExpandTemplates API
+  phrasing_intents:
+  - id: expandTemplates
+    intent: Expand templates and parser functions in wikitext
+    question: How do I expand templates in Wiktionary wikitext?
+  phrasing_ops: 1
   slug: wiktionary-expandtemplates-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: File and media metadata
   name: Wiktionary File API
+  phrasing_intents:
+  - id: getFile
+    intent: Get metadata for a Wiktionary file
+    question: How do I get the metadata for an image or audio file on Wiktionary?
+  phrasing_ops: 1
   slug: wiktionary-file-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
+  conformant_ops: 1
   description: Page history and revision details
   name: Wiktionary History API
+  phrasing_intents:
+  - id: getPageHistory
+    intent: List a page's edit history
+    question: Who changed the Wiktionary page over time?
+  - id: getPageHistoryCount
+    intent: Count a page's revisions by type
+    question: How many edits have been made to a Wiktionary page?
+  - id: getRevisionBare
+    intent: Get bare metadata for one revision
+    question: What metadata is stored for a single Wiktionary edit?
+  phrasing_ops: 3
   slug: wiktionary-history-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: Page content, source, and HTML
   name: Wiktionary Page API
+  phrasing_intents:
+  - id: getPage
+    intent: Get the wikitext of a Wiktionary page
+    question: How do I get the raw wikitext of a Wiktionary page?
+  - id: getPageHtml
+    intent: Get the rendered HTML of a Wiktionary page
+    question: How do I get the rendered HTML of a Wiktionary page?
+  - id: getPageWithHtml
+    intent: Get a Wiktionary page's wikitext and HTML
+    question: Can I get both the wikitext and rendered HTML of a Wiktionary page in one call?
+  phrasing_ops: 3
   slug: wiktionary-page-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: Page HTML, summary, title metadata, and mobile-optimised HTML
   name: Wiktionary Page Content API
+  phrasing_intents:
+  - id: getPageSummary
+    intent: Get a short summary of a Wiktionary page
+    question: What does Wiktionary say about a word in a few lines?
+  - id: getPageHtml
+    intent: Get the full Wiktionary page as HTML
+    question: How do I render a Wiktionary page in a browser?
+  - id: getPageTitle
+    intent: Get revision metadata for a Wiktionary page
+    question: When was a Wiktionary page last edited and by whom?
+  - id: getPageMobileHtml
+    intent: Get a mobile-optimized Wiktionary page
+    question: Can I get a mobile-friendly version of a Wiktionary page?
+  phrasing_ops: 4
   slug: wiktionary-page-content-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: action=parse — Render wikitext to HTML and parse section trees
   name: Wiktionary Parse API
+  phrasing_intents:
+  - id: parsePage
+    intent: Parse Wiktionary wikitext to HTML
+    question: How do I render Wiktionary wikitext as HTML?
+  phrasing_ops: 1
   slug: wiktionary-parse-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: action=query — Fetch wikitext, extracts, revisions, and search results
   name: Wiktionary Query API
+  phrasing_intents:
+  - id: queryAction
+    intent: Run any read-only MediaWiki Action API call
+    question: How do I fetch Wiktionary wikitext through the generic action query?
+  - id: queryWikitext
+    intent: Get the raw wikitext of Wiktionary pages
+    question: How do I get the raw wiki markup behind a Wiktionary page?
+  - id: queryExtracts
+    intent: Get plain-text extracts of Wiktionary pages
+    question: How do I get a plain-text summary of a Wiktionary page?
+  - id: querySearch
+    intent: Search Wiktionary pages
+    question: How do I search Wiktionary for a word's definitions?
+  phrasing_ops: 4
   slug: wiktionary-query-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
+  conformant_ops: 0
   description: Title-prefix and full-text search
   name: Wiktionary Search API
+  phrasing_intents:
+  - id: searchPage
+    intent: Search Wiktionary pages by text
+    question: How do I find Wiktionary pages that mention a word or phrase?
+  - id: searchTitle
+    intent: Autocomplete Wiktionary page titles
+    question: Can I get title suggestions as I type a Wiktionary word?
+  phrasing_ops: 2
   slug: wiktionary-search-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: Parsoid wikitext ↔ HTML transforms and lint
   name: Wiktionary Transform API
+  phrasing_intents:
+  - id: transformWikitextToHtml
+    intent: Convert Wiktionary wikitext to Parsoid HTML
+    question: How do I turn Wiktionary wikitext into Parsoid HTML?
+  - id: transformHtmlToWikitext
+    intent: Convert Parsoid HTML back to wikitext
+    question: How do I round-trip Parsoid HTML back to Wiktionary wikitext?
+  - id: transformWikitextToLint
+    intent: Lint Wiktionary wikitext for issues
+    question: Can I check Wiktionary wikitext for structural or semantic issues before saving?
+  phrasing_ops: 3
   slug: wiktionary-transform-api
 - baseURL: https://en.wiktionary.org/w/api.php
   baseurl_source: declared
   description: action=opensearch — OpenSearch suggestions protocol
   name: Wiktionary Open Search API
+  phrasing_intents:
+  - id: openSearchSuggest
+    intent: Get Wiktionary autocomplete suggestions
+    question: What word completions does Wiktionary suggest as I type?
+  phrasing_ops: 1
   slug: wiktionary-open-search-api
 artifact_total: 165
 collections:
@@ -171,6 +271,11 @@ collections:
   name: Wiktionary MediaWiki Core REST Definition Transform API
   slug: open-wiktionary-transform-api
 common:
+- group: other
+  href: https://artifacts.apis.io/wiktionary/capabilities/wiktionary-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/wiktionary-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -346,6 +451,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/wiktionary-vocabulary.yml
+- group: commercial
+  href: https://artifacts.apis.io/wiktionary/terms/wiktionary-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wiktionary-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wiktionary/privacy/wiktionary-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wiktionary-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/wiktionary/ai-preferences/wiktionary-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wiktionary-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wiktionary/data-license/wiktionary-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wiktionary-data-license.yml
 created: '2026-05-28'
 description: Wiktionary is the free, collaborative multilingual dictionary project of the Wikimedia Foundation, the dictionary sibling of Wikipedia. Programmatic access is exposed through the MediaWiki Action API at en.wiktionary.org/w/api.php, the older Wikimedia REST API at en.wiktionary.org/api/rest_v1/ (which provides Wiktionary-specific endpoints like /page/definition/{term}), and the newer MediaWiki Core REST API at en.wiktionary.org/w/rest.php. All Wiktionary content is licensed CC BY-SA 4.0 (and GFDL) and hosted by the Wikimedia Foundation.
 examples:
@@ -689,14 +814,14 @@ modified: '2026-05-30'
 name: Wiktionary
 nav: Providers
 network: true
-overview: 'Wiktionary is listed with 11 APIs on the [APIs.io](https://apis.io/) network, including Definition API, ExpandTemplates API, File API, and 8 more. Tagged areas include Dictionaries, Open Source, Wikimedia, MediaWiki, and Linguistics.
+overview: 'Wiktionary is listed with 11 APIs on the [APIs.io](https://apis.io/) network, including Definition API, ExpandTemplates API, File API, and 8 more. Tagged areas include Dictionaries, Open Source, Wikimedia, Media Wiki, and Linguistics.
 
 
   The Wiktionary catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Wiktionary''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, changelog, and 35 more developer resources.'
-random_paper: 1
+  Wiktionary''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, changelog, and 40 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 6
@@ -728,9 +853,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: developing
-  composite: 47.8
+  composite: 49.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.29
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 28
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -738,13 +880,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 30.5
+    contract_quality: 34.9
     developer_ergonomics: 67.9
-    discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 47.8
+    discoverability: 71.4
+    operational_transparency: 42.9
+  previous_composite: 49.3
   provenance:
     agentic_access: derived
     contracts:
@@ -758,8 +900,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -790,7 +932,7 @@ tags:
 - Dictionaries
 - Open Source
 - Wikimedia
-- MediaWiki
+- Media Wiki
 - Linguistics
 - Open Data
 - Public APIs

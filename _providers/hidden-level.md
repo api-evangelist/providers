@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,16 @@ common:
   title: ''
   type: TrustCenter
   url: security/hidden-level-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/hidden-level/privacy/hidden-level-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hidden-level-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hidden-level/compliance/hidden-level-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hidden-level-compliance.yml
 created: '2026-07-17'
 description: Hidden Level is a U.S.-based defense and aerospace technology company that turns radio-frequency (RF) activity into trusted airspace intelligence. Its passive RF sensing platform detects and tracks unmanned aerial systems (drones) and other activity across air, ground, sea, and space domains without requiring emitters or heavy on-site infrastructure. Hidden Level packages this as hardware sensor platforms, software platforms, and data platforms serving defense and military, critical infrastructure protection, homeland security, and public safety customers. The company hosts its platform on AWS with least-privilege access, MFA, and TLS 1.3 API communications, aligns corporate controls to NIST SP 800-171, and emphasizes U.S. design and manufacturing. Backed by Costanoa Ventures. This API Evangelist profile tracks Hidden Level's public web and security surface; the company does not currently publish a public developer portal, API reference, or SDKs.
 image: https://cdn.prod.website-files.com/66fb792788c588b422dd6257/672d06af98766a4adb275d2c_Hidden-Level-Home.png
@@ -89,13 +103,24 @@ network: true
 overview: 'Hidden Level is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Defense, Aerospace, Airspace Awareness, and Counter-UAS.
 
 
-  Hidden Level''s developer surface includes support, engineering blog, and 7 more developer resources.'
-random_paper: 1
+  Hidden Level''s developer surface includes support, engineering blog, and 9 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 11.4
+  composite: 11.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.26
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,7 +128,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -114,15 +139,16 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 11.4
+  previous_composite: 11.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

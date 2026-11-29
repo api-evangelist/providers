@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ apis:
     question: Which databases and APIs are connected to our Appsmith apps?
   phrasing_ops: 1
   slug: appsmith-data-sources-api
-artifact_total: 24
+artifact_total: 26
 collections:
 - collection_type: open
   name: Appsmith Applications API
@@ -281,6 +285,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.appsmith.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/appsmith/terms/appsmith-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appsmith-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appsmith/privacy/appsmith-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appsmith-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appsmith/eligibility/appsmith-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appsmith-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appsmith/data-license/appsmith-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appsmith-data-license.yml
 created: 2026-03-27
 description: 'Appsmith is an open source (Apache-2.0) low-code platform for building internal tools, admin panels and workflow applications on top of 25+ databases and any REST or GraphQL API. It runs self-hosted via Docker, Kubernetes or Helm, or as Appsmith Cloud. Its agent surface is a first-party Model Context Protocol server bundled into the Appsmith image and fronted at /mcp, exposing 61 tools that build and edit applications under the calling user''s own permissions; it ships disabled by default and requires a per-user mcp_ token. Appsmith publishes no public REST API reference: the platform API at /api/v1 is undocumented editor traffic and its springdoc OpenAPI surface is disabled by default and authenticated when enabled.'
 examples:
@@ -300,6 +324,12 @@ json_schemas:
 - name: Application
   property_count: 8
   slug: application
+- name: Datasource
+  property_count: 4
+  slug: appsmith-datasource
+- name: Workspace
+  property_count: 3
+  slug: appsmith-workspace
 json_structures:
 - name: Application Structure
   property_count: 0
@@ -318,13 +348,13 @@ modified: '2026-09-04'
 name: Appsmith
 nav: Providers
 network: true
-overview: 'Appsmith publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Applications API, Workspaces API, and Data Sources API. Tagged areas include Low-Code, Open Source, Internal Tools, Workflow Automation, and Developer Tools.
+overview: 'Appsmith publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Applications API, Workspaces API, and Data Sources API. Tagged areas include Low-Code, Open Source, Internal Tools, Workflow Automation, and Developer Tools.
 
 
   The Appsmith catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Appsmith''s developer surface includes authentication, documentation, changelog, CLI, getting-started guide, support, engineering blog, and 33 more developer resources.'
+  Appsmith''s developer surface includes authentication, documentation, changelog, CLI, getting-started guide, support, engineering blog, and 37 more developer resources.'
 plans:
 - name: Appsmith Plans Pricing
   plan_count: 4
@@ -332,7 +362,7 @@ plans:
 - name: Appsmith Price Estimates
   plan_count: 0
   slug: appsmith-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 6
   name: Appsmith Rate Limits
@@ -363,9 +393,31 @@ rules:
   slug: appsmith-spectral-rules
 score:
   band: exemplar
-  composite: 67.0
+  composite: 67.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: 3.85
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.66
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 43
     catalog_earned: 86.4
     catalog_earned_first_party: 24.0
     catalog_gap: 28.6
@@ -373,16 +425,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 64.5
+    contract_quality: 70.2
     developer_ergonomics: 44.6
     discoverability: 61.7
-    operational_transparency: 68.4
+    operational_transparency: 69.0
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 67.0
+  previous_composite: 67.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -399,8 +451,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

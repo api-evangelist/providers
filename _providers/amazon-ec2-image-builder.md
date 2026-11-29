@@ -1,16 +1,17 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
-  label: Freemium · Self-serve signup
+  label: Free · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
+  pricing: free
   public: false
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.9
-  scored_at: '2026-11-06'
+  score: 45.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 38
   human_in_the_loop: 0
-  name: Amazon Ec2 Image Builder Agentic Access
-  operation_count: 56
+  name: Amazon EC2 Image Builder Agentic Access
+  operation_count: 77
   slug: amazon-ec2-image-builder-agentic-access
-  summary_line: 56 operations · 27 acting
-api_count: 1
+  summary_line: 77 operations · 38 acting
+api_count: 55
 apis:
 - baseURL: https://imagebuilder.amazonaws.com
   baseurl_source: declared
@@ -363,7 +368,7 @@ arazzos:
 - description: Read an existing image pipeline, point it at a new distribution configuration, enable it, and trigger a build.
   name: Amazon EC2 Image Builder Update Pipeline and Run
   slug: amazon-ec2-image-builder-update-pipeline-and-run-workflow
-artifact_total: 1213
+artifact_total: 1327
 collections:
 - collection_type: postman
   name: EC2 Image Builder CancelImageCreation API
@@ -690,6 +695,129 @@ collections:
   name: EC2 Image Builder CancelImageCreation UpdateInfrastructureConfiguration API
   slug: open-amazon-ec2-image-builder-updateinfrastructureconfiguration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/rules/amazon-ec2-image-builder-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-image-builder-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/rules/amazon-ec2-image-builder-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-image-builder-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/rules/amazon-ec2-image-builder-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ec2-image-builder-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/vocabulary/amazon-ec2-image-builder-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ec2-image-builder-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/data-model/amazon-ec2-image-builder-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-ec2-image-builder-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/cli/amazon-ec2-image-builder-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-ec2-image-builder-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/changelog/amazon-ec2-image-builder-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-ec2-image-builder-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/conventions/amazon-ec2-image-builder-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-ec2-image-builder-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/conventions/amazon-ec2-image-builder-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-ec2-image-builder-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/lifecycle/amazon-ec2-image-builder-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-ec2-image-builder-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/errors/amazon-ec2-image-builder-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ec2-image-builder-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/errors/amazon-ec2-image-builder-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ec2-image-builder-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/conformance/amazon-ec2-image-builder-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-ec2-image-builder-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/llms/amazon-ec2-image-builder-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-ec2-image-builder-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/mcp/amazon-ec2-image-builder-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-ec2-image-builder-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-image-builder-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-image-builder-repost-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ec2-image-builder-builder-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/well-known/amazon-ec2-image-builder-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-ec2-image-builder-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/hosts/amazon-ec2-image-builder-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ec2-image-builder-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/vendors/amazon-ec2-image-builder-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ec2-image-builder-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/packages/amazon-ec2-image-builder-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-ec2-image-builder-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/packages/amazon-ec2-image-builder-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-ec2-image-builder-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-ec2-image-builder/plans/amazon-ec2-image-builder-plans-pricing.yml
   title: ''
@@ -885,6 +1013,21 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ec2-image-builder-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/terms/amazon-ec2-image-builder-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ec2-image-builder-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/compliance/amazon-ec2-image-builder-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ec2-image-builder-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ec2-image-builder/eligibility/amazon-ec2-image-builder-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-ec2-image-builder-eligibility.yml
 created: '2026-03-16'
 description: EC2 Image Builder simplifies the building, testing, and deployment of Virtual Machine and container images for use on AWS or on-premises. It provides an automated pipeline to create and maintain secure, up-to-date server images without requiring scripting expertise.
 examples:
@@ -1920,15 +2063,351 @@ features:
 - description: Automatically rebuild images on a schedule to incorporate OS patches and security updates.
   name: Scheduled Builds
 finops:
-- has_sources: false
-  method: generated
-  name: Amazon Ec2 Image Builder Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: Amazon EC2 Image Builder Finops
+  primary_unit: ''
+  service_category: ''
   slug: amazon-ec2-image-builder-finops
   template: true
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: CancelImageCreationRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-cancel-image-creation-request
+- name: CancelImageCreationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-cancel-image-creation-response
+- name: CreateComponentRequest
+  property_count: 12
+  slug: amazon-ec2-image-builder-create-component-request
+- name: CreateComponentResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-component-response
+- name: CreateContainerRecipeRequest
+  property_count: 17
+  slug: amazon-ec2-image-builder-create-container-recipe-request
+- name: CreateContainerRecipeResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-container-recipe-response
+- name: CreateDistributionConfigurationRequest
+  property_count: 6
+  slug: amazon-ec2-image-builder-create-distribution-configuration-request
+- name: CreateDistributionConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-create-distribution-configuration-response
+- name: CreateImagePipelineRequest
+  property_count: 18
+  slug: amazon-ec2-image-builder-create-image-pipeline-request
+- name: CreateImagePipelineResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-create-image-pipeline-response
+- name: CreateImageRecipeRequest
+  property_count: 13
+  slug: amazon-ec2-image-builder-create-image-recipe-request
+- name: CreateImageRecipeResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-image-recipe-response
+- name: CreateImageRequest
+  property_count: 12
+  slug: amazon-ec2-image-builder-create-image-request
+- name: CreateImageResponse
+  property_count: 4
+  slug: amazon-ec2-image-builder-create-image-response
+- name: CreateInfrastructureConfigurationRequest
+  property_count: 18
+  slug: amazon-ec2-image-builder-create-infrastructure-configuration-request
+- name: CreateInfrastructureConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-create-infrastructure-configuration-response
+- name: CreateLifecyclePolicyRequest
+  property_count: 10
+  slug: amazon-ec2-image-builder-create-lifecycle-policy-request
+- name: CreateWorkflowRequest
+  property_count: 11
+  slug: amazon-ec2-image-builder-create-workflow-request
+- name: DeleteComponentRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-component-request
+- name: DeleteComponentResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-component-response
+- name: DeleteContainerRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-container-recipe-request
+- name: DeleteContainerRecipeResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-container-recipe-response
+- name: DeleteDistributionConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-distribution-configuration-request
+- name: DeleteDistributionConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-distribution-configuration-response
+- name: DeleteImagePipelineRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-image-pipeline-request
+- name: DeleteImagePipelineResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-image-pipeline-response
+- name: DeleteImageRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-image-recipe-request
+- name: DeleteImageRecipeResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-image-recipe-response
+- name: DeleteImageRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-image-request
+- name: DeleteImageResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-image-response
+- name: DeleteInfrastructureConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-delete-infrastructure-configuration-request
+- name: DeleteInfrastructureConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-delete-infrastructure-configuration-response
+- name: DistributeImageRequest
+  property_count: 6
+  slug: amazon-ec2-image-builder-distribute-image-request
+- name: GetComponentPolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-component-policy-request
+- name: GetComponentPolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-component-policy-response
+- name: GetComponentRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-component-request
+- name: GetComponentResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-component-response
+- name: GetContainerRecipePolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-container-recipe-policy-request
+- name: GetContainerRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-container-recipe-policy-response
+- name: GetContainerRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-container-recipe-request
+- name: GetContainerRecipeResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-container-recipe-response
+- name: GetDistributionConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-distribution-configuration-request
+- name: GetDistributionConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-distribution-configuration-response
+- name: GetImagePolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-policy-request
+- name: GetImagePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-image-policy-response
+- name: GetImageRecipePolicyRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-recipe-policy-request
+- name: GetImageRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-image-recipe-policy-response
+- name: GetImageRecipeRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-recipe-request
+- name: GetImageRecipeResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-image-recipe-response
+- name: GetImageRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-image-request
+- name: GetImageResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-get-image-response
+- name: GetInfrastructureConfigurationRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-infrastructure-configuration-request
+- name: GetInfrastructureConfigurationResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-get-infrastructure-configuration-response
+- name: GetWorkflowExecutionRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-workflow-execution-request
+- name: GetWorkflowExecutionResponse
+  property_count: 14
+  slug: amazon-ec2-image-builder-get-workflow-execution-response
+- name: GetWorkflowStepExecutionRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-get-workflow-step-execution-request
+- name: GetWorkflowStepExecutionResponse
+  property_count: 19
+  slug: amazon-ec2-image-builder-get-workflow-step-execution-response
+- name: ImportComponentRequest
+  property_count: 12
+  slug: amazon-ec2-image-builder-import-component-request
+- name: ImportComponentResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-import-component-response
+- name: ImportDiskImageRequest
+  property_count: 13
+  slug: amazon-ec2-image-builder-import-disk-image-request
+- name: ImportVmImageRequest
+  property_count: 9
+  slug: amazon-ec2-image-builder-import-vm-image-request
+- name: ImportVmImageResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-import-vm-image-response
+- name: ListComponentBuildVersionsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-component-build-versions-request
+- name: ListComponentBuildVersionsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-component-build-versions-response
+- name: ListComponentsRequest
+  property_count: 5
+  slug: amazon-ec2-image-builder-list-components-request
+- name: ListComponentsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-components-response
+- name: ListContainerRecipesRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-container-recipes-request
+- name: ListContainerRecipesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-container-recipes-response
+- name: ListDistributionConfigurationsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-distribution-configurations-request
+- name: ListDistributionConfigurationsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-distribution-configurations-response
+- name: ListImageBuildVersionsRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-image-build-versions-request
+- name: ListImageBuildVersionsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-build-versions-response
+- name: ListImagePackagesRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-packages-request
+- name: ListImagePackagesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-packages-response
+- name: ListImagePipelineImagesRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-image-pipeline-images-request
+- name: ListImagePipelineImagesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-pipeline-images-response
+- name: ListImageRecipesRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-list-image-recipes-request
+- name: ListImageRecipesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-recipes-response
+- name: ListImageScanFindingsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-scan-findings-request
+- name: ListImageScanFindingsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-image-scan-findings-response
+- name: ListImagesRequest
+  property_count: 6
+  slug: amazon-ec2-image-builder-list-images-request
+- name: ListImagesResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-images-response
+- name: ListInfrastructureConfigurationsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-infrastructure-configurations-request
+- name: ListInfrastructureConfigurationsResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-infrastructure-configurations-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-ec2-image-builder-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-ec2-image-builder-list-tags-for-resource-response
+- name: ListWorkflowExecutionsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-workflow-executions-request
+- name: ListWorkflowExecutionsResponse
+  property_count: 5
+  slug: amazon-ec2-image-builder-list-workflow-executions-response
+- name: ListWorkflowStepExecutionsRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-list-workflow-step-executions-request
+- name: ListWorkflowStepExecutionsResponse
+  property_count: 7
+  slug: amazon-ec2-image-builder-list-workflow-step-executions-response
+- name: PutComponentPolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-component-policy-request
+- name: PutComponentPolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-component-policy-response
+- name: PutContainerRecipePolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-container-recipe-policy-request
+- name: PutContainerRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-container-recipe-policy-response
+- name: PutImagePolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-policy-request
+- name: PutImagePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-policy-response
+- name: PutImageRecipePolicyRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-recipe-policy-request
+- name: PutImageRecipePolicyResponse
+  property_count: 2
+  slug: amazon-ec2-image-builder-put-image-recipe-policy-response
+- name: StartImagePipelineExecutionRequest
+  property_count: 3
+  slug: amazon-ec2-image-builder-start-image-pipeline-execution-request
+- name: StartImagePipelineExecutionResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-start-image-pipeline-execution-response
+- name: StartResourceStateUpdateRequest
+  property_count: 7
+  slug: amazon-ec2-image-builder-start-resource-state-update-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-ec2-image-builder-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-ec2-image-builder-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-ec2-image-builder-untag-resource-response
+- name: UpdateDistributionConfigurationRequest
+  property_count: 4
+  slug: amazon-ec2-image-builder-update-distribution-configuration-request
+- name: UpdateDistributionConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-update-distribution-configuration-response
+- name: UpdateImagePipelineRequest
+  property_count: 16
+  slug: amazon-ec2-image-builder-update-image-pipeline-request
+- name: UpdateImagePipelineResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-update-image-pipeline-response
+- name: UpdateInfrastructureConfigurationRequest
+  property_count: 16
+  slug: amazon-ec2-image-builder-update-infrastructure-configuration-request
+- name: UpdateInfrastructureConfigurationResponse
+  property_count: 3
+  slug: amazon-ec2-image-builder-update-infrastructure-configuration-response
+- name: UpdateLifecyclePolicyRequest
+  property_count: 8
+  slug: amazon-ec2-image-builder-update-lifecycle-policy-request
 - name: AccountAggregation
   property_count: 2
   slug: ec2-image-builder-account-aggregation
@@ -3964,25 +4443,29 @@ jsonld:
   property_count: 200
   slug: amazon-ec2-image-builder-context
 layout: provider
+mcp_servers:
+- description: ''
+  name: Amazon EC2 Image Builder MCP
+  slug: amazon-ec2-image-builder-mcp
 modified: '2026-09-16'
 name: Amazon EC2 Image Builder
 nav: Providers
 network: true
-overview: 'Amazon EC2 Image Builder publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including CancelImageCreation API, CreateComponent API, CreateContainerRecipe API, and 52 more. Tagged areas include Amazon Web Services, Automation, Container Images, EC2, and Image Building.
+overview: 'Amazon EC2 Image Builder is listed with 55 APIs on the [APIs.io](https://apis.io/) network, including CancelImageCreation API, CreateComponent API, CreateContainerRecipe API, and 52 more. Tagged areas include Amazon Web Services, Automation, Container Images, EC2, and Image Building.
 
 
-  The Amazon EC2 Image Builder catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EC2 Image Builder catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EC2 Image Builder''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 36 more developer resources.'
+  Amazon EC2 Image Builder''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 64 more developer resources.'
 plans:
-- name: Amazon Ec2 Image Builder Plans Pricing
-  plan_count: 3
+- name: Amazon EC2 Image Builder Plans Pricing
+  plan_count: 1
   slug: amazon-ec2-image-builder-plans-pricing
-random_paper: 9
+random_paper: 1
 rate_limits:
-- limit_count: 5
-  name: Amazon Ec2 Image Builder Rate Limits
+- limit_count: 16
+  name: Amazon EC2 Image Builder Rate Limits
   slug: amazon-ec2-image-builder-rate-limits
 rules:
 - authorship: generated
@@ -3997,6 +4480,18 @@ rules:
     warn: 3
   slug: amazon-ec2-image-builder-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon EC2 Image Builder API Rules
+  rule_count: 60
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-ec2-image-builder-rules
+- authorship: generated
   effective_rule_count: 65
   extends:
   - spectral:oas
@@ -4009,44 +4504,63 @@ rules:
     warn: 13
   slug: amazon-ec2-image-builder-spectral-rules
 score:
-  band: strong
-  composite: 58.6
+  band: exemplar
+  composite: 75.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.66
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 72.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 43.0
+    artifact_dirs: 45
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 51.3
-    contract_governance: 27.3
-    contract_quality: 70.1
-    developer_ergonomics: 65.5
-    discoverability: 73.2
-    operational_transparency: 36.8
+    access_clarity: 68.1
+    contract_governance: 31.8
+    contract_quality: 87.3
+    developer_ergonomics: 79.8
+    discoverability: 88.3
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.8
+  previous_composite: 75.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 3.6
-      total: 55
+      marker_coverage: 98.2
+      total: 56
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4054,19 +4568,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-ec2-image-builder/amazon-ec2-image-builder-2026-07-25T200008.png
 security:
 - kind: authentication
-  name: Amazon Ec2 Image Builder Authentication
+  name: Amazon EC2 Image Builder Authentication
   slug: amazon-ec2-image-builder-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Ec2 Image Builder Domain Security
+  name: Amazon EC2 Image Builder Domain Security
   slug: amazon-ec2-image-builder-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Ec2 Image Builder Vulnerability Disclosure
+  name: Amazon EC2 Image Builder Vulnerability Disclosure
   slug: amazon-ec2-image-builder-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Ec2 Image Builder Trust Center
+  name: Amazon EC2 Image Builder Trust Center
   slug: amazon-ec2-image-builder-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-ec2-image-builder

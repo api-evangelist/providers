@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.5
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
-  name: Shipcloud Agentic Access
+  name: shipcloud Agentic Access
   operation_count: 33
   slug: shipcloud-agentic-access
   summary_line: 33 operations · 12 acting
@@ -120,7 +124,7 @@ apis:
   description: The Webhooks API from shipcloud — 2 operation(s) for webhooks.
   name: shipcloud Webhooks API
   slug: shipcloud-webhooks-api
-artifact_total: 28
+artifact_total: 41
 asyncapis:
 - description: ''
   name: Shipcloud Webhooks
@@ -327,15 +331,45 @@ created: '2026-10-09'
 description: shipcloud (shipcloud GmbH) is a German multi-carrier shipping platform that lets online shops, apps and services create shipments, print labels, request pickups and track parcels across many carriers through a single REST API. Its developer portal at developers.shipcloud.io offers concepts, carrier-specific guides, integration tools, examples, an API reference and an OpenAPI spec, with a free developer plan for testing.
 image: https://developers.shipcloud.io/assets/images/logos/shipcloud_logo.png
 json_schemas:
+- name: address
+  property_count: 10
+  slug: shipcloud-address
+- name: address_with_id
+  property_count: 11
+  slug: shipcloud-address-with-id
+- name: carrier_shipping
+  property_count: 0
+  slug: shipcloud-carrier-shipping
+- name: carrier_tracking_only
+  property_count: 0
+  slug: shipcloud-carrier-tracking-only
 - name: current_user
   property_count: 7
   slug: shipcloud-current-user
+- name: manifest_response
+  property_count: 8
+  slug: shipcloud-manifest-response
+- name: manifest
+  property_count: 4
+  slug: shipcloud-manifest
 - name: Order
   property_count: 12
   slug: shipcloud-order
+- name: package_minimal
+  property_count: 4
+  slug: shipcloud-package-minimal
 - name: pickup_dropoff_location
   property_count: 16
   slug: shipcloud-pickup-dropoff-location
+- name: pickup_request_object
+  property_count: 6
+  slug: shipcloud-pickup-request-object
+- name: pickup
+  property_count: 2
+  slug: shipcloud-pickup
+- name: service
+  property_count: 0
+  slug: shipcloud-service
 - name: shipment_put
   property_count: 13
   slug: shipcloud-shipment-put
@@ -345,6 +379,15 @@ json_schemas:
 - name: shipment
   property_count: 18
   slug: shipcloud-shipment
+- name: tracker_object_with_id
+  property_count: 12
+  slug: shipcloud-tracker-object-with-id
+- name: webhook_create_with_basic_auth
+  property_count: 3
+  slug: shipcloud-webhook-create-with-basic-auth
+- name: webhook_object_with_id
+  property_count: 5
+  slug: shipcloud-webhook-object-with-id
 jsonld:
 - class_count: 26
   name: Shipcloud Context
@@ -355,17 +398,17 @@ modified: '2026-10-09'
 name: shipcloud
 nav: Providers
 network: true
-overview: 'shipcloud publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Carriers API, Default Returns Address API, and 11 more. Tagged areas include Company, Shipping, Logistics, Carrier, and Labels.
+overview: 'shipcloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Addresses API, Carriers API, Default Returns Address API, and 11 more. Tagged areas include Company, Shipping, Logistics, Carrier, and Labels.
 
 
   The shipcloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
   shipcloud''s developer surface includes changelog, sandbox, authentication, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Shipcloud Rate Limits
+  name: shipcloud Rate Limits
   slug: shipcloud-rate-limits
 rules:
 - authorship: generated
@@ -394,35 +437,52 @@ rules:
   slug: shipcloud-shipcloud-developer-portal-spectral-rules
 score:
   band: developing
-  composite: 48.3
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 20.4
+      score: 14.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.46
   coverage:
-    artifact_dirs: 31
-    catalog_earned: 70.8
+    artifact_dirs: 34
+    catalog_earned: 68.3
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 46.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.6
+  delta: 0.0
   facets:
-    access_clarity: 6.6
-    contract_governance: 22.0
-    contract_quality: 78.2
-    developer_ergonomics: 47.6
-    discoverability: 73.2
-    operational_transparency: 73.7
+    access_clarity: 10.6
+    contract_governance: 14.4
+    contract_quality: 72.6
+    developer_ergonomics: 69.0
+    discoverability: 83.9
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 53.9
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 14
     mcp: derived
   regulatory:
@@ -431,20 +491,20 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/shipcloud/shipcloud-2026-10-11T125804.png
 security:
 - kind: authentication
-  name: Shipcloud Authentication
+  name: shipcloud Authentication
   slug: shipcloud-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Shipcloud Domain Security
+  name: shipcloud Domain Security
   slug: shipcloud-domain-security
   summary_line: DMARC
 slug: shipcloud

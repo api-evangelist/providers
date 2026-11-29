@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -61,6 +65,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://couple.me/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/couple/terms/couple-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/couple-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/couple/privacy/couple-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/couple-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/couple/eligibility/couple-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/couple-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/couple/data-license/couple-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/couple-data-license.yml
 created: '2026-07-17'
 description: couple (couple.me) is an AI companion chat platform operated by Fab AI LTD and backed by Slow Ventures. The consumer-facing product lets users create and customize an AI girlfriend, boyfriend, or anime character, then hold personalized text conversations and request AI-generated images from that companion. It offers a free tier with an optional premium subscription. It is a consumer app with no public developer portal, API, SDKs, or documentation surface as of this enrichment pass; this profile captures the company identity and the domain-security posture only.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/couple.png
@@ -72,13 +96,24 @@ network: true
 overview: 'couple is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Companion, Chatbots, and Conversational AI.
 
 
-  couple''s developer surface includes engineering blog and 4 more developer resources.'
-random_paper: 0
+  couple''s developer surface includes engineering blog and 8 more developer resources.'
+random_paper: 24
 score:
   band: minimal
-  composite: 8.7
+  composite: 9.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 17.9
+      score: 7.3
+      weight: 0.15
+    base: 11.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.67
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -86,21 +121,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.7
+  previous_composite: 9.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -109,7 +145,7 @@ score:
 screenshot: https://apis.io/screenshots/couple/couple-2026-07-25T210511.png
 security:
 - kind: domain-security
-  name: Couple Domain Security
+  name: couple Domain Security
   slug: couple-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: couple

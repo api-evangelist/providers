@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Root Fka Slimai Agentic Access
+  name: Root (fka Slim.ai) Agentic Access
   operation_count: 69
   slug: root-fka-slimai-agentic-access
   summary_line: 69 operations · 21 acting
@@ -109,6 +113,7 @@ apis:
   slug: root-fka-slimai-organizations-api
 - baseURL: https://api.root.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The OSVFeed API from Root (fka Slim.ai) — 3 operation(s) for osvfeed.
   name: Root (fka Slim.ai) OSVFeed API
   slug: root-fka-slimai-osvfeed-api
@@ -144,6 +149,7 @@ apis:
   slug: root-fka-slimai-subscriptions-api
 - baseURL: https://api.root.io
   baseurl_source: declared
+  conformant_ops: 2
   description: The System Matrix API from Root (fka Slim.ai) — 2 operation(s) for system matrix.
   name: Root (fka Slim.ai) System Matrix API
   slug: root-fka-slimai-system-matrix-api
@@ -372,12 +378,17 @@ common:
   title: ''
   type: Website
   url: https://www.root.io/
+- group: other
+  href: https://artifacts.apis.io/root-fka-slimai/compliance/root-fka-slimai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/root-fka-slimai-compliance.yml
 created: '2026-07-17'
 description: 'Root (formerly Slim.ai) is a container and dependency security company backed by Insight Partners. Its "secure supply" platform delivers end-to-end, autonomous vulnerability remediation for container images and application packages: a fleet of AI agents (Agentic Vulnerability Remediation, AVR) researches, patches, tests, and ships Root Patches within minutes of CVE publication, without base-image changes or forced version upgrades. Root operates the Root Image Catalog (cr.root.io), Library Catalog, and OS-package registry (pkg.root.io), and exposes a REST API (api.root.io) for querying patch status, security findings, subscriptions, and pulling SBOM, VEX, and provenance artifacts, plus Standard-Webhooks notifications and a first-party CLI (rootio_patcher).'
 finops:
 - has_sources: true
   method: derived
-  name: Root Fka Slimai Finops
+  name: Root (fka Slim.ai) Finops
   primary_unit: total fee (incl. 10 users)
   service_category: ''
   slug: root-fka-slimai-finops
@@ -388,18 +399,18 @@ modified: '2026-07-21'
 name: Root (fka Slim.ai)
 nav: Providers
 network: true
-overview: 'Root (fka Slim.ai) publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, API Keys API, Authentication API, and 17 more. Tagged areas include Company, Security, Vulnerability Management, Container Security, and DevSecOps.
+overview: 'Root (fka Slim.ai) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, API Keys API, Authentication API, and 17 more. Tagged areas include Company, Security, Vulnerability Management, Container Security, and DevSecOps.
 
 
   The Root (fka Slim.ai) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Root (fka Slim.ai)''s developer surface includes authentication, changelog, CLI, documentation, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  Root (fka Slim.ai)''s developer surface includes authentication, changelog, CLI, documentation, getting-started guide, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Root Fka Slimai Plans Pricing
+- name: Root (fka Slim.ai) Plans Pricing
   plan_count: 9
   slug: root-fka-slimai-plans-pricing
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -415,9 +426,26 @@ rules:
   slug: root-fka-slimai-rules
 score:
   band: strong
-  composite: 57.1
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.53
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -425,13 +453,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 54.3
     contract_governance: 31.8
-    contract_quality: 52.6
+    contract_quality: 52.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 57.1
+    operational_transparency: 35.7
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -448,8 +476,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -457,19 +485,19 @@ score:
 screenshot: https://apis.io/screenshots/root-fka-slimai/root-fka-slimai-2026-08-17T081633.png
 security:
 - kind: authentication
-  name: Root Fka Slimai Authentication
+  name: Root (fka Slim.ai) Authentication
   slug: root-fka-slimai-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Root Fka Slimai Domain Security
+  name: Root (fka Slim.ai) Domain Security
   slug: root-fka-slimai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Root Fka Slimai Vulnerability Disclosure
+  name: Root (fka Slim.ai) Vulnerability Disclosure
   slug: root-fka-slimai-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Root Fka Slimai Trust Center
+  name: Root (fka Slim.ai) Trust Center
   slug: root-fka-slimai-trust-center
   summary_line: SOC 2 Type II, Cyber Essentials, SLSA, FIPS 140-3, STIG
 skill_count: 2

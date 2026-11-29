@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -20,33 +21,37 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
-    idempotency: verified
-    mcp_server: false
+    idempotency: derived
+    markdown_negotiation: na
+    mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
-    pagination_ratio: false
+    pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 3
-  name: Microsoft Azure Databricks Agentic Access
+  name: Azure Databricks Agentic Access
   operation_count: 32
   slug: microsoft-azure-databricks-agentic-access
   summary_line: 32 operations · 19 acting · 3 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - description: Access Databricks File System (DBFS) for file operations including uploading, downloading, listing, and deleting files and directories.
   name: DBFS API
@@ -153,21 +158,46 @@ apis:
 - description: Manage users, groups, and service principals across the Databricks account using SCIM 2.0 protocol.
   name: Account SCIM API
   slug: account-scim-api
-- baseURL: https://<databricks-instance>.azuredatabricks.net/api
+- baseURL: https://management.azure.com
   baseurl_source: declared
-  description: Manage Databricks clusters for running Apache Spark workloads. Create, start, restart, resize, terminate, and permanently delete clusters.
-  name: Azure Databricks Clusters API
-  slug: microsoft-azure-databricks-clusters-api
-- baseURL: https://<databricks-instance>.azuredatabricks.net/api
+  description: The AccessConnector API from Azure Databricks — 3 operation(s) for accessconnector.
+  name: Azure Databricks Access Connector API
+  slug: microsoft-azure-databricks-accessconnector-api
+- baseURL: https://management.azure.com
   baseurl_source: declared
-  description: Create and manage jobs to run notebooks, JARs, Spark submit, Python scripts, and pipeline tasks on Databricks clusters. Schedule recurring jobs, trigger runs, and monitor execution.
-  name: Azure Databricks Jobs API
-  slug: microsoft-azure-databricks-jobs-api
-- baseURL: https://<databricks-instance>.azuredatabricks.net/api
+  description: The DELETE API from Azure Databricks — 1 operation(s) for delete.
+  name: Azure Databricks DELETE API
+  slug: microsoft-azure-databricks-delete-api
+- baseURL: https://management.azure.com
   baseurl_source: declared
-  description: Manage workspace objects such as notebooks, folders, files, and repos. Import, export, list, and delete workspace objects.
-  name: Azure Databricks Workspace API
-  slug: microsoft-azure-databricks-workspace-api
+  description: The Operations API from Azure Databricks — 1 operation(s) for operations.
+  name: Azure Databricks Operations API
+  slug: microsoft-azure-databricks-operations-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PrivateLinkResources API from Azure Databricks — 2 operation(s) for privatelinkresources.
+  name: Azure Databricks Private Link Resources API
+  slug: microsoft-azure-databricks-privatelinkresources-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The PUT API from Azure Databricks — 1 operation(s) for put.
+  name: Azure Databricks PUT API
+  slug: microsoft-azure-databricks-put-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The vNetPeering API from Azure Databricks — 2 operation(s) for vnetpeering.
+  name: Azure Databricks V Net Peering API
+  slug: microsoft-azure-databricks-vnetpeering-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Workspaces API from Azure Databricks — 3 operation(s) for workspaces.
+  name: Azure Databricks Workspaces API
+  slug: microsoft-azure-databricks-workspaces-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Private Endpoint Connections API from Azure Databricks — 2 operation(s) for private endpoint connections.
+  name: Azure Databricks Private Endpoint Connections API
+  slug: microsoft-azure-databricks-private-endpoint-connections-api
 arazzos:
 - description: Confirm a notebook, export its content, and re-import it to a backup path.
   name: Azure Databricks Back Up a Notebook by Export and Re-import
@@ -229,7 +259,7 @@ arazzos:
 - description: Partially update a job's settings, then trigger and poll a fresh run.
   name: Azure Databricks Update a Job and Re-run It
   slug: azure-databricks-update-job-and-rerun-workflow
-artifact_total: 229
+artifact_total: 254
 collections:
 - collection_type: postman
   name: Azure Databricks REST API
@@ -247,6 +277,179 @@ collections:
   name: Azure Databricks REST Clusters Workspace API
   slug: open-microsoft-azure-databricks-workspace-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-databricks/finops/microsoft-azure-databricks-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/microsoft-azure-databricks-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-databricks/rate-limits/microsoft-azure-databricks-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/microsoft-azure-databricks-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-databricks/plans/microsoft-azure-databricks-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/microsoft-azure-databricks-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/rules/microsoft-azure-databricks-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-databricks-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/rules/microsoft-azure-databricks-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-databricks-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/rules/microsoft-azure-databricks-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-databricks-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/rules/azure-databricks-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-databricks-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/json-ld/microsoft-azure-databricks-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-azure-databricks-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/vocabulary/microsoft-azure-databricks-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-azure-databricks-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/data-model/microsoft-azure-databricks-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-azure-databricks-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-databricks/cli/microsoft-azure-databricks-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-databricks-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/conventions/microsoft-azure-databricks-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/microsoft-azure-databricks-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/conventions/microsoft-azure-databricks-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-azure-databricks-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://www.microsoft.com/en-us/trust-center
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/authentication/microsoft-azure-databricks-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/microsoft-azure-databricks-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/scopes/azure-databricks-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/azure-databricks-scopes.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/lifecycle/microsoft-azure-databricks-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-databricks-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/errors/microsoft-azure-databricks-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-azure-databricks-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-databricks/conformance/microsoft-azure-databricks-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-azure-databricks-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-databricks/llms/microsoft-azure-databricks-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-azure-databricks-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-databricks/mcp/microsoft-azure-databricks-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/microsoft-azure-databricks-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/well-known/microsoft-azure-databricks-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-databricks-www-security.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/well-known/microsoft-azure-databricks-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-databricks-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-databricks/well-known/microsoft-azure-databricks-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-azure-databricks-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-databricks/hosts/microsoft-azure-databricks-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-azure-databricks-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-databricks/vendors/microsoft-azure-databricks-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-azure-databricks-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-databricks/packages/microsoft-azure-databricks-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-azure-databricks-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.microsoft.com/en-us/legal/terms-of-use
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://privacy.microsoft.com/en-us
+- group: other
+  title: ''
+  type: Leadership
+  url: https://news.microsoft.com/leadership
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.microsoft.com/en-us
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.databricks.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/microsoft
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/security/microsoft-azure-databricks-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-azure-databricks-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/security/microsoft-azure-databricks-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/microsoft-azure-databricks-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-databricks/security/microsoft-azure-databricks-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/microsoft-azure-databricks-domain-security.yml
 - group: commercial
   href: https://artifacts.apis.io/microsoft-azure-databricks/plans/azure-databricks-plans-pricing.yml
   title: ''
@@ -489,10 +692,10 @@ common:
   type: GitHubRepository
   url: https://github.com/Azure/azure-databricks-client
 - group: docs
-  href: https://artifacts.apis.io/microsoft-azure-databricks/openapi/_original/azure-databricks-openapi.yml
+  href: https://artifacts.apis.io/microsoft-azure-databricks/openapi/_superseded/azure-databricks-openapi.yml
   title: ''
   type: OpenAPI
-  url: openapi/_original/azure-databricks-openapi.yml
+  url: openapi/_superseded/azure-databricks-openapi.yml
 - group: docs
   href: https://artifacts.apis.io/microsoft-azure-databricks/json-schema/azure-databricks-cluster-schema.json
   title: ''
@@ -521,6 +724,16 @@ common:
   title: ''
   type: Blog
   url: https://www.databricks.com/feed
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-databricks/terms/microsoft-azure-databricks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-azure-databricks-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-azure-databricks/data-license/microsoft-azure-databricks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-azure-databricks-data-license.yml
 created: '2024-01-01'
 description: Azure Databricks is an Apache Spark-based analytics platform optimized for Microsoft Azure. It provides a collaborative workspace for data engineers, data scientists, and analysts to work together on big data and machine learning workloads.
 examples:
@@ -591,100 +804,100 @@ examples:
   name: Azure Databricks Workspace Object Example
   slug: azure-databricks-workspace-object-example
 - key_count: 6
-  name: Microsoft Azure Databricks Canceljobrun Example
+  name: Azure Databricks Canceljobrun Example
   slug: microsoft-azure-databricks-canceljobrun-example
 - key_count: 6
-  name: Microsoft Azure Databricks Createcluster Example
+  name: Azure Databricks Createcluster Example
   slug: microsoft-azure-databricks-createcluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Createjob Example
+  name: Azure Databricks Createjob Example
   slug: microsoft-azure-databricks-createjob-example
 - key_count: 6
-  name: Microsoft Azure Databricks Createworkspacedirectory Example
+  name: Azure Databricks Createworkspacedirectory Example
   slug: microsoft-azure-databricks-createworkspacedirectory-example
 - key_count: 6
-  name: Microsoft Azure Databricks Deletejob Example
+  name: Azure Databricks Deletejob Example
   slug: microsoft-azure-databricks-deletejob-example
 - key_count: 6
-  name: Microsoft Azure Databricks Deletejobrun Example
+  name: Azure Databricks Deletejobrun Example
   slug: microsoft-azure-databricks-deletejobrun-example
 - key_count: 6
-  name: Microsoft Azure Databricks Deleteworkspaceobject Example
+  name: Azure Databricks Deleteworkspaceobject Example
   slug: microsoft-azure-databricks-deleteworkspaceobject-example
 - key_count: 6
-  name: Microsoft Azure Databricks Editcluster Example
+  name: Azure Databricks Editcluster Example
   slug: microsoft-azure-databricks-editcluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Exportworkspaceobject Example
+  name: Azure Databricks Exportworkspaceobject Example
   slug: microsoft-azure-databricks-exportworkspaceobject-example
 - key_count: 6
-  name: Microsoft Azure Databricks Getcluster Example
+  name: Azure Databricks Getcluster Example
   slug: microsoft-azure-databricks-getcluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Getjob Example
+  name: Azure Databricks Getjob Example
   slug: microsoft-azure-databricks-getjob-example
 - key_count: 6
-  name: Microsoft Azure Databricks Getjobrun Example
+  name: Azure Databricks Getjobrun Example
   slug: microsoft-azure-databricks-getjobrun-example
 - key_count: 6
-  name: Microsoft Azure Databricks Getjobrunoutput Example
+  name: Azure Databricks Getjobrunoutput Example
   slug: microsoft-azure-databricks-getjobrunoutput-example
 - key_count: 6
-  name: Microsoft Azure Databricks Getworkspaceobjectstatus Example
+  name: Azure Databricks Getworkspaceobjectstatus Example
   slug: microsoft-azure-databricks-getworkspaceobjectstatus-example
 - key_count: 6
-  name: Microsoft Azure Databricks Importworkspaceobject Example
+  name: Azure Databricks Importworkspaceobject Example
   slug: microsoft-azure-databricks-importworkspaceobject-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listclusterevents Example
+  name: Azure Databricks Listclusterevents Example
   slug: microsoft-azure-databricks-listclusterevents-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listclusters Example
+  name: Azure Databricks Listclusters Example
   slug: microsoft-azure-databricks-listclusters-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listjobruns Example
+  name: Azure Databricks Listjobruns Example
   slug: microsoft-azure-databricks-listjobruns-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listjobs Example
+  name: Azure Databricks Listjobs Example
   slug: microsoft-azure-databricks-listjobs-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listnodetypes Example
+  name: Azure Databricks Listnodetypes Example
   slug: microsoft-azure-databricks-listnodetypes-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listsparkversions Example
+  name: Azure Databricks Listsparkversions Example
   slug: microsoft-azure-databricks-listsparkversions-example
 - key_count: 6
-  name: Microsoft Azure Databricks Listworkspaceobjects Example
+  name: Azure Databricks Listworkspaceobjects Example
   slug: microsoft-azure-databricks-listworkspaceobjects-example
 - key_count: 6
-  name: Microsoft Azure Databricks Permanentdeletecluster Example
+  name: Azure Databricks Permanentdeletecluster Example
   slug: microsoft-azure-databricks-permanentdeletecluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Pincluster Example
+  name: Azure Databricks Pincluster Example
   slug: microsoft-azure-databricks-pincluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Resetjob Example
+  name: Azure Databricks Resetjob Example
   slug: microsoft-azure-databricks-resetjob-example
 - key_count: 6
-  name: Microsoft Azure Databricks Restartcluster Example
+  name: Azure Databricks Restartcluster Example
   slug: microsoft-azure-databricks-restartcluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Runjobnow Example
+  name: Azure Databricks Runjobnow Example
   slug: microsoft-azure-databricks-runjobnow-example
 - key_count: 6
-  name: Microsoft Azure Databricks Startcluster Example
+  name: Azure Databricks Startcluster Example
   slug: microsoft-azure-databricks-startcluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Submitrun Example
+  name: Azure Databricks Submitrun Example
   slug: microsoft-azure-databricks-submitrun-example
 - key_count: 6
-  name: Microsoft Azure Databricks Terminatecluster Example
+  name: Azure Databricks Terminatecluster Example
   slug: microsoft-azure-databricks-terminatecluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Unpincluster Example
+  name: Azure Databricks Unpincluster Example
   slug: microsoft-azure-databricks-unpincluster-example
 - key_count: 6
-  name: Microsoft Azure Databricks Updatejob Example
+  name: Azure Databricks Updatejob Example
   slug: microsoft-azure-databricks-updatejob-example
 features:
 - Collaborative notebooks with multi-language support
@@ -709,7 +922,7 @@ finops:
   template: false
 - has_sources: true
   method: generated
-  name: Microsoft Azure Databricks Finops
+  name: Azure Databricks Finops
   primary_unit: ''
   service_category: Analytics / Data + AI Platform
   slug: microsoft-azure-databricks-finops
@@ -794,6 +1007,15 @@ json_schemas:
 - name: WorkspaceObject
   property_count: 7
   slug: azure-databricks-workspace-object
+- name: AccessConnectorListResult
+  property_count: 2
+  slug: microsoft-azure-databricks-access-connector-list-result
+- name: AccessConnector
+  property_count: 2
+  slug: microsoft-azure-databricks-access-connector
+- name: AccessConnectorUpdate
+  property_count: 2
+  slug: microsoft-azure-databricks-access-connector-update
 - name: AutoScale
   property_count: 2
   slug: microsoft-azure-databricks-autoscale
@@ -824,6 +1046,9 @@ json_schemas:
 - name: GitSource
   property_count: 5
   slug: microsoft-azure-databricks-gitsource
+- name: GroupIdInformation
+  property_count: 1
+  slug: microsoft-azure-databricks-group-id-information
 - name: InitScriptInfo
   property_count: 4
   slug: microsoft-azure-databricks-initscriptinfo
@@ -842,6 +1067,18 @@ json_schemas:
 - name: NodeType
   property_count: 8
   slug: microsoft-azure-databricks-nodetype
+- name: OperationListResult
+  property_count: 2
+  slug: microsoft-azure-databricks-operation-list-result
+- name: PrivateEndpointConnection
+  property_count: 1
+  slug: microsoft-azure-databricks-private-endpoint-connection
+- name: PrivateEndpointConnectionsList
+  property_count: 2
+  slug: microsoft-azure-databricks-private-endpoint-connections-list
+- name: PrivateLinkResourcesList
+  property_count: 2
+  slug: microsoft-azure-databricks-private-link-resources-list
 - name: Run
   property_count: 20
   slug: microsoft-azure-databricks-run
@@ -854,9 +1091,24 @@ json_schemas:
 - name: TaskSettings
   property_count: 20
   slug: microsoft-azure-databricks-tasksettings
+- name: VirtualNetworkPeeringList
+  property_count: 2
+  slug: microsoft-azure-databricks-virtual-network-peering-list
+- name: VirtualNetworkPeering
+  property_count: 1
+  slug: microsoft-azure-databricks-virtual-network-peering
 - name: WebhookNotifications
   property_count: 4
   slug: microsoft-azure-databricks-webhooknotifications
+- name: WorkspaceListResult
+  property_count: 2
+  slug: microsoft-azure-databricks-workspace-list-result
+- name: Workspace
+  property_count: 2
+  slug: microsoft-azure-databricks-workspace
+- name: WorkspaceUpdate
+  property_count: 1
+  slug: microsoft-azure-databricks-workspace-update
 - name: WorkspaceObject
   property_count: 7
   slug: microsoft-azure-databricks-workspaceobject
@@ -927,7 +1179,7 @@ json_structures:
 - name: Azure Databricks Workspace Object Structure
   property_count: 7
   slug: azure-databricks-workspace-object-structure
-- name: Microsoft Azure Databricks Structure
+- name: Azure Databricks Structure
   property_count: 0
   slug: microsoft-azure-databricks-structure
 jsonld:
@@ -935,32 +1187,40 @@ jsonld:
   name: Azure Databricks Context
   property_count: 0
   slug: azure-databricks-context
+- class_count: 22
+  name: Microsoft Azure Databricks Context
+  property_count: 148
+  slug: microsoft-azure-databricks-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at <workspace-hostname> requiring OAuth.
+  name: Azure Databricks managed MCP servers
+  slug: azure-databricks-managed-mcp-servers
 modified: '2026-05-19'
 name: Azure Databricks
 nav: Providers
 network: true
-overview: 'Azure Databricks publishes 38 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Jobs API, Workspace API, and 35 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Engineering, and Machine Learning.
+overview: 'Azure Databricks publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including Access Connector API, DELETE API, Operations API, and 40 more. Tagged areas include Analytics, Apache Spark, Big Data, Data Engineering, and Machine Learning.
 
 
-  The Azure Databricks catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
+  The Azure Databricks catalog on APIs.io includes 2 JSON-LD contexts and 4 Spectral governance rulesets.
 
 
-  Azure Databricks'' developer surface includes authentication, getting-started guide, pricing, CLI, API reference, release notes, changelog, and 53 more developer resources.'
+  Azure Databricks'' developer surface includes CLI, authentication, documentation, getting-started guide, pricing, API reference, release notes, and 91 more developer resources.'
 plans:
 - name: Azure Databricks Plans Pricing
   plan_count: 3
   slug: azure-databricks-plans-pricing
-- name: Microsoft Azure Databricks Plans Pricing
+- name: Azure Databricks Plans Pricing
   plan_count: 6
   slug: microsoft-azure-databricks-plans-pricing
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 23
   name: Azure Databricks Rate Limits
   slug: azure-databricks-rate-limits
-- limit_count: 5
-  name: Microsoft Azure Databricks Rate Limits
+- limit_count: 100
+  name: Azure Databricks Rate Limits
   slug: microsoft-azure-databricks-rate-limits
 rules:
 - authorship: unmarked
@@ -986,6 +1246,18 @@ rules:
     warn: 4
   slug: microsoft-azure-databricks-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Azure Databricks API Rules
+  rule_count: 58
+  severity_counts:
+    error: 50
+    hint: 0
+    info: 1
+    warn: 7
+  slug: microsoft-azure-databricks-rules
+- authorship: generated
   effective_rule_count: 55
   extends:
   - spectral:oas
@@ -1002,65 +1274,105 @@ scopes:
   scope_count: 1
   slug: azure-databricks-scopes
   summary_line: 1 scope · authorizationCode
-- name: Microsoft Azure Databricks Scopes
+- name: Azure Databricks Scopes
   scope_count: 1
   slug: microsoft-azure-databricks-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 63.6
+  band: exemplar
+  composite: 74.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: base
+      contribution: 3.58
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 64.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.38
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.4
+    artifact_dirs: 42
+    catalog_earned: 75.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.6
+    catalog_gap: 40.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
-    contract_governance: 27.3
-    contract_quality: 62.2
-    developer_ergonomics: 72.6
-    discoverability: 71.4
-    operational_transparency: 55.3
+    access_clarity: 72.3
+    contract_governance: 31.8
+    contract_quality: 59.9
+    developer_ergonomics: 82.1
+    discoverability: 80.0
+    operational_transparency: 50.0
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 63.6
+  previous_composite: 74.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 3
+      total: 23
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 41.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 11.1
+    score: 33.3
 screenshot: https://apis.io/screenshots/microsoft-azure-databricks/microsoft-azure-databricks-2026-06-20T185410.png
 security:
 - kind: authentication
   name: Azure Databricks Authentication
   slug: azure-databricks-authentication
   summary_line: http/oauth2 · 2 schemes
+- kind: authentication
+  name: Azure Databricks Authentication
+  slug: microsoft-azure-databricks-authentication
+  summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
   name: Azure Databricks Domain Security
   slug: azure-databricks-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: domain-security
+  name: Azure Databricks Domain Security
+  slug: microsoft-azure-databricks-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Azure Databricks Vulnerability Disclosure
   slug: azure-databricks-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: vulnerability-disclosure
+  name: Azure Databricks Vulnerability Disclosure
+  slug: microsoft-azure-databricks-vulnerability-disclosure
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Azure Databricks Trust Center
+  slug: microsoft-azure-databricks-trust-center
+  summary_line: GDPR
 slug: microsoft-azure-databricks
 tags:
 - Analytics

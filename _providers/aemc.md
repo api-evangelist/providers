@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aemc Agentic Access
+  name: Australian Energy Market Commission Agentic Access
   operation_count: 9
   slug: aemc-agentic-access
   summary_line: 9 operations
@@ -207,31 +211,41 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aemc-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/aemc/terms/aemc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aemc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aemc/privacy/aemc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aemc-privacy-policy.yml
 created: '2026-07-27'
 description: The Australian Energy Market Commission (AEMC) is the independent statutory rule maker for Australia's energy markets, established in 2005 and based in Sydney. It makes and amends the National Electricity Rules, National Gas Rules and National Energy Retail Rules, conducts market reviews, and advises the Energy and Climate Change Ministerial Council. It sits upstream of every other body in the Australian energy value chain — it writes the obligations that AEMO operates, that the AER enforces, and that retailers and networks must meet — but it operates no market systems and holds no consumer data itself. AEMC publishes no developer portal, no documented API, no OpenAPI and no open data product, and the corporate Drupal site at www.aemc.gov.au returns 404 for /api, /openapi.json, /swagger.json, /api-docs, /jsonapi and /graphql. It does, however, run one real machine-readable surface that it does not advertise — the Energy Rules application at energy-rules.aemc.gov.au is backed
   by an undocumented, entirely anonymous JSON API at /api/v1 that serves the full versioned text of all three rule books — 304 versions of the National Electricity Rules, 115 of the National Gas Rules and 65 of the National Energy Retail Rules — with a table of contents, per-clause content, full-text search, a complete defined-terms glossary and links to every published PDF and DOCX. That API is captured here as a derived OpenAPI built from AEMC's own production JavaScript bundle plus live probes. The other finding that matters is regulatory rather than technical — on 18 December 2025 the AEMC made a final rule giving all consumers and their AEMO-accredited representatives a right to real-time data from smart meters, with AEMO required to publish the technical procedures by 30 November 2026 and the meter obligation commencing 30 November 2028 — a mandate designated but not live, and separate from the Consumer Data Right, which is administered by Treasury, the ACCC and the Data Standards
   Body, with retailers as primary and AEMO as secondary data holder. AEMC is not a CDR data holder.
 examples:
 - key_count: 1
-  name: Aemc Energy Rules Getglossarymenu
+  name: Australian Energy Market Commission Energy Rules Getglossarymenu
   slug: aemc-energy-rules-getGlossaryMenu
 - key_count: 3
-  name: Aemc Energy Rules Getglossaryterm
+  name: Australian Energy Market Commission Energy Rules Getglossaryterm
   slug: aemc-energy-rules-getGlossaryTerm
 - key_count: 2
-  name: Aemc Energy Rules Getrulecontent
+  name: Australian Energy Market Commission Energy Rules Getrulecontent
   slug: aemc-energy-rules-getRuleContent
 - key_count: 3
-  name: Aemc Energy Rules Getruletableofcontents
+  name: Australian Energy Market Commission Energy Rules Getruletableofcontents
   slug: aemc-energy-rules-getRuleTableOfContents
 - key_count: 1
-  name: Aemc Energy Rules Listglossarytermsbyletter A
+  name: Australian Energy Market Commission Energy Rules Listglossarytermsbyletter A
   slug: aemc-energy-rules-listGlossaryTermsByLetter-a
 - key_count: 3
-  name: Aemc Energy Rules Listruleversions Ner
+  name: Australian Energy Market Commission Energy Rules Listruleversions Ner
   slug: aemc-energy-rules-listRuleVersions-ner
 - key_count: 2
-  name: Aemc Energy Rules Searchruleversion
+  name: Australian Energy Market Commission Energy Rules Searchruleversion
   slug: aemc-energy-rules-searchRuleVersion
 image: https://www.aemc.gov.au/sites/default/files/AEMC_RGB_Favicon_swirl_STRONG_512x512px.png
 layout: provider
@@ -239,17 +253,17 @@ modified: '2026-09-16'
 name: Australian Energy Market Commission
 nav: Providers
 network: true
-overview: 'Australian Energy Market Commission publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Glossary API, Rule Content API, Rule Versions API, and 2 more. Tagged areas include Energy, Australia, Energy Markets, Electricity, and Gas.
+overview: 'Australian Energy Market Commission publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Glossary API, Rule Content API, Rule Versions API, and 2 more. Tagged areas include Energy, Australia, Energy Markets, Electricity, and Gas.
 
 
   The Australian Energy Market Commission catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Australian Energy Market Commission''s developer surface includes support, documentation, engineering blog, authentication, code examples, changelog, and 22 more developer resources.'
-random_paper: 22
+  Australian Energy Market Commission''s developer surface includes support, documentation, engineering blog, authentication, code examples, changelog, and 24 more developer resources.'
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: Aemc Rate Limits
+  name: Australian Energy Market Commission Rate Limits
   slug: aemc-rate-limits
 rules:
 - authorship: generated
@@ -266,9 +280,20 @@ rules:
   slug: aemc-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 13.2
+      score: 22.1
+      weight: 0.15
+    base: 28.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.33
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -276,12 +301,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 15.7
+    contract_quality: 18.2
     developer_ergonomics: 39.9
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -289,7 +314,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 29.8
+  previous_composite: 30.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,9 +330,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -315,11 +340,11 @@ score:
     reason: read_only
 security:
 - kind: authentication
-  name: Aemc Authentication
+  name: Australian Energy Market Commission Authentication
   slug: aemc-authentication
   summary_line: none · 0 schemes
 - kind: domain-security
-  name: Aemc Domain Security
+  name: Australian Energy Market Commission Domain Security
   slug: aemc-domain-security
   summary_line: TLSv1.2 · DMARC
 skill_count: 3

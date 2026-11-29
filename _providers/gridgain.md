@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 16
-  name: Gridgain Agentic Access
+  name: GridGain Agentic Access
   operation_count: 119
   slug: gridgain-agentic-access
   summary_line: 119 operations · 60 acting · 16 human-in-the-loop
@@ -328,7 +332,7 @@ description: GridGain is a unified real-time data platform that provides in-memo
 finops:
 - has_sources: false
   method: generated
-  name: Gridgain Finops
+  name: GridGain Finops
   primary_unit: request
   service_category: API
   slug: gridgain-finops
@@ -339,7 +343,7 @@ modified: '2026-05-19'
 name: GridGain
 nav: Providers
 network: true
-overview: 'GridGain publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Cdc Management API, Cluster Configuration API, and 23 more. Tagged areas include Caching, Data Grid, Distributed Database, In-Memory Computing, and Real-Time.
+overview: 'GridGain publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Authentication API, Cdc Management API, Cluster Configuration API, and 23 more. Tagged areas include Caching, Data Grid, Distributed Database, In-Memory Computing, and Real-Time.
 
 
   The GridGain catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -347,13 +351,13 @@ overview: 'GridGain publishes 26 API contracts indexed on the [APIs.io](https://
 
   GridGain''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 9 more developer resources.'
 plans:
-- name: Gridgain Plans Pricing
+- name: GridGain Plans Pricing
   plan_count: 3
   slug: gridgain-plans-pricing
-random_paper: 21
+random_paper: 5
 rate_limits:
 - limit_count: 5
-  name: Gridgain Rate Limits
+  name: GridGain Rate Limits
   slug: gridgain-rate-limits
 rules:
 - authorship: unmarked
@@ -369,7 +373,24 @@ rules:
   slug: gridgain-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.24
+      facet: regulatory
+      mean: 13.2
+      score: 4.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.49
   coverage:
     artifact_dirs: 17
     catalog_earned: 45.9
@@ -379,13 +400,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 7.6
-    contract_quality: 48.4
+    contract_quality: 52.7
     developer_ergonomics: 40.5
-    discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 28.6
+    discoverability: 64.3
+    operational_transparency: 11.9
+  previous_composite: 29.5
   provenance:
     agentic_access: derived
     contracts:
@@ -398,9 +419,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -408,11 +429,11 @@ score:
 screenshot: https://apis.io/screenshots/gridgain/gridgain-2026-06-20T182404.png
 security:
 - kind: authentication
-  name: Gridgain Authentication
+  name: GridGain Authentication
   slug: gridgain-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Gridgain Domain Security
+  name: GridGain Domain Security
   slug: gridgain-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: gridgain

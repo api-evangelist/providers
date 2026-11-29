@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.9
-  scored_at: '2026-11-06'
+  score: 1.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Apero's fully-featured REST API connecting healthcare and finance workflows for medical practices, with webhooks and CSV import. Developer documentation is gated behind an Apero account login.
@@ -94,6 +98,21 @@ common:
   title: ''
   type: Website
   url: https://aperohealth.com/
+- group: commercial
+  href: https://artifacts.apis.io/apero/terms/apero-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apero-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apero/privacy/apero-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apero-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apero/eligibility/apero-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apero-eligibility.yml
 created: '2026-07-17'
 description: Apero Health is a San Francisco-based, Y Combinator-backed healthcare technology company that provides an integrated practice-management and revenue-cycle-management (RCM) platform for medical practices. Its cloud software unifies scheduling, clinical visit notes, insurance eligibility verification and claims billing, patient billing and payments, e-prescriptions, and financial reporting, and claims to reduce billing time by up to 80% while helping practices scale operations. Apero exposes a fully-featured REST API, webhooks, and CSV import that connect healthcare and finance workflows, and integrates with payers (Aetna, Cigna, UnitedHealthcare, Blue Cross Blue Shield) and platforms including Stripe, QuickBooks Online, Google, and Snowflake.
 image: https://cdn.prod.website-files.com/642de057e0489a5a784c3b68/642de057e0489a03594c3d2b_Frame%2039.svg
@@ -105,13 +124,24 @@ network: true
 overview: 'Apero is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Saas, Healthcare, Health Tech, and Revenue Cycle Management.
 
 
-  Apero''s developer surface includes documentation, signup flow, support, and 9 more developer resources.'
-random_paper: 7
+  Apero''s developer surface includes documentation, signup flow, support, and 12 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 15.3
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.61
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -119,12 +149,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 66.1
-    operational_transparency: 3.9
+    operational_transparency: 3.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -132,15 +162,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.3
+  previous_composite: 14.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

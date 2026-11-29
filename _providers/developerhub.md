@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.5
-  scored_at: '2026-11-06'
+  score: 61.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 11
   human_in_the_loop: 1
-  name: Developerhub Agentic Access
-  operation_count: 20
+  name: DeveloperHub Agentic Access
+  operation_count: 25
   slug: developerhub-agentic-access
-  summary_line: 20 operations · 9 acting · 1 human-in-the-loop
+  summary_line: 25 operations · 11 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: DeveloperHub provides a hosted platform for creating developer documentation including API references auto-generated from OpenAPI specs, user guides with a WYSIWYG editor, versioned documentation, ful
@@ -56,21 +60,62 @@ apis:
   baseurl_source: declared
   description: Lists the documentation sections inside a version of a DeveloperHub project — 1 operation.
   name: DeveloperHub Documentation API
+  phrasing_intents:
+  - id: list_documentation
+    intent: List documentation sections in a version
+    question: What documentation sections are in a version?
+  phrasing_ops: 1
   slug: developerhub-documentation-api
 - baseURL: https://api.developerhub.io/api/v1
   baseurl_source: declared
   description: Project-level operations — export, search, whole-project dump, audit log and users. Export and audit are enterprise-plan only — 5 operations.
   name: DeveloperHub Project API
+  phrasing_intents:
+  - id: export_project
+    intent: Export a project as ZIP
+    question: How do I download my documentation as a ZIP of Markdoc or Markdown files?
+  - id: search
+    intent: Search project content
+    question: How do I search through my documentation from my own website?
+  - id: all_project
+    intent: List all project resources
+    question: What pages, documentation and versions does my project have?
+  - id: get_audit_log
+    intent: Get the project audit log
+    question: Who changed what in my project and when?
+  - id: get_users
+    intent: List project users and roles
+    question: Which users have access to my project and what roles do they hold?
+  phrasing_ops: 5
   slug: developerhub-project-api
 - baseURL: https://api.developerhub.io/api/v1
   baseurl_source: declared
   description: Grants, lists and revokes access for invited readers of a private documentation project, keyed on email address — 3 operations.
   name: DeveloperHub Reader Access API
+  phrasing_intents:
+  - id: get_reader_access
+    intent: List invited readers
+    question: Who has been invited to read my project?
+  - id: create_reader_access
+    intent: Invite a reader
+    question: How do I invite a colleague to read my project?
+  - id: revoke_reader_access
+    intent: Revoke a reader's access
+    question: How do I remove someone's reader access?
+  phrasing_ops: 3
   slug: developerhub-reader-access-api
 - baseURL: https://api.developerhub.io/api/v1
   baseurl_source: declared
   description: Creates and lists changelog posts from Markdoc content, with cursor pagination and named API-key permissions (changelog.edit, changelog.read) — 2 operations.
   name: DeveloperHub Changelog API
+  phrasing_intents:
+  - id: create_changelog_post
+    intent: Write a changelog post
+    question: How do I write a changelog post from Markdoc content?
+  - id: list_changelog_posts
+    intent: List a changelog's posts
+    question: What's the latest changelog post for my product?
+  phrasing_ops: 2
   slug: developerhub-changelog-api
 - description: Two first-party remote MCP servers over Streamable HTTP. The reader server runs at the /mcp route of every customer docs site and exposes one read-only search tool anonymously; the editor server at ai
   name: DeveloperHub MCP Servers
@@ -79,16 +124,64 @@ apis:
   baseurl_source: declared
   description: Operations for creating, reading, updating, publishing, and deleting pages.
   name: DeveloperHub Page API
+  phrasing_intents:
+  - id: get_page
+    intent: Get a page by slug
+    question: How do I read a documentation page when I only know its slug?
+  - id: read_page
+    intent: Read a page by ID
+    question: Can I read a page's draft content using its page ID?
+  - id: update_page
+    intent: Update a page's title, slug or draft
+    question: How do I change the title or slug of an existing page?
+  - id: delete_page
+    intent: Delete a page
+    question: How do I delete a page so it's removed from the navigation?
+  - id: create_page
+    intent: Create a page in a documentation
+    question: How do I add a new page to a documentation with draft content?
+  - id: publish_page
+    intent: Publish a page's draft
+    question: How do I publish a page so its draft content goes live?
+  phrasing_ops: 6
   slug: developerhub-page-api
 - baseURL: https://api.developerhub.io/api/v1
   baseurl_source: declared
   description: Operations for adding, reading, and publishing API reference specifications.
   name: DeveloperHub Reference API
+  phrasing_intents:
+  - id: add_reference
+    intent: Add or update an API reference
+    question: How do I add a new API reference to a version?
+  - id: read_reference_definition
+    intent: Download an API reference
+    question: How do I download the raw OpenAPI spec of an API reference?
+  - id: publish_reference
+    intent: Publish an API reference draft
+    question: How do I publish the draft of an API reference?
+  phrasing_ops: 3
   slug: developerhub-reference-api
 - baseURL: https://api.developerhub.io/api/v1
   baseurl_source: declared
   description: Operations for listing, updating, cloning, and reporting on project versions.
   name: DeveloperHub Version API
+  phrasing_intents:
+  - id: list_versions
+    intent: List all project versions
+    question: Which versions of our documentation project exist?
+  - id: update_version
+    intent: Publish or unpublish a version
+    question: How do I publish a version so readers can see it?
+  - id: clone_version
+    intent: Clone a version
+    question: How do I copy an existing version to a new one?
+  - id: get_version_report
+    intent: Report every page in a version
+    question: Who created each page in a version, and when?
+  - id: get_version_broken_links
+    intent: Report broken links in a version
+    question: What broken or risky links are in a version?
+  phrasing_ops: 5
   slug: developerhub-version-api
 artifact_total: 32
 collections:
@@ -322,12 +415,37 @@ common:
   title: ''
   type: TermsOfService
   url: https://developerhub.io/terms
+- group: commercial
+  href: https://artifacts.apis.io/developerhub/terms/developerhub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/developerhub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/developerhub/privacy/developerhub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/developerhub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/developerhub/eligibility/developerhub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/developerhub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/developerhub/ai-preferences/developerhub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/developerhub-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/developerhub/data-license/developerhub-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/developerhub-data-license.yml
 created: '2026-03-25'
 description: 'DeveloperHub is a hosted developer documentation platform that enables teams to create beautiful API references, user guides, and knowledge bases. It features auto-generated API documentation from OpenAPI specifications, built-in versioning, full-text search, custom domains, and a WYSIWYG editor. DeveloperHub provides a complete developer portal solution with support for multiple documentation projects, custom branding, and SEO optimization. The platform is itself programmable: a published OpenAPI 3.2 contract covers 25 operations for pages, versions, documentation sections, API references, reader access, project export and changelog posts, and two first-party remote MCP servers expose the same surface to agents — a read-only reader server on every customer''s docs site and an OAuth-protected editor server.'
 finops:
 - has_sources: true
   method: derived
-  name: Developerhub Finops
+  name: DeveloperHub Finops
   primary_unit: project
   service_category: ''
   slug: developerhub-finops
@@ -342,24 +460,24 @@ modified: '2026-09-06'
 name: DeveloperHub
 nav: Providers
 network: true
-overview: 'DeveloperHub publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documentation API, Project API, Reader Access API, and 6 more. Tagged areas include API Reference, Developer Portal, Documentation, Knowledge Base, and OpenAPI.
+overview: 'DeveloperHub publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Documentation API, Project API, Reader Access API, and 6 more. Tagged areas include API Reference, Developer Portal, Documentation, Knowledge Base, and OpenAPI.
 
 
   The DeveloperHub catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DeveloperHub''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, pricing, and 38 more developer resources.'
+  DeveloperHub''s developer surface includes authentication, changelog, sandbox, documentation, API reference, getting-started guide, pricing, and 43 more developer resources.'
 plans:
-- name: Developerhub Plans Pricing
+- name: DeveloperHub Plans Pricing
   plan_count: 7
   slug: developerhub-plans-pricing
-- name: Developerhub Price Estimates
+- name: DeveloperHub Price Estimates
   plan_count: 0
   slug: developerhub-price-estimates
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 25
-  name: Developerhub Rate Limits
+  name: DeveloperHub Rate Limits
   slug: developerhub-rate-limits
 rules:
 - authorship: generated
@@ -375,29 +493,46 @@ rules:
     warn: 6
   slug: developerhub-rules
 scopes:
-- name: Developerhub Scopes
+- name: DeveloperHub Scopes
   scope_count: 1
   slug: developerhub-scopes
   summary_line: 1 scope
 score:
   band: exemplar
-  composite: 67.5
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 64.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.51
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 72.3
     contract_governance: 31.8
-    contract_quality: 51.0
+    contract_quality: 61.8
     developer_ergonomics: 70.7
     discoverability: 75.0
-    operational_transparency: 73.7
-  previous_composite: 59.2
+    operational_transparency: 69.0
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,24 +549,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1
 screenshot: https://apis.io/screenshots/developerhub/developerhub-2026-06-20T175947.png
 security:
 - kind: authentication
-  name: Developerhub Authentication
+  name: DeveloperHub Authentication
   slug: developerhub-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Developerhub Domain Security
+  name: DeveloperHub Domain Security
   slug: developerhub-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Developerhub Vulnerability Disclosure
+  name: DeveloperHub Vulnerability Disclosure
   slug: developerhub-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 5

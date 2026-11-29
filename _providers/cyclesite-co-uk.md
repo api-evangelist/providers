@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.4
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Cyclesite Co Uk Agentic Access
+  name: Cyclesite Agentic Access
   operation_count: 16
   slug: cyclesite-co-uk-agentic-access
   summary_line: 16 operations · 2 acting
@@ -190,14 +194,14 @@ modified: '2026-11-04'
 name: Cyclesite
 nav: Providers
 network: true
-overview: 'Cyclesite publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including MCP API, and 1 more. Tagged areas include Bike Marketplace, Used Bikes, United Kingdom, Marketplace, and Community.
+overview: 'Cyclesite publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including MCP API, and 1 more. Tagged areas include Bike Marketplace, Used Bikes, United Kingdom, Marketplace, and Community.
 
 
   The Cyclesite catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Cyclesite''s developer surface includes support, engineering blog, API reference, documentation, pricing, and 23 more developer resources.'
-random_paper: 1
+random_paper: 7
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -213,21 +217,39 @@ rules:
   slug: cyclesite-co-uk-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 43.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.25
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 44.7
+    contract_quality: 50.7
     developer_ergonomics: 33.3
-    discoverability: 67.9
-    operational_transparency: 15.8
+    discoverability: 85.7
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -236,6 +258,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
+  previous_composite: 43.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -251,19 +274,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Cyclesite Co Uk Domain Security
+  name: Cyclesite Domain Security
   slug: cyclesite-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Cyclesite Co Uk Vulnerability Disclosure
+  name: Cyclesite Vulnerability Disclosure
   slug: cyclesite-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cyclesite-co-uk

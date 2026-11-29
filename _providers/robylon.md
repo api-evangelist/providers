@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.6
-  scored_at: '2026-11-06'
+  score: 8.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Lets external systems interact with Robylon and trigger workflows, including voice and outbound automation. Operations are not enumerated here: no OpenAPI or other machine-readable contract is served,'
@@ -90,10 +94,21 @@ overview: 'Robylon AI is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Robylon AI''s developer surface includes engineering blog, documentation, API reference, getting-started guide, and 4 more developer resources.'
-random_paper: 5
+random_paper: 19
 score:
   band: emerging
   composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    base: 13.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.25
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -118,8 +133,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

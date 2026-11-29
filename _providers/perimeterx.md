@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 9.3
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: REST API surface behind HUMAN's Applications Protection products (Account Defender, Bot Defender, Credential Intelligence, Code Defender / PCI DSS). Manage custom rules, custom lists, account informat
@@ -164,6 +168,11 @@ common:
   title: ''
   type: Security
   url: https://www.humansecurity.com/.well-known/security.txt
+- group: other
+  href: https://artifacts.apis.io/perimeterx/compliance/perimeterx-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/perimeterx-compliance.yml
 created: '2026-07-17'
 description: PerimeterX was a bot mitigation and application security company that in 2022 merged with White Ops to form HUMAN Security; the PerimeterX products (Bot Defender, Account Defender, Credential Intelligence, Code Defender) now ship under HUMAN's Applications Protection line, consolidated into the Sightline Cyberfraud Defense platform plus the newer AgenticTrust offering for monitoring and mitigating AI agents. HUMAN also runs an Advertising Protection line (MediaGuard, FraudSensor, Page Intelligence, Ad Click Defense, Malvertising Defense) for ad-fraud and invalid-traffic detection. Developers integrate via lightweight server-side and edge "Enforcer" SDKs, mobile SDKs, and REST APIs authenticated with Bearer server tokens, and can drive the platform from AI agents through HUMAN's official Model Context Protocol (MCP) server.
 image: https://raw.githubusercontent.com/HumanSecurity/human-mcp-server/main/.images/logo.png
@@ -179,13 +188,24 @@ network: true
 overview: 'PerimeterX (HUMAN Security) is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Bot Mitigation, Application Security, and Fraud Prevention.
 
 
-  PerimeterX (HUMAN Security)''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, and 19 more developer resources.'
-random_paper: 13
+  PerimeterX (HUMAN Security)''s developer surface includes documentation, API reference, getting-started guide, authentication, signup flow, support, and 20 more developer resources.'
+random_paper: 1
 score:
   band: thin
-  composite: 29.8
+  composite: 29.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 28.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.86
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -193,13 +213,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
     discoverability: 68.3
-    operational_transparency: 23.7
-  previous_composite: 29.8
+    operational_transparency: 23.8
+  previous_composite: 29.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -209,8 +229,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -219,19 +239,19 @@ score:
 screenshot: https://apis.io/screenshots/perimeterx/perimeterx-2026-09-02T151053.png
 security:
 - kind: authentication
-  name: Perimeterx Authentication
+  name: PerimeterX (HUMAN Security) Authentication
   slug: perimeterx-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Perimeterx Domain Security
+  name: PerimeterX (HUMAN Security) Domain Security
   slug: perimeterx-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Perimeterx Vulnerability Disclosure
+  name: PerimeterX (HUMAN Security) Vulnerability Disclosure
   slug: perimeterx-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Perimeterx Trust Center
+  name: PerimeterX (HUMAN Security) Trust Center
   slug: perimeterx-trust-center
   summary_line: trust center published
 slug: perimeterx

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.6
-  scored_at: '2026-11-06'
+  score: 7.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Life Biosciences website at www.lifebiosciences.com: the route index of the site''s content management system, catalogued as one site surface rather than '
@@ -174,6 +178,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/life-biosciences-wordpress-content-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/life-biosciences/terms/life-biosciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/life-biosciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/life-biosciences/privacy/life-biosciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/life-biosciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/life-biosciences/eligibility/life-biosciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/life-biosciences-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/life-biosciences/data-license/life-biosciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/life-biosciences-data-license.yml
 created: '2026-08-04'
 description: Life Biosciences is a Boston-based, clinical-stage biotechnology company developing therapeutics that target the biology of aging. Its platform — which the company calls epigenetic restoration, a partial epigenetic reprogramming (PER) approach using the OCT4, SOX2 and KLF4 transcription factors — is designed to return older and damaged cells to a younger, healthier functional state. Its lead program, ER-100, is in a Phase 1 first-in-human study in optic neuropathies (open-angle glaucoma and non-arteritic anterior ischemic optic neuropathy) following FDA clearance of the IND in January 2026, with a preclinical program in metabolic dysfunction-associated steatohepatitis (MASH) behind it. The company is privately held, has raised an $80M Series D, and trades on secondary markets. Life Biosciences publishes no developer program, API documentation or SDKs; the only machine-readable surface reachable on its corporate site is the read-only WordPress REST content API, which serves its
   press releases, pages, media and taxonomies as JSON.
@@ -183,28 +207,39 @@ modified: '2026-08-04'
 name: Life Biosciences
 nav: Providers
 network: true
-overview: 'Life Biosciences publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Life Sciences, Pharmaceuticals, and Clinical Trials.
+overview: 'Life Biosciences publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API. Tagged areas include Company, Biotechnology, Life Sciences, Pharmaceuticals, and Clinical Trials.
 
 
-  Life Biosciences'' developer surface includes engineering blog, authentication, code examples, and 26 more developer resources.'
-random_paper: 12
+  Life Biosciences'' developer surface includes engineering blog, authentication, code examples, and 30 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 18.3
+  composite: 20.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 12.1
+      score: 20.3
+      weight: 0.15
+    base: 19.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.69
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 20.8
-    discoverability: 58.0
+    contract_quality: 7.8
+    developer_ergonomics: 25.6
+    discoverability: 58.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -213,7 +248,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.2
+  previous_composite: 20.7
   provenance:
     conformance: derived
     mcp: derived
@@ -223,9 +258,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://tools.flipperforce.com/api/v1
@@ -250,6 +254,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/fund-that-flip-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/fund-that-flip/privacy/fund-that-flip-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fund-that-flip-privacy-policy.yml
 created: '2026-08-16'
 description: Fund That Flip is a Cleveland- and New York-based real estate fintech founded in 2014 that lends to residential redevelopers and offers passive income opportunities to accredited investors, having originated more than $2.6B in short-term hard money, fix-and-flip, new construction and DSCR loans. In 2022 it acquired FlipperForce, a web-based project management, deal analysis, rehab estimating and job-costing platform for house flippers and builders, and in September 2023 the combined lending and software business rebranded as Upright (upright.us). The company's developer surface is the FlipperForce Public API — an OpenAPI 3.1 documented REST API at tools.flipperforce.com/api/v1 covering projects, expenses, income, receipts, photo logs, project updates, companies, expense accounts and the workspace activity log.
 finops:
@@ -266,13 +275,13 @@ modified: '2026-08-16'
 name: Fund That Flip
 nav: Providers
 network: true
-overview: 'Fund That Flip publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Log API, Attachment Upload API, Company API, and 12 more. Tagged areas include Company, Real Estate, Lending, Construction, and Project Management.
+overview: 'Fund That Flip publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Activity Log API, Attachment Upload API, Company API, and 12 more. Tagged areas include Company, Real Estate, Lending, Construction, and Project Management.
 
 
   The Fund That Flip catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Fund That Flip''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  Fund That Flip''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
 plans:
 - name: Fund That Flip Plans Pricing
   plan_count: 6
@@ -280,7 +289,7 @@ plans:
 - name: Fund That Flip Price Estimates
   plan_count: 0
   slug: fund-that-flip-price-estimates
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Fund That Flip Rate Limits
@@ -300,9 +309,26 @@ rules:
   slug: fund-that-flip-rules
 score:
   band: developing
-  composite: 53.7
+  composite: 52.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.06
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -310,12 +336,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 49.8
+    contract_quality: 56.1
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -323,7 +349,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 53.7
+  previous_composite: 52.1
   provenance:
     conformance: derived
     contracts:
@@ -338,9 +364,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

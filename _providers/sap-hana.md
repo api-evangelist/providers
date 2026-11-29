@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Sap Hana Agentic Access
+  name: SAP HANA Agentic Access
   operation_count: 14
   slug: sap-hana-agentic-access
   summary_line: 14 operations · 6 acting
@@ -250,110 +254,120 @@ common:
   title: ''
   type: SpectralRules
   url: rules/sap-hana-spectral-rules.yml
+- group: other
+  href: https://artifacts.apis.io/sap-hana/privacy/sap-hana-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sap-hana-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sap-hana/eligibility/sap-hana-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sap-hana-eligibility.yml
 created: '2024-01-01'
 description: APIs for SAP HANA, an in-memory, column-oriented, relational database management system developed and marketed by SAP SE.
 examples:
 - key_count: 12
-  name: Sap Hana Cloud Rest Alert Event Example
+  name: SAP HANA Cloud Rest Alert Event Example
   slug: sap-hana-cloud-rest-alert-event-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Alert Event List Example
+  name: SAP HANA Cloud Rest Alert Event List Example
   slug: sap-hana-cloud-rest-alert-event-list-example
 - key_count: 10
-  name: Sap Hana Cloud Rest Alert Rule Example
+  name: SAP HANA Cloud Rest Alert Rule Example
   slug: sap-hana-cloud-rest-alert-rule-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Alert Rule List Example
+  name: SAP HANA Cloud Rest Alert Rule List Example
   slug: sap-hana-cloud-rest-alert-rule-list-example
 - key_count: 2
-  name: Sap Hana Cloud Rest Create Instance Mapping Request Example
+  name: SAP HANA Cloud Rest Create Instance Mapping Request Example
   slug: sap-hana-cloud-rest-create-instance-mapping-request-example
 - key_count: 3
-  name: Sap Hana Cloud Rest Create Service Instance Request Example
+  name: SAP HANA Cloud Rest Create Service Instance Request Example
   slug: sap-hana-cloud-rest-create-service-instance-request-example
 - key_count: 3
-  name: Sap Hana Cloud Rest Error Example
+  name: SAP HANA Cloud Rest Error Example
   slug: sap-hana-cloud-rest-error-example
 - key_count: 5
-  name: Sap Hana Cloud Rest Instance Mapping Example
+  name: SAP HANA Cloud Rest Instance Mapping Example
   slug: sap-hana-cloud-rest-instance-mapping-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Instance Mapping List Example
+  name: SAP HANA Cloud Rest Instance Mapping List Example
   slug: sap-hana-cloud-rest-instance-mapping-list-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Instance Parameters Example
+  name: SAP HANA Cloud Rest Instance Parameters Example
   slug: sap-hana-cloud-rest-instance-parameters-example
 - key_count: 10
-  name: Sap Hana Cloud Rest Inventory Instance Example
+  name: SAP HANA Cloud Rest Inventory Instance Example
   slug: sap-hana-cloud-rest-inventory-instance-example
 - key_count: 2
-  name: Sap Hana Cloud Rest Inventory Instance List Example
+  name: SAP HANA Cloud Rest Inventory Instance List Example
   slug: sap-hana-cloud-rest-inventory-instance-list-example
 - key_count: 5
-  name: Sap Hana Cloud Rest Last Operation Example
+  name: SAP HANA Cloud Rest Last Operation Example
   slug: sap-hana-cloud-rest-last-operation-example
 - key_count: 5
-  name: Sap Hana Cloud Rest Metering Value Example
+  name: SAP HANA Cloud Rest Metering Value Example
   slug: sap-hana-cloud-rest-metering-value-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Metering Value List Example
+  name: SAP HANA Cloud Rest Metering Value List Example
   slug: sap-hana-cloud-rest-metering-value-list-example
 - key_count: 5
-  name: Sap Hana Cloud Rest Metric Data Point Example
+  name: SAP HANA Cloud Rest Metric Data Point Example
   slug: sap-hana-cloud-rest-metric-data-point-example
 - key_count: 3
-  name: Sap Hana Cloud Rest Metric Series Example
+  name: SAP HANA Cloud Rest Metric Series Example
   slug: sap-hana-cloud-rest-metric-series-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Metric Value List Example
+  name: SAP HANA Cloud Rest Metric Value List Example
   slug: sap-hana-cloud-rest-metric-value-list-example
 - key_count: 10
-  name: Sap Hana Cloud Rest Service Instance Example
+  name: SAP HANA Cloud Rest Service Instance Example
   slug: sap-hana-cloud-rest-service-instance-example
 - key_count: 3
-  name: Sap Hana Cloud Rest Service Instance List Example
+  name: SAP HANA Cloud Rest Service Instance List Example
   slug: sap-hana-cloud-rest-service-instance-list-example
 - key_count: 1
-  name: Sap Hana Cloud Rest Update Alert Rules Request Example
+  name: SAP HANA Cloud Rest Update Alert Rules Request Example
   slug: sap-hana-cloud-rest-update-alert-rules-request-example
 - key_count: 3
-  name: Sap Hana Cloud Rest Update Service Instance Request Example
+  name: SAP HANA Cloud Rest Update Service Instance Request Example
   slug: sap-hana-cloud-rest-update-service-instance-request-example
 - key_count: 6
-  name: Sap Hana Createinstancemapping Example
+  name: SAP HANA Createinstancemapping Example
   slug: sap-hana-createinstancemapping-example
 - key_count: 6
-  name: Sap Hana Createserviceinstance Example
+  name: SAP HANA Createserviceinstance Example
   slug: sap-hana-createserviceinstance-example
 - key_count: 6
-  name: Sap Hana Getmeteringvalues Example
+  name: SAP HANA Getmeteringvalues Example
   slug: sap-hana-getmeteringvalues-example
 - key_count: 6
-  name: Sap Hana Getmetricvalues Example
+  name: SAP HANA Getmetricvalues Example
   slug: sap-hana-getmetricvalues-example
 - key_count: 6
-  name: Sap Hana Getserviceinstance Example
+  name: SAP HANA Getserviceinstance Example
   slug: sap-hana-getserviceinstance-example
 - key_count: 6
-  name: Sap Hana Listalertevents Example
+  name: SAP HANA Listalertevents Example
   slug: sap-hana-listalertevents-example
 - key_count: 6
-  name: Sap Hana Listalertrules Example
+  name: SAP HANA Listalertrules Example
   slug: sap-hana-listalertrules-example
 - key_count: 6
-  name: Sap Hana Listinstancemappings Example
+  name: SAP HANA Listinstancemappings Example
   slug: sap-hana-listinstancemappings-example
 - key_count: 6
-  name: Sap Hana Listinventoryinstances Example
+  name: SAP HANA Listinventoryinstances Example
   slug: sap-hana-listinventoryinstances-example
 - key_count: 6
-  name: Sap Hana Listserviceinstances Example
+  name: SAP HANA Listserviceinstances Example
   slug: sap-hana-listserviceinstances-example
 - key_count: 6
-  name: Sap Hana Updatealertrules Example
+  name: SAP HANA Updatealertrules Example
   slug: sap-hana-updatealertrules-example
 - key_count: 6
-  name: Sap Hana Updateserviceinstance Example
+  name: SAP HANA Updateserviceinstance Example
   slug: sap-hana-updateserviceinstance-example
 features:
 - description: Process massive datasets in real-time using columnar in-memory storage for analytics and transactions.
@@ -371,7 +385,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Sap Hana Finops
+  name: SAP HANA Finops
   primary_unit: ''
   service_category: ''
   slug: sap-hana-finops
@@ -523,73 +537,73 @@ json_schemas:
   property_count: 4
   slug: sap-hana-updateserviceinstancerequest
 json_structures:
-- name: Sap Hana Cloud Rest Alert Event List Structure
+- name: SAP HANA Cloud Rest Alert Event List Structure
   property_count: 1
   slug: sap-hana-cloud-rest-alert-event-list-structure
-- name: Sap Hana Cloud Rest Alert Event Structure
+- name: SAP HANA Cloud Rest Alert Event Structure
   property_count: 12
   slug: sap-hana-cloud-rest-alert-event-structure
-- name: Sap Hana Cloud Rest Alert Rule List Structure
+- name: SAP HANA Cloud Rest Alert Rule List Structure
   property_count: 1
   slug: sap-hana-cloud-rest-alert-rule-list-structure
-- name: Sap Hana Cloud Rest Alert Rule Structure
+- name: SAP HANA Cloud Rest Alert Rule Structure
   property_count: 10
   slug: sap-hana-cloud-rest-alert-rule-structure
-- name: Sap Hana Cloud Rest Create Instance Mapping Request Structure
+- name: SAP HANA Cloud Rest Create Instance Mapping Request Structure
   property_count: 2
   slug: sap-hana-cloud-rest-create-instance-mapping-request-structure
-- name: Sap Hana Cloud Rest Create Service Instance Request Structure
+- name: SAP HANA Cloud Rest Create Service Instance Request Structure
   property_count: 3
   slug: sap-hana-cloud-rest-create-service-instance-request-structure
-- name: Sap Hana Cloud Rest Error Structure
+- name: SAP HANA Cloud Rest Error Structure
   property_count: 3
   slug: sap-hana-cloud-rest-error-structure
-- name: Sap Hana Cloud Rest Instance Mapping List Structure
+- name: SAP HANA Cloud Rest Instance Mapping List Structure
   property_count: 1
   slug: sap-hana-cloud-rest-instance-mapping-list-structure
-- name: Sap Hana Cloud Rest Instance Mapping Structure
+- name: SAP HANA Cloud Rest Instance Mapping Structure
   property_count: 5
   slug: sap-hana-cloud-rest-instance-mapping-structure
-- name: Sap Hana Cloud Rest Instance Parameters Structure
+- name: SAP HANA Cloud Rest Instance Parameters Structure
   property_count: 1
   slug: sap-hana-cloud-rest-instance-parameters-structure
-- name: Sap Hana Cloud Rest Inventory Instance List Structure
+- name: SAP HANA Cloud Rest Inventory Instance List Structure
   property_count: 2
   slug: sap-hana-cloud-rest-inventory-instance-list-structure
-- name: Sap Hana Cloud Rest Inventory Instance Structure
+- name: SAP HANA Cloud Rest Inventory Instance Structure
   property_count: 10
   slug: sap-hana-cloud-rest-inventory-instance-structure
-- name: Sap Hana Cloud Rest Last Operation Structure
+- name: SAP HANA Cloud Rest Last Operation Structure
   property_count: 5
   slug: sap-hana-cloud-rest-last-operation-structure
-- name: Sap Hana Cloud Rest Metering Value List Structure
+- name: SAP HANA Cloud Rest Metering Value List Structure
   property_count: 1
   slug: sap-hana-cloud-rest-metering-value-list-structure
-- name: Sap Hana Cloud Rest Metering Value Structure
+- name: SAP HANA Cloud Rest Metering Value Structure
   property_count: 5
   slug: sap-hana-cloud-rest-metering-value-structure
-- name: Sap Hana Cloud Rest Metric Data Point Structure
+- name: SAP HANA Cloud Rest Metric Data Point Structure
   property_count: 5
   slug: sap-hana-cloud-rest-metric-data-point-structure
-- name: Sap Hana Cloud Rest Metric Series Structure
+- name: SAP HANA Cloud Rest Metric Series Structure
   property_count: 3
   slug: sap-hana-cloud-rest-metric-series-structure
-- name: Sap Hana Cloud Rest Metric Value List Structure
+- name: SAP HANA Cloud Rest Metric Value List Structure
   property_count: 1
   slug: sap-hana-cloud-rest-metric-value-list-structure
-- name: Sap Hana Cloud Rest Service Instance List Structure
+- name: SAP HANA Cloud Rest Service Instance List Structure
   property_count: 3
   slug: sap-hana-cloud-rest-service-instance-list-structure
-- name: Sap Hana Cloud Rest Service Instance Structure
+- name: SAP HANA Cloud Rest Service Instance Structure
   property_count: 10
   slug: sap-hana-cloud-rest-service-instance-structure
-- name: Sap Hana Cloud Rest Update Alert Rules Request Structure
+- name: SAP HANA Cloud Rest Update Alert Rules Request Structure
   property_count: 1
   slug: sap-hana-cloud-rest-update-alert-rules-request-structure
-- name: Sap Hana Cloud Rest Update Service Instance Request Structure
+- name: SAP HANA Cloud Rest Update Service Instance Request Structure
   property_count: 3
   slug: sap-hana-cloud-rest-update-service-instance-request-structure
-- name: Sap Hana Structure
+- name: SAP HANA Structure
   property_count: 0
   slug: sap-hana-structure
 jsonld:
@@ -606,21 +620,21 @@ modified: '2026-09-16'
 name: SAP HANA
 nav: Providers
 network: true
-overview: 'SAP HANA publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Instance Mappings API, Instances API, and 14 more. Tagged areas include Analytics, Cloud, Database, Enterprise, and In-Memory.
+overview: 'SAP HANA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Alerts API, Instance Mappings API, Instances API, and 14 more. Tagged areas include Analytics, Cloud, Database, Enterprise, and In-Memory.
 
 
   The SAP HANA catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  SAP HANA''s developer surface includes authentication, support, pricing, getting-started guide, and 19 more developer resources.'
+  SAP HANA''s developer surface includes authentication, support, pricing, getting-started guide, and 21 more developer resources.'
 plans:
-- name: Sap Hana Plans Pricing
+- name: SAP HANA Plans Pricing
   plan_count: 0
   slug: sap-hana-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Sap Hana Rate Limits
+  name: SAP HANA Rate Limits
   slug: sap-hana-rate-limits
 rules:
 - authorship: generated
@@ -647,15 +661,32 @@ rules:
     warn: 11
   slug: sap-hana-spectral-rules
 scopes:
-- name: Sap Hana Scopes
+- name: SAP HANA Scopes
   scope_count: 0
   slug: sap-hana-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 45.2
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.12
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 27
     catalog_earned: 55.5
     catalog_earned_first_party: 0.0
     catalog_gap: 59.5
@@ -663,13 +694,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 69.8
+    contract_quality: 78.1
     developer_ergonomics: 27.4
-    discoverability: 64.3
-    operational_transparency: 36.8
-  previous_composite: 45.2
+    discoverability: 57.1
+    operational_transparency: 33.3
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     contracts:
@@ -683,8 +714,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -692,15 +723,15 @@ score:
 screenshot: https://apis.io/screenshots/sap-hana/sap-hana-2026-06-20T193427.png
 security:
 - kind: authentication
-  name: Sap Hana Authentication
+  name: SAP HANA Authentication
   slug: sap-hana-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Sap Hana Domain Security
+  name: SAP HANA Domain Security
   slug: sap-hana-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Sap Hana Vulnerability Disclosure
+  name: SAP HANA Vulnerability Disclosure
   slug: sap-hana-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: sap-hana

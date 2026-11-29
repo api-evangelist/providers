@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.9
-  scored_at: '2026-11-06'
+  score: 56.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 92
   human_in_the_loop: 7
-  name: Aura Historia Com Agentic Access
+  name: Aura Historia Agentic Access
   operation_count: 153
   slug: aura-historia-com-agentic-access
   summary_line: 153 operations · 92 acting · 7 human-in-the-loop
@@ -137,7 +141,7 @@ apis:
   description: Watchlist membership, notification preferences, and watchlist-specific product state for authenticated users.
   name: Aura Historia Watchlist API
   slug: aura-historia-com-watchlist-api
-artifact_total: 37
+artifact_total: 90
 common:
 - group: agent
   href: https://artifacts.apis.io/aura-historia-com/agentic-access/aura-historia-com-agentic-access.yml
@@ -247,16 +251,92 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aura-historia
+- group: commercial
+  href: https://artifacts.apis.io/aura-historia-com/terms/aura-historia-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aura-historia-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aura-historia-com/privacy/aura-historia-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aura-historia-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aura-historia-com/eligibility/aura-historia-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aura-historia-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aura-historia-com/ai-preferences/aura-historia-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aura-historia-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aura-historia-com/data-license/aura-historia-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aura-historia-com-data-license.yml
 created: '2026-10-29'
 description: Aura Historia is a global platform for antiques, art, and distinctive objects. It indexes dealers, auction houses, and specialist sellers worldwide, providing a single searchable view for collectors, decorators, and trade professionals. The service aggregates scattered inventory, offers watchlists, alerts, and multilingual search, and connects users directly to original listings, ensuring clarity and accessibility across markets.
 image: https://aura-historia.com/logo-banner.png
 json_schemas:
+- name: AdminAccessTokenCollectionData
+  property_count: 3
+  slug: aura-historia-com-admin-access-token-collection-data
+- name: AdminOverviewData
+  property_count: 7
+  slug: aura-historia-com-admin-overview-data
+- name: AdminPartnershipApplicationCollectionData
+  property_count: 4
+  slug: aura-historia-com-admin-partnership-application-collection-data
+- name: AdminPartnershipApplicationData
+  property_count: 6
+  slug: aura-historia-com-admin-partnership-application-data
+- name: AdminPartnershipCollectionData
+  property_count: 3
+  slug: aura-historia-com-admin-partnership-collection-data
+- name: AdminPartnershipDetailsData
+  property_count: 8
+  slug: aura-historia-com-admin-partnership-details-data
 - name: AsyncProductListingBatchReport
   property_count: 3
   slug: aura-historia-com-async-product-listing-batch-report
+- name: AuctionAdminData
+  property_count: 12
+  slug: aura-historia-com-auction-admin-data
+- name: BillingSessionUrlData
+  property_count: 1
+  slug: aura-historia-com-billing-session-url-data
+- name: BrowsingDestinationView
+  property_count: 2
+  slug: aura-historia-com-browsing-destination-view
+- name: ConfirmNewsletterSubscriptionData
+  property_count: 1
+  slug: aura-historia-com-confirm-newsletter-subscription-data
+- name: CorrectPartyLocationData
+  property_count: 7
+  slug: aura-historia-com-correct-party-location-data
+- name: CreateAuctionData
+  property_count: 8
+  slug: aura-historia-com-create-auction-data
+- name: CreatePartyLocationData
+  property_count: 6
+  slug: aura-historia-com-create-party-location-data
 - name: CreateProductListingData
   property_count: 10
   slug: aura-historia-com-create-product-listing-data
+- name: CreateUserAddress
+  property_count: 2
+  slug: aura-historia-com-create-user-address
+- name: DecidePartnershipApplicationData
+  property_count: 1
+  slug: aura-historia-com-decide-partnership-application-data
+- name: LanguageData
+  property_count: 0
+  slug: aura-historia-com-language-data
+- name: NotificationCollectionData
+  property_count: 3
+  slug: aura-historia-com-notification-collection-data
 - name: OAuthClientConsentMetadataData
   property_count: 8
   slug: aura-historia-com-oauth-client-consent-metadata-data
@@ -266,21 +346,129 @@ json_schemas:
 - name: OAuthTokenResponseData
   property_count: 5
   slug: aura-historia-com-oauth-token-response-data
+- name: OwnAccessTokenData
+  property_count: 6
+  slug: aura-historia-com-own-access-token-data
+- name: OwnPartnershipApplicationData
+  property_count: 3
+  slug: aura-historia-com-own-partnership-application-data
+- name: OwnUserAccountData
+  property_count: 12
+  slug: aura-historia-com-own-user-account-data
+- name: PartyCollectionData
+  property_count: 4
+  slug: aura-historia-com-party-collection-data
+- name: PartyData
+  property_count: 6
+  slug: aura-historia-com-party-data
+- name: PartyLocationData
+  property_count: 10
+  slug: aura-historia-com-party-location-data
+- name: PartyLocationDiscoveryCursorData
+  property_count: 2
+  slug: aura-historia-com-party-location-discovery-cursor-data
+- name: PatchAccessTokenData
+  property_count: 4
+  slug: aura-historia-com-patch-access-token-data
+- name: PatchAdminUserData
+  property_count: 8
+  slug: aura-historia-com-patch-admin-user-data
+- name: PatchUserAccountData
+  property_count: 6
+  slug: aura-historia-com-patch-user-account-data
+- name: PatchUserSearchFilterData
+  property_count: 5
+  slug: aura-historia-com-patch-user-search-filter-data
+- name: PersonalizedProductListingCollectionDetailsData
+  property_count: 2
+  slug: aura-historia-com-personalized-product-listing-collection-details-data
+- name: PersonalizedProductListingDetailsData
+  property_count: 2
+  slug: aura-historia-com-personalized-product-listing-details-data
+- name: PostBillingCheckoutData
+  property_count: 2
+  slug: aura-historia-com-post-billing-checkout-data
+- name: PostWatchlistData
+  property_count: 2
+  slug: aura-historia-com-post-watchlist-data
+- name: PublicAuctionCatalogueData
+  property_count: 3
+  slug: aura-historia-com-public-auction-catalogue-data
+- name: PublicAuctionData
+  property_count: 10
+  slug: aura-historia-com-public-auction-data
+- name: PublicAuctionDirectoryData
+  property_count: 3
+  slug: aura-historia-com-public-auction-directory-data
+- name: PublicOverviewData
+  property_count: 6
+  slug: aura-historia-com-public-overview-data
+- name: PublicPartyLocationData
+  property_count: 10
+  slug: aura-historia-com-public-party-location-data
+- name: PutNewsletterSubscriptionData
+  property_count: 5
+  slug: aura-historia-com-put-newsletter-subscription-data
 - name: ReplaceShippingProfileData
   property_count: 4
   slug: aura-historia-com-replace-shipping-profile-data
+- name: SearchFilterMatchProductCollectionData
+  property_count: 4
+  slug: aura-historia-com-search-filter-match-product-collection-data
+- name: SearchFilterProductMatchData
+  property_count: 9
+  slug: aura-historia-com-search-filter-product-match-data
+- name: SetBrowsingDestination
+  property_count: 2
+  slug: aura-historia-com-set-browsing-destination
 - name: ShippingDefaultData
   property_count: 4
   slug: aura-historia-com-shipping-default-data
 - name: ShippingProfileData
   property_count: 6
   slug: aura-historia-com-shipping-profile-data
+- name: SubmitPartnershipApplicationData
+  property_count: 1
+  slug: aura-historia-com-submit-partnership-application-data
+- name: UpdateAuctionData
+  property_count: 7
+  slug: aura-historia-com-update-auction-data
+- name: UpdateNotificationSeenData
+  property_count: 1
+  slug: aura-historia-com-update-notification-seen-data
+- name: UpdateNotificationsSeenData
+  property_count: 2
+  slug: aura-historia-com-update-notifications-seen-data
+- name: UpdatePartyData
+  property_count: 3
+  slug: aura-historia-com-update-party-data
 - name: UpdateProductListingData
   property_count: 10
   slug: aura-historia-com-update-product-listing-data
+- name: UpdateUserAddress
+  property_count: 3
+  slug: aura-historia-com-update-user-address
 - name: UpsertProductListingData
   property_count: 10
   slug: aura-historia-com-upsert-product-listing-data
+- name: UserAddressPage
+  property_count: 2
+  slug: aura-historia-com-user-address-page
+- name: UserAddress
+  property_count: 7
+  slug: aura-historia-com-user-address
+- name: UserSearchFilterCollectionData
+  property_count: 4
+  slug: aura-historia-com-user-search-filter-collection-data
+- name: UserSearchFilterData
+  property_count: 8
+  slug: aura-historia-com-user-search-filter-data
+- name: WatchlistEntryData
+  property_count: 6
+  slug: aura-historia-com-watchlist-entry-data
+- name: WatchlistProductPatch
+  property_count: 2
+  slug: aura-historia-com-watchlist-product-patch
 - name: WoocommerceProductWebhookUpsertData
   property_count: 11
   slug: aura-historia-com-woocommerce-product-webhook-upsert-data
@@ -298,14 +486,14 @@ modified: '2026-10-29'
 name: Aura Historia
 nav: Providers
 network: true
-overview: 'Aura Historia publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration API, Auctions API, Billing API, and 15 more. Tagged areas include Company, Antiques, Marketplace, Search, and Software-as-a-Service.
+overview: 'Aura Historia publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Administration API, Auctions API, Billing API, and 15 more. Tagged areas include Company, Antiques, Marketplace, Search, and Software-as-a-Service.
 
 
   The Aura Historia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Aura Historia''s developer surface includes authentication, API reference, pricing, signup flow, and 19 more developer resources.'
-random_paper: 21
+  Aura Historia''s developer surface includes authentication, API reference, pricing, signup flow, and 24 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -320,35 +508,52 @@ rules:
     warn: 7
   slug: aura-historia-com-rules
 scopes:
-- name: Aura Historia Com Scopes
+- name: Aura Historia Scopes
   scope_count: 0
   slug: aura-historia-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 49.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 45.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.8
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 69.5
-    developer_ergonomics: 21.9
+    contract_quality: 76.4
+    developer_ergonomics: 25.5
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.7
+  previous_composite: 49.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -364,21 +569,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/aura-historia-com/aura-historia-com-2026-11-03T121325.png
 security:
 - kind: authentication
-  name: Aura Historia Com Authentication
+  name: Aura Historia Authentication
   slug: aura-historia-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Aura Historia Com Domain Security
+  name: Aura Historia Domain Security
   slug: aura-historia-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

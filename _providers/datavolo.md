@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,6 +104,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/datavolo-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/datavolo/terms/datavolo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/datavolo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/datavolo/privacy/datavolo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datavolo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datavolo/eligibility/datavolo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/datavolo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/datavolo/ai-preferences/datavolo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/datavolo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/datavolo/data-license/datavolo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/datavolo-data-license.yml
 created: '2026-07-17'
 description: Datavolo is a dataflow infrastructure company building multimodal data pipelines for generative AI and unstructured data, powered by Apache NiFi. Founded by the original creators of Apache NiFi, Datavolo delivers fast, horizontally scalable pipelines that can be instantly reconfigured, with built-in data lineage, for AI/ML and data engineering teams working with documents, images, audio, and other unstructured sources. Datavolo was acquired by Snowflake in November 2024 and its technology continues under the Snowflake data platform. The company operates a hosted cloud service (cloud.datavolo.ai / app.datavolo.ai), a documentation site, a developer DevCenter of tutorials, and open-source tooling for the Apache NiFi ecosystem published under the datavolo-io GitHub organization.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/datavolo.png
@@ -111,13 +140,24 @@ network: true
 overview: 'Datavolo is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Pipeline, Dataflows, Apache NiFi, and Unstructured Data.
 
 
-  Datavolo''s developer surface includes documentation, engineering blog, pricing, and 11 more developer resources.'
-random_paper: 18
+  Datavolo''s developer surface includes documentation, engineering blog, pricing, and 16 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 19.2
+  composite: 21.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.05
+      facet: regulatory
+      mean: 17.9
+      score: 18.2
+      weight: 0.15
+    base: 21.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.94
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,21 +165,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 19.2
+    operational_transparency: 14.3
+  previous_composite: 21.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

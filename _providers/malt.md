@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -274,7 +278,7 @@ modified: '2026-09-16'
 name: Malt
 nav: Providers
 network: true
-overview: 'Malt publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Fee Invoices API, Invoices API, Payments API, and 1 more. Tagged areas include Company, Marketplace, Freelance Marketplace, Freelance Management System, and Talent Marketplace.
+overview: 'Malt publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Fee Invoices API, Invoices API, Payments API, and 1 more. Tagged areas include Company, Marketplace, Freelance Marketplace, Freelance Management System, and Talent Marketplace.
 
 
   The Malt catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -285,7 +289,7 @@ plans:
 - name: Malt Plans Pricing
   plan_count: 3
   slug: malt-plans-pricing
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Malt Rate Limits
@@ -305,9 +309,26 @@ rules:
   slug: malt-rules
 score:
   band: strong
-  composite: 56.9
+  composite: 55.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 52.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.37
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 32
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -315,12 +336,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 61.7
     contract_governance: 18.2
-    contract_quality: 55.8
+    contract_quality: 61.0
     developer_ergonomics: 58.9
-    discoverability: 67.0
-    operational_transparency: 28.9
+    discoverability: 67.9
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +350,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 56.9
+  previous_composite: 55.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -346,8 +367,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

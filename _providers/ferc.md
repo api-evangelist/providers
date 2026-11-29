@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
-  human_in_the_loop: 1
-  name: Ferc Agentic Access
+  human_in_the_loop: 0
+  name: FERC Agentic Access
   operation_count: 18
   slug: ferc-agentic-access
-  summary_line: 18 operations · 2 acting · 1 human-in-the-loop
+  summary_line: 18 operations · 2 acting
 api_count: 2
 apis:
 - baseURL: https://api.data.ferc.gov/v1
@@ -81,11 +85,13 @@ apis:
   slug: ferc-public-filings-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
+  conformant_ops: 2
   description: Form lists and submission constraints.
   name: FERC Reference API
   slug: ferc-reference-api
 - baseURL: https://api.data.ferc.gov/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: XBRL taxonomy versions, packages and sample forms for the FERC eForms.
   name: FERC Taxonomy API
   slug: ferc-taxonomy-api
@@ -316,6 +322,21 @@ common:
   title: ''
   type: Documentation
   url: https://www.ferc.gov/power-sales-and-markets/electric-quarterly-reports-eqr
+- group: commercial
+  href: https://artifacts.apis.io/ferc/terms/ferc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ferc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ferc/privacy/ferc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ferc-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ferc/data-license/ferc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ferc-data-license.yml
 created: '2026-07-27'
 description: The Federal Energy Regulatory Commission (FERC) is the independent United States federal agency that regulates the interstate transmission of electricity, natural gas, and oil, licenses hydropower projects, and oversees the wholesale power markets run by the seven ISOs and RTOs. FERC sits on the wholesale side of the US energy value chain — it does not regulate retail utility service, retail rates, or the customer relationship, which remain with the fifty state public utility commissions. That jurisdictional line defines FERC's API posture exactly. FERC operates a real, self-serve open data API at api.data.ferc.gov, documented at data.ferc.gov with a published OpenAPI 3.0 description, a free 40-character API key issued from a sign-up form, a 1,000-request-per-hour rate limit, and X-Api-Key header or api_key query authentication on the api.data.gov API Umbrella stack — genuinely open market and regulatory data covering the Market-Based Rate Database, FERC Form No. 552 natural
   gas transactions, FERC Form 556 qualifying facility certifications, Company Registration, Annual Charges, Information Collections Management, and the NEPA infrastructure schedule. FERC also runs a credentialed OAuth2 XBRL submission API at ecollection.ferc.gov for the mandated eForms filings (Form Nos. 1, 2, 3-Q, 6, 60, 552, 714). What FERC does NOT do is any part of consumer energy data — there is no Green Button, no ESPI, no consumer data right, and no individual customer usage or billing API anywhere in FERC's surface, because retail customer data is outside its statutory reach. FERC is therefore an open-market-data, zero-consumer-data regulator, and it publishes a better documented API than most of the utilities it indirectly touches.
@@ -346,17 +367,17 @@ modified: '2026-09-16'
 name: FERC
 nav: Providers
 network: true
-overview: 'FERC publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Data API, Data Assets API, Details API, and 5 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Natural Gas.
+overview: 'FERC publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Data API, Data Assets API, Details API, and 5 more. Tagged areas include Energy, United States, Energy Markets, Electricity, and Natural Gas.
 
 
   The FERC catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FERC''s developer surface includes authentication, code examples, changelog, sandbox, developer console, developer portal, documentation, and 40 more developer resources.'
-random_paper: 8
+  FERC''s developer surface includes authentication, code examples, changelog, sandbox, developer console, developer portal, documentation, and 43 more developer resources.'
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Ferc Rate Limits
+  name: FERC Rate Limits
   slug: ferc-rate-limits
 rules:
 - authorship: generated
@@ -373,22 +394,39 @@ rules:
   slug: ferc-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 52.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.44
+      facet: regulatory
+      mean: 13.2
+      score: 36.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.17
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 37
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 47.3
+    contract_quality: 51.5
     developer_ergonomics: 64.9
-    discoverability: 67.0
-    operational_transparency: 55.3
+    discoverability: 67.9
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -396,7 +434,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.4
+  previous_composite: 52.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -413,8 +451,8 @@ score:
     regime: Energy & Utilities
     regime_id: energy_utilities
     score: 36.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -422,15 +460,15 @@ score:
 screenshot: https://apis.io/screenshots/ferc/ferc-2026-08-07T165243.png
 security:
 - kind: authentication
-  name: Ferc Authentication
+  name: FERC Authentication
   slug: ferc-authentication
   summary_line: apiKey/oauth2/http · 4 schemes
 - kind: domain-security
-  name: Ferc Domain Security
+  name: FERC Domain Security
   slug: ferc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ferc Vulnerability Disclosure
+  name: FERC Vulnerability Disclosure
   slug: ferc-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 2

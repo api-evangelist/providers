@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.8
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 0
-  name: University Of Calgary Agentic Access
+  name: University of Calgary Agentic Access
   operation_count: 73
   slug: university-of-calgary-agentic-access
   summary_line: 73 operations · 28 acting
@@ -58,11 +62,13 @@ apis:
   slug: university-of-calgary-auroral-transport-model-atm-api
 - baseURL: https://api.phys.ucalgary.ca
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints supporting data distribution
   name: University of Calgary Data Distribution API
   slug: university-of-calgary-data-distribution-api
 - baseURL: https://api.phys.ucalgary.ca
   baseurl_source: declared
+  conformant_ops: 3
   description: The HAPI 3.3 interface of the UCalgary Space Remote Sensing API — /hapi, /about, /capabilities, /catalog, /info and /data — serving ground-based instrument time series (NORSTAR riometers and related a
   name: University of Calgary SRS HAPI (Heliophysics API) Server
   slug: university-of-calgary-hapi-api
@@ -73,6 +79,7 @@ apis:
   slug: university-of-calgary-operations-sitl-api
 - baseURL: https://api.phys.ucalgary.ca
   baseurl_source: declared
+  conformant_ops: 2
   description: Endpoints providing real-time data streams
   name: University of Calgary Real-Time Data API
   slug: university-of-calgary-real-time-data-api
@@ -93,6 +100,7 @@ apis:
   slug: university-of-calgary-authenticate-api
 - baseURL: https://api.aurorax.space
   baseurl_source: declared
+  conformant_ops: 2
   description: Retrieve information about data in the database
   name: University of Calgary AuroraX Availability API
   slug: university-of-calgary-availability-api
@@ -108,6 +116,7 @@ apis:
   slug: university-of-calgary-data-products-search-api
 - baseURL: https://api.aurorax.space
   baseurl_source: declared
+  conformant_ops: 1
   description: Interact with data sources
   name: University of Calgary AuroraX Data Sources API
   slug: university-of-calgary-data-sources-api
@@ -319,21 +328,21 @@ description: 'The University of Calgary is a public research university in Calga
   documentation. Everything else is a tenancy: PRISM, the institutional repository, is a DSpace tenant on the consortial Scholaris service; the research-data collection is a Dataverse collection on Borealis; the academic calendar is on Coursedog; the identity federation is a Microsoft Entra ID tenant. There is no course-catalog, transit, dining or campus-life API, and www.ucalgary.ca serves a soft 404 on every unknown path, so link presence there is never evidence.'
 examples:
 - key_count: 11
-  name: University Of Calgary Datasets Example
+  name: University of Calgary Datasets Example
   slug: university-of-calgary-datasets-example
 - key_count: 6
-  name: University Of Calgary Hapi About Example
+  name: University of Calgary Hapi About Example
   slug: university-of-calgary-hapi-about-example
 - key_count: 4
-  name: University Of Calgary Hapi Capabilities Example
+  name: University of Calgary Hapi Capabilities Example
   slug: university-of-calgary-hapi-capabilities-example
 - key_count: 3
-  name: University Of Calgary Hapi Catalog Example
+  name: University of Calgary Hapi Catalog Example
   slug: university-of-calgary-hapi-catalog-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Calgary Finops
+  name: University of Calgary Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-calgary-finops
@@ -350,10 +359,10 @@ json_schemas:
   property_count: 4
   slug: university-of-calgary-observatory
 json_structures:
-- name: University Of Calgary Data Source Structure
+- name: University of Calgary Data Source Structure
   property_count: 6
   slug: university-of-calgary-data-source-structure
-- name: University Of Calgary Dataset Structure
+- name: University of Calgary Dataset Structure
   property_count: 10
   slug: university-of-calgary-dataset-structure
 jsonld:
@@ -366,7 +375,7 @@ modified: '2026-08-30'
 name: University of Calgary
 nav: Providers
 network: true
-overview: 'University of Calgary publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auroral Transport Model (ATM) API, Data Distribution API, SRS HAPI (Heliophysics API) Server, and 17 more. Tagged areas include Education, Higher Education, University, Public Research University, and Canada.
+overview: 'University of Calgary publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Auroral Transport Model (ATM) API, Data Distribution API, SRS HAPI (Heliophysics API) Server, and 17 more. Tagged areas include Education, Higher Education, University, Public Research University, and Canada.
 
 
   The University of Calgary catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -374,13 +383,13 @@ overview: 'University of Calgary publishes 20 API contracts indexed on the [APIs
 
   University of Calgary''s developer surface includes documentation, API reference, GitHub presence, engineering blog, support, authentication, and 23 more developer resources.'
 plans:
-- name: University Of Calgary Plans Pricing
+- name: University of Calgary Plans Pricing
   plan_count: 2
   slug: university-of-calgary-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: University Of Calgary Rate Limits
+  name: University of Calgary Rate Limits
   slug: university-of-calgary-rate-limits
 rules:
 - authorship: generated
@@ -407,7 +416,24 @@ rules:
   slug: university-of-calgary-rules
 score:
   band: thin
-  composite: 35.2
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.28
   coverage:
     artifact_dirs: 21
     catalog_earned: 56.8
@@ -417,12 +443,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 28.0
-    contract_quality: 54.3
+    contract_quality: 59.0
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -430,7 +456,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 35.2
+  previous_composite: 36.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -445,8 +471,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -454,15 +480,15 @@ score:
 screenshot: https://apis.io/screenshots/university-of-calgary/university-of-calgary-2026-06-20T200144.png
 security:
 - kind: authentication
-  name: University Of Calgary Authentication
+  name: University of Calgary Authentication
   slug: university-of-calgary-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: University Of Calgary Domain Security
+  name: University of Calgary Domain Security
   slug: university-of-calgary-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: University Of Calgary Vulnerability Disclosure
+  name: University of Calgary Vulnerability Disclosure
   slug: university-of-calgary-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: university-of-calgary

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/nolla-health-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/nolla-health/terms/nolla-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nolla-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nolla-health/privacy/nolla-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nolla-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nolla-health/eligibility/nolla-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nolla-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nolla-health/ai-preferences/nolla-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nolla-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nolla-health/data-license/nolla-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nolla-health-data-license.yml
 created: '2026-07-17'
 description: 'Nolla Health is a Norway-born, AI-powered telehealth and dermatology company that entered the U.S. market with a $4.5M seed round led by General Catalyst and set up its headquarters in New York City. After treating more than 50,000 patients in Europe and becoming one of Norway''s top-five medical apps, Nolla launched an AI-guided skin and acne care platform across 40+ U.S. states. The service pairs proprietary AI symptom assessment with clinician-in-the-loop oversight: patients complete a guided chat, a licensed U.S. medical provider reviews and approves every diagnosis and prescription, and topical medications are shipped directly to the patient. Nolla operates as a consumer-facing product (per-consultation and a monthly subscription) rather than an API provider, and publicly states HIPAA and GDPR compliance.'
 image: https://www.nollahealth.com/og-image.jpg
@@ -93,13 +122,24 @@ network: true
 overview: 'Nolla Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Telehealth, and Dermatology.
 
 
-  Nolla Health''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 9
+  Nolla Health''s developer surface includes engineering blog, support, and 13 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 16.3
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.16
+      facet: regulatory
+      mean: 12.1
+      score: 13.2
+      weight: 0.15
+    base: 18.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.37
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,13 +147,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 16.3
+  previous_composite: 18.4
   provenance:
     conformance: first-party
   regulatory:
@@ -127,9 +167,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

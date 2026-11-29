@@ -1,12 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Partner-provisioned · No public self-serve API
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - security
+  - website
   trial: false
   try_now: false
 agent_readiness:
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,26 @@ common:
   title: ''
   type: Login
   url: https://app.butn.co/s/
+- group: commercial
+  href: https://artifacts.apis.io/butn/terms/butn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/butn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/butn/privacy/butn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/butn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/butn/eligibility/butn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/butn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/butn/data-license/butn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/butn-data-license.yml
 created: '2026-07-24'
 description: 'Butn is an Australian embedded-finance company that funds business cashflow at the point of transaction, plugging invoice finance, outsourced credit terms, and supplier "pay now, settle later" directly into the platforms its business customers already use. Its funding products — Butn X (invoice finance to draw cash early against receivables), Butn Terms (outsourced buyer credit where Butn carries the risk), and Butn Pay (paying suppliers upfront in exchange for extended repayment) — are designed to be embedded into partner marketplaces, accounting tools, and B2B platforms such as MYOB, Salesforce, and FoodByUs rather than sold as a standalone destination. Butn sits in the spend / accounts payable and accounts receivable financing layer of Australia''s payments market, where money movement rides the New Payments Platform and the banks opened by the Consumer Data Right. Its integration and embedding are delivered through private, partner-provisioned APIs: Butn markets "plug and
   play" embedding for partners but does not operate a public self-serve developer portal, publish downloadable OpenAPI/Swagger definitions, or expose openly documented API reference material as of this profile.'
@@ -89,13 +113,24 @@ network: true
 overview: 'Butn is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Australia, Embedded Finance, Invoice Finance, and Accounts Receivable.
 
 
-  Butn''s developer surface includes documentation, engineering blog, support, and 6 more developer resources.'
-random_paper: 9
+  Butn''s developer surface includes documentation, engineering blog, support, and 10 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 12.6
+  composite: 14.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 16.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.38
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
@@ -116,15 +151,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 12.6
+  previous_composite: 14.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

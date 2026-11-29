@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -66,6 +70,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://blacksheepfoods.com/policies/terms-of-service
+- group: commercial
+  href: https://artifacts.apis.io/black-sheep-foods/terms/black-sheep-foods-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/black-sheep-foods-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/black-sheep-foods/privacy/black-sheep-foods-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/black-sheep-foods-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/black-sheep-foods/eligibility/black-sheep-foods-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/black-sheep-foods-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/black-sheep-foods/data-license/black-sheep-foods-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/black-sheep-foods-data-license.yml
 created: '2026-07-17'
 description: Black Sheep Foods is a San Francisco food-technology company making plant-based meat that targets the flavors and textures of premium and heritage animal proteins — starting with its signature meat-free lamb, plus steak bites, built on a proprietary pea-protein DualTexture blend. Originally launched as a restaurant and retail brand (served at Bay Area restaurants and sold as vegan ground lamb), the company has increasingly positioned itself as a B2B ingredient supplier, licensing its DualTexture protein platform for hybrid and fully plant-based meat products. It is venture-backed (investors include Bessemer Venture Partners and AgFunder) and pitches a sustainability story of far lower land, water, and greenhouse-gas footprint than conventionally raised lamb. This is a consumer/ ingredient food-tech business with no first-party public developer API; its web presence runs on Shopify.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/black-sheep-foods.png
@@ -77,13 +101,24 @@ network: true
 overview: 'Black Sheep Foods is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Deep Tech, Food Technology, Plant-Based Meat, and Alternative Protein.
 
 
-  Black Sheep Foods'' developer surface includes engineering blog and 5 more developer resources.'
-random_paper: 15
+  Black Sheep Foods'' developer surface includes engineering blog and 9 more developer resources.'
+random_paper: 7
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 11.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 11.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.77
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -91,21 +126,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 11.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

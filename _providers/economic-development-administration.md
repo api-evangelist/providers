@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -119,6 +123,11 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/economic-development-administration-rate-limits.yml
+- group: other
+  href: https://artifacts.apis.io/economic-development-administration/privacy/economic-development-administration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/economic-development-administration-privacy-policy.yml
 coverage:
   checked: '2026-09-06'
   detail: EDA is a grant-making bureau with no developer program of any kind — its own Drupal sitemap lists 2,805 pages and not one /developers, /api, /docs or /data.json path, its published data are per-state PDFs at /impact/data and XLSX/XLSM files at /performance/tools, and the analytical tools it points at (StatsAmerica, the Regional Innovation Index, U.S. Cluster Mapping) are operated by Indiana University and Harvard Business School rather than by EDA; the only callable host EDA runs is the grantee-only Salesforce portal at sfgrants.eda.gov, whose data endpoints all return 401.
@@ -146,12 +155,12 @@ network: true
 overview: 'Economic Development Administration is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Economic Development, Federal Government, Grants, Public Sector, and Regional Development.
 
 
-  Economic Development Administration''s developer surface includes YouTube channel, engineering blog, support, authentication, and 13 more developer resources.'
+  Economic Development Administration''s developer surface includes YouTube channel, engineering blog, support, authentication, and 14 more developer resources.'
 plans:
 - name: Economic Development Administration Plans Pricing
   plan_count: 0
   slug: economic-development-administration-plans-pricing
-random_paper: 8
+random_paper: 18
 rate_limits:
 - limit_count: 0
   name: Economic Development Administration Rate Limits
@@ -163,9 +172,20 @@ scopes:
   summary_line: 36 scopes · authorization_code
 score:
   band: emerging
-  composite: 18.2
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    base: 15.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.33
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -173,7 +193,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -184,7 +204,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.2
+  previous_composite: 17.3
   provenance:
     conformance: first-party
   regulatory:
@@ -192,9 +212,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

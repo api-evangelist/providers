@@ -25,14 +25,17 @@ agent_readiness:
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.0
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for programmatic access to your Violet data. The Explore endpoint (POST /api/explore) accepts a rich query payload (keyword, filterModel, sort, grouping, pagination) and returns a paginated P
@@ -184,6 +188,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/violetlabs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/violetlabs/terms/violetlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/violetlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/violetlabs/privacy/violetlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/violetlabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/violetlabs/compliance/violetlabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/violetlabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/violetlabs/eligibility/violetlabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/violetlabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/violetlabs/ai-preferences/violetlabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/violetlabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/violetlabs/data-license/violetlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/violetlabs-data-license.yml
 created: '2026-07-17'
 description: Violet Labs is the connective tissue for hardware engineering data. Its cloud platform gives hardware, systems, and manufacturing teams a single workspace that harmonizes the software stack — PLM, ERP, CAD, PDM, MES, requirements, and procurement tools — through no-code integrations, data-sync workflows, parameters, native Python/Julia/MATLAB scripts, requirements management, reporting, and dashboards. Violet exposes a REST API (the Explore endpoint) authenticated with an x-api-key header, an OAuth 2.0 authorization server with dynamic client registration for its hosted Model Context Protocol (MCP) server, and an AI chat/agent surface. The platform is ITAR/EAR-aware, SOC 2 certified, and NIST/CMMC/FedRAMP-aligned, with on-premises and VioletGov deployment options for defense and regulated hardware programs.
 finops:
@@ -207,7 +241,7 @@ network: true
 overview: 'Violetlabs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hardware, Engineering, Manufacturing, and PLM.
 
 
-  Violetlabs'' developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, pricing, support, and 23 more developer resources.'
+  Violetlabs'' developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, pricing, support, and 29 more developer resources.'
 plans:
 - name: Violetlabs Plans Pricing
   plan_count: 17
@@ -215,7 +249,7 @@ plans:
 - name: Violetlabs Price Estimates
   plan_count: 0
   slug: violetlabs-price-estimates
-random_paper: 21
+random_paper: 11
 scopes:
 - name: Violetlabs Scopes
   scope_count: 1
@@ -223,9 +257,20 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 50.3
+  composite: 49.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 46.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.99
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -238,8 +283,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 50.3
+    operational_transparency: 28.6
+  previous_composite: 49.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -248,9 +293,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

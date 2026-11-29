@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -140,6 +144,31 @@ common:
   title: ''
   type: RegulatoryPosture
   url: regulatory/blue-owl-capital-regulatory-posture.yml
+- group: commercial
+  href: https://artifacts.apis.io/blue-owl-capital/terms/blue-owl-capital-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/blue-owl-capital-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/blue-owl-capital/privacy/blue-owl-capital-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/blue-owl-capital-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/blue-owl-capital/eligibility/blue-owl-capital-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/blue-owl-capital-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/blue-owl-capital/ai-preferences/blue-owl-capital-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/blue-owl-capital-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/blue-owl-capital/data-license/blue-owl-capital-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/blue-owl-capital-data-license.yml
 coverage:
   checked: '2026-09-19'
   detail: 'Blue Owl Capital is a NYSE-listed alternative asset manager whose product is fund management, not software: its 785-URL sitemap on www.blueowl.com has no developer, API or docs page, every /openapi.json, /api-docs, /developers and /.well-known/ discovery path returns a real Drupal 404, the api-shaped hostnames the earlier scaffold named (developer.blueowl.com, api.blueowl.com) do not resolve in DNS at all, docs.blueowl.com is a CloudFiles document-share redirect, no first-party package exists on npm or PyPI, and the only investor-facing software surfaces (the iCapital and DST Vision portals linked from /portals) are gated third-party platforms with no documented Blue Owl API.'
@@ -181,21 +210,32 @@ network: true
 overview: 'Blue Owl Capital is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Alternative Asset Management, Private Credit, Real Assets, GP Strategic Capital, and Direct Lending.
 
 
-  Blue Owl Capital''s developer surface includes engineering blog, support, and 21 more developer resources.'
+  Blue Owl Capital''s developer surface includes engineering blog, support, and 26 more developer resources.'
 plans:
 - name: Blue Owl Capital Plans Pricing
   plan_count: 1
   slug: blue-owl-capital-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 1
   name: Blue Owl Capital Rate Limits
   slug: blue-owl-capital-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 20.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.92
+      facet: regulatory
+      mean: 16.6
+      score: 10.5
+      weight: 0.15
+    base: 21.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.79
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 43.0
     catalog_earned_first_party: 16.0
     catalog_gap: 72.0
@@ -203,12 +243,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 57.1
-    operational_transparency: 21.1
+    discoverability: 58.9
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,15 +256,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.5
+  previous_composite: 20.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

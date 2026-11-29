@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,26 +43,69 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://tempmailgrab.com/api/v1
   baseurl_source: declared
   description: The Byod API from TempMailGrab API — 2 operation(s) for byod.
   name: TempMailGrab API Byod API
+  phrasing_intents:
+  - id: listCustomDomains
+    intent: List custom domains on my key
+    question: Which custom domains have I registered with this API key?
+  - id: createCustomDomain
+    intent: Register a custom domain for disposable inboxes
+    question: How do I get my own disposable email address on a custom domain?
+  - id: verifyCustomDomain
+    intent: Verify a custom domain's DNS
+    question: How do I prove ownership of a custom domain I registered?
+  phrasing_ops: 3
   slug: tempmailgrab-byod-api
 - baseURL: https://tempmailgrab.com/api/v1
   baseurl_source: declared
   description: The Inbox API from TempMailGrab API — 6 operation(s) for inbox.
   name: TempMailGrab API Inbox API
+  phrasing_intents:
+  - id: createInbox
+    intent: Create a disposable email inbox
+    question: How do I get a temporary email address for signups?
+  - id: deleteInbox
+    intent: Delete an inbox and its mail
+    question: How do I permanently remove a disposable inbox?
+  - id: listInboxMessages
+    intent: List messages in an inbox
+    question: What messages arrived in my disposable inbox?
+  - id: deleteInboxMessages
+    intent: Empty an inbox but keep its address
+    question: Can I clear all messages from an inbox without deleting it?
+  - id: getInboxMessage
+    intent: Fetch one message from an inbox
+    question: How do I read a specific message from my disposable inbox?
+  - id: createTestMessage
+    intent: Inject a synthetic message into an inbox
+    question: Can I test my inbox parsing with a fake message?
+  - id: createInboxWebhook
+    intent: Register a delivery webhook for an inbox
+    question: How do I get notified when messages arrive in my disposable inbox?
+  phrasing_ops: 7
   slug: tempmailgrab-inbox-api
 - baseURL: https://tempmailgrab.com/api/v1
   baseurl_source: declared
   description: The Messages API from TempMailGrab API — 2 operation(s) for messages.
   name: TempMailGrab API Messages API
+  phrasing_intents:
+  - id: listMessages
+    intent: List messages in an inbox
+    question: How do I read all the messages sent to a disposable inbox?
+  - id: getMessage
+    intent: Fetch one message by ID
+    question: How do I read a single message from an inbox?
+  phrasing_ops: 2
   slug: tempmailgrab-messages-api
 - baseURL: https://tempmailgrab.com/api/v1
   baseurl_source: declared
@@ -70,6 +116,17 @@ apis:
   baseurl_source: declared
   description: The Webhooks API from TempMailGrab API — 2 operation(s) for webhooks.
   name: TempMailGrab API Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List my account webhooks
+    question: Which webhooks are registered on my account?
+  - id: createWebhook
+    intent: Register a webhook for every inbox
+    question: How do I get notified at a URL every time a new inbox is created?
+  - id: deleteWebhook
+    intent: Delete an account webhook
+    question: How do I stop a webhook from firing on my account?
+  phrasing_ops: 3
   slug: tempmailgrab-webhooks-api
 artifact_total: 17
 asyncapis:
@@ -243,12 +300,27 @@ common:
   title: ''
   type: DomainSecurity
   url: security/tempmailgrab-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/tempmailgrab/terms/tempmailgrab-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tempmailgrab-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tempmailgrab/privacy/tempmailgrab-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tempmailgrab-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tempmailgrab/eligibility/tempmailgrab-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tempmailgrab-eligibility.yml
 created: '2026-09-01'
 description: Privacy-first disposable/temporary email service with private 24-hour inboxes, real-time WebSocket delivery, automatic OTP and verification-link extraction, attachments, webhooks, custom domains, and a versioned REST API for QA, test automation, and bots.
 finops:
 - has_sources: true
   method: derived
-  name: Tempmailgrab Finops
+  name: TempMailGrab API Finops
   primary_unit: subscription
   service_category: ''
   slug: tempmailgrab-finops
@@ -259,24 +331,24 @@ modified: '2026-09-01'
 name: TempMailGrab API
 nav: Providers
 network: true
-overview: 'TempMailGrab API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Byod API, Inbox API, Messages API, and 2 more. Tagged areas include Email, temporary-email, Disposable Email, OTP, and Webhook.
+overview: 'TempMailGrab API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Byod API, Inbox API, Messages API, and 2 more. Tagged areas include Email, Temporary Email, Disposable Email, OTP, and Webhook.
 
 
   The TempMailGrab API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TempMailGrab API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
+  TempMailGrab API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Tempmailgrab Plans Pricing
+- name: TempMailGrab API Plans Pricing
   plan_count: 3
   slug: tempmailgrab-plans-pricing
-- name: Tempmailgrab Price Estimates
+- name: TempMailGrab API Price Estimates
   plan_count: 0
   slug: tempmailgrab-price-estimates
 random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Tempmailgrab Rate Limits
+  name: TempMailGrab API Rate Limits
   slug: tempmailgrab-rate-limits
 rules:
 - authorship: generated
@@ -293,23 +365,40 @@ rules:
   slug: tempmailgrab-rules
 score:
   band: exemplar
-  composite: 69.6
+  composite: 69.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.71
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 63.0
+    contract_quality: 64.9
     developer_ergonomics: 73.2
-    discoverability: 73.2
-    operational_transparency: 86.8
-  previous_composite: 68.5
+    discoverability: 91.1
+    operational_transparency: 78.6
+  previous_composite: 69.7
   provenance:
     conformance: derived
     contracts:
@@ -325,8 +414,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -334,15 +423,15 @@ score:
 screenshot: https://apis.io/screenshots/tempmailgrab/tempmailgrab-2026-09-02T163054.png
 security:
 - kind: authentication
-  name: Tempmailgrab Authentication
+  name: TempMailGrab API Authentication
   slug: tempmailgrab-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Tempmailgrab Domain Security
+  name: TempMailGrab API Domain Security
   slug: tempmailgrab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Tempmailgrab Vulnerability Disclosure
+  name: TempMailGrab API Vulnerability Disclosure
   slug: tempmailgrab-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -356,7 +445,7 @@ skills:
 slug: tempmailgrab
 tags:
 - Email
-- temporary-email
+- Temporary Email
 - Disposable Email
 - OTP
 - Webhook

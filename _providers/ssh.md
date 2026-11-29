@@ -17,7 +17,7 @@ access_model:
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Ssh Agentic Access
+  name: SSH Agentic Access
   operation_count: 13
   slug: ssh-agentic-access
   summary_line: 13 operations · 7 acting
@@ -151,15 +151,15 @@ created: '2025-01-01'
 description: SSH (Secure Shell) is a cryptographic network protocol for secure remote login, command execution, and file transfer between computers over unsecured networks. It provides strong encryption, authentication, and data integrity, replacing insecure protocols like Telnet and rlogin. SSH is a fundamental tool for system administration, DevOps, and secure infrastructure access. Multiple vendors provide SSH client libraries, server implementations, and management APIs.
 examples:
 - key_count: 4
-  name: Ssh List Keys Example
+  name: SSH List Keys Example
   slug: ssh-list-keys-example
 - key_count: 4
-  name: Ssh Sign Certificate Example
+  name: SSH Sign Certificate Example
   slug: ssh-sign-certificate-example
 finops:
 - has_sources: false
   method: generated
-  name: Ssh Finops
+  name: SSH Finops
   primary_unit: request
   service_category: API
   slug: ssh-finops
@@ -170,7 +170,7 @@ json_schemas:
   property_count: 8
   slug: ssh-key
 json_structures:
-- name: Ssh Key Structure
+- name: SSH Key Structure
   property_count: 0
   slug: ssh-key-structure
 jsonld:
@@ -183,7 +183,7 @@ modified: '2026-05-19'
 name: SSH
 nav: Providers
 network: true
-overview: 'SSH publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorized Keys API, Certificates API, Host Keys API, and 3 more. Tagged areas include SSH, Secure Shell, Remote Access, Cryptography, and Network Security.
+overview: 'SSH publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Authorized Keys API, Certificates API, Host Keys API, and 3 more. Tagged areas include SSH, Secure Shell, Remote Access, Cryptography, and Network Security.
 
 
   The SSH catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -191,13 +191,13 @@ overview: 'SSH publishes 6 API contracts indexed on the [APIs.io](https://apis.i
 
   SSH''s developer surface includes authentication, documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Ssh Plans Pricing
+- name: SSH Plans Pricing
   plan_count: 3
   slug: ssh-plans-pricing
 random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Ssh Rate Limits
+  name: SSH Rate Limits
   slug: ssh-rate-limits
 rules:
 - authorship: generated
@@ -226,11 +226,11 @@ rules:
 screenshot: https://apis.io/screenshots/ssh/ssh-2026-06-20T194434.png
 security:
 - kind: authentication
-  name: Ssh Authentication
+  name: SSH Authentication
   slug: ssh-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ssh Domain Security
+  name: SSH Domain Security
   slug: ssh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ssh

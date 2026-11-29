@@ -16,7 +16,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +41,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
-  human_in_the_loop: 5
+  human_in_the_loop: 2
   name: Replicas Agentic Access
   operation_count: 99
   slug: replicas-agentic-access
-  summary_line: 99 operations · 56 acting · 5 human-in-the-loop
+  summary_line: 99 operations · 56 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.tryreplicas.com
@@ -307,6 +310,26 @@ common:
   title: ''
   type: Security
   url: https://tryreplicas.com/responsible-disclosure
+- group: commercial
+  href: https://artifacts.apis.io/replicas/terms/replicas-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/replicas-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/replicas/privacy/replicas-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/replicas-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/replicas/ai-preferences/replicas-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/replicas-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/replicas/data-license/replicas-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/replicas-data-license.yml
 created: '2026-07-17'
 description: Replicas (tryreplicas.com), a Y Combinator (Spring 2026) company, runs end-to-end background coding agents in isolated cloud sandboxes. Teams delegate engineering tasks - from Slack, Linear, GitHub, GitLab, Sentry, the web dashboard, a CLI, or a native macOS app - to frontier coding agents (Claude Code, Codex, Cursor, OpenCode) that work in their own VM-backed workspaces with databases, environment variables, files, skills, and MCP servers, then open pull requests for review. The Replica API (OpenAPI 3.1, base https://api.tryreplicas.com/v1, bearer API-key auth) exposes environments, replicas/workspaces, chats, event streaming (SSE), repositories, automations (cron + webhook triggered), and Google Search Console tooling, plus an official hosted MCP server at api.tryreplicas.com/v1/mcp.
 finops:
@@ -327,13 +350,13 @@ modified: '2026-07-20'
 name: Replicas
 nav: Providers
 network: true
-overview: 'Replicas publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, API Keys API, Automation API, and 10 more. Tagged areas include Company, Artificial Intelligence, Coding Agents, Developer Tools, and Automation.
+overview: 'Replicas publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Analytics API, API Keys API, Automation API, and 10 more. Tagged areas include Company, Artificial Intelligence, Coding Agents, Developer Tools, and Automation.
 
 
   The Replicas catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Replicas'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, GitHub presence, and 25 more developer resources.'
+  Replicas'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, GitHub presence, and 29 more developer resources.'
 plans:
 - name: Replicas Plans Pricing
   plan_count: 5
@@ -341,7 +364,7 @@ plans:
 - name: Replicas Price Estimates
   plan_count: 0
   slug: replicas-price-estimates
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -357,9 +380,26 @@ rules:
   slug: replicas-rules
 score:
   band: strong
-  composite: 60.9
+  composite: 60.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.23
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -367,13 +407,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 59.1
+    contract_quality: 61.0
     developer_ergonomics: 66.1
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 60.9
+    operational_transparency: 35.7
+  previous_composite: 60.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,8 +430,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

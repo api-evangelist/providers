@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API of the Octopus Authentication Server Management Console. SDO's own FAQ states "we provide comprehensive REST APIs that allow complete system control, including scripting, bulk updates, and in
@@ -126,6 +130,31 @@ common:
   title: ''
   type: Packages
   url: packages/secret-double-octopus-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/secret-double-octopus/terms/secret-double-octopus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/secret-double-octopus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/secret-double-octopus/privacy/secret-double-octopus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/secret-double-octopus-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/secret-double-octopus/deprecation/secret-double-octopus-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/secret-double-octopus-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/secret-double-octopus/eligibility/secret-double-octopus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/secret-double-octopus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/secret-double-octopus/ai-preferences/secret-double-octopus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/secret-double-octopus-ai-preferences.yml
 created: '2026-08-26'
 description: 'Secret Double Octopus (SDO) is an enterprise workforce authentication vendor whose Octopus Authentication Platform uses patented ZeroPassword technology to eliminate all user-managed passwords and deliver phishing-resistant, passwordless MFA across legacy, on-premises, cloud, and air-gapped systems. The platform covers SaaS and web apps, VPN, RDP, VDI/Citrix, Linux SSH, shared workstations, servers and domain-joined desktops, and integrates with existing identity infrastructure — Active Directory, Microsoft Entra ID and Okta — without redesign. Any authenticator is supported: mobile push, biometrics, FIDO2 security keys, X.509 smart cards, Windows Hello and OTP tokens. SDO ships an Octopus Management Console REST API for system control, scripting, bulk updates and IDM integration (SailPoint and similar), but that API is served from the customer''s own deployed Management Console and its reference is not published on a public developer portal.'
 image: https://doubleoctopus.com/wp-content/uploads/2022/10/cropped-favicon_large-1-192x192.png
@@ -137,21 +166,32 @@ network: true
 overview: 'Secret Double Octopus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Authentication, Identity and Access Management, Passwordless, and Multi-Factor Authentication.
 
 
-  Secret Double Octopus'' developer surface includes documentation, support, engineering blog, changelog, and 13 more developer resources.'
+  Secret Double Octopus'' developer surface includes documentation, support, engineering blog, changelog, and 18 more developer resources.'
 plans:
 - name: Secret Double Octopus Plans Pricing
   plan_count: 0
   slug: secret-double-octopus-plans-pricing
-random_paper: 16
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Secret Double Octopus Rate Limits
   slug: secret-double-octopus-rate-limits
 score:
   band: thin
-  composite: 28.3
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 27.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.99
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -159,13 +199,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 28.3
+    operational_transparency: 40.5
+  previous_composite: 29.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -174,9 +214,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

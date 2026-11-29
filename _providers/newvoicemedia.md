@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Subscribe to VCC event notifications delivered over HTTPS and signed with a Vonage-Signature header.
@@ -131,15 +135,26 @@ overview: 'NewVoiceMedia is listed with 1 API on the [APIs.io](https://apis.io/)
 
 
   NewVoiceMedia''s developer surface includes engineering blog, documentation, getting-started guide, authentication, and 10 more developer resources.'
-random_paper: 8
+random_paper: 24
 scopes:
-- name: Newvoicemedia Scopes
+- name: NewVoiceMedia Scopes
   scope_count: 10
   slug: newvoicemedia-scopes
   summary_line: 10 scopes · clientCredentials
 score:
   band: thin
-  composite: 28.6
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    base: 27.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.6
   coverage:
     artifact_dirs: 9
     catalog_earned: 37.0
@@ -154,16 +169,17 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 28.6
+    operational_transparency: 7.1
+  previous_composite: 27.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -172,11 +188,11 @@ score:
 screenshot: https://apis.io/screenshots/newvoicemedia/newvoicemedia-2026-08-07T185150.png
 security:
 - kind: authentication
-  name: Newvoicemedia Authentication
+  name: NewVoiceMedia Authentication
   slug: newvoicemedia-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Newvoicemedia Domain Security
+  name: NewVoiceMedia Domain Security
   slug: newvoicemedia-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: newvoicemedia

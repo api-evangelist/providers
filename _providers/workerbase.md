@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -128,6 +132,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/workerbase-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/workerbase/privacy/workerbase-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workerbase-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workerbase/compliance/workerbase-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workerbase-compliance.yml
 created: '2026-07-17'
 description: Workerbase is a Munich-based connected-worker platform — a frontline execution layer for manufacturing that bridges ERP/MES planning and shopfloor operations with digital work instructions, dynamic task orchestration, quality and maintenance workflows, material logistics, an industrial smartwatch, and AI agents for the shopfloor. Its per-tenant platform API is reachable through a first-party JavaScript SDK and Node-RED nodes published on npm, covering tasks, users, roles, skills, locations, media, databases, connectors, and functions; customer documentation lives in a login-gated help center.
 image: https://avatars.githubusercontent.com/u/28139586?v=4
@@ -139,13 +153,24 @@ network: true
 overview: 'Workerbase is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Manufacturing, Connected Worker, Frontline Operations, and Digital Work Instructions.
 
 
-  Workerbase''s developer surface includes pricing, engineering blog, support, authentication, and 15 more developer resources.'
-random_paper: 21
+  Workerbase''s developer surface includes pricing, engineering blog, support, authentication, and 17 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    base: 20.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.25
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -153,12 +178,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -167,7 +192,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 22.8
+  previous_composite: 23.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -183,8 +208,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

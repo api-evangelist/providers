@@ -22,58 +22,62 @@ agent_readiness:
     auth_clarity: bound
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 379
-  human_in_the_loop: 20
-  name: Pagopa Agentic Access
-  operation_count: 697
+- acting_count: 252
+  human_in_the_loop: 11
+  name: PagoPA Agentic Access
+  operation_count: 480
   slug: pagopa-agentic-access
-  summary_line: 697 operations · 379 acting · 20 human-in-the-loop
+  summary_line: 480 operations · 252 acting · 11 human-in-the-loop
 api_count: 43
 apis:
 - description: SOAP (WSDL) interfaces of the pagoPA payments node (Nodo dei Pagamenti) between creditor organizations (EC/PA), payment service providers (PSP) and the node, published in the pagopa/pagopa-api reposit
   name: pagoPA - Nodo dei Pagamenti SOAP interfaces
   slug: pagopa-nodo-dei-pagamenti-soap-interfaces
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/aca/v1
+  baseurl_source: contract
   description: Api's for performing a debt position census
   name: PagoPA ACA API
   slug: pagopa-aca-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The Activations API from PagoPA — 1 operation(s) for activations.
   name: PagoPA Activations API
   slug: pagopa-activations-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Agreements routes
   name: PagoPA Agreements API
   slug: pagopa-agreements-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Attributes routes
   name: PagoPA Attributes API
   slug: pagopa-attributes-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/ecommerce/redirect/v1
+  baseurl_source: contract
   description: Api's to notify transaction outcome
   name: PagoPA b2b - pagoPA side API
   slug: pagopa-b2b-pagopa-side-api
@@ -87,13 +91,13 @@ apis:
   description: The callback-cancel API from PagoPA — 1 operation(s) for callback-cancel.
   name: PagoPA Callback Cancel API
   slug: pagopa-callback-cancel-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/checkout/ec/v1
+  baseurl_source: contract
   description: The Carts API from PagoPA — 1 operation(s) for carts.
   name: PagoPA Carts API
   slug: pagopa-carts-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://mtls.eservices.att.interop.pagopa.it
+  baseurl_source: contract
   description: verifies the validity and existence of the input Organization id
   name: PagoPA Check API
   slug: pagopa-check-api
@@ -102,8 +106,8 @@ apis:
   description: 'ENG: TPP integration - Citizen consent operations <br> IT: Integrazione TPP - Operazioni sui consensi del cittadino'
   name: PagoPA Citizen operation API
   slug: pagopa-citizen-operation-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Clients routes
   name: PagoPA Clients API
   slug: pagopa-clients-api
@@ -112,23 +116,23 @@ apis:
   description: Create operation.
   name: PagoPA Create API
   slug: pagopa-create-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://mtls.eservices.att.interop.pagopa.it
+  baseurl_source: contract
   description: The Data Preparation API from PagoPA — 6 operation(s) for data preparation.
   name: PagoPA Data Preparation API
   slug: pagopa-data-preparation-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/aca/debt-positions-service/v1
+  baseurl_source: contract
   description: The Debt Position Actions API API from PagoPA — 2 operation(s) for debt position actions api.
   name: PagoPA Debt Position Actions API
   slug: pagopa-debt-position-actions-api-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/aca/debt-positions-service/v1
+  baseurl_source: contract
   description: The Debt Positions API API from PagoPA — 3 operation(s) for debt positions api.
   name: PagoPA Debt Positions API
   slug: pagopa-debt-positions-api-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Delegations routes
   name: PagoPA Delegations API
   slug: pagopa-delegations-api
@@ -137,118 +141,120 @@ apis:
   description: Delete operation.
   name: PagoPA Delete API
   slug: pagopa-delete-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1/sign
+  baseurl_source: contract
   description: The Dossier API from PagoPA — 3 operation(s) for dossier.
   name: PagoPA Dossier API
   slug: pagopa-dossier-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
+  conformant_ops: 0
   description: Invocazioni per recupero dei disservizi di SEND
   name: PagoPA Downtime API
   slug: pagopa-downtime-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: E-Services routes
   name: PagoPA Eservices API
   slug: pagopa-eservices-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: E-Service Templates routes
   name: PagoPA Eservice Templates API
   slug: pagopa-eservicetemplates-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Events routes
   name: PagoPA Events API
   slug: pagopa-events-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/backoffice/external/ec/v1
+  baseurl_source: contract
   description: The External APIs API from PagoPA — 3 operation(s) for external apis.
   name: PagoPA External APIs API
   slug: pagopa-external-apis-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
+  conformant_ops: 1
   description: Verify service status
   name: PagoPA Health API
   slug: pagopa-health-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://mtls.eservices.att.interop.pagopa.it
+  baseurl_source: contract
   description: Unauthenticated endpoint for checking service status
   name: PagoPA Health Check API
   slug: pagopa-health-check-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/aca/debt-positions-service/v1
+  baseurl_source: contract
   description: The Home API from PagoPA — 1 operation(s) for home.
   name: PagoPA Home API
   slug: pagopa-home-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Invocazioni per sapere lo stato dell'E-service di PDND Interoprabilità
   name: PagoPA Interop Probing API
   slug: pagopa-interopprobing-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Keys routes
   name: PagoPA Keys API
   slug: pagopa-keys-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Invocazioni per effettuare il download degli atti opponibili a terzi
   name: PagoPA Legal Facts API
   slug: pagopa-legalfacts-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The manage API from PagoPA — 4 operation(s) for manage.
   name: PagoPA Manage API
   slug: pagopa-manage-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The manage-authorization API from PagoPA — 2 operation(s) for manage-authorization.
   name: PagoPA Manage Authorization API
   slug: pagopa-manage-authorization-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The manage-release API from PagoPA — 1 operation(s) for manage-release.
   name: PagoPA Manage Release API
   slug: pagopa-manage-release-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The manage-review API from PagoPA — 1 operation(s) for manage-review.
   name: PagoPA Manage Review API
   slug: pagopa-manage-review-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/upload/gpd/debt-positions-service/v1
+  baseurl_source: contract
   description: The Massive operation APIs for Debt Positions - v1 API from PagoPA — 1 operation(s) for massive operation apis for debt positions - v1.
   name: PagoPA Massive operation APIs for Debt Positions - v1 API
   slug: pagopa-massive-operation-apis-for-debt-positions-v1-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/upload/gpd/debt-positions-service/v2
+  baseurl_source: contract
   description: The Massive operation APIs for Debt Positions - v2 API from PagoPA — 1 operation(s) for massive operation apis for debt positions - v2.
   name: PagoPA Massive operation APIs for Debt Positions - v2 API
   slug: pagopa-massive-operation-apis-for-debt-positions-v2-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/upload/gpd/debt-positions-service/v1
+  baseurl_source: contract
   description: The Massive operation observability APIs - v1 API from PagoPA — 3 operation(s) for massive operation observability apis - v1.
   name: PagoPA Massive operation observability APIs - v1 API
   slug: pagopa-massive-operation-observability-apis-v1-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/upload/gpd/debt-positions-service/v2
+  baseurl_source: contract
   description: The Massive operation observability APIs - v2 API from PagoPA — 3 operation(s) for massive operation observability apis - v2.
   name: PagoPA Massive operation observability APIs - v2 API
   slug: pagopa-massive-operation-observability-apis-v2-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/pagopa-mbd-service/v1
+  baseurl_source: contract
   description: APIs for @eBollo v1
   name: PagoPA MBD - v1 API
   slug: pagopa-mbd-v1-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/pagopa-mbd-service/v2
+  baseurl_source: contract
   description: APIs for @eBollo v2
   name: PagoPA MBD - v2 API
   slug: pagopa-mbd-v2-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The Messages API from PagoPA — 3 operation(s) for messages.
   name: PagoPA Messages API
   slug: pagopa-messages-api
@@ -257,43 +263,43 @@ apis:
   description: Testing network connection
   name: PagoPA Network Testing API
   slug: pagopa-network-testing-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Invocazioni per effettuare il pre-caricamento dei documenti della notifica e inviare notifiche
   name: PagoPA New Notification API
   slug: pagopa-newnotification-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/print-payment-notice-service/external/v1
+  baseurl_source: contract
   description: The Notice Generation Request APIs API from PagoPA — 7 operation(s) for notice generation request apis.
   name: PagoPA Notice Generation Request APIs API
   slug: pagopa-notice-generation-request-apis-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/print-payment-notice-service/external/v1
+  baseurl_source: contract
   description: The Notice Templates APIs API from PagoPA — 2 operation(s) for notice templates apis.
   name: PagoPA Notice Templates APIs API
   slug: pagopa-notice-templates-apis-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Annullamento di una notifica
   name: PagoPA Notification Cancellation API
   slug: pagopa-notificationcancellation-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Invocazioni per determinare il costo della notifica per il destinatario.
   name: PagoPA Notification Price API
   slug: pagopa-notificationprice-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: The NotificationPriceV23 API from PagoPA — 1 operation(s) for notificationpricev23.
   name: PagoPA Notification Price V23 API
   slug: pagopa-notificationpricev23-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/gpd-reporting/api/v1
+  baseurl_source: contract
   description: The Organization Requests API from PagoPA — 2 operation(s) for organization requests.
   name: PagoPA Organization Requests API
   slug: pagopa-organization-requests-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/fdr-org/service/v1
+  baseurl_source: contract
   description: APIs for creditor institution, used for inspection of generated flows
   name: PagoPA Organizations API
   slug: pagopa-organizations-api
@@ -307,8 +313,8 @@ apis:
   description: APIs to retrieve payment options
   name: PagoPA Payment Options API
   slug: pagopa-payment-options-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: http://api.platform.it/service/v1
+  baseurl_source: contract
   description: The Payment Options Resource API from PagoPA — 1 operation(s) for payment options resource.
   name: PagoPA Payment Options Resource API
   slug: pagopa-payment-options-resource-api
@@ -317,23 +323,23 @@ apis:
   description: The Payment Receipts REST APIs API from PagoPA — 2 operation(s) for payment receipts rest apis.
   name: PagoPA Payment Receipts REST APIs API
   slug: pagopa-payment-receipts-rest-apis-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Invocazioni per comunicare eventi di pagamento dalla PA
   name: PagoPA Payment Events API
   slug: pagopa-paymentevents-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/aca/debt-positions-service/v1
+  baseurl_source: contract
   description: The Payments API API from PagoPA — 1 operation(s) for payments api.
   name: PagoPA Payments API
   slug: pagopa-payments-api-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/gpd/payments-receipts-service/v1
+  baseurl_source: contract
   description: The Payments receipts API API from PagoPA — 2 operation(s) for payments receipts api.
   name: PagoPA Payments receipts API
   slug: pagopa-payments-receipts-api-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Producer Keychains routes
   name: PagoPA Producer Keychains API
   slug: pagopa-producerkeychains-api
@@ -342,28 +348,28 @@ apis:
   description: Operazioni relative all'elenco dei prodotti e al filtraggio
   name: PagoPA Products API
   slug: pagopa-products-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The Profiles API from PagoPA — 2 operation(s) for profiles.
   name: PagoPA Profiles API
   slug: pagopa-profiles-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://mtls.eservices.att.interop.pagopa.it
+  baseurl_source: contract
   description: The Pseudonymization data API from PagoPA — 2 operation(s) for pseudonymization data.
   name: PagoPA Pseudonymization data API
   slug: pagopa-pseudonymization-data-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.platform.pagopa.it/fdr-psp/service/v1
+  baseurl_source: contract
   description: APIs for payment service providers, used for creation and inspection of flows
   name: PagoPA PSP API
   slug: pagopa-psp-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Purposes routes
   name: PagoPA Purposes API
   slug: pagopa-purposes-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Purpose Templates routes
   name: PagoPA Purpose Templates API
   slug: pagopa-purposetemplates-api
@@ -372,38 +378,38 @@ apis:
   description: Read operation.
   name: PagoPA Read API
   slug: pagopa-read-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The remote-content API from PagoPA — 2 operation(s) for remote-content.
   name: PagoPA Remote Content API
   slug: pagopa-remote-content-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Invocazioni utilizzabili dai mittenti per verificare lo stato delle richieste di notifica inviate e delle notifiche accettate.
   name: PagoPA Sender Read B2B API
   slug: pagopa-senderreadb2b-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The service-topics API from PagoPA — 1 operation(s) for service-topics.
   name: PagoPA Service Topics API
   slug: pagopa-service-topics-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.signalhub.interop.pagopa.it/1.0/pull
+  baseurl_source: contract
   description: The Signals API from PagoPA — 2 operation(s) for signals.
   name: PagoPA Signals API
   slug: pagopa-signals-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://mtls.eservices.att.interop.pagopa.it
+  baseurl_source: contract
   description: The Signature API from PagoPA — 2 operation(s) for signature.
   name: PagoPA Signature API
   slug: pagopa-signature-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1/sign
+  baseurl_source: contract
   description: The Signature Request API from PagoPA — 5 operation(s) for signature request.
   name: PagoPA Signature Request API
   slug: pagopa-signature-request-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1/sign
+  baseurl_source: contract
   description: The Signer API from PagoPA — 1 operation(s) for signer.
   name: PagoPA Signer API
   slug: pagopa-signer-api
@@ -412,28 +418,28 @@ apis:
   description: The Specifiche Integrazione Messaggi Di Cortesia (Server To Server) API from PagoPA — 2 operation(s) for specifiche integrazione messaggi di cortesia (server to server).
   name: PagoPA Specifiche Integrazione Messaggi Di Cortesia (Server To Server) API
   slug: pagopa-specifiche-integrazione-messaggi-di-cortesia-server-to-server-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.signalhub.interop.pagopa.it/1.0/pull
+  baseurl_source: contract
   description: Lettura dello stato di SEND, API pubbliche
   name: PagoPA Status API
   slug: pagopa-status-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.notifichedigitali.it
+  baseurl_source: contract
   description: Gestione degli stream di eventi che PN mette a disposizione
   name: PagoPA Streams API
   slug: pagopa-streams-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1
+  baseurl_source: contract
   description: The Subscriptions Feed API from PagoPA — 1 operation(s) for subscriptions feed.
   name: PagoPA Subscriptions Feed API
   slug: pagopa-subscriptions-feed-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Tenants routes
   name: PagoPA Tenants API
   slug: pagopa-tenants-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.tracing.interop.pagopa.it
+  baseurl_source: contract
   description: Tracings service
   name: PagoPA Tracings API
   slug: pagopa-tracings-api
@@ -447,17 +453,17 @@ apis:
   description: Update operation.
   name: PagoPA Update API
   slug: pagopa-update-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.interop.pagopa.it/v3
+  baseurl_source: contract
   description: Users routes
   name: PagoPA Users API
   slug: pagopa-users-api
-- baseURL: https://api.platform.pagopa.it/bizevents/service/v1
-  baseurl_source: declared
+- baseURL: https://api.io.pagopa.it/api/v1/sign
+  baseurl_source: contract
   description: The Utility API from PagoPA — 1 operation(s) for utility.
   name: PagoPA Utility API
   slug: pagopa-utility-api
-artifact_total: 193
+artifact_total: 194
 common:
 - group: other
   href: https://artifacts.apis.io/pagopa/capabilities/pagopa-capability-edges.yml
@@ -591,6 +597,22 @@ common:
 - group: start
   title: ''
   type: GettingStarted
+  url: https://developer.pagopa.it/it/pago-pa/quick-start
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.pagopa.it/it/send/quick-start
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.pagopa.it/it/app-io/quick-start
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.pagopa.it/it/pdnd-interoperabilita/quick-start
+- group: start
+  title: ''
+  type: GettingStarted
   url: https://developer.pagopa.it/it/send/guides/manuale-operativo/v1.1.4/mittente/funzionario-autorizzato-del-mittente/richiesta-di-onboarding-processo-di-adesione
 - group: auth
   href: https://artifacts.apis.io/pagopa/scopes/pagopa-scopes.yml
@@ -611,6 +633,20 @@ common:
   title: ''
   type: Website
   url: https://www.pagopa.it/it/
+- group: company
+  title: ''
+  type: Website
+  url: https://www.pagopa.gov.it/
+- group: auth
+  href: https://artifacts.apis.io/pagopa/well-known/pagopa-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/pagopa-security.txt
+- group: auth
+  href: https://artifacts.apis.io/pagopa/security/pagopa-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/pagopa-vulnerability-disclosure.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -671,6 +707,11 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/pagopa/pn-mandate/blob/eb556d63cdf6e017dfe1ec63bfd2eb0e58fd0b02/.spectral.yml
+- group: other
+  href: https://artifacts.apis.io/pagopa/compliance/pagopa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pagopa-compliance.yml
 created: '2026-10-09'
 description: PagoPA S.p.A. is the Italian state-owned company (owned by the State through the Ministry of Economy and Finance, supervised by the Presidency of the Council of Ministers) whose mission is to design and build the State's digital infrastructure for public digital services. Its products include the pagoPA payments platform, the IO public services app, SEND (digital notifications), the National Digital Data Platform (PDND Interoperability), PARI, Check IBAN and the European Digital Identity Wallet, with APIs and guides published on its Developer Portal (developer.pagopa.it) and docs.pagopa.it.
 image: https://avatars.githubusercontent.com/u/57742367?v=4
@@ -973,25 +1014,25 @@ mcp_servers:
 - description: Remote MCP server at docs.pagopa.it over streamable HTTP; 3 tools listed.
   name: PagoPA MCP Server
   slug: docs-pagopa-it-home-gitbook-mcp
-modified: '2026-10-09'
+modified: '2026-11-11'
 name: PagoPA
 nav: Providers
 network: true
-overview: 'PagoPA publishes 82 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACA API, Activations API, Agreements API, and 79 more. Tagged areas include Company, Payments, Government, Public Sector, and Digital Identity.
+overview: 'PagoPA publishes 43 API contracts, indexed on the [APIs.io](https://apis.io/) network as 82 APIs, including ACA API, Activations API, Agreements API, and 79 more. Tagged areas include Company, Payments, Government, Public Sector, and Digital Identity.
 
 
   The PagoPA catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  PagoPA''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, support, engineering blog, and 39 more developer resources.'
+  PagoPA''s developer surface includes changelog, sandbox, getting-started guide, authentication, documentation, support, engineering blog, and 47 more developer resources.'
 plans:
-- name: Pagopa Plans Pricing
+- name: PagoPA Plans Pricing
   plan_count: 0
   slug: pagopa-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Pagopa Rate Limits
+  name: PagoPA Rate Limits
   slug: pagopa-rate-limits
 rules:
 - authorship: provider
@@ -1031,28 +1072,45 @@ rules:
     warn: 10
   slug: pagopa-rules
 scopes:
-- name: Pagopa Scopes
+- name: PagoPA Scopes
   scope_count: 6
   slug: pagopa-scopes
   summary_line: 6 scopes · clientCredentials
 score:
-  band: strong
-  composite: 57.9
+  band: exemplar
+  composite: 70.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.77
+      facet: regulatory
+      mean: 13.3
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 62.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.12
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 38
     catalog_earned: 82.3
     catalog_earned_first_party: 26.0
     catalog_gap: 32.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 38.3
     contract_governance: 62.9
-    contract_quality: 68.3
-    developer_ergonomics: 47.0
-    discoverability: 72.5
-    operational_transparency: 52.6
+    contract_quality: 75.7
+    developer_ergonomics: 66.1
+    discoverability: 73.3
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1061,7 +1119,13 @@ score:
     regions:
     - europe
     - italy-southern-europe
-  previous_composite: 69.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1077,23 +1141,27 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3
 screenshot: https://apis.io/screenshots/pagopa/pagopa-2026-10-11T112310.png
 security:
 - kind: authentication
-  name: Pagopa Authentication
+  name: PagoPA Authentication
   slug: pagopa-authentication
   summary_line: apiKey/http/oauth2 · 7 schemes
 - kind: domain-security
-  name: Pagopa Domain Security
+  name: PagoPA Domain Security
   slug: pagopa-domain-security
   summary_line: TLSv1.3 · DMARC
+- kind: vulnerability-disclosure
+  name: PagoPA Vulnerability Disclosure
+  slug: pagopa-vulnerability-disclosure
+  summary_line: security.txt · contact published
 skill_count: 4
 skills:
 - name: pagopa-io-send-message

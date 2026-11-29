@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Readeck provides a web service for saving, organizing, and revisiting articles, images, and videos.
@@ -78,6 +82,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/readeck
+- group: other
+  href: https://artifacts.apis.io/readeck/privacy/readeck-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/readeck-privacy-policy.yml
 coverage:
   checked: '2026-10-29'
   detail: Documentation pages are served as HTML shells that load content via JavaScript, preventing machine‑readable extraction.
@@ -97,12 +106,12 @@ network: true
 overview: 'Readeck is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Reading, Content Curation, Bookmarking, and Productivity.
 
 
-  Readeck''s developer surface includes engineering blog, documentation, and 5 more developer resources.'
+  Readeck''s developer surface includes engineering blog, documentation, and 6 more developer resources.'
 plans:
 - name: Readeck Plans Pricing
   plan_count: 0
   slug: readeck-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Readeck Rate Limits
@@ -113,30 +122,41 @@ scopes:
   slug: readeck-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 8.7
+  band: emerging
+  composite: 11.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 11.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.06
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 11.9
     discoverability: 57.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.6
+  previous_composite: 11.1
   provenance:
     conformance: unknown
     mcp: derived
@@ -145,9 +165,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

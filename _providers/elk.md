@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 9.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Elk''s own server surface, served by its Nuxt runtime at https://elk.zone/api. Four endpoints: list the Mastodon-compatible instances offered in the sign-in picker, build the instance authorize URL, co'
@@ -137,6 +141,11 @@ common:
   title: ''
   type: Plans
   url: plans/elk-plans-pricing.yml
+- group: other
+  href: https://artifacts.apis.io/elk/privacy/elk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elk-privacy-policy.yml
 created: '2024-01-01'
 description: 'Elk is a nimble, MIT-licensed Mastodon web client maintained by Anthony Fu, Daniel Roe, Kevin Deng and Patak. It runs as a Nuxt 4 progressive web app at elk.zone and connects to any Mastodon-compatible instance the user chooses, speaking the Mastodon Client API through Masto.js with WebSocket streaming and Web Push notifications. Elk sells no API product and issues no credential of its own: its small server surface at elk.zone/api exists to list sign-in instances and broker the OAuth 2.0 handshake with the user''s own server, and every timeline, post and notification call goes to that instance directly.'
 finops:
@@ -156,7 +165,7 @@ network: true
 overview: 'Elk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fediverse, Mastodon, Open Source, Social Network, and Social Media.
 
 
-  Elk''s developer surface includes engineering blog, support, documentation, getting-started guide, changelog, and 16 more developer resources.'
+  Elk''s developer surface includes engineering blog, support, documentation, getting-started guide, changelog, and 17 more developer resources.'
 plans:
 - name: Elk Plans Pricing
   plan_count: 0
@@ -173,9 +182,25 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 29.1
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: base
+      contribution: 4.26
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 22.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.08
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -183,16 +208,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 47.6
-    discoverability: 80.4
-    operational_transparency: 18.4
+    discoverability: 73.2
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 29.1
+  previous_composite: 28.1
   provenance:
     conformance: derived
     mcp: derived
@@ -202,9 +227,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

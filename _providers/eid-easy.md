@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 9.4
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -156,6 +160,21 @@ common:
   title: ''
   type: Website
   url: https://eideasy.com/
+- group: commercial
+  href: https://artifacts.apis.io/eid-easy/terms/eid-easy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eid-easy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eid-easy/privacy/eid-easy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eid-easy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eid-easy/eligibility/eid-easy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eid-easy-eligibility.yml
 coverage:
   checked: '2026-10-27'
   detail: Documentation at https://docs.eideasy.com/ is HTML without a machine‑readable OpenAPI or other contract.
@@ -172,36 +191,47 @@ modified: '2026-10-27'
 name: eID Easy
 nav: Providers
 network: true
-overview: 'eID Easy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Signature, eSealing, eID, and Digital Identity.
+overview: 'eID Easy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Signature, E Sealing, eID, and Digital Identity.
 
 
-  eID Easy''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, support, and 20 more developer resources.'
-random_paper: 17
+  eID Easy''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, support, and 23 more developer resources.'
+random_paper: 5
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 30.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 28.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.92
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 49.1
-    operational_transparency: 21.1
+    developer_ergonomics: 52.4
+    discoverability: 50.0
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 30.4
+  previous_composite: 30.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -214,10 +244,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -225,18 +255,18 @@ score:
 screenshot: https://apis.io/screenshots/eid-easy/eid-easy-2026-11-03T131327.png
 security:
 - kind: domain-security
-  name: Eid Easy Domain Security
+  name: eID Easy Domain Security
   slug: eid-easy-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Eid Easy Vulnerability Disclosure
+  name: eID Easy Vulnerability Disclosure
   slug: eid-easy-vulnerability-disclosure
   summary_line: no policy recorded
 slug: eid-easy
 tags:
 - Company
 - E-Signature
-- eSealing
+- E Sealing
 - eID
 - Digital Identity
 website: https://eideasy.com/

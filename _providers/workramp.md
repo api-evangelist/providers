@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 0
-  name: Workramp Agentic Access
+  name: WorkRamp Agentic Access
   operation_count: 137
   slug: workramp-agentic-access
   summary_line: 137 operations · 55 acting
@@ -381,7 +385,7 @@ description: WorkRamp is a revenue-enablement and learning platform now sold by 
 finops:
 - has_sources: true
   method: derived
-  name: Workramp Finops
+  name: WorkRamp Finops
   primary_unit: user
   service_category: ''
   slug: workramp-finops
@@ -392,7 +396,7 @@ modified: '2026-08-13'
 name: WorkRamp
 nav: Providers
 network: true
-overview: 'WorkRamp publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Academies API, Api Settings API, Assignments API, and 26 more. Tagged areas include LMS, Revenue Enablement, Sales Enablement, Training, and Onboarding.
+overview: 'WorkRamp publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Academies API, Api Settings API, Assignments API, and 26 more. Tagged areas include LMS, Revenue Enablement, Sales Enablement, Training, and Onboarding.
 
 
   The WorkRamp catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -400,16 +404,16 @@ overview: 'WorkRamp publishes 29 API contracts indexed on the [APIs.io](https://
 
   WorkRamp''s developer surface includes authentication, documentation, support, engineering blog, changelog, status page, pricing, and 32 more developer resources.'
 plans:
-- name: Workramp Plans Pricing
+- name: WorkRamp Plans Pricing
   plan_count: 7
   slug: workramp-plans-pricing
-- name: Workramp Price Estimates
+- name: WorkRamp Price Estimates
   plan_count: 0
   slug: workramp-price-estimates
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Workramp Rate Limits
+  name: WorkRamp Rate Limits
   slug: workramp-rate-limits
 rules:
 - authorship: generated
@@ -425,24 +429,41 @@ rules:
     warn: 11
   slug: workramp-rules
 score:
-  band: exemplar
-  composite: 70.5
+  band: strong
+  composite: 66.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 18.4
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 61.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.28
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.0
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 61.6
+    contract_quality: 63.4
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 71.1
-  previous_composite: 64.5
+    operational_transparency: 64.3
+  previous_composite: 66.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -459,28 +480,28 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/workramp/workramp-2026-06-20T201617.png
 security:
 - kind: authentication
-  name: Workramp Authentication
+  name: WorkRamp Authentication
   slug: workramp-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Workramp Domain Security
+  name: WorkRamp Domain Security
   slug: workramp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Workramp Vulnerability Disclosure
+  name: WorkRamp Vulnerability Disclosure
   slug: workramp-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Workramp Trust Center
+  name: WorkRamp Trust Center
   slug: workramp-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001:2022, Cyber Essentials, GDPR, CCPA
 skill_count: 4

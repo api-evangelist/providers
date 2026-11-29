@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 asyncapis:
@@ -138,6 +142,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/uteach-inc-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/uteach-inc/terms/uteach-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uteach-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uteach-inc/privacy/uteach-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uteach-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uteach-inc/eligibility/uteach-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uteach-inc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/uteach-inc/data-license/uteach-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uteach-inc-data-license.yml
 created: '2026-07-17'
 description: Uteach is an all-in-one online teaching platform and LMS that lets educators, coaches, and businesses create a branded website and sell online courses, coaching sessions, live lessons, quizzes with certificates, digital products, and community memberships. Positioned as a secure LMS for streamlining employee training, it bundles a website builder, marketing tools, CRM, analytics, and branded mobile apps, and integrates with Zapier, Make, Pabbly, Mailchimp, MailerLite, SMTP, Google Analytics, and a wide set of payment gateways including Stripe and PayPal. Uteach is a 500 Global portfolio company.
 image: https://d35v9chtr4gec.cloudfront.net/uteach/assets/android-icon-512x512-mask.png
@@ -152,13 +176,24 @@ overview: 'Uteach is profiled on the [APIs.io](https://apis.io/) network. Tagged
   The Uteach catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Uteach''s developer surface includes pricing, engineering blog, support, signup flow, FAQ, YouTube channel, authentication, and 15 more developer resources.'
-random_paper: 9
+  Uteach''s developer surface includes pricing, engineering blog, support, signup flow, FAQ, YouTube channel, authentication, and 19 more developer resources.'
+random_paper: 5
 score:
   band: thin
-  composite: 33.8
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.77
+      facet: regulatory
+      mean: 18.4
+      score: 23.5
+      weight: 0.15
+    base: 32.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.3
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,13 +201,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 19.0
     discoverability: 48.2
-    operational_transparency: 7.9
-  previous_composite: 33.8
+    operational_transparency: 7.1
+  previous_composite: 33.3
   provenance:
     conformance: first-party
   regulatory:
@@ -184,9 +219,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -195,11 +230,11 @@ score:
 screenshot: https://apis.io/screenshots/uteach-inc/uteach-inc-2026-09-02T165241.png
 security:
 - kind: authentication
-  name: Uteach Inc Authentication
+  name: Uteach Authentication
   slug: uteach-inc-authentication
   summary_line: apiKey/http-bearer · 2 schemes
 - kind: domain-security
-  name: Uteach Inc Domain Security
+  name: Uteach Domain Security
   slug: uteach-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: uteach-inc

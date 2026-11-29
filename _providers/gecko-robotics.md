@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -106,6 +110,31 @@ common:
   title: ''
   type: Packages
   url: packages/gecko-robotics-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/gecko-robotics/terms/gecko-robotics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gecko-robotics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gecko-robotics/privacy/gecko-robotics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gecko-robotics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gecko-robotics/compliance/gecko-robotics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/gecko-robotics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/gecko-robotics/eligibility/gecko-robotics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gecko-robotics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/gecko-robotics/data-license/gecko-robotics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/gecko-robotics-data-license.yml
 created: '2026-07-31'
 description: Gecko Robotics is a Pittsburgh, Pennsylvania based AI and robotics company that inspects and manages critical physical infrastructure. Its wall-climbing, aerial and submersible robots capture full-coverage ultrasonic, visual and other sensor readings from boilers, pressure vessels, tanks, pipelines, ship hulls and decks, which are fused with facility records and operational data inside Cantilever, the company's AI-powered operating platform for the built world. Cantilever quantifies corrosion rates, predicts remaining asset life and prioritizes capital and maintenance decisions for customers across defense, power, oil and gas, steel, pulp and paper, mining and advanced manufacturing. Cantilever is delivered as a closed, authenticated enterprise SaaS at cantilever.app; Gecko Robotics publishes no public developer portal, API documentation, SDKs or self-serve API program, and integrations are arranged through the company directly.
 image: https://cdn.prod.website-files.com/68a59a8ef600b7a70dac7257/690b58695809610def6dc4db_gecko-webclip.jpg
@@ -117,13 +146,24 @@ network: true
 overview: 'Gecko Robotics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Robotics, Artificial Intelligence, Industrial, and Asset Management.
 
 
-  Gecko Robotics'' developer surface includes engineering blog, support, and 13 more developer resources.'
-random_paper: 19
+  Gecko Robotics'' developer surface includes engineering blog, support, and 18 more developer resources.'
+random_paper: 5
 score:
   band: emerging
-  composite: 13.5
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.05
+      facet: regulatory
+      mean: 13.2
+      score: 6.2
+      weight: 0.15
+    base: 17.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.4
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -131,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 13.5
+    operational_transparency: 11.9
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -14,36 +14,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Rea Group Agentic Access
+  name: REA Group Agentic Access
   operation_count: 32
   slug: rea-group-agentic-access
   summary_line: 32 operations · 5 acting
@@ -403,38 +408,58 @@ common:
   title: ''
   type: Security
   url: https://www.rea-group.com/security
+- group: commercial
+  href: https://artifacts.apis.io/rea-group/terms/rea-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rea-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rea-group/eligibility/rea-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rea-group-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rea-group/ai-preferences/rea-group-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rea-group-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rea-group/data-license/rea-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rea-group-data-license.yml
 created: '2026-07-20'
 description: REA Group Limited is an ASX-listed (ASX:REA) digital real estate advertising business headquartered in Melbourne, Australia and majority-owned by News Corp. It operates realestate.com.au and realcommercial.com.au, the property data and analytics brand PropTrack, the Mortgage Choice broking network, and REA India (Housing.com, PropTiger, and Makaan). REA Group's public developer surface is delivered through PropTrack, whose developer portal publishes nine OpenAPI 3.1 documents covering 32 operations - OAuth token issuance, address matching and suggestion, property summary, attributes, planning, tenure, listings and transactions, automated valuations (AVM Sale, Rent, Plus and Pro), PDF valuation and property reports, suburb-level market history, supply and demand, auction results and demographics, plus a Disclaimers API that serves the attribution text PropTrack contractually requires alongside its data. Every service also publishes a live, unauthenticated Stoplight mock server,
   so the contract can be exercised before a commercial agreement is signed. The APIs are documented publicly but are partner-gated - access requires a commercial agreement arranged through an Account Manager, and calls are authenticated with OAuth 2.0 client credentials exchanged for a one-hour JWT bearer token at data.proptrack.com. Alongside PropTrack, REA Group runs the realestate.com.au Partner Portal (partner.realestate.com.au), the integration surface for real estate agencies and their CRM / software providers to publish for-sale and for-rent listings onto realestate.com.au and realcommercial.com.au and to receive buyer and renter enquiries. Listing distribution uses REAXML, REA's long-standing industry-standard XML property feed (schema published at reaxml.realestate.com.au), which the majority of Australian agency CRMs implement, with partner onboarding, API credentials (Client ID + secret) and enquiry delivery managed through the partner portal.
 finops:
 - has_sources: true
   method: derived
-  name: Rea Group Finops
+  name: REA Group Finops
   primary_unit: ''
   service_category: ''
   slug: rea-group-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rea-group.png
 layout: provider
-modified: '2026-07-27T12:00:00Z'
+modified: '2026-07-27'
 name: REA Group
 nav: Providers
 network: true
-overview: 'REA Group publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attributes API, Auction Results API, AVM API, and 22 more. Tagged areas include Real Estate, Property Data, Valuation, AVM, and Market Insights.
+overview: 'REA Group publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Attributes API, Auction Results API, AVM API, and 22 more. Tagged areas include Real Estate, Property Data, Valuation, AVM, and Market Insights.
 
 
   The REA Group catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  REA Group''s developer surface includes pricing, documentation, API reference, getting-started guide, YouTube channel, engineering blog, support, and 38 more developer resources.'
+  REA Group''s developer surface includes pricing, documentation, API reference, getting-started guide, YouTube channel, engineering blog, support, and 42 more developer resources.'
 plans:
-- name: Rea Group Plans
+- name: REA Group Plans
   plan_count: 0
   slug: rea-group-plans
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 16
-  name: Rea Group Rate Limits
+  name: REA Group Rate Limits
   slug: rea-group-rate-limits
 rules:
 - authorship: generated
@@ -451,22 +476,39 @@ rules:
   slug: rea-group-rules
 score:
   band: developing
-  composite: 50.9
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.88
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 57.8
     catalog_earned_first_party: 12.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.4
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 52.2
+    contract_quality: 58.8
     developer_ergonomics: 62.5
     discoverability: 80.4
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -474,7 +516,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 51.3
+  previous_composite: 53.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -491,8 +533,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -500,15 +542,15 @@ score:
 screenshot: https://apis.io/screenshots/rea-group/rea-group-2026-07-27T125400.png
 security:
 - kind: authentication
-  name: Rea Group Authentication
+  name: REA Group Authentication
   slug: rea-group-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Rea Group Domain Security
+  name: REA Group Domain Security
   slug: rea-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Rea Group Vulnerability Disclosure
+  name: REA Group Vulnerability Disclosure
   slug: rea-group-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

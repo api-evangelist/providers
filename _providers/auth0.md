@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 269
+- acting_count: 291
   human_in_the_loop: 11
   name: Auth0 Agentic Access
-  operation_count: 458
+  operation_count: 495
   slug: auth0-agentic-access
-  summary_line: 458 operations · 269 acting · 11 human-in-the-loop
+  summary_line: 495 operations · 291 acting · 11 human-in-the-loop
 api_count: 4
 apis:
 - description: User self-service endpoints for managing authentication factors and account settings. Recently extended with ACR enforcement for sensitive scopes.
@@ -1397,7 +1401,7 @@ apis:
   - id: post_authentication-methods
     intent: Add an authentication method to a user
     question: How do I enroll a phone or TOTP factor for a user on their behalf?
-  phrasing_ops: 37
+  phrasing_ops: 35
   slug: auth0-users-api
 - baseURL: https://your-tenant.auth0.com/api/v2
   baseurl_source: declared
@@ -1455,21 +1459,98 @@ apis:
   baseurl_source: declared
   description: The agents API from Auth0 — 2 operation(s) for agents.
   name: Auth0 Agents API
+  phrasing_intents:
+  - id: get_agents
+    intent: List agents
+    question: Which agents are registered in my tenant?
+  - id: post_agent
+    intent: Create an agent
+    question: How do I register a new agent?
+  - id: get_agent
+    intent: Get an agent
+    question: What client ID and metadata does a given agent have?
+  - id: delete_agent
+    intent: Delete an agent
+    question: How do I remove an agent?
+  - id: patch_agent
+    intent: Update an agent
+    question: Can I rename an existing agent?
+  phrasing_ops: 5
   slug: auth0-agents-api
 - baseURL: https://your-tenant.auth0.com
   baseurl_source: declared
   description: The client-profiles API from Auth0 — 2 operation(s) for client-profiles.
   name: Auth0 Client Profiles API
+  phrasing_intents:
+  - id: get_client_profiles
+    intent: List client profiles
+    question: Which client profiles exist in my tenant?
+  - id: post_client_profile
+    intent: Create a client profile
+    question: How do I govern a fleet of Dynamic CIMD clients with a profile?
+  - id: get_client_profile
+    intent: Get a client profile
+    question: What apply policy does a particular client profile use?
+  - id: delete_client_profile
+    intent: Delete a client profile
+    question: How do I stop a client profile from governing any Dynamic CIMD clients?
+  - id: patch_client_profile
+    intent: Update a client profile
+    question: Can I change the apply policy of an existing client profile?
+  phrasing_ops: 5
   slug: auth0-client-profiles-api
 - baseURL: https://your-tenant.auth0.com
   baseurl_source: declared
   description: The experimentation API from Auth0 — 10 operation(s) for experimentation.
   name: Auth0 Experimentation API
+  phrasing_intents:
+  - id: get_experiments
+    intent: List A/B testing experiments
+    question: Which A/B experiments are running on my tenant?
+  - id: create_experiment
+    intent: Create an A/B experiment
+    question: How do I set up an A/B test for a new login flow?
+  - id: get_experiment
+    intent: Get an A/B experiment
+    question: What allocations does a particular experiment have?
+  - id: delete_experiment
+    intent: Delete an A/B experiment
+    question: How do I permanently delete an A/B experiment?
+  - id: update_experiment
+    intent: Update an A/B experiment
+    question: Can I change the description or status of an existing experiment?
+  - id: advance_experiment_ramp
+    intent: Advance a ramp experiment
+    question: How do I move a ramp experiment to the next exposure level?
+  - id: validate_experiment
+    intent: Check an experiment is ready to activate
+    question: Is an experiment valid and ready to activate?
+  - id: get_feature_flags
+    intent: List feature flags for experiments
+    question: Which feature flags exist for A/B testing?
+  phrasing_ops: 22
   slug: auth0-experimentation-api
 - baseURL: https://your-tenant.auth0.com
   baseurl_source: declared
   description: The rate-limit-policies API from Auth0 — 2 operation(s) for rate-limit-policies.
   name: Auth0 Rate Limit Policies API
+  phrasing_intents:
+  - id: get_rate-limit-policies
+    intent: List rate limit policies
+    question: Which rate limit policies are configured for my API?
+  - id: post_rate-limit-policies
+    intent: Create a rate limit policy
+    question: How do I cap how many requests a client can make to my API?
+  - id: get_rate-limit-policies_by_id
+    intent: Get a rate limit policy
+    question: What are the settings of one rate limit policy?
+  - id: delete_rate-limit-policies_by_id
+    intent: Delete a rate limit policy
+    question: How do I remove a rate limit policy?
+  - id: patch_rate-limit-policies_by_id
+    intent: Update a rate limit policy
+    question: Can I change the rate limit on an existing policy?
+  phrasing_ops: 5
   slug: auth0-rate-limit-policies-api
 arazzos:
 - description: Create a client application, create a connection, and enable the connection for the new client.
@@ -2037,6 +2118,11 @@ common:
   title: ''
   type: SDKLanguages
   url: ''
+- group: other
+  href: https://artifacts.apis.io/auth0/privacy/auth0-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auth0-privacy-policy.yml
 created: '2024-04-14'
 description: Auth0 (now part of Okta) is a leading identity-as-a-service platform providing authentication and authorization for applications, APIs, and AI agents. It implements OpenID Connect, OAuth 2.0, SAML 2.0, WS-Federation, and SCIM, and exposes a Management API (OpenAPI 3.1, 221 paths, 2,567 schemas), an Authentication API, a My Account API, a My Organization API, FGA (Fine-Grained Authorization, OpenFGA / Zanzibar-based), and Auth0 for AI Agents — covering Token Vault, asynchronous authorization, Auth for MCP, and FGA for RAG.
 examples:
@@ -9800,13 +9886,13 @@ modified: '2026-09-16'
 name: Auth0
 nav: Providers
 network: true
-overview: 'Auth0 publishes 79 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Anomaly API, Assertions API, and 76 more. Tagged areas include Auth0, AI Agents, Authentication, Authorization, and FGA.
+overview: 'Auth0 publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 79 APIs, including Actions API, Anomaly API, Assertions API, and 76 more. Tagged areas include Auth0, AI Agents, Authentication, Authorization, and FGA.
 
 
   The Auth0 catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 5 Spectral governance rulesets.
 
 
-  Auth0''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, pricing, support, and 50 more developer resources.'
+  Auth0''s developer surface includes authentication, documentation, getting-started guide, engineering blog, signup flow, pricing, support, and 51 more developer resources.'
 plans:
 - name: Auth0 Plans Pricing
   plan_count: 4
@@ -9814,7 +9900,7 @@ plans:
 - name: Auth0 Price Estimates
   plan_count: 0
   slug: auth0-price-estimates
-random_paper: 2
+random_paper: 14
 rate_limits:
 - limit_count: 14
   name: Auth0 Rate Limits
@@ -9886,37 +9972,65 @@ scopes:
   summary_line: 221 scopes · clientCredentials
 score:
   band: exemplar
-  composite: 72.1
+  composite: 71.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 15.1
+      score: 41.2
+      weight: 0.15
+    - against: base
+      contribution: 0.31
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 61.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.55
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 79.0
     catalog_earned_first_party: 24.0
     catalog_gap: 36.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 70.2
     contract_governance: 27.3
-    contract_quality: 64.8
+    contract_quality: 63.5
     developer_ergonomics: 60.0
-    discoverability: 61.7
-    operational_transparency: 76.3
+    discoverability: 68.3
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 71.8
+  previous_composite: 71.6
   provenance:
     agentic_access: derived
     contracts:
       callable: 0.0
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 0.8
       total: 124
   regulatory:
     applies: true
@@ -9924,8 +10038,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -140,6 +144,11 @@ common:
   title: ''
   type: TikTok
   url: https://www.tiktok.com/@saxbyscoffee
+- group: other
+  href: https://artifacts.apis.io/saxbys-coffee/privacy/saxbys-coffee-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/saxbys-coffee-privacy-policy.yml
 created: '2026-05-23'
 description: Saxbys is a Philadelphia-headquartered hospitality company founded in 2005 by Nick Bayer that operates a small chain of cafes across the U.S. East Coast and Midwest. The brand is unique for its "Experiential Learning Platform" (E.L.P.) — 100% student-run cafes embedded inside college and university campuses. Each E.L.P. cafe is operated by a Student Cafe Executive Officer (SCEO) who takes full responsibility for running the location while earning paid, experiential learning credit. Saxbys describes itself as "a national education company and For Students, By Students" with a mission to "Make Life Better." Saxbys does not publish a public REST API, OpenAPI specification, SDK, developer portal, or partner integration program. The only public digital surfaces are the marketing website (saxbyscoffee.com), location-specific online ordering powered by BentoBox, a "Saxbys Stories" blog, and a mobile ordering / rewards app. The Saxbys GitHub organization exists but currently holds a
   single internal inventory-analyzer repository. This apis.yml records the company as a non-API hospitality + education brand for the API Evangelist network catalog.
@@ -152,13 +161,24 @@ network: true
 overview: 'Saxbys Coffee is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Coffee, Cafe, Hospitality, Food and Beverage, and Quick Service Restaurant.
 
 
-  Saxbys Coffee''s developer surface includes developer portal, engineering blog, and 22 more developer resources.'
-random_paper: 7
+  Saxbys Coffee''s developer surface includes developer portal, engineering blog, and 23 more developer resources.'
+random_paper: 1
 score:
   band: minimal
   composite: 8.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.18
+      facet: regulatory
+      mean: 18.4
+      score: 3.9
+      weight: 0.15
+    base: 10.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.39
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -166,12 +186,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 49.1
-    operational_transparency: 2.6
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -180,14 +200,15 @@ score:
     regions:
     - north-america
   previous_composite: 8.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

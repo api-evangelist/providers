@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 28.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 0
@@ -61,86 +65,294 @@ apis:
   baseurl_source: declared
   description: Manage database branch backups, including listing, creating, and retrieving backup details.
   name: planetscale Backups API
+  phrasing_intents:
+  - id: listBackups
+    intent: List backups of a branch
+    question: What backups exist for a branch?
+  - id: createBackup
+    intent: Create a backup of a branch
+    question: How do I back up a branch?
+  - id: getBackup
+    intent: Get a backup
+    question: When was a specific backup created?
+  - id: deleteBackup
+    intent: Delete a backup
+    question: How do I delete an old backup?
+  phrasing_ops: 4
   slug: planetscale-backups-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Access organization billing data and invoices programmatically.
   name: planetscale Billing API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List an organization's invoices
+    question: How do I see the invoices for my PlanetScale organization?
+  phrasing_ops: 1
   slug: planetscale-billing-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage PgBouncer connection pooling instances for database branches, including creating, listing, resizing, and deleting bouncers.
   name: planetscale Bouncers API
+  phrasing_intents:
+  - id: listBouncers
+    intent: List connection poolers on a branch
+    question: Which PgBouncer connection poolers exist on my database branch?
+  - id: createBouncer
+    intent: Create a connection pooler on a branch
+    question: How do I add a PgBouncer connection pooler to a database branch?
+  - id: getBouncer
+    intent: Get a connection pooler on a branch
+    question: What are the details of one PgBouncer instance on a branch?
+  - id: deleteBouncer
+    intent: Delete a connection pooler on a branch
+    question: How do I remove a PgBouncer connection pooler from a branch?
+  phrasing_ops: 4
   slug: planetscale-bouncers-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage database branches for schema development and safe migrations, including creating, listing, updating, and deleting branches.
   name: planetscale Branches API
+  phrasing_intents:
+  - id: listBranches
+    intent: List a database's branches
+    question: What branches exist on my database?
+  - id: createBranch
+    intent: Create a database branch
+    question: How do I create a new development branch from a parent?
+  - id: getBranch
+    intent: Get a database branch
+    question: Is my branch ready to use, and what cluster size does it have?
+  - id: updateBranch
+    intent: Change a branch's cluster size
+    question: How do I scale up a branch's cluster size?
+  - id: deleteBranch
+    intent: Delete a database branch
+    question: Can I delete a branch that is still in use?
+  - id: lintBranchSchema
+    intent: Lint a branch's schema
+    question: Does my branch's schema have any lint issues?
+  phrasing_ops: 6
   slug: planetscale-branches-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Retrieve available cluster size SKUs for Vitess and Postgres database branches.
   name: planetscale Cluster Sizes API
+  phrasing_intents:
+  - id: listClusterSizes
+    intent: List available cluster sizes
+    question: What cluster sizes can I choose for my database branches?
+  phrasing_ops: 1
   slug: planetscale-cluster-sizes-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage PlanetScale databases, including creating, listing, updating settings, and deleting databases.
   name: planetscale Databases API
+  phrasing_intents:
+  - id: listDatabases
+    intent: List databases in an organization
+    question: Which PlanetScale databases exist in my organization?
+  - id: createDatabase
+    intent: Create a database
+    question: How do I create a new database in my organization?
+  - id: getDatabase
+    intent: Get a database's settings and state
+    question: What is the production branch and state of a database?
+  - id: updateDatabaseSettings
+    intent: Update a database's settings
+    question: How do I require approval for deploy requests on a database?
+  - id: deleteDatabase
+    intent: Delete a database and all its branches
+    question: How do I delete a database and every branch it has?
+  phrasing_ops: 5
   slug: planetscale-databases-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage deploy requests for applying schema changes from development branches to production, including creating, reviewing, queueing, and completing deployments.
   name: planetscale Deploy Requests API
+  phrasing_intents:
+  - id: listDeployRequests
+    intent: List a database's deploy requests
+    question: What schema changes are waiting to be deployed to my database?
+  - id: createDeployRequest
+    intent: Create a deploy request to merge schema changes
+    question: How do I merge schema changes from a dev branch into production?
+  - id: getDeployRequest
+    intent: Get a deploy request's status and changes
+    question: Has my deploy request been approved yet?
+  - id: closeDeployRequest
+    intent: Close a deploy request without deploying
+    question: Can I cancel a deploy request that hasn't been deployed?
+  - id: queueDeployRequest
+    intent: Queue a deploy request for deployment
+    question: How do I start applying schema changes to a branch?
+  - id: listDeployRequestReviews
+    intent: List reviews of a deploy request
+    question: Who has reviewed a deploy request and what did they say?
+  - id: reviewDeployRequest
+    intent: Review a deploy request
+    question: How do I approve or request changes on a schema change request?
+  - id: skipDeployRequestRevert
+    intent: Skip the revert period of a deploy request
+    question: Can I skip the 24-hour revert period after a deploy request?
+  phrasing_ops: 10
   slug: planetscale-deploy-requests-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage IP restriction entries for controlling database access by IP address.
   name: planetscale IP Restrictions API
+  phrasing_intents:
+  - id: listIpRestrictions
+    intent: List IP restrictions on a database
+    question: Which IP addresses are allowed to connect to my database?
+  - id: createIpRestriction
+    intent: Restrict database access to an IP range
+    question: How do I allow only certain IP addresses to connect to my database?
+  phrasing_ops: 2
   slug: planetscale-ip-restrictions-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage members within an organization, including listing, retrieving, updating roles, and removing members.
   name: planetscale Organization Members API
+  phrasing_intents:
+  - id: listOrganizationMembers
+    intent: List members of an organization
+    question: Who are the members of my PlanetScale organization?
+  - id: getOrganizationMember
+    intent: Get one organization member
+    question: What role does a specific member hold in my organization?
+  - id: updateOrganizationMember
+    intent: Change a member's role in an organization
+    question: Can I promote a member to admin in my organization?
+  - id: deleteOrganizationMember
+    intent: Remove a member from an organization
+    question: How do I remove someone from my organization?
+  phrasing_ops: 4
   slug: planetscale-organization-members-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage PlanetScale organizations, including listing organizations and retrieving organization details.
   name: planetscale Organizations API
+  phrasing_intents:
+  - id: listOrganizations
+    intent: List organizations I can access
+    question: Which PlanetScale organizations does my service token have access to?
+  - id: getOrganization
+    intent: Get an organization's details
+    question: What are the details of a specific organization?
+  phrasing_ops: 2
   slug: planetscale-organizations-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage branch passwords and connection credentials for connecting applications to database branches.
   name: planetscale Passwords API
+  phrasing_intents:
+  - id: listPasswords
+    intent: List a branch's connection passwords
+    question: Which connection passwords exist for a PlanetScale branch?
+  - id: createPassword
+    intent: Create a branch connection password
+    question: How do I generate a new password for a branch?
+  - id: getPassword
+    intent: Get a branch password
+    question: What role and expiry does a branch password have?
+  - id: deletePassword
+    intent: Revoke a branch password
+    question: How do I revoke a leaked branch password?
+  - id: renewPassword
+    intent: Extend a branch password's expiry
+    question: Can I extend a branch password's expiry without rotating it?
+  phrasing_ops: 5
   slug: planetscale-passwords-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Analyze and report on query patterns for database branches.
   name: planetscale Query Patterns API
+  phrasing_intents:
+  - id: getQueryPatternsReportStatus
+    intent: Check a query patterns report
+    question: Has my branch's query patterns report finished?
+  phrasing_ops: 1
   slug: planetscale-query-patterns-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage role-based credentials for database access.
   name: planetscale Roles API
+  phrasing_intents:
+  - id: createRole
+    intent: Create role credentials for a branch
+    question: How do I create a role with read-only access to a database branch?
+  phrasing_ops: 1
   slug: planetscale-roles-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: View and manage schema recommendations for optimizing database performance and structure.
   name: planetscale Schema Recommendations API
+  phrasing_intents:
+  - id: listSchemaRecommendations
+    intent: List schema recommendations for a database
+    question: What schema changes does PlanetScale recommend for my database?
+  phrasing_ops: 1
   slug: planetscale-schema-recommendations-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage service tokens for API authentication, including creating, listing, and deleting tokens and their access grants.
   name: planetscale Service Tokens API
+  phrasing_intents:
+  - id: listServiceTokens
+    intent: List service tokens
+    question: Which service tokens exist in my organization?
+  - id: createServiceToken
+    intent: Create a service token
+    question: How do I generate a new API token for my organization?
+  - id: getServiceToken
+    intent: Get a service token
+    question: What permissions does a particular service token have?
+  - id: deleteServiceToken
+    intent: Revoke a service token
+    question: How do I revoke an API token that leaked?
+  - id: listServiceTokenAccesses
+    intent: List a service token's access grants
+    question: Which databases can a service token access?
+  - id: createServiceTokenAccess
+    intent: Grant a service token access to a database
+    question: How do I let an API token access a specific database?
+  phrasing_ops: 6
   slug: planetscale-service-tokens-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage teams within an organization, including creating teams, adding members, and controlling database access.
   name: planetscale Teams API
+  phrasing_intents:
+  - id: listTeams
+    intent: List teams in an organization
+    question: Which teams exist in my PlanetScale organization?
+  - id: createTeam
+    intent: Create a team
+    question: How do I create a new team for my organization?
+  - id: getTeam
+    intent: Get a team
+    question: What are the details of a specific team?
+  - id: updateTeam
+    intent: Rename or redescribe a team
+    question: Can I rename an existing team?
+  - id: deleteTeam
+    intent: Delete a team
+    question: How do I remove a team from my organization?
+  phrasing_ops: 5
   slug: planetscale-teams-api
 - baseURL: https://api.planetscale.com/v1
   baseurl_source: declared
   description: Manage webhook configurations for database event notifications.
   name: planetscale Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List a database's webhooks
+    question: Which webhook URLs are configured for my database?
+  - id: createWebhook
+    intent: Create a webhook for a database
+    question: How do I get database events pushed to my server as HTTP POSTs?
+  phrasing_ops: 2
   slug: planetscale-webhooks-api
 artifact_total: 88
 asyncapis:
@@ -375,7 +587,7 @@ modified: '2026-09-16'
 name: Planetscale
 nav: Providers
 network: true
-overview: 'Planetscale publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backups API, Billing API, Bouncers API, and 17 more. Tagged areas include Database, MySQL, PostgreSQL, and Serverless.
+overview: 'Planetscale publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Backups API, Billing API, Bouncers API, and 17 more. Tagged areas include Database, MySQL, PostgreSQL, and Serverless.
 
 
   The Planetscale catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -386,7 +598,7 @@ plans:
 - name: Planetscale Plans Pricing
   plan_count: 5
   slug: planetscale-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Planetscale Rate Limits
@@ -417,9 +629,26 @@ rules:
   slug: planetscale-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 28.3
+  composite: 28.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.41
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -427,13 +656,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 64.2
+    contract_quality: 66.0
     developer_ergonomics: 19.0
-    discoverability: 42.9
-    operational_transparency: 10.5
-  previous_composite: 28.3
+    discoverability: 50.0
+    operational_transparency: 11.9
+  previous_composite: 28.4
   provenance:
     agentic_access: derived
     contracts:
@@ -446,9 +675,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

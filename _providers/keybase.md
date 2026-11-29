@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.3
-  scored_at: '2026-11-06'
+  score: 6.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Keybase public HTTP JSON API (v1.0). Read-oriented endpoints for user lookup and discovery by social proof, PGP public-key fetch, Merkle-tree root and block retrieval for verification, and the salt/lo
@@ -118,10 +122,21 @@ overview: 'Keybase is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   Keybase''s developer surface includes documentation, API reference, engineering blog, support, CLI, and 9 more developer resources.'
-random_paper: 20
+random_paper: 12
 score:
   band: emerging
-  composite: 22.1
+  composite: 22.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 21.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.22
   coverage:
     artifact_dirs: 18
     catalog_earned: 37.0
@@ -136,8 +151,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 22.1
+    operational_transparency: 14.3
+  previous_composite: 22.2
   provenance:
     conformance: derived
     mcp: derived
@@ -148,8 +163,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

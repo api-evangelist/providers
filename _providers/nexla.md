@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://dataops.nexla.io/nexla-api
@@ -581,6 +585,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/nexla-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexla/terms/nexla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nexla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nexla/privacy/nexla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nexla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nexla/compliance/nexla-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nexla-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nexla/eligibility/nexla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nexla-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nexla/data-license/nexla-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nexla-data-license.yml
 created: '2026-08-26'
 description: 'Nexla is an enterprise data integration and AI-data platform, founded in 2016 and headquartered in San Mateo, California. Its core abstraction is the Nexset — a logical, schema-aware, bi-directionally usable data product that Nexla generates automatically from any connected system. The platform spans ETL/ELT, streaming and CDC, API ingestion and delivery, RAG pipelines and, since 2026, an MCP Tools layer (MCP Studio, MCP Gateway, Agentic Probe) that turns governed Nexsets into task-scoped MCP servers for AI agents. Nexla exposes two public machine-readable contracts: a 274-operation OpenAPI 3.1 REST API covering flows, sources, Nexsets, sinks, credentials, transforms, projects, teams, organizations, access control, notifications, audit logs and metrics; and a 131-operation OpenAPI 3.1 GenAI (RAG + MCPaaS) API covering agentic RAG, nexset filters, skills, tools, toolsets, MCP gateway and audit receipts. First-party clients ship as a Python SDK, a TypeScript/JS SDK, a React embedding
   SDK and a Python CLI. Nexla is SOC 2 Type II, HIPAA, GDPR and CCPA compliant.'
@@ -602,18 +631,18 @@ modified: '2026-09-16'
 name: Nexla
 nav: Providers
 network: true
-overview: 'Nexla publishes 72 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Control API, Approval Requests API, Async Tasks API, and 69 more. Tagged areas include Company, Data Integration, Data Engineering, ETL, and ELT.
+overview: 'Nexla publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 72 APIs, including Access Control API, Approval Requests API, Async Tasks API, and 69 more. Tagged areas include Company, Data Integration, Data Engineering, ETL, and ELT.
 
 
   The Nexla catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nexla''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Nexla''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 35 more developer resources.'
 plans:
 - name: Nexla Plans Pricing
   plan_count: 3
   slug: nexla-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Nexla Rate Limits
@@ -632,10 +661,27 @@ rules:
     warn: 15
   slug: nexla-rules
 score:
-  band: strong
-  composite: 65.9
+  band: exemplar
+  composite: 66.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 61.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.67
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
@@ -643,12 +689,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 54.5
+    contract_quality: 56.4
     developer_ergonomics: 73.2
     discoverability: 68.3
-    operational_transparency: 57.9
+    operational_transparency: 54.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -656,7 +702,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 65.9
+  previous_composite: 66.7
   provenance:
     conformance: first-party
     contracts:
@@ -672,8 +718,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

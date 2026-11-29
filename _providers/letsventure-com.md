@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -89,6 +93,31 @@ common:
   title: ''
   type: Website
   url: https://lvxventures.com
+- group: commercial
+  href: https://artifacts.apis.io/letsventure-com/terms/letsventure-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/letsventure-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/letsventure-com/privacy/letsventure-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/letsventure-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/letsventure-com/eligibility/letsventure-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/letsventure-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/letsventure-com/ai-preferences/letsventure-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/letsventure-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/letsventure-com/data-license/letsventure-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/letsventure-com-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -112,33 +141,38 @@ network: true
 overview: 'LetsVenture is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Investment, Marketplace, Startups, and Artificial Intelligence.
 
 
-  LetsVenture''s developer surface includes signup flow and 10 more developer resources.'
+  LetsVenture''s developer surface includes signup flow and 15 more developer resources.'
 random_paper: 21
 score:
   band: emerging
-  composite: 11.6
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.14
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 52.7
-    operational_transparency: 2.6
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: not_a_repo
-  previous_composite: 13.4
+    discoverability: 53.6
+    operational_transparency: 4.8
+  previous_composite: 14.1
   provenance:
     mcp: derived
   regulatory:
@@ -146,9 +180,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,7 +191,7 @@ score:
 screenshot: https://apis.io/screenshots/letsventure-com/letsventure-com-2026-11-03T134817.png
 security:
 - kind: domain-security
-  name: Letsventure Com Domain Security
+  name: LetsVenture Domain Security
   slug: letsventure-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: letsventure-com

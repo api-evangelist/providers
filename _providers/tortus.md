@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'TypeScript Embed SDK plus the server-side launch endpoint used to embed AI-powered medical consultations, dictations and meetings into a healthcare application. The backend mints a short-lived launch '
@@ -155,6 +159,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tortus-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tortus/privacy/tortus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tortus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tortus/compliance/tortus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tortus-compliance.yml
 created: '2026-07-17'
 description: TORTUS is a healthcare AI company whose ambient voice technology (AVT) platform automatically transcribes and documents clinical consultations. It captures speaker-diarized, locally-encrypted audio, generates structured clinical notes, letters and referrals, suggests diagnostic and procedural codes, and files findings into the electronic health record after clinician approval. TORTUS is live across 1,000+ NHS organisations with 2.5M+ consultations processed and integrates with Epic, EMIS Health, TPP SystmOne, Oracle Health, Access Rio and Medicus. Developers embed the experience with the TORTUS Embed SDK (@tortus-ai/embed-client), a TypeScript client that mounts a sandboxed iframe and authenticates via short-lived launch tokens minted server-side against the api.tortus.ai launch endpoint. TORTUS is a UKCA Class IIa medical device with ISO 27001, ISO 13485, Cyber Essentials Plus, NHS DTAC and DSPT posture.
 image: https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/0dbb3f54-9b72-4a98-8408-b287decae2b3/id-preview-17c5b15e--d126be98-e1f2-44fe-a8b2-bc92ca2cb3f8.lovable.app-1780992136068.png
@@ -166,13 +180,24 @@ network: true
 overview: 'Tortus is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Artificial Intelligence, Ambient Clinical Documentation, and Medical Scribe.
 
 
-  Tortus'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 17 more developer resources.'
-random_paper: 17
+  Tortus'' developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 19 more developer resources.'
+random_paper: 13
 score:
   band: thin
-  composite: 28.8
+  composite: 29.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 12.1
+      score: 11.0
+      weight: 0.15
+    base: 29.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.49
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -180,13 +205,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 28.8
+    operational_transparency: 19.0
+  previous_composite: 29.5
   provenance:
     conformance: first-party
   regulatory:
@@ -194,9 +219,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

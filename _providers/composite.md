@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -97,6 +101,31 @@ common:
   title: ''
   type: SignUp
   url: https://composite.com
+- group: commercial
+  href: https://artifacts.apis.io/composite/terms/composite-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/composite-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/composite/privacy/composite-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/composite-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/composite/eligibility/composite-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/composite-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/composite/ai-preferences/composite-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/composite-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/composite/data-license/composite-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/composite-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: The provider's website renders only a JavaScript shell, preventing machine‑readable API documentation from being accessed.
@@ -116,24 +145,35 @@ network: true
 overview: 'Composite is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Automation, Browser, Software-as-a-Service, and Productivity.
 
 
-  Composite''s developer surface includes engineering blog, support, pricing, signup flow, and 9 more developer resources.'
-random_paper: 19
+  Composite''s developer surface includes engineering blog, support, pricing, signup flow, and 14 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 11.8
+  composite: 18.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 19.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.51
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
+    developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
   jurisdiction:
@@ -147,7 +187,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.7
+  previous_composite: 18.5
   provenance:
     mcp: derived
   regulatory:
@@ -155,10 +195,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

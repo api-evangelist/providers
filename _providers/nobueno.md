@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.nobueno.com/api
@@ -358,14 +362,14 @@ modified: '2026-07-20'
 name: NoBueno
 nav: Providers
 network: true
-overview: 'NoBueno publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Bitcoin API, Categories API, and 28 more. Tagged areas include Company, Job, Recruiting, Hiring, and Talent.
+overview: 'NoBueno publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Admin API, Bitcoin API, Categories API, and 28 more. Tagged areas include Company, Job, Recruiting, Hiring, and Talent.
 
 
   The NoBueno catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   NoBueno''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -382,8 +386,25 @@ rules:
 score:
   band: emerging
   composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.2
+      facet: regulatory
+      mean: 18.8
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.7
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -393,7 +414,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.5
+    contract_quality: 44.1
     developer_ergonomics: 30.4
     discoverability: 73.2
     operational_transparency: 0.0
@@ -412,9 +433,9 @@ score:
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -422,11 +443,11 @@ score:
 screenshot: https://apis.io/screenshots/nobueno/nobueno-2026-10-11T191205.png
 security:
 - kind: authentication
-  name: Nobueno Authentication
+  name: NoBueno Authentication
   slug: nobueno-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Nobueno Domain Security
+  name: NoBueno Domain Security
   slug: nobueno-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

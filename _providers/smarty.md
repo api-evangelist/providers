@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -55,26 +59,84 @@ apis:
   baseurl_source: declared
   description: The Lookup API from Smarty — 3 operation(s) for lookup.
   name: Smarty Lookup API
+  phrasing_intents:
+  - id: get-lookup
+    intent: Suggest international addresses as someone types
+    question: Can I autocomplete a customer's address abroad while they type it?
+  - id: get-lookup-id
+    intent: Expand an autocomplete suggestion into full addresses
+    question: How do I see the individual addresses inside a grouped autocomplete suggestion?
+  - id: lookup-get
+    intent: Look up a US ZIP Code or city and state
+    question: What ZIP Code goes with a given city and state in the US?
+  - id: lookup-post
+    intent: Look up many US ZIP Codes in one batch
+    question: Can I check up to 100 ZIP Codes and cities in a single request?
+  phrasing_ops: 4
   slug: smarty-lookup-api
 - baseURL: https://us-street.api.smarty.com/street-address
   baseurl_source: declared
   description: The street-address API from Smarty — 1 operation(s) for street-address.
   name: Smarty Street Address API
+  phrasing_intents:
+  - id: get-street-address
+    intent: Check that one US mailing address is real
+    question: How do I check that a customer's US mailing address is real?
+  - id: post-street-address
+    intent: Verify a batch of US mailing addresses
+    question: Can I validate up to 100 customer addresses in one go?
+  phrasing_ops: 2
   slug: smarty-street-address-api
 - baseURL: https://us-street.api.smarty.com/street-address
   baseurl_source: declared
   description: The us-enrichment API from Smarty — 8 operation(s) for us-enrichment.
   name: Smarty Us Enrichment API
+  phrasing_intents:
+  - id: get-lookup-smartykey-property
+    intent: Get property and tax data for a known SmartyKey
+    question: Can I pull tax assessor and recorder data for a property I already have a SmartyKey for?
+  - id: get-lookup-property
+    intent: Get property and tax data by street address
+    question: How do I look up tax assessor details for a building by its street address?
+  - id: get-lookup-smartykey-geo
+    intent: Get census block and tract for a SmartyKey
+    question: Which census tract is a property in if I already have its SmartyKey?
+  - id: get-lookup-geo
+    intent: Get census block and tract by street address
+    question: How do I find the census tract for a street address?
+  - id: get-lookup-smartykey-secondary
+    intent: List the units at a building by SmartyKey
+    question: Can I list every apartment or suite at a building I have a SmartyKey for?
+  - id: get-lookup-secondary
+    intent: List the units at a building by street address
+    question: How do I see all apartment numbers at a street address?
+  - id: get-lookup-smartykey-secondary-count
+    intent: Count the units at a building by SmartyKey
+    question: How many units are there at a building with a given SmartyKey?
+  - id: get-lookup-secondary-count
+    intent: Count the units at a building by street address
+    question: How many apartments are at a given street address?
+  phrasing_ops: 8
   slug: smarty-us-enrichment-api
 - baseURL: https://us-street.api.smarty.com/street-address
   baseurl_source: declared
   description: The US Extract API API from Smarty — 1 operation(s) for us extract api.
   name: Smarty US Extract API
+  phrasing_intents:
+  - id: post-extract
+    intent: Pull US addresses out of free text
+    question: Can I find and verify the addresses buried in an email or document?
+  phrasing_ops: 1
   slug: smarty-us-extract-api-api
 - baseURL: https://us-street.api.smarty.com/street-address
   baseurl_source: declared
   description: The Verify API from Smarty — 1 operation(s) for verify.
   name: Smarty Verify API
+  phrasing_intents:
+  - id: get-verify
+    intent: Verify an international mailing address
+    question: How do I check that an overseas customer's address is valid?
+  phrasing_ops: 1
   slug: smarty-verify-api
 artifact_total: 29
 collections:
@@ -249,7 +311,7 @@ modified: '2026-09-16'
 name: Smarty
 nav: Providers
 network: true
-overview: 'Smarty publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Lookup API, Street Address API, Us Enrichment API, and 2 more. Tagged areas include Address Verification, Geocoding, Address Autocomplete, ZIP Code, and Address Intelligence.
+overview: 'Smarty publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Lookup API, Street Address API, Us Enrichment API, and 2 more. Tagged areas include Address Verification, Geocoding, Address Autocomplete, ZIP Code, and Address Intelligence.
 
 
   The Smarty catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -260,7 +322,7 @@ plans:
 - name: Smarty Plans Pricing
   plan_count: 5
   slug: smarty-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 3
   name: Smarty Rate Limits
@@ -279,23 +341,40 @@ rules:
   slug: smarty-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.45
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 64.8
     catalog_earned_first_party: 0.0
     catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 23.5
-    contract_quality: 60.9
+    contract_quality: 66.4
     developer_ergonomics: 25.0
     discoverability: 71.4
-    operational_transparency: 42.1
-  previous_composite: 37.8
+    operational_transparency: 40.5
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     contracts:
@@ -308,9 +387,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

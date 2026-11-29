@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 29.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 86
   human_in_the_loop: 0
@@ -991,7 +995,7 @@ modified: '2026-06-13'
 name: Propertyware
 nav: Providers
 network: true
-overview: 'Propertyware publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting API, Bills API, Buildings API, and 11 more. Tagged areas include Property Management, Real Estate, Rental Properties, Single-Family Rental, and Leases.
+overview: 'Propertyware publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounting API, Bills API, Buildings API, and 11 more. Tagged areas include Property Management, Real Estate, Rental Properties, Single-Family Rental, and Leases.
 
 
   The Propertyware catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -1002,7 +1006,7 @@ plans:
 - name: Propertyware Plans Pricing
   plan_count: 3
   slug: propertyware-plans-pricing
-random_paper: 12
+random_paper: 6
 rate_limits:
 - limit_count: 0
   name: Propertyware Rate Limits
@@ -1021,7 +1025,24 @@ rules:
   slug: propertyware-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.8
+  composite: 31.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.47
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.3
@@ -1031,13 +1052,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 59.6
+    contract_quality: 65.6
     developer_ergonomics: 19.0
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 31.8
+    operational_transparency: 14.3
+  previous_composite: 31.5
   provenance:
     agentic_access: derived
     contracts:
@@ -1050,9 +1071,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

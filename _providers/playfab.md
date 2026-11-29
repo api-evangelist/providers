@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.0
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
-  human_in_the_loop: 0
-  name: Playfab Agentic Access
-  operation_count: 13
+- acting_count: 1010
+  human_in_the_loop: 34
+  name: PlayFab Agentic Access
+  operation_count: 1550
   slug: playfab-agentic-access
-  summary_line: 13 operations · 13 acting
+  summary_line: 1550 operations · 1010 acting · 34 human-in-the-loop
 api_count: 18
 apis:
 - baseURL: https://titleId.playfabapi.com/Client
@@ -349,7 +353,7 @@ description: PlayFab is Microsoft Azure's backend-as-a-service for live games. P
 finops:
 - has_sources: false
   method: generated
-  name: Playfab Finops
+  name: PlayFab Finops
   primary_unit: ''
   service_category: API
   slug: playfab-finops
@@ -372,7 +376,7 @@ modified: '2026-11-05'
 name: PlayFab
 nav: Providers
 network: true
-overview: 'PlayFab publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client API, Server API, Admin API, and 17 more. Tagged areas include Authentication, Microsoft Azure, Backend, Backend-as-a-Service, and CloudScript.
+overview: 'PlayFab publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Client API, Server API, Admin API, and 17 more. Tagged areas include Authentication, Microsoft Azure, Backend, Backend-as-a-Service, and Cloud Script.
 
 
   The PlayFab catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -380,13 +384,13 @@ overview: 'PlayFab publishes 20 API contracts indexed on the [APIs.io](https://a
 
   PlayFab''s developer surface includes authentication, developer portal, documentation, API reference, getting-started guide, pricing, release notes, and 33 more developer resources.'
 plans:
-- name: Playfab Plans Pricing
+- name: PlayFab Plans Pricing
   plan_count: 1
   slug: playfab-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Playfab Rate Limits
+  name: PlayFab Rate Limits
   slug: playfab-rate-limits
 rules:
 - authorship: generated
@@ -402,24 +406,41 @@ rules:
     warn: 12
   slug: playfab-rules
 score:
-  band: developing
-  composite: 51.8
+  band: strong
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 51.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.21
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 69.8
     catalog_earned_first_party: 0.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 62.3
+    contract_quality: 69.8
     developer_ergonomics: 54.2
-    discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 41.7
+    discoverability: 82.1
+    operational_transparency: 47.6
+  previous_composite: 59.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -427,7 +448,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 19
+      total: 37
     mcp: derived
     skills: derived
   regulatory:
@@ -436,20 +457,20 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/playfab/playfab-2026-06-20T191806.png
 security:
 - kind: authentication
-  name: Playfab Authentication
+  name: PlayFab Authentication
   slug: playfab-authentication
   summary_line: apiKey · 4 schemes
 - kind: domain-security
-  name: Playfab Domain Security
+  name: PlayFab Domain Security
   slug: playfab-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -464,7 +485,7 @@ tags:
 - Microsoft Azure
 - Backend
 - Backend-as-a-Service
-- CloudScript
+- Cloud Script
 - Economy
 - Game Backend
 - Game Development

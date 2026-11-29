@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Merchant-facing payment API for GCash mini programs — cashier payment, payment inquiry, refund and refund inquiry, plus OAuth2 user authorization (authCode -> applyToken). Signed requests (Client-Id +
@@ -151,6 +155,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/gcash-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/gcash/terms/gcash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/gcash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/gcash/privacy/gcash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gcash-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/gcash/eligibility/gcash-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/gcash-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/gcash/ai-preferences/gcash-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/gcash-ai-preferences.yml
 created: '2026-07-17'
 description: 'GCash (operated by Mynt / G-Xchange, Inc.) is the Philippines'' largest mobile wallet and e-money platform, offering payments, transfers, QR checkout, bills payment, savings, lending and insurance to tens of millions of users. For developers and businesses it exposes a partner-gated API surface: the GCash API Portal (discover and subscribe to API products such as In-Store QR, Webpay, GLife and Funds Disbursement) and the GCash Mini Program Open API, which lets merchants build in-app mini programs with cashier payments, refunds and user authorization. API requests are secured with per-request RSA256/ECC224 signatures plus an OAuth2 authorization-code user flow, with idempotent payment operations and asynchronous webhook notifications. This profile was seeded as a portfolio lead and enriched from GCash''s public developer documentation.'
 image: https://logo.clearbit.com/gcash.com
@@ -165,13 +189,24 @@ overview: 'GCash is listed with 1 API on the [APIs.io](https://apis.io/) network
   The GCash catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  GCash''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 16 more developer resources.'
-random_paper: 14
+  GCash''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 20 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 35.2
+  composite: 36.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    base: 35.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.74
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -179,12 +214,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 52.4
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -192,7 +227,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 35.2
+  previous_composite: 36.7
   provenance:
     conformance: derived
     mcp: derived
@@ -202,8 +237,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,15 +247,15 @@ score:
 screenshot: https://apis.io/screenshots/gcash/gcash-2026-07-25T215519.png
 security:
 - kind: authentication
-  name: Gcash Authentication
+  name: GCash Authentication
   slug: gcash-authentication
   summary_line: signature/oauth2 · 3 schemes
 - kind: domain-security
-  name: Gcash Domain Security
+  name: GCash Domain Security
   slug: gcash-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Gcash Vulnerability Disclosure
+  name: GCash Vulnerability Disclosure
   slug: gcash-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: gcash

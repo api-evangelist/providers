@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 16.0
+  scored_at: '2026-11-28'
 api_count: 13
 apis:
 - description: CallFire API provides voice calls, SMS, and related communication services.
@@ -103,7 +107,7 @@ apis:
   description: The Utils API from Callfire — 1 operation(s) for utils.
   name: Callfire Utils API
   slug: callfire-utils-api
-artifact_total: 26
+artifact_total: 28
 asyncapis:
 - description: ''
   name: Callfire Webhooks
@@ -239,6 +243,26 @@ common:
   title: ''
   type: Compliance
   url: https://www.callfire.com/legal/compliance
+- group: commercial
+  href: https://artifacts.apis.io/callfire/terms/callfire-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/callfire-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/callfire/privacy/callfire-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/callfire-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/callfire/eligibility/callfire-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/callfire-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/callfire/data-license/callfire-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/callfire-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -275,6 +299,12 @@ json_schemas:
 - name: PostV2CallsBroadcastsBroadcastidIdResponse
   property_count: 1
   slug: callfire-post-v2-calls-broadcasts-broadcastid-id-response
+- name: PostV2ContactsListsResponse
+  property_count: 1
+  slug: callfire-post-v2-contacts-lists-response
+- name: PostV2ContactsListsUploadResponse
+  property_count: 1
+  slug: callfire-post-v2-contacts-lists-upload-response
 - name: PostV2V2IdResponse
   property_count: 1
   slug: callfire-post-v2-v2-id-response
@@ -294,7 +324,7 @@ overview: 'Callfire is listed with 13 APIs on the [APIs.io](https://apis.io/) ne
   The Callfire catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Callfire''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Callfire''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Callfire Plans Pricing
   plan_count: 5
@@ -302,7 +332,7 @@ plans:
 - name: Callfire Price Estimates
   plan_count: 0
   slug: callfire-price-estimates
-random_paper: 18
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -317,24 +347,41 @@ rules:
     warn: 1
   slug: callfire-rules
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.24
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.2
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 32.2
-    developer_ergonomics: 29.8
-    discoverability: 72.3
-    operational_transparency: 28.9
-  previous_composite: 51.0
+    contract_quality: 33.4
+    developer_ergonomics: 52.4
+    discoverability: 83.9
+    operational_transparency: 35.7
+  previous_composite: 51.2
   provenance:
     conformance: derived
     contracts:
@@ -348,10 +395,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

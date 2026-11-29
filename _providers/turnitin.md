@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: RESTful API for integrating Turnitin's integrity services into third-party platforms — submit a document, generate a Similarity Report, and display it to users. Authenticates with an integration-insta
@@ -161,6 +165,31 @@ common:
   title: ''
   type: APIReference
   url: https://developers.turnitin.com/turnitin-core-api/documentation
+- group: commercial
+  href: https://artifacts.apis.io/turnitin/terms/turnitin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/turnitin-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/turnitin/privacy/turnitin-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/turnitin-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/turnitin/eligibility/turnitin-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/turnitin-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/turnitin/ai-preferences/turnitin-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/turnitin-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/turnitin/data-license/turnitin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/turnitin-data-license.yml
 created: '2026-07-17'
 description: Turnitin is an academic and research integrity company that for more than 20 years has provided plagiarism/similarity detection, AI-writing detection, online grading, and feedback tools for educators, researchers, and publishers. Its market-leading integrity services are exposed to third-party platforms through the RESTful Turnitin Core API (TCA), which lets an integrating product submit a document, generate a Similarity Report, and display it to users without leaving the host platform, plus a Learning Tools Interoperability (LTI) path for LMS integrations. TCA is SOC2 compliant and runs across international data centers. Turnitin was surfaced as a portfolio company of Norwest Venture Partners and enriched into the API Evangelist network from its public developer documentation.
 image: https://www.turnitin.com/themes/turnitin/img/turnitin-icon-rgb.jpg
@@ -172,13 +201,24 @@ network: true
 overview: 'Turnitin is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Academic Integrity, and Plagiarism Detection.
 
 
-  Turnitin''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 19 more developer resources.'
-random_paper: 5
+  Turnitin''s developer surface includes documentation, API reference, support, engineering blog, authentication, sandbox, and 24 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 35.9
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.71
+      facet: regulatory
+      mean: 18.4
+      score: 43.1
+      weight: 0.15
+    base: 35.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.76
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -186,13 +226,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 52.4
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 35.9
+    operational_transparency: 28.6
+  previous_composite: 38.8
   provenance:
     conformance: first-party
   regulatory:
@@ -201,8 +241,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 43.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

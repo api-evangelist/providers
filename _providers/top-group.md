@@ -13,52 +13,60 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Accounts API from TOP Group (The Open Platform) — 22 operation(s) for accounts.
   name: TOP Group (The Open Platform) Accounts API
   slug: top-group-accounts-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 4
   description: The Blockchain API from TOP Group (The Open Platform) — 22 operation(s) for blockchain.
   name: TOP Group (The Open Platform) Blockchain API
   slug: top-group-blockchain-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Connect API from TOP Group (The Open Platform) — 2 operation(s) for connect.
   name: TOP Group (The Open Platform) Connect API
   slug: top-group-connect-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The DNS API from TOP Group (The Open Platform) — 4 operation(s) for dns.
   name: TOP Group (The Open Platform) DNS API
   slug: top-group-dns-api
@@ -74,21 +82,25 @@ apis:
   slug: top-group-events-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The ExtraCurrency API from TOP Group (The Open Platform) — 1 operation(s) for extracurrency.
   name: TOP Group (The Open Platform) ExtraCurrency API
   slug: top-group-extracurrency-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Gasless API from TOP Group (The Open Platform) — 3 operation(s) for gasless.
   name: TOP Group (The Open Platform) Gasless API
   slug: top-group-gasless-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Jettons API from TOP Group (The Open Platform) — 6 operation(s) for jettons.
   name: TOP Group (The Open Platform) Jettons API
   slug: top-group-jettons-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 3
   description: The Lite Server API from TOP Group (The Open Platform) — 16 operation(s) for lite server.
   name: TOP Group (The Open Platform) Lite Server API
   slug: top-group-lite-server-api
@@ -104,6 +116,7 @@ apis:
   slug: top-group-multisig-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The NFT API from TOP Group (The Open Platform) — 8 operation(s) for nft.
   name: TOP Group (The Open Platform) NFT API
   slug: top-group-nft-api
@@ -114,21 +127,25 @@ apis:
   slug: top-group-purchases-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rates API from TOP Group (The Open Platform) — 3 operation(s) for rates.
   name: TOP Group (The Open Platform) Rates API
   slug: top-group-rates-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Rewards API from TOP Group (The Open Platform) — 5 operation(s) for rewards.
   name: TOP Group (The Open Platform) Rewards API
   slug: top-group-rewards-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Staking API from TOP Group (The Open Platform) — 4 operation(s) for staking.
   name: TOP Group (The Open Platform) Staking API
   slug: top-group-staking-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Storage API from TOP Group (The Open Platform) — 1 operation(s) for storage.
   name: TOP Group (The Open Platform) Storage API
   slug: top-group-storage-api
@@ -137,23 +154,25 @@ apis:
   description: The Traces API from TOP Group (The Open Platform) — 2 operation(s) for traces.
   name: TOP Group (The Open Platform) Traces API
   slug: top-group-traces-api
-- baseURL: https://tonapi.io
-  baseurl_source: declared
+- baseURL: https://rt.tonapi.io
+  baseurl_source: contract
   description: The Usage Stats API from TOP Group (The Open Platform) — 1 operation(s) for usage stats.
   name: TOP Group (The Open Platform) Usage Stats API
   slug: top-group-usage-stats-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Utilities API from TOP Group (The Open Platform) — 4 operation(s) for utilities.
   name: TOP Group (The Open Platform) Utilities API
   slug: top-group-utilities-api
 - baseURL: https://tonapi.io
   baseurl_source: declared
+  conformant_ops: 1
   description: The Wallet API from TOP Group (The Open Platform) — 6 operation(s) for wallet.
   name: TOP Group (The Open Platform) Wallet API
   slug: top-group-wallet-api
-- baseURL: https://tonapi.io
-  baseurl_source: declared
+- baseURL: https://rt.tonapi.io
+  baseurl_source: contract
   description: The Webhooks API from TOP Group (The Open Platform) — 15 operation(s) for webhooks.
   name: TOP Group (The Open Platform) Webhooks API
   slug: top-group-webhooks-api
@@ -383,6 +402,26 @@ common:
   title: ''
   type: DataModel
   url: data-model/top-group-data-model.yml
+- group: commercial
+  href: https://artifacts.apis.io/top-group/terms/top-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/top-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/top-group/privacy/top-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/top-group-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/top-group/eligibility/top-group-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/top-group-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/top-group/data-license/top-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/top-group-data-license.yml
 created: '2026-07-17'
 description: 'TOP Group (The Open Platform, top.co) is the tech company fueling the Telegram economy, connecting Telegram''s billion-user audience to the TON blockchain through in-house retail products and builder solutions. TOP operates two flagship companies: Wallet in Telegram (100M+ users) and TOP Labs, a venture builder behind 25+ Telegram/TON ecosystem projects including Tonkeeper (acquired 100% in January 2026), TON API, Getgems, STON.fi, Notcoin, and Tribute. Founded by Andrew Rogozov and backed by Ribbit Capital, TOP is the first unicorn in the TON-Telegram ecosystem, valued at $1 billion. Its developer surface centers on TON API (tonapi.io) - the indexed REST, streaming, and webhooks API to the TON blockchain - and the TON Console developer platform (tonconsole.com). Surfaced as a portfolio company of ribbit-capital and enriched by the API Evangelist pipeline.'
 graphqls:
@@ -395,17 +434,17 @@ modified: '2026-07-21'
 name: TOP Group (The Open Platform)
 nav: Providers
 network: true
-overview: 'TOP Group (The Open Platform) publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Blockchain API, Connect API, and 20 more. Tagged areas include Company, Blockchain, TON, Telegram, and Cryptocurrency.
+overview: 'TOP Group (The Open Platform) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Accounts API, Blockchain API, Connect API, and 20 more. Tagged areas include Company, Blockchain, TON, Telegram, and Cryptocurrency.
 
 
   The TOP Group (The Open Platform) catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TOP Group (The Open Platform)''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 26 more developer resources.'
+  TOP Group (The Open Platform)''s developer surface includes engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, support, and 30 more developer resources.'
 random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Top Group Rate Limits
+  name: TOP Group (The Open Platform) Rate Limits
   slug: top-group-rate-limits
 rules:
 - authorship: generated
@@ -422,23 +461,46 @@ rules:
   slug: top-group-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 44.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 19.5
+      score: 17.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.62
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 51.0
+    contract_quality: 53.0
     developer_ergonomics: 63.7
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 42.4
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.6
   provenance:
     conformance: derived
     contracts:
@@ -453,9 +515,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 22.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -463,11 +525,11 @@ score:
 screenshot: https://apis.io/screenshots/top-group/top-group-2026-08-17T082406.png
 security:
 - kind: authentication
-  name: Top Group Authentication
+  name: TOP Group (The Open Platform) Authentication
   slug: top-group-authentication
   summary_line: http-bearer/apiKey · 3 schemes
 - kind: domain-security
-  name: Top Group Domain Security
+  name: TOP Group (The Open Platform) Domain Security
   slug: top-group-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -123,6 +127,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/crafting-inc-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/crafting-inc/terms/crafting-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crafting-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crafting-inc/privacy/crafting-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crafting-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crafting-inc/eligibility/crafting-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crafting-inc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/crafting-inc/ai-preferences/crafting-inc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/crafting-inc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/crafting-inc/data-license/crafting-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/crafting-inc-data-license.yml
 created: '2026-07-17'
 description: Crafting, Inc. (crafting.dev) is a Silicon Valley AI DevOps company building infrastructure for the agentic era. Its platform gives autonomous coding agents and engineers controlled, production-like access to real infrastructure, dependencies, credentials, tests, and validation inside secure, isolated "sandboxes" so they can run, test, validate, iterate, and ship autonomously with enterprise-grade guardrails across multiple clouds and regions. Crafting is consumed through the `cs` command-line tool, a Web Console, a Terraform provider, and a GitHub Action rather than a public REST API, and is used by engineering teams at Brex, Faire, Webflow, Lime, Verkada, Instabase, and Persona. Documentation is hosted at docs.sandboxes.cloud.
 image: https://cdn.prod.website-files.com/68cb484593353a116fbd329a/69781817f8c5c0741ab17bfa_Avatar%20256.png
@@ -134,13 +163,24 @@ network: true
 overview: 'Crafting is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, AI Sandboxes, Coding Agents, and Developer Environments.
 
 
-  Crafting''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, CLI, authentication, and 12 more developer resources.'
-random_paper: 5
+  Crafting''s developer surface includes documentation, getting-started guide, engineering blog, support, signup flow, CLI, authentication, and 17 more developer resources.'
+random_paper: 9
 score:
   band: thin
-  composite: 27.2
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 28.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.94
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -148,21 +188,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 57.1
     discoverability: 55.4
-    operational_transparency: 21.1
-  previous_composite: 27.2
+    operational_transparency: 21.4
+  previous_composite: 28.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,11 +212,11 @@ score:
 screenshot: https://apis.io/screenshots/crafting-inc/crafting-inc-2026-07-25T210635.png
 security:
 - kind: authentication
-  name: Crafting Inc Authentication
+  name: Crafting Authentication
   slug: crafting-inc-authentication
   summary_line: token/sso/mutualTLS · 5 schemes
 - kind: domain-security
-  name: Crafting Inc Domain Security
+  name: Crafting Domain Security
   slug: crafting-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: crafting-inc

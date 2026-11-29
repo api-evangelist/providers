@@ -22,16 +22,19 @@ agent_readiness:
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 51.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 20
   human_in_the_loop: 1
-  name: Verifly Email Agentic Access
-  operation_count: 30
+  name: verifly-email Agentic Access
+  operation_count: 36
   slug: verifly-email-agentic-access
-  summary_line: 30 operations · 15 acting · 1 human-in-the-loop
+  summary_line: 36 operations · 20 acting · 1 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://verifly.email
@@ -107,7 +111,7 @@ apis:
   description: The Verify API from verifly-email — 2 operation(s) for verify.
   name: verifly-email Verify API
   slug: verifly-email-verify-api
-artifact_total: 31
+artifact_total: 40
 common:
 - group: agent
   href: https://artifacts.apis.io/verifly-email/agentic-access/verifly-email-agentic-access.yml
@@ -246,10 +250,39 @@ common:
   title: ''
   type: SignUp
   url: https://verifly.email/register
+- group: commercial
+  href: https://artifacts.apis.io/verifly-email/terms/verifly-email-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verifly-email-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/verifly-email/privacy/verifly-email-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/verifly-email-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/verifly-email/eligibility/verifly-email-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/verifly-email-eligibility.yml
 created: '2026-10-31'
 description: Fast, accurate email verification API, single, batch, and async bulk verification (up to 1M) with disposable detection, role filtering, catch-all and SMTP checks, plus a native MCP server for AI agents. Pay-as-you-go, credits never expire.
+finops:
+- has_sources: true
+  method: derived
+  name: verifly-email Finops
+  primary_unit: ''
+  service_category: ''
+  slug: verifly-email-finops
+  template: true
 image: https://verifly.email/favicon.svg
 json_schemas:
+- name: CheckoutRequest
+  property_count: 4
+  slug: verifly-email-checkout-request
+- name: CryptoCheckoutResult
+  property_count: 10
+  slug: verifly-email-crypto-checkout-result
 - name: DomainHealthResult
   property_count: 8
   slug: verifly-email-domain-health-result
@@ -265,9 +298,27 @@ json_schemas:
 - name: FileProcessResult
   property_count: 6
   slug: verifly-email-file-process-result
+- name: HistoryResult
+  property_count: 2
+  slug: verifly-email-history-result
 - name: Job
   property_count: 14
   slug: verifly-email-job
+- name: RegisterRequest
+  property_count: 2
+  slug: verifly-email-register-request
+- name: RegisterResult
+  property_count: 4
+  slug: verifly-email-register-result
+- name: SimpleCryptoRequest
+  property_count: 3
+  slug: verifly-email-simple-crypto-request
+- name: SimpleCryptoResult
+  property_count: 10
+  slug: verifly-email-simple-crypto-result
+- name: StripeCheckoutResult
+  property_count: 6
+  slug: verifly-email-stripe-checkout-result
 - name: UsageResult
   property_count: 7
   slug: verifly-email-usage-result
@@ -288,24 +339,24 @@ modified: '2026-10-31'
 name: verifly-email
 nav: Providers
 network: true
-overview: 'verifly-email publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Billing API, Clean API, and 8 more. Tagged areas include Email Verification, MCP, Developer Tools, Verification, and Company.
+overview: 'verifly-email publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Billing API, Clean API, and 8 more. Tagged areas include Email Verification, MCP, Developer Tools, Verification, and Company.
 
 
   The verifly-email catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  verifly-email''s developer surface includes changelog, pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, and 23 more developer resources.'
+  verifly-email''s developer surface includes changelog, pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, and 26 more developer resources.'
 plans:
-- name: Verifly Email Plans Pricing
+- name: verifly-email Plans Pricing
   plan_count: 1
   slug: verifly-email-plans-pricing
-- name: Verifly Email Plans
+- name: verifly-email Plans
   plan_count: 1
   slug: verifly-email-plans
-random_paper: 14
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Verifly Email Rate Limits
+  name: verifly-email Rate Limits
   slug: verifly-email-rate-limits
 rules:
 - authorship: generated
@@ -321,29 +372,52 @@ rules:
     warn: 4
   slug: verifly-email-rules
 scopes:
-- name: Verifly Email Scopes
+- name: verifly-email Scopes
   scope_count: 0
   slug: verifly-email-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.7
+  band: strong
+  composite: 60.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.5
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.1
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 66.5
-    developer_ergonomics: 21.9
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 57.8
+    contract_quality: 75.2
+    developer_ergonomics: 37.4
+    discoverability: 81.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -359,27 +433,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Verifly Email Authentication
+  name: verifly-email Authentication
   slug: verifly-email-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Verifly Email Domain Security
+  name: verifly-email Domain Security
   slug: verifly-email-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Verifly Email Trust Center
+  name: verifly-email Trust Center
   slug: verifly-email-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: GDPR
 skill_count: 1
 skills:
 - name: email-verification

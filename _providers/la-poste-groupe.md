@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Address validation and normalisation against the French Service National de l'Adresse reference base. Autocompletes and corrects addresses as they are typed in signup forms, checkout flows and CRM rec
@@ -61,13 +65,15 @@ apis:
 - description: Colissimo's SOAP web services for e-commerce shipping - shipping-label and return-label generation, pickup planning, deposit-slip (bordereau) generation, international product lookup, and pickup-point
   name: Colissimo Web Services
   slug: colissimo-web-services
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://data.laposte.fr/data-fair/api/v1
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Administration API from La Poste Groupe — 3 operation(s) for administration.
   name: La Poste Groupe Administration API
   slug: la-poste-groupe-administration-api
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://data.laposte.fr/data-fair/api/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Applications API from La Poste Groupe — 2 operation(s) for applications.
   name: La Poste Groupe Applications API
   slug: la-poste-groupe-applications-api
@@ -76,28 +82,29 @@ apis:
   description: The Digiposte API from La Poste Groupe — 5 operation(s) for digiposte.
   name: La Poste Groupe Digiposte API
   slug: la-poste-groupe-digiposte-api
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://data.laposte.fr/data-fair/api/v1
+  baseurl_source: contract
   description: The JDD / Éditable API from La Poste Groupe — 10 operation(s) for jdd / éditable.
   name: La Poste Groupe JDD / Éditable API
   slug: la-poste-groupe-jdd-ditable-api
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://data.laposte.fr/data-fair/api/v1
+  baseurl_source: contract
   description: The JDD / Données API from La Poste Groupe — 18 operation(s) for jdd / données.
   name: La Poste Groupe JDD / Données API
   slug: la-poste-groupe-jdd-donn-es-api
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://data.laposte.fr/data-fair/api/v1
+  baseurl_source: contract
   description: The JDD / Métadonnées API from La Poste Groupe — 12 operation(s) for jdd / métadonnées.
   name: La Poste Groupe JDD / Métadonnées API
   slug: la-poste-groupe-jdd-m-tadonn-es-api
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://data.laposte.fr/data-fair/api/v1
+  baseurl_source: contract
+  conformant_ops: 0
   description: The Jeux de données (JDD) API from La Poste Groupe — 1 operation(s) for jeux de données (jdd).
   name: La Poste Groupe Jeux de données (JDD) API
   slug: la-poste-groupe-jeux-de-donn-es-jdd-api
-- baseURL: https://api.laposte.fr/suivi/v2
-  baseurl_source: declared
+- baseURL: https://api-order-lh-pro-ct-sacc.paas-01.build.net.intra.laposte.fr
+  baseurl_source: contract
   description: The LH PRO resources API from La Poste Groupe — 2 operation(s) for lh pro resources.
   name: La Poste Groupe LH PRO resources API
   slug: la-poste-groupe-lh-pro-resources-api
@@ -123,6 +130,10 @@ apis:
   slug: la-poste-groupe-user-api
 artifact_total: 28
 common:
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.lapostegroupe.com/en/news/ces-2019-jaab
 - group: other
   href: https://artifacts.apis.io/la-poste-groupe/capabilities/la-poste-groupe-capability-edges.yml
   title: ''
@@ -301,6 +312,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/la-poste-groupe-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/la-poste-groupe/terms/la-poste-groupe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/la-poste-groupe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/la-poste-groupe/privacy/la-poste-groupe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/la-poste-groupe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/la-poste-groupe/eligibility/la-poste-groupe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/la-poste-groupe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/la-poste-groupe/ai-preferences/la-poste-groupe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/la-poste-groupe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/la-poste-groupe/data-license/la-poste-groupe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/la-poste-groupe-data-license.yml
 created: '2026-09-02'
 description: 'La Poste Groupe is the French state-owned postal, parcel, banking and digital services group. Its public API programme runs on Okapi, the group''s own API management platform, published at developer.laposte.fr: nine APIs covering shipment tracking across mail, Colissimo and Chronopost (Suivi v2), address validation and normalisation (ControlAdresse v2), forward and reverse geocoding, the Digiposte certified digital-safe partner API, online registered mail (Lettre recommandee en ligne), driving-licence exam booking (Code de la route) and an Open Data gateway over data.laposte.fr. Colissimo, the group''s parcel arm, additionally publishes SOAP contracts for label generation and pickup-point lookup at ws.colissimo.fr, and GeoPost/DPDgroup sits inside the same group. Access is metered by subscription plans with published quotas and prices, and calls are authenticated with an X-Okapi-Key header against the api.laposte.fr gateway.'
 finops:
@@ -317,18 +353,18 @@ modified: '2026-09-02'
 name: La Poste Groupe
 nav: Providers
 network: true
-overview: 'La Poste Groupe publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administration API, Applications API, Digiposte API, and 14 more. Tagged areas include Company, Logistics, Shipping, Package Tracking, and Postal.
+overview: 'La Poste Groupe publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Administration API, Applications API, Digiposte API, and 14 more. Tagged areas include Company, Logistics, Shipping, Package Tracking, and Postal.
 
 
   The La Poste Groupe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  La Poste Groupe''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 31 more developer resources.'
+  La Poste Groupe''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, CLI, and 37 more developer resources.'
 plans:
 - name: La Poste Groupe Plans Pricing
   plan_count: 10
   slug: la-poste-groupe-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: La Poste Groupe Rate Limits
@@ -353,9 +389,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 62.1
+  composite: 63.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.04
+      facet: regulatory
+      mean: 13.3
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.7
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -363,12 +416,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 13.6
-    contract_quality: 50.9
+    contract_quality: 56.0
     developer_ergonomics: 80.4
-    discoverability: 78.6
-    operational_transparency: 60.5
+    discoverability: 80.4
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -377,7 +430,13 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 62.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 63.7
   provenance:
     conformance: derived
     contracts:
@@ -393,8 +452,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

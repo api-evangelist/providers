@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.6
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Token-authenticated WebSocket streaming API for real-time market data. Two endpoints — wss://quote.alltick.co/quote-stock-b-ws-api for equities and wss://quote.alltick.co/quote-b-ws-api for forex, cry
@@ -208,12 +212,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/alltick-api-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/alltick-api/terms/alltick-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alltick-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alltick-api/privacy/alltick-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alltick-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alltick-api/eligibility/alltick-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alltick-api-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/alltick-api/data-license/alltick-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alltick-api-data-license.yml
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://alltick.co/changelog
 created: '2026-08-18'
 description: AllTick (AllTick PTE. LTD., Singapore) sells real-time and historical financial market tick data through a token-authenticated HTTPS query API and two WebSocket streams, covering forex, Hong Kong / US / A-share equities, indices, precious metals, crude oil and cryptocurrencies across roughly 100,000 symbols. The HTTP surface returns candlesticks (1-minute through monthly, with ex-rights and forward-adjusted variants), latest trade ticks, order-book depth, equity reference data and SSE/NYSE/NASDAQ trading-halt listings; the WebSocket surface pushes tick-by-tick trades and order-book updates. Sold self-serve in USDT on a per-symbol-basket or whole-market basis, with a permanent free tier limited to ten demo symbols. Built for exchanges, brokers, quantitative teams, trading platforms and fintech developers.
 finops:
 - has_sources: true
   method: derived
-  name: Alltick Api Finops
+  name: AllTick API Finops
   primary_unit: ''
   service_category: ''
   slug: alltick-api-finops
@@ -224,24 +252,24 @@ modified: '2026-08-18'
 name: AllTick API
 nav: Providers
 network: true
-overview: 'AllTick API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Quote B API, Quote Stock B API, Suspension API, and 1 more. Tagged areas include Financial market data, Real-Time Data, stock-market-data, forex-data, and Cryptocurrency Data.
+overview: 'AllTick API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Quote B API, Quote Stock B API, Suspension API, and 1 more. Tagged areas include Financial market data, Real-Time Data, Stock Market Data, Forex Data, and Cryptocurrency Data.
 
 
   The AllTick API catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AllTick API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+  AllTick API''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 29 more developer resources.'
 plans:
-- name: Alltick Api Plans Pricing
+- name: AllTick API Plans Pricing
   plan_count: 7
   slug: alltick-api-plans-pricing
-- name: Alltick Api Price Estimates
+- name: AllTick API Price Estimates
   plan_count: 0
   slug: alltick-api-price-estimates
-random_paper: 19
+random_paper: 7
 rate_limits:
 - limit_count: 13
-  name: Alltick Api Rate Limits
+  name: AllTick API Rate Limits
   slug: alltick-api-rate-limits
 rules:
 - authorship: generated
@@ -258,23 +286,40 @@ rules:
   slug: alltick-api-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 59.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.91
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.8
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 53.4
+    contract_quality: 55.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 58.5
+    operational_transparency: 66.7
+  previous_composite: 58.1
   provenance:
     conformance: derived
     contracts:
@@ -289,9 +334,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -299,11 +344,11 @@ score:
 screenshot: https://apis.io/screenshots/alltick-api/alltick-api-2026-09-02T144121.png
 security:
 - kind: authentication
-  name: Alltick Api Authentication
+  name: AllTick API Authentication
   slug: alltick-api-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Alltick Api Domain Security
+  name: AllTick API Domain Security
   slug: alltick-api-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 3
@@ -318,15 +363,15 @@ slug: alltick-api
 tags:
 - Financial market data
 - Real-Time Data
-- stock-market-data
-- forex-data
+- Stock Market Data
+- Forex Data
 - Cryptocurrency Data
-- commodities-data
+- Commodities Data
 - Tick Data
 - WebSocket streaming
 - Fintech
 - Quantitative Trading
 - Market Data API
-- trading-halts
+- Trading Halts
 website: https://www.alltick.co/
 ---

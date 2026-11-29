@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,29 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: agent
+  href: https://artifacts.apis.io/spiff/llms/spiff-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/spiff-llms.txt
+- group: other
+  href: https://artifacts.apis.io/spiff/hosts/spiff-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/spiff-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/spiff/vendors/spiff-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/spiff-vendors.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -52,22 +71,45 @@ common:
 - group: company
   title: ''
   type: Website
-  url: https://spiff.com
+  url: https://www.salesforce.com/sales/incentive-compensation-management/
+coverage:
+  checked: '2026-11-25'
+  detail: Spiff was absorbed into Salesforce Sales Cloud after its 2024 acquisition; spiff.com no longer resolves and www.spiff.com and app.spiff.com 301 to the Salesforce Spiff product page, leaving no independent Spiff API, docs or contract.
+  evidence:
+  - status: 200
+    url: https://www.spiff.com
+  - status: 200
+    url: https://app.spiff.com
+  - status: 0
+    url: https://api.spiff.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Spiff was a sales commission and incentive compensation management (ICM) platform that automated commission calculations, gave sales reps real-time earnings visibility, and streamlined finance-side reconciliation for revenue teams. Founded in Utah and backed by Lightspeed Venture Partners and Norwest Venture Partners, Spiff was acquired by Salesforce in 2024 and folded into Sales Cloud as "Salesforce Spiff" / Incentive Compensation Management. As of this profile the standalone spiff.com and app.spiff.com properties redirect to salesforce.com, and no independent Spiff public API, developer portal, documentation, or OpenAPI surface remains discoverable — its capabilities are now delivered through the Salesforce platform.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spiff.png
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Spiff
 nav: Providers
 network: true
 overview: Spiff is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Commissions, Incentive Compensation, and Compensation Management.
-random_paper: 8
+random_paper: 16
 score:
   band: minimal
-  composite: 3.4
+  composite: 3.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 5.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.28
   coverage:
-    artifact_dirs: 2
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -79,17 +121,18 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 3.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -110,5 +153,5 @@ tags:
 - Revenue Operations
 - Sales Performance
 - Acquired
-website: https://spiff.com
+website: https://www.salesforce.com/sales/incentive-compensation-management/
 ---

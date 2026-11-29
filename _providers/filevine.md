@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -55,46 +59,139 @@ apis:
   baseurl_source: spec
   description: Exchange a Filevine Personal Access Token (PAT) for a short-lived bearer access token used to call the Filevine API Gateway. Tokens are issued at https://identity.filevine.io/connect/token with grant_
   name: Filevine Identity API
+  phrasing_intents:
+  - id: getAccessToken
+    intent: Exchange a personal access token for a bearer token
+    question: How do I trade my personal access token for an OAuth bearer token?
+  phrasing_ops: 1
   slug: filevine-identity-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: 'List, create, read, and update Filevine projects (matters/cases). Each project belongs to a project type, carries a primary client contact, has a phase, and a customizable set of sections and fields. '
   name: Filevine Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List projects
+    question: Which projects do I have access to?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project with a client?
+  - id: getProject
+    intent: Get a project
+    question: What are the details of one project?
+  - id: updateProject
+    intent: Update a project
+    question: How do I change a project's phase or name?
+  phrasing_ops: 4
   slug: filevine-projects-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: Manage the global Filevine contact list and project-scoped contact attachments. Contacts represent clients, opposing parties, witnesses, experts, and adjusters with structured emails, phones, and orga
   name: Filevine Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: Search the organization's contact list
+    question: How do I find a person or organization in our Filevine account?
+  - id: createContact
+    intent: Create a new contact card
+    question: How do I add a new person or organization to our contacts?
+  - id: getContact
+    intent: Get a contact card by ID
+    question: How do I look up one contact card by its ID?
+  - id: attachProjectContact
+    intent: Attach a contact to a project
+    question: How do I add a contact to a project as a witness or adjuster?
+  phrasing_ops: 4
   slug: filevine-contacts-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: Upload, list, and read documents attached to Filevine projects. Documents support folders, tags, versioning, locking, and optional sharing to the secure client portal.
   name: Filevine Documents API
+  phrasing_intents:
+  - id: listProjectDocuments
+    intent: List a project's documents
+    question: Which documents are in a project?
+  - id: uploadProjectDocument
+    intent: Upload a document into a project
+    question: How do I upload a file into a project?
+  - id: getDocument
+    intent: Get a document's metadata
+    question: What are the details of a document in a project?
+  phrasing_ops: 3
   slug: filevine-documents-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: Append, edit, and read project notes and activity items. Notes carry a typed kind (note, task, portal message, phone call, text) and support @mentions, pinning, and attached documents.
   name: Filevine Notes API
+  phrasing_intents:
+  - id: listProjectNotes
+    intent: List a project's notes
+    question: What notes have been added to a project recently?
+  - id: createNote
+    intent: Add a note to a project
+    question: How do I add a note to a project?
+  - id: updateNote
+    intent: Edit a note's body or pin status
+    question: Can I edit the text of a note?
+  phrasing_ops: 3
   slug: filevine-notes-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: Manage the date-driven legal milestones on a project — statutes of limitations, court dates, response deadlines — with assignees and reminder notifications. Deadlines can chain off a parent deadline.
   name: Filevine Deadlines API
+  phrasing_intents:
+  - id: listProjectDeadlines
+    intent: List a project's deadlines
+    question: What deadlines are due on a project?
+  - id: createDeadline
+    intent: Add a deadline to a project
+    question: How do I add a deadline to a project?
+  phrasing_ops: 2
   slug: filevine-deadlines-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: List, create, and update assignable to-do items on a project with status, priority, due dates, and completion tracking. Tasks are produced by workflow automation and by direct user assignment.
   name: Filevine Tasks API
+  phrasing_intents:
+  - id: listProjectTasks
+    intent: List a project's tasks
+    question: Who is assigned to tasks on a project?
+  - id: createTask
+    intent: Create a task on a project
+    question: How do I add a new task to a project and assign it to someone?
+  - id: updateTask
+    intent: Update a task
+    question: Can I change the due date or assignee of an existing task?
+  phrasing_ops: 3
   slug: filevine-tasks-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: Manage organization webhook subscriptions and receive event callbacks (project.created, project.updated, document.uploaded, note.created, deadline.created, task.completed, payment.created, payment.upd
   name: Filevine Webhooks API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are active for my organization?
+  - id: createWebhookSubscription
+    intent: Subscribe a URL to events
+    question: How do I get webhook notifications sent to my own endpoint?
+  - id: deleteWebhookSubscription
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook from sending notifications?
+  phrasing_ops: 3
   slug: filevine-webhooks-api
 - baseURL: https://api.filevine.io
   baseurl_source: spec
   description: Billable time tracking.
   name: Filevine Time Entries API
+  phrasing_intents:
+  - id: listTimeEntries
+    intent: List time entries across the organization
+    question: How do I see all time entries a user logged across the firm?
+  - id: createTimeEntry
+    intent: Record a time entry against a project
+    question: How do I log a time entry against a project?
+  phrasing_ops: 2
   slug: filevine-time-entries-api
 artifact_total: 82
 asyncapis:
@@ -160,6 +257,11 @@ collections:
   name: Filevine Contacts Webhooks API
   slug: open-filevine-webhooks-api
 common:
+- group: other
+  href: https://artifacts.apis.io/filevine/capabilities/filevine-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/filevine-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -346,6 +448,36 @@ common:
   title: ''
   type: SpectralRules
   url: rules/filevine-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/filevine/terms/filevine-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/filevine-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/filevine/privacy/filevine-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/filevine-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/filevine/compliance/filevine-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/filevine-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/filevine/eligibility/filevine-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/filevine-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/filevine/ai-preferences/filevine-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/filevine-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/filevine/data-license/filevine-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/filevine-data-license.yml
 created: '2026-05-25'
 description: Filevine is the leading legal case management and operating intelligence platform for plaintiff, personal-injury, mass-tort, family, immigration, criminal-defense, estate-planning, and government legal teams. The platform combines a customizable matter / project system with intake (Lead Docket), documents (Docs+), eSignature (Vinesign), contract management (Outlaw), deadline calendaring, time and billing, a secure client portal, and the LOIS Legal Operating Intelligence System for AI-assisted drafting, deposition prep, and case analysis. Filevine exposes a public REST API v2 with US and Canada gateways, PAT-based OAuth bearer authentication, and webhook subscriptions for event-driven integrations.
 examples:
@@ -438,18 +570,18 @@ modified: '2026-05-25'
 name: Filevine
 nav: Providers
 network: true
-overview: 'Filevine publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Identity API, Projects API, Contacts API, and 6 more. Tagged areas include Legal, Case Management, Matter, Intake, and Documents.
+overview: 'Filevine publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Identity API, Projects API, Contacts API, and 6 more. Tagged areas include Legal, Case Management, Matter, Intake, and Documents.
 
 
   The Filevine catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Filevine''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, support, code examples, and 37 more developer resources.'
+  Filevine''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, support, code examples, and 44 more developer resources.'
 plans:
 - name: Filevine Plans Pricing
   plan_count: 2
   slug: filevine-plans-pricing
-random_paper: 10
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Filevine Rate Limits
@@ -491,10 +623,27 @@ rules:
     warn: 4
   slug: filevine-rules
 score:
-  band: developing
-  composite: 53.1
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.33
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 34
     catalog_earned: 62.4
     catalog_earned_first_party: 8.0
     catalog_gap: 52.6
@@ -502,13 +651,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 27.3
-    contract_quality: 66.9
+    contract_quality: 68.7
     developer_ergonomics: 39.3
-    discoverability: 57.1
-    operational_transparency: 39.5
-  previous_composite: 53.1
+    discoverability: 64.3
+    operational_transparency: 35.7
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     contracts:
@@ -522,8 +671,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

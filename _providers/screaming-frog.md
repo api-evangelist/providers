@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.1
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Screaming Frog SEO Spider is a desktop website crawler for Windows, macOS, and Ubuntu that performs comprehensive technical SEO audits. It crawls websites to find broken links, analyze page titles
@@ -138,6 +142,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/screaming-frog-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/screaming-frog/terms/screaming-frog-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/screaming-frog-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/screaming-frog/privacy/screaming-frog-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/screaming-frog-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/screaming-frog/eligibility/screaming-frog-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/screaming-frog-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/screaming-frog/ai-preferences/screaming-frog-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/screaming-frog-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/screaming-frog/data-license/screaming-frog-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/screaming-frog-data-license.yml
 created: '2026-05-02'
 description: Screaming Frog is a UK-based SEO software company and search marketing agency, best known for the SEO Spider website crawler tool used by SEO professionals worldwide to perform technical SEO audits, crawl analysis, and integrations with third-party APIs. The SEO Spider integrates with Google Analytics (GA4), Google Search Console, PageSpeed Insights, Ahrefs, Majestic, Moz, OpenAI, Gemini, Ollama, and Anthropic. Screaming Frog also offers a free Log File Analyser for analyzing server log files to understand search bot behavior. Screaming Frog operates no public web API. Its machine-callable surfaces are the SEO Spider command line interface, which runs the product fully headless, and — since version 24.0, released 19 May 2026 — a first-party Model Context Protocol server built into the desktop application, exposing 29 tools for crawl control, reports, bulk exports, URL inspection, screenshots, embeddings, Node scripting and sandboxed file access. The MCP server is a paid licence
   feature and runs inside the user's own installation over stdio or a loopback HTTP transport; there is no hosted endpoint.
@@ -182,7 +211,7 @@ overview: 'Screaming Frog is listed with 2 APIs on the [APIs.io](https://apis.io
   The Screaming Frog catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Screaming Frog''s developer surface includes engineering blog, pricing, support, changelog, and 16 more developer resources.'
+  Screaming Frog''s developer surface includes engineering blog, pricing, support, changelog, and 21 more developer resources.'
 plans:
 - name: Screaming Frog Plans Pricing
   plan_count: 6
@@ -190,7 +219,7 @@ plans:
 - name: Screaming Frog Price Estimates
   plan_count: 0
   slug: screaming-frog-price-estimates
-random_paper: 12
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Screaming Frog Rate Limits
@@ -209,9 +238,20 @@ rules:
   slug: screaming-frog-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 43.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.37
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 68.2
     catalog_earned_first_party: 12.0
     catalog_gap: 46.9
@@ -219,18 +259,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 23.5
-    contract_quality: 24.4
+    contract_quality: 29.0
     developer_ergonomics: 44.6
     discoverability: 56.7
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 41.9
+  previous_composite: 43.4
   provenance:
     mcp: first-party
     skills: derived
@@ -239,9 +279,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

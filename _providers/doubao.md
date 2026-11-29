@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Doubao Agentic Access
+  name: ByteDance Doubao Agentic Access
   operation_count: 7
   slug: doubao-agentic-access
   summary_line: 7 operations · 6 acting
@@ -158,7 +162,7 @@ description: Doubao is ByteDance's foundation model family, served via the Volca
 finops:
 - has_sources: true
   method: generated
-  name: Doubao Finops
+  name: ByteDance Doubao Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: doubao-finops
@@ -169,7 +173,7 @@ modified: '2026-10-06'
 name: ByteDance Doubao
 nav: Providers
 network: true
-overview: 'ByteDance Doubao publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Embeddings API, Images API, and 3 more. Tagged areas include Artificial Intelligence, LLM, Inference, ByteDance, and Multi-Modal.
+overview: 'ByteDance Doubao publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Batch API, Embeddings API, Images API, and 3 more. Tagged areas include Artificial Intelligence, LLM, Inference, ByteDance, and Multi-Modal.
 
 
   The ByteDance Doubao catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -177,13 +181,13 @@ overview: 'ByteDance Doubao publishes 6 API contracts indexed on the [APIs.io](h
 
   ByteDance Doubao''s developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Doubao Plans Pricing
+- name: ByteDance Doubao Plans Pricing
   plan_count: 2
   slug: doubao-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 3
-  name: Doubao Rate Limits
+  name: ByteDance Doubao Rate Limits
   slug: doubao-rate-limits
 rules:
 - authorship: generated
@@ -200,7 +204,24 @@ rules:
   slug: doubao-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.34
   coverage:
     artifact_dirs: 16
     catalog_earned: 46.5
@@ -210,13 +231,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 52.4
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 30.4
+    operational_transparency: 16.7
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     contracts:
@@ -230,8 +251,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -239,15 +260,15 @@ score:
 screenshot: https://apis.io/screenshots/doubao/doubao-2026-06-20T180218.png
 security:
 - kind: authentication
-  name: Doubao Authentication
+  name: ByteDance Doubao Authentication
   slug: doubao-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Doubao Domain Security
+  name: ByteDance Doubao Domain Security
   slug: doubao-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Doubao Vulnerability Disclosure
+  name: ByteDance Doubao Vulnerability Disclosure
   slug: doubao-vulnerability-disclosure
   summary_line: no policy recorded
 slug: doubao

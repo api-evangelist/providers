@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.5
-  scored_at: '2026-11-06'
+  score: 17.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Lookup API from Orisift — 1 operation(s) for lookup.
@@ -183,7 +187,7 @@ plans:
 - name: Orisift Plans Pricing
   plan_count: 4
   slug: orisift-plans-pricing
-random_paper: 0
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -199,7 +203,18 @@ rules:
   slug: orisift-rules
 score:
   band: thin
-  composite: 29.2
+  composite: 35.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 36.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.93
   coverage:
     artifact_dirs: 20
     catalog_earned: 66.8
@@ -207,15 +222,15 @@ score:
     catalog_gap: 48.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.0
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 22.1
-    developer_ergonomics: 25.0
+    contract_quality: 25.6
+    developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 2.6
-  previous_composite: 38.2
+    operational_transparency: 4.8
+  previous_composite: 35.9
   provenance:
     conformance: derived
     contracts:
@@ -229,13 +244,14 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/orisift/orisift-2026-10-11T112208.png
 security:
 - kind: domain-security

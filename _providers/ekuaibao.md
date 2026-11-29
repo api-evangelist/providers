@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The 合思开放平台 (Ekuaibao / HOSE Open Platform) REST API. 200+ documented operations across contacts, corporation, budgets, expense flows, forms, fee types, pay, payer info, checking bills, city and curren
@@ -156,6 +160,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ekuaibao-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ekuaibao/terms/ekuaibao-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ekuaibao-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ekuaibao/privacy/ekuaibao-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ekuaibao-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ekuaibao/eligibility/ekuaibao-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ekuaibao-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/ekuaibao/data-license/ekuaibao-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ekuaibao-data-license.yml
 created: '2026-07-17'
 description: 'Ekuaibao (合思 / HOSE, formerly 易快报) is a Chinese AI-powered spend-management and expense-control SaaS platform used by more than 7,000 enterprises. It unifies expense reimbursement, business-travel booking and management, corporate payment and settlement, invoice OCR and validation, budget control, BI analytics and electronic accounting archiving. The company operates the 合思开放平台 (Ekuaibao Open Platform), a substantial REST API of 200+ documented operations across two dozen modules — contacts, corporation, budgets, expense flows, forms, fee types, pay and payer info, city and currency master data, data links, matrices, delegates and outbound-message webhooks — letting external systems (OA, ERP, HR, travel) synchronize staff, departments, budgets, documents, invoices and approvals. Access is token-based: an appKey/appSecurity pair is exchanged for a short-lived accessToken (v1) or a JWT-based tenant/platform token (v3).'
 image: https://www.ekuaibao.com/uploads/20260421/35efafc6cff1340314ddb0f441d3ecf1.png
@@ -170,13 +194,24 @@ overview: 'Ekuaibao is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Ekuaibao catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Ekuaibao''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, changelog, and 17 more developer resources.'
-random_paper: 17
+  Ekuaibao''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, support, changelog, and 21 more developer resources.'
+random_paper: 1
 score:
   band: thin
-  composite: 30.8
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 31.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.21
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,12 +219,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 19.0
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -197,7 +232,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 30.8
+  previous_composite: 31.2
   provenance:
     mcp: derived
   regulatory:
@@ -205,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

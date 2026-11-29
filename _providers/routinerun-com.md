@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.7
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 4
   human_in_the_loop: 0
-  name: Routinerun Com Agentic Access
-  operation_count: 3
+  name: routinerun-com Agentic Access
+  operation_count: 9
   slug: routinerun-com-agentic-access
-  summary_line: 3 operations · 2 acting
+  summary_line: 9 operations · 4 acting
 api_count: 2
 apis:
 - baseURL: https://api.routinerun.com
@@ -64,26 +68,31 @@ apis:
   slug: routinerun-com-runs-api
 - baseURL: https://api.routinerun.com
   baseurl_source: declared
-  description: The Commands API from routinerun-com — 1 operation(s) for commands.
+  description: The Commands API from routinerun-com, for commands.
   name: routinerun-com Commands API
   slug: routinerun-com-commands-api
 - baseURL: https://api.routinerun.com
   baseurl_source: declared
-  description: The History API from routinerun-com — 1 operation(s) for history.
+  description: The History API from routinerun-com, for history.
   name: routinerun-com History API
   slug: routinerun-com-history-api
 - baseURL: https://api.routinerun.com
   baseurl_source: declared
-  description: The Pagerduty API from routinerun-com — 1 operation(s) for pagerduty.
+  description: The Pagerduty API from routinerun-com, for pagerduty.
   name: routinerun-com Pagerduty API
   slug: routinerun-com-pagerduty-api
 - baseURL: https://api.routinerun.com
   baseurl_source: declared
-  description: The Routines API from routinerun-com — 3 operation(s) for routines.
+  description: The Routines API from routinerun-com, for routines.
   name: routinerun-com Routines API
   slug: routinerun-com-routines-api
-artifact_total: 16
+artifact_total: 17
 common:
+- group: agent
+  href: https://artifacts.apis.io/routinerun-com/mcp/routinerun-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/routinerun-com-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/routinerun-com/agentic-access/routinerun-com-agentic-access.yml
   title: ''
@@ -200,6 +209,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/routinerun
+- group: commercial
+  href: https://artifacts.apis.io/routinerun-com/terms/routinerun-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/routinerun-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/routinerun-com/privacy/routinerun-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/routinerun-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/routinerun-com/eligibility/routinerun-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/routinerun-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/routinerun-com/ai-preferences/routinerun-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/routinerun-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/routinerun-com/data-license/routinerun-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/routinerun-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -211,6 +245,14 @@ coverage:
   state: gated
 created: '2026-10-30'
 description: Say what you do, paste a list, pick a starter or just start, and Routine Run walks you through it one step at a time. It handles what it can, asks before anything irreversible, and keeps what you change for the next run.
+finops:
+- has_sources: true
+  method: derived
+  name: routinerun-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: routinerun-com-finops
+  template: false
 image: https://routinerun.com/img/logo-mark.webp
 json_schemas:
 - name: Accepted
@@ -230,18 +272,18 @@ modified: '2026-10-30'
 name: routinerun-com
 nav: Providers
 network: true
-overview: 'routinerun-com publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Runs API, Commands API, and 3 more. Tagged areas include Company, Automation, Productivity, Task Management, and No-Code.
+overview: 'routinerun-com publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Events API, Runs API, Commands API, and 3 more. Tagged areas include Company, Automation, Productivity, Task Management, and No-Code.
 
 
   The routinerun-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  routinerun-com''s developer surface includes changelog, authentication, documentation, API reference, pricing, support, and 19 more developer resources.'
+  routinerun-com''s developer surface includes changelog, authentication, documentation, API reference, pricing, support, and 25 more developer resources.'
 plans:
-- name: Routinerun Com Plans Pricing
+- name: routinerun-com Plans Pricing
   plan_count: 2
   slug: routinerun-com-plans-pricing
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -256,29 +298,46 @@ rules:
     warn: 1
   slug: routinerun-com-rules
 scopes:
-- name: Routinerun Com Scopes
+- name: routinerun-com Scopes
   scope_count: 0
   slug: routinerun-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.9
+  composite: 51.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 47.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.39
   coverage:
-    artifact_dirs: 29
-    catalog_earned: 61.2
+    artifact_dirs: 40
+    catalog_earned: 64.2
     catalog_earned_first_party: 8.0
-    catalog_gap: 53.9
+    catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 51.6
-    developer_ergonomics: 29.0
-    discoverability: 74.1
-    operational_transparency: 18.4
-  previous_composite: 48.9
+    contract_quality: 55.3
+    developer_ergonomics: 39.8
+    discoverability: 76.7
+    operational_transparency: 19.0
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -294,21 +353,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 27.8
 screenshot: https://apis.io/screenshots/routinerun-com/routinerun-com-2026-11-03T142432.png
 security:
 - kind: authentication
-  name: Routinerun Com Authentication
+  name: routinerun-com Authentication
   slug: routinerun-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Routinerun Com Domain Security
+  name: routinerun-com Domain Security
   slug: routinerun-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

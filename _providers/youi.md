@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -131,6 +135,31 @@ common:
   title: ''
   type: Careers
   url: https://www.youi.com.au/about-us/careers
+- group: commercial
+  href: https://artifacts.apis.io/youi/terms/youi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/youi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/youi/privacy/youi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/youi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/youi/compliance/youi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/youi-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/youi/ai-preferences/youi-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/youi-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/youi/data-license/youi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/youi-data-license.yml
 created: '2026-07-25'
 description: Youi is an Australian general insurance carrier headquartered at Sippy Downs on the Queensland Sunshine Coast, authorised by APRA and operating under AFSL 316511 (ABN 79 123 074 733). It is a wholly owned subsidiary of Youi Holdings Pty Ltd, part of OUTsurance International Holdings, with the South African-listed OUTsurance Group as ultimate holding company. Youi writes personal and small-business property and casualty lines direct to consumers - car, NSW CTP Green Slip, SA CTP, motorcycle, caravan and trailer, watercraft, home building and contents, and small business cover including public liability - and is a member of the Insurance Council of Australia and a signatory to the General Insurance Code of Practice. Its positioning is direct-to-consumer telephone and online underwriting rather than broker distribution. On API posture the honest finding is that Youi publishes no public API surface at all. Probing on 2026-07-25 found no developer portal (the developer., developers.,
   docs. and api. subdomains do not resolve, and /developers, /api, /developer, /partners and /integrations all return HTTP 404), no downloadable OpenAPI or Swagger, no public Postman collection, no GraphQL, and no webhook or event catalog. The only integration-adjacent hosts are the customer self-service policy portal at portal.youi.com.au (HTTP 200, robots noindex, an Angular single-page app behind a login) and its private first-party backend portalapi.youi.com.au (HTTP 404 at root, serving no swagger or openapi document). No ACORD, AL3, ACORD XML, NGDS or IVANS reference was found anywhere on the public site. Australia's Consumer Data Right, which opened banking and energy, was designated for general insurance and then deferred, so no regulatory forcing function exists, and Youi's direct-to-consumer model gives it no broker or agency-management integration seam either. Recorded as partner-gated and customer-login-gated only, with no public self-serve API.
@@ -143,13 +172,24 @@ network: true
 overview: 'Youi is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Property and Casualty, General Insurance, and Auto Insurance.
 
 
-  Youi''s developer surface includes support, engineering blog, and 18 more developer resources.'
-random_paper: 22
+  Youi''s developer surface includes support, engineering blog, and 23 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 21.5
+  composite: 23.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.45
+      facet: regulatory
+      mean: 16.6
+      score: 26.3
+      weight: 0.15
+    base: 21.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.12
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -157,12 +197,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -170,7 +210,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 21.5
+  previous_composite: 23.1
   provenance:
     conformance: first-party
   regulatory:
@@ -179,8 +219,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 26.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

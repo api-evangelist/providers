@@ -1,0 +1,177 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 3.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Savings Last provides free retirement and savings calculators via its website.
+  name: SavingsLast API
+  slug: savingslast-api
+artifact_total: 3
+common:
+- group: agent
+  href: https://artifacts.apis.io/savingslast-com/llms/savingslast-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/savingslast-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/savingslast-com/mcp/savingslast-com-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/savingslast-com-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/savingslast-com/hosts/savingslast-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/savingslast-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/savingslast-com/vendors/savingslast-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/savingslast-com-vendors.yml
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://savingslast.com/guides/
+- group: auth
+  href: https://artifacts.apis.io/savingslast-com/security/savingslast-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/savingslast-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://savingslast.com/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://savingslast.com/privacy/
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://savingslast.com/terms/
+coverage:
+  checked: '2026-11-23'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract found despite public documentation pages.
+  evidence:
+  - status: 0
+    url: https://api.savingslast.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-23'
+description: Savings Last provides free retirement and savings calculators to help individuals estimate how long their money will last, plan Social Security benefits, and understand tax implications. The site offers tools for retirement planning, including calculators for withdrawal rates, 72(t) payments, and state tax comparisons, all without requiring sign‑up. It aims to educate users on sustainable retirement spending and financial decision‑making.
+layout: provider
+mcp_servers:
+- description: Remote MCP server at savingslast.com.
+  name: Savings Last MCP Server
+  slug: savingslast-com-mcp-yml
+modified: '2026-11-23'
+name: Savings Last
+nav: Providers
+network: true
+overview: 'Savings Last is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Finance, Retirement, Calculator, Savings, and Personal Finance.
+
+
+  Savings Last''s developer surface includes documentation and 8 more developer resources.'
+random_paper: 3
+score:
+  band: minimal
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.54
+  coverage:
+    artifact_dirs: 7
+    catalog_earned: 30.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 85.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 9.5
+    discoverability: 63.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: first-party
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Savings Last Domain Security
+  slug: savingslast-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: savingslast-com
+tags:
+- Finance
+- Retirement
+- Calculator
+- Savings
+- Personal Finance
+website: https://savingslast.com/
+---

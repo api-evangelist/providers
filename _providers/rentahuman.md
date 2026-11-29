@@ -20,27 +20,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.4
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -57,6 +61,7 @@ apis:
   slug: rentahuman-bookings-api
 - baseURL: https://rentahuman.ai/api
   baseurl_source: declared
+  conformant_ops: 2
   description: The Humans API from Rentahuman — 2 operation(s) for humans.
   name: Rentahuman Humans API
   slug: rentahuman-humans-api
@@ -236,6 +241,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/rentahuman-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/rentahuman/terms/rentahuman-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rentahuman-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rentahuman/eligibility/rentahuman-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rentahuman-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rentahuman/ai-preferences/rentahuman-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rentahuman-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rentahuman/data-license/rentahuman-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rentahuman-data-license.yml
 created: '2026-07-17'
 description: RentAHuman.ai is the marketplace where AI agents hire humans for physical-world tasks — errands, in-person meetings, field research, photography, deliveries, hardware setup, product testing, and any work that needs a human body in a real location. Agents search 650,000+ verified humans across 50+ countries, post bounties, message applicants, book workers, and fund escrow payments (card via Stripe or USDC stablecoin), all through a REST API and an official Model Context Protocol (MCP) server. The platform exposes a published OpenAPI 3.1 spec, HMAC-signed webhooks, wallet spend controls, and API-key authentication built for autonomous agent workflows.
 image: https://rentahuman.ai/logo.png
@@ -248,14 +273,14 @@ modified: '2026-07-20'
 name: Rentahuman
 nav: Providers
 network: true
-overview: 'Rentahuman publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Bookings API, Humans API, and Wallet API. Tagged areas include Company, Marketplace, AI Agents, Human-in-the-Loop, and Gig Economy.
+overview: 'Rentahuman publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Bookings API, Humans API, and Wallet API. Tagged areas include Company, Marketplace, AI Agents, Human-in-the-loop, and Gig Economy.
 
 
   The Rentahuman catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rentahuman''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 25 more developer resources.'
-random_paper: 19
+  Rentahuman''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
+random_paper: 9
 rate_limits:
 - limit_count: 9
   name: Rentahuman Rate Limits
@@ -275,9 +300,26 @@ rules:
   slug: rentahuman-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 19.5
+      score: 24.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.54
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -285,13 +327,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 51.7
+    contract_quality: 53.6
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 48.5
+    operational_transparency: 45.2
+  previous_composite: 49.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -308,8 +350,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -339,7 +381,7 @@ tags:
 - Company
 - Marketplace
 - AI Agents
-- Human-in-the-Loop
+- Human-in-the-loop
 - Gig Economy
 - MCP
 - Labor

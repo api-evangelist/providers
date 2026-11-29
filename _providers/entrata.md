@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Entrata API provides programmatic access to the Entrata property management platform, enabling integration partners to read and write property, resident, lease, maintenance, payment, and financial
@@ -97,6 +101,26 @@ common:
   title: ''
   type: FinOps
   url: finops/entrata-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/entrata/terms/entrata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/entrata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/entrata/eligibility/entrata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/entrata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/entrata/ai-preferences/entrata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/entrata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/entrata/data-license/entrata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/entrata-data-license.yml
 created: '2026-06-13'
 description: Entrata is a property management platform for multifamily housing that provides an all-in-one operating system for autonomous property management. Its REST API enables integration partners to access and manage properties, residents, leases, maintenance, payments, and reporting data in near real-time. API access requires a signed Developer Interface Agreement and is available only to approved partners with shared clients.
 finops:
@@ -116,21 +140,32 @@ network: true
 overview: 'Entrata is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Property Management, Multifamily Housing, Real Estate, Resident Management, and Leasing.
 
 
-  Entrata''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
+  Entrata''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Entrata Plans Pricing
   plan_count: 1
   slug: entrata-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 2
   name: Entrata Rate Limits
   slug: entrata-rate-limits
 score:
   band: emerging
-  composite: 16.1
+  composite: 15.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.39
+      facet: regulatory
+      mean: 19.5
+      score: 3.6
+      weight: 0.15
+    base: 17.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.09
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 41.0
     catalog_earned_first_party: 0.0
     catalog_gap: 74.0
@@ -138,21 +173,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 11.9
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 16.1
+    discoverability: 73.2
+    operational_transparency: 23.8
+  previous_composite: 15.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 8.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

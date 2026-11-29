@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -201,6 +205,36 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.emerson.com/en/corporate/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/emerson-electric/terms/emerson-electric-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emerson-electric-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emerson-electric/privacy/emerson-electric-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emerson-electric-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/emerson-electric/compliance/emerson-electric-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/emerson-electric-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/emerson-electric/eligibility/emerson-electric-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emerson-electric-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emerson-electric/ai-preferences/emerson-electric-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emerson-electric-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emerson-electric/data-license/emerson-electric-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emerson-electric-data-license.yml
 created: '2026-03-21'
 description: Emerson Electric is a Fortune 500 global automation leader with more than 135 years of innovation history. Its portfolio spans automation systems, discrete automation, final control, measurement instrumentation, and test and measurement, marketed through brands such as Fisher, Rosemount, DeltaV, Micro Motion, ASCO, Bettis, PACSystems, Flexim, and NI. Emerson serves industries including power, oil and gas, chemical, life sciences, food and beverage, automotive, data centers, mining, and marine. This repository captures the public APIs, developer resources, and machine-readable artifacts associated with Emerson Electric.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/emerson-electric.png
@@ -227,7 +261,7 @@ overview: 'Emerson Electric publishes 1 API contract indexed on the [APIs.io](ht
   The Emerson Electric catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Emerson Electric''s developer surface includes authentication, engineering blog, product news, training material, API reference, signup flow, and 27 more developer resources.'
+  Emerson Electric''s developer surface includes authentication, engineering blog, product news, training material, API reference, signup flow, and 33 more developer resources.'
 plans:
 - name: Emerson Electric Plans Pricing
   plan_count: 0
@@ -248,7 +282,7 @@ press:
 - date: ''
   title: 'Data & Digital: TotalEnergies and Emerson Sign a Strategic ...'
   url: https://www.publicnow.com/view/BC7A0BB26337D17A0F96D3435D846FDBEAE3554A
-random_paper: 17
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Emerson Electric Rate Limits
@@ -267,24 +301,35 @@ rules:
     warn: 1
   slug: emerson-electric-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 46.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.46
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 33
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 62.0
-    developer_ergonomics: 29.2
-    discoverability: 68.8
-    operational_transparency: 2.6
-  previous_composite: 44.5
+    contract_quality: 67.5
+    developer_ergonomics: 42.3
+    discoverability: 69.6
+    operational_transparency: 4.8
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,10 +345,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

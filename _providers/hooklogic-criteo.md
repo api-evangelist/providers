@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.4
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 66
+- acting_count: 57
   human_in_the_loop: 2
-  name: Hooklogic Criteo Agentic Access
-  operation_count: 114
+  name: HookLogic (Criteo) Agentic Access
+  operation_count: 103
   slug: hooklogic-criteo-agentic-access
-  summary_line: 114 operations · 66 acting · 2 human-in-the-loop
+  summary_line: 103 operations · 57 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.criteo.com
@@ -322,12 +326,37 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/hooklogic-criteo-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/hooklogic-criteo/terms/hooklogic-criteo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hooklogic-criteo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hooklogic-criteo/privacy/hooklogic-criteo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hooklogic-criteo-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/hooklogic-criteo/deprecation/hooklogic-criteo-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/hooklogic-criteo-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hooklogic-criteo/eligibility/hooklogic-criteo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hooklogic-criteo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hooklogic-criteo/data-license/hooklogic-criteo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hooklogic-criteo-data-license.yml
 created: '2026-07-17'
 description: HookLogic was a retail-media advertising exchange and ad server that let brands buy sponsored-product placements in retailer search results (Walmart, Target, Best Buy). Criteo acquired HookLogic for ~$250M in 2016, and the product line is now delivered as the Criteo Retail Media API — a REST API for retailers, brands, and agencies to programmatically create, launch, monitor, and report on retail-media campaigns. It uses OAuth 2.0 (client-credentials and authorization-code flows), RFC 7807 error bodies, date-based API versioning, and ships officially supported Python, PHP, and Java SDKs.
 finops:
 - has_sources: true
   method: derived
-  name: Hooklogic Criteo Finops
+  name: HookLogic (Criteo) Finops
   primary_unit: ''
   service_category: ''
   slug: hooklogic-criteo-finops
@@ -342,21 +371,21 @@ modified: '2026-08-13'
 name: HookLogic (Criteo)
 nav: Providers
 network: true
-overview: 'HookLogic (Criteo) publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, Audience API, and 5 more. Tagged areas include Company, Commerce, Retail Media, Advertising, and E-Commerce.
+overview: 'HookLogic (Criteo) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Analytics API, Audience API, and 5 more. Tagged areas include Company, Commerce, Retail Media, Advertising, and E-Commerce.
 
 
   The HookLogic (Criteo) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  HookLogic (Criteo)''s developer surface includes quickstart, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 37 more developer resources.'
+  HookLogic (Criteo)''s developer surface includes quickstart, documentation, API reference, getting-started guide, support, engineering blog, signup flow, and 42 more developer resources.'
 plans:
-- name: Hooklogic Criteo Plans Pricing
+- name: HookLogic (Criteo) Plans Pricing
   plan_count: 0
   slug: hooklogic-criteo-plans-pricing
-random_paper: 18
+random_paper: 12
 rate_limits:
 - limit_count: 3
-  name: Hooklogic Criteo Rate Limits
+  name: HookLogic (Criteo) Rate Limits
   slug: hooklogic-criteo-rate-limits
 rules:
 - authorship: generated
@@ -372,34 +401,51 @@ rules:
     warn: 12
   slug: hooklogic-criteo-rules
 scopes:
-- name: Hooklogic Criteo Scopes
+- name: HookLogic (Criteo) Scopes
   scope_count: 11
   slug: hooklogic-criteo-scopes
   summary_line: 11 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 64.5
+  composite: 66.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 49.4
+    contract_quality: 53.8
     developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 78.9
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - france
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 63.9
+  previous_composite: 66.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -416,8 +462,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -425,19 +471,19 @@ score:
 screenshot: https://apis.io/screenshots/hooklogic-criteo/hooklogic-criteo-2026-07-25T221415.png
 security:
 - kind: authentication
-  name: Hooklogic Criteo Authentication
+  name: HookLogic (Criteo) Authentication
   slug: hooklogic-criteo-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Hooklogic Criteo Domain Security
+  name: HookLogic (Criteo) Domain Security
   slug: hooklogic-criteo-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hooklogic Criteo Vulnerability Disclosure
+  name: HookLogic (Criteo) Vulnerability Disclosure
   slug: hooklogic-criteo-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Hooklogic Criteo Trust Center
+  name: HookLogic (Criteo) Trust Center
   slug: hooklogic-criteo-trust-center
   summary_line: SOC 2, ISO 27001
 skill_count: 3

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: half
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.2
-  scored_at: '2026-11-06'
+  score: 14.9
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Live, anonymous, remote Model Context Protocol server at https://p0stman.com/api/mcp (JSON-RPC 2.0 over HTTPS POST, protocol 2024-11-05, tools primitive only). Five tools: get_services (services with '
@@ -193,6 +197,21 @@ common:
   title: ''
   type: DataSubjectRequest
   url: https://p0stman.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/p0stman-com/terms/p0stman-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/p0stman-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/p0stman-com/privacy/p0stman-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/p0stman-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/p0stman-com/data-license/p0stman-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/p0stman-com-data-license.yml
 created: '2026-09-19'
 description: 'p0stman is an AI-native product studio operated by Thrive Venture Labs Ltd (Norfolk and London, UK), founded by Paul Gosnell. It builds AI voice agents, AI automation, operations command centres, rapid MVPs and "agentic web readiness" rebuilds for clients at fixed prices from £1,500-£8,000, and it uses its own site as the demonstration: p0stman.com serves a live anonymous MCP server at /api/mcp (five tools, JSON-RPC 2.0, protocol 2024-11-05), an A2A agent card for its assistant "Zero" at /.well-known/agent-card.json with a task endpoint at /api/agent, machine-readable JSON at /api/ai/context, /api/ai/services and /api/ai/portfolio, plus llms.txt, agents.md, context.md and a root mcp.json manifest. No OpenAPI, SDK, OAuth surface or developer sign-up is published - the whole API is free, anonymous and read-mostly, with two write tools that book a discovery call or send an enquiry. Not the Postman API platform.'
 image: https://p0stman.com/icon-512.png
@@ -208,34 +227,45 @@ network: true
 overview: 'p0stman is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include AI Agents, MCP, A2A, Agentic Web, and Voice AI.
 
 
-  p0stman''s developer surface includes documentation, getting-started guide, support, pricing, engineering blog, authentication, and 25 more developer resources.'
+  p0stman''s developer surface includes documentation, getting-started guide, support, pricing, engineering blog, authentication, and 28 more developer resources.'
 plans:
-- name: P0Stman Com Plans Pricing
+- name: p0stman Plans Pricing
   plan_count: 0
   slug: p0stman-com-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: P0Stman Com Rate Limits
+  name: p0stman Rate Limits
   slug: p0stman-com-rate-limits
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.69
+      facet: regulatory
+      mean: 17.9
+      score: 22.5
+      weight: 0.15
+    base: 26.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 28.0
-    discoverability: 80.8
-    operational_transparency: 5.3
+    developer_ergonomics: 42.3
+    discoverability: 81.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -254,10 +284,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -265,11 +295,11 @@ score:
 screenshot: https://apis.io/screenshots/p0stman-com/p0stman-com-2026-10-11T112255.png
 security:
 - kind: authentication
-  name: P0Stman Com Authentication
+  name: p0stman Authentication
   slug: p0stman-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: P0Stman Com Domain Security
+  name: p0stman Domain Security
   slug: p0stman-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

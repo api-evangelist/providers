@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: FHIR R4 API enabling patients and authorized applications to access clinical health records from Netsmart provider EHR systems including myAvatar, myEvolv, myUnity, GEHRIMED, and TheraOffice. Implemen
@@ -126,6 +130,21 @@ common:
   title: ''
   type: Blog
   url: https://www.ntst.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/netsmart/terms/netsmart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/netsmart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/netsmart/eligibility/netsmart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/netsmart-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/netsmart/data-license/netsmart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/netsmart-data-license.yml
 created: '2026-06-13'
 description: Netsmart is a healthcare IT platform provider serving behavioral health, post-acute care, and human services organizations. Its CareConnect integration platform exposes FHIR R4 REST APIs for EHR data access, care coordination, analytics, and interoperability across care settings. APIs support Patient Access, System Access (bulk data), Provider Directory, and General Purpose FHIR R4/STU3 resources across Netsmart EHR products including myAvatar, myEvolv, myUnity, GEHRIMED, and TheraOffice.
 finops:
@@ -153,21 +172,32 @@ overview: 'Netsmart is listed with 5 APIs on the [APIs.io](https://apis.io/) net
   The Netsmart catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Netsmart''s developer surface includes documentation, developer portal, getting-started guide, authentication, sandbox, engineering blog, and 11 more developer resources.'
+  Netsmart''s developer surface includes documentation, developer portal, getting-started guide, authentication, sandbox, engineering blog, and 14 more developer resources.'
 plans:
 - name: Netsmart Plans Pricing
   plan_count: 2
   slug: netsmart-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 3
   name: Netsmart Rate Limits
   slug: netsmart-rate-limits
 score:
   band: thin
-  composite: 28.7
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    base: 29.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.24
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -175,21 +205,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 52.4
     discoverability: 71.4
-    operational_transparency: 7.9
-  previous_composite: 28.7
+    operational_transparency: 7.1
+  previous_composite: 29.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

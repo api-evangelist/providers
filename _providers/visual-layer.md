@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for dataset management, visual and semantic search, enrichment, export, saved views, snapshots, and task management. Cloud calls require a JWT bearer token; on-premises calls require no authe
@@ -169,6 +173,26 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/visual-layer-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/visual-layer/terms/visual-layer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/visual-layer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/visual-layer/privacy/visual-layer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/visual-layer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/visual-layer/eligibility/visual-layer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/visual-layer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/visual-layer/data-license/visual-layer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/visual-layer-data-license.yml
 created: '2026-07-17'
 description: Visual Layer is an AI-powered platform for managing, curating, and enriching large-scale unstructured visual data (images and video) at scales from gigabytes to petabytes. Its cloud and self-hosted products let teams organize, explore, deduplicate, quality-check, and semantically search visual datasets, then enrich them with vision AI models that generate captions, detect objects, and build embeddings for search. Visual Layer exposes a REST API — JWT-authenticated for the cloud, unauthenticated for on-premises — covering dataset creation from S3 or local files, visual and semantic search, enrichment, export, saved views with monitoring and alerting, snapshots, and task management. The company also maintains the popular open-source fastdup tool, is backed by Insight Partners, and was acquired by Camtek in 2025.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/visual-layer.png
@@ -180,13 +204,24 @@ network: true
 overview: 'Visual Layer is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Computer Vision, Machine Learning, Data Management, and Dataset Curation.
 
 
-  Visual Layer''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, signup flow, and 21 more developer resources.'
-random_paper: 22
+  Visual Layer''s developer surface includes engineering blog, documentation, API reference, getting-started guide, quickstart, support, signup flow, and 25 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 27.7
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 27.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.63
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -194,13 +229,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 27.7
+    operational_transparency: 4.8
+  previous_composite: 27.6
   provenance:
     conformance: derived
     mcp: derived
@@ -209,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

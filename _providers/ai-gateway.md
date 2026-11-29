@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 21.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Ai Gateway Agentic Access
+  name: AI Gateway Agentic Access
   operation_count: 60
   slug: ai-gateway-agentic-access
   summary_line: 60 operations · 32 acting
@@ -379,26 +383,31 @@ common:
   title: ''
   type: Blog
   url: https://apievangelist.com/category/ai-gateway/
+- group: commercial
+  href: https://artifacts.apis.io/ai-gateway/data-license/ai-gateway-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai-gateway-data-license.yml
 created: '2026-05-22'
 description: An API Evangelist landscape index of AI gateways — the LLM routers, prompt firewalls, model fallback proxies, cost-control planes, and policy engines that sit between applications and AI providers. AI gateways unify access across OpenAI, Anthropic, Google, AWS Bedrock, Azure OpenAI, and self-hosted models behind a common interface and apply caching, routing, guardrails, observability, rate limiting, budgets, RBAC, and audit controls. This index catalogs commercial SaaS gateways, open-source projects, API gateway AI plugins, and cloud-provider AI proxies, with a shared schema and vocabulary for describing model routes, fallbacks, guardrails, and budgets across vendors.
 examples:
 - key_count: 9
-  name: Ai Gateway Cost Route Example
+  name: AI Gateway Cost Route Example
   slug: ai-gateway-cost-route-example
 - key_count: 9
-  name: Ai Gateway Fanout Route Example
+  name: AI Gateway Fanout Route Example
   slug: ai-gateway-fanout-route-example
 - key_count: 7
-  name: Ai Gateway Policy Budget Example
+  name: AI Gateway Policy Budget Example
   slug: ai-gateway-policy-budget-example
 - key_count: 7
-  name: Ai Gateway Policy Pii Example
+  name: AI Gateway Policy Pii Example
   slug: ai-gateway-policy-pii-example
 - key_count: 10
-  name: Ai Gateway Provider Example
+  name: AI Gateway Provider Example
   slug: ai-gateway-provider-example
 - key_count: 12
-  name: Ai Gateway Route Example
+  name: AI Gateway Route Example
   slug: ai-gateway-route-example
 features:
 - description: A unified, typically OpenAI-compatible API surface that lets clients call any supported LLM provider without provider-specific SDK juggling.
@@ -458,13 +467,13 @@ json_schemas:
   property_count: 12
   slug: ai-gateway-route
 json_structures:
-- name: Ai Gateway Policy Structure
+- name: AI Gateway Policy Structure
   property_count: 12
   slug: ai-gateway-policy-structure
-- name: Ai Gateway Provider Structure
+- name: AI Gateway Provider Structure
   property_count: 9
   slug: ai-gateway-provider-structure
-- name: Ai Gateway Route Structure
+- name: AI Gateway Route Structure
   property_count: 10
   slug: ai-gateway-route-structure
 jsonld:
@@ -477,14 +486,14 @@ modified: '2026-10-05'
 name: AI Gateway
 nav: Providers
 network: true
-overview: 'AI Gateway publishes 41 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Assistants API, Audio API, and 38 more. Tagged areas include AI Gateway, LLM Router, LLM Proxy, Model Routing, and Prompt Firewall.
+overview: 'AI Gateway publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 41 APIs, including Analytics API, Assistants API, Audio API, and 38 more. Tagged areas include AI Gateway, LLM Router, LLM Proxy, Model Routing, and Prompt Firewall.
 
 
   The AI Gateway catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI Gateway''s developer surface includes authentication, code examples, developer portal, engineering blog, and 17 more developer resources.'
-random_paper: 17
+  AI Gateway''s developer surface includes authentication, code examples, developer portal, engineering blog, and 18 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -498,10 +507,32 @@ rules:
     warn: 3
   slug: ai-gateway-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.4
+  band: developing
+  composite: 39.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 2.8
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.35
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
@@ -509,16 +540,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 2.1
     contract_governance: 23.5
-    contract_quality: 56.1
+    contract_quality: 63.1
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 37.4
+  previous_composite: 39.4
   provenance:
     agentic_access: derived
     contracts:
@@ -532,8 +563,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -541,11 +572,11 @@ score:
 screenshot: https://apis.io/screenshots/ai-gateway/ai-gateway-2026-06-20T170650.png
 security:
 - kind: authentication
-  name: Ai Gateway Authentication
+  name: AI Gateway Authentication
   slug: ai-gateway-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Ai Gateway Domain Security
+  name: AI Gateway Domain Security
   slug: ai-gateway-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ai-gateway

@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.1
-  scored_at: '2026-11-06'
+  score: 42.1
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - baseURL: https://api.earningscall.dev
@@ -216,6 +220,31 @@ common:
   title: ''
   type: Support
   url: https://earningscall.biz/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/earningscall/terms/earningscall-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/earningscall-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/earningscall/privacy/earningscall-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/earningscall-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/earningscall/eligibility/earningscall-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/earningscall-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/earningscall/ai-preferences/earningscall-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/earningscall-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/earningscall/data-license/earningscall-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/earningscall-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -232,7 +261,7 @@ description: EarningsCall provides a comprehensive API delivering real-time earn
 finops:
 - has_sources: true
   method: derived
-  name: Earningscall Finops
+  name: EarningsCall Finops
   primary_unit: seat
   service_category: ''
   slug: earningscall-finops
@@ -264,12 +293,12 @@ overview: 'EarningsCall is listed with 8 APIs on the [APIs.io](https://apis.io/)
   The EarningsCall catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  EarningsCall''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 21 more developer resources.'
+  EarningsCall''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 26 more developer resources.'
 plans:
-- name: Earningscall Plans Pricing
+- name: EarningsCall Plans Pricing
   plan_count: 4
   slug: earningscall-plans-pricing
-- name: Earningscall Price Estimates
+- name: EarningsCall Price Estimates
   plan_count: 0
   slug: earningscall-price-estimates
 random_paper: 19
@@ -287,24 +316,35 @@ rules:
     warn: 1
   slug: earningscall-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 46.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.24
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 64.8
+    artifact_dirs: 30
+    catalog_earned: 61.2
     catalog_earned_first_party: 12.0
-    catalog_gap: 50.3
+    catalog_gap: 53.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 29.4
-    developer_ergonomics: 41.7
+    contract_quality: 28.0
+    developer_ergonomics: 64.3
     discoverability: 60.7
-    operational_transparency: 10.5
-  previous_composite: 48.9
+    operational_transparency: 11.9
+  previous_composite: 47.2
   provenance:
     conformance: derived
     contracts:
@@ -318,10 +358,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -329,11 +369,11 @@ score:
 screenshot: https://apis.io/screenshots/earningscall/earningscall-2026-11-03T131242.png
 security:
 - kind: authentication
-  name: Earningscall Authentication
+  name: EarningsCall Authentication
   slug: earningscall-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Earningscall Domain Security
+  name: EarningsCall Domain Security
   slug: earningscall-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: earningscall

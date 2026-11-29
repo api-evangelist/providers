@@ -6,7 +6,9 @@ access_model:
   pricing: unknown
   public: false
   source:
+  - plans
   - authentication
+  - scopes
   - rate-limits
   - security
   trial: false
@@ -21,69 +23,75 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 62.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
-  human_in_the_loop: 32
-  name: Api Stock Com Agentic Access
+- acting_count: 31
+  human_in_the_loop: 2
+  name: API Stock Agentic Access
   operation_count: 71
   slug: api-stock-com-agentic-access
-  summary_line: 71 operations · 32 acting · 32 human-in-the-loop
-api_count: 1
+  summary_line: 71 operations · 31 acting · 2 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The Account Management API from api-stock-com — 2 operation(s) for account management.
-  name: api-stock-com Account Management API
+  description: The Account Management API from API Stock — 2 operation(s) for account management.
+  name: API Stock Account Management API
   slug: api-stock-com-account-management-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The Agent API from api-stock-com — 45 operation(s) for agent.
-  name: api-stock-com Agent API
+  description: The Agent API from API Stock — 45 operation(s) for agent.
+  name: API Stock Agent API
   slug: api-stock-com-agent-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The Catalog API from api-stock-com — 3 operation(s) for catalog.
-  name: api-stock-com Catalog API
+  conformant_ops: 2
+  description: The Catalog API from API Stock — 3 operation(s) for catalog.
+  name: API Stock Catalog API
   slug: api-stock-com-catalog-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The Costs API from api-stock-com — 2 operation(s) for costs.
-  name: api-stock-com Costs API
+  conformant_ops: 0
+  description: The Costs API from API Stock — 2 operation(s) for costs.
+  name: API Stock Costs API
   slug: api-stock-com-costs-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The Generations API from api-stock-com — 4 operation(s) for generations.
-  name: api-stock-com Generations API
+  description: The Generations API from API Stock — 4 operation(s) for generations.
+  name: API Stock Generations API
   slug: api-stock-com-generations-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The LLM API from api-stock-com — 3 operation(s) for llm.
-  name: api-stock-com LLM API
+  description: The LLM API from API Stock — 3 operation(s) for llm.
+  name: API Stock LLM API
   slug: api-stock-com-llm-api
 - baseURL: https://api.api-stock.com
   baseurl_source: declared
-  description: The Task Management API from api-stock-com — 1 operation(s) for task management.
-  name: api-stock-com Task Management API
+  description: The Task Management API from API Stock — 1 operation(s) for task management.
+  name: API Stock Task Management API
   slug: api-stock-com-task-management-api
-artifact_total: 22
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/api-stock-com/agentic-access/api-stock-com-agentic-access.yml
@@ -174,7 +182,20 @@ common:
 - group: start
   title: ''
   type: DeveloperPortal
-  url: https://api.api-stock.com</code
+  url: https://docs.api-stock.com/
+- group: other
+  title: ''
+  type: Dashboard
+  url: https://api-stock.com/dashboard
+- group: agent
+  href: https://artifacts.apis.io/api-stock-com/mcp/api-stock-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/api-stock-com-hosted-mcp.yml
+- group: other
+  title: ''
+  type: X-Catalog
+  url: https://api.api-stock.com/api/v1/catalog
 - group: auth
   href: https://artifacts.apis.io/api-stock-com/security/api-stock-com-domain-security.yml
   title: ''
@@ -200,17 +221,31 @@ common:
   title: ''
   type: Pricing
   url: https://api-stock.com/pricing
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://docs.api-stock.com/openapi.json
-  - status: 401
-    url: https://api.api-stock.com/mcp
-  - status: 200
-    url: https://api-stock.com/
-  reason: partner-login
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/api-stock-com/terms/api-stock-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/api-stock-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/api-stock-com/privacy/api-stock-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/api-stock-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/api-stock-com/eligibility/api-stock-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/api-stock-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/api-stock-com/ai-preferences/api-stock-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/api-stock-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/api-stock-com/data-license/api-stock-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/api-stock-com-data-license.yml
 created: '2026-10-30'
 description: API Stock provides a unified API platform offering video, image, music, and large language model (LLM) capabilities. Users can access a catalog of AI models with a single API key and prepaid balance, benefiting from automatic failover to reserve providers. The service includes a dashboard for account management, pricing details, and quickstart guides, and supports OpenAI‑compatible chat endpoints and asynchronous media APIs.
 image: https://api-stock.com/opengraph-image
@@ -233,6 +268,9 @@ json_schemas:
 - name: StatsResponseDto
   property_count: 6
   slug: api-stock-com-stats-response-dto
+- name: TaskStatusResponseDto
+  property_count: 2
+  slug: api-stock-com-task-status-response-dto
 jsonld:
 - class_count: 76
   name: Api Stock Com Context
@@ -240,31 +278,31 @@ jsonld:
   slug: api-stock-com-context
 layout: provider
 modified: '2026-10-30'
-name: api-stock-com
+name: API Stock
 nav: Providers
 network: true
-overview: 'api-stock-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Management API, Agent API, Catalog API, and 4 more. Tagged areas include Artificial Intelligence, Machine Learning, LLM, and Platform.
+overview: 'API Stock publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account Management API, Agent API, Catalog API, and 4 more. Tagged areas include Artificial Intelligence, Machine Learning, LLM, and Platform.
 
 
-  The api-stock-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The API Stock catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  api-stock-com''s developer surface includes authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, pricing, and 18 more developer resources.'
+  API Stock''s developer surface includes authentication, signup flow, engineering blog, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
 plans:
-- name: Api Stock Com Plans Pricing
-  plan_count: 0
+- name: API Stock Plans Pricing
+  plan_count: 1
   slug: api-stock-com-plans-pricing
 random_paper: 23
 rate_limits:
 - limit_count: 1
-  name: Api Stock Com Rate Limits
+  name: API Stock Rate Limits
   slug: api-stock-com-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 51
   extends:
   - spectral:oas
-  name: api-stock-com API Rules
+  name: API Stock API Rules
   rule_count: 10
   severity_counts:
     error: 7
@@ -273,29 +311,52 @@ rules:
     warn: 2
   slug: api-stock-com-rules
 scopes:
-- name: Api Stock Com Scopes
-  scope_count: 0
+- name: API Stock Scopes
+  scope_count: 3
   slug: api-stock-com-scopes
-  summary_line: OAuth 2.0 · no documented scopes
+  summary_line: 3 scopes
 score:
-  band: developing
-  composite: 39.9
+  band: strong
+  composite: 54.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.56
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 65.8
+    artifact_dirs: 41
+    catalog_earned: 73.0
     catalog_earned_first_party: 8.0
-    catalog_gap: 49.3
+    catalog_gap: 42.1
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 66.4
     contract_governance: 22.0
-    contract_quality: 58.6
-    developer_ergonomics: 38.6
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 49.8
+    contract_quality: 67.0
+    developer_ergonomics: 58.8
+    discoverability: 66.7
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 54.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,29 +365,28 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 7
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/api-stock-com/api-stock-com-2026-11-03T120934.png
 security:
 - kind: authentication
-  name: Api Stock Com Authentication
+  name: API Stock Authentication
   slug: api-stock-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Api Stock Com Domain Security
+  name: API Stock Domain Security
   slug: api-stock-com-domain-security
   summary_line: TLSv1.2 · DMARC
 skill_count: 1

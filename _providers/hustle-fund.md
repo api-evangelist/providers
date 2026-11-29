@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,6 +89,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/hustlefund
+- group: commercial
+  href: https://artifacts.apis.io/hustle-fund/terms/hustle-fund-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hustle-fund-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hustle-fund/privacy/hustle-fund-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hustle-fund-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hustle-fund/eligibility/hustle-fund-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hustle-fund-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hustle-fund/data-license/hustle-fund-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hustle-fund-data-license.yml
 created: '2026-07-17'
 description: 'Hustle Fund is a pre-seed and seed-stage venture capital firm that invests in "hilariously early" software and technology startups, backing founders often within one or two meetings. Beyond writing early checks through its funds and angel investor network, Hustle Fund publishes tactical, BS-free educational content and newsletters for founders (The Founder Playbook) and investors (Small Bets), and runs programs that help operators learn to angel invest. It was surfaced in the API Evangelist network as a portfolio company of foundry-group. Sector: venture-capital.'
 image: https://cdn.prod.website-files.com/6331a9a50eb8aa687c52dd23/6331a9a50eb8aaf6a952dde1_open%20graph_home.webp
@@ -96,13 +120,24 @@ network: true
 overview: 'Hustle Fund is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Venture Capital, Pre-Seed, Seed, and Startups.
 
 
-  Hustle Fund''s developer surface includes engineering blog, YouTube channel, and 9 more developer resources.'
-random_paper: 7
+  Hustle Fund''s developer surface includes engineering blog, YouTube channel, and 13 more developer resources.'
+random_paper: 17
 score:
   band: minimal
-  composite: 9.3
+  composite: 10.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 11.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.17
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -110,21 +145,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.3
+  previous_composite: 10.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

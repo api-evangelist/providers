@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 168
   human_in_the_loop: 0
-  name: Amazon Quicksight Agentic Access
-  operation_count: 3
+  name: Amazon QuickSight Agentic Access
+  operation_count: 308
   slug: amazon-quicksight-agentic-access
-  summary_line: 3 operations
-api_count: 1
+  summary_line: 308 operations · 168 acting
+api_count: 47
 apis:
 - baseURL: https://quicksight.amazonaws.com
   baseurl_source: declared
@@ -302,7 +306,7 @@ arazzos:
 - description: Repeatedly describe a dashboard until its version status settles, then branch.
   name: Amazon QuickSight Poll Dashboard Publish Status
   slug: amazon-quicksight-poll-dashboard-status-workflow
-artifact_total: 84
+artifact_total: 266
 collections:
 - collection_type: postman
   name: Amazon QuickSight API
@@ -317,6 +321,127 @@ collections:
   name: Amazon QuickSight API
   slug: open-amazon-quicksight
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/rules/amazon-quicksight-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-quicksight-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/rules/amazon-quicksight-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-quicksight-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/rules/amazon-quicksight-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-quicksight-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/vocabulary/amazon-quicksight-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-quicksight-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/data-model/amazon-quicksight-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-quicksight-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/components/amazon-quicksight-components.yml
+  title: ''
+  type: Components
+  url: components/amazon-quicksight-components.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-quicksight/cli/amazon-quicksight-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-quicksight-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-quicksight/changelog/amazon-quicksight-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-quicksight-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/conventions/amazon-quicksight-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-quicksight-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/conventions/amazon-quicksight-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-quicksight-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/lifecycle/amazon-quicksight-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-quicksight-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/errors/amazon-quicksight-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-quicksight-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-quicksight/conformance/amazon-quicksight-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-quicksight-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-quicksight/llms/amazon-quicksight-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-quicksight-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-quicksight/well-known/amazon-quicksight-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-quicksight-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-quicksight/well-known/amazon-quicksight-quicksight-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-quicksight-quicksight-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-quicksight/well-known/amazon-quicksight-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-quicksight-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-quicksight/hosts/amazon-quicksight-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-quicksight-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-quicksight/vendors/amazon-quicksight-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-quicksight-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-quicksight/packages/amazon-quicksight-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-quicksight-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: auth
+  href: https://artifacts.apis.io/amazon-quicksight/security/amazon-quicksight-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-quicksight-trust-center.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-quicksight/rate-limits/amazon-quicksight-rate-limits.yml
   title: ''
@@ -552,31 +677,456 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-quicksight-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-quicksight/terms/amazon-quicksight-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-quicksight-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-quicksight/compliance/amazon-quicksight-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-quicksight-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-quicksight/eligibility/amazon-quicksight-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-quicksight-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-quicksight/ai-preferences/amazon-quicksight-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-quicksight-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon QuickSight is a scalable, serverless, embeddable, machine learning-powered business intelligence service built for the cloud that enables you to create and publish interactive dashboards.
 examples:
 - key_count: 7
-  name: Amazon Quicksight Example
+  name: Amazon QuickSight Example
   slug: amazon-quicksight-example
 - key_count: 7
-  name: Amazon Quicksight Openapi Dashboard Example
+  name: Amazon QuickSight Openapi Dashboard Example
   slug: amazon-quicksight-openapi-dashboard-example
 - key_count: 7
-  name: Amazon Quicksight Openapi Dashboard Summary Example
+  name: Amazon QuickSight Openapi Dashboard Summary Example
   slug: amazon-quicksight-openapi-dashboard-summary-example
 - key_count: 6
-  name: Amazon Quicksight Openapi Data Set Summary Example
+  name: Amazon QuickSight Openapi Data Set Summary Example
   slug: amazon-quicksight-openapi-data-set-summary-example
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Quicksight Finops
+  name: Amazon QuickSight Finops
   primary_unit: user
   service_category: ''
   slug: amazon-quicksight-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: BatchDeleteKnowledgeBaseResponse
+  property_count: 4
+  slug: amazon-quicksight-batch-delete-knowledge-base-response
+- name: CancelIngestionRequest
+  property_count: 3
+  slug: amazon-quicksight-cancel-ingestion-request
+- name: CancelIngestionResponse
+  property_count: 4
+  slug: amazon-quicksight-cancel-ingestion-response
+- name: CreateAccountCustomizationRequest
+  property_count: 4
+  slug: amazon-quicksight-create-account-customization-request
+- name: CreateAccountCustomizationResponse
+  property_count: 6
+  slug: amazon-quicksight-create-account-customization-response
+- name: CreateAccountSubscriptionRequest
+  property_count: 19
+  slug: amazon-quicksight-create-account-subscription-request
+- name: CreateAccountSubscriptionResponse
+  property_count: 3
+  slug: amazon-quicksight-create-account-subscription-response
+- name: CreateActionConnectorRequest
+  property_count: 9
+  slug: amazon-quicksight-create-action-connector-request
+- name: CreateActionConnectorResponse
+  property_count: 5
+  slug: amazon-quicksight-create-action-connector-response
+- name: CreateAgentRequest
+  property_count: 11
+  slug: amazon-quicksight-create-agent-request
+- name: CreateAgentResponse
+  property_count: 5
+  slug: amazon-quicksight-create-agent-response
+- name: CreateAnalysisRequest
+  property_count: 11
+  slug: amazon-quicksight-create-analysis-request
+- name: CreateAnalysisResponse
+  property_count: 5
+  slug: amazon-quicksight-create-analysis-response
+- name: CreateApprovalPolicyRequest
+  property_count: 7
+  slug: amazon-quicksight-create-approval-policy-request
+- name: CreateBrandRequest
+  property_count: 4
+  slug: amazon-quicksight-create-brand-request
+- name: CreateBrandResponse
+  property_count: 3
+  slug: amazon-quicksight-create-brand-response
+- name: CreateCustomPermissionsRequest
+  property_count: 5
+  slug: amazon-quicksight-create-custom-permissions-request
+- name: CreateDataSourceRequest
+  property_count: 11
+  slug: amazon-quicksight-create-data-source-request
+- name: CreateDataSourceResponse
+  property_count: 5
+  slug: amazon-quicksight-create-data-source-response
+- name: CreateDlpSettingRequest
+  property_count: 8
+  slug: amazon-quicksight-create-dlp-setting-request
+- name: CreateDlpSettingResponse
+  property_count: 3
+  slug: amazon-quicksight-create-dlp-setting-response
+- name: CreateFlowRequest
+  property_count: 6
+  slug: amazon-quicksight-create-flow-request
+- name: CreateFolderRequest
+  property_count: 8
+  slug: amazon-quicksight-create-folder-request
+- name: CreateFolderResponse
+  property_count: 4
+  slug: amazon-quicksight-create-folder-response
+- name: CreateGroupMembershipRequest
+  property_count: 4
+  slug: amazon-quicksight-create-group-membership-request
+- name: CreateGroupRequest
+  property_count: 4
+  slug: amazon-quicksight-create-group-request
+- name: CreateIAMPolicyAssignmentRequest
+  property_count: 6
+  slug: amazon-quicksight-create-iampolicy-assignment-request
+- name: CreateIAMPolicyAssignmentResponse
+  property_count: 7
+  slug: amazon-quicksight-create-iampolicy-assignment-response
+- name: CreateIngestionRequest
+  property_count: 4
+  slug: amazon-quicksight-create-ingestion-request
+- name: CreateIngestionResponse
+  property_count: 5
+  slug: amazon-quicksight-create-ingestion-response
+- name: CreateKnowledgeBaseRequest
+  property_count: 11
+  slug: amazon-quicksight-create-knowledge-base-request
+- name: CreateKnowledgeBaseResponse
+  property_count: 5
+  slug: amazon-quicksight-create-knowledge-base-response
+- name: CreateNamespaceRequest
+  property_count: 4
+  slug: amazon-quicksight-create-namespace-request
+- name: CreateNamespaceResponse
+  property_count: 7
+  slug: amazon-quicksight-create-namespace-response
+- name: CreateOAuthClientApplicationRequest
+  property_count: 12
+  slug: amazon-quicksight-create-oauth-client-application-request
+- name: CreateOAuthClientApplicationResponse
+  property_count: 5
+  slug: amazon-quicksight-create-oauth-client-application-response
+- name: CreateRoleMembershipRequest
+  property_count: 4
+  slug: amazon-quicksight-create-role-membership-request
+- name: CreateTemplateAliasRequest
+  property_count: 4
+  slug: amazon-quicksight-create-template-alias-request
+- name: CreateThemeAliasRequest
+  property_count: 4
+  slug: amazon-quicksight-create-theme-alias-request
+- name: DeleteAccountSubscriptionResponse
+  property_count: 2
+  slug: amazon-quicksight-delete-account-subscription-response
+- name: DeleteAnalysisRequest
+  property_count: 4
+  slug: amazon-quicksight-delete-analysis-request
+- name: DeleteAnalysisResponse
+  property_count: 5
+  slug: amazon-quicksight-delete-analysis-response
+- name: DeleteAppRequest
+  property_count: 2
+  slug: amazon-quicksight-delete-app-request
+- name: DeleteAppResponse
+  property_count: 1
+  slug: amazon-quicksight-delete-app-response
+- name: DeleteBrandAssignmentRequest
+  property_count: 1
+  slug: amazon-quicksight-delete-brand-assignment-request
+- name: DeleteBrandAssignmentResponse
+  property_count: 1
+  slug: amazon-quicksight-delete-brand-assignment-response
+- name: DeleteDataSourceResponse
+  property_count: 4
+  slug: amazon-quicksight-delete-data-source-response
+- name: DeleteDefaultQBusinessApplicationRequest
+  property_count: 2
+  slug: amazon-quicksight-delete-default-qbusiness-application-request
+- name: DeleteDefaultQBusinessApplicationResponse
+  property_count: 2
+  slug: amazon-quicksight-delete-default-qbusiness-application-response
+- name: DeleteDlpSettingResponse
+  property_count: 3
+  slug: amazon-quicksight-delete-dlp-setting-response
+- name: DeleteGroupMembershipRequest
+  property_count: 4
+  slug: amazon-quicksight-delete-group-membership-request
+- name: DeleteGroupRequest
+  property_count: 3
+  slug: amazon-quicksight-delete-group-request
+- name: DeleteIdentityPropagationConfigRequest
+  property_count: 2
+  slug: amazon-quicksight-delete-identity-propagation-config-request
+- name: DeleteIdentityPropagationConfigResponse
+  property_count: 2
+  slug: amazon-quicksight-delete-identity-propagation-config-response
+- name: DeleteNamespaceRequest
+  property_count: 2
+  slug: amazon-quicksight-delete-namespace-request
+- name: DeleteNamespaceResponse
+  property_count: 2
+  slug: amazon-quicksight-delete-namespace-response
+- name: DeleteOAuthClientApplicationResponse
+  property_count: 4
+  slug: amazon-quicksight-delete-oauth-client-application-response
+- name: DeleteRoleCustomPermissionRequest
+  property_count: 3
+  slug: amazon-quicksight-delete-role-custom-permission-request
+- name: DeleteRoleMembershipRequest
+  property_count: 4
+  slug: amazon-quicksight-delete-role-membership-request
+- name: DeleteTemplateAliasRequest
+  property_count: 3
+  slug: amazon-quicksight-delete-template-alias-request
+- name: DeleteUserCustomPermissionRequest
+  property_count: 3
+  slug: amazon-quicksight-delete-user-custom-permission-request
+- name: DescribeAccountCustomizationRequest
+  property_count: 3
+  slug: amazon-quicksight-describe-account-customization-request
+- name: DescribeAccountCustomizationResponse
+  property_count: 6
+  slug: amazon-quicksight-describe-account-customization-response
+- name: DescribeAccountSubscriptionResponse
+  property_count: 3
+  slug: amazon-quicksight-describe-account-subscription-response
+- name: DescribeAnalysisDefinitionRequest
+  property_count: 2
+  slug: amazon-quicksight-describe-analysis-definition-request
+- name: DescribeAnalysisDefinitionResponse
+  property_count: 8
+  slug: amazon-quicksight-describe-analysis-definition-response
+- name: DescribeAppRequest
+  property_count: 2
+  slug: amazon-quicksight-describe-app-request
+- name: DescribeAppResponse
+  property_count: 2
+  slug: amazon-quicksight-describe-app-response
+- name: DescribeAssetBundleExportJobRequest
+  property_count: 2
+  slug: amazon-quicksight-describe-asset-bundle-export-job-request
+- name: DescribeAssetBundleExportJobResponse
+  property_count: 19
+  slug: amazon-quicksight-describe-asset-bundle-export-job-response
+- name: DescribeAssetBundleImportJobRequest
+  property_count: 2
+  slug: amazon-quicksight-describe-asset-bundle-import-job-request
+- name: DescribeAssetBundleImportJobResponse
+  property_count: 16
+  slug: amazon-quicksight-describe-asset-bundle-import-job-response
+- name: DescribeAutomationJobResponse
+  property_count: 8
+  slug: amazon-quicksight-describe-automation-job-response
+- name: DescribeBrandAssignmentRequest
+  property_count: 1
+  slug: amazon-quicksight-describe-brand-assignment-request
+- name: DescribeBrandAssignmentResponse
+  property_count: 2
+  slug: amazon-quicksight-describe-brand-assignment-response
+- name: DescribeBrandRequest
+  property_count: 3
+  slug: amazon-quicksight-describe-brand-request
+- name: DescribeDashboardDefinitionRequest
+  property_count: 4
+  slug: amazon-quicksight-describe-dashboard-definition-request
+- name: DescribeDashboardDefinitionResponse
+  property_count: 9
+  slug: amazon-quicksight-describe-dashboard-definition-response
+- name: DescribeDashboardSnapshotJobResponse
+  property_count: 11
+  slug: amazon-quicksight-describe-dashboard-snapshot-job-response
+- name: DescribeDefaultQBusinessApplicationRequest
+  property_count: 2
+  slug: amazon-quicksight-describe-default-qbusiness-application-request
+- name: DescribeDefaultQBusinessApplicationResponse
+  property_count: 3
+  slug: amazon-quicksight-describe-default-qbusiness-application-response
+- name: DescribeFlowRequest
+  property_count: 3
+  slug: amazon-quicksight-describe-flow-request
+- name: DescribeGroupRequest
+  property_count: 3
+  slug: amazon-quicksight-describe-group-request
+- name: DescribeNamespaceRequest
+  property_count: 2
+  slug: amazon-quicksight-describe-namespace-request
+- name: DescribeNamespaceResponse
+  property_count: 3
+  slug: amazon-quicksight-describe-namespace-response
+- name: DescribeRoleCustomPermissionRequest
+  property_count: 3
+  slug: amazon-quicksight-describe-role-custom-permission-request
+- name: DescribeTemplateAliasRequest
+  property_count: 3
+  slug: amazon-quicksight-describe-template-alias-request
+- name: DescribeTemplateDefinitionRequest
+  property_count: 4
+  slug: amazon-quicksight-describe-template-definition-request
+- name: DescribeTemplateDefinitionResponse
+  property_count: 8
+  slug: amazon-quicksight-describe-template-definition-response
+- name: GenerateEmbedUrlForAnonymousUserRequest
+  property_count: 7
+  slug: amazon-quicksight-generate-embed-url-for-anonymous-user-request
+- name: GenerateEmbedUrlForAnonymousUserResponse
+  property_count: 4
+  slug: amazon-quicksight-generate-embed-url-for-anonymous-user-response
+- name: GenerateEmbedUrlForRegisteredUserRequest
+  property_count: 5
+  slug: amazon-quicksight-generate-embed-url-for-registered-user-request
+- name: GenerateEmbedUrlForRegisteredUserWithIdentityRequest
+  property_count: 4
+  slug: amazon-quicksight-generate-embed-url-for-registered-user-with-identity-request
+- name: GetDashboardEmbedUrlRequest
+  property_count: 10
+  slug: amazon-quicksight-get-dashboard-embed-url-request
+- name: GetDashboardEmbedUrlResponse
+  property_count: 3
+  slug: amazon-quicksight-get-dashboard-embed-url-response
+- name: GetFlowMetadataOutput
+  property_count: 11
+  slug: amazon-quicksight-get-flow-metadata-output
+- name: GetIdentityContextRequest
+  property_count: 5
+  slug: amazon-quicksight-get-identity-context-request
+- name: GetSessionEmbedUrlRequest
+  property_count: 4
+  slug: amazon-quicksight-get-session-embed-url-request
+- name: ListActionConnectorsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-action-connectors-request
+- name: ListActionConnectorsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-action-connectors-response
+- name: ListAgentsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-agents-request
+- name: ListAgentsResponse
+  property_count: 3
+  slug: amazon-quicksight-list-agents-response
+- name: ListApprovalPoliciesRequest
+  property_count: 2
+  slug: amazon-quicksight-list-approval-policies-request
+- name: ListApprovalPoliciesResponse
+  property_count: 2
+  slug: amazon-quicksight-list-approval-policies-response
+- name: ListAppsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-apps-request
+- name: ListAppsResponse
+  property_count: 3
+  slug: amazon-quicksight-list-apps-response
+- name: ListAssetBundleExportJobsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-asset-bundle-export-jobs-request
+- name: ListAssetBundleExportJobsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-asset-bundle-export-jobs-response
+- name: ListAssetBundleImportJobsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-asset-bundle-import-jobs-request
+- name: ListAssetBundleImportJobsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-asset-bundle-import-jobs-response
+- name: ListBrandsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-brands-request
+- name: ListBrandsResponse
+  property_count: 2
+  slug: amazon-quicksight-list-brands-response
+- name: ListCustomPermissionsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-custom-permissions-response
+- name: ListDataSourcesResponse
+  property_count: 4
+  slug: amazon-quicksight-list-data-sources-response
+- name: ListDlpSettingsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-dlp-settings-request
+- name: ListDlpSettingsResponse
+  property_count: 3
+  slug: amazon-quicksight-list-dlp-settings-response
+- name: ListFlowsOutput
+  property_count: 4
+  slug: amazon-quicksight-list-flows-output
+- name: ListFoldersForResourceRequest
+  property_count: 4
+  slug: amazon-quicksight-list-folders-for-resource-request
+- name: ListFoldersForResourceResponse
+  property_count: 4
+  slug: amazon-quicksight-list-folders-for-resource-response
+- name: ListFoldersRequest
+  property_count: 3
+  slug: amazon-quicksight-list-folders-request
+- name: ListFoldersResponse
+  property_count: 4
+  slug: amazon-quicksight-list-folders-response
+- name: ListGroupMembershipsRequest
+  property_count: 5
+  slug: amazon-quicksight-list-group-memberships-request
+- name: ListGroupsRequest
+  property_count: 4
+  slug: amazon-quicksight-list-groups-request
+- name: ListIAMPolicyAssignmentsForUserRequest
+  property_count: 5
+  slug: amazon-quicksight-list-iampolicy-assignments-for-user-request
+- name: ListIAMPolicyAssignmentsRequest
+  property_count: 5
+  slug: amazon-quicksight-list-iampolicy-assignments-request
+- name: ListIdentityPropagationConfigsRequest
+  property_count: 3
+  slug: amazon-quicksight-list-identity-propagation-configs-request
+- name: ListIdentityPropagationConfigsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-identity-propagation-configs-response
+- name: ListIngestionsRequest
+  property_count: 4
+  slug: amazon-quicksight-list-ingestions-request
+- name: ListIngestionsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-ingestions-response
+- name: ListKnowledgeBasesResponse
+  property_count: 4
+  slug: amazon-quicksight-list-knowledge-bases-response
+- name: ListNamespacesRequest
+  property_count: 3
+  slug: amazon-quicksight-list-namespaces-request
+- name: ListNamespacesResponse
+  property_count: 4
+  slug: amazon-quicksight-list-namespaces-response
+- name: ListOAuthClientApplicationsResponse
+  property_count: 4
+  slug: amazon-quicksight-list-oauth-client-applications-response
+- name: ListRoleMembershipsRequest
+  property_count: 5
+  slug: amazon-quicksight-list-role-memberships-request
+- name: ListUserGroupsRequest
+  property_count: 5
+  slug: amazon-quicksight-list-user-groups-request
 - name: Dashboard
   property_count: 7
   slug: amazon-quicksight-openapi-dashboard
@@ -589,17 +1139,152 @@ json_schemas:
 - name: Amazon QuickSight Dashboard Definition
   property_count: 7
   slug: amazon-quicksight
+- name: SearchFlowsInput
+  property_count: 4
+  slug: amazon-quicksight-search-flows-input
+- name: SearchFlowsOutput
+  property_count: 4
+  slug: amazon-quicksight-search-flows-output
+- name: StartAssetBundleExportJobRequest
+  property_count: 11
+  slug: amazon-quicksight-start-asset-bundle-export-job-request
+- name: StartAssetBundleExportJobResponse
+  property_count: 4
+  slug: amazon-quicksight-start-asset-bundle-export-job-response
+- name: StartAssetBundleImportJobRequest
+  property_count: 8
+  slug: amazon-quicksight-start-asset-bundle-import-job-request
+- name: StartAssetBundleImportJobResponse
+  property_count: 4
+  slug: amazon-quicksight-start-asset-bundle-import-job-response
+- name: UpdateAccountCustomPermissionRequest
+  property_count: 2
+  slug: amazon-quicksight-update-account-custom-permission-request
+- name: UpdateAccountCustomizationRequest
+  property_count: 3
+  slug: amazon-quicksight-update-account-customization-request
+- name: UpdateAccountCustomizationResponse
+  property_count: 6
+  slug: amazon-quicksight-update-account-customization-response
+- name: UpdateActionConnectorRequest
+  property_count: 6
+  slug: amazon-quicksight-update-action-connector-request
+- name: UpdateActionConnectorResponse
+  property_count: 5
+  slug: amazon-quicksight-update-action-connector-response
+- name: UpdateAgentRequest
+  property_count: 12
+  slug: amazon-quicksight-update-agent-request
+- name: UpdateAgentResponse
+  property_count: 8
+  slug: amazon-quicksight-update-agent-response
+- name: UpdateAnalysisPermissionsRequest
+  property_count: 4
+  slug: amazon-quicksight-update-analysis-permissions-request
+- name: UpdateAnalysisRequest
+  property_count: 8
+  slug: amazon-quicksight-update-analysis-request
+- name: UpdateAnalysisResponse
+  property_count: 5
+  slug: amazon-quicksight-update-analysis-response
+- name: UpdateAppPermissionsRequest
+  property_count: 5
+  slug: amazon-quicksight-update-app-permissions-request
+- name: UpdateApprovalPolicyRequest
+  property_count: 7
+  slug: amazon-quicksight-update-approval-policy-request
+- name: UpdateBrandAssignmentRequest
+  property_count: 2
+  slug: amazon-quicksight-update-brand-assignment-request
+- name: UpdateBrandAssignmentResponse
+  property_count: 2
+  slug: amazon-quicksight-update-brand-assignment-response
+- name: UpdateBrandRequest
+  property_count: 3
+  slug: amazon-quicksight-update-brand-request
+- name: UpdateDashboardPermissionsRequest
+  property_count: 6
+  slug: amazon-quicksight-update-dashboard-permissions-request
+- name: UpdateDataSourceRequest
+  property_count: 7
+  slug: amazon-quicksight-update-data-source-request
+- name: UpdateDataSourceResponse
+  property_count: 5
+  slug: amazon-quicksight-update-data-source-response
+- name: UpdateDefaultQBusinessApplicationRequest
+  property_count: 3
+  slug: amazon-quicksight-update-default-qbusiness-application-request
+- name: UpdateDefaultQBusinessApplicationResponse
+  property_count: 2
+  slug: amazon-quicksight-update-default-qbusiness-application-response
+- name: UpdateDlpSettingRequest
+  property_count: 7
+  slug: amazon-quicksight-update-dlp-setting-request
+- name: UpdateFlowRequest
+  property_count: 6
+  slug: amazon-quicksight-update-flow-request
+- name: UpdateFolderPermissionsRequest
+  property_count: 4
+  slug: amazon-quicksight-update-folder-permissions-request
+- name: UpdateGroupRequest
+  property_count: 4
+  slug: amazon-quicksight-update-group-request
+- name: UpdateIAMPolicyAssignmentRequest
+  property_count: 6
+  slug: amazon-quicksight-update-iampolicy-assignment-request
+- name: UpdateIAMPolicyAssignmentResponse
+  property_count: 7
+  slug: amazon-quicksight-update-iampolicy-assignment-response
+- name: UpdateIdentityPropagationConfigRequest
+  property_count: 3
+  slug: amazon-quicksight-update-identity-propagation-config-request
+- name: UpdateIdentityPropagationConfigResponse
+  property_count: 2
+  slug: amazon-quicksight-update-identity-propagation-config-response
+- name: UpdateKnowledgeBaseRequest
+  property_count: 8
+  slug: amazon-quicksight-update-knowledge-base-request
+- name: UpdateKnowledgeBaseResponse
+  property_count: 4
+  slug: amazon-quicksight-update-knowledge-base-response
+- name: UpdateOAuthClientApplicationRequest
+  property_count: 10
+  slug: amazon-quicksight-update-oauth-client-application-request
+- name: UpdateOAuthClientApplicationResponse
+  property_count: 5
+  slug: amazon-quicksight-update-oauth-client-application-response
+- name: UpdateResourcePermissionsRequest
+  property_count: 3
+  slug: amazon-quicksight-update-resource-permissions-request
+- name: UpdateRoleCustomPermissionRequest
+  property_count: 4
+  slug: amazon-quicksight-update-role-custom-permission-request
+- name: UpdateTemplateAliasRequest
+  property_count: 4
+  slug: amazon-quicksight-update-template-alias-request
+- name: UpdateThemeAliasRequest
+  property_count: 4
+  slug: amazon-quicksight-update-theme-alias-request
+- name: UpdateTopicPermissionsRequest
+  property_count: 4
+  slug: amazon-quicksight-update-topic-permissions-request
+- name: UpdateTopicPermissionsV2Request
+  property_count: 4
+  slug: amazon-quicksight-update-topic-permissions-v2-request
+- name: UpdateUserCustomPermissionRequest
+  property_count: 4
+  slug: amazon-quicksight-update-user-custom-permission-request
 json_structures:
-- name: Amazon Quicksight Openapi Dashboard Structure
+- name: Amazon QuickSight Openapi Dashboard Structure
   property_count: 7
   slug: amazon-quicksight-openapi-dashboard-structure
-- name: Amazon Quicksight Openapi Dashboard Summary Structure
+- name: Amazon QuickSight Openapi Dashboard Summary Structure
   property_count: 7
   slug: amazon-quicksight-openapi-dashboard-summary-structure
-- name: Amazon Quicksight Openapi Data Set Summary Structure
+- name: Amazon QuickSight Openapi Data Set Summary Structure
   property_count: 6
   slug: amazon-quicksight-openapi-data-set-summary-structure
-- name: Amazon Quicksight Structure
+- name: Amazon QuickSight Structure
   property_count: 7
   slug: amazon-quicksight-structure
 jsonld:
@@ -628,24 +1313,24 @@ modified: '2026-09-16'
 name: Amazon QuickSight
 nav: Providers
 network: true
-overview: 'Amazon QuickSight publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dashboards API, Datasets API, Quicksight Account API, and 44 more. Tagged areas include Analytics, Amazon Web Services, Business Intelligence, Dashboards, and Machine Learning.
+overview: 'Amazon QuickSight is listed with 47 APIs on the [APIs.io](https://apis.io/) network, including Dashboards API, Datasets API, Quicksight Account API, and 44 more. Tagged areas include Analytics, Amazon Web Services, Business Intelligence, Dashboards, and Machine Learning.
 
 
-  The Amazon QuickSight catalog on APIs.io includes 5 JSON-LD contexts and 2 Spectral governance rulesets.
+  The Amazon QuickSight catalog on APIs.io includes 5 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon QuickSight''s developer surface includes authentication, engineering blog, support, developer portal, CLI, documentation, pricing, and 44 more developer resources.'
+  Amazon QuickSight''s developer surface includes CLI, changelog, signup flow, sandbox, authentication, engineering blog, support, and 73 more developer resources.'
 plans:
-- name: Amazon Quicksight Plans Pricing
+- name: Amazon QuickSight Plans Pricing
   plan_count: 24
   slug: amazon-quicksight-plans-pricing
-- name: Amazon Quicksight Price Estimates
+- name: Amazon QuickSight Price Estimates
   plan_count: 0
   slug: amazon-quicksight-price-estimates
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: Amazon Quicksight Rate Limits
+  name: Amazon QuickSight Rate Limits
   slug: amazon-quicksight-rate-limits
 rules:
 - authorship: generated
@@ -660,6 +1345,18 @@ rules:
     warn: 5
   slug: amazon-quicksight-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 102
+  extends:
+  - spectral:oas
+  name: Amazon QuickSight API Rules
+  rule_count: 61
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-quicksight-rules
+- authorship: generated
   effective_rule_count: 66
   extends:
   - spectral:oas
@@ -673,43 +1370,62 @@ rules:
   slug: amazon-quicksight-spectral-rules
 score:
   band: exemplar
-  composite: 68.0
+  composite: 77.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 74.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.33
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.4
+    artifact_dirs: 48
+    catalog_earned: 76.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.6
+    catalog_gap: 39.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 73.1
-    developer_ergonomics: 72.6
-    discoverability: 57.1
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 84.3
+    developer_ergonomics: 79.8
+    discoverability: 82.1
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.5
+  previous_composite: 77.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 47
+      marker_coverage: 97.9
+      total: 48
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -717,17 +1433,21 @@ score:
 screenshot: https://apis.io/screenshots/amazon-quicksight/amazon-quicksight-2026-06-20T171805.png
 security:
 - kind: authentication
-  name: Amazon Quicksight Authentication
+  name: Amazon QuickSight Authentication
   slug: amazon-quicksight-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Quicksight Domain Security
+  name: Amazon QuickSight Domain Security
   slug: amazon-quicksight-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Quicksight Vulnerability Disclosure
+  name: Amazon QuickSight Vulnerability Disclosure
   slug: amazon-quicksight-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon QuickSight Trust Center
+  slug: amazon-quicksight-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-quicksight
 tags:
 - Analytics

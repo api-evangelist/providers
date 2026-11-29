@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 44.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
-  human_in_the_loop: 3
+  human_in_the_loop: 2
   name: Barclays Agentic Access
   operation_count: 182
   slug: barclays-agentic-access
-  summary_line: 182 operations · 60 acting · 3 human-in-the-loop
+  summary_line: 182 operations · 60 acting · 2 human-in-the-loop
 api_count: 52
 apis:
 - description: Barclays Smartpay Web Payment API enables businesses to accept payments on their website with real-time processing, secure encryption, and fraud prevention.
@@ -738,6 +742,26 @@ common:
   title: ''
   type: GettingStarted
   url: https://developer.barclays.com/support/help-guides
+- group: commercial
+  href: https://artifacts.apis.io/barclays/terms/barclays-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/barclays-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/barclays/privacy/barclays-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/barclays-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/barclays/eligibility/barclays-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/barclays-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/barclays/data-license/barclays-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/barclays-data-license.yml
 created: '2025-02-21'
 description: 'Barclays is a British multinational bank providing retail and commercial banking, investment banking, wealth management and credit cards. Its developer surface is the Barclays API Exchange (developer.barclays.com), which publishes 30 API versions across three distinct families: UK Open Banking (OBIE Read/Write v3.1 and v4.0), Barclays Bank Ireland (Berlin Group NextGenPSD2), and Barclaycard US card servicing. 26 of them ship a first-party OpenAPI 3.1 contract covering 184 operations, served anonymously from the portal registry. Nothing is callable without registration, access approval, an OAuth 2.0 token and — on the UK Open Banking surface — an Open Banking-issued mTLS transport certificate.'
 examples:
@@ -1008,18 +1032,18 @@ modified: '2026-09-04'
 name: Barclays
 nav: Providers
 network: true
-overview: 'Barclays publishes 64 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Access Consents API, Accounts API, Apply Product External API OAS API, and 61 more. Tagged areas include Banking, Credit Cards, FAPI, Finance, and Open Banking.
+overview: 'Barclays publishes 52 API contracts, indexed on the [APIs.io](https://apis.io/) network as 64 APIs, including Account Access Consents API, Accounts API, Apply Product External API OAS API, and 61 more. Tagged areas include Banking, Credit Cards, FAPI, Finance, and Open Banking.
 
 
   The Barclays catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Barclays'' developer surface includes authentication, engineering blog, developer portal, documentation, support, signup flow, changelog, and 69 more developer resources.'
+  Barclays'' developer surface includes authentication, engineering blog, developer portal, documentation, support, signup flow, changelog, and 73 more developer resources.'
 plans:
 - name: Barclays Plans Pricing
   plan_count: 0
   slug: barclays-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Barclays Rate Limits
@@ -1066,9 +1090,26 @@ scopes:
   summary_line: 19 scopes · clientCredentials/authorizationCode
 score:
   band: strong
-  composite: 57.9
+  composite: 59.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.33
+      facet: regulatory
+      mean: 20.4
+      score: 55.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.12
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 45
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -1076,18 +1117,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
-    contract_quality: 63.0
+    contract_quality: 65.1
     developer_ergonomics: 66.1
     discoverability: 62.5
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.9
+  previous_composite: 59.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1108,8 +1149,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 55.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

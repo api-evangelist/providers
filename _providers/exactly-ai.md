@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -219,6 +223,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/exactly-ai-generate-and-postprocess.yml
+- group: commercial
+  href: https://artifacts.apis.io/exactly-ai/terms/exactly-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/exactly-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/exactly-ai/privacy/exactly-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/exactly-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/exactly-ai/eligibility/exactly-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/exactly-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/exactly-ai/data-license/exactly-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/exactly-ai-data-license.yml
 created: '2026-07-17'
 description: Exactly.ai is a private, brand-safe AI image generation platform for brands, agencies, and creative teams. It trains custom AI "style" models from as few as ten brand images, then generates hundreds of on-brand image variations with consistent look and feel. Beyond generation the platform edits and animates images, pins characters, upscales to 8K, vectorizes to SVG, and removes backgrounds, with outputs fully licensed for commercial use and original artists compensated when their styles are used. Exactly.ai exposes an enterprise Public API (bearer-token authenticated) for programmatic model creation and training, image generation, upscaling, vectorization, and background removal, alongside the e.studio web product. The company is a portfolio company of Speedinvest and is tracked in the API Evangelist network.
 finops:
@@ -235,13 +259,13 @@ modified: '2026-10-06'
 name: Exactly Ai
 nav: Providers
 network: true
-overview: 'Exactly Ai publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Images v1 API and Models v1 API. Tagged areas include Company, Artificial Intelligence, Image Generation, Generative AI, and Creative Tools.
+overview: 'Exactly Ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Images v1 API and Models v1 API. Tagged areas include Company, Artificial Intelligence, Image Generation, Generative AI, and Creative Tools.
 
 
   The Exactly Ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Exactly Ai''s developer surface includes engineering blog, documentation, API reference, pricing, support, signup flow, getting-started guide, and 24 more developer resources.'
+  Exactly Ai''s developer surface includes engineering blog, documentation, API reference, pricing, support, signup flow, getting-started guide, and 28 more developer resources.'
 plans:
 - name: Exactly Ai Plans Pricing
   plan_count: 8
@@ -249,7 +273,7 @@ plans:
 - name: Exactly Ai Price Estimates
   plan_count: 0
   slug: exactly-ai-price-estimates
-random_paper: 1
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -265,23 +289,40 @@ rules:
   slug: exactly-ai-rules
 score:
   band: strong
-  composite: 55.1
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.59
+      facet: regulatory
+      mean: 17.9
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.03
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 51.0
+    contract_quality: 60.7
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 53.9
+    operational_transparency: 4.8
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -297,9 +338,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

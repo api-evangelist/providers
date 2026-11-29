@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 api_count: 94
 apis:
 - description: MEF 133.1 streaming template — the AsyncAPI definition published by Mplify (formerly MEF) in the MEF LSO Interlude SDK, Kylie release. LSO Interlude is the Interface Reference Point between two Servic
@@ -850,6 +854,21 @@ common:
   title: ''
   type: ContactUs
   url: https://www.mplify.net/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/mef/terms/mef-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mef-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mef/privacy/mef-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mef-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/mef/data-license/mef-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mef-data-license.yml
 created: '2026-07-25'
 description: 'MEF — rebranded as Mplify Alliance on 24 June 2025 — is a US-headquartered nonprofit industry alliance of network, cloud, cybersecurity and enterprise organizations that defines the standards behind Carrier Ethernet, SD-WAN, SASE and Network-as-a-Service, and that publishes the LSO (Lifecycle Service Orchestration) API suite used by carriers to automate wholesale and inter-provider business and operational transactions. MEF sits on the wireline/standards side of the telecom value chain: it does not operate a network and sells no connectivity, it produces specifications, SDKs, an interop test service and the MEF 3.0 LSO API Certification Program that service providers and their software vendors implement. Its API posture is unusually open for this sector — the LSO Cantata, Sonata, Allegro, Interlude, Legato and Presto SDKs are published as Apache-2.0 OpenAPI documents in the public MEF-GIT GitHub organization, and lso.mplify.net is a genuine, no-login developer portal with an
   API catalog, payload catalog, an API blending tool and SDK release downloads. The membership wall sits one layer in, not around the specs: the per-API Developer Guides on GitHub and the test-requirements documents on the Mplify wiki are member-only, while the machine-readable API definitions themselves are free to anyone. On network APIs MEF is a GSMA Open Gateway MOU signatory (announced 11 November 2025, alongside the GSMA, the Linux Foundation and TM Forum) and ships a pre-standard LSO Quality on Demand payload schema explicitly aligned to the CAMARA QoD API — it complements CAMARA on the wireline side rather than exposing CAMARA endpoints itself, because it has no network to expose.'
@@ -863,13 +882,13 @@ modified: '2026-07-25'
 name: MEF
 nav: Providers
 network: true
-overview: 'MEF publishes 54 API contracts indexed on the [APIs.io](https://apis.io/) network, including LSO Interlude MEF 133.1 streaming template, Alarm API, Appointment API, and 51 more. Tagged areas include Telecommunications, United States, Standards, LSO, and Network APIs.
+overview: 'MEF publishes 94 API contracts, indexed on the [APIs.io](https://apis.io/) network as 54 APIs, including LSO Interlude MEF 133.1 streaming template, Alarm API, Appointment API, and 51 more. Tagged areas include Telecommunications, United States, Standards, LSO, and Network APIs.
 
 
   The MEF catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  MEF''s developer surface includes documentation, SDKs, tooling, getting-started guide, support, authentication, changelog, and 48 more developer resources.'
+  MEF''s developer surface includes documentation, SDKs, tooling, getting-started guide, support, authentication, changelog, and 51 more developer resources.'
 random_paper: 0
 rules:
 - authorship: generated
@@ -885,15 +904,32 @@ rules:
     warn: 17
   slug: mef-rules
 scopes:
-- name: Mef Scopes
+- name: MEF Scopes
   scope_count: 218
   slug: mef-scopes
   summary_line: 218 scopes · clientCredentials
 score:
   band: developing
   composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.19
+      facet: regulatory
+      mean: 20.4
+      score: 35.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 49.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.61
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
@@ -901,12 +937,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 49.0
     developer_ergonomics: 85.1
     discoverability: 68.3
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -929,9 +965,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 40.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -939,11 +975,11 @@ score:
 screenshot: https://apis.io/screenshots/mef/mef-2026-08-07T172427.png
 security:
 - kind: authentication
-  name: Mef Authentication
+  name: MEF Authentication
   slug: mef-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Mef Domain Security
+  name: MEF Domain Security
   slug: mef-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 6

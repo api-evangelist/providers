@@ -1,20 +1,15 @@
 ---
 access_model:
-  confidence: high
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium · Self-serve signup
-  onboarding: self-serve
-  pricing: freemium
+  confidence: medium
+  label: Paid · Partner onboarding (sandbox available)
+  onboarding: unknown
+  pricing: paid
   public: false
   source:
-  - plans
   - authentication
-  - security
-  - sandbox
-  trial: false
-  try_now: true
+  - documentation
+  trial: true
+  try_now: false
 agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
@@ -26,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
-  name: Tyro Agentic Access
+  name: Tyro Payments Agentic Access
   operation_count: 57
   slug: tyro-agentic-access
   summary_line: 57 operations · 25 acting
@@ -429,12 +428,17 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tyro-llms.txt
+- group: other
+  href: https://artifacts.apis.io/tyro/privacy/tyro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tyro-privacy-policy.yml
 created: '2026-07-24'
 description: 'Tyro Payments is an ASX-listed Australian payments company and one of the country''s largest merchant acquirers outside the major banks, holding its own banking licence. Founded in 2003, Tyro provides EFTPOS terminals, in-person and online card acceptance, and integrated payments for more than 70,000 Australian merchants across hospitality, retail and health. Its developer surface, Tyro Connect, is a genuinely API-first platform: a REST API family (served from https://api.tyro.com/connect and secured with OpenID Connect / OAuth 2.0) that links Point of Sale software, ordering, booking, loyalty and reporting apps to Tyro merchants, alongside Tyro.js, mobile SDKs and Tap to Pay (SoftPOS) for card-present and online payments. Home market is Australia.'
 finops:
 - has_sources: true
   method: derived
-  name: Tyro Finops
+  name: Tyro Payments Finops
   primary_unit: transaction
   service_category: ''
   slug: tyro-finops
@@ -445,21 +449,21 @@ modified: '2026-09-16'
 name: Tyro Payments
 nav: Providers
 network: true
-overview: 'Tyro Payments publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookings API, Connections API, Locations API, and 18 more. Tagged areas include Payments, Australia, Merchant Acquiring, Payment Gateway, and In-Person Payments.
+overview: 'Tyro Payments publishes 13 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Bookings API, Connections API, Locations API, and 18 more. Tagged areas include Payments, Australia, Merchant Acquiring, Payment Gateway, and In-Person Payments.
 
 
   The Tyro Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Tyro Payments'' developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 41 more developer resources.'
+  Tyro Payments'' developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 42 more developer resources.'
 plans:
-- name: Tyro Plans Pricing
+- name: Tyro Payments Plans Pricing
   plan_count: 11
   slug: tyro-plans-pricing
-- name: Tyro Price Estimates
+- name: Tyro Payments Price Estimates
   plan_count: 0
   slug: tyro-price-estimates
-random_paper: 6
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -475,22 +479,39 @@ rules:
   slug: tyro-rules
 score:
   band: strong
-  composite: 57.8
+  composite: 56.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 19.5
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.49
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.1
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 60.3
+    contract_quality: 62.3
     developer_ergonomics: 56.5
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -498,7 +519,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 49.7
+  previous_composite: 56.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -515,20 +536,20 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tyro/tyro-2026-08-17T082516.png
 security:
 - kind: authentication
-  name: Tyro Authentication
+  name: Tyro Payments Authentication
   slug: tyro-authentication
   summary_line: openIdConnect · 1 scheme
 - kind: domain-security
-  name: Tyro Domain Security
+  name: Tyro Payments Domain Security
   slug: tyro-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Web API providing HTTP-based interfaces for accessing and manipulating SimCorp Dimension data in real time, supporting stateless RESTful operations across the investment management lifecycle. Named by
@@ -52,11 +56,6 @@ apis:
   slug: simcorp-dimension-streaming-api
 artifact_total: 26
 common:
-- group: other
-  href: https://artifacts.apis.io/simcorp-dimension/a2a/simcorp-dimension-a2a.yml
-  title: ''
-  type: AgentCard
-  url: a2a/simcorp-dimension-a2a.yml
 - group: operate
   href: https://artifacts.apis.io/simcorp-dimension/lifecycle/simcorp-dimension-lifecycle.yml
   title: ''
@@ -247,6 +246,21 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/simcorp-dimension-instrument-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/simcorp-dimension/terms/simcorp-dimension-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simcorp-dimension-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simcorp-dimension/privacy/simcorp-dimension-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simcorp-dimension-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simcorp-dimension/eligibility/simcorp-dimension-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simcorp-dimension-eligibility.yml
 coverage:
   checked: '2026-10-20'
   detail: SimCorp's own Data Model Portal at thesim.dev carries the Web API, Data Distribution API and Streaming API reference plus the Swagger documentation, and /gettingstarted/ resolves to a sign-in wall offering corporate SSO for SimCorp employees and a SimCorp-issued username and password for clients, vendors and partners — there is no registration path at all, so the contract is unreadable without an existing SimCorp relationship.
@@ -274,7 +288,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Simcorp Dimension Finops
+  name: SimCorp Dimension Finops
   primary_unit: request
   service_category: API
   slug: simcorp-dimension-finops
@@ -303,15 +317,15 @@ overview: 'SimCorp Dimension is listed with 3 APIs on the [APIs.io](https://apis
   The SimCorp Dimension catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  SimCorp Dimension''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, and 39 more developer resources.'
+  SimCorp Dimension''s developer surface includes developer portal, documentation, getting-started guide, engineering blog, support, and 41 more developer resources.'
 plans:
-- name: Simcorp Dimension Plans Pricing
+- name: SimCorp Dimension Plans Pricing
   plan_count: 0
   slug: simcorp-dimension-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Simcorp Dimension Rate Limits
+  name: SimCorp Dimension Rate Limits
   slug: simcorp-dimension-rate-limits
 rules:
 - authorship: generated
@@ -327,23 +341,34 @@ rules:
   slug: simcorp-dimension-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 31.7
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    base: 31.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.56
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 23
     catalog_earned: 43.3
     catalog_earned_first_party: 0.0
     catalog_gap: 71.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 40.4
     contract_governance: 28.0
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 45.2
-    discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 31.9
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 31.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -352,9 +377,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 27.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -363,11 +388,11 @@ score:
 screenshot: https://apis.io/screenshots/simcorp-dimension/simcorp-dimension-2026-06-20T193926.png
 security:
 - kind: domain-security
-  name: Simcorp Dimension Domain Security
+  name: SimCorp Dimension Domain Security
   slug: simcorp-dimension-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Simcorp Dimension Trust Center
+  name: SimCorp Dimension Trust Center
   slug: simcorp-dimension-trust-center
   summary_line: SOC 2 Type 2
 slug: simcorp-dimension

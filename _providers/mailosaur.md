@@ -13,22 +13,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 36.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 12
   human_in_the_loop: 0
@@ -421,6 +425,31 @@ common:
   title: ''
   type: ServiceLevelAgreement
   url: https://mailosaur.com/legal/enterprise-sla
+- group: commercial
+  href: https://artifacts.apis.io/mailosaur/terms/mailosaur-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailosaur-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailosaur/privacy/mailosaur-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailosaur-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailosaur/compliance/mailosaur-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mailosaur-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mailosaur/eligibility/mailosaur-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailosaur-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mailosaur/ai-preferences/mailosaur-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mailosaur-ai-preferences.yml
 created: 2026-06-13
 description: Mailosaur is an email and SMS testing platform for developers and QA teams. It provides a REST API for creating test inboxes, capturing and retrieving messages, running assertions, performing deliverability analysis, and integrating email and SMS testing into CI/CD pipelines. The platform supports authentication testing (TOTP/2FA), spam analysis, SPF/DKIM/DMARC validation, and connects via SMTP, POP3, and IMAP protocols.
 examples:
@@ -461,17 +490,17 @@ jsonld:
   property_count: 7
   slug: mailosaur-context
 layout: provider
-modified: 2026-08-14
+modified: '2026-08-14'
 name: Mailosaur
 nav: Providers
 network: true
-overview: 'Mailosaur publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analysis API, Devices API, Files API, and 4 more. Tagged areas include Email Testing, SMS Testing, Developer Tools, QA Automation, and CI/CD.
+overview: 'Mailosaur publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Analysis API, Devices API, Files API, and 4 more. Tagged areas include Email Testing, SMS Testing, Developer Tools, QA Automation, and CI/CD.
 
 
   The Mailosaur catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Mailosaur''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, code examples, API reference, and 41 more developer resources.'
+  Mailosaur''s developer surface includes authentication, documentation, engineering blog, pricing, CLI, code examples, API reference, and 46 more developer resources.'
 plans:
 - name: Mailosaur Plans Pricing
   plan_count: 3
@@ -479,7 +508,7 @@ plans:
 - name: Mailosaur Price Estimates
   plan_count: 0
   slug: mailosaur-price-estimates
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 4
   name: Mailosaur Rate Limits
@@ -499,8 +528,25 @@ rules:
 score:
   band: exemplar
   composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.3
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 76.5
     catalog_earned_first_party: 24.0
     catalog_gap: 38.5
@@ -508,12 +554,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
-    contract_quality: 59.1
+    contract_quality: 64.4
     developer_ergonomics: 75.6
     discoverability: 73.2
-    operational_transparency: 52.6
+    operational_transparency: 52.4
   previous_composite: 69.3
   provenance:
     agentic_access: derived
@@ -536,9 +582,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

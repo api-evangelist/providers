@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Unitedhealth Agentic Access
+  name: UnitedHealth Group Agentic Access
   operation_count: 7
   slug: unitedhealth-agentic-access
   summary_line: 7 operations
@@ -155,7 +159,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Unitedhealth Finops
+  name: UnitedHealth Group Finops
   primary_unit: ''
   service_category: Healthcare
   slug: unitedhealth-finops
@@ -209,7 +213,7 @@ modified: '2026-10-06'
 name: UnitedHealth Group
 nav: Providers
 network: true
-overview: 'UnitedHealth Group publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clinical Data API, Drug Formulary API, Patient Access API, and 1 more. Tagged areas include Healthcare, Health Insurance, FHIR, Claims, and Interoperability.
+overview: 'UnitedHealth Group publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Clinical Data API, Drug Formulary API, Patient Access API, and 1 more. Tagged areas include Healthcare, Health Insurance, FHIR, Claims, and Interoperability.
 
 
   The UnitedHealth Group catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -217,13 +221,13 @@ overview: 'UnitedHealth Group publishes 4 API contracts indexed on the [APIs.io]
 
   UnitedHealth Group''s developer surface includes engineering blog, authentication, and 8 more developer resources.'
 plans:
-- name: Unitedhealth Plans Pricing
+- name: UnitedHealth Group Plans Pricing
   plan_count: 1
   slug: unitedhealth-plans-pricing
-random_paper: 7
+random_paper: 5
 rate_limits:
 - limit_count: 2
-  name: Unitedhealth Rate Limits
+  name: UnitedHealth Group Rate Limits
   slug: unitedhealth-rate-limits
 rules:
 - authorship: generated
@@ -251,7 +255,18 @@ rules:
   slug: unitedhealth-spectral-rules
 score:
   band: thin
-  composite: 30.9
+  composite: 32.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.54
+      facet: regulatory
+      mean: 16.6
+      score: 20.2
+      weight: 0.15
+    base: 31.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.31
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.5
@@ -261,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 57.1
+    contract_quality: 64.2
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 30.9
+    operational_transparency: 14.3
+  previous_composite: 32.3
   provenance:
     agentic_access: derived
     contracts:
@@ -281,8 +296,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 20.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -291,15 +306,15 @@ score:
 screenshot: https://apis.io/screenshots/unitedhealth/unitedhealth-2026-06-20T200101.png
 security:
 - kind: authentication
-  name: Unitedhealth Authentication
+  name: UnitedHealth Group Authentication
   slug: unitedhealth-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Unitedhealth Domain Security
+  name: UnitedHealth Group Domain Security
   slug: unitedhealth-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Unitedhealth Vulnerability Disclosure
+  name: UnitedHealth Group Vulnerability Disclosure
   slug: unitedhealth-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: unitedhealth

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 9.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Groupon''s own public API gateway. Live and Groupon-operated (responses carry x-brand: groupon and Envoy/GCP upstream headers), but gated: every path, including /v2/deals.json, /graphql and /.well-know'
@@ -164,6 +168,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/groupon-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/groupon/terms/groupon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/groupon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/groupon/privacy/groupon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/groupon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/groupon/eligibility/groupon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/groupon-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/groupon/data-license/groupon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/groupon-data-license.yml
 created: '2026-03-24'
 description: 'Groupon is a local-commerce marketplace, founded in Chicago in 2008, where people discover and book discounted experiences, services, goods and travel — things to do, food and drink, beauty and spas, health and fitness, home and auto services, retail goods, getaways and retailer coupons. Its developer surface is a partner and merchant integration programme rather than a public product API: the Groupon Developer Platform publishes REST contracts for Bookable Appointments, Tours and Attractions, Goods Marketplace inventory and point-of-sale redemption, which partner booking and reservation systems implement so Groupon can poll availability, create reservations and signal redemptions. A separate Groupon-operated API gateway runs at api.groupon.com and requires a client_id on every request. The Groupon Partner Network affiliate reporting APIs were permanently closed on 2022-06-15.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/groupon.png
@@ -175,7 +199,7 @@ network: true
 overview: 'Groupon is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Fortune 1000, Local Commerce, Marketplace, E-Commerce, and Deals.
 
 
-  Groupon''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+  Groupon''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 23 more developer resources.'
 plans:
 - name: Groupon Plans Pricing
   plan_count: 0
@@ -196,16 +220,27 @@ press:
 - date: ''
   title: Groupon, Inc. - Press Releases
   url: https://investor.groupon.com/press-releases/default.aspx
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Groupon Rate Limits
   slug: groupon-rate-limits
 score:
   band: thin
-  composite: 26.4
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    base: 26.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.13
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -213,13 +248,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 13.2
-  previous_composite: 26.4
+    operational_transparency: 14.3
+  previous_composite: 28.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -229,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

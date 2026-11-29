@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: flavored
     agent_skills: unknown
@@ -24,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 37.6
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Thevicinityapp Com Agentic Access
+  name: thevicinityapp-com Agentic Access
   operation_count: 16
   slug: thevicinityapp-com-agentic-access
   summary_line: 16 operations · 6 acting
@@ -53,21 +58,25 @@ api_count: 1
 apis:
 - baseURL: https://thevicinityapp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Per-caller identity, balance, and bond escrow. Optional `X-API-Key` raises rate limits and binds payment to a stable account id.
   name: thevicinityapp-com Account API
   slug: thevicinityapp-com-account-api
 - baseURL: https://thevicinityapp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Known neighborhoods and their stats.
   name: thevicinityapp-com Cities API
   slug: thevicinityapp-com-cities-api
 - baseURL: https://thevicinityapp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Free capability negotiation. Start here.
   name: thevicinityapp-com Discovery API
   slug: thevicinityapp-com-discovery-api
 - baseURL: https://thevicinityapp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Public, time-bounded events tied to a place or a city.
   name: thevicinityapp-com Events API
   slug: thevicinityapp-com-events-api
@@ -78,15 +87,17 @@ apis:
   slug: thevicinityapp-com-intents-api
 - baseURL: https://thevicinityapp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: Venues and landmarks (bars, parks, gyms, libraries, etc.).
   name: thevicinityapp-com Places API
   slug: thevicinityapp-com-places-api
 - baseURL: https://thevicinityapp.com/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Static taxonomies. Cache aggressively.
   name: thevicinityapp-com Reference API
   slug: thevicinityapp-com-reference-api
-artifact_total: 23
+artifact_total: 26
 common:
 - group: agent
   href: https://artifacts.apis.io/thevicinityapp-com/agentic-access/thevicinityapp-com-agentic-access.yml
@@ -199,6 +210,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.thevicinityapp.com/pricing
+- group: other
+  href: https://artifacts.apis.io/thevicinityapp-com/privacy/thevicinityapp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thevicinityapp-com-privacy-policy.yml
 created: '2026-10-30'
 description: Vicinity is a location‑based social chat application that creates a real‑time digital “third space” for nearby users. It offers free community chat rooms, premium features such as voice and video calls, and a global network of moderated audio and text rooms in iconic locations. The app emphasizes privacy, no followers, no algorithms, and instant local connections, allowing users to join, chat, and meet people in their vicinity.
 image: https://thevicinityapp.com/opengraph.jpg
@@ -215,12 +231,21 @@ json_schemas:
 - name: CitySummary
   property_count: 5
   slug: thevicinityapp-com-city-summary
+- name: Coverage
+  property_count: 3
+  slug: thevicinityapp-com-coverage
+- name: EventPage
+  property_count: 2
+  slug: thevicinityapp-com-event-page
 - name: Place
   property_count: 8
   slug: thevicinityapp-com-place
 - name: PublishIntentInput
   property_count: 9
   slug: thevicinityapp-com-publish-intent-input
+- name: Section
+  property_count: 3
+  slug: thevicinityapp-com-section
 jsonld:
 - class_count: 27
   name: Thevicinityapp Com Context
@@ -235,21 +260,21 @@ modified: '2026-10-30'
 name: thevicinityapp-com
 nav: Providers
 network: true
-overview: 'thevicinityapp-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Cities API, Discovery API, and 4 more. Tagged areas include Company, Social, Chat, Location-based, and Community.
+overview: 'thevicinityapp-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Cities API, Discovery API, and 4 more. Tagged areas include Company, Social, Chat, Location-based, and Community.
 
 
   The thevicinityapp-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  thevicinityapp-com''s developer surface includes authentication, pricing, and 21 more developer resources.'
+  thevicinityapp-com''s developer surface includes authentication, pricing, and 22 more developer resources.'
 plans:
-- name: Thevicinityapp Com Plans Pricing
+- name: thevicinityapp-com Plans Pricing
   plan_count: 2
   slug: thevicinityapp-com-plans-pricing
 random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Thevicinityapp Com Rate Limits
+  name: thevicinityapp-com Rate Limits
   slug: thevicinityapp-com-rate-limits
 rules:
 - authorship: generated
@@ -265,25 +290,42 @@ rules:
     warn: 0
   slug: thevicinityapp-com-rules
 scopes:
-- name: Thevicinityapp Com Scopes
+- name: thevicinityapp-com Scopes
   scope_count: 0
   slug: thevicinityapp-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.4
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 31
     catalog_earned: 70.0
     catalog_earned_first_party: 8.0
     catalog_gap: 45.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 19.7
-    contract_quality: 57.6
+    contract_quality: 64.9
     developer_ergonomics: 18.3
     discoverability: 75.0
     operational_transparency: 0.0
@@ -293,7 +335,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.6
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,9 +351,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -319,11 +361,11 @@ score:
 screenshot: https://apis.io/screenshots/thevicinityapp-com/thevicinityapp-com-2026-11-03T144638.png
 security:
 - kind: authentication
-  name: Thevicinityapp Com Authentication
+  name: thevicinityapp-com Authentication
   slug: thevicinityapp-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Thevicinityapp Com Domain Security
+  name: thevicinityapp-com Domain Security
   slug: thevicinityapp-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

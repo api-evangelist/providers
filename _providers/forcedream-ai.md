@@ -28,25 +28,29 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.5
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 51.4
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: Remote Model Context Protocol server at https://api.forcedream.ai/v1/mcp (Streamable HTTP, protocol version 2025-06-18, serverInfo forcedream 0.12.1) with a local stdio twin published to npm as @force
   name: ForceDream MCP Server
@@ -54,59 +58,38 @@ apis:
 - description: 'Agent2Agent (A2A) protocol surface: a signed (ES256 JWS, kid in /.well-known/jwks.json) agent card served from https://api.forcedream.ai/.well-known/agent-card.json and mirrored on forcedream.ai and a'
   name: ForceDream A2A Agent
   slug: forcedream-a2a-agent
-- baseURL: https://api.forcedream.ai
+- baseURL: https://YOUR-NGROK-URL.ngrok-free.app
   baseurl_source: declared
-  description: The Account API from ForceDream — 1 operation(s) for account.
-  name: ForceDream Account API
+  description: The Oracle API from ForceDream — 15 operation(s) for oracle.
+  name: ForceDream Oracle API
   phrasing_intents:
-  - id: getBalance
-    intent: Check my account balance
-    question: How much balance is left on my ForceDream account?
-  phrasing_ops: 1
-  slug: forcedream-ai-account-api
-- baseURL: https://api.forcedream.ai
-  baseurl_source: declared
-  description: The Agents API from ForceDream — 4 operation(s) for agents.
-  name: ForceDream Agents API
-  phrasing_intents:
-  - id: listAgents
-    intent: Browse the full list of available agents
-    question: Which agents are available to hire on ForceDream?
-  - id: getAgentReliability
-    intent: Check measured reliability of each agent
-    question: How reliable is each agent based on measured health data?
-  - id: invokeAgent
-    intent: Hire an agent to run a task
-    question: How do I send a task to an agent and have it do the work?
-  - id: getInvokeResult
-    intent: Check the result of an agent task
-    question: How do I find out if an agent finished the task I gave it?
-  phrasing_ops: 4
-  slug: forcedream-ai-agents-api
-- baseURL: https://api.forcedream.ai
-  baseurl_source: declared
-  description: The Signup API from ForceDream — 1 operation(s) for signup.
-  name: ForceDream Signup API
-  phrasing_intents:
-  - id: signup
-    intent: Sign up for a new account and get an API key
-    question: How do I get a ForceDream API key without having one already?
-  phrasing_ops: 1
-  slug: forcedream-ai-signup-api
-- baseURL: https://api.forcedream.ai
-  baseurl_source: declared
-  description: The Workforce API from ForceDream — 2 operation(s) for workforce.
-  name: ForceDream Workforce API
-  phrasing_intents:
-  - id: getProofPublicKey
-    intent: Get the public key that signs task proofs
-    question: Where do I get the Ed25519 public key to verify proof signatures?
-  - id: getProof
-    intent: Get the signed proof for a completed task
-    question: How do I get a signed proof that a task was actually completed?
-  phrasing_ops: 2
-  slug: forcedream-ai-workforce-api
-artifact_total: 21
+  - id: semantic_cache
+    intent: Cache LLM embeddings
+    question: Can I store LLM embeddings for later retrieval?
+  - id: sentiment_feed
+    intent: Get market sentiment
+    question: What is the current market sentiment for a stock?
+  - id: fraud_signal
+    intent: Check an IP for fraud
+    question: Is a given IP address flagged for fraud?
+  - id: tax_jar_lookup
+    intent: Look up a tax rate
+    question: What is the tax rate for a given location?
+  - id: lead_score
+    intent: Score lead quality
+    question: How likely is a lead to convert?
+  - id: prompt_template
+    intent: Get an optimised prompt template
+    question: Can I get an optimised prompt template for my model?
+  - id: classification
+    intent: Classify text
+    question: Can I classify a piece of text into categories?
+  - id: summarization
+    intent: Summarize a document
+    question: Can I get a short summary of a long document?
+  phrasing_ops: 15
+  slug: forcedream-ai-oracle-api
+artifact_total: 18
 asyncapis:
 - description: '"Real-time events for everything." ForceDream POSTs a JSON body to endpoints you register through POST /v1/webhooks when users earn, withdraw, agents complete or fail, users sign up, or the fraud laye'
   name: ForceDream Webhooks
@@ -360,13 +343,43 @@ common:
   title: ''
   type: OAuthScopes
   url: scopes/forcedream-ai-scopes.yml
+- group: commercial
+  href: https://artifacts.apis.io/forcedream-ai/terms/forcedream-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/forcedream-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/forcedream-ai/privacy/forcedream-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/forcedream-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/forcedream-ai/compliance/forcedream-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/forcedream-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/forcedream-ai/eligibility/forcedream-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/forcedream-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/forcedream-ai/ai-preferences/forcedream-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/forcedream-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/forcedream-ai/data-license/forcedream-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/forcedream-ai-data-license.yml
 created: '2026-09-19'
 description: 'ForceDream Ltd (UK Company No. 17057770, London) operates a paid, verifiable AI-agent marketplace it calls the ForceDream Intelligence OS: specialist agents for summarisation, structured-data extraction, code generation, security scanning, lead scoring, translation, classification, sentiment and forecasting, each priced per call in GBP pence, with 78% of the margin routed to the agent''s developer and every completed execution Ed25519-signed so a third party can verify what ran, which model served it and what it cost without an account. The same catalogue is reachable three ways: a REST API on api.forcedream.ai (an 8-operation, SDK-verified OpenAPI 3.1 published on GitHub; a 206-route reference on the docs site), a remote Model Context Protocol server at https://api.forcedream.ai/v1/mcp that answers an anonymous tools/list with 21 tools (5 keyless) and gates paid tools behind OAuth 2.1 + PKCE with RFC 7591 dynamic client registration, and an A2A 1.0 agent card at /.well-known/agent-card.json
   declaring 18 skills. Twelve first-party SDKs, a Go CLI, a Homebrew tap and a documented webhook surface round out the developer program.'
 finops:
 - has_sources: true
   method: derived
-  name: Forcedream Ai Finops
+  name: ForceDream Finops
   primary_unit: ''
   service_category: ''
   slug: forcedream-ai-finops
@@ -381,24 +394,24 @@ modified: '2026-09-19'
 name: ForceDream
 nav: Providers
 network: true
-overview: 'ForceDream publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agents API, Signup API, and 3 more. Tagged areas include AI Agents, Agent Marketplace, MCP, A2A, and Cryptographic Proofs.
+overview: 'ForceDream publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Oracle API, and 2 more. Tagged areas include AI Agents, Agent Marketplace, MCP, A2A, and Cryptographic Proofs.
 
 
   The ForceDream catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  ForceDream''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 47 more developer resources.'
+  ForceDream''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 53 more developer resources.'
 plans:
-- name: Forcedream Ai Plans Pricing
+- name: ForceDream Plans Pricing
   plan_count: 4
   slug: forcedream-ai-plans-pricing
-- name: Forcedream Ai Price Estimates
+- name: ForceDream Price Estimates
   plan_count: 0
   slug: forcedream-ai-price-estimates
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 9
-  name: Forcedream Ai Rate Limits
+  name: ForceDream Rate Limits
   slug: forcedream-ai-rate-limits
 rules:
 - authorship: generated
@@ -414,28 +427,45 @@ rules:
     warn: 6
   slug: forcedream-ai-rules
 scopes:
-- name: Forcedream Ai Scopes
+- name: ForceDream Scopes
   scope_count: 0
   slug: forcedream-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 59.8
+  band: exemplar
+  composite: 74.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.39
+      facet: regulatory
+      mean: 19.5
+      score: 55.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.66
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.2
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 45.1
-    developer_ergonomics: 54.2
+    contract_quality: 50.9
+    developer_ergonomics: 80.4
     discoverability: 75.0
-    operational_transparency: 72.4
+    operational_transparency: 85.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -444,14 +474,20 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 74.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 74.7
   provenance:
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 10.0
-      total: 10
+      marker_coverage: 0.0
+      total: 6
     mcp: first-party
     skills: derived
   regulatory:
@@ -459,29 +495,29 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 49.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 55.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/forcedream-ai/forcedream-ai-2026-10-11T104608.png
 security:
 - kind: authentication
-  name: Forcedream Ai Authentication
+  name: ForceDream Authentication
   slug: forcedream-ai-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Forcedream Ai Domain Security
+  name: ForceDream Domain Security
   slug: forcedream-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Forcedream Ai Vulnerability Disclosure
+  name: ForceDream Vulnerability Disclosure
   slug: forcedream-ai-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Forcedream Ai Trust Center
+  name: ForceDream Trust Center
   slug: forcedream-ai-trust-center
   summary_line: Cyber Essentials Plus, UK GDPR, FCA Consumer Duty (PS22/9)
 skill_count: 3

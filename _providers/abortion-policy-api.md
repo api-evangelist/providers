@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Abortion Policy Api Agentic Access
+  name: Abortion Policy API Agentic Access
   operation_count: 12
   slug: abortion-policy-api-agentic-access
   summary_line: 12 operations
@@ -169,6 +173,31 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/abortion-policy-api-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/abortion-policy-api/terms/abortion-policy-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abortion-policy-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abortion-policy-api/privacy/abortion-policy-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abortion-policy-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abortion-policy-api/eligibility/abortion-policy-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abortion-policy-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/abortion-policy-api/ai-preferences/abortion-policy-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abortion-policy-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/abortion-policy-api/data-license/abortion-policy-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abortion-policy-api-data-license.yml
 created: '2025-01-07'
 description: The Abortion Policy API provides up-to-date information on US state abortion policies that can be integrated into online abortion resources. The API consolidates abortion laws into one database across four data tables covering gestational limits, insurance coverage, minors restrictions, and waiting periods. Data is accessible by US state name or zip code. The project is co-led by Patient Forward and is fiscally sponsored by NEO Philanthropy.
 examples:
@@ -202,7 +231,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Abortion Policy Api Finops
+  name: Abortion Policy API Finops
   primary_unit: request
   service_category: API
   slug: abortion-policy-api-finops
@@ -261,15 +290,15 @@ overview: 'Abortion Policy API is listed with 4 APIs on the [APIs.io](https://ap
   The Abortion Policy API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Abortion Policy API''s developer surface includes authentication, getting-started guide, API reference, support, and 13 more developer resources.'
+  Abortion Policy API''s developer surface includes authentication, getting-started guide, API reference, support, and 18 more developer resources.'
 plans:
-- name: Abortion Policy Api Plans Pricing
+- name: Abortion Policy API Plans Pricing
   plan_count: 3
   slug: abortion-policy-api-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Abortion Policy Api Rate Limits
+  name: Abortion Policy API Rate Limits
   slug: abortion-policy-api-rate-limits
 rules:
 - authorship: generated
@@ -297,23 +326,34 @@ rules:
   slug: abortion-policy-api-spectral-rules
 score:
   band: thin
-  composite: 33.2
+  composite: 34.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 34.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.58
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 62.0
+    artifact_dirs: 23
+    catalog_earned: 58.4
     catalog_earned_first_party: 0.0
-    catalog_gap: 53.0
+    catalog_gap: 56.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 27.3
-    contract_quality: 29.3
+    contract_quality: 30.7
     developer_ergonomics: 46.4
     discoverability: 53.6
-    operational_transparency: 7.9
-  previous_composite: 33.2
+    operational_transparency: 7.1
+  previous_composite: 34.6
   provenance:
     agentic_access: derived
     contracts:
@@ -326,9 +366,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -337,11 +377,11 @@ score:
 screenshot: https://apis.io/screenshots/abortion-policy-api/abortion-policy-api-2026-06-20T161254.png
 security:
 - kind: authentication
-  name: Abortion Policy Api Authentication
+  name: Abortion Policy API Authentication
   slug: abortion-policy-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Abortion Policy Api Domain Security
+  name: Abortion Policy API Domain Security
   slug: abortion-policy-api-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: abortion-policy-api

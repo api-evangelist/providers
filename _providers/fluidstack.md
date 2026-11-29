@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.8
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -216,14 +220,14 @@ modified: '2026-05-25'
 name: Fluidstack
 nav: Providers
 network: true
-overview: 'Fluidstack publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Clusters API, Instances API, Invitations API, and 4 more. Tagged areas include Artificial Intelligence, GPU, Cloud, Compute, and Infrastructure.
+overview: 'Fluidstack publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Clusters API, Instances API, Invitations API, and 4 more. Tagged areas include Artificial Intelligence, GPU, Cloud, Compute, and Infrastructure.
 
 
   The Fluidstack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Fluidstack''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, and 15 more developer resources.'
-random_paper: 10
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -239,9 +243,26 @@ rules:
   slug: fluidstack-rules
 score:
   band: thin
-  composite: 27.5
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.73
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -251,7 +272,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 44.2
+    contract_quality: 48.2
     developer_ergonomics: 50.0
     discoverability: 66.1
     operational_transparency: 0.0
@@ -260,7 +281,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.5
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -273,9 +294,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -305,7 +326,7 @@ tags:
 - Slurm
 - Bare Metal
 - NVIDIA
-- InfiniBand
+- Infini Band
 - Data Center
 - Model Training
 website: https://www.fluidstack.io

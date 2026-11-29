@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Semidata Dev Agentic Access
+  name: semidata-dev Agentic Access
   operation_count: 7
   slug: semidata-dev-agentic-access
   summary_line: 7 operations · 1 acting
@@ -59,6 +63,11 @@ apis:
   slug: semidata-dev-supply-chain-intelligence-api
 artifact_total: 7
 common:
+- group: other
+  href: https://artifacts.apis.io/semidata-dev/capabilities/semidata-dev-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/semidata-dev-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/semidata-dev/agentic-access/semidata-dev-agentic-access.yml
   title: ''
@@ -151,14 +160,14 @@ modified: '2026-10-31'
 name: semidata-dev
 nav: Providers
 network: true
-overview: 'semidata-dev publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Agent Integration API and Supply Chain Intelligence API. Tagged areas include Company, Semiconductors, Quantum, Supply Chain, and Data API.
+overview: 'semidata-dev publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Agent Integration API and Supply Chain Intelligence API. Tagged areas include Company, Semiconductors, Quantum, Supply Chain, and Data API.
 
 
   The semidata-dev catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  semidata-dev''s developer surface includes authentication, API reference, support, pricing, and 13 more developer resources.'
-random_paper: 4
+  semidata-dev''s developer surface includes authentication, API reference, support, pricing, and 14 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -174,23 +183,46 @@ rules:
   slug: semidata-dev-rules
 score:
   band: thin
-  composite: 26.2
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.09
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 40.8
     catalog_earned_first_party: 0.0
     catalog_gap: 74.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 22.0
-    contract_quality: 50.2
-    developer_ergonomics: 17.9
-    discoverability: 61.7
+    contract_quality: 56.7
+    developer_ergonomics: 23.8
+    discoverability: 81.7
     operational_transparency: 0.0
-  previous_composite: 28.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -205,22 +237,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/semidata-dev/semidata-dev-2026-11-03T143009.png
 security:
 - kind: authentication
-  name: Semidata Dev Authentication
+  name: semidata-dev Authentication
   slug: semidata-dev-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Semidata Dev Domain Security
+  name: semidata-dev Domain Security
   slug: semidata-dev-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: semidata-dev

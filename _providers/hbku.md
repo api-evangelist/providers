@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,11 +37,12 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.1
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 29.5
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
 - description: HBKU's research information system, Elmi, runs Elsevier Pure on the university's own subdomain and exposes a public, unauthenticated OAI-PMH 2.0 harvesting endpoint at elmi.hbku.edu.qa/ws/oai. Confirm
   name: Elmi Research Portal — OAI-PMH
@@ -212,23 +216,43 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/hbku/terms/hbku-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hbku-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hbku/privacy/hbku-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hbku-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hbku/eligibility/hbku-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hbku-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/hbku/data-license/hbku-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hbku-data-license.yml
 created: '2026-06-03'
 description: 'Hamad Bin Khalifa University (HBKU) is a research-intensive graduate university founded in 2010 within Qatar Foundation, in Education City, Doha, Qatar. Its central administration publishes no developer portal, no open-data portal and no identity federation entry — HBKU appears in no eduGAIN federation, and api.hbku.edu.qa answers every request with a WAF rejection. What it does operate comes almost entirely from one research institute, the Qatar Computing Research Institute (QCRI), whose domain qcri.org redirects into hbku.edu.qa: Fanar, Qatar''s Arabic generative-AI platform, which publishes a first-party OpenAPI 3.1 at api.fanar.qa/openapi.json covering chat, speech, vision, translation, poetry and moderation, with a fourteen-code error vocabulary and a published per-model rate-limit table; and Farasa, a keyed Arabic NLP web API. Three further surfaces are tenant deployments on HBKU hosts and are recorded as relationships, not as HBKU contracts: a working public OAI-PMH
   2.0 endpoint over its Elsevier Pure research portal at elmi.hbku.edu.qa/ws/oai, a CourseLeaf course-search API at catalog.hbku.edu.qa whose term database is currently unavailable, and its research deposits in Manara — Qatar Research Repository, a Figshare platform run by Qatar National Library. The eleven "HBKU" Figshare API definitions this profile previously carried were one vendor contract, split eleven ways by tag and recorded under the university''s name; they have been removed.'
 examples:
 - key_count: 5
-  name: Hbku Fanar Chat Completion Example
+  name: Hamad Bin Khalifa University Fanar Chat Completion Example
   slug: hbku-fanar-chat-completion-example
 - key_count: 5
-  name: Hbku Fanar Models 401 Example
+  name: Hamad Bin Khalifa University Fanar Models 401 Example
   slug: hbku-fanar-models-401-example
 - key_count: 5
-  name: Hbku Farasa Invalid Key Example
+  name: Hamad Bin Khalifa University Farasa Invalid Key Example
   slug: hbku-farasa-invalid-key-example
 finops:
 - has_sources: true
   method: derived
-  name: Hbku Finops
+  name: Hamad Bin Khalifa University Finops
   primary_unit: ''
   service_category: ''
   slug: hbku-finops
@@ -251,21 +275,21 @@ modified: '2026-08-30'
 name: Hamad Bin Khalifa University
 nav: Providers
 network: true
-overview: 'Hamad Bin Khalifa University publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Arabic NLP API, Audio API, Images API, and 10 more. Tagged areas include University, Higher Education, Education, Research, and Qatar.
+overview: 'Hamad Bin Khalifa University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Arabic NLP API, Audio API, Images API, and 10 more. Tagged areas include University, Higher Education, Education, Research, and Qatar.
 
 
   The Hamad Bin Khalifa University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Hamad Bin Khalifa University''s developer surface includes engineering blog, authentication, and 23 more developer resources.'
+  Hamad Bin Khalifa University''s developer surface includes engineering blog, authentication, and 27 more developer resources.'
 plans:
-- name: Hbku Plans Pricing
+- name: Hamad Bin Khalifa University Plans Pricing
   plan_count: 2
   slug: hbku-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Hbku Rate Limits
+  name: Hamad Bin Khalifa University Rate Limits
   slug: hbku-rate-limits
 rules:
 - authorship: generated
@@ -282,22 +306,39 @@ rules:
   slug: hbku-rules
 score:
   band: developing
-  composite: 39.8
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.16
+      facet: regulatory
+      mean: 18.4
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.85
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 44.7
     contract_governance: 15.2
-    contract_quality: 55.9
+    contract_quality: 62.7
     developer_ergonomics: 40.5
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -306,7 +347,13 @@ score:
     regions:
     - mena
     - middle-east
-  previous_composite: 39.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.8
   provenance:
     conformance: derived
     contracts:
@@ -319,9 +366,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,11 +376,11 @@ score:
 screenshot: https://apis.io/screenshots/hbku/hbku-2026-06-20T182545.png
 security:
 - kind: authentication
-  name: Hbku Authentication
+  name: Hamad Bin Khalifa University Authentication
   slug: hbku-authentication
   summary_line: http-bearer/api-key-in-body · 2 schemes
 - kind: domain-security
-  name: Hbku Domain Security
+  name: Hamad Bin Khalifa University Domain Security
   slug: hbku-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: hbku

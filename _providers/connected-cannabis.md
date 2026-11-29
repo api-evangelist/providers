@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.5
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Connected Cannabis storefronts (Shopify Storefront API)
@@ -81,6 +85,26 @@ common:
   title: ''
   type: Website
   url: https://connectedcannabisco.com/
+- group: commercial
+  href: https://artifacts.apis.io/connected-cannabis/terms/connected-cannabis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/connected-cannabis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/connected-cannabis/eligibility/connected-cannabis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/connected-cannabis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/connected-cannabis/ai-preferences/connected-cannabis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/connected-cannabis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/connected-cannabis/data-license/connected-cannabis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/connected-cannabis-data-license.yml
 created: '2026-10-10'
 description: Connected Cannabis is a retail cannabis brand operating storefronts in Sacramento, Stockton, and San Francisco. The company offers a curated selection of flower, vapes, pre-rolls, extracts, edibles, and merchandise through its online ordering platform. It emphasizes quality, sustainability, and community engagement, providing customers with detailed strain information and a loyalty program. Connected Cannabis aims to enhance the cannabis shopping experience with convenient pickup options and a modern e‑commerce site.
 image: http://connectedcannabisco.com/cdn/shop/files/Connected-Script-Outlined-800x400-0744d81.png?v=1691604778
@@ -90,26 +114,37 @@ name: Connected Cannabis
 nav: Providers
 network: true
 overview: Connected Cannabis is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Cannabis, Retail, E-Commerce, California, and Dispensary.
-random_paper: 23
+random_paper: 3
 score:
   band: minimal
-  composite: 6.5
+  composite: 8.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 10.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.75
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.4
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 65.2
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 7.9
+  previous_composite: 8.8
   provenance:
     mcp: unknown
   regulatory:
@@ -117,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

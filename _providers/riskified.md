@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.1
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 1
@@ -113,7 +117,7 @@ apis:
   description: The Returns API from Riskified — 1 operation(s) for returns.
   name: Riskified Returns API
   slug: riskified-returns-api
-artifact_total: 90
+artifact_total: 92
 asyncapis:
 - description: ''
   name: Riskified Webhooks
@@ -414,6 +418,31 @@ common:
   title: ''
   type: ChangeLog
   url: https://github.com/Riskified/apiref-changelog
+- group: commercial
+  href: https://artifacts.apis.io/riskified/terms/riskified-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riskified-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riskified/privacy/riskified-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riskified-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/riskified/eligibility/riskified-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riskified-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/riskified/ai-preferences/riskified-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/riskified-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/riskified/data-license/riskified-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riskified-data-license.yml
 created: '2026-05-25'
 description: Riskified (NYSE RSKD) is an Israeli ecommerce risk-management platform that uses machine learning and a global merchant intelligence network to make sub-second decisions across the entire shopper journey. Its Chargeback Guarantee, Adaptive Checkout, Account Secure, Policy Protect, and Dispute Resolve products are exposed through a REST + webhook API surface at developers.riskified.com, covering pre-auth and post-auth order review, 3DS / PSD2 optimization, account integrity (login, password reset, customer create/update), claim adjudication for refund and return abuse, and an OTP service. Authentication is HMAC-SHA256 over the request body. Official SDKs ship for PHP, Java, and .NET, with iOS, Android, React Native, and Unity Beacon SDKs for device intelligence, plus first-party integrations for Shopify, Magento/Adobe Commerce, Salesforce Commerce Cloud, SAP Commerce / Hybris, commercetools, VTEX, Adyen, Braintree, PayPal, and Stripe.
 features:
@@ -493,6 +522,12 @@ json_schemas:
 - name: ClaimDecisionRequest
   property_count: 1
   slug: riskified-claim-decision-request
+- name: ClaimUpdateRequest
+  property_count: 1
+  slug: riskified-claim-update-request
+- name: ClaimUpdateResponse
+  property_count: 1
+  slug: riskified-claim-update-response
 - name: customer_create_response
   property_count: 3
   slug: riskified-customer-create-response
@@ -539,13 +574,13 @@ modified: '2026-05-25'
 name: Riskified
 nav: Providers
 network: true
-overview: 'Riskified publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Automation Endpoints API, Customer Actions API, Customer Management API, and 13 more. Tagged areas include Fraud Prevention, Chargebacks, E-Commerce, Payments, and Risk Management.
+overview: 'Riskified publishes 10 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Automation Endpoints API, Customer Actions API, Customer Management API, and 13 more. Tagged areas include Fraud Prevention, Chargebacks, E-Commerce, Payments, and Risk Management.
 
 
   The Riskified catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Riskified''s developer surface includes support, developer portal, API reference, getting-started guide, authentication, documentation, engineering blog, and 62 more developer resources.'
+  Riskified''s developer surface includes support, developer portal, API reference, getting-started guide, authentication, documentation, engineering blog, and 67 more developer resources.'
 plans:
 - name: Riskified Plans Pricing
   plan_count: 0
@@ -566,28 +601,45 @@ rules:
   slug: riskified-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 64.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.27
+      facet: regulatory
+      mean: 20.4
+      score: 22.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 64.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.03
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.5
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 63.8
     contract_governance: 22.0
     contract_quality: 78.4
-    developer_ergonomics: 71.4
-    discoverability: 71.4
-    operational_transparency: 55.3
+    developer_ergonomics: 73.8
+    discoverability: 82.1
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - israel
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.6
+  previous_composite: 64.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -602,9 +654,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 20.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

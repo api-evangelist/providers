@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 78
   human_in_the_loop: 7
-  name: Tetrascience Agentic Access
+  name: TetraScience Agentic Access
   operation_count: 246
   slug: tetrascience-agentic-access
   summary_line: 246 operations · 78 acting · 7 human-in-the-loop
@@ -145,6 +150,7 @@ apis:
   slug: tetrascience-linked-data-apps-api
 - baseURL: https://api.tetrascience.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Login API from TetraScience — 7 operation(s) for login.
   name: TetraScience Login API
   slug: tetrascience-login-api
@@ -543,12 +549,17 @@ common:
   title: ''
   type: FinOps
   url: finops/tetrascience-finops.yml
+- group: other
+  href: https://artifacts.apis.io/tetrascience/compliance/tetrascience-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tetrascience-compliance.yml
 created: '2026-05-21'
 description: TetraScience is the scientific data and AI platform company behind the Tetra Scientific Data and AI Cloud — purpose-built infrastructure that liberates, replatforms, and engineers raw lab data from instruments, informatics systems, and partner organizations into FAIR, AI-native Tetra Data. The platform combines lab data automation (agents and integrations for hundreds of instruments and applications), a vendor- agnostic data lake, an Intermediate Data Schema (IDS) layer, pipelines for data engineering, GxP-aligned compliance, and the Tetra AI Layer with Tetra Sciborgs (scientific AI agents) to accelerate discovery, development, manufacturing, and quality outcomes for pharma, biotech, CROs, and CDMOs.
 finops:
 - has_sources: false
   method: generated
-  name: Tetrascience Finops
+  name: TetraScience Finops
   primary_unit: ''
   service_category: Scientific Data Platform
   slug: tetrascience-finops
@@ -568,21 +579,21 @@ modified: '2026-05-21'
 name: TetraScience
 nav: Providers
 network: true
-overview: 'TetraScience publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Groups API, Agents API, AI Workflows API, and 32 more. Tagged areas include Scientific Data, Life Sciences, Pharma, Biotechnology, and Lab Data.
+overview: 'TetraScience publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Access Groups API, Agents API, AI Workflows API, and 32 more. Tagged areas include Scientific Data, Life Sciences, Pharma, Biotechnology, and Lab Data.
 
 
   The TetraScience catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TetraScience''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, engineering blog, support, and 17 more developer resources.'
+  TetraScience''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, engineering blog, support, and 18 more developer resources.'
 plans:
-- name: Tetrascience Plans Pricing
+- name: TetraScience Plans Pricing
   plan_count: 3
   slug: tetrascience-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Tetrascience Rate Limits
+  name: TetraScience Rate Limits
   slug: tetrascience-rate-limits
 rules:
 - authorship: unmarked
@@ -600,23 +611,40 @@ rules:
   slug: tetrascience-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.06
+      facet: regulatory
+      mean: 12.1
+      score: 12.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.47
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 59.9
+    contract_quality: 68.2
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 38.5
+    operational_transparency: 19.0
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -630,9 +658,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -640,15 +668,15 @@ score:
 screenshot: https://apis.io/screenshots/tetrascience/tetrascience-2026-06-20T195201.png
 security:
 - kind: authentication
-  name: Tetrascience Authentication
+  name: TetraScience Authentication
   slug: tetrascience-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Tetrascience Domain Security
+  name: TetraScience Domain Security
   slug: tetrascience-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Tetrascience Trust Center
+  name: TetraScience Trust Center
   slug: tetrascience-trust-center
   summary_line: SOC 2, ISO 27001
 slug: tetrascience

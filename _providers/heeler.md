@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.6
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 11
 common:
@@ -130,6 +134,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/heeler-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/heeler/terms/heeler-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heeler-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heeler/privacy/heeler-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heeler-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heeler/compliance/heeler-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/heeler-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/heeler/eligibility/heeler-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/heeler-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/heeler/ai-preferences/heeler-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/heeler-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/heeler/data-license/heeler-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heeler-data-license.yml
 created: '2026-07-17'
 description: Heeler is the Agentic Development Security Platform — machine-speed security for AI-written code. As coding agents (Claude Code, Cursor, GitHub Copilot) and AI attackers reshape the software development lifecycle, Heeler prevents vulnerabilities during code generation, autonomously fixes dependency and code issues with CI-validated merge-ready pull requests, and continuously audits open source (SCA), code security (SAST), secrets, and agent-skill threats across the AI SDLC. It embeds security policy into coding agents through MCP servers and agent skills, deploys without build modification ("live in a day"), and is SOC 2 Type II certified. Heeler is backed by Norwest Venture Partners.
 image: https://cdn.prod.website-files.com/66cf69c0cc1c2187f845d6c7/6a3c61fb045913ca45e87790_og_B2_revised.png
@@ -141,7 +175,7 @@ network: true
 overview: 'Heeler is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Application Security, DevSecOps, and Artificial Intelligence.
 
 
-  Heeler''s developer surface includes pricing, signup flow, engineering blog, support, CLI, and 15 more developer resources.'
+  Heeler''s developer surface includes pricing, signup flow, engineering blog, support, CLI, and 21 more developer resources.'
 plans:
 - name: Heeler Plans Pricing
   plan_count: 6
@@ -149,9 +183,20 @@ plans:
 random_paper: 5
 score:
   band: thin
-  composite: 33.8
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 33.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.39
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -159,13 +204,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 33.8
+    operational_transparency: 19.0
+  previous_composite: 33.4
   provenance:
     conformance: first-party
     skills: first-party
@@ -174,9 +219,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

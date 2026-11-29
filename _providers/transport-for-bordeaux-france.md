@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Bordeaux Métropole public transport and more (France)
@@ -71,10 +75,21 @@ name: Transport for Bordeaux, France
 nav: Providers
 network: true
 overview: Transport for Bordeaux, France is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Transportation and Public APIs.
-random_paper: 20
+random_paper: 10
 score:
   band: minimal
-  composite: 7.4
+  composite: 6.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 7.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.57
   coverage:
     artifact_dirs: 3
     catalog_earned: 22.0
@@ -88,23 +103,24 @@ score:
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
-    discoverability: 46.4
-    operational_transparency: 10.5
+    discoverability: 39.3
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - france-iberia
-  previous_composite: 7.4
+  previous_composite: 6.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -113,11 +129,11 @@ score:
 screenshot: https://apis.io/screenshots/transport-for-bordeaux-france/transport-for-bordeaux-france-2026-06-20T195557.png
 security:
 - kind: domain-security
-  name: Transport For Bordeaux France Domain Security
+  name: Transport for Bordeaux, France Domain Security
   slug: transport-for-bordeaux-france-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Transport For Bordeaux France Vulnerability Disclosure
+  name: Transport for Bordeaux, France Vulnerability Disclosure
   slug: transport-for-bordeaux-france-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: transport-for-bordeaux-france

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,21 +41,22 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 152
-  human_in_the_loop: 4
+- acting_count: 76
+  human_in_the_loop: 0
   name: Purplebricks Agentic Access
-  operation_count: 410
+  operation_count: 205
   slug: purplebricks-agentic-access
-  summary_line: 410 operations · 152 acting · 4 human-in-the-loop
+  summary_line: 205 operations · 76 acting
 api_count: 18
 apis:
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/viewings-api
+  baseurl_source: contract
   description: The AccessDetails API from Purplebricks — 3 operation(s) for accessdetails.
   name: Purplebricks Access Details API
   slug: purplebricks-accessdetails-api
@@ -63,6 +67,7 @@ apis:
   slug: purplebricks-activeproperty-api
 - baseURL: https://api.purplebricks.co.uk/property-api
   baseurl_source: declared
+  conformant_ops: 0
   description: The ActivityDashboard API from Purplebricks — 6 operation(s) for activitydashboard.
   name: Purplebricks Activity Dashboard API
   slug: purplebricks-activitydashboard-api
@@ -71,18 +76,18 @@ apis:
   description: The Address API from Purplebricks — 2 operation(s) for address.
   name: Purplebricks Address API
   slug: purplebricks-address-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/outlook-api
+  baseurl_source: contract
   description: The AgentOutlookSync API from Purplebricks — 1 operation(s) for agentoutlooksync.
   name: Purplebricks Agent Outlook Sync API
   slug: purplebricks-agentoutlooksync-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/viewings-api
+  baseurl_source: contract
   description: The Appointments API from Purplebricks — 2 operation(s) for appointments.
   name: Purplebricks Appointments API
   slug: purplebricks-appointments-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/account-api
+  baseurl_source: contract
   description: The Auth API from Purplebricks — 1 operation(s) for auth.
   name: Purplebricks Auth API
   slug: purplebricks-auth-api
@@ -91,8 +96,8 @@ apis:
   description: The Bland API from Purplebricks — 5 operation(s) for bland.
   name: Purplebricks Bland API
   slug: purplebricks-bland-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/conveyancing-api
+  baseurl_source: contract
   description: The ConveyancingQuote API from Purplebricks — 3 operation(s) for conveyancingquote.
   name: Purplebricks Conveyancing Quote API
   slug: purplebricks-conveyancingquote-api
@@ -101,8 +106,8 @@ apis:
   description: The Countrywide API from Purplebricks — 1 operation(s) for countrywide.
   name: Purplebricks Countrywide API
   slug: purplebricks-countrywide-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/communications-api
+  baseurl_source: contract
   description: The CustomerEmails API from Purplebricks — 2 operation(s) for customeremails.
   name: Purplebricks Customer Emails API
   slug: purplebricks-customeremails-api
@@ -111,18 +116,18 @@ apis:
   description: The Dashboard API from Purplebricks — 4 operation(s) for dashboard.
   name: Purplebricks Dashboard API
   slug: purplebricks-dashboard-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/account-api
+  baseurl_source: contract
   description: The EmailConfirmation API from Purplebricks — 1 operation(s) for emailconfirmation.
   name: Purplebricks Email Confirmation API
   slug: purplebricks-emailconfirmation-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/lettings-api
+  baseurl_source: contract
   description: The Enquiries API from Purplebricks — 3 operation(s) for enquiries.
   name: Purplebricks Enquiries API
   slug: purplebricks-enquiries-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/account-api
+  baseurl_source: contract
   description: The ExpertCreated API from Purplebricks — 1 operation(s) for expertcreated.
   name: Purplebricks Expert Created API
   slug: purplebricks-expertcreated-api
@@ -131,8 +136,8 @@ apis:
   description: The ExposureReport API from Purplebricks — 6 operation(s) for exposurereport.
   name: Purplebricks Exposure Report API
   slug: purplebricks-exposurereport-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The FollowUp API from Purplebricks — 6 operation(s) for followup.
   name: Purplebricks Follow Up API
   slug: purplebricks-followup-api
@@ -156,8 +161,8 @@ apis:
   description: The InternalPerformanceReport API from Purplebricks — 5 operation(s) for internalperformancereport.
   name: Purplebricks Internal Performance Report API
   slug: purplebricks-internalperformancereport-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/workflow
+  baseurl_source: contract
   description: The IsInstructAvailable API from Purplebricks — 1 operation(s) for isinstructavailable.
   name: Purplebricks Is Instruct Available API
   slug: purplebricks-isinstructavailable-api
@@ -166,33 +171,33 @@ apis:
   description: The LandRegistry API from Purplebricks — 1 operation(s) for landregistry.
   name: Purplebricks Land Registry API
   slug: purplebricks-landregistry-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The LeadCapture API from Purplebricks — 1 operation(s) for leadcapture.
   name: Purplebricks Lead Capture API
   slug: purplebricks-leadcapture-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/feedback-api
+  baseurl_source: contract
   description: The ManageFeedback API from Purplebricks — 1 operation(s) for managefeedback.
   name: Purplebricks Manage Feedback API
   slug: purplebricks-managefeedback-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/account-api
+  baseurl_source: contract
   description: The MarketingPreferences API from Purplebricks — 2 operation(s) for marketingpreferences.
   name: Purplebricks Marketing Preferences API
   slug: purplebricks-marketingpreferences-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/messaging-api
+  baseurl_source: contract
   description: The Messages API from Purplebricks — 4 operation(s) for messages.
   name: Purplebricks Messages API
   slug: purplebricks-messages-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/branch-api
+  baseurl_source: contract
   description: The OnTheMarketBranch API from Purplebricks — 3 operation(s) for onthemarketbranch.
   name: Purplebricks On The Market Branch API
   slug: purplebricks-onthemarketbranch-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/viewings-api
+  baseurl_source: contract
   description: The OpenDays API from Purplebricks — 2 operation(s) for opendays.
   name: Purplebricks Open Days API
   slug: purplebricks-opendays-api
@@ -201,8 +206,8 @@ apis:
   description: The Owners API from Purplebricks — 2 operation(s) for owners.
   name: Purplebricks Owners API
   slug: purplebricks-owners-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/account-api
+  baseurl_source: contract
   description: The PhoneVerification API from Purplebricks — 4 operation(s) for phoneverification.
   name: Purplebricks Phone Verification API
   slug: purplebricks-phoneverification-api
@@ -211,18 +216,18 @@ apis:
   description: The Preactive API from Purplebricks — 2 operation(s) for preactive.
   name: Purplebricks Preactive API
   slug: purplebricks-preactive-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/lettings-api
+  baseurl_source: contract
   description: The PreInstruct API from Purplebricks — 2 operation(s) for preinstruct.
   name: Purplebricks Pre Instruct API
   slug: purplebricks-preinstruct-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/viewings-api
+  baseurl_source: contract
   description: The Properties API from Purplebricks — 2 operation(s) for properties.
   name: Purplebricks Properties API
   slug: purplebricks-properties-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/branch-api
+  baseurl_source: contract
   description: The Property API from Purplebricks — 30 operation(s) for property.
   name: Purplebricks Property API
   slug: purplebricks-property-api
@@ -246,23 +251,23 @@ apis:
   description: The RailwayStations API from Purplebricks — 1 operation(s) for railwaystations.
   name: Purplebricks Railway Stations API
   slug: purplebricks-railwaystations-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/branch-api
+  baseurl_source: contract
   description: The RightmoveBranch API from Purplebricks — 3 operation(s) for rightmovebranch.
   name: Purplebricks Rightmove Branch API
   slug: purplebricks-rightmovebranch-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The SalesforceDiaryPilot API from Purplebricks — 1 operation(s) for salesforcediarypilot.
   name: Purplebricks Salesforce Diary Pilot API
   slug: purplebricks-salesforcediarypilot-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/workflow
+  baseurl_source: contract
   description: The Step API from Purplebricks — 2 operation(s) for step.
   name: Purplebricks Step API
   slug: purplebricks-step-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/lettings-api
+  baseurl_source: contract
   description: The StreetWebhooks API from Purplebricks — 2 operation(s) for streetwebhooks.
   name: Purplebricks Street Webhooks API
   slug: purplebricks-streetwebhooks-api
@@ -271,18 +276,18 @@ apis:
   description: The Team API from Purplebricks — 2 operation(s) for team.
   name: Purplebricks Team API
   slug: purplebricks-team-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/lettings-api
+  baseurl_source: contract
   description: The TecletPostcode API from Purplebricks — 2 operation(s) for tecletpostcode.
   name: Purplebricks Teclet Postcode API
   slug: purplebricks-tecletpostcode-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/messaging-api
+  baseurl_source: contract
   description: The Threads API from Purplebricks — 7 operation(s) for threads.
   name: Purplebricks Threads API
   slug: purplebricks-threads-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/communications-api
+  baseurl_source: contract
   description: The Tps API from Purplebricks — 1 operation(s) for tps.
   name: Purplebricks Tps API
   slug: purplebricks-tps-api
@@ -291,8 +296,8 @@ apis:
   description: The TrackedProperties API from Purplebricks — 4 operation(s) for trackedproperties.
   name: Purplebricks Tracked Properties API
   slug: purplebricks-trackedproperties-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/account-api
+  baseurl_source: contract
   description: The User API from Purplebricks — 6 operation(s) for user.
   name: Purplebricks User API
   slug: purplebricks-user-api
@@ -301,18 +306,18 @@ apis:
   description: The Users API from Purplebricks — 4 operation(s) for users.
   name: Purplebricks Users API
   slug: purplebricks-users-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The Valuation API from Purplebricks — 4 operation(s) for valuation.
   name: Purplebricks Valuation API
   slug: purplebricks-valuation-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The ValuationIntent API from Purplebricks — 6 operation(s) for valuationintent.
   name: Purplebricks Valuation Intent API
   slug: purplebricks-valuationintent-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The ValuationReport API from Purplebricks — 1 operation(s) for valuationreport.
   name: Purplebricks Valuation Report API
   slug: purplebricks-valuationreport-api
@@ -321,13 +326,13 @@ apis:
   description: The Withdraw API from Purplebricks — 4 operation(s) for withdraw.
   name: Purplebricks Withdraw API
   slug: purplebricks-withdraw-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/branch-api
+  baseurl_source: contract
   description: The ZooplaBranch API from Purplebricks — 3 operation(s) for zooplabranch.
   name: Purplebricks Zoopla Branch API
   slug: purplebricks-zooplabranch-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/communications-api
+  baseurl_source: contract
   description: The Contact Us API from Purplebricks — 1 operation(s) for contact us.
   name: Purplebricks Contact Us API
   slug: purplebricks-contact-us-api
@@ -336,8 +341,8 @@ apis:
   description: The Performance Report API from Purplebricks — 4 operation(s) for performance report.
   name: Purplebricks Performance Report API
   slug: purplebricks-performance-report-api
-- baseURL: https://api.purplebricks.co.uk/property-api
-  baseurl_source: declared
+- baseURL: https://api.purplebricks.co.uk/valuations-api
+  baseurl_source: contract
   description: The Post Code API from Purplebricks — 2 operation(s) for post code.
   name: Purplebricks Post Code API
   slug: purplebricks-post-code-api
@@ -687,6 +692,31 @@ common:
   title: ''
   type: MCPCandidate
   url: mcp/purplebricks-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/purplebricks/terms/purplebricks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/purplebricks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/purplebricks/privacy/purplebricks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/purplebricks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/purplebricks/eligibility/purplebricks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/purplebricks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/purplebricks/ai-preferences/purplebricks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/purplebricks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/purplebricks/data-license/purplebricks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/purplebricks-data-license.yml
 created: '2026-07-26'
 description: 'Purplebricks is the United Kingdom''s largest online (hybrid) estate agency, founded in 2014 by Michael and Kenny Bruce and David Shepherd, selling and letting residential property across England, Wales and Scotland through a fixed-fee, remote model staffed by local property experts rather than a high-street branch network. After a 2023 sale to rival online agent Strike for a nominal one pound the combined business was rebranded back under the Purplebricks name, and in 2026 the founding Bruce brothers returned alongside Sir Charles Dunstone''s Freston Ventures. It sits on the brokerage rung of the value chain, originating the seller relationship and the listing and then distributing that stock to Rightmove, Zoopla, OnTheMarket and PrimeLocation through the UK''s portal feed arrangements, because the UK has no MLS and therefore no shared cooperative data exchange. Its API posture is best described as published-but-undeclared: there is no developer portal, no partner programme,
   no signup and no documentation site, yet the estate serves sixteen real OpenAPI 3.0.1 documents and thirteen live public Swagger UIs across api.purplebricks.co.uk and www.purplebricks.co.uk, covering property, account, valuations, viewings, messaging, lettings, branch/portal syndication, communications, conveyancing, agent, feedback, workflow and Outlook calendar sync. Every operation is Bearer-token protected with no public key issuance, errors are ASP.NET ProblemDetails (RFC 7807), and the branch service exposes the Rightmove, Zoopla and OnTheMarket syndication seam directly. RESO is absent, as expected outside North America, and the genuinely open UK property data layer it consumes for its sold-prices tool belongs to government (HM Land Registry), not to Purplebricks.'
@@ -704,18 +734,18 @@ modified: '2026-07-26'
 name: Purplebricks
 nav: Providers
 network: true
-overview: 'Purplebricks publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Details API, Active Property API, Activity Dashboard API, and 55 more. Tagged areas include Real Estate, United Kingdom, Property Listings, Online Estate Agency, and Rentals.
+overview: 'Purplebricks publishes 18 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Access Details API, Active Property API, Activity Dashboard API, and 55 more. Tagged areas include Real Estate, United Kingdom, Property Listings, Online Estate Agency, and Rentals.
 
 
   The Purplebricks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Purplebricks'' developer surface includes pricing, engineering blog, YouTube channel, authentication, API reference, signup flow, support, and 57 more developer resources.'
+  Purplebricks'' developer surface includes pricing, engineering blog, YouTube channel, authentication, API reference, signup flow, support, and 62 more developer resources.'
 plans:
 - name: Purplebricks Plans Pricing
   plan_count: 7
   slug: purplebricks-plans-pricing
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -731,22 +761,39 @@ rules:
   slug: purplebricks-rules
 score:
   band: developing
-  composite: 47.1
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.26
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
     contract_quality: 54.3
     developer_ergonomics: 28.0
     discoverability: 78.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -755,7 +802,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 46.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -771,9 +824,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

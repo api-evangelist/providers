@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Flow Engineering exposes a GraphQL API for programmatic access to the Systems Graph (requirements, design artifacts, test cases, and integrations). The single GraphQL endpoint is served from api.flowe
@@ -114,6 +118,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/flow-engineering-llms.txt
+- group: other
+  href: https://artifacts.apis.io/flow-engineering/privacy/flow-engineering-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/flow-engineering-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/flow-engineering/compliance/flow-engineering-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/flow-engineering-compliance.yml
 created: '2026-07-17'
 description: Flow Engineering builds a requirements-management and AI-agent platform for hardware engineering teams. Its Systems Graph connects requirements, CAD, simulation, code, and test into a single system of record, and its AI agents continuously run impact analysis, check test coverage, verify compliance, and track mass, cost, and power budgets as designs change. Flow integrates with CAD, PLM, simulation, and developer tools (Onshape, GitHub, GitLab, Jira, Linear, Confluence, and more) and is used by hardware teams at companies such as Rivian, Joby, Skydio, and Isar Aerospace. The platform is backed by a GraphQL API at api.flowengineering.com secured with AWS Cognito OAuth2/OIDC, with API access included on paid plans. Flow Engineering is a portfolio company of EQT Ventures.
 image: https://images.ctfassets.net/c2mtbunjxyfe/2QGR6p0asAXpvpfMUqWciO/0f4467ec22711446d218284b2aa4a5e3/open-graph.png
@@ -125,18 +139,29 @@ network: true
 overview: 'Flow Engineering is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software Development, Hardware Engineering, Requirements Management, and Systems Engineering.
 
 
-  Flow Engineering''s developer surface includes signup flow, pricing, engineering blog, authentication, and 11 more developer resources.'
-random_paper: 16
+  Flow Engineering''s developer surface includes signup flow, pricing, engineering blog, authentication, and 13 more developer resources.'
+random_paper: 10
 scopes:
 - name: Flow Engineering Scopes
   scope_count: 4
   slug: flow-engineering-scopes
   summary_line: 4 scopes · authorizationCode/implicit
 score:
-  band: thin
-  composite: 26.7
+  band: emerging
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 23.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.86
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -144,13 +169,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 5.3
+    contract_quality: 6.3
     developer_ergonomics: 14.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 26.7
+  previous_composite: 25.9
   provenance:
     conformance: first-party
   regulatory:
@@ -162,9 +187,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

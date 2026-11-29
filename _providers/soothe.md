@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://help.soothe.com
@@ -152,22 +156,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/soothe-rate-limits.yml
-coverage:
-  checked: '2026-08-28'
-  detail: Soothe's API host api.soothe.com 301s every path to a Rails/Devise session sign-in form (page title "Api | Log In") and returns that same login HTML for every URL including a random-path control, so no contract, reference or error shape is reachable without credentials; the only machine-readable document Soothe serves publicly is the auto-generated FastAPI schema of its self-hosted help-centre mirror at help.soothe.com, which describes page serving and a health check rather than the booking marketplace.
-  evidence:
-  - status: 301
-    url: https://api.soothe.com/
-  - status: 200
-    url: https://api.soothe.com/users/sign_in
-  - status: 200
-    url: https://api.soothe.com/openapi.json
-  - status: 200
-    url: https://help.soothe.com/openapi.json
-  - status: 404
-    url: https://www.soothe.com/docs
-  reason: partner-login
-  state: gated
+- group: commercial
+  href: https://artifacts.apis.io/soothe/terms/soothe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/soothe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/soothe/privacy/soothe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/soothe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/soothe/eligibility/soothe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/soothe-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/soothe/ai-preferences/soothe-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/soothe-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/soothe/data-license/soothe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/soothe-data-license.yml
 created: '2026-08-28'
 description: 'Soothe is a Los Angeles-based on-demand wellness marketplace, founded in 2013, that connects consumers and businesses with independent, licensed wellness professionals who deliver services at the customer''s own location. The marketplace covers massage (Swedish, deep tissue, sports, prenatal, chair, percussive, reflexology, lymphatic, acupressure, Thai and myofascial), facials and skincare, and hair and beauty services, booked through the Soothe consumer app and web booking flow and fulfilled through the separate Soothe for Providers app. Alongside the B2C business, Soothe runs a B2B practice covering corporate and employee wellness programs, hospitality and spa staffing, residential communities and event chair massage, plus a SoothePass subscription membership. It operates in 40+ US cities across roughly 32 states and Washington D.C., and internationally in Australia, Canada and the United Kingdom. Soothe publishes no public developer program: its API host, api.soothe.com,
   is a credentialed sign-in wall, and the partner booking platform it markets to hospitality and corporate customers is reached through a contact-sales form rather than public documentation.'
@@ -177,18 +190,18 @@ modified: '2026-08-28'
 name: Soothe
 nav: Providers
 network: true
-overview: 'Soothe publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API, Manifest.json API, and Soothe Help Center Mirror API. Tagged areas include Company, Wellness, Health and Wellness, Massage, and Marketplace.
+overview: 'Soothe publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Health API, Manifest.json API, and Soothe Help Center Mirror API. Tagged areas include Company, Wellness, Health and Wellness, Massage, and Marketplace.
 
 
   The Soothe catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Soothe''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 15 more developer resources.'
+  Soothe''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 20 more developer resources.'
 plans:
 - name: Soothe Plans Pricing
   plan_count: 0
   slug: soothe-plans-pricing
-random_paper: 10
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Soothe Rate Limits
@@ -208,22 +221,39 @@ rules:
   slug: soothe-rules
 score:
   band: thin
-  composite: 32.7
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.43
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 38.3
+    contract_quality: 44.0
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -231,7 +261,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.8
+  previous_composite: 35.4
   provenance:
     conformance: derived
     contracts:
@@ -246,9 +276,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 45.9
-  scored_at: '2026-11-06'
+  score: 48.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 30
   human_in_the_loop: 1
@@ -96,7 +100,7 @@ apis:
   description: Manage workspaces, members, roles, invitations, and preferences.
   name: Kognitos Workspaces API
   slug: kognitos-workspaces-api
-artifact_total: 30
+artifact_total: 53
 common:
 - group: agent
   href: https://artifacts.apis.io/kognitos/agentic-access/kognitos-agentic-access.yml
@@ -312,6 +316,31 @@ common:
   title: ''
   type: SpectralRules
   url: https://github.com/kognitos/openapi/blob/edf6b8b8988fd6aff8938039aaa1e96c2ec88b6b/.spectral.yaml
+- group: commercial
+  href: https://artifacts.apis.io/kognitos/terms/kognitos-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kognitos-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kognitos/privacy/kognitos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kognitos-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kognitos/eligibility/kognitos-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kognitos-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kognitos/ai-preferences/kognitos-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kognitos-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kognitos/data-license/kognitos-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kognitos-data-license.yml
 created: '2026-10-09'
 description: Kognitos is a neurosymbolic agentic AI platform that automates finance, accounts payable, healthcare, and IT workflows in plain English ("English as code"), positioned as deterministic agentic AI for the enterprise with zero hallucinations and full audit compliance. The platform runs on AWS, offers integrations with SAP, Oracle Cloud ERP, Microsoft Dynamics 365 and Workday, and exposes a REST API (base https://app.us-1.kognitos.com/api/v1, Bearer personal access tokens) for managing organizations, workspaces, automations, runs, books, files, exceptions and analytics.
 finops:
@@ -324,24 +353,93 @@ finops:
   template: true
 image: https://www.kognitos.com/img/kognitos-og.png?v=cee38495
 json_schemas:
+- name: The book connection to add
+  property_count: 5
+  slug: kognitos-add-workspace-book-connection-body
 - name: apiHttpBody
   property_count: 3
   slug: kognitos-api-http-body
+- name: ConfigureAutomationEstimatesBody
+  property_count: 1
+  slug: kognitos-configure-automation-estimates-body
+- name: CountWorkspaceUsersBody
+  property_count: 1
+  slug: kognitos-count-workspace-users-body
+- name: dashboardsConfigureAutomationEstimatesResponse
+  property_count: 1
+  slug: kognitos-dashboards-configure-automation-estimates-response
+- name: dashboardsQueryAutomationEstimatesResponse
+  property_count: 1
+  slug: kognitos-dashboards-query-automation-estimates-response
+- name: dashboardsQueryInsightsResponse
+  property_count: 4
+  slug: kognitos-dashboards-query-insights-response
+- name: Search for concepts across all available books in a workspace
+  property_count: 3
+  slug: kognitos-search-workspace-book-concepts-body
+- name: Search for procedures across all available books in a connection
+  property_count: 3
+  slug: kognitos-search-workspace-book-connection-procedures-body
+- name: Search for procedures across all available books in a workspace
+  property_count: 3
+  slug: kognitos-search-workspace-book-procedures-body
+- name: Search for books across the library in a workspace
+  property_count: 3
+  slug: kognitos-search-workspace-books-body
+- name: The book connection to update
+  property_count: 5
+  slug: kognitos-update-workspace-book-connection-body
 - name: v1Automation
   property_count: 25
   slug: kognitos-v1-automation
+- name: v1CurrentUserOrganizationWorkspacesResponse
+  property_count: 2
+  slug: kognitos-v1-current-user-organization-workspaces-response
+- name: v1CurrentUserOrganizationsResponse
+  property_count: 2
+  slug: kognitos-v1-current-user-organizations-response
 - name: v1Exception
   property_count: 16
   slug: kognitos-v1-exception
 - name: A troubleshooting guide entry for an automation
   property_count: 15
   slug: kognitos-v1-guide-entry
+- name: v1Invitation
+  property_count: 8
+  slug: kognitos-v1-invitation
+- name: v1ListOrganizationUserInvitesResponse
+  property_count: 2
+  slug: kognitos-v1-list-organization-user-invites-response
+- name: v1ListOrganizationUsersResponse
+  property_count: 2
+  slug: kognitos-v1-list-organization-users-response
 - name: v1ListRunEventsResponse
   property_count: 2
   slug: kognitos-v1-list-run-events-response
+- name: v1ListWorkspaceUserInvitesResponse
+  property_count: 2
+  slug: kognitos-v1-list-workspace-user-invites-response
+- name: v1ListWorkspaceUsersResponse
+  property_count: 2
+  slug: kognitos-v1-list-workspace-users-response
+- name: v1ListWorkspacesResponse
+  property_count: 2
+  slug: kognitos-v1-list-workspaces-response
+- name: v1Organization
+  property_count: 7
+  slug: kognitos-v1-organization
+- name: v1QueryMetricsResponse
+  property_count: 2
+  slug: kognitos-v1-query-metrics-response
 - name: v1Run
   property_count: 10
   slug: kognitos-v1-run
+- name: v1UserBasicInfo
+  property_count: 3
+  slug: kognitos-v1-user-basic-info
+- name: v1Workspace
+  property_count: 8
+  slug: kognitos-v1-workspace
 jsonld:
 - class_count: 120
   name: Kognitos Context
@@ -356,18 +454,18 @@ modified: '2026-10-09'
 name: Kognitos
 nav: Providers
 network: true
-overview: 'Kognitos publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Automations API, Books API, and 6 more. Tagged areas include Company, AI Agents, Automation, Workflow Automation, and Finance Automation.
+overview: 'Kognitos publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Analytics API, Automations API, Books API, and 6 more. Tagged areas include Company, AI Agents, Automation, Workflow Automation, and Finance Automation.
 
 
   The Kognitos catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Kognitos'' developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, support, and 40 more developer resources.'
+  Kognitos'' developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, engineering blog, support, and 45 more developer resources.'
 plans:
 - name: Kognitos Plans Pricing
   plan_count: 2
   slug: kognitos-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Kognitos Rate Limits
@@ -398,23 +496,40 @@ rules:
     warn: 3
   slug: kognitos-rules
 score:
-  band: developing
-  composite: 47.9
+  band: strong
+  composite: 61.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.04
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 70.8
+    artifact_dirs: 42
+    catalog_earned: 68.3
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 46.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -13.1
+  delta: 0.0
   facets:
-    access_clarity: 46.1
-    contract_governance: 35.6
-    contract_quality: 60.0
-    developer_ergonomics: 44.6
-    discoverability: 75.8
-    operational_transparency: 18.4
+    access_clarity: 72.3
+    contract_governance: 28.0
+    contract_quality: 65.3
+    developer_ergonomics: 73.2
+    discoverability: 76.7
+    operational_transparency: 31.0
   previous_composite: 61.0
   provenance:
     agentic_access: derived
@@ -431,10 +546,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

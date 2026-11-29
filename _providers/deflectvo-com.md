@@ -14,38 +14,10 @@ access_model:
   - security
   trial: false
   try_now: true
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: documented
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: Deflectvo Com Agentic Access
+  name: Deflectvo Agentic Access
   operation_count: 9
   slug: deflectvo-com-agentic-access
   summary_line: 9 operations · 7 acting
@@ -58,10 +30,11 @@ apis:
   slug: deflectvo-com-dataset-api
 - baseURL: https://deflectvo.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Deflectvo — 1 operation(s) for mcp.
   name: Deflectvo MCP API
   slug: deflectvo-com-mcp-api
-artifact_total: 12
+artifact_total: 13
 common:
 - group: agent
   href: https://artifacts.apis.io/deflectvo-com/agentic-access/deflectvo-com-agentic-access.yml
@@ -204,33 +177,56 @@ common:
   title: ''
   type: LLMsTxt
   url: https://deflectvo.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/deflectvo-com/terms/deflectvo-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deflectvo-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deflectvo-com/privacy/deflectvo-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deflectvo-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deflectvo-com/eligibility/deflectvo-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deflectvo-com-eligibility.yml
 created: '2026-11-05'
 description: 'Deflectvo (deflectvo.com, ''Customer Self Service Portal Software'') is customer self-service portal software for small US companies. It publishes two free on-page worksheets: a deflection business case (tickets a month, share answered by the portal, cost per agent-handled ticket and portal cost into monthly savings and payback) and a help-center content plan (ticket categories, articles per category and minutes per article into articles to write, hours and ticket coverage). Deflectvo Pro tracks each customer''s account, cases, articles read and requests raised with monthly deflection figures, and exports the data. Surfaced via the MCP registry harvest.'
+finops:
+- has_sources: true
+  method: derived
+  name: Deflectvo Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: deflectvo-com-finops
+  template: false
 image: https://deflectvo.com/og.png
 layout: provider
 mcp_servers:
 - description: Deflectvo's own remote MCP server served from its domain, exposing a read-only dataset of monthly US search demand across the worksheets the product ships. Server card read with GET https://deflectvo.
   name: Deflectvo MCP server
   slug: deflectvo-deflectvo-com
-modified: '2026-11-05'
+modified: '2026-11-09'
 name: Deflectvo
 nav: Providers
 network: true
-overview: 'Deflectvo publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Dataset API and MCP API. Tagged areas include Company, Customer Self-Service, Customer Service, Help Center, and Ticket Deflection.
+overview: 'Deflectvo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Dataset API and MCP API. Tagged areas include Company, Customer Self-Service, Customer Service, Help Center, and Ticket Deflection.
 
 
   The Deflectvo catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Deflectvo''s developer surface includes authentication, documentation, pricing, support, and 26 more developer resources.'
+  Deflectvo''s developer surface includes authentication, documentation, pricing, support, and 29 more developer resources.'
 plans:
-- name: Deflectvo Com Plans Pricing
+- name: Deflectvo Plans Pricing
   plan_count: 2
   slug: deflectvo-com-plans-pricing
-random_paper: 0
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Deflectvo Com Rate Limits
+  name: Deflectvo Rate Limits
   slug: deflectvo-com-rate-limits
 rules:
 - authorship: generated
@@ -245,56 +241,17 @@ rules:
     info: 5
     warn: 1
   slug: deflectvo-com-rules
-score:
-  band: developing
-  composite: 44.1
-  coverage:
-    artifact_dirs: 22
-    catalog_earned: 50.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 64.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 65.8
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 28.0
-    discoverability: 71.7
-    operational_transparency: 10.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: first-party
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Deflectvo Com Authentication
+  name: Deflectvo Authentication
   slug: deflectvo-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Deflectvo Com Domain Security
+  name: Deflectvo Domain Security
   slug: deflectvo-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Deflectvo Com Vulnerability Disclosure
+  name: Deflectvo Vulnerability Disclosure
   slug: deflectvo-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2

@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: AuditFile provides API access to its audit software platform. Documentation is available at the pricing page, but no machine‑readable contract was found.
@@ -98,6 +102,11 @@ common:
   title: ''
   type: Login
   url: https://auditfile.com/signin
+- group: other
+  href: https://artifacts.apis.io/auditfile/compliance/auditfile-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/auditfile-compliance.yml
 coverage:
   checked: 2026-09-26
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract was discovered at any host.
@@ -118,31 +127,42 @@ network: true
 overview: 'AuditFile is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Accounting, Audit, Cloud, Artificial Intelligence, and CPA.
 
 
-  AuditFile''s developer surface includes support, pricing, signup flow, and 9 more developer resources.'
+  AuditFile''s developer surface includes support, pricing, signup flow, and 10 more developer resources.'
 plans:
-- name: Auditfile Plans Pricing
+- name: AuditFile Plans Pricing
   plan_count: 1
   slug: auditfile-plans-pricing
 random_paper: 15
 score:
   band: emerging
-  composite: 14.0
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 15.1
+      score: 4.5
+      weight: 0.15
+    base: 15.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.29
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 10
     catalog_earned: 38.0
     catalog_earned_first_party: 8.0
     catalog_gap: 77.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
     access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 2.4
+    developer_ergonomics: 4.8
     discoverability: 53.6
-    operational_transparency: 2.6
-  previous_composite: 18.3
+    operational_transparency: 4.8
+  previous_composite: 14.3
   provenance:
     mcp: unknown
   regulatory:
@@ -150,9 +170,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -161,11 +181,11 @@ score:
 screenshot: https://apis.io/screenshots/auditfile/auditfile-2026-10-11T100810.png
 security:
 - kind: domain-security
-  name: Auditfile Domain Security
+  name: AuditFile Domain Security
   slug: auditfile-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Auditfile Trust Center
+  name: AuditFile Trust Center
   slug: auditfile-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR
 slug: auditfile

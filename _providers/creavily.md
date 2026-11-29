@@ -15,8 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,31 +24,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 55.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 155
+- acting_count: 168
   human_in_the_loop: 16
   name: Creavily Agentic Access
-  operation_count: 241
+  operation_count: 271
   slug: creavily-agentic-access
-  summary_line: 241 operations · 155 acting · 16 human-in-the-loop
+  summary_line: 271 operations · 168 acting · 16 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://creavily-api.ecomwith.com
@@ -89,6 +92,7 @@ apis:
   slug: creavily-billing-api
 - baseURL: https://creavily-api.ecomwith.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Blog API from Creavily — 14 operation(s) for blog.
   name: Creavily Blog API
   slug: creavily-blog-api
@@ -129,6 +133,7 @@ apis:
   slug: creavily-media-api
 - baseURL: https://creavily-api.ecomwith.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The OAuth API from Creavily — 4 operation(s) for oauth.
   name: Creavily OAuth API
   slug: creavily-oauth-api
@@ -139,6 +144,7 @@ apis:
   slug: creavily-platform-api
 - baseURL: https://creavily-api.ecomwith.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Provider Tools API from Creavily — 2 operation(s) for provider tools.
   name: Creavily Provider Tools API
   slug: creavily-provider-tools-api
@@ -149,6 +155,7 @@ apis:
   slug: creavily-publishing-api
 - baseURL: https://creavily-api.ecomwith.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The System API from Creavily — 4 operation(s) for system.
   name: Creavily System API
   slug: creavily-system-api
@@ -157,7 +164,7 @@ apis:
   description: The Webhooks API from Creavily — 9 operation(s) for webhooks.
   name: Creavily Webhooks API
   slug: creavily-webhooks-api
-artifact_total: 37
+artifact_total: 38
 asyncapis:
 - description: ''
   name: Creavily Webhooks
@@ -289,8 +296,36 @@ common:
   title: ''
   type: APIReference
   url: https://creavily.com/api/v1/openapi/public.json
+- group: commercial
+  href: https://artifacts.apis.io/creavily/terms/creavily-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/creavily-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/creavily/privacy/creavily-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/creavily-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/creavily/eligibility/creavily-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/creavily-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/creavily/ai-preferences/creavily-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/creavily-ai-preferences.yml
 created: '2026-11-02'
 description: Creavily provides product-aware social publishing for ecommerce brands, enabling preparation of product media, review of channel readiness, scheduling of social posts, and delivery tracking across multiple brand workspaces. Their platform offers scoped API access for integration, supporting free plans with email or Google sign‑up, and delivers receipts from each channel, consolidating comments for streamlined replies.
+finops:
+- has_sources: true
+  method: derived
+  name: Creavily Finops
+  primary_unit: seat
+  service_category: ''
+  slug: creavily-finops
+  template: false
 image: https://creavily.com/brand/og-creavily.jpg
 json_schemas:
 - name: ChannelAccountPatchRequest
@@ -321,18 +356,18 @@ modified: '2026-11-02'
 name: Creavily
 nav: Providers
 network: true
-overview: 'Creavily publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, Analytics API, and 18 more. Tagged areas include Social Media, E-Commerce, Publishing, and Automation.
+overview: 'Creavily publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Admin API, Agent API, Analytics API, and 18 more. Tagged areas include Social Media, E-Commerce, Publishing, and Automation.
 
 
   The Creavily catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Creavily''s developer surface includes support, authentication, documentation, pricing, engineering blog, API reference, and 21 more developer resources.'
+  Creavily''s developer surface includes support, authentication, documentation, pricing, engineering blog, API reference, and 25 more developer resources.'
 plans:
 - name: Creavily Plans Pricing
   plan_count: 5
   slug: creavily-plans-pricing
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -347,22 +382,47 @@ rules:
     warn: 18
   slug: creavily-rules
 score:
-  band: developing
-  composite: 42.8
+  band: strong
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 50.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.9
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 69.8
+    artifact_dirs: 35
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 45.3
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 25.6
-    discoverability: 57.1
-    operational_transparency: 7.9
+    contract_quality: 69.2
+    developer_ergonomics: 37.5
+    discoverability: 64.3
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -378,13 +438,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 61.1
 security:
 - kind: authentication
   name: Creavily Authentication

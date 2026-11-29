@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.4
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Single GraphQL gateway at api.island.is wrapping internal REST microservices that power island.is applications. The gateway is authentication-gated (island.is identity server / IdS scopes) and returns
@@ -47,6 +51,18 @@ apis:
   slug: xroad
 artifact_total: 4
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://island.is/en/electric-car-grants/terms-and-conditions
+- group: start
+  title: ''
+  type: SignUp
+  url: https://island.is/en/register-ownership
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://island.is/en/apply-for-health-insurance/privacy-policy
 - group: company
   title: ''
   type: BlogRSS
@@ -84,11 +100,22 @@ network: true
 overview: 'island.is (Digital Iceland) is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Digital Government, GraphQL, OpenAPI, X-Road, and API Platform.
 
 
-  island.is (Digital Iceland)''s developer surface includes documentation and 4 more developer resources.'
-random_paper: 12
+  island.is (Digital Iceland)''s developer surface includes signup flow, documentation, and 6 more developer resources.'
+random_paper: 16
 score:
-  band: minimal
-  composite: 7.6
+  band: emerging
+  composite: 13.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.83
+      facet: regulatory
+      mean: 13.3
+      score: 7.8
+      weight: 0.15
+    base: 14.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.45
   coverage:
     artifact_dirs: 7
     catalog_earned: 37.0
@@ -98,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
@@ -112,7 +139,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 7.6
+  previous_composite: 13.4
   provenance:
     mcp: first-party
   regulatory:
@@ -120,9 +147,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,7 +158,7 @@ score:
 screenshot: https://apis.io/screenshots/island-is/island-is-2026-07-25T222951.png
 security:
 - kind: domain-security
-  name: Island Is Domain Security
+  name: island.is (Digital Iceland) Domain Security
   slug: island-is-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: island-is

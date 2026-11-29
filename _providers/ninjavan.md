@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 50.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Ninjavan Agentic Access
+  name: Ninja Van Agentic Access
   operation_count: 12
   slug: ninjavan-agentic-access
   summary_line: 12 operations · 5 acting
@@ -64,6 +68,7 @@ apis:
   slug: ninjavan-order-api-api
 - baseURL: https://api.ninjavan.co/{countryCode}
   baseurl_source: declared
+  conformant_ops: 1
   description: Ninja Point pick-up / drop-off locations and shipper drop-off.
   name: Ninja Van PUDO API
   slug: ninjavan-pudo-api-api
@@ -162,7 +167,7 @@ description: Ninja Van is a Southeast Asian last-mile logistics and parcel-deliv
 finops:
 - has_sources: true
   method: generated
-  name: Ninjavan Finops
+  name: Ninja Van Finops
   primary_unit: ''
   service_category: Logistics and Shipping
   slug: ninjavan-finops
@@ -173,7 +178,7 @@ modified: '2026-10-06'
 name: Ninja Van
 nav: Providers
 network: true
-overview: 'Ninja Van publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAuth API, Order API, PUDO API, and 2 more. Tagged areas include Logistics, Last Mile Delivery, Shipping, Southeast Asia, and Parcel.
+overview: 'Ninja Van publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including OAuth API, Order API, PUDO API, and 2 more. Tagged areas include Logistics, Last Mile Delivery, Shipping, Southeast Asia, and Parcel.
 
 
   The Ninja Van catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -181,13 +186,13 @@ overview: 'Ninja Van publishes 5 API contracts indexed on the [APIs.io](https://
 
   Ninja Van''s developer surface includes engineering blog, authentication, documentation, and 10 more developer resources.'
 plans:
-- name: Ninjavan Plans Pricing
+- name: Ninja Van Plans Pricing
   plan_count: 3
   slug: ninjavan-plans-pricing
-random_paper: 13
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Ninjavan Rate Limits
+  name: Ninja Van Rate Limits
   slug: ninjavan-rate-limits
 rules:
 - authorship: generated
@@ -205,8 +210,25 @@ rules:
 score:
   band: thin
   composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.9
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -214,12 +236,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.6
+    contract_quality: 55.6
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -239,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -249,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/ninjavan/ninjavan-2026-08-07T185328.png
 security:
 - kind: authentication
-  name: Ninjavan Authentication
+  name: Ninja Van Authentication
   slug: ninjavan-authentication
   summary_line: oauth2/http · 2 schemes
 - kind: domain-security
-  name: Ninjavan Domain Security
+  name: Ninja Van Domain Security
   slug: ninjavan-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: ninjavan

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 48
+- acting_count: 55
   human_in_the_loop: 0
   name: Higgsfield Agentic Access
-  operation_count: 50
+  operation_count: 58
   slug: higgsfield-agentic-access
-  summary_line: 50 operations · 48 acting
+  summary_line: 58 operations · 55 acting
 api_count: 1
 apis:
 - baseURL: https://platform.higgsfield.ai
@@ -77,6 +81,11 @@ collections:
   name: API Reference
   slug: open-higgsfield-openapi-original
 common:
+- group: other
+  href: https://artifacts.apis.io/higgsfield/capabilities/higgsfield-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/higgsfield-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/higgsfield/overlays/higgsfield-openapi-overlay.yaml
   title: ''
@@ -232,6 +241,31 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/higgsfield-webhooks.yml
+- group: commercial
+  href: https://artifacts.apis.io/higgsfield/terms/higgsfield-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/higgsfield-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/higgsfield/privacy/higgsfield-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/higgsfield-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/higgsfield/eligibility/higgsfield-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/higgsfield-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/higgsfield/ai-preferences/higgsfield-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/higgsfield-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/higgsfield/data-license/higgsfield-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/higgsfield-data-license.yml
 created: '2026-07-17'
 description: 'Higgsfield is a multi-model generative AI platform for video, image, editing, storyboarding, and commercial content creation. Its public developer API (platform.higgsfield.ai) exposes 100+ generative models — Sora 2, Veo 3.1, Kling, Seedance, Hailuo, FLUX, Nano Banana, Reve, and Higgsfield''s own Soul / DoP / Popcorn models — behind a single asynchronous request/response contract: POST a model endpoint to enqueue a generation, then poll the request status or receive a webhook when it completes. The platform ships an official Python SDK (higgsfield-client), a Node.js/TypeScript SDK (@higgsfield/client), a cross-platform CLI (@higgsfield/cli), a remote MCP server (mcp.higgsfield.ai) for agent access, and a public set of Agent Skills for Claude, Cursor, and Codex. Backed by Accel and Menlo Ventures.'
 image: https://higgsfield.ai/favicon.ico
@@ -244,14 +278,14 @@ modified: '2026-10-06'
 name: Higgsfield
 nav: Providers
 network: true
-overview: 'Higgsfield publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Kling Video API, Minimax API, Requests API, and 1 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Image Generation.
+overview: 'Higgsfield publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Kling Video API, Minimax API, Requests API, and 1 more. Tagged areas include Company, Artificial Intelligence, Generative AI, Video Generation, and Image Generation.
 
 
   The Higgsfield catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Higgsfield''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 27 more developer resources.'
-random_paper: 14
+  Higgsfield''s developer surface includes documentation, getting-started guide, API reference, engineering blog, support, pricing, signup flow, and 33 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -266,24 +300,41 @@ rules:
     warn: 1
   slug: higgsfield-rules
 score:
-  band: developing
-  composite: 52.6
+  band: strong
+  composite: 55.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.55
+      facet: regulatory
+      mean: 17.9
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.81
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 59.7
+    contract_quality: 65.1
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 28.9
-  previous_composite: 51.3
+    operational_transparency: 33.3
+  previous_composite: 55.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -300,8 +351,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

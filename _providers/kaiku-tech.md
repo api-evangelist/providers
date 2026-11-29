@@ -1,0 +1,240 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 18.3
+  scored_at: '2026-11-28'
+api_count: 1
+artifact_total: 5
+common:
+- group: commercial
+  href: https://artifacts.apis.io/kaiku-tech/plans/kaiku-tech-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/kaiku-tech-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/kaiku-tech/rules/kaiku-tech-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kaiku-tech-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kaiku-tech/json-ld/kaiku-tech-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kaiku-tech-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kaiku-tech/vocabulary/kaiku-tech-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kaiku-tech-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/kaiku-tech/data-model/kaiku-tech-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kaiku-tech-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/kaiku-tech/authentication/kaiku-tech-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/kaiku-tech-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/kaiku-tech/conformance/kaiku-tech-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kaiku-tech-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kaiku-tech/well-known/kaiku-tech-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kaiku-tech-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kaiku-tech/hosts/kaiku-tech-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kaiku-tech-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kaiku-tech/vendors/kaiku-tech-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kaiku-tech-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://kaiku.tech/en/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kaiku.tech/en/privacy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://kaiku.tech/en/press
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://kaiku.tech/en/docs
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://kaiku.tech/en/docs/releases
+- group: auth
+  href: https://artifacts.apis.io/kaiku-tech/security/kaiku-tech-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kaiku-tech-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://kaiku.tech/
+created: '2026-11-13'
+description: Kaiku provides an agent-native task tracker and wiki platform where AI agents collaborate with human teams. The service offers customizable workspaces, real‑time issue handling, and integration with external tools via MCP. Users can start a free trial, create projects, and manage tasks through a web interface or API. Kaiku emphasizes privacy, with clear policies on data collection and retention, and is operated by PE Stanislav Vorobev. The platform supports multiple languages and offers features for legal compliance, open‑source project tracking, and mini‑CRM use cases.
+image: https://kaiku.tech/en/opengraph-image?1e4102399755bea3
+jsonld:
+- class_count: 120
+  name: Kaiku Tech Context
+  property_count: 225
+  slug: kaiku-tech-context
+layout: provider
+modified: '2026-11-13'
+name: Kaiku
+nav: Providers
+network: true
+overview: 'Kaiku publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Task Tracker, Wiki, AI Agents, Collaboration, and Privacy.
+
+
+  The Kaiku catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Kaiku''s developer surface includes authentication, support, documentation, changelog, and 13 more developer resources.'
+plans:
+- name: Kaiku Plans Pricing
+  plan_count: 2
+  slug: kaiku-tech-plans-pricing
+random_paper: 10
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: Kaiku API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: kaiku-tech-rules
+score:
+  band: thin
+  composite: 26.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 24.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.23
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 51.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 63.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 25.5
+    contract_governance: 22.0
+    contract_quality: 17.5
+    developer_ergonomics: 26.2
+    discoverability: 50.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 26.2
+  provenance:
+    conformance: derived
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 27.8
+security:
+- kind: authentication
+  name: Kaiku Authentication
+  slug: kaiku-tech-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: Kaiku Domain Security
+  slug: kaiku-tech-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: kaiku-tech
+tags:
+- Task Tracker
+- Wiki
+- AI Agents
+- Collaboration
+- Privacy
+website: https://kaiku.tech/
+---

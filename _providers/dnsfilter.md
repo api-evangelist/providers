@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 111
   human_in_the_loop: 4
-  name: Dnsfilter Agentic Access
+  name: DNSFilter Agentic Access
   operation_count: 280
   slug: dnsfilter-agentic-access
   summary_line: 280 operations · 111 acting · 4 human-in-the-loop
@@ -71,6 +75,7 @@ apis:
   slug: dnsfilter-api-keys-api
 - baseURL: https://api.dnsfilter.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Application Categories API from DNSFilter — 2 operation(s) for application categories.
   name: DNSFilter Application Categories API
   slug: dnsfilter-application-categories-api
@@ -91,6 +96,7 @@ apis:
   slug: dnsfilter-block-pages-api
 - baseURL: https://api.dnsfilter.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Categories API from DNSFilter — 3 operation(s) for categories.
   name: DNSFilter Categories API
   slug: dnsfilter-categories-api
@@ -106,6 +112,7 @@ apis:
   slug: dnsfilter-cybersight-csv-exports-api
 - baseURL: https://api.dnsfilter.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The Dictionary Lookups API from DNSFilter — 4 operation(s) for dictionary lookups.
   name: DNSFilter Dictionary Lookups API
   slug: dnsfilter-dictionary-lookups-api
@@ -558,12 +565,32 @@ common:
   title: ''
   type: Website
   url: https://dnsfilter.com/
+- group: commercial
+  href: https://artifacts.apis.io/dnsfilter/terms/dnsfilter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dnsfilter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dnsfilter/privacy/dnsfilter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dnsfilter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dnsfilter/eligibility/dnsfilter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dnsfilter-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dnsfilter/data-license/dnsfilter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dnsfilter-data-license.yml
 created: '2026-07-17'
 description: DNSFilter is an AI-powered DNS security and content-filtering platform that protects organizations from cyber threats and unwanted content at the DNS layer. Its machine-learning engine blocks malicious domains — phishing, malware, ransomware, and botnet command-and-control — often before they appear in third-party threat feeds, and enforces content policies across 40+ categories with application-level (AppAware) controls, roaming clients for off-network devices, and user-behavior analytics (CyberSight). DNSFilter serves SMBs, enterprises, MSPs, schools, healthcare, and government over a dual Anycast network with DNSSEC validation. The DNSFilter management REST API (api.dnsfilter.com) programmatically manages organizations, networks/sites, filtering policies, block pages, applications, categories, API keys, and traffic/threat reporting — authenticated with an API key in the Authorization header.
 finops:
 - has_sources: true
   method: derived
-  name: Dnsfilter Finops
+  name: DNSFilter Finops
   primary_unit: license (annual)
   service_category: ''
   slug: dnsfilter-finops
@@ -574,24 +601,24 @@ modified: '2026-10-06'
 name: DNSFilter
 nav: Providers
 network: true
-overview: 'DNSFilter publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Local User Bulk Deletes API, Agent Local Users API, Agent Local Users CSV Export API, and 42 more. Tagged areas include Company, DNS, Security, Content Filtering, and Threat Protection.
+overview: 'DNSFilter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Agent Local User Bulk Deletes API, Agent Local Users API, Agent Local Users CSV Export API, and 42 more. Tagged areas include Company, DNS, Security, Content Filtering, and Threat Protection.
 
 
   The DNSFilter catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DNSFilter''s developer surface includes engineering blog, authentication, documentation, API reference, support, pricing, signup flow, and 26 more developer resources.'
+  DNSFilter''s developer surface includes engineering blog, authentication, documentation, API reference, support, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Dnsfilter Plans Pricing
+- name: DNSFilter Plans Pricing
   plan_count: 7
   slug: dnsfilter-plans-pricing
-- name: Dnsfilter Price Estimates
+- name: DNSFilter Price Estimates
   plan_count: 0
   slug: dnsfilter-price-estimates
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Dnsfilter Rate Limits
+  name: DNSFilter Rate Limits
   slug: dnsfilter-rate-limits
 rules:
 - authorship: generated
@@ -607,10 +634,27 @@ rules:
     warn: 17
   slug: dnsfilter-rules
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.77
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -618,13 +662,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 50.8
+    contract_quality: 55.3
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 54.4
+    operational_transparency: 42.9
+  previous_composite: 53.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -640,9 +684,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -650,11 +694,11 @@ score:
 screenshot: https://apis.io/screenshots/dnsfilter/dnsfilter-2026-07-25T212151.png
 security:
 - kind: authentication
-  name: Dnsfilter Authentication
+  name: DNSFilter Authentication
   slug: dnsfilter-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Dnsfilter Domain Security
+  name: DNSFilter Domain Security
   slug: dnsfilter-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

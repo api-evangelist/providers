@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -98,6 +102,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/lendable-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/lendable/terms/lendable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lendable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lendable/privacy/lendable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lendable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lendable/eligibility/lendable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lendable-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/lendable/data-license/lendable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lendable-data-license.yml
 created: '2026-07-17'
 description: Lendable Ltd is a UK consumer lending fintech founded in 2014 and headquartered in London, offering unsecured personal loans directly to borrowers through a fully digital application. The company underwrites with technology and data analytics rather than relying on a credit score alone, describing its approach as looking at all of an applicant's data together to produce a personalised quote in minutes without paper forms or branch visits. Lendable distributes through the major UK price-comparison platforms including ClearScore, Compare the Market, MoneySuperMarket, Experian, TotallyMoney, TransUnion and Go.Compare. It is authorised and regulated by the Financial Conduct Authority (FCA reference 720261, company number 08828186) and is a CIFAS member. Lendable publishes no public developer API or developer portal — its public technical surface is an RFC 9116 security.txt, an llms.txt, and a set of first-party open source PHP/Symfony engineering libraries on Packagist and GitHub.
 image: https://www.lendable.co.uk/meta-icons/open-graph/1200x630.jpg
@@ -109,13 +133,24 @@ network: true
 overview: 'Lendable is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Lending, Personal Loans, and Consumer Credit.
 
 
-  Lendable''s developer surface includes support and 12 more developer resources.'
-random_paper: 7
+  Lendable''s developer surface includes support and 16 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 13.7
+  composite: 16.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 15.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.49
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,12 +158,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 55.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -137,15 +172,16 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 13.7
+  previous_composite: 16.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

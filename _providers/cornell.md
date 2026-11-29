@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Cornell Agentic Access
+  name: Cornell University Agentic Access
   operation_count: 11
   slug: cornell-agentic-access
   summary_line: 11 operations
@@ -61,13 +65,15 @@ apis:
 - description: 'The Cornell events calendar at events.cornell.edu answers a live JSON API at /api/2/events, and the data is Cornell''s. The platform is Localist (Concept3D): the response headers carry x-slzr-platform:'
   name: Cornell Events Calendar API (Localist) — tenant
   slug: events-calendar
-- baseURL: https://classes.cornell.edu/api/2.0
-  baseurl_source: declared
+- baseURL: https://cugir.library.cornell.edu
+  baseurl_source: contract
+  conformant_ops: 2
   description: Search and retrieve Cornell geospatial datasets and historical maps.
   name: Cornell University Cugir API
   slug: cornell-cugir-api
 - baseURL: https://classes.cornell.edu/api/2.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The config API from Cornell University — 5 operation(s) for config.
   name: Cornell University Config API
   slug: cornell-config-api
@@ -205,21 +211,31 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/cornell/privacy/cornell-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cornell-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/cornell/ai-preferences/cornell-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cornell-ai-preferences.yml
 created: '2026-06-03'
 description: 'Cornell University is a private Ivy League and statutory land-grant research university in Ithaca, New York. It operates no central developer portal, no API gateway and no published API program, and this profile records that plainly. What it does operate, directly and on its own hosts, is a small set of real machine-readable surfaces: the Class Roster API on classes.cornell.edu (public, read-only, version 2.0, maintained behind the scenes by the Office of the University Registrar), the Cornell University Library''s self-hosted Blacklight catalog and CUGIR geospatial repository, both of which answer JSON on every route, its own Shibboleth identity provider published as SAML 2.0 metadata and registered with InCommon/eduGAIN, and — through the Cornell Lab of Ornithology — the token-gated eBird API 2.0. Everything else that looks like a Cornell API belongs to somebody else: the events calendar at events.cornell.edu is a Localist tenancy, eCommons is a 4Science-managed DSpace instance,
   and arXiv, hosted at Cornell for twenty-five years, spun out as an independent nonprofit on 2026-07-01 and is no longer a Cornell surface at all. The Cornell Open Data Initiative specs that once padded this profile described a dining API, a campus-map API and a Cornell Days API that are all dead as of 2026-08-19.'
 examples:
 - key_count: 3
-  name: Cornell Class Roster Rosters Example
+  name: Cornell University Class Roster Rosters Example
   slug: cornell-class-roster-rosters-example
 - key_count: 3
-  name: Cornell Ecommons Dspace Root Example
+  name: Cornell University Ecommons Dspace Root Example
   slug: cornell-ecommons-dspace-root-example
 - key_count: 3
-  name: Cornell Library Catalog Search Example
+  name: Cornell University Library Catalog Search Example
   slug: cornell-library-catalog-search-example
 - key_count: 3
-  name: Cornell Search Classes Example
+  name: Cornell University Search Classes Example
   slug: cornell-search-classes-example
 - key_count: 3
   name: Cugir Record Example
@@ -227,7 +243,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Cornell Finops
+  name: Cornell University Finops
   primary_unit: ''
   service_category: Education
   slug: cornell-finops
@@ -238,7 +254,7 @@ json_schemas:
   property_count: 23
   slug: cornell-class
 json_structures:
-- name: Cornell Class Structure
+- name: Cornell University Class Structure
   property_count: 14
   slug: cornell-class-structure
 jsonld:
@@ -251,21 +267,21 @@ modified: '2026-08-19'
 name: Cornell University
 nav: Providers
 network: true
-overview: 'Cornell University publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Library Catalog Search API, Cugir API, Config API, and 4 more. Tagged areas include University, Higher Education, Education, Ivy League, and United States.
+overview: 'Cornell University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Library Catalog Search API, Cugir API, Config API, and 4 more. Tagged areas include University, Higher Education, Education, Ivy League, and United States.
 
 
   The Cornell University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Cornell University''s developer surface includes documentation, API reference, support, authentication, and 25 more developer resources.'
+  Cornell University''s developer surface includes documentation, API reference, support, authentication, and 27 more developer resources.'
 plans:
-- name: Cornell Plans Pricing
+- name: Cornell University Plans Pricing
   plan_count: 2
   slug: cornell-plans-pricing
-random_paper: 7
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Cornell Rate Limits
+  name: Cornell University Rate Limits
   slug: cornell-rate-limits
 rules:
 - authorship: generated
@@ -293,22 +309,33 @@ rules:
   slug: cornell-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 33.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 62.3
     catalog_earned_first_party: 8.0
     catalog_gap: 52.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 17.4
-    contract_quality: 41.6
+    contract_quality: 45.6
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 23.7
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -316,7 +343,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 32.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -330,9 +363,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -341,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/cornell/cornell-2026-06-20T175031.png
 security:
 - kind: authentication
-  name: Cornell Authentication
+  name: Cornell University Authentication
   slug: cornell-authentication
   summary_line: none/apiKey/saml · 6 schemes
 - kind: domain-security
-  name: Cornell Domain Security
+  name: Cornell University Domain Security
   slug: cornell-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cornell

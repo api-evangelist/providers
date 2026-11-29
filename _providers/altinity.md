@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,16 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.1
-  scored_at: '2026-11-06'
+  score: 19.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://acm.altinity.cloud/api/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Auth API from Altinity — 8 operation(s) for auth.
   name: Altinity Auth API
   slug: altinity-auth-api
@@ -172,6 +177,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/altinity-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/altinity/terms/altinity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/altinity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/altinity/privacy/altinity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/altinity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/altinity/eligibility/altinity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/altinity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/altinity/ai-preferences/altinity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/altinity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/altinity/data-license/altinity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/altinity-data-license.yml
 created: '2026-07-17'
 description: Altinity is the enterprise provider for open-source ClickHouse, the real-time analytical database. It builds and operates Altinity.Cloud, a fully managed ClickHouse service available on AWS, GCP, Azure and Hetzner, plus a bring-your-own-cloud (BYOC) option, and delivers 24/7 expert support, performance tuning, and training. Altinity is a leading ClickHouse contributor and maintains widely used open-source tooling including the Altinity Kubernetes Operator for ClickHouse, clickhouse-backup, the clickhouse-sink-connector, a Grafana datasource plugin, Altinity Stable Builds, and an official MCP server for AI agents. Its Altinity Cloud Manager (ACM) exposes a REST API for managing environments and ClickHouse clusters programmatically.
 finops:
@@ -198,7 +228,7 @@ overview: 'Altinity publishes 1 API contract indexed on the [APIs.io](https://ap
   The Altinity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Altinity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 19 more developer resources.'
+  Altinity''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, pricing, signup flow, and 24 more developer resources.'
 plans:
 - name: Altinity Plans Pricing
   plan_count: 7
@@ -206,7 +236,7 @@ plans:
 - name: Altinity Price Estimates
   plan_count: 0
   slug: altinity-price-estimates
-random_paper: 14
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -222,9 +252,26 @@ rules:
   slug: altinity-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.82
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -232,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 42.2
+    contract_quality: 46.0
     developer_ergonomics: 66.1
     discoverability: 71.7
-    operational_transparency: 18.4
-  previous_composite: 50.4
+    operational_transparency: 19.0
+  previous_composite: 50.8
   provenance:
     conformance: derived
     contracts:
@@ -253,9 +300,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

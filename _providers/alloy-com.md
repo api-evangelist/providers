@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 69
+- acting_count: 71
   human_in_the_loop: 0
-  name: Alloy Com Agentic Access
-  operation_count: 115
+  name: Alloy Agentic Access
+  operation_count: 120
   slug: alloy-com-agentic-access
-  summary_line: 115 operations · 69 acting
+  summary_line: 120 operations · 71 acting
 api_count: 2
 apis:
 - baseURL: https://api.alloy.co/v1
@@ -346,20 +350,45 @@ common:
   title: ''
   type: X
   url: https://x.com/usealloy
+- group: commercial
+  href: https://artifacts.apis.io/alloy-com/terms/alloy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alloy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alloy-com/privacy/alloy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alloy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alloy-com/eligibility/alloy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alloy-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alloy-com/ai-preferences/alloy-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alloy-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alloy-com/data-license/alloy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alloy-com-data-license.yml
 created: '2026-05-25'
 description: Alloy is a New York-based identity decisioning platform that helps banks, credit unions, and fintechs onboard, monitor, and protect customers across KYC, KYB, AML, fraud, credit, and ongoing-monitoring use cases. The Alloy API exposes the platform's evaluations, journey applications, entities, events, documents, cases, investigations, lists, and webhooks for programmatic identity decisioning and ongoing risk monitoring.
 examples:
 - key_count: 8
-  name: Alloy Com Evaluation Response
+  name: Alloy Evaluation Response
   slug: alloy-com-evaluation-response
 - key_count: 2
-  name: Alloy Com Event Request
+  name: Alloy Event Request
   slug: alloy-com-event-request
 - key_count: 7
-  name: Alloy Com Journey Application Request
+  name: Alloy Journey Application Request
   slug: alloy-com-journey-application-request
 - key_count: 7
-  name: Alloy Com Person Evaluation Request
+  name: Alloy Person Evaluation Request
   slug: alloy-com-person-evaluation-request
 features:
 - description: Verify person and business identities against 270+ data sources across 195 markets.
@@ -385,7 +414,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Alloy Com Finops
+  name: Alloy Finops
   primary_unit: ''
   service_category: ''
   slug: alloy-com-finops
@@ -435,24 +464,24 @@ modified: '2026-08-08'
 name: Alloy
 nav: Providers
 network: true
-overview: 'Alloy publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bank Accounts API, Batches API, Cases API, and 16 more. Tagged areas include Identity Decisioning, Identity Verification, KYC, KYB, and AML.
+overview: 'Alloy publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Bank Accounts API, Batches API, Cases API, and 16 more. Tagged areas include Identity Decisioning, Identity Verification, KYC, KYB, and AML.
 
 
   The Alloy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alloy''s developer surface includes getting-started guide, authentication, developer portal, documentation, API reference, signup flow, pricing, and 25 more developer resources.'
+  Alloy''s developer surface includes getting-started guide, authentication, developer portal, documentation, API reference, signup flow, pricing, and 30 more developer resources.'
 plans:
-- name: Alloy Com Plans Pricing
+- name: Alloy Plans Pricing
   plan_count: 1
   slug: alloy-com-plans-pricing
 - name: Alloy Plans Pricing
   plan_count: 2
   slug: alloy-plans-pricing
-random_paper: 21
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Alloy Com Rate Limits
+  name: Alloy Rate Limits
   slug: alloy-com-rate-limits
 - limit_count: 3
   name: Alloy Rate Limits
@@ -470,15 +499,32 @@ rules:
     warn: 4
   slug: alloy-com-jsonschema-spectral-rules
 scopes:
-- name: Alloy Com Scopes
+- name: Alloy Scopes
   scope_count: 0
   slug: alloy-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 50.4
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.91
+      facet: regulatory
+      mean: 20.4
+      score: 33.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.91
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
@@ -486,12 +532,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 46.8
     contract_governance: 9.8
-    contract_quality: 49.9
+    contract_quality: 49.8
     developer_ergonomics: 73.8
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -499,7 +545,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 50.4
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     contracts:
@@ -513,8 +559,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -522,11 +568,11 @@ score:
 screenshot: https://apis.io/screenshots/alloy-com/alloy-com-2026-06-20T171540.png
 security:
 - kind: authentication
-  name: Alloy Com Authentication
+  name: Alloy Authentication
   slug: alloy-com-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Alloy Com Domain Security
+  name: Alloy Domain Security
   slug: alloy-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: alloy-com

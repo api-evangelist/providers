@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 34.2
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.xing.com
@@ -169,6 +173,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.xing.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/xing/terms/xing-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xing-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xing/privacy/xing-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xing-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/xing/compliance/xing-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/xing-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/xing/eligibility/xing-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/xing-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/xing/ai-preferences/xing-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/xing-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/xing/data-license/xing-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xing-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: Developer portal pages render HTML without machine‑readable API specifications.
@@ -212,8 +246,8 @@ overview: 'XING is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The XING catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  XING''s developer surface includes support, signup flow, documentation, API reference, engineering blog, and 22 more developer resources.'
-random_paper: 6
+  XING''s developer surface includes support, signup flow, documentation, API reference, engineering blog, and 28 more developer resources.'
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -228,23 +262,34 @@ rules:
     warn: 1
   slug: xing-rules
 score:
-  band: thin
-  composite: 27.5
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 37.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.96
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 25.1
-    developer_ergonomics: 16.7
-    discoverability: 74.1
-    operational_transparency: 5.3
+    contract_quality: 27.6
+    developer_ergonomics: 33.3
+    discoverability: 85.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -252,7 +297,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 36.8
+  previous_composite: 41.0
   provenance:
     conformance: derived
     contracts:
@@ -266,25 +311,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/xing/xing-2026-11-03T150301.png
 security:
 - kind: domain-security
-  name: Xing Domain Security
+  name: XING Domain Security
   slug: xing-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Xing Vulnerability Disclosure
+  name: XING Vulnerability Disclosure
   slug: xing-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Xing Trust Center
+  name: XING Trust Center
   slug: xing-trust-center
   summary_line: PCI DSS, GDPR
 slug: xing

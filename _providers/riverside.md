@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -55,21 +59,65 @@ apis:
   baseurl_source: declared
   description: Export file management and downloads
   name: Riverside Exports API
+  phrasing_intents:
+  - id: listAllExports
+    intent: List all exports in the workspace
+    question: Which exports have been created in my workspace?
+  - id: getExport
+    intent: Get an export
+    question: How do I check the status of one export?
+  - id: deleteExport
+    intent: Delete an export
+    question: Can I permanently delete an export?
+  - id: downloadExportFile
+    intent: Download an exported file
+    question: How do I download the file from an export?
+  phrasing_ops: 4
   slug: riverside-exports-api
 - baseURL: https://platform.riverside.fm
   baseurl_source: declared
   description: Production workspace organization
   name: Riverside Productions API
+  phrasing_intents:
+  - id: listWorkspace
+    intent: List productions in my workspace
+    question: Which recordings and projects are in my workspace?
+  phrasing_ops: 1
   slug: riverside-productions-api
 - baseURL: https://platform.riverside.fm
   baseurl_source: declared
   description: Recording management and retrieval
   name: Riverside Recordings API
+  phrasing_intents:
+  - id: listAllRecordings
+    intent: List all recordings in a workspace
+    question: Which recordings exist across my whole workspace?
+  - id: getRecording
+    intent: Get a single recording and its tracks
+    question: How do I see the tracks and metadata of one recording?
+  - id: deleteRecording
+    intent: Permanently delete a recording
+    question: How do I permanently remove a recording and its files?
+  - id: downloadFile
+    intent: Download a specific recording track file
+    question: How do I download one track file from a recording?
+  - id: downloadTranscriptionFile
+    intent: Download a recording's transcription
+    question: How do I download the transcription for a recording?
+  phrasing_ops: 5
   slug: riverside-recordings-api
 - baseURL: https://platform.riverside.fm
   baseurl_source: declared
   description: Webinar registration management
   name: Riverside Webinars API
+  phrasing_intents:
+  - id: createWebinarRegistrant
+    intent: Register a participant for a webinar
+    question: How do I sign a participant up for a webinar?
+  - id: getRegistrants
+    intent: List registrants of a webinar
+    question: Who has registered for a webinar?
+  phrasing_ops: 2
   slug: riverside-webinars-api
 artifact_total: 26
 collections:
@@ -196,6 +244,11 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.riverside.fm/llms.txt
+- group: other
+  href: https://artifacts.apis.io/riverside/privacy/riverside-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riverside-privacy-policy.yml
 created: '2026-03-16'
 description: Riverside is a professional podcast and video recording platform that enables remote studio-quality recording, AI-powered editing, and publishing. The Riverside Business API provides programmatic access to recordings, productions, studios, projects, exports, transcriptions, and webinar management for enterprise podcast production workflows. API access is available on Business plan only.
 examples:
@@ -229,13 +282,13 @@ modified: '2026-05-19'
 name: Riverside
 nav: Providers
 network: true
-overview: 'Riverside publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Exports API, Productions API, Recordings API, and 1 more. Tagged areas include Podcasts, Video Recording, Media, Content Creation, and Audio.
+overview: 'Riverside publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Exports API, Productions API, Recordings API, and 1 more. Tagged areas include Podcasts, Video Recording, Media, Content Creation, and Audio.
 
 
   The Riverside catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Riverside''s developer surface includes authentication, documentation, support, pricing, engineering blog, signup flow, and 16 more developer resources.'
+  Riverside''s developer surface includes authentication, documentation, support, pricing, engineering blog, signup flow, and 17 more developer resources.'
 plans:
 - name: Riverside Plans Pricing
   plan_count: 5
@@ -243,7 +296,7 @@ plans:
 - name: Riverside Price Estimates
   plan_count: 0
   slug: riverside-price-estimates
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Riverside Rate Limits
@@ -275,8 +328,25 @@ rules:
 score:
   band: developing
   composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.78
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 77.4
     catalog_earned_first_party: 12.0
     catalog_gap: 37.6
@@ -284,12 +354,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 63.8
     contract_governance: 27.3
-    contract_quality: 59.8
+    contract_quality: 65.2
     developer_ergonomics: 41.7
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 48.8
   provenance:
     agentic_access: derived
@@ -303,9 +373,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-ready
-  dimensions:
-    agent_card: false
-    agent_skills: unknown
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 29.1
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Answeringservicequotes Com Agentic Access
+  name: Answering Service Quotes Agentic Access
   operation_count: 12
   slug: answeringservicequotes-com-agentic-access
   summary_line: 12 operations · 10 acting
@@ -62,6 +34,7 @@ apis:
   slug: answeringservicequotes-com-enquiry-api
 - baseURL: https://answeringservicequotes.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Answering Service Quotes — 1 operation(s) for mcp.
   name: Answering Service Quotes MCP API
   slug: answeringservicequotes-com-mcp-api
@@ -172,6 +145,21 @@ common:
   title: ''
   type: Support
   url: https://answeringservicequotes.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/answeringservicequotes-com/terms/answeringservicequotes-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/answeringservicequotes-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/answeringservicequotes-com/privacy/answeringservicequotes-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/answeringservicequotes-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/answeringservicequotes-com/data-license/answeringservicequotes-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/answeringservicequotes-com-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: OpenAPI spec at https://answeringservicequotes.com/openapi.json describes a different service, so no owned machine-readable contract is available.
@@ -188,18 +176,18 @@ mcp_servers:
 - description: Remote MCP server at answeringservicequotes.com requiring an API key.
   name: Answering Service Quotes MCP Server
   slug: answeringservicequotes-com-mcp-yml
-modified: '2026-11-01'
+modified: '2026-11-09'
 name: Answering Service Quotes
 nav: Providers
 network: true
-overview: 'Answering Service Quotes publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dataset API, Enquiry API, MCP API, and 1 more. Tagged areas include Pricing, Answering Service, US, Comparison, and Data.
+overview: 'Answering Service Quotes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Dataset API, Enquiry API, MCP API, and 1 more. Tagged areas include Pricing, Answering Service, US, Comparison, and Data.
 
 
   The Answering Service Quotes catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Answering Service Quotes'' developer surface includes authentication, support, and 20 more developer resources.'
-random_paper: 4
+  Answering Service Quotes'' developer surface includes authentication, support, and 23 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -214,68 +202,21 @@ rules:
     warn: 1
   slug: answeringservicequotes-com-rules
 scopes:
-- name: Answeringservicequotes Com Scopes
+- name: Answering Service Quotes Scopes
   scope_count: 0
   slug: answeringservicequotes-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
-score:
-  band: thin
-  composite: 30.6
-  coverage:
-    artifact_dirs: 19
-    catalog_earned: 37.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 77.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 48.8
-    developer_ergonomics: 20.7
-    discoverability: 56.7
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - north-america
-  previous_composite: 34.5
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 3
-    mcp: first-party
-    skills: unknown
-  regulatory:
-    applies: true
-    matched_via: fallback
-    regime: Horizontal (data, software, accessibility, platform)
-    regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Answeringservicequotes Com Authentication
+  name: Answering Service Quotes Authentication
   slug: answeringservicequotes-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Answeringservicequotes Com Domain Security
+  name: Answering Service Quotes Domain Security
   slug: answeringservicequotes-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: Answeringservicequotes Com Vulnerability Disclosure
+  name: Answering Service Quotes Vulnerability Disclosure
   slug: answeringservicequotes-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.9
-  scored_at: '2026-11-06'
+  score: 53.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 68
   human_in_the_loop: 0
@@ -57,66 +61,281 @@ apis:
   baseurl_source: declared
   description: Operations related to Accounts
   name: Dwolla Accounts API
+  phrasing_intents:
+  - id: getAccount
+    intent: View my main account details
+    question: Where can I see the name and ID of my main Dwolla account?
+  - id: createFundingSource
+    intent: Add a bank account to my main account
+    question: Can I connect a checking or savings account to my own main Dwolla account?
+  - id: listFundingSources
+    intent: List my main account's funding sources
+    question: Which bank accounts are linked to my main account?
+  - id: listAndSearchTransfers
+    intent: Search my main account's transfers
+    question: How do I find transfers on my main account between two dates?
+  - id: listMassPayments
+    intent: List my main account's mass payments
+    question: Which mass payments has my main account sent, newest first?
+  phrasing_ops: 5
   slug: dwolla-accounts-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Beneficial Owners
   name: Dwolla beneficial owners API
+  phrasing_intents:
+  - id: listBeneficialOwnersForCustomer
+    intent: List a business customer's beneficial owners
+    question: Who are the beneficial owners on file for a business customer?
+  - id: createBeneficialOwnerForCustomer
+    intent: Add a beneficial owner to a business customer
+    question: How do I add someone who owns 25% or more of a business customer?
+  - id: retrieveBeneficialOwner
+    intent: Get a beneficial owner's details
+    question: What address and verification status does a beneficial owner have?
+  - id: updateBeneficialOwner
+    intent: Fix an incomplete beneficial owner's info
+    question: Can I correct a beneficial owner's info when their verification is incomplete?
+  - id: deleteBeneficialOwner
+    intent: Remove a beneficial owner
+    question: Can I permanently remove a beneficial owner from a business?
+  - id: getBeneficialOwnershipStatusForCustomer
+    intent: Check beneficial ownership certification status
+    question: Has a business customer's beneficial ownership been certified yet?
+  - id: certifyBeneficialOwnershipForCustomer
+    intent: Certify a business's beneficial ownership
+    question: How do I confirm all beneficial owner info is correct for a business?
+  phrasing_ops: 7
   slug: dwolla-beneficial-owners-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Client Tokens
   name: Dwolla client tokens API
+  phrasing_intents:
+  - id: createClientToken
+    intent: Create a token for Drop-in components
+    question: How do I get a client token for a Dwolla Drop-in component?
+  phrasing_ops: 1
   slug: dwolla-client-tokens-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Customers
   name: Dwolla Customers API
+  phrasing_intents:
+  - id: listAndSearchCustomers
+    intent: Find customers by name, email or status
+    question: Can I search my customers by name or business name?
+  - id: createCustomer
+    intent: Create a new customer
+    question: How do I onboard a new personal or business verified customer?
+  - id: getCustomer
+    intent: Get a customer's details
+    question: What identifying info is stored for one customer?
+  - id: update
+    intent: Update, upgrade or suspend a customer
+    question: Can I upgrade an unverified customer to verified?
+  - id: listBusinessClassifications
+    intent: List business classifications
+    question: Which industry classifications are available for business customers?
+  - id: retrieveBusinessClassification
+    intent: Get one business classification
+    question: What industries fall under a specific business classification?
+  phrasing_ops: 6
   slug: dwolla-customers-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Documents
   name: Dwolla Documents API
+  phrasing_intents:
+  - id: listCustomerDocuments
+    intent: List a customer's verification documents
+    question: Which ID documents has a customer submitted?
+  - id: createCustomerDocument
+    intent: Upload an ID document for a customer
+    question: How do I upload a passport or license for a customer who needs documents?
+  - id: listBeneficialOwnerDocuments
+    intent: List a beneficial owner's documents
+    question: What documents have been submitted for a beneficial owner?
+  - id: createBeneficialOwnerDocument
+    intent: Upload an ID document for a beneficial owner
+    question: How can I send an ID document for a beneficial owner needing documents?
+  - id: retrieveDocument
+    intent: Check one document's status
+    question: Was a specific uploaded document accepted or rejected?
+  phrasing_ops: 5
   slug: dwolla-documents-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Events
   name: Dwolla Events API
+  phrasing_intents:
+  - id: listEvents
+    intent: List recent account events
+    question: What state changes have happened across my Dwolla application lately?
+  - id: getEvent
+    intent: Get one event's details
+    question: What resource did a specific event change?
+  phrasing_ops: 2
   slug: dwolla-events-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Exchange Sessions
   name: Dwolla exchange sessions API
+  phrasing_intents:
+  - id: createCustomerExchangeSession
+    intent: Start a bank linking session for a customer
+    question: How do I let a customer link their bank instantly through Plaid or MX?
+  - id: retrieveCustomerExchangeSession
+    intent: Get an exchange session's details
+    question: Where do I find the partner link for an exchange session I created?
+  - id: createReAuthExchangeSession
+    intent: Re-authenticate an expired bank connection
+    question: How can a user refresh a bank connection whose authorization expired?
+  - id: listAvailableExchangeConnections
+    intent: List a customer's available MX connections
+    question: Which MX-authorized bank accounts can a customer connect?
+  phrasing_ops: 4
   slug: dwolla-exchange-sessions-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Exchanges
   name: Dwolla Exchanges API
+  phrasing_intents:
+  - id: listExchangePartners
+    intent: List supported open banking partners
+    question: Which open banking partners does Dwolla support?
+  - id: getExchangePartner
+    intent: Get one exchange partner
+    question: What details are available for a single open banking partner?
+  - id: listAccountExchanges
+    intent: List my account's exchanges
+    question: What bank connections exist on my own Dwolla account?
+  - id: createAccountExchange
+    intent: Create an exchange for my account
+    question: Can I connect my own account's bank via Finicity?
+  - id: getExchange
+    intent: Get one exchange connection
+    question: What partner and bank account does a given exchange link?
+  - id: listCustomerExchanges
+    intent: List a customer's exchanges
+    question: Which bank connections does a customer have?
+  - id: createCustomerExchange
+    intent: Create an exchange for a customer
+    question: How do I connect a customer's bank through Plaid, MX, Flinks or Finicity?
+  phrasing_ops: 7
   slug: dwolla-exchanges-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Funding Sources
   name: Dwolla funding sources API
+  phrasing_intents:
+  - id: listCustomerFundingSources
+    intent: List a customer's funding sources
+    question: Which bank accounts, cards or balance does a customer have?
+  - id: createCustomerFundingSource
+    intent: Add a bank or debit card for a customer
+    question: How do I add a bank account or debit card to a customer?
+  - id: getFundingSource
+    intent: Get a funding source's details
+    question: What type and status does a funding source have?
+  - id: updateOrRemoveFundingSource
+    intent: Rename or remove a funding source
+    question: Can I rename a bank funding source?
+  - id: getMicroDeposits
+    intent: Check micro-deposit status
+    question: Have the micro-deposits for a bank account arrived yet?
+  - id: initiateOrVerifyMicroDeposits
+    intent: Send or verify micro-deposits
+    question: How do I verify a bank account with two small deposits?
+  - id: getFundingSourceBalance
+    intent: Check a funding source balance
+    question: What's the available balance on a funding source?
+  - id: getVanRouting
+    intent: Get VAN account and routing numbers
+    question: Where do I find account and routing numbers for a virtual account?
+  phrasing_ops: 9
   slug: dwolla-funding-sources-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Knowledge-Based Authentication
   name: Dwolla Kba API
+  phrasing_intents:
+  - id: initiateKbaForCustomer
+    intent: Start a KBA session for a customer
+    question: How do I start knowledge-based authentication for a personal verified customer?
+  - id: getKbaQuestions
+    intent: Get the KBA questions
+    question: Which questions should a customer answer in a KBA session?
+  - id: verifyKbaQuestions
+    intent: Submit KBA answers
+    question: How many answers must be submitted to pass KBA?
+  phrasing_ops: 3
   slug: dwolla-kba-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Labels
   name: Dwolla Labels API
+  phrasing_intents:
+  - id: getLabel
+    intent: Get a label's details
+    question: What amount is tracked on one label?
+  - id: removeLabel
+    intent: Delete a label
+    question: Can I delete a label I no longer need?
+  - id: listCustomerLabels
+    intent: List a customer's labels
+    question: Which labels does a verified customer have?
+  - id: createCustomerLabel
+    intent: Create a label for a customer
+    question: How do I earmark funds for a verified customer with a label?
+  - id: listLabelLedgerEntries
+    intent: List a label's ledger entries
+    question: What adjustments have been made to a label?
+  - id: createLabelLedgerEntry
+    intent: Adjust a label's amount
+    question: Can I add or subtract funds on a label?
+  - id: getLabelLedgerEntry
+    intent: Get one label ledger entry
+    question: What amount and date does a single ledger entry show?
+  - id: createLabelReallocation
+    intent: Move funds between two labels
+    question: Can I shift money from one label to another?
+  phrasing_ops: 9
   slug: dwolla-labels-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Mass Payments
   name: Dwolla mass payments API
+  phrasing_intents:
+  - id: initiateMassPayment
+    intent: Send a mass payment
+    question: How do I pay up to 5,000 people in one batch?
+  - id: getMassPayment
+    intent: Check a mass payment's status
+    question: Is my mass payment still pending or complete?
+  - id: updateMassPayment
+    intent: Process or cancel a deferred mass payment
+    question: Can I trigger processing of a deferred mass payment?
+  - id: listMassPaymentItems
+    intent: List items in a mass payment
+    question: Which items in a mass payment failed?
+  - id: getMassPaymentItem
+    intent: Get one mass payment item
+    question: What happened to one recipient's payment in a batch?
+  - id: listCustomerMassPayments
+    intent: List a customer's mass payments
+    question: Which mass payments has a verified customer sent?
+  phrasing_ops: 6
   slug: dwolla-mass-payments-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Root API operations
   name: Dwolla Root API
+  phrasing_intents:
+  - id: getRoot
+    intent: Discover available API resources
+    question: What resources can my access token reach in the Dwolla API?
+  phrasing_ops: 1
   slug: dwolla-root-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
@@ -127,21 +346,77 @@ apis:
   baseurl_source: declared
   description: Operations related to Application Access Tokens
   name: Dwolla Tokens API
+  phrasing_intents:
+  - id: createApplicationAccessToken
+    intent: Get an application access token
+    question: How do I get an OAuth token for server-to-server calls?
+  phrasing_ops: 1
   slug: dwolla-tokens-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Transfers
   name: Dwolla Transfers API
+  phrasing_intents:
+  - id: initiateTransfer
+    intent: Send a transfer
+    question: How do I move money between two funding sources?
+  - id: getTransfer
+    intent: Get a transfer's details
+    question: What's the status of a specific transfer?
+  - id: cancelTransfer
+    intent: Cancel a pending transfer
+    question: Can I stop a transfer before it processes?
+  - id: listCustomerTransfers
+    intent: Search a customer's transfers
+    question: Which transfers did a customer make last month?
+  - id: listTransferFees
+    intent: List fees on a transfer
+    question: What fees were charged on a transfer?
+  - id: getTransferFailureReason
+    intent: Find out why a transfer failed
+    question: Why did a bank transfer fail?
+  phrasing_ops: 6
   slug: dwolla-transfers-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Webhook Subscriptions
   name: Dwolla webhook subscriptions API
+  phrasing_intents:
+  - id: listWebhookSubscriptions
+    intent: List webhook subscriptions
+    question: Which webhook endpoints is my application subscribed with?
+  - id: createWebhookSubscription
+    intent: Subscribe a URL to webhooks
+    question: How do I start receiving Dwolla webhooks at my endpoint?
+  - id: getWebhookSubscription
+    intent: Get a webhook subscription
+    question: What URL and status does a webhook subscription have?
+  - id: updateWebhookSubscription
+    intent: Pause or resume a webhook subscription
+    question: Can I temporarily pause webhook deliveries?
+  - id: delete
+    intent: Delete a webhook subscription
+    question: Can I permanently stop all webhooks to an endpoint?
+  - id: listWebhooks
+    intent: List webhooks fired for a subscription
+    question: Which webhooks were sent to a subscription last week?
+  phrasing_ops: 6
   slug: dwolla-webhook-subscriptions-api
 - baseURL: https://api.dwolla.com
   baseurl_source: declared
   description: Operations related to Webhooks
   name: Dwolla Webhooks API
+  phrasing_intents:
+  - id: getWebhook
+    intent: Get a webhook's delivery details
+    question: What response did my endpoint return for a webhook?
+  - id: listWebhookRetries
+    intent: List retries for a webhook
+    question: How many times has a webhook been retried?
+  - id: retryWebhook
+    intent: Redeliver a webhook
+    question: Can I resend a webhook my endpoint missed?
+  phrasing_ops: 3
   slug: dwolla-webhooks-api
 artifact_total: 125
 asyncapis:
@@ -533,6 +808,31 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/dwolla/terms/dwolla-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dwolla-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dwolla/privacy/dwolla-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dwolla-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dwolla/compliance/dwolla-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dwolla-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dwolla/eligibility/dwolla-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dwolla-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dwolla/data-license/dwolla-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dwolla-data-license.yml
 created: '2026-07-17'
 description: Dwolla is a Des Moines-based fintech providing an account-to-account (A2A) payments platform that lets businesses programmatically move money across the U.S. banking system. Its v2 REST API — a JSON-HAL hypermedia API secured with OAuth 2.0 client-credentials — supports ACH (standard and Same-Day), instant/real-time payments over the RTP Network and FedNow Service, bank funding sources with micro-deposit and Open Banking (Plaid/MX) verification, verified Customers (personal and business with beneficial-owner/KYC flows), mass payments, labels and ledgers, virtual account numbers, and webhook event notifications. Dwolla ships official SDKs for Node, Python, Ruby, PHP, C#, and Kotlin, low-code Drop-in Components, and a read-only MCP server for AI agents.
 finops:
@@ -718,13 +1018,13 @@ modified: '2026-10-06'
 name: Dwolla
 nav: Providers
 network: true
-overview: 'Dwolla publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, beneficial owners API, client tokens API, and 15 more. Tagged areas include Payments, ACH, Bank Transfers, Fintech, and Account-to-Account Payments.
+overview: 'Dwolla publishes 19 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, beneficial owners API, client tokens API, and 15 more. Tagged areas include Payments, ACH, Bank Transfers, Fintech, and Account-to-Account Payments.
 
 
   The Dwolla catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Dwolla''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 52 more developer resources.'
+  Dwolla''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 57 more developer resources.'
 plans:
 - name: Dwolla Plans Pricing
   plan_count: 1
@@ -754,22 +1054,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 74.8
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.49
+      facet: regulatory
+      mean: 20.4
+      score: 37.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.04
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 47
     catalog_earned: 83.8
     catalog_earned_first_party: 16.0
     catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 74.5
     contract_governance: 41.7
-    contract_quality: 76.8
+    contract_quality: 79.6
     developer_ergonomics: 74.4
     discoverability: 76.7
-    operational_transparency: 76.3
+    operational_transparency: 76.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -777,7 +1094,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 72.9
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -794,8 +1111,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 37.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

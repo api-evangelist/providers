@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
@@ -269,6 +273,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mason/terms/mason-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mason-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mason/privacy/mason-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mason-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mason/eligibility/mason-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mason-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mason/ai-preferences/mason-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mason-ai-preferences.yml
 created: '2026-07-17'
 description: Mason (getmason.io), the company behind the ModeMagic Shopify app, is an AI-powered "agentic shopping engine" for ecommerce brands. Built by Kubric, the platform pairs merchandising, promotion, conversion and gamification AI agents with a developer platform for programmatic creative generation and commerce automation. Its public developer hub at getmason.dev documents a REST API (OAuth2 bearer, base host https://api.getmason.io) spanning app provisioning, template-driven image/creative generation (Genie), long-running creative tasks, asset search, webhook subscriptions, and a promotion/discount engine (Scrooge) for tiered, bulk and Buy-X-Get-Y discounts, plus a custom-checkout integration contract. Surfaced as a portfolio company of Accel, GGV Capital, Point Nine and Y Combinator; this profile was enriched by the API Evangelist pipeline from Mason's published OpenAPI, llms.txt and developer documentation.
 finops:
@@ -285,13 +309,13 @@ modified: '2026-07-20'
 name: Mason
 nav: Providers
 network: true
-overview: 'Mason publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Create Image API, Images API, and 5 more. Tagged areas include Company, E-Commerce, Commerce, Artificial Intelligence, and Agents.
+overview: 'Mason publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Apps API, Create Image API, Images API, and 5 more. Tagged areas include Company, E-Commerce, Commerce, Artificial Intelligence, and Agents.
 
 
   The Mason catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mason''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, engineering blog, pricing, and 25 more developer resources.'
+  Mason''s developer surface includes authentication, documentation, API reference, getting-started guide, changelog, engineering blog, pricing, and 29 more developer resources.'
 plans:
 - name: Mason Plans Pricing
   plan_count: 3
@@ -299,7 +323,7 @@ plans:
 - name: Mason Price Estimates
   plan_count: 0
   slug: mason-price-estimates
-random_paper: 14
+random_paper: 22
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -320,23 +344,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.3
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.23
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.9
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 53.8
+    contract_quality: 55.6
     developer_ergonomics: 54.2
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 52.4
+    operational_transparency: 35.7
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -353,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Cinevva platform, documented at the developer guides.
@@ -124,6 +128,31 @@ common:
   title: ''
   type: Blog
   url: https://app.cinevva.com/blog/
+- group: commercial
+  href: https://artifacts.apis.io/cinevva-com/terms/cinevva-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cinevva-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cinevva-com/privacy/cinevva-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cinevva-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cinevva-com/eligibility/cinevva-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cinevva-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cinevva-com/ai-preferences/cinevva-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cinevva-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cinevva-com/data-license/cinevva-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cinevva-com-data-license.yml
 coverage:
   checked: '2026-11-04'
   detail: Documentation pages exist but no OpenAPI, GraphQL schema, or other machine‑readable contract could be retrieved.
@@ -143,29 +172,48 @@ network: true
 overview: 'Cinevva is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Gaming, Artificial Intelligence, Browser, Platform, and Creative.
 
 
-  Cinevva''s developer surface includes authentication, pricing, changelog, documentation, getting-started guide, engineering blog, and 11 more developer resources.'
+  Cinevva''s developer surface includes authentication, pricing, changelog, documentation, getting-started guide, engineering blog, and 16 more developer resources.'
 plans:
-- name: Cinevva Com Plans Pricing
+- name: Cinevva Plans Pricing
   plan_count: 3
   slug: cinevva-com-plans-pricing
-random_paper: 8
+random_paper: 20
 score:
-  band: emerging
-  composite: 21.9
+  band: thin
+  composite: 30.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 30.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.35
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 16
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 28.6
-    discoverability: 58.0
-    operational_transparency: 7.9
+    developer_ergonomics: 45.2
+    discoverability: 66.1
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.3
   provenance:
     mcp: unknown
   regulatory:
@@ -173,20 +221,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Cinevva Com Authentication
+  name: Cinevva Authentication
   slug: cinevva-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Cinevva Com Domain Security
+  name: Cinevva Domain Security
   slug: cinevva-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: cinevva-com

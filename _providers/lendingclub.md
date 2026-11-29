@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'No public contract or reference is published for this API. api.lendingclub.com is live and gated - /api/investor/v1/accounts/1/summary answers HTTP 401 and /api/investor/v1/loans/listing answers HTTP '
@@ -126,6 +130,26 @@ common:
   title: ''
   type: Website
   url: https://www.happen.com
+- group: commercial
+  href: https://artifacts.apis.io/lendingclub/terms/lendingclub-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lendingclub-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lendingclub/privacy/lendingclub-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lendingclub-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lendingclub/eligibility/lendingclub-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lendingclub-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lendingclub/ai-preferences/lendingclub-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lendingclub-ai-preferences.yml
 coverage:
   checked: '2026-09-06'
   detail: The LCX Primary and Secondary Market REST API technical documentation, live as recently as 2026-06-08, now returns HTTP 404 on both lendingclub.com and happen.com after the Happen Bank rebrand, leaving the "API-driven purchasing" that Marketplace Connect still advertises reachable only through the institutions-and-banks contact-sales form.
@@ -147,7 +171,7 @@ description: 'LendingClub is a US consumer-finance company and national bank, fo
 finops:
 - has_sources: true
   method: generated
-  name: Lendingclub Finops
+  name: LendingClub Finops
   primary_unit: ''
   service_category: Financial Services / API
   slug: lendingclub-finops
@@ -161,44 +185,56 @@ network: true
 overview: 'LendingClub is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Fintech, Personal Loans, Banking, Financial Services, and Marketplace Lending.
 
 
-  LendingClub''s developer surface includes support, engineering blog, and 16 more developer resources.'
+  LendingClub''s developer surface includes support, engineering blog, and 20 more developer resources.'
 plans:
-- name: Lendingclub Plans Pricing
+- name: LendingClub Plans Pricing
   plan_count: 0
   slug: lendingclub-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
-  name: Lendingclub Rate Limits
+  name: LendingClub Rate Limits
   slug: lendingclub-rate-limits
 score:
   band: emerging
-  composite: 12.0
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 16.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.87
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 5.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -206,7 +242,7 @@ score:
 screenshot: https://apis.io/screenshots/lendingclub/lendingclub-2026-06-20T184419.png
 security:
 - kind: domain-security
-  name: Lendingclub Domain Security
+  name: LendingClub Domain Security
   slug: lendingclub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: lendingclub

@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,21 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.schoolstatus.com/schoolstatus-help-center
+- group: commercial
+  href: https://artifacts.apis.io/smore/terms/smore-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/smore-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/smore/privacy/smore-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/smore-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/smore/eligibility/smore-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/smore-eligibility.yml
 created: '2026-07-17'
 description: Smore is a newsletter and flyer builder purpose-built for educators, schools, and districts, letting teachers and administrators create accessible, mobile-friendly digital newsletters from customizable templates to keep families and staff informed. The product emphasizes WCAG AA accessibility, translation for multilingual families, and engagement analytics on opens and clicks. Smore is now part of SchoolStatus, the family-engagement platform. It was surfaced as a Techstars portfolio company and added to the API Evangelist network. As of this enrichment pass Smore publishes no public developer program, API, developer portal, or OpenAPI surface — this profile captures its identity, public web properties, and probed domain security posture only.
 image: https://www.smore.com/wp-content/uploads/Meta-image_Home-Page.png
@@ -92,13 +111,24 @@ network: true
 overview: 'Smore is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, Newsletters, and Communications.
 
 
-  Smore''s developer surface includes pricing, signup flow, engineering blog, support, and 6 more developer resources.'
-random_paper: 22
+  Smore''s developer surface includes pricing, signup flow, engineering blog, support, and 9 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 14.5
+  composite: 14.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 18.4
+      score: 7.8
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.01
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +136,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 14.5
+  previous_composite: 14.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

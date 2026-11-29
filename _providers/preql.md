@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.preql.ai/privacy-notice
+- group: commercial
+  href: https://artifacts.apis.io/preql/terms/preql-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/preql-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/preql/privacy/preql-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/preql-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/preql/eligibility/preql-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/preql-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/preql/ai-preferences/preql-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/preql-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/preql/data-license/preql-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/preql-data-license.yml
 created: '2026-07-17'
 description: Preql (preql.ai) is an enterprise data platform that automates data cleaning, reconciliation, and semantic modeling to deliver the trustworthy context layer that AI agents and business analytics depend on. Its agentic platform combines Agentic Semantic Modeling, Data Cleaning Agents, and AI-Powered Reporting to automatically resolve data mismatches, schema drift, and anomalies across ERP, CRM, HR, and expense systems without manual intervention, serving finance, operations, revenue, and executive decision-making at large enterprises. The company was surfaced as a portfolio company of Bessemer Venture Partners and Felicis, and added to the API Evangelist network. Preql does not currently publish a public developer API, developer portal, or API reference; this profile captures its public company identity, help center, and web properties.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/preql.png
@@ -93,13 +122,24 @@ network: true
 overview: 'Preql is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developers, Data, Artificial Intelligence, and Analytics.
 
 
-  Preql''s developer surface includes engineering blog, signup flow, and 8 more developer resources.'
-random_paper: 20
+  Preql''s developer surface includes engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 2
 score:
   band: emerging
-  composite: 11.8
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 13.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.86
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +147,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 11.8
+    operational_transparency: 9.5
+  previous_composite: 13.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

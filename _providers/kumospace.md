@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.1
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.kumospace.com
@@ -338,6 +342,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kumospace-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kumospace/terms/kumospace-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kumospace-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kumospace/privacy/kumospace-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kumospace-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kumospace/compliance/kumospace-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kumospace-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kumospace/eligibility/kumospace-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kumospace-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kumospace/ai-preferences/kumospace-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kumospace-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kumospace/data-license/kumospace-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kumospace-data-license.yml
 created: '2026-07-17'
 description: Kumospace is a virtual office platform for remote and distributed teams, providing a persistent spatial workspace where colleagues move between rooms and floors, with proximity-based spatial audio and video, team chat channels, scheduled and ad-hoc meetings, recordings, transcription and meeting summaries, and calendar integrations with Google Calendar and Microsoft Outlook. Spaces are visually customizable through rooms, zones, floors, walls, furniture and music tracks, and the platform integrates presence status with Zoom and Microsoft Teams. Kumospace operates a publicly reachable REST API at api.kumospace.com, documented with a Swagger UI and an OpenAPI 3.0 description covering spaces, rooms, zones, users, invitations, chat, calendar, recordings, transcription, analytics and payments. The company is headquartered in New York and is backed by Lightspeed Venture Partners.
 finops:
@@ -354,13 +388,13 @@ modified: '2026-07-19'
 name: Kumospace
 nav: Providers
 network: true
-overview: 'Kumospace publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Analytics API, Calendar API, and 20 more. Tagged areas include Company, Virtual Office, Remote Work, Collaboration, and Video Conferencing.
+overview: 'Kumospace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Account API, Analytics API, Calendar API, and 20 more. Tagged areas include Company, Virtual Office, Remote Work, Collaboration, and Video Conferencing.
 
 
   The Kumospace catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Kumospace''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
+  Kumospace''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 23 more developer resources.'
 plans:
 - name: Kumospace Plans Pricing
   plan_count: 3
@@ -368,7 +402,7 @@ plans:
 - name: Kumospace Price Estimates
   plan_count: 0
   slug: kumospace-price-estimates
-random_paper: 8
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 87
@@ -384,9 +418,26 @@ rules:
   slug: kumospace-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.34
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -396,10 +447,10 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 44.0
+    contract_quality: 48.9
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -407,7 +458,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 54.8
+  previous_composite: 55.3
   provenance:
     conformance: first-party
     contracts:
@@ -428,9 +479,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

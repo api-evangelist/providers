@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.9
-  scored_at: '2026-11-06'
+  score: 12.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -191,6 +195,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aira-technologies-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/aira-technologies/privacy/aira-technologies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aira-technologies-privacy-policy.yml
 created: '2026-09-14'
 description: Aira Technologies is an AI-defined networking company founded in 2019 and headquartered in Saratoga, California, building machine-learning and generative-AI software for mobile network operators. Its platform, Naavik, is marketed as an Adaptive Intelligence Framework for the Radio Access Network, combining an Intent Manager that turns natural language into network actions, AppGen for no-code telecom application generation, a reasoning agent for anomaly detection and root-cause analysis, a telecom-specific AI/ML hub and a knowledge graph. Earlier work includes RANGPT, a GenAI utility for RAN observability, analysis, control and automation demonstrated with Broadcom and Tech Mahindra, and an AI-based channel estimation and prediction xApp. The company is a member of the O-RAN Alliance, the AI-RAN Alliance and TM Forum, and raised a $14.5M Series B from AT&T Ventures, Intel Capital and In-Q-Tel. Aira sells to operators through a demo and sales motion and publishes no developer
   program, no API documentation, no SDKs and no public specification for Naavik or RANGPT. The only machine-readable interface reachable at aira-technology.com is the WordPress REST content API behind the corporate website, captured here for discovery purposes; it is anonymously readable and read-only.
@@ -203,33 +212,44 @@ network: true
 overview: 'Aira Technologies is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Telecommunications, Wireless, Artificial Intelligence, and Machine Learning.
 
 
-  Aira Technologies'' developer surface includes engineering blog, authentication, code examples, and 27 more developer resources.'
+  Aira Technologies'' developer surface includes engineering blog, authentication, code examples, and 28 more developer resources.'
 plans:
 - name: Aira Technologies Plans Pricing
   plan_count: 0
   slug: aira-technologies-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Aira Technologies Rate Limits
   slug: aira-technologies-rate-limits
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.6
+      facet: regulatory
+      mean: 20.4
+      score: 16.4
+      weight: 0.15
+    base: 16.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.64
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 6.5
-    developer_ergonomics: 20.8
-    discoverability: 58.9
+    contract_quality: 7.8
+    developer_ergonomics: 25.6
+    discoverability: 60.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -238,7 +258,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.4
+  previous_composite: 15.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -249,9 +269,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

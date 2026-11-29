@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/mirvie-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/mirvie/terms/mirvie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mirvie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mirvie/privacy/mirvie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mirvie-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mirvie/eligibility/mirvie-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mirvie-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mirvie/data-license/mirvie-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mirvie-data-license.yml
 created: '2026-07-17'
 description: Mirvie is a clinical-stage women's health company founded in 2018 and based in South San Francisco, California, pioneering the early prediction of pregnancy complications. Its proprietary RNA platform uses a simple maternal blood test and machine learning to read tens of thousands of molecular messages from mother, baby, and placenta, revealing the underlying biology of each pregnancy months before symptoms appear. Mirvie's first product, the Encompass preeclampsia test, pairs a novel blood test that predicts personalized preeclampsia risk with a preventive care plan and received FDA Breakthrough Device designation. The company is backed by General Catalyst, GV, Mayfield, Khosla Ventures, Foresite Capital, and Decheng Capital. Mirvie operates consumer and clinical web properties (mirvie.com and encompasstest.com) but publishes no public developer API; this profile captures its identity and domain-security posture for the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/mirvie.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Mirvie is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Women''s Health, Prenatal, and Pregnancy.
 
 
-  Mirvie''s developer surface includes engineering blog, support, and 4 more developer resources.'
-random_paper: 4
+  Mirvie''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 2
 score:
   band: minimal
-  composite: 9.8
+  composite: 10.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.87
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,7 +125,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
@@ -103,15 +138,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.8
+  previous_composite: 10.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

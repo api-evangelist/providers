@@ -12,8 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.0
-  scored_at: '2026-11-06'
+  score: 60.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 97
+- acting_count: 96
   human_in_the_loop: 3
   name: Schematic Agentic Access
   operation_count: 218
   slug: schematic-agentic-access
-  summary_line: 218 operations · 97 acting · 3 human-in-the-loop
+  summary_line: 218 operations · 96 acting · 3 human-in-the-loop
 api_count: 2
 apis:
 - baseURL: https://api.schematichq.com
@@ -360,7 +363,7 @@ modified: '2026-08-04'
 name: Schematic
 nav: Providers
 network: true
-overview: 'Schematic publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Billing API, Checkout API, and 17 more. Tagged areas include Billing, Entitlements, Feature Flags, Feature Management, and FinOps.
+overview: 'Schematic publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Billing API, Checkout API, and 17 more. Tagged areas include Billing, Entitlements, Feature Flags, Feature Management, and FinOps.
 
 
   The Schematic catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -405,23 +408,40 @@ rules:
   slug: schematic-rules
 score:
   band: developing
-  composite: 51.7
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 46.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.55
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 33.3
-    contract_quality: 66.3
+    contract_quality: 72.1
     developer_ergonomics: 42.9
     discoverability: 66.7
-    operational_transparency: 10.5
-  previous_composite: 50.9
+    operational_transparency: 11.9
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     contracts:
@@ -435,9 +455,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.3
-  scored_at: '2026-11-06'
+  score: 46.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Matchory Discovery API exposes the resolved-and-enriched supplier data layer — verified supplier profiles, MatchoryID identity resolution, portfolio consolidation, risk signals, and market intelli
@@ -176,6 +180,36 @@ common:
   title: ''
   type: Support
   url: https://matchory.com/en/contact-us
+- group: commercial
+  href: https://artifacts.apis.io/matchory/terms/matchory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/matchory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/matchory/privacy/matchory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/matchory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/matchory/compliance/matchory-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/matchory-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/matchory/eligibility/matchory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/matchory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/matchory/ai-preferences/matchory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/matchory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/matchory/data-license/matchory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/matchory-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: Matchory markets a REST API, a GraphQL endpoint, webhooks and a first-party MCP server on matchory.com/en/technology, but the developer reference and every machine-readable contract live inside the authenticated discovery.matchory.com tenant — MCP tools/list returns HTTP 401 invalid_token, no OpenAPI exists on any host, and the advertised GraphQL endpoint has no publicly reachable location (POST /graphql answers 405 from the SPA catch-all).
@@ -219,12 +253,12 @@ overview: 'Matchory is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Matchory catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Matchory''s developer surface includes documentation, signup flow, pricing, authentication, engineering blog, support, and 21 more developer resources.'
+  Matchory''s developer surface includes documentation, signup flow, pricing, authentication, engineering blog, support, and 27 more developer resources.'
 plans:
 - name: Matchory Plans Pricing
   plan_count: 3
   slug: matchory-plans-pricing
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Matchory Rate Limits
@@ -236,9 +270,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.9
+  composite: 48.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 46.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.77
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -246,12 +291,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 38.1
     discoverability: 75.0
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -260,7 +305,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 48.9
+  previous_composite: 48.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -273,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.5
-  scored_at: '2026-11-06'
+  score: 41.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 51
+- acting_count: 49
   human_in_the_loop: 0
   name: Currencycloud Agentic Access
   operation_count: 111
   slug: currencycloud-agentic-access
-  summary_line: 111 operations · 51 acting
+  summary_line: 111 operations · 49 acting
 api_count: 2
 apis:
 - baseURL: https://api.currencycloud.com/v2
@@ -558,6 +562,16 @@ common:
   title: ''
   type: Website
   url: https://www.currencycloud.com
+- group: operate
+  href: https://artifacts.apis.io/currencycloud/deprecation/currencycloud-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/currencycloud-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/currencycloud/compliance/currencycloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/currencycloud-compliance.yml
 created: '2026-07-17'
 description: 'Currencycloud is a cross-border payments and foreign-exchange platform, part of Visa, that provides a robust, predictable REST API for converting money between currencies, holding multi-currency balances, and making payments around the world. Its API v2 spans 18 domains — authentication, accounts and sub-accounts, balances, beneficiaries, contacts, conversions, funding, payers, payments, quotes, rates, reference data, reporting, transactions, transfers and withdrawal accounts — and lets businesses dynamically register sub-accounts to offer white-labelled money-transfer services to their own customers. Currencycloud is an FCA-authorised Electronic Money Institution (registration #900199) and a FinCEN-registered money transmitter, and publishes official SDKs for JavaScript, Python, Ruby, PHP, Java and .NET.'
 finops:
@@ -748,18 +762,18 @@ modified: '2026-07-18'
 name: Currencycloud
 nav: Providers
 network: true
-overview: 'Currencycloud publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Usage API, Accounts API, Authenticate API, and 24 more. Tagged areas include Company, Fintech, Payments, Foreign Exchange, and Cross-Border Payments.
+overview: 'Currencycloud publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Account Usage API, Accounts API, Authenticate API, and 24 more. Tagged areas include Company, Fintech, Payments, Foreign Exchange, and Cross-Border Payments.
 
 
   The Currencycloud catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Currencycloud''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, support, and 37 more developer resources.'
+  Currencycloud''s developer surface includes engineering blog, documentation, API reference, getting-started guide, authentication, signup flow, support, and 39 more developer resources.'
 plans:
 - name: Currencycloud Plans Pricing
   plan_count: 0
   slug: currencycloud-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 10
   name: Currencycloud Rate Limits
@@ -779,23 +793,40 @@ rules:
   slug: currencycloud-rules
 score:
   band: strong
-  composite: 62.9
+  composite: 63.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.48
+      facet: regulatory
+      mean: 20.4
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.57
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 22.0
-    contract_quality: 69.0
-    developer_ergonomics: 76.8
+    contract_quality: 70.5
+    developer_ergonomics: 78.0
     discoverability: 66.1
-    operational_transparency: 86.8
-  previous_composite: 63.8
+    operational_transparency: 95.2
+  previous_composite: 63.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -816,8 +847,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

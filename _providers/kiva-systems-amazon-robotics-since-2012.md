@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -98,10 +102,21 @@ overview: 'Kiva Systems (Amazon Robotics since 2012) is profiled on the [APIs.io
 
 
   Kiva Systems (Amazon Robotics since 2012)''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 14
+random_paper: 20
 score:
   band: minimal
-  composite: 6.9
+  composite: 6.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 7.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 6.76
   coverage:
     artifact_dirs: 6
     catalog_earned: 27.0
@@ -116,16 +131,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 6.9
+    operational_transparency: 9.5
+  previous_composite: 6.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -134,11 +150,11 @@ score:
 screenshot: https://apis.io/screenshots/kiva-systems-amazon-robotics-since-2012/kiva-systems-amazon-robotics-since-2012-2026-07-25T223921.png
 security:
 - kind: domain-security
-  name: Kiva Systems Amazon Robotics Since 2012 Domain Security
+  name: Kiva Systems (Amazon Robotics since 2012) Domain Security
   slug: kiva-systems-amazon-robotics-since-2012-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kiva Systems Amazon Robotics Since 2012 Vulnerability Disclosure
+  name: Kiva Systems (Amazon Robotics since 2012) Vulnerability Disclosure
   slug: kiva-systems-amazon-robotics-since-2012-vulnerability-disclosure
   summary_line: Hackerone
 slug: kiva-systems-amazon-robotics-since-2012

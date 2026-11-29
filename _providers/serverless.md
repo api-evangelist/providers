@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 4.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -154,6 +158,31 @@ common:
   title: ''
   type: TrustCenter
   url: security/serverless-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/serverless/terms/serverless-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/serverless-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/serverless/privacy/serverless-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/serverless-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/serverless/compliance/serverless-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/serverless-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/serverless/eligibility/serverless-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/serverless-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/serverless/ai-preferences/serverless-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/serverless-ai-preferences.yml
 created: '2026-07-17'
 description: Serverless, Inc. builds the Serverless Framework, the original and most widely adopted open-source tool for building, deploying and operating serverless applications on AWS Lambda and other managed cloud services. It pairs a YAML-configured, multi-language command-line interface with a Dashboard for monitoring and CI/CD, a large plugin ecosystem, and an MCP server that gives AI assistants access to infrastructure metrics, configuration and logs across Serverless Framework, AWS CloudFormation and SAM stacks. The company is based in San Francisco and backed by Lightspeed Venture Partners and Trinity Ventures.
 image: https://www.serverless.com/framework/docs/assets/serverless-framework-logo.png
@@ -169,13 +198,24 @@ network: true
 overview: 'Serverless is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Serverless, Infrastructure as Code, Developer Tools, and AWS Lambda.
 
 
-  Serverless'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
-random_paper: 22
+  Serverless'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 24 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 34.6
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 34.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.63
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -183,12 +223,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 52.4
     discoverability: 55.0
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -196,7 +236,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 34.6
+  previous_composite: 36.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -210,14 +250,14 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
-screenshot: https://apis.io/screenshots/concept-serverless/serverless-2026-09-02T155001.png
+screenshot: https://apis.io/screenshots/serverless/serverless-2026-09-02T155001.png
 security:
 - kind: domain-security
   name: Serverless Domain Security

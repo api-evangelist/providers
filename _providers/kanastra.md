@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.9
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://banking.kanastra.com.br
@@ -274,14 +278,14 @@ modified: '2026-10-06'
 name: Kanastra
 nav: Providers
 network: true
-overview: 'Kanastra publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Amendment API, Authentication API, and 17 more. Tagged areas include Company, Banking, Banking as a Service, Payments, and Pix.
+overview: 'Kanastra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Accounts API, Amendment API, Authentication API, and 17 more. Tagged areas include Company, Banking, Banking as a Service, Payments, and Pix.
 
 
   The Kanastra catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Kanastra''s developer surface includes engineering blog, documentation, API reference, authentication, and 8 more developer resources.'
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -302,9 +306,26 @@ scopes:
   summary_line: 5 scopes
 score:
   band: thin
-  composite: 37.3
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.43
+      facet: regulatory
+      mean: 20.4
+      score: 29.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.47
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -317,7 +338,7 @@ score:
     contract_quality: 54.3
     developer_ergonomics: 50.6
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -325,7 +346,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 37.3
+  previous_composite: 36.5
   provenance:
     conformance: first-party
     contracts:
@@ -340,9 +361,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 34.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

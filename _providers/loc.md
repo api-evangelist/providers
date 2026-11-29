@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Loc Agentic Access
-  operation_count: 121
+  name: Library of Congress Agentic Access
+  operation_count: 127
   slug: loc-agentic-access
-  summary_line: 121 operations
+  summary_line: 127 operations
 api_count: 11
 apis:
 - description: The Chronicling America API provides access to the historic American newspapers collection digitized by the Library of Congress and its partners. Endpoints allow searching and retrieving pages, titles
@@ -184,13 +188,14 @@ apis:
   description: The Pages API from Library of Congress — 1 operation(s) for pages.
   name: Library of Congress Pages API
   slug: loc-pages-api
-- baseURL: https://chroniclingamerica.loc.gov
-  baseurl_source: declared
+- baseURL: https://www.loc.gov
+  baseurl_source: contract
   description: The Resources API from Library of Congress — 1 operation(s) for resources.
   name: Library of Congress Resources API
   slug: loc-resources-api
 - baseURL: https://chroniclingamerica.loc.gov
   baseurl_source: declared
+  conformant_ops: 1
   description: The Titles API from Library of Congress — 3 operation(s) for titles.
   name: Library of Congress Titles API
   slug: loc-titles-api
@@ -349,12 +354,12 @@ created: '2026-06-13'
 description: The Library of Congress is the largest library in the world and the research arm of the US Congress. It provides REST APIs for accessing digitized collections, Congress.gov legislative data, bibliographic records, historic newspapers via Chronicling America, maps, photographs, manuscripts, and historical government documents. The loc.gov JSON API requires no authentication, while the Congress.gov API requires a free API key.
 examples:
 - key_count: 6
-  name: Loc Congress Gov Examples
+  name: Library of Congress Congress Gov Examples
   slug: loc-congress-gov-examples
 finops:
 - has_sources: false
   method: generated
-  name: Loc Finops
+  name: Library of Congress Finops
   primary_unit: ''
   service_category: ''
   slug: loc-finops
@@ -374,7 +379,7 @@ modified: '2026-09-16'
 name: Library of Congress
 nav: Providers
 network: true
-overview: 'Library of Congress publishes 29 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amendments API, Bill API, Bound Congressional Record API, and 26 more. Tagged areas include Library, Government, Congress, Legislative, and Digital Collections.
+overview: 'Library of Congress publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 29 APIs, including Amendments API, Bill API, Bound Congressional Record API, and 26 more. Tagged areas include Library, Government, Congress, Legislative, and Digital Collections.
 
 
   The Library of Congress catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -382,13 +387,13 @@ overview: 'Library of Congress publishes 29 API contracts indexed on the [APIs.i
 
   Library of Congress'' developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Loc Plans Pricing
+- name: Library of Congress Plans Pricing
   plan_count: 3
   slug: loc-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Loc Rate Limits
+  name: Library of Congress Rate Limits
   slug: loc-rate-limits
 rules:
 - authorship: generated
@@ -404,9 +409,20 @@ rules:
   slug: loc-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.62
+      facet: regulatory
+      mean: 18.4
+      score: 22.5
+      weight: 0.15
+    base: 36.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.13
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 52.3
     catalog_earned_first_party: 0.0
     catalog_gap: 62.8
@@ -414,13 +430,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 9.8
-    contract_quality: 54.9
+    contract_quality: 63.7
     developer_ergonomics: 31.0
     discoverability: 62.5
-    operational_transparency: 15.8
-  previous_composite: 36.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     contracts:
@@ -434,8 +456,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -444,15 +466,15 @@ score:
 screenshot: https://apis.io/screenshots/loc/loc-2026-06-20T184630.png
 security:
 - kind: authentication
-  name: Loc Authentication
+  name: Library of Congress Authentication
   slug: loc-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Loc Domain Security
+  name: Library of Congress Domain Security
   slug: loc-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Loc Vulnerability Disclosure
+  name: Library of Congress Vulnerability Disclosure
   slug: loc-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: loc

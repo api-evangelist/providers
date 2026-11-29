@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -82,6 +86,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/balloon-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/balloon/terms/balloon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/balloon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/balloon/privacy/balloon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/balloon-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/balloon/eligibility/balloon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/balloon-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/balloon/ai-preferences/balloon-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/balloon-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/balloon/data-license/balloon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/balloon-data-license.yml
 created: '2026-07-17'
 description: Balloon is a research-backed team collaboration and decision-making platform built to eliminate groupthink and give quieter voices a psychologically safe way to contribute. Its core workflow, called a "flight," is a two-stage, partly anonymous process in which a leader poses a question, team members submit ideas ("balloons") and discuss them, and the group then evaluates and "pumps" the strongest ideas on merit, surfacing a Balloon Score that shows consensus and buy-in. Balloon ships 150+ expert-authored flight templates across 25 business areas and supports asynchronous, time-zone-independent participation, positioning itself as a replacement for status and ideation meetings (the company cites a 70% reduction in meeting time and that ~80% of information shared is new to the organization). Founded by Amanda Greenberg and Noah Bornstein, Balloon is backed by 500 Global and other investors, with an advisory board including Adam Grant, Amy Edmondson, and Daniel Pink. It is a SaaS
   web application (app at balloon.app) with no public developer API, OpenAPI, or developer portal at this time.
@@ -94,13 +123,24 @@ network: true
 overview: 'Balloon is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Collaboration, Team Collaboration, Decision-Making, and Employee Engagement.
 
 
-  Balloon''s developer surface includes pricing, engineering blog, and 8 more developer resources.'
-random_paper: 23
+  Balloon''s developer surface includes pricing, engineering blog, and 13 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 14.4
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 17.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.09
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 14.4
+  previous_composite: 16.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

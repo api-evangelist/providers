@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 3
@@ -75,16 +79,19 @@ apis:
   slug: quandela-quantumtoolbox-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from Quandela — 1 operation(s) for health.
   name: Quandela Health API
   slug: quandela-health-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from Quandela — 1 operation(s) for openapi.json.
   name: Quandela Openapi.json API
   slug: quandela-openapi-json-api
 - baseURL: https://api.cloud.quandela.com/
   baseurl_source: declared
+  conformant_ops: 0
   description: The Qt Openapi.json API from Quandela — 1 operation(s) for qt openapi.json.
   name: Quandela Qt Openapi.json API
   slug: quandela-qt-openapi-json-api
@@ -387,6 +394,26 @@ common:
   title: ''
   type: Discord
   url: https://discord.gg/quandela
+- group: commercial
+  href: https://artifacts.apis.io/quandela/terms/quandela-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/quandela-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/quandela/privacy/quandela-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/quandela-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/quandela/eligibility/quandela-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/quandela-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/quandela/data-license/quandela-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/quandela-data-license.yml
 created: '2026-05-25'
 description: 'Quandela is a Paris-region (Massy, France) photonic quantum computing company building modular, scalable, energy-efficient quantum systems driven by deterministic single-photon sources. Its hardware lineup includes Ascella (its first cloud-accessible system), Belenos (a 12-qubit second-generation machine), Canopus, and Mosaiq (its flagship prototyping platform), alongside Prometheus single-photon sources and the Entropy quantum random number generator. Quandela develops Perceval, the open-source Python framework for programming photonic quantum computers, distributed on PyPI as perceval-quandela with the perceval-interop bridges to Qiskit, QuTiP, cQASM and myQLM and the exqalibur native optimisation kernel. It operates Quandela Cloud, which — contrary to an earlier reading of this profile — DOES publish a real, anonymously readable REST contract: OpenAPI 3.0.3 at https://api.cloud.quandela.com/openapi.json, version v2.8.0-rc4, with 55 paths, 59 operations and 54 component schemas,
   plus a Quantum Toolbox sub-specification at /qt-openapi.json. The surface covers Perceval job submission (submit-then-poll, with the circuit carried as an SDK-serialised opaque payload), a self-service Cloud Job Token lifecycle with a per-platform credit ledger, five typed Quantum Toolbox primitives (Chemistry VQE, Custom VQE, CVaR VQE, Graph DSI, Graph Isomorphism) each with a paired cost estimator, and the Entropy QRNG, whose draws return CHSH and min-entropy certification. Authentication is a single declared bearer scheme covering two distinct credentials — an account token from account.quandela.com and a Cloud Job Token minted over the API. Quandela also runs a Quantum Acceleration Program for enterprise pilots in cybersecurity, pharma, chemistry, logistics, finance, energy and aerospace, and publishes a 2024-2030 roadmap to fault-tolerant quantum computing.'
@@ -404,18 +431,18 @@ modified: '2026-08-17'
 name: Quandela
 nav: Providers
 network: true
-overview: 'Quandela publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api - Job Token API, Api - Perceval Job API, Api - Perceval Job Token API, and 6 more. Tagged areas include Quantum Computing, Photonic Quantum, Photonics, Single Photon Sources, and Quantum Hardware.
+overview: 'Quandela publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Api - Job Token API, Api - Perceval Job API, Api - Perceval Job Token API, and 6 more. Tagged areas include Quantum Computing, Photonic Quantum, Photonics, Single Photon Sources, and Quantum Hardware.
 
 
   The Quandela catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Quandela''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, support, pricing, and 57 more developer resources.'
+  Quandela''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, support, pricing, and 61 more developer resources.'
 plans:
 - name: Quandela Plans Pricing
   plan_count: 4
   slug: quandela-plans-pricing
-random_paper: 3
+random_paper: 11
 rate_limits:
 - limit_count: 6
   name: Quandela Rate Limits
@@ -435,9 +462,26 @@ rules:
   slug: quandela-rules
 score:
   band: strong
-  composite: 56.8
+  composite: 57.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.68
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
@@ -445,12 +489,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 47.3
+    contract_quality: 52.6
     developer_ergonomics: 61.3
     discoverability: 71.4
-    operational_transparency: 71.1
+    operational_transparency: 66.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -459,7 +503,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 56.8
+  previous_composite: 57.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,9 +519,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.3
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JSON-RPC MCP server for Studio Pro customers to integrate AI agents.
@@ -113,6 +117,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://2ndbrick.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/2ndbrick-com/terms/2ndbrick-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/2ndbrick-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/2ndbrick-com/privacy/2ndbrick-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/2ndbrick-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/2ndbrick-com/eligibility/2ndbrick-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/2ndbrick-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/2ndbrick-com/ai-preferences/2ndbrick-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/2ndbrick-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/2ndbrick-com/data-license/2ndbrick-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/2ndbrick-com-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contract found on any discovered host.
@@ -138,31 +167,48 @@ network: true
 overview: '2nd Brick is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Custom, LEGO, Design, E-Commerce, and Artificial Intelligence.
 
 
-  2nd Brick''s developer surface includes support, signup flow, documentation, pricing, and 11 more developer resources.'
+  2nd Brick''s developer surface includes support, signup flow, documentation, pricing, and 16 more developer resources.'
 plans:
-- name: 2Ndbrick Com Plans Pricing
+- name: 2nd Brick Plans Pricing
   plan_count: 1
   slug: 2ndbrick-com-plans-pricing
-random_paper: 19
+random_paper: 3
 score:
   band: emerging
-  composite: 16.5
+  composite: 23.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 23.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.62
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 65.0
+    developer_ergonomics: 14.3
+    discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 23.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 23.6
   provenance:
     mcp: derived
   regulatory:
@@ -170,17 +216,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: 2Ndbrick Com Domain Security
+  name: 2nd Brick Domain Security
   slug: 2ndbrick-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: 2ndbrick-com

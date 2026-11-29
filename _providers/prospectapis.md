@@ -1,9 +1,12 @@
 ---
 access_model:
   confidence: high
-  label: Paid
-  onboarding: unknown
-  pricing: paid
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
+  pricing: free
   public: false
   source:
   - plans
@@ -11,46 +14,54 @@ access_model:
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-native
   dimensions:
     agent_card: flavored
-    agent_skills: derived
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 67.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 44
-  human_in_the_loop: 3
-  name: Prospectapis Agentic Access
-  operation_count: 107
+- acting_count: 42
+  human_in_the_loop: 2
+  name: ProspectAPIs Agentic Access
+  operation_count: 104
   slug: prospectapis-agentic-access
-  summary_line: 107 operations · 44 acting · 3 human-in-the-loop
+  summary_line: 104 operations · 42 acting · 2 human-in-the-loop
 api_count: 1
 apis:
+- description: The primary REST API for ProspectAPIs covering funding, companies, research, email verification, and watchlists.
+  name: ProspectAPIs Main API
+  slug: prospectapis-main-api
 - baseURL: https://api.prospectapis.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from ProspectAPIs — 1 operation(s) for pricing.
   name: ProspectAPIs Pricing API
   slug: prospectapis-pricing-api
@@ -61,6 +72,7 @@ apis:
   slug: prospectapis-watchlists-api
 - baseURL: https://api.prospectapis.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Your balance, feedback and the API version.
   name: ProspectAPIs Account API
   slug: prospectapis-account-api
@@ -101,6 +113,7 @@ apis:
   slug: prospectapis-funding-api
 - baseURL: https://api.prospectapis.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from ProspectAPIs — 1 operation(s) for health.
   name: ProspectAPIs Health API
   slug: prospectapis-health-api
@@ -116,6 +129,7 @@ apis:
   slug: prospectapis-messaging-reads-api
 - baseURL: https://api.prospectapis.com
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Keyless endpoints: the price list and liveness.'
   name: ProspectAPIs Meta API
   slug: prospectapis-meta-api
@@ -139,12 +153,27 @@ apis:
   description: Start and poll cited prospect research briefs.
   name: ProspectAPIs Research API
   slug: prospectapis-research-api
-artifact_total: 36
+artifact_total: 86
 asyncapis:
 - description: ''
   name: Prospectapis Webhooks
   slug: prospectapis-webhooks
 common:
+- group: build
+  href: https://artifacts.apis.io/prospectapis/mcp/prospectapis-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/prospectapis-tool-crosswalk.yml
+- group: build
+  href: https://artifacts.apis.io/prospectapis/integrations/prospectapis-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/prospectapis-integration-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/prospectapis/mcp/prospectapis-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/prospectapis-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/prospectapis/agentic-access/prospectapis-agentic-access.yml
   title: ''
@@ -341,6 +370,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://prospectapis.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/prospectapis/terms/prospectapis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prospectapis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prospectapis/privacy/prospectapis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prospectapis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prospectapis/eligibility/prospectapis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prospectapis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prospectapis/ai-preferences/prospectapis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prospectapis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prospectapis/data-license/prospectapis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prospectapis-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: The API documentation is a JavaScript‑rendered site with no machine‑readable OpenAPI spec discovered.
@@ -354,25 +408,172 @@ description: ProspectAPIs provides a funding signals and prospect research API t
 finops:
 - has_sources: true
   method: derived
-  name: Prospectapis Finops
-  primary_unit: seat
+  name: ProspectAPIs Finops
+  primary_unit: ''
   service_category: ''
   slug: prospectapis-finops
-  template: false
+  template: true
 image: https://prospectapis.com/opengraph-image-12o0cb?041bc0296eca8283
 json_schemas:
+- name: AccountLoginRequest
+  property_count: 8
+  slug: prospectapis-account-login-request
+- name: Account
+  property_count: 8
+  slug: prospectapis-account
+- name: Ad
+  property_count: 15
+  slug: prospectapis-ad
+- name: AdsList
+  property_count: 9
+  slug: prospectapis-ads-list
+- name: CompanyBuilding
+  property_count: 2
+  slug: prospectapis-company-building
+- name: CompanyJobs
+  property_count: 2
+  slug: prospectapis-company-jobs
+- name: Company
+  property_count: 14
+  slug: prospectapis-company
+- name: CompanyTechnologies
+  property_count: 2
+  slug: prospectapis-company-technologies
+- name: ConnectLinkRequest
+  property_count: 7
+  slug: prospectapis-connect-link-request
+- name: ConnectLink
+  property_count: 10
+  slug: prospectapis-connect-link
+- name: ConnectSessionRequest
+  property_count: 3
+  slug: prospectapis-connect-session-request
+- name: ConnectedAccountList
+  property_count: 3
+  slug: prospectapis-connected-account-list
+- name: ConnectedAccount
+  property_count: 8
+  slug: prospectapis-connected-account
+- name: Delivery
+  property_count: 8
+  slug: prospectapis-delivery
+- name: EmailDomainInfo
+  property_count: 18
+  slug: prospectapis-email-domain-info
+- name: EmailVerifyJob
+  property_count: 11
+  slug: prospectapis-email-verify-job
+- name: EmailVerifyRequest
+  property_count: 3
+  slug: prospectapis-email-verify-request
+- name: EmailVerifyResult
+  property_count: 15
+  slug: prospectapis-email-verify-result
+- name: EnrichedFollowersResult
+  property_count: 2
+  slug: prospectapis-enriched-followers-result
+- name: EventCity
+  property_count: 4
+  slug: prospectapis-event-city
+- name: EventEnrichRequest
+  property_count: 2
+  slug: prospectapis-event-enrich-request
+- name: EventEnrichResult
+  property_count: 2
+  slug: prospectapis-event-enrich-result
+- name: EventList
+  property_count: 5
+  slug: prospectapis-event-list
+- name: Event
+  property_count: 26
+  slug: prospectapis-event
+- name: EventSource
+  property_count: 7
+  slug: prospectapis-event-source
+- name: FeedbackAccepted
+  property_count: 2
+  slug: prospectapis-feedback-accepted
+- name: FeedbackList
+  property_count: 3
+  slug: prospectapis-feedback-list
+- name: FeedbackRequest
+  property_count: 4
+  slug: prospectapis-feedback-request
+- name: Feedback
+  property_count: 11
+  slug: prospectapis-feedback
+- name: FundingList
+  property_count: 4
+  slug: prospectapis-funding-list
+- name: FundingRecord
+  property_count: 18
+  slug: prospectapis-funding-record
 - name: GetHealthResponse
   property_count: 1
   slug: prospectapis-get-health-response
 - name: GetV1V1IdResponse
   property_count: 6
   slug: prospectapis-get-v1-v1-id-response
+- name: Health
+  property_count: 3
+  slug: prospectapis-health
+- name: LaunchList
+  property_count: 3
+  slug: prospectapis-launch-list
+- name: Launch
+  property_count: 19
+  slug: prospectapis-launch
+- name: PeopleReadResult
+  property_count: 2
+  slug: prospectapis-people-read-result
+- name: PeopleWriteResult
+  property_count: 1
+  slug: prospectapis-people-write-result
 - name: PostV1V1IdRequest
   property_count: 3
   slug: prospectapis-post-v1-v1-id-request
 - name: PostV1V1IdResponse
   property_count: 6
   slug: prospectapis-post-v1-v1-id-response
+- name: Pricing
+  property_count: 19
+  slug: prospectapis-pricing
+- name: QueuedWrite
+  property_count: 9
+  slug: prospectapis-queued-write
+- name: ResearchAccepted
+  property_count: 3
+  slug: prospectapis-research-accepted
+- name: ResearchJob
+  property_count: 7
+  slug: prospectapis-research-job
+- name: ResearchRequest
+  property_count: 9
+  slug: prospectapis-research-request
+- name: Version
+  property_count: 2
+  slug: prospectapis-version
+- name: WatchlistRequest
+  property_count: 4
+  slug: prospectapis-watchlist-request
+- name: Watchlist
+  property_count: 8
+  slug: prospectapis-watchlist
+- name: WatchlistTestResult
+  property_count: 3
+  slug: prospectapis-watchlist-test-result
+- name: WatchlistWithSecret
+  property_count: 9
+  slug: prospectapis-watchlist-with-secret
+- name: WebsiteContactsRequest
+  property_count: 5
+  slug: prospectapis-website-contacts-request
+- name: WebsiteContactsResult
+  property_count: 15
+  slug: prospectapis-website-contacts-result
+- name: WriteQueued
+  property_count: 5
+  slug: prospectapis-write-queued
 jsonld:
 - class_count: 4
   name: Prospectapis Context
@@ -380,61 +581,78 @@ jsonld:
   slug: prospectapis-context
 layout: provider
 mcp_servers:
-- description: Local (stdio) MCP server published on npm as prospectapis-mcp (MIT), 14 tools, one per REST endpoint, using the same API key and prepaid balance as the REST API. npx prospectapis-mcp. Source https://g
+- description: Official MCP Registry entry com.prospectapis/prospectapis-mcp. Remote Streamable HTTP server at https://api.prospectapis.com/mcp (Authorization Bearer API key) and a local stdio server on npm as prosp
   name: ProspectAPIs MCP Server
   slug: prospectapis-mcp-server
 modified: '2026-10-14'
 name: ProspectAPIs
 nav: Providers
 network: true
-overview: 'ProspectAPIs publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Pricing API, Watchlists API, Account API, and 15 more. Tagged areas include Company, Funding, Research, Data, and Funding Data.
+overview: 'ProspectAPIs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Pricing API, Watchlists API, Account API, and 16 more. Tagged areas include Company, Funding, Research, Data, and Funding Data.
 
 
   The ProspectAPIs catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  ProspectAPIs'' developer surface includes getting-started guide, API reference, changelog, authentication, documentation, pricing, engineering blog, and 35 more developer resources.'
+  ProspectAPIs'' developer surface includes getting-started guide, API reference, changelog, authentication, documentation, pricing, engineering blog, and 43 more developer resources.'
 plans:
-- name: Prospectapis Plans Pricing
-  plan_count: 4
+- name: ProspectAPIs Plans Pricing
+  plan_count: 1
   slug: prospectapis-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 4
-  name: Prospectapis Rate Limits
+  name: ProspectAPIs Rate Limits
   slug: prospectapis-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 109
+  effective_rule_count: 110
   extends:
   - spectral:oas
   name: ProspectAPIs API Rules
-  rule_count: 68
+  rule_count: 69
   severity_counts:
     error: 49
     hint: 0
     info: 3
-    warn: 16
+    warn: 17
   slug: prospectapis-rules
 score:
-  band: developing
-  composite: 53.2
+  band: strong
+  composite: 61.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.81
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 86.8
-    catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    artifact_dirs: 43
+    catalog_earned: 79.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 35.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.2
+  delta: -1.3
   facets:
-    access_clarity: 61.8
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 58.9
-    developer_ergonomics: 36.3
-    discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 44.0
+    contract_quality: 60.6
+    developer_ergonomics: 56.4
+    discoverability: 91.7
+    operational_transparency: 64.3
+  previous_composite: 63.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -443,32 +661,32 @@ score:
       derived: 5
       marker_coverage: 26.3
       total: 19
-    mcp: derived
-    skills: derived
+    mcp: first-party
+    skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/prospectapis/prospectapis-2026-11-03T141638.png
 security:
 - kind: authentication
-  name: Prospectapis Authentication
+  name: ProspectAPIs Authentication
   slug: prospectapis-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Prospectapis Domain Security
+  name: ProspectAPIs Domain Security
   slug: prospectapis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Prospectapis Vulnerability Disclosure
+  name: ProspectAPIs Vulnerability Disclosure
   slug: prospectapis-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3

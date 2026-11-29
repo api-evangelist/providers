@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/procurement-sciences-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/procurement-sciences/terms/procurement-sciences-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/procurement-sciences-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/procurement-sciences/privacy/procurement-sciences-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/procurement-sciences-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/procurement-sciences/compliance/procurement-sciences-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/procurement-sciences-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/procurement-sciences/eligibility/procurement-sciences-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/procurement-sciences-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/procurement-sciences/ai-preferences/procurement-sciences-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/procurement-sciences-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/procurement-sciences/data-license/procurement-sciences-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/procurement-sciences-data-license.yml
 created: '2026-07-17'
 description: Procurement Sciences is an AI platform for government contractors that automates the full capture-to-contract lifecycle — opportunity search and bid/no-bid analysis, competitive intelligence and capture planning, compliant proposal generation and AI-assisted drafting, and post-award contract and recompete management — across federal, state, and local markets. The company reports serving 3,000+ businesses, including nearly 50% of the Top 100 government contractors. It was surfaced as a portfolio company of Battery Ventures and added to the API Evangelist network. Procurement Sciences publishes no public developer API surface; this profile is enriched from its public website and its security & compliance (Trust Portal) disclosures — SOC 2 Type II, CMMC Level 2, FedRAMP Moderate, NIST 800-171, and FIPS 140-2.
 image: https://cdn.prod.website-files.com/69242d310011dadcfc3c6653/692db9d3d9b5b3e6f011a5bb_og_img.png
@@ -107,17 +141,28 @@ network: true
 overview: 'Procurement Sciences is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, Artificial Intelligence, Government, and GovTech.
 
 
-  Procurement Sciences'' developer surface includes documentation, pricing, engineering blog, support, and 9 more developer resources.'
+  Procurement Sciences'' developer surface includes documentation, pricing, engineering blog, support, and 15 more developer resources.'
 plans:
 - name: Procurement Sciences Plans Pricing
   plan_count: 0
   slug: procurement-sciences-plans-pricing
-random_paper: 6
+random_paper: 14
 score:
   band: emerging
-  composite: 20.3
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.6
+      facet: regulatory
+      mean: 13.3
+      score: 17.3
+      weight: 0.15
+    base: 19.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.5
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,21 +170,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 20.3
+    operational_transparency: 9.5
+  previous_composite: 20.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
     score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

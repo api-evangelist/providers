@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 43.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public, no-auth REST API for scoring OpenAPI documents. GET /api/review/checks returns the full set of checks; POST /api/review scores a submitted OpenAPI document with category scores, per-check brea
@@ -149,6 +153,11 @@ common:
   title: ''
   type: Login
   url: https://app.getelva.ai
+- group: other
+  href: https://artifacts.apis.io/elva/compliance/elva-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elva-compliance.yml
 created: '2026-09-06'
 description: 'API management platform for the agentic era: reads repos to build an API catalog, enforces per-audience contracts, generates tests, and turns APIs into governed, hosted MCP servers for AI agents. Built by Theneo. Exposes a public no-auth OpenAPI scoring REST API and an llms.txt.'
 finops:
@@ -175,7 +184,7 @@ overview: 'Elva is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Elva catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Elva''s developer surface includes authentication, pricing, engineering blog, getting-started guide, signup flow, and 15 more developer resources.'
+  Elva''s developer surface includes authentication, pricing, engineering blog, getting-started guide, signup flow, and 16 more developer resources.'
 plans:
 - name: Elva Plans Pricing
   plan_count: 4
@@ -183,16 +192,27 @@ plans:
 - name: Elva Price Estimates
   plan_count: 0
   slug: elva-price-estimates
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 3
   name: Elva Rate Limits
   slug: elva-rate-limits
 score:
   band: developing
-  composite: 52.2
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 47.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.37
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -200,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 50.0
-  previous_composite: 52.2
+    operational_transparency: 45.2
+  previous_composite: 49.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -220,8 +240,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

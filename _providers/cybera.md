@@ -12,20 +12,23 @@ access_model:
 agent_readiness:
   band: agent-aware
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'CYBERA APIs (per the provider A2A agent card at docs.cybera.io/.well-known/agent-card.json, name: "CYBERA API", description: "Prevent fraud using CYBERA''s APIs"): the fraud-prevention and mule-intelli'
@@ -90,6 +94,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/cybera-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybera/terms/cybera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cybera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cybera/privacy/cybera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cybera-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cybera/eligibility/cybera-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cybera-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cybera/data-license/cybera-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cybera-data-license.yml
 coverage:
   checked: '2026-11-03'
   detail: The public website at www.cybera.io has no developer portal or published OpenAPI; a documentation portal exists at docs.cybera.io but is gated behind OIDC authentication (Redocly), so no machine-readable contract is reachable to a non-customer.
@@ -120,7 +144,7 @@ network: true
 overview: 'Cybera is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Technology, Platform, Data, and Fraud Prevention.
 
 
-  Cybera''s developer surface includes documentation and 9 more developer resources.'
+  Cybera''s developer surface includes documentation and 13 more developer resources.'
 plans:
 - name: Cybera Plans Pricing
   plan_count: 0
@@ -131,30 +155,35 @@ rate_limits:
   name: Cybera Rate Limits
   slug: cybera-rate-limits
 score:
-  band: minimal
-  composite: 7.8
+  band: emerging
+  composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 14.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.72
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.2
-    discoverability: 53.6
+    developer_ergonomics: 16.0
+    discoverability: 56.7
     operational_transparency: 0.0
-  needs_work:
-    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
-    owner: catalog
-    reasons:
-    - owner: catalog
-      reason: venue_as_website
-  previous_composite: 4.4
+  previous_composite: 12.7
   provenance:
     mcp: first-party
     skills: unknown
@@ -163,9 +192,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 7.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

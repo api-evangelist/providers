@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.verdigris.co/data/v4
@@ -245,6 +249,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/verdigris-technologies/terms/verdigris-technologies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/verdigris-technologies-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/verdigris-technologies/ai-preferences/verdigris-technologies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/verdigris-technologies-ai-preferences.yml
 created: '2026-07-17'
 description: 'Verdigris Technologies builds AI-powered building energy intelligence, pairing proprietary current-sensor hardware clamped onto a building''s electrical panels with cloud software that monitors every circuit in real time. The Verdigris API exposes that telemetry through OAuth2-secured REST endpoints (the Data API v4): energy, power, voltage, current, power factor, total harmonic distortion, weather, energy forecasts, building controls, and high-resolution Pro Capture waveforms, all queryable at building, panel, circuit, and breaker granularity with batch variants for pulling many entities in a single request. Developers use it to power enterprise data lakes, internal power-monitoring dashboards, and sustainability and energy-optimization applications for smart buildings.'
 image: https://verdigris.co/favicon.ico
@@ -253,14 +267,14 @@ modified: '2026-07-21'
 name: Verdigris Technologies
 nav: Providers
 network: true
-overview: 'Verdigris Technologies publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Control API, Current API, Energy API, and 7 more. Tagged areas include Company, Energy, Energy Management, Building Automation, and Smart Buildings.
+overview: 'Verdigris Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Control API, Current API, Energy API, and 7 more. Tagged areas include Company, Energy, Energy Management, Building Automation, and Smart Buildings.
 
 
   The Verdigris Technologies catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Verdigris Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, and 20 more developer resources.'
-random_paper: 0
+  Verdigris Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, and 22 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -281,23 +295,34 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.0
+  composite: 44.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.95
+      facet: regulatory
+      mean: 13.2
+      score: 26.2
+      weight: 0.15
+    base: 42.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.22
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.9
+  delta: 0.0
   facets:
-    access_clarity: 25.0
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 50.5
+    contract_quality: 59.7
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 38.1
+    operational_transparency: 4.8
+  previous_composite: 44.2
   provenance:
     conformance: derived
     contracts:
@@ -312,9 +337,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

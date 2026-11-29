@@ -1,43 +1,52 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: derived
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Convert speech into text using AI-powered speech recognition and transcription. The service uses machine learning to combine knowledge of grammar, language structure, and audio signal composition to a
@@ -52,8 +61,81 @@ apis:
 - description: Build, train, and deploy conversational interactions into any application, device, or channel. Create AI-powered virtual agents that understand natural language and provide helpful responses.
   name: IBM Watson Assistant
   slug: ibm-watson-assistant
-artifact_total: 9
+artifact_total: 10
 common:
+- group: operate
+  href: https://artifacts.apis.io/ibm-watson/changelog/ibm-watson-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/ibm-watson-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/ibm-watson/conventions/ibm-watson-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/ibm-watson-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/ibm-watson/security/ibm-watson-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/ibm-watson-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/ibm-watson/authentication/ibm-watson-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/ibm-watson-authentication.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://cloud.ibm.com/status
+- group: design
+  href: https://artifacts.apis.io/ibm-watson/lifecycle/ibm-watson-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/ibm-watson-lifecycle.yml
+- group: agent
+  href: https://artifacts.apis.io/ibm-watson/llms/ibm-watson-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/ibm-watson-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/ibm-watson/well-known/ibm-watson-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/ibm-watson-security.txt
+- group: agent
+  href: https://artifacts.apis.io/ibm-watson/well-known/ibm-watson-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/ibm-watson-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-watson/hosts/ibm-watson-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/ibm-watson-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-watson/integrations/ibm-watson-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/ibm-watson-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/ibm-watson/vendors/ibm-watson-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/ibm-watson-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-watson/packages/ibm-watson-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/ibm-watson-packages.yml
+- group: build
+  href: https://artifacts.apis.io/ibm-watson/packages/ibm-watson-packages.yml
+  title: ''
+  type: Packages
+  url: packages/ibm-watson-packages.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.ibm.com/search?q=getting%20started
 - group: commercial
   href: https://artifacts.apis.io/ibm-watson/plans/ibm-watson-plans-pricing.yml
   title: ''
@@ -103,10 +185,6 @@ common:
   title: ''
   type: Documentation
   url: https://cloud.ibm.com/docs/watson
-- group: start
-  title: ''
-  type: GettingStarted
-  url: https://cloud.ibm.com/developer/watson/documentation
 - group: operate
   title: ''
   type: Support
@@ -114,76 +192,122 @@ common:
 - group: commercial
   title: ''
   type: Pricing
-  url: https://www.ibm.com/watson/pricing
+  url: https://www.ibm.com/products/text-to-speech/pricing
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/watson-developer-cloud
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://cloud.ibm.com/apidocs/speech-to-text
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.ibm.com/legal
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.ibm.com/us-en/privacy
+- group: start
+  title: ''
+  type: SignUp
+  url: https://cloud.ibm.com/registration
+coverage:
+  detail: the company publishes developer documentation but serves no machine-readable contract from it
+  evidence:
+  - status: 401
+    url: https://cloud.ibm.com/mcp
+  - status: 200
+    url: https://www.ibm.com/watson
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2024-03-30'
 description: IBM Watson is IBM's AI and machine learning platform offering a suite of cloud-based services including natural language processing, speech recognition, visual recognition, and other AI-powered capabilities for building intelligent applications.
 finops:
 - has_sources: false
   method: generated
-  name: Ibm Watson Finops
+  name: IBM Watson Finops
   primary_unit: request
   service_category: API
   slug: ibm-watson-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ibm-watson.png
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: IBM Watson
 nav: Providers
 network: true
 overview: 'IBM Watson is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, IBM, Machine Learning, Natural Language Processing, and Speech Recognition.
 
 
-  IBM Watson''s developer surface includes developer portal, documentation, getting-started guide, support, pricing, and 9 more developer resources.'
+  IBM Watson''s developer surface includes changelog, authentication, getting-started guide, developer portal, documentation, support, pricing, and 26 more developer resources.'
 plans:
-- name: Ibm Watson Plans Pricing
-  plan_count: 3
+- name: IBM Watson Plans Pricing
+  plan_count: 4
   slug: ibm-watson-plans-pricing
-random_paper: 17
+random_paper: 11
 rate_limits:
-- limit_count: 5
-  name: Ibm Watson Rate Limits
+- limit_count: 2
+  name: IBM Watson Rate Limits
   slug: ibm-watson-rate-limits
 score:
-  band: emerging
-  composite: 19.2
+  band: developing
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 41.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.97
   coverage:
-    artifact_dirs: 8
-    catalog_earned: 41.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 74.0
+    artifact_dirs: 18
+    catalog_earned: 60.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 15.2
   facets:
-    access_clarity: 18.4
+    access_clarity: 61.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 35.7
-    discoverability: 62.5
-    operational_transparency: 21.1
-  previous_composite: 19.2
+    developer_ergonomics: 61.9
+    discoverability: 89.3
+    operational_transparency: 61.9
+  previous_composite: 27.8
+  provenance:
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 screenshot: https://apis.io/screenshots/ibm-watson/ibm-watson-2026-06-20T183138.png
 security:
+- kind: authentication
+  name: IBM Watson Authentication
+  slug: ibm-watson-authentication
+  summary_line: 2 schemes
 - kind: domain-security
-  name: Ibm Watson Domain Security
+  name: IBM Watson Domain Security
   slug: ibm-watson-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ibm Watson Vulnerability Disclosure
+  name: IBM Watson Vulnerability Disclosure
   slug: ibm-watson-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: ibm-watson

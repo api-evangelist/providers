@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Albi provides a REST API documented at the Help Center.
@@ -113,6 +117,21 @@ common:
   title: ''
   type: SignUp
   url: https://albiware.com/login
+- group: commercial
+  href: https://artifacts.apis.io/albi/terms/albi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/albi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/albi/privacy/albi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/albi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/albi/compliance/albi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/albi-compliance.yml
 coverage:
   checked: '2026-10-05'
   detail: Probing common OpenAPI endpoints on api.albiware.com returned 404, and no other machine‑readable contract was found.
@@ -132,27 +151,38 @@ network: true
 overview: 'Albi is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Restoration, Software, Software-as-a-Service, Cloud, and Management.
 
 
-  Albi''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 9 more developer resources.'
-random_paper: 0
+  Albi''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 12 more developer resources.'
+random_paper: 18
 score:
-  band: emerging
-  composite: 17.9
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 26.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.35
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.8
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 17.9
+    developer_ergonomics: 35.7
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 27.7
+  previous_composite: 27.4
   provenance:
     conformance: first-party
     mcp: unknown
@@ -161,10 +191,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

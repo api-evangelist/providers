@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 35.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
@@ -189,11 +193,11 @@ modified: '2026-10-19'
 name: Adaptris
 nav: Providers
 network: true
-overview: 'Adaptris publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including /adapter API, /adapter/component Checker API, /adapter/failed Messages API, and 9 more. Tagged areas include Company, Integration, Messaging, and Cloud.
+overview: 'Adaptris publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including /adapter API, /adapter/component Checker API, /adapter/failed Messages API, and 9 more. Tagged areas include Company, Integration, Messaging, and Cloud.
 
 
   The Adaptris catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -209,9 +213,26 @@ rules:
   slug: adaptris-rules
 score:
   band: emerging
-  composite: 19.1
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 20.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.31
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 50.8
     catalog_earned_first_party: 0.0
     catalog_gap: 64.3
@@ -221,11 +242,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 48.5
+    contract_quality: 52.8
     developer_ergonomics: 1.8
     discoverability: 44.6
     operational_transparency: 0.0
-  previous_composite: 19.1
+  previous_composite: 19.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -241,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

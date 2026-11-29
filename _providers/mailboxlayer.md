@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -277,6 +281,26 @@ common:
   title: ''
   type: FinOps
   url: finops/mailboxlayer-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailboxlayer/terms/mailboxlayer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mailboxlayer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mailboxlayer/privacy/mailboxlayer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mailboxlayer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mailboxlayer/eligibility/mailboxlayer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mailboxlayer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mailboxlayer/data-license/mailboxlayer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mailboxlayer-data-license.yml
 created: '2026-05-28'
 description: Real-time email validation and verification REST/JSON API operated by APILayer. Provides syntax checks, typo suggestions, MX-record lookup, SMTP verification, catch-all/role/disposable/free-provider detection, and a deliverability quality score.
 examples:
@@ -366,13 +390,13 @@ modified: '2026-08-14'
 name: Mailboxlayer
 nav: Providers
 network: true
-overview: 'Mailboxlayer publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk Check API, Check API, and 1 more. Tagged areas include Email, Email Verification, SMTP, MX Records, and Catch-All Detection.
+overview: 'Mailboxlayer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Bulk Check API, Check API, and 1 more. Tagged areas include Email, Email Verification, SMTP, MX Records, and Catch-All Detection.
 
 
   The Mailboxlayer catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Mailboxlayer''s developer surface includes authentication, developer portal, signup flow, pricing, getting-started guide, support, documentation, and 36 more developer resources.'
+  Mailboxlayer''s developer surface includes authentication, developer portal, signup flow, pricing, getting-started guide, support, documentation, and 40 more developer resources.'
 plans:
 - name: Mailboxlayer Plans Pricing
   plan_count: 8
@@ -380,7 +404,7 @@ plans:
 - name: Mailboxlayer Price Estimates
   plan_count: 0
   slug: mailboxlayer-price-estimates
-random_paper: 17
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Mailboxlayer Rate Limits
@@ -411,9 +435,20 @@ rules:
   slug: mailboxlayer-rules
 score:
   band: exemplar
-  composite: 69.0
+  composite: 68.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 67.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.31
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 81.0
     catalog_earned_first_party: 24.0
     catalog_gap: 34.0
@@ -421,13 +456,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 45.5
-    contract_quality: 56.9
+    contract_quality: 61.9
     developer_ergonomics: 82.7
-    discoverability: 80.4
-    operational_transparency: 50.0
-  previous_composite: 69.0
+    discoverability: 73.2
+    operational_transparency: 52.4
+  previous_composite: 68.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -443,9 +478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

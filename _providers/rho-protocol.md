@@ -19,26 +19,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 36.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -87,6 +91,11 @@ collections:
   name: Rho Exchange Market Data User Data API
   slug: open-rho-protocol-user-data-api
 common:
+- group: other
+  href: https://artifacts.apis.io/rho-protocol/capabilities/rho-protocol-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/rho-protocol-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/rho-protocol/security/rho-protocol-domain-security.yml
   title: ''
@@ -226,13 +235,13 @@ modified: '2026-07-21'
 name: Rho Protocol
 nav: Providers
 network: true
-overview: 'Rho Protocol publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Market Data API, Stats API, Trading API, and 1 more. Tagged areas include Company, Trading, DeFi, Derivatives, and Capital Markets.
+overview: 'Rho Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Market Data API, Stats API, Trading API, and 1 more. Tagged areas include Company, Trading, DeFi, Derivatives, and Capital Markets.
 
 
   The Rho Protocol catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rho Protocol''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 21 more developer resources.'
+  Rho Protocol''s developer surface includes documentation, API reference, getting-started guide, authentication, engineering blog, support, and 22 more developer resources.'
 random_paper: 8
 rate_limits:
 - limit_count: 1
@@ -253,9 +262,26 @@ rules:
   slug: rho-protocol-rules
 score:
   band: thin
-  composite: 39.1
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.71
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 25
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -265,11 +291,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 50.8
+    contract_quality: 53.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 39.1
+    operational_transparency: 38.1
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -285,9 +311,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

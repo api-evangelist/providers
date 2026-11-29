@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.5
-  scored_at: '2026-11-06'
+  score: 6.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The private cloud API behind the Beta Bionics Bionic (HCP) Portal and the iLet / Bionic Circle mobile apps. Observed as an Amazon API Gateway deployment at us-main-prod.betabionicsapi.com, authenticat
@@ -121,6 +125,36 @@ common:
   title: ''
   type: Packages
   url: packages/beta-bionics-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/beta-bionics/terms/beta-bionics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beta-bionics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beta-bionics/privacy/beta-bionics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beta-bionics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beta-bionics/compliance/beta-bionics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/beta-bionics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/beta-bionics/eligibility/beta-bionics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beta-bionics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beta-bionics/ai-preferences/beta-bionics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beta-bionics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beta-bionics/data-license/beta-bionics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beta-bionics-data-license.yml
 created: '2026-08-02'
 description: 'Beta Bionics, Inc. (Nasdaq: BBNX) is a commercial-stage medical technology company in Irvine, California and Boston, Massachusetts that designs, develops and commercializes the iLet Bionic Pancreas — an FDA-cleared automated insulin delivery system made up of the iLet ACE Pump and the iLet Dosing Decision Software, paired with a Dexcom G6/G7 or Abbott FreeStyle Libre 3 Plus continuous glucose monitor. The iLet initializes on body weight alone and determines 100% of insulin doses without carb counting, correction factors or preset basal rates. Device data flows from the pump to the iLet mobile app and on to the Beta Bionics cloud, where it feeds the Bionic Circle follower app (up to 10 caregivers), clinician reporting in the Bionic (HCP) Portal, and uploads to Glooko for remote patient monitoring. Beta Bionics publishes near-real-time real-world outcomes for its whole connected population on a public dashboard. There is no public developer program, no published API documentation
   and no machine-readable API contract: the cloud APIs behind the portal and mobile apps are private, HIPAA-regulated, and gated behind Amazon Cognito.'
@@ -133,8 +167,8 @@ network: true
 overview: 'Beta Bionics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Health, Healthcare, Medical Devices, and Diabetes.
 
 
-  Beta Bionics'' developer surface includes support, engineering blog, authentication, and 14 more developer resources.'
-random_paper: 0
+  Beta Bionics'' developer surface includes support, engineering blog, authentication, and 20 more developer resources.'
+random_paper: 4
 scopes:
 - name: Beta Bionics Scopes
   scope_count: 4
@@ -142,9 +176,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 22.8
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    base: 21.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.81
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -152,13 +197,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 22.8
+  previous_composite: 24.8
   provenance:
     conformance: first-party
   regulatory:
@@ -170,9 +215,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

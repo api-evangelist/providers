@@ -18,30 +18,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 35.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Boothcheck Com Agentic Access
+  name: BoothCheck Agentic Access
   operation_count: 41
   slug: boothcheck-com-agentic-access
   summary_line: 41 operations
@@ -64,6 +68,7 @@ apis:
   slug: boothcheck-com-compare-priced-in-api
 - baseURL: https://boothcheck.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Coverage API from BoothCheck — 1 operation(s) for coverage.
   name: BoothCheck Coverage API
   slug: boothcheck-com-coverage-api
@@ -124,6 +129,7 @@ apis:
   slug: boothcheck-com-insider-signals-api
 - baseURL: https://boothcheck.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Most Stretched API from BoothCheck — 1 operation(s) for most stretched.
   name: BoothCheck Most Stretched API
   slug: boothcheck-com-most-stretched-api
@@ -266,14 +272,14 @@ modified: '2026-11-02'
 name: BoothCheck
 nav: Providers
 network: true
-overview: 'BoothCheck publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analyst Desk API, Business API, Compare Priced In API, and 20 more. Tagged areas include Company, Finance, Stock Research, Data Analytics, and Investment.
+overview: 'BoothCheck publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Analyst Desk API, Business API, Compare Priced In API, and 20 more. Tagged areas include Company, Finance, Stock Research, Data Analytics, and Investment.
 
 
   The BoothCheck catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   BoothCheck''s developer surface includes pricing, documentation, API reference, authentication, and 16 more developer resources.'
-random_paper: 22
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -289,21 +295,34 @@ rules:
   slug: boothcheck-com-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 37.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 36.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.18
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 51.0
-    developer_ergonomics: 26.8
-    discoverability: 67.0
-    operational_transparency: 10.5
+    contract_quality: 57.6
+    developer_ergonomics: 39.9
+    discoverability: 85.7
+    operational_transparency: 9.5
+  previous_composite: 37.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -320,23 +339,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Boothcheck Com Authentication
+  name: BoothCheck Authentication
   slug: boothcheck-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Boothcheck Com Domain Security
+  name: BoothCheck Domain Security
   slug: boothcheck-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Boothcheck Com Vulnerability Disclosure
+  name: BoothCheck Vulnerability Disclosure
   slug: boothcheck-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

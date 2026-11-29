@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: true
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 10.7
-  scored_at: '2026-11-06'
+  score: 9.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API for Rose Bounty platform providing verification, quoting, and receipt services.
@@ -128,6 +132,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agttglobal.org/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/agttglobal-org/terms/agttglobal-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agttglobal-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agttglobal-org/privacy/agttglobal-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agttglobal-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agttglobal-org/eligibility/agttglobal-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agttglobal-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agttglobal-org/ai-preferences/agttglobal-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agttglobal-org-ai-preferences.yml
 created: '2026-11-01'
 description: Rose Bounty provides independent verification for autonomous transactions, offering a public API that evaluates submitted tasks against agreed acceptance criteria and returns a machine‑readable receipt with a deterministic recommendation. The service records agent identity where available, preserves evidence, and issues immutable receipts without moving funds, enabling secure, transparent verification for payment systems and other automated workflows.
 layout: provider
@@ -138,27 +162,44 @@ network: true
 overview: 'Rose Bounty is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Verification, Autonomous, Payments, and Platform.
 
 
-  Rose Bounty''s developer surface includes documentation, API reference, and 16 more developer resources.'
-random_paper: 14
+  Rose Bounty''s developer surface includes documentation, API reference, and 20 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 12.9
+  composite: 21.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    base: 20.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.27
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 36.3
     catalog_earned_first_party: 0.0
     catalog_gap: 78.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 8.3
     contract_quality: 0.0
-    developer_ergonomics: 14.8
-    discoverability: 62.5
-    operational_transparency: 5.3
-  previous_composite: 17.9
+    developer_ergonomics: 23.1
+    discoverability: 80.4
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.3
   provenance:
     conformance: derived
     mcp: unknown
@@ -168,21 +209,21 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 18.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Agttglobal Org Domain Security
+  name: Rose Bounty Domain Security
   slug: agttglobal-org-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Agttglobal Org Vulnerability Disclosure
+  name: Rose Bounty Vulnerability Disclosure
   slug: agttglobal-org-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: agttglobal-org

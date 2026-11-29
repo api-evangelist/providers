@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,16 @@ common:
   title: ''
   type: Login
   url: https://engagement.bircheshealth.com
+- group: commercial
+  href: https://artifacts.apis.io/birches-health/terms/birches-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/birches-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/birches-health/privacy/birches-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/birches-health-privacy-policy.yml
 created: '2026-07-17'
 description: Birches Health is a fully virtual behavioral addiction treatment provider specializing in gambling disorder and related compulsive behaviors such as sports betting, day trading, video gaming, and pornography. Founded in 2023 and headquartered in Phoenix, Arizona, the company delivers confidential online care from licensed gambling counselors, peer mentors, financial coaches, and group therapy across all 50 states. Birches Health partners with 18+ state governments that have legalized sports betting and 100+ national insurance plans (including UnitedHealthcare, Cigna, Aetna, and Blue Cross Blue Shield) so most clients pay $0-25 per session, with a core program completed in about 12 weeks. The company has raised approximately $20M from AlleyCorp, General Catalyst, and Will Ventures. Birches Health does not currently publish a public developer API, portal, or specification; this profile captures its identity and public web surface.
 image: https://framerusercontent.com/assets/t8EsDTzp3DjAYcpjAxrhpHrAOo.jpg
@@ -92,13 +106,24 @@ network: true
 overview: 'Birches Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Behavioral Health, Telehealth, and Mental Health.
 
 
-  Birches Health''s developer surface includes engineering blog, pricing, support, signup flow, and 6 more developer resources.'
-random_paper: 19
+  Birches Health''s developer surface includes engineering blog, pricing, support, signup flow, and 8 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 15.0
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.31
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -119,15 +144,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.0
+  previous_composite: 14.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,26 +20,30 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.0
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -234,6 +238,31 @@ common:
   title: ''
   type: Website
   url: https://yutori.com
+- group: commercial
+  href: https://artifacts.apis.io/yutori/terms/yutori-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/yutori-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/yutori/privacy/yutori-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yutori-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yutori/eligibility/yutori-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yutori-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/yutori/ai-preferences/yutori-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/yutori-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/yutori/data-license/yutori-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/yutori-data-license.yml
 created: '2026-07-17'
 description: 'Yutori builds AI web agents delivered as an API. Its Navigator (n1.5) computer-use model drives cloud browsers to navigate, click, type, and extract structured data, and is OpenAI Chat Completions compatible. Scouts are always-on agents that monitor the web and alert on changes; the Research API runs one-time multi-source web research; and a hosted MCP server exposes the same capabilities over the Model Context Protocol. Founded in 2024 by former Meta AI researchers and backed by Radical Ventures and Felicis, Yutori is strongly agent-native: API-key bearer auth, published llms.txt, agent Skills, an RFC 9727 API catalog, and OAuth resource metadata. Pay-as-you-go pricing with $5 in free credits.'
 finops:
@@ -254,18 +283,18 @@ modified: '2026-07-21'
 name: Yutori
 nav: Providers
 network: true
-overview: 'Yutori publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Browsing API, Chat Completions API, Health API, and 2 more. Tagged areas include Company, Artificial Intelligence, Agents, Browser Automation, and Web Monitoring.
+overview: 'Yutori publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Browsing API, Chat Completions API, Health API, and 2 more. Tagged areas include Company, Artificial Intelligence, Agents, Browser Automation, and Web Monitoring.
 
 
   The Yutori catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Yutori''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, signup flow, engineering blog, and 23 more developer resources.'
+  Yutori''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, signup flow, engineering blog, and 28 more developer resources.'
 plans:
 - name: Yutori Plans Pricing
   plan_count: 10
   slug: yutori-plans-pricing
-random_paper: 12
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -281,23 +310,40 @@ rules:
   slug: yutori-rules
 score:
   band: strong
-  composite: 56.2
+  composite: 56.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.3
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 62.4
+    contract_quality: 64.8
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 54.9
+    operational_transparency: 19.0
+  previous_composite: 56.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -313,9 +359,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

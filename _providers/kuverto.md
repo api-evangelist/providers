@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -98,6 +102,36 @@ common:
   title: ''
   type: Security
   url: https://kuverto.com/security
+- group: commercial
+  href: https://artifacts.apis.io/kuverto/terms/kuverto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kuverto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kuverto/privacy/kuverto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kuverto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kuverto/compliance/kuverto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kuverto-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kuverto/eligibility/kuverto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kuverto-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kuverto/ai-preferences/kuverto-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kuverto-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kuverto/data-license/kuverto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kuverto-data-license.yml
 created: '2026-10-20'
 description: Kuverto provides a no‑code platform that enables users to build, deploy, and manage AI agents quickly. By offering pre‑built integrations, workflow automation, and a visual interface, Kuverto lets businesses create chatbots, voice assistants, and AI‑driven SaaS tools without deep technical expertise. The platform emphasizes safety controls, context memory, and multi‑modal interactions, aiming to accelerate AI adoption across industries.
 image: https://kuverto.com/og-image.png
@@ -109,31 +143,42 @@ network: true
 overview: 'Kuverto is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, No-Code, Platform, Automation, and Agents.
 
 
-  Kuverto''s developer surface includes engineering blog, pricing, and 11 more developer resources.'
+  Kuverto''s developer surface includes engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Kuverto Plans Pricing
   plan_count: 4
   slug: kuverto-plans-pricing
-random_paper: 16
+random_paper: 4
 score:
   band: emerging
-  composite: 18.0
+  composite: 25.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 25.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.37
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 11.9
     discoverability: 48.2
-    operational_transparency: 5.3
-  previous_composite: 24.7
+    operational_transparency: 9.5
+  previous_composite: 25.4
   provenance:
     mcp: unknown
   regulatory:
@@ -141,10 +186,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.3
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://api.sentio.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The AI API from Sentio — 4 operation(s) for ai.
   name: Sentio AI API
   slug: sentio-ai-api
@@ -83,6 +88,7 @@ apis:
   slug: sentio-move-api
 - baseURL: https://api.sentio.xyz
   baseurl_source: declared
+  conformant_ops: 2
   description: The Price API from Sentio — 5 operation(s) for price.
   name: Sentio Price API
   slug: sentio-price-api
@@ -310,6 +316,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/sentio/privacy/sentio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sentio-privacy-policy.yml
 created: '2026-07-17'
 description: Sentio is a developer-first, AI-powered Web3 data and observability platform for building, monitoring, and debugging on-chain applications. It provides indexing processors and hosted subgraphs across EVM, Aptos, Sui, IOTA, Solana and Fuel; a Data API that turns SQL or GraphQL into REST endpoints; metrics, event logs, dashboards and alerts; a crypto price API; and a transaction debugger with forks, simulations and call-trace/fund-tracing tools. Sentio exposes a REST API at api.sentio.xyz (api-key auth), TypeScript SDK and CLI, webhooks, and an official Model Context Protocol server. Backed by Lightspeed Faction and added to the API Evangelist network; profile enriched from Sentio's published developer surface.
 finops:
@@ -330,18 +341,18 @@ modified: '2026-07-21'
 name: Sentio
 nav: Providers
 network: true
-overview: 'Sentio publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Alerts API, Data API, and 8 more. Tagged areas include Web3, Blockchain, Observability, Analytics, and Data.
+overview: 'Sentio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including AI API, Alerts API, Data API, and 8 more. Tagged areas include Web3, Blockchain, Observability, Analytics, and Data.
 
 
   The Sentio catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Sentio''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 29 more developer resources.'
+  Sentio''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, and 30 more developer resources.'
 plans:
 - name: Sentio Plans Pricing
   plan_count: 3
   slug: sentio-plans-pricing
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -357,23 +368,40 @@ rules:
   slug: sentio-rules
 score:
   band: strong
-  composite: 59.5
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 18.2
-    contract_quality: 49.9
+    contract_quality: 50.0
     developer_ergonomics: 73.2
     discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 54.2
+    operational_transparency: 40.5
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -389,10 +417,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 23.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 1
-  name: Khotem Com Agentic Access
+  name: khotem-com Agentic Access
   operation_count: 59
   slug: khotem-com-agentic-access
   summary_line: 59 operations · 44 acting · 1 human-in-the-loop
@@ -266,14 +270,14 @@ modified: '2026-10-30'
 name: khotem-com
 nav: Providers
 network: true
-overview: 'khotem-com publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including A1 API, Agent Credit Report API, Agent Verify API, and 42 more. Tagged areas include Company and Placeholder.
+overview: 'khotem-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including A1 API, Agent Credit Report API, Agent Verify API, and 42 more. Tagged areas include Company and Placeholder.
 
 
   The khotem-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   khotem-com''s developer surface includes pricing, API reference, and 14 more developer resources.'
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -288,24 +292,47 @@ rules:
     warn: 1
   slug: khotem-com-rules
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.15
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 31.5
     catalog_earned_first_party: 0.0
     catalog_gap: 83.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 37.2
-    developer_ergonomics: 14.8
-    discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 27.6
+    contract_quality: 40.5
+    developer_ergonomics: 23.1
+    discoverability: 58.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -322,20 +349,19 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Khotem Com Domain Security
+  name: khotem-com Domain Security
   slug: khotem-com-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Khotem Com Vulnerability Disclosure
+  name: khotem-com Vulnerability Disclosure
   slug: khotem-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: khotem-com

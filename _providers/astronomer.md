@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 43
-  human_in_the_loop: 2
+- acting_count: 1
+  human_in_the_loop: 0
   name: Astronomer Agentic Access
-  operation_count: 75
+  operation_count: 2
   slug: astronomer-agentic-access
-  summary_line: 75 operations · 43 acting · 2 human-in-the-loop
+  summary_line: 2 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.astronomer.io/v1
@@ -266,6 +270,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: operate
+  href: https://artifacts.apis.io/astronomer/deprecation/astronomer-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/astronomer-deprecation-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/astronomer/terms/astronomer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astronomer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astronomer/privacy/astronomer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astronomer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astronomer/eligibility/astronomer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astronomer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/astronomer/data-license/astronomer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/astronomer-data-license.yml
 created: '2026-07-17'
 description: Astronomer is the company behind Astro, a fully managed data operations platform powered by Apache Airflow. Astro lets data teams author, orchestrate, run, and observe data pipelines (DAGs) at scale across a managed control plane and data plane. The Astro Platform API is a production-ready REST API for programmatic control of Astro resources — Organizations, Workspaces, Deployments, Clusters, Users, Teams, role-based access control, API tokens, deploys, and environment objects — authenticated with bearer API tokens. Astronomer also ships the Astro CLI, an official Terraform provider, the Astro Python SDK, a documentation MCP server, and Astro Runtime, its distribution of Apache Airflow.
 finops:
@@ -286,18 +315,18 @@ modified: '2026-10-06'
 name: Astronomer
 nav: Providers
 network: true
-overview: 'Astronomer publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Mux Create Upload API and Mux Get Playback Id API. Tagged areas include Company, Data Orchestration, Apache Airflow, Data Pipeline, and Data Engineering.
+overview: 'Astronomer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Mux Create Upload API and Mux Get Playback Id API. Tagged areas include Company, Data Orchestration, Apache Airflow, Data Pipeline, and Data Engineering.
 
 
   The Astronomer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Astronomer''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, CLI, changelog, and 28 more developer resources.'
+  Astronomer''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, CLI, changelog, and 33 more developer resources.'
 plans:
 - name: Astronomer Plans Pricing
   plan_count: 8
   slug: astronomer-plans-pricing
-random_paper: 18
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -313,23 +342,40 @@ rules:
   slug: astronomer-rules
 score:
   band: strong
-  composite: 61.1
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.5
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 41.5
-    developer_ergonomics: 60.1
+    contract_quality: 47.2
+    developer_ergonomics: 63.2
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 61.6
+    operational_transparency: 54.8
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -350,8 +396,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

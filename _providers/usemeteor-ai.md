@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -104,6 +108,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://usemeteor.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/usemeteor-ai/terms/usemeteor-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usemeteor-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/usemeteor-ai/privacy/usemeteor-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usemeteor-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usemeteor-ai/eligibility/usemeteor-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/usemeteor-ai-eligibility.yml
 coverage:
   checked: '2026-10-18'
   detail: The provider's documentation at /connect is HTML without a machine‑readable OpenAPI, GraphQL, or other contract.
@@ -127,31 +146,42 @@ network: true
 overview: 'Meteor (usemeteor.ai) is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Job Search, Automation, Immigration, and Resume.
 
 
-  Meteor (usemeteor.ai)''s developer surface includes pricing, documentation, engineering blog, and 11 more developer resources.'
+  Meteor (usemeteor.ai)''s developer surface includes pricing, documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Usemeteor Ai Plans Pricing
+- name: Meteor (usemeteor.ai) Plans Pricing
   plan_count: 1
   slug: usemeteor-ai-plans-pricing
-random_paper: 8
+random_paper: 10
 score:
   band: emerging
-  composite: 15.6
+  composite: 20.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 20.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.61
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 15
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 11.9
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 21.8
+  previous_composite: 20.6
   provenance:
     mcp: first-party
   regulatory:
@@ -159,10 +189,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -170,7 +200,7 @@ score:
 screenshot: https://apis.io/screenshots/usemeteor-ai/usemeteor-ai-2026-11-03T145533.png
 security:
 - kind: domain-security
-  name: Usemeteor Ai Domain Security
+  name: Meteor (usemeteor.ai) Domain Security
   slug: usemeteor-ai-domain-security
   summary_line: TLSv1.3
 slug: usemeteor-ai

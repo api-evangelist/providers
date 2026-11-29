@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.9
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api.refurbed.com
@@ -291,11 +295,6 @@ common:
   title: ''
   type: Overlay
   url: overlays/refurbed-affiliate-overlay.yaml
-- group: other
-  href: https://artifacts.apis.io/refurbed/grpc/refurbed_merchant_api/refb/merchant/v1/services
-  title: ''
-  type: Protobuf
-  url: grpc/refurbed_merchant_api/refb/merchant/v1/services
 created: '2026-07-17'
 description: Refurbed is a European online marketplace for professionally refurbished electronics and other sustainable goods, headquartered in Vienna, Austria and operating across Europe. Merchants sell refurbished phones, laptops, tablets, wearables and more to consumers through the refurbed platform, and refurbed exposes public partner APIs so merchants and affiliates can integrate programmatically. The Merchant API lets sellers manage offers, prices, stock, orders, returns, refunds, shipping profiles, tickets and buyback flows, while the Affiliate Partner API exposes the marketplace catalog (markets, products, instances and BuyBox data) for affiliates. Both APIs are offered as gRPC with an equivalent HTTP/JSON transport, defined by published Protobuf and OpenAPI (Swagger 2.0) specifications, and are authenticated with a secret token passed in the Authorization header.
 image: https://www.refurbed.com/favicon.ico
@@ -304,14 +303,14 @@ modified: '2026-07-21'
 name: Refurbed
 nav: Providers
 network: true
-overview: 'Refurbed publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including BuybackBidService API, BuybackOrderItemService API, BuybackOrderService API, and 15 more. Tagged areas include Company, Marketplace, E-Commerce, Refurbished Electronics, and Sustainability.
+overview: 'Refurbed publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including BuybackBidService API, BuybackOrderItemService API, BuybackOrderService API, and 15 more. Tagged areas include Company, Marketplace, E-Commerce, Refurbished Electronics, and Sustainability.
 
 
   The Refurbed catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Refurbed''s developer surface includes authentication, documentation, support, API reference, getting-started guide, and 18 more developer resources.'
-random_paper: 7
+  Refurbed''s developer surface includes authentication, documentation, support, API reference, getting-started guide, and 17 more developer resources.'
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Refurbed Rate Limits
@@ -331,9 +330,26 @@ rules:
   slug: refurbed-rules
 score:
   band: thin
-  composite: 29.6
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.14
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -343,10 +359,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 46.9
+    contract_quality: 51.1
     developer_ergonomics: 47.0
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -355,7 +371,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 29.6
+  previous_composite: 30.1
   provenance:
     conformance: derived
     contracts:
@@ -370,9 +386,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -25,28 +25,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 51.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Agilehero Io Agentic Access
+  name: AgileHero Agentic Access
   operation_count: 40
   slug: agilehero-io-agentic-access
   summary_line: 40 operations · 24 acting
@@ -64,6 +68,7 @@ apis:
   slug: agilehero-io-cards-api
 - baseURL: https://api.agilehero.io
   baseurl_source: declared
+  conformant_ops: 1
   description: OAuth protected-resource metadata.
   name: AgileHero Discovery API
   slug: agilehero-io-discovery-api
@@ -77,7 +82,7 @@ apis:
   description: Outbound webhook endpoints (REST Hooks subscribe, unsubscribe, list and sample). Workspace owners and admins only.
   name: AgileHero Webhooks API
   slug: agilehero-io-webhooks-api
-artifact_total: 21
+artifact_total: 32
 common:
 - group: docs
   title: ''
@@ -213,8 +218,41 @@ common:
   title: ''
   type: TermsOfService
   url: https://agilehero.io/terms/
+- group: commercial
+  href: https://artifacts.apis.io/agilehero-io/terms/agilehero-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agilehero-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agilehero-io/privacy/agilehero-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agilehero-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agilehero-io/eligibility/agilehero-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agilehero-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agilehero-io/ai-preferences/agilehero-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agilehero-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agilehero-io/data-license/agilehero-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agilehero-io-data-license.yml
 created: '2026-11-01'
 description: AgileHero provides an all‑in‑one agile project management tool for teams and AI agents, featuring kanban boards, backlogs, roadmaps, whiteboards, retrospectives, wikis and metrics. The platform offers a free starter tier with no credit‑card required, and integrates with popular services. It aims to streamline workflow, improve visibility, and support AI‑enhanced planning across the software development lifecycle.
+finops:
+- has_sources: true
+  method: derived
+  name: AgileHero Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: agilehero-io-finops
+  template: false
 image: https://agilehero.io/og/home.png
 json_schemas:
 - name: CardCreate
@@ -229,12 +267,42 @@ json_schemas:
 - name: Comment
   property_count: 9
   slug: agilehero-io-comment
+- name: EpicDetail
+  property_count: 12
+  slug: agilehero-io-epic-detail
+- name: Epic
+  property_count: 11
+  slug: agilehero-io-epic
+- name: Label
+  property_count: 4
+  slug: agilehero-io-label
+- name: ListCreate
+  property_count: 4
+  slug: agilehero-io-list-create
+- name: List
+  property_count: 9
+  slug: agilehero-io-list
+- name: ListUpdate
+  property_count: 2
+  slug: agilehero-io-list-update
+- name: Me
+  property_count: 3
+  slug: agilehero-io-me
+- name: Member
+  property_count: 3
+  slug: agilehero-io-member
+- name: ProtectedResourceMetadata
+  property_count: 5
+  slug: agilehero-io-protected-resource-metadata
 - name: WebhookEndpoint
   property_count: 10
   slug: agilehero-io-webhook-endpoint
 - name: WebhookEvent
   property_count: 9
   slug: agilehero-io-webhook-event
+- name: Workspace
+  property_count: 4
+  slug: agilehero-io-workspace
 jsonld:
 - class_count: 28
   name: Agilehero Io Context
@@ -245,18 +313,18 @@ modified: '2026-11-01'
 name: AgileHero
 nav: Providers
 network: true
-overview: 'AgileHero publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Cards API, Discovery API, and 2 more. Tagged areas include Company, Project Management, Agile, AI Integration, and Collaboration.
+overview: 'AgileHero publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Cards API, Discovery API, and 2 more. Tagged areas include Company, Project Management, Agile, AI Integration, and Collaboration.
 
 
   The AgileHero catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgileHero''s developer surface includes documentation, changelog, authentication, signup flow, API reference, pricing, and 23 more developer resources.'
+  AgileHero''s developer surface includes documentation, changelog, authentication, signup flow, API reference, pricing, and 28 more developer resources.'
 plans:
-- name: Agilehero Io Plans Pricing
+- name: AgileHero Plans Pricing
   plan_count: 2
   slug: agilehero-io-plans-pricing
-random_paper: 5
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -271,29 +339,52 @@ rules:
     warn: 3
   slug: agilehero-io-rules
 scopes:
-- name: Agilehero Io Scopes
+- name: AgileHero Scopes
   scope_count: 2
   slug: agilehero-io-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 42.3
+  composite: 53.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.92
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.8
+    artifact_dirs: 34
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 1.3
   facets:
-    access_clarity: 43.4
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 59.9
-    developer_ergonomics: 26.8
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 51.7
+    contract_quality: 66.8
+    developer_ergonomics: 39.9
+    discoverability: 73.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -309,21 +400,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agilehero Io Authentication
+  name: AgileHero Authentication
   slug: agilehero-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Agilehero Io Domain Security
+  name: AgileHero Domain Security
   slug: agilehero-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

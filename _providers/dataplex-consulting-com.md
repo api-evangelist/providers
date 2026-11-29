@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 6.1
-  scored_at: '2026-11-06'
+  score: 6.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only static catalog of Dataplex healthcare data products with 100-row real samples.
@@ -142,10 +146,10 @@ overview: 'Dataplex Consulting publishes 1 API contract indexed on the [APIs.io]
 
   Dataplex Consulting''s developer surface includes getting-started guide, documentation, API reference, signup flow, and 14 more developer resources.'
 plans:
-- name: Dataplex Consulting Com Plans Pricing
+- name: Dataplex Consulting Plans Pricing
   plan_count: 4
   slug: dataplex-consulting-com-plans-pricing
-random_paper: 2
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 60
@@ -161,21 +165,40 @@ rules:
   slug: dataplex-consulting-com-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.29
+      facet: regulatory
+      mean: 12.1
+      score: 10.2
+      weight: 0.15
+    base: 27.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.48
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 35.0
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.5
   provenance:
     conformance: derived
     mcp: derived
@@ -185,16 +208,17 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Dataplex Consulting Com Domain Security
+  name: Dataplex Consulting Domain Security
   slug: dataplex-consulting-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dataplex-consulting-com

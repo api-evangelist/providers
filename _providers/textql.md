@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 62.2
-  scored_at: '2026-11-06'
+  score: 63.5
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: TextQL's hosted, remote Model Context Protocol server. Any MCP-compatible client — Claude, Claude Code, Cursor, Windsurf, ChatGPT, Microsoft Copilot — points at the endpoint, authorizes once over OAut
@@ -1164,12 +1168,17 @@ common:
   title: ''
   type: Support
   url: mailto:support@textql.com
+- group: other
+  href: https://artifacts.apis.io/textql/compliance/textql-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/textql-compliance.yml
 created: '2026-08-30'
 description: TextQL is an enterprise AI data platform built around Ana, an AI data scientist that connects to a company's warehouses, databases, BI tools and SaaS APIs and answers questions in plain language. Ana writes SQL, runs Python in a managed gVisor sandbox, searches the web, and produces charts, dashboards, scheduled reports (Playbooks) and long-running monitors (Agents) on top of a governed Ontology semantic layer. TextQL ships a public REST platform API in two generations — a v1 Connect-RPC surface and a REST-native v2 — plus an OAuth-authorized remote MCP server that exposes Ana to Claude, Cursor, ChatGPT, Copilot and any MCP-compatible client. First-party TypeScript and Python SDKs, embeddable iframe surfaces for Ana, dashboards and data apps, SAML/OIDC single sign-on with SCIM 2.0 provisioning, and self-hosted Helm deployment into a customer VPC round out the developer surface.
 finops:
 - has_sources: true
   method: derived
-  name: Textql Finops
+  name: TextQL Finops
   primary_unit: subscription
   service_category: ''
   slug: textql-finops
@@ -1184,24 +1193,24 @@ modified: '2026-08-30'
 name: TextQL
 nav: Providers
 network: true
-overview: 'TextQL publishes 39 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent Service API, API Keys API, App Service API, and 36 more. Tagged areas include Company, Artificial Intelligence, Analytics, Business Intelligence, and Data.
+overview: 'TextQL publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 39 APIs, including Agent Service API, API Keys API, App Service API, and 36 more. Tagged areas include Company, Artificial Intelligence, Analytics, Business Intelligence, and Data.
 
 
   The TextQL catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TextQL''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 36 more developer resources.'
+  TextQL''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, changelog, and 37 more developer resources.'
 plans:
-- name: Textql Plans Pricing
+- name: TextQL Plans Pricing
   plan_count: 3
   slug: textql-plans-pricing
-- name: Textql Price Estimates
+- name: TextQL Price Estimates
   plan_count: 0
   slug: textql-price-estimates
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Textql Rate Limits
+  name: TextQL Rate Limits
   slug: textql-rate-limits
 rules:
 - authorship: generated
@@ -1217,15 +1226,32 @@ rules:
     warn: 18
   slug: textql-rules
 scopes:
-- name: Textql Scopes
+- name: TextQL Scopes
   scope_count: 34
   slug: textql-scopes
   summary_line: 34 scopes
 score:
   band: exemplar
-  composite: 73.3
+  composite: 71.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 61.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.73
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -1233,13 +1259,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 52.3
+    contract_quality: 56.5
     developer_ergonomics: 78.6
     discoverability: 80.0
-    operational_transparency: 42.1
-  previous_composite: 73.3
+    operational_transparency: 45.2
+  previous_composite: 71.7
   provenance:
     conformance: first-party
     contracts:
@@ -1254,9 +1280,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1264,19 +1290,19 @@ score:
 screenshot: https://apis.io/screenshots/textql/textql-2026-09-02T163306.png
 security:
 - kind: authentication
-  name: Textql Authentication
+  name: TextQL Authentication
   slug: textql-authentication
   summary_line: apiKey/http/oauth2/openIdConnect · 5 schemes
 - kind: domain-security
-  name: Textql Domain Security
+  name: TextQL Domain Security
   slug: textql-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Textql Vulnerability Disclosure
+  name: TextQL Vulnerability Disclosure
   slug: textql-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Textql Trust Center
+  name: TextQL Trust Center
   slug: textql-trust-center
   summary_line: SOC 2 Type II, HIPAA, GDPR, SOX
 skill_count: 4

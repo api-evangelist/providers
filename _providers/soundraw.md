@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: B2B HTTP API for generating royalty-free AI music at scale, supporting per-end-user music creation with style, mood, genre, length, and instrument customization. Generated tracks are cleared for perpe
@@ -98,7 +102,7 @@ description: SOUNDRAW is an AI music generation platform that produces royalty-f
 finops:
 - has_sources: false
   method: generated
-  name: Soundraw Finops
+  name: SOUNDRAW Finops
   primary_unit: ''
   service_category: API
   slug: soundraw-finops
@@ -121,17 +125,28 @@ overview: 'SOUNDRAW is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
   SOUNDRAW''s developer surface includes engineering blog and 10 more developer resources.'
 plans:
-- name: Soundraw Plans Pricing
+- name: SOUNDRAW Plans Pricing
   plan_count: 1
   slug: soundraw-plans-pricing
-random_paper: 19
+random_paper: 25
 rate_limits:
 - limit_count: 2
-  name: Soundraw Rate Limits
+  name: SOUNDRAW Rate Limits
   slug: soundraw-rate-limits
 score:
   band: minimal
-  composite: 9.1
+  composite: 8.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.68
+      facet: regulatory
+      mean: 17.9
+      score: 0.0
+      weight: 0.15
+    base: 10.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.3
   coverage:
     artifact_dirs: 8
     catalog_earned: 41.0
@@ -141,21 +156,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 9.1
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 8.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -164,7 +180,7 @@ score:
 screenshot: https://apis.io/screenshots/soundraw/soundraw-2026-06-20T194220.png
 security:
 - kind: domain-security
-  name: Soundraw Domain Security
+  name: SOUNDRAW Domain Security
   slug: soundraw-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: soundraw

@@ -1,19 +1,22 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Free · Self-serve signup
+  onboarding: self-serve
+  pricing: free
   public: false
   source:
+  - plans
   - authentication
   - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
@@ -22,28 +25,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: quarter
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.8
-  scored_at: '2026-11-06'
+  score: 51.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Bargo Congress Trades Api Agentic Access
+  name: Bargo Congress Trades API Agentic Access
   operation_count: 6
   slug: bargo-congress-trades-api-agentic-access
   summary_line: 6 operations
@@ -67,7 +74,7 @@ apis:
   description: Normalized House and Senate securities transactions.
   name: Bargo Congress Trades API Trades API
   slug: bargo-congress-trades-api-trades-api
-artifact_total: 17
+artifact_total: 21
 collections:
 - collection_type: open
   name: Bargo Congress Trades Members API
@@ -79,6 +86,46 @@ collections:
   name: Bargo Congress Trades API
   slug: open-bargo-congress-trades-api-trades-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/bargo-congress-trades-api/plans/bargo-congress-trades-api-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/bargo-congress-trades-api-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/bargo-congress-trades-api/rules/bargo-congress-trades-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/bargo-congress-trades-api-rules.yml
+- group: design
+  href: https://artifacts.apis.io/bargo-congress-trades-api/json-ld/bargo-congress-trades-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/bargo-congress-trades-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/bargo-congress-trades-api/vocabulary/bargo-congress-trades-api-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/bargo-congress-trades-api-vocabulary.yml
+- group: operate
+  href: https://artifacts.apis.io/bargo-congress-trades-api/lifecycle/bargo-congress-trades-api-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/bargo-congress-trades-api-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/bargo-congress-trades-api/hosts/bargo-congress-trades-api-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/bargo-congress-trades-api-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/bargo-congress-trades-api/integrations/bargo-congress-trades-api-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/bargo-congress-trades-api-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/bargo-congress-trades-api/vendors/bargo-congress-trades-api-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/bargo-congress-trades-api-vendors.yml
 - group: company
   title: ''
   type: Website
@@ -218,20 +265,62 @@ common:
   title: ''
   type: Overlay
   url: overlays/bargo-congress-trades-api-congress-trades-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/bargo-congress-trades-api/terms/bargo-congress-trades-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bargo-congress-trades-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bargo-congress-trades-api/privacy/bargo-congress-trades-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bargo-congress-trades-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bargo-congress-trades-api/eligibility/bargo-congress-trades-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bargo-congress-trades-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bargo-congress-trades-api/ai-preferences/bargo-congress-trades-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bargo-congress-trades-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bargo-congress-trades-api/data-license/bargo-congress-trades-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bargo-congress-trades-api-data-license.yml
 created: '2026-07-26'
 description: A free JSON REST API and hosted MCP server from Bargo that normalizes U.S. House and Senate STOCK Act securities transaction disclosures into a queryable dataset — currently 42,000+ disclosed trades across 415 members and 4,100+ tickers. Six read-only GET operations cover trades (filterable by ticker, member, chamber, transaction type and date range), a member roster, per-member disclosure histories, aggregate statistics, and a dataset-freshness health check. Unusually for a free congressional-trading tracker, every row carries per-trade price performance — estimated price at the trade, latest price, and percent move since. Records are parsed and deduplicated from the official U.S. House Clerk Financial Disclosure reports and Senate eFD Periodic Transaction Reports, so disclosures lag transactions by up to ~45 days. Access is anonymous by default at a lower quota; a free no-card API key raises limits and unlocks a focused three-tool MCP server for agents. Open CORS, an embeddable
   browser widget, and first-party JavaScript and Python clients. Attribution is required; bulk redistribution of raw records is not permitted.
 examples:
 - key_count: 4
-  name: Bargo Congress Trades Api Get Health Example
+  name: Bargo Congress Trades API Get Health Example
   slug: bargo-congress-trades-api-get-health-example
 - key_count: 4
-  name: Bargo Congress Trades Api Get Stats Example
+  name: Bargo Congress Trades API Get Stats Example
   slug: bargo-congress-trades-api-get-stats-example
 - key_count: 4
-  name: Bargo Congress Trades Api List Trades By Ticker Example
+  name: Bargo Congress Trades API List Trades By Ticker Example
   slug: bargo-congress-trades-api-list-trades-by-ticker-example
+finops:
+- has_sources: true
+  method: derived
+  name: Bargo Congress Trades API Finops
+  primary_unit: ''
+  service_category: ''
+  slug: bargo-congress-trades-api-finops
+  template: true
 image: https://www.bargo.ai/favicon.png
+json_schemas:
+- name: Health
+  property_count: 4
+  slug: bargo-congress-trades-api-health
+jsonld:
+- class_count: 11
+  name: Bargo Congress Trades Api Context
+  property_count: 37
+  slug: bargo-congress-trades-api-context
 layout: provider
 mcp_servers:
 - description: Bargo hosts a focused Streamable HTTP MCP server for the Congress Trades dataset at https://www.bargo.ai/free-apis/congress/mcp, exposing exactly three narrowly scoped read-only tools. The tool list b
@@ -241,17 +330,21 @@ modified: '2026-08-09'
 name: Bargo Congress Trades API
 nav: Providers
 network: true
-overview: 'Bargo Congress Trades API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Members API, Statistics API, Trades API, and 1 more. Tagged areas include Congress, Finance, Stocks, Government, and stock-act.
+overview: 'Bargo Congress Trades API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Members API, Statistics API, Trades API, and 1 more. Tagged areas include Congress, Finance, Stocks, Government, and Stock Act.
 
 
-  The Bargo Congress Trades API catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Bargo Congress Trades API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Bargo Congress Trades API''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 23 more developer resources.'
-random_paper: 11
+  Bargo Congress Trades API''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 36 more developer resources.'
+plans:
+- name: Bargo Congress Trades API Plans Pricing
+  plan_count: 2
+  slug: bargo-congress-trades-api-plans-pricing
+random_paper: 13
 rate_limits:
-- limit_count: 6
-  name: Bargo Congress Trades Api Rate Limits
+- limit_count: 4
+  name: Bargo Congress Trades API Rate Limits
   slug: bargo-congress-trades-api-rate-limits
 rules:
 - authorship: generated
@@ -267,31 +360,42 @@ rules:
     warn: 1
   slug: bargo-congress-trades-api-rules
 score:
-  band: developing
-  composite: 51.2
+  band: strong
+  composite: 59.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 58.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.68
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 53.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 61.5
+    artifact_dirs: 44
+    catalog_earned: 79.2
+    catalog_earned_first_party: 20.0
+    catalog_gap: 35.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
-    contract_governance: 18.2
-    contract_quality: 57.1
+    access_clarity: 59.6
+    contract_governance: 22.0
+    contract_quality: 69.1
     developer_ergonomics: 71.4
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 49.9
+    operational_transparency: 40.5
+  previous_composite: 59.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 3
     mcp: first-party
     skills: first-party
@@ -300,9 +404,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -311,11 +415,11 @@ score:
 screenshot: https://apis.io/screenshots/bargo-congress-trades-api/bargo-congress-trades-api-2026-08-17T080629.png
 security:
 - kind: authentication
-  name: Bargo Congress Trades Api Authentication
+  name: Bargo Congress Trades API Authentication
   slug: bargo-congress-trades-api-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Bargo Congress Trades Api Domain Security
+  name: Bargo Congress Trades API Domain Security
   slug: bargo-congress-trades-api-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1
@@ -328,13 +432,12 @@ tags:
 - Finance
 - Stocks
 - Government
-- stock-act
+- Stock Act
 - MCP
 - Congressional Trading
-- financial-disclosure
+- Financial Disclosure
 - Market Data
 - Public Data
-- Free API
 - Open Data
 website: https://www.bargo.ai/
 ---

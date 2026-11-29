@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.7
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -152,7 +156,7 @@ modified: '2026-06-21'
 name: Serif Health
 nav: Providers
 network: true
-overview: 'Serif Health publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Distributions API, Rates API, and 2 more. Tagged areas include Healthcare, Price Transparency, Negotiated Rates, Payers, and Data.
+overview: 'Serif Health publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Distributions API, Rates API, and 2 more. Tagged areas include Healthcare, Price Transparency, Negotiated Rates, Payers, and Data.
 
 
   The Serif Health catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -163,7 +167,7 @@ plans:
 - name: Serif Health Plans Pricing
   plan_count: 4
   slug: serif-health-plans-pricing
-random_paper: 12
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Serif Health Rate Limits
@@ -183,7 +187,18 @@ rules:
   slug: serif-health-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 12.1
+      score: 4.7
+      weight: 0.15
+    base: 28.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.73
   coverage:
     artifact_dirs: 17
     catalog_earned: 41.5
@@ -193,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 49.6
+    contract_quality: 54.0
     developer_ergonomics: 22.6
-    discoverability: 60.0
-    operational_transparency: 7.9
-  previous_composite: 26.8
+    discoverability: 66.7
+    operational_transparency: 9.5
+  previous_composite: 27.7
   provenance:
     agentic_access: derived
     contracts:
@@ -213,9 +228,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

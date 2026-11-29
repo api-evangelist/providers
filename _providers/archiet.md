@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 288
+- acting_count: 287
   human_in_the_loop: 7
-  name: Archiet Agentic Access
-  operation_count: 515
+  name: ReqArchitect Agentic Access
+  operation_count: 518
   slug: archiet-agentic-access
-  summary_line: 515 operations · 288 acting · 7 human-in-the-loop
+  summary_line: 518 operations · 287 acting · 7 human-in-the-loop
 api_count: 1
 apis:
 - description: API for the Archiet AI‑Native Architecture‑to‑Code SaaS Platform
@@ -501,12 +505,32 @@ common:
   title: ''
   type: Contact
   url: https://archiet.ai/contact
+- group: commercial
+  href: https://artifacts.apis.io/archiet/terms/archiet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archiet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archiet/privacy/archiet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archiet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archiet/eligibility/archiet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archiet-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/archiet/data-license/archiet-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archiet-data-license.yml
 created: '2026-10-16'
 description: ReqArchitect provides an Architecture Intelligence Platform that helps teams manage application portfolios, model architectures using ArchiMate, and generate production-ready code. The platform offers three modules – Iyene for portfolio and capability mapping, Etione for requirements-to-Archimate and C4 diagramming, and Ifiok for code generation. Users can start for free, explore pricing per seat, and access resources like blogs, stories, and a roadmap. Archiet aims to rationalize portfolios, visualize architecture, and streamline delivery with AI‑assisted features.
 finops:
 - has_sources: true
   method: derived
-  name: Archiet Finops
+  name: ReqArchitect Finops
   primary_unit: ''
   service_category: ''
   slug: archiet-finops
@@ -522,18 +546,18 @@ modified: '2026-10-16'
 name: ReqArchitect
 nav: Providers
 network: true
-overview: 'ReqArchitect publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Ado API, AI Orchestration Application API, and 62 more. Tagged areas include Architecture, Platform, Portfolio Management, ArchiMate, and Code Generation.
+overview: 'ReqArchitect publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Admin API, Ado API, AI Orchestration Application API, and 62 more. Tagged areas include Architecture, Platform, Portfolio Management, ArchiMate, and Code Generation.
 
 
   The ReqArchitect catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ReqArchitect''s developer surface includes documentation, getting-started guide, authentication, pricing, engineering blog, and 23 more developer resources.'
+  ReqArchitect''s developer surface includes documentation, getting-started guide, authentication, pricing, engineering blog, and 27 more developer resources.'
 plans:
-- name: Archiet Plans Pricing
+- name: ReqArchitect Plans Pricing
   plan_count: 3
   slug: archiet-plans-pricing
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -549,23 +573,40 @@ rules:
   slug: archiet-rules
 score:
   band: developing
-  composite: 41.8
+  composite: 50.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 47.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.51
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 62.8
     catalog_earned_first_party: 12.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 25.6
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 49.5
+    contract_quality: 49.2
+    developer_ergonomics: 37.5
+    discoverability: 83.9
+    operational_transparency: 14.3
+  previous_composite: 50.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -581,21 +622,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/archiet/archiet-2026-11-03T121105.png
 security:
 - kind: authentication
-  name: Archiet Authentication
+  name: ReqArchitect Authentication
   slug: archiet-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Archiet Domain Security
+  name: ReqArchitect Domain Security
   slug: archiet-domain-security
   summary_line: TLSv1.3
 skill_count: 2

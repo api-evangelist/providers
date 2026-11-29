@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -115,11 +119,33 @@ apis:
   baseurl_source: spec
   description: The Plivo Account API exposes account-level details (auth ID, auth token, billing balance, address, account type, max-call configuration) and supports updating account properties.
   name: Plivo Account API
+  phrasing_intents:
+  - id: getAccount
+    intent: Get a Plivo account's details
+    question: What is the name, address and timezone of my Plivo account?
+  - id: updateAccount
+    intent: Update a Plivo account's details
+    question: How do I change the name or address on my Plivo account?
+  phrasing_ops: 2
   slug: plivo-account-api
 - baseURL: https://api.plivo.com/v1
   baseurl_source: spec
   description: The Plivo Message API sends and receives SMS, MMS, and WhatsApp messages, retrieves delivery status reports, and lists historical messages.
   name: Plivo Message API
+  phrasing_intents:
+  - id: listMessages
+    intent: List sent and received messages
+    question: Which SMS and MMS messages have I sent or received?
+  - id: sendMessage
+    intent: Send an SMS, MMS or WhatsApp message
+    question: How do I send an SMS to a phone number?
+  - id: getMessage
+    intent: Get a single message's details
+    question: What is the status of a specific message I sent?
+  - id: listMessageMedia
+    intent: List media attachments on an MMS
+    question: Which pictures or files came with an MMS message?
+  phrasing_ops: 4
   slug: plivo-message-api
 artifact_total: 37
 asyncapis:
@@ -143,6 +169,11 @@ collections:
   name: Plivo API
   slug: open-plivo
 common:
+- group: other
+  href: https://artifacts.apis.io/plivo/capabilities/plivo-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/plivo-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -290,6 +321,11 @@ common:
   title: ''
   type: MCPServer
   url: https://github.com/plivo/mcp
+- group: other
+  href: https://artifacts.apis.io/plivo/compliance/plivo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/plivo-compliance.yml
 created: '2026-05-08'
 description: Plivo is a global communications platform offering programmable Voice, Messaging (SMS/MMS/WhatsApp), SIP Trunking, Verify, and Lookup APIs, plus an AI Voice Agent platform. The HTTP API is available at https://api.plivo.com/v1/ with HTTP Basic Auth using Auth ID and Auth Token credentials.
 finops:
@@ -310,18 +346,18 @@ modified: '2026-05-29'
 name: Plivo
 nav: Providers
 network: true
-overview: 'Plivo publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Stream API, Account API, Message API, and 19 more. Tagged areas include Communications, CPaaS, Voice, SMS, and Messaging.
+overview: 'Plivo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Audio Stream API, Account API, Message API, and 19 more. Tagged areas include Communications, CPaaS, Voice, SMS, and Messaging.
 
 
   The Plivo catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Plivo''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 28 more developer resources.'
+  Plivo''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 30 more developer resources.'
 plans:
 - name: Plivo Plans Pricing
   plan_count: 3
   slug: plivo-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Plivo Rate Limits
@@ -340,10 +376,27 @@ rules:
     warn: 5
   slug: plivo-asyncapi-spectral-rules
 score:
-  band: thin
-  composite: 38.9
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 20.4
+      score: 9.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.42
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 37.5
     catalog_earned_first_party: 0.0
     catalog_gap: 77.5
@@ -351,13 +404,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 36.2
     contract_governance: 13.6
-    contract_quality: 54.8
+    contract_quality: 59.3
     developer_ergonomics: 41.7
-    discoverability: 48.3
-    operational_transparency: 42.1
-  previous_composite: 38.9
+    discoverability: 55.0
+    operational_transparency: 40.5
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -370,9 +423,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

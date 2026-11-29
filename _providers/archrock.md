@@ -1,18 +1,13 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_conflict: 'x-api-posture: private but 1 published API entry'
-  gated_source:
-  - onboarding
-  label: Paid · Open access
-  onboarding: open
-  pricing: paid
-  public: true
+  confidence: high
+  label: No public API program
+  onboarding: unknown
+  pricing: unknown
+  public: false
   source:
-  - finops
-  - rate-limits
-  - security
+  - plans
+  - https://www.archrock.com/sitemap.xml
   trial: false
   try_now: false
 agent_readiness:
@@ -25,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Machine-readable filing data for Archrock is available from the U.S. Securities and Exchange Commission, not from the company. The SEC EDGAR submissions API returns the full filing history for CIK 000
@@ -102,6 +101,26 @@ common:
   title: ''
   type: Support
   url: https://www.archrock.com/contact/
+- group: commercial
+  href: https://artifacts.apis.io/archrock/terms/archrock-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archrock-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archrock/privacy/archrock-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archrock-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archrock/eligibility/archrock-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archrock-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/archrock/data-license/archrock-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archrock-data-license.yml
 coverage:
   checked: '2026-09-04'
   detail: 'Archrock (NYSE: AROC) sells natural gas compression as a physical service — contract compression, field and shop aftermarket work, and compressor parts — and its complete 42-page sitemap contains no developer, API, docs, signup or pricing page; the api.archrock.com host named by the OpenAPI files in this repo has no DNS record at all.'
@@ -155,7 +174,7 @@ network: true
 overview: 'Archrock is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Natural Gas, Compression Services, Oil and Gas, Energy, and Industrial.
 
 
-  Archrock''s developer surface includes developer portal, engineering blog, support, and 9 more developer resources.'
+  Archrock''s developer surface includes developer portal, engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Archrock Plans Pricing
   plan_count: 0
@@ -176,38 +195,50 @@ press:
 - date: ''
   title: AI Power, LNG Growth Sparking Natural Gas Compression ...
   url: https://naturalgasintel.com/news/ai-power-lng-growth-sparking-natural-gas-compression-boom-for-archrock/
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 0
   name: Archrock Rate Limits
   slug: archrock-rate-limits
 score:
   band: emerging
-  composite: 15.6
+  composite: 17.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 18.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.34
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.7
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 29.8
+    developer_ergonomics: 33.3
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 16.3
+  previous_composite: 17.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

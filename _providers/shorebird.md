@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -159,6 +163,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/shorebird-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/shorebird/privacy/shorebird-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shorebird-privacy-policy.yml
 created: '2026-07-17'
 description: Shorebird is a code push (over-the-air update) service for Flutter apps that lets teams ship Dart code and asset fixes straight to users' devices in minutes, without waiting for App Store or Play Store review. It works across Android, iOS, macOS, Linux, and Windows and is driven by the Shorebird CLI and a web console, with staging tracks, percentage-based rollouts, instant rollback, and signed patches. Shorebird also offers Shorebird CI for automated Flutter builds and releases. The service is CLI/console-first (no public REST OpenAPI) and is backed by Accel.
 image: https://cdn.prod.website-files.com/694e589e299270321119525e/6967c87b2985d35fc4de9479_shared%20image.jpg
@@ -170,13 +179,24 @@ network: true
 overview: 'Shorebird is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, Flutter, Code Push, and OTA Updates.
 
 
-  Shorebird''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, CLI, and 19 more developer resources.'
-random_paper: 2
+  Shorebird''s developer surface includes engineering blog, documentation, getting-started guide, pricing, signup flow, support, CLI, and 20 more developer resources.'
+random_paper: 0
 score:
   band: thin
-  composite: 34.1
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 31.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.18
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -184,21 +204,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 71.4
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 34.1
+    operational_transparency: 19.0
+  previous_composite: 32.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

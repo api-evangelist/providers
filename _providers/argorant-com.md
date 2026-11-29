@@ -22,35 +22,40 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 65.0
-  scored_at: '2026-11-06'
+  score: 67.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 74
+- acting_count: 73
   human_in_the_loop: 1
-  name: Argorant Com Agentic Access
+  name: Argorant Agentic Access
   operation_count: 142
   slug: argorant-com-agentic-access
-  summary_line: 142 operations · 74 acting · 1 human-in-the-loop
+  summary_line: 142 operations · 73 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.argorant.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Who the key acts as, the plan, the credit balance, the request limits and the scopes. Free to call.
   name: Argorant Account API
   slug: argorant-com-account-api
@@ -129,7 +134,7 @@ apis:
   description: 'Get a signed HTTP call when something happens: a reply, a positive reply, a bounce, an export that is ready. Included from the Pro plan.'
   name: Argorant Webhooks API
   slug: argorant-com-webhooks-api
-artifact_total: 32
+artifact_total: 46
 asyncapis:
 - description: ''
   name: Argorant Com Webhooks
@@ -304,10 +309,49 @@ common:
   title: ''
   type: SignUp
   url: https://app.argorant.com/signup
+- group: commercial
+  href: https://artifacts.apis.io/argorant-com/terms/argorant-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/argorant-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/argorant-com/privacy/argorant-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/argorant-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/argorant-com/eligibility/argorant-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/argorant-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/argorant-com/ai-preferences/argorant-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/argorant-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/argorant-com/data-license/argorant-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/argorant-com-data-license.yml
 created: '2026-11-01'
 description: Argorant provides B2B outreach powered by AI, offering verified contact data, email verification, and campaign automation. The platform lets users find the right people, check every email, set up mailboxes, and run campaigns directly from the app or via Claude and ChatGPT. It offers a free trial, flexible pricing plans, and detailed documentation for developers.
+finops:
+- has_sources: true
+  method: derived
+  name: Argorant Finops
+  primary_unit: ''
+  service_category: ''
+  slug: argorant-com-finops
+  template: true
 image: https://argorant.com/argorant-favicon-padded-white-512.png
 json_schemas:
+- name: Account
+  property_count: 7
+  slug: argorant-com-account
+- name: BlocklistEntry
+  property_count: 9
+  slug: argorant-com-blocklist-entry
 - name: CampaignSummary
   property_count: 19
   slug: argorant-com-campaign-summary
@@ -320,12 +364,45 @@ json_schemas:
 - name: Export
   property_count: 25
   slug: argorant-com-export
+- name: FinderJob
+  property_count: 10
+  slug: argorant-com-finder-job
+- name: FinderResult
+  property_count: 8
+  slug: argorant-com-finder-result
+- name: InboxEvent
+  property_count: 13
+  slug: argorant-com-inbox-event
 - name: Mailbox
   property_count: 13
   slug: argorant-com-mailbox
+- name: Pagination
+  property_count: 6
+  slug: argorant-com-pagination
 - name: Person
   property_count: 19
   slug: argorant-com-person
+- name: ReplyStatus
+  property_count: 7
+  slug: argorant-com-reply-status
+- name: Suggestion
+  property_count: 3
+  slug: argorant-com-suggestion
+- name: VerificationQuote
+  property_count: 11
+  slug: argorant-com-verification-quote
+- name: VerificationRun
+  property_count: 8
+  slug: argorant-com-verification-run
+- name: WebhookDelivery
+  property_count: 9
+  slug: argorant-com-webhook-delivery
+- name: WebhookEvent
+  property_count: 0
+  slug: argorant-com-webhook-event
+- name: Webhook
+  property_count: 8
+  slug: argorant-com-webhook
 jsonld:
 - class_count: 33
   name: Argorant Com Context
@@ -336,21 +413,21 @@ modified: '2026-11-01'
 name: Argorant
 nav: Providers
 network: true
-overview: 'Argorant publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Blocklist API, Campaigns API, and 13 more. Tagged areas include B2B, Data, Email Verification, Artificial Intelligence, and Outreach.
+overview: 'Argorant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Blocklist API, Campaigns API, and 13 more. Tagged areas include B2B, Data, Email Verification, Artificial Intelligence, and Outreach.
 
 
   The Argorant catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Argorant''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 30 more developer resources.'
+  Argorant''s developer surface includes CLI, authentication, changelog, documentation, API reference, getting-started guide, support, and 35 more developer resources.'
 plans:
-- name: Argorant Com Plans Pricing
+- name: Argorant Plans Pricing
   plan_count: 5
   slug: argorant-com-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Argorant Com Rate Limits
+  name: Argorant Rate Limits
   slug: argorant-com-rate-limits
 rules:
 - authorship: generated
@@ -366,29 +443,52 @@ rules:
     warn: 7
   slug: argorant-com-rules
 scopes:
-- name: Argorant Com Scopes
+- name: Argorant Scopes
   scope_count: 0
   slug: argorant-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 61.5
+  band: exemplar
+  composite: 74.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 71.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.99
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 45
     catalog_earned: 86.8
     catalog_earned_first_party: 24.0
     catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -12.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 35.6
-    contract_quality: 76.0
-    developer_ergonomics: 55.2
-    discoverability: 66.1
-    operational_transparency: 60.5
-  previous_composite: 73.8
+    contract_quality: 79.2
+    developer_ergonomics: 77.9
+    discoverability: 73.2
+    operational_transparency: 73.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 74.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -404,21 +504,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Argorant Com Authentication
+  name: Argorant Authentication
   slug: argorant-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Argorant Com Domain Security
+  name: Argorant Domain Security
   slug: argorant-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

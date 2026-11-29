@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 5
   human_in_the_loop: 0
-  name: Spring Agentic Access
-  operation_count: 17
+  name: Spring Framework Agentic Access
+  operation_count: 26
   slug: spring-agentic-access
-  summary_line: 17 operations · 1 acting
+  summary_line: 26 operations · 5 acting
 api_count: 3
 apis:
 - description: Spring Data REST automatically exports Spring Data repository interfaces as RESTful hypermedia-driven APIs using HAL (Hypertext Application Language). It enables CRUD operations on domain entities thr
@@ -95,6 +99,7 @@ apis:
   slug: spring-mappings-api
 - baseURL: https://start.spring.io
   baseurl_source: spec
+  conformant_ops: 2
   description: Discover available project options and capabilities
   name: Spring Framework Metadata API
   slug: spring-metadata-api
@@ -289,21 +294,21 @@ created: '2026-05-02'
 description: Spring is the leading open-source application framework for Java. The Spring ecosystem provides a comprehensive programming and configuration model for modern Java-based enterprise applications, covering web MVC, data access, security, messaging, cloud-native patterns, and AI integrations. Spring Boot enables rapid application development with embedded servers and auto-configuration. Spring is maintained by VMware and hosted under the Spring Projects GitHub organization.
 examples:
 - key_count: 4
-  name: Spring Actuator Health Example
+  name: Spring Framework Actuator Health Example
   slug: spring-actuator-health-example
 - key_count: 6
-  name: Spring Circuit Breaker Example
+  name: Spring Framework Circuit Breaker Example
   slug: spring-circuit-breaker-example
 - key_count: 6
-  name: Spring Eureka Registration Example
+  name: Spring Framework Eureka Registration Example
   slug: spring-eureka-registration-example
 - key_count: 4
-  name: Spring Initializr Generate Example
+  name: Spring Framework Initializr Generate Example
   slug: spring-initializr-generate-example
 finops:
 - has_sources: true
   method: generated
-  name: Spring Finops
+  name: Spring Framework Finops
   primary_unit: ''
   service_category: Open-Source Framework
   slug: spring-finops
@@ -322,10 +327,10 @@ json_schemas:
   property_count: 8
   slug: spring-service-instance
 json_structures:
-- name: Spring Boot Application Structure
+- name: Spring Framework Boot Application Structure
   property_count: 0
   slug: spring-boot-application-structure
-- name: Spring Service Registry Structure
+- name: Spring Framework Service Registry Structure
   property_count: 0
   slug: spring-service-registry-structure
 jsonld:
@@ -338,7 +343,7 @@ modified: '2026-08-08'
 name: Spring Framework
 nav: Providers
 network: true
-overview: 'Spring Framework publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Beans API, Environment API, Health API, and 17 more. Tagged areas include Spring Framework, Artificial Intelligence, Cloud-Native, Enterprise, and Framework.
+overview: 'Spring Framework publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Beans API, Environment API, Health API, and 17 more. Tagged areas include Spring Framework, Artificial Intelligence, Cloud-Native, Enterprise, and Framework.
 
 
   The Spring Framework catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
@@ -346,13 +351,13 @@ overview: 'Spring Framework publishes 20 API contracts indexed on the [APIs.io](
 
   Spring Framework''s developer surface includes authentication, GitHub presence, documentation, engineering blog, release notes, Stack Overflow tag, and 16 more developer resources.'
 plans:
-- name: Spring Plans Pricing
+- name: Spring Framework Plans Pricing
   plan_count: 2
   slug: spring-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Spring Rate Limits
+  name: Spring Framework Rate Limits
   slug: spring-rate-limits
 rules:
 - authorship: unmarked
@@ -392,9 +397,26 @@ rules:
   slug: spring-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.05
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -402,13 +424,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 65.4
-    developer_ergonomics: 45.2
-    discoverability: 57.1
-    operational_transparency: 34.2
-  previous_composite: 40.0
+    contract_quality: 71.6
+    developer_ergonomics: 47.6
+    discoverability: 50.0
+    operational_transparency: 33.3
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     contracts:
@@ -422,8 +444,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -431,15 +453,15 @@ score:
 screenshot: https://apis.io/screenshots/spring/spring-2026-06-20T194408.png
 security:
 - kind: authentication
-  name: Spring Authentication
+  name: Spring Framework Authentication
   slug: spring-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Spring Domain Security
+  name: Spring Framework Domain Security
   slug: spring-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Spring Vulnerability Disclosure
+  name: Spring Framework Vulnerability Disclosure
   slug: spring-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: spring

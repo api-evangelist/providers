@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -90,6 +94,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/elyra-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/elyra/terms/elyra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elyra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elyra/privacy/elyra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elyra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elyra/compliance/elyra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elyra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elyra/eligibility/elyra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elyra-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elyra/ai-preferences/elyra-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elyra-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elyra/data-license/elyra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elyra-data-license.yml
 created: '2026-07-17'
 description: Elyra is an AI-powered restaurant operations and reservation platform, backed by Y Combinator (Spring 2026 batch) and founded in Stockholm by Felix Odeberg Glasenapp and Alan Mando. The product combines an AI voice agent that answers reservation phone calls, an email concierge that handles confirmations and follow-ups, guest intelligence that builds diner profiles from preferences and booking history, smart table-allocation and walk-in optimization, plus analytics and campaign outreach tooling. It serves restaurant groups primarily across Scandinavia, addressing the roughly 40% of incoming calls restaurants miss and the booking delays that follow. Elyra operates as a business-facing SaaS application at app.elyrasystems.com and does not currently publish a public developer API, SDK, or developer portal.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/elyra.png
@@ -101,13 +135,24 @@ network: true
 overview: 'Elyra is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Restaurant Technology, Reservations, Artificial Intelligence, and Hospitality.
 
 
-  Elyra''s developer surface includes support, engineering blog, changelog, signup flow, and 8 more developer resources.'
-random_paper: 13
+  Elyra''s developer surface includes support, engineering blog, changelog, signup flow, and 14 more developer resources.'
+random_paper: 21
 score:
   band: emerging
-  composite: 19.6
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 21.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.16
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,21 +160,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 26.3
-  previous_composite: 19.6
+    operational_transparency: 23.8
+  previous_composite: 21.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

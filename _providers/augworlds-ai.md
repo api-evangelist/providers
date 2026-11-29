@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 32.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Remote Model Context Protocol server (Streamable HTTP) at https://travel.augworlds.ai/mcp. Clients authenticate with OAuth 2.1 — the client registers itself and runs authorization_code + PKCE with a b
@@ -142,6 +146,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/augworlds-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/augworlds-ai/terms/augworlds-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/augworlds-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/augworlds-ai/privacy/augworlds-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/augworlds-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/augworlds-ai/eligibility/augworlds-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/augworlds-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/augworlds-ai/ai-preferences/augworlds-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/augworlds-ai-ai-preferences.yml
 created: '2026-09-19'
 description: Travel World is the agent-native travel product of Augmented Worlds (augworlds.ai), an invite-only private beta in which members get a personal travel agent that searches and compares real flights and hotels, checks airline flight status by number, pulls city guides, and shapes results with saved loyalty programs and preferences, then hands checkout to the member as a Stripe Link so nothing is charged without a human present. It is exposed to agents as a remote MCP server gated by OAuth 2.1 (dynamic client registration + PKCE) or a tvl_ personal access token, and as an A2A 1.0 agent card with a bearer-gated JSON-RPC endpoint, both on travel.augworlds.ai. No REST contract, SDK or CLI is published; membership is free but by invitation.
 image: https://travel.augworlds.ai/favicon.ico
@@ -157,26 +181,37 @@ network: true
 overview: 'Travel World is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Travel, Flights, Hotels, and Travel Agent.
 
 
-  Travel World''s developer surface includes pricing, documentation, signup flow, authentication, and 15 more developer resources.'
+  Travel World''s developer surface includes pricing, documentation, signup flow, authentication, and 19 more developer resources.'
 plans:
-- name: Augworlds Ai Plans Pricing
+- name: Travel World Plans Pricing
   plan_count: 1
   slug: augworlds-ai-plans-pricing
-random_paper: 7
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Augworlds Ai Rate Limits
+  name: Travel World Rate Limits
   slug: augworlds-ai-rate-limits
 scopes:
-- name: Augworlds Ai Scopes
+- name: Travel World Scopes
   scope_count: 6
   slug: augworlds-ai-scopes
   summary_line: 6 scopes
 score:
   band: thin
-  composite: 29.3
+  composite: 28.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 26.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.49
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 20
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -184,13 +219,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 68.3
     operational_transparency: 0.0
-  previous_composite: 29.3
+  previous_composite: 28.5
   provenance:
     conformance: first-party
     mcp: first-party
@@ -199,9 +234,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,11 +245,11 @@ score:
 screenshot: https://apis.io/screenshots/augworlds-ai/augworlds-ai-2026-10-11T100829.png
 security:
 - kind: authentication
-  name: Augworlds Ai Authentication
+  name: Travel World Authentication
   slug: augworlds-ai-authentication
   summary_line: oauth2/http · 3 schemes
 - kind: domain-security
-  name: Augworlds Ai Domain Security
+  name: Travel World Domain Security
   slug: augworlds-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: augworlds-ai

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bound
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 266
+- acting_count: 265
   human_in_the_loop: 9
   name: Virto Commerce Agentic Access
   operation_count: 452
   slug: virto-commerce-agentic-access
-  summary_line: 452 operations · 266 acting · 9 human-in-the-loop
+  summary_line: 452 operations · 265 acting · 9 human-in-the-loop
 api_count: 14
 apis:
 - baseURL: https://virtostart-demo-admin.govirto.com/api
@@ -698,6 +702,21 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/Virtocommerce/videos
+- group: commercial
+  href: https://artifacts.apis.io/virto-commerce/terms/virto-commerce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/virto-commerce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/virto-commerce/privacy/virto-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/virto-commerce-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/virto-commerce/data-license/virto-commerce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/virto-commerce-data-license.yml
 created: '2026-06-13'
 description: Virto Commerce is an open-source, API-first B2B e-commerce platform built on .NET Core. It provides REST and GraphQL APIs for catalog management, pricing, inventory, order management, customer organizations, marketing, payments, shipping, subscriptions, and complex B2B purchasing workflows including quotes, contracts, and approval routing. The modular architecture offers 100+ independently deployable modules covering the full commerce stack for enterprise deployments.
 finops:
@@ -727,13 +746,13 @@ modified: '2026-08-13'
 name: Virto Commerce
 nav: Providers
 network: true
-overview: 'Virto Commerce publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Companies and Contacts API, Inventory API, and 10 more. Tagged areas include B2B eCommerce, Catalog Management, Order Management, Pricing, and Inventory.
+overview: 'Virto Commerce publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Catalog API, Companies and Contacts API, Inventory API, and 10 more. Tagged areas include B2B eCommerce, Catalog Management, Order Management, Pricing, and Inventory.
 
 
   The Virto Commerce catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Virto Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, support, changelog, CLI, and 40 more developer resources.'
+  Virto Commerce''s developer surface includes authentication, documentation, engineering blog, pricing, support, changelog, CLI, and 43 more developer resources.'
 plans:
 - name: Virto Commerce Plans Pricing
   plan_count: 2
@@ -741,7 +760,7 @@ plans:
 - name: Virto Commerce Price Estimates
   plan_count: 0
   slug: virto-commerce-price-estimates
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 4
   name: Virto Commerce Rate Limits
@@ -766,9 +785,26 @@ scopes:
   summary_line: 84 scopes · password/clientCredentials
 score:
   band: exemplar
-  composite: 71.0
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 60.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.34
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 43
     catalog_earned: 75.5
     catalog_earned_first_party: 20.0
     catalog_gap: 39.5
@@ -776,13 +812,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 66.0
     contract_governance: 31.8
     contract_quality: 51.1
     developer_ergonomics: 80.4
     discoverability: 76.7
-    operational_transparency: 57.9
-  previous_composite: 71.0
+    operational_transparency: 54.8
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -798,9 +834,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,17 +43,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
   name: Wappalyzer Agentic Access
-  operation_count: 9
+  operation_count: 13
   slug: wappalyzer-agentic-access
-  summary_line: 9 operations · 3 acting
+  summary_line: 13 operations · 3 acting
 api_count: 2
 apis:
 - description: Analyze a single website URL for technology stack detection, returning a detailed breakdown of all identified technologies, frameworks, and platforms.
@@ -64,6 +68,7 @@ apis:
   slug: wappalyzer-dataset-api
 - baseURL: https://api.wappalyzer.com/v2
   baseurl_source: declared
+  conformant_ops: 3
   description: The four anonymous, unauthenticated technology and category reference endpoints on the v2 host — the technology directory (7,281 entries), a single technology profile, the category directory (106 entr
   name: Wappalyzer Metadata API
   phrasing_intents:
@@ -373,6 +378,26 @@ common:
   title: ''
   type: FinOps
   url: finops/wappalyzer-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/wappalyzer/terms/wappalyzer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wappalyzer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wappalyzer/privacy/wappalyzer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wappalyzer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wappalyzer/eligibility/wappalyzer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wappalyzer-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/wappalyzer/data-license/wappalyzer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wappalyzer-data-license.yml
 created: '2026-06-13'
 description: Technology detection REST API for identifying software, frameworks, CMS platforms, analytics tools, and other technologies used on any website. Provides programmatic access to technographic data via lookup, analyze, crawl, and dataset endpoints using a credit-based model.
 examples:
@@ -415,13 +440,13 @@ modified: '2026-08-14'
 name: Wappalyzer
 nav: Providers
 network: true
-overview: 'Wappalyzer publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Basics API, Lists API, and 7 more. Tagged areas include Technology Detection, Technographics, Website Analysis, CMS Detection, and Framework Detection.
+overview: 'Wappalyzer publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Metadata API, Basics API, Lists API, and 7 more. Tagged areas include Technology Detection, Technographics, Website Analysis, CMS Detection, and Framework Detection.
 
 
   The Wappalyzer catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Wappalyzer''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 38 more developer resources.'
+  Wappalyzer''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, support, pricing, and 42 more developer resources.'
 plans:
 - name: Wappalyzer Plans Pricing
   plan_count: 4
@@ -429,7 +454,7 @@ plans:
 - name: Wappalyzer Price Estimates
   plan_count: 0
   slug: wappalyzer-price-estimates
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Wappalyzer Rate Limits
@@ -448,23 +473,40 @@ rules:
   slug: wappalyzer-jsonschema-spectral-rules
 score:
   band: exemplar
-  composite: 69.5
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.39
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 88.2
     catalog_earned_first_party: 24.0
     catalog_gap: 26.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 28.0
     contract_quality: 81.0
     developer_ergonomics: 58.9
-    discoverability: 75.0
-    operational_transparency: 63.2
-  previous_composite: 68.1
+    discoverability: 85.0
+    operational_transparency: 59.5
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -481,8 +523,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

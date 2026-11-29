@@ -22,31 +22,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 27.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 322
+- acting_count: 319
   human_in_the_loop: 2
-  name: 30Mhz Agentic Access
+  name: 30MHz Agentic Access
   operation_count: 596
   slug: 30mhz-agentic-access
-  summary_line: 596 operations · 322 acting · 2 human-in-the-loop
+  summary_line: 596 operations · 319 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.30mhz.com/api
@@ -96,6 +100,7 @@ apis:
   slug: 30mhz-assembly-update-api
 - baseURL: https://api.30mhz.com/api
   baseurl_source: declared
+  conformant_ops: 0
   description: The authorization API from 30MHz — 15 operation(s) for authorization.
   name: 30MHz Authorization API
   slug: 30mhz-authorization-api
@@ -321,6 +326,7 @@ apis:
   slug: 30mhz-group-update-api
 - baseURL: https://api.30mhz.com/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The health API from 30MHz — 1 operation(s) for health.
   name: 30MHz Health API
   slug: 30mhz-health-api
@@ -838,12 +844,17 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/30mhz-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/30mhz/privacy/30mhz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/30mhz-privacy-policy.yml
 created: '2026-09-05'
 description: 30MHz is a Rotterdam-based horticulture technology company that builds a wireless sensor network and the ZENSIE data platform for greenhouse and controlled-environment growers. Battery-powered sensors capture temperature, humidity, PAR/light, CO2, substrate moisture and EC in the crop, stream it to ZENSIE over LoRa gateways, and surface it as dashboards, maps, alerts, cultivation strategies and AI-generated growing advice. The platform integrates with climate computers (Priva, Hoogendoorn, Ridder) and third-party data services such as Meteomatics weather, and exposes a public REST API — the ZENSIE API at api.30mhz.com — covering sensors, checks (data sources), data query and ingest, dashboards, widgets, organizations, notifications, locations, zones, cultivations, licensing and billing, so growers, advisors and technology partners can push data into the platform and pull it back out into their own systems.
 finops:
 - has_sources: true
   method: derived
-  name: 30Mhz Finops
+  name: 30MHz Finops
   primary_unit: location
   service_category: ''
   slug: 30mhz-finops
@@ -854,24 +865,24 @@ modified: '2026-10-06'
 name: 30MHz
 nav: Providers
 network: true
-overview: '30MHz publishes 127 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Agent API, App API, and 124 more. Tagged areas include Horticulture, Agriculture, AgTech, Sensors, and IoT.
+overview: '30MHz publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 127 APIs, including Admin API, Agent API, App API, and 124 more. Tagged areas include Horticulture, Agriculture, AgTech, Sensors, and IoT.
 
 
   The 30MHz catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  30MHz''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
+  30MHz''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, pricing, and 27 more developer resources.'
 plans:
-- name: 30Mhz Plans Pricing
+- name: 30MHz Plans Pricing
   plan_count: 5
   slug: 30mhz-plans-pricing
-- name: 30Mhz Price Estimates
+- name: 30MHz Price Estimates
   plan_count: 0
   slug: 30mhz-price-estimates
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 0
-  name: 30Mhz Rate Limits
+  name: 30MHz Rate Limits
   slug: 30mhz-rate-limits
 rules:
 - authorship: generated
@@ -887,23 +898,40 @@ rules:
     warn: 18
   slug: 30mhz-rules
 score:
-  band: strong
-  composite: 56.5
+  band: developing
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 52.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.33
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 59.6
     developer_ergonomics: 58.9
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -912,7 +940,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 55.2
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -928,9 +956,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -938,11 +966,11 @@ score:
 screenshot: https://apis.io/screenshots/30mhz/30mhz-2026-10-11T092036.png
 security:
 - kind: authentication
-  name: 30Mhz Authentication
+  name: 30MHz Authentication
   slug: 30mhz-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: 30Mhz Domain Security
+  name: 30MHz Domain Security
   slug: 30mhz-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -121,6 +125,11 @@ common:
   title: ''
   type: Website
   url: https://chift.eu/
+- group: other
+  href: https://artifacts.apis.io/chift/privacy/chift-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chift-privacy-policy.yml
 created: '2026-10-20'
 description: Chift provides a unified API platform that connects accounting, POS, payment, PMS, e‑commerce and invoicing systems. It offers ready‑made bidirectional data flows, real‑time synchronization, and AI‑ready endpoints, enabling developers to integrate financial tools quickly and securely across Europe.
 image: https://cdn.prod.website-files.com/6a660f0114a0e9b02b687041/6a660f0114a0e9b02b6870d1_37891d9a1e9909e69bbbcf930fe85429_OpenGraph-placeholder.jpg
@@ -132,42 +141,54 @@ network: true
 overview: 'Chift is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Integration, Fintech, and Automation.
 
 
-  Chift''s developer surface includes engineering blog, documentation, API reference, and 15 more developer resources.'
-random_paper: 22
+  Chift''s developer surface includes engineering blog, documentation, API reference, and 16 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 11.9
+  composite: 20.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 20.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.99
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.1
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 46.4
-    operational_transparency: 13.2
+    developer_ergonomics: 35.7
+    discoverability: 57.1
+    operational_transparency: 23.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 21.0
+  previous_composite: 20.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

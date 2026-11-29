@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nasa Cmr Agentic Access
+  name: NASA CMR Agentic Access
   operation_count: 10
   slug: nasa-cmr-agentic-access
   summary_line: 10 operations
@@ -166,21 +170,21 @@ created: '2026-06-13'
 description: NASA Common Metadata Repository (CMR) is a high-performance metadata system that catalogs Earth science data collections, granules, variables, services, and tools across NASA data centers. It provides REST, GraphQL, STAC, OpenSearch, and CSW interfaces for discovering, searching, and ingesting metadata for satellite and Earth observation datasets spanning decades of NASA missions.
 examples:
 - key_count: 10
-  name: Nasa Cmr Ingest Collection Request
+  name: NASA CMR Ingest Collection Request
   slug: nasa-cmr-ingest-collection-request
 - key_count: 3
-  name: Nasa Cmr Search Collections Response
+  name: NASA CMR Search Collections Response
   slug: nasa-cmr-search-collections-response
 - key_count: 3
-  name: Nasa Cmr Search Granules Response
+  name: NASA CMR Search Granules Response
   slug: nasa-cmr-search-granules-response
 - key_count: 7
-  name: Nasa Cmr Stac Landing Page
+  name: NASA CMR Stac Landing Page
   slug: nasa-cmr-stac-landing-page
 finops:
 - has_sources: false
   method: generated
-  name: Nasa Cmr Finops
+  name: NASA CMR Finops
   primary_unit: ''
   service_category: ''
   slug: nasa-cmr-finops
@@ -223,7 +227,7 @@ modified: '2026-06-13'
 name: NASA CMR
 nav: Providers
 network: true
-overview: 'NASA CMR publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Collections API, Data API, and 6 more. Tagged areas include NASA, Earth Science, Satellite Data, Remote Sensing, and Geospatial.
+overview: 'NASA CMR publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Capabilities API, Collections API, Data API, and 6 more. Tagged areas include NASA, Earth Science, Satellite Data, Remote Sensing, and Geospatial.
 
 
   The NASA CMR catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
@@ -231,13 +235,13 @@ overview: 'NASA CMR publishes 9 API contracts indexed on the [APIs.io](https://a
 
   NASA CMR''s developer surface includes documentation, engineering blog, and 13 more developer resources.'
 plans:
-- name: Nasa Cmr Plans Pricing
+- name: NASA CMR Plans Pricing
   plan_count: 3
   slug: nasa-cmr-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 6
-  name: Nasa Cmr Rate Limits
+  name: NASA CMR Rate Limits
   slug: nasa-cmr-rate-limits
 rules:
 - authorship: generated
@@ -253,7 +257,18 @@ rules:
   slug: nasa-cmr-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 33.4
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 35.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.98
   coverage:
     artifact_dirs: 17
     catalog_earned: 54.3
@@ -263,13 +278,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 9.8
-    contract_quality: 55.7
+    contract_quality: 61.8
     developer_ergonomics: 16.7
     discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 33.4
+    operational_transparency: 40.5
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     contracts:
@@ -282,9 +297,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -293,7 +308,7 @@ score:
 screenshot: https://apis.io/screenshots/nasa-cmr/nasa-cmr-2026-06-20T185946.png
 security:
 - kind: domain-security
-  name: Nasa Cmr Domain Security
+  name: NASA CMR Domain Security
   slug: nasa-cmr-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nasa-cmr

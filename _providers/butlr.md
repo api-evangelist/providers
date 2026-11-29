@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Butlr GraphQL API manages spatial assets and their configuration across the organization hierarchy - sites, buildings, floors, rooms, zones, hives, and sensors - plus asset tags and self-service w
@@ -210,6 +214,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/butlr/terms/butlr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/butlr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/butlr/privacy/butlr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/butlr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/butlr/eligibility/butlr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/butlr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/butlr/ai-preferences/butlr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/butlr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/butlr/data-license/butlr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/butlr-data-license.yml
 created: '2026-07-17'
 description: 'Butlr is an AI platform for privacy-first, heat-based (thermal) occupancy sensing that turns anonymous people-sensing into real-time space-utilization insight for workplaces, senior living, higher education, retail, and smart buildings. Its camera-free thermal sensors capture no personally identifiable information while powering occupancy, traffic, presence-time, and heatmap analytics. Butlr exposes an API-first platform: a GraphQL asset-management API for sites, buildings, floors, rooms, zones, hives, and sensors; a RESTful Reporting API (v3) for historical time-series occupancy; real-time webhooks for detections, traffic, and occupancy events; and an official Model Context Protocol (MCP) server for agent access. The company reports 30,000+ deployed sensors generating a billion data points daily across 100M+ square feet in 22 countries.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/butlr.png
@@ -228,8 +257,8 @@ overview: 'Butlr is listed with 2 APIs on the [APIs.io](https://apis.io/) networ
   The Butlr catalog on APIs.io includes 2 event-driven AsyncAPI specifications.
 
 
-  Butlr''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 1
+  Butlr''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, authentication, and 31 more developer resources.'
+random_paper: 7
 scopes:
 - name: Butlr Scopes
   scope_count: 12
@@ -237,9 +266,20 @@ scopes:
   summary_line: 12 scopes
 score:
   band: developing
-  composite: 45.4
+  composite: 47.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 43.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.33
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -247,13 +287,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 62.5
     discoverability: 71.7
-    operational_transparency: 44.7
-  previous_composite: 45.4
+    operational_transparency: 42.9
+  previous_composite: 47.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -264,8 +304,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

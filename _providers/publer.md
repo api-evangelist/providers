@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.3
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -273,34 +277,59 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://publer.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/publer/terms/publer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/publer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/publer/privacy/publer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/publer-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/publer/eligibility/publer-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/publer-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/publer/ai-preferences/publer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/publer-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/publer/data-license/publer-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/publer-data-license.yml
 created: '2026-06-25'
 description: 'Publer is a social-media scheduling and management platform for planning, creating, publishing and analyzing content across Facebook, Instagram, X/Twitter, LinkedIn, TikTok, YouTube, Pinterest, Threads, Bluesky, Mastodon, Google Business Profiles, WordPress and Telegram. The Publer API (v1) is a RESTful JSON interface at https://app.publer.com/api/v1 covering 21 operations: schedule and publish posts, update and delete them, manage connected social accounts and workspaces, upload and list media, resolve asynchronous jobs, and read analytics including post insights, hashtag performance, best times to post and competitor comparison. Authentication is an API key sent as Authorization: Bearer-API with a Publer-Workspace-Id header, scoped per key. Publer also ships a first-party hosted MCP server in beta. API access is limited to Enterprise plan users, Business plan users in good standing, and Top Ambassadors.'
 finops:
 - has_sources: true
-  method: generated
+  method: derived
   name: Publer Finops
   primary_unit: ''
-  service_category: Management and Governance
+  service_category: ''
   slug: publer-finops
-  template: false
+  template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/publer.png
 layout: provider
 modified: '2026-08-13'
 name: Publer
 nav: Providers
 network: true
-overview: 'Publer publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Analytics API, Competitors API, and 5 more. Tagged areas include Social Media, Scheduling, Publishing, Content Management, and Marketing.
+overview: 'Publer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Accounts API, Analytics API, Competitors API, and 5 more. Tagged areas include Social Media, Scheduling, Publishing, Content Management, and Marketing.
 
 
   The Publer catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Publer''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 26 more developer resources.'
+  Publer''s developer surface includes authentication, documentation, engineering blog, API reference, getting-started guide, support, pricing, and 31 more developer resources.'
 plans:
 - name: Publer Plans Pricing
   plan_count: 4
   slug: publer-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 18
   name: Publer Rate Limits
@@ -325,23 +354,40 @@ scopes:
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 46.3
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.49
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 65.5
     catalog_earned_first_party: 24.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.7
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 51.9
+    contract_quality: 58.5
     developer_ergonomics: 50.6
     discoverability: 71.7
-    operational_transparency: 50.0
-  previous_composite: 40.6
+    operational_transparency: 47.6
+  previous_composite: 48.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,10 +403,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

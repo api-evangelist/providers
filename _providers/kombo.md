@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 27.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 61
-  human_in_the_loop: 6
+- acting_count: 63
+  human_in_the_loop: 0
   name: Kombo Agentic Access
-  operation_count: 121
+  operation_count: 135
   slug: kombo-agentic-access
-  summary_line: 121 operations · 61 acting · 6 human-in-the-loop
+  summary_line: 135 operations · 63 acting
 api_count: 1
 apis:
 - baseURL: https://api.kombo.dev
@@ -2154,7 +2158,7 @@ modified: '2026-09-16'
 name: Kombo
 nav: Providers
 network: true
-overview: 'Kombo publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Apply API, Custom Endpoints API, General API, and 6 more. Tagged areas include Applicant Tracking, Embedded iPaaS, HRIS, LMS, and Payroll.
+overview: 'Kombo publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AI Apply API, Custom Endpoints API, General API, and 6 more. Tagged areas include Applicant Tracking, Embedded iPaaS, HRIS, LMS, and Payroll.
 
 
   The Kombo catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -2165,7 +2169,7 @@ plans:
 - name: Kombo Plans Pricing
   plan_count: 3
   slug: kombo-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 2
   name: Kombo Rate Limits
@@ -2184,23 +2188,40 @@ rules:
   slug: kombo-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 42.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.32
+      facet: regulatory
+      mean: 18.8
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 37.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.3
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 40.3
     catalog_earned_first_party: 0.0
     catalog_gap: 74.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 9.8
-    contract_quality: 53.2
+    contract_quality: 60.2
     developer_ergonomics: 47.6
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 40.4
+    operational_transparency: 19.0
+  previous_composite: 42.3
   provenance:
     agentic_access: derived
     contracts:
@@ -2214,8 +2235,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

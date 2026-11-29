@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Rootz developer dashboard (no public machine‑readable API contract found)
@@ -49,6 +53,11 @@ apis:
   slug: rootz-api
 artifact_total: 6
 common:
+- group: agent
+  href: https://artifacts.apis.io/rootz-global/mcp/rootz-global-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/rootz-global-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/rootz-global/plans/rootz-global-plans-pricing.yml
   title: ''
@@ -93,6 +102,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://rootz.global/terms
+- group: commercial
+  href: https://artifacts.apis.io/rootz-global/terms/rootz-global-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rootz-global-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rootz-global/privacy/rootz-global-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rootz-global-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rootz-global/eligibility/rootz-global-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rootz-global-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rootz-global/ai-preferences/rootz-global-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rootz-global-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rootz-global/data-license/rootz-global-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rootz-global-data-license.yml
 coverage:
   checked: '2026-10-29'
   detail: All attempted OpenAPI endpoints (e.g., https://dashboard.rootz.global/openapi.json) returned HTML pages, not a machine‑readable spec.
@@ -109,41 +143,52 @@ modified: '2026-10-29'
 name: rootz-global
 nav: Providers
 network: true
-overview: 'rootz-global is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Quality, DataOwnership, and Confidential Computing.
+overview: 'rootz-global is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Quality, Data Ownership, and Confidential Computing.
 
 
-  rootz-global''s developer surface includes documentation, engineering blog, and 8 more developer resources.'
+  rootz-global''s developer surface includes documentation, engineering blog, and 14 more developer resources.'
 plans:
-- name: Rootz Global Plans Pricing
+- name: rootz-global Plans Pricing
   plan_count: 7
   slug: rootz-global-plans-pricing
-random_paper: 20
+random_paper: 22
 rate_limits:
 - limit_count: 0
-  name: Rootz Global Rate Limits
+  name: rootz-global Rate Limits
   slug: rootz-global-rate-limits
 scopes:
-- name: Rootz Global Scopes
+- name: rootz-global Scopes
   scope_count: 0
   slug: rootz-global-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 16.6
+  composite: 20.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 20.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.89
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.9
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 57.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 65.2
+    developer_ergonomics: 11.9
+    discoverability: 68.3
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -151,18 +196,18 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 20.5
+  previous_composite: 20.9
   provenance:
     conformance: unknown
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -171,11 +216,11 @@ score:
 screenshot: https://apis.io/screenshots/rootz-global/rootz-global-2026-11-03T142406.png
 security:
 - kind: authentication
-  name: Rootz Global Authentication
+  name: rootz-global Authentication
   slug: rootz-global-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Rootz Global Domain Security
+  name: rootz-global Domain Security
   slug: rootz-global-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: rootz-global
@@ -183,7 +228,7 @@ tags:
 - Company
 - Artificial Intelligence
 - Quality
-- DataOwnership
+- Data Ownership
 - Confidential Computing
 website: https://rootz.global/
 ---

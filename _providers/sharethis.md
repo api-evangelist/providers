@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 41.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public, unauthenticated GET endpoint returning aggregate social sharing metrics for any URL — clicks and shares broken out per network (facebook, twitter, linkedin, pinterest, whatsapp and dozens more
@@ -228,12 +232,37 @@ common:
   title: ''
   type: MCPServer
   url: mcp/sharethis-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharethis/terms/sharethis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sharethis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sharethis/privacy/sharethis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sharethis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sharethis/eligibility/sharethis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sharethis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sharethis/ai-preferences/sharethis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sharethis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sharethis/data-license/sharethis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sharethis-data-license.yml
 created: '2026-08-27'
 description: ShareThis is a Palo Alto, California website-tools and audience-data company, founded in 2007 and now operating as a brand of Predactiv following the 2024 corporate rebrand. Its share, follow, reaction, image and video buttons are embedded across millions of publisher sites via a single sharethis.js loader, and the resulting real-time sharing behavior feeds the company's audience, analytics and targeting data products. For developers ShareThis publishes an OpenAPI 3.0.3-described Platform API for managing properties, app configurations, OAuth clients and AI summaries, an unauthenticated Social Share Count API, and a remote Model Context Protocol server at mcp.sharethis.com that exposes property and app management to AI agents over OAuth.
 finops:
 - has_sources: true
   method: derived
-  name: Sharethis Finops
+  name: ShareThis Finops
   primary_unit: ''
   service_category: ''
   slug: sharethis-finops
@@ -248,21 +277,21 @@ modified: '2026-08-27'
 name: ShareThis
 nav: Providers
 network: true
-overview: 'ShareThis publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Summary API, Apps API, Audience API, and 5 more. Tagged areas include Company, Social Sharing, Website Tools, Audience Data, and AdTech.
+overview: 'ShareThis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AI Summary API, Apps API, Audience API, and 5 more. Tagged areas include Company, Social Sharing, Website Tools, Audience Data, and AdTech.
 
 
   The ShareThis catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  ShareThis'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+  ShareThis'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
 plans:
-- name: Sharethis Plans Pricing
+- name: ShareThis Plans Pricing
   plan_count: 1
   slug: sharethis-plans-pricing
-random_paper: 11
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Sharethis Rate Limits
+  name: ShareThis Rate Limits
   slug: sharethis-rate-limits
 rules:
 - authorship: generated
@@ -278,29 +307,46 @@ rules:
     warn: 5
   slug: sharethis-rules
 scopes:
-- name: Sharethis Scopes
+- name: ShareThis Scopes
   scope_count: 1
   slug: sharethis-scopes
   summary_line: 1 scope
 score:
   band: developing
-  composite: 50.1
+  composite: 52.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 48.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.03
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 52.4
+    contract_quality: 57.0
     developer_ergonomics: 66.1
     discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 48.8
+    operational_transparency: 4.8
+  previous_composite: 52.0
   provenance:
     conformance: first-party
     contracts:
@@ -315,9 +361,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -325,11 +371,11 @@ score:
 screenshot: https://apis.io/screenshots/sharethis/sharethis-2026-09-02T155116.png
 security:
 - kind: authentication
-  name: Sharethis Authentication
+  name: ShareThis Authentication
   slug: sharethis-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Sharethis Domain Security
+  name: ShareThis Domain Security
   slug: sharethis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

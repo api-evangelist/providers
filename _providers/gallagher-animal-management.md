@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: na
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: na
+    idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: na
+    reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.3
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: REST API for Command Centre providing events, cardholders, view status, overrides, and inbound events, requiring API key and client certificates.
@@ -144,6 +148,11 @@ common:
   title: ''
   type: Blog
   url: https://am.gallagher.com/en-US/Knowledge-Hub/Articles
+- group: other
+  href: https://artifacts.apis.io/gallagher-animal-management/privacy/gallagher-animal-management-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/gallagher-animal-management-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: API documentation requires request for an API key and client certificates, with no public machine‑readable specification.
@@ -190,15 +199,15 @@ overview: 'Gallagher is listed with 2 APIs on the [APIs.io](https://apis.io/) ne
   The Gallagher catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Gallagher''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 16 more developer resources.'
+  Gallagher''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Gallagher Animal Management Plans Pricing
+- name: Gallagher Plans Pricing
   plan_count: 0
   slug: gallagher-animal-management-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Gallagher Animal Management Rate Limits
+  name: Gallagher Rate Limits
   slug: gallagher-animal-management-rate-limits
 rules:
 - authorship: generated
@@ -214,27 +223,38 @@ rules:
     warn: 1
   slug: gallagher-animal-management-rules
 scopes:
-- name: Gallagher Animal Management Scopes
+- name: Gallagher Scopes
   scope_count: 0
   slug: gallagher-animal-management-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 27.0
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 31.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.05
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 30
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 34.0
     contract_governance: 22.0
-    contract_quality: 21.9
-    developer_ergonomics: 26.2
-    discoverability: 65.2
+    contract_quality: 24.4
+    developer_ergonomics: 40.5
+    discoverability: 76.8
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -242,7 +262,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.8
+  previous_composite: 34.1
   provenance:
     conformance: derived
     contracts:
@@ -256,26 +276,26 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
-    reason: read_only
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/gallagher-animal-management/gallagher-animal-management-2026-11-03T132505.png
 security:
 - kind: authentication
-  name: Gallagher Animal Management Authentication
+  name: Gallagher Authentication
   slug: gallagher-animal-management-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Gallagher Animal Management Domain Security
+  name: Gallagher Domain Security
   slug: gallagher-animal-management-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Gallagher Animal Management Trust Center
+  name: Gallagher Trust Center
   slug: gallagher-animal-management-trust-center
   summary_line: SOC 2, ISO 27001, GDPR, FIPS 140
 slug: gallagher-animal-management

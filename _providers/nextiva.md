@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - baseURL: https://api.nextiva.com
@@ -282,6 +286,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/nextiva-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/nextiva/terms/nextiva-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nextiva-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nextiva/privacy/nextiva-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nextiva-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nextiva/compliance/nextiva-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nextiva-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nextiva/eligibility/nextiva-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nextiva-eligibility.yml
 created: '2026-07-31'
 description: 'Nextiva is a Scottsdale, Arizona based cloud communications and customer experience company whose NextOS / NEXT platform combines UCaaS business phone service, contact center (NCX), SMS and team messaging, voice AI agents, and conversation analytics for small business through enterprise. Its developer surface is the Nextiva Contact Center platform: a ReadMe-hosted developer portal at developer.nextiva.com publishing five REST OpenAPI 3.0 contracts (Provider Authentication, Provider Token Service, Workitem Service, Conversation, SMS Messaging) served from api.nextiva.com, alongside four frontend SDKs (Core, Web, React, React Native) that wrap the same backend over HTTP plus two WebSocket channels — an events socket for real-time workitem, offer, phone-state and live-transcription notifications, and an analytics socket for supervisory data.'
 finops:
@@ -298,13 +322,13 @@ modified: '2026-10-06'
 name: Nextiva
 nav: Providers
 network: true
-overview: 'Nextiva publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Call Management API, Campaigns API, and 7 more. Tagged areas include Company, Communications, Voice, Contact Center, and Customer Experience.
+overview: 'Nextiva publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Authentication API, Call Management API, Campaigns API, and 7 more. Tagged areas include Company, Communications, Voice, Contact Center, and Customer Experience.
 
 
   The Nextiva catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nextiva''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 30 more developer resources.'
+  Nextiva''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 34 more developer resources.'
 plans:
 - name: Nextiva Plans Pricing
   plan_count: 6
@@ -312,7 +336,7 @@ plans:
 - name: Nextiva Price Estimates
   plan_count: 0
   slug: nextiva-price-estimates
-random_paper: 23
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -328,23 +352,40 @@ rules:
   slug: nextiva-rules
 score:
   band: strong
-  composite: 58.7
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 20.4
+      score: 34.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.36
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 52.7
     developer_ergonomics: 61.3
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 55.9
+    operational_transparency: 35.7
+  previous_composite: 59.4
   provenance:
     conformance: derived
     contracts:
@@ -360,8 +401,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 34.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

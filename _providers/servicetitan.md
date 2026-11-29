@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
-  name: Servicetitan Agentic Access
+  name: ServiceTitan Agentic Access
   operation_count: 90
   slug: servicetitan-agentic-access
   summary_line: 90 operations · 37 acting
@@ -97,201 +101,551 @@ apis:
   baseurl_source: declared
   description: The Adjustments API from ServiceTitan — 1 operation(s) for adjustments.
   name: ServiceTitan Adjustments API
+  phrasing_intents:
+  - id: createAdjustment
+    intent: Record an inventory adjustment
+    question: How do I adjust inventory levels up or down for a warehouse?
+  phrasing_ops: 1
   slug: servicetitan-adjustments-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Appointment Assignments API from ServiceTitan — 3 operation(s) for appointment assignments.
   name: ServiceTitan Appointment Assignments API
+  phrasing_intents:
+  - id: listAppointmentAssignments
+    intent: List technician appointment assignments
+    question: Which technicians are assigned to a given appointment?
+  - id: assignTechnicians
+    intent: Assign technicians to an appointment
+    question: How do I assign several technicians to one appointment?
+  - id: unassignTechnicians
+    intent: Unassign technicians from an appointment
+    question: How do I remove technicians from an appointment?
+  phrasing_ops: 3
   slug: servicetitan-appointment-assignments-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Job appointments and visits
   name: ServiceTitan Appointments API
+  phrasing_intents:
+  - id: listAppointments
+    intent: List appointments
+    question: Which appointments are scheduled for a job?
+  - id: createAppointment
+    intent: Schedule an appointment
+    question: How do I schedule a technician visit for a job?
+  - id: getAppointment
+    intent: Get an appointment
+    question: What are the details of one appointment?
+  - id: updateAppointment
+    intent: Update an appointment's special instructions
+    question: How do I add special instructions to an existing appointment?
+  - id: rescheduleAppointment
+    intent: Reschedule an appointment
+    question: How do I move an appointment to a new time?
+  phrasing_ops: 5
   slug: servicetitan-appointments-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Attachments API from ServiceTitan — 1 operation(s) for attachments.
   name: ServiceTitan Attachments API
+  phrasing_intents:
+  - id: createEquipmentAttachment
+    intent: Attach a file to installed equipment
+    question: How do I attach a photo or document to a piece of installed equipment?
+  phrasing_ops: 1
   slug: servicetitan-attachments-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Customer-initiated booking requests
   name: ServiceTitan Bookings API
+  phrasing_intents:
+  - id: listBookings
+    intent: List service bookings
+    question: Which service bookings have been created or modified recently?
+  - id: createBooking
+    intent: Schedule a service booking
+    question: How do I schedule a technician visit for a customer?
+  phrasing_ops: 2
   slug: servicetitan-bookings-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Business Hours API from ServiceTitan — 1 operation(s) for business hours.
   name: ServiceTitan Business Hours API
+  phrasing_intents:
+  - id: getBusinessHours
+    intent: Get business hours
+    question: What are the business hours for my dispatch location?
+  phrasing_ops: 1
   slug: servicetitan-business-hours-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Business Units API from ServiceTitan — 2 operation(s) for business units.
   name: ServiceTitan Business Units API
+  phrasing_intents:
+  - id: listBusinessUnits
+    intent: List business units
+    question: What business units exist in my account?
+  - id: getBusinessUnit
+    intent: Get a business unit
+    question: How do I look up one business unit by ID?
+  phrasing_ops: 2
   slug: servicetitan-business-units-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Capacity API from ServiceTitan — 1 operation(s) for capacity.
   name: ServiceTitan Capacity API
+  phrasing_intents:
+  - id: getCapacity
+    intent: Get technician capacity for a date range
+    question: How much capacity do my technicians have this week?
+  phrasing_ops: 1
   slug: servicetitan-capacity-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Categories API from ServiceTitan — 1 operation(s) for categories.
   name: ServiceTitan Categories API
+  phrasing_intents:
+  - id: listCategories
+    intent: List flat-rate pricebook categories
+    question: What flat-rate categories are in my pricebook?
+  phrasing_ops: 1
   slug: servicetitan-categories-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Customer contact methods (phone, email)
   name: ServiceTitan Contacts API
+  phrasing_intents:
+  - id: listCustomerContacts
+    intent: List a customer's contacts
+    question: Who are the contacts on a customer account?
+  - id: createCustomerContact
+    intent: Add a contact to a customer account
+    question: How do I add a phone number or email to a customer's account?
+  phrasing_ops: 2
   slug: servicetitan-contacts-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Customer-of-record records
   name: ServiceTitan Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: Which customers were added or changed recently?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new residential or commercial customer?
+  - id: getCustomer
+    intent: Get a customer
+    question: What are the details of one customer?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's name or do-not-mail flag?
+  phrasing_ops: 4
   slug: servicetitan-customers-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Discounts And Fees API from ServiceTitan — 1 operation(s) for discounts and fees.
   name: ServiceTitan Discounts And Fees API
+  phrasing_intents:
+  - id: listDiscountsAndFees
+    intent: List discounts and fees
+    question: What discounts and fees are set up in the pricebook?
+  phrasing_ops: 1
   slug: servicetitan-discounts-and-fees-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Employees API from ServiceTitan — 1 operation(s) for employees.
   name: ServiceTitan Employees API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees
+    question: Who are the employees in my company?
+  phrasing_ops: 1
   slug: servicetitan-employees-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Equipment API from ServiceTitan — 2 operation(s) for equipment.
   name: ServiceTitan Equipment API
+  phrasing_intents:
+  - id: listEquipment
+    intent: List flat-rate equipment
+    question: What equipment is in the technician pricebook?
+  - id: getEquipment
+    intent: Get flat-rate equipment
+    question: What are the details of one equipment item?
+  phrasing_ops: 2
   slug: servicetitan-equipment-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The GL Accounts API from ServiceTitan — 1 operation(s) for gl accounts.
   name: ServiceTitan GL Accounts API
+  phrasing_intents:
+  - id: listGlAccounts
+    intent: List general ledger accounts
+    question: What general ledger accounts are set up in ServiceTitan?
+  phrasing_ops: 1
   slug: servicetitan-gl-accounts-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The GPS API from ServiceTitan — 1 operation(s) for gps.
   name: ServiceTitan GPS API
+  phrasing_intents:
+  - id: listGpsPings
+    intent: List a technician's GPS pings
+    question: Can I see where a technician was tracked between two times?
+  phrasing_ops: 1
   slug: servicetitan-gps-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Installed Equipment API from ServiceTitan — 2 operation(s) for installed equipment.
   name: ServiceTitan Installed Equipment API
+  phrasing_intents:
+  - id: listInstalledEquipment
+    intent: List installed equipment at locations
+    question: Which HVAC equipment is installed at my customer locations?
+  - id: createInstalledEquipment
+    intent: Install equipment at a location
+    question: How do I record a new furnace installed at a customer's home?
+  - id: getInstalledEquipment
+    intent: Get installed equipment
+    question: What serial number and model are on a piece of installed equipment?
+  - id: updateInstalledEquipment
+    intent: Update installed equipment
+    question: Can I change the model or serial number of installed equipment?
+  phrasing_ops: 4
   slug: servicetitan-installed-equipment-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Invoices API from ServiceTitan — 3 operation(s) for invoices.
   name: ServiceTitan Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have been created for a job?
+  - id: getInvoice
+    intent: Get an invoice
+    question: How do I view one invoice by ID?
+  - id: updateInvoice
+    intent: Change an invoice's date or summary
+    question: Can I change the due date on an invoice?
+  - id: updateInvoiceItems
+    intent: Replace the items on an invoice
+    question: How do I replace the line items on an invoice?
+  phrasing_ops: 4
   slug: servicetitan-invoices-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Job type definitions
   name: ServiceTitan Job Types API
+  phrasing_intents:
+  - id: listJobTypes
+    intent: List job types
+    question: What job types are available for scheduling work orders?
+  phrasing_ops: 1
   slug: servicetitan-job-types-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Service jobs (work orders)
   name: ServiceTitan Jobs API
+  phrasing_intents:
+  - id: listJobs
+    intent: List jobs
+    question: Which jobs were created or modified recently?
+  - id: createJob
+    intent: Create a job
+    question: How do I create a new job for a customer?
+  - id: getJob
+    intent: Get a job
+    question: What are the details of a specific job?
+  - id: updateJob
+    intent: Update a job
+    question: Can I change the priority of an existing job?
+  - id: cancelJob
+    intent: Cancel a job
+    question: How do I cancel a job?
+  - id: holdJob
+    intent: Hold a job
+    question: Can I put a job on hold?
+  - id: getJobHistory
+    intent: Get a job's history
+    question: What has happened to a job over time?
+  - id: listJobCancelReasons
+    intent: List job cancel reasons
+    question: What reasons can I choose when cancelling a job?
+  phrasing_ops: 8
   slug: servicetitan-jobs-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Journal Entries API from ServiceTitan — 1 operation(s) for journal entries.
   name: ServiceTitan Journal Entries API
+  phrasing_intents:
+  - id: listJournalEntries
+    intent: List journal entries
+    question: Can I pull the general ledger journal entries from ServiceTitan?
+  phrasing_ops: 1
   slug: servicetitan-journal-entries-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Pre-customer lead records
   name: ServiceTitan Leads API
+  phrasing_intents:
+  - id: listLeads
+    intent: List leads
+    question: Which leads have I not worked on yet?
+  - id: createLead
+    intent: Create a lead
+    question: How do I add a new lead from a form submission?
+  - id: dismissLead
+    intent: Dismiss a lead
+    question: How do I mark a lead as not a good fit?
+  phrasing_ops: 3
   slug: servicetitan-leads-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Customer service locations and addresses
   name: ServiceTitan Locations API
+  phrasing_intents:
+  - id: listLocations
+    intent: List customer locations
+    question: Which locations belong to a customer?
+  - id: createLocation
+    intent: Create a customer location
+    question: How do I add a new location for a customer?
+  - id: getLocation
+    intent: Get a customer location
+    question: What address is stored for a location?
+  - id: updateLocation
+    intent: Update a customer location
+    question: How do I change the address of an existing location?
+  phrasing_ops: 4
   slug: servicetitan-locations-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Materials API from ServiceTitan — 2 operation(s) for materials.
   name: ServiceTitan Materials API
+  phrasing_intents:
+  - id: listMaterials
+    intent: List materials in the pricebook
+    question: What materials are in the technician pricebook?
+  - id: createMaterial
+    intent: Add a material to the pricebook
+    question: How do I add a new material to the technician pricebook?
+  - id: getMaterial
+    intent: Get a material
+    question: What cost and price does a particular material have?
+  - id: updateMaterial
+    intent: Update a material
+    question: How do I change the price of an existing material?
+  phrasing_ops: 4
   slug: servicetitan-materials-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Payments API from ServiceTitan — 3 operation(s) for payments.
   name: ServiceTitan Payments API
+  phrasing_intents:
+  - id: listPayments
+    intent: List payments
+    question: Which payments have been recorded in ServiceTitan?
+  - id: createPayment
+    intent: Record a payment
+    question: How do I record a customer's payment against an invoice?
+  - id: getPayment
+    intent: Get a payment
+    question: What amount and type is a specific payment?
+  - id: updatePayment
+    intent: Update a payment
+    question: Can I correct the amount on a payment I already recorded?
+  - id: listPaymentTypes
+    intent: List payment types
+    question: What payment types can I record, like cash or credit card?
+  phrasing_ops: 5
   slug: servicetitan-payments-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Multi-job projects
   name: ServiceTitan Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List service projects
+    question: What service projects exist?
+  - id: createProject
+    intent: Create a project
+    question: How do I create a new project for a customer?
+  - id: getProject
+    intent: Get a project
+    question: What are the details of a project?
+  phrasing_ops: 3
   slug: servicetitan-projects-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Purchase Orders API from ServiceTitan — 2 operation(s) for purchase orders.
   name: ServiceTitan Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have I placed with a vendor?
+  - id: createPurchaseOrder
+    intent: Create a purchase order
+    question: How do I order parts from a vendor?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: What items and status does a purchase order have?
+  phrasing_ops: 3
   slug: servicetitan-purchase-orders-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Receipts API from ServiceTitan — 1 operation(s) for receipts.
   name: ServiceTitan Receipts API
+  phrasing_intents:
+  - id: createReceipt
+    intent: Record a purchase order receipt
+    question: How do I record that a purchase order has arrived?
+  phrasing_ops: 1
   slug: servicetitan-receipts-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Services API from ServiceTitan — 2 operation(s) for services.
   name: ServiceTitan Services API
+  phrasing_intents:
+  - id: listServices
+    intent: List flat-rate services
+    question: Which flat-rate services are in my technician pricebook?
+  - id: createService
+    intent: Add a flat-rate service
+    question: How do I add a new flat-rate service to the pricebook?
+  - id: getService
+    intent: Get a flat-rate service
+    question: What are the details of one flat-rate service?
+  - id: updateService
+    intent: Update a flat-rate service
+    question: How do I change the price of a flat-rate service?
+  - id: deleteService
+    intent: Delete a flat-rate service
+    question: How do I remove a flat-rate service from the pricebook?
+  phrasing_ops: 5
   slug: servicetitan-services-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Tag Types API from ServiceTitan — 1 operation(s) for tag types.
   name: ServiceTitan Tag Types API
+  phrasing_intents:
+  - id: listTagTypes
+    intent: List tag types
+    question: What tag types are available for tagging records?
+  phrasing_ops: 1
   slug: servicetitan-tag-types-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: Tag types and customer tagging
   name: ServiceTitan Tags API
+  phrasing_intents:
+  - id: listTagTypes
+    intent: List tag types
+    question: What tag types are available for tagging contacts and customers?
+  phrasing_ops: 1
   slug: servicetitan-tags-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Tax Zones API from ServiceTitan — 1 operation(s) for tax zones.
   name: ServiceTitan Tax Zones API
+  phrasing_intents:
+  - id: listTaxZones
+    intent: List tax zones
+    question: Which tax zones are set up for my accounting?
+  phrasing_ops: 1
   slug: servicetitan-tax-zones-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Technician Shifts API from ServiceTitan — 1 operation(s) for technician shifts.
   name: ServiceTitan Technician Shifts API
+  phrasing_intents:
+  - id: listTechnicianShifts
+    intent: List technician shifts
+    question: Which technician shifts are scheduled for today?
+  - id: createTechnicianShift
+    intent: Create a technician shift
+    question: How do I schedule a technician for a shift?
+  phrasing_ops: 2
   slug: servicetitan-technician-shifts-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Technicians API from ServiceTitan — 2 operation(s) for technicians.
   name: ServiceTitan Technicians API
+  phrasing_intents:
+  - id: listTechnicians
+    intent: List technicians
+    question: Which technicians are set up in ServiceTitan?
+  - id: createTechnician
+    intent: Create a technician
+    question: How do I add a new technician to a business unit?
+  - id: getTechnician
+    intent: Get a technician
+    question: What are the details of a specific technician?
+  - id: updateTechnician
+    intent: Update a technician
+    question: How do I deactivate a technician?
+  phrasing_ops: 4
   slug: servicetitan-technicians-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Transfers API from ServiceTitan — 1 operation(s) for transfers.
   name: ServiceTitan Transfers API
+  phrasing_intents:
+  - id: createTransfer
+    intent: Transfer inventory between warehouses
+    question: How do I move stock from one warehouse to another?
+  phrasing_ops: 1
   slug: servicetitan-transfers-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Trucks API from ServiceTitan — 1 operation(s) for trucks.
   name: ServiceTitan Trucks API
+  phrasing_intents:
+  - id: listTrucks
+    intent: List inventory trucks
+    question: Which trucks are in my inventory?
+  phrasing_ops: 1
   slug: servicetitan-trucks-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The User Roles API from ServiceTitan — 1 operation(s) for user roles.
   name: ServiceTitan User Roles API
+  phrasing_intents:
+  - id: listUserRoles
+    intent: List user roles
+    question: What user roles exist in my ServiceTitan tenant?
+  phrasing_ops: 1
   slug: servicetitan-user-roles-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Vendors API from ServiceTitan — 1 operation(s) for vendors.
   name: ServiceTitan Vendors API
+  phrasing_intents:
+  - id: listVendors
+    intent: List inventory vendors
+    question: Which vendors do we buy inventory from?
+  phrasing_ops: 1
   slug: servicetitan-vendors-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Warehouses API from ServiceTitan — 1 operation(s) for warehouses.
   name: ServiceTitan Warehouses API
+  phrasing_intents:
+  - id: listWarehouses
+    intent: List inventory warehouses
+    question: Which inventory warehouses does ServiceTitan track?
+  phrasing_ops: 1
   slug: servicetitan-warehouses-api
 - baseURL: https://api.servicetitan.io/crm/v2/{tenant}/
   baseurl_source: declared
   description: The Zones API from ServiceTitan — 1 operation(s) for zones.
   name: ServiceTitan Zones API
+  phrasing_intents:
+  - id: listZones
+    intent: List dispatch zones
+    question: What dispatch zones are set up for my account?
+  phrasing_ops: 1
   slug: servicetitan-zones-api
 artifact_total: 176
 collections:
@@ -770,17 +1124,22 @@ common:
   title: ''
   type: Environments
   url: ''
+- group: other
+  href: https://artifacts.apis.io/servicetitan/privacy/servicetitan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/servicetitan-privacy-policy.yml
 created: '2026-05-25T00:00:00.000Z'
 description: ServiceTitan is the operating system for the trades — all-in-one field service management software for residential and commercial contractors in HVAC, plumbing, electrical, roofing, garage door, pest control, refrigeration, fire & life safety, septic, landscape, and other service-based industries. The platform unifies CRM, dispatch, scheduling, job management, pricebook, mobile field execution, invoicing, payments, payroll, marketing attribution, memberships, service agreements, reporting, and Contact Center / Voice Agent capabilities behind a tenant-scoped V2 REST API surface accessed via OAuth 2.0 client credentials and a per-application App Key. ServiceTitan is the parent of FieldRoutes (pest), Aspire (landscape), and Convex (commercial sales), and ships Conduit as its integration platform.
 examples:
 - key_count: 2
-  name: Servicetitan Customer Create Example
+  name: ServiceTitan Customer Create Example
   slug: servicetitan-customer-create-example
 - key_count: 2
-  name: Servicetitan Invoice List Example
+  name: ServiceTitan Invoice List Example
   slug: servicetitan-invoice-list-example
 - key_count: 2
-  name: Servicetitan Job Create Example
+  name: ServiceTitan Job Create Example
   slug: servicetitan-job-create-example
 features:
 - All-in-one field service management for residential and commercial trades
@@ -798,7 +1157,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Servicetitan Finops
+  name: ServiceTitan Finops
   primary_unit: ''
   service_category: ''
   slug: servicetitan-finops
@@ -842,21 +1201,21 @@ modified: '2026-05-25'
 name: ServiceTitan
 nav: Providers
 network: true
-overview: 'ServiceTitan publishes 55 API contracts indexed on the [APIs.io](https://apis.io/) network, including Adjustments API, Appointment Assignments API, Appointments API, and 52 more. Tagged areas include Field Service Management, Trade, HVAC, Plumbing, and Electrical.
+overview: 'ServiceTitan publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 55 APIs, including Adjustments API, Appointment Assignments API, Appointments API, and 52 more. Tagged areas include Field Service Management, Trade, HVAC, Plumbing, and Electrical.
 
 
   The ServiceTitan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ServiceTitan''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, pricing, tooling, and 41 more developer resources.'
+  ServiceTitan''s developer surface includes authentication, developer portal, getting-started guide, documentation, engineering blog, pricing, tooling, and 42 more developer resources.'
 plans:
-- name: Servicetitan Plans Pricing
+- name: ServiceTitan Plans Pricing
   plan_count: 3
   slug: servicetitan-plans-pricing
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Servicetitan Rate Limits
+  name: ServiceTitan Rate Limits
   slug: servicetitan-rate-limits
 rules:
 - authorship: generated
@@ -871,15 +1230,32 @@ rules:
     warn: 3
   slug: servicetitan-jsonschema-spectral-rules
 scopes:
-- name: Servicetitan Scopes
+- name: ServiceTitan Scopes
   scope_count: 0
   slug: servicetitan-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 57.1
+  composite: 54.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.3
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 78.8
     catalog_earned_first_party: 12.0
     catalog_gap: 36.3
@@ -887,13 +1263,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 63.8
     contract_governance: 23.5
-    contract_quality: 55.1
+    contract_quality: 62.0
     developer_ergonomics: 51.2
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 57.1
+    discoverability: 78.6
+    operational_transparency: 23.8
+  previous_composite: 54.3
   provenance:
     agentic_access: derived
     contracts:
@@ -906,9 +1282,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -916,11 +1292,11 @@ score:
 screenshot: https://apis.io/screenshots/servicetitan/servicetitan-2026-06-20T193732.png
 security:
 - kind: authentication
-  name: Servicetitan Authentication
+  name: ServiceTitan Authentication
   slug: servicetitan-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Servicetitan Domain Security
+  name: ServiceTitan Domain Security
   slug: servicetitan-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: servicetitan

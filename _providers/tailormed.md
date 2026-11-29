@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 35.1
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: REST API for exchanging patient, prescription, encounter and assistance-program application data between a health system, clinic or pharmacy and the TailorMed platform. Part of TailorMed's DTA (Data T
@@ -167,12 +171,37 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/tailormed-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/tailormed/terms/tailormed-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tailormed-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tailormed/privacy/tailormed-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tailormed-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tailormed/eligibility/tailormed-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tailormed-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tailormed/ai-preferences/tailormed-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tailormed-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tailormed/data-license/tailormed-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tailormed-data-license.yml
 created: '2026-08-29'
 description: TailorMed is a medication success platform that removes access, affordability and adherence barriers across the patient medication journey. Its software connects patients, health systems, clinics, pharmacies and life sciences companies to financial assistance, copay, foundation and free-drug programs, and keeps patient, prescription and program data in sync with the record of care via HL7/FHIR, a REST API, or SFTP file exchange. The product line spans TailorMed Core, Connect, Complete, Amplify and Alliance. TailorMed runs a versioned integration program — an Application Data API, a Claims Data API, a webhook guide and an HL7/FHIR data exchange — documented on a customer-only Implementation Hub; no machine-readable contract is published publicly.
 finops:
 - has_sources: true
   method: derived
-  name: Tailormed Finops
+  name: TailorMed Finops
   primary_unit: ''
   service_category: ''
   slug: tailormed-finops
@@ -189,26 +218,37 @@ overview: 'TailorMed is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The TailorMed catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  TailorMed''s developer surface includes documentation, API reference, engineering blog, authentication, changelog, and 18 more developer resources.'
+  TailorMed''s developer surface includes documentation, API reference, engineering blog, authentication, changelog, and 23 more developer resources.'
 plans:
-- name: Tailormed Plans Pricing
+- name: TailorMed Plans Pricing
   plan_count: 0
   slug: tailormed-plans-pricing
-random_paper: 1
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Tailormed Rate Limits
+  name: TailorMed Rate Limits
   slug: tailormed-rate-limits
 scopes:
-- name: Tailormed Scopes
+- name: TailorMed Scopes
   scope_count: 8
   slug: tailormed-scopes
   summary_line: 8 scopes
 score:
   band: developing
-  composite: 41.8
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.64
+      facet: regulatory
+      mean: 12.1
+      score: 43.0
+      weight: 0.15
+    base: 38.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.48
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -216,13 +256,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 40.5
     discoverability: 62.5
-    operational_transparency: 23.7
-  previous_composite: 41.8
+    operational_transparency: 21.4
+  previous_composite: 43.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -237,9 +277,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 47.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 43.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,11 +288,11 @@ score:
 screenshot: https://apis.io/screenshots/tailormed/tailormed-2026-09-02T162452.png
 security:
 - kind: authentication
-  name: Tailormed Authentication
+  name: TailorMed Authentication
   slug: tailormed-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Tailormed Domain Security
+  name: TailorMed Domain Security
   slug: tailormed-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tailormed

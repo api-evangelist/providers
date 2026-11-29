@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: WellKnown
   url: well-known/coris-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/coris/terms/coris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coris/privacy/coris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coris/compliance/coris-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coris-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/coris/eligibility/coris-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coris-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/coris/data-license/coris-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coris-data-license.yml
 created: '2026-07-17'
 description: Coris is an AI platform for merchant and payment risk, providing modern risk infrastructure for vertical SaaS platforms, payment processors, ISOs, PayFacs, and sponsor banks. Its MerchantProfiler product returns 100+ structured data attributes on any business — pulled from Secretary of State records, online presence, customer reviews, website/content signals, adverse media, and operational data — to power faster, more accurate merchant onboarding, KYB, underwriting, and ongoing risk monitoring. The platform also spans transaction monitoring, AI risk agents, and managed risk workflows, exposed through both a no-code console and REST APIs so customers can automate the full merchant lifecycle. Founded in 2022 and based in Palo Alto, Coris is backed by Lux Capital, Exponent Founders Capital, and Y Combinator, and works with companies including GoFundMe, Kajabi, Clio, and Cherry. Developer documentation is published on a password-gated ReadMe portal; this profile was enriched from
   public surfaces (marketing site, status page, trust center, legal pages).
@@ -112,32 +141,43 @@ network: true
 overview: 'Coris is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Risk Management, Fraud Prevention, and Payments.
 
 
-  Coris'' developer surface includes documentation, engineering blog, signup flow, and 10 more developer resources.'
-random_paper: 16
+  Coris'' developer surface includes documentation, engineering blog, signup flow, and 15 more developer resources.'
+random_paper: 24
 score:
   band: emerging
-  composite: 12.3
+  composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.92
+      facet: regulatory
+      mean: 19.5
+      score: 6.7
+      weight: 0.15
+    base: 16.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.88
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.9
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 51.7
-    operational_transparency: 7.9
+    discoverability: 58.3
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.2
+  previous_composite: 14.9
   provenance:
     mcp: first-party
   regulatory:
@@ -145,9 +185,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

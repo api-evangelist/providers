@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Freeagent Agentic Access
+  name: FreeAgent Agentic Access
   operation_count: 23
   slug: freeagent-agentic-access
   summary_line: 23 operations · 15 acting
@@ -57,16 +61,76 @@ apis:
   baseurl_source: declared
   description: The Contacts API from FreeAgent — 2 operation(s) for contacts.
   name: FreeAgent Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: Which customers and suppliers do I have in FreeAgent?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new customer or supplier?
+  - id: getContact
+    intent: Get a contact
+    question: What details are stored for one contact?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change a customer's email address?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a customer or supplier?
+  phrasing_ops: 5
   slug: freeagent-contacts-api
 - baseURL: https://api.freeagent.com/v2
   baseurl_source: declared
   description: The Invoices API from FreeAgent — 10 operation(s) for invoices.
   name: FreeAgent Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices have I sent to a particular client?
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I create a new invoice for a customer?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of a specific invoice?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: Can I change the items or totals on an existing invoice?
+  - id: deleteInvoice
+    intent: Delete an invoice
+    question: Can I delete an invoice I no longer need?
+  - id: getInvoicePdf
+    intent: Download an invoice as PDF
+    question: Can I download an invoice as a PDF to send to a client?
+  - id: invoiceMarkAsSent
+    intent: Mark an invoice as sent
+    question: How do I mark an invoice as sent to a client?
+  - id: invoiceMarkAsScheduled
+    intent: Schedule an invoice for sending
+    question: Can I schedule an invoice to be sent on a future date?
+  phrasing_ops: 13
   slug: freeagent-invoices-api
 - baseURL: https://api.freeagent.com/v2
   baseurl_source: declared
   description: The Bank Accounts API from FreeAgent — 2 operation(s) for bank accounts.
   name: FreeAgent Bank Accounts API
+  phrasing_intents:
+  - id: listBankAccounts
+    intent: List bank accounts
+    question: Which bank accounts are set up in my FreeAgent account?
+  - id: createBankAccount
+    intent: Add a bank account
+    question: How do I add a new bank account to FreeAgent?
+  - id: getBankAccount
+    intent: Get a bank account
+    question: What are the details of one bank account?
+  - id: updateBankAccount
+    intent: Update a bank account
+    question: How do I change the details of an existing bank account?
+  - id: deleteBankAccount
+    intent: Delete a bank account
+    question: How do I remove a bank account from FreeAgent?
+  phrasing_ops: 5
   slug: freeagent-bank-accounts-api
 artifact_total: 14
 collections:
@@ -157,7 +221,7 @@ modified: '2026-05-11'
 name: FreeAgent
 nav: Providers
 network: true
-overview: 'FreeAgent publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API, Contacts API, Invoices API, and 1 more. Tagged areas include Accounting, Small Business, Invoicing, Bookkeeping, and Expenses.
+overview: 'FreeAgent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including REST API, Contacts API, Invoices API, and 1 more. Tagged areas include Accounting, Small Business, Invoicing, Bookkeeping, and Expenses.
 
 
   The FreeAgent catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -179,15 +243,32 @@ rules:
     warn: 1
   slug: freeagent-rules
 scopes:
-- name: Freeagent Scopes
+- name: FreeAgent Scopes
   scope_count: 0
   slug: freeagent-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.0
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.31
+      facet: regulatory
+      mean: 18.8
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.24
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -195,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 46.3
+    contract_quality: 52.4
     developer_ergonomics: 61.9
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 41.0
+    operational_transparency: 23.8
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     contracts:
@@ -215,8 +296,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -224,15 +305,15 @@ score:
 screenshot: https://apis.io/screenshots/freeagent/freeagent-2026-06-20T181523.png
 security:
 - kind: authentication
-  name: Freeagent Authentication
+  name: FreeAgent Authentication
   slug: freeagent-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Freeagent Domain Security
+  name: FreeAgent Domain Security
   slug: freeagent-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Freeagent Vulnerability Disclosure
+  name: FreeAgent Vulnerability Disclosure
   slug: freeagent-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: freeagent

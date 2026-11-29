@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -147,6 +151,26 @@ common:
   title: ''
   type: Pinterest
   url: https://www.pinterest.com/zolocanada
+- group: commercial
+  href: https://artifacts.apis.io/zolo/terms/zolo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zolo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zolo/eligibility/zolo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zolo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zolo/ai-preferences/zolo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zolo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zolo/data-license/zolo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zolo-data-license.yml
 created: '2026-07-26'
 description: 'Zolo is one of Canada''s largest national residential real estate marketplaces and a licensed brokerage, operating as Zolo Ventures Ltd. with provincial brokerage subsidiaries — Zolo Realty (Ontario), (Alberta), (British Columbia), (Saskatchewan), (Manitoba) and (Quebec) Inc. — plus Zolo Mortgages Ltd. and Zolo Mortgages (Alberta) Ltd., all owned by Questrade Financial Group Inc. Founded in 2012 as a digital-first brokerage and headquartered at 1900-5700 Yonge Street in Toronto, Zolo reports over 10 million monthly visitors, 750+ active REALTORS®, and $1.5B+ in annual transaction volume across British Columbia, Alberta, Saskatchewan and Ontario. It sits in the Canadian challenger layer alongside HouseSigma, Wahi and Properly, below CREA — the single national cooperative that operates REALTOR.ca and the Data Distribution Facility (DDF) that syndicates member boards'' listings — competing on listing speed, sold-price visibility and home-value tooling over data the boards and
   CREA control. Its API posture is closed. There is no developer portal, no API program page, no partner or data-licensing page, and no machine-readable API contract of any kind — no OpenAPI, GraphQL, AsyncAPI or MCP surface. The subdomains api., developer., developers., docs., data. and partners.zolo.ca do not resolve in DNS and have never appeared in Certificate Transparency, and every conventional contract path on www.zolo.ca is answered by a Cloudflare bot challenge (HTTP 403, cf-mitigated: challenge) rather than a specification. What Zolo does publish is syndication, not integration: an unauthenticated RSS 2.0 new-listings feed at /rss_new_listings.php, a family of sitemaps.org XML documents, and a site-wide schema.org JSON-LD block carrying organization identity only. Behind the edge it operates an undocumented JSON endpoint at /gallery_map_json.php and two first-party mobile apps (com.ols.zolo) on a private backend. Zolo''s own robots.txt declares that RSS feed as a sitemap and a
@@ -172,13 +196,24 @@ overview: 'Zolo is profiled on the [APIs.io](https://apis.io/) network. Tagged a
   The Zolo catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Zolo''s developer surface includes engineering blog, support, legal docs, YouTube channel, and 21 more developer resources.'
-random_paper: 20
+  Zolo''s developer surface includes engineering blog, support, legal docs, YouTube channel, and 25 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 13.2
+  composite: 13.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.93
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -186,9 +221,9 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 4.5
-    contract_quality: 6.7
+    contract_quality: 7.9
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
@@ -199,7 +234,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.2
+  previous_composite: 13.9
   provenance:
     conformance: derived
   regulatory:
@@ -207,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

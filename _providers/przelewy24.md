@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,97 +21,259 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.8
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 22
   human_in_the_loop: 2
   name: Przelewy24 Agentic Access
-  operation_count: 67
+  operation_count: 47
   slug: przelewy24-agentic-access
-  summary_line: 67 operations · 32 acting · 2 human-in-the-loop
+  summary_line: 47 operations · 22 acting · 2 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Additional API functionality API from Przelewy24 — 9 operation(s) for additional api functionality.
   name: Przelewy24 Additional API functionality API
+  phrasing_intents:
+  - id: getApiV1TestAccess
+    intent: Test the API connection
+    question: How do I check that my Przelewy24 API credentials work?
+  - id: getApiV1PaymentMethods{lang}?amount=150&subgroup=1&currency=PLN
+    intent: List payment methods for an amount
+    question: Which payment methods are available for a specific amount?
+  - id: postApiV1TransactionRefund
+    intent: Refund transactions
+    question: How do I refund a transaction that was paid in cash or by card?
+  - id: postApiV1TransactionRegisterOffline
+    intent: Register an offline payment
+    question: How do I record a payment that was made in person or over the phone?
+  - id: postApiV1TransactionRegisterTtl
+    intent: Register a transaction with a time limit
+    question: How do I register a transaction that must be paid within a set time?
+  - id: postApiV1TransactionRegisterSplitpayment
+    intent: Register a split-payment transaction
+    question: How do I register a transaction that will be paid in installments?
+  - id: getApiV1RefundByOrderIdByOrderId
+    intent: Get a refund by order ID
+    question: What are the details of a refund I issued earlier?
+  - id: getApiV1TransactionBySessionIdBySessionId
+    intent: Get a transaction by session ID
+    question: How do I look up a transaction using the session ID I assigned?
+  phrasing_ops: 9
   slug: przelewy24-additional-api-functionality-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: Mass Payment Identification System is an easy way for a payer to make a payment to an individual bank account created. For a payer wishing to make a traditional transfer, an individual bank account is
   name: Przelewy24 Additional services Mass Payments Transactions API
+  phrasing_intents:
+  - id: postApiV11TransactionRegisterSimp
+    intent: Register a SIMP mass payment
+    question: How do I register a mass payment for a customer's session?
+  - id: getApiV2TransactionBySessionIdBySessionId
+    intent: Get SIMP payments by session ID
+    question: What payments were made under a SIMP session ID?
+  phrasing_ops: 2
   slug: przelewy24-additional-services-mass-payments-transactions-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The APay API API from Przelewy24 — 1 operation(s) for apay api.
   name: Przelewy24 APay API
+  phrasing_intents:
+  - id: getBundleApplepayByTOKEN
+    intent: Get the Apple Pay token bundle
+    question: How do I fetch the Apple Pay token bundle after a transaction?
+  phrasing_ops: 1
   slug: przelewy24-apay-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The BLIK API API from Przelewy24 — 4 operation(s) for blik api.
   name: Przelewy24 BLIK API
+  phrasing_intents:
+  - id: postApiV1PaymentMethodBlikChargeByCode
+    intent: Pay by BLIK code
+    question: How do I charge a customer with the BLIK code from their app?
+  - id: postApiV1PaymentMethodBlikChargeByAlias
+    intent: Pay by BLIK alias
+    question: Can I charge a customer with a BLIK alias instead of a code?
+  - id: getApiV1PaymentMethodBlikGetAliasesByEmailByEmail
+    intent: List a customer's BLIK aliases
+    question: Which BLIK aliases are registered to a customer's email?
+  - id: getApiV1PaymentMethodBlikGetAliasesByEmailByEmailCustom
+    intent: List aliases with values
+    question: Can I get only the BLIK aliases that have both a value and label?
+  phrasing_ops: 4
   slug: przelewy24-blik-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Card API API from Przelewy24 — 5 operation(s) for card api.
   name: Przelewy24 Card API
+  phrasing_intents:
+  - id: getApiV1CardInfoByOrderId
+    intent: Get card details from a previous payment
+    question: How do I charge a card again without the cardholder's CVV?
+  - id: postApiV1CardChargeWith3ds
+    intent: Charge a card with 3D Secure
+    question: Can I charge a card that was previously registered with 3D Secure?
+  - id: postApiV1CardCharge
+    intent: Charge a card from its reference number
+    question: Can I charge a card again using its reference number?
+  - id: postApiV1CardPay
+    intent: Charge a card by sending its details
+    question: Can I charge a card directly by sending the card number, date and CVV?
+  - id: putApiV1TransactionReject
+    intent: Reject an authorised transaction
+    question: Can I reverse a transaction that was already authorised?
+  phrasing_ops: 5
   slug: przelewy24-card-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Ekspres P24 API API from Przelewy24 — 10 operation(s) for ekspres p24 api.
   name: Przelewy24 Ekspres P24 API
+  phrasing_intents:
+  - id: getExpressV1AccessCheck
+    intent: Check API access
+    question: How do I test that my Ekspres key and password work?
+  - id: getExpressV1UserBalance
+    intent: Get my wallet balance
+    question: What is my current balance across all wallets?
+  - id: getExpressV1BankAvailability
+    intent: Check bank transfer times
+    question: When can a bank transfer be processed on a given weekday?
+  - id: getExpressV1PaymentMethods
+    intent: List payment methods available
+    question: Which payment methods are available on przelewy24.pl right now?
+  - id: putExpressV1PaymentRefund
+    intent: Refund a rejected transfer
+    question: How do I refund a transfer that was rejected by the bank?
+  - id: postExpressV1TransferRequest
+    intent: Send a transfer
+    question: How do I send a transfer from my wallet?
+  - id: postExpressV1TransferBasket
+    intent: Send many transfers in one payment
+    question: Can I process several transfers together through p24 or a card?
+  - id: getExpressV1TransferHistory
+    intent: List my transfer history
+    question: What transfers have I sent in the last month?
+  phrasing_ops: 10
   slug: przelewy24-ekspres-p24-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The GPay API API from Przelewy24 — 1 operation(s) for gpay api.
   name: Przelewy24 GPay API
+  phrasing_intents:
+  - id: getBundlePayWithGoogleByTOKEN
+    intent: Complete a Pay with Google transaction
+    question: How do I finish a Google Pay payment after the token is obtained?
+  phrasing_ops: 1
   slug: przelewy24-gpay-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Marketplace Management API API from Przelewy24 — 5 operation(s) for marketplace management api.
   name: Przelewy24 Marketplace Management API
+  phrasing_intents:
+  - id: postApiV1MultiStoreDispatchTransaction
+    intent: Pay out funds to submerchants
+    question: How do I pay out funds to a submerchant's account?
+  - id: getApiV1MultiStoreDispatchInfoByOrderId
+    intent: Get a dispatched transaction
+    question: Has a particular dispatched transaction been paid out?
+  - id: getApiV1MultiStoreFunds?merchantId={merchantId}
+    intent: Check a merchant's balance
+    question: What is the current balance of a submerchant?
+  - id: getApiV1MultiStoreAffiliates?affiliateId={merchantId}
+    intent: List registered submerchants
+    question: Which submerchants are registered in my marketplace?
+  - id: postApiV1MultiStoreRefund
+    intent: Refund a dispatched transaction
+    question: How do I refund a transaction I already paid out to a submerchant?
+  phrasing_ops: 5
   slug: przelewy24-marketplace-management-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Marketplace Merchant API API from Przelewy24 — 2 operation(s) for marketplace merchant api.
   name: Przelewy24 Marketplace Merchant API
+  phrasing_intents:
+  - id: postApiV1MerchantRegister
+    intent: Register a new merchant shop
+    question: How do I register my online shop as a merchant?
+  - id: getApiV1MerchantExistsByIdentificationTypeByIdentificationNumber
+    intent: Check if a merchant exists by NIP or PESEL
+    question: Has a merchant with this NIP already been registered?
+  phrasing_ops: 2
   slug: przelewy24-marketplace-merchant-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Marketplace Partner API API from Przelewy24 — 2 operation(s) for marketplace partner api.
   name: Przelewy24 Marketplace Partner API
+  phrasing_intents:
+  - id: getApiV1MultiStoreByAffiliateIdCrc
+    intent: Download a submerchant's CRC key
+    question: How do I get the CRC key for a submerchant?
+  - id: getApiV1MultiStoreByAffiliateIdApiKey
+    intent: Download a submerchant's API key
+    question: How do I get the API key for a submerchant?
+  phrasing_ops: 2
   slug: przelewy24-marketplace-partner-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: In order to register a recurring transaction, it is necessary to send transaction registration request first to <a href="#tag/Transaction-service-API/paths/~1api~1v1~1transaction~1register/post">/tran
   name: Przelewy24 Recursion (doPayment) API
+  phrasing_intents:
+  - id: postApiV1TransactionDoPayment
+    intent: Complete a payment without the JS/SDK
+    question: How do I finish a payment when I don't have the Przelewy24 JS/SDK?
+  phrasing_ops: 1
   slug: przelewy24-recursion-dopayment-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Report API API from Przelewy24 — 3 operation(s) for report api.
   name: Przelewy24 Report API
+  phrasing_intents:
+  - id: getApiV1ReportHistory
+    intent: Get transaction history for a period
+    question: How do I pull batches, transactions and refunds for a date range?
+  - id: getApiV1ReportBatchDetails
+    intent: Get transactions in a batch
+    question: Which transactions and refunds were paid in a batch?
+  - id: postApiV1IssueWithdrawal
+    intent: Generate a withdrawal batch
+    question: How do I generate a batch of withdrawals?
+  phrasing_ops: 3
   slug: przelewy24-report-api-api
 - baseURL: https://secure.przelewy24.pl/api/v1
   baseurl_source: declared
   description: The Transaction service API API from Przelewy24 — 2 operation(s) for transaction service api.
   name: Przelewy24 Transaction service API
+  phrasing_intents:
+  - id: postApiV1TransactionRegister
+    intent: Register a payment transaction
+    question: How do I register a new payment transaction with Przelewy24?
+  - id: putApiV1TransactionVerify
+    intent: Verify a transaction
+    question: How do I verify a transaction after the customer completes it?
+  phrasing_ops: 2
   slug: przelewy24-transaction-service-api-api
 artifact_total: 448
 collections:
@@ -155,6 +317,11 @@ collections:
   name: Ekspres Przelewy24 REST API Documentation Additional API functionality Transaction service API API
   slug: open-przelewy24-transaction-service-api-api
 common:
+- group: other
+  href: https://artifacts.apis.io/przelewy24/capabilities/przelewy24-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/przelewy24-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/przelewy24/plans/plans.yml
   title: ''
@@ -1499,18 +1666,18 @@ modified: '2026-09-16'
 name: Przelewy24
 nav: Providers
 network: true
-overview: 'Przelewy24 publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Additional API functionality API, Additional services Mass Payments Transactions API, APay API, and 10 more. Tagged areas include Payments, Payment Gateway, Bank Transfers, BLIK, and Card Payments.
+overview: 'Przelewy24 publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Additional API functionality API, Additional services Mass Payments Transactions API, APay API, and 10 more. Tagged areas include Payments, Payment Gateway, Bank Transfers, BLIK, and Card Payments.
 
 
   The Przelewy24 catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  Przelewy24''s developer surface includes authentication, documentation, sandbox, pricing, support, engineering blog, and 12 more developer resources.'
+  Przelewy24''s developer surface includes authentication, documentation, sandbox, pricing, support, engineering blog, and 13 more developer resources.'
 plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 16
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -1529,22 +1696,39 @@ rules:
   slug: przelewy24-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 39.0
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.76
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 60.5
+    contract_quality: 68.1
     developer_ergonomics: 45.2
     discoverability: 71.4
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1553,7 +1737,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 37.7
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     contracts:
@@ -1566,9 +1750,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

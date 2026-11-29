@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
+  score: 26.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
-  human_in_the_loop: 15
-  name: Ninetyio Agentic Access
+  human_in_the_loop: 0
+  name: Ninety.io Agentic Access
   operation_count: 25
   slug: ninetyio-agentic-access
-  summary_line: 25 operations · 15 acting · 15 human-in-the-loop
+  summary_line: 25 operations · 15 acting
 api_count: 1
 apis:
 - baseURL: https://api.public.ninety.io/v1
@@ -274,12 +278,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ninetyio-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/ninetyio/terms/ninetyio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ninetyio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ninetyio/privacy/ninetyio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ninetyio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ninetyio/compliance/ninetyio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ninetyio-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ninetyio/eligibility/ninetyio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ninetyio-eligibility.yml
 created: '2026-07-17'
 description: Ninety.io (Ninety) is a software platform for implementing the Entrepreneurial Operating System (EOS). It gives founders and leadership teams purpose-built tools for the Accountability Chart, the Vision/Traction Organizer (V/TO), quarterly Rocks, the weekly Scorecard, To-Dos, the Issues List, and EOS meeting rhythms such as the Level 10 meeting. Ninety exposes a REST Public API (v1) at api.public.ninety.io authenticated with per-user Personal Access Tokens, giving programmatic create/read/update/delete access to To-Dos, Issues, Rocks, Milestones, Scorecard measurables (KPIs, scores, notes), Teams, and Users.
 finops:
 - has_sources: true
   method: derived
-  name: Ninetyio Finops
+  name: Ninety.io Finops
   primary_unit: user
   service_category: ''
   slug: ninetyio-finops
@@ -290,21 +314,21 @@ modified: '2026-10-06'
 name: Ninety.io
 nav: Providers
 network: true
-overview: 'Ninety.io publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Issues API, Milestones API, Rocks API, and 4 more. Tagged areas include Company, EOS, Entrepreneurial Operating System, Business Management, and Meetings.
+overview: 'Ninety.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Issues API, Milestones API, Rocks API, and 4 more. Tagged areas include Company, EOS, Entrepreneurial Operating System, Business Management, and Meetings.
 
 
   The Ninety.io catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ninety.io''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 28 more developer resources.'
+  Ninety.io''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 32 more developer resources.'
 plans:
-- name: Ninetyio Plans Pricing
+- name: Ninety.io Plans Pricing
   plan_count: 4
   slug: ninetyio-plans-pricing
-- name: Ninetyio Price Estimates
+- name: Ninety.io Price Estimates
   plan_count: 0
   slug: ninetyio-price-estimates
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -320,9 +344,26 @@ rules:
   slug: ninetyio-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 52.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.04
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -330,13 +371,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 78.7
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 50.8
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 57.2
+    operational_transparency: 33.3
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -352,9 +393,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -362,15 +403,15 @@ score:
 screenshot: https://apis.io/screenshots/ninetyio/ninetyio-2026-08-07T185322.png
 security:
 - kind: authentication
-  name: Ninetyio Authentication
+  name: Ninety.io Authentication
   slug: ninetyio-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ninetyio Domain Security
+  name: Ninety.io Domain Security
   slug: ninetyio-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ninetyio Trust Center
+  name: Ninety.io Trust Center
   slug: ninetyio-trust-center
   summary_line: trust center published
 skill_count: 4

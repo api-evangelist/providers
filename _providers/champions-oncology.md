@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -90,6 +94,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/champions-oncology-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/champions-oncology/terms/champions-oncology-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/champions-oncology-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/champions-oncology/privacy/champions-oncology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/champions-oncology-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/champions-oncology/eligibility/champions-oncology-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/champions-oncology-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/champions-oncology/data-license/champions-oncology-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/champions-oncology-data-license.yml
 created: '2026-07-17'
 description: 'Champions Oncology (NASDAQ: CSBR) is a global preclinical and clinical oncology contract research organization (CRO) supporting pharmaceutical and biotech drug development from discovery through the clinic. It maintains a living bank of more than 1,400 patient-derived tumor models and primary hematological models, and offers proprietary in vivo and ex vivo platforms, next-generation sequencing (WES/RNASeq), quantitative and phospho-proteomics, flow cytometry, and other analytical assays. Its Lumin Bioinformatics platform is an integrated, no-code analytics and visualization solution built on precisely curated multi-omics oncology data assembled from over 12,000 cancer patients, exposing gene networks, molecular signatures, target discovery, and AI-driven predictive analytics to researchers. Champions was surfaced as a portfolio company of Battery Ventures and added to the API Evangelist network.'
 image: https://www.championsoncology.com/hs-fs/hubfs/Champions_Logo_New_White.png
@@ -101,13 +125,24 @@ network: true
 overview: 'Champions Oncology is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Oncology, Cancer Research, Bioinformatics, and Contract Research Organization.
 
 
-  Champions Oncology''s developer surface includes documentation, getting-started guide, engineering blog, support, and 8 more developer resources.'
+  Champions Oncology''s developer surface includes documentation, getting-started guide, engineering blog, support, and 12 more developer resources.'
 random_paper: 9
 score:
   band: emerging
-  composite: 16.9
+  composite: 19.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 19.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.09
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,21 +150,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 16.9
+    operational_transparency: 4.8
+  previous_composite: 19.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

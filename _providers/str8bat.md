@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -84,6 +88,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/str8bat-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/str8bat/terms/str8bat-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/str8bat-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/str8bat/privacy/str8bat-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/str8bat-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/str8bat/eligibility/str8bat-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/str8bat-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/str8bat/data-license/str8bat-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/str8bat-data-license.yml
 created: '2026-07-17'
 description: str8bat is a Bangalore, India based sports-technology company that builds a pocket-sized IoT sensor which attaches to a cricket bat and captures batting metrics in real time — bat speed, impact speed, back-lift angle, timing, sweet-spot placement and a 360-degree view of every shot. The sensor pairs with the str8bat mobile app (iOS and Android) to deliver instant, visual and actionable insights plus an AI cricket coach. The company reports 30,000+ active users, 6+ million shots recorded and operations across 350+ Indian cities and 14+ countries. str8bat is a consumer hardware and mobile-app company and publishes no first-party developer API; its str8bat.com storefront runs on Shopify, which exposes standard commerce discovery surfaces (customer-account OIDC and a Universal Commerce Protocol agent-commerce MCP endpoint).
 image: https://www.str8bat.com/cdn/shop/files/IMG_2298_3e825468-c52f-4c13-ae70-3746b7013fe4.webp
@@ -99,13 +123,24 @@ network: true
 overview: 'str8bat is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sports, Cricket, IoT, and Sensors.
 
 
-  str8bat''s developer surface includes engineering blog, support, and 8 more developer resources.'
-random_paper: 16
+  str8bat''s developer surface includes engineering blog, support, and 12 more developer resources.'
+random_paper: 10
 score:
   band: emerging
-  composite: 12.1
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 13.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.0
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,13 +148,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 12.1
+  previous_composite: 13.0
   provenance:
     mcp: platform-generated
   regulatory:
@@ -127,9 +162,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -138,7 +173,7 @@ score:
 screenshot: https://apis.io/screenshots/str8bat/str8bat-2026-09-02T160945.png
 security:
 - kind: domain-security
-  name: Str8Bat Domain Security
+  name: str8bat Domain Security
   slug: str8bat-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: str8bat

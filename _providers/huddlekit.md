@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 46.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read and create feedback comments, change their status and subscribe to comment webhooks.
@@ -74,7 +78,7 @@ apis:
   description: Subscribe URLs to comment events (REST hooks).
   name: Huddlekit Webhook subscriptions API
   slug: huddlekit-webhook-subscriptions-api
-artifact_total: 21
+artifact_total: 22
 asyncapis:
 - description: ''
   name: Huddlekit Webhooks
@@ -213,6 +217,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/huddlekit/workspace
+- group: commercial
+  href: https://artifacts.apis.io/huddlekit/terms/huddlekit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/huddlekit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/huddlekit/privacy/huddlekit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/huddlekit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/huddlekit/eligibility/huddlekit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/huddlekit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/huddlekit/ai-preferences/huddlekit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/huddlekit-ai-preferences.yml
 created: '2026-09-28'
 description: Huddlekit provides a visual annotation tool that enables website feedback collection directly on live or staging sites. Teams can pin comments, screenshots, and technical details, turning feedback into actionable tasks. The platform integrates with popular tools like Linear, ClickUp, Notion, Slack, and Zapier, and offers API access for custom workflows. It targets agencies, freelancers, QA teams, and product teams seeking streamlined client communication and feedback management.
 finops:
@@ -240,6 +264,9 @@ json_schemas:
 - name: ListProjectsResponse
   property_count: 1
   slug: huddlekit-list-projects-response
+- name: ListRecentEventsResponse
+  property_count: 2
+  slug: huddlekit-list-recent-events-response
 - name: WebhookSubscriptionCreated
   property_count: 6
   slug: huddlekit-webhook-subscription-created
@@ -257,13 +284,13 @@ modified: '2026-09-28'
 name: Huddlekit
 nav: Providers
 network: true
-overview: 'Huddlekit publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Comments API, Events API, and 4 more. Tagged areas include Visual Annotation, Website Feedback, Developer Tools, and AI Integration.
+overview: 'Huddlekit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Comments API, Events API, and 4 more. Tagged areas include Visual Annotation, Website Feedback, Developer Tools, and AI Integration.
 
 
   The Huddlekit catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Huddlekit''s developer surface includes getting-started guide, API reference, documentation, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+  Huddlekit''s developer surface includes getting-started guide, API reference, documentation, support, engineering blog, pricing, signup flow, and 26 more developer resources.'
 plans:
 - name: Huddlekit Plans Pricing
   plan_count: 3
@@ -283,24 +310,41 @@ rules:
     warn: 1
   slug: huddlekit-rules
 score:
-  band: developing
-  composite: 47.3
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.22
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 72.8
     catalog_earned_first_party: 12.0
     catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 78.9
-    developer_ergonomics: 20.2
-    discoverability: 66.7
-    operational_transparency: 13.2
-  previous_composite: 55.9
+    contract_quality: 83.0
+    developer_ergonomics: 40.5
+    discoverability: 76.7
+    operational_transparency: 16.7
+  previous_composite: 58.2
   provenance:
     conformance: derived
     contracts:
@@ -314,10 +358,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

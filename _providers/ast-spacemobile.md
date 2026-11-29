@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -146,6 +150,31 @@ common:
   title: ''
   type: Bluesky
   url: https://bsky.app/profile/ast-science.com
+- group: commercial
+  href: https://artifacts.apis.io/ast-spacemobile/terms/ast-spacemobile-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ast-spacemobile-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ast-spacemobile/privacy/ast-spacemobile-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ast-spacemobile-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ast-spacemobile/eligibility/ast-spacemobile-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ast-spacemobile-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ast-spacemobile/ai-preferences/ast-spacemobile-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ast-spacemobile-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ast-spacemobile/data-license/ast-spacemobile-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ast-spacemobile-data-license.yml
 created: '2026-07-25'
 description: 'AST SpaceMobile (NASDAQ, ASTS) is a United States satellite operator building the SpaceMobile Network, a space-based cellular broadband constellation of BlueBird satellites carrying the largest commercial phased-array antennas in low Earth orbit, designed to deliver 4G and 5G directly to standard, unmodified smartphones. It sits upstream of the retail telecom market as a wholesale coverage layer, not a consumer brand, not a CPaaS: signals from a handset are relayed by satellite to a small number of in-country ground gateways, which compensate for Doppler and delay and then hand the traffic into a mobile network operator''s core, where the operator completes the call and bills the subscriber. Distribution runs entirely through partner carriers, with agreements covering nearly 60 mobile network operators serving over 3 billion subscribers, including AT&T, Verizon, Vodafone, Rakuten, Bell, TELUS and stc, plus strategic investment from Google and American Tower. Its API posture
   is that of a satellite infrastructure company rather than a network-API publisher, honestly assessed as none: as of July 2026 AST SpaceMobile publishes no developer portal, no API documentation, no OpenAPI, no SDKs and no public network-API surface. Probes of developer, developers, docs, api and opengateway subdomains and the corresponding site paths all fail to resolve or return 404, and no CAMARA, GSMA Open Gateway, TM Forum or 3GPP NEF exposure claim appears anywhere on ast-science.com or in its press releases. Any programmable access to SpaceMobile capacity reaches developers only indirectly, through the partner carrier that owns the subscriber relationship and the network APIs.'
@@ -158,13 +187,24 @@ network: true
 overview: 'AST SpaceMobile is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Telecommunications, United States, Satellite, Direct-to-Device, and Non-Terrestrial Network.
 
 
-  AST SpaceMobile''s developer surface includes engineering blog, FAQ, YouTube channel, and 23 more developer resources.'
-random_paper: 17
+  AST SpaceMobile''s developer surface includes engineering blog, FAQ, YouTube channel, and 28 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 9.0
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.05
+      facet: regulatory
+      mean: 20.4
+      score: 6.7
+      weight: 0.15
+    base: 12.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.52
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -172,11 +212,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -185,15 +225,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.0
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 11.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -202,7 +243,7 @@ score:
 screenshot: https://apis.io/screenshots/ast-spacemobile/ast-spacemobile-2026-08-07T161812.png
 security:
 - kind: domain-security
-  name: Ast Spacemobile Domain Security
+  name: AST SpaceMobile Domain Security
   slug: ast-spacemobile-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ast-spacemobile

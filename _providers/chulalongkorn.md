@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.1
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The university's digital preservation platform for theses, dissertations, rare books, multimedia and digitised manuscripts, operated by the Office of Academic Resources. cuir.car.chula.ac.th, the lega
@@ -231,15 +235,15 @@ description: 'Chulalongkorn University is Thailand''s oldest public research uni
   that looks like a Chulalongkorn API belongs to somebody else: Chula Digital Collections, which serves the university''s only working OAI-PMH endpoint, is a bepress Digital Commons tenancy (digital.car.chula.ac.th is a CNAME to dcchula.bepress.com, adminEmail dc-support@elsevier.com); federated login is a Microsoft Entra ID tenant; DOIs are registered through DataCite and, faculty by faculty, through eleven separate Crossref member records. The institution''s own DigiVerse repository publishes no machine-readable interface at all, and the previously recorded claim that it is a DSpace deployment exposing DSpace REST and OAI-PMH does not survive probing. The central data exchange, CU Data Gateway, is restricted to assigned university personnel and unreachable from outside the campus network.'
 examples:
 - key_count: 2
-  name: Chulalongkorn Course Studies Example
+  name: Chulalongkorn University Course Studies Example
   slug: chulalongkorn-course-studies-example
 - key_count: 3
-  name: Chulalongkorn Sso Servicevalidation Example
+  name: Chulalongkorn University Sso Servicevalidation Example
   slug: chulalongkorn-sso-servicevalidation-example
 finops:
 - has_sources: true
   method: generated
-  name: Chulalongkorn Finops
+  name: Chulalongkorn University Finops
   primary_unit: ''
   service_category: Education
   slug: chulalongkorn-finops
@@ -262,7 +266,7 @@ modified: '2026-09-01'
 name: Chulalongkorn University
 nav: Providers
 network: true
-overview: 'Chulalongkorn University publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Curriculum API, Meta API, About API, and 20 more. Tagged areas include Education, Higher Education, University, Research, and Thailand.
+overview: 'Chulalongkorn University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Curriculum API, Meta API, About API, and 20 more. Tagged areas include Education, Higher Education, University, Research, and Thailand.
 
 
   The Chulalongkorn University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -270,13 +274,13 @@ overview: 'Chulalongkorn University publishes 23 API contracts indexed on the [A
 
   Chulalongkorn University''s developer surface includes API reference, documentation, authentication, support, GitHub presence, and 14 more developer resources.'
 plans:
-- name: Chulalongkorn Plans Pricing
+- name: Chulalongkorn University Plans Pricing
   plan_count: 2
   slug: chulalongkorn-plans-pricing
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Chulalongkorn Rate Limits
+  name: Chulalongkorn University Rate Limits
   slug: chulalongkorn-rate-limits
 rules:
 - authorship: generated
@@ -293,7 +297,24 @@ rules:
   slug: chulalongkorn-rules
 score:
   band: thin
-  composite: 29.0
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.9
   coverage:
     artifact_dirs: 18
     catalog_earned: 58.5
@@ -301,14 +322,14 @@ score:
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 54.0
+    contract_quality: 58.6
     developer_ergonomics: 33.3
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -316,7 +337,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 28.1
+  previous_composite: 28.9
   provenance:
     conformance: first-party
     contracts:
@@ -329,9 +350,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -339,11 +360,11 @@ score:
 screenshot: https://apis.io/screenshots/chulalongkorn/chulalongkorn-2026-06-20T174339.png
 security:
 - kind: authentication
-  name: Chulalongkorn Authentication
+  name: Chulalongkorn University Authentication
   slug: chulalongkorn-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Chulalongkorn Domain Security
+  name: Chulalongkorn University Domain Security
   slug: chulalongkorn-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: chulalongkorn

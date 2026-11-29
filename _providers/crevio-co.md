@@ -20,33 +20,37 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 63.4
-  scored_at: '2026-11-06'
+  score: 70.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 296
-  human_in_the_loop: 8
-  name: Crevio Co Agentic Access
+- acting_count: 293
+  human_in_the_loop: 4
+  name: Crevio Agentic Access
   operation_count: 529
   slug: crevio-co-agentic-access
-  summary_line: 529 operations · 296 acting · 8 human-in-the-loop
+  summary_line: 529 operations · 293 acting · 4 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.crevio.co/v1
@@ -464,7 +468,7 @@ apis:
   description: Webhook event delivery history
   name: Crevio Webhook Events API
   slug: crevio-co-webhook-events-api
-artifact_total: 102
+artifact_total: 163
 asyncapis:
 - description: ''
   name: Crevio Co Webhooks
@@ -648,8 +652,31 @@ common:
   url: https://crevio.co/legal/privacy-policy
 created: '2026-11-04'
 description: 'Crevio is an AI-powered platform that runs your business. You describe what you want to sell — Crevio builds, launches, and grows it. Not AI as a feature. AI as the foundation. You create. We run the business. Crevio runs your small business with AI: website, customers, payments, and marketing, all handled for you.'
+finops:
+- has_sources: true
+  method: derived
+  name: Crevio Finops
+  primary_unit: seat
+  service_category: ''
+  slug: crevio-co-finops
+  template: false
 image: https://crevio.co/og_image.png
 json_schemas:
+- name: AccessCheck
+  property_count: 4
+  slug: crevio-co-access-check
+- name: AccountRequest
+  property_count: 6
+  slug: crevio-co-account-request
+- name: Account
+  property_count: 15
+  slug: crevio-co-account
+- name: AiBotRequest
+  property_count: 9
+  slug: crevio-co-ai-bot-request
+- name: AiBot
+  property_count: 15
+  slug: crevio-co-ai-bot
 - name: AiTaskRequest
   property_count: 25
   slug: crevio-co-ai-task-request
@@ -659,15 +686,180 @@ json_schemas:
 - name: AiTask
   property_count: 39
   slug: crevio-co-ai-task
+- name: AllowedEmailSender
+  property_count: 4
+  slug: crevio-co-allowed-email-sender
+- name: Approval
+  property_count: 15
+  slug: crevio-co-approval
+- name: AudioGenerateRequest
+  property_count: 2
+  slug: crevio-co-audio-generate-request
+- name: BillingPortalSessionRequest
+  property_count: 2
+  slug: crevio-co-billing-portal-session-request
+- name: BillingPortalSession
+  property_count: 5
+  slug: crevio-co-billing-portal-session
+- name: BlogCategory
+  property_count: 8
+  slug: crevio-co-blog-category
+- name: BlogPostRequest
+  property_count: 9
+  slug: crevio-co-blog-post-request
+- name: BlogPost
+  property_count: 13
+  slug: crevio-co-blog-post
+- name: Booking
+  property_count: 22
+  slug: crevio-co-booking
+- name: BroadcastRecipient
+  property_count: 15
+  slug: crevio-co-broadcast-recipient
+- name: BroadcastRequest
+  property_count: 7
+  slug: crevio-co-broadcast-request
+- name: Broadcast
+  property_count: 21
+  slug: crevio-co-broadcast
+- name: BroadcastStats
+  property_count: 18
+  slug: crevio-co-broadcast-stats
+- name: CallRequest
+  property_count: 4
+  slug: crevio-co-call-request
+- name: Call
+  property_count: 16
+  slug: crevio-co-call
+- name: ChapterRequest
+  property_count: 2
+  slug: crevio-co-chapter-request
+- name: Chapter
+  property_count: 5
+  slug: crevio-co-chapter
+- name: CheckoutConfigurationRequest
+  property_count: 16
+  slug: crevio-co-checkout-configuration-request
+- name: CheckoutConfiguration
+  property_count: 18
+  slug: crevio-co-checkout-configuration
+- name: CheckoutCreateRequest
+  property_count: 4
+  slug: crevio-co-checkout-create-request
+- name: CheckoutLinkRequest
+  property_count: 5
+  slug: crevio-co-checkout-link-request
+- name: CheckoutLink
+  property_count: 11
+  slug: crevio-co-checkout-link
+- name: Checkout
+  property_count: 12
+  slug: crevio-co-checkout
+- name: ConnectionInvocation
+  property_count: 5
+  slug: crevio-co-connection-invocation
+- name: ConnectionLink
+  property_count: 7
+  slug: crevio-co-connection-link
+- name: ConnectionProxyResponse
+  property_count: 6
+  slug: crevio-co-connection-proxy-response
+- name: Connection
+  property_count: 14
+  slug: crevio-co-connection
+- name: CustomerRequest
+  property_count: 7
+  slug: crevio-co-customer-request
+- name: Customer
+  property_count: 19
+  slug: crevio-co-customer
+- name: CustomerTagRequest
+  property_count: 1
+  slug: crevio-co-customer-tag-request
+- name: DataRun
+  property_count: 11
+  slug: crevio-co-data-run
+- name: DataTool
+  property_count: 9
+  slug: crevio-co-data-tool
+- name: DeleteResponse
+  property_count: 3
+  slug: crevio-co-delete-response
+- name: Deployment
+  property_count: 17
+  slug: crevio-co-deployment
+- name: DiscountRequest
+  property_count: 15
+  slug: crevio-co-discount-request
+- name: Discount
+  property_count: 19
+  slug: crevio-co-discount
+- name: EmailPreview
+  property_count: 5
+  slug: crevio-co-email-preview
 - name: EmailSequenceRequest
   property_count: 9
   slug: crevio-co-email-sequence-request
 - name: EmailSequence
   property_count: 14
   slug: crevio-co-email-sequence
+- name: EmailTest
+  property_count: 4
+  slug: crevio-co-email-test
 - name: FormRequest
   property_count: 13
   slug: crevio-co-form-request
+- name: ListResponse_AiBot
+  property_count: 4
+  slug: crevio-co-list-response-ai-bot
+- name: ListResponse_AllowedEmailSender
+  property_count: 4
+  slug: crevio-co-list-response-allowed-email-sender
+- name: ListResponse_Approval
+  property_count: 4
+  slug: crevio-co-list-response-approval
+- name: ListResponse_BlogCategory
+  property_count: 4
+  slug: crevio-co-list-response-blog-category
+- name: ListResponse_BlogPost
+  property_count: 4
+  slug: crevio-co-list-response-blog-post
+- name: ListResponse_Booking
+  property_count: 4
+  slug: crevio-co-list-response-booking
+- name: ListResponse_Call
+  property_count: 4
+  slug: crevio-co-list-response-call
+- name: ListResponse_Chapter
+  property_count: 4
+  slug: crevio-co-list-response-chapter
+- name: ListResponse_CheckoutLink
+  property_count: 4
+  slug: crevio-co-list-response-checkout-link
+- name: ListResponse_ConnectionCapability
+  property_count: 4
+  slug: crevio-co-list-response-connection-capability
+- name: ListResponse_Customer
+  property_count: 4
+  slug: crevio-co-list-response-customer
+- name: ListResponse_Deployment
+  property_count: 4
+  slug: crevio-co-list-response-deployment
+- name: ListResponse_GenerationModel
+  property_count: 4
+  slug: crevio-co-list-response-generation-model
+- name: MusicGenerateRequest
+  property_count: 2
+  slug: crevio-co-music-generate-request
+- name: Order
+  property_count: 19
+  slug: crevio-co-order
+- name: ProviderJob
+  property_count: 15
+  slug: crevio-co-provider-job
+- name: SocialAccount
+  property_count: 9
+  slug: crevio-co-social-account
 jsonld:
 - class_count: 120
   name: Crevio Co Context
@@ -678,7 +870,7 @@ modified: '2026-11-04'
 name: Crevio
 nav: Providers
 network: true
-overview: 'Crevio publishes 83 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Account API, Ads API, and 80 more. Tagged areas include Business Formation, Website Builder, Payments, and CRM.
+overview: 'Crevio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 83 APIs, including Access API, Account API, Ads API, and 80 more. Tagged areas include Business Formation, Website Builder, Payments, and CRM.
 
 
   The Crevio catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -686,13 +878,13 @@ overview: 'Crevio publishes 83 API contracts indexed on the [APIs.io](https://ap
 
   Crevio''s developer surface includes getting-started guide, changelog, authentication, documentation, API reference, support, engineering blog, and 31 more developer resources.'
 plans:
-- name: Crevio Co Plans Pricing
+- name: Crevio Plans Pricing
   plan_count: 3
   slug: crevio-co-plans-pricing
-random_paper: 15
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Crevio Co Rate Limits
+  name: Crevio Rate Limits
   slug: crevio-co-rate-limits
 rules:
 - authorship: generated
@@ -709,21 +901,46 @@ rules:
   slug: crevio-co-rules
 score:
   band: exemplar
-  composite: 67.4
+  composite: 71.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.5
+      facet: regulatory
+      mean: 19.5
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 66.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.06
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 77.8
+    artifact_dirs: 34
+    catalog_earned: 80.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 37.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 74.3
+    contract_quality: 81.1
     developer_ergonomics: 66.1
-    discoverability: 57.1
-    operational_transparency: 68.4
+    discoverability: 75.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -740,19 +957,19 @@ score:
     regime: Payments
     regime_id: payments
     score: 29.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 33.3
 security:
 - kind: authentication
-  name: Crevio Co Authentication
+  name: Crevio Authentication
   slug: crevio-co-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Crevio Co Domain Security
+  name: Crevio Domain Security
   slug: crevio-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 5

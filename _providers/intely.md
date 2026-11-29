@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 32.2
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 37
   human_in_the_loop: 0
@@ -70,6 +74,7 @@ apis:
   slug: intely-forms-api
 - baseURL: https://api.intely.io/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Identity Management API routes authenticate endpoint access for a user wanting to make requests to Intely API.
   name: Intely Identity Management API
   slug: intely-identity-management-api
@@ -88,7 +93,7 @@ apis:
   description: Routes that handle webhooks.
   name: Intely Webhooks API
   slug: intely-webhooks-api
-artifact_total: 22
+artifact_total: 29
 common:
 - group: agent
   href: https://artifacts.apis.io/intely/agentic-access/intely-agentic-access.yml
@@ -225,8 +230,36 @@ common:
   title: ''
   type: Security
   url: https://www.intely.io/security
+- group: commercial
+  href: https://artifacts.apis.io/intely/terms/intely-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intely-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intely/eligibility/intely-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/intely-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/intely/ai-preferences/intely-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/intely-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/intely/data-license/intely-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intely-data-license.yml
 created: '2026-10-20'
 description: Intely provides a low‑code platform that enables businesses to build, deploy, and manage custom applications and workflows without extensive programming. Their API offers endpoints for authentication, data retrieval, form handling, webhook management, and integration with third‑party services. The platform emphasizes security with JWKS support, detailed documentation, and a developer portal. Intely serves enterprises seeking rapid digital transformation and automation solutions.
+finops:
+- has_sources: true
+  method: derived
+  name: Intely Finops
+  primary_unit: seat
+  service_category: ''
+  slug: intely-finops
+  template: false
 image: https://cdn.prod.website-files.com/68b72e0539649d69794ca0ae/6aadaaf2b54d6e2e6af21ce6_intely-og-a-dark-minimal.png
 json_schemas:
 - name: AppInstance
@@ -241,12 +274,30 @@ json_schemas:
 - name: DataProcessorJob
   property_count: 19
   slug: intely-data-processor-job
+- name: FormField
+  property_count: 9
+  slug: intely-form-field
+- name: Form
+  property_count: 7
+  slug: intely-form
+- name: FormSubmission
+  property_count: 4
+  slug: intely-form-submission
+- name: Integration
+  property_count: 11
+  slug: intely-integration
 - name: RosettaComparison
   property_count: 12
   slug: intely-rosetta-comparison
 - name: RosettaMapping
   property_count: 11
   slug: intely-rosetta-mapping
+- name: TokenPayload
+  property_count: 9
+  slug: intely-token-payload
+- name: ZapierFormField
+  property_count: 11
+  slug: intely-zapier-form-field
 jsonld:
 - class_count: 16
   name: Intely Context
@@ -257,18 +308,18 @@ modified: '2026-10-20'
 name: Intely
 nav: Providers
 network: true
-overview: 'Intely publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Apps API, Connect API, Data Processor API, and 5 more. Tagged areas include Company, Low-Code, Automation, API Platform, and Enterprise.
+overview: 'Intely publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Apps API, Connect API, Data Processor API, and 5 more. Tagged areas include Company, Low-Code, Automation, API Platform, and Enterprise.
 
 
   The Intely catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Intely''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 23 more developer resources.'
+  Intely''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, engineering blog, pricing, and 27 more developer resources.'
 plans:
 - name: Intely Plans Pricing
   plan_count: 2
   slug: intely-plans-pricing
-random_paper: 13
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 57
@@ -283,24 +334,41 @@ rules:
     warn: 4
   slug: intely-rules
 score:
-  band: developing
-  composite: 50.1
+  band: strong
+  composite: 63.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 59.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.41
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 70.8
+    artifact_dirs: 32
+    catalog_earned: 73.8
     catalog_earned_first_party: 8.0
-    catalog_gap: 44.3
+    catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.9
+  delta: 1.2
   facets:
-    access_clarity: 48.7
+    access_clarity: 72.3
     contract_governance: 35.6
-    contract_quality: 70.0
-    developer_ergonomics: 34.5
-    discoverability: 75.0
-    operational_transparency: 13.2
-  previous_composite: 60.0
+    contract_quality: 76.2
+    developer_ergonomics: 57.1
+    discoverability: 76.8
+    operational_transparency: 23.8
+  previous_composite: 62.2
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,10 +387,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 11.1

@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.6
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 93
   human_in_the_loop: 0
-  name: Tidal Agentic Access
+  name: TIDAL Agentic Access
   operation_count: 325
   slug: tidal-agentic-access
   summary_line: 325 operations · 93 acting
@@ -874,16 +879,16 @@ created: '2026-05-25'
 description: TIDAL is a high-fidelity music streaming service owned by Block (Square's parent, acquired 2021) offering HiRes Lossless FLAC audio up to 192 kHz / 24-bit and Dolby Atmos Music across a 100M+ track catalog. TIDAL's developer platform exposes a unified JSON:API web API at openapi.tidal.com/v2 covering catalog metadata, personalized recommendations, playlists, user collections, playback manifests, search, social features, creator commerce, and artist claims. Playback bytes are restricted to the official TIDAL Player SDK for Web, iOS, and Android. All APIs use OAuth 2.0 — Authorization Code with PKCE for user-context flows and Client Credentials for server-to-server use. TIDAL also operates the TIDAL Embed Player and the open-source tidal-music GitHub organization.
 examples:
 - key_count: 3
-  name: Tidal Create Playlist Example
+  name: TIDAL Create Playlist Example
   slug: tidal-create-playlist-example
 - key_count: 2
-  name: Tidal Get Album Example
+  name: TIDAL Get Album Example
   slug: tidal-get-album-example
 - key_count: 2
-  name: Tidal Search Example
+  name: TIDAL Search Example
   slug: tidal-search-example
 - key_count: 2
-  name: Tidal Track Manifest Example
+  name: TIDAL Track Manifest Example
   slug: tidal-track-manifest-example
 features:
 - JSON:API-compliant catalog spanning albums, artists, tracks, videos, genres, lyrics, credits, and artwork
@@ -906,7 +911,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Tidal Finops
+  name: TIDAL Finops
   primary_unit: user
   service_category: Media and Entertainment
   slug: tidal-finops
@@ -938,7 +943,7 @@ modified: '2026-09-16'
 name: TIDAL
 nav: Providers
 network: true
-overview: 'TIDAL publishes 65 API contracts indexed on the [APIs.io](https://apis.io/) network, including Playlists API, Users API, Accepted Terms API, and 62 more. Tagged areas include Music, Streaming, Hi-Fi, HiRes Lossless, and Audio.
+overview: 'TIDAL publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 65 APIs, including Playlists API, Users API, Accepted Terms API, and 62 more. Tagged areas include Music, Streaming, Hi-Fi, HiRes Lossless, and Audio.
 
 
   The TIDAL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -946,13 +951,13 @@ overview: 'TIDAL publishes 65 API contracts indexed on the [APIs.io](https://api
 
   TIDAL''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, engineering blog, tooling, and 42 more developer resources.'
 plans:
-- name: Tidal Plans Pricing
+- name: TIDAL Plans Pricing
   plan_count: 6
   slug: tidal-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 4
-  name: Tidal Rate Limits
+  name: TIDAL Rate Limits
   slug: tidal-rate-limits
 rules:
 - authorship: generated
@@ -979,15 +984,32 @@ rules:
     warn: 4
   slug: tidal-rules
 scopes:
-- name: Tidal Scopes
+- name: TIDAL Scopes
   scope_count: 12
   slug: tidal-scopes
   summary_line: 12 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 48.8
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.26
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 64.3
     catalog_earned_first_party: 0.0
     catalog_gap: 50.8
@@ -995,13 +1017,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 9.8
-    contract_quality: 63.1
+    contract_quality: 68.7
     developer_ergonomics: 44.0
     discoverability: 62.5
-    operational_transparency: 28.9
-  previous_composite: 48.8
+    operational_transparency: 28.6
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     contracts:
@@ -1015,8 +1037,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1024,15 +1046,15 @@ score:
 screenshot: https://apis.io/screenshots/tidal/tidal-2026-06-20T195337.png
 security:
 - kind: authentication
-  name: Tidal Authentication
+  name: TIDAL Authentication
   slug: tidal-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Tidal Domain Security
+  name: TIDAL Domain Security
   slug: tidal-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Tidal Vulnerability Disclosure
+  name: TIDAL Vulnerability Disclosure
   slug: tidal-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: tidal

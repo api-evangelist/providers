@@ -1,0 +1,370 @@
+---
+access_model:
+  confidence: medium
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: verified
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 34.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 5
+  human_in_the_loop: 0
+  name: Morse Agentic Access
+  operation_count: 10
+  slug: trymorse-ai-agentic-access
+  summary_line: 10 operations · 5 acting
+api_count: 1
+apis:
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Audio API from Morse — 1 operation(s) for audio.
+  name: Morse Audio API
+  slug: trymorse-ai-audio-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Fetch API from Morse — 1 operation(s) for fetch.
+  name: Morse Fetch API
+  slug: trymorse-ai-fetch-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Images API from Morse — 1 operation(s) for images.
+  name: Morse Images API
+  slug: trymorse-ai-images-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Messages API from Morse — 1 operation(s) for messages.
+  name: Morse Messages API
+  slug: trymorse-ai-messages-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Models API from Morse — 2 operation(s) for models.
+  name: Morse Models API
+  slug: trymorse-ai-models-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Responses API from Morse — 1 operation(s) for responses.
+  name: Morse Responses API
+  slug: trymorse-ai-responses-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Search API from Morse — 1 operation(s) for search.
+  name: Morse Search API
+  slug: trymorse-ai-search-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Version API from Morse — 1 operation(s) for version.
+  name: Morse Version API
+  slug: trymorse-ai-version-api
+- baseURL: https://inference.trymorse.ai
+  baseurl_source: declared
+  description: The Chat Completions API from Morse — 1 operation(s) for chat completions.
+  name: Morse Chat Completions API
+  slug: trymorse-ai-chat-completions-api
+artifact_total: 23
+common:
+- group: agent
+  href: https://artifacts.apis.io/trymorse-ai/agentic-access/trymorse-ai-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/trymorse-ai-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/trymorse-ai/plans/trymorse-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/trymorse-ai-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/trymorse-ai/rules/trymorse-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/trymorse-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/trymorse-ai/json-ld/trymorse-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/trymorse-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/trymorse-ai/vocabulary/trymorse-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/trymorse-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/trymorse-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/trymorse-ai/data-model/trymorse-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/trymorse-ai-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/trymorse-ai/authentication/trymorse-ai-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/trymorse-ai-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/trymorse-ai/errors/trymorse-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/trymorse-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/trymorse-ai/conformance/trymorse-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/trymorse-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/trymorse-ai/llms/trymorse-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/trymorse-ai-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/trymorse-ai/well-known/trymorse-ai-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/trymorse-ai-security.txt
+- group: agent
+  href: https://artifacts.apis.io/trymorse-ai/well-known/trymorse-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/trymorse-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/trymorse-ai/hosts/trymorse-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/trymorse-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/trymorse-ai/vendors/trymorse-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/trymorse-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://trymorse.ai/terms
+- group: auth
+  title: ''
+  type: Security
+  url: https://trymorse.ai/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://trymorse.ai/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://trymorse.ai/plans
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://trymorse.ai/changelog
+- group: company
+  title: ''
+  type: Blog
+  url: https://trymorse.ai/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://trymorse.ai/inference/docs/quickstart
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://trymorse.ai/inference/docs/api
+- group: auth
+  href: https://artifacts.apis.io/trymorse-ai/security/trymorse-ai-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/trymorse-ai-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/trymorse-ai/security/trymorse-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/trymorse-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://trymorse.ai/inference
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://trymorse.ai/inference/docs?src=bl-apis-io
+created: '2026-11-22'
+description: Morse provides private inference services for large language models, offering an OpenAI‑compatible API that runs on an attested enclave. Users can access 80+ open‑weight models with end‑to‑end encryption, privacy‑preserving features like the Privacy Veil, and flexible pay‑as‑you‑go pricing. The platform emphasizes security, with hardware‑based verification of the enclave and no storage of prompts or responses, targeting developers who need secure, private AI capabilities.
+image: https://trymorse.ai/link-preview-sky.jpg
+json_schemas:
+- name: ChatCompletionRequest
+  property_count: 17
+  slug: trymorse-ai-chat-completion-request
+- name: Error
+  property_count: 1
+  slug: trymorse-ai-error
+- name: MessagesRequest
+  property_count: 14
+  slug: trymorse-ai-messages-request
+- name: Model
+  property_count: 24
+  slug: trymorse-ai-model
+- name: ModelWithTiers
+  property_count: 12
+  slug: trymorse-ai-model-with-tiers
+- name: ResponsesRequest
+  property_count: 14
+  slug: trymorse-ai-responses-request
+jsonld:
+- class_count: 32
+  name: Trymorse Ai Context
+  property_count: 105
+  slug: trymorse-ai-context
+layout: provider
+modified: '2026-11-22'
+name: Morse
+nav: Providers
+network: true
+overview: 'Morse publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Audio API, Fetch API, Images API, and 6 more. Tagged areas include Company, Artificial Intelligence, Private Inference, Security, and OpenAI-Compatible.
+
+
+  The Morse catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Morse''s developer surface includes authentication, pricing, changelog, engineering blog, getting-started guide, API reference, documentation, and 20 more developer resources.'
+plans:
+- name: Morse Plans Pricing
+  plan_count: 3
+  slug: trymorse-ai-plans-pricing
+random_paper: 4
+rules:
+- authorship: generated
+  effective_rule_count: 96
+  extends:
+  - spectral:oas
+  name: Morse API Rules
+  rule_count: 55
+  severity_counts:
+    error: 47
+    hint: 0
+    info: 1
+    warn: 7
+  slug: trymorse-ai-rules
+score:
+  band: developing
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.87
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 51.1
+    contract_governance: 22.0
+    contract_quality: 73.4
+    developer_ergonomics: 44.6
+    discoverability: 83.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 9
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Morse Authentication
+  slug: trymorse-ai-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Morse Domain Security
+  slug: trymorse-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Morse Vulnerability Disclosure
+  slug: trymorse-ai-vulnerability-disclosure
+  summary_line: security.txt · contact published
+skill_count: 1
+skills:
+- name: chat
+  slug: trymorse-ai-chat
+slug: trymorse-ai
+tags:
+- Company
+- Artificial Intelligence
+- Private Inference
+- Security
+- OpenAI-Compatible
+website: https://trymorse.ai/inference
+---

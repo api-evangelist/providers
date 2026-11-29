@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -197,6 +201,11 @@ common:
   title: ''
   type: Customers
   url: ''
+- group: other
+  href: https://artifacts.apis.io/forethought/compliance/forethought-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/forethought-compliance.yml
 created: '2026-05-24'
 description: 'Forethought is a San Francisco-based generative AI customer-support platform. Its multi-agent product suite — Solve (omnichannel resolution), Triage (ticket classification and routing), Discover (knowledge-gap detection and article generation), Assist (agentic copilot for human agents), and Agent QA (automated quality scoring) — is powered by SupportGPT, Forethought''s fine-tuned generative AI engine. The platform supports chat, email, voice, Slack, mobile, and a Headless API channel, and integrates with Zendesk, Salesforce, Intercom, Front, Gorgias, Genesys, Five9, LiveChat, and knowledge sources including Notion, Document360, and Stonly. Forethought exposes two public REST APIs on the Enterprise plan: the Solve API (https://app.forethought.ai/solve/api/v1) for starting and continuing AI conversations and inspecting workspace context variables, and the Triage API (https://api.forethought.ai/api/predict) for classifying tickets against customer-trained models. Public iOS and
   Android SDKs (Forethought- Technologies/solve-ios, solve-android) embed Solve into mobile apps. The Forethought engineering team also maintains AutoChain, an open-source lightweight framework for building and testing LLM agents. Forethought is now part of Zendesk.'
@@ -299,18 +308,18 @@ modified: '2026-05-24'
 name: Forethought
 nav: Providers
 network: true
-overview: 'Forethought publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Conversations API, Metadata API, and Predictions API. Tagged areas include Artificial Intelligence, Customer Service, Generative AI, SupportGPT, and Conversational AI.
+overview: 'Forethought publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Conversations API, Metadata API, and Predictions API. Tagged areas include Artificial Intelligence, Customer Service, Generative AI, SupportGPT, and Conversational AI.
 
 
   The Forethought catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Forethought''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 19 more developer resources.'
+  Forethought''s developer surface includes authentication, developer portal, documentation, pricing, engineering blog, tooling, and 20 more developer resources.'
 plans:
 - name: Forethought Plans Pricing
   plan_count: 6
   slug: forethought-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Forethought Rate Limits
@@ -340,10 +349,27 @@ rules:
     warn: 1
   slug: forethought-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 40.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.51
+      facet: regulatory
+      mean: 17.9
+      score: 14.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.17
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.95
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 56.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -351,12 +377,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 13.6
-    contract_quality: 64.3
+    contract_quality: 72.0
     developer_ergonomics: 40.5
-    discoverability: 57.1
-    operational_transparency: 2.6
+    discoverability: 64.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -364,7 +390,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.3
+  previous_composite: 40.0
   provenance:
     agentic_access: derived
     contracts:
@@ -377,9 +403,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

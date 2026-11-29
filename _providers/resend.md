@@ -19,57 +19,154 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.4
-  scored_at: '2026-11-06'
+  score: 53.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.resend.com
   baseurl_source: declared
   description: Create and manage Audiences through the Resend API.
   name: Resend Audiences API
+  phrasing_intents:
+  - id: postAudiences
+    intent: Create a contact audience
+    question: How do I create a new contact list?
+  - id: getAudiences
+    intent: List contact audiences
+    question: What contact audiences have I created?
+  - id: deleteAudiencesById
+    intent: Delete a contact audience
+    question: How do I delete an entire audience?
+  - id: getAudiencesById
+    intent: Retrieve a contact audience
+    question: What are the details of one audience?
+  - id: postAudiencesByAudienceIdContacts
+    intent: Add a contact to an audience
+    question: How do I add a single email to an audience?
+  - id: getAudiencesByAudienceIdContacts
+    intent: List contacts in an audience
+    question: Who is in a particular audience?
+  - id: deleteAudiencesByAudienceIdContactsByEmail
+    intent: Remove a contact by email
+    question: How do I remove one person from an audience by email?
+  - id: deleteAudiencesByAudienceIdContactsById
+    intent: Remove a contact by id
+    question: How do I remove a contact from an audience by id?
+  phrasing_ops: 10
   slug: resend-audiences-api
 - baseURL: https://api.resend.com
   baseurl_source: declared
   description: The Broadcasts API from Resend — 2 operation(s) for broadcasts.
   name: Resend Broadcasts API
+  phrasing_intents:
+  - id: postBroadcasts
+    intent: Send an email broadcast
+    question: How do I send a newsletter to an audience?
+  - id: getBroadcasts
+    intent: List email broadcasts
+    question: Which email broadcasts have I created?
+  - id: deleteBroadcastsById
+    intent: Delete a draft broadcast
+    question: Can I delete a broadcast that hasn't been sent yet?
+  - id: getBroadcastsById
+    intent: Get an email broadcast
+    question: What's in a particular broadcast?
+  phrasing_ops: 4
   slug: resend-broadcasts-api
 - baseURL: https://api.resend.com
   baseurl_source: declared
   description: Create and manage domains through the Resend API.
   name: Resend Domains API
+  phrasing_intents:
+  - id: postDomains
+    intent: Add a sending domain
+    question: How do I add a new domain so I can send email from it?
+  - id: getDomains
+    intent: List sending domains
+    question: Which domains have I added for sending email?
+  - id: getDomainsByDomainId
+    intent: Get a sending domain
+    question: What are the settings of one sending domain?
+  - id: patchDomainsByDomainId
+    intent: Update a sending domain
+    question: Can I turn on open tracking for an existing domain?
+  - id: deleteDomainsByDomainId
+    intent: Remove a sending domain
+    question: How do I stop sending from a domain I no longer use?
+  - id: postDomainsByDomainIdVerify
+    intent: Verify a sending domain
+    question: How do I verify a domain I added so I can start sending?
+  phrasing_ops: 6
   slug: resend-domains-api
 - baseURL: https://api.resend.com
   baseurl_source: declared
   description: Start sending emails through the Resend API.
   name: Resend Emails API
+  phrasing_intents:
+  - id: postEmails
+    intent: Send an email
+    question: How do I send a plain text email to a customer?
+  - id: getEmailsByEmailId
+    intent: Get an email
+    question: What subject and status does a sent email have?
+  - id: patchEmailsByEmailId
+    intent: Update an email
+    question: Can I change the subject of an email after sending it?
+  - id: postEmailsByEmailIdCancel
+    intent: Cancel a scheduled email
+    question: How do I stop an email that's scheduled to go out later?
+  - id: postEmailsBatch
+    intent: Send up to 100 emails at once
+    question: Can I send a batch of up to 100 emails in one request?
+  phrasing_ops: 5
   slug: resend-emails-api
 - baseURL: https://api.resend.com
   baseurl_source: declared
   description: The Send API from Resend — 1 operation(s) for send.
   name: Resend Send API
+  phrasing_intents:
+  - id: postBroadcastsByIdSend
+    intent: Send or schedule a broadcast
+    question: How do I send a broadcast right away?
+  phrasing_ops: 1
   slug: resend-send-api
 - baseURL: https://api.resend.com
   baseurl_source: declared
   description: The Apis API from Resend — 2 operation(s) for apis.
   name: Resend APIS API
+  phrasing_intents:
+  - id: postApiKeys
+    intent: Create an API key
+    question: How do I generate a new API key for my app?
+  - id: getApiKeys
+    intent: List API keys
+    question: Which API keys have been issued to my account?
+  - id: deleteApiKeysByApiKeyId
+    intent: Revoke an API key
+    question: How do I revoke an API key that leaked?
+  phrasing_ops: 3
   slug: resend-apis-api
 artifact_total: 57
 asyncapis:
@@ -290,6 +387,11 @@ common:
   title: ''
   type: LlmsText
   url: https://resend.com/llms.txt
+- group: other
+  href: https://artifacts.apis.io/resend/compliance/resend-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/resend-compliance.yml
 created: '2024-11-07'
 description: Resend is a developer-first email API platform that simplifies sending and managing transactional and marketing emails. It provides a clean REST API with bearer token authentication, supporting email sending, domain management, API key management, audience and contact management, and broadcast campaigns. Resend offers SDKs for Node.js, Python, Go, Ruby, PHP, Java, .NET, Rust, Elixir, and more, along with a React Email library and official MCP server.
 examples:
@@ -339,13 +441,13 @@ modified: '2026-05-29'
 name: Resend
 nav: Providers
 network: true
-overview: 'Resend publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audiences API, Broadcasts API, Domains API, and 3 more. Tagged areas include Email, Developer Tools, Transactional Email, and Marketing Email.
+overview: 'Resend publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audiences API, Broadcasts API, Domains API, and 3 more. Tagged areas include Email, Developer Tools, Transactional Email, and Marketing Email.
 
 
   The Resend catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Resend''s developer surface includes changelog, engineering blog, code examples, pricing, signup flow, CLI, and 26 more developer resources.'
+  Resend''s developer surface includes changelog, engineering blog, code examples, pricing, signup flow, CLI, and 27 more developer resources.'
 plans:
 - name: Resend Plans Pricing
   plan_count: 9
@@ -395,9 +497,26 @@ rules:
   slug: resend-rules
 score:
   band: strong
-  composite: 58.9
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.1
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 76.0
     catalog_earned_first_party: 12.0
     catalog_gap: 39.0
@@ -405,13 +524,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 61.7
     contract_governance: 27.3
-    contract_quality: 66.7
+    contract_quality: 67.8
     developer_ergonomics: 43.3
     discoverability: 66.7
-    operational_transparency: 63.2
-  previous_composite: 58.9
+    operational_transparency: 61.9
+  previous_composite: 57.1
   provenance:
     contracts:
       callable: 100.0
@@ -425,8 +544,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

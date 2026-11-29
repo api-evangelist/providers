@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -116,6 +120,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/908-devices-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/908-devices/terms/908-devices-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/908-devices-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/908-devices/privacy/908-devices-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/908-devices-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/908-devices/eligibility/908-devices-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/908-devices-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/908-devices/data-license/908-devices-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/908-devices-data-license.yml
 coverage:
   checked: '2026-09-05'
   detail: 'FIELDLAB — the one developer-facing product in the 908 Devices portfolio, marketed at "app developers and chemists" to build custom mobile NIR spectroscopy applications on the NIRLAB platform 908 Devices acquired in May 2026 — publishes no reference, endpoint or spec: the page''s only call to action is a contact-sales form, the NIRLAB cloud console at app.nirlab.com redirects straight to a login, and on the core instrument line the published integration mechanism is an RS232 serial port rather than a network API.'
@@ -143,7 +167,7 @@ network: true
 overview: '908 Devices is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Chemical Analysis, Mass Spectrometry, Spectroscopy, and Scientific Instruments.
 
 
-  908 Devices'' developer surface includes engineering blog, support, YouTube channel, changelog, and 14 more developer resources.'
+  908 Devices'' developer surface includes engineering blog, support, YouTube channel, changelog, and 18 more developer resources.'
 plans:
 - name: 908 Devices Plans Pricing
   plan_count: 0
@@ -151,9 +175,20 @@ plans:
 random_paper: 9
 score:
   band: emerging
-  composite: 13.1
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.08
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,21 +196,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 56.3
-    operational_transparency: 15.8
-  previous_composite: 13.1
+    discoverability: 57.1
+    operational_transparency: 14.3
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

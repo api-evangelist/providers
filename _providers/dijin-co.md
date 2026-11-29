@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,16 +43,17 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Remote Model Context Protocol endpoint for Dijin''s permissioned memory layer. Agents recall approved summaries, entities, decisions, conflicts and evidence, and can propose memory through gated write '
   name: Dijin Memory MCP
   slug: dijin-memory-mcp
-artifact_total: 9
+artifact_total: 10
 common:
 - group: build
   href: https://artifacts.apis.io/dijin-co/integrations/dijin-co-integration-edges.yml
@@ -234,6 +238,14 @@ common:
   url: https://dijin.co/en/privacy
 created: '2026-11-05'
 description: Dijin is a permissioned Memory Layer between AI agents, apps, and humans. Users save what matters and recall it across Claude, ChatGPT, Cursor, and future agents, with evidence on every answer, gated scopes for agent writes, audit logs, and portable export through the open DMF (Dijin Memory Format). Developers connect agents over a single MCP endpoint secured with OAuth 2.1. Dijin is operated by DİJİN TEKNOLOJİ LİMİTED ŞİRKETİ, registered in Ankara, Türkiye.
+finops:
+- has_sources: true
+  method: derived
+  name: Dijin Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: dijin-co-finops
+  template: false
 image: https://dijin.co/icon-512x512.png
 layout: provider
 mcp_servers:
@@ -249,36 +261,55 @@ overview: 'Dijin is listed with 1 API on the [APIs.io](https://apis.io/) network
 
   Dijin''s developer surface includes CLI, changelog, authentication, documentation, getting-started guide, engineering blog, pricing, and 33 more developer resources.'
 plans:
-- name: Dijin Co Plans Pricing
+- name: Dijin Plans Pricing
   plan_count: 4
   slug: dijin-co-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 1
-  name: Dijin Co Rate Limits
+  name: Dijin Rate Limits
   slug: dijin-co-rate-limits
 scopes:
-- name: Dijin Co Scopes
+- name: Dijin Scopes
   scope_count: 13
   slug: dijin-co-scopes
   summary_line: 13 scopes
 score:
   band: developing
-  composite: 51.9
+  composite: 50.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 46.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.83
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 57.0
+    artifact_dirs: 25
+    catalog_earned: 60.0
     catalog_earned_first_party: 20.0
-    catalog_gap: 58.0
+    catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 57.1
-    discoverability: 65.0
-    operational_transparency: 68.4
+    discoverability: 85.0
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.6
   provenance:
     conformance: first-party
     mcp: first-party
@@ -288,27 +319,28 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Dijin Co Authentication
+  name: Dijin Authentication
   slug: dijin-co-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Dijin Co Domain Security
+  name: Dijin Domain Security
   slug: dijin-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Dijin Co Vulnerability Disclosure
+  name: Dijin Vulnerability Disclosure
   slug: dijin-co-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Dijin Co Trust Center
+  name: Dijin Trust Center
   slug: dijin-co-trust-center
   summary_line: GDPR
 slug: dijin-co

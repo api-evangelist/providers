@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 31.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The API for iD Cloud, Nedap's RFID item-level inventory platform for unified commerce, used to integrate store and supply-chain stock data with ERP and point-of-sale systems on top of an EPCIS engine.
@@ -1556,6 +1560,16 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/nedap-ons-webhooks.yml
+- group: other
+  href: https://artifacts.apis.io/nedap/privacy/nedap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nedap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nedap/eligibility/nedap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nedap-eligibility.yml
 created: '2026-09-02'
 description: Nedap N.V. is a Dutch technology company founded in 1929 and listed on Euronext Amsterdam, headquartered in Groenlo, the Netherlands, with roughly 1,000 employees. It builds what it calls Digital Twin Technology across four markets — Healthcare (the Ons electronic health record suite and MediKIT for general practitioners), Livestock (cow monitoring), Retail (the iD Cloud RFID inventory platform and iSenseOS loss prevention) and Security (Nedap Access physical identity management and long-range vehicle/driver identification readers). Its most openly documented API surface is Ons API at ons-api.nl, a 926-operation OpenAPI 3.0.3 REST contract for the Ons care platform covering client dossiers, care planning, scheduling, rostering, payroll and finance, together with a 31-path openEHR composition and archetype surface, a webhook event service described in OpenAPI 3.1 webhooks, and a small scopes-and-clearances authorization API. A FHIR read/search surface built on the Dutch ZIB information
   models is documented but is not in the public specification — those endpoints sit behind the Ons API Dashboard. Access is gated on a client TLS certificate signed by Nedap's own CA and issued through the Ons API Dashboard, so the specifications are public while the runtime is not.
@@ -1573,18 +1587,18 @@ modified: '2026-09-02'
 name: Nedap
 nav: Providers
 network: true
-overview: 'Nedap publishes 269 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Admin.Background Image API, Admin.License API, and 266 more. Tagged areas include Company, Healthcare, Electronic Health Records, Interoperability, and FHIR.
+overview: 'Nedap publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 269 APIs, including Address API, Admin.Background Image API, Admin.License API, and 266 more. Tagged areas include Company, Healthcare, Electronic Health Records, Interoperability, and FHIR.
 
 
   The Nedap catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Nedap''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 29 more developer resources.'
+  Nedap''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, changelog, and 31 more developer resources.'
 plans:
 - name: Nedap Plans Pricing
   plan_count: 0
   slug: nedap-plans-pricing
-random_paper: 16
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Nedap Rate Limits
@@ -1604,9 +1618,26 @@ rules:
   slug: nedap-rules
 score:
   band: strong
-  composite: 63.4
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.82
+      facet: regulatory
+      mean: 12.1
+      score: 24.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 56.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.46
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -1614,12 +1645,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 31.8
-    contract_quality: 51.8
+    contract_quality: 53.9
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 97.4
+    operational_transparency: 90.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1628,7 +1659,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 63.4
+  previous_composite: 63.5
   provenance:
     conformance: first-party
     contracts:
@@ -1644,8 +1675,8 @@ score:
     regime: Health
     regime_id: health
     score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

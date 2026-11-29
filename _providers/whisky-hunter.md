@@ -15,32 +15,37 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 50.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://whiskyhunter.net/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Auctions API from Whisky Hunter — 1 operation(s) for auctions.
   name: Whisky Hunter Auctions API
   slug: whisky-hunter-auctions-api
 - baseURL: https://whiskyhunter.net/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Distilleries API from Whisky Hunter — 2 operation(s) for distilleries.
   name: Whisky Hunter Distilleries API
   slug: whisky-hunter-distilleries-api
@@ -179,7 +186,7 @@ modified: '2026-05-19'
 name: Whisky Hunter
 nav: Providers
 network: true
-overview: 'Whisky Hunter publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Auctions API and Distilleries API. Tagged areas include Whisky, Spirits, Auctions, Market Data, and Collectors.
+overview: 'Whisky Hunter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Auctions API and Distilleries API. Tagged areas include Whisky, Spirits, Auctions, Market Data, and Collectors.
 
 
   The Whisky Hunter catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -190,7 +197,7 @@ plans:
 - name: Whisky Hunter Plans Pricing
   plan_count: 3
   slug: whisky-hunter-plans-pricing
-random_paper: 10
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Whisky Hunter Rate Limits
@@ -221,7 +228,18 @@ rules:
   slug: whisky-hunter-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 29.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.62
   coverage:
     artifact_dirs: 21
     catalog_earned: 60.0
@@ -231,13 +249,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 50.7
+    contract_quality: 55.3
     developer_ergonomics: 11.9
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 27.0
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -251,9 +269,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

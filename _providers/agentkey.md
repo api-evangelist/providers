@@ -12,7 +12,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 38.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Agentkey Agentic Access
+  name: AgentKey (Data API Layer) Agentic Access
   operation_count: 1
   slug: agentkey-agentic-access
   summary_line: 1 operation
@@ -151,6 +154,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://agentkey.app/privacy.html
+- group: commercial
+  href: https://artifacts.apis.io/agentkey/terms/agentkey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentkey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentkey/privacy/agentkey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentkey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentkey/eligibility/agentkey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentkey-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentkey/ai-preferences/agentkey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentkey-ai-preferences.yml
 coverage:
   checked: '2026-10-15'
   detail: The provider's documentation does not expose any OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts.
@@ -173,8 +196,8 @@ overview: 'AgentKey (Data API Layer) is listed with 2 APIs on the [APIs.io](http
   The AgentKey (Data API Layer) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AgentKey (Data API Layer)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 13 more developer resources.'
-random_paper: 16
+  AgentKey (Data API Layer)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, engineering blog, support, and 17 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 73
@@ -189,24 +212,35 @@ rules:
     warn: 1
   slug: agentkey-rules
 score:
-  band: emerging
-  composite: 22.0
+  band: thin
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 30.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.36
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 37.8
     catalog_earned_first_party: 0.0
     catalog_gap: 77.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 12.9
-    developer_ergonomics: 29.8
+    contract_quality: 15.1
+    developer_ergonomics: 47.6
     discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 28.8
+  previous_composite: 30.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,10 +255,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -232,11 +266,11 @@ score:
 screenshot: https://apis.io/screenshots/agentkey/agentkey-2026-11-03T120431.png
 security:
 - kind: authentication
-  name: Agentkey Authentication
+  name: AgentKey (Data API Layer) Authentication
   slug: agentkey-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Agentkey Domain Security
+  name: AgentKey (Data API Layer) Domain Security
   slug: agentkey-domain-security
   summary_line: TLSv1.3
 slug: agentkey

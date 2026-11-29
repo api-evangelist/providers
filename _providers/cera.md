@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,16 @@ common:
   title: ''
   type: CookiePolicy
   url: https://ceracare.co.uk/cookie-policy
+- group: commercial
+  href: https://artifacts.apis.io/cera/terms/cera-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cera-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cera/privacy/cera-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cera-privacy-policy.yml
 created: '2026-07-24'
 description: Cera is a United Kingdom-based digital-first home healthcare company, founded in 2016 and headquartered in London, that describes itself as Europe's largest provider of in-home care. Cera delivers home care, live-in care, nurse-led and complex care, extra-care housing, supported living, and specialist learning-disability and autism support, all wrapped around a proprietary digital platform that uses data analytics and machine learning so its network of carers can collect, monitor, and react to vital-sign and health-condition changes in real time. Cera positions this technology as a remote-monitoring and predictive layer that surfaces deterioration in health earlier and reduces hospitalisations across its United Kingdom home-care operations. As of this review Cera exposes no public developer portal, no self-serve REST API, and no HL7 FHIR endpoint or CapabilityStatement; its platform is an internal, operator-facing product delivered through consumer and carer mobile apps rather
   than a documented partner API. This profile is an honest identity-only stub recording the absence of a public API surface for a United Kingdom telehealth-adjacent home-care provider.
@@ -93,26 +107,37 @@ network: true
 overview: 'Cera is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United Kingdom, Telehealth, Home Care, and Remote Monitoring.
 
 
-  Cera''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 3
+  Cera''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 9.6
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 11.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.09
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 48.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -121,16 +146,17 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 4.5
+  previous_composite: 10.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

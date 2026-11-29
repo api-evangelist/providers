@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Fdc3 Agentic Access
+  name: FDC3 Agentic Access
   operation_count: 5
   slug: fdc3-agentic-access
   summary_line: 5 operations · 1 acting
@@ -171,16 +175,31 @@ common:
   title: ''
   type: Status
   url: https://github.com/finos/FDC3/releases
+- group: commercial
+  href: https://artifacts.apis.io/fdc3/terms/fdc3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fdc3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fdc3/eligibility/fdc3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fdc3-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/fdc3/data-license/fdc3-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fdc3-data-license.yml
 created: '2026-06-13'
 description: FDC3 (Financial Desktop Connectivity and Collaboration Consortium) is an open standard hosted by FINOS for interoperability between financial desktop applications. The standard defines how applications launch other apps, share typed context data, raise and resolve intents across the financial desktop, and register themselves in an App Directory. FDC3 eliminates the need for custom bilateral agreements between software vendors and enables plug-and-play integration workflows for financial services firms. Current version is 2.2, licensed under the Community Specification License 1.0 with code released under Apache 2.0.
 examples:
 - key_count: 17
-  name: Fdc3 Workbench App
+  name: FDC3 Workbench App
   slug: fdc3-workbench-app
 finops:
 - has_sources: true
   method: generated
-  name: Fdc3 Finops
+  name: FDC3 Finops
   primary_unit: ''
   service_category: Open Standard / Specification
   slug: fdc3-finops
@@ -200,21 +219,21 @@ modified: '2026-06-13'
 name: FDC3
 nav: Providers
 network: true
-overview: 'FDC3 publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Directory API, Application API, and 4 more. Tagged areas include Financial Services, Fintech, Desktop Interoperability, Open Standard, and FINOS.
+overview: 'FDC3 publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including App Directory API, Application API, and 4 more. Tagged areas include Financial Services, Fintech, Desktop Interoperability, Open Standard, and FINOS.
 
 
   The FDC3 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FDC3''s developer surface includes authentication, documentation, engineering blog, changelog, status page, and 17 more developer resources.'
+  FDC3''s developer surface includes authentication, documentation, engineering blog, changelog, status page, and 20 more developer resources.'
 plans:
-- name: Fdc3 Plans Pricing
+- name: FDC3 Plans Pricing
   plan_count: 5
   slug: fdc3-plans-pricing
-random_paper: 16
+random_paper: 14
 rate_limits:
 - limit_count: 4
-  name: Fdc3 Rate Limits
+  name: FDC3 Rate Limits
   slug: fdc3-rate-limits
 rules:
 - authorship: generated
@@ -230,9 +249,26 @@ rules:
   slug: fdc3-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 36.8
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.98
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 20
     catalog_earned: 60.7
     catalog_earned_first_party: 0.0
     catalog_gap: 54.4
@@ -240,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 55.0
-    developer_ergonomics: 33.3
+    contract_quality: 59.9
+    developer_ergonomics: 35.7
     discoverability: 62.5
-    operational_transparency: 39.5
-  previous_composite: 36.8
+    operational_transparency: 35.7
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     contracts:
@@ -260,8 +296,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -269,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/fdc3/fdc3-2026-06-20T181104.png
 security:
 - kind: authentication
-  name: Fdc3 Authentication
+  name: FDC3 Authentication
   slug: fdc3-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fdc3 Domain Security
+  name: FDC3 Domain Security
   slug: fdc3-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: fdc3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -164,6 +168,31 @@ common:
   title: ''
   type: Packages
   url: packages/debtbook-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/debtbook/terms/debtbook-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/debtbook-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/debtbook/privacy/debtbook-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/debtbook-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/debtbook/eligibility/debtbook-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/debtbook-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/debtbook/ai-preferences/debtbook-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/debtbook-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/debtbook/data-license/debtbook-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/debtbook-data-license.yml
 created: '2026-08-04'
 description: DebtBook (a trademark of Fifth Asset, Inc., Charlotte, NC) is a cloud-based treasury and accounting software platform built for public finance teams — state and local government, K-12 and higher education, healthcare, and nonprofits. The platform covers debt management, cash management, investment management, contract management, and lease/subscription accounting under GASB 87, GASB 96 and ASC 842, plus an AI layer (Insights and the Marty analyst) that produces daily briefings and plain-English answers over an organization's treasury data. DebtBook's Cash Management product pulls real-time bank account data into the platform through a secure API integration powered by Koxa's Treasury Gateway, connecting customers to accounts at PNC, Regions Bank, Bank of America, JPMorgan, Wells Fargo and a growing list of US banks. As of this profile DebtBook publishes no public developer portal, no API reference, and no machine-readable API contract — its API surface is an inbound, contracted
   integration governed by published API integration terms rather than a self-service developer program.
@@ -176,13 +205,24 @@ network: true
 overview: 'DebtBook is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Treasury Management, Government, Public Finance, and Debt Management.
 
 
-  DebtBook''s developer surface includes support, engineering blog, pricing, signup flow, legal docs, changelog, authentication, and 21 more developer resources.'
-random_paper: 2
+  DebtBook''s developer surface includes support, engineering blog, pricing, signup flow, legal docs, changelog, authentication, and 26 more developer resources.'
+random_paper: 10
 score:
   band: thin
-  composite: 30.9
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.53
+      facet: regulatory
+      mean: 18.4
+      score: 35.3
+      weight: 0.15
+    base: 28.52
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.05
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -190,13 +230,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 48.2
-    operational_transparency: 42.1
-  previous_composite: 30.9
+    operational_transparency: 38.1
+  previous_composite: 31.1
   provenance:
     conformance: first-party
   regulatory:
@@ -205,8 +245,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -215,19 +255,19 @@ score:
 screenshot: https://apis.io/screenshots/debtbook/debtbook-2026-08-07T164221.png
 security:
 - kind: authentication
-  name: Debtbook Authentication
+  name: DebtBook Authentication
   slug: debtbook-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Debtbook Domain Security
+  name: DebtBook Domain Security
   slug: debtbook-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Debtbook Vulnerability Disclosure
+  name: DebtBook Vulnerability Disclosure
   slug: debtbook-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Debtbook Trust Center
+  name: DebtBook Trust Center
   slug: debtbook-trust-center
   summary_line: SOC 1 Type 1, SOC 1 Type 2, SOC 2 Type 1, SOC 2 Type 2, CSA STAR Level One
 slug: debtbook

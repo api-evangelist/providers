@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -95,7 +99,7 @@ apis:
   description: The Measurement V2 API from Cuebiq — 16 operation(s) for measurement v2.
   name: Cuebiq Measurement V2 API
   slug: cuebiq-measurement-v2-api
-artifact_total: 23
+artifact_total: 30
 common:
 - group: agent
   href: https://artifacts.apis.io/cuebiq/agentic-access/cuebiq-agentic-access.yml
@@ -195,6 +199,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://cuebiq.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/cuebiq/terms/cuebiq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cuebiq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cuebiq/privacy/cuebiq-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cuebiq-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cuebiq/eligibility/cuebiq-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cuebiq-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cuebiq/ai-preferences/cuebiq-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cuebiq-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cuebiq/data-license/cuebiq-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cuebiq-data-license.yml
 created: '2026-10-11'
 description: Cuebiq provides location intelligence solutions for brands, agencies, and researchers, turning real‑world movement data into actionable marketing insights. Their platform offers footfall measurement, audience targeting, data platform services, and a suite of resources such as privacy center, blog, case studies, and benchmarks. Cuebiq helps clients understand how people move, shop, and engage, enabling smarter decisions through detailed location analytics and exposure measurement.
 json_schemas:
@@ -207,15 +236,36 @@ json_schemas:
 - name: CreateCampaignRequest
   property_count: 6
   slug: cuebiq-create-campaign-request
+- name: GetConversionFeedsResponse
+  property_count: 5
+  slug: cuebiq-get-conversion-feeds-response
+- name: Impressions
+  property_count: 2
+  slug: cuebiq-impressions
+- name: IncrementalVisits
+  property_count: 4
+  slug: cuebiq-incremental-visits
 - name: KpiAnalysisByCut
   property_count: 11
   slug: cuebiq-kpi-analysis-by-cut
+- name: MeasuredPeople
+  property_count: 2
+  slug: cuebiq-measured-people
+- name: MeasuredVisits
+  property_count: 2
+  slug: cuebiq-measured-visits
 - name: PerformanceKpis
   property_count: 11
   slug: cuebiq-performance-kpis
+- name: PerformanceRankingResponse
+  property_count: 1
+  slug: cuebiq-performance-ranking-response
 - name: PostGeosetRequestBodyRaw
   property_count: 6
   slug: cuebiq-post-geoset-request-body-raw
+- name: Uplift1
+  property_count: 5
+  slug: cuebiq-uplift1
 jsonld:
 - class_count: 52
   name: Cuebiq Context
@@ -226,13 +276,13 @@ modified: '2026-10-11'
 name: Cuebiq
 nav: Providers
 network: true
-overview: 'Cuebiq publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion Feed V1 API, Geoset API, KPIs V2 - Campaign Reports API, and 6 more. Tagged areas include Company, Location Intelligence, Marketing, Data Analytics, and Footfall-Measurement.
+overview: 'Cuebiq publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Conversion Feed V1 API, Geoset API, KPIs V2 - Campaign Reports API, and 6 more. Tagged areas include Company, Location Intelligence, Marketing, Data Analytics, and Footfall-Measurement.
 
 
   The Cuebiq catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cuebiq''s developer surface includes authentication, API reference, engineering blog, pricing, and 17 more developer resources.'
+  Cuebiq''s developer surface includes authentication, API reference, engineering blog, pricing, and 22 more developer resources.'
 random_paper: 9
 rules:
 - authorship: generated
@@ -253,24 +303,41 @@ scopes:
   slug: cuebiq-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 32.8
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.61
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 57.7
-    developer_ergonomics: 18.5
+    contract_quality: 65.5
+    developer_ergonomics: 23.2
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 37.8
+    operational_transparency: 4.8
+  previous_composite: 40.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -286,10 +353,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

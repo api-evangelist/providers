@@ -18,13 +18,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,32 +35,48 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
 - group: other
+  href: https://artifacts.apis.io/datrium/hosts/datrium-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/datrium-hosts.yml
+- group: other
   title: ''
   type: ParentCompany
   url: https://apis.io/providers/vmware/
+coverage:
+  checked: '2026-11-25'
+  detail: Datrium was acquired by VMware in 2020 and datrium.com no longer resolves (DNS/connection failure); datrium.co is an unrelated Brazilian consultancy, so no Website was adopted.
+  evidence:
+  - status: 0
+    url: https://www.datrium.com/
+  - status: 0
+    url: https://datrium.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: Datrium was a Sunnyvale, California enterprise infrastructure company founded in 2012 by Brian Biles and Hugo Patterson (both formerly of Data Domain / EMC). Its flagship DVX ("Distributed Virtual X") platform introduced an "open convergence" architecture that separated compute from durable storage for virtualized data centers, and the company later pivoted toward cloud disaster-recovery-as-a-service (Datrium DRaaS with DRaaS Connect and ControlShield). Datrium was backed by Lightspeed Venture Partners, NEA, and others, and was acquired by VMware in July 2020, with its technology folded into VMware Cloud Disaster Recovery. The company no longer operates independently and publishes no active developer portal or public API. This profile is retained in the API Evangelist network as a historical portfolio-company record surfaced from Lightspeed Venture Partners' portfolio.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/datrium.png
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Datrium
 nav: Providers
 network: true
 overview: Datrium is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Hyperconverged Infrastructure, Data Storage, Disaster Recovery, and Cloud.
-random_paper: 14
+random_paper: 4
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 0
+    artifact_dirs: 3
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,14 +100,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 0.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 0.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

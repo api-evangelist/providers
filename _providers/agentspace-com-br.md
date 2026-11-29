@@ -19,30 +19,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 51.8
-  scored_at: '2026-11-06'
+  score: 56.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 2
-  name: Agentspace Com Br Agentic Access
+  name: AgentSpace Agentic Access
   operation_count: 43
   slug: agentspace-com-br-agentic-access
   summary_line: 43 operations · 28 acting · 2 human-in-the-loop
@@ -60,7 +64,7 @@ apis:
 - description: The review API from AgentSpace — 7 operation(s) for review.
   name: AgentSpace Review API
   slug: agentspace-com-br-review-api
-artifact_total: 17
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/agentspace-com-br/agentic-access/agentspace-com-br-agentic-access.yml
@@ -173,6 +177,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://agentspace.com.br/docs
+- group: commercial
+  href: https://artifacts.apis.io/agentspace-com-br/terms/agentspace-com-br-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/agentspace-com-br-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/agentspace-com-br/privacy/agentspace-com-br-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/agentspace-com-br-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/agentspace-com-br/eligibility/agentspace-com-br-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/agentspace-com-br-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/agentspace-com-br/ai-preferences/agentspace-com-br-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/agentspace-com-br-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/agentspace-com-br/data-license/agentspace-com-br-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/agentspace-com-br-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -191,18 +220,30 @@ json_schemas:
 - name: Body_upload_file_api_v1_files_upload_post
   property_count: 3
   slug: agentspace-com-br-body-upload-file-api-v1-files-upload-post
+- name: CheckoutBody
+  property_count: 1
+  slug: agentspace-com-br-checkout-body
 - name: DeleteAccountBody
   property_count: 2
   slug: agentspace-com-br-delete-account-body
 - name: DeployBody
   property_count: 5
   slug: agentspace-com-br-deploy-body
+- name: EnableBody
+  property_count: 1
+  slug: agentspace-com-br-enable-body
 - name: ExecBody
   property_count: 3
   slug: agentspace-com-br-exec-body
+- name: PathsBody
+  property_count: 1
+  slug: agentspace-com-br-paths-body
 - name: RegisterBody
   property_count: 4
   slug: agentspace-com-br-register-body
+- name: RollbackBody
+  property_count: 1
+  slug: agentspace-com-br-rollback-body
 - name: WriteFileBody
   property_count: 2
   slug: agentspace-com-br-write-file-body
@@ -216,21 +257,21 @@ modified: '2026-11-01'
 name: AgentSpace
 nav: Providers
 network: true
-overview: 'AgentSpace publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agent API, Billing API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Workspace, Sandbox, and Hosting.
+overview: 'AgentSpace publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Account API, Agent API, Billing API, and 1 more. Tagged areas include Artificial Intelligence, Agents, Workspace, Sandbox, and Hosting.
 
 
   The AgentSpace catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AgentSpace''s developer surface includes documentation, support, pricing, signup flow, getting-started guide, and 19 more developer resources.'
+  AgentSpace''s developer surface includes documentation, support, pricing, signup flow, getting-started guide, and 24 more developer resources.'
 plans:
-- name: Agentspace Com Br Plans Pricing
+- name: AgentSpace Plans Pricing
   plan_count: 3
   slug: agentspace-com-br-plans-pricing
-random_paper: 16
+random_paper: 8
 rate_limits:
 - limit_count: 0
-  name: Agentspace Com Br Rate Limits
+  name: AgentSpace Rate Limits
   slug: agentspace-com-br-rate-limits
 rules:
 - authorship: generated
@@ -246,24 +287,47 @@ rules:
     warn: 1
   slug: agentspace-com-br-rules
 score:
-  band: thin
-  composite: 36.3
+  band: developing
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.78
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 50.5
-    developer_ergonomics: 19.5
-    discoverability: 57.1
+    contract_quality: 57.0
+    developer_ergonomics: 32.6
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 43.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,17 +343,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Agentspace Com Br Domain Security
+  name: AgentSpace Domain Security
   slug: agentspace-com-br-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

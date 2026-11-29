@@ -69,11 +69,11 @@ overview: 'CODE_OF_CONDUCT.md is profiled on the [APIs.io](https://apis.io/) net
 
 
   CODE_OF_CONDUCT.md''s developer surface includes documentation and 10 more developer resources.'
-random_paper: 16
+random_paper: 4
 screenshot: https://apis.io/screenshots/code-of-conduct-md/code-of-conduct-md-2026-06-20T174654.png
 security:
 - kind: domain-security
-  name: Code Of Conduct Md Domain Security
+  name: CODE_OF_CONDUCT.md Domain Security
   slug: code-of-conduct-md-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: code-of-conduct-md

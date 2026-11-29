@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 24.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Callback API for TPAs, carriers, brokers and other Aclaimant partners working claims on behalf of an Aclaimant customer. Base URL https://api.aclaimant.com/partner, bearer-token authorization issued b
@@ -247,6 +251,31 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/aclaimant-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/aclaimant/terms/aclaimant-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aclaimant-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aclaimant/privacy/aclaimant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aclaimant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aclaimant/compliance/aclaimant-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aclaimant-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aclaimant/eligibility/aclaimant-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aclaimant-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aclaimant/data-license/aclaimant-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aclaimant-data-license.yml
 created: '2026-09-06'
 description: Aclaimant is a Chicago-based risk management information system (RMIS) used by policyholders, insurance brokers, carriers and third-party administrators to run incident reporting and first notice of loss (FNOL), claims management and analytics, safety and loss control, OSHA logs, policy management, and assets and exposures from one workflow platform. Its machine-readable surface is the Aclaimant Platform API — a Swagger 2.0 contract published at api.aclaimant.com/api with a live Swagger UI console — which lets integrators create and upsert answer bundles, incidents, claims, claim reports, events, files, companies, policies, policy programs, exposures and exposure summations, including bulk jobs with a status endpoint. A separate Partner / Third-party API at api.aclaimant.com/partner lets carriers, TPAs and brokers acknowledge claim receipt and post loss-run claim financial updates back into Aclaimant.
 finops:
@@ -263,13 +292,13 @@ modified: '2026-09-06'
 name: Aclaimant
 nav: Providers
 network: true
-overview: 'Aclaimant publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Answers API, Bulk API, Companies API, and 5 more. Tagged areas include Risk Management, Insurance, Claims Management, Incident Management, and Safety.
+overview: 'Aclaimant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Answers API, Bulk API, Companies API, and 5 more. Tagged areas include Risk Management, Insurance, Claims Management, Incident Management, and Safety.
 
 
   The Aclaimant catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Aclaimant''s developer surface includes documentation, API reference, support, engineering blog, pricing, authentication, changelog, and 29 more developer resources.'
+  Aclaimant''s developer surface includes documentation, API reference, support, engineering blog, pricing, authentication, changelog, and 34 more developer resources.'
 plans:
 - name: Aclaimant Plans Pricing
   plan_count: 3
@@ -294,22 +323,39 @@ rules:
   slug: aclaimant-rules
 score:
   band: strong
-  composite: 57.2
+  composite: 59.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.22
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 91.5
     contract_governance: 18.2
-    contract_quality: 40.6
+    contract_quality: 42.5
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -317,7 +363,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.1
+  previous_composite: 59.2
   provenance:
     conformance: derived
     contracts:
@@ -333,8 +379,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

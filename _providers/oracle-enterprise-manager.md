@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 28.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -386,6 +390,26 @@ common:
   title: ''
   type: Resources
   url: https://www.oracle.com/enterprise-manager/technologies/
+- group: commercial
+  href: https://artifacts.apis.io/oracle-enterprise-manager/terms/oracle-enterprise-manager-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-enterprise-manager-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-enterprise-manager/eligibility/oracle-enterprise-manager-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-enterprise-manager-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-enterprise-manager/ai-preferences/oracle-enterprise-manager-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-enterprise-manager-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-enterprise-manager/data-license/oracle-enterprise-manager-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-enterprise-manager-data-license.yml
 created: '2024-01-01'
 description: Oracle Enterprise Manager (OEM) provides a comprehensive management platform for managing Oracle IT infrastructure and applications. The APIs enable programmatic access to monitoring, administration, and automation capabilities.
 examples:
@@ -965,18 +989,18 @@ modified: '2026-09-16'
 name: Oracle Enterprise Manager
 nav: Providers
 network: true
-overview: 'Oracle Enterprise Manager publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blackouts API, Events API, Global Target Properties API, and 19 more. Tagged areas include Cloud Management, Database Management, Enterprise Management, Infrastructure Management, and Monitoring.
+overview: 'Oracle Enterprise Manager publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Blackouts API, Events API, Global Target Properties API, and 19 more. Tagged areas include Cloud Management, Database Management, Enterprise Management, Infrastructure Management, and Monitoring.
 
 
   The Oracle Enterprise Manager catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Oracle Enterprise Manager''s developer surface includes authentication, changelog, CLI, developer portal, documentation, support, pricing, and 36 more developer resources.'
+  Oracle Enterprise Manager''s developer surface includes authentication, changelog, CLI, developer portal, documentation, support, pricing, and 40 more developer resources.'
 plans:
 - name: Oracle Enterprise Manager Plans Pricing
   plan_count: 6
   slug: oracle-enterprise-manager-plans-pricing
-random_paper: 20
+random_paper: 18
 rate_limits:
 - limit_count: 3
   name: Oracle Enterprise Manager Rate Limits
@@ -1007,9 +1031,26 @@ rules:
   slug: oracle-enterprise-manager-spectral-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 53.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.47
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 63.9
     catalog_earned_first_party: 0.0
     catalog_gap: 51.1
@@ -1017,13 +1058,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 66.8
+    contract_quality: 74.9
     developer_ergonomics: 65.5
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 50.6
+    operational_transparency: 35.7
+  previous_composite: 53.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1039,8 +1080,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

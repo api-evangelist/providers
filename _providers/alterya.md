@@ -28,7 +28,7 @@ name: Alterya
 nav: Providers
 network: true
 overview: Alterya is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fraud Prevention, Cryptocurrency, Blockchain, and Financial Services.
-random_paper: 10
+random_paper: 0
 screenshot: https://apis.io/screenshots/alterya/alterya-2026-07-25T195839.png
 slug: alterya
 tags:

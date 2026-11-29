@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 19.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Simplelocalize Agentic Access
+  name: SimpleLocalize Agentic Access
   operation_count: 16
   slug: simplelocalize-agentic-access
   summary_line: 16 operations · 10 acting
@@ -234,19 +238,24 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://simplelocalize.io/privacy-policy/
+- group: other
+  href: https://artifacts.apis.io/simplelocalize/privacy/simplelocalize-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simplelocalize-privacy-policy.yml
 created: '2025-02-08'
 description: SimpleLocalize is a web-based translation management platform that helps small and growing teams save time on handling localization files and translation strings. It provides a REST API for managing translations, languages, projects, and customers, along with integrations for CI/CD pipelines, frameworks, and AI-powered tools.
 examples:
 - key_count: 4
-  name: Simplelocalize Create Translation Example
+  name: SimpleLocalize Create Translation Example
   slug: simplelocalize-create-translation-example
 - key_count: 4
-  name: Simplelocalize List Translations Example
+  name: SimpleLocalize List Translations Example
   slug: simplelocalize-list-translations-example
 finops:
 - has_sources: true
   method: derived
-  name: Simplelocalize Finops
+  name: SimpleLocalize Finops
   primary_unit: +25 team members
   service_category: ''
   slug: simplelocalize-finops
@@ -263,7 +272,7 @@ json_schemas:
   property_count: 7
   slug: simplelocalize-translation
 json_structures:
-- name: Simplelocalize Translation Structure
+- name: SimpleLocalize Translation Structure
   property_count: 0
   slug: simplelocalize-translation-structure
 jsonld:
@@ -276,21 +285,21 @@ modified: '2026-05-19'
 name: SimpleLocalize
 nav: Providers
 network: true
-overview: 'SimpleLocalize publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Customers API, Export API, Import API, and 7 more. Tagged areas include Localization, Translation, and Internationalization.
+overview: 'SimpleLocalize publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Customers API, Export API, Import API, and 7 more. Tagged areas include Localization, Translation, and Internationalization.
 
 
   The SimpleLocalize catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  SimpleLocalize''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, and 16 more developer resources.'
+  SimpleLocalize''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, and 17 more developer resources.'
 plans:
-- name: Simplelocalize Plans Pricing
+- name: SimpleLocalize Plans Pricing
   plan_count: 5
   slug: simplelocalize-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 3
-  name: Simplelocalize Rate Limits
+  name: SimpleLocalize Rate Limits
   slug: simplelocalize-rate-limits
 rules:
 - authorship: generated
@@ -317,9 +326,26 @@ rules:
   slug: simplelocalize-rules
 score:
   band: developing
-  composite: 49.5
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 46.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.35
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 61.3
     catalog_earned_first_party: 12.0
     catalog_gap: 53.8
@@ -327,13 +353,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 53.2
     contract_governance: 9.8
-    contract_quality: 61.1
+    contract_quality: 68.5
     developer_ergonomics: 39.3
-    discoverability: 57.1
-    operational_transparency: 23.7
-  previous_composite: 49.5
+    discoverability: 64.3
+    operational_transparency: 21.4
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     contracts:
@@ -347,8 +373,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -356,15 +382,15 @@ score:
 screenshot: https://apis.io/screenshots/simplelocalize/simplelocalize-2026-06-20T193932.png
 security:
 - kind: authentication
-  name: Simplelocalize Authentication
+  name: SimpleLocalize Authentication
   slug: simplelocalize-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Simplelocalize Domain Security
+  name: SimpleLocalize Domain Security
   slug: simplelocalize-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Simplelocalize Vulnerability Disclosure
+  name: SimpleLocalize Vulnerability Disclosure
   slug: simplelocalize-vulnerability-disclosure
   summary_line: no policy recorded
 slug: simplelocalize

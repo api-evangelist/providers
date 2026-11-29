@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 33.2
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 135
   human_in_the_loop: 0
-  name: Csiro Agentic Access
+  name: CSIRO Agentic Access
   operation_count: 344
   slug: csiro-agentic-access
   summary_line: 344 operations · 135 acting
@@ -49,6 +53,7 @@ api_count: 3
 apis:
 - baseURL: https://data.csiro.au/dap/ws/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The AAHL API from CSIRO — 2 operation(s) for aahl.
   name: CSIRO AAHL API
   slug: csiro-aahl-api
@@ -64,11 +69,13 @@ apis:
   slug: csiro-api-v2-authentication-api
 - baseURL: https://data.csiro.au/dap/ws/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Api-V2 Casda Observations API from CSIRO — 2 operation(s) for api-v2 casda observations.
   name: CSIRO Api-V2 Casda Observations API
   slug: csiro-api-v2-casda-observations-api
 - baseURL: https://data.csiro.au/dap/ws/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Api-V2 Collections API from CSIRO — 47 operation(s) for api-v2 collections.
   name: CSIRO Api-V2 Collections API
   slug: csiro-api-v2-collections-api
@@ -79,6 +86,7 @@ apis:
   slug: csiro-api-v2-dna-sequence-collections-api
 - baseURL: https://data.csiro.au/dap/ws/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Api-V2 Supporting Data API from CSIRO — 57 operation(s) for api-v2 supporting data.
   name: CSIRO Api-V2 Supporting Data API
   slug: csiro-api-v2-supporting-data-api
@@ -147,8 +155,13 @@ apis:
   description: The UI Display API from CSIRO — 3 operation(s) for ui display.
   name: CSIRO UI Display API
   slug: csiro-ui-display-api
-artifact_total: 46
+artifact_total: 74
 common:
+- group: other
+  href: https://artifacts.apis.io/csiro/capabilities/csiro-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/csiro-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/csiro/agentic-access/csiro-agentic-access.yml
   title: ''
@@ -289,10 +302,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/csiro/
+- group: commercial
+  href: https://artifacts.apis.io/csiro/terms/csiro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/csiro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/csiro/privacy/csiro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/csiro-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/csiro/data-license/csiro-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/csiro-data-license.yml
 created: '2026-10-22'
 description: 'CSIRO, the Commonwealth Scientific and Industrial Research Organisation, is Australia''s national science agency and innovation catalyst, an Australian Government body that solves major challenges through science and technology across areas such as agriculture, health, oceans and climate, energy, digital and space. Its Data Access Portal (DAP) publishes RESTful web service APIs: a public read-only /dap/ws/v2 collections API for searching and retrieving research data collections, and a staff-only /dap/api/v2 deposit API. CSIRO was surfaced via the australia-apidays-2026 harvest.'
 image: https://www.csiro.au/-/media/Web-team/Images/CSIRO_Logo/logo.png
 json_schemas:
+- name: AahlResultDto
+  property_count: 10
+  slug: csiro-aahl-result-dto
+- name: AtnfResultDto
+  property_count: 10
+  slug: csiro-atnf-result-dto
 - name: CasdaMetadataDto
   property_count: 44
   slug: csiro-casda-metadata-dto
@@ -302,24 +336,75 @@ json_schemas:
 - name: CasdaObservationValidationDTO
   property_count: 15
   slug: csiro-casda-observation-validation-dto
+- name: ColumnDto
+  property_count: 7
+  slug: csiro-column-dto
 - name: DataCollectionDTO
   property_count: 62
   slug: csiro-data-collection-dto
 - name: DataCollectionDtoV2
   property_count: 71
   slug: csiro-data-collection-dto-v2
+- name: DataCollectionListDto
+  property_count: 1
+  slug: csiro-data-collection-list-dto
 - name: DataCollectionsResultDto
   property_count: 15
   slug: csiro-data-collections-result-dto
+- name: DataFilesDto
+  property_count: 8
+  slug: csiro-data-files-dto
 - name: DoiFilesDatasetDTO
   property_count: 19
   slug: csiro-doi-files-dataset-dto
+- name: DownloadCollectionDTO
+  property_count: 2
+  slug: csiro-download-collection-dto
+- name: DownloadDto
+  property_count: 4
+  slug: csiro-download-dto
+- name: DownloadOptionsDto
+  property_count: 1
+  slug: csiro-download-options-dto
+- name: DownloadRequestLogDto
+  property_count: 6
+  slug: csiro-download-request-log-dto
+- name: ExternalSystemListDto
+  property_count: 1
+  slug: csiro-external-system-list-dto
+- name: FieldsDto
+  property_count: 2
+  slug: csiro-fields-dto
+- name: FileListDTO
+  property_count: 2
+  slug: csiro-file-list-dto
+- name: FolderDto
+  property_count: 4
+  slug: csiro-folder-dto
+- name: ForCategoryResultDto
+  property_count: 1
+  slug: csiro-for-category-result-dto
 - name: GlobusCollectionDTO
   property_count: 18
   slug: csiro-globus-collection-dto
+- name: ImageFileCountDto
+  property_count: 1
+  slug: csiro-image-file-count-dto
+- name: KeywordsResultDto
+  property_count: 1
+  slug: csiro-keywords-result-dto
+- name: LicenceDto
+  property_count: 10
+  slug: csiro-licence-dto
+- name: LookupValueDTO
+  property_count: 3
+  slug: csiro-lookup-value-dto
 - name: MyCollection
   property_count: 31
   slug: csiro-my-collection
+- name: OpalAuthenticationDTO
+  property_count: 6
+  slug: csiro-opal-authentication-dto
 - name: OrcidResultsDto
   property_count: 2
   slug: csiro-orcid-results-dto
@@ -329,12 +414,39 @@ json_schemas:
 - name: OrcidWorkDTO
   property_count: 3
   slug: csiro-orcid-work-dto
+- name: ProjectDTO
+  property_count: 9
+  slug: csiro-project-dto
+- name: RestrictedDownloadRequestDto
+  property_count: 9
+  slug: csiro-restricted-download-request-dto
+- name: S3AccessKeysDTO
+  property_count: 5
+  slug: csiro-s3-access-keys-dto
+- name: ServerInformationDto
+  property_count: 4
+  slug: csiro-server-information-dto
+- name: ServiceResultDto
+  property_count: 1
+  slug: csiro-service-result-dto
 - name: SpecimenImageResultDto
   property_count: 10
   slug: csiro-specimen-image-result-dto
 - name: SpecimenImageSearchRequestDto
   property_count: 15
   slug: csiro-specimen-image-search-request-dto
+- name: StorageGridS3AccessKeyDTO
+  property_count: 6
+  slug: csiro-storage-grid-s3-access-key-dto
+- name: UserCapabilitiesDTO
+  property_count: 15
+  slug: csiro-user-capabilities-dto
+- name: UserOrgDetailsDTO
+  property_count: 3
+  slug: csiro-user-org-details-dto
+- name: UserRESTAccountDTO
+  property_count: 4
+  slug: csiro-user-restaccount-dto
 jsonld:
 - class_count: 120
   name: Csiro Context
@@ -345,21 +457,21 @@ modified: '2026-10-22'
 name: CSIRO
 nav: Providers
 network: true
-overview: 'CSIRO publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including AAHL API, Api-V2 Admin API, Api-V2 Authentication API, and 17 more. Tagged areas include Company, Government, Science, Research, and Australia.
+overview: 'CSIRO publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including AAHL API, Api-V2 Admin API, Api-V2 Authentication API, and 17 more. Tagged areas include Company, Government, Science, Research, and Australia.
 
 
   The CSIRO catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CSIRO''s developer surface includes changelog, API reference, authentication, documentation, support, engineering blog, and 24 more developer resources.'
+  CSIRO''s developer surface includes changelog, API reference, authentication, documentation, support, engineering blog, and 28 more developer resources.'
 plans:
-- name: Csiro Plans Pricing
+- name: CSIRO Plans Pricing
   plan_count: 0
   slug: csiro-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Csiro Rate Limits
+  name: CSIRO Rate Limits
   slug: csiro-rate-limits
 rules:
 - authorship: generated
@@ -375,28 +487,45 @@ rules:
     warn: 3
   slug: csiro-rules
 scopes:
-- name: Csiro Scopes
+- name: CSIRO Scopes
   scope_count: 1
   slug: csiro-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 40.0
+  composite: 48.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.96
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 35.6
-    contract_quality: 59.0
-    developer_ergonomics: 30.4
+    contract_quality: 66.2
+    developer_ergonomics: 47.0
     discoverability: 78.6
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -410,7 +539,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.0
+  previous_composite: 48.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -426,21 +555,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/csiro/csiro-2026-11-03T125719.png
 security:
 - kind: authentication
-  name: Csiro Authentication
+  name: CSIRO Authentication
   slug: csiro-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Csiro Domain Security
+  name: CSIRO Domain Security
   slug: csiro-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

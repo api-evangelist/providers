@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: FreeToken.link provides an API for discovering free-access LLM models and related metadata. Documentation is available at the guides page, but no machine‑readable contract (OpenAPI, GraphQL, AsyncAPI,
@@ -113,6 +117,16 @@ common:
   title: ''
   type: Pricing
   url: https://freetoken.link/pricing
+- group: commercial
+  href: https://artifacts.apis.io/freetoken-link/terms/freetoken-link-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/freetoken-link-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/freetoken-link/privacy/freetoken-link-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/freetoken-link-privacy-policy.yml
 coverage:
   checked: '2026-10-30'
   detail: Documentation pages are rendered via JavaScript, preventing machine‑readable contract discovery.
@@ -132,31 +146,48 @@ network: true
 overview: 'freetoken-link is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM, Free, Platform, and Discovery.
 
 
-  freetoken-link''s developer surface includes sandbox, changelog, documentation, getting-started guide, engineering blog, pricing, and 10 more developer resources.'
+  freetoken-link''s developer surface includes sandbox, changelog, documentation, getting-started guide, engineering blog, pricing, and 12 more developer resources.'
 plans:
-- name: Freetoken Link Plans Pricing
+- name: freetoken-link Plans Pricing
   plan_count: 9
   slug: freetoken-link-plans-pricing
-random_paper: 22
+random_paper: 8
 score:
-  band: emerging
-  composite: 20.2
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 28.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.6
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 12
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.6
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 59.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 15.5
-    discoverability: 58.0
-    operational_transparency: 21.1
-  previous_composite: 29.8
+    developer_ergonomics: 31.0
+    discoverability: 58.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.6
   provenance:
     mcp: unknown
   regulatory:
@@ -164,10 +195,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -175,7 +206,7 @@ score:
 screenshot: https://apis.io/screenshots/freetoken-link/freetoken-link-2026-11-03T132334.png
 security:
 - kind: domain-security
-  name: Freetoken Link Domain Security
+  name: freetoken-link Domain Security
   slug: freetoken-link-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: freetoken-link

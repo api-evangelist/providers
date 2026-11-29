@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 61.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 92
-  human_in_the_loop: 92
+- acting_count: 91
+  human_in_the_loop: 0
   name: Novu Agentic Access
   operation_count: 135
   slug: novu-agentic-access
-  summary_line: 135 operations · 92 acting · 92 human-in-the-loop
+  summary_line: 135 operations · 91 acting
 api_count: 1
 apis:
 - baseURL: https://api.novu.co
@@ -499,7 +503,7 @@ arazzos:
 - description: Remove a set of subscribers from a topic, then list the remaining subscriptions to confirm.
   name: Novu Unsubscribe Subscribers From a Topic
   slug: novu-unsubscribe-from-topic-workflow
-artifact_total: 160
+artifact_total: 167
 asyncapis:
 - description: Real-time WebSocket interface used by the Novu Notification Center / Inbox (the `<Inbox />` React component, `@novu/react-native`, the headless `@novu/js` SDK, and any custom client). The transport is
   name: Novu Notification Center WebSocket API
@@ -830,6 +834,31 @@ common:
   title: ''
   type: Tutorials
   url: https://docs.novu.co/guides
+- group: commercial
+  href: https://artifacts.apis.io/novu/terms/novu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/novu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/novu/privacy/novu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/novu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/novu/eligibility/novu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/novu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/novu/ai-preferences/novu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/novu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/novu/data-license/novu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/novu-data-license.yml
 created: '2026-05-23'
 description: Novu is the open-source notification infrastructure for developers. A single REST API and workflow engine route a triggered event across in-app inbox, email, SMS, push, chat (Slack / Discord / MS Teams / WhatsApp) and custom channels — with subscriber preferences, topics, digest, snooze, and full workflow orchestration on top. Ships with the embeddable React Inbox component, the Novu Framework for code-first workflow authoring, language SDKs for nine ecosystems, a Postman collection, an MCP server, GitHub Action sync, the Maily block-based email editor, framework starters for Next.js / Remix / Nuxt / SvelteKit, and webhook bridges for Stripe / Clerk / Segment.
 examples:
@@ -960,6 +989,9 @@ json_schemas:
 - name: CreateSubscriberRequestDto
   property_count: 9
   slug: novu-create-subscriber-request-dto
+- name: CreateTranslationRequestDto
+  property_count: 4
+  slug: novu-create-translation-request-dto
 - name: CreateWorkflowDto
   property_count: 12
   slug: novu-create-workflow-dto
@@ -969,6 +1001,12 @@ json_schemas:
 - name: ErrorDto
   property_count: 6
   slug: novu-error-dto
+- name: GetMasterJsonResponseDto
+  property_count: 2
+  slug: novu-get-master-json-response-dto
+- name: ImportMasterJsonResponseDto
+  property_count: 4
+  slug: novu-import-master-json-response-dto
 - name: IntegrationResponseDto
   property_count: 16
   slug: novu-integration-response-dto
@@ -987,6 +1025,12 @@ json_schemas:
 - name: TopicResponseDto
   property_count: 5
   slug: novu-topic-response-dto
+- name: TranslationGroupDto
+  property_count: 7
+  slug: novu-translation-group-dto
+- name: TranslationResponseDto
+  property_count: 6
+  slug: novu-translation-response-dto
 - name: TriggerEventRequestDto
   property_count: 8
   slug: novu-trigger-event-request-dto
@@ -1002,6 +1046,12 @@ json_schemas:
 - name: UpdateWorkflowDto
   property_count: 12
   slug: novu-update-workflow-dto
+- name: UploadTranslationsResponseDto
+  property_count: 4
+  slug: novu-upload-translations-response-dto
+- name: WebhookResultDto
+  property_count: 2
+  slug: novu-webhook-result-dto
 - name: WorkflowResponseDto
   property_count: 23
   slug: novu-workflow-response-dto
@@ -1080,13 +1130,13 @@ modified: '2026-10-06'
 name: Novu
 nav: Providers
 network: true
-overview: 'Novu publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inbox / In-App API, Activity API, Channel Connections API, and 17 more. Tagged areas include Notification, Messaging, In-App, Email, and SMS.
+overview: 'Novu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Inbox / In-App API, Activity API, Channel Connections API, and 17 more. Tagged areas include Notification, Messaging, In-App, Email, and SMS.
 
 
   The Novu catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Novu''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, pricing, GitHub presence, and 55 more developer resources.'
+  Novu''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, pricing, GitHub presence, and 60 more developer resources.'
 plans:
 - name: Novu Plans Pricing
   plan_count: 4
@@ -1094,7 +1144,7 @@ plans:
 - name: Novu Price Estimates
   plan_count: 0
   slug: novu-price-estimates
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 4
   name: Novu Rate Limits
@@ -1137,23 +1187,40 @@ rules:
   slug: novu-spectral-rules
 score:
   band: exemplar
-  composite: 71.0
+  composite: 72.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 70.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.13
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 83.5
-    developer_ergonomics: 83.3
+    contract_quality: 85.4
+    developer_ergonomics: 85.7
     discoverability: 75.0
-    operational_transparency: 34.2
-  previous_composite: 69.7
+    operational_transparency: 33.3
+  previous_composite: 72.1
   provenance:
     agentic_access: derived
     contracts:
@@ -1167,9 +1234,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

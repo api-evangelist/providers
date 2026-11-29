@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,13 +36,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
+- group: other
+  href: https://artifacts.apis.io/steelbrick/hosts/steelbrick-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/steelbrick-hosts.yml
 - group: other
   title: ''
   type: ParentCompany
@@ -53,21 +62,42 @@ common:
   title: ''
   type: Website
   url: https://www.steelbrick.com
+coverage:
+  checked: '2026-11-25'
+  detail: SteelBrick was absorbed into Salesforce CPQ; http://www.steelbrick.com 301-redirects to salesforce.com/products/cpq/overview/ and the HTTPS hosts do not answer, so no independent API surface exists.
+  evidence:
+  - status: 301
+    url: http://www.steelbrick.com/
+  - status: 0
+    url: https://www.steelbrick.com/
+  reason: defunct
+  state: none
 created: '2026-07-17'
 description: 'SteelBrick was a Configure-Price-Quote (CPQ) SaaS vendor backed by IVP and Shasta Ventures before it was acquired by Salesforce (announced December 2015, closed 2016) and folded into the product now shipped as Salesforce CPQ (formerly Salesforce Revenue Cloud). The steelbrick.com domain is no longer an independent surface: its apex 301-redirects to salesforce.com/sales/cpq/ and the www host serves a broken default CloudFront certificate. There is no standalone SteelBrick developer portal, documentation, or public API — any live API surface belongs to Salesforce CPQ. This profile is retained as a portfolio lead / acquisition record; enrichment found no independent API artifacts to harvest.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/steelbrick.png
 layout: provider
-modified: '2026-08-21'
+modified: '2026-11-25'
 name: Steelbrick
 nav: Providers
 network: true
 overview: Steelbrick is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise Saas, CPQ, Quote-to-Cash, and Sales.
-random_paper: 8
+random_paper: 24
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -81,15 +111,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 2.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

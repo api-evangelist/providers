@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 54
   human_in_the_loop: 0
@@ -458,6 +462,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/catchpoint-rest-api-v2-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/catchpoint/terms/catchpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/catchpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/catchpoint/privacy/catchpoint-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/catchpoint-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/catchpoint/compliance/catchpoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/catchpoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/catchpoint/eligibility/catchpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/catchpoint-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/catchpoint/data-license/catchpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/catchpoint-data-license.yml
 created: '2026-07-17'
 description: Catchpoint is a leading Internet Performance Monitoring (IPM) company. Its platform combines the largest independent global observability network (thousands of synthetic agents across 100+ countries plus BGP peers) with synthetic monitoring, real user monitoring (RUM), BGP monitoring, endpoint/workforce monitoring, tracing, and Internet Sonar to give teams end-to-end visibility across the entire Internet Stack — networks, DNS, CDN, SASE, and third-party services — from the end-user perspective. Catchpoint exposes a REST API v2 (bearer API key, JSON) for managing synthetic tests, monitoring nodes and node groups, products/folders, alerts, contacts, SLOs, insights, and usage reporting, plus alert/test-data/BGP webhooks and an official Terraform provider. Catchpoint is a portfolio company of Sapphire Ventures.
 finops:
@@ -474,18 +503,18 @@ modified: '2026-10-06'
 name: Catchpoint
 nav: Providers
 network: true
-overview: 'Catchpoint publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Alerts API, Assertions API, and 28 more. Tagged areas include Company, DevOps, Monitoring, Observability, and Internet Performance Monitoring.
+overview: 'Catchpoint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Account API, Alerts API, Assertions API, and 28 more. Tagged areas include Company, DevOps, Monitoring, Observability, and Internet Performance Monitoring.
 
 
   The Catchpoint catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Catchpoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 27 more developer resources.'
+  Catchpoint''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, pricing, and 32 more developer resources.'
 plans:
 - name: Catchpoint Plans Pricing
   plan_count: 3
   slug: catchpoint-plans-pricing
-random_paper: 13
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -501,9 +530,26 @@ rules:
   slug: catchpoint-rules
 score:
   band: strong
-  composite: 60.6
+  composite: 59.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.38
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -511,13 +557,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 92.6
     contract_governance: 18.2
     contract_quality: 53.1
     developer_ergonomics: 61.3
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 60.6
+    operational_transparency: 40.5
+  previous_composite: 59.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -539,9 +585,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 44
   human_in_the_loop: 0
@@ -63,76 +67,310 @@ apis:
   baseurl_source: declared
   description: Manage support agents and their properties.
   name: freshdesk Agents API
+  phrasing_intents:
+  - id: listAgents
+    intent: List support agents
+    question: Who are the agents in my helpdesk?
+  - id: getAgent
+    intent: View an agent
+    question: What are the details of a specific agent?
+  - id: updateAgent
+    intent: Update an agent's details
+    question: Can I change an agent's role or groups?
+  - id: deleteAgent
+    intent: Delete an agent
+    question: How do I remove an agent from the helpdesk?
+  phrasing_ops: 4
   slug: freshdesk-agents-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage business hour schedules used in SLA calculations.
   name: freshdesk Business Hours API
+  phrasing_intents:
+  - id: listBusinessHours
+    intent: List business hour schedules
+    question: What business hours are configured for my support team?
+  - id: getBusinessHour
+    intent: View a business hour schedule
+    question: What hours does a specific business hour schedule cover?
+  phrasing_ops: 2
   slug: freshdesk-business-hours-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage companies (organizations) associated with contacts.
   name: freshdesk Companies API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List companies
+    question: Which companies are in my helpdesk?
+  - id: createCompany
+    intent: Create a company
+    question: How do I add a new company to the helpdesk?
+  - id: getCompany
+    intent: View a company
+    question: What details are stored for one company?
+  - id: updateCompany
+    intent: Update a company
+    question: How do I change a company's name or industry?
+  - id: deleteCompany
+    intent: Delete a company
+    question: How do I remove a company from the helpdesk?
+  - id: listCompanyFields
+    intent: List company fields
+    question: What fields can I set on a company?
+  phrasing_ops: 6
   slug: freshdesk-companies-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage contacts (end users) who submit support tickets.
   name: freshdesk Contacts API
+  phrasing_intents:
+  - id: listContacts
+    intent: List contacts
+    question: How do I find all the contacts in my helpdesk?
+  - id: createContact
+    intent: Create a contact
+    question: How do I add a new customer to the helpdesk?
+  - id: getContact
+    intent: View a contact
+    question: How do I see the details of one contact?
+  - id: updateContact
+    intent: Update a contact
+    question: How do I change a customer's phone number?
+  - id: deleteContact
+    intent: Delete a contact
+    question: How do I remove a customer from the helpdesk?
+  - id: restoreContact
+    intent: Restore a deleted contact
+    question: How do I bring back a contact I deleted by mistake?
+  - id: mergeContacts
+    intent: Merge duplicate contacts
+    question: How do I combine duplicate customer records?
+  - id: exportContacts
+    intent: Export contacts
+    question: How do I download all my contacts as a file?
+  phrasing_ops: 9
   slug: freshdesk-contacts-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage replies, notes, and conversation threads on tickets.
   name: freshdesk Conversations API
+  phrasing_intents:
+  - id: listTicketConversations
+    intent: List a ticket's conversations
+    question: What replies and notes have been left on a ticket?
+  - id: replyToTicket
+    intent: Reply to a ticket
+    question: How do I reply to a customer's ticket by email?
+  - id: createNote
+    intent: Add an internal or public note to a ticket
+    question: How do I add an internal note to a ticket?
+  - id: forwardTicket
+    intent: Forward a ticket to email addresses
+    question: How do I forward a ticket to someone outside the support team?
+  - id: updateConversation
+    intent: Edit a ticket reply or note
+    question: Can I edit a reply a customer already saw?
+  - id: deleteConversation
+    intent: Delete a note from a ticket
+    question: Can I delete a note from a ticket?
+  phrasing_ops: 6
   slug: freshdesk-conversations-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage email mailbox configurations for the helpdesk.
   name: freshdesk Email Configs API
+  phrasing_intents:
+  - id: listEmailConfigs
+    intent: List email mailbox configurations
+    question: Which email mailbox configurations are set up in my Freshdesk account?
+  - id: getEmailConfig
+    intent: View one email mailbox configuration
+    question: What are the details of a specific email config?
+  phrasing_ops: 2
   slug: freshdesk-email-configs-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage agent groups for ticket assignment and routing.
   name: freshdesk Groups API
+  phrasing_intents:
+  - id: listGroups
+    intent: List agent groups
+    question: Which agent groups exist in my helpdesk?
+  - id: createGroup
+    intent: Create an agent group
+    question: How do I create a new group of agents?
+  - id: getGroup
+    intent: View an agent group
+    question: What agents are in a particular group?
+  - id: updateGroup
+    intent: Update an agent group
+    question: How do I change the agents in an existing group?
+  - id: deleteGroup
+    intent: Delete an agent group
+    question: How do I remove a group from the helpdesk?
+  phrasing_ops: 5
   slug: freshdesk-groups-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage products to categorize tickets by product line.
   name: freshdesk Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: Which products are available in my helpdesk?
+  - id: getProduct
+    intent: View a product
+    question: What are the details of a specific product?
+  - id: updateProduct
+    intent: Update a product
+    question: Can I rename or redescribe an existing product?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to the helpdesk?
+  phrasing_ops: 4
   slug: freshdesk-products-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage roles that define agent permissions.
   name: freshdesk Roles API
+  phrasing_intents:
+  - id: listRoles
+    intent: List all helpdesk roles
+    question: What roles are defined in my helpdesk?
+  - id: getRole
+    intent: View a role
+    question: What permissions does a particular role have?
+  phrasing_ops: 2
   slug: freshdesk-roles-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: View customer satisfaction survey ratings on tickets.
   name: freshdesk Satisfaction Ratings API
+  phrasing_intents:
+  - id: createSatisfactionRating
+    intent: Rate a ticket's satisfaction
+    question: Can I record a customer's satisfaction rating on a ticket?
+  - id: listSatisfactionRatings
+    intent: List satisfaction ratings
+    question: What satisfaction ratings have customers given across tickets?
+  phrasing_ops: 2
   slug: freshdesk-satisfaction-ratings-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Search across tickets, contacts, and companies using query syntax.
   name: freshdesk Search API
+  phrasing_intents:
+  - id: searchTickets
+    intent: Search tickets with a query
+    question: How do I find tickets matching a query like priority and status?
+  - id: searchContacts
+    intent: Search contacts with a query
+    question: How do I find a contact by email or company?
+  - id: searchCompanies
+    intent: Search companies with a query
+    question: How do I find companies by name or industry?
+  phrasing_ops: 3
   slug: freshdesk-search-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage service level agreement policies for ticket response and resolution times.
   name: freshdesk SLA Policies API
+  phrasing_intents:
+  - id: listSLAPolicies
+    intent: List SLA policies
+    question: Which SLA policies are defined in my helpdesk?
+  - id: getSLAPolicy
+    intent: View an SLA policy
+    question: How do I see the response and resolution times of one SLA policy?
+  phrasing_ops: 2
   slug: freshdesk-sla-policies-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage knowledge base solution categories, folders, and articles.
   name: freshdesk Solutions API
+  phrasing_intents:
+  - id: listSolutionCategories
+    intent: List knowledge base solution categories
+    question: What solution categories exist in my knowledge base?
+  - id: createSolutionCategory
+    intent: Create a solution category
+    question: How do I add a new category to the knowledge base?
+  - id: getSolutionCategory
+    intent: View a solution category
+    question: What are the details of one solution category?
+  - id: updateSolutionCategory
+    intent: Update a solution category
+    question: Can I rename an existing solution category?
+  - id: deleteSolutionCategory
+    intent: Delete a solution category
+    question: How do I remove a solution category and everything in it?
+  - id: listSolutionFolders
+    intent: List solution folders in a category
+    question: Which solution folders are in a particular category?
+  - id: createSolutionFolder
+    intent: Create a solution folder
+    question: How do I create a folder inside a solution category?
+  - id: getSolutionFolder
+    intent: View a solution folder
+    question: What are the details of one solution folder?
+  phrasing_ops: 15
   slug: freshdesk-solutions-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Manage support tickets including creation, updates, bulk operations, merging, and lifecycle management.
   name: freshdesk Tickets API
+  phrasing_intents:
+  - id: listTickets
+    intent: List support tickets
+    question: What tickets are open or pending in my helpdesk?
+  - id: createTicket
+    intent: Create a support ticket
+    question: How do I open a new ticket for a customer?
+  - id: getTicket
+    intent: View a ticket
+    question: What are the details of a specific ticket?
+  - id: updateTicket
+    intent: Update a ticket
+    question: How do I change the status or priority of an existing ticket?
+  - id: deleteTicket
+    intent: Delete a ticket
+    question: How do I delete a single ticket?
+  - id: restoreTicket
+    intent: Restore a deleted ticket
+    question: Can I bring back a ticket I deleted by mistake?
+  - id: createOutboundEmail
+    intent: Create an outbound email ticket
+    question: How do I start a new email conversation with a customer?
+  - id: listTicketWatchers
+    intent: List agents watching a ticket
+    question: Who is watching a particular ticket?
+  phrasing_ops: 14
   slug: freshdesk-tickets-api
 - baseURL: https://yourdomain.freshdesk.com/api/v2
   baseurl_source: declared
   description: Track time spent on tickets by agents.
   name: freshdesk Time Entries API
+  phrasing_intents:
+  - id: listTicketTimeEntries
+    intent: List time entries on a ticket
+    question: How much time has been logged on a particular ticket?
+  - id: createTimeEntry
+    intent: Log time on a ticket
+    question: How do I record an agent's time spent on a ticket?
+  - id: listAllTimeEntries
+    intent: List all time entries across tickets
+    question: Can I see every time entry across all tickets?
+  - id: updateTimeEntry
+    intent: Edit a time entry
+    question: Can I change the time spent on an existing time entry?
+  - id: deleteTimeEntry
+    intent: Delete a time entry
+    question: How do I remove a time entry from a ticket?
+  - id: toggleTimer
+    intent: Start or stop a time entry timer
+    question: Can I pause or resume the timer on a time entry?
+  phrasing_ops: 6
   slug: freshdesk-time-entries-api
 artifact_total: 45
 asyncapis:
@@ -283,7 +521,7 @@ modified: '2026-10-06'
 name: Freshdesk
 nav: Providers
 network: true
-overview: 'Freshdesk publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhook API, Agents API, Business Hours API, and 14 more. Tagged areas include Automation, Customer Service, Application, Help Desk, and Ticketing.
+overview: 'Freshdesk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Webhook API, Agents API, Business Hours API, and 14 more. Tagged areas include Automation, Customer Service, Application, Help Desk, and Ticketing.
 
 
   The Freshdesk catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
@@ -325,9 +563,26 @@ rules:
   slug: freshdesk-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 30.7
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.14
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -335,13 +590,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 65.5
+    contract_quality: 67.1
     developer_ergonomics: 23.8
     discoverability: 55.0
-    operational_transparency: 10.5
-  previous_composite: 30.7
+    operational_transparency: 11.9
+  previous_composite: 30.1
   provenance:
     agentic_access: derived
     contracts:
@@ -355,9 +610,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

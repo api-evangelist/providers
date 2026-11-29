@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 7.4
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Zepp Health wearable devices and health data, documented at the Zepp developer portal.
@@ -122,6 +126,31 @@ common:
   title: ''
   type: Website
   url: https://zepp.com/
+- group: commercial
+  href: https://artifacts.apis.io/zepp-health/terms/zepp-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zepp-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zepp-health/privacy/zepp-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zepp-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zepp-health/eligibility/zepp-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zepp-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zepp-health/ai-preferences/zepp-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zepp-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zepp-health/data-license/zepp-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zepp-health-data-license.yml
 created: '2026-10-28'
 description: Zepp Health, operating under the Amazfit brand, develops wearable devices and health-focused applications that empower individuals to monitor and improve their well‑being. Their product lineup includes smartwatches, fitness trackers, and a companion mobile app offering features such as heart‑rate monitoring, sleep analysis, activity tracking, and personalized health insights. Zepp Health emphasizes seamless integration of hardware and software to deliver an engaging user experience that inspires joy and promotes a healthier lifestyle.
 image: https://cdn.prod.website-files.com/607dba2ba33a21df7ea89f70/660d04fa11dc2bfeadc93eea_Group%202374%20(1).jpg
@@ -133,27 +162,38 @@ network: true
 overview: 'Amazfit is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wearables, Health, IoT, and Consumer Tech.
 
 
-  Amazfit''s developer surface includes CLI, changelog, engineering blog, getting-started guide, documentation, and 12 more developer resources.'
-random_paper: 18
+  Amazfit''s developer surface includes CLI, changelog, engineering blog, getting-started guide, documentation, and 17 more developer resources.'
+random_paper: 4
 score:
-  band: emerging
-  composite: 18.4
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 27.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.2
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 31.0
-    discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 24.3
+    developer_ergonomics: 47.6
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 27.2
   provenance:
     mcp: unknown
   regulatory:
@@ -161,10 +201,10 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -172,7 +212,7 @@ score:
 screenshot: https://apis.io/screenshots/zepp-health/zepp-health-2026-11-03T150507.png
 security:
 - kind: domain-security
-  name: Zepp Health Domain Security
+  name: Amazfit Domain Security
   slug: zepp-health-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: zepp-health

@@ -20,16 +20,19 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 53.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.microburbs.com.au
   baseurl_source: declared
+  conformant_ops: 0
   description: Account info — caller identity, prepaid balance and usage.
   name: Microburbs Account API
   slug: microburbs-account-api
@@ -220,6 +225,11 @@ apis:
   slug: microburbs-suburb-street-forecasts-api
 artifact_total: 45
 common:
+- group: other
+  href: https://artifacts.apis.io/microburbs/capabilities/microburbs-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/microburbs-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/microburbs/plans/microburbs-plans-pricing.yml
   title: ''
@@ -292,6 +302,31 @@ common:
   title: ''
   type: FAQ
   url: https://www.microburbs.com.au/faqs
+- group: commercial
+  href: https://artifacts.apis.io/microburbs/terms/microburbs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microburbs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microburbs/privacy/microburbs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microburbs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microburbs/eligibility/microburbs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microburbs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microburbs/ai-preferences/microburbs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microburbs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microburbs/data-license/microburbs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microburbs-data-license.yml
 created: '2026-09-14'
 description: 'Microburbs is an Australian property and location-intelligence API: 173 read-only operations spanning property valuations (AVM), sale and rent history, comparable sales, environmental and neighbourhood risk overlays, zoning and development, schools, transport, demographics and suburb screening -- keyed to ABS statistical geography and G-NAF addresses, and mirrored as a hosted MCP server of 174 tools with per-call cent metering.'
 finops:
@@ -311,18 +346,18 @@ modified: '2026-09-14'
 name: Microburbs
 nav: Providers
 network: true
-overview: 'Microburbs publishes 35 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Area Statistics API, Geocode API, and 32 more. Tagged areas include Property Data, Real Estate, Australia, Demographics, and Location Intelligence.
+overview: 'Microburbs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 35 APIs, including Account API, Area Statistics API, Geocode API, and 32 more. Tagged areas include Property Data, Real Estate, Australia, Demographics, and Location Intelligence.
 
 
   The Microburbs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Microburbs'' developer surface includes authentication, pricing, signup flow, support, FAQ, and 11 more developer resources.'
+  Microburbs'' developer surface includes authentication, pricing, signup flow, support, FAQ, and 17 more developer resources.'
 plans:
 - name: Microburbs Plans Pricing
   plan_count: 2
   slug: microburbs-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Microburbs Rate Limits
@@ -342,19 +377,30 @@ rules:
   slug: microburbs-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 47.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.47
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 36
     catalog_earned: 47.5
     catalog_earned_first_party: 8.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 13.6
-    contract_quality: 58.9
+    contract_quality: 66.4
     developer_ergonomics: 44.6
     discoverability: 71.7
     operational_transparency: 0.0
@@ -365,7 +411,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 45.5
+  previous_composite: 48.5
   provenance:
     conformance: derived
     contracts:
@@ -380,9 +426,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

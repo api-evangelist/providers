@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,21 +39,23 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 4
   human_in_the_loop: 0
-  name: Crob At Agentic Access
+  name: crob.at Agentic Access
   operation_count: 10
   slug: crob-at-agentic-access
-  summary_line: 10 operations · 2 acting
+  summary_line: 10 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://crob.at
   baseurl_source: spec
+  conformant_ops: 1
   description: Optional same-origin helpers that use a crob.at browser session.
   name: crob.at Account API
   slug: crob-at-account-api
@@ -66,6 +71,7 @@ apis:
   slug: crob-at-generation-api
 - baseURL: https://crob.at
   baseurl_source: spec
+  conformant_ops: 0
   description: Read sample teams and Pokemon reference data.
   name: crob.at Reference API
   slug: crob-at-reference-api
@@ -208,12 +214,27 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/crob-at-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/crob-at/terms/crob-at-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crob-at-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/crob-at/privacy/crob-at-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/crob-at-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/crob-at/eligibility/crob-at-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/crob-at-eligibility.yml
 created: '2026-07-20'
 description: Free, no-login web tool for sharing Pokémon Showdown teams as visual pages, with an anonymous keyless public REST API for creating and retrieving team links, generating usage-weighted random teams, and fetching Smogon sample teams and Pokémon type reference data. Publishes an OpenAPI 3.1 contract, APIs.json, an RFC 9727 api-catalog, llms.txt, and markdown twins of every team page for AI agents.
 finops:
 - has_sources: true
   method: derived
-  name: Crob At Finops
+  name: crob.at Finops
   primary_unit: ''
   service_category: ''
   slug: crob-at-finops
@@ -223,21 +244,21 @@ modified: '2026-09-03'
 name: crob.at
 nav: Providers
 network: true
-overview: 'crob.at publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Feedback API, Generation API, and 2 more. Tagged areas include Gaming, Esports, Pokemon, Pokemon Showdown, and Team Building.
+overview: 'crob.at publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Account API, Feedback API, Generation API, and 2 more. Tagged areas include Gaming, Esports, Pokemon, Pokemon Showdown, and Team Building.
 
 
   The crob.at catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  crob.at''s developer surface includes authentication, developer portal, support, signup flow, pricing, and 23 more developer resources.'
+  crob.at''s developer surface includes authentication, developer portal, support, signup flow, pricing, and 26 more developer resources.'
 plans:
-- name: Crob At Plans Pricing
+- name: crob.at Plans Pricing
   plan_count: 1
   slug: crob-at-plans-pricing
-random_paper: 8
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Crob At Rate Limits
+  name: crob.at Rate Limits
   slug: crob-at-rate-limits
 rules:
 - authorship: unmarked
@@ -254,23 +275,40 @@ rules:
   slug: crob-at-spectral
 score:
   band: developing
-  composite: 51.7
+  composite: 53.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.25
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 51.3
     catalog_earned_first_party: 20.0
     catalog_gap: 63.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 55.2
+    contract_quality: 62.4
     developer_ergonomics: 44.6
-    discoverability: 60.7
-    operational_transparency: 42.1
-  previous_composite: 50.3
+    discoverability: 67.9
+    operational_transparency: 38.1
+  previous_composite: 53.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -287,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -296,15 +334,15 @@ score:
 screenshot: https://apis.io/screenshots/crob-at/crob-at-2026-07-25T210738.png
 security:
 - kind: authentication
-  name: Crob At Authentication
+  name: crob.at Authentication
   slug: crob-at-authentication
   summary_line: none/apiKey · 2 schemes
 - kind: domain-security
-  name: Crob At Domain Security
+  name: crob.at Domain Security
   slug: crob-at-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Crob At Vulnerability Disclosure
+  name: crob.at Vulnerability Disclosure
   slug: crob-at-vulnerability-disclosure
   summary_line: Hackerone
 skill_count: 3

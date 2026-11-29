@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 47.5
-  scored_at: '2026-11-06'
+  score: 43.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.voucherify.io
@@ -195,6 +199,11 @@ common:
   title: ''
   type: StatusPage
   url: https://status.voucherify.io/
+- group: other
+  href: https://artifacts.apis.io/voucherify/privacy/voucherify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voucherify-privacy-policy.yml
 coverage:
   checked: '2026-10-14'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable spec was found.
@@ -229,7 +238,7 @@ overview: 'Voucherify is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Voucherify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Voucherify''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 24 more developer resources.'
+  Voucherify''s developer surface includes changelog, authentication, getting-started guide, documentation, API reference, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Voucherify Plans Pricing
   plan_count: 4
@@ -237,7 +246,7 @@ plans:
 - name: Voucherify Price Estimates
   plan_count: 0
   slug: voucherify-price-estimates
-random_paper: 12
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -258,23 +267,34 @@ scopes:
   summary_line: 42 scopes · clientCredentials
 score:
   band: developing
-  composite: 40.8
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 47.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.53
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.5
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 19.8
-    developer_ergonomics: 44.0
-    discoverability: 67.5
-    operational_transparency: 34.2
-  previous_composite: 50.3
+    contract_quality: 21.1
+    developer_ergonomics: 69.0
+    discoverability: 78.3
+    operational_transparency: 45.2
+  previous_composite: 49.5
   provenance:
     conformance: first-party
     contracts:
@@ -288,10 +308,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

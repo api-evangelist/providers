@@ -28,7 +28,7 @@ name: Aquantia
 nav: Providers
 network: true
 overview: Aquantia is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Networking, Ethernet, and Hardware.
-random_paper: 12
+random_paper: 20
 screenshot: https://apis.io/screenshots/aquantia/aquantia-2026-07-25T200954.png
 slug: aquantia
 tags:

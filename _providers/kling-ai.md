@@ -8,7 +8,7 @@ access_model:
   source:
   - plans
   - authentication
-  - '{''url'': ''https://klingai.com'', ''status'': 301, ''note'': ''declared website redirects to https://kling.ai/ — a different registrable domain (klingai.com -> kling.ai), possible rename or acquisition (probed 2026-09-03, roadmap#169)''}'
+  - security
   trial: false
   try_now: false
 agent_readiness:
@@ -16,34 +16,38 @@ agent_readiness:
   band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: verified
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 46.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Kling Ai Agentic Access
+  name: Kling AI Agentic Access
   operation_count: 17
   slug: kling-ai-agentic-access
   summary_line: 17 operations · 8 acting
@@ -89,7 +93,7 @@ apis:
   description: Composite a garment onto a person image.
   name: Kling AI Virtual Try-On API
   slug: kling-ai-virtual-try-on-api
-artifact_total: 24
+artifact_total: 43
 collections:
 - collection_type: open
   name: Kling AI Open Platform Account API
@@ -119,6 +123,96 @@ collections:
   name: Kling AI Open Platform API
   slug: open-kling-ai
 common:
+- group: design
+  href: https://artifacts.apis.io/kling-ai/rules/kling-ai-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/kling-ai-rules.yml
+- group: design
+  href: https://artifacts.apis.io/kling-ai/json-ld/kling-ai-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/kling-ai-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/kling-ai/vocabulary/kling-ai-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/kling-ai-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/kling-ai/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/kling-ai/data-model/kling-ai-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/kling-ai-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/kling-ai/errors/kling-ai-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/kling-ai-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/kling-ai/conformance/kling-ai-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/kling-ai-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/kling-ai/llms/kling-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/kling-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/kling-ai/well-known/kling-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/kling-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/kling-ai/hosts/kling-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/kling-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/kling-ai/vendors/kling-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/kling-ai-vendors.yml
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://kling.ai/docs/privacy-policy
+- group: start
+  title: ''
+  type: Login
+  url: https://klingai.com/app/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://kling.ai/release-note/release-notes/z8zeqsxwol?type=dialog
+- group: company
+  title: ''
+  type: Blog
+  url: https://kling.ai/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://kling.ai/quickstart/klingai-video-3-model-user-guide
+- group: auth
+  href: https://artifacts.apis.io/kling-ai/security/kling-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/kling-ai-domain-security.yml
+- group: agent
+  href: https://artifacts.apis.io/kling-ai/mcp/kling-ai-global-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kling-ai-global-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/kling-ai/mcp/kling-ai-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/kling-ai-mcp.yml
 - group: other
   href: https://artifacts.apis.io/kling-ai/capabilities/kling-ai-capability-edges.yml
   title: ''
@@ -138,10 +232,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/kling-ai-authentication.yml
-- group: company
-  title: ''
-  type: LinkedIn
-  url: https://www.linkedin.com/company/kling-ai
 - group: company
   title: ''
   type: Website
@@ -166,99 +256,176 @@ common:
   type: FinOps
   url: finops/kling-ai-finops.yml
 created: '2026-07-11'
-description: Kling AI is Kuaishou's generative video AI platform. The Kling AI Open Platform (developer API) turns text and images into video and imagery through an asynchronous create-a-task then query-the-task workflow, covering text-to-video, image-to-video, multi-image-to-video, video extension, lip-sync, video effects, image generation (Kolors), and Kolors virtual try-on. The API authenticates with a JWT signed from an Access Key / Secret Key pair and is billed against prepaid resource packs.
+description: Kling AI, part of Kuaishou, provides a cloud‑based generative video and image platform. Its developer API lets developers submit text, images or multi‑image inputs to create AI‑generated videos, image‑to‑video, video extensions, lip‑sync, visual effects, and Kolors image generation including virtual try‑on. The service operates via an asynchronous task model (create then poll) and uses JWT authentication with access‑key credentials, billed through prepaid resource packs. The platform targets professional creators, marketers and enterprises seeking scalable AI‑driven media production.
 finops:
 - has_sources: true
   method: generated
-  name: Kling Ai Finops
+  name: Kling AI Finops
   primary_unit: ''
   service_category: AI and Machine Learning
   slug: kling-ai-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/kling-ai.png
+json_schemas:
+- name: AccountCostsResponse
+  property_count: 3
+  slug: kling-ai-account-costs-response
+- name: ImageGenerationRequest
+  property_count: 8
+  slug: kling-ai-image-generation-request
+- name: ImageTaskResponse
+  property_count: 4
+  slug: kling-ai-image-task-response
+- name: ImageToVideoRequest
+  property_count: 9
+  slug: kling-ai-image-to-video-request
+- name: LipSyncRequest
+  property_count: 7
+  slug: kling-ai-lip-sync-request
+- name: MultiImageToVideoRequest
+  property_count: 6
+  slug: kling-ai-multi-image-to-video-request
+- name: TaskCreatedResponse
+  property_count: 4
+  slug: kling-ai-task-created-response
+- name: TextToVideoRequest
+  property_count: 8
+  slug: kling-ai-text-to-video-request
+- name: VideoEffectsRequest
+  property_count: 6
+  slug: kling-ai-video-effects-request
+- name: VideoExtendRequest
+  property_count: 3
+  slug: kling-ai-video-extend-request
+- name: VideoTaskResponse
+  property_count: 4
+  slug: kling-ai-video-task-response
+- name: VirtualTryOnRequest
+  property_count: 4
+  slug: kling-ai-virtual-try-on-request
+jsonld:
+- class_count: 13
+  name: Kling Ai Context
+  property_count: 26
+  slug: kling-ai-context
 layout: provider
 mcp_servers:
-- description: Remote MCP server at klingai.com over HTTP.
+- description: Official Kling AI hosted MCP service, Global region (kling.ai). OAuth sign-in with a Global Kling account; generation consumes that account's credits. Accounts, authorizations, credits and task IDs ar
   name: Kling AI MCP Server
-  slug: kling-ai
+  slug: kling-ai-global
 modified: '2026-07-11'
 name: Kling AI
 nav: Providers
 network: true
-overview: 'Kling AI publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Image Generation API, Image-to-Video API, and 5 more. Tagged areas include Video Generation, AI Video, Generative AI, Image-to-Video, and Artificial Intelligence.
+overview: 'Kling AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Image Generation API, Image-to-Video API, and 5 more. Tagged areas include Video Generation, AI Video, Generative AI, Image-to-Video, and Artificial Intelligence.
 
 
-  The Kling AI catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Kling AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kling AI''s developer surface includes pricing, authentication, documentation, and 7 more developer resources.'
+  Kling AI''s developer surface includes changelog, engineering blog, getting-started guide, pricing, authentication, documentation, and 22 more developer resources.'
 plans:
-- name: Kling Ai Plans Pricing
+- name: Kling AI Plans Pricing
   plan_count: 9
   slug: kling-ai-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 4
-  name: Kling Ai Rate Limits
+  name: Kling AI Rate Limits
   slug: kling-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 102
+  effective_rule_count: 103
   extends:
   - spectral:oas
   name: Kling AI API Rules
-  rule_count: 61
+  rule_count: 62
   severity_counts:
-    error: 59
+    error: 60
     hint: 0
     info: 1
     warn: 1
   slug: kling-ai-rules
 score:
-  band: thin
-  composite: 32.6
+  band: developing
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 17.9
+      score: 13.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.55
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 56.5
+    artifact_dirs: 28
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 14.2
   facets:
-    access_clarity: 42.1
-    contract_governance: 13.6
-    contract_quality: 45.1
-    developer_ergonomics: 29.8
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 32.6
+    access_clarity: 53.2
+    contract_governance: 22.0
+    contract_quality: 64.7
+    developer_ergonomics: 45.8
+    discoverability: 75.0
+    operational_transparency: 21.4
+  previous_composite: 33.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: flat
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/kling-ai/kling-ai-2026-07-25T223947.png
 security:
 - kind: authentication
-  name: Kling Ai Authentication
+  name: Kling AI Authentication
   slug: kling-ai-authentication
   summary_line: http · 1 scheme
+- kind: domain-security
+  name: Kling AI Domain Security
+  slug: kling-ai-domain-security
+  summary_line: TLSv1.3 · DMARC
+skill_count: 5
+skills:
+- name: kling-ai-image-generation
+  slug: kling-ai-image-generation
+- name: kling-ai-image-to-video
+  slug: kling-ai-image-to-video
+- name: kling-ai-text-to-video
+  slug: kling-ai-text-to-video
+- name: kling-ai-video-effects-task
+  slug: kling-ai-video-effects-task
+- name: kling-ai-virtual-try-on
+  slug: kling-ai-virtual-try-on
 slug: kling-ai
 tags:
 - Video Generation

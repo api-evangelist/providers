@@ -1,32 +1,40 @@
 ---
 access_model:
-  confidence: low
-  label: Freemium
-  onboarding: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
   pricing: freemium
   public: false
   source:
   - plans
+  - authentication
+  - scopes
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -45,13 +54,8 @@ agentic_access:
   operation_count: 5
   slug: google-keep-agentic-access
   summary_line: 5 operations · 3 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://keep.googleapis.com
-  baseurl_source: declared
-  description: The Google Keep API API from Google Keep — 1 operation(s) for google keep api.
-  name: Google Keep Google Keep API
-  slug: google-keep-google-keep-api-api
 - baseURL: https://keep.googleapis.com
   baseurl_source: declared
   description: The Notes API from Google Keep — 1 operation(s) for notes.
@@ -59,15 +63,10 @@ apis:
   slug: google-keep-notes-api
 - baseURL: https://keep.googleapis.com
   baseurl_source: declared
-  description: The Permissions:batchCreate API from Google Keep — 1 operation(s) for permissions:batchcreate.
-  name: Google Keep Permissions:batchCreate API
-  slug: google-keep-permissions-batchcreate-api
-- baseURL: https://keep.googleapis.com
-  baseurl_source: declared
-  description: The Permissions:batchDelete API from Google Keep — 1 operation(s) for permissions:batchdelete.
-  name: Google Keep Permissions:batchDelete API
-  slug: google-keep-permissions-batchdelete-api
-artifact_total: 17
+  description: The Keep Media API from Google Keep — 1 operation(s) for keep media.
+  name: Google Keep Keep Media API
+  slug: google-keep-media-api
+artifact_total: 19
 collections:
 - collection_type: open
   name: Google Keep Google Keep API API
@@ -82,6 +81,134 @@ collections:
   name: Google Keep Google Keep API Permissions:batchDelete API
   slug: open-google-keep-permissions-batchdelete-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-keep/rules/google-keep-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-keep-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/rules/google-keep-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-keep-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/rules/google-keep-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-keep-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/json-ld/google-keep-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-keep-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-keep/vocabulary/google-keep-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-keep-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/data-model/google-keep-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-keep-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/conventions/google-keep-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-keep-conventions.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://www.google.com/appsstatus/dashboard/
+- group: design
+  href: https://artifacts.apis.io/google-keep/lifecycle/google-keep-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-keep-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/errors/google-keep-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-keep-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-keep/conformance/google-keep-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-keep-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/google-keep/overlays/google-keep-notes-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/google-keep-notes-api-certification-overlay.yaml
+- group: agent
+  href: https://artifacts.apis.io/google-keep/llms/google-keep-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-keep-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-keep/well-known/google-keep-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-keep-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-keep/well-known/google-keep-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-keep-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-keep/hosts/google-keep-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-keep-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-keep/integrations/google-keep-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-keep-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-keep/packages/google-keep-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-keep-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-keep/packages/google-keep-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-keep-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy?hl=en&fg=1
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-469134422:1794455803379121
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.googleblog.com/
+- group: auth
+  href: https://artifacts.apis.io/google-keep/scopes/google-keep-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/google-keep-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/google-keep/authentication/google-keep-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/google-keep-authentication.yml
 - group: commercial
   href: https://artifacts.apis.io/google-keep/plans/google-keep-plans-pricing.yml
   title: ''
@@ -145,6 +272,10 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-keep.png
 jsonld:
+- class_count: 15
+  name: Google Keep Context
+  property_count: 28
+  slug: google-keep-context
 - class_count: 4
   name: Json Ld Context
   property_count: 3
@@ -154,18 +285,18 @@ modified: '2026-09-16'
 name: Google Keep
 nav: Providers
 network: true
-overview: 'Google Keep publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Google Keep API, Notes API, Permissions:batchCreate API, and 1 more. Tagged areas include Google, Google Workspace, Notes, Organization, and Productivity.
+overview: 'Google Keep is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Notes API and Keep Media API. Tagged areas include Google, Google Workspace, Notes, Organization, and Productivity.
 
 
-  The Google Keep catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Google Keep catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Google Keep''s developer surface includes getting-started guide, pricing, engineering blog, and 8 more developer resources.'
+  Google Keep''s developer surface includes sandbox, documentation, authentication, getting-started guide, pricing, engineering blog, and 32 more developer resources.'
 plans:
 - name: Google Keep Plans Pricing
   plan_count: 3
   slug: google-keep-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Google Keep Rate Limits
@@ -183,6 +314,18 @@ rules:
     warn: 4
   slug: google-keep-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 105
+  extends:
+  - spectral:oas
+  name: Google Keep API Rules
+  rule_count: 64
+  severity_counts:
+    error: 62
+    hint: 0
+    info: 1
+    warn: 1
+  slug: google-keep-rules
+- authorship: generated
   effective_rule_count: 57
   extends:
   - spectral:oas
@@ -194,46 +337,74 @@ rules:
     info: 2
     warn: 4
   slug: google-keep-spectral-rules
+scopes:
+- name: Google Keep Scopes
+  scope_count: 2
+  slug: google-keep-scopes
+  summary_line: 2 scopes · authorizationCode
 score:
-  band: thin
-  composite: 29.8
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.18
+      facet: regulatory
+      mean: 15.1
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.91
   coverage:
-    artifact_dirs: 15
-    catalog_earned: 57.9
+    artifact_dirs: 33
+    catalog_earned: 65.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 57.1
+    catalog_gap: 49.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 13.6
-    contract_quality: 52.2
-    developer_ergonomics: 14.3
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 29.8
+    access_clarity: 34.0
+    contract_governance: 22.0
+    contract_quality: 74.7
+    developer_ergonomics: 59.5
+    discoverability: 83.9
+    operational_transparency: 31.0
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 4
+      marker_coverage: 33.3
+      total: 6
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 36.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/google-keep/google-keep-2026-06-20T182208.png
 security:
+- kind: authentication
+  name: Google Keep Authentication
+  slug: google-keep-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
   name: Google Keep Domain Security
   slug: google-keep-domain-security

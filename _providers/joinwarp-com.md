@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 5.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -143,6 +147,31 @@ common:
   title: ''
   type: Website
   url: https://www.joinwarp.com
+- group: commercial
+  href: https://artifacts.apis.io/joinwarp-com/terms/joinwarp-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/joinwarp-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/joinwarp-com/privacy/joinwarp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/joinwarp-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/joinwarp-com/compliance/joinwarp-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/joinwarp-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/joinwarp-com/eligibility/joinwarp-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/joinwarp-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/joinwarp-com/ai-preferences/joinwarp-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/joinwarp-com-ai-preferences.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -163,34 +192,45 @@ network: true
 overview: 'Warp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Payroll, Benefits, Tax Compliance, IT Management, and Global Payroll.
 
 
-  Warp''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 16 more developer resources.'
+  Warp''s developer surface includes authentication, pricing, engineering blog, getting-started guide, documentation, API reference, and 21 more developer resources.'
 plans:
-- name: Joinwarp Com Plans Pricing
+- name: Warp Plans Pricing
   plan_count: 6
   slug: joinwarp-com-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 2
-  name: Joinwarp Com Rate Limits
+  name: Warp Rate Limits
   slug: joinwarp-com-rate-limits
 score:
   band: thin
-  composite: 27.6
+  composite: 36.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.85
+      facet: regulatory
+      mean: 18.8
+      score: 24.5
+      weight: 0.15
+    base: 35.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.29
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 47.0
     catalog_earned_first_party: 20.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 80.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 34.5
+    developer_ergonomics: 50.0
     discoverability: 55.4
-    operational_transparency: 26.3
+    operational_transparency: 28.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -205,10 +245,10 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 18.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -216,15 +256,15 @@ score:
 screenshot: https://apis.io/screenshots/joinwarp-com/joinwarp-com-2026-11-03T134424.png
 security:
 - kind: authentication
-  name: Joinwarp Com Authentication
+  name: Warp Authentication
   slug: joinwarp-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Joinwarp Com Domain Security
+  name: Warp Domain Security
   slug: joinwarp-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Joinwarp Com Trust Center
+  name: Warp Trust Center
   slug: joinwarp-com-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: joinwarp-com

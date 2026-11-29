@@ -4,6 +4,6 @@ layout: provider
 name: sdlc
 nav: Providers
 network: true
-random_paper: 14
+random_paper: 6
 slug: sdlc
 ---

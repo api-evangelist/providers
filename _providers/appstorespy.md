@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -40,48 +43,124 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 50.5
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Appstorespy Agentic Access
-  operation_count: 36
+  name: AppstoreSpy Agentic Access
+  operation_count: 41
   slug: appstorespy-agentic-access
-  summary_line: 36 operations · 1 acting
+  summary_line: 41 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.appstorespy.com/v1
   baseurl_source: declared
   description: The App Store API from AppstoreSpy — 14 operation(s) for app store.
   name: AppstoreSpy App Store API
+  phrasing_intents:
+  - id: get_app_details_ios_apps__id__get
+    intent: Get an App Store app listing by ID
+    question: How do I get the full App Store listing for one app by its numeric ID?
+  - id: get_app_search_ios_apps_get
+    intent: Search App Store apps by keyword
+    question: How do I find App Store apps by a keyword like 'productivity'?
+  - id: get_reviews_ios_apps__id__reviews_get
+    intent: Get user reviews for an App Store app
+    question: How do I read user reviews for an app on the App Store?
+  - id: get_filter_search_ios_apps_query_post
+    intent: Search App Store apps with structured filters
+    question: How do I find App Store apps that make over a million downloads a month?
+  - id: get_similar_ios_apps_similar_post
+    intent: Find apps similar to a given app
+    question: Which apps does the App Store list as similar to a given app?
+  - id: get_summary_ios_apps_summary_post
+    intent: Summarize App Store apps matching a filter
+    question: How can I get total downloads and revenue for App Store apps that match my filter?
+  - id: get_recrawl_ios_apps__id__recrawl_get
+    intent: Queue a fresh crawl of an App Store app
+    question: How do I force a fresh crawl of an App Store app listing?
+  - id: get_apps_estimates_ios_estimates_get
+    intent: Get App Store revenue and download estimates
+    question: How much revenue and downloads have App Store apps made over a date range?
+  phrasing_ops: 16
   slug: appstorespy-app-store-api
 - baseURL: https://api.appstorespy.com/v1
   baseurl_source: declared
   description: The Events API from AppstoreSpy — 1 operation(s) for events.
   name: AppstoreSpy Events API
+  phrasing_intents:
+  - id: get_events_play_liveops_get
+    intent: Get Google Play LiveOps events for an app
+    question: What sales and tournaments does Google Play show for my app in a country?
+  phrasing_ops: 1
   slug: appstorespy-events-api
 - baseURL: https://api.appstorespy.com/v1
   baseurl_source: declared
   description: The Google Play API from AppstoreSpy — 17 operation(s) for google play.
   name: AppstoreSpy Google Play API
+  phrasing_intents:
+  - id: get_app_search_play_apps_get
+    intent: Search Google Play apps by keyword
+    question: How do I find Google Play apps by keyword?
+  - id: get_reviews_play_apps__id__reviews_get
+    intent: Get user reviews for a Play app
+    question: What do users say about a Google Play app?
+  - id: get_recrawl_play_apps__id__recrawl_get
+    intent: Queue a fresh crawl of a Play app
+    question: How do I force a fresh crawl of a Google Play app listing?
+  - id: get_listing_play_apps__id__listing_get
+    intent: Get a Play app's store listing
+    question: What does a Google Play app's store listing look like?
+  - id: get_filter_search_play_apps_query_post
+    intent: Filter and sort Google Play apps
+    question: How do I find apps with revenue over a certain amount?
+  - id: get_similar_play_apps_similar_post
+    intent: Find apps Google Play lists as similar
+    question: Which apps does Google Play suggest as similar to a given app?
+  - id: get_summary_play_apps_summary_post
+    intent: Summarize Google Play apps matching a filter
+    question: How many Google Play apps match a revenue filter?
+  - id: get_app_details_play_apps__id__get
+    intent: Get the Google Play listing for an app
+    question: What does the Google Play listing for my app look like?
+  phrasing_ops: 20
   slug: appstorespy-google-play-api
 - baseURL: https://api.appstorespy.com/v1
   baseurl_source: declared
   description: The Jobs API from AppstoreSpy — 1 operation(s) for jobs.
   name: AppstoreSpy Jobs API
+  phrasing_intents:
+  - id: get_search_jobs_search_get
+    intent: List keyword crawl jobs
+    question: Which keyword crawl jobs have I submitted?
+  - id: create_search_jobs_search_post
+    intent: Submit a keyword crawl job
+    question: How do I crawl the App Store for a keyword?
+  phrasing_ops: 2
   slug: appstorespy-jobs-api
 - baseURL: https://api.appstorespy.com/v1
   baseurl_source: declared
   description: The Search Filter v.2 API from AppstoreSpy — 1 operation(s) for search filter v.2.
   name: AppstoreSpy Search Filter v.2 API
+  phrasing_intents:
+  - id: get_filter_search_ios_apps_query_post
+    intent: Search iOS apps with filters
+    question: How do I find iOS apps matching a bundle name or description?
+  phrasing_ops: 1
   slug: appstorespy-search-filter-v-2-api
 - baseURL: https://api.appstorespy.com/v1
   baseurl_source: declared
   description: The Suggestions API from AppstoreSpy — 1 operation(s) for suggestions.
   name: AppstoreSpy Suggestions API
+  phrasing_intents:
+  - id: get_suggests_play_suggestions_get
+    intent: Get Google Play autocomplete suggestions
+    question: What does a user type into the Google Play search bar after typing a keyword?
+  phrasing_ops: 1
   slug: appstorespy-suggestions-api
 artifact_total: 38
 common:
@@ -327,12 +406,45 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/appstorespy-vocabulary.yaml
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://api.appstorespy.com/pricing.json
+- group: other
+  title: ''
+  type: AgentCard
+  url: https://api.appstorespy.com/.well-known/agent-card.json
+- group: commercial
+  href: https://artifacts.apis.io/appstorespy/terms/appstorespy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/appstorespy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/appstorespy/privacy/appstorespy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/appstorespy-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/appstorespy/deprecation/appstorespy-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/appstorespy-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/appstorespy/eligibility/appstorespy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/appstorespy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/appstorespy/data-license/appstorespy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/appstorespy-data-license.yml
 created: '2026-08-21'
 description: Mobile-app market-intelligence provider exposing a public REST API for App Store (iOS) and Google Play data, including app metadata, reviews, rankings, download/revenue estimates, developer lookup, keyword suggestions, and LiveOps events. Covers 13 million apps across 100 countries.
 finops:
 - has_sources: true
   method: derived
-  name: Appstorespy Finops
+  name: AppstoreSpy Finops
   primary_unit: 1 user
   service_category: ''
   slug: appstorespy-finops
@@ -410,34 +522,34 @@ modified: '2026-08-22'
 name: AppstoreSpy
 nav: Providers
 network: true
-overview: 'AppstoreSpy publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including App Store API, Events API, Google Play API, and 3 more. Tagged areas include Mobile App, App Store Optimization, Market Intelligence, App Analytics, and Google Play.
+overview: 'AppstoreSpy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including App Store API, Events API, Google Play API, and 3 more. Tagged areas include Mobile App, App Store Optimization, Market Intelligence, App Analytics, and Google Play.
 
 
   The AppstoreSpy catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  AppstoreSpy''s developer surface includes changelog, getting-started guide, authentication, API reference, pricing, signup flow, support, and 46 more developer resources.'
+  AppstoreSpy''s developer surface includes changelog, getting-started guide, authentication, API reference, pricing, signup flow, support, and 53 more developer resources.'
 plans:
-- name: Appstorespy Plans Pricing
+- name: AppstoreSpy Plans Pricing
   plan_count: 4
   slug: appstorespy-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 4
-  name: Appstorespy Rate Limits
+  name: AppstoreSpy Rate Limits
   slug: appstorespy-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 55
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: AppstoreSpy API Rules
-  rule_count: 14
+  rule_count: 70
   severity_counts:
-    error: 12
+    error: 64
     hint: 0
-    info: 1
-    warn: 1
+    info: 2
+    warn: 4
   slug: appstorespy-rules
 - authorship: provider
   effective_rule_count: 53
@@ -453,30 +565,47 @@ rules:
   slug: appstorespy-spectral-rules
 score:
   band: exemplar
-  composite: 69.5
+  composite: 74.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.15
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 93.0
     catalog_earned_first_party: 24.0
     catalog_gap: 22.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.4
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 69.4
-    developer_ergonomics: 64.9
-    discoverability: 78.3
-    operational_transparency: 69.7
-  previous_composite: 72.9
+    contract_quality: 73.8
+    developer_ergonomics: 70.8
+    discoverability: 85.0
+    operational_transparency: 88.1
+  previous_composite: 74.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 50.0
       derived: 0
-      marker_coverage: 50.0
+      marker_coverage: 0.0
       total: 12
     mcp: first-party
     skills: derived
@@ -486,8 +615,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -495,15 +624,15 @@ score:
 screenshot: https://apis.io/screenshots/appstorespy/appstorespy-2026-09-02T144124.png
 security:
 - kind: authentication
-  name: Appstorespy Authentication
+  name: AppstoreSpy Authentication
   slug: appstorespy-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Appstorespy Domain Security
+  name: AppstoreSpy Domain Security
   slug: appstorespy-domain-security
   summary_line: TLSv1.2 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Appstorespy Vulnerability Disclosure
+  name: AppstoreSpy Vulnerability Disclosure
   slug: appstorespy-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 2
@@ -519,9 +648,9 @@ tags:
 - Market Intelligence
 - App Analytics
 - Google Play
-- apple-app-store
+- Apple App Store
 - Reviews and Ratings
-- download-revenue-estimates
+- Download Revenue Estimates
 - Marketing
 website: https://www.appstorespy.com/
 ---

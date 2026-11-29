@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Robin Ai Agentic Access
+  name: Robin AI Agentic Access
   operation_count: 14
   slug: robin-ai-agentic-access
   summary_line: 14 operations · 6 acting
@@ -258,18 +262,23 @@ common:
   title: ''
   type: CompanyStatus
   url: ''
+- group: other
+  href: https://artifacts.apis.io/robin-ai/compliance/robin-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/robin-ai-compliance.yml
 created: '2026-05-24'
 description: Robin AI is a London-headquartered legal intelligence platform founded in 2019 by former Clifford Chance disputes lawyer Richard Robinson and machine learning researcher James Clough. The platform automates contract review, drafting, search, obligation tracking, and structured extraction for enterprise legal teams via a Microsoft Word add-in, a web workspace, and a public REST API. Robin AI shipped on Anthropic's Claude models (Claude 3 entered the stack in March 2024) and processed 500k+ documents for customers including KPMG, PwC, Pfizer, GE, UBS, and PepsiCo, advertising 80% faster contract review and 3-second clause search. The company's public-facing Robin Legal Intelligence Platform API (openapi 3.1.0, version 0.2.0-dev, base URL https://api.robinai.com, X-API-Key auth) exposes Documents, Templates, Tables, Properties, and Groups — the Tables API is the flagship extraction surface that turns unstructured legal text into clean structured data tables for CLMs, CRMs, ERPs,
   BI dashboards, and risk engines. NOTE Robin AI collapsed in late 2025 after failing to close a $50M funding round; the managed services arm was acquired by Scissero in December 2025 and the engineering team was acqui-hired by Microsoft in January 2026 to strengthen Word's legal AI capabilities. This profile documents the API surface as it was published at robinai.com/robin-api.
 examples:
 - key_count: 2
-  name: Robin Ai Create Document Example
+  name: Robin AI Create Document Example
   slug: robin-ai-create-document-example
 - key_count: 2
-  name: Robin Ai Create Table Example
+  name: Robin AI Create Table Example
   slug: robin-ai-create-table-example
 - key_count: 2
-  name: Robin Ai List Table Results Example
+  name: Robin AI List Table Results Example
   slug: robin-ai-list-table-results-example
 features:
 - Tables API — bulk extraction of structured data points from contract portfolios using reusable Templates
@@ -289,7 +298,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Robin Ai Finops
+  name: Robin AI Finops
   primary_unit: ''
   service_category: ''
   slug: robin-ai-finops
@@ -315,7 +324,7 @@ json_schemas:
   property_count: 6
   slug: robin-ai-template
 json_structures:
-- name: Robin Ai Document Structure
+- name: Robin AI Document Structure
   property_count: 0
   slug: robin-ai-document-structure
 jsonld:
@@ -328,21 +337,21 @@ modified: '2026-05-24'
 name: Robin AI
 nav: Providers
 network: true
-overview: 'Robin AI publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Groups API, Properties API, and 2 more. Tagged areas include Legal, Legal Tech, Contract Review, Contract Analysis, and Contract Lifecycle Management.
+overview: 'Robin AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Documents API, Groups API, Properties API, and 2 more. Tagged areas include Legal, Legal Tech, Contract Review, Contract Analysis, and Contract Lifecycle Management.
 
 
   The Robin AI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 27 more developer resources.'
+  Robin AI''s developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Robin Ai Plans Pricing
+- name: Robin AI Plans Pricing
   plan_count: 4
   slug: robin-ai-plans-pricing
-random_paper: 17
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Robin Ai Rate Limits
+  name: Robin AI Rate Limits
   slug: robin-ai-rate-limits
 rules:
 - authorship: generated
@@ -370,9 +379,26 @@ rules:
   slug: robin-ai-rules
 score:
   band: thin
-  composite: 37.6
+  composite: 38.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.12
+      facet: regulatory
+      mean: 15.1
+      score: 15.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.6
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 61.5
     catalog_earned_first_party: 0.0
     catalog_gap: 53.5
@@ -380,12 +406,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 33.0
     contract_governance: 13.6
-    contract_quality: 55.0
+    contract_quality: 62.7
     developer_ergonomics: 39.3
-    discoverability: 67.0
-    operational_transparency: 2.6
+    discoverability: 67.9
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -394,7 +420,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 37.6
+  previous_composite: 38.6
   provenance:
     agentic_access: derived
     contracts:
@@ -407,9 +433,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -417,15 +443,15 @@ score:
 screenshot: https://apis.io/screenshots/robin-ai/robin-ai-2026-06-20T193139.png
 security:
 - kind: authentication
-  name: Robin Ai Authentication
+  name: Robin AI Authentication
   slug: robin-ai-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Robin Ai Domain Security
+  name: Robin AI Domain Security
   slug: robin-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 - kind: trust-center
-  name: Robin Ai Trust Center
+  name: Robin AI Trust Center
   slug: robin-ai-trust-center
   summary_line: SOC 2, ISO 27001, GDPR
 slug: robin-ai

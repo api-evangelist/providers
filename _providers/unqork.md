@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 42.3
-  scored_at: '2026-11-06'
+  score: 41.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 2
   name: Unqork Agentic Access
-  operation_count: 93
+  operation_count: 94
   slug: unqork-agentic-access
-  summary_line: 93 operations · 55 acting · 2 human-in-the-loop
+  summary_line: 94 operations · 55 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://training.unqork.io/api/1.0
@@ -310,6 +314,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/unqork/terms/unqork-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/unqork-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/unqork/privacy/unqork-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unqork-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/unqork/compliance/unqork-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/unqork-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/unqork/eligibility/unqork-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/unqork-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/unqork/ai-preferences/unqork-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/unqork-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/unqork/data-license/unqork-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/unqork-data-license.yml
 created: '2026-07-31'
 description: Unqork is an enterprise application development platform — a no-code / "codeless" platform-as-a-service used by banks, insurers, healthcare organizations and government agencies to build and operate complex, regulated business applications without hand-written application code. Creators assemble applications from modules, workflows, components and data models in the Unqork Designer, and the platform exposes a REST Customer API (documented as OpenAPI 3.0.3 at developers.unqork.io) that lets external systems manage submissions, modules, applications, workflows, users, groups, promotions, transforms, global variables and API access credentials in an Unqork environment. The API is served per-tenant at https://{subdomain}.unqork.io/api/1.0, secured with OAuth 2.0 client-credentials and password grants issued through API Access Management, and the platform ships on a quarterly GA release cadence with weekly patch releases.
 finops:
@@ -326,18 +360,18 @@ modified: '2026-10-06'
 name: Unqork
 nav: Providers
 network: true
-overview: 'Unqork publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Authentication API, Credentials API, and 14 more. Tagged areas include Company, No-Code, Low-Code, Application Development, and Enterprise Software.
+overview: 'Unqork publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Applications API, Authentication API, Credentials API, and 14 more. Tagged areas include Company, No-Code, Low-Code, Application Development, and Enterprise Software.
 
 
   The Unqork catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Unqork''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 29 more developer resources.'
+  Unqork''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 35 more developer resources.'
 plans:
 - name: Unqork Plans Pricing
   plan_count: 0
   slug: unqork-plans-pricing
-random_paper: 0
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Unqork Rate Limits
@@ -362,23 +396,40 @@ scopes:
   summary_line: 1 scope · clientCredentials/password
 score:
   band: strong
-  composite: 63.8
+  composite: 64.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.48
+      facet: regulatory
+      mean: 16.6
+      score: 46.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.73
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 43
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 11.8
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 56.1
+    contract_quality: 56.0
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 52.0
+    operational_transparency: 69.0
+  previous_composite: 64.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -395,9 +446,9 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 46.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

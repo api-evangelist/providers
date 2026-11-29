@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
-  human_in_the_loop: 1
-  name: Microsoft Azure Web Pubsub Agentic Access
-  operation_count: 19
+- acting_count: 56
+  human_in_the_loop: 2
+  name: Azure Web PubSub Agentic Access
+  operation_count: 88
   slug: microsoft-azure-web-pubsub-agentic-access
-  summary_line: 19 operations · 15 acting · 1 human-in-the-loop
-api_count: 3
+  summary_line: 88 operations · 56 acting · 2 human-in-the-loop
+api_count: 5
 apis:
 - baseURL: wss://{instance}.webpubsub.azure.com
   baseurl_source: declared
@@ -59,29 +63,14 @@ apis:
   slug: azure-web-pubsub-client-and-upstream-events
 - baseURL: https://{instance}.webpubsub.azure.com
   baseurl_source: declared
-  description: Send messages and manage connections, groups, and users in a hub
-  name: Azure Web PubSub Hub API
-  slug: microsoft-azure-web-pubsub-hub-api
-- baseURL: https://{instance}.webpubsub.azure.com
-  baseurl_source: declared
-  description: Permission management for client connections
-  name: Azure Web PubSub Permission API
-  slug: microsoft-azure-web-pubsub-permission-api
-- baseURL: wss://{instance}.webpubsub.azure.com
-  baseurl_source: declared
   description: The general API from Azure Web PubSub — 1 operation(s) for general.
   name: Azure Web PubSub General API
   slug: microsoft-azure-web-pubsub-general-api
-- baseURL: https://management.azure.com
+- baseURL: wss://{instance}.webpubsub.azure.com
   baseurl_source: declared
   description: The webpubsub API from Azure Web PubSub — 46 operation(s) for webpubsub.
   name: Azure Web PubSub Webpubsub API
   slug: microsoft-azure-web-pubsub-webpubsub-api
-- baseURL: wss://{instance}.webpubsub.azure.com
-  baseurl_source: declared
-  description: Generate JWT tokens for client connections
-  name: Azure Web PubSub Client Token API
-  slug: microsoft-azure-web-pubsub-client-token-api
 arazzos:
 - description: Verify a connection exists before closing it, branching on whether it is present.
   name: Azure Web PubSub Check then Close Connection
@@ -119,7 +108,7 @@ arazzos:
 - description: Add a user to a group and welcome them with a targeted message in one flow.
   name: Azure Web PubSub Onboard User to Group
   slug: microsoft-azure-web-pubsub-user-onboard-to-group-workflow
-artifact_total: 48
+artifact_total: 47
 asyncapis:
 - description: Azure Web PubSub is a fully managed real-time messaging service from Microsoft Azure that lets clients exchange publish/subscribe messages over WebSockets without operating WebSocket infrastructure. C
   name: Azure Web PubSub
@@ -147,6 +136,20 @@ collections:
   name: Azure Web PubSub Service Data Plane REST API
   slug: open-microsoft-azure-web-pubsub
 common:
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://servicetrust.microsoft.com/
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-web-pubsub/security/microsoft-azure-web-pubsub-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/microsoft-azure-web-pubsub-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-web-pubsub/security/microsoft-azure-web-pubsub-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/microsoft-azure-web-pubsub-vulnerability-disclosure.yml
 - group: agent
   href: https://artifacts.apis.io/microsoft-azure-web-pubsub/skills/_index.yml
   title: ''
@@ -461,7 +464,7 @@ description: Azure Web PubSub is a fully-managed service that enables building r
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Web Pubsub Finops
+  name: Azure Web PubSub Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-web-pubsub-finops
@@ -508,21 +511,21 @@ modified: '2026-11-05'
 name: Azure Web PubSub
 nav: Providers
 network: true
-overview: 'Azure Web PubSub publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Client and Upstream Events, Hub API, Permission API, and 3 more. Tagged areas include Messaging, Pub/Sub, Real-Time, Serverless, and WebSocket.
+overview: 'Azure Web PubSub publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Client and Upstream Events, General API, and Webpubsub API. Tagged areas include Messaging, Pub/Sub, Real-Time, Serverless, and WebSocket.
 
 
   The Azure Web PubSub catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Azure Web PubSub''s developer surface includes CLI, changelog, authentication, developer portal, documentation, getting-started guide, pricing, and 61 more developer resources.'
+  Azure Web PubSub''s developer surface includes CLI, changelog, authentication, developer portal, documentation, getting-started guide, pricing, and 64 more developer resources.'
 plans:
-- name: Microsoft Azure Web Pubsub Plans Pricing
+- name: Azure Web PubSub Plans Pricing
   plan_count: 3
   slug: microsoft-azure-web-pubsub-plans-pricing
-random_paper: 3
+random_paper: 17
 rate_limits:
 - limit_count: 9
-  name: Microsoft Azure Web Pubsub Rate Limits
+  name: Azure Web PubSub Rate Limits
   slug: microsoft-azure-web-pubsub-rate-limits
 rules:
 - authorship: generated
@@ -538,49 +541,66 @@ rules:
     warn: 6
   slug: microsoft-azure-web-pubsub-asyncapi-spectral-rules
 - authorship: generated
-  effective_rule_count: 97
+  effective_rule_count: 93
   extends:
   - spectral:oas
   name: Azure Web PubSub API Rules
-  rule_count: 56
+  rule_count: 52
   severity_counts:
-    error: 42
+    error: 40
     hint: 0
-    info: 7
-    warn: 7
+    info: 4
+    warn: 8
   slug: microsoft-azure-web-pubsub-rules
 scopes:
-- name: Microsoft Azure Web Pubsub Scopes
+- name: Azure Web PubSub Scopes
   scope_count: 2
   slug: microsoft-azure-web-pubsub-scopes
   summary_line: 2 scopes · implicit
 score:
   band: exemplar
-  composite: 66.6
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 66.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.77
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 39
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 12.8
+  delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 64.9
-    developer_ergonomics: 62.5
-    discoverability: 78.6
-    operational_transparency: 76.3
-  previous_composite: 53.8
+    contract_quality: 64.5
+    developer_ergonomics: 74.4
+    discoverability: 89.3
+    operational_transparency: 71.4
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 80.0
+      callable: 61.5
       derived: 0
       marker_coverage: 0.0
-      total: 5
+      total: 13
     mcp: derived
     skills: derived
   regulatory:
@@ -588,23 +608,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 22.2
 screenshot: https://apis.io/screenshots/microsoft-azure-web-pubsub/microsoft-azure-web-pubsub-2026-06-20T185444.png
 security:
 - kind: authentication
-  name: Microsoft Azure Web Pubsub Authentication
+  name: Azure Web PubSub Authentication
   slug: microsoft-azure-web-pubsub-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Microsoft Azure Web Pubsub Domain Security
+  name: Azure Web PubSub Domain Security
   slug: microsoft-azure-web-pubsub-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Azure Web PubSub Vulnerability Disclosure
+  slug: microsoft-azure-web-pubsub-vulnerability-disclosure
+  summary_line: contact published
+- kind: trust-center
+  name: Azure Web PubSub Trust Center
+  slug: microsoft-azure-web-pubsub-trust-center
+  summary_line: ISO 27017, ISO 27018, ISO 27701, ISO 42001, SOC 1, SOC 2, SOC 3, FedRAMP, HIPAA / HITECH, HITRUST
 skill_count: 2
 skills:
 - name: broadcast-to-group

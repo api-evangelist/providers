@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
-    dry_run_mode: true
+    dns_aid_index: na
+    dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.5
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
@@ -67,50 +71,176 @@ apis:
 - description: Mobile SDK (iOS, Android) for accepting card-present payments via Clover Go readers.
   name: Clover Go SDK
   slug: go-sdk
-- baseURL: https://api.clover.com
-  baseurl_source: declared
+- baseURL: https://scl.clover.com
+  baseurl_source: contract
   description: The CHARGES API from Clover — 3 operation(s) for charges.
   name: Clover CHARGES API
+  phrasing_intents:
+  - id: CreateCharge
+    intent: Charge a card
+    question: How do I charge a customer's card for an order?
+  - id: GetCharges
+    intent: List charges
+    question: Which charges have been processed on my Clover site?
+  - id: CaptureCharge
+    intent: Capture an uncaptured charge
+    question: How do I capture a charge that was created but not captured?
+  - id: GetChargesCharge
+    intent: Get a charge
+    question: What are the details of a specific charge?
+  phrasing_ops: 4
   slug: clover-charges-api
-- baseURL: https://api.clover.com
-  baseurl_source: declared
+- baseURL: https://scl.clover.com
+  baseurl_source: contract
   description: The CHECKOUT API from Clover — 1 operation(s) for checkout.
   name: Clover CHECKOUT API
+  phrasing_intents:
+  - id: CreateCheckout
+    intent: Create a hosted checkout session
+    question: How do I start a hosted checkout for a customer?
+  phrasing_ops: 1
   slug: clover-checkout-api
 - baseURL: https://api.clover.com
   baseurl_source: declared
   description: The CUSTOMERS API from Clover — 2 operation(s) for customers.
   name: Clover CUSTOMERS API
+  phrasing_intents:
+  - id: customersGetCustomer
+    intent: Get one customer
+    question: How do I look up a single customer's record?
+  - id: customersUpdateCustomer
+    intent: Update a customer
+    question: How do I change a customer's name or phone number?
+  - id: customersDeleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer record?
+  - id: customersGetCustomers
+    intent: List customers
+    question: Who are all my customers?
+  - id: customersCreateCustomer
+    intent: Create a customer
+    question: How do I add a new customer to my merchant account?
+  phrasing_ops: 5
   slug: clover-customers-api
 - baseURL: https://api.clover.com
   baseurl_source: declared
   description: The EMPLOYEES API from Clover — 3 operation(s) for employees.
   name: Clover EMPLOYEES API
+  phrasing_intents:
+  - id: employeeGetEmployee
+    intent: Get one employee
+    question: How do I look up a single employee by ID?
+  - id: employeeGetEmployees
+    intent: List employees
+    question: Who are all the employees at my merchant?
+  - id: employeeCreateEmployee
+    intent: Create an employee
+    question: How do I add a new employee to my merchant?
+  - id: merchantGetAllShifts
+    intent: List all shifts
+    question: What shifts have been recorded across my merchant?
+  phrasing_ops: 4
   slug: clover-employees-api
 - baseURL: https://api.clover.com
   baseurl_source: declared
   description: The INVENTORY API from Clover — 5 operation(s) for inventory.
   name: Clover INVENTORY API
+  phrasing_intents:
+  - id: inventoryDeleteItem
+    intent: Delete an inventory item
+    question: How do I remove an item from my inventory?
+  - id: inventoryGetItem
+    intent: Get one inventory item
+    question: How do I look up a single item in my inventory by its ID?
+  - id: categoryCreateCategory
+    intent: Create an inventory category
+    question: How do I add a new category to my inventory?
+  - id: categoryGetCategories
+    intent: List inventory categories
+    question: What categories are set up in my inventory?
+  - id: inventoryGetItems
+    intent: List inventory items
+    question: Which items are in my inventory?
+  - id: inventoryCreateItem
+    intent: Create an inventory item
+    question: How do I add a new item to my inventory?
+  - id: categoryGetCategory
+    intent: Get one inventory category
+    question: How do I look up a single category by its ID?
+  - id: inventoryBulkCreateInventoryItems
+    intent: Create many inventory items at once
+    question: Can I add a batch of items to inventory in one request?
+  phrasing_ops: 8
   slug: clover-inventory-api
 - baseURL: https://api.clover.com
   baseurl_source: declared
   description: The ORDERS API from Clover — 4 operation(s) for orders.
   name: Clover ORDERS API
+  phrasing_intents:
+  - id: orderCreateLineItem
+    intent: Add an item to an order
+    question: How do I add an item to an existing order?
+  - id: orderGetOrderLineItems
+    intent: List the line items on an order
+    question: What items are on a particular order?
+  - id: orderCreateOrder
+    intent: Create a custom order
+    question: How do I create an order for a customer who isn't paying with a Clover inventory item?
+  - id: orderGetOrders
+    intent: List a merchant's orders
+    question: What orders have been placed at my store?
+  - id: orderCreatePaymentForOrder
+    intent: Record a payment on an order
+    question: How do I record a cash payment on an order?
+  - id: orderUpdateOrder
+    intent: Update an order
+    question: How do I change the note on an existing order?
+  - id: orderGetOrder
+    intent: Get a single order
+    question: What is the total and payment state of one order?
+  - id: orderDeleteOrder
+    intent: Delete an order
+    question: How do I delete an order?
+  phrasing_ops: 8
   slug: clover-orders-api
 - baseURL: https://api.clover.com
   baseurl_source: declared
   description: The PAYMENTS API from Clover — 2 operation(s) for payments.
   name: Clover PAYMENTS API
+  phrasing_intents:
+  - id: payGetPayment
+    intent: Get one payment
+    question: How do I see the amount, tip and tax on a single payment?
+  - id: payGetPayments
+    intent: List a merchant's payments
+    question: Which payments were made at my store?
+  phrasing_ops: 2
   slug: clover-payments-api
-- baseURL: https://api.clover.com
-  baseurl_source: declared
+- baseURL: https://scl.clover.com
+  baseurl_source: contract
   description: The REFUNDS API from Clover — 2 operation(s) for refunds.
   name: Clover REFUNDS API
+  phrasing_intents:
+  - id: CreateRefund
+    intent: Refund a charge
+    question: How do I refund money from a charge?
+  - id: ListRefunds
+    intent: List refunds
+    question: Which refunds have been issued on a charge?
+  - id: GetRefund
+    intent: Get a refund
+    question: What is the status of a refund?
+  phrasing_ops: 3
   slug: clover-refunds-api
-- baseURL: https://api.clover.com
-  baseurl_source: declared
+- baseURL: https://scl.clover.com
+  baseurl_source: contract
   description: The TOKENS API from Clover — 1 operation(s) for tokens.
   name: Clover TOKENS API
+  phrasing_intents:
+  - id: CreateToken
+    intent: Create a payment token
+    question: How do I tokenize a card to charge it later?
+  phrasing_ops: 1
   slug: clover-tokens-api
 artifact_total: 60
 collections:
@@ -148,6 +278,11 @@ collections:
   name: Clover Ecommerce CHARGES TOKENS API
   slug: open-clover-tokens-api
 common:
+- group: other
+  href: https://artifacts.apis.io/clover/capabilities/clover-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clover-capability-edges.yml
 - group: operate
   title: ''
   type: Support
@@ -271,6 +406,36 @@ common:
   title: ''
   type: Blog
   url: https://blog.clover.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/clover/terms/clover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clover/privacy/clover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clover-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/clover/deprecation/clover-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/clover-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clover/eligibility/clover-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clover-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clover/ai-preferences/clover-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clover-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clover/data-license/clover-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clover-data-license.yml
 created: '2026-05-08'
 description: Clover is a Fiserv-owned point-of-sale platform for small and mid-size merchants. The Clover developer platform exposes the Clover REST API for inventory/orders/customers/transactions, the Ecommerce API for online payments, an Android Payments API and Clover Android SDK for native apps on Clover devices, the REST Pay Display API for semi-integrated POS, the Remote Pay SDKs (cloud, Windows, iOS, Android), and the Clover Go SDK.
 examples:
@@ -377,12 +542,12 @@ overview: 'Clover is listed with 14 APIs on the [APIs.io](https://apis.io/) netw
   The Clover catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Clover''s developer surface includes support, sandbox, API reference, changelog, pricing, getting-started guide, authentication, and 21 more developer resources.'
+  Clover''s developer surface includes support, sandbox, API reference, changelog, pricing, getting-started guide, authentication, and 28 more developer resources.'
 plans:
 - name: Clover Plans Pricing
   plan_count: 2
   slug: clover-plans-pricing
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 4
   name: Clover Rate Limits
@@ -418,23 +583,46 @@ scopes:
   summary_line: 13 scopes · authorizationCode
 score:
   band: developing
-  composite: 39.9
+  composite: 41.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.96
+      facet: regulatory
+      mean: 19.5
+      score: 25.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.64
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 33
     catalog_earned: 60.0
     catalog_earned_first_party: 0.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 27.3
-    contract_quality: 21.8
+    contract_quality: 23.2
     developer_ergonomics: 61.9
     discoverability: 69.6
-    operational_transparency: 26.3
-  previous_composite: 36.5
+    operational_transparency: 31.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.6
   provenance:
     agentic_access: derived
     contracts:
@@ -447,9 +635,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

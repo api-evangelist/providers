@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.3
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Canuckeats Com Agentic Access
+  name: Canuck Eats Agentic Access
   operation_count: 2
   slug: canuckeats-com-agentic-access
   summary_line: 2 operations
@@ -128,6 +132,31 @@ common:
   title: ''
   type: Contact
   url: https://canuckeats.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/canuckeats-com/terms/canuckeats-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/canuckeats-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/canuckeats-com/privacy/canuckeats-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canuckeats-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/canuckeats-com/eligibility/canuckeats-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/canuckeats-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/canuckeats-com/ai-preferences/canuckeats-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/canuckeats-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/canuckeats-com/data-license/canuckeats-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/canuckeats-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -153,8 +182,8 @@ overview: 'Canuck Eats is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Canuck Eats catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Canuck Eats'' developer surface includes authentication, documentation, API reference, engineering blog, and 13 more developer resources.'
-random_paper: 6
+  Canuck Eats'' developer surface includes authentication, documentation, API reference, engineering blog, and 18 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 74
@@ -170,21 +199,41 @@ rules:
   slug: canuckeats-com-rules
 score:
   band: emerging
-  composite: 16.4
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 22.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.41
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 67.0
-    operational_transparency: 2.6
+    developer_ergonomics: 31.0
+    discoverability: 75.0
+    operational_transparency: 4.8
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    countries:
+    - canada
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - north-america
+  previous_composite: 23.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -194,20 +243,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Canuckeats Com Authentication
+  name: Canuck Eats Authentication
   slug: canuckeats-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Canuckeats Com Domain Security
+  name: Canuck Eats Domain Security
   slug: canuckeats-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: canuckeats-com

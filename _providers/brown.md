@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Brown's Shibboleth identity provider, and the strongest machine-readable contract in this profile. Brown self-publishes signed per-entity SAML metadata at the entityID itself — uncommon; most institut
@@ -57,11 +61,13 @@ apis:
   slug: events
 - baseURL: https://repository.library.brown.edu/api/
   baseurl_source: declared
+  conformant_ops: 2
   description: Repository collections and their membership.
   name: Brown University Collections API
   slug: brown-collections-api
 - baseURL: https://repository.library.brown.edu/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: The API root link index.
   name: Brown University Discovery API
   slug: brown-discovery-api
@@ -77,6 +83,7 @@ apis:
   slug: brown-iiif-presentation-api
 - baseURL: https://repository.library.brown.edu/api/
   baseurl_source: declared
+  conformant_ops: 1
   description: Metadata for a single repository object, addressed by PID.
   name: Brown University Items API
   slug: brown-items-api
@@ -85,7 +92,7 @@ apis:
   description: Solr-backed search across public BDR objects.
   name: Brown University Search API
   slug: brown-search-api
-artifact_total: 37
+artifact_total: 42
 common:
 - group: company
   title: ''
@@ -240,6 +247,21 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/brown/terms/brown-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brown-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brown/privacy/brown-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brown-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brown/eligibility/brown-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brown-eligibility.yml
 created: '2026-06-03'
 description: 'Brown University is a private Ivy League research university in Providence, Rhode Island. Its genuinely institution-operated programmable footprint is narrow, real, and concentrated entirely in the Brown University Library. Three surfaces survive an operator check: the Brown Digital Repository (BDR) REST API, the BDR''s IIIF Image and Presentation services, and a Shibboleth SAML 2.0 identity provider. All three sit under brown.edu, and the identity provider resolves into Brown''s own ARIN allocation (BROWN-UNIV, 128.148.252.0/24) behind a Brown-procured InCommon OV certificate, so the attribution is settled by address ownership rather than by hostname. The BDR API is the substantive find: a public, keyless, Solr-backed API over 1,147,400 objects, documented by Brown Library staff in the wiki of Brown''s own GitHub repository, with 11,622 objects exposing DataCite DOIs on Brown''s prefix 10.26300. It is more than most universities in this cohort operate. It is also unversioned,
   sends no CORS headers, returns nine-byte text/html bodies on failure, silently caps results at 500 rows, and answers malformed queries with HTTP 200 and an empty result set rather than the 400 its own documentation promises. There is no OAI-PMH endpoint on any probed path — an absence worth stating, because reviewers assume an institutional repository has one. Everything else that looks like a Brown API is a vendor platform running under a Brown hostname and is recorded here as a tenant relationship, not as a Brown contract: library discovery is Ex Libris Primo VE (bruknow.library.brown.edu terminates on Ex Libris (USA) Inc address space), the course catalog and bulletin are Leepfrog CourseLeaf (cab.brown.edu and bulletin.brown.edu CNAME to courseleaf.com), and the events calendar is LiveWhale (events.brown.edu CNAMEs to lwcal.com). Two of those tenant platforms expose genuinely useful public JSON — Courses@Brown returns full section, meeting-time and instructor data with no key, and Events@Brown
@@ -269,13 +291,16 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Brown Finops
+  name: Brown University Finops
   primary_unit: ''
   service_category: Education
   slug: brown-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/brown.png
 json_schemas:
+- name: ApiRoot
+  property_count: 2
+  slug: brown-api-root
 - name: ApiRoot
   property_count: 2
   slug: brown-bdr-apiroot
@@ -309,6 +334,18 @@ json_schemas:
 - name: SearchResponse
   property_count: 3
   slug: brown-bdr-searchresponse
+- name: CollectionList
+  property_count: 1
+  slug: brown-collection-list
+- name: Collection
+  property_count: 4
+  slug: brown-collection
+- name: Item
+  property_count: 11
+  slug: brown-item
+- name: Manifest
+  property_count: 6
+  slug: brown-manifest
 jsonld:
 - class_count: 18
   name: Brown Context
@@ -319,21 +356,21 @@ modified: '2026-09-16'
 name: Brown University
 nav: Providers
 network: true
-overview: 'Brown University publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Discovery API, IIIF Image API, and 8 more. Tagged areas include Education, Higher Education, University, United States, and Ivy League.
+overview: 'Brown University publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Collections API, Discovery API, IIIF Image API, and 8 more. Tagged areas include Education, Higher Education, University, United States, and Ivy League.
 
 
   The Brown University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Brown University''s developer surface includes documentation, API reference, support, engineering blog, code examples, authentication, and 28 more developer resources.'
+  Brown University''s developer surface includes documentation, API reference, support, engineering blog, code examples, authentication, and 31 more developer resources.'
 plans:
-- name: Brown Plans Pricing
+- name: Brown University Plans Pricing
   plan_count: 2
   slug: brown-plans-pricing
-random_paper: 0
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Brown Rate Limits
+  name: Brown University Rate Limits
   slug: brown-rate-limits
 rules:
 - authorship: generated
@@ -361,22 +398,33 @@ rules:
   slug: brown-bdr-spectral-ruleset
 score:
   band: thin
-  composite: 29.6
+  composite: 31.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 31.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.85
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 58.3
+    artifact_dirs: 24
+    catalog_earned: 64.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 56.8
+    catalog_gap: 50.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 31.9
     contract_governance: 17.4
-    contract_quality: 24.9
+    contract_quality: 32.2
     developer_ergonomics: 35.7
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -384,7 +432,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.6
+  previous_composite: 31.8
   provenance:
     conformance: derived
     contracts:
@@ -397,9 +445,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -408,11 +456,11 @@ score:
 screenshot: https://apis.io/screenshots/brown/brown-2026-06-20T173721.png
 security:
 - kind: authentication
-  name: Brown Authentication
+  name: Brown University Authentication
   slug: brown-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Brown Domain Security
+  name: Brown University Domain Security
   slug: brown-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: brown

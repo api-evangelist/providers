@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,14 +44,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 60.4
-  scored_at: '2026-11-06'
+  score: 59.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Fireflies Agentic Access
+  name: Fireflies.ai Agentic Access
   operation_count: 1
   slug: fireflies-agentic-access
   summary_line: 1 operation · 1 acting
@@ -339,19 +343,49 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/firefliesai
+- group: commercial
+  href: https://artifacts.apis.io/fireflies/terms/fireflies-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fireflies-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fireflies/privacy/fireflies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fireflies-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fireflies/compliance/fireflies-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fireflies-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fireflies/eligibility/fireflies-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fireflies-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fireflies/ai-preferences/fireflies-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fireflies-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/fireflies/data-license/fireflies-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/fireflies-data-license.yml
 created: '2026-06-13'
 description: Fireflies.ai is an AI meeting assistant that automatically joins video calls, records, transcribes, and summarizes meetings across platforms such as Zoom, Google Meet, and Microsoft Teams. The platform provides a GraphQL API giving developers structured access to call recordings, transcripts, summaries, action items, speaker analytics, and meeting intelligence. Teams can retrieve and search transcript data, manage meetings programmatically, and integrate meeting context into CRM, project management, and workflow automation tools. Advanced features include AskFred AI for natural language queries against meeting content, real-time transcription via a live API, webhooks for event-driven integrations, and an MCP server for connecting AI tooling directly to meeting data.
 examples:
 - key_count: 4
-  name: Fireflies Get Transcript Example
+  name: Fireflies.ai Get Transcript Example
   slug: fireflies-get-transcript-example
 - key_count: 4
-  name: Fireflies Upload Audio Example
+  name: Fireflies.ai Upload Audio Example
   slug: fireflies-upload-audio-example
 finops:
 - has_sources: true
   method: derived
-  name: Fireflies Finops
+  name: Fireflies.ai Finops
   primary_unit: seat
   service_category: ''
   slug: fireflies-finops
@@ -385,18 +419,18 @@ overview: 'Fireflies.ai publishes 1 API contract indexed on the [APIs.io](https:
   The Fireflies.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Fireflies.ai''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 47 more developer resources.'
+  Fireflies.ai''s developer surface includes authentication, documentation, engineering blog, pricing, changelog, API reference, getting-started guide, and 53 more developer resources.'
 plans:
-- name: Fireflies Plans Pricing
+- name: Fireflies.ai Plans Pricing
   plan_count: 4
   slug: fireflies-plans-pricing
-- name: Fireflies Price Estimates
+- name: Fireflies.ai Price Estimates
   plan_count: 0
   slug: fireflies-price-estimates
 random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Fireflies Rate Limits
+  name: Fireflies.ai Rate Limits
   slug: fireflies-rate-limits
 rules:
 - authorship: generated
@@ -411,15 +445,32 @@ rules:
     warn: 4
   slug: fireflies-jsonschema-spectral-rules
 scopes:
-- name: Fireflies Scopes
+- name: Fireflies.ai Scopes
   scope_count: 2
   slug: fireflies-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: exemplar
-  composite: 72.7
+  composite: 73.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.07
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 47
     catalog_earned: 76.2
     catalog_earned_first_party: 12.0
     catalog_gap: 38.9
@@ -432,8 +483,8 @@ score:
     contract_quality: 76.7
     developer_ergonomics: 59.5
     discoverability: 75.0
-    operational_transparency: 44.7
-  previous_composite: 72.7
+    operational_transparency: 47.6
+  previous_composite: 73.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -450,8 +501,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -459,19 +510,19 @@ score:
 screenshot: https://apis.io/screenshots/fireflies/fireflies-2026-06-20T181230.png
 security:
 - kind: authentication
-  name: Fireflies Authentication
+  name: Fireflies.ai Authentication
   slug: fireflies-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Fireflies Domain Security
+  name: Fireflies.ai Domain Security
   slug: fireflies-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Fireflies Vulnerability Disclosure
+  name: Fireflies.ai Vulnerability Disclosure
   slug: fireflies-vulnerability-disclosure
   summary_line: Hackerone
 - kind: trust-center
-  name: Fireflies Trust Center
+  name: Fireflies.ai Trust Center
   slug: fireflies-trust-center
   summary_line: SOC 2 Type II, HIPAA, GDPR
 skill_count: 5

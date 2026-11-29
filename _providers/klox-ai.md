@@ -1,0 +1,187 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 21.1
+  scored_at: '2026-11-28'
+api_count: 0
+artifact_total: 2
+common:
+- group: commercial
+  href: https://artifacts.apis.io/klox-ai/plans/klox-ai-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/klox-ai-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/klox-ai/llms/klox-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/klox-ai-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/klox-ai/well-known/klox-ai-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/klox-ai-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/klox-ai/hosts/klox-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/klox-ai-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/klox-ai/vendors/klox-ai-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/klox-ai-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/klox-ai/security/klox-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/klox-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://klox.ai/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://klox.ai/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://klox.ai/blogs
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://klox.ai/privacy-policy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://klox.ai/terms-of-service
+coverage:
+  checked: '2026-11-13'
+  detail: The provider's documentation pages are JavaScript-rendered and no machine‑readable OpenAPI spec was discovered.
+  evidence:
+  - status: 200
+    url: https://klox.ai/
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-13'
+description: Klox AI provides an AI-powered video creation platform that lets users turn ideas, scripts, and storyboards into fully generated videos. The service offers tools such as AI image generation, video generation, editing, and specialized features like AI hotel lobby creation and 3D cinematic scenes. Users can collaborate with AI agents to script, storyboard, and produce visual content directly in the browser, leveraging models like Claude and Codex. Klox AI aims to simplify visual storytelling for creators, marketers, and developers.
+image: https://cdn.jsdelivr.net/gh/seekton/klox-cdn@v1.0.4/files/pages/landing/1.webp
+layout: provider
+modified: '2026-11-13'
+name: Klox AI
+nav: Providers
+network: true
+overview: 'Klox AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Video Creation, Platform, and Creative Tools.
+
+
+  Klox AI''s developer surface includes pricing, engineering blog, and 9 more developer resources.'
+plans:
+- name: Klox AI Plans Pricing
+  plan_count: 2
+  slug: klox-ai-plans-pricing
+random_paper: 17
+score:
+  band: emerging
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 14.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.18
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 35.0
+    catalog_earned_first_party: 8.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.2
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Klox AI Domain Security
+  slug: klox-ai-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: klox-ai
+tags:
+- Company
+- Artificial Intelligence
+- Video Creation
+- Platform
+- Creative Tools
+website: https://klox.ai/
+---

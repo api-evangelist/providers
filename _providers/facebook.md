@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.2
-  scored_at: '2026-11-06'
+  score: 31.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -55,106 +59,289 @@ apis:
   baseurl_source: declared
   description: The Ad Accounts API from Facebook — 1 operation(s) for ad accounts.
   name: Facebook Ad Accounts API
+  phrasing_intents:
+  - id: getAdAccount
+    intent: Get an ad account
+    question: How do I look up an ad account by its ID?
+  phrasing_ops: 1
   slug: facebook-ad-accounts-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Ad Sets API from Facebook — 1 operation(s) for ad sets.
   name: Facebook Ad Sets API
+  phrasing_intents:
+  - id: listAdSets
+    intent: List ad sets in an ad account
+    question: Which ad sets are running in my ad account?
+  - id: createAdSet
+    intent: Create an ad set in a campaign
+    question: How do I create a new ad set inside an existing campaign?
+  phrasing_ops: 2
   slug: facebook-ad-sets-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Ads API from Facebook — 1 operation(s) for ads.
   name: Facebook Ads API
+  phrasing_intents:
+  - id: listAds
+    intent: List the ads in an ad account
+    question: Which ads are running in my ad account?
+  phrasing_ops: 1
   slug: facebook-ads-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Audiences API from Facebook — 1 operation(s) for audiences.
   name: Facebook Audiences API
+  phrasing_intents:
+  - id: listCustomAudiences
+    intent: List custom audiences
+    question: What audiences have I built for my ad account?
+  - id: createCustomAudience
+    intent: Create a custom audience
+    question: How do I upload a customer list as a custom audience?
+  phrasing_ops: 2
   slug: facebook-audiences-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Authentication API from Facebook — 1 operation(s) for authentication.
   name: Facebook Authentication API
+  phrasing_intents:
+  - id: debugToken
+    intent: Get metadata about an access token
+    question: What app and user does a given access token belong to?
+  phrasing_ops: 1
   slug: facebook-authentication-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Campaigns API from Facebook — 2 operation(s) for campaigns.
   name: Facebook Campaigns API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List ad campaigns
+    question: What campaigns are running in my ad account?
+  - id: createCampaign
+    intent: Create an ad campaign
+    question: How do I create a new advertising campaign?
+  - id: getCampaign
+    intent: Get an ad campaign
+    question: How do I see the details of one campaign?
+  phrasing_ops: 3
   slug: facebook-campaigns-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Comments API from Facebook — 2 operation(s) for comments.
   name: Facebook Comments API
+  phrasing_intents:
+  - id: getPostComments
+    intent: List comments on a Facebook post
+    question: What comments have been posted on a Facebook post?
+  - id: createComment
+    intent: Comment on a Facebook post
+    question: How do I post a comment on a Facebook post?
+  - id: getInstagramComments
+    intent: List comments on an Instagram post
+    question: What comments have been posted on an Instagram post?
+  phrasing_ops: 3
   slug: facebook-comments-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Conversations API from Facebook — 2 operation(s) for conversations.
   name: Facebook Conversations API
+  phrasing_intents:
+  - id: getConversation
+    intent: Get a conversation
+    question: How do I look up a single conversation by ID?
+  - id: listConversations
+    intent: List a page's conversations
+    question: Which conversations has my page had?
+  phrasing_ops: 2
   slug: facebook-conversations-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Insights API from Facebook — 3 operation(s) for insights.
   name: Facebook Insights API
+  phrasing_intents:
+  - id: getInstagramInsights
+    intent: Get Instagram account insights
+    question: How do I see Instagram engagement and reach for a profile?
+  - id: getAccountInsights
+    intent: Get ad account advertising insights
+    question: How do I see ad performance for an ad account?
+  - id: getThreadsInsights
+    intent: Get insights for a Threads user
+    question: How many views and engagement did a Threads profile get?
+  phrasing_ops: 3
   slug: facebook-insights-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Media API from Facebook — 4 operation(s) for media.
   name: Facebook Media API
+  phrasing_intents:
+  - id: listInstagramMedia
+    intent: List Instagram media
+    question: What photos and videos has my Instagram account posted?
+  - id: createInstagramMedia
+    intent: Create an Instagram media container
+    question: How do I create a container for an Instagram photo or video before posting?
+  - id: publishInstagramMedia
+    intent: Publish an Instagram media container
+    question: How do I publish an Instagram photo or video I already uploaded?
+  - id: getThreadsMedia
+    intent: Get a Threads post
+    question: Can I retrieve a single post from Threads?
+  - id: uploadWhatsAppMedia
+    intent: Upload media for WhatsApp messages
+    question: How do I upload an image or video to use in WhatsApp messages?
+  phrasing_ops: 5
   slug: facebook-media-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Messages API from Facebook — 2 operation(s) for messages.
   name: Facebook Messages API
+  phrasing_intents:
+  - id: sendMessage
+    intent: Send a Messenger message to a user
+    question: How do I send a message to a person who messaged my Facebook page?
+  - id: sendWhatsAppMessage
+    intent: Send a WhatsApp message to a user
+    question: How do I send a text message to a WhatsApp user through my WhatsApp Business account?
+  phrasing_ops: 2
   slug: facebook-messages-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Pages API from Facebook — 2 operation(s) for pages.
   name: Facebook Pages API
+  phrasing_intents:
+  - id: getPage
+    intent: Get a Facebook Page
+    question: What information can I pull about a Facebook Page?
+  - id: getPageFeed
+    intent: Get a Page's posts
+    question: How do I read the posts from a Page's feed?
+  phrasing_ops: 2
   slug: facebook-pages-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Phone Numbers API from Facebook — 2 operation(s) for phone numbers.
   name: Facebook Phone Numbers API
+  phrasing_intents:
+  - id: getWhatsAppPhoneNumber
+    intent: Get a WhatsApp phone number
+    question: What is the status of a WhatsApp phone number?
+  - id: listWhatsAppPhoneNumbers
+    intent: List WhatsApp phone numbers
+    question: Which WhatsApp phone numbers are connected to my business account?
+  phrasing_ops: 2
   slug: facebook-phone-numbers-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Photos API from Facebook — 2 operation(s) for photos.
   name: Facebook Photos API
+  phrasing_intents:
+  - id: getUserPhotos
+    intent: List a user's uploaded photos
+    question: Which photos has a user uploaded to Facebook?
+  - id: getPhoto
+    intent: Get one photo by ID
+    question: What does a specific photo posted by a user look like?
+  phrasing_ops: 2
   slug: facebook-photos-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Posts API from Facebook — 2 operation(s) for posts.
   name: Facebook Posts API
+  phrasing_intents:
+  - id: getUserFeed
+    intent: Read a user's feed
+    question: How do I read the posts on a user's timeline?
+  - id: createPost
+    intent: Post to a user's feed
+    question: How do I post a message to a user's timeline?
+  - id: getPost
+    intent: Get a post by ID
+    question: How do I read one post from a user's feed?
+  - id: deletePost
+    intent: Delete a post
+    question: How do I delete a post from a user's feed?
+  phrasing_ops: 4
   slug: facebook-posts-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Profile API from Facebook — 1 operation(s) for profile.
   name: Facebook Profile API
+  phrasing_intents:
+  - id: getMessengerProfile
+    intent: Get a page's Messenger profile settings
+    question: What greeting and get-started button does my Messenger bot currently have?
+  - id: updateMessengerProfile
+    intent: Update a page's Messenger profile settings
+    question: How do I set a welcome greeting for my Messenger bot?
+  phrasing_ops: 2
   slug: facebook-profile-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Publishing API from Facebook — 2 operation(s) for publishing.
   name: Facebook Publishing API
+  phrasing_intents:
+  - id: createThreadsMedia
+    intent: Create a media container for a Threads post
+    question: How do I upload an image or video to use in a Threads post?
+  - id: publishThreadsMedia
+    intent: Publish a Threads media container
+    question: How do I publish a photo or video I already prepared on Threads?
+  phrasing_ops: 2
   slug: facebook-publishing-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Replies API from Facebook — 1 operation(s) for replies.
   name: Facebook Replies API
+  phrasing_intents:
+  - id: getThreadsReplies
+    intent: Get replies to a Threads post
+    question: How do I see replies to a post on Threads?
+  phrasing_ops: 1
   slug: facebook-replies-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Tags API from Facebook — 1 operation(s) for tags.
   name: Facebook Tags API
+  phrasing_intents:
+  - id: getInstagramTags
+    intent: List media where I am tagged
+    question: Which photos and videos have I been tagged in on Instagram?
+  phrasing_ops: 1
   slug: facebook-tags-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Templates API from Facebook — 1 operation(s) for templates.
   name: Facebook Templates API
+  phrasing_intents:
+  - id: listMessageTemplates
+    intent: List WhatsApp message templates
+    question: Which message templates are available for my WhatsApp Business Account?
+  - id: createMessageTemplate
+    intent: Create a WhatsApp message template
+    question: How do I create a reusable WhatsApp template for my business?
+  phrasing_ops: 2
   slug: facebook-templates-api
 - baseURL: https://graph.facebook.com
   baseurl_source: declared
   description: The Users API from Facebook — 4 operation(s) for users.
   name: Facebook Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the current user's profile
+    question: How do I get the profile of the person who is logged in?
+  - id: getUser
+    intent: Get a user's profile by ID
+    question: How do I look up a Facebook user's profile from their ID?
+  - id: getInstagramUser
+    intent: Get an Instagram Business or Creator account
+    question: How do I get the profile of an Instagram Business or Creator account?
+  - id: getThreadsUser
+    intent: Get a Threads user profile
+    question: How do I get a Threads user's profile?
+  phrasing_ops: 4
   slug: facebook-users-api
 artifact_total: 178
 collections:
@@ -285,6 +472,11 @@ collections:
   name: Facebook Graph Ad Accounts Users API
   slug: open-facebook-users-api
 common:
+- group: other
+  href: https://artifacts.apis.io/facebook/capabilities/facebook-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/facebook-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/facebook/plans/facebook-plans-pricing.yml
   title: ''
@@ -389,6 +581,26 @@ common:
   title: ''
   type: LlmsText
   url: https://developers.facebook.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/facebook/terms/facebook-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/facebook-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/facebook/privacy/facebook-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/facebook-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/facebook/eligibility/facebook-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/facebook-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/facebook/data-license/facebook-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/facebook-data-license.yml
 created: '2024-01-15'
 description: Facebook is Meta's social networking platform providing APIs for developers to integrate with Facebook's ecosystem. The Facebook Graph API is the primary way to read and write data to the Facebook social graph. Meta also provides APIs for marketing and advertising, Instagram content management, Messenger bots, Threads publishing, and WhatsApp business messaging.
 examples:
@@ -708,7 +920,7 @@ overview: 'Facebook is listed with 21 APIs on the [APIs.io](https://apis.io/) ne
   The Facebook catalog on APIs.io includes 3 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Facebook''s developer surface includes authentication, developer portal, getting-started guide, changelog, engineering blog, support, FAQ, and 17 more developer resources.'
+  Facebook''s developer surface includes authentication, developer portal, getting-started guide, changelog, engineering blog, support, FAQ, and 22 more developer resources.'
 plans:
 - name: Facebook Plans Pricing
   plan_count: 4
@@ -729,7 +941,7 @@ press:
 - date: ''
   title: 'Introducing the Meta AI App: A New Way to Access Your AI ...'
   url: https://about.fb.com/news/2025/04/introducing-meta-ai-app-new-way-access-ai-assistant/
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 12
   name: Facebook Rate Limits
@@ -760,9 +972,26 @@ rules:
   slug: facebook-spectral-rules
 score:
   band: developing
-  composite: 42.7
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.87
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 69.0
     catalog_earned_first_party: 0.0
     catalog_gap: 46.0
@@ -770,13 +999,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 21.9
+    contract_quality: 25.3
     developer_ergonomics: 58.3
-    discoverability: 85.7
-    operational_transparency: 36.8
-  previous_composite: 42.7
+    discoverability: 78.6
+    operational_transparency: 35.7
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     contracts:
@@ -790,8 +1019,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

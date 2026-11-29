@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 35.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 460
-  human_in_the_loop: 16
-  name: Ixon Agentic Access
+  human_in_the_loop: 15
+  name: IXON Agentic Access
   operation_count: 674
   slug: ixon-agentic-access
-  summary_line: 674 operations · 460 acting · 16 human-in-the-loop
+  summary_line: 674 operations · 460 acting · 15 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://portal.ixon.cloud/api/
@@ -3010,13 +3014,13 @@ common:
 created: '2026-03-16'
 description: IXON is an industrial IoT platform that enables machine builders and end-users to connect, monitor, and control industrial machines remotely. IXON provides APIs for accessing machine data, remote access management, and industrial IoT connectivity.
 finops:
-- has_sources: false
-  method: generated
-  name: Ixon Finops
-  primary_unit: request
-  service_category: API
+- has_sources: true
+  method: derived
+  name: IXON Finops
+  primary_unit: item
+  service_category: ''
   slug: ixon-finops
-  template: true
+  template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ixon.png
 layout: provider
 mcp_servers:
@@ -3027,7 +3031,7 @@ modified: '2026-05-19'
 name: IXON
 nav: Providers
 network: true
-overview: 'IXON publishes 359 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccessRecoverList API, AccessTokenList API, Agent API, and 356 more. Tagged areas include Industrial IoT, Machine Connectivity, and Remote Access.
+overview: 'IXON publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 359 APIs, including AccessRecoverList API, AccessTokenList API, Agent API, and 356 more. Tagged areas include Industrial IoT, Machine Connectivity, and Remote Access.
 
 
   The IXON catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -3035,13 +3039,13 @@ overview: 'IXON publishes 359 API contracts indexed on the [APIs.io](https://api
 
   IXON''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, and 12 more developer resources.'
 plans:
-- name: Ixon Plans Pricing
+- name: IXON Plans Pricing
   plan_count: 17
   slug: ixon-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 5
-  name: Ixon Rate Limits
+  name: IXON Rate Limits
   slug: ixon-rate-limits
 rules:
 - authorship: generated
@@ -3058,23 +3062,40 @@ rules:
   slug: ixon-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.51
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 51.5
+    artifact_dirs: 23
+    catalog_earned: 54.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 63.5
+    catalog_gap: 60.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 1.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 13.6
     contract_quality: 46.5
     developer_ergonomics: 45.2
     discoverability: 66.7
-    operational_transparency: 21.1
-  previous_composite: 41.4
+    operational_transparency: 21.4
+  previous_composite: 40.2
   provenance:
     agentic_access: derived
     contracts:
@@ -3089,8 +3110,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3098,19 +3119,19 @@ score:
 screenshot: https://apis.io/screenshots/ixon/ixon-2026-06-20T183642.png
 security:
 - kind: authentication
-  name: Ixon Authentication
+  name: IXON Authentication
   slug: ixon-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ixon Domain Security
+  name: IXON Domain Security
   slug: ixon-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ixon Vulnerability Disclosure
+  name: IXON Vulnerability Disclosure
   slug: ixon-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ixon Trust Center
+  name: IXON Trust Center
   slug: ixon-trust-center
   summary_line: ISO 27001, ISO 27017
 slug: ixon

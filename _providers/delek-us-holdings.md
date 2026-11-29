@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -100,12 +104,37 @@ common:
   title: ''
   type: ProductPage
   url: https://www.deleklogistics.com
+- group: commercial
+  href: https://artifacts.apis.io/delek-us-holdings/terms/delek-us-holdings-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/delek-us-holdings-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/delek-us-holdings/privacy/delek-us-holdings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/delek-us-holdings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/delek-us-holdings/eligibility/delek-us-holdings-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/delek-us-holdings-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/delek-us-holdings/ai-preferences/delek-us-holdings-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/delek-us-holdings-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/delek-us-holdings/data-license/delek-us-holdings-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/delek-us-holdings-data-license.yml
 created: '2026-03-24'
 description: 'Delek US Holdings, Inc. (NYSE: DK) is a diversified downstream energy company headquartered in Brentwood, Tennessee with assets in petroleum refining, logistics, asphalt operations, renewable fuels, and convenience store retailing. Delek operates four refineries in Tyler and Big Spring (Texas), El Dorado (Arkansas), and Krotz Springs (Louisiana) with combined crude throughput capacity of roughly 302,000 barrels per day. Logistics assets are operated through Delek Logistics Partners (NYSE: DKL). The company provides investor relations and ESG reporting on its public website but does not publish a developer API; partner integrations occur through industry-standard EDI, terminal automation, and ticketing systems.'
 finops:
 - has_sources: true
   method: generated
-  name: Delek Us Holdings Finops
+  name: Delek US Holdings Finops
   primary_unit: ''
   service_category: Energy
   slug: delek-us-holdings-finops
@@ -119,9 +148,9 @@ network: true
 overview: 'Delek US Holdings is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Asphalt, Convenience Stores, Downstream, Energy, and Logistics.
 
 
-  Delek US Holdings'' developer surface includes product news and 12 more developer resources.'
+  Delek US Holdings'' developer surface includes product news and 17 more developer resources.'
 plans:
-- name: Delek Us Holdings Plans Pricing
+- name: Delek US Holdings Plans Pricing
   plan_count: 1
   slug: delek-us-holdings-plans-pricing
 press:
@@ -140,16 +169,27 @@ press:
 - date: ''
   title: Delek US Holdings Inc
   url: https://www.reuters.com/company/delek-us-holdings-inc/
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 1
-  name: Delek Us Holdings Rate Limits
+  name: Delek US Holdings Rate Limits
   slug: delek-us-holdings-rate-limits
 score:
-  band: minimal
-  composite: 10.6
+  band: emerging
+  composite: 11.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 12.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.87
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 31.0
     catalog_earned_first_party: 0.0
     catalog_gap: 84.0
@@ -157,12 +197,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 36.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 49.1
-    operational_transparency: 5.3
+    discoverability: 50.0
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -170,15 +210,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 10.6
+  previous_composite: 11.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -187,7 +228,7 @@ score:
 screenshot: https://apis.io/screenshots/delek-us-holdings/delek-us-holdings-2026-08-07T180430.png
 security:
 - kind: domain-security
-  name: Delek Us Holdings Domain Security
+  name: Delek US Holdings Domain Security
   slug: delek-us-holdings-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: delek-us-holdings

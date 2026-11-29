@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.4
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -252,6 +256,39 @@ common:
   title: ''
   type: Developer
   url: https://learn.microsoft.com/en-us/office/dev/add-ins/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-powerpoint/terms/microsoft-powerpoint-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-powerpoint-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-powerpoint/compliance/microsoft-powerpoint-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/microsoft-powerpoint-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-powerpoint/eligibility/microsoft-powerpoint-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-powerpoint-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-powerpoint/ai-preferences/microsoft-powerpoint-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-powerpoint-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-powerpoint/data-license/microsoft-powerpoint-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-powerpoint-data-license.yml
+coverage:
+  checked: '2026-11-12'
+  detail: The Microsoft Graph surface that serves PowerPoint drive items (graph.microsoft.com/v1.0, and the Graph MCP endpoint /mcp/v1) answers 401 without an Entra ID token, so no live tools/list or call could be made; the profile otherwise already holds the contract and derived set, and this pass found nothing new.
+  evidence:
+  - status: 401
+    url: https://graph.microsoft.com/mcp/v1
+  reason: auth-required
+  state: gated
 created: '2026-03-16'
 description: Microsoft PowerPoint provides programmatic access through the Microsoft Graph API and the Office JavaScript API for creating, reading, and manipulating PowerPoint presentations. PowerPoint files stored in OneDrive and SharePoint are accessible as drive items via Microsoft Graph, while the Office JavaScript API enables in-document automation for Office Add-ins.
 finops:
@@ -277,18 +314,18 @@ modified: '2026-09-16'
 name: Microsoft PowerPoint
 nav: Providers
 network: true
-overview: 'Microsoft PowerPoint publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including Drive Items API, and 2 more. Tagged areas include Microsoft Office, Microsoft 365, Presentations, Productivity, and Documents.
+overview: 'Microsoft PowerPoint publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Drive Items API, and 2 more. Tagged areas include Microsoft Office, Microsoft 365, Presentations, Productivity, and Documents.
 
 
   The Microsoft PowerPoint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft PowerPoint''s developer surface includes support, changelog, engineering blog, getting-started guide, authentication, documentation, and 33 more developer resources.'
+  Microsoft PowerPoint''s developer surface includes support, changelog, engineering blog, getting-started guide, authentication, documentation, and 38 more developer resources.'
 plans:
 - name: Powerpoint Plans Pricing
   plan_count: 3
   slug: powerpoint-plans-pricing
-random_paper: 2
+random_paper: 6
 rate_limits:
 - limit_count: 5
   name: Powerpoint Rate Limits
@@ -312,24 +349,41 @@ scopes:
   slug: powerpoint-scopes
   summary_line: 4 scopes · authorizationCode
 score:
-  band: developing
-  composite: 51.7
+  band: strong
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.0
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 36
     catalog_earned: 54.2
     catalog_earned_first_party: 0.0
     catalog_gap: 60.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 19.1
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 55.4
+    contract_quality: 62.4
     developer_ergonomics: 57.1
-    discoverability: 58.9
-    operational_transparency: 39.5
-  previous_composite: 32.6
+    discoverability: 76.8
+    operational_transparency: 35.7
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,9 +399,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
@@ -358,7 +412,7 @@ security:
   slug: powerpoint-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Powerpoint Domain Security
+  name: Microsoft PowerPoint Domain Security
   slug: microsoft-powerpoint-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: domain-security
@@ -366,7 +420,7 @@ security:
   slug: powerpoint-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Powerpoint Vulnerability Disclosure
+  name: Microsoft PowerPoint Vulnerability Disclosure
   slug: microsoft-powerpoint-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: vulnerability-disclosure
@@ -374,7 +428,7 @@ security:
   slug: powerpoint-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Powerpoint Trust Center
+  name: Microsoft PowerPoint Trust Center
   slug: microsoft-powerpoint-trust-center
   summary_line: GDPR
 - kind: trust-center

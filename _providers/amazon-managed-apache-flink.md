@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,45 +8,50 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 27
+- acting_count: 28
   human_in_the_loop: 1
-  name: Amazon Managed Apache Flink Agentic Access
-  operation_count: 31
+  name: Amazon Managed Service for Apache Flink Agentic Access
+  operation_count: 33
   slug: amazon-managed-apache-flink-agentic-access
-  summary_line: 31 operations · 27 acting · 1 human-in-the-loop
-api_count: 1
+  summary_line: 33 operations · 28 acting · 1 human-in-the-loop
+api_count: 3
 apis:
 - baseURL: https://kinesisanalytics.amazonaws.com
   baseurl_source: declared
@@ -58,7 +63,12 @@ apis:
   description: The Managed Apache Flink Operations API from Amazon Managed Service for Apache Flink — 2 operation(s) for managed apache flink operations.
   name: Amazon Managed Service for Apache Flink Managed Apache Flink Operations API
   slug: amazon-managed-apache-flink-operations-api
-artifact_total: 979
+- baseURL: https://kinesisanalytics.amazonaws.com
+  baseurl_source: declared
+  description: The Managed Apache Flink Snapshot API from Amazon Managed Service for Apache Flink — 6 operation(s) for managed apache flink snapshot.
+  name: Amazon Managed Service for Apache Flink Managed Apache Flink Snapshot API
+  slug: amazon-managed-apache-flink-snapshot-api
+artifact_total: 991
 collections:
 - collection_type: postman
   name: 'Amazon Kinesis Analytics #X Amz Target=KinesisAnalytics 20180523.AddApplicationCloudWatchLoggingOption #X Amz Target=KinesisAnalytics 20180523.AddApplicationCloudWatchLoggingOption #X Amz Target=KinesisAnalytics 20180523.AddApplicationCloudWatchLoggingOpt'
@@ -247,6 +257,116 @@ collections:
   name: 'Amazon Kinesis Analytics #X Amz Target=KinesisAnalytics 20180523.AddApplicationCloudWatchLoggingOption #X Amz Target=KinesisAnalytics 20180523.AddApplicationCloudWatchLoggingOption #X Amz Target=KinesisAnalytics 20180523.UpdateApplicationMaintenanceConfiguration API'
   slug: open-amazon-managed-apache-flink-x-amz-target-kinesisanalytics-20180523-updateapplicationmaintenanceconfiguration-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/rules/amazon-managed-apache-flink-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-apache-flink-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/rules/amazon-managed-apache-flink-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-apache-flink-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/rules/amazon-managed-apache-flink-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-managed-apache-flink-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/vocabulary/amazon-managed-apache-flink-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-managed-apache-flink-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/data-model/amazon-managed-apache-flink-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-managed-apache-flink-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/cli/amazon-managed-apache-flink-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-managed-apache-flink-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/conventions/amazon-managed-apache-flink-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-managed-apache-flink-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/lifecycle/amazon-managed-apache-flink-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-managed-apache-flink-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/errors/amazon-managed-apache-flink-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-managed-apache-flink-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/conformance/amazon-managed-apache-flink-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-managed-apache-flink-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/llms/amazon-managed-apache-flink-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-managed-apache-flink-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/well-known/amazon-managed-apache-flink-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-managed-apache-flink-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/well-known/amazon-managed-apache-flink-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-managed-apache-flink-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/hosts/amazon-managed-apache-flink-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-managed-apache-flink-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/vendors/amazon-managed-apache-flink-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-managed-apache-flink-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/packages/amazon-managed-apache-flink-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-managed-apache-flink-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/packages/amazon-managed-apache-flink-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-managed-apache-flink-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/cli/latest/reference/kinesisanalyticsv2/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-managed-apache-flink/plans/amazon-managed-apache-flink-plans-pricing.yml
   title: ''
@@ -323,7 +443,7 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://aws.amazon.com/blogs/big-data/tag/amazon-managed-service-for-apache-flink/
+  url: https://aws.amazon.com/blogs/big-data/category/analytics/amazon-managed-service-for-apache-flink/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -358,899 +478,919 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-managed-apache-flink-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/terms/amazon-managed-apache-flink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-managed-apache-flink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/compliance/amazon-managed-apache-flink-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-managed-apache-flink-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/ai-preferences/amazon-managed-apache-flink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-managed-apache-flink-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-managed-apache-flink/data-license/amazon-managed-apache-flink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-managed-apache-flink-data-license.yml
 created: '2026-03-16'
 description: Amazon Managed Service for Apache Flink is the easiest way to transform and analyze streaming data in real time with Apache Flink. It enables you to build sophisticated streaming analytics applications using Apache Flink with fully managed infrastructure and pay-as-you-go pricing.
 examples:
 - key_count: 4
-  name: Amazon Managed Apache Flink Add Application Cloud Watch Logging Option Request Example
+  name: Amazon Managed Service for Apache Flink Add Application Cloud Watch Logging Option Request Example
   slug: amazon-managed-apache-flink-add-application-cloud-watch-logging-option-request-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Cloud Watch Logging Option Response Example
+  name: Amazon Managed Service for Apache Flink Add Application Cloud Watch Logging Option Response Example
   slug: amazon-managed-apache-flink-add-application-cloud-watch-logging-option-response-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Add Application Input Processing Configuration Request Example
+  name: Amazon Managed Service for Apache Flink Add Application Input Processing Configuration Request Example
   slug: amazon-managed-apache-flink-add-application-input-processing-configuration-request-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Add Application Input Processing Configuration Response Example
+  name: Amazon Managed Service for Apache Flink Add Application Input Processing Configuration Response Example
   slug: amazon-managed-apache-flink-add-application-input-processing-configuration-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Input Request Example
+  name: Amazon Managed Service for Apache Flink Add Application Input Request Example
   slug: amazon-managed-apache-flink-add-application-input-request-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Input Response Example
+  name: Amazon Managed Service for Apache Flink Add Application Input Response Example
   slug: amazon-managed-apache-flink-add-application-input-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Output Request Example
+  name: Amazon Managed Service for Apache Flink Add Application Output Request Example
   slug: amazon-managed-apache-flink-add-application-output-request-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Output Response Example
+  name: Amazon Managed Service for Apache Flink Add Application Output Response Example
   slug: amazon-managed-apache-flink-add-application-output-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Reference Data Source Request Example
+  name: Amazon Managed Service for Apache Flink Add Application Reference Data Source Request Example
   slug: amazon-managed-apache-flink-add-application-reference-data-source-request-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Reference Data Source Response Example
+  name: Amazon Managed Service for Apache Flink Add Application Reference Data Source Response Example
   slug: amazon-managed-apache-flink-add-application-reference-data-source-response-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Add Application Vpc Configuration Request Example
+  name: Amazon Managed Service for Apache Flink Add Application Vpc Configuration Request Example
   slug: amazon-managed-apache-flink-add-application-vpc-configuration-request-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Add Application Vpc Configuration Response Example
+  name: Amazon Managed Service for Apache Flink Add Application Vpc Configuration Response Example
   slug: amazon-managed-apache-flink-add-application-vpc-configuration-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Application Code Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Application Code Configuration Description Example
   slug: amazon-managed-apache-flink-application-code-configuration-description-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Application Code Configuration Example
+  name: Amazon Managed Service for Apache Flink Application Code Configuration Example
   slug: amazon-managed-apache-flink-application-code-configuration-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Application Code Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Application Code Configuration Update Example
   slug: amazon-managed-apache-flink-application-code-configuration-update-example
 - key_count: 8
-  name: Amazon Managed Apache Flink Application Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Application Configuration Description Example
   slug: amazon-managed-apache-flink-application-configuration-description-example
 - key_count: 7
-  name: Amazon Managed Apache Flink Application Configuration Example
+  name: Amazon Managed Service for Apache Flink Application Configuration Example
   slug: amazon-managed-apache-flink-application-configuration-example
 - key_count: 7
-  name: Amazon Managed Apache Flink Application Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Application Configuration Update Example
   slug: amazon-managed-apache-flink-application-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Description Example
+  name: Amazon Managed Service for Apache Flink Application Description Example
   slug: amazon-managed-apache-flink-application-description-example
 - key_count: 17
-  name: Amazon Managed Apache Flink Application Detail Example
+  name: Amazon Managed Service for Apache Flink Application Detail Example
   slug: amazon-managed-apache-flink-application-detail-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Application Maintenance Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Application Maintenance Configuration Description Example
   slug: amazon-managed-apache-flink-application-maintenance-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Application Maintenance Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Application Maintenance Configuration Update Example
   slug: amazon-managed-apache-flink-application-maintenance-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Maintenance Window End Time Example
+  name: Amazon Managed Service for Apache Flink Application Maintenance Window End Time Example
   slug: amazon-managed-apache-flink-application-maintenance-window-end-time-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Maintenance Window Start Time Example
+  name: Amazon Managed Service for Apache Flink Application Maintenance Window Start Time Example
   slug: amazon-managed-apache-flink-application-maintenance-window-start-time-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Mode Example
+  name: Amazon Managed Service for Apache Flink Application Mode Example
   slug: amazon-managed-apache-flink-application-mode-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Name Example
+  name: Amazon Managed Service for Apache Flink Application Name Example
   slug: amazon-managed-apache-flink-application-name-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Application Restore Configuration Example
+  name: Amazon Managed Service for Apache Flink Application Restore Configuration Example
   slug: amazon-managed-apache-flink-application-restore-configuration-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Restore Type Example
+  name: Amazon Managed Service for Apache Flink Application Restore Type Example
   slug: amazon-managed-apache-flink-application-restore-type-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Application Snapshot Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Application Snapshot Configuration Description Example
   slug: amazon-managed-apache-flink-application-snapshot-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Application Snapshot Configuration Example
+  name: Amazon Managed Service for Apache Flink Application Snapshot Configuration Example
   slug: amazon-managed-apache-flink-application-snapshot-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Application Snapshot Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Application Snapshot Configuration Update Example
   slug: amazon-managed-apache-flink-application-snapshot-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Status Example
+  name: Amazon Managed Service for Apache Flink Application Status Example
   slug: amazon-managed-apache-flink-application-status-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Summaries Example
+  name: Amazon Managed Service for Apache Flink Application Summaries Example
   slug: amazon-managed-apache-flink-application-summaries-example
 - key_count: 6
-  name: Amazon Managed Apache Flink Application Summary Example
+  name: Amazon Managed Service for Apache Flink Application Summary Example
   slug: amazon-managed-apache-flink-application-summary-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Version Id Example
+  name: Amazon Managed Service for Apache Flink Application Version Id Example
   slug: amazon-managed-apache-flink-application-version-id-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Application Version Summaries Example
+  name: Amazon Managed Service for Apache Flink Application Version Summaries Example
   slug: amazon-managed-apache-flink-application-version-summaries-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Application Version Summary Example
+  name: Amazon Managed Service for Apache Flink Application Version Summary Example
   slug: amazon-managed-apache-flink-application-version-summary-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Artifact Type Example
+  name: Amazon Managed Service for Apache Flink Artifact Type Example
   slug: amazon-managed-apache-flink-artifact-type-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Authorized Url Example
+  name: Amazon Managed Service for Apache Flink Authorized Url Example
   slug: amazon-managed-apache-flink-authorized-url-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Base Path Example
+  name: Amazon Managed Service for Apache Flink Base Path Example
   slug: amazon-managed-apache-flink-base-path-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Boolean Object Example
+  name: Amazon Managed Service for Apache Flink Boolean Object Example
   slug: amazon-managed-apache-flink-boolean-object-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Bucket Arn Example
+  name: Amazon Managed Service for Apache Flink Bucket Arn Example
   slug: amazon-managed-apache-flink-bucket-arn-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Catalog Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Catalog Configuration Description Example
   slug: amazon-managed-apache-flink-catalog-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Catalog Configuration Example
+  name: Amazon Managed Service for Apache Flink Catalog Configuration Example
   slug: amazon-managed-apache-flink-catalog-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Catalog Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Catalog Configuration Update Example
   slug: amazon-managed-apache-flink-catalog-configuration-update-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Checkpoint Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Checkpoint Configuration Description Example
   slug: amazon-managed-apache-flink-checkpoint-configuration-description-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Checkpoint Configuration Example
+  name: Amazon Managed Service for Apache Flink Checkpoint Configuration Example
   slug: amazon-managed-apache-flink-checkpoint-configuration-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Checkpoint Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Checkpoint Configuration Update Example
   slug: amazon-managed-apache-flink-checkpoint-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Checkpoint Interval Example
+  name: Amazon Managed Service for Apache Flink Checkpoint Interval Example
   slug: amazon-managed-apache-flink-checkpoint-interval-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Cloud Watch Logging Option Description Example
+  name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Description Example
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-description-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Cloud Watch Logging Option Descriptions Example
+  name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Descriptions Example
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-descriptions-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Cloud Watch Logging Option Example
+  name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Example
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Cloud Watch Logging Option Update Example
+  name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Update Example
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Cloud Watch Logging Option Updates Example
+  name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Updates Example
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-updates-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Cloud Watch Logging Options Example
+  name: Amazon Managed Service for Apache Flink Cloud Watch Logging Options Example
   slug: amazon-managed-apache-flink-cloud-watch-logging-options-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Code Content Description Example
+  name: Amazon Managed Service for Apache Flink Code Content Description Example
   slug: amazon-managed-apache-flink-code-content-description-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Code Content Example
+  name: Amazon Managed Service for Apache Flink Code Content Example
   slug: amazon-managed-apache-flink-code-content-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Code Content Type Example
+  name: Amazon Managed Service for Apache Flink Code Content Type Example
   slug: amazon-managed-apache-flink-code-content-type-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Code Content Update Example
+  name: Amazon Managed Service for Apache Flink Code Content Update Example
   slug: amazon-managed-apache-flink-code-content-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Code Md5 Example
+  name: Amazon Managed Service for Apache Flink Code Md5 Example
   slug: amazon-managed-apache-flink-code-md5-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Code Size Example
+  name: Amazon Managed Service for Apache Flink Code Size Example
   slug: amazon-managed-apache-flink-code-size-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Code Validation Exception Example
+  name: Amazon Managed Service for Apache Flink Code Validation Exception Example
   slug: amazon-managed-apache-flink-code-validation-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Concurrent Modification Exception Example
+  name: Amazon Managed Service for Apache Flink Concurrent Modification Exception Example
   slug: amazon-managed-apache-flink-concurrent-modification-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Conditional Token Example
+  name: Amazon Managed Service for Apache Flink Conditional Token Example
   slug: amazon-managed-apache-flink-conditional-token-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Configuration Type Example
+  name: Amazon Managed Service for Apache Flink Configuration Type Example
   slug: amazon-managed-apache-flink-configuration-type-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Create Application Presigned Url Request Example
+  name: Amazon Managed Service for Apache Flink Create Application Presigned Url Request Example
   slug: amazon-managed-apache-flink-create-application-presigned-url-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Create Application Presigned Url Response Example
+  name: Amazon Managed Service for Apache Flink Create Application Presigned Url Response Example
   slug: amazon-managed-apache-flink-create-application-presigned-url-response-example
 - key_count: 8
-  name: Amazon Managed Apache Flink Create Application Request Example
+  name: Amazon Managed Service for Apache Flink Create Application Request Example
   slug: amazon-managed-apache-flink-create-application-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Create Application Response Example
+  name: Amazon Managed Service for Apache Flink Create Application Response Example
   slug: amazon-managed-apache-flink-create-application-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Create Application Snapshot Request Example
+  name: Amazon Managed Service for Apache Flink Create Application Snapshot Request Example
   slug: amazon-managed-apache-flink-create-application-snapshot-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Create Application Snapshot Response Example
+  name: Amazon Managed Service for Apache Flink Create Application Snapshot Response Example
   slug: amazon-managed-apache-flink-create-application-snapshot-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Csv Mapping Parameters Example
+  name: Amazon Managed Service for Apache Flink Csv Mapping Parameters Example
   slug: amazon-managed-apache-flink-csv-mapping-parameters-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Custom Artifact Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Custom Artifact Configuration Description Example
   slug: amazon-managed-apache-flink-custom-artifact-configuration-description-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Custom Artifact Configuration Example
+  name: Amazon Managed Service for Apache Flink Custom Artifact Configuration Example
   slug: amazon-managed-apache-flink-custom-artifact-configuration-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Custom Artifacts Configuration Description List Example
+  name: Amazon Managed Service for Apache Flink Custom Artifacts Configuration Description List Example
   slug: amazon-managed-apache-flink-custom-artifacts-configuration-description-list-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Custom Artifacts Configuration List Example
+  name: Amazon Managed Service for Apache Flink Custom Artifacts Configuration List Example
   slug: amazon-managed-apache-flink-custom-artifacts-configuration-list-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Database Arn Example
+  name: Amazon Managed Service for Apache Flink Database Arn Example
   slug: amazon-managed-apache-flink-database-arn-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Delete Application Cloud Watch Logging Option Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Cloud Watch Logging Option Request Example
   slug: amazon-managed-apache-flink-delete-application-cloud-watch-logging-option-request-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Delete Application Cloud Watch Logging Option Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Cloud Watch Logging Option Response Example
   slug: amazon-managed-apache-flink-delete-application-cloud-watch-logging-option-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Delete Application Input Processing Configuration Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Input Processing Configuration Request Example
   slug: amazon-managed-apache-flink-delete-application-input-processing-configuration-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Delete Application Input Processing Configuration Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Input Processing Configuration Response Example
   slug: amazon-managed-apache-flink-delete-application-input-processing-configuration-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Delete Application Output Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Output Request Example
   slug: amazon-managed-apache-flink-delete-application-output-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Delete Application Output Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Output Response Example
   slug: amazon-managed-apache-flink-delete-application-output-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Delete Application Reference Data Source Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Reference Data Source Request Example
   slug: amazon-managed-apache-flink-delete-application-reference-data-source-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Delete Application Reference Data Source Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Reference Data Source Response Example
   slug: amazon-managed-apache-flink-delete-application-reference-data-source-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Delete Application Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Request Example
   slug: amazon-managed-apache-flink-delete-application-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Delete Application Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Response Example
   slug: amazon-managed-apache-flink-delete-application-response-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Delete Application Snapshot Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Snapshot Request Example
   slug: amazon-managed-apache-flink-delete-application-snapshot-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Delete Application Snapshot Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Snapshot Response Example
   slug: amazon-managed-apache-flink-delete-application-snapshot-response-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Delete Application Vpc Configuration Request Example
+  name: Amazon Managed Service for Apache Flink Delete Application Vpc Configuration Request Example
   slug: amazon-managed-apache-flink-delete-application-vpc-configuration-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Delete Application Vpc Configuration Response Example
+  name: Amazon Managed Service for Apache Flink Delete Application Vpc Configuration Response Example
   slug: amazon-managed-apache-flink-delete-application-vpc-configuration-response-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Deploy As Application Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Deploy As Application Configuration Description Example
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Deploy As Application Configuration Example
+  name: Amazon Managed Service for Apache Flink Deploy As Application Configuration Example
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Deploy As Application Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Deploy As Application Configuration Update Example
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-update-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Describe Application Request Example
+  name: Amazon Managed Service for Apache Flink Describe Application Request Example
   slug: amazon-managed-apache-flink-describe-application-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Describe Application Response Example
+  name: Amazon Managed Service for Apache Flink Describe Application Response Example
   slug: amazon-managed-apache-flink-describe-application-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Describe Application Snapshot Request Example
+  name: Amazon Managed Service for Apache Flink Describe Application Snapshot Request Example
   slug: amazon-managed-apache-flink-describe-application-snapshot-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Describe Application Snapshot Response Example
+  name: Amazon Managed Service for Apache Flink Describe Application Snapshot Response Example
   slug: amazon-managed-apache-flink-describe-application-snapshot-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Describe Application Version Request Example
+  name: Amazon Managed Service for Apache Flink Describe Application Version Request Example
   slug: amazon-managed-apache-flink-describe-application-version-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Describe Application Version Response Example
+  name: Amazon Managed Service for Apache Flink Describe Application Version Response Example
   slug: amazon-managed-apache-flink-describe-application-version-response-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Destination Schema Example
+  name: Amazon Managed Service for Apache Flink Destination Schema Example
   slug: amazon-managed-apache-flink-destination-schema-example
 - key_count: 5
-  name: Amazon Managed Apache Flink Discover Input Schema Request Example
+  name: Amazon Managed Service for Apache Flink Discover Input Schema Request Example
   slug: amazon-managed-apache-flink-discover-input-schema-request-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Discover Input Schema Response Example
+  name: Amazon Managed Service for Apache Flink Discover Input Schema Response Example
   slug: amazon-managed-apache-flink-discover-input-schema-response-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Environment Properties Example
+  name: Amazon Managed Service for Apache Flink Environment Properties Example
   slug: amazon-managed-apache-flink-environment-properties-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Environment Property Descriptions Example
+  name: Amazon Managed Service for Apache Flink Environment Property Descriptions Example
   slug: amazon-managed-apache-flink-environment-property-descriptions-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Environment Property Updates Example
+  name: Amazon Managed Service for Apache Flink Environment Property Updates Example
   slug: amazon-managed-apache-flink-environment-property-updates-example
 - key_count: 0
-  name: Amazon Managed Apache Flink File Key Example
+  name: Amazon Managed Service for Apache Flink File Key Example
   slug: amazon-managed-apache-flink-file-key-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Flink Application Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Flink Application Configuration Description Example
   slug: amazon-managed-apache-flink-flink-application-configuration-description-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Flink Application Configuration Example
+  name: Amazon Managed Service for Apache Flink Flink Application Configuration Example
   slug: amazon-managed-apache-flink-flink-application-configuration-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Flink Application Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Flink Application Configuration Update Example
   slug: amazon-managed-apache-flink-flink-application-configuration-update-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Flink Run Configuration Example
+  name: Amazon Managed Service for Apache Flink Flink Run Configuration Example
   slug: amazon-managed-apache-flink-flink-run-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Glue Data Catalog Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Glue Data Catalog Configuration Description Example
   slug: amazon-managed-apache-flink-glue-data-catalog-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Glue Data Catalog Configuration Example
+  name: Amazon Managed Service for Apache Flink Glue Data Catalog Configuration Example
   slug: amazon-managed-apache-flink-glue-data-catalog-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Glue Data Catalog Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Glue Data Catalog Configuration Update Example
   slug: amazon-managed-apache-flink-glue-data-catalog-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Id Example
+  name: Amazon Managed Service for Apache Flink Id Example
   slug: amazon-managed-apache-flink-id-example
 - key_count: 0
-  name: Amazon Managed Apache Flink In App Stream Name Example
+  name: Amazon Managed Service for Apache Flink In App Stream Name Example
   slug: amazon-managed-apache-flink-in-app-stream-name-example
 - key_count: 0
-  name: Amazon Managed Apache Flink In App Stream Names Example
+  name: Amazon Managed Service for Apache Flink In App Stream Names Example
   slug: amazon-managed-apache-flink-in-app-stream-names-example
 - key_count: 0
-  name: Amazon Managed Apache Flink In App Table Name Example
+  name: Amazon Managed Service for Apache Flink In App Table Name Example
   slug: amazon-managed-apache-flink-in-app-table-name-example
 - key_count: 9
-  name: Amazon Managed Apache Flink Input Description Example
+  name: Amazon Managed Service for Apache Flink Input Description Example
   slug: amazon-managed-apache-flink-input-description-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Input Descriptions Example
+  name: Amazon Managed Service for Apache Flink Input Descriptions Example
   slug: amazon-managed-apache-flink-input-descriptions-example
 - key_count: 6
-  name: Amazon Managed Apache Flink Input Example
+  name: Amazon Managed Service for Apache Flink Input Example
   slug: amazon-managed-apache-flink-input-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Input Lambda Processor Description Example
+  name: Amazon Managed Service for Apache Flink Input Lambda Processor Description Example
   slug: amazon-managed-apache-flink-input-lambda-processor-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Lambda Processor Example
+  name: Amazon Managed Service for Apache Flink Input Lambda Processor Example
   slug: amazon-managed-apache-flink-input-lambda-processor-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Lambda Processor Update Example
+  name: Amazon Managed Service for Apache Flink Input Lambda Processor Update Example
   slug: amazon-managed-apache-flink-input-lambda-processor-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Input Parallelism Count Example
+  name: Amazon Managed Service for Apache Flink Input Parallelism Count Example
   slug: amazon-managed-apache-flink-input-parallelism-count-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Parallelism Example
+  name: Amazon Managed Service for Apache Flink Input Parallelism Example
   slug: amazon-managed-apache-flink-input-parallelism-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Parallelism Update Example
+  name: Amazon Managed Service for Apache Flink Input Parallelism Update Example
   slug: amazon-managed-apache-flink-input-parallelism-update-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Processing Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Input Processing Configuration Description Example
   slug: amazon-managed-apache-flink-input-processing-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Processing Configuration Example
+  name: Amazon Managed Service for Apache Flink Input Processing Configuration Example
   slug: amazon-managed-apache-flink-input-processing-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Processing Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Input Processing Configuration Update Example
   slug: amazon-managed-apache-flink-input-processing-configuration-update-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Input Schema Update Example
+  name: Amazon Managed Service for Apache Flink Input Schema Update Example
   slug: amazon-managed-apache-flink-input-schema-update-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Input Starting Position Configuration Example
+  name: Amazon Managed Service for Apache Flink Input Starting Position Configuration Example
   slug: amazon-managed-apache-flink-input-starting-position-configuration-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Input Starting Position Example
+  name: Amazon Managed Service for Apache Flink Input Starting Position Example
   slug: amazon-managed-apache-flink-input-starting-position-example
 - key_count: 7
-  name: Amazon Managed Apache Flink Input Update Example
+  name: Amazon Managed Service for Apache Flink Input Update Example
   slug: amazon-managed-apache-flink-input-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Input Updates Example
+  name: Amazon Managed Service for Apache Flink Input Updates Example
   slug: amazon-managed-apache-flink-input-updates-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Inputs Example
+  name: Amazon Managed Service for Apache Flink Inputs Example
   slug: amazon-managed-apache-flink-inputs-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Invalid Application Configuration Exception Example
+  name: Amazon Managed Service for Apache Flink Invalid Application Configuration Exception Example
   slug: amazon-managed-apache-flink-invalid-application-configuration-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Invalid Argument Exception Example
+  name: Amazon Managed Service for Apache Flink Invalid Argument Exception Example
   slug: amazon-managed-apache-flink-invalid-argument-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Invalid Request Exception Example
+  name: Amazon Managed Service for Apache Flink Invalid Request Exception Example
   slug: amazon-managed-apache-flink-invalid-request-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Job Plan Description Example
+  name: Amazon Managed Service for Apache Flink Job Plan Description Example
   slug: amazon-managed-apache-flink-job-plan-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Json Mapping Parameters Example
+  name: Amazon Managed Service for Apache Flink Json Mapping Parameters Example
   slug: amazon-managed-apache-flink-json-mapping-parameters-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Kinesis Analytics Arn Example
+  name: Amazon Managed Service for Apache Flink Kinesis Analytics Arn Example
   slug: amazon-managed-apache-flink-kinesis-analytics-arn-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Kinesis Firehose Input Description Example
+  name: Amazon Managed Service for Apache Flink Kinesis Firehose Input Description Example
   slug: amazon-managed-apache-flink-kinesis-firehose-input-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Firehose Input Example
+  name: Amazon Managed Service for Apache Flink Kinesis Firehose Input Example
   slug: amazon-managed-apache-flink-kinesis-firehose-input-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Firehose Input Update Example
+  name: Amazon Managed Service for Apache Flink Kinesis Firehose Input Update Example
   slug: amazon-managed-apache-flink-kinesis-firehose-input-update-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Kinesis Firehose Output Description Example
+  name: Amazon Managed Service for Apache Flink Kinesis Firehose Output Description Example
   slug: amazon-managed-apache-flink-kinesis-firehose-output-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Firehose Output Example
+  name: Amazon Managed Service for Apache Flink Kinesis Firehose Output Example
   slug: amazon-managed-apache-flink-kinesis-firehose-output-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Firehose Output Update Example
+  name: Amazon Managed Service for Apache Flink Kinesis Firehose Output Update Example
   slug: amazon-managed-apache-flink-kinesis-firehose-output-update-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Kinesis Streams Input Description Example
+  name: Amazon Managed Service for Apache Flink Kinesis Streams Input Description Example
   slug: amazon-managed-apache-flink-kinesis-streams-input-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Streams Input Example
+  name: Amazon Managed Service for Apache Flink Kinesis Streams Input Example
   slug: amazon-managed-apache-flink-kinesis-streams-input-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Streams Input Update Example
+  name: Amazon Managed Service for Apache Flink Kinesis Streams Input Update Example
   slug: amazon-managed-apache-flink-kinesis-streams-input-update-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Kinesis Streams Output Description Example
+  name: Amazon Managed Service for Apache Flink Kinesis Streams Output Description Example
   slug: amazon-managed-apache-flink-kinesis-streams-output-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Streams Output Example
+  name: Amazon Managed Service for Apache Flink Kinesis Streams Output Example
   slug: amazon-managed-apache-flink-kinesis-streams-output-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Kinesis Streams Output Update Example
+  name: Amazon Managed Service for Apache Flink Kinesis Streams Output Update Example
   slug: amazon-managed-apache-flink-kinesis-streams-output-update-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Lambda Output Description Example
+  name: Amazon Managed Service for Apache Flink Lambda Output Description Example
   slug: amazon-managed-apache-flink-lambda-output-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Lambda Output Example
+  name: Amazon Managed Service for Apache Flink Lambda Output Example
   slug: amazon-managed-apache-flink-lambda-output-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Lambda Output Update Example
+  name: Amazon Managed Service for Apache Flink Lambda Output Update Example
   slug: amazon-managed-apache-flink-lambda-output-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Limit Exceeded Exception Example
+  name: Amazon Managed Service for Apache Flink Limit Exceeded Exception Example
   slug: amazon-managed-apache-flink-limit-exceeded-exception-example
 - key_count: 3
-  name: Amazon Managed Apache Flink List Application Snapshots Request Example
+  name: Amazon Managed Service for Apache Flink List Application Snapshots Request Example
   slug: amazon-managed-apache-flink-list-application-snapshots-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink List Application Snapshots Response Example
+  name: Amazon Managed Service for Apache Flink List Application Snapshots Response Example
   slug: amazon-managed-apache-flink-list-application-snapshots-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink List Application Versions Input Limit Example
+  name: Amazon Managed Service for Apache Flink List Application Versions Input Limit Example
   slug: amazon-managed-apache-flink-list-application-versions-input-limit-example
 - key_count: 3
-  name: Amazon Managed Apache Flink List Application Versions Request Example
+  name: Amazon Managed Service for Apache Flink List Application Versions Request Example
   slug: amazon-managed-apache-flink-list-application-versions-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink List Application Versions Response Example
+  name: Amazon Managed Service for Apache Flink List Application Versions Response Example
   slug: amazon-managed-apache-flink-list-application-versions-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink List Applications Input Limit Example
+  name: Amazon Managed Service for Apache Flink List Applications Input Limit Example
   slug: amazon-managed-apache-flink-list-applications-input-limit-example
 - key_count: 2
-  name: Amazon Managed Apache Flink List Applications Request Example
+  name: Amazon Managed Service for Apache Flink List Applications Request Example
   slug: amazon-managed-apache-flink-list-applications-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink List Applications Response Example
+  name: Amazon Managed Service for Apache Flink List Applications Response Example
   slug: amazon-managed-apache-flink-list-applications-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink List Snapshots Input Limit Example
+  name: Amazon Managed Service for Apache Flink List Snapshots Input Limit Example
   slug: amazon-managed-apache-flink-list-snapshots-input-limit-example
 - key_count: 1
-  name: Amazon Managed Apache Flink List Tags For Resource Request Example
+  name: Amazon Managed Service for Apache Flink List Tags For Resource Request Example
   slug: amazon-managed-apache-flink-list-tags-for-resource-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink List Tags For Resource Response Example
+  name: Amazon Managed Service for Apache Flink List Tags For Resource Response Example
   slug: amazon-managed-apache-flink-list-tags-for-resource-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Log Level Example
+  name: Amazon Managed Service for Apache Flink Log Level Example
   slug: amazon-managed-apache-flink-log-level-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Log Stream Arn Example
+  name: Amazon Managed Service for Apache Flink Log Stream Arn Example
   slug: amazon-managed-apache-flink-log-stream-arn-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Mapping Parameters Example
+  name: Amazon Managed Service for Apache Flink Mapping Parameters Example
   slug: amazon-managed-apache-flink-mapping-parameters-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Maven Artifact Id Example
+  name: Amazon Managed Service for Apache Flink Maven Artifact Id Example
   slug: amazon-managed-apache-flink-maven-artifact-id-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Maven Group Id Example
+  name: Amazon Managed Service for Apache Flink Maven Group Id Example
   slug: amazon-managed-apache-flink-maven-group-id-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Maven Reference Example
+  name: Amazon Managed Service for Apache Flink Maven Reference Example
   slug: amazon-managed-apache-flink-maven-reference-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Maven Version Example
+  name: Amazon Managed Service for Apache Flink Maven Version Example
   slug: amazon-managed-apache-flink-maven-version-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Metrics Level Example
+  name: Amazon Managed Service for Apache Flink Metrics Level Example
   slug: amazon-managed-apache-flink-metrics-level-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Min Pause Between Checkpoints Example
+  name: Amazon Managed Service for Apache Flink Min Pause Between Checkpoints Example
   slug: amazon-managed-apache-flink-min-pause-between-checkpoints-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Monitoring Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Monitoring Configuration Description Example
   slug: amazon-managed-apache-flink-monitoring-configuration-description-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Monitoring Configuration Example
+  name: Amazon Managed Service for Apache Flink Monitoring Configuration Example
   slug: amazon-managed-apache-flink-monitoring-configuration-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Monitoring Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Monitoring Configuration Update Example
   slug: amazon-managed-apache-flink-monitoring-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Next Token Example
+  name: Amazon Managed Service for Apache Flink Next Token Example
   slug: amazon-managed-apache-flink-next-token-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Object Version Example
+  name: Amazon Managed Service for Apache Flink Object Version Example
   slug: amazon-managed-apache-flink-object-version-example
 - key_count: 6
-  name: Amazon Managed Apache Flink Output Description Example
+  name: Amazon Managed Service for Apache Flink Output Description Example
   slug: amazon-managed-apache-flink-output-description-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Output Descriptions Example
+  name: Amazon Managed Service for Apache Flink Output Descriptions Example
   slug: amazon-managed-apache-flink-output-descriptions-example
 - key_count: 5
-  name: Amazon Managed Apache Flink Output Example
+  name: Amazon Managed Service for Apache Flink Output Example
   slug: amazon-managed-apache-flink-output-example
 - key_count: 6
-  name: Amazon Managed Apache Flink Output Update Example
+  name: Amazon Managed Service for Apache Flink Output Update Example
   slug: amazon-managed-apache-flink-output-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Output Updates Example
+  name: Amazon Managed Service for Apache Flink Output Updates Example
   slug: amazon-managed-apache-flink-output-updates-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Outputs Example
+  name: Amazon Managed Service for Apache Flink Outputs Example
   slug: amazon-managed-apache-flink-outputs-example
 - key_count: 5
-  name: Amazon Managed Apache Flink Parallelism Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Parallelism Configuration Description Example
   slug: amazon-managed-apache-flink-parallelism-configuration-description-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Parallelism Configuration Example
+  name: Amazon Managed Service for Apache Flink Parallelism Configuration Example
   slug: amazon-managed-apache-flink-parallelism-configuration-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Parallelism Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Parallelism Configuration Update Example
   slug: amazon-managed-apache-flink-parallelism-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Parallelism Example
+  name: Amazon Managed Service for Apache Flink Parallelism Example
   slug: amazon-managed-apache-flink-parallelism-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Parallelism Per Kpu Example
+  name: Amazon Managed Service for Apache Flink Parallelism Per Kpu Example
   slug: amazon-managed-apache-flink-parallelism-per-kpu-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Parsed Input Record Example
+  name: Amazon Managed Service for Apache Flink Parsed Input Record Example
   slug: amazon-managed-apache-flink-parsed-input-record-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Parsed Input Record Field Example
+  name: Amazon Managed Service for Apache Flink Parsed Input Record Field Example
   slug: amazon-managed-apache-flink-parsed-input-record-field-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Parsed Input Records Example
+  name: Amazon Managed Service for Apache Flink Parsed Input Records Example
   slug: amazon-managed-apache-flink-parsed-input-records-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Processed Input Record Example
+  name: Amazon Managed Service for Apache Flink Processed Input Record Example
   slug: amazon-managed-apache-flink-processed-input-record-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Processed Input Records Example
+  name: Amazon Managed Service for Apache Flink Processed Input Records Example
   slug: amazon-managed-apache-flink-processed-input-records-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Property Group Example
+  name: Amazon Managed Service for Apache Flink Property Group Example
   slug: amazon-managed-apache-flink-property-group-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Property Groups Example
+  name: Amazon Managed Service for Apache Flink Property Groups Example
   slug: amazon-managed-apache-flink-property-groups-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Property Key Example
+  name: Amazon Managed Service for Apache Flink Property Key Example
   slug: amazon-managed-apache-flink-property-key-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Property Map Example
+  name: Amazon Managed Service for Apache Flink Property Map Example
   slug: amazon-managed-apache-flink-property-map-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Property Value Example
+  name: Amazon Managed Service for Apache Flink Property Value Example
   slug: amazon-managed-apache-flink-property-value-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Raw Input Record Example
+  name: Amazon Managed Service for Apache Flink Raw Input Record Example
   slug: amazon-managed-apache-flink-raw-input-record-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Raw Input Records Example
+  name: Amazon Managed Service for Apache Flink Raw Input Records Example
   slug: amazon-managed-apache-flink-raw-input-records-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Column Delimiter Example
+  name: Amazon Managed Service for Apache Flink Record Column Delimiter Example
   slug: amazon-managed-apache-flink-record-column-delimiter-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Record Column Example
+  name: Amazon Managed Service for Apache Flink Record Column Example
   slug: amazon-managed-apache-flink-record-column-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Column Mapping Example
+  name: Amazon Managed Service for Apache Flink Record Column Mapping Example
   slug: amazon-managed-apache-flink-record-column-mapping-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Column Name Example
+  name: Amazon Managed Service for Apache Flink Record Column Name Example
   slug: amazon-managed-apache-flink-record-column-name-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Column Sql Type Example
+  name: Amazon Managed Service for Apache Flink Record Column Sql Type Example
   slug: amazon-managed-apache-flink-record-column-sql-type-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Columns Example
+  name: Amazon Managed Service for Apache Flink Record Columns Example
   slug: amazon-managed-apache-flink-record-columns-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Encoding Example
+  name: Amazon Managed Service for Apache Flink Record Encoding Example
   slug: amazon-managed-apache-flink-record-encoding-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Record Format Example
+  name: Amazon Managed Service for Apache Flink Record Format Example
   slug: amazon-managed-apache-flink-record-format-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Format Type Example
+  name: Amazon Managed Service for Apache Flink Record Format Type Example
   slug: amazon-managed-apache-flink-record-format-type-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Row Delimiter Example
+  name: Amazon Managed Service for Apache Flink Record Row Delimiter Example
   slug: amazon-managed-apache-flink-record-row-delimiter-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Record Row Path Example
+  name: Amazon Managed Service for Apache Flink Record Row Path Example
   slug: amazon-managed-apache-flink-record-row-path-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Reference Data Source Description Example
+  name: Amazon Managed Service for Apache Flink Reference Data Source Description Example
   slug: amazon-managed-apache-flink-reference-data-source-description-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Reference Data Source Descriptions Example
+  name: Amazon Managed Service for Apache Flink Reference Data Source Descriptions Example
   slug: amazon-managed-apache-flink-reference-data-source-descriptions-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Reference Data Source Example
+  name: Amazon Managed Service for Apache Flink Reference Data Source Example
   slug: amazon-managed-apache-flink-reference-data-source-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Reference Data Source Update Example
+  name: Amazon Managed Service for Apache Flink Reference Data Source Update Example
   slug: amazon-managed-apache-flink-reference-data-source-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Reference Data Source Updates Example
+  name: Amazon Managed Service for Apache Flink Reference Data Source Updates Example
   slug: amazon-managed-apache-flink-reference-data-source-updates-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Reference Data Sources Example
+  name: Amazon Managed Service for Apache Flink Reference Data Sources Example
   slug: amazon-managed-apache-flink-reference-data-sources-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Resource Arn Example
+  name: Amazon Managed Service for Apache Flink Resource Arn Example
   slug: amazon-managed-apache-flink-resource-arn-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Resource In Use Exception Example
+  name: Amazon Managed Service for Apache Flink Resource In Use Exception Example
   slug: amazon-managed-apache-flink-resource-in-use-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Resource Not Found Exception Example
+  name: Amazon Managed Service for Apache Flink Resource Not Found Exception Example
   slug: amazon-managed-apache-flink-resource-not-found-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Resource Provisioned Throughput Exceeded Exception Example
+  name: Amazon Managed Service for Apache Flink Resource Provisioned Throughput Exceeded Exception Example
   slug: amazon-managed-apache-flink-resource-provisioned-throughput-exceeded-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Role Arn Example
+  name: Amazon Managed Service for Apache Flink Role Arn Example
   slug: amazon-managed-apache-flink-role-arn-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Rollback Application Request Example
+  name: Amazon Managed Service for Apache Flink Rollback Application Request Example
   slug: amazon-managed-apache-flink-rollback-application-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Rollback Application Response Example
+  name: Amazon Managed Service for Apache Flink Rollback Application Response Example
   slug: amazon-managed-apache-flink-rollback-application-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Run Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Run Configuration Description Example
   slug: amazon-managed-apache-flink-run-configuration-description-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Run Configuration Example
+  name: Amazon Managed Service for Apache Flink Run Configuration Example
   slug: amazon-managed-apache-flink-run-configuration-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Run Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Run Configuration Update Example
   slug: amazon-managed-apache-flink-run-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Runtime Environment Example
+  name: Amazon Managed Service for Apache Flink Runtime Environment Example
   slug: amazon-managed-apache-flink-runtime-environment-example
 - key_count: 3
-  name: Amazon Managed Apache Flink S3 Application Code Location Description Example
+  name: Amazon Managed Service for Apache Flink S3 Application Code Location Description Example
   slug: amazon-managed-apache-flink-s3-application-code-location-description-example
 - key_count: 2
-  name: Amazon Managed Apache Flink S3 Configuration Example
+  name: Amazon Managed Service for Apache Flink S3 Configuration Example
   slug: amazon-managed-apache-flink-s3-configuration-example
 - key_count: 2
-  name: Amazon Managed Apache Flink S3 Content Base Location Description Example
+  name: Amazon Managed Service for Apache Flink S3 Content Base Location Description Example
   slug: amazon-managed-apache-flink-s3-content-base-location-description-example
 - key_count: 2
-  name: Amazon Managed Apache Flink S3 Content Base Location Example
+  name: Amazon Managed Service for Apache Flink S3 Content Base Location Example
   slug: amazon-managed-apache-flink-s3-content-base-location-example
 - key_count: 2
-  name: Amazon Managed Apache Flink S3 Content Base Location Update Example
+  name: Amazon Managed Service for Apache Flink S3 Content Base Location Update Example
   slug: amazon-managed-apache-flink-s3-content-base-location-update-example
 - key_count: 3
-  name: Amazon Managed Apache Flink S3 Content Location Example
+  name: Amazon Managed Service for Apache Flink S3 Content Location Example
   slug: amazon-managed-apache-flink-s3-content-location-example
 - key_count: 3
-  name: Amazon Managed Apache Flink S3 Content Location Update Example
+  name: Amazon Managed Service for Apache Flink S3 Content Location Update Example
   slug: amazon-managed-apache-flink-s3-content-location-update-example
 - key_count: 3
-  name: Amazon Managed Apache Flink S3 Reference Data Source Description Example
+  name: Amazon Managed Service for Apache Flink S3 Reference Data Source Description Example
   slug: amazon-managed-apache-flink-s3-reference-data-source-description-example
 - key_count: 2
-  name: Amazon Managed Apache Flink S3 Reference Data Source Example
+  name: Amazon Managed Service for Apache Flink S3 Reference Data Source Example
   slug: amazon-managed-apache-flink-s3-reference-data-source-example
 - key_count: 2
-  name: Amazon Managed Apache Flink S3 Reference Data Source Update Example
+  name: Amazon Managed Service for Apache Flink S3 Reference Data Source Update Example
   slug: amazon-managed-apache-flink-s3-reference-data-source-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Security Group Id Example
+  name: Amazon Managed Service for Apache Flink Security Group Id Example
   slug: amazon-managed-apache-flink-security-group-id-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Security Group Ids Example
+  name: Amazon Managed Service for Apache Flink Security Group Ids Example
   slug: amazon-managed-apache-flink-security-group-ids-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Service Unavailable Exception Example
+  name: Amazon Managed Service for Apache Flink Service Unavailable Exception Example
   slug: amazon-managed-apache-flink-service-unavailable-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Session Expiration Duration In Seconds Example
+  name: Amazon Managed Service for Apache Flink Session Expiration Duration In Seconds Example
   slug: amazon-managed-apache-flink-session-expiration-duration-in-seconds-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Snapshot Details Example
+  name: Amazon Managed Service for Apache Flink Snapshot Details Example
   slug: amazon-managed-apache-flink-snapshot-details-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Snapshot Name Example
+  name: Amazon Managed Service for Apache Flink Snapshot Name Example
   slug: amazon-managed-apache-flink-snapshot-name-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Snapshot Status Example
+  name: Amazon Managed Service for Apache Flink Snapshot Status Example
   slug: amazon-managed-apache-flink-snapshot-status-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Snapshot Summaries Example
+  name: Amazon Managed Service for Apache Flink Snapshot Summaries Example
   slug: amazon-managed-apache-flink-snapshot-summaries-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Source Schema Example
+  name: Amazon Managed Service for Apache Flink Source Schema Example
   slug: amazon-managed-apache-flink-source-schema-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Sql Application Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Sql Application Configuration Description Example
   slug: amazon-managed-apache-flink-sql-application-configuration-description-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Sql Application Configuration Example
+  name: Amazon Managed Service for Apache Flink Sql Application Configuration Example
   slug: amazon-managed-apache-flink-sql-application-configuration-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Sql Application Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Sql Application Configuration Update Example
   slug: amazon-managed-apache-flink-sql-application-configuration-update-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Sql Run Configuration Example
+  name: Amazon Managed Service for Apache Flink Sql Run Configuration Example
   slug: amazon-managed-apache-flink-sql-run-configuration-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Sql Run Configurations Example
+  name: Amazon Managed Service for Apache Flink Sql Run Configurations Example
   slug: amazon-managed-apache-flink-sql-run-configurations-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Start Application Request Example
+  name: Amazon Managed Service for Apache Flink Start Application Request Example
   slug: amazon-managed-apache-flink-start-application-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Start Application Response Example
+  name: Amazon Managed Service for Apache Flink Start Application Response Example
   slug: amazon-managed-apache-flink-start-application-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Stop Application Request Example
+  name: Amazon Managed Service for Apache Flink Stop Application Request Example
   slug: amazon-managed-apache-flink-stop-application-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Stop Application Response Example
+  name: Amazon Managed Service for Apache Flink Stop Application Response Example
   slug: amazon-managed-apache-flink-stop-application-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Subnet Id Example
+  name: Amazon Managed Service for Apache Flink Subnet Id Example
   slug: amazon-managed-apache-flink-subnet-id-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Subnet Ids Example
+  name: Amazon Managed Service for Apache Flink Subnet Ids Example
   slug: amazon-managed-apache-flink-subnet-ids-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Tag Example
+  name: Amazon Managed Service for Apache Flink Tag Example
   slug: amazon-managed-apache-flink-tag-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Tag Key Example
+  name: Amazon Managed Service for Apache Flink Tag Key Example
   slug: amazon-managed-apache-flink-tag-key-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Tag Keys Example
+  name: Amazon Managed Service for Apache Flink Tag Keys Example
   slug: amazon-managed-apache-flink-tag-keys-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Tag Resource Request Example
+  name: Amazon Managed Service for Apache Flink Tag Resource Request Example
   slug: amazon-managed-apache-flink-tag-resource-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Tag Resource Response Example
+  name: Amazon Managed Service for Apache Flink Tag Resource Response Example
   slug: amazon-managed-apache-flink-tag-resource-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Tag Value Example
+  name: Amazon Managed Service for Apache Flink Tag Value Example
   slug: amazon-managed-apache-flink-tag-value-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Tags Example
+  name: Amazon Managed Service for Apache Flink Tags Example
   slug: amazon-managed-apache-flink-tags-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Text Content Example
+  name: Amazon Managed Service for Apache Flink Text Content Example
   slug: amazon-managed-apache-flink-text-content-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Timestamp Example
+  name: Amazon Managed Service for Apache Flink Timestamp Example
   slug: amazon-managed-apache-flink-timestamp-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Too Many Tags Exception Example
+  name: Amazon Managed Service for Apache Flink Too Many Tags Exception Example
   slug: amazon-managed-apache-flink-too-many-tags-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Unable To Detect Schema Exception Example
+  name: Amazon Managed Service for Apache Flink Unable To Detect Schema Exception Example
   slug: amazon-managed-apache-flink-unable-to-detect-schema-exception-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Unsupported Operation Exception Example
+  name: Amazon Managed Service for Apache Flink Unsupported Operation Exception Example
   slug: amazon-managed-apache-flink-unsupported-operation-exception-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Untag Resource Request Example
+  name: Amazon Managed Service for Apache Flink Untag Resource Request Example
   slug: amazon-managed-apache-flink-untag-resource-request-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Untag Resource Response Example
+  name: Amazon Managed Service for Apache Flink Untag Resource Response Example
   slug: amazon-managed-apache-flink-untag-resource-response-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Update Application Maintenance Configuration Request Example
+  name: Amazon Managed Service for Apache Flink Update Application Maintenance Configuration Request Example
   slug: amazon-managed-apache-flink-update-application-maintenance-configuration-request-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Update Application Maintenance Configuration Response Example
+  name: Amazon Managed Service for Apache Flink Update Application Maintenance Configuration Response Example
   slug: amazon-managed-apache-flink-update-application-maintenance-configuration-response-example
 - key_count: 7
-  name: Amazon Managed Apache Flink Update Application Request Example
+  name: Amazon Managed Service for Apache Flink Update Application Request Example
   slug: amazon-managed-apache-flink-update-application-request-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Update Application Response Example
+  name: Amazon Managed Service for Apache Flink Update Application Response Example
   slug: amazon-managed-apache-flink-update-application-response-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Url Type Example
+  name: Amazon Managed Service for Apache Flink Url Type Example
   slug: amazon-managed-apache-flink-url-type-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Vpc Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Vpc Configuration Description Example
   slug: amazon-managed-apache-flink-vpc-configuration-description-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Vpc Configuration Descriptions Example
+  name: Amazon Managed Service for Apache Flink Vpc Configuration Descriptions Example
   slug: amazon-managed-apache-flink-vpc-configuration-descriptions-example
 - key_count: 2
-  name: Amazon Managed Apache Flink Vpc Configuration Example
+  name: Amazon Managed Service for Apache Flink Vpc Configuration Example
   slug: amazon-managed-apache-flink-vpc-configuration-example
 - key_count: 3
-  name: Amazon Managed Apache Flink Vpc Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Vpc Configuration Update Example
   slug: amazon-managed-apache-flink-vpc-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Vpc Configuration Updates Example
+  name: Amazon Managed Service for Apache Flink Vpc Configuration Updates Example
   slug: amazon-managed-apache-flink-vpc-configuration-updates-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Vpc Configurations Example
+  name: Amazon Managed Service for Apache Flink Vpc Configurations Example
   slug: amazon-managed-apache-flink-vpc-configurations-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Vpc Id Example
+  name: Amazon Managed Service for Apache Flink Vpc Id Example
   slug: amazon-managed-apache-flink-vpc-id-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Zeppelin Application Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Zeppelin Application Configuration Description Example
   slug: amazon-managed-apache-flink-zeppelin-application-configuration-description-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Zeppelin Application Configuration Example
+  name: Amazon Managed Service for Apache Flink Zeppelin Application Configuration Example
   slug: amazon-managed-apache-flink-zeppelin-application-configuration-example
 - key_count: 4
-  name: Amazon Managed Apache Flink Zeppelin Application Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Zeppelin Application Configuration Update Example
   slug: amazon-managed-apache-flink-zeppelin-application-configuration-update-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Zeppelin Monitoring Configuration Description Example
+  name: Amazon Managed Service for Apache Flink Zeppelin Monitoring Configuration Description Example
   slug: amazon-managed-apache-flink-zeppelin-monitoring-configuration-description-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Zeppelin Monitoring Configuration Example
+  name: Amazon Managed Service for Apache Flink Zeppelin Monitoring Configuration Example
   slug: amazon-managed-apache-flink-zeppelin-monitoring-configuration-example
 - key_count: 1
-  name: Amazon Managed Apache Flink Zeppelin Monitoring Configuration Update Example
+  name: Amazon Managed Service for Apache Flink Zeppelin Monitoring Configuration Update Example
   slug: amazon-managed-apache-flink-zeppelin-monitoring-configuration-update-example
 - key_count: 0
-  name: Amazon Managed Apache Flink Zip File Content Example
+  name: Amazon Managed Service for Apache Flink Zip File Content Example
   slug: amazon-managed-apache-flink-zip-file-content-example
 features:
 - description: Run Apache Flink applications without managing infrastructure, patching, or capacity planning.
@@ -1266,7 +1406,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Managed Apache Flink Finops
+  name: Amazon Managed Service for Apache Flink Finops
   primary_unit: gb-month
   service_category: ''
   slug: amazon-managed-apache-flink-finops
@@ -1495,6 +1635,12 @@ json_schemas:
 - name: CreateApplicationSnapshotResponse
   property_count: 0
   slug: amazon-managed-apache-flink-create-application-snapshot-response
+- name: CreateSnapshotRequest
+  property_count: 4
+  slug: amazon-managed-apache-flink-create-snapshot-request
+- name: CreateSnapshotResponse
+  property_count: 4
+  slug: amazon-managed-apache-flink-create-snapshot-response
 - name: CSVMappingParameters
   property_count: 2
   slug: amazon-managed-apache-flink-csv-mapping-parameters
@@ -1555,6 +1701,9 @@ json_schemas:
 - name: DeleteApplicationVpcConfigurationResponse
   property_count: 2
   slug: amazon-managed-apache-flink-delete-application-vpc-configuration-response
+- name: DeleteSnapshotResponse
+  property_count: 4
+  slug: amazon-managed-apache-flink-delete-snapshot-response
 - name: DeployAsApplicationConfigurationDescription
   property_count: 1
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-description
@@ -1627,6 +1776,12 @@ json_schemas:
 - name: Id
   property_count: 0
   slug: amazon-managed-apache-flink-id
+- name: ImportSnapshotRequest
+  property_count: 6
+  slug: amazon-managed-apache-flink-import-snapshot-request
+- name: ImportSnapshotResponse
+  property_count: 4
+  slug: amazon-managed-apache-flink-import-snapshot-response
 - name: InAppStreamName
   property_count: 0
   slug: amazon-managed-apache-flink-in-app-stream-name
@@ -1756,6 +1911,12 @@ json_schemas:
 - name: LimitExceededException
   property_count: 0
   slug: amazon-managed-apache-flink-limit-exceeded-exception
+- name: ListApplicationOperationsRequest
+  property_count: 5
+  slug: amazon-managed-apache-flink-list-application-operations-request
+- name: ListApplicationOperationsResponse
+  property_count: 2
+  slug: amazon-managed-apache-flink-list-application-operations-response
 - name: ListApplicationSnapshotsRequest
   property_count: 3
   slug: amazon-managed-apache-flink-list-application-snapshots-request
@@ -1783,6 +1944,9 @@ json_schemas:
 - name: ListSnapshotsInputLimit
   property_count: 0
   slug: amazon-managed-apache-flink-list-snapshots-input-limit
+- name: ListSnapshotsRequest
+  property_count: 6
+  slug: amazon-managed-apache-flink-list-snapshots-request
 - name: ListTagsForResourceRequest
   property_count: 1
   slug: amazon-managed-apache-flink-list-tags-for-resource-request
@@ -2174,895 +2338,895 @@ json_schemas:
   property_count: 0
   slug: amazon-managed-apache-flink-zip-file-content
 json_structures:
-- name: Amazon Managed Apache Flink Add Application Cloud Watch Logging Option Request Structure
+- name: Amazon Managed Service for Apache Flink Add Application Cloud Watch Logging Option Request Structure
   property_count: 4
   slug: amazon-managed-apache-flink-add-application-cloud-watch-logging-option-request-structure
-- name: Amazon Managed Apache Flink Add Application Cloud Watch Logging Option Response Structure
+- name: Amazon Managed Service for Apache Flink Add Application Cloud Watch Logging Option Response Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-cloud-watch-logging-option-response-structure
-- name: Amazon Managed Apache Flink Add Application Input Processing Configuration Request Structure
+- name: Amazon Managed Service for Apache Flink Add Application Input Processing Configuration Request Structure
   property_count: 4
   slug: amazon-managed-apache-flink-add-application-input-processing-configuration-request-structure
-- name: Amazon Managed Apache Flink Add Application Input Processing Configuration Response Structure
+- name: Amazon Managed Service for Apache Flink Add Application Input Processing Configuration Response Structure
   property_count: 4
   slug: amazon-managed-apache-flink-add-application-input-processing-configuration-response-structure
-- name: Amazon Managed Apache Flink Add Application Input Request Structure
+- name: Amazon Managed Service for Apache Flink Add Application Input Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-input-request-structure
-- name: Amazon Managed Apache Flink Add Application Input Response Structure
+- name: Amazon Managed Service for Apache Flink Add Application Input Response Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-input-response-structure
-- name: Amazon Managed Apache Flink Add Application Output Request Structure
+- name: Amazon Managed Service for Apache Flink Add Application Output Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-output-request-structure
-- name: Amazon Managed Apache Flink Add Application Output Response Structure
+- name: Amazon Managed Service for Apache Flink Add Application Output Response Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-output-response-structure
-- name: Amazon Managed Apache Flink Add Application Reference Data Source Request Structure
+- name: Amazon Managed Service for Apache Flink Add Application Reference Data Source Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-reference-data-source-request-structure
-- name: Amazon Managed Apache Flink Add Application Reference Data Source Response Structure
+- name: Amazon Managed Service for Apache Flink Add Application Reference Data Source Response Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-reference-data-source-response-structure
-- name: Amazon Managed Apache Flink Add Application Vpc Configuration Request Structure
+- name: Amazon Managed Service for Apache Flink Add Application Vpc Configuration Request Structure
   property_count: 4
   slug: amazon-managed-apache-flink-add-application-vpc-configuration-request-structure
-- name: Amazon Managed Apache Flink Add Application Vpc Configuration Response Structure
+- name: Amazon Managed Service for Apache Flink Add Application Vpc Configuration Response Structure
   property_count: 3
   slug: amazon-managed-apache-flink-add-application-vpc-configuration-response-structure
-- name: Amazon Managed Apache Flink Application Code Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Application Code Configuration Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-application-code-configuration-description-structure
-- name: Amazon Managed Apache Flink Application Code Configuration Structure
+- name: Amazon Managed Service for Apache Flink Application Code Configuration Structure
   property_count: 2
   slug: amazon-managed-apache-flink-application-code-configuration-structure
-- name: Amazon Managed Apache Flink Application Code Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Application Code Configuration Update Structure
   property_count: 2
   slug: amazon-managed-apache-flink-application-code-configuration-update-structure
-- name: Amazon Managed Apache Flink Application Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Application Configuration Description Structure
   property_count: 8
   slug: amazon-managed-apache-flink-application-configuration-description-structure
-- name: Amazon Managed Apache Flink Application Configuration Structure
+- name: Amazon Managed Service for Apache Flink Application Configuration Structure
   property_count: 7
   slug: amazon-managed-apache-flink-application-configuration-structure
-- name: Amazon Managed Apache Flink Application Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Application Configuration Update Structure
   property_count: 7
   slug: amazon-managed-apache-flink-application-configuration-update-structure
-- name: Amazon Managed Apache Flink Application Description Structure
+- name: Amazon Managed Service for Apache Flink Application Description Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-description-structure
-- name: Amazon Managed Apache Flink Application Detail Structure
+- name: Amazon Managed Service for Apache Flink Application Detail Structure
   property_count: 17
   slug: amazon-managed-apache-flink-application-detail-structure
-- name: Amazon Managed Apache Flink Application Maintenance Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Application Maintenance Configuration Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-application-maintenance-configuration-description-structure
-- name: Amazon Managed Apache Flink Application Maintenance Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Application Maintenance Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-application-maintenance-configuration-update-structure
-- name: Amazon Managed Apache Flink Application Maintenance Window End Time Structure
+- name: Amazon Managed Service for Apache Flink Application Maintenance Window End Time Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-maintenance-window-end-time-structure
-- name: Amazon Managed Apache Flink Application Maintenance Window Start Time Structure
+- name: Amazon Managed Service for Apache Flink Application Maintenance Window Start Time Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-maintenance-window-start-time-structure
-- name: Amazon Managed Apache Flink Application Mode Structure
+- name: Amazon Managed Service for Apache Flink Application Mode Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-mode-structure
-- name: Amazon Managed Apache Flink Application Name Structure
+- name: Amazon Managed Service for Apache Flink Application Name Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-name-structure
-- name: Amazon Managed Apache Flink Application Restore Configuration Structure
+- name: Amazon Managed Service for Apache Flink Application Restore Configuration Structure
   property_count: 2
   slug: amazon-managed-apache-flink-application-restore-configuration-structure
-- name: Amazon Managed Apache Flink Application Restore Type Structure
+- name: Amazon Managed Service for Apache Flink Application Restore Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-restore-type-structure
-- name: Amazon Managed Apache Flink Application Snapshot Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Application Snapshot Configuration Description Structure
   property_count: 1
   slug: amazon-managed-apache-flink-application-snapshot-configuration-description-structure
-- name: Amazon Managed Apache Flink Application Snapshot Configuration Structure
+- name: Amazon Managed Service for Apache Flink Application Snapshot Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-application-snapshot-configuration-structure
-- name: Amazon Managed Apache Flink Application Snapshot Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Application Snapshot Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-application-snapshot-configuration-update-structure
-- name: Amazon Managed Apache Flink Application Status Structure
+- name: Amazon Managed Service for Apache Flink Application Status Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-status-structure
-- name: Amazon Managed Apache Flink Application Summaries Structure
+- name: Amazon Managed Service for Apache Flink Application Summaries Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-summaries-structure
-- name: Amazon Managed Apache Flink Application Summary Structure
+- name: Amazon Managed Service for Apache Flink Application Summary Structure
   property_count: 6
   slug: amazon-managed-apache-flink-application-summary-structure
-- name: Amazon Managed Apache Flink Application Version Id Structure
+- name: Amazon Managed Service for Apache Flink Application Version Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-version-id-structure
-- name: Amazon Managed Apache Flink Application Version Summaries Structure
+- name: Amazon Managed Service for Apache Flink Application Version Summaries Structure
   property_count: 0
   slug: amazon-managed-apache-flink-application-version-summaries-structure
-- name: Amazon Managed Apache Flink Application Version Summary Structure
+- name: Amazon Managed Service for Apache Flink Application Version Summary Structure
   property_count: 2
   slug: amazon-managed-apache-flink-application-version-summary-structure
-- name: Amazon Managed Apache Flink Artifact Type Structure
+- name: Amazon Managed Service for Apache Flink Artifact Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-artifact-type-structure
-- name: Amazon Managed Apache Flink Authorized Url Structure
+- name: Amazon Managed Service for Apache Flink Authorized Url Structure
   property_count: 0
   slug: amazon-managed-apache-flink-authorized-url-structure
-- name: Amazon Managed Apache Flink Base Path Structure
+- name: Amazon Managed Service for Apache Flink Base Path Structure
   property_count: 0
   slug: amazon-managed-apache-flink-base-path-structure
-- name: Amazon Managed Apache Flink Boolean Object Structure
+- name: Amazon Managed Service for Apache Flink Boolean Object Structure
   property_count: 0
   slug: amazon-managed-apache-flink-boolean-object-structure
-- name: Amazon Managed Apache Flink Bucket Arn Structure
+- name: Amazon Managed Service for Apache Flink Bucket Arn Structure
   property_count: 0
   slug: amazon-managed-apache-flink-bucket-arn-structure
-- name: Amazon Managed Apache Flink Catalog Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Catalog Configuration Description Structure
   property_count: 1
   slug: amazon-managed-apache-flink-catalog-configuration-description-structure
-- name: Amazon Managed Apache Flink Catalog Configuration Structure
+- name: Amazon Managed Service for Apache Flink Catalog Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-catalog-configuration-structure
-- name: Amazon Managed Apache Flink Catalog Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Catalog Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-catalog-configuration-update-structure
-- name: Amazon Managed Apache Flink Checkpoint Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Checkpoint Configuration Description Structure
   property_count: 4
   slug: amazon-managed-apache-flink-checkpoint-configuration-description-structure
-- name: Amazon Managed Apache Flink Checkpoint Configuration Structure
+- name: Amazon Managed Service for Apache Flink Checkpoint Configuration Structure
   property_count: 4
   slug: amazon-managed-apache-flink-checkpoint-configuration-structure
-- name: Amazon Managed Apache Flink Checkpoint Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Checkpoint Configuration Update Structure
   property_count: 4
   slug: amazon-managed-apache-flink-checkpoint-configuration-update-structure
-- name: Amazon Managed Apache Flink Checkpoint Interval Structure
+- name: Amazon Managed Service for Apache Flink Checkpoint Interval Structure
   property_count: 0
   slug: amazon-managed-apache-flink-checkpoint-interval-structure
-- name: Amazon Managed Apache Flink Cloud Watch Logging Option Description Structure
+- name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Description Structure
   property_count: 3
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-description-structure
-- name: Amazon Managed Apache Flink Cloud Watch Logging Option Descriptions Structure
+- name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Descriptions Structure
   property_count: 0
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-descriptions-structure
-- name: Amazon Managed Apache Flink Cloud Watch Logging Option Structure
+- name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Structure
   property_count: 1
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-structure
-- name: Amazon Managed Apache Flink Cloud Watch Logging Option Update Structure
+- name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Update Structure
   property_count: 2
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-update-structure
-- name: Amazon Managed Apache Flink Cloud Watch Logging Option Updates Structure
+- name: Amazon Managed Service for Apache Flink Cloud Watch Logging Option Updates Structure
   property_count: 0
   slug: amazon-managed-apache-flink-cloud-watch-logging-option-updates-structure
-- name: Amazon Managed Apache Flink Cloud Watch Logging Options Structure
+- name: Amazon Managed Service for Apache Flink Cloud Watch Logging Options Structure
   property_count: 0
   slug: amazon-managed-apache-flink-cloud-watch-logging-options-structure
-- name: Amazon Managed Apache Flink Code Content Description Structure
+- name: Amazon Managed Service for Apache Flink Code Content Description Structure
   property_count: 4
   slug: amazon-managed-apache-flink-code-content-description-structure
-- name: Amazon Managed Apache Flink Code Content Structure
+- name: Amazon Managed Service for Apache Flink Code Content Structure
   property_count: 3
   slug: amazon-managed-apache-flink-code-content-structure
-- name: Amazon Managed Apache Flink Code Content Type Structure
+- name: Amazon Managed Service for Apache Flink Code Content Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-code-content-type-structure
-- name: Amazon Managed Apache Flink Code Content Update Structure
+- name: Amazon Managed Service for Apache Flink Code Content Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-code-content-update-structure
-- name: Amazon Managed Apache Flink Code Md5 Structure
+- name: Amazon Managed Service for Apache Flink Code Md5 Structure
   property_count: 0
   slug: amazon-managed-apache-flink-code-md5-structure
-- name: Amazon Managed Apache Flink Code Size Structure
+- name: Amazon Managed Service for Apache Flink Code Size Structure
   property_count: 0
   slug: amazon-managed-apache-flink-code-size-structure
-- name: Amazon Managed Apache Flink Code Validation Exception Structure
+- name: Amazon Managed Service for Apache Flink Code Validation Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-code-validation-exception-structure
-- name: Amazon Managed Apache Flink Concurrent Modification Exception Structure
+- name: Amazon Managed Service for Apache Flink Concurrent Modification Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-concurrent-modification-exception-structure
-- name: Amazon Managed Apache Flink Conditional Token Structure
+- name: Amazon Managed Service for Apache Flink Conditional Token Structure
   property_count: 0
   slug: amazon-managed-apache-flink-conditional-token-structure
-- name: Amazon Managed Apache Flink Configuration Type Structure
+- name: Amazon Managed Service for Apache Flink Configuration Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-configuration-type-structure
-- name: Amazon Managed Apache Flink Create Application Presigned Url Request Structure
+- name: Amazon Managed Service for Apache Flink Create Application Presigned Url Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-create-application-presigned-url-request-structure
-- name: Amazon Managed Apache Flink Create Application Presigned Url Response Structure
+- name: Amazon Managed Service for Apache Flink Create Application Presigned Url Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-create-application-presigned-url-response-structure
-- name: Amazon Managed Apache Flink Create Application Request Structure
+- name: Amazon Managed Service for Apache Flink Create Application Request Structure
   property_count: 8
   slug: amazon-managed-apache-flink-create-application-request-structure
-- name: Amazon Managed Apache Flink Create Application Response Structure
+- name: Amazon Managed Service for Apache Flink Create Application Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-create-application-response-structure
-- name: Amazon Managed Apache Flink Create Application Snapshot Request Structure
+- name: Amazon Managed Service for Apache Flink Create Application Snapshot Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-create-application-snapshot-request-structure
-- name: Amazon Managed Apache Flink Create Application Snapshot Response Structure
+- name: Amazon Managed Service for Apache Flink Create Application Snapshot Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-create-application-snapshot-response-structure
-- name: Amazon Managed Apache Flink Csv Mapping Parameters Structure
+- name: Amazon Managed Service for Apache Flink Csv Mapping Parameters Structure
   property_count: 2
   slug: amazon-managed-apache-flink-csv-mapping-parameters-structure
-- name: Amazon Managed Apache Flink Custom Artifact Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Custom Artifact Configuration Description Structure
   property_count: 3
   slug: amazon-managed-apache-flink-custom-artifact-configuration-description-structure
-- name: Amazon Managed Apache Flink Custom Artifact Configuration Structure
+- name: Amazon Managed Service for Apache Flink Custom Artifact Configuration Structure
   property_count: 3
   slug: amazon-managed-apache-flink-custom-artifact-configuration-structure
-- name: Amazon Managed Apache Flink Custom Artifacts Configuration Description List Structure
+- name: Amazon Managed Service for Apache Flink Custom Artifacts Configuration Description List Structure
   property_count: 0
   slug: amazon-managed-apache-flink-custom-artifacts-configuration-description-list-structure
-- name: Amazon Managed Apache Flink Custom Artifacts Configuration List Structure
+- name: Amazon Managed Service for Apache Flink Custom Artifacts Configuration List Structure
   property_count: 0
   slug: amazon-managed-apache-flink-custom-artifacts-configuration-list-structure
-- name: Amazon Managed Apache Flink Database Arn Structure
+- name: Amazon Managed Service for Apache Flink Database Arn Structure
   property_count: 0
   slug: amazon-managed-apache-flink-database-arn-structure
-- name: Amazon Managed Apache Flink Delete Application Cloud Watch Logging Option Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Cloud Watch Logging Option Request Structure
   property_count: 4
   slug: amazon-managed-apache-flink-delete-application-cloud-watch-logging-option-request-structure
-- name: Amazon Managed Apache Flink Delete Application Cloud Watch Logging Option Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Cloud Watch Logging Option Response Structure
   property_count: 3
   slug: amazon-managed-apache-flink-delete-application-cloud-watch-logging-option-response-structure
-- name: Amazon Managed Apache Flink Delete Application Input Processing Configuration Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Input Processing Configuration Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-delete-application-input-processing-configuration-request-structure
-- name: Amazon Managed Apache Flink Delete Application Input Processing Configuration Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Input Processing Configuration Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-delete-application-input-processing-configuration-response-structure
-- name: Amazon Managed Apache Flink Delete Application Output Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Output Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-delete-application-output-request-structure
-- name: Amazon Managed Apache Flink Delete Application Output Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Output Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-delete-application-output-response-structure
-- name: Amazon Managed Apache Flink Delete Application Reference Data Source Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Reference Data Source Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-delete-application-reference-data-source-request-structure
-- name: Amazon Managed Apache Flink Delete Application Reference Data Source Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Reference Data Source Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-delete-application-reference-data-source-response-structure
-- name: Amazon Managed Apache Flink Delete Application Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-delete-application-request-structure
-- name: Amazon Managed Apache Flink Delete Application Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-delete-application-response-structure
-- name: Amazon Managed Apache Flink Delete Application Snapshot Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Snapshot Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-delete-application-snapshot-request-structure
-- name: Amazon Managed Apache Flink Delete Application Snapshot Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Snapshot Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-delete-application-snapshot-response-structure
-- name: Amazon Managed Apache Flink Delete Application Vpc Configuration Request Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Vpc Configuration Request Structure
   property_count: 4
   slug: amazon-managed-apache-flink-delete-application-vpc-configuration-request-structure
-- name: Amazon Managed Apache Flink Delete Application Vpc Configuration Response Structure
+- name: Amazon Managed Service for Apache Flink Delete Application Vpc Configuration Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-delete-application-vpc-configuration-response-structure
-- name: Amazon Managed Apache Flink Deploy As Application Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Deploy As Application Configuration Description Structure
   property_count: 1
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-description-structure
-- name: Amazon Managed Apache Flink Deploy As Application Configuration Structure
+- name: Amazon Managed Service for Apache Flink Deploy As Application Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-structure
-- name: Amazon Managed Apache Flink Deploy As Application Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Deploy As Application Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-deploy-as-application-configuration-update-structure
-- name: Amazon Managed Apache Flink Describe Application Request Structure
+- name: Amazon Managed Service for Apache Flink Describe Application Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-describe-application-request-structure
-- name: Amazon Managed Apache Flink Describe Application Response Structure
+- name: Amazon Managed Service for Apache Flink Describe Application Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-describe-application-response-structure
-- name: Amazon Managed Apache Flink Describe Application Snapshot Request Structure
+- name: Amazon Managed Service for Apache Flink Describe Application Snapshot Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-describe-application-snapshot-request-structure
-- name: Amazon Managed Apache Flink Describe Application Snapshot Response Structure
+- name: Amazon Managed Service for Apache Flink Describe Application Snapshot Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-describe-application-snapshot-response-structure
-- name: Amazon Managed Apache Flink Describe Application Version Request Structure
+- name: Amazon Managed Service for Apache Flink Describe Application Version Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-describe-application-version-request-structure
-- name: Amazon Managed Apache Flink Describe Application Version Response Structure
+- name: Amazon Managed Service for Apache Flink Describe Application Version Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-describe-application-version-response-structure
-- name: Amazon Managed Apache Flink Destination Schema Structure
+- name: Amazon Managed Service for Apache Flink Destination Schema Structure
   property_count: 1
   slug: amazon-managed-apache-flink-destination-schema-structure
-- name: Amazon Managed Apache Flink Discover Input Schema Request Structure
+- name: Amazon Managed Service for Apache Flink Discover Input Schema Request Structure
   property_count: 5
   slug: amazon-managed-apache-flink-discover-input-schema-request-structure
-- name: Amazon Managed Apache Flink Discover Input Schema Response Structure
+- name: Amazon Managed Service for Apache Flink Discover Input Schema Response Structure
   property_count: 4
   slug: amazon-managed-apache-flink-discover-input-schema-response-structure
-- name: Amazon Managed Apache Flink Environment Properties Structure
+- name: Amazon Managed Service for Apache Flink Environment Properties Structure
   property_count: 1
   slug: amazon-managed-apache-flink-environment-properties-structure
-- name: Amazon Managed Apache Flink Environment Property Descriptions Structure
+- name: Amazon Managed Service for Apache Flink Environment Property Descriptions Structure
   property_count: 1
   slug: amazon-managed-apache-flink-environment-property-descriptions-structure
-- name: Amazon Managed Apache Flink Environment Property Updates Structure
+- name: Amazon Managed Service for Apache Flink Environment Property Updates Structure
   property_count: 1
   slug: amazon-managed-apache-flink-environment-property-updates-structure
-- name: Amazon Managed Apache Flink File Key Structure
+- name: Amazon Managed Service for Apache Flink File Key Structure
   property_count: 0
   slug: amazon-managed-apache-flink-file-key-structure
-- name: Amazon Managed Apache Flink Flink Application Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Flink Application Configuration Description Structure
   property_count: 4
   slug: amazon-managed-apache-flink-flink-application-configuration-description-structure
-- name: Amazon Managed Apache Flink Flink Application Configuration Structure
+- name: Amazon Managed Service for Apache Flink Flink Application Configuration Structure
   property_count: 3
   slug: amazon-managed-apache-flink-flink-application-configuration-structure
-- name: Amazon Managed Apache Flink Flink Application Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Flink Application Configuration Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-flink-application-configuration-update-structure
-- name: Amazon Managed Apache Flink Flink Run Configuration Structure
+- name: Amazon Managed Service for Apache Flink Flink Run Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-flink-run-configuration-structure
-- name: Amazon Managed Apache Flink Glue Data Catalog Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Glue Data Catalog Configuration Description Structure
   property_count: 1
   slug: amazon-managed-apache-flink-glue-data-catalog-configuration-description-structure
-- name: Amazon Managed Apache Flink Glue Data Catalog Configuration Structure
+- name: Amazon Managed Service for Apache Flink Glue Data Catalog Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-glue-data-catalog-configuration-structure
-- name: Amazon Managed Apache Flink Glue Data Catalog Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Glue Data Catalog Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-glue-data-catalog-configuration-update-structure
-- name: Amazon Managed Apache Flink Id Structure
+- name: Amazon Managed Service for Apache Flink Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-id-structure
-- name: Amazon Managed Apache Flink In App Stream Name Structure
+- name: Amazon Managed Service for Apache Flink In App Stream Name Structure
   property_count: 0
   slug: amazon-managed-apache-flink-in-app-stream-name-structure
-- name: Amazon Managed Apache Flink In App Stream Names Structure
+- name: Amazon Managed Service for Apache Flink In App Stream Names Structure
   property_count: 0
   slug: amazon-managed-apache-flink-in-app-stream-names-structure
-- name: Amazon Managed Apache Flink In App Table Name Structure
+- name: Amazon Managed Service for Apache Flink In App Table Name Structure
   property_count: 0
   slug: amazon-managed-apache-flink-in-app-table-name-structure
-- name: Amazon Managed Apache Flink Input Description Structure
+- name: Amazon Managed Service for Apache Flink Input Description Structure
   property_count: 9
   slug: amazon-managed-apache-flink-input-description-structure
-- name: Amazon Managed Apache Flink Input Descriptions Structure
+- name: Amazon Managed Service for Apache Flink Input Descriptions Structure
   property_count: 0
   slug: amazon-managed-apache-flink-input-descriptions-structure
-- name: Amazon Managed Apache Flink Input Lambda Processor Description Structure
+- name: Amazon Managed Service for Apache Flink Input Lambda Processor Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-input-lambda-processor-description-structure
-- name: Amazon Managed Apache Flink Input Lambda Processor Structure
+- name: Amazon Managed Service for Apache Flink Input Lambda Processor Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-lambda-processor-structure
-- name: Amazon Managed Apache Flink Input Lambda Processor Update Structure
+- name: Amazon Managed Service for Apache Flink Input Lambda Processor Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-lambda-processor-update-structure
-- name: Amazon Managed Apache Flink Input Parallelism Count Structure
+- name: Amazon Managed Service for Apache Flink Input Parallelism Count Structure
   property_count: 0
   slug: amazon-managed-apache-flink-input-parallelism-count-structure
-- name: Amazon Managed Apache Flink Input Parallelism Structure
+- name: Amazon Managed Service for Apache Flink Input Parallelism Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-parallelism-structure
-- name: Amazon Managed Apache Flink Input Parallelism Update Structure
+- name: Amazon Managed Service for Apache Flink Input Parallelism Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-parallelism-update-structure
-- name: Amazon Managed Apache Flink Input Processing Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Input Processing Configuration Description Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-processing-configuration-description-structure
-- name: Amazon Managed Apache Flink Input Processing Configuration Structure
+- name: Amazon Managed Service for Apache Flink Input Processing Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-processing-configuration-structure
-- name: Amazon Managed Apache Flink Input Processing Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Input Processing Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-processing-configuration-update-structure
-- name: Amazon Managed Apache Flink Input Schema Update Structure
+- name: Amazon Managed Service for Apache Flink Input Schema Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-input-schema-update-structure
-- name: Amazon Managed Apache Flink Input Starting Position Configuration Structure
+- name: Amazon Managed Service for Apache Flink Input Starting Position Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-input-starting-position-configuration-structure
-- name: Amazon Managed Apache Flink Input Starting Position Structure
+- name: Amazon Managed Service for Apache Flink Input Starting Position Structure
   property_count: 0
   slug: amazon-managed-apache-flink-input-starting-position-structure
-- name: Amazon Managed Apache Flink Input Structure
+- name: Amazon Managed Service for Apache Flink Input Structure
   property_count: 6
   slug: amazon-managed-apache-flink-input-structure
-- name: Amazon Managed Apache Flink Input Update Structure
+- name: Amazon Managed Service for Apache Flink Input Update Structure
   property_count: 7
   slug: amazon-managed-apache-flink-input-update-structure
-- name: Amazon Managed Apache Flink Input Updates Structure
+- name: Amazon Managed Service for Apache Flink Input Updates Structure
   property_count: 0
   slug: amazon-managed-apache-flink-input-updates-structure
-- name: Amazon Managed Apache Flink Inputs Structure
+- name: Amazon Managed Service for Apache Flink Inputs Structure
   property_count: 0
   slug: amazon-managed-apache-flink-inputs-structure
-- name: Amazon Managed Apache Flink Invalid Application Configuration Exception Structure
+- name: Amazon Managed Service for Apache Flink Invalid Application Configuration Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-invalid-application-configuration-exception-structure
-- name: Amazon Managed Apache Flink Invalid Argument Exception Structure
+- name: Amazon Managed Service for Apache Flink Invalid Argument Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-invalid-argument-exception-structure
-- name: Amazon Managed Apache Flink Invalid Request Exception Structure
+- name: Amazon Managed Service for Apache Flink Invalid Request Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-invalid-request-exception-structure
-- name: Amazon Managed Apache Flink Job Plan Description Structure
+- name: Amazon Managed Service for Apache Flink Job Plan Description Structure
   property_count: 0
   slug: amazon-managed-apache-flink-job-plan-description-structure
-- name: Amazon Managed Apache Flink Json Mapping Parameters Structure
+- name: Amazon Managed Service for Apache Flink Json Mapping Parameters Structure
   property_count: 1
   slug: amazon-managed-apache-flink-json-mapping-parameters-structure
-- name: Amazon Managed Apache Flink Kinesis Analytics Arn Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Analytics Arn Structure
   property_count: 0
   slug: amazon-managed-apache-flink-kinesis-analytics-arn-structure
-- name: Amazon Managed Apache Flink Kinesis Firehose Input Description Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Firehose Input Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-kinesis-firehose-input-description-structure
-- name: Amazon Managed Apache Flink Kinesis Firehose Input Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Firehose Input Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-firehose-input-structure
-- name: Amazon Managed Apache Flink Kinesis Firehose Input Update Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Firehose Input Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-firehose-input-update-structure
-- name: Amazon Managed Apache Flink Kinesis Firehose Output Description Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Firehose Output Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-kinesis-firehose-output-description-structure
-- name: Amazon Managed Apache Flink Kinesis Firehose Output Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Firehose Output Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-firehose-output-structure
-- name: Amazon Managed Apache Flink Kinesis Firehose Output Update Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Firehose Output Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-firehose-output-update-structure
-- name: Amazon Managed Apache Flink Kinesis Streams Input Description Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Streams Input Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-kinesis-streams-input-description-structure
-- name: Amazon Managed Apache Flink Kinesis Streams Input Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Streams Input Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-streams-input-structure
-- name: Amazon Managed Apache Flink Kinesis Streams Input Update Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Streams Input Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-streams-input-update-structure
-- name: Amazon Managed Apache Flink Kinesis Streams Output Description Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Streams Output Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-kinesis-streams-output-description-structure
-- name: Amazon Managed Apache Flink Kinesis Streams Output Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Streams Output Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-streams-output-structure
-- name: Amazon Managed Apache Flink Kinesis Streams Output Update Structure
+- name: Amazon Managed Service for Apache Flink Kinesis Streams Output Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-kinesis-streams-output-update-structure
-- name: Amazon Managed Apache Flink Lambda Output Description Structure
+- name: Amazon Managed Service for Apache Flink Lambda Output Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-lambda-output-description-structure
-- name: Amazon Managed Apache Flink Lambda Output Structure
+- name: Amazon Managed Service for Apache Flink Lambda Output Structure
   property_count: 1
   slug: amazon-managed-apache-flink-lambda-output-structure
-- name: Amazon Managed Apache Flink Lambda Output Update Structure
+- name: Amazon Managed Service for Apache Flink Lambda Output Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-lambda-output-update-structure
-- name: Amazon Managed Apache Flink Limit Exceeded Exception Structure
+- name: Amazon Managed Service for Apache Flink Limit Exceeded Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-limit-exceeded-exception-structure
-- name: Amazon Managed Apache Flink List Application Snapshots Request Structure
+- name: Amazon Managed Service for Apache Flink List Application Snapshots Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-list-application-snapshots-request-structure
-- name: Amazon Managed Apache Flink List Application Snapshots Response Structure
+- name: Amazon Managed Service for Apache Flink List Application Snapshots Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-list-application-snapshots-response-structure
-- name: Amazon Managed Apache Flink List Application Versions Input Limit Structure
+- name: Amazon Managed Service for Apache Flink List Application Versions Input Limit Structure
   property_count: 0
   slug: amazon-managed-apache-flink-list-application-versions-input-limit-structure
-- name: Amazon Managed Apache Flink List Application Versions Request Structure
+- name: Amazon Managed Service for Apache Flink List Application Versions Request Structure
   property_count: 3
   slug: amazon-managed-apache-flink-list-application-versions-request-structure
-- name: Amazon Managed Apache Flink List Application Versions Response Structure
+- name: Amazon Managed Service for Apache Flink List Application Versions Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-list-application-versions-response-structure
-- name: Amazon Managed Apache Flink List Applications Input Limit Structure
+- name: Amazon Managed Service for Apache Flink List Applications Input Limit Structure
   property_count: 0
   slug: amazon-managed-apache-flink-list-applications-input-limit-structure
-- name: Amazon Managed Apache Flink List Applications Request Structure
+- name: Amazon Managed Service for Apache Flink List Applications Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-list-applications-request-structure
-- name: Amazon Managed Apache Flink List Applications Response Structure
+- name: Amazon Managed Service for Apache Flink List Applications Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-list-applications-response-structure
-- name: Amazon Managed Apache Flink List Snapshots Input Limit Structure
+- name: Amazon Managed Service for Apache Flink List Snapshots Input Limit Structure
   property_count: 0
   slug: amazon-managed-apache-flink-list-snapshots-input-limit-structure
-- name: Amazon Managed Apache Flink List Tags For Resource Request Structure
+- name: Amazon Managed Service for Apache Flink List Tags For Resource Request Structure
   property_count: 1
   slug: amazon-managed-apache-flink-list-tags-for-resource-request-structure
-- name: Amazon Managed Apache Flink List Tags For Resource Response Structure
+- name: Amazon Managed Service for Apache Flink List Tags For Resource Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-list-tags-for-resource-response-structure
-- name: Amazon Managed Apache Flink Log Level Structure
+- name: Amazon Managed Service for Apache Flink Log Level Structure
   property_count: 0
   slug: amazon-managed-apache-flink-log-level-structure
-- name: Amazon Managed Apache Flink Log Stream Arn Structure
+- name: Amazon Managed Service for Apache Flink Log Stream Arn Structure
   property_count: 0
   slug: amazon-managed-apache-flink-log-stream-arn-structure
-- name: Amazon Managed Apache Flink Mapping Parameters Structure
+- name: Amazon Managed Service for Apache Flink Mapping Parameters Structure
   property_count: 2
   slug: amazon-managed-apache-flink-mapping-parameters-structure
-- name: Amazon Managed Apache Flink Maven Artifact Id Structure
+- name: Amazon Managed Service for Apache Flink Maven Artifact Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-maven-artifact-id-structure
-- name: Amazon Managed Apache Flink Maven Group Id Structure
+- name: Amazon Managed Service for Apache Flink Maven Group Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-maven-group-id-structure
-- name: Amazon Managed Apache Flink Maven Reference Structure
+- name: Amazon Managed Service for Apache Flink Maven Reference Structure
   property_count: 3
   slug: amazon-managed-apache-flink-maven-reference-structure
-- name: Amazon Managed Apache Flink Maven Version Structure
+- name: Amazon Managed Service for Apache Flink Maven Version Structure
   property_count: 0
   slug: amazon-managed-apache-flink-maven-version-structure
-- name: Amazon Managed Apache Flink Metrics Level Structure
+- name: Amazon Managed Service for Apache Flink Metrics Level Structure
   property_count: 0
   slug: amazon-managed-apache-flink-metrics-level-structure
-- name: Amazon Managed Apache Flink Min Pause Between Checkpoints Structure
+- name: Amazon Managed Service for Apache Flink Min Pause Between Checkpoints Structure
   property_count: 0
   slug: amazon-managed-apache-flink-min-pause-between-checkpoints-structure
-- name: Amazon Managed Apache Flink Monitoring Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Monitoring Configuration Description Structure
   property_count: 3
   slug: amazon-managed-apache-flink-monitoring-configuration-description-structure
-- name: Amazon Managed Apache Flink Monitoring Configuration Structure
+- name: Amazon Managed Service for Apache Flink Monitoring Configuration Structure
   property_count: 3
   slug: amazon-managed-apache-flink-monitoring-configuration-structure
-- name: Amazon Managed Apache Flink Monitoring Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Monitoring Configuration Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-monitoring-configuration-update-structure
-- name: Amazon Managed Apache Flink Next Token Structure
+- name: Amazon Managed Service for Apache Flink Next Token Structure
   property_count: 0
   slug: amazon-managed-apache-flink-next-token-structure
-- name: Amazon Managed Apache Flink Object Version Structure
+- name: Amazon Managed Service for Apache Flink Object Version Structure
   property_count: 0
   slug: amazon-managed-apache-flink-object-version-structure
-- name: Amazon Managed Apache Flink Output Description Structure
+- name: Amazon Managed Service for Apache Flink Output Description Structure
   property_count: 6
   slug: amazon-managed-apache-flink-output-description-structure
-- name: Amazon Managed Apache Flink Output Descriptions Structure
+- name: Amazon Managed Service for Apache Flink Output Descriptions Structure
   property_count: 0
   slug: amazon-managed-apache-flink-output-descriptions-structure
-- name: Amazon Managed Apache Flink Output Structure
+- name: Amazon Managed Service for Apache Flink Output Structure
   property_count: 5
   slug: amazon-managed-apache-flink-output-structure
-- name: Amazon Managed Apache Flink Output Update Structure
+- name: Amazon Managed Service for Apache Flink Output Update Structure
   property_count: 6
   slug: amazon-managed-apache-flink-output-update-structure
-- name: Amazon Managed Apache Flink Output Updates Structure
+- name: Amazon Managed Service for Apache Flink Output Updates Structure
   property_count: 0
   slug: amazon-managed-apache-flink-output-updates-structure
-- name: Amazon Managed Apache Flink Outputs Structure
+- name: Amazon Managed Service for Apache Flink Outputs Structure
   property_count: 0
   slug: amazon-managed-apache-flink-outputs-structure
-- name: Amazon Managed Apache Flink Parallelism Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Parallelism Configuration Description Structure
   property_count: 5
   slug: amazon-managed-apache-flink-parallelism-configuration-description-structure
-- name: Amazon Managed Apache Flink Parallelism Configuration Structure
+- name: Amazon Managed Service for Apache Flink Parallelism Configuration Structure
   property_count: 4
   slug: amazon-managed-apache-flink-parallelism-configuration-structure
-- name: Amazon Managed Apache Flink Parallelism Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Parallelism Configuration Update Structure
   property_count: 4
   slug: amazon-managed-apache-flink-parallelism-configuration-update-structure
-- name: Amazon Managed Apache Flink Parallelism Per Kpu Structure
+- name: Amazon Managed Service for Apache Flink Parallelism Per Kpu Structure
   property_count: 0
   slug: amazon-managed-apache-flink-parallelism-per-kpu-structure
-- name: Amazon Managed Apache Flink Parallelism Structure
+- name: Amazon Managed Service for Apache Flink Parallelism Structure
   property_count: 0
   slug: amazon-managed-apache-flink-parallelism-structure
-- name: Amazon Managed Apache Flink Parsed Input Record Field Structure
+- name: Amazon Managed Service for Apache Flink Parsed Input Record Field Structure
   property_count: 0
   slug: amazon-managed-apache-flink-parsed-input-record-field-structure
-- name: Amazon Managed Apache Flink Parsed Input Record Structure
+- name: Amazon Managed Service for Apache Flink Parsed Input Record Structure
   property_count: 0
   slug: amazon-managed-apache-flink-parsed-input-record-structure
-- name: Amazon Managed Apache Flink Parsed Input Records Structure
+- name: Amazon Managed Service for Apache Flink Parsed Input Records Structure
   property_count: 0
   slug: amazon-managed-apache-flink-parsed-input-records-structure
-- name: Amazon Managed Apache Flink Processed Input Record Structure
+- name: Amazon Managed Service for Apache Flink Processed Input Record Structure
   property_count: 0
   slug: amazon-managed-apache-flink-processed-input-record-structure
-- name: Amazon Managed Apache Flink Processed Input Records Structure
+- name: Amazon Managed Service for Apache Flink Processed Input Records Structure
   property_count: 0
   slug: amazon-managed-apache-flink-processed-input-records-structure
-- name: Amazon Managed Apache Flink Property Group Structure
+- name: Amazon Managed Service for Apache Flink Property Group Structure
   property_count: 2
   slug: amazon-managed-apache-flink-property-group-structure
-- name: Amazon Managed Apache Flink Property Groups Structure
+- name: Amazon Managed Service for Apache Flink Property Groups Structure
   property_count: 0
   slug: amazon-managed-apache-flink-property-groups-structure
-- name: Amazon Managed Apache Flink Property Key Structure
+- name: Amazon Managed Service for Apache Flink Property Key Structure
   property_count: 0
   slug: amazon-managed-apache-flink-property-key-structure
-- name: Amazon Managed Apache Flink Property Map Structure
+- name: Amazon Managed Service for Apache Flink Property Map Structure
   property_count: 0
   slug: amazon-managed-apache-flink-property-map-structure
-- name: Amazon Managed Apache Flink Property Value Structure
+- name: Amazon Managed Service for Apache Flink Property Value Structure
   property_count: 0
   slug: amazon-managed-apache-flink-property-value-structure
-- name: Amazon Managed Apache Flink Raw Input Record Structure
+- name: Amazon Managed Service for Apache Flink Raw Input Record Structure
   property_count: 0
   slug: amazon-managed-apache-flink-raw-input-record-structure
-- name: Amazon Managed Apache Flink Raw Input Records Structure
+- name: Amazon Managed Service for Apache Flink Raw Input Records Structure
   property_count: 0
   slug: amazon-managed-apache-flink-raw-input-records-structure
-- name: Amazon Managed Apache Flink Record Column Delimiter Structure
+- name: Amazon Managed Service for Apache Flink Record Column Delimiter Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-column-delimiter-structure
-- name: Amazon Managed Apache Flink Record Column Mapping Structure
+- name: Amazon Managed Service for Apache Flink Record Column Mapping Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-column-mapping-structure
-- name: Amazon Managed Apache Flink Record Column Name Structure
+- name: Amazon Managed Service for Apache Flink Record Column Name Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-column-name-structure
-- name: Amazon Managed Apache Flink Record Column Sql Type Structure
+- name: Amazon Managed Service for Apache Flink Record Column Sql Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-column-sql-type-structure
-- name: Amazon Managed Apache Flink Record Column Structure
+- name: Amazon Managed Service for Apache Flink Record Column Structure
   property_count: 3
   slug: amazon-managed-apache-flink-record-column-structure
-- name: Amazon Managed Apache Flink Record Columns Structure
+- name: Amazon Managed Service for Apache Flink Record Columns Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-columns-structure
-- name: Amazon Managed Apache Flink Record Encoding Structure
+- name: Amazon Managed Service for Apache Flink Record Encoding Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-encoding-structure
-- name: Amazon Managed Apache Flink Record Format Structure
+- name: Amazon Managed Service for Apache Flink Record Format Structure
   property_count: 2
   slug: amazon-managed-apache-flink-record-format-structure
-- name: Amazon Managed Apache Flink Record Format Type Structure
+- name: Amazon Managed Service for Apache Flink Record Format Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-format-type-structure
-- name: Amazon Managed Apache Flink Record Row Delimiter Structure
+- name: Amazon Managed Service for Apache Flink Record Row Delimiter Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-row-delimiter-structure
-- name: Amazon Managed Apache Flink Record Row Path Structure
+- name: Amazon Managed Service for Apache Flink Record Row Path Structure
   property_count: 0
   slug: amazon-managed-apache-flink-record-row-path-structure
-- name: Amazon Managed Apache Flink Reference Data Source Description Structure
+- name: Amazon Managed Service for Apache Flink Reference Data Source Description Structure
   property_count: 4
   slug: amazon-managed-apache-flink-reference-data-source-description-structure
-- name: Amazon Managed Apache Flink Reference Data Source Descriptions Structure
+- name: Amazon Managed Service for Apache Flink Reference Data Source Descriptions Structure
   property_count: 0
   slug: amazon-managed-apache-flink-reference-data-source-descriptions-structure
-- name: Amazon Managed Apache Flink Reference Data Source Structure
+- name: Amazon Managed Service for Apache Flink Reference Data Source Structure
   property_count: 3
   slug: amazon-managed-apache-flink-reference-data-source-structure
-- name: Amazon Managed Apache Flink Reference Data Source Update Structure
+- name: Amazon Managed Service for Apache Flink Reference Data Source Update Structure
   property_count: 4
   slug: amazon-managed-apache-flink-reference-data-source-update-structure
-- name: Amazon Managed Apache Flink Reference Data Source Updates Structure
+- name: Amazon Managed Service for Apache Flink Reference Data Source Updates Structure
   property_count: 0
   slug: amazon-managed-apache-flink-reference-data-source-updates-structure
-- name: Amazon Managed Apache Flink Reference Data Sources Structure
+- name: Amazon Managed Service for Apache Flink Reference Data Sources Structure
   property_count: 0
   slug: amazon-managed-apache-flink-reference-data-sources-structure
-- name: Amazon Managed Apache Flink Resource Arn Structure
+- name: Amazon Managed Service for Apache Flink Resource Arn Structure
   property_count: 0
   slug: amazon-managed-apache-flink-resource-arn-structure
-- name: Amazon Managed Apache Flink Resource In Use Exception Structure
+- name: Amazon Managed Service for Apache Flink Resource In Use Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-resource-in-use-exception-structure
-- name: Amazon Managed Apache Flink Resource Not Found Exception Structure
+- name: Amazon Managed Service for Apache Flink Resource Not Found Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-resource-not-found-exception-structure
-- name: Amazon Managed Apache Flink Resource Provisioned Throughput Exceeded Exception Structure
+- name: Amazon Managed Service for Apache Flink Resource Provisioned Throughput Exceeded Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-resource-provisioned-throughput-exceeded-exception-structure
-- name: Amazon Managed Apache Flink Role Arn Structure
+- name: Amazon Managed Service for Apache Flink Role Arn Structure
   property_count: 0
   slug: amazon-managed-apache-flink-role-arn-structure
-- name: Amazon Managed Apache Flink Rollback Application Request Structure
+- name: Amazon Managed Service for Apache Flink Rollback Application Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-rollback-application-request-structure
-- name: Amazon Managed Apache Flink Rollback Application Response Structure
+- name: Amazon Managed Service for Apache Flink Rollback Application Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-rollback-application-response-structure
-- name: Amazon Managed Apache Flink Run Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Run Configuration Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-run-configuration-description-structure
-- name: Amazon Managed Apache Flink Run Configuration Structure
+- name: Amazon Managed Service for Apache Flink Run Configuration Structure
   property_count: 3
   slug: amazon-managed-apache-flink-run-configuration-structure
-- name: Amazon Managed Apache Flink Run Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Run Configuration Update Structure
   property_count: 2
   slug: amazon-managed-apache-flink-run-configuration-update-structure
-- name: Amazon Managed Apache Flink Runtime Environment Structure
+- name: Amazon Managed Service for Apache Flink Runtime Environment Structure
   property_count: 0
   slug: amazon-managed-apache-flink-runtime-environment-structure
-- name: Amazon Managed Apache Flink S3 Application Code Location Description Structure
+- name: Amazon Managed Service for Apache Flink S3 Application Code Location Description Structure
   property_count: 3
   slug: amazon-managed-apache-flink-s3-application-code-location-description-structure
-- name: Amazon Managed Apache Flink S3 Configuration Structure
+- name: Amazon Managed Service for Apache Flink S3 Configuration Structure
   property_count: 2
   slug: amazon-managed-apache-flink-s3-configuration-structure
-- name: Amazon Managed Apache Flink S3 Content Base Location Description Structure
+- name: Amazon Managed Service for Apache Flink S3 Content Base Location Description Structure
   property_count: 2
   slug: amazon-managed-apache-flink-s3-content-base-location-description-structure
-- name: Amazon Managed Apache Flink S3 Content Base Location Structure
+- name: Amazon Managed Service for Apache Flink S3 Content Base Location Structure
   property_count: 2
   slug: amazon-managed-apache-flink-s3-content-base-location-structure
-- name: Amazon Managed Apache Flink S3 Content Base Location Update Structure
+- name: Amazon Managed Service for Apache Flink S3 Content Base Location Update Structure
   property_count: 2
   slug: amazon-managed-apache-flink-s3-content-base-location-update-structure
-- name: Amazon Managed Apache Flink S3 Content Location Structure
+- name: Amazon Managed Service for Apache Flink S3 Content Location Structure
   property_count: 3
   slug: amazon-managed-apache-flink-s3-content-location-structure
-- name: Amazon Managed Apache Flink S3 Content Location Update Structure
+- name: Amazon Managed Service for Apache Flink S3 Content Location Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-s3-content-location-update-structure
-- name: Amazon Managed Apache Flink S3 Reference Data Source Description Structure
+- name: Amazon Managed Service for Apache Flink S3 Reference Data Source Description Structure
   property_count: 3
   slug: amazon-managed-apache-flink-s3-reference-data-source-description-structure
-- name: Amazon Managed Apache Flink S3 Reference Data Source Structure
+- name: Amazon Managed Service for Apache Flink S3 Reference Data Source Structure
   property_count: 2
   slug: amazon-managed-apache-flink-s3-reference-data-source-structure
-- name: Amazon Managed Apache Flink S3 Reference Data Source Update Structure
+- name: Amazon Managed Service for Apache Flink S3 Reference Data Source Update Structure
   property_count: 2
   slug: amazon-managed-apache-flink-s3-reference-data-source-update-structure
-- name: Amazon Managed Apache Flink Security Group Id Structure
+- name: Amazon Managed Service for Apache Flink Security Group Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-security-group-id-structure
-- name: Amazon Managed Apache Flink Security Group Ids Structure
+- name: Amazon Managed Service for Apache Flink Security Group Ids Structure
   property_count: 0
   slug: amazon-managed-apache-flink-security-group-ids-structure
-- name: Amazon Managed Apache Flink Service Unavailable Exception Structure
+- name: Amazon Managed Service for Apache Flink Service Unavailable Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-service-unavailable-exception-structure
-- name: Amazon Managed Apache Flink Session Expiration Duration In Seconds Structure
+- name: Amazon Managed Service for Apache Flink Session Expiration Duration In Seconds Structure
   property_count: 0
   slug: amazon-managed-apache-flink-session-expiration-duration-in-seconds-structure
-- name: Amazon Managed Apache Flink Snapshot Details Structure
+- name: Amazon Managed Service for Apache Flink Snapshot Details Structure
   property_count: 4
   slug: amazon-managed-apache-flink-snapshot-details-structure
-- name: Amazon Managed Apache Flink Snapshot Name Structure
+- name: Amazon Managed Service for Apache Flink Snapshot Name Structure
   property_count: 0
   slug: amazon-managed-apache-flink-snapshot-name-structure
-- name: Amazon Managed Apache Flink Snapshot Status Structure
+- name: Amazon Managed Service for Apache Flink Snapshot Status Structure
   property_count: 0
   slug: amazon-managed-apache-flink-snapshot-status-structure
-- name: Amazon Managed Apache Flink Snapshot Summaries Structure
+- name: Amazon Managed Service for Apache Flink Snapshot Summaries Structure
   property_count: 0
   slug: amazon-managed-apache-flink-snapshot-summaries-structure
-- name: Amazon Managed Apache Flink Source Schema Structure
+- name: Amazon Managed Service for Apache Flink Source Schema Structure
   property_count: 3
   slug: amazon-managed-apache-flink-source-schema-structure
-- name: Amazon Managed Apache Flink Sql Application Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Sql Application Configuration Description Structure
   property_count: 3
   slug: amazon-managed-apache-flink-sql-application-configuration-description-structure
-- name: Amazon Managed Apache Flink Sql Application Configuration Structure
+- name: Amazon Managed Service for Apache Flink Sql Application Configuration Structure
   property_count: 3
   slug: amazon-managed-apache-flink-sql-application-configuration-structure
-- name: Amazon Managed Apache Flink Sql Application Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Sql Application Configuration Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-sql-application-configuration-update-structure
-- name: Amazon Managed Apache Flink Sql Run Configuration Structure
+- name: Amazon Managed Service for Apache Flink Sql Run Configuration Structure
   property_count: 2
   slug: amazon-managed-apache-flink-sql-run-configuration-structure
-- name: Amazon Managed Apache Flink Sql Run Configurations Structure
+- name: Amazon Managed Service for Apache Flink Sql Run Configurations Structure
   property_count: 0
   slug: amazon-managed-apache-flink-sql-run-configurations-structure
-- name: Amazon Managed Apache Flink Start Application Request Structure
+- name: Amazon Managed Service for Apache Flink Start Application Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-start-application-request-structure
-- name: Amazon Managed Apache Flink Start Application Response Structure
+- name: Amazon Managed Service for Apache Flink Start Application Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-start-application-response-structure
-- name: Amazon Managed Apache Flink Stop Application Request Structure
+- name: Amazon Managed Service for Apache Flink Stop Application Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-stop-application-request-structure
-- name: Amazon Managed Apache Flink Stop Application Response Structure
+- name: Amazon Managed Service for Apache Flink Stop Application Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-stop-application-response-structure
-- name: Amazon Managed Apache Flink Subnet Id Structure
+- name: Amazon Managed Service for Apache Flink Subnet Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-subnet-id-structure
-- name: Amazon Managed Apache Flink Subnet Ids Structure
+- name: Amazon Managed Service for Apache Flink Subnet Ids Structure
   property_count: 0
   slug: amazon-managed-apache-flink-subnet-ids-structure
-- name: Amazon Managed Apache Flink Tag Key Structure
+- name: Amazon Managed Service for Apache Flink Tag Key Structure
   property_count: 0
   slug: amazon-managed-apache-flink-tag-key-structure
-- name: Amazon Managed Apache Flink Tag Keys Structure
+- name: Amazon Managed Service for Apache Flink Tag Keys Structure
   property_count: 0
   slug: amazon-managed-apache-flink-tag-keys-structure
-- name: Amazon Managed Apache Flink Tag Resource Request Structure
+- name: Amazon Managed Service for Apache Flink Tag Resource Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-tag-resource-request-structure
-- name: Amazon Managed Apache Flink Tag Resource Response Structure
+- name: Amazon Managed Service for Apache Flink Tag Resource Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-tag-resource-response-structure
-- name: Amazon Managed Apache Flink Tag Structure
+- name: Amazon Managed Service for Apache Flink Tag Structure
   property_count: 2
   slug: amazon-managed-apache-flink-tag-structure
-- name: Amazon Managed Apache Flink Tag Value Structure
+- name: Amazon Managed Service for Apache Flink Tag Value Structure
   property_count: 0
   slug: amazon-managed-apache-flink-tag-value-structure
-- name: Amazon Managed Apache Flink Tags Structure
+- name: Amazon Managed Service for Apache Flink Tags Structure
   property_count: 0
   slug: amazon-managed-apache-flink-tags-structure
-- name: Amazon Managed Apache Flink Text Content Structure
+- name: Amazon Managed Service for Apache Flink Text Content Structure
   property_count: 0
   slug: amazon-managed-apache-flink-text-content-structure
-- name: Amazon Managed Apache Flink Timestamp Structure
+- name: Amazon Managed Service for Apache Flink Timestamp Structure
   property_count: 0
   slug: amazon-managed-apache-flink-timestamp-structure
-- name: Amazon Managed Apache Flink Too Many Tags Exception Structure
+- name: Amazon Managed Service for Apache Flink Too Many Tags Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-too-many-tags-exception-structure
-- name: Amazon Managed Apache Flink Unable To Detect Schema Exception Structure
+- name: Amazon Managed Service for Apache Flink Unable To Detect Schema Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-unable-to-detect-schema-exception-structure
-- name: Amazon Managed Apache Flink Unsupported Operation Exception Structure
+- name: Amazon Managed Service for Apache Flink Unsupported Operation Exception Structure
   property_count: 0
   slug: amazon-managed-apache-flink-unsupported-operation-exception-structure
-- name: Amazon Managed Apache Flink Untag Resource Request Structure
+- name: Amazon Managed Service for Apache Flink Untag Resource Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-untag-resource-request-structure
-- name: Amazon Managed Apache Flink Untag Resource Response Structure
+- name: Amazon Managed Service for Apache Flink Untag Resource Response Structure
   property_count: 0
   slug: amazon-managed-apache-flink-untag-resource-response-structure
-- name: Amazon Managed Apache Flink Update Application Maintenance Configuration Request Structure
+- name: Amazon Managed Service for Apache Flink Update Application Maintenance Configuration Request Structure
   property_count: 2
   slug: amazon-managed-apache-flink-update-application-maintenance-configuration-request-structure
-- name: Amazon Managed Apache Flink Update Application Maintenance Configuration Response Structure
+- name: Amazon Managed Service for Apache Flink Update Application Maintenance Configuration Response Structure
   property_count: 2
   slug: amazon-managed-apache-flink-update-application-maintenance-configuration-response-structure
-- name: Amazon Managed Apache Flink Update Application Request Structure
+- name: Amazon Managed Service for Apache Flink Update Application Request Structure
   property_count: 7
   slug: amazon-managed-apache-flink-update-application-request-structure
-- name: Amazon Managed Apache Flink Update Application Response Structure
+- name: Amazon Managed Service for Apache Flink Update Application Response Structure
   property_count: 1
   slug: amazon-managed-apache-flink-update-application-response-structure
-- name: Amazon Managed Apache Flink Url Type Structure
+- name: Amazon Managed Service for Apache Flink Url Type Structure
   property_count: 0
   slug: amazon-managed-apache-flink-url-type-structure
-- name: Amazon Managed Apache Flink Vpc Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Vpc Configuration Description Structure
   property_count: 4
   slug: amazon-managed-apache-flink-vpc-configuration-description-structure
-- name: Amazon Managed Apache Flink Vpc Configuration Descriptions Structure
+- name: Amazon Managed Service for Apache Flink Vpc Configuration Descriptions Structure
   property_count: 0
   slug: amazon-managed-apache-flink-vpc-configuration-descriptions-structure
-- name: Amazon Managed Apache Flink Vpc Configuration Structure
+- name: Amazon Managed Service for Apache Flink Vpc Configuration Structure
   property_count: 2
   slug: amazon-managed-apache-flink-vpc-configuration-structure
-- name: Amazon Managed Apache Flink Vpc Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Vpc Configuration Update Structure
   property_count: 3
   slug: amazon-managed-apache-flink-vpc-configuration-update-structure
-- name: Amazon Managed Apache Flink Vpc Configuration Updates Structure
+- name: Amazon Managed Service for Apache Flink Vpc Configuration Updates Structure
   property_count: 0
   slug: amazon-managed-apache-flink-vpc-configuration-updates-structure
-- name: Amazon Managed Apache Flink Vpc Configurations Structure
+- name: Amazon Managed Service for Apache Flink Vpc Configurations Structure
   property_count: 0
   slug: amazon-managed-apache-flink-vpc-configurations-structure
-- name: Amazon Managed Apache Flink Vpc Id Structure
+- name: Amazon Managed Service for Apache Flink Vpc Id Structure
   property_count: 0
   slug: amazon-managed-apache-flink-vpc-id-structure
-- name: Amazon Managed Apache Flink Zeppelin Application Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Zeppelin Application Configuration Description Structure
   property_count: 4
   slug: amazon-managed-apache-flink-zeppelin-application-configuration-description-structure
-- name: Amazon Managed Apache Flink Zeppelin Application Configuration Structure
+- name: Amazon Managed Service for Apache Flink Zeppelin Application Configuration Structure
   property_count: 4
   slug: amazon-managed-apache-flink-zeppelin-application-configuration-structure
-- name: Amazon Managed Apache Flink Zeppelin Application Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Zeppelin Application Configuration Update Structure
   property_count: 4
   slug: amazon-managed-apache-flink-zeppelin-application-configuration-update-structure
-- name: Amazon Managed Apache Flink Zeppelin Monitoring Configuration Description Structure
+- name: Amazon Managed Service for Apache Flink Zeppelin Monitoring Configuration Description Structure
   property_count: 1
   slug: amazon-managed-apache-flink-zeppelin-monitoring-configuration-description-structure
-- name: Amazon Managed Apache Flink Zeppelin Monitoring Configuration Structure
+- name: Amazon Managed Service for Apache Flink Zeppelin Monitoring Configuration Structure
   property_count: 1
   slug: amazon-managed-apache-flink-zeppelin-monitoring-configuration-structure
-- name: Amazon Managed Apache Flink Zeppelin Monitoring Configuration Update Structure
+- name: Amazon Managed Service for Apache Flink Zeppelin Monitoring Configuration Update Structure
   property_count: 1
   slug: amazon-managed-apache-flink-zeppelin-monitoring-configuration-update-structure
-- name: Amazon Managed Apache Flink Zip File Content Structure
+- name: Amazon Managed Service for Apache Flink Zip File Content Structure
   property_count: 0
   slug: amazon-managed-apache-flink-zip-file-content-structure
 jsonld:
@@ -3075,21 +3239,21 @@ modified: '2026-09-16'
 name: Amazon Managed Service for Apache Flink
 nav: Providers
 network: true
-overview: 'Amazon Managed Service for Apache Flink publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Amazon Kinesis Analytics API and Managed Apache Flink Operations API. Tagged areas include Apache Flink, Amazon Web Services, Big Data, Real-Time Processing, and Streaming Analytics.
+overview: 'Amazon Managed Service for Apache Flink is listed with 3 APIs on the [APIs.io](https://apis.io/) network: Amazon Kinesis Analytics API, Managed Apache Flink Operations API, and Managed Apache Flink Snapshot API. Tagged areas include Apache Flink, Amazon Web Services, Big Data, Real-Time Processing, and Streaming Analytics.
 
 
-  The Amazon Managed Service for Apache Flink catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Managed Service for Apache Flink catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Managed Service for Apache Flink''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 18 more developer resources.'
+  Amazon Managed Service for Apache Flink''s developer surface includes CLI, API reference, getting-started guide, authentication, developer portal, documentation, support, and 45 more developer resources.'
 plans:
-- name: Amazon Managed Apache Flink Plans Pricing
+- name: Amazon Managed Service for Apache Flink Plans Pricing
   plan_count: 3
   slug: amazon-managed-apache-flink-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
-- limit_count: 5
-  name: Amazon Managed Apache Flink Rate Limits
+- limit_count: 8
+  name: Amazon Managed Service for Apache Flink Rate Limits
   slug: amazon-managed-apache-flink-rate-limits
 rules:
 - authorship: generated
@@ -3104,6 +3268,18 @@ rules:
     warn: 4
   slug: amazon-managed-apache-flink-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Managed Service for Apache Flink API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-managed-apache-flink-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -3116,39 +3292,59 @@ rules:
     warn: 10
   slug: amazon-managed-apache-flink-spectral-rules
 score:
-  band: strong
-  composite: 62.1
+  band: exemplar
+  composite: 77.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 75.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.8
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 80.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 34.6
+    artifact_dirs: 45
+    catalog_earned: 96.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 19.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 64.8
-    developer_ergonomics: 59.0
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 60.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 79.8
+    developer_ergonomics: 82.3
+    discoverability: 91.1
+    operational_transparency: 57.1
+  previous_composite: 77.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 2
+      marker_coverage: 75.0
+      total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -3156,21 +3352,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-managed-apache-flink/amazon-managed-apache-flink-2026-06-20T171732.png
 security:
 - kind: authentication
-  name: Amazon Managed Apache Flink Authentication
+  name: Amazon Managed Service for Apache Flink Authentication
   slug: amazon-managed-apache-flink-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Managed Apache Flink Domain Security
+  name: Amazon Managed Service for Apache Flink Domain Security
   slug: amazon-managed-apache-flink-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Managed Apache Flink Vulnerability Disclosure
+  name: Amazon Managed Service for Apache Flink Vulnerability Disclosure
   slug: amazon-managed-apache-flink-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Managed Apache Flink Trust Center
+  name: Amazon Managed Service for Apache Flink Trust Center
   slug: amazon-managed-apache-flink-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: deploy-flink-application
+  slug: amazon-managed-apache-flink-deploy-application
+- name: update-and-rollback-flink-application
+  slug: amazon-managed-apache-flink-update-and-rollback
 slug: amazon-managed-apache-flink
 tags:
 - Apache Flink

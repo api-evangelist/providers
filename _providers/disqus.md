@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.1
-  scored_at: '2026-11-06'
+  score: 20.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -51,26 +55,105 @@ apis:
   baseurl_source: declared
   description: The Categories API from Disqus — 2 operation(s) for categories.
   name: Disqus Categories API
+  phrasing_intents:
+  - id: categoriesList
+    intent: List forum categories
+    question: Which categories exist in my forum?
+  - id: categoriesDetails
+    intent: Get a forum category
+    question: What are the details of a specific forum category?
+  phrasing_ops: 2
   slug: disqus-categories-api
 - baseURL: https://disqus.com/api/3.0/
   baseurl_source: declared
   description: The Forums API from Disqus — 10 operation(s) for forums.
   name: Disqus Forums API
+  phrasing_intents:
+  - id: forumsDetails
+    intent: Get a forum's details
+    question: What are the details of a forum, like its name and URL?
+  - id: forumsCreate
+    intent: Create a new forum
+    question: How do I create a new forum on Disqus?
+  - id: forumsUpdate
+    intent: Update a forum's details
+    question: Can I rename an existing forum or change its settings?
+  - id: forumsListThreads
+    intent: List threads in a forum
+    question: What threads are posted in a forum?
+  - id: forumsListPosts
+    intent: List posts in a forum
+    question: Which posts have been made in a forum?
+  - id: forumsListModerators
+    intent: List a forum's moderators
+    question: Who are the moderators of a forum?
+  - id: forumsAddModerator
+    intent: Add a moderator to a forum
+    question: How do I make someone a moderator of a forum?
+  - id: forumsRemoveModerator
+    intent: Remove a moderator from a forum
+    question: Can I take away someone's moderator status on a forum?
+  phrasing_ops: 10
   slug: disqus-forums-api
 - baseURL: https://disqus.com/api/3.0/
   baseurl_source: declared
   description: The Posts API from Disqus — 6 operation(s) for posts.
   name: Disqus Posts API
+  phrasing_intents:
+  - id: postsDetails
+    intent: Get a post's details
+    question: How do I see the full details of one comment post?
+  - id: postsCreate
+    intent: Post a comment
+    question: How do I post a new comment on a thread?
+  - id: postsList
+    intent: List posts in a forum
+    question: Which comments have been posted in a forum?
+  - id: postsApprove
+    intent: Approve posts
+    question: How do I approve pending comments?
+  - id: postsRemove
+    intent: Remove posts
+    question: How do I delete a spam comment?
+  - id: postsVote
+    intent: Vote on a post
+    question: How do I upvote a comment?
+  phrasing_ops: 6
   slug: disqus-posts-api
 - baseURL: https://disqus.com/api/3.0/
   baseurl_source: declared
   description: The Threads API from Disqus — 4 operation(s) for threads.
   name: Disqus Threads API
+  phrasing_intents:
+  - id: threadsDetails
+    intent: Get a discussion thread's details
+    question: What are the details of a particular discussion thread?
+  - id: threadsCreate
+    intent: Create a discussion thread
+    question: How do I start a new discussion thread?
+  - id: threadsList
+    intent: List discussion threads
+    question: Which discussion threads exist on my forum?
+  - id: threadsListPosts
+    intent: List posts in a discussion thread
+    question: What comments are in a particular discussion thread?
+  phrasing_ops: 4
   slug: disqus-threads-api
 - baseURL: https://disqus.com/api/3.0/
   baseurl_source: declared
   description: The Users API from Disqus — 3 operation(s) for users.
   name: Disqus Users API
+  phrasing_intents:
+  - id: usersDetails
+    intent: Get a user's profile details
+    question: How do I look up a user's profile by their Disqus username?
+  - id: usersFollow
+    intent: Follow a user
+    question: How do I follow another Disqus user?
+  - id: usersUnfollow
+    intent: Unfollow a user
+    question: How do I stop following a user?
+  phrasing_ops: 3
   slug: disqus-users-api
 artifact_total: 16
 collections:
@@ -178,6 +261,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/disqus
+- group: commercial
+  href: https://artifacts.apis.io/disqus/terms/disqus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/disqus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/disqus/privacy/disqus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/disqus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/disqus/eligibility/disqus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/disqus-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/disqus/ai-preferences/disqus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/disqus-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/disqus/data-license/disqus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/disqus-data-license.yml
 created: '2026-05-11'
 description: Disqus is a hosted web comments and community discussion service used by publishers and bloggers to add threaded commenting, social sharing, and audience engagement features to their sites without running their own backend. The Disqus Public API lets developers read and write comments, threads, forums, users, and category data and integrate Disqus communities into custom applications. Authentication uses OAuth 2.0 plus an API key and secret, with all REST endpoints served from disqus.com/api/3.0/.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/disqus.png
@@ -186,14 +294,14 @@ modified: '2026-05-11'
 name: Disqus
 nav: Providers
 network: true
-overview: 'Disqus publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Forums API, Posts API, and 2 more. Tagged areas include Comments, Community, Discussions, Publishing, and Audience Engagement.
+overview: 'Disqus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Categories API, Forums API, Posts API, and 2 more. Tagged areas include Comments, Community, Discussions, Publishing, and Audience Engagement.
 
 
   The Disqus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Disqus'' developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 14 more developer resources.'
-random_paper: 17
+  Disqus'' developer surface includes authentication, documentation, pricing, signup flow, support, engineering blog, and 19 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -214,9 +322,26 @@ scopes:
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 35.5
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.94
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 21
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -224,13 +349,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 13.6
-    contract_quality: 41.0
+    contract_quality: 46.7
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 35.5
+    operational_transparency: 4.8
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     contracts:
@@ -243,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

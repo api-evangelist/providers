@@ -14,22 +14,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 4.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: GraphQL API for Papaya's fleet intelligence platform.
@@ -80,6 +84,26 @@ common:
   title: ''
   type: Website
   url: https://papayadash.com
+- group: commercial
+  href: https://artifacts.apis.io/papayadash-com/terms/papayadash-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/papayadash-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/papayadash-com/privacy/papayadash-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/papayadash-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/papayadash-com/eligibility/papayadash-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/papayadash-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/papayadash-com/data-license/papayadash-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/papayadash-com-data-license.yml
 created: '2026-10-28'
 description: Papayadash provides AI‑powered fleet intelligence software that helps fleet operators streamline data collection, reduce total cost of ownership, maximize vehicle uptime, and accelerate the transition to sustainable, electric fleets. The platform offers real‑time analytics, predictive maintenance, and a unified data layer for fleet management across diverse vehicle types.
 image: https://framerusercontent.com/images/vn4AlVs0TX2Hnag2cP2swOh2gg.png
@@ -90,32 +114,43 @@ nav: Providers
 network: true
 overview: Papaya is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Fleet Management, Logistics, and Software-as-a-Service.
 plans:
-- name: Papayadash Com Plans Pricing
+- name: Papaya Plans Pricing
   plan_count: 0
   slug: papayadash-com-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Papayadash Com Rate Limits
+  name: Papaya Rate Limits
   slug: papayadash-com-rate-limits
 scopes:
-- name: Papayadash Com Scopes
+- name: Papaya Scopes
   scope_count: 0
   slug: papayadash-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 9.9
+  band: emerging
+  composite: 13.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 13.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.48
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
@@ -127,7 +162,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 12.5
+  previous_composite: 13.5
   provenance:
     conformance: unknown
     mcp: derived
@@ -136,9 +171,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,11 +182,11 @@ score:
 screenshot: https://apis.io/screenshots/papayadash-com/papayadash-com-2026-11-03T140921.png
 security:
 - kind: authentication
-  name: Papayadash Com Authentication
+  name: Papaya Authentication
   slug: papayadash-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Papayadash Com Domain Security
+  name: Papaya Domain Security
   slug: papayadash-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: papayadash-com

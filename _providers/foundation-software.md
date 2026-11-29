@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -95,6 +99,31 @@ common:
   title: ''
   type: Website
   url: https://www.foundationsoft.com/
+- group: commercial
+  href: https://artifacts.apis.io/foundation-software/terms/foundation-software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/foundation-software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/foundation-software/privacy/foundation-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/foundation-software-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/foundation-software/eligibility/foundation-software-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/foundation-software-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/foundation-software/ai-preferences/foundation-software-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/foundation-software-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/foundation-software/data-license/foundation-software-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/foundation-software-data-license.yml
 coverage:
   checked: '2026-10-28'
   detail: No machine‑readable API specification (OpenAPI/GraphQL/etc.) was found on any discovered host; only HTML placeholder pages were returned.
@@ -114,42 +143,53 @@ network: true
 overview: 'Foundation is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Construction, Accounting, Software, Contractors, and ERP.
 
 
-  Foundation''s developer surface includes support, pricing, documentation, and 9 more developer resources.'
+  Foundation''s developer surface includes support, pricing, documentation, and 14 more developer resources.'
 plans:
-- name: Foundation Software Plans Pricing
+- name: Foundation Plans Pricing
   plan_count: 0
   slug: foundation-software-plans-pricing
-random_paper: 7
+random_paper: 23
 scopes:
-- name: Foundation Software Scopes
+- name: Foundation Scopes
   scope_count: 0
   slug: foundation-software-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 13.0
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.14
+      facet: regulatory
+      mean: 15.1
+      score: 29.4
+      weight: 0.15
+    base: 17.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.86
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 7.1
+    developer_ergonomics: 14.3
     discoverability: 55.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 18.2
+  previous_composite: 19.9
   provenance:
     conformance: unknown
     mcp: unknown
@@ -158,10 +198,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -169,15 +209,15 @@ score:
 screenshot: https://apis.io/screenshots/foundation-software/foundation-software-2026-11-03T132309.png
 security:
 - kind: authentication
-  name: Foundation Software Authentication
+  name: Foundation Authentication
   slug: foundation-software-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Foundation Software Domain Security
+  name: Foundation Domain Security
   slug: foundation-software-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Foundation Software Vulnerability Disclosure
+  name: Foundation Vulnerability Disclosure
   slug: foundation-software-vulnerability-disclosure
   summary_line: no policy recorded
 slug: foundation-software

@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 32.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Respond Agentic Access
+  name: Respond.io Agentic Access
   operation_count: 20
   slug: respond-agentic-access
   summary_line: 20 operations · 15 acting
@@ -166,10 +170,10 @@ created: '2026-06-20'
 description: Respond.io is an AI-powered customer-conversation management platform that unifies omnichannel messaging - WhatsApp, Messenger, Instagram, Telegram, SMS, email, and website chat - into a single inbox. Its REST Developer API lets businesses manage contacts, send and read messages across channels, manage conversations, post comments, apply tags and custom fields, and subscribe to webhooks.
 finops:
 - has_sources: true
-  method: generated
-  name: Respond Finops
-  primary_unit: ''
-  service_category: Customer Engagement and Messaging
+  method: derived
+  name: Respond.io Finops
+  primary_unit: subscription
+  service_category: ''
   slug: respond-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/respond.png
@@ -178,7 +182,7 @@ modified: '2026-06-20'
 name: Respond.io
 nav: Providers
 network: true
-overview: 'Respond.io publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Contacts API, Conversations API, and 3 more. Tagged areas include Messaging, Omnichannel, Customer Conversations, WhatsApp, and Artificial Intelligence.
+overview: 'Respond.io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Comments API, Contacts API, Conversations API, and 3 more. Tagged areas include Messaging, Omnichannel, Customer Conversations, WhatsApp, and Artificial Intelligence.
 
 
   The Respond.io catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -186,13 +190,13 @@ overview: 'Respond.io publishes 6 API contracts indexed on the [APIs.io](https:/
 
   Respond.io''s developer surface includes pricing, authentication, documentation, engineering blog, and 9 more developer resources.'
 plans:
-- name: Respond Plans Pricing
+- name: Respond.io Plans Pricing
   plan_count: 4
   slug: respond-plans-pricing
-random_paper: 19
+random_paper: 9
 rate_limits:
 - limit_count: 3
-  name: Respond Rate Limits
+  name: Respond.io Rate Limits
   slug: respond-rate-limits
 rules:
 - authorship: generated
@@ -209,23 +213,40 @@ rules:
   slug: respond-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 40.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.38
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 56.5
+    artifact_dirs: 21
+    catalog_earned: 59.5
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 1.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 13.6
-    contract_quality: 54.1
+    contract_quality: 59.9
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 40.8
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     contracts:
@@ -238,9 +259,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -248,15 +269,15 @@ score:
 screenshot: https://apis.io/screenshots/respond/respond-2026-06-20T192954.png
 security:
 - kind: authentication
-  name: Respond Authentication
+  name: Respond.io Authentication
   slug: respond-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Respond Domain Security
+  name: Respond.io Domain Security
   slug: respond-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Respond Trust Center
+  name: Respond.io Trust Center
   slug: respond-trust-center
   summary_line: ISO 27001, GDPR
 slug: respond

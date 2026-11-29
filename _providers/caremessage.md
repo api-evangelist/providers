@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/caremessage-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/caremessage/terms/caremessage-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/caremessage-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/caremessage/privacy/caremessage-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/caremessage-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/caremessage/eligibility/caremessage-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/caremessage-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/caremessage/ai-preferences/caremessage-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/caremessage-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/caremessage/data-license/caremessage-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/caremessage-data-license.yml
 created: '2026-07-17'
 description: CareMessage is a healthcare technology non-profit that operates one of the largest patient engagement platforms serving low-income and underserved populations across the United States. Since 2013 the platform has reached more than 20 million patients and is used by roughly 1 in 7 federally qualified health centers plus 200+ free clinics. Its products include 1:1 direct messaging, appointment lifecycle messaging, population outreach, health coaching, closed-loop referrals, Social Determinants of Health (SDOH) workflows, and Wellness Copilot, an AI-backed diabetes-management automation. CareMessage does not currently publish a public developer API, SDK, or API reference; access to the platform is through its web application and a login-gated help center. This profile was surfaced as a Y Combinator portfolio company and enriched from CareMessage's public web surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/caremessage.png
@@ -94,13 +123,24 @@ network: true
 overview: 'Caremessage is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Patient Engagement, Messaging, and Communications.
 
 
-  Caremessage''s developer surface includes support, engineering blog, and 8 more developer resources.'
-random_paper: 0
+  Caremessage''s developer surface includes support, engineering blog, and 13 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 12.3
+  composite: 14.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 15.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.61
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,21 +148,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.3
+  previous_composite: 14.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

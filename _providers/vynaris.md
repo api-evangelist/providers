@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.5
-  scored_at: '2026-11-06'
+  score: 11.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API in OpenAI Chat Completions wire format. Primary endpoint POST /v1/chat/completions with SSE streaming and tool/function-calling passthrough. Supporting endpoints for ping, usage, ledger, and '
@@ -137,6 +141,26 @@ common:
   title: ''
   type: Support
   url: mailto:hello@vynaris.com
+- group: commercial
+  href: https://artifacts.apis.io/vynaris/terms/vynaris-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vynaris-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vynaris/privacy/vynaris-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vynaris-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vynaris/eligibility/vynaris-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vynaris-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vynaris/ai-preferences/vynaris-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vynaris-ai-preferences.yml
 created: '2026-08-26'
 description: OpenAI-compatible LLM inference gateway with evidence-based model routing and a per-request cost receipt attached to every response. Offers routed inference at provider list price plus a small markup, Vynaris-hosted reduced-refusal models, and enterprise self-hosted deployments. Early beta.
 image: https://vynaris.com/icon.png
@@ -148,21 +172,32 @@ network: true
 overview: 'Vynaris is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, LLM Gateway, LLM Router / Aggregator, Inference / Model Serving, and AI Cost Management / FinOps.
 
 
-  Vynaris'' developer surface includes authentication, getting-started guide, pricing, signup flow, engineering blog, support, and 13 more developer resources.'
+  Vynaris'' developer surface includes authentication, getting-started guide, pricing, signup flow, engineering blog, support, and 17 more developer resources.'
 plans:
 - name: Vynaris Plans Pricing
   plan_count: 5
   slug: vynaris-plans-pricing
-random_paper: 12
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Vynaris Rate Limits
   slug: vynaris-rate-limits
 score:
   band: thin
-  composite: 35.4
+  composite: 34.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 33.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
@@ -170,13 +205,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 35.4
+  previous_composite: 34.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -186,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

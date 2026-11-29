@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nist Agentic Access
-  operation_count: 2
+  name: National Institute of Standards and Technology (NIST) Agentic Access
+  operation_count: 3
   slug: nist-agentic-access
-  summary_line: 2 operations
+  summary_line: 3 operations
 api_count: 2
 apis:
 - description: Access to chemical and physical property data for thousands of chemical species.
@@ -67,11 +71,13 @@ apis:
   slug: nist-cves-api
 - baseURL: https://webbook.nist.gov/cgi
   baseurl_source: declared
+  conformant_ops: 0
   description: Common Platform Enumeration
   name: National Institute of Standards and Technology (NIST) CPE API
   slug: nist-cpe-api
 - baseURL: https://webbook.nist.gov/cgi
   baseurl_source: declared
+  conformant_ops: 1
   description: The CVE History API from National Institute of Standards and Technology (NIST) — 1 operation(s) for cve history.
   name: National Institute of Standards and Technology (NIST) CVE History API
   slug: nist-cve-history-api
@@ -147,7 +153,7 @@ description: APIs provided by the National Institute of Standards and Technology
 finops:
 - has_sources: true
   method: generated
-  name: Nist Finops
+  name: National Institute of Standards and Technology (NIST) Finops
   primary_unit: ''
   service_category: Government Open Data
   slug: nist-finops
@@ -158,7 +164,7 @@ modified: '2026-09-16'
 name: National Institute of Standards and Technology (NIST)
 nav: Providers
 network: true
-overview: 'National Institute of Standards and Technology (NIST) publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cves API, CPE API, CVE History API, and 3 more. Tagged areas include Cybersecurity, Government, Measurements, Research, and Scientific Data.
+overview: 'National Institute of Standards and Technology (NIST) publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Cves API, CPE API, CVE History API, and 3 more. Tagged areas include Cybersecurity, Government, Measurements, Research, and Scientific Data.
 
 
   The National Institute of Standards and Technology (NIST) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -166,13 +172,13 @@ overview: 'National Institute of Standards and Technology (NIST) publishes 6 API
 
   National Institute of Standards and Technology (NIST)''s developer surface includes authentication, engineering blog, developer portal, documentation, and 8 more developer resources.'
 plans:
-- name: Nist Plans Pricing
+- name: National Institute of Standards and Technology (NIST) Plans Pricing
   plan_count: 2
   slug: nist-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Nist Rate Limits
+  name: National Institute of Standards and Technology (NIST) Rate Limits
   slug: nist-rate-limits
 rules:
 - authorship: generated
@@ -189,23 +195,34 @@ rules:
   slug: nist-rules
 score:
   band: thin
-  composite: 28.8
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 13.3
+      score: 5.9
+      weight: 0.15
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.02
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 50.2
+    contract_quality: 58.9
     developer_ergonomics: 33.3
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 29.1
+    operational_transparency: 11.9
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -218,9 +235,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -229,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/nist/nist-2026-06-20T190331.png
 security:
 - kind: authentication
-  name: Nist Authentication
+  name: National Institute of Standards and Technology (NIST) Authentication
   slug: nist-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Nist Domain Security
+  name: National Institute of Standards and Technology (NIST) Domain Security
   slug: nist-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: nist

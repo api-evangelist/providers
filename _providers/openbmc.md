@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 3
-  name: Openbmc Agentic Access
+  name: OpenBMC Agentic Access
   operation_count: 13
   slug: openbmc-agentic-access
   summary_line: 13 operations · 6 acting · 3 human-in-the-loop
@@ -166,7 +170,7 @@ description: OpenBMC is a Linux Foundation project producing an open source impl
 finops:
 - has_sources: false
   method: generated
-  name: Openbmc Finops
+  name: OpenBMC Finops
   primary_unit: request
   service_category: API
   slug: openbmc-finops
@@ -177,7 +181,7 @@ modified: '2026-09-16'
 name: OpenBMC
 nav: Providers
 network: true
-overview: 'OpenBMC publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccountService API, Chassis API, Managers API, and 6 more. Tagged areas include Firmware, Hardware, Linux Foundation, and Servers.
+overview: 'OpenBMC publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AccountService API, Chassis API, Managers API, and 6 more. Tagged areas include Firmware, Hardware, Linux Foundation, and Servers.
 
 
   The OpenBMC catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -185,13 +189,13 @@ overview: 'OpenBMC publishes 9 API contracts indexed on the [APIs.io](https://ap
 
   OpenBMC''s developer surface includes authentication, documentation, and 6 more developer resources.'
 plans:
-- name: Openbmc Plans Pricing
+- name: OpenBMC Plans Pricing
   plan_count: 3
   slug: openbmc-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Openbmc Rate Limits
+  name: OpenBMC Rate Limits
   slug: openbmc-rate-limits
 rules:
 - authorship: generated
@@ -208,7 +212,24 @@ rules:
   slug: openbmc-rules
 score:
   band: emerging
-  composite: 22.8
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 25.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.85
   coverage:
     artifact_dirs: 13
     catalog_earned: 37.5
@@ -218,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 43.6
+    contract_quality: 49.5
     developer_ergonomics: 21.4
     discoverability: 48.2
-    operational_transparency: 13.2
-  previous_composite: 22.8
+    operational_transparency: 11.9
+  previous_composite: 23.8
   provenance:
     agentic_access: derived
     contracts:
@@ -238,8 +259,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -247,7 +268,7 @@ score:
 screenshot: https://apis.io/screenshots/openbmc/openbmc-2026-06-20T190919.png
 security:
 - kind: authentication
-  name: Openbmc Authentication
+  name: OpenBMC Authentication
   slug: openbmc-authentication
   summary_line: apiKey · 1 scheme
 slug: openbmc

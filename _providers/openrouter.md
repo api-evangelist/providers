@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.9
-  scored_at: '2026-11-06'
+  score: 46.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Openrouter Agentic Access
+  name: OpenRouter Agentic Access
   operation_count: 12
   slug: openrouter-agentic-access
   summary_line: 12 operations · 5 acting
@@ -56,36 +60,88 @@ apis:
   baseurl_source: declared
   description: Legacy completions endpoint.
   name: OpenRouter Completions API
+  phrasing_intents:
+  - id: createCompletion
+    intent: Generate a text completion from a prompt
+    question: How do I get a model to finish a piece of text I give it?
+  phrasing_ops: 1
   slug: openrouter-completions-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
   description: Account credit balance and usage.
   name: OpenRouter Credits API
+  phrasing_intents:
+  - id: getCredits
+    intent: Check my account credit balance
+    question: How many OpenRouter credits do I have left?
+  phrasing_ops: 1
   slug: openrouter-credits-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
   description: Query stats and usage for completed generations.
   name: OpenRouter Generation API
+  phrasing_intents:
+  - id: getGeneration
+    intent: Get token and cost stats for a generation
+    question: How many tokens did a completed generation use and how much did it cost?
+  phrasing_ops: 1
   slug: openrouter-generation-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
   description: Provisioning and management of API keys.
   name: OpenRouter Keys API
+  phrasing_intents:
+  - id: listKeys
+    intent: List my provisioned API keys
+    question: Which API keys have I provisioned under my own key?
+  - id: createKey
+    intent: Create an API key with a credit limit
+    question: How do I create a new API key for my provisioned account?
+  - id: getKey
+    intent: Get an API key
+    question: What are the details of one provisioned API key?
+  - id: deleteKey
+    intent: Delete an API key
+    question: How do I revoke an API key I provisioned?
+  - id: updateKey
+    intent: Update an API key
+    question: Can I rename or edit a provisioned API key?
+  phrasing_ops: 5
   slug: openrouter-keys-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Discover available models and their endpoints.
   name: OpenRouter Models API
+  phrasing_intents:
+  - id: listModels
+    intent: List models available through OpenRouter
+    question: Which AI models can I call through OpenRouter?
+  - id: listModelEndpoints
+    intent: List endpoints serving a model
+    question: Which provider endpoints serve a particular model, and what do they cost?
+  phrasing_ops: 2
   slug: openrouter-models-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: List supported providers.
   name: OpenRouter Providers API
+  phrasing_intents:
+  - id: listProviders
+    intent: List supported model providers
+    question: Which AI model providers does OpenRouter support?
+  phrasing_ops: 1
   slug: openrouter-providers-api
 - baseURL: https://openrouter.ai/api/v1
   baseurl_source: declared
   description: Chat completion endpoints (OpenAI-compatible).
   name: OpenRouter Chat Completions API
+  phrasing_intents:
+  - id: createChatCompletion
+    intent: Generate a chat completion
+    question: How do I get a model to reply to a chat conversation?
+  phrasing_ops: 1
   slug: openrouter-chat-completions-api
 artifact_total: 55
 collections:
@@ -330,6 +386,31 @@ common:
   title: ''
   type: LlmsText
   url: https://openrouter.ai/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/openrouter/terms/openrouter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openrouter-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openrouter/privacy/openrouter-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openrouter-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openrouter/eligibility/openrouter-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openrouter-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openrouter/ai-preferences/openrouter-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openrouter-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openrouter/data-license/openrouter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openrouter-data-license.yml
 created: '2025-08-19T00:00:00.000Z'
 description: OpenRouter is an API platform that provides unified access to multiple AI language models through a single interface. OpenRouter acts as a "router" or gateway that lets developers and applications access dozens of different AI models from various providers through one standardized API, rather than having to integrate with each provider separately.
 features:
@@ -352,7 +433,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Openrouter Finops
+  name: OpenRouter Finops
   primary_unit: m input tokens
   service_category: ''
   slug: openrouter-finops
@@ -378,7 +459,7 @@ json_schemas:
   property_count: 1
   slug: openrouter-modellist
 json_structures:
-- name: Openrouter Structure
+- name: OpenRouter Structure
   property_count: 0
   slug: openrouter-structure
 jsonld:
@@ -395,21 +476,21 @@ modified: '2026-05-19'
 name: OpenRouter
 nav: Providers
 network: true
-overview: 'OpenRouter publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Completions API, Credits API, Generation API, and 4 more. Tagged areas include Artificial Intelligence, Gateways, LLM, and Router.
+overview: 'OpenRouter publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Completions API, Credits API, Generation API, and 4 more. Tagged areas include Artificial Intelligence, Gateways, LLM, and Router.
 
 
   The OpenRouter catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  OpenRouter''s developer surface includes authentication, getting-started guide, FAQ, pricing, developer portal, documentation, support, and 40 more developer resources.'
+  OpenRouter''s developer surface includes authentication, getting-started guide, FAQ, pricing, developer portal, documentation, support, and 45 more developer resources.'
 plans:
-- name: Openrouter Plans Pricing
+- name: OpenRouter Plans Pricing
   plan_count: 15
   slug: openrouter-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 3
-  name: Openrouter Rate Limits
+  name: OpenRouter Rate Limits
   slug: openrouter-rate-limits
 rules:
 - authorship: generated
@@ -425,23 +506,40 @@ rules:
   slug: openrouter-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 55.4
+  composite: 56.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.68
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 66.7
     catalog_earned_first_party: 12.0
     catalog_gap: 48.4
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.9
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 78.7
     contract_governance: 9.8
-    contract_quality: 61.0
+    contract_quality: 68.4
     developer_ergonomics: 58.3
     discoverability: 66.7
-    operational_transparency: 28.9
-  previous_composite: 53.5
+    operational_transparency: 31.0
+  previous_composite: 56.7
   provenance:
     agentic_access: derived
     contracts:
@@ -455,9 +553,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -465,15 +563,15 @@ score:
 screenshot: https://apis.io/screenshots/openrouter/openrouter-2026-06-20T191028.png
 security:
 - kind: authentication
-  name: Openrouter Authentication
+  name: OpenRouter Authentication
   slug: openrouter-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Openrouter Domain Security
+  name: OpenRouter Domain Security
   slug: openrouter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Openrouter Trust Center
+  name: OpenRouter Trust Center
   slug: openrouter-trust-center
   summary_line: SOC 2
 slug: openrouter

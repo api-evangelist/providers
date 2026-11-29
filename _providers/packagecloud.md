@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for automating common tasks for debian, rpm, rubygems, python, npm, maven, and helm packages. Supports repository management, package upload and deletion, access token management, GPG key man
@@ -102,7 +106,7 @@ description: packagecloud is a hosted private package repository service with a 
 finops:
 - has_sources: false
   method: generated
-  name: Packagecloud Finops
+  name: packagecloud Finops
   primary_unit: ''
   service_category: ''
   slug: packagecloud-finops
@@ -114,7 +118,7 @@ jsonld:
   property_count: 16
   slug: packagecloud-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: packagecloud
 nav: Providers
 network: true
@@ -126,17 +130,28 @@ overview: 'packagecloud is listed with 1 API on the [APIs.io](https://apis.io/) 
 
   packagecloud''s developer surface includes documentation, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Packagecloud Plans Pricing
+- name: packagecloud Plans Pricing
   plan_count: 4
   slug: packagecloud-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Packagecloud Rate Limits
+  name: packagecloud Rate Limits
   slug: packagecloud-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 19.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.22
   coverage:
     artifact_dirs: 10
     catalog_earned: 54.0
@@ -146,21 +161,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 0.0
-    contract_quality: 14.7
+    contract_quality: 17.5
     developer_ergonomics: 11.9
     discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 19.5
+    operational_transparency: 26.2
+  previous_composite: 18.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -169,7 +185,7 @@ score:
 screenshot: https://apis.io/screenshots/packagecloud/packagecloud-2026-06-20T191309.png
 security:
 - kind: domain-security
-  name: Packagecloud Domain Security
+  name: packagecloud Domain Security
   slug: packagecloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: packagecloud

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 58.3
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Simple Ai Agentic Access
+  name: Simple AI Agentic Access
   operation_count: 58
   slug: simple-ai-agentic-access
   summary_line: 58 operations · 31 acting
@@ -112,7 +116,7 @@ apis:
   description: The Webhooks API from Simple AI — 2 operation(s) for webhooks.
   name: Simple AI Webhooks API
   slug: simple-ai-webhooks-api
-artifact_total: 27
+artifact_total: 49
 common:
 - group: agent
   href: https://artifacts.apis.io/simple-ai/agentic-access/simple-ai-agentic-access.yml
@@ -256,28 +260,119 @@ common:
   title: ''
   type: Blog
   url: https://www.usesimple.ai/blog/
+- group: commercial
+  href: https://artifacts.apis.io/simple-ai/terms/simple-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/simple-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/simple-ai/privacy/simple-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/simple-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/simple-ai/eligibility/simple-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/simple-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/simple-ai/ai-preferences/simple-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/simple-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/simple-ai/data-license/simple-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/simple-ai-data-license.yml
 created: '2026-10-29'
 description: Simple AI provides enterprise-ready voice AI solutions that enable phone agents powered by conversational artificial intelligence. Their platform lets businesses deploy scalable, human-like call handling in days, supporting thousands of simultaneous calls. The service focuses on contact center automation, improving customer experience and operational efficiency across industries.
 image: https://framerusercontent.com/images/vha96mFqF3cVzkIRDEA8s4HOv0.png
 json_schemas:
+- name: AgentResponse
+  property_count: 12
+  slug: simple-ai-agent-response
+- name: AvailableNumberResponse
+  property_count: 5
+  slug: simple-ai-available-number-response
 - name: CallDetailsResponse
   property_count: 33
   slug: simple-ai-call-details-response
+- name: Call Note Request
+  property_count: 2
+  slug: simple-ai-call-note-request
+- name: Call Note Response
+  property_count: 6
+  slug: simple-ai-call-note-response
 - name: Call Request
   property_count: 13
   slug: simple-ai-call-request
+- name: Call Tag Request
+  property_count: 4
+  slug: simple-ai-call-tag-request
+- name: Call Tag Response
+  property_count: 8
+  slug: simple-ai-call-tag-response
+- name: Create External Call Request
+  property_count: 2
+  slug: simple-ai-create-external-call-request
+- name: Custom Data Facets Response
+  property_count: 4
+  slug: simple-ai-custom-data-facets-response
+- name: Custom Data Query Request
+  property_count: 5
+  slug: simple-ai-custom-data-query-request
+- name: Custom Data Record List Response
+  property_count: 4
+  slug: simple-ai-custom-data-record-list-response
+- name: Custom Data Table Create
+  property_count: 4
+  slug: simple-ai-custom-data-table-create
+- name: Custom Data Table
+  property_count: 8
+  slug: simple-ai-custom-data-table
+- name: Custom Data Table Update
+  property_count: 3
+  slug: simple-ai-custom-data-table-update
+- name: External Call Create Response
+  property_count: 2
+  slug: simple-ai-external-call-create-response
+- name: External Call Details
+  property_count: 15
+  slug: simple-ai-external-call-details
+- name: External Call List Response
+  property_count: 5
+  slug: simple-ai-external-call-list-response
+- name: External Call Upload Request
+  property_count: 3
+  slug: simple-ai-external-call-upload-request
+- name: External Call Upload Response
+  property_count: 3
+  slug: simple-ai-external-call-upload-response
 - name: InteractionDetailsResponse
   property_count: 25
   slug: simple-ai-interaction-details-response
 - name: Enroll in Journey Request
   property_count: 8
   slug: simple-ai-journey-enroll-request
+- name: PhoneNumberResponse
+  property_count: 8
+  slug: simple-ai-phone-number-response
 - name: Upsert Synced Contact Request
   property_count: 11
   slug: simple-ai-upsert-synced-contact-request
 - name: Utterance Feedback Response
   property_count: 18
   slug: simple-ai-utterance-feedback-response
+- name: Voice Response
+  property_count: 8
+  slug: simple-ai-voice-response
+- name: Webhook Request
+  property_count: 5
+  slug: simple-ai-webhook-request
+- name: Webhook Response
+  property_count: 6
+  slug: simple-ai-webhook-response
 jsonld:
 - class_count: 84
   name: Simple Ai Context
@@ -292,14 +387,14 @@ modified: '2026-10-29'
 name: Simple AI
 nav: Providers
 network: true
-overview: 'Simple AI publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Call Notes API, Call Tags API, and 10 more. Tagged areas include Artificial Intelligence, Voice, Telephony, Software-as-a-Service, and Automation.
+overview: 'Simple AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Agents API, Call Notes API, Call Tags API, and 10 more. Tagged areas include Artificial Intelligence, Voice, Telephony, Software-as-a-Service, and Automation.
 
 
   The Simple AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Simple AI''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, and 25 more developer resources.'
-random_paper: 9
+  Simple AI''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, and 30 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -314,35 +409,52 @@ rules:
     warn: 13
   slug: simple-ai-rules
 scopes:
-- name: Simple Ai Scopes
+- name: Simple AI Scopes
   scope_count: 0
   slug: simple-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 49.1
+  band: strong
+  composite: 60.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 8.18
+      facet: upsert
+      mean: 7.06
+      score: 88.9
+      weight: 0.1
+    base: 50.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.77
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 64.7
-    developer_ergonomics: 45.7
-    discoverability: 75.0
-    operational_transparency: 10.5
+    contract_quality: 72.5
+    developer_ergonomics: 66.0
+    discoverability: 85.0
+    operational_transparency: 9.5
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 55.8
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -358,21 +470,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 88.9
 screenshot: https://apis.io/screenshots/simple-ai/simple-ai-2026-11-03T143257.png
 security:
 - kind: authentication
-  name: Simple Ai Authentication
+  name: Simple AI Authentication
   slug: simple-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Simple Ai Domain Security
+  name: Simple AI Domain Security
   slug: simple-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

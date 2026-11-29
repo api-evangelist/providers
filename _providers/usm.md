@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: USM's own SAML 2.0 Shibboleth identity provider, entityID https://shibsso.usm.my/idp/shibboleth, scope usm.my. Registered in the SIFULAN Malaysian Access Federation on 2021-10-30 under registration au
@@ -193,12 +197,12 @@ description: 'Universiti Sains Malaysia (USM) is a public research university fo
   is an unmodified commercial HTML template with lorem ipsum body copy and no catalog behind its login — it is scaffolding, not a gated API programme, and this profile no longer counts it as a surface.'
 examples:
 - key_count: 27
-  name: Usm Repository Eprint Record
+  name: Universiti Sains Malaysia Repository Eprint Record
   slug: usm-repository-eprint-record
 finops:
 - has_sources: true
   method: generated
-  name: Usm Finops
+  name: Universiti Sains Malaysia Finops
   primary_unit: ''
   service_category: Education
   slug: usm-finops
@@ -218,7 +222,7 @@ modified: '2026-10-06'
 name: Universiti Sains Malaysia
 nav: Providers
 network: true
-overview: 'Universiti Sains Malaysia publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Export API, OAI PMH API, Repository API, and 4 more. Tagged areas include University, Higher Education, Education, Public Research University, and Malaysia.
+overview: 'Universiti Sains Malaysia publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Export API, OAI PMH API, Repository API, and 4 more. Tagged areas include University, Higher Education, Education, Public Research University, and Malaysia.
 
 
   The Universiti Sains Malaysia catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -226,13 +230,13 @@ overview: 'Universiti Sains Malaysia publishes 7 API contracts indexed on the [A
 
   Universiti Sains Malaysia''s developer surface includes engineering blog, support, code examples, authentication, and 22 more developer resources.'
 plans:
-- name: Usm Plans Pricing
+- name: Universiti Sains Malaysia Plans Pricing
   plan_count: 2
   slug: usm-plans-pricing
-random_paper: 5
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Usm Rate Limits
+  name: Universiti Sains Malaysia Rate Limits
   slug: usm-rate-limits
 rules:
 - authorship: derived
@@ -247,8 +251,19 @@ rules:
     warn: 3
   slug: usm-rules
 score:
-  band: thin
-  composite: 26.5
+  band: emerging
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 26.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.56
   coverage:
     artifact_dirs: 19
     catalog_earned: 58.2
@@ -258,12 +273,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 11.4
-    contract_quality: 27.2
+    contract_quality: 30.0
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +286,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 26.5
+  previous_composite: 25.6
   provenance:
     conformance: first-party
     contracts:
@@ -284,9 +299,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -295,11 +310,11 @@ score:
 screenshot: https://apis.io/screenshots/usm/usm-2026-06-20T200723.png
 security:
 - kind: authentication
-  name: Usm Authentication
+  name: Universiti Sains Malaysia Authentication
   slug: usm-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Usm Domain Security
+  name: Universiti Sains Malaysia Domain Security
   slug: usm-domain-security
   summary_line: TLSv1.3
 slug: usm

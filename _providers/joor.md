@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: JOOR's production identity service, a Keycloak realm exposing standard OpenID Connect / OAuth 2.0 endpoints (authorize, token, userinfo, introspection, JWKS) used to authenticate access to the JOOR pl
@@ -105,7 +109,7 @@ overview: 'Joor is listed with 1 API on the [APIs.io](https://apis.io/) network.
 
 
   Joor''s developer surface includes authentication and 9 more developer resources.'
-random_paper: 10
+random_paper: 0
 scopes:
 - name: Joor Scopes
   scope_count: 9
@@ -113,7 +117,18 @@ scopes:
   summary_line: 9 scopes · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 15.0
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    base: 14.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.25
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -128,7 +143,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 11.9
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -136,7 +151,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 15.0
+  previous_composite: 14.2
   provenance:
     conformance: first-party
   regulatory:
@@ -144,9 +159,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

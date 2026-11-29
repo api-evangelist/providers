@@ -1,14 +1,13 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Enterprise · Sales-led · Gated documentation
   onboarding: unknown
-  pricing: unknown
+  pricing: enterprise
   public: false
   source:
-  - authentication
-  - rate-limits
-  - security
+  - website
+  - documentation
   trial: false
   try_now: false
 agent_readiness:
@@ -21,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Rhapsody's flagship healthcare integration engine, connecting systems across FHIR, HL7 v2, REST, CDA, X12/EDI, SQL, DICOM, AMQP, and MCP from a single platform, with a REST administration/management A
@@ -154,6 +157,16 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/rhapsodyhealth
+- group: other
+  href: https://artifacts.apis.io/rhapsody/privacy/rhapsody-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rhapsody-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rhapsody/compliance/rhapsody-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/rhapsody-compliance.yml
 created: '2026-07-24'
 description: Rhapsody Health Solutions is a US-headquartered (Boston, Massachusetts) healthcare interoperability company trusted by more than 1,900 healthcare organizations across 31 countries, and recognized as Best in KLAS for integration engines for 17 consecutive years. Formed from the lineage of Orion Health's Rhapsody Integration Engine (2000), the 2019 merger with Corepoint Health, and acquisitions of Datica, NextGate EMPI, and CareCom, Rhapsody delivers a single interoperability platform spanning integration engines (Rhapsody and Corepoint), enterprise master patient index (EMPI / Rhapsody Identity), semantic terminology management, data governance (Guardian), and automated integrations (Envoy, Image Director). The platform supports FHIR, HL7 v2, REST, CDA, X12/EDI, SQL, DICOM, AMQP, and Model Context Protocol (MCP) from a single deployment, with embedded AI (Rhapsody Axon). Its home market is the United States, aligned to ONC/CMS interoperability mandates. Rhapsody added Guardian,
   a healthcare-purpose-built API gateway (OAuth 2.0, SMART on FHIR, Basic Auth), in October 2025. Rhapsody's product REST/administration and FHIR APIs are documented in a developer documentation portal (docs.rhapsody.health) that sits behind an AWS Cognito single-sign-on gate; there is no public self-serve API host or downloadable specification. The one machine-readable document Rhapsody does publish is an authoritative llms.txt at rhapsody.health/llms.txt.
@@ -166,12 +179,12 @@ network: true
 overview: 'Rhapsody is listed with 6 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Healthcare, United States, Interoperability, Integration Engine, and FHIR.
 
 
-  Rhapsody''s developer surface includes engineering blog, authentication, changelog, documentation, support, and 16 more developer resources.'
+  Rhapsody''s developer surface includes engineering blog, authentication, changelog, documentation, support, and 18 more developer resources.'
 plans:
 - name: Rhapsody Plans Pricing
   plan_count: 0
   slug: rhapsody-plans-pricing
-random_paper: 10
+random_paper: 16
 rate_limits:
 - limit_count: 0
   name: Rhapsody Rate Limits
@@ -179,8 +192,19 @@ rate_limits:
 score:
   band: thin
   composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.34
+      facet: regulatory
+      mean: 12.1
+      score: 34.4
+      weight: 0.15
+    base: 25.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.96
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -188,12 +212,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 69.6
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -217,8 +241,8 @@ score:
     regime: Health
     regime_id: health
     score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

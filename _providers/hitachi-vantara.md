@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -105,39 +109,50 @@ modified: '2026-10-28'
 name: Hitachi Content Platform
 nav: Providers
 network: true
-overview: 'Hitachi Content Platform is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Data Infrastructure, Storage, Hybrid Cloud, AI Services, and Enterprise Solutions.
+overview: 'Hitachi Content Platform is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Data Infrastructure, Storage, Hybrid Cloud, and AI Services.
 
 
   Hitachi Content Platform''s developer surface includes documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Hitachi Vantara Plans Pricing
+- name: Hitachi Content Platform Plans Pricing
   plan_count: 0
   slug: hitachi-vantara-plans-pricing
-random_paper: 12
+random_paper: 16
 scopes:
-- name: Hitachi Vantara Scopes
+- name: Hitachi Content Platform Scopes
   scope_count: 0
   slug: hitachi-vantara-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 9.3
+  band: emerging
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 9.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.19
   coverage:
     artifact_dirs: 22
-    catalog_earned: 27.0
+    catalog_earned: 22.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 88.0
+    catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.8
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
-    discoverability: 55.4
-    operational_transparency: 5.3
-  previous_composite: 11.1
+    developer_ergonomics: 11.9
+    discoverability: 57.1
+    operational_transparency: 9.5
+  previous_composite: 11.2
   provenance:
     conformance: unknown
     mcp: unknown
@@ -147,8 +162,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -157,15 +172,15 @@ score:
 screenshot: https://apis.io/screenshots/hitachi-vantara/hitachi-vantara-2026-11-03T133413.png
 security:
 - kind: authentication
-  name: Hitachi Vantara Authentication
+  name: Hitachi Content Platform Authentication
   slug: hitachi-vantara-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Hitachi Vantara Domain Security
+  name: Hitachi Content Platform Domain Security
   slug: hitachi-vantara-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hitachi Vantara Vulnerability Disclosure
+  name: Hitachi Content Platform Vulnerability Disclosure
   slug: hitachi-vantara-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: hitachi-vantara
@@ -174,6 +189,5 @@ tags:
 - Storage
 - Hybrid Cloud
 - AI Services
-- Enterprise Solutions
 website: https://www.hitachivantara.com/en-us/home
 ---

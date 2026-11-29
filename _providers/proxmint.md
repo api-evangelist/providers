@@ -1,0 +1,365 @@
+---
+access_model:
+  confidence: medium
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: unknown
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 55.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: Proxmint Agentic Access
+  operation_count: 7
+  slug: proxmint-agentic-access
+  summary_line: 7 operations · 2 acting
+api_count: 1
+apis:
+- baseURL: https://proxmint.com
+  baseurl_source: declared
+  description: The Customer API API from Proxmint — 5 operation(s) for customer api.
+  name: Proxmint Customer API
+  slug: proxmint-customer-api-api
+- baseURL: https://proxmint.com
+  baseurl_source: declared
+  description: The Free proxies API from Proxmint — 1 operation(s) for free proxies.
+  name: Proxmint Free proxies API
+  slug: proxmint-free-proxies-api
+- baseURL: https://proxmint.com
+  baseurl_source: declared
+  description: The Geolocation API from Proxmint — 1 operation(s) for geolocation.
+  name: Proxmint Geolocation API
+  slug: proxmint-geolocation-api
+artifact_total: 17
+common:
+- group: agent
+  href: https://artifacts.apis.io/proxmint/agentic-access/proxmint-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/proxmint-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/proxmint/rules/proxmint-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/proxmint-rules.yml
+- group: design
+  href: https://artifacts.apis.io/proxmint/json-ld/proxmint-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/proxmint-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/proxmint/vocabulary/proxmint-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/proxmint-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/proxmint/data-model/proxmint-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/proxmint-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/proxmint/errors/proxmint-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/proxmint-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/proxmint/plans/proxmint-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/proxmint-plans-pricing.yml
+- group: agent
+  href: https://artifacts.apis.io/proxmint/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: auth
+  href: https://artifacts.apis.io/proxmint/security/proxmint-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/proxmint-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/proxmint/authentication/proxmint-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/proxmint-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/proxmint/conformance/proxmint-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/proxmint-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/proxmint/llms/proxmint-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/proxmint-llms.txt
+- group: build
+  href: https://artifacts.apis.io/proxmint/mcp/proxmint-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/proxmint-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/proxmint/mcp/proxmint-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/proxmint-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/proxmint/well-known/proxmint-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/proxmint-security.txt
+- group: agent
+  href: https://artifacts.apis.io/proxmint/well-known/proxmint-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/proxmint-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/proxmint/hosts/proxmint-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/proxmint-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/proxmint/vendors/proxmint-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/proxmint-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/proxmint/packages/proxmint-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/proxmint-packages.yml
+- group: build
+  href: https://artifacts.apis.io/proxmint/packages/proxmint-packages.yml
+  title: ''
+  type: Packages
+  url: packages/proxmint-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://proxmint.com/support
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://proxmint.com/status
+- group: start
+  title: ''
+  type: Login
+  url: https://proxmint.com/login
+- group: auth
+  href: https://artifacts.apis.io/proxmint/security/proxmint-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/proxmint-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/proxmint/security/proxmint-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/proxmint-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://proxmint.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://proxmint.com/docs/api
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://proxmint.com/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://proxmint.com/pricing
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://proxmint.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://proxmint.com/privacy
+created: '2026-11-11'
+description: Proxmint provides residential, datacenter, and mobile HTTP proxies with a global network spanning over 90 million IPs in more than 195 countries. Their pay‑as‑you‑go pricing model eliminates subscriptions, offering unlimited traffic that never expires. The service is tailored for web scraping, automation, and geo‑targeted requests, delivering reliable, high‑performance proxy solutions for developers and businesses alike.
+image: https://proxmint.com/opengraph-image?bef0a749c7214fc4
+json_schemas:
+- name: Account
+  property_count: 2
+  slug: proxmint-account
+- name: Check
+  property_count: 7
+  slug: proxmint-check
+- name: GeoIp
+  property_count: 11
+  slug: proxmint-geo-ip
+- name: Pricing
+  property_count: 3
+  slug: proxmint-pricing
+- name: ProxiesRequest
+  property_count: 11
+  slug: proxmint-proxies-request
+- name: Proxies
+  property_count: 5
+  slug: proxmint-proxies
+jsonld:
+- class_count: 13
+  name: Proxmint Context
+  property_count: 55
+  slug: proxmint-context
+layout: provider
+mcp_servers:
+- description: Remote MCP server at proxmint.com.
+  name: Proxmint MCP Server
+  slug: proxmint-mcp-yml
+modified: '2026-11-11'
+name: Proxmint
+nav: Providers
+network: true
+overview: 'Proxmint publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Customer API, Free proxies API, and Geolocation API. Tagged areas include Company, Proxy, Web Scraping, Billing, and Geo-Targeting.
+
+
+  The Proxmint catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Proxmint''s developer surface includes authentication, support, documentation, getting-started guide, pricing, and 26 more developer resources.'
+plans:
+- name: Proxmint Plans Pricing
+  plan_count: 9
+  slug: proxmint-plans-pricing
+random_paper: 13
+rules:
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Proxmint API Rules
+  rule_count: 62
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 3
+  slug: proxmint-rules
+score:
+  band: strong
+  composite: 57.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.08
+  coverage:
+    artifact_dirs: 22
+    catalog_earned: 74.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 40.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 18.9
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 74.3
+    developer_ergonomics: 51.7
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.2
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 3
+    mcp: first-party
+    skills: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: rising
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Proxmint Authentication
+  slug: proxmint-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: Proxmint Domain Security
+  slug: proxmint-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Proxmint Vulnerability Disclosure
+  slug: proxmint-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: proxmint
+tags:
+- Company
+- Proxy
+- Web Scraping
+- Billing
+- Geo-Targeting
+website: https://proxmint.com/
+---

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.0
-  scored_at: '2026-11-06'
+  score: 29.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
-  human_in_the_loop: 1
+- acting_count: 34
+  human_in_the_loop: 0
   name: Valimail Agentic Access
-  operation_count: 57
+  operation_count: 67
   slug: valimail-agentic-access
-  summary_line: 57 operations · 29 acting · 1 human-in-the-loop
+  summary_line: 67 operations · 34 acting
 api_count: 3
 apis:
 - description: Retrieve email authentication metrics, sender reports, and unidentified sender reports for compliance dashboards and security insights. Documented for customers in the Valimail help center; credential
@@ -127,6 +131,7 @@ apis:
   slug: valimail-users-api
 - baseURL: https://api.valimail.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Webhooks API from Valimail — 1 operation(s) for webhooks.
   name: Valimail Webhooks API
   slug: valimail-webhooks-api
@@ -383,6 +388,26 @@ common:
   title: ''
   type: APITermsOfUse
   url: https://www.valimail.com/api-terms-of-use/
+- group: commercial
+  href: https://artifacts.apis.io/valimail/terms/valimail-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/valimail-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/valimail/privacy/valimail-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valimail-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/valimail/eligibility/valimail-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/valimail-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/valimail/ai-preferences/valimail-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/valimail-ai-preferences.yml
 created: '2026-07-17'
 description: Valimail is an email authentication platform that automates DMARC enforcement to stop phishing, spoofing, and brand impersonation. Its Monitor, Enforce, Amplify, and Align products give organizations visibility into every service sending on their domains and manage SPF, DKIM, DMARC, BIMI, MTA-STS, and TLS-RPT at scale. Valimail publishes REST APIs — a DMARC Configuration API, a partner Account Management API, and a Reporting Data API — secured with bearer tokens, plus SCIM 2.0 user provisioning and Ed25519-signed webhooks. The platform is FedRAMP LI-SaaS authorized and SOC 2 Type II certified.
 finops:
@@ -399,13 +424,13 @@ modified: '2026-08-14'
 name: Valimail
 nav: Providers
 network: true
-overview: 'Valimail publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Authentication API, DKIMs by Domain API, and 15 more. Tagged areas include Email Authentication, DMARC, Email Security, SPF, and DKIM.
+overview: 'Valimail publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Accounts API, Authentication API, DKIMs by Domain API, and 15 more. Tagged areas include Email Authentication, DMARC, Email Security, SPF, and DKIM.
 
 
   The Valimail catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Valimail''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 35 more developer resources.'
+  Valimail''s developer surface includes developer portal, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 39 more developer resources.'
 plans:
 - name: Valimail Plans Pricing
   plan_count: 5
@@ -413,7 +438,7 @@ plans:
 - name: Valimail Price Estimates
   plan_count: 0
   slug: valimail-price-estimates
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Valimail Rate Limits
@@ -432,24 +457,41 @@ rules:
     warn: 13
   slug: valimail-rules
 score:
-  band: exemplar
-  composite: 67.0
+  band: strong
+  composite: 65.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.67
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 18.2
-    contract_quality: 63.5
+    contract_quality: 63.6
     developer_ergonomics: 67.3
     discoverability: 78.6
-    operational_transparency: 52.6
-  previous_composite: 66.1
+    operational_transparency: 50.0
+  previous_composite: 65.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -470,8 +512,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

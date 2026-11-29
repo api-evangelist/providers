@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.8
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 26
   human_in_the_loop: 1
-  name: Att Agentic Access
+  name: AT&T Agentic Access
   operation_count: 53
   slug: att-agentic-access
-  summary_line: 53 operations · 25 acting · 1 human-in-the-loop
+  summary_line: 53 operations · 26 acting · 1 human-in-the-loop
 api_count: 3
 apis:
 - description: 'Wireline business APIs enabling partners to expedite quoting, service qualification, and ordering of AT&T wireline products. Includes Quick Quote, Product Catalog, Service Qualification, Price Offer, '
@@ -155,8 +159,8 @@ apis:
   description: The SIM Swap API from AT&T — 2 operation(s) for sim swap.
   name: AT&T SIM Swap API
   slug: att-sim-swap-api
-- baseURL: https://api.att.com/network/threat-detection/v1
-  baseurl_source: declared
+- baseURL: https://api.att.com/camara
+  baseurl_source: contract
   description: The Threat Detection API from AT&T — 1 operation(s) for threat detection.
   name: AT&T Threat Detection API
   slug: att-threat-detection-api
@@ -464,41 +468,61 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/att
+- group: commercial
+  href: https://artifacts.apis.io/att/terms/att-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/att-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/att/eligibility/att-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/att-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/att/ai-preferences/att-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/att-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/att/data-license/att-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/att-data-license.yml
 created: '2025-05-02'
 description: 'AT&T Inc. is a multinational telecommunications holding company providing wireless and wireline communications, broadband, and business networking to consumers and enterprises. Its developer surface spans four programs: the legacy AT&T Developer Program (SMS, MMS, in-app messaging, speech and OAuth), the MVNX APIs for mobile virtual network operators, the Alliance enterprise wireline APIs for service qualification and ordering, and the invite-only Network API Accelerator Program exposing GSMA CAMARA network APIs — SIM swap, device status, number verification, quality on demand, network insights and mobility threat detection.'
 examples:
 - key_count: 6
-  name: Att Checksimswap Example
+  name: AT&T Checksimswap Example
   slug: att-checksimswap-example
 - key_count: 6
-  name: Att Createqodsession Example
+  name: AT&T Createqodsession Example
   slug: att-createqodsession-example
 - key_count: 6
-  name: Att Getdeviceconnectivitystatus Example
+  name: AT&T Getdeviceconnectivitystatus Example
   slug: att-getdeviceconnectivitystatus-example
 - key_count: 6
-  name: Att Getdeviceroamingstatus Example
+  name: AT&T Getdeviceroamingstatus Example
   slug: att-getdeviceroamingstatus-example
 - key_count: 6
-  name: Att Getdevicethreats Example
+  name: AT&T Getdevicethreats Example
   slug: att-getdevicethreats-example
 - key_count: 6
-  name: Att Getnetworkmetrics Example
+  name: AT&T Getnetworkmetrics Example
   slug: att-getnetworkmetrics-example
 - key_count: 6
-  name: Att Getqodsession Example
+  name: AT&T Getqodsession Example
   slug: att-getqodsession-example
 - key_count: 6
-  name: Att Listqodsessions Example
+  name: AT&T Listqodsessions Example
   slug: att-listqodsessions-example
 - key_count: 6
-  name: Att Retrievesimswapdate Example
+  name: AT&T Retrievesimswapdate Example
   slug: att-retrievesimswapdate-example
 - key_count: 6
-  name: Att Subscribetothreatalerts Example
+  name: AT&T Subscribetothreatalerts Example
   slug: att-subscribetothreatalerts-example
 - key_count: 6
-  name: Att Verifyphonenumber Example
+  name: AT&T Verifyphonenumber Example
   slug: att-verifyphonenumber-example
 - key_count: 1
   name: Device Status Api Device Connectivity Request Example
@@ -695,7 +719,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Att Finops
+  name: AT&T Finops
   primary_unit: ''
   service_category: Telecommunications
   slug: att-finops
@@ -970,7 +994,7 @@ json_schemas:
   property_count: 4
   slug: sms-api-token-response
 json_structures:
-- name: Att Structure
+- name: AT&T Structure
   property_count: 0
   slug: att-structure
 - name: Device Status Api Device Connectivity Request Structure
@@ -1202,15 +1226,15 @@ modified: '2026-07-25'
 name: AT&T
 nav: Providers
 network: true
-overview: 'AT&T publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Balance Management API, Device Management API, Geographic Sites API, and 27 more. Tagged areas include 5G, Broadband, CAMARA, Connectivity, and Device Status.
+overview: 'AT&T publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Balance Management API, Device Management API, Geographic Sites API, and 27 more. Tagged areas include 5G, Broadband, CAMARA, Connectivity, and Device Status.
 
 
   The AT&T catalog on APIs.io includes 10 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  AT&T''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, FAQ, signup flow, and 24 more developer resources.'
+  AT&T''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, FAQ, signup flow, and 28 more developer resources.'
 plans:
-- name: Att Plans Pricing
+- name: AT&T Plans Pricing
   plan_count: 2
   slug: att-plans-pricing
 press:
@@ -1232,7 +1256,7 @@ press:
 random_paper: 17
 rate_limits:
 - limit_count: 2
-  name: Att Rate Limits
+  name: AT&T Rate Limits
   slug: att-rate-limits
 rules:
 - authorship: unmarked
@@ -1259,15 +1283,32 @@ rules:
     warn: 23
   slug: att-spectral-rules
 scopes:
-- name: Att Scopes
+- name: AT&T Scopes
   scope_count: 10
   slug: att-scopes
   summary_line: 10 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 43.9
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.44
+      facet: regulatory
+      mean: 20.4
+      score: 30.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 41.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 30
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -1275,13 +1316,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 34.0
+    contract_quality: 37.0
     developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 23.7
-  previous_composite: 43.9
+    discoverability: 73.2
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.2
   provenance:
     agentic_access: derived
     contracts:
@@ -1294,20 +1341,20 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 35.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 27.8
 security:
 - kind: authentication
-  name: Att Authentication
+  name: AT&T Authentication
   slug: att-authentication
   summary_line: apiKey/oauth2 · 5 schemes
 - kind: domain-security
-  name: Att Domain Security
+  name: AT&T Domain Security
   slug: att-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: att

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.8
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 4
   human_in_the_loop: 0
-  name: Emission Factors Com Agentic Access
+  name: emission-factors-com Agentic Access
   operation_count: 18
   slug: emission-factors-com-agentic-access
-  summary_line: 18 operations · 5 acting
+  summary_line: 18 operations · 4 acting
 api_count: 1
 apis:
 - baseURL: https://emission-factors.com
@@ -70,11 +74,13 @@ apis:
   slug: emission-factors-com-compare-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Fuel Emissions API from emission-factors-com — 1 operation(s) for fuel emissions.
   name: emission-factors-com Fuel Emissions API
   slug: emission-factors-com-fuel-emissions-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Health API from emission-factors-com — 1 operation(s) for health.
   name: emission-factors-com Health API
   slug: emission-factors-com-health-api
@@ -85,6 +91,7 @@ apis:
   slug: emission-factors-com-intensity-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lookup API from emission-factors-com — 3 operation(s) for lookup.
   name: emission-factors-com Lookup API
   slug: emission-factors-com-lookup-api
@@ -95,11 +102,13 @@ apis:
   slug: emission-factors-com-mcp-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Methodology API from emission-factors-com — 1 operation(s) for methodology.
   name: emission-factors-com Methodology API
   slug: emission-factors-com-methodology-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from emission-factors-com — 1 operation(s) for openapi.json.
   name: emission-factors-com Openapi.json API
   slug: emission-factors-com-openapi-json-api
@@ -110,11 +119,13 @@ apis:
   slug: emission-factors-com-plant-emissions-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Rate API from emission-factors-com — 1 operation(s) for rate.
   name: emission-factors-com Rate API
   slug: emission-factors-com-rate-api
 - baseURL: https://emission-factors.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Status API from emission-factors-com — 1 operation(s) for status.
   name: emission-factors-com Status API
   slug: emission-factors-com-status-api
@@ -233,6 +244,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://emission-factors.com/privacy.html
+- group: other
+  href: https://artifacts.apis.io/emission-factors-com/privacy/emission-factors-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emission-factors-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/emission-factors-com/terms/emission-factors-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emission-factors-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emission-factors-com/eligibility/emission-factors-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emission-factors-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/emission-factors-com/data-license/emission-factors-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emission-factors-com-data-license.yml
 created: '2026-10-30'
 description: Emission-factors.com provides a free REST API and MCP server that translates US ZIP codes into EPA eGRID grid‑carbon emission factors, electricity rates, hourly grid carbon data, utility tariffs, and plant emissions. It aggregates data from EPA eGRID, EIA‑930, EPA CAMD, and OpenEI URDB, offering 12 data endpoints for developers and sustainability teams to calculate Scope 2 emissions without requiring an API key or signup. The service includes tools for bulk CSV processing, hourly intensity calculations, and AI‑ready MCP tools, supporting CDP, CSRD, and SB 253 compliance.
 image: https://emission-factors.com/favicon.svg
@@ -254,17 +285,17 @@ modified: '2026-10-30'
 name: emission-factors-com
 nav: Providers
 network: true
-overview: 'emission-factors-com publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bulk API, Calculate API, Cleanest Hours API, and 12 more. Tagged areas include Company, Emission, Carbon, Energy, and Sustainability.
+overview: 'emission-factors-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Bulk API, Calculate API, Cleanest Hours API, and 12 more. Tagged areas include Company, Emission, Carbon, Energy, and Sustainability.
 
 
   The emission-factors-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  emission-factors-com''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 18 more developer resources.'
-random_paper: 18
+  emission-factors-com''s developer surface includes authentication, engineering blog, getting-started guide, documentation, API reference, and 22 more developer resources.'
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Emission Factors Com Rate Limits
+  name: emission-factors-com Rate Limits
   slug: emission-factors-com-rate-limits
 rules:
 - authorship: generated
@@ -280,29 +311,52 @@ rules:
     warn: 1
   slug: emission-factors-com-rules
 scopes:
-- name: Emission Factors Com Scopes
+- name: emission-factors-com Scopes
   scope_count: 0
   slug: emission-factors-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 44.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.47
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 36
     catalog_earned: 64.2
     catalog_earned_first_party: 8.0
     catalog_gap: 50.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 52.5
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 21.1
-  previous_composite: 42.3
+    contract_quality: 57.2
+    developer_ergonomics: 49.3
+    discoverability: 75.0
+    operational_transparency: 19.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 44.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,22 +372,21 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 31.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/emission-factors-com/emission-factors-com-2026-11-03T131451.png
 security:
 - kind: authentication
-  name: Emission Factors Com Authentication
+  name: emission-factors-com Authentication
   slug: emission-factors-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Emission Factors Com Domain Security
+  name: emission-factors-com Domain Security
   slug: emission-factors-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

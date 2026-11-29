@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The SystemDS Python API (systemds) provides a Python interface for building end-to-end ML pipelines. It includes Matrix and Frame types for distributed data manipulation, built-in algorithms for prepr
@@ -110,6 +114,16 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.apache.org/licenses/
+- group: commercial
+  href: https://artifacts.apis.io/apache-systemds/terms/apache-systemds-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-systemds-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-systemds/data-license/apache-systemds-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-systemds-data-license.yml
 created: '2026-03-16'
 description: Apache SystemDS is an open-source ML system for the end-to-end data science lifecycle from data integration, cleaning, and feature engineering to model training, debugging, and deployment. It provides a declarative machine learning language (DML), automatic optimization for different execution backends (local, distributed Spark), and a Python API (SystemDS Python). SystemDS is an Apache Software Foundation top-level project designed for scalable ML workflows.
 features:
@@ -128,7 +142,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Systemds Finops
+  name: Apache SystemDS Finops
   primary_unit: request
   service_category: API
   slug: apache-systemds-finops
@@ -149,21 +163,37 @@ network: true
 overview: 'Apache SystemDS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include AutoML, Data Science, Distributed Computing, Machine Learning, and Open Source.
 
 
-  Apache SystemDS''s developer surface includes documentation, developer portal, getting-started guide, release notes, and 11 more developer resources.'
+  Apache SystemDS''s developer surface includes documentation, developer portal, getting-started guide, release notes, and 13 more developer resources.'
 plans:
-- name: Apache Systemds Plans Pricing
+- name: Apache SystemDS Plans Pricing
   plan_count: 3
   slug: apache-systemds-plans-pricing
-random_paper: 11
+random_paper: 13
 rate_limits:
 - limit_count: 5
-  name: Apache Systemds Rate Limits
+  name: Apache SystemDS Rate Limits
   slug: apache-systemds-rate-limits
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 15.1
+      score: 14.5
+      weight: 0.15
+    - against: base
+      contribution: 4.51
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    base: 19.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.28
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -171,24 +201,25 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 57.1
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 24.2
+  previous_composite: 24.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -197,11 +228,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-systemds/apache-systemds-2026-06-20T172150.png
 security:
 - kind: domain-security
-  name: Apache Systemds Domain Security
+  name: Apache SystemDS Domain Security
   slug: apache-systemds-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Systemds Vulnerability Disclosure
+  name: Apache SystemDS Vulnerability Disclosure
   slug: apache-systemds-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-systemds

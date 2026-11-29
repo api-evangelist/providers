@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 29.9
-  scored_at: '2026-11-06'
+  score: 29.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
@@ -88,7 +92,7 @@ apis:
   description: Start, check, and simulate biometric identity verification.
   name: Coincover Verification API
   slug: coincover-verification-api
-artifact_total: 36
+artifact_total: 38
 common:
 - group: agent
   href: https://artifacts.apis.io/coincover/agentic-access/coincover-agentic-access.yml
@@ -209,6 +213,31 @@ common:
   title: ''
   type: Support
   url: https://www.coincover.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/coincover/terms/coincover-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coincover-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coincover/privacy/coincover-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coincover-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coincover/compliance/coincover-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coincover-compliance.yml
+- group: docs
+  href: https://artifacts.apis.io/coincover/ai-preferences/coincover-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coincover-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coincover/data-license/coincover-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coincover-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -262,6 +291,12 @@ json_schemas:
 - name: PartnerSecureFileRequest
   property_count: 3
   slug: coincover-partner-secure-file-request
+- name: PostV1BackupBackupidRequest
+  property_count: 3
+  slug: coincover-post-v1-backup-backupid-request
+- name: PostV1BackupBackupidResponse
+  property_count: 1
+  slug: coincover-post-v1-backup-backupid-response
 - name: PostV1KeyGenerateResponse
   property_count: 5
   slug: coincover-post-v1-key-generate-response
@@ -302,14 +337,14 @@ modified: '2026-10-09'
 name: Coincover
 nav: Providers
 network: true
-overview: 'Coincover publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backup API, Backups API, Key API, and 6 more. Tagged areas include Company, Cryptocurrency, Security, Recovery, and Fintech.
+overview: 'Coincover publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Backup API, Backups API, Key API, and 6 more. Tagged areas include Company, Cryptocurrency, Security, Recovery, and Fintech.
 
 
   The Coincover catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Coincover''s developer surface includes authentication, changelog, API reference, documentation, engineering blog, support, and 20 more developer resources.'
-random_paper: 8
+  Coincover''s developer surface includes authentication, changelog, API reference, documentation, engineering blog, support, and 25 more developer resources.'
+random_paper: 6
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -325,23 +360,40 @@ rules:
   slug: coincover-rules
 score:
   band: thin
-  composite: 28.6
+  composite: 37.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.95
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.2
+  delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 26.1
-    developer_ergonomics: 28.6
-    discoverability: 79.5
-    operational_transparency: 18.4
-  previous_composite: 33.8
+    contract_quality: 28.5
+    developer_ergonomics: 45.2
+    discoverability: 80.4
+    operational_transparency: 19.0
+  previous_composite: 37.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -356,10 +408,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.1
-  scored_at: '2026-11-06'
+  score: 52.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -56,36 +60,134 @@ apis:
   baseurl_source: declared
   description: Photo collection management
   name: Unsplash Collections API
+  phrasing_intents:
+  - id: listCollections
+    intent: List featured photo collections
+    question: What featured collections are available to curate?
+  - id: createCollection
+    intent: Create a new photo collection
+    question: How do I create a new collection of photos?
+  - id: getCollection
+    intent: Get a photo collection
+    question: How do I look up one collection by ID?
+  - id: updateCollection
+    intent: Update a photo collection
+    question: How do I rename or re-describe an existing collection?
+  - id: deleteCollection
+    intent: Delete a photo collection
+    question: How do I delete a collection I no longer need?
+  - id: getCollectionPhotos
+    intent: List photos in a collection
+    question: Which photos belong to a given collection?
+  - id: addPhotoToCollection
+    intent: Add a photo to a collection
+    question: How do I add a photo to an existing collection?
+  - id: removePhotoFromCollection
+    intent: Remove a photo from a collection
+    question: How do I take a photo out of a collection?
+  phrasing_ops: 9
   slug: unsplash-collections-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Authenticated user operations
   name: Unsplash Current User API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get my own profile
+    question: How do I see the profile of the user I'm authenticated as?
+  - id: updateCurrentUser
+    intent: Update my own profile
+    question: How do I change my own bio or location?
+  phrasing_ops: 2
   slug: unsplash-current-user-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Photo browsing and management operations
   name: Unsplash Photos API
+  phrasing_intents:
+  - id: listPhotos
+    intent: List editorial photos
+    question: What's the latest editorial photo feed?
+  - id: getPhoto
+    intent: Get a photo by ID
+    question: How do I fetch one photo from the editorial feed?
+  - id: updatePhoto
+    intent: Update a photo's metadata
+    question: Can I change the description or tags on an editorial photo?
+  - id: getRandomPhoto
+    intent: Get random photos
+    question: Can I get a random photo from a specific collection?
+  - id: getPhotoStatistics
+    intent: Get a photo's statistics
+    question: How many downloads and likes has a photo had?
+  - id: trackPhotoDownload
+    intent: Track a photo download
+    question: How do I track a user downloading an editorial photo?
+  phrasing_ops: 6
   slug: unsplash-photos-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Search photos, collections, and users
   name: Unsplash Search API
+  phrasing_intents:
+  - id: searchPhotos
+    intent: Search photos by keyword
+    question: How do I find photos of a given subject?
+  - id: searchCollections
+    intent: Search collections by keyword
+    question: How do I find collections about a topic?
+  - id: searchUsers
+    intent: Search users by keyword
+    question: How do I find photographers by name?
+  phrasing_ops: 3
   slug: unsplash-search-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Platform statistics
   name: Unsplash Stats API
+  phrasing_intents:
+  - id: getStatsTotals
+    intent: Get overall platform statistics
+    question: How many photos and downloads has Unsplash had in total?
+  - id: getStatsMonth
+    intent: Get this month's platform statistics
+    question: How many downloads did Unsplash get this month?
+  phrasing_ops: 2
   slug: unsplash-stats-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: Editorial topic operations
   name: Unsplash Topics API
+  phrasing_intents:
+  - id: listTopics
+    intent: List editorial topics
+    question: What editorial topics are available on Unsplash?
+  - id: getTopic
+    intent: Get an editorial topic
+    question: How do I look up one editorial topic by slug?
+  - id: getTopicPhotos
+    intent: List photos in an editorial topic
+    question: Which photos belong to a given editorial topic?
+  phrasing_ops: 3
   slug: unsplash-topics-api
 - baseURL: https://api.unsplash.com
   baseurl_source: declared
   description: User profile operations
   name: Unsplash Users API
+  phrasing_intents:
+  - id: getUser
+    intent: Get a user's public profile
+    question: What public details are available for a photographer on Unsplash?
+  - id: listUserPhotos
+    intent: List a user's uploaded photos
+    question: Which photos has a particular photographer uploaded?
+  - id: listUserCollections
+    intent: List a user's collections
+    question: What collections has a photographer created?
+  - id: getUserStatistics
+    intent: Get a user's account statistics
+    question: How many downloads, views and likes has a photographer's account received?
+  phrasing_ops: 4
   slug: unsplash-users-api
 artifact_total: 31
 collections:
@@ -243,7 +345,7 @@ modified: '2026-05-19'
 name: Unsplash
 nav: Providers
 network: true
-overview: 'Unsplash publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Current User API, Photos API, and 4 more. Tagged areas include Photos, Image, Photography, Stock Photos, and Creative.
+overview: 'Unsplash publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Collections API, Current User API, Photos API, and 4 more. Tagged areas include Photos, Image, Photography, Stock Photos, and Creative.
 
 
   The Unsplash catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -254,7 +356,7 @@ plans:
 - name: Unsplash Plans Pricing
   plan_count: 3
   slug: unsplash-plans-pricing
-random_paper: 14
+random_paper: 20
 rate_limits:
 - limit_count: 5
   name: Unsplash Rate Limits
@@ -290,9 +392,26 @@ scopes:
   summary_line: 8 scopes · authorizationCode
 score:
   band: developing
-  composite: 40.2
+  composite: 40.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.59
+      facet: regulatory
+      mean: 15.1
+      score: 32.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.89
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 68.4
     catalog_earned_first_party: 0.0
     catalog_gap: 46.6
@@ -300,13 +419,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 65.9
+    contract_quality: 71.9
     developer_ergonomics: 25.0
     discoverability: 68.3
-    operational_transparency: 39.5
-  previous_composite: 40.2
+    operational_transparency: 35.7
+  previous_composite: 40.9
   provenance:
     agentic_access: derived
     contracts:
@@ -321,8 +440,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

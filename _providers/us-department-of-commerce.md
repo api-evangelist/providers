@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.9
-  scored_at: '2026-11-06'
+  score: 22.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Us Department Of Commerce Agentic Access
+  name: US Department of Commerce Agentic Access
   operation_count: 5
   slug: us-department-of-commerce-agentic-access
   summary_line: 5 operations
@@ -137,7 +141,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Us Department Of Commerce Finops
+  name: US Department of Commerce Finops
   primary_unit: ''
   service_category: Government Open Data
   slug: us-department-of-commerce-finops
@@ -161,18 +165,18 @@ modified: '2026-05-19'
 name: US Department of Commerce
 nav: Providers
 network: true
-overview: 'US Department of Commerce publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Blogs API, Images API, News API, and 6 more. Tagged areas include Commerce, Federal Government, Open Data, Trade, and Economic Data.
+overview: 'US Department of Commerce publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Blogs API, Images API, News API, and 6 more. Tagged areas include Commerce, Federal Government, Open Data, Trade, and Economic Data.
 
 
   The US Department of Commerce catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
 plans:
-- name: Us Department Of Commerce Plans Pricing
+- name: US Department of Commerce Plans Pricing
   plan_count: 1
   slug: us-department-of-commerce-plans-pricing
 random_paper: 3
 rate_limits:
 - limit_count: 3
-  name: Us Department Of Commerce Rate Limits
+  name: US Department of Commerce Rate Limits
   slug: us-department-of-commerce-rate-limits
 rules:
 - authorship: unmarked
@@ -200,9 +204,20 @@ rules:
   slug: us-department-of-commerce-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 24.1
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 25.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.36
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
@@ -210,18 +225,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 51.4
+    contract_quality: 55.9
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 24.1
+  previous_composite: 24.4
   provenance:
     agentic_access: derived
     contracts:
@@ -234,9 +249,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -245,7 +260,7 @@ score:
 screenshot: https://apis.io/screenshots/us-department-of-commerce/us-department-of-commerce-2026-06-20T200620.png
 security:
 - kind: domain-security
-  name: Us Department Of Commerce Domain Security
+  name: US Department of Commerce Domain Security
   slug: us-department-of-commerce-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: us-department-of-commerce

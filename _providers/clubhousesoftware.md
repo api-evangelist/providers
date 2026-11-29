@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 72
   human_in_the_loop: 2
@@ -250,14 +254,14 @@ modified: '2026-10-09'
 name: Clubhousesoftware
 nav: Providers
 network: true
-overview: 'Clubhousesoftware publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Categories API, Custom Fields API, Documents API, and 22 more. Tagged areas include Company, Software, Club Management, Software-as-a-Service, and Point-of-Sale.
+overview: 'Clubhousesoftware publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Categories API, Custom Fields API, Documents API, and 22 more. Tagged areas include Company, Software, Club Management, Software-as-a-Service, and Point-of-Sale.
 
 
   The Clubhousesoftware catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Clubhousesoftware''s developer surface includes authentication and 12 more developer resources.'
-random_paper: 21
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -273,9 +277,26 @@ rules:
   slug: clubhousesoftware-rules
 score:
   band: emerging
-  composite: 18.2
+  composite: 17.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 16.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.87
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 41.8
     catalog_earned_first_party: 0.0
     catalog_gap: 73.3
@@ -285,7 +306,7 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 24.3
+    contract_quality: 26.4
     developer_ergonomics: 13.7
     discoverability: 44.6
     operational_transparency: 0.0
@@ -295,7 +316,7 @@ score:
     reasons:
     - owner: catalog
       reason: venue_as_website
-  previous_composite: 18.2
+  previous_composite: 17.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -311,9 +332,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

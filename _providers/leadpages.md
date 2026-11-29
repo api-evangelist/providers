@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.6
-  scored_at: '2026-11-06'
+  score: 49.5
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: RESTful API covering the full Leadpages platform across eight documented endpoint categories — Pages, Sites, Assets, Blogs, Analytics, Forms, Domains and Brand Kits — with JSON responses and bearer-to
@@ -194,6 +198,36 @@ common:
   title: ''
   type: Contact
   url: mailto:press@leadpages.com
+- group: commercial
+  href: https://artifacts.apis.io/leadpages/terms/leadpages-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leadpages-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leadpages/privacy/leadpages-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leadpages-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/leadpages/compliance/leadpages-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/leadpages-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/leadpages/eligibility/leadpages-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/leadpages-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/leadpages/ai-preferences/leadpages-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/leadpages-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/leadpages/data-license/leadpages-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/leadpages-data-license.yml
 created: '2026-08-12'
 description: Leadpages is an AI web platform with built-in conversion optimization, part of the Redbrick family of brands. It builds and hosts landing pages, multi-page sites and blogs that improve themselves through A/B testing, Smart Traffic variant routing, click and scroll heatmaps, dynamic text replacement and auto-personalization, with no traffic caps on any plan. For developers and agents it publishes a REST API covering pages, sites, assets, blogs, analytics, forms, custom domains and brand kits; a hosted Model Context Protocol server exposing 47 tools over OAuth 2.0 with PKCE; webhooks for page-publish, lead-capture and form-submission events; and an A2A agent card describing a nine-agent campaign team. Founded 2012 and rebuilt from scratch in 2026.
 finops:
@@ -220,7 +254,7 @@ overview: 'Leadpages is listed with 3 APIs on the [APIs.io](https://apis.io/) ne
   The Leadpages catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Leadpages'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 23 more developer resources.'
+  Leadpages'' developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 29 more developer resources.'
 plans:
 - name: Leadpages Plans Pricing
   plan_count: 6
@@ -228,7 +262,7 @@ plans:
 - name: Leadpages Price Estimates
   plan_count: 0
   slug: leadpages-price-estimates
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Leadpages Rate Limits
@@ -241,8 +275,19 @@ scopes:
 score:
   band: strong
   composite: 58.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 54.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.64
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -255,7 +300,7 @@ score:
     contract_quality: 39.0
     developer_ergonomics: 57.1
     discoverability: 80.0
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   previous_composite: 58.6
   provenance:
     conformance: first-party
@@ -266,8 +311,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

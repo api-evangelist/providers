@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.7
-  scored_at: '2026-11-06'
+  score: 4.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Huel US customer forum at discourse.huel.com runs Discourse 2026.8.0 and therefore serves the standard Discourse REST API on a Huel-controlled host. Anonymous GET requests to /site.json, /categori
@@ -125,6 +129,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/huel_stock/
+- group: commercial
+  href: https://artifacts.apis.io/huel/terms/huel-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/huel-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/huel/privacy/huel-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/huel-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/huel/eligibility/huel-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/huel-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/huel/ai-preferences/huel-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/huel-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/huel/data-license/huel-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/huel-data-license.yml
 created: '2026-08-01'
 description: 'Huel (a contraction of "Human Fuel") is a British nutritionally-complete food company founded in June 2015 by Julian Hearn with nutritionist James Collier, headquartered in Tring, Hertfordshire, and operating offices in the UK, US and Europe. It sells plant-based, nutritionally complete powders, ready-to-drink shakes, hot and savoury instant meals, bars and supplements direct to consumers in more than 100 countries, reporting GBP 214 million of revenue in FY2024. Danone SA agreed to acquire Huel in March 2026 in a deal reported at roughly EUR 1 billion / USD 1.1 billion. Huel is a direct-to-consumer commerce and subscription business, not an API provider: it publishes no developer portal, no API documentation and no machine-readable API contract. Its storefront runs as a Next.js application on Vercel in front of a Shopify commerce backend; the only anonymously callable machine-readable surface observed on a Huel-controlled host is the standard Discourse platform REST API served
   by its North American customer community at discourse.huel.com.'
@@ -141,13 +170,24 @@ network: true
 overview: 'Huel is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Nutrition, Consumer Packaged Goods, and Direct to Consumer.
 
 
-  Huel''s developer surface includes support, engineering blog, signup flow, authentication, and 15 more developer resources.'
-random_paper: 22
+  Huel''s developer surface includes support, engineering blog, signup flow, authentication, and 20 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 19.1
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 20.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.43
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,12 +195,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 75.8
-    operational_transparency: 2.6
+    discoverability: 76.7
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -169,7 +209,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.1
+  previous_composite: 20.4
   provenance:
     mcp: platform-generated
   regulatory:
@@ -177,9 +217,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 15.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

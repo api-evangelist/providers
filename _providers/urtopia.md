@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.8
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Agent-driven commerce surface served natively on the Shopify-powered Urtopia storefront: UCP discovery at /.well-known/ucp, MCP tools for catalog search, product details, cart management, policies/FAQ'
@@ -105,6 +109,26 @@ common:
   title: ''
   type: Conformance
   url: conformance/urtopia-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/urtopia/terms/urtopia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/urtopia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/urtopia/privacy/urtopia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/urtopia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/urtopia/eligibility/urtopia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/urtopia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/urtopia/ai-preferences/urtopia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/urtopia-ai-preferences.yml
 created: '2026-07-17'
 description: 'Urtopia designs and sells smart carbon-fiber electric bikes, pairing lightweight frames and premium components with a connected riding experience through the companion Urtopia App. The company is backed by DCM Ventures and sells direct through its Shopify-powered storefront at newurtopia.com (with regional stores for Europe and Australia and a B2B dealer portal), where the store exposes an agent-ready commerce surface: a published llms.txt with agent instructions, a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp, and live MCP endpoints for catalog search, cart, and buyer-approved checkout.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/urtopia.png
@@ -120,8 +144,8 @@ network: true
 overview: 'Urtopia is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, E-Bikes, Electric Vehicles, and Cycling.
 
 
-  Urtopia''s developer surface includes support, engineering blog, authentication, and 10 more developer resources.'
-random_paper: 4
+  Urtopia''s developer surface includes support, engineering blog, authentication, and 14 more developer resources.'
+random_paper: 18
 scopes:
 - name: Urtopia Scopes
   scope_count: 4
@@ -129,9 +153,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 22.5
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 21.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.36
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -139,13 +174,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.5
+  previous_composite: 23.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -154,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.4
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 24
+- acting_count: 23
   human_in_the_loop: 0
   name: Mesh Connect Agentic Access
   operation_count: 50
   slug: mesh-connect-agentic-access
-  summary_line: 50 operations · 24 acting
+  summary_line: 50 operations · 23 acting
 api_count: 2
 apis:
 - baseURL: https://integration-api.meshconnect.com
@@ -53,8 +57,8 @@ apis:
   description: The Assets API from Mesh Connect — 2 operation(s) for assets.
   name: Mesh Connect Assets API
   slug: mesh-connect-assets-api
-- baseURL: https://integration-api.meshconnect.com
-  baseurl_source: declared
+- baseURL: https://admin-api.meshconnect.com
+  baseurl_source: contract
   description: The Auth token API from Mesh Connect — 1 operation(s) for auth token.
   name: Mesh Connect Auth token API
   slug: mesh-connect-auth-token-api
@@ -68,8 +72,8 @@ apis:
   description: The BrokerAccountDetail API from Mesh Connect — 1 operation(s) for brokeraccountdetail.
   name: Mesh Connect BrokerAccountDetail API
   slug: mesh-connect-brokeraccountdetail-api
-- baseURL: https://integration-api.meshconnect.com
-  baseurl_source: declared
+- baseURL: https://admin-api.meshconnect.com
+  baseurl_source: contract
   description: The Main Clients API from Mesh Connect — 1 operation(s) for main clients.
   name: Mesh Connect Main Clients API
   slug: mesh-connect-main-clients-api
@@ -88,8 +92,8 @@ apis:
   description: '### Supported integrations: ```Robinhood``` ```ETrade``` ```Alpaca``` ```WeBull``` ```Stash``` ```InteractiveBrokers``` ```Public``` ```Coinbase``` ```Kraken``` ```CoinbasePro``` ```CryptoCom``` ```Op'
   name: Mesh Connect Portfolio API
   slug: mesh-connect-portfolio-api
-- baseURL: https://integration-api.meshconnect.com
-  baseurl_source: declared
+- baseURL: https://admin-api.meshconnect.com
+  baseurl_source: contract
   description: The Registered Clients API from Mesh Connect — 3 operation(s) for registered clients.
   name: Mesh Connect Registered Clients API
   slug: mesh-connect-registered-clients-api
@@ -151,6 +155,11 @@ collections:
   name: Admin Assets Transfers API
   slug: open-mesh-connect-transfers-api
 common:
+- group: other
+  href: https://artifacts.apis.io/mesh-connect/capabilities/mesh-connect-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/mesh-connect-capability-edges.yml
 - group: other
   href: https://artifacts.apis.io/mesh-connect/overlays/mesh-connect-admin-overlay.yaml
   title: ''
@@ -294,6 +303,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/mesh-connect/terms/mesh-connect-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mesh-connect-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mesh-connect/privacy/mesh-connect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mesh-connect-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mesh-connect/compliance/mesh-connect-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mesh-connect-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mesh-connect/eligibility/mesh-connect-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mesh-connect-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mesh-connect/ai-preferences/mesh-connect-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mesh-connect-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mesh-connect/data-license/mesh-connect-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mesh-connect-data-license.yml
 created: '2026-07-17'
 description: Mesh (formerly Mesh Connect) is a global crypto payments network that lets businesses accept crypto payments from 300+ wallets and exchanges and settle in stablecoins or local currency through a single integration. The Mesh Integration API and embeddable Link SDK handle account connection, credential validation, MFA, portfolio and balance aggregation, and managed crypto transfers across exchanges and self-custody wallets. Mesh is backed by Paradigm and operates in the crypto-infrastructure sector.
 image: https://cdn.prod.website-files.com/656cc624086b77872a31a084/68d80ffccc987492d4bd2e0a_Untitled%20design%20(81).png
@@ -302,14 +341,14 @@ modified: '2026-07-20'
 name: Mesh Connect
 nav: Providers
 network: true
-overview: 'Mesh Connect publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Auth token API, Balance API, and 9 more. Tagged areas include Company, Crypto Infrastructure, Crypto Payments, Digital Assets, and Wallets.
+overview: 'Mesh Connect publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Assets API, Auth token API, Balance API, and 9 more. Tagged areas include Company, Crypto Infrastructure, Crypto Payments, Digital Assets, and Wallets.
 
 
   The Mesh Connect catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Mesh Connect''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, changelog, and 24 more developer resources.'
-random_paper: 20
+  Mesh Connect''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, sandbox, changelog, and 31 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -324,24 +363,47 @@ rules:
     warn: 9
   slug: mesh-connect-rules
 score:
-  band: developing
-  composite: 53.0
+  band: strong
+  composite: 55.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.28
+      facet: regulatory
+      mean: 19.5
+      score: 21.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.19
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
     contract_quality: 60.9
     developer_ergonomics: 68.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 52.6
+    operational_transparency: 40.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -357,9 +419,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

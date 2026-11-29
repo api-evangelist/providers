@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -61,16 +65,19 @@ apis:
   slug: wormhole-cli
 - baseURL: https://api.wormholescan.io/api/v1
   baseurl_source: declared
+  conformant_ops: 4
   description: The Guardian API from Wormhole — 8 operation(s) for guardian.
   name: Wormhole Guardian API
   slug: wormhole-guardian-api
 - baseURL: https://api.wormholescan.io/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The wormhole API from Wormhole — 1 operation(s) for wormhole.
   name: Wormhole API
   slug: wormhole-wormhole-api
 - baseURL: https://api.wormholescan.io/api/v1
   baseurl_source: declared
+  conformant_ops: 11
   description: The wormholescan API from Wormhole — 64 operation(s) for wormholescan.
   name: Wormhole Wormholescan API
   slug: wormhole-wormholescan-api
@@ -745,7 +752,7 @@ modified: '2026-09-16'
 name: Wormhole
 nav: Providers
 network: true
-overview: 'Wormhole publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Guardian API, Wormholescan API, and 5 more. Tagged areas include Cross-Chain, Blockchain, Interoperability, DeFi, and Token Transfers.
+overview: 'Wormhole publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Guardian API, Wormholescan API, and 5 more. Tagged areas include Cross-Chain, Blockchain, Interoperability, DeFi, and Token Transfers.
 
 
   The Wormhole catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -756,7 +763,7 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -774,8 +781,25 @@ rules:
     warn: 3
   slug: wormhole-jsonschema-spectral-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 26.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.49
   coverage:
     artifact_dirs: 16
     catalog_earned: 42.3
@@ -783,15 +807,15 @@ score:
     catalog_gap: 72.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 9.8
-    contract_quality: 49.4
-    developer_ergonomics: 23.8
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 24.7
+    contract_quality: 53.8
+    developer_ergonomics: 26.2
+    discoverability: 66.1
+    operational_transparency: 9.5
+  previous_composite: 26.5
   provenance:
     agentic_access: derived
     contracts:
@@ -805,8 +829,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

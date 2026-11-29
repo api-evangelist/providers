@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 37.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://pms.rentalready.io/api/v3/
@@ -489,13 +493,23 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/guestready/terms/guestready-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/guestready-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/guestready/privacy/guestready-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/guestready-privacy-policy.yml
 created: '2026-08-22'
 description: 'GuestReady is a full-service short-term and mid-term rental hospitality management company operating across Europe and the Middle East (United Kingdom, France, Portugal, Spain, Switzerland and the UAE), managing Airbnb, Booking.com, Vrbo and direct-booking properties on behalf of owners and investors — listing optimisation, dynamic pricing, guest communication, cleaning, maintenance and on-the-ground operations. GuestReady Group is also the author of RentalReady, the property management system (PMS) it originally built for its own operations and now sells to external property managers. RentalReady is the group''s developer-facing surface: a 252-operation OpenAPI 3.0.3 REST API at pms.rentalready.io/api/v3/ covering rentals, reservations, calendar, pricing, missions, issues, conversations, reviews, owners, invoicing and payments, secured with OAuth 2.0 authorization-code flow and 50+ granular scopes, plus a Model Context Protocol (MCP) server that connects AI agents to live
   PMS data.'
 finops:
 - has_sources: true
   method: derived
-  name: Guestready Finops
+  name: GuestReady Finops
   primary_unit: ''
   service_category: ''
   slug: guestready-finops
@@ -510,21 +524,21 @@ modified: '2026-08-22'
 name: GuestReady
 nav: Providers
 network: true
-overview: 'GuestReady publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounting Invoices API, Amenities API, Bathrooms API, and 59 more. Tagged areas include Property Management, Short-Term Rental, Vacation Rentals, Hospitality, and Travel.
+overview: 'GuestReady publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Accounting Invoices API, Amenities API, Bathrooms API, and 59 more. Tagged areas include Property Management, Short-Term Rental, Vacation Rentals, Hospitality, and Travel.
 
 
   The GuestReady catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  GuestReady''s developer surface includes authentication, engineering blog, pricing, support, FAQ, changelog, and 23 more developer resources.'
+  GuestReady''s developer surface includes authentication, engineering blog, pricing, support, FAQ, changelog, and 25 more developer resources.'
 plans:
-- name: Guestready Plans Pricing
+- name: GuestReady Plans Pricing
   plan_count: 0
   slug: guestready-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Guestready Rate Limits
+  name: GuestReady Rate Limits
   slug: guestready-rate-limits
 rules:
 - authorship: generated
@@ -540,29 +554,46 @@ rules:
     warn: 10
   slug: guestready-rules
 scopes:
-- name: Guestready Scopes
+- name: GuestReady Scopes
   scope_count: 54
   slug: guestready-scopes
   summary_line: 54 scopes · authorizationCode
 score:
   band: developing
-  composite: 46.7
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 44.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.15
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 46.4
+    contract_quality: 51.4
     developer_ergonomics: 39.9
     discoverability: 71.7
-    operational_transparency: 39.5
-  previous_composite: 45.6
+    operational_transparency: 38.1
+  previous_composite: 48.1
   provenance:
     conformance: derived
     contracts:
@@ -577,9 +608,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -587,11 +618,11 @@ score:
 screenshot: https://apis.io/screenshots/guestready/guestready-2026-09-02T145653.png
 security:
 - kind: authentication
-  name: Guestready Authentication
+  name: GuestReady Authentication
   slug: guestready-authentication
   summary_line: apiKey/http/oauth2 · 4 schemes
 - kind: domain-security
-  name: Guestready Domain Security
+  name: GuestReady Domain Security
   slug: guestready-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 5

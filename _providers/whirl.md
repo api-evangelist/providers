@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -74,6 +78,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/whirl-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/whirl/privacy/whirl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whirl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whirl/compliance/whirl-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/whirl-compliance.yml
 created: '2026-07-17'
 description: Whirl AI is an enterprise IT platform that uses AI agents to help IT teams understand, enhance, and transform business processes and core systems. It automates research and impact analysis, generates business requirements, epics and user stories, and accelerates configuration and code changes across applications and integrations, compressing enterprise system changes from weeks and months into days and hours. Whirl runs on dedicated single-tenant AWS infrastructure per customer with immutable, versioned, auditable pipelines (no SSH access), FIDO2 device-based access, and SOC 2 Type II compliance. Founded by former Snowflake CIO Sunny Bedi and backed by ICONIQ, with advisors from Okta, Splunk, and VMware.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/whirl.png
@@ -85,13 +99,24 @@ network: true
 overview: 'Whirl is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Enterprise IT, IT Operations, and AI Agents.
 
 
-  Whirl''s developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 22
+  Whirl''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 4
 score:
   band: emerging
-  composite: 11.3
+  composite: 11.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.04
+      facet: regulatory
+      mean: 15.1
+      score: 8.2
+      weight: 0.15
+    base: 12.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.17
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,21 +124,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 29.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 11.3
+  previous_composite: 11.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

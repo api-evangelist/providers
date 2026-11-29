@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 43.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Sex Offenders Api Agentic Access
+  name: Sex Offenders API Agentic Access
   operation_count: 2
   slug: sex-offenders-api-agentic-access
   summary_line: 2 operations
@@ -199,12 +203,32 @@ common:
   title: ''
   type: SignUp
   url: https://www.crimeometer.com/#contactus
+- group: commercial
+  href: https://artifacts.apis.io/sex-offenders-api/terms/sex-offenders-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sex-offenders-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sex-offenders-api/privacy/sex-offenders-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sex-offenders-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sex-offenders-api/eligibility/sex-offenders-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sex-offenders-api-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sex-offenders-api/data-license/sex-offenders-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sex-offenders-api-data-license.yml
 created: '2024-11-13'
 description: The Sex Offenders API from CrimeoMeter (CityCop Corporation dba CrimeoMeter, San Francisco) returns registered sex offender records from US state registries, searchable by zip code, first/last name, alias, birthdate, a last-updated window, or a latitude/longitude radius. Records carry identity, physical description, charges, registry status (predator, absconder) and geocoded address, plus created/last-updated/last-synced timestamps that expose how fresh each record is against its source registry. Access is a private x-api-key issued by hand through the Contact Us form; there is no self-service signup. CrimeoMeter publishes no OpenAPI, but does publish a public Postman collection covering v5 of this API.
 finops:
 - has_sources: true
   method: derived
-  name: Sex Offenders Api Finops
+  name: Sex Offenders API Finops
   primary_unit: ''
   service_category: ''
   slug: sex-offenders-api-finops
@@ -225,15 +249,15 @@ overview: 'Sex Offenders API publishes 2 API contracts indexed on the [APIs.io](
   The Sex Offenders API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Sex Offenders API''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, signup flow, and 22 more developer resources.'
+  Sex Offenders API''s developer surface includes authentication, documentation, API reference, pricing, engineering blog, support, signup flow, and 26 more developer resources.'
 plans:
-- name: Sex Offenders Api Plans Pricing
+- name: Sex Offenders API Plans Pricing
   plan_count: 2
   slug: sex-offenders-api-plans-pricing
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Sex Offenders Api Rate Limits
+  name: Sex Offenders API Rate Limits
   slug: sex-offenders-api-rate-limits
 rules:
 - authorship: generated
@@ -250,9 +274,20 @@ rules:
   slug: sex-offenders-api-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 46.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.65
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -260,13 +295,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 60.6
     contract_governance: 18.2
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 49.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 46.6
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -282,9 +317,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -293,11 +328,11 @@ score:
 screenshot: https://apis.io/screenshots/sex-offenders-api/sex-offenders-api-2026-06-20T193740.png
 security:
 - kind: authentication
-  name: Sex Offenders Api Authentication
+  name: Sex Offenders API Authentication
   slug: sex-offenders-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sex Offenders Api Domain Security
+  name: Sex Offenders API Domain Security
   slug: sex-offenders-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

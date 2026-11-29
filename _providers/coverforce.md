@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Unified commercial insurance API connecting to 40+ carriers and MGAs through a single integration. Documented endpoint families include Applications (create and submit in a unified JSON schema), Quote
@@ -126,6 +130,31 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/coverforce-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/coverforce/terms/coverforce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coverforce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coverforce/privacy/coverforce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coverforce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coverforce/eligibility/coverforce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coverforce-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coverforce/ai-preferences/coverforce-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coverforce-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coverforce/data-license/coverforce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coverforce-data-license.yml
 created: '2026-07-17'
 description: CoverForce is a commercial insurance distribution infrastructure platform headquartered in New York City. It provides a unified RESTful API and white-label software that let insurance agencies, agency networks, wholesalers, carriers, insurtechs, and developers digitally submit, quote, compare, bind, pay, and issue commercial insurance policies across 40+ carriers and MGAs through a single integration. Coverage spans Workers' Compensation, General Liability, Business Owners Policy (BOP), Cyber, Commercial Auto, Inland Marine, Management Liability (D&O, EPLI, Fiduciary), Product Liability, and Miscellaneous Professional Liability across all 50 US states. The API exposes Applications, Quotes, Bind, Document AI, Renewals, Appetite, Status, Analytics, and Documents endpoints, backed by AI capabilities for document reading and carrier-code mapping. Founded in 2021 and backed by Insight Partners, Nyca Partners, and QED Investors; named to the CB Insights Insurtech 50 in 2025.
 image: https://cdn.prod.website-files.com/62fb0fee9797e7c02c446c87/63f67f2011a086a2ce4b6077_CoverForce%20Primary%20Icon%20256x256.png
@@ -137,13 +166,24 @@ network: true
 overview: 'Coverforce is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Insurance, Insurtech, Commercial Insurance, and Insurance Distribution.
 
 
-  Coverforce''s developer surface includes documentation, API reference, signup flow, support, engineering blog, and 14 more developer resources.'
-random_paper: 14
+  Coverforce''s developer surface includes documentation, API reference, signup flow, support, engineering blog, and 19 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 27.0
+  composite: 27.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 16.6
+      score: 22.8
+      weight: 0.15
+    base: 26.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.26
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -151,7 +191,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
@@ -162,7 +202,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 27.0
+  previous_composite: 27.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -175,9 +215,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

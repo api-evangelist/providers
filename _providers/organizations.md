@@ -4,6 +4,6 @@ layout: provider
 name: organizations
 nav: Providers
 network: true
-random_paper: 0
+random_paper: 12
 slug: organizations
 ---

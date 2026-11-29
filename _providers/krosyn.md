@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.2
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Krosyn Agentic Access
+  name: Chmura Software Agentic Access
   operation_count: 2
   slug: krosyn-agentic-access
   summary_line: 2 operations · 2 acting
@@ -57,7 +61,7 @@ apis:
   description: The Connectors API from Chmura Software — 1 operation(s) for connectors.
   name: Chmura Software Connectors API
   slug: krosyn-connectors-api
-artifact_total: 10
+artifact_total: 11
 common:
 - group: agent
   href: https://artifacts.apis.io/krosyn/agentic-access/krosyn-agentic-access.yml
@@ -171,8 +175,41 @@ common:
   title: ''
   type: Blog
   url: https://krosyn.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/krosyn/terms/krosyn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/krosyn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/krosyn/privacy/krosyn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/krosyn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/krosyn/eligibility/krosyn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/krosyn-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/krosyn/ai-preferences/krosyn-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/krosyn-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/krosyn/data-license/krosyn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/krosyn-data-license.yml
 created: '2026-10-18'
 description: Chmura Software provides a platform for building and managing cloud-native applications, offering services such as API gateways, authentication, and developer tooling. The company focuses on simplifying integration and deployment for modern software teams, with a strong emphasis on security, scalability, and developer experience.
+finops:
+- has_sources: true
+  method: derived
+  name: Chmura Software Finops
+  primary_unit: seat
+  service_category: ''
+  slug: krosyn-finops
+  template: false
 image: https://krosyn.com/images/og-default.png
 json_schemas:
 - name: AsyncResponse
@@ -200,12 +237,12 @@ overview: 'Chmura Software publishes 1 API contract indexed on the [APIs.io](htt
   The Chmura Software catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Chmura Software''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, and 19 more developer resources.'
+  Chmura Software''s developer surface includes changelog, authentication, documentation, pricing, engineering blog, and 24 more developer resources.'
 plans:
-- name: Krosyn Plans Pricing
+- name: Chmura Software Plans Pricing
   plan_count: 4
   slug: krosyn-plans-pricing
-random_paper: 6
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -221,23 +258,40 @@ rules:
   slug: krosyn-rules
 score:
   band: developing
-  composite: 42.0
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.89
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 66.8
+    artifact_dirs: 38
+    catalog_earned: 69.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 1.3
   facets:
-    access_clarity: 53.9
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 63.0
-    developer_ergonomics: 17.9
+    contract_quality: 68.6
+    developer_ergonomics: 23.8
     discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 49.2
+    operational_transparency: 14.3
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -256,21 +310,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/krosyn/krosyn-2026-11-03T134543.png
 security:
 - kind: authentication
-  name: Krosyn Authentication
+  name: Chmura Software Authentication
   slug: krosyn-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Krosyn Domain Security
+  name: Chmura Software Domain Security
   slug: krosyn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: krosyn

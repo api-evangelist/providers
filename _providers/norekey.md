@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Convert PDF bank statements to CSV, Excel, OFX, QFX and JSON.
@@ -145,6 +149,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://norekey.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/norekey/terms/norekey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/norekey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/norekey/privacy/norekey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/norekey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/norekey/eligibility/norekey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/norekey-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/norekey/ai-preferences/norekey-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/norekey-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/norekey/data-license/norekey-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/norekey-data-license.yml
 created: '2026-10-18'
 description: NoRekey provides a SaaS platform that converts bank statement PDFs into structured data formats such as CSV, Excel, OFX, and QFX. Users can upload statements from a wide range of banks, and the service extracts transaction details, validates balances, and returns clean data ready for accounting software. The tool emphasizes privacy by deleting uploaded files after processing and offers a free tier for quick conversions. It targets fintech developers, accountants, and small businesses needing automated statement processing.
 image: https://norekey.com/og.png
@@ -165,18 +194,18 @@ modified: '2026-10-18'
 name: NoRekey
 nav: Providers
 network: true
-overview: 'NoRekey publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including API API, and 1 more. Tagged areas include Company, Fintech, Data Conversion, Software-as-a-Service, and Banking.
+overview: 'NoRekey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including API API, and 1 more. Tagged areas include Company, Fintech, Data Conversion, Software-as-a-Service, and Banking.
 
 
   The NoRekey catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  NoRekey''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 14 more developer resources.'
+  NoRekey''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
 plans:
-- name: Norekey Plans Pricing
+- name: NoRekey Plans Pricing
   plan_count: 4
   slug: norekey-plans-pricing
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -191,24 +220,41 @@ rules:
     warn: 1
   slug: norekey-rules
 score:
-  band: thin
-  composite: 36.7
+  band: developing
+  composite: 46.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 20.4
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.33
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 71.8
     catalog_earned_first_party: 12.0
     catalog_gap: 43.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 17.9
+    contract_quality: 64.6
+    developer_ergonomics: 35.7
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 46.0
+  previous_composite: 46.3
   provenance:
     conformance: derived
     mcp: derived
@@ -217,17 +263,17 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/norekey/norekey-2026-11-03T140302.png
 security:
 - kind: domain-security
-  name: Norekey Domain Security
+  name: NoRekey Domain Security
   slug: norekey-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: norekey

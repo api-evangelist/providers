@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Official hosted Model Context Protocol (MCP) server that acts as the task layer for AI agents. Exposes tools to add, get, update, complete, delete, move, assign, label, and search tasks and lists, plu
@@ -155,6 +159,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/superlist/terms/superlist-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superlist-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superlist/privacy/superlist-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superlist-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superlist/eligibility/superlist-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superlist-eligibility.yml
 created: '2026-07-17'
 description: Superlist is an AI-powered task and list management application from the team behind Wunderlist, combining to-dos, notes, and lightweight project planning in a single collaborative workspace across Mac, Web, iOS, and Android. Its primary programmatic surface is an official hosted Model Context Protocol (MCP) server that lets Claude, ChatGPT, Cursor, and any MCP-compatible agent read and manage tasks, lists, labels, and views over natural language. The MCP endpoint is secured with a standards-based OAuth 2.0 authorization server (PKCE, dynamic client registration, RFC 8414 / RFC 9728 discovery). Superlist does not publish a traditional public REST API or OpenAPI; the MCP server is the agent-native integration layer.
 image: https://framerusercontent.com/assets/xlouachsGTVuJaHXsYmxxI66e2s.png
@@ -170,13 +189,24 @@ network: true
 overview: 'Superlist is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Project Management Sector, Task Management, Productivity, and To-Do Lists.
 
 
-  Superlist''s developer surface includes documentation, support, engineering blog, changelog, pricing, signup flow, authentication, and 17 more developer resources.'
-random_paper: 19
+  Superlist''s developer surface includes documentation, support, engineering blog, changelog, pricing, signup flow, authentication, and 20 more developer resources.'
+random_paper: 15
 score:
   band: thin
-  composite: 30.7
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    base: 30.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.22
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -184,13 +214,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 39.9
     discoverability: 75.0
-    operational_transparency: 23.7
-  previous_composite: 30.7
+    operational_transparency: 23.8
+  previous_composite: 30.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -200,9 +230,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

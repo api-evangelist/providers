@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A first-party API host AgotoZ operates on its own registrable domain at openapi.agotoz.com, named for an open API surface and serving a valid wildcard *.agotoz.com TLS certificate. It is not reachable
@@ -113,17 +117,28 @@ overview: 'AgotoZ Technology is listed with 1 API on the [APIs.io](https://apis.
 
   AgotoZ Technology''s developer surface includes engineering blog and 7 more developer resources.'
 plans:
-- name: Agotoztechnology Plans Pricing
+- name: AgotoZ Technology Plans Pricing
   plan_count: 0
   slug: agotoztechnology-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Agotoztechnology Rate Limits
+  name: AgotoZ Technology Rate Limits
   slug: agotoztechnology-rate-limits
 score:
   band: minimal
-  composite: 4.8
+  composite: 4.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -3.06
+      facet: regulatory
+      mean: 20.4
+      score: 0.0
+      weight: 0.15
+    base: 7.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.03
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -146,7 +161,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 4.8
+  previous_composite: 4.0
   provenance:
     mcp: derived
   regulatory:
@@ -154,9 +169,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 5.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,7 +180,7 @@ score:
 screenshot: https://apis.io/screenshots/agotoztechnology/agotoztechnology-2026-10-11T093141.png
 security:
 - kind: domain-security
-  name: Agotoztechnology Domain Security
+  name: AgotoZ Technology Domain Security
   slug: agotoztechnology-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: agotoztechnology

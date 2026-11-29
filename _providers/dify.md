@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 3
@@ -674,6 +678,31 @@ common:
   title: ''
   type: Twitter
   url: https://x.com/dify_ai
+- group: commercial
+  href: https://artifacts.apis.io/dify/terms/dify-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dify-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dify/privacy/dify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dify-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dify/compliance/dify-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dify-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/dify/eligibility/dify-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dify-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dify/data-license/dify-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dify-data-license.yml
 created: '2025-02-08'
 description: Dify is an open-source platform for building AI applications, combining Backend-as-a-Service and LLMOps to streamline the development of generative AI solutions for developers and non-technical innovators alike. Teams build agentic workflows, chatflows, agents and RAG knowledge pipelines on a visual canvas, then publish each one as a web app, an embeddable widget, a REST API or an MCP server. Dify is operated by Langgenius, Inc. and ships as Dify Cloud, a self-hosted Community Edition and a commercial Enterprise edition.
 finops:
@@ -694,18 +723,18 @@ modified: '2026-09-06'
 name: Dify
 nav: Providers
 network: true
-overview: 'Dify publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversations API, Files API, Applications API, and 15 more. Tagged areas include Artificial Intelligence, LLMOps, Backend-as-a-Service, Agents, and Workflows.
+overview: 'Dify publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Conversations API, Files API, Applications API, and 15 more. Tagged areas include Artificial Intelligence, LLMOps, Backend-as-a-Service, Agents, and Workflows.
 
 
   The Dify catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Dify''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 44 more developer resources.'
+  Dify''s developer surface includes authentication, changelog, CLI, sandbox, documentation, API reference, getting-started guide, and 49 more developer resources.'
 plans:
 - name: Dify Plans Pricing
   plan_count: 5
   slug: dify-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Dify Rate Limits
@@ -725,23 +754,40 @@ rules:
   slug: dify-rules
 score:
   band: exemplar
-  composite: 78.4
+  composite: 78.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 76.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 78.76
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 65.9
     developer_ergonomics: 85.0
-    discoverability: 75.0
-    operational_transparency: 89.5
-  previous_composite: 77.0
+    discoverability: 85.0
+    operational_transparency: 88.1
+  previous_composite: 78.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -758,8 +804,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.4
-  scored_at: '2026-11-06'
+  score: 40.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Lara is an adaptive translation AI platform offering translation, audio, document, and language detection APIs.
@@ -158,6 +162,31 @@ common:
   title: ''
   type: Support
   url: https://support.laratranslate.com
+- group: commercial
+  href: https://artifacts.apis.io/modernmt/terms/modernmt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/modernmt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/modernmt/privacy/modernmt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/modernmt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/modernmt/eligibility/modernmt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/modernmt-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/modernmt/ai-preferences/modernmt-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/modernmt-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/modernmt/data-license/modernmt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/modernmt-data-license.yml
 coverage:
   checked: '2026-10-27'
   detail: Developer docs are served as HTML shells requiring JavaScript; no machine‑readable OpenAPI spec was found.
@@ -211,8 +240,8 @@ overview: 'ModernMT is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The ModernMT catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ModernMT''s developer surface includes CLI, engineering blog, documentation, API reference, getting-started guide, pricing, support, and 17 more developer resources.'
-random_paper: 6
+  ModernMT''s developer surface includes CLI, engineering blog, documentation, API reference, getting-started guide, pricing, support, and 22 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -227,29 +256,40 @@ rules:
     warn: 2
   slug: modernmt-rules
 scopes:
-- name: Modernmt Scopes
+- name: ModernMT Scopes
   scope_count: 0
   slug: modernmt-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 27.6
+  band: developing
+  composite: 39.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 37.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.48
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 52.8
     catalog_earned_first_party: 0.0
     catalog_gap: 62.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 26.8
-    developer_ergonomics: 36.9
-    discoverability: 51.7
+    contract_quality: 27.4
+    developer_ergonomics: 59.5
+    discoverability: 61.7
     operational_transparency: 0.0
-  previous_composite: 38.0
+  previous_composite: 39.5
   provenance:
     conformance: derived
     contracts:
@@ -264,21 +304,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/modernmt/modernmt-2026-11-03T135747.png
 security:
 - kind: authentication
-  name: Modernmt Authentication
+  name: ModernMT Authentication
   slug: modernmt-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Modernmt Domain Security
+  name: ModernMT Domain Security
   slug: modernmt-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

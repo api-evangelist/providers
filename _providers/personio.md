@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 41.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -55,26 +59,63 @@ apis:
   baseurl_source: declared
   description: Manage absence periods.
   name: Personio Absence Periods API
+  phrasing_intents:
+  - id: listAbsencePeriods
+    intent: List absence periods
+    question: Which absence periods have been recorded for my employees?
+  - id: createAbsencePeriod
+    intent: Record an absence period
+    question: How do I record a vacation or sick leave period for an employee?
+  phrasing_ops: 2
   slug: personio-absence-periods-api
 - baseURL: https://api.personio.de/v1
   baseurl_source: declared
   description: OAuth 2.0 token exchange.
   name: Personio Auth API
+  phrasing_intents:
+  - id: createAccessToken
+    intent: Get an access token for the API
+    question: How do I get a bearer token to call the Personio API?
+  phrasing_ops: 1
   slug: personio-auth-api
 - baseURL: https://api.personio.de/v1
   baseurl_source: declared
   description: Manage person (employee) records.
   name: Personio Persons API
+  phrasing_intents:
+  - id: listPersons
+    intent: List employees
+    question: Who are the employees in my company?
+  - id: createPerson
+    intent: Add an employee
+    question: How do I add a new employee to Personio?
+  - id: patchPerson
+    intent: Update an employee
+    question: How do I change an existing employee's details?
+  phrasing_ops: 3
   slug: personio-persons-api
 - baseURL: https://api.personio.de/v1
   baseurl_source: declared
   description: Read project definitions.
   name: Personio Projects API
+  phrasing_intents:
+  - id: listProjects
+    intent: List configured projects
+    question: What projects are set up in our Personio account?
+  phrasing_ops: 1
   slug: personio-projects-api
 - baseURL: https://api.personio.de/v1
   baseurl_source: declared
   description: Manage event webhook subscriptions.
   name: Personio Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Subscribe a URL to Personio events
+    question: How do I get Personio event payloads sent to my own server?
+  - id: deleteWebhook
+    intent: Unsubscribe a webhook
+    question: How do I stop event payloads going to a webhook URL?
+  phrasing_ops: 2
   slug: personio-webhooks-api
 artifact_total: 18
 collections:
@@ -162,14 +203,14 @@ modified: '2026-05-11'
 name: Personio
 nav: Providers
 network: true
-overview: 'Personio publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Absence Periods API, Auth API, Persons API, and 3 more. Tagged areas include Human Resources, HRIS, Recruiting, Applicant Tracking, and Absence Management.
+overview: 'Personio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Absence Periods API, Auth API, Persons API, and 3 more. Tagged areas include Human Resources, HRIS, Recruiting, Applicant Tracking, and Absence Management.
 
 
   The Personio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Personio''s developer surface includes authentication, documentation, pricing, signup flow, and 8 more developer resources.'
-random_paper: 15
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -186,21 +227,38 @@ rules:
 score:
   band: thin
   composite: 31.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.2
+      facet: regulatory
+      mean: 18.8
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.42
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 49.0
+    contract_quality: 55.3
     developer_ergonomics: 27.4
     discoverability: 75.0
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -209,7 +267,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 29.3
+  previous_composite: 31.4
   provenance:
     agentic_access: derived
     contracts:
@@ -223,9 +281,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

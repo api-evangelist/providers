@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API returning Shariah-compliance screening for stocks and ETFs — a compliance status and 0-5 ranking per ticker, a full screening report with revenue breakdown and interest-bearing securities/deb
@@ -158,6 +162,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/musaffa-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/musaffa/terms/musaffa-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/musaffa-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/musaffa/privacy/musaffa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/musaffa-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/musaffa/eligibility/musaffa-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/musaffa-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/musaffa/ai-preferences/musaffa-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/musaffa-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/musaffa/data-license/musaffa-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/musaffa-data-license.yml
 created: '2026-08-26'
 description: 'Musaffa is a New York-headquartered Islamic fintech that operates a halal investing platform and sells its underlying Shariah-compliance dataset to other businesses as the Musaffa B2B API. The company screens 120,000+ stocks and ETFs across 70+ global exchanges against an AAOIFI-based methodology and exposes the results — compliance status, a 0-5 compliance ranking, revenue breakdown, interest-bearing securities and debt ratios, dividend purification amounts and related securities — through a versioned REST API at platform.musaffa.com, plus an outbound webhook that pushes compliance-status changes to a subscriber URL. The B2B API is documented publicly at api.musaffa.com (v1, v2 and the current v3) but the API itself is sold through a demo/sales process: credentials are a client ID plus a shared secret issued per client, and there is no self-service signup for the API.'
 finops:
@@ -180,21 +209,32 @@ overview: 'Musaffa is listed with 1 API on the [APIs.io](https://apis.io/) netwo
   The Musaffa catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Musaffa''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, authentication, and 16 more developer resources.'
+  Musaffa''s developer surface includes documentation, API reference, pricing, signup flow, support, engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Musaffa Plans Pricing
   plan_count: 3
   slug: musaffa-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Musaffa Rate Limits
   slug: musaffa-rate-limits
 score:
   band: developing
-  composite: 44.8
+  composite: 42.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 41.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.98
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 27
     catalog_earned: 61.0
     catalog_earned_first_party: 24.0
     catalog_gap: 54.0
@@ -202,12 +242,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 31.6
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -215,7 +255,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.8
+  previous_composite: 42.0
   provenance:
     conformance: first-party
     mcp: derived
@@ -224,9 +264,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

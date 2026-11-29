@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.1
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://mcp.stackin.io
@@ -49,7 +53,7 @@ apis:
   description: 'stackin-io API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-10-31); not the provider''s own document.'
   name: stackin-io API
   slug: stackin-io-api
-artifact_total: 11
+artifact_total: 12
 common:
 - group: operate
   href: https://artifacts.apis.io/stackin-io/rate-limits/stackin-io-rate-limits.yml
@@ -200,6 +204,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/stackin-io
+- group: commercial
+  href: https://artifacts.apis.io/stackin-io/terms/stackin-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/stackin-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/stackin-io/privacy/stackin-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/stackin-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/stackin-io/eligibility/stackin-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/stackin-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/stackin-io/ai-preferences/stackin-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/stackin-io-ai-preferences.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -211,6 +235,14 @@ coverage:
   state: unreadable
 created: '2026-10-31'
 description: Stackin provides a Brazilian fiscal API platform that enables developers to issue electronic invoices (NF-e) and service invoices (NFS-e) via a simple REST interface. The service handles document generation, tax calculation, and submission to government tax authorities, offering both sandbox (free) and production environments with dashboards for tracking. It aims to simplify compliance for SaaS, e‑commerce, and ERP solutions in Brazil.
+finops:
+- has_sources: true
+  method: derived
+  name: stackin-io Finops
+  primary_unit: ''
+  service_category: ''
+  slug: stackin-io-finops
+  template: true
 image: https://app.stackin.io/logo.svg
 json_schemas:
 - name: PostStackinRequest
@@ -236,15 +268,15 @@ overview: 'stackin-io is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The stackin-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  stackin-io''s developer surface includes sandbox, authentication, getting-started guide, documentation, pricing, support, signup flow, and 25 more developer resources.'
+  stackin-io''s developer surface includes sandbox, authentication, getting-started guide, documentation, pricing, support, signup flow, and 29 more developer resources.'
 plans:
-- name: Stackin Io Plans Pricing
+- name: stackin-io Plans Pricing
   plan_count: 4
   slug: stackin-io-plans-pricing
-random_paper: 2
+random_paper: 22
 rate_limits:
 - limit_count: 5
-  name: Stackin Io Rate Limits
+  name: stackin-io Rate Limits
   slug: stackin-io-rate-limits
 rules:
 - authorship: generated
@@ -260,28 +292,39 @@ rules:
     warn: 1
   slug: stackin-io-rules
 scopes:
-- name: Stackin Io Scopes
+- name: stackin-io Scopes
   scope_count: 0
   slug: stackin-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 42.4
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 47.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.87
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 77.2
     catalog_earned_first_party: 24.0
     catalog_gap: 37.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 35.6
-    contract_quality: 19.0
-    developer_ergonomics: 46.9
-    discoverability: 65.0
-    operational_transparency: 34.2
+    contract_quality: 21.2
+    developer_ergonomics: 61.2
+    discoverability: 68.3
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -289,7 +332,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 50.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.9
   provenance:
     conformance: first-party
     contracts:
@@ -304,10 +353,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -315,11 +364,11 @@ score:
 screenshot: https://apis.io/screenshots/stackin-io/stackin-io-2026-11-03T143710.png
 security:
 - kind: authentication
-  name: Stackin Io Authentication
+  name: stackin-io Authentication
   slug: stackin-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Stackin Io Domain Security
+  name: stackin-io Domain Security
   slug: stackin-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: T-Mobile operates a developer portal that provides programmatic access to T-Mobile services for partners, enterprises, and IoT customers. Specific API documentation requires partner registration.
@@ -110,10 +114,21 @@ overview: 'T-Mobile is listed with 1 API on the [APIs.io](https://apis.io/) netw
 
 
   T-Mobile''s developer surface includes product news and 12 more developer resources.'
-random_paper: 1
+random_paper: 13
 score:
   band: minimal
-  composite: 10.6
+  composite: 9.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.43
+      facet: regulatory
+      mean: 20.4
+      score: 4.2
+      weight: 0.15
+    base: 12.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.88
   coverage:
     artifact_dirs: 6
     catalog_earned: 32.0
@@ -123,21 +138,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 65.2
-    operational_transparency: 2.6
-  previous_composite: 10.6
+    discoverability: 66.1
+    operational_transparency: 4.8
+  previous_composite: 9.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 9.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -146,11 +162,11 @@ score:
 screenshot: https://apis.io/screenshots/t-mobile/t-mobile-2026-10-11T193727.png
 security:
 - kind: domain-security
-  name: T Mobile Domain Security
+  name: T-Mobile Domain Security
   slug: t-mobile-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: T Mobile Trust Center
+  name: T-Mobile Trust Center
   slug: t-mobile-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS
 slug: t-mobile

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.8
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://otx.alienvault.com/api/v1
@@ -180,14 +184,14 @@ modified: '2026-09-16'
 name: AlienVault
 nav: Providers
 network: true
-overview: 'AlienVault publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Indicators API, Pulses API, Search API, and 1 more. Tagged areas include Company, Security, Threat Intelligence, Cybersecurity, and Open Threat Exchange.
+overview: 'AlienVault publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Indicators API, Pulses API, Search API, and 1 more. Tagged areas include Company, Security, Threat Intelligence, Cybersecurity, and Open Threat Exchange.
 
 
   The AlienVault catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   AlienVault''s developer surface includes documentation, API reference, signup flow, authentication, and 17 more developer resources.'
-random_paper: 21
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 92
@@ -203,9 +207,26 @@ rules:
   slug: alienvault-rules
 score:
   band: emerging
-  composite: 24.7
+  composite: 25.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.11
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -215,11 +236,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.7
+    contract_quality: 48.7
     developer_ergonomics: 20.8
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 24.7
+    operational_transparency: 4.8
+  previous_composite: 25.1
   provenance:
     conformance: derived
     contracts:
@@ -234,9 +255,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -244,11 +265,11 @@ score:
 screenshot: https://apis.io/screenshots/alienvault/alienvault-2026-07-25T195617.png
 security:
 - kind: authentication
-  name: Alienvault Authentication
+  name: AlienVault Authentication
   slug: alienvault-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Alienvault Domain Security
+  name: AlienVault Domain Security
   slug: alienvault-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

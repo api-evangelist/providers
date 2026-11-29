@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.7
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: OAI-PMH 2.0 metadata harvesting endpoint for Harvard Dataverse. Identify returns repositoryName "Harvard Dataverse Dataverse OAI Archive" with adminEmail support@dataverse.harvard.edu, earliest datest
@@ -88,6 +92,7 @@ apis:
   slug: harvard-access-api
 - baseURL: https://dataverse.harvard.edu/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Actions API from Harvard University — 4 operation(s) for actions.
   name: Harvard University Actions API
   slug: harvard-actions-api
@@ -486,24 +491,24 @@ description: 'Harvard University (Cambridge, Massachusetts; founded 1636; privat
   on 4Science''s managed DSpace behind a harvard.edu hostname, the HOLLIS catalog is an Ex Libris Primo VE instance, harvard.figshare.com is a Figshare tenancy, canvas.harvard.edu is an Instructure tenancy, and harvard.zoom.us is a Zoom tenancy. There is no unified developer program: the central HUIT API Portal exists but its catalog, its base URLs and its credentials all sit behind HarvardKey, and the whole harvard.edu Drupal estate answers automated clients with an Akamai 403.'
 examples:
 - key_count: 6
-  name: Harvard Dash Dspace Rest Root
+  name: Harvard University Dash Dspace Rest Root
   slug: harvard-dash-dspace-rest-root
 - key_count: 1
-  name: Harvard Datacite Prefix 10.7910
+  name: Harvard University Datacite Prefix 10.7910
   slug: harvard-datacite-prefix-10.7910
 - key_count: 2
-  name: Harvard Dataverse Search Response
+  name: Harvard University Dataverse Search Response
   slug: harvard-dataverse-search-response
 - key_count: 2
-  name: Harvard Librarycloud Item Response
+  name: Harvard University Librarycloud Item Response
   slug: harvard-librarycloud-item-response
 - key_count: 2
-  name: Harvard Lil Lawskills Personas
+  name: Harvard University Lil Lawskills Personas
   slug: harvard-lil-lawskills-personas
 finops:
 - has_sources: true
   method: generated
-  name: Harvard Finops
+  name: Harvard University Finops
   primary_unit: ''
   service_category: Education
   slug: harvard-finops
@@ -526,7 +531,7 @@ modified: '2026-09-16'
 name: Harvard University
 nav: Providers
 network: true
-overview: 'Harvard University publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access API, Actions API, Add Files To Dataset API, and 47 more. Tagged areas include University, Higher Education, Education, United States, and Ivy League.
+overview: 'Harvard University publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Access API, Actions API, Add Files To Dataset API, and 47 more. Tagged areas include University, Higher Education, Education, United States, and Ivy League.
 
 
   The Harvard University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -534,13 +539,13 @@ overview: 'Harvard University publishes 50 API contracts indexed on the [APIs.io
 
   Harvard University''s developer surface includes documentation, API reference, GitHub presence, support, status page, engineering blog, code examples, and 40 more developer resources.'
 plans:
-- name: Harvard Plans Pricing
+- name: Harvard University Plans Pricing
   plan_count: 2
   slug: harvard-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: Harvard Rate Limits
+  name: Harvard University Rate Limits
   slug: harvard-rate-limits
 rules:
 - authorship: generated
@@ -555,13 +560,30 @@ rules:
     warn: 4
   slug: harvard-governance-rules
 scopes:
-- name: Harvard Scopes
+- name: Harvard University Scopes
   scope_count: 0
   slug: harvard-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
   composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.68
+      facet: regulatory
+      mean: 18.4
+      score: 36.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.39
   coverage:
     artifact_dirs: 22
     catalog_earned: 52.3
@@ -571,12 +593,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 11.4
-    contract_quality: 47.6
+    contract_quality: 51.7
     developer_ergonomics: 28.6
     discoverability: 62.5
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -598,8 +620,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -607,15 +629,15 @@ score:
 screenshot: https://apis.io/screenshots/harvard/harvard-2026-06-20T182525.png
 security:
 - kind: authentication
-  name: Harvard Authentication
+  name: Harvard University Authentication
   slug: harvard-authentication
   summary_line: 8 schemes
 - kind: domain-security
-  name: Harvard Domain Security
+  name: Harvard University Domain Security
   slug: harvard-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Harvard Vulnerability Disclosure
+  name: Harvard University Vulnerability Disclosure
   slug: harvard-vulnerability-disclosure
   summary_line: no policy recorded
 slug: harvard

@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 25
+- acting_count: 81
   human_in_the_loop: 0
   name: Liveblocks Agentic Access
-  operation_count: 39
+  operation_count: 121
   slug: liveblocks-agentic-access
-  summary_line: 39 operations · 25 acting
+  summary_line: 121 operations · 81 acting
 api_count: 1
 apis:
 - description: 'Server-side REST API for managing rooms, room access, storage, active users, broadcast events, comments and threads, notifications, Yjs documents, and version history. Authenticated with a secret key '
@@ -261,6 +265,36 @@ common:
   title: ''
   type: LlmsText
   url: https://liveblocks.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/liveblocks/terms/liveblocks-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liveblocks-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liveblocks/privacy/liveblocks-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liveblocks-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liveblocks/compliance/liveblocks-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/liveblocks-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/liveblocks/eligibility/liveblocks-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liveblocks-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/liveblocks/ai-preferences/liveblocks-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/liveblocks-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/liveblocks/data-license/liveblocks-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/liveblocks-data-license.yml
 created: '2026-05-23'
 description: Liveblocks is a real-time collaboration platform that provides ready-made building blocks for multiplayer experiences, including presence, broadcast events, shared storage (LiveObject/LiveList/LiveMap), comments and threads, notifications, and Yjs-based collaborative documents. It exposes a public authorization endpoint, a server-side private REST API, and SDKs for React, JavaScript, Node.js, Python, Redux, Zustand, and Yjs.
 finops:
@@ -277,13 +311,13 @@ modified: '2026-05-23'
 name: Liveblocks
 nav: Providers
 network: true
-overview: 'Liveblocks publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Comments API, Storage API, Yjs API, and 11 more. Tagged areas include Real-Time, Collaboration, Multiplayer, Presence, and CRDT.
+overview: 'Liveblocks publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Comments API, Storage API, Yjs API, and 11 more. Tagged areas include Real-Time, Collaboration, Multiplayer, Presence, and CRDT.
 
 
   The Liveblocks catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Liveblocks'' developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 18 more developer resources.'
+  Liveblocks'' developer surface includes authentication, developer portal, documentation, signup flow, pricing, engineering blog, GitHub presence, and 24 more developer resources.'
 plans:
 - name: Liveblocks Plans Pricing
   plan_count: 4
@@ -291,7 +325,7 @@ plans:
 - name: Liveblocks Price Estimates
   plan_count: 0
   slug: liveblocks-price-estimates
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Liveblocks Rate Limits
@@ -310,24 +344,41 @@ rules:
     warn: 8
   slug: liveblocks-rules
 score:
-  band: strong
-  composite: 65.8
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 62.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.07
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 30
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.7
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 93.6
     contract_governance: 13.6
-    contract_quality: 66.0
-    developer_ergonomics: 52.4
+    contract_quality: 69.4
+    developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 60.5
-  previous_composite: 65.1
+    operational_transparency: 54.8
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     contracts:
@@ -341,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

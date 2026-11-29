@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.4
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -115,6 +119,26 @@ common:
   title: ''
   type: Postman
   url: https://www.postman.com/opendocs-cloud/workspace
+- group: commercial
+  href: https://artifacts.apis.io/opendocs-cloud/terms/opendocs-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opendocs-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opendocs-cloud/privacy/opendocs-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opendocs-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opendocs-cloud/eligibility/opendocs-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opendocs-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opendocs-cloud/ai-preferences/opendocs-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opendocs-cloud-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable OpenAPI spec was found.
@@ -134,31 +158,48 @@ network: true
 overview: 'opendocs-cloud is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, API Documentation, Cloud Platform, Developer Tools, and Collaboration.
 
 
-  opendocs-cloud''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 12 more developer resources.'
+  opendocs-cloud''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
 plans:
-- name: Opendocs Cloud Plans Pricing
+- name: opendocs-cloud Plans Pricing
   plan_count: 4
   slug: opendocs-cloud-plans-pricing
-random_paper: 23
+random_paper: 9
 score:
-  band: emerging
-  composite: 20.0
+  band: thin
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 29.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.81
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
-    discoverability: 48.2
+    developer_ergonomics: 42.9
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 29.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.8
   provenance:
     mcp: derived
   regulatory:
@@ -166,10 +207,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -177,7 +218,7 @@ score:
 screenshot: https://apis.io/screenshots/opendocs-cloud/opendocs-cloud-2026-11-03T140636.png
 security:
 - kind: domain-security
-  name: Opendocs Cloud Domain Security
+  name: opendocs-cloud Domain Security
   slug: opendocs-cloud-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: opendocs-cloud

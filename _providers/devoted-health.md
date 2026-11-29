@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 164
-  human_in_the_loop: 9
+  human_in_the_loop: 0
   name: Devoted Health Agentic Access
   operation_count: 300
   slug: devoted-health-agentic-access
-  summary_line: 300 operations · 164 acting · 9 human-in-the-loop
-api_count: 3
+  summary_line: 300 operations · 164 acting
+api_count: 2
 apis:
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
@@ -70,11 +74,13 @@ apis:
   slug: devoted-health-explanationofbenefit-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The List FHIR resource type
   name: Devoted Health List API
   slug: devoted-health-list-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The Location FHIR resource type
   name: Devoted Health Location API
   slug: devoted-health-location-api
@@ -85,21 +91,25 @@ apis:
   slug: devoted-health-medication-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The MedicationKnowledge FHIR resource type
   name: Devoted Health MedicationKnowledge API
   slug: devoted-health-medicationknowledge-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The OperationDefinition FHIR resource type
   name: Devoted Health OperationDefinition API
   slug: devoted-health-operationdefinition-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The Organization FHIR resource type
   name: Devoted Health Organization API
   slug: devoted-health-organization-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The OrganizationAffiliation FHIR resource type
   name: Devoted Health OrganizationAffiliation API
   slug: devoted-health-organizationaffiliation-api
@@ -110,11 +120,13 @@ apis:
   slug: devoted-health-patient-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The Practitioner FHIR resource type
   name: Devoted Health Practitioner API
   slug: devoted-health-practitioner-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The StructureDefinition FHIR resource type
   name: Devoted Health StructureDefinition API
   slug: devoted-health-structuredefinition-api
@@ -125,6 +137,7 @@ apis:
   slug: devoted-health-subscription-api
 - baseURL: https://api.prod.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: Server-level operations
   name: Devoted Health System Level Operations API
   slug: devoted-health-system-level-operations-api
@@ -141,21 +154,25 @@ apis:
   slug: plan-coverage-formularies-api
 - baseURL: https://fhir.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The HealthcareService FHIR resource type
   name: Devoted Health Healthcare Service API
   slug: devoted-health-healthcare-service-api
 - baseURL: https://fhir.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The InsurancePlan FHIR resource type
   name: Devoted Health Insurance Plan API
   slug: devoted-health-insurance-plan-api
 - baseURL: https://fhir.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The PractitionerRole FHIR resource type
   name: Devoted Health Practitioner Role API
   slug: devoted-health-practitioner-role-api
 - baseURL: https://fhir.devoted.com/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: The SearchParameter FHIR resource type
   name: Devoted Health Search Parameter API
   slug: devoted-health-search-parameter-api
@@ -474,6 +491,31 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/devoted-health-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/devoted-health/terms/devoted-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/devoted-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/devoted-health/privacy/devoted-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/devoted-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/devoted-health/eligibility/devoted-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/devoted-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/devoted-health/ai-preferences/devoted-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/devoted-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/devoted-health/data-license/devoted-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/devoted-health-data-license.yml
 created: '2026-07-17'
 description: 'Devoted Health is a Medicare Advantage health insurance company that operates its own health plans, clinical care, and pharmacy for older Americans. For developers, Devoted publishes CMS Interoperability (21st Century Cures Act) FHIR R4 (4.0.1) APIs: a member-authorized Patient Access API exposing claims, clinical, and coverage data (Patient, Condition, Encounter, Medication, ExplanationOfBenefit), and public Provider Directory, Pharmacy Directory, and Drug Formulary APIs (Practitioner, Organization, Location, HealthcareService, InsurancePlan, MedicationKnowledge, List). Access uses OAuth 2.0 / OpenID Connect with SMART-on-FHIR authorization; third-party member-facing apps register for a Client ID and Secret through Devoted''s interoperability team.'
 image: https://www.devoted.com/wp-content/uploads/2021/03/devoted-health-logo.png
@@ -482,14 +524,14 @@ modified: '2026-07-18'
 name: Devoted Health
 nav: Providers
 network: true
-overview: 'Devoted Health publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including CodeSystem API, Condition API, Encounter API, and 20 more. Tagged areas include Company, Healthcare, Health Insurance, Medicare Advantage, and FHIR.
+overview: 'Devoted Health publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including CodeSystem API, Condition API, Encounter API, and 20 more. Tagged areas include Company, Healthcare, Health Insurance, Medicare Advantage, and FHIR.
 
 
   The Devoted Health catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Devoted Health''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, getting-started guide, and 45 more developer resources.'
-random_paper: 6
+  Devoted Health''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, getting-started guide, and 50 more developer resources.'
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -510,23 +552,46 @@ scopes:
   summary_line: 14 scopes
 score:
   band: developing
-  composite: 46.7
+  composite: 48.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.05
+      facet: regulatory
+      mean: 12.1
+      score: 39.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.25
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 44.5
+    artifact_dirs: 32
+    catalog_earned: 41.5
     catalog_earned_first_party: 0.0
-    catalog_gap: 70.5
+    catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 31.8
-    contract_quality: 48.0
+    contract_quality: 51.4
     developer_ergonomics: 58.9
-    discoverability: 78.6
-    operational_transparency: 2.6
-  previous_composite: 46.6
+    discoverability: 73.2
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -542,9 +607,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 43.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 39.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

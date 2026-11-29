@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-06'
+  score: 55.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: 0Si Ai Agentic Access
+  name: 공시.ai Agentic Access
   operation_count: 22
   slug: 0si-ai-agentic-access
   summary_line: 22 operations · 5 acting
@@ -88,7 +92,7 @@ apis:
   description: The Webhooks API from 공시.ai — 5 operation(s) for webhooks.
   name: 공시.ai Webhooks API
   slug: 0si-ai-webhooks-api
-artifact_total: 23
+artifact_total: 28
 common:
 - group: agent
   href: https://artifacts.apis.io/0si-ai/agentic-access/0si-ai-agentic-access.yml
@@ -225,22 +229,52 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://0si.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/0si-ai/terms/0si-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/0si-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/0si-ai/privacy/0si-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/0si-ai-privacy-policy.yml
 created: '2026-10-31'
 description: 공시.ai는 한국 DART·KIND와 미국 SEC EDGAR 공시 원문을 AI로 실시간 분석하는 서비스입니다. AI가 원문을 읽고 숫자, 위험 조건, 정정 내역을 한국어로 정리해 제공하며, 관심 종목 알림과 실적 비교 기능을 포함합니다. 무료 플랜으로 체험 가능하고, Pro 플랜에서는 REST API, 웹훅, SSE 스트리밍을 제공해 개발자들이 데이터에 접근할 수 있습니다. 또한 AI 도구와 MCP 커넥터를 통해 에이전트 연동도 지원합니다.
+finops:
+- has_sources: true
+  method: derived
+  name: 공시.ai Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: 0si-ai-finops
+  template: false
 image: https://app.0si.ai/static/og-logo-v2.png
 json_schemas:
+- name: CompanyDetail
+  property_count: 3
+  slug: 0si-ai-company-detail
+- name: CompanyList
+  property_count: 4
+  slug: 0si-ai-company-list
 - name: DeltaResponse
   property_count: 3
   slug: 0si-ai-delta-response
 - name: DisclosureDetail
   property_count: 3
   slug: 0si-ai-disclosure-detail
+- name: FundamentalHistoryList
+  property_count: 4
+  slug: 0si-ai-fundamental-history-list
 - name: MarketReactionResponse
   property_count: 3
   slug: 0si-ai-market-reaction-response
 - name: RevisionHistoryResponse
   property_count: 3
   slug: 0si-ai-revision-history-response
+- name: StatusResponse
+  property_count: 3
+  slug: 0si-ai-status-response
 - name: UsageResponse
   property_count: 3
   slug: 0si-ai-usage-response
@@ -261,21 +295,21 @@ modified: '2026-10-31'
 name: 공시.ai
 nav: Providers
 network: true
-overview: '공시.ai publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Companies API, Disclosures API, Sec API, and 4 more. Tagged areas include Artificial Intelligence, Finance, Filings, South Korea, and USA.
+overview: '공시.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Companies API, Disclosures API, Sec API, and 4 more. Tagged areas include Artificial Intelligence, Finance, Filings, South Korea, and USA.
 
 
   The 공시.ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  공시.ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
+  공시.ai''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 25 more developer resources.'
 plans:
-- name: 0Si Ai Plans Pricing
+- name: 공시.ai Plans Pricing
   plan_count: 3
   slug: 0si-ai-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 3
-  name: 0Si Ai Rate Limits
+  name: 공시.ai Rate Limits
   slug: 0si-ai-rate-limits
 rules:
 - authorship: generated
@@ -291,28 +325,45 @@ rules:
     warn: 1
   slug: 0si-ai-rules
 scopes:
-- name: 0Si Ai Scopes
+- name: 공시.ai Scopes
   scope_count: 0
   slug: 0si-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 51.3
+  band: strong
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.06
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 86.8
+    artifact_dirs: 35
+    catalog_earned: 89.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 28.3
+    catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.0
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 35.6
-    contract_quality: 62.5
-    developer_ergonomics: 46.9
-    discoverability: 65.0
-    operational_transparency: 31.6
+    contract_quality: 74.9
+    developer_ergonomics: 68.3
+    discoverability: 75.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -322,7 +373,13 @@ score:
     regions:
     - japan-korea
     - north-america
-  previous_composite: 59.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 60.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -338,21 +395,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 0Si Ai Authentication
+  name: 공시.ai Authentication
   slug: 0si-ai-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: 0Si Ai Domain Security
+  name: 공시.ai Domain Security
   slug: 0si-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

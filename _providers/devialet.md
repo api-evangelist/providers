@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 32.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
-  human_in_the_loop: 6
+  human_in_the_loop: 5
   name: Devialet Agentic Access
   operation_count: 25
   slug: devialet-agentic-access
-  summary_line: 25 operations · 18 acting · 6 human-in-the-loop
+  summary_line: 25 operations · 18 acting · 5 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: http://192.168.1.20/ipcontrol/v1
@@ -220,6 +224,21 @@ common:
   title: ''
   type: HiiveListing
   url: https://www.hiive.com/securities/devialet-stock
+- group: commercial
+  href: https://artifacts.apis.io/devialet/terms/devialet-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/devialet-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/devialet/privacy/devialet-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/devialet-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/devialet/eligibility/devialet-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/devialet-eligibility.yml
 created: '2026-08-04'
 description: Devialet is a French high-end audio company founded and headquartered in Paris, known for the Phantom active loudspeaker range, the Dione soundbar, the Mania portable speaker, the Gemini earbuds, and the Expert Pro amplifier line, and for patented acoustic technologies including ADH (Analog Digital Hybrid), SAM (Speaker Active Matching), and the EVO embedded platform. Its developer-facing surface is the Devialet IP Control API — an unauthenticated HTTP API served by the speakers themselves on the local network under the /ipcontrol/v1 path, introduced with DOS 2.14 firmware and documented by Devialet as a PDF reference for system integrators. It exposes device, system, and group state plus playback, volume, equalizer, night mode, Bluetooth pairing, and power and factory-reset commands, with mDNS/DNS-SD discovery. Devialet also ships certified home-automation drivers for Crestron and Control4 alongside the raw API.
 image: https://assets.devialet.com//media/dvl_media/Visual_Devialet_Phantom_Ultimate_98_dB_Stereo_LP_16_9.png?twic=v1/cover=1.91:1/resize=1200x630
@@ -228,14 +247,14 @@ modified: '2026-08-04'
 name: Devialet
 nav: Providers
 network: true
-overview: 'Devialet publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audio Settings API, Devices API, Groups API, and 3 more. Tagged areas include Audio, Consumer Electronics, Smart Speakers, Home Automation, and Custom Installation.
+overview: 'Devialet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Audio Settings API, Devices API, Groups API, and 3 more. Tagged areas include Audio, Consumer Electronics, Smart Speakers, Home Automation, and Custom Installation.
 
 
   The Devialet catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Devialet''s developer surface includes documentation, API reference, support, authentication, changelog, code examples, and 20 more developer resources.'
-random_paper: 6
+  Devialet''s developer surface includes documentation, API reference, support, authentication, changelog, code examples, and 23 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -251,9 +270,26 @@ rules:
   slug: devialet-rules
 score:
   band: thin
-  composite: 30.0
+  composite: 30.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.77
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -261,12 +297,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 15.4
+    contract_quality: 17.7
     developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -275,7 +311,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 30.0
+  previous_composite: 30.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -291,9 +327,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

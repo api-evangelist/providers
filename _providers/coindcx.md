@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 14.0
-  scored_at: '2026-11-06'
+  score: 13.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Cryptocurrency Trading Platform
@@ -78,7 +82,7 @@ overview: 'CoinDCX is listed with 2 APIs on the [APIs.io](https://apis.io/) netw
 
 
   The CoinDCX catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.'
-random_paper: 0
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 36
@@ -94,7 +98,18 @@ rules:
   slug: coindcx-asyncapi-spectral-rules
 score:
   band: emerging
-  composite: 17.7
+  composite: 16.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 18.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.15
   coverage:
     artifact_dirs: 6
     catalog_earned: 26.5
@@ -108,17 +123,18 @@ score:
     contract_governance: 13.6
     contract_quality: 43.8
     developer_ergonomics: 9.5
-    discoverability: 46.4
+    discoverability: 39.3
     operational_transparency: 0.0
-  previous_composite: 17.7
+  previous_composite: 16.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -127,7 +143,7 @@ score:
 screenshot: https://apis.io/screenshots/coindcx/coindcx-2026-06-20T174731.png
 security:
 - kind: domain-security
-  name: Coindcx Domain Security
+  name: CoinDCX Domain Security
   slug: coindcx-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: coindcx

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -90,10 +94,21 @@ press:
 - date: ''
   title: Pep Boys agrees to be bought by Icahn for $1 billion
   url: https://www.chicagotribune.com/2015/12/30/pep-boys-agrees-to-be-bought-by-icahn-for-1-billion/
-random_paper: 11
+random_paper: 5
 score:
   band: minimal
-  composite: 4.7
+  composite: 4.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 5.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 4.88
   coverage:
     artifact_dirs: 7
     catalog_earned: 17.0
@@ -108,16 +123,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 30.4
-    operational_transparency: 13.2
-  previous_composite: 4.7
+    operational_transparency: 14.3
+  previous_composite: 4.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -126,11 +142,11 @@ score:
 screenshot: https://apis.io/screenshots/pep-boys-manny-moe-and-jack/pep-boys-manny-moe-and-jack-2026-06-20T191558.png
 security:
 - kind: domain-security
-  name: Pep Boys Manny Moe And Jack Domain Security
+  name: Pep Boys-Manny, Moe & Jack Domain Security
   slug: pep-boys-manny-moe-and-jack-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Pep Boys Manny Moe And Jack Vulnerability Disclosure
+  name: Pep Boys-Manny, Moe & Jack Vulnerability Disclosure
   slug: pep-boys-manny-moe-and-jack-vulnerability-disclosure
   summary_line: no policy recorded
 slug: pep-boys-manny-moe-and-jack

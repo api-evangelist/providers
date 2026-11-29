@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Kisee is an open-source HTTP API server published by Melty Group that exchanges valid username/password pairs for JSON Web Tokens, and nothing else. It is self-hosted software, not a Melty-operated pu
@@ -125,6 +129,21 @@ common:
   title: ''
   type: Conventions
   url: conventions/melty-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/melty/terms/melty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/melty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/melty/privacy/melty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/melty-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/melty/data-license/melty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/melty-data-license.yml
 coverage:
   checked: '2026-08-17'
   detail: melty.fr is a WordPress consumer media site with no developer portal at all, and the only two documented HTTP APIs the company ever published — the self-hosted Kisee and Pasee identity servers on readthedocs — ship no OpenAPI, AsyncAPI, GraphQL SDL, Postman collection or JSON Schema in any of the 7 meltygroup GitHub repositories.
@@ -150,21 +169,32 @@ network: true
 overview: 'Melty is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Media, Publishing, and News.
 
 
-  Melty''s developer surface includes engineering blog, support, authentication, and 13 more developer resources.'
+  Melty''s developer surface includes engineering blog, support, authentication, and 16 more developer resources.'
 plans:
 - name: Melty Plans Pricing
   plan_count: 0
   slug: melty-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 0
   name: Melty Rate Limits
   slug: melty-rate-limits
 score:
   band: emerging
-  composite: 18.8
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 19.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.56
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,12 +202,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -186,7 +216,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 18.8
+  previous_composite: 19.6
   provenance:
     conformance: derived
   regulatory:
@@ -194,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

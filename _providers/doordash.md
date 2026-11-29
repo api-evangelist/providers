@@ -23,31 +23,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.5
-  scored_at: '2026-11-06'
+  score: 37.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 90
+- acting_count: 89
   human_in_the_loop: 1
   name: Doordash Agentic Access
   operation_count: 151
   slug: doordash-agentic-access
-  summary_line: 151 operations · 90 acting · 1 human-in-the-loop
+  summary_line: 151 operations · 89 acting · 1 human-in-the-loop
 api_count: 14
 apis:
 - baseURL: https://openapi.doordash.com/drive/v2
@@ -60,8 +64,8 @@ apis:
     question: Where can I get address autocomplete suggestions from a partial address?
   phrasing_ops: 1
   slug: doordash-addresses-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/drive/v1
+  baseurl_source: contract
   description: Manage business entities that represent legal entities or owners.
   name: doordash Businesses API
   phrasing_intents:
@@ -79,8 +83,8 @@ apis:
     question: How do I change a business's name or description?
   phrasing_ops: 4
   slug: doordash-businesses-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: Manage the item catalog including adding new items and updating existing item information such as names, descriptions, images, and attributes.
   name: doordash Catalog API
   phrasing_intents:
@@ -95,8 +99,8 @@ apis:
     question: How do I fix details on items already in my catalog?
   phrasing_ops: 3
   slug: doordash-catalog-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/drive/v1
+  baseurl_source: contract
   description: Create, retrieve, update, cancel, and estimate deliveries using the classic API endpoints.
   name: doordash Deliveries API
   phrasing_intents:
@@ -120,8 +124,8 @@ apis:
     question: What checkout events can I report for tracking a delivery's checkout flow?
   phrasing_ops: 6
   slug: doordash-deliveries-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace/api/v2
+  baseurl_source: contract
   description: Manage store-level inventory, pricing, and other in-store attributes for items on the DoorDash platform.
   name: doordash Inventory API
   phrasing_intents:
@@ -133,8 +137,8 @@ apis:
     question: How quickly do price changes at a store show up?
   phrasing_ops: 2
   slug: doordash-inventory-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace/api/v1
+  baseurl_source: contract
   description: Manage item availability and 86ing (marking items as unavailable) in real time.
   name: doordash Items API
   phrasing_intents:
@@ -143,8 +147,8 @@ apis:
     question: What's the way to 86 an item so customers can't order it?
   phrasing_ops: 1
   slug: doordash-items-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace/api/v1
+  baseurl_source: contract
   description: Create, update, and manage menus for stores on the DoorDash marketplace.
   name: doordash Menus API
   phrasing_intents:
@@ -156,8 +160,8 @@ apis:
     question: Can I change an existing menu's categories?
   phrasing_ops: 2
   slug: doordash-menus-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace/api/v1
+  baseurl_source: contract
   description: Receive, confirm, update, and manage orders placed through the DoorDash marketplace.
   name: doordash Orders API
   phrasing_intents:
@@ -166,8 +170,8 @@ apis:
     question: Can I update the status of an order?
   phrasing_ops: 1
   slug: doordash-orders-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace/api/v2
+  baseurl_source: contract
   description: Manage item-level promotions at the store level, including adding and updating promotional pricing.
   name: doordash Promotions API
   phrasing_intents:
@@ -192,8 +196,8 @@ apis:
     question: What do I call to accept a quote and dispatch a Dasher?
   phrasing_ops: 2
   slug: doordash-quotes-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/dataexchange/v1
+  baseurl_source: contract
   description: Create report requests and retrieve report download links for financial, operations, menu, and feedback data.
   name: doordash Reports API
   phrasing_intents:
@@ -205,8 +209,8 @@ apis:
     question: Has my report finished, and where is its download link?
   phrasing_ops: 2
   slug: doordash-reports-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/drive/v1
+  baseurl_source: contract
   description: Manage store locations associated with businesses.
   name: doordash Stores API
   phrasing_intents:
@@ -230,8 +234,8 @@ apis:
     question: How do I close my store for orders temporarily?
   phrasing_ops: 6
   slug: doordash-stores-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Ad Groups API from Doordash — 2 operation(s) for ad groups.
   name: Doordash Ad Groups API
   phrasing_intents:
@@ -249,8 +253,8 @@ apis:
     question: What are the settings of one specific ad group?
   phrasing_ops: 4
   slug: doordash-ad-groups-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Address API from Doordash — 5 operation(s) for address.
   name: Doordash Address API
   phrasing_intents:
@@ -271,8 +275,8 @@ apis:
     question: How do I turn a full formatted address string into a saved address record?
   phrasing_ops: 5
   slug: doordash-address-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: Endpoints for mobile app related information
   name: Doordash App API
   phrasing_intents:
@@ -284,8 +288,8 @@ apis:
     question: What metadata does the storefront mobile app need to start up?
   phrasing_ops: 2
   slug: doordash-app-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Assets API from Doordash — 3 operation(s) for assets.
   name: Doordash Assets API
   phrasing_intents:
@@ -300,8 +304,8 @@ apis:
     question: What do I do once I've finished uploading the file for an ad asset?
   phrasing_ops: 3
   slug: doordash-assets-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Audit API from Doordash — 1 operation(s) for audit.
   name: Doordash Audit API
   phrasing_intents:
@@ -310,8 +314,8 @@ apis:
     question: Can I report the result of a virtual checkout audit for a delivery?
   phrasing_ops: 1
   slug: doordash-audit-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Business & Store API from Doordash — 9 operation(s) for business & store.
   name: Doordash Business & Store API
   phrasing_intents:
@@ -341,8 +345,8 @@ apis:
     question: Which Drive stores belong to a given business?
   phrasing_ops: 13
   slug: doordash-business-store-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Campaigns API from Doordash — 3 operation(s) for campaigns.
   name: Doordash Campaigns API
   phrasing_intents:
@@ -363,8 +367,8 @@ apis:
     question: Is my campaign running out of budget early, and what is recommended?
   phrasing_ops: 5
   slug: doordash-campaigns-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints for managing checkout and transactions
   name: Doordash Checkout Management Endpoints API
   phrasing_intents:
@@ -376,8 +380,8 @@ apis:
     question: Can I submit multiple checkout transactions for a store at once?
   phrasing_ops: 2
   slug: doordash-checkoutmanagementendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: For Sponsored Brand campaigns only.
   name: Doordash Creatives (SB) API
   phrasing_intents:
@@ -389,8 +393,8 @@ apis:
     question: Which sponsored brand creatives are running in my campaigns?
   phrasing_ops: 2
   slug: doordash-creatives-sb-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The DasherFeedback API from Doordash — 2 operation(s) for dasherfeedback.
   name: Doordash Dasher Feedback API
   phrasing_intents:
@@ -402,8 +406,8 @@ apis:
     question: How do I rate the Dasher who handled a delivery?
   phrasing_ops: 2
   slug: doordash-dasherfeedback-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Dataexchange API from Doordash — 2 operation(s) for dataexchange.
   name: Doordash Dataexchange API
   phrasing_intents:
@@ -415,8 +419,8 @@ apis:
     question: Where do I download a report I requested?
   phrasing_ops: 2
   slug: doordash-dataexchange-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Delivery API from Doordash — 12 operation(s) for delivery.
   name: Doordash Delivery API
   phrasing_intents:
@@ -446,8 +450,8 @@ apis:
     question: What do I call to accept a quote and start the delivery?
   phrasing_ops: 14
   slug: doordash-delivery-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The drive-redelivery API from Doordash — 1 operation(s) for drive-redelivery.
   name: Doordash Drive Redelivery API
   phrasing_intents:
@@ -469,8 +473,8 @@ apis:
     question: Which URL renders the checkout HTML for an order session?
   phrasing_ops: 2
   slug: doordash-https-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints to manage inventory/pricing and other item attributes specific to this store
   name: Doordash Inventory Management Endpoints API
   phrasing_intents:
@@ -485,8 +489,8 @@ apis:
     question: Can I update an item's price across every store in a business at once?
   phrasing_ops: 3
   slug: doordash-inventorymanagementendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints for item management
   name: Doordash Item Management Endpoints API
   phrasing_intents:
@@ -498,8 +502,8 @@ apis:
     question: Can I edit details of existing business items in bulk?
   phrasing_ops: 2
   slug: doordash-itemmanagementendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints to create jobs to support pull request flows.
   name: Doordash Job Management Endpoints API
   phrasing_intents:
@@ -508,8 +512,8 @@ apis:
     question: Can I ask for all of a store's items to be pulled from my system?
   phrasing_ops: 1
   slug: doordash-jobmanagementendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: Endpoints for JWT resources
   name: Doordash JWT API
   phrasing_intents:
@@ -518,8 +522,8 @@ apis:
     question: Where do I get a JWT for my business, business group or store integration?
   phrasing_ops: 1
   slug: doordash-jwt-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: For Sponsored Products campaigns only.
   name: Doordash Keywords (SP) API
   phrasing_intents:
@@ -531,8 +535,8 @@ apis:
     question: Which recommended keywords are new to my ad group?
   phrasing_ops: 2
   slug: doordash-keywords-sp-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: Endpoints for loyalty related resources
   name: Doordash Loyalty API
   phrasing_intents:
@@ -562,8 +566,8 @@ apis:
     question: How does a user check in at a store to earn loyalty points?
   phrasing_ops: 9
   slug: doordash-loyalty-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Menu API from Doordash — 1 operation(s) for menu.
   name: Doordash Menu API
   phrasing_intents:
@@ -572,8 +576,8 @@ apis:
     question: Which dish labels can I target by interest in a DoorDash ad campaign?
   phrasing_ops: 1
   slug: doordash-menu-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://pointofsale.doordash.com
+  baseurl_source: contract
   description: Endpoints for updating and creating menus
   name: Doordash Menu Endpoints API
   phrasing_intents:
@@ -585,8 +589,8 @@ apis:
     question: Can I update an existing menu and its hours?
   phrasing_ops: 2
   slug: doordash-menu-endpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Menu Item API from Doordash — 1 operation(s) for menu item.
   name: Doordash Menu Item API
   phrasing_intents:
@@ -595,8 +599,8 @@ apis:
     question: What options and details does a menu item have?
   phrasing_ops: 1
   slug: doordash-menu-item-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Menu V2 API from Doordash — 1 operation(s) for menu v2.
   name: Doordash Menu V2 API
   phrasing_intents:
@@ -605,8 +609,8 @@ apis:
     question: Which call loads a store's full menu for my storefront?
   phrasing_ops: 1
   slug: doordash-menu-v2-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: To retrieve business IDs available for merchant targeting.
   name: Doordash Merchants (Retailers) API
   phrasing_intents:
@@ -615,8 +619,8 @@ apis:
     question: Which merchant business IDs can I target in a DoorDash ad campaign?
   phrasing_ops: 1
   slug: doordash-merchants-retailers-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints for new verticals self-serve integration onboarding
   name: Doordash New Verticals Self Serve Integration Endpoints API
   phrasing_intents:
@@ -628,8 +632,8 @@ apis:
     question: Can I submit onboarding for many store locations in one batch?
   phrasing_ops: 2
   slug: doordash-newverticalsselfserveintegrationendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: Endpoints for order resources
   name: Doordash Order API
   phrasing_intents:
@@ -647,8 +651,8 @@ apis:
     question: What's the status of a storefront order?
   phrasing_ops: 4
   slug: doordash-order-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://pointofsale.doordash.com
+  baseurl_source: contract
   description: Endpoints for retrieving and confirming success of orders
   name: Doordash Order Endpoints API
   phrasing_intents:
@@ -669,8 +673,8 @@ apis:
     question: How do I mark a retail order as returned?
   phrasing_ops: 5
   slug: doordash-order-endpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Product Ads API from Doordash — 1 operation(s) for product ads.
   name: Doordash Product Ads API
   phrasing_intents:
@@ -685,8 +689,8 @@ apis:
     question: How do I remove a product from an ad group?
   phrasing_ops: 3
   slug: doordash-product-ads-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints for promotion management
   name: Doordash Promotion Management Endpoints API
   phrasing_intents:
@@ -698,8 +702,8 @@ apis:
     question: Can I change an existing store promotion's end time?
   phrasing_ops: 2
   slug: doordash-promotionmanagementendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Refunds API from Doordash — 1 operation(s) for refunds.
   name: Doordash Refunds API
   phrasing_intents:
@@ -708,8 +712,8 @@ apis:
     question: Can I request a refund for a delivery order?
   phrasing_ops: 1
   slug: doordash-refunds-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Report API from Doordash — 3 operation(s) for report.
   name: Doordash Report API
   phrasing_intents:
@@ -724,8 +728,8 @@ apis:
     question: Which ads reports have I created recently?
   phrasing_ops: 3
   slug: doordash-report-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: To retrieve brands and categories available for behavioral targeting.
   name: Doordash Resources API
   phrasing_intents:
@@ -734,8 +738,8 @@ apis:
     question: Which categories or brands can I target in ads?
   phrasing_ops: 1
   slug: doordash-resources-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: Endpoints for store searches
   name: Doordash Search API
   phrasing_intents:
@@ -747,8 +751,8 @@ apis:
     question: Which stores in a business group are near a location?
   phrasing_ops: 2
   slug: doordash-search-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://pointofsale.doordash.com
+  baseurl_source: contract
   description: Endpoints for store based operations
   name: Doordash Store Endpoints API
   phrasing_intents:
@@ -778,8 +782,8 @@ apis:
     question: Can I deactivate a store for a set number of hours?
   phrasing_ops: 12
   slug: doordash-store-endpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com/marketplace
+  baseurl_source: contract
   description: Endpoints for managing stores
   name: Doordash Store Management Endpoints API
   phrasing_intents:
@@ -788,8 +792,8 @@ apis:
     question: Can I update a store's regular open hours?
   phrasing_ops: 1
   slug: doordash-storemanagementendpoints-api
-- baseURL: https://openapi.doordash.com/drive/v2
-  baseurl_source: declared
+- baseURL: https://openapi.doordash.com
+  baseurl_source: contract
   description: The Targeting API from Doordash — 1 operation(s) for targeting.
   name: Doordash Targeting API
   phrasing_intents:
@@ -1186,6 +1190,31 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/doordash-drive-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/doordash/terms/doordash-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doordash-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doordash/privacy/doordash-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doordash-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doordash/eligibility/doordash-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doordash-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doordash/ai-preferences/doordash-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doordash-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doordash/data-license/doordash-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doordash-data-license.yml
 created: '2026-05-04'
 description: DoorDash is an on-demand local commerce platform whose developer program exposes its logistics and marketplace network through thirteen publicly documented REST APIs. Drive, Drive (classic) and Parcel let businesses request deliveries fulfilled by DoorDash's Dasher fleet, with Refunds, Redelivery and Dasher Feedback attached to that surface. Marketplace, Marketplace (legacy) and Item Management let merchants and retailers receive orders and synchronize menus, catalogs, inventory and promotions, while Storefront powers white-label online ordering, Reporting delivers financial and operational data exchange, and the Ads API sells sponsored placement on the marketplace. Every API authenticates with a short-lived HS256 JSON Web Token the caller signs itself, and DoorDash serves each OpenAPI definition as plain YAML from developer.doordash.com.
 examples:
@@ -1753,18 +1782,18 @@ modified: '2026-09-17'
 name: Doordash
 nav: Providers
 network: true
-overview: 'Doordash publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Businesses API, Catalog API, and 46 more. Tagged areas include Delivery, Logistics, Last Mile Delivery, On-Demand, and Food Delivery.
+overview: 'Doordash publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Addresses API, Businesses API, Catalog API, and 46 more. Tagged areas include Delivery, Logistics, Last Mile Delivery, On-Demand, and Food Delivery.
 
 
   The Doordash catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 9 JSON-LD contexts, and 3 Spectral governance rulesets.
 
 
-  Doordash''s developer surface includes authentication, documentation, engineering blog, signup flow, support, tooling, API reference, and 55 more developer resources.'
+  Doordash''s developer surface includes authentication, documentation, engineering blog, signup flow, support, tooling, API reference, and 60 more developer resources.'
 plans:
 - name: Doordash Plans Pricing
   plan_count: 3
   slug: doordash-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Doordash Rate Limits
@@ -1807,9 +1836,26 @@ rules:
   slug: doordash-spectral-rules
 score:
   band: exemplar
-  composite: 77.8
+  composite: 76.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 71.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.6
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 46
     catalog_earned: 83.0
     catalog_earned_first_party: 20.0
     catalog_gap: 32.0
@@ -1817,18 +1863,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 31.8
-    contract_quality: 69.1
+    contract_quality: 70.2
     developer_ergonomics: 74.4
     discoverability: 71.4
-    operational_transparency: 73.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 77.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1845,8 +1897,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

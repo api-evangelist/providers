@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Brokkr REST API provisions, terminates, and manages Hydra Host GPU fleets programmatically across every data center and OEM hardware stack, and exposes real-time GPU inventory. Observed live: uri-'
@@ -126,6 +130,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/hydra-host
+- group: commercial
+  href: https://artifacts.apis.io/hydrahost/terms/hydrahost-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hydrahost-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hydrahost/privacy/hydrahost-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hydrahost-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hydrahost/compliance/hydrahost-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hydrahost-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hydrahost/eligibility/hydrahost-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hydrahost-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hydrahost/ai-preferences/hydrahost-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hydrahost-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hydrahost/data-license/hydrahost-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hydrahost-data-license.yml
 created: '2026-07-17'
 description: Hydra Host is a bare-metal GPU cloud provider that rents and sells dedicated NVIDIA GPU servers (B200, H200, RTX 4090 and more) with full root access across 40+ global data centers for AI training, inference, developer platforms, and neocloud infrastructure. Its Brokkr platform — marketed as the "AI Factory Operating System" — exposes a single REST API (base https://brokkr.hydrahost.com/api/v1) to provision, terminate, and manage GPU fleets programmatically across every data center and OEM hardware stack (Quanta, Lenovo, HPE, NVIDIA), with real-time inventory, interruptible/on-demand/reserved contract terms, and single-tenant, encrypted "Confidential Metal" compute.
 image: https://hydrahost.com/images/large-og.jpg
@@ -137,35 +171,47 @@ network: true
 overview: 'Hydrahost is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GPU Cloud, Bare Metal, Artificial Intelligence, and Machine Learning.
 
 
-  Hydrahost''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, and 13 more developer resources.'
-random_paper: 22
+  Hydrahost''s developer surface includes documentation, API reference, engineering blog, pricing, signup flow, support, and 19 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 21.7
+  composite: 23.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 23.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.35
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.4
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 23.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 18.3
+    operational_transparency: 11.9
+  previous_composite: 23.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

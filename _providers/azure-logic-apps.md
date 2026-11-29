@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: low
+  confidence: medium
   gated: none
   gated_source:
   - onboarding
@@ -10,6 +10,7 @@ access_model:
   public: false
   source:
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -23,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 2
@@ -48,124 +53,124 @@ agentic_access:
   operation_count: 106
   slug: azure-logic-apps-agentic-access
   summary_line: 106 operations · 55 acting · 2 human-in-the-loop
-api_count: 1
+api_count: 2
 apis:
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountAgreements API from Azure Logic Apps — 3 operation(s) for integrationaccountagreements.
   name: Azure Logic Apps IntegrationAccountAgreements API
   slug: azure-logic-apps-integrationaccountagreements-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountAssemblies API from Azure Logic Apps — 3 operation(s) for integrationaccountassemblies.
   name: Azure Logic Apps IntegrationAccountAssemblies API
   slug: azure-logic-apps-integrationaccountassemblies-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountBatchConfigurations API from Azure Logic Apps — 2 operation(s) for integrationaccountbatchconfigurations.
   name: Azure Logic Apps IntegrationAccountBatchConfigurations API
   slug: azure-logic-apps-integrationaccountbatchconfigurations-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountCertificates API from Azure Logic Apps — 2 operation(s) for integrationaccountcertificates.
   name: Azure Logic Apps IntegrationAccountCertificates API
   slug: azure-logic-apps-integrationaccountcertificates-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountMaps API from Azure Logic Apps — 3 operation(s) for integrationaccountmaps.
   name: Azure Logic Apps IntegrationAccountMaps API
   slug: azure-logic-apps-integrationaccountmaps-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountPartners API from Azure Logic Apps — 3 operation(s) for integrationaccountpartners.
   name: Azure Logic Apps IntegrationAccountPartners API
   slug: azure-logic-apps-integrationaccountpartners-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccounts API from Azure Logic Apps — 7 operation(s) for integrationaccounts.
   name: Azure Logic Apps IntegrationAccounts API
   slug: azure-logic-apps-integrationaccounts-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountSchemas API from Azure Logic Apps — 3 operation(s) for integrationaccountschemas.
   name: Azure Logic Apps IntegrationAccountSchemas API
   slug: azure-logic-apps-integrationaccountschemas-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationAccountSessions API from Azure Logic Apps — 2 operation(s) for integrationaccountsessions.
   name: Azure Logic Apps IntegrationAccountSessions API
   slug: azure-logic-apps-integrationaccountsessions-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The integrationServiceEnvironmentManagedApi API from Azure Logic Apps — 1 operation(s) for integrationserviceenvironmentmanagedapi.
   name: Azure Logic Apps Integration Service Environment Managed API
   slug: azure-logic-apps-integrationserviceenvironmentmanagedapi-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The integrationServiceEnvironmentManagedApis API from Azure Logic Apps — 2 operation(s) for integrationserviceenvironmentmanagedapis.
   name: Azure Logic Apps Integration Service Environment Managed APIs API
   slug: azure-logic-apps-integrationserviceenvironmentmanagedapis-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The integrationServiceEnvironmentNetworkHealth API from Azure Logic Apps — 1 operation(s) for integrationserviceenvironmentnetworkhealth.
   name: Azure Logic Apps Integration Service Environment Network Health API
   slug: azure-logic-apps-integrationserviceenvironmentnetworkhealth-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The integrationServiceEnvironmentRestart API from Azure Logic Apps — 1 operation(s) for integrationserviceenvironmentrestart.
   name: Azure Logic Apps Integration Service Environment Restart API
   slug: azure-logic-apps-integrationserviceenvironmentrestart-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The IntegrationServiceEnvironments API from Azure Logic Apps — 3 operation(s) for integrationserviceenvironments.
   name: Azure Logic Apps IntegrationServiceEnvironments API
   slug: azure-logic-apps-integrationserviceenvironments-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The integrationServiceEnvironmentSkus API from Azure Logic Apps — 1 operation(s) for integrationserviceenvironmentskus.
   name: Azure Logic Apps Integration Service Environment Skus API
   slug: azure-logic-apps-integrationserviceenvironmentskus-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Operations API from Azure Logic Apps — 1 operation(s) for operations.
   name: Azure Logic Apps Operations API
   slug: azure-logic-apps-operations-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The WorkflowRunActions API from Azure Logic Apps — 12 operation(s) for workflowrunactions.
   name: Azure Logic Apps WorkflowRunActions API
   slug: azure-logic-apps-workflowrunactions-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The WorkflowRunOperations API from Azure Logic Apps — 1 operation(s) for workflowrunoperations.
   name: Azure Logic Apps WorkflowRunOperations API
   slug: azure-logic-apps-workflowrunoperations-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Workflows API from Azure Logic Apps — 12 operation(s) for workflows.
   name: Azure Logic Apps Workflows API
   slug: azure-logic-apps-workflows-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The WorkflowTriggerHistories API from Azure Logic Apps — 3 operation(s) for workflowtriggerhistories.
   name: Azure Logic Apps WorkflowTriggerHistories API
   slug: azure-logic-apps-workflowtriggerhistories-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Workflow Runs API from Azure Logic Apps — 3 operation(s) for workflow runs.
   name: Azure Logic Apps Workflow Runs API
   slug: azure-logic-apps-workflow-runs-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Workflow Triggers API from Azure Logic Apps — 8 operation(s) for workflow triggers.
   name: Azure Logic Apps Workflow Triggers API
   slug: azure-logic-apps-workflow-triggers-api
 - baseURL: https://management.azure.com
-  baseurl_source: spec
+  baseurl_source: declared
   description: The Workflow Versions API from Azure Logic Apps — 2 operation(s) for workflow versions.
   name: Azure Logic Apps Workflow Versions API
   slug: azure-logic-apps-workflow-versions-api
-artifact_total: 143
+artifact_total: 194
 collections:
 - collection_type: open
   name: LogicManagementClient IntegrationAccountAgreements API
@@ -237,6 +242,113 @@ collections:
   name: LogicManagementClient IntegrationAccountAgreements WorkflowVersions API
   slug: open-azure-logic-apps-workflowversions-api
 common:
+- group: build
+  href: https://artifacts.apis.io/azure-logic-apps/cli/azure-logic-apps-cli.yml
+  title: ''
+  type: CLI
+  url: cli/azure-logic-apps-cli.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/conventions/azure-logic-apps-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/azure-logic-apps-conventions.yml
+- group: operate
+  href: https://artifacts.apis.io/azure-logic-apps/lifecycle/azure-logic-apps-lifecycle.yml
+  title: ''
+  type: Deprecation
+  url: lifecycle/azure-logic-apps-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/lifecycle/azure-logic-apps-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/azure-logic-apps-lifecycle.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://learn.microsoft.com/en-us/azure/logic-apps/quickstart-create-example-consumption-workflow
+- group: auth
+  href: https://artifacts.apis.io/azure-logic-apps/well-known/azure-logic-apps-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/azure-logic-apps-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/azure-logic-apps/well-known/azure-logic-apps-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/azure-logic-apps-well-known.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/rules/azure-logic-apps-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-logic-apps-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/rules/azure-logic-apps-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-logic-apps-rules.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/rules/azure-logic-apps-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/azure-logic-apps-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/json-ld/azure-logic-apps-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/azure-logic-apps-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/vocabulary/azure-logic-apps-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/azure-logic-apps-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/data-model/azure-logic-apps-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/azure-logic-apps-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/errors/azure-logic-apps-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/azure-logic-apps-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/azure-logic-apps/conformance/azure-logic-apps-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/azure-logic-apps-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/azure-logic-apps/llms/azure-logic-apps-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/azure-logic-apps-llms.txt
+- group: other
+  href: https://artifacts.apis.io/azure-logic-apps/hosts/azure-logic-apps-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/azure-logic-apps-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/azure-logic-apps/vendors/azure-logic-apps-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/azure-logic-apps-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/azure-logic-apps/packages/azure-logic-apps-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/azure-logic-apps-packages.yml
+- group: build
+  href: https://artifacts.apis.io/azure-logic-apps/packages/azure-logic-apps-packages.yml
+  title: ''
+  type: Packages
+  url: packages/azure-logic-apps-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://developer.microsoft.com/en-us/changelog
 - group: commercial
   href: https://artifacts.apis.io/azure-logic-apps/plans/azure-logic-apps-plans-pricing.yml
   title: ''
@@ -322,22 +434,10 @@ common:
   title: ''
   type: Documentation
   url: https://learn.microsoft.com/en-us/azure/logic-apps/
-- group: design
+- group: docs
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/azure-logic-apps/refs/heads/main/rules/azure-logic-apps-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/azure-logic-apps/refs/heads/main/vocabulary/azure-logic-apps-vocabulary.yaml
-- group: design
-  title: ''
-  type: JSONLD
-  url: https://raw.githubusercontent.com/api-evangelist/azure-logic-apps/refs/heads/main/json-ld/azure-logic-apps-context.jsonld
-- group: agent
-  title: ''
-  type: LlmsText
-  url: https://azure.microsoft.com/llms.txt
+  type: APIReference
+  url: https://learn.microsoft.com/en-us/rest/api/logic/
 created: '2026-03-27'
 description: Azure Logic Apps is a cloud-based integration platform that enables you to create and run automated workflows integrating apps, data, services, and systems across cloud and on-premises environments.
 examples:
@@ -519,6 +619,156 @@ json_schemas:
 - name: AS2ValidationSettings
   property_count: 10
   slug: azure-logic-apps-as2-validation-settings
+- name: AssemblyCollection
+  property_count: 1
+  slug: azure-logic-apps-assembly-collection
+- name: AssemblyDefinition
+  property_count: 6
+  slug: azure-logic-apps-assembly-definition
+- name: BatchConfigurationCollection
+  property_count: 1
+  slug: azure-logic-apps-batch-configuration-collection
+- name: BatchConfiguration
+  property_count: 6
+  slug: azure-logic-apps-batch-configuration
+- name: GenerateUpgradedDefinitionParameters
+  property_count: 1
+  slug: azure-logic-apps-generate-upgraded-definition-parameters
+- name: GetCallbackUrlParameters
+  property_count: 2
+  slug: azure-logic-apps-get-callback-url-parameters
+- name: IntegrationAccountAgreementListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-agreement-list-result
+- name: IntegrationAccountAgreement
+  property_count: 6
+  slug: azure-logic-apps-integration-account-agreement
+- name: IntegrationAccountCertificateListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-certificate-list-result
+- name: IntegrationAccountCertificate
+  property_count: 6
+  slug: azure-logic-apps-integration-account-certificate
+- name: IntegrationAccountListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-list-result
+- name: IntegrationAccountMapListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-map-list-result
+- name: IntegrationAccountMap
+  property_count: 6
+  slug: azure-logic-apps-integration-account-map
+- name: IntegrationAccountPartnerListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-partner-list-result
+- name: IntegrationAccountPartner
+  property_count: 6
+  slug: azure-logic-apps-integration-account-partner
+- name: IntegrationAccountSchemaListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-schema-list-result
+- name: IntegrationAccountSchema
+  property_count: 6
+  slug: azure-logic-apps-integration-account-schema
+- name: IntegrationAccount
+  property_count: 7
+  slug: azure-logic-apps-integration-account
+- name: IntegrationAccountSessionListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-account-session-list-result
+- name: IntegrationAccountSession
+  property_count: 6
+  slug: azure-logic-apps-integration-account-session
+- name: IntegrationServiceEnvironmentListResult
+  property_count: 2
+  slug: azure-logic-apps-integration-service-environment-list-result
+- name: IntegrationServiceEnvironmentNetworkHealth
+  property_count: 0
+  slug: azure-logic-apps-integration-service-environment-network-health
+- name: IntegrationServiceEnvironment
+  property_count: 7
+  slug: azure-logic-apps-integration-service-environment
+- name: IntegrationServiceEnvironmentSkuList
+  property_count: 2
+  slug: azure-logic-apps-integration-service-environment-sku-list
+- name: JsonSchema
+  property_count: 2
+  slug: azure-logic-apps-json-schema
+- name: KeyVaultKeyCollection
+  property_count: 2
+  slug: azure-logic-apps-key-vault-key-collection
+- name: ListKeyVaultKeysDefinition
+  property_count: 2
+  slug: azure-logic-apps-list-key-vault-keys-definition
+- name: ManagedApiListResult
+  property_count: 2
+  slug: azure-logic-apps-managed-api-list-result
+- name: ManagedApi
+  property_count: 6
+  slug: azure-logic-apps-managed-api
+- name: OperationListResult
+  property_count: 2
+  slug: azure-logic-apps-operation-list-result
+- name: RegenerateActionParameter
+  property_count: 1
+  slug: azure-logic-apps-regenerate-action-parameter
+- name: RequestHistoryListResult
+  property_count: 2
+  slug: azure-logic-apps-request-history-list-result
+- name: RequestHistory
+  property_count: 6
+  slug: azure-logic-apps-request-history
+- name: SetTriggerStateActionDefinition
+  property_count: 1
+  slug: azure-logic-apps-set-trigger-state-action-definition
+- name: TrackingEventsDefinition
+  property_count: 3
+  slug: azure-logic-apps-tracking-events-definition
+- name: WorkflowListResult
+  property_count: 2
+  slug: azure-logic-apps-workflow-list-result
+- name: WorkflowRunActionListResult
+  property_count: 2
+  slug: azure-logic-apps-workflow-run-action-list-result
+- name: WorkflowRunActionRepetitionDefinitionCollection
+  property_count: 2
+  slug: azure-logic-apps-workflow-run-action-repetition-definition-collection
+- name: WorkflowRunActionRepetitionDefinition
+  property_count: 6
+  slug: azure-logic-apps-workflow-run-action-repetition-definition
+- name: WorkflowRunAction
+  property_count: 4
+  slug: azure-logic-apps-workflow-run-action
+- name: WorkflowRunListResult
+  property_count: 2
+  slug: azure-logic-apps-workflow-run-list-result
+- name: WorkflowRun
+  property_count: 4
+  slug: azure-logic-apps-workflow-run
+- name: Workflow
+  property_count: 6
+  slug: azure-logic-apps-workflow
+- name: WorkflowTriggerCallbackUrl
+  property_count: 6
+  slug: azure-logic-apps-workflow-trigger-callback-url
+- name: WorkflowTriggerHistoryListResult
+  property_count: 2
+  slug: azure-logic-apps-workflow-trigger-history-list-result
+- name: WorkflowTriggerHistory
+  property_count: 4
+  slug: azure-logic-apps-workflow-trigger-history
+- name: WorkflowTriggerListResult
+  property_count: 2
+  slug: azure-logic-apps-workflow-trigger-list-result
+- name: WorkflowTrigger
+  property_count: 4
+  slug: azure-logic-apps-workflow-trigger
+- name: WorkflowVersionListResult
+  property_count: 2
+  slug: azure-logic-apps-workflow-version-list-result
+- name: WorkflowVersion
+  property_count: 6
+  slug: azure-logic-apps-workflow-version
 json_structures:
 - name: Azure Logic Apps Agreement Content Structure
   property_count: 3
@@ -620,20 +870,20 @@ modified: '2026-05-19'
 name: Azure Logic Apps
 nav: Providers
 network: true
-overview: 'Azure Logic Apps publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including IntegrationAccountAgreements API, IntegrationAccountAssemblies API, IntegrationAccountBatchConfigurations API, and 20 more. Tagged areas include Microsoft Azure, Integration, iPaaS, and Workflows.
+overview: 'Azure Logic Apps publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including IntegrationAccountAgreements API, IntegrationAccountAssemblies API, IntegrationAccountBatchConfigurations API, and 20 more. Tagged areas include Microsoft Azure, Integration, iPaaS, and Workflows.
 
 
-  The Azure Logic Apps catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Azure Logic Apps catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Azure Logic Apps'' developer surface includes developer portal, pricing, engineering blog, support, authentication, documentation, and 17 more developer resources.'
+  Azure Logic Apps'' developer surface includes CLI, getting-started guide, changelog, developer portal, pricing, engineering blog, support, and 35 more developer resources.'
 plans:
 - name: Azure Logic Apps Plans Pricing
   plan_count: 0
   slug: azure-logic-apps-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
-- limit_count: 5
+- limit_count: 4
   name: Azure Logic Apps Rate Limits
   slug: azure-logic-apps-rate-limits
 rules:
@@ -648,6 +898,18 @@ rules:
     info: 2
     warn: 3
   slug: azure-logic-apps-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 99
+  extends:
+  - spectral:oas
+  name: Azure Logic Apps API Rules
+  rule_count: 58
+  severity_counts:
+    error: 43
+    hint: 0
+    info: 4
+    warn: 11
+  slug: azure-logic-apps-rules
 - authorship: generated
   effective_rule_count: 59
   extends:
@@ -666,39 +928,58 @@ scopes:
   slug: azure-logic-apps-scopes
   summary_line: 1 scope · implicit
 score:
-  band: developing
-  composite: 49.4
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 55.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.65
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 45.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 70.0
+    artifact_dirs: 37
+    catalog_earned: 68.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
-    contract_governance: 27.3
-    contract_quality: 57.4
-    developer_ergonomics: 50.0
-    discoverability: 53.6
-    operational_transparency: 36.8
-  previous_composite: 48.1
+    access_clarity: 25.5
+    contract_governance: 31.8
+    contract_quality: 61.4
+    developer_ergonomics: 71.4
+    discoverability: 66.1
+    operational_transparency: 78.6
+  previous_composite: 60.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 23
+      marker_coverage: 0.0
+      total: 47
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -712,7 +993,7 @@ security:
 - kind: domain-security
   name: Azure Logic Apps Domain Security
   slug: azure-logic-apps-domain-security
-  summary_line: TLSv1.3 · DMARC
+  summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
   name: Azure Logic Apps Vulnerability Disclosure
   slug: azure-logic-apps-vulnerability-disclosure

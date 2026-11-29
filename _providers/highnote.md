@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.0
-  scored_at: '2026-11-06'
+  score: 30.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -286,6 +290,31 @@ common:
   title: ''
   type: AgentSkills
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/highnote/terms/highnote-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/highnote-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/highnote/privacy/highnote-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/highnote-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/highnote/deprecation/highnote-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/highnote-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/highnote/eligibility/highnote-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/highnote-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/highnote/data-license/highnote-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/highnote-data-license.yml
 created: '2026-06-20'
 description: Highnote is a modern, unified embedded-finance and banking-as-a-service platform for card issuing, card acquiring, credit, and real-time money movement, with a built-in real-time programmable ledger and full program management. The entire platform is driven by a single GraphQL API at https://api.us.highnote.com/graphql (test https://api.us.test.highnote.com/graphql), authenticated with a base64-encoded API key over HTTP Basic auth. One endpoint covers card products, US person and business account holders (KYC/KYB onboarding), financial accounts and credit lines, virtual/physical/tokenized payment cards, transaction authorization and clearing, disputes, spend and velocity rules, collaborative authorization, multi-rail money movement (ACH, wire, RTP, push-to-card), and outbound webhook event notifications. Highnote is a US-based platform serving digital-first businesses embedding financial products; access is enterprise, contract-gated, with self-serve dashboard signup and a test
   environment.
@@ -313,7 +342,7 @@ overview: 'Highnote publishes 1 API contract indexed on the [APIs.io](https://ap
   The Highnote catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Highnote''s developer surface includes API reference, authentication, documentation, engineering blog, pricing, support, getting-started guide, and 39 more developer resources.'
+  Highnote''s developer surface includes API reference, authentication, documentation, engineering blog, pricing, support, getting-started guide, and 44 more developer resources.'
 plans:
 - name: Highnote Plans Pricing
   plan_count: 3
@@ -321,7 +350,7 @@ plans:
 - name: Highnote Price Estimates
   plan_count: 0
   slug: highnote-price-estimates
-random_paper: 14
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Highnote Rate Limits
@@ -341,9 +370,26 @@ rules:
   slug: highnote-rules
 score:
   band: exemplar
-  composite: 69.4
+  composite: 68.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.48
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 43
     catalog_earned: 58.5
     catalog_earned_first_party: 12.0
     catalog_gap: 56.5
@@ -351,12 +397,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 87.2
     contract_governance: 31.8
     contract_quality: 62.1
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 55.3
+    operational_transparency: 61.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -364,7 +410,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 69.4
+  previous_composite: 68.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -380,9 +426,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 39.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

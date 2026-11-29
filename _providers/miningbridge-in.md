@@ -1,0 +1,163 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 33.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for MiningBridge intelligence data
+  name: MiningBridge API
+  slug: miningbridge-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/miningbridge-in/llms/miningbridge-in-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/miningbridge-in-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/miningbridge-in/well-known/miningbridge-in-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/miningbridge-in-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/miningbridge-in/hosts/miningbridge-in-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/miningbridge-in-hosts.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://intel.miningbridge.com/register
+- group: auth
+  href: https://artifacts.apis.io/miningbridge-in/security/miningbridge-in-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/miningbridge-in-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://miningbridge.com/
+coverage:
+  checked: '2026-11-18'
+  detail: The provider's site returns HTML for typical OpenAPI URLs, offering no machine‑readable contract.
+  evidence:
+  - status: 200
+    url: https://miningbridge.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-18'
+description: MiningBridge provides critical mineral intelligence, mapping supply chains from mine to machine. The platform tracks 65 minerals, offers AI‑driven analytics, trade‑desk modeling, and real‑time data for investors, manufacturers, and policymakers. Free tier available; paid plans add deeper insights and API access.
+layout: provider
+modified: '2026-11-18'
+name: MiningBridge
+nav: Providers
+network: true
+overview: 'MiningBridge is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Critical Minerals, Artificial Intelligence, Data Platform, and Supply Chain.
+
+
+  MiningBridge''s developer surface includes signup flow and 5 more developer resources.'
+random_paper: 15
+score:
+  band: emerging
+  composite: 14.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    base: 16.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.79
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 35.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 80.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 10.6
+    contract_governance: 0.0
+    contract_quality: 28.6
+    developer_ergonomics: 0.0
+    discoverability: 69.6
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 14.8
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: MiningBridge Domain Security
+  slug: miningbridge-in-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: miningbridge-in
+tags:
+- Company
+- Critical Minerals
+- Artificial Intelligence
+- Data Platform
+- Supply Chain
+website: https://miningbridge.com/
+---

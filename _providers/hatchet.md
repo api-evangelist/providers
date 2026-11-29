@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 59
   human_in_the_loop: 1
@@ -186,7 +190,7 @@ apis:
   description: The Health Check API from Hatchet — 2 operation(s) for health check.
   name: Hatchet Health Check API
   slug: hatchet-health-check-api
-artifact_total: 164
+artifact_total: 182
 collections:
 - collection_type: postman
   name: Hatchet API Token API
@@ -508,6 +512,11 @@ common:
   title: SOC 2 Type II (platform) + HIPAA (Scale and above)
   type: Compliance
   url: https://hatchet.run/pricing
+- group: other
+  href: https://artifacts.apis.io/hatchet/compliance/hatchet-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hatchet-compliance.yml
 created: '2026-03-27'
 description: Hatchet is an open-source distributed task queue and workflow orchestration engine for background jobs, AI agents, and durable workflows. It is Postgres-backed, MIT-licensed, and ships with first-class SDKs for Python, TypeScript, Go, and Ruby plus a managed offering (Hatchet Cloud) and a self-hostable engine (Docker Compose, Hatchet Lite, Helm chart). The platform separates the orchestration engine from worker execution so workers can run on the operator's own infrastructure (Kubernetes, ECS, Render, Railway, Porter, or any container platform).
 examples:
@@ -612,12 +621,54 @@ json_schemas:
 - name: APIToken
   property_count: 3
   slug: hatchet-api-token
+- name: APIErrors
+  property_count: 1
+  slug: hatchet-apierrors
+- name: APIMeta
+  property_count: 8
+  slug: hatchet-apimeta
+- name: CreateSNSIntegrationRequest
+  property_count: 1
+  slug: hatchet-create-snsintegration-request
+- name: FeatureFlagEvaluationResult
+  property_count: 1
+  slug: hatchet-feature-flag-evaluation-result
+- name: ListAPIMetaIntegration
+  property_count: 0
+  slug: hatchet-list-apimeta-integration
+- name: ListSlackWebhooks
+  property_count: 2
+  slug: hatchet-list-slack-webhooks
+- name: ListSNSIntegrations
+  property_count: 2
+  slug: hatchet-list-snsintegrations
+- name: OtelSpanList
+  property_count: 3
+  slug: hatchet-otel-span-list
 - name: RateLimit
   property_count: 6
   slug: hatchet-rate-limit
+- name: SNSIntegration
+  property_count: 4
+  slug: hatchet-snsintegration
+- name: TenantInvite
+  property_count: 6
+  slug: hatchet-tenant-invite
 - name: Tenant
   property_count: 9
   slug: hatchet-tenant
+- name: UpdateTenantInviteRequest
+  property_count: 1
+  slug: hatchet-update-tenant-invite-request
+- name: V1CELDebugRequest
+  property_count: 4
+  slug: hatchet-v1-celdebug-request
+- name: V1CELDebugResponse
+  property_count: 3
+  slug: hatchet-v1-celdebug-response
+- name: V1DurableEventLogList
+  property_count: 0
+  slug: hatchet-v1-durable-event-log-list
 - name: V1Event
   property_count: 11
   slug: hatchet-v1-event
@@ -639,6 +690,18 @@ json_schemas:
 - name: V1WorkflowRun
   property_count: 15
   slug: hatchet-v1-workflow-run
+- name: WebhookWorkerCreateRequest
+  property_count: 3
+  slug: hatchet-webhook-worker-create-request
+- name: WebhookWorkerCreated
+  property_count: 4
+  slug: hatchet-webhook-worker-created
+- name: WebhookWorkerListResponse
+  property_count: 2
+  slug: hatchet-webhook-worker-list-response
+- name: WebhookWorkerRequestListResponse
+  property_count: 1
+  slug: hatchet-webhook-worker-request-list-response
 - name: Worker
   property_count: 16
   slug: hatchet-worker
@@ -692,18 +755,18 @@ modified: '2026-10-06'
 name: Hatchet
 nav: Providers
 network: true
-overview: 'Hatchet publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Token API, CEL API, Durable Tasks API, and 24 more. Tagged areas include Task Queue, Workflow Engine, Durable Execution, Background Tasks, and AI Agents.
+overview: 'Hatchet publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including API Token API, CEL API, Durable Tasks API, and 24 more. Tagged areas include Task Queue, Workflow Engine, Durable Execution, Background Tasks, and AI Agents.
 
 
   The Hatchet catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Hatchet''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, tooling, and 30 more developer resources.'
+  Hatchet''s developer surface includes authentication, documentation, pricing, engineering blog, CLI, tooling, and 31 more developer resources.'
 plans:
 - name: Hatchet Plans Pricing
   plan_count: 2
   slug: hatchet-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 6
   name: Hatchet Rate Limits
@@ -734,9 +797,31 @@ rules:
   slug: hatchet-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 15.1
+      score: 21.6
+      weight: 0.15
+    - against: base
+      contribution: 3.1
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.33
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 28
     catalog_earned: 80.0
     catalog_earned_first_party: 8.0
     catalog_gap: 35.0
@@ -744,16 +829,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 42.6
     contract_governance: 27.3
-    contract_quality: 64.4
+    contract_quality: 66.5
     developer_ergonomics: 67.9
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 57.9
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     contracts:
@@ -767,8 +852,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

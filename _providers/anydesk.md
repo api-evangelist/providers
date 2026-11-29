@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The my.anydesk I REST API automates retrieval and management of AnyDesk account data from the my.anydesk management console: license and account details, registered clients and their aliases/online st'
@@ -138,6 +142,16 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/anydesk-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/anydesk/privacy/anydesk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anydesk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anydesk/compliance/anydesk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anydesk-compliance.yml
 created: '2026-07-17'
 description: AnyDesk is a German remote desktop and remote access software company whose clients provide cross-platform remote control, unattended access, remote support and file transfer for Windows, macOS, Linux, Android and iOS. For administrators, the my.anydesk management console centralizes license, client, address book and session management, and exposes a JSON-over-HTTPS REST API (my.anydesk I REST API, v1.1.1) that automates retrieval and management of account data — license and account details, registered clients, session history and comments, aliases and address books — so teams can integrate AnyDesk with billing, ticketing and session-logging systems. AnyDesk ships an official open-source Python library for the API and supports SSO/SAML for console access.
 image: https://anydesk.com/favicon.ico
@@ -149,13 +163,24 @@ network: true
 overview: 'AnyDesk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Remote Work, Remote Desktop, Remote Access, and Remote Support.
 
 
-  AnyDesk''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, pricing, and 14 more developer resources.'
-random_paper: 7
+  AnyDesk''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, signup flow, pricing, and 16 more developer resources.'
+random_paper: 23
 score:
   band: thin
-  composite: 32.7
+  composite: 32.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 31.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.18
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -163,18 +188,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 32.7
+  previous_composite: 32.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -187,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,11 +223,11 @@ score:
 screenshot: https://apis.io/screenshots/anydesk/anydesk-2026-07-25T200502.png
 security:
 - kind: authentication
-  name: Anydesk Authentication
+  name: AnyDesk Authentication
   slug: anydesk-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Anydesk Domain Security
+  name: AnyDesk Domain Security
   slug: anydesk-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: anydesk

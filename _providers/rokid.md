@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Rokid Glass3 / Sprite Enterprise cloud API. Device registration lookup and real-time telemetry, message push to glasses, paged AI agent chat logs, RTC remote-collaboration meeting history and part
@@ -183,6 +187,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/rokid/terms/rokid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rokid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rokid/privacy/rokid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rokid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rokid/eligibility/rokid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rokid-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rokid/data-license/rokid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rokid-data-license.yml
 created: '2026-08-05'
 description: Rokid is a Chinese AR and AI wearables company that designs smart glasses and the operating system that runs on them. Its consumer line spans Rokid Glasses, Rokid AI Glasses Style, Rokid AR Spatial and Rokid Max 2, and its enterprise line is Rokid Glass3 / Sprite, backed by the YodaOS and YodaOS-Sprite operating systems. Rokid exposes three distinct developer surfaces. The Sprite Enterprise cloud OpenAPI at api.rokid.com covers device management, message push to glasses, AI agent chat logs, RTC remote-collaboration meeting history and AI work-assistant task records, authenticated with a bearer API key issued by sales. Terminal SDKs for the glasses and the companion phone are distributed from Rokid's own Maven repository at maven.rokid.com, with a dated release changelog and a provider-published Agent Skill package for AI coding tools. Separately, the global storefront implements the Universal Commerce Protocol with a live MCP endpoint, an llms.txt and an agents.md for buying
   agents.
@@ -199,13 +223,24 @@ network: true
 overview: 'Rokid is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Smart Glasses, Augmented Reality, Wearables, Artificial Intelligence, and Spatial Computing.
 
 
-  Rokid''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 22 more developer resources.'
-random_paper: 9
+  Rokid''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, authentication, and 26 more developer resources.'
+random_paper: 17
 score:
   band: developing
-  composite: 42.6
+  composite: 45.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 44.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.13
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -213,18 +248,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 42.6
+  previous_composite: 45.1
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -234,9 +269,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -96,6 +100,21 @@ common:
   title: ''
   type: Security
   url: https://plancraft.com/.well-known/security.txt
+- group: commercial
+  href: https://artifacts.apis.io/plancraft/terms/plancraft-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/plancraft-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/plancraft/privacy/plancraft-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/plancraft-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/plancraft/eligibility/plancraft-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/plancraft-eligibility.yml
 created: '2026-07-17'
 description: plancraft is a German cloud-based business management software for craftspeople and trades businesses (Handwerk). It digitizes administrative workflows end to end — quote and estimate creation, project planning, time tracking, on-site documentation, material and labor costing, and invoicing — inside one integrated platform aimed at small and mid-sized construction and trade companies. plancraft supports DATEV export for tax/accounting workflows and DATANORM and GAEB catalog imports for material data and tender processing. It is a venture-backed SaaS company (portfolio company of Creandum). As of this enrichment pass plancraft publishes no public developer API, SDK, or OpenAPI surface — integrations are delivered as prebuilt connectors and standardized file-format import/export.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/plancraft.png
@@ -107,13 +126,24 @@ network: true
 overview: 'plancraft is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Software-as-a-Service, Construction, Trade, and Handwerk.
 
 
-  plancraft''s developer surface includes support, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  plancraft''s developer surface includes support, engineering blog, pricing, signup flow, and 12 more developer resources.'
 random_paper: 19
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 15.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.92
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -121,12 +151,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 5.3
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -135,15 +165,16 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 14.4
+  previous_composite: 15.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -152,11 +183,11 @@ score:
 screenshot: https://apis.io/screenshots/plancraft/plancraft-2026-09-02T151424.png
 security:
 - kind: domain-security
-  name: Plancraft Domain Security
+  name: plancraft Domain Security
   slug: plancraft-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Plancraft Vulnerability Disclosure
+  name: plancraft Vulnerability Disclosure
   slug: plancraft-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: plancraft

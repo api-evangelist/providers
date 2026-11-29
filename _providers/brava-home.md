@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.1
-  scored_at: '2026-11-06'
+  score: 3.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Agentic-commerce surface for Brava's Shopify storefront. The store publishes a Universal Commerce Protocol (UCP) merchant profile at /.well-known/ucp and a native Model Context Protocol (MCP) endpoint
@@ -100,6 +104,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/brava-home-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/brava-home/terms/brava-home-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brava-home-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brava-home/privacy/brava-home-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brava-home-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brava-home/eligibility/brava-home-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brava-home-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/brava-home/ai-preferences/brava-home-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/brava-home-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/brava-home/data-license/brava-home-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/brava-home-data-license.yml
 created: '2026-07-17'
 description: Brava Home, Inc. is a Redwood City, California consumer-hardware company that makes the Brava smart countertop oven — a connected cooking appliance that uses its patented Pure Light infrared-lamp technology to sear, bake, air-fry, dehydrate, toast, reheat, and slow-cook, controlled through the Brava Home mobile app and a guided recipe platform. Brava sells direct-to-consumer through a Shopify storefront at shop.brava.com. Brava does not publish a public developer/device API; its machine-facing surface is agentic commerce — the storefront exposes a Shopify-native Universal Commerce Protocol (UCP) profile at /.well-known/ucp and a Model Context Protocol (MCP) endpoint so shopping agents can search the catalog, build carts, and drive buyer-approved checkout. Originally added to the API Evangelist network as a cowboy-ventures portfolio lead, this profile has been enriched from Brava's real public surface.
 image: https://shop.brava.com/cdn/shop/files/favicon180x180_180x180.png?v=1622467377
@@ -115,13 +144,24 @@ network: true
 overview: 'Brava Home is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Smart Home, Kitchen, and Cooking.
 
 
-  Brava Home''s developer surface includes pricing, engineering blog, support, signup flow, and 9 more developer resources.'
-random_paper: 10
+  Brava Home''s developer surface includes pricing, engineering blog, support, signup flow, and 14 more developer resources.'
+random_paper: 6
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 19.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.05
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -129,13 +169,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 17.7
+  previous_composite: 18.0
   provenance:
     mcp: platform-generated
   regulatory:
@@ -143,9 +183,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

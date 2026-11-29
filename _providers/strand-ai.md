@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 7
+- acting_count: 6
   human_in_the_loop: 0
-  name: Strand Ai Agentic Access
+  name: Strand AI Agentic Access
   operation_count: 11
   slug: strand-ai-agentic-access
-  summary_line: 11 operations · 7 acting
+  summary_line: 11 operations · 6 acting
 api_count: 1
 apis:
 - baseURL: https://app.strandai.com/api/v1
@@ -82,6 +86,11 @@ collections:
   name: Strand AI Platform Jobs Uploads API
   slug: open-strand-ai-uploads-api
 common:
+- group: other
+  href: https://artifacts.apis.io/strand-ai/capabilities/strand-ai-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/strand-ai-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/strand-ai/plans/strand-ai-plans-pricing.yml
   title: ''
@@ -211,18 +220,18 @@ modified: '2026-10-06'
 name: Strand AI
 nav: Providers
 network: true
-overview: 'Strand AI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Jobs API, Predict API, Samples API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Life Sciences, and Spatial Biology.
+overview: 'Strand AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Jobs API, Predict API, Samples API, and 1 more. Tagged areas include Company, Artificial Intelligence, Machine Learning, Life Sciences, and Spatial Biology.
 
 
   The Strand AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Strand AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, changelog, and 19 more developer resources.'
+  Strand AI''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, authentication, changelog, and 20 more developer resources.'
 plans:
-- name: Strand Ai Plans Pricing
+- name: Strand AI Plans Pricing
   plan_count: 0
   slug: strand-ai-plans-pricing
-random_paper: 11
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -238,9 +247,26 @@ rules:
   slug: strand-ai-rules
 score:
   band: thin
-  composite: 37.7
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.6
+      facet: regulatory
+      mean: 12.1
+      score: 8.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.16
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -248,13 +274,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 8.5
     contract_governance: 18.2
-    contract_quality: 46.2
+    contract_quality: 52.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 37.7
+    operational_transparency: 26.2
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,9 +296,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -280,11 +306,11 @@ score:
 screenshot: https://apis.io/screenshots/strand-ai/strand-ai-2026-09-02T160944.png
 security:
 - kind: authentication
-  name: Strand Ai Authentication
+  name: Strand AI Authentication
   slug: strand-ai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Strand Ai Domain Security
+  name: Strand AI Domain Security
   slug: strand-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

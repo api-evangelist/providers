@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Microsoft Quantum Agentic Access
+  name: Microsoft Azure Quantum Agentic Access
   operation_count: 27
   slug: microsoft-quantum-agentic-access
   summary_line: 27 operations · 13 acting
@@ -419,10 +423,6 @@ common:
   title: ''
   type: Signup
   url: https://azure.microsoft.com/en-us/free/students/
-- group: docs
-  title: ''
-  type: Documentation
-  url: https://learn.microsoft.com/en-us/azure/quantum/credits
 - group: operate
   title: ''
   type: StatusPage
@@ -431,10 +431,6 @@ common:
   title: ''
   type: TrustCenter
   url: https://www.microsoft.com/en-us/trust-center
-- group: commercial
-  title: ''
-  type: TermsOfService
-  url: https://learn.microsoft.com/en-us/legal/azure-quantum/
 - group: commercial
   title: ''
   type: TermsOfService
@@ -598,6 +594,31 @@ common:
   title: ''
   type: FinOps
   url: finops/microsoft-quantum-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-quantum/terms/microsoft-quantum-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-quantum-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-quantum/privacy/microsoft-quantum-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-quantum-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-quantum/eligibility/microsoft-quantum-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-quantum-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-quantum/ai-preferences/microsoft-quantum-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-quantum-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-quantum/data-license/microsoft-quantum-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-quantum-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Microsoft Azure Quantum is Microsoft's cloud quantum computing service — an open, multi-vendor platform that provides access to quantum hardware from IonQ, Quantinuum, Pasqal, and Rigetti alongside Microsoft's own Q# programming language, Quantum Development Kit (QDK), and post-layout fault-tolerant Resource Estimator. The Azure Quantum Workspace REST API exposes jobs, sessions, providers, quotas, items, and storage surfaces; the Microsoft.Quantum ARM provider handles workspace provisioning. The QDK is free and open source, ships as a VS Code extension and Python package, and supports Q#, Qiskit, Cirq, and OpenQASM. Azure Quantum Elements layers in chemistry, materials, and HPC simulation for scientific discovery, with Copilot-assisted workflows on quantum.microsoft.com.
 examples:
@@ -626,7 +647,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Quantum Finops
+  name: Microsoft Azure Quantum Finops
   primary_unit: 1-qubit-gate shot
   service_category: ''
   slug: microsoft-quantum-finops
@@ -652,24 +673,24 @@ modified: '2026-05-25'
 name: Microsoft Azure Quantum
 nav: Providers
 network: true
-overview: 'Microsoft Azure Quantum publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Offerings API, Operations API, Subscriptions API, and 5 more. Tagged areas include Quantum, Quantum Computing, Microsoft Azure, Microsoft, and Q#.
+overview: 'Microsoft Azure Quantum publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Offerings API, Operations API, Subscriptions API, and 5 more. Tagged areas include Quantum, Quantum Computing, Microsoft Azure, Microsoft, and Q#.
 
 
   The Microsoft Azure Quantum catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Azure Quantum''s developer surface includes changelog, support, authentication, developer portal, documentation, getting-started guide, pricing, and 86 more developer resources.'
+  Microsoft Azure Quantum''s developer surface includes changelog, support, authentication, developer portal, documentation, getting-started guide, pricing, and 89 more developer resources.'
 plans:
-- name: Microsoft Quantum Plans Pricing
+- name: Microsoft Azure Quantum Plans Pricing
   plan_count: 10
   slug: microsoft-quantum-plans-pricing
-- name: Microsoft Quantum Price Estimates
+- name: Microsoft Azure Quantum Price Estimates
   plan_count: 0
   slug: microsoft-quantum-price-estimates
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 8
-  name: Microsoft Quantum Rate Limits
+  name: Microsoft Azure Quantum Rate Limits
   slug: microsoft-quantum-rate-limits
 rules:
 - authorship: generated
@@ -696,29 +717,46 @@ rules:
     warn: 8
   slug: microsoft-quantum-rules
 scopes:
-- name: Microsoft Quantum Scopes
+- name: Microsoft Azure Quantum Scopes
   scope_count: 2
   slug: microsoft-quantum-scopes
   summary_line: 2 scopes · implicit/clientCredentials
 score:
   band: exemplar
-  composite: 70.8
+  composite: 71.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 64.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.49
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 42
     catalog_earned: 69.8
     catalog_earned_first_party: 12.0
     catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.3
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 54.5
+    contract_quality: 59.3
     developer_ergonomics: 67.9
-    discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 67.5
+    discoverability: 76.8
+    operational_transparency: 50.0
+  previous_composite: 71.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -734,8 +772,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -743,19 +781,19 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-quantum/microsoft-quantum-2026-06-20T185529.png
 security:
 - kind: authentication
-  name: Microsoft Quantum Authentication
+  name: Microsoft Azure Quantum Authentication
   slug: microsoft-quantum-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Microsoft Quantum Domain Security
+  name: Microsoft Azure Quantum Domain Security
   slug: microsoft-quantum-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Microsoft Quantum Vulnerability Disclosure
+  name: Microsoft Azure Quantum Vulnerability Disclosure
   slug: microsoft-quantum-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Microsoft Quantum Trust Center
+  name: Microsoft Azure Quantum Trust Center
   slug: microsoft-quantum-trust-center
   summary_line: GDPR
 slug: microsoft-quantum

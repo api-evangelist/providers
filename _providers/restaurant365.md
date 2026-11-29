@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -52,48 +56,126 @@ apis:
   baseurl_source: declared
   description: Create accounts payable invoices in the customer database
   name: Restaurant365 AP Invoices API
+  phrasing_intents:
+  - id: createApInvoices
+    intent: Create AP invoices from a vendor
+    question: How do I push vendor invoices into the customer's accounts payable?
+  phrasing_ops: 1
   slug: restaurant365-ap-invoices-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Deleted entity tracking
   name: Restaurant365 Audit API
+  phrasing_intents:
+  - id: listEntityDeleted
+    intent: List records deleted from the system
+    question: Which records were deleted from Restaurant365?
+  phrasing_ops: 1
   slug: restaurant365-audit-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Obtain a bearer token for subsequent requests
   name: Restaurant365 Authentication API
+  phrasing_intents:
+  - id: authenticate
+    intent: Get a bearer token for the R365 API
+    question: How do I get a bearer token to call the Restaurant365 API?
+  phrasing_ops: 1
   slug: restaurant365-authentication-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Create AP invoices by GL account and journal entries
   name: Restaurant365 General Ledger API
+  phrasing_intents:
+  - id: createApInvoicesGl
+    intent: Create AP invoices from GL account detail
+    question: How do I create an AP invoice coded directly to a general ledger account?
+  - id: createJournalEntries
+    intent: Create general ledger journal entries
+    question: How do I post a general ledger journal entry?
+  phrasing_ops: 2
   slug: restaurant365-general-ledger-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Employees, labor detail, payroll, and POS employees
   name: Restaurant365 Labor API
+  phrasing_intents:
+  - id: listEmployees
+    intent: List employees with basic info
+    question: Which employees are set up in Restaurant365?
+  - id: listPosEmployees
+    intent: Map R365 employees to POS records
+    question: How do I find the employee record in Restaurant365 that maps to a given POS employee?
+  - id: listLaborDetail
+    intent: List employee punch time details
+    question: When did each employee clock in and out?
+  - id: listPayrollSummary
+    intent: Summarize labor for payroll
+    question: What labor hours are summarized for payroll?
+  phrasing_ops: 4
   slug: restaurant365-labor-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: OData service metadata
   name: Restaurant365 Metadata API
+  phrasing_intents:
+  - id: getMetadata
+    intent: Get the OData metadata document
+    question: What OData views and properties does the Restaurant365 connector expose?
+  phrasing_ops: 1
   slug: restaurant365-metadata-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Companies, locations, GL accounts, items, and job titles
   name: Restaurant365 Reference Data API
+  phrasing_intents:
+  - id: listCompanies
+    intent: List vendors (companies)
+    question: Which vendors are in my Restaurant365 database?
+  - id: listLocations
+    intent: List locations
+    question: What locations are set up in my database?
+  - id: listGlAccounts
+    intent: List general ledger accounts
+    question: What GL accounts are configured for my company?
+  - id: listItems
+    intent: List menu items with categorization
+    question: Which menu items are in my database?
+  - id: listJobTitles
+    intent: List job titles
+    question: What job titles are configured for my employees?
+  phrasing_ops: 5
   slug: restaurant365-reference-data-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Sales ticket headers, detail, and payments
   name: Restaurant365 Sales API
+  phrasing_intents:
+  - id: listSalesEmployee
+    intent: List sales tickets by employee
+    question: How do I see which tickets were rung up by each server?
+  - id: listSalesDetail
+    intent: List sales ticket line items
+    question: What items were sold on each ticket?
+  - id: listSalesPayment
+    intent: List payments made on sales tickets
+    question: How was each sale paid for?
+  phrasing_ops: 3
   slug: restaurant365-sales-api
 - baseURL: https://yourcompany.restaurant365.com
   baseurl_source: declared
   description: Financial transactions and transaction detail
   name: Restaurant365 Transactions API
+  phrasing_intents:
+  - id: listTransactions
+    intent: List financial transactions
+    question: How do I pull the day's sales transactions out of Restaurant365?
+  - id: listTransactionDetail
+    intent: List item-level transaction details
+    question: What items were sold on a particular transaction?
+  phrasing_ops: 2
   slug: restaurant365-transactions-api
-artifact_total: 58
+artifact_total: 61
 collections:
 - collection_type: open
   name: Restaurant365 OData Connector AP Invoices API
@@ -281,6 +363,15 @@ json_schemas:
 - name: JournalEntry
   property_count: 13
   slug: r365-api-journal-entry
+- name: AuthenticationRequest
+  property_count: 2
+  slug: restaurant365-authentication-request
+- name: AuthenticationResponse
+  property_count: 4
+  slug: restaurant365-authentication-response
+- name: EntityDeleted
+  property_count: 5
+  slug: restaurant365-entity-deleted
 json_structures:
 - name: Odata Connector Sales Employee Structure
   property_count: 25
@@ -308,7 +399,7 @@ modified: '2026-10-06'
 name: Restaurant365
 nav: Providers
 network: true
-overview: 'Restaurant365 publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including AP Invoices API, Audit API, Authentication API, and 6 more. Tagged areas include Restaurant, Accounting, Inventory, Invoices, and Reporting.
+overview: 'Restaurant365 publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including AP Invoices API, Audit API, Authentication API, and 6 more. Tagged areas include Restaurant, Accounting, Inventory, Invoices, and Reporting.
 
 
   The Restaurant365 catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
@@ -349,9 +440,26 @@ rules:
   slug: restaurant365-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.73
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 23
     catalog_earned: 75.0
     catalog_earned_first_party: 0.0
     catalog_gap: 40.0
@@ -359,13 +467,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 66.7
+    contract_quality: 74.7
     developer_ergonomics: 25.0
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 38.4
+    operational_transparency: 11.9
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     contracts:
@@ -378,9 +486,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

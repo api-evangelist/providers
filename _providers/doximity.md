@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 38.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 1
@@ -51,11 +55,13 @@ api_count: 1
 apis:
 - baseURL: https://auth.doximity.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Identity and discovery endpoints
   name: Doximity OpenID Connect API
   slug: doximity-openid-connect-api
 - baseURL: https://auth.doximity.com
   baseurl_source: declared
+  conformant_ops: 0
   description: OAuth 2.0 authorization and token endpoints
   name: Doximity O Auth API
   slug: doximity-oauth-api
@@ -225,6 +231,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/doximity/terms/doximity-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/doximity-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/doximity/privacy/doximity-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/doximity-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/doximity/compliance/doximity-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/doximity-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/doximity/eligibility/doximity-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/doximity-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/doximity/ai-preferences/doximity-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/doximity-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/doximity/data-license/doximity-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/doximity-data-license.yml
 created: '2026-07-17'
 description: Doximity is the leading digital platform for U.S. medical professionals, used by the majority of physicians and a large share of nurse practitioners and physician assistants. Its public developer surface is an OAuth 2.0 and OpenID Connect identity API hosted at auth.doximity.com that lets third-party applications verify and identify Doximity members against the Doximity medical database, request a curated set of profile claims (name, credentials, specialty, email, office, and more), and reduce registration friction. Doximity also ships the Doximity Dialer SDKs for iOS and Android so partner apps can place HIPAA-secure calls that mask the caller's personal number, plus a Share Button and Registration integration. Authentication uses the Authorization Code grant with mandatory PKCE, refresh tokens, and device_code, and the platform is SOC 2 Type 2 and HIPAA/HITECH certified. This profile was enriched by the API Evangelist pipeline from Doximity's public developer documentation
   and OpenID Connect discovery metadata.
@@ -234,14 +270,14 @@ modified: '2026-10-06'
 name: Doximity
 nav: Providers
 network: true
-overview: 'Doximity publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: OpenID Connect API and O Auth API. Tagged areas include Company, Health Tech, Identity, OAuth, and OpenID Connect.
+overview: 'Doximity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: OpenID Connect API and O Auth API. Tagged areas include Company, Health Tech, Identity, OAuth, and OpenID Connect.
 
 
   The Doximity catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Doximity''s developer surface includes engineering blog, documentation, getting-started guide, signup flow, support, authentication, and 28 more developer resources.'
-random_paper: 23
+  Doximity''s developer surface includes engineering blog, documentation, getting-started guide, signup flow, support, authentication, and 34 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 1
   name: Doximity Rate Limits
@@ -265,10 +301,27 @@ scopes:
   slug: doximity-scopes
   summary_line: 21 scopes · authorizationCode
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.98
+      facet: regulatory
+      mean: 12.1
+      score: 45.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.51
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -276,13 +329,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 42.2
+    contract_quality: 48.3
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 52.2
+    operational_transparency: 33.3
+  previous_composite: 55.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -299,8 +352,8 @@ score:
     regime: Health
     regime_id: health
     score: 45.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

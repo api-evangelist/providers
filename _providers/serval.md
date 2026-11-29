@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.3
-  scored_at: '2026-11-06'
+  score: 49.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://public.api.serval.com
@@ -160,6 +164,31 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/serval-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/serval/terms/serval-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/serval-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/serval/privacy/serval-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/serval-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/serval/compliance/serval-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/serval-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/serval/eligibility/serval-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/serval-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/serval/ai-preferences/serval-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/serval-ai-preferences.yml
 created: '2026-07-17'
 description: Serval is an AI-native IT service management (ITSM) platform for modern teams. It pairs an AI help-desk agent that resolves employee requests in Slack, Microsoft Teams, email, and a web portal with a separate admin-facing automation agent (Catalyst) that turns intent into deterministic, version-controlled TypeScript workflows. Serval covers ticketing, knowledge base, journeys (onboarding/offboarding), just-in-time access management with approval flows, campaigns, SLAs, and 130+ integrations. Its public REST API (v2), hosted MCP server, CLI, and webhooks let teams manage tickets, workflows, access, users, and audit logs programmatically, with US and EU data-residency regions.
 finops:
@@ -186,12 +215,12 @@ overview: 'Serval publishes 1 API contract indexed on the [APIs.io](https://apis
   The Serval catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Serval''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 16 more developer resources.'
+  Serval''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 21 more developer resources.'
 plans:
 - name: Serval Plans Pricing
   plan_count: 0
   slug: serval-plans-pricing
-random_paper: 5
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 83
@@ -211,24 +240,41 @@ scopes:
   slug: serval-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: developing
-  composite: 52.2
+  band: strong
+  composite: 55.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.47
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 54.0
+    contract_quality: 58.2
     developer_ergonomics: 57.1
     discoverability: 75.0
-    operational_transparency: 42.1
-  previous_composite: 51.2
+    operational_transparency: 45.2
+  previous_composite: 55.5
   provenance:
     conformance: derived
     contracts:
@@ -242,9 +288,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

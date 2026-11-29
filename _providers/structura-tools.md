@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 29.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote Model Context Protocol server (streamable HTTP) that lets AI coding agents such as Claude Code, Codex, OpenCode and VS Code list, create, load, update, delete and share Structura projects, quer
@@ -161,6 +165,31 @@ common:
   title: ''
   type: ParentCompany
   url: https://metadev.pro
+- group: commercial
+  href: https://artifacts.apis.io/structura-tools/terms/structura-tools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/structura-tools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/structura-tools/privacy/structura-tools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/structura-tools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/structura-tools/eligibility/structura-tools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/structura-tools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/structura-tools/ai-preferences/structura-tools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/structura-tools-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/structura-tools/data-license/structura-tools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/structura-tools-data-license.yml
 created: '2026-11-03'
 description: Structura is a web-based visual domain modeling and code generation tool built by Metadev (metadev.pro). Architecture teams and software factories design class/domain models graphically or textually, refine them with the Zeus voice/text AI assistant, validate them for compliance and architectural consistency, and export deterministic, production-ready code for stacks such as Angular, .NET and Java, including custom generators that codify a team's conventions and policies. Its documentation also describes an MCP server for connecting AI tools to models.
 image: https://structura.tools/favicon.ico
@@ -176,38 +205,57 @@ network: true
 overview: 'Structura is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Code Generation, Domain Modeling, UML, and Software Architecture.
 
 
-  Structura''s developer surface includes changelog, authentication, documentation, engineering blog, YouTube channel, and 20 more developer resources.'
+  Structura''s developer surface includes changelog, authentication, documentation, engineering blog, YouTube channel, and 25 more developer resources.'
 plans:
-- name: Structura Tools Plans Pricing
+- name: Structura Plans Pricing
   plan_count: 0
   slug: structura-tools-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Structura Tools Rate Limits
+  name: Structura Rate Limits
   slug: structura-tools-rate-limits
 scopes:
-- name: Structura Tools Scopes
+- name: Structura Scopes
   scope_count: 2
   slug: structura-tools-scopes
   summary_line: 2 scopes
 score:
   band: emerging
-  composite: 17.7
+  composite: 24.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.68
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 17.9
-    discoverability: 65.0
-    operational_transparency: 7.9
+    developer_ergonomics: 23.8
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 24.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -216,20 +264,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Structura Tools Authentication
+  name: Structura Authentication
   slug: structura-tools-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Structura Tools Domain Security
+  name: Structura Domain Security
   slug: structura-tools-domain-security
   summary_line: TLSv1.3
 slug: structura-tools

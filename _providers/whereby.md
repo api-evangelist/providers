@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 20.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
@@ -61,31 +65,124 @@ apis:
   baseurl_source: spec
   description: The Insights API from Whereby — 4 operation(s) for insights.
   name: Whereby Insights API
+  phrasing_intents:
+  - id: insightsRooms
+    intent: Get room usage insights
+    question: How many meetings happened in each room?
+  - id: insightsRoomSessions
+    intent: Get room session insights
+    question: How long did each room session last?
+  - id: insightsParticipants
+    intent: Get participant insights
+    question: Which participants spoke the most across meetings?
+  - id: insightsParticipant
+    intent: Get insights for one participant
+    question: What did a specific participant contribute to meetings?
+  phrasing_ops: 4
   slug: whereby-insights-api
 - baseURL: https://api.whereby.dev/v1
   baseurl_source: spec
   description: The Meetings API from Whereby — 2 operation(s) for meetings.
   name: Whereby Meetings API
+  phrasing_intents:
+  - id: listMeetings
+    intent: List my meetings
+    question: Which meetings have I scheduled?
+  - id: createMeeting
+    intent: Create a meeting
+    question: How do I create a meeting that expires automatically after an end time?
+  - id: getMeeting
+    intent: Get a meeting
+    question: What are the details of one meeting?
+  - id: deleteMeeting
+    intent: Delete a meeting
+    question: How do I delete a meeting I no longer need?
+  phrasing_ops: 4
   slug: whereby-meetings-api
 - baseURL: https://api.whereby.dev/v1
   baseurl_source: spec
   description: The Recordings API from Whereby — 4 operation(s) for recordings.
   name: Whereby Recordings API
+  phrasing_intents:
+  - id: listRecordings
+    intent: List recordings
+    question: Which recordings have been made in my account?
+  - id: getRecording
+    intent: Get a recording
+    question: How do I fetch the media file of one recording?
+  - id: deleteRecording
+    intent: Delete a recording
+    question: Can I permanently delete one recording?
+  - id: getRecordingAccessLink
+    intent: Get a recording's access link
+    question: How do I share a recording with someone?
+  - id: bulkDeleteRecordings
+    intent: Delete several recordings at once
+    question: Can I delete many recordings in one request?
+  phrasing_ops: 5
   slug: whereby-recordings-api
 - baseURL: https://api.whereby.dev/v1
   baseurl_source: spec
   description: The Rooms API from Whereby — 4 operation(s) for rooms.
   name: Whereby Rooms API
+  phrasing_intents:
+  - id: putRoomThemeLogo
+    intent: Upload a logo for a room theme
+    question: How do I upload a custom logo for my room's theme?
+  - id: putRoomThemeTokens
+    intent: Update a room's theme tokens
+    question: Can I change the color theme tokens of a room?
+  - id: putRoomBackground
+    intent: Set the room background image
+    question: How do I change the background image in a room?
+  - id: putRoomKnockBackground
+    intent: Set the knock page background image
+    question: How do I change the background of the knock page?
+  phrasing_ops: 4
   slug: whereby-rooms-api
 - baseURL: https://api.whereby.dev/v1
   baseurl_source: spec
   description: The Summaries API from Whereby — 2 operation(s) for summaries.
   name: Whereby Summaries API
+  phrasing_intents:
+  - id: listSummaries
+    intent: List meeting summaries
+    question: What summaries have been generated for my meetings?
+  - id: createSummary
+    intent: Create a meeting summary
+    question: How do I generate a summary for a meeting?
+  - id: getSummary
+    intent: Retrieve a meeting summary
+    question: Can I fetch one meeting summary by its ID?
+  - id: deleteSummary
+    intent: Delete a meeting summary
+    question: How do I delete a meeting summary?
+  phrasing_ops: 4
   slug: whereby-summaries-api
 - baseURL: https://api.whereby.dev/v1
   baseurl_source: spec
   description: The Transcriptions API from Whereby — 4 operation(s) for transcriptions.
   name: Whereby Transcriptions API
+  phrasing_intents:
+  - id: listTranscriptions
+    intent: List meeting transcriptions
+    question: Which meeting transcriptions have been generated?
+  - id: createTranscription
+    intent: Start a transcription for a recording
+    question: How do I generate a transcription for a recording?
+  - id: getTranscription
+    intent: Get a transcription
+    question: What does a specific transcription say?
+  - id: deleteTranscription
+    intent: Delete a transcription
+    question: Can I delete a transcription I no longer need?
+  - id: getTranscriptionAccessLink
+    intent: Get a link to a transcription
+    question: How do I share a transcription with someone?
+  - id: bulkDeleteTranscriptions
+    intent: Delete several transcriptions at once
+    question: Can I delete multiple transcriptions in one request?
+  phrasing_ops: 6
   slug: whereby-transcriptions-api
 artifact_total: 37
 asyncapis:
@@ -115,6 +212,11 @@ collections:
   name: Whereby REST API
   slug: open-whereby
 common:
+- group: other
+  href: https://artifacts.apis.io/whereby/capabilities/whereby-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/whereby-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/whereby/plans/whereby-plans-pricing.yml
   title: ''
@@ -242,6 +344,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.whereby.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/whereby/terms/whereby-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/whereby-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/whereby/privacy/whereby-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/whereby-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/whereby/eligibility/whereby-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/whereby-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/whereby/ai-preferences/whereby-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/whereby-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/whereby/data-license/whereby-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/whereby-data-license.yml
 created: '2026-05-23'
 description: Whereby is an embeddable video API plus standalone meetings product that lets developers add browser-based, no-download video calls to their apps with a few lines of code or build deeply customized experiences via SDKs. The REST API at api.whereby.dev/v1 covers meetings, rooms, recordings, transcriptions, summaries, and insights.
 features:
@@ -271,13 +398,13 @@ modified: '2026-05-23'
 name: Whereby
 nav: Providers
 network: true
-overview: 'Whereby publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Insights API, Meetings API, Recordings API, and 5 more. Tagged areas include Video, Communications, Real-Time, WebRTC, and Embedded.
+overview: 'Whereby publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Insights API, Meetings API, Recordings API, and 5 more. Tagged areas include Video, Communications, Real-Time, WebRTC, and Embedded.
 
 
   The Whereby catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Whereby''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 23 more developer resources.'
+  Whereby''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, support, and 29 more developer resources.'
 plans:
 - name: Whereby Plans Pricing
   plan_count: 3
@@ -285,7 +412,7 @@ plans:
 - name: Whereby Price Estimates
   plan_count: 0
   slug: whereby-price-estimates
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Whereby Rate Limits
@@ -305,9 +432,26 @@ rules:
   slug: whereby-rules
 score:
   band: developing
-  composite: 53.1
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.42
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 30
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
@@ -315,13 +459,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 13.6
-    contract_quality: 49.7
+    contract_quality: 51.5
     developer_ergonomics: 54.8
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 53.1
+    operational_transparency: 28.6
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     contracts:
@@ -334,9 +478,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

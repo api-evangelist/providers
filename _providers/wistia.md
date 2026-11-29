@@ -18,32 +18,37 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.7
-  scored_at: '2026-11-06'
+  score: 55.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 120
   human_in_the_loop: 0
@@ -62,8 +67,8 @@ apis:
 - description: Real-time webhook deliveries from Wistia for documented media lifecycle events. Deliveries are HTTP POST with a JSON body and are signed via HMAC-SHA256 using the consumer's configured webhook secret,
   name: Wistia Webhooks
   slug: webhooks
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Account API from Wistia — 1 operation(s) for account.
   name: Wistia Account API
   phrasing_intents:
@@ -78,8 +83,8 @@ apis:
     question: Why is my API request getting a permission error?
   phrasing_ops: 3
   slug: wistia-account-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Captions API from Wistia — 3 operation(s) for captions.
   name: Wistia Captions API
   phrasing_intents:
@@ -109,8 +114,8 @@ apis:
     question: Can I fix a few misspelled words in a transcript without re-uploading the caption file?
   phrasing_ops: 15
   slug: wistia-captions-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Channels API from Wistia — 2 operation(s) for channels.
   name: Wistia Channels API
   phrasing_intents:
@@ -140,8 +145,8 @@ apis:
     question: Can the legacy hashed-ID route still delete a channel?
   phrasing_ops: 8
   slug: wistia-channels-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Customizations API from Wistia — 1 operation(s) for customizations.
   name: Wistia Customizations API
   phrasing_intents:
@@ -171,8 +176,8 @@ apis:
     question: Can I make one video autoplay muted?
   phrasing_ops: 28
   slug: wistia-customizations-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Folders API from Wistia — 3 operation(s) for folders.
   name: Wistia Folders API
   phrasing_intents:
@@ -227,8 +232,8 @@ apis:
     question: How do I move a batch of videos into a different project?
   phrasing_ops: 11
   slug: wistia-medias-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Tags API from Wistia — 3 operation(s) for tags.
   name: Wistia Tags API
   phrasing_intents:
@@ -256,8 +261,8 @@ apis:
     question: What scopes and permissions does my current API token have?
   phrasing_ops: 1
   slug: wistia-tokens-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Webinars API from Wistia — 3 operation(s) for webinars.
   name: Wistia Webinars API
   phrasing_intents:
@@ -281,8 +286,8 @@ apis:
     question: How do I sign someone up for one of my webinars?
   phrasing_ops: 6
   slug: wistia-webinars-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Allowed Domains API from Wistia — 2 operation(s) for allowed domains.
   name: Wistia Allowed Domains API
   phrasing_intents:
@@ -312,8 +317,8 @@ apis:
     question: How do I stop a website from embedding my videos?
   phrasing_ops: 8
   slug: wistia-allowed-domains-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Analytics:Account API from Wistia — 4 operation(s) for analytics:account.
   name: Wistia Analytics:Account API
   phrasing_intents:
@@ -331,8 +336,8 @@ apis:
     question: Which websites embed my videos the most?
   phrasing_ops: 4
   slug: wistia-analytics-account-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Analytics:Media API from Wistia — 7 operation(s) for analytics:media.
   name: Wistia Analytics:Media API
   phrasing_intents:
@@ -359,8 +364,8 @@ apis:
     question: What browser languages are my viewers using on a video?
   phrasing_ops: 7
   slug: wistia-analytics-media-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Analytics:Webinar API from Wistia — 5 operation(s) for analytics:webinar.
   name: Wistia Analytics:Webinar API
   phrasing_intents:
@@ -381,8 +386,8 @@ apis:
     question: When during a webinar was chat activity highest?
   phrasing_ops: 5
   slug: wistia-analytics-webinar-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Background Job Status API from Wistia — 1 operation(s) for background job status.
   name: Wistia Background Job Status API
   phrasing_intents:
@@ -391,8 +396,8 @@ apis:
     question: How can I tell whether a Wistia bulk job or folder copy has finished?
   phrasing_ops: 1
   slug: wistia-background-job-status-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Brands API from Wistia — 1 operation(s) for brands.
   name: Wistia Brands API
   phrasing_intents:
@@ -401,8 +406,8 @@ apis:
     question: Which saved brands with colors, fonts and logos does my Wistia account have?
   phrasing_ops: 1
   slug: wistia-brands-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Bulk Actions API from Wistia — 1 operation(s) for bulk actions.
   name: Wistia Bulk Actions API
   phrasing_intents:
@@ -411,8 +416,8 @@ apis:
     question: How do I create, update, move or delete up to 1000 Wistia records in one request?
   phrasing_ops: 1
   slug: wistia-bulk-actions-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Channel Collaborators API from Wistia — 2 operation(s) for channel collaborators.
   name: Wistia Channel Collaborators API
   phrasing_intents:
@@ -427,8 +432,8 @@ apis:
     question: How do I revoke a collaborator's access to a channel?
   phrasing_ops: 3
   slug: wistia-channel-collaborators-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Channel Episodes API from Wistia — 6 operation(s) for channel episodes.
   name: Wistia Channel Episodes API
   phrasing_intents:
@@ -458,8 +463,8 @@ apis:
     question: How do I take an episode off my channel without deleting it?
   phrasing_ops: 8
   slug: wistia-channel-episodes-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Custom Metadata Field Definitions API from Wistia — 3 operation(s) for custom metadata field definitions.
   name: Wistia Custom Metadata Field Definitions API
   phrasing_intents:
@@ -483,8 +488,8 @@ apis:
     question: How do I bring back a custom metadata field I archived?
   phrasing_ops: 6
   slug: wistia-custom-metadata-field-definitions-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Custom Metadata Field Values API from Wistia — 2 operation(s) for custom metadata field values.
   name: Wistia Custom Metadata Field Values API
   phrasing_intents:
@@ -502,8 +507,8 @@ apis:
     question: How do I read a single custom metadata field's value on a video?
   phrasing_ops: 4
   slug: wistia-custom-metadata-field-values-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Deleted Media API from Wistia — 2 operation(s) for deleted media.
   name: Wistia Deleted Media API
   phrasing_intents:
@@ -515,8 +520,8 @@ apis:
     question: How do I undelete a video I removed by mistake?
   phrasing_ops: 2
   slug: wistia-deleted-media-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Expiring Access Tokens API from Wistia — 1 operation(s) for expiring access tokens.
   name: Wistia Expiring Access Tokens API
   phrasing_intents:
@@ -525,8 +530,8 @@ apis:
     question: How do I generate a short-lived token for an iframe embed?
   phrasing_ops: 1
   slug: wistia-expiring-access-tokens-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Extended Audio Descriptions API from Wistia — 4 operation(s) for extended audio descriptions.
   name: Wistia Extended Audio Descriptions API
   phrasing_intents:
@@ -547,8 +552,8 @@ apis:
     question: Is my extended audio description order ready yet?
   phrasing_ops: 5
   slug: wistia-extended-audio-descriptions-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Folder Sharings API from Wistia — 2 operation(s) for folder sharings.
   name: Wistia Folder Sharings API
   phrasing_intents:
@@ -601,8 +606,8 @@ apis:
     question: How do I cancel and delete a live stream event?
   phrasing_ops: 5
   slug: wistia-live-stream-events-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Localizations API from Wistia — 2 operation(s) for localizations.
   name: Wistia Localizations API
   phrasing_intents:
@@ -620,8 +625,8 @@ apis:
     question: How do I remove a language localization from a video?
   phrasing_ops: 4
   slug: wistia-localizations-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Media API from Wistia — 11 operation(s) for media.
   name: Wistia Media API
   phrasing_intents:
@@ -698,8 +703,8 @@ apis:
     question: How do I duplicate an existing project?
   phrasing_ops: 6
   slug: wistia-projects-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Push Devices API from Wistia — 2 operation(s) for push devices.
   name: Wistia Push Devices API
   phrasing_intents:
@@ -711,8 +716,8 @@ apis:
     question: How do I stop push notifications going to a device?
   phrasing_ops: 2
   slug: wistia-push-devices-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Remix API from Wistia — 5 operation(s) for remix.
   name: Wistia Remix API
   phrasing_intents:
@@ -733,8 +738,8 @@ apis:
     question: How many remix credits have I used this period?
   phrasing_ops: 5
   slug: wistia-remix-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Resource URLs API from Wistia — 1 operation(s) for resource urls.
   name: Wistia Resource URLs API
   phrasing_intents:
@@ -743,8 +748,8 @@ apis:
     question: How do I turn a hashed id into a link I can open in the Wistia app?
   phrasing_ops: 1
   slug: wistia-resource-urls-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Review Bundles API from Wistia — 2 operation(s) for review bundles.
   name: Wistia Review Bundles API
   phrasing_intents:
@@ -759,8 +764,8 @@ apis:
     question: How do I take down a review link I shared?
   phrasing_ops: 3
   slug: wistia-review-bundles-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Search API from Wistia — 1 operation(s) for search.
   name: Wistia Search API
   phrasing_intents:
@@ -769,8 +774,8 @@ apis:
     question: How do I search my videos, folders, channels and webinars at once?
   phrasing_ops: 1
   slug: wistia-search-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Share Links API from Wistia — 2 operation(s) for share links.
   name: Wistia Share Links API
   phrasing_intents:
@@ -788,8 +793,8 @@ apis:
     question: How do I revoke a share link so the old URL stops working?
   phrasing_ops: 4
   slug: wistia-share-links-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Stats:Account API from Wistia — 2 operation(s) for stats:account.
   name: Wistia Stats:Account API
   phrasing_intents:
@@ -801,8 +806,8 @@ apis:
     question: How did my account's plays change day by day last month?
   phrasing_ops: 2
   slug: wistia-stats-account-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Stats:Events API from Wistia — 2 operation(s) for stats:events.
   name: Wistia Stats:Events API
   phrasing_intents:
@@ -814,8 +819,8 @@ apis:
     question: How do I get the details of one specific viewing event?
   phrasing_ops: 2
   slug: wistia-stats-events-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Stats:Media API from Wistia — 3 operation(s) for stats:media.
   name: Wistia Stats:Media API
   phrasing_intents:
@@ -830,8 +835,8 @@ apis:
     question: How engaged are viewers with this video, and where do they drop off?
   phrasing_ops: 3
   slug: wistia-stats-media-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Stats:Projects API from Wistia — 1 operation(s) for stats:projects.
   name: Wistia Stats:Projects API
   phrasing_intents:
@@ -840,8 +845,8 @@ apis:
     question: How are the videos in one project performing overall?
   phrasing_ops: 1
   slug: wistia-stats-projects-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Stats:Visitors API from Wistia — 2 operation(s) for stats:visitors.
   name: Wistia Stats:Visitors API
   phrasing_intents:
@@ -853,8 +858,8 @@ apis:
     question: How do I see details about one specific viewer?
   phrasing_ops: 2
   slug: wistia-stats-visitors-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Taggings API from Wistia — 1 operation(s) for taggings.
   name: Wistia Taggings API
   phrasing_intents:
@@ -863,8 +868,8 @@ apis:
     question: How do I add the same tags to a batch of videos?
   phrasing_ops: 1
   slug: wistia-taggings-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Trims API from Wistia — 1 operation(s) for trims.
   name: Wistia Trims API
   phrasing_intents:
@@ -873,8 +878,8 @@ apis:
     question: How do I cut sections out of a video and save the result as new media?
   phrasing_ops: 1
   slug: wistia-trims-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Webinar Collaborators API from Wistia — 2 operation(s) for webinar collaborators.
   name: Wistia Webinar Collaborators API
   phrasing_intents:
@@ -889,8 +894,8 @@ apis:
     question: How do I take away someone's producer access to a webinar?
   phrasing_ops: 3
   slug: wistia-webinar-collaborators-api
-- baseURL: https://api.wistia.com/v1
-  baseurl_source: declared
+- baseURL: https://api.wistia.com/modern
+  baseurl_source: contract
   description: The Webinar Registrations API from Wistia — 1 operation(s) for webinar registrations.
   name: Wistia Webinar Registrations API
   phrasing_intents:
@@ -1164,6 +1169,41 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/wistia-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/wistia/terms/wistia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wistia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wistia/privacy/wistia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wistia-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/wistia/deprecation/wistia-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/wistia-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wistia/compliance/wistia-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/wistia-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/wistia/eligibility/wistia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wistia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/wistia/ai-preferences/wistia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/wistia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/wistia/data-license/wistia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/wistia-data-license.yml
 created: '2026-05-11'
 description: 'Wistia is an all-in-one video marketing platform for businesses that combines branded video hosting, webinars, video editing, webcam and screen recording, and deep viewer analytics for B2B marketing teams focused on lead generation, brand control, and content performance. Founded in 2006, Wistia is used by more than 425,000 businesses and integrates with major marketing automation and CRM platforms. Wistia ships an unusually complete developer surface for its category: a frozen evergreen Data API at https://api.wistia.com/v1 alongside a header-versioned modern API at https://api.wistia.com/modern with dated stable releases (2026-01), OpenAPI 3.1 descriptions made discoverable through an RFC 9727 api-catalog linkset, OAuth 2.0 with RFC 8414/9728 discovery and dynamic client registration, a hosted MCP server at https://api.wistia.com/mcp/api, a Go CLI, a Speakeasy-generated TypeScript SDK, and the Aurora `<wistia-player>` web component.'
 finops:
@@ -1184,13 +1224,13 @@ modified: '2026-08-14'
 name: Wistia
 nav: Providers
 network: true
-overview: 'Wistia publishes 49 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks, Account API, Captions API, and 46 more. Tagged areas include Video Hosting, Video Marketing, Video Analytics, Lead Generation, and Webinars.
+overview: 'Wistia publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 49 APIs, including Webhooks, Account API, Captions API, and 46 more. Tagged areas include Video Hosting, Video Marketing, Video Analytics, Lead Generation, and Webinars.
 
 
   The Wistia catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Wistia''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, pricing, and 34 more developer resources.'
+  Wistia''s developer surface includes authentication, CLI, changelog, documentation, API reference, getting-started guide, pricing, and 41 more developer resources.'
 plans:
 - name: Wistia Plans Pricing
   plan_count: 4
@@ -1198,7 +1238,7 @@ plans:
 - name: Wistia Price Estimates
   plan_count: 0
   slug: wistia-price-estimates
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 4
   name: Wistia Rate Limits
@@ -1223,28 +1263,51 @@ scopes:
   summary_line: 7 scopes
 score:
   band: exemplar
-  composite: 75.8
+  composite: 76.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 72.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.98
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 44
     catalog_earned: 70.8
     catalog_earned_first_party: 24.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.3
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 29.5
-    contract_quality: 64.0
+    contract_quality: 65.8
     developer_ergonomics: 73.2
     discoverability: 80.0
-    operational_transparency: 73.7
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-kingdom
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 71.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 76.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1266,9 +1329,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

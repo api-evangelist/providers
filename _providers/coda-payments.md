@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 25.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Initiate a payment request, redirect the shopper to Coda's hosted payment page, receive the transaction completion notification, and check transaction status. Available as v1.0 (API key per title/coun
@@ -219,6 +223,36 @@ common:
   title: ''
   type: TrustCenter
   url: security/coda-payments-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/coda-payments/terms/coda-payments-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coda-payments-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coda-payments/privacy/coda-payments-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coda-payments-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coda-payments/compliance/coda-payments-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coda-payments-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/coda-payments/eligibility/coda-payments-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coda-payments-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/coda-payments/ai-preferences/coda-payments-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/coda-payments-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/coda-payments/data-license/coda-payments-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coda-payments-data-license.yml
 created: '2026-08-02'
 description: Coda Payments (trading as Coda, coda.co) is a Singapore-headquartered global Merchant of Record and monetization platform for digital content publishers, game studios and app developers. Its Codapay API lets partners accept 300+ local and global payment methods — cards, e-wallets, direct carrier billing, bank transfer, over-the-counter and vouchers — across 65+ countries and 60 currencies through a single integration, with Coda taking on Merchant of Record responsibility for tax, regulatory compliance, fraud and chargebacks. The developer surface spans the Codapay Hosted Payment Page API (v1.0/v2.0), a Direct Card API for server-to-server card charges with 3DS, hosted client-side components (CodaCard and CodaComponent JS SDKs), a Unity in-app payments SDK, a Refund API, a Payout API for cross-border disbursement, and the Codashop / Coda Webstore fulfillment APIs (validation, top-up, user sync) that publishers implement so Coda can deliver purchased items into their games.
 finops:
@@ -241,7 +275,7 @@ overview: 'Coda Payments is listed with 4 APIs on the [APIs.io](https://apis.io/
   The Coda Payments catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Coda Payments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 28 more developer resources.'
+  Coda Payments'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
 plans:
 - name: Coda Payments Plans Pricing
   plan_count: 4
@@ -249,12 +283,23 @@ plans:
 - name: Coda Payments Price Estimates
   plan_count: 0
   slug: coda-payments-price-estimates
-random_paper: 13
+random_paper: 7
 score:
   band: strong
-  composite: 61.5
+  composite: 61.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.7
+      facet: regulatory
+      mean: 19.5
+      score: 37.5
+      weight: 0.15
+    base: 58.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.57
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 55.0
     catalog_earned_first_party: 12.0
     catalog_gap: 60.0
@@ -262,12 +307,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 89.5
+    access_clarity: 91.5
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -275,7 +320,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 61.5
+  previous_composite: 61.6
   provenance:
     conformance: first-party
   regulatory:
@@ -290,8 +335,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'The myBots identity provider, running OpenIddict. This is the only surface in the estate that publishes a complete, anonymous, machine-readable contract: RFC 8414 authorization-server metadata and an '
@@ -163,6 +167,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/mybotspro-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mybotspro/terms/mybotspro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mybotspro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mybotspro/privacy/mybotspro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mybotspro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mybotspro/eligibility/mybotspro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mybotspro-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mybotspro/ai-preferences/mybotspro-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mybotspro-ai-preferences.yml
 created: '2026-07-17'
 description: 'myBots (operated by Global AI Group, Inc.) builds enterprise AI sales and support agents for messaging channels — WhatsApp, Instagram, Telegram, LinkedIn and web chat, under the Mia AI product name. Each agent qualifies inbound leads, answers questions from the business''s own knowledge base in its brand voice, books appointments on a connected calendar, recommends products from a live catalog, and syncs contacts and deals to HubSpot, Bitrix, Pipedrive, amoCRM or Google Sheets. It is a no-developer SaaS aimed at business teams, priced per message rather than per seat. myBots publishes no developer portal, no API reference and no machine-readable API specification of any kind — no OpenAPI, AsyncAPI, GraphQL SDL, Postman collection, MCP server or A2A agent card exists on any of its hosts. It does run real, reachable API infrastructure behind the product: a live OAuth 2.0 / OpenID Connect authorization server at auth.mybots.pro that serves complete anonymous discovery metadata,
   a bearer-gated tenant API at client.mybots.pro, and one anonymous public operation at notification.mybots.pro that configures the embeddable web-chat widget. Surfaced as a portfolio company of 500 Global and added to the API Evangelist network.'
@@ -179,40 +203,51 @@ network: true
 overview: 'Mybots.pro is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Conversational AI, Messaging, and Chatbots.
 
 
-  Mybots.pro''s developer surface includes engineering blog, support, pricing, authentication, and 21 more developer resources.'
+  Mybots.pro''s developer surface includes engineering blog, support, pricing, authentication, and 25 more developer resources.'
 plans:
-- name: Mybotspro Plans Pricing
+- name: Mybots.pro Plans Pricing
   plan_count: 5
   slug: mybotspro-plans-pricing
-random_paper: 23
+random_paper: 19
 rate_limits:
 - limit_count: 0
-  name: Mybotspro Rate Limits
+  name: Mybots.pro Rate Limits
   slug: mybotspro-rate-limits
 scopes:
-- name: Mybotspro Scopes
+- name: Mybots.pro Scopes
   scope_count: 6
   slug: mybotspro-scopes
   summary_line: 6 scopes · authorizationCode/clientCredentials/password
 score:
   band: thin
-  composite: 27.6
+  composite: 28.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.58
+      facet: regulatory
+      mean: 17.9
+      score: 28.4
+      weight: 0.15
+    base: 26.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.09
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.4
+  delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 73.3
     operational_transparency: 0.0
-  previous_composite: 22.2
+  previous_composite: 28.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -221,10 +256,10 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -232,11 +267,11 @@ score:
 screenshot: https://apis.io/screenshots/mybotspro/mybotspro-2026-08-07T184510.png
 security:
 - kind: authentication
-  name: Mybotspro Authentication
+  name: Mybots.pro Authentication
   slug: mybotspro-authentication
   summary_line: oauth2/openIdConnect · 3 schemes
 - kind: domain-security
-  name: Mybotspro Domain Security
+  name: Mybots.pro Domain Security
   slug: mybotspro-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: mybotspro

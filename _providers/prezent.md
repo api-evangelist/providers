@@ -14,8 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +23,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 61.7
-  scored_at: '2026-11-06'
+  score: 69.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 28
   human_in_the_loop: 0
   name: Prezent Agentic Access
   operation_count: 48
   slug: prezent-agentic-access
-  summary_line: 48 operations · 29 acting
+  summary_line: 48 operations · 28 acting
 api_count: 1
 apis:
 - baseURL: https://api.prezent.ai
@@ -324,6 +327,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/prezent-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/prezent/terms/prezent-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prezent-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prezent/privacy/prezent-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prezent-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prezent/compliance/prezent-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/prezent-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/prezent/eligibility/prezent-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prezent-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prezent/ai-preferences/prezent-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prezent-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/prezent/data-license/prezent-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/prezent-data-license.yml
 created: '2026-07-17'
 description: Prezent is an AI-powered business communications and presentation platform, with Prezent Vivo purpose-built for life sciences teams. Its Prezent Platform API exposes the AutoGenerator (turn a prompt plus source files into an on-brand deck), Template Converter (reformat existing decks to a brand-compliant template), Audiences, Themes, and file-upload services as a uniform, agent-ready JSON HTTP API. The API uses a Bearer API key, a uniform success/error envelope with a stable error code catalog, Idempotency-Key support, cursor pagination, rate-limit headers, first-class webhooks, and ships an official Model Context Protocol (MCP) server plus typed Python and TypeScript SDKs. Backed by 500 Global.
 finops:
@@ -344,13 +377,13 @@ modified: '2026-07-20'
 name: Prezent
 nav: Providers
 network: true
-overview: 'Prezent publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audiences API, AutoGenerator API, File Access API, and 6 more. Tagged areas include Company, Presentations, Generative AI, AI Agents, and Life Sciences.
+overview: 'Prezent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Audiences API, AutoGenerator API, File Access API, and 6 more. Tagged areas include Company, Presentations, Generative AI, AI Agents, and Life Sciences.
 
 
   The Prezent catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Prezent''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, sandbox, and 29 more developer resources.'
+  Prezent''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, sandbox, and 35 more developer resources.'
 plans:
 - name: Prezent Plans Pricing
   plan_count: 4
@@ -358,7 +391,7 @@ plans:
 - name: Prezent Price Estimates
   plan_count: 0
   slug: prezent-price-estimates
-random_paper: 8
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: Prezent Rate Limits
@@ -378,9 +411,26 @@ rules:
   slug: prezent-rules
 score:
   band: exemplar
-  composite: 68.2
+  composite: 68.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 12.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 65.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.98
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -390,11 +440,11 @@ score:
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 60.8
+    contract_quality: 65.0
     developer_ergonomics: 62.5
     discoverability: 75.0
-    operational_transparency: 47.4
-  previous_composite: 68.2
+    operational_transparency: 42.9
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -416,9 +466,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: documented
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.2
-  scored_at: '2026-11-06'
+  score: 47.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 529
   human_in_the_loop: 10
-  name: Conduyt Com Agentic Access
+  name: Conduyt Agentic Access
   operation_count: 933
   slug: conduyt-com-agentic-access
   summary_line: 933 operations · 529 acting · 10 human-in-the-loop
-api_count: 1
+api_count: 3
 apis:
 - baseURL: https://conduyt.app/api/v1
   baseurl_source: declared
@@ -93,6 +97,7 @@ apis:
   slug: conduyt-com-appointments-api
 - baseURL: https://conduyt.app/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Authentication, registration, password management
   name: Conduyt Auth API
   slug: conduyt-com-auth-api
@@ -566,8 +571,28 @@ apis:
   description: Simple trigger-action workflows
   name: Conduyt Workflows API
   slug: conduyt-com-workflows-api
-artifact_total: 120
+- baseURL: https://conduyt.app/api/v1
+  baseurl_source: declared
+  description: The Activity API from Conduyt — 1 operation(s) for activity.
+  name: Conduyt Activity API
+  slug: conduyt-com-activity-api
+- baseURL: https://conduyt.app/api/v1
+  baseurl_source: declared
+  description: The Tax Rates API from Conduyt — 2 operation(s) for tax rates.
+  name: Conduyt Tax Rates API
+  slug: conduyt-com-tax-rates-api
+artifact_total: 146
 common:
+- group: other
+  href: https://artifacts.apis.io/conduyt-com/overlays/conduyt-com-auth-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/conduyt-com-auth-api-certification-overlay.yaml
+- group: build
+  href: https://artifacts.apis.io/conduyt-com/integrations/conduyt-com-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/conduyt-com-integration-edges.yml
 - group: agent
   href: https://artifacts.apis.io/conduyt-com/agentic-access/conduyt-com-agentic-access.yml
   title: ''
@@ -701,28 +726,135 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/conduyt
+- group: commercial
+  href: https://artifacts.apis.io/conduyt-com/terms/conduyt-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/conduyt-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/conduyt-com/privacy/conduyt-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/conduyt-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/conduyt-com/compliance/conduyt-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/conduyt-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/conduyt-com/eligibility/conduyt-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/conduyt-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/conduyt-com/ai-preferences/conduyt-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/conduyt-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/conduyt-com/data-license/conduyt-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/conduyt-com-data-license.yml
 created: '2026-10-30'
-description: Conduyt provides an AI-native Customer Relationship Management (CRM) platform founded in Seattle in 2023. It offers flat-rate pricing at $299 per month with unlimited users, contacts, pipelines, and AI-driven automation. The system automatically captures calls, texts, emails and forms, moves deals through stages via drip campaigns, and includes a built-in dialer. Its Model Context Protocol (MCP) server exposes over 600 REST endpoints for AI agents, enabling real-time data read/write. The platform emphasizes forecasting, duplicate detection, and unlimited scalability.
+description: Conduyt is an AI‑native Customer Relationship Management (CRM) platform that delivers flat‑rate pricing at $299 per month with unlimited users, contacts, pipelines, and AI‑driven automation. The service automatically captures calls, texts, emails and web forms, moves deals through stages via drip campaigns, and includes a built‑in dialer. It provides forecasting, duplicate detection and unlimited scalability, and its Model Context Protocol (MCP) server exposes over 600 REST endpoints for AI agents to read and write data in real time. Founded in Seattle in 2023, Conduyt aims to simplify sales workflows with AI‑enhanced features while offering a transparent, flat‑fee pricing model.
+finops:
+- has_sources: true
+  method: derived
+  name: Conduyt Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: conduyt-com-finops
+  template: false
 image: https://conduyt.com/wp-content/themes/conduyt-theme/assets/og-default.png
 json_schemas:
+- name: BookingDocumentMintEnvelope
+  property_count: 1
+  slug: conduyt-com-booking-document-mint-envelope
+- name: BookingDocumentsBindEnvelope
+  property_count: 1
+  slug: conduyt-com-booking-documents-bind-envelope
 - name: BookingPagePatch
   property_count: 53
   slug: conduyt-com-booking-page-patch
+- name: CompanyDetailsPatch
+  property_count: 8
+  slug: conduyt-com-company-details-patch
+- name: CompanyDetails
+  property_count: 8
+  slug: conduyt-com-company-details
 - name: ContactRead
   property_count: 63
   slug: conduyt-com-contact-read
 - name: ContactUpdate
   property_count: 31
   slug: conduyt-com-contact-update
+- name: DataEnvelope
+  property_count: 1
+  slug: conduyt-com-data-envelope
 - name: DealCreate
   property_count: 17
   slug: conduyt-com-deal-create
 - name: DealUpdate
   property_count: 23
   slug: conduyt-com-deal-update
+- name: DialerCallRecording
+  property_count: 6
+  slug: conduyt-com-dialer-call-recording
+- name: DialerCallsPage
+  property_count: 2
+  slug: conduyt-com-dialer-calls-page
+- name: DialerHistoryPage
+  property_count: 3
+  slug: conduyt-com-dialer-history-page
+- name: DripCampaignCreate
+  property_count: 13
+  slug: conduyt-com-drip-campaign-create
+- name: EmailSignatureInput
+  property_count: 4
+  slug: conduyt-com-email-signature-input
+- name: EmailSignatureResponse
+  property_count: 4
+  slug: conduyt-com-email-signature-response
+- name: EmailTemplateCreate
+  property_count: 0
+  slug: conduyt-com-email-template-create
+- name: EmailTemplateUpdate
+  property_count: 9
+  slug: conduyt-com-email-template-update
+- name: FormIntake
+  property_count: 12
+  slug: conduyt-com-form-intake
+- name: InvoiceCreate
+  property_count: 10
+  slug: conduyt-com-invoice-create
 - name: MessageCreate
   property_count: 21
   slug: conduyt-com-message-create
+- name: Message
+  property_count: 25
+  slug: conduyt-com-message
+- name: NoteCreate
+  property_count: 4
+  slug: conduyt-com-note-create
+- name: PaginationMeta
+  property_count: 4
+  slug: conduyt-com-pagination-meta
+- name: ProductCreate
+  property_count: 9
+  slug: conduyt-com-product-create
+- name: SavedReportCreate
+  property_count: 17
+  slug: conduyt-com-saved-report-create
+- name: SignupFunnelAttribution
+  property_count: 15
+  slug: conduyt-com-signup-funnel-attribution
+- name: TaskCreate
+  property_count: 10
+  slug: conduyt-com-task-create
+- name: TaskUpdate
+  property_count: 8
+  slug: conduyt-com-task-update
 jsonld:
 - class_count: 86
   name: Conduyt Com Context
@@ -733,59 +865,76 @@ modified: '2026-10-30'
 name: Conduyt
 nav: Providers
 network: true
-overview: 'Conduyt publishes 103 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Exports API, Accounts API, and 100 more. Tagged areas include Company, CRM, Artificial Intelligence, Software-as-a-Service, and Sales.
+overview: 'Conduyt publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 105 APIs, including Account API, Account Exports API, Accounts API, and 102 more. Tagged areas include Company, CRM, Artificial Intelligence, Software-as-a-Service, and Sales.
 
 
   The Conduyt catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Conduyt''s developer surface includes changelog, documentation, API reference, pricing, and 25 more developer resources.'
+  Conduyt''s developer surface includes changelog, documentation, API reference, pricing, and 33 more developer resources.'
 plans:
-- name: Conduyt Com Plans Pricing
+- name: Conduyt Plans Pricing
   plan_count: 3
   slug: conduyt-com-plans-pricing
-random_paper: 10
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Conduyt Com Rate Limits
+  name: Conduyt Rate Limits
   slug: conduyt-com-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 56
+  effective_rule_count: 108
   extends:
   - spectral:oas
   name: Conduyt API Rules
-  rule_count: 15
+  rule_count: 67
   severity_counts:
-    error: 10
+    error: 49
     hint: 0
-    info: 2
-    warn: 3
+    info: 3
+    warn: 15
   slug: conduyt-com-rules
 scopes:
-- name: Conduyt Com Scopes
+- name: Conduyt Scopes
   scope_count: 0
   slug: conduyt-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 57.2
+  band: exemplar
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 59.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.29
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 74.8
+    artifact_dirs: 44
+    catalog_earned: 80.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.5
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 61.5
-    developer_ergonomics: 26.7
-    discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 67.7
+    contract_quality: 69.1
+    developer_ergonomics: 39.8
+    discoverability: 78.6
+    operational_transparency: 47.6
+  previous_composite: 71.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -793,7 +942,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 103
+      total: 105
     mcp: derived
     skills: unknown
   regulatory:
@@ -801,31 +950,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 100.0
 screenshot: https://apis.io/screenshots/conduyt-com/conduyt-com-2026-11-03T125047.png
 security:
 - kind: authentication
-  name: Conduyt Com Authentication
+  name: Conduyt Authentication
   slug: conduyt-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Conduyt Com Domain Security
+  name: Conduyt Domain Security
   slug: conduyt-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Conduyt Com Vulnerability Disclosure
+  name: Conduyt Vulnerability Disclosure
   slug: conduyt-com-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Conduyt Com Trust Center
+  name: Conduyt Trust Center
   slug: conduyt-com-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR
+  summary_line: SOC 2, ISO 27001, HIPAA, FedRAMP, GDPR
 skill_count: 1
 skills:
 - name: login

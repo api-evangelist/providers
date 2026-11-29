@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.7
-  scored_at: '2026-11-06'
+  score: 19.3
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: REST API for managing employee data, time off, tasks, documents, and lifecycle events in HiBob. Authentication uses HTTP Basic with an API service user ID and token (Base64-encoded).
@@ -50,41 +54,141 @@ apis:
   baseurl_source: declared
   description: The Attendance API from HiBob — 4 operation(s) for attendance.
   name: HiBob Attendance API
+  phrasing_intents:
+  - id: postAttendanceEntriesSearch
+    intent: Search attendance entries
+    question: How do I pull attendance entries for a date range?
+  - id: postAttendanceEntries
+    intent: Create attendance entries in bulk
+    question: How do I bulk import attendance entries?
+  - id: patchAttendanceEmployeesByEmployeeIdEntries
+    intent: Record an employee's attendance
+    question: How do I log an employee's hours worked for a day?
+  - id: postAttendanceEntriesByEntryId
+    intent: Delete an attendance entry
+    question: How do I remove a mistaken attendance entry?
+  phrasing_ops: 4
   slug: bob-attendance-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The Documents API from HiBob — 3 operation(s) for documents.
   name: HiBob Documents API
+  phrasing_intents:
+  - id: postDocsPeopleByIdConfidential
+    intent: Upload a file to an employee's confidential folder
+    question: How do I upload a sensitive document to an employee's confidential folder?
+  - id: deleteDocsPeopleByIdConfidentialByDocid
+    intent: Delete a document from an employee's confidential folder
+    question: How do I remove a document from an employee's confidential folder?
+  - id: getDocsPeopleById
+    intent: List an employee's documents
+    question: What documents are on file for an employee?
+  phrasing_ops: 3
   slug: bob-documents-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The Employee Tables API from HiBob — 4 operation(s) for employee tables.
   name: HiBob Employee Tables API
+  phrasing_intents:
+  - id: getPeopleByIdEmployment
+    intent: List a person's employment history
+    question: What jobs has a given employee held over time?
+  - id: getPeopleByIdSalaries
+    intent: List a person's salary history
+    question: What has a given employee been paid over time?
+  - id: getPeopleByIdWork
+    intent: List a person's work history
+    question: What work history does a given employee have?
+  - id: postPeopleByIdBankAccounts
+    intent: Add a bank account for an employee
+    question: How do I add a bank account for an employee?
+  phrasing_ops: 4
   slug: bob-employee-tables-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The Goals API from HiBob — 3 operation(s) for goals.
   name: HiBob Goals API
+  phrasing_intents:
+  - id: postGoalsGoalsSearch
+    intent: Search goals
+    question: How do I find goals by title or owner?
+  - id: postGoalsGoals
+    intent: Create a goal
+    question: How do I create a new goal for an employee?
+  - id: patchGoalsGoalsByGoalId
+    intent: Update a goal
+    question: How do I change the status of an existing goal?
+  phrasing_ops: 3
   slug: bob-goals-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The Hiring API from HiBob — 4 operation(s) for hiring.
   name: HiBob Hiring API
+  phrasing_intents:
+  - id: postHiringApplicationsSearch
+    intent: Search hiring applications
+    question: How do I find the applications submitted for a job opening?
+  - id: postHiringCandidatesSearch
+    intent: Search hiring candidates
+    question: How do I find the candidates who applied to a job?
+  - id: postHiringJobOpeningsSearch
+    intent: Search job openings
+    question: Which job openings are currently active?
+  - id: postHiringJobAdsSearch
+    intent: Find active career page job ads
+    question: Which job ads are currently live on the career page?
+  phrasing_ops: 4
   slug: bob-hiring-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The Learning API from HiBob — 2 operation(s) for learning.
   name: HiBob Learning API
+  phrasing_intents:
+  - id: postLearningLmsIntegrations
+    intent: Connect an LMS to learning
+    question: How do I connect a learning management system to Bob?
+  - id: postLearningLmsIntegrationsByProviderIdentifierTrainingContent
+    intent: Add training content from an LMS
+    question: How do I import training content from a learning platform?
+  phrasing_ops: 2
   slug: bob-learning-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The People API from HiBob — 4 operation(s) for people.
   name: HiBob People API
+  phrasing_intents:
+  - id: postPeopleSearch
+    intent: Search employees
+    question: How do I find an employee by name or email?
+  - id: postPeople
+    intent: Create an employee
+    question: How do I add a new employee to HiBob?
+  - id: putPeopleByIdentifier
+    intent: Update an employee
+    question: How do I change an existing employee's email or name?
+  - id: postPeopleByIdentifier
+    intent: Read an employee
+    question: How do I look up one employee's profile by identifier?
+  - id: getProfiles
+    intent: List active employee public profiles
+    question: What public profile fields are available for all active employees?
+  phrasing_ops: 5
   slug: bob-people-api
 - baseURL: https://api.hibob.com/v1
   baseurl_source: declared
   description: The Projects API from HiBob — 3 operation(s) for projects.
   name: HiBob Projects API
+  phrasing_intents:
+  - id: postAttendanceProjectsSearch
+    intent: Search attendance projects
+    question: Which attendance projects exist in Bob?
+  - id: postAttendanceProjects
+    intent: Create attendance projects
+    question: How do I create a new attendance project?
+  - id: postAttendanceProjectTasks
+    intent: Create attendance project tasks
+    question: How do I create a task for an attendance project?
+  phrasing_ops: 3
   slug: bob-projects-api
 artifact_total: 15
 common:
@@ -150,7 +254,7 @@ description: HiBob is a modern HR platform (known as Bob) offering a REST API fo
 finops:
 - has_sources: false
   method: generated
-  name: Bob Finops
+  name: HiBob Finops
   primary_unit: ''
   service_category: ''
   slug: bob-finops
@@ -161,7 +265,7 @@ modified: '2026-06-13'
 name: HiBob
 nav: Providers
 network: true
-overview: 'HiBob publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Attendance API, Documents API, Employee Tables API, and 7 more. Tagged areas include Human Resources, HRIS, Employee Management, Time Off, and Attendance.
+overview: 'HiBob publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Attendance API, Documents API, Employee Tables API, and 7 more. Tagged areas include Human Resources, HRIS, Employee Management, Time Off, and Attendance.
 
 
   The HiBob catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -169,13 +273,13 @@ overview: 'HiBob publishes 10 API contracts indexed on the [APIs.io](https://api
 
   HiBob''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Bob Plans Pricing
+- name: HiBob Plans Pricing
   plan_count: 5
   slug: bob-plans-pricing
-random_paper: 19
+random_paper: 21
 rate_limits:
 - limit_count: 2
-  name: Bob Rate Limits
+  name: HiBob Rate Limits
   slug: bob-rate-limits
 rules:
 - authorship: generated
@@ -192,23 +296,40 @@ rules:
   slug: bob-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 31.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.94
+      facet: regulatory
+      mean: 18.8
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.6
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 49.5
     catalog_earned_first_party: 0.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 54.7
     developer_ergonomics: 25.0
-    discoverability: 71.4
-    operational_transparency: 26.3
-  previous_composite: 29.2
+    discoverability: 78.6
+    operational_transparency: 23.8
+  previous_composite: 31.6
   provenance:
     contracts:
       callable: 100.0
@@ -220,9 +341,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -230,7 +351,7 @@ score:
 screenshot: https://apis.io/screenshots/bob/bob-2026-06-20T173550.png
 security:
 - kind: domain-security
-  name: Bob Domain Security
+  name: HiBob Domain Security
   slug: bob-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: bob

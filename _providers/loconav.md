@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.a.loconav.com/integration/api/v1
@@ -261,6 +265,26 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/loconav-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/loconav/terms/loconav-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/loconav-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/loconav/privacy/loconav-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/loconav-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/loconav/eligibility/loconav-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/loconav-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/loconav/data-license/loconav-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/loconav-data-license.yml
 created: '2026-07-17'
 description: 'LocoNav is an AI- and IoT-powered GPS vehicle tracking and smart fleet management platform used across 50+ countries, integrating 2,200+ device and sensor types to track vehicles and assets in real time. Its LocoNav Integration API exposes REST endpoints and webhooks for fleet telematics: telematics data (sensor readings, GPS location, distance, timelines, video and live streams), CRUD management of drivers, vehicles, trips, geofence polygons and users, driver-vehicle assignment, vehicle scorecards, immobilization, live share links, and alert subscriptions. Real-time alert and live-location webhooks push events such as overspeed, harsh braking/acceleration, geofence, fatigue, crash, fuel-theft, anti-theft and device-offline. Authentication is a user-level token in the User-Authentication header; all listing endpoints are paginated and time parameters use epoch seconds.'
 image: https://loconav.com/marketing_pages/assets/images/loconav-logo.png
@@ -269,17 +293,17 @@ modified: '2026-07-20'
 name: LocoNav
 nav: Providers
 network: true
-overview: 'LocoNav publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alert Subscriptions API, Alerts API, Alerts Subscriptions API, and 9 more. Tagged areas include Company, Fleet Management, Telematics, GPS Tracking, and Vehicle Tracking.
+overview: 'LocoNav publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Alert Subscriptions API, Alerts API, Alerts Subscriptions API, and 9 more. Tagged areas include Company, Fleet Management, Telematics, GPS Tracking, and Vehicle Tracking.
 
 
   The LocoNav catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  LocoNav''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
-random_paper: 10
+  LocoNav''s developer surface includes documentation, API reference, signup flow, support, engineering blog, authentication, and 23 more developer resources.'
+random_paper: 0
 rate_limits:
 - limit_count: 1
-  name: Loconav Rate Limits
+  name: LocoNav Rate Limits
   slug: loconav-rate-limits
 rules:
 - authorship: generated
@@ -297,8 +321,25 @@ rules:
 score:
   band: developing
   composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.4
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 32
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -306,12 +347,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
     contract_quality: 58.7
     developer_ergonomics: 48.2
     discoverability: 73.2
-    operational_transparency: 31.6
+    operational_transparency: 31.0
   previous_composite: 49.4
   provenance:
     conformance: first-party
@@ -327,9 +368,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -337,11 +378,11 @@ score:
 screenshot: https://apis.io/screenshots/loconav/loconav-2026-07-25T225438.png
 security:
 - kind: authentication
-  name: Loconav Authentication
+  name: LocoNav Authentication
   slug: loconav-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Loconav Domain Security
+  name: LocoNav Domain Security
   slug: loconav-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 skill_count: 3

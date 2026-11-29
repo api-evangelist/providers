@@ -1,101 +1,150 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: high
+  label: Paid
   onboarding: unknown
-  pricing: unknown
+  pricing: paid
   public: false
   source:
+  - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
-    agentic_access: false
+    agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.8
-  scored_at: '2026-11-06'
-api_count: 11
+  score: 41.4
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 155
+  human_in_the_loop: 11
+  name: Vertex AI Search Agentic Access
+  operation_count: 278
+  slug: vertex-ai-search-agentic-access
+  summary_line: 278 operations · 155 acting · 11 human-in-the-loop
+api_count: 1
 apis:
-- baseURL: https://packages.cloud.google.com
+- baseURL: https://discoveryengine.googleapis.com
   baseurl_source: declared
-  description: The Apt API from Vertex AI Search — 1 operation(s) for apt.
-  name: Vertex AI Search Apt API
-  slug: vertex-ai-search-apt-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Auth API from Vertex AI Search — 1 operation(s) for auth.
-  name: Vertex AI Search Auth API
-  slug: vertex-ai-search-auth-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Computemetadata API from Vertex AI Search — 1 operation(s) for computemetadata.
-  name: Vertex AI Search Computemetadata API
-  slug: vertex-ai-search-computemetadata-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Dl API from Vertex AI Search — 2 operation(s) for dl.
-  name: Vertex AI Search Dl API
-  slug: vertex-ai-search-dl-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Documents Analyzeentities API from Vertex AI Search — 1 operation(s) for documents analyzeentities.
-  name: Vertex AI Search Documents Analyzeentities API
-  slug: vertex-ai-search-documents-analyzeentities-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Drive API from Vertex AI Search — 1 operation(s) for drive.
-  name: Vertex AI Search Drive API
-  slug: vertex-ai-search-drive-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Language API from Vertex AI Search — 1 operation(s) for language.
-  name: Vertex AI Search Language API
-  slug: vertex-ai-search-language-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Projects API from Vertex AI Search — 3 operation(s) for projects.
-  name: Vertex AI Search Projects API
+  description: 'Google Cloud Discovery Engine API v1 project resources behind Vertex AI Search (Agent Search): data stores, engines, serving configs, search, answer, documents, user events and operations. Generated f'
+  name: Discovery Engine API (Vertex AI Search) - Projects
   slug: vertex-ai-search-projects-api
-- baseURL: https://packages.cloud.google.com
+- description: Google-hosted remote MCP server for Agent Search exposing search, conversational_search and list_engines tools over the Discovery Engine API.
+  name: Vertex AI Search (Agent Search) MCP Server
+  slug: vertex-ai-search-mcp
+- baseURL: https://discoveryengine.googleapis.com
   baseurl_source: declared
-  description: The Tokeninfo API from Vertex AI Search — 1 operation(s) for tokeninfo.
-  name: Vertex AI Search Tokeninfo API
-  slug: vertex-ai-search-tokeninfo-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The V1Beta API from Vertex AI Search — 2 operation(s) for v1beta.
-  name: Vertex AI Search V1Beta API
-  slug: vertex-ai-search-v1beta-api
-- baseURL: https://packages.cloud.google.com
-  baseurl_source: declared
-  description: The Vertex AI Search API API from Vertex AI Search — 2 operation(s) for vertex ai search api.
-  name: Vertex AI Search Vertex AI Search API
-  slug: vertex-ai-search-vertex-ai-search-api-api
-artifact_total: 21
+  description: The BillingAccounts API from Vertex AI Search — 2 operation(s) for billingaccounts.
+  name: Vertex AI Search Billing Accounts API
+  slug: vertex-ai-search-billingaccounts-api
+artifact_total: 29
 common:
+- group: agent
+  href: https://artifacts.apis.io/vertex-ai-search/llms/vertex-ai-search-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/vertex-ai-search-llms.txt
+- group: design
+  href: https://artifacts.apis.io/vertex-ai-search/conventions/vertex-ai-search-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/vertex-ai-search-conventions.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://cloud.google.com/terms/deprecation
+- group: agent
+  href: https://artifacts.apis.io/vertex-ai-search/agentic-access/vertex-ai-search-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/vertex-ai-search-agentic-access.yml
+- group: operate
+  href: https://artifacts.apis.io/vertex-ai-search/rate-limits/vertex-ai-search-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/vertex-ai-search-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/vertex-ai-search/plans/vertex-ai-search-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/vertex-ai-search-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/vertex-ai-search/lifecycle/vertex-ai-search-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/vertex-ai-search-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/vertex-ai-search/errors/vertex-ai-search-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/vertex-ai-search-problem-types.yml
+- group: build
+  href: https://artifacts.apis.io/vertex-ai-search/integrations/vertex-ai-search-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/vertex-ai-search-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/vertex-ai-search/packages/vertex-ai-search-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/vertex-ai-search-packages.yml
+- group: build
+  href: https://artifacts.apis.io/vertex-ai-search/packages/vertex-ai-search-packages.yml
+  title: ''
+  type: Packages
+  url: packages/vertex-ai-search-packages.yml
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.cloud.google.com
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: auth
+  href: https://artifacts.apis.io/vertex-ai-search/scopes/vertex-ai-search-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/vertex-ai-search-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/vertex-ai-search/authentication/vertex-ai-search-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/vertex-ai-search-authentication.yml
 - group: design
   href: https://artifacts.apis.io/vertex-ai-search/rules/vertex-ai-search-rules.yml
   title: ''
@@ -140,14 +189,6 @@ common:
   title: ''
   type: TermsOfService
   url: https://policies.google.com/terms
-- group: auth
-  title: ''
-  type: Security
-  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
-- group: start
-  title: ''
-  type: Sandbox
-  url: https://play.google.com/console/about/
 - group: commercial
   title: ''
   type: PrivacyPolicy
@@ -185,15 +226,52 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://cloud.google.com/products/gemini-enterprise-agent-platform/agent-search/docs
-coverage:
-  checked: '2026-10-13'
-  detail: The product page https://cloud.google.com/vertex-ai-search returns a 404, providing no machine‑readable API specification.
-  evidence:
-  - status: 404
-    url: https://cloud.google.com/vertex-ai-search
-  reason: no-machine-readable-spec
-  state: unreadable
+  url: https://docs.cloud.google.com/generative-ai-app-builder/docs/libraries
+- group: commercial
+  href: https://artifacts.apis.io/vertex-ai-search/terms/vertex-ai-search-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vertex-ai-search-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vertex-ai-search/privacy/vertex-ai-search-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vertex-ai-search-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vertex-ai-search/eligibility/vertex-ai-search-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vertex-ai-search-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vertex-ai-search/ai-preferences/vertex-ai-search-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vertex-ai-search-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vertex-ai-search/data-license/vertex-ai-search-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vertex-ai-search-data-license.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://cloud.google.com/generative-ai-app-builder/pricing
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/googleapis
+- group: operate
+  title: ''
+  type: Support
+  url: https://cloud.google.com/support
 created: '2026-10-13'
 description: Vertex AI Search is Google Cloud’s enterprise search solution that leverages generative AI to enable organizations to index, search, and retrieve information across structured and unstructured data sources. It integrates with Vertex AI, BigQuery, and other Google Cloud services to provide semantic search, relevance tuning, and secure access controls, helping businesses unlock insights from their data at scale.
 image: https://cloud.google.com/_static/cloud/images/social-icon-google-cloud-1200-630.png
@@ -204,6 +282,36 @@ json_schemas:
 - name: GetTokeninfoResponse
   property_count: 8
   slug: vertex-ai-search-get-tokeninfo-response
+- name: GoogleCloudDiscoveryengineV1DataConnector
+  property_count: 48
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-data-connector
+- name: GoogleCloudDiscoveryengineV1DataStore
+  property_count: 24
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-data-store
+- name: GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest
+  property_count: 4
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-distribute-license-config-request
+- name: GoogleCloudDiscoveryengineV1DistributeLicenseConfigResponse
+  property_count: 1
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-distribute-license-config-response
+- name: GoogleCloudDiscoveryengineV1Engine
+  property_count: 30
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-engine
+- name: GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest
+  property_count: 3
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-retract-license-config-request
+- name: GoogleCloudDiscoveryengineV1RetractLicenseConfigResponse
+  property_count: 1
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-retract-license-config-response
+- name: GoogleCloudDiscoveryengineV1SearchRequest
+  property_count: 38
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-search-request
+- name: GoogleCloudDiscoveryengineV1UserEvent
+  property_count: 24
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-user-event
+- name: GoogleCloudDiscoveryengineV1WidgetConfig
+  property_count: 38
+  slug: vertex-ai-search-google-cloud-discoveryengine-v1-widget-config
 - name: PostRequest
   property_count: 4
   slug: vertex-ai-search-post-request
@@ -222,78 +330,117 @@ jsonld:
   property_count: 19
   slug: vertex-ai-search-context
 layout: provider
-modified: '2026-10-13'
+mcp_servers:
+- description: Remote MCP server at discoveryengine.googleapis.com requiring OAuth; 3 tools listed.
+  name: Vertex AI Search (Agent Search) MCP server
+  slug: vertex-ai-search-agent-search-mcp-server
+modified: '2026-11-12'
 name: Vertex AI Search
 nav: Providers
 network: true
-overview: 'Vertex AI Search is listed with 11 APIs on the [APIs.io](https://apis.io/) network, including Apt API, Auth API, Computemetadata API, and 8 more. Tagged areas include Company, Artificial Intelligence, Search, Enterprise, and Google Cloud.
+overview: 'Vertex AI Search publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including Discovery Engine API (Vertex AI Search) - Projects, Billing Accounts API, and 1 more. Tagged areas include Company, Artificial Intelligence, Search, Enterprise, and Google Cloud.
 
 
   The Vertex AI Search catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Vertex AI Search''s developer surface includes sandbox, getting-started guide, engineering blog, documentation, and 16 more developer resources.'
-random_paper: 8
+  Vertex AI Search''s developer surface includes sandbox, authentication, getting-started guide, engineering blog, documentation, API reference, pricing, and 37 more developer resources.'
+plans:
+- name: Vertex AI Search Plans Pricing
+  plan_count: 4
+  slug: vertex-ai-search-plans-pricing
+random_paper: 6
+rate_limits:
+- limit_count: 12
+  name: Vertex AI Search Rate Limits
+  slug: vertex-ai-search-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 51
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Vertex AI Search API Rules
-  rule_count: 10
+  rule_count: 64
   severity_counts:
-    error: 8
+    error: 56
     hint: 0
     info: 1
-    warn: 1
+    warn: 7
   slug: vertex-ai-search-rules
+scopes:
+- name: Vertex AI Search Scopes
+  scope_count: 5
+  slug: vertex-ai-search-scopes
+  summary_line: 5 scopes · authorizationCode
 score:
-  band: thin
-  composite: 28.6
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.31
   coverage:
-    artifact_dirs: 14
-    catalog_earned: 65.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 49.3
+    artifact_dirs: 34
+    catalog_earned: 86.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.1
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 25.6
-    developer_ergonomics: 25.0
-    discoverability: 71.4
-    operational_transparency: 5.3
-  previous_composite: 33.7
+    contract_quality: 30.9
+    developer_ergonomics: 71.4
+    discoverability: 75.0
+    operational_transparency: 78.6
+  previous_composite: 60.3
   provenance:
+    agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
-      derived: 12
+      derived: 11
       marker_coverage: 100.0
-      total: 12
-    mcp: derived
+      total: 13
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/vertex-ai-search/vertex-ai-search-2026-11-03T145735.png
 security:
+- kind: authentication
+  name: Vertex AI Search Authentication
+  slug: vertex-ai-search-authentication
+  summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Vertex Ai Search Domain Security
+  name: Vertex AI Search Domain Security
   slug: vertex-ai-search-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Vertex Ai Search Vulnerability Disclosure
+  name: Vertex AI Search Vulnerability Disclosure
   slug: vertex-ai-search-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: vertex-ai-search

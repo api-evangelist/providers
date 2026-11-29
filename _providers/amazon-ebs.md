@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,11 +11,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,38 +25,69 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Amazon Ebs Agentic Access
+  name: Amazon EBS Agentic Access
   operation_count: 7
   slug: amazon-ebs-agentic-access
   summary_line: 7 operations · 5 acting
-api_count: 1
+api_count: 2
 apis:
-- baseURL: https://ec2.amazonaws.com
+- baseURL: https://ebs.us-east-1.amazonaws.com
   baseurl_source: declared
   description: The Amazon EBS Amazon Elastic Block Store (EBS) API API from Amazon EBS — 1 operation(s) for amazon ebs amazon elastic block store (ebs) api.
   name: Amazon EBS Amazon EBS Amazon Elastic Block Store (EBS) API
+  phrasing_intents:
+  - id: CompleteSnapshot
+    intent: Seal and complete an EBS snapshot
+    question: How do I finish an EBS snapshot after writing all its blocks?
+  - id: StartSnapshot
+    intent: Create a new EBS snapshot
+    question: How do I create a new Amazon EBS snapshot of a volume?
+  - id: ListChangedBlocks
+    intent: Compare two snapshots for changed blocks
+    question: Which blocks differ between two snapshots of the same volume?
+  phrasing_ops: 3
   slug: amazon-ebs-amazon-ebs-amazon-elastic-block-store-ebs-api-api
+- baseURL: https://ebs.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Ebs Blocks API from Amazon EBS — 2 operation(s) for ebs blocks.
+  name: Amazon EBS Ebs Blocks API
+  phrasing_intents:
+  - id: GetSnapshotBlock
+    intent: Read a block of data from a snapshot
+    question: How do I read the raw data stored in one block of an EBS snapshot?
+  - id: PutSnapshotBlock
+    intent: Write a block of data to a snapshot
+    question: How do I write a block of data to an EBS snapshot?
+  - id: ListSnapshotBlocks
+    intent: List the blocks in a snapshot
+    question: Which blocks make up an EBS snapshot?
+  phrasing_ops: 3
+  slug: amazon-ebs-blocks-api
 arazzos:
 - description: Snapshot a source volume, confirm it, then create a clone volume from it.
   name: Amazon EBS Clone Volume via Snapshot
@@ -75,7 +107,7 @@ arazzos:
 - description: Take a snapshot of an EBS volume and confirm the snapshot is visible.
   name: Amazon EBS Snapshot and Verify Volume
   slug: amazon-ebs-snapshot-and-verify-volume-workflow
-artifact_total: 46
+artifact_total: 54
 collections:
 - collection_type: postman
   name: Amazon EBS Amazon Elastic Block Store (EBS) API
@@ -102,6 +134,119 @@ collections:
   name: Amazon EBS Amazon Elastic Block Store (EBS) API
   slug: open-amazon-ebs
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/rules/amazon-ebs-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ebs-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/rules/amazon-ebs-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ebs-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/rules/amazon-ebs-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-ebs-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/vocabulary/amazon-ebs-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-ebs-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/data-model/amazon-ebs-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-ebs-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ebs/cli/amazon-ebs-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-ebs-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/conventions/amazon-ebs-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-ebs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/conventions/amazon-ebs-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-ebs-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/lifecycle/amazon-ebs-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-ebs-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/errors/amazon-ebs-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ebs-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/errors/amazon-ebs-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-ebs-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-ebs/conformance/amazon-ebs-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-ebs-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-ebs/llms/amazon-ebs-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-ebs-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ebs/well-known/amazon-ebs-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ebs-security.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-ebs/well-known/amazon-ebs-repost-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-ebs-repost-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-ebs/well-known/amazon-ebs-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-ebs-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ebs/hosts/amazon-ebs-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-ebs-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ebs/integrations/amazon-ebs-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-ebs-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ebs/vendors/amazon-ebs-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-ebs-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ebs/packages/amazon-ebs-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-ebs-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-ebs/packages/amazon-ebs-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-ebs-packages.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-ebs/plans/amazon-ebs-plans-pricing.yml
   title: ''
@@ -267,11 +412,36 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-ebs-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-ebs/terms/amazon-ebs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-ebs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ebs/privacy/amazon-ebs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-ebs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ebs/compliance/amazon-ebs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-ebs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-ebs/eligibility/amazon-ebs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-ebs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-ebs/ai-preferences/amazon-ebs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-ebs-ai-preferences.yml
 created: '2024-01-15'
 description: Amazon Elastic Block Store (EBS) provides persistent block storage volumes for use with Amazon EC2 instances. EBS volumes are highly available and reliable storage volumes that can be attached to any running instance in the same Availability Zone, offering consistent and low-latency performance for workloads that require persistent storage.
 examples:
 - key_count: 3
-  name: Amazon Ebs Volume Example
+  name: Amazon EBS Volume Example
   slug: amazon-ebs-volume-example
 - key_count: 2
   name: Ebs Openapi Describe Volumes Result Example
@@ -295,13 +465,31 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Ebs Finops
+  name: Amazon EBS Finops
   primary_unit: dsu-hour per snapshot per availability zone
   service_category: ''
   slug: amazon-ebs-finops
   template: false
 image: https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png
 json_schemas:
+- name: GetSnapshotBlockRequest
+  property_count: 3
+  slug: amazon-ebs-get-snapshot-block-request
+- name: GetSnapshotBlockResponse
+  property_count: 4
+  slug: amazon-ebs-get-snapshot-block-response
+- name: ListSnapshotBlocksRequest
+  property_count: 4
+  slug: amazon-ebs-list-snapshot-blocks-request
+- name: ListSnapshotBlocksResponse
+  property_count: 5
+  slug: amazon-ebs-list-snapshot-blocks-response
+- name: PutSnapshotBlockRequest
+  property_count: 7
+  slug: amazon-ebs-put-snapshot-block-request
+- name: PutSnapshotBlockResponse
+  property_count: 2
+  slug: amazon-ebs-put-snapshot-block-response
 - name: Amazon EBS Volume
   property_count: 14
   slug: amazon-ebs-volume
@@ -312,7 +500,7 @@ json_schemas:
   property_count: 13
   slug: ebs-openapi-volume
 json_structures:
-- name: Amazon Ebs Volume Structure
+- name: Amazon EBS Volume Structure
   property_count: 14
   slug: amazon-ebs-volume-structure
 - name: Ebs Openapi Describe Volumes Result Structure
@@ -331,21 +519,21 @@ modified: '2026-09-16'
 name: Amazon EBS
 nav: Providers
 network: true
-overview: 'Amazon EBS publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Amazon EBS Amazon Elastic Block Store (EBS) API. Tagged areas include Amazon Web Services, Block Storage, EBS, EC2, and Snapshots.
+overview: 'Amazon EBS is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Amazon EBS Amazon Elastic Block Store (EBS) API and Ebs Blocks API. Tagged areas include Amazon Web Services, Block Storage, EBS, EC2, and Snapshots.
 
 
-  The Amazon EBS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon EBS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon EBS''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 30 more developer resources.'
+  Amazon EBS''s developer surface includes CLI, getting-started guide, authentication, developer portal, documentation, support, engineering blog, and 58 more developer resources.'
 plans:
-- name: Amazon Ebs Plans Pricing
+- name: Amazon EBS Plans Pricing
   plan_count: 2
   slug: amazon-ebs-plans-pricing
-random_paper: 21
+random_paper: 17
 rate_limits:
-- limit_count: 5
-  name: Amazon Ebs Rate Limits
+- limit_count: 6
+  name: Amazon EBS Rate Limits
   slug: amazon-ebs-rate-limits
 rules:
 - authorship: generated
@@ -360,6 +548,18 @@ rules:
     warn: 3
   slug: amazon-ebs-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 97
+  extends:
+  - spectral:oas
+  name: Amazon EBS API Rules
+  rule_count: 56
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-ebs-rules
+- authorship: generated
   effective_rule_count: 74
   extends:
   - spectral:oas
@@ -372,64 +572,83 @@ rules:
     warn: 17
   slug: amazon-ebs-spectral-rules
 score:
-  band: strong
-  composite: 61.9
+  band: exemplar
+  composite: 75.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 72.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.83
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 65.4
-    catalog_earned_first_party: 8.0
-    catalog_gap: 49.6
+    artifact_dirs: 48
+    catalog_earned: 78.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 82.9
-    contract_governance: 27.3
-    contract_quality: 63.9
-    developer_ergonomics: 65.5
-    discoverability: 58.9
-    operational_transparency: 36.8
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 80.7
+    developer_ergonomics: 79.8
+    discoverability: 71.4
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 61.9
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 1
+      marker_coverage: 66.7
+      total: 3
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 11.1
 screenshot: https://apis.io/screenshots/amazon-ebs/amazon-ebs-2026-06-20T171636.png
 security:
 - kind: authentication
-  name: Amazon Ebs Authentication
+  name: Amazon EBS Authentication
   slug: amazon-ebs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Ebs Domain Security
+  name: Amazon EBS Domain Security
   slug: amazon-ebs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Ebs Vulnerability Disclosure
+  name: Amazon EBS Vulnerability Disclosure
   slug: amazon-ebs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Ebs Trust Center
+  name: Amazon EBS Trust Center
   slug: amazon-ebs-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-ebs

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -77,6 +81,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/aunt-flow-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/aunt-flow/eligibility/aunt-flow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aunt-flow-eligibility.yml
 created: '2026-07-17'
 description: Aunt Flow is a woman-owned company on a mission to end period poverty by making menstrual products freely accessible in public restrooms the same way toilet paper is. It manufactures and sells free-vend period product dispensers (models P, E, R, and O), organic cotton tampons and pads, touch-free disposal systems, and retail display boxes, serving schools, universities, offices, airports, stadiums, ski resorts, restaurants, health systems, amusement parks, and coworking spaces. Since 2021 the company has donated over 6 million period products to people in need. Aunt Flow is a physical-products and e-commerce business (Techstars-backed) with no public developer API surface; this profile captures its identity, commercial links, and domain-security posture for the API Evangelist network.
 image: https://goauntflow.com/wp-content/uploads/2022/04/Aunt-Flow-Featured-Image.jpg
@@ -88,13 +97,24 @@ network: true
 overview: 'Aunt Flow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Menstrual Products, Period Products, Consumer Products, and E-Commerce.
 
 
-  Aunt Flow''s developer surface includes engineering blog, pricing, signup flow, support, and 5 more developer resources.'
-random_paper: 13
+  Aunt Flow''s developer surface includes engineering blog, pricing, signup flow, support, and 6 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 15.0
+  composite: 13.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 14.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.75
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +122,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.0
+  previous_composite: 13.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

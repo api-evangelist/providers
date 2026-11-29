@@ -13,21 +13,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 54.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Raute Io Agentic Access
+  name: raute-io Agentic Access
   operation_count: 9
   slug: raute-io-agentic-access
   summary_line: 9 operations · 4 acting
@@ -63,8 +68,18 @@ apis:
   description: Where an order is, its ETA and its driver.
   name: raute-io Tracking API
   slug: raute-io-tracking-api
-artifact_total: 18
+artifact_total: 19
 common:
+- group: other
+  href: https://artifacts.apis.io/raute-io/capabilities/raute-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/raute-io-capability-edges.yml
+- group: agent
+  href: https://artifacts.apis.io/raute-io/mcp/raute-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/raute-io-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/raute-io/agentic-access/raute-io-agentic-access.yml
   title: ''
@@ -215,8 +230,36 @@ common:
   title: ''
   type: Postman
   url: https://www.raute.io/postman
+- group: commercial
+  href: https://artifacts.apis.io/raute-io/terms/raute-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/raute-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/raute-io/privacy/raute-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/raute-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/raute-io/eligibility/raute-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/raute-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/raute-io/data-license/raute-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/raute-io-data-license.yml
 created: '2026-10-30'
 description: Raute provides AI‑powered route planning and delivery management software for fleets of any size. Its platform uses artificial intelligence to read orders, optimise driver routes, and offer live tracking, supporting a free 7‑day trial without requiring a credit card. Founded in 2025, Raute serves US delivery operations across sectors such as medical equipment, food, and courier services, integrating with popular e‑commerce and logistics tools.
+finops:
+- has_sources: true
+  method: derived
+  name: raute-io Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: raute-io-finops
+  template: false
 image: https://www.raute.io/logo.png
 json_schemas:
 - name: Driver
@@ -244,21 +287,21 @@ modified: '2026-10-30'
 name: raute-io
 nav: Providers
 network: true
-overview: 'raute-io publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Drivers API, Orders API, and Tracking API. Tagged areas include Company, Logistics, Delivery, Route Planning, and Artificial Intelligence.
+overview: 'raute-io publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Drivers API, Orders API, and Tracking API. Tagged areas include Company, Logistics, Delivery, Route Planning, and Artificial Intelligence.
 
 
   The raute-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  raute-io''s developer surface includes authentication, API reference, documentation, getting-started guide, support, engineering blog, pricing, and 26 more developer resources.'
+  raute-io''s developer surface includes authentication, API reference, documentation, getting-started guide, support, engineering blog, pricing, and 32 more developer resources.'
 plans:
-- name: Raute Io Plans Pricing
+- name: raute-io Plans Pricing
   plan_count: 3
   slug: raute-io-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Raute Io Rate Limits
+  name: raute-io Rate Limits
   slug: raute-io-rate-limits
 rules:
 - authorship: generated
@@ -274,29 +317,46 @@ rules:
     warn: 1
   slug: raute-io-rules
 scopes:
-- name: Raute Io Scopes
+- name: raute-io Scopes
   scope_count: 0
   slug: raute-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 56.8
+  band: exemplar
+  composite: 71.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 61.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.04
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 74.8
+    artifact_dirs: 43
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.4
+  delta: 1.2
   facets:
-    access_clarity: 53.9
+    access_clarity: 80.9
     contract_governance: 22.0
-    contract_quality: 69.0
-    developer_ergonomics: 43.3
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 68.2
+    contract_quality: 77.2
+    developer_ergonomics: 68.3
+    discoverability: 75.0
+    operational_transparency: 19.0
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -305,32 +365,32 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 3
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 66.7
 screenshot: https://apis.io/screenshots/raute-io/raute-io-2026-11-03T141940.png
 security:
 - kind: authentication
-  name: Raute Io Authentication
+  name: raute-io Authentication
   slug: raute-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Raute Io Domain Security
+  name: raute-io Domain Security
   slug: raute-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Raute Io Vulnerability Disclosure
+  name: raute-io Vulnerability Disclosure
   slug: raute-io-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

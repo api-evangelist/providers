@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.6
-  scored_at: '2026-11-06'
+  score: 13.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Multi-chain REST API providing NFT metadata, ownership, transfers, floor prices, listings, bids, spam scores, and fungible token market prices across 80+ blockchains and testnets. Supports bulk lookup
@@ -107,7 +111,7 @@ description: NFT data API aggregating metadata, ownership, transfers, floor pric
 finops:
 - has_sources: false
   method: generated
-  name: Simplehash Finops
+  name: SimpleHash Finops
   primary_unit: ''
   service_category: ''
   slug: simplehash-finops
@@ -131,17 +135,28 @@ overview: 'SimpleHash is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
   SimpleHash''s developer surface includes documentation, GitHub presence, engineering blog, pricing, and 9 more developer resources.'
 plans:
-- name: Simplehash Plans Pricing
+- name: SimpleHash Plans Pricing
   plan_count: 2
   slug: simplehash-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Simplehash Rate Limits
+  name: SimpleHash Rate Limits
   slug: simplehash-rate-limits
 score:
   band: emerging
-  composite: 21.2
+  composite: 22.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 21.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.07
   coverage:
     artifact_dirs: 9
     catalog_earned: 47.0
@@ -149,23 +164,24 @@ score:
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 0.0
-    contract_quality: 34.7
+    contract_quality: 41.3
     developer_ergonomics: 2.4
     discoverability: 66.1
-    operational_transparency: 15.8
-  previous_composite: 22.2
+    operational_transparency: 14.3
+  previous_composite: 22.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -174,11 +190,11 @@ score:
 screenshot: https://apis.io/screenshots/simplehash/simplehash-2026-06-20T193931.png
 security:
 - kind: domain-security
-  name: Simplehash Domain Security
+  name: SimpleHash Domain Security
   slug: simplehash-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Simplehash Vulnerability Disclosure
+  name: SimpleHash Vulnerability Disclosure
   slug: simplehash-vulnerability-disclosure
   summary_line: no policy recorded
 slug: simplehash

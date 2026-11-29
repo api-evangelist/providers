@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The API layer of Open GI's cloud Mobius broking platform. Open GI's public Mobius release notes document real API capability — a Client Checks API whose sanctions-check endpoints include a POST to ini
@@ -152,6 +156,26 @@ common:
   title: ''
   type: Instagram
   url: https://www.instagram.com/lifeatogi/
+- group: commercial
+  href: https://artifacts.apis.io/open-gi/terms/open-gi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/open-gi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/open-gi/privacy/open-gi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/open-gi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/open-gi/eligibility/open-gi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/open-gi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/open-gi/data-license/open-gi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/open-gi-data-license.yml
 created: '2026-07-25'
 description: Open GI is a Worcester-headquartered insurance software house that has supplied the UK and Ireland general insurance market for more than 45 years, serving over 600 broker, MGA and insurer customers across personal and commercial lines. Its product estate spans the legacy Core policy administration system and the newer cloud Mobius platform — policy administration and client management, product management, Insurer Hosted Pricing (IHP and IHP+), Ratings, the Dynamic Pricing Tool, quote-and-buy websites, customer portals and a Partner Network of 150-plus insurers, aggregators, premium finance, payment and data-enrichment providers. Its API posture is honestly partner-gated. Mobius genuinely ships APIs — Open GI's own public release notes describe Client Checks / sanctions-check endpoints and an API-triggered custom-event call — but the Mobius Developer Portal is a customer-only surface whose URL Open GI does not publish, no developer, docs, api or partners subdomain resolves on
   opengi.co.uk, every /developers, /developer, /api and /partners path on the marketing site returns 404, and even the company's own API Terms of Use page is password-protected. There is no public self-serve developer portal, no downloadable OpenAPI or Swagger, no public sandbox, no published auth model and no ACORD reference anywhere on the public site; insurer connectivity is delivered through UK-market EDI messaging inside the platform and through pre-agreed Partner Network integrations rather than through an open API programme.
@@ -164,13 +188,24 @@ network: true
 overview: 'Open GI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United Kingdom, Ireland, Brokerage, and Agency Management.
 
 
-  Open GI''s developer surface includes engineering blog, changelog, release notes, documentation, FAQ, support, and 19 more developer resources.'
-random_paper: 15
+  Open GI''s developer surface includes engineering blog, changelog, release notes, documentation, FAQ, support, and 23 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 19.7
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 16.6
+      score: 15.8
+      weight: 0.15
+    base: 20.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.21
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -178,12 +213,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -193,7 +228,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 19.7
+  previous_composite: 20.2
   provenance:
     conformance: first-party
   regulatory:
@@ -201,9 +236,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,7 +247,7 @@ score:
 screenshot: https://apis.io/screenshots/open-gi/open-gi-2026-08-07T190454.png
 security:
 - kind: domain-security
-  name: Open Gi Domain Security
+  name: Open GI Domain Security
   slug: open-gi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: open-gi

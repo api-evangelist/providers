@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.0
-  scored_at: '2026-11-06'
+  score: 37.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
+- acting_count: 2
   human_in_the_loop: 1
-  name: Monsitools Agentic Access
+  name: MonsiTools Agentic Access
   operation_count: 5
   slug: monsitools-agentic-access
-  summary_line: 5 operations · 3 acting · 1 human-in-the-loop
+  summary_line: 5 operations · 2 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - description: Remote MCP server exposing search_calculators, describe_calculator and calculate.
@@ -54,6 +58,7 @@ apis:
   slug: mcp
 - baseURL: https://monsitools.com/mcp
   baseurl_source: declared
+  conformant_ops: 0
   description: The Api Tools.json API from MonsiTools — 1 operation(s) for api tools.json.
   name: MonsiTools Api Tools.json API
   slug: monsitools-api-tools-json-api
@@ -189,12 +194,37 @@ common:
   title: ''
   type: GettingStarted
   url: https://monsitools.com/guides
+- group: commercial
+  href: https://artifacts.apis.io/monsitools/terms/monsitools-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/monsitools-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/monsitools/privacy/monsitools-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/monsitools-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/monsitools/eligibility/monsitools-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/monsitools-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/monsitools/ai-preferences/monsitools-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/monsitools-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/monsitools/data-license/monsitools-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/monsitools-data-license.yml
 created: '2026-10-09'
 description: 'MonsiTools is a calculator and workflow builder: people build calculators by typing a formula in plain words and chain them into workflows. It ships 1262 ready-made browser calculators and data tools for business, finance, SaaS metrics, ecommerce and marketing, plus a JSON Calculation API (premium, 60 requests per minute, Bearer mt_live_ keys) and a remote MCP server at monsitools.com/mcp.'
 finops:
 - has_sources: true
   method: derived
-  name: Monsitools Finops
+  name: MonsiTools Finops
   primary_unit: week
   service_category: ''
   slug: monsitools-finops
@@ -230,24 +260,24 @@ modified: '2026-10-09'
 name: MonsiTools
 nav: Providers
 network: true
-overview: 'MonsiTools publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Api Tools.json API, Calculate API, Keys API, and 1 more. Tagged areas include Company, Calculators, Finance, Workflows, and MCP.
+overview: 'MonsiTools publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Api Tools.json API, Calculate API, Keys API, and 1 more. Tagged areas include Company, Calculators, Finance, Workflows, and MCP.
 
 
   The MonsiTools catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  MonsiTools'' developer surface includes authentication, documentation, changelog, signup flow, pricing, getting-started guide, and 20 more developer resources.'
+  MonsiTools'' developer surface includes authentication, documentation, changelog, signup flow, pricing, getting-started guide, and 25 more developer resources.'
 plans:
-- name: Monsitools Plans Pricing
+- name: MonsiTools Plans Pricing
   plan_count: 4
   slug: monsitools-plans-pricing
-- name: Monsitools Price Estimates
+- name: MonsiTools Price Estimates
   plan_count: 0
   slug: monsitools-price-estimates
-random_paper: 7
+random_paper: 19
 rate_limits:
 - limit_count: 1
-  name: Monsitools Rate Limits
+  name: MonsiTools Rate Limits
   slug: monsitools-rate-limits
 rules:
 - authorship: generated
@@ -263,24 +293,41 @@ rules:
     warn: 1
   slug: monsitools-rules
 score:
-  band: developing
-  composite: 50.6
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 58.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.26
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 22.0
-    contract_quality: 66.2
-    developer_ergonomics: 27.4
+    contract_quality: 74.3
+    developer_ergonomics: 42.9
     discoverability: 75.0
-    operational_transparency: 28.9
-  previous_composite: 58.5
+    operational_transparency: 33.3
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -295,21 +342,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 22.2
 screenshot: https://apis.io/screenshots/monsitools/monsitools-2026-10-11T111246.png
 security:
 - kind: authentication
-  name: Monsitools Authentication
+  name: MonsiTools Authentication
   slug: monsitools-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Monsitools Domain Security
+  name: MonsiTools Domain Security
   slug: monsitools-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: monsitools

@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.2
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -450,6 +454,11 @@ common:
   title: ''
   type: FinOps
   url: finops/oxylabs-finops.yml
+- group: other
+  href: https://artifacts.apis.io/oxylabs/privacy/oxylabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oxylabs-privacy-policy.yml
 created: '2026-03-29'
 description: Oxylabs is a Lithuanian (Vilnius-based) web intelligence platform providing premium proxy networks (Residential, Datacenter, Mobile, ISP, Dedicated), web data acquisition APIs (Web Scraper API, SERP Scraper API, E-Commerce Scraper API, Real Estate Scraper API, Web Unblocker, Headless Browser), AI-native scraping tools (AI Studio — AI Scraper, AI Crawler, AI Map, Browser Agent, AI Search), an official MCP server, and ready-to-deliver datasets. The platform serves large-scale public web data extraction for e-commerce intelligence, brand protection, market research, SEO/SERP monitoring, cybersecurity, and AI/LLM training pipelines.
 features:
@@ -501,13 +510,13 @@ modified: '2026-05-25'
 name: Oxylabs
 nav: Providers
 network: true
-overview: 'Oxylabs publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Login API, Queries API, Stats API, and 12 more. Tagged areas include AI Web Scraping, Bot Mitigation Bypass, CAPTCHA Solving, Data Extraction, and Datacenter Proxies.
+overview: 'Oxylabs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 15 APIs, including Login API, Queries API, Stats API, and 12 more. Tagged areas include AI Web Scraping, Bot Mitigation Bypass, CAPTCHA Solving, Data Extraction, and Datacenter Proxies.
 
 
   The Oxylabs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Oxylabs'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, changelog, support, and 64 more developer resources.'
+  Oxylabs'' developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, changelog, support, and 65 more developer resources.'
 plans:
 - name: Oxylabs Plans Pricing
   plan_count: 5
@@ -515,7 +524,7 @@ plans:
 - name: Oxylabs Price Estimates
   plan_count: 0
   slug: oxylabs-price-estimates
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 5
   name: Oxylabs Rate Limits
@@ -535,9 +544,26 @@ rules:
   slug: oxylabs-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 56.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.89
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
@@ -545,12 +571,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 70.2
     contract_governance: 13.6
-    contract_quality: 49.9
+    contract_quality: 54.3
     developer_ergonomics: 74.3
     discoverability: 76.7
-    operational_transparency: 42.1
+    operational_transparency: 45.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -559,7 +585,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 58.5
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     contracts:
@@ -573,9 +599,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'A live first-party Model Context Protocol server that lets a Valid managed-service client query their whole advertising account — spend, channels, creative performance, attribution — in plain English '
@@ -45,6 +49,11 @@ apis:
   slug: valid-chat-with-your-ads-mcp-server
 artifact_total: 7
 common:
+- group: agent
+  href: https://artifacts.apis.io/valid/mcp/valid-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/valid-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/valid/rate-limits/valid-rate-limits.yml
   title: ''
@@ -112,6 +121,31 @@ common:
   title: ''
   type: Plans
   url: plans/valid-plans-pricing.yml
+- group: commercial
+  href: https://artifacts.apis.io/valid/terms/valid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/valid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/valid/privacy/valid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/valid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/valid/eligibility/valid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/valid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/valid/ai-preferences/valid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/valid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/valid/data-license/valid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/valid-data-license.yml
 created: '2026-07-17'
 description: 'Valid is an AI-native advertising agency that grows consumer companies through an end-to-end performance marketing offering, combining AI-generated performance creative (20+ ads per month, moving from concept to launch in about three days), brand-specific AI-influencers with organic followings, and managed media buying across Meta, TikTok, Google, Snap, and AppLovin. Every managed client also receives the "Chat With Your Ads" MCP server — a live, first-party Model Context Protocol endpoint at mcp.valid.co that lets an agent query the whole ad account in plain English. That MCP surface is customer-gated rather than public: it is protected by an OAuth 2.1 authorization code flow with PKCE and RFC 7591 dynamic client registration, and it correctly serves the full RFC 9728 / RFC 8414 discovery chain, but Valid publishes no developer portal, no documentation, no OpenAPI, and no tool catalog, so the capability surface is invisible without a client account. Valid is backed by Canaan
   Partners and based in San Francisco, California.'
@@ -128,12 +162,12 @@ network: true
 overview: 'Valid is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, Marketing, Artificial Intelligence, and Creative.
 
 
-  Valid''s developer surface includes support and 14 more developer resources.'
+  Valid''s developer surface includes support and 20 more developer resources.'
 plans:
 - name: Valid Plans Pricing
   plan_count: 0
   slug: valid-plans-pricing
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Valid Rate Limits
@@ -145,9 +179,20 @@ scopes:
   summary_line: 3 scopes
 score:
   band: emerging
-  composite: 20.9
+  composite: 23.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 21.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.24
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -155,11 +200,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 73.2
+    discoverability: 75.0
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -168,7 +213,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.9
+  previous_composite: 23.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -177,9 +222,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

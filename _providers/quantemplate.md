@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.0
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.prod.quantemplate.com/v1
@@ -195,7 +199,7 @@ overview: 'QuanTemplate publishes 1 API contract indexed on the [APIs.io](https:
 
 
   QuanTemplate''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 21 more developer resources.'
-random_paper: 1
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -211,23 +215,40 @@ rules:
   slug: quantemplate-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.13
+      facet: regulatory
+      mean: 16.6
+      score: 17.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.9
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 18.1
     contract_governance: 18.2
     contract_quality: 21.6
     developer_ergonomics: 57.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 30.8
+    operational_transparency: 26.2
+  previous_composite: 32.9
   provenance:
     conformance: derived
     contracts:
@@ -242,9 +263,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 22.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -252,11 +273,11 @@ score:
 screenshot: https://apis.io/screenshots/quantemplate/quantemplate-2026-08-17T081425.png
 security:
 - kind: authentication
-  name: Quantemplate Authentication
+  name: QuanTemplate Authentication
   slug: quantemplate-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Quantemplate Domain Security
+  name: QuanTemplate Domain Security
   slug: quantemplate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.2
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 176
-  human_in_the_loop: 10
+- acting_count: 175
+  human_in_the_loop: 5
   name: Visier Agentic Access
   operation_count: 366
   slug: visier-agentic-access
-  summary_line: 366 operations · 176 acting · 10 human-in-the-loop
+  summary_line: 366 operations · 175 acting · 5 human-in-the-loop
 api_count: 9
 apis:
 - description: Visier's hosted Model Context Protocol server, exposing Vee (natural-language workforce question answering) and structured data-query tools to MCP clients such as Claude Desktop and Cursor over HTTPS/
@@ -647,6 +651,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/visier-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/visier/terms/visier-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/visier-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/visier/privacy/visier-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/visier-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/visier/deprecation/visier-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/visier-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/visier/compliance/visier-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/visier-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/visier/eligibility/visier-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/visier-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/visier/data-license/visier-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/visier-data-license.yml
 created: '2026-08-02'
 description: Visier is a workforce and people analytics platform that consolidates HR, talent, compensation, and operational data into a purpose-built people data model, then exposes that model for analysis, planning, and AI-assisted question answering. Visier publishes a broad suite of public REST APIs — Data In (Direct Data Intake, Data Upload, job handling), Data Out (Data Query, Vee, exports), Administration (tenants, users, profiles, permissions, projects), Analytic Model (data model, concepts, metrics, dimensions), Planning, Webhooks, and dataset APIs such as Compensation Benchmarks and the Skills Intelligence Engine. OpenAPI v3 definitions for every collection are published on GitHub at visier/openapi-clients, generated Python SDKs ship to PyPI, and a hosted Visier Query MCP server exposes Vee and data-query tools to MCP clients over OAuth 2.0.
 image: https://www.visier.com/static/visier-og-image-289b36a6392a307b7342ffcf69bdee4c.jpg
@@ -659,14 +693,14 @@ modified: '2026-10-06'
 name: Visier
 nav: Providers
 network: true
-overview: 'Visier publishes 51 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytic Objects V2 API, Benchmarks API, Concepts V2 API, and 48 more. Tagged areas include Company, People Analytics, Workforce Analytics, Human Resources, and HR Technology.
+overview: 'Visier publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 51 APIs, including Analytic Objects V2 API, Benchmarks API, Concepts V2 API, and 48 more. Tagged areas include Company, People Analytics, Workforce Analytics, Human Resources, and HR Technology.
 
 
   The Visier catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Visier''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 34 more developer resources.'
-random_paper: 10
+  Visier''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 40 more developer resources.'
+random_paper: 8
 rate_limits:
 - limit_count: 2
   name: Visier Rate Limits
@@ -691,23 +725,40 @@ scopes:
   summary_line: 2 scopes · authorizationCode/password
 score:
   band: exemplar
-  composite: 67.1
+  composite: 68.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.55
+      facet: regulatory
+      mean: 18.8
+      score: 49.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 61.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.59
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 57.4
     contract_governance: 18.2
     contract_quality: 53.8
     developer_ergonomics: 82.7
     discoverability: 78.6
-    operational_transparency: 76.3
-  previous_composite: 66.6
+    operational_transparency: 76.2
+  previous_composite: 68.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -724,8 +775,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 49.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

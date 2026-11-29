@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.4
-  scored_at: '2026-11-06'
+  score: 40.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -56,6 +60,7 @@ apis:
   slug: deribit-fix-api
 - baseURL: https://www.deribit.com/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Account Management API from Deribit — 37 operation(s) for account management.
   name: Deribit Account Management API
   slug: deribit-account-management-api
@@ -168,6 +173,11 @@ collections:
   name: Deribit Account Management WebSocket Only API
   slug: open-deribit-websocket-only-api
 common:
+- group: other
+  href: https://artifacts.apis.io/deribit/capabilities/deribit-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/deribit-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/deribit/plans/plans.yml
   title: ''
@@ -262,6 +272,11 @@ common:
   title: ''
   type: x-finops
   url: https://raw.githubusercontent.com/api-evangelist/deribit/refs/heads/main/finops/finops.yml
+- group: other
+  href: https://artifacts.apis.io/deribit/privacy/deribit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deribit-privacy-policy.yml
 created: '2026-06-13'
 description: Deribit is a leading Bitcoin and Ethereum options and futures exchange offering a comprehensive REST and WebSocket API for derivatives trading, market data, portfolio management, and block trades. The platform supports futures, perpetuals, options, and spot trading across BTC, ETH, and SOL with both individual and institutional access via JSON-RPC, HTTP, and FIX protocol interfaces.
 examples:
@@ -1986,18 +2001,18 @@ modified: '2026-10-06'
 name: Deribit
 nav: Providers
 network: true
-overview: 'Deribit publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including WebSocket API, Account Management API, Authentication API, and 11 more. Tagged areas include Derivatives, Cryptocurrency, Bitcoin, Ethereum, and Options.
+overview: 'Deribit publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including WebSocket API, Account Management API, Authentication API, and 11 more. Tagged areas include Derivatives, Cryptocurrency, Bitcoin, Ethereum, and Options.
 
 
   The Deribit catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Deribit''s developer surface includes authentication, engineering blog, developer portal, status page, support, developer console, changelog, and 15 more developer resources.'
+  Deribit''s developer surface includes authentication, engineering blog, developer portal, status page, support, developer console, changelog, and 17 more developer resources.'
 plans:
 - name: Plans
   plan_count: 7
   slug: plans
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -2016,23 +2031,34 @@ rules:
   slug: deribit-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 39.1
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 36.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.26
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 49.3
     catalog_earned_first_party: 0.0
     catalog_gap: 65.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 9.8
-    contract_quality: 62.7
+    contract_quality: 59.5
     developer_ergonomics: 45.2
     discoverability: 62.5
     operational_transparency: 0.0
-  previous_composite: 38.2
+  previous_composite: 37.3
   provenance:
     agentic_access: derived
     contracts:
@@ -2045,9 +2071,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://api-gb.app.laka.co
@@ -238,6 +242,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/laka-quote-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/laka/terms/laka-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/laka-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/laka/privacy/laka-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/laka-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/laka/eligibility/laka-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/laka-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/laka/ai-preferences/laka-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/laka-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/laka/data-license/laka-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/laka-data-license.yml
 created: '2026-07-17'
 description: 'Laka is a European InsurTech with deep micro-mobility expertise, insuring bikes, e-bikes, e-scooters and cycling gear against theft, accidental damage and loss, and providing riders and businesses with liability and personal accident cover. Laka exposes two partner-facing APIs. The Quote API is a lightweight integration for Introducer partners — retailers, e-commerce stores, bike brands and online communities — that returns pricing to riders, shares rider information to pre-fill onboarding, hands customers directly into Laka onboarding, and checks whether a rider has taken out cover. The Platform API supports Group partnerships where Laka issues the partner a Group policy whose benefits are extended to the partner''s members: partners can list policies, add and remove beneficiaries, manage products and documents, and create, submit and track claims. Both APIs run as regional instances across the UK (gb) and EU (nl), are secured with API keys, and require x-api-region and x-api-language
   headers so the insured party is attributed to the correct regulatory region.'
@@ -247,14 +276,14 @@ modified: '2026-07-19'
 name: Laka
 nav: Providers
 network: true
-overview: 'Laka publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Claims API, Deeplinks API, and 6 more. Tagged areas include Company, Insurance, Insurtech, Cycling, and Micromobility.
+overview: 'Laka publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Accounts API, Claims API, Deeplinks API, and 6 more. Tagged areas include Company, Insurance, Insurtech, Cycling, and Micromobility.
 
 
   The Laka catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Laka''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 20 more developer resources.'
-random_paper: 1
+  Laka''s developer surface includes authentication, documentation, API reference, getting-started guide, signup flow, support, engineering blog, and 25 more developer resources.'
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -270,28 +299,45 @@ rules:
   slug: laka-rules
 score:
   band: developing
-  composite: 44.3
+  composite: 47.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.01
+      facet: regulatory
+      mean: 16.6
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.09
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 37.2
     contract_governance: 18.2
-    contract_quality: 46.4
+    contract_quality: 51.4
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 15.8
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 40.5
+  previous_composite: 47.1
   provenance:
     conformance: derived
     contracts:
@@ -306,9 +352,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 21.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

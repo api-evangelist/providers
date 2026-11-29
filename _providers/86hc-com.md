@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 25.7
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
-  name: 86Hc Com Agentic Access
+  name: 恒诚 Agentic Access
   operation_count: 9
   slug: 86hc-com-agentic-access
   summary_line: 9 operations · 7 acting
@@ -150,6 +154,31 @@ common:
   title: ''
   type: Website
   url: https://www.86hc.com/
+- group: commercial
+  href: https://artifacts.apis.io/86hc-com/terms/86hc-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/86hc-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/86hc-com/privacy/86hc-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/86hc-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/86hc-com/eligibility/86hc-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/86hc-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/86hc-com/ai-preferences/86hc-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/86hc-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/86hc-com/data-license/86hc-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/86hc-com-data-license.yml
 created: '2026-10-31'
 description: 恒诚是一家提供香港公司注册、董事股东查询、商业尽职调查及相关法定文件调阅服务的平台。通过其网站，用户可以在线进行公司设立、变更、年报提交、银行开户、司法诉讼查询等业务，支持多语言界面并提供快速电子交付。平台聚合香港公司注册处、商业登记署及法院等官方数据，帮助金融机构和企业进行合规审查和风险评估。服务覆盖公司全生命周期管理，提供专业顾问支持，致力于提升企业合规效率和信息透明度。
 image: https://www.86hc.com/og-image.png
@@ -168,12 +197,12 @@ overview: '恒诚 is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The 恒诚 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  恒诚''s developer surface includes pricing, authentication, and 18 more developer resources.'
+  恒诚''s developer surface includes pricing, authentication, and 23 more developer resources.'
 plans:
-- name: 86Hc Com Plans Pricing
+- name: 恒诚 Plans Pricing
   plan_count: 6
   slug: 86hc-com-plans-pricing
-random_paper: 5
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -188,29 +217,52 @@ rules:
     warn: 1
   slug: 86hc-com-rules
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.86
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.4
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 66.0
     contract_governance: 18.2
-    contract_quality: 43.5
+    contract_quality: 49.3
     developer_ergonomics: 18.3
-    discoverability: 56.7
-    operational_transparency: 5.3
+    discoverability: 76.7
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 38.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -221,25 +273,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: 86Hc Com Authentication
+  name: 恒诚 Authentication
   slug: 86hc-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: 86Hc Com Domain Security
+  name: 恒诚 Domain Security
   slug: 86hc-com-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: vulnerability-disclosure
-  name: 86Hc Com Vulnerability Disclosure
+  name: 恒诚 Vulnerability Disclosure
   slug: 86hc-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

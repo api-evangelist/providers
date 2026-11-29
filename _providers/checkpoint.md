@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
   human_in_the_loop: 0
-  name: Checkpoint Agentic Access
+  name: Check Point Agentic Access
   operation_count: 24
   slug: checkpoint-agentic-access
   summary_line: 24 operations · 18 acting
@@ -314,7 +318,7 @@ description: Check Point Software Technologies is a global cybersecurity vendor 
 finops:
 - has_sources: true
   method: generated
-  name: Checkpoint Finops
+  name: Check Point Finops
   primary_unit: ''
   service_category: Security
   slug: checkpoint-finops
@@ -328,7 +332,7 @@ json_schemas:
   property_count: 7
   slug: checkpoint-host
 json_structures:
-- name: Checkpoint Structure
+- name: Check Point Structure
   property_count: 0
   slug: checkpoint-structure
 jsonld:
@@ -341,7 +345,7 @@ modified: '2026-05-19'
 name: Check Point
 nav: Providers
 network: true
-overview: 'Check Point publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Rules API, Cloud Accounts API, Compliance API, and 18 more. Tagged areas include Cloud Security, Cybersecurity, Endpoint Security, Firewall, and Identity Awareness.
+overview: 'Check Point publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Access Rules API, Cloud Accounts API, Compliance API, and 18 more. Tagged areas include Cloud Security, Cybersecurity, Endpoint Security, Firewall, and Identity Awareness.
 
 
   The Check Point catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -349,13 +353,13 @@ overview: 'Check Point publishes 21 API contracts indexed on the [APIs.io](https
 
   Check Point''s developer surface includes authentication, documentation, support, engineering blog, GitHub presence, and 16 more developer resources.'
 plans:
-- name: Checkpoint Plans Pricing
+- name: Check Point Plans Pricing
   plan_count: 1
   slug: checkpoint-plans-pricing
-random_paper: 8
+random_paper: 24
 rate_limits:
 - limit_count: 2
-  name: Checkpoint Rate Limits
+  name: Check Point Rate Limits
   slug: checkpoint-rate-limits
 rules:
 - authorship: generated
@@ -372,6 +376,23 @@ rules:
 score:
   band: thin
   composite: 32.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.64
   coverage:
     artifact_dirs: 23
     catalog_earned: 47.3
@@ -381,12 +402,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 31.9
     contract_governance: 9.8
-    contract_quality: 40.2
+    contract_quality: 45.4
     developer_ergonomics: 28.6
     discoverability: 69.6
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   previous_composite: 32.6
   provenance:
     agentic_access: derived
@@ -400,9 +421,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -410,11 +431,11 @@ score:
 screenshot: https://apis.io/screenshots/checkpoint/checkpoint-2026-07-25T205134.png
 security:
 - kind: authentication
-  name: Checkpoint Authentication
+  name: Check Point Authentication
   slug: checkpoint-authentication
   summary_line: apiKey/http · 4 schemes
 - kind: domain-security
-  name: Checkpoint Domain Security
+  name: Check Point Domain Security
   slug: checkpoint-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: checkpoint

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 1
@@ -140,6 +144,11 @@ common:
   title: ''
   type: FinOps
   url: finops/parsio-finops.yml
+- group: other
+  href: https://artifacts.apis.io/parsio/compliance/parsio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/parsio-compliance.yml
 created: '2026-06-21'
 description: Parsio is an AI-powered document and email parser that extracts structured data from PDFs, emails, and other documents. The Parsio REST API lets developers create mailboxes (parsers), upload documents and emails for parsing, retrieve the extracted structured JSON, and subscribe to webhooks for parsed-data delivery, with four extraction engines (template, AI, GPT, and AI OCR).
 finops:
@@ -156,18 +165,18 @@ modified: '2026-06-21'
 name: Parsio
 nav: Providers
 network: true
-overview: 'Parsio publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Documents API, Mailboxes API, Templates API, and 1 more. Tagged areas include Artificial Intelligence, Document Parsing, Email Parsing, OCR, and Data Extraction.
+overview: 'Parsio publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Documents API, Mailboxes API, Templates API, and 1 more. Tagged areas include Artificial Intelligence, Document Parsing, Email Parsing, OCR, and Data Extraction.
 
 
   The Parsio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Parsio''s developer surface includes authentication, engineering blog, documentation, and 8 more developer resources.'
+  Parsio''s developer surface includes authentication, engineering blog, documentation, and 9 more developer resources.'
 plans:
 - name: Parsio Plans Pricing
   plan_count: 4
   slug: parsio-plans-pricing
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 5
   name: Parsio Rate Limits
@@ -187,9 +196,26 @@ rules:
   slug: parsio-rules
 score:
   band: thin
-  composite: 31.6
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.82
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -197,13 +223,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 53.6
+    contract_quality: 58.4
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 31.6
+    discoverability: 73.2
+    operational_transparency: 7.1
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +242,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

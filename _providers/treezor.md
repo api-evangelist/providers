@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ apis:
   description: The Wallets API from Treezor — 1 operation(s) for wallets.
   name: Treezor Wallets API
   slug: treezor-wallets-api
-artifact_total: 29
+artifact_total: 39
 asyncapis:
 - description: ''
   name: Treezor Webhooks
@@ -267,6 +271,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.treezor.com/pricing/
+- group: other
+  href: https://artifacts.apis.io/treezor/compliance/treezor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/treezor-compliance.yml
 coverage:
   checked: '2026-10-14'
   detail: API reference page renders an interactive OpenAPI UI but the raw spec is not directly accessible.
@@ -290,9 +299,18 @@ json_schemas:
 - name: GetCoreConnectScaScawalletsScawalletidResponse
   property_count: 22
   slug: treezor-get-core-connect-sca-scawallets-scawalletid-response
+- name: GetCustomizationTemplatesTemplatenameExampleResponse
+  property_count: 1
+  slug: treezor-get-customization-templates-templatename-example-response
 - name: GetResponse
   property_count: 22
   slug: treezor-get-response
+- name: GetRetryExecExecutionidResponse
+  property_count: 3
+  slug: treezor-get-retry-exec-executionid-response
+- name: PostBeneficiariesRequest
+  property_count: 6
+  slug: treezor-post-beneficiaries-request
 - name: PostCardsRequest
   property_count: 11
   slug: treezor-post-cards-request
@@ -305,6 +323,27 @@ json_schemas:
 - name: PostCoreConnectScaScaoperationsResponse
   property_count: 10
   slug: treezor-post-core-connect-sca-scaoperations-response
+- name: PostResponse2
+  property_count: 5
+  slug: treezor-post-response2
+- name: PostRetryRetryidRequest
+  property_count: 2
+  slug: treezor-post-retry-retryid-request
+- name: PostRetryRetryidResponse
+  property_count: 2
+  slug: treezor-post-retry-retryid-response
+- name: PostSimulationScaproofRequest
+  property_count: 3
+  slug: treezor-post-simulation-scaproof-request
+- name: PostSimulationScaproofResponse
+  property_count: 1
+  slug: treezor-post-simulation-scaproof-response
+- name: PostV1BeneficiariesRequest
+  property_count: 6
+  slug: treezor-post-v1-beneficiaries-request
+- name: PutV1UsersUseridRequest
+  property_count: 2
+  slug: treezor-put-v1-users-userid-request
 jsonld:
 - class_count: 27
   name: Treezor Context
@@ -321,12 +360,12 @@ overview: 'Treezor is listed with 14 APIs on the [APIs.io](https://apis.io/) net
   The Treezor catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Treezor''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 24 more developer resources.'
+  Treezor''s developer surface includes authentication, getting-started guide, documentation, API reference, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
 - name: Treezor Plans Pricing
   plan_count: 0
   slug: treezor-plans-pricing
-random_paper: 11
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -341,23 +380,40 @@ rules:
     warn: 3
   slug: treezor-rules
 score:
-  band: thin
-  composite: 35.8
+  band: developing
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.16
+      facet: regulatory
+      mean: 19.5
+      score: 33.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.19
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 60.8
     catalog_earned_first_party: 0.0
     catalog_gap: 54.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 35.6
-    contract_quality: 32.6
-    developer_ergonomics: 34.5
-    discoverability: 69.6
-    operational_transparency: 26.3
+    contract_quality: 33.8
+    developer_ergonomics: 57.1
+    discoverability: 80.4
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -378,10 +434,10 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 33.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

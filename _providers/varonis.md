@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
@@ -294,6 +298,16 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/varonis-datalert-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/varonis/privacy/varonis-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/varonis-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/varonis/compliance/varonis-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/varonis-compliance.yml
 created: '2025'
 description: Varonis is a pioneer in data security and analytics, specializing in software for data security, governance, threat detection and response. The company provides solutions for protecting enterprise data across cloud and on-premises environments including data classification, access governance, behavioral threat detection, and automated remediation.
 examples:
@@ -460,18 +474,18 @@ modified: '2026-05-19'
 name: Varonis
 nav: Providers
 network: true
-overview: 'Varonis publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Alerts API, Events API, Threat Models API, and 3 more. Tagged areas include Cloud Security, Compliance, Data Analytics, Data Governance, and Data Security.
+overview: 'Varonis publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Alerts API, Events API, Threat Models API, and 3 more. Tagged areas include Cloud Security, Compliance, Data Analytics, Data Governance, and Data Security.
 
 
   The Varonis catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Varonis'' developer surface includes authentication, developer portal, support, engineering blog, changelog, signup flow, training material, and 32 more developer resources.'
+  Varonis'' developer surface includes authentication, developer portal, support, engineering blog, changelog, signup flow, training material, and 34 more developer resources.'
 plans:
 - name: Varonis Plans Pricing
   plan_count: 1
   slug: varonis-plans-pricing
-random_paper: 2
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Varonis Rate Limits
@@ -502,23 +516,40 @@ rules:
   slug: varonis-spectral-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 50.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.44
+      facet: regulatory
+      mean: 15.1
+      score: 31.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.45
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 66.8
+    artifact_dirs: 28
+    catalog_earned: 63.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 48.3
+    catalog_gap: 51.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.9
+  delta: 0.0
   facets:
-    access_clarity: 30.3
+    access_clarity: 38.3
     contract_governance: 17.4
-    contract_quality: 67.8
+    contract_quality: 73.1
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 37.8
+    operational_transparency: 40.5
+  previous_composite: 50.4
   provenance:
     agentic_access: derived
     contracts:
@@ -532,9 +563,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 31.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

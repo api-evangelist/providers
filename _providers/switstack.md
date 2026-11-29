@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.6
-  scored_at: '2026-11-06'
+  score: 32.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 85
   human_in_the_loop: 1
@@ -273,6 +277,16 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/switstack-run-a-test-suite.yml
+- group: commercial
+  href: https://artifacts.apis.io/switstack/terms/switstack-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/switstack-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/switstack/data-license/switstack-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/switstack-data-license.yml
 created: '2026-08-17'
 description: 'Switstack is a payment infrastructure company building software-defined EMV acceptance for physical retail. It ships three products: switstack moka, a source-available EMV Level 2 kernel stack with brand Letters of Compliance; Switcloud, a hosted "universal compliance infrastructure" that abstracts EMV L2 execution and centralizes estate (organization/merchant/store/POI) and EMV configuration (CAPK, BIN, CRL, kernel parameter) management behind a REST API; and Swittest, a managed EMV functional test-automation service for labs and developers certifying card-present applications. The platform is terminal-agnostic and L2-stack agnostic — one L3 application runs across Android COTS tap-to-pay devices and PCI-PTS terminals via a GLA adapter layer — and Switstack supplies pre-certified PCI MPoC software and service components to shrink certification scope.'
 finops:
@@ -289,18 +303,18 @@ modified: '2026-08-17'
 name: Switstack
 nav: Providers
 network: true
-overview: 'Switstack publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, BOM API, Config API, and 5 more. Tagged areas include Company, Fintech Insurtech, Payments, EMV, and emv-level-2.
+overview: 'Switstack publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Auth API, BOM API, Config API, and 5 more. Tagged areas include Company, Fintech Insurtech, Payments, EMV, and Emv Level 2.
 
 
   The Switstack catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Switstack''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 29 more developer resources.'
+  Switstack''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 31 more developer resources.'
 plans:
 - name: Switstack Plans Pricing
   plan_count: 0
   slug: switstack-plans-pricing
-random_paper: 5
+random_paper: 1
 rate_limits:
 - limit_count: 0
   name: Switstack Rate Limits
@@ -325,9 +339,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.1
+  composite: 42.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.1
+      facet: regulatory
+      mean: 19.5
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.82
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -335,13 +366,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 17.0
     contract_governance: 31.8
-    contract_quality: 44.3
+    contract_quality: 50.3
     developer_ergonomics: 80.4
     discoverability: 71.4
-    operational_transparency: 2.6
-  previous_composite: 41.1
+    operational_transparency: 4.8
+  previous_composite: 42.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -357,9 +388,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 24.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -392,16 +423,16 @@ tags:
 - Fintech Insurtech
 - Payments
 - EMV
-- emv-level-2
+- Emv Level 2
 - Card Present
 - Point-of-Sale
 - SoftPOS
 - Tap to Pay
 - Payment Terminals
 - In-Store Payments
-- pci-mpoc
-- certification-testing
+- Pci Mpoc
+- Certification Testing
 - Retail Payments
-- estate-management
+- Estate Management
 website: https://www.switstack.io/
 ---

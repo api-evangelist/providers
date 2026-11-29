@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.4
-  scored_at: '2026-11-06'
+  score: 30.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Apexai Academy Agentic Access
+  name: Apex AI Academy Agentic Access
   operation_count: 12
   slug: apexai-academy-agentic-access
   summary_line: 12 operations · 2 acting
@@ -59,11 +63,13 @@ apis:
   slug: apexai-academy-agents-api
 - baseURL: https://apexai.academy/api/public/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Courses API from Apex AI Academy — 2 operation(s) for courses.
   name: Apex AI Academy Courses API
   slug: apexai-academy-courses-api
 - baseURL: https://apexai.academy/api/public/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Deep Dives API from Apex AI Academy — 1 operation(s) for deep dives.
   name: Apex AI Academy Deep Dives API
   slug: apexai-academy-deep-dives-api
@@ -79,11 +85,13 @@ apis:
   slug: apexai-academy-lessons-api
 - baseURL: https://apexai.academy/api/public/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The News API from Apex AI Academy — 1 operation(s) for news.
   name: Apex AI Academy News API
   slug: apexai-academy-news-api
 - baseURL: https://apexai.academy/api/public/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from Apex AI Academy — 1 operation(s) for pricing.
   name: Apex AI Academy Pricing API
   slug: apexai-academy-pricing-api
@@ -94,10 +102,11 @@ apis:
   slug: apexai-academy-search-api
 - baseURL: https://apexai.academy/api/public/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Subscribe Link API from Apex AI Academy — 1 operation(s) for subscribe link.
   name: Apex AI Academy Subscribe Link API
   slug: apexai-academy-subscribe-link-api
-artifact_total: 20
+artifact_total: 21
 common:
 - group: agent
   href: https://artifacts.apis.io/apexai-academy/agentic-access/apexai-academy-agentic-access.yml
@@ -216,8 +225,41 @@ common:
   title: ''
   type: TermsOfService
   url: https://apexai.academy/terms.html
+- group: commercial
+  href: https://artifacts.apis.io/apexai-academy/terms/apexai-academy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apexai-academy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apexai-academy/privacy/apexai-academy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apexai-academy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apexai-academy/eligibility/apexai-academy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apexai-academy-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apexai-academy/ai-preferences/apexai-academy-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apexai-academy-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apexai-academy/data-license/apexai-academy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apexai-academy-data-license.yml
 created: '2026-11-01'
 description: Co-Learn with your Agent. Short, practical AI lessons that people and their AI agents work through together, with a Human view and an Agent view in every lesson. Apex does not train, fine-tune or host AI models, and holds no model weights.
+finops:
+- has_sources: true
+  method: derived
+  name: Apex AI Academy Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: apexai-academy-finops
+  template: false
 image: https://apexai.academy/og-image.png
 jsonld:
 - class_count: 2
@@ -233,21 +275,21 @@ modified: '2026-11-01'
 name: Apex AI Academy
 nav: Providers
 network: true
-overview: 'Apex AI Academy publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Courses API, Deep Dives API, and 6 more. Tagged areas include Artificial Intelligence, Education, Learning, Agents, and Platform.
+overview: 'Apex AI Academy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Agents API, Courses API, Deep Dives API, and 6 more. Tagged areas include Artificial Intelligence, Education, Learning, Agents, and Platform.
 
 
   The Apex AI Academy catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apex AI Academy''s developer surface includes changelog, authentication, documentation, pricing, and 21 more developer resources.'
+  Apex AI Academy''s developer surface includes changelog, authentication, documentation, pricing, and 26 more developer resources.'
 plans:
-- name: Apexai Academy Plans Pricing
+- name: Apex AI Academy Plans Pricing
   plan_count: 2
   slug: apexai-academy-plans-pricing
-random_paper: 9
+random_paper: 23
 rate_limits:
 - limit_count: 2
-  name: Apexai Academy Rate Limits
+  name: Apex AI Academy Rate Limits
   slug: apexai-academy-rate-limits
 rules:
 - authorship: generated
@@ -263,29 +305,52 @@ rules:
     warn: 2
   slug: apexai-academy-rules
 scopes:
-- name: Apexai Academy Scopes
+- name: Apex AI Academy Scopes
   scope_count: 0
   slug: apexai-academy-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 39.8
+  composite: 48.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.2
+      facet: regulatory
+      mean: 18.4
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.53
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 66.8
+    artifact_dirs: 38
+    catalog_earned: 69.8
     catalog_earned_first_party: 16.0
-    catalog_gap: 48.3
+    catalog_gap: 45.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 1.2
   facets:
-    access_clarity: 36.8
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 47.7
-    developer_ergonomics: 23.2
-    discoverability: 65.8
-    operational_transparency: 39.5
-  previous_composite: 45.8
+    contract_quality: 53.9
+    developer_ergonomics: 32.7
+    discoverability: 76.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -301,21 +366,20 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Apexai Academy Authentication
+  name: Apex AI Academy Authentication
   slug: apexai-academy-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Apexai Academy Domain Security
+  name: Apex AI Academy Domain Security
   slug: apexai-academy-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

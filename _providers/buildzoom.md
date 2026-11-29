@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful Data API over BuildZoom's Building Permit Database — property permit history and contractor license/permit information, with batch requests and sub-second latency. Delivered as part of the bui
@@ -94,6 +98,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.buildzoomdata.com/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/buildzoom/terms/buildzoom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/buildzoom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/buildzoom/privacy/buildzoom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/buildzoom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/buildzoom/eligibility/buildzoom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/buildzoom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/buildzoom/ai-preferences/buildzoom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/buildzoom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/buildzoom/data-license/buildzoom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/buildzoom-data-license.yml
 created: '2026-07-17'
 description: BuildZoom connects homeowners and property owners with vetted local general contractors, using data-driven matching across profiles for 4M+ licensed contractors and construction-permit history spanning hundreds of millions of projects. Alongside the contractor marketplace, BuildZoom operates the Building Permit Database (buildzoomdata.com) — a normalized dataset of 350M+ building permits covering 25+ years, 2,400 jurisdictions, and 90% of the US population, plus 6M+ licensed contractors. That data is delivered through bulk data exports (weekly/monthly, full and incremental), a RESTful Data API with batch requests and sub-second latency for property permit history and contractor license/permit lookups, a Data Explorer web app, and a Permit Map. BuildZoom is backed by Andreessen Horowitz (a16z) and Y Combinator.
 image: https://media.buildzoom.com/filestack/image/wqbUmQhIT6SVewUC4qcK
@@ -105,13 +134,24 @@ network: true
 overview: 'BuildZoom is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Building Permits, Contractors, and Real Estate.
 
 
-  BuildZoom''s developer surface includes engineering blog, pricing, support, and 9 more developer resources.'
-random_paper: 21
+  BuildZoom''s developer surface includes engineering blog, pricing, support, and 14 more developer resources.'
+random_paper: 19
 score:
   band: emerging
-  composite: 18.4
+  composite: 20.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.41
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -119,21 +159,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 18.4
+    operational_transparency: 4.8
+  previous_composite: 20.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -142,7 +183,7 @@ score:
 screenshot: https://apis.io/screenshots/buildzoom/buildzoom-2026-07-25T204054.png
 security:
 - kind: domain-security
-  name: Buildzoom Domain Security
+  name: BuildZoom Domain Security
   slug: buildzoom-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: buildzoom

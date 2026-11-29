@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: GraphQL API for MSPs covering clients, tickets, assets, users, invoices, knowledge base, and service catalog. US and EU data centers.
@@ -176,12 +180,42 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/superops-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/superops/terms/superops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/superops-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/superops/privacy/superops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/superops-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/superops/compliance/superops-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/superops-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/superops/eligibility/superops-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/superops-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/superops/ai-preferences/superops-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/superops-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/superops/data-license/superops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/superops-data-license.yml
 created: '2026-07-17'
 description: SuperOps is a unified PSA (Professional Services Automation) and RMM (Remote Monitoring and Management) platform for managed service providers (MSPs) and internal IT teams, spanning service desk and ticketing, endpoint monitoring, patch management, asset and IT documentation, project management, billing and invoicing, and AI-assisted operations. SuperOps exposes a public GraphQL API with separate MSP and IT surfaces across US and EU data centers, giving programmatic access to clients, tickets, assets, users, invoices, knowledge base, and service catalog data. Requests authenticate with a bearer API token plus a CustomerSubDomain header and are limited to 800 requests per minute.
 finops:
 - has_sources: true
   method: derived
-  name: Superops Finops
+  name: SuperOps Finops
   primary_unit: ''
   service_category: ''
   slug: superops-finops
@@ -195,21 +229,32 @@ network: true
 overview: 'SuperOps is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, It Management Software, PSA, RMM, and MSP.
 
 
-  SuperOps'' developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 21 more developer resources.'
+  SuperOps'' developer surface includes documentation, getting-started guide, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
 plans:
-- name: Superops Plans Pricing
+- name: SuperOps Plans Pricing
   plan_count: 2
   slug: superops-plans-pricing
-random_paper: 9
+random_paper: 13
 rate_limits:
 - limit_count: 2
-  name: Superops Rate Limits
+  name: SuperOps Rate Limits
   slug: superops-rate-limits
 score:
   band: developing
-  composite: 48.2
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 44.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.37
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 53.0
     catalog_earned_first_party: 16.0
     catalog_gap: 62.0
@@ -217,13 +262,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 57.9
-  previous_composite: 48.2
+    operational_transparency: 59.5
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     mcp: derived
@@ -240,8 +285,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -250,19 +295,19 @@ score:
 screenshot: https://apis.io/screenshots/superops/superops-2026-09-02T161249.png
 security:
 - kind: authentication
-  name: Superops Authentication
+  name: SuperOps Authentication
   slug: superops-authentication
   summary_line: http-bearer/apiKey · 2 schemes
 - kind: domain-security
-  name: Superops Domain Security
+  name: SuperOps Domain Security
   slug: superops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Superops Vulnerability Disclosure
+  name: SuperOps Vulnerability Disclosure
   slug: superops-vulnerability-disclosure
   summary_line: contact published
 - kind: trust-center
-  name: Superops Trust Center
+  name: SuperOps Trust Center
   slug: superops-trust-center
   summary_line: SOC 2 Type 2, ISO 27001, HIPAA, GDPR
 skill_count: 2

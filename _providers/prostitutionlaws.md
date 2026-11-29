@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Static read‑only API providing prostitution law data for 196 countries in JSON, CSV and Markdown. No authentication required.
@@ -44,6 +48,7 @@ apis:
   slug: prostitution-laws-data-api
 - baseURL: https://prostitutionlaws.org
   baseurl_source: declared
+  conformant_ops: 2
   description: 'Static, read-only files: no key, no sign-up, no rate plan; `Access-Control-Allow-Origin: *`. Regenerated on every release of the site.'
   name: Prostitution Laws data API API
   slug: prostitution-laws-data-api-api
@@ -155,14 +160,14 @@ modified: '2026-11-02'
 name: Prostitution Laws
 nav: Providers
 network: true
-overview: 'Prostitution Laws publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including data API API, and 1 more. Tagged areas include Company, Law, Data, Research, and Global.
+overview: 'Prostitution Laws publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including data API API, and 1 more. Tagged areas include Company, Law, Data, Research, and Global.
 
 
   The Prostitution Laws catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
   Prostitution Laws'' developer surface includes documentation, API reference, and 16 more developer resources.'
-random_paper: 11
+random_paper: 19
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -177,22 +182,46 @@ rules:
     warn: 1
   slug: prostitutionlaws-rules
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 29.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.6
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 56.7
-    developer_ergonomics: 13.1
-    discoverability: 66.1
+    contract_quality: 63.7
+    developer_ergonomics: 26.2
+    discoverability: 73.2
     operational_transparency: 0.0
+  jurisdiction:
+    basis: provider tags (build_countries.py / build_regions.py)
+    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
+    regions:
+    - global
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 29.6
   provenance:
     conformance: derived
     mcp: derived
@@ -201,16 +230,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: domain-security
-  name: Prostitutionlaws Domain Security
+  name: Prostitution Laws Domain Security
   slug: prostitutionlaws-domain-security
   summary_line: TLSv1.3
 slug: prostitutionlaws

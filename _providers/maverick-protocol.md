@@ -19,28 +19,33 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://v2-api.mav.xyz
   baseurl_source: declared
+  conformant_ops: 0
   description: The Latest API from Maverick Protocol — 1 operation(s) for latest.
   name: Maverick Protocol Latest API
   slug: maverick-protocol-latest-api
@@ -128,7 +133,7 @@ overview: 'Maverick Protocol publishes 1 API contract indexed on the [APIs.io](h
 
 
   Maverick Protocol''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, and 9 more developer resources.'
-random_paper: 1
+random_paper: 9
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -144,9 +149,20 @@ rules:
   slug: maverick-protocol-rules
 score:
   band: thin
-  composite: 27.0
+  composite: 29.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.43
+      facet: regulatory
+      mean: 20.6
+      score: 11.1
+      weight: 0.15
+    base: 30.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.25
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -156,11 +172,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 44.7
+    contract_quality: 53.3
     developer_ergonomics: 32.7
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 27.0
+    operational_transparency: 14.3
+  previous_composite: 29.3
   provenance:
     contracts:
       callable: 100.0
@@ -175,8 +191,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 11.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

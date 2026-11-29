@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.1
-  scored_at: '2026-11-06'
+  score: 16.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://cli.formbio.com
@@ -123,6 +127,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.formbio.com/terms-of-use
+- group: commercial
+  href: https://artifacts.apis.io/form-bio/terms/form-bio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/form-bio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/form-bio/privacy/form-bio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/form-bio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/form-bio/eligibility/form-bio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/form-bio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/form-bio/ai-preferences/form-bio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/form-bio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/form-bio/data-license/form-bio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/form-bio-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Documentation pages exist but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
@@ -145,8 +174,8 @@ overview: 'Form Bio is listed with 3 APIs on the [APIs.io](https://apis.io/) net
   The Form Bio catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Form Bio''s developer surface includes CLI, documentation, and 13 more developer resources.'
-random_paper: 3
+  Form Bio''s developer surface includes CLI, documentation, and 18 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -162,23 +191,34 @@ rules:
   slug: form-bio-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 35.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.13
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 60.5
     catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 60.7
+    access_clarity: 91.3
     contract_governance: 18.2
-    contract_quality: 10.7
-    developer_ergonomics: 16.7
-    discoverability: 63.4
-    operational_transparency: 2.6
-  previous_composite: 38.2
+    contract_quality: 12.8
+    developer_ergonomics: 26.2
+    discoverability: 64.3
+    operational_transparency: 4.8
+  previous_composite: 36.1
   provenance:
     conformance: derived
     contracts:
@@ -192,10 +232,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

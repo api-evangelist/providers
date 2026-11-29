@@ -17,21 +17,25 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: true
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +43,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 35.6
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 3
   human_in_the_loop: 0
   name: Celestia Agentic Access
-  operation_count: 10
+  operation_count: 5
   slug: celestia-agentic-access
-  summary_line: 10 operations · 10 acting
+  summary_line: 5 operations · 3 acting
 api_count: 1
 apis:
 - baseURL: http://localhost:26658
@@ -64,6 +69,7 @@ apis:
   slug: celestia-contact-api
 - baseURL: https://celestia.org
   baseurl_source: spec
+  conformant_ops: 1
   description: The Health API from Celestia — 1 operation(s) for health.
   name: Celestia Health API
   slug: celestia-health-api
@@ -417,6 +423,31 @@ common:
   title: ''
   type: GettingStarted
   url: https://celestia.org/get-started/
+- group: commercial
+  href: https://artifacts.apis.io/celestia/terms/celestia-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/celestia-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/celestia/privacy/celestia-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/celestia-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/celestia/eligibility/celestia-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/celestia-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/celestia/ai-preferences/celestia-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/celestia-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/celestia/data-license/celestia-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/celestia-data-license.yml
 created: '2026-05-24T00:00:00.000Z'
 description: Celestia is the first production modular data availability blockchain. It separates consensus and data availability from execution and settlement, letting rollups, sovereign chains, and other execution layers post their transaction data as blobs to Celestia under namespaces while running their own state machines. Light nodes use Data Availability Sampling and Namespaced Merkle Trees to verify availability without downloading full blocks, and the Blobstream / Blobstream X bridge attests Celestia data commitments on Ethereum and other EVM chains. The reference stack — celestia-app (consensus, Cosmos SDK + CometBFT) and celestia-node (DA bridge/full/ light nodes) — exposes a JSON-RPC API with nine modules (blob, header, share, state, das, fraud, p2p, node, da, blobstream), plus a modular DA interface used by Rollkit, Optimism Alt-DA, Arbitrum Nitro DAS, and other rollup frameworks.
 examples:
@@ -495,18 +526,18 @@ modified: '2026-09-17'
 name: Celestia
 nav: Providers
 network: true
-overview: 'Celestia publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Node Blob API, Contact API, Health API, and 1 more. Tagged areas include Blockchain, Data Availability, Web3, Infrastructure, and Open Source.
+overview: 'Celestia publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Node Blob API, Contact API, Health API, and 1 more. Tagged areas include Blockchain, Data Availability, Web3, Infrastructure, and Open Source.
 
 
   The Celestia catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Celestia''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, tooling, code examples, and 62 more developer resources.'
+  Celestia''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, tooling, code examples, and 67 more developer resources.'
 plans:
 - name: Celestia Plans Pricing
   plan_count: 0
   slug: celestia-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 4
   name: Celestia Rate Limits
@@ -536,24 +567,41 @@ rules:
     warn: 4
   slug: celestia-rules
 score:
-  band: strong
-  composite: 64.5
+  band: exemplar
+  composite: 68.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.92
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 65.5
     catalog_earned_first_party: 12.0
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 31.8
-    contract_quality: 63.3
+    contract_quality: 71.0
     developer_ergonomics: 95.2
-    discoverability: 64.3
-    operational_transparency: 86.8
-  previous_composite: 63.7
+    discoverability: 75.0
+    operational_transparency: 83.3
+  previous_composite: 68.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -570,8 +618,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

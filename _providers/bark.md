@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -86,6 +90,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/bark-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/bark/privacy/bark-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bark-privacy-policy.yml
 created: '2026-07-17'
 description: Bark is a digital safety and parental-controls company that helps families keep children safer online and in the real world. Its AI-powered platform monitors texts, email, social media, web browsing, and 30+ apps across more than 20 content categories, flagging potential issues such as online predators, cyberbullying, self-harm, and adult content, and pairs that monitoring with screen-time management, app blocking, web filtering, and GPS location alerts. Bark ships as an app for existing iOS and Android devices as well as purpose-built hardware including the Bark Phone, Bark Watch, and Bark Home.
 image: https://d12jofbmgge65s.cloudfront.net/wp-content/uploads/2023/10/boy-apps-monitorning.webp
@@ -94,16 +103,27 @@ modified: '2026-07-18'
 name: Bark
 nav: Providers
 network: true
-overview: 'Bark is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Parental Controls, Child Safety, Online Safety, and Content-Monitoring.
+overview: 'Bark is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Parental Controls, Child Safety, Online Safety, and Content Monitoring.
 
 
-  Bark''s developer surface includes pricing, engineering blog, support, signup flow, and 7 more developer resources.'
-random_paper: 8
+  Bark''s developer surface includes pricing, engineering blog, support, signup flow, and 8 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 17.2
+  composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 16.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.95
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 7
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -111,21 +131,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 10.5
-  previous_composite: 17.2
+    discoverability: 55.4
+    operational_transparency: 9.5
+  previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -147,7 +168,7 @@ tags:
 - Parental Controls
 - Child Safety
 - Online Safety
-- Content-Monitoring
+- Content Monitoring
 - Screen Time
 - Family Tech
 - Cybersafety

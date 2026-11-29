@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -65,6 +69,26 @@ common:
   title: ''
   type: Careers
   url: https://goop.com/careers/
+- group: commercial
+  href: https://artifacts.apis.io/goop/terms/goop-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/goop-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/goop/eligibility/goop-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/goop-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/goop/ai-preferences/goop-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/goop-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/goop/data-license/goop-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/goop-data-license.yml
 created: '2026-07-17'
 description: Goop is a modern lifestyle and wellness brand founded in 2008 by Gwyneth Paltrow, launched from her kitchen as a weekly email newsletter and grown into a content-and-commerce company spanning editorial journalism, e-commerce, and its own product lines across beauty, skincare, supplements, food, fashion, home, and travel. Goop operates goop.com as a curated online shop and digital magazine, publishes wellness and beauty guidance, and sells goop-branded product lines (including goopglow and goop Beauty) alongside a curated marketplace of third-party brands. It is a privately held company backed by Lightspeed Venture Partners (Series C, 2017) and other investors. Goop does not currently operate a public developer program or API; this profile captures its company identity and public web surface for the API Evangelist network.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/goop.png
@@ -76,13 +100,24 @@ network: true
 overview: 'Goop is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Wellness, Lifestyle, Beauty, and E-Commerce.
 
 
-  Goop''s developer surface includes support and 5 more developer resources.'
-random_paper: 5
+  Goop''s developer surface includes support and 9 more developer resources.'
+random_paper: 21
 score:
   band: minimal
-  composite: 9.8
+  composite: 10.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 11.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.45
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -90,21 +125,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 10.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

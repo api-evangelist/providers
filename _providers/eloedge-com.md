@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.3
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'eloedge-com API as documented publicly: 29 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
@@ -46,6 +50,11 @@ apis:
   slug: eloedge-com-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/eloedge-com/mcp/eloedge-com-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/eloedge-com-hosted-mcp.yml
 - group: commercial
   href: https://artifacts.apis.io/eloedge-com/plans/eloedge-com-plans-pricing.yml
   title: ''
@@ -151,6 +160,31 @@ common:
   title: ''
   type: Support
   url: https://eloedge.com/support
+- group: commercial
+  href: https://artifacts.apis.io/eloedge-com/terms/eloedge-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eloedge-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eloedge-com/privacy/eloedge-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eloedge-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eloedge-com/eligibility/eloedge-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eloedge-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/eloedge-com/ai-preferences/eloedge-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/eloedge-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/eloedge-com/data-license/eloedge-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eloedge-com-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: Docs at https://eloedge.com/docs are rendered HTML with no machine‑readable OpenAPI/AsyncAPI spec.
@@ -191,18 +225,18 @@ modified: '2026-10-30'
 name: eloedge-com
 nav: Providers
 network: true
-overview: 'eloedge-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Prediction Market, Trading-Agent, MCP, and Data Feed.
+overview: 'eloedge-com is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Prediction-Market, Trading-Agent, MCP, and Data Feed.
 
 
   The eloedge-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  eloedge-com''s developer surface includes changelog, authentication, getting-started guide, documentation, pricing, support, and 17 more developer resources.'
+  eloedge-com''s developer surface includes changelog, authentication, getting-started guide, documentation, pricing, support, and 23 more developer resources.'
 plans:
-- name: Eloedge Com Plans Pricing
+- name: eloedge-com Plans Pricing
   plan_count: 2
   slug: eloedge-com-plans-pricing
-random_paper: 9
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -217,30 +251,41 @@ rules:
     warn: 2
   slug: eloedge-com-rules
 score:
-  band: thin
-  composite: 35.0
+  band: developing
+  composite: 46.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 43.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.95
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 35.6
-    contract_quality: 24.7
-    developer_ergonomics: 25.0
-    discoverability: 64.3
-    operational_transparency: 28.9
+    contract_quality: 27.4
+    developer_ergonomics: 38.1
+    discoverability: 66.7
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.4
+  previous_composite: 46.0
   provenance:
     conformance: first-party
     contracts:
@@ -248,7 +293,7 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     jurisdictions:
@@ -258,31 +303,32 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/eloedge-com/eloedge-com-2026-11-03T131431.png
 security:
 - kind: authentication
-  name: Eloedge Com Authentication
+  name: eloedge-com Authentication
   slug: eloedge-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Eloedge Com Domain Security
+  name: eloedge-com Domain Security
   slug: eloedge-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Eloedge Com Vulnerability Disclosure
+  name: eloedge-com Vulnerability Disclosure
   slug: eloedge-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: eloedge-com
 tags:
 - Artificial Intelligence
-- Prediction Market
+- Prediction-Market
 - Trading-Agent
 - MCP
 - Data Feed

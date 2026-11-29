@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -83,6 +87,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/drivio-llms.txt
+- group: other
+  href: https://artifacts.apis.io/drivio/privacy/drivio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drivio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drivio/compliance/drivio-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/drivio-compliance.yml
 created: '2026-07-17'
 description: Drivio (Drivio Technologies Pvt Ltd) is a tech-enabled, omni-channel two-wheeler financing marketplace in India that connects motorcycle, scooter, and electric-vehicle buyers with banks and NBFCs. Founded in 2022 by Saurabh Tripathi and Ankur Bhardwaj and headquartered in the Delhi NCR region (Gurugram / New Delhi), the platform offers EMI calculators, instant eligibility checks, curated finance offers, vehicle comparison, and same-day loan approval and disbursal through lending partners including IDFC First Bank, Bajaj Auto Credit, L&T Financial Services, HDB Financial Services, Moneyplus Financial Services, and Arthmate. Drivio is an ISO/IEC 27001 certified company and is backed by 500 Global.
 image: https://www.drivio.in/images/logo.png
@@ -94,13 +108,24 @@ network: true
 overview: 'Drivio is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Lending, Fintech, and Two-Wheeler Financing.
 
 
-  Drivio''s developer surface includes engineering blog and 9 more developer resources.'
-random_paper: 5
+  Drivio''s developer surface includes engineering blog and 11 more developer resources.'
+random_paper: 3
 score:
   band: emerging
-  composite: 15.2
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    base: 14.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.96
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,7 +133,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 2.4
@@ -121,7 +146,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - india-south-asia
-  previous_composite: 15.2
+  previous_composite: 15.0
   provenance:
     conformance: first-party
   regulatory:
@@ -129,9 +154,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for LANDR services (mastering, distribution, samples).
@@ -101,6 +105,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.landr.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/landr/terms/landr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/landr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/landr/privacy/landr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/landr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/landr/eligibility/landr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/landr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/landr/ai-preferences/landr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/landr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/landr/data-license/landr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/landr-data-license.yml
 coverage:
   checked: 2026-09-23
   detail: API documentation redirects to a partner login page requiring credentials.
@@ -119,27 +148,38 @@ network: true
 overview: 'LANDR is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Music, Artificial Intelligence, Audio, and Distribution.
 
 
-  LANDR''s developer surface includes support, engineering blog, pricing, and 10 more developer resources.'
-random_paper: 1
+  LANDR''s developer surface includes support, engineering blog, pricing, and 15 more developer resources.'
+random_paper: 9
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 18.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 19.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.84
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 3.6
-    discoverability: 54.5
-    operational_transparency: 18.4
-  previous_composite: 16.3
+    developer_ergonomics: 7.1
+    discoverability: 66.1
+    operational_transparency: 23.8
+  previous_composite: 18.8
   provenance:
     mcp: unknown
   regulatory:
@@ -147,10 +187,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -158,7 +198,7 @@ score:
 screenshot: https://apis.io/screenshots/landr/landr-2026-10-11T110318.png
 security:
 - kind: domain-security
-  name: Landr Domain Security
+  name: LANDR Domain Security
   slug: landr-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: landr

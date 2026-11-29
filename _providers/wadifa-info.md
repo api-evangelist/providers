@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: partial
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.2
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -55,26 +59,35 @@ apis:
   slug: wadifa-info-agenda-api
 - baseURL: https://www.wadifa-info.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Concours API from Wadifa Info — 1 operation(s) for concours.
   name: Wadifa Info Concours API
   slug: wadifa-info-concours-api
 - baseURL: https://www.wadifa-info.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Jours Feries API from Wadifa Info — 1 operation(s) for jours feries.
   name: Wadifa Info Jours Feries API
   slug: wadifa-info-jours-feries-api
 - baseURL: https://www.wadifa-info.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Salaires API from Wadifa Info — 1 operation(s) for salaires.
   name: Wadifa Info Salaires API
   slug: wadifa-info-salaires-api
 - baseURL: https://www.wadifa-info.com
   baseurl_source: spec
+  conformant_ops: 1
   description: The Vacances Scolaires API from Wadifa Info — 1 operation(s) for vacances scolaires.
   name: Wadifa Info Vacances Scolaires API
   slug: wadifa-info-vacances-scolaires-api
 artifact_total: 13
 common:
+- group: agent
+  href: https://artifacts.apis.io/wadifa-info/mcp/wadifa-info-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/wadifa-info-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/wadifa-info/agentic-access/wadifa-info-agentic-access.yml
   title: ''
@@ -168,6 +181,11 @@ common:
   title: ''
   type: Pricing
   url: https://www.wadifa-info.com/developpeurs
+- group: other
+  href: https://artifacts.apis.io/wadifa-info/privacy/wadifa-info-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wadifa-info-privacy-policy.yml
 created: '2026-10-09'
 description: Wadifa Info is a Moroccan public-sector jobs portal (concours de la fonction publique) based in Rabat, publishing a free, keyless, read-only JSON API of open civil-service recruitment competitions, indicative net salaries by grade, public holidays and school holidays, plus iCalendar agendas, RSS and CSV datasets under CC BY 4.0.
 image: https://www.wadifa-info.com/index/GenerateHomeCard?lang=ar&d=20261009
@@ -188,18 +206,18 @@ modified: '2026-10-09'
 name: Wadifa Info
 nav: Providers
 network: true
-overview: 'Wadifa Info publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agenda API, Concours API, Jours Feries API, and 2 more. Tagged areas include Company, Job, Public Sector, Morocco, and Open Data.
+overview: 'Wadifa Info publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Agenda API, Concours API, Jours Feries API, and 2 more. Tagged areas include Company, Job, Public Sector, Morocco, and Open Data.
 
 
   The Wadifa Info catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Wadifa Info''s developer surface includes documentation, pricing, and 18 more developer resources.'
+  Wadifa Info''s developer surface includes documentation, pricing, and 20 more developer resources.'
 plans:
 - name: Wadifa Info Plans Pricing
   plan_count: 1
   slug: wadifa-info-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 1
   name: Wadifa Info Rate Limits
@@ -219,22 +237,33 @@ rules:
   slug: wadifa-info-rules
 score:
   band: thin
-  composite: 34.8
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.68
+      facet: regulatory
+      mean: 13.3
+      score: 8.8
+      weight: 0.15
+    base: 38.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.43
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 73.8
+    artifact_dirs: 23
+    catalog_earned: 70.2
     catalog_earned_first_party: 16.0
-    catalog_gap: 41.3
+    catalog_gap: 44.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 59.2
-    developer_ergonomics: 9.5
-    discoverability: 65.2
-    operational_transparency: 21.1
+    contract_quality: 58.8
+    developer_ergonomics: 19.0
+    discoverability: 68.3
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -244,24 +273,24 @@ score:
     - africa
     - mena
     - north-africa
-  previous_composite: 38.1
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
+      marker_coverage: 0.0
       total: 5
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

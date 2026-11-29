@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.9
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The agents API from Paid — 3 operation(s) for agents.
   name: Paid Agents API
   slug: paid-agents-api
@@ -60,8 +64,8 @@ apis:
   description: The checkouts API from Paid — 2 operation(s) for checkouts.
   name: Paid Checkouts API
   slug: paid-checkouts-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The contacts API from Paid — 5 operation(s) for contacts.
   name: Paid Contacts API
   slug: paid-contacts-api
@@ -85,8 +89,8 @@ apis:
   description: The customer-portals API from Paid — 1 operation(s) for customer-portals.
   name: Paid Customer Portals API
   slug: paid-customer-portals-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The customers API from Paid — 22 operation(s) for customers.
   name: Paid Customers API
   slug: paid-customers-api
@@ -100,18 +104,18 @@ apis:
   description: The invoices API from Paid — 3 operation(s) for invoices.
   name: Paid Invoices API
   slug: paid-invoices-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The orders API from Paid — 14 operation(s) for orders.
   name: Paid Orders API
   slug: paid-orders-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The orders > lines API from Paid — 1 operation(s) for orders > lines.
   name: Paid orders > lines API
   slug: paid-orders-lines-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The plans API from Paid — 12 operation(s) for plans.
   name: Paid Plans API
   slug: paid-plans-api
@@ -120,8 +124,8 @@ apis:
   description: The pricing API from Paid — 2 operation(s) for pricing.
   name: Paid Pricing API
   slug: paid-pricing-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The products API from Paid — 5 operation(s) for products.
   name: Paid Products API
   slug: paid-products-api
@@ -130,13 +134,13 @@ apis:
   description: The signals API from Paid — 1 operation(s) for signals.
   name: Paid Signals API
   slug: paid-signals-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The traces API from Paid — 1 operation(s) for traces.
   name: Paid Traces API
   slug: paid-traces-api
-- baseURL: https://api.agentpaid.io/api/v2
-  baseurl_source: declared
+- baseURL: https://api.agentpaid.io/api/v1
+  baseurl_source: contract
   description: The usage API from Paid — 3 operation(s) for usage.
   name: Paid Usage API
   slug: paid-usage-api
@@ -376,6 +380,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/paid/terms/paid-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/paid-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/paid/privacy/paid-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paid-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/paid/eligibility/paid-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/paid-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/paid/ai-preferences/paid-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/paid-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/paid/data-license/paid-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/paid-data-license.yml
 created: '2026-07-17'
 description: Paid (paid.ai) is the monetization platform for AI agents. It gives teams that build and sell AI agents the pricing, billing, and margin infrastructure to charge with flexible models — credits, usage-based, seat-based, and outcome-based pricing — while tracking the AI costs and delivered value behind every customer. Paid exposes a REST API (v1 and v2 on api.agentpaid.io), first-party SDKs for Node, Python, Go, and Java, a CLI, embeddable UI components, billing webhooks, an agent skill, and a hosted MCP server. Backed by EQT Ventures, Lightspeed Venture Partners, Seedcamp, and Techstars.
 finops:
@@ -396,18 +425,18 @@ modified: '2026-10-06'
 name: Paid
 nav: Providers
 network: true
-overview: 'Paid publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Analytics Experimental API, Checkouts API, and 19 more. Tagged areas include Company, Artificial Intelligence, Billing, Monetization, and Payments.
+overview: 'Paid publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Agents API, Analytics Experimental API, Checkouts API, and 19 more. Tagged areas include Company, Artificial Intelligence, Billing, Monetization, and Payments.
 
 
   The Paid catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Paid''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, authentication, and 25 more developer resources.'
+  Paid''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, authentication, and 30 more developer resources.'
 plans:
 - name: Paid Plans Pricing
   plan_count: 5
   slug: paid-plans-pricing
-random_paper: 6
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 91
@@ -423,23 +452,46 @@ rules:
   slug: paid-rules
 score:
   band: exemplar
-  composite: 66.6
+  composite: 67.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 19.5
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 9.29
+      facet: upsert
+      mean: 7.06
+      score: 100.0
+      weight: 0.1
+    base: 58.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.51
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.2
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 77.7
     contract_governance: 18.2
-    contract_quality: 58.7
+    contract_quality: 60.5
     developer_ergonomics: 81.0
-    discoverability: 71.7
-    operational_transparency: 10.5
-  previous_composite: 66.4
+    discoverability: 81.7
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 67.5
   provenance:
     conformance: derived
     contracts:
@@ -454,9 +506,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

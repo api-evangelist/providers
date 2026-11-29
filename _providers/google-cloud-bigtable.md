@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -12,61 +12,96 @@ access_model:
   - plans
   - authentication
   - security
+  - sandbox
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 39.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 5
+- acting_count: 51
   human_in_the_loop: 0
   name: Google Cloud Bigtable Agentic Access
-  operation_count: 10
+  operation_count: 82
   slug: google-cloud-bigtable-agentic-access
-  summary_line: 10 operations · 5 acting
-api_count: 1
+  summary_line: 82 operations · 51 acting
+api_count: 2
 apis:
-- baseURL: https://bigtableadmin.googleapis.com/v2
+- baseURL: https://bigtableadmin.googleapis.com
   baseurl_source: declared
-  description: Operations on Bigtable clusters within instances
-  name: Google Cloud Bigtable Clusters API
-  slug: google-cloud-bigtable-clusters-api
-- baseURL: https://bigtableadmin.googleapis.com/v2
+  description: The Cloud Bigtable Operations API from Google Cloud Bigtable — 2 operation(s) for cloud bigtable operations.
+  name: Google Cloud Bigtable Cloud Bigtable Operations API
+  phrasing_intents:
+  - id: bigtableadmin.operations.get
+    intent: Check a long-running operation
+    question: Has my long-running operation finished?
+  - id: bigtableadmin.operations.projects.operations.list
+    intent: List long-running operations
+    question: Which long-running operations have I started in a project?
+  phrasing_ops: 2
+  slug: google-cloud-bigtable-operations-api
+- baseURL: https://bigtableadmin.googleapis.com
   baseurl_source: declared
-  description: Operations on Bigtable instances
-  name: Google Cloud Bigtable Instances API
-  slug: google-cloud-bigtable-instances-api
-- baseURL: https://bigtableadmin.googleapis.com/v2
-  baseurl_source: declared
-  description: Operations on Bigtable tables
-  name: Google Cloud Bigtable Tables API
-  slug: google-cloud-bigtable-tables-api
-artifact_total: 22
+  description: The Cloud Bigtable Projects API from Google Cloud Bigtable — 50 operation(s) for cloud bigtable projects.
+  name: Google Cloud Bigtable Cloud Bigtable Projects API
+  phrasing_intents:
+  - id: bigtableadmin.projects.instances.delete
+    intent: Delete a Bigtable instance
+    question: How do I delete a Bigtable instance?
+  - id: bigtableadmin.projects.instances.partialUpdateInstance
+    intent: Update an instance's fields
+    question: Can I change an instance's labels or edition with a partial update?
+  - id: bigtableadmin.projects.instances.get
+    intent: Get a Bigtable instance
+    question: What type and state is a Bigtable instance?
+  - id: bigtableadmin.projects.instances.update
+    intent: Rename or retag a Bigtable instance
+    question: Can I change the display name of an existing Bigtable instance?
+  - id: bigtableadmin.projects.instances.getIamPolicy
+    intent: Get an instance's IAM policy
+    question: Who has access to a Bigtable instance?
+  - id: bigtableadmin.projects.instances.setIamPolicy
+    intent: Set an instance's IAM policy
+    question: How do I replace the access policy on a Bigtable instance?
+  - id: bigtableadmin.projects.instances.list
+    intent: List Bigtable instances
+    question: Which Bigtable instances exist in my project?
+  - id: bigtableadmin.projects.instances.create
+    intent: Create a Bigtable instance
+    question: How do I create a new Bigtable instance?
+  phrasing_ops: 80
+  slug: google-cloud-bigtable-projects-api
+artifact_total: 33
 collections:
 - collection_type: postman
   name: Google Cloud Bigtable Admin Clusters API
@@ -90,6 +125,128 @@ collections:
   name: Google Cloud Bigtable Admin Clusters Tables API
   slug: open-google-cloud-bigtable-tables-api
 common:
+- group: build
+  href: https://artifacts.apis.io/google-cloud-bigtable/integrations/google-cloud-bigtable-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-cloud-bigtable-integration-edges.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/rules/google-cloud-bigtable-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-bigtable-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/rules/google-cloud-bigtable-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-cloud-bigtable-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/vocabulary/google-cloud-bigtable-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-cloud-bigtable-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-bigtable/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/data-model/google-cloud-bigtable-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-cloud-bigtable-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-bigtable/cli/google-cloud-bigtable-cli.yml
+  title: ''
+  type: CLI
+  url: cli/google-cloud-bigtable-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/google-cloud-bigtable/changelog/google-cloud-bigtable-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/google-cloud-bigtable-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/conventions/google-cloud-bigtable-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-cloud-bigtable-conventions.yml
+- group: start
+  href: https://artifacts.apis.io/google-cloud-bigtable/sandbox/google-cloud-bigtable-sandbox.yml
+  title: ''
+  type: Sandbox
+  url: sandbox/google-cloud-bigtable-sandbox.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/lifecycle/google-cloud-bigtable-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-cloud-bigtable-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/errors/google-cloud-bigtable-error-codes.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-bigtable-error-codes.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/errors/google-cloud-bigtable-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-cloud-bigtable-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-cloud-bigtable/conformance/google-cloud-bigtable-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-cloud-bigtable-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-bigtable/llms/google-cloud-bigtable-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-cloud-bigtable-llms.txt
+- group: build
+  href: https://artifacts.apis.io/google-cloud-bigtable/mcp/google-cloud-bigtable-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/google-cloud-bigtable-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-bigtable/mcp/google-cloud-bigtable-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/google-cloud-bigtable-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/google-cloud-bigtable/well-known/google-cloud-bigtable-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-cloud-bigtable-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-cloud-bigtable/well-known/google-cloud-bigtable-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-cloud-bigtable-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-bigtable/hosts/google-cloud-bigtable-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-cloud-bigtable-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-bigtable/packages/google-cloud-bigtable-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-cloud-bigtable-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-cloud-bigtable/packages/google-cloud-bigtable-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-cloud-bigtable-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1342111619:1794446608498703
 - group: commercial
   href: https://artifacts.apis.io/google-cloud-bigtable/plans/google-cloud-bigtable-plans-pricing.yml
   title: ''
@@ -192,6 +349,21 @@ common:
   title: ''
   type: Blog
   url: https://docs.cloud.google.com/feeds/bigtable-release-notes.xml
+- group: commercial
+  href: https://artifacts.apis.io/google-cloud-bigtable/terms/google-cloud-bigtable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-cloud-bigtable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-cloud-bigtable/eligibility/google-cloud-bigtable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-cloud-bigtable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-cloud-bigtable/ai-preferences/google-cloud-bigtable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-cloud-bigtable-ai-preferences.yml
 created: '2026-03-13'
 description: Google Cloud Bigtable is a fully managed, scalable NoSQL database service designed for large analytical and operational workloads. It offers consistent sub-10ms latency and seamless scalability, making it ideal for time-series data, IoT, ad tech, fintech, and machine learning applications. Bigtable integrates with popular big data tools like Hadoop, Dataflow, and Dataproc.
 finops:
@@ -204,6 +376,27 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/google-cloud-bigtable.png
 json_schemas:
+- name: AppProfile
+  property_count: 8
+  slug: google-cloud-bigtable-app-profile
+- name: Backup
+  property_count: 11
+  slug: google-cloud-bigtable-backup
+- name: Instance
+  property_count: 11
+  slug: google-cloud-bigtable-instance
+- name: ListOperationsResponse
+  property_count: 3
+  slug: google-cloud-bigtable-list-operations-response
+- name: Operation
+  property_count: 5
+  slug: google-cloud-bigtable-operation
+- name: Policy
+  property_count: 4
+  slug: google-cloud-bigtable-policy
+- name: Table
+  property_count: 12
+  slug: google-cloud-bigtable-table
 - name: Google Cloud Bigtable Instance
   property_count: 7
   slug: instance
@@ -213,17 +406,21 @@ jsonld:
   property_count: 0
   slug: google-cloud-bigtable-context
 layout: provider
+mcp_servers:
+- description: Remote MCP server at bigtableadmin.googleapis.com requiring OAuth; 15 tools listed.
+  name: Google Cloud Bigtable remote MCP servers
+  slug: google-cloud-bigtable-remote-mcp-servers
 modified: '2026-05-19'
 name: Google Cloud Bigtable
 nav: Providers
 network: true
-overview: 'Google Cloud Bigtable publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Clusters API, Instances API, and Tables API. Tagged areas include Bigtable, Database, Google Cloud, NoSQL, and Wide Column.
+overview: 'Google Cloud Bigtable is listed with 2 APIs on the [APIs.io](https://apis.io/) network: Cloud Bigtable Operations API and Cloud Bigtable Projects API. Tagged areas include Bigtable, Database, Google Cloud, NoSQL, and Wide Column.
 
 
-  The Google Cloud Bigtable catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Cloud Bigtable catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Google Cloud Bigtable''s developer surface includes authentication, developer portal, getting-started guide, documentation, pricing, support, engineering blog, and 16 more developer resources.'
+  Google Cloud Bigtable''s developer surface includes CLI, changelog, sandbox, authentication, developer portal, getting-started guide, documentation, and 44 more developer resources.'
 plans:
 - name: Google Cloud Bigtable Plans Pricing
   plan_count: 14
@@ -231,7 +428,7 @@ plans:
 - name: Google Cloud Bigtable Price Estimates
   plan_count: 0
   slug: google-cloud-bigtable-price-estimates
-random_paper: 0
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Google Cloud Bigtable Rate Limits
@@ -248,45 +445,77 @@ rules:
     info: 1
     warn: 3
   slug: google-cloud-bigtable-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Google Cloud Bigtable API Rules
+  rule_count: 65
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 1
+    warn: 5
+  slug: google-cloud-bigtable-rules
 scopes:
 - name: Google Cloud Bigtable Scopes
   scope_count: 3
   slug: google-cloud-bigtable-scopes
   summary_line: 3 scopes · authorizationCode
 score:
-  band: strong
-  composite: 54.9
+  band: exemplar
+  composite: 68.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.7
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 71.7
+    artifact_dirs: 46
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.4
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
-    contract_governance: 9.8
-    contract_quality: 59.3
-    developer_ergonomics: 51.2
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 54.9
+    access_clarity: 76.6
+    contract_governance: 22.0
+    contract_quality: 75.2
+    developer_ergonomics: 74.4
+    discoverability: 75.0
+    operational_transparency: 50.0
+  previous_composite: 68.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 33.3
+      total: 6
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -305,6 +534,14 @@ security:
   name: Google Cloud Bigtable Vulnerability Disclosure
   slug: google-cloud-bigtable-vulnerability-disclosure
   summary_line: security.txt · contact published
+skill_count: 3
+skills:
+- name: create-instance-and-table
+  slug: google-cloud-bigtable-create-instance-and-table
+- name: diagnose-hot-tablets
+  slug: google-cloud-bigtable-diagnose-hot-tablets
+- name: recover-deleted-table
+  slug: google-cloud-bigtable-recover-deleted-table
 slug: google-cloud-bigtable
 tags:
 - Bigtable

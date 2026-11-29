@@ -16,41 +16,44 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: unknown
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.1
-  scored_at: '2026-11-06'
+  score: 67.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 271
-  human_in_the_loop: 15
-  name: Clerk Com Agentic Access
-  operation_count: 428
+- acting_count: 288
+  human_in_the_loop: 16
+  name: Clerk Agentic Access
+  operation_count: 453
   slug: clerk-com-agentic-access
-  summary_line: 428 operations · 271 acting · 15 human-in-the-loop
+  summary_line: 453 operations · 288 acting · 16 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://api.clerk.com/v1
@@ -130,37 +133,6 @@ apis:
     question: How do I unblock an email or domain I blocked earlier?
   phrasing_ops: 6
   slug: clerk-com-allow-list-block-list-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
-  description: Endpoints for managing API Keys
-  name: Clerk API Keys API
-  phrasing_intents:
-  - id: createApiKey
-    intent: Create an API key
-    question: How do I issue an API key to one of my users?
-  - id: getApiKeys
-    intent: List API keys for a subject
-    question: Which API keys have been issued to a given user or organization?
-  - id: getApiKey
-    intent: Retrieve an API key by ID
-    question: How do I look up the metadata of an API key by its ID?
-  - id: updateApiKey
-    intent: Update an API key's scopes or expiry
-    question: How do I change the scopes on an existing API key?
-  - id: deleteApiKey
-    intent: Delete an API key
-    question: How do I permanently delete an API key record?
-  - id: getApiKeySecret
-    intent: Reveal an API key's secret
-    question: How do I retrieve the secret value of an API key?
-  - id: revokeApiKey
-    intent: Revoke an API key
-    question: How do I revoke a leaked API key so it stops working?
-  - id: verifyApiKey
-    intent: Verify an API key secret
-    question: How do I check whether an API key presented to my service is valid?
-  phrasing_ops: 8
-  slug: clerk-com-api-keys-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: 'An object representing a transfer request for an application between workspaces. The high-level flow for application transfer: 1. The initial workspace can create an application transfer. A single-use'
@@ -387,68 +359,6 @@ apis:
   slug: clerk-com-dev-browser-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
-  description: Domains represent each instance's URLs and DNS setup.
-  name: Clerk Domains API
-  phrasing_intents:
-  - id: ListDomains
-    intent: List my instance's primary and satellite domains
-    question: Which domains is my Clerk instance currently running on, including satellites?
-  - id: AddDomain
-    intent: Add a satellite domain to an instance
-    question: How do I add a satellite domain to a multi-domain instance?
-  - id: DeleteDomain
-    intent: Delete a satellite domain from the instance
-    question: How do I remove a satellite domain I no longer use from my instance?
-  - id: UpdateDomain
-    intent: Update an instance domain or its proxy URL
-    question: How do I set a proxy URL on my production instance's domain?
-  - id: CreateOrganizationDomain
-    intent: Add a domain to an organization
-    question: How do I add a company email domain to an organization as the signed-in user?
-  - id: ListOrganizationDomains
-    intent: List an organization's domains
-    question: Which email domains are attached to this organization?
-  - id: GetOrganizationDomain
-    intent: Get one organization domain's details
-    question: What are the verification and enrollment details of one organization domain?
-  - id: deleteOrganizationDomain
-    intent: Remove a domain from an organization
-    question: How do I remove an email domain from my organization?
-  phrasing_ops: 20
-  slug: clerk-com-domains-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
-  description: A user can be associated with one or more email addresses, which allows them to be contacted via email.
-  name: Clerk Email Addresses API
-  phrasing_intents:
-  - id: CreateEmailAddress
-    intent: Add an email address to a user (backend)
-    question: How do I attach an extra email address to a user from my backend?
-  - id: GetEmailAddress
-    intent: Retrieve an email address by ID (backend)
-    question: What are the details and verification state of an email address ID from the backend?
-  - id: DeleteEmailAddress
-    intent: Delete any user's email address (backend)
-    question: How does my backend remove an email address from a user's account?
-  - id: UpdateEmailAddress
-    intent: Mark an email address verified or primary
-    question: How do I mark a user's email address as verified from the backend?
-  - id: getEmailAddresses
-    intent: List the signed-in user's email addresses
-    question: Which email addresses are on my own account?
-  - id: createEmailAddresses
-    intent: Add an email address to my own account
-    question: How do I add another email address to my own account?
-  - id: verifyEmailAddress
-    intent: Submit the code to verify my email address
-    question: I got a verification code by email, how do I confirm my new address?
-  - id: sendVerificationEmail
-    intent: Send a verification code or link to my email
-    question: How do I get a verification code sent to an email address I just added?
-  phrasing_ops: 10
-  slug: clerk-com-email-addresses-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
   description: Email & SMS templates allow you to customize the theming and wording of emails & SMS messages that are sent by your instance.
   name: Clerk Email & SMS Templates API
   phrasing_intents:
@@ -528,6 +438,7 @@ apis:
   slug: clerk-com-external-accounts-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Used to get the health status of the API.
   name: Clerk Health API
   phrasing_intents:
@@ -569,37 +480,6 @@ apis:
   slug: clerk-com-instance-settings-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
-  description: Invitations allow you to invite someone to sign up to your application, via email.
-  name: Clerk Invitations API
-  phrasing_intents:
-  - id: CreateInvitation
-    intent: Invite someone to sign up
-    question: How do I invite a new user to sign up to my application by email?
-  - id: ListInvitations
-    intent: List application invitations
-    question: How do I see every invitation I've sent to join my application?
-  - id: CreateBulkInvitations
-    intent: Invite many people to sign up at once
-    question: How do I send sign-up invitations to a whole list of email addresses at once?
-  - id: RevokeInvitation
-    intent: Revoke an application invitation
-    question: How do I cancel an application invitation I sent by mistake?
-  - id: createOrganizationInvitations
-    intent: Invite someone to an organization
-    question: How does an organization admin invite a colleague to join their organization?
-  - id: getOrganizationInvitations
-    intent: List an organization's invitations
-    question: How do I see all invitations sent to join a particular organization?
-  - id: bulkCreateOrganizationInvitations
-    intent: Invite many people to an organization
-    question: How do I invite a whole team to an organization in one request?
-  - id: getAllPendingOrganizationInvitations
-    intent: List pending organization invitations (legacy)
-    question: Which invitations to an organization have not been accepted yet, using the older pending endpoint?
-  phrasing_ops: 9
-  slug: clerk-com-invitations-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
   description: Retrieve the JSON Web Key Set which can be used to verify the token signatures of the instance.
   name: Clerk JWKS API
   phrasing_intents:
@@ -608,37 +488,6 @@ apis:
     question: Where do I get the public keys to verify session tokens?
   phrasing_ops: 1
   slug: clerk-com-jwks-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
-  description: JWT Templates allow you to generate custom authentication tokens tied to authenticated sessions, enabling you to integrate with third-party services.
-  name: Clerk JWT Templates API
-  phrasing_intents:
-  - id: ListJWTTemplates
-    intent: List JWT templates
-    question: What JWT templates are set up in my instance?
-  - id: CreateJWTTemplate
-    intent: Create a JWT template
-    question: How do I create a JWT template with custom claims for a third-party service?
-  - id: GetJWTTemplate
-    intent: Retrieve a JWT template
-    question: How do I view the claims configured on one JWT template?
-  - id: UpdateJWTTemplate
-    intent: Update a JWT template
-    question: How do I change the claims on an existing JWT template?
-  - id: DeleteJWTTemplate
-    intent: Delete a JWT template
-    question: How do I delete a JWT template I no longer use?
-  - id: PlatformListJWTTemplates
-    intent: List an application instance's JWT templates
-    question: How do I list JWT templates for one of my applications using the Platform API?
-  - id: PlatformCreateJWTTemplate
-    intent: Create a JWT template in an application instance
-    question: How do I add a JWT template to another application's instance through the Platform API?
-  - id: PlatformGetJWTTemplate
-    intent: Get a JWT template in an application instance
-    question: How do I read one JWT template from a specific application instance via the Platform API?
-  phrasing_ops: 10
-  slug: clerk-com-jwt-templates-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: Machine to Machine Tokens are used to manage authentication between Machines.
@@ -1100,37 +949,6 @@ apis:
   slug: clerk-com-payment-methods-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
-  description: A user can be associated with one or more phone numbers, which allows them to be contacted via SMS.
-  name: Clerk Phone Numbers API
-  phrasing_intents:
-  - id: CreatePhoneNumber
-    intent: Add a phone number to a user from the backend
-    question: How do I attach a phone number to a user from my server?
-  - id: GetPhoneNumber
-    intent: Retrieve a phone number from the backend
-    question: How do I look up a phone number record by ID on the server?
-  - id: DeletePhoneNumber
-    intent: Delete a user's phone number from the backend
-    question: How do I remove a phone number from any user using my secret key?
-  - id: UpdatePhoneNumber
-    intent: Update a phone number from the backend
-    question: How do I mark a user's phone number as verified or primary from my server?
-  - id: getPhoneNumbers
-    intent: List the signed-in user's phone numbers
-    question: What phone numbers are on my own account?
-  - id: postPhoneNumbers
-    intent: Add a phone number to my account
-    question: How do I add a new phone number to my own profile?
-  - id: verifyPhoneNumber
-    intent: Verify my phone number with the SMS code
-    question: How do I confirm my phone number with the code I got by text?
-  - id: sendVerificationSMS
-    intent: Text a verification code to my phone
-    question: How do I get an SMS verification code sent to a phone number I just added?
-  phrasing_ops: 11
-  slug: clerk-com-phone-numbers-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
   description: Used to interact with plans that users and organizations can purchase.
   name: Clerk Plans API
   phrasing_intents:
@@ -1172,37 +990,6 @@ apis:
     question: How do I safely redirect a user after an auth flow?
   phrasing_ops: 1
   slug: clerk-com-redirect-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
-  description: Redirect URLs are whitelisted URLs that facilitate secure authentication flows in native applications (e.g. React Native, Expo). In these contexts, Clerk ensures that security-critical nonces are pass
-  name: Clerk Redirect URLs API
-  phrasing_intents:
-  - id: ListRedirectURLs
-    intent: List allowed redirect URLs for the instance
-    question: Which redirect URLs are whitelisted for my instance?
-  - id: CreateRedirectURL
-    intent: Allow a new redirect URL on the instance
-    question: How do I add a redirect URL to my instance's whitelist, e.g. for a mobile app?
-  - id: GetRedirectURL
-    intent: Retrieve an instance redirect URL
-    question: How do I look up a whitelisted redirect URL by its ID with the backend API?
-  - id: DeleteRedirectURL
-    intent: Remove a redirect URL from the instance
-    question: How do I remove a redirect URL from my instance's whitelist?
-  - id: PlatformListRedirectURLs
-    intent: List redirect URLs for an application instance
-    question: How do I list redirect URLs for one of my applications' production environment via the Platform API?
-  - id: PlatformCreateRedirectURL
-    intent: Add a redirect URL to an application instance
-    question: How do I add a redirect URL to a specific application's development instance via the Platform API?
-  - id: PlatformGetRedirectURL
-    intent: Get a redirect URL on an application instance
-    question: How do I read one redirect URL from an application's instance through the Platform API?
-  - id: PlatformDeleteRedirectURL
-    intent: Delete a redirect URL from an application instance
-    question: How do I delete a redirect URL from one application's production instance with the Platform API?
-  phrasing_ops: 8
-  slug: clerk-com-redirect-urls-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: Role sets define collections of roles that can be assigned to organization members. Each organization uses one role set to determine the available roles for its members. Role sets support default role
@@ -1276,37 +1063,6 @@ apis:
     question: How do I remove a SAML SSO connection for a customer who left?
   phrasing_ops: 5
   slug: clerk-com-saml-connections-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
-  description: The Session object is an abstraction over an HTTP session. It models the period of information exchange between a user and the server. Sessions are created when a user successfully goes through the si
-  name: Clerk Sessions API
-  phrasing_intents:
-  - id: GetSessionList
-    intent: List sessions for a user or client
-    question: Which sessions does a given user currently have in Clerk?
-  - id: createSession
-    intent: Create a test session for a user
-    question: How do I create an active session for a user in a test instance?
-  - id: GetSession
-    intent: Retrieve a session by ID from the backend
-    question: How do I look up the details of a session from my backend using its ID?
-  - id: RefreshSession
-    intent: Refresh a session with an expired token
-    question: How do I get a new session token when the old one has expired, using the refresh token?
-  - id: RevokeSession
-    intent: Revoke a user's session
-    question: How do I force a user to sign in again by revoking their session from the backend?
-  - id: CreateSessionToken
-    intent: Mint a session JWT from the backend
-    question: How do I generate a session JWT for a session from my server?
-  - id: CreateSessionTokenFromTemplate
-    intent: Mint a backend session JWT from a template
-    question: How do I create a JWT for a session using one of my instance's JWT templates on the server?
-  - id: removeClientSessionsAndRetainCookie
-    intent: Remove all sessions from the current client
-    question: How do I clear every session on the current browser client but keep the __client cookie?
-  phrasing_ops: 19
-  slug: clerk-com-sessions-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: 'Sign-in tokens are JWTs that can be used to sign in to an application without specifying any credentials. A sign-in token can be used at most once and they can be consumed from the Frontend API using '
@@ -1454,37 +1210,6 @@ apis:
     question: How does a signed-in user change their own password?
   phrasing_ops: 9
   slug: clerk-com-user-api
-- baseURL: https://api.clerk.com/v1
-  baseurl_source: declared
-  description: The user object represents a user that has successfully signed up to your application.
-  name: Clerk Users API
-  phrasing_intents:
-  - id: GetUserList
-    intent: List and filter users
-    question: How do I list every user in my Clerk instance, newest first?
-  - id: CreateUser
-    intent: Create a new user
-    question: How do I create a user account from my backend without a sign-up flow?
-  - id: GetUsersCount
-    intent: Count users matching filters
-    question: How many users are signed up in my application?
-  - id: GetUser
-    intent: Retrieve a user's details
-    question: How do I look up the full profile of one user by their ID?
-  - id: UpdateUser
-    intent: Update a user's attributes
-    question: How do I change a user's name or username from the backend?
-  - id: DeleteUser
-    intent: Delete a user
-    question: How do I permanently remove a user account through the backend API?
-  - id: BanUser
-    intent: Ban a single user
-    question: How do I ban one abusive user so they can never sign in again?
-  - id: UnbanUser
-    intent: Unban a single user
-    question: How do I lift the ban on one user I banned by mistake?
-  phrasing_ops: 35
-  slug: clerk-com-users-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: Used to interact with the waitlist.
@@ -1638,22 +1363,341 @@ apis:
   baseurl_source: declared
   description: The Admin Portal Link Tokens API from Clerk — 2 operation(s) for admin portal link tokens.
   name: Clerk Admin Portal Link Tokens API
+  phrasing_intents:
+  - id: createAdminPortalLinkToken
+    intent: Create a link to the admin portal
+    question: How do I give a support agent a link to the admin portal?
+  - id: revokeAdminPortalLinkToken
+    intent: Revoke an admin portal link token
+    question: How do I invalidate an admin portal link token?
+  phrasing_ops: 2
   slug: clerk-com-admin-portal-link-tokens-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: The Directories API from Clerk — 5 operation(s) for directories.
   name: Clerk Directories API
+  phrasing_intents:
+  - id: ListDirectories
+    intent: List provisioning directories
+    question: Which directories exist for user provisioning in my instance?
+  - id: CreateDirectory
+    intent: Create a provisioning directory
+    question: How do I connect an enterprise identity provider for provisioning?
+  - id: GetDirectory
+    intent: Get a provisioning directory
+    question: What provider and status does a directory have?
+  - id: UpdateDirectory
+    intent: Update a provisioning directory
+    question: Can I rename a directory or change its provider?
+  - id: DeleteDirectory
+    intent: Delete a provisioning directory
+    question: How do I stop provisioning for a directory?
+  - id: RotateDirectoryAPIKey
+    intent: Rotate a directory's API key
+    question: How do I get a new API key for a directory?
+  - id: ListDirectoryGroupRoleMappings
+    intent: List a directory's group-to-role mappings
+    question: Which directory groups map to which organization roles?
+  - id: CreateDirectoryGroupRoleMapping
+    intent: Map a directory group to an organization role
+    question: How do I give a directory group members a specific role?
+  phrasing_ops: 10
   slug: clerk-com-directories-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: The SCIM Directories API from Clerk — 5 operation(s) for scim directories.
   name: Clerk SCIM Directories API
+  phrasing_intents:
+  - id: ListSCIMDirectories
+    intent: List SCIM provisioning directories
+    question: Which SCIM directories exist for provisioning users into my instance?
+  - id: CreateSCIMDirectory
+    intent: Create a SCIM directory
+    question: How do I set up a new directory for provisioning users from an identity provider?
+  - id: GetSCIMDirectory
+    intent: Retrieve a SCIM directory
+    question: What are the details of one SCIM directory?
+  - id: UpdateSCIMDirectory
+    intent: Update a SCIM directory
+    question: Can I rename a SCIM directory or change its identity provider?
+  - id: DeleteSCIMDirectory
+    intent: Delete a SCIM directory
+    question: How do I stop provisioning for a directory by deleting it?
+  - id: RotateSCIMDirectoryAPIKey
+    intent: Rotate a directory's provisioning API key
+    question: How do I rotate the API key used by my identity provider to provision users?
+  - id: ListSCIMGroupRoleMappings
+    intent: List a directory's SCIM group role mappings
+    question: Which SCIM groups are mapped to organization roles in a directory?
+  - id: CreateSCIMGroupRoleMapping
+    intent: Map a SCIM group to an organization role
+    question: How do I give members of a SCIM group a specific organization role?
+  phrasing_ops: 10
   slug: clerk-com-scim-directories-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: The SSO bypass allowlist names users who may sign in with an email code when their enterprise identity provider is unreachable.
   name: Clerk SSO Bypass API
+  phrasing_intents:
+  - id: ListSSOBypassAllowlistUsers
+    intent: List users on the SSO bypass allowlist
+    question: Which users can verify their email with a code instead of their identity provider?
+  - id: CreateSSOBypassAllowlistUser
+    intent: Add a user to the SSO bypass allowlist
+    question: How do I let a user bypass SSO and verify with an email code?
+  - id: DeleteSSOBypassAllowlistUser
+    intent: Remove a user from the SSO bypass allowlist
+    question: Can I take a user off the SSO bypass allowlist?
+  phrasing_ops: 3
   slug: clerk-com-sso-bypass-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: Endpoints for managing API Keys
+  name: Clerk API Keys API
+  phrasing_intents:
+  - id: createApiKey
+    intent: Create an API key
+    question: How do I issue an API key to one of my users?
+  - id: getApiKeys
+    intent: List API keys for a subject
+    question: Which API keys have been issued to a given user or organization?
+  - id: getApiKey
+    intent: Retrieve an API key by ID
+    question: How do I look up the metadata of an API key by its ID?
+  - id: updateApiKey
+    intent: Update an API key's scopes or expiry
+    question: How do I change the scopes on an existing API key?
+  - id: deleteApiKey
+    intent: Delete an API key
+    question: How do I permanently delete an API key record?
+  - id: getApiKeySecret
+    intent: Reveal an API key's secret
+    question: How do I retrieve the secret value of an API key?
+  - id: revokeApiKey
+    intent: Revoke an API key
+    question: How do I revoke a leaked API key so it stops working?
+  - id: verifyApiKey
+    intent: Verify an API key secret
+    question: How do I check whether an API key presented to my service is valid?
+  phrasing_ops: 8
+  slug: clerk-com-api-keys-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: Domains represent each instance's URLs and DNS setup.
+  name: Clerk Domains API
+  phrasing_intents:
+  - id: ListDomains
+    intent: List my instance's primary and satellite domains
+    question: Which domains is my Clerk instance currently running on, including satellites?
+  - id: AddDomain
+    intent: Add a satellite domain to an instance
+    question: How do I add a satellite domain to a multi-domain instance?
+  - id: DeleteDomain
+    intent: Delete a satellite domain from the instance
+    question: How do I remove a satellite domain I no longer use from my instance?
+  - id: UpdateDomain
+    intent: Update an instance domain or its proxy URL
+    question: How do I set a proxy URL on my production instance's domain?
+  - id: CreateOrganizationDomain
+    intent: Add a domain to an organization
+    question: How do I add a company email domain to an organization as the signed-in user?
+  - id: ListOrganizationDomains
+    intent: List an organization's domains
+    question: Which email domains are attached to this organization?
+  - id: GetOrganizationDomain
+    intent: Get one organization domain's details
+    question: What are the verification and enrollment details of one organization domain?
+  - id: deleteOrganizationDomain
+    intent: Remove a domain from an organization
+    question: How do I remove an email domain from my organization?
+  phrasing_ops: 20
+  slug: clerk-com-domains-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: A user can be associated with one or more email addresses, which allows them to be contacted via email.
+  name: Clerk Email Addresses API
+  phrasing_intents:
+  - id: CreateEmailAddress
+    intent: Add an email address to a user (backend)
+    question: How do I attach an extra email address to a user from my backend?
+  - id: GetEmailAddress
+    intent: Retrieve an email address by ID (backend)
+    question: What are the details and verification state of an email address ID from the backend?
+  - id: DeleteEmailAddress
+    intent: Delete any user's email address (backend)
+    question: How does my backend remove an email address from a user's account?
+  - id: UpdateEmailAddress
+    intent: Mark an email address verified or primary
+    question: How do I mark a user's email address as verified from the backend?
+  - id: getEmailAddresses
+    intent: List the signed-in user's email addresses
+    question: Which email addresses are on my own account?
+  - id: createEmailAddresses
+    intent: Add an email address to my own account
+    question: How do I add another email address to my own account?
+  - id: verifyEmailAddress
+    intent: Submit the code to verify my email address
+    question: I got a verification code by email, how do I confirm my new address?
+  - id: sendVerificationEmail
+    intent: Send a verification code or link to my email
+    question: How do I get a verification code sent to an email address I just added?
+  phrasing_ops: 10
+  slug: clerk-com-email-addresses-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: Invitations allow you to invite someone to sign up to your application, via email.
+  name: Clerk Invitations API
+  phrasing_intents:
+  - id: CreateInvitation
+    intent: Invite someone to sign up
+    question: How do I invite a new user to sign up to my application by email?
+  - id: ListInvitations
+    intent: List application invitations
+    question: How do I see every invitation I've sent to join my application?
+  - id: CreateBulkInvitations
+    intent: Invite many people to sign up at once
+    question: How do I send sign-up invitations to a whole list of email addresses at once?
+  - id: RevokeInvitation
+    intent: Revoke an application invitation
+    question: How do I cancel an application invitation I sent by mistake?
+  - id: createOrganizationInvitations
+    intent: Invite someone to an organization
+    question: How does an organization admin invite a colleague to join their organization?
+  - id: getOrganizationInvitations
+    intent: List an organization's invitations
+    question: How do I see all invitations sent to join a particular organization?
+  - id: bulkCreateOrganizationInvitations
+    intent: Invite many people to an organization
+    question: How do I invite a whole team to an organization in one request?
+  - id: getAllPendingOrganizationInvitations
+    intent: List pending organization invitations (legacy)
+    question: Which invitations to an organization have not been accepted yet, using the older pending endpoint?
+  phrasing_ops: 9
+  slug: clerk-com-invitations-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: JWT Templates allow you to generate custom authentication tokens tied to authenticated sessions, enabling you to integrate with third-party services.
+  name: Clerk JWT Templates API
+  phrasing_intents:
+  - id: ListJWTTemplates
+    intent: List JWT templates
+    question: What JWT templates are set up in my instance?
+  - id: CreateJWTTemplate
+    intent: Create a JWT template
+    question: How do I create a JWT template with custom claims for a third-party service?
+  - id: GetJWTTemplate
+    intent: Retrieve a JWT template
+    question: How do I view the claims configured on one JWT template?
+  - id: UpdateJWTTemplate
+    intent: Update a JWT template
+    question: How do I change the claims on an existing JWT template?
+  - id: DeleteJWTTemplate
+    intent: Delete a JWT template
+    question: How do I delete a JWT template I no longer use?
+  - id: PlatformListJWTTemplates
+    intent: List an application instance's JWT templates
+    question: How do I list JWT templates for one of my applications using the Platform API?
+  - id: PlatformCreateJWTTemplate
+    intent: Create a JWT template in an application instance
+    question: How do I add a JWT template to another application's instance through the Platform API?
+  - id: PlatformGetJWTTemplate
+    intent: Get a JWT template in an application instance
+    question: How do I read one JWT template from a specific application instance via the Platform API?
+  phrasing_ops: 10
+  slug: clerk-com-jwt-templates-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: A user can be associated with one or more phone numbers, which allows them to be contacted via SMS.
+  name: Clerk Phone Numbers API
+  phrasing_intents:
+  - id: CreatePhoneNumber
+    intent: Add a phone number to a user from the backend
+    question: How do I attach a phone number to a user from my server?
+  - id: GetPhoneNumber
+    intent: Retrieve a phone number from the backend
+    question: How do I look up a phone number record by ID on the server?
+  - id: DeletePhoneNumber
+    intent: Delete a user's phone number from the backend
+    question: How do I remove a phone number from any user using my secret key?
+  - id: UpdatePhoneNumber
+    intent: Update a phone number from the backend
+    question: How do I mark a user's phone number as verified or primary from my server?
+  - id: getPhoneNumbers
+    intent: List the signed-in user's phone numbers
+    question: What phone numbers are on my own account?
+  - id: postPhoneNumbers
+    intent: Add a phone number to my account
+    question: How do I add a new phone number to my own profile?
+  - id: verifyPhoneNumber
+    intent: Verify my phone number with the SMS code
+    question: How do I confirm my phone number with the code I got by text?
+  - id: sendVerificationSMS
+    intent: Text a verification code to my phone
+    question: How do I get an SMS verification code sent to a phone number I just added?
+  phrasing_ops: 11
+  slug: clerk-com-phone-numbers-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: Redirect URLs are whitelisted URLs that facilitate secure authentication flows in native applications (e.g. React Native, Expo). In these contexts, Clerk ensures that security-critical nonces are pass
+  name: Clerk Redirect URLs API
+  phrasing_intents:
+  - id: ListRedirectURLs
+    intent: List allowed redirect URLs for the instance
+    question: Which redirect URLs are whitelisted for my instance?
+  - id: CreateRedirectURL
+    intent: Allow a new redirect URL on the instance
+    question: How do I add a redirect URL to my instance's whitelist, e.g. for a mobile app?
+  - id: GetRedirectURL
+    intent: Retrieve an instance redirect URL
+    question: How do I look up a whitelisted redirect URL by its ID with the backend API?
+  - id: DeleteRedirectURL
+    intent: Remove a redirect URL from the instance
+    question: How do I remove a redirect URL from my instance's whitelist?
+  - id: PlatformListRedirectURLs
+    intent: List redirect URLs for an application instance
+    question: How do I list redirect URLs for one of my applications' production environment via the Platform API?
+  - id: PlatformCreateRedirectURL
+    intent: Add a redirect URL to an application instance
+    question: How do I add a redirect URL to a specific application's development instance via the Platform API?
+  - id: PlatformGetRedirectURL
+    intent: Get a redirect URL on an application instance
+    question: How do I read one redirect URL from an application's instance through the Platform API?
+  - id: PlatformDeleteRedirectURL
+    intent: Delete a redirect URL from an application instance
+    question: How do I delete a redirect URL from one application's production instance with the Platform API?
+  phrasing_ops: 8
+  slug: clerk-com-redirect-urls-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: The Session object is an abstraction over an HTTP session. It models the period of information exchange between a user and the server. Sessions are created when a user successfully goes through the si
+  name: Clerk Sessions API
+  phrasing_intents:
+  - id: GetSessionList
+    intent: List sessions for a user or client
+    question: Which sessions does a given user currently have in Clerk?
+  - id: createSession
+    intent: Create a test session for a user
+    question: How do I create an active session for a user in a test instance?
+  - id: GetSession
+    intent: Retrieve a session by ID from the backend
+    question: How do I look up the details of a session from my backend using its ID?
+  - id: RefreshSession
+    intent: Refresh a session with an expired token
+    question: How do I get a new session token when the old one has expired, using the refresh token?
+  - id: RevokeSession
+    intent: Revoke a user's session
+    question: How do I force a user to sign in again by revoking their session from the backend?
+  - id: CreateSessionToken
+    intent: Mint a session JWT from the backend
+    question: How do I generate a session JWT for a session from my server?
+  - id: CreateSessionTokenFromTemplate
+    intent: Mint a backend session JWT from a template
+    question: How do I create a JWT for a session using one of my instance's JWT templates on the server?
+  - id: removeClientSessionsAndRetainCookie
+    intent: Remove all sessions from the current client
+    question: How do I clear every session on the current browser client but keep the __client cookie?
+  phrasing_ops: 19
+  slug: clerk-com-sessions-api
 - baseURL: https://api.clerk.com/v1
   baseurl_source: declared
   description: Sign-up objects track the progress of a sign-up attempt and store any field collected from user input.
@@ -1682,6 +1726,37 @@ apis:
     question: How do I complete sign-up with the code the user received?
   phrasing_ops: 7
   slug: clerk-com-signups-api
+- baseURL: https://api.clerk.com/v1
+  baseurl_source: declared
+  description: The user object represents a user that has successfully signed up to your application.
+  name: Clerk Users API
+  phrasing_intents:
+  - id: GetUserList
+    intent: List and filter users
+    question: How do I list every user in my Clerk instance, newest first?
+  - id: CreateUser
+    intent: Create a new user
+    question: How do I create a user account from my backend without a sign-up flow?
+  - id: GetUsersCount
+    intent: Count users matching filters
+    question: How many users are signed up in my application?
+  - id: GetUser
+    intent: Retrieve a user's details
+    question: How do I look up the full profile of one user by their ID?
+  - id: UpdateUser
+    intent: Update a user's attributes
+    question: How do I change a user's name or username from the backend?
+  - id: DeleteUser
+    intent: Delete a user
+    question: How do I permanently remove a user account through the backend API?
+  - id: BanUser
+    intent: Ban a single user
+    question: How do I ban one abusive user so they can never sign in again?
+  - id: UnbanUser
+    intent: Unban a single user
+    question: How do I lift the ban on one user I banned by mistake?
+  phrasing_ops: 35
+  slug: clerk-com-users-api
 artifact_total: 318
 collections:
 - collection_type: postman
@@ -2484,6 +2559,31 @@ common:
   title: ''
   type: LlmsText
   url: https://clerk.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/clerk-com/terms/clerk-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clerk-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-com/privacy/clerk-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/clerk-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/clerk-com/eligibility/clerk-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clerk-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/clerk-com/ai-preferences/clerk-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/clerk-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/clerk-com/data-license/clerk-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clerk-com-data-license.yml
 created: '2026-05-22'
 description: Clerk is a complete user management and authentication infrastructure platform offering embeddable UI components, flexible APIs, and admin dashboards. It provides full-stack authentication including multi-factor authentication, social sign-on, passkeys, organizations for B2B SaaS, billing, session management, and machine-to-machine authentication, with SDKs spanning Next.js, React, Expo, iOS, Android, Go, Python, Ruby, Java, PHP, and C#.
 examples:
@@ -2568,7 +2668,7 @@ examples:
 finops:
 - has_sources: true
   method: derived
-  name: Clerk Com Finops
+  name: Clerk Finops
   primary_unit: subscription
   service_category: ''
   slug: clerk-com-finops
@@ -2674,24 +2774,24 @@ modified: '2026-09-16'
 name: Clerk
 nav: Providers
 network: true
-overview: 'Clerk publishes 96 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Portal API, Active Sessions API, Actor Tokens API, and 93 more. Tagged areas include Authentication, Authorization, B2B SaaS, CIAM, and Identity and Access Management.
+overview: 'Clerk publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 96 APIs, including Account Portal API, Active Sessions API, Actor Tokens API, and 93 more. Tagged areas include Authentication, Authorization, B2B SaaS, CIAM, and Identity and Access Management.
 
 
   The Clerk catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Clerk''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, changelog, support, and 66 more developer resources.'
+  Clerk''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, changelog, support, and 71 more developer resources.'
 plans:
-- name: Clerk Com Plans Pricing
+- name: Clerk Plans Pricing
   plan_count: 3
   slug: clerk-com-plans-pricing
-- name: Clerk Com Price Estimates
+- name: Clerk Price Estimates
   plan_count: 0
   slug: clerk-com-price-estimates
-random_paper: 5
+random_paper: 9
 rate_limits:
 - limit_count: 14
-  name: Clerk Com Rate Limits
+  name: Clerk Rate Limits
   slug: clerk-com-rate-limits
 rules:
 - authorship: generated
@@ -2719,9 +2819,26 @@ rules:
   slug: clerk-rules
 score:
   band: exemplar
-  composite: 72.2
+  composite: 73.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 68.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.26
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 38
     catalog_earned: 84.0
     catalog_earned_first_party: 24.0
     catalog_gap: 31.0
@@ -2729,13 +2846,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 83.0
     contract_governance: 27.3
-    contract_quality: 70.3
+    contract_quality: 71.3
     developer_ergonomics: 72.6
     discoverability: 80.0
-    operational_transparency: 68.4
-  previous_composite: 72.2
+    operational_transparency: 66.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 73.3
   provenance:
     agentic_access: derived
     contracts:
@@ -2750,8 +2873,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2759,15 +2882,15 @@ score:
 screenshot: https://apis.io/screenshots/clerk-com/clerk-com-2026-06-20T174512.png
 security:
 - kind: authentication
-  name: Clerk Com Authentication
+  name: Clerk Authentication
   slug: clerk-com-authentication
   summary_line: apiKey/http · 5 schemes
 - kind: domain-security
-  name: Clerk Com Domain Security
+  name: Clerk Domain Security
   slug: clerk-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Clerk Com Vulnerability Disclosure
+  name: Clerk Vulnerability Disclosure
   slug: clerk-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: clerk-com

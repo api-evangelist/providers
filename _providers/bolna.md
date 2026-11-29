@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.6
-  scored_at: '2026-11-06'
+  score: 52.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for building and operating conversational voice AI agents — create and manage agents, place outbound calls, run CSV batch campaigns, wire inbound numbers and SIP trunks, purchase/search phone
@@ -215,6 +219,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bolna/terms/bolna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bolna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bolna/privacy/bolna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bolna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bolna/eligibility/bolna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bolna-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bolna/data-license/bolna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bolna-data-license.yml
 created: '2026-07-17'
 description: Bolna is a voice AI platform for building, testing, deploying, and scaling conversational voice agents that place and receive phone calls with human-like, multilingual intelligence. The platform pairs a no-code Agent Studio with a Bearer-authenticated REST API (api.bolna.ai) covering agents, outbound and inbound calls, CSV batch campaigns, executions and transcripts, phone-number purchasing and search, SIP trunks, knowledge bases (RAG over PDFs/URLs), dispositions/extractions, providers (ASR/LLM/TTS credentials), voices, violations, and multi-tenant sub-accounts. Bolna integrates 20+ ASR, LLM, and TTS models (OpenAI, Azure, Anthropic, ElevenLabs, Deepgram) and telephony providers (Twilio, Plivo, SIP), and ships a hosted MCP server, an official Agent Skills collection, a Go CLI, and an open-source Python agent framework. Backed by Y Combinator and General Catalyst; strong focus on Indian-language (Hinglish, Hindi, Tamil, Telugu) voice agents with India data residency.
 finops:
@@ -241,21 +265,32 @@ overview: 'Bolna is listed with 1 API on the [APIs.io](https://apis.io/) network
   The Bolna catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Bolna''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 29 more developer resources.'
+  Bolna''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 33 more developer resources.'
 plans:
 - name: Bolna Plans Pricing
   plan_count: 5
   slug: bolna-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 4
   name: Bolna Rate Limits
   slug: bolna-rate-limits
 score:
   band: strong
-  composite: 57.4
+  composite: 55.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    base: 55.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.13
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -263,18 +298,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 70.2
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 69.0
     discoverability: 75.0
-    operational_transparency: 73.7
+    operational_transparency: 73.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - india
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 57.4
+  previous_composite: 55.1
   provenance:
     conformance: derived
     mcp: first-party
@@ -284,9 +319,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,28 +19,29 @@ agentic_access:
   summary_line: 14 operations
 api_count: 3
 apis:
-- baseURL: https://crandb.r-pkg.org
-  baseurl_source: declared
+- baseURL: https://cranlogs.r-pkg.org
+  baseurl_source: contract
   description: Download count badge endpoints
   name: R Badges API
   slug: r-badges-api
-- baseURL: https://crandb.r-pkg.org
-  baseurl_source: declared
+- baseURL: https://cranlogs.r-pkg.org
+  baseurl_source: contract
   description: Package download statistics
   name: R Downloads API
   slug: r-downloads-api
 - baseURL: https://crandb.r-pkg.org
   baseurl_source: declared
+  conformant_ops: 0
   description: CRAN package metadata
   name: R Packages API
   slug: r-packages-api
-- baseURL: https://crandb.r-pkg.org
-  baseurl_source: declared
+- baseURL: https://cranlogs.r-pkg.org
+  baseurl_source: contract
   description: Most-downloaded CRAN packages
   name: R Top Packages API
   slug: r-top-packages-api
-- baseURL: https://crandb.r-pkg.org
-  baseurl_source: declared
+- baseURL: https://rversions.r-pkg.org
+  baseurl_source: contract
   description: R release version information
   name: R Versions API
   slug: r-versions-api
@@ -190,7 +191,7 @@ modified: '2026-05-19'
 name: R
 nav: Providers
 network: true
-overview: 'R publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Badges API, Downloads API, Packages API, and 2 more. Tagged areas include R, Statistics, Data Science, Open Source, and Programming Language.
+overview: 'R publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Badges API, Downloads API, Packages API, and 2 more. Tagged areas include R, Statistics, Data Science, Open Source, and Programming Language.
 
 
   The R catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -201,7 +202,7 @@ plans:
 - name: R Plans Pricing
   plan_count: 3
   slug: r-plans-pricing
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 5
   name: R Rate Limits

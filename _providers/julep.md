@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 25.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
@@ -255,14 +259,14 @@ modified: '2026-07-19'
 name: Julep
 nav: Providers
 network: true
-overview: 'Julep publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Docs API, Embed API, and 9 more. Tagged areas include Company, AI Agents, LLM, Agents, and Workflows.
+overview: 'Julep publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Agents API, Docs API, Embed API, and 9 more. Tagged areas include Company, AI Agents, LLM, Agents, and Workflows.
 
 
   The Julep catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Julep''s developer surface includes documentation, API reference, getting-started guide, CLI, changelog, and 17 more developer resources.'
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Julep Rate Limits
@@ -282,9 +286,31 @@ rules:
   slug: julep-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: base
+      contribution: -1.45
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 39.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.79
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -294,14 +320,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 52.5
+    contract_quality: 57.2
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 38.5
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

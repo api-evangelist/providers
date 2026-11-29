@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 2.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Bastion''s REST API for regulated stablecoin infrastructure: create and manage custodial wallets, issue and convert stablecoins, run on/off-ramps, and move digital assets, with built-in KYC/AML complia'
@@ -129,6 +133,31 @@ common:
   title: ''
   type: Conformance
   url: conformance/bastion-conformance.yml
+- group: commercial
+  href: https://artifacts.apis.io/bastion/terms/bastion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bastion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bastion/privacy/bastion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bastion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bastion/eligibility/bastion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bastion-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bastion/ai-preferences/bastion-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bastion-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/bastion/data-license/bastion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bastion-data-license.yml
 created: '2026-07-17'
 description: Bastion is a full-stack, regulated stablecoin infrastructure platform for enterprises and financial institutions. Founded in 2023 and based in Campbell, California by former a16z crypto leaders, Bastion lets companies securely issue, custody, move, and convert USD-backed stablecoins under Bastion's licenses or their own. Its API-first product suite spans a Regulated Wallet API (create unlimited custodial wallets with Cloud HSM and enclave-based key management), stablecoin issuance, on/off-ramps, and payments, plus Compliance-as-a-Service that handles KYC and AML. Bastion Platforms Trust Company, LLC is chartered as a limited purpose trust company by the New York State Department of Financial Services, and Bastion Platforms US, LLC is a registered MSB (NMLS ID 2523302) with broad money-transmitter-license coverage across the United States. Bastion has raised over $40M from a16z crypto, Coinbase Ventures, and others.
 image: https://framerusercontent.com/images/pTrMs5MJstsls9S7X45qlr99Pc.png
@@ -144,26 +173,37 @@ network: true
 overview: 'Bastion is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Stablecoins, Payments, Wallets, and Custody.
 
 
-  Bastion''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, and 15 more developer resources.'
-random_paper: 8
+  Bastion''s developer surface includes engineering blog, documentation, API reference, getting-started guide, signup flow, and 20 more developer resources.'
+random_paper: 24
 score:
   band: thin
-  composite: 29.2
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    base: 28.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.98
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 68.3
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -171,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.5
+  previous_composite: 30.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -181,8 +221,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

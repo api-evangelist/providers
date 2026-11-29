@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 24.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Ruby Agentic Access
+  name: Ruby Programming Language and Popular API Gems Agentic Access
   operation_count: 22
   slug: ruby-agentic-access
   summary_line: 22 operations · 8 acting
@@ -91,6 +95,7 @@ apis:
   slug: grape
 - baseURL: https://rubygems.org/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Activity API from Ruby Programming Language and Popular API Gems — 2 operation(s) for activity.
   name: Ruby Programming Language and Popular API Gems Activity API
   slug: ruby-activity-api
@@ -101,6 +106,7 @@ apis:
   slug: ruby-api-keys-api
 - baseURL: https://rubygems.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Downloads API from Ruby Programming Language and Popular API Gems — 2 operation(s) for downloads.
   name: Ruby Programming Language and Popular API Gems Downloads API
   slug: ruby-downloads-api
@@ -121,6 +127,7 @@ apis:
   slug: ruby-owners-api
 - baseURL: https://rubygems.org/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Profiles API from Ruby Programming Language and Popular API Gems — 1 operation(s) for profiles.
   name: Ruby Programming Language and Popular API Gems Profiles API
   slug: ruby-profiles-api
@@ -134,7 +141,7 @@ apis:
   description: The Webhooks API from Ruby Programming Language and Popular API Gems — 4 operation(s) for webhooks.
   name: Ruby Programming Language and Popular API Gems Webhooks API
   slug: ruby-webhooks-api
-artifact_total: 66
+artifact_total: 69
 collections:
 - collection_type: open
   name: RubyGems.org Registry Activity API
@@ -278,6 +285,16 @@ common:
   title: ''
   type: License
   url: https://www.ruby-lang.org/en/about/license.txt
+- group: commercial
+  href: https://artifacts.apis.io/ruby/terms/ruby-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ruby-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/ruby/data-license/ruby-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ruby-data-license.yml
 created: '2026-05-23'
 description: 'A profile of the Ruby programming language ecosystem from an API perspective: the language and its standard library HTTP surface (Net::HTTP), the rubygems.org package registry and its public v1/v2 REST API, Bundler, RBS type signatures, popular HTTP/REST client gems (Faraday, http.rb, HTTParty, Excon, Typhoeus, REST Client, HTTPClient), and the major Ruby frameworks used to build APIs (Rails API mode, Sinatra, Grape).'
 examples:
@@ -313,6 +330,15 @@ integrations:
 - description: Ruby core security issues are reported through the official HackerOne program and the security@ruby-lang.org mailing list.
   name: HackerOne Vulnerability Disclosure
 json_schemas:
+- name: DownloadCount
+  property_count: 2
+  slug: ruby-download-count
+- name: Profile
+  property_count: 3
+  slug: ruby-profile
+- name: TotalDownloads
+  property_count: 1
+  slug: ruby-total-downloads
 - name: Gem
   property_count: 20
   slug: rubygems-registry-gem
@@ -342,14 +368,14 @@ modified: '2026-09-16'
 name: Ruby Programming Language and Popular API Gems
 nav: Providers
 network: true
-overview: 'Ruby Programming Language and Popular API Gems publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity API, API Keys API, Downloads API, and 20 more. Tagged areas include Programming Language, Ruby, HTTP, REST, and API Client.
+overview: 'Ruby Programming Language and Popular API Gems publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Activity API, API Keys API, Downloads API, and 20 more. Tagged areas include Programming Language, Ruby, HTTP, REST, and API Client.
 
 
   The Ruby Programming Language and Popular API Gems catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Ruby Programming Language and Popular API Gems'' developer surface includes authentication, documentation, getting-started guide, release notes, engineering blog, and 21 more developer resources.'
-random_paper: 18
+  Ruby Programming Language and Popular API Gems'' developer surface includes authentication, documentation, getting-started guide, release notes, engineering blog, and 23 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -376,9 +402,26 @@ rules:
   slug: rubygems-registry-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.25
+      facet: regulatory
+      mean: 18.4
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.7
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 25
     catalog_earned: 61.0
     catalog_earned_first_party: 0.0
     catalog_gap: 54.0
@@ -386,13 +429,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 66.2
-    developer_ergonomics: 52.4
-    discoverability: 57.1
-    operational_transparency: 44.7
-  previous_composite: 40.9
+    contract_quality: 74.1
+    developer_ergonomics: 54.8
+    discoverability: 64.3
+    operational_transparency: 47.6
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     contracts:
@@ -406,8 +449,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -415,11 +458,11 @@ score:
 screenshot: https://apis.io/screenshots/ruby/ruby-2026-06-20T193244.png
 security:
 - kind: authentication
-  name: Ruby Authentication
+  name: Ruby Programming Language and Popular API Gems Authentication
   slug: ruby-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Ruby Domain Security
+  name: Ruby Programming Language and Popular API Gems Domain Security
   slug: ruby-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ruby

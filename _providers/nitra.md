@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -82,6 +86,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/nitra-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/nitra/terms/nitra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nitra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nitra/privacy/nitra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nitra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nitra/compliance/nitra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/nitra-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/nitra/eligibility/nitra-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nitra-eligibility.yml
 created: '2026-07-17'
 description: Nitra is an integrated financial and operational platform — an "operating system" — for independent medical practices, unifying business banking, spend management, payments, accounting, capital, and front-desk automation in one system. Its core products include the Nitra Card (a Visa business card with cashback and vendor pricing), NitraMart (a medical-supplies marketplace), BillPay payment processing, accounting integrations (QuickBooks, Nextech), Trina (an AI assistant for phone reception and invoice matching), and capital products such as lending, equipment financing, and insurance factoring. Nitra primarily serves eye care, aesthetics, dental specialty, and fertility practices as well as multi-site groups. The company is SOC 2 Type II certified and HIPAA-aware, holds funds at FDIC-insured banks, and is backed by a16z and Pantera Capital. Nitra publishes no public developer API, SDK, or developer portal as of this enrichment pass.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/nitra.png
@@ -93,13 +117,24 @@ network: true
 overview: 'Nitra is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Healthcare, Fintech, and Banking.
 
 
-  Nitra''s developer surface includes signup flow, support, and 8 more developer resources.'
-random_paper: 14
+  Nitra''s developer surface includes signup flow, support, and 12 more developer resources.'
+random_paper: 22
 score:
   band: emerging
-  composite: 12.8
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 16.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.17
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,21 +142,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 4.8
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 12.8
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 11.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

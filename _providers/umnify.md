@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Smart hospitality software API providing access to reservations, housekeeping, channel management, and analytics.
@@ -79,6 +83,11 @@ common:
   title: ''
   type: Website
   url: https://umnify.com/
+- group: other
+  href: https://artifacts.apis.io/umnify/privacy/umnify-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/umnify-privacy-policy.yml
 coverage:
   checked: '2026-10-28'
   detail: API base URL returns HTTP 403, indicating access requires authentication.
@@ -98,25 +107,36 @@ network: true
 overview: 'umnify is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Hospitality, Software, Hotel Management, German Market, and Software-as-a-Service.
 
 
-  umnify''s developer surface includes signup flow, engineering blog, and 6 more developer resources.'
-random_paper: 16
+  umnify''s developer surface includes signup flow, engineering blog, and 7 more developer resources.'
+random_paper: 14
 score:
   band: minimal
-  composite: 8.0
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 11.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.09
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 1.2
-    discoverability: 65.2
+    developer_ergonomics: 2.4
+    discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -124,7 +144,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.0
+  previous_composite: 10.1
   provenance:
     mcp: unknown
   regulatory:
@@ -132,9 +152,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -143,7 +163,7 @@ score:
 screenshot: https://apis.io/screenshots/umnify/umnify-2026-11-03T145411.png
 security:
 - kind: domain-security
-  name: Umnify Domain Security
+  name: umnify Domain Security
   slug: umnify-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: umnify

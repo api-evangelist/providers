@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 64.5
-  scored_at: '2026-11-06'
+  score: 63.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 136
+- acting_count: 131
   human_in_the_loop: 2
   name: Drippay Agentic Access
   operation_count: 245
   slug: drippay-agentic-access
-  summary_line: 245 operations · 136 acting · 2 human-in-the-loop
+  summary_line: 245 operations · 131 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.drippay.dev
@@ -937,6 +941,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/drippay-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/drippay/terms/drippay-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/drippay-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/drippay/privacy/drippay-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/drippay-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/drippay/compliance/drippay-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/drippay-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/drippay/eligibility/drippay-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/drippay-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/drippay/ai-preferences/drippay-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/drippay-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/drippay/data-license/drippay-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/drippay-data-license.yml
 created: '2026-07-17'
 description: 'Drippay, Inc. is a Y Combinator company (YC P26) that operates two connected products. dreach — renamed from drip in 2026, with usedrip.ai now redirecting to dreach.ai — is a local-first Mac app for staffing, recruiting and executive search firms: an Opportunity Radar that watches hiring demand and leadership changes, drafts outreach in the user''s voice, follows up, and books meetings, with a hosted MCP server at mcp.drippay.dev exposing seven outbound tools to any HTTP MCP client over OAuth. The Drip API is a separate usage-based billing and execution-ledger platform for AI agents — a Stripe-like metering and monetization backend covering customers, subscriptions, pricing plans, billable metrics, usage events, invoices, credit notes, coupons, entitlements, charges, dunning, tax, contracts, drift detection and webhooks across 245 REST operations at api.drippay.dev. It ships official Node, Python and C++ SDKs and a drip-cli binary, an idempotencyKey contract, cursor pagination,
   role-scoped secret keys, an x402 payment-required flow for agent self-settlement, and a SOC 2 Type I posture monitored with Vanta.'
@@ -958,13 +992,13 @@ modified: '2026-08-13'
 name: Drippay
 nav: Providers
 network: true
-overview: 'Drippay publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Business API, Charges API, Contracts API, and 20 more. Tagged areas include Company, Billing, Usage-Based Billing, Metering, and Monetization.
+overview: 'Drippay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Business API, Charges API, Contracts API, and 20 more. Tagged areas include Company, Billing, Usage-Based Billing, Metering, and Monetization.
 
 
   The Drippay catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Drippay''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 40 more developer resources.'
+  Drippay''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, support, engineering blog, and 46 more developer resources.'
 plans:
 - name: Drippay Plans Pricing
   plan_count: 4
@@ -972,7 +1006,7 @@ plans:
 - name: Drippay Price Estimates
   plan_count: 0
   slug: drippay-price-estimates
-random_paper: 17
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Drippay Rate Limits
@@ -997,23 +1031,40 @@ scopes:
   summary_line: 2 scopes
 score:
   band: exemplar
-  composite: 76.8
+  composite: 77.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 71.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.96
   coverage:
-    artifact_dirs: 34
+    artifact_dirs: 44
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 31.8
-    contract_quality: 61.6
+    contract_quality: 63.6
     developer_ergonomics: 86.9
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 75.5
+    operational_transparency: 50.0
+  previous_composite: 77.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1034,8 +1085,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

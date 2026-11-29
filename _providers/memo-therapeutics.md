@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Memo Therapeutics website at memo-therapeutics.com: the route index of the site''s content management system, catalogued as one site surface rather than a'
@@ -166,6 +170,16 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/memo-therapeutics/terms/memo-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/memo-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/memo-therapeutics/privacy/memo-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/memo-therapeutics-privacy-policy.yml
 created: '2026-08-25'
 description: Memo Therapeutics AG ("MTx"), an Ipsen company, is a late-stage biotechnology company headquartered at Wagistrasse 27 in Schlieren / Zurich, Switzerland, with a US office as Memo Therapeutics US, Inc. in Wilson, North Carolina. It develops best-in-class therapeutic antibodies to transform the lives of patients with viral infections and cancer, built on DROPZYLLA, a microfluidic single-cell platform that makes a recombinant in vitro copy of an individual donor's B-cell antibody repertoire, banks it as a library, and screens it functionally at high throughput. Its lead program, potravitug, is a first-in-class monoclonal antibody against BK polyomavirus (BKPyV) reactivation in kidney transplant recipients; the Phase II SAFE KIDNEY II trial reported biopsy-proven resolution of BKPyV-associated nephropathy with sustained viral-load reduction to week 38, and the asset holds EU orphan designation. In February 2026 the company entered a collaboration and option agreement with CSL for
   its recombinant polyclonal IgG technology carrying milestones of up to CHF 265 million, and it has run an oncology antibody-discovery collaboration with Ono Pharmaceutical since 2022 alongside nephrology collaborations with the University Hospital of Zurich and the University Hospital of Bern. Ipsen completed its acquisition of Memo Therapeutics AG on 22 July 2026, adding potravitug to Ipsen's rare-disease pipeline. Memo Therapeutics runs no developer program and publishes no product API, developer portal, SDK or API documentation. The only machine-readable surface reachable without credentials is the WordPress REST content API behind memo-therapeutics.com, catalogued here, together with an llms.txt the site's SEO plugin publishes.
@@ -178,33 +192,44 @@ network: true
 overview: 'Memo Therapeutics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Antibody Therapeutics, and Rare Disease.
 
 
-  Memo Therapeutics'' developer surface includes product news, authentication, and 25 more developer resources.'
+  Memo Therapeutics'' developer surface includes product news, authentication, and 27 more developer resources.'
 plans:
 - name: Memo Therapeutics Plans Pricing
   plan_count: 0
   slug: memo-therapeutics-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Memo Therapeutics Rate Limits
   slug: memo-therapeutics-rate-limits
 score:
   band: emerging
-  composite: 17.7
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 18.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 65.2
+    developer_ergonomics: 23.2
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -214,7 +239,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 18.7
+  previous_composite: 18.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -224,9 +249,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -264,6 +289,6 @@ tags:
 - Clinical Trials
 - Life Sciences
 - Switzerland
-- content-api
+- Content API
 website: https://memo-therapeutics.com/
 ---

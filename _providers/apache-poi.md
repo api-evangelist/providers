@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
-  name: Apache Poi Agentic Access
+  name: Apache POI Agentic Access
   operation_count: 11
   slug: apache-poi-agentic-access
   summary_line: 11 operations · 5 acting
@@ -143,52 +147,52 @@ created: '2026-03-16'
 description: Apache POI is a Java API for manipulating various file formats based upon the Office Open XML standards (OOXML) and Microsoft's OLE2 Compound Document format (OLE2). It supports reading and writing Excel, Word, PowerPoint, Visio, and Outlook files.
 examples:
 - key_count: 2
-  name: Apache Poi Cell Data Example
+  name: Apache POI Cell Data Example
   slug: apache-poi-cell-data-example
 - key_count: 4
-  name: Apache Poi Cell Example
+  name: Apache POI Cell Example
   slug: apache-poi-cell-example
 - key_count: 3
-  name: Apache Poi Conversion Request Example
+  name: Apache POI Conversion Request Example
   slug: apache-poi-conversion-request-example
 - key_count: 4
-  name: Apache Poi Conversion Result Example
+  name: Apache POI Conversion Result Example
   slug: apache-poi-conversion-result-example
 - key_count: 5
-  name: Apache Poi Document Example
+  name: Apache POI Document Example
   slug: apache-poi-document-example
 - key_count: 3
-  name: Apache Poi Document Request Example
+  name: Apache POI Document Request Example
   slug: apache-poi-document-request-example
 - key_count: 3
-  name: Apache Poi Paragraph Example
+  name: Apache POI Paragraph Example
   slug: apache-poi-paragraph-example
 - key_count: 4
-  name: Apache Poi Presentation Example
+  name: Apache POI Presentation Example
   slug: apache-poi-presentation-example
 - key_count: 3
-  name: Apache Poi Presentation Request Example
+  name: Apache POI Presentation Request Example
   slug: apache-poi-presentation-request-example
 - key_count: 4
-  name: Apache Poi Shape Example
+  name: Apache POI Shape Example
   slug: apache-poi-shape-example
 - key_count: 4
-  name: Apache Poi Sheet Example
+  name: Apache POI Sheet Example
   slug: apache-poi-sheet-example
 - key_count: 1
-  name: Apache Poi Sheet List Example
+  name: Apache POI Sheet List Example
   slug: apache-poi-sheet-list-example
 - key_count: 3
-  name: Apache Poi Slide Example
+  name: Apache POI Slide Example
   slug: apache-poi-slide-example
 - key_count: 5
-  name: Apache Poi Workbook Example
+  name: Apache POI Workbook Example
   slug: apache-poi-workbook-example
 - key_count: 2
-  name: Apache Poi Workbook List Example
+  name: Apache POI Workbook List Example
   slug: apache-poi-workbook-list-example
 - key_count: 3
-  name: Apache Poi Workbook Request Example
+  name: Apache POI Workbook Request Example
   slug: apache-poi-workbook-request-example
 features:
 - description: Read and write Excel files in legacy XLS (HSSF) and modern XLSX (XSSF) formats
@@ -208,7 +212,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Poi Finops
+  name: Apache POI Finops
   primary_unit: request
   service_category: API
   slug: apache-poi-finops
@@ -273,52 +277,52 @@ json_schemas:
   property_count: 5
   slug: apache-poi-workbook
 json_structures:
-- name: Apache Poi Cell Data Structure
+- name: Apache POI Cell Data Structure
   property_count: 2
   slug: apache-poi-cell-data-structure
-- name: Apache Poi Cell Structure
+- name: Apache POI Cell Structure
   property_count: 4
   slug: apache-poi-cell-structure
-- name: Apache Poi Conversion Request Structure
+- name: Apache POI Conversion Request Structure
   property_count: 3
   slug: apache-poi-conversion-request-structure
-- name: Apache Poi Conversion Result Structure
+- name: Apache POI Conversion Result Structure
   property_count: 4
   slug: apache-poi-conversion-result-structure
-- name: Apache Poi Document Request Structure
+- name: Apache POI Document Request Structure
   property_count: 3
   slug: apache-poi-document-request-structure
-- name: Apache Poi Document Structure
+- name: Apache POI Document Structure
   property_count: 5
   slug: apache-poi-document-structure
-- name: Apache Poi Paragraph Structure
+- name: Apache POI Paragraph Structure
   property_count: 3
   slug: apache-poi-paragraph-structure
-- name: Apache Poi Presentation Request Structure
+- name: Apache POI Presentation Request Structure
   property_count: 3
   slug: apache-poi-presentation-request-structure
-- name: Apache Poi Presentation Structure
+- name: Apache POI Presentation Structure
   property_count: 4
   slug: apache-poi-presentation-structure
-- name: Apache Poi Shape Structure
+- name: Apache POI Shape Structure
   property_count: 4
   slug: apache-poi-shape-structure
-- name: Apache Poi Sheet List Structure
+- name: Apache POI Sheet List Structure
   property_count: 1
   slug: apache-poi-sheet-list-structure
-- name: Apache Poi Sheet Structure
+- name: Apache POI Sheet Structure
   property_count: 4
   slug: apache-poi-sheet-structure
-- name: Apache Poi Slide Structure
+- name: Apache POI Slide Structure
   property_count: 3
   slug: apache-poi-slide-structure
-- name: Apache Poi Workbook List Structure
+- name: Apache POI Workbook List Structure
   property_count: 2
   slug: apache-poi-workbook-list-structure
-- name: Apache Poi Workbook Request Structure
+- name: Apache POI Workbook Request Structure
   property_count: 3
   slug: apache-poi-workbook-request-structure
-- name: Apache Poi Workbook Structure
+- name: Apache POI Workbook Structure
   property_count: 5
   slug: apache-poi-workbook-structure
 jsonld:
@@ -331,7 +335,7 @@ modified: '2026-09-16'
 name: Apache POI
 nav: Providers
 network: true
-overview: 'Apache POI publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Conversion API, Excel API, PowerPoint API, and 1 more. Tagged areas include Document Processing, Excel, Java, Microsoft Office, and PowerPoint.
+overview: 'Apache POI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Conversion API, Excel API, PowerPoint API, and 1 more. Tagged areas include Document Processing, Excel, Java, Microsoft Office, and PowerPoint.
 
 
   The Apache POI catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -339,13 +343,13 @@ overview: 'Apache POI publishes 4 API contracts indexed on the [APIs.io](https:/
 
   Apache POI''s developer surface includes documentation and 11 more developer resources.'
 plans:
-- name: Apache Poi Plans Pricing
+- name: Apache POI Plans Pricing
   plan_count: 3
   slug: apache-poi-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 5
-  name: Apache Poi Rate Limits
+  name: Apache POI Rate Limits
   slug: apache-poi-rate-limits
 rules:
 - authorship: generated
@@ -373,7 +377,24 @@ rules:
   slug: apache-poi-spectral-rules
 score:
   band: thin
-  composite: 26.8
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.63
   coverage:
     artifact_dirs: 17
     catalog_earned: 58.0
@@ -383,13 +404,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.4
+    contract_quality: 52.6
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 26.8
+    operational_transparency: 21.4
+  previous_composite: 27.6
   provenance:
     agentic_access: derived
     contracts:
@@ -403,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -412,11 +433,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-poi/apache-poi-2026-06-20T172135.png
 security:
 - kind: domain-security
-  name: Apache Poi Domain Security
+  name: Apache POI Domain Security
   slug: apache-poi-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Poi Vulnerability Disclosure
+  name: Apache POI Vulnerability Disclosure
   slug: apache-poi-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-poi

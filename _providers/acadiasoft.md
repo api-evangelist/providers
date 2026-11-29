@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -124,17 +128,28 @@ overview: 'Acadia is profiled on the [APIs.io](https://apis.io/) network. Tagged
 
   Acadia''s developer surface includes changelog and 11 more developer resources.'
 plans:
-- name: Acadiasoft Plans Pricing
+- name: Acadia Plans Pricing
   plan_count: 0
   slug: acadiasoft-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Acadiasoft Rate Limits
+  name: Acadia Rate Limits
   slug: acadiasoft-rate-limits
 score:
   band: minimal
-  composite: 9.4
+  composite: 8.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    base: 10.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.63
   coverage:
     artifact_dirs: 14
     catalog_earned: 27.0
@@ -149,8 +164,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
-    operational_transparency: 18.4
-  previous_composite: 9.4
+    operational_transparency: 19.0
+  previous_composite: 8.6
   provenance:
     conformance: first-party
     mcp: derived
@@ -159,9 +174,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -170,7 +185,7 @@ score:
 screenshot: https://apis.io/screenshots/acadiasoft/acadiasoft-2026-10-11T092458.png
 security:
 - kind: domain-security
-  name: Acadiasoft Domain Security
+  name: Acadia Domain Security
   slug: acadiasoft-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: acadiasoft

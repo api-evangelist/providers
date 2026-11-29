@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 16.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: A2A Grocery Ai Agentic Access
+  name: A2A Grocery Agentic Access
   operation_count: 7
   slug: a2a-grocery-ai-agentic-access
   summary_line: 7 operations · 1 acting
@@ -169,6 +173,26 @@ common:
   title: ''
   type: StatusPage
   url: https://a2a-grocery.ai/status
+- group: commercial
+  href: https://artifacts.apis.io/a2a-grocery-ai/terms/a2a-grocery-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a2a-grocery-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a2a-grocery-ai/privacy/a2a-grocery-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a2a-grocery-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a2a-grocery-ai/eligibility/a2a-grocery-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a2a-grocery-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a2a-grocery-ai/ai-preferences/a2a-grocery-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a2a-grocery-ai-ai-preferences.yml
 created: '2026-10-31'
 description: A2A Grocery is the agentic hub for retail grocery procurement, connecting food makers directly with AI agents that handle buying for retailers. The platform maintains cleared supplier records across 20 markets, enabling trade‑only transactions. It offers tools such as Answer Engine Optimization, Listing, and others to streamline commerce between makers, distributors, and retailers. The service is built by GreenCore Solutions Corp and operates via a secure, stateless API infrastructure.
 image: https://a2a-grocery.ai/og-image-1200x630.png
@@ -183,8 +207,8 @@ overview: 'A2A Grocery is listed with 1 API on the [APIs.io](https://apis.io/) n
   The A2A Grocery catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  A2A Grocery''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 19 more developer resources.'
-random_paper: 3
+  A2A Grocery''s developer surface includes authentication, documentation, API reference, getting-started guide, support, pricing, and 23 more developer resources.'
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 47
@@ -199,29 +223,46 @@ rules:
     warn: 1
   slug: a2a-grocery-ai-rules
 scopes:
-- name: A2A Grocery Ai Scopes
+- name: A2A Grocery Scopes
   scope_count: 0
   slug: a2a-grocery-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 24.4
+  band: thin
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 33.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.9
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 39.8
-    discoverability: 66.1
-    operational_transparency: 13.2
-  previous_composite: 34.1
+    developer_ergonomics: 61.2
+    discoverability: 83.9
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -232,25 +273,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: A2A Grocery Ai Authentication
+  name: A2A Grocery Authentication
   slug: a2a-grocery-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: A2A Grocery Ai Domain Security
+  name: A2A Grocery Domain Security
   slug: a2a-grocery-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC
 - kind: vulnerability-disclosure
-  name: A2A Grocery Ai Vulnerability Disclosure
+  name: A2A Grocery Vulnerability Disclosure
   slug: a2a-grocery-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: a2a-grocery-ai

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Publicly served SOAP 1.1 / 1.2 web service behind the USADATA Leads Portal and Leads Module. The WSDL is served anonymously from the production API host and declares 24 operations covering the full li
@@ -165,6 +169,26 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/usadata-inc-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/usadata-inc/terms/usadata-inc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/usadata-inc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/usadata-inc/privacy/usadata-inc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/usadata-inc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/usadata-inc/eligibility/usadata-inc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/usadata-inc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/usadata-inc/data-license/usadata-inc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/usadata-inc-data-license.yml
 created: '2026-07-17'
 description: USADATA is a data and marketing intelligence company founded in 1998 and headquartered in New York City, backed by Insight Partners. It maintains a database of 260+ million US consumer records, 15+ million businesses, and 190 million households, updated monthly, and provides audience intelligence, data enrichment, hygiene, and omnichannel campaign activation. Products include the SL360 self-serve audience platform, Hailey AI conversational audience builder, a white-label Leads Portal with an embeddable Leads Module, and RESTful APIs for real-time and batch enrichment, audience building, hygiene (address standardization, NCOA, dedup, deceased suppression), and matchback attribution, with integrations into Salesforce, HubSpot, Marketo, and other CRM and marketing platforms. One machine-readable contract is published — the Leads Engine SOAP service at leadsengine.usadata.com serves a WSDL anonymously declaring 24 operations for counts, pricing, ordering, suppression, address lookup
   and geography. The REST APIs the marketing site advertises publish no spec, and API credentials are sales-gated with no developer portal, no reference documentation and no self-service sign-up.
@@ -181,21 +205,32 @@ network: true
 overview: 'USADATA is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data, Marketing, Data Enrichment, and Audience Targeting.
 
 
-  USADATA''s developer surface includes authentication, signup flow, API reference, engineering blog, support, sandbox, and 20 more developer resources.'
+  USADATA''s developer surface includes authentication, signup flow, API reference, engineering blog, support, sandbox, and 24 more developer resources.'
 plans:
-- name: Usadata Inc Plans Pricing
+- name: USADATA Plans Pricing
   plan_count: 0
   slug: usadata-inc-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Usadata Inc Rate Limits
+  name: USADATA Rate Limits
   slug: usadata-inc-rate-limits
 score:
   band: thin
-  composite: 31.5
+  composite: 32.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 32.38
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.9
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -203,12 +238,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 24.0
+    contract_quality: 28.6
     developer_ergonomics: 35.1
     discoverability: 73.2
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -216,7 +251,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 31.5
+  previous_composite: 32.9
   provenance:
     conformance: first-party
     mcp: derived
@@ -232,9 +267,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +278,11 @@ score:
 screenshot: https://apis.io/screenshots/usadata-inc/usadata-inc-2026-09-02T165227.png
 security:
 - kind: authentication
-  name: Usadata Inc Authentication
+  name: USADATA Authentication
   slug: usadata-inc-authentication
   summary_line: custom-soap-body-credential · 1 scheme
 - kind: domain-security
-  name: Usadata Inc Domain Security
+  name: USADATA Domain Security
   slug: usadata-inc-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

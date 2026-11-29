@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.0
-  scored_at: '2026-11-06'
+  score: 25.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 22
   human_in_the_loop: 3
@@ -282,6 +286,36 @@ common:
   title: ''
   type: Overlay
   url: overlays/snappt-enterprise-api-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/snappt/terms/snappt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/snappt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/snappt/privacy/snappt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/snappt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/snappt/compliance/snappt-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/snappt-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/snappt/eligibility/snappt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/snappt-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/snappt/ai-preferences/snappt-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/snappt-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/snappt/data-license/snappt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/snappt-data-license.yml
 created: '2026-08-05'
 description: Snappt is a Los Angeles-based applicant-screening and document-fraud-detection company serving the multifamily rental and property-management industry. Its Applicant Trust Platform combines proprietary AI document forensics with human review to detect edited pay stubs and bank statements, verify applicant income from traditional and connected payroll sources, verify identity with biometric and document checks, and confirm rental payment history. Snappt exposes this to property-management systems and partners through the Snappt Enterprise API — a partner API-key-authenticated REST API covering properties, applicant sessions, document upload, fraud and income reports, ID-verification sessions and outbound webhooks — plus an embeddable browser SDK that launches the applicant verification flow as a modal inside a partner's own leasing flow.
 finops:
@@ -298,18 +332,18 @@ modified: '2026-10-06'
 name: Snappt
 nav: Providers
 network: true
-overview: 'Snappt publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Applicant Sessions API, Applicants API, and 4 more. Tagged areas include Company, Fraud Prevention, Document Verification, Identity Verification, and Income Verification.
+overview: 'Snappt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Account API, Applicant Sessions API, Applicants API, and 4 more. Tagged areas include Company, Fraud Prevention, Document Verification, Identity Verification, and Income Verification.
 
 
   The Snappt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Snappt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 30 more developer resources.'
+  Snappt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 36 more developer resources.'
 plans:
 - name: Snappt Plans Pricing
   plan_count: 3
   slug: snappt-plans-pricing
-random_paper: 14
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -325,22 +359,39 @@ rules:
   slug: snappt-rules
 score:
   band: strong
-  composite: 64.6
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 59.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.55
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 74.5
     contract_governance: 31.8
     contract_quality: 55.1
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 50.0
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -348,7 +399,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 62.3
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -364,9 +415,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -225,6 +229,26 @@ common:
   title: ''
   type: Contact
   url: mailto:dataanalytics@apra.gov.au
+- group: commercial
+  href: https://artifacts.apis.io/apra/terms/apra-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apra-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apra/privacy/apra-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apra-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apra/compliance/apra-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/apra-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/apra/data-license/apra-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apra-data-license.yml
 created: '2026-07-25'
 description: The Australian Prudential Regulation Authority (APRA) is the Commonwealth statutory authority that prudentially supervises Australia's banks, credit unions, building societies, general insurers, life insurers, private health insurers, reinsurers and most of the superannuation industry, protecting depositors, policyholders and fund members under the Financial Sector (Collection of Data) Act 2001 and the Insurance Act 1973. Across insurance it authorises and registers general insurers, life insurers and friendly societies, and private health insurers; publishes prudential standards and practice guides; maintains public registers of authorised institutions; and runs the quarterly general, life and private health insurance performance statistics plus the National Claims and Policies Database. Its API posture is honestly none as of July 2026 — APRA operates no developer portal, publishes no OpenAPI or Swagger definition, and offers no self-serve API. Regulated entities lodge data
   through APRA Connect (connect.apra.gov.au), a browser-only portal gated behind the Australian Government Digital ID System (myID plus Relationship Authorisation Manager); APRA's own technical specification page lists the API Technical Specification as "to be provided when this functionality is available," so machine-to-machine submission remains a roadmap item and not a shipped surface. What APRA does publish machine-readably is a standards corpus rather than an API — per-industry APRA Connect taxonomy artefacts (XSD schemas, reporting taxonomy and validation rule workbooks) for General Insurance, Private Health Insurance and Life Insurance — while statistics ship as XLSX and Power BI, and the public insurer registers are HTML tables with no bulk export. No ACORD, AL3 or NGDS reference appears anywhere on apra.gov.au; APRA's reporting data model is its own XBRL/XSD taxonomy, not the insurance industry's ACORD standards.
@@ -237,13 +261,24 @@ network: true
 overview: 'APRA is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, Australia, Regulator, Prudential Regulation, and General Insurance.
 
 
-  APRA''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, support, engineering blog, and 36 more developer resources.'
-random_paper: 12
+  APRA''s developer surface includes authentication, changelog, sandbox, documentation, getting-started guide, support, engineering blog, and 40 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 30.9
+  composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.25
+      facet: regulatory
+      mean: 16.6
+      score: 31.6
+      weight: 0.15
+    base: 30.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.38
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -251,12 +286,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 53.6
     discoverability: 55.4
-    operational_transparency: 34.2
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -264,7 +299,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 30.9
+  previous_composite: 32.4
   provenance:
     conformance: first-party
   regulatory:
@@ -273,8 +308,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 31.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -283,15 +318,15 @@ score:
 screenshot: https://apis.io/screenshots/apra/apra-2026-07-25T200856.png
 security:
 - kind: authentication
-  name: Apra Authentication
+  name: APRA Authentication
   slug: apra-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Apra Domain Security
+  name: APRA Domain Security
   slug: apra-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Apra Vulnerability Disclosure
+  name: APRA Vulnerability Disclosure
   slug: apra-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 slug: apra

@@ -1,0 +1,288 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  band_gated_from: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 40.7
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 3
+  human_in_the_loop: 0
+  name: Thommidhi Agentic Access
+  operation_count: 7
+  slug: thommidhi-com-agentic-access
+  summary_line: 7 operations · 3 acting
+api_count: 1
+apis:
+- baseURL: https://thommidhi.com/api/v1
+  baseurl_source: declared
+  description: The Briefs API from Thommidhi — 1 operation(s) for briefs.
+  name: Thommidhi Briefs API
+  slug: thommidhi-com-briefs-api
+- baseURL: https://thommidhi.com/api/v1
+  baseurl_source: declared
+  description: The Deals API from Thommidhi — 1 operation(s) for deals.
+  name: Thommidhi Deals API
+  slug: thommidhi-com-deals-api
+- baseURL: https://thommidhi.com/api/v1
+  baseurl_source: declared
+  description: The Offers API from Thommidhi — 1 operation(s) for offers.
+  name: Thommidhi Offers API
+  slug: thommidhi-com-offers-api
+- baseURL: https://thommidhi.com/api/v1
+  baseurl_source: declared
+  description: The Plans API from Thommidhi — 1 operation(s) for plans.
+  name: Thommidhi Plans API
+  slug: thommidhi-com-plans-api
+- baseURL: https://thommidhi.com/api/v1
+  baseurl_source: declared
+  description: The Profile API from Thommidhi — 1 operation(s) for profile.
+  name: Thommidhi Profile API
+  slug: thommidhi-com-profile-api
+- baseURL: https://thommidhi.com/api/v1
+  baseurl_source: declared
+  description: The Terms API from Thommidhi — 1 operation(s) for terms.
+  name: Thommidhi Terms API
+  slug: thommidhi-com-terms-api
+artifact_total: 12
+common:
+- group: agent
+  href: https://artifacts.apis.io/thommidhi-com/agentic-access/thommidhi-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/thommidhi-com-agentic-access.yml
+- group: design
+  href: https://artifacts.apis.io/thommidhi-com/rules/thommidhi-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/thommidhi-com-rules.yml
+- group: auth
+  href: https://artifacts.apis.io/thommidhi-com/security/thommidhi-com-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/thommidhi-com-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/thommidhi-com/errors/thommidhi-com-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/thommidhi-com-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/thommidhi-com/conformance/thommidhi-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/thommidhi-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/thommidhi-com/llms/thommidhi-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/thommidhi-com-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/thommidhi-com/well-known/thommidhi-com-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/thommidhi-com-security.txt
+- group: agent
+  href: https://artifacts.apis.io/thommidhi-com/well-known/thommidhi-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/thommidhi-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/thommidhi-com/hosts/thommidhi-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/thommidhi-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/thommidhi-com/vendors/thommidhi-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/thommidhi-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://thommidhi.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://thommidhi.com/privacy
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://thommidhi.com/developers
+- group: auth
+  href: https://artifacts.apis.io/thommidhi-com/scopes/thommidhi-com-scopes.yml
+  title: ''
+  type: OAuthScopes
+  url: scopes/thommidhi-com-scopes.yml
+- group: auth
+  href: https://artifacts.apis.io/thommidhi-com/authentication/thommidhi-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/thommidhi-com-authentication.yml
+- group: auth
+  href: https://artifacts.apis.io/thommidhi-com/security/thommidhi-com-vulnerability-disclosure.yml
+  title: ''
+  type: VulnerabilityDisclosure
+  url: security/thommidhi-com-vulnerability-disclosure.yml
+- group: auth
+  href: https://artifacts.apis.io/thommidhi-com/security/thommidhi-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/thommidhi-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://thommidhi.com/
+created: '2026-11-26'
+description: Thommidhi provides creator marketing services for Indian brands, enabling them to discover and engage influencers across every Indian language. The platform indexes creators by video language, content type, and on‑camera presence, sourcing every fact from publicly available pages and verifying it. Brands can create free pages, search creators, and request personalized outreach, while creators can manage listings and receive brand offers. All data is sourced transparently, with each fact linked to its origin, and the service is free for brands with paid briefs for campaigns.
+image: https://thommidhi.com/og.png?v=3
+layout: provider
+modified: '2026-11-26'
+name: Thommidhi
+nav: Providers
+network: true
+overview: 'Thommidhi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Briefs API, Deals API, Offers API, and 3 more. Tagged areas include Creator Marketing, Influencer Discovery, Indian Languages, Brand Engagement, and Free for Brands.
+
+
+  The Thommidhi catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Thommidhi''s developer surface includes API reference, authentication, and 16 more developer resources.'
+random_paper: 1
+rules:
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Thommidhi API Rules
+  rule_count: 54
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 1
+  slug: thommidhi-com-rules
+scopes:
+- name: Thommidhi Scopes
+  scope_count: 6
+  slug: thommidhi-com-scopes
+  summary_line: 6 scopes · authorizationCode
+score:
+  band: thin
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.5
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 41.5
+    catalog_earned_first_party: 0.0
+    catalog_gap: 73.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 17.0
+    contract_governance: 18.2
+    contract_quality: 58.0
+    developer_ergonomics: 19.0
+    discoverability: 73.2
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 6
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: authentication
+  name: Thommidhi Authentication
+  slug: thommidhi-com-authentication
+  summary_line: http/oauth2 · 2 schemes
+- kind: domain-security
+  name: Thommidhi Domain Security
+  slug: thommidhi-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: vulnerability-disclosure
+  name: Thommidhi Vulnerability Disclosure
+  slug: thommidhi-com-vulnerability-disclosure
+  summary_line: security.txt · contact published
+slug: thommidhi-com
+tags:
+- Creator Marketing
+- Influencer Discovery
+- Indian Languages
+- Brand Engagement
+- Free for Brands
+website: https://thommidhi.com/
+---

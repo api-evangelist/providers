@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 42.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 390
-  human_in_the_loop: 18
+- acting_count: 189
+  human_in_the_loop: 6
   name: Grepr Agentic Access
-  operation_count: 660
+  operation_count: 330
   slug: grepr-agentic-access
-  summary_line: 660 operations · 390 acting · 18 human-in-the-loop
+  summary_line: 330 operations · 189 acting · 6 human-in-the-loop
 api_count: 1
 apis:
 - description: Configure organization access settings
@@ -223,7 +227,7 @@ apis:
 - description: The Webhook Integration API from Grepr — 2 operation(s) for webhook integration.
   name: Grepr Webhook Integration API
   slug: grepr-webhook-integration-api
-artifact_total: 73
+artifact_total: 134
 common:
 - group: agent
   href: https://artifacts.apis.io/grepr/agentic-access/grepr-agentic-access.yml
@@ -346,6 +350,31 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.grepr.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/grepr/terms/grepr-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/grepr-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/grepr/privacy/grepr-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/grepr-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/grepr/eligibility/grepr-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/grepr-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/grepr/ai-preferences/grepr-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/grepr-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/grepr/data-license/grepr-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/grepr-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -359,26 +388,214 @@ coverage:
   state: gated
 created: '2026-10-29'
 description: Grepr provides an autonomous telemetry pipeline that automatically reduces up to 90% of telemetry noise, helping observability teams lower costs and eliminate SRE toil. The platform integrates with major observability stacks like Datadog, New Relic, and Splunk, offering AI‑driven insights and a no‑retool, no‑migration deployment. Grepr’s solutions include telemetry volume reduction, cost optimization, and AI‑assisted SRE detection, targeting enterprises seeking to streamline monitoring and improve operational efficiency.
+finops:
+- has_sources: true
+  method: derived
+  name: Grepr Finops
+  primary_unit: ''
+  service_category: ''
+  slug: grepr-finops
+  template: true
 image: https://cdn.prod.website-files.com/6a30fff13ff466f2a7aff984/6a4cfe08ed23f5e5221a3190_Home-OG.jpg
 json_schemas:
+- name: AccessConfig
+  property_count: 1
+  slug: grepr-access-config
+- name: ActivityLogsSearch
+  property_count: 9
+  slug: grepr-activity-logs-search
+- name: AgentConfigCreate
+  property_count: 19
+  slug: grepr-agent-config-create
+- name: AgentConfig
+  property_count: 8
+  slug: grepr-agent-config
+- name: AgentConfigUpdate
+  property_count: 20
+  slug: grepr-agent-config-update
+- name: AgentMaxTokensStatus
+  property_count: 11
+  slug: grepr-agent-max-tokens-status
+- name: AgentRosterEntry
+  property_count: 4
+  slug: grepr-agent-roster-entry
+- name: AgentSessionAnalyticsDownload
+  property_count: 3
+  slug: grepr-agent-session-analytics-download
+- name: AgentSessionAnalyticsJob
+  property_count: 23
+  slug: grepr-agent-session-analytics-job
+- name: AgentSessionAnalyticsPage
+  property_count: 4
+  slug: grepr-agent-session-analytics-page
+- name: AgentSuggestionApplyResult
+  property_count: 3
+  slug: grepr-agent-suggestion-apply-result
+- name: AgentSuggestion
+  property_count: 17
+  slug: grepr-agent-suggestion
+- name: AgentSuggestionsList
+  property_count: 4
+  slug: grepr-agent-suggestions-list
+- name: AppKeyScopeCheck
+  property_count: 3
+  slug: grepr-app-key-scope-check
+- name: BillingPeriodsResponse
+  property_count: 2
+  slug: grepr-billing-periods-response
+- name: BillingSummaryResponse
+  property_count: 3
+  slug: grepr-billing-summary-response
+- name: BucketAccessResult
+  property_count: 3
+  slug: grepr-bucket-access-result
+- name: ChatList
+  property_count: 2
+  slug: grepr-chat-list
+- name: ChatPreferences
+  property_count: 1
+  slug: grepr-chat-preferences
+- name: ChatStatusResponse
+  property_count: 6
+  slug: grepr-chat-status-response
+- name: CheckAppKeyScopesRequest
+  property_count: 3
+  slug: grepr-check-app-key-scopes-request
+- name: CloudFormationSetupInfo
+  property_count: 6
+  slug: grepr-cloud-formation-setup-info
+- name: ConsoleSetupInfo
+  property_count: 5
+  slug: grepr-console-setup-info
+- name: CreateAgentSessionAnalyticsJob
+  property_count: 7
+  slug: grepr-create-agent-session-analytics-job
+- name: CreateChatRequest
+  property_count: 4
+  slug: grepr-create-chat-request
 - name: CreateIssueRequest
   property_count: 14
   slug: grepr-create-issue-request
+- name: DailyTable
+  property_count: 3
+  slug: grepr-daily-table
+- name: DatasetEstimationConfig
+  property_count: 8
+  slug: grepr-dataset-estimation-config
+- name: DatasetRead
+  property_count: 6
+  slug: grepr-dataset-read
+- name: DatasetUpdate
+  property_count: 3
+  slug: grepr-dataset-update
+- name: ExternalTriggerPayload
+  property_count: 4
+  slug: grepr-external-trigger-payload
+- name: HumanMemoryEdit
+  property_count: 9
+  slug: grepr-human-memory-edit
+- name: IntegrationExceptionsList
+  property_count: 4
+  slug: grepr-integration-exceptions-list
 - name: Issue
   property_count: 31
   slug: grepr-issue
+- name: ItemsCollectionLogEvent
+  property_count: 1
+  slug: grepr-items-collection-log-event
+- name: ItemsCollectionReadAnthropic
+  property_count: 1
+  slug: grepr-items-collection-read-anthropic
+- name: ItemsCollectionReadDatadogMcp
+  property_count: 1
+  slug: grepr-items-collection-read-datadog-mcp
+- name: ItemsCollectionReadS3DataWarehouse
+  property_count: 1
+  slug: grepr-items-collection-read-s3-data-warehouse
+- name: MemoryDetail
+  property_count: 5
+  slug: grepr-memory-detail
+- name: MemorySearchRequest
+  property_count: 9
+  slug: grepr-memory-search-request
+- name: MemorySearchResponse
+  property_count: 7
+  slug: grepr-memory-search-response
+- name: PermissionReplyRequest
+  property_count: 1
+  slug: grepr-permission-reply-request
+- name: PresignedUploadUrlResponse
+  property_count: 4
+  slug: grepr-presigned-upload-url-response
+- name: PreviewAppKeyScopesRequest
+  property_count: 3
+  slug: grepr-preview-app-key-scopes-request
+- name: PromotionPolicy
+  property_count: 5
+  slug: grepr-promotion-policy
+- name: ReadAnthropic
+  property_count: 10
+  slug: grepr-read-anthropic
+- name: ReadDatadogMcp
+  property_count: 10
+  slug: grepr-read-datadog-mcp
+- name: ReadDatadog
+  property_count: 10
+  slug: grepr-read-datadog
+- name: ReadGemini
+  property_count: 10
+  slug: grepr-read-gemini
 - name: ReadJob
   property_count: 18
   slug: grepr-read-job
+- name: ReadS3DataWarehouse
+  property_count: 10
+  slug: grepr-read-s3-data-warehouse
+- name: RecordMemoryRequest
+  property_count: 10
+  slug: grepr-record-memory-request
+- name: RecordMemoryResponse
+  property_count: 5
+  slug: grepr-record-memory-response
 - name: SearchIssuesRequest
   property_count: 13
   slug: grepr-search-issues-request
+- name: SecretApi
+  property_count: 1
+  slug: grepr-secret-api
+- name: TableColumnMetrics
+  property_count: 2
+  slug: grepr-table-column-metrics
+- name: TableConfigRead
+  property_count: 7
+  slug: grepr-table-config-read
 - name: Template
   property_count: 15
   slug: grepr-template
+- name: ToolDescriptor
+  property_count: 3
+  slug: grepr-tool-descriptor
+- name: TranscriptTurnsList
+  property_count: 2
+  slug: grepr-transcript-turns-list
 - name: UpdateIssueRequest
   property_count: 15
   slug: grepr-update-issue-request
+- name: WriteAnthropic
+  property_count: 5
+  slug: grepr-write-anthropic
+- name: WriteDatadogMcp
+  property_count: 5
+  slug: grepr-write-datadog-mcp
+- name: WriteDatadog
+  property_count: 5
+  slug: grepr-write-datadog
+- name: WriteGemini
+  property_count: 5
+  slug: grepr-write-gemini
+- name: WriteS3DataWarehouse
+  property_count: 5
+  slug: grepr-write-s3-data-warehouse
 jsonld:
 - class_count: 120
   name: Grepr Context
@@ -389,18 +606,18 @@ modified: '2026-10-29'
 name: Grepr
 nav: Providers
 network: true
-overview: 'Grepr publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Configuration API, Activity Logs API, Agent Memory API, and 54 more. Tagged areas include Company, Observability, Telemetry, Artificial Intelligence, and Automation.
+overview: 'Grepr publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Access Configuration API, Activity Logs API, Agent Memory API, and 54 more. Tagged areas include Company, Observability, Telemetry, Artificial Intelligence, and Automation.
 
 
   The Grepr catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Grepr''s developer surface includes changelog, authentication, support, documentation, pricing, engineering blog, and 20 more developer resources.'
+  Grepr''s developer surface includes changelog, authentication, support, documentation, pricing, engineering blog, and 25 more developer resources.'
 plans:
 - name: Grepr Plans Pricing
   plan_count: 2
   slug: grepr-plans-pricing
-random_paper: 16
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -415,24 +632,41 @@ rules:
     warn: 4
   slug: grepr-rules
 score:
-  band: developing
-  composite: 44.5
+  band: strong
+  composite: 54.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 50.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.81
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 36
     catalog_earned: 65.8
     catalog_earned_first_party: 8.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 40.8
+    access_clarity: 63.8
     contract_governance: 35.6
-    contract_quality: 61.1
-    developer_ergonomics: 22.0
-    discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 52.0
+    contract_quality: 66.6
+    developer_ergonomics: 30.4
+    discoverability: 75.0
+    operational_transparency: 23.8
+  previous_composite: 54.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -452,10 +686,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 27.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 33.3

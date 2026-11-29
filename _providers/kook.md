@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 1
-  name: Kook Agentic Access
+  name: KOOK Agentic Access
   operation_count: 51
   slug: kook-agentic-access
   summary_line: 51 operations · 34 acting · 1 human-in-the-loop
@@ -50,21 +54,68 @@ apis:
   baseurl_source: declared
   description: 使用Websocket或Webhook将Bot连接至服务器
   name: KOOK 将Bot连接到 KOOK 服务器 API
+  phrasing_intents:
+  - id: getConnectWebsocket
+    intent: Connect to KOOK over WebSocket
+    question: How do I connect my bot to KOOK servers with a WebSocket?
+  - id: getConnectWebhook
+    intent: Connect to KOOK over Webhook
+    question: How do I connect my bot to KOOK servers with a Webhook?
+  phrasing_ops: 2
   slug: kook-bot-kook-api
 - baseURL: https://www.kookapp.cn/api/v3
   baseurl_source: declared
   description: '{''$ref'': ''./descriptions/_index.yaml#/event''}'
   name: KOOK 事件通知介绍 API
+  phrasing_intents:
+  - id: postEvent
+    intent: Send an event notification
+    question: How do I send an event notification to KOOK?
+  - id: getIntimacy
+    intent: Get a user's intimacy score
+    question: What intimacy score does a user have?
+  - id: updateIntimacy
+    intent: Update a user's intimacy score
+    question: How do I increase a user's intimacy score?
+  - id: getJoinedGuilds
+    intent: List servers a user has joined
+    question: Which servers has the current user joined?
+  - id: getJoinedGuildsOld
+    intent: List servers a user has joined (legacy)
+    question: Is there an older endpoint for joined servers?
+  - id: changeUserNickname
+    intent: Change a user's nickname in a server
+    question: How do I change a user's nickname in a server?
+  - id: leaveGuild
+    intent: Leave a server
+    question: How do I leave a server?
+  - id: kickUserById
+    intent: Kick a user from a server
+    question: How do I kick a user out of a server?
+  phrasing_ops: 46
   slug: kook-default-api
 - baseURL: https://www.kookapp.cn/api/v3
   baseurl_source: declared
   description: Gateway接口
   name: KOOK Gateway接口 API
+  phrasing_intents:
+  - id: getIndex
+    intent: Get the gateway connection address
+    question: Where do I connect my client to the KOOK gateway?
+  phrasing_ops: 1
   slug: kook-gateway-api
 - baseURL: https://www.kookapp.cn/api/v3
   baseurl_source: declared
   description: '{''$ref'': ''./descriptions/_index.yaml#/kmarkdown-card''}'
   name: KOOK K Markdown与卡片消息 API
+  phrasing_intents:
+  - id: postKmarkdown
+    intent: Send a KMarkdown message in an event
+    question: How do I send a formatted KMarkdown message in a KOOK event?
+  - id: postCardMessage
+    intent: Send a card message in an event
+    question: How do I send a card message in a KOOK event?
+  phrasing_ops: 2
   slug: kook-kmarkdown-api
 artifact_total: 8
 asyncapis:
@@ -72,6 +123,11 @@ asyncapis:
   name: Kook Webhooks
   slug: kook-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/kook/capabilities/kook-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/kook-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/kook/agentic-access/kook-agentic-access.yml
   title: ''
@@ -143,6 +199,26 @@ common:
   title: ''
   type: Careers
   url: https://www.kookapp.cn/join.html
+- group: commercial
+  href: https://artifacts.apis.io/kook/terms/kook-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kook-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kook/privacy/kook-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kook-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kook/eligibility/kook-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kook-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kook/data-license/kook-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kook-data-license.yml
 created: '2026-10-26'
 description: KOOK is a voice communication platform designed for gamers and communities, offering high-quality audio, low latency, and features such as server creation, screen sharing, and noise reduction. It supports PC, Android, iOS, and web clients, enabling users to create themed servers for gaming, music, reading, language exchange, and more, fostering seamless real-time interaction across devices.
 image: https://img.kookapp.cn/assets/logo_1024.png
@@ -151,14 +227,14 @@ modified: '2026-10-26'
 name: KOOK
 nav: Providers
 network: true
-overview: 'KOOK publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including 将Bot连接到 KOOK 服务器 API, 事件通知介绍 API, Gateway接口 API, and 1 more. Tagged areas include Company, Voice Communication, Gaming, Community, and Real-Time.
+overview: 'KOOK publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including 将Bot连接到 KOOK 服务器 API, 事件通知介绍 API, Gateway接口 API, and 1 more. Tagged areas include Company, Voice Communication, Gaming, Community, and Real-Time.
 
 
   The KOOK catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  KOOK''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 4
+  KOOK''s developer surface includes documentation and 20 more developer resources.'
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -174,29 +250,46 @@ rules:
   slug: kook-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 34.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.97
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 47.0
-    developer_ergonomics: 11.9
+    contract_quality: 48.1
+    developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 33.4
+  previous_composite: 34.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -211,17 +304,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/kook/kook-2026-11-03T134522.png
 security:
 - kind: domain-security
-  name: Kook Domain Security
+  name: KOOK Domain Security
   slug: kook-domain-security
   summary_line: TLSv1.2
 slug: kook

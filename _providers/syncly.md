@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 48.8
-  scored_at: '2026-11-06'
+  score: 48.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -199,6 +203,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/syncly-social-mcp-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/syncly/terms/syncly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/syncly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/syncly/privacy/syncly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/syncly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/syncly/compliance/syncly-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/syncly-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/syncly/eligibility/syncly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/syncly-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/syncly/data-license/syncly-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/syncly-data-license.yml
 created: '2026-07-17'
 description: Syncly is an AI-native social and customer intelligence platform (backed by Y Combinator, SoftBank, 500 Global, and Rebel) that unifies customer feedback and social conversations into a single source of truth. It aggregates feedback from tickets, chat, email, surveys, reviews, and social, then uses AI to auto-tag, cluster, and sentiment-score every message into the themes that matter. Its social intelligence surface listens across TikTok, Reels, and Shorts with speech-to-text and vision AI for competitive analysis, creator discovery, and campaign measurement, while "Hey Syncly" lets teams query their data in plain language. Syncly exposes its data to AI assistants through a hosted remote MCP connector (Claude, ChatGPT, Cursor, and more) rather than a public REST API.
 finops:
@@ -219,13 +248,13 @@ modified: '2026-09-16'
 name: Syncly
 nav: Providers
 network: true
-overview: 'Syncly publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Health API and .well Known API. Tagged areas include Company, Social Intelligence, Social Listening, Customer Feedback, and Voice of Customer.
+overview: 'Syncly publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Health API and .well Known API. Tagged areas include Company, Social Intelligence, Social Listening, Customer Feedback, and Voice of Customer.
 
 
   The Syncly catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Syncly''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, authentication, and 23 more developer resources.'
+  Syncly''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, authentication, and 28 more developer resources.'
 plans:
 - name: Syncly Plans Pricing
   plan_count: 3
@@ -233,7 +262,7 @@ plans:
 - name: Syncly Price Estimates
   plan_count: 0
   slug: syncly-price-estimates
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Syncly Rate Limits
@@ -258,23 +287,34 @@ scopes:
   summary_line: 2 scopes · authorizationCode
 score:
   band: developing
-  composite: 50.9
+  composite: 52.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.0
+      facet: regulatory
+      mean: 15.1
+      score: 41.8
+      weight: 0.15
+    base: 48.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.56
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 78.9
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 37.4
+    contract_quality: 43.0
     developer_ergonomics: 47.0
     discoverability: 71.7
-    operational_transparency: 10.5
-  previous_composite: 50.0
+    operational_transparency: 9.5
+  previous_composite: 52.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -295,8 +335,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

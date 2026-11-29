@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,29 +42,34 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.4
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://bettip.co.za/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Gosloto API from BetTip Draws API — 4 operation(s) for gosloto.
   name: BetTip Draws API Gosloto API
   slug: bettip-draws-api-gosloto-api
 - baseURL: https://bettip.co.za/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The Lotto API from BetTip Draws API — 5 operation(s) for lotto.
   name: BetTip Draws API Lotto API
   slug: bettip-draws-api-lotto-api
 - baseURL: https://bettip.co.za/api/v1/
   baseurl_source: declared
+  conformant_ops: 3
   description: The Uk49s API from BetTip Draws API — 7 operation(s) for uk49s.
   name: BetTip Draws API Uk49s API
   slug: bettip-draws-api-uk49s-api
 - baseURL: https://bettip.co.za/api/v1/
   baseurl_source: declared
+  conformant_ops: 1
   description: The World API from BetTip Draws API — 3 operation(s) for world.
   name: BetTip Draws API World API
   slug: bettip-draws-api-world-api
@@ -132,7 +140,7 @@ modified: '2026-09-09'
 name: BetTip Draws API
 nav: Providers
 network: true
-overview: 'BetTip Draws API publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gosloto API, Lotto API, Uk49s API, and 1 more. Tagged areas include Lottery results, UK49s, Gosloto, SA National Lottery, and JSON.
+overview: 'BetTip Draws API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Gosloto API, Lotto API, Uk49s API, and 1 more. Tagged areas include Lottery results, UK49s, Gosloto, SA National Lottery, and JSON.
 
 
   The BetTip Draws API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -140,13 +148,13 @@ overview: 'BetTip Draws API publishes 4 API contracts indexed on the [APIs.io](h
 
   BetTip Draws API''s developer surface includes pricing and 11 more developer resources.'
 plans:
-- name: Bettip Draws Api Plans Pricing
+- name: BetTip Draws API Plans Pricing
   plan_count: 1
   slug: bettip-draws-api-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Bettip Draws Api Rate Limits
+  name: BetTip Draws API Rate Limits
   slug: bettip-draws-api-rate-limits
 rules:
 - authorship: generated
@@ -163,7 +171,18 @@ rules:
   slug: bettip-draws-api-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 30.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.11
+      facet: regulatory
+      mean: 13.3
+      score: 5.9
+      weight: 0.15
+    base: 31.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.36
   coverage:
     artifact_dirs: 22
     catalog_earned: 49.5
@@ -171,15 +190,15 @@ score:
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 25.5
     contract_governance: 13.6
-    contract_quality: 44.4
+    contract_quality: 48.6
     developer_ergonomics: 23.2
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 30.0
+    operational_transparency: 4.8
+  previous_composite: 30.4
   provenance:
     contracts:
       callable: 100.0
@@ -193,9 +212,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -204,11 +223,11 @@ score:
 screenshot: https://apis.io/screenshots/bettip-draws-api/bettip-draws-api-2026-10-11T102029.png
 security:
 - kind: authentication
-  name: Bettip Draws Api Authentication
+  name: BetTip Draws API Authentication
   slug: bettip-draws-api-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Bettip Draws Api Domain Security
+  name: BetTip Draws API Domain Security
   slug: bettip-draws-api-domain-security
   summary_line: TLSv1.3
 skill_count: 2

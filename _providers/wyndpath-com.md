@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 20.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Wyndpath Com Agentic Access
+  name: wyndpath-com Agentic Access
   operation_count: 12
   slug: wyndpath-com-agentic-access
   summary_line: 12 operations · 2 acting
@@ -205,6 +209,21 @@ common:
   title: ''
   type: Blog
   url: https://www.wyndpath.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/wyndpath-com/terms/wyndpath-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/wyndpath-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/wyndpath-com/privacy/wyndpath-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/wyndpath-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/wyndpath-com/eligibility/wyndpath-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/wyndpath-com-eligibility.yml
 created: '2026-10-31'
 description: Wyndpath is a technology company that provides advanced routing and navigation solutions for logistics and transportation industries. Their platform integrates real-time traffic data, predictive analytics, and customizable routing algorithms to optimize fleet operations, reduce fuel consumption, and improve delivery times. Wyndpath offers APIs for route planning, vehicle tracking, and analytics, enabling developers to embed sophisticated navigation capabilities into their applications. The company focuses on enterprise customers and supports integration with major fleet management systems.
 image: https://www.wyndpath.com/img/og-default.jpg
@@ -218,18 +237,18 @@ modified: '2026-10-31'
 name: wyndpath-com
 nav: Providers
 network: true
-overview: 'wyndpath-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Charge API, Estimate API, and 8 more. Tagged areas include Company, Web Scraping, Data, Automation, and Web.
+overview: 'wyndpath-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Account API, Charge API, Estimate API, and 8 more. Tagged areas include Company, Web Scraping, Data, Automation, and Web.
 
 
   The wyndpath-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  wyndpath-com''s developer surface includes sandbox, getting-started guide, documentation, pricing, engineering blog, and 17 more developer resources.'
+  wyndpath-com''s developer surface includes sandbox, getting-started guide, documentation, pricing, engineering blog, and 20 more developer resources.'
 plans:
-- name: Wyndpath Com Plans Pricing
+- name: wyndpath-com Plans Pricing
   plan_count: 5
   slug: wyndpath-com-plans-pricing
-random_paper: 19
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -244,24 +263,47 @@ rules:
     warn: 1
   slug: wyndpath-com-rules
 score:
-  band: thin
-  composite: 33.3
+  band: developing
+  composite: 41.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.37
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 59.8
     catalog_earned_first_party: 12.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 41.1
-    developer_ergonomics: 22.0
-    discoverability: 66.1
+    contract_quality: 46.7
+    developer_ergonomics: 42.3
+    discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 41.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -277,17 +319,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Wyndpath Com Domain Security
+  name: wyndpath-com Domain Security
   slug: wyndpath-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

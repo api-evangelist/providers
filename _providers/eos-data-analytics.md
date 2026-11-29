@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -100,6 +104,26 @@ common:
   title: ''
   type: Support
   url: https://eos.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/eos-data-analytics/terms/eos-data-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/eos-data-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/eos-data-analytics/privacy/eos-data-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/eos-data-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/eos-data-analytics/eligibility/eos-data-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/eos-data-analytics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/eos-data-analytics/data-license/eos-data-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/eos-data-analytics-data-license.yml
 coverage:
   checked: 2026-09-23
   detail: Documentation at https://doc.eos.com/ is rendered via Docusaurus and provides no machine‑readable OpenAPI spec.
@@ -119,27 +143,38 @@ network: true
 overview: 'EOS Data Analytics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Satellite, Analytics, Agriculture, and Environmental.
 
 
-  EOS Data Analytics'' developer surface includes engineering blog, documentation, API reference, support, and 10 more developer resources.'
-random_paper: 19
+  EOS Data Analytics'' developer surface includes engineering blog, documentation, API reference, support, and 14 more developer resources.'
+random_paper: 1
 score:
   band: emerging
-  composite: 11.3
+  composite: 19.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 19.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.58
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 11.9
-    discoverability: 56.3
-    operational_transparency: 5.3
-  previous_composite: 18.5
+    developer_ergonomics: 23.8
+    discoverability: 57.1
+    operational_transparency: 9.5
+  previous_composite: 19.6
   provenance:
     mcp: unknown
   regulatory:
@@ -147,10 +182,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -158,7 +193,7 @@ score:
 screenshot: https://apis.io/screenshots/eos-data-analytics/eos-data-analytics-2026-10-11T104231.png
 security:
 - kind: domain-security
-  name: Eos Data Analytics Domain Security
+  name: EOS Data Analytics Domain Security
   slug: eos-data-analytics-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: eos-data-analytics

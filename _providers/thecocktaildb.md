@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Thecocktaildb Agentic Access
+  name: TheCocktailDB Agentic Access
   operation_count: 5
   slug: thecocktaildb-agentic-access
   summary_line: 5 operations
@@ -52,6 +56,7 @@ apis:
   slug: thecocktaildb
 - baseURL: https://www.thecocktaildb.com/api/json/v1/1
   baseurl_source: declared
+  conformant_ops: 0
   description: Filter cocktails by attributes
   name: TheCocktailDB Filter API
   slug: thecocktaildb-filter-api
@@ -62,11 +67,13 @@ apis:
   slug: thecocktaildb-list-api
 - baseURL: https://www.thecocktaildb.com/api/json/v1/1
   baseurl_source: declared
+  conformant_ops: 1
   description: Retrieve details by ID
   name: TheCocktailDB Lookup API
   slug: thecocktaildb-lookup-api
 - baseURL: https://www.thecocktaildb.com/api/json/v1/1
   baseurl_source: declared
+  conformant_ops: 0
   description: Search for cocktails and ingredients
   name: TheCocktailDB Search API
   slug: thecocktaildb-search-api
@@ -149,21 +156,21 @@ created: '2026-06-13'
 description: An open, crowd-sourced database of cocktails and drinks from around the world with a free API providing drink recipes, ingredients, glass types, categories, and cocktail images.
 examples:
 - key_count: 1
-  name: Thecocktaildb Cocktails Response Example
+  name: TheCocktailDB Cocktails Response Example
   slug: thecocktaildb-cocktails-response-example
 - key_count: 29
-  name: Thecocktaildb Drink Example
+  name: TheCocktailDB Drink Example
   slug: thecocktaildb-drink-example
 - key_count: 1
-  name: Thecocktaildb Filter Response Example
+  name: TheCocktailDB Filter Response Example
   slug: thecocktaildb-filter-response-example
 - key_count: 1
-  name: Thecocktaildb List Response Example
+  name: TheCocktailDB List Response Example
   slug: thecocktaildb-list-response-example
 finops:
 - has_sources: true
   method: generated
-  name: Thecocktaildb Finops
+  name: TheCocktailDB Finops
   primary_unit: ''
   service_category: Recipes / Open Data
   slug: thecocktaildb-finops
@@ -183,16 +190,16 @@ json_schemas:
   property_count: 1
   slug: thecocktaildb-list-response
 json_structures:
-- name: Thecocktaildb Cocktails Response Structure
+- name: TheCocktailDB Cocktails Response Structure
   property_count: 1
   slug: thecocktaildb-cocktails-response-structure
-- name: Thecocktaildb Drink Structure
+- name: TheCocktailDB Drink Structure
   property_count: 25
   slug: thecocktaildb-drink-structure
-- name: Thecocktaildb Filter Response Structure
+- name: TheCocktailDB Filter Response Structure
   property_count: 1
   slug: thecocktaildb-filter-response-structure
-- name: Thecocktaildb List Response Structure
+- name: TheCocktailDB List Response Structure
   property_count: 1
   slug: thecocktaildb-list-response-structure
 jsonld:
@@ -213,13 +220,13 @@ overview: 'TheCocktailDB is listed with 5 APIs on the [APIs.io](https://apis.io/
 
   TheCocktailDB''s developer surface includes documentation, engineering blog, pricing, and 10 more developer resources.'
 plans:
-- name: Thecocktaildb Plans Pricing
+- name: TheCocktailDB Plans Pricing
   plan_count: 2
   slug: thecocktaildb-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 2
-  name: Thecocktaildb Rate Limits
+  name: TheCocktailDB Rate Limits
   slug: thecocktaildb-rate-limits
 rules:
 - authorship: generated
@@ -247,7 +254,18 @@ rules:
   slug: thecocktaildb-spectral-rules
 score:
   band: emerging
-  composite: 21.1
+  composite: 20.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 21.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.08
   coverage:
     artifact_dirs: 18
     catalog_earned: 51.5
@@ -257,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 18.5
+    contract_quality: 21.7
     developer_ergonomics: 11.9
     discoverability: 62.5
-    operational_transparency: 26.3
-  previous_composite: 21.1
+    operational_transparency: 23.8
+  previous_composite: 20.1
   provenance:
     agentic_access: derived
     contracts:
@@ -276,9 +294,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -287,7 +305,7 @@ score:
 screenshot: https://apis.io/screenshots/thecocktaildb/thecocktaildb-2026-06-20T195244.png
 security:
 - kind: domain-security
-  name: Thecocktaildb Domain Security
+  name: TheCocktailDB Domain Security
   slug: thecocktaildb-domain-security
   summary_line: TLSv1.3
 slug: thecocktaildb

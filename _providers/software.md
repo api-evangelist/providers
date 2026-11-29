@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.2
-  scored_at: '2026-11-06'
+  score: 10.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Read-only enterprise engineering-metrics API exposed as a hosted Model Context Protocol (MCP) server over Streamable HTTP. AI assistants and agents query contributor metrics, identity groups, and tren
@@ -164,6 +168,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/software-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/software/terms/software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/software/privacy/software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/software-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/software/compliance/software-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/software-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/software/eligibility/software-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/software-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/software/data-license/software-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/software-data-license.yml
 created: '2026-07-17'
 description: Software (software.com) is the developer-productivity company behind the Code Time and Music Time editor plugins, now rebranded and operating as Antenna (antenna.dev). Antenna is an AI-native development intelligence platform — a control plane for AI-driven software development that measures AI-tool adoption, engineering productivity shifts, and financial ROI across an engineering organization. It integrates with AI coding assistants (Claude Code, GitHub Copilot, Cursor, Codex, Gemini Code Assist, Windsurf, Amazon Q Developer, Kiro, Augment Code), Git providers (GitHub, GitLab, Bitbucket, Azure DevOps), Jira, Slack and Microsoft Teams, and exposes a hosted Model Context Protocol (MCP) server so AI agents can query engineering metrics in natural language. Backed by 8vc; reports serving 900K+ developers across 10K+ companies.
 finops:
@@ -187,7 +216,7 @@ network: true
 overview: 'Software is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Productivity, Engineering Intelligence, Artificial Intelligence, and Software Development.
 
 
-  Software''s developer surface includes documentation, API reference, getting-started guide, changelog, signup flow, support, pricing, and 20 more developer resources.'
+  Software''s developer surface includes documentation, API reference, getting-started guide, changelog, signup flow, support, pricing, and 25 more developer resources.'
 plans:
 - name: Software Plans Pricing
   plan_count: 7
@@ -195,12 +224,23 @@ plans:
 - name: Software Price Estimates
   plan_count: 0
   slug: software-price-estimates
-random_paper: 11
+random_paper: 17
 score:
   band: developing
   composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.64
+      facet: regulatory
+      mean: 15.1
+      score: 32.7
+      weight: 0.15
+    base: 45.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.13
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 24
     catalog_earned: 52.0
     catalog_earned_first_party: 12.0
     catalog_gap: 63.0
@@ -208,12 +248,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 40.5
   previous_composite: 48.1
   provenance:
     conformance: first-party
@@ -224,8 +264,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

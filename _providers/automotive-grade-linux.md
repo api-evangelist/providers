@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 15.7
-  scored_at: '2026-11-06'
+  score: 17.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The AGL Application Framework provides APIs for managing applications on the AGL platform including installation, lifecycle management, permission enforcement, and inter-application communication. App
@@ -296,7 +300,7 @@ modified: '2026-09-14'
 name: Automotive Grade Linux
 nav: Providers
 network: true
-overview: 'Automotive Grade Linux publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Automotive, Connected Vehicles, Embedded Linux, In-Vehicle Infotainment, and IoT.
+overview: 'Automotive Grade Linux publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs. Tagged areas include Automotive, Connected Vehicles, Embedded Linux, In-Vehicle Infotainment, and IoT.
 
 
   Automotive Grade Linux''s developer surface includes changelog, API reference, getting-started guide, support, documentation, YouTube channel, authentication, and 35 more developer resources.'
@@ -304,16 +308,38 @@ plans:
 - name: Automotive Grade Linux Plans Pricing
   plan_count: 0
   slug: automotive-grade-linux-plans-pricing
-random_paper: 10
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Automotive Grade Linux Rate Limits
   slug: automotive-grade-linux-rate-limits
 score:
   band: thin
-  composite: 31.8
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: base
+      contribution: 2.18
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.95
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -321,16 +347,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 61.9
-    discoverability: 55.0
-    operational_transparency: 28.9
+    discoverability: 65.0
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 31.8
+  previous_composite: 32.0
   provenance:
     conformance: first-party
     mcp: first-party
@@ -341,8 +367,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

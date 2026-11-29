@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.6
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 546
-  human_in_the_loop: 39
-  name: Secureauth Agentic Access
-  operation_count: 979
+- acting_count: 463
+  human_in_the_loop: 35
+  name: SecureAuth (incl. Cloudentity) Agentic Access
+  operation_count: 819
   slug: secureauth-agentic-access
-  summary_line: 979 operations · 546 acting · 39 human-in-the-loop
+  summary_line: 819 operations · 463 acting · 35 human-in-the-loop
 api_count: 23
 apis:
 - baseURL: https://localhost:8443/api/admin/default
@@ -605,6 +609,26 @@ common:
   title: ''
   type: SDK
   url: https://github.com/SecureAuthCorp/ciam-client-go
+- group: commercial
+  href: https://artifacts.apis.io/secureauth/terms/secureauth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/secureauth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/secureauth/privacy/secureauth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/secureauth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/secureauth/eligibility/secureauth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/secureauth-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/secureauth/data-license/secureauth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/secureauth-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -619,7 +643,7 @@ description: SecureAuth is an identity and access management company. It acquire
 finops:
 - has_sources: true
   method: derived
-  name: Secureauth Finops
+  name: SecureAuth (incl. Cloudentity) Finops
   primary_unit: ''
   service_category: ''
   slug: secureauth-finops
@@ -630,18 +654,18 @@ modified: '2026-10-13'
 name: SecureAuth (incl. Cloudentity)
 nav: Providers
 network: true
-overview: 'SecureAuth (incl. Cloudentity) publishes 85 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACRs API, APIs API, Applications API, and 82 more. Tagged areas include Company, Identity, Authentication, Authorization, and OAuth.
+overview: 'SecureAuth (incl. Cloudentity) publishes 23 API contracts, indexed on the [APIs.io](https://apis.io/) network as 85 APIs, including ACRs API, APIs API, Applications API, and 82 more. Tagged areas include Company, Identity, Authentication, Authorization, and OAuth.
 
 
   The SecureAuth (incl. Cloudentity) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  SecureAuth (incl. Cloudentity)''s developer surface includes pricing, authentication, documentation, support, engineering blog, SDKs, and 23 more developer resources.'
+  SecureAuth (incl. Cloudentity)''s developer surface includes pricing, authentication, documentation, support, engineering blog, SDKs, and 27 more developer resources.'
 plans:
-- name: Secureauth Plans Pricing
+- name: SecureAuth (incl. Cloudentity) Plans Pricing
   plan_count: 0
   slug: secureauth-plans-pricing
-random_paper: 1
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -656,29 +680,46 @@ rules:
     warn: 7
   slug: secureauth-rules
 scopes:
-- name: Secureauth Scopes
+- name: SecureAuth (incl. Cloudentity) Scopes
   scope_count: 44
   slug: secureauth-scopes
   summary_line: 44 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 39.5
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.37
+      facet: regulatory
+      mean: 20.4
+      score: 36.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 41.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.74
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 31
     catalog_earned: 39.5
     catalog_earned_first_party: 0.0
     catalog_gap: 75.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 45.8
-    developer_ergonomics: 27.4
-    discoverability: 71.4
-    operational_transparency: 21.1
-  previous_composite: 46.3
+    contract_quality: 51.5
+    developer_ergonomics: 35.7
+    discoverability: 83.9
+    operational_transparency: 28.6
+  previous_composite: 49.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -693,21 +734,21 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 33.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1
 screenshot: https://apis.io/screenshots/secureauth/secureauth-2026-11-03T142938.png
 security:
 - kind: authentication
-  name: Secureauth Authentication
+  name: SecureAuth (incl. Cloudentity) Authentication
   slug: secureauth-authentication
   summary_line: apiKey/oauth2 · 3 schemes
 - kind: domain-security
-  name: Secureauth Domain Security
+  name: SecureAuth (incl. Cloudentity) Domain Security
   slug: secureauth-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: secureauth

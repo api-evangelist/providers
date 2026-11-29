@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 24.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Oura Ring Agentic Access
+  name: Oura Agentic Access
   operation_count: 154
   slug: oura-ring-agentic-access
   summary_line: 154 operations · 8 acting
@@ -51,71 +55,171 @@ apis:
   baseurl_source: declared
   description: The Daily Activity Routes API from Oura — 2 operation(s) for daily activity routes.
   name: Oura Daily Activity Routes API
+  phrasing_intents:
+  - id: Multiple_daily_activity_Documents_v2_usercollection_daily_activity_get
+    intent: List daily activity records
+    question: How do I get my daily activity data for a date range?
+  - id: Single_daily_activity_Document_v2_usercollection_daily_activity__document_id__get
+    intent: Get one daily activity record
+    question: How do I fetch a single day's activity record?
+  phrasing_ops: 2
   slug: oura-ring-daily-activity-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Daily Cardiovascular Age Routes API from Oura — 2 operation(s) for daily cardiovascular age routes.
   name: Oura Daily Cardiovascular Age Routes API
+  phrasing_intents:
+  - id: Multiple_daily_cardiovascular_age_Documents_v2_usercollection_daily_cardiovascular_age_get
+    intent: List daily cardiovascular age readings
+    question: What is my cardiovascular age for each day?
+  - id: Single_daily_cardiovascular_age_Document_v2_usercollection_daily_cardiovascular_age__document_id__get
+    intent: Get one daily cardiovascular age reading
+    question: What was my cardiovascular age on a specific day?
+  phrasing_ops: 2
   slug: oura-ring-daily-cardiovascular-age-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Daily Readiness Routes API from Oura — 2 operation(s) for daily readiness routes.
   name: Oura Daily Readiness Routes API
+  phrasing_intents:
+  - id: Multiple_daily_readiness_Documents_v2_usercollection_daily_readiness_get
+    intent: List daily readiness scores
+    question: What is my daily readiness score for each day?
+  - id: Single_daily_readiness_Document_v2_usercollection_daily_readiness__document_id__get
+    intent: Get one daily readiness score
+    question: What was my readiness score on a specific day?
+  phrasing_ops: 2
   slug: oura-ring-daily-readiness-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Daily Resilience Routes API from Oura — 2 operation(s) for daily resilience routes.
   name: Oura Daily Resilience Routes API
+  phrasing_intents:
+  - id: Multiple_daily_resilience_Documents_v2_usercollection_daily_resilience_get
+    intent: List daily resilience scores
+    question: How has my daily resilience changed over time?
+  - id: Single_daily_resilience_Document_v2_usercollection_daily_resilience__document_id__get
+    intent: Get one daily resilience score
+    question: What was my resilience score on a specific day?
+  phrasing_ops: 2
   slug: oura-ring-daily-resilience-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Daily Sleep Routes API from Oura — 2 operation(s) for daily sleep routes.
   name: Oura Daily Sleep Routes API
+  phrasing_intents:
+  - id: Multiple_daily_sleep_Documents_v2_usercollection_daily_sleep_get
+    intent: List daily sleep records
+    question: How do I get my sleep data for a date range?
+  - id: Single_daily_sleep_Document_v2_usercollection_daily_sleep__document_id__get
+    intent: Get one daily sleep record
+    question: What did my sleep look like on a specific day?
+  phrasing_ops: 2
   slug: oura-ring-daily-sleep-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Daily Spo2 Routes API from Oura — 2 operation(s) for daily spo2 routes.
   name: Oura Daily Spo2 Routes API
+  phrasing_intents:
+  - id: Multiple_daily_spo2_Documents_v2_usercollection_daily_spo2_get
+    intent: List daily SpO2 readings
+    question: What is my average SpO2 each day over a date range?
+  - id: Single_daily_spo2_Document_v2_usercollection_daily_spo2__document_id__get
+    intent: Get one daily SpO2 document
+    question: What were my SpO2 readings for a single day?
+  phrasing_ops: 2
   slug: oura-ring-daily-spo2-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Daily Stress Routes API from Oura — 2 operation(s) for daily stress routes.
   name: Oura Daily Stress Routes API
+  phrasing_intents:
+  - id: Multiple_daily_stress_Documents_v2_usercollection_daily_stress_get
+    intent: List daily stress documents
+    question: How has my daily stress level trended over the last month?
+  - id: Single_daily_stress_Document_v2_usercollection_daily_stress__document_id__get
+    intent: Get one daily stress document
+    question: What does a single day's stress document contain?
+  phrasing_ops: 2
   slug: oura-ring-daily-stress-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Enhanced Tag Routes API from Oura — 2 operation(s) for enhanced tag routes.
   name: Oura Enhanced Tag Routes API
+  phrasing_intents:
+  - id: Multiple_enhanced_tag_Documents_v2_usercollection_enhanced_tag_get
+    intent: List enhanced tag documents
+    question: Can I pull all enhanced tag documents for a date range?
+  - id: Single_enhanced_tag_Document_v2_usercollection_enhanced_tag__document_id__get
+    intent: Get one enhanced tag document
+    question: Can I fetch a single enhanced tag document by id?
+  phrasing_ops: 2
   slug: oura-ring-enhanced-tag-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Heart Rate Routes API from Oura — 1 operation(s) for heart rate routes.
   name: Oura Heart Rate Routes API
+  phrasing_intents:
+  - id: Multiple_heartrate_Documents_v2_usercollection_heartrate_get
+    intent: Get heart rate data
+    question: What was my heart rate over a given time range?
+  phrasing_ops: 1
   slug: oura-ring-heart-rate-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Interbeat Interval Routes API from Oura — 1 operation(s) for interbeat interval routes.
   name: Oura Interbeat Interval Routes API
+  phrasing_intents:
+  - id: Multiple_interbeat_interval_Documents_v2_usercollection_interbeat_interval_get
+    intent: Get interbeat interval data
+    question: What is my interbeat interval data over a date range?
+  phrasing_ops: 1
   slug: oura-ring-interbeat-interval-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Personal Info Routes API from Oura — 1 operation(s) for personal info routes.
   name: Oura Personal Info Routes API
+  phrasing_intents:
+  - id: Single_Personal_Info_Document_v2_usercollection_personal_info_get
+    intent: Get my personal info document
+    question: Where is my personal information stored in the Oura API?
+  phrasing_ops: 1
   slug: oura-ring-personal-info-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Rest Mode Period Routes API from Oura — 2 operation(s) for rest mode period routes.
   name: Oura Rest Mode Period Routes API
+  phrasing_intents:
+  - id: Multiple_rest_mode_period_Documents_v2_usercollection_rest_mode_period_get
+    intent: List rest mode periods
+    question: What rest mode periods did I record?
+  - id: Single_rest_mode_period_Document_v2_usercollection_rest_mode_period__document_id__get
+    intent: Get a rest mode period
+    question: What did one rest mode period record?
+  phrasing_ops: 2
   slug: oura-ring-rest-mode-period-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Ring Battery Level Routes API from Oura — 1 operation(s) for ring battery level routes.
   name: Oura Ring Battery Level Routes API
+  phrasing_intents:
+  - id: Multiple_ring_battery_level_Documents_v2_usercollection_ring_battery_level_get
+    intent: Get ring battery level history
+    question: How do I see my ring's battery level over time?
+  phrasing_ops: 1
   slug: oura-ring-ring-battery-level-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Ring Configuration Routes API from Oura — 2 operation(s) for ring configuration routes.
   name: Oura Ring Configuration Routes API
+  phrasing_intents:
+  - id: Multiple_ring_configuration_Documents_v2_usercollection_ring_configuration_get
+    intent: List ring configuration documents
+    question: What ring settings are stored for my account?
+  - id: Single_ring_configuration_Document_v2_usercollection_ring_configuration__document_id__get
+    intent: Get a ring configuration document
+    question: How do I read one ring configuration document?
+  phrasing_ops: 2
   slug: oura-ring-ring-configuration-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
@@ -126,36 +230,104 @@ apis:
   baseurl_source: declared
   description: The Session Routes API from Oura — 2 operation(s) for session routes.
   name: Oura Session Routes API
+  phrasing_intents:
+  - id: Multiple_session_Documents_v2_usercollection_session_get
+    intent: List sleep and activity sessions
+    question: What sleep and activity sessions did I have last week?
+  - id: Single_session_Document_v2_usercollection_session__document_id__get
+    intent: Get one sleep or activity session
+    question: Can I look up a single sleep session by its ID?
+  phrasing_ops: 2
   slug: oura-ring-session-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Sleep Routes API from Oura — 2 operation(s) for sleep routes.
   name: Oura Sleep Routes API
+  phrasing_intents:
+  - id: Multiple_sleep_Documents_v2_usercollection_sleep_get
+    intent: List sleep data
+    question: How do I get my sleep data for a date range?
+  - id: Single_sleep_Document_v2_usercollection_sleep__document_id__get
+    intent: Get one sleep record
+    question: Can I fetch a single night's sleep record by its ID?
+  phrasing_ops: 2
   slug: oura-ring-sleep-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Sleep Time Routes API from Oura — 2 operation(s) for sleep time routes.
   name: Oura Sleep Time Routes API
+  phrasing_intents:
+  - id: Multiple_sleep_time_Documents_v2_usercollection_sleep_time_get
+    intent: List sleep time records
+    question: How much sleep did I get each night over a date range?
+  - id: Single_sleep_time_Document_v2_usercollection_sleep_time__document_id__get
+    intent: Get one sleep time record
+    question: What sleep time data is stored for one record?
+  phrasing_ops: 2
   slug: oura-ring-sleep-time-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Tag Routes API from Oura — 2 operation(s) for tag routes.
   name: Oura Tag Routes API
+  phrasing_intents:
+  - id: Multiple_tag_Documents_v2_usercollection_tag_get
+    intent: List tag documents
+    question: How do I get all the tag documents I've collected?
+  - id: Single_tag_Document_v2_usercollection_tag__document_id__get
+    intent: Get a tag document
+    question: How do I read one tag document?
+  phrasing_ops: 2
   slug: oura-ring-tag-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The VO2 Max Routes API from Oura — 2 operation(s) for vo2 max routes.
   name: Oura VO2 Max Routes API
+  phrasing_intents:
+  - id: Multiple_vO2_max_Documents_v2_usercollection_vO2_max_get
+    intent: List VO2 max readings
+    question: What is my VO2 max over the last week?
+  - id: Single_vO2_max_Document_v2_usercollection_vO2_max__document_id__get
+    intent: Get one VO2 max reading
+    question: What was my VO2 max on a specific day?
+  phrasing_ops: 2
   slug: oura-ring-vo2-max-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Webhook Subscription Routes API from Oura — 3 operation(s) for webhook subscription routes.
   name: Oura Webhook Subscription Routes API
+  phrasing_intents:
+  - id: list_webhook_subscriptions_v2_webhook_subscription_get
+    intent: List webhook subscriptions
+    question: Which webhook subscriptions are set up for my account?
+  - id: create_webhook_subscription_v2_webhook_subscription_post
+    intent: Subscribe a callback URL to events
+    question: How do I start receiving webhook events for a data type?
+  - id: get_webhook_subscription_v2_webhook_subscription__id__get
+    intent: Get a webhook subscription
+    question: What URL and event type does a given webhook subscription use?
+  - id: update_webhook_subscription_v2_webhook_subscription__id__put
+    intent: Update a webhook subscription
+    question: How do I change the callback URL of an existing webhook subscription?
+  - id: delete_webhook_subscription_v2_webhook_subscription__id__delete
+    intent: Delete a webhook subscription
+    question: How do I stop a webhook subscription from receiving events?
+  - id: renew_webhook_subscription_v2_webhook_subscription_renew__id__put
+    intent: Renew a webhook subscription
+    question: How do I extend the validity of an expiring webhook subscription?
+  phrasing_ops: 6
   slug: oura-ring-webhook-subscription-routes-api
 - baseURL: https://api.ouraring.com/v2
   baseurl_source: declared
   description: The Workout Routes API from Oura — 2 operation(s) for workout routes.
   name: Oura Workout Routes API
+  phrasing_intents:
+  - id: Multiple_workout_Documents_v2_usercollection_workout_get
+    intent: List workout documents
+    question: What workouts have I logged in a date range?
+  - id: Single_workout_Document_v2_usercollection_workout__document_id__get
+    intent: Get one workout document
+    question: How do I read a single workout I logged?
+  phrasing_ops: 2
   slug: oura-ring-workout-routes-api
 artifact_total: 107
 collections:
@@ -439,6 +611,31 @@ common:
   title: ''
   type: FinOps
   url: finops/oura-ring-finops.yml
+- group: commercial
+  href: https://artifacts.apis.io/oura-ring/terms/oura-ring-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oura-ring-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oura-ring/compliance/oura-ring-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/oura-ring-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/oura-ring/eligibility/oura-ring-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oura-ring-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oura-ring/ai-preferences/oura-ring-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oura-ring-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oura-ring/data-license/oura-ring-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oura-ring-data-license.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Oura is a health-technology company that makes the Oura Ring — a titanium smart ring packed with PPG, body-temperature, SpO2, and motion sensors — and the Oura App and Oura Cloud platform that turn raw biometrics into daily Sleep, Activity, Readiness, Stress, and Resilience scores. The Oura Developer Cloud exposes a v2 REST API and webhook subscriptions over OAuth 2.0 and Personal Access Tokens, letting third-party applications read 50+ health metrics, raw heart-rate and interbeat-interval time series, sleep stages, workouts, sessions, user-authored tags, and ring telemetry. A parallel /v2/sandbox/usercollection/* surface provides deterministic sample data for integration testing.
 examples:
@@ -479,7 +676,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Oura Ring Finops
+  name: Oura Finops
   primary_unit: user
   service_category: Health and Wellness
   slug: oura-ring-finops
@@ -505,21 +702,21 @@ modified: '2026-05-25'
 name: Oura
 nav: Providers
 network: true
-overview: 'Oura publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Daily Activity Routes API, Daily Cardiovascular Age Routes API, Daily Readiness Routes API, and 19 more. Tagged areas include Activity, Biometrics, Cardiovascular, Fitness, and Health.
+overview: 'Oura publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 22 APIs, including Daily Activity Routes API, Daily Cardiovascular Age Routes API, Daily Readiness Routes API, and 19 more. Tagged areas include Activity, Biometrics, Cardiovascular, Fitness, and Health.
 
 
   The Oura catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Oura''s developer surface includes developer portal, documentation, getting-started guide, signup flow, authentication, engineering blog, support, and 27 more developer resources.'
+  Oura''s developer surface includes developer portal, documentation, getting-started guide, signup flow, authentication, engineering blog, support, and 32 more developer resources.'
 plans:
-- name: Oura Ring Plans Pricing
+- name: Oura Plans Pricing
   plan_count: 6
   slug: oura-ring-plans-pricing
-random_paper: 4
+random_paper: 6
 rate_limits:
 - limit_count: 1
-  name: Oura Ring Rate Limits
+  name: Oura Rate Limits
   slug: oura-ring-rate-limits
 rules:
 - authorship: generated
@@ -547,23 +744,40 @@ rules:
   slug: oura-ring-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.28
+      facet: regulatory
+      mean: 12.1
+      score: 27.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.94
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 29
     catalog_earned: 57.5
     catalog_earned_first_party: 0.0
     catalog_gap: 57.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 61.7
     contract_governance: 13.6
-    contract_quality: 53.6
+    contract_quality: 55.6
     developer_ergonomics: 51.2
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 49.0
+    operational_transparency: 35.7
+  previous_composite: 50.9
   provenance:
     agentic_access: derived
     contracts:
@@ -577,8 +791,8 @@ score:
     regime: Health
     regime_id: health
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -586,15 +800,15 @@ score:
 screenshot: https://apis.io/screenshots/oura-ring/oura-ring-2026-06-20T191228.png
 security:
 - kind: domain-security
-  name: Oura Ring Domain Security
+  name: Oura Domain Security
   slug: oura-ring-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Oura Ring Vulnerability Disclosure
+  name: Oura Vulnerability Disclosure
   slug: oura-ring-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Oura Ring Trust Center
+  name: Oura Trust Center
   slug: oura-ring-trust-center
   summary_line: SOC 2, HIPAA
 slug: oura-ring
@@ -610,7 +824,7 @@ tags:
 - Resilience
 - Ring
 - Sleep
-- SpO2
+- SP O2
 - Stress
 - Wearables
 - Wellness

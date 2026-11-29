@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Order entry and execution for the OneChronos US equities dark ATS over a modern variant of the FIX 4.2 protocol. Standard and Target orders, and Expressive Bids, are submitted electronically via FIX o
@@ -115,6 +119,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/onechronos-llms.txt
+- group: other
+  href: https://artifacts.apis.io/onechronos/privacy/onechronos-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onechronos-privacy-policy.yml
 created: '2026-07-17'
 description: OneChronos operates AI-powered "Smart Market" alternative trading systems that match institutional orders using Nobel Prize-winning combinatorial auction techniques and mathematical optimization rather than traditional price-time priority matching. Operated by OneChronos Markets LLC, a broker-dealer subsidiary of OCX Group Inc., the venue runs point-in-time periodic auctions roughly ten times per second across US equities (a dark ATS launched in 2022), spot foreign exchange, and UK/EU equities multilateral trading facilities. Subscribers connect and submit orders electronically over a modern variant of the FIX 4.2 protocol, with "expressive bidding" that lets traders encode custom constraints, spreads, pairs, portfolio and hedging strategies into each auction.
 image: https://www.onechronos.com/og-image.png
@@ -126,13 +135,24 @@ network: true
 overview: 'OneChronos is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Capital Markets, Trading, and Stocks.
 
 
-  OneChronos'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 9 more developer resources.'
-random_paper: 6
+  OneChronos'' developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, and 10 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 21.7
+  composite: 21.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.85
+      facet: regulatory
+      mean: 20.6
+      score: 8.3
+      weight: 0.15
+    base: 23.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.22
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -140,13 +160,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 69.6
-    operational_transparency: 2.6
-  previous_composite: 21.7
+    operational_transparency: 4.8
+  previous_composite: 21.2
   provenance:
     conformance: first-party
   regulatory:
@@ -154,9 +174,9 @@ score:
     matched_via: weak_tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -165,7 +185,7 @@ score:
 screenshot: https://apis.io/screenshots/onechronos/onechronos-2026-08-07T190304.png
 security:
 - kind: domain-security
-  name: Onechronos Domain Security
+  name: OneChronos Domain Security
   slug: onechronos-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: onechronos

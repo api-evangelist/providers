@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 40.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rice Agentic Access
+  name: Rice University Agentic Access
   operation_count: 5
   slug: rice-agentic-access
   summary_line: 5 operations
@@ -70,11 +74,13 @@ apis:
   slug: repository-oai
 - baseURL: https://lg4tooqkr1.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
+  conformant_ops: 2
   description: The public dataset catalog of the Urban Data Platform.
   name: Rice University Datasets API
   slug: rice-datasets-api
 - baseURL: https://lg4tooqkr1.execute-api.us-east-1.amazonaws.com/prod
   baseurl_source: declared
+  conformant_ops: 0
   description: Controlled vocabularies the catalog's fields draw from.
   name: Rice University Reference API
   slug: rice-reference-api
@@ -251,26 +257,36 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/rice/privacy/rice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rice/eligibility/rice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rice-eligibility.yml
 created: '2026-06-03'
 description: 'Rice University is a private research university in Houston, Texas. Its programmable footprint is small, and most of what appears to be Rice''s is not: the Rice Research Repository at repository.rice.edu is a CNAME to rice.dspacedirect.org and runs on DSpaceDirect, the Lyrasis-hosted DSpace service, so its REST and OAI-PMH contracts are the platform''s engineering on Rice''s content, recorded here as a tenancy rather than credited to Rice. What Rice genuinely operates is three things. It runs its own Shibboleth/SAML 2.0 identity provider at idp.rice.edu, on Rice''s own ARIN allocation behind an InCommon-issued certificate, and registers it in the InCommon federation — the strongest machine-readable contract on Rice''s public surface. It is a direct DataCite member (symbol RICE, eight prefixes, 2,169 DOIs) through Fondren Library. And its Kinder Institute for Urban Research operates the Urban Data Platform, a genuinely public, unauthenticated JSON API serving a 431-dataset Houston-region
   urban data catalog with its own controlled vocabularies and DataCite DOIs — undocumented, unadvertised, and the only self-operated callable API Rice has. There is no central developer portal, no llms.txt, no .well-known catalog, and the official RiceUniversity GitHub organization has zero public repositories; Rice''s Center for Research Computing publishes separately at github.com/rice-crc.'
 examples:
 - key_count: 2
-  name: Rice Kinder Udp Dataset Detail Example
+  name: Rice University Kinder Udp Dataset Detail Example
   slug: rice-kinder-udp-dataset-detail-example
 - key_count: 3
-  name: Rice Kinder Udp Datasets Example
+  name: Rice University Kinder Udp Datasets Example
   slug: rice-kinder-udp-datasets-example
 - key_count: 2
-  name: Rice Kinder Udp Lookups Example
+  name: Rice University Kinder Udp Lookups Example
   slug: rice-kinder-udp-lookups-example
 - key_count: 2
-  name: Rice Repository Dspace Root Example
+  name: Rice University Repository Dspace Root Example
   slug: rice-repository-dspace-root-example
 finops:
 - has_sources: true
   method: generated
-  name: Rice Finops
+  name: Rice University Finops
   primary_unit: ''
   service_category: Education
   slug: rice-finops
@@ -290,21 +306,21 @@ modified: '2026-09-01'
 name: Rice University
 nav: Providers
 network: true
-overview: 'Rice University publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Datasets API, Reference API, and 7 more. Tagged areas include University, Higher Education, Education, United States, and Texas.
+overview: 'Rice University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Datasets API, Reference API, and 7 more. Tagged areas include University, Higher Education, Education, United States, and Texas.
 
 
   The Rice University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Rice University''s developer surface includes API reference, GitHub presence, authentication, support, status page, and 32 more developer resources.'
+  Rice University''s developer surface includes API reference, GitHub presence, authentication, support, status page, and 34 more developer resources.'
 plans:
-- name: Rice Plans Pricing
+- name: Rice University Plans Pricing
   plan_count: 2
   slug: rice-plans-pricing
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 1
-  name: Rice Rate Limits
+  name: Rice University Rate Limits
   slug: rice-rate-limits
 rules:
 - authorship: generated
@@ -321,22 +337,33 @@ rules:
   slug: rice-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 18.4
+      score: 32.4
+      weight: 0.15
+    base: 44.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 60.0
     catalog_earned_first_party: 5.0
     catalog_gap: 55.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 33.3
-    contract_quality: 59.9
-    developer_ergonomics: 38.1
+    contract_quality: 67.4
+    developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -344,7 +371,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 43.4
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -360,8 +387,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -370,11 +397,11 @@ score:
 screenshot: https://apis.io/screenshots/rice/rice-2026-06-20T193109.png
 security:
 - kind: authentication
-  name: Rice Authentication
+  name: Rice University Authentication
   slug: rice-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Rice Domain Security
+  name: Rice University Domain Security
   slug: rice-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: rice

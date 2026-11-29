@@ -18,7 +18,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -27,13 +26,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -41,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -58,61 +61,184 @@ apis:
   baseurl_source: declared
   description: The Betas API from Rye — 1 operation(s) for betas.
   name: Rye Betas API
+  phrasing_intents:
+  - id: Create
+    intent: Start a hosted checkout session
+    question: How do I start a hosted checkout form for a product URL?
+  phrasing_ops: 1
   slug: rye-betas-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Billing API from Rye — 6 operation(s) for billing.
   name: Rye Billing API
+  phrasing_intents:
+  - id: GetBalance
+    intent: Check the drawdown balance
+    question: How much drawdown balance do I have left?
+  - id: GetSettings
+    intent: Get billing configuration and balance
+    question: What is my billing configuration and balance?
+  - id: SetupDrawdown
+    intent: Set up drawdown billing
+    question: How do I set up automatic drawdown billing?
+  - id: CreateTopUpInvoice
+    intent: Request an on-demand top-up invoice
+    question: Can I buy more drawdown credit on demand?
+  - id: CancelTopUpInvoice
+    intent: Cancel an unpaid top-up invoice
+    question: Can I cancel a top-up invoice I requested?
+  - id: ListTransactions
+    intent: List drawdown balance transactions
+    question: What transactions have happened against my drawdown balance?
+  phrasing_ops: 6
   slug: rye-billing-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Brands API from Rye — 1 operation(s) for brands.
   name: Rye Brands API
+  phrasing_intents:
+  - id: GetBrandByDomain
+    intent: Look up a brand by domain
+    question: How do I find out which marketplace type a website belongs to?
+  phrasing_ops: 1
   slug: rye-brands-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Checkout Intents API from Rye — 6 operation(s) for checkout intents.
   name: Rye Checkout Intents API
+  phrasing_intents:
+  - id: ListCheckoutIntents
+    intent: List checkout intents
+    question: Which checkout intents have I created?
+  - id: CreateCheckoutIntent
+    intent: Start a checkout intent for a product
+    question: How do I start a checkout for a product URL?
+  - id: GetCheckoutIntent
+    intent: Get a checkout intent
+    question: What is the status of a checkout intent?
+  - id: GetCheckoutIntentOrder
+    intent: Get the order from a checkout intent
+    question: Did my checkout intent produce an order?
+  - id: ConfirmCheckoutIntent
+    intent: Confirm a checkout intent with payment
+    question: How do I confirm a checkout intent with a payment method?
+  - id: GetShipments
+    intent: List shipments for a checkout intent
+    question: Which shipments were made for a checkout intent?
+  - id: Purchase
+    intent: Buy a product in one step
+    question: Can I buy a product by combining create and confirm in one call?
+  phrasing_ops: 7
   slug: rye-checkout-intents-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Commissions API from Rye — 2 operation(s) for commissions.
   name: Rye Commissions API
+  phrasing_intents:
+  - id: GetCommission
+    intent: Get a commission
+    question: What are the details of one commission?
+  - id: ListCommissions
+    intent: List commissions
+    question: Which commissions have I created?
+  phrasing_ops: 2
   slug: rye-commissions-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Events API from Rye — 3 operation(s) for events.
   name: Rye Events API
+  phrasing_intents:
+  - id: List
+    intent: List product events
+    question: What events have been fired for my products?
+  - id: Get
+    intent: Retrieve a product event
+    question: How do I look up one product event by ID?
+  - id: Trigger
+    intent: Trigger a webhook event for testing
+    question: How do I test my own webhook handlers without waiting for an upstream update?
+  phrasing_ops: 3
   slug: rye-events-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Merchant Connectors API from Rye — 1 operation(s) for merchant connectors.
   name: Rye Merchant Connectors API
+  phrasing_intents:
+  - id: CreateInstallationLink
+    intent: Generate a merchant connector installation link
+    question: How do I get a merchant to install a connector like Shopify?
+  phrasing_ops: 1
   slug: rye-merchant-connectors-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Orders API from Rye — 3 operation(s) for orders.
   name: Rye Orders API
+  phrasing_intents:
+  - id: ListOrders
+    intent: List my orders
+    question: Which orders have I placed?
+  - id: GetOrder
+    intent: Get an order
+    question: What is the status of one order?
+  - id: CancelOrder
+    intent: Cancel an order
+    question: Can I cancel an order I placed?
+  phrasing_ops: 3
   slug: rye-orders-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Payment Gateways API from Rye — 1 operation(s) for payment gateways.
   name: Rye Payment Gateways API
+  phrasing_intents:
+  - id: CreateSession
+    intent: Create a payment gateway session for tokenization
+    question: How do I get short-lived credentials to tokenize a card with a payment gateway?
+  phrasing_ops: 1
   slug: rye-payment-gateways-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Products API from Rye — 4 operation(s) for products.
   name: Rye Products API
+  phrasing_intents:
+  - id: Lookup
+    intent: Look up a product's price and tax
+    question: How much will a product cost, including tax, before I send the user to checkout?
+  - id: ListSubscriptions
+    intent: List product subscription rules
+    question: Which product events am I subscribed to?
+  - id: Subscribe
+    intent: Subscribe to product events
+    question: How do I get notified when a product's price or stock changes?
+  - id: Unsubscribe
+    intent: Unsubscribe from product events
+    question: How do I stop getting product event notifications?
+  phrasing_ops: 4
   slug: rye-products-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Returns API from Rye — 2 operation(s) for returns.
   name: Rye Returns API
+  phrasing_intents:
+  - id: RequestReturn
+    intent: Request a return on an order
+    question: How do I open a return for a customer's completed order?
+  - id: GetReturn
+    intent: Get a return's status
+    question: Has a return I requested been approved yet?
+  phrasing_ops: 2
   slug: rye-returns-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
   description: The Shipments API from Rye — 2 operation(s) for shipments.
   name: Rye Shipments API
+  phrasing_intents:
+  - id: ListShipments
+    intent: List shipments
+    question: Which shipments have I created?
+  - id: GetShipment
+    intent: Get a shipment
+    question: What is the tracking and status of one shipment?
+  phrasing_ops: 2
   slug: rye-shipments-api
 - baseURL: https://api.rye.com/api/v1/
   baseurl_source: declared
@@ -406,6 +532,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/rye/terms/rye-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rye-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rye/privacy/rye-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rye-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rye/eligibility/rye-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rye-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rye/ai-preferences/rye-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rye-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/rye/data-license/rye-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rye-data-license.yml
 created: '2026-07-17'
 description: Rye is agentic commerce infrastructure - a Universal Checkout API that turns any product URL into a completed order without redirecting the shopper. Developers pass a product URL and buyer details and receive price, tax, shipping and delivery estimates, then confirm with a tokenized payment method (Stripe, Basis Theory, pre-funded drawdown balance, or x402/USDC) to place the order across thousands of merchants including Shopify stores and Amazon. Rye combines AI browser automation with fraud-mitigation and caches successful flows as deterministic workflows, advertising 90%+ order reliability, sub-35s offer resolution, and 99.9% uptime. The platform ships official TypeScript, Python, and Java SDKs, HMAC-signed webhooks, a staging sandbox with test products and simulated shipment/return helpers, Rewards UI React components, and a returns/refunds lifecycle. Rye is an a16z portfolio company.
 finops:
@@ -422,13 +573,13 @@ modified: '2026-07-21'
 name: Rye
 nav: Providers
 network: true
-overview: 'Rye publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Betas API, Billing API, Brands API, and 10 more. Tagged areas include Company, Commerce, E-Commerce, Checkout, and Payments.
+overview: 'Rye publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Betas API, Billing API, Brands API, and 10 more. Tagged areas include Company, Commerce, E-Commerce, Checkout, and Payments.
 
 
   The Rye catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Rye''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
+  Rye''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 42 more developer resources.'
 plans:
 - name: Rye Plans Pricing
   plan_count: 2
@@ -436,7 +587,7 @@ plans:
 - name: Rye Price Estimates
   plan_count: 0
   slug: rye-price-estimates
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Rye Rate Limits
@@ -456,9 +607,26 @@ rules:
   slug: rye-rules
 score:
   band: exemplar
-  composite: 67.2
+  composite: 66.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.29
+      facet: regulatory
+      mean: 19.5
+      score: 34.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 65.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.87
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 42
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
@@ -466,13 +634,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 68.4
+    access_clarity: 70.2
     contract_governance: 18.2
-    contract_quality: 59.3
+    contract_quality: 60.0
     developer_ergonomics: 78.0
     discoverability: 73.2
-    operational_transparency: 92.1
-  previous_composite: 67.2
+    operational_transparency: 85.7
+  previous_composite: 66.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -489,8 +657,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 34.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

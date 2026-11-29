@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.9
-  scored_at: '2026-11-06'
+  score: 19.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
-  human_in_the_loop: 1
+  human_in_the_loop: 0
   name: Brainbase Agentic Access
   operation_count: 4
   slug: brainbase-agentic-access
-  summary_line: 4 operations · 1 acting · 1 human-in-the-loop
+  summary_line: 4 operations · 1 acting
 api_count: 1
 apis:
 - baseURL: https://api.brainbase.com
@@ -133,14 +137,14 @@ modified: '2026-07-18'
 name: Brainbase
 nav: Providers
 network: true
-overview: 'Brainbase publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: ApiContract API and General API. Tagged areas include Company, Cloud, Intellectual Property, Brand Licensing, and Licensing Management.
+overview: 'Brainbase publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: ApiContract API and General API. Tagged areas include Company, Cloud, Intellectual Property, Brand Licensing, and Licensing Management.
 
 
   The Brainbase catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Brainbase''s developer surface includes authentication and 11 more developer resources.'
-random_paper: 23
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -156,9 +160,26 @@ rules:
   slug: brainbase-rules
 score:
   band: emerging
-  composite: 22.2
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 24.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.9
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -166,13 +187,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 13.6
-    contract_quality: 35.8
+    contract_quality: 39.0
     developer_ergonomics: 20.8
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 22.2
+  previous_composite: 22.9
   provenance:
     agentic_access: derived
     contracts:
@@ -187,9 +208,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

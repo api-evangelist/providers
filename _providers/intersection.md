@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 6.0
-  scored_at: '2026-11-06'
+  score: 5.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Intersection's AI-powered Order Management System for out-of-home advertising. Announced 2026-05-11, it is a single API over Intersection's digital screen inventory (LinkNYC and other street, transit,
@@ -114,6 +118,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/intersection-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/intersection/terms/intersection-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intersection-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intersection/privacy/intersection-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intersection-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/intersection/eligibility/intersection-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/intersection-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/intersection/data-license/intersection-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intersection-data-license.yml
 coverage:
   checked: '2026-08-23'
   detail: Intersection's only API - the AI-powered OOH Order Management System it announced on 2026-05-11 as an MCP server built on IAB Tech Lab OpenDirect 2.0 - is published as a press release with no endpoint, no reference and no spec, ending in "contact Intersection directly for access and integration", and every candidate API host either NXDOMAINs or (ixn.intersection.com) resolves to twelve EC2 addresses that accept no connection.
@@ -145,21 +169,32 @@ network: true
 overview: 'Intersection is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Advertising, Out-of-Home, Digital Signage, Media, and Smart Cities.
 
 
-  Intersection''s developer surface includes engineering blog, support, and 14 more developer resources.'
+  Intersection''s developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
 - name: Intersection Plans Pricing
   plan_count: 0
   slug: intersection-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 0
   name: Intersection Rate Limits
   slug: intersection-rate-limits
 score:
   band: emerging
-  composite: 14.4
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 16.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.66
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -167,12 +202,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 57.5
-    operational_transparency: 2.6
+    discoverability: 58.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -180,7 +215,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 14.4
+  previous_composite: 15.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -189,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

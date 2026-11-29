@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -81,6 +85,26 @@ common:
   title: ''
   type: HelpCenter
   url: https://www.rinse.com/faqs/
+- group: commercial
+  href: https://artifacts.apis.io/rinse/terms/rinse-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rinse-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rinse/privacy/rinse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rinse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rinse/eligibility/rinse-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rinse-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/rinse/data-license/rinse-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/rinse-data-license.yml
 created: '2026-07-17'
 description: Rinse is a laundry and dry cleaning delivery service that picks up customers' clothes from home, professionally cleans them, and returns them on a recurring or one-off schedule. It runs a wash & fold and dry cleaning model in which uniformed valets handle evening pickup and delivery (typically 7pm-10pm) across major U.S. metros including the San Francisco Bay Area, New York, Los Angeles, Chicago, Washington D.C., Boston, Seattle, and Austin, plus Toronto. Rinse emphasizes convenience, garment care, sustainability, and employing its valets as W-2 employees with benefits. The company is backed by Partech and is tracked in the API Evangelist network. As of this enrichment pass Rinse publishes a consumer web and mobile product but no public developer API, developer portal, or API documentation.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/rinse.png
@@ -92,13 +116,24 @@ network: true
 overview: 'Rinse is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer, Laundry, Dry Cleaning, and Delivery.
 
 
-  Rinse''s developer surface includes pricing, signup flow, engineering blog, support, and 6 more developer resources.'
-random_paper: 17
+  Rinse''s developer surface includes pricing, signup flow, engineering blog, support, and 10 more developer resources.'
+random_paper: 25
 score:
   band: emerging
-  composite: 15.0
+  composite: 15.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.65
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 8
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -106,21 +141,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.0
+  previous_composite: 15.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

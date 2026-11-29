@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Mosaic Financing API is the integration surface Solar Mosaic published for its solar installer, dealer and capital partners, documented on a ReadMe-hosted developer portal titled "Mosaic Financing
@@ -100,6 +104,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/solar-mosaic-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/solar-mosaic/terms/solar-mosaic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/solar-mosaic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/solar-mosaic/privacy/solar-mosaic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/solar-mosaic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/solar-mosaic/eligibility/solar-mosaic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/solar-mosaic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/solar-mosaic/ai-preferences/solar-mosaic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/solar-mosaic-ai-preferences.yml
 coverage:
   checked: '2026-08-28'
   detail: Solar Mosaic filed Chapter 11 on 2025-06-09 and its portfolio was acquired by Solar Servicing LLC, which does not originate new loans — joinmosaic.com now 301-redirects to solarservicingllc.com, the api.joinmosaic.com host answers nginx 503 on every path, and the Mosaic status page returns 200 with the title "Mosaic Status - Page Inactive"; the only surviving API surface is a ReadMe portal titled "Mosaic Financing API" whose every path 302s to a password gate.
@@ -130,12 +154,12 @@ network: true
 overview: 'Solar Mosaic is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Lending, Solar, and Clean Energy.
 
 
-  Solar Mosaic''s developer surface includes support and 11 more developer resources.'
+  Solar Mosaic''s developer surface includes support and 15 more developer resources.'
 plans:
 - name: Solar Mosaic Plans Pricing
   plan_count: 0
   slug: solar-mosaic-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Solar Mosaic Rate Limits
@@ -144,7 +168,7 @@ score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -167,9 +191,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

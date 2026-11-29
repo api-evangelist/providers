@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
-    operation_distinctiveness: false
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 16
-  human_in_the_loop: 0
+- acting_count: 22
+  human_in_the_loop: 1
   name: Amazon Data Exchange Agentic Access
-  operation_count: 27
+  operation_count: 37
   slug: amazon-data-exchange-agentic-access
-  summary_line: 27 operations · 16 acting
-api_count: 1
+  summary_line: 37 operations · 22 acting · 1 human-in-the-loop
+api_count: 8
 apis:
 - baseURL: https://dataexchange.amazonaws.com
   baseurl_source: declared
@@ -131,7 +136,7 @@ arazzos:
 - description: Find an existing event action, repoint its export destination, and verify the change.
   name: Amazon Data Exchange Update Event Action Destination
   slug: amazon-data-exchange-update-event-action-destination-workflow
-artifact_total: 119
+artifact_total: 138
 collections:
 - collection_type: postman
   name: AWS Data Exchange API
@@ -158,6 +163,112 @@ collections:
   name: AWS Data Exchange API
   slug: open-amazon-data-exchange
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/rules/amazon-data-exchange-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-data-exchange-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/rules/amazon-data-exchange-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-data-exchange-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/rules/amazon-data-exchange-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-data-exchange-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/vocabulary/amazon-data-exchange-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-data-exchange-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/data-model/amazon-data-exchange-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-data-exchange-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/cli/amazon-data-exchange-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-data-exchange-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-data-exchange/changelog/amazon-data-exchange-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-data-exchange-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/lifecycle/amazon-data-exchange-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-data-exchange-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/errors/amazon-data-exchange-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-data-exchange-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-data-exchange/conformance/amazon-data-exchange-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-data-exchange-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-data-exchange/llms/amazon-data-exchange-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-data-exchange-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-data-exchange/well-known/amazon-data-exchange-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-data-exchange-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-data-exchange/well-known/amazon-data-exchange-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-data-exchange-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-data-exchange/hosts/amazon-data-exchange-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-data-exchange-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/integrations/amazon-data-exchange-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/amazon-data-exchange-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-data-exchange/vendors/amazon-data-exchange-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-data-exchange-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/packages/amazon-data-exchange-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-data-exchange-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-data-exchange/packages/amazon-data-exchange-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-data-exchange-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/amazon-data-exchange/plans/amazon-data-exchange-plans-pricing.yml
   title: ''
@@ -338,6 +449,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-data-exchange-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-data-exchange/terms/amazon-data-exchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-data-exchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-data-exchange/privacy/amazon-data-exchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-data-exchange-privacy-policy.yml
 created: '2026-03-16'
 description: AWS Data Exchange makes it easy to find, subscribe to, and use third-party data in the cloud. Qualified data providers can publish data products consisting of data sets with versioned revisions and assets including S3 snapshots, Redshift data shares, API Gateway APIs, and Lake Formation permissions. Subscribers can find and subscribe to data products directly in the AWS Management Console and use the Data Exchange API to load data into Amazon S3 for analysis with AWS analytics and machine learning services.
 examples:
@@ -432,6 +553,60 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-data-exchange.png
 json_schemas:
+- name: AcceptDataGrantResponse
+  property_count: 13
+  slug: amazon-data-exchange-accept-data-grant-response
+- name: CreateDataGrantRequest
+  property_count: 7
+  slug: amazon-data-exchange-create-data-grant-request
+- name: CreateDataGrantResponse
+  property_count: 15
+  slug: amazon-data-exchange-create-data-grant-response
+- name: CreateDataSetRequest
+  property_count: 4
+  slug: amazon-data-exchange-create-data-set-request
+- name: CreateDataSetResponse
+  property_count: 11
+  slug: amazon-data-exchange-create-data-set-response
+- name: DeleteDataGrantRequest
+  property_count: 1
+  slug: amazon-data-exchange-delete-data-grant-request
+- name: GetDataGrantResponse
+  property_count: 15
+  slug: amazon-data-exchange-get-data-grant-response
+- name: GetDataSetResponse
+  property_count: 11
+  slug: amazon-data-exchange-get-data-set-response
+- name: GetReceivedDataGrantResponse
+  property_count: 13
+  slug: amazon-data-exchange-get-received-data-grant-response
+- name: ListDataGrantsRequest
+  property_count: 2
+  slug: amazon-data-exchange-list-data-grants-request
+- name: ListDataGrantsResponse
+  property_count: 2
+  slug: amazon-data-exchange-list-data-grants-response
+- name: ListDataSetsRequest
+  property_count: 3
+  slug: amazon-data-exchange-list-data-sets-request
+- name: ListDataSetsResponse
+  property_count: 2
+  slug: amazon-data-exchange-list-data-sets-response
+- name: RevokeRevisionRequest
+  property_count: 3
+  slug: amazon-data-exchange-revoke-revision-request
+- name: RevokeRevisionResponse
+  property_count: 11
+  slug: amazon-data-exchange-revoke-revision-response
+- name: SendApiAssetRequest
+  property_count: 8
+  slug: amazon-data-exchange-send-api-asset-request
+- name: SendDataSetNotificationRequest
+  property_count: 6
+  slug: amazon-data-exchange-send-data-set-notification-request
+- name: UpdateDataSetResponse
+  property_count: 10
+  slug: amazon-data-exchange-update-data-set-response
 - name: Asset
   property_count: 9
   slug: asset
@@ -571,22 +746,22 @@ jsonld:
   property_count: 49
   slug: amazon-data-exchange-context
 layout: provider
-modified: '2026-09-16'
+modified: '2026-11-11'
 name: Amazon Data Exchange
 nav: Providers
 network: true
-overview: 'Amazon Data Exchange publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Event Actions API, Jobs API, and 5 more. Tagged areas include Amazon Web Services, Data Exchange, Data Marketplace, Third-Party Data, and Analytics.
+overview: 'Amazon Data Exchange is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Assets API, Event Actions API, Jobs API, and 5 more. Tagged areas include Amazon Web Services, Data Exchange, Data Marketplace, Third-Party Data, and Analytics.
 
 
-  The Amazon Data Exchange catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Data Exchange catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Data Exchange''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 32 more developer resources.'
+  Amazon Data Exchange''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, support, and 56 more developer resources.'
 plans:
 - name: Amazon Data Exchange Plans Pricing
   plan_count: 2
   slug: amazon-data-exchange-plans-pricing
-random_paper: 13
+random_paper: 5
 rate_limits:
 - limit_count: 5
   name: Amazon Data Exchange Rate Limits
@@ -604,6 +779,18 @@ rules:
     warn: 4
   slug: amazon-data-exchange-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon Data Exchange API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: amazon-data-exchange-rules
+- authorship: generated
   effective_rule_count: 77
   extends:
   - spectral:oas
@@ -616,39 +803,58 @@ rules:
     warn: 16
   slug: amazon-data-exchange-spectral-rules
 score:
-  band: strong
-  composite: 60.2
+  band: exemplar
+  composite: 74.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.69
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 77.0
-    catalog_earned_first_party: 8.0
-    catalog_gap: 38.0
+    artifact_dirs: 42
+    catalog_earned: 89.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 75.0
-    contract_governance: 27.3
-    contract_quality: 69.8
-    developer_ergonomics: 53.6
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 59.6
+    access_clarity: 80.9
+    contract_governance: 31.8
+    contract_quality: 81.6
+    developer_ergonomics: 67.9
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 74.7
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 25.0
-      total: 8
+      marker_coverage: 88.9
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

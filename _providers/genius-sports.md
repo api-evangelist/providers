@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 23.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 62
   human_in_the_loop: 0
@@ -126,13 +130,13 @@ apis:
   description: The Localities API from Genius Sports — 2 operation(s) for localities.
   name: Genius Sports Localities API
   slug: genius-sports-localities-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://api.wh.geniussports.com
+  baseurl_source: contract
   description: Match data and broadcasts
   name: Genius Sports Matches API
   slug: genius-sports-matches-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://api.wh.geniussports.com
+  baseurl_source: contract
   description: Leagues, competitions, clubs, teams
   name: Genius Sports Organization API
   slug: genius-sports-organization-api
@@ -141,13 +145,13 @@ apis:
   description: The Organizations API from Genius Sports — 2 operation(s) for organizations.
   name: Genius Sports Organizations API
   slug: genius-sports-organizations-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://matching.api.geniussports.com/v2
+  baseurl_source: contract
   description: The Pending requests API from Genius Sports — 1 operation(s) for pending requests.
   name: Genius Sports Pending requests API
   slug: genius-sports-pending-requests-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://api.wh.geniussports.com
+  baseurl_source: contract
   description: Players, officials, staff
   name: Genius Sports People API
   slug: genius-sports-people-api
@@ -156,8 +160,8 @@ apis:
   description: The Persons API from Genius Sports — 5 operation(s) for persons.
   name: Genius Sports Persons API
   slug: genius-sports-persons-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://matching.api.geniussports.com/v2
+  baseurl_source: contract
   description: The results from the this kind of matching are always probabilistic. However we consider matches that have above 90% match score as viable results.
   name: Genius Sports Probabilistic matching API
   slug: genius-sports-probabilistic-matching-api
@@ -181,13 +185,13 @@ apis:
   description: The Sports API from Genius Sports — 2 operation(s) for sports.
   name: Genius Sports API
   slug: genius-sports-sports-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://api.wh.geniussports.com
+  baseurl_source: contract
   description: Competition standings
   name: Genius Sports Standings API
   slug: genius-sports-standings-api
-- baseURL: https://fixtures.api.geniussports.com/v2
-  baseurl_source: declared
+- baseURL: https://api.wh.geniussports.com
+  baseurl_source: contract
   description: Team and player statistics
   name: Genius Sports Statistics API
   slug: genius-sports-statistics-api
@@ -286,6 +290,11 @@ collections:
   name: Genius Sports Data Warehouse REST API
   slug: open-genius-sports
 common:
+- group: other
+  href: https://artifacts.apis.io/genius-sports/capabilities/genius-sports-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/genius-sports-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/genius-sports/plans/genius-sports-plans-pricing.yml
   title: ''
@@ -352,18 +361,18 @@ modified: '2026-10-06'
 name: Genius Sports
 nav: Providers
 network: true
-overview: 'Genius Sports publishes 31 API contracts indexed on the [APIs.io](https://apis.io/) network, including Competitions API, Competitors API, competitors/doubles API, and 28 more. Tagged areas include Sports, Statistics, Live Data, and Fixtures.
+overview: 'Genius Sports publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 31 APIs, including Competitions API, Competitors API, competitors/doubles API, and 28 more. Tagged areas include Sports, Statistics, Live Data, and Fixtures.
 
 
   The Genius Sports catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Genius Sports'' developer surface includes engineering blog, authentication, documentation, and 8 more developer resources.'
+  Genius Sports'' developer surface includes engineering blog, authentication, documentation, and 9 more developer resources.'
 plans:
 - name: Genius Sports Plans Pricing
   plan_count: 3
   slug: genius-sports-plans-pricing
-random_paper: 11
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Genius Sports Rate Limits
@@ -383,9 +392,26 @@ rules:
   slug: genius-sports-rules
 score:
   band: thin
-  composite: 28.2
+  composite: 28.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 28.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.84
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 17
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -393,13 +419,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 50.0
+    contract_quality: 56.5
     developer_ergonomics: 23.8
     discoverability: 53.6
-    operational_transparency: 10.5
-  previous_composite: 28.2
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.8
   provenance:
     agentic_access: derived
     contracts:
@@ -412,9 +444,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

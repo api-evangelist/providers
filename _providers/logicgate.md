@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: paginated
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.8
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 24
   human_in_the_loop: 0
-  name: Logicgate Agentic Access
+  name: LogicGate Agentic Access
   operation_count: 43
   slug: logicgate-agentic-access
   summary_line: 43 operations · 24 acting
@@ -281,12 +285,22 @@ common:
   title: ''
   type: Website
   url: https://logicgate.com/
+- group: other
+  href: https://artifacts.apis.io/logicgate/privacy/logicgate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/logicgate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/logicgate/compliance/logicgate-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/logicgate-compliance.yml
 created: '2026-07-17'
 description: LogicGate is the maker of Risk Cloud, a no-code governance, risk, and compliance (GRC) platform that lets teams design, automate, and connect their risk and compliance programs. The Risk Cloud API v2 is an API-first, RESTful interface for managing the building blocks of a Risk Cloud environment - Applications, Workflows, Workflow Maps, Steps, Paths (edge/next/redirect), Fields, Records, and Access Audits - so organizations can integrate, automate, and build custom workflows against their risk data. Authentication is an HTTP bearer "API Token" minted via HTTP basic against the token endpoint, and API access requires the paid API Access add-on. The v2 OpenAPI 3.1 specification is published on GitHub as the single source of truth, alongside a Postman collection and interactive documentation.
 finops:
 - has_sources: true
   method: derived
-  name: Logicgate Finops
+  name: LogicGate Finops
   primary_unit: ''
   service_category: ''
   slug: logicgate-finops
@@ -297,15 +311,15 @@ modified: '2026-07-20'
 name: LogicGate
 nav: Providers
 network: true
-overview: 'LogicGate publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Audit API, Application API, Authentication API, and 8 more. Tagged areas include Company, GRC, Governance Risk and Compliance, Risk Management, and Compliance.
+overview: 'LogicGate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Access Audit API, Application API, Authentication API, and 8 more. Tagged areas include Company, GRC, Governance Risk and Compliance, Risk Management, and Compliance.
 
 
   The LogicGate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LogicGate''s developer surface includes documentation, API reference, getting-started guide, support, pricing, authentication, changelog, and 24 more developer resources.'
+  LogicGate''s developer surface includes documentation, API reference, getting-started guide, support, pricing, authentication, changelog, and 26 more developer resources.'
 plans:
-- name: Logicgate Plans Pricing
+- name: LogicGate Plans Pricing
   plan_count: 0
   slug: logicgate-plans-pricing
 random_paper: 7
@@ -324,23 +338,40 @@ rules:
   slug: logicgate-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 49.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.45
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 31
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 18.2
-    contract_quality: 63.9
+    contract_quality: 71.8
     developer_ergonomics: 58.9
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 45.4
+    operational_transparency: 28.6
+  previous_composite: 49.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -363,8 +394,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -372,19 +403,19 @@ score:
 screenshot: https://apis.io/screenshots/logicgate/logicgate-2026-07-25T225458.png
 security:
 - kind: authentication
-  name: Logicgate Authentication
+  name: LogicGate Authentication
   slug: logicgate-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Logicgate Domain Security
+  name: LogicGate Domain Security
   slug: logicgate-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Logicgate Vulnerability Disclosure
+  name: LogicGate Vulnerability Disclosure
   slug: logicgate-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Logicgate Trust Center
+  name: LogicGate Trust Center
   slug: logicgate-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017, ISO 27018, HIPAA, FedRAMP, GDPR
 skill_count: 2

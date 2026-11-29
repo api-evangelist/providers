@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.5
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -52,21 +56,25 @@ api_count: 1
 apis:
 - baseURL: https://parafi.tech/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Avalanche validator and network supply endpoints.
   name: Parafi Avalanche API
   slug: parafi-avalanche-api
 - baseURL: https://parafi.tech/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Ethereum network and sidecar metrics.
   name: Parafi Ethereum API
   slug: parafi-ethereum-api
 - baseURL: https://parafi.tech/api
   baseurl_source: declared
+  conformant_ops: 0
   description: Token price endpoints for supported assets.
   name: Parafi Market API
   slug: parafi-market-api
 - baseURL: https://parafi.tech/api
   baseurl_source: declared
+  conformant_ops: 7
   description: ParaFi validator, rewards, stake, and Solana network endpoints.
   name: Parafi Solana API
   slug: parafi-solana-api
@@ -181,6 +189,26 @@ common:
   title: ''
   type: Blog
   url: https://parafi.com/library
+- group: commercial
+  href: https://artifacts.apis.io/parafi/terms/parafi-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/parafi-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/parafi/privacy/parafi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/parafi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/parafi/eligibility/parafi-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/parafi-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/parafi/data-license/parafi-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/parafi-data-license.yml
 created: '2026-07-17'
 description: ParaFi is a blockchain and digital-asset investment firm (ParaFi Capital) whose technology division, ParaFi Tech (parafi.tech), operates staking validators across Solana, Ethereum, Avalanche, and Aptos and publishes a free, public, read-only REST API for on-chain staking and network data. The ParaFi Tech API (OpenAPI 3.0.3, 23 GET operations, no authentication) serves validator APY/APR and MEV contribution, Solana delegator rewards by staker/validator/epoch, active-stake and delegator breakdowns, real-time and historical network health (TPS, block time, compute units, leader slots), Ethereum and Avalanche network stats, and CoinGecko-backed token prices. It is explicitly designed for dashboards, AI agents, and programmatic integrations, shipping llms.txt, an extended llms-full.txt, and a skill.md agent guide alongside the OpenAPI.
 image: https://parafi.tech/favicon.ico
@@ -189,13 +217,13 @@ modified: '2026-07-20'
 name: Parafi
 nav: Providers
 network: true
-overview: 'Parafi publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Avalanche API, Ethereum API, Market API, and 1 more. Tagged areas include Company, Fintech, Blockchain, Digital Assets, and Staking.
+overview: 'Parafi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Avalanche API, Ethereum API, Market API, and 1 more. Tagged areas include Company, Fintech, Blockchain, Digital Assets, and Staking.
 
 
   The Parafi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Parafi''s developer surface includes documentation, API reference, getting-started guide, support, authentication, engineering blog, and 15 more developer resources.'
+  Parafi''s developer surface includes documentation, API reference, getting-started guide, support, authentication, engineering blog, and 19 more developer resources.'
 random_paper: 3
 rules:
 - authorship: generated
@@ -212,9 +240,20 @@ rules:
   slug: parafi-rules
 score:
   band: developing
-  composite: 44.1
+  composite: 45.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 20.6
+      score: 23.1
+      weight: 0.15
+    base: 45.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.69
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 58.5
@@ -222,13 +261,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.1
+    access_clarity: 60.9
     contract_governance: 18.2
-    contract_quality: 39.6
+    contract_quality: 43.1
     developer_ergonomics: 64.3
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 44.1
+  previous_composite: 45.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -245,8 +284,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 23.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

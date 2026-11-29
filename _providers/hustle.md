@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.0
-  scored_at: '2026-11-06'
+  score: 39.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -287,6 +291,26 @@ common:
   title: ''
   type: AcceptableUsePolicy
   url: https://hustle.com/acceptable-use-policy/
+- group: commercial
+  href: https://artifacts.apis.io/hustle/terms/hustle-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hustle-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hustle/privacy/hustle-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hustle-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hustle/compliance/hustle-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hustle-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hustle/eligibility/hustle-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hustle-eligibility.yml
 created: '2026-07-17'
 description: Hustle is an employee-owned text, video, and voice communications platform that lets organizations engage audiences at scale from a single interface. It combines broadcast texting, peer-to-peer 1:1 conversational texting, video messaging (Hustle Clips, Personalized Clips, and Hustle Stories), and an outbound dialer, and is used by nonprofits, educational institutions, commercial businesses, political campaigns, government agencies, and labor unions to reach people over the channels they already use. The Hustle Public API (v3) exposes a RESTful, OAuth2 client-credentials interface for managing agents, groups, leads, custom fields, tags, organizations, CRM integrations, message delivery status, and webhook registrations. Hustle was added to the API Evangelist network as a portfolio company of GV and Insight Partners and enriched from its public developer surface.
 finops:
@@ -303,13 +327,13 @@ modified: '2026-08-13'
 name: Hustle
 nav: Providers
 network: true
-overview: 'Hustle publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Token API, Agents API, Custom Fields API, and 7 more. Tagged areas include Company, Enterprise, Messaging, SMS, and Peer-to-Peer Texting.
+overview: 'Hustle publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Access Token API, Agents API, Custom Fields API, and 7 more. Tagged areas include Company, Enterprise, Messaging, SMS, and Peer-to-Peer Texting.
 
 
   The Hustle catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Hustle''s developer surface includes documentation, API reference, signup flow, pricing, changelog, getting-started guide, engineering blog, and 27 more developer resources.'
+  Hustle''s developer surface includes documentation, API reference, signup flow, pricing, changelog, getting-started guide, engineering blog, and 31 more developer resources.'
 plans:
 - name: Hustle Plans Pricing
   plan_count: 2
@@ -317,7 +341,7 @@ plans:
 - name: Hustle Price Estimates
   plan_count: 0
   slug: hustle-price-estimates
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 3
   name: Hustle Rate Limits
@@ -342,23 +366,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 67.3
+  composite: 66.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.07
+      facet: regulatory
+      mean: 20.4
+      score: 34.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 66.58
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 82.9
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 56.6
+    contract_quality: 58.6
     developer_ergonomics: 66.1
-    discoverability: 66.1
-    operational_transparency: 65.8
-  previous_composite: 66.1
+    discoverability: 73.2
+    operational_transparency: 66.7
+  previous_composite: 66.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -374,9 +415,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

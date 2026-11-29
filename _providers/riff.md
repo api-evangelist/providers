@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -78,6 +82,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/riffofficial
+- group: commercial
+  href: https://artifacts.apis.io/riff/terms/riff-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/riff-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/riff/privacy/riff-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/riff-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/riff/compliance/riff-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/riff-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/riff/eligibility/riff-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/riff-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/riff/ai-preferences/riff-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/riff-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/riff/data-license/riff-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/riff-data-license.yml
 created: '2026-07-17'
 description: Riff is an Oslo, Norway based enterprise software company building AI agents for supply chain, procurement, planning, and logistics operations. Its agents automate repetitive back-office work such as chasing supplier order confirmations, updating order and delivery status, matching invoices, and monitoring deliveries, while keeping actions deterministic, auditable, and team-controlled rather than purely generative. Riff integrates non-disruptively with existing ERP systems including SAP, Oracle, Infor, and Microsoft, is EU-based with SOC 2 and ISO 27001 aligned and GDPR compliant data handling, and was founded by veterans of Cognite. The company raised a $16M Series A backed by Northzone and other investors. Riff has no public developer or API program at this time; this profile is maintained in the API Evangelist network as a company record.
 image: https://riff.ai/favicon.ico
@@ -89,13 +123,24 @@ network: true
 overview: 'Riff is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Enterprise, Artificial Intelligence, AI Agents, and Supply Chain.
 
 
-  Riff''s developer surface includes signup flow and 8 more developer resources.'
-random_paper: 15
+  Riff''s developer surface includes signup flow and 14 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 13.8
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.19
+      facet: regulatory
+      mean: 15.1
+      score: 16.4
+      weight: 0.15
+    base: 16.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.44
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,13 +148,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 0.0
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 13.8
+  previous_composite: 16.4
   provenance:
     conformance: first-party
   regulatory:
@@ -121,9 +166,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 0.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -198,6 +202,36 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/spring-health
+- group: commercial
+  href: https://artifacts.apis.io/spring-health/terms/spring-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spring-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spring-health/privacy/spring-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spring-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spring-health/compliance/spring-health-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/spring-health-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/spring-health/eligibility/spring-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spring-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/spring-health/ai-preferences/spring-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/spring-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/spring-health/data-license/spring-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spring-health-data-license.yml
 created: '2026-05-25'
 description: 'Spring Health is a New York City-based digital mental health company that sells a comprehensive mental healthcare benefit to employers, health plans, brokers, channel partners, and healthcare providers. Its platform combines a clinically validated assessment, AI-driven matching, and a curated provider network to deliver therapy, medication management, coaching, an Employee Assistance Program (EAP), critical-incident response, work-life services, and self-guided digital exercises through a unified member experience branded Spring Life. For health plans and providers, Spring Health offers Springworks — its enterprise care-coordination and care-management offering — alongside a generative-AI member-facing assistant called Guide and clinician-facing AI tooling. Customers include General Mills, Hearst, and Moda Health, and the company publishes outcomes, research, and ROI evidence on long-term cost savings of mental health benefits. Spring Health operates as a B2B2C benefit: it
   does not expose a public developer portal, OpenAPI specification, SDK, or documented HTTP API. Integrations with HRIS, SSO, eligibility files, and health-plan partners are delivered through enterprise implementation rather than a self-service API, and its GitHub organization (github.com/SpringHealth) has no public repositories.'
@@ -210,13 +244,24 @@ network: true
 overview: 'Spring Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Mental Health, Behavioral Health, Employee Benefits, Employee Assistance Program, and EAP.
 
 
-  Spring Health''s developer surface includes engineering blog, product news, GitHub presence, and 36 more developer resources.'
-random_paper: 14
+  Spring Health''s developer surface includes engineering blog, product news, GitHub presence, and 42 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 12.1
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 12.1
+      score: 9.6
+      weight: 0.15
+    base: 15.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.96
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -224,12 +269,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 49.1
-    operational_transparency: 5.3
+    discoverability: 57.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -237,15 +282,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.1
+  previous_composite: 15.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

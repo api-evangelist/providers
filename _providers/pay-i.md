@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.8
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.pay-i.com
@@ -111,7 +115,7 @@ apis:
   description: Use Cases
   name: Pay-i Use Cases API
   slug: pay-i-use-cases-api
-artifact_total: 24
+artifact_total: 25
 common:
 - group: other
   href: https://artifacts.apis.io/pay-i/overlays/pay-i-openapi-overlay.yaml
@@ -220,6 +224,14 @@ common:
   url: rate-limits/pay-i-rate-limits.yml
 created: '2026-08-26'
 description: 'Pay-i is a GenAI cost, capacity and ROI optimization platform founded by Microsoft veterans. It instruments generative-AI applications so enterprises can prove the business value of their AI spend. Pay-i exposes a REST API at api.pay-i.com built around three surfaces: a metering proxy that fronts OpenAI, Azure OpenAI, Anthropic, Azure Anthropic, AWS Bedrock and Google Vertex and records cost, latency and failure metadata for every inference request; an ingest API for submitting events from providers Pay-i does not proxy; and a management API covering Limits (spend budgets with risk thresholds and blocking states), Use Cases and their versions and instances, KPIs and value policies, Categories and Resources for model and price catalogs, and Reports. Instrumentation is driven by a family of xProxy-* request headers and first-party Python and TypeScript SDKs, plus an n8n community node and a Databricks integration.'
+finops:
+- has_sources: true
+  method: derived
+  name: Pay-i Finops
+  primary_unit: ''
+  service_category: ''
+  slug: pay-i-finops
+  template: true
 image: https://cdn.prod.website-files.com/698b13d019d0be64f91a6ae7/69a72aad61995c2a45243b2e_open-graph.png
 layout: provider
 mcp_servers:
@@ -230,7 +242,7 @@ modified: '2026-08-26'
 name: Pay-i
 nav: Providers
 network: true
-overview: 'Pay-i publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anthropic Requests API, AWS Bedrock Requests API, Azure Anthropic Requests API, and 11 more. Tagged areas include Company, Artificial Intelligence, FinOps, Observability, and Cost Management.
+overview: 'Pay-i publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Anthropic Requests API, AWS Bedrock Requests API, Azure Anthropic Requests API, and 11 more. Tagged areas include Company, Artificial Intelligence, FinOps, Observability, and Cost Management.
 
 
   The Pay-i catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -238,13 +250,13 @@ overview: 'Pay-i publishes 14 API contracts indexed on the [APIs.io](https://api
 
   Pay-i''s developer surface includes documentation, API reference, getting-started guide, signup flow, engineering blog, and 18 more developer resources.'
 plans:
-- name: Pay I Plans Pricing
+- name: Pay-i Plans Pricing
   plan_count: 0
   slug: pay-i-plans-pricing
-random_paper: 0
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Pay I Rate Limits
+  name: Pay-i Rate Limits
   slug: pay-i-rate-limits
 rules:
 - authorship: generated
@@ -261,23 +273,40 @@ rules:
   slug: pay-i-rules
 score:
   band: developing
-  composite: 43.4
+  composite: 42.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.09
+      facet: regulatory
+      mean: 17.9
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 41.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.68
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.8
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 48.3
+    contract_quality: 52.6
     developer_ergonomics: 61.3
     discoverability: 75.0
-    operational_transparency: 2.6
-  previous_composite: 40.6
+    operational_transparency: 4.8
+  previous_composite: 42.7
   provenance:
     conformance: derived
     contracts:
@@ -292,9 +321,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -302,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/pay-i/pay-i-2026-09-02T150923.png
 security:
 - kind: authentication
-  name: Pay I Authentication
+  name: Pay-i Authentication
   slug: pay-i-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Pay I Domain Security
+  name: Pay-i Domain Security
   slug: pay-i-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

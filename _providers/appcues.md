@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.9
-  scored_at: '2026-11-06'
+  score: 43.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 0
@@ -56,66 +60,224 @@ apis:
   baseurl_source: declared
   description: The Banners API from Appcues — 4 operation(s) for banners.
   name: Appcues Banners API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdBanners
+    intent: List banners in an account
+    question: What banners are configured in my Appcues account?
+  - id: getV2AccountsByAccountIdBannersByBannerId
+    intent: Get a banner
+    question: How do I fetch one banner by its ID?
+  - id: postV2AccountsByAccountIdBannersByBannerIdPublish
+    intent: Publish a banner
+    question: How do I make a banner live for users?
+  - id: postV2AccountsByAccountIdBannersByBannerIdUnpublish
+    intent: Unpublish a banner
+    question: How do I take a banner off the site without deleting it?
+  phrasing_ops: 4
   slug: appcues-banners-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Events API from Appcues — 1 operation(s) for events.
   name: Appcues Events API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdUsersByUserIdEvents
+    intent: List a user's tracked events
+    question: What events has a particular user triggered in my account?
+  - id: postV2AccountsByAccountIdUsersByUserIdEvents
+    intent: Track an event for a user
+    question: How do I record a custom event for a user?
+  phrasing_ops: 2
   slug: appcues-events-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Exports API from Appcues — 1 operation(s) for exports.
   name: Appcues Exports API
+  phrasing_intents:
+  - id: postV2AccountsByAccountIdExportEvents
+    intent: Export an account's events
+    question: How do I pull all the events from an account into a file?
+  phrasing_ops: 1
   slug: appcues-exports-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Flows API from Appcues — 4 operation(s) for flows.
   name: Appcues Flows API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdFlows
+    intent: List flows in an account
+    question: Which onboarding flows are set up in my account?
+  - id: getV2AccountsByAccountIdFlowsByFlowId
+    intent: Get a flow
+    question: What steps and settings does a specific flow have?
+  - id: postV2AccountsByAccountIdFlowsByFlowIdPublish
+    intent: Publish a flow
+    question: How do I make a flow live for users?
+  - id: postV2AccountsByAccountIdFlowsByFlowIdUnpublish
+    intent: Unpublish a flow
+    question: How do I take a flow off the site without deleting it?
+  phrasing_ops: 4
   slug: appcues-flows-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Groups API from Appcues — 2 operation(s) for groups.
   name: Appcues Groups API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdGroupsByGroupIdProfile
+    intent: Get a group's profile
+    question: What are the details of a group in my account?
+  - id: patchV2AccountsByAccountIdGroupsByGroupIdProfile
+    intent: Update a group's profile
+    question: How do I rename a group or change its description?
+  - id: patchV2AccountsByAccountIdGroupsByGroupIdUsers
+    intent: Add or remove users from a group
+    question: How do I add a user to a group?
+  phrasing_ops: 3
   slug: appcues-groups-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Imports API from Appcues — 3 operation(s) for imports.
   name: Appcues Imports API
+  phrasing_intents:
+  - id: postV2AccountsByAccountIdImportProfiles
+    intent: Bulk import user profiles
+    question: How do I load a batch of user profiles into my account?
+  - id: postV2AccountsByAccountIdImportGroups
+    intent: Bulk import groups
+    question: How do I bulk load my user groups?
+  - id: postV2AccountsByAccountIdImportEvents
+    intent: Bulk import events
+    question: How do I import a batch of events into my account?
+  phrasing_ops: 3
   slug: appcues-imports-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Jobs API from Appcues — 2 operation(s) for jobs.
   name: Appcues Jobs API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdJobs
+    intent: List offline jobs
+    question: Which offline jobs have run in my account?
+  - id: getV2AccountsByAccountIdJobsByJobId
+    intent: Get an offline job
+    question: Has a specific background job finished?
+  phrasing_ops: 2
   slug: appcues-jobs-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Launchpads API from Appcues — 4 operation(s) for launchpads.
   name: Appcues Launchpads API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdLaunchpads
+    intent: List launchpads
+    question: Which launchpads exist in my account?
+  - id: getV2AccountsByAccountIdLaunchpadsByLaunchpadId
+    intent: Get a launchpad
+    question: What is configured on a particular launchpad?
+  - id: postV2AccountsByAccountIdLaunchpadsByLaunchpadIdPublish
+    intent: Publish a launchpad
+    question: How do I make a launchpad live for users?
+  - id: postV2AccountsByAccountIdLaunchpadsByLaunchpadIdUnpublish
+    intent: Unpublish a launchpad
+    question: How do I take a launchpad offline?
+  phrasing_ops: 4
   slug: appcues-launchpads-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Mobile API from Appcues — 4 operation(s) for mobile.
   name: Appcues Mobile API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdMobile
+    intent: List mobile experiences
+    question: Which mobile onboarding experiences are configured for my account?
+  - id: getV2AccountsByAccountIdMobileByMobileId
+    intent: Get a mobile experience
+    question: What are the settings of one mobile experience?
+  - id: postV2AccountsByAccountIdMobileByMobileIdPublish
+    intent: Publish a mobile experience
+    question: How do I publish a mobile onboarding experience?
+  - id: postV2AccountsByAccountIdMobileByMobileIdUnpublish
+    intent: Unpublish a mobile experience
+    question: How do I take a mobile experience offline?
+  phrasing_ops: 4
   slug: appcues-mobile-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Pins API from Appcues — 4 operation(s) for pins.
   name: Appcues Pins API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdPins
+    intent: List pins
+    question: Which pins are set up in my account?
+  - id: getV2AccountsByAccountIdPinsByPinId
+    intent: Get a pin
+    question: What are the settings of one pin?
+  - id: postV2AccountsByAccountIdPinsByPinIdPublish
+    intent: Publish a pin
+    question: How do I make a pin live for users?
+  - id: postV2AccountsByAccountIdPinsByPinIdUnpublish
+    intent: Unpublish a pin
+    question: How do I hide a pin from users?
+  phrasing_ops: 4
   slug: appcues-pins-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Segments API from Appcues — 5 operation(s) for segments.
   name: Appcues Segments API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdSegments
+    intent: List segments
+    question: Which segments exist in my Appcues account?
+  - id: postV2AccountsByAccountIdSegments
+    intent: Create a segment
+    question: How do I create a new segment to target users?
+  - id: getV2AccountsByAccountIdSegmentsBySegmentId
+    intent: Get a segment
+    question: What are the conditions of a specific segment?
+  - id: patchV2AccountsByAccountIdSegmentsBySegmentId
+    intent: Update a segment
+    question: Can I change the conditions of an existing segment?
+  - id: deleteV2AccountsByAccountIdSegmentsBySegmentId
+    intent: Delete a segment
+    question: How do I delete a segment I no longer use?
+  - id: postV2AccountsByAccountIdSegmentsBySegmentIdAddUserIds
+    intent: Add users to a segment
+    question: How do I add specific users to a segment?
+  - id: postV2AccountsByAccountIdSegmentsBySegmentIdRemoveUserIds
+    intent: Remove users from a segment
+    question: How do I take users out of a segment?
+  - id: postV2AccountsByAccountIdSegmentsBySegmentIdSegmentMembershipExport
+    intent: Export segment membership
+    question: Can I download the user IDs in a segment?
+  phrasing_ops: 8
   slug: appcues-segments-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Tags API from Appcues — 2 operation(s) for tags.
   name: Appcues Tags API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdTags
+    intent: List tags on an account
+    question: What tags are set on my Appcues account?
+  - id: getV2AccountsByAccountIdTagsByTagId
+    intent: Get one tag
+    question: How do I look up a single tag by its ID?
+  phrasing_ops: 2
   slug: appcues-tags-api
 - baseURL: https://api.appcues.com
   baseurl_source: declared
   description: The Users API from Appcues — 1 operation(s) for users.
   name: Appcues Users API
+  phrasing_intents:
+  - id: getV2AccountsByAccountIdUsersByUserIdProfile
+    intent: Get a user's profile
+    question: How do I look up a user's profile in Appcues?
+  - id: patchV2AccountsByAccountIdUsersByUserIdProfile
+    intent: Update a user's profile
+    question: How do I update a user's profile fields?
+  - id: deleteV2AccountsByAccountIdUsersByUserIdProfile
+    intent: Delete a user's profile
+    question: Can I clear a user's profile data from Appcues?
+  phrasing_ops: 3
   slug: appcues-users-api
 artifact_total: 36
 collections:
@@ -237,7 +399,7 @@ modified: '2026-05-08'
 name: Appcues
 nav: Providers
 network: true
-overview: 'Appcues publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Banners API, Events API, Exports API, and 11 more. Tagged areas include Product, Onboarding, In-App Guidance, Analytics, and Customer Success.
+overview: 'Appcues publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Banners API, Events API, Exports API, and 11 more. Tagged areas include Product, Onboarding, In-App Guidance, Analytics, and Customer Success.
 
 
   The Appcues catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -248,7 +410,7 @@ plans:
 - name: Appcues Plans Pricing
   plan_count: 1
   slug: appcues-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 1
   name: Appcues Rate Limits
@@ -268,9 +430,26 @@ rules:
   slug: appcues-rules
 score:
   band: emerging
-  composite: 24.6
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 27.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.23
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
@@ -278,13 +457,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 13.6
-    contract_quality: 45.3
+    contract_quality: 51.3
     developer_ergonomics: 23.8
     discoverability: 60.0
-    operational_transparency: 7.9
-  previous_composite: 24.6
+    operational_transparency: 9.5
+  previous_composite: 25.2
   provenance:
     agentic_access: derived
     contracts:
@@ -298,9 +477,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

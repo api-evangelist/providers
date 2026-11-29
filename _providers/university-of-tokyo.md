@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The University of Tokyo operates three SAML 2.0 entities registered in GakuNin, Japan's academic access federation — two Shibboleth Identity Providers (the central UTokyo IdP at gidp.adm.u-tokyo.ac.jp
@@ -52,13 +56,13 @@ apis:
   description: Item representations in JSON-LD, CSV and refer/BibIX.
   name: University of Tokyo Items API
   slug: university-of-tokyo-items-api
-- baseURL: https://da.dl.itc.u-tokyo.ac.jp/portal
-  baseurl_source: declared
+- baseURL: https://repository.dl.itc.u-tokyo.ac.jp/oai
+  baseurl_source: contract
   description: Open Archives Initiative Protocol for Metadata Harvesting, version 2.0.
   name: University of Tokyo Oai Pmh API
   slug: university-of-tokyo-oai-pmh-api
-- baseURL: https://da.dl.itc.u-tokyo.ac.jp/portal
-  baseurl_source: declared
+- baseURL: https://repository.dl.itc.u-tokyo.ac.jp/api
+  baseurl_source: contract
   description: Deposited items — theses, journal articles, departmental bulletins, research data.
   name: University of Tokyo Records API
   slug: university-of-tokyo-records-api
@@ -229,29 +233,49 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-tokyo/terms/university-of-tokyo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-tokyo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-tokyo/privacy/university-of-tokyo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-tokyo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-tokyo/eligibility/university-of-tokyo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-tokyo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-tokyo/data-license/university-of-tokyo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-tokyo-data-license.yml
 created: '2026-06-03'
 description: 'The University of Tokyo (東京大学, UTokyo) is Japan''s oldest and largest national research university, founded in 1877, and ranks 28th in the QS World University Rankings. Like almost every institution in this cohort it operates no developer program: there is no API key, no OAuth server, no course or student-information API, no status page, and no OpenAPI, AsyncAPI or GraphQL schema on any host it owns. What it does operate — entirely on its own domain, with no vendor tenancy anywhere in the picture — is library and digital-humanities infrastructure, and that infrastructure is real and standards-conformant rather than nominal. Two OAI-PMH 2.0 endpoints answer live: the UTokyo Repository (self-hosted WEKO3, 69,549 records, seven metadata formats including JPCOAR 2.0 and DDI Codebook) and the Academic Assets Archives Portal (1,957 sets, thirteen years of persistent-deletion metadata). The Archives Portal also serves IIIF Presentation 2.1 manifests, a IIIF Image API 2.0 level2 service
   on iiif.dl.itc.u-tokyo.ac.jp, and DC-NDL item metadata as JSON-LD, CSV and refer/BibIX. The repository additionally exposes an undocumented but fully live JSON records interface. Beyond the library, the university operates three Shibboleth SAML 2.0 entities registered in GakuNin, Japan''s academic access federation — the identity layer is the largest piece of machine-readable engineering the institution actually owns, and it is the piece that never appears in an API catalog. Two honest caveats define this profile: the only API documentation the university publishes exists in Japanese only, so an English-language survey finds nothing here at all; and the documented search API returns HTTP 403 to every external automated client, so it is blocked rather than absent.'
 examples:
 - key_count: 20
-  name: University Of Tokyo Archives Item Jsonld
+  name: University of Tokyo Archives Item Jsonld
   slug: university-of-tokyo-archives-item-jsonld
 - key_count: 8
-  name: University Of Tokyo Iiif Image Info
+  name: University of Tokyo Iiif Image Info
   slug: university-of-tokyo-iiif-image-info
 - key_count: 14
-  name: University Of Tokyo Iiif Presentation Manifest
+  name: University of Tokyo Iiif Presentation Manifest
   slug: university-of-tokyo-iiif-presentation-manifest
 - key_count: 5
-  name: University Of Tokyo Repository Record
+  name: University of Tokyo Repository Record
   slug: university-of-tokyo-repository-record
 - key_count: 3
-  name: University Of Tokyo Repository Records List
+  name: University of Tokyo Repository Records List
   slug: university-of-tokyo-repository-records-list
 finops:
 - has_sources: true
   method: derived
-  name: University Of Tokyo Finops
+  name: University of Tokyo Finops
   primary_unit: ''
   service_category: ''
   slug: university-of-tokyo-finops
@@ -274,21 +298,21 @@ modified: '2026-08-19'
 name: University of Tokyo
 nav: Providers
 network: true
-overview: 'University of Tokyo publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Iiif API, Items API, Oai Pmh API, and 3 more. Tagged areas include University, Higher Education, Education, Japan, and Public Research University.
+overview: 'University of Tokyo publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Iiif API, Items API, Oai Pmh API, and 3 more. Tagged areas include University, Higher Education, Education, Japan, and Public Research University.
 
 
   The University of Tokyo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  University of Tokyo''s developer surface includes documentation, API reference, support, engineering blog, code examples, authentication, and 30 more developer resources.'
+  University of Tokyo''s developer surface includes documentation, API reference, support, engineering blog, code examples, authentication, and 34 more developer resources.'
 plans:
-- name: University Of Tokyo Plans Pricing
+- name: University of Tokyo Plans Pricing
   plan_count: 2
   slug: university-of-tokyo-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 4
-  name: University Of Tokyo Rate Limits
+  name: University of Tokyo Rate Limits
   slug: university-of-tokyo-rate-limits
 rules:
 - authorship: derived
@@ -303,28 +327,39 @@ rules:
     warn: 0
   slug: university-of-tokyo-harvest-rules
 scopes:
-- name: University Of Tokyo Scopes
+- name: University of Tokyo Scopes
   scope_count: 0
   slug: university-of-tokyo-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 44.1
+  composite: 45.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 44.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.89
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 70.8
     catalog_earned_first_party: 20.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 42.6
     contract_governance: 22.0
-    contract_quality: 56.0
+    contract_quality: 62.5
     developer_ergonomics: 32.1
     discoverability: 71.4
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -332,7 +367,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 43.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.9
   provenance:
     conformance: first-party
     contracts:
@@ -345,9 +386,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -356,11 +397,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-tokyo/university-of-tokyo-2026-06-20T200308.png
 security:
 - kind: authentication
-  name: University Of Tokyo Authentication
+  name: University of Tokyo Authentication
   slug: university-of-tokyo-authentication
   summary_line: none/saml2 · 2 schemes
 - kind: domain-security
-  name: University Of Tokyo Domain Security
+  name: University of Tokyo Domain Security
   slug: university-of-tokyo-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: university-of-tokyo

@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Amazon Vpn Agentic Access
+  name: Amazon VPN Agentic Access
   operation_count: 1
   slug: amazon-vpn-agentic-access
   summary_line: 1 operation · 1 acting
@@ -62,7 +66,7 @@ apis:
     question: How do I call an AWS VPN operation through the EC2 Query API?
   phrasing_ops: 1
   slug: amazon-vpn-aws-vpn-api-amazon-ec2-query-api-subset-api
-artifact_total: 24
+artifact_total: 25
 asyncapis:
 - description: ''
   name: Amazon Vpn Events
@@ -75,6 +79,44 @@ collections:
   name: AWS VPN API (Amazon EC2 Query API subset)
   slug: open-amazon-vpn
 common:
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://aws.amazon.com/legal/service-terms/
+- group: design
+  href: https://artifacts.apis.io/amazon-vpn/rules/amazon-vpn-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-vpn-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpn/rules/amazon-vpn-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-vpn-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpn/json-ld/amazon-vpn-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-vpn-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-vpn/vocabulary/amazon-vpn-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-vpn-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpn/hosts/amazon-vpn-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-vpn-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpn/vendors/amazon-vpn-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-vpn-vendors.yml
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -153,14 +195,6 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
-  title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-vpn/refs/heads/main/rules/amazon-vpn-spectral-rules.yml
-- group: design
-  title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-vpn/refs/heads/main/vocabulary/amazon-vpn-vocabulary.yaml
 - group: build
   href: https://artifacts.apis.io/amazon-vpn/packages/amazon-vpn-packages.yml
   title: ''
@@ -300,11 +334,21 @@ common:
   title: ''
   type: Blog
   url: https://aws.amazon.com/blogs/networking-and-content-delivery/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-vpn/terms/amazon-vpn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-vpn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpn/compliance/amazon-vpn-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-vpn-compliance.yml
 created: '2026-03-16'
 description: 'AWS VPN solutions establish secure connections between on-premises networks, remote offices, client devices, and the AWS global network. AWS offers two types of private connectivity: AWS Site-to-Site VPN and AWS Client VPN, enabling encrypted tunnels between your network and Amazon Virtual Private Cloud.'
 examples:
 - key_count: 2
-  name: Amazon Vpn Example
+  name: Amazon VPN Example
   slug: amazon-vpn-example
 features:
 - description: Automate operational tasks with Amazon VPN.
@@ -314,7 +358,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Vpn Finops
+  name: Amazon VPN Finops
   primary_unit: connection-hour
   service_category: ''
   slug: amazon-vpn-finops
@@ -334,23 +378,35 @@ modified: '2026-09-01'
 name: Amazon VPN
 nav: Providers
 network: true
-overview: 'Amazon VPN publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS VPN API (Amazon EC2 Query API Subset) API, and 1 more. Tagged areas include Amazon Web Services, Networking, Security, VPN, and IPsec.
+overview: 'Amazon VPN publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including AWS VPN API (Amazon EC2 Query API Subset) API, and 1 more. Tagged areas include Amazon Web Services, Networking, Security, VPN, and IPsec.
 
 
-  The Amazon VPN catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
+  The Amazon VPN catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Amazon VPN''s developer surface includes authentication, developer portal, documentation, developer console, support, signup flow, changelog, and 42 more developer resources.'
+  Amazon VPN''s developer surface includes authentication, developer portal, documentation, developer console, support, signup flow, changelog, and 50 more developer resources.'
 plans:
-- name: Amazon Vpn Plans Pricing
+- name: Amazon VPN Plans Pricing
   plan_count: 5
   slug: amazon-vpn-plans-pricing
-random_paper: 23
+random_paper: 17
 rate_limits:
 - limit_count: 7
-  name: Amazon Vpn Rate Limits
+  name: Amazon VPN Rate Limits
   slug: amazon-vpn-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 94
+  extends:
+  - spectral:oas
+  name: Amazon VPN API Rules
+  rule_count: 53
+  severity_counts:
+    error: 51
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-vpn-rules
 - authorship: generated
   effective_rule_count: 52
   extends:
@@ -365,28 +421,45 @@ rules:
   slug: amazon-vpn-spectral-rules
 score:
   band: exemplar
-  composite: 74.9
+  composite: 75.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 73.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.4
   coverage:
-    artifact_dirs: 32
-    catalog_earned: 77.3
+    artifact_dirs: 41
+    catalog_earned: 78.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 37.8
+    catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
-    contract_governance: 43.2
-    contract_quality: 65.4
+    access_clarity: 89.4
+    contract_governance: 45.5
+    contract_quality: 67.2
     developer_ergonomics: 81.5
-    discoverability: 75.0
-    operational_transparency: 65.8
+    discoverability: 76.7
+    operational_transparency: 69.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 74.9
+  previous_composite: 75.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -403,8 +476,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -412,30 +485,30 @@ score:
 screenshot: https://apis.io/screenshots/amazon-vpn/amazon-vpn-2026-06-20T171844.png
 security:
 - kind: authentication
-  name: Amazon Vpn Authentication
+  name: Amazon VPN Authentication
   slug: amazon-vpn-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Vpn Domain Security
+  name: Amazon VPN Domain Security
   slug: amazon-vpn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Vpn Vulnerability Disclosure
+  name: Amazon VPN Vulnerability Disclosure
   slug: amazon-vpn-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Vpn Trust Center
+  name: Amazon VPN Trust Center
   slug: amazon-vpn-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 skill_count: 4
 skills:
-- name: Audit AWS VPN inventory in a Region
+- name: audit-aws-vpn-inventory-in-a-region
   slug: amazon-vpn-audit-vpn-inventory
-- name: Create and authorize an AWS Client VPN endpoint
+- name: create-and-authorize-an-aws-client-vpn-endpoint
   slug: amazon-vpn-create-client-vpn-endpoint
-- name: Create an AWS Site-to-Site VPN connection
+- name: create-an-aws-site-to-site-vpn-connection
   slug: amazon-vpn-create-site-to-site-vpn
-- name: Change AWS Site-to-Site VPN tunnel options safely
+- name: change-aws-site-to-site-vpn-tunnel-options-safely
   slug: amazon-vpn-rotate-tunnel-options
 slug: amazon-vpn
 tags:

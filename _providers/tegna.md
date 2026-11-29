@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.6
-  scored_at: '2026-11-06'
+  score: 10.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 33
   human_in_the_loop: 0
-  name: Tegna Agentic Access
+  name: TEGNA Agentic Access
   operation_count: 51
   slug: tegna-agentic-access
   summary_line: 51 operations · 33 acting
@@ -214,13 +218,33 @@ common:
   title: ''
   type: Blog
   url: https://www.tegna.com/feed/
+- group: commercial
+  href: https://artifacts.apis.io/tegna/terms/tegna-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tegna-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tegna/privacy/tegna-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tegna-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tegna/eligibility/tegna-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tegna-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/tegna/data-license/tegna-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tegna-data-license.yml
 created: '2026-03-24'
 description: 'TEGNA Inc. is an American broadcast, digital media, and marketing services company headquartered in Tysons, Virginia, operating as a subsidiary of Nexstar Media Group following FCC approval of the $6.2 billion acquisition in March 2026. TEGNA operates 64 full-power broadcast television stations across 51 U.S. markets, reaching approximately 39 percent of all television households. Its digital marketing portfolio includes AudienceOne first-party data targeting, OTT/CTV advertising through the Premion platform, and the TEGNA Marketing Solutions full-service agency. TEGNA runs no public developer program and publishes no developer portal: those advertising products are transacted through insertion orders, programmatic deal IDs and agency contracts. The only publicly callable, machine-readable API surfaces TEGNA serves are the WordPress REST content APIs behind its corporate site and premion.com; the Premion advertising platform API at api.premion.com is live but token-gated and
   undocumented.'
 finops:
 - has_sources: true
   method: generated
-  name: Tegna Finops
+  name: TEGNA Finops
   primary_unit: ''
   service_category: Media / Advertising
   slug: tegna-finops
@@ -231,15 +255,15 @@ modified: '2026-08-13'
 name: TEGNA
 nav: Providers
 network: true
-overview: 'TEGNA publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Broadcasting, Media, Television, Digital Advertising, and OTT.
+overview: 'TEGNA publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs. Tagged areas include Broadcasting, Media, Television, Digital Advertising, and OTT.
 
 
   The TEGNA catalog on APIs.io includes 2 Spectral governance rulesets.
 
 
-  TEGNA''s developer surface includes authentication, documentation, support, engineering blog, and 29 more developer resources.'
+  TEGNA''s developer surface includes authentication, documentation, support, engineering blog, and 33 more developer resources.'
 plans:
-- name: Tegna Plans Pricing
+- name: TEGNA Plans Pricing
   plan_count: 1
   slug: tegna-plans-pricing
 press:
@@ -258,10 +282,10 @@ press:
 - date: ''
   title: Nexstar Media Group, Inc. Enters into Definitive Agreement ...
   url: https://www.nexstar.tv/nexstar-media-group-inc-enters-into-definitive-agreement-to-acquire-tegna-inc-for-6-2-billion-in-accretive-transaction/
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Tegna Rate Limits
+  name: TEGNA Rate Limits
   slug: tegna-rate-limits
 rules:
 - authorship: generated
@@ -288,10 +312,27 @@ rules:
     warn: 6
   slug: tegna-rules
 score:
-  band: emerging
-  composite: 26.0
+  band: thin
+  composite: 26.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.45
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 34
     catalog_earned: 54.0
     catalog_earned_first_party: 8.0
     catalog_gap: 61.0
@@ -299,12 +340,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 1.7
+    contract_quality: 2.0
     developer_ergonomics: 30.4
     discoverability: 69.6
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -312,7 +353,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.0
+  previous_composite: 26.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -328,9 +369,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -338,11 +379,11 @@ score:
 screenshot: https://apis.io/screenshots/tegna/tegna-2026-06-20T195014.png
 security:
 - kind: authentication
-  name: Tegna Authentication
+  name: TEGNA Authentication
   slug: tegna-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Tegna Domain Security
+  name: TEGNA Domain Security
   slug: tegna-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2
@@ -360,7 +401,7 @@ tags:
 - OTT
 - CTV
 - Local News
-- content-api
+- Content API
 - Fortune 500
 website: https://www.tegna.com
 ---

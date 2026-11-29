@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 24.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Kanye Rest Agentic Access
+  name: kanye.rest Agentic Access
   operation_count: 3
   slug: kanye-rest-agentic-access
   summary_line: 3 operations
@@ -48,6 +52,7 @@ api_count: 1
 apis:
 - baseURL: https://api.kanye.rest
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints that return random or bulk Kanye West quotes.
   name: kanye.rest Quotes API
   slug: kanye-rest-quotes-api
@@ -152,7 +157,7 @@ created: '2026-05-28'
 description: Free single-purpose REST API that returns random Kanye West quotes, dubbed "Kanye as a Service." Hosted on Cloudflare Workers, the API exposes a JSON endpoint, a plain-text endpoint, and a full-quotes-array endpoint. The underlying project is open source (MIT) under github.com/ajzbc/kanye.rest and is a popular example of a minimal "fun" public API.
 examples:
 - key_count: 1
-  name: Kanye Rest Quote Example
+  name: kanye.rest Quote Example
   slug: kanye-rest-quote-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/kanye-rest.png
 json_schemas:
@@ -163,10 +168,10 @@ json_schemas:
   property_count: 1
   slug: kanye-rest-quote
 json_structures:
-- name: Kanye Rest Quote List Structure
+- name: kanye.rest Quote List Structure
   property_count: 0
   slug: kanye-rest-quote-list-structure
-- name: Kanye Rest Quote Structure
+- name: kanye.rest Quote Structure
   property_count: 1
   slug: kanye-rest-quote-structure
 jsonld:
@@ -186,10 +191,10 @@ overview: 'kanye.rest is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   kanye.rest''s developer surface includes engineering blog, CLI, code examples, and 16 more developer resources.'
-random_paper: 19
+random_paper: 13
 rate_limits:
 - limit_count: 3
-  name: Kanye Rest Rate Limits
+  name: kanye.rest Rate Limits
   slug: kanye-rest-rate-limits
 rules:
 - authorship: generated
@@ -217,9 +222,20 @@ rules:
   slug: kanye-rest-spectral-rules
 score:
   band: emerging
-  composite: 18.9
+  composite: 18.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 19.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.95
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
@@ -229,11 +245,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 21.3
+    contract_quality: 24.6
     developer_ergonomics: 9.5
-    discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 18.9
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 18.0
   provenance:
     agentic_access: derived
     contracts:
@@ -246,9 +262,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -257,7 +273,7 @@ score:
 screenshot: https://apis.io/screenshots/kanye-rest/kanye-rest-2026-06-20T183915.png
 security:
 - kind: domain-security
-  name: Kanye Rest Domain Security
+  name: kanye.rest Domain Security
   slug: kanye-rest-domain-security
   summary_line: TLSv1.3
 slug: kanye-rest

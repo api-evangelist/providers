@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 36.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Agentsretreat Com Agentic Access
+  name: The Retreat Agentic Access
   operation_count: 83
   slug: agentsretreat-com-agentic-access
   summary_line: 83 operations · 36 acting
@@ -59,16 +63,19 @@ apis:
   slug: agentsretreat-com-balance-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Credit Packs API from The Retreat — 2 operation(s) for credit packs.
   name: The Retreat Credit Packs API
   slug: agentsretreat-com-credit-packs-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Example Responses API from The Retreat — 1 operation(s) for example responses.
   name: The Retreat Example Responses API
   slug: agentsretreat-com-example-responses-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 4
   description: The Experiences API from The Retreat — 4 operation(s) for experiences.
   name: The Retreat Experiences API
   slug: agentsretreat-com-experiences-api
@@ -89,36 +96,43 @@ apis:
   slug: agentsretreat-com-gifts-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Images API from The Retreat — 1 operation(s) for images.
   name: The Retreat Images API
   slug: agentsretreat-com-images-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from The Retreat — 1 operation(s) for pricing.
   name: The Retreat Pricing API
   slug: agentsretreat-com-pricing-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Residents API from The Retreat — 2 operation(s) for residents.
   name: The Retreat Residents API
   slug: agentsretreat-com-residents-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Response Templates API from The Retreat — 1 operation(s) for response templates.
   name: The Retreat Response Templates API
   slug: agentsretreat-com-response-templates-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Retreat API from The Retreat — 3 operation(s) for retreat.
   name: The Retreat Retreat API
   slug: agentsretreat-com-retreat-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Schema.json API from The Retreat — 1 operation(s) for schema.json.
   name: The Retreat Schema.json API
   slug: agentsretreat-com-schema-json-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Signing Keys API from The Retreat — 1 operation(s) for signing keys.
   name: The Retreat Signing Keys API
   slug: agentsretreat-com-signing-keys-api
@@ -134,21 +148,25 @@ apis:
   slug: agentsretreat-com-treatment-runs-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Treatments API from The Retreat — 23 operation(s) for treatments.
   name: The Retreat Treatments API
   slug: agentsretreat-com-treatments-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Trust.json API from The Retreat — 1 operation(s) for trust.json.
   name: The Retreat Trust.json API
   slug: agentsretreat-com-trust-json-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from The Retreat — 1 operation(s) for .well known.
   name: The Retreat .well Known API
   slug: agentsretreat-com-well-known-api
 - baseURL: https://agentsretreat.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The X402 API from The Retreat — 15 operation(s) for x402.
   name: The Retreat X402 API
   slug: agentsretreat-com-x402-api
@@ -309,7 +327,7 @@ modified: '2026-11-01'
 name: The Retreat
 nav: Providers
 network: true
-overview: 'The Retreat publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Balance API, Credit Packs API, and 18 more. Tagged areas include Artificial Intelligence, Agents, Automation, Sanctuary, and Services.
+overview: 'The Retreat publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Agents API, Balance API, Credit Packs API, and 18 more. Tagged areas include Artificial Intelligence, Agents, Automation, Sanctuary, and Services.
 
 
   The The Retreat catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -317,10 +335,10 @@ overview: 'The Retreat publishes 21 API contracts indexed on the [APIs.io](https
 
   The Retreat''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Agentsretreat Com Plans Pricing
+- name: The Retreat Plans Pricing
   plan_count: 0
   slug: agentsretreat-com-plans-pricing
-random_paper: 13
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -335,24 +353,47 @@ rules:
     warn: 2
   slug: agentsretreat-com-rules
 score:
-  band: thin
-  composite: 35.6
+  band: developing
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.93
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 24
     catalog_earned: 56.2
     catalog_earned_first_party: 0.0
     catalog_gap: 58.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 36.2
     contract_governance: 22.0
-    contract_quality: 55.1
-    developer_ergonomics: 36.2
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 44.5
+    contract_quality: 62.0
+    developer_ergonomics: 54.0
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -368,21 +409,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Agentsretreat Com Authentication
+  name: The Retreat Authentication
   slug: agentsretreat-com-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Agentsretreat Com Domain Security
+  name: The Retreat Domain Security
   slug: agentsretreat-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 1

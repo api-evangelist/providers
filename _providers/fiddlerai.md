@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API (v3) for the Fiddler AI Observability platform — projects, models, applications, events, traces/sessions/spans, evaluators, alert rules, guardrails, custom metrics, and jobs. Resource-oriente
@@ -182,12 +186,37 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/fiddlerai-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/fiddlerai/terms/fiddlerai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/fiddlerai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/fiddlerai/privacy/fiddlerai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fiddlerai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/fiddlerai/compliance/fiddlerai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/fiddlerai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/fiddlerai/eligibility/fiddlerai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/fiddlerai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/fiddlerai/ai-preferences/fiddlerai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/fiddlerai-ai-preferences.yml
 created: '2026-07-17'
 description: Fiddler AI is an enterprise AI Observability and Security platform — an "AI Control Plane" for AI agents, LLM applications, and traditional ML models. It delivers unified monitoring, real-time guardrails (safety, hallucination/faithfulness, and PII/sensitive-data detection), evaluation and experiments, drift and performance tracking, LLM-as-a-Judge custom evaluators, alerting, and governance/compliance across the AI lifecycle. Fiddler exposes a REST API (v3), an official Python client (fiddler-client), OpenTelemetry-native ingestion, and a remote MCP server for agent-native access to observability data.
 finops:
 - has_sources: true
   method: derived
-  name: Fiddlerai Finops
+  name: fiddler.ai Finops
   primary_unit: trace
   service_category: ''
   slug: fiddlerai-finops
@@ -207,17 +236,28 @@ overview: 'fiddler.ai is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The fiddler.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  fiddler.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 22 more developer resources.'
+  fiddler.ai''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 27 more developer resources.'
 plans:
-- name: Fiddlerai Plans Pricing
+- name: fiddler.ai Plans Pricing
   plan_count: 3
   slug: fiddlerai-plans-pricing
-random_paper: 20
+random_paper: 22
 score:
   band: strong
-  composite: 55.3
+  composite: 54.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 53.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.4
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 50.0
     catalog_earned_first_party: 12.0
     catalog_gap: 65.0
@@ -225,13 +265,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 68.3
-    operational_transparency: 34.2
-  previous_composite: 55.3
+    operational_transparency: 33.3
+  previous_composite: 54.4
   provenance:
     conformance: first-party
     mcp: first-party
@@ -244,9 +284,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -255,15 +295,15 @@ score:
 screenshot: https://apis.io/screenshots/fiddlerai/fiddlerai-2026-07-25T214413.png
 security:
 - kind: authentication
-  name: Fiddlerai Authentication
+  name: fiddler.ai Authentication
   slug: fiddlerai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Fiddlerai Domain Security
+  name: fiddler.ai Domain Security
   slug: fiddlerai-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: trust-center
-  name: Fiddlerai Trust Center
+  name: fiddler.ai Trust Center
   slug: fiddlerai-trust-center
   summary_line: SOC 2 Type II, HIPAA
 slug: fiddlerai

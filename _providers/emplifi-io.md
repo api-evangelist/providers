@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 33.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
@@ -247,12 +251,42 @@ common:
   title: ''
   type: TermsOfService
   url: https://emplifi.io/legal/website-terms-of-use/
+- group: commercial
+  href: https://artifacts.apis.io/emplifi-io/terms/emplifi-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/emplifi-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/emplifi-io/privacy/emplifi-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/emplifi-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/emplifi-io/compliance/emplifi-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/emplifi-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/emplifi-io/eligibility/emplifi-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/emplifi-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/emplifi-io/ai-preferences/emplifi-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/emplifi-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/emplifi-io/data-license/emplifi-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/emplifi-io-data-license.yml
 created: '2026-07-17'
 description: Emplifi (formerly Socialbakers) is a unified social customer experience platform combining social marketing, commerce and care. Socialbakers was a pioneering social media analytics and marketing platform, founded 2008 in Prague, that let brands and agencies benchmark, measure and optimize their presence across Facebook, Instagram, X/Twitter, YouTube, LinkedIn, Pinterest, TikTok and Snapchat; it joined Astute and rebranded as Emplifi in 2021 (socialbakers.com now redirects to emplifi.io). This record was listed as Socialbakers until 2026-09-24. The former Socialbakers Public API lives on as the Emplifi Public API (v3) at api.emplifi.io, exposing profile and post metrics, published content, social listening, community engagement, Facebook Ads, digital asset management and customer care data. Authentication is HTTP Basic (API token/secret) or OAuth 2.0 authorization code, with hourly rate limits and cursor-paginated content endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Emplifi Io Finops
+  name: Emplifi Finops
   primary_unit: subscription
   service_category: ''
   slug: emplifi-io-finops
@@ -263,21 +297,21 @@ modified: '2026-08-13'
 name: Emplifi
 nav: Providers
 network: true
-overview: 'Emplifi publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ads API, Assets API, Care API, and 5 more. Tagged areas include Company, Marketing, Social Media, Analytics, and Social Media Analytics.
+overview: 'Emplifi publishes 9 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Ads API, Assets API, Care API, and 5 more. Tagged areas include Company, Marketing, Social Media, Analytics, and Social Media Analytics.
 
 
   The Emplifi catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Emplifi''s developer surface includes changelog, release notes, documentation, API reference, getting-started guide, support, engineering blog, and 22 more developer resources.'
+  Emplifi''s developer surface includes changelog, release notes, documentation, API reference, getting-started guide, support, engineering blog, and 28 more developer resources.'
 plans:
-- name: Emplifi Io Price Estimates
+- name: Emplifi Price Estimates
   plan_count: 0
   slug: emplifi-io-price-estimates
 - name: Socialbakers Plans Pricing
   plan_count: 9
   slug: socialbakers-plans-pricing
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 2
   name: Socialbakers Rate Limits
@@ -296,7 +330,7 @@ rules:
     warn: 2
   slug: emplifi-io-rules
 scopes:
-- name: Emplifi Io Scopes
+- name: Emplifi Scopes
   scope_count: 0
   slug: emplifi-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
@@ -306,23 +340,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 47.8
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.1
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 40
     catalog_earned: 55.5
     catalog_earned_first_party: 8.0
     catalog_gap: 59.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 13.9
+    contract_quality: 15.7
     developer_ergonomics: 58.9
     discoverability: 78.6
-    operational_transparency: 55.3
-  previous_composite: 49.4
+    operational_transparency: 57.1
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -338,9 +389,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

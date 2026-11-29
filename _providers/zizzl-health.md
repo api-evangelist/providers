@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: served
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 11.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -80,6 +84,31 @@ common:
   title: ''
   type: TermsOfUse
   url: https://app.termly.io/policy-viewer/policy.html?policyUUID=834e242c-caf7-4b17-8995-0ba4d33d8c60
+- group: commercial
+  href: https://artifacts.apis.io/zizzl-health/terms/zizzl-health-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zizzl-health-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zizzl-health/privacy/zizzl-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zizzl-health-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zizzl-health/eligibility/zizzl-health-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zizzl-health-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zizzl-health/ai-preferences/zizzl-health-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zizzl-health-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zizzl-health/data-license/zizzl-health-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zizzl-health-data-license.yml
 created: '2026-10-21'
 description: Zizzl Health provides an Individual Coverage Health Reimbursement Arrangement (ICHRA) administration service that enables employers to set budgeted contributions for employee‑selected individual health coverage. The platform is built for brokers, who remain central to the employer‑broker‑employee relationship, and includes enrollment, reimbursement, reporting, and payroll connectivity tools.
 layout: provider
@@ -90,24 +119,35 @@ network: true
 overview: 'Zizzl Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Health, Telehealth, Remote Monitoring, AI Analytics, and Healthcare API.
 
 
-  Zizzl Health''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
+  Zizzl Health''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
 random_paper: 6
 score:
-  band: minimal
-  composite: 9.1
+  band: emerging
+  composite: 13.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.18
+      facet: regulatory
+      mean: 12.1
+      score: 10.9
+      weight: 0.15
+    base: 13.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.04
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.5
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 6.0
+    developer_ergonomics: 11.9
     discoverability: 44.6
     operational_transparency: 0.0
   needs_work:
@@ -116,15 +156,16 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 11.6
+  previous_composite: 13.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 14.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

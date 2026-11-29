@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Clinical Trials Gov Agentic Access
+  name: ClinicalTrials.gov Agentic Access
   operation_count: 9
   slug: clinical-trials-gov-agentic-access
   summary_line: 9 operations
@@ -63,16 +67,19 @@ apis:
   slug: aact
 - baseURL: https://clinicaltrials.gov/api/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Stats API from ClinicalTrials.gov — 3 operation(s) for stats.
   name: ClinicalTrials.gov Stats API
   slug: clinical-trials-gov-stats-api
 - baseURL: https://clinicaltrials.gov/api/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: The Studies API from ClinicalTrials.gov — 5 operation(s) for studies.
   name: ClinicalTrials.gov Studies API
   slug: clinical-trials-gov-studies-api
 - baseURL: https://clinicaltrials.gov/api/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: The Version API from ClinicalTrials.gov — 1 operation(s) for version.
   name: ClinicalTrials.gov Version API
   slug: clinical-trials-gov-version-api
@@ -91,6 +98,11 @@ collections:
   name: ClinicalTrials.gov Data API v2
   slug: open-clinical-trials-gov
 common:
+- group: other
+  href: https://artifacts.apis.io/clinical-trials-gov/capabilities/clinical-trials-gov-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/clinical-trials-gov-capability-edges.yml
 - group: commercial
   title: ''
   type: Pricing
@@ -239,6 +251,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/clinical-trials-gov/terms/clinical-trials-gov-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/clinical-trials-gov-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/clinical-trials-gov/eligibility/clinical-trials-gov-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/clinical-trials-gov-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/clinical-trials-gov/data-license/clinical-trials-gov-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/clinical-trials-gov-data-license.yml
 created: '2024-01-01'
 description: ClinicalTrials.gov is the U.S. National Institutes of Health (NIH) registry and results database of publicly and privately supported clinical studies of human participants conducted around the world. Operated by the National Library of Medicine (NLM), it provides a modern REST API (data-api v2) that returns study records, study metadata, search areas, and field definitions in JSON. The predecessor classic API remains available for legacy consumers but is being phased out in favor of the v2 API. Data is in the public domain and freely accessible without authentication.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/clinical-trials-gov.png
@@ -256,21 +283,21 @@ modified: '2026-10-06'
 name: ClinicalTrials.gov
 nav: Providers
 network: true
-overview: 'ClinicalTrials.gov publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Stats API, Studies API, Version API, and 3 more. Tagged areas include Clinical Trials, Government, Health, NIH, and Open Data.
+overview: 'ClinicalTrials.gov publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Stats API, Studies API, Version API, and 3 more. Tagged areas include Clinical Trials, Government, Health, NIH, and Open Data.
 
 
   The ClinicalTrials.gov catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ClinicalTrials.gov''s developer surface includes pricing, engineering blog, documentation, developer portal, API reference, getting-started guide, support, and 26 more developer resources.'
+  ClinicalTrials.gov''s developer surface includes pricing, engineering blog, documentation, developer portal, API reference, getting-started guide, support, and 30 more developer resources.'
 plans:
-- name: Clinical Trials Gov Plans Pricing
+- name: ClinicalTrials.gov Plans Pricing
   plan_count: 1
   slug: clinical-trials-gov-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
-  name: Clinical Trials Gov Rate Limits
+  name: ClinicalTrials.gov Rate Limits
   slug: clinical-trials-gov-rate-limits
 rules:
 - authorship: unmarked
@@ -287,23 +314,34 @@ rules:
   slug: clinical-trials-gov-rules
 score:
   band: thin
-  composite: 34.3
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.21
+      facet: regulatory
+      mean: 13.3
+      score: 14.7
+      weight: 0.15
+    base: 35.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.44
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 30
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.1
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 42.0
+    contract_quality: 47.7
     developer_ergonomics: 30.4
-    discoverability: 65.2
+    discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 36.4
+  previous_composite: 35.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -319,9 +357,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -330,11 +368,11 @@ score:
 screenshot: https://apis.io/screenshots/clinical-trials-gov/clinical-trials-gov-2026-06-20T174525.png
 security:
 - kind: authentication
-  name: Clinical Trials Gov Authentication
+  name: ClinicalTrials.gov Authentication
   slug: clinical-trials-gov-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Clinical Trials Gov Domain Security
+  name: ClinicalTrials.gov Domain Security
   slug: clinical-trials-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

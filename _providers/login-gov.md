@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Login Gov Agentic Access
+  name: Login.gov Agentic Access
   operation_count: 9
   slug: login-gov-agentic-access
   summary_line: 9 operations · 2 acting
@@ -63,6 +67,7 @@ apis:
   slug: login-gov-authorization-api
 - baseURL: https://secure.login.gov
   baseurl_source: declared
+  conformant_ops: 2
   description: OIDC discovery and public key endpoints.
   name: Login.gov Discovery API
   slug: login-gov-discovery-api
@@ -240,17 +245,22 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/login-gov-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/login-gov/privacy/login-gov-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/login-gov-privacy-policy.yml
 created: '2026-05-25'
 description: Login.gov is the U.S. federal government's secure single sign-on and identity verification service for the public, operated by the General Services Administration's Technology Transformation Services (GSA TTS). Relying parties — federal, and in some cases state and local — federate user authentication to Login.gov via OpenID Connect (iGov profile) or SAML 2.0, with support for IAL1 (auth-only) and IAL2 (identity-verified) assurance and AAL2 multi-factor authentication including phishing-resistant and PIV/CAC authenticators.
 examples:
 - key_count: 2
-  name: Login Gov Token Exchange Example
+  name: Login.gov Token Exchange Example
   slug: login-gov-token-exchange-example
 - key_count: 9
-  name: Login Gov Userinfo Ial1 Example
+  name: Login.gov Userinfo Ial1 Example
   slug: login-gov-userinfo-ial1-example
 - key_count: 16
-  name: Login Gov Userinfo Ial2 Example
+  name: Login.gov Userinfo Ial2 Example
   slug: login-gov-userinfo-ial2-example
 features:
 - Single account for the public to access participating federal services
@@ -285,21 +295,21 @@ modified: '2026-09-16'
 name: Login.gov
 nav: Providers
 network: true
-overview: 'Login.gov publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Authorization API, Discovery API, and 4 more. Tagged areas include Government, Federal, GSA, Identity, and Authentication.
+overview: 'Login.gov publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Authentication API, Authorization API, Discovery API, and 4 more. Tagged areas include Government, Federal, GSA, Identity, and Authentication.
 
 
   The Login.gov catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Login.gov''s developer surface includes authentication, developer portal, documentation, signup flow, getting-started guide, sandbox, engineering blog, and 22 more developer resources.'
+  Login.gov''s developer surface includes authentication, developer portal, documentation, signup flow, getting-started guide, sandbox, engineering blog, and 23 more developer resources.'
 plans:
-- name: Login Gov Plans Pricing
+- name: Login.gov Plans Pricing
   plan_count: 2
   slug: login-gov-plans-pricing
-random_paper: 2
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Login Gov Rate Limits
+  name: Login.gov Rate Limits
   slug: login-gov-rate-limits
 rules:
 - authorship: generated
@@ -327,9 +337,26 @@ rules:
   slug: login-gov-rules
 score:
   band: developing
-  composite: 46.9
+  composite: 49.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.98
+      facet: regulatory
+      mean: 13.3
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.06
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
@@ -337,13 +364,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 27.3
-    contract_quality: 56.7
+    contract_quality: 64.7
     developer_ergonomics: 50.0
     discoverability: 66.1
-    operational_transparency: 44.7
-  previous_composite: 46.9
+    operational_transparency: 47.6
+  previous_composite: 49.1
   provenance:
     agentic_access: derived
     contracts:
@@ -357,8 +384,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -366,15 +393,15 @@ score:
 screenshot: https://apis.io/screenshots/login-gov/login-gov-2026-06-20T184653.png
 security:
 - kind: authentication
-  name: Login Gov Authentication
+  name: Login.gov Authentication
   slug: login-gov-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Login Gov Domain Security
+  name: Login.gov Domain Security
   slug: login-gov-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Login Gov Vulnerability Disclosure
+  name: Login.gov Vulnerability Disclosure
   slug: login-gov-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 slug: login-gov

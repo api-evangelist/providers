@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,11 +53,13 @@ api_count: 1
 apis:
 - baseURL: https://www.fema.gov/api/open
   baseurl_source: declared
+  conformant_ops: 1
   description: OpenFEMA dataset metadata
   name: United States Fire Administration Datasets API
   slug: united-states-fire-administration-datasets-api
 - baseURL: https://www.fema.gov/api/open
   baseurl_source: declared
+  conformant_ops: 0
   description: FEMA disaster declaration data
   name: United States Fire Administration Disaster Declarations API
   slug: united-states-fire-administration-disaster-declarations-api
@@ -146,7 +152,7 @@ modified: '2026-10-06'
 name: United States Fire Administration
 nav: Providers
 network: true
-overview: 'United States Fire Administration publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Datasets API and Disaster Declarations API. Tagged areas include Federal Government, Fire Safety, Emergency Management, Public Safety, and FEMA.
+overview: 'United States Fire Administration publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Datasets API and Disaster Declarations API. Tagged areas include Federal Government, Fire Safety, Emergency Management, Public Safety, and FEMA.
 
 
   The United States Fire Administration catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -157,7 +163,7 @@ plans:
 - name: United States Fire Administration Plans Pricing
   plan_count: 3
   slug: united-states-fire-administration-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 5
   name: United States Fire Administration Rate Limits
@@ -187,7 +193,18 @@ rules:
   slug: united-states-fire-administration-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 27.1
+  composite: 27.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.26
+      facet: regulatory
+      mean: 13.3
+      score: 4.9
+      weight: 0.15
+    base: 28.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.98
   coverage:
     artifact_dirs: 17
     catalog_earned: 54.3
@@ -197,18 +214,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 9.8
-    contract_quality: 51.4
+    contract_quality: 55.9
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 27.1
+  previous_composite: 27.0
   provenance:
     agentic_access: derived
     contracts:
@@ -221,9 +238,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

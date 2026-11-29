@@ -15,38 +15,41 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
-  band_gated_from: agent-native
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: self
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 40.3
-  scored_at: '2026-11-06'
+  score: 48.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 1
-  name: Ace Bl Tech Agentic Access
+  name: Ace AI Assistant Agentic Access
   operation_count: 38
   slug: ace-bl-tech-agentic-access
   summary_line: 38 operations · 17 acting · 1 human-in-the-loop
@@ -54,6 +57,7 @@ api_count: 2
 apis:
 - baseURL: https://ace-bl.tech
   baseurl_source: declared
+  conformant_ops: 0
   description: The Agent API from Ace AI Assistant — 13 operation(s) for agent.
   name: Ace AI Assistant Agent API
   slug: ace-bl-tech-agent-api
@@ -64,6 +68,7 @@ apis:
   slug: ace-bl-tech-apps-api
 - baseURL: https://tryacee.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Catalog API from Ace AI Assistant — 1 operation(s) for catalog.
   name: Ace AI Assistant Catalog API
   slug: ace-bl-tech-catalog-api
@@ -107,7 +112,7 @@ apis:
   description: The Triggers API from Ace AI Assistant — 3 operation(s) for triggers.
   name: Ace AI Assistant Triggers API
   slug: ace-bl-tech-triggers-api
-artifact_total: 22
+artifact_total: 23
 common:
 - group: agent
   href: https://artifacts.apis.io/ace-bl-tech/agentic-access/ace-bl-tech-agentic-access.yml
@@ -245,6 +250,31 @@ common:
   title: ''
   type: Support
   url: https://tryacee.com/support
+- group: commercial
+  href: https://artifacts.apis.io/ace-bl-tech/terms/ace-bl-tech-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ace-bl-tech-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ace-bl-tech/privacy/ace-bl-tech-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ace-bl-tech-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ace-bl-tech/eligibility/ace-bl-tech-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ace-bl-tech-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ace-bl-tech/ai-preferences/ace-bl-tech-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ace-bl-tech-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ace-bl-tech/data-license/ace-bl-tech-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ace-bl-tech-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -262,6 +292,14 @@ coverage:
   state: gated
 created: '2026-10-31'
 description: Ace AI Assistant provides an AI‑powered personal assistant for macOS, Windows, iPhone, and iPad. It captures screen content, transcribes speech, generates notes, flashcards, and helps draft documents across popular apps. Users can access the service via desktop apps, a web portal, and mobile apps, with flexible credit‑based pricing plans. The platform emphasizes privacy, offering optional integration with existing AI subscriptions like Claude, ChatGPT, or Grok.
+finops:
+- has_sources: true
+  method: derived
+  name: Ace AI Assistant Finops
+  primary_unit: seat
+  service_category: ''
+  slug: ace-bl-tech-finops
+  template: false
 image: https://tryacee.com/ace-home/og/og-dark-blue-1200x630.jpg
 json_schemas:
 - name: App
@@ -287,18 +325,18 @@ modified: '2026-10-31'
 name: Ace AI Assistant
 nav: Providers
 network: true
-overview: 'Ace AI Assistant publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Apps API, Catalog API, and 8 more. Tagged areas include Artificial Intelligence, Productivity, Assistant, macOS, and Windows.
+overview: 'Ace AI Assistant publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Agent API, Apps API, Catalog API, and 8 more. Tagged areas include Artificial Intelligence, Productivity, Assistant, macOS, and Windows.
 
 
   The Ace AI Assistant catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Ace AI Assistant''s developer surface includes pricing, changelog, authentication, documentation, support, and 24 more developer resources.'
+  Ace AI Assistant''s developer surface includes pricing, changelog, authentication, documentation, support, and 29 more developer resources.'
 plans:
-- name: Ace Bl Tech Plans Pricing
+- name: Ace AI Assistant Plans Pricing
   plan_count: 9
   slug: ace-bl-tech-plans-pricing
-random_paper: 5
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -314,23 +352,46 @@ rules:
   slug: ace-bl-tech-rules
 score:
   band: developing
-  composite: 40.9
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.24
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 71.8
+    artifact_dirs: 32
+    catalog_earned: 74.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.3
+    catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 57.5
-    developer_ergonomics: 23.8
-    discoverability: 65.0
-    operational_transparency: 13.2
-  previous_composite: 48.7
+    contract_quality: 64.6
+    developer_ergonomics: 35.7
+    discoverability: 85.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -345,25 +406,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Ace Bl Tech Authentication
+  name: Ace AI Assistant Authentication
   slug: ace-bl-tech-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Ace Bl Tech Domain Security
+  name: Ace AI Assistant Domain Security
   slug: ace-bl-tech-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ace Bl Tech Vulnerability Disclosure
+  name: Ace AI Assistant Vulnerability Disclosure
   slug: ace-bl-tech-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ace-bl-tech

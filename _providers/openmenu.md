@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Openmenu Agentic Access
+  name: OpenMenu Agentic Access
   operation_count: 7
   slug: openmenu-agentic-access
   summary_line: 7 operations
@@ -71,6 +75,7 @@ apis:
   slug: openmenu-ingredients-api
 - baseURL: https://www.openmenu.com/api/v2/
   baseurl_source: declared
+  conformant_ops: 1
   description: Full restaurant profiles and geographic listings.
   name: OpenMenu Restaurants API
   slug: openmenu-restaurants-api
@@ -157,19 +162,34 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.openmenu.com/tos-api.php
+- group: commercial
+  href: https://artifacts.apis.io/openmenu/terms/openmenu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openmenu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openmenu/eligibility/openmenu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openmenu-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/openmenu/data-license/openmenu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openmenu-data-license.yml
 created: '2026-06-02'
 description: OpenMenu provides structured menu data and menu publishing for restaurants, built on the open OpenMenu Format specification. Its public REST API helps developers locate restaurants, menus, and menu items, returning structured data including names, descriptions, prices, locations, and dietary attributes such as vegan, vegetarian, halal, kosher, and gluten-free. The standard API covers search, restaurant, location, deals, and ingredients endpoints, while an Enhanced enterprise tier adds DishDNA machine-learning analysis, trends, heatmaps, and gap analysis. The API offers a sandbox mode (s=sample / id=sample), API key authentication via the key query parameter, and tiered pricing from a free plan up to enterprise on a daily/monthly credit model.
 examples:
 - key_count: 2
-  name: Openmenu Restaurant Example
+  name: OpenMenu Restaurant Example
   slug: openmenu-restaurant-example
 - key_count: 2
-  name: Openmenu Search Example
+  name: OpenMenu Search Example
   slug: openmenu-search-example
 finops:
 - has_sources: true
   method: derived
-  name: Openmenu Finops
+  name: OpenMenu Finops
   primary_unit: api calls
   service_category: ''
   slug: openmenu-finops
@@ -186,7 +206,7 @@ json_schemas:
   property_count: 7
   slug: openmenu-restaurant
 json_structures:
-- name: Openmenu Menu Item Structure
+- name: OpenMenu Menu Item Structure
   property_count: 12
   slug: openmenu-menu-item-structure
 jsonld:
@@ -199,24 +219,24 @@ modified: '2026-10-06'
 name: OpenMenu
 nav: Providers
 network: true
-overview: 'OpenMenu publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Deals API, Ingredients API, and 3 more. Tagged areas include Restaurant, Menus, Menu Data, Search, and Nutrition.
+overview: 'OpenMenu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Analytics API, Deals API, Ingredients API, and 3 more. Tagged areas include Restaurant, Menus, Menu Data, Search, and Nutrition.
 
 
   The OpenMenu catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  OpenMenu''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, and 8 more developer resources.'
+  OpenMenu''s developer surface includes engineering blog, authentication, documentation, API reference, signup flow, and 11 more developer resources.'
 plans:
-- name: Openmenu Plans Pricing
+- name: OpenMenu Plans Pricing
   plan_count: 11
   slug: openmenu-plans-pricing
-- name: Openmenu Price Estimates
+- name: OpenMenu Price Estimates
   plan_count: 0
   slug: openmenu-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Openmenu Rate Limits
+  name: OpenMenu Rate Limits
   slug: openmenu-rate-limits
 rules:
 - authorship: generated
@@ -244,9 +264,20 @@ rules:
   slug: openmenu-rules
 score:
   band: developing
-  composite: 47.5
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 47.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.78
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 26
     catalog_earned: 78.0
     catalog_earned_first_party: 12.0
     catalog_gap: 37.0
@@ -254,13 +285,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 59.6
     contract_governance: 27.3
-    contract_quality: 62.3
+    contract_quality: 69.8
     developer_ergonomics: 42.9
     discoverability: 66.1
     operational_transparency: 0.0
-  previous_composite: 47.5
+  previous_composite: 47.8
   provenance:
     agentic_access: derived
     contracts:
@@ -273,9 +304,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -284,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/openmenu/openmenu-2026-06-20T191015.png
 security:
 - kind: authentication
-  name: Openmenu Authentication
+  name: OpenMenu Authentication
   slug: openmenu-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openmenu Domain Security
+  name: OpenMenu Domain Security
   slug: openmenu-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: openmenu

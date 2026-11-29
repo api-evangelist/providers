@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 3
@@ -55,41 +59,163 @@ apis:
   baseurl_source: declared
   description: Analytics query operations
   name: Unkey Analytics API
+  phrasing_intents:
+  - id: analytics.getVerifications
+    intent: Query key verification analytics with SQL
+    question: Can I run a custom SQL query against my key verification analytics?
+  phrasing_ops: 1
   slug: unkey-analytics-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
   description: Deployment operations
   name: Unkey Deploy API
+  phrasing_intents:
+  - id: deploy.createDeployment
+    intent: Deploy a Docker image to a branch
+    question: How do I deploy a Docker image to a Git branch?
+  - id: deploy.getDeployment
+    intent: Get a deployment's status and steps
+    question: Has my deployment succeeded or failed?
+  phrasing_ops: 2
   slug: unkey-deploy-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
   description: Identity management operations
   name: Unkey Identities API
+  phrasing_intents:
+  - id: identities.createIdentity
+    intent: Create an identity to group API keys
+    question: How do I group several API keys under one identity?
+  - id: identities.deleteIdentity
+    intent: Permanently delete an identity
+    question: How do I permanently remove an identity?
+  - id: identities.getIdentity
+    intent: Get an identity by external ID
+    question: How do I check if an identity exists?
+  - id: identities.listIdentities
+    intent: List all identities in the workspace
+    question: Which identities exist in my workspace?
+  - id: identities.updateIdentity
+    intent: Update an identity's metadata and rate limits
+    question: How do I change an identity's rate limits?
+  phrasing_ops: 5
   slug: unkey-identities-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
   description: API key management operations
   name: Unkey Keys API
+  phrasing_intents:
+  - id: keys.addPermissions
+    intent: Add permissions to an API key
+    question: How do I grant an existing key an extra permission without touching its roles?
+  - id: keys.addRoles
+    intent: Add roles to an API key
+    question: How do I attach a role to an existing key?
+  - id: keys.createKey
+    intent: Create an API key
+    question: How do I generate a new API key for a user?
+  - id: keys.deleteKey
+    intent: Delete an API key
+    question: How do I permanently remove an API key?
+  - id: keys.getKey
+    intent: Get an API key's details
+    question: What permissions and roles does a given key have?
+  - id: keys.migrateKeys
+    intent: Migrate keys into an API
+    question: How do I move keys from my old system into an API?
+  - id: keys.removePermissions
+    intent: Remove permissions from an API key
+    question: How do I take a permission away from a key?
+  - id: keys.removeRoles
+    intent: Remove roles from an API key
+    question: How do I detach a role from a key?
+  phrasing_ops: 15
   slug: unkey-keys-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Health check operations
   name: Unkey Liveness API
+  phrasing_intents:
+  - id: liveness
+    intent: Check the Unkey API health
+    question: Is the Unkey API up and ready to accept requests?
+  phrasing_ops: 1
   slug: unkey-liveness-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
   description: Permission and role management operations
   name: Unkey Permissions API
+  phrasing_intents:
+  - id: permissions.createPermission
+    intent: Create a permission
+    question: How do I define a new action like documents.read in my RBAC system?
+  - id: permissions.createRole
+    intent: Create a role
+    question: How do I group several permissions into a role?
+  - id: permissions.deletePermission
+    intent: Delete a permission
+    question: How do I remove a permission from every API key and role at once?
+  - id: permissions.deleteRole
+    intent: Delete a role
+    question: How do I delete a role so it stops applying to API keys?
+  - id: permissions.getPermission
+    intent: Get a permission
+    question: What does a particular permission grant access to?
+  - id: permissions.getRole
+    intent: Get a role
+    question: Which permissions are assigned to a given role?
+  - id: permissions.listPermissions
+    intent: List permissions
+    question: Which permissions exist in my workspace?
+  - id: permissions.listRoles
+    intent: List roles
+    question: What roles are defined in my workspace?
+  phrasing_ops: 8
   slug: unkey-permissions-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
   description: API management operations
   name: Unkey APIS API
+  phrasing_intents:
+  - id: apis.createApi
+    intent: Create an API namespace
+    question: How do I group keys by environment or product with a new API namespace?
+  - id: apis.deleteApi
+    intent: Delete an API namespace
+    question: How do I permanently delete an API namespace and invalidate all its keys?
+  - id: apis.getApi
+    intent: Get an API namespace
+    question: What does a given API namespace contain?
+  - id: apis.listKeys
+    intent: List API keys in an API namespace
+    question: Which keys exist in one of my API namespaces?
+  phrasing_ops: 4
   slug: unkey-apis-api
 - baseURL: https://api.unkey.com
   baseurl_source: declared
   description: Rate limiting operations
   name: Unkey Rate Limit API
+  phrasing_intents:
+  - id: ratelimit.deleteOverride
+    intent: Delete a rate limit override
+    question: How do I permanently remove a temporary rate limit override?
+  - id: ratelimit.getOverride
+    intent: Get a rate limit override
+    question: What are the settings of a specific rate limit override?
+  - id: ratelimit.limit
+    intent: Check rate limits for an identifier
+    question: How do I check whether a user ID or IP address has hit its rate limit?
+  - id: ratelimit.listOverrides
+    intent: List rate limit overrides
+    question: Which rate limit overrides exist in a namespace?
+  - id: ratelimit.multiLimit
+    intent: Check multiple rate limits at once
+    question: Can I check several rate limits in one request?
+  - id: ratelimit.setOverride
+    intent: Set a custom rate limit override
+    question: How do I give a premium user a higher rate limit?
+  phrasing_ops: 6
   slug: unkey-rate-limit-api
 artifact_total: 223
 collections:
@@ -781,7 +907,7 @@ modified: '2026-08-08'
 name: Unkey
 nav: Providers
 network: true
-overview: 'Unkey publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Deploy API, Identities API, and 5 more. Tagged areas include APIKeys, Rate Limiting, Authentication, Developer Platform, and Access Control.
+overview: 'Unkey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Analytics API, Deploy API, Identities API, and 5 more. Tagged areas include APIKeys, Rate Limiting, Authentication, Developer Platform, and Access Control.
 
 
   The Unkey catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -795,7 +921,7 @@ plans:
 - name: Unkey Price Estimates
   plan_count: 0
   slug: unkey-price-estimates
-random_paper: 4
+random_paper: 10
 rate_limits:
 - limit_count: 3
   name: Unkey Rate Limits
@@ -826,9 +952,26 @@ rules:
   slug: unkey-rules
 score:
   band: developing
-  composite: 47.0
+  composite: 47.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 45.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.21
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 84.0
     catalog_earned_first_party: 12.0
     catalog_gap: 31.0
@@ -836,13 +979,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 40.4
     contract_governance: 27.3
-    contract_quality: 65.5
+    contract_quality: 74.8
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 47.0
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 47.2
   provenance:
     agentic_access: derived
     contracts:
@@ -855,9 +998,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -1,0 +1,241 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: verified
+    idempotency: documented
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 38.4
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: API for Carousel platform providing leasing and lending services.
+  name: Carousel API
+  slug: carousel-api
+artifact_total: 4
+asyncapis:
+- description: ''
+  name: Oncarousel Com Webhooks
+  slug: oncarousel-com-webhooks
+common:
+- group: design
+  href: https://artifacts.apis.io/oncarousel-com/asyncapi/oncarousel-com-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/oncarousel-com-webhooks.yml
+- group: operate
+  href: https://artifacts.apis.io/oncarousel-com/changelog/oncarousel-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/oncarousel-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/oncarousel-com/conventions/oncarousel-com-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/oncarousel-com-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/oncarousel-com/conventions/oncarousel-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/oncarousel-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/oncarousel-com/authentication/oncarousel-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/oncarousel-com-authentication.yml
+- group: agent
+  href: https://artifacts.apis.io/oncarousel-com/llms/oncarousel-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/oncarousel-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/oncarousel-com/well-known/oncarousel-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/oncarousel-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/oncarousel-com/hosts/oncarousel-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/oncarousel-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/oncarousel-com/vendors/oncarousel-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/oncarousel-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://oncarousel.com/terms/
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://oncarousel.com/privacy/
+- group: start
+  title: ''
+  type: Login
+  url: https://oncarousel.com/login/
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://portal.oncarousel.com/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://oncarousel.com/changelog/
+- group: auth
+  href: https://artifacts.apis.io/oncarousel-com/security/oncarousel-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/oncarousel-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://oncarousel.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://oncarousel.com/docs/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://api.oncarousel.com/portal/portal-docs
+- group: company
+  title: ''
+  type: Blog
+  url: https://oncarousel.com/blog/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://oncarousel.com/#pricing
+coverage:
+  detail: the company serves an API surface but requires credentials before any description of it can be read
+  evidence:
+  - status: null
+    url: https://api.oncarousel.com/graphql
+  - status: 401
+    url: https://app.oncarousel.com/api/mcp
+  - status: 200
+    url: https://oncarousel.com/
+  reason: partner-login
+  state: gated
+created: '2026-11-19'
+description: Carousel builds software that gets people to yes, for leases, loans and everything in between. Started in Montréal, it offers tenant screening, consumer lending, mortgage, auto finance and business lending solutions, streamlining application processes for both applicants and providers. The platform emphasizes ease of use, integration flexibility, and data-driven decision support, aiming to reduce friction in financial services.
+image: https://oncarousel.com/assets/img/og-image-v3.jpg
+layout: provider
+modified: '2026-11-19'
+name: Carousel
+nav: Providers
+network: true
+overview: 'Carousel is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Lending, Tenant Screening, and API Platform.
+
+
+  The Carousel catalog on APIs.io includes 1 event-driven AsyncAPI specification.
+
+
+  Carousel''s developer surface includes changelog, authentication, documentation, API reference, engineering blog, pricing, and 14 more developer resources.'
+random_paper: 17
+score:
+  band: thin
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 35.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.98
+  coverage:
+    artifact_dirs: 15
+    catalog_earned: 37.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 78.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 36.2
+    contract_governance: 0.0
+    contract_quality: 39.0
+    developer_ergonomics: 40.5
+    discoverability: 73.2
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.0
+  provenance:
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: Carousel Authentication
+  slug: oncarousel-com-authentication
+  summary_line: 1 scheme
+- kind: domain-security
+  name: Carousel Domain Security
+  slug: oncarousel-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: oncarousel-com
+tags:
+- Company
+- Fintech
+- Lending
+- Tenant Screening
+- API Platform
+website: https://oncarousel.com/
+---

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'REST API for administering a Hypori deployment — managing user accounts, virtual device lifecycles, client and virtual-device policy assignments, and virtual-device template assignments. Requests are '
@@ -141,6 +145,36 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/hypori-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/hypori/terms/hypori-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hypori-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hypori/privacy/hypori-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hypori-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hypori/compliance/hypori-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/hypori-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/hypori/eligibility/hypori-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hypori-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hypori/ai-preferences/hypori-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hypori-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hypori/data-license/hypori-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hypori-data-license.yml
 created: '2026-08-22'
 description: Hypori, Inc. is a Reston, Virginia headquartered, service-disabled veteran-owned software company that builds Virtual Mobile Infrastructure (VMI) for zero-trust mobile access. Its products — Hypori Mobile, Hypori Lyte and Hypori Secure Messaging — run a fully isolated virtual Android workspace in Hypori's cloud and stream only encrypted pixels to the user's phone or tablet, so no organizational data is ever processed, transmitted or stored on the endpoint. That architecture keeps CUI, FCI, PII and PHI off personal devices and takes the mobile endpoint out of CMMC 2.0 Level 2 assessment scope. Hypori holds FedRAMP High authorization, a DoD/DoW Impact Level 5 provisional authorization, SOC 2 Type II, NIAP Common Criteria validation and NSA CSfC listing, and runs the U.S. Army BYOD and Department of the Air Force Workspace Anywhere programs. Hypori publishes a REST Management API for user, device-lifecycle and policy automation, documented in prose at docs.hypori.com; the API is
   authenticated with administrator client certificates plus an X-AUTH-TOKEN header and is served from each customer's own management cluster host.
@@ -153,21 +187,32 @@ network: true
 overview: 'Hypori is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Mobile, Virtualization, and Zero Trust.
 
 
-  Hypori''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 14 more developer resources.'
+  Hypori''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, changelog, and 20 more developer resources.'
 plans:
 - name: Hypori Plans Pricing
   plan_count: 0
   slug: hypori-plans-pricing
-random_paper: 19
+random_paper: 17
 rate_limits:
 - limit_count: 0
   name: Hypori Rate Limits
   slug: hypori-rate-limits
 score:
   band: thin
-  composite: 28.5
+  composite: 29.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    base: 28.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.71
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -175,13 +220,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 51.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 28.5
+    operational_transparency: 14.3
+  previous_composite: 29.7
   provenance:
     conformance: first-party
   regulatory:
@@ -189,9 +234,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

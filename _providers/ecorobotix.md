@@ -18,27 +18,31 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.2
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The authenticated REST API behind the Ecorobotix cloud portal at portal.ecorobotix.cloud, which customers use to manage ARA sprayer fleets, treatment jobs and field data. The service is a Django REST '
@@ -104,6 +108,21 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/ecorobotix-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/ecorobotix/terms/ecorobotix-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ecorobotix-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ecorobotix/privacy/ecorobotix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ecorobotix-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ecorobotix/data-license/ecorobotix-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ecorobotix-data-license.yml
 coverage:
   checked: '2026-08-12'
   detail: Ecorobotix runs a real Django REST Framework API with a live drf-spectacular OpenAPI endpoint at portal.ecorobotix.cloud/api/schema/, but it returns HTTP 401 "Authentication credentials were not provided." to anonymous clients and every other /api/ path 302-redirects to the customer portal login, so the specification exists and is simply never published outside a machine-owner account.
@@ -136,21 +155,32 @@ network: true
 overview: 'Ecorobotix is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Agriculture, AgTech, Precision Agriculture, and Robotics.
 
 
-  Ecorobotix''s developer surface includes engineering blog, support, authentication, and 10 more developer resources.'
+  Ecorobotix''s developer surface includes engineering blog, support, authentication, and 13 more developer resources.'
 plans:
 - name: Ecorobotix Plans Pricing
   plan_count: 0
   slug: ecorobotix-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 0
   name: Ecorobotix Rate Limits
   slug: ecorobotix-rate-limits
 score:
   band: emerging
-  composite: 17.3
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 18.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.6
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -158,7 +188,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -172,7 +202,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 17.3
+  previous_composite: 18.6
   provenance:
     mcp: site-plugin
   regulatory:
@@ -180,9 +210,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

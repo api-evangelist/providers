@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -77,19 +81,30 @@ name: ARISON8
 nav: Providers
 network: true
 overview: ARISON8 is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Software-as-a-Service, Software, Florida, and Mobile.
-random_paper: 16
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Arison8 Com Rate Limits
+  name: ARISON8 Rate Limits
   slug: arison8-com-rate-limits
 scopes:
-- name: Arison8 Com Scopes
+- name: ARISON8 Scopes
   scope_count: 0
   slug: arison8-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: minimal
-  composite: 4.7
+  composite: 3.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 3.92
   coverage:
     artifact_dirs: 17
     catalog_earned: 27.0
@@ -112,7 +127,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 4.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 3.9
   provenance:
     conformance: unknown
     mcp: derived
@@ -121,9 +142,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -131,11 +152,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Arison8 Com Authentication
+  name: ARISON8 Authentication
   slug: arison8-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Arison8 Com Domain Security
+  name: ARISON8 Domain Security
   slug: arison8-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: arison8-com

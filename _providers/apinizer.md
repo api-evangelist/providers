@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.7
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -173,6 +177,21 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/apinizer
+- group: commercial
+  href: https://artifacts.apis.io/apinizer/terms/apinizer-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apinizer-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apinizer/privacy/apinizer-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apinizer-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/apinizer/ai-preferences/apinizer-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apinizer-ai-preferences.yml
 created: '2026-03-16'
 description: Apinizer is an API management platform that provides API gateway, API portal, API testing, monitoring, and security capabilities. It enables organizations to manage, secure, and monitor their APIs through a comprehensive API lifecycle management solution with policy enforcement, endpoint routing, and real-time metrics collection.
 examples:
@@ -228,18 +247,18 @@ modified: '2026-05-19'
 name: Apinizer
 nav: Providers
 network: true
-overview: 'Apinizer publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Endpoints API, Gateways API, Monitoring API, and 1 more. Tagged areas include API Gateway, API Management, API Monitoring, API Security, and Policies.
+overview: 'Apinizer publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Endpoints API, Gateways API, Monitoring API, and 1 more. Tagged areas include API Gateway, API Management, API Monitoring, API Security, and Policies.
 
 
   The Apinizer catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apinizer''s developer surface includes API reference, changelog, pricing, getting-started guide, authentication, documentation, engineering blog, and 13 more developer resources.'
+  Apinizer''s developer surface includes API reference, changelog, pricing, getting-started guide, authentication, documentation, engineering blog, and 16 more developer resources.'
 plans:
 - name: Apinizer Plans Pricing
   plan_count: 2
   slug: apinizer-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
   name: Apinizer Rate Limits
@@ -258,9 +277,26 @@ rules:
   slug: apinizer-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 48.5
+  composite: 49.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.89
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 29
     catalog_earned: 68.3
     catalog_earned_first_party: 8.0
     catalog_gap: 46.8
@@ -268,13 +304,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 53.2
     contract_governance: 9.8
-    contract_quality: 61.8
+    contract_quality: 67.3
     developer_ergonomics: 42.9
     discoverability: 73.2
-    operational_transparency: 36.8
-  previous_composite: 48.5
+    operational_transparency: 35.7
+  previous_composite: 49.9
   provenance:
     agentic_access: derived
     contracts:
@@ -288,8 +324,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

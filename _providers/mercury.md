@@ -16,21 +16,25 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +42,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.6
-  scored_at: '2026-11-06'
+  score: 44.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -81,41 +86,114 @@ apis:
   baseurl_source: declared
   description: The Accounts API from Mercury — 2 operation(s) for accounts.
   name: Mercury Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List Mercury accounts
+    question: Which Mercury accounts does my business have?
+  - id: getAccountsById
+    intent: Get one Mercury account
+    question: What are the details of a specific Mercury account?
+  phrasing_ops: 2
   slug: mercury-accounts-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Cards API from Mercury — 1 operation(s) for cards.
   name: Mercury Cards API
+  phrasing_intents:
+  - id: getAccountsByIdCards
+    intent: List cards on an account
+    question: Which cards are issued on a Mercury account?
+  phrasing_ops: 1
   slug: mercury-cards-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Payments API from Mercury — 2 operation(s) for payments.
   name: Mercury Payments API
+  phrasing_intents:
+  - id: postAccountByIdRecipients
+    intent: Send money to a recipient
+    question: How do I send money from my Mercury account to a recipient?
+  - id: deleteAccountByIdTransactionsByTransactionId
+    intent: Cancel a pending payment
+    question: Can I cancel a payment that hasn't gone through yet?
+  phrasing_ops: 2
   slug: mercury-payments-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Recipients API from Mercury — 2 operation(s) for recipients.
   name: Mercury Recipients API
+  phrasing_intents:
+  - id: getRecipients
+    intent: List recipients
+    question: Who are my saved recipients?
+  - id: postRecipients
+    intent: Create a recipient
+    question: How do I add a new recipient for ACH payments?
+  - id: getRecipientsById
+    intent: Get a recipient
+    question: What bank details are saved for a specific recipient?
+  - id: patchRecipientsById
+    intent: Update a recipient
+    question: How do I fix a vendor's bank account number on a recipient?
+  phrasing_ops: 4
   slug: mercury-recipients-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Statements API from Mercury — 1 operation(s) for statements.
   name: Mercury Statements API
+  phrasing_intents:
+  - id: getAccountsByIdStatements
+    intent: List an account's monthly statements
+    question: What monthly statements are available for one of my accounts?
+  phrasing_ops: 1
   slug: mercury-statements-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Transactions API from Mercury — 2 operation(s) for transactions.
   name: Mercury Transactions API
+  phrasing_intents:
+  - id: getAccountsByIdTransactions
+    intent: List transactions on an account
+    question: What transactions have posted to my Mercury account?
+  - id: getAccountsByIdTransactionsByTransactionId
+    intent: Get one transaction on an account
+    question: What are the details of a single transaction on an account?
+  - id: patchAccountsByIdTransactionsByTransactionId
+    intent: Edit a transaction's note or category
+    question: Can I change the note or category on a transaction?
+  phrasing_ops: 3
   slug: mercury-transactions-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Treasury API from Mercury — 1 operation(s) for treasury.
   name: Mercury Treasury API
+  phrasing_intents:
+  - id: getTreasury
+    intent: Get the treasury account
+    question: What are the details of my Mercury treasury account?
+  phrasing_ops: 1
   slug: mercury-treasury-api
 - baseURL: https://api.mercury.com/api/v1
   baseurl_source: declared
   description: The Webhooks API from Mercury — 2 operation(s) for webhooks.
   name: Mercury Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my account?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I get notified when a payment is received?
+  - id: getWebhooksById
+    intent: Get a webhook
+    question: What URL and events does a specific webhook listen for?
+  - id: patchWebhooksById
+    intent: Update a webhook
+    question: Can I change the URL a webhook posts to?
+  - id: deleteWebhooksById
+    intent: Delete a webhook
+    question: How do I stop a webhook from sending notifications?
+  phrasing_ops: 5
   slug: mercury-webhooks-api
 artifact_total: 35
 asyncapis:
@@ -242,7 +320,7 @@ modified: '2026-05-30'
 name: Mercury
 nav: Providers
 network: true
-overview: 'Mercury publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Webhooks API, Accounts API, Cards API, and 13 more. Tagged areas include Banking, Fintech, Startups, Treasury, and Payments.
+overview: 'Mercury publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Webhooks API, Accounts API, Cards API, and 13 more. Tagged areas include Banking, Fintech, Startups, Treasury, and Payments.
 
 
   The Mercury catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -256,7 +334,7 @@ plans:
 - name: Mercury Price Estimates
   plan_count: 0
   slug: mercury-price-estimates
-random_paper: 7
+random_paper: 21
 rate_limits:
 - limit_count: 4
   name: Mercury Rate Limits
@@ -276,23 +354,40 @@ rules:
   slug: mercury-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 38.9
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.36
+      facet: regulatory
+      mean: 20.4
+      score: 4.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 56.9
+    contract_quality: 58.5
     developer_ergonomics: 35.7
     discoverability: 75.0
-    operational_transparency: 26.3
-  previous_composite: 38.8
+    operational_transparency: 26.2
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -306,9 +401,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 9.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.6
-  scored_at: '2026-11-06'
+  score: 16.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Backcountry, a CSC Generation brand, publishes a Universal Commerce Protocol merchant profile at its own /.well-known/ucp declaring UCP 2026-01-23 with both REST and MCP transports for the shopping se
@@ -128,6 +132,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/csc-generation/terms/csc-generation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/csc-generation-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/csc-generation/eligibility/csc-generation-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/csc-generation-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/csc-generation/data-license/csc-generation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/csc-generation-data-license.yml
 created: '2026-08-01'
 description: CSC Generation is an AI-native retail holding company that acquires overlooked store- and catalogue-based retailers and rebuilds them on Genesis, its agent-orchestrated operating platform. Genesis combines a Data Fabric — a Data Management Platform that ingests and normalizes data across every brand without replatforming, and a Data Intelligence Platform that turns it into decision-ready signals for operators and AI agents — with an automation engine, proprietary retail AI tools, and centralized shared services covering customer experience, supply chain, technology and compliance. The company powers 13 brands and more than $1B in revenue, including Backcountry, Competitive Cyclist, Steep & Cheap, MotoSport, BikeTiresDirect, Level Nine Sports, Sur La Table, One Kings Lane, Seattle Coffee Gear and Home Consignment Center, and operates from Chicago, Austin, Los Angeles, Toronto, Seattle and Salt Lake City. CSC Generation publishes no corporate developer API; its machine-readable
   surface is per-brand — portfolio storefronts advertise Universal Commerce Protocol (UCP) merchant profiles at /.well-known/ucp that point agents at MCP endpoints for catalog search, cart and checkout.
@@ -144,13 +163,24 @@ network: true
 overview: 'CSC Generation is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Agentic Commerce, and Artificial Intelligence.
 
 
-  CSC Generation''s developer surface includes engineering blog, authentication, and 15 more developer resources.'
-random_paper: 10
+  CSC Generation''s developer surface includes engineering blog, authentication, and 18 more developer resources.'
+random_paper: 22
 score:
   band: emerging
   composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 19.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.23
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -158,7 +188,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 25.5
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 25.6
@@ -174,9 +204,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -185,11 +215,11 @@ score:
 screenshot: https://apis.io/screenshots/csc-generation/csc-generation-2026-08-07T163939.png
 security:
 - kind: authentication
-  name: Csc Generation Authentication
+  name: CSC Generation Authentication
   slug: csc-generation-authentication
   summary_line: apiKey/agent-profile-handshake · 2 schemes
 - kind: domain-security
-  name: Csc Generation Domain Security
+  name: CSC Generation Domain Security
   slug: csc-generation-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

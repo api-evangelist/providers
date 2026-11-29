@@ -28,24 +28,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 59.4
-  scored_at: '2026-11-06'
+  score: 60.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 0
@@ -563,6 +567,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/bitly-subscribe-to-engagement-events.md
+- group: commercial
+  href: https://artifacts.apis.io/bitly/terms/bitly-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bitly-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bitly/privacy/bitly-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bitly-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bitly/eligibility/bitly-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bitly-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/bitly/ai-preferences/bitly-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/bitly-ai-preferences.yml
 created: '2026-05-11'
 description: Bitly is a link management platform for creating, branding, routing and measuring short links, QR Codes and link-in-bio pages at scale. The Bitly v4 REST API is a 94-operation, bearer-authenticated JSON API at https://api-ssl.bitly.com/v4 covering Bitlink creation and expansion, custom back-halves, branded short domains, groups (workspaces) and organizations, campaigns and channels, dynamic and static QR Codes, bulk shortening, engagement webhooks, and a deep click/scan analytics surface sliced by country, city, device, OS, browser and referrer. Bitly publishes its own OpenAPI 3.0 definition and operates an official remote Model Context Protocol server, making it directly callable by AI agents.
 finops:
@@ -586,13 +610,13 @@ modified: '2026-08-13'
 name: Bitly
 nav: Providers
 network: true
-overview: 'Bitly publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including BSDs API, Bitlinks API, Campaigns API, and 8 more. Tagged areas include Links, URL Shorteners, QR Codes, Analytics, and Marketing.
+overview: 'Bitly publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including BSDs API, Bitlinks API, Campaigns API, and 8 more. Tagged areas include Links, URL Shorteners, QR Codes, Analytics, and Marketing.
 
 
   The Bitly catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Bitly''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 44 more developer resources.'
+  Bitly''s developer surface includes authentication, documentation, API reference, pricing, signup flow, support, engineering blog, and 48 more developer resources.'
 plans:
 - name: Bitly Plans Pricing
   plan_count: 5
@@ -600,7 +624,7 @@ plans:
 - name: Bitly Price Estimates
   plan_count: 0
   slug: bitly-price-estimates
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 8
   name: Bitly Rate Limits
@@ -625,9 +649,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 73.7
+  composite: 73.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.45
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 40
     catalog_earned: 68.5
     catalog_earned_first_party: 24.0
     catalog_gap: 46.5
@@ -635,18 +676,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 62.8
+    contract_quality: 64.6
     developer_ergonomics: 74.4
     discoverability: 75.0
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 73.7
+  previous_composite: 73.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -669,8 +710,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

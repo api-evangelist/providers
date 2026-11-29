@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,6 +102,11 @@ common:
   title: ''
   type: Facebook
   url: https://www.facebook.com/ConvergentDental/
+- group: other
+  href: https://artifacts.apis.io/convergent-dental/privacy/convergent-dental-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/convergent-dental-privacy-policy.yml
 created: '2026-08-01'
 description: Convergent Dental, Inc. is a privately held dental equipment and technology manufacturer headquartered in Waltham, Massachusetts, best known for Solea, a 9.3 micron CO2 all-tissue dental laser cleared by the FDA for hard tissue, soft tissue and osseous indications. The Solea platform is marketed for anesthesia-free, blood-free and suture-free restorative, soft tissue, pediatric, implant and cosmetic procedures, and has been extended with Solea Perioguide for minimally invasive periodontal therapy, Solea Sleep and Solea Protect. The company sells and services through its own commercial organization and a distribution partnership with Patterson Dental, and supports clinicians with training and education, clinical studies, case studies and the annual Solea Summit. Convergent Dental publishes no public developer program, API documentation, machine-readable API contract or agent surface as of this profiling pass.
 image: https://www.convergentdental.com/hs-fs/hubfs/convergent_assets_202/Global_Assets/Site_Logo.png
@@ -109,13 +118,24 @@ network: true
 overview: 'Convergent Dental is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Medical Devices, Dental, Healthcare, and Lasers.
 
 
-  Convergent Dental''s developer surface includes engineering blog, product news, and 12 more developer resources.'
-random_paper: 8
+  Convergent Dental''s developer surface includes engineering blog, product news, and 13 more developer resources.'
+random_paper: 18
 score:
   band: minimal
-  composite: 7.6
+  composite: 7.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 8.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.4
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,11 +143,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -136,15 +156,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 7.6
+  previous_composite: 7.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

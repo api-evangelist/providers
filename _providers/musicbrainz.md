@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: verified
+    rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Musicbrainz Agentic Access
+  name: MusicBrainz Agentic Access
   operation_count: 36
   slug: musicbrainz-agentic-access
   summary_line: 36 operations · 6 acting
@@ -73,11 +77,13 @@ apis:
   slug: musicbrainz-events-api
 - baseURL: https://musicbrainz.org/ws/2
   baseurl_source: declared
+  conformant_ops: 1
   description: List the curated genre taxonomy.
   name: MusicBrainz Genres API
   slug: musicbrainz-genres-api
 - baseURL: https://musicbrainz.org/ws/2
   baseurl_source: declared
+  conformant_ops: 0
   description: Non-MBID lookups by ISRC, ISWC, and DiscID.
   name: MusicBrainz Identifiers API
   slug: musicbrainz-identifiers-api
@@ -123,6 +129,7 @@ apis:
   slug: musicbrainz-submission-api
 - baseURL: https://musicbrainz.org/ws/2
   baseurl_source: declared
+  conformant_ops: 0
   description: Lookup URLs linked to other MusicBrainz entities.
   name: MusicBrainz URLs API
   slug: musicbrainz-urls-api
@@ -414,20 +421,35 @@ common:
   title: ''
   type: PublicAPIsListing
   url: https://github.com/public-apis/public-apis
+- group: commercial
+  href: https://artifacts.apis.io/musicbrainz/terms/musicbrainz-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/musicbrainz-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/musicbrainz/privacy/musicbrainz-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/musicbrainz-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/musicbrainz/data-license/musicbrainz-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/musicbrainz-data-license.yml
 created: '2026-05-28'
 description: MusicBrainz is an open-source, community-maintained music encyclopedia operated by the MetaBrainz Foundation, a US 501(c)(3) non-profit. It collects metadata about artists, releases, recordings, works, labels, places, areas, events, instruments, series, URLs, and the relationships between them, then exposes the catalog through a free public REST web service at https://musicbrainz.org/ws/2/. The dataset itself is released under CC0 (core data) and CC-BY-NC-SA (supplemental tables), the schema is open, and full database dumps and a live replication feed are available. The web service is read-mostly with authenticated submission endpoints for tags, ratings, collections, barcodes, and ISRCs, and is rate-limited to one request per IP per second with a mandatory descriptive User-Agent header.
 examples:
 - key_count: 3
-  name: Musicbrainz Lookup Artist Example
+  name: MusicBrainz Lookup Artist Example
   slug: musicbrainz-lookup-artist-example
 - key_count: 3
-  name: Musicbrainz Lookup Discid Example
+  name: MusicBrainz Lookup Discid Example
   slug: musicbrainz-lookup-discid-example
 - key_count: 3
-  name: Musicbrainz Lookup Isrc Example
+  name: MusicBrainz Lookup Isrc Example
   slug: musicbrainz-lookup-isrc-example
 - key_count: 3
-  name: Musicbrainz Search Recordings Example
+  name: MusicBrainz Search Recordings Example
   slug: musicbrainz-search-recordings-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/musicbrainz.png
 json_schemas:
@@ -444,7 +466,7 @@ json_schemas:
   property_count: 12
   slug: musicbrainz-work
 json_structures:
-- name: Musicbrainz Artist Structure
+- name: MusicBrainz Artist Structure
   property_count: 0
   slug: musicbrainz-artist-structure
 jsonld:
@@ -463,15 +485,15 @@ overview: 'MusicBrainz is listed with 16 APIs on the [APIs.io](https://apis.io/)
   The MusicBrainz catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  MusicBrainz''s developer surface includes authentication, documentation, engineering blog, CLI, tooling, and 39 more developer resources.'
+  MusicBrainz''s developer surface includes authentication, documentation, engineering blog, CLI, tooling, and 42 more developer resources.'
 plans:
-- name: Musicbrainz Plans Pricing
+- name: MusicBrainz Plans Pricing
   plan_count: 3
   slug: musicbrainz-plans-pricing
-random_paper: 15
+random_paper: 21
 rate_limits:
 - limit_count: 4
-  name: Musicbrainz Rate Limits
+  name: MusicBrainz Rate Limits
   slug: musicbrainz-rate-limits
 rules:
 - authorship: generated
@@ -498,15 +520,32 @@ rules:
     warn: 9
   slug: musicbrainz-rules
 scopes:
-- name: Musicbrainz Scopes
+- name: MusicBrainz Scopes
   scope_count: 7
   slug: musicbrainz-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 39.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.32
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
@@ -514,13 +553,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 34.0
     contract_governance: 27.3
-    contract_quality: 28.6
+    contract_quality: 33.1
     developer_ergonomics: 53.6
     discoverability: 71.4
-    operational_transparency: 10.5
-  previous_composite: 37.9
+    operational_transparency: 11.9
+  previous_composite: 39.3
   provenance:
     agentic_access: derived
     contracts:
@@ -533,9 +572,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -543,11 +582,11 @@ score:
 screenshot: https://apis.io/screenshots/musicbrainz/musicbrainz-2026-06-20T185906.png
 security:
 - kind: authentication
-  name: Musicbrainz Authentication
+  name: MusicBrainz Authentication
   slug: musicbrainz-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Musicbrainz Domain Security
+  name: MusicBrainz Domain Security
   slug: musicbrainz-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: musicbrainz
@@ -567,7 +606,7 @@ tags:
 - Recording
 - Works
 - Labels
-- CoverArt
+- Cover Art
 - Open Source
 - Non-Profit
 website: https://musicbrainz.org/

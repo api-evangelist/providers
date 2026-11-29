@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.5
-  scored_at: '2026-11-06'
+  score: 33.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 2
@@ -291,6 +295,16 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/datavant-mcp.yml
+- group: other
+  href: https://artifacts.apis.io/datavant/privacy/datavant-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/datavant-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/datavant/compliance/datavant-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/datavant-compliance.yml
 created: '2026-07-24'
 description: 'Datavant is a United States health-data logistics company, formed from the 2021 merger of Datavant and Ciox Health, that connects and de-identifies healthcare data across a "network of networks" spanning 350+ real-world data partners, 80,000+ hospitals and clinics, and a majority of the largest US health systems. Its core capabilities are privacy-preserving record linkage using Datavant tokens, HIPAA Expert Determination and de-identification, medical record retrieval / release of information, and real-world evidence generation for life sciences, payers, providers, and government. Datavant publishes a real machine-readable contract for the retrieval side of that business: an OpenAPI 3.1.0 document for the Datavant REST API (36 paths, 54 operations, OAuth 2.0 client credentials, base https://api.datavant.io/v2) is served anonymously at https://developer.datavant.com/openapi.json, even though that host''s root returns HTTP 404. Access is still enterprise and contract-gated -
   there is no self-serve sign-up, no published pricing beyond a single AWS Marketplace listing, no published scopes or rate limits, and no FHIR CapabilityStatement. Home market is the United States.'
@@ -308,13 +322,13 @@ modified: '2026-09-16'
 name: Datavant
 nav: Providers
 network: true
-overview: 'Datavant publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Configuration API, Documents API, Order Queries API, and 5 more. Tagged areas include Healthcare, United States, Interoperability, Health Data, and De-Identification.
+overview: 'Datavant publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Configuration API, Documents API, Order Queries API, and 5 more. Tagged areas include Healthcare, United States, Interoperability, Health Data, and De-Identification.
 
 
   The Datavant catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Datavant''s developer surface includes authentication, engineering blog, documentation, API reference, support, changelog, CLI, and 37 more developer resources.'
+  Datavant''s developer surface includes authentication, engineering blog, documentation, API reference, support, changelog, CLI, and 39 more developer resources.'
 plans:
 - name: Datavant Plans Pricing
   plan_count: 1
@@ -322,7 +336,7 @@ plans:
 - name: Datavant Price Estimates
   plan_count: 0
   slug: datavant-price-estimates
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 0
   name: Datavant Rate Limits
@@ -347,22 +361,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.1
+  composite: 62.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.1
+      facet: regulatory
+      mean: 12.1
+      score: 46.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.57
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 74.5
     contract_governance: 31.8
-    contract_quality: 55.6
+    contract_quality: 62.9
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 44.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -370,7 +401,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 59.8
+  previous_composite: 62.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -387,8 +418,8 @@ score:
     regime: Health
     regime_id: health
     score: 46.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

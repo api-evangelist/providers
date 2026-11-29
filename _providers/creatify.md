@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 49.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 12
   human_in_the_loop: 0
   name: Creatify Agentic Access
   operation_count: 31
   slug: creatify-agentic-access
-  summary_line: 31 operations · 13 acting
+  summary_line: 31 operations · 12 acting
 api_count: 1
 apis:
 - baseURL: https://api.creatify.ai/api
@@ -209,7 +213,7 @@ modified: '2026-07-11'
 name: Creatify
 nav: Providers
 network: true
-overview: 'Creatify publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Avatar API, AI Editing API, AI Shorts API, and 7 more. Tagged areas include AI Avatars, Video Generation, AI Video, Generative AI, and Marketing Video.
+overview: 'Creatify publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including AI Avatar API, AI Editing API, AI Shorts API, and 7 more. Tagged areas include AI Avatars, Video Generation, AI Video, Generative AI, and Marketing Video.
 
 
   The Creatify catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -220,7 +224,7 @@ plans:
 - name: Creatify Plans Pricing
   plan_count: 6
   slug: creatify-plans-pricing
-random_paper: 15
+random_paper: 23
 rate_limits:
 - limit_count: 4
   name: Creatify Rate Limits
@@ -240,7 +244,24 @@ rules:
   slug: creatify-rules
 score:
   band: thin
-  composite: 27.6
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 17.9
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.44
   coverage:
     artifact_dirs: 19
     catalog_earned: 47.5
@@ -250,13 +271,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 47.4
+    contract_quality: 51.7
     developer_ergonomics: 32.1
     discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 27.6
+    operational_transparency: 7.1
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -270,9 +291,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

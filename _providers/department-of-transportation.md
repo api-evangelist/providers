@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Department Of Transportation Agentic Access
-  operation_count: 20
+  name: Department of Transportation Agentic Access
+  operation_count: 64
   slug: department-of-transportation-agentic-access
-  summary_line: 20 operations · 1 acting
+  summary_line: 64 operations · 1 acting
 api_count: 5
 apis:
 - description: Public datasets and downloadable data products published by BTS.
@@ -63,33 +67,33 @@ apis:
 - description: Pipeline and Hazardous Materials Safety Administration incident, mileage, and operator data for U.S. pipelines.
   name: PHMSA Pipeline Safety Data
   slug: phmsa-pipeline-data
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://soa.smext.faa.gov/asws/api/airport/status
+  baseurl_source: contract
   description: The Airport Status API from Department of Transportation — 1 operation(s) for airport status.
   name: Department of Transportation Airport Status API
   slug: department-of-transportation-airport-status-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://mobile.fmcsa.dot.gov/qc/services
+  baseurl_source: contract
   description: Operating authority records
   name: Department of Transportation Authority API
   slug: department-of-transportation-authority-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://mobile.fmcsa.dot.gov/qc/services
+  baseurl_source: contract
   description: Motor carrier lookups
   name: Department of Transportation Carriers API
   slug: department-of-transportation-carriers-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://api.nhtsa.gov
+  baseurl_source: contract
   description: Consumer complaint data
   name: Department of Transportation Complaints API
   slug: department-of-transportation-complaints-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://mobile.fmcsa.dot.gov/qc/services
+  baseurl_source: contract
   description: Crash data
   name: Department of Transportation Crashes API
   slug: department-of-transportation-crashes-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://mobile.fmcsa.dot.gov/qc/services
+  baseurl_source: contract
   description: Roadside inspection data
   name: Department of Transportation Inspections API
   slug: department-of-transportation-inspections-api
@@ -108,13 +112,13 @@ apis:
   description: Vehicle models
   name: Department of Transportation Models API
   slug: department-of-transportation-models-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://api.nhtsa.gov
+  baseurl_source: contract
   description: 5-Star Safety Ratings
   name: Department of Transportation Ratings API
   slug: department-of-transportation-ratings-api
-- baseURL: https://vpic.nhtsa.dot.gov/api
-  baseurl_source: declared
+- baseURL: https://api.nhtsa.gov
+  baseurl_source: contract
   description: Vehicle, equipment, child seat, and tire recalls
   name: Department of Transportation Recalls API
   slug: department-of-transportation-recalls-api
@@ -284,7 +288,7 @@ examples:
 finops:
 - has_sources: true
   method: generated
-  name: Department Of Transportation Finops
+  name: Department of Transportation Finops
   primary_unit: request
   service_category: Federal Government / Public Open Data
   slug: department-of-transportation-finops
@@ -310,7 +314,7 @@ modified: '2026-05-19'
 name: Department of Transportation
 nav: Providers
 network: true
-overview: 'Department of Transportation publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Airport Status API, Authority API, Carriers API, and 22 more. Tagged areas include Federal Government, Transportation, Vehicles, Aviation, and Motor Carriers.
+overview: 'Department of Transportation publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Airport Status API, Authority API, Carriers API, and 22 more. Tagged areas include Federal Government, Transportation, Vehicles, Aviation, and Motor Carriers.
 
 
   The Department of Transportation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -318,13 +322,13 @@ overview: 'Department of Transportation publishes 25 API contracts indexed on th
 
   Department of Transportation''s developer surface includes authentication, developer portal, documentation, and 7 more developer resources.'
 plans:
-- name: Department Of Transportation Plans Pricing
+- name: Department of Transportation Plans Pricing
   plan_count: 1
   slug: department-of-transportation-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 3
-  name: Department Of Transportation Rate Limits
+  name: Department of Transportation Rate Limits
   slug: department-of-transportation-rate-limits
 rules:
 - authorship: generated
@@ -351,7 +355,24 @@ rules:
   slug: dot-rules
 score:
   band: thin
-  composite: 28.4
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.67
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.59
   coverage:
     artifact_dirs: 16
     catalog_earned: 60.3
@@ -359,20 +380,26 @@ score:
     catalog_gap: 54.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 9.8
-    contract_quality: 54.7
+    contract_quality: 61.6
     developer_ergonomics: 19.0
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 28.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 28.6
   provenance:
     agentic_access: derived
     contracts:
@@ -385,9 +412,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -395,11 +422,11 @@ score:
 screenshot: https://apis.io/screenshots/department-of-transportation/department-of-transportation-2026-06-20T175923.png
 security:
 - kind: authentication
-  name: Department Of Transportation Authentication
+  name: Department of Transportation Authentication
   slug: department-of-transportation-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Department Of Transportation Domain Security
+  name: Department of Transportation Domain Security
   slug: department-of-transportation-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: department-of-transportation

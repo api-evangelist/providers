@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -41,17 +44,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 51.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 86
+- acting_count: 82
   human_in_the_loop: 3
-  name: Token Io Agentic Access
-  operation_count: 215
+  name: Token.io Agentic Access
+  operation_count: 197
   slug: token-io-agentic-access
-  summary_line: 215 operations · 86 acting · 3 human-in-the-loop
+  summary_line: 197 operations · 82 acting · 3 human-in-the-loop
 api_count: 4
 apis:
 - description: Official Token.io JavaScript SDK for Node.js and browser environments interacting with the Token System and Open Banking API.
@@ -155,6 +159,7 @@ apis:
   slug: token-io-authentication-keys-api
 - baseURL: https://api.token.io
   baseurl_source: declared
+  conformant_ops: 1
   description: These endpoints filter and fetch the list of connected banks, get information on specific banks, and initiate authorization with user-selected banks using Payments v1.
   name: token-io Banks v1 API
   phrasing_intents:
@@ -168,6 +173,7 @@ apis:
   slug: token-io-banks-v1-api
 - baseURL: https://api.token.io
   baseurl_source: declared
+  conformant_ops: 0
   description: This endpoint filters and fetches the list of connected banks, gets information on specific banks, and initiates authorization with user-selected banks using Payments v2.
   name: token-io Banks v2 API
   phrasing_intents:
@@ -1349,6 +1355,21 @@ common:
   title: ''
   type: Login
   url: https://dashboard.token.io
+- group: commercial
+  href: https://artifacts.apis.io/token-io/terms/token-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/token-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/token-io/privacy/token-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/token-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/token-io/eligibility/token-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/token-io-eligibility.yml
 created: '2026-05-25T00:00:00.000Z'
 description: Token.io is an Open Banking infrastructure provider offering A2A (Account-to-Account) payments and account information services across Europe. Founded in 2016 and FCA-authorised since 2018, Token.io was the first payment initiation service provider to conduct an end-to-end PSD2-compliant Open Banking transaction. The Token.io platform connects developers and TPPs to over 4,000 banks via a single standardised API supporting Payment Initiation Services (PIS), Account Information Services (AIS), Variable Recurring Payments (VRP), refunds, payouts, settlement accounts, account verification, and Pay-by-Link checkout. Used by merchants, PSPs, fintechs, PFM apps, and platform businesses to replace card-rail payments and aggregate multibank data.
 features:
@@ -1379,7 +1400,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Token Io Finops
+  name: Token.io Finops
   primary_unit: ''
   service_category: ''
   slug: token-io-finops
@@ -1673,21 +1694,21 @@ modified: '2026-09-17'
 name: Token.io
 nav: Providers
 network: true
-overview: 'Token.io publishes 53 API contracts indexed on the [APIs.io](https://apis.io/) network, including token-io Account on File API, token-io Accounts API, token-io Authentication keys API, and 50 more. Tagged areas include Payments, Open Banking, Banking, Financial Services, and Account-to-Account.
+overview: 'Token.io publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 53 APIs, including token-io Account on File API, token-io Accounts API, token-io Authentication keys API, and 50 more. Tagged areas include Payments, Open Banking, Banking, Financial Services, and Account-to-Account.
 
 
   The Token.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  Token.io''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, sandbox, pricing, and 64 more developer resources.'
+  Token.io''s developer surface includes authentication, developer portal, documentation, getting-started guide, support, sandbox, pricing, and 67 more developer resources.'
 plans:
-- name: Token Io Plans Pricing
+- name: Token.io Plans Pricing
   plan_count: 4
   slug: token-io-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 3
-  name: Token Io Rate Limits
+  name: Token.io Rate Limits
   slug: token-io-rate-limits
 rules:
 - authorship: generated
@@ -1715,23 +1736,40 @@ rules:
   slug: token-io-rules
 score:
   band: exemplar
-  composite: 70.5
+  composite: 68.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.4
+      score: 22.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 68.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 68.0
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 78.8
     catalog_earned_first_party: 24.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 64.9
+    contract_quality: 65.2
     developer_ergonomics: 83.9
-    discoverability: 72.5
-    operational_transparency: 68.4
-  previous_composite: 70.0
+    discoverability: 73.3
+    operational_transparency: 61.9
+  previous_composite: 68.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1747,9 +1785,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 26.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1757,11 +1795,11 @@ score:
 screenshot: https://apis.io/screenshots/token-io/token-io-2026-06-20T195438.png
 security:
 - kind: authentication
-  name: Token Io Authentication
+  name: Token.io Authentication
   slug: token-io-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Token Io Domain Security
+  name: Token.io Domain Security
   slug: token-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

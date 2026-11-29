@@ -1,94 +1,111 @@
 ---
 access_model:
-  confidence: medium
-  gated: none
-  gated_source:
-  - onboarding
-  label: Freemium (free trial) · Self-serve signup
+  confidence: high
+  label: Paid plans with 2-week free trial · Self-serve signup
   onboarding: self-serve
-  pricing: freemium
-  public: false
+  pricing: paid
+  public: true
   source:
+  - https://www.datafiniti.co/data/property-data
   - plans
-  - authentication
-  - security
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
-    agentic_access: derived
+    agent_skills: derived
+    agentic_access: true
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: false
+    dynamic_client_registration: true
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: derived
-    reversibility_documented: false
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: verified
+    rate_limit_signal: documented
+    reversibility_documented: documented
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 17.9
-  scored_at: '2026-11-06'
+  score: 54.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1
+- acting_count: 0
   human_in_the_loop: 0
   name: Datafiniti Agentic Access
-  operation_count: 5
+  operation_count: 9
   slug: datafiniti-agentic-access
-  summary_line: 5 operations · 1 acting
-api_count: 1
+  summary_line: 9 operations
+api_count: 2
 apis:
-- description: Access a large catalog of business listings aggregated from hundreds of online directories and review websites, integrated with firmographics and reviews. Over 131 million business records available.
-  name: Datafiniti Business Data API
-  slug: business-data-api
-- description: Access millions of product records spanning major retailers, brands, and categories including detailed product information, pricing data, and reviews. Over 506 million product records available.
-  name: Datafiniti Product Data API
-  slug: product-data-api
-- description: Access a large catalog of real estate listings from dozens of websites, integrated with pricing data, amenities, and reviews. Over 205 million property records available.
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: 'Search, look up and enrich U.S. property records: listings, ownership, tax and assessment data, transaction history and off-market inventory, aggregated from public records, licensed providers and the'
   name: Datafiniti Property Data API
   slug: property-data-api
-- description: Access people data records aggregated from public web sources. Over 4 million people records available.
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: 'Search, look up and enrich U.S. people records (names, addresses, emails, phones) from public sources, licensed partners and normalization. Field reference: https://docs.datafiniti.co/docs/people-data'
   name: Datafiniti People Data API
   slug: people-data-api
 - baseURL: https://api.datafiniti.co/v4
   baseurl_source: declared
-  description: The Authentication API from Datafiniti — 1 operation(s) for authentication.
+  description: 'Search, look up and enrich business records (names, addresses, categories, contact details, hours, reviews) aggregated from public records, licensed providers and the web. Field reference: https://doc'
+  name: Datafiniti Business Data API
+  slug: business-data-api
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: 'Search, look up and enrich product records (prices, descriptions, images, reviews) from over 70,000 merchants. Field reference: https://docs.datafiniti.co/docs/product-data-schema. Coverage tables: ht'
+  name: Datafiniti Product Data API
+  slug: product-data-api
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: List, inspect and cancel downloads started by a search with download true or by an enrichment job. Completed downloads return result-file links in results[].url.
+  name: Datafiniti Downloads API
+  slug: downloads-api
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: 'Create and manage views: named field lists that control which fields a search, download or enrichment returns.'
+  name: Datafiniti Views API
+  slug: views-api
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: Request web data in real time and create targeted real-time updates of records.
+  name: Datafiniti Real-time Data Requests API
+  slug: real-time-data-requests-api
+- baseURL: https://api.datafiniti.co/v4
+  baseurl_source: declared
+  description: Exchange account email and password for the bearer token used by every other v4 endpoint. The same token is also available on the portal API settings page and in the downloadable Postman collection.
   name: Datafiniti Authentication API
   slug: datafiniti-authentication-api
 - baseURL: https://api.datafiniti.co/v4
   baseurl_source: declared
-  description: The Businesses API from Datafiniti — 1 operation(s) for businesses.
-  name: Datafiniti Businesses API
-  slug: datafiniti-businesses-api
+  description: Read and update your account, including per-data-type credit allotments and usage (free to check).
+  name: Datafiniti Account API
+  slug: account-api
 - baseURL: https://api.datafiniti.co/v4
   baseurl_source: declared
-  description: The People API from Datafiniti — 1 operation(s) for people.
-  name: Datafiniti People API
-  slug: datafiniti-people-api
-- baseURL: https://api.datafiniti.co/v4
-  baseurl_source: declared
-  description: The Products API from Datafiniti — 1 operation(s) for products.
-  name: Datafiniti Products API
-  slug: datafiniti-products-api
-- baseURL: https://api.datafiniti.co/v4
-  baseurl_source: declared
-  description: The Properties API from Datafiniti — 1 operation(s) for properties.
-  name: Datafiniti Properties API
-  slug: datafiniti-properties-api
-artifact_total: 30
+  description: Check the operational status of the Datafiniti API.
+  name: Datafiniti Status API
+  slug: status-api
+- description: 'Streamable HTTP MCP server at https://api.datafiniti.co/v4/mcp using the same bearer token as the REST API (OAuth sign-in from claude.ai). Six documented tools: df_count, df_search, df_start_download,'
+  name: Datafiniti MCP Server
+  slug: mcp-server
+artifact_total: 68
 collections:
 - collection_type: open
   name: Datafiniti API
@@ -109,6 +126,104 @@ collections:
   name: Datafiniti Authentication Properties API
   slug: open-datafiniti-properties-api
 common:
+- group: build
+  href: https://artifacts.apis.io/datafiniti/integrations/datafiniti-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/datafiniti-integration-edges.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/rules/datafiniti-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/datafiniti-rules.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/rules/datafiniti-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/datafiniti-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/json-ld/datafiniti-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/datafiniti-context.jsonld
+- group: agent
+  href: https://artifacts.apis.io/datafiniti/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/data-model/datafiniti-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/datafiniti-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/datafiniti/changelog/datafiniti-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/datafiniti-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/conventions/datafiniti-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/datafiniti-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/lifecycle/datafiniti-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/datafiniti-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/errors/datafiniti-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/datafiniti-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/datafiniti/conformance/datafiniti-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/datafiniti-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/datafiniti/llms/datafiniti-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/datafiniti-llms.txt
+- group: build
+  href: https://artifacts.apis.io/datafiniti/mcp/datafiniti-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/datafiniti-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/datafiniti/well-known/datafiniti-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/datafiniti-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/datafiniti/hosts/datafiniti-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/datafiniti-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/datafiniti/vendors/datafiniti-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/datafiniti-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/datafiniti/packages/datafiniti-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/datafiniti-packages.yml
+- group: build
+  href: https://artifacts.apis.io/datafiniti/packages/datafiniti-packages.yml
+  title: ''
+  type: Packages
+  url: packages/datafiniti-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.datafiniti.co/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.datafiniti.co/privacy-policy
 - group: commercial
   href: https://artifacts.apis.io/datafiniti/plans/datafiniti-plans-pricing.yml
   title: ''
@@ -161,25 +276,12 @@ common:
   url: https://docs.datafiniti.co/docs/api-introduction
 - group: start
   title: ''
-  type: DeveloperPortal
-  url: https://developer.datafiniti.co
-- group: start
-  title: ''
   type: Signup
   url: https://portal.datafiniti.co/sign-up
 - group: start
   title: ''
   type: Login
   url: https://portal.datafiniti.co
-- group: company
-  title: ''
-  type: Blog
-  url: https://blog.datafiniti.co
-- group: design
-  href: https://artifacts.apis.io/datafiniti/json-ld/datafiniti-context.jsonld
-  title: ''
-  type: JSONLD
-  url: json-ld/datafiniti-context.jsonld
 - group: design
   href: https://artifacts.apis.io/datafiniti/vocabulary/datafiniti-vocabulary.yml
   title: ''
@@ -194,11 +296,47 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.datafiniti.co/llms.txt
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.datafiniti.co/reference/search-and-downloads
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://status.datafiniti.co/
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.datafiniti.co/changelog/index
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.datafiniti.co/data/property-data
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.datafiniti.co/AI-Overview
+- group: start
+  title: ''
+  type: Portal
+  url: https://portal.datafiniti.co/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.datafiniti.co/docs/api-introduction
+- group: build
+  title: ''
+  type: SourceCode
+  url: https://github.com/datafiniti/default-views
+- group: build
+  title: ''
+  type: SourceCode
+  url: https://github.com/datafiniti/use-cases
 created: '2026-03-26'
-description: Datafiniti is a Data as a Service (DaaS) provider that collects, organizes, and standardizes large-scale data from the public web, delivering ready-to-use datasets for property, people, business, and product data through their API, web portal, and bulk downloads.
+description: Datafiniti aggregates, standardizes and deduplicates property, people, business and product data from public records, licensed providers and the web. It delivers the data through a REST API, an MCP server, a web portal and bulk downloads.
 finops:
 - has_sources: true
-  method: generated
+  method: searched
   name: Datafiniti Finops
   primary_unit: record
   service_category: Data as a Service
@@ -206,18 +344,117 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/datafiniti.png
 json_schemas:
+- name: AuthenticateRequest
+  property_count: 2
+  slug: datafiniti-authenticate-request
+- name: AuthenticateResponse
+  property_count: 1
+  slug: datafiniti-authenticate-response
 - name: AuthRequest
   property_count: 2
   slug: datafiniti-authrequest
 - name: AuthResponse
   property_count: 1
   slug: datafiniti-authresponse
+- name: CancelDownloadResponse
+  property_count: 1
+  slug: datafiniti-cancel-download-response
+- name: CheckApiStatusResponse
+  property_count: 1
+  slug: datafiniti-check-api-status-response
+- name: CreateRealTimeRequestRequest
+  property_count: 2
+  slug: datafiniti-create-real-time-request-request
+- name: CreateRealTimeUpdateRequest
+  property_count: 2
+  slug: datafiniti-create-real-time-update-request
+- name: CreateViewRequest
+  property_count: 2
+  slug: datafiniti-create-view-request
+- name: CreateViewResponse
+  property_count: 3
+  slug: datafiniti-create-view-response
+- name: EnrichBusinessesRequest
+  property_count: 4
+  slug: datafiniti-enrich-businesses-request
+- name: EnrichBusinessesResponse
+  property_count: 3
+  slug: datafiniti-enrich-businesses-response
+- name: EnrichPeopleRequest
+  property_count: 4
+  slug: datafiniti-enrich-people-request
+- name: EnrichPeopleResponse
+  property_count: 3
+  slug: datafiniti-enrich-people-response
+- name: EnrichProductsRequest
+  property_count: 4
+  slug: datafiniti-enrich-products-request
+- name: EnrichProductsResponse
+  property_count: 3
+  slug: datafiniti-enrich-products-response
+- name: EnrichPropertiesRequest
+  property_count: 4
+  slug: datafiniti-enrich-properties-request
+- name: EnrichPropertiesResponse
+  property_count: 3
+  slug: datafiniti-enrich-properties-response
+- name: GetAccountResponse
+  property_count: 12
+  slug: datafiniti-get-account-response
+- name: GetAllDownloadsResponse
+  property_count: 5
+  slug: datafiniti-get-all-downloads-response
+- name: GetAllViewsResponse
+  property_count: 3
+  slug: datafiniti-get-all-views-response
+- name: GetDownloadResponse
+  property_count: 5
+  slug: datafiniti-get-download-response
+- name: GetViewByNameResponse
+  property_count: 3
+  slug: datafiniti-get-view-by-name-response
+- name: SearchBusinessesRequest
+  property_count: 5
+  slug: datafiniti-search-businesses-request
+- name: SearchBusinessesResponse
+  property_count: 4
+  slug: datafiniti-search-businesses-response
+- name: SearchPeopleRequest
+  property_count: 5
+  slug: datafiniti-search-people-request
+- name: SearchPeopleResponse
+  property_count: 4
+  slug: datafiniti-search-people-response
+- name: SearchProductsRequest
+  property_count: 5
+  slug: datafiniti-search-products-request
+- name: SearchProductsResponse
+  property_count: 4
+  slug: datafiniti-search-products-response
+- name: SearchPropertiesRequest
+  property_count: 8
+  slug: datafiniti-search-properties-request
+- name: SearchPropertiesResponse
+  property_count: 4
+  slug: datafiniti-search-properties-response
 - name: SearchRequest
   property_count: 5
   slug: datafiniti-searchrequest
 - name: SearchResponse
   property_count: 5
   slug: datafiniti-searchresponse
+- name: UpdateAccountRequest
+  property_count: 4
+  slug: datafiniti-update-account-request
+- name: UpdateAccountResponse
+  property_count: 12
+  slug: datafiniti-update-account-response
+- name: UpdateViewRequest
+  property_count: 2
+  slug: datafiniti-update-view-request
+- name: UpdateViewResponse
+  property_count: 3
+  slug: datafiniti-update-view-response
 - name: Datafiniti Search Request
   property_count: 5
   slug: search-request
@@ -226,29 +463,33 @@ json_structures:
   property_count: 0
   slug: datafiniti-structure
 jsonld:
-- class_count: 0
+- class_count: 1
   name: Datafiniti Context
-  property_count: 5
+  property_count: 4
   slug: datafiniti-context
 layout: provider
-modified: '2026-10-06'
+mcp_servers:
+- description: Remote MCP server at api.datafiniti.co over streamable HTTP requiring an API key; 6 tools listed.
+  name: Datafiniti MCP Server
+  slug: datafiniti-mcp-server
+modified: '2026-11-20'
 name: Datafiniti
 nav: Providers
 network: true
-overview: 'Datafiniti publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Businesses API, People API, and 6 more. Tagged areas include Business Data, Data Aggregation, Data as a Service, People Data, and Product Data.
+overview: 'Datafiniti publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Property Data API, People Data API, Business Data API, and 8 more. Tagged areas include Business Data, Data Aggregation, Data as a Service, Data Enrichment, and MCP.
 
 
   The Datafiniti catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Datafiniti''s developer surface includes engineering blog, authentication, documentation, signup flow, and 15 more developer resources.'
+  Datafiniti''s developer surface includes changelog, engineering blog, authentication, documentation, signup flow, API reference, pricing, and 38 more developer resources.'
 plans:
 - name: Datafiniti Plans Pricing
-  plan_count: 3
+  plan_count: 25
   slug: datafiniti-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
-- limit_count: 2
+- limit_count: 4
   name: Datafiniti Rate Limits
   slug: datafiniti-rate-limits
 rules:
@@ -263,52 +504,72 @@ rules:
     info: 1
     warn: 4
   slug: datafiniti-jsonschema-spectral-rules
-- authorship: unmarked
-  effective_rule_count: 46
+- authorship: generated
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: Datafiniti API Rules
-  rule_count: 5
+  rule_count: 66
   severity_counts:
-    error: 4
+    error: 63
     hint: 0
-    info: 0
-    warn: 1
+    info: 1
+    warn: 2
   slug: datafiniti-rules
 score:
-  band: thin
-  composite: 33.7
+  band: strong
+  composite: 60.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 60.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.06
   coverage:
-    artifact_dirs: 21
-    catalog_earned: 59.4
-    catalog_earned_first_party: 0.0
-    catalog_gap: 55.6
+    artifact_dirs: 35
+    catalog_earned: 83.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 31.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
-    contract_governance: 27.3
-    contract_quality: 53.9
-    developer_ergonomics: 27.4
-    discoverability: 64.3
-    operational_transparency: 7.9
-  previous_composite: 33.7
+    access_clarity: 68.1
+    contract_governance: 22.0
+    contract_quality: 69.4
+    developer_ergonomics: 55.4
+    discoverability: 75.0
+    operational_transparency: 61.9
+  previous_composite: 60.1
   provenance:
-    agentic_access: derived
+    agentic_access: first-party
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 5
+      marker_coverage: 40.0
+      total: 10
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -318,18 +579,27 @@ security:
 - kind: authentication
   name: Datafiniti Authentication
   slug: datafiniti-authentication
-  summary_line: http · 1 scheme
+  summary_line: 2 schemes
 - kind: domain-security
   name: Datafiniti Domain Security
   slug: datafiniti-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 2
+skills:
+- name: datafiniti-bulk-download
+  slug: datafiniti-bulk-download
+- name: datafiniti-count-then-search
+  slug: datafiniti-count-then-search
 slug: datafiniti
 tags:
 - Business Data
 - Data Aggregation
 - Data as a Service
+- Data Enrichment
+- MCP
 - People Data
 - Product Data
 - Property Data
+- Real Estate
 website: https://www.datafiniti.co
 ---

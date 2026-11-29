@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RESTful HTTP API for storing, querying, uploading, downloading, converting, compressing, organizing, versioning, and deleting 3D content entries (targets and holograms) in echo3D collections. Requests
@@ -190,12 +194,37 @@ common:
   title: ''
   type: AsyncAPI
   url: asyncapi/echo3d-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/echo3d/terms/echo3d-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/echo3d-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/echo3d/privacy/echo3d-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/echo3d-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/echo3d/eligibility/echo3d-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/echo3d-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/echo3d/ai-preferences/echo3d-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/echo3d-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/echo3d/data-license/echo3d-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/echo3d-data-license.yml
 created: '2026-07-17'
 description: echo3D is a cloud-based 3D digital asset management (DAM) platform that lets enterprises and development teams store, secure, optimize, convert, version, and share 3D models, animations, scans, and interactive AR/VR content across their organization and beyond. It exposes a RESTful HTTP API at api.echo3d.com for uploading, querying, downloading, converting, compressing, organizing, and deleting 3D content entries in collections, plus first-party SDKs and plugins for Unity, Unreal Engine, Swift/iOS, JavaScript/web, React, React Native, Flutter, Python, Blender, NVIDIA Omniverse, Adobe Substance 3D, and Autodesk 3ds Max. The platform adds event webhooks, an MCP server for AI clients, AI agents for deduplication and watermarking, WebAR delivery, and cross-platform 3D content optimization.
 finops:
 - has_sources: true
   method: derived
-  name: Echo3D Finops
+  name: echo3D Finops
   primary_unit: ''
   service_category: ''
   slug: echo3d-finops
@@ -216,22 +245,33 @@ overview: 'echo3D is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The echo3D catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  echo3D''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 23 more developer resources.'
+  echo3D''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 28 more developer resources.'
 plans:
-- name: Echo3D Plans Pricing
+- name: echo3D Plans Pricing
   plan_count: 2
   slug: echo3d-plans-pricing
-random_paper: 14
+random_paper: 20
 scopes:
-- name: Echo3D Scopes
+- name: echo3D Scopes
   scope_count: 14
   slug: echo3d-scopes
   summary_line: 14 scopes · authorizationCode/clientCredentials
 score:
   band: developing
-  composite: 47.9
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 45.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.63
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -239,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 64.3
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 47.9
+    operational_transparency: 11.9
+  previous_composite: 47.6
   provenance:
     conformance: derived
     mcp: first-party
@@ -254,9 +294,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -265,11 +305,11 @@ score:
 screenshot: https://apis.io/screenshots/echo3d/echo3d-2026-07-25T212938.png
 security:
 - kind: authentication
-  name: Echo3D Authentication
+  name: echo3D Authentication
   slug: echo3d-authentication
   summary_line: apiKey/oidc · 5 schemes
 - kind: domain-security
-  name: Echo3D Domain Security
+  name: echo3D Domain Security
   slug: echo3d-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: echo3d

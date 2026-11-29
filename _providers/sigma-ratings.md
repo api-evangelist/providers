@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.1
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.sigma360.com/external/v2
@@ -242,6 +246,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sigma-ratings-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/sigma-ratings/privacy/sigma-ratings-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sigma-ratings-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sigma-ratings/compliance/sigma-ratings-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/sigma-ratings-compliance.yml
 created: '2026-07-17'
 description: Sigma360 (formerly Sigma Ratings) is a financial-crime-compliance platform for sanctions and watchlist screening, AML investigations, adverse-media screening, enhanced due diligence, perpetual KYC, third-party risk management, country risk ratings, and counterparty credit-risk monitoring. Its REST API (OpenAPI 3.1, v2.0.1) lets you screen entities against risk data, enroll them for continuous monitoring, retrieve risk profiles and change history, and subscribe to webhook events — authenticated with an API key over https://api.sigma360.com/external/v2.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/sigma-ratings.png
@@ -250,14 +264,14 @@ modified: '2026-07-21'
 name: Sigma360
 nav: Providers
 network: true
-overview: 'Sigma360 publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Informational API, Monitoring: Entity Creation API, and 5 more. Tagged areas include Company, Compliance, Financial Crime, KYC, and AML.
+overview: 'Sigma360 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Account API, Informational API, Monitoring: Entity Creation API, and 5 more. Tagged areas include Company, Compliance, Financial Crime, KYC, and AML.
 
 
   The Sigma360 catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Sigma360''s developer surface includes documentation, API reference, getting-started guide, changelog, signup flow, support, authentication, and 22 more developer resources.'
-random_paper: 14
+  Sigma360''s developer surface includes documentation, API reference, getting-started guide, changelog, signup flow, support, authentication, and 24 more developer resources.'
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -273,23 +287,40 @@ rules:
   slug: sigma-ratings-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.71
+      facet: regulatory
+      mean: 15.1
+      score: 26.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.27
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 65.1
+    contract_quality: 72.2
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 50.0
-  previous_composite: 48.1
+    operational_transparency: 45.2
+  previous_composite: 51.3
   provenance:
     conformance: derived
     contracts:
@@ -309,8 +340,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -318,19 +349,19 @@ score:
 screenshot: https://apis.io/screenshots/sigma-ratings/sigma-ratings-2026-08-17T081849.png
 security:
 - kind: authentication
-  name: Sigma Ratings Authentication
+  name: Sigma360 Authentication
   slug: sigma-ratings-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Sigma Ratings Domain Security
+  name: Sigma360 Domain Security
   slug: sigma-ratings-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Sigma Ratings Vulnerability Disclosure
+  name: Sigma360 Vulnerability Disclosure
   slug: sigma-ratings-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Sigma Ratings Trust Center
+  name: Sigma360 Trust Center
   slug: sigma-ratings-trust-center
   summary_line: SOC 2 Type II, GDPR
 skill_count: 3

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'Multi-modal MaaS API for Unisound U2 models: OpenAI-compatible chat completions and Anthropic-compatible messages for the U2 and U2-Med LLMs (streaming, function calling, structured output, context ca'
@@ -175,6 +179,11 @@ common:
   title: ''
   type: Plans
   url: plans/unisound-plans.yml
+- group: other
+  href: https://artifacts.apis.io/unisound/privacy/unisound-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/unisound-privacy-policy.yml
 created: '2026-07-17'
 description: Unisound (云知声) is a Chinese AGI technology company delivering conversational AI across smart living and smart healthcare. Its Token Hub MaaS platform exposes OpenAI- and Anthropic-compatible APIs for the Unisound U2 agent-native large language model and U2-Med medical model, plus U2-ASR speech transcription, U2-TTS synthesis and voice cloning, voiceprint, and U1-OCR document parsing services, alongside the legacy AI Open Platform WebSocket speech APIs and the Shanhai (UniGPT) LLM WebAPI.
 finops:
@@ -194,21 +203,32 @@ network: true
 overview: 'Unisound is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Speech Recognition, Text-to-Speech, and Voice Cloning.
 
 
-  Unisound''s developer surface includes documentation, API reference, getting-started guide, pricing, support, signup flow, changelog, and 20 more developer resources.'
+  Unisound''s developer surface includes documentation, API reference, getting-started guide, pricing, support, signup flow, changelog, and 21 more developer resources.'
 plans:
 - name: Unisound Plans
   plan_count: 3
   slug: unisound-plans
-random_paper: 21
+random_paper: 1
 rate_limits:
 - limit_count: 9
   name: Unisound Rate Limits
   slug: unisound-rate-limits
 score:
   band: developing
-  composite: 45.8
+  composite: 43.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.22
+      facet: regulatory
+      mean: 12.1
+      score: 13.6
+      weight: 0.15
+    base: 43.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.46
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -216,18 +236,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 66.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 69.0
-    discoverability: 71.4
-    operational_transparency: 50.0
+    discoverability: 78.6
+    operational_transparency: 47.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - china
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 45.8
+  previous_composite: 43.5
   provenance:
     conformance: first-party
   regulatory:
@@ -235,9 +255,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

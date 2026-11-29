@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.5
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Orderdesk Agentic Access
+  name: Order Desk Agentic Access
   operation_count: 26
   slug: orderdesk-agentic-access
   summary_line: 26 operations · 16 acting
@@ -159,7 +163,7 @@ description: Order Desk is an ecommerce order management and fulfillment routing
 finops:
 - has_sources: true
   method: generated
-  name: Orderdesk Finops
+  name: Order Desk Finops
   primary_unit: ''
   service_category: Ecommerce and Order Management
   slug: orderdesk-finops
@@ -170,7 +174,7 @@ modified: '2026-10-06'
 name: Order Desk
 nav: Providers
 network: true
-overview: 'Order Desk publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inventory Items API, Order Items API, Orders API, and 2 more. Tagged areas include E-Commerce, Order Management, Fulfillment, Dropshipping, and Inventory.
+overview: 'Order Desk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Inventory Items API, Order Items API, Orders API, and 2 more. Tagged areas include E-Commerce, Order Management, Fulfillment, Dropshipping, and Inventory.
 
 
   The Order Desk catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -178,16 +182,16 @@ overview: 'Order Desk publishes 5 API contracts indexed on the [APIs.io](https:/
 
   Order Desk''s developer surface includes engineering blog, pricing, authentication, documentation, and 9 more developer resources.'
 plans:
-- name: Orderdesk Plans Pricing
+- name: Order Desk Plans Pricing
   plan_count: 3
   slug: orderdesk-plans-pricing
-- name: Orderdesk Price Estimates
+- name: Order Desk Price Estimates
   plan_count: 0
   slug: orderdesk-price-estimates
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 3
-  name: Orderdesk Rate Limits
+  name: Order Desk Rate Limits
   slug: orderdesk-rate-limits
 rules:
 - authorship: generated
@@ -204,7 +208,24 @@ rules:
   slug: orderdesk-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.5
   coverage:
     artifact_dirs: 17
     catalog_earned: 65.5
@@ -212,15 +233,15 @@ score:
     catalog_gap: 49.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 54.0
+    contract_quality: 58.8
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 39.5
+    discoverability: 73.2
+    operational_transparency: 28.6
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     contracts:
@@ -233,9 +254,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -243,11 +264,11 @@ score:
 screenshot: https://apis.io/screenshots/orderdesk/orderdesk-2026-08-07T190910.png
 security:
 - kind: authentication
-  name: Orderdesk Authentication
+  name: Order Desk Authentication
   slug: orderdesk-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Orderdesk Domain Security
+  name: Order Desk Domain Security
   slug: orderdesk-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: orderdesk

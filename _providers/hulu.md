@@ -11,22 +11,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: platform
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 4.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Public API information not accessible; developer portal requires authentication.
@@ -129,6 +133,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.hulu.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/hulu/terms/hulu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hulu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hulu/privacy/hulu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hulu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hulu/eligibility/hulu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hulu-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hulu/ai-preferences/hulu-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hulu-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/hulu/data-license/hulu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/hulu-data-license.yml
 coverage:
   checked: '2026-10-13'
   detail: Developer API page returns 403 and no machine‑readable spec is available.
@@ -148,45 +177,57 @@ network: true
 overview: 'Hulu is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Streaming, Video, Entertainment, and Subscription.
 
 
-  Hulu''s developer surface includes getting-started guide, documentation, support, engineering blog, signup flow, and 14 more developer resources.'
+  Hulu''s developer surface includes getting-started guide, documentation, support, engineering blog, signup flow, and 19 more developer resources.'
 plans:
 - name: Hulu Plans Pricing
   plan_count: 6
   slug: hulu-plans-pricing
-random_paper: 14
+random_paper: 4
 score:
-  band: emerging
-  composite: 21.4
+  band: thin
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 28.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.74
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 17
     catalog_earned: 44.0
     catalog_earned_first_party: 12.0
     catalog_gap: 71.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.8
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 65.2
-    operational_transparency: 2.6
+    developer_ergonomics: 40.5
+    discoverability: 66.1
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 29.2
+  previous_composite: 28.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -94,6 +98,21 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/shopventory-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/shopventory/terms/shopventory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/shopventory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/shopventory/privacy/shopventory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/shopventory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/shopventory/eligibility/shopventory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/shopventory-eligibility.yml
 created: '2026-07-17'
 description: Thrive by Shopventory is inventory management, catalog control, and reporting software for small and medium-sized retail, restaurant, and hospitality businesses. Founded in 2012 out of a San Diego boutique and a graduate of the Techstars Boulder accelerator, Shopventory syncs stock, sales, and cost-of-goods data across multiple locations and sales channels, and integrates with Square, Shopify, Clover, BigCommerce, WooCommerce, and QuickBooks Online. The platform offers barcode scanning, purchase-order automation, demand forecasting, bundles and component-level tracking, price-tag printing, and advanced custom reporting. The company operates as Thrive by Shopventory (thrivemetrics.com). Its former public developer API (apidocs.shopventory.com) is no longer resolvable, so this profile captures the company's live web, support, and integration surface plus probed domain-security posture rather than a public API specification.
 image: https://shopventory.com/wp-content/uploads/2021/06/thrive-by-shopventory-logo.png
@@ -105,13 +124,24 @@ network: true
 overview: 'Shopventory is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Inventory, Point-of-Sale, Retail, and E-Commerce.
 
 
-  Shopventory''s developer surface includes pricing, signup flow, support, engineering blog, and 9 more developer resources.'
-random_paper: 9
+  Shopventory''s developer surface includes pricing, signup flow, support, engineering blog, and 12 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 15.7
+  composite: 15.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 16.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.23
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -119,21 +149,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 15.7
+  previous_composite: 15.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

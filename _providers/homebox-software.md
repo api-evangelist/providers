@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 15.8
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'HomeBox API as documented publicly: 93 operations. Contract generated from the documentation by API Evangelist (2026-10-28); not the provider''s own document.'
@@ -172,7 +176,7 @@ overview: 'HomeBox is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   HomeBox''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, and 18 more developer resources.'
-random_paper: 18
+random_paper: 10
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -188,23 +192,34 @@ rules:
   slug: homebox-software-rules
 score:
   band: emerging
-  composite: 17.7
+  composite: 24.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 24.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.79
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 35.8
     catalog_earned_first_party: 0.0
     catalog_gap: 79.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.5
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
-    contract_quality: 11.8
-    developer_ergonomics: 22.6
-    discoverability: 60.7
-    operational_transparency: 5.3
-  previous_composite: 24.2
+    contract_quality: 9.5
+    developer_ergonomics: 45.2
+    discoverability: 71.4
+    operational_transparency: 9.5
+  previous_composite: 24.8
   provenance:
     conformance: derived
     contracts:
@@ -219,20 +234,21 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/homebox-software/homebox-software-2026-11-03T133432.png
 security:
 - kind: domain-security
-  name: Homebox Software Domain Security
+  name: HomeBox Domain Security
   slug: homebox-software-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Homebox Software Vulnerability Disclosure
+  name: HomeBox Vulnerability Disclosure
   slug: homebox-software-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: homebox-software

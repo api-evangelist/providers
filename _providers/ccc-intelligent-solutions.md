@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.0
-  scored_at: '2026-11-06'
+  score: 18.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'CCC''s only publicly named API product. Secure Share is described by CCC as "a network using cloud-based APIs to permit more than 22,000 collision repairers to connect to apps using the CIECA BMS data '
@@ -191,6 +195,31 @@ common:
   title: ''
   type: Security
   url: security/ccc-intelligent-solutions-security-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/ccc-intelligent-solutions/terms/ccc-intelligent-solutions-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ccc-intelligent-solutions-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ccc-intelligent-solutions/privacy/ccc-intelligent-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ccc-intelligent-solutions-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ccc-intelligent-solutions/eligibility/ccc-intelligent-solutions-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ccc-intelligent-solutions-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ccc-intelligent-solutions/ai-preferences/ccc-intelligent-solutions-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ccc-intelligent-solutions-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ccc-intelligent-solutions/data-license/ccc-intelligent-solutions-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ccc-intelligent-solutions-data-license.yml
 created: '2026-07-25'
 description: CCC Intelligent Solutions (CCCIS, NASDAQ CCCS) is a Chicago-headquartered cloud software company that sits between US property and casualty insurance carriers and the auto claims economy. Its IX Cloud platform and CCC ONE estimating products run auto physical damage estimating, total-loss valuation, reinspection, subrogation, first- and third-party casualty medical bill review, parts procurement, and claim payments across tens of thousands of insurers, collision repair facilities, automakers, parts suppliers and lenders. CCC is a claims-technology intermediary rather than a risk carrier, and it is one of the software layers that accumulated value in a US market with no federal insurance regulator and no open-insurance mandate. Its API posture is honest to that seam and is entirely partner-gated - there is no public, self-serve developer portal, no downloadable OpenAPI, and no public API reference. The production gateway at api.cccis.com is live but answers unauthenticated calls
   with an OAuth 2.0 bearer token fault, portal access runs through an Okta-hosted OAuth 2.0 authorization-code flow at auth.cccis.com, and the one named public API product - CCC Secure Share - publishes only a marketing developer page whose documentation, samples and dashboard require registration, CCC approval and active CIECA membership. CCC's data-standards posture is CIECA (BMS/EMS) rather than ACORD. The only machine-readable surfaces CCC serves anonymously are the Okta OpenID Connect discovery documents at auth.cccis.com and an llms.txt at www.cccis.com that maps the marketing and policy site but names no API.
@@ -203,31 +232,42 @@ network: true
 overview: 'CCC Intelligent Solutions is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Insurance, United States, Property and Casualty, Claims, and Auto Physical Damage.
 
 
-  CCC Intelligent Solutions'' developer surface includes documentation, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 10
+  CCC Intelligent Solutions'' developer surface includes documentation, engineering blog, support, signup flow, authentication, and 31 more developer resources.'
+random_paper: 4
 scopes:
-- name: Ccc Intelligent Solutions Scopes
+- name: CCC Intelligent Solutions Scopes
   scope_count: 9
   slug: ccc-intelligent-solutions-scopes
   summary_line: 9 scopes · authorizationCode/implicit/deviceCode/clientCredentials
 score:
   band: thin
-  composite: 32.2
+  composite: 33.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.69
+      facet: regulatory
+      mean: 16.6
+      score: 41.2
+      weight: 0.15
+    base: 29.61
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.3
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 20
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 78.6
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -235,7 +275,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 30.6
+  previous_composite: 33.3
   provenance:
     conformance: first-party
   regulatory:
@@ -244,8 +284,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 41.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -254,15 +294,15 @@ score:
 screenshot: https://apis.io/screenshots/ccc-intelligent-solutions/ccc-intelligent-solutions-2026-07-25T204826.png
 security:
 - kind: authentication
-  name: Ccc Intelligent Solutions Authentication
+  name: CCC Intelligent Solutions Authentication
   slug: ccc-intelligent-solutions-authentication
   summary_line: oauth2/openIdConnect · 4 schemes
 - kind: domain-security
-  name: Ccc Intelligent Solutions Domain Security
+  name: CCC Intelligent Solutions Domain Security
   slug: ccc-intelligent-solutions-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Ccc Intelligent Solutions Trust Center
+  name: CCC Intelligent Solutions Trust Center
   slug: ccc-intelligent-solutions-trust-center
   summary_line: trust center published
 slug: ccc-intelligent-solutions

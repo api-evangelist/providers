@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.1
-  scored_at: '2026-11-06'
+  score: 28.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 84
-  human_in_the_loop: 3
-  name: Langwatch Agentic Access
-  operation_count: 133
+- acting_count: 231
+  human_in_the_loop: 16
+  name: LangWatch Agentic Access
+  operation_count: 393
   slug: langwatch-agentic-access
-  summary_line: 133 operations · 84 acting · 3 human-in-the-loop
+  summary_line: 393 operations · 231 acting · 16 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.langwatch.ai
@@ -173,6 +177,7 @@ apis:
   slug: langwatch-analytics-langwatchql-api
 - baseURL: https://app.langwatch.ai
   baseurl_source: spec
+  conformant_ops: 0
   description: The Auth API from LangWatch — 25 operation(s) for auth.
   name: LangWatch Auth API
   slug: langwatch-auth-api
@@ -208,6 +213,7 @@ apis:
   slug: langwatch-elevenlabs-api
 - baseURL: https://app.langwatch.ai
   baseurl_source: spec
+  conformant_ops: 1
   description: The Evaluations API from LangWatch — 5 operation(s) for evaluations.
   name: LangWatch Evaluations API
   slug: langwatch-evaluations-api
@@ -644,6 +650,26 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@langwatch
+- group: commercial
+  href: https://artifacts.apis.io/langwatch/terms/langwatch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/langwatch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/langwatch/eligibility/langwatch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/langwatch-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/langwatch/ai-preferences/langwatch-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/langwatch-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/langwatch/data-license/langwatch-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/langwatch-data-license.yml
 created: '2026-05-25'
 description: LangWatch is an open-source LLM observability, evaluation, and AI agent testing platform. Built around OpenTelemetry-native tracing, LangWatch lets teams instrument LLM applications (LangChain, LangGraph, DSPy, OpenAI Agents, LiteLLM, Pydantic AI, CrewAI, AWS Bedrock, and more), run real-time and batch evaluations, version and deploy prompts, simulate multi-turn agent conversations against scripted scenarios and Judge Agents, manage labeled datasets, and govern model traffic through a virtual-key AI Gateway with budgets and semantic caching. The platform exposes a REST API at app.langwatch.ai, ships Python and TypeScript SDKs plus an MCP server, publishes the companion `scenario` agent-testing framework and `better-agents` standards, and runs on Apache-2.0 core (with `ee/` enterprise modules under commercial license) — deployable as LangWatch Cloud or self-hosted via Docker Compose, Helm, Kind, or full Kubernetes.
 features:
@@ -667,7 +693,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Langwatch Finops
+  name: LangWatch Finops
   primary_unit: core-seat
   service_category: ''
   slug: langwatch-finops
@@ -683,21 +709,21 @@ modified: '2026-09-16'
 name: LangWatch
 nav: Providers
 network: true
-overview: 'LangWatch publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Analytics API, Annotations API, and 59 more. Tagged areas include Artificial Intelligence, LLM, LLM Observability, LLM Evaluation, and Agent Testing.
+overview: 'LangWatch publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Agents API, Analytics API, Annotations API, and 59 more. Tagged areas include Artificial Intelligence, LLM, LLM Observability, LLM Evaluation, and Agent Testing.
 
 
   The LangWatch catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  LangWatch''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 39 more developer resources.'
+  LangWatch''s developer surface includes authentication, developer portal, documentation, getting-started guide, signup flow, pricing, engineering blog, and 43 more developer resources.'
 plans:
-- name: Langwatch Plans Pricing
+- name: LangWatch Plans Pricing
   plan_count: 3
   slug: langwatch-plans-pricing
 random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Langwatch Rate Limits
+  name: LangWatch Rate Limits
   slug: langwatch-rate-limits
 rules:
 - authorship: generated
@@ -714,23 +740,40 @@ rules:
   slug: langwatch-rules
 score:
   band: strong
-  composite: 58.6
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 7.07
+      facet: upsert
+      mean: 7.06
+      score: 77.8
+      weight: 0.1
+    base: 51.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.25
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 27
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 6.1
+  delta: 0.0
   facets:
-    access_clarity: 81.6
+    access_clarity: 76.6
     contract_governance: 13.6
-    contract_quality: 59.4
+    contract_quality: 66.8
     developer_ergonomics: 45.2
-    discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 52.5
+    discoverability: 64.3
+    operational_transparency: 21.4
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     contracts:
@@ -744,24 +787,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 77.8
 screenshot: https://apis.io/screenshots/langwatch/langwatch-2026-06-20T184318.png
 security:
 - kind: authentication
-  name: Langwatch Authentication
+  name: LangWatch Authentication
   slug: langwatch-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Langwatch Domain Security
+  name: LangWatch Domain Security
   slug: langwatch-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Langwatch Trust Center
+  name: LangWatch Trust Center
   slug: langwatch-trust-center
   summary_line: ISO 27001, GDPR
 slug: langwatch

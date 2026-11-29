@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The integration surface of You''ve Got Leads, the senior-living CRM that is a division of A Place for Mom, Inc. The public integrations page names an "application programming interface (API)" used for '
@@ -116,6 +120,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/a-place-for-mom-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/a-place-for-mom/terms/a-place-for-mom-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/a-place-for-mom-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/a-place-for-mom/privacy/a-place-for-mom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/a-place-for-mom-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/a-place-for-mom/eligibility/a-place-for-mom-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/a-place-for-mom-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/a-place-for-mom/ai-preferences/a-place-for-mom-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/a-place-for-mom-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/a-place-for-mom/data-license/a-place-for-mom-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/a-place-for-mom-data-license.yml
 coverage:
   checked: '2026-08-10'
   detail: 'A Place for Mom does operate an API — its You''ve Got Leads division advertises an API and webhooks on a public page and runs a live host at api.youvegotleads.com — but every route to the contract ends at a person: youvegotleads.com/api 302s to a login, the integrations page closes with "Contact us now" to support@youvegotleads.com, and the public help center returns zero articles for "API".'
@@ -144,21 +173,32 @@ overview: 'A Place for Mom is listed with 1 API on the [APIs.io](https://apis.io
   The A Place for Mom catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  A Place for Mom''s developer surface includes support and 14 more developer resources.'
+  A Place for Mom''s developer surface includes support and 19 more developer resources.'
 plans:
-- name: A Place For Mom Plans Pricing
+- name: A Place for Mom Plans Pricing
   plan_count: 0
   slug: a-place-for-mom-plans-pricing
-random_paper: 13
+random_paper: 1
 rate_limits:
 - limit_count: 0
-  name: A Place For Mom Rate Limits
+  name: A Place for Mom Rate Limits
   slug: a-place-for-mom-rate-limits
 score:
-  band: emerging
-  composite: 24.7
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 28.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.23
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -166,21 +206,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 4.8
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 24.7
+    operational_transparency: 11.9
+  previous_composite: 27.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -189,7 +230,7 @@ score:
 screenshot: https://apis.io/screenshots/a-place-for-mom/a-place-for-mom-2026-07-25T181304.png
 security:
 - kind: domain-security
-  name: A Place For Mom Domain Security
+  name: A Place for Mom Domain Security
   slug: a-place-for-mom-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: a-place-for-mom

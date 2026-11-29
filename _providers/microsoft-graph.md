@@ -12,6 +12,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
@@ -34,21 +38,23 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.0
-  scored_at: '2026-11-06'
+  score: 39.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7536
-  human_in_the_loop: 44
+  human_in_the_loop: 41
   name: Microsoft Graph Agentic Access
   operation_count: 15941
   slug: microsoft-graph-agentic-access
-  summary_line: 15941 operations · 7536 acting · 44 human-in-the-loop
-api_count: 71
+  summary_line: 15941 operations · 7536 acting · 41 human-in-the-loop
+api_count: 72
 apis:
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The Admin.admin API from Microsoft Graph — 1 operation(s) for admin.admin.
   name: Microsoft Graph Admin.admin API
   slug: microsoft-graph-admin-admin-api
@@ -84,26 +90,6 @@ apis:
   slug: microsoft-graph-admin-sharepoint-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing the collection of agreement acceptance entities
-  name: Microsoft Graph Agreement Acceptances API
-  slug: microsoft-graph-agreement-acceptances-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing localized versions of agreement files
-  name: Microsoft Graph Agreement File Localizations API
-  slug: microsoft-graph-agreement-file-localizations-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing versions of agreement file localizations
-  name: Microsoft Graph Agreement File Versions API
-  slug: microsoft-graph-agreement-file-versions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing agreement file content and properties
-  name: Microsoft Graph Agreement Files API
-  slug: microsoft-graph-agreement-files-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
   description: The agreementAcceptances.agreementAcceptance API from Microsoft Graph — 2 operation(s) for agreementacceptances.agreementacceptance.
   name: Microsoft Graph Agreement Acceptances.agreement Acceptance API
   slug: microsoft-graph-agreementacceptances-agreementacceptance-api
@@ -129,11 +115,6 @@ apis:
   slug: microsoft-graph-agreements-agreementfilelocalization-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing agreement entities including creating, reading, updating, and deleting agreements
-  name: Microsoft Graph Agreements API
-  slug: microsoft-graph-agreements-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
   description: The appCatalogs.appCatalogs API from Microsoft Graph — 1 operation(s) for appcatalogs.appcatalogs.
   name: Microsoft Graph App Catalogs.app Catalogs API
   slug: microsoft-graph-appcatalogs-appcatalogs-api
@@ -149,6 +130,7 @@ apis:
   slug: microsoft-graph-applications-application-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The Applications.application API from Microsoft Graph — 6 operation(s) for applications.application.
   name: Microsoft Graph Applications.application API
   slug: microsoft-graph-applications-application-api
@@ -209,6 +191,7 @@ apis:
   slug: microsoft-graph-applicationtemplates-applicationtemplate-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The auditLogs.auditLogRoot API from Microsoft Graph — 1 operation(s) for auditlogs.auditlogroot.
   name: Microsoft Graph Audit Logs.audit Log Root API
   slug: microsoft-graph-auditlogs-auditlogroot-api
@@ -314,6 +297,7 @@ apis:
   slug: microsoft-graph-communications-cloudcommunications-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The communications.cloudCommunications API from Microsoft Graph — 1 operation(s) for communications.cloudcommunications.
   name: Microsoft Graph Communications.cloud Communications API
   slug: microsoft-graph-communications-cloudcommunications-api
@@ -339,6 +323,7 @@ apis:
   slug: microsoft-graph-communications-presence-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The Compliance.compliance API from Microsoft Graph — 1 operation(s) for compliance.compliance.
   name: Microsoft Graph Compliance.compliance API
   slug: microsoft-graph-compliance-compliance-api
@@ -439,14 +424,10 @@ apis:
   slug: microsoft-graph-copilot-copilotroot-actions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
+  conformant_ops: 0
   description: The copilot.copilotRoot API from Microsoft Graph — 1 operation(s) for copilot.copilotroot.
   name: Microsoft Graph Copilot.copilot Root API
   slug: microsoft-graph-copilot-copilotroot-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing the current user's agreement acceptances
-  name: Microsoft Graph Current User Acceptances API
-  slug: microsoft-graph-current-user-acceptances-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The dataPolicyOperations.dataPolicyOperation API from Microsoft Graph — 3 operation(s) for datapolicyoperations.datapolicyoperation.
@@ -1252,11 +1233,6 @@ apis:
   description: The identity.customAuthenticationExtension API from Microsoft Graph — 5 operation(s) for identity.customauthenticationextension.
   name: Microsoft Graph Identity.custom Authentication Extension API
   slug: microsoft-graph-identity-customauthenticationextension-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing agreement acceptances through identity governance
-  name: Microsoft Graph Identity Governance Acceptances API
-  slug: microsoft-graph-identity-governance-acceptances-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The identity.identityApiConnector API from Microsoft Graph — 4 operation(s) for identity.identityapiconnector.
@@ -2394,11 +2370,6 @@ apis:
   slug: microsoft-graph-tenantrelationships-tenantrelationship-functions-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing agreement acceptances for specific users
-  name: Microsoft Graph User Acceptances API
-  slug: microsoft-graph-user-acceptances-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
   description: The users.agreementAcceptance API from Microsoft Graph — 3 operation(s) for users.agreementacceptance.
   name: Microsoft Graph Users.agreement Acceptance API
   slug: microsoft-graph-users-agreementacceptance-api
@@ -2627,7 +2598,162 @@ apis:
   description: The users.userTeamwork API from Microsoft Graph — 12 operation(s) for users.userteamwork.
   name: Microsoft Graph Users.user Teamwork API
   slug: microsoft-graph-users-userteamwork-api
-artifact_total: 5788
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.configurationManagement API from Microsoft Graph — 14 operation(s) for admin.configurationmanagement.
+  name: Microsoft Graph Admin.configuration Management API
+  slug: microsoft-graph-admin-configurationmanagement-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.exchangeAdmin API from Microsoft Graph — 27 operation(s) for admin.exchangeadmin.
+  name: Microsoft Graph Admin.exchange Admin API
+  slug: microsoft-graph-admin-exchangeadmin-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The admin.teamsAdminRoot API from Microsoft Graph — 25 operation(s) for admin.teamsadminroot.
+  name: Microsoft Graph Admin.teams Admin Root API
+  slug: microsoft-graph-admin-teamsadminroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The chats.targetedChatMessage API from Microsoft Graph — 20 operation(s) for chats.targetedchatmessage.
+  name: Microsoft Graph Chats.targeted Chat Message API
+  slug: microsoft-graph-chats-targetedchatmessage-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The communications.adhocCall API from Microsoft Graph — 16 operation(s) for communications.adhoccall.
+  name: Microsoft Graph Communications.adhoc Call API
+  slug: microsoft-graph-communications-adhoccall-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.recovery API from Microsoft Graph — 14 operation(s) for directory.recovery.
+  name: Microsoft Graph Directory.recovery API
+  slug: microsoft-graph-directory-recovery-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.remoteTenantGroup API from Microsoft Graph — 3 operation(s) for directory.remotetenantgroup.
+  name: Microsoft Graph Directory.remote Tenant Group API
+  slug: microsoft-graph-directory-remotetenantgroup-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The directory.tenantGovernance API from Microsoft Graph — 26 operation(s) for directory.tenantgovernance.
+  name: Microsoft Graph Directory.tenant Governance API
+  slug: microsoft-graph-directory-tenantgovernance-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identity.identityVerifiedIdRoot API from Microsoft Graph — 4 operation(s) for identity.identityverifiedidroot.
+  name: Microsoft Graph Identity.identity Verified ID Root API
+  slug: microsoft-graph-identity-identityverifiedidroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The identityGovernance.accessPackageCatalog API from Microsoft Graph — 155 operation(s) for identitygovernance.accesspackagecatalog.
+  name: Microsoft Graph Identity Governance.access Package Catalog API
+  slug: microsoft-graph-identitygovernance-accesspackagecatalog-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.adhocCall API from Microsoft Graph — 16 operation(s) for me.adhoccall.
+  name: Microsoft Graph Me.adhoc Call API
+  slug: microsoft-graph-me-adhoccall-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.note API from Microsoft Graph — 11 operation(s) for me.note.
+  name: Microsoft Graph Me.note API
+  slug: microsoft-graph-me-note-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The me.onPremisesSyncBehavior API from Microsoft Graph — 1 operation(s) for me.onpremisessyncbehavior.
+  name: Microsoft Graph Me.on Premises Sync Behavior API
+  slug: microsoft-graph-me-onpremisessyncbehavior-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.federatedTokenValidationPolicy API from Microsoft Graph — 1 operation(s) for policies.federatedtokenvalidationpolicy.
+  name: Microsoft Graph Policies.federated Token Validation Policy API
+  slug: microsoft-graph-policies-federatedtokenvalidationpolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The policies.ownerlessGroupPolicy API from Microsoft Graph — 1 operation(s) for policies.ownerlessgrouppolicy.
+  name: Microsoft Graph Policies.ownerless Group Policy API
+  slug: microsoft-graph-policies-ownerlessgrouppolicy-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.auditCoreRoot API from Microsoft Graph — 7 operation(s) for security.auditcoreroot.
+  name: Microsoft Graph Security.audit Core Root API
+  slug: microsoft-graph-security-auditcoreroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.collaborationRoot API from Microsoft Graph — 5 operation(s) for security.collaborationroot.
+  name: Microsoft Graph Security.collaboration Root API
+  slug: microsoft-graph-security-collaborationroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The security.rulesRoot API from Microsoft Graph — 4 operation(s) for security.rulesroot.
+  name: Microsoft Graph Security.rules Root API
+  slug: microsoft-graph-security-rulesroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The solutions.migrationsRoot API from Microsoft Graph — 15 operation(s) for solutions.migrationsroot.
+  name: Microsoft Graph Solutions.migrations Root API
+  slug: microsoft-graph-solutions-migrationsroot-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The subscriptions.subscription.Functions API from Microsoft Graph — 1 operation(s) for subscriptions.subscription.functions.
+  name: Microsoft Graph Subscriptions.subscription.Functions API
+  slug: microsoft-graph-subscriptions-subscription-functions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.adhocCall API from Microsoft Graph — 16 operation(s) for users.adhoccall.
+  name: Microsoft Graph Users.adhoc Call API
+  slug: microsoft-graph-users-adhoccall-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.note API from Microsoft Graph — 11 operation(s) for users.note.
+  name: Microsoft Graph Users.note API
+  slug: microsoft-graph-users-note-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: The users.onPremisesSyncBehavior API from Microsoft Graph — 1 operation(s) for users.onpremisessyncbehavior.
+  name: Microsoft Graph Users.on Premises Sync Behavior API
+  slug: microsoft-graph-users-onpremisessyncbehavior-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing the collection of agreement acceptance entities
+  name: Microsoft Graph Agreement Acceptances API
+  slug: microsoft-graph-agreement-acceptances-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing localized versions of agreement files
+  name: Microsoft Graph Agreement File Localizations API
+  slug: microsoft-graph-agreement-file-localizations-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing versions of agreement file localizations
+  name: Microsoft Graph Agreement File Versions API
+  slug: microsoft-graph-agreement-file-versions-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing agreement file content and properties
+  name: Microsoft Graph Agreement Files API
+  slug: microsoft-graph-agreement-files-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing agreement entities including creating, reading, updating, and deleting agreements
+  name: Microsoft Graph Agreements API
+  slug: microsoft-graph-agreements-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing the current user's agreement acceptances
+  name: Microsoft Graph Current User Acceptances API
+  slug: microsoft-graph-current-user-acceptances-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing agreement acceptances through identity governance
+  name: Microsoft Graph Identity Governance Acceptances API
+  slug: microsoft-graph-identity-governance-acceptances-api
+- baseURL: https://graph.microsoft.com/v1.0
+  baseurl_source: declared
+  description: Operations for managing agreement acceptances for specific users
+  name: Microsoft Graph User Acceptances API
+  slug: microsoft-graph-user-acceptances-api
+artifact_total: 5919
 asyncapis:
 - description: Microsoft Graph change notifications enable applications to receive real-time notifications when data changes occur in Microsoft Graph resources. Applications create subscriptions specifying which res
   name: Microsoft Graph Change Notifications
@@ -5143,6 +5269,19 @@ collections:
   slug: open-microsoft-graph-users-userteamwork-api
 common:
 - group: operate
+  title: ''
+  type: StatusPage
+  url: https://admin.microsoft.com/servicestatus
+- group: other
+  href: https://artifacts.apis.io/microsoft-graph/overlays/microsoft-graph-admin-admin-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-graph-admin-admin-api-certification-overlay.yaml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
+- group: operate
   href: https://artifacts.apis.io/microsoft-graph/rate-limits/microsoft-graph-rate-limits.yml
   title: ''
   type: RateLimits
@@ -5343,10 +5482,6 @@ common:
   title: ''
   type: Community
   url: https://techcommunity.microsoft.com/t5/microsoft-365-developer-platform/ct-p/Microsoft365DeveloperPlatform
-- group: operate
-  title: ''
-  type: StatusPage
-  url: https://developer.microsoft.com/en-us/graph/status
 - group: build
   title: ''
   type: Examples
@@ -5439,10 +5574,31 @@ common:
   title: ''
   type: Client Libraries
   url: https://learn.microsoft.com/en-us/graph/sdks/sdk-installation
-- group: auth
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-graph/terms/microsoft-graph-terms-of-service.yml
   title: ''
-  type: Security
-  url: https://learn.microsoft.com/en-us/graph/security-overview
+  type: UsageTerms
+  url: terms/microsoft-graph-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-graph/deprecation/microsoft-graph-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-graph-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-graph/eligibility/microsoft-graph-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-graph-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-graph/ai-preferences/microsoft-graph-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-graph-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-graph/data-license/microsoft-graph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-graph-data-license.yml
 created: '2025-08-20'
 description: Microsoft Graph is the gateway to data and intelligence in Microsoft 365. It provides a unified programmability model that you can use to access data in Microsoft 365, Windows 10, and Enterprise Mobility + Security.
 finops:
@@ -5633,6 +5789,9 @@ json_schemas:
 - name: admin
   property_count: 7
   slug: microsoft-graph-microsoft-graph-admin
+- name: microsoft.graph.administrativeUnit
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-administrative-unit
 - name: microsoft.graph.agreementAcceptance
   property_count: 15
   slug: microsoft-graph-microsoft-graph-agreement-acceptance
@@ -5657,12 +5816,21 @@ json_schemas:
 - name: microsoft.graph.aiUser
   property_count: 3
   slug: microsoft-graph-microsoft-graph-ai-user
+- name: microsoft.graph.allowedValue
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-allowed-value
 - name: microsoft.graph.androidManagedAppProtection
   property_count: 46
   slug: microsoft-graph-microsoft-graph-android-managed-app-protection
 - name: microsoft.graph.appCatalogs
   property_count: 3
   slug: microsoft-graph-microsoft-graph-app-catalogs
+- name: appLogCollectionDownloadDetails
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-app-log-collection-download-details
+- name: microsoft.graph.appLogCollectionRequest
+  property_count: 6
+  slug: microsoft-graph-microsoft-graph-app-log-collection-request
 - name: microsoft.graph.appRoleAssignment
   property_count: 10
   slug: microsoft-graph-microsoft-graph-app-role-assignment
@@ -5684,6 +5852,9 @@ json_schemas:
 - name: attributeDefinition
   property_count: 13
   slug: microsoft-graph-microsoft-graph-attribute-definition
+- name: microsoft.graph.attributeSet
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-attribute-set
 - name: microsoft.graph.auditEvent
   property_count: 13
   slug: microsoft-graph-microsoft-graph-audit-event
@@ -5732,9 +5903,15 @@ json_schemas:
 - name: microsoft.graph.callTranscript
   property_count: 11
   slug: microsoft-graph-microsoft-graph-call-transcript
+- name: microsoft.graph.certificateAuthorityDetail
+  property_count: 14
+  slug: microsoft-graph-microsoft-graph-certificate-authority-detail
 - name: microsoft.graph.certificateBasedAuthConfiguration
   property_count: 3
   slug: microsoft-graph-microsoft-graph-certificate-based-auth-configuration
+- name: microsoft.graph.certificateBasedAuthPki
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-certificate-based-auth-pki
 - name: microsoft.graph.chatMessageHostedContent
   property_count: 4
   slug: microsoft-graph-microsoft-graph-chat-message-hosted-content
@@ -5750,9 +5927,27 @@ json_schemas:
 - name: cloudCommunications
   property_count: 6
   slug: microsoft-graph-microsoft-graph-cloud-communications
+- name: microsoft.graph.cloudPcDeviceImage
+  property_count: 14
+  slug: microsoft-graph-microsoft-graph-cloud-pc-device-image
+- name: microsoft.graph.cloudPcGalleryImage
+  property_count: 12
+  slug: microsoft-graph-microsoft-graph-cloud-pc-gallery-image
+- name: microsoft.graph.cloudPcOnPremisesConnection
+  property_count: 21
+  slug: microsoft-graph-microsoft-graph-cloud-pc-on-premises-connection
+- name: microsoft.graph.cloudPcProvisioningPolicy
+  property_count: 19
+  slug: microsoft-graph-microsoft-graph-cloud-pc-provisioning-policy
+- name: microsoft.graph.cloudPC
+  property_count: 16
+  slug: microsoft-graph-microsoft-graph-cloud-pc
 - name: microsoft.graph.commsOperation
   property_count: 5
   slug: microsoft-graph-microsoft-graph-comms-operation
+- name: microsoft.graph.companySubscription
+  property_count: 14
+  slug: microsoft-graph-microsoft-graph-company-subscription
 - name: microsoft.graph.complianceManagementPartner
   property_count: 11
   slug: microsoft-graph-microsoft-graph-compliance-management-partner
@@ -5780,6 +5975,9 @@ json_schemas:
 - name: copilotRoot
   property_count: 5
   slug: microsoft-graph-microsoft-graph-copilot-root
+- name: microsoft.graph.customSecurityAttributeDefinition
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-custom-security-attribute-definition
 - name: microsoft.graph.dataPolicyOperation
   property_count: 8
   slug: microsoft-graph-microsoft-graph-data-policy-operation
@@ -5789,12 +5987,99 @@ json_schemas:
 - name: microsoft.graph.defaultManagedAppProtection
   property_count: 46
   slug: microsoft-graph-microsoft-graph-default-managed-app-protection
+- name: microsoft.graph.deviceAndAppManagementRoleAssignment
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-device-and-app-management-role-assignment
 - name: microsoft.graph.deviceAppManagement
   property_count: 21
   slug: microsoft-graph-microsoft-graph-device-app-management
+- name: microsoft.graph.deviceCategory
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-device-category
+- name: microsoft.graph.deviceComplianceDeviceOverview
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-compliance-device-overview
+- name: microsoft.graph.deviceComplianceDeviceStatus
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-compliance-device-status
+- name: microsoft.graph.deviceCompliancePolicyDeviceStateSummary
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-device-compliance-policy-device-state-summary
+- name: microsoft.graph.deviceCompliancePolicy
+  property_count: 14
+  slug: microsoft-graph-microsoft-graph-device-compliance-policy
+- name: microsoft.graph.deviceCompliancePolicySettingStateSummary
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-device-compliance-policy-setting-state-summary
+- name: microsoft.graph.deviceCompliancePolicyState
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-device-compliance-policy-state
+- name: microsoft.graph.deviceComplianceSettingState
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-device-compliance-setting-state
+- name: microsoft.graph.deviceComplianceUserOverview
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-compliance-user-overview
+- name: microsoft.graph.deviceComplianceUserStatus
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-device-compliance-user-status
+- name: microsoft.graph.deviceConfigurationDeviceOverview
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-configuration-device-overview
+- name: microsoft.graph.deviceConfigurationDeviceStateSummary
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-configuration-device-state-summary
+- name: microsoft.graph.deviceConfigurationDeviceStatus
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-configuration-device-status
+- name: microsoft.graph.deviceConfiguration
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-device-configuration
+- name: microsoft.graph.deviceConfigurationState
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-device-configuration-state
+- name: microsoft.graph.deviceConfigurationUserOverview
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-configuration-user-overview
+- name: microsoft.graph.deviceConfigurationUserStatus
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-device-configuration-user-status
+- name: microsoft.graph.deviceEnrollmentConfiguration
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-device-enrollment-configuration
 - name: microsoft.graph.deviceInstallState
   property_count: 10
   slug: microsoft-graph-microsoft-graph-device-install-state
+- name: microsoft.graph.deviceLocalCredentialInfo
+  property_count: 6
+  slug: microsoft-graph-microsoft-graph-device-local-credential-info
+- name: microsoft.graph.deviceLogCollectionResponse
+  property_count: 10
+  slug: microsoft-graph-microsoft-graph-device-log-collection-response
+- name: microsoft.graph.deviceManagementExchangeConnector
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-device-management-exchange-connector
+- name: deviceManagementExchangeConnectorSyncType
+  property_count: 0
+  slug: microsoft-graph-microsoft-graph-device-management-exchange-connector-sync-type
+- name: microsoft.graph.deviceManagementExportJob
+  property_count: 12
+  slug: microsoft-graph-microsoft-graph-device-management-export-job
+- name: microsoft.graph.deviceManagementPartner
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-device-management-partner
+- name: microsoft.graph.deviceManagementReports
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-device-management-reports
+- name: microsoft.graph.deviceManagement
+  property_count: 66
+  slug: microsoft-graph-microsoft-graph-device-management
+- name: microsoft.graph.deviceManagementTroubleshootingEvent
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-device-management-troubleshooting-event
+- name: microsoft.graph.device
+  property_count: 38
+  slug: microsoft-graph-microsoft-graph-device
 - name: microsoft.graph.directoryAudit
   property_count: 13
   slug: microsoft-graph-microsoft-graph-directory-audit
@@ -5804,6 +6089,24 @@ json_schemas:
 - name: microsoft.graph.directoryObject
   property_count: 3
   slug: microsoft-graph-microsoft-graph-directory-object
+- name: microsoft.graph.directoryRole
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-directory-role
+- name: microsoft.graph.directoryRoleTemplate
+  property_count: 5
+  slug: microsoft-graph-microsoft-graph-directory-role-template
+- name: microsoft.graph.directory
+  property_count: 14
+  slug: microsoft-graph-microsoft-graph-directory
+- name: microsoft.graph.domainDnsRecord
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-domain-dns-record
+- name: microsoft.graph.domain
+  property_count: 20
+  slug: microsoft-graph-microsoft-graph-domain
+- name: microsoft.graph.drive
+  property_count: 24
+  slug: microsoft-graph-microsoft-graph-drive
 - name: microsoft.graph.eBookInstallSummary
   property_count: 8
   slug: microsoft-graph-microsoft-graph-e-book-install-summary
@@ -5822,9 +6125,15 @@ json_schemas:
 - name: microsoft.graph.engagementConversation
   property_count: 6
   slug: microsoft-graph-microsoft-graph-engagement-conversation
+- name: microsoft.graph.enrollmentConfigurationAssignment
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-enrollment-configuration-assignment
 - name: microsoft.graph.extensionProperty
   property_count: 9
   slug: microsoft-graph-microsoft-graph-extension-property
+- name: microsoft.graph.extension
+  property_count: 2
+  slug: microsoft-graph-microsoft-graph-extension
 - name: microsoft.graph.externalConnectors.connectionOperation
   property_count: 4
   slug: microsoft-graph-microsoft-graph-external-connectors-connection-operation
@@ -5858,9 +6167,18 @@ json_schemas:
 - name: microsoft.graph.homeRealmDiscoveryPolicy
   property_count: 8
   slug: microsoft-graph-microsoft-graph-home-realm-discovery-policy
+- name: microsoft.graph.identityProviderBase
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-identity-provider-base
+- name: microsoft.graph.importedWindowsAutopilotDeviceIdentity
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-imported-windows-autopilot-device-identity
 - name: microsoft.graph.insightsSettings
   property_count: 4
   slug: microsoft-graph-microsoft-graph-insights-settings
+- name: microsoft.graph.internalDomainFederation
+  property_count: 17
+  slug: microsoft-graph-microsoft-graph-internal-domain-federation
 - name: microsoft.graph.internetExplorerMode
   property_count: 3
   slug: microsoft-graph-microsoft-graph-internet-explorer-mode
@@ -5870,6 +6188,9 @@ json_schemas:
 - name: microsoft.graph.iosManagedAppProtection
   property_count: 43
   slug: microsoft-graph-microsoft-graph-ios-managed-app-protection
+- name: microsoft.graph.iosUpdateDeviceStatus
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-ios-update-device-status
 - name: microsoft.graph.iosVppApp
   property_count: 27
   slug: microsoft-graph-microsoft-graph-ios-vpp-app
@@ -5882,12 +6203,18 @@ json_schemas:
 - name: keyValuePair
   property_count: 3
   slug: microsoft-graph-microsoft-graph-key-value-pair
+- name: microsoft.graph.localizedNotificationMessage
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-localized-notification-message
 - name: microsoft.graph.m365AppsInstallationOptions
   property_count: 5
   slug: microsoft-graph-microsoft-graph-m365-apps-installation-options
 - name: microsoft.graph.macOSLobApp
   property_count: 30
   slug: microsoft-graph-microsoft-graph-mac-oslob-app
+- name: microsoft.graph.malwareStateForWindowsDevice
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-malware-state-for-windows-device
 - name: microsoft.graph.managedAppOperation
   property_count: 6
   slug: microsoft-graph-microsoft-graph-managed-app-operation
@@ -5921,6 +6248,9 @@ json_schemas:
 - name: microsoft.graph.managedDeviceMobileAppConfigurationUserSummary
   property_count: 9
   slug: microsoft-graph-microsoft-graph-managed-device-mobile-app-configuration-user-summary
+- name: microsoft.graph.managedDeviceOverview
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-managed-device-overview
 - name: microsoft.graph.managedDevice
   property_count: 63
   slug: microsoft-graph-microsoft-graph-managed-device
@@ -5954,6 +6284,21 @@ json_schemas:
 - name: microsoft.graph.mobileApp
   property_count: 17
   slug: microsoft-graph-microsoft-graph-mobile-app
+- name: microsoft.graph.mobileAppTroubleshootingEvent
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-mobile-app-troubleshooting-event
+- name: microsoft.graph.mobileThreatDefenseConnector
+  property_count: 17
+  slug: microsoft-graph-microsoft-graph-mobile-threat-defense-connector
+- name: microsoft.graph.notificationMessageTemplate
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-notification-message-template
+- name: microsoft.graph.onPremisesConditionalAccessSettings
+  property_count: 6
+  slug: microsoft-graph-microsoft-graph-on-premises-conditional-access-settings
+- name: microsoft.graph.onPremisesDirectorySynchronization
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-on-premises-directory-synchronization
 - name: microsoft.graph.onPremisesSyncBehavior
   property_count: 3
   slug: microsoft-graph-microsoft-graph-on-premises-sync-behavior
@@ -5993,9 +6338,21 @@ json_schemas:
 - name: microsoft.graph.pronounsSettings
   property_count: 3
   slug: microsoft-graph-microsoft-graph-pronouns-settings
+- name: provisionResponse
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-provision-response
 - name: microsoft.graph.provisioningObjectSummary
   property_count: 18
   slug: microsoft-graph-microsoft-graph-provisioning-object-summary
+- name: microsoft.graph.publicKeyInfrastructureRoot
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-public-key-infrastructure-root
+- name: microsoft.graph.remoteAssistancePartner
+  property_count: 6
+  slug: microsoft-graph-microsoft-graph-remote-assistance-partner
+- name: microsoft.graph.resourceOperation
+  property_count: 5
+  slug: microsoft-graph-microsoft-graph-resource-operation
 - name: microsoft.graph.resourceSpecificPermissionGrant
   property_count: 8
   slug: microsoft-graph-microsoft-graph-resource-specific-permission-grant
@@ -6005,6 +6362,18 @@ json_schemas:
 - name: retrievalResponse
   property_count: 2
   slug: microsoft-graph-microsoft-graph-retrieval-response
+- name: microsoft.graph.roleAssignment
+  property_count: 6
+  slug: microsoft-graph-microsoft-graph-role-assignment
+- name: microsoft.graph.roleDefinition
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-role-definition
+- name: rolePermission
+  property_count: 2
+  slug: microsoft-graph-microsoft-graph-role-permission
+- name: microsoft.graph.scopedRoleMembership
+  property_count: 5
+  slug: microsoft-graph-microsoft-graph-scoped-role-membership
 - name: microsoft.graph.serviceAnnouncementAttachment
   property_count: 7
   slug: microsoft-graph-microsoft-graph-service-announcement-attachment
@@ -6023,6 +6392,9 @@ json_schemas:
 - name: microsoft.graph.serviceUpdateMessage
   property_count: 18
   slug: microsoft-graph-microsoft-graph-service-update-message
+- name: microsoft.graph.settingStateDeviceSummary
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-setting-state-device-summary
 - name: microsoft.graph.sharepoint
   property_count: 3
   slug: microsoft-graph-microsoft-graph-sharepoint
@@ -6032,6 +6404,9 @@ json_schemas:
 - name: microsoft.graph.signIn
   property_count: 25
   slug: microsoft-graph-microsoft-graph-sign-in
+- name: microsoft.graph.softwareUpdateStatusSummary
+  property_count: 17
+  slug: microsoft-graph-microsoft-graph-software-update-status-summary
 - name: synchronizationJobRestartCriteria
   property_count: 2
   slug: microsoft-graph-microsoft-graph-synchronization-job-restart-criteria
@@ -6083,6 +6458,90 @@ json_schemas:
 - name: teleconferenceDeviceQuality
   property_count: 11
   slug: microsoft-graph-microsoft-graph-teleconference-device-quality
+- name: microsoft.graph.termsAndConditionsAcceptanceStatus
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-terms-and-conditions-acceptance-status
+- name: microsoft.graph.termsAndConditionsAssignment
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-terms-and-conditions-assignment
+- name: microsoft.graph.termsAndConditions
+  property_count: 12
+  slug: microsoft-graph-microsoft-graph-terms-and-conditions
+- name: microsoft.graph.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDetails
+  property_count: 10
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-app-performance-by-app-version-details
+- name: microsoft.graph.userExperienceAnalyticsAppHealthAppPerformanceByAppVersionDeviceId
+  property_count: 10
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-app-performance-by-app-version-device-id
+- name: microsoft.graph.userExperienceAnalyticsAppHealthAppPerformanceByOSVersion
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-app-performance-by-osversion
+- name: microsoft.graph.userExperienceAnalyticsAppHealthApplicationPerformance
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-application-performance
+- name: microsoft.graph.userExperienceAnalyticsAppHealthDeviceModelPerformance
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-device-model-performance
+- name: microsoft.graph.userExperienceAnalyticsAppHealthDevicePerformanceDetails
+  property_count: 9
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-device-performance-details
+- name: microsoft.graph.userExperienceAnalyticsAppHealthDevicePerformance
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-device-performance
+- name: microsoft.graph.userExperienceAnalyticsAppHealthOSVersionPerformance
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-app-health-osversion-performance
+- name: microsoft.graph.userExperienceAnalyticsBaseline
+  property_count: 12
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-baseline
+- name: microsoft.graph.userExperienceAnalyticsCategory
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-category
+- name: microsoft.graph.userExperienceAnalyticsDevicePerformance
+  property_count: 22
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-device-performance
+- name: microsoft.graph.userExperienceAnalyticsDeviceScores
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-device-scores
+- name: microsoft.graph.userExperienceAnalyticsDeviceStartupHistory
+  property_count: 18
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-device-startup-history
+- name: microsoft.graph.userExperienceAnalyticsDeviceStartupProcessPerformance
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-device-startup-process-performance
+- name: microsoft.graph.userExperienceAnalyticsDeviceStartupProcess
+  property_count: 7
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-device-startup-process
+- name: microsoft.graph.userExperienceAnalyticsMetricHistory
+  property_count: 5
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-metric-history
+- name: microsoft.graph.userExperienceAnalyticsMetric
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-metric
+- name: microsoft.graph.userExperienceAnalyticsModelScores
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-model-scores
+- name: microsoft.graph.userExperienceAnalyticsOverview
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-overview
+- name: microsoft.graph.userExperienceAnalyticsScoreHistory
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-score-history
+- name: microsoft.graph.userExperienceAnalyticsWorkFromAnywhereDevice
+  property_count: 36
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-work-from-anywhere-device
+- name: userExperienceAnalyticsWorkFromAnywhereDevicesSummary
+  property_count: 15
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-work-from-anywhere-devices-summary
+- name: microsoft.graph.userExperienceAnalyticsWorkFromAnywhereHardwareReadinessMetric
+  property_count: 13
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-work-from-anywhere-hardware-readiness-metric
+- name: microsoft.graph.userExperienceAnalyticsWorkFromAnywhereMetric
+  property_count: 3
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-work-from-anywhere-metric
+- name: microsoft.graph.userExperienceAnalyticsWorkFromAnywhereModelPerformance
+  property_count: 11
+  slug: microsoft-graph-microsoft-graph-user-experience-analytics-work-from-anywhere-model-performance
 - name: microsoft.graph.userInstallStateSummary
   property_count: 7
   slug: microsoft-graph-microsoft-graph-user-install-state-summary
@@ -6095,15 +6554,36 @@ json_schemas:
 - name: microsoft.graph.win32LobApp
   property_count: 35
   slug: microsoft-graph-microsoft-graph-win32-lob-app
+- name: microsoft.graph.windowsAutopilotDeviceIdentity
+  property_count: 18
+  slug: microsoft-graph-microsoft-graph-windows-autopilot-device-identity
+- name: microsoft.graph.windowsDeviceMalwareState
+  property_count: 12
+  slug: microsoft-graph-microsoft-graph-windows-device-malware-state
+- name: microsoft.graph.windowsInformationProtectionAppLearningSummary
+  property_count: 5
+  slug: microsoft-graph-microsoft-graph-windows-information-protection-app-learning-summary
 - name: microsoft.graph.windowsInformationProtectionAppLockerFile
   property_count: 6
   slug: microsoft-graph-microsoft-graph-windows-information-protection-app-locker-file
+- name: microsoft.graph.windowsInformationProtectionNetworkLearningSummary
+  property_count: 4
+  slug: microsoft-graph-microsoft-graph-windows-information-protection-network-learning-summary
 - name: microsoft.graph.windowsInformationProtectionPolicy
   property_count: 44
   slug: microsoft-graph-microsoft-graph-windows-information-protection-policy
+- name: microsoft.graph.windowsMalwareInformation
+  property_count: 8
+  slug: microsoft-graph-microsoft-graph-windows-malware-information
+- name: microsoft.graph.windowsProtectionState
+  property_count: 24
+  slug: microsoft-graph-microsoft-graph-windows-protection-state
 - name: microsoft.graph.windowsUniversalAppX
   property_count: 30
   slug: microsoft-graph-microsoft-graph-windows-universal-app-x
+- name: microsoft.graph.workbookRange
+  property_count: 22
+  slug: microsoft-graph-microsoft-graph-workbook-range
 - name: microsoft.graph.aadUserConversationMember
   property_count: 5
   slug: microsoft-graph-microsoftgraphaaduserconversationmember
@@ -18734,18 +19214,18 @@ modified: '2026-05-19'
 name: Microsoft Graph
 nav: Providers
 network: true
-overview: 'Microsoft Graph publishes 516 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin.admin API, admin.adminMicrosoft365Apps API, admin.adminReportSettings API, and 513 more. Tagged areas include Microsoft Graph, Azure AD, Collaboration, Contacts, and Documents.
+overview: 'Microsoft Graph publishes 72 API contracts, indexed on the [APIs.io](https://apis.io/) network as 539 APIs, including Admin.admin API, admin.adminMicrosoft365Apps API, admin.adminReportSettings API, and 536 more. Tagged areas include Microsoft Graph, Azure AD, Collaboration, Contacts, and Documents.
 
 
   The Microsoft Graph catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Microsoft Graph''s developer surface includes changelog, developer portal, getting-started guide, engineering blog, Stack Overflow tag, code examples, documentation, and 61 more developer resources.'
+  Microsoft Graph''s developer surface includes changelog, developer portal, getting-started guide, engineering blog, Stack Overflow tag, code examples, documentation, and 67 more developer resources.'
 plans:
 - name: Microsoft Graph Plans Pricing
   plan_count: 0
   slug: microsoft-graph-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 18
   name: Microsoft Graph Rate Limits
@@ -18775,44 +19255,61 @@ rules:
     warn: 4
   slug: microsoft-graph-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 90
+  effective_rule_count: 85
   extends:
   - spectral:oas
   name: Microsoft Graph API Rules
-  rule_count: 49
+  rule_count: 44
   severity_counts:
-    error: 39
+    error: 35
     hint: 0
     info: 4
-    warn: 6
+    warn: 5
   slug: microsoft-graph-rules
 score:
   band: exemplar
-  composite: 70.1
+  composite: 71.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 63.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.41
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 46
     catalog_earned: 77.8
     catalog_earned_first_party: 12.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 9.1
+  delta: 1.3
   facets:
-    access_clarity: 44.7
+    access_clarity: 46.8
     contract_governance: 22.0
-    contract_quality: 76.0
+    contract_quality: 75.9
     developer_ergonomics: 63.7
-    discoverability: 78.3
-    operational_transparency: 86.8
-  previous_composite: 61.0
+    discoverability: 91.7
+    operational_transparency: 83.3
+  previous_composite: 70.1
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
-      callable: 100.0
+      callable: 94.5
       derived: 0
       marker_coverage: 0.0
-      total: 516
+      total: 1149
     mcp: first-party
     skills: derived
   regulatory:
@@ -18821,9 +19318,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

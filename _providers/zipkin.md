@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
@@ -194,6 +198,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/zipkin-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/zipkin/terms/zipkin-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zipkin-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/zipkin/data-license/zipkin-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zipkin-data-license.yml
 created: '2026-03-25'
 description: Zipkin is an open source distributed tracing system for gathering timing data to troubleshoot latency problems in microservice architectures. It was originally developed at Twitter based on the Google Dapper paper, and is now a CNCF-related project maintained by the OpenZipkin community. Zipkin provides a collector, storage, and query service with a UI for visualizing trace data across distributed services.
 examples:
@@ -278,18 +292,18 @@ modified: '2026-05-19'
 name: Zipkin
 nav: Providers
 network: true
-overview: 'Zipkin publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Autocomplete API, Dependencies API, Health API, and 3 more. Tagged areas include Distributed Tracing, Observability, Open Source, and Microservices.
+overview: 'Zipkin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Autocomplete API, Dependencies API, Health API, and 3 more. Tagged areas include Distributed Tracing, Observability, Open Source, and Microservices.
 
 
   The Zipkin catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Zipkin''s developer surface includes documentation and 20 more developer resources.'
+  Zipkin''s developer surface includes documentation and 22 more developer resources.'
 plans:
 - name: Zipkin Plans Pricing
   plan_count: 3
   slug: zipkin-plans-pricing
-random_paper: 13
+random_paper: 11
 rate_limits:
 - limit_count: 5
   name: Zipkin Rate Limits
@@ -319,10 +333,32 @@ rules:
     warn: 4
   slug: zipkin-spectral
 score:
-  band: thin
-  composite: 37.5
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 4.87
+      facet: open_source
+      score: 85.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.78
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 59.0
     catalog_earned_first_party: 0.0
     catalog_gap: 56.0
@@ -330,16 +366,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 55.9
+    contract_quality: 62.9
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 85.0
-  previous_composite: 37.5
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     contracts:
@@ -353,8 +389,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.navigateai.co
@@ -230,6 +234,26 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.navigate.ai/terms
+- group: commercial
+  href: https://artifacts.apis.io/navigate/terms/navigate-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/navigate-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/navigate/privacy/navigate-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/navigate-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/navigate/eligibility/navigate-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/navigate-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/navigate/data-license/navigate-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/navigate-data-license.yml
 created: '2026-07-17'
 description: Navigate (NavigateAI) is a proptech company building an AI copilot for the physical world, helping field teams across construction, commercial real estate, homebuilding, data centers, and the trades complete projects faster, at higher quality, and lower cost. Its platform combines AI Capture for mobile visual documentation of project features and quality, AI Insights for on-demand expert coaching and upskilling, and AI Workflows for automating documentation and communication. Co-founded by Eric Wu and David Sinsky, Navigate is backed by Khosla Ventures, Affinity Partners, and Fifth Wall, with strategic investors including Tishman Speyer, Lennar, and Helix Electric. Navigate publishes a real external REST API (OpenAPI 3.1, bearer API-key auth) at https://api.navigateai.co for programmatically managing locations, visits, video captures, scopes, line items, work orders, and vendors.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/navigate.png
@@ -238,14 +262,14 @@ modified: '2026-10-06'
 name: Navigate
 nav: Providers
 network: true
-overview: 'Navigate publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access codes API, Assets API, Lennar API, and 13 more. Tagged areas include Company, PropTech, Construction, Real Estate, and Artificial Intelligence.
+overview: 'Navigate publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Access codes API, Assets API, Lennar API, and 13 more. Tagged areas include Company, PropTech, Construction, Real Estate, and Artificial Intelligence.
 
 
   The Navigate catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Navigate''s developer surface includes engineering blog, support, and 11 more developer resources.'
-random_paper: 7
+  Navigate''s developer surface includes engineering blog, support, and 15 more developer resources.'
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -261,9 +285,26 @@ rules:
   slug: navigate-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 35.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.38
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -271,13 +312,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 44.4
+    contract_quality: 50.3
     developer_ergonomics: 28.0
     discoverability: 73.2
     operational_transparency: 0.0
-  previous_composite: 32.2
+  previous_composite: 35.4
   provenance:
     conformance: derived
     contracts:
@@ -292,9 +333,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

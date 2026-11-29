@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 9
 apis:
 - description: The core REST API to process payments from customers across multiple payment methods including credit and debit cards, bank transfers (BLIK, EPS, iDEAL, Interac e-Transfer, ACH, SEPA), cash vouchers (
@@ -145,6 +149,11 @@ common:
   title: ''
   type: FinOps
   url: finops/paysafe-finops.yml
+- group: other
+  href: https://artifacts.apis.io/paysafe/privacy/paysafe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/paysafe-privacy-policy.yml
 created: '2026-06-13'
 description: Paysafe is an integrated payment platform providing businesses with REST APIs for online payments, digital wallets, prepaid cards, pay-by-cash processing, and merchant account management. The platform supports a broad range of payment methods including credit and debit cards, ACH/SEPA direct debit, alternative payment methods, PaysafeCash, PaysafeCard vouchers, and embedded digital wallet solutions. Paysafe specializes in high-risk and regulated industries and offers white-label merchant onboarding, 3D Secure authentication, recurring payment scheduling, and FX rates for global commerce.
 features:
@@ -183,21 +192,32 @@ network: true
 overview: 'Paysafe is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Payments, Digital Wallet, Prepaid Cards, Financial Services, and Fintech.
 
 
-  Paysafe''s developer surface includes engineering blog, developer portal, documentation, changelog, authentication, sandbox, and 12 more developer resources.'
+  Paysafe''s developer surface includes engineering blog, developer portal, documentation, changelog, authentication, sandbox, and 13 more developer resources.'
 plans:
 - name: Paysafe Plans Pricing
   plan_count: 5
   slug: paysafe-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Paysafe Rate Limits
   slug: paysafe-rate-limits
 score:
   band: thin
-  composite: 27.3
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.59
+      facet: regulatory
+      mean: 19.5
+      score: 8.9
+      weight: 0.15
+    base: 28.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.68
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 49.0
     catalog_earned_first_party: 0.0
     catalog_gap: 66.0
@@ -205,21 +225,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 59.5
-    discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 27.3
+    discoverability: 78.6
+    operational_transparency: 26.2
+  previous_composite: 26.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 14.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 1.9
-  scored_at: '2026-11-06'
+  score: 1.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Shipping.com provides a marketplace and intelligence platform for the ocean freight and logistics industry. The platform aggregates freight rates from major carriers and provides rate comparison, mark
@@ -112,12 +116,12 @@ created: '2026-05-02'
 description: Shipping.com is a shipping intelligence and marketplace platform that provides inside information on the best deals across the shipping industry worldwide. The platform enables carriers, shippers, and third-party logistics companies (3PLs) to access reduced shipping rates, improve revenue opportunities, and optimize transportation supply chain operations. Shipping.com is headquartered in New York City and connects members of the transportation and logistics industry with competitive pricing and market intelligence across all major ocean freight trade lanes.
 examples:
 - key_count: 14
-  name: Shipping Rate Example
+  name: Shipping.com Rate Example
   slug: shipping-rate-example
 finops:
 - has_sources: false
   method: generated
-  name: Shipping Finops
+  name: Shipping.com Finops
   primary_unit: request
   service_category: API
   slug: shipping-finops
@@ -128,7 +132,7 @@ json_schemas:
   property_count: 14
   slug: shipping-rate
 json_structures:
-- name: Shipping Rate Structure
+- name: Shipping.com Rate Structure
   property_count: 0
   slug: shipping-rate-structure
 jsonld:
@@ -149,13 +153,13 @@ overview: 'Shipping.com is listed with 3 APIs on the [APIs.io](https://apis.io/)
 
   Shipping.com''s developer surface includes engineering blog, code examples, and 10 more developer resources.'
 plans:
-- name: Shipping Plans Pricing
+- name: Shipping.com Plans Pricing
   plan_count: 3
   slug: shipping-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Shipping Rate Limits
+  name: Shipping.com Rate Limits
   slug: shipping-rate-limits
 rules:
 - authorship: generated
@@ -171,7 +175,18 @@ rules:
   slug: shipping-jsonschema-spectral-rules
 score:
   band: emerging
-  composite: 18.9
+  composite: 18.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.53
+      facet: regulatory
+      mean: 15.1
+      score: 4.9
+      weight: 0.15
+    base: 19.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.45
   coverage:
     artifact_dirs: 13
     catalog_earned: 56.8
@@ -181,12 +196,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 17.2
+    contract_quality: 20.5
     developer_ergonomics: 17.9
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -194,15 +209,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.9
+  previous_composite: 18.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -210,7 +226,7 @@ score:
     reason: no_specs
 security:
 - kind: domain-security
-  name: Shipping Domain Security
+  name: Shipping.com Domain Security
   slug: shipping-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: shipping

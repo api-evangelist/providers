@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 52.1
-  scored_at: '2026-11-06'
+  score: 53.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Desci Labs Agentic Access
+  name: DeSci Labs Agentic Access
   operation_count: 12
   slug: desci-labs-agentic-access
   summary_line: 12 operations
@@ -51,11 +55,13 @@ api_count: 1
 apis:
 - baseURL: https://beta.dpid.org/api
   baseurl_source: declared
+  conformant_ops: 0
   description: '**Data utilities** - IPFS-related utilities like folder tree listing by dPID or CID. Useful for directory browsing UIs and content explorers.'
   name: DeSci Labs Data API
   slug: desci-labs-data-api
 - baseURL: https://beta.dpid.org/api
   baseurl_source: declared
+  conformant_ops: 4
   description: '**Research discovery and browse functionality** - Ideal for browse pages, search, and analytics. Paginated lists of research objects with optional metadata resolution, version history, and filtering c'
   name: DeSci Labs Query API
   slug: desci-labs-query-api
@@ -194,6 +200,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.desci.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/desci-labs/terms/desci-labs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/desci-labs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/desci-labs/privacy/desci-labs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/desci-labs-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/desci-labs/ai-preferences/desci-labs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/desci-labs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/desci-labs/data-license/desci-labs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/desci-labs-data-license.yml
 created: '2026-07-17'
 description: DeSci Labs builds decentralized-science infrastructure for open, verifiable, and AI-native scholarly communication. Its products include DeSci Publish (DeSci Nodes) — a preprint and open-access publishing platform with rapid peer review and versioned, PID-addressed research objects; SciWeave — an AI research-discovery engine over 300M+ scientific works that ships a hosted Model Context Protocol (MCP) server; the DeSci Referee Finder for editorial reviewer matching; and the open-source dPID Resolver, an HTTP API that bridges decentralized persistent identifiers (dPIDs) to IPFS content and the Ceramic network. Developers integrate via the @desci-labs/nodes-lib client library and the public dPID Resolver API. Backed by hv-capital.
 image: https://avatars.githubusercontent.com/desci-labs
@@ -206,14 +232,14 @@ modified: '2026-07-18'
 name: DeSci Labs
 nav: Providers
 network: true
-overview: 'DeSci Labs publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Data API, Query API, and Resolve API. Tagged areas include Company, Ai Enterprise Software, Research Infrastructure, Decentralized Science, and Scholarly Communication.
+overview: 'DeSci Labs publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Data API, Query API, and Resolve API. Tagged areas include Company, Ai Enterprise Software, Research Infrastructure, Decentralized Science, and Scholarly Communication.
 
 
   The DeSci Labs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  DeSci Labs'' developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, support, and 19 more developer resources.'
-random_paper: 23
+  DeSci Labs'' developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, engineering blog, support, and 23 more developer resources.'
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -229,9 +255,26 @@ rules:
   slug: desci-labs-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 46.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.47
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 33
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -239,13 +282,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 44.6
+    contract_quality: 49.1
     developer_ergonomics: 73.2
     discoverability: 75.0
-    operational_transparency: 18.4
-  previous_composite: 44.9
+    operational_transparency: 19.0
+  previous_composite: 46.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -261,9 +304,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -271,11 +314,11 @@ score:
 screenshot: https://apis.io/screenshots/desci-labs/desci-labs-2026-07-25T211750.png
 security:
 - kind: authentication
-  name: Desci Labs Authentication
+  name: DeSci Labs Authentication
   slug: desci-labs-authentication
   summary_line: none/apiKey/oauth2 · 4 schemes
 - kind: domain-security
-  name: Desci Labs Domain Security
+  name: DeSci Labs Domain Security
   slug: desci-labs-domain-security
   summary_line: TLSv1.3
 skill_count: 2

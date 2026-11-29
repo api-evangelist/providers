@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 36.1
-  scored_at: '2026-11-06'
+  score: 37.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Openserp Agentic Access
+  name: OpenSERP Agentic Access
   operation_count: 18
   slug: openserp-agentic-access
   summary_line: 18 operations · 4 acting
@@ -309,12 +313,37 @@ common:
   title: ''
   type: Overlay
   url: overlays/openserp-oss-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/openserp/terms/openserp-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/openserp-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/openserp/privacy/openserp-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/openserp-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/openserp/eligibility/openserp-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/openserp-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/openserp/ai-preferences/openserp-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/openserp-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/openserp/data-license/openserp-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/openserp-data-license.yml
 created: '2026-08-10'
 description: OpenSERP is an open-source, self-hostable SERP API that returns structured search results from Google, Bing, Yandex, Baidu, DuckDuckGo and Ecosia through one REST interface, alongside OpenSERP Cloud, a managed pay-as-you-go version of the same API adding page extraction, multi-engine megasearch, image search and scheduled rank monitoring. The self-hosted server ships an MIT-licensed Go binary and CLI with a published OpenAPI 3.0.3 contract, a v2 response envelope carrying query echo, metadata, normalized results and pagination, plus cache, proxy-pool and circuit-breaker telemetry endpoints. OpenSERP Cloud adds bearer-token authentication, credit-metered billing, engine health routing, batch URL extraction and Search Monitor webhooks, and the project publishes first-party JavaScript and Python SDKs, an MCP server and an n8n community node.
 finops:
 - has_sources: true
   method: derived
-  name: Openserp Finops
+  name: OpenSERP Finops
   primary_unit: credit
   service_category: ''
   slug: openserp-finops
@@ -329,21 +358,21 @@ modified: '2026-08-10'
 name: OpenSERP
 nav: Providers
 network: true
-overview: 'OpenSERP publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Docs API, Health API, Mega API, and 3 more. Tagged areas include Company, Search, SERP, Web Scraping, and Content Extraction.
+overview: 'OpenSERP publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Docs API, Health API, Mega API, and 3 more. Tagged areas include Company, Search, SERP, Web Scraping, and Content Extraction.
 
 
   The OpenSERP catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  OpenSERP''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, signup flow, and 42 more developer resources.'
+  OpenSERP''s developer surface includes documentation, API reference, getting-started guide, authentication, pricing, engineering blog, signup flow, and 47 more developer resources.'
 plans:
-- name: Openserp Plans Pricing
+- name: OpenSERP Plans Pricing
   plan_count: 6
   slug: openserp-plans-pricing
-- name: Openserp Price Estimates
+- name: OpenSERP Price Estimates
   plan_count: 0
   slug: openserp-price-estimates
-random_paper: 12
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -359,9 +388,31 @@ rules:
   slug: openserp-rules
 score:
   band: strong
-  composite: 57.9
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: -0.84
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.35
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 40
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -369,16 +420,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 18.2
-    contract_quality: 47.2
-    developer_ergonomics: 78.0
+    contract_quality: 47.7
+    developer_ergonomics: 80.4
     discoverability: 81.7
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 57.9
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -394,9 +445,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -404,11 +455,11 @@ score:
 screenshot: https://apis.io/screenshots/openserp/openserp-2026-08-17T081125.png
 security:
 - kind: authentication
-  name: Openserp Authentication
+  name: OpenSERP Authentication
   slug: openserp-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Openserp Domain Security
+  name: OpenSERP Domain Security
   slug: openserp-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

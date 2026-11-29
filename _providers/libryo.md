@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The Libryo Platform''s partner-facing RESTful API. Third-party applications integrate on behalf of a Libryo user using the OAuth 2.0 authorization-code flow, then call the versioned /api/v1 surface to '
@@ -151,6 +155,11 @@ common:
   title: ''
   type: Lifecycle
   url: lifecycle/libryo-lifecycle.yml
+- group: other
+  href: https://artifacts.apis.io/libryo/privacy/libryo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/libryo-privacy-policy.yml
 coverage:
   checked: '2026-10-20'
   detail: Libryo's only public API documentation is a 2017 OAuth authorization-code README on GitHub (my.libryo.com/oauth/authorize, api.libryo.com/api/v1/oauth/token); no OpenAPI, endpoint reference, llms.txt or MCP surface is published on any Libryo host.
@@ -172,12 +181,12 @@ network: true
 overview: 'Libryo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Regulatory Compliance, Legal Tech, Environmental Health and Safety, and Governance Risk and Compliance.
 
 
-  Libryo''s developer surface includes engineering blog, documentation, support, pricing, and 19 more developer resources.'
+  Libryo''s developer surface includes engineering blog, documentation, support, pricing, and 20 more developer resources.'
 plans:
 - name: Libryo Plans Pricing
   plan_count: 0
   slug: libryo-plans-pricing
-random_paper: 9
+random_paper: 7
 rate_limits:
 - limit_count: 0
   name: Libryo Rate Limits
@@ -189,23 +198,34 @@ scopes:
   summary_line: 3 scopes
 score:
   band: thin
-  composite: 27.2
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 26.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.67
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.6
+  delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 34.5
+    developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 28.8
+    operational_transparency: 11.9
+  previous_composite: 28.7
   provenance:
     conformance: first-party
   regulatory:
@@ -217,9 +237,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 31.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

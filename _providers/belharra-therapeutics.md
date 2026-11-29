@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 4.1
-  scored_at: '2026-11-06'
+  score: 4.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Belharra Therapeutics website at belharratx.com: the route index of the site''s content management system, catalogued as one site surface rather than as s'
@@ -180,6 +184,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/belharra-therapeutics/terms/belharra-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/belharra-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/belharra-therapeutics/privacy/belharra-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/belharra-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/belharra-therapeutics/eligibility/belharra-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/belharra-therapeutics-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/belharra-therapeutics/data-license/belharra-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/belharra-therapeutics-data-license.yml
 created: '2026-08-06'
 description: Belharra Therapeutics is a privately held, next-generation chemoproteomics company headquartered at 3985 Sorrento Valley Boulevard, Suite C, San Diego, California, that is building small molecule therapeutics against targets the industry has long considered undruggable. Its Searchlight platform is an unbiased chemoproteomics screening system designed to illuminate novel, previously invisible binding pockets on high-value proteins across the proteome — the company states it can identify small molecule binders for any binding site, on any protein, in any conformational state, in any cell type, and reported having identified more than four thousand drug-like pocket probes by January 2024. The company was incubated and supported by Versant Ventures out of foundational chemoproteomics research at The Scripps Research Institute, with co-founders including Christopher G. Parker and Benjamin Cravatt of Scripps Research and Stuart Schreiber of the Broad Institute of MIT and Harvard.
   Jeff Jonker was hired as chief executive officer in September 2021, and the company debuted publicly in January 2023 with $130 million in hand — a $50 million Series A led by Versant Ventures plus an $80 million upfront payment from a multi-year Genentech collaboration spanning oncology, immuno-oncology, autoimmune and neurodegenerative disease. In June 2024 it announced a strategic immunology collaboration with Sanofi carrying up to $40 million in upfront and near-term milestone payments, and in January 2025 it appointed Sean Buchanan as chief scientific officer. Belharra runs no developer program and publishes no product API, developer portal, API reference, or SDK. The only machine-readable surface reachable without credentials is the WordPress REST content API behind belharratx.com, catalogued here.
@@ -192,27 +216,38 @@ network: true
 overview: 'Belharra Therapeutics publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, chemoproteomics, and Drug Discovery.
 
 
-  Belharra Therapeutics'' developer surface includes product news, authentication, and 28 more developer resources.'
-random_paper: 15
+  Belharra Therapeutics'' developer surface includes product news, authentication, and 32 more developer resources.'
+random_paper: 17
 score:
   band: emerging
-  composite: 15.8
+  composite: 18.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.41
+      facet: regulatory
+      mean: 12.1
+      score: 14.8
+      weight: 0.15
+    base: 17.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.24
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 18.5
-    discoverability: 58.9
-    operational_transparency: 2.6
-  previous_composite: 16.7
+    developer_ergonomics: 23.2
+    discoverability: 60.7
+    operational_transparency: 4.8
+  previous_composite: 18.2
   provenance:
     conformance: derived
     skills: derived
@@ -221,9 +256,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 19.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -259,6 +294,6 @@ tags:
 - Life Sciences
 - Oncology
 - Immunology
-- content-api
+- Content API
 website: https://belharratx.com/
 ---

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 46.7
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Mochify App Agentic Access
+  name: mochify-app Agentic Access
   operation_count: 8
   slug: mochify-app-agentic-access
   summary_line: 8 operations · 6 acting
@@ -59,11 +63,13 @@ apis:
   slug: mochify-app-generate-api
 - baseURL: https://api.mochify.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Compress, convert, resize, crop, and transform a single image
   name: mochify-app Image API
   slug: mochify-app-image-api
 - baseURL: https://api.mochify.app
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health
   name: mochify-app Meta API
   slug: mochify-app-meta-api
@@ -176,6 +182,26 @@ common:
   title: ''
   type: Website
   url: https://mochify.app/
+- group: commercial
+  href: https://artifacts.apis.io/mochify-app/terms/mochify-app-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mochify-app-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mochify-app/privacy/mochify-app-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mochify-app-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mochify-app/eligibility/mochify-app-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mochify-app-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mochify-app/data-license/mochify-app-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mochify-app-data-license.yml
 created: '2026-10-30'
 description: Mochify provides AI‑native image, video, and PDF compression via a Rust binary, a web app, a Chrome extension, and a hosted REST API. It offers a free tier with three operations per month without authentication, and paid plans with API keys for higher limits. The service emphasizes privacy, processing files locally or in‑browser without retaining data, and integrates with Claude and other agents for seamless workflow automation.
 image: https://mochify.app/og/home.png
@@ -184,18 +210,18 @@ modified: '2026-10-30'
 name: mochify-app
 nav: Providers
 network: true
-overview: 'mochify-app publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Generate API, Image API, Meta API, and 2 more. Tagged areas include Company, Image Compression, Video Compression, PDF compression, and Artificial Intelligence.
+overview: 'mochify-app publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Generate API, Image API, Meta API, and 2 more. Tagged areas include Company, Image Compression, Video Compression, PDF compression, and Artificial Intelligence.
 
 
   The mochify-app catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  mochify-app''s developer surface includes authentication, pricing, documentation, and 18 more developer resources.'
+  mochify-app''s developer surface includes authentication, pricing, documentation, and 22 more developer resources.'
 plans:
-- name: Mochify App Plans Pricing
+- name: mochify-app Plans Pricing
   plan_count: 5
   slug: mochify-app-plans-pricing
-random_paper: 13
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 54
@@ -210,24 +236,41 @@ rules:
     warn: 1
   slug: mochify-app-rules
 score:
-  band: thin
-  composite: 38.0
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.74
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 49.7
-    developer_ergonomics: 23.2
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 45.3
+    contract_quality: 56.1
+    developer_ergonomics: 32.7
+    discoverability: 83.9
+    operational_transparency: 4.8
+  previous_composite: 46.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -243,22 +286,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/mochify-app/mochify-app-2026-11-03T135721.png
 security:
 - kind: authentication
-  name: Mochify App Authentication
+  name: mochify-app Authentication
   slug: mochify-app-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Mochify App Domain Security
+  name: mochify-app Domain Security
   slug: mochify-app-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2
@@ -274,6 +316,6 @@ tags:
 - Video Compression
 - PDF compression
 - Artificial Intelligence
-- PrivacyFocused
+- Privacy-Focused
 website: https://mochify.app/
 ---

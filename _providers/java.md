@@ -89,6 +89,21 @@ common:
   title: ''
   type: Support
   url: https://www.oracle.com/java/technologies/javase/support-roadmap.html
+- group: commercial
+  href: https://artifacts.apis.io/java/terms/java-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/java-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/java/eligibility/java-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/java-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/java/data-license/java-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/java-data-license.yml
 created: '2024-01-01'
 description: Java is a high-level, class-based, object-oriented programming language developed by Sun Microsystems and now stewarded by Oracle. The Java Standard Edition (SE) platform provides a comprehensive set of APIs and class libraries for building cross-platform applications. Key APIs include Collections, Concurrency, I/O, NIO, Networking, JDBC, Reflection, and Streams. Java is the foundation for the Jakarta EE enterprise platform and is supported by an extensive ecosystem of open source projects, frameworks, and runtimes.
 finops:
@@ -108,12 +123,12 @@ network: true
 overview: 'Java is listed with 9 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Enterprise, Java, JVM, Object-Oriented, and Oracle.
 
 
-  Java''s developer surface includes documentation, getting-started guide, support, and 8 more developer resources.'
+  Java''s developer surface includes documentation, getting-started guide, support, and 11 more developer resources.'
 plans:
 - name: Java Plans Pricing
   plan_count: 3
   slug: java-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Java Rate Limits

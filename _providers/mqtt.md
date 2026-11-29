@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.8
-  scored_at: '2026-11-06'
+  score: 16.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: OASIS Standard publish/subscribe messaging protocol for IoT and M2M communication. MQTT v5.0 defines the wire format and behavior of CONNECT, PUBLISH, SUBSCRIBE, UNSUBSCRIBE, PINGREQ, DISCONNECT and o
@@ -88,10 +92,21 @@ overview: 'MQTT is listed with 2 APIs on the [APIs.io](https://apis.io/) network
 
 
   MQTT''s developer surface includes engineering blog and 6 more developer resources.'
-random_paper: 22
+random_paper: 12
 score:
   band: emerging
-  composite: 16.0
+  composite: 12.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 14.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.6
   coverage:
     artifact_dirs: 5
     catalog_earned: 37.0
@@ -103,19 +118,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 0.0
-    contract_quality: 40.0
+    contract_quality: 28.6
     developer_ergonomics: 2.4
     discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 16.0
+    operational_transparency: 4.8
+  previous_composite: 12.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -124,7 +140,7 @@ score:
 screenshot: https://apis.io/screenshots/mqtt/mqtt-2026-06-20T185839.png
 security:
 - kind: domain-security
-  name: Mqtt Domain Security
+  name: MQTT Domain Security
   slug: mqtt-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: mqtt

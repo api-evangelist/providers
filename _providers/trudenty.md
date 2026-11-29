@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/trudenty-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/trudenty/terms/trudenty-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trudenty-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trudenty/privacy/trudenty-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trudenty-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trudenty/compliance/trudenty-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/trudenty-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/trudenty/eligibility/trudenty-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trudenty-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trudenty/data-license/trudenty-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trudenty-data-license.yml
 created: '2026-07-17'
 description: Trudenty is a fraud and risk intelligence platform that operates The Trust Network — a distributed, privacy-preserving infrastructure delivering real-time consumer trust and fraud intelligence across the payments ecosystem. It combines behavioural, transactional and network-level signals with machine learning and behavioural science to distinguish trusted consumers from fraudsters and prevent first-party (friendly) fraud, producing an explainable Trust Score across the checkout, claims and dispute lifecycle. Trudenty serves PSPs, acquirers and processors, and merchants, processing data where it lives so that no data leaves a client's organisation. It is a Mastercard Start Path and Techstars-backed startup, ISO 27001 certified and SOC 2 Type II audited.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/trudenty.png
@@ -89,13 +118,24 @@ network: true
 overview: 'Trudenty is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fraud Prevention, Risk Intelligence, Payments, and Trust.
 
 
-  Trudenty''s developer surface includes documentation, engineering blog, and 7 more developer resources.'
-random_paper: 7
+  Trudenty''s developer surface includes documentation, engineering blog, and 12 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.31
+      facet: regulatory
+      mean: 19.5
+      score: 10.8
+      weight: 0.15
+    base: 15.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.3
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -103,21 +143,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 13.0
+  previous_composite: 14.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

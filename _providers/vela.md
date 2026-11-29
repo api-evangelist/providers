@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -92,6 +96,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/vela-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/vela/terms/vela-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vela-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vela/privacy/vela-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vela-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vela/eligibility/vela-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vela-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vela/ai-preferences/vela-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vela-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/vela/data-license/vela-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/vela-data-license.yml
 created: '2026-07-17'
 description: Vela is an AI scheduling assistant from Y Combinator's Winter 2026 batch that handles the ambiguity that breaks scheduling. Added to any email thread or messaging conversation, it negotiates on the user's behalf — reading context, proposing meeting times across timezones, following up with participants, detecting calendar conflicts, rescheduling, and sending invites once scheduling is finalized. It works across Gmail, Outlook, Slack, Teams, WhatsApp, SMS, and phone, and is used by enterprise recruiters coordinating thousands of multi-party interviews a week as well as executives who need white-glove coordination at scale.
 image: https://tryvela.ai/favicon.png
@@ -103,36 +132,48 @@ network: true
 overview: 'Vela is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Scheduling, Artificial Intelligence, AI Agents, and Meetings.
 
 
-  Vela''s developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 16
+  Vela''s developer surface includes engineering blog, support, and 15 more developer resources.'
+random_paper: 8
 score:
   band: emerging
-  composite: 17.2
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 17.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.9
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.3
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 13.2
-  previous_composite: 11.9
+    operational_transparency: 14.3
+  previous_composite: 18.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

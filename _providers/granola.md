@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.8
-  scored_at: '2026-11-06'
+  score: 54.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 9
   human_in_the_loop: 0
   name: Granola Agentic Access
-  operation_count: 2
+  operation_count: 13
   slug: granola-agentic-access
-  summary_line: 2 operations
+  summary_line: 13 operations · 9 acting
 api_count: 1
 apis:
 - description: Consumer desktop app (macOS / Windows) and iPhone app that records meeting audio locally, enhances notes with AI, and supports customizable templates for different meeting types.
@@ -65,11 +69,51 @@ apis:
   baseurl_source: declared
   description: Lease, acknowledge, and release inbox messages
   name: Granola Inbox Messages API
+  phrasing_intents:
+  - id: listTriggerInboxMessages
+    intent: List messages in a trigger inbox
+    question: Can I read the messages another service sent to my trigger inbox?
+  - id: leaseTriggerInboxMessages
+    intent: Lease messages from a trigger inbox
+    question: How do I claim messages from a trigger inbox to process them?
+  - id: acknowledgeTriggerInboxMessages
+    intent: Acknowledge messages in a trigger inbox
+    question: How do I mark messages as processed after I've leased them?
+  - id: releaseTriggerInboxMessages
+    intent: Release leased messages without acknowledging
+    question: How do I give up a lease on messages without acknowledging them?
+  phrasing_ops: 4
   slug: granola-inbox-messages-api
 - baseURL: https://public-api.granola.ai/v1
   baseurl_source: declared
   description: Create and manage trigger inboxes
   name: Granola Inboxes API
+  phrasing_intents:
+  - id: listTriggerInboxes
+    intent: List trigger inboxes
+    question: Which trigger inboxes do I have set up?
+  - id: createTriggerInbox
+    intent: Create a trigger inbox
+    question: How do I create a new trigger inbox for a service?
+  - id: ensureTriggerInbox
+    intent: Create or get a trigger inbox (idempotent)
+    question: How do I make sure a trigger inbox exists without creating a duplicate?
+  - id: getTriggerInbox
+    intent: Get a trigger inbox
+    question: What are the details of one trigger inbox?
+  - id: patchTriggerInbox
+    intent: Update a trigger inbox's notification URL
+    question: Can I change where trigger inbox notifications are sent?
+  - id: deleteTriggerInbox
+    intent: Mark a trigger inbox for deletion
+    question: How do I delete a trigger inbox?
+  - id: pauseTriggerInbox
+    intent: Pause a trigger inbox
+    question: How do I stop a trigger inbox from collecting messages?
+  - id: resumeTriggerInbox
+    intent: Resume a trigger inbox
+    question: How do I start a paused trigger inbox collecting messages again?
+  phrasing_ops: 9
   slug: granola-inboxes-api
 - baseURL: https://public-api.granola.ai/v1
   baseurl_source: declared
@@ -145,6 +189,11 @@ common:
   title: ''
   type: FinOps
   url: finops/granola-finops.yml
+- group: other
+  href: https://artifacts.apis.io/granola/compliance/granola-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/granola-compliance.yml
 created: '2026-05-23'
 description: Granola is an AI notepad for back-to-back meetings. It captures audio directly from the user's computer (no meeting bot), enhances handwritten notes with AI, and supports post-meeting tasks like follow-up drafting, action item extraction, and chat over the transcript. Works across Zoom, Google Meet, Webex, Microsoft Teams, and Slack. Granola exposes a public Granola API (Business and Enterprise plans) for programmatic access to notes, transcripts, and folders, plus an MCP server for conversational AI clients. Webhooks are on the roadmap; Zapier covers event-style automation today.
 finops:
@@ -165,18 +214,18 @@ modified: '2026-05-23'
 name: Granola
 nav: Providers
 network: true
-overview: 'Granola publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Inbox Messages API, Inboxes API, Trigger Inbox API, and 3 more. Tagged areas include Artificial Intelligence, Meeting Notes, Transcription, Productivity, and MCP.
+overview: 'Granola publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Inbox Messages API, Inboxes API, Trigger Inbox API, and 3 more. Tagged areas include Artificial Intelligence, Meeting Notes, Transcription, Productivity, and MCP.
 
 
   The Granola catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Granola''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Granola''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Granola Plans Pricing
   plan_count: 1
   slug: granola-plans-pricing
-random_paper: 20
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Granola Rate Limits
@@ -196,23 +245,40 @@ rules:
   slug: granola-rules
 score:
   band: thin
-  composite: 32.2
+  composite: 34.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.94
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 40.5
     catalog_earned_first_party: 0.0
     catalog_gap: 74.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 14.9
     contract_governance: 13.6
-    contract_quality: 59.7
+    contract_quality: 67.5
     developer_ergonomics: 23.8
-    discoverability: 60.0
-    operational_transparency: 15.8
-  previous_composite: 31.6
+    discoverability: 66.7
+    operational_transparency: 14.3
+  previous_composite: 34.9
   provenance:
     agentic_access: derived
     contracts:
@@ -227,8 +293,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: verified
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 22.5
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://api.thefoodassembly.com
@@ -165,6 +169,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/la-ruche-qui-dit-oui/eligibility/la-ruche-qui-dit-oui-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/la-ruche-qui-dit-oui-eligibility.yml
 created: '2026-07-17'
 description: La Ruche qui dit Oui! is a French direct-from-farmer food marketplace, founded in Paris in 2010 and known in English-speaking markets as The Food Assembly. It connects members with local and European producers through neighbourhood assemblies ("ruches" / hives) and, since a May 2025 merger with CrowdFarming, through direct home delivery of seasonal boxes, subscriptions and harvest "adoptions" in which a member reserves the output of a specific tree, hive or plot for a season. The company operated a public member-facing REST API documented as the Food Assembly API — OAuth 2 token issuance, assembly membership, distribution product and offer listings, and the basket/order payment flow — published as an API Blueprint in the lrqdo/developer repository. That developer documentation has not been updated since 2017, and there is no current developer portal, but the API host remains live behind bearer authentication.
 image: https://laruchequiditoui.fr/img/seo/og-image.jpg
@@ -179,8 +188,8 @@ overview: 'La Ruche qui dit Oui! is listed with 4 APIs on the [APIs.io](https://
   The La Ruche qui dit Oui! catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  La Ruche qui dit Oui!''s developer surface includes authentication, support, signup flow, engineering blog, and 15 more developer resources.'
-random_paper: 13
+  La Ruche qui dit Oui!''s developer surface includes authentication, support, signup flow, engineering blog, and 16 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 103
@@ -196,9 +205,26 @@ rules:
   slug: la-ruche-qui-dit-oui-rules
 score:
   band: emerging
-  composite: 26.0
+  composite: 25.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 26.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.56
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -206,12 +232,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 13.0
+    contract_quality: 15.6
     developer_ergonomics: 37.5
     discoverability: 78.6
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -220,7 +246,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 26.0
+  previous_composite: 25.6
   provenance:
     conformance: derived
     contracts:
@@ -235,9 +261,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -245,11 +271,11 @@ score:
 screenshot: https://apis.io/screenshots/la-ruche-qui-dit-oui/la-ruche-qui-dit-oui-2026-10-11T191056.png
 security:
 - kind: authentication
-  name: La Ruche Qui Dit Oui Authentication
+  name: La Ruche qui dit Oui! Authentication
   slug: la-ruche-qui-dit-oui-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: La Ruche Qui Dit Oui Domain Security
+  name: La Ruche qui dit Oui! Domain Security
   slug: la-ruche-qui-dit-oui-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

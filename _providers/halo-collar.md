@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 3.5
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -147,6 +151,26 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/halo-collar-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/halo-collar/terms/halo-collar-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/halo-collar-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/halo-collar/privacy/halo-collar-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/halo-collar-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/halo-collar/eligibility/halo-collar-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/halo-collar-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/halo-collar/ai-preferences/halo-collar-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/halo-collar-ai-preferences.yml
 coverage:
   checked: '2026-08-22'
   detail: 'Halo sells an end-user GPS dog collar and app: its only API host, api.halocollar.com, is the private ASP.NET backend for the mobile app (it answers 200 with a "Halo.Web.Api" service banner and a JSON 404 envelope on every other path), and there is no developer portal, no API reference, no SDK and no docs./developer. host in DNS at all.'
@@ -181,21 +205,32 @@ network: true
 overview: 'Halo Collar is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Pet Tech, Consumer IoT, GPS Tracking, and Geofencing.
 
 
-  Halo Collar''s developer surface includes support, FAQ, engineering blog, pricing, signup flow, YouTube channel, and 19 more developer resources.'
+  Halo Collar''s developer surface includes support, FAQ, engineering blog, pricing, signup flow, YouTube channel, and 23 more developer resources.'
 plans:
 - name: Halo Collar Plans Pricing
   plan_count: 3
   slug: halo-collar-plans-pricing
-random_paper: 22
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Halo Collar Rate Limits
   slug: halo-collar-rate-limits
 score:
   band: emerging
-  composite: 21.4
+  composite: 20.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 21.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.23
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -203,21 +238,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 74.5
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 49.1
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 21.4
+  previous_composite: 20.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

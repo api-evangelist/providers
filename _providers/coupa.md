@@ -15,19 +15,22 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: unknown
+    error_semantics: verified
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.9
-  scored_at: '2026-11-06'
+  score: 35.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 19
   human_in_the_loop: 0
@@ -88,23 +92,112 @@ apis:
   baseurl_source: declared
   description: Create, retrieve, update, and manage invoices. Invoices represent billing documents from suppliers for goods or services delivered.
   name: Coupa Invoices API
+  phrasing_intents:
+  - id: listInvoices
+    intent: List invoices
+    question: Which invoices are still pending approval?
+  - id: createInvoice
+    intent: Create an invoice
+    question: How do I record a new invoice from a supplier?
+  - id: getInvoice
+    intent: Get an invoice
+    question: What are the details of a specific invoice?
+  - id: updateInvoice
+    intent: Update an invoice
+    question: Can I change the payment term on an existing invoice?
+  - id: submitInvoice
+    intent: Submit a draft invoice for approval
+    question: How do I send a draft invoice into the approval workflow?
+  - id: abandonInvoice
+    intent: Abandon an invoice
+    question: Can I remove an invoice from processing without voiding it?
+  - id: voidInvoice
+    intent: Void an approved or pending invoice
+    question: How do I cancel an invoice that is already approved?
+  - id: disputeInvoice
+    intent: Dispute an invoice
+    question: How do I dispute an invoice with the supplier?
+  phrasing_ops: 8
   slug: coupa-invoices-api
 - baseURL: https://instance.coupahost.com/api
   baseurl_source: declared
   description: Create, retrieve, update, and manage purchase orders. Purchase orders represent commitments to buy goods or services from suppliers.
   name: Coupa Purchase Orders API
+  phrasing_intents:
+  - id: listPurchaseOrders
+    intent: List purchase orders
+    question: Which purchase orders have I created in Coupa?
+  - id: createPurchaseOrder
+    intent: Create an external purchase order
+    question: How do I create a new purchase order for a supplier?
+  - id: getPurchaseOrder
+    intent: Get a purchase order
+    question: How do I view one purchase order by its internal ID?
+  - id: updatePurchaseOrder
+    intent: Update a purchase order
+    question: Can I change the shipping address on an existing purchase order?
+  - id: cancelPurchaseOrder
+    intent: Cancel a purchase order
+    question: How do I cancel a purchase order I no longer need?
+  - id: closePurchaseOrder
+    intent: Close a purchase order
+    question: How do I close a purchase order that is no longer active?
+  - id: issuePurchaseOrder
+    intent: Issue a purchase order to the supplier
+    question: How do I send a purchase order to my supplier?
+  - id: reopenPurchaseOrder
+    intent: Reopen a closed purchase order
+    question: How do I reopen a purchase order I closed by mistake?
+  phrasing_ops: 8
   slug: coupa-purchase-orders-api
 - baseURL: https://instance.coupahost.com/api
   baseurl_source: declared
   description: Create, retrieve, update, and manage requisitions. Requisitions are internal requests to purchase goods or services that go through approval workflows before becoming purchase orders.
   name: Coupa Requisitions API
+  phrasing_intents:
+  - id: listRequisitions
+    intent: List requisitions
+    question: Which requisitions are still in draft or pending approval?
+  - id: createRequisition
+    intent: Create a requisition
+    question: How do I create a requisition with line items?
+  - id: getRequisition
+    intent: Get a requisition
+    question: What lines and totals are on a specific requisition?
+  - id: updateRequisition
+    intent: Update a requisition
+    question: Can I change the need-by date on an existing requisition?
+  - id: deleteRequisition
+    intent: Delete a requisition
+    question: Can I delete a requisition that hasn't been approved yet?
+  - id: submitRequisitionForApproval
+    intent: Submit a requisition for approval
+    question: How do I send a requisition to my buyer for approval?
+  - id: updateAndSubmitRequisition
+    intent: Update a requisition and submit it for approval
+    question: Can I change a requisition's lines and submit it for approval in one call?
+  phrasing_ops: 7
   slug: coupa-requisitions-api
 - baseURL: https://instance.coupahost.com/api
   baseurl_source: declared
   description: Create, retrieve, update, and manage supplier records. Suppliers represent vendor organizations that provide goods or services.
   name: Coupa Suppliers API
+  phrasing_intents:
+  - id: listSuppliers
+    intent: List suppliers
+    question: Which suppliers have we worked with in the last quarter?
+  - id: createSupplier
+    intent: Create a supplier
+    question: How do I add a new supplier to Coupa?
+  - id: getSupplier
+    intent: Get a supplier
+    question: What details are stored for one supplier?
+  - id: updateSupplier
+    intent: Update a supplier
+    question: Can I change a supplier's payment method?
+  phrasing_ops: 4
   slug: coupa-suppliers-api
-artifact_total: 58
+artifact_total: 63
 collections:
 - collection_type: open
   name: Coupa Core API
@@ -122,6 +215,66 @@ collections:
   name: Coupa Core Invoices Suppliers API
   slug: open-coupa-suppliers-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/coupa/rate-limits/coupa-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/coupa-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/coupa/rules/coupa-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coupa-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coupa/rules/coupa-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coupa-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/coupa/rules/coupa-core-api-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/coupa-core-api-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/coupa/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/coupa/data-model/coupa-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/coupa-data-model.yml
+- group: auth
+  href: https://artifacts.apis.io/coupa/security/coupa-vulnerability-disclosure.yml
+  title: ''
+  type: Security
+  url: security/coupa-vulnerability-disclosure.yml
+- group: design
+  href: https://artifacts.apis.io/coupa/errors/coupa-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/coupa-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/coupa/conformance/coupa-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/coupa-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/coupa/hosts/coupa-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/coupa-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/coupa/integrations/coupa-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/coupa-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/coupa/vendors/coupa-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/coupa-vendors.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -310,8 +463,13 @@ common:
   title: ''
   type: RESTAPIIntegration
   url: https://compass.coupa.com/en-us/products/total-spend-management-platform/integration-playbooks-and-resources/other-integration-playbooks/erp-integration-adapters/build-your-integration/integration-methods/coupa-rest-api-integration
+- group: other
+  href: https://artifacts.apis.io/coupa/compliance/coupa-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coupa-compliance.yml
 created: '2024-01-01'
-description: Coupa is a leading Business Spend Management (BSM) platform that provides cloud-based solutions for procurement, invoicing, expenses, payments, sourcing, contracts, and supply chain design & planning.
+description: Coupa is a leading Business Spend Management (BSM) platform that provides cloud-based solutions for procurement, invoicing, expenses, payments, sourcing, contracts, and supply chain design & planning. It helps enterprises automate and control their spend, offering tools for purchasing, invoicing, expense management, supplier management, and analytics, all delivered via a secure, scalable SaaS platform that integrates with ERP, finance, and HR systems to improve visibility, compliance, and cost savings across the organization.
 finops:
 - has_sources: true
   method: generated
@@ -411,18 +569,18 @@ modified: '2026-05-19'
 name: Coupa
 nav: Providers
 network: true
-overview: 'Coupa publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Invoices API, Purchase Orders API, Requisitions API, and 13 more. Tagged areas include BSM, Business Spend Management, Cloud Platform, Enterprise, and Financial Management.
+overview: 'Coupa publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Invoices API, Purchase Orders API, Requisitions API, and 13 more. Tagged areas include BSM, Business Spend Management, Cloud Platform, Enterprise, and Financial Management.
 
 
-  The Coupa catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Coupa catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Coupa''s developer surface includes authentication, getting-started guide, release notes, support, engineering blog, and 40 more developer resources.'
+  Coupa''s developer surface includes authentication, getting-started guide, release notes, support, engineering blog, and 53 more developer resources.'
 plans:
 - name: Coupa Plans Pricing
   plan_count: 1
   slug: coupa-plans-pricing
-random_paper: 8
+random_paper: 16
 rate_limits:
 - limit_count: 1
   name: Coupa Rate Limits
@@ -451,6 +609,18 @@ rules:
     info: 2
     warn: 4
   slug: coupa-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 113
+  extends:
+  - spectral:oas
+  name: Coupa API Rules
+  rule_count: 72
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 8
+  slug: coupa-rules
 scopes:
 - name: Coupa Scopes
   scope_count: 8
@@ -458,38 +628,58 @@ scopes:
   summary_line: 8 scopes · clientCredentials
 score:
   band: developing
-  composite: 51.9
+  composite: 53.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.03
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 37
     catalog_earned: 67.0
     catalog_earned_first_party: 0.0
     catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
-    contract_governance: 27.3
-    contract_quality: 66.0
-    developer_ergonomics: 36.9
+    access_clarity: 31.9
+    contract_governance: 31.8
+    contract_quality: 67.8
+    developer_ergonomics: 38.7
     discoverability: 66.1
-    operational_transparency: 57.9
-  previous_composite: 49.9
+    operational_transparency: 59.5
+  previous_composite: 53.0
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 4
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -508,6 +698,16 @@ security:
   name: Coupa Vulnerability Disclosure
   slug: coupa-vulnerability-disclosure
   summary_line: no policy recorded
+skill_count: 4
+skills:
+- name: coupa-create-and-issue-purchase-order
+  slug: coupa-create-and-issue-purchase-order
+- name: coupa-create-and-submit-invoice
+  slug: coupa-create-and-submit-invoice
+- name: coupa-create-and-submit-requisition
+  slug: coupa-create-and-submit-requisition
+- name: coupa-supplier-management
+  slug: coupa-supplier-management
 slug: coupa
 tags:
 - BSM

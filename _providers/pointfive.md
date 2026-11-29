@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.9
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -127,6 +131,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.pointfive.co/privacy
+- group: commercial
+  href: https://artifacts.apis.io/pointfive/terms/pointfive-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pointfive-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pointfive/privacy/pointfive-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pointfive-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pointfive/compliance/pointfive-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/pointfive-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/pointfive/eligibility/pointfive-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pointfive-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pointfive/ai-preferences/pointfive-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pointfive-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pointfive/data-license/pointfive-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pointfive-data-license.yml
 created: '2026-07-17'
 description: PointFive is the AI Efficiency Operating System for FinOps, platform, and engineering teams. It detects 500+ types of cloud, Kubernetes, and AI-infrastructure waste that traditional cost dashboards miss, then converts findings into auditable remediation — drafting pull requests and Jira tickets — and tracks realized savings back to actual budget impact. Marquee capabilities include DeepWaste Detection, DeepWaste for AI (model/GPU/data-platform spend), TokenShift (coding-agent token governance), and Agentic Remediation. Its public programmatic surface is an OAuth 2.1 Model Context Protocol (MCP) server that brings cost intelligence into AI tools like Claude, Cursor, and ChatGPT. Surfaced as an Accel / Index Ventures portfolio company and enriched by the API Evangelist pipeline.
 image: https://www.pointfive.co/og-image.png
@@ -142,18 +176,29 @@ network: true
 overview: 'Pointfive is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, FinOps, Cloud Cost Optimization, and Cloud Infrastructure.
 
 
-  Pointfive''s developer surface includes documentation, authentication, engineering blog, support, and 15 more developer resources.'
-random_paper: 20
+  Pointfive''s developer surface includes documentation, authentication, engineering blog, support, and 21 more developer resources.'
+random_paper: 18
 scopes:
 - name: Pointfive Scopes
   scope_count: 2
   slug: pointfive-scopes
   summary_line: 2 scopes · authorizationCode
 score:
-  band: emerging
-  composite: 25.5
+  band: thin
+  composite: 27.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 25.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.94
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -161,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 53.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 25.5
+    operational_transparency: 14.3
+  previous_composite: 27.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -176,9 +221,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

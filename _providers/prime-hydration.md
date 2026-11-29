@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 34.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -107,6 +111,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://drinkprime.com/policies/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/prime-hydration/terms/prime-hydration-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/prime-hydration-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/prime-hydration/privacy/prime-hydration-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/prime-hydration-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/prime-hydration/eligibility/prime-hydration-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/prime-hydration-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/prime-hydration/ai-preferences/prime-hydration-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/prime-hydration-ai-preferences.yml
 created: '2026-08-26'
 description: 'Prime Hydration, LLC is an American beverage company founded in 2022 by Logan Paul and Olajide "KSI" Olatunji, manufacturing sports and hydration drinks, zero-sugar hydration, energy drinks, hydration sticks and protein shakes sold direct-to-consumer at drinkprime.com and through retail distribution across North America, Europe, Australia and the Middle East. Prime is not a software company and publishes no developer program, SDK or REST API. Its machine-readable surface is its own storefront: the drinkprime.com store implements the Universal Commerce Protocol (UCP) natively on Shopify, publishing a UCP merchant profile at /.well-known/ucp, an anonymous MCP endpoint at /api/ucp/mcp exposing thirteen catalog, cart, checkout and order tools, an agent-instruction document at /agents.md mirrored to /llms.txt, and Shopify Customer Accounts OAuth 2.0 / OpenID Connect metadata. Agent-driven purchase is explicitly permitted; agent-completed payment without contemporaneous buyer approval
   is explicitly forbidden.'
@@ -123,7 +147,7 @@ network: true
 overview: 'Prime Hydration is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Beverages, Consumer Packaged Goods, Food and Beverage, and Retail.
 
 
-  Prime Hydration''s developer surface includes documentation, support, engineering blog, and 9 more developer resources.'
+  Prime Hydration''s developer surface includes documentation, support, engineering blog, and 13 more developer resources.'
 plans:
 - name: Prime Hydration Plans Pricing
   plan_count: 0
@@ -140,9 +164,20 @@ scopes:
   summary_line: 4 scopes · authorization_code (PKCE S256)
 score:
   band: emerging
-  composite: 24.2
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 23.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.84
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -150,7 +185,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 30.4
@@ -161,7 +196,7 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 24.2
+  previous_composite: 25.8
   provenance:
     agentic_access: first-party
     conformance: first-party
@@ -172,9 +207,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

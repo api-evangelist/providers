@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.6
-  scored_at: '2026-11-06'
+  score: 46.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 2
@@ -60,6 +64,7 @@ apis:
   slug: notte-agents-api
 - baseURL: https://api.notte.cc
   baseurl_source: declared
+  conformant_ops: 1
   description: Service health check.
   name: Notte Health API
   slug: notte-health-api
@@ -194,7 +199,7 @@ modified: '2026-10-06'
 name: Notte
 nav: Providers
 network: true
-overview: 'Notte publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Health API, Page API, and 4 more. Tagged areas include Artificial Intelligence, Web Agents, Browser Automation, Sessions, and Web Scraping.
+overview: 'Notte publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Agents API, Health API, Page API, and 4 more. Tagged areas include Artificial Intelligence, Web Agents, Browser Automation, Sessions, and Web Scraping.
 
 
   The Notte catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -205,7 +210,7 @@ plans:
 - name: Notte Plans Pricing
   plan_count: 8
   slug: notte-plans-pricing
-random_paper: 2
+random_paper: 8
 rate_limits:
 - limit_count: 0
   name: Notte Rate Limits
@@ -225,7 +230,24 @@ rules:
   slug: notte-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 15.1
+      score: 5.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.13
   coverage:
     artifact_dirs: 18
     catalog_earned: 53.5
@@ -233,15 +255,15 @@ score:
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 34.0
     contract_governance: 13.6
-    contract_quality: 48.9
+    contract_quality: 53.2
     developer_ergonomics: 32.1
-    discoverability: 68.3
-    operational_transparency: 2.6
-  previous_composite: 34.5
+    discoverability: 75.0
+    operational_transparency: 4.8
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -255,9 +277,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

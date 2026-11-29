@@ -16,6 +16,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +25,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Edelweiss Hotel Polyana Api Agentic Access
-  operation_count: 5
+  name: Edelweiss Hotel Polyana API Agentic Access
+  operation_count: 6
   slug: edelweiss-hotel-polyana-api-agentic-access
-  summary_line: 5 operations
+  summary_line: 6 operations
 api_count: 1
 apis:
 - baseURL: https://edelweiss-hotel.com.ua
@@ -58,16 +63,19 @@ apis:
   slug: edelweiss-hotel-polyana-api-ai-llm-manifests-api
 - baseURL: https://edelweiss-hotel.com.ua
   baseurl_source: spec
+  conformant_ops: 0
   description: Real-time rates and XML listing feeds for Google Hotels & OTA aggregators
   name: Edelweiss Hotel Polyana API Availability & Pricing API
   slug: edelweiss-hotel-polyana-api-availability-pricing-api
 - baseURL: https://edelweiss-hotel.com.ua
   baseurl_source: spec
+  conformant_ops: 2
   description: Public factual data, ratings, room tariffs, and resort profiles, plus guest reviews as JSON at GET /api/reviews (each review carries author, rating, source, content and date).
   name: Edelweiss Hotel Polyana API Hotel Information API
   slug: edelweiss-hotel-polyana-api-hotel-information-api
 - baseURL: https://edelweiss-hotel.com.ua
   baseurl_source: spec
+  conformant_ops: 1
   description: Public content and room search query endpoint
   name: Edelweiss Hotel Polyana API Search API
   slug: edelweiss-hotel-polyana-api-search-api
@@ -222,12 +230,27 @@ common:
   title: ''
   type: LLMsFullTxt
   url: https://edelweiss-hotel.com.ua/llms-full.txt
+- group: commercial
+  href: https://artifacts.apis.io/edelweiss-hotel-polyana-api/terms/edelweiss-hotel-polyana-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/edelweiss-hotel-polyana-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/edelweiss-hotel-polyana-api/privacy/edelweiss-hotel-polyana-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/edelweiss-hotel-polyana-api-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/edelweiss-hotel-polyana-api/data-license/edelweiss-hotel-polyana-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/edelweiss-hotel-polyana-api-data-license.yml
 created: '2026-09-18'
 description: Public open REST API and structured data feeds for Edelweiss Hotel Polyana, a 3-star boutique eco-hotel in Polyana, Zakarpattia, Ukraine. Provides real-time room tariffs, hotel info, a Google Hotels XML pricing feed, quote calculation, and LLM knowledge bases. Open access, no authentication.
 finops:
 - has_sources: true
   method: derived
-  name: Edelweiss Hotel Polyana Api Finops
+  name: Edelweiss Hotel Polyana API Finops
   primary_unit: ''
   service_category: ''
   slug: edelweiss-hotel-polyana-api-finops
@@ -254,21 +277,21 @@ modified: '2026-09-18'
 name: Edelweiss Hotel Polyana API
 nav: Providers
 network: true
-overview: 'Edelweiss Hotel Polyana API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI & LLM Manifests API, Availability & Pricing API, Hotel Information API, and 3 more. Tagged areas include Hotels, Hospitality, Travel, Tourism, and Ukraine.
+overview: 'Edelweiss Hotel Polyana API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including AI & LLM Manifests API, Availability & Pricing API, Hotel Information API, and 3 more. Tagged areas include Hotels, Hospitality, Travel, Tourism, and Ukraine.
 
 
   The Edelweiss Hotel Polyana API catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Edelweiss Hotel Polyana API''s developer surface includes documentation, pricing, support, authentication, and 27 more developer resources.'
+  Edelweiss Hotel Polyana API''s developer surface includes documentation, pricing, support, authentication, and 30 more developer resources.'
 plans:
-- name: Edelweiss Hotel Polyana Api Plans Pricing
+- name: Edelweiss Hotel Polyana API Plans Pricing
   plan_count: 0
   slug: edelweiss-hotel-polyana-api-plans-pricing
-random_paper: 22
+random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Edelweiss Hotel Polyana Api Rate Limits
+  name: Edelweiss Hotel Polyana API Rate Limits
   slug: edelweiss-hotel-polyana-api-rate-limits
 rules:
 - authorship: generated
@@ -285,22 +308,33 @@ rules:
   slug: edelweiss-hotel-polyana-api-rules
 score:
   band: developing
-  composite: 40.2
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 44.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.82
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 51.2
     catalog_earned_first_party: 0.0
     catalog_gap: 63.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 35.6
-    contract_quality: 59.8
-    developer_ergonomics: 28.0
-    discoverability: 66.7
-    operational_transparency: 7.9
+    contract_quality: 68.1
+    developer_ergonomics: 37.5
+    discoverability: 73.3
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -309,7 +343,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 39.9
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -329,9 +363,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -340,11 +374,11 @@ score:
 screenshot: https://apis.io/screenshots/edelweiss-hotel-polyana-api/edelweiss-hotel-polyana-api-2026-10-11T104017.png
 security:
 - kind: authentication
-  name: Edelweiss Hotel Polyana Api Authentication
+  name: Edelweiss Hotel Polyana API Authentication
   slug: edelweiss-hotel-polyana-api-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Edelweiss Hotel Polyana Api Domain Security
+  name: Edelweiss Hotel Polyana API Domain Security
   slug: edelweiss-hotel-polyana-api-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 2
@@ -365,6 +399,6 @@ tags:
 - Balneology
 - Booking
 - Room Rates
-- google-hotels
+- Google Hotels
 website: https://edelweiss-hotel.com.ua/
 ---

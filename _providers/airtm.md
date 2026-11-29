@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 50.4
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 28
   human_in_the_loop: 1
@@ -53,13 +57,13 @@ apis:
 - description: The OAuth 2.0 resource server that lets a partner application move USDC in and out of an individual Airtm user's wallet on that user's behalf, read the wallet balance, and check KYC status. Authorized
   name: Airtm Wallet Resource (Connect) API
   slug: airtm-wallet-resource-connect-api
-- baseURL: https://api.enterprise.airtm.com/v2
-  baseurl_source: declared
+- baseURL: https://payments.air-pay.io
+  baseurl_source: contract
   description: '## Overview The Account Status endpoint enables your organization to verify recipient account information before initiating payments. This powerful verification tool helps prevent payment failures, re'
   name: Airtm Account Status API
   slug: airtm-account-status-api
-- baseURL: https://api.enterprise.airtm.com/v2
-  baseurl_source: declared
+- baseURL: https://payments.air-pay.io
+  baseurl_source: contract
   description: '## Overview Bulk Payments enable your organization to process multiple payouts simultaneously through a single API operation. This powerful feature is designed for businesses that need to send payment'
   name: Airtm Bulk Payments API
   slug: airtm-bulk-payments-api
@@ -113,13 +117,13 @@ apis:
   description: '# Account Management The Account Management API provides essential information about your Airtm Enterprise account, including account details, balance information, and configuration settings. This end'
   name: Airtm Me API
   slug: airtm-me-api
-- baseURL: https://api.enterprise.airtm.com/v2
-  baseurl_source: declared
+- baseURL: https://payments.air-pay.io
+  baseurl_source: contract
   description: '## Overview The Operations endpoint serves as the central hub for tracking all transaction-related activities within the Airtm Enterprise ecosystem. This comprehensive endpoint consolidates informatio'
   name: Airtm Operations API
   slug: airtm-operations-api
-- baseURL: https://api.enterprise.airtm.com/v2
-  baseurl_source: declared
+- baseURL: https://payments.air-pay.io
+  baseurl_source: contract
   description: '## Overview The Partner endpoint provides essential information about your Airtm Enterprise account, including account details, configuration settings, balance information, and operational status. Thi'
   name: Airtm Partner API
   slug: airtm-partner-api
@@ -128,8 +132,8 @@ apis:
   description: '# Payins The Payins API enables you to collect payments from users worldwide through their Airtm accounts. This is ideal for e-commerce platforms, service providers, and any business that needs to acc'
   name: Airtm Payins API
   slug: airtm-payins-api
-- baseURL: https://api.enterprise.airtm.com/v2
-  baseurl_source: declared
+- baseURL: https://payments.air-pay.io
+  baseurl_source: contract
   description: '## Overview The Payouts endpoint enables your organization to send payments to recipients worldwide through the Airtm platform. This powerful endpoint supports both individual and bulk payment process'
   name: Airtm Payments / Payouts API
   slug: airtm-payments-payouts-api
@@ -138,8 +142,8 @@ apis:
   description: '# Payouts Send money to recipients worldwide through their Airtm accounts. Payouts use a secure two-step process to prevent accidental payments. ## How Payouts Work ### Two-Step Process 1. **Create** '
   name: Airtm Payouts API
   slug: airtm-payouts-api
-- baseURL: https://api.enterprise.airtm.com/v2
-  baseurl_source: declared
+- baseURL: https://payments.air-pay.io
+  baseurl_source: contract
   description: '## Overview The Payins endpoint (also known as Purchases) enables your organization to accept payments from users for products, services, or any other transactions. This endpoint is essential for e-co'
   name: Airtm Purchases / Payins API
   slug: airtm-purchases-payins-api
@@ -407,6 +411,26 @@ common:
   title: ''
   type: ToolCrosswalk
   url: mcp/airtm-tool-crosswalk.yml
+- group: commercial
+  href: https://artifacts.apis.io/airtm/terms/airtm-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airtm-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airtm/privacy/airtm-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airtm-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airtm/eligibility/airtm-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airtm-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/airtm/data-license/airtm-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airtm-data-license.yml
 - group: agent
   href: https://artifacts.apis.io/airtm/skills/_index.yml
   title: ''
@@ -439,14 +463,14 @@ modified: '2026-08-06'
 name: Airtm
 nav: Providers
 network: true
-overview: 'Airtm publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Status API, Bulk Payments API, Bulk Payouts API, and 21 more. Tagged areas include Payments, Payouts, Cross-Border Payments, Fintech, and Digital Wallet.
+overview: 'Airtm publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Account Status API, Bulk Payments API, Bulk Payouts API, and 21 more. Tagged areas include Payments, Payouts, Cross-Border Payments, Fintech, and Digital Wallet.
 
 
   The Airtm catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Airtm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 33 more developer resources.'
-random_paper: 13
+  Airtm''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 37 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 1
   name: Airtm Rate Limits
@@ -471,28 +495,51 @@ scopes:
   summary_line: 8 scopes · authorizationCode/clientCredentials/refreshToken
 score:
   band: strong
-  composite: 60.9
+  composite: 61.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.11
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 31.8
     contract_quality: 66.5
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 57.9
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 59.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 61.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -509,8 +556,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -559,7 +606,7 @@ tags:
 - Remittances
 - Latin America
 - Emerging Markets
-- money-services-business
+- Money Services Business
 - OAuth
 - Authentication
 website: https://www.airtm.com/

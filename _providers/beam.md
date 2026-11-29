@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -73,6 +77,31 @@ common:
   title: ''
   type: HelpCenter
   url: https://faq.trybeam.com/
+- group: commercial
+  href: https://artifacts.apis.io/beam/terms/beam-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beam-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beam/privacy/beam-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beam-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beam/eligibility/beam-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beam-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beam/ai-preferences/beam-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beam-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beam/data-license/beam-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beam-data-license.yml
 created: '2026-07-17'
 description: Beam is a construction financial management platform for residential and commercial contractors, headquartered in San Francisco. Its cloud software unifies estimating and proposals, progress invoicing with online payment collection, job costing and real-time profitability, expense management via the Beam Card, bill-pay automation, lien-waiver and compliance tracking, project management (daily logs, scheduling, change orders), and a cash-management account that earns cash back. Beam integrates with QuickBooks Online, CompanyCam, RenoFi and XactRemodel, and relies on vetted partners including Stripe, Footprint and CapitalOS for payments and KYC/KYB. Beam does not currently publish a public developer API, documentation surface, or SDKs; this profile captures its identity and security posture.
 image: https://cdn.prod.website-files.com/64ae8206e4312cd55025a802/6664e4d0b1faf5a471102480_og_image.png
@@ -84,13 +113,24 @@ network: true
 overview: 'Beam is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Construction, Fintech, and Invoicing.
 
 
-  Beam''s developer surface includes pricing, signup flow, engineering blog, and 5 more developer resources.'
-random_paper: 21
+  Beam''s developer surface includes pricing, signup flow, engineering blog, and 10 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 11.5
+  composite: 12.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 14.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.46
   coverage:
-    artifact_dirs: 4
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -98,7 +138,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -109,15 +149,16 @@ score:
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 11.5
+  previous_composite: 12.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

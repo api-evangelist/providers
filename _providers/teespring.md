@@ -16,15 +16,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -32,10 +35,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -75,6 +79,21 @@ common:
   title: ''
   type: Storefront
   url: https://www.spri.ng/
+- group: commercial
+  href: https://artifacts.apis.io/teespring/terms/teespring-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teespring-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teespring/eligibility/teespring-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teespring-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/teespring/ai-preferences/teespring-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/teespring-ai-preferences.yml
 created: '2026-07-17'
 description: 'Teespring is a creator-commerce and print-on-demand platform, founded in 2011, that lets creators design, launch, and sell custom apparel and merchandise with no upfront cost or inventory, handling production, payment, and fulfillment on the creator''s behalf. Backed by a16z, the company rebranded to "Spring" in 2021 and now operates as Amaze Commerce (part of Amaze Holdings): its consumer storefront lives at spri.ng while the creator/merchant SaaS platform runs at amazecommerce.com and amaze.co. As of this enrichment pass the company exposes no public developer API, developer portal, OpenAPI/AsyncAPI specification, /.well-known discovery surface, or llms.txt; this profile therefore captures verified company identity and published site properties only.'
 image: https://cdn.prod.website-files.com/6a2865c1ef548ee7e620fd06/6a2af5009e3f14694c900dd7_AmazeCommerce.png
@@ -86,13 +105,24 @@ network: true
 overview: 'Teespring is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Print on Demand, and Creator Economy.
 
 
-  Teespring''s developer surface includes pricing, signup flow, support, and 6 more developer resources.'
-random_paper: 17
+  Teespring''s developer surface includes pricing, signup flow, support, and 9 more developer resources.'
+random_paper: 15
 score:
   band: emerging
   composite: 12.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 13.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.67
   coverage:
-    artifact_dirs: 3
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -113,14 +143,15 @@ score:
     - owner: catalog
       reason: never_enriched
   previous_composite: 12.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

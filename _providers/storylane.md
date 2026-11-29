@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.1
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'The Storylane External API allows Enterprise plan customers to programmatically list published demos, retrieve demo details including chapters and steps, manage demo links, create new shareable links '
@@ -247,6 +251,26 @@ common:
   title: ''
   type: TrustCenterURL
   url: https://trust.storylane.io/
+- group: commercial
+  href: https://artifacts.apis.io/storylane/terms/storylane-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/storylane-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/storylane/privacy/storylane-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/storylane-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/storylane/compliance/storylane-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/storylane-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/storylane/eligibility/storylane-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/storylane-eligibility.yml
 created: '2026-06-13'
 description: Storylane is an interactive demo platform that enables sales and marketing teams to build and share self-serve product walkthroughs, embedded demos, and demo galleries without engineering involvement. The platform offers an External REST API for Enterprise customers to programmatically manage published demos, generate secure shareable links with passcodes and expiration dates, and personalize demo experiences via email parameters. Storylane also provides webhooks, cross-frame events, and 30-plus native integrations with CRM, marketing automation, and analytics tools to connect demo engagement data with existing GTM workflows. Its widest programmatic surface is not REST but a first-party hosted Model Context Protocol server at identity.storylane.io/mcp, secured with OAuth 2.0 dynamic client registration and PKCE, exposing 22 documented tools for demo creation from media, AI personalization, publishing, hubs, voices, analytics, leads and accounts to Claude, ChatGPT and other MCP
   clients.
@@ -279,7 +303,7 @@ overview: 'Storylane is listed with 4 APIs on the [APIs.io](https://apis.io/) ne
   The Storylane catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 JSON-LD context.
 
 
-  Storylane''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, API reference, getting-started guide, and 33 more developer resources.'
+  Storylane''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, API reference, getting-started guide, and 37 more developer resources.'
 plans:
 - name: Storylane Plans Pricing
   plan_count: 5
@@ -287,7 +311,7 @@ plans:
 - name: Storylane Price Estimates
   plan_count: 0
   slug: storylane-price-estimates
-random_paper: 9
+random_paper: 5
 rate_limits:
 - limit_count: 8
   name: Storylane Rate Limits
@@ -299,9 +323,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 65.4
+  composite: 61.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    base: 59.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.91
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 32
     catalog_earned: 72.0
     catalog_earned_first_party: 24.0
     catalog_gap: 43.0
@@ -309,13 +344,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 85.1
     contract_governance: 18.2
     contract_quality: 50.6
     developer_ergonomics: 51.8
     discoverability: 80.0
-    operational_transparency: 76.3
-  previous_composite: 65.4
+    operational_transparency: 69.0
+  previous_composite: 61.9
   provenance:
     conformance: first-party
     mcp: first-party
@@ -325,9 +360,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

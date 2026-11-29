@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.4
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://data.corva.ai
@@ -733,13 +737,33 @@ common:
   title: ''
   type: X-WellKnownProbe
   url: well-known/corva-ai-well-known.yml
+- group: commercial
+  href: https://artifacts.apis.io/corva-ai/terms/corva-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/corva-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/corva-ai/privacy/corva-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/corva-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/corva-ai/eligibility/corva-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/corva-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/corva-ai/data-license/corva-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/corva-ai-data-license.yml
 created: '2024-07-02'
 description: 'Corva is a Houston-based AI software company providing a real-time drilling, completions, geoscience and sustainability analytics platform for upstream oil and gas. Corva ingests rig sensor and operational data and exposes it through TWO REST APIs on two hosts: the Platform API at api.corva.ai (wells, rigs, pads, programs, frac fleets, users, dashboards, alerts and apps; 513 paths and 771 operations described by a published Swagger 2.0 contract) and the Data API at data.corva.ai (time, depth, reference and timeseries dataset records, aggregations and permitted customer writes; described by a published OpenAPI 3.1 contract). Corva Dev Center is an SDK and app-hosting environment where customers build frontend, backend, scheduled, stream and task applications on Corva data, with a Python SDK, npm component libraries and a public app marketplace. Access is enterprise-only: there is no public pricing, no free tier and no self-serve signup, and API key creation is not enabled by
   default for most customer users.'
 finops:
 - has_sources: true
   method: derived
-  name: Corva Ai Finops
+  name: Corva AI Finops
   primary_unit: ''
   service_category: ''
   slug: corva-ai-finops
@@ -750,21 +774,21 @@ modified: '2026-09-05'
 name: Corva AI
 nav: Providers
 network: true
-overview: 'Corva AI publishes 94 API contracts indexed on the [APIs.io](https://apis.io/) network, including Corva Data API, Ability Check API, Alert RBAC API, and 91 more. Tagged areas include Artificial Intelligence, Analytics, Completions, Custom Apps, and Data API.
+overview: 'Corva AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 94 APIs, including Corva Data API, Ability Check API, Alert RBAC API, and 91 more. Tagged areas include Artificial Intelligence, Analytics, Completions, Custom Apps, and Data API.
 
 
   The Corva AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Corva AI''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, CLI, and 42 more developer resources.'
+  Corva AI''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, CLI, and 46 more developer resources.'
 plans:
-- name: Corva Ai Plans Pricing
+- name: Corva AI Plans Pricing
   plan_count: 0
   slug: corva-ai-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 3
-  name: Corva Ai Rate Limits
+  name: Corva AI Rate Limits
   slug: corva-ai-rate-limits
 rules:
 - authorship: generated
@@ -781,9 +805,26 @@ rules:
   slug: corva-ai-rules
 score:
   band: strong
-  composite: 56.4
+  composite: 58.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 13.2
+      score: 23.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 51.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.54
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 48.5
     catalog_earned_first_party: 12.0
     catalog_gap: 66.5
@@ -791,12 +832,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 36.2
     contract_governance: 18.2
-    contract_quality: 55.3
+    contract_quality: 59.1
     developer_ergonomics: 73.2
-    discoverability: 58.0
-    operational_transparency: 50.0
+    discoverability: 58.9
+    operational_transparency: 52.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -804,7 +845,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 56.4
+  previous_composite: 58.5
   provenance:
     conformance: derived
     contracts:
@@ -819,9 +860,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 28.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -829,11 +870,11 @@ score:
 screenshot: https://apis.io/screenshots/corva-ai/corva-ai-2026-06-20T175049.png
 security:
 - kind: authentication
-  name: Corva Ai Authentication
+  name: Corva AI Authentication
   slug: corva-ai-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Corva Ai Domain Security
+  name: Corva AI Domain Security
   slug: corva-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

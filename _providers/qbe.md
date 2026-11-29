@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.7
-  scored_at: '2026-11-06'
+  score: 29.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
-  name: Qbe Agentic Access
+  name: QBE Insurance Agentic Access
   operation_count: 17
   slug: qbe-agentic-access
   summary_line: 17 operations · 15 acting
@@ -247,6 +251,26 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/qbe-cancel-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/qbe/terms/qbe-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/qbe-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/qbe/privacy/qbe-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/qbe-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/qbe/eligibility/qbe-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/qbe-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/qbe/data-license/qbe-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/qbe-data-license.yml
 created: '2026-07-25'
 description: 'QBE Insurance Group Limited is a Sydney-headquartered, ASX-listed global general insurance and reinsurance group, tracing back to 1886 in Townsville, Queensland, and operating today across Australia Pacific, North America and International divisions including a Lloyd''s of London syndicate. QBE writes commercial and personal property and casualty lines — property, liability, motor and compulsory third party (CTP), workers compensation, marine, aviation, trade credit, crop and specialty — distributed overwhelmingly through brokers and agents rather than direct to consumers. Its API posture reflects that distribution model and is partner-gated by design: QBE Australia runs a real, publicly browsable Azure API Management developer portal at connect.api-au.qbe.com whose catalogue, operations, schemas and examples can be read anonymously, but every product requires an approved subscription (approvalRequired true) and the broker API is keyed to named partner platforms. The portal
   exposes genuine quote, bind, endorse, renew, cancel and refer operations for the commercial policy lifecycle — the four real insurance verbs, minus claims/FNOL, which QBE does not expose publicly. A separate QBE North America partner API hub at partnerportal-api.qbena.com serves an empty Azure APIM catalogue to anonymous callers but does publish seven named API products in its own content pages — Quote, Bind, Master Liability, Property Inquiry, Zip Code Validate and Reconciliation and Cancellation for Renters, plus Quote for Homeowners — behind a documented client-id/secret to JWT token exchange; no endpoints or specs are exposed. QBE Hong Kong documents a partner API behind qbe.com pages that are bot-blocked to anonymous fetchers. Australia is the home market; the Consumer Data Right was designated for general insurance and then deferred, so nothing here is compelled by regulation.'
@@ -280,21 +304,21 @@ modified: '2026-10-20'
 name: QBE Insurance
 nav: Providers
 network: true
-overview: 'QBE Insurance publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network, including CTP Switch API, Digital Brokers API, and 1 more. Tagged areas include Insurance, Australia, Property and Casualty, Commercial Insurance, and Underwriting.
+overview: 'QBE Insurance publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs, including CTP Switch API, Digital Brokers API, and 1 more. Tagged areas include Insurance, Australia, Property and Casualty, Commercial Insurance, and Underwriting.
 
 
   The QBE Insurance catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  QBE Insurance''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, sandbox, and 29 more developer resources.'
+  QBE Insurance''s developer surface includes engineering blog, authentication, documentation, API reference, getting-started guide, support, sandbox, and 33 more developer resources.'
 plans:
-- name: Qbe Plans Pricing
+- name: QBE Insurance Plans Pricing
   plan_count: 0
   slug: qbe-plans-pricing
 random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Qbe Rate Limits
+  name: QBE Insurance Rate Limits
   slug: qbe-rate-limits
 rules:
 - authorship: generated
@@ -310,10 +334,27 @@ rules:
     warn: 3
   slug: qbe-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 41.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.59
+      facet: regulatory
+      mean: 16.6
+      score: 27.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.96
   coverage:
-    artifact_dirs: 33
+    artifact_dirs: 38
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
@@ -321,12 +362,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 28.8
+    contract_quality: 31.4
     developer_ergonomics: 66.1
     discoverability: 64.3
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -334,7 +375,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 37.6
+  previous_composite: 41.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -351,8 +392,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 27.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -360,15 +401,15 @@ score:
 screenshot: https://apis.io/screenshots/qbe/qbe-2026-09-02T152422.png
 security:
 - kind: authentication
-  name: Qbe Authentication
+  name: QBE Insurance Authentication
   slug: qbe-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Qbe Domain Security
+  name: QBE Insurance Domain Security
   slug: qbe-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Qbe Vulnerability Disclosure
+  name: QBE Insurance Vulnerability Disclosure
   slug: qbe-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 3

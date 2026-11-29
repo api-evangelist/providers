@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.run.ai
@@ -677,14 +681,14 @@ modified: '2026-08-21'
 name: NVIDIA Run:ai
 nav: Providers
 network: true
-overview: 'NVIDIA Run:ai publishes 62 API contracts indexed on the [APIs.io](https://apis.io/) network, including Access Keys API, Access rules API, Administrator Command Line Interface API, and 59 more. Tagged areas include Company, Artificial Intelligence, GPU, Machine Learning, and Kubernetes.
+overview: 'NVIDIA Run:ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 62 APIs, including Access Keys API, Access rules API, Administrator Command Line Interface API, and 59 more. Tagged areas include Company, Artificial Intelligence, GPU, Machine Learning, and Kubernetes.
 
 
   The NVIDIA Run:ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   NVIDIA Run:ai''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, changelog, and 22 more developer resources.'
-random_paper: 15
+random_paper: 23
 rules:
 - authorship: generated
   effective_rule_count: 104
@@ -700,9 +704,26 @@ rules:
   slug: runai-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.12
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -710,13 +731,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 52.5
+    contract_quality: 59.3
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 45.2
+    operational_transparency: 26.2
+  previous_composite: 46.1
   provenance:
     conformance: derived
     contracts:
@@ -731,9 +752,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -741,11 +762,11 @@ score:
 screenshot: https://apis.io/screenshots/runai/runai-2026-08-17T081650.png
 security:
 - kind: authentication
-  name: Runai Authentication
+  name: NVIDIA Run:ai Authentication
   slug: runai-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Runai Domain Security
+  name: NVIDIA Run:ai Domain Security
   slug: runai-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 3

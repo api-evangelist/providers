@@ -20,24 +20,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: Public Esri ArcGIS Server operated by Texas A&M IT, serving campus base maps, ADA routes, construction, department search, transit lots, bike maps and event pedestrian/vehicle flow layers. The service
@@ -67,13 +71,14 @@ apis:
 - description: 'Texas A&M University is registered in the Research Organization Registry as https://ror.org/01f5ytq51, with domain tamu.edu, established 1876, types education and funder, and cross-references to GRID '
   name: ROR Registration
   slug: ror-registration
-- baseURL: https://geoservices.tamu.edu/Api/Geocode/V5/
-  baseurl_source: declared
+- baseURL: https://api.aggiemap.tamu.edu
+  baseurl_source: contract
+  conformant_ops: 1
   description: Campus dining locations and live status.
   name: Texas A&M University Dining API
   slug: texas-a-m-university-dining-api
-- baseURL: https://geoservices.tamu.edu/Api/Geocode/V5/
-  baseurl_source: declared
+- baseURL: https://idp.tamu.edu
+  baseurl_source: contract
   description: SAML 2.0 identity federation metadata.
   name: Texas A&M University Federation API
   slug: texas-a-m-university-federation-api
@@ -82,8 +87,8 @@ apis:
   description: Address to coordinate resolution with optional census intersection.
   name: Texas A&M University Geocoding API
   slug: texas-a-m-university-geocoding-api
-- baseURL: https://geoservices.tamu.edu/Api/Geocode/V5/
-  baseurl_source: declared
+- baseURL: https://veoride.geoservices.tamu.edu
+  baseurl_source: contract
   description: Shared vehicle positions on campus.
   name: Texas A&M University Micromobility API
   slug: texas-a-m-university-micromobility-api
@@ -206,27 +211,42 @@ common:
   title: ''
   type: x-conformance
   url: conformance/texas-a-m-university-domain-standards.yml
+- group: commercial
+  href: https://artifacts.apis.io/texas-a-m-university/terms/texas-a-m-university-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/texas-a-m-university-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/texas-a-m-university/privacy/texas-a-m-university-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/texas-a-m-university-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/texas-a-m-university/eligibility/texas-a-m-university-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/texas-a-m-university-eligibility.yml
 created: '2026-06-03'
 description: 'Texas A&M University is a public land-grant research university in College Station, Texas, the flagship of the Texas A&M University System, and ranked #154 in the QS World University Rankings 2025. Unlike most institutions in this cohort it is not a pure buyer: several of the surfaces recorded here are Texas A&M''s own engineering on Texas A&M''s own hosts, and each one below was fetched and given a status code before it was written down. The genuinely institution-operated tier is four contracts wide. Texas A&M GeoServices (geoservices.tamu.edu) publishes a documented, free, self-service geocoding and address normalisation API at version 5.0.0 that returns up to 172 output fields — a research product of the university''s geospatial group and the strongest institution-authored API in the higher-education catalog. The Aggie Map application backend (api.aggiemap.tamu.edu) serves campus dining locations with live open/closed state as GeoJSON, and a companion feed on geoservices.tamu.edu
   serves live shared-micromobility vehicle positions; both are undocumented, unauthenticated backends rather than offered products, and are recorded as such. Texas A&M IT runs a public Esri ArcGIS Server (gis.it.tamu.edu, mirrored at gis.tamu.edu) whose services directory answers anonymously across seven folders of campus base maps, construction, transit and event-flow layers. Two further institution-operated surfaces are protocol surfaces rather than REST APIs. The university''s Shibboleth Identity Provider publishes SAML 2.0 metadata unauthenticated from idp.tamu.edu and is registered in InCommon as urn:mace:incommon:tamu.edu, which carries it into eduGAIN — the surface class this cohort was most completely missing. The OAKTrust institutional repository exposes a working OAI-PMH 2.0 endpoint whose Identify response names Texas A&M Libraries'' own help desk and no vendor at all, which is rare in this cohort. Against that, the enterprise tier is closed. The Texas A&M University System API
   Developer Portal (api-doc.sea.system.tamus.edu) is live but renders nothing without a sponsored System account; the UIN Services API is documented in prose and gated behind subscription approval by the System Enterprise Applications DevOps group, so no base URL and no specification is published. There is no open-data portal — data.tamu.edu resolves in DNS but every HTTPS connection times out — no llms.txt, and no student-facing course or registrar API. The course catalog is a Leepfrog CourseLeaf tenancy and the LMS is an Instructure Canvas tenancy; both are real relationships and neither is Texas A&M''s contract. Texas A&M Libraries holds DOI prefix 10.21423 as a registrant at both DataCite and Crossref, and the university carries ROR id 01f5ytq51.'
 examples:
 - key_count: 2
-  name: Texas A M University Arcgis Services Catalog Example
+  name: Texas A&M University Arcgis Services Catalog Example
   slug: texas-a-m-university-arcgis-services-catalog-example
 - key_count: 3
-  name: Texas A M University Dining Locations Geojson Example
+  name: Texas A&M University Dining Locations Geojson Example
   slug: texas-a-m-university-dining-locations-geojson-example
 - key_count: 2
-  name: Texas A M University Geocode Apikeymissing Example
+  name: Texas A&M University Geocode Apikeymissing Example
   slug: texas-a-m-university-geocode-apikeymissing-example
 - key_count: 3
-  name: Texas A M University Micromobility Vehicles Geojson Example
+  name: Texas A&M University Micromobility Vehicles Geojson Example
   slug: texas-a-m-university-micromobility-vehicles-geojson-example
 finops:
 - has_sources: true
   method: derived
-  name: Texas A M University Finops
+  name: Texas A&M University Finops
   primary_unit: ''
   service_category: Education
   slug: texas-a-m-university-finops
@@ -249,21 +269,21 @@ modified: '2026-09-01'
 name: Texas A&M University
 nav: Providers
 network: true
-overview: 'Texas A&M University publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Dining API, Federation API, Geocoding API, and 10 more. Tagged areas include University, Higher Education, Education, United States, and Texas.
+overview: 'Texas A&M University publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Dining API, Federation API, Geocoding API, and 10 more. Tagged areas include University, Higher Education, Education, United States, and Texas.
 
 
   The Texas A&M University catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Texas A&M University''s developer surface includes documentation, API reference, support, GitHub presence, and 23 more developer resources.'
+  Texas A&M University''s developer surface includes documentation, API reference, support, GitHub presence, and 26 more developer resources.'
 plans:
-- name: Texas A M University Plans Pricing
+- name: Texas A&M University Plans Pricing
   plan_count: 2
   slug: texas-a-m-university-plans-pricing
-random_paper: 20
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Texas A M University Rate Limits
+  name: Texas A&M University Rate Limits
   slug: texas-a-m-university-rate-limits
 rules:
 - authorship: generated
@@ -280,22 +300,33 @@ rules:
   slug: texas-a-m-university-rules
 score:
   band: developing
-  composite: 40.6
+  composite: 43.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    base: 41.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.67
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 42.6
     contract_governance: 13.6
-    contract_quality: 52.2
+    contract_quality: 61.5
     developer_ergonomics: 38.1
     discoverability: 62.5
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -303,7 +334,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 39.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.7
   provenance:
     conformance: first-party
     contracts:
@@ -317,8 +354,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -327,15 +364,15 @@ score:
 screenshot: https://apis.io/screenshots/texas-a-m-university/texas-a-m-university-2026-06-20T195203.png
 security:
 - kind: authentication
-  name: Texas A M University Authentication
+  name: Texas A&M University Authentication
   slug: texas-a-m-university-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Texas A M University Domain Security
+  name: Texas A&M University Domain Security
   slug: texas-a-m-university-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Texas A M University Vulnerability Disclosure
+  name: Texas A&M University Vulnerability Disclosure
   slug: texas-a-m-university-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: texas-a-m-university

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.8
-  scored_at: '2026-11-06'
+  score: 24.3
+  scored_at: '2026-11-28'
 api_count: 11
 apis:
 - baseURL: https://api-sandbox.workspan.com/oauth
@@ -392,6 +396,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/workspan/compliance/workspan-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/workspan-compliance.yml
 created: '2026-07-17'
 description: WorkSpan is an ecosystem business management platform that helps companies run co-sell, marketplace, and channel partnerships with cloud hyperscalers such as AWS, Microsoft, and Google Cloud. Its public APIs, published on an Azure API Management developer portal, cover OAuth 2.0 authentication, co-sell actions and CRM opportunity validation, bulk data loading, webhook event subscriptions, cloud marketplace offers and usage reporting, report data access, and SCIM 2.0 user provisioning.
 image: https://cdn.prod.website-files.com/6865a78843894cb2dbe5e6ad/69ce55e179374acfada1040a_workspan%20symbol.svg
@@ -400,14 +409,14 @@ modified: '2026-07-21'
 name: WorkSpan
 nav: Providers
 network: true
-overview: 'WorkSpan publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Audit API, Authorize API, and 23 more. Tagged areas include Co-Sell, Partnerships, Ecosystem, Cloud Marketplaces, and Sales.
+overview: 'WorkSpan publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Actions API, Audit API, Authorize API, and 23 more. Tagged areas include Co-Sell, Partnerships, Ecosystem, Cloud Marketplaces, and Sales.
 
 
   The WorkSpan catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  WorkSpan''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 23 more developer resources.'
-random_paper: 21
+  WorkSpan''s developer surface includes API reference, documentation, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -423,9 +432,26 @@ rules:
   slug: workspan-rules
 score:
   band: developing
-  composite: 51.5
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 48.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.72
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -433,13 +459,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 18.2
     contract_quality: 57.2
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 10.5
-  previous_composite: 51.5
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 49.7
   provenance:
     conformance: derived
     contracts:
@@ -458,9 +490,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -468,15 +500,15 @@ score:
 screenshot: https://apis.io/screenshots/workspan/workspan-2026-08-17T082946.png
 security:
 - kind: authentication
-  name: Workspan Authentication
+  name: WorkSpan Authentication
   slug: workspan-authentication
   summary_line: oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Workspan Domain Security
+  name: WorkSpan Domain Security
   slug: workspan-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Workspan Trust Center
+  name: WorkSpan Trust Center
   slug: workspan-trust-center
   summary_line: SOC 2, GDPR
 skill_count: 3

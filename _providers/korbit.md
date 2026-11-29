@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.2
-  scored_at: '2026-11-06'
+  score: 42.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -71,11 +75,13 @@ apis:
   slug: korbit-deposit-withdrawal-krw-api
 - baseURL: https://api.korbit.co.kr
   baseurl_source: declared
+  conformant_ops: 4
   description: The Other API from Korbit — 8 operation(s) for other.
   name: Korbit Other API
   slug: korbit-other-api
 - baseURL: https://api.korbit.co.kr
   baseurl_source: declared
+  conformant_ops: 2
   description: The Quotation API from Korbit — 6 operation(s) for quotation.
   name: Korbit Quotation API
   slug: korbit-quotation-api
@@ -276,14 +282,14 @@ modified: '2026-07-19'
 name: Korbit
 nav: Providers
 network: true
-overview: 'Korbit publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Open API v2 WebSocket, Asset API, Deposit (Crypto) API, and 5 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Digital Assets, and Trading.
+overview: 'Korbit publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Open API v2 WebSocket, Asset API, Deposit (Crypto) API, and 5 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Digital Assets, and Trading.
 
 
   The Korbit catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
   Korbit''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, signup flow, CLI, and 24 more developer resources.'
-random_paper: 3
+random_paper: 1
 rate_limits:
 - limit_count: 5
   name: Korbit Rate Limits
@@ -303,9 +309,26 @@ rules:
   slug: korbit-rules
 score:
   band: thin
-  composite: 38.4
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.53
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 29
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -315,10 +338,10 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 60.6
+    contract_quality: 65.2
     developer_ergonomics: 49.4
     discoverability: 71.7
-    operational_transparency: 42.1
+    operational_transparency: 40.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -326,7 +349,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 38.4
+  previous_composite: 38.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -342,9 +365,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

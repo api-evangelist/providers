@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 25.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Mastercard Developer Hub For Fdx Apis Agentic Access
+  name: Mastercard Developer Hub for FDX APIs Agentic Access
   operation_count: 27
   slug: mastercard-developer-hub-for-fdx-apis-agentic-access
   summary_line: 27 operations · 11 acting
@@ -325,12 +329,32 @@ common:
   title: ''
   type: LlmsText
   url: https://developer.mastercard.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mastercard-developer-hub-for-fdx-apis/terms/mastercard-developer-hub-for-fdx-apis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mastercard-developer-hub-for-fdx-apis-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mastercard-developer-hub-for-fdx-apis/eligibility/mastercard-developer-hub-for-fdx-apis-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mastercard-developer-hub-for-fdx-apis-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mastercard-developer-hub-for-fdx-apis/ai-preferences/mastercard-developer-hub-for-fdx-apis-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mastercard-developer-hub-for-fdx-apis-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mastercard-developer-hub-for-fdx-apis/data-license/mastercard-developer-hub-for-fdx-apis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mastercard-developer-hub-for-fdx-apis-data-license.yml
 created: 2024-10-25 00:00:00+00:00
 description: The Financial Data Exchange (FDX) is a nonprofit industry standards body that created the FDX API, a technical standard for user-permissioned financial data sharing. The FDX API standard, like other data sharing methods used in open banking, gives consumers more control over who can access their financial data. The open banking industry is founded on the principles of interoperability, which are being advanced by forthcoming rulemaking from the The Consumer Financial Protection Bureau (CFPB).
 finops:
 - has_sources: false
   method: generated
-  name: Mastercard Developer Hub For Fdx Apis Finops
+  name: Mastercard Developer Hub for FDX APIs Finops
   primary_unit: request
   service_category: API
   slug: mastercard-developer-hub-for-fdx-apis-finops
@@ -341,21 +365,21 @@ modified: '2026-09-16'
 name: Mastercard Developer Hub for FDX APIs
 nav: Providers
 network: true
-overview: 'Mastercard Developer Hub for FDX APIs publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Application Check Controller API, Consent API, Data Resource APIs API, and 7 more. Tagged areas include Banking, FDX, and Open Banking.
+overview: 'Mastercard Developer Hub for FDX APIs publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Application Check Controller API, Consent API, Data Resource APIs API, and 7 more. Tagged areas include Banking, FDX, and Open Banking.
 
 
   The Mastercard Developer Hub for FDX APIs catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mastercard Developer Hub for FDX APIs'' developer surface includes authentication, developer portal, signup flow, FAQ, support, engineering blog, and 40 more developer resources.'
+  Mastercard Developer Hub for FDX APIs'' developer surface includes authentication, developer portal, signup flow, FAQ, support, engineering blog, and 44 more developer resources.'
 plans:
-- name: Mastercard Developer Hub For Fdx Apis Plans Pricing
+- name: Mastercard Developer Hub for FDX APIs Plans Pricing
   plan_count: 3
   slug: mastercard-developer-hub-for-fdx-apis-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 5
-  name: Mastercard Developer Hub For Fdx Apis Rate Limits
+  name: Mastercard Developer Hub for FDX APIs Rate Limits
   slug: mastercard-developer-hub-for-fdx-apis-rate-limits
 rules:
 - authorship: generated
@@ -371,10 +395,27 @@ rules:
     warn: 7
   slug: mastercard-developer-hub-for-fdx-apis-rules
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 40.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 20.4
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.43
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 42.5
     catalog_earned_first_party: 0.0
     catalog_gap: 72.5
@@ -382,13 +423,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 44.7
     contract_governance: 13.6
-    contract_quality: 46.0
+    contract_quality: 51.4
     developer_ergonomics: 42.9
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 38.3
+    operational_transparency: 26.2
+  previous_composite: 40.4
   provenance:
     agentic_access: derived
     contracts:
@@ -401,9 +442,9 @@ score:
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
-    score: 20.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -411,11 +452,11 @@ score:
 screenshot: https://apis.io/screenshots/mastercard-developer-hub-for-fdx-apis/mastercard-developer-hub-for-fdx-apis-2026-06-20T185022.png
 security:
 - kind: authentication
-  name: Mastercard Developer Hub For Fdx Apis Authentication
+  name: Mastercard Developer Hub for FDX APIs Authentication
   slug: mastercard-developer-hub-for-fdx-apis-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Mastercard Developer Hub For Fdx Apis Domain Security
+  name: Mastercard Developer Hub for FDX APIs Domain Security
   slug: mastercard-developer-hub-for-fdx-apis-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: mastercard-developer-hub-for-fdx-apis

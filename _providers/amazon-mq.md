@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -18,75 +19,79 @@ agent_readiness:
   band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: derived
+    markdown_negotiation: true
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 32.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 11
+- acting_count: 13
   human_in_the_loop: 1
-  name: Amazon Mq Agentic Access
-  operation_count: 22
+  name: Amazon MQ Agentic Access
+  operation_count: 25
   slug: amazon-mq-agentic-access
-  summary_line: 22 operations · 11 acting · 1 human-in-the-loop
-api_count: 2
+  summary_line: 25 operations · 13 acting · 1 human-in-the-loop
+api_count: 7
 apis:
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Broker Engine Types API from Amazon MQ — 1 operation(s) for broker engine types.
   name: Amazon MQ Broker Engine Types API
   slug: amazon-mq-broker-engine-types-api
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Broker Instance Options API from Amazon MQ — 1 operation(s) for broker instance options.
   name: Amazon MQ Broker Instance Options API
   slug: amazon-mq-broker-instance-options-api
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Brokers API from Amazon MQ — 5 operation(s) for brokers.
   name: Amazon MQ Brokers API
   slug: amazon-mq-brokers-api
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Configurations API from Amazon MQ — 4 operation(s) for configurations.
   name: Amazon MQ Configurations API
   slug: amazon-mq-configurations-api
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from Amazon MQ — 2 operation(s) for tags.
   name: Amazon MQ Tags API
   slug: amazon-mq-tags-api
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mq Operations API from Amazon MQ — 5 operation(s) for mq operations.
   name: Amazon MQ Mq Operations API
   slug: amazon-mq-operations-api
-- baseURL: http://mq.{region}.amazonaws.com
+- baseURL: https://mq.{region}.amazonaws.com
   baseurl_source: declared
   description: The Mq Users API from Amazon MQ — 2 operation(s) for mq users.
   name: Amazon MQ Mq Users API
   slug: amazon-mq-users-api
-artifact_total: 261
+artifact_total: 298
 collections:
 - collection_type: postman
   name: AmazonMQ Broker Engine Types API
@@ -122,6 +127,145 @@ collections:
   name: Amazon MQ API
   slug: open-openapi
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/rules/amazon-mq-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mq-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/rules/amazon-mq-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mq-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/rules/amazon-mq-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-mq-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/json-ld/amazon-mq-mq-api-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mq-mq-api-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/json-ld/amazon-mq-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-mq-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/vocabulary/amazon-mq-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-mq-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mq/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/data-model/amazon-mq-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-mq-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mq/cli/amazon-mq-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-mq-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/conventions/amazon-mq-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-mq-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/conventions/amazon-mq-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-mq-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-release-notes.html
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/lifecycle/amazon-mq-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-mq-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/errors/amazon-mq-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-mq-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-mq/conformance/amazon-mq-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-mq-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mq/llms/amazon-mq-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-mq-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-mq/mcp/amazon-mq-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-mq-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-mq/mcp/amazon-mq-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-mq-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-mq/well-known/amazon-mq-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-mq-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-mq/well-known/amazon-mq-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-mq-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mq/hosts/amazon-mq-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-mq-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mq/vendors/amazon-mq-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-mq-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mq/packages/amazon-mq-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-mq-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-mq/packages/amazon-mq-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-mq-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
 - group: commercial
   href: https://artifacts.apis.io/amazon-mq/plans/amazon-mq-plans-pricing.yml
   title: ''
@@ -178,11 +322,15 @@ common:
 - group: start
   title: ''
   type: Portal
-  url: https://aws.amazon.com/mq/
+  url: https://aws.amazon.com/amazon-mq/
 - group: docs
   title: ''
   type: Documentation
-  url: https://docs.aws.amazon.com/mq/
+  url: https://docs.aws.amazon.com/amazon-mq/
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/amazon-mq/latest/api-reference/welcome.html
 - group: commercial
   title: ''
   type: TermsOfService
@@ -198,7 +346,7 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://aws.amazon.com/blogs/media/
+  url: https://aws.amazon.com/blogs/compute/category/messaging/amazon-mq/
 - group: build
   title: ''
   type: GitHubOrganization
@@ -206,7 +354,7 @@ common:
 - group: start
   title: ''
   type: Console
-  url: https://console.aws.amazon.com/mq/
+  url: https://console.aws.amazon.com/amazon-mq/
 - group: start
   title: ''
   type: Signup
@@ -229,6 +377,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-mq-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-mq/terms/amazon-mq-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-mq-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-mq/compliance/amazon-mq-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-mq-compliance.yml
 created: '2026-03-16'
 description: Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ that makes it easy to set up and operate message brokers in the cloud, enabling you to migrate to a message broker without writing the code that typically enables interoperability with existing applications.
 examples:
@@ -470,13 +628,109 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Amazon Mq Finops
+  name: Amazon MQ Finops
   primary_unit: request
   service_category: API
   slug: amazon-mq-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-mq.png
 json_schemas:
+- name: CreateBrokerRequest
+  property_count: 22
+  slug: amazon-mq-create-broker-request
+- name: CreateConfigurationRequest
+  property_count: 5
+  slug: amazon-mq-create-configuration-request
+- name: CreateConfigurationResponse
+  property_count: 6
+  slug: amazon-mq-create-configuration-response
+- name: CreateTagsRequest
+  property_count: 2
+  slug: amazon-mq-create-tags-request
+- name: CreateUserRequest
+  property_count: 6
+  slug: amazon-mq-create-user-request
+- name: DeleteTagsRequest
+  property_count: 2
+  slug: amazon-mq-delete-tags-request
+- name: DeleteUserRequest
+  property_count: 2
+  slug: amazon-mq-delete-user-request
+- name: DescribeBrokerEngineTypesRequest
+  property_count: 3
+  slug: amazon-mq-describe-broker-engine-types-request
+- name: DescribeBrokerEngineTypesResponse
+  property_count: 3
+  slug: amazon-mq-describe-broker-engine-types-response
+- name: DescribeBrokerInstanceOptionsRequest
+  property_count: 5
+  slug: amazon-mq-describe-broker-instance-options-request
+- name: DescribeBrokerInstanceOptionsResponse
+  property_count: 3
+  slug: amazon-mq-describe-broker-instance-options-response
+- name: DescribeBrokerResponse
+  property_count: 35
+  slug: amazon-mq-describe-broker-response
+- name: DescribeConfigurationResponse
+  property_count: 10
+  slug: amazon-mq-describe-configuration-response
+- name: DescribeConfigurationRevisionResponse
+  property_count: 4
+  slug: amazon-mq-describe-configuration-revision-response
+- name: DescribeSharedResourcesRequest
+  property_count: 3
+  slug: amazon-mq-describe-shared-resources-request
+- name: DescribeSharedResourcesResponse
+  property_count: 2
+  slug: amazon-mq-describe-shared-resources-response
+- name: DescribeUserResponse
+  property_count: 6
+  slug: amazon-mq-describe-user-response
+- name: ListBrokersRequest
+  property_count: 2
+  slug: amazon-mq-list-brokers-request
+- name: ListBrokersResponse
+  property_count: 2
+  slug: amazon-mq-list-brokers-response
+- name: ListConfigurationRevisionsRequest
+  property_count: 3
+  slug: amazon-mq-list-configuration-revisions-request
+- name: ListConfigurationRevisionsResponse
+  property_count: 4
+  slug: amazon-mq-list-configuration-revisions-response
+- name: ListConfigurationsResponse
+  property_count: 3
+  slug: amazon-mq-list-configurations-response
+- name: ListTagsRequest
+  property_count: 1
+  slug: amazon-mq-list-tags-request
+- name: ListTagsResponse
+  property_count: 1
+  slug: amazon-mq-list-tags-response
+- name: ListUsersRequest
+  property_count: 3
+  slug: amazon-mq-list-users-request
+- name: ListUsersResponse
+  property_count: 4
+  slug: amazon-mq-list-users-response
+- name: PromoteRequest
+  property_count: 2
+  slug: amazon-mq-promote-request
+- name: UpdateBrokerRequest
+  property_count: 13
+  slug: amazon-mq-update-broker-request
+- name: UpdateBrokerResponse
+  property_count: 16
+  slug: amazon-mq-update-broker-response
+- name: UpdateConfigurationRequest
+  property_count: 3
+  slug: amazon-mq-update-configuration-request
+- name: UpdateConfigurationResponse
+  property_count: 6
+  slug: amazon-mq-update-configuration-response
+- name: UpdateUserRequest
+  property_count: 6
+  slug: amazon-mq-update-user-request
 - name: ActionRequired
   property_count: 2
   slug: mq-api-action-required
@@ -923,30 +1177,38 @@ json_structures:
   property_count: 3
   slug: mq-api-weekly-start-time-structure
 jsonld:
+- class_count: 74
+  name: Amazon Mq Context
+  property_count: 106
+  slug: amazon-mq-context
 - class_count: 76
   name: Amazon Mq Mq Api Context
   property_count: 84
   slug: amazon-mq-mq-api-context
 layout: provider
+mcp_servers:
+- description: AWS Labs open-source MCP server bridging MCP clients to Amazon MQ to create, configure and manage ActiveMQ and RabbitMQ brokers; mutative actions are limited to resources it tagged itself (mcp_server_
+  name: Amazon MQ MCP Server
+  slug: amazon-mq-mcp-server
 modified: '2026-09-16'
 name: Amazon MQ
 nav: Providers
 network: true
-overview: 'Amazon MQ publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Broker Engine Types API, Broker Instance Options API, Brokers API, and 4 more. Tagged areas include Amazon Web Services, Message Queue, Messaging, Message Broker, and RabbitMQ.
+overview: 'Amazon MQ is listed with 7 APIs on the [APIs.io](https://apis.io/) network, including Broker Engine Types API, Broker Instance Options API, Brokers API, and 4 more. Tagged areas include Amazon Web Services, Message Queue, Messaging, Message Broker, and RabbitMQ.
 
 
-  The Amazon MQ catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon MQ catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Amazon MQ''s developer surface includes authentication, developer portal, documentation, support, engineering blog, developer console, signup flow, and 17 more developer resources.'
+  Amazon MQ''s developer surface includes CLI, signup flow, getting-started guide, authentication, developer portal, documentation, API reference, and 49 more developer resources.'
 plans:
-- name: Amazon Mq Plans Pricing
+- name: Amazon MQ Plans Pricing
   plan_count: 3
   slug: amazon-mq-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
-- limit_count: 5
-  name: Amazon Mq Rate Limits
+- limit_count: 3
+  name: Amazon MQ Rate Limits
   slug: amazon-mq-rate-limits
 rules:
 - authorship: generated
@@ -961,6 +1223,18 @@ rules:
     warn: 4
   slug: amazon-mq-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: Amazon MQ API Rules
+  rule_count: 59
+  severity_counts:
+    error: 57
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-mq-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -973,39 +1247,59 @@ rules:
     warn: 13
   slug: amazon-mq-spectral-rules
 score:
-  band: developing
-  composite: 49.2
+  band: strong
+  composite: 65.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.91
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 63.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 52.0
+    artifact_dirs: 42
+    catalog_earned: 84.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 50.0
-    contract_governance: 27.3
-    contract_quality: 64.9
-    developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 47.8
+    access_clarity: 55.3
+    contract_governance: 31.8
+    contract_quality: 83.7
+    developer_ergonomics: 53.0
+    discoverability: 88.3
+    operational_transparency: 64.3
+  previous_composite: 65.9
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 28.6
-      total: 7
+      marker_coverage: 77.8
+      total: 9
+    mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1013,21 +1307,27 @@ score:
 screenshot: https://apis.io/screenshots/amazon-mq/amazon-mq-2026-06-20T171747.png
 security:
 - kind: authentication
-  name: Amazon Mq Authentication
+  name: Amazon MQ Authentication
   slug: amazon-mq-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Mq Domain Security
+  name: Amazon MQ Domain Security
   slug: amazon-mq-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Mq Vulnerability Disclosure
+  name: Amazon MQ Vulnerability Disclosure
   slug: amazon-mq-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Mq Trust Center
+  name: Amazon MQ Trust Center
   slug: amazon-mq-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: manage-configuration
+  slug: amazon-mq-manage-configuration
+- name: provision-broker
+  slug: amazon-mq-provision-broker
 slug: amazon-mq
 tags:
 - Amazon Web Services

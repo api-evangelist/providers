@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The REST API for Black Duck Open Hub (formerly Ohloh). Returns XML wrapped in a <response> root element that always carries a <status> (success/failed) and an <error> on failure. Requests append .xml '
@@ -118,6 +122,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/ohloh-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ohloh/terms/ohloh-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ohloh-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ohloh/eligibility/ohloh-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ohloh-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ohloh/ai-preferences/ohloh-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ohloh-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ohloh/data-license/ohloh-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ohloh-data-license.yml
 created: '2026-07-17'
 description: Ohloh is the open source directory and analytics service that was rebranded as Black Duck Open Hub (openhub.net) after Black Duck Software acquired it. It tracks hundreds of thousands of open source projects, their code, contributors, languages, licenses and activity, and exposes this data through a public REST API. The Open Hub / Ohloh API returns XML, authenticates with an api_key HTTP parameter (plus OAuth 2.0 for write access and private account data), is rate limited to 1,000 requests per key per day, and covers resources such as projects, accounts, organizations, analyses, languages, stacks, factoids and contributor facts. This profile was added to the API Evangelist network as a stub and enriched from the provider's public documentation.
 image: https://avatars.githubusercontent.com/blackducksoftware
@@ -129,17 +153,28 @@ network: true
 overview: 'Ohloh is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Open Source, Open Source Directory, Code Analytics, and Software Composition.
 
 
-  Ohloh''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, and 11 more developer resources.'
-random_paper: 10
+  Ohloh''s developer surface includes documentation, API reference, getting-started guide, signup flow, authentication, and 15 more developer resources.'
+random_paper: 18
 rate_limits:
 - limit_count: 1
   name: Ohloh Rate Limits
   slug: ohloh-rate-limits
 score:
   band: emerging
-  composite: 25.6
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    base: 26.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.96
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 14
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
@@ -147,13 +182,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 50.0
     discoverability: 64.3
-    operational_transparency: 23.7
-  previous_composite: 25.6
+    operational_transparency: 23.8
+  previous_composite: 26.0
   provenance:
     conformance: derived
     mcp: derived
@@ -162,9 +197,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

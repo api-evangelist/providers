@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: HSBC group corporate transaction-banking API for initiating outbound payments programmatically, documented on HSBC's Developer Portal and available to wholesale clients including HSBC USA corporate re
@@ -120,6 +124,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/hsbc-usa-llms.txt
+- group: other
+  href: https://artifacts.apis.io/hsbc-usa/privacy/hsbc-usa-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hsbc-usa-privacy-policy.yml
 created: '2026-07-23'
 description: HSBC USA is the United States arm of HSBC Holdings plc, operating principally through HSBC Bank USA, N.A., a nationally chartered bank supervised by the Office of the Comptroller of the Currency (OCC). After exiting mass-market domestic retail banking in 2022 — selling its East Coast branches and national online deposit business to Citizens and its West Coast branches to Cathay Bank — HSBC refocused its US operations on global wholesale, commercial and corporate banking, global banking and markets, and wealth management for internationally connected clients. On the open-finance front, HSBC USA does not publish a US-specific first-party developer program; public API access is provided through HSBC's group-wide corporate and institutional Developer Portal (developer.hsbc.com), whose transaction-banking API products serve US wholesale clients but require registration and login to reach the actual API reference and specifications. There is no publicly downloadable OpenAPI, and consumer-permissioned
   data access for remaining US accounts is mediated through third-party aggregators rather than a documented first-party consumer data-sharing API.
@@ -132,13 +141,24 @@ network: true
 overview: 'HSBC USA is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Financial Services, Banking, United States, Corporate Banking, and Transaction Banking.
 
 
-  HSBC USA''s developer surface includes engineering blog, signup flow, documentation, support, and 13 more developer resources.'
-random_paper: 22
+  HSBC USA''s developer surface includes engineering blog, signup flow, documentation, support, and 14 more developer resources.'
+random_paper: 10
 score:
   band: emerging
   composite: 17.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 20.4
+      score: 12.6
+      weight: 0.15
+    base: 18.21
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.04
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -146,12 +166,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 64.3
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -160,14 +180,15 @@ score:
     regions:
     - north-america
   previous_composite: 17.0
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 12.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -176,11 +197,11 @@ score:
 screenshot: https://apis.io/screenshots/hsbc-usa/hsbc-usa-2026-07-25T221547.png
 security:
 - kind: domain-security
-  name: Hsbc Usa Domain Security
+  name: HSBC USA Domain Security
   slug: hsbc-usa-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Hsbc Usa Vulnerability Disclosure
+  name: HSBC USA Vulnerability Disclosure
   slug: hsbc-usa-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 slug: hsbc-usa

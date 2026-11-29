@@ -24,32 +24,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
-  name: Microsoft Azure Traffic Manager Agentic Access
+  name: Azure Traffic Manager Agentic Access
   operation_count: 15
   slug: microsoft-azure-traffic-manager-agentic-access
   summary_line: 15 operations · 8 acting
-api_count: 1
+api_count: 2
 apis:
 - description: 'REST API for managing endpoints within a Traffic Manager profile. Supports adding, updating, and removing Azure, external, and nested endpoints that receive traffic according to the profile''s routing '
   name: Azure Traffic Manager Endpoints REST API
@@ -65,30 +69,50 @@ apis:
   slug: azure-traffic-manager-geographic-hierarchies-rest-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
+  description: Traffic Manager profile operations
+  name: Azure Traffic Manager Profiles API
+  slug: microsoft-azure-traffic-manager-profiles-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Providers API from Azure Traffic Manager — 1 operation(s) for providers.
+  name: Azure Traffic Manager Providers API
+  slug: microsoft-azure-traffic-manager-providers-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The Subscriptions API from Azure Traffic Manager — 3 operation(s) for subscriptions.
+  name: Azure Traffic Manager Subscriptions API
+  slug: microsoft-azure-traffic-manager-subscriptions-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The TrafficManagerGeographicHierarchies API from Azure Traffic Manager — 1 operation(s) for trafficmanagergeographichierarchies.
+  name: Azure Traffic Manager Traffic Manager Geographic Hierarchies API
+  slug: microsoft-azure-traffic-manager-trafficmanagergeographichierarchies-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
+  description: The UserMetricsModels API from Azure Traffic Manager — 1 operation(s) for usermetricsmodels.
+  name: Azure Traffic Manager User Metrics Models API
+  slug: microsoft-azure-traffic-manager-usermetricsmodels-api
+- baseURL: https://management.azure.com
+  baseurl_source: declared
   description: Endpoint operations within a profile
   name: Azure Traffic Manager Endpoints API
   slug: microsoft-azure-traffic-manager-endpoints-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Default geographic hierarchy
-  name: Azure Traffic Manager GeographicHierarchies API
+  name: Azure Traffic Manager Geographic Hierarchies API
   slug: microsoft-azure-traffic-manager-geographichierarchies-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
   description: Geographic heatmap analytics
-  name: Azure Traffic Manager HeatMap API
+  name: Azure Traffic Manager Heat Map API
   slug: microsoft-azure-traffic-manager-heatmap-api
 - baseURL: https://management.azure.com
   baseurl_source: declared
-  description: Traffic Manager profile operations
-  name: Azure Traffic Manager Profiles API
-  slug: microsoft-azure-traffic-manager-profiles-api
-- baseURL: https://management.azure.com
-  baseurl_source: declared
   description: Real User Measurements (RUM) keys
-  name: Azure Traffic Manager UserMetrics API
+  name: Azure Traffic Manager User Metrics API
   slug: microsoft-azure-traffic-manager-usermetrics-api
-artifact_total: 29
+artifact_total: 43
 collections:
 - collection_type: postman
   name: Azure Traffic Manager REST Endpoints API
@@ -124,6 +148,95 @@ collections:
   name: Azure Traffic Manager REST API
   slug: open-microsoft-azure-traffic-manager
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/errors/microsoft-azure-traffic-manager-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-azure-traffic-manager-problem-types.yml
+- group: auth
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/well-known/microsoft-azure-traffic-manager-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-azure-traffic-manager-www-security.txt
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/rules/microsoft-azure-traffic-manager-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-azure-traffic-manager-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/json-ld/microsoft-azure-traffic-manager-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/microsoft-azure-traffic-manager-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/vocabulary/microsoft-azure-traffic-manager-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-azure-traffic-manager-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/data-model/microsoft-azure-traffic-manager-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-azure-traffic-manager-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/cli/microsoft-azure-traffic-manager-cli.yml
+  title: ''
+  type: CLI
+  url: cli/microsoft-azure-traffic-manager-cli.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/conventions/microsoft-azure-traffic-manager-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/microsoft-azure-traffic-manager-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/lifecycle/microsoft-azure-traffic-manager-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-azure-traffic-manager-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/conformance/microsoft-azure-traffic-manager-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-azure-traffic-manager-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/llms/microsoft-azure-traffic-manager-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-azure-traffic-manager-llms.txt
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/mcp/microsoft-azure-traffic-manager-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/microsoft-azure-traffic-manager-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/mcp/microsoft-azure-traffic-manager-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/microsoft-azure-traffic-manager-mcp.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/well-known/microsoft-azure-traffic-manager-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-azure-traffic-manager-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/hosts/microsoft-azure-traffic-manager-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-azure-traffic-manager-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/vendors/microsoft-azure-traffic-manager-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-azure-traffic-manager-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/microsoft-azure-traffic-manager/packages/microsoft-azure-traffic-manager-packages.yml
+  title: ''
+  type: Packages
+  url: packages/microsoft-azure-traffic-manager-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
 - group: operate
   href: https://artifacts.apis.io/microsoft-azure-traffic-manager/rate-limits/microsoft-azure-traffic-manager-rate-limits.yml
   title: ''
@@ -203,7 +316,7 @@ common:
 - group: company
   title: ''
   type: Blog
-  url: https://azure.microsoft.com/en-us/blog/topics/networking/
+  url: https://azure.microsoft.com/en-us/blog/
 - group: operate
   title: ''
   type: Support
@@ -256,9 +369,9 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Azure
-- group: build
+- group: docs
   title: ''
-  type: GitHub REST API Specs
+  type: OpenAPISource
   url: https://github.com/Azure/azure-rest-api-specs/tree/main/specification/trafficmanager
 - group: operate
   title: ''
@@ -276,98 +389,154 @@ common:
   title: ''
   type: Training
   url: https://learn.microsoft.com/en-us/training/modules/distribute-load-with-traffic-manager/
-- group: agent
+- group: build
   title: ''
-  type: MCPServer
+  type: SourceCode
   url: https://github.com/Azure/Azure-Resource-Manager-MCP
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.microsoft.com/en-us
 created: '2026-03-13'
 description: Azure Traffic Manager is a DNS-based traffic load balancer that enables you to distribute traffic optimally to services across global Azure regions, while providing high availability and responsiveness. It supports configurable routing methods including priority, weighted, performance, geographic, multivalue, and subnet routing.
 finops:
 - has_sources: true
   method: derived
-  name: Microsoft Azure Traffic Manager Finops
+  name: Azure Traffic Manager Finops
   primary_unit: ''
   service_category: ''
   slug: microsoft-azure-traffic-manager-finops
   template: true
 image: https://azure.microsoft.com/svghandler/traffic-manager/
+json_schemas:
+- name: CheckTrafficManagerRelativeDnsNameAvailabilityParameters
+  property_count: 2
+  slug: microsoft-azure-traffic-manager-check-traffic-manager-relative-dns-name-availability-parameters
+- name: DeleteOperationResult
+  property_count: 1
+  slug: microsoft-azure-traffic-manager-delete-operation-result
+- name: Endpoint
+  property_count: 4
+  slug: microsoft-azure-traffic-manager-endpoint
+- name: HeatMapModel
+  property_count: 4
+  slug: microsoft-azure-traffic-manager-heat-map-model
+- name: ProfileListResult
+  property_count: 1
+  slug: microsoft-azure-traffic-manager-profile-list-result
+- name: Profile
+  property_count: 6
+  slug: microsoft-azure-traffic-manager-profile
+- name: TrafficManagerGeographicHierarchy
+  property_count: 4
+  slug: microsoft-azure-traffic-manager-traffic-manager-geographic-hierarchy
+- name: TrafficManagerNameAvailability
+  property_count: 5
+  slug: microsoft-azure-traffic-manager-traffic-manager-name-availability
+- name: UserMetricsModel
+  property_count: 4
+  slug: microsoft-azure-traffic-manager-user-metrics-model
+jsonld:
+- class_count: 5
+  name: Microsoft Azure Traffic Manager Context
+  property_count: 16
+  slug: microsoft-azure-traffic-manager-context
 layout: provider
 mcp_servers:
-- description: ''
-  name: MCP Server
-  slug: mcp-server
+- description: Remote MCP server at mcp.management.azure.com requiring OAuth; 17 tools listed.
+  name: Azure Resource Manager MCP Server
+  slug: azure-resource-manager-mcp-server
 modified: '2026-05-19'
 name: Azure Traffic Manager
 nav: Providers
 network: true
-overview: 'Azure Traffic Manager publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Endpoints API, GeographicHierarchies API, HeatMap API, and 6 more. Tagged areas include DNS Load Balancing, Failover, Global Routing, Networking, and Traffic Distribution.
+overview: 'Azure Traffic Manager publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Profiles API, Providers API, Subscriptions API, and 10 more. Tagged areas include DNS Load Balancing, Failover, Global Routing, Networking, and Traffic Distribution.
 
 
-  The Azure Traffic Manager catalog on APIs.io includes 1 Spectral governance ruleset.
+  The Azure Traffic Manager catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Azure Traffic Manager''s developer surface includes authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, support, and 30 more developer resources.'
+  Azure Traffic Manager''s developer surface includes CLI, authentication, developer portal, documentation, getting-started guide, pricing, engineering blog, and 49 more developer resources.'
 plans:
-- name: Microsoft Azure Traffic Manager Plans Pricing
+- name: Azure Traffic Manager Plans Pricing
   plan_count: 7
   slug: microsoft-azure-traffic-manager-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 5
-  name: Microsoft Azure Traffic Manager Rate Limits
+  name: Azure Traffic Manager Rate Limits
   slug: microsoft-azure-traffic-manager-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 99
+  effective_rule_count: 96
   extends:
   - spectral:oas
   name: Azure Traffic Manager API Rules
-  rule_count: 58
+  rule_count: 55
   severity_counts:
-    error: 56
+    error: 51
     hint: 0
     info: 1
-    warn: 1
+    warn: 3
   slug: microsoft-azure-traffic-manager-rules
 scopes:
-- name: Microsoft Azure Traffic Manager Scopes
+- name: Azure Traffic Manager Scopes
   scope_count: 1
   slug: microsoft-azure-traffic-manager-scopes
   summary_line: 1 scope · implicit
 score:
   band: strong
-  composite: 56.6
+  composite: 65.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.88
+      facet: regulatory
+      mean: 15.1
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 60.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.31
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 56.5
+    artifact_dirs: 36
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 58.5
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.6
+  delta: 0.0
   facets:
-    access_clarity: 76.3
-    contract_governance: 13.6
-    contract_quality: 43.2
-    developer_ergonomics: 63.1
-    discoverability: 71.7
-    operational_transparency: 42.1
-  previous_composite: 57.2
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 65.1
+    developer_ergonomics: 73.3
+    discoverability: 85.0
+    operational_transparency: 50.0
+  previous_composite: 65.3
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 11
+      total: 26
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 34.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -375,11 +544,11 @@ score:
 screenshot: https://apis.io/screenshots/microsoft-azure-traffic-manager/microsoft-azure-traffic-manager-2026-06-20T185440.png
 security:
 - kind: authentication
-  name: Microsoft Azure Traffic Manager Authentication
+  name: Azure Traffic Manager Authentication
   slug: microsoft-azure-traffic-manager-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Microsoft Azure Traffic Manager Domain Security
+  name: Azure Traffic Manager Domain Security
   slug: microsoft-azure-traffic-manager-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: microsoft-azure-traffic-manager

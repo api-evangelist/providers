@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.9
-  scored_at: '2026-11-06'
+  score: 18.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 1
-  name: Tryrook Io Agentic Access
+  name: ROOK Agentic Access
   operation_count: 6
   slug: tryrook-io-agentic-access
   summary_line: 6 operations · 5 acting · 1 human-in-the-loop
@@ -218,6 +222,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://tryrook.io/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/tryrook-io/terms/tryrook-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tryrook-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tryrook-io/privacy/tryrook-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tryrook-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tryrook-io/compliance/tryrook-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tryrook-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tryrook-io/eligibility/tryrook-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tryrook-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tryrook-io/ai-preferences/tryrook-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tryrook-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tryrook-io/data-license/tryrook-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tryrook-io-data-license.yml
 coverage:
   checked: '2026-10-14'
   detail: No OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found on the documented API reference page.
@@ -231,7 +265,7 @@ description: ROOK provides a unified Health Data API that aggregates data from w
 finops:
 - has_sources: true
   method: derived
-  name: Tryrook Io Finops
+  name: ROOK Finops
   primary_unit: seat
   service_category: ''
   slug: tryrook-io-finops
@@ -269,15 +303,15 @@ overview: 'ROOK is listed with 5 APIs on the [APIs.io](https://apis.io/) network
   The ROOK catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ROOK''s developer surface includes getting-started guide, changelog, authentication, documentation, support, engineering blog, pricing, and 24 more developer resources.'
+  ROOK''s developer surface includes getting-started guide, changelog, authentication, documentation, support, engineering blog, pricing, and 30 more developer resources.'
 plans:
-- name: Tryrook Io Plans Pricing
+- name: ROOK Plans Pricing
   plan_count: 4
   slug: tryrook-io-plans-pricing
-- name: Tryrook Io Price Estimates
+- name: ROOK Price Estimates
   plan_count: 0
   slug: tryrook-io-price-estimates
-random_paper: 23
+random_paper: 15
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -293,23 +327,40 @@ rules:
   slug: tryrook-io-rules
 score:
   band: developing
-  composite: 41.7
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 12.1
+      score: 23.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.45
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 75.8
     catalog_earned_first_party: 12.0
     catalog_gap: 39.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.0
+  delta: 0.0
   facets:
-    access_clarity: 67.1
+    access_clarity: 89.4
     contract_governance: 22.0
-    contract_quality: 25.9
-    developer_ergonomics: 35.7
-    discoverability: 69.6
-    operational_transparency: 36.8
-  previous_composite: 48.7
+    contract_quality: 29.3
+    developer_ergonomics: 50.0
+    discoverability: 80.4
+    operational_transparency: 42.9
+  previous_composite: 52.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -324,25 +375,25 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 18.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tryrook-io/tryrook-io-2026-11-03T145157.png
 security:
 - kind: authentication
-  name: Tryrook Io Authentication
+  name: ROOK Authentication
   slug: tryrook-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Tryrook Io Domain Security
+  name: ROOK Domain Security
   slug: tryrook-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: trust-center
-  name: Tryrook Io Trust Center
+  name: ROOK Trust Center
   slug: tryrook-io-trust-center
   summary_line: HIPAA, GDPR
 slug: tryrook-io

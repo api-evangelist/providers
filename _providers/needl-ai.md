@@ -1,0 +1,181 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 0.0
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Needl.ai provides enterprise AI APIs for financial market use cases, as described on the pricing page.
+  name: Needl.ai API
+  slug: needlai-api
+artifact_total: 4
+common:
+- group: agent
+  href: https://artifacts.apis.io/needl-ai/llms/needl-ai-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/needl-ai-llms.txt
+- group: other
+  href: https://artifacts.apis.io/needl-ai/hosts/needl-ai-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/needl-ai-hosts.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://needl.ai/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://needl.ai/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://needl.ai/blogs/pricing-ai-in-the-enterprise-why-outcome-as-a-service-still-trips-up-procurement
+- group: auth
+  href: https://artifacts.apis.io/needl-ai/security/needl-ai-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/needl-ai-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/needl-ai/security/needl-ai-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/needl-ai-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://needl.ai/
+coverage:
+  checked: '2026-11-19'
+  detail: No OpenAPI, AsyncAPI, GraphQL, gRPC or WSDL contracts were found despite public documentation pages.
+  evidence:
+  - status: 200
+    url: https://needl.ai/blogs/pricing-ai-in-the-enterprise-why-outcome-as-a-service-still-trips-up-procurement
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: Needl.ai provides private‑enterprise AI solutions for financial markets, delivering cited, decision‑ready answers from a company’s own data while keeping it inside the organization’s perimeter. It serves private equity, asset managers, banks and wealth managers with use‑cases such as AI‑driven due diligence, credit‑rating report generation, compliance monitoring, real‑time trading intelligence and portfolio monitoring, all secured for enterprise use.
+image: https://framerusercontent.com/assets/AxRnMd1v0Be27XMnOcyeKUy1cz4.jpg
+layout: provider
+modified: '2026-11-19'
+name: Needl.ai
+nav: Providers
+network: true
+overview: 'Needl.ai is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Finance, Enterprise, Private Data, and Analytics.
+
+
+  Needl.ai''s developer surface includes pricing and 7 more developer resources.'
+plans:
+- name: Needl.ai Plans Pricing
+  plan_count: 0
+  slug: needl-ai-plans-pricing
+random_paper: 13
+score:
+  band: emerging
+  composite: 12.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 12.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 12.32
+  coverage:
+    artifact_dirs: 9
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 31.9
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 0.0
+    discoverability: 64.3
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 12.3
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Needl.ai Domain Security
+  slug: needl-ai-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+- kind: trust-center
+  name: Needl.ai Trust Center
+  slug: needl-ai-trust-center
+  summary_line: trust center published
+slug: needl-ai
+tags:
+- Artificial Intelligence
+- Finance
+- Enterprise
+- Private Data
+- Analytics
+- Company
+website: https://needl.ai/
+---

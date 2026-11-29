@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.1
-  scored_at: '2026-11-06'
+  score: 25.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://kusama-rpc.polkadot.io/
@@ -56,11 +60,13 @@ apis:
   slug: kusama-accounts-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: Asset Hub Migration information
   name: Kusama Ahm API
   slug: kusama-ahm-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 1
   description: The blocks API from Kusama — 8 operation(s) for blocks.
   name: Kusama Blocks API
   slug: kusama-blocks-api
@@ -76,16 +82,19 @@ apis:
   slug: kusama-coretime-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 2
   description: node connected to sidecar
   name: Kusama Node API
   slug: kusama-node-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 1
   description: pallets employed in the runtime
   name: Kusama Pallets API
   slug: kusama-pallets-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 4
   description: The paras API from Kusama — 9 operation(s) for paras.
   name: Kusama Paras API
   slug: kusama-paras-api
@@ -131,6 +140,7 @@ apis:
   slug: kusama-rc-transaction-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 3
   description: The runtime API from Kusama — 5 operation(s) for runtime.
   name: Kusama Runtime API
   slug: kusama-runtime-api
@@ -146,6 +156,7 @@ apis:
   slug: kusama-trace-api
 - baseURL: https://kusama-rpc.polkadot.io/
   baseurl_source: declared
+  conformant_ops: 1
   description: The transaction API from Kusama — 6 operation(s) for transaction.
   name: Kusama Transaction API
   slug: kusama-transaction-api
@@ -356,6 +367,16 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/kusama-jsonrpc-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/kusama/terms/kusama-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kusama-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/kusama/data-license/kusama-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kusama-data-license.yml
 created: '2026-07-17'
 description: 'Kusama is the permissionless, unaudited canary network of the Polkadot ecosystem, running the same Polkadot SDK (Substrate/FRAME) runtime as Polkadot but with faster governance, lower barriers to entry, and real economic conditions — it is where runtime upgrades, parachain/coretime mechanics, and governance changes ship first before reaching Polkadot. Its developer surface is a chain interface rather than a hosted SaaS API: a public Substrate JSON-RPC 2.0 endpoint at kusama-rpc.polkadot.io exposing 130 live methods (chain, state, author, system, payment, plus the newer chainHead/archive/transaction v1 families) over HTTP and WebSocket, and a REST projection of the same chain state via Substrate API Sidecar at kusama-public-sidecar.parity-chains.parity.io, documented by a 119-operation OpenAPI 3.0 specification. Access is unauthenticated and public-read; write access happens by submitting SCALE-encoded, key-signed extrinsics. The native token is KSM (12 decimals, SS58 prefix
   2).'
@@ -372,13 +393,13 @@ modified: '2026-07-19'
 name: Kusama
 nav: Providers
 network: true
-overview: 'Kusama publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including JSON-RPC API, Accounts API, Ahm API, and 18 more. Tagged areas include Company, Cryptocurrency, Blockchain, Web3, and Polkadot.
+overview: 'Kusama publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including JSON-RPC API, Accounts API, Ahm API, and 18 more. Tagged areas include Company, Cryptocurrency, Blockchain, Web3, and Polkadot.
 
 
   The Kusama catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Kusama''s developer surface includes documentation, API reference, getting-started guide, support, CLI, authentication, changelog, and 23 more developer resources.'
+  Kusama''s developer surface includes documentation, API reference, getting-started guide, support, CLI, authentication, changelog, and 25 more developer resources.'
 random_paper: 18
 rules:
 - authorship: generated
@@ -395,9 +416,26 @@ rules:
   slug: kusama-rules
 score:
   band: developing
-  composite: 50.2
+  composite: 51.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.18
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -405,13 +443,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 23.4
     contract_governance: 18.2
-    contract_quality: 53.9
+    contract_quality: 56.9
     developer_ergonomics: 78.0
     discoverability: 73.2
-    operational_transparency: 44.7
-  previous_composite: 50.2
+    operational_transparency: 42.9
+  previous_composite: 51.2
   provenance:
     conformance: derived
     contracts:
@@ -427,8 +465,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

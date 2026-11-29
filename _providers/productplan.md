@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 32
   human_in_the_loop: 0
-  name: Productplan Agentic Access
+  name: ProductPlan Agentic Access
   operation_count: 64
   slug: productplan-agentic-access
   summary_line: 64 operations · 32 acting
@@ -70,6 +74,7 @@ apis:
   slug: productplan-roadmaps-api
 - baseURL: https://app.productplan.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Application status
   name: ProductPlan Status API
   slug: productplan-status-api
@@ -192,6 +197,11 @@ common:
   title: ''
   type: FinOps
   url: finops/productplan-finops.yml
+- group: other
+  href: https://artifacts.apis.io/productplan/compliance/productplan-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/productplan-compliance.yml
 created: '2026-06-13'
 description: ProductPlan is a road mapping software platform providing a REST API for creating and managing roadmaps, features, goals, OKRs, launches, and discovery. It integrates with tools like Jira, GitHub, Slack, and Trello, enabling teams to plan, align, and share product strategies with stakeholders.
 examples:
@@ -216,7 +226,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Productplan Finops
+  name: ProductPlan Finops
   primary_unit: ''
   service_category: ''
   slug: productplan-finops
@@ -251,21 +261,21 @@ modified: '2026-06-13'
 name: ProductPlan
 nav: Providers
 network: true
-overview: 'ProductPlan publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bars API, Discovery API, Launches API, and 5 more. Tagged areas include Roadmapping, Product Management, OKRs, Roadmaps, and Features.
+overview: 'ProductPlan publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Bars API, Discovery API, Launches API, and 5 more. Tagged areas include Roadmapping, Product Management, OKRs, Roadmaps, and Features.
 
 
   The ProductPlan catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ProductPlan''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
+  ProductPlan''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
 plans:
-- name: Productplan Plans Pricing
+- name: ProductPlan Plans Pricing
   plan_count: 1
   slug: productplan-plans-pricing
-random_paper: 20
+random_paper: 0
 rate_limits:
 - limit_count: 0
-  name: Productplan Rate Limits
+  name: ProductPlan Rate Limits
   slug: productplan-rate-limits
 rules:
 - authorship: generated
@@ -281,23 +291,40 @@ rules:
   slug: productplan-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.1
+  composite: 38.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.05
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 53.3
     catalog_earned_first_party: 0.0
     catalog_gap: 61.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 23.4
     contract_governance: 9.8
-    contract_quality: 58.3
+    contract_quality: 63.8
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 36.2
+    operational_transparency: 28.6
+  previous_composite: 38.0
   provenance:
     agentic_access: derived
     contracts:
@@ -311,8 +338,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -320,19 +347,19 @@ score:
 screenshot: https://apis.io/screenshots/productplan/productplan-2026-06-20T192137.png
 security:
 - kind: authentication
-  name: Productplan Authentication
+  name: ProductPlan Authentication
   slug: productplan-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Productplan Domain Security
+  name: ProductPlan Domain Security
   slug: productplan-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Productplan Vulnerability Disclosure
+  name: ProductPlan Vulnerability Disclosure
   slug: productplan-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Productplan Trust Center
+  name: ProductPlan Trust Center
   slug: productplan-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, HIPAA, FedRAMP, GDPR, CSA STAR
 slug: productplan

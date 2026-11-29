@@ -21,15 +21,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 4.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: MCP (Machine-Readable API) server providing tools for CE requirements, calculations, compliance deadlines, webinars, and research.
@@ -97,6 +101,31 @@ common:
   title: ''
   type: Standards
   url: https://advisoriq.com/standards/
+- group: commercial
+  href: https://artifacts.apis.io/advisoriq-com/terms/advisoriq-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/advisoriq-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/advisoriq-com/privacy/advisoriq-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/advisoriq-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/advisoriq-com/eligibility/advisoriq-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/advisoriq-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/advisoriq-com/ai-preferences/advisoriq-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/advisoriq-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/advisoriq-com/data-license/advisoriq-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/advisoriq-com-data-license.yml
 created: '2026-10-31'
 description: AdvisorIQ provides free, independent continuing education for U.S. financial advisors, offering live webinars, on-demand replays, and a comprehensive CE tracker. As of Oct 31 2026, it tracks CE requirements for 17 designations across 25 jurisdictions, delivering up-to-date compliance deadlines, designation-specific calculators, and a searchable directory of RIAs. All content is sponsored but remains editorially independent, with no product pitches. The platform also supplies research articles, succession resources, and tools to help advisors manage their practice.
 layout: provider
@@ -107,32 +136,49 @@ network: true
 overview: 'AdvisorIQ is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Education, Financial Services, Continuing Education, CE Tracker, and Webinars.
 
 
-  AdvisorIQ''s developer surface includes documentation and 10 more developer resources.'
-random_paper: 22
+  AdvisorIQ''s developer surface includes documentation and 15 more developer resources.'
+random_paper: 16
 scopes:
-- name: Advisoriq Com Scopes
+- name: AdvisorIQ Scopes
   scope_count: 0
   slug: advisoriq-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: minimal
-  composite: 10.8
+  band: emerging
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.12
+      facet: regulatory
+      mean: 18.4
+      score: 17.6
+      weight: 0.15
+    base: 18.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.34
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 24
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.0
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
-    discoverability: 62.5
+    developer_ergonomics: 9.5
+    discoverability: 80.4
     operational_transparency: 0.0
-  previous_composite: 15.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 18.3
   provenance:
     conformance: unknown
     mcp: derived
@@ -141,21 +187,21 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 17.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Advisoriq Com Authentication
+  name: AdvisorIQ Authentication
   slug: advisoriq-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Advisoriq Com Domain Security
+  name: AdvisorIQ Domain Security
   slug: advisoriq-com-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: advisoriq-com

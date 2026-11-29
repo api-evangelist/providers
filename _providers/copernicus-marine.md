@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Copernicus Marine Toolbox provides the officially supported programmatic interface to the Copernicus Marine Data Store, available as both a Python library and CLI. Core operations include describe
@@ -54,6 +58,34 @@ apis:
   slug: copernicus-marine-csw-catalogue-api
 artifact_total: 8
 common:
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://marine.copernicus.eu/legal-notice
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.marine.copernicus.eu/en/
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.copernicus.eu/en/services/security
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://marine.copernicus.eu/privacy-policy
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://marine.copernicus.eu/news/
+- group: start
+  title: ''
+  type: Login
+  url: https://www.copernicus.eu/user/login
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://marine.copernicus.eu/user-corner/getting-started
 - group: operate
   title: ''
   type: IssueTracker
@@ -145,19 +177,35 @@ overview: 'Copernicus Marine is listed with 3 APIs on the [APIs.io](https://apis
   The Copernicus Marine catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Copernicus Marine''s developer surface includes documentation, engineering blog, pricing, and 12 more developer resources.'
+  Copernicus Marine''s developer surface includes support, getting-started guide, documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
 - name: Copernicus Marine Plans
   plan_count: 1
   slug: copernicus-marine-plans
-random_paper: 12
+random_paper: 22
 rate_limits:
 - limit_count: 0
   name: Copernicus Marine Rate Limits
   slug: copernicus-marine-rate-limits
 score:
-  band: emerging
-  composite: 20.7
+  band: thin
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.8
+      facet: regulatory
+      mean: 13.3
+      score: 18.6
+      weight: 0.15
+    - against: base
+      contribution: -0.18
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 26.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.43
   coverage:
     artifact_dirs: 9
     catalog_earned: 47.0
@@ -167,12 +215,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 0.0
-    contract_quality: 6.7
-    developer_ergonomics: 16.7
-    discoverability: 71.4
-    operational_transparency: 21.1
+    contract_quality: 7.9
+    developer_ergonomics: 28.6
+    discoverability: 73.2
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -181,15 +229,16 @@ score:
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 20.7
+  previous_composite: 27.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

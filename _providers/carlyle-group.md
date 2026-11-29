@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.6
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Carlyle Direct Lending operates a dedicated investor portal for clients of Carlyle's direct lending funds and BDC vehicles. The portal supports modern web browsers and is used for reporting, distribut
@@ -133,7 +137,7 @@ description: 'The Carlyle Group (NASDAQ: CG) is a global investment firm that de
 finops:
 - has_sources: true
   method: generated
-  name: Carlyle Group Finops
+  name: The Carlyle Group Finops
   primary_unit: ''
   service_category: Investor Portal / Institutional Relationship
   slug: carlyle-group-finops
@@ -146,7 +150,7 @@ nav: Providers
 network: true
 overview: The Carlyle Group is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Alternative Assets, Asset Management, Direct Lending, Global Credit, and Investment Firm.
 plans:
-- name: Carlyle Group Plans Pricing
+- name: The Carlyle Group Plans Pricing
   plan_count: 1
   slug: carlyle-group-plans-pricing
 press:
@@ -165,14 +169,25 @@ press:
 - date: ''
   title: Carlyle Agrees to Acquire Adastra
   url: https://www.carlyle.com/media-room/news-release-archive/carlyle-agrees-acquire-adastra
-random_paper: 6
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Carlyle Group Rate Limits
+  name: The Carlyle Group Rate Limits
   slug: carlyle-group-rate-limits
 score:
   band: emerging
-  composite: 14.7
+  composite: 11.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.1
+      facet: regulatory
+      mean: 15.1
+      score: 7.8
+      weight: 0.15
+    base: 12.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.4
   coverage:
     artifact_dirs: 10
     catalog_earned: 36.0
@@ -182,21 +197,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 21.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 9.5
     discoverability: 57.1
-    operational_transparency: 5.3
-  previous_composite: 14.7
+    operational_transparency: 4.8
+  previous_composite: 11.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -205,7 +221,7 @@ score:
 screenshot: https://apis.io/screenshots/carlyle-group/carlyle-group-2026-06-20T174007.png
 security:
 - kind: domain-security
-  name: Carlyle Group Domain Security
+  name: The Carlyle Group Domain Security
   slug: carlyle-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: carlyle-group

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 41
   human_in_the_loop: 0
-  name: Justifi Agentic Access
+  name: JustiFi Agentic Access
   operation_count: 90
   slug: justifi-agentic-access
   summary_line: 90 operations · 41 acting
@@ -414,12 +418,22 @@ common:
   title: ''
   type: Website
   url: https://www.justifi.ai
+- group: other
+  href: https://artifacts.apis.io/justifi/privacy/justifi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/justifi-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/justifi/compliance/justifi-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/justifi-compliance.yml
 created: '2026-07-17'
 description: JustiFi is an embedded-payments and PayFac-as-a-service platform that lets SaaS companies add payment processing to their software. Its REST API (base https://api.justifi.ai/v1) plus StencilJS web components handle sub-merchant onboarding, card and bank-account tokenization, payments, refunds, disputes, payouts, proceeds, checkouts, and card-present terminals, while JustiFi carries the PCI-DSS Level 1, SOC 2, and GDPR compliance burden. Authentication is OAuth 2.0 client-credentials yielding 24-hour Bearer tokens, with idempotent money movement, cursor pagination, and webhook events. Backed by Emergence Capital.
 finops:
 - has_sources: true
   method: derived
-  name: Justifi Finops
+  name: JustiFi Finops
   primary_unit: ''
   service_category: ''
   slug: justifi-finops
@@ -430,18 +444,18 @@ modified: '2026-07-19'
 name: JustiFi
 nav: Providers
 network: true
-overview: 'JustiFi publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ach Return Fees API, Address API, API Credentials API, and 25 more. Tagged areas include Company, Fintech, Payments, Embedded Payments, and Payment Facilitation.
+overview: 'JustiFi publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Ach Return Fees API, Address API, API Credentials API, and 25 more. Tagged areas include Company, Fintech, Payments, Embedded Payments, and Payment Facilitation.
 
 
   The JustiFi catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  JustiFi''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 23 more developer resources.'
+  JustiFi''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, CLI, and 25 more developer resources.'
 plans:
-- name: Justifi Plans Pricing
+- name: JustiFi Plans Pricing
   plan_count: 0
   slug: justifi-plans-pricing
-random_paper: 22
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 96
@@ -457,9 +471,26 @@ rules:
   slug: justifi-rules
 score:
   band: developing
-  composite: 49.1
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.56
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -467,13 +498,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 31.9
     contract_governance: 31.8
-    contract_quality: 51.0
+    contract_quality: 51.1
     developer_ergonomics: 75.6
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 49.1
+    operational_transparency: 31.0
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -493,9 +524,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -503,11 +534,11 @@ score:
 screenshot: https://apis.io/screenshots/justifi/justifi-2026-07-25T223338.png
 security:
 - kind: authentication
-  name: Justifi Authentication
+  name: JustiFi Authentication
   slug: justifi-authentication
   summary_line: oauth2/apiKey · 3 schemes
 - kind: domain-security
-  name: Justifi Domain Security
+  name: JustiFi Domain Security
   slug: justifi-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

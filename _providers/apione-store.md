@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 31.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.apione.store/v1
@@ -168,6 +172,31 @@ common:
   title: ''
   type: SignUp
   url: https://apione.store/sign-in?redirect_url=%2Fdashboard
+- group: commercial
+  href: https://artifacts.apis.io/apione-store/terms/apione-store-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apione-store-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apione-store/privacy/apione-store-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apione-store-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apione-store/eligibility/apione-store-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apione-store-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apione-store/ai-preferences/apione-store-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apione-store-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apione-store/data-license/apione-store-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apione-store-data-license.yml
 created: '2026-10-30'
 description: ApiOne provides a B2B data enrichment API focused on GCC and MENA companies, offering company, people, email finding and verification endpoints. The service returns structured JSON with cited sources, includes free credits, tiered pricing, and supports MCP for AI agents. It enables developers to integrate comprehensive company intelligence, growth signals, and technology stack detection into applications with a single API key.
 image: https://apione.store/favicon.svg
@@ -210,15 +239,15 @@ overview: 'apione-store is listed with 1 API on the [APIs.io](https://apis.io/) 
   The apione-store catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  apione-store''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, and 18 more developer resources.'
+  apione-store''s developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, pricing, signup flow, and 23 more developer resources.'
 plans:
-- name: Apione Store Plans Pricing
+- name: apione-store Plans Pricing
   plan_count: 4
   slug: apione-store-plans-pricing
-random_paper: 14
+random_paper: 16
 rate_limits:
 - limit_count: 4
-  name: Apione Store Rate Limits
+  name: apione-store Rate Limits
   slug: apione-store-rate-limits
 rules:
 - authorship: generated
@@ -234,35 +263,52 @@ rules:
     warn: 0
   slug: apione-store-rules
 scopes:
-- name: Apione Store Scopes
+- name: apione-store Scopes
   scope_count: 0
   slug: apione-store-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 46.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 44.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.75
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 86.0
     catalog_earned_first_party: 24.0
     catalog_gap: 29.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.2
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 19.7
-    contract_quality: 24.8
-    developer_ergonomics: 33.8
-    discoverability: 65.0
-    operational_transparency: 31.6
+    contract_quality: 27.4
+    developer_ergonomics: 49.3
+    discoverability: 75.0
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - mena
     - middle-east
-  previous_composite: 47.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.7
   provenance:
     conformance: derived
     contracts:
@@ -277,10 +323,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -288,11 +334,11 @@ score:
 screenshot: https://apis.io/screenshots/apione-store/apione-store-2026-11-03T120953.png
 security:
 - kind: authentication
-  name: Apione Store Authentication
+  name: apione-store Authentication
   slug: apione-store-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apione Store Domain Security
+  name: apione-store Domain Security
   slug: apione-store-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 1

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 80
   human_in_the_loop: 1
@@ -85,6 +89,7 @@ apis:
   slug: bright-pattern-lists-api
 - baseURL: https://{tenant}.brightpattern.com/configapi/v2
   baseurl_source: declared
+  conformant_ops: 0
   description: The Methods API from Bright Pattern — 32 operation(s) for methods.
   name: Bright Pattern Methods API
   slug: bright-pattern-methods-api
@@ -333,6 +338,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bright-pattern/terms/bright-pattern-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bright-pattern-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bright-pattern/privacy/bright-pattern-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bright-pattern-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bright-pattern/compliance/bright-pattern-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/bright-pattern-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/bright-pattern/data-license/bright-pattern-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bright-pattern-data-license.yml
 created: '2026-08-08'
 description: 'Bright Pattern is a cloud contact center (CCaaS) software company whose omnichannel platform routes voice, IVR, email, chat, SMS/MMS, video and social messenger conversations to agents, with built-in quality management, workforce management, outbound dialing and AI/bot assistance. The platform is multi-tenant: every customer contact center runs on its own tenant hostname, and Bright Pattern exposes nine public REST API families against that tenant — Configuration, SCIM-compliant user provisioning, List Management (v2, v3.0, v3.2), Task Routing, SMS/MMS, Interaction Content (call recordings and metadata), Real-Time Statistics, and the Mobile/Web Messaging APIs (v1 and v2) that back the iOS and Android Mobile SDKs. The public API reference is published as Postman documenter collections linked from the Bright Pattern documentation wiki.'
 finops:
@@ -349,18 +374,18 @@ modified: '2026-08-08'
 name: Bright Pattern
 nav: Providers
 network: true
-overview: 'Bright Pattern publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Calling List API, Campaigns API, and 11 more. Tagged areas include Company, Contact Center, CCaaS, Customer Experience, and Omnichannel.
+overview: 'Bright Pattern publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Authentication API, Calling List API, Campaigns API, and 11 more. Tagged areas include Company, Contact Center, CCaaS, Customer Experience, and Omnichannel.
 
 
   The Bright Pattern catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Bright Pattern''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 30 more developer resources.'
+  Bright Pattern''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 34 more developer resources.'
 plans:
 - name: Bright Pattern Plans Pricing
   plan_count: 4
   slug: bright-pattern-plans-pricing
-random_paper: 11
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -376,9 +401,26 @@ rules:
   slug: bright-pattern-rules
 score:
   band: strong
-  composite: 60.1
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 20.4
+      score: 20.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 58.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.83
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 38
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -386,13 +428,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 80.9
     contract_governance: 31.8
-    contract_quality: 49.6
+    contract_quality: 56.0
     developer_ergonomics: 70.8
     discoverability: 78.6
-    operational_transparency: 18.4
-  previous_composite: 60.1
+    operational_transparency: 19.0
+  previous_composite: 58.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -414,9 +456,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

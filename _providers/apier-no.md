@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 67.6
-  scored_at: '2026-11-06'
+  score: 66.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 48
   human_in_the_loop: 6
-  name: Apier No Agentic Access
+  name: Apier.no Agentic Access
   operation_count: 156
   slug: apier-no-agentic-access
   summary_line: 156 operations · 48 acting · 6 human-in-the-loop
@@ -92,6 +96,7 @@ apis:
   slug: apier-no-company-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
+  conformant_ops: 5
   description: Agent-first discovery manifest. `/v1/capabilities` is the machine-readable menu of every callable capability; `llms.txt` and `workflows.json` are the prose and recipe counterparts.
   name: Apier.no Discovery API
   slug: apier-no-discovery-api
@@ -102,11 +107,13 @@ apis:
   slug: apier-no-fullmakt-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
+  conformant_ops: 1
   description: Non-product endpoints (health checks, discovery).
   name: Apier.no Infrastructure API
   slug: apier-no-infrastructure-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
+  conformant_ops: 1
   description: The Knowledge Catalog — canonical, machine-readable topic records answering what an agent needs to KNOW about Norwegian company authority and government-integration subjects (Altinn System Users, Mask
   name: Apier.no Knowledge API
   slug: apier-no-knowledge-api
@@ -117,11 +124,13 @@ apis:
   slug: apier-no-privacy-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
+  conformant_ops: 7
   description: Free, zero-auth endpoints. Rate-limited per-IP (soft cap 1000/min). Distribution infrastructure, not revenue — these exist so agents can discover the API surface and answer baseline regulatory questio
   name: Apier.no Public API
   slug: apier-no-public-api
 - baseURL: https://www.apier.no
   baseurl_source: declared
+  conformant_ops: 1
   description: Zero-auth, deterministic, CORS-open mirrors of every Category B company endpoint. Returns synthetic Norwegian company fixtures so agents can test failure-flows without provisioning an Apier API key, w
   name: Apier.no Sandbox API
   slug: apier-no-sandbox-api
@@ -130,7 +139,7 @@ apis:
   description: Pro-tier change-detection webhook subscriptions. Consumers register a webhook URL + filter; Apier fires HMAC-SHA256-signed deliveries when matching change-archive events appear. SSRF-resistant (privat
   name: Apier.no Subscriptions API
   slug: apier-no-subscriptions-api
-artifact_total: 34
+artifact_total: 35
 asyncapis:
 - description: ''
   name: Apier No Webhooks
@@ -325,8 +334,36 @@ common:
   title: ''
   type: StatusPage
   url: https://apier.betteruptime.com/
+- group: commercial
+  href: https://artifacts.apis.io/apier-no/terms/apier-no-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apier-no-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apier-no/privacy/apier-no-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apier-no-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apier-no/eligibility/apier-no-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apier-no-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apier-no/ai-preferences/apier-no-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apier-no-ai-preferences.yml
 created: '2026-11-01'
 description: Apier.no provides machine‑verifiable Norwegian company authority data via an API. It offers status, roles, and coded signing authority directly from Brønnøysundregistrene, with source, history, and signed receipts. The service is self‑serve, with no sales call, and supports AI agents through MCP tools and OpenAPI specifications.
+finops:
+- has_sources: true
+  method: derived
+  name: Apier.no Finops
+  primary_unit: ''
+  service_category: ''
+  slug: apier-no-finops
+  template: true
 image: https://www.apier.no/logo.svg
 json_schemas:
 - name: CompanyContext
@@ -361,21 +398,21 @@ modified: '2026-11-01'
 name: Apier.no
 nav: Providers
 network: true
-overview: 'Apier.no publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Actions API, Admin API, and 13 more. Tagged areas include Norwegian, Company Data, MCP, and Verification.
+overview: 'Apier.no publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Actions API, Admin API, and 13 more. Tagged areas include Norwegian, Company Data, MCP, and Verification.
 
 
   The Apier.no catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Apier.no''s developer surface includes authentication, sandbox, changelog, getting-started guide, documentation, API reference, pricing, and 34 more developer resources.'
+  Apier.no''s developer surface includes authentication, sandbox, changelog, getting-started guide, documentation, API reference, pricing, and 38 more developer resources.'
 plans:
-- name: Apier No Plans Pricing
+- name: Apier.no Plans Pricing
   plan_count: 1
   slug: apier-no-plans-pricing
-random_paper: 3
+random_paper: 15
 rate_limits:
 - limit_count: 4
-  name: Apier No Rate Limits
+  name: Apier.no Rate Limits
   slug: apier-no-rate-limits
 rules:
 - authorship: generated
@@ -391,28 +428,51 @@ rules:
     warn: 16
   slug: apier-no-rules
 scopes:
-- name: Apier No Scopes
+- name: Apier.no Scopes
   scope_count: 0
   slug: apier-no-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: strong
-  composite: 59.2
+  band: exemplar
+  composite: 73.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 69.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.62
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 77.8
     catalog_earned_first_party: 20.0
     catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.4
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 78.7
     contract_governance: 35.6
-    contract_quality: 73.9
-    developer_ergonomics: 39.8
-    discoverability: 56.7
-    operational_transparency: 63.2
+    contract_quality: 76.3
+    developer_ergonomics: 61.2
+    discoverability: 76.7
+    operational_transparency: 83.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 73.6
   provenance:
     agentic_access: derived
@@ -429,31 +489,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Apier No Authentication
+  name: Apier.no Authentication
   slug: apier-no-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Apier No Domain Security
+  name: Apier.no Domain Security
   slug: apier-no-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Apier No Vulnerability Disclosure
+  name: Apier.no Vulnerability Disclosure
   slug: apier-no-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Apier No Trust Center
+  name: Apier.no Trust Center
   slug: apier-no-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: GDPR
 slug: apier-no
 tags:
 - Norwegian

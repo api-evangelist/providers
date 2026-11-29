@@ -21,31 +21,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.2
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
-  human_in_the_loop: 14
+  human_in_the_loop: 0
   name: Obol Agentic Access
   operation_count: 71
   slug: obol-agentic-access
-  summary_line: 71 operations · 14 acting · 14 human-in-the-loop
+  summary_line: 71 operations · 14 acting
 api_count: 1
 apis:
 - baseURL: https://api.obol.tech
@@ -110,6 +114,7 @@ apis:
   slug: obol-state-api
 - baseURL: https://api.obol.tech
   baseurl_source: declared
+  conformant_ops: 1
   description: System related endpoints.
   name: Obol System API
   slug: obol-system-api
@@ -344,6 +349,26 @@ common:
   title: ''
   type: Website
   url: https://obol.org/
+- group: commercial
+  href: https://artifacts.apis.io/obol/terms/obol-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/obol-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/obol/privacy/obol-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/obol-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/obol/eligibility/obol-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/obol-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/obol/ai-preferences/obol-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/obol-ai-preferences.yml
 created: '2026-07-17'
 description: Obol builds distributed validator infrastructure for Ethereum, letting a validator be run across multiple independent operators and machines (a Distributed Validator, or DV) instead of a single node, which removes single points of failure in proof-of-stake staking. Its core software is Charon, a Go middleware client that coordinates the operators, plus the DV Launchpad dapp, the Obol Splits smart contracts, and the Obol API (api.obol.tech) with a TypeScript SDK for creating and managing clusters. The Obol API exposes cluster definitions, cluster locks, validator states, exits, deposits, fee recipients, effectiveness, peer scores, Techne credentials, and network staking metrics.
 image: https://obol.org/obolnetwork.png
@@ -352,14 +377,14 @@ modified: '2026-10-06'
 name: Obol
 nav: Providers
 network: true
-overview: 'Obol publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Address API, Cluster Definition API, Cluster Effectiveness API, and 14 more. Tagged areas include Company, Cryptocurrency, Ethereum, Staking, and Distributed Validators.
+overview: 'Obol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Address API, Cluster Definition API, Cluster Effectiveness API, and 14 more. Tagged areas include Company, Cryptocurrency, Ethereum, Staking, and Distributed Validators.
 
 
   The Obol catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Obol''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 27 more developer resources.'
-random_paper: 20
+  Obol''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, CLI, and 31 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 99
@@ -375,9 +400,26 @@ rules:
   slug: obol-rules
 score:
   band: developing
-  composite: 46.6
+  composite: 49.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.64
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -385,13 +427,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 47.2
+    contract_quality: 52.4
     developer_ergonomics: 80.4
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 46.6
+    operational_transparency: 26.2
+  previous_composite: 49.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -408,8 +450,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

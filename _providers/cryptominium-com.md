@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.9
-  scored_at: '2026-11-06'
+  score: 12.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Provides live cryptocurrency price data, analytics tools and guides. Documentation is at the Developers portal.
@@ -166,10 +170,10 @@ overview: 'Cryptominium is listed with 2 APIs on the [APIs.io](https://apis.io/)
 
   The Cryptominium catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.'
 plans:
-- name: Cryptominium Com Plans Pricing
+- name: Cryptominium Plans Pricing
   plan_count: 9
   slug: cryptominium-com-plans-pricing
-random_paper: 12
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 78
@@ -185,21 +189,40 @@ rules:
   slug: cryptominium-com-rules
 score:
   band: thin
-  composite: 30.5
+  composite: 30.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.21
+      facet: regulatory
+      mean: 20.6
+      score: 28.7
+      weight: 0.15
+    base: 28.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.21
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 16
     catalog_earned: 60.2
     catalog_earned_first_party: 12.0
     catalog_gap: 54.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 17.4
+    contract_quality: 19.6
     developer_ergonomics: 9.5
-    discoverability: 58.9
-    operational_transparency: 10.5
+    discoverability: 76.8
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.2
   provenance:
     conformance: derived
     contracts:
@@ -214,19 +237,20 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Cryptominium Com Domain Security
+  name: Cryptominium Domain Security
   slug: cryptominium-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cryptominium Com Vulnerability Disclosure
+  name: Cryptominium Vulnerability Disclosure
   slug: cryptominium-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cryptominium-com

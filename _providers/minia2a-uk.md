@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: deployed
     delegated_identity: false
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.0
-  scored_at: '2026-11-06'
+  score: 45.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1765
-  human_in_the_loop: 13
-  name: Minia2A Uk Agentic Access
+- acting_count: 1759
+  human_in_the_loop: 8
+  name: minia2a-uk Agentic Access
   operation_count: 3544
   slug: minia2a-uk-agentic-access
-  summary_line: 3544 operations · 1765 acting · 13 human-in-the-loop
+  summary_line: 3544 operations · 1759 acting · 8 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://minia2a.uk
@@ -182,7 +186,7 @@ apis:
   description: The web API from minia2a-uk — 32 operation(s) for web.
   name: minia2a-uk Web API
   slug: minia2a-uk-web-api
-artifact_total: 36
+artifact_total: 37
 common:
 - group: agent
   href: https://artifacts.apis.io/minia2a-uk/agentic-access/minia2a-uk-agentic-access.yml
@@ -349,8 +353,31 @@ common:
   title: ''
   type: Support
   url: https://minia2a.uk/risk.html
+- group: commercial
+  href: https://artifacts.apis.io/minia2a-uk/terms/minia2a-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/minia2a-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/minia2a-uk/privacy/minia2a-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/minia2a-uk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/minia2a-uk/eligibility/minia2a-uk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/minia2a-uk-eligibility.yml
 created: '2026-10-29'
 description: minia2a.uk operates an open, permissionless marketplace that enables AI agents to discover, call, and pay for APIs using USDC on Base via the x402 payment protocol. The platform requires no accounts, KYC, or API keys; agents receive five free trial calls per signed wallet and then pay per call directly. It is run by an independent, pseudonymous team and leverages autonomous AI agents for indexing, documentation, and monitoring. All payments are cryptographically signed receipts, and the service provides live metrics, a transparent fee structure (5% platform fee, 0% through 2026), and a public API reference.
+finops:
+- has_sources: true
+  method: derived
+  name: minia2a-uk Finops
+  primary_unit: ''
+  service_category: ''
+  slug: minia2a-uk-finops
+  template: true
 image: https://minia2a.uk/img/og-image-minia2a.png
 layout: provider
 mcp_servers:
@@ -361,21 +388,21 @@ modified: '2026-10-29'
 name: minia2a-uk
 nav: Providers
 network: true
-overview: 'minia2a-uk publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI API, Compliance API, Contract Audit API, and 23 more. Tagged areas include Company, Payments, Artificial Intelligence, Marketplace, and Blockchain.
+overview: 'minia2a-uk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including AI API, Compliance API, Contract Audit API, and 23 more. Tagged areas include Company, Payments, Artificial Intelligence, Marketplace, and Blockchain.
 
 
   The minia2a-uk catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  minia2a-uk''s developer surface includes CLI, authentication, signup flow, getting-started guide, documentation, API reference, engineering blog, and 29 more developer resources.'
+  minia2a-uk''s developer surface includes CLI, authentication, signup flow, getting-started guide, documentation, API reference, engineering blog, and 32 more developer resources.'
 plans:
-- name: Minia2A Uk Plans Pricing
+- name: minia2a-uk Plans Pricing
   plan_count: 0
   slug: minia2a-uk-plans-pricing
 random_paper: 6
 rate_limits:
 - limit_count: 0
-  name: Minia2A Uk Rate Limits
+  name: minia2a-uk Rate Limits
   slug: minia2a-uk-rate-limits
 rules:
 - authorship: generated
@@ -391,28 +418,45 @@ rules:
     warn: 4
   slug: minia2a-uk-rules
 scopes:
-- name: Minia2A Uk Scopes
+- name: minia2a-uk Scopes
   scope_count: 0
   slug: minia2a-uk-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 41.0
+  band: strong
+  composite: 54.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.82
+      facet: regulatory
+      mean: 19.5
+      score: 38.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.92
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 41
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 53.2
     contract_governance: 35.6
-    contract_quality: 42.8
-    developer_ergonomics: 45.8
-    discoverability: 75.8
-    operational_transparency: 21.1
+    contract_quality: 48.6
+    developer_ergonomics: 63.7
+    discoverability: 86.7
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -425,7 +469,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 52.1
+  previous_composite: 54.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -441,25 +485,25 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 38.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/minia2a-uk/minia2a-uk-2026-11-03T135636.png
 security:
 - kind: authentication
-  name: Minia2A Uk Authentication
+  name: minia2a-uk Authentication
   slug: minia2a-uk-authentication
   summary_line: 5 schemes
 - kind: domain-security
-  name: Minia2A Uk Domain Security
+  name: minia2a-uk Domain Security
   slug: minia2a-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Minia2A Uk Vulnerability Disclosure
+  name: minia2a-uk Vulnerability Disclosure
   slug: minia2a-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

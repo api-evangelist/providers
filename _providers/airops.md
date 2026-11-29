@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 58.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 0
-  name: Airops Agentic Access
+  name: AirOps Agentic Access
   operation_count: 42
   slug: airops-agentic-access
   summary_line: 42 operations · 16 acting
@@ -342,12 +346,37 @@ common:
   title: ''
   type: Support
   url: https://university.airops.com/
+- group: commercial
+  href: https://artifacts.apis.io/airops/terms/airops-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/airops-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/airops/privacy/airops-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/airops-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/airops/eligibility/airops-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/airops-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/airops/ai-preferences/airops-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/airops-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/airops/data-license/airops-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/airops-data-license.yml
 created: '2026-07-17'
 description: AirOps is a growth platform for AI search and answer engine optimization (AEO) that helps brands measure and improve their visibility across AI assistants and search engines including ChatGPT, Perplexity, Gemini, Claude, and Google. The platform pairs Insights (citation tracking, share-of-voice, sentiment, and competitor intelligence) with Action (Playbooks, Workflows, Grids, and Campaigns that draft and ship content at scale) and Context (Brand Kits and Knowledge Bases). AirOps exposes a public REST API at api.airops.com for executing Workflows/Apps, managing Knowledge Bases, and pulling AEO analytics, a hosted Model Context Protocol (MCP) server at app.airops.com/mcp with roughly ninety tools, incoming webhook triggers, and first-party JavaScript and Python SDKs. It was surfaced as a portfolio company of Greylock and enriched into the API Evangelist network.
 finops:
 - has_sources: true
   method: derived
-  name: Airops Finops
+  name: AirOps Finops
   primary_unit: ''
   service_category: ''
   slug: airops-finops
@@ -362,24 +391,24 @@ modified: '2026-09-16'
 name: AirOps
 nav: Providers
 network: true
-overview: 'AirOps publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agent API, Analytics API, Answers API, and 15 more. Tagged areas include Company, Application, Artificial Intelligence, Content, and SEO.
+overview: 'AirOps publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Agent API, Analytics API, Answers API, and 15 more. Tagged areas include Company, Application, Artificial Intelligence, Content, and SEO.
 
 
   The AirOps catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  AirOps'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 34 more developer resources.'
+  AirOps'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, engineering blog, and 39 more developer resources.'
 plans:
-- name: Airops Plans Pricing
+- name: AirOps Plans Pricing
   plan_count: 3
   slug: airops-plans-pricing
-- name: Airops Price Estimates
+- name: AirOps Price Estimates
   plan_count: 0
   slug: airops-price-estimates
-random_paper: 6
+random_paper: 4
 rate_limits:
 - limit_count: 0
-  name: Airops Rate Limits
+  name: AirOps Rate Limits
   slug: airops-rate-limits
 rules:
 - authorship: generated
@@ -395,15 +424,32 @@ rules:
     warn: 12
   slug: airops-rules
 scopes:
-- name: Airops Scopes
+- name: AirOps Scopes
   scope_count: 4
   slug: airops-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: strong
-  composite: 64.0
+  composite: 64.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 61.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.48
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -411,13 +457,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 76.3
+    access_clarity: 76.6
     contract_governance: 31.8
-    contract_quality: 55.6
+    contract_quality: 55.7
     developer_ergonomics: 78.6
     discoverability: 75.0
-    operational_transparency: 39.5
-  previous_composite: 64.0
+    operational_transparency: 42.9
+  previous_composite: 64.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -434,8 +480,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -443,15 +489,15 @@ score:
 screenshot: https://apis.io/screenshots/airops/airops-2026-07-25T195431.png
 security:
 - kind: authentication
-  name: Airops Authentication
+  name: AirOps Authentication
   slug: airops-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Airops Domain Security
+  name: AirOps Domain Security
   slug: airops-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Airops Vulnerability Disclosure
+  name: AirOps Vulnerability Disclosure
   slug: airops-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 7

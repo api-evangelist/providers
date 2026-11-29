@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -117,6 +121,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/cygnvs-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cygnvs/terms/cygnvs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cygnvs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cygnvs/privacy/cygnvs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cygnvs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cygnvs/compliance/cygnvs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cygnvs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cygnvs/eligibility/cygnvs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cygnvs-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cygnvs/data-license/cygnvs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cygnvs-data-license.yml
 created: '2026-07-17'
 description: CYGNVS (an acronym for "CYber GuidaNce Virtual Space") is a Silicon Valley SaaS company that operates an out-of-band command center for cyber crisis preparedness and incident response. The platform runs independently of an organization's corporate infrastructure so that response teams — security, legal, executives, insurers, and external stakeholders — can coordinate securely even when internal systems are compromised or down, preserving legal privilege and chain of custody. CYGNVS provides guided playbooks, tabletop exercises, regulated-response execution with regulatory reporting templates across many jurisdictions, and bundles CISO personal-liability insurance underwritten by AIG. Founded in 2020 by Arvind Parthasarathi, the company raised a $55M Series A led by Andreessen Horowitz in January 2023. This API Evangelist profile was enriched from public surfaces; CYGNVS exposes no public developer API — the application is delivered as a secured out-of-band product across regional
   domains.
@@ -129,13 +158,24 @@ network: true
 overview: 'CYGNVS is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cybersecurity, Incident Response, Cyber Crisis Management, and Security.
 
 
-  CYGNVS''s developer surface includes pricing, support, engineering blog, signup flow, and 14 more developer resources.'
-random_paper: 18
+  CYGNVS''s developer surface includes pricing, support, engineering blog, signup flow, and 19 more developer resources.'
+random_paper: 16
 score:
   band: emerging
-  composite: 20.0
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.68
+      facet: regulatory
+      mean: 15.1
+      score: 19.6
+      weight: 0.15
+    base: 20.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.37
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -143,21 +183,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 26.3
-  previous_composite: 20.0
+    operational_transparency: 23.8
+  previous_composite: 21.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -166,15 +207,15 @@ score:
 screenshot: https://apis.io/screenshots/cygnvs/cygnvs-2026-07-25T211043.png
 security:
 - kind: domain-security
-  name: Cygnvs Domain Security
+  name: CYGNVS Domain Security
   slug: cygnvs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cygnvs Vulnerability Disclosure
+  name: CYGNVS Vulnerability Disclosure
   slug: cygnvs-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Cygnvs Trust Center
+  name: CYGNVS Trust Center
   slug: cygnvs-trust-center
   summary_line: SOC 2 Type 2, ISO 27001
 slug: cygnvs

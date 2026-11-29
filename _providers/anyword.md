@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Use Anyword’s API for Better Content
@@ -119,6 +123,36 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://anyword.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/anyword/terms/anyword-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/anyword-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/anyword/privacy/anyword-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/anyword-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/anyword/compliance/anyword-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/anyword-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/anyword/eligibility/anyword-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/anyword-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/anyword/ai-preferences/anyword-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/anyword-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/anyword/data-license/anyword-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/anyword-data-license.yml
 created: '2026-09-25'
 description: Anyword provides an AI-powered content generation platform that helps marketers, advertisers, and enterprises create high‑performing copy for ads, social media, blogs, emails, and landing pages. Leveraging proprietary performance prediction models, Anyword predicts how well each piece of content will resonate, enabling data‑driven optimization at scale. The platform offers APIs for content generation, SEO optimization, and brand‑voice customization, supporting both SaaS and private‑model deployments for secure enterprise use.
 image: https://cdn.prod.website-files.com/65a5365ee6f4219bc2d2f822/65d85069221f999621761943_Group%201261159146.png
@@ -130,31 +164,42 @@ network: true
 overview: 'Anyword is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Content Generation, Marketing, and Software-as-a-Service.
 
 
-  Anyword''s developer surface includes API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 11 more developer resources.'
+  Anyword''s developer surface includes API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 17 more developer resources.'
 plans:
 - name: Anyword Plans Pricing
   plan_count: 8
   slug: anyword-plans-pricing
-random_paper: 4
+random_paper: 18
 score:
-  band: emerging
-  composite: 25.4
+  band: thin
+  composite: 35.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 33.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.99
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.4
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 93.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 13.1
+    developer_ergonomics: 26.2
     discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 34.8
+    operational_transparency: 9.5
+  previous_composite: 35.0
   provenance:
     conformance: first-party
     mcp: unknown
@@ -167,10 +212,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

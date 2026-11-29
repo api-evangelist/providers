@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 33.4
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 91
   human_in_the_loop: 2
@@ -388,6 +392,16 @@ common:
   title: ''
   type: Blog
   url: https://databento.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/databento/terms/databento-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/databento-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/databento/eligibility/databento-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/databento-eligibility.yml
 created: '2026-07-11'
 description: Databento is a market data platform that delivers historical and live financial market data through a single, normalized API. It covers equities, futures, options, and other asset classes across major venues, with full order book depth (MBO/MBP), trades, OHLCV bars, and reference data. Historical data is served over a REST HTTP API (hist.databento.com) with pay-as-you-go billing per byte streamed, while live data is delivered over a low-latency raw TCP binary protocol using Databento Binary Encoding (DBN). Official Python, C++, and Rust client libraries wrap both surfaces, and a Reference API provides security master, corporate actions, and adjustment factor data.
 finops:
@@ -404,13 +418,13 @@ modified: '2026-09-16'
 name: Databento
 nav: Providers
 network: true
-overview: 'Databento publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Metadata API, Symbology API, Batch API, and 21 more. Tagged areas include Market Data, Financial Data, Reference Data, Historical Market Data, and Trading.
+overview: 'Databento publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Metadata API, Symbology API, Batch API, and 21 more. Tagged areas include Market Data, Financial Data, Reference Data, Historical Market Data, and Trading.
 
 
   The Databento catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Databento''s developer surface includes changelog, CLI, pricing, support, signup flow, getting-started guide, API reference, and 33 more developer resources.'
+  Databento''s developer surface includes changelog, CLI, pricing, support, signup flow, getting-started guide, API reference, and 35 more developer resources.'
 plans:
 - name: Databento Plans Pricing
   plan_count: 4
@@ -443,23 +457,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 53.1
+  composite: 51.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.66
+      facet: regulatory
+      mean: 20.6
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.7
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 38
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.6
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 57.4
     contract_governance: 18.2
-    contract_quality: 42.8
+    contract_quality: 46.7
     developer_ergonomics: 64.9
     discoverability: 66.1
-    operational_transparency: 55.3
-  previous_composite: 47.5
+    operational_transparency: 52.4
+  previous_composite: 51.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -475,10 +506,10 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 30.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 25.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

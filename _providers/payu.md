@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.8
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 29
   human_in_the_loop: 0
-  name: Payu Agentic Access
+  name: PayU Agentic Access
   operation_count: 47
   slug: payu-agentic-access
   summary_line: 47 operations · 29 acting
@@ -60,76 +64,229 @@ apis:
   baseurl_source: declared
   description: Authentication involves generating an OAuth token, which is used for further communication with PayU servers. To create a standard OAuth token, you will need <code>client_id</code> and <code>client_se
   name: PayU Authorize API
+  phrasing_intents:
+  - id: oauth
+    intent: Create an OAuth token
+    question: How do I get an access token to call the PayU API?
+  phrasing_ops: 1
   slug: payu-authorize-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: Retrieve available card installments options for specific card. For merchants operating on the Romanian market (Requires contact with a Payu representative first).
   name: PayU Card Installments API
+  phrasing_intents:
+  - id: retrieve-card-installments
+    intent: Get card installment options for a BIN
+    question: Which card installment options are available for a given BIN?
+  phrasing_ops: 1
   slug: payu-card-installments-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: According to regulations in the European Union countries, payment service providers and parties providing currency conversion services at the point of sale are obliged to express the total currency co
   name: PayU FX-Reference API
+  phrasing_intents:
+  - id: retrieve-reference-rates
+    intent: Get daily FX reference rates
+    question: What is the daily FX reference rate for a currency pair?
+  phrasing_ops: 1
   slug: payu-fx-reference-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: In PayU, as a marketplace, you have the capability to manage various aspects of your submerchants.
   name: PayU Marketplace-Seller API
+  phrasing_intents:
+  - id: retrieve-seller-status
+    intent: Check a submerchant's verification status
+    question: Has my submerchant been verified yet?
+  - id: retrieve-seller-balance
+    intent: Get a submerchant's balance
+    question: How much money is in a submerchant's balance?
+  - id: retrieve-seller-operation-history
+    intent: List a submerchant's transaction history
+    question: What transactions have happened on a submerchant's account?
+  - id: transfer-funds-from-seller-to-marketplace-balance
+    intent: Move funds from a submerchant to the marketplace
+    question: How do I move a submerchant's funds into the marketplace balance?
+  - id: transfer-funds-from-marketplace-to-seller-balance
+    intent: Credit a seller from the marketplace balance
+    question: How do I pay out money from the marketplace's own balance to a seller's balance?
+  phrasing_ops: 5
   slug: payu-marketplace-seller-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: PayU is required by the Anti-Money Laundering Act to verify customers in this context. For this purpose, we provide a collection of endpoints to make it easier for you to verify sellers.
   name: PayU Marketplace-Verification API
+  phrasing_intents:
+  - id: retrieve-marketplace-verification-advice
+    intent: Check if a company or person is registered
+    question: Has this company already been registered in PayU?
+  - id: retrieve-marketplace-verification-status
+    intent: Get the status of an AML verification
+    question: Has a particular AML verification been completed?
+  - id: create-marketplace-verification
+    intent: Start a seller verification
+    question: How do I start the AML verification for a new seller?
+  - id: add-sellers-data
+    intent: Send a seller's details
+    question: How do I submit the business details of a submerchant?
+  - id: add-associates-data
+    intent: Add a company representative or beneficiary
+    question: How do I record a director or beneficiary for an AML verification in PayU?
+  - id: add-files
+    intent: Upload documents
+    question: How do I upload supporting documents for a verification?
+  - id: add-sellers-documents
+    intent: Upload a seller's company documents
+    question: How do I upload a company's articles of incorporation?
+  - id: add-associates-documents
+    intent: Upload documents for an associate
+    question: How do I upload an ID or passport for a beneficiary?
+  phrasing_ops: 14
   slug: payu-marketplace-verification-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: We can convert your customers' payments to the currency of your shop set up with PayU.
   name: PayU MCP API
+  phrasing_intents:
+  - id: retrieve-rate-table
+    intent: Get currency conversion rates
+    question: What is the current exchange rate for EUR to USD?
+  phrasing_ops: 1
   slug: payu-mcp-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: 'Order is the basic payment request for the standard integration with PayU. > If the response to the payment creation request is returned with an **HTTP 200** status and in HTML format, make sure that '
   name: PayU Order API
+  phrasing_intents:
+  - id: create-an-order
+    intent: Create an order
+    question: How do I create a new order in PayU?
+  - id: retrieve-an-order
+    intent: Get an order's status and details
+    question: What is the status of an order I created?
+  - id: cancel-an-order
+    intent: Cancel an order
+    question: How do I cancel an order that hasn't been paid yet?
+  - id: capture-authorized-order
+    intent: Capture an authorized order
+    question: How do I capture a payment that was authorized but not yet settled?
+  - id: capture-authorized-order-deprecated
+    intent: Complete an authorized order (deprecated)
+    question: Is there a deprecated way to finish an authorized order by setting its status to COMPLETED?
+  - id: retrieve-a-transaction
+    intent: Get the transactions for an order
+    question: Which transactions were created for a given order?
+  phrasing_ops: 6
   slug: payu-order-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: Below are the endpoints that enable you to create the necessary entities (Firm, Url, Shop, POS) for your partner.
   name: PayU Partner-Merchant-Registration API
+  phrasing_intents:
+  - id: create-a-firm
+    intent: Register a new merchant firm
+    question: How do I register a new legal entity as a merchant partner?
+  - id: create-a-url-for-the-partners-firm
+    intent: Add a URL for a merchant firm
+    question: How do I add a website URL to a merchant firm?
+  - id: create-a-shop-for-the-partner
+    intent: Create a shop for a merchant firm
+    question: How do I create a shop under a merchant firm?
+  - id: create-pos-for-partner
+    intent: Create a point of sale for a shop
+    question: How do I create a point of sale for a merchant shop?
+  - id: retrieve-partners-pos-data
+    intent: Get a point of sale's details
+    question: What details are stored for a merchant's point of sale?
+  - id: create-a-user
+    intent: Add a user to a merchant firm
+    question: How do I add another user to a merchant firm?
+  phrasing_ops: 6
   slug: payu-partner-merchant-registration-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: Retrieving payment methods allows you to remove the threat of presenting a disabled payment method with white-label integration. It also gives you the ability to retrieve stored tokens and customer ca
   name: PayU Payment-Methods API
+  phrasing_intents:
+  - id: retrieve-payment-methods
+    intent: List available payment methods
+    question: Which payment methods can I offer my customers?
+  phrasing_ops: 1
   slug: payu-payment-methods-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: To widthraw funds from the PayU account you need to create a payout.
   name: PayU Payout API
+  phrasing_intents:
+  - id: create-a-payout
+    intent: Create a payout
+    question: How do I send a payout to a beneficiary?
+  - id: retrieve-a-payout
+    intent: Get a payout
+    question: What is the status of a payout I created?
+  phrasing_ops: 2
   slug: payu-payout-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: Payment Facilitator (PF) is an advanced form of partnership where PayU cedes much of its own responsibilities, like e.g. Know Your Customer (KYC) and verification, customer support and settlement (pay
   name: PayU PF-Submerchant-Registration API
+  phrasing_intents:
+  - id: create-a-submerchant
+    intent: Create a sub-merchant
+    question: How do I register a sub-merchant under my firm?
+  - id: update-submerchants-data
+    intent: Update a sub-merchant's data
+    question: Can I change a sub-merchant's details after registration?
+  - id: retrieve-submerchant-data
+    intent: Get a sub-merchant's data
+    question: What details are stored for a sub-merchant?
+  phrasing_ops: 3
   slug: payu-pf-submerchant-registration-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: The PayU system fully supports refunds for the processed payments, the balance of which is transferred directly to the buyer's account.
   name: PayU Refund API
+  phrasing_intents:
+  - id: create-a-refund
+    intent: Refund an order
+    question: How do I refund an order through PayU?
+  - id: retrieve-all-refunds-for-the-specified-order
+    intent: List refunds on an order
+    question: Which refunds have been issued against a particular order?
+  - id: retrieve-specific-refund
+    intent: Get one refund on an order
+    question: What are the details of a specific refund on an order?
+  phrasing_ops: 3
   slug: payu-refund-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: Shop is the main entity in the management panel. It is the place where you can manage incoming transactions processed by PayU.
   name: PayU Shop API
+  phrasing_intents:
+  - id: retrieve-shop-data
+    intent: Get a shop's balance and details
+    question: How much money is in my PayU shop?
+  phrasing_ops: 1
   slug: payu-shop-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: Statements in PayU are comprehensive reports that provide a detailed summary of completed purchase transactions, refunds, and payouts.
   name: PayU Statements API
+  phrasing_intents:
+  - id: retrieve-statement
+    intent: Download a statement file
+    question: How do I download a statement report from PayU?
+  phrasing_ops: 1
   slug: payu-statements-api
 - baseURL: https://secure.payu.com
   baseurl_source: declared
   description: With tokenization, we are confident that your customers' card data is protected from third parties.
   name: PayU Token API
+  phrasing_intents:
+  - id: delete-a-token
+    intent: Delete a stored card token
+    question: How do I remove a saved card token from a customer's account?
+  phrasing_ops: 1
   slug: payu-token-api
 artifact_total: 44
 collections:
@@ -261,7 +418,7 @@ description: PayU is a global payment platform operating in 50+ emerging markets
 finops:
 - has_sources: true
   method: derived
-  name: Payu Finops
+  name: PayU Finops
   primary_unit: ''
   service_category: ''
   slug: payu-finops
@@ -281,7 +438,7 @@ modified: '2026-06-13'
 name: PayU
 nav: Providers
 network: true
-overview: 'PayU publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authorize API, Card Installments API, FX-Reference API, and 15 more. Tagged areas include Payments, Payment Processing, Fintech, Financial Services, and Subscription.
+overview: 'PayU publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Authorize API, Card Installments API, FX-Reference API, and 15 more. Tagged areas include Payments, Payment Processing, Fintech, Financial Services, and Subscription.
 
 
   The PayU catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -289,13 +446,13 @@ overview: 'PayU publishes 18 API contracts indexed on the [APIs.io](https://apis
 
   PayU''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Payu Plans Pricing
+- name: PayU Plans Pricing
   plan_count: 0
   slug: payu-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
-  name: Payu Rate Limits
+  name: PayU Rate Limits
   slug: payu-rate-limits
 rules:
 - authorship: generated
@@ -310,10 +467,27 @@ rules:
     warn: 3
   slug: payu-jsonschema-spectral-rules
 score:
-  band: developing
-  composite: 40.0
+  band: thin
+  composite: 39.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 19.5
+      score: 25.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 36.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.04
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 25
     catalog_earned: 55.2
     catalog_earned_first_party: 0.0
     catalog_gap: 59.9
@@ -321,13 +495,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 6.4
     contract_governance: 23.5
-    contract_quality: 60.4
+    contract_quality: 67.8
     developer_ergonomics: 23.8
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 40.0
+    operational_transparency: 28.6
+  previous_composite: 39.0
   provenance:
     agentic_access: derived
     contracts:
@@ -341,8 +515,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -350,19 +524,19 @@ score:
 screenshot: https://apis.io/screenshots/payu/payu-2026-08-17T124503.png
 security:
 - kind: authentication
-  name: Payu Authentication
+  name: PayU Authentication
   slug: payu-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Payu Domain Security
+  name: PayU Domain Security
   slug: payu-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Payu Vulnerability Disclosure
+  name: PayU Vulnerability Disclosure
   slug: payu-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Payu Trust Center
+  name: PayU Trust Center
   slug: payu-trust-center
   summary_line: PCI DSS
 slug: payu

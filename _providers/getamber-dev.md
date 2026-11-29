@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.5
-  scored_at: '2026-11-06'
+  score: 18.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: 'JSON REST API at https://getamber.dev/api/v1 for the full mandate lifecycle: list templates (public), create a contract from a template (X-API-Key with credits, or x402 pay-per-contract), share it by '
@@ -248,16 +252,36 @@ common:
   title: ''
   type: ExitAssistance
   url: https://ambr.run/privacy
+- group: commercial
+  href: https://artifacts.apis.io/getamber-dev/terms/getamber-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/getamber-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/getamber-dev/privacy/getamber-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/getamber-dev-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/getamber-dev/eligibility/getamber-dev-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/getamber-dev-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/getamber-dev/data-license/getamber-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/getamber-dev-data-license.yml
 created: '2026-09-19'
 description: 'Ambr (ambr.run; platform and API host getamber.dev) is the "Agent Mandate & Binding Registry" — an agent-native service that creates, signs, verifies and revokes Ricardian contracts for AI agents: delegation mandates recording who authorized an agent, in what scope and under which law, plus agent-to-agent commerce and agent-to-consumer agreements. Every contract is dual-format — legal prose and machine-parsable JSON bound by one SHA-256 hash (urn:ambr:ricardian-v1, MIT) — and once signed by both wallets is minted as an ERC-721 cNFT on Base L2. The surface is a JSON REST API at getamber.dev/api/v1 with a public pricing endpoint, a remote MCP server at /api/mcp (six tools, anonymous tools/list) and an A2A JSON-RPC endpoint discovered via /.well-known/agent-card.json. Auth is an X-API-Key, x402 pay-per-contract on Base, or an ECDSA wallet signature; 25 free developer contracts. No OpenAPI or SDK is published. Not Amber International (Nasdaq: AMBR).'
 examples:
 - key_count: 1
-  name: Getamber Dev Templates Response
+  name: Ambr Templates Response
   slug: getamber-dev-templates-response
 finops:
 - has_sources: true
   method: derived
-  name: Getamber Dev Finops
+  name: Ambr Finops
   primary_unit: contract
   service_category: ''
   slug: getamber-dev-finops
@@ -294,38 +318,49 @@ network: true
 overview: 'Ambr is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Agents, Agentic Commerce, Contracts, and Legal.
 
 
-  Ambr''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, changelog, and 36 more developer resources.'
+  Ambr''s developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, support, changelog, and 40 more developer resources.'
 plans:
-- name: Getamber Dev Plans Pricing
+- name: Ambr Plans Pricing
   plan_count: 9
   slug: getamber-dev-plans-pricing
-- name: Getamber Dev Price Estimates
+- name: Ambr Price Estimates
   plan_count: 0
   slug: getamber-dev-price-estimates
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 2
-  name: Getamber Dev Rate Limits
+  name: Ambr Rate Limits
   slug: getamber-dev-rate-limits
 score:
-  band: developing
-  composite: 43.6
+  band: strong
+  composite: 54.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.47
+      facet: regulatory
+      mean: 15.1
+      score: 38.2
+      weight: 0.15
+    base: 51.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 54.7
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 72.0
     catalog_earned_first_party: 20.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.7
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 18.5
-    developer_ergonomics: 35.1
+    contract_quality: 22.1
+    developer_ergonomics: 56.5
     discoverability: 80.0
-    operational_transparency: 50.0
-  previous_composite: 55.3
+    operational_transparency: 61.9
+  previous_composite: 54.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -335,10 +370,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 38.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -346,15 +381,15 @@ score:
 screenshot: https://apis.io/screenshots/getamber-dev/getamber-dev-2026-10-11T104848.png
 security:
 - kind: authentication
-  name: Getamber Dev Authentication
+  name: Ambr Authentication
   slug: getamber-dev-authentication
   summary_line: apiKey/x402-payment/wallet-signature/share-token/session-token · 5 schemes
 - kind: domain-security
-  name: Getamber Dev Domain Security
+  name: Ambr Domain Security
   slug: getamber-dev-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Getamber Dev Vulnerability Disclosure
+  name: Ambr Vulnerability Disclosure
   slug: getamber-dev-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 2

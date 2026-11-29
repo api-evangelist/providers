@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.1
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: A Model Context Protocol server exposed by the WordPress MCP Adapter running on the sequans.com corporate site. Two MCP endpoints are registered and enumerable anonymously through the WordPress REST r
@@ -143,6 +147,11 @@ common:
   title: ''
   type: Contact
   url: https://sequans.com/contact/
+- group: other
+  href: https://artifacts.apis.io/sequans/privacy/sequans-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sequans-privacy-policy.yml
 created: '2026-08-17'
 description: 'Sequans Communications S.A. (NYSE: SQNS) is a fabless semiconductor company founded in 2003 and headquartered in Paris, France, designing and supplying 5G and 4G cellular IoT chips and modules. Its massive-IoT portfolio is built on the Monarch LTE-M/NB-IoT and Calliope Cat 1bis platforms, and its broadband-IoT portfolio on the Cassiopeia Cat 4/Cat 6 and Taurus 5G platforms, alongside the Iris software-defined RF transceiver and licensable silicon and software IP. Sequans sells chips, modules and IP to device makers rather than a developer-facing web API: its technical documentation, firmware, SDKs and AT-command references are distributed through the my.sequans.com support zone and the download.sequans.com customer portal, both of which require an account. The only anonymously reachable machine-readable surfaces on sequans.com are the WordPress REST API behind the corporate site and a WordPress MCP Adapter server advertised through RFC 8414 / RFC 9728 OAuth discovery documents.'
 image: https://sequans.com/wp-content/uploads/2025/07/cropped-sequans-logo.png.png
@@ -158,12 +167,12 @@ network: true
 overview: 'Sequans is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Semiconductors, Cellular IoT, 5G, and LTE-M.
 
 
-  Sequans'' developer surface includes engineering blog, support, signup flow, authentication, and 16 more developer resources.'
+  Sequans'' developer surface includes engineering blog, support, signup flow, authentication, and 17 more developer resources.'
 plans:
 - name: Sequans Plans Pricing
   plan_count: 0
   slug: sequans-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Sequans Rate Limits
@@ -175,9 +184,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: emerging
-  composite: 21.9
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 20.4
+      score: 40.8
+      weight: 0.15
+    base: 18.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.43
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -185,12 +205,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 29.8
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 68.3
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +219,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 21.9
+  previous_composite: 21.4
   provenance:
     conformance: derived
     mcp: site-plugin
@@ -209,8 +229,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 40.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

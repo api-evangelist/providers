@@ -17,38 +17,42 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 51.6
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 87
-  human_in_the_loop: 87
-  name: Asobeast Com Agentic Access
-  operation_count: 169
+- acting_count: 115
+  human_in_the_loop: 9
+  name: AsoBeast Agentic Access
+  operation_count: 207
   slug: asobeast-com-agentic-access
-  summary_line: 169 operations · 87 acting · 87 human-in-the-loop
+  summary_line: 207 operations · 115 acting · 9 human-in-the-loop
 api_count: 1
 apis:
 - description: API for AsoBeast ASO platform, providing endpoints for keyword rank tracking, competitor alerts, and app store data.
@@ -193,7 +197,7 @@ apis:
 - description: The Workspace API from AsoBeast — 3 operation(s) for workspace.
   name: AsoBeast Workspace API
   slug: asobeast-com-workspace-api
-artifact_total: 84
+artifact_total: 85
 asyncapis:
 - description: ''
   name: Asobeast Com Webhooks
@@ -346,6 +350,31 @@ common:
   title: ''
   type: Website
   url: https://asobeast.com/
+- group: commercial
+  href: https://artifacts.apis.io/asobeast-com/terms/asobeast-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/asobeast-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/asobeast-com/privacy/asobeast-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/asobeast-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/asobeast-com/eligibility/asobeast-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/asobeast-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/asobeast-com/ai-preferences/asobeast-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/asobeast-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/asobeast-com/data-license/asobeast-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/asobeast-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: OpenAPI spec is hosted but describes localhost endpoints, not the provider's API.
@@ -356,6 +385,14 @@ coverage:
   state: unreadable
 created: '2026-11-02'
 description: AsoBeast offers a comprehensive App Store Optimization (ASO) platform that helps iOS and Android developers improve their app visibility and rankings. The service provides daily keyword rank monitoring, competitor change alerts, and a prioritized to‑do list based on impact. Users can access a customizable dashboard, flexible pricing plans, and extensive developer documentation, including API references and integration guides. Additionally, AsoBeast supports self‑hosting options for enterprises seeking greater control over their data and workflows.
+finops:
+- has_sources: true
+  method: derived
+  name: AsoBeast Finops
+  primary_unit: seat
+  service_category: ''
+  slug: asobeast-com-finops
+  template: false
 image: https://asobeast.com/_astro/og-default.xZobIEDg_ASyLC.jpg
 json_schemas:
 - name: AcceptInviteDto
@@ -498,21 +535,21 @@ modified: '2026-11-02'
 name: AsoBeast
 nav: Providers
 network: true
-overview: 'AsoBeast publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Actions API, Admin API, and 27 more. Tagged areas include ASO, Mobile, Analytics, SEO, and Software-as-a-Service.
+overview: 'AsoBeast publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Account API, Actions API, Admin API, and 27 more. Tagged areas include ASO, Mobile, Analytics, SEO, and Software-as-a-Service.
 
 
   The AsoBeast catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  AsoBeast''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, API reference, and 25 more developer resources.'
+  AsoBeast''s developer surface includes changelog, authentication, pricing, getting-started guide, documentation, API reference, and 30 more developer resources.'
 plans:
-- name: Asobeast Com Plans Pricing
+- name: AsoBeast Plans Pricing
   plan_count: 4
   slug: asobeast-com-plans-pricing
-random_paper: 14
+random_paper: 18
 rate_limits:
 - limit_count: 6
-  name: Asobeast Com Rate Limits
+  name: AsoBeast Rate Limits
   slug: asobeast-com-rate-limits
 rules:
 - authorship: generated
@@ -528,29 +565,52 @@ rules:
     warn: 8
   slug: asobeast-com-rules
 scopes:
-- name: Asobeast Com Scopes
+- name: AsoBeast Scopes
   scope_count: 2
   slug: asobeast-com-scopes
   summary_line: 2 scopes
 score:
   band: developing
-  composite: 44.1
+  composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.51
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 75.8
+    artifact_dirs: 44
+    catalog_earned: 78.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 39.3
+    catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 1.2
   facets:
-    access_clarity: 47.4
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 45.3
-    developer_ergonomics: 32.6
-    discoverability: 56.7
-    operational_transparency: 47.4
-  previous_composite: 45.2
+    contract_quality: 46.3
+    developer_ergonomics: 46.9
+    discoverability: 66.7
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -566,21 +626,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Asobeast Com Authentication
+  name: AsoBeast Authentication
   slug: asobeast-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Asobeast Com Domain Security
+  name: AsoBeast Domain Security
   slug: asobeast-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

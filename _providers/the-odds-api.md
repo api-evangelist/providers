@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 27.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: The Odds Api Agentic Access
+  name: The Odds API Agentic Access
   operation_count: 10
   slug: the-odds-api-agentic-access
   summary_line: 10 operations
@@ -183,12 +187,12 @@ created: '2025-02-08'
 description: The Odds API provides sports betting odds from over 40 major bookmakers worldwide. Access current and historical odds for head-to-head, spreads, totals, and outrights markets across 100+ sports. Endpoints cover live scores, event listings, participants, and historical odds snapshots dating back to June 2020. Quota is consumed per request based on the number of regions and markets requested. All requests require an API key.
 examples:
 - key_count: 3
-  name: The Odds Api Get Odds Example
+  name: The Odds API Get Odds Example
   slug: the-odds-api-get-odds-example
 finops:
 - has_sources: false
   method: generated
-  name: The Odds Api Finops
+  name: The Odds API Finops
   primary_unit: request
   service_category: API
   slug: the-odds-api-finops
@@ -199,7 +203,7 @@ json_schemas:
   property_count: 7
   slug: the-odds-api-event
 json_structures:
-- name: The Odds Api Event Structure
+- name: The Odds API Event Structure
   property_count: 0
   slug: the-odds-api-event-structure
 jsonld:
@@ -212,7 +216,7 @@ modified: '2026-05-25'
 name: The Odds API
 nav: Providers
 network: true
-overview: 'The Odds API publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Events API, Historical API, Odds API, and 3 more. Tagged areas include Betting, Odds, Sports, Scores, and Historical Data.
+overview: 'The Odds API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Events API, Historical API, Odds API, and 3 more. Tagged areas include Betting, Odds, Sports, Scores, and Historical Data.
 
 
   The The Odds API catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -220,13 +224,13 @@ overview: 'The Odds API publishes 6 API contracts indexed on the [APIs.io](https
 
   The Odds API''s developer surface includes authentication, documentation, signup flow, and 13 more developer resources.'
 plans:
-- name: The Odds Api Plans Pricing
+- name: The Odds API Plans Pricing
   plan_count: 3
   slug: the-odds-api-plans-pricing
-random_paper: 23
+random_paper: 7
 rate_limits:
 - limit_count: 5
-  name: The Odds Api Rate Limits
+  name: The Odds API Rate Limits
   slug: the-odds-api-rate-limits
 rules:
 - authorship: generated
@@ -254,7 +258,18 @@ rules:
   slug: the-odds-api-rules
 score:
   band: thin
-  composite: 38.0
+  composite: 38.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 38.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.24
   coverage:
     artifact_dirs: 19
     catalog_earned: 60.0
@@ -264,13 +279,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 54.4
+    contract_quality: 59.3
     developer_ergonomics: 33.3
-    discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 38.0
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 38.2
   provenance:
     agentic_access: derived
     contracts:
@@ -283,9 +298,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -294,11 +309,11 @@ score:
 screenshot: https://apis.io/screenshots/the-odds-api/the-odds-api-2026-06-20T195231.png
 security:
 - kind: authentication
-  name: The Odds Api Authentication
+  name: The Odds API Authentication
   slug: the-odds-api-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: The Odds Api Domain Security
+  name: The Odds API Domain Security
   slug: the-odds-api-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: the-odds-api

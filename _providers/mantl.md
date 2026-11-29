@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 0
 common:
@@ -74,6 +78,26 @@ common:
   title: ''
   type: StatusPage
   url: https://status.mantl.com/
+- group: commercial
+  href: https://artifacts.apis.io/mantl/terms/mantl-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mantl-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mantl/privacy/mantl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mantl-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mantl/eligibility/mantl-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mantl-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mantl/data-license/mantl-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mantl-data-license.yml
 created: '2026-07-17'
 description: MANTL is an account and deposit origination software company for banks and credit unions. Its omnichannel platform lets financial institutions open consumer and business deposit and loan accounts across online and in-branch channels, integrating with existing core banking systems to modernize onboarding and accelerate deposit growth. More than 100 institutions raise over $1 billion in deposits monthly through the platform. MANTL was surfaced as a Techstars portfolio company and added to the API Evangelist network. It publishes no public API or developer portal — this profile captures its public web, legal, support, and system-status surfaces.
 image: https://www.mantl.com/wp-content/uploads/2024/06/cropped-M-square_bluebg@2x-192x192.png
@@ -85,13 +109,24 @@ network: true
 overview: 'MANTL is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Banking, Credit Union, and Account Opening.
 
 
-  MANTL''s developer surface includes engineering blog, support, signup flow, and 5 more developer resources.'
-random_paper: 12
+  MANTL''s developer surface includes engineering blog, support, signup flow, and 9 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 13.0
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.11
+      facet: regulatory
+      mean: 20.4
+      score: 6.3
+      weight: 0.15
+    base: 16.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.06
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -99,27 +134,28 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: never_enriched
-  previous_composite: 13.0
+  previous_composite: 14.1
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

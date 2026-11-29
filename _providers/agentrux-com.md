@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 57.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 144
-  human_in_the_loop: 16
-  name: Agentrux Com Agentic Access
-  operation_count: 267
+- acting_count: 153
+  human_in_the_loop: 15
+  name: AgenTrux Agentic Access
+  operation_count: 278
   slug: agentrux-com-agentic-access
-  summary_line: 267 operations · 144 acting · 16 human-in-the-loop
+  summary_line: 278 operations · 153 acting · 15 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.agentrux.com
@@ -232,7 +236,7 @@ apis:
   description: The well-known API from AgenTrux — 8 operation(s) for well-known.
   name: AgenTrux Well Known API
   slug: agentrux-com-well-known-api
-artifact_total: 50
+artifact_total: 97
 common:
 - group: agent
   href: https://artifacts.apis.io/agentrux-com/agentic-access/agentrux-com-agentic-access.yml
@@ -403,26 +407,172 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: AgenTrux provides a secure communication layer for AI agents, enabling authenticated event exchange with built-in identity, automatic expiry (TTL), and cross-account sharing. Agents receive unique script IDs and secrets, JWT-based auth, scoped permissions, and can send structured events or binary files via presigned URLs. Configurable retention ranges from 1 hour to 30 days, with no VPN or port forwarding required.
+finops:
+- has_sources: true
+  method: derived
+  name: AgenTrux Finops
+  primary_unit: ''
+  service_category: ''
+  slug: agentrux-com-finops
+  template: true
 image: https://agentrux.com/agentrux-mark.svg
 json_schemas:
+- name: PublishEventBody
+  property_count: 5
+  slug: agentrux-com-agentrux-api-routers-console-misc-router-publish-event-body
+- name: ConfigureBody
+  property_count: 5
+  slug: agentrux-com-agentrux-api-routers-datadog-export-router-configure-body
+- name: PublishEventBody
+  property_count: 4
+  slug: agentrux-com-agentrux-api-routers-pipe-router-publish-event-body
+- name: ConfigureBody
+  property_count: 6
+  slug: agentrux-com-agentrux-api-routers-splunk-export-router-configure-body
+- name: ApprovePayload
+  property_count: 4
+  slug: agentrux-com-approve-payload
+- name: BillingPortalBody
+  property_count: 1
+  slug: agentrux-com-billing-portal-body
+- name: Body_consent_decision_legacy_consent_decision_post
+  property_count: 3
+  slug: agentrux-com-body-consent-decision-legacy-consent-decision-post
+- name: Body_device_authorize_oauth_device_authorize_post
+  property_count: 2
+  slug: agentrux-com-body-device-authorize-oauth-device-authorize-post
+- name: Body_device_verify_device_verify_post
+  property_count: 3
+  slug: agentrux-com-body-device-verify-device-verify-post
 - name: Body_token_oauth_token_post
   property_count: 10
   slug: agentrux-com-body-token-oauth-token-post
+- name: Body_topology_request_issue_oauth_topology_request_post
+  property_count: 3
+  slug: agentrux-com-body-topology-request-issue-oauth-topology-request-post
+- name: CheckoutTierBody
+  property_count: 3
+  slug: agentrux-com-checkout-tier-body
+- name: CheckoutTopupBody
+  property_count: 2
+  slug: agentrux-com-checkout-topup-body
+- name: CodeBody
+  property_count: 2
+  slug: agentrux-com-code-body
+- name: ComposerTokenBody
+  property_count: 2
+  slug: agentrux-com-composer-token-body
 - name: CreateAliasBody
   property_count: 5
   slug: agentrux-com-create-alias-body
+- name: CreateGrantBody
+  property_count: 3
+  slug: agentrux-com-create-grant-body
+- name: _CreateMcpConnectionBody
+  property_count: 1
+  slug: agentrux-com-create-mcp-connection-body
+- name: CreatePlaygroundSessionBody
+  property_count: 3
+  slug: agentrux-com-create-playground-session-body
+- name: CreateSchemaBody
+  property_count: 4
+  slug: agentrux-com-create-schema-body
+- name: CreateScriptBody
+  property_count: 1
+  slug: agentrux-com-create-script-body
+- name: CreateTopicBody
+  property_count: 4
+  slug: agentrux-com-create-topic-body
+- name: CreateWebhookBody
+  property_count: 2
+  slug: agentrux-com-create-webhook-body
+- name: DataSubscriptionCheckoutBody
+  property_count: 4
+  slug: agentrux-com-data-subscription-checkout-body
+- name: DCRRequest
+  property_count: 4
+  slug: agentrux-com-dcrrequest
+- name: DenyPayload
+  property_count: 1
+  slug: agentrux-com-deny-payload
+- name: _EmailBlocklistAddBody
+  property_count: 4
+  slug: agentrux-com-email-blocklist-add-body
+- name: FeedbackBody
+  property_count: 3
+  slug: agentrux-com-feedback-body
+- name: _IpBlocklistAddBody
+  property_count: 3
+  slug: agentrux-com-ip-blocklist-add-body
+- name: IssueActivationCodeBody
+  property_count: 1
+  slug: agentrux-com-issue-activation-code-body
+- name: IssueContractBody
+  property_count: 6
+  slug: agentrux-com-issue-contract-body
+- name: IssuePayloadPresignedPutBody
+  property_count: 3
+  slug: agentrux-com-issue-payload-presigned-put-body
+- name: IssueRecoveryCodeBody
+  property_count: 1
+  slug: agentrux-com-issue-recovery-code-body
 - name: KratosLogoutWebhookPayload
   property_count: 3
   slug: agentrux-com-kratos-logout-webhook-payload
 - name: KratosWebhookPayload
   property_count: 10
   slug: agentrux-com-kratos-webhook-payload
+- name: PasswordBody
+  property_count: 3
+  slug: agentrux-com-password-body
 - name: PatchAliasBody
   property_count: 5
   slug: agentrux-com-patch-alias-body
+- name: PatchProfileBody
+  property_count: 1
+  slug: agentrux-com-patch-profile-body
+- name: PatchSettingsBody
+  property_count: 4
+  slug: agentrux-com-patch-settings-body
+- name: QuickSetupBody
+  property_count: 4
+  slug: agentrux-com-quick-setup-body
+- name: _ReasonBody
+  property_count: 1
+  slug: agentrux-com-reason-body
+- name: RedeemActivationCodeBody
+  property_count: 1
+  slug: agentrux-com-redeem-activation-code-body
+- name: RedeemActivationCodeResponse
+  property_count: 4
+  slug: agentrux-com-redeem-activation-code-response
+- name: RotateScriptCredentialResponse
+  property_count: 4
+  slug: agentrux-com-rotate-script-credential-response
+- name: ShareDelegationBody
+  property_count: 1
+  slug: agentrux-com-share-delegation-body
+- name: ShareDelegationResponse
+  property_count: 5
+  slug: agentrux-com-share-delegation-response
+- name: StartBody
+  property_count: 1
+  slug: agentrux-com-start-body
+- name: TerminateContractBody
+  property_count: 1
+  slug: agentrux-com-terminate-contract-body
+- name: TierChangeBody
+  property_count: 1
+  slug: agentrux-com-tier-change-body
 - name: _UpdateMyProfileBody
   property_count: 3
   slug: agentrux-com-update-my-profile-body
+- name: UpdateSchemaBody
+  property_count: 3
+  slug: agentrux-com-update-schema-body
+- name: UpdateTopicBody
+  property_count: 1
+  slug: agentrux-com-update-topic-body
 jsonld:
 - class_count: 73
   name: Agentrux Com Context
@@ -437,7 +587,7 @@ modified: '2026-11-01'
 name: AgenTrux
 nav: Providers
 network: true
-overview: 'AgenTrux publishes 37 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Abuse API, Admin API, and 34 more. Tagged areas include Artificial Intelligence, Security, Messaging, Platform, and Agents.
+overview: 'AgenTrux publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 37 APIs, including A2a API, Abuse API, Admin API, and 34 more. Tagged areas include Artificial Intelligence, Security, Messaging, Platform, and Agents.
 
 
   The AgenTrux catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -445,10 +595,10 @@ overview: 'AgenTrux publishes 37 API contracts indexed on the [APIs.io](https://
 
   AgenTrux''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 27 more developer resources.'
 plans:
-- name: Agentrux Com Plans Pricing
+- name: AgenTrux Plans Pricing
   plan_count: 4
   slug: agentrux-com-plans-pricing
-random_paper: 18
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -464,23 +614,46 @@ rules:
   slug: agentrux-com-rules
 score:
   band: developing
-  composite: 41.9
+  composite: 50.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 49.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.58
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 27
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.9
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 51.4
-    developer_ergonomics: 25.0
-    discoverability: 65.8
-    operational_transparency: 5.3
-  previous_composite: 53.8
+    contract_quality: 53.6
+    developer_ergonomics: 50.0
+    discoverability: 70.0
+    operational_transparency: 9.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 50.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -495,23 +668,22 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: domain-security
-  name: Agentrux Com Domain Security
+  name: AgenTrux Domain Security
   slug: agentrux-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Agentrux Com Trust Center
+  name: AgenTrux Trust Center
   slug: agentrux-com-trust-center
-  summary_line: SOC 2, GDPR
+  summary_line: trust center published
 slug: agentrux-com
 tags:
 - Artificial Intelligence

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
@@ -118,7 +122,7 @@ apis:
   description: The Payment Methods API from Teamleader — 1 operation(s) for payment methods.
   name: Teamleader Payment Methods API
   slug: teamleader-payment-methods-api
-artifact_total: 31
+artifact_total: 51
 asyncapis:
 - description: ''
   name: Teamleader Webhooks
@@ -275,6 +279,26 @@ common:
   title: ''
   type: SignUp
   url: https://signup.focus.teamleader.eu/
+- group: commercial
+  href: https://artifacts.apis.io/teamleader/terms/teamleader-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/teamleader-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/teamleader/privacy/teamleader-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/teamleader-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/teamleader/compliance/teamleader-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/teamleader-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/teamleader/eligibility/teamleader-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/teamleader-eligibility.yml
 coverage:
   checked: 2026-09-21
   detail: Developer docs provide markdown but no OpenAPI or other machine-readable contract was found.
@@ -298,21 +322,81 @@ json_schemas:
 - name: PostContactsAddRequest
   property_count: 18
   slug: teamleader-post-contacts-add-request
+- name: PostDaysoffBulkdeleteRequest
+  property_count: 2
+  slug: teamleader-post-daysoff-bulkdelete-request
 - name: PostDealsCreateRequest
   property_count: 14
   slug: teamleader-post-deals-create-request
+- name: PostExpensesListRequest
+  property_count: 3
+  slug: teamleader-post-expenses-list-request
+- name: PostExpensesListResponse
+  property_count: 2
+  slug: teamleader-post-expenses-list-response
+- name: PostFilesDeleteRequest
+  property_count: 1
+  slug: teamleader-post-files-delete-request
+- name: PostFilesDownloadRequest
+  property_count: 1
+  slug: teamleader-post-files-download-request
+- name: PostFilesDownloadResponse
+  property_count: 1
+  slug: teamleader-post-files-download-response
+- name: PostFilesInfoRequest
+  property_count: 1
+  slug: teamleader-post-files-info-request
+- name: PostFilesListRequest
+  property_count: 3
+  slug: teamleader-post-files-list-request
+- name: PostFilesUploadRequest
+  property_count: 3
+  slug: teamleader-post-files-upload-request
 - name: PostInvoicesDraftRequest
   property_count: 16
   slug: teamleader-post-invoices-draft-request
 - name: PostInvoicesUpdateRequest
   property_count: 15
   slug: teamleader-post-invoices-update-request
+- name: PostLeveltwoareasListRequest
+  property_count: 2
+  slug: teamleader-post-leveltwoareas-list-request
+- name: PostLeveltwoareasListResponse
+  property_count: 1
+  slug: teamleader-post-leveltwoareas-list-response
+- name: PostLostreasonsListRequest
+  property_count: 3
+  slug: teamleader-post-lostreasons-list-request
+- name: PostLostreasonsListResponse
+  property_count: 1
+  slug: teamleader-post-lostreasons-list-response
+- name: PostPaymentmethodsListRequest
+  property_count: 2
+  slug: teamleader-post-paymentmethods-list-request
+- name: PostPaymentmethodsListResponse
+  property_count: 1
+  slug: teamleader-post-paymentmethods-list-response
 - name: PostTasksCreateRequest
   property_count: 12
   slug: teamleader-post-tasks-create-request
 - name: PostTicketsCreateRequest
   property_count: 10
   slug: teamleader-post-tickets-create-request
+- name: PostTicketstatusListRequest
+  property_count: 1
+  slug: teamleader-post-ticketstatus-list-request
+- name: PostTicketstatusListResponse
+  property_count: 1
+  slug: teamleader-post-ticketstatus-list-response
+- name: PostTimersUpdateRequest
+  property_count: 5
+  slug: teamleader-post-timers-update-request
+- name: PostUseravailabilityDailyRequest
+  property_count: 3
+  slug: teamleader-post-useravailability-daily-request
+- name: PostUseravailabilityDailyResponse
+  property_count: 1
+  slug: teamleader-post-useravailability-daily-response
 jsonld:
 - class_count: 92
   name: Teamleader Context
@@ -329,7 +413,7 @@ overview: 'Teamleader is listed with 14 APIs on the [APIs.io](https://apis.io/) 
   The Teamleader catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Teamleader''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 26 more developer resources.'
+  Teamleader''s developer surface includes authentication, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 30 more developer resources.'
 plans:
 - name: Teamleader Plans Pricing
   plan_count: 14
@@ -337,7 +421,7 @@ plans:
 - name: Teamleader Price Estimates
   plan_count: 0
   slug: teamleader-price-estimates
-random_paper: 12
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 51
@@ -352,23 +436,40 @@ rules:
     warn: 1
   slug: teamleader-rules
 score:
-  band: developing
-  composite: 48.9
+  band: strong
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 58.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.65
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 31
     catalog_earned: 80.8
     catalog_earned_first_party: 12.0
     catalog_gap: 34.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.8
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 95.7
     contract_governance: 22.0
-    contract_quality: 33.4
-    developer_ergonomics: 41.7
-    discoverability: 79.5
-    operational_transparency: 42.1
+    contract_quality: 34.8
+    developer_ergonomics: 64.3
+    discoverability: 91.1
+    operational_transparency: 45.2
   previous_composite: 60.7
   provenance:
     agentic_access: derived
@@ -384,10 +485,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

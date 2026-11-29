@@ -10,22 +10,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: human-only
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: false
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 0.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for Control-M that lets developers programmatically build, schedule, run, and manage application and data workflows as code (Jobs-as-Code), including deploy, run, provision, and config servic
@@ -139,6 +143,26 @@ common:
   title: ''
   type: CLI
   url: cli/bmc-software-cli.yml
+- group: commercial
+  href: https://artifacts.apis.io/bmc-software/terms/bmc-software-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bmc-software-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bmc-software/privacy/bmc-software-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bmc-software-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bmc-software/eligibility/bmc-software-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bmc-software-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bmc-software/data-license/bmc-software-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bmc-software-data-license.yml
 coverage:
   detail: the company publishes developer documentation but serves no machine-readable contract from it
   evidence:
@@ -159,35 +183,47 @@ network: true
 overview: 'BMC Software is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, AI Infrastructure, Automation, Workflow Orchestration, and Mainframe.
 
 
-  BMC Software''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 15 more developer resources.'
-random_paper: 2
+  BMC Software''s developer surface includes changelog, documentation, getting-started guide, support, engineering blog, pricing, signup flow, and 19 more developer resources.'
+random_paper: 4
 score:
   band: thin
-  composite: 28.4
+  composite: 28.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 28.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.73
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.3
+  delta: 0.0
   facets:
-    access_clarity: 48.7
+    access_clarity: 46.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 52.4
-    discoverability: 58.0
-    operational_transparency: 10.5
-  previous_composite: 30.7
+    discoverability: 58.9
+    operational_transparency: 19.0
+  previous_composite: 28.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -196,7 +232,7 @@ score:
 screenshot: https://apis.io/screenshots/bmc-software/bmc-software-2026-07-25T203516.png
 security:
 - kind: domain-security
-  name: Bmc Software Domain Security
+  name: BMC Software Domain Security
   slug: bmc-software-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: bmc-software

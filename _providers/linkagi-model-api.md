@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.0
-  scored_at: '2026-11-06'
+  score: 27.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.linktoagi.com
@@ -62,6 +66,7 @@ apis:
   slug: linkagi-model-api-openai-compatible-api
 - baseURL: https://api.linktoagi.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Unauthenticated service status and live pricing metadata.
   name: LinkAGI Model API Public metadata API
   slug: linkagi-model-api-public-metadata-api
@@ -203,6 +208,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/linkagi-model-api/terms/linkagi-model-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/linkagi-model-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/linkagi-model-api/privacy/linkagi-model-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/linkagi-model-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/linkagi-model-api/eligibility/linkagi-model-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/linkagi-model-api-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/linkagi-model-api/ai-preferences/linkagi-model-api-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/linkagi-model-api-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/linkagi-model-api/data-license/linkagi-model-api-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/linkagi-model-api-data-license.yml
 created: '2026-08-04'
 description: 'LinkAGI is a Chinese third-party AI API relay (中转站) that fronts a pool of upstream model accounts behind a single host, api.linktoagi.com, and re-exposes them on three imitated vendor protocols: OpenAI-compatible Chat Completions and Responses, an Anthropic Messages-shaped route, and a Gemini generateContent-shaped route. It is sold to developers running Codex, Claude Code, Gemini CLI and desktop chat clients who want a CNY, prepaid, pay-as-you-go base-URL swap instead of a foreign card and a vendor account. A token belongs to a group (号池) that decides which models it can address and at what billing ratio; the live model and price table is published unauthenticated at /api/pricing. The service runs the open-source New API gateway and publishes a first-party OpenAPI 3.1, APIs.json, llms.txt and Postman collection, plus an unusually candid evidence boundary that marks its Anthropic and Gemini compatibility as advertised but unverified.'
 image: https://api.linktoagi.com/favicon.svg
@@ -211,14 +241,14 @@ modified: '2026-08-09'
 name: LinkAGI Model API
 nav: Providers
 network: true
-overview: 'LinkAGI Model API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Anthropic-style route API, Discovery API, Gemini-style route API, and 2 more. Tagged areas include Artificial Intelligence, LLM, AI API Gateway, Relay, and OpenAI-Compatible.
+overview: 'LinkAGI Model API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Anthropic-style route API, Discovery API, Gemini-style route API, and 2 more. Tagged areas include Artificial Intelligence, LLM, AI API Gateway, Relay, and OpenAI-Compatible.
 
 
   The LinkAGI Model API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  LinkAGI Model API''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, GitHub presence, pricing, and 20 more developer resources.'
-random_paper: 12
+  LinkAGI Model API''s developer surface includes authentication, documentation, getting-started guide, support, engineering blog, GitHub presence, pricing, and 25 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 111
@@ -233,23 +263,40 @@ rules:
     warn: 2
   slug: linkagi-model-api-rules
 score:
-  band: thin
-  composite: 37.2
+  band: developing
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.76
+      facet: regulatory
+      mean: 15.1
+      score: 10.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.71
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 14.9
     contract_governance: 18.2
-    contract_quality: 58.4
+    contract_quality: 65.8
     developer_ergonomics: 44.6
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -257,7 +304,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 35.7
+  previous_composite: 40.7
   provenance:
     conformance: derived
     contracts:
@@ -272,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 15.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -282,11 +329,11 @@ score:
 screenshot: https://apis.io/screenshots/linkagi-model-api/linkagi-model-api-2026-08-17T081030.png
 security:
 - kind: authentication
-  name: Linkagi Model Api Authentication
+  name: LinkAGI Model API Authentication
   slug: linkagi-model-api-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Linkagi Model Api Domain Security
+  name: LinkAGI Model API Domain Security
   slug: linkagi-model-api-domain-security
   summary_line: TLSv1.3
 skill_count: 3

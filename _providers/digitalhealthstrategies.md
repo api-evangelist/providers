@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -62,6 +66,11 @@ common:
   title: ''
   type: Website
   url: https://www.digitalhealthstrategies.com
+- group: other
+  href: https://artifacts.apis.io/digitalhealthstrategies/privacy/digitalhealthstrategies-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/digitalhealthstrategies-privacy-policy.yml
 coverage:
   checked: '2026-10-23'
   detail: Documentation at https://docs.digitalhealthstrategies.com is a JavaScript‑rendered SPA, providing no machine‑readable spec.
@@ -81,27 +90,38 @@ network: true
 overview: 'Digitalhealthstrategies is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Marketing, Fundraising, and Digital.
 
 
-  Digitalhealthstrategies'' developer surface includes documentation and 4 more developer resources.'
-random_paper: 23
+  Digitalhealthstrategies'' developer surface includes documentation and 5 more developer resources.'
+random_paper: 3
 score:
   band: minimal
-  composite: 6.0
+  composite: 7.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 9.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 7.93
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -2.2
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 4.8
+    developer_ergonomics: 9.5
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 8.2
+  previous_composite: 7.9
   provenance:
     mcp: derived
   regulatory:
@@ -109,9 +129,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 6.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

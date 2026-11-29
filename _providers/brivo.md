@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.7
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Brivo API provides capabilities to build physical security applications for access control, video surveillance, and visitor management.
@@ -133,6 +137,21 @@ common:
   title: ''
   type: Website
   url: https://www.brivo.com/
+- group: commercial
+  href: https://artifacts.apis.io/brivo/terms/brivo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brivo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brivo/privacy/brivo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brivo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brivo/eligibility/brivo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brivo-eligibility.yml
 coverage:
   checked: '2026-10-06'
   detail: Access to OpenAPI spec at apidocs.brivo.com is blocked with HTTP 403, indicating a partner login requirement.
@@ -152,27 +171,38 @@ network: true
 overview: 'Brivo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Access Control, Video Surveillance, and Cloud.
 
 
-  Brivo''s developer surface includes support, engineering blog, documentation, and 17 more developer resources.'
-random_paper: 18
+  Brivo''s developer surface includes support, engineering blog, documentation, and 20 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 16.3
+  composite: 25.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 24.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.86
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 12
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 38.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 13.1
-    discoverability: 65.2
-    operational_transparency: 21.1
-  previous_composite: 24.4
+    developer_ergonomics: 26.2
+    discoverability: 76.8
+    operational_transparency: 28.6
+  previous_composite: 25.9
   provenance:
     mcp: unknown
   regulatory:
@@ -180,10 +210,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

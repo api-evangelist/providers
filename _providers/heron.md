@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 27.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://app.herondata.io/api
@@ -227,6 +231,7 @@ apis:
   slug: heron-tags-api
 - baseURL: https://app.herondata.io/api
   baseurl_source: declared
+  conformant_ops: 1
   description: The Testing API from Heron — 2 operation(s) for testing.
   name: Heron Testing API
   slug: heron-testing-api
@@ -481,6 +486,26 @@ common:
   title: ''
   type: AgentSkill
   url: skills/heron-herondata-skill.md
+- group: commercial
+  href: https://artifacts.apis.io/heron/terms/heron-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/heron-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/heron/privacy/heron-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/heron-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/heron/compliance/heron-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/heron-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/heron/data-license/heron-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/heron-data-license.yml
 created: '2026-07-17'
 description: Heron (Heron Data) is a financial-services document-automation and cashflow-underwriting platform. Its API and AI platform handle document intake, classification, parsing and validation, enrichment, policy/rule evaluation, and CRM sync across 50+ document types (bank statements, tax returns, financial statements, ACORD forms). Lenders, MCA funders, brokers, and insurers upload documents for an "end user" (company), then read back parsed transactions, a Heron Score, scorecards, cashflow P&L, anomaly/fraud checks, and decline analytics. Heron publishes an OpenAPI 3.0 contract at app.herondata.io/swagger covering 226 paths and 272 operations, a conformant A2A agent card and a published Agent Skill on its documentation host, and a live unauthenticated MCP endpoint for documentation retrieval. The REST API authenticates with an x-api-key header, signals rate limits via x-ratelimit-* headers, and pushes async progress through webhooks. Backed by Insight Partners.
 finops:
@@ -501,18 +526,18 @@ modified: '2026-09-16'
 name: Heron
 nav: Providers
 network: true
-overview: 'Heron publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Authentication API, Broker Funder Policies API, and 44 more. Tagged areas include Company, Financial Services, Document Automation, Underwriting, and Lending.
+overview: 'Heron publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Analytics API, Authentication API, Broker Funder Policies API, and 44 more. Tagged areas include Company, Financial Services, Document Automation, Underwriting, and Lending.
 
 
   The Heron catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Heron''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 36 more developer resources.'
+  Heron''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, authentication, changelog, and 40 more developer resources.'
 plans:
 - name: Heron Plans Pricing
   plan_count: 0
   slug: heron-plans-pricing
-random_paper: 12
+random_paper: 20
 rate_limits:
 - limit_count: 1
   name: Heron Rate Limits
@@ -531,10 +556,27 @@ rules:
     warn: 10
   slug: heron-rules
 score:
-  band: strong
-  composite: 63.8
+  band: exemplar
+  composite: 67.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.91
+      facet: regulatory
+      mean: 16.6
+      score: 36.0
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 63.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.43
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -542,13 +584,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 56.9
+    contract_quality: 62.0
     developer_ergonomics: 78.6
     discoverability: 73.2
-    operational_transparency: 73.7
-  previous_composite: 63.8
+    operational_transparency: 73.8
+  previous_composite: 67.4
   provenance:
     conformance: first-party
     contracts:
@@ -570,8 +612,8 @@ score:
     regime: Insurance
     regime_id: insurance
     score: 36.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -614,7 +656,6 @@ tags:
 - Data Enrichment
 - Bank Statements
 - Transaction Enrichment
-- Agent Ready
 - A2A
 website: https://www.herondata.io/
 ---

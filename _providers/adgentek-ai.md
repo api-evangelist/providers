@@ -22,28 +22,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.0
-  scored_at: '2026-11-06'
+  score: 49.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Adgentek Ai Agentic Access
+  name: Adgentek Agentic Access
   operation_count: 6
   slug: adgentek-ai-agentic-access
   summary_line: 6 operations
@@ -178,6 +182,11 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Adgentek
+- group: other
+  href: https://artifacts.apis.io/adgentek-ai/privacy/adgentek-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/adgentek-ai-privacy-policy.yml
 created: '2026-10-31'
 description: 'Adgentek powers the agentic era of advertising: the Adgentek Ad Server monetizes AI surfaces and agents, delivering context‑aware ads within chatbots, AI‑powered apps, and autonomous agents. Publishers integrate via a lightweight JavaScript SDK, retain full control over formats and placements, and benefit from privacy‑safe derived signals. Brands reach high‑intent AI audiences at the moment of decision, while users experience seamless, conversational ad experiences across AI interfaces.'
 image: https://adgentek.ai/assets/logo-on-dark.svg
@@ -203,14 +212,14 @@ modified: '2026-10-31'
 name: Adgentek
 nav: Providers
 network: true
-overview: 'Adgentek publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Advertiser API, Meta API, and Publisher API. Tagged areas include Advertising, Artificial Intelligence, AdTech, AI Agents, and Monetization.
+overview: 'Adgentek publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Advertiser API, Meta API, and Publisher API. Tagged areas include Advertising, Artificial Intelligence, AdTech, AI Agents, and Monetization.
 
 
   The Adgentek catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Adgentek''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, and 19 more developer resources.'
-random_paper: 2
+  Adgentek''s developer surface includes authentication, getting-started guide, documentation, API reference, engineering blog, and 20 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 48
@@ -225,24 +234,41 @@ rules:
     warn: 0
   slug: adgentek-ai-rules
 score:
-  band: thin
-  composite: 30.7
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 15.1
+      score: 13.6
+      weight: 0.15
+    base: 41.43
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.21
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 51.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 64.0
-    catalog_max: 115.0
+    catalog_gap: 49.0
+    catalog_max: 100.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 26.1
     contract_governance: 19.7
-    contract_quality: 49.0
-    developer_ergonomics: 39.3
-    discoverability: 65.0
-    operational_transparency: 2.6
-  previous_composite: 36.4
+    contract_quality: 55.3
+    developer_ergonomics: 59.5
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -257,21 +283,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 13.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 security:
 - kind: authentication
-  name: Adgentek Ai Authentication
+  name: Adgentek Authentication
   slug: adgentek-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Adgentek Ai Domain Security
+  name: Adgentek Domain Security
   slug: adgentek-ai-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: adgentek-ai

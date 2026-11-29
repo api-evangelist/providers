@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 0
+- acting_count: 2
   human_in_the_loop: 0
   name: Lens Agentic Access
-  operation_count: 6
+  operation_count: 15
   slug: lens-agentic-access
-  summary_line: 6 operations
+  summary_line: 15 operations · 2 acting
 api_count: 1
 apis:
 - baseURL: https://api.lens.org
@@ -156,7 +160,7 @@ modified: '2026-05-19'
 name: Lens
 nav: Providers
 network: true
-overview: 'Lens publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Patents API, Scholarly API, Bulk API, and 1 more. Tagged areas include Scholarly, Patents, Research, Science, and Open Data.
+overview: 'Lens publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Patents API, Scholarly API, Bulk API, and 1 more. Tagged areas include Scholarly, Patents, Research, Science, and Open Data.
 
 
   The Lens catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -167,7 +171,7 @@ plans:
 - name: Lens Plans Pricing
   plan_count: 3
   slug: lens-plans-pricing
-random_paper: 2
+random_paper: 18
 rate_limits:
 - limit_count: 5
   name: Lens Rate Limits
@@ -187,7 +191,24 @@ rules:
   slug: lens-rules
 score:
   band: thin
-  composite: 29.5
+  composite: 28.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.7
+      facet: regulatory
+      mean: 18.4
+      score: 13.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.35
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.94
   coverage:
     artifact_dirs: 14
     catalog_earned: 47.5
@@ -195,14 +216,14 @@ score:
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 13.6
-    contract_quality: 41.6
+    contract_quality: 46.4
     developer_ergonomics: 21.4
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   previous_composite: 28.9
   provenance:
     agentic_access: derived
@@ -216,9 +237,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

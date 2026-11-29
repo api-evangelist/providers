@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The TRITIUM platform API is Episode Six's real-time RESTful interface for card issuing, issuer processing and ledger management — card program setup, account and ledger operations, transaction process
@@ -158,6 +162,16 @@ common:
   title: ''
   type: ForgeGlobalListing
   url: https://forgeglobal.com/episode-six_stock/
+- group: other
+  href: https://artifacts.apis.io/episode-six/privacy/episode-six-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/episode-six-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/episode-six/compliance/episode-six-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/episode-six-compliance.yml
 coverage:
   checked: '2026-08-12'
   detail: The TRITIUM API reference at docs.episodesix.com answers every path with an "Access Restricted — provide your access code" screen and 307-redirects docs.json, llms.txt and every deep path to /login, with the only route in being the "Request access to our documentation and APIs" contact-sales form at episodesix.com/access-request.
@@ -187,12 +201,12 @@ network: true
 overview: 'Episode Six is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Payments, Card Issuing, Issuer Processing, and Ledger.
 
 
-  Episode Six''s developer surface includes documentation, signup flow, support, engineering blog, authentication, and 19 more developer resources.'
+  Episode Six''s developer surface includes documentation, signup flow, support, engineering blog, authentication, and 21 more developer resources.'
 plans:
 - name: Episode Six Plans Pricing
   plan_count: 0
   slug: episode-six-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
   name: Episode Six Rate Limits
@@ -204,9 +218,20 @@ scopes:
   summary_line: 1 scope · authorizationCode/clientCredentials
 score:
   band: emerging
-  composite: 22.5
+  composite: 22.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.1
+      facet: regulatory
+      mean: 19.5
+      score: 26.8
+      weight: 0.15
+    base: 21.2
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.3
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -214,13 +239,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 34.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 64.2
+    discoverability: 65.0
     operational_transparency: 0.0
-  previous_composite: 22.5
+  previous_composite: 22.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -233,9 +258,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

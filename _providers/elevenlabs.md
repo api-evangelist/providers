@@ -25,30 +25,34 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.3
-  scored_at: '2026-11-06'
+  score: 62.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 270
   human_in_the_loop: 4
-  name: Elevenlabs Agentic Access
+  name: ElevenLabs Agentic Access
   operation_count: 452
   slug: elevenlabs-agentic-access
   summary_line: 452 operations · 270 acting · 4 human-in-the-loop
@@ -366,6 +370,7 @@ apis:
   slug: elevenlabs-voice-library-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Endpoints for managing voice-specific settings such as stability, similarity boost, and style parameters.
   name: elevenlabs Voice Settings API
   phrasing_intents:
@@ -382,6 +387,7 @@ apis:
   slug: elevenlabs-voice-settings-api
 - baseURL: https://api.elevenlabs.io
   baseurl_source: declared
+  conformant_ops: 3
   description: Endpoints for managing voices including listing, creating, editing, and deleting voices in the library.
   name: elevenlabs Voices API
   phrasing_intents:
@@ -1439,6 +1445,36 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/elevenlabs-webhooks-asyncapi.yml
+- group: commercial
+  href: https://artifacts.apis.io/elevenlabs/terms/elevenlabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/elevenlabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/privacy/elevenlabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/elevenlabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/compliance/elevenlabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/elevenlabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/elevenlabs/eligibility/elevenlabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/elevenlabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/elevenlabs/ai-preferences/elevenlabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/elevenlabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/elevenlabs/data-license/elevenlabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/elevenlabs-data-license.yml
 created: '2026-05-04'
 description: 'ElevenLabs is an AI research and product company building voice and audio models, founded in 2022 and launched publicly in January 2023 with the first human-like AI voice model. It sells across three platforms: ElevenCreative (text to speech, speech to text, voice cloning and design, music, sound effects, dubbing, Studio, image and video across 70+ languages), ElevenAgents (an enterprise platform for voice and chat agents with telephony, testing, evaluation and analytics), and ElevenAPI (direct developer access to the audio foundation models over HTTP and WebSocket). It publishes a single first-party OpenAPI 3.1.0 covering 390 operations, official SDKs for Python, JavaScript, React, React Native, Swift, Kotlin and Flutter, a Rust CLI, a hosted remote MCP server with four data-residency endpoints, and ten Agent Skills of its own.'
 features:
@@ -1461,7 +1497,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Elevenlabs Finops
+  name: ElevenLabs Finops
   primary_unit: subscription
   service_category: ''
   slug: elevenlabs-finops
@@ -1664,7 +1700,7 @@ json_schemas:
   property_count: 2
   slug: elevenlabs-webhook-event
 json_structures:
-- name: Elevenlabs Structure
+- name: ElevenLabs Structure
   property_count: 0
   slug: elevenlabs-structure
 jsonld:
@@ -1681,24 +1717,24 @@ modified: '2026-10-06'
 name: ElevenLabs
 nav: Providers
 network: true
-overview: 'ElevenLabs publishes 50 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Audio Isolation API, Audio Native API, and 47 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Speech-to-Text, Voice, and Audio.
+overview: 'ElevenLabs publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 50 APIs, including Agents API, Audio Isolation API, Audio Native API, and 47 more. Tagged areas include Artificial Intelligence, Text-to-Speech, Speech-to-Text, Voice, and Audio.
 
 
   The ElevenLabs catalog on APIs.io includes 3 event-driven AsyncAPI specifications, 1 JSON-LD context, and 2 Spectral governance rulesets.
 
 
-  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 49 more developer resources.'
+  ElevenLabs'' developer surface includes authentication, engineering blog, documentation, API reference, getting-started guide, support, pricing, and 55 more developer resources.'
 plans:
-- name: Elevenlabs Plans Pricing
+- name: ElevenLabs Plans Pricing
   plan_count: 7
   slug: elevenlabs-plans-pricing
-- name: Elevenlabs Price Estimates
+- name: ElevenLabs Price Estimates
   plan_count: 0
   slug: elevenlabs-price-estimates
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 35
-  name: Elevenlabs Rate Limits
+  name: ElevenLabs Rate Limits
   slug: elevenlabs-rate-limits
 rules:
 - authorship: generated
@@ -1725,29 +1761,46 @@ rules:
     warn: 5
   slug: elevenlabs-jsonschema-spectral-rules
 scopes:
-- name: Elevenlabs Scopes
+- name: ElevenLabs Scopes
   scope_count: 7
   slug: elevenlabs-scopes
   summary_line: 7 scopes · authorization_code
 score:
   band: exemplar
-  composite: 83.0
+  composite: 84.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.58
+      facet: regulatory
+      mean: 17.9
+      score: 41.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 77.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 84.03
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 84.0
     catalog_earned_first_party: 24.0
     catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 45.5
-    contract_quality: 62.7
+    contract_quality: 66.0
     developer_ergonomics: 78.6
-    discoverability: 80.0
-    operational_transparency: 92.1
-  previous_composite: 82.0
+    discoverability: 90.0
+    operational_transparency: 85.7
+  previous_composite: 84.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -1764,8 +1817,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 41.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1773,19 +1826,19 @@ score:
 screenshot: https://apis.io/screenshots/elevenlabs/elevenlabs-2026-10-11T104115.png
 security:
 - kind: authentication
-  name: Elevenlabs Authentication
+  name: ElevenLabs Authentication
   slug: elevenlabs-authentication
   summary_line: apiKey/oauth2/bearer · 3 schemes
 - kind: domain-security
-  name: Elevenlabs Domain Security
+  name: ElevenLabs Domain Security
   slug: elevenlabs-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Elevenlabs Vulnerability Disclosure
+  name: ElevenLabs Vulnerability Disclosure
   slug: elevenlabs-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 - kind: trust-center
-  name: Elevenlabs Trust Center
+  name: ElevenLabs Trust Center
   slug: elevenlabs-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA
 skill_count: 10

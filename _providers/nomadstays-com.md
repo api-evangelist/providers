@@ -1,0 +1,294 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-ready
+  dimensions:
+    agent_card: false
+    agent_skills: derived
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: partial
+    operation_distinctiveness: distinct
+    pagination_ratio: false
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 36.2
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 2
+  human_in_the_loop: 0
+  name: Nomad Stays Agentic Access
+  operation_count: 12
+  slug: nomadstays-com-agentic-access
+  summary_line: 12 operations · 2 acting
+api_count: 1
+apis:
+- baseURL: https://dev-mcp.nomadstays.com
+  baseurl_source: declared
+  description: The Amenities API from Nomad Stays — 1 operation(s) for amenities.
+  name: Nomad Stays Amenities API
+  slug: nomadstays-com-amenities-api
+- baseURL: https://dev-mcp.nomadstays.com
+  baseurl_source: declared
+  description: The Availability API from Nomad Stays — 2 operation(s) for availability.
+  name: Nomad Stays Availability API
+  slug: nomadstays-com-availability-api
+- baseURL: https://dev-mcp.nomadstays.com
+  baseurl_source: declared
+  description: The Health API from Nomad Stays — 1 operation(s) for health.
+  name: Nomad Stays Health API
+  slug: nomadstays-com-health-api
+- baseURL: https://dev-mcp.nomadstays.com
+  baseurl_source: declared
+  description: The Lifestyles API from Nomad Stays — 1 operation(s) for lifestyles.
+  name: Nomad Stays Lifestyles API
+  slug: nomadstays-com-lifestyles-api
+- baseURL: https://dev-mcp.nomadstays.com
+  baseurl_source: declared
+  description: The Mcp API from Nomad Stays — 1 operation(s) for mcp.
+  name: Nomad Stays MCP API
+  slug: nomadstays-com-mcp-api
+- baseURL: https://dev-mcp.nomadstays.com
+  baseurl_source: declared
+  description: The Stays API from Nomad Stays — 6 operation(s) for stays.
+  name: Nomad Stays Stays API
+  slug: nomadstays-com-stays-api
+artifact_total: 11
+common:
+- group: agent
+  href: https://artifacts.apis.io/nomadstays-com/agentic-access/nomadstays-com-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/nomadstays-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/nomadstays-com/plans/nomadstays-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/nomadstays-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/nomadstays-com/rules/nomadstays-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/nomadstays-com-rules.yml
+- group: agent
+  href: https://artifacts.apis.io/nomadstays-com/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/nomadstays-com/conformance/nomadstays-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/nomadstays-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/nomadstays-com/llms/nomadstays-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nomadstays-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/nomadstays-com/well-known/nomadstays-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nomadstays-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nomadstays-com/hosts/nomadstays-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nomadstays-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nomadstays-com/vendors/nomadstays-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nomadstays-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://www.nomadstays.com/terms-and-conditions
+- group: operate
+  title: ''
+  type: Support
+  url: https://help.nomadstays.com
+- group: start
+  title: ''
+  type: SignUp
+  url: https://www.nomadstays.com/Account/SignUpPage
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://www.nomadstays.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://www.nomadstays.com/pricing
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://www.nomadstays.com/media
+- group: company
+  title: ''
+  type: Blog
+  url: https://blog.nomadstays.com
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://help.nomadstays.com/kb/esim/getting-started-with-mobile-data/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://help.nomadstays.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/nomadstays
+- group: auth
+  href: https://artifacts.apis.io/nomadstays-com/security/nomadstays-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nomadstays-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nomadstays.com/
+created: '2026-11-19'
+description: Nomad Stays provides affordable digital nomad accommodation worldwide, offering fast Wi‑Fi, workspaces, and kitchens. Built by nomads for nomads, the platform lets remote workers live anywhere while staying connected and productive. It curates listings with reliable internet, community spaces, and flexible booking, supporting the growing remote‑work lifestyle.
+image: https://images.nomadstays.com/nomadstays/img/homepage/homepageog.jpg
+layout: provider
+modified: '2026-11-19'
+name: Nomad Stays
+nav: Providers
+network: true
+overview: 'Nomad Stays publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Amenities API, Availability API, Health API, and 3 more. Tagged areas include Digital Nomad Accommodation, Co-Living, Workcation, Travel Booking Platform, and Wi‑Fi Verified.
+
+
+  The Nomad Stays catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  Nomad Stays'' developer surface includes support, signup flow, pricing, engineering blog, getting-started guide, documentation, and 15 more developer resources.'
+plans:
+- name: Nomad Stays Plans Pricing
+  plan_count: 8
+  slug: nomadstays-com-plans-pricing
+random_paper: 25
+rules:
+- authorship: generated
+  effective_rule_count: 77
+  extends:
+  - spectral:oas
+  name: Nomad Stays API Rules
+  rule_count: 36
+  severity_counts:
+    error: 34
+    hint: 0
+    info: 1
+    warn: 1
+  slug: nomadstays-com-rules
+score:
+  band: developing
+  composite: 40.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.65
+  coverage:
+    artifact_dirs: 15
+    catalog_earned: 53.5
+    catalog_earned_first_party: 12.0
+    catalog_gap: 61.5
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 18.2
+    contract_quality: 48.4
+    developer_ergonomics: 30.4
+    discoverability: 75.0
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.6
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 6
+    mcp: derived
+    skills: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: true
+    score: 0.0
+security:
+- kind: domain-security
+  name: Nomad Stays Domain Security
+  slug: nomadstays-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
+skill_count: 1
+skills:
+- name: nomadstays-com-get-stay-and-check-availability
+  slug: nomadstays-com-get-stay-and-check-availability
+slug: nomadstays-com
+tags:
+- Digital Nomad Accommodation
+- Co-Living
+- Workcation
+- Travel Booking Platform
+- Wi‑Fi Verified
+website: https://nomadstays.com/
+---

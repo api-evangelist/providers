@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 47.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 85
+- acting_count: 86
   human_in_the_loop: 2
   name: Trajectory Agentic Access
-  operation_count: 236
+  operation_count: 237
   slug: trajectory-agentic-access
-  summary_line: 236 operations · 85 acting · 2 human-in-the-loop
+  summary_line: 237 operations · 86 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.trajectory.ai
@@ -188,7 +192,7 @@ apis:
   description: The wandb API from Trajectory — 1 operation(s) for wandb.
   name: Trajectory Wandb API
   slug: trajectory-wandb-api
-artifact_total: 43
+artifact_total: 103
 common:
 - group: agent
   href: https://artifacts.apis.io/trajectory/agentic-access/trajectory-agentic-access.yml
@@ -276,6 +280,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.trajectory.ai/legal/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/trajectory/terms/trajectory-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trajectory-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trajectory/privacy/trajectory-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trajectory-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trajectory/eligibility/trajectory-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trajectory-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/trajectory/ai-preferences/trajectory-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/trajectory-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/trajectory/data-license/trajectory-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trajectory-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -291,6 +320,132 @@ created: '2026-10-24'
 description: Trajectory builds infrastructure for continual learning AI models, enabling enterprises to develop steerable, evolving intelligence. Their platform supports model improvement over time, offering tools for field‑notes, intelligence‑in‑motion, and collaborative research. Backed by conviction and essence‑vc, Trajectory aims to advance AI reliability and adaptability across customer service and enterprise applications.
 image: https://trajectory.ai/opengraph-image.png?opengraph-image.30srpd3dxqjbg.png?dpl=dpl_LXj5Sn7QCd2kTFPWGEmaogYrFx5D
 json_schemas:
+- name: AddOrganizationMembersResponse
+  property_count: 3
+  slug: trajectory-add-organization-members-response
+- name: ApertureGradingResponse
+  property_count: 8
+  slug: trajectory-aperture-grading-response
+- name: ApertureLiveDatasetRequest
+  property_count: 7
+  slug: trajectory-aperture-live-dataset-request
+- name: ApertureLiveDatasetResponse
+  property_count: 7
+  slug: trajectory-aperture-live-dataset-response
+- name: ApertureRunStream
+  property_count: 8
+  slug: trajectory-aperture-run-stream
+- name: ApertureStepTokens
+  property_count: 7
+  slug: trajectory-aperture-step-tokens
+- name: ApertureXidNavigationResponse
+  property_count: 7
+  slug: trajectory-aperture-xid-navigation-response
+- name: ApiKeyListResponse
+  property_count: 3
+  slug: trajectory-api-key-list-response
+- name: ArtifactDownload
+  property_count: 6
+  slug: trajectory-artifact-download
+- name: Artifact
+  property_count: 5
+  slug: trajectory-artifact
+- name: ArtifactUploadRequest
+  property_count: 3
+  slug: trajectory-artifact-upload-request
+- name: ArtifactUpload
+  property_count: 3
+  slug: trajectory-artifact-upload
+- name: BalanceResponse
+  property_count: 9
+  slug: trajectory-balance-response
+- name: BenchmarkDetails
+  property_count: 6
+  slug: trajectory-benchmark-details
+- name: BenchmarkDiagnosticStatusResponse
+  property_count: 2
+  slug: trajectory-benchmark-diagnostic-status-response
+- name: BenchmarkDiagnosticsResponse
+  property_count: 12
+  slug: trajectory-benchmark-diagnostics-response
+- name: BenchmarkIngestionAllocateObjectsRequest
+  property_count: 2
+  slug: trajectory-benchmark-ingestion-allocate-objects-request
+- name: BenchmarkIngestionFinalizeSubmissionRequest
+  property_count: 2
+  slug: trajectory-benchmark-ingestion-finalize-submission-request
+- name: BenchmarkIngestionOperationPage
+  property_count: 2
+  slug: trajectory-benchmark-ingestion-operation-page
+- name: BenchmarkIngestionOperationStatus
+  property_count: 18
+  slug: trajectory-benchmark-ingestion-operation-status
+- name: BenchmarkIngestionSubmissionRequest
+  property_count: 6
+  slug: trajectory-benchmark-ingestion-submission-request
+- name: BenchmarkIngestionUploadUrls
+  property_count: 2
+  slug: trajectory-benchmark-ingestion-upload-urls
+- name: BenchmarkListItem
+  property_count: 10
+  slug: trajectory-benchmark-list-item
+- name: BenchmarkReadiness
+  property_count: 3
+  slug: trajectory-benchmark-readiness
+- name: BenchmarkSpec
+  property_count: 6
+  slug: trajectory-benchmark-spec
+- name: BenchmarkTaskAppendResult
+  property_count: 7
+  slug: trajectory-benchmark-task-append-result
+- name: BenchmarkUploadBatchRequest
+  property_count: 2
+  slug: trajectory-benchmark-upload-batch-request
+- name: BillingNotification
+  property_count: 5
+  slug: trajectory-billing-notification
+- name: BillingPreferencesPatch
+  property_count: 6
+  slug: trajectory-billing-preferences-patch
+- name: BillingPreferencesState
+  property_count: 10
+  slug: trajectory-billing-preferences-state
+- name: CancelExperimentResponse
+  property_count: 5
+  slug: trajectory-cancel-experiment-response
+- name: CancelKrunJobResponse
+  property_count: 4
+  slug: trajectory-cancel-krun-job-response
+- name: ChatCompletionChunk
+  property_count: 8
+  slug: trajectory-chat-completion-chunk
+- name: ChatCompletionRequest
+  property_count: 7
+  slug: trajectory-chat-completion-request
+- name: ChatCompletionResponse
+  property_count: 6
+  slug: trajectory-chat-completion-response
+- name: CompleteOnboardingRequest
+  property_count: 4
+  slug: trajectory-complete-onboarding-request
+- name: CreateApiKeyRequest
+  property_count: 1
+  slug: trajectory-create-api-key-request
+- name: CreateApiKeyResponse
+  property_count: 2
+  slug: trajectory-create-api-key-response
+- name: CreateModelEndpointRequest
+  property_count: 1
+  slug: trajectory-create-model-endpoint-request
+- name: CreateOrganizationRequest
+  property_count: 3
+  slug: trajectory-create-organization-request
+- name: CreateResponseRequest
+  property_count: 4
+  slug: trajectory-create-response-request
+- name: CreateResponseResult
+  property_count: 14
+  slug: trajectory-create-response-result
 - name: CreateRunRequest
   property_count: 9
   slug: trajectory-create-run-request
@@ -303,9 +458,63 @@ json_schemas:
 - name: ExperimentDetail
   property_count: 34
   slug: trajectory-experiment-detail
+- name: IngestBenchmarkResponse
+  property_count: 6
+  slug: trajectory-ingest-benchmark-response
+- name: InternalRunCostsResponse
+  property_count: 5
+  slug: trajectory-internal-run-costs-response
+- name: KrunJobsResponse
+  property_count: 7
+  slug: trajectory-krun-jobs-response
+- name: KrunPoolsResponse
+  property_count: 3
+  slug: trajectory-krun-pools-response
+- name: ModelEndpointResponse
+  property_count: 3
+  slug: trajectory-model-endpoint-response
+- name: OnboardingStatusResponse
+  property_count: 3
+  slug: trajectory-onboarding-status-response
+- name: OrganizationBilling
+  property_count: 5
+  slug: trajectory-organization-billing
+- name: OrganizationListResponse
+  property_count: 3
+  slug: trajectory-organization-list-response
+- name: OrganizationMembersResponse
+  property_count: 3
+  slug: trajectory-organization-members-response
+- name: PaginatedResponse[PipelineRunSummary]
+  property_count: 3
+  slug: trajectory-paginated-response-pipeline-run-summary
+- name: PipelineRunDetail
+  property_count: 3
+  slug: trajectory-pipeline-run-detail
+- name: ProductionModelSlugResponse
+  property_count: 3
+  slug: trajectory-production-model-slug-response
+- name: ResponseStreamEvent
+  property_count: 9
+  slug: trajectory-response-stream-event
+- name: RevokeApiKeyResponse
+  property_count: 1
+  slug: trajectory-revoke-api-key-response
+- name: SetProductionModelSlugRequest
+  property_count: 1
+  slug: trajectory-set-production-model-slug-request
+- name: StartBenchmarkDiagnosticsRequest
+  property_count: 2
+  slug: trajectory-start-benchmark-diagnostics-request
+- name: StartBenchmarkDiagnosticsResponse
+  property_count: 3
+  slug: trajectory-start-benchmark-diagnostics-response
 - name: StartEvalRequest
   property_count: 11
   slug: trajectory-start-eval-request
+- name: TaskSpec
+  property_count: 13
+  slug: trajectory-task-spec
 - name: Trajectory
   property_count: 25
   slug: trajectory-trajectory
@@ -319,14 +528,14 @@ modified: '2026-10-24'
 name: Trajectory
 nav: Providers
 network: true
-overview: 'Trajectory publishes 28 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Aperture API, API Keys API, and 25 more. Tagged areas include Company, Artificial Intelligence, Continual Learning, Enterprise, and Platform.
+overview: 'Trajectory publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 28 APIs, including Agents API, Aperture API, API Keys API, and 25 more. Tagged areas include Company, Artificial Intelligence, Continual Learning, Enterprise, and Platform.
 
 
   The Trajectory catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Trajectory''s developer surface includes documentation, authentication, and 16 more developer resources.'
-random_paper: 15
+  Trajectory''s developer surface includes documentation, authentication, and 21 more developer resources.'
+random_paper: 3
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -342,20 +551,37 @@ rules:
   slug: trajectory-rules
 score:
   band: thin
-  composite: 28.1
+  composite: 34.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.72
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 52.6
-    developer_ergonomics: 18.5
+    contract_quality: 59.3
+    developer_ergonomics: 23.2
     discoverability: 66.1
     operational_transparency: 0.0
   needs_work:
@@ -364,7 +590,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 31.7
+  previous_composite: 34.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -380,9 +606,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

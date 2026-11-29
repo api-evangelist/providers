@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Anima’s API lets you expand your product offering by turning Figma designs or live websites into clean, production-ready code.
@@ -178,6 +182,11 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://animaapp.s3.amazonaws.com/home/TOS.pdf
+- group: other
+  href: https://artifacts.apis.io/animaapp-com/privacy/animaapp-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/animaapp-com-privacy-policy.yml
 coverage:
   checked: '2026-11-01'
   detail: The API reference requires contacting sales and provides no public machine‑readable specification.
@@ -201,35 +210,52 @@ network: true
 overview: 'Anima is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Design, Code Generation, and Platform.
 
 
-  Anima''s developer surface includes sandbox, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
+  Anima''s developer surface includes sandbox, changelog, documentation, API reference, getting-started guide, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Animaapp Com Plans Pricing
+- name: Anima Plans Pricing
   plan_count: 0
   slug: animaapp-com-plans-pricing
-random_paper: 3
+random_paper: 7
 rate_limits:
 - limit_count: 0
-  name: Animaapp Com Rate Limits
+  name: Anima Rate Limits
   slug: animaapp-com-rate-limits
 score:
-  band: emerging
-  composite: 19.8
+  band: thin
+  composite: 33.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 15.1
+      score: 23.6
+      weight: 0.15
+    base: 32.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.66
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -14.1
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 33.3
-    discoverability: 48.3
-    operational_transparency: 23.7
-  previous_composite: 33.9
+    developer_ergonomics: 59.5
+    discoverability: 68.3
+    operational_transparency: 42.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 33.7
   provenance:
     conformance: unknown
     mcp: first-party
@@ -238,21 +264,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Animaapp Com Domain Security
+  name: Anima Domain Security
   slug: animaapp-com-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Animaapp Com Vulnerability Disclosure
+  name: Anima Vulnerability Disclosure
   slug: animaapp-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: animaapp-com

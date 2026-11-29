@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.3
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted, OAuth-secured Model Context Protocol (MCP) server that gives AI agents access to YouArt's catalog of 60+ image, video, audio, and TTS models plus its node-based workflow builder, asset library
@@ -104,6 +108,31 @@ common:
   title: ''
   type: Authentication
   url: authentication/youart-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/youart/terms/youart-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/youart-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/youart/privacy/youart-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/youart-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/youart/eligibility/youart-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/youart-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/youart/ai-preferences/youart-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/youart-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/youart/data-license/youart-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/youart-data-license.yml
 created: '2026-07-17'
 description: YouArt is an all-in-one AI creative studio out of Y Combinator (founded 2025, San Francisco), positioned as "Patreon for AI Originals." It lets creators browse and run 60+ leading image, video, audio, and text-to-speech models — GPT Image 2, Nano Banana, Seedream, Sora 2, Kling, Veo 3, ElevenLabs v3, Suno — or compose them into multi-model, node-based creative workflows on a canvas. Agents and developers connect over a hosted, OAuth-secured Model Context Protocol (MCP) server to generate images, video, and audio and assemble workflows from chat, sharing the same account, credits, and projects as the web application. Creators can also launch original AI films and series, get funded directly by fans, and earn subscription revenue.
 image: https://youart.ai/opengraph-image.png
@@ -119,13 +148,24 @@ network: true
 overview: 'Youart is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Generative AI, Image Generation, and Video Generation.
 
 
-  Youart''s developer surface includes engineering blog, documentation, API reference, pricing, support, authentication, and 7 more developer resources.'
-random_paper: 4
+  Youart''s developer surface includes engineering blog, documentation, API reference, pricing, support, authentication, and 12 more developer resources.'
+random_paper: 0
 score:
   band: emerging
-  composite: 22.0
+  composite: 22.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 17.9
+      score: 12.7
+      weight: 0.15
+    base: 23.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.9
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -133,13 +173,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 22.0
+  previous_composite: 22.9
   provenance:
     mcp: first-party
   regulatory:
@@ -147,9 +187,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

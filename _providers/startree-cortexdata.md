@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 24.9
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://broker.pinot.celpxu.cp.s7e.startree.cloud
@@ -182,12 +186,32 @@ common:
   title: ''
   type: Website
   url: https://www.startree.ai/
+- group: commercial
+  href: https://artifacts.apis.io/startree-cortexdata/terms/startree-cortexdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/startree-cortexdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/startree-cortexdata/privacy/startree-cortexdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/startree-cortexdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/startree-cortexdata/eligibility/startree-cortexdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/startree-cortexdata-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/startree-cortexdata/data-license/startree-cortexdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/startree-cortexdata-data-license.yml
 created: '2026-07-17'
 description: StarTree is a real-time analytics company founded by the creators of Apache Pinot. Its managed StarTree Cloud platform ingests streaming and batch data (Kafka, Confluent, S3, GCS, Iceberg and more), models it, and serves sub-second, high-concurrency SQL analytics for customer-facing, agent-facing, and operational use cases via a console, client libraries, and REST APIs. StarTree Cloud runs as SaaS, BYOC, or BYOK, adds indexing, tiered storage, RBAC/SSO, and SOC 2 + ISO 27001 security, and includes the ThirdEye anomaly detection product. Authenticated with a console-issued Bearer JWT.
 finops:
 - has_sources: true
   method: derived
-  name: Startree Cortexdata Finops
+  name: StarTree (Cortexdata) Finops
   primary_unit: production vcpu hour
   service_category: ''
   slug: startree-cortexdata-finops
@@ -208,12 +232,12 @@ overview: 'StarTree (Cortexdata) publishes 1 API contract indexed on the [APIs.i
   The StarTree (Cortexdata) catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  StarTree (Cortexdata)''s developer surface includes engineering blog, authentication, changelog, documentation, API reference, support, pricing, and 22 more developer resources.'
+  StarTree (Cortexdata)''s developer surface includes engineering blog, authentication, changelog, documentation, API reference, support, pricing, and 26 more developer resources.'
 plans:
-- name: Startree Cortexdata Plans Pricing
+- name: StarTree (Cortexdata) Plans Pricing
   plan_count: 3
   slug: startree-cortexdata-plans-pricing
-random_paper: 22
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -229,23 +253,40 @@ rules:
   slug: startree-cortexdata-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 58.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.31
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 30
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 47.8
+    contract_quality: 52.0
     developer_ergonomics: 54.2
     discoverability: 71.7
-    operational_transparency: 28.9
-  previous_composite: 56.0
+    operational_transparency: 28.6
+  previous_composite: 58.3
   provenance:
     conformance: first-party
     contracts:
@@ -261,8 +302,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -270,15 +311,15 @@ score:
 screenshot: https://apis.io/screenshots/startree-cortexdata/startree-cortexdata-2026-08-17T082112.png
 security:
 - kind: authentication
-  name: Startree Cortexdata Authentication
+  name: StarTree (Cortexdata) Authentication
   slug: startree-cortexdata-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Startree Cortexdata Domain Security
+  name: StarTree (Cortexdata) Domain Security
   slug: startree-cortexdata-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Startree Cortexdata Vulnerability Disclosure
+  name: StarTree (Cortexdata) Vulnerability Disclosure
   slug: startree-cortexdata-vulnerability-disclosure
   summary_line: no policy recorded
 skill_count: 1

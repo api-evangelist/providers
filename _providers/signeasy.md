@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 20.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 0
@@ -55,26 +59,72 @@ apis:
   baseurl_source: declared
   description: Embedded signing and sending flows for iframes and pop-ups.
   name: Signeasy Embedded API
+  phrasing_intents:
+  - id: fetchEmbeddedSendingUrl
+    intent: Get a URL to send a document in an iframe
+    question: How do I let a user prepare and send a document for signature from inside my app?
+  - id: cancelEmbeddedSignatureRequest
+    intent: Cancel an embedded signature request
+    question: How do I cancel an embedded signature request before it's signed?
+  - id: fetchEmbeddedSigningUrl
+    intent: Get a signing URL for a recipient
+    question: How do I get a per-recipient signing link for an embedded signature request?
+  phrasing_ops: 3
   slug: signeasy-embedded-api
 - baseURL: https://api.signeasy.com/v3
   baseurl_source: declared
   description: Signature requests composed of originals and templates.
   name: Signeasy Envelopes API
+  phrasing_intents:
+  - id: createEnvelope
+    intent: Send a signature request
+    question: How do I send a document out for signature?
+  - id: getEnvelope
+    intent: Check an envelope's status
+    question: Has the envelope been signed yet?
+  - id: cancelEnvelope
+    intent: Cancel an envelope
+    question: Can I void a signature request I sent out?
+  - id: cancelSignatureRequest
+    intent: Cancel a legacy signature request
+    question: How do I cancel a single-document signature request by its request id?
+  - id: downloadSignedFile
+    intent: Download a signed file from an envelope
+    question: How do I download the signed copy of a document in an envelope?
+  phrasing_ops: 5
   slug: signeasy-envelopes-api
 - baseURL: https://api.signeasy.com/v3
   baseurl_source: declared
   description: Master documents used to build signature requests.
   name: Signeasy Originals API
+  phrasing_intents:
+  - id: uploadOriginal
+    intent: Upload a master document for signing
+    question: How do I upload a master document to send signature requests?
+  phrasing_ops: 1
   slug: signeasy-originals-api
 - baseURL: https://api.signeasy.com/v3
   baseurl_source: declared
   description: Reusable documents with predefined roles and merge fields.
   name: Signeasy Templates API
+  phrasing_intents:
+  - id: updateTemplate
+    intent: Update a template
+    question: How do I change the fields or settings of an existing template?
+  - id: fetchEmbeddedTemplateCreateUrl
+    intent: Get a link to create a template in an iframe
+    question: How do I let users create or edit a template inside my own app?
+  phrasing_ops: 2
   slug: signeasy-templates-api
 - baseURL: https://api.signeasy.com/v3
   baseurl_source: declared
   description: Authenticated account details and envelope credits.
   name: Signeasy Users API
+  phrasing_intents:
+  - id: fetchUser
+    intent: Get my own user details
+    question: How many envelope credits do I have left?
+  phrasing_ops: 1
   slug: signeasy-users-api
 artifact_total: 19
 collections:
@@ -157,6 +207,11 @@ common:
   title: ''
   type: Blog
   url: https://signeasy.com/blog/
+- group: other
+  href: https://artifacts.apis.io/signeasy/compliance/signeasy-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/signeasy-compliance.yml
 created: '2026-07-03'
 description: Signeasy is an eSignature and intelligent contract management platform used by tens of thousands of businesses to sign, send, and manage documents. The Signeasy API (v3) is a RESTful eSignature API that lets developers send documents for signature (envelopes), embed signing and sending flows directly inside their own web and mobile apps via iframes, manage reusable templates with merge fields, upload original documents, and receive real-time signature lifecycle notifications through webhooks. All endpoints are served from https://api.signeasy.com/v3 and authenticated with OAuth 2.0 Bearer access tokens (sandbox and live).
 finops:
@@ -173,18 +228,18 @@ modified: '2026-07-03'
 name: Signeasy
 nav: Providers
 network: true
-overview: 'Signeasy publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Embedded API, Envelopes API, Originals API, and 2 more. Tagged areas include E-Signature, Documents, Contract Management, Embedded Signing, and Templates.
+overview: 'Signeasy publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Embedded API, Envelopes API, Originals API, and 2 more. Tagged areas include E-Signature, Documents, Contract Management, Embedded Signing, and Templates.
 
 
   The Signeasy catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Signeasy''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
+  Signeasy''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
 - name: Signeasy Plans Pricing
   plan_count: 4
   slug: signeasy-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Signeasy Rate Limits
@@ -203,24 +258,41 @@ rules:
     warn: 1
   slug: signeasy-rules
 score:
-  band: emerging
-  composite: 25.9
+  band: thin
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 28.42
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 28.7
+    contract_quality: 32.4
     developer_ergonomics: 32.1
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 24.2
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 27.1
   provenance:
     agentic_access: derived
     contracts:
@@ -233,9 +305,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

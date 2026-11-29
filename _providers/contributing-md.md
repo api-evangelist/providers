@@ -55,7 +55,7 @@ description: CONTRIBUTING.md is a community health convention used by open sourc
 finops:
 - has_sources: false
   method: generated
-  name: Contributing Md Finops
+  name: CONTRIBUTING.md Finops
   primary_unit: request
   service_category: API
   slug: contributing-md-finops
@@ -71,13 +71,13 @@ overview: 'CONTRIBUTING.md is listed with 2 APIs on the [APIs.io](https://apis.i
 
   CONTRIBUTING.md''s developer surface includes documentation, code examples, and 5 more developer resources.'
 plans:
-- name: Contributing Md Plans Pricing
+- name: CONTRIBUTING.md Plans Pricing
   plan_count: 3
   slug: contributing-md-plans-pricing
-random_paper: 22
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Contributing Md Rate Limits
+  name: CONTRIBUTING.md Rate Limits
   slug: contributing-md-rate-limits
 screenshot: https://apis.io/screenshots/contributing-md/contributing-md-2026-06-20T174948.png
 slug: contributing-md

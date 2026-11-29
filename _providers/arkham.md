@@ -16,6 +16,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,31 +25,30 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
-    operation_distinctiveness: mostly
-    pagination_ratio: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.6
-  scored_at: '2026-11-06'
-api_count: 2
+  score: 40.9
+  scored_at: '2026-11-28'
+api_count: 1
 apis:
-- baseURL: https://api.arkm.com
-  baseurl_source: declared
-  description: The Analytics API from Arkham — 2 operation(s) for analytics.
-  name: Arkham Analytics API
-  slug: arkham-analytics-api
 - baseURL: https://api.arkm.com
   baseurl_source: declared
   description: The Arkm API from Arkham — 1 operation(s) for arkm.
@@ -86,11 +86,6 @@ apis:
   slug: arkham-history-api
 - baseURL: https://api.arkm.com
   baseurl_source: declared
-  description: The Hypercore API from Arkham — 15 operation(s) for hypercore.
-  name: Arkham Hypercore API
-  slug: arkham-hypercore-api
-- baseURL: https://api.arkm.com
-  baseurl_source: declared
   description: The Intelligence API from Arkham — 21 operation(s) for intelligence.
   name: Arkham Intelligence API
   slug: arkham-intelligence-api
@@ -114,16 +109,6 @@ apis:
   description: The Portfolio API from Arkham — 4 operation(s) for portfolio.
   name: Arkham Portfolio API
   slug: arkham-portfolio-api
-- baseURL: https://api.arkm.com
-  baseurl_source: declared
-  description: The Risk API from Arkham — 5 operation(s) for risk.
-  name: Arkham Risk API
-  slug: arkham-risk-api
-- baseURL: https://api.arkm.com
-  baseurl_source: declared
-  description: The Subscription API from Arkham — 1 operation(s) for subscription.
-  name: Arkham Subscription API
-  slug: arkham-subscription-api
 - baseURL: https://api.arkm.com
   baseurl_source: declared
   description: The Swaps API from Arkham — 1 operation(s) for swaps.
@@ -151,11 +136,6 @@ apis:
   slug: arkham-tx-api
 - baseURL: https://api.arkm.com
   baseurl_source: declared
-  description: The User API from Arkham — 6 operation(s) for user.
-  name: Arkham User API
-  slug: arkham-user-api
-- baseURL: https://api.arkm.com
-  baseurl_source: declared
   description: The Volume API from Arkham — 2 operation(s) for volume.
   name: Arkham Volume API
   slug: arkham-volume-api
@@ -171,10 +151,10 @@ apis:
   slug: arkham-search-api
 - baseURL: https://api.arkm.com/x402
   baseurl_source: declared
-  description: The Market Data API from Arkham — 2 operation(s) for market data.
+  description: The Market Data API from Arkham — 1 operation(s) for market data.
   name: Arkham Market Data API
   slug: arkham-market-data-api
-artifact_total: 60
+artifact_total: 55
 asyncapis:
 - description: ''
   name: Arkham Websocket Webhooks
@@ -394,7 +374,7 @@ modified: '2026-07-18'
 name: Arkham
 nav: Providers
 network: true
-overview: 'Arkham publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Analytics API, Arkm API, Balances API, and 23 more. Tagged areas include Company, Cryptocurrency, Blockchain, Blockchain Intelligence, and On-Chain Analytics.
+overview: 'Arkham publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including Arkm API, Balances API, Chains API, and 18 more. Tagged areas include Company, Cryptocurrency, Blockchain, Blockchain Intelligence, and On-Chain Analytics.
 
 
   The Arkham catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -425,30 +405,53 @@ rules:
   slug: arkham-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 43.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.74
+      facet: regulatory
+      mean: 20.6
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 44.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.03
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 18.2
-    contract_quality: 57.2
+    contract_quality: 58.9
     developer_ergonomics: 58.9
     discoverability: 73.2
-    operational_transparency: 39.5
-  previous_composite: 43.4
+    operational_transparency: 35.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.0
   provenance:
     conformance: derived
     contracts:
-      callable: 40.4
+      callable: 44.7
       derived: 0
       marker_coverage: 0.0
-      total: 52
+      total: 47
     mcp: derived
     skills: derived
   regulatory:
@@ -456,9 +459,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 21.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

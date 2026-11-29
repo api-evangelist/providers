@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Production API host operated by 4G Clinical on AWS API Gateway at api.4gclinical.com. Anonymous requests to every probed path return HTTP 403 ForbiddenException, so no route, contract or discovery doc
@@ -126,6 +130,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/4gclinical-llms.txt
+- group: other
+  href: https://artifacts.apis.io/4gclinical/privacy/4gclinical-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4gclinical-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4gclinical/compliance/4gclinical-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/4gclinical-compliance.yml
 coverage:
   checked: '2026-09-05'
   detail: 4G Clinical runs a live production API host at api.4gclinical.com (AWS API Gateway) that answers HTTP 403 ForbiddenException to every anonymous path including /openapi.json and /.well-known/*, and its 360-URL sitemap contains no developer portal, API reference or machine-readable contract — the 4G DataHub and Enterprise Prancer Integrations surfaces are described only in marketing prose and scoped inside a sponsor engagement.
@@ -151,21 +165,32 @@ network: true
 overview: '4G Clinical is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Clinical Trials, Life Sciences, Randomization, Trial Supply Management, and RTSM.
 
 
-  4G Clinical''s developer surface includes engineering blog, support, and 16 more developer resources.'
+  4G Clinical''s developer surface includes engineering blog, support, and 18 more developer resources.'
 plans:
-- name: 4Gclinical Plans Pricing
+- name: 4G Clinical Plans Pricing
   plan_count: 0
   slug: 4gclinical-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: 4Gclinical Rate Limits
+  name: 4G Clinical Rate Limits
   slug: 4gclinical-rate-limits
 score:
   band: emerging
-  composite: 19.7
+  composite: 21.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 12.1
+      score: 20.3
+      weight: 0.15
+    base: 20.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.38
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -173,12 +198,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 66.1
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -186,7 +211,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.7
+  previous_composite: 21.4
   provenance:
     conformance: first-party
   regulatory:
@@ -201,8 +226,8 @@ score:
     regime: Health
     regime_id: health
     score: 20.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -211,15 +236,15 @@ score:
 screenshot: https://apis.io/screenshots/4gclinical/4gclinical-2026-10-11T092122.png
 security:
 - kind: domain-security
-  name: 4Gclinical Domain Security
+  name: 4G Clinical Domain Security
   slug: 4gclinical-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 4Gclinical Vulnerability Disclosure
+  name: 4G Clinical Vulnerability Disclosure
   slug: 4gclinical-vulnerability-disclosure
   summary_line: Bugcrowd · contact published
 - kind: trust-center
-  name: 4Gclinical Trust Center
+  name: 4G Clinical Trust Center
   slug: 4gclinical-trust-center
   summary_line: SOC 2 Type 2, EU-US Data Privacy Framework (incl. UK Extension and Swiss-US DPF), EcoVadis, United Nations Global Compact
 slug: 4gclinical

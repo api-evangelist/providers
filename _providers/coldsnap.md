@@ -13,6 +13,7 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -21,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.0
-  scored_at: '2026-11-06'
+  score: 39.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 2
-  name: Coldsnap Agentic Access
+  name: ColdSnap Agentic Access
   operation_count: 16
   slug: coldsnap-agentic-access
   summary_line: 16 operations · 10 acting · 2 human-in-the-loop
@@ -231,6 +236,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/coldsnap-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/coldsnap/terms/coldsnap-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coldsnap-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coldsnap/privacy/coldsnap-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coldsnap-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coldsnap/eligibility/coldsnap-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coldsnap-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/coldsnap/data-license/coldsnap-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coldsnap-data-license.yml
 created: '2026-08-02'
 description: ColdSnap (formerly Sigma Phase, Corp.) is a Billerica, Massachusetts hardware and frozen-confection company founded in October 2018 by Matt Fonte, whose plug-and-play countertop appliance chills and churns a single serving of premium ice cream, frozen yogurt, non-dairy dessert, frozen latte, protein shake, smoothie or frozen cocktail from a shelf-stable recyclable pod in about two minutes, with no refrigeration, plumbing or cleaning between servings. The company commercially launched in April 2024 and sells machines, pods and accessories to restaurants and bars, hotels, golf and sports clubs, colleges, senior living, car dealerships, offices, convenience stores and micro markets. Its digital surface is a Shopify-hosted commerce storefront at coldsnap.com serving a live, anonymously introspectable Storefront GraphQL API, an anonymous Model Context Protocol server at /api/mcp, a Universal Commerce Protocol (UCP) merchant profile and agentic-commerce endpoint, plus published llms.txt
   and agents.md agent-instruction documents.
@@ -247,18 +272,29 @@ network: true
 overview: 'ColdSnap is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Commerce, E-Commerce, Retail, and Food and Beverage.
 
 
-  ColdSnap''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, YouTube channel, authentication, and 32 more developer resources.'
-random_paper: 12
+  ColdSnap''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, YouTube channel, authentication, and 36 more developer resources.'
+random_paper: 20
 scopes:
-- name: Coldsnap Scopes
+- name: ColdSnap Scopes
   scope_count: 4
   slug: coldsnap-scopes
   summary_line: 4 scopes · authorizationCode
 score:
   band: thin
-  composite: 37.6
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 36.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.79
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -266,13 +302,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 48.9
     contract_governance: 18.2
-    contract_quality: 10.4
+    contract_quality: 11.9
     developer_ergonomics: 49.4
-    discoverability: 72.5
-    operational_transparency: 39.5
-  previous_composite: 37.6
+    discoverability: 73.3
+    operational_transparency: 35.7
+  previous_composite: 38.8
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -283,9 +319,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -294,11 +330,11 @@ score:
 screenshot: https://apis.io/screenshots/coldsnap/coldsnap-2026-08-07T163559.png
 security:
 - kind: authentication
-  name: Coldsnap Authentication
+  name: ColdSnap Authentication
   slug: coldsnap-authentication
   summary_line: none/openIdConnect/oauth2/apiKey · 6 schemes
 - kind: domain-security
-  name: Coldsnap Domain Security
+  name: ColdSnap Domain Security
   slug: coldsnap-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

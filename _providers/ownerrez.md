@@ -16,7 +16,7 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 30.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 34
   human_in_the_loop: 0
-  name: Ownerrez Agentic Access
+  name: OwnerRez Agentic Access
   operation_count: 79
   slug: ownerrez-agentic-access
   summary_line: 79 operations · 34 acting
@@ -304,7 +308,7 @@ description: OwnerRez is vacation-rental and short-term-rental property manageme
 finops:
 - has_sources: true
   method: generated
-  name: Ownerrez Finops
+  name: OwnerRez Finops
   primary_unit: ''
   service_category: Property Management Software
   slug: ownerrez-finops
@@ -315,7 +319,7 @@ modified: '2026-07-03'
 name: OwnerRez
 nav: Providers
 network: true
-overview: 'OwnerRez publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bookings API, Deposits API, Discounts API, and 20 more. Tagged areas include Vacation Rentals, Short-Term Rental, Property Management, Hospitality, and Booking.
+overview: 'OwnerRez publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Bookings API, Deposits API, Discounts API, and 20 more. Tagged areas include Vacation Rentals, Short-Term Rental, Property Management, Hospitality, and Booking.
 
 
   The OwnerRez catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -323,13 +327,13 @@ overview: 'OwnerRez publishes 23 API contracts indexed on the [APIs.io](https://
 
   OwnerRez''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Ownerrez Plans Pricing
+- name: OwnerRez Plans Pricing
   plan_count: 3
   slug: ownerrez-plans-pricing
-random_paper: 4
+random_paper: 8
 rate_limits:
 - limit_count: 1
-  name: Ownerrez Rate Limits
+  name: OwnerRez Rate Limits
   slug: ownerrez-rate-limits
 rules:
 - authorship: generated
@@ -345,13 +349,30 @@ rules:
     warn: 4
   slug: ownerrez-rules
 scopes:
-- name: Ownerrez Scopes
+- name: OwnerRez Scopes
   scope_count: 2
   slug: ownerrez-scopes
   summary_line: 2 scopes · authorizationCode
 score:
   band: thin
-  composite: 30.3
+  composite: 30.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.13
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.52
   coverage:
     artifact_dirs: 18
     catalog_earned: 46.5
@@ -361,13 +382,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 52.1
+    contract_quality: 56.7
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 30.3
+    operational_transparency: 9.5
+  previous_composite: 30.5
   provenance:
     agentic_access: derived
     contracts:
@@ -380,9 +401,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -390,11 +411,11 @@ score:
 screenshot: https://apis.io/screenshots/ownerrez/ownerrez-2026-08-07T191158.png
 security:
 - kind: authentication
-  name: Ownerrez Authentication
+  name: OwnerRez Authentication
   slug: ownerrez-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Ownerrez Domain Security
+  name: OwnerRez Domain Security
   slug: ownerrez-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: ownerrez

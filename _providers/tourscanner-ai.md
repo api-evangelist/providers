@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -20,38 +20,49 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: derived
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: na
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: documented
+    rate_limit_signal: verified
     reversibility_documented: documented
-    spec_presence: false
+    spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.0
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Tourscanner Ai Agentic Access
+  name: TourScanner AI Agentic Access
   operation_count: 15
   slug: tourscanner-ai-agentic-access
   summary_line: 15 operations · 6 acting
-api_count: 1
+api_count: 2
 apis:
-- description: Unified Tours & Activities API providing search, live availability, and full booking lifecycle.
+- baseURL: https://tourscanner.ai
+  baseurl_source: declared
+  description: Unified Tours & Activities API providing search, live availability, and full booking lifecycle.
   name: TourScanner API
   slug: tourscanner-api
 artifact_total: 18
 common:
+- group: agent
+  href: https://artifacts.apis.io/tourscanner-ai/mcp/tourscanner-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/tourscanner-ai-hosted-mcp.yml
 - group: design
   href: https://artifacts.apis.io/tourscanner-ai/rules/tourscanner-ai-rules.yml
   title: ''
@@ -154,17 +165,67 @@ common:
   title: ''
   type: Support
   url: https://tourscanner.ai/support
-coverage:
-  detail: the company serves an API surface but requires credentials before any description of it can be read
-  evidence:
-  - status: null
-    url: https://tourscanner.ai/openapi.json
-  - status: 401
-    url: https://tourscanner.ai/api/mcp
-  - status: 200
-    url: https://tourscanner.ai
-  reason: partner-login
-  state: gated
+- group: other
+  title: ''
+  type: X-APIsJSON
+  url: https://tourscanner.ai/apis.json
+- group: other
+  title: ''
+  type: APICatalog
+  url: https://tourscanner.ai/.well-known/api-catalog
+- group: auth
+  title: ''
+  type: SecurityTxt
+  url: https://tourscanner.ai/.well-known/security.txt
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://tourscanner.ai/changelog
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://tourscanner.ai/status
+- group: operate
+  title: ''
+  type: X-StatusAPI
+  url: https://tourscanner.ai/api/status
+- group: design
+  title: ''
+  type: X-ProviderSpectral
+  url: https://tourscanner.ai/spectral.yaml
+- group: agent
+  title: ''
+  type: X-ProviderLLMsTxt
+  url: https://tourscanner.ai/llms.txt
+- group: agent
+  title: ''
+  type: X-ProviderSkill
+  url: https://tourscanner.ai/skills/tourscanner/SKILL.md
+- group: commercial
+  href: https://artifacts.apis.io/tourscanner-ai/terms/tourscanner-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tourscanner-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tourscanner-ai/privacy/tourscanner-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tourscanner-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tourscanner-ai/eligibility/tourscanner-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tourscanner-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tourscanner-ai/ai-preferences/tourscanner-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tourscanner-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tourscanner-ai/data-license/tourscanner-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tourscanner-ai-data-license.yml
 created: '2026-10-29'
 description: TourScanner AI provides a unified Tours & Activities API, aggregating over 1,000,000 activities from 14 providers across 5,000+ cities and 8 languages. Developers can search, check live availability, and book tours via a simple REST interface, with AI‑enhanced agent capabilities and flexible MCP plans. The platform offers extensive documentation, pricing details, and guides to get started quickly.
 image: https://tourscanner.ai/og-image.png
@@ -197,63 +258,80 @@ modified: '2026-10-29'
 name: TourScanner AI
 nav: Providers
 network: true
-overview: 'TourScanner AI publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Tours, Activities, and Booking.
+overview: 'TourScanner AI publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 1 API: TourScanner API. Tagged areas include Company, Tours, Activities, and Booking.
 
 
   The TourScanner AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  TourScanner AI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, and 16 more developer resources.'
+  TourScanner AI''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, changelog, and 30 more developer resources.'
 plans:
-- name: Tourscanner Ai Plans Pricing
+- name: TourScanner AI Plans Pricing
   plan_count: 0
   slug: tourscanner-ai-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Tourscanner Ai Rate Limits
+  name: TourScanner AI Rate Limits
   slug: tourscanner-ai-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 59
+  effective_rule_count: 107
   extends:
   - spectral:oas
   name: TourScanner AI API Rules
-  rule_count: 18
+  rule_count: 66
   severity_counts:
-    error: 17
+    error: 61
     hint: 0
     info: 1
-    warn: 0
+    warn: 4
   slug: tourscanner-ai-rules
 score:
-  band: emerging
-  composite: 22.5
+  band: developing
+  composite: 51.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.27
   coverage:
-    artifact_dirs: 28
-    catalog_earned: 42.0
+    artifact_dirs: 34
+    catalog_earned: 42.8
     catalog_earned_first_party: 0.0
-    catalog_gap: 73.0
+    catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.7
+  delta: 0.0
   facets:
-    access_clarity: 15.8
-    contract_governance: 33.3
-    contract_quality: 10.8
-    developer_ergonomics: 30.4
-    discoverability: 64.3
-    operational_transparency: 0.0
-  previous_composite: 30.2
+    access_clarity: 40.4
+    contract_governance: 35.6
+    contract_quality: 58.3
+    developer_ergonomics: 51.8
+    discoverability: 83.3
+    operational_transparency: 38.1
+  previous_composite: 51.3
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
-      callable: 80.0
+      callable: 83.3
       derived: 1
-      marker_coverage: 20.0
-      total: 5
-    mcp: derived
+      marker_coverage: 16.7
+      total: 6
+    mcp: first-party
     skills: derived
   regulatory:
     applies: true
@@ -264,21 +342,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/tourscanner-ai/tourscanner-ai-2026-11-03T144924.png
 security:
 - kind: authentication
-  name: Tourscanner Ai Authentication
+  name: TourScanner AI Authentication
   slug: tourscanner-ai-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Tourscanner Ai Domain Security
+  name: TourScanner AI Domain Security
   slug: tourscanner-ai-domain-security
   summary_line: TLSv1.3
 skill_count: 4

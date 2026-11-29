@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: true
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 31.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Rugspull Read Api Agentic Access
+  name: Rugspull Read API Agentic Access
   operation_count: 9
   slug: rugspull-read-api-agentic-access
   summary_line: 9 operations
@@ -53,11 +57,13 @@ api_count: 1
 apis:
 - baseURL: https://rugspull.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Read-only indexer checkpoints and warnings.
   name: Rugspull Read API Indexer API
   slug: rugspull-read-api-indexer-api
 - baseURL: https://rugspull.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Event-derived market points and sparklines; not a price oracle.
   name: Rugspull Read API Market API
   slug: rugspull-read-api-market-api
@@ -68,15 +74,17 @@ apis:
   slug: rugspull-read-api-objects-api
 - baseURL: https://rugspull.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Current-Factory discovery cache and indexed event records.
   name: Rugspull Read API Rugs API
   slug: rugspull-read-api-rugs-api
 - baseURL: https://rugspull.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Liveness and public configuration.
   name: Rugspull Read API Service API
   slug: rugspull-read-api-service-api
-artifact_total: 16
+artifact_total: 17
 collections:
 - collection_type: open
   name: Rugspull Read API
@@ -231,13 +239,21 @@ common:
   url: skills/_index.yml
 created: '2026-07-19'
 description: A read-only, GET-only discovery-cache REST API for Rugspull, a self-described high-risk parody DeFi protocol on BNB Smart Chain (chain id 56). Exposes rebuildable discovery/indexed-event data with no write, settlement, or transaction-proxy operations; on-chain BSC contracts remain the source of financial truth. Unauthenticated, free, best-effort, with no published rate limits or SLA.
+finops:
+- has_sources: true
+  method: derived
+  name: Rugspull Read API Finops
+  primary_unit: ''
+  service_category: ''
+  slug: rugspull-read-api-finops
+  template: true
 image: https://rugspull.com/assets/og-mechanism.png
 layout: provider
 modified: '2026-10-06'
 name: Rugspull Read API
 nav: Providers
 network: true
-overview: 'Rugspull Read API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Indexer API, Market API, Objects API, and 2 more. Tagged areas include BNB Smart Chain, BSC, wbnb, Read Only, and OpenAPI.
+overview: 'Rugspull Read API publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Indexer API, Market API, Objects API, and 2 more. Tagged areas include BNB Smart Chain, BSC, wbnb, Read Only, and OpenAPI.
 
 
   The Rugspull Read API catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -245,13 +261,13 @@ overview: 'Rugspull Read API publishes 5 API contracts indexed on the [APIs.io](
 
   Rugspull Read API''s developer surface includes documentation, API reference, getting-started guide, support, authentication, changelog, code examples, and 24 more developer resources.'
 plans:
-- name: Rugspull Read Api Plans Pricing
+- name: Rugspull Read API Plans Pricing
   plan_count: 0
   slug: rugspull-read-api-plans-pricing
-random_paper: 6
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Rugspull Read Api Rate Limits
+  name: Rugspull Read API Rate Limits
   slug: rugspull-read-api-rate-limits
 rules:
 - authorship: generated
@@ -268,23 +284,34 @@ rules:
   slug: rugspull-read-api-rules
 score:
   band: developing
-  composite: 40.0
+  composite: 43.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 42.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.44
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 31.8
-    contract_quality: 50.6
+    contract_quality: 57.3
     developer_ergonomics: 61.3
-    discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 38.8
+    discoverability: 82.1
+    operational_transparency: 28.6
+  previous_composite: 43.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -301,8 +328,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -311,15 +338,15 @@ score:
 screenshot: https://apis.io/screenshots/rugspull-read-api/rugspull-read-api-2026-09-02T154200.png
 security:
 - kind: authentication
-  name: Rugspull Read Api Authentication
+  name: Rugspull Read API Authentication
   slug: rugspull-read-api-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Rugspull Read Api Domain Security
+  name: Rugspull Read API Domain Security
   slug: rugspull-read-api-domain-security
   summary_line: TLSv1.3
 - kind: vulnerability-disclosure
-  name: Rugspull Read Api Vulnerability Disclosure
+  name: Rugspull Read API Vulnerability Disclosure
   slug: rugspull-read-api-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 3
@@ -337,11 +364,11 @@ tags:
 - wbnb
 - Read Only
 - OpenAPI
-- high-risk
-- discovery-cache
+- High-Risk
+- Discovery Cache
 - DeFi
 - Web3
-- crypto-market-data
+- Crypto Market Data
 - Indexer
 website: https://rugspull.com
 ---

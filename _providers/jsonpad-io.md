@@ -17,6 +17,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 41.2
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: jsonpad.io RESTful API allows managing lists, items, indexes, and identities.
@@ -50,11 +55,17 @@ apis:
   slug: jsonpad-io-api-2
 - baseURL: https://api.jsonpad.io
   baseurl_source: declared
+  conformant_ops: 0
   description: 'jsonpad-io API as documented publicly: 40 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: jsonpad-io API
   slug: jsonpad-io-api
 artifact_total: 16
 common:
+- group: agent
+  href: https://artifacts.apis.io/jsonpad-io/mcp/jsonpad-io-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/jsonpad-io-hosted-mcp.yml
 - group: operate
   href: https://artifacts.apis.io/jsonpad-io/rate-limits/jsonpad-io-rate-limits.yml
   title: ''
@@ -199,6 +210,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://jsonpad.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/jsonpad-io/terms/jsonpad-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jsonpad-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jsonpad-io/privacy/jsonpad-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jsonpad-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jsonpad-io/eligibility/jsonpad-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jsonpad-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jsonpad-io/ai-preferences/jsonpad-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jsonpad-io-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jsonpad-io/data-license/jsonpad-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jsonpad-io-data-license.yml
 coverage:
   checked: '2026-10-30'
   detail: The public documentation provides human‑readable API reference but no machine‑readable OpenAPI or other contract.
@@ -247,15 +283,15 @@ overview: 'jsonpad-io is listed with 2 APIs on the [APIs.io](https://apis.io/) n
   The jsonpad-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  jsonpad-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 24 more developer resources.'
+  jsonpad-io''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, pricing, signup flow, and 30 more developer resources.'
 plans:
-- name: Jsonpad Io Plans Pricing
+- name: jsonpad-io Plans Pricing
   plan_count: 1
   slug: jsonpad-io-plans-pricing
-random_paper: 4
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: Jsonpad Io Rate Limits
+  name: jsonpad-io Rate Limits
   slug: jsonpad-io-rate-limits
 rules:
 - authorship: generated
@@ -271,35 +307,46 @@ rules:
     warn: 0
   slug: jsonpad-io-rules
 scopes:
-- name: Jsonpad Io Scopes
+- name: jsonpad-io Scopes
   scope_count: 0
   slug: jsonpad-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.8
+  band: developing
+  composite: 50.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 47.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.87
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 78.0
     catalog_earned_first_party: 16.0
     catalog_gap: 37.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.7
+  delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 68.1
     contract_governance: 19.7
-    contract_quality: 27.5
-    developer_ergonomics: 33.3
-    discoverability: 73.2
-    operational_transparency: 34.2
+    contract_quality: 30.1
+    developer_ergonomics: 47.6
+    discoverability: 85.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 48.5
+  previous_composite: 50.9
   provenance:
     conformance: derived
     contracts:
@@ -307,31 +354,32 @@ score:
       derived: 1
       marker_coverage: 100.0
       total: 1
-    mcp: derived
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 36.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/jsonpad-io/jsonpad-io-2026-11-03T134237.png
 security:
 - kind: authentication
-  name: Jsonpad Io Authentication
+  name: jsonpad-io Authentication
   slug: jsonpad-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Jsonpad Io Domain Security
+  name: jsonpad-io Domain Security
   slug: jsonpad-io-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Jsonpad Io Vulnerability Disclosure
+  name: jsonpad-io Vulnerability Disclosure
   slug: jsonpad-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: jsonpad-io

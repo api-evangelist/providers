@@ -21,26 +21,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.5
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Machine-readable contract for APIR services via MCP JSON-RPC.
@@ -176,8 +180,33 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://apir.ai/legal/privacy
+- group: commercial
+  href: https://artifacts.apis.io/apir-ai/terms/apir-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apir-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apir-ai/privacy/apir-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apir-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apir-ai/eligibility/apir-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apir-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/apir-ai/ai-preferences/apir-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/apir-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/apir-ai/data-license/apir-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apir-ai-data-license.yml
 created: '2026-11-01'
-description: APIR is the evidence record for AI agents. It provides a tamper‑evident work history for each AI, signed with Ed25519 keys and anchored by RFC 3161 timestamps. Buyers, auditors and insurers can verify an agent’s credentials without trusting the provider. The platform also offers file sealing, business‑seller financial checks, and integrates with existing AI workflows. Founded in 2025 by RIPA PTY LTD in Adelaide, Australia, APIR aims to bring transparency and trust to autonomous systems.
+description: APIR is the evidence record for AI agents. It provides a tamper‑evident work history for each AI, signed with Ed25519 keys and anchored by RFC 3161 timestamps. Buyers, auditors and insurers can verify an agent’s credentials without trusting the provider. The platform also offers file sealing, business‑seller financial checks, and integrates with existing AI workflows. Founded in 2025 by RIPA PTY LTD, APIR aims to bring transparency and trust to autonomous systems.
 image: https://apir.ai/images/brand/1200x1200.png
 json_schemas:
 - name: GetApiV1ProfileResponse
@@ -218,15 +247,15 @@ overview: 'APIR is listed with 2 APIs on the [APIs.io](https://apis.io/) network
   The APIR catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  APIR''s developer surface includes documentation, API reference, engineering blog, pricing, and 23 more developer resources.'
+  APIR''s developer surface includes documentation, API reference, engineering blog, pricing, and 28 more developer resources.'
 plans:
-- name: Apir Ai Plans Pricing
+- name: APIR Plans Pricing
   plan_count: 0
   slug: apir-ai-plans-pricing
-random_paper: 3
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Apir Ai Rate Limits
+  name: APIR Rate Limits
   slug: apir-ai-rate-limits
 rules:
 - authorship: generated
@@ -242,29 +271,46 @@ rules:
     warn: 1
   slug: apir-ai-rules
 scopes:
-- name: Apir Ai Scopes
+- name: APIR Scopes
   scope_count: 0
   slug: apir-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 28.7
+  band: developing
+  composite: 41.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    base: 38.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.9
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 35
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 26.1
-    developer_ergonomics: 14.3
-    discoverability: 65.0
-    operational_transparency: 7.9
-  previous_composite: 38.7
+    contract_quality: 28.9
+    developer_ergonomics: 28.6
+    discoverability: 85.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.9
   provenance:
     conformance: derived
     contracts:
@@ -278,31 +324,31 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Apir Ai Authentication
+  name: APIR Authentication
   slug: apir-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Apir Ai Domain Security
+  name: APIR Domain Security
   slug: apir-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apir Ai Vulnerability Disclosure
+  name: APIR Vulnerability Disclosure
   slug: apir-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Apir Ai Trust Center
+  name: APIR Trust Center
   slug: apir-ai-trust-center
-  summary_line: SOC 2, ISO 27001, GDPR
+  summary_line: trust center published
 slug: apir-ai
 tags:
 - Artificial Intelligence

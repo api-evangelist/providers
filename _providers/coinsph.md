@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.1
-  scored_at: '2026-11-06'
+  score: 34.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 52
   human_in_the_loop: 0
-  name: Coinsph Agentic Access
+  name: Coins.ph Agentic Access
   operation_count: 113
   slug: coinsph-agentic-access
   summary_line: 113 operations · 52 acting
@@ -53,28 +57,32 @@ apis:
   description: Account management APIs.
   name: Coins.ph Account API
   slug: coinsph-account-api
-- baseURL: https://api.pro.coins.ph
-  baseurl_source: declared
+- baseURL: https://api.coins.ph
+  baseurl_source: contract
   description: The Account Validation API from Coins.ph — 2 operation(s) for account validation.
   name: Coins.ph Account Validation API
   slug: coinsph-account-validation-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: Checkout creation and management
   name: Coins.ph Checkout API
   slug: coinsph-checkout-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: Checkout refund operations
   name: Coins.ph Checkout Refund API
   slug: coinsph-checkout-refund-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: Crypto deposit address
   name: Coins.ph Collections - Crypto API
   slug: coinsph-collections-crypto-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: QRPH code generation and management
   name: Coins.ph Collections - QRPH API
   slug: coinsph-collections-qrph-api
@@ -90,6 +98,7 @@ apis:
   slug: coinsph-disbursements-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 2
   description: General endpoints for connectivity, server time, system status, and user IP.
   name: Coins.ph General API
   slug: coinsph-general-api
@@ -100,11 +109,12 @@ apis:
   slug: coinsph-listens-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 4
   description: Market data APIs.
   name: Coins.ph Markets API
   slug: coinsph-markets-api
-- baseURL: https://api.pro.coins.ph
-  baseurl_source: declared
+- baseURL: https://ramp.pro.coins.ph
+  baseurl_source: contract
   description: Fiat-to-crypto and crypto-to-fiat ramp operations
   name: Coins.ph ON/OFF Ramp API
   slug: coinsph-on-off-ramp-api
@@ -113,8 +123,8 @@ apis:
   description: Order history and details
   name: Coins.ph Order History API
   slug: coinsph-order-history-api
-- baseURL: https://api.pro.coins.ph
-  baseurl_source: declared
+- baseURL: https://ramp.pro.coins.ph
+  baseurl_source: contract
   description: Webhook callbacks sent to the merchant's configured callback URL when order status changes
   name: Coins.ph Ramp Callback API
   slug: coinsph-ramp-callback-api
@@ -130,11 +140,13 @@ apis:
   slug: coinsph-refund-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: QR code scan-to-pay payment operations
   name: Coins.ph Scan to Pay API
   slug: coinsph-scan-to-pay-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: Spot trading operations including order placement, querying, cancellation, and trade history.
   name: Coins.ph Spot API
   slug: coinsph-spot-api
@@ -165,6 +177,7 @@ apis:
   slug: coinsph-transfers-api
 - baseURL: https://api.pro.coins.ph
   baseurl_source: declared
+  conformant_ops: 1
   description: Account balance, transfers, and utility endpoints
   name: Coins.ph Utility API
   slug: coinsph-utility-api
@@ -263,6 +276,11 @@ collections:
   name: TRADING Account Wallet API
   slug: open-coinsph-wallet-api
 common:
+- group: other
+  href: https://artifacts.apis.io/coinsph/capabilities/coinsph-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/coinsph-capability-edges.yml
 - group: start
   title: ''
   type: DeveloperPortal
@@ -414,6 +432,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/coinsph/terms/coinsph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coinsph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coinsph/privacy/coinsph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coinsph-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coinsph/eligibility/coinsph-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coinsph-eligibility.yml
 created: '2026-07-17'
 description: Coins.ph is a BSP-regulated Philippine fintech super app combining a licensed crypto exchange (Coins Pro), an e-wallet for pesos and 170+ cryptocurrencies, and a merchant/partner payments platform. Its public developer platform exposes a Partner Integration / Payment API (QRPH collections, checkout, disbursements, refunds, virtual accounts, reconciliation) and the Coins Pro exchange API (spot trading, wallets, market data, convert, sub-accounts, and a WebSocket user-data stream), plus an on/off ramp API. All requests are authenticated with an API key and HMAC-SHA256 request signing (X-COINS-APIKEY, Timestamp, Signature). Backed by Pantera Capital and Ribbit Capital.
 image: https://coins.ph/favicon.ico
@@ -422,14 +455,14 @@ modified: '2026-07-18'
 name: Coins.ph
 nav: Providers
 network: true
-overview: 'Coins.ph publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Account Validation API, Checkout API, and 23 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Payments, and Fintech.
+overview: 'Coins.ph publishes 11 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account API, Account Validation API, Checkout API, and 23 more. Tagged areas include Company, Cryptocurrency, Cryptocurrency Exchange, Payments, and Fintech.
 
 
   The Coins.ph catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coins.ph''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 26 more developer resources.'
-random_paper: 12
+  Coins.ph''s developer surface includes documentation, API reference, getting-started guide, changelog, support, engineering blog, pricing, and 30 more developer resources.'
+random_paper: 2
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -445,22 +478,39 @@ rules:
   slug: coinsph-rules
 score:
   band: strong
-  composite: 57.0
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.23
+      facet: regulatory
+      mean: 19.5
+      score: 27.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 3.18
+      facet: upsert
+      mean: 7.06
+      score: 38.9
+      weight: 0.1
+    base: 53.15
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.56
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.8
+  delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 58.9
     developer_ergonomics: 73.2
     discoverability: 78.6
-    operational_transparency: 52.6
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -468,7 +518,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - southeast-asia
-  previous_composite: 52.2
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -485,8 +541,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -494,15 +550,15 @@ score:
 screenshot: https://apis.io/screenshots/coinsph/coinsph-2026-07-25T210033.png
 security:
 - kind: authentication
-  name: Coinsph Authentication
+  name: Coins.ph Authentication
   slug: coinsph-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Coinsph Domain Security
+  name: Coins.ph Domain Security
   slug: coinsph-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Coinsph Vulnerability Disclosure
+  name: Coins.ph Vulnerability Disclosure
   slug: coinsph-vulnerability-disclosure
   summary_line: contact published
 skill_count: 4

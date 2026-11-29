@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.3
-  scored_at: '2026-11-06'
+  score: 25.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: UCD's SAML 2.0 Shibboleth Identity Provider, and the institution's only authentication surface it runs itself. It is machine-readable by definition — a federated IdP publishes SAML metadata — and is t
@@ -61,6 +65,11 @@ apis:
   slug: ucd-oai-pmh-api
 artifact_total: 13
 common:
+- group: other
+  href: https://artifacts.apis.io/ucd/capabilities/ucd-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/ucd-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -182,6 +191,11 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/ucd/privacy/ucd-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ucd-privacy-policy.yml
 coverage:
   checked: '2026-08-30'
   detail: 'University College Dublin operates no public API programme — no developer portal, no API key issuance, no OAuth authorization server, no first-party OpenAPI, no llms.txt and no security.txt on any ucd.ie host — and this profile now says so. Three institution-operated machine-readable surfaces do exist and are catalogued: the OAI-PMH 2.0 harvesting endpoint of Research Repository UCD (17,167 records, fourteen metadata formats, OpenAIRE CRIS profile), the SAML 2.0 Shibboleth IdP registered in Edugate/eduGAIN, and the UCD Digital Library''s static Dublin Core data exports. None is a hosted API product, and the single OpenAPI in this repository is DERIVED by API Evangelist from live probes of the OAI-PMH endpoint, not published by UCD. What was catalogued here on 2026-06-03 was a different institution''s contract: six per-tag OpenAPIs of the Dúchas API, whose info.contact is "Gaois / Dúchas" <eolas@duchas.ie> and whose operator is the Gaois research group at Dublin City University,
@@ -234,12 +248,12 @@ description: 'University College Dublin is Ireland''s largest university, a publ
   withdrawn by its operator and now returns HTTP 500 on every path. This profile was re-run under the university pipeline on 2026-08-30 and the previously catalogued Dúchas contracts were removed.'
 examples:
 - key_count: 3
-  name: Ucd Digital Library Facets Example
+  name: University College Dublin Digital Library Facets Example
   slug: ucd-digital-library-facets-example
 finops:
 - has_sources: true
   method: generated
-  name: Ucd Finops
+  name: University College Dublin Finops
   primary_unit: ''
   service_category: Education
   slug: ucd-finops
@@ -250,21 +264,21 @@ modified: '2026-08-30'
 name: University College Dublin
 nav: Providers
 network: true
-overview: 'University College Dublin publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, and 5 more. Tagged areas include University, Higher Education, Education, Ireland, and Europe.
+overview: 'University College Dublin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including OAI PMH API, and 5 more. Tagged areas include University, Higher Education, Education, Ireland, and Europe.
 
 
   The University College Dublin catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  University College Dublin''s developer surface includes documentation, support, engineering blog, authentication, and 24 more developer resources.'
+  University College Dublin''s developer surface includes documentation, support, engineering blog, authentication, and 26 more developer resources.'
 plans:
-- name: Ucd Plans Pricing
+- name: University College Dublin Plans Pricing
   plan_count: 2
   slug: ucd-plans-pricing
 random_paper: 4
 rate_limits:
 - limit_count: 1
-  name: Ucd Rate Limits
+  name: University College Dublin Rate Limits
   slug: ucd-rate-limits
 rules:
 - authorship: generated
@@ -281,9 +295,20 @@ rules:
   slug: ucd-rules
 score:
   band: thin
-  composite: 33.8
+  composite: 34.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 34.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.47
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
@@ -291,12 +316,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 47.6
+    contract_quality: 53.6
     developer_ergonomics: 28.6
     discoverability: 57.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -305,7 +330,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 33.8
+  previous_composite: 34.5
   provenance:
     conformance: first-party
     contracts:
@@ -318,9 +343,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -329,11 +354,11 @@ score:
 screenshot: https://apis.io/screenshots/ucd/ucd-2026-08-17T130228.png
 security:
 - kind: authentication
-  name: Ucd Authentication
+  name: University College Dublin Authentication
   slug: ucd-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Ucd Domain Security
+  name: University College Dublin Domain Security
   slug: ucd-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: ucd

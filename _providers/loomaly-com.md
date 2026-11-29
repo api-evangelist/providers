@@ -1,0 +1,277 @@
+---
+access_model:
+  confidence: low
+  label: Freemium
+  onboarding: unknown
+  pricing: freemium
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 17.9
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: 'Loomaly API as documented publicly: 2 operations. Contract generated from the documentation by API Evangelist (2026-11-17); not the provider''s own document.'
+  name: Loomaly API
+  slug: loomaly-com-api
+artifact_total: 7
+common:
+- group: commercial
+  href: https://artifacts.apis.io/loomaly-com/plans/loomaly-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/loomaly-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/loomaly-com/rules/loomaly-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/loomaly-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/loomaly-com/json-ld/loomaly-com-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/loomaly-com-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/loomaly-com/vocabulary/loomaly-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/loomaly-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/loomaly-com/data-model/loomaly-com-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/loomaly-com-data-model.yml
+- group: operate
+  href: https://artifacts.apis.io/loomaly-com/changelog/loomaly-com-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/loomaly-com-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/loomaly-com/conformance/loomaly-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/loomaly-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/loomaly-com/llms/loomaly-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/loomaly-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/loomaly-com/well-known/loomaly-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/loomaly-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/loomaly-com/hosts/loomaly-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/loomaly-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/loomaly-com/vendors/loomaly-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/loomaly-com-vendors.yml
+- group: start
+  title: ''
+  type: Login
+  url: https://loomaly.com/login
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://loomaly.com/docs/changelog
+- group: auth
+  href: https://artifacts.apis.io/loomaly-com/security/loomaly-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/loomaly-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://loomaly.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://loomaly.com/docs
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://loomaly.com/docs/mcp
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://loomaly.com/docs
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://loomaly.com/pricing
+- group: company
+  title: ''
+  type: Blog
+  url: https://loomaly.com/blog
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://loomaly.com/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://loomaly.com/terms
+coverage:
+  checked: '2026-11-17'
+  detail: Provider documentation exists but no OpenAPI, AsyncAPI, GraphQL, gRPC, or WSDL contracts were found.
+  evidence:
+  - status: 0
+    url: https://api.loomaly.com/openapi.json
+  - status: 0
+    url: https://api.loomaly.com/openapi.yaml
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-17'
+description: Loomaly provides a unified Marketing Cloud Platform (MCP) that aggregates SEO data, AI insights, and reporting tools into a single dashboard. It helps businesses monitor search performance, automate content fixes, and integrate AI assistants for actionable recommendations. The platform offers JSON‑LD viewers, schema graph tools, and customizable reporting, aiming to improve visibility and efficiency across digital marketing efforts.
+image: https://loomaly.com/og.png
+json_schemas:
+- name: GetApiHooksDeployTokenResponse
+  property_count: 4
+  slug: loomaly-com-get-api-hooks-deploy-token-response
+- name: PostApiHooksDeployTokenResponse
+  property_count: 3
+  slug: loomaly-com-post-api-hooks-deploy-token-response
+jsonld:
+- class_count: 2
+  name: Loomaly Com Context
+  property_count: 4
+  slug: loomaly-com-context
+layout: provider
+modified: '2026-11-17'
+name: Loomaly
+nav: Providers
+network: true
+overview: 'Loomaly is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, SEO, Marketing, Artificial Intelligence, and Analytics.
+
+
+  The Loomaly catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Loomaly''s developer surface includes changelog, documentation, API reference, getting-started guide, pricing, engineering blog, and 16 more developer resources.'
+plans:
+- name: Loomaly Plans Pricing
+  plan_count: 3
+  slug: loomaly-com-plans-pricing
+random_paper: 11
+rules:
+- authorship: generated
+  effective_rule_count: 74
+  extends:
+  - spectral:oas
+  name: Loomaly API Rules
+  rule_count: 33
+  severity_counts:
+    error: 31
+    hint: 0
+    info: 1
+    warn: 1
+  slug: loomaly-com-rules
+score:
+  band: thin
+  composite: 34.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 34.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.25
+  coverage:
+    artifact_dirs: 19
+    catalog_earned: 63.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 51.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 61.7
+    contract_governance: 22.0
+    contract_quality: 21.1
+    developer_ergonomics: 31.0
+    discoverability: 64.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 34.2
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Loomaly Domain Security
+  slug: loomaly-com-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: loomaly-com
+tags:
+- Company
+- SEO
+- Marketing
+- Artificial Intelligence
+- Analytics
+website: https://loomaly.com/
+---

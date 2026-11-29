@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 21.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The production 4.screen API. Automakers and mobility service providers integrate it into infotainment and navigation systems to render 4.screen content in the vehicle, and the 4.screen customer portal
@@ -160,6 +164,21 @@ common:
   title: ''
   type: ErrorCatalog
   url: errors/4screen-problem-types.yml
+- group: commercial
+  href: https://artifacts.apis.io/4screen/terms/4screen-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/4screen-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/4screen/privacy/4screen-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/4screen-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/4screen/eligibility/4screen-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/4screen-eligibility.yml
 coverage:
   checked: '2026-09-05'
   detail: 4.screen's API is real and central to the product — its own FAQ says automakers "can implement the 4screen API into their infotainment systems ... easily within days" — but api.4screen.com answers HTTP 401 AUTHENTICATION_FAILED on every path including /openapi.json, /v3/api-docs and /graphql, docs.4screen.com and developer.4screen.com do not resolve in DNS, and both the OEM page and the advertiser page replace a reference with a "Book an OEM Partnership Meeting" form. The only machine-readable contract 4.screen publishes anonymously is its Keycloak OIDC/OAuth discovery document.
@@ -187,26 +206,37 @@ network: true
 overview: '4.screen is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Advertising, AdTech, Automotive, and Mobility.
 
 
-  4.screen''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 19 more developer resources.'
+  4.screen''s developer surface includes documentation, support, engineering blog, signup flow, authentication, and 22 more developer resources.'
 plans:
-- name: 4Screen Plans Pricing
+- name: 4.screen Plans Pricing
   plan_count: 0
   slug: 4screen-plans-pricing
-random_paper: 20
+random_paper: 16
 rate_limits:
 - limit_count: 0
-  name: 4Screen Rate Limits
+  name: 4.screen Rate Limits
   slug: 4screen-rate-limits
 scopes:
-- name: 4Screen Scopes
+- name: 4.screen Scopes
   scope_count: 14
   slug: 4screen-scopes
   summary_line: 14 scopes
 score:
-  band: emerging
-  composite: 24.2
+  band: thin
+  composite: 26.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 22.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.75
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -214,12 +244,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
-    discoverability: 66.1
-    operational_transparency: 13.2
+    discoverability: 76.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -228,7 +258,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 24.2
+  previous_composite: 26.7
   provenance:
     conformance: first-party
     mcp: derived
@@ -238,8 +268,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -248,15 +278,15 @@ score:
 screenshot: https://apis.io/screenshots/4screen/4screen-2026-10-11T092127.png
 security:
 - kind: authentication
-  name: 4Screen Authentication
+  name: 4.screen Authentication
   slug: 4screen-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: 4Screen Domain Security
+  name: 4.screen Domain Security
   slug: 4screen-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 4Screen Vulnerability Disclosure
+  name: 4.screen Vulnerability Disclosure
   slug: 4screen-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: 4screen

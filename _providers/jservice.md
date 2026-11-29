@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -33,14 +36,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Jservice Agentic Access
+  name: jService Agentic Access
   operation_count: 6
   slug: jservice-agentic-access
   summary_line: 6 operations · 1 acting
@@ -114,22 +118,22 @@ created: '2026-05-28'
 description: jService is an open source Ruby on Rails trivia API that serves approximately 200,000 Jeopardy! questions, answers, and categories scraped from the J! Archive fan site. The original public deployment at jservice.io is no longer operational, but the project (sottenad/jService, MIT licensed) remains available for self-hosting against PostgreSQL. The API exposes random clues, final Jeopardy clues, filtered clue queries, category listings, single-category lookup, and invalid-clue reporting under /api/*.
 examples:
 - key_count: 4
-  name: Jservice Categories Example
+  name: jService Categories Example
   slug: jservice-categories-example
 - key_count: 4
-  name: Jservice Category Example
+  name: jService Category Example
   slug: jservice-category-example
 - key_count: 4
-  name: Jservice Clues Example
+  name: jService Clues Example
   slug: jservice-clues-example
 - key_count: 4
-  name: Jservice Final Example
+  name: jService Final Example
   slug: jservice-final-example
 - key_count: 4
-  name: Jservice Invalid Example
+  name: jService Invalid Example
   slug: jservice-invalid-example
 - key_count: 4
-  name: Jservice Random Example
+  name: jService Random Example
   slug: jservice-random-example
 image: https://avatars.githubusercontent.com/u/957383?v=4
 json_schemas:
@@ -140,10 +144,10 @@ json_schemas:
   property_count: 9
   slug: jservice-clue
 json_structures:
-- name: Jservice Category Structure
+- name: jService Category Structure
   property_count: 5
   slug: jservice-category-structure
-- name: Jservice Clue Structure
+- name: jService Clue Structure
   property_count: 8
   slug: jservice-clue-structure
 jsonld:
@@ -156,11 +160,11 @@ modified: '2026-05-30'
 name: jService
 nav: Providers
 network: true
-overview: 'jService publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Categories API, Clues API, and Moderation API. Tagged areas include Trivia, Jeopardy, Open Source, Ruby, and Ruby on Rails.
+overview: 'jService publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Categories API, Clues API, and Moderation API. Tagged areas include Trivia, Jeopardy, Open Source, Ruby, and Ruby on Rails.
 
 
   The jService catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.'
-random_paper: 19
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -187,9 +191,26 @@ rules:
   slug: jservice-rules
 score:
   band: thin
-  composite: 28.9
+  composite: 30.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.97
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 13
     catalog_earned: 63.0
     catalog_earned_first_party: 0.0
     catalog_gap: 52.0
@@ -199,11 +220,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 27.3
-    contract_quality: 58.2
+    contract_quality: 63.3
     developer_ergonomics: 21.4
-    discoverability: 66.1
-    operational_transparency: 5.3
-  previous_composite: 28.9
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 30.0
   provenance:
     agentic_access: derived
     contracts:
@@ -216,9 +237,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -226,7 +247,7 @@ score:
 screenshot: https://apis.io/screenshots/jservice/jservice-2026-06-20T183813.png
 security:
 - kind: domain-security
-  name: Jservice Domain Security
+  name: jService Domain Security
   slug: jservice-domain-security
   summary_line: no transport/DNS hardening detected
 slug: jservice

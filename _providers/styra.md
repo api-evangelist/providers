@@ -10,7 +10,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -19,24 +19,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -212,14 +216,14 @@ modified: '2026-09-16'
 name: Styra
 nav: Providers
 network: true
-overview: 'Styra publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch API, Compile API, Data API, and 2 more. Tagged areas include Company, Cybersecurity, Authorization, Policy as Code, and OPA.
+overview: 'Styra publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Batch API, Compile API, Data API, and 2 more. Tagged areas include Company, Cybersecurity, Authorization, Policy as Code, and OPA.
 
 
   The Styra catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Styra''s developer surface includes documentation, API reference, authentication, CLI, changelog, and 19 more developer resources.'
-random_paper: 11
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 86
@@ -235,9 +239,26 @@ rules:
   slug: styra-rules
 score:
   band: thin
-  composite: 30.6
+  composite: 32.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.15
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -247,11 +268,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 40.5
+    contract_quality: 46.3
     developer_ergonomics: 54.2
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 30.6
+    operational_transparency: 19.0
+  previous_composite: 32.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -268,8 +289,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,33 +24,37 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.4
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Actions API from Pypestream — 2 operation(s) for actions.
   name: Pypestream Actions API
   slug: pypestream-actions-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://api.pypestream.com/v3
+  baseurl_source: contract
   description: Advanced SDK features
   name: Pypestream Advanced API
   slug: pypestream-advanced-api
@@ -59,83 +63,83 @@ apis:
   description: The Agent API from Pypestream — 2 operation(s) for agent.
   name: Pypestream Agent API
   slug: pypestream-agent-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Annotations API from Pypestream — 2 operation(s) for annotations.
   name: Pypestream Annotations API
   slug: pypestream-annotations-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Batch Exports API from Pypestream — 7 operation(s) for batch exports.
   name: Pypestream Batch Exports API
   slug: pypestream-batch-exports-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Cohorts API from Pypestream — 3 operation(s) for cohorts.
   name: Pypestream Cohorts API
   slug: pypestream-cohorts-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://api.pypestream.com/v3
+  baseurl_source: contract
   description: SDK configuration methods
   name: Pypestream Configuration API
   slug: pypestream-configuration-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: http://middleware.pypestream.com
+  baseurl_source: contract
   description: Use the Conversation API after the escalate request
   name: Pypestream Conversations API
   slug: pypestream-conversations-api-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Dashboards API from Pypestream — 2 operation(s) for dashboards.
   name: Pypestream Dashboards API
   slug: pypestream-dashboards-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Datasets API from Pypestream — 2 operation(s) for datasets.
   name: Pypestream Datasets API
   slug: pypestream-datasets-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://api.pypestream.com/v3
+  baseurl_source: contract
   description: Control chat visibility
   name: Pypestream Display Control API
   slug: pypestream-display-control-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://engagement-api.pypestream.com
+  baseurl_source: contract
   description: API to be consumed by the 3rd party apps.
   name: Pypestream Endpoints API
   slug: pypestream-endpoints-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Event Definitions API from Pypestream — 2 operation(s) for event definitions.
   name: Pypestream Event Definitions API
   slug: pypestream-event-definitions-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://api.pypestream.com/v3
+  baseurl_source: contract
   description: Register event callbacks
   name: Pypestream Event Handlers API
   slug: pypestream-event-handlers-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Events API from Pypestream — 2 operation(s) for events.
   name: Pypestream Events API
   slug: pypestream-events-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Insights API from Pypestream — 7 operation(s) for insights.
   name: Pypestream Insights API
   slug: pypestream-insights-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: http://middleware.pypestream.com
+  baseurl_source: contract
   description: (NEW) Enhanced version of the previous Settings API
   name: Pypestream Integrations API
   slug: pypestream-integrations-api-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The KPIs API from Pypestream — 2 operation(s) for kpis.
   name: Pypestream KP Is API
   slug: pypestream-kpis-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://api.pypestream.com/v3
+  baseurl_source: contract
   description: SDK lifecycle management
   name: Pypestream Lifecycle API
   slug: pypestream-lifecycle-api
@@ -144,23 +148,23 @@ apis:
   description: The Metadata API from Pypestream — 2 operation(s) for metadata.
   name: Pypestream Metadata API
   slug: pypestream-metadata-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Organization API from Pypestream — 2 operation(s) for organization.
   name: Pypestream Organization API
   slug: pypestream-organization-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Persons API from Pypestream — 2 operation(s) for persons.
   name: Pypestream Persons API
   slug: pypestream-persons-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Projects API from Pypestream — 2 operation(s) for projects.
   name: Pypestream Projects API
   slug: pypestream-projects-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: https://analytics.pypestream.com
+  baseurl_source: contract
   description: The Property Definitions API from Pypestream — 2 operation(s) for property definitions.
   name: Pypestream Property Definitions API
   slug: pypestream-property-definitions-api
@@ -169,8 +173,8 @@ apis:
   description: (DEPRECATED) Please use the new Integrations API
   name: Pypestream Settings API
   slug: pypestream-settings-api-api
-- baseURL: https://reporting.pypestream.com/api/v2/
-  baseurl_source: declared
+- baseURL: http://middleware.pypestream.com
+  baseurl_source: contract
   description: The Settings API from Pypestream — 1 operation(s) for settings.
   name: Pypestream Settings API
   slug: pypestream-settings-api
@@ -362,6 +366,11 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: other
+  href: https://artifacts.apis.io/pypestream/privacy/pypestream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pypestream-privacy-policy.yml
 created: '2026-08-26'
 description: Pypestream is a New York based enterprise conversational and agentic AI company, founded in 2015, whose platform deploys voice and chat AI agents ("Pypes" and microapps) into Fortune 500 contact centers across insurance, health insurance, telecom and travel. Pypestream publishes a self-serve developer portal at developers.pypestream.com carrying six distinct OpenAPI-described surfaces -- a Reporting API for conversation and agent data, a Contact Center API and Middleware API for live agent escalation, an Engagement API with a Phoenix Channels WebSocket event stream for embedding chat in any channel, an Analytics API for product analytics and warehouse batch exports, and an OpenAPI-documented client-side JavaScript SDK for embedding the chat widget.
 finops:
@@ -382,18 +391,18 @@ modified: '2026-08-26'
 name: Pypestream
 nav: Providers
 network: true
-overview: 'Pypestream publishes 27 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Advanced API, Agent API, and 24 more. Tagged areas include Company, Conversational AI, AI Agents, Contact Center, and Customer Service.
+overview: 'Pypestream publishes 7 API contracts, indexed on the [APIs.io](https://apis.io/) network as 27 APIs, including Actions API, Advanced API, Agent API, and 24 more. Tagged areas include Company, Conversational AI, AI Agents, Contact Center, and Customer Service.
 
 
   The Pypestream catalog on APIs.io includes 2 event-driven AsyncAPI specifications and 1 Spectral governance ruleset.
 
 
-  Pypestream''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 30 more developer resources.'
+  Pypestream''s developer surface includes documentation, API reference, getting-started guide, authentication, support, engineering blog, signup flow, and 31 more developer resources.'
 plans:
 - name: Pypestream Plans Pricing
   plan_count: 0
   slug: pypestream-plans-pricing
-random_paper: 18
+random_paper: 6
 rate_limits:
 - limit_count: 2
   name: Pypestream Rate Limits
@@ -413,23 +422,46 @@ rules:
   slug: pypestream-rules
 score:
   band: developing
-  composite: 48.6
+  composite: 47.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.33
+      facet: regulatory
+      mean: 17.9
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.79
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.76
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.8
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 18.2
-    contract_quality: 54.8
+    contract_quality: 55.7
     developer_ergonomics: 70.8
     discoverability: 80.0
-    operational_transparency: 57.9
-  previous_composite: 44.8
+    operational_transparency: 54.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 47.8
   provenance:
     conformance: derived
     contracts:
@@ -444,9 +476,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

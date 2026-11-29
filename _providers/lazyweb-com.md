@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 45.1
-  scored_at: '2026-11-06'
+  score: 44.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 10
   human_in_the_loop: 0
-  name: Lazyweb Com Agentic Access
-  operation_count: 13
+  name: lazyweb-com Agentic Access
+  operation_count: 30
   slug: lazyweb-com-agentic-access
-  summary_line: 13 operations · 2 acting
+  summary_line: 30 operations · 10 acting
 api_count: 3
 apis:
 - baseURL: https://www.lazyweb.com
@@ -104,6 +108,7 @@ apis:
   slug: lazyweb-com-use-lazyweb-md-api
 - baseURL: https://www.lazyweb.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from lazyweb-com — 2 operation(s) for .well known.
   name: lazyweb-com .well Known API
   slug: lazyweb-com-well-known-api
@@ -230,6 +235,31 @@ common:
   title: ''
   type: Support
   url: https://www.lazyweb.com/support
+- group: commercial
+  href: https://artifacts.apis.io/lazyweb-com/terms/lazyweb-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/lazyweb-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/lazyweb-com/privacy/lazyweb-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lazyweb-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/lazyweb-com/eligibility/lazyweb-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/lazyweb-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/lazyweb-com/ai-preferences/lazyweb-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/lazyweb-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/lazyweb-com/data-license/lazyweb-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/lazyweb-com-data-license.yml
 created: '2026-10-30'
 description: Lazyweb provides an AI‑driven product growth platform that automates experimentation, data‑driven insights, and revenue optimization for SaaS companies. The service offers a free starter tier, integrates with popular tools, and showcases case studies from brands like Duolingo, Dropbox, and Airbnb. It positions itself as a no‑code solution for rapid growth testing and continuous optimization, with a public API for accessing growth metrics and experiment results.
 json_schemas:
@@ -250,21 +280,21 @@ modified: '2026-10-30'
 name: lazyweb-com
 nav: Providers
 network: true
-overview: 'lazyweb-com publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Antigravity.md API, Chatgpt.md API, Claude.md API, and 8 more. Tagged areas include Company, Software-as-a-Service, Growth, Artificial Intelligence, and No-Code.
+overview: 'lazyweb-com publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Antigravity.md API, Chatgpt.md API, Claude.md API, and 8 more. Tagged areas include Company, Software-as-a-Service, Growth, Artificial Intelligence, and No-Code.
 
 
   The lazyweb-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  lazyweb-com''s developer surface includes authentication, API reference, pricing, support, and 22 more developer resources.'
+  lazyweb-com''s developer surface includes authentication, API reference, pricing, support, and 27 more developer resources.'
 plans:
-- name: Lazyweb Com Plans Pricing
+- name: lazyweb-com Plans Pricing
   plan_count: 3
   slug: lazyweb-com-plans-pricing
-random_paper: 2
+random_paper: 12
 rate_limits:
 - limit_count: 0
-  name: Lazyweb Com Rate Limits
+  name: lazyweb-com Rate Limits
   slug: lazyweb-com-rate-limits
 rules:
 - authorship: generated
@@ -280,29 +310,46 @@ rules:
     warn: 1
   slug: lazyweb-com-rules
 scopes:
-- name: Lazyweb Com Scopes
+- name: lazyweb-com Scopes
   scope_count: 0
   slug: lazyweb-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 39.2
+  band: developing
+  composite: 47.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.64
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 66.2
     catalog_earned_first_party: 12.0
     catalog_gap: 48.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 48.5
-    developer_ergonomics: 19.6
-    discoverability: 77.5
-    operational_transparency: 5.3
-  previous_composite: 46.1
+    contract_quality: 54.8
+    developer_ergonomics: 25.6
+    discoverability: 78.3
+    operational_transparency: 9.5
+  previous_composite: 47.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -318,21 +365,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/lazyweb-com/lazyweb-com-2026-11-03T134905.png
 security:
 - kind: authentication
-  name: Lazyweb Com Authentication
+  name: lazyweb-com Authentication
   slug: lazyweb-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Lazyweb Com Domain Security
+  name: lazyweb-com Domain Security
   slug: lazyweb-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 10

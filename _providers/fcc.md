@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.8
-  scored_at: '2026-11-06'
+  score: 24.0
+  scored_at: '2026-11-28'
 api_count: 6
 apis:
 - description: Provides information about FCC-issued licenses for use of the nation's airwaves, including snapshots of license counts across different radio services such as 700 MHz, 800 MHz Cellular, AWS, PCS, BRS,
@@ -126,6 +130,7 @@ apis:
   slug: fcc-projection-api
 - baseURL: https://data.fcc.gov/api/license-view
   baseurl_source: declared
+  conformant_ops: 1
   description: Dataset catalog and resources
   name: FCC (Federal Communications Commission) Datasets API
   slug: fcc-datasets-api
@@ -257,7 +262,7 @@ description: The Federal Communications Commission provides free public REST API
 finops:
 - has_sources: false
   method: generated
-  name: Fcc Finops
+  name: FCC (Federal Communications Commission) Finops
   primary_unit: ''
   service_category: ''
   slug: fcc-finops
@@ -268,7 +273,7 @@ modified: '2026-06-13'
 name: FCC (Federal Communications Commission)
 nav: Providers
 network: true
-overview: 'FCC (Federal Communications Commission) publishes 23 API contracts indexed on the [APIs.io](https://apis.io/) network, including Am Pattern API, Antenna API, Area API, and 20 more. Tagged areas include Federal Government, Telecommunications, Radio, Broadband, and Spectrum.
+overview: 'FCC (Federal Communications Commission) publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 23 APIs, including Am Pattern API, Antenna API, Area API, and 20 more. Tagged areas include Federal Government, Telecommunications, Radio, Broadband, and Spectrum.
 
 
   The FCC (Federal Communications Commission) catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -276,13 +281,13 @@ overview: 'FCC (Federal Communications Commission) publishes 23 API contracts in
 
   FCC (Federal Communications Commission)''s developer surface includes documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Fcc Plans Pricing
+- name: FCC (Federal Communications Commission) Plans Pricing
   plan_count: 1
   slug: fcc-plans-pricing
-random_paper: 12
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Fcc Rate Limits
+  name: FCC (Federal Communications Commission) Rate Limits
   slug: fcc-rate-limits
 rules:
 - authorship: generated
@@ -299,7 +304,18 @@ rules:
   slug: fcc-rules
 score:
   band: thin
-  composite: 28.7
+  composite: 29.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.56
+      facet: regulatory
+      mean: 20.4
+      score: 3.3
+      weight: 0.15
+    base: 31.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.99
   coverage:
     artifact_dirs: 15
     catalog_earned: 46.5
@@ -307,14 +323,14 @@ score:
     catalog_gap: 68.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 13.6
-    contract_quality: 46.8
+    contract_quality: 54.7
     developer_ergonomics: 11.9
     discoverability: 71.4
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -332,9 +348,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 8.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -343,7 +359,7 @@ score:
 screenshot: https://apis.io/screenshots/fcc/fcc-2026-06-20T181103.png
 security:
 - kind: domain-security
-  name: Fcc Domain Security
+  name: FCC (Federal Communications Commission) Domain Security
   slug: fcc-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: fcc

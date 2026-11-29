@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Shibboleth / SAML 2.0 Identity Provider for institutional single sign-on, registered in GakuNin, Japan's national academic access management federation operated by NII. Advertises the Shibboleth 1.0 A
@@ -195,13 +199,18 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/tokyo-institute-of-technology/privacy/tokyo-institute-of-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tokyo-institute-of-technology-privacy-policy.yml
 created: '2026-06-03'
 description: 'Tokyo Institute of Technology (Tokyo Tech / Titech) was Japan''s leading national institute of technology and ranked #76 in the QS World University Rankings 2025. On 2024-10-01 it merged with Tokyo Medical and Dental University to form the Institute of Science Tokyo (Science Tokyo); the corporate web presence moved to isct.ac.jp while most academic and service systems still run on titech.ac.jp. Its institution-operated programmable footprint is small and, as of 2026-08-30, shrinking. There is no developer portal, no public REST API, no open-data portal and no OAuth or OpenID Connect surface anywhere on its domains. What the institution genuinely operates and we verified live is two protocol endpoints: the T2R2 research repository''s OAI-PMH 2.0 harvesting interface (oai_dc and junii2), and a Shibboleth/SAML 2.0 Identity Provider registered in GakuNin, Japan''s national academic access management federation. The first is being switched off — the operator published a discontinuation
   schedule on 2026-07-22 that ended T2R2 search on 2026-08-20 and ends T2R2 registration on 2026-10-01, moving full text to the Science Tokyo Repository on JAIRO Cloud, which is a TENANT surface run by NII and JPCOAR rather than by the university. The library discovery layer, the syllabus system, the STRDB researcher database and the TSUBAME4 supercomputer service are all real institution-run systems with human interfaces only — none of them publishes a machine-readable contract.'
 finops:
 - has_sources: true
   method: generated
-  name: Tokyo Institute Of Technology Finops
+  name: Tokyo Institute of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: tokyo-institute-of-technology-finops
@@ -217,21 +226,21 @@ modified: '2026-09-16'
 name: Tokyo Institute of Technology
 nav: Providers
 network: true
-overview: 'Tokyo Institute of Technology publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including OAI PMH API, and 3 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and Japan.
+overview: 'Tokyo Institute of Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including OAI PMH API, and 3 more. Tagged areas include Education, Higher Education, University, Institute of Technology, and Japan.
 
 
   The Tokyo Institute of Technology catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Tokyo Institute of Technology''s developer surface includes developer portal, documentation, support, engineering blog, authentication, code examples, and 26 more developer resources.'
+  Tokyo Institute of Technology''s developer surface includes developer portal, documentation, support, engineering blog, authentication, code examples, and 27 more developer resources.'
 plans:
-- name: Tokyo Institute Of Technology Plans Pricing
+- name: Tokyo Institute of Technology Plans Pricing
   plan_count: 2
   slug: tokyo-institute-of-technology-plans-pricing
-random_paper: 23
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Tokyo Institute Of Technology Rate Limits
+  name: Tokyo Institute of Technology Rate Limits
   slug: tokyo-institute-of-technology-rate-limits
 rules:
 - authorship: generated
@@ -248,9 +257,20 @@ rules:
   slug: tokyo-institute-of-technology-rules
 score:
   band: thin
-  composite: 30.4
+  composite: 30.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 28.92
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.14
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 53.5
     catalog_earned_first_party: 0.0
     catalog_gap: 61.5
@@ -258,12 +278,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 18.2
-    contract_quality: 22.3
+    contract_quality: 24.7
     developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -271,7 +291,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - japan-korea
-  previous_composite: 30.4
+  previous_composite: 30.1
   provenance:
     conformance: derived
     contracts:
@@ -284,9 +304,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -295,11 +315,11 @@ score:
 screenshot: https://apis.io/screenshots/tokyo-institute-of-technology/tokyo-institute-of-technology-2026-06-20T195440.png
 security:
 - kind: authentication
-  name: Tokyo Institute Of Technology Authentication
+  name: Tokyo Institute of Technology Authentication
   slug: tokyo-institute-of-technology-authentication
   summary_line: saml2 · 2 schemes
 - kind: domain-security
-  name: Tokyo Institute Of Technology Domain Security
+  name: Tokyo Institute of Technology Domain Security
   slug: tokyo-institute-of-technology-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tokyo-institute-of-technology

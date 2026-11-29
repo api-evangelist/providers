@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Cooperators Agentic Access
+  name: The Co-operators Agentic Access
   operation_count: 10
   slug: cooperators-agentic-access
   summary_line: 10 operations · 9 acting
@@ -196,6 +200,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/cooperators/terms/cooperators-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cooperators-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cooperators/privacy/cooperators-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cooperators-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cooperators/eligibility/cooperators-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cooperators-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cooperators/ai-preferences/cooperators-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cooperators-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cooperators/data-license/cooperators-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cooperators-data-license.yml
 created: '2026-07-25'
 description: The Co-operators is a Canadian insurance and financial services co-operative, formed in 1978 from the amalgamation of the Saskatchewan and Ontario co-operative insurers whose roots run back to the Co-operative Life Insurance Company founded in Regina in 1945. It is owned by Canadian co-operatives, credit union centrals and farm organizations rather than public shareholders, and writes multi-line property and casualty, home, auto, farm, travel and life insurance alongside group benefits, group retirement and savings, wealth management and institutional asset management, reporting more than $62 billion in assets under administration, nearly 7,000 employees and more than 2,800 licensed insurance representatives across Canada. Its API posture is partner-gated. There is no first-party developer portal on cooperators.ca — developer, developers, docs, api and partners subdomains do not resolve in DNS, and /developers, /developer, /api, /partners and /integrations all return HTTP 404
   — while the advisor and broker channel is a set of sign-in walls (lifeportal.cooperators.ca, benefitsnowlogon.cooperators.ca, basis.cooperators.ca, illustration.cumis.com). The only public API surface in the group belongs to its embedded-insurance brand Duuo, whose Duuo Platform partner APIs cover account, quote, payment and policy issuance for tenant and event insurance behind a signed partnership agreement and issued OAuth 2.0 client credentials; the developer portal Duuo advertises at developer.duuo.ca is a Postman-hosted documentation domain that returns HTTP 404 as of 2026-07-25. No ACORD, AL3 or CSIO reference was found anywhere in the company's public materials.
@@ -205,14 +234,14 @@ modified: '2026-07-25'
 name: The Co-operators
 nav: Providers
 network: true
-overview: 'The Co-operators publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Event Insurance API and Tenant Insurance API. Tagged areas include Insurance, Canada, Property and Casualty, Life Insurance, and Group Benefits.
+overview: 'The Co-operators publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Event Insurance API and Tenant Insurance API. Tagged areas include Insurance, Canada, Property and Casualty, Life Insurance, and Group Benefits.
 
 
   The The Co-operators catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  The Co-operators'' developer surface includes authentication, support, product news, engineering blog, sandbox, and 23 more developer resources.'
-random_paper: 1
+  The Co-operators'' developer surface includes authentication, support, product news, engineering blog, sandbox, and 28 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -228,9 +257,26 @@ rules:
   slug: cooperators-rules
 score:
   band: thin
-  composite: 29.9
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.93
+      facet: regulatory
+      mean: 16.6
+      score: 22.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.34
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 36.5
     catalog_earned_first_party: 0.0
     catalog_gap: 78.5
@@ -238,11 +284,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
-    contract_quality: 13.9
+    contract_quality: 15.7
     developer_ergonomics: 49.4
-    discoverability: 65.2
+    discoverability: 66.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -251,7 +297,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.9
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -267,9 +313,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 28.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -277,11 +323,11 @@ score:
 screenshot: https://apis.io/screenshots/cooperators/cooperators-2026-07-25T210405.png
 security:
 - kind: authentication
-  name: Cooperators Authentication
+  name: The Co-operators Authentication
   slug: cooperators-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Cooperators Domain Security
+  name: The Co-operators Domain Security
   slug: cooperators-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

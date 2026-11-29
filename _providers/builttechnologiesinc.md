@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 2.9
-  scored_at: '2026-11-06'
+  score: 3.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Built platform offering real‑estate finance services.
@@ -132,6 +136,36 @@ common:
   title: ''
   type: Website
   url: https://getbuilt.com
+- group: commercial
+  href: https://artifacts.apis.io/builttechnologiesinc/terms/builttechnologiesinc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/builttechnologiesinc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/builttechnologiesinc/privacy/builttechnologiesinc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/builttechnologiesinc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/builttechnologiesinc/compliance/builttechnologiesinc-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/builttechnologiesinc-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/builttechnologiesinc/eligibility/builttechnologiesinc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/builttechnologiesinc-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/builttechnologiesinc/ai-preferences/builttechnologiesinc-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/builttechnologiesinc-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/builttechnologiesinc/data-license/builttechnologiesinc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/builttechnologiesinc-data-license.yml
 coverage:
   detail: the company publishes no developer documentation host and no machine-readable contract on its own domain
   evidence:
@@ -154,31 +188,42 @@ network: true
 overview: 'Builttechnologiesinc is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Real Estate, Construction Finance, Artificial Intelligence, and Fintech.
 
 
-  Builttechnologiesinc''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 15 more developer resources.'
+  Builttechnologiesinc''s developer surface includes support, pricing, engineering blog, getting-started guide, documentation, and 21 more developer resources.'
 plans:
 - name: Builttechnologiesinc Plans Pricing
   plan_count: 1
   slug: builttechnologiesinc-plans-pricing
-random_paper: 6
+random_paper: 10
 score:
-  band: emerging
-  composite: 23.0
+  band: thin
+  composite: 31.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 31.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.21
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 18
     catalog_earned: 40.0
     catalog_earned_first_party: 8.0
     catalog_gap: 75.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 68.1
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 21.4
+    developer_ergonomics: 38.1
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 31.7
+    operational_transparency: 28.6
+  previous_composite: 31.2
   provenance:
     mcp: unknown
   regulatory:
@@ -186,10 +231,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 26.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Ikea Agentic Access
+  name: IKEA Agentic Access
   operation_count: 9
   slug: ikea-agentic-access
   summary_line: 9 operations
@@ -72,6 +76,7 @@ apis:
   slug: ikea-products-api
 - baseURL: https://www.ikea.com/{country}/{language}
   baseurl_source: declared
+  conformant_ops: 1
   description: Everything about Stores
   name: IKEA Stores API
   slug: ikea-stores-api
@@ -186,19 +191,19 @@ created: '2026-05-05'
 description: A Swedish multinational furniture and home goods retailer known for its affordable, ready-to-assemble products. Operates hundreds of stores worldwide and is the world's largest furniture retailer with a distinctive showroom-based shopping experience. IKEA does not publish an official public developer API or developer portal; the surfaces profiled here are community reverse-engineered specs of the IKEA storefront (Product Catalog, Search, Sales Item availability, After Purchase Ordering / spare parts) plus the local-network API of the DIRIGERA smart home hub. All artifacts are community-built and unofficial — they may change at any time and are not affiliated with, endorsed by, or supported by IKEA.
 examples:
 - key_count: 8
-  name: Ikea After Purchase Ordering Get Part By Id Example
+  name: IKEA After Purchase Ordering Get Part By Id Example
   slug: ikea-after-purchase-ordering-get-part-by-id-example
 - key_count: 8
-  name: Ikea Product Catalog Get Product By Id Example
+  name: IKEA Product Catalog Get Product By Id Example
   slug: ikea-product-catalog-get-product-by-id-example
 - key_count: 5
-  name: Ikea Sales Item Get Product Availability Example
+  name: IKEA Sales Item Get Product Availability Example
   slug: ikea-sales-item-get-product-availability-example
 - key_count: 3
-  name: Ikea Search Find Products Example
+  name: IKEA Search Find Products Example
   slug: ikea-search-find-products-example
 - key_count: 3
-  name: Ikea Search Find Products Paginated Example
+  name: IKEA Search Find Products Paginated Example
   slug: ikea-search-find-products-paginated-example
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ikea.png
 json_schemas:
@@ -266,67 +271,67 @@ json_schemas:
   property_count: 31
   slug: ikea-search-product
 json_structures:
-- name: Ikea After Purchase Ordering Part Structure
+- name: IKEA After Purchase Ordering Part Structure
   property_count: 8
   slug: ikea-after-purchase-ordering-part-structure
-- name: Ikea After Purchase Ordering Product Parts Structure
+- name: IKEA After Purchase Ordering Product Parts Structure
   property_count: 5
   slug: ikea-after-purchase-ordering-product-parts-structure
-- name: Ikea After Purchase Ordering Search Part Structure
+- name: IKEA After Purchase Ordering Search Part Structure
   property_count: 9
   slug: ikea-after-purchase-ordering-search-part-structure
-- name: Ikea After Purchase Ordering Status Structure
+- name: IKEA After Purchase Ordering Status Structure
   property_count: 0
   slug: ikea-after-purchase-ordering-status-structure
-- name: Ikea Product Catalog Category Structure
+- name: IKEA Product Catalog Category Structure
   property_count: 5
   slug: ikea-product-catalog-category-structure
-- name: Ikea Product Catalog Product Details Structure
+- name: IKEA Product Catalog Product Details Structure
   property_count: 15
   slug: ikea-product-catalog-product-details-structure
-- name: Ikea Product Catalog Store Structure
+- name: IKEA Product Catalog Store Structure
   property_count: 18
   slug: ikea-product-catalog-store-structure
-- name: Ikea Sales Item Availability Envelope Structure
+- name: IKEA Sales Item Availability Envelope Structure
   property_count: 5
   slug: ikea-sales-item-availability-envelope-structure
-- name: Ikea Sales Item Availability Error Structure
+- name: IKEA Sales Item Availability Error Structure
   property_count: 3
   slug: ikea-sales-item-availability-error-structure
-- name: Ikea Sales Item Availability Structure
+- name: IKEA Sales Item Availability Structure
   property_count: 6
   slug: ikea-sales-item-availability-structure
-- name: Ikea Sales Item Class Unit Key Structure
+- name: IKEA Sales Item Class Unit Key Structure
   property_count: 2
   slug: ikea-sales-item-class-unit-key-structure
-- name: Ikea Sales Item Expand Option Structure
+- name: IKEA Sales Item Expand Option Structure
   property_count: 0
   slug: ikea-sales-item-expand-option-structure
-- name: Ikea Sales Item Item Key Structure
+- name: IKEA Sales Item Item Key Structure
   property_count: 2
   slug: ikea-sales-item-item-key-structure
-- name: Ikea Sales Item Item Type Structure
+- name: IKEA Sales Item Item Type Structure
   property_count: 0
   slug: ikea-sales-item-item-type-structure
-- name: Ikea Sales Item Sales Location Structure
+- name: IKEA Sales Item Sales Location Structure
   property_count: 3
   slug: ikea-sales-item-sales-location-structure
-- name: Ikea Search Category Structure
+- name: IKEA Search Category Structure
   property_count: 4
   slug: ikea-search-category-structure
-- name: Ikea Search Common Properties Structure
+- name: IKEA Search Common Properties Structure
   property_count: 2
   slug: ikea-search-common-properties-structure
-- name: Ikea Search Item Type Structure
+- name: IKEA Search Item Type Structure
   property_count: 0
   slug: ikea-search-item-type-structure
-- name: Ikea Search More Products Envelope Structure
+- name: IKEA Search More Products Envelope Structure
   property_count: 1
   slug: ikea-search-more-products-envelope-structure
-- name: Ikea Search Product List Page Envelope Structure
+- name: IKEA Search Product List Page Envelope Structure
   property_count: 9
   slug: ikea-search-product-list-page-envelope-structure
-- name: Ikea Search Product Structure
+- name: IKEA Search Product Structure
   property_count: 31
   slug: ikea-search-product-structure
 jsonld:
@@ -351,14 +356,14 @@ modified: '2026-05-30'
 name: IKEA
 nav: Providers
 network: true
-overview: 'IKEA publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Availability API, Categories API, Parts API, and 3 more. Tagged areas include Retail, Home Furnishings, Consumer Products, Open Source, and Community.
+overview: 'IKEA publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Availability API, Categories API, Parts API, and 3 more. Tagged areas include Retail, Home Furnishings, Consumer Products, Open Source, and Community.
 
 
   The IKEA catalog on APIs.io includes 4 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
   IKEA''s developer surface includes authentication, engineering blog, code examples, and 15 more developer resources.'
-random_paper: 2
+random_paper: 20
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -385,9 +390,20 @@ rules:
   slug: ikea-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 36.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 35.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.13
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 50.5
     catalog_earned_first_party: 0.0
     catalog_gap: 64.5
@@ -397,11 +413,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 61.3
+    contract_quality: 68.7
     developer_ergonomics: 40.5
     discoverability: 62.5
-    operational_transparency: 13.2
-  previous_composite: 34.1
+    operational_transparency: 14.3
+  previous_composite: 36.1
   provenance:
     agentic_access: derived
     contracts:
@@ -415,8 +431,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -425,15 +441,15 @@ score:
 screenshot: https://apis.io/screenshots/ikea/ikea-2026-10-11T105636.png
 security:
 - kind: authentication
-  name: Ikea Authentication
+  name: IKEA Authentication
   slug: ikea-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Ikea Domain Security
+  name: IKEA Domain Security
   slug: ikea-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ikea Vulnerability Disclosure
+  name: IKEA Vulnerability Disclosure
   slug: ikea-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ikea

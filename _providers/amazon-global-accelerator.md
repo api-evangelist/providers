@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,6 +8,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 33.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 39
+- acting_count: 49
   human_in_the_loop: 0
   name: Amazon Global Accelerator Agentic Access
-  operation_count: 49
+  operation_count: 62
   slug: amazon-global-accelerator-agentic-access
-  summary_line: 49 operations · 39 acting
-api_count: 1
+  summary_line: 62 operations · 49 acting
+api_count: 3
 apis:
 - baseURL: https://globalaccelerator.amazonaws.com
   baseurl_source: declared
@@ -63,7 +68,7 @@ apis:
   description: The Global Accelerator Operations API from Amazon Global Accelerator — 2 operation(s) for global accelerator operations.
   name: Amazon Global Accelerator Global Accelerator Operations API
   slug: amazon-global-accelerator-operations-api
-artifact_total: 624
+artifact_total: 638
 collections:
 - collection_type: postman
   name: 'AWS Global Accelerator #X Amz Target=GlobalAccelerator V20180706.AddCustomRoutingEndpoints #X Amz Target=GlobalAccelerator V20180706.AddCustomRoutingEndpoints #X Amz Target=GlobalAccelerator V20180706.AddCustomRoutingEndpoints API'
@@ -363,6 +368,107 @@ collections:
   name: AWS Global Accelerator
   slug: open-amazon-global-accelerator
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/rules/amazon-global-accelerator-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-global-accelerator-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/rules/amazon-global-accelerator-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-global-accelerator-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/rules/amazon-global-accelerator-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-global-accelerator-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/vocabulary/amazon-global-accelerator-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-global-accelerator-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/data-model/amazon-global-accelerator-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-global-accelerator-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-global-accelerator/cli/amazon-global-accelerator-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-global-accelerator-cli.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/conventions/amazon-global-accelerator-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-global-accelerator-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/conventions/amazon-global-accelerator-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-global-accelerator-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/lifecycle/amazon-global-accelerator-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-global-accelerator-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/errors/amazon-global-accelerator-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-global-accelerator-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-global-accelerator/conformance/amazon-global-accelerator-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-global-accelerator-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-global-accelerator/llms/amazon-global-accelerator-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-global-accelerator-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-global-accelerator/well-known/amazon-global-accelerator-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-global-accelerator-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-global-accelerator/well-known/amazon-global-accelerator-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-global-accelerator-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-global-accelerator/hosts/amazon-global-accelerator-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-global-accelerator-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-global-accelerator/vendors/amazon-global-accelerator-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-global-accelerator-vendors.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: auth
+  href: https://artifacts.apis.io/amazon-global-accelerator/security/amazon-global-accelerator-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-global-accelerator-trust-center.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-global-accelerator/rate-limits/amazon-global-accelerator-rate-limits.yml
   title: ''
@@ -419,6 +525,10 @@ common:
   title: ''
   type: Portal
   url: https://console.aws.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/global-accelerator/latest/dg/getting-started.html
 - group: docs
   title: ''
   type: Documentation
@@ -469,6 +579,26 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-global-accelerator-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-global-accelerator/terms/amazon-global-accelerator-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-global-accelerator-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-global-accelerator/privacy/amazon-global-accelerator-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-global-accelerator-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-global-accelerator/ai-preferences/amazon-global-accelerator-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-global-accelerator-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-global-accelerator/data-license/amazon-global-accelerator-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/amazon-global-accelerator-data-license.yml
 created: '2024-01-15'
 description: Amazon Global Accelerator is a networking service that improves the performance and availability of applications with local or global users. It provides static IP addresses that act as a fixed entry point to your applications and uses the AWS global network to optimize the path from users to applications, improving performance by up to 60%.
 examples:
@@ -849,9 +979,45 @@ integrations:
 - description: Provision Global Accelerator resources using infrastructure templates.
   name: AWS CloudFormation
 json_schemas:
+- name: AdvertiseByoipCidrRequest
+  property_count: 1
+  slug: amazon-global-accelerator-advertise-byoip-cidr-request
+- name: AllowCustomRoutingTrafficRequest
+  property_count: 5
+  slug: amazon-global-accelerator-allow-custom-routing-traffic-request
+- name: CreateCrossAccountAttachmentRequest
+  property_count: 5
+  slug: amazon-global-accelerator-create-cross-account-attachment-request
+- name: DeleteCrossAccountAttachmentRequest
+  property_count: 1
+  slug: amazon-global-accelerator-delete-cross-account-attachment-request
+- name: DenyCustomRoutingTrafficRequest
+  property_count: 5
+  slug: amazon-global-accelerator-deny-custom-routing-traffic-request
+- name: DescribeCrossAccountAttachmentRequest
+  property_count: 1
+  slug: amazon-global-accelerator-describe-cross-account-attachment-request
+- name: ListCrossAccountAttachmentsRequest
+  property_count: 2
+  slug: amazon-global-accelerator-list-cross-account-attachments-request
+- name: ListCrossAccountAttachmentsResponse
+  property_count: 2
+  slug: amazon-global-accelerator-list-cross-account-attachments-response
+- name: ListCrossAccountResourcesRequest
+  property_count: 4
+  slug: amazon-global-accelerator-list-cross-account-resources-request
+- name: ListCrossAccountResourcesResponse
+  property_count: 2
+  slug: amazon-global-accelerator-list-cross-account-resources-response
+- name: ProvisionByoipCidrRequest
+  property_count: 2
+  slug: amazon-global-accelerator-provision-byoip-cidr-request
 - name: Amazon Global Accelerator
   property_count: 9
   slug: amazon-global-accelerator
+- name: UpdateCrossAccountAttachmentRequest
+  property_count: 6
+  slug: amazon-global-accelerator-update-cross-account-attachment-request
 - name: AcceleratorAttributes
   property_count: 3
   slug: global-accelerator-accelerator-attributes
@@ -2012,20 +2178,20 @@ modified: '2026-09-16'
 name: Amazon Global Accelerator
 nav: Providers
 network: true
-overview: 'Amazon Global Accelerator publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: AWS Global Accelerator API, Global Accelerator Cross Account Attachment API, and Global Accelerator Operations API. Tagged areas include Availability, Amazon Web Services, CDN, Global, and Load Balancing.
+overview: 'Amazon Global Accelerator is listed with 3 APIs on the [APIs.io](https://apis.io/) network: AWS Global Accelerator API, Global Accelerator Cross Account Attachment API, and Global Accelerator Operations API. Tagged areas include Availability, Amazon Web Services, CDN, Global, and Load Balancing.
 
 
-  The Amazon Global Accelerator catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Global Accelerator catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Global Accelerator''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 17 more developer resources.'
+  Amazon Global Accelerator''s developer surface includes CLI, signup flow, pricing, authentication, developer portal, getting-started guide, documentation, and 43 more developer resources.'
 plans:
 - name: Amazon Global Accelerator Plans Pricing
   plan_count: 7
   slug: amazon-global-accelerator-plans-pricing
 random_paper: 22
 rate_limits:
-- limit_count: 5
+- limit_count: 13
   name: Amazon Global Accelerator Rate Limits
   slug: amazon-global-accelerator-rate-limits
 rules:
@@ -2041,6 +2207,18 @@ rules:
     warn: 4
   slug: amazon-global-accelerator-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon Global Accelerator API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: amazon-global-accelerator-rules
+- authorship: generated
   effective_rule_count: 61
   extends:
   - spectral:oas
@@ -2053,23 +2231,40 @@ rules:
     warn: 11
   slug: amazon-global-accelerator-spectral-rules
 score:
-  band: strong
-  composite: 59.4
+  band: exemplar
+  composite: 72.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 70.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.38
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 74.4
-    catalog_earned_first_party: 12.0
-    catalog_gap: 40.6
+    artifact_dirs: 44
+    catalog_earned: 90.0
+    catalog_earned_first_party: 24.0
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 27.3
-    contract_quality: 62.5
-    developer_ergonomics: 53.6
-    discoverability: 66.1
-    operational_transparency: 36.8
+    access_clarity: 93.6
+    contract_governance: 31.8
+    contract_quality: 75.4
+    developer_ergonomics: 60.7
+    discoverability: 91.1
+    operational_transparency: 57.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -2077,22 +2272,24 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - global
-  previous_composite: 58.6
+  previous_composite: 72.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 66.7
-      total: 3
+      marker_coverage: 75.0
+      total: 4
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -2110,7 +2307,11 @@ security:
 - kind: vulnerability-disclosure
   name: Amazon Global Accelerator Vulnerability Disclosure
   slug: amazon-global-accelerator-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Global Accelerator Trust Center
+  slug: amazon-global-accelerator-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-global-accelerator
 tags:
 - Availability

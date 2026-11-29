@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -90,6 +94,31 @@ common:
   title: ''
   type: Compliance
   url: https://trust.pindrop.com/
+- group: commercial
+  href: https://artifacts.apis.io/pindrop-security/terms/pindrop-security-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pindrop-security-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pindrop-security/privacy/pindrop-security-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pindrop-security-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pindrop-security/eligibility/pindrop-security-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pindrop-security-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/pindrop-security/ai-preferences/pindrop-security-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/pindrop-security-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/pindrop-security/data-license/pindrop-security-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pindrop-security-data-license.yml
 created: '2026-07-17'
 description: Pindrop is an Atlanta-based voice security and identity company founded in 2011 by Georgia Tech researchers. Its "Real Human + Right Human" platform detects deepfakes, prevents fraud, and authenticates callers across voice, video, and digital channels for contact centers and virtual meetings. Core products are Pindrop Pulse (deepfake and synthetic-voice detection), Pindrop Protect (near real-time fraud risk assessment), and Pindrop Passport (multifactor voice, device, and behavioral authentication, including VeriCall technology). Pindrop holds 300+ patents and integrates with contact-center and meeting platforms such as Amazon Connect, Genesys, Five9, NICE, Cisco Webex, Zoom, and Microsoft Teams. The company is an enterprise, sales-led vendor and does not publish a self-serve public developer portal or open API.
 image: https://www.pindrop.com/wp-content/themes/pindrop-theme/assets/img/pindrop-logo-orange-no-space.svg
@@ -101,13 +130,24 @@ network: true
 overview: 'Pindrop Security is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Voice, Authentication, and Fraud Prevention.
 
 
-  Pindrop Security''s developer surface includes support, engineering blog, privacy policy, signup flow, and 8 more developer resources.'
-random_paper: 17
+  Pindrop Security''s developer surface includes support, engineering blog, privacy policy, signup flow, and 13 more developer resources.'
+random_paper: 7
 score:
   band: emerging
-  composite: 16.6
+  composite: 17.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.84
+      facet: regulatory
+      mean: 17.9
+      score: 12.3
+      weight: 0.15
+    base: 18.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.8
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -115,12 +155,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
-    discoverability: 48.2
-    operational_transparency: 2.6
+    discoverability: 55.4
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -128,15 +168,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 16.6
+  previous_composite: 17.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 17.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

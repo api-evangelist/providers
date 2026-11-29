@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Balto's Call Data API gives customers programmatic access to their historical call records so they can transfer, analyse and activate that data in a CRM, data warehouse or any system that accepts API-
@@ -127,6 +131,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/balto-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/balto/terms/balto-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/balto-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/balto/privacy/balto-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/balto-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/balto/compliance/balto-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/balto-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/balto/eligibility/balto-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/balto-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/balto/data-license/balto-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/balto-data-license.yml
 coverage:
   checked: '2026-08-14'
   detail: Balto's ReadMe-hosted Docs Hub at docs.balto.ai HTTP 302s every path — including /reference and /openapi.json — to https://login.balto.ai/?redirect=, and Balto's own Download & Support page states the hub holding its "Full API Documentation" is "available exclusively to current customers with Balto Cloud login credentials".
@@ -153,21 +182,32 @@ network: true
 overview: 'Balto is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Contact Center, Conversation Intelligence, and Agent Assist.
 
 
-  Balto''s developer surface includes documentation, support, engineering blog, signup flow, and 15 more developer resources.'
+  Balto''s developer surface includes documentation, support, engineering blog, signup flow, and 20 more developer resources.'
 plans:
 - name: Balto Plans Pricing
   plan_count: 0
   slug: balto-plans-pricing
-random_paper: 2
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Balto Rate Limits
   slug: balto-rate-limits
 score:
-  band: emerging
-  composite: 25.3
+  band: thin
+  composite: 26.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.22
+      facet: regulatory
+      mean: 17.9
+      score: 16.4
+      weight: 0.15
+    base: 26.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.32
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -175,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 25.3
+    operational_transparency: 19.0
+  previous_composite: 26.3
   provenance:
     conformance: first-party
   regulatory:
@@ -193,9 +233,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

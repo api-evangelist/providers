@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.2
-  scored_at: '2026-11-06'
+  score: 37.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 37
-  human_in_the_loop: 9
-  name: Secure Flows Com Agentic Access
-  operation_count: 65
+- acting_count: 30
+  human_in_the_loop: 8
+  name: secure-flows-com Agentic Access
+  operation_count: 59
   slug: secure-flows-com-agentic-access
-  summary_line: 65 operations · 37 acting · 9 human-in-the-loop
+  summary_line: 59 operations · 30 acting · 8 human-in-the-loop
 api_count: 4
 apis:
 - baseURL: https://www.secure-flows.com/api/v1
@@ -82,7 +86,7 @@ apis:
   description: Workspace user directory (ADMIN/OWNER)
   name: secure-flows-com Users API
   slug: secure-flows-com-users-api
-artifact_total: 30
+artifact_total: 32
 common:
 - group: agent
   href: https://artifacts.apis.io/secure-flows-com/agentic-access/secure-flows-com-agentic-access.yml
@@ -190,10 +194,38 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.secure-flows.com/docs/legal/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/secure-flows-com/terms/secure-flows-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/secure-flows-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/secure-flows-com/privacy/secure-flows-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/secure-flows-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/secure-flows-com/eligibility/secure-flows-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/secure-flows-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/secure-flows-com/ai-preferences/secure-flows-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/secure-flows-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/secure-flows-com/data-license/secure-flows-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/secure-flows-com-data-license.yml
 created: '2026-10-30'
 description: Secure Flows provides encrypted storage, tenant isolation, hosted login, and session management for no‑code applications, enabling developers to add secure user data handling without building authentication or encryption themselves. The platform offers APIs for data storage, user management, and integration with AI assistants, emphasizing privacy, compliance, and easy integration.
 image: https://www.secure-flows.com/favicon.png
 json_schemas:
+- name: ApiAccessLogPageResponse
+  property_count: 5
+  slug: secure-flows-com-api-access-log-page-response
 - name: AssistantChatRequest
   property_count: 1
   slug: secure-flows-com-assistant-chat-request
@@ -227,6 +259,9 @@ json_schemas:
 - name: UserDto
   property_count: 8
   slug: secure-flows-com-user-dto
+- name: WorkspaceAuditEventPageResponse
+  property_count: 5
+  slug: secure-flows-com-workspace-audit-event-page-response
 - name: WorkspaceBillingResponse
   property_count: 17
   slug: secure-flows-com-workspace-billing-response
@@ -247,18 +282,18 @@ modified: '2026-10-30'
 name: secure-flows-com
 nav: Providers
 network: true
-overview: 'secure-flows-com publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Optional API, AI Safe API, Applications API, and 4 more. Tagged areas include Company, Security, Data-Encryption, No-Code, and Authentication.
+overview: 'secure-flows-com publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including AI Optional API, AI Safe API, Applications API, and 4 more. Tagged areas include Company, Security, Data-Encryption, No-Code, and Authentication.
 
 
   The secure-flows-com catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  secure-flows-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
+  secure-flows-com''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Secure Flows Com Plans Pricing
+- name: secure-flows-com Plans Pricing
   plan_count: 0
   slug: secure-flows-com-plans-pricing
-random_paper: 3
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -273,21 +308,38 @@ rules:
     warn: 3
   slug: secure-flows-com-rules
 score:
-  band: thin
-  composite: 36.1
+  band: developing
+  composite: 46.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.09
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 22.0
-    contract_quality: 59.6
-    developer_ergonomics: 36.2
+    contract_quality: 67.0
+    developer_ergonomics: 54.0
     discoverability: 80.0
     operational_transparency: 0.0
   needs_work:
@@ -296,7 +348,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 43.4
+  previous_composite: 46.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -312,21 +364,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/secure-flows-com/secure-flows-com-2026-11-03T142936.png
 security:
 - kind: authentication
-  name: Secure Flows Com Authentication
+  name: secure-flows-com Authentication
   slug: secure-flows-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Secure Flows Com Domain Security
+  name: secure-flows-com Domain Security
   slug: secure-flows-com-domain-security
   summary_line: TLSv1.3
 skill_count: 3

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -95,6 +99,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kafene-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/kafene/terms/kafene-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kafene-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kafene/privacy/kafene-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kafene-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kafene/eligibility/kafene-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kafene-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kafene/ai-preferences/kafene-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kafene-ai-preferences.yml
 created: '2026-08-01'
 description: Kafene is a New York-based point-of-sale financing platform that lets retailers offer transparent lease-to-own (LTO) purchase options to prime and non-prime consumers. Founded in 2019 by Neal Desai and James Schuler, the company underwrites shoppers with an AI-driven risk model that pulls 20,000+ data points to return an approval — up to $5,000 — in seconds, then pays the merchant directly on delivery confirmation while the customer pays weekly or biweekly until ownership. Merchants originate applications from their in-store POS or by sending a text-to-apply link; consumers manage leases and payments in a self-service dashboard. Kafene raised a ~$31M Series B and reaches merchants through financing-waterfall networks such as Versatile Credit and LendPro. As of the 2026-08-01 enrichment probe Kafene publishes no public developer program, no OpenAPI/GraphQL/MCP contract, no SDKs, and no /.well-known discovery surface; its merchant and consumer surfaces are authenticated single-page
   web applications and integration is arranged through Kafene's partner team, not self-serve documentation.
@@ -111,13 +135,24 @@ network: true
 overview: 'Kafene is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Fintech, Lease-to-Own, and Point-of-Sale.
 
 
-  Kafene''s developer surface includes support, FAQ, engineering blog, signup flow, and 9 more developer resources.'
-random_paper: 18
+  Kafene''s developer surface includes support, FAQ, engineering blog, signup flow, and 13 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 13.6
+  composite: 14.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.44
+      facet: regulatory
+      mean: 16.6
+      score: 7.0
+      weight: 0.15
+    base: 15.5
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.06
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -125,7 +160,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -138,7 +173,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 13.6
+  previous_composite: 14.1
   provenance:
     mcp: first-party
   regulatory:
@@ -146,9 +181,9 @@ score:
     matched_via: tags
     regime: Insurance
     regime_id: insurance
-    score: 12.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

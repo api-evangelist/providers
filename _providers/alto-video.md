@@ -22,26 +22,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 31.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Alto API as documented publicly: 31 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
@@ -167,6 +171,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://alto.video/privacy
+- group: commercial
+  href: https://artifacts.apis.io/alto-video/terms/alto-video-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/alto-video-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/alto-video/privacy/alto-video-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/alto-video-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/alto-video/eligibility/alto-video-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/alto-video-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/alto-video/ai-preferences/alto-video-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/alto-video-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/alto-video/data-license/alto-video-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/alto-video-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -214,12 +243,12 @@ overview: 'Alto is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Alto catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Alto''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 19 more developer resources.'
+  Alto''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, support, engineering blog, and 24 more developer resources.'
 plans:
-- name: Alto Video Plans Pricing
+- name: Alto Plans Pricing
   plan_count: 4
   slug: alto-video-plans-pricing
-random_paper: 4
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 52
@@ -234,24 +263,41 @@ rules:
     warn: 0
   slug: alto-video-rules
 score:
-  band: thin
-  composite: 34.4
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    base: 44.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.94
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 25
     catalog_earned: 69.0
     catalog_earned_first_party: 12.0
     catalog_gap: 46.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 19.7
-    contract_quality: 24.7
-    developer_ergonomics: 29.8
-    discoverability: 57.1
-    operational_transparency: 13.2
-  previous_composite: 44.7
+    contract_quality: 27.4
+    developer_ergonomics: 47.6
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 46.9
   provenance:
     conformance: derived
     contracts:
@@ -265,25 +311,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Alto Video Authentication
+  name: Alto Authentication
   slug: alto-video-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Alto Video Domain Security
+  name: Alto Domain Security
   slug: alto-video-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Alto Video Vulnerability Disclosure
+  name: Alto Vulnerability Disclosure
   slug: alto-video-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: alto-video

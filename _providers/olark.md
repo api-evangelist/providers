@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 43.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 15
   human_in_the_loop: 0
@@ -55,26 +59,81 @@ apis:
   baseurl_source: declared
   description: Chatbox visibility and lifecycle
   name: Olark Box API
+  phrasing_intents:
+  - id: postBoxShow
+    intent: Show the chat box
+    question: How do I make the chat box appear on my site?
+  - id: postBoxHide
+    intent: Hide the chat box
+    question: How do I hide the chat box?
+  - id: postBoxExpand
+    intent: Expand the chat box
+    question: How do I expand the chat box to full size?
+  - id: postBoxShrink
+    intent: Shrink the chat box
+    question: How do I shrink the chat box back to a small icon?
+  - id: postBoxSetLocale
+    intent: Set the chat box language
+    question: How do I change the chat box language?
+  phrasing_ops: 5
   slug: olark-box-api
 - baseURL: https://www.olark.com/api
   baseurl_source: declared
   description: Chat conversation and operator control
   name: Olark Chat API
+  phrasing_intents:
+  - id: postChatSendMessageToVisitor
+    intent: Send a message to the chat visitor
+    question: How do I send a message to the visitor in the live chat?
+  - id: postChatSetOperatorGroup
+    intent: Route chat to an operator group
+    question: How do I send a chat to a specific operator group?
+  - id: postChatOnBeginConversation
+    intent: Respond when a chat begins
+    question: How do I run code when a visitor starts a chat?
+  phrasing_ops: 3
   slug: olark-chat-api
 - baseURL: https://www.olark.com/api
   baseurl_source: declared
   description: Pre-load configuration
   name: Olark Configure API
+  phrasing_intents:
+  - id: postConfigure
+    intent: Set a chatbox configuration value
+    question: How do I position the chatbox in the corner of my site?
+  - id: postIdentify
+    intent: Initialize the chatbox with a site ID
+    question: How do I start the chatbox for my site?
+  phrasing_ops: 2
   slug: olark-configure-api
 - baseURL: https://www.olark.com/api
   baseurl_source: declared
   description: Targeted chat rules
   name: Olark Rules API
+  phrasing_intents:
+  - id: postRulesDefineRule
+    intent: Define a chat rule
+    question: How do I define a new rule for the chat widget?
+  phrasing_ops: 1
   slug: olark-rules-api
 - baseURL: https://www.olark.com/api
   baseurl_source: declared
   description: Visitor profile updates
   name: Olark Visitor API
+  phrasing_intents:
+  - id: postVisitorGetDetails
+    intent: Get the chat visitor's details
+    question: What name and email is the chat visitor showing?
+  - id: postVisitorUpdateFullName
+    intent: Set the chat visitor's full name
+    question: How do I change the name the chat visitor shows?
+  - id: postVisitorUpdateEmailAddress
+    intent: Set the chat visitor's email
+    question: How do I change the email the chat visitor gave?
+  - id: postVisitorUpdatePhoneNumber
+    intent: Set the chat visitor's phone number
+    question: How do I change the phone number the chat visitor gave?
+  phrasing_ops: 4
   slug: olark-visitor-api
 artifact_total: 18
 collections:
@@ -166,14 +225,14 @@ modified: '2026-05-11'
 name: Olark
 nav: Providers
 network: true
-overview: 'Olark publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Box API, Chat API, Configure API, and 3 more. Tagged areas include Live Chat, Customer Service, Chatbots, Customer Engagement, and Messaging.
+overview: 'Olark publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Box API, Chat API, Configure API, and 3 more. Tagged areas include Live Chat, Customer Service, Chatbots, Customer Engagement, and Messaging.
 
 
   The Olark catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Olark''s developer surface includes authentication, documentation, pricing, signup flow, engineering blog, and 8 more developer resources.'
-random_paper: 9
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -189,9 +248,26 @@ rules:
   slug: olark-rules
 score:
   band: thin
-  composite: 31.4
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.04
+      facet: regulatory
+      mean: 17.9
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.79
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -199,13 +275,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 44.2
+    contract_quality: 50.1
     developer_ergonomics: 31.0
-    discoverability: 68.3
-    operational_transparency: 13.2
-  previous_composite: 31.4
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 32.8
   provenance:
     agentic_access: derived
     contracts:
@@ -220,8 +296,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

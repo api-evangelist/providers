@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.7
-  scored_at: '2026-11-06'
+  score: 25.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
@@ -221,7 +225,7 @@ modified: '2026-07-12'
 name: Fortnox
 nav: Providers
 network: true
-overview: 'Fortnox publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Topics WebSocket API, Accounts API, Articles API, and 9 more. Tagged areas include Accounting, ERP, Invoicing, Bookkeeping, and Sweden.
+overview: 'Fortnox publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Topics WebSocket API, Accounts API, Articles API, and 9 more. Tagged areas include Accounting, ERP, Invoicing, Bookkeeping, and Sweden.
 
 
   The Fortnox catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
@@ -232,7 +236,7 @@ plans:
 - name: Fortnox Plans Pricing
   plan_count: 6
   slug: fortnox-plans-pricing
-random_paper: 16
+random_paper: 4
 rate_limits:
 - limit_count: 2
   name: Fortnox Rate Limits
@@ -252,7 +256,24 @@ rules:
   slug: fortnox-asyncapi-spectral-rules
 score:
   band: thin
-  composite: 27.9
+  composite: 27.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.37
   coverage:
     artifact_dirs: 17
     catalog_earned: 46.5
@@ -262,12 +283,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
     contract_quality: 54.4
     developer_ergonomics: 25.0
-    discoverability: 66.1
-    operational_transparency: 5.3
+    discoverability: 73.2
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -276,7 +297,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 27.9
+  previous_composite: 27.4
   provenance:
     agentic_access: derived
     contracts:
@@ -289,9 +310,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

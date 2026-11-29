@@ -1,0 +1,249 @@
+---
+access_model:
+  confidence: medium
+  gated: none
+  gated_source:
+  - onboarding
+  label: Paid · Self-serve signup
+  onboarding: self-serve
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - authentication
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: bearer
+    consent_identity: false
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 15.1
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: 'PeekPanda API as documented publicly: 89 operations. Contract generated from the documentation by API Evangelist (2026-11-20); not the provider''s own document.'
+  name: PeekPanda API
+  slug: peekpanda-com-api
+artifact_total: 5
+common:
+- group: commercial
+  href: https://artifacts.apis.io/peekpanda-com/plans/peekpanda-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/peekpanda-com-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/peekpanda-com/rules/peekpanda-com-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/peekpanda-com-rules.yml
+- group: design
+  href: https://artifacts.apis.io/peekpanda-com/vocabulary/peekpanda-com-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/peekpanda-com-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/peekpanda-com/conventions/peekpanda-com-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/peekpanda-com-conventions.yml
+- group: auth
+  href: https://artifacts.apis.io/peekpanda-com/authentication/peekpanda-com-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/peekpanda-com-authentication.yml
+- group: design
+  href: https://artifacts.apis.io/peekpanda-com/conformance/peekpanda-com-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/peekpanda-com-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/peekpanda-com/llms/peekpanda-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/peekpanda-com-llms.txt
+- group: other
+  href: https://artifacts.apis.io/peekpanda-com/hosts/peekpanda-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/peekpanda-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/peekpanda-com/vendors/peekpanda-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/peekpanda-com-vendors.yml
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://peekpanda.com/docs/api-reference
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://peekpanda.com/docs/quickstart
+- group: auth
+  href: https://artifacts.apis.io/peekpanda-com/security/peekpanda-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/peekpanda-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://peekpanda.com/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://peekpanda.com/docs
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://peekpanda.com/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://peekpanda.com/privacy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://peekpanda.com/checkout
+- group: operate
+  title: ''
+  type: Support
+  url: https://peekpanda.com/auth
+coverage:
+  checked: '2026-11-20'
+  detail: Documentation pages are rendered as HTML with no machine‑readable OpenAPI or other contract available.
+  evidence:
+  - status: 200
+    url: https://peekpanda.com/docs/api-reference
+  reason: js-rendered-docs
+  state: unreadable
+created: '2026-11-20'
+description: PeekPanda provides competitive intelligence for mobile apps, offering insights into paid ads, keywords, viral content, and app performance. Users can explore iOS app data, view leaderboards, and access detailed analytics through an MCP server. The platform includes documentation, quickstart guides, and pricing options, aiming to help developers and marketers understand app market dynamics.
+image: https://peekpanda.com/opengraph-image.jpg?opengraph-image.0_9ngti6b3fhk.jpg
+layout: provider
+modified: '2026-11-20'
+name: PeekPanda
+nav: Providers
+network: true
+overview: 'PeekPanda is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Ads Data, Keyword Research, Viral Content, and Revenue Estimates.
+
+
+  The PeekPanda catalog on APIs.io includes 1 Spectral governance ruleset.
+
+
+  PeekPanda''s developer surface includes authentication, API reference, getting-started guide, documentation, pricing, support, and 12 more developer resources.'
+plans:
+- name: PeekPanda Plans Pricing
+  plan_count: 2
+  slug: peekpanda-com-plans-pricing
+random_paper: 1
+rules:
+- authorship: generated
+  effective_rule_count: 73
+  extends:
+  - spectral:oas
+  name: PeekPanda API Rules
+  rule_count: 32
+  severity_counts:
+    error: 30
+    hint: 0
+    info: 1
+    warn: 1
+  slug: peekpanda-com-rules
+score:
+  band: thin
+  composite: 28.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 28.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.64
+  coverage:
+    artifact_dirs: 16
+    catalog_earned: 40.8
+    catalog_earned_first_party: 8.0
+    catalog_gap: 74.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 9.5
+    developer_ergonomics: 45.2
+    discoverability: 55.4
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    conformance: derived
+    contracts:
+      callable: 0.0
+      derived: 1
+      marker_coverage: 100.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: authentication
+  name: PeekPanda Authentication
+  slug: peekpanda-com-authentication
+  summary_line: 2 schemes
+- kind: domain-security
+  name: PeekPanda Domain Security
+  slug: peekpanda-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: peekpanda-com
+tags:
+- Ads Data
+- Keyword Research
+- Viral Content
+- Revenue Estimates
+website: https://peekpanda.com/
+---

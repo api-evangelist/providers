@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.0
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -91,6 +95,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/case-status-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/case-status/terms/case-status-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/case-status-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/case-status/privacy/case-status-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/case-status-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/case-status/compliance/case-status-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/case-status-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/case-status/eligibility/case-status-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/case-status-eligibility.yml
 created: '2026-07-17'
 description: Case Status is a Charleston, South Carolina legal technology company, founded in 2018 by Andy Seavers and Lauren Gulley, that builds an AI-powered client engagement, experience, and communication platform for modern law firms. It delivers a branded, mobile-first client portal (iOS and Android), a CMS-integrated secure messaging hub with 1:1, bulk, and automated options, AI-driven Client Intelligence (message urgency triage, response recommendations, case summarization, sentiment prediction, and translation across 140+ languages), and client satisfaction analytics such as NPS, Predictive NPS, and CSAT. Case Status integrates with leading case management systems including Clio, Litify, MyCase, Neos, Filevine, SmartAdvocate, Docketwise, PracticePanther, SmokeBall, CASEpeer, MerusCase, CoCounselor, Salesforce, NuLaw, Matterly, and Zapier, plus a Chrome extension for attorneys. It was surfaced as a portfolio company of Techstars.
 image: https://cdn.prod.website-files.com/65f0b710052a39d20f058f70/65fb7a05597705e5e448b938_fav-icon-256.png
@@ -106,13 +130,24 @@ network: true
 overview: 'Case Status is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Legal, Legal Tech, Client Communication, and Case Management.
 
 
-  Case Status'' developer surface includes engineering blog, support, and 10 more developer resources.'
-random_paper: 5
+  Case Status'' developer surface includes engineering blog, support, and 14 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 17.6
+  composite: 19.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 18.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.33
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -120,13 +155,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
-    operational_transparency: 10.5
-  previous_composite: 17.6
+    operational_transparency: 9.5
+  previous_composite: 19.3
   provenance:
     conformance: first-party
     mcp: first-party
@@ -142,8 +177,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 21.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

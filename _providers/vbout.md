@@ -17,7 +17,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 56
   human_in_the_loop: 0
-  name: Vbout Agentic Access
+  name: VBOUT Agentic Access
   operation_count: 108
   slug: vbout-agentic-access
   summary_line: 108 operations · 56 acting
@@ -347,12 +351,32 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/vbout-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/vbout/terms/vbout-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/vbout-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/vbout/privacy/vbout-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/vbout-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/vbout/eligibility/vbout-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/vbout-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/vbout/ai-preferences/vbout-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/vbout-ai-preferences.yml
 created: '2026-07-17'
 description: VBOUT is an AI-enabled marketing automation platform used by agencies and small-to-mid-size businesses to run email marketing, social media scheduling, landing pages, popups, lead scoring, and an AI chatbot from one place. The VBOUT REST API (v1.0 at api.vbout.com/1) exposes the platform programmatically — contacts, lists, audiences, email campaigns and stats, social channels, calendar and posts, conversion goals, sub-users and groups, on-site engagement actions, automations, pipeline boards, and account settings — authenticated with an account API key, with responses in JSON or XML and a documented 15 requests/second rate limit. VBOUT is a 500 Global portfolio company.
 finops:
 - has_sources: true
   method: derived
-  name: Vbout Finops
+  name: VBOUT Finops
   primary_unit: subscription
   service_category: ''
   slug: vbout-finops
@@ -363,24 +387,24 @@ modified: '2026-10-06'
 name: VBOUT
 nav: Providers
 network: true
-overview: 'VBOUT publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Application API, Automation API, and 10 more. Tagged areas include Marketing Automation, Email Marketing, Social Media, Lead Management, and Landing Pages.
+overview: 'VBOUT publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Account API, Application API, Automation API, and 10 more. Tagged areas include Marketing Automation, Email Marketing, Social Media, Lead Management, and Landing Pages.
 
 
   The VBOUT catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VBOUT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, YouTube channel, and 32 more developer resources.'
+  VBOUT''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, YouTube channel, and 36 more developer resources.'
 plans:
-- name: Vbout Plans Pricing
+- name: VBOUT Plans Pricing
   plan_count: 9
   slug: vbout-plans-pricing
-- name: Vbout Price Estimates
+- name: VBOUT Price Estimates
   plan_count: 0
   slug: vbout-price-estimates
-random_paper: 8
+random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Vbout Rate Limits
+  name: VBOUT Rate Limits
   slug: vbout-rate-limits
 rules:
 - authorship: generated
@@ -397,23 +421,40 @@ rules:
   slug: vbout-rules
 score:
   band: strong
-  composite: 58.5
+  composite: 59.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.65
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.05
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 39
     catalog_earned: 64.5
     catalog_earned_first_party: 20.0
     catalog_gap: 50.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.8
+  delta: 0.0
   facets:
-    access_clarity: 77.6
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 52.4
+    contract_quality: 53.8
     developer_ergonomics: 73.2
-    discoverability: 66.1
-    operational_transparency: 47.4
-  previous_composite: 57.7
+    discoverability: 73.2
+    operational_transparency: 45.2
+  previous_composite: 59.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -429,9 +470,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -439,11 +480,11 @@ score:
 screenshot: https://apis.io/screenshots/vbout/vbout-2026-08-17T082712.png
 security:
 - kind: authentication
-  name: Vbout Authentication
+  name: VBOUT Authentication
   slug: vbout-authentication
   summary_line: apiKey/oauth2 · 2 schemes
 - kind: domain-security
-  name: Vbout Domain Security
+  name: VBOUT Domain Security
   slug: vbout-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 3

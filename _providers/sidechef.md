@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The live REST surface behind SideChef's embeddable partner widgets. Observed endpoints include /v3/widget/recipes/ (shoppable recipe lookup and cart hand-off) and /v3/widget/events/ (widget telemetry)
@@ -147,6 +151,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/sidechef-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/sidechef/terms/sidechef-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sidechef-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sidechef/privacy/sidechef-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sidechef-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sidechef/eligibility/sidechef-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sidechef-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sidechef/data-license/sidechef-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sidechef-data-license.yml
 created: '2026-08-27'
 description: 'SideChef is a food-technology company that licenses recipe content, shoppable-commerce and recipe-AI infrastructure to food brands, grocery retailers, food media publishers and kitchen-appliance makers. Its consumer cooking platform doubles as a B2B platform whose partner-facing surface is delivered three ways: embeddable JavaScript components (the Shoppable Recipe Button, Recipe Recommendation Row, RecipeAdapt personalization widget and an on-site recipe chat), a hosted Recipe Management System, and partner APIs such as the Recipe Recommendation API and RecipeAdapt. The underlying v3 REST surface is live at www.sidechef.com and the widget-delivery host www.scgrocery.net, but it is authenticated per partner and SideChef publishes no OpenAPI, developer portal or public API reference; the only public technical documentation is the Shoppable Button integration guide, and API access runs through a contact-sales motion.'
 image: https://cdn.prod.website-files.com/63b6aab1b5182398d5ad85ad/67bd6fdbf07c15c096431062_Bannerimg-1.png
@@ -158,21 +182,32 @@ network: true
 overview: 'SideChef is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food, Recipes, Retail, and Grocery.
 
 
-  SideChef''s developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, and 15 more developer resources.'
+  SideChef''s developer surface includes documentation, API reference, support, engineering blog, changelog, authentication, and 19 more developer resources.'
 plans:
-- name: Sidechef Plans Pricing
+- name: SideChef Plans Pricing
   plan_count: 0
   slug: sidechef-plans-pricing
-random_paper: 11
+random_paper: 21
 rate_limits:
 - limit_count: 0
-  name: Sidechef Rate Limits
+  name: SideChef Rate Limits
   slug: sidechef-rate-limits
 score:
   band: thin
-  composite: 27.0
+  composite: 27.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 27.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.62
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -180,13 +215,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 23.7
-  previous_composite: 27.0
+    operational_transparency: 21.4
+  previous_composite: 27.6
   provenance:
     conformance: first-party
     mcp: unknown
@@ -195,9 +230,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -206,11 +241,11 @@ score:
 screenshot: https://apis.io/screenshots/sidechef/sidechef-2026-09-02T155353.png
 security:
 - kind: authentication
-  name: Sidechef Authentication
+  name: SideChef Authentication
   slug: sidechef-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Sidechef Domain Security
+  name: SideChef Domain Security
   slug: sidechef-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: sidechef

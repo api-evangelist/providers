@@ -23,24 +23,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.8
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -361,6 +365,21 @@ common:
   title: ''
   type: Website
   url: https://www.paytsoftware.com/
+- group: commercial
+  href: https://artifacts.apis.io/payt/terms/payt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/payt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/payt/privacy/payt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/payt-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/payt/eligibility/payt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/payt-eligibility.yml
 created: '2026-07-17'
 description: 'Payt (Payt B.V.) is a Netherlands-based accounts receivable management platform that automates invoice follow-up and payment collection while keeping personal contact with customers. It syncs invoices and debtor data from accounting and ERP systems, then runs the collections workflow: automated reminders, flexible payment plans, debt-collection cases, creditworthiness checks, electronic (UBL/Peppol) invoicing, a self-service debtor portal, and payment reconciliation. Payt exposes a REST Customer API (api.paytsoftware.com, v1) with OAuth 2.0 authorization, cursor pagination and incremental sync, a rich signed-webhook event surface, and bulk CSV/XML/JSON imports. Surfaced as a portfolio company of Partech and enriched into the API Evangelist network.'
 finops:
@@ -377,13 +396,13 @@ modified: '2026-07-20'
 name: Payt
 nav: Providers
 network: true
-overview: 'Payt publishes 20 API contracts indexed on the [APIs.io](https://apis.io/) network, including Administrations API, Companies API, Contacts API, and 17 more. Tagged areas include Company, Applicative Saas, Accounts Receivable, Order-to-Cash, and Invoicing.
+overview: 'Payt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 20 APIs, including Administrations API, Companies API, Contacts API, and 17 more. Tagged areas include Company, Applicative Saas, Accounts Receivable, Order-to-Cash, and Invoicing.
 
 
   The Payt catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Payt''s developer surface includes authentication, changelog, sandbox, documentation, API reference, support, engineering blog, and 25 more developer resources.'
+  Payt''s developer surface includes authentication, changelog, sandbox, documentation, API reference, support, engineering blog, and 28 more developer resources.'
 plans:
 - name: Payt Plans Pricing
   plan_count: 9
@@ -391,7 +410,7 @@ plans:
 - name: Payt Price Estimates
   plan_count: 0
   slug: payt-price-estimates
-random_paper: 14
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 101
@@ -412,22 +431,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 56.6
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.42
+      facet: regulatory
+      mean: 19.5
+      score: 22.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 53.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.34
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
     access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 50.1
+    contract_quality: 50.6
     developer_ergonomics: 64.9
     discoverability: 73.2
-    operational_transparency: 47.4
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -436,7 +472,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 55.4
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -452,9 +488,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 27.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

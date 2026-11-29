@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.5
-  scored_at: '2026-11-06'
+  score: 47.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 16
   human_in_the_loop: 2
-  name: Xguardgate Com Agentic Access
+  name: XGuard Agentic Access
   operation_count: 50
   slug: xguardgate-com-agentic-access
   summary_line: 50 operations · 16 acting · 2 human-in-the-loop
@@ -86,6 +90,7 @@ apis:
   slug: xguardgate-com-egress-api
 - baseURL: https://api.xguardgate.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Facilitator API from XGuard — 2 operation(s) for facilitator.
   name: XGuard Facilitator API
   slug: xguardgate-com-facilitator-api
@@ -96,6 +101,7 @@ apis:
   slug: xguardgate-com-health-api
 - baseURL: https://api.xguardgate.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Healthz API from XGuard — 1 operation(s) for healthz.
   name: XGuard Healthz API
   slug: xguardgate-com-healthz-api
@@ -121,6 +127,7 @@ apis:
   slug: xguardgate-com-operations-api
 - baseURL: https://api.xguardgate.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Primary intent execution
   name: XGuard Outcomes API
   slug: xguardgate-com-outcomes-api
@@ -136,6 +143,7 @@ apis:
   slug: xguardgate-com-preflight-api
 - baseURL: https://api.xguardgate.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Pricing API from XGuard — 2 operation(s) for pricing.
   name: XGuard Pricing API
   slug: xguardgate-com-pricing-api
@@ -164,8 +172,8 @@ apis:
   description: The Receipts API from XGuard — 1 operation(s) for receipts.
   name: XGuard Receipts API
   slug: xguardgate-com-receipts-api
-- baseURL: https://api.xguardgate.com
-  baseurl_source: declared
+- baseURL: https://reconcile.xguardgate.com
+  baseurl_source: contract
   description: The Reconcile API from XGuard — 1 operation(s) for reconcile.
   name: XGuard Reconcile API
   slug: xguardgate-com-reconcile-api
@@ -176,6 +184,7 @@ apis:
   slug: xguardgate-com-settle-api
 - baseURL: https://api.xguardgate.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The Supported API from XGuard — 1 operation(s) for supported.
   name: XGuard Supported API
   slug: xguardgate-com-supported-api
@@ -383,13 +392,28 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/xguardgate-com-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/xguardgate-com/terms/xguardgate-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/xguardgate-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/xguardgate-com/privacy/xguardgate-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xguardgate-com-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/xguardgate-com/data-license/xguardgate-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/xguardgate-com-data-license.yml
 created: '2026-09-19'
 description: 'XGuard is a paid-tool and credential-brokering gateway for AI agents, operated from xguardgate.com with its API at api.xguardgate.com and its source published at github.com/moelayyan90/XGuard (Apache-2.0, Cloudflare Workers). Its canonical product, "XGuard Universal Paid AI Agent + Secretless Gateway" (v5.1.0), sells four public-source outcomes to any agent with no account or API key: a free HTML extraction preview, multi-page evidence extraction, Schema.org product-offer comparison and a deduplicated RSS/Atom feed digest, each priced per execution in USDC on Base (0.002-0.006 USDC) and settled through the x402 v2 protocol before the sources are touched, with a signed quote, a replay-safe payment identifier, a signed receipt and ES256 "ProofRail" execution evidence. A second surface, Secretless Egress, lets an operator store an upstream API credential (OpenAI, Anthropic, GitHub, Stripe, Slack, Notion, Cloudflare, Gemini or custom) and hand an agent a short-lived scoped capability
   instead of the secret, with a mandatory Idempotency-Key on every write. The same catalog is exposed as a 49-operation OpenAPI 3.1.0 contract, a remote Streamable HTTP MCP server at api.xguardgate.com/mcp that answers tools/list anonymously, an A2A 1.0.0 agent card at /.well-known/agent-card.json, an OpenAI plugin manifest, llms.txt and a set of x402 payment, egress and action manifests; a companion x402 settlement-reconciliation API runs at reconcile.xguardgate.com.'
 finops:
 - has_sources: true
   method: derived
-  name: Xguardgate Com Finops
+  name: XGuard Finops
   primary_unit: ''
   service_category: ''
   slug: xguardgate-com-finops
@@ -404,21 +428,21 @@ modified: '2026-09-19'
 name: XGuard
 nav: Providers
 network: true
-overview: 'XGuard publishes 30 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Agent Card.json API, Discovery API, and 27 more. Tagged areas include Agents, Agentic Commerce, x402, MCP, and A2A.
+overview: 'XGuard publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 30 APIs, including Actions API, Agent Card.json API, Discovery API, and 27 more. Tagged areas include Agents, Agentic Commerce, x402, MCP, and A2A.
 
 
   The XGuard catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  XGuard''s developer surface includes documentation, getting-started guide, API reference, pricing, GitHub presence, support, authentication, and 32 more developer resources.'
+  XGuard''s developer surface includes documentation, getting-started guide, API reference, pricing, GitHub presence, support, authentication, and 35 more developer resources.'
 plans:
-- name: Xguardgate Com Plans Pricing
+- name: XGuard Plans Pricing
   plan_count: 11
   slug: xguardgate-com-plans-pricing
-random_paper: 16
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Xguardgate Com Rate Limits
+  name: XGuard Rate Limits
   slug: xguardgate-com-rate-limits
 rules:
 - authorship: generated
@@ -435,9 +459,26 @@ rules:
   slug: xguardgate-com-rules
 score:
   band: developing
-  composite: 54.0
+  composite: 53.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.67
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -445,13 +486,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 40.3
-    developer_ergonomics: 57.7
-    discoverability: 75.0
-    operational_transparency: 31.6
-  previous_composite: 54.0
+    contract_quality: 45.8
+    developer_ergonomics: 61.3
+    discoverability: 85.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 53.7
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -468,24 +515,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 27.8
+    score: 0.0
 screenshot: https://apis.io/screenshots/xguardgate-com/xguardgate-com-2026-10-11T194623.png
 security:
 - kind: authentication
-  name: Xguardgate Com Authentication
+  name: XGuard Authentication
   slug: xguardgate-com-authentication
   summary_line: 8 schemes
 - kind: domain-security
-  name: Xguardgate Com Domain Security
+  name: XGuard Domain Security
   slug: xguardgate-com-domain-security
   summary_line: TLSv1.2 · HSTS
 - kind: vulnerability-disclosure
-  name: Xguardgate Com Vulnerability Disclosure
+  name: XGuard Vulnerability Disclosure
   slug: xguardgate-com-vulnerability-disclosure
   summary_line: Hackerone · security.txt · contact published
 skill_count: 3

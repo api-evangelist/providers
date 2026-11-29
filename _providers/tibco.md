@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.0
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 38
   human_in_the_loop: 1
-  name: Tibco Agentic Access
+  name: TIBCO Agentic Access
   operation_count: 85
   slug: tibco-agentic-access
   summary_line: 85 operations · 38 acting · 1 human-in-the-loop
@@ -53,18 +57,18 @@ apis:
   description: Enterprise messaging API supporting EMS (Enterprise Message Service) and FTL (Fast Transport Layer).
   name: TIBCO Messaging API
   slug: tibco-messaging-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.tibco.com/businessevents/v1
+  baseurl_source: contract
   description: Manage inference agents
   name: TIBCO Agents API
   slug: tibco-agents-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage Spotfire analysis files
   name: TIBCO Analyses API
   slug: tibco-analyses-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: Manage developer applications
   name: TIBCO Applications API
   slug: tibco-applications-api
@@ -73,8 +77,8 @@ apis:
   description: Manage integration applications
   name: TIBCO Apps API
   slug: tibco-apps-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.tibco.com/businessevents/v1
+  baseurl_source: contract
   description: Manage event channels and destinations
   name: TIBCO Channels API
   slug: tibco-channels-api
@@ -83,13 +87,13 @@ apis:
   description: Manage connector connections
   name: TIBCO Connections API
   slug: tibco-connections-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage data source connections
   name: TIBCO Data Sources API
   slug: tibco-data-sources-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.tibco.com/businessevents/v1
+  baseurl_source: contract
   description: Manage decision tables for rule evaluation
   name: TIBCO Decision Tables API
   slug: tibco-decision-tables-api
@@ -98,8 +102,8 @@ apis:
   description: Deploy and manage running app instances
   name: TIBCO Deployments API
   slug: tibco-deployments-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: Manage API endpoints within services
   name: TIBCO Endpoints API
   slug: tibco-endpoints-api
@@ -108,8 +112,8 @@ apis:
   description: Manage deployment environments
   name: TIBCO Environments API
   slug: tibco-environments-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.tibco.com/businessevents/v1
+  baseurl_source: contract
   description: Submit and query complex events
   name: TIBCO Events API
   slug: tibco-events-api
@@ -118,63 +122,63 @@ apis:
   description: Manage Flogo flows and activities
   name: TIBCO Flows API
   slug: tibco-flows-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage user groups
   name: TIBCO Groups API
   slug: tibco-groups-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage Spotfire library items and folders
   name: TIBCO Library API
   slug: tibco-library-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: Manage developer portal members
   name: TIBCO Members API
   slug: tibco-members-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage Spotfire Server nodes and services
   name: TIBCO Nodes API
   slug: tibco-nodes-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: Manage API packages for bundling services
   name: TIBCO Packages API
   slug: tibco-packages-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: Manage subscription plans within packages
   name: TIBCO Plans API
   slug: tibco-plans-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: API usage reporting and analytics
   name: TIBCO Reports API
   slug: tibco-reports-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.mashery.com/v3
+  baseurl_source: contract
   description: The Rest API from TIBCO — 2 operation(s) for rest.
   name: TIBCO Rest API
   slug: tibco-rest-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.tibco.com/businessevents/v1
+  baseurl_source: contract
   description: Manage business rules and rule sets
   name: TIBCO Rules API
   slug: tibco-rules-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage scheduled analysis updates
   name: TIBCO Scheduled Updates API
   slug: tibco-scheduled-updates-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://api.tibco.com/businessevents/v1
+  baseurl_source: contract
   description: Manage metric scorecards and dashboards
   name: TIBCO Scorecards API
   slug: tibco-scorecards-api
-- baseURL: https://integration.cloud.tibco.com/api/v1
-  baseurl_source: declared
+- baseURL: https://spotfire.cloud.tibco.com/api/rest/v1
+  baseurl_source: contract
   description: Manage Spotfire users
   name: TIBCO Users API
   slug: tibco-users-api
@@ -393,18 +397,18 @@ created: '2024'
 description: APIs and services provided by TIBCO Software Inc., a global leader in integration, API management, and analytics software.
 examples:
 - key_count: 2
-  name: Tibco Cloud Integration List Apps Example
+  name: TIBCO Cloud Integration List Apps Example
   slug: tibco-cloud-integration-list-apps-example
 - key_count: 2
-  name: Tibco Mashery List Api Services Example
+  name: TIBCO Mashery List Api Services Example
   slug: tibco-mashery-list-api-services-example
 - key_count: 2
-  name: Tibco Spotfire List Library Items Example
+  name: TIBCO Spotfire List Library Items Example
   slug: tibco-spotfire-list-library-items-example
 finops:
 - has_sources: true
   method: generated
-  name: Tibco Finops
+  name: TIBCO Finops
   primary_unit: ''
   service_category: Integration & Analytics
   slug: tibco-finops
@@ -418,7 +422,7 @@ json_schemas:
   property_count: 11
   slug: tibco-integration-app
 json_structures:
-- name: Tibco Integration App Structure
+- name: TIBCO Integration App Structure
   property_count: 0
   slug: tibco-integration-app-structure
 jsonld:
@@ -431,7 +435,7 @@ modified: '2026-09-16'
 name: TIBCO
 nav: Providers
 network: true
-overview: 'TIBCO publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Messaging API, Agents API, Analyses API, and 23 more. Tagged areas include Analytics, API Management, Cloud, Enterprise Software, and Integration.
+overview: 'TIBCO publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Messaging API, Agents API, Analyses API, and 23 more. Tagged areas include Analytics, API Management, Cloud, Enterprise Software, and Integration.
 
 
   The TIBCO catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
@@ -439,13 +443,13 @@ overview: 'TIBCO publishes 26 API contracts indexed on the [APIs.io](https://api
 
   TIBCO''s developer surface includes authentication, developer portal, documentation, support, engineering blog, GitHub presence, and 20 more developer resources.'
 plans:
-- name: Tibco Plans Pricing
+- name: TIBCO Plans Pricing
   plan_count: 1
   slug: tibco-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 1
-  name: Tibco Rate Limits
+  name: TIBCO Rate Limits
   slug: tibco-rate-limits
 rules:
 - authorship: generated
@@ -484,15 +488,32 @@ rules:
     warn: 5
   slug: tibco-rules
 scopes:
-- name: Tibco Scopes
+- name: TIBCO Scopes
   scope_count: 0
   slug: tibco-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 43.7
+  composite: 41.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.98
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.27
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 26
     catalog_earned: 56.0
     catalog_earned_first_party: 0.0
     catalog_gap: 59.0
@@ -500,13 +521,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 65.0
+    contract_quality: 66.6
     developer_ergonomics: 33.3
-    discoverability: 76.8
-    operational_transparency: 18.4
-  previous_composite: 43.7
+    discoverability: 69.6
+    operational_transparency: 16.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.3
   provenance:
     agentic_access: derived
     contracts:
@@ -519,9 +546,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -529,11 +556,11 @@ score:
 screenshot: https://apis.io/screenshots/tibco/tibco-2026-08-17T082218.png
 security:
 - kind: authentication
-  name: Tibco Authentication
+  name: TIBCO Authentication
   slug: tibco-authentication
   summary_line: http/oauth2 · 3 schemes
 - kind: domain-security
-  name: Tibco Domain Security
+  name: TIBCO Domain Security
   slug: tibco-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: tibco

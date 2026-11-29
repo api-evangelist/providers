@@ -24,40 +24,83 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 56.2
-  scored_at: '2026-11-06'
+  score: 62.1
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL_template: https://{defaultHost}
   baseurl_source: spec_template
   description: The Externally recorded demos API from Demodesk — 3 operation(s) for externally recorded demos.
   name: Demodesk Externally recorded demos API
+  phrasing_intents:
+  - id: postApiV1ExternallyRecordedDemos
+    intent: Create an externally recorded demo
+    question: How do I create a demo from a recording uploaded from a mobile device?
+  - id: postApiV1ExternallyRecordedDemosCreateFromMobileRecordingUpload
+    intent: Upload a mobile recording to a demo
+    question: How do I upload a recording from a mobile device and attach it to a meeting?
+  - id: postApiV1ExternallyRecordedDemosCreateFromRecordingUpload
+    intent: Upload a recording to a demo
+    question: How do I upload a recording and attach it to an existing demo?
+  phrasing_ops: 3
   slug: demodesk-externally-recorded-demos-api
 - baseURL: https://demodesk.com/api/v2
   baseurl_source: declared
   description: Endpoints to discover recordings and fetch related artifacts.
   name: Demodesk Recordings API
+  phrasing_intents:
+  - id: listRecordings
+    intent: List recordings visible to my API key
+    question: Which recordings can my API key see?
+  - id: getRecording
+    intent: Get a recording's details
+    question: What metadata and stats does a recording have?
+  - id: getRecordingTranscript
+    intent: Get a recording's transcript
+    question: Can I get the full transcript of a recording?
+  - id: batchGetRecordingsTranscripts
+    intent: Get transcripts for many recordings at once
+    question: Can I fetch transcripts for up to 100 recordings in one request?
+  - id: listRecordingSummaries
+    intent: List summaries of a recording
+    question: What generated summaries exist for a recording?
+  - id: listRecordingScorecards
+    intent: List scorecards for a recording
+    question: Which scorecards have been created for a recording?
+  phrasing_ops: 6
   slug: demodesk-recordings-api
 - baseURL: https://demodesk.com/api/v2
   baseurl_source: declared
   description: Endpoints regarding user management.
   name: Demodesk Users API
+  phrasing_intents:
+  - id: getCurrentUser
+    intent: Get the user behind the API key
+    question: Which user does my API key belong to?
+  - id: listUsers
+    intent: List active users
+    question: Which active users can I see?
+  phrasing_ops: 2
   slug: demodesk-users-api
 - baseURL: https://demodesk.com/api/v2
   baseurl_source: spec
@@ -236,6 +279,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/demodesk/terms/demodesk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/demodesk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/demodesk/privacy/demodesk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demodesk-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/demodesk/compliance/demodesk-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/demodesk-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/demodesk/eligibility/demodesk-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/demodesk-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/demodesk/ai-preferences/demodesk-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/demodesk-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/demodesk/data-license/demodesk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/demodesk-data-license.yml
 created: '2026-07-17'
 description: Demodesk is an AI Sales Agent platform for B2B revenue teams, founded in 2018 in Munich, Germany. Four AI agents (Assistant, Coach, Analyst, CRM Concierge) plus a custom AI Agent Builder record and transcribe sales conversations, generate summaries and scorecards, update CRMs (Salesforce, HubSpot, Pipedrive), coach reps, and flag at-risk deals. The company exposes a public REST API (v2, OpenAPI 3.1) for recordings, transcripts, AI summaries, scorecards, and users, authenticated with Bearer API keys, plus a webhook event surface for meeting and recording lifecycle events and an official hosted MCP server (OAuth2) at demodesk.com/mcp. GDPR-native with EU-only data residency (Azure Frankfurt) and ISO 27001:2022 certification.
 finops:
@@ -256,13 +329,13 @@ modified: '2026-09-16'
 name: Demodesk
 nav: Providers
 network: true
-overview: 'Demodesk publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Externally recorded demos API, Recordings API, Users API, and 1 more. Tagged areas include Company, Sales, Artificial Intelligence, Conversation Intelligence, and Video Conferencing.
+overview: 'Demodesk publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Externally recorded demos API, Recordings API, Users API, and 1 more. Tagged areas include Company, Sales, Artificial Intelligence, Conversation Intelligence, and Video Conferencing.
 
 
   The Demodesk catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Demodesk''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 27 more developer resources.'
+  Demodesk''s developer surface includes documentation, API reference, support, engineering blog, pricing, signup flow, authentication, and 33 more developer resources.'
 plans:
 - name: Demodesk Plans Pricing
   plan_count: 3
@@ -270,7 +343,7 @@ plans:
 - name: Demodesk Price Estimates
   plan_count: 0
   slug: demodesk-price-estimates
-random_paper: 4
+random_paper: 12
 rate_limits:
 - limit_count: 2
   name: Demodesk Rate Limits
@@ -295,23 +368,40 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: strong
-  composite: 61.5
+  composite: 60.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.71
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 59.5
     catalog_earned_first_party: 20.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 60.6
+    contract_quality: 61.3
     developer_ergonomics: 47.0
     discoverability: 66.7
-    operational_transparency: 60.5
-  previous_composite: 61.1
+    operational_transparency: 57.1
+  previous_composite: 60.7
   provenance:
     conformance: derived
     contracts:
@@ -330,9 +420,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

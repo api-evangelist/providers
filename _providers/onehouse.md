@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Control-plane REST API for Onehouse — a SQL Command API to create and manage lakehouse resources (lakes, databases, tables, flows, clusters, jobs, transformations) plus a Status API to poll the return
@@ -147,6 +151,16 @@ common:
   title: ''
   type: DataModel
   url: data-model/onehouse-data-model.yml
+- group: other
+  href: https://artifacts.apis.io/onehouse/privacy/onehouse-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/onehouse-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/onehouse/compliance/onehouse-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/onehouse-compliance.yml
 created: '2026-07-17'
 description: Onehouse is a fully managed universal data lakehouse platform, built by the original creators of Apache Hudi. It provides near real-time data ingestion (CDC and streaming), incremental ETL/ELT pipelines, automated table optimization (compaction, clustering, cleaning), and open table-format interoperability across Apache Hudi, Apache Iceberg, and Delta Lake via Apache XTable. Onehouse Cloud, the Quanton execution engine, OneFlow ingestion, Open Engines, and LakeView are exposed programmatically through a control-plane SQL Command API plus Status API, an official Python SDK, an `oh` CLI, and a Terraform provider, letting data teams manage lakes, databases, tables, flows, and clusters as code while data stays in the customer's own VPC.
 image: https://cdn.prod.website-files.com/61f2440c9fcbc37831846652/61fa103590582964035abe0a_onehouse_wheel_256x256.png
@@ -158,13 +172,24 @@ network: true
 overview: 'Onehouse is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Developer Tools, Data Lakehouse, Data Engineering, and ETL.
 
 
-  Onehouse''s developer surface includes documentation, API reference, engineering blog, signup flow, changelog, CLI, authentication, and 16 more developer resources.'
-random_paper: 6
+  Onehouse''s developer surface includes documentation, API reference, engineering blog, signup flow, changelog, CLI, authentication, and 18 more developer resources.'
+random_paper: 12
 score:
   band: thin
-  composite: 32.7
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 30.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.0
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -172,13 +197,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 32.7
+    operational_transparency: 19.0
+  previous_composite: 32.0
   provenance:
     conformance: first-party
   regulatory:
@@ -186,9 +211,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

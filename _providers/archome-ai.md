@@ -14,33 +14,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.6
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Archome AI API as documented publicly: 1 operations. Contract generated from the documentation by API Evangelist (2026-11-01); not the provider''s own document.'
@@ -130,6 +134,31 @@ common:
   title: ''
   type: Login
   url: https://archome.ai/auth/login
+- group: commercial
+  href: https://artifacts.apis.io/archome-ai/terms/archome-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archome-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archome-ai/privacy/archome-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archome-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archome-ai/eligibility/archome-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archome-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/archome-ai/ai-preferences/archome-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/archome-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/archome-ai/data-license/archome-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/archome-ai-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: API endpoints require authentication (MCP endpoint returns 401) and no public spec is available.
@@ -164,15 +193,15 @@ overview: 'Archome AI is listed with 1 API on the [APIs.io](https://apis.io/) ne
   The Archome AI catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Archome AI''s developer surface includes support, pricing, engineering blog, signup flow, and 14 more developer resources.'
+  Archome AI''s developer surface includes support, pricing, engineering blog, signup flow, and 19 more developer resources.'
 plans:
-- name: Archome Ai Plans Pricing
+- name: Archome AI Plans Pricing
   plan_count: 0
   slug: archome-ai-plans-pricing
-random_paper: 22
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Archome Ai Rate Limits
+  name: Archome AI Rate Limits
   slug: archome-ai-rate-limits
 rules:
 - authorship: generated
@@ -188,29 +217,46 @@ rules:
     warn: 1
   slug: archome-ai-rules
 scopes:
-- name: Archome Ai Scopes
+- name: Archome AI Scopes
   scope_count: 0
   slug: archome-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: emerging
-  composite: 19.9
+  band: thin
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    base: 26.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.18
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 37
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.7
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 20.7
-    developer_ergonomics: 3.6
-    discoverability: 57.1
+    contract_quality: 22.4
+    developer_ergonomics: 7.1
+    discoverability: 64.3
     operational_transparency: 0.0
-  previous_composite: 25.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 27.2
   provenance:
     conformance: derived
     contracts:
@@ -224,21 +270,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Archome Ai Authentication
+  name: Archome AI Authentication
   slug: archome-ai-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Archome Ai Domain Security
+  name: Archome AI Domain Security
   slug: archome-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: archome-ai

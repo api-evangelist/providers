@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 21.3
+  scored_at: '2026-11-28'
 api_count: 21
 apis:
 - baseURL: https://api.themoviedb.org
@@ -147,6 +151,11 @@ apis:
   slug: tmdb-watch-api
 artifact_total: 475
 common:
+- group: other
+  href: https://artifacts.apis.io/tmdb/capabilities/tmdb-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/tmdb-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/tmdb/security/tmdb-domain-security.yml
   title: ''
@@ -290,460 +299,485 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/tmdb-context.jsonld
+- group: commercial
+  href: https://artifacts.apis.io/tmdb/terms/tmdb-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tmdb-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tmdb/privacy/tmdb-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tmdb-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tmdb/eligibility/tmdb-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tmdb-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tmdb/ai-preferences/tmdb-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tmdb-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tmdb/data-license/tmdb-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tmdb-data-license.yml
 created: '2026-05-28'
 description: The Movie Database (TMDB) is a community-built movie, TV, and people metadata catalog with a free REST API used by streaming apps, recommendation engines, second-screen experiences, fan sites, and AI/ML workflows. The TMDB API v3 exposes ~150 endpoints across movies, TV series, seasons, episodes, people, credits, images, collections, companies, networks, keywords, genres, reviews, lists, certifications, trending, discover/search, watch providers, account/lists, authentication, and configuration. A v4 surface adds OAuth-style user authentication and richer list management. Non-commercial use is free; commercial use requires a separate written agreement with TMDB.
 examples:
 - key_count: 2
-  name: Tmdb Api Account Add Favorite Response Example
+  name: The Movie Database (TMDB) Api Account Add Favorite Response Example
   slug: tmdb-api-account-add-favorite-response-example
 - key_count: 2
-  name: Tmdb Api Account Add To Watchlist Response Example
+  name: The Movie Database (TMDB) Api Account Add To Watchlist Response Example
   slug: tmdb-api-account-add-to-watchlist-response-example
 - key_count: 7
-  name: Tmdb Api Account Details Response Example
+  name: The Movie Database (TMDB) Api Account Details Response Example
   slug: tmdb-api-account-details-response-example
 - key_count: 4
-  name: Tmdb Api Account Favorite Tv Response Example
+  name: The Movie Database (TMDB) Api Account Favorite Tv Response Example
   slug: tmdb-api-account-favorite-tv-response-example
 - key_count: 4
-  name: Tmdb Api Account Get Favorites Response Example
+  name: The Movie Database (TMDB) Api Account Get Favorites Response Example
   slug: tmdb-api-account-get-favorites-response-example
 - key_count: 4
-  name: Tmdb Api Account Lists Response Example
+  name: The Movie Database (TMDB) Api Account Lists Response Example
   slug: tmdb-api-account-lists-response-example
 - key_count: 4
-  name: Tmdb Api Account Rated Movies Response Example
+  name: The Movie Database (TMDB) Api Account Rated Movies Response Example
   slug: tmdb-api-account-rated-movies-response-example
 - key_count: 4
-  name: Tmdb Api Account Rated Tv Episodes Response Example
+  name: The Movie Database (TMDB) Api Account Rated Tv Episodes Response Example
   slug: tmdb-api-account-rated-tv-episodes-response-example
 - key_count: 4
-  name: Tmdb Api Account Rated Tv Response Example
+  name: The Movie Database (TMDB) Api Account Rated Tv Response Example
   slug: tmdb-api-account-rated-tv-response-example
 - key_count: 4
-  name: Tmdb Api Account Watchlist Movies Response Example
+  name: The Movie Database (TMDB) Api Account Watchlist Movies Response Example
   slug: tmdb-api-account-watchlist-movies-response-example
 - key_count: 4
-  name: Tmdb Api Account Watchlist Tv Response Example
+  name: The Movie Database (TMDB) Api Account Watchlist Tv Response Example
   slug: tmdb-api-account-watchlist-tv-response-example
 - key_count: 2
-  name: Tmdb Api Alternative Names Copy Response Example
+  name: The Movie Database (TMDB) Api Alternative Names Copy Response Example
   slug: tmdb-api-alternative-names-copy-response-example
 - key_count: 3
-  name: Tmdb Api Authentication Create Guest Session Response Example
+  name: The Movie Database (TMDB) Api Authentication Create Guest Session Response Example
   slug: tmdb-api-authentication-create-guest-session-response-example
 - key_count: 3
-  name: Tmdb Api Authentication Create Request Token Response Example
+  name: The Movie Database (TMDB) Api Authentication Create Request Token Response Example
   slug: tmdb-api-authentication-create-request-token-response-example
 - key_count: 3
-  name: Tmdb Api Authentication Create Session From Login Response Example
+  name: The Movie Database (TMDB) Api Authentication Create Session From Login Response Example
   slug: tmdb-api-authentication-create-session-from-login-response-example
 - key_count: 2
-  name: Tmdb Api Authentication Create Session From V4Token Response Example
+  name: The Movie Database (TMDB) Api Authentication Create Session From V4Token Response Example
   slug: tmdb-api-authentication-create-session-from-v4token-response-example
 - key_count: 2
-  name: Tmdb Api Authentication Create Session Response Example
+  name: The Movie Database (TMDB) Api Authentication Create Session Response Example
   slug: tmdb-api-authentication-create-session-response-example
 - key_count: 1
-  name: Tmdb Api Authentication Delete Session Response Example
+  name: The Movie Database (TMDB) Api Authentication Delete Session Response Example
   slug: tmdb-api-authentication-delete-session-response-example
 - key_count: 3
-  name: Tmdb Api Authentication Validate Key Response Example
+  name: The Movie Database (TMDB) Api Authentication Validate Key Response Example
   slug: tmdb-api-authentication-validate-key-response-example
 - key_count: 3
-  name: Tmdb Api Authentication Validate Key401Response Example
+  name: The Movie Database (TMDB) Api Authentication Validate Key401Response Example
   slug: tmdb-api-authentication-validate-key401response-example
 - key_count: 1
-  name: Tmdb Api Certification Movie List Response Example
+  name: The Movie Database (TMDB) Api Certification Movie List Response Example
   slug: tmdb-api-certification-movie-list-response-example
 - key_count: 1
-  name: Tmdb Api Certifications Tv List Response Example
+  name: The Movie Database (TMDB) Api Certifications Tv List Response Example
   slug: tmdb-api-certifications-tv-list-response-example
 - key_count: 4
-  name: Tmdb Api Changes Movie List Response Example
+  name: The Movie Database (TMDB) Api Changes Movie List Response Example
   slug: tmdb-api-changes-movie-list-response-example
 - key_count: 4
-  name: Tmdb Api Changes People List Response Example
+  name: The Movie Database (TMDB) Api Changes People List Response Example
   slug: tmdb-api-changes-people-list-response-example
 - key_count: 4
-  name: Tmdb Api Changes Tv List Response Example
+  name: The Movie Database (TMDB) Api Changes Tv List Response Example
   slug: tmdb-api-changes-tv-list-response-example
 - key_count: 8
-  name: Tmdb Api Collection Details Response Example
+  name: The Movie Database (TMDB) Api Collection Details Response Example
   slug: tmdb-api-collection-details-response-example
 - key_count: 3
-  name: Tmdb Api Collection Images Response Example
+  name: The Movie Database (TMDB) Api Collection Images Response Example
   slug: tmdb-api-collection-images-response-example
 - key_count: 2
-  name: Tmdb Api Collection Translations Response Example
+  name: The Movie Database (TMDB) Api Collection Translations Response Example
   slug: tmdb-api-collection-translations-response-example
 - key_count: 2
-  name: Tmdb Api Company Alternative Names Response Example
+  name: The Movie Database (TMDB) Api Company Alternative Names Response Example
   slug: tmdb-api-company-alternative-names-response-example
 - key_count: 8
-  name: Tmdb Api Company Details Response Example
+  name: The Movie Database (TMDB) Api Company Details Response Example
   slug: tmdb-api-company-details-response-example
 - key_count: 2
-  name: Tmdb Api Company Images Response Example
+  name: The Movie Database (TMDB) Api Company Images Response Example
   slug: tmdb-api-company-images-response-example
 - key_count: 2
-  name: Tmdb Api Configuration Details Response Example
+  name: The Movie Database (TMDB) Api Configuration Details Response Example
   slug: tmdb-api-configuration-details-response-example
 - key_count: 7
-  name: Tmdb Api Credit Details Response Example
+  name: The Movie Database (TMDB) Api Credit Details Response Example
   slug: tmdb-api-credit-details-response-example
 - key_count: 2
-  name: Tmdb Api Details Copy Response Example
+  name: The Movie Database (TMDB) Api Details Copy Response Example
   slug: tmdb-api-details-copy-response-example
 - key_count: 4
-  name: Tmdb Api Discover Movie Response Example
+  name: The Movie Database (TMDB) Api Discover Movie Response Example
   slug: tmdb-api-discover-movie-response-example
 - key_count: 4
-  name: Tmdb Api Discover Tv Response Example
+  name: The Movie Database (TMDB) Api Discover Tv Response Example
   slug: tmdb-api-discover-tv-response-example
 - key_count: 3
-  name: Tmdb Api Error Response Example
+  name: The Movie Database (TMDB) Api Error Response Example
   slug: tmdb-api-error-response-example
 - key_count: 5
-  name: Tmdb Api Find By Id Response Example
+  name: The Movie Database (TMDB) Api Find By Id Response Example
   slug: tmdb-api-find-by-id-response-example
 - key_count: 1
-  name: Tmdb Api Genre Movie List Response Example
+  name: The Movie Database (TMDB) Api Genre Movie List Response Example
   slug: tmdb-api-genre-movie-list-response-example
 - key_count: 1
-  name: Tmdb Api Genre Tv List Response Example
+  name: The Movie Database (TMDB) Api Genre Tv List Response Example
   slug: tmdb-api-genre-tv-list-response-example
 - key_count: 4
-  name: Tmdb Api Guest Session Rated Movies Response Example
+  name: The Movie Database (TMDB) Api Guest Session Rated Movies Response Example
   slug: tmdb-api-guest-session-rated-movies-response-example
 - key_count: 4
-  name: Tmdb Api Guest Session Rated Tv Episodes Response Example
+  name: The Movie Database (TMDB) Api Guest Session Rated Tv Episodes Response Example
   slug: tmdb-api-guest-session-rated-tv-episodes-response-example
 - key_count: 4
-  name: Tmdb Api Guest Session Rated Tv Response Example
+  name: The Movie Database (TMDB) Api Guest Session Rated Tv Response Example
   slug: tmdb-api-guest-session-rated-tv-response-example
 - key_count: 2
-  name: Tmdb Api Keyword Details Response Example
+  name: The Movie Database (TMDB) Api Keyword Details Response Example
   slug: tmdb-api-keyword-details-response-example
 - key_count: 5
-  name: Tmdb Api Keyword Movies Response Example
+  name: The Movie Database (TMDB) Api Keyword Movies Response Example
   slug: tmdb-api-keyword-movies-response-example
 - key_count: 2
-  name: Tmdb Api List Add Movie Response Example
+  name: The Movie Database (TMDB) Api List Add Movie Response Example
   slug: tmdb-api-list-add-movie-response-example
 - key_count: 2
-  name: Tmdb Api List Check Item Status Response Example
+  name: The Movie Database (TMDB) Api List Check Item Status Response Example
   slug: tmdb-api-list-check-item-status-response-example
 - key_count: 2
-  name: Tmdb Api List Clear Response Example
+  name: The Movie Database (TMDB) Api List Clear Response Example
   slug: tmdb-api-list-clear-response-example
 - key_count: 4
-  name: Tmdb Api List Create Response Example
+  name: The Movie Database (TMDB) Api List Create Response Example
   slug: tmdb-api-list-create-response-example
 - key_count: 2
-  name: Tmdb Api List Delete Response Example
+  name: The Movie Database (TMDB) Api List Delete Response Example
   slug: tmdb-api-list-delete-response-example
 - key_count: 9
-  name: Tmdb Api List Details Response Example
+  name: The Movie Database (TMDB) Api List Details Response Example
   slug: tmdb-api-list-details-response-example
 - key_count: 2
-  name: Tmdb Api List Remove Movie Response Example
+  name: The Movie Database (TMDB) Api List Remove Movie Response Example
   slug: tmdb-api-list-remove-movie-response-example
 - key_count: 5
-  name: Tmdb Api Lists Copy Response Example
+  name: The Movie Database (TMDB) Api Lists Copy Response Example
   slug: tmdb-api-lists-copy-response-example
 - key_count: 4
-  name: Tmdb Api Movie Account States Response Example
+  name: The Movie Database (TMDB) Api Movie Account States Response Example
   slug: tmdb-api-movie-account-states-response-example
 - key_count: 2
-  name: Tmdb Api Movie Add Rating Response Example
+  name: The Movie Database (TMDB) Api Movie Add Rating Response Example
   slug: tmdb-api-movie-add-rating-response-example
 - key_count: 2
-  name: Tmdb Api Movie Alternative Titles Response Example
+  name: The Movie Database (TMDB) Api Movie Alternative Titles Response Example
   slug: tmdb-api-movie-alternative-titles-response-example
 - key_count: 1
-  name: Tmdb Api Movie Changes Response Example
+  name: The Movie Database (TMDB) Api Movie Changes Response Example
   slug: tmdb-api-movie-changes-response-example
 - key_count: 3
-  name: Tmdb Api Movie Credits Response Example
+  name: The Movie Database (TMDB) Api Movie Credits Response Example
   slug: tmdb-api-movie-credits-response-example
 - key_count: 2
-  name: Tmdb Api Movie Delete Rating Response Example
+  name: The Movie Database (TMDB) Api Movie Delete Rating Response Example
   slug: tmdb-api-movie-delete-rating-response-example
 - key_count: 26
-  name: Tmdb Api Movie Details Response Example
+  name: The Movie Database (TMDB) Api Movie Details Response Example
   slug: tmdb-api-movie-details-response-example
 - key_count: 6
-  name: Tmdb Api Movie External Ids Response Example
+  name: The Movie Database (TMDB) Api Movie External Ids Response Example
   slug: tmdb-api-movie-external-ids-response-example
 - key_count: 4
-  name: Tmdb Api Movie Images Response Example
+  name: The Movie Database (TMDB) Api Movie Images Response Example
   slug: tmdb-api-movie-images-response-example
 - key_count: 2
-  name: Tmdb Api Movie Keywords Response Example
+  name: The Movie Database (TMDB) Api Movie Keywords Response Example
   slug: tmdb-api-movie-keywords-response-example
 - key_count: 25
-  name: Tmdb Api Movie Latest Id Response Example
+  name: The Movie Database (TMDB) Api Movie Latest Id Response Example
   slug: tmdb-api-movie-latest-id-response-example
 - key_count: 5
-  name: Tmdb Api Movie Lists Response Example
+  name: The Movie Database (TMDB) Api Movie Lists Response Example
   slug: tmdb-api-movie-lists-response-example
 - key_count: 5
-  name: Tmdb Api Movie Now Playing List Response Example
+  name: The Movie Database (TMDB) Api Movie Now Playing List Response Example
   slug: tmdb-api-movie-now-playing-list-response-example
 - key_count: 4
-  name: Tmdb Api Movie Popular List Response Example
+  name: The Movie Database (TMDB) Api Movie Popular List Response Example
   slug: tmdb-api-movie-popular-list-response-example
 - key_count: 0
-  name: Tmdb Api Movie Recommendations Response Example
+  name: The Movie Database (TMDB) Api Movie Recommendations Response Example
   slug: tmdb-api-movie-recommendations-response-example
 - key_count: 2
-  name: Tmdb Api Movie Release Dates Response Example
+  name: The Movie Database (TMDB) Api Movie Release Dates Response Example
   slug: tmdb-api-movie-release-dates-response-example
 - key_count: 5
-  name: Tmdb Api Movie Reviews Response Example
+  name: The Movie Database (TMDB) Api Movie Reviews Response Example
   slug: tmdb-api-movie-reviews-response-example
 - key_count: 4
-  name: Tmdb Api Movie Similar Response Example
+  name: The Movie Database (TMDB) Api Movie Similar Response Example
   slug: tmdb-api-movie-similar-response-example
 - key_count: 4
-  name: Tmdb Api Movie Top Rated List Response Example
+  name: The Movie Database (TMDB) Api Movie Top Rated List Response Example
   slug: tmdb-api-movie-top-rated-list-response-example
 - key_count: 2
-  name: Tmdb Api Movie Translations Response Example
+  name: The Movie Database (TMDB) Api Movie Translations Response Example
   slug: tmdb-api-movie-translations-response-example
 - key_count: 5
-  name: Tmdb Api Movie Upcoming List Response Example
+  name: The Movie Database (TMDB) Api Movie Upcoming List Response Example
   slug: tmdb-api-movie-upcoming-list-response-example
 - key_count: 2
-  name: Tmdb Api Movie Videos Response Example
+  name: The Movie Database (TMDB) Api Movie Videos Response Example
   slug: tmdb-api-movie-videos-response-example
 - key_count: 2
-  name: Tmdb Api Movie Watch Providers Response Example
+  name: The Movie Database (TMDB) Api Movie Watch Providers Response Example
   slug: tmdb-api-movie-watch-providers-response-example
 - key_count: 6
-  name: Tmdb Api Network Details Response Example
+  name: The Movie Database (TMDB) Api Network Details Response Example
   slug: tmdb-api-network-details-response-example
 - key_count: 1
-  name: Tmdb Api Person Changes Response Example
+  name: The Movie Database (TMDB) Api Person Changes Response Example
   slug: tmdb-api-person-changes-response-example
 - key_count: 3
-  name: Tmdb Api Person Combined Credits Response Example
+  name: The Movie Database (TMDB) Api Person Combined Credits Response Example
   slug: tmdb-api-person-combined-credits-response-example
 - key_count: 14
-  name: Tmdb Api Person Details Response Example
+  name: The Movie Database (TMDB) Api Person Details Response Example
   slug: tmdb-api-person-details-response-example
 - key_count: 11
-  name: Tmdb Api Person External Ids Response Example
+  name: The Movie Database (TMDB) Api Person External Ids Response Example
   slug: tmdb-api-person-external-ids-response-example
 - key_count: 2
-  name: Tmdb Api Person Images Response Example
+  name: The Movie Database (TMDB) Api Person Images Response Example
   slug: tmdb-api-person-images-response-example
 - key_count: 14
-  name: Tmdb Api Person Latest Id Response Example
+  name: The Movie Database (TMDB) Api Person Latest Id Response Example
   slug: tmdb-api-person-latest-id-response-example
 - key_count: 3
-  name: Tmdb Api Person Movie Credits Response Example
+  name: The Movie Database (TMDB) Api Person Movie Credits Response Example
   slug: tmdb-api-person-movie-credits-response-example
 - key_count: 4
-  name: Tmdb Api Person Popular List Response Example
+  name: The Movie Database (TMDB) Api Person Popular List Response Example
   slug: tmdb-api-person-popular-list-response-example
 - key_count: 5
-  name: Tmdb Api Person Tagged Images Response Example
+  name: The Movie Database (TMDB) Api Person Tagged Images Response Example
   slug: tmdb-api-person-tagged-images-response-example
 - key_count: 3
-  name: Tmdb Api Person Tv Credits Response Example
+  name: The Movie Database (TMDB) Api Person Tv Credits Response Example
   slug: tmdb-api-person-tv-credits-response-example
 - key_count: 11
-  name: Tmdb Api Review Details Response Example
+  name: The Movie Database (TMDB) Api Review Details Response Example
   slug: tmdb-api-review-details-response-example
 - key_count: 4
-  name: Tmdb Api Search Collection Response Example
+  name: The Movie Database (TMDB) Api Search Collection Response Example
   slug: tmdb-api-search-collection-response-example
 - key_count: 4
-  name: Tmdb Api Search Company Response Example
+  name: The Movie Database (TMDB) Api Search Company Response Example
   slug: tmdb-api-search-company-response-example
 - key_count: 4
-  name: Tmdb Api Search Keyword Response Example
+  name: The Movie Database (TMDB) Api Search Keyword Response Example
   slug: tmdb-api-search-keyword-response-example
 - key_count: 4
-  name: Tmdb Api Search Movie Response Example
+  name: The Movie Database (TMDB) Api Search Movie Response Example
   slug: tmdb-api-search-movie-response-example
 - key_count: 4
-  name: Tmdb Api Search Multi Response Example
+  name: The Movie Database (TMDB) Api Search Multi Response Example
   slug: tmdb-api-search-multi-response-example
 - key_count: 4
-  name: Tmdb Api Search Person Response Example
+  name: The Movie Database (TMDB) Api Search Person Response Example
   slug: tmdb-api-search-person-response-example
 - key_count: 4
-  name: Tmdb Api Search Tv Response Example
+  name: The Movie Database (TMDB) Api Search Tv Response Example
   slug: tmdb-api-search-tv-response-example
 - key_count: 2
-  name: Tmdb Api Translations Response Example
+  name: The Movie Database (TMDB) Api Translations Response Example
   slug: tmdb-api-translations-response-example
 - key_count: 4
-  name: Tmdb Api Trending All Response Example
+  name: The Movie Database (TMDB) Api Trending All Response Example
   slug: tmdb-api-trending-all-response-example
 - key_count: 4
-  name: Tmdb Api Trending Movies Response Example
+  name: The Movie Database (TMDB) Api Trending Movies Response Example
   slug: tmdb-api-trending-movies-response-example
 - key_count: 4
-  name: Tmdb Api Trending People Response Example
+  name: The Movie Database (TMDB) Api Trending People Response Example
   slug: tmdb-api-trending-people-response-example
 - key_count: 4
-  name: Tmdb Api Trending Tv Response Example
+  name: The Movie Database (TMDB) Api Trending Tv Response Example
   slug: tmdb-api-trending-tv-response-example
 - key_count: 4
-  name: Tmdb Api Tv Episode Account States Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Account States Response Example
   slug: tmdb-api-tv-episode-account-states-response-example
 - key_count: 2
-  name: Tmdb Api Tv Episode Add Rating Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Add Rating Response Example
   slug: tmdb-api-tv-episode-add-rating-response-example
 - key_count: 1
-  name: Tmdb Api Tv Episode Changes By Id Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Changes By Id Response Example
   slug: tmdb-api-tv-episode-changes-by-id-response-example
 - key_count: 4
-  name: Tmdb Api Tv Episode Credits Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Credits Response Example
   slug: tmdb-api-tv-episode-credits-response-example
 - key_count: 2
-  name: Tmdb Api Tv Episode Delete Rating Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Delete Rating Response Example
   slug: tmdb-api-tv-episode-delete-rating-response-example
 - key_count: 13
-  name: Tmdb Api Tv Episode Details Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Details Response Example
   slug: tmdb-api-tv-episode-details-response-example
 - key_count: 7
-  name: Tmdb Api Tv Episode External Ids Response Example
+  name: The Movie Database (TMDB) Api Tv Episode External Ids Response Example
   slug: tmdb-api-tv-episode-external-ids-response-example
 - key_count: 8
-  name: Tmdb Api Tv Episode Group Details Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Group Details Response Example
   slug: tmdb-api-tv-episode-group-details-response-example
 - key_count: 2
-  name: Tmdb Api Tv Episode Images Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Images Response Example
   slug: tmdb-api-tv-episode-images-response-example
 - key_count: 2
-  name: Tmdb Api Tv Episode Translations Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Translations Response Example
   slug: tmdb-api-tv-episode-translations-response-example
 - key_count: 2
-  name: Tmdb Api Tv Episode Videos Response Example
+  name: The Movie Database (TMDB) Api Tv Episode Videos Response Example
   slug: tmdb-api-tv-episode-videos-response-example
 - key_count: 2
-  name: Tmdb Api Tv Season Account States Response Example
+  name: The Movie Database (TMDB) Api Tv Season Account States Response Example
   slug: tmdb-api-tv-season-account-states-response-example
 - key_count: 3
-  name: Tmdb Api Tv Season Aggregate Credits Response Example
+  name: The Movie Database (TMDB) Api Tv Season Aggregate Credits Response Example
   slug: tmdb-api-tv-season-aggregate-credits-response-example
 - key_count: 1
-  name: Tmdb Api Tv Season Changes By Id Response Example
+  name: The Movie Database (TMDB) Api Tv Season Changes By Id Response Example
   slug: tmdb-api-tv-season-changes-by-id-response-example
 - key_count: 3
-  name: Tmdb Api Tv Season Credits Response Example
+  name: The Movie Database (TMDB) Api Tv Season Credits Response Example
   slug: tmdb-api-tv-season-credits-response-example
 - key_count: 10
-  name: Tmdb Api Tv Season Details Response Example
+  name: The Movie Database (TMDB) Api Tv Season Details Response Example
   slug: tmdb-api-tv-season-details-response-example
 - key_count: 6
-  name: Tmdb Api Tv Season External Ids Response Example
+  name: The Movie Database (TMDB) Api Tv Season External Ids Response Example
   slug: tmdb-api-tv-season-external-ids-response-example
 - key_count: 2
-  name: Tmdb Api Tv Season Images Response Example
+  name: The Movie Database (TMDB) Api Tv Season Images Response Example
   slug: tmdb-api-tv-season-images-response-example
 - key_count: 2
-  name: Tmdb Api Tv Season Translations Response Example
+  name: The Movie Database (TMDB) Api Tv Season Translations Response Example
   slug: tmdb-api-tv-season-translations-response-example
 - key_count: 2
-  name: Tmdb Api Tv Season Videos Response Example
+  name: The Movie Database (TMDB) Api Tv Season Videos Response Example
   slug: tmdb-api-tv-season-videos-response-example
 - key_count: 2
-  name: Tmdb Api Tv Season Watch Providers Response Example
+  name: The Movie Database (TMDB) Api Tv Season Watch Providers Response Example
   slug: tmdb-api-tv-season-watch-providers-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Account States Response Example
+  name: The Movie Database (TMDB) Api Tv Series Account States Response Example
   slug: tmdb-api-tv-series-account-states-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Add Rating Response Example
+  name: The Movie Database (TMDB) Api Tv Series Add Rating Response Example
   slug: tmdb-api-tv-series-add-rating-response-example
 - key_count: 3
-  name: Tmdb Api Tv Series Aggregate Credits Response Example
+  name: The Movie Database (TMDB) Api Tv Series Aggregate Credits Response Example
   slug: tmdb-api-tv-series-aggregate-credits-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Airing Today List Response Example
+  name: The Movie Database (TMDB) Api Tv Series Airing Today List Response Example
   slug: tmdb-api-tv-series-airing-today-list-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Alternative Titles Response Example
+  name: The Movie Database (TMDB) Api Tv Series Alternative Titles Response Example
   slug: tmdb-api-tv-series-alternative-titles-response-example
 - key_count: 1
-  name: Tmdb Api Tv Series Changes Response Example
+  name: The Movie Database (TMDB) Api Tv Series Changes Response Example
   slug: tmdb-api-tv-series-changes-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Content Ratings Response Example
+  name: The Movie Database (TMDB) Api Tv Series Content Ratings Response Example
   slug: tmdb-api-tv-series-content-ratings-response-example
 - key_count: 3
-  name: Tmdb Api Tv Series Credits Response Example
+  name: The Movie Database (TMDB) Api Tv Series Credits Response Example
   slug: tmdb-api-tv-series-credits-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Delete Rating Response Example
+  name: The Movie Database (TMDB) Api Tv Series Delete Rating Response Example
   slug: tmdb-api-tv-series-delete-rating-response-example
 - key_count: 32
-  name: Tmdb Api Tv Series Details Response Example
+  name: The Movie Database (TMDB) Api Tv Series Details Response Example
   slug: tmdb-api-tv-series-details-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Episode Groups Response Example
+  name: The Movie Database (TMDB) Api Tv Series Episode Groups Response Example
   slug: tmdb-api-tv-series-episode-groups-response-example
 - key_count: 10
-  name: Tmdb Api Tv Series External Ids Response Example
+  name: The Movie Database (TMDB) Api Tv Series External Ids Response Example
   slug: tmdb-api-tv-series-external-ids-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Images Response Example
+  name: The Movie Database (TMDB) Api Tv Series Images Response Example
   slug: tmdb-api-tv-series-images-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Keywords Response Example
+  name: The Movie Database (TMDB) Api Tv Series Keywords Response Example
   slug: tmdb-api-tv-series-keywords-response-example
 - key_count: 32
-  name: Tmdb Api Tv Series Latest Id Response Example
+  name: The Movie Database (TMDB) Api Tv Series Latest Id Response Example
   slug: tmdb-api-tv-series-latest-id-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series On The Air List Response Example
+  name: The Movie Database (TMDB) Api Tv Series On The Air List Response Example
   slug: tmdb-api-tv-series-on-the-air-list-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Popular List Response Example
+  name: The Movie Database (TMDB) Api Tv Series Popular List Response Example
   slug: tmdb-api-tv-series-popular-list-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Recommendations Response Example
+  name: The Movie Database (TMDB) Api Tv Series Recommendations Response Example
   slug: tmdb-api-tv-series-recommendations-response-example
 - key_count: 5
-  name: Tmdb Api Tv Series Reviews Response Example
+  name: The Movie Database (TMDB) Api Tv Series Reviews Response Example
   slug: tmdb-api-tv-series-reviews-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Screened Theatrically Response Example
+  name: The Movie Database (TMDB) Api Tv Series Screened Theatrically Response Example
   slug: tmdb-api-tv-series-screened-theatrically-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Similar Response Example
+  name: The Movie Database (TMDB) Api Tv Series Similar Response Example
   slug: tmdb-api-tv-series-similar-response-example
 - key_count: 4
-  name: Tmdb Api Tv Series Top Rated List Response Example
+  name: The Movie Database (TMDB) Api Tv Series Top Rated List Response Example
   slug: tmdb-api-tv-series-top-rated-list-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Translations Response Example
+  name: The Movie Database (TMDB) Api Tv Series Translations Response Example
   slug: tmdb-api-tv-series-translations-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Videos Response Example
+  name: The Movie Database (TMDB) Api Tv Series Videos Response Example
   slug: tmdb-api-tv-series-videos-response-example
 - key_count: 2
-  name: Tmdb Api Tv Series Watch Providers Response Example
+  name: The Movie Database (TMDB) Api Tv Series Watch Providers Response Example
   slug: tmdb-api-tv-series-watch-providers-response-example
 - key_count: 1
-  name: Tmdb Api Watch Provider Tv List Response Example
+  name: The Movie Database (TMDB) Api Watch Provider Tv List Response Example
   slug: tmdb-api-watch-provider-tv-list-response-example
 - key_count: 1
-  name: Tmdb Api Watch Providers Available Regions Response Example
+  name: The Movie Database (TMDB) Api Watch Providers Available Regions Response Example
   slug: tmdb-api-watch-providers-available-regions-response-example
 - key_count: 1
-  name: Tmdb Api Watch Providers Movie List Response Example
+  name: The Movie Database (TMDB) Api Watch Providers Movie List Response Example
   slug: tmdb-api-watch-providers-movie-list-response-example
 finops:
 - has_sources: true
   method: generated
-  name: Tmdb Finops
+  name: The Movie Database (TMDB) Finops
   primary_unit: ''
   service_category: Media + Entertainment Catalog
   slug: tmdb-finops
@@ -1198,451 +1232,451 @@ json_schemas:
   property_count: 1
   slug: tmdb-api-watch-providers-movie-list-response
 json_structures:
-- name: Tmdb Api Account Add Favorite Response Structure
+- name: The Movie Database (TMDB) Api Account Add Favorite Response Structure
   property_count: 2
   slug: tmdb-api-account-add-favorite-response-structure
-- name: Tmdb Api Account Add To Watchlist Response Structure
+- name: The Movie Database (TMDB) Api Account Add To Watchlist Response Structure
   property_count: 2
   slug: tmdb-api-account-add-to-watchlist-response-structure
-- name: Tmdb Api Account Details Response Structure
+- name: The Movie Database (TMDB) Api Account Details Response Structure
   property_count: 7
   slug: tmdb-api-account-details-response-structure
-- name: Tmdb Api Account Favorite Tv Response Structure
+- name: The Movie Database (TMDB) Api Account Favorite Tv Response Structure
   property_count: 4
   slug: tmdb-api-account-favorite-tv-response-structure
-- name: Tmdb Api Account Get Favorites Response Structure
+- name: The Movie Database (TMDB) Api Account Get Favorites Response Structure
   property_count: 4
   slug: tmdb-api-account-get-favorites-response-structure
-- name: Tmdb Api Account Lists Response Structure
+- name: The Movie Database (TMDB) Api Account Lists Response Structure
   property_count: 4
   slug: tmdb-api-account-lists-response-structure
-- name: Tmdb Api Account Rated Movies Response Structure
+- name: The Movie Database (TMDB) Api Account Rated Movies Response Structure
   property_count: 4
   slug: tmdb-api-account-rated-movies-response-structure
-- name: Tmdb Api Account Rated Tv Episodes Response Structure
+- name: The Movie Database (TMDB) Api Account Rated Tv Episodes Response Structure
   property_count: 4
   slug: tmdb-api-account-rated-tv-episodes-response-structure
-- name: Tmdb Api Account Rated Tv Response Structure
+- name: The Movie Database (TMDB) Api Account Rated Tv Response Structure
   property_count: 4
   slug: tmdb-api-account-rated-tv-response-structure
-- name: Tmdb Api Account Watchlist Movies Response Structure
+- name: The Movie Database (TMDB) Api Account Watchlist Movies Response Structure
   property_count: 4
   slug: tmdb-api-account-watchlist-movies-response-structure
-- name: Tmdb Api Account Watchlist Tv Response Structure
+- name: The Movie Database (TMDB) Api Account Watchlist Tv Response Structure
   property_count: 4
   slug: tmdb-api-account-watchlist-tv-response-structure
-- name: Tmdb Api Alternative Names Copy Response Structure
+- name: The Movie Database (TMDB) Api Alternative Names Copy Response Structure
   property_count: 2
   slug: tmdb-api-alternative-names-copy-response-structure
-- name: Tmdb Api Authentication Create Guest Session Response Structure
+- name: The Movie Database (TMDB) Api Authentication Create Guest Session Response Structure
   property_count: 3
   slug: tmdb-api-authentication-create-guest-session-response-structure
-- name: Tmdb Api Authentication Create Request Token Response Structure
+- name: The Movie Database (TMDB) Api Authentication Create Request Token Response Structure
   property_count: 3
   slug: tmdb-api-authentication-create-request-token-response-structure
-- name: Tmdb Api Authentication Create Session From Login Response Structure
+- name: The Movie Database (TMDB) Api Authentication Create Session From Login Response Structure
   property_count: 3
   slug: tmdb-api-authentication-create-session-from-login-response-structure
-- name: Tmdb Api Authentication Create Session From V4Token Response Structure
+- name: The Movie Database (TMDB) Api Authentication Create Session From V4Token Response Structure
   property_count: 2
   slug: tmdb-api-authentication-create-session-from-v4token-response-structure
-- name: Tmdb Api Authentication Create Session Response Structure
+- name: The Movie Database (TMDB) Api Authentication Create Session Response Structure
   property_count: 2
   slug: tmdb-api-authentication-create-session-response-structure
-- name: Tmdb Api Authentication Delete Session Response Structure
+- name: The Movie Database (TMDB) Api Authentication Delete Session Response Structure
   property_count: 1
   slug: tmdb-api-authentication-delete-session-response-structure
-- name: Tmdb Api Authentication Validate Key Response Structure
+- name: The Movie Database (TMDB) Api Authentication Validate Key Response Structure
   property_count: 3
   slug: tmdb-api-authentication-validate-key-response-structure
-- name: Tmdb Api Authentication Validate Key401Response Structure
+- name: The Movie Database (TMDB) Api Authentication Validate Key401Response Structure
   property_count: 3
   slug: tmdb-api-authentication-validate-key401response-structure
-- name: Tmdb Api Certification Movie List Response Structure
+- name: The Movie Database (TMDB) Api Certification Movie List Response Structure
   property_count: 1
   slug: tmdb-api-certification-movie-list-response-structure
-- name: Tmdb Api Certifications Tv List Response Structure
+- name: The Movie Database (TMDB) Api Certifications Tv List Response Structure
   property_count: 1
   slug: tmdb-api-certifications-tv-list-response-structure
-- name: Tmdb Api Changes Movie List Response Structure
+- name: The Movie Database (TMDB) Api Changes Movie List Response Structure
   property_count: 4
   slug: tmdb-api-changes-movie-list-response-structure
-- name: Tmdb Api Changes People List Response Structure
+- name: The Movie Database (TMDB) Api Changes People List Response Structure
   property_count: 4
   slug: tmdb-api-changes-people-list-response-structure
-- name: Tmdb Api Changes Tv List Response Structure
+- name: The Movie Database (TMDB) Api Changes Tv List Response Structure
   property_count: 4
   slug: tmdb-api-changes-tv-list-response-structure
-- name: Tmdb Api Collection Details Response Structure
+- name: The Movie Database (TMDB) Api Collection Details Response Structure
   property_count: 8
   slug: tmdb-api-collection-details-response-structure
-- name: Tmdb Api Collection Images Response Structure
+- name: The Movie Database (TMDB) Api Collection Images Response Structure
   property_count: 3
   slug: tmdb-api-collection-images-response-structure
-- name: Tmdb Api Collection Translations Response Structure
+- name: The Movie Database (TMDB) Api Collection Translations Response Structure
   property_count: 2
   slug: tmdb-api-collection-translations-response-structure
-- name: Tmdb Api Company Alternative Names Response Structure
+- name: The Movie Database (TMDB) Api Company Alternative Names Response Structure
   property_count: 2
   slug: tmdb-api-company-alternative-names-response-structure
-- name: Tmdb Api Company Details Response Structure
+- name: The Movie Database (TMDB) Api Company Details Response Structure
   property_count: 8
   slug: tmdb-api-company-details-response-structure
-- name: Tmdb Api Company Images Response Structure
+- name: The Movie Database (TMDB) Api Company Images Response Structure
   property_count: 2
   slug: tmdb-api-company-images-response-structure
-- name: Tmdb Api Configuration Details Response Structure
+- name: The Movie Database (TMDB) Api Configuration Details Response Structure
   property_count: 2
   slug: tmdb-api-configuration-details-response-structure
-- name: Tmdb Api Credit Details Response Structure
+- name: The Movie Database (TMDB) Api Credit Details Response Structure
   property_count: 7
   slug: tmdb-api-credit-details-response-structure
-- name: Tmdb Api Details Copy Response Structure
+- name: The Movie Database (TMDB) Api Details Copy Response Structure
   property_count: 2
   slug: tmdb-api-details-copy-response-structure
-- name: Tmdb Api Discover Movie Response Structure
+- name: The Movie Database (TMDB) Api Discover Movie Response Structure
   property_count: 4
   slug: tmdb-api-discover-movie-response-structure
-- name: Tmdb Api Discover Tv Response Structure
+- name: The Movie Database (TMDB) Api Discover Tv Response Structure
   property_count: 4
   slug: tmdb-api-discover-tv-response-structure
-- name: Tmdb Api Error Response Structure
+- name: The Movie Database (TMDB) Api Error Response Structure
   property_count: 3
   slug: tmdb-api-error-response-structure
-- name: Tmdb Api Find By Id Response Structure
+- name: The Movie Database (TMDB) Api Find By Id Response Structure
   property_count: 5
   slug: tmdb-api-find-by-id-response-structure
-- name: Tmdb Api Genre Movie List Response Structure
+- name: The Movie Database (TMDB) Api Genre Movie List Response Structure
   property_count: 1
   slug: tmdb-api-genre-movie-list-response-structure
-- name: Tmdb Api Genre Tv List Response Structure
+- name: The Movie Database (TMDB) Api Genre Tv List Response Structure
   property_count: 1
   slug: tmdb-api-genre-tv-list-response-structure
-- name: Tmdb Api Guest Session Rated Movies Response Structure
+- name: The Movie Database (TMDB) Api Guest Session Rated Movies Response Structure
   property_count: 4
   slug: tmdb-api-guest-session-rated-movies-response-structure
-- name: Tmdb Api Guest Session Rated Tv Episodes Response Structure
+- name: The Movie Database (TMDB) Api Guest Session Rated Tv Episodes Response Structure
   property_count: 4
   slug: tmdb-api-guest-session-rated-tv-episodes-response-structure
-- name: Tmdb Api Guest Session Rated Tv Response Structure
+- name: The Movie Database (TMDB) Api Guest Session Rated Tv Response Structure
   property_count: 4
   slug: tmdb-api-guest-session-rated-tv-response-structure
-- name: Tmdb Api Keyword Details Response Structure
+- name: The Movie Database (TMDB) Api Keyword Details Response Structure
   property_count: 2
   slug: tmdb-api-keyword-details-response-structure
-- name: Tmdb Api Keyword Movies Response Structure
+- name: The Movie Database (TMDB) Api Keyword Movies Response Structure
   property_count: 5
   slug: tmdb-api-keyword-movies-response-structure
-- name: Tmdb Api List Add Movie Response Structure
+- name: The Movie Database (TMDB) Api List Add Movie Response Structure
   property_count: 2
   slug: tmdb-api-list-add-movie-response-structure
-- name: Tmdb Api List Check Item Status Response Structure
+- name: The Movie Database (TMDB) Api List Check Item Status Response Structure
   property_count: 2
   slug: tmdb-api-list-check-item-status-response-structure
-- name: Tmdb Api List Clear Response Structure
+- name: The Movie Database (TMDB) Api List Clear Response Structure
   property_count: 2
   slug: tmdb-api-list-clear-response-structure
-- name: Tmdb Api List Create Response Structure
+- name: The Movie Database (TMDB) Api List Create Response Structure
   property_count: 4
   slug: tmdb-api-list-create-response-structure
-- name: Tmdb Api List Delete Response Structure
+- name: The Movie Database (TMDB) Api List Delete Response Structure
   property_count: 2
   slug: tmdb-api-list-delete-response-structure
-- name: Tmdb Api List Details Response Structure
+- name: The Movie Database (TMDB) Api List Details Response Structure
   property_count: 9
   slug: tmdb-api-list-details-response-structure
-- name: Tmdb Api List Remove Movie Response Structure
+- name: The Movie Database (TMDB) Api List Remove Movie Response Structure
   property_count: 2
   slug: tmdb-api-list-remove-movie-response-structure
-- name: Tmdb Api Lists Copy Response Structure
+- name: The Movie Database (TMDB) Api Lists Copy Response Structure
   property_count: 5
   slug: tmdb-api-lists-copy-response-structure
-- name: Tmdb Api Movie Account States Response Structure
+- name: The Movie Database (TMDB) Api Movie Account States Response Structure
   property_count: 4
   slug: tmdb-api-movie-account-states-response-structure
-- name: Tmdb Api Movie Add Rating Response Structure
+- name: The Movie Database (TMDB) Api Movie Add Rating Response Structure
   property_count: 2
   slug: tmdb-api-movie-add-rating-response-structure
-- name: Tmdb Api Movie Alternative Titles Response Structure
+- name: The Movie Database (TMDB) Api Movie Alternative Titles Response Structure
   property_count: 2
   slug: tmdb-api-movie-alternative-titles-response-structure
-- name: Tmdb Api Movie Changes Response Structure
+- name: The Movie Database (TMDB) Api Movie Changes Response Structure
   property_count: 1
   slug: tmdb-api-movie-changes-response-structure
-- name: Tmdb Api Movie Credits Response Structure
+- name: The Movie Database (TMDB) Api Movie Credits Response Structure
   property_count: 3
   slug: tmdb-api-movie-credits-response-structure
-- name: Tmdb Api Movie Delete Rating Response Structure
+- name: The Movie Database (TMDB) Api Movie Delete Rating Response Structure
   property_count: 2
   slug: tmdb-api-movie-delete-rating-response-structure
-- name: Tmdb Api Movie Details Response Structure
+- name: The Movie Database (TMDB) Api Movie Details Response Structure
   property_count: 26
   slug: tmdb-api-movie-details-response-structure
-- name: Tmdb Api Movie External Ids Response Structure
+- name: The Movie Database (TMDB) Api Movie External Ids Response Structure
   property_count: 6
   slug: tmdb-api-movie-external-ids-response-structure
-- name: Tmdb Api Movie Images Response Structure
+- name: The Movie Database (TMDB) Api Movie Images Response Structure
   property_count: 4
   slug: tmdb-api-movie-images-response-structure
-- name: Tmdb Api Movie Keywords Response Structure
+- name: The Movie Database (TMDB) Api Movie Keywords Response Structure
   property_count: 2
   slug: tmdb-api-movie-keywords-response-structure
-- name: Tmdb Api Movie Latest Id Response Structure
+- name: The Movie Database (TMDB) Api Movie Latest Id Response Structure
   property_count: 25
   slug: tmdb-api-movie-latest-id-response-structure
-- name: Tmdb Api Movie Lists Response Structure
+- name: The Movie Database (TMDB) Api Movie Lists Response Structure
   property_count: 5
   slug: tmdb-api-movie-lists-response-structure
-- name: Tmdb Api Movie Now Playing List Response Structure
+- name: The Movie Database (TMDB) Api Movie Now Playing List Response Structure
   property_count: 5
   slug: tmdb-api-movie-now-playing-list-response-structure
-- name: Tmdb Api Movie Popular List Response Structure
+- name: The Movie Database (TMDB) Api Movie Popular List Response Structure
   property_count: 4
   slug: tmdb-api-movie-popular-list-response-structure
-- name: Tmdb Api Movie Recommendations Response Structure
+- name: The Movie Database (TMDB) Api Movie Recommendations Response Structure
   property_count: 0
   slug: tmdb-api-movie-recommendations-response-structure
-- name: Tmdb Api Movie Release Dates Response Structure
+- name: The Movie Database (TMDB) Api Movie Release Dates Response Structure
   property_count: 2
   slug: tmdb-api-movie-release-dates-response-structure
-- name: Tmdb Api Movie Reviews Response Structure
+- name: The Movie Database (TMDB) Api Movie Reviews Response Structure
   property_count: 5
   slug: tmdb-api-movie-reviews-response-structure
-- name: Tmdb Api Movie Similar Response Structure
+- name: The Movie Database (TMDB) Api Movie Similar Response Structure
   property_count: 4
   slug: tmdb-api-movie-similar-response-structure
-- name: Tmdb Api Movie Top Rated List Response Structure
+- name: The Movie Database (TMDB) Api Movie Top Rated List Response Structure
   property_count: 4
   slug: tmdb-api-movie-top-rated-list-response-structure
-- name: Tmdb Api Movie Translations Response Structure
+- name: The Movie Database (TMDB) Api Movie Translations Response Structure
   property_count: 2
   slug: tmdb-api-movie-translations-response-structure
-- name: Tmdb Api Movie Upcoming List Response Structure
+- name: The Movie Database (TMDB) Api Movie Upcoming List Response Structure
   property_count: 5
   slug: tmdb-api-movie-upcoming-list-response-structure
-- name: Tmdb Api Movie Videos Response Structure
+- name: The Movie Database (TMDB) Api Movie Videos Response Structure
   property_count: 2
   slug: tmdb-api-movie-videos-response-structure
-- name: Tmdb Api Movie Watch Providers Response Structure
+- name: The Movie Database (TMDB) Api Movie Watch Providers Response Structure
   property_count: 2
   slug: tmdb-api-movie-watch-providers-response-structure
-- name: Tmdb Api Network Details Response Structure
+- name: The Movie Database (TMDB) Api Network Details Response Structure
   property_count: 6
   slug: tmdb-api-network-details-response-structure
-- name: Tmdb Api Person Changes Response Structure
+- name: The Movie Database (TMDB) Api Person Changes Response Structure
   property_count: 1
   slug: tmdb-api-person-changes-response-structure
-- name: Tmdb Api Person Combined Credits Response Structure
+- name: The Movie Database (TMDB) Api Person Combined Credits Response Structure
   property_count: 3
   slug: tmdb-api-person-combined-credits-response-structure
-- name: Tmdb Api Person Details Response Structure
+- name: The Movie Database (TMDB) Api Person Details Response Structure
   property_count: 14
   slug: tmdb-api-person-details-response-structure
-- name: Tmdb Api Person External Ids Response Structure
+- name: The Movie Database (TMDB) Api Person External Ids Response Structure
   property_count: 11
   slug: tmdb-api-person-external-ids-response-structure
-- name: Tmdb Api Person Images Response Structure
+- name: The Movie Database (TMDB) Api Person Images Response Structure
   property_count: 2
   slug: tmdb-api-person-images-response-structure
-- name: Tmdb Api Person Latest Id Response Structure
+- name: The Movie Database (TMDB) Api Person Latest Id Response Structure
   property_count: 14
   slug: tmdb-api-person-latest-id-response-structure
-- name: Tmdb Api Person Movie Credits Response Structure
+- name: The Movie Database (TMDB) Api Person Movie Credits Response Structure
   property_count: 3
   slug: tmdb-api-person-movie-credits-response-structure
-- name: Tmdb Api Person Popular List Response Structure
+- name: The Movie Database (TMDB) Api Person Popular List Response Structure
   property_count: 4
   slug: tmdb-api-person-popular-list-response-structure
-- name: Tmdb Api Person Tagged Images Response Structure
+- name: The Movie Database (TMDB) Api Person Tagged Images Response Structure
   property_count: 5
   slug: tmdb-api-person-tagged-images-response-structure
-- name: Tmdb Api Person Tv Credits Response Structure
+- name: The Movie Database (TMDB) Api Person Tv Credits Response Structure
   property_count: 3
   slug: tmdb-api-person-tv-credits-response-structure
-- name: Tmdb Api Review Details Response Structure
+- name: The Movie Database (TMDB) Api Review Details Response Structure
   property_count: 11
   slug: tmdb-api-review-details-response-structure
-- name: Tmdb Api Search Collection Response Structure
+- name: The Movie Database (TMDB) Api Search Collection Response Structure
   property_count: 4
   slug: tmdb-api-search-collection-response-structure
-- name: Tmdb Api Search Company Response Structure
+- name: The Movie Database (TMDB) Api Search Company Response Structure
   property_count: 4
   slug: tmdb-api-search-company-response-structure
-- name: Tmdb Api Search Keyword Response Structure
+- name: The Movie Database (TMDB) Api Search Keyword Response Structure
   property_count: 4
   slug: tmdb-api-search-keyword-response-structure
-- name: Tmdb Api Search Movie Response Structure
+- name: The Movie Database (TMDB) Api Search Movie Response Structure
   property_count: 4
   slug: tmdb-api-search-movie-response-structure
-- name: Tmdb Api Search Multi Response Structure
+- name: The Movie Database (TMDB) Api Search Multi Response Structure
   property_count: 4
   slug: tmdb-api-search-multi-response-structure
-- name: Tmdb Api Search Person Response Structure
+- name: The Movie Database (TMDB) Api Search Person Response Structure
   property_count: 4
   slug: tmdb-api-search-person-response-structure
-- name: Tmdb Api Search Tv Response Structure
+- name: The Movie Database (TMDB) Api Search Tv Response Structure
   property_count: 4
   slug: tmdb-api-search-tv-response-structure
-- name: Tmdb Api Translations Response Structure
+- name: The Movie Database (TMDB) Api Translations Response Structure
   property_count: 2
   slug: tmdb-api-translations-response-structure
-- name: Tmdb Api Trending All Response Structure
+- name: The Movie Database (TMDB) Api Trending All Response Structure
   property_count: 4
   slug: tmdb-api-trending-all-response-structure
-- name: Tmdb Api Trending Movies Response Structure
+- name: The Movie Database (TMDB) Api Trending Movies Response Structure
   property_count: 4
   slug: tmdb-api-trending-movies-response-structure
-- name: Tmdb Api Trending People Response Structure
+- name: The Movie Database (TMDB) Api Trending People Response Structure
   property_count: 4
   slug: tmdb-api-trending-people-response-structure
-- name: Tmdb Api Trending Tv Response Structure
+- name: The Movie Database (TMDB) Api Trending Tv Response Structure
   property_count: 4
   slug: tmdb-api-trending-tv-response-structure
-- name: Tmdb Api Tv Episode Account States Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Account States Response Structure
   property_count: 4
   slug: tmdb-api-tv-episode-account-states-response-structure
-- name: Tmdb Api Tv Episode Add Rating Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Add Rating Response Structure
   property_count: 2
   slug: tmdb-api-tv-episode-add-rating-response-structure
-- name: Tmdb Api Tv Episode Changes By Id Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Changes By Id Response Structure
   property_count: 1
   slug: tmdb-api-tv-episode-changes-by-id-response-structure
-- name: Tmdb Api Tv Episode Credits Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Credits Response Structure
   property_count: 4
   slug: tmdb-api-tv-episode-credits-response-structure
-- name: Tmdb Api Tv Episode Delete Rating Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Delete Rating Response Structure
   property_count: 2
   slug: tmdb-api-tv-episode-delete-rating-response-structure
-- name: Tmdb Api Tv Episode Details Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Details Response Structure
   property_count: 13
   slug: tmdb-api-tv-episode-details-response-structure
-- name: Tmdb Api Tv Episode External Ids Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode External Ids Response Structure
   property_count: 7
   slug: tmdb-api-tv-episode-external-ids-response-structure
-- name: Tmdb Api Tv Episode Group Details Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Group Details Response Structure
   property_count: 8
   slug: tmdb-api-tv-episode-group-details-response-structure
-- name: Tmdb Api Tv Episode Images Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Images Response Structure
   property_count: 2
   slug: tmdb-api-tv-episode-images-response-structure
-- name: Tmdb Api Tv Episode Translations Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Translations Response Structure
   property_count: 2
   slug: tmdb-api-tv-episode-translations-response-structure
-- name: Tmdb Api Tv Episode Videos Response Structure
+- name: The Movie Database (TMDB) Api Tv Episode Videos Response Structure
   property_count: 2
   slug: tmdb-api-tv-episode-videos-response-structure
-- name: Tmdb Api Tv Season Account States Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Account States Response Structure
   property_count: 2
   slug: tmdb-api-tv-season-account-states-response-structure
-- name: Tmdb Api Tv Season Aggregate Credits Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Aggregate Credits Response Structure
   property_count: 3
   slug: tmdb-api-tv-season-aggregate-credits-response-structure
-- name: Tmdb Api Tv Season Changes By Id Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Changes By Id Response Structure
   property_count: 1
   slug: tmdb-api-tv-season-changes-by-id-response-structure
-- name: Tmdb Api Tv Season Credits Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Credits Response Structure
   property_count: 3
   slug: tmdb-api-tv-season-credits-response-structure
-- name: Tmdb Api Tv Season Details Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Details Response Structure
   property_count: 10
   slug: tmdb-api-tv-season-details-response-structure
-- name: Tmdb Api Tv Season External Ids Response Structure
+- name: The Movie Database (TMDB) Api Tv Season External Ids Response Structure
   property_count: 6
   slug: tmdb-api-tv-season-external-ids-response-structure
-- name: Tmdb Api Tv Season Images Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Images Response Structure
   property_count: 2
   slug: tmdb-api-tv-season-images-response-structure
-- name: Tmdb Api Tv Season Translations Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Translations Response Structure
   property_count: 2
   slug: tmdb-api-tv-season-translations-response-structure
-- name: Tmdb Api Tv Season Videos Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Videos Response Structure
   property_count: 2
   slug: tmdb-api-tv-season-videos-response-structure
-- name: Tmdb Api Tv Season Watch Providers Response Structure
+- name: The Movie Database (TMDB) Api Tv Season Watch Providers Response Structure
   property_count: 2
   slug: tmdb-api-tv-season-watch-providers-response-structure
-- name: Tmdb Api Tv Series Account States Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Account States Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-account-states-response-structure
-- name: Tmdb Api Tv Series Add Rating Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Add Rating Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-add-rating-response-structure
-- name: Tmdb Api Tv Series Aggregate Credits Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Aggregate Credits Response Structure
   property_count: 3
   slug: tmdb-api-tv-series-aggregate-credits-response-structure
-- name: Tmdb Api Tv Series Airing Today List Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Airing Today List Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-airing-today-list-response-structure
-- name: Tmdb Api Tv Series Alternative Titles Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Alternative Titles Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-alternative-titles-response-structure
-- name: Tmdb Api Tv Series Changes Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Changes Response Structure
   property_count: 1
   slug: tmdb-api-tv-series-changes-response-structure
-- name: Tmdb Api Tv Series Content Ratings Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Content Ratings Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-content-ratings-response-structure
-- name: Tmdb Api Tv Series Credits Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Credits Response Structure
   property_count: 3
   slug: tmdb-api-tv-series-credits-response-structure
-- name: Tmdb Api Tv Series Delete Rating Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Delete Rating Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-delete-rating-response-structure
-- name: Tmdb Api Tv Series Details Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Details Response Structure
   property_count: 32
   slug: tmdb-api-tv-series-details-response-structure
-- name: Tmdb Api Tv Series Episode Groups Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Episode Groups Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-episode-groups-response-structure
-- name: Tmdb Api Tv Series External Ids Response Structure
+- name: The Movie Database (TMDB) Api Tv Series External Ids Response Structure
   property_count: 10
   slug: tmdb-api-tv-series-external-ids-response-structure
-- name: Tmdb Api Tv Series Images Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Images Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-images-response-structure
-- name: Tmdb Api Tv Series Keywords Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Keywords Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-keywords-response-structure
-- name: Tmdb Api Tv Series Latest Id Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Latest Id Response Structure
   property_count: 32
   slug: tmdb-api-tv-series-latest-id-response-structure
-- name: Tmdb Api Tv Series On The Air List Response Structure
+- name: The Movie Database (TMDB) Api Tv Series On The Air List Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-on-the-air-list-response-structure
-- name: Tmdb Api Tv Series Popular List Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Popular List Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-popular-list-response-structure
-- name: Tmdb Api Tv Series Recommendations Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Recommendations Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-recommendations-response-structure
-- name: Tmdb Api Tv Series Reviews Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Reviews Response Structure
   property_count: 5
   slug: tmdb-api-tv-series-reviews-response-structure
-- name: Tmdb Api Tv Series Screened Theatrically Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Screened Theatrically Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-screened-theatrically-response-structure
-- name: Tmdb Api Tv Series Similar Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Similar Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-similar-response-structure
-- name: Tmdb Api Tv Series Top Rated List Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Top Rated List Response Structure
   property_count: 4
   slug: tmdb-api-tv-series-top-rated-list-response-structure
-- name: Tmdb Api Tv Series Translations Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Translations Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-translations-response-structure
-- name: Tmdb Api Tv Series Videos Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Videos Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-videos-response-structure
-- name: Tmdb Api Tv Series Watch Providers Response Structure
+- name: The Movie Database (TMDB) Api Tv Series Watch Providers Response Structure
   property_count: 2
   slug: tmdb-api-tv-series-watch-providers-response-structure
-- name: Tmdb Api Watch Provider Tv List Response Structure
+- name: The Movie Database (TMDB) Api Watch Provider Tv List Response Structure
   property_count: 1
   slug: tmdb-api-watch-provider-tv-list-response-structure
-- name: Tmdb Api Watch Providers Available Regions Response Structure
+- name: The Movie Database (TMDB) Api Watch Providers Available Regions Response Structure
   property_count: 1
   slug: tmdb-api-watch-providers-available-regions-response-structure
-- name: Tmdb Api Watch Providers Movie List Response Structure
+- name: The Movie Database (TMDB) Api Watch Providers Movie List Response Structure
   property_count: 1
   slug: tmdb-api-watch-providers-movie-list-response-structure
 jsonld:
@@ -1652,30 +1686,30 @@ jsonld:
   slug: tmdb-context
 layout: provider
 modified: '2026-05-30'
-name: The Movie Database
+name: The Movie Database (TMDB)
 nav: Providers
 network: true
-overview: 'The Movie Database publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Authentication API, Certification API, and 18 more. Tagged areas include Catalog, Discovery, Entertainment, Image, and Media.
+overview: 'The Movie Database (TMDB) publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including The Movie Database Account API, The Movie Database Authentication API, The Movie Database Certification API, and 18 more. Tagged areas include Catalog, Discovery, Entertainment, Image, and Media.
 
 
-  The The Movie Database catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The The Movie Database (TMDB) catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  The Movie Database''s developer surface includes documentation, signup flow, authentication, support, tooling, and 29 more developer resources.'
+  The Movie Database (TMDB)''s developer surface includes documentation, signup flow, authentication, support, tooling, and 35 more developer resources.'
 plans:
-- name: Tmdb Plans Pricing
+- name: The Movie Database (TMDB) Plans Pricing
   plan_count: 2
   slug: tmdb-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 3
-  name: Tmdb Rate Limits
+  name: The Movie Database (TMDB) Rate Limits
   slug: tmdb-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
   extends: []
-  name: The Movie Database — jsonschema rules
+  name: The Movie Database (TMDB) — jsonschema rules
   rule_count: 5
   severity_counts:
     error: 0
@@ -1687,7 +1721,7 @@ rules:
   effective_rule_count: 83
   extends:
   - spectral:oas
-  name: The Movie Database API Rules
+  name: The Movie Database (TMDB) API Rules
   rule_count: 42
   severity_counts:
     error: 16
@@ -1697,23 +1731,40 @@ rules:
   slug: tmdb-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 53.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.34
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.16
   coverage:
-    artifact_dirs: 16
+    artifact_dirs: 26
     catalog_earned: 65.0
     catalog_earned_first_party: 0.0
     catalog_gap: 50.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.2
+  delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 27.3
-    contract_quality: 55.2
+    contract_quality: 65.5
     developer_ergonomics: 56.0
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 47.7
+    operational_transparency: 40.5
+  previous_composite: 53.2
   provenance:
     contracts:
       callable: 100.0
@@ -1725,9 +1776,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1735,7 +1786,7 @@ score:
 screenshot: https://apis.io/screenshots/tmdb/tmdb-2026-06-20T195425.png
 security:
 - kind: domain-security
-  name: Tmdb Domain Security
+  name: The Movie Database (TMDB) Domain Security
   slug: tmdb-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: tmdb

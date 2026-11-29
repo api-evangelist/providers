@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 14.2
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -135,6 +139,16 @@ common:
   title: ''
   type: Blog
   url: https://www.greenchoice.nl/nieuws/artikelen/
+- group: other
+  href: https://artifacts.apis.io/greenchoice/privacy/greenchoice-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/greenchoice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/greenchoice/eligibility/greenchoice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/greenchoice-eligibility.yml
 created: '2025-03-01'
 description: 'Greenchoice is a Dutch energy supplier focused on green electricity and gas, offering renewable energy contracts, solar panels, home batteries, heat pumps and EV charging to consumers and businesses in the Netherlands. It runs no developer programme and publishes no API: the only machine-readable contract on any Greenchoice host is the OpenID Connect discovery document behind its own customer single sign-on at sso.greenchoice.nl.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/greenchoice.png
@@ -146,12 +160,12 @@ network: true
 overview: 'Greenchoice is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Energy, Electricity, Gas, Renewables, and Sustainability.
 
 
-  Greenchoice''s developer surface includes authentication, support, pricing, engineering blog, and 16 more developer resources.'
+  Greenchoice''s developer surface includes authentication, support, pricing, engineering blog, and 18 more developer resources.'
 plans:
 - name: Greenchoice Plans Pricing
   plan_count: 0
   slug: greenchoice-plans-pricing
-random_paper: 20
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Greenchoice Rate Limits
@@ -163,9 +177,20 @@ scopes:
   summary_line: 6 scopes · authorization_code/client_credentials/device_code
 score:
   band: emerging
-  composite: 25.8
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.06
+      facet: regulatory
+      mean: 13.2
+      score: 33.6
+      weight: 0.15
+    base: 21.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.36
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -173,7 +198,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
@@ -187,7 +212,7 @@ score:
     regions:
     - benelux
     - europe
-  previous_composite: 25.8
+  previous_composite: 24.4
   provenance:
     conformance: first-party
   regulatory:
@@ -195,9 +220,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 38.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

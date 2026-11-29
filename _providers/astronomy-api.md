@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Astronomy Api Agentic Access
-  operation_count: 7
+  name: Astronomy API Agentic Access
+  operation_count: 9
   slug: astronomy-api-agentic-access
-  summary_line: 7 operations · 2 acting
+  summary_line: 9 operations · 2 acting
 api_count: 2
 apis:
 - description: The Astronomy API provides access to astronomical data including celestial body positions, moon phases, planet positions, star charts, astronomical events, and deep space object search for any locatio
@@ -224,6 +228,21 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/astronomy-api/terms/astronomy-api-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/astronomy-api-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/astronomy-api/privacy/astronomy-api-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/astronomy-api-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/astronomy-api/eligibility/astronomy-api-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/astronomy-api-eligibility.yml
 created: '2024-03-30'
 description: AstronomyAPI is a web API for retrieving astronomical information including data about celestial bodies, moon phases, planet positions, star charts, and astronomical events for a given location and time. The API provides developers with access to celestial body positions, astronomical event data, star chart generation, moon phase imagery, and deep space object search capabilities for any geographic location and date/time combination.
 features:
@@ -240,7 +259,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Astronomy Api Finops
+  name: Astronomy API Finops
   primary_unit: request
   service_category: API
   slug: astronomy-api-finops
@@ -256,21 +275,21 @@ modified: '2026-10-06'
 name: Astronomy API
 nav: Providers
 network: true
-overview: 'Astronomy API publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Bodies API, Events API, Search API, and 2 more. Tagged areas include Astronomy, Celestial Data, Space, Moon Phases, and Star Charts.
+overview: 'Astronomy API publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Bodies API, Events API, Search API, and 2 more. Tagged areas include Astronomy, Celestial Data, Space, Moon Phases, and Star Charts.
 
 
   The Astronomy API catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Astronomy API''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, changelog, support, and 22 more developer resources.'
+  Astronomy API''s developer surface includes engineering blog, authentication, developer portal, documentation, signup flow, changelog, support, and 25 more developer resources.'
 plans:
-- name: Astronomy Api Plans Pricing
+- name: Astronomy API Plans Pricing
   plan_count: 0
   slug: astronomy-api-plans-pricing
-random_paper: 19
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Astronomy Api Rate Limits
+  name: Astronomy API Rate Limits
   slug: astronomy-api-rate-limits
 rules:
 - authorship: generated
@@ -286,10 +305,27 @@ rules:
     warn: 2
   slug: astronomy-api-rules
 score:
-  band: thin
-  composite: 39.0
+  band: developing
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 42.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.48
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -297,13 +333,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 47.0
+    contract_quality: 53.5
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 39.0
+    operational_transparency: 19.0
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     conformance: derived
@@ -319,9 +355,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -329,11 +365,11 @@ score:
 screenshot: https://apis.io/screenshots/astronomy-api/astronomy-api-2026-06-20T172510.png
 security:
 - kind: authentication
-  name: Astronomy Api Authentication
+  name: Astronomy API Authentication
   slug: astronomy-api-authentication
   summary_line: http · 2 schemes
 - kind: domain-security
-  name: Astronomy Api Domain Security
+  name: Astronomy API Domain Security
   slug: astronomy-api-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

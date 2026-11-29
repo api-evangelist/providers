@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: verified
-    mcp_server: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,18 +38,19 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 8
+- acting_count: 66
   human_in_the_loop: 0
   name: Amazon Deadline Cloud Agentic Access
-  operation_count: 16
+  operation_count: 127
   slug: amazon-deadline-cloud-agentic-access
-  summary_line: 16 operations · 8 acting
-api_count: 1
+  summary_line: 127 operations · 66 acting
+api_count: 22
 apis:
 - baseURL: https://deadline.amazonaws.com
   baseurl_source: declared
@@ -158,7 +162,7 @@ apis:
   description: The Deadline Cloud Volumes API from Amazon Deadline Cloud — 2 operation(s) for deadline cloud volumes.
   name: Amazon Deadline Cloud Deadline Cloud Volumes API
   slug: amazon-deadline-cloud-volumes-api
-artifact_total: 98
+artifact_total: 232
 collections:
 - collection_type: postman
   name: Amazon Deadline Cloud Farms API
@@ -194,6 +198,116 @@ collections:
   name: Amazon Deadline Cloud API
   slug: open-amazon-deadline-cloud
 common:
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/rules/amazon-deadline-cloud-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-deadline-cloud-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/rules/amazon-deadline-cloud-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-deadline-cloud-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/rules/amazon-deadline-cloud-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-deadline-cloud-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/json-ld/amazon-deadline-cloud-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-deadline-cloud-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/vocabulary/amazon-deadline-cloud-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-deadline-cloud-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/data-model/amazon-deadline-cloud-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-deadline-cloud-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-deadline-cloud/cli/amazon-deadline-cloud-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-deadline-cloud-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/errors/amazon-deadline-cloud-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-deadline-cloud-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-deadline-cloud/conformance/amazon-deadline-cloud-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-deadline-cloud-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-deadline-cloud/llms/amazon-deadline-cloud-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-deadline-cloud-llms.txt
+- group: build
+  href: https://artifacts.apis.io/amazon-deadline-cloud/mcp/amazon-deadline-cloud-tool-crosswalk.yml
+  title: ''
+  type: ToolCrosswalk
+  url: mcp/amazon-deadline-cloud-tool-crosswalk.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-deadline-cloud/mcp/amazon-deadline-cloud-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-deadline-cloud-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-deadline-cloud/well-known/amazon-deadline-cloud-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-deadline-cloud-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-deadline-cloud/well-known/amazon-deadline-cloud-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-deadline-cloud-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-deadline-cloud/hosts/amazon-deadline-cloud-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-deadline-cloud-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-deadline-cloud/vendors/amazon-deadline-cloud-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-deadline-cloud-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-deadline-cloud/packages/amazon-deadline-cloud-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-deadline-cloud-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-deadline-cloud/packages/amazon-deadline-cloud-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-deadline-cloud-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
 - group: operate
   href: https://artifacts.apis.io/amazon-deadline-cloud/rate-limits/amazon-deadline-cloud-rate-limits.yml
   title: ''
@@ -274,11 +388,7 @@ common:
 - group: build
   title: ''
   type: GitHubOrganization
-  url: https://github.com/aws
-- group: start
-  title: ''
-  type: Console
-  url: https://console.aws.amazon.com/deadline-cloud/
+  url: https://github.com/aws-deadline
 - group: start
   title: ''
   type: Signup
@@ -295,6 +405,31 @@ common:
   title: ''
   type: Contact
   url: https://aws.amazon.com/contact-us/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-deadline-cloud/terms/amazon-deadline-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-deadline-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-deadline-cloud/privacy/amazon-deadline-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-deadline-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-deadline-cloud/compliance/amazon-deadline-cloud-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-deadline-cloud-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-deadline-cloud/eligibility/amazon-deadline-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-deadline-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-deadline-cloud/ai-preferences/amazon-deadline-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-deadline-cloud-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon Deadline Cloud is a fully managed render farm service that makes it easy to set up, deploy, and scale rendering workloads in AWS. It supports popular rendering and simulation applications, providing tools to submit, track, and manage rendering jobs at scale without managing infrastructure.
 examples:
@@ -362,6 +497,402 @@ finops:
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-deadline-cloud.png
 json_schemas:
+- name: AssociateMemberToFarmRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-associate-member-to-farm-request
+- name: AssociateMemberToFleetRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-associate-member-to-fleet-request
+- name: AssociateMemberToJobRequest
+  property_count: 8
+  slug: amazon-deadline-cloud-associate-member-to-job-request
+- name: AssociateMemberToQueueRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-associate-member-to-queue-request
+- name: CreateBudgetRequest
+  property_count: 9
+  slug: amazon-deadline-cloud-create-budget-request
+- name: CreateFarmRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-create-farm-request
+- name: CreateFleetRequest
+  property_count: 10
+  slug: amazon-deadline-cloud-create-fleet-request
+- name: CreateJobRequest
+  property_count: 17
+  slug: amazon-deadline-cloud-create-job-request
+- name: CreateLicenseEndpointRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-create-license-endpoint-request
+- name: CreateLicenseEndpointResponse
+  property_count: 1
+  slug: amazon-deadline-cloud-create-license-endpoint-response
+- name: CreateLimitRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-create-limit-request
+- name: CreateMonitorRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-create-monitor-request
+- name: CreateMonitorResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-create-monitor-response
+- name: CreateQueueEnvironmentRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-create-queue-environment-request
+- name: CreateQueueLimitAssociationRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-create-queue-limit-association-request
+- name: CreateQueueRequest
+  property_count: 12
+  slug: amazon-deadline-cloud-create-queue-request
+- name: CreateStorageProfileRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-create-storage-profile-request
+- name: CreateWorkerRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-create-worker-request
+- name: DeleteBudgetRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-delete-budget-request
+- name: DeleteFarmRequest
+  property_count: 1
+  slug: amazon-deadline-cloud-delete-farm-request
+- name: DeleteFleetRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-delete-fleet-request
+- name: DeleteLicenseEndpointRequest
+  property_count: 1
+  slug: amazon-deadline-cloud-delete-license-endpoint-request
+- name: DeleteLimitRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-delete-limit-request
+- name: DeleteMeteredProductRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-delete-metered-product-request
+- name: DeleteQueueEnvironmentRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-delete-queue-environment-request
+- name: DeleteQueueFleetAssociationRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-delete-queue-fleet-association-request
+- name: DeleteQueueRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-delete-queue-request
+- name: DeleteVolumeRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-delete-volume-request
+- name: DeleteVolumeResponse
+  property_count: 0
+  slug: amazon-deadline-cloud-delete-volume-response
+- name: DeleteWorkerRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-delete-worker-request
+- name: GetBudgetResponse
+  property_count: 14
+  slug: amazon-deadline-cloud-get-budget-response
+- name: GetFarmResponse
+  property_count: 9
+  slug: amazon-deadline-cloud-get-farm-response
+- name: GetFleetResponse
+  property_count: 19
+  slug: amazon-deadline-cloud-get-fleet-response
+- name: GetJobRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-get-job-request
+- name: GetJobResponse
+  property_count: 23
+  slug: amazon-deadline-cloud-get-job-response
+- name: GetLicenseEndpointResponse
+  property_count: 7
+  slug: amazon-deadline-cloud-get-license-endpoint-response
+- name: GetLimitResponse
+  property_count: 11
+  slug: amazon-deadline-cloud-get-limit-response
+- name: GetMonitorResponse
+  property_count: 12
+  slug: amazon-deadline-cloud-get-monitor-response
+- name: GetQueueEnvironmentResponse
+  property_count: 9
+  slug: amazon-deadline-cloud-get-queue-environment-response
+- name: GetQueueFleetAssociationRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-get-queue-fleet-association-request
+- name: GetQueueFleetAssociationResponse
+  property_count: 7
+  slug: amazon-deadline-cloud-get-queue-fleet-association-response
+- name: GetQueueLimitAssociationRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-get-queue-limit-association-request
+- name: GetQueueLimitAssociationResponse
+  property_count: 7
+  slug: amazon-deadline-cloud-get-queue-limit-association-response
+- name: GetQueueResponse
+  property_count: 17
+  slug: amazon-deadline-cloud-get-queue-response
+- name: GetSessionActionResponse
+  property_count: 12
+  slug: amazon-deadline-cloud-get-session-action-response
+- name: GetSessionRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-get-session-request
+- name: GetSessionResponse
+  property_count: 12
+  slug: amazon-deadline-cloud-get-session-response
+- name: GetSessionsStatisticsAggregationRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-get-sessions-statistics-aggregation-request
+- name: GetSessionsStatisticsAggregationResponse
+  property_count: 4
+  slug: amazon-deadline-cloud-get-sessions-statistics-aggregation-response
+- name: GetStepRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-get-step-request
+- name: GetStepResponse
+  property_count: 18
+  slug: amazon-deadline-cloud-get-step-response
+- name: GetStorageProfileForQueueResponse
+  property_count: 4
+  slug: amazon-deadline-cloud-get-storage-profile-for-queue-response
+- name: GetStorageProfileResponse
+  property_count: 8
+  slug: amazon-deadline-cloud-get-storage-profile-response
+- name: GetTaskRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-get-task-request
+- name: GetTaskResponse
+  property_count: 12
+  slug: amazon-deadline-cloud-get-task-response
+- name: GetVolumeRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-get-volume-request
+- name: GetVolumeResponse
+  property_count: 14
+  slug: amazon-deadline-cloud-get-volume-response
+- name: GetWorkerResponse
+  property_count: 10
+  slug: amazon-deadline-cloud-get-worker-response
+- name: ListAvailableMeteredProductsRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-list-available-metered-products-request
+- name: ListAvailableMeteredProductsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-available-metered-products-response
+- name: ListBudgetsRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-list-budgets-request
+- name: ListBudgetsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-budgets-response
+- name: ListFarmsRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-list-farms-request
+- name: ListFarmsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-farms-response
+- name: ListFleetMembersResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-fleet-members-response
+- name: ListFleetsRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-list-fleets-request
+- name: ListFleetsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-fleets-response
+- name: ListJobsRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-jobs-request
+- name: ListJobsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-jobs-response
+- name: ListLicenseEndpointsRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-list-license-endpoints-request
+- name: ListLicenseEndpointsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-license-endpoints-response
+- name: ListLimitsRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-list-limits-request
+- name: ListLimitsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-limits-response
+- name: ListMembershipsRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-list-memberships-request
+- name: ListMeteredProductsRequest
+  property_count: 3
+  slug: amazon-deadline-cloud-list-metered-products-request
+- name: ListMeteredProductsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-metered-products-response
+- name: ListMonitorsRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-list-monitors-request
+- name: ListMonitorsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-monitors-response
+- name: ListQueueEnvironmentsRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-list-queue-environments-request
+- name: ListQueueEnvironmentsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-queue-environments-response
+- name: ListQueueFleetAssociationsRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-queue-fleet-associations-request
+- name: ListQueueFleetAssociationsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-queue-fleet-associations-response
+- name: ListQueueLimitAssociationsRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-queue-limit-associations-request
+- name: ListQueueLimitAssociationsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-queue-limit-associations-response
+- name: ListQueueMembersResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-queue-members-response
+- name: ListQueuesRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-queues-request
+- name: ListQueuesResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-queues-response
+- name: ListSessionActionsRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-list-session-actions-request
+- name: ListSessionsForWorkerRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-sessions-for-worker-request
+- name: ListSessionsRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-sessions-request
+- name: ListSessionsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-sessions-response
+- name: ListStepsRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-list-steps-request
+- name: ListStepsResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-steps-response
+- name: ListStorageProfilesForQueueResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-storage-profiles-for-queue-response
+- name: ListStorageProfilesResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-storage-profiles-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-deadline-cloud-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-deadline-cloud-list-tags-for-resource-response
+- name: ListTasksRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-list-tasks-request
+- name: ListTasksResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-tasks-response
+- name: ListVolumesRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-list-volumes-request
+- name: ListVolumesResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-volumes-response
+- name: ListWorkersRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-list-workers-request
+- name: ListWorkersResponse
+  property_count: 2
+  slug: amazon-deadline-cloud-list-workers-response
+- name: PutMeteredProductRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-put-metered-product-request
+- name: SearchJobsRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-search-jobs-request
+- name: SearchStepsRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-search-steps-request
+- name: SearchStepsResponse
+  property_count: 3
+  slug: amazon-deadline-cloud-search-steps-response
+- name: SearchTasksRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-search-tasks-request
+- name: SearchWorkersRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-search-workers-request
+- name: SearchWorkersResponse
+  property_count: 3
+  slug: amazon-deadline-cloud-search-workers-response
+- name: StartSessionsStatisticsAggregationRequest
+  property_count: 8
+  slug: amazon-deadline-cloud-start-sessions-statistics-aggregation-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-deadline-cloud-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-deadline-cloud-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-deadline-cloud-untag-resource-response
+- name: UpdateBudgetRequest
+  property_count: 10
+  slug: amazon-deadline-cloud-update-budget-request
+- name: UpdateFarmRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-update-farm-request
+- name: UpdateFleetRequest
+  property_count: 10
+  slug: amazon-deadline-cloud-update-fleet-request
+- name: UpdateJobRequest
+  property_count: 12
+  slug: amazon-deadline-cloud-update-job-request
+- name: UpdateLimitRequest
+  property_count: 5
+  slug: amazon-deadline-cloud-update-limit-request
+- name: UpdateMonitorRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-update-monitor-request
+- name: UpdateQueueEnvironmentRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-update-queue-environment-request
+- name: UpdateQueueFleetAssociationRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-update-queue-fleet-association-request
+- name: UpdateQueueLimitAssociationRequest
+  property_count: 4
+  slug: amazon-deadline-cloud-update-queue-limit-association-request
+- name: UpdateQueueRequest
+  property_count: 14
+  slug: amazon-deadline-cloud-update-queue-request
+- name: UpdateSessionRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-update-session-request
+- name: UpdateStepRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-update-step-request
+- name: UpdateStepResponse
+  property_count: 0
+  slug: amazon-deadline-cloud-update-step-response
+- name: UpdateStorageProfileRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-update-storage-profile-request
+- name: UpdateTaskRequest
+  property_count: 7
+  slug: amazon-deadline-cloud-update-task-request
+- name: UpdateTaskResponse
+  property_count: 0
+  slug: amazon-deadline-cloud-update-task-response
+- name: UpdateWorkerRequest
+  property_count: 6
+  slug: amazon-deadline-cloud-update-worker-request
 - name: Create Farm Request
   property_count: 3
   slug: create-farm-request
@@ -477,22 +1008,26 @@ jsonld:
   property_count: 33
   slug: amazon-deadline-cloud-context
 layout: provider
+mcp_servers:
+- description: MCP server bundled with the official deadline Python client (pip install 'deadline[mcp]'), started with 'deadline mcp-server'. Runs locally over stdio using the caller's AWS credentials or Deadline Cl
+  name: AWS Deadline Cloud MCP Server
+  slug: aws-deadline-cloud-mcp-server
 modified: '2026-05-19'
 name: Amazon Deadline Cloud
 nav: Providers
 network: true
-overview: 'Amazon Deadline Cloud publishes 22 API contracts indexed on the [APIs.io](https://apis.io/) network, including Farms API, Fleets API, Jobs API, and 19 more. Tagged areas include Amazon Web Services, Compute, Media, Rendering, and Visual Effects.
+overview: 'Amazon Deadline Cloud is listed with 22 APIs on the [APIs.io](https://apis.io/) network, including Farms API, Fleets API, Jobs API, and 19 more. Tagged areas include Amazon Web Services, Compute, Media, Rendering, and Visual Effects.
 
 
-  The Amazon Deadline Cloud catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Deadline Cloud catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Deadline Cloud''s developer surface includes pricing, authentication, developer portal, documentation, support, developer console, signup flow, and 16 more developer resources.'
+  Amazon Deadline Cloud''s developer surface includes getting-started guide, CLI, sandbox, pricing, authentication, developer portal, documentation, and 43 more developer resources.'
 plans:
 - name: Amazon Deadline Cloud Plans Pricing
   plan_count: 6
   slug: amazon-deadline-cloud-plans-pricing
-random_paper: 5
+random_paper: 13
 rate_limits:
 - limit_count: 5
   name: Amazon Deadline Cloud Rate Limits
@@ -510,6 +1045,18 @@ rules:
     warn: 3
   slug: amazon-deadline-cloud-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon Deadline Cloud API Rules
+  rule_count: 63
+  severity_counts:
+    error: 58
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-deadline-cloud-rules
+- authorship: generated
   effective_rule_count: 67
   extends:
   - spectral:oas
@@ -522,39 +1069,58 @@ rules:
     warn: 10
   slug: amazon-deadline-cloud-spectral-rules
 score:
-  band: strong
-  composite: 58.2
+  band: exemplar
+  composite: 69.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 67.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.81
   coverage:
-    artifact_dirs: 22
-    catalog_earned: 72.0
+    artifact_dirs: 44
+    catalog_earned: 84.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 43.0
+    catalog_gap: 31.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.3
+  delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 27.3
-    contract_quality: 67.1
-    developer_ergonomics: 36.9
-    discoverability: 66.1
-    operational_transparency: 36.8
-  previous_composite: 55.9
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 81.5
+    developer_ergonomics: 51.2
+    discoverability: 88.3
+    operational_transparency: 35.7
+  previous_composite: 69.8
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 100.0
-      total: 22
+      marker_coverage: 95.7
+      total: 23
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

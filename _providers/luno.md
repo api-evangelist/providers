@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.3
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.luno.com
@@ -184,6 +188,21 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/luno-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/luno/terms/luno-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/luno-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/luno/privacy/luno-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/luno-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/luno/eligibility/luno-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/luno-eligibility.yml
 created: '2026-07-17'
 description: Luno is a cryptocurrency exchange founded in 2013 and operating across South Africa, Nigeria, Europe, Malaysia, Indonesia and other markets, providing wallets and the ability to buy, sell, store and trade Bitcoin, Ethereum and other digital assets. The Luno API is a REST API (with an accompanying WebSocket market-data stream) covering market data, account balances, order placement and trading, transfers, sends and withdrawals. It authenticates with an API key pair over HTTP Basic and is used by Luno's official Go, Python, PHP and Java SDKs and by the official Luno MCP server.
 image: https://github.com/luno.png
@@ -202,17 +221,28 @@ overview: 'Luno is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Luno catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Luno''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 23 more developer resources.'
-random_paper: 14
+  Luno''s developer surface includes documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 26 more developer resources.'
+random_paper: 4
 rate_limits:
 - limit_count: 1
   name: Luno Rate Limits
   slug: luno-rate-limits
 score:
   band: developing
-  composite: 49.9
+  composite: 49.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    base: 47.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.7
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 8.0
     catalog_gap: 70.0
@@ -220,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 51.1
     contract_governance: 18.2
     contract_quality: 35.4
     developer_ergonomics: 61.3
     discoverability: 71.7
-    operational_transparency: 57.9
-  previous_composite: 49.9
+    operational_transparency: 54.8
+  previous_composite: 49.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -237,8 +267,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

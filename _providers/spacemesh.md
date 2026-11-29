@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: na
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.0
-  scored_at: '2026-11-06'
+  score: 15.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 9
+- acting_count: 7
   human_in_the_loop: 0
   name: Spacemesh Agentic Access
   operation_count: 26
   slug: spacemesh-agentic-access
-  summary_line: 26 operations · 9 acting
+  summary_line: 26 operations · 7 acting
 api_count: 2
 apis:
 - baseURL: https://api.spacemesh.network
@@ -245,7 +249,7 @@ modified: '2026-07-21'
 name: Spacemesh
 nav: Providers
 network: true
-overview: 'Spacemesh publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including AccountService API, ActivationService API, LayerService API, and 5 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Cryptocurrency, and Proof of Space-Time.
+overview: 'Spacemesh publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including AccountService API, ActivationService API, LayerService API, and 5 more. Tagged areas include Company, Crypto Infrastructure, Blockchain, Cryptocurrency, and Proof of Space-Time.
 
 
   The Spacemesh catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -268,9 +272,31 @@ rules:
   slug: spacemesh-rules
 score:
   band: thin
-  composite: 36.3
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: base
+      contribution: 6.84
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.08
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -280,14 +306,14 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 43.5
+    contract_quality: 47.3
     developer_ergonomics: 32.7
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 28.6
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 36.3
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,8 +330,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 10.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

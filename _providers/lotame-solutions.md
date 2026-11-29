@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: 'Token-based REST API for managing first-party data, building and editing audience segments, activating audiences, and retrieving behavior and audience analytics on the Lotame Spherical platform. JSON '
@@ -182,6 +186,11 @@ common:
   title: ''
   type: SourceCode
   url: https://github.com/Lotame/api-examples
+- group: other
+  href: https://artifacts.apis.io/lotame-solutions/privacy/lotame-solutions-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/lotame-solutions-privacy-policy.yml
 created: '2026-07-17'
 description: Lotame Solutions is a data collaboration and identity company for digital marketing and advertising. Its Spherical platform lets marketers, agencies, and publishers connect, enrich, and activate first- and third-party audience data, while Panorama ID delivers a privacy-first, cookieless identity for addressability across web, mobile app, and CTV. Lotame exposes a token-based Admin Services REST API (api.lotame.com/2/) for managing first-party data, building audiences, and pulling behavior and audience statistics, plus a server-side Panorama ID resolution API on sid.crwdcntrl.net for web and mobile (MAID) identity lookups. Lotame operates across 24 countries and was acquired by Publicis Groupe.
 image: https://cdn-ilbibgp.nitrocdn.com/eakWUVxgVLoymIJUurpQZcwTweYHDeju/assets/images/optimized/rev-6d2d189/www.lotame.com/wp-content/uploads/2025/05/lotame-website-favicon-300x300.png
@@ -193,21 +202,32 @@ network: true
 overview: 'Lotame Solutions is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Data Management Platform, Identity, Advertising, and Marketing.
 
 
-  Lotame Solutions'' developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 23 more developer resources.'
+  Lotame Solutions'' developer surface includes engineering blog, documentation, API reference, support, signup flow, authentication, and 24 more developer resources.'
 plans:
 - name: Lotame Solutions Plans Pricing
   plan_count: 0
   slug: lotame-solutions-plans-pricing
-random_paper: 15
+random_paper: 5
 rate_limits:
 - limit_count: 0
   name: Lotame Solutions Rate Limits
   slug: lotame-solutions-rate-limits
 score:
   band: thin
-  composite: 28.6
+  composite: 27.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 26.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.51
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -215,13 +235,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 33.0
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 28.6
+    operational_transparency: 4.8
+  previous_composite: 27.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -230,9 +250,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

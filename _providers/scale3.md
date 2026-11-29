@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -207,6 +211,31 @@ common:
   title: ''
   type: Authentication
   url: authentication/scale3-authentication.yml
+- group: commercial
+  href: https://artifacts.apis.io/scale3/terms/scale3-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scale3-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scale3/privacy/scale3-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scale3-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scale3/compliance/scale3-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/scale3-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/scale3/eligibility/scale3-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scale3-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/scale3/data-license/scale3-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/scale3-data-license.yml
 created: '2026-07-17'
 description: Scale3 Labs is a modern observability and infrastructure platform for Web3 and generative AI. Its Web3 products (Autopilot, Nodepilot and Blockchain Intelligence) let node operators and validators deploy, monitor, log and alert on blockchain nodes across 40+ chains including Ethereum, Sui, Solana, Cosmos and Polkadot, with a Blockchain Intelligence REST API that surfaces node software updates and network announcements. Scale3 also builds Langtrace, an open-source OpenTelemetry-based observability SDK for LLM applications. The company is SOC 2 Type 1 certified and is backed by Redpoint Ventures.
 finops:
@@ -229,7 +258,7 @@ overview: 'Scale3 publishes 1 API contract indexed on the [APIs.io](https://apis
   The Scale3 catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Scale3''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 24 more developer resources.'
+  Scale3''s developer surface includes documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, support, and 29 more developer resources.'
 plans:
 - name: Scale3 Plans Pricing
   plan_count: 3
@@ -237,7 +266,7 @@ plans:
 - name: Scale3 Price Estimates
   plan_count: 0
   slug: scale3-price-estimates
-random_paper: 19
+random_paper: 25
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -253,9 +282,20 @@ rules:
   slug: scale3-rules
 score:
   band: strong
-  composite: 63.9
+  composite: 63.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 62.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 63.48
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 37
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -263,13 +303,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 87.2
     contract_governance: 31.8
-    contract_quality: 60.6
+    contract_quality: 62.4
     developer_ergonomics: 73.2
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 63.9
+    operational_transparency: 26.2
+  previous_composite: 63.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -285,9 +325,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

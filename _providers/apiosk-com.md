@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 64.8
-  scored_at: '2026-11-06'
+  score: 55.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Apiosk Com Agentic Access
+  name: Apiosk Agentic Access
   operation_count: 20
   slug: apiosk-com-agentic-access
   summary_line: 20 operations · 9 acting
@@ -74,6 +78,7 @@ apis:
   slug: apiosk-com-execute-api
 - baseURL: https://gateway.apiosk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Apiosk — 1 operation(s) for health.
   name: Apiosk Health API
   slug: apiosk-com-health-api
@@ -84,6 +89,7 @@ apis:
   slug: apiosk-com-runs-api
 - baseURL: https://gateway.apiosk.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Source Readiness API from Apiosk — 1 operation(s) for source readiness.
   name: Apiosk Source Readiness API
   slug: apiosk-com-source-readiness-api
@@ -97,7 +103,7 @@ apis:
   description: The Usage API from Apiosk — 1 operation(s) for usage.
   name: Apiosk Usage API
   slug: apiosk-com-usage-api
-artifact_total: 25
+artifact_total: 26
 common:
 - group: start
   title: ''
@@ -252,6 +258,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://apiosk.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/apiosk-com/terms/apiosk-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apiosk-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/apiosk-com/privacy/apiosk-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/apiosk-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/apiosk-com/eligibility/apiosk-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/apiosk-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/apiosk-com/data-license/apiosk-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apiosk-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -269,6 +295,14 @@ coverage:
   state: gated
 created: '2026-11-01'
 description: Apiosk provides AI-native compliance infrastructure, enabling verification of companies, tracing beneficial owners, screening against sanctions lists, and monitoring court records. The platform offers transparent source data and cost estimates before running checks, supporting both team workflows and AI agents.
+finops:
+- has_sources: true
+  method: derived
+  name: Apiosk Finops
+  primary_unit: ''
+  service_category: ''
+  slug: apiosk-com-finops
+  template: true
 image: https://apiosk.com/og-image-v11.png
 json_schemas:
 - name: BuyerRun
@@ -299,21 +333,21 @@ modified: '2026-11-01'
 name: Apiosk
 nav: Providers
 network: true
-overview: 'Apiosk publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ask API, Asks API, Balance API, and 7 more. Tagged areas include Artificial Intelligence, Compliance, Verification, Sanctions, and Monitoring.
+overview: 'Apiosk publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Ask API, Asks API, Balance API, and 7 more. Tagged areas include Artificial Intelligence, Compliance, Verification, Sanctions, and Monitoring.
 
 
   The Apiosk catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Apiosk''s developer surface includes signup flow, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 26 more developer resources.'
+  Apiosk''s developer surface includes signup flow, changelog, authentication, engineering blog, documentation, API reference, getting-started guide, and 30 more developer resources.'
 plans:
-- name: Apiosk Com Plans Pricing
+- name: Apiosk Plans Pricing
   plan_count: 0
   slug: apiosk-com-plans-pricing
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Apiosk Com Rate Limits
+  name: Apiosk Rate Limits
   slug: apiosk-com-rate-limits
 rules:
 - authorship: generated
@@ -329,29 +363,52 @@ rules:
     warn: 5
   slug: apiosk-com-rules
 scopes:
-- name: Apiosk Com Scopes
+- name: Apiosk Scopes
   scope_count: 0
   slug: apiosk-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.5
+  band: strong
+  composite: 55.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.51
+      facet: regulatory
+      mean: 15.1
+      score: 31.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.33
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 42
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 64.1
-    developer_ergonomics: 38.7
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 49.5
+    contract_quality: 70.8
+    developer_ergonomics: 56.5
+    discoverability: 83.9
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 55.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -367,21 +424,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 31.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Apiosk Com Authentication
+  name: Apiosk Authentication
   slug: apiosk-com-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Apiosk Com Domain Security
+  name: Apiosk Domain Security
   slug: apiosk-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 1

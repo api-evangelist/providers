@@ -36,7 +36,7 @@ name: HeadsUp
 nav: Providers
 network: true
 overview: HeadsUp is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Product-Led Growth, Go-To-Market, Sales, and Product Analytics.
-random_paper: 2
+random_paper: 18
 screenshot: https://apis.io/screenshots/headsup/headsup-2026-07-25T220823.png
 slug: headsup
 tags:

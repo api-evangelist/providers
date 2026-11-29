@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.2
-  scored_at: '2026-11-06'
+  score: 17.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.originprotocol.com
@@ -50,11 +54,13 @@ apis:
   slug: origin-protocol-account-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The arm API from Origin Protocol — 11 operation(s) for arm.
   name: Origin Protocol Arm API
   slug: origin-protocol-arm-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The beacon-chain API from Origin Protocol — 1 operation(s) for beacon-chain.
   name: Origin Protocol Beacon Chain API
   slug: origin-protocol-beacon-chain-api
@@ -65,6 +71,7 @@ apis:
   slug: origin-protocol-cache-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 2
   description: The defillama API from Origin Protocol — 2 operation(s) for defillama.
   name: Origin Protocol Defillama API
   slug: origin-protocol-defillama-api
@@ -85,21 +92,25 @@ apis:
   slug: origin-protocol-merkl-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The oeth API from Origin Protocol — 1 operation(s) for oeth.
   name: Origin Protocol Oeth API
   slug: origin-protocol-oeth-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The ofac API from Origin Protocol — 1 operation(s) for ofac.
   name: Origin Protocol Ofac API
   slug: origin-protocol-ofac-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 6
   description: The ogn API from Origin Protocol — 7 operation(s) for ogn.
   name: Origin Protocol Ogn API
   slug: origin-protocol-ogn-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The protocol API from Origin Protocol — 8 operation(s) for protocol.
   name: Origin Protocol API
   slug: origin-protocol-protocol-api
@@ -110,11 +121,13 @@ apis:
   slug: origin-protocol-reports-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The strapi API from Origin Protocol — 1 operation(s) for strapi.
   name: Origin Protocol Strapi API
   slug: origin-protocol-strapi-api
 - baseURL: https://api.originprotocol.com
   baseurl_source: declared
+  conformant_ops: 0
   description: The supply API from Origin Protocol — 9 operation(s) for supply.
   name: Origin Protocol Supply API
   slug: origin-protocol-supply-api
@@ -254,7 +267,7 @@ modified: '2026-09-16'
 name: Origin Protocol
 nav: Providers
 network: true
-overview: 'Origin Protocol publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Arm API, Beacon Chain API, and 14 more. Tagged areas include Company, Cryptocurrency, DeFi, Analytics, and Ethereum.
+overview: 'Origin Protocol publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Account API, Arm API, Beacon Chain API, and 14 more. Tagged areas include Company, Cryptocurrency, DeFi, Analytics, and Ethereum.
 
 
   The Origin Protocol catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -277,9 +290,26 @@ rules:
   slug: origin-protocol-rules
 score:
   band: thin
-  composite: 31.1
+  composite: 32.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 32.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.78
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 19
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -289,11 +319,11 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 18.2
-    contract_quality: 44.2
+    contract_quality: 50.2
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 13.2
-  previous_composite: 31.1
+    operational_transparency: 14.3
+  previous_composite: 32.8
   provenance:
     conformance: derived
     contracts:
@@ -309,8 +339,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

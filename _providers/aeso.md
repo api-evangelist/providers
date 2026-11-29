@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.3
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Aeso Agentic Access
+  name: AESO Agentic Access
   operation_count: 16
   slug: aeso-agentic-access
   summary_line: 16 operations
@@ -409,6 +413,21 @@ common:
   title: ''
   type: Arazzo
   url: arazzo/aeso-price-formation.yaml
+- group: commercial
+  href: https://artifacts.apis.io/aeso/terms/aeso-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aeso-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aeso/privacy/aeso-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aeso-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/aeso/data-license/aeso-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aeso-data-license.yml
 created: '2026-07-27'
 description: 'The Alberta Electric System Operator (AESO) is the independent, not-for-profit system and market operator for Alberta''s electricity system — a statutory body created under Alberta''s Electric Utilities Act that dispatches generation and operates the Alberta Interconnected Electric System twenty-four hours a day for roughly five million Albertans, plans the transmission system, administers grid connections, and runs Alberta''s energy-only wholesale market including price settlement and market rules. It sits in the middle of the value chain: it does not own generation, wires or retail customers, it clears the pool, publishes the Pool Price, and holds the market-wide operational data every generator, retailer and trader in Alberta depends on. Its API posture is unusually clean for the sector and is the exact opposite of a compliance story — there is no mandate on AESO at all. Alberta has no Consumer Data Right, no Green Button regulation (that is Ontario''s, by regulation, and
   Nova Scotia''s), and no consumer energy-data obligation of any kind, and AESO holds no retail customer usage or billing data, so the consumer-data half of this sector simply does not exist here. What AESO publishes voluntarily is a genuinely open market-data surface in two layers: the legacy Energy Trading System report servlets at ets.aeso.ca, which return real CSV and HTML market reports — current supply and demand, pool price, system marginal price, daily averages, outages — anonymously with no key, no account and no licence click-through; and a modern Azure API Management gateway at apimgw.aeso.ca fronting fourteen documented JSON APIs whose full reference, operations, schemas and OpenAPI export can be read anonymously from the public developer portal, and whose keys are issued self-serve — email confirmation, subscribe to the single "AESO Public API" product, keys generated instantly, no approval step. Authentication is a single API-KEY request header (or a subscription-key query
@@ -416,7 +435,7 @@ description: 'The Alberta Electric System Operator (AESO) is the independent, no
 finops:
 - has_sources: true
   method: derived
-  name: Aeso Finops
+  name: AESO Finops
   primary_unit: ''
   service_category: ''
   slug: aeso-finops
@@ -433,12 +452,12 @@ overview: 'AESO publishes 14 API contracts indexed on the [APIs.io](https://apis
   The AESO catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  AESO''s developer surface includes pricing, authentication, documentation, signup flow, support, engineering blog, API reference, and 43 more developer resources.'
+  AESO''s developer surface includes pricing, authentication, documentation, signup flow, support, engineering blog, API reference, and 46 more developer resources.'
 plans:
-- name: Aeso Plans
+- name: AESO Plans
   plan_count: 1
   slug: aeso-plans
-random_paper: 16
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -455,21 +474,32 @@ rules:
 score:
   band: developing
   composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.34
+      facet: regulatory
+      mean: 13.2
+      score: 22.1
+      weight: 0.15
+    base: 42.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.64
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 37
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 16.3
+    contract_quality: 17.7
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 15.8
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -477,7 +507,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 44.6
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -493,9 +523,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 27.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 22.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -504,11 +534,11 @@ score:
 screenshot: https://apis.io/screenshots/aeso/aeso-2026-08-07T161010.png
 security:
 - kind: authentication
-  name: Aeso Authentication
+  name: AESO Authentication
   slug: aeso-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Aeso Domain Security
+  name: AESO Domain Security
   slug: aeso-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 4

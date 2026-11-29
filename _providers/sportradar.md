@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -149,6 +153,11 @@ collections:
   name: Sportradar Push Feeds Competitors WNBA Push API
   slug: open-sportradar-wnba-push-api
 common:
+- group: other
+  href: https://artifacts.apis.io/sportradar/capabilities/sportradar-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/sportradar-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/sportradar/plans/sportradar-plans-pricing.yml
   title: ''
@@ -340,18 +349,18 @@ modified: '2026-05-29'
 name: Sportradar
 nav: Providers
 network: true
-overview: 'Sportradar publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Competitors API, NBA Push API, NFL Push API, and 11 more. Tagged areas include Data, Esports, Fantasy Sports, HTTP Chunked, and Media.
+overview: 'Sportradar publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Competitors API, NBA Push API, NFL Push API, and 11 more. Tagged areas include Data, Esports, Fantasy Sports, HTTP Chunked, and Media.
 
 
   The Sportradar catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Sportradar''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, support, and 16 more developer resources.'
+  Sportradar''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, pricing, support, and 17 more developer resources.'
 plans:
 - name: Sportradar Plans Pricing
   plan_count: 1
   slug: sportradar-plans-pricing
-random_paper: 10
+random_paper: 24
 rate_limits:
 - limit_count: 2
   name: Sportradar Rate Limits
@@ -382,23 +391,34 @@ rules:
   slug: sportradar-rules
 score:
   band: thin
-  composite: 35.7
+  composite: 36.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 37.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.6
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 53.0
     catalog_earned_first_party: 0.0
     catalog_gap: 62.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 27.3
-    contract_quality: 56.1
+    contract_quality: 63.7
     developer_ergonomics: 42.9
     discoverability: 64.3
-    operational_transparency: 15.8
-  previous_composite: 36.0
+    operational_transparency: 16.7
+  previous_composite: 36.6
   provenance:
     agentic_access: derived
     contracts:
@@ -411,9 +431,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

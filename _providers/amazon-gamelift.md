@@ -21,32 +21,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
-    operation_distinctiveness: distinct
-    pagination_ratio: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: mostly
+    pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.1
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 93
-  human_in_the_loop: 3
-  name: Amazon Gamelift Agentic Access
-  operation_count: 104
+- acting_count: 109
+  human_in_the_loop: 4
+  name: Amazon GameLift Agentic Access
+  operation_count: 125
   slug: amazon-gamelift-agentic-access
-  summary_line: 104 operations · 93 acting · 3 human-in-the-loop
-api_count: 1
+  summary_line: 125 operations · 109 acting · 4 human-in-the-loop
+api_count: 8
 apis:
 - baseURL: https://gamelift.amazonaws.com
   baseurl_source: declared
@@ -57,17 +61,159 @@ apis:
   baseurl_source: declared
   description: The Gamelift Container Fleet API from Amazon GameLift — 5 operation(s) for gamelift container fleet.
   name: Amazon GameLift Gamelift Container Fleet API
+  phrasing_intents:
+  - id: CreateContainerFleet
+    intent: Create a container fleet for game servers
+    question: How do I deploy containerized game servers onto managed EC2 instances?
+  - id: DeleteContainerFleet
+    intent: Delete a container fleet
+    question: How do I tear down a container fleet and its instances?
+  - id: DescribeContainerFleet
+    intent: Get a container fleet's properties
+    question: What instance type and inbound permissions does my container fleet use?
+  - id: ListContainerFleets
+    intent: List container fleets
+    question: Which container fleets exist in my region?
+  - id: UpdateContainerFleet
+    intent: Update a container fleet's properties
+    question: How do I change the game server container group deployed on a fleet?
+  phrasing_ops: 5
   slug: amazon-gamelift-container-fleet-api
 - baseURL: https://gamelift.amazonaws.com
   baseurl_source: declared
   description: The Gamelift Container Group Definition API from Amazon GameLift — 5 operation(s) for gamelift container group definition.
   name: Amazon GameLift Gamelift Container Group Definition API
+  phrasing_intents:
+  - id: CreateContainerGroupDefinition
+    intent: Create a container group definition
+    question: How do I define a set of containers for a container fleet?
+  - id: DeleteContainerGroupDefinition
+    intent: Delete a container group definition
+    question: How do I delete a container group definition and all its versions?
+  - id: DescribeContainerGroupDefinition
+    intent: Describe a container group definition
+    question: What containers are in a container group definition?
+  - id: ListContainerGroupDefinitions
+    intent: List container group definitions
+    question: What container group definitions exist for my GameLift account?
+  - id: UpdateContainerGroupDefinition
+    intent: Update a container group definition
+    question: How do I change the game server container in an existing definition?
+  phrasing_ops: 5
   slug: amazon-gamelift-container-group-definition-api
 - baseURL: https://gamelift.amazonaws.com
   baseurl_source: declared
   description: The Gamelift Operations API from Amazon GameLift — 6 operation(s) for gamelift operations.
   name: Amazon GameLift Gamelift Operations API
+  phrasing_intents:
+  - id: ClaimGameServer
+    intent: Claim a game server for a new session
+    question: How does a matchmaker claim a game server for a new game session?
+  - id: RequestUploadCredentials
+    intent: Get S3 upload credentials for a build
+    question: How do I upload new game build files to S3 for a build?
+  - id: ResolveAlias
+    intent: Resolve a fleet alias to a fleet ID
+    question: Which fleet does a fleet alias point to?
+  - id: ResumeGameServerGroup
+    intent: Resume a suspended game server group
+    question: How do I restart a game server group that was suspended?
+  - id: SuspendGameServerGroup
+    intent: Suspend a game server group
+    question: How do I temporarily stop a game server group without terminating it?
+  - id: TerminateGameSession
+    intent: End a game session in progress
+    question: How do I end a game session that's stuck in a bad state?
+  - id: DescribeContainerGroupPortMappings
+    intent: Get port mappings for a container group
+    question: Which ports on the fleet instance map to a container's ports?
+  - id: DescribeFleetDeployment
+    intent: Get details of a container fleet deployment
+    question: What's the latest deployment for a container fleet?
+  phrasing_ops: 20
   slug: amazon-gamelift-operations-api
+- baseURL: https://gamelift.amazonaws.com
+  baseurl_source: declared
+  description: The Gamelift Applications API from Amazon GameLift — 2 operation(s) for gamelift applications.
+  name: Amazon GameLift Gamelift Applications API
+  phrasing_intents:
+  - id: CreateApplication
+    intent: Create a GameLift Streams application
+    question: How do I stream a game build to users over GameLift Streams?
+  - id: ListApplications
+    intent: List GameLift Streams applications
+    question: Which GameLift Streams applications exist in my account?
+  - id: GetApplication
+    intent: Get a GameLift Streams application
+    question: What are the settings of one of my streaming applications?
+  - id: UpdateApplication
+    intent: Update a GameLift Streams application
+    question: Can I change the log output location of an existing streaming application?
+  - id: DeleteApplication
+    intent: Delete a GameLift Streams application
+    question: How do I permanently delete a streaming application?
+  phrasing_ops: 5
+  slug: amazon-gamelift-applications-api
+- baseURL: https://gamelift.amazonaws.com
+  baseurl_source: declared
+  description: The Gamelift Streamgroups API from Amazon GameLift — 2 operation(s) for gamelift streamgroups.
+  name: Amazon GameLift Gamelift Streamgroups API
+  phrasing_intents:
+  - id: CreateStreamGroup
+    intent: Create a stream group
+    question: How do I create a stream group to host my game streams?
+  - id: ListStreamGroups
+    intent: List stream groups
+    question: Which stream groups are set up for my GameLift Streams account?
+  - id: GetStreamGroup
+    intent: Get a stream group
+    question: What are the settings of a specific stream group?
+  - id: UpdateStreamGroup
+    intent: Update a stream group
+    question: Can I change the capacity of a stream group's locations?
+  - id: DeleteStreamGroup
+    intent: Delete a stream group
+    question: How do I delete a stream group and its compute resources?
+  phrasing_ops: 5
+  slug: amazon-gamelift-streamgroups-api
+- baseURL: https://gamelift.amazonaws.com
+  baseurl_source: declared
+  description: The Gamelift Streamsessions API from Amazon GameLift — 3 operation(s) for gamelift streamsessions.
+  name: Amazon GameLift Gamelift Streamsessions API
+  phrasing_intents:
+  - id: GetStreamSession
+    intent: Get a stream session
+    question: What are the properties of a GameLift Streams stream session?
+  - id: TerminateStreamSession
+    intent: Terminate a stream session
+    question: How do I end a stream session that's still active?
+  - id: ListStreamSessions
+    intent: List stream sessions in a stream group
+    question: Which stream sessions is a particular stream group hosting?
+  - id: StartStreamSession
+    intent: Start a stream session
+    question: How do I start a new stream session for a WebRTC signal offer?
+  - id: ListStreamSessionsByAccount
+    intent: List stream sessions across the account
+    question: What stream sessions has my account started overall?
+  phrasing_ops: 5
+  slug: amazon-gamelift-streamsessions-api
+- baseURL: https://gamelift.amazonaws.com
+  baseurl_source: declared
+  description: The Gamelift Streamurls API from Amazon GameLift — 3 operation(s) for gamelift streamurls.
+  name: Amazon GameLift Gamelift Streamurls API
+  phrasing_intents:
+  - id: CreateStreamUrl
+    intent: Create a stream URL for a stream group
+    question: How do I give a player a temporary web link to stream a game session?
+  - id: GetStreamUrl
+    intent: Get a stream URL's status and usage
+    question: Is a particular stream URL still valid?
+  - id: ListStreamUrls
+    intent: List stream URLs in the current region
+    question: Which stream URLs exist in my current region?
+  phrasing_ops: 3
+  slug: amazon-gamelift-streamurls-api
 arazzos:
 - description: Create a fleet from a build, wait until it is ACTIVE, then front it with a SIMPLE alias.
   name: Amazon GameLift Stand Up a Fleet Behind an Alias
@@ -105,7 +251,7 @@ arazzos:
 - description: Poll a build until it is READY, then create a fleet that deploys it.
   name: Amazon GameLift Verify Build Readiness then Create a Fleet
   slug: amazon-gamelift-verify-build-create-fleet-workflow
-artifact_total: 1458
+artifact_total: 1511
 collections:
 - collection_type: postman
   name: 'Amazon GameLift #X Amz Target=GameLift.AcceptMatch #X Amz Target=GameLift.AcceptMatch #X Amz Target=GameLift.AcceptMatch API'
@@ -735,6 +881,116 @@ collections:
   name: 'Amazon GameLift #X Amz Target=GameLift.AcceptMatch #X Amz Target=GameLift.AcceptMatch #X Amz Target=GameLift.ValidateMatchmakingRuleSet API'
   slug: open-amazon-gamelift-x-amz-target-gamelift-validatematchmakingruleset-api
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/rules/amazon-gamelift-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-gamelift-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/rules/amazon-gamelift-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-gamelift-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/rules/amazon-gamelift-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-gamelift-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/vocabulary/amazon-gamelift-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-gamelift-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/data-model/amazon-gamelift-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-gamelift-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-gamelift/cli/amazon-gamelift-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-gamelift-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-gamelift/changelog/amazon-gamelift-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-gamelift-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/conventions/amazon-gamelift-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-gamelift-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/conventions/amazon-gamelift-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-gamelift-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/lifecycle/amazon-gamelift-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-gamelift-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/errors/amazon-gamelift-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-gamelift-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-gamelift/conformance/amazon-gamelift-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-gamelift-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-gamelift/llms/amazon-gamelift-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-gamelift-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-gamelift/well-known/amazon-gamelift-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-gamelift-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-gamelift/well-known/amazon-gamelift-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-gamelift-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-gamelift/hosts/amazon-gamelift-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-gamelift-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-gamelift/vendors/amazon-gamelift-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-gamelift-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-gamelift/packages/amazon-gamelift-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-gamelift-packages.yml
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: operate
   href: https://artifacts.apis.io/amazon-gamelift/rate-limits/amazon-gamelift-rate-limits.yml
   title: ''
@@ -859,7 +1115,7 @@ common:
 - group: docs
   title: ''
   type: Documentation
-  url: https://docs.aws.amazon.com/gamelift/
+  url: https://docs.aws.amazon.com/gamelift/latest/developerguide/gamelift-intro.html
 - group: commercial
   title: ''
   type: TermsOfService
@@ -914,6 +1170,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/amazon-gamelift-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-gamelift/terms/amazon-gamelift-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-gamelift-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-gamelift/compliance/amazon-gamelift-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-gamelift-compliance.yml
 created: '2026-03-16'
 description: Amazon GameLift is a dedicated game server hosting solution that deploys, operates, and scales cloud servers for multiplayer games. It provides low-latency, low-cost server infrastructure, eliminates operational overhead, and allows you to focus on creating great gaming experiences. The service includes FlexMatch for matchmaking, FleetIQ for optimized Spot Instance usage, and Realtime Servers for rapid game server deployment.
 examples:
@@ -1728,13 +1994,157 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Gamelift Finops
+  name: Amazon GameLift Finops
   primary_unit: instance hour
   service_category: ''
   slug: amazon-gamelift-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-gamelift.png
 json_schemas:
+- name: CreateApplicationInput
+  property_count: 8
+  slug: amazon-gamelift-create-application-input
+- name: CreateApplicationOutput
+  property_count: 14
+  slug: amazon-gamelift-create-application-output
+- name: CreateContainerFleetInput
+  property_count: 16
+  slug: amazon-gamelift-create-container-fleet-input
+- name: CreateContainerGroupDefinitionInput
+  property_count: 9
+  slug: amazon-gamelift-create-container-group-definition-input
+- name: CreateFleetInput
+  property_count: 25
+  slug: amazon-gamelift-create-fleet-input
+- name: CreateGameServerGroupInput
+  property_count: 11
+  slug: amazon-gamelift-create-game-server-group-input
+- name: CreateGameSessionInput
+  property_count: 10
+  slug: amazon-gamelift-create-game-session-input
+- name: CreateMatchmakingConfigurationInput
+  property_count: 15
+  slug: amazon-gamelift-create-matchmaking-configuration-input
+- name: CreateStreamGroupInput
+  property_count: 6
+  slug: amazon-gamelift-create-stream-group-input
+- name: CreateStreamGroupOutput
+  property_count: 12
+  slug: amazon-gamelift-create-stream-group-output
+- name: CreateStreamSessionConnectionInput
+  property_count: 4
+  slug: amazon-gamelift-create-stream-session-connection-input
+- name: CreateStreamUrlInput
+  property_count: 13
+  slug: amazon-gamelift-create-stream-url-input
+- name: CreateStreamUrlOutput
+  property_count: 19
+  slug: amazon-gamelift-create-stream-url-output
+- name: DeleteContainerFleetInput
+  property_count: 1
+  slug: amazon-gamelift-delete-container-fleet-input
+- name: DeleteContainerGroupDefinitionInput
+  property_count: 3
+  slug: amazon-gamelift-delete-container-group-definition-input
+- name: DescribeContainerFleetInput
+  property_count: 1
+  slug: amazon-gamelift-describe-container-fleet-input
+- name: DescribeContainerGroupDefinitionInput
+  property_count: 2
+  slug: amazon-gamelift-describe-container-group-definition-input
+- name: DescribeContainerGroupPortMappingsInput
+  property_count: 5
+  slug: amazon-gamelift-describe-container-group-port-mappings-input
+- name: DescribeContainerGroupPortMappingsOutput
+  property_count: 8
+  slug: amazon-gamelift-describe-container-group-port-mappings-output
+- name: DescribeEC2InstanceLimitsInput
+  property_count: 2
+  slug: amazon-gamelift-describe-ec2-instance-limits-input
+- name: ExportStreamSessionFilesInput
+  property_count: 3
+  slug: amazon-gamelift-export-stream-session-files-input
+- name: GetApplicationOutput
+  property_count: 14
+  slug: amazon-gamelift-get-application-output
+- name: GetStreamGroupOutput
+  property_count: 12
+  slug: amazon-gamelift-get-stream-group-output
+- name: GetStreamSessionInput
+  property_count: 2
+  slug: amazon-gamelift-get-stream-session-input
+- name: GetStreamSessionOutput
+  property_count: 23
+  slug: amazon-gamelift-get-stream-session-output
+- name: GetStreamUrlInput
+  property_count: 2
+  slug: amazon-gamelift-get-stream-url-input
+- name: GetStreamUrlOutput
+  property_count: 20
+  slug: amazon-gamelift-get-stream-url-output
+- name: ListApplicationsInput
+  property_count: 2
+  slug: amazon-gamelift-list-applications-input
+- name: ListContainerFleetsInput
+  property_count: 3
+  slug: amazon-gamelift-list-container-fleets-input
+- name: ListContainerFleetsOutput
+  property_count: 2
+  slug: amazon-gamelift-list-container-fleets-output
+- name: ListContainerGroupDefinitionsInput
+  property_count: 3
+  slug: amazon-gamelift-list-container-group-definitions-input
+- name: ListContainerGroupDefinitionsOutput
+  property_count: 2
+  slug: amazon-gamelift-list-container-group-definitions-output
+- name: ListStreamGroupsOutput
+  property_count: 2
+  slug: amazon-gamelift-list-stream-groups-output
+- name: ListStreamSessionsByAccountInput
+  property_count: 4
+  slug: amazon-gamelift-list-stream-sessions-by-account-input
+- name: ListStreamSessionsInput
+  property_count: 5
+  slug: amazon-gamelift-list-stream-sessions-input
+- name: ListStreamUrlsInput
+  property_count: 4
+  slug: amazon-gamelift-list-stream-urls-input
+- name: ListStreamUrlsOutput
+  property_count: 2
+  slug: amazon-gamelift-list-stream-urls-output
+- name: RevokeStreamUrlInput
+  property_count: 3
+  slug: amazon-gamelift-revoke-stream-url-input
+- name: StartStreamSessionInput
+  property_count: 15
+  slug: amazon-gamelift-start-stream-session-input
+- name: StartStreamSessionOutput
+  property_count: 23
+  slug: amazon-gamelift-start-stream-session-output
+- name: TerminateGameSessionInput
+  property_count: 2
+  slug: amazon-gamelift-terminate-game-session-input
+- name: UpdateApplicationInput
+  property_count: 4
+  slug: amazon-gamelift-update-application-input
+- name: UpdateApplicationOutput
+  property_count: 14
+  slug: amazon-gamelift-update-application-output
+- name: UpdateContainerFleetInput
+  property_count: 14
+  slug: amazon-gamelift-update-container-fleet-input
+- name: UpdateContainerGroupDefinitionInput
+  property_count: 9
+  slug: amazon-gamelift-update-container-group-definition-input
+- name: UpdateMatchmakingConfigurationInput
+  property_count: 14
+  slug: amazon-gamelift-update-matchmaking-configuration-input
+- name: UpdateStreamGroupInput
+  property_count: 4
+  slug: amazon-gamelift-update-stream-group-input
+- name: UpdateStreamGroupOutput
+  property_count: 12
+  slug: amazon-gamelift-update-stream-group-output
 - name: AcceptMatchInput
   property_count: 3
   slug: gamelift-accept-match-input
@@ -4578,24 +4988,24 @@ modified: '2026-09-16'
 name: Amazon GameLift
 nav: Providers
 network: true
-overview: 'Amazon GameLift publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Amazon GameLift API, Gamelift Container Fleet API, Gamelift Container Group Definition API, and 1 more. Tagged areas include Amazon Web Services, Cloud Computing, Game Servers, Gaming, and Multiplayer.
+overview: 'Amazon GameLift is listed with 8 APIs on the [APIs.io](https://apis.io/) network, including Amazon GameLift API, Gamelift Container Fleet API, Gamelift Container Group Definition API, and 5 more. Tagged areas include Amazon Web Services, Cloud Computing, Game Servers, Gaming, and Multiplayer.
 
 
-  The Amazon GameLift catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon GameLift catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon GameLift''s developer surface includes pricing, authentication, developer portal, documentation, support, engineering blog, developer console, and 32 more developer resources.'
+  Amazon GameLift''s developer surface includes CLI, changelog, signup flow, getting-started guide, pricing, authentication, developer portal, and 57 more developer resources.'
 plans:
-- name: Amazon Gamelift Plans Pricing
+- name: Amazon GameLift Plans Pricing
   plan_count: 6
   slug: amazon-gamelift-plans-pricing
-- name: Amazon Gamelift Price Estimates
+- name: Amazon GameLift Price Estimates
   plan_count: 0
   slug: amazon-gamelift-price-estimates
-random_paper: 20
+random_paper: 24
 rate_limits:
 - limit_count: 5
-  name: Amazon Gamelift Rate Limits
+  name: Amazon GameLift Rate Limits
   slug: amazon-gamelift-rate-limits
 rules:
 - authorship: generated
@@ -4610,6 +5020,18 @@ rules:
     warn: 4
   slug: amazon-gamelift-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 104
+  extends:
+  - spectral:oas
+  name: Amazon GameLift API Rules
+  rule_count: 63
+  severity_counts:
+    error: 59
+    hint: 0
+    info: 2
+    warn: 2
+  slug: amazon-gamelift-rules
+- authorship: generated
   effective_rule_count: 62
   extends:
   - spectral:oas
@@ -4623,43 +5045,62 @@ rules:
   slug: amazon-gamelift-spectral-rules
 score:
   band: exemplar
-  composite: 67.9
+  composite: 76.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 76.36
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 75.0
+    artifact_dirs: 45
+    catalog_earned: 87.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.0
+    catalog_gap: 28.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 92.1
-    contract_governance: 27.3
-    contract_quality: 63.5
+    access_clarity: 89.4
+    contract_governance: 31.8
+    contract_quality: 80.6
     developer_ergonomics: 82.9
-    discoverability: 66.1
-    operational_transparency: 36.8
+    discoverability: 91.1
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 66.9
+  previous_composite: 76.4
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 75.0
-      total: 4
+      marker_coverage: 88.9
+      total: 9
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -4667,19 +5108,19 @@ score:
 screenshot: https://apis.io/screenshots/amazon-gamelift/amazon-gamelift-2026-07-25T200008.png
 security:
 - kind: authentication
-  name: Amazon Gamelift Authentication
+  name: Amazon GameLift Authentication
   slug: amazon-gamelift-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Gamelift Domain Security
+  name: Amazon GameLift Domain Security
   slug: amazon-gamelift-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Gamelift Vulnerability Disclosure
+  name: Amazon GameLift Vulnerability Disclosure
   slug: amazon-gamelift-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Gamelift Trust Center
+  name: Amazon GameLift Trust Center
   slug: amazon-gamelift-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-gamelift
@@ -4690,7 +5131,7 @@ tags:
 - Gaming
 - Multiplayer
 - Matchmaking
-- FlexMatch
+- Flex Match
 - FleetIQ
 use_cases:
 - description: Deploy and scale game servers for launch day without uncertainty about player demand using predictive autoscaling.

@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 32.4
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - baseURL: https://poc.projectgraphite.com
@@ -183,6 +187,11 @@ common:
   title: ''
   type: Support
   url: https://www.graphiteconnect.com/press
+- group: other
+  href: https://artifacts.apis.io/graphite-connect/privacy/graphite-connect-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/graphite-connect-privacy-policy.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -226,8 +235,8 @@ overview: 'Graphite Connect is listed with 4 APIs on the [APIs.io](https://apis.
   The Graphite Connect catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Graphite Connect''s developer surface includes changelog, authentication, API reference, getting-started guide, engineering blog, documentation, pricing, and 19 more developer resources.'
-random_paper: 11
+  Graphite Connect''s developer surface includes changelog, authentication, API reference, getting-started guide, engineering blog, documentation, pricing, and 20 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 55
@@ -248,23 +257,40 @@ scopes:
   summary_line: 1 scope · clientCredentials
 score:
   band: thin
-  composite: 26.7
+  composite: 35.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.46
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.72
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 22
     catalog_earned: 54.8
     catalog_earned_first_party: 0.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 21.3
     contract_governance: 22.0
-    contract_quality: 20.7
-    developer_ergonomics: 29.8
-    discoverability: 70.5
-    operational_transparency: 21.1
-  previous_composite: 35.4
+    contract_quality: 23.8
+    developer_ergonomics: 47.6
+    discoverability: 71.4
+    operational_transparency: 38.1
+  previous_composite: 35.7
   provenance:
     conformance: derived
     contracts:
@@ -278,10 +304,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

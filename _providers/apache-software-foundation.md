@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -34,46 +37,53 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.5
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
   name: Apache Software Foundation Agentic Access
-  operation_count: 14
+  operation_count: 7
   slug: apache-software-foundation-agentic-access
-  summary_line: 14 operations
+  summary_line: 7 operations
 api_count: 1
 apis:
 - baseURL: https://whimsy.apache.org/public
   baseurl_source: spec
+  conformant_ops: 0
   description: The Committees API from Apache Software Foundation — 3 operation(s) for committees.
   name: Apache Software Foundation Committees API
   slug: apache-software-foundation-committees-api
 - baseURL: https://whimsy.apache.org/public
   baseurl_source: spec
+  conformant_ops: 0
   description: The Groups API from Apache Software Foundation — 1 operation(s) for groups.
   name: Apache Software Foundation Groups API
   slug: apache-software-foundation-groups-api
 - baseURL: https://whimsy.apache.org/public
   baseurl_source: spec
+  conformant_ops: 0
   description: The ICLA API from Apache Software Foundation — 1 operation(s) for icla.
   name: Apache Software Foundation ICLA API
   slug: apache-software-foundation-icla-api
 - baseURL: https://whimsy.apache.org/public
   baseurl_source: spec
+  conformant_ops: 0
   description: The Members API from Apache Software Foundation — 1 operation(s) for members.
   name: Apache Software Foundation Members API
   slug: apache-software-foundation-members-api
 - baseURL: https://whimsy.apache.org/public
   baseurl_source: spec
+  conformant_ops: 1
   description: The People API from Apache Software Foundation — 3 operation(s) for people.
   name: Apache Software Foundation People API
   slug: apache-software-foundation-people-api
 - baseURL: https://whimsy.apache.org/public
   baseurl_source: spec
+  conformant_ops: 1
   description: The Podlings API from Apache Software Foundation — 2 operation(s) for podlings.
   name: Apache Software Foundation Podlings API
   slug: apache-software-foundation-podlings-api
@@ -186,6 +196,16 @@ common:
   title: ''
   type: Blog
   url: https://news.apache.org
+- group: commercial
+  href: https://artifacts.apis.io/apache-software-foundation/terms/apache-software-foundation-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-software-foundation-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-software-foundation/data-license/apache-software-foundation-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-software-foundation-data-license.yml
 created: '2025-01-01'
 description: APIs for the Apache Software Foundation (ASF), a nonprofit organization that supports the development of open-source software projects under the Apache License, providing governance, legal protection, and infrastructure for over 350 projects. The ASF exposes public APIs for project discovery, committee governance data, member information, and organizational structure through its Projects API and Whimsy Public Data API.
 examples:
@@ -255,18 +275,18 @@ modified: '2026-05-19'
 name: Apache Software Foundation
 nav: Providers
 network: true
-overview: 'Apache Software Foundation publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Committees API, Groups API, ICLA API, and 3 more. Tagged areas include ASF, Open Source, Governance, Project, and Apache.
+overview: 'Apache Software Foundation publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Committees API, Groups API, ICLA API, and 3 more. Tagged areas include ASF, Open Source, Governance, Project, and Apache.
 
 
   The Apache Software Foundation catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Software Foundation''s developer surface includes developer portal, engineering blog, documentation, and 14 more developer resources.'
+  Apache Software Foundation''s developer surface includes developer portal, engineering blog, documentation, and 16 more developer resources.'
 plans:
 - name: Apache Software Foundation Plans Pricing
   plan_count: 3
   slug: apache-software-foundation-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Apache Software Foundation Rate Limits
@@ -297,9 +317,20 @@ rules:
   slug: apache-software-foundation-spectral-rules
 score:
   band: thin
-  composite: 34.2
+  composite: 36.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    base: 35.68
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.51
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 21
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -307,13 +338,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 21.3
     contract_governance: 27.3
-    contract_quality: 54.6
+    contract_quality: 61.5
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 34.2
+    operational_transparency: 21.4
+  previous_composite: 36.5
   provenance:
     agentic_access: derived
     contracts:
@@ -327,8 +358,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

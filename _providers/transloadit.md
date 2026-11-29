@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.7
-  scored_at: '2026-11-06'
+  score: 29.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Core REST API for creating and managing Assemblies (processing jobs), Templates, Template Credentials, Webhooks, Billing, and Queue monitoring. Uses bearer token authentication. Supports video encodin
@@ -116,6 +120,11 @@ common:
   title: ''
   type: JSONLDContext
   url: json-ld/transloadit-context.jsonld
+- group: other
+  href: https://artifacts.apis.io/transloadit/compliance/transloadit-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/transloadit-compliance.yml
 created: '2026-06-12'
 description: File processing and media handling API for encoding video, resizing images, extracting audio, generating thumbnails, and transcribing media via assembly instructions. Supports 94 robots for automation, browser-based uploads via Uppy, Smart CDN, and integrations with S3, Google Drive, and more.
 finops:
@@ -147,21 +156,32 @@ overview: 'Transloadit is listed with 1 API on the [APIs.io](https://apis.io/) n
   The Transloadit catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Transloadit''s developer surface includes documentation, GitHub presence, engineering blog, pricing, and 12 more developer resources.'
+  Transloadit''s developer surface includes documentation, GitHub presence, engineering blog, pricing, and 13 more developer resources.'
 plans:
 - name: Transloadit Plans Pricing
   plan_count: 6
   slug: transloadit-plans-pricing
-random_paper: 13
+random_paper: 19
 rate_limits:
 - limit_count: 4
   name: Transloadit Rate Limits
   slug: transloadit-rate-limits
 score:
   band: emerging
-  composite: 25.5
+  composite: 26.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 24.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.11
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 51.0
     catalog_earned_first_party: 0.0
     catalog_gap: 64.0
@@ -169,13 +189,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 23.8
-    discoverability: 68.3
-    operational_transparency: 31.6
-  previous_composite: 25.5
+    discoverability: 75.0
+    operational_transparency: 28.6
+  previous_composite: 26.1
   provenance:
     mcp: first-party
   regulatory:
@@ -184,8 +204,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

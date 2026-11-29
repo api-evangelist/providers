@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/knoetic-llms.txt
+- group: other
+  href: https://artifacts.apis.io/knoetic/compliance/knoetic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/knoetic-compliance.yml
 created: '2026-07-17'
 description: 'Knoetic is an HR technology company that operates CPOHQ, a platform built for Chief People Officers and senior people-function executives. The product combines three surfaces: a private, invite-only community of 3,000+ Chief People Officers (one member per company) who exchange confidential playbooks and benchmarks; an AI "Chief of Staff" that delivers personalized morning briefings and monitors market and talent trends; and a suite of workflow-specific AI agents for people analytics, performance insight, and peer benchmarking across the people function. The company was founded as Knoetic around a people-analytics product and has since consolidated its public brand on CPOHQ — knoetic.com now redirects to cpohq.com, while the customer application remains at app.knoetic.com. Knoetic has raised $50M+ from Accel, EQT Ventures, Menlo Ventures and angel investors. As of this enrichment pass Knoetic publishes no public API, developer portal, SDKs, or API documentation; the platform
   is a closed B2B SaaS offering sold to enterprise people teams. It does publish a Vanta-hosted trust center and displays a SOC 2 Type II attestation.'
@@ -89,12 +98,23 @@ name: Knoetic
 nav: Providers
 network: true
 overview: Knoetic is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Human Resources, People Analytics, Workforce Analytics, and Artificial Intelligence.
-random_paper: 5
+random_paper: 21
 score:
   band: minimal
-  composite: 9.0
+  composite: 9.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.15
+      facet: regulatory
+      mean: 18.8
+      score: 4.5
+      weight: 0.15
+    base: 11.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.56
   coverage:
-    artifact_dirs: 5
+    artifact_dirs: 6
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -102,21 +122,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 0.0
     discoverability: 55.4
-    operational_transparency: 2.6
-  previous_composite: 9.0
+    operational_transparency: 4.8
+  previous_composite: 9.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 10.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

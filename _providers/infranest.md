@@ -26,28 +26,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: false
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 52.6
-  scored_at: '2026-11-06'
+  score: 60.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 102
   human_in_the_loop: 15
-  name: Infranest Agentic Access
+  name: InfraNest Agentic Access
   operation_count: 360
   slug: infranest-agentic-access
   summary_line: 360 operations · 102 acting · 15 human-in-the-loop
@@ -148,7 +152,7 @@ apis:
   description: Outbound webhook endpoints (#30) — org members subscribe an external URL to InfraNest events and receive signed POSTs. The signing secret is returned only on create / rotate.
   name: InfraNest Webhooks API
   slug: infranest-webhooks-api
-artifact_total: 32
+artifact_total: 33
 asyncapis:
 - description: ''
   name: Infranest Webhooks
@@ -357,6 +361,36 @@ common:
   title: ''
   type: Documentation
   url: https://developers.infranest.io
+- group: commercial
+  href: https://artifacts.apis.io/infranest/terms/infranest-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/infranest-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/infranest/privacy/infranest-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/infranest-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/infranest/deprecation/infranest-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/infranest-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/infranest/eligibility/infranest-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/infranest-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/infranest/ai-preferences/infranest-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/infranest-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/infranest/data-license/infranest-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/infranest-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -370,6 +404,14 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: InfraNest provides a unified dashboard for managing domains, DNS records, SSL certificates, servers and uptime monitoring across multiple providers. Users can connect existing services in minutes without migration, gaining centralized visibility and control over their infrastructure. The platform emphasizes ease of use, security, and comprehensive monitoring for modern cloud environments.
+finops:
+- has_sources: true
+  method: derived
+  name: InfraNest Finops
+  primary_unit: seat
+  service_category: ''
+  slug: infranest-finops
+  template: false
 image: https://infranest.io/og.png
 jsonld:
 - class_count: 1
@@ -381,18 +423,18 @@ modified: '2026-11-03'
 name: InfraNest
 nav: Providers
 network: true
-overview: 'InfraNest publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Audit Log API, Authentication API, Automations API, and 16 more. Tagged areas include Company, Infrastructure, DNS, Monitoring, and SSL.
+overview: 'InfraNest publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Audit Log API, Authentication API, Automations API, and 16 more. Tagged areas include Company, Infrastructure, DNS, Monitoring, and SSL.
 
 
   The InfraNest catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  InfraNest''s developer surface includes changelog, sandbox, authentication, signup flow, pricing, engineering blog, getting-started guide, and 37 more developer resources.'
+  InfraNest''s developer surface includes changelog, sandbox, authentication, signup flow, pricing, engineering blog, getting-started guide, and 43 more developer resources.'
 plans:
-- name: Infranest Plans Pricing
+- name: InfraNest Plans Pricing
   plan_count: 4
   slug: infranest-plans-pricing
-random_paper: 10
+random_paper: 8
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -407,22 +449,47 @@ rules:
     warn: 5
   slug: infranest-rules
 score:
-  band: strong
-  composite: 54.7
+  band: exemplar
+  composite: 71.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 68.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 71.84
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 62.8
+    artifact_dirs: 40
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 52.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.2
   facets:
-    access_clarity: 65.8
+    access_clarity: 95.7
     contract_governance: 35.6
     contract_quality: 65.2
-    developer_ergonomics: 41.1
-    discoverability: 66.1
-    operational_transparency: 31.6
+    developer_ergonomics: 61.3
+    discoverability: 83.9
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 70.6
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -442,30 +509,30 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 11.1
 security:
 - kind: authentication
-  name: Infranest Authentication
+  name: InfraNest Authentication
   slug: infranest-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Infranest Domain Security
+  name: InfraNest Domain Security
   slug: infranest-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Infranest Vulnerability Disclosure
+  name: InfraNest Vulnerability Disclosure
   slug: infranest-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Infranest Trust Center
+  name: InfraNest Trust Center
   slug: infranest-trust-center
-  summary_line: SOC 2, ISO 27001, PCI DSS
+  summary_line: ISO 27001, PCI DSS
 skill_count: 4
 skills:
 - name: infranest-apply-dns-template

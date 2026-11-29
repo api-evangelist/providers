@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.6
-  scored_at: '2026-11-06'
+  score: 19.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 7
   human_in_the_loop: 2
@@ -204,6 +208,11 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/smartcar-vocabulary.yml
+- group: other
+  href: https://artifacts.apis.io/smartcar/compliance/smartcar-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/smartcar-compliance.yml
 created: '2026-03-16'
 description: Smartcar is a connected vehicle platform that provides a standardized REST API for accessing vehicle data and sending commands to connected cars. The API enables developers to retrieve battery levels, odometer readings, location, lock/unlock doors, start/stop charging, and access vehicle attributes across multiple vehicle brands through a single integration. Smartcar supports OAuth 2.0 authorization and covers EVs and ICE vehicles from dozens of OEMs including Tesla, Ford, BMW, Honda, and more.
 examples:
@@ -246,18 +255,18 @@ modified: '2026-10-06'
 name: Smartcar
 nav: Providers
 network: true
-overview: 'Smartcar publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Charging API, Connections API, Navigation API, and 2 more. Tagged areas include Automotive, Connected Vehicles, IoT, Mobility, and Fleet Management.
+overview: 'Smartcar publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Charging API, Connections API, Navigation API, and 2 more. Tagged areas include Automotive, Connected Vehicles, IoT, Mobility, and Fleet Management.
 
 
   The Smartcar catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Smartcar''s developer surface includes engineering blog, authentication, developer portal, documentation, pricing, and 18 more developer resources.'
+  Smartcar''s developer surface includes engineering blog, authentication, developer portal, documentation, pricing, and 19 more developer resources.'
 plans:
 - name: Smartcar Plans Pricing
   plan_count: 3
   slug: smartcar-plans-pricing
-random_paper: 21
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Smartcar Rate Limits
@@ -288,9 +297,26 @@ rules:
   slug: smartcar-rules
 score:
   band: thin
-  composite: 38.5
+  composite: 38.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.87
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 58.0
     catalog_earned_first_party: 0.0
     catalog_gap: 57.0
@@ -298,13 +324,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 27.3
-    contract_quality: 56.1
+    contract_quality: 61.1
     developer_ergonomics: 42.9
     discoverability: 57.1
-    operational_transparency: 10.5
-  previous_composite: 38.5
+    operational_transparency: 11.9
+  previous_composite: 38.9
   provenance:
     agentic_access: derived
     contracts:
@@ -317,9 +343,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Charles Proxy is a cross-platform desktop HTTP proxy and monitor that sits between client applications and the Internet to capture, inspect, and modify traffic. It supports SSL proxying with certifica
@@ -97,6 +101,11 @@ common:
   title: ''
   type: Blog
   url: https://www.charlesproxy.com/news/
+- group: other
+  href: https://artifacts.apis.io/charles-proxy/privacy/charles-proxy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/charles-proxy-privacy-policy.yml
 created: '2026-03-26'
 description: Charles Proxy is an HTTP proxy and HTTP monitor that enables developers to view all HTTP and SSL/HTTPS traffic between their machine and the Internet, including requests, responses, and HTTP headers. It supports SSL proxying, bandwidth throttling, AJAX debugging, AMF inspection, breakpoints, content rewriting, and traffic recording for API debugging, testing, and development workflows on Windows, macOS, and Linux.
 finops:
@@ -116,21 +125,32 @@ network: true
 overview: 'Charles Proxy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include API Debugging, API Testing, Developer Tools, HTTP Debugging, and HTTP Proxy.
 
 
-  Charles Proxy''s developer surface includes documentation, pricing, support, engineering blog, and 8 more developer resources.'
+  Charles Proxy''s developer surface includes documentation, pricing, support, engineering blog, and 9 more developer resources.'
 plans:
 - name: Charles Proxy Plans Pricing
   plan_count: 3
   slug: charles-proxy-plans-pricing
-random_paper: 17
+random_paper: 9
 rate_limits:
 - limit_count: 5
   name: Charles Proxy Rate Limits
   slug: charles-proxy-rate-limits
 score:
   band: emerging
-  composite: 17.0
+  composite: 15.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 17.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.73
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 8
     catalog_earned: 38.0
     catalog_earned_first_party: 0.0
     catalog_gap: 77.0
@@ -138,21 +158,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 27.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 17.0
+    operational_transparency: 7.1
+  previous_composite: 15.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

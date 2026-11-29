@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 28.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 27
   human_in_the_loop: 1
-  name: Oracle Apex Agentic Access
+  name: Oracle APEX Agentic Access
   operation_count: 59
   slug: oracle-apex-agentic-access
   summary_line: 59 operations · 27 acting · 1 human-in-the-loop
@@ -301,6 +305,31 @@ common:
   title: ''
   type: Signup
   url: https://docs.oracle.com/en/cloud/paas/apex/gsadd/sign-up-for-apex-service.html
+- group: commercial
+  href: https://artifacts.apis.io/oracle-apex/terms/oracle-apex-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/oracle-apex-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-apex/privacy/oracle-apex-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/oracle-apex-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/oracle-apex/eligibility/oracle-apex-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/oracle-apex-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/oracle-apex/ai-preferences/oracle-apex-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/oracle-apex-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/oracle-apex/data-license/oracle-apex-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/oracle-apex-data-license.yml
 created: '2024-01-01'
 description: Oracle Application Express (APEX) is a low-code development platform that enables you to build scalable, secure enterprise apps with world-class features.
 features:
@@ -319,7 +348,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Oracle Apex Finops
+  name: Oracle APEX Finops
   primary_unit: function invocation
   service_category: ''
   slug: oracle-apex-finops
@@ -377,7 +406,7 @@ json_schemas:
   property_count: 5
   slug: oracle-apex-templateupdate
 json_structures:
-- name: Oracle Apex Structure
+- name: Oracle APEX Structure
   property_count: 0
   slug: oracle-apex-structure
 jsonld:
@@ -390,21 +419,21 @@ modified: '2026-09-16'
 name: Oracle APEX
 nav: Providers
 network: true
-overview: 'Oracle APEX publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including AutoREST API, Handlers API, Modules API, and 18 more. Tagged areas include APEX, Cloud, Database, Development Platform, and Enterprise.
+overview: 'Oracle APEX publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including AutoREST API, Handlers API, Modules API, and 18 more. Tagged areas include APEX, Cloud, Database, Development Platform, and Enterprise.
 
 
   The Oracle APEX catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Oracle APEX''s developer surface includes authentication, documentation, engineering blog, YouTube channel, pricing, getting-started guide, release notes, and 17 more developer resources.'
+  Oracle APEX''s developer surface includes authentication, documentation, engineering blog, YouTube channel, pricing, getting-started guide, release notes, and 22 more developer resources.'
 plans:
-- name: Oracle Apex Plans Pricing
+- name: Oracle APEX Plans Pricing
   plan_count: 7
   slug: oracle-apex-plans-pricing
-random_paper: 1
+random_paper: 13
 rate_limits:
 - limit_count: 4
-  name: Oracle Apex Rate Limits
+  name: Oracle APEX Rate Limits
   slug: oracle-apex-rate-limits
 rules:
 - authorship: generated
@@ -419,15 +448,32 @@ rules:
     warn: 5
   slug: oracle-apex-jsonschema-spectral-rules
 scopes:
-- name: Oracle Apex Scopes
+- name: Oracle APEX Scopes
   scope_count: 0
   slug: oracle-apex-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 49.6
+  composite: 50.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.34
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 30
     catalog_earned: 64.3
     catalog_earned_first_party: 12.0
     catalog_gap: 50.8
@@ -435,13 +481,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 83.0
     contract_governance: 9.8
-    contract_quality: 56.7
+    contract_quality: 63.9
     developer_ergonomics: 34.5
     discoverability: 57.1
-    operational_transparency: 26.3
-  previous_composite: 49.6
+    operational_transparency: 26.2
+  previous_composite: 50.3
   provenance:
     agentic_access: derived
     contracts:
@@ -454,9 +500,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -464,11 +510,11 @@ score:
 screenshot: https://apis.io/screenshots/oracle-apex/oracle-apex-2026-06-20T191118.png
 security:
 - kind: authentication
-  name: Oracle Apex Authentication
+  name: Oracle APEX Authentication
   slug: oracle-apex-authentication
   summary_line: http/oauth2 · 2 schemes
 - kind: domain-security
-  name: Oracle Apex Domain Security
+  name: Oracle APEX Domain Security
   slug: oracle-apex-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: oracle-apex

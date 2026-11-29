@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,16 +37,22 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.6
-  scored_at: '2026-11-06'
+  score: 25.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.yubico.com/wsapi/2.0
   baseurl_source: declared
   description: Yubico OTP validation operations.
   name: Yubico Validation API
+  phrasing_intents:
+  - id: verifyOtp
+    intent: Verify a YubiKey one-time password
+    question: How do I check whether a YubiKey OTP is valid?
+  phrasing_ops: 1
   slug: yubico-validation-api
 artifact_total: 8
 collections:
@@ -213,6 +222,21 @@ common:
   title: ''
   type: TrustCenter
   url: security/yubico-trust-center.yml
+- group: other
+  href: https://artifacts.apis.io/yubico/privacy/yubico-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/yubico-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/yubico/compliance/yubico-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/yubico-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/yubico/eligibility/yubico-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/yubico-eligibility.yml
 created: '2026-07-17'
 description: Yubico is the security company behind the YubiKey hardware authentication device and the inventor of the Yubico One-Time Password (OTP). Its public developer surface centers on YubiCloud, a hosted REST service that verifies Yubico OTPs via a signed HTTPS request to api.yubico.com, alongside a broad set of first-party SDKs and libraries for WebAuthn/FIDO2, PIV smart cards, OATH, OTP, and the YubiHSM 2 across Python, .NET, Java, Android, iOS, and C, plus the ykman command-line tool. Yubico co-authored the FIDO U2F standard, ships FIPS 140-3 validated keys, and holds a SOC 2 Type 2 attestation for its enterprise services.
 image: https://www.yubico.com/wp-content/uploads/2021/02/Yubico-Logo.png
@@ -227,8 +251,8 @@ overview: 'Yubico publishes 1 API contract indexed on the [APIs.io](https://apis
   The Yubico catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Yubico''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 29 more developer resources.'
-random_paper: 3
+  Yubico''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, pricing, and 32 more developer resources.'
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 102
@@ -244,9 +268,20 @@ rules:
   slug: yubico-rules
 score:
   band: strong
-  composite: 58.3
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 56.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.61
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -254,18 +289,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 59.6
     contract_governance: 31.8
-    contract_quality: 49.6
+    contract_quality: 56.0
     developer_ergonomics: 74.4
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - sweden
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 58.3
+  previous_composite: 59.6
   provenance:
     conformance: first-party
     contracts:
@@ -281,8 +316,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

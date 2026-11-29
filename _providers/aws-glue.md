@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,11 +8,12 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,32 +22,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.7
-  scored_at: '2026-11-06'
+  score: 40.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 128
-  human_in_the_loop: 9
-  name: Aws Glue Agentic Access
-  operation_count: 203
+- acting_count: 195
+  human_in_the_loop: 12
+  name: AWS Glue Agentic Access
+  operation_count: 307
   slug: aws-glue-agentic-access
-  summary_line: 203 operations · 128 acting · 9 human-in-the-loop
-api_count: 203
+  summary_line: 307 operations · 195 acting · 12 human-in-the-loop
+api_count: 221
 apis:
 - baseURL: https://glue.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -1143,7 +1148,17 @@ apis:
   description: The Glue Usage Profile API from AWS Glue — 5 operation(s) for glue usage profile.
   name: AWS Glue Glue Usage Profile API
   slug: aws-glue-usage-profile-api
-artifact_total: 230
+- baseURL: https://glue.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Glue Data Quality Evaluation Config API from AWS Glue — 5 operation(s) for glue data quality evaluation config.
+  name: AWS Glue Glue Data Quality Evaluation Config API
+  slug: aws-glue-data-quality-evaluation-config-api
+- baseURL: https://glue.us-east-1.amazonaws.com
+  baseurl_source: declared
+  description: The Glue Job Upgrade Analysis API from AWS Glue — 3 operation(s) for glue job upgrade analysis.
+  name: AWS Glue Glue Job Upgrade Analysis API
+  slug: aws-glue-job-upgrade-analysis-api
+artifact_total: 415
 collections:
 - collection_type: open
   name: AWS Glue AWS Glue API API
@@ -1152,6 +1167,127 @@ collections:
   name: AWS Glue API
   slug: open-aws-glue
 common:
+- group: commercial
+  href: https://artifacts.apis.io/aws-glue/finops/aws-glue-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/aws-glue-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/aws-glue/rate-limits/aws-glue-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/aws-glue-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/aws-glue/rules/aws-glue-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-glue-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-glue/json-ld/aws-glue-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-glue-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-glue/vocabulary/aws-glue-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aws-glue-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aws-glue/data-model/aws-glue-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aws-glue-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/aws-glue/cli/aws-glue-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aws-glue-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/aws-glue/errors/aws-glue-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aws-glue-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aws-glue/conformance/aws-glue-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aws-glue-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-glue/llms/aws-glue-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aws-glue-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-glue/mcp/aws-glue-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/aws-glue-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/aws-glue/well-known/aws-glue-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-glue-security.txt
+- group: auth
+  href: https://artifacts.apis.io/aws-glue/well-known/aws-glue-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-glue-builder-security.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-glue/well-known/aws-glue-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aws-glue-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aws-glue/hosts/aws-glue-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aws-glue-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aws-glue/vendors/aws-glue-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aws-glue-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aws-glue/packages/aws-glue-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aws-glue-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/aws-glue/plans/aws-glue-plans-pricing.yml
   title: ''
@@ -1239,39 +1375,597 @@ common:
   title: ''
   type: Blog
   url: https://aws.amazon.com/blogs/big-data/tag/aws-glue/
+- group: other
+  href: https://artifacts.apis.io/aws-glue/compliance/aws-glue-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aws-glue-compliance.yml
 created: '2026-05-11'
 description: AWS Glue is a fully managed serverless extract, transform, and load (ETL) service that makes it easy to discover, prepare, and combine data for analytics, machine learning, and application development. It provides a central data catalog, crawlers for automated metadata discovery, visual and code-based job authoring, and data quality capabilities. The Glue API uses AWS Signature Version 4 (SigV4) authentication and is accessed via SDKs, the AWS CLI, or direct HTTPS calls to regional service endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Aws Glue Finops
+  name: AWS Glue Finops
   primary_unit: dpu-hour
   service_category: ''
   slug: aws-glue-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-glue.png
+json_schemas:
+- name: BatchCreatePartitionRequest
+  property_count: 4
+  slug: aws-glue-batch-create-partition-request
+- name: BatchCreatePartitionResponse
+  property_count: 1
+  slug: aws-glue-batch-create-partition-response
+- name: BatchDeleteConnectionRequest
+  property_count: 2
+  slug: aws-glue-batch-delete-connection-request
+- name: BatchDeleteConnectionResponse
+  property_count: 2
+  slug: aws-glue-batch-delete-connection-response
+- name: BatchDeletePartitionRequest
+  property_count: 4
+  slug: aws-glue-batch-delete-partition-request
+- name: BatchDeletePartitionResponse
+  property_count: 1
+  slug: aws-glue-batch-delete-partition-response
+- name: BatchDeleteTableRequest
+  property_count: 4
+  slug: aws-glue-batch-delete-table-request
+- name: BatchDeleteTableResponse
+  property_count: 1
+  slug: aws-glue-batch-delete-table-response
+- name: BatchDeleteTableVersionRequest
+  property_count: 4
+  slug: aws-glue-batch-delete-table-version-request
+- name: BatchDeleteTableVersionResponse
+  property_count: 1
+  slug: aws-glue-batch-delete-table-version-response
+- name: BatchGetBlueprintsRequest
+  property_count: 3
+  slug: aws-glue-batch-get-blueprints-request
+- name: BatchGetBlueprintsResponse
+  property_count: 2
+  slug: aws-glue-batch-get-blueprints-response
+- name: BatchGetCrawlersRequest
+  property_count: 1
+  slug: aws-glue-batch-get-crawlers-request
+- name: BatchGetCrawlersResponse
+  property_count: 2
+  slug: aws-glue-batch-get-crawlers-response
+- name: BatchGetCustomEntityTypesRequest
+  property_count: 1
+  slug: aws-glue-batch-get-custom-entity-types-request
+- name: BatchGetCustomEntityTypesResponse
+  property_count: 2
+  slug: aws-glue-batch-get-custom-entity-types-response
+- name: BatchGetDataQualityResultRequest
+  property_count: 1
+  slug: aws-glue-batch-get-data-quality-result-request
+- name: BatchGetDataQualityResultResponse
+  property_count: 2
+  slug: aws-glue-batch-get-data-quality-result-response
+- name: BatchGetDevEndpointsRequest
+  property_count: 1
+  slug: aws-glue-batch-get-dev-endpoints-request
+- name: BatchGetDevEndpointsResponse
+  property_count: 2
+  slug: aws-glue-batch-get-dev-endpoints-response
+- name: BatchGetJobsRequest
+  property_count: 1
+  slug: aws-glue-batch-get-jobs-request
+- name: BatchGetJobsResponse
+  property_count: 2
+  slug: aws-glue-batch-get-jobs-response
+- name: BatchGetPartitionRequest
+  property_count: 6
+  slug: aws-glue-batch-get-partition-request
+- name: BatchGetPartitionResponse
+  property_count: 2
+  slug: aws-glue-batch-get-partition-response
+- name: BatchGetTriggersRequest
+  property_count: 1
+  slug: aws-glue-batch-get-triggers-request
+- name: BatchGetTriggersResponse
+  property_count: 2
+  slug: aws-glue-batch-get-triggers-response
+- name: BatchGetWorkflowsRequest
+  property_count: 2
+  slug: aws-glue-batch-get-workflows-request
+- name: BatchGetWorkflowsResponse
+  property_count: 2
+  slug: aws-glue-batch-get-workflows-response
+- name: BatchStopJobRunRequest
+  property_count: 2
+  slug: aws-glue-batch-stop-job-run-request
+- name: BatchStopJobRunResponse
+  property_count: 2
+  slug: aws-glue-batch-stop-job-run-response
+- name: BatchUpdatePartitionRequest
+  property_count: 4
+  slug: aws-glue-batch-update-partition-request
+- name: BatchUpdatePartitionResponse
+  property_count: 1
+  slug: aws-glue-batch-update-partition-response
+- name: CancelDataQualityRuleRecommendationRunRequest
+  property_count: 1
+  slug: aws-glue-cancel-data-quality-rule-recommendation-run-request
+- name: CancelDataQualityRuleRecommendationRunResponse
+  property_count: 0
+  slug: aws-glue-cancel-data-quality-rule-recommendation-run-response
+- name: CancelDataQualityRulesetEvaluationRunRequest
+  property_count: 1
+  slug: aws-glue-cancel-data-quality-ruleset-evaluation-run-request
+- name: CancelDataQualityRulesetEvaluationRunResponse
+  property_count: 0
+  slug: aws-glue-cancel-data-quality-ruleset-evaluation-run-response
+- name: CancelMLTaskRunRequest
+  property_count: 2
+  slug: aws-glue-cancel-mltask-run-request
+- name: CancelMLTaskRunResponse
+  property_count: 3
+  slug: aws-glue-cancel-mltask-run-response
+- name: CancelStatementRequest
+  property_count: 3
+  slug: aws-glue-cancel-statement-request
+- name: CancelStatementResponse
+  property_count: 0
+  slug: aws-glue-cancel-statement-response
+- name: CheckSchemaVersionValidityInput
+  property_count: 2
+  slug: aws-glue-check-schema-version-validity-input
+- name: CheckSchemaVersionValidityResponse
+  property_count: 2
+  slug: aws-glue-check-schema-version-validity-response
+- name: CreateBlueprintRequest
+  property_count: 4
+  slug: aws-glue-create-blueprint-request
+- name: CreateBlueprintResponse
+  property_count: 1
+  slug: aws-glue-create-blueprint-response
+- name: CreateClassifierRequest
+  property_count: 4
+  slug: aws-glue-create-classifier-request
+- name: CreateClassifierResponse
+  property_count: 0
+  slug: aws-glue-create-classifier-response
+- name: CreateConnectionRequest
+  property_count: 3
+  slug: aws-glue-create-connection-request
+- name: CreateConnectionResponse
+  property_count: 1
+  slug: aws-glue-create-connection-response
+- name: CreateCrawlerRequest
+  property_count: 16
+  slug: aws-glue-create-crawler-request
+- name: CreateCrawlerResponse
+  property_count: 0
+  slug: aws-glue-create-crawler-response
+- name: CreateCustomEntityTypeRequest
+  property_count: 4
+  slug: aws-glue-create-custom-entity-type-request
+- name: CreateCustomEntityTypeResponse
+  property_count: 1
+  slug: aws-glue-create-custom-entity-type-response
+- name: CreateDataQualityRulesetRequest
+  property_count: 7
+  slug: aws-glue-create-data-quality-ruleset-request
+- name: CreateDataQualityRulesetResponse
+  property_count: 1
+  slug: aws-glue-create-data-quality-ruleset-response
+- name: CreateDatabaseRequest
+  property_count: 3
+  slug: aws-glue-create-database-request
+- name: CreateDatabaseResponse
+  property_count: 0
+  slug: aws-glue-create-database-response
+- name: CreateDevEndpointRequest
+  property_count: 15
+  slug: aws-glue-create-dev-endpoint-request
+- name: CreateDevEndpointResponse
+  property_count: 19
+  slug: aws-glue-create-dev-endpoint-response
+- name: CreateJobRequest
+  property_count: 25
+  slug: aws-glue-create-job-request
+- name: CreateJobResponse
+  property_count: 1
+  slug: aws-glue-create-job-response
+- name: CreateMLTransformRequest
+  property_count: 13
+  slug: aws-glue-create-mltransform-request
+- name: CreateMLTransformResponse
+  property_count: 1
+  slug: aws-glue-create-mltransform-response
+- name: CreatePartitionIndexRequest
+  property_count: 4
+  slug: aws-glue-create-partition-index-request
+- name: CreatePartitionIndexResponse
+  property_count: 0
+  slug: aws-glue-create-partition-index-response
+- name: CreatePartitionRequest
+  property_count: 4
+  slug: aws-glue-create-partition-request
+- name: CreatePartitionResponse
+  property_count: 0
+  slug: aws-glue-create-partition-response
+- name: CreateRegistryInput
+  property_count: 3
+  slug: aws-glue-create-registry-input
+- name: CreateRegistryResponse
+  property_count: 4
+  slug: aws-glue-create-registry-response
+- name: CreateSchemaInput
+  property_count: 7
+  slug: aws-glue-create-schema-input
+- name: CreateSchemaResponse
+  property_count: 14
+  slug: aws-glue-create-schema-response
+- name: CreateScriptRequest
+  property_count: 3
+  slug: aws-glue-create-script-request
+- name: CreateScriptResponse
+  property_count: 2
+  slug: aws-glue-create-script-response
+- name: CreateSecurityConfigurationRequest
+  property_count: 2
+  slug: aws-glue-create-security-configuration-request
+- name: CreateSecurityConfigurationResponse
+  property_count: 2
+  slug: aws-glue-create-security-configuration-response
+- name: CreateSessionRequest
+  property_count: 16
+  slug: aws-glue-create-session-request
+- name: CreateSessionResponse
+  property_count: 1
+  slug: aws-glue-create-session-response
+- name: CreateTableRequest
+  property_count: 7
+  slug: aws-glue-create-table-request
+- name: CreateTableResponse
+  property_count: 0
+  slug: aws-glue-create-table-response
+- name: CreateTriggerRequest
+  property_count: 10
+  slug: aws-glue-create-trigger-request
+- name: CreateTriggerResponse
+  property_count: 1
+  slug: aws-glue-create-trigger-response
+- name: CreateUserDefinedFunctionRequest
+  property_count: 3
+  slug: aws-glue-create-user-defined-function-request
+- name: CreateUserDefinedFunctionResponse
+  property_count: 0
+  slug: aws-glue-create-user-defined-function-response
+- name: CreateWorkflowRequest
+  property_count: 5
+  slug: aws-glue-create-workflow-request
+- name: CreateWorkflowResponse
+  property_count: 1
+  slug: aws-glue-create-workflow-response
+- name: DeleteBlueprintRequest
+  property_count: 1
+  slug: aws-glue-delete-blueprint-request
+- name: DeleteBlueprintResponse
+  property_count: 1
+  slug: aws-glue-delete-blueprint-response
+- name: DeleteClassifierRequest
+  property_count: 1
+  slug: aws-glue-delete-classifier-request
+- name: DeleteClassifierResponse
+  property_count: 0
+  slug: aws-glue-delete-classifier-response
+- name: DeleteColumnStatisticsForPartitionRequest
+  property_count: 5
+  slug: aws-glue-delete-column-statistics-for-partition-request
+- name: DeleteColumnStatisticsForPartitionResponse
+  property_count: 0
+  slug: aws-glue-delete-column-statistics-for-partition-response
+- name: DeleteColumnStatisticsForTableRequest
+  property_count: 4
+  slug: aws-glue-delete-column-statistics-for-table-request
+- name: DeleteColumnStatisticsForTableResponse
+  property_count: 0
+  slug: aws-glue-delete-column-statistics-for-table-response
+- name: DeleteConnectionRequest
+  property_count: 2
+  slug: aws-glue-delete-connection-request
+- name: DeleteConnectionResponse
+  property_count: 0
+  slug: aws-glue-delete-connection-response
+- name: DeleteCrawlerRequest
+  property_count: 1
+  slug: aws-glue-delete-crawler-request
+- name: DeleteCrawlerResponse
+  property_count: 0
+  slug: aws-glue-delete-crawler-response
+- name: DeleteCustomEntityTypeRequest
+  property_count: 1
+  slug: aws-glue-delete-custom-entity-type-request
+- name: DeleteCustomEntityTypeResponse
+  property_count: 1
+  slug: aws-glue-delete-custom-entity-type-response
+- name: DeleteDataQualityRulesetRequest
+  property_count: 1
+  slug: aws-glue-delete-data-quality-ruleset-request
+- name: DeleteDataQualityRulesetResponse
+  property_count: 0
+  slug: aws-glue-delete-data-quality-ruleset-response
+- name: DeleteDatabaseRequest
+  property_count: 2
+  slug: aws-glue-delete-database-request
+- name: DeleteDatabaseResponse
+  property_count: 0
+  slug: aws-glue-delete-database-response
+- name: DeleteDevEndpointRequest
+  property_count: 1
+  slug: aws-glue-delete-dev-endpoint-request
+- name: DeleteDevEndpointResponse
+  property_count: 0
+  slug: aws-glue-delete-dev-endpoint-response
+- name: DeleteJobRequest
+  property_count: 1
+  slug: aws-glue-delete-job-request
+- name: DeleteJobResponse
+  property_count: 1
+  slug: aws-glue-delete-job-response
+- name: DeleteMLTransformRequest
+  property_count: 1
+  slug: aws-glue-delete-mltransform-request
+- name: DeleteMLTransformResponse
+  property_count: 1
+  slug: aws-glue-delete-mltransform-response
+- name: DeletePartitionIndexRequest
+  property_count: 4
+  slug: aws-glue-delete-partition-index-request
+- name: DeletePartitionIndexResponse
+  property_count: 0
+  slug: aws-glue-delete-partition-index-response
+- name: DeletePartitionRequest
+  property_count: 4
+  slug: aws-glue-delete-partition-request
+- name: DeletePartitionResponse
+  property_count: 0
+  slug: aws-glue-delete-partition-response
+- name: DeleteRegistryInput
+  property_count: 1
+  slug: aws-glue-delete-registry-input
+- name: DeleteRegistryResponse
+  property_count: 3
+  slug: aws-glue-delete-registry-response
+- name: DeleteResourcePolicyRequest
+  property_count: 2
+  slug: aws-glue-delete-resource-policy-request
+- name: DeleteResourcePolicyResponse
+  property_count: 0
+  slug: aws-glue-delete-resource-policy-response
+- name: DeleteSchemaInput
+  property_count: 1
+  slug: aws-glue-delete-schema-input
+- name: DeleteSchemaResponse
+  property_count: 3
+  slug: aws-glue-delete-schema-response
+- name: DeleteSchemaVersionsInput
+  property_count: 2
+  slug: aws-glue-delete-schema-versions-input
+- name: DeleteSchemaVersionsResponse
+  property_count: 1
+  slug: aws-glue-delete-schema-versions-response
+- name: DeleteSecurityConfigurationRequest
+  property_count: 1
+  slug: aws-glue-delete-security-configuration-request
+- name: DeleteSecurityConfigurationResponse
+  property_count: 0
+  slug: aws-glue-delete-security-configuration-response
+- name: DeleteSessionRequest
+  property_count: 2
+  slug: aws-glue-delete-session-request
+- name: DeleteSessionResponse
+  property_count: 1
+  slug: aws-glue-delete-session-response
+- name: DeleteTableRequest
+  property_count: 4
+  slug: aws-glue-delete-table-request
+- name: DeleteTableResponse
+  property_count: 0
+  slug: aws-glue-delete-table-response
+- name: DeleteTableVersionRequest
+  property_count: 4
+  slug: aws-glue-delete-table-version-request
+- name: DeleteTableVersionResponse
+  property_count: 0
+  slug: aws-glue-delete-table-version-response
+- name: DeleteTriggerRequest
+  property_count: 1
+  slug: aws-glue-delete-trigger-request
+- name: DeleteTriggerResponse
+  property_count: 1
+  slug: aws-glue-delete-trigger-response
+- name: DeleteUserDefinedFunctionRequest
+  property_count: 3
+  slug: aws-glue-delete-user-defined-function-request
+- name: DeleteUserDefinedFunctionResponse
+  property_count: 0
+  slug: aws-glue-delete-user-defined-function-response
+- name: DeleteWorkflowRequest
+  property_count: 1
+  slug: aws-glue-delete-workflow-request
+- name: DeleteWorkflowResponse
+  property_count: 1
+  slug: aws-glue-delete-workflow-response
+- name: GetBlueprintRequest
+  property_count: 3
+  slug: aws-glue-get-blueprint-request
+- name: GetBlueprintResponse
+  property_count: 1
+  slug: aws-glue-get-blueprint-response
+- name: GetBlueprintRunRequest
+  property_count: 2
+  slug: aws-glue-get-blueprint-run-request
+- name: GetBlueprintRunResponse
+  property_count: 1
+  slug: aws-glue-get-blueprint-run-response
+- name: GetBlueprintRunsRequest
+  property_count: 3
+  slug: aws-glue-get-blueprint-runs-request
+- name: GetBlueprintRunsResponse
+  property_count: 2
+  slug: aws-glue-get-blueprint-runs-response
+- name: GetCatalogImportStatusRequest
+  property_count: 1
+  slug: aws-glue-get-catalog-import-status-request
+- name: GetCatalogImportStatusResponse
+  property_count: 1
+  slug: aws-glue-get-catalog-import-status-response
+- name: GetClassifierRequest
+  property_count: 1
+  slug: aws-glue-get-classifier-request
+- name: GetClassifierResponse
+  property_count: 1
+  slug: aws-glue-get-classifier-response
+- name: GetClassifiersRequest
+  property_count: 2
+  slug: aws-glue-get-classifiers-request
+- name: GetClassifiersResponse
+  property_count: 2
+  slug: aws-glue-get-classifiers-response
+- name: GetColumnStatisticsForPartitionRequest
+  property_count: 5
+  slug: aws-glue-get-column-statistics-for-partition-request
+- name: GetColumnStatisticsForPartitionResponse
+  property_count: 2
+  slug: aws-glue-get-column-statistics-for-partition-response
+- name: GetColumnStatisticsForTableRequest
+  property_count: 4
+  slug: aws-glue-get-column-statistics-for-table-request
+- name: GetColumnStatisticsForTableResponse
+  property_count: 2
+  slug: aws-glue-get-column-statistics-for-table-response
+- name: GetConnectionRequest
+  property_count: 4
+  slug: aws-glue-get-connection-request
+- name: GetConnectionResponse
+  property_count: 1
+  slug: aws-glue-get-connection-response
+- name: GetConnectionsRequest
+  property_count: 5
+  slug: aws-glue-get-connections-request
+- name: GetConnectionsResponse
+  property_count: 2
+  slug: aws-glue-get-connections-response
+- name: GetCrawlerMetricsRequest
+  property_count: 3
+  slug: aws-glue-get-crawler-metrics-request
+- name: GetCrawlerMetricsResponse
+  property_count: 2
+  slug: aws-glue-get-crawler-metrics-response
+- name: GetCrawlerRequest
+  property_count: 1
+  slug: aws-glue-get-crawler-request
+- name: GetCrawlerResponse
+  property_count: 1
+  slug: aws-glue-get-crawler-response
+- name: GetCrawlersRequest
+  property_count: 2
+  slug: aws-glue-get-crawlers-request
+- name: GetCrawlersResponse
+  property_count: 2
+  slug: aws-glue-get-crawlers-response
+- name: GetCustomEntityTypeRequest
+  property_count: 1
+  slug: aws-glue-get-custom-entity-type-request
+- name: GetCustomEntityTypeResponse
+  property_count: 3
+  slug: aws-glue-get-custom-entity-type-response
+- name: GetDataCatalogEncryptionSettingsRequest
+  property_count: 1
+  slug: aws-glue-get-data-catalog-encryption-settings-request
+- name: GetDataCatalogEncryptionSettingsResponse
+  property_count: 1
+  slug: aws-glue-get-data-catalog-encryption-settings-response
+- name: GetDataCatalogExportConfigurationOutput
+  property_count: 6
+  slug: aws-glue-get-data-catalog-export-configuration-output
+- name: GetDataQualityResultRequest
+  property_count: 1
+  slug: aws-glue-get-data-quality-result-request
+- name: GetDataQualityResultResponse
+  property_count: 17
+  slug: aws-glue-get-data-quality-result-response
+- name: GetDataQualityResultV2Response
+  property_count: 18
+  slug: aws-glue-get-data-quality-result-v2-response
+- name: GetDataQualityRuleRecommendationRunRequest
+  property_count: 1
+  slug: aws-glue-get-data-quality-rule-recommendation-run-request
+- name: GetDataQualityRuleRecommendationRunResponse
+  property_count: 16
+  slug: aws-glue-get-data-quality-rule-recommendation-run-response
+- name: GetDatabaseRequest
+  property_count: 2
+  slug: aws-glue-get-database-request
+- name: GetDatabaseResponse
+  property_count: 1
+  slug: aws-glue-get-database-response
+- name: GetDatabasesRequest
+  property_count: 5
+  slug: aws-glue-get-databases-request
+- name: GetDatabasesResponse
+  property_count: 2
+  slug: aws-glue-get-databases-response
+- name: GetDataflowGraphRequest
+  property_count: 1
+  slug: aws-glue-get-dataflow-graph-request
+- name: GetDataflowGraphResponse
+  property_count: 2
+  slug: aws-glue-get-dataflow-graph-response
+- name: GetEntityRecordsRequest
+  property_count: 10
+  slug: aws-glue-get-entity-records-request
+- name: ListEntitiesRequest
+  property_count: 5
+  slug: aws-glue-list-entities-request
+- name: PublishDataQualityResultV2Request
+  property_count: 17
+  slug: aws-glue-publish-data-quality-result-v2-request
+- name: PutAttachmentRequest
+  property_count: 7
+  slug: aws-glue-put-attachment-request
 jsonld:
 - class_count: 418
   name: Amazon Glue Context
   property_count: 330
   slug: amazon-glue-context
+- class_count: 120
+  name: Aws Glue Context
+  property_count: 229
+  slug: aws-glue-context
 layout: provider
+mcp_servers:
+- description: MCP server; 19 tools listed.
+  name: AWS Data Processing MCP Server (AWS Glue)
+  slug: aws-data-processing-mcp-server-aws-glue
 modified: '2026-09-16'
 name: AWS Glue
 nav: Providers
 network: true
-overview: 'AWS Glue publishes 219 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS Glue API, AWS Glue #X Amz Target=AWSGlue.BatchCreatePartition API, AWS Glue #X Amz Target=AWSGlue.BatchDeleteConnection API, and 216 more. Tagged areas include Amazon Web Services, Data, Data Catalog, ETL, and Analytics.
+overview: 'AWS Glue is listed with 221 APIs on the [APIs.io](https://apis.io/) network, including AWS Glue API, AWS Glue #X Amz Target=AWSGlue.BatchCreatePartition API, AWS Glue #X Amz Target=AWSGlue.BatchDeleteConnection API, and 218 more. Tagged areas include Amazon Web Services, Data, Data Catalog, ETL, and Analytics.
 
 
-  The AWS Glue catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The AWS Glue catalog on APIs.io includes 2 JSON-LD contexts and 1 Spectral governance ruleset.
 
 
-  AWS Glue''s developer surface includes authentication, documentation, API reference, pricing, CLI, support, engineering blog, and 13 more developer resources.'
+  AWS Glue''s developer surface includes CLI, signup flow, sandbox, getting-started guide, authentication, documentation, API reference, and 40 more developer resources.'
 plans:
-- name: Aws Glue Plans Pricing
+- name: AWS Glue Plans Pricing
   plan_count: 9
   slug: aws-glue-plans-pricing
-random_paper: 13
+random_paper: 25
+rate_limits:
+- limit_count: 7
+  name: AWS Glue Rate Limits
+  slug: aws-glue-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 105
@@ -1286,39 +1980,58 @@ rules:
     warn: 2
   slug: aws-glue-rules
 score:
-  band: strong
-  composite: 54.5
+  band: exemplar
+  composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 71.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.47
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 70.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 44.5
+    artifact_dirs: 36
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.1
+  delta: 0.0
   facets:
-    access_clarity: 57.9
-    contract_governance: 13.6
-    contract_quality: 63.1
-    developer_ergonomics: 61.9
-    discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 54.6
+    access_clarity: 85.1
+    contract_governance: 22.0
+    contract_quality: 77.6
+    developer_ergonomics: 78.6
+    discoverability: 88.3
+    operational_transparency: 57.1
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 7.3
-      total: 219
+      marker_coverage: 52.1
+      total: 424
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1326,19 +2039,19 @@ score:
 screenshot: https://apis.io/screenshots/aws-glue/aws-glue-2026-06-20T172756.png
 security:
 - kind: authentication
-  name: Aws Glue Authentication
+  name: AWS Glue Authentication
   slug: aws-glue-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aws Glue Domain Security
+  name: AWS Glue Domain Security
   slug: aws-glue-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aws Glue Vulnerability Disclosure
+  name: AWS Glue Vulnerability Disclosure
   slug: aws-glue-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aws Glue Trust Center
+  name: AWS Glue Trust Center
   slug: aws-glue-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: aws-glue

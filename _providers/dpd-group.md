@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.5
-  scored_at: '2026-11-06'
+  score: 29.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 13
+- acting_count: 26
   human_in_the_loop: 0
-  name: Dpd Group Agentic Access
-  operation_count: 23
+  name: DPD Group Agentic Access
+  operation_count: 38
   slug: dpd-group-agentic-access
-  summary_line: 23 operations · 13 acting
+  summary_line: 38 operations · 26 acting
 api_count: 4
 apis:
 - baseURL: https://geoapi.dpd.cz/v1
@@ -79,6 +83,7 @@ apis:
   slug: geoapi-shipments
 - baseURL: https://geoapi.dpd.cz/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: Lists DPD CZ shipping services available to the account. Part of DPD Czech Republic GeoAPI (v1).
   name: DPD Geo Shipping Services API
   slug: geoapi-shipping-services
@@ -138,6 +143,11 @@ collections:
   name: META-API Shipment
   slug: open-dpd-group-meta-api-shipping
 common:
+- group: other
+  href: https://artifacts.apis.io/dpd-group/capabilities/dpd-group-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/dpd-group-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/dpd-group/agentic-access/dpd-group-agentic-access.yml
   title: ''
@@ -213,6 +223,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://www.geopost.com/en/legal-and-copyright-notice-disclaimer-dispute-settlement/
+- group: commercial
+  href: https://artifacts.apis.io/dpd-group/terms/dpd-group-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dpd-group-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dpd-group/privacy/dpd-group-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dpd-group-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/dpd-group/data-license/dpd-group-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dpd-group-data-license.yml
 created: '2026-10-13'
 description: DPD Group (part of Geopost) is a European parcel delivery network. Its business units publish shipping APIs including the DPD Group META-API Shipment REST API, the DPD Czech Republic GeoAPI, and SOAP web services from DPD Germany, DPD Belgium/Luxembourg and DPD Poland for shipment creation, labels, tracking, pickups and parcel shop lookup.
 json_schemas:
@@ -295,14 +320,14 @@ modified: '2026-10-13'
 name: DPD Group
 nav: Providers
 network: true
-overview: 'DPD Group publishes 21 API contracts indexed on the [APIs.io](https://apis.io/) network, including DPD Geo Countries API, DPD Geo Customers API, DPD Geo Me API, and 18 more. Tagged areas include Logistics, Parcel, Shipping, Tracking, and Carrier.
+overview: 'DPD Group publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 21 APIs, including DPD Geo Countries API, DPD Geo Customers API, DPD Geo Me API, and 18 more. Tagged areas include Logistics, Parcel, Shipping, Tracking, and Carrier.
 
 
   The DPD Group catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DPD Group''s developer surface includes authentication, developer portal, documentation, and 13 more developer resources.'
-random_paper: 2
+  DPD Group''s developer surface includes authentication, developer portal, documentation, and 17 more developer resources.'
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 58
@@ -318,30 +343,47 @@ rules:
   slug: dpd-group-rules
 score:
   band: thin
-  composite: 33.7
+  composite: 38.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.71
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 63.8
     catalog_earned_first_party: 0.0
     catalog_gap: 51.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 69.0
-    developer_ergonomics: 30.5
+    contract_quality: 72.4
+    developer_ergonomics: 35.2
     discoverability: 67.9
     operational_transparency: 0.0
-  previous_composite: 36.7
+  previous_composite: 38.7
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 42.9
+      marker_coverage: 0.0
       total: 14
     mcp: derived
   regulatory:
@@ -349,9 +391,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 17.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -359,11 +401,11 @@ score:
 screenshot: https://apis.io/screenshots/dpd-group/dpd-group-2026-11-03T131015.png
 security:
 - kind: authentication
-  name: Dpd Group Authentication
+  name: DPD Group Authentication
   slug: dpd-group-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Dpd Group Domain Security
+  name: DPD Group Domain Security
   slug: dpd-group-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: dpd-group

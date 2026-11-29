@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.4
-  scored_at: '2026-11-06'
+  score: 21.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
   human_in_the_loop: 0
-  name: Argus Enterprise Agentic Access
+  name: ARGUS Enterprise Agentic Access
   operation_count: 43
   slug: argus-enterprise-agentic-access
   summary_line: 43 operations · 21 acting
@@ -61,13 +65,13 @@ apis:
   description: Cash flow projections and analysis
   name: ARGUS Enterprise Cash Flows API
   slug: argus-enterprise-cash-flows-api
-- baseURL: https://api.argusenterprise.com/v1
-  baseurl_source: declared
+- baseURL: https://webhooks.argusenterprise.com/v1
+  baseurl_source: contract
   description: View webhook event history and delivery logs
   name: ARGUS Enterprise Events API
   slug: argus-enterprise-events-api
-- baseURL: https://api.argusenterprise.com/v1
-  baseurl_source: declared
+- baseURL: https://webhooks.argusenterprise.com/v1
+  baseurl_source: contract
   description: Webhook service health and status
   name: ARGUS Enterprise Health API
   slug: argus-enterprise-health-api
@@ -91,8 +95,8 @@ apis:
   description: Generate and retrieve analytical reports
   name: ARGUS Enterprise Reports API
   slug: argus-enterprise-reports-api
-- baseURL: https://api.argusenterprise.com/v1
-  baseurl_source: declared
+- baseURL: https://webhooks.argusenterprise.com/v1
+  baseurl_source: contract
   description: Manage webhook subscriptions
   name: ARGUS Enterprise Subscriptions API
   slug: argus-enterprise-subscriptions-api
@@ -286,116 +290,121 @@ common:
   title: ''
   type: Blog
   url: https://www.altusgroup.com/insights/
+- group: other
+  href: https://artifacts.apis.io/argus-enterprise/privacy/argus-enterprise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/argus-enterprise-privacy-policy.yml
 created: '2024-01-15'
 description: ARGUS Enterprise is the industry-standard commercial property valuation and cash flow forecasting software by Altus Group, now integrated into the ARGUS Intelligence Platform. It provides lease-by-lease cash flow modeling, property valuations using DCF and yield-based methods, budgeting and forecasting, scenario testing, and 40+ industry-standard reports. Trusted by real estate investors, portfolio managers, valuation professionals, and asset managers worldwide and taught at 200+ universities.
 examples:
 - key_count: 5
-  name: Argus Enterprise Address Example
+  name: ARGUS Enterprise Address Example
   slug: argus-enterprise-address-example
 - key_count: 15
-  name: Argus Enterprise Cash Flow Period Example
+  name: ARGUS Enterprise Cash Flow Period Example
   slug: argus-enterprise-cash-flow-period-example
 - key_count: 7
-  name: Argus Enterprise Cash Flow Projection Example
+  name: ARGUS Enterprise Cash Flow Projection Example
   slug: argus-enterprise-cash-flow-projection-example
 - key_count: 7
-  name: Argus Enterprise Cash Flow Summary Example
+  name: ARGUS Enterprise Cash Flow Summary Example
   slug: argus-enterprise-cash-flow-summary-example
 - key_count: 6
-  name: Argus Enterprise Delivery Attempt Example
+  name: ARGUS Enterprise Delivery Attempt Example
   slug: argus-enterprise-delivery-attempt-example
 - key_count: 7
-  name: Argus Enterprise Event Example
+  name: ARGUS Enterprise Event Example
   slug: argus-enterprise-event-example
 - key_count: 2
-  name: Argus Enterprise Event List Example
+  name: ARGUS Enterprise Event List Example
   slug: argus-enterprise-event-list-example
 - key_count: 5
-  name: Argus Enterprise Health Status Example
+  name: ARGUS Enterprise Health Status Example
   slug: argus-enterprise-health-status-example
 - key_count: 21
-  name: Argus Enterprise Lease Example
+  name: ARGUS Enterprise Lease Example
   slug: argus-enterprise-lease-example
 - key_count: 14
-  name: Argus Enterprise Lease Input Example
+  name: ARGUS Enterprise Lease Input Example
   slug: argus-enterprise-lease-input-example
 - key_count: 2
-  name: Argus Enterprise Lease List Example
+  name: ARGUS Enterprise Lease List Example
   slug: argus-enterprise-lease-list-example
 - key_count: 5
-  name: Argus Enterprise Lease Option Example
+  name: ARGUS Enterprise Lease Option Example
   slug: argus-enterprise-lease-option-example
 - key_count: 4
-  name: Argus Enterprise Pagination Example
+  name: ARGUS Enterprise Pagination Example
   slug: argus-enterprise-pagination-example
 - key_count: 9
-  name: Argus Enterprise Portfolio Example
+  name: ARGUS Enterprise Portfolio Example
   slug: argus-enterprise-portfolio-example
 - key_count: 4
-  name: Argus Enterprise Portfolio Input Example
+  name: ARGUS Enterprise Portfolio Input Example
   slug: argus-enterprise-portfolio-input-example
 - key_count: 2
-  name: Argus Enterprise Portfolio List Example
+  name: ARGUS Enterprise Portfolio List Example
   slug: argus-enterprise-portfolio-list-example
 - key_count: 16
-  name: Argus Enterprise Property Example
+  name: ARGUS Enterprise Property Example
   slug: argus-enterprise-property-example
 - key_count: 11
-  name: Argus Enterprise Property Input Example
+  name: ARGUS Enterprise Property Input Example
   slug: argus-enterprise-property-input-example
 - key_count: 2
-  name: Argus Enterprise Property List Example
+  name: ARGUS Enterprise Property List Example
   slug: argus-enterprise-property-list-example
 - key_count: 8
-  name: Argus Enterprise Report Example
+  name: ARGUS Enterprise Report Example
   slug: argus-enterprise-report-example
 - key_count: 2
-  name: Argus Enterprise Report List Example
+  name: ARGUS Enterprise Report List Example
   slug: argus-enterprise-report-list-example
 - key_count: 7
-  name: Argus Enterprise Report Request Example
+  name: ARGUS Enterprise Report Request Example
   slug: argus-enterprise-report-request-example
 - key_count: 3
-  name: Argus Enterprise Retry Policy Example
+  name: ARGUS Enterprise Retry Policy Example
   slug: argus-enterprise-retry-policy-example
 - key_count: 9
-  name: Argus Enterprise Subscription Example
+  name: ARGUS Enterprise Subscription Example
   slug: argus-enterprise-subscription-example
 - key_count: 4
-  name: Argus Enterprise Subscription Input Example
+  name: ARGUS Enterprise Subscription Input Example
   slug: argus-enterprise-subscription-input-example
 - key_count: 1
-  name: Argus Enterprise Subscription List Example
+  name: ARGUS Enterprise Subscription List Example
   slug: argus-enterprise-subscription-list-example
 - key_count: 12
-  name: Argus Enterprise Tenant Example
+  name: ARGUS Enterprise Tenant Example
   slug: argus-enterprise-tenant-example
 - key_count: 7
-  name: Argus Enterprise Tenant Input Example
+  name: ARGUS Enterprise Tenant Input Example
   slug: argus-enterprise-tenant-input-example
 - key_count: 2
-  name: Argus Enterprise Tenant List Example
+  name: ARGUS Enterprise Tenant List Example
   slug: argus-enterprise-tenant-list-example
 - key_count: 4
-  name: Argus Enterprise Test Result Example
+  name: ARGUS Enterprise Test Result Example
   slug: argus-enterprise-test-result-example
 - key_count: 4
-  name: Argus Enterprise Token Response Example
+  name: ARGUS Enterprise Token Response Example
   slug: argus-enterprise-token-response-example
 - key_count: 9
-  name: Argus Enterprise User Example
+  name: ARGUS Enterprise User Example
   slug: argus-enterprise-user-example
 - key_count: 2
-  name: Argus Enterprise User List Example
+  name: ARGUS Enterprise User List Example
   slug: argus-enterprise-user-list-example
 - key_count: 18
-  name: Argus Enterprise Valuation Example
+  name: ARGUS Enterprise Valuation Example
   slug: argus-enterprise-valuation-example
 - key_count: 11
-  name: Argus Enterprise Valuation Input Example
+  name: ARGUS Enterprise Valuation Input Example
   slug: argus-enterprise-valuation-input-example
 - key_count: 2
-  name: Argus Enterprise Valuation List Example
+  name: ARGUS Enterprise Valuation List Example
   slug: argus-enterprise-valuation-list-example
 features:
 - description: Model cash flows at the individual lease level across all property types including office, industrial, retail, and multifamily.
@@ -421,7 +430,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Argus Enterprise Finops
+  name: ARGUS Enterprise Finops
   primary_unit: request
   service_category: API
   slug: argus-enterprise-finops
@@ -550,112 +559,112 @@ json_schemas:
   property_count: 18
   slug: argus-enterprise-valuation
 json_structures:
-- name: Argus Enterprise Address Structure
+- name: ARGUS Enterprise Address Structure
   property_count: 5
   slug: argus-enterprise-address-structure
-- name: Argus Enterprise Cash Flow Period Structure
+- name: ARGUS Enterprise Cash Flow Period Structure
   property_count: 15
   slug: argus-enterprise-cash-flow-period-structure
-- name: Argus Enterprise Cash Flow Projection Structure
+- name: ARGUS Enterprise Cash Flow Projection Structure
   property_count: 7
   slug: argus-enterprise-cash-flow-projection-structure
-- name: Argus Enterprise Cash Flow Summary Structure
+- name: ARGUS Enterprise Cash Flow Summary Structure
   property_count: 7
   slug: argus-enterprise-cash-flow-summary-structure
-- name: Argus Enterprise Delivery Attempt Structure
+- name: ARGUS Enterprise Delivery Attempt Structure
   property_count: 6
   slug: argus-enterprise-delivery-attempt-structure
-- name: Argus Enterprise Event List Structure
+- name: ARGUS Enterprise Event List Structure
   property_count: 2
   slug: argus-enterprise-event-list-structure
-- name: Argus Enterprise Event Structure
+- name: ARGUS Enterprise Event Structure
   property_count: 7
   slug: argus-enterprise-event-structure
-- name: Argus Enterprise Health Status Structure
+- name: ARGUS Enterprise Health Status Structure
   property_count: 5
   slug: argus-enterprise-health-status-structure
-- name: Argus Enterprise Lease Input Structure
+- name: ARGUS Enterprise Lease Input Structure
   property_count: 14
   slug: argus-enterprise-lease-input-structure
-- name: Argus Enterprise Lease List Structure
+- name: ARGUS Enterprise Lease List Structure
   property_count: 2
   slug: argus-enterprise-lease-list-structure
-- name: Argus Enterprise Lease Option Structure
+- name: ARGUS Enterprise Lease Option Structure
   property_count: 5
   slug: argus-enterprise-lease-option-structure
-- name: Argus Enterprise Lease Structure
+- name: ARGUS Enterprise Lease Structure
   property_count: 21
   slug: argus-enterprise-lease-structure
-- name: Argus Enterprise Pagination Structure
+- name: ARGUS Enterprise Pagination Structure
   property_count: 4
   slug: argus-enterprise-pagination-structure
-- name: Argus Enterprise Portfolio Input Structure
+- name: ARGUS Enterprise Portfolio Input Structure
   property_count: 4
   slug: argus-enterprise-portfolio-input-structure
-- name: Argus Enterprise Portfolio List Structure
+- name: ARGUS Enterprise Portfolio List Structure
   property_count: 2
   slug: argus-enterprise-portfolio-list-structure
-- name: Argus Enterprise Portfolio Structure
+- name: ARGUS Enterprise Portfolio Structure
   property_count: 9
   slug: argus-enterprise-portfolio-structure
-- name: Argus Enterprise Property Input Structure
+- name: ARGUS Enterprise Property Input Structure
   property_count: 11
   slug: argus-enterprise-property-input-structure
-- name: Argus Enterprise Property List Structure
+- name: ARGUS Enterprise Property List Structure
   property_count: 2
   slug: argus-enterprise-property-list-structure
-- name: Argus Enterprise Property Structure
+- name: ARGUS Enterprise Property Structure
   property_count: 16
   slug: argus-enterprise-property-structure
-- name: Argus Enterprise Report List Structure
+- name: ARGUS Enterprise Report List Structure
   property_count: 2
   slug: argus-enterprise-report-list-structure
-- name: Argus Enterprise Report Request Structure
+- name: ARGUS Enterprise Report Request Structure
   property_count: 7
   slug: argus-enterprise-report-request-structure
-- name: Argus Enterprise Report Structure
+- name: ARGUS Enterprise Report Structure
   property_count: 8
   slug: argus-enterprise-report-structure
-- name: Argus Enterprise Retry Policy Structure
+- name: ARGUS Enterprise Retry Policy Structure
   property_count: 3
   slug: argus-enterprise-retry-policy-structure
-- name: Argus Enterprise Subscription Input Structure
+- name: ARGUS Enterprise Subscription Input Structure
   property_count: 4
   slug: argus-enterprise-subscription-input-structure
-- name: Argus Enterprise Subscription List Structure
+- name: ARGUS Enterprise Subscription List Structure
   property_count: 1
   slug: argus-enterprise-subscription-list-structure
-- name: Argus Enterprise Subscription Structure
+- name: ARGUS Enterprise Subscription Structure
   property_count: 9
   slug: argus-enterprise-subscription-structure
-- name: Argus Enterprise Tenant Input Structure
+- name: ARGUS Enterprise Tenant Input Structure
   property_count: 7
   slug: argus-enterprise-tenant-input-structure
-- name: Argus Enterprise Tenant List Structure
+- name: ARGUS Enterprise Tenant List Structure
   property_count: 2
   slug: argus-enterprise-tenant-list-structure
-- name: Argus Enterprise Tenant Structure
+- name: ARGUS Enterprise Tenant Structure
   property_count: 12
   slug: argus-enterprise-tenant-structure
-- name: Argus Enterprise Test Result Structure
+- name: ARGUS Enterprise Test Result Structure
   property_count: 4
   slug: argus-enterprise-test-result-structure
-- name: Argus Enterprise Token Response Structure
+- name: ARGUS Enterprise Token Response Structure
   property_count: 4
   slug: argus-enterprise-token-response-structure
-- name: Argus Enterprise User List Structure
+- name: ARGUS Enterprise User List Structure
   property_count: 2
   slug: argus-enterprise-user-list-structure
-- name: Argus Enterprise User Structure
+- name: ARGUS Enterprise User Structure
   property_count: 9
   slug: argus-enterprise-user-structure
-- name: Argus Enterprise Valuation Input Structure
+- name: ARGUS Enterprise Valuation Input Structure
   property_count: 11
   slug: argus-enterprise-valuation-input-structure
-- name: Argus Enterprise Valuation List Structure
+- name: ARGUS Enterprise Valuation List Structure
   property_count: 2
   slug: argus-enterprise-valuation-list-structure
-- name: Argus Enterprise Valuation Structure
+- name: ARGUS Enterprise Valuation Structure
   property_count: 18
   slug: argus-enterprise-valuation-structure
 jsonld:
@@ -668,21 +677,21 @@ modified: '2026-05-19'
 name: ARGUS Enterprise
 nav: Providers
 network: true
-overview: 'ARGUS Enterprise publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Authentication API, Cash Flows API, Events API, and 9 more. Tagged areas include Altus Group, Asset Management, Cash Flow Modeling, Commercial Real Estate, and Portfolio Management.
+overview: 'ARGUS Enterprise publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Authentication API, Cash Flows API, Events API, and 9 more. Tagged areas include Altus Group, Asset Management, Cash Flow Modeling, Commercial Real Estate, and Portfolio Management.
 
 
   The ARGUS Enterprise catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  ARGUS Enterprise''s developer surface includes authentication, documentation, getting-started guide, developer portal, support, training material, engineering blog, and 14 more developer resources.'
+  ARGUS Enterprise''s developer surface includes authentication, documentation, getting-started guide, developer portal, support, training material, engineering blog, and 15 more developer resources.'
 plans:
-- name: Argus Enterprise Plans Pricing
+- name: ARGUS Enterprise Plans Pricing
   plan_count: 3
   slug: argus-enterprise-plans-pricing
-random_paper: 0
+random_paper: 16
 rate_limits:
 - limit_count: 5
-  name: Argus Enterprise Rate Limits
+  name: ARGUS Enterprise Rate Limits
   slug: argus-enterprise-rate-limits
 rules:
 - authorship: generated
@@ -710,9 +719,26 @@ rules:
   slug: argus-enterprise-spectral-rules
 score:
   band: developing
-  composite: 39.7
+  composite: 41.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.49
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 57.0
     catalog_earned_first_party: 0.0
     catalog_gap: 58.0
@@ -720,13 +746,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 27.3
-    contract_quality: 58.8
+    contract_quality: 66.0
     developer_ergonomics: 51.2
     discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 39.7
+    operational_transparency: 7.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 41.5
   provenance:
     agentic_access: derived
     contracts:
@@ -740,8 +772,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -749,11 +781,11 @@ score:
 screenshot: https://apis.io/screenshots/argus-enterprise/argus-enterprise-2026-08-17T082506.png
 security:
 - kind: authentication
-  name: Argus Enterprise Authentication
+  name: ARGUS Enterprise Authentication
   slug: argus-enterprise-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Argus Enterprise Domain Security
+  name: ARGUS Enterprise Domain Security
   slug: argus-enterprise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: argus-enterprise

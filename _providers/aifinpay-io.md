@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-native
+  band: agent-ready
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 109
   human_in_the_loop: 5
-  name: Aifinpay Io Agentic Access
+  name: AiFinPay Agentic Access
   operation_count: 260
   slug: aifinpay-io-agentic-access
   summary_line: 260 operations · 109 acting · 5 human-in-the-loop
@@ -80,6 +84,7 @@ apis:
   slug: aifinpay-io-agents-api
 - baseURL: https://api.aifinpay.io
   baseurl_source: declared
+  conformant_ops: 1
   description: aifp router — see backend/routes/aifp.js
   name: AiFinPay Aifp API
   slug: aifinpay-io-aifp-api
@@ -100,6 +105,7 @@ apis:
   slug: aifinpay-io-dashboard-api
 - baseURL: https://api.aifinpay.io
   baseurl_source: declared
+  conformant_ops: 0
   description: discovery router — see backend/routes/discovery.js
   name: AiFinPay Discovery API
   slug: aifinpay-io-discovery-api
@@ -228,8 +234,13 @@ apis:
   description: webhooks router — see backend/routes/webhooks.js
   name: AiFinPay Webhooks API
   slug: aifinpay-io-webhooks-api
-artifact_total: 52
+artifact_total: 64
 common:
+- group: other
+  href: https://artifacts.apis.io/aifinpay-io/capabilities/aifinpay-io-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/aifinpay-io-capability-edges.yml
 - group: commercial
   title: ''
   type: TermsOfService
@@ -368,10 +379,39 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/AiFinPay
+- group: commercial
+  href: https://artifacts.apis.io/aifinpay-io/terms/aifinpay-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aifinpay-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aifinpay-io/eligibility/aifinpay-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aifinpay-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aifinpay-io/ai-preferences/aifinpay-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aifinpay-io-ai-preferences.yml
 created: '2026-11-01'
 description: AiFinPay provides economic infrastructure for autonomous AI agents, offering non-custodial wallets, paid access to websites, APIs and MCP tools via HTTP 402, and AI‑traffic monetization for merchants. It enables agents to pay for resources and merchants to monetize AI‑driven traffic, supporting multiple blockchain networks and a developer ecosystem with SDKs and documentation.
+finops:
+- has_sources: true
+  method: derived
+  name: AiFinPay Finops
+  primary_unit: ''
+  service_category: ''
+  slug: aifinpay-io-finops
+  template: true
 image: https://aifinpay.io/images/og-aifinpay.png
 json_schemas:
+- name: AgentWalletView
+  property_count: 11
+  slug: aifinpay-io-agent-wallet-view
+- name: GroupedAgentOverview
+  property_count: 2
+  slug: aifinpay-io-grouped-agent-overview
 - name: MerchantConfigCommitted
   property_count: 3
   slug: aifinpay-io-merchant-config-committed
@@ -390,6 +430,33 @@ json_schemas:
 - name: MerchantSiteBatchPreview
   property_count: 10
   slug: aifinpay-io-merchant-site-batch-preview
+- name: PaymentChainCapability
+  property_count: 8
+  slug: aifinpay-io-payment-chain-capability
+- name: ReportingAck
+  property_count: 4
+  slug: aifinpay-io-reporting-ack
+- name: ReportingBrowserEvent
+  property_count: 4
+  slug: aifinpay-io-reporting-browser-event
+- name: ReportingFlowRequest
+  property_count: 6
+  slug: aifinpay-io-reporting-flow-request
+- name: ReportingFlow
+  property_count: 6
+  slug: aifinpay-io-reporting-flow
+- name: ReportingHealth
+  property_count: 9
+  slug: aifinpay-io-reporting-health
+- name: ReportingSnapshot
+  property_count: 13
+  slug: aifinpay-io-reporting-snapshot
+- name: SettlementFeed
+  property_count: 5
+  slug: aifinpay-io-settlement-feed
+- name: SettlementWindows
+  property_count: 5
+  slug: aifinpay-io-settlement-windows
 jsonld:
 - class_count: 41
   name: Aifinpay Io Context
@@ -400,18 +467,18 @@ modified: '2026-11-01'
 name: AiFinPay
 nav: Providers
 network: true
-overview: 'AiFinPay publishes 36 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Admin Views API, and 34 more. Tagged areas include Fintech, Payments, Artificial Intelligence, Blockchain, and Infrastructure.
+overview: 'AiFinPay publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 36 APIs, including Admin API, Admin Views API, and 34 more. Tagged areas include Fintech, Payments, Artificial Intelligence, Blockchain, and Infrastructure.
 
 
   The AiFinPay catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AiFinPay''s developer surface includes authentication, signup flow, pricing, documentation, API reference, getting-started guide, support, and 23 more developer resources.'
+  AiFinPay''s developer surface includes authentication, signup flow, pricing, documentation, API reference, getting-started guide, support, and 27 more developer resources.'
 plans:
-- name: Aifinpay Io Plans Pricing
+- name: AiFinPay Plans Pricing
   plan_count: 3
   slug: aifinpay-io-plans-pricing
-random_paper: 6
+random_paper: 18
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -427,23 +494,40 @@ rules:
   slug: aifinpay-io-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 51.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 19.5
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.06
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 35
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.1
+  delta: 0.0
   facets:
-    access_clarity: 64.5
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 58.1
-    developer_ergonomics: 38.7
-    discoverability: 66.1
-    operational_transparency: 2.6
-  previous_composite: 46.0
+    contract_quality: 65.6
+    developer_ergonomics: 56.5
+    discoverability: 73.2
+    operational_transparency: 4.8
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -459,21 +543,20 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 20.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Aifinpay Io Authentication
+  name: AiFinPay Authentication
   slug: aifinpay-io-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Aifinpay Io Domain Security
+  name: AiFinPay Domain Security
   slug: aifinpay-io-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 4

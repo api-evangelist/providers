@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 4
 common:
@@ -102,6 +106,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/behavox-llms.txt
+- group: other
+  href: https://artifacts.apis.io/behavox/privacy/behavox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/behavox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/behavox/compliance/behavox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/behavox-compliance.yml
 created: '2026-07-17'
 description: Behavox is an AI-native compliance and conduct-surveillance software company serving the world's leading financial institutions and regulated enterprises. Its Unified AI Controls Platform spans directive, preventive, detective, and corrective controls — including Quantum (voice and text communication surveillance across 50+ languages and 150+ channels), Polaris (trade surveillance), Falcon (insider-threat and human-risk detection), Compass (conflicts of interest and personal account dealing), Atlas (control-room enforcement), Pathfinder (regulatory-change-to-policy), Intelligent Archive, Digital Employees, and Mosaic front-office revenue intelligence. Behavox is backed by Index Ventures and the SoftBank Vision Fund. The company sells directly to enterprise financial-services customers and does not publish a public developer portal, API documentation, or SDKs.
 image: https://www.behavox.com/icon.png
@@ -113,31 +127,42 @@ network: true
 overview: 'Behavox is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, Compliance, RegTech, and Artificial Intelligence.
 
 
-  Behavox''s developer surface includes pricing, engineering blog, support, and 11 more developer resources.'
+  Behavox''s developer surface includes pricing, engineering blog, support, and 13 more developer resources.'
 plans:
 - name: Behavox Plans Pricing
   plan_count: 0
   slug: behavox-plans-pricing
-random_paper: 5
+random_paper: 21
 score:
   band: emerging
-  composite: 20.8
+  composite: 21.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.83
+      facet: regulatory
+      mean: 15.1
+      score: 27.3
+      weight: 0.15
+    base: 19.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.57
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 11
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 10.5
-  previous_composite: 21.8
+    operational_transparency: 9.5
+  previous_composite: 21.6
   provenance:
     conformance: first-party
   regulatory:
@@ -156,8 +181,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

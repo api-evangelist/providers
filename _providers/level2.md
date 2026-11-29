@@ -26,24 +26,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.7
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 116
   human_in_the_loop: 6
@@ -1620,6 +1624,16 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@trylevel2
+- group: commercial
+  href: https://artifacts.apis.io/level2/terms/level2-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/level2-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/level2/privacy/level2-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/level2-privacy-policy.yml
 created: '2026-05-04'
 description: 'Level2 is a no-code systematic-trading platform from Bytemine Technologies Ltd that lets active retail traders build, backtest and deploy fully automated strategies from a visual drag-and-drop canvas, with no code and no proprietary scripting language. Strategies can be rehearsed against historical data or paper-traded with virtual funds before being deployed live through a connected brokerage account. Level2 also sells the platform to brokers and prop firms as an embeddable surface: a customised iframe of the strategy builder, four standalone market widgets, and the Level2 Hub Broker API, which lets a broker register and manage its own customers'' Level2 accounts, read their strategies, deployments, trades and backtests, and measure their execution latency and slippage.'
 finops:
@@ -1645,13 +1659,13 @@ modified: '2026-09-17'
 name: Level2
 nav: Providers
 network: true
-overview: 'Level2 publishes 271 API contracts indexed on the [APIs.io](https://apis.io/) network, including Backtesting API, Discovery API, Market Data API, and 268 more. Tagged areas include Trading, Fintech, Financial Services, Automation, and No-Code.
+overview: 'Level2 publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 271 APIs, including Backtesting API, Discovery API, Market Data API, and 268 more. Tagged areas include Trading, Fintech, Financial Services, Automation, and No-Code.
 
 
   The Level2 catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Level2''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, pricing, and 33 more developer resources.'
+  Level2''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, support, pricing, and 35 more developer resources.'
 plans:
 - name: Level2 Plans Pricing
   plan_count: 3
@@ -1659,7 +1673,7 @@ plans:
 - name: Level2 Price Estimates
   plan_count: 0
   slug: level2-price-estimates
-random_paper: 10
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Level2 Rate Limits
@@ -1678,23 +1692,40 @@ rules:
   slug: level2-jsonschema-spectral-rules
 score:
   band: strong
-  composite: 57.6
+  composite: 57.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.05
+      facet: regulatory
+      mean: 20.6
+      score: 34.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.29
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 63.3
     catalog_earned_first_party: 12.0
     catalog_gap: 51.8
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 14.4
     contract_quality: 46.5
     developer_ergonomics: 68.5
-    discoverability: 78.6
-    operational_transparency: 13.2
-  previous_composite: 56.5
+    discoverability: 89.3
+    operational_transparency: 14.3
+  previous_composite: 57.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1711,8 +1742,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

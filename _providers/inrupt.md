@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: templated
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.6
-  scored_at: '2026-11-06'
+  score: 51.0
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The ESS Pod Storage Service implements the Solid Protocol over HTTP — LDP-style container and resource CRUD in RDF (Turtle, JSON-LD) and binary form, with Access Control Policy (ACP) resources, canoni
@@ -66,6 +70,7 @@ apis:
   slug: inrupt-discovery-api
 - baseURL: https://notification.inrupt.com
   baseurl_source: declared
+  conformant_ops: 1
   description: Public JSON Web Keys
   name: Inrupt Jsonkeys API
   slug: inrupt-jsonkeys-api
@@ -259,6 +264,31 @@ common:
   title: ''
   type: Overlay
   url: overlays/inrupt-notification-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/inrupt/terms/inrupt-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/inrupt-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/inrupt/privacy/inrupt-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/inrupt-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/inrupt/deprecation/inrupt-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/inrupt-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/inrupt/eligibility/inrupt-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/inrupt-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/inrupt/data-license/inrupt-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/inrupt-data-license.yml
 created: '2026-08-23'
 description: Inrupt is the enterprise company founded by Sir Tim Berners-Lee and John Bruce to commercialize Solid, the open decentralized-data specification he created at MIT. Its flagship product is the Enterprise Solid Server (ESS), a Kubernetes-deployed platform of cooperating services that gives each person or organization a Pod — a personal data store with fine-grained access control, auditing, and W3C Verifiable-Credential-based Access Requests and Grants. ESS ships an Access Grant service, an Authorization service using Access Control Policies (ACP), a Pod Storage service implementing the Solid Protocol, a Notification Delivery service that pushes signed webhooks to remote HTTPS endpoints, a Platform Management service with a token-exchange and admin provisioning API, an optional hybrid keyword-plus-semantic Search service, and — since ESS 3.0 — an MCP Resource Service exposing consent-mediated tools to AI agents. Inrupt also runs PodSpaces, a hosted developer-preview deployment
   of ESS, and publishes first-party JavaScript and Java client SDKs.
@@ -280,18 +310,18 @@ modified: '2026-10-06'
 name: Inrupt
 nav: Providers
 network: true
-overview: 'Inrupt publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Discovery API, Jsonkeys API, Subscription API, and 5 more. Tagged areas include Company, Solid, Personal Data Stores, Decentralized Identity, and Privacy.
+overview: 'Inrupt publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Discovery API, Jsonkeys API, Subscription API, and 5 more. Tagged areas include Company, Solid, Personal Data Stores, Decentralized Identity, and Privacy.
 
 
   The Inrupt catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Inrupt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 32 more developer resources.'
+  Inrupt''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 37 more developer resources.'
 plans:
 - name: Inrupt Plans Pricing
   plan_count: 0
   slug: inrupt-plans-pricing
-random_paper: 2
+random_paper: 24
 rate_limits:
 - limit_count: 5
   name: Inrupt Rate Limits
@@ -316,23 +346,40 @@ scopes:
   summary_line: 3 scopes
 score:
   band: strong
-  composite: 63.8
+  composite: 65.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.24
+      facet: regulatory
+      mean: 19.5
+      score: 41.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.0
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 53.2
     contract_governance: 31.8
-    contract_quality: 56.2
+    contract_quality: 59.1
     developer_ergonomics: 73.2
     discoverability: 68.3
-    operational_transparency: 92.1
-  previous_composite: 62.6
+    operational_transparency: 90.5
+  previous_composite: 65.0
   provenance:
     conformance: first-party
     contracts:
@@ -348,8 +395,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 41.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

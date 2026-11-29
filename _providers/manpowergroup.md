@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -85,10 +89,21 @@ press:
 - date: ''
   title: ManpowerGroup Talent Solutions Partners with Carv as ...
   url: https://www.prnewswire.com/news-releases/manpowergroup-talent-solutions-partners-with-carv-as-part-of-its-strategy-to-embed-gen-ai-within-recruitment-302510536.html
-random_paper: 14
+random_paper: 0
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.82
+      facet: regulatory
+      mean: 18.8
+      score: 0.0
+      weight: 0.15
+    base: 5.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.48
   coverage:
     artifact_dirs: 7
     catalog_earned: 27.0
@@ -104,15 +119,16 @@ score:
     developer_ergonomics: 2.4
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 2.5
+  provenance: null
   regulatory:
     applies: true
     matched_via: weak_tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -121,7 +137,7 @@ score:
 screenshot: https://apis.io/screenshots/manpowergroup/manpowergroup-2026-06-20T184925.png
 security:
 - kind: domain-security
-  name: Manpowergroup Domain Security
+  name: ManpowerGroup Domain Security
   slug: manpowergroup-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: manpowergroup

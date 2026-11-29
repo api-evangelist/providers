@@ -24,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 54.4
-  scored_at: '2026-11-06'
+  score: 55.6
+  scored_at: '2026-11-28'
 api_count: 69
 apis:
 - description: Remote Model Context Protocol server for impact.com. Fifteen documented tools give an AI assistant account-scoped access to performance analytics, invoices, partner and program discovery, promo codes,
@@ -1424,6 +1428,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/saasquatch
+- group: commercial
+  href: https://artifacts.apis.io/impact/terms/impact-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/impact-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/impact/privacy/impact-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/impact-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/impact/eligibility/impact-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/impact-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/impact/ai-preferences/impact-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/impact-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/impact/data-license/impact-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/impact-data-license.yml
 created: '2026-06-13'
 description: impact.com is a partnership management platform for affiliate, creator, influencer and customer-referral programs. It publishes four REST API personas - Brand v14, Partner v16, Agency v3 and Advocate v13 - across 69 OpenAPI 3.1 documents and 245 operations, a remote OAuth 2.1 MCP server at mcp.impact.com, first-party agent skills, an Advocate GraphQL endpoint, webhook and postback event delivery, and an agent-readable developer portal that serves llms.txt, per-page markdown and a live documentation question interface.
 finops:
@@ -1449,13 +1478,13 @@ modified: '2026-08-13'
 name: Impact
 nav: Providers
 network: true
-overview: 'Impact publishes 61 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Accounts API, Action Inquiries API, and 58 more. Tagged areas include Affiliates, Partnerships, Performance Marketing, Commissions, and Tracking.
+overview: 'Impact publishes 69 API contracts, indexed on the [APIs.io](https://apis.io/) network as 61 APIs, including Account API, Accounts API, Action Inquiries API, and 58 more. Tagged areas include Affiliates, Partnerships, Performance Marketing, Commissions, and Tracking.
 
 
   The Impact catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Impact''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 45 more developer resources.'
+  Impact''s developer surface includes documentation, engineering blog, pricing, API reference, getting-started guide, support, signup flow, and 50 more developer resources.'
 plans:
 - name: Impact Plans Pricing
   plan_count: 0
@@ -1485,23 +1514,40 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: exemplar
-  composite: 71.7
+  composite: 72.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 65.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.28
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 42
     catalog_earned: 61.5
     catalog_earned_first_party: 12.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.3
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 58.4
+    contract_quality: 61.4
     developer_ergonomics: 78.6
     discoverability: 80.0
-    operational_transparency: 92.1
-  previous_composite: 72.0
+    operational_transparency: 85.7
+  previous_composite: 72.3
   provenance:
     conformance: derived
     contracts:
@@ -1517,8 +1563,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

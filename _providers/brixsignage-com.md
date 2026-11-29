@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 53.2
-  scored_at: '2026-11-06'
+  score: 53.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 300
+- acting_count: 297
   human_in_the_loop: 20
-  name: Brixsignage Com Agentic Access
+  name: Brix Agentic Access
   operation_count: 499
   slug: brixsignage-com-agentic-access
-  summary_line: 499 operations · 300 acting · 20 human-in-the-loop
+  summary_line: 499 operations · 297 acting · 20 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://api.brixsignage.com
@@ -398,7 +402,7 @@ apis:
   description: The workspace API from Brix — 1 operation(s) for workspace.
   name: Brix Workspace API
   slug: brixsignage-com-workspace-api
-artifact_total: 88
+artifact_total: 138
 asyncapis:
 - description: ''
   name: Brixsignage Com Webhooks
@@ -568,10 +572,99 @@ common:
   title: ''
   type: Website
   url: https://brixsignage.com/
+- group: commercial
+  href: https://artifacts.apis.io/brixsignage-com/terms/brixsignage-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/brixsignage-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/brixsignage-com/privacy/brixsignage-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/brixsignage-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/brixsignage-com/eligibility/brixsignage-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/brixsignage-com-eligibility.yml
 created: '2026-11-03'
 description: Brix provides digital signage software that lets businesses display content on existing TVs and signage hardware. Priced at $6 per screen per month billed yearly or $8 month‑to‑month, it offers a 7‑day free trial, US‑based support, and integrations with services like Google Sheets, Toast, Square, and Clover. The platform includes a REST API and AI‑assisted content generation via Claude or ChatGPT.
+finops:
+- has_sources: true
+  method: derived
+  name: Brix Finops
+  primary_unit: seat
+  service_category: ''
+  slug: brixsignage-com-finops
+  template: false
 image: https://brixsignage.com/assets/og-card.png
 json_schemas:
+- name: Actor
+  property_count: 0
+  slug: brixsignage-com-actor
+- name: AdSlot
+  property_count: 9
+  slug: brixsignage-com-ad-slot
+- name: AiEvent
+  property_count: 15
+  slug: brixsignage-com-ai-event
+- name: AlertEvent
+  property_count: 10
+  slug: brixsignage-com-alert-event
+- name: AlertRuleConfig
+  property_count: 8
+  slug: brixsignage-com-alert-rule-config
+- name: AlertRule
+  property_count: 10
+  slug: brixsignage-com-alert-rule
+- name: ApiKey
+  property_count: 10
+  slug: brixsignage-com-api-key
+- name: AppInstance
+  property_count: 12
+  slug: brixsignage-com-app-instance
+- name: ApprovalPolicy
+  property_count: 5
+  slug: brixsignage-com-approval-policy
+- name: ApprovalRequest
+  property_count: 20
+  slug: brixsignage-com-approval-request
+- name: AuditEvent
+  property_count: 16
+  slug: brixsignage-com-audit-event
+- name: Banner
+  property_count: 10
+  slug: brixsignage-com-banner
+- name: BillingGroup
+  property_count: 11
+  slug: brixsignage-com-billing-group
+- name: CelebrationEntry
+  property_count: 18
+  slug: brixsignage-com-celebration-entry
+- name: Connector
+  property_count: 4
+  slug: brixsignage-com-connector
+- name: Creative
+  property_count: 26
+  slug: brixsignage-com-creative
+- name: CrossSpaceShare
+  property_count: 13
+  slug: brixsignage-com-cross-space-share
+- name: DataSource
+  property_count: 12
+  slug: brixsignage-com-data-source
+- name: EmergencyTemplate
+  property_count: 15
+  slug: brixsignage-com-emergency-template
+- name: Layout
+  property_count: 15
+  slug: brixsignage-com-layout
+- name: LayoutZone
+  property_count: 15
+  slug: brixsignage-com-layout-zone
+- name: Location
+  property_count: 15
+  slug: brixsignage-com-location
 - name: ManifestPreview
   property_count: 33
   slug: brixsignage-com-manifest-preview
@@ -584,12 +677,93 @@ json_schemas:
 - name: MediaAssetUpdated
   property_count: 74
   slug: brixsignage-com-media-asset-updated
+- name: MediaFolder
+  property_count: 8
+  slug: brixsignage-com-media-folder
+- name: OpenWindow
+  property_count: 5
+  slug: brixsignage-com-open-window
+- name: OutageSummary
+  property_count: 12
+  slug: brixsignage-com-outage-summary
+- name: OverrideCreative
+  property_count: 15
+  slug: brixsignage-com-override-creative
+- name: Override
+  property_count: 23
+  slug: brixsignage-com-override
+- name: ParsedFeed
+  property_count: 2
+  slug: brixsignage-com-parsed-feed
+- name: PlaylistCreated
+  property_count: 15
+  slug: brixsignage-com-playlist-created
+- name: PlaylistDetail
+  property_count: 28
+  slug: brixsignage-com-playlist-detail
+- name: Playlist
+  property_count: 23
+  slug: brixsignage-com-playlist
+- name: PowerPolicy
+  property_count: 11
+  slug: brixsignage-com-power-policy
+- name: ProofOfPlayReport
+  property_count: 8
+  slug: brixsignage-com-proof-of-play-report
+- name: RecordedStep
+  property_count: 8
+  slug: brixsignage-com-recorded-step
+- name: Role
+  property_count: 14
+  slug: brixsignage-com-role
+- name: ScheduleBlock
+  property_count: 15
+  slug: brixsignage-com-schedule-block
+- name: Schedule
+  property_count: 24
+  slug: brixsignage-com-schedule
+- name: ScreenGroup
+  property_count: 7
+  slug: brixsignage-com-screen-group
 - name: Screen
   property_count: 81
   slug: brixsignage-com-screen
+- name: SerialTemplate
+  property_count: 8
+  slug: brixsignage-com-serial-template
+- name: SignageMasterTemplate
+  property_count: 10
+  slug: brixsignage-com-signage-master-template
+- name: SignageTemplate
+  property_count: 9
+  slug: brixsignage-com-signage-template
+- name: SsoClaimMapping
+  property_count: 3
+  slug: brixsignage-com-sso-claim-mapping
+- name: SsoConnection
+  property_count: 20
+  slug: brixsignage-com-sso-connection
+- name: StatusIncident
+  property_count: 8
+  slug: brixsignage-com-status-incident
+- name: User
+  property_count: 14
+  slug: brixsignage-com-user
+- name: UserSession
+  property_count: 7
+  slug: brixsignage-com-user-session
+- name: WebhookDelivery
+  property_count: 13
+  slug: brixsignage-com-webhook-delivery
+- name: WebhookEndpoint
+  property_count: 13
+  slug: brixsignage-com-webhook-endpoint
 - name: WorkspacePrefs
   property_count: 37
   slug: brixsignage-com-workspace-prefs
+- name: WorkspaceRef
+  property_count: 2
+  slug: brixsignage-com-workspace-ref
 jsonld:
 - class_count: 73
   name: Brixsignage Com Context
@@ -600,21 +774,21 @@ modified: '2026-11-03'
 name: Brix
 nav: Providers
 network: true
-overview: 'Brix publishes 69 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Ad Slots API, AI API, and 66 more. Tagged areas include Digital Signage, Software-as-a-Service, Restaurant, Education, and Corporate.
+overview: 'Brix publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 69 APIs, including Account API, Ad Slots API, AI API, and 66 more. Tagged areas include Digital Signage, Software-as-a-Service, Restaurant, Education, and Corporate.
 
 
   The Brix catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Brix''s developer surface includes CLI, changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 28 more developer resources.'
+  Brix''s developer surface includes CLI, changelog, authentication, pricing, documentation, engineering blog, getting-started guide, and 31 more developer resources.'
 plans:
-- name: Brixsignage Com Plans Pricing
+- name: Brix Plans Pricing
   plan_count: 1
   slug: brixsignage-com-plans-pricing
-random_paper: 23
+random_paper: 1
 rate_limits:
 - limit_count: 4
-  name: Brixsignage Com Rate Limits
+  name: Brix Rate Limits
   slug: brixsignage-com-rate-limits
 rules:
 - authorship: generated
@@ -630,22 +804,47 @@ rules:
     warn: 11
   slug: brixsignage-com-rules
 score:
-  band: developing
-  composite: 52.1
+  band: exemplar
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.8
+      facet: regulatory
+      mean: 18.4
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.96
+      facet: upsert
+      mean: 7.06
+      score: 66.7
+      weight: 0.1
+    base: 63.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.9
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 82.8
+    artifact_dirs: 38
+    catalog_earned: 85.8
     catalog_earned_first_party: 20.0
-    catalog_gap: 32.3
+    catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 36.8
+    access_clarity: 59.6
     contract_governance: 22.0
-    contract_quality: 71.0
-    developer_ergonomics: 48.2
-    discoverability: 66.1
-    operational_transparency: 52.6
+    contract_quality: 75.0
+    developer_ergonomics: 68.5
+    discoverability: 83.9
+    operational_transparency: 59.5
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 69.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -661,24 +860,24 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 66.7
 security:
 - kind: authentication
-  name: Brixsignage Com Authentication
+  name: Brix Authentication
   slug: brixsignage-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Brixsignage Com Domain Security
+  name: Brix Domain Security
   slug: brixsignage-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Brixsignage Com Vulnerability Disclosure
+  name: Brix Vulnerability Disclosure
   slug: brixsignage-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 4

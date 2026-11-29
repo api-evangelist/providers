@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: REST API for the AMD Pensando Policy and Services Manager control plane — manage clusters, networks, security policy, and services on Pensando DPUs. The API is served per-appliance; live interactive d
@@ -122,10 +126,21 @@ overview: 'Pensando * is listed with 1 API on the [APIs.io](https://apis.io/) ne
 
 
   Pensando *''s developer surface includes authentication and 13 more developer resources.'
-random_paper: 16
+random_paper: 24
 score:
   band: emerging
-  composite: 14.0
+  composite: 13.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    base: 14.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 13.24
   coverage:
     artifact_dirs: 11
     catalog_earned: 32.0
@@ -140,16 +155,17 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 14.0
+    operational_transparency: 19.0
+  previous_composite: 13.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -158,11 +174,11 @@ score:
 screenshot: https://apis.io/screenshots/pensando/pensando-2026-09-02T151004.png
 security:
 - kind: authentication
-  name: Pensando Authentication
+  name: Pensando * Authentication
   slug: pensando-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Pensando Domain Security
+  name: Pensando * Domain Security
   slug: pensando-domain-security
   summary_line: DMARC
 slug: pensando

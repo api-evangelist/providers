@@ -20,31 +20,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 22.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 18
-  human_in_the_loop: 18
-  name: Steute Technologies Gmbh And Co Kg Agentic Access
+  human_in_the_loop: 0
+  name: steute Technologies Agentic Access
   operation_count: 27
   slug: steute-technologies-gmbh-and-co-kg-agentic-access
-  summary_line: 27 operations · 18 acting · 18 human-in-the-loop
+  summary_line: 27 operations · 18 acting
 api_count: 1
 apis:
 - baseURL: http://192.168.3.32/api/v2
@@ -216,6 +220,16 @@ common:
   title: ''
   type: Imprint
   url: https://www.steute.com/en/imprint
+- group: other
+  href: https://artifacts.apis.io/steute-technologies-gmbh-and-co-kg/privacy/steute-technologies-gmbh-and-co-kg-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/steute-technologies-gmbh-and-co-kg-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/steute-technologies-gmbh-and-co-kg/deprecation/steute-technologies-gmbh-and-co-kg-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/steute-technologies-gmbh-and-co-kg-deprecation-policy.yml
 created: '2026-07-17'
 description: 'steute Technologies GmbH & Co. KG is a German industrial technology company headquartered in Löhne that develops switchgear, sensors and controls under the tagline "Applied Intelligence", organized into three divisions: Meditec (certified user interfaces such as foot and hand controls for medical devices), Controltec (safe industrial automation with switches, sensors and wireless solutions) and Leantec (digital shop floor solutions). Its Leantec "nexy" IIoT wireless network, built on the sWave.NET radio protocol, connects hundreds of wireless switches and sensors to shop-floor IT through a Sensor Bridge gateway that exposes a JWT-secured REST API (OpenAPI 3.0), HTTP(S) push notifications, Modbus TCP and optional OPC UA and SAP modules for eKanban, AGV, Andon and material-flow integration. steute was surfaced as a portfolio company of Battery Ventures.'
 image: https://www.steute.com/_assets/0fec2969a2bae73d42576ee80ea2af42/Icons/icon.png
@@ -224,14 +238,14 @@ modified: '2026-07-21'
 name: steute Technologies
 nav: Providers
 network: true
-overview: 'steute Technologies publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including GmbH & Co. KG Access Point API, GmbH & Co. KG Auth API, GmbH & Co. KG History API, and 4 more. Tagged areas include Company, Industrial, Manufacturing, Industrial IoT, and Wireless.
+overview: 'steute Technologies publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including GmbH & Co. KG Access Point API, GmbH & Co. KG Auth API, GmbH & Co. KG History API, and 4 more. Tagged areas include Company, Industrial, Manufacturing, Industrial IoT, and Wireless.
 
 
   The steute Technologies catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  steute Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 16 more developer resources.'
-random_paper: 4
+  steute Technologies'' developer surface includes documentation, API reference, getting-started guide, authentication, changelog, support, engineering blog, and 18 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 95
@@ -247,23 +261,40 @@ rules:
   slug: steute-technologies-gmbh-and-co-kg-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 39.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 40.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.65
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 31
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 18.2
-    contract_quality: 58.3
+    contract_quality: 59.4
     developer_ergonomics: 49.4
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 38.2
+    operational_transparency: 33.3
+  previous_composite: 39.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -279,9 +310,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -289,11 +320,11 @@ score:
 screenshot: https://apis.io/screenshots/steute-technologies-gmbh-and-co-kg/steute-technologies-gmbh-and-co-kg-2026-09-02T160854.png
 security:
 - kind: authentication
-  name: Steute Technologies Gmbh And Co Kg Authentication
+  name: steute Technologies Authentication
   slug: steute-technologies-gmbh-and-co-kg-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Steute Technologies Gmbh And Co Kg Domain Security
+  name: steute Technologies Domain Security
   slug: steute-technologies-gmbh-and-co-kg-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

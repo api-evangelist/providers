@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 35.9
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 20
   human_in_the_loop: 0
   name: Augment Agentic Access
-  operation_count: 23
+  operation_count: 29
   slug: augment-agentic-access
-  summary_line: 23 operations · 15 acting
+  summary_line: 29 operations · 20 acting
 api_count: 1
 apis:
 - baseURL: https://api.prod.goaugment.com
@@ -186,11 +190,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/augment-authentication.yml
-- group: docs
-  href: https://artifacts.apis.io/augment/openapi/_original/augment-openapi-original.json
-  title: ''
-  type: OpenAPI
-  url: openapi/_original/augment-openapi-original.json
 - group: other
   href: https://artifacts.apis.io/augment/overlays/augment-openapi-overlay.yaml
   title: ''
@@ -269,6 +268,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/augment-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/augment/terms/augment-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/augment-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/augment/privacy/augment-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/augment-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/augment/eligibility/augment-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/augment-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/augment/data-license/augment-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/augment-data-license.yml
 created: '2026-07-17'
 description: Augment (Augie) is an AI productivity platform for the freight and logistics industry, automating complex supply-chain workflows for brokerages, carriers, and distributors — quoting, booking, load building, capacity sourcing, track & trace, carrier support, and order-to-cash — while integrating with existing TMS, ERP, email, and messaging systems. Its public REST API (api.prod.goaugment.com) lets partner systems manage loads and route stops, upsert and archive carriers, post tracking events, report carrier issues, and configure webhook endpoints and event subscriptions across nine event types. Authentication is HTTP Basic with an API key; the company is SOC 2 Type II certified. Augment is backed by 8VC, Lightspeed Venture Partners, and Redpoint Ventures.
 finops:
@@ -285,18 +304,18 @@ modified: '2026-07-18'
 name: Augment
 nav: Providers
 network: true
-overview: 'Augment publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Key API, Carrier Management API, Carrier Support API, and 7 more. Tagged areas include Company, Logistics, Freight, Supply Chain, and Transportation.
+overview: 'Augment publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including API Key API, Carrier Management API, Carrier Support API, and 7 more. Tagged areas include Company, Logistics, Freight, Supply Chain, and Transportation.
 
 
   The Augment catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Augment''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 25 more developer resources.'
+  Augment''s developer surface includes pricing, documentation, API reference, getting-started guide, engineering blog, signup flow, authentication, and 28 more developer resources.'
 plans:
 - name: Augment Plans Pricing
   plan_count: 0
   slug: augment-plans-pricing
-random_paper: 9
+random_paper: 25
 rate_limits:
 - limit_count: 2
   name: Augment Rate Limits
@@ -316,23 +335,40 @@ rules:
   slug: augment-rules
 score:
   band: strong
-  composite: 60.3
+  composite: 61.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 54.9
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.31
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.2
+  delta: 0.0
   facets:
-    access_clarity: 55.3
+    access_clarity: 61.7
     contract_governance: 31.8
-    contract_quality: 63.7
+    contract_quality: 66.2
     developer_ergonomics: 54.2
     discoverability: 73.2
-    operational_transparency: 31.6
-  previous_composite: 60.5
+    operational_transparency: 31.0
+  previous_composite: 61.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -352,9 +388,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

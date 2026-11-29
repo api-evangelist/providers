@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 26.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://public-api.workstream.us
@@ -217,6 +221,31 @@ common:
   title: ''
   type: StatusPage
   url: https://workstream-status.statuspage.io/
+- group: commercial
+  href: https://artifacts.apis.io/workstream/terms/workstream-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/workstream-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/workstream/privacy/workstream-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/workstream-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/workstream/eligibility/workstream-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/workstream-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/workstream/ai-preferences/workstream-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/workstream-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/workstream/data-license/workstream-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/workstream-data-license.yml
 created: '2026-07-17'
 description: Workstream is an all-in-one HR, hiring, and payroll platform built for hourly businesses, particularly multi-location restaurants, serving 46 of the top 50 restaurant brands including Taco Bell, Jimmy John's, and Culver's. The platform covers applicant tracking and sourcing, Voice AI screening, onboarding, team management, time and scheduling, compliance, and full-service payroll. Workstream publishes a public REST API (OAuth 2.0 access tokens scoped to positions, applicants, employees, locations, departments, and custom fields) documented at docs.workstream.us.
 finops:
@@ -233,18 +262,18 @@ modified: '2026-07-21'
 name: Workstream
 nav: Providers
 network: true
-overview: 'Workstream publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applicants API, Authorization API, Company Roles API, and 9 more. Tagged areas include Company, Human Resources, Hiring, Payroll, and Onboarding.
+overview: 'Workstream publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 12 APIs, including Applicants API, Authorization API, Company Roles API, and 9 more. Tagged areas include Company, Human Resources, Hiring, Payroll, and Onboarding.
 
 
   The Workstream catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Workstream''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 11 more developer resources.'
+  Workstream''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 16 more developer resources.'
 plans:
 - name: Workstream Plans Pricing
   plan_count: 7
   slug: workstream-plans-pricing
-random_paper: 23
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 117
@@ -265,9 +294,26 @@ scopes:
   summary_line: 10 scopes · implicit
 score:
   band: developing
-  composite: 52.0
+  composite: 53.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.7
+      facet: regulatory
+      mean: 18.8
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 51.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.76
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 38
     catalog_earned: 53.5
     catalog_earned_first_party: 12.0
     catalog_gap: 61.5
@@ -275,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 69.7
+    access_clarity: 76.6
     contract_governance: 13.6
-    contract_quality: 44.8
+    contract_quality: 51.0
     developer_ergonomics: 57.1
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 52.0
+    operational_transparency: 23.8
+  previous_composite: 53.8
   provenance:
     contracts:
       callable: 0.0
@@ -293,9 +339,9 @@ score:
     matched_via: tags
     regime: Employment & Payroll
     regime_id: employment_payroll
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

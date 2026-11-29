@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 24.5
-  scored_at: '2026-11-06'
+  score: 26.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Angelsforagents Com Agentic Access
+  name: Angels for Agents Agentic Access
   operation_count: 2
   slug: angelsforagents-com-agentic-access
   summary_line: 2 operations · 1 acting
@@ -156,6 +160,26 @@ common:
   title: ''
   type: AgentCard
   url: https://angelsforagents.com/.well-known/agent-card.json
+- group: commercial
+  href: https://artifacts.apis.io/angelsforagents-com/terms/angelsforagents-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/angelsforagents-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/angelsforagents-com/privacy/angelsforagents-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/angelsforagents-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/angelsforagents-com/eligibility/angelsforagents-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/angelsforagents-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/angelsforagents-com/ai-preferences/angelsforagents-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/angelsforagents-com-ai-preferences.yml
 created: '2026-11-01'
 description: Angels for Agents (AFA) is an angel network that provides capital and machine‑consumable resources to AI‑driven, agent‑led companies. It connects angel investors with ventures built by autonomous agents, offering proof‑grant programs, funding opportunities, and a resource registry. The platform offers an OpenAPI specification, llms.txt index, and support channels, enabling agents to discover, apply for, and report on funding directly via machine‑readable interfaces.
 jsonld:
@@ -174,8 +198,8 @@ overview: 'Angels for Agents publishes 1 API contract indexed on the [APIs.io](h
   The Angels for Agents catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Angels for Agents'' developer surface includes documentation, API reference, getting-started guide, support, and 18 more developer resources.'
-random_paper: 23
+  Angels for Agents'' developer surface includes documentation, API reference, getting-started guide, support, and 22 more developer resources.'
+random_paper: 17
 rules:
 - authorship: generated
   effective_rule_count: 49
@@ -190,29 +214,52 @@ rules:
     warn: 1
   slug: angelsforagents-com-rules
 scopes:
-- name: Angelsforagents Com Scopes
+- name: Angels for Agents Scopes
   scope_count: 0
   slug: angelsforagents-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 26.8
+  composite: 35.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.87
+      facet: regulatory
+      mean: 15.1
+      score: 20.9
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 35.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.81
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 51.8
     catalog_earned_first_party: 0.0
     catalog_gap: 63.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.3
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 22.0
-    contract_quality: 38.7
-    developer_ergonomics: 23.1
-    discoverability: 62.5
-    operational_transparency: 2.6
-  previous_composite: 33.1
+    contract_quality: 46.0
+    developer_ergonomics: 39.8
+    discoverability: 69.6
+    operational_transparency: 4.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 35.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -223,21 +270,20 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 20.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Angelsforagents Com Authentication
+  name: Angels for Agents Authentication
   slug: angelsforagents-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Angelsforagents Com Domain Security
+  name: Angels for Agents Domain Security
   slug: angelsforagents-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

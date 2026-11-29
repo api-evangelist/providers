@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.2
-  scored_at: '2026-11-06'
+  score: 2.1
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -79,6 +83,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/kindor-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/kindor/privacy/kindor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kindor-privacy-policy.yml
 created: '2026-07-17'
 description: Kindor is a performance-intelligence platform for technology teams that turns engineering, project-management, finance, and HR activity into automated metrics, reports, and smart notifications. It integrates with tools like GitHub, Slack, Microsoft Teams, Notion, Google Calendar, and Google Meet to track DORA delivery metrics, resource allocation across initiatives, AI-tool adoption and ROI, and productivity anomalies, giving technology leaders real-time visibility and AI-generated summaries so they can align tech investments with business goals without manual reporting. Kindor claims outcomes such as lower tech operating costs, faster delivery, and less time spent on reporting. It is a 500 Global portfolio company; the public website is a Wix site that exposes a live Model Context Protocol (MCP) endpoint for agentic access, but Kindor publishes no first-party product API or developer portal.
 image: https://static.wixstatic.com/media/1ffb47_aaa5346a6e2e403b83c1f08f0bdb4da2~mv2.png/v1/fill/w_2500,h_2500,al_c/1ffb47_aaa5346a6e2e403b83c1f08f0bdb4da2~mv2.png
@@ -94,13 +103,24 @@ network: true
 overview: 'Kindor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Engineering Intelligence, Developer Productivity, DORA Metrics, and Software Delivery.
 
 
-  Kindor''s developer surface includes engineering blog, signup flow, support, and 6 more developer resources.'
+  Kindor''s developer surface includes engineering blog, signup flow, support, and 7 more developer resources.'
 random_paper: 23
 score:
   band: minimal
-  composite: 9.8
+  composite: 9.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.97
+      facet: regulatory
+      mean: 15.1
+      score: 2.0
+      weight: 0.15
+    base: 11.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 9.11
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -108,13 +128,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 9.1
   provenance:
     mcp: platform-generated
   regulatory:
@@ -122,9 +142,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 2.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

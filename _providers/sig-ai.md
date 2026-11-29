@@ -11,7 +11,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
-    mcp_server: false
+    markdown_negotiation: na
+    mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.9
-  scored_at: '2026-11-06'
+  score: 34.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 60
   human_in_the_loop: 3
-  name: Sig Ai Agentic Access
+  name: sig-ai Agentic Access
   operation_count: 116
   slug: sig-ai-agentic-access
   summary_line: 116 operations · 60 acting · 3 human-in-the-loop
@@ -172,8 +176,13 @@ apis:
   description: The waitlist API from sig-ai — 1 operation(s) for waitlist.
   name: sig-ai Waitlist API
   slug: sig-ai-waitlist-api
-artifact_total: 39
+artifact_total: 67
 common:
+- group: agent
+  href: https://artifacts.apis.io/sig-ai/mcp/sig-ai-hosted-mcp.yml
+  title: ''
+  type: X-MCPManifest
+  url: mcp/sig-ai-hosted-mcp.yml
 - group: agent
   href: https://artifacts.apis.io/sig-ai/agentic-access/sig-ai-agentic-access.yml
   title: ''
@@ -263,28 +272,137 @@ common:
   title: ''
   type: Support
   url: https://sig.ai/contact
+- group: commercial
+  href: https://artifacts.apis.io/sig-ai/terms/sig-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sig-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sig-ai/privacy/sig-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sig-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sig-ai/eligibility/sig-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sig-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/sig-ai/ai-preferences/sig-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/sig-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/sig-ai/data-license/sig-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sig-ai-data-license.yml
 created: '2026-10-29'
 description: sig.ai provides evidence‑first data and artificial intelligence platforms that turn fragmented business signals into actionable decisions. Their solutions focus on marketing intelligence, operational decision support, and owner‑dependent business handoffs, enabling enterprises to review, trust, and act on AI‑generated insights. The company emphasizes transparent data provenance, human‑in‑the‑loop workflows, and scalable AI services for modern enterprises.
 image: https://sig.ai/favicon.svg
 json_schemas:
+- name: Body_put_file_uploads_put__object_key__post
+  property_count: 1
+  slug: sig-ai-body-put-file-uploads-put-object-key-post
+- name: ChangePasswordRequest
+  property_count: 2
+  slug: sig-ai-change-password-request
+- name: CohortCreate
+  property_count: 3
+  slug: sig-ai-cohort-create
+- name: CommentCreate
+  property_count: 4
+  slug: sig-ai-comment-create
 - name: CompetitionCreate
   property_count: 6
   slug: sig-ai-competition-create
+- name: ConfirmRequest
+  property_count: 1
+  slug: sig-ai-confirm-request
 - name: ContentCreate
   property_count: 6
   slug: sig-ai-content-create
+- name: CreateBrandAccountRequest
+  property_count: 2
+  slug: sig-ai-create-brand-account-request
+- name: CreateSponsorshipRequest
+  property_count: 3
+  slug: sig-ai-create-sponsorship-request
 - name: ExperimentCreate
   property_count: 8
   slug: sig-ai-experiment-create
+- name: GlucoseIngest
+  property_count: 1
+  slug: sig-ai-glucose-ingest
+- name: InviteRequest
+  property_count: 0
+  slug: sig-ai-invite-request
+- name: LoginRequest
+  property_count: 2
+  slug: sig-ai-login-request
+- name: MarkReadRequest
+  property_count: 2
+  slug: sig-ai-mark-read-request
 - name: MealCreate
   property_count: 7
   slug: sig-ai-meal-create
+- name: PollCreate
+  property_count: 2
+  slug: sig-ai-poll-create
+- name: PollStatusUpdate
+  property_count: 1
+  slug: sig-ai-poll-status-update
+- name: PollVoteCreate
+  property_count: 1
+  slug: sig-ai-poll-vote-create
+- name: PreferencesIn
+  property_count: 3
+  slug: sig-ai-preferences-in
+- name: PreferencesOut
+  property_count: 3
+  slug: sig-ai-preferences-out
+- name: PreferencesUpdate
+  property_count: 3
+  slug: sig-ai-preferences-update
+- name: PresignRequest
+  property_count: 4
+  slug: sig-ai-presign-request
+- name: RegisterRequest
+  property_count: 4
+  slug: sig-ai-register-request
+- name: ResetPasswordRequest
+  property_count: 2
+  slug: sig-ai-reset-password-request
+- name: SetRoleRequest
+  property_count: 1
+  slug: sig-ai-set-role-request
+- name: SleepIngest
+  property_count: 1
+  slug: sig-ai-sleep-ingest
+- name: StoryCreate
+  property_count: 4
+  slug: sig-ai-story-create
+- name: StoryUpdate
+  property_count: 3
+  slug: sig-ai-story-update
+- name: TokenResponse
+  property_count: 3
+  slug: sig-ai-token-response
 - name: TrackingEntryIn
   property_count: 11
   slug: sig-ai-tracking-entry-in
 - name: TrackingEntryOut
   property_count: 13
   slug: sig-ai-tracking-entry-out
+- name: UpdatePermissions
+  property_count: 3
+  slug: sig-ai-update-permissions
+- name: VerifyEmailRequest
+  property_count: 1
+  slug: sig-ai-verify-email-request
+- name: WaitlistIn
+  property_count: 3
+  slug: sig-ai-waitlist-in
 jsonld:
 - class_count: 46
   name: Sig Ai Context
@@ -295,14 +413,14 @@ modified: '2026-10-29'
 name: sig-ai
 nav: Providers
 network: true
-overview: 'sig-ai publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Auth API, Brand API, and 22 more. Tagged areas include Artificial Intelligence, Data, Analytics, Decision Intelligence, and Marketing.
+overview: 'sig-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Admin API, Auth API, Brand API, and 22 more. Tagged areas include Artificial Intelligence, Data, Analytics, Decision Intelligence, and Marketing.
 
 
   The sig-ai catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  sig-ai''s developer surface includes authentication, engineering blog, support, and 16 more developer resources.'
-random_paper: 18
+  sig-ai''s developer surface includes authentication, engineering blog, support, and 22 more developer resources.'
+random_paper: 24
 rules:
 - authorship: generated
   effective_rule_count: 53
@@ -317,35 +435,52 @@ rules:
     warn: 2
   slug: sig-ai-rules
 scopes:
-- name: Sig Ai Scopes
+- name: sig-ai Scopes
   scope_count: 0
   slug: sig-ai-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 37.0
+  band: developing
+  composite: 43.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 4.29
+      facet: upsert
+      mean: 7.06
+      score: 50.0
+      weight: 0.1
+    base: 37.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.88
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 34
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -3.7
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 22.0
-    contract_quality: 55.7
-    developer_ergonomics: 21.9
-    discoverability: 73.2
-    operational_transparency: 2.6
+    contract_quality: 62.6
+    developer_ergonomics: 25.5
+    discoverability: 75.0
+    operational_transparency: 4.8
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 40.7
+  previous_composite: 43.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -354,16 +489,16 @@ score:
       derived: 0
       marker_coverage: 0.0
       total: 25
-    mcp: derived
+    mcp: first-party
     skills: unknown
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -371,11 +506,11 @@ score:
 screenshot: https://apis.io/screenshots/sig-ai/sig-ai-2026-11-03T143150.png
 security:
 - kind: authentication
-  name: Sig Ai Authentication
+  name: sig-ai Authentication
   slug: sig-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Sig Ai Domain Security
+  name: sig-ai Domain Security
   slug: sig-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

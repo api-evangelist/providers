@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -102,6 +106,31 @@ common:
   title: ''
   type: X
   url: https://x.com/CityTx_
+- group: commercial
+  href: https://artifacts.apis.io/city-therapeutics/terms/city-therapeutics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/city-therapeutics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/city-therapeutics/privacy/city-therapeutics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/city-therapeutics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/city-therapeutics/eligibility/city-therapeutics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/city-therapeutics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/city-therapeutics/ai-preferences/city-therapeutics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/city-therapeutics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/city-therapeutics/data-license/city-therapeutics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/city-therapeutics-data-license.yml
 created: '2026-08-02'
 description: City Therapeutics, Inc. is a privately held, clinical-stage biotechnology company headquartered at 399 Binney Street in Kendall Square, Cambridge, Massachusetts, founded in 2024 by pioneers of RNA interference including John Maraganore, Phillip Zamore, Kotaro Nakanishi, Yukihide Tomari and Mark Keating. The company engineers next-generation RNAi trigger molecules — including its proprietary cleavage-inducing tiny (city) RNAs — and pairs them with precision targeting ligands designed to deliver siRNAs beyond the liver into ocular, CNS and other extrahepatic tissues. Its pipeline includes CITY-FXI, a Factor XI-targeting candidate for thromboembolic disease, and CITY-RBP4 for Stargardt disease and geographic atrophy, alongside undisclosed hepatic, ocular and CNS programs. City Therapeutics raised a $135M Series A in October 2024 and a $99.5M Series B in June 2026, and holds research collaborations with Biogen and Bausch + Lomb. City Therapeutics publishes no public developer program,
   API, or machine-readable interface; it is catalogued here as a company profile only.
@@ -114,13 +143,24 @@ network: true
 overview: 'City Therapeutics is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Biotechnology, Pharmaceuticals, Life Sciences, and Therapeutics.
 
 
-  City Therapeutics'' developer surface includes product news, engineering blog, and 13 more developer resources.'
-random_paper: 7
+  City Therapeutics'' developer surface includes product news, engineering blog, and 18 more developer resources.'
+random_paper: 15
 score:
-  band: minimal
-  composite: 10.2
+  band: emerging
+  composite: 11.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.87
+      facet: regulatory
+      mean: 12.1
+      score: 6.3
+      weight: 0.15
+    base: 12.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 11.7
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 10.2
+  previous_composite: 11.7
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

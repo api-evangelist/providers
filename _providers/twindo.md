@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 2.5
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'Public machine-readable company profile Twindo publishes for LLMs and agents (linked from the site footer as "LLM JSON API"): products, pricing, output formats, use cases, case studies, and resources '
@@ -111,6 +115,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/twindo-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/twindo/terms/twindo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/twindo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/twindo/privacy/twindo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/twindo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/twindo/eligibility/twindo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/twindo-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/twindo/ai-preferences/twindo-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/twindo-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/twindo/data-license/twindo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/twindo-data-license.yml
 created: '2026-07-17'
 description: Twindo (formerly Canvas, by Occipital Inc.) is a spatial intelligence platform that turns LiDAR scans captured with an iPhone or iPad into 99%-accurate, editable CAD and BIM as-built models compatible with Revit, AutoCAD, Archicad, Chief Architect, SketchUp, Vectorworks, and 2020 Design. The platform spans Scan to CAD, Plan to CAD, Point Cloud to BIM, a browser Web Viewer, and an enterprise SDK + API for integrating reality capture and structured spatial data into custom workflows. Twindo publishes a machine-readable "LLM JSON API" company profile for LLMs and agents.
 image: https://www.twindo.com/wp-content/uploads/2024/09/1208264806111822.kNLjWHflYqS1WJHyqnyq_height640-2.png
@@ -122,13 +151,24 @@ network: true
 overview: 'Twindo is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Spatial Intelligence, LiDAR, Scan to CAD, and BIM.
 
 
-  Twindo''s developer surface includes engineering blog, pricing, signup flow, getting-started guide, support, authentication, changelog, and 8 more developer resources.'
-random_paper: 13
+  Twindo''s developer surface includes engineering blog, pricing, signup flow, getting-started guide, support, authentication, changelog, and 13 more developer resources.'
+random_paper: 11
 score:
   band: emerging
-  composite: 24.8
+  composite: 25.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.21
+      facet: regulatory
+      mean: 15.1
+      score: 13.7
+      weight: 0.15
+    base: 25.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.76
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -136,21 +176,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 31.6
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 18.4
-  previous_composite: 24.8
+    operational_transparency: 19.0
+  previous_composite: 25.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

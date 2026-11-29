@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.4
-  scored_at: '2026-11-06'
+  score: 39.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -74,7 +78,7 @@ arazzos:
 - description: Resolve a saved Golden query by its permalink and page through its entity results.
   name: Golden — run a saved query by permalink
   slug: golden-recursion-saved-query
-artifact_total: 17
+artifact_total: 18
 collections:
 - collection_type: open
   name: Golden API v2 Entity API API
@@ -232,27 +236,60 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/golden-recursion-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden-recursion/terms/golden-recursion-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/golden-recursion-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/golden-recursion/privacy/golden-recursion-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/golden-recursion-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/golden-recursion/eligibility/golden-recursion-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/golden-recursion-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/golden-recursion/ai-preferences/golden-recursion-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/golden-recursion-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/golden-recursion/data-license/golden-recursion-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/golden-recursion-data-license.yml
 created: '2026-07-17'
 description: 'Golden Recursion Inc. builds Golden, a San Francisco company using machine intelligence to construct a self-building knowledge graph of millions of connected entities — companies, people, venture-capital firms and products — each described by structured, cited properties. The Golden API v2 gives developers read-only, programmatic access to the same data that powers the Golden Query Tool: retrieve entities and their cited properties, pull the results of saved queries by ID or permalink, and introspect the entity-type and predicate schema. Responses are structured JSON with underlying source citations so every value can be traced. Authentication is a simple apikey header. Golden also published godel, an open-source Python SDK for its separate golden.xyz protocol GraphQL API. Backed by a16z ($59.5M raised); Golden was acquired by ComplyAdvantage on 2024-04-24 and golden.com now serves an acquisition notice, though the API v2 endpoints and the Scalar API reference at docs.golden.com
   remain live and were re-verified 2026-08-14.'
+finops:
+- has_sources: true
+  method: derived
+  name: Golden Recursion Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: golden-recursion-finops
+  template: false
 image: https://golden.com/static/images/38d57130206f78fb48c9.png
 layout: provider
 modified: '2026-10-06'
 name: Golden Recursion
 nav: Providers
 network: true
-overview: 'Golden Recursion publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Entity API, Query API, and Schema API. Tagged areas include Company, Knowledge Graph, Data Enrichment, Entity Data, and Company Data.
+overview: 'Golden Recursion publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Entity API, Query API, and Schema API. Tagged areas include Company, Knowledge Graph, Data Enrichment, Entity Data, and Company Data.
 
 
   The Golden Recursion catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Golden Recursion''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 25 more developer resources.'
+  Golden Recursion''s developer surface includes engineering blog, documentation, API reference, getting-started guide, support, pricing, signup flow, and 30 more developer resources.'
 plans:
 - name: Golden Recursion Plans Pricing
   plan_count: 4
   slug: golden-recursion-plans-pricing
-random_paper: 8
+random_paper: 0
 rate_limits:
 - limit_count: 3
   name: Golden Recursion Rate Limits
@@ -272,23 +309,34 @@ rules:
   slug: golden-recursion-rules
 score:
   band: developing
-  composite: 50.6
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    base: 52.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.35
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 65.5
+    artifact_dirs: 36
+    catalog_earned: 68.5
     catalog_earned_first_party: 24.0
-    catalog_gap: 49.5
+    catalog_gap: 46.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 10.9
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 63.8
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 62.2
     developer_ergonomics: 49.4
     discoverability: 73.2
-    operational_transparency: 34.2
-  previous_composite: 39.7
+    operational_transparency: 33.3
+  previous_composite: 51.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -304,10 +352,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

@@ -19,15 +19,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 39.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 225
-  human_in_the_loop: 11
+- acting_count: 228
+  human_in_the_loop: 14
   name: Everbridge Agentic Access
-  operation_count: 471
+  operation_count: 485
   slug: everbridge-agentic-access
-  summary_line: 471 operations · 225 acting · 11 human-in-the-loop
+  summary_line: 485 operations · 228 acting · 14 human-in-the-loop
 api_count: 14
 apis:
 - description: The Everbridge iPaaS (Integration Platform as a Service) surface lets IT organizations build integrations with monitoring and service management tools — APM, NPM, ITOM, SIEM, DevOps and ITSM systems —
@@ -106,8 +110,8 @@ apis:
   description: EB Suites - Audit Log Management
   name: Everbridge Audit Log API
   slug: everbridge-audit-log-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Authorization operations
   name: Everbridge Authorization API
   slug: everbridge-authorization-api
@@ -116,18 +120,18 @@ apis:
   description: EB Suites - Calendars Management
   name: Everbridge Calendars API
   slug: everbridge-calendars-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/cem-alerts/query/v1
+  baseurl_source: contract
   description: CEM Alerts APIs
   name: Everbridge CEMA Query Public API
   slug: everbridge-cema-query-public-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net//travel-connector/v1/checks
+  baseurl_source: contract
   description: API endpoints for PNR check rule management and validation
   name: Everbridge Checks API
   slug: everbridge-checks-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net//travel-connector/v1/checks
+  baseurl_source: contract
   description: API endpoints for check template management
   name: Everbridge Check Templates API
   slug: everbridge-checktemplates-api
@@ -136,13 +140,13 @@ apis:
   description: Column mapping management operations
   name: Everbridge Column Mappings API
   slug: everbridge-column-mappings-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Comms APIs API from Everbridge — 36 operation(s) for comms apis.
   name: Everbridge Comms APIs API
   slug: everbridge-comms-apis-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Comms Schedule APIs API from Everbridge — 5 operation(s) for comms schedule apis.
   name: Everbridge Comms Schedule APIs API
   slug: everbridge-comms-schedule-apis-api
@@ -156,8 +160,8 @@ apis:
   description: EB Suites - Access System Constants
   name: Everbridge Constants API
   slug: everbridge-constants-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Contact Builder APIs API from Everbridge — 7 operation(s) for contact builder apis.
   name: Everbridge Contact Builder APIs API
   slug: everbridge-contact-builder-apis-api
@@ -166,18 +170,18 @@ apis:
   description: EB Suites - Contact filter Management
   name: Everbridge Contact Filters API
   slug: everbridge-contact-filters-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Contacts operations
   name: Everbridge Contacts API
   slug: everbridge-contacts-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.snapcomms.com/v1
+  baseurl_source: contract
   description: Content related API's
   name: Everbridge Content API
   slug: everbridge-content-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Context APIs API from Everbridge — 3 operation(s) for context apis.
   name: Everbridge Context APIs API
   slug: everbridge-context-apis-api
@@ -191,8 +195,8 @@ apis:
   description: EB Suites - Custom Roles.
   name: Everbridge Custom Roles API
   slug: everbridge-custom-roles-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Device Registration operations
   name: Everbridge Device Registration API
   slug: everbridge-device-registration-api
@@ -201,13 +205,13 @@ apis:
   description: EB Suites - Expected Location Management
   name: Everbridge Expected Locations API
   slug: everbridge-expected-locations-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Attachments, images, and audios operations
   name: Everbridge File Resources API
   slug: everbridge-file-resources-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Global Template APIs API from Everbridge — 6 operation(s) for global template apis.
   name: Everbridge Global Template APIs API
   slug: everbridge-global-template-apis-api
@@ -231,8 +235,8 @@ apis:
   description: EB Suites - Incident Variable Items Management
   name: Everbridge Incident Variable Items API
   slug: everbridge-incident-variable-items-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Incidents operations
   name: Everbridge Incidents API
   slug: everbridge-incidents-api
@@ -251,28 +255,29 @@ apis:
   description: EB Suites - Internal CM Organization Admin Management
   name: Everbridge Internal CM Organization Admin API
   slug: everbridge-internal-cm-organization-admin-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
+  conformant_ops: 1
   description: Internal Mobile Configuration Values
   name: Everbridge Internal Mobile Configuration Values API
   slug: everbridge-internal-mobile-configuration-values-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Organizations operations
   name: Everbridge Internal Mobile Organizations API
   slug: everbridge-internal-mobile-organizations-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Secure Chats operations
   name: Everbridge Internal Mobile Secure Chats API
   slug: everbridge-internal-mobile-secure-chats-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Service Providers operations
   name: Everbridge Internal Mobile Service Providers API
   slug: everbridge-internal-mobile-service-providers-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Travels operations
   name: Everbridge Internal Mobile Travels API
   slug: everbridge-internal-mobile-travels-api
@@ -301,8 +306,8 @@ apis:
   description: EB Suites - Lookup
   name: Everbridge Lookup API
   slug: everbridge-lookup-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Message Builder APIs API from Everbridge — 1 operation(s) for message builder apis.
   name: Everbridge Message Builder APIs API
   slug: everbridge-message-builder-apis-api
@@ -316,8 +321,8 @@ apis:
   description: EB Suites - Get City/Town, County or ZIP Code within jurisdiction
   name: Everbridge Nixle Region Ids API
   slug: everbridge-nixle-region-ids-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Notes API API from Everbridge — 2 operation(s) for notes api.
   name: Everbridge Notes API
   slug: everbridge-notes-api-api
@@ -326,8 +331,8 @@ apis:
   description: EB Suites - Notification Category Management
   name: Everbridge Notification Categories API
   slug: everbridge-notification-categories-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Notification Message Operations
   name: Everbridge Notification messages API
   slug: everbridge-notification-messages-api
@@ -346,8 +351,8 @@ apis:
   description: EB Suites - Organization Management
   name: Everbridge Organizations API
   slug: everbridge-organizations-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Plan APIs API from Everbridge — 2 operation(s) for plan apis.
   name: Everbridge Plan APIs API
   slug: everbridge-plan-apis-api
@@ -386,8 +391,8 @@ apis:
   description: EB Suites - Response Subscription Profiles.
   name: Everbridge Response Subscription Profiles API
   slug: everbridge-response-subscription-profiles-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/riskevents/v1/riskevents
+  baseurl_source: contract
   description: Risk Event APIs
   name: Everbridge Risk Events API
   slug: everbridge-risk-events-api
@@ -396,13 +401,13 @@ apis:
   description: EB Suites - Roles Management
   name: Everbridge Roles API
   slug: everbridge-roles-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/safety-connection/v1
+  baseurl_source: contract
   description: The Safety Devices Event API from Everbridge — 1 operation(s) for safety devices event.
   name: Everbridge Safety Devices Event API
   slug: everbridge-safety-devices-event-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: Scheduling operations
   name: Everbridge Scheduling API
   slug: everbridge-scheduling-api
@@ -411,13 +416,13 @@ apis:
   description: EB Suites - Shape Library
   name: Everbridge Shape Library API
   slug: everbridge-shape-library-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.snapcomms.com/v1
+  baseurl_source: contract
   description: Authentication related API's
   name: Everbridge SnapComms Authentication API
   slug: everbridge-snapcomms-authentication-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/digitalapps/v2
+  baseurl_source: contract
   description: SSO Authorize operations
   name: Everbridge SSO Authorize API
   slug: everbridge-sso-authorize-api
@@ -426,33 +431,33 @@ apis:
   description: EB Suites - Scheduling Assignment Management
   name: Everbridge Staff API
   slug: everbridge-staff-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.snapcomms.com/v1
+  baseurl_source: contract
   description: Targeting related API's
   name: Everbridge Targeting API
   slug: everbridge-targeting-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.snapcomms.com/v1
+  baseurl_source: contract
   description: Template related API's
   name: Everbridge Template API
   slug: everbridge-template-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Template APIs API from Everbridge — 6 operation(s) for template apis.
   name: Everbridge Template APIs API
   slug: everbridge-template-apis-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Template Category APIs API from Everbridge — 2 operation(s) for template category apis.
   name: Everbridge Template Category APIs API
   slug: everbridge-template-category-apis-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Template Reservation APIs API from Everbridge — 2 operation(s) for template reservation apis.
   name: Everbridge Template Reservation APIs API
   slug: everbridge-template-reservation-apis-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/authorization/v1
+  baseurl_source: contract
   description: Work with oAuth token.
   name: Everbridge Tokens API
   slug: everbridge-tokens-api
@@ -461,8 +466,8 @@ apis:
   description: EB Suites - Travel Itinerary Management
   name: Everbridge Travel Itinerary API
   slug: everbridge-travel-itinerary-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/travel/v1
+  baseurl_source: contract
   description: Travel risk intelligence operations
   name: Everbridge Travel Risk Intelligence API
   slug: everbridge-travel-risk-intelligence-api
@@ -476,8 +481,8 @@ apis:
   description: EB Suites - Uploads
   name: Everbridge Uploads API
   slug: everbridge-uploads-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.snapcomms.com/v1
+  baseurl_source: contract
   description: User, Group and Machine related API's
   name: Everbridge User Management API
   slug: everbridge-user-management-api
@@ -486,13 +491,13 @@ apis:
   description: EB Suites - Users Management
   name: Everbridge Users API
   slug: everbridge-users-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.snapcomms.com/v1
+  baseurl_source: contract
   description: Utility related API's
   name: Everbridge Utility API
   slug: everbridge-utility-api
-- baseURL: https://api.everbridge.net/rest
-  baseurl_source: declared
+- baseURL: https://api.everbridge.net/managerapps/communications/v1
+  baseurl_source: contract
   description: The Variables APIs API from Everbridge — 3 operation(s) for variables apis.
   name: Everbridge Variables APIs API
   slug: everbridge-variables-apis-api
@@ -755,6 +760,11 @@ common:
   title: ''
   type: Website
   url: https://www.everbridge.com
+- group: other
+  href: https://artifacts.apis.io/everbridge/privacy/everbridge-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/everbridge-privacy-policy.yml
 created: 2024-01-09 00:00:00+00:00
 description: 'Everbridge is a global critical event management (CEM) software company whose platform helps organizations anticipate, manage and respond to disruption — unifying risk intelligence, mass communication and coordinated response across people, assets, operations and public safety environments. The Everbridge 360 platform serves over 6,500 customers across business services, energy and utilities, federal and local government, healthcare, financial services, higher education, manufacturing and transportation. Its API estate is published on a public ReadMe developer hub as thirteen OpenAPI documents covering roughly 473 operations: the EB Suite REST API (contacts, groups, users, incidents, notifications, scheduling, calendars, locations, conference bridges, custom roles), a Communications API with native OASIS Common Alerting Protocol and FEMA IPAWS delivery, a GraphQL CEM Alerts query and subscription stream, asset management and query, digital apps for mobile and desktop notification,
   travel risk intelligence, safety devices, risk events, and the SnapComms internal-communications API.'
@@ -780,18 +790,18 @@ modified: '2026-08-27'
 name: Everbridge
 nav: Providers
 network: true
-overview: 'Everbridge publishes 93 API contracts indexed on the [APIs.io](https://apis.io/) network, including Asset Association Definition API, Asset License Limit Stats API, Asset Type Templates API, and 90 more. Tagged areas include Critical Event Management, Emergency Management, Mass Notification, Incident Management, and IT Alerting.
+overview: 'Everbridge publishes 14 API contracts, indexed on the [APIs.io](https://apis.io/) network as 93 APIs, including Asset Association Definition API, Asset License Limit Stats API, Asset Type Templates API, and 90 more. Tagged areas include Critical Event Management, Emergency Management, Mass Notification, Incident Management, and IT Alerting.
 
 
   The Everbridge catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Everbridge''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, support, and 45 more developer resources.'
+  Everbridge''s developer surface includes documentation, API reference, getting-started guide, authentication, changelog, sandbox, support, and 46 more developer resources.'
 plans:
 - name: Everbridge Plans Pricing
   plan_count: 0
   slug: everbridge-plans-pricing
-random_paper: 23
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Everbridge Rate Limits
@@ -816,23 +826,46 @@ scopes:
   summary_line: 4 scopes
 score:
   band: strong
-  composite: 57.7
+  composite: 56.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.73
+      facet: regulatory
+      mean: 15.1
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 51.24
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 56.04
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 36
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 3.1
+  delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 44.7
     contract_governance: 18.2
-    contract_quality: 53.6
+    contract_quality: 58.5
     developer_ergonomics: 56.5
-    discoverability: 86.7
-    operational_transparency: 50.0
-  previous_composite: 54.6
+    discoverability: 80.0
+    operational_transparency: 47.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 56.0
   provenance:
     agentic_access: derived
     conformance: derived
@@ -848,9 +881,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

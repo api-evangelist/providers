@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.0
-  scored_at: '2026-11-06'
+  score: 23.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 11
   human_in_the_loop: 0
-  name: Cubefs Agentic Access
+  name: CubeFS Agentic Access
   operation_count: 39
   slug: cubefs-agentic-access
   summary_line: 39 operations · 11 acting
@@ -264,12 +268,22 @@ common:
   title: ''
   type: LlmsText
   url: https://cubefs.io/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/cubefs/terms/cubefs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cubefs-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/cubefs/data-license/cubefs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cubefs-data-license.yml
 created: '2026-03-16'
 description: CubeFS is a CNCF graduated cloud-native distributed file system supporting POSIX, HDFS, and S3-compatible object storage protocols. It provides multi-tenancy, multi-AZ deployment, cross-region replication, and erasure coding for both hot and cold data tiers, and is widely used to back cloud-native AI training, big-data analytics, and container storage workloads.
 finops:
 - has_sources: false
   method: generated
-  name: Cubefs Finops
+  name: CubeFS Finops
   primary_unit: request
   service_category: API
   slug: cubefs-finops
@@ -289,21 +303,21 @@ modified: '2026-10-06'
 name: CubeFS
 nav: Providers
 network: true
-overview: 'CubeFS publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Buckets API, Cluster API, DataPartitions API, and 8 more. Tagged areas include Cloud-Native, CNCF Graduated, Distributed File System, Kubernetes, and Object Storage.
+overview: 'CubeFS publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Buckets API, Cluster API, DataPartitions API, and 8 more. Tagged areas include Cloud-Native, CNCF Graduated, Distributed File System, Kubernetes, and Object Storage.
 
 
   The CubeFS catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  CubeFS''s developer surface includes engineering blog, authentication, documentation, getting-started guide, changelog, and 21 more developer resources.'
+  CubeFS''s developer surface includes engineering blog, authentication, documentation, getting-started guide, changelog, and 23 more developer resources.'
 plans:
-- name: Cubefs Plans Pricing
+- name: CubeFS Plans Pricing
   plan_count: 3
   slug: cubefs-plans-pricing
 random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Cubefs Rate Limits
+  name: CubeFS Rate Limits
   slug: cubefs-rate-limits
 rules:
 - authorship: generated
@@ -343,9 +357,31 @@ rules:
   slug: cubefs-s3-rules
 score:
   band: developing
-  composite: 42.9
+  composite: 44.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 6.08
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.83
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 57.4
     catalog_earned_first_party: 0.0
     catalog_gap: 57.6
@@ -353,16 +389,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 53.9
+    contract_quality: 60.7
     developer_ergonomics: 35.7
     discoverability: 64.3
-    operational_transparency: 39.5
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 42.9
+  previous_composite: 44.8
   provenance:
     agentic_access: derived
     contracts:
@@ -376,8 +412,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -385,11 +421,11 @@ score:
 screenshot: https://apis.io/screenshots/cubefs/cubefs-2026-06-20T175330.png
 security:
 - kind: authentication
-  name: Cubefs Authentication
+  name: CubeFS Authentication
   slug: cubefs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Cubefs Domain Security
+  name: CubeFS Domain Security
   slug: cubefs-domain-security
   summary_line: TLSv1.3
 slug: cubefs

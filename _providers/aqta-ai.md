@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 3.5
-  scored_at: '2026-11-06'
+  score: 3.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: API for Aqta's Seal product providing AI verification and receipt generation.
@@ -148,6 +152,31 @@ common:
   title: ''
   type: Website
   url: https://aqta.ai/
+- group: commercial
+  href: https://artifacts.apis.io/aqta-ai/terms/aqta-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aqta-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aqta-ai/privacy/aqta-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aqta-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aqta-ai/eligibility/aqta-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aqta-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aqta-ai/ai-preferences/aqta-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aqta-ai-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/aqta-ai/data-license/aqta-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aqta-ai-data-license.yml
 coverage:
   checked: '2026-11-01'
   detail: Documentation pages are client‑side rendered JavaScript, preventing machine‑readable spec discovery.
@@ -171,26 +200,37 @@ network: true
 overview: 'Aqta is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Verification, Transparency, Dublin, and Startups.
 
 
-  Aqta''s developer surface includes support, engineering blog, documentation, and 20 more developer resources.'
-random_paper: 22
+  Aqta''s developer surface includes support, engineering blog, documentation, and 25 more developer resources.'
+random_paper: 20
 score:
   band: emerging
-  composite: 14.2
+  composite: 25.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 23.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.97
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 14
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 44.7
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 57.5
-    operational_transparency: 15.8
+    developer_ergonomics: 16.7
+    discoverability: 78.3
+    operational_transparency: 28.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -199,7 +239,13 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 21.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.0
   provenance:
     mcp: first-party
   regulatory:
@@ -207,25 +253,25 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aqta Ai Domain Security
+  name: Aqta Domain Security
   slug: aqta-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aqta Ai Vulnerability Disclosure
+  name: Aqta Vulnerability Disclosure
   slug: aqta-ai-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aqta Ai Trust Center
+  name: Aqta Trust Center
   slug: aqta-ai-trust-center
   summary_line: HIPAA, GDPR
 slug: aqta-ai

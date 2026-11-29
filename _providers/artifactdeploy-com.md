@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Remote MCP server for ArtifactDeploy, enabling Claude AI to deploy artifacts via the MCP endpoint.
@@ -113,6 +117,26 @@ common:
   title: ''
   type: Support
   url: https://artifactdeploy.com/contact
+- group: commercial
+  href: https://artifacts.apis.io/artifactdeploy-com/terms/artifactdeploy-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/artifactdeploy-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/artifactdeploy-com/privacy/artifactdeploy-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/artifactdeploy-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/artifactdeploy-com/eligibility/artifactdeploy-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/artifactdeploy-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/artifactdeploy-com/data-license/artifactdeploy-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/artifactdeploy-com-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation is publicly readable but no OpenAPI/GraphQL/AsyncAPI spec is published.
@@ -136,40 +160,57 @@ network: true
 overview: 'ArtifactDeploy is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, No-Code, Deployment, Templates, and Collaboration.
 
 
-  ArtifactDeploy''s developer surface includes documentation, engineering blog, pricing, support, and 11 more developer resources.'
+  ArtifactDeploy''s developer surface includes documentation, engineering blog, pricing, support, and 15 more developer resources.'
 plans:
-- name: Artifactdeploy Com Plans Pricing
+- name: ArtifactDeploy Plans Pricing
   plan_count: 0
   slug: artifactdeploy-com-plans-pricing
-random_paper: 15
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: Artifactdeploy Com Rate Limits
+  name: ArtifactDeploy Rate Limits
   slug: artifactdeploy-com-rate-limits
 scopes:
-- name: Artifactdeploy Com Scopes
+- name: ArtifactDeploy Scopes
   scope_count: 0
   slug: artifactdeploy-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 14.0
+  composite: 21.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 20.12
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.13
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.8
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 8.3
-    discoverability: 65.8
+    developer_ergonomics: 16.7
+    discoverability: 70.0
     operational_transparency: 0.0
-  previous_composite: 20.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 21.1
   provenance:
     conformance: unknown
     mcp: first-party
@@ -178,21 +219,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 23.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Artifactdeploy Com Authentication
+  name: ArtifactDeploy Authentication
   slug: artifactdeploy-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Artifactdeploy Com Domain Security
+  name: ArtifactDeploy Domain Security
   slug: artifactdeploy-com-domain-security
   summary_line: TLSv1.3
 slug: artifactdeploy-com

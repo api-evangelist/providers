@@ -1,0 +1,205 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-aware
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: true
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: false
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 14.8
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: ProxyCove API provides proxy services. Documentation is at the pricing page.
+  name: ProxyCove API
+  slug: proxycove-api
+artifact_total: 4
+common:
+- group: commercial
+  href: https://artifacts.apis.io/proxycove-com/plans/proxycove-com-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/proxycove-com-plans-pricing.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://proxycove.com/en/trust
+- group: agent
+  href: https://artifacts.apis.io/proxycove-com/llms/proxycove-com-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/proxycove-com-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/proxycove-com/well-known/proxycove-com-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/proxycove-com-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/proxycove-com/hosts/proxycove-com-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/proxycove-com-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/proxycove-com/vendors/proxycove-com-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/proxycove-com-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://proxycove.com/en/terms-of-service
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://proxycove.com/en/privacy-policy
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://proxycove.com/en/pricing
+- group: start
+  title: ''
+  type: Login
+  url: https://proxycove.com/en/login
+- group: company
+  title: ''
+  type: Blog
+  url: https://proxycove.com/en/blog
+- group: auth
+  href: https://artifacts.apis.io/proxycove-com/security/proxycove-com-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/proxycove-com-trust-center.yml
+- group: auth
+  href: https://artifacts.apis.io/proxycove-com/security/proxycove-com-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/proxycove-com-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://proxycove.com/
+coverage:
+  checked: '2026-11-22'
+  detail: No OpenAPI, AsyncAPI, GraphQL, or other contract was found on api.proxycove.com or documentation hosts.
+  evidence:
+  - status: 0
+    url: https://api.proxycove.com/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-22'
+description: ProxyCove provides reliable paid proxy services including residential, mobile, and datacenter proxies. Founded in 2020, it serves over 200,000 companies worldwide with a network spanning 195 countries and more than 20 million IP addresses. The platform emphasizes high speed, low latency, GDPR compliance, and 24/7 support, positioning itself as a market leader in proxy solutions.
+layout: provider
+modified: '2026-11-22'
+name: ProxyCove
+nav: Providers
+network: true
+overview: 'ProxyCove is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Proxies, Residential Proxies, Mobile Proxies, Datacenter Proxies, and Web Scraping.
+
+
+  ProxyCove''s developer surface includes pricing, engineering blog, and 12 more developer resources.'
+plans:
+- name: ProxyCove Plans Pricing
+  plan_count: 3
+  slug: proxycove-com-plans-pricing
+random_paper: 19
+score:
+  band: emerging
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 21.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.98
+  coverage:
+    artifact_dirs: 10
+    catalog_earned: 42.0
+    catalog_earned_first_party: 12.0
+    catalog_gap: 73.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  facets:
+    access_clarity: 74.5
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 2.4
+    discoverability: 60.7
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  provenance:
+    mcp: unknown
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: ProxyCove Domain Security
+  slug: proxycove-com-domain-security
+  summary_line: TLSv1.3 · DMARC
+- kind: trust-center
+  name: ProxyCove Trust Center
+  slug: proxycove-com-trust-center
+  summary_line: ISO 27001, PCI DSS, GDPR
+slug: proxycove-com
+tags:
+- Proxies
+- Residential Proxies
+- Mobile Proxies
+- Datacenter Proxies
+- Web Scraping
+- Multi‑accounting
+website: https://proxycove.com/
+---

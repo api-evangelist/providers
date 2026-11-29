@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.8
-  scored_at: '2026-11-06'
+  score: 19.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Regional bill-payment and payments infrastructure API — biller directory, service/bill payments, phone recharges, subscriptions, scheduled-payment agendas and digital gift cards, with a token-based Lo
@@ -123,6 +127,11 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@tapi_latam
+- group: other
+  href: https://artifacts.apis.io/tapi/privacy/tapi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tapi-privacy-policy.yml
 created: '2026-07-17'
 description: Tapi (tapi.la) is the leading payment network in Latin America, founded in 2022. It provides embeddable financial infrastructure — bill and service payments, cash-in/cash-out, phone and airtime recharges, digital gift cards and PINs, and scheduled/recurring payments — that fintechs, banks and neobanks integrate through a single regional API. Tapi operates across Argentina, Chile, Colombia, Mexico and Peru, exposing a directory of thousands of billers plus Services, Recharges, Subscriptions and Agenda products, with asynchronous operation-status polling and webhook notifications, behind a token-based Login service. tapi_pay extends the network into payment acceptance.
 image: https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Isologotipo%20tapi%20negro-1F26IShaiaKI9XHv5vPfH3EVzXgKYQ.png
@@ -137,13 +146,24 @@ overview: 'Tapi is listed with 1 API on the [APIs.io](https://apis.io/) network.
   The Tapi catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Tapi''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, YouTube channel, and 11 more developer resources.'
-random_paper: 22
+  Tapi''s developer surface includes documentation, API reference, getting-started guide, engineering blog, authentication, YouTube channel, and 12 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 24.2
+  composite: 24.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.78
+      facet: regulatory
+      mean: 19.5
+      score: 14.3
+      weight: 0.15
+    base: 25.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.41
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 11
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -151,18 +171,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 0.0
     contract_quality: 39.0
     developer_ergonomics: 21.4
     discoverability: 64.3
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 24.2
+  previous_composite: 24.4
   provenance:
     mcp: derived
   regulatory:
@@ -171,8 +191,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 14.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 43.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Rael's agent-facing commerce interface. The store implements the Universal Commerce Protocol (UCP) 2026-04-08 and exposes it over MCP at https://www.getrael.com/api/ucp/mcp. An anonymous tools/list re
@@ -172,6 +176,26 @@ common:
   title: ''
   type: Documentation
   url: https://www.getrael.com/agents.md
+- group: commercial
+  href: https://artifacts.apis.io/rael/terms/rael-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/rael-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/rael/privacy/rael-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/rael-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/rael/eligibility/rael-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/rael-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/rael/ai-preferences/rael-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/rael-ai-preferences.yml
 created: '2026-08-26'
 description: 'Rael is a holistic personal-care brand founded in 2017 by three Korean-American women and led by co-founder and CEO Yanghee Paik, selling organic-cotton period care, intimate care, skincare and cycle supplements direct to consumers at getrael.com and through Target, Amazon, Walmart and Thrive Market. Rael runs no developer program, publishes no OpenAPI and ships no SDK — but its storefront serves two live, anonymous, machine-readable contracts on its own domain. The first is an agentic commerce surface Rael documents itself: a hand-written llms.txt and agents.md, a Universal Commerce Protocol merchant profile at /.well-known/ucp declaring UCP 2026-04-08, and an MCP endpoint at /api/ucp/mcp that answers tools/list with thirteen catalog, cart, checkout and order tools carrying full JSON Schema inputs and a required idempotency key on checkout completion. The second is the Shopify Storefront GraphQL API at /api/graphql, fully introspectable without a credential — 422 types, 34
   queries and 41 mutations resolving against Rael''s own catalog.'
@@ -188,12 +212,12 @@ network: true
 overview: 'Rael is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Retail, E-Commerce, Consumer Goods, and Health and Wellness.
 
 
-  Rael''s developer surface includes authentication, support, engineering blog, signup flow, documentation, and 21 more developer resources.'
+  Rael''s developer surface includes authentication, support, engineering blog, signup flow, documentation, and 25 more developer resources.'
 plans:
 - name: Rael Plans Pricing
   plan_count: 0
   slug: rael-plans-pricing
-random_paper: 12
+random_paper: 4
 rate_limits:
 - limit_count: 0
   name: Rael Rate Limits
@@ -205,9 +229,20 @@ scopes:
   summary_line: 4 scopes
 score:
   band: thin
-  composite: 28.3
+  composite: 29.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 26.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 29.22
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -215,13 +250,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 10.4
+    contract_quality: 11.9
     developer_ergonomics: 30.4
     discoverability: 75.0
     operational_transparency: 0.0
-  previous_composite: 28.3
+  previous_composite: 29.2
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -231,9 +266,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

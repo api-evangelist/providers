@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -111,6 +115,16 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/carserv-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/carserv/terms/carserv-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/carserv-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/carserv/data-license/carserv-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/carserv-data-license.yml
 created: '2026-07-17'
 description: 'CarServ was auto repair shop management software — marketed as "the operating system for auto repair" — used by single-site shops and multi-location repair groups to run repair orders, Digital Vehicle Inspections, technician and service advisor workflows, customer communication and payments. The company was backed by Techstars. It is no longer operating: carserv.com returned HTTP 410 Gone through late 2024 and now resolves to a registrar parking page delegated to Afternic name servers. CarServ shipped a read-only JSON:API v2 "Public API" covering repair orders, customers, vehicles, appointments, inspections, operations and their part, labor and sublet line items, authenticated by exchanging an API key and secret for a JWT bearer token. No OpenAPI definition, developer portal or documentation survives; this profile reconstructs the historical API contract from the company''s own open-source Ruby client library, which remains public on GitHub.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/carserv.png
@@ -122,13 +136,13 @@ network: true
 overview: 'CarServ is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Automotive, Auto Repair, Shop Management, and Vehicle Inspection.
 
 
-  CarServ''s developer surface includes authentication and 14 more developer resources.'
-random_paper: 14
+  CarServ''s developer surface includes authentication and 16 more developer resources.'
+random_paper: 4
 score:
   band: minimal
   composite: 0.0
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -151,9 +165,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -162,11 +176,11 @@ score:
 screenshot: https://apis.io/screenshots/carserv/carserv-2026-07-25T204649.png
 security:
 - kind: authentication
-  name: Carserv Authentication
+  name: CarServ Authentication
   slug: carserv-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Carserv Domain Security
+  name: CarServ Domain Security
   slug: carserv-domain-security
   summary_line: TLSv1.3
 slug: carserv

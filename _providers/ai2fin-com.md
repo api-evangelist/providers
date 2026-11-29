@@ -14,20 +14,23 @@ agent_readiness:
   band: agent-ready
   band_gated_from: agent-native
   dimensions:
-    agent_card: conformant
+    agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,17 +38,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 55.6
-  scored_at: '2026-11-06'
+  score: 50.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 39
+- acting_count: 38
   human_in_the_loop: 0
-  name: Ai2Fin Com Agentic Access
+  name: AI2Fin Agentic Access
   operation_count: 71
   slug: ai2fin-com-agentic-access
-  summary_line: 71 operations · 39 acting
+  summary_line: 71 operations · 38 acting
 api_count: 1
 apis:
 - baseURL: https://api.ai2fin.com
@@ -105,6 +109,7 @@ apis:
   slug: ai2fin-com-gst-tax-api
 - baseURL: https://api.ai2fin.com
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Model Context Protocol endpoints for AI integrations. Finance MCP server with 65+ tools for expense tracking, tax deductions, bill management, and financial analysis. Supports OAuth (JWT) and API key '
   name: AI2Fin MCP Server API
   slug: ai2fin-com-mcp-server-api
@@ -133,7 +138,7 @@ apis:
   description: Vehicle registration and business trip tracking
   name: AI2Fin Travel & Vehicles API
   slug: ai2fin-com-travel-vehicles-api
-artifact_total: 34
+artifact_total: 51
 common:
 - group: agent
   href: https://artifacts.apis.io/ai2fin-com/agentic-access/ai2fin-com-agentic-access.yml
@@ -311,6 +316,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://ai2fin.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/ai2fin-com/terms/ai2fin-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai2fin-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai2fin-com/compliance/ai2fin-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/ai2fin-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/ai2fin-com/eligibility/ai2fin-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai2fin-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ai2fin-com/ai-preferences/ai2fin-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ai2fin-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai2fin-com/data-license/ai2fin-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai2fin-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -328,24 +358,75 @@ created: '2026-11-01'
 description: Track and categorise transactions, find tax deductions and estimate what you owe with 2Fin. Intelligent money tools in every country. Start free today. 2Fin is a tax and money app for employees, sole traders and people who are both, available in every country — plus freelancers, students, property investors and small businesses.
 image: https://ai2fin.com/logo.png
 json_schemas:
+- name: AnalyticsSummary
+  property_count: 6
+  slug: ai2fin-com-analytics-summary
+- name: AuthResponse
+  property_count: 3
+  slug: ai2fin-com-auth-response
 - name: BankTransaction
   property_count: 13
   slug: ai2fin-com-bank-transaction
 - name: BillPatternInput
   property_count: 7
   slug: ai2fin-com-bill-pattern-input
+- name: CategoryInput
+  property_count: 6
+  slug: ai2fin-com-category-input
+- name: Category
+  property_count: 7
+  slug: ai2fin-com-category
 - name: CategorySet
   property_count: 12
   slug: ai2fin-com-category-set
+- name: ChatConversation
+  property_count: 5
+  slug: ai2fin-com-chat-conversation
+- name: ChatFile
+  property_count: 4
+  slug: ai2fin-com-chat-file
+- name: ChatMessage
+  property_count: 6
+  slug: ai2fin-com-chat-message
 - name: CustomRuleInput
   property_count: 7
   slug: ai2fin-com-custom-rule-input
+- name: Expense
+  property_count: 7
+  slug: ai2fin-com-expense
+- name: Pagination
+  property_count: 4
+  slug: ai2fin-com-pagination
+- name: ReceiptAnalysis
+  property_count: 3
+  slug: ai2fin-com-receipt-analysis
+- name: ReceiptExtractedData
+  property_count: 7
+  slug: ai2fin-com-receipt-extracted-data
+- name: SubscriptionStatus
+  property_count: 4
+  slug: ai2fin-com-subscription-status
+- name: TaxCalculationResult
+  property_count: 6
+  slug: ai2fin-com-tax-calculation-result
+- name: TaxRate
+  property_count: 9
+  slug: ai2fin-com-tax-rate
 - name: TransactionCategory
   property_count: 11
   slug: ai2fin-com-transaction-category
 - name: TransactionFieldHistory
   property_count: 11
   slug: ai2fin-com-transaction-field-history
+- name: TripInput
+  property_count: 7
+  slug: ai2fin-com-trip-input
+- name: User
+  property_count: 7
+  slug: ai2fin-com-user
+- name: VehicleInput
+  property_count: 5
+  slug: ai2fin-com-vehicle-input
 jsonld:
 - class_count: 29
   name: Ai2Fin Com Context
@@ -360,21 +441,21 @@ modified: '2026-11-01'
 name: AI2Fin
 nav: Providers
 network: true
-overview: 'AI2Fin publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Analysis API, AI Assistant API, AI Services API, and 14 more. Tagged areas include Finance, Tax, Personal Finance, Software-as-a-Service, and Employee Benefits.
+overview: 'AI2Fin publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AI Analysis API, AI Assistant API, AI Services API, and 14 more. Tagged areas include Finance, Tax, Personal Finance, Software-as-a-Service, and Employee Benefits.
 
 
   The AI2Fin catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AI2Fin''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 31 more developer resources.'
+  AI2Fin''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 36 more developer resources.'
 plans:
-- name: Ai2Fin Com Plans Pricing
+- name: AI2Fin Plans Pricing
   plan_count: 0
   slug: ai2fin-com-plans-pricing
-random_paper: 21
+random_paper: 23
 rate_limits:
 - limit_count: 0
-  name: Ai2Fin Com Rate Limits
+  name: AI2Fin Rate Limits
   slug: ai2fin-com-rate-limits
 rules:
 - authorship: generated
@@ -390,29 +471,52 @@ rules:
     warn: 1
   slug: ai2fin-com-rules
 scopes:
-- name: Ai2Fin Com Scopes
+- name: AI2Fin Scopes
   scope_count: 0
   slug: ai2fin-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 42.7
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.23
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.6
+  delta: 0.0
   facets:
-    access_clarity: 27.6
+    access_clarity: 53.2
     contract_governance: 22.0
-    contract_quality: 60.8
-    developer_ergonomics: 41.0
-    discoverability: 65.8
-    operational_transparency: 7.9
-  previous_composite: 53.3
+    contract_quality: 69.0
+    developer_ergonomics: 63.6
+    discoverability: 93.3
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 58.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -428,29 +532,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 38.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 45.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Ai2Fin Com Authentication
+  name: AI2Fin Authentication
   slug: ai2fin-com-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Ai2Fin Com Domain Security
+  name: AI2Fin Domain Security
   slug: ai2fin-com-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Ai2Fin Com Vulnerability Disclosure
+  name: AI2Fin Vulnerability Disclosure
   slug: ai2fin-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ai2Fin Com Trust Center
+  name: AI2Fin Trust Center
   slug: ai2fin-com-trust-center
   summary_line: SOC 2, ISO 27001, PCI DSS, GDPR
 slug: ai2fin-com

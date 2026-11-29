@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.1
-  scored_at: '2026-11-06'
+  score: 30.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: The Suunto Cloud API (also called the Integration API) gives approved partners OAuth2-authorized access to a Suunto App user's workout and daily-activity data. Workouts are delivered as FIT files carr
@@ -177,6 +181,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/liesheng-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/liesheng/terms/liesheng-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/liesheng-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/liesheng/privacy/liesheng-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/liesheng-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/liesheng/eligibility/liesheng-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/liesheng-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/liesheng/ai-preferences/liesheng-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/liesheng-ai-preferences.yml
 created: '2026-07-17'
 description: Liesheng Group (猎声集团 / Liesheng Technology) is a Dongguan, Guangdong based consumer-electronics company founded on 25 May 2015 as one of Xiaomi's first ecosystem-chain suppliers. It operates as a global ODM/OEM solution provider — it engineered the Redmi AirDots true-wireless earbuds — while building its own brand portfolio, and reaches customers in more than 100 countries and regions. Liesheng launched the HAYLOU brand of wireless audio, smart wearables, bone- conduction headphones and microphones in 2017, and in 2022 acquired SUUNTO, the 85-year-old Finnish premium sports-watch and outdoor-instrument brand, in the same year it raised a B round led by Cathay Capital and a B+ round led by Amer Sports. Liesheng publishes no corporate API of its own; its developer surface is the Suunto Cloud API (Integration API), a partner-gated OAuth2 workout and daily-activity data API served through the Suunto API Zone.
 image: https://liesheng.cc/phone/images/logo.png
@@ -195,31 +219,42 @@ overview: 'Liesheng Group is listed with 2 APIs on the [APIs.io](https://apis.io
   The Liesheng Group catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Liesheng Group''s developer surface includes support, documentation, API reference, getting-started guide, signup flow, authentication, sandbox, and 20 more developer resources.'
-random_paper: 7
+  Liesheng Group''s developer surface includes support, documentation, API reference, getting-started guide, signup flow, authentication, sandbox, and 24 more developer resources.'
+random_paper: 15
 scopes:
-- name: Liesheng Scopes
+- name: Liesheng Group Scopes
   scope_count: 1
   slug: liesheng-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 45.2
+  composite: 45.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    base: 42.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.39
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.0
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 61.9
     discoverability: 75.0
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -227,7 +262,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 44.2
+  previous_composite: 45.4
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -236,9 +271,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 32.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -247,11 +282,11 @@ score:
 screenshot: https://apis.io/screenshots/liesheng/liesheng-2026-07-25T225031.png
 security:
 - kind: authentication
-  name: Liesheng Authentication
+  name: Liesheng Group Authentication
   slug: liesheng-authentication
   summary_line: oauth2/apiKey/http · 3 schemes
 - kind: domain-security
-  name: Liesheng Domain Security
+  name: Liesheng Group Domain Security
   slug: liesheng-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: liesheng

@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Proxy API exposing public procurement data from pncp.gov.br without access restrictions.
@@ -51,6 +55,7 @@ apis:
   slug: pncp-api
 - baseURL: https://api.pncp.dev
   baseurl_source: declared
+  conformant_ops: 0
   description: 'pncp-dev API as documented publicly: 4 operations. Contract generated from the documentation by API Evangelist (2026-10-30); not the provider''s own document.'
   name: pncp-dev API
   slug: pncp-dev-api
@@ -167,6 +172,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://pncp.dev/privacidade
+- group: commercial
+  href: https://artifacts.apis.io/pncp-dev/terms/pncp-dev-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pncp-dev-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pncp-dev/privacy/pncp-dev-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pncp-dev-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/pncp-dev/data-license/pncp-dev-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pncp-dev-data-license.yml
 coverage:
   checked: '2026-10-31'
   detail: Documentation is public but no machine-readable spec (OpenAPI, AsyncAPI, GraphQL, etc.) is published.
@@ -202,15 +222,15 @@ overview: 'pncp-dev is listed with 2 APIs on the [APIs.io](https://apis.io/) net
   The pncp-dev catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  pncp-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 19 more developer resources.'
+  pncp-dev''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 22 more developer resources.'
 plans:
-- name: Pncp Dev Plans Pricing
+- name: pncp-dev Plans Pricing
   plan_count: 4
   slug: pncp-dev-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Pncp Dev Rate Limits
+  name: pncp-dev Rate Limits
   slug: pncp-dev-rate-limits
 rules:
 - authorship: generated
@@ -226,28 +246,39 @@ rules:
     warn: 1
   slug: pncp-dev-rules
 scopes:
-- name: Pncp Dev Scopes
+- name: pncp-dev Scopes
   scope_count: 0
   slug: pncp-dev-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.8
+  band: developing
+  composite: 45.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.26
+      facet: regulatory
+      mean: 13.3
+      score: 28.4
+      weight: 0.15
+    base: 42.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.01
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 33
     catalog_earned: 72.2
     catalog_earned_first_party: 24.0
     catalog_gap: 42.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 19.0
-    developer_ergonomics: 26.2
-    discoverability: 56.7
-    operational_transparency: 39.5
+    contract_quality: 21.2
+    developer_ergonomics: 40.5
+    discoverability: 66.7
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -255,7 +286,13 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 45.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.0
   provenance:
     conformance: derived
     contracts:
@@ -269,10 +306,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -280,11 +317,11 @@ score:
 screenshot: https://apis.io/screenshots/pncp-dev/pncp-dev-2026-11-03T141328.png
 security:
 - kind: authentication
-  name: Pncp Dev Authentication
+  name: pncp-dev Authentication
   slug: pncp-dev-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Pncp Dev Domain Security
+  name: pncp-dev Domain Security
   slug: pncp-dev-domain-security
   summary_line: TLSv1.3
 slug: pncp-dev

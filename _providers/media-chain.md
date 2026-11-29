@@ -73,7 +73,7 @@ overview: 'Media Chain is profiled on the [APIs.io](https://apis.io/) network. T
 
 
   Media Chain''s developer surface includes documentation, CLI, and 9 more developer resources.'
-random_paper: 16
+random_paper: 6
 screenshot: https://apis.io/screenshots/media-chain/media-chain-2026-08-07T172331.png
 slug: media-chain
 tags:

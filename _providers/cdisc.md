@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,24 +22,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.0
-  scored_at: '2026-11-06'
+  score: 28.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -87,8 +91,8 @@ apis:
   description: The About API from Cdisc — 1 operation(s) for about.
   name: Cdisc About API
   slug: cdisc-about-api
-- baseURL: https://library.cdisc.org/api
-  baseurl_source: declared
+- baseURL: https://virtserver.swaggerhub.com/CDISC1/cdisc-library/1.5
+  baseurl_source: contract
   description: The Analysis Results Standards (ARS) API from Cdisc — 17 operation(s) for analysis results standards (ars).
   name: Cdisc Analysis Results Standards (ARS) API
   slug: cdisc-analysis-results-standards-ars-api
@@ -126,6 +130,11 @@ collections:
   name: CDISC Library ADaM Terminology API
   slug: open-cdisc-terminology-api
 common:
+- group: other
+  href: https://artifacts.apis.io/cdisc/capabilities/cdisc-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/cdisc-capability-edges.yml
 - group: build
   title: ''
   type: PostmanWorkspace
@@ -303,6 +312,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.cdisc.org/privacy-policy
+- group: commercial
+  href: https://artifacts.apis.io/cdisc/terms/cdisc-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cdisc-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cdisc/privacy/cdisc-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cdisc-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cdisc/eligibility/cdisc-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cdisc-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cdisc/data-license/cdisc-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cdisc-data-license.yml
 created: '2026-04-07'
 description: CDISC Library uses linked data and a REST API to deliver CDISC standards metadata to software applications that automate standards-based processes. CDISC Library provides access to new relationships between standards as well as a substantially increased number of versioned CDISC standards and controlled terminology packages.
 finops:
@@ -328,18 +357,18 @@ modified: '2026-09-17'
 name: Cdisc
 nav: Providers
 network: true
-overview: 'Cdisc publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including ADaM API, Biomedical Concepts API, CDASH API, and 8 more. Tagged areas include Clinical Trials, Standards, Life Sciences, Pharma, and Healthcare.
+overview: 'Cdisc publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including ADaM API, Biomedical Concepts API, CDASH API, and 8 more. Tagged areas include Clinical Trials, Standards, Life Sciences, Pharma, and Healthcare.
 
 
   The Cdisc catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Cdisc''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, changelog, signup flow, and 32 more developer resources.'
+  Cdisc''s developer surface includes authentication, developer portal, getting-started guide, documentation, support, changelog, signup flow, and 37 more developer resources.'
 plans:
 - name: Cdisc Plans Pricing
   plan_count: 0
   slug: cdisc-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 0
   name: Cdisc Rate Limits
@@ -358,9 +387,26 @@ rules:
   slug: cdisc-jsonschema-spectral-rules
 score:
   band: developing
-  composite: 49.6
+  composite: 51.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 12.1
+      score: 18.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.94
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -368,13 +414,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 14.4
-    contract_quality: 57.6
+    contract_quality: 65.4
     developer_ergonomics: 69.6
     discoverability: 66.1
-    operational_transparency: 39.5
-  previous_composite: 49.6
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 51.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -390,9 +442,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 23.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

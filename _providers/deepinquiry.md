@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 38.5
-  scored_at: '2026-11-06'
+  score: 43.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Deepinquiry Agentic Access
+  name: DeepInquiry Verified Facts API (Machine Accountability Corp) Agentic Access
   operation_count: 4
   slug: deepinquiry-agentic-access
   summary_line: 4 operations
@@ -62,7 +66,7 @@ apis:
   description: Semantic search across the corpus.
   name: DeepInquiry Verified Facts API (Machine Accountability Corp) Search API
   slug: deepinquiry-search-api
-artifact_total: 14
+artifact_total: 15
 common:
 - group: agent
   href: https://artifacts.apis.io/deepinquiry/agentic-access/deepinquiry-agentic-access.yml
@@ -186,8 +190,41 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.deepinquiry.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/deepinquiry/terms/deepinquiry-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/deepinquiry-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/deepinquiry/privacy/deepinquiry-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/deepinquiry-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/deepinquiry/eligibility/deepinquiry-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/deepinquiry-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/deepinquiry/ai-preferences/deepinquiry-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/deepinquiry-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/deepinquiry/data-license/deepinquiry-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/deepinquiry-data-license.yml
 created: '2026-10-17'
 description: DeepInquiry Verified Facts API (Machine Accountability Corp) provides a curated, verifiable fact database accessible via a RESTful API. Each fact is cross‑checked against multiple sources, cited, dated, and cryptographically signed, offering users trustworthy data for applications ranging from research to product development. The service includes tiered pricing, API key authentication, and detailed usage limits, ensuring both free access for low‑volume needs and scalable plans for enterprise integration.
+finops:
+- has_sources: true
+  method: derived
+  name: DeepInquiry Verified Facts API (Machine Accountability Corp) Finops
+  primary_unit: ''
+  service_category: ''
+  slug: deepinquiry-finops
+  template: true
 image: https://www.deepinquiry.ai/opengraph-image?01749e82229af5bc
 json_schemas:
 - name: FactList
@@ -216,21 +253,21 @@ modified: '2026-10-17'
 name: DeepInquiry Verified Facts API (Machine Accountability Corp)
 nav: Providers
 network: true
-overview: 'DeepInquiry Verified Facts API (Machine Accountability Corp) publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Facts API and Search API. Tagged areas include Company, Facts, Verification, and Data.
+overview: 'DeepInquiry Verified Facts API (Machine Accountability Corp) publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Facts API and Search API. Tagged areas include Company, Facts, Verification, and Data.
 
 
   The DeepInquiry Verified Facts API (Machine Accountability Corp) catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  DeepInquiry Verified Facts API (Machine Accountability Corp)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 21 more developer resources.'
+  DeepInquiry Verified Facts API (Machine Accountability Corp)''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, and 26 more developer resources.'
 plans:
-- name: Deepinquiry Plans Pricing
+- name: DeepInquiry Verified Facts API (Machine Accountability Corp) Plans Pricing
   plan_count: 5
   slug: deepinquiry-plans-pricing
-random_paper: 23
+random_paper: 3
 rate_limits:
 - limit_count: 4
-  name: Deepinquiry Rate Limits
+  name: DeepInquiry Verified Facts API (Machine Accountability Corp) Rate Limits
   slug: deepinquiry-rate-limits
 rules:
 - authorship: generated
@@ -246,24 +283,35 @@ rules:
     warn: 1
   slug: deepinquiry-rules
 score:
-  band: developing
-  composite: 47.0
+  band: strong
+  composite: 57.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 56.63
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.16
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 35
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 66.9
-    developer_ergonomics: 26.2
-    discoverability: 66.7
-    operational_transparency: 31.6
-  previous_composite: 54.9
+    contract_quality: 74.1
+    developer_ergonomics: 40.5
+    discoverability: 83.3
+    operational_transparency: 28.6
+  previous_composite: 57.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -278,10 +326,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
@@ -289,11 +337,11 @@ score:
 screenshot: https://apis.io/screenshots/deepinquiry/deepinquiry-2026-11-03T130427.png
 security:
 - kind: authentication
-  name: Deepinquiry Authentication
+  name: DeepInquiry Verified Facts API (Machine Accountability Corp) Authentication
   slug: deepinquiry-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Deepinquiry Domain Security
+  name: DeepInquiry Verified Facts API (Machine Accountability Corp) Domain Security
   slug: deepinquiry-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: deepinquiry

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -53,23 +57,50 @@ api_count: 1
 apis:
 - baseURL: https://opendataapi.dmi.dk/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Quality-checked climate data at multiple aggregation levels.
   name: Danish Meteorological Institutes Climate Data API
+  phrasing_intents:
+  - id: listClimateStationValues
+    intent: List climate station values
+    question: What temperature and precipitation did a DMI weather station record?
+  phrasing_ops: 1
   slug: danish-meteorological-institutes-climatedata-api
 - baseURL: https://opendataapi.dmi.dk/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Lightning strike observations.
   name: Danish Meteorological Institutes Lightning Data API
+  phrasing_intents:
+  - id: listLightningObservations
+    intent: List lightning strike observations
+    question: Where were lightning strikes detected in the DMI area?
+  phrasing_ops: 1
   slug: danish-meteorological-institutes-lightningdata-api
 - baseURL: https://opendataapi.dmi.dk/v2
   baseurl_source: declared
+  conformant_ops: 2
   description: Raw weather observations from Danish and Greenlandic stations.
   name: Danish Meteorological Institutes Met Obs API
+  phrasing_intents:
+  - id: listMetObservations
+    intent: List weather observations from stations
+    question: What temperature and wind speed were recorded at a weather station on a given day?
+  - id: listMetStations
+    intent: List weather stations
+    question: Which weather stations are located in a given bounding box?
+  phrasing_ops: 2
   slug: danish-meteorological-institutes-metobs-api
 - baseURL: https://opendataapi.dmi.dk/v2
   baseurl_source: declared
+  conformant_ops: 1
   description: Sea-level and water-temperature observations.
   name: Danish Meteorological Institutes Ocean Obs API
+  phrasing_intents:
+  - id: listOceanObservations
+    intent: List sea-level and water-temperature observations
+    question: Can I get sea-level and water-temperature readings from a buoy?
+  phrasing_ops: 1
   slug: danish-meteorological-institutes-oceanobs-api
 artifact_total: 21
 collections:
@@ -89,6 +120,11 @@ collections:
   name: DMI Open Data API
   slug: open-dmi-open-data-api
 common:
+- group: other
+  href: https://artifacts.apis.io/danish-meteorological-institutes/capabilities/danish-meteorological-institutes-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/danish-meteorological-institutes-capability-edges.yml
 - group: commercial
   href: https://artifacts.apis.io/danish-meteorological-institutes/plans/danish-meteorological-institutes-plans-pricing.yml
   title: ''
@@ -186,18 +222,18 @@ modified: '2026-05-19'
 name: Danish Meteorological Institutes
 nav: Providers
 network: true
-overview: 'Danish Meteorological Institutes publishes 4 API contracts indexed on the [APIs.io](https://apis.io/) network, including Climate Data API, Lightning Data API, Met Obs API, and 1 more. Tagged areas include Climate, Environment, Lightning, Meteorological, and Ocean.
+overview: 'Danish Meteorological Institutes publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 4 APIs, including Climate Data API, Lightning Data API, Met Obs API, and 1 more. Tagged areas include Climate, Environment, Lightning, Meteorological, and Ocean.
 
 
   The Danish Meteorological Institutes catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Danish Meteorological Institutes'' developer surface includes authentication and 14 more developer resources.'
+  Danish Meteorological Institutes'' developer surface includes authentication and 15 more developer resources.'
 plans:
 - name: Danish Meteorological Institutes Plans Pricing
   plan_count: 3
   slug: danish-meteorological-institutes-plans-pricing
-random_paper: 19
+random_paper: 3
 rate_limits:
 - limit_count: 5
   name: Danish Meteorological Institutes Rate Limits
@@ -228,9 +264,20 @@ rules:
   slug: dmi-open-data-api-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 31.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    base: 29.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.25
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 19
     catalog_earned: 66.0
     catalog_earned_first_party: 0.0
     catalog_gap: 49.0
@@ -238,19 +285,19 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 56.7
+    contract_quality: 63.7
     developer_ergonomics: 0.0
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
     - nordics
-  previous_composite: 29.8
+  previous_composite: 31.3
   provenance:
     agentic_access: derived
     contracts:
@@ -264,8 +311,8 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.1
-  scored_at: '2026-11-06'
+  score: 14.8
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 common:
@@ -155,6 +159,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/jetblue
+- group: commercial
+  href: https://artifacts.apis.io/jetblue/terms/jetblue-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/jetblue-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/jetblue/privacy/jetblue-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/jetblue-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/jetblue/eligibility/jetblue-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/jetblue-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/jetblue/ai-preferences/jetblue-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/jetblue-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/jetblue/data-license/jetblue-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/jetblue-data-license.yml
 created: '2026-07-28'
 description: 'JetBlue Airways (IATA code B6) is a New York-headquartered low-cost United States carrier flying across the U.S., Caribbean, Latin America and Europe, with hubs and focus cities at JFK, Boston, Fort Lauderdale, Orlando and San Juan. In the travel distribution chain JetBlue sits as an inventory owner that sells through three channels: its own direct consumer surface (jetblue.com, the JetBlue app and the TrueBlue loyalty program), the legacy GDS channel where it files fares, seats and EMDs and settles through ARC in the U.S. and IATA BSPs internationally, and an IATA New Distribution Capability program that reaches agencies through GDS/NDC aggregators, corporate booking tools and online booking platforms. JetBlue publishes no public developer portal, no API reference and no downloadable OpenAPI or NDC schema: developer.jetblue.com, developers.jetblue.com and docs.jetblue.com do not resolve, api.jetblue.com answers 404 at every probed path, and the 361-URL public sitemap contains
   no developer or API page. The only published distribution surface is the travel-agent policy section at jetblue.com/travel-agents, including an NDC program page that states JetBlue supplies NDC API documentation, schema and message samples and certification guidelines to onboarded partners only, after business use-case submission, onboarding and certification testing. Selling JetBlue requires ARC accreditation in the U.S. or IATA accreditation plus local BSP participation abroad; JetBlue states it works with only a few OTAs and is not accepting new applications. Public docs, accreditation required, no self-serve access, and no exit path.'
@@ -171,18 +200,29 @@ network: true
 overview: 'JetBlue is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Travel, United States, Aviation, Airlines, and Distribution.
 
 
-  JetBlue''s developer surface includes authentication, documentation, legal docs, support, and 22 more developer resources.'
-random_paper: 3
+  JetBlue''s developer surface includes authentication, documentation, legal docs, support, and 27 more developer resources.'
+random_paper: 19
 scopes:
-- name: Jetblue Scopes
+- name: JetBlue Scopes
   scope_count: 7
   slug: jetblue-scopes
   summary_line: 7 scopes · authorizationCode/implicit/deviceCode
 score:
   band: emerging
-  composite: 21.9
+  composite: 24.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 20.48
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.25
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 16
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -190,12 +230,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 31.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 48.2
-    operational_transparency: 13.2
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -203,7 +243,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 21.9
+  previous_composite: 24.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -213,8 +253,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -223,15 +263,15 @@ score:
 screenshot: https://apis.io/screenshots/jetblue/jetblue-2026-08-07T171000.png
 security:
 - kind: authentication
-  name: Jetblue Authentication
+  name: JetBlue Authentication
   slug: jetblue-authentication
   summary_line: openIdConnect/oauth2 · 1 scheme
 - kind: domain-security
-  name: Jetblue Domain Security
+  name: JetBlue Domain Security
   slug: jetblue-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Jetblue Vulnerability Disclosure
+  name: JetBlue Vulnerability Disclosure
   slug: jetblue-vulnerability-disclosure
   summary_line: Hackerone · contact published
 slug: jetblue

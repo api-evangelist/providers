@@ -1,47 +1,53 @@
 ---
 access_model:
-  confidence: low
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
   public: false
   source:
   - plans
+  - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: documented
     event_surface_described: false
-    idempotency: false
-    mcp_server: false
+    idempotency: verified
+    markdown_negotiation: na
+    mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
-    pagination_ratio: na
+    pagination_ratio: paginated
     protected_resource_metadata: false
-    rate_limit_signal: derived
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 15.4
-  scored_at: '2026-11-06'
+  score: 34.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 43
   human_in_the_loop: 0
-  name: Amazon Vpc Lattice Agentic Access
+  name: Amazon VPC Lattice Agentic Access
   operation_count: 73
   slug: amazon-vpc-lattice-agentic-access
   summary_line: 73 operations · 43 acting
@@ -412,7 +418,7 @@ apis:
   description: The Update Service API from Amazon VPC Lattice — 1 operation(s) for update service.
   name: Amazon VPC Lattice Update Service API
   slug: amazon-vpc-lattice-update-service-api
-artifact_total: 161
+artifact_total: 310
 collections:
 - collection_type: open
   name: Amazon VPC Lattice BatchUpdateRule API
@@ -637,6 +643,127 @@ collections:
   name: Amazon VPC Lattice
   slug: open-amazon-vpc-lattice
 common:
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/rules/amazon-vpc-lattice-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-vpc-lattice-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/rules/amazon-vpc-lattice-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-vpc-lattice-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/json-ld/amazon-vpc-lattice-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-vpc-lattice-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/vocabulary/amazon-vpc-lattice-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-vpc-lattice-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/data-model/amazon-vpc-lattice-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-vpc-lattice-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-vpc-lattice/cli/amazon-vpc-lattice-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-vpc-lattice-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-vpc-lattice/changelog/amazon-vpc-lattice-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-vpc-lattice-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/conventions/amazon-vpc-lattice-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-vpc-lattice-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/conventions/amazon-vpc-lattice-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-vpc-lattice-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/lifecycle/amazon-vpc-lattice-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-vpc-lattice-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/errors/amazon-vpc-lattice-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-vpc-lattice-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-vpc-lattice/conformance/amazon-vpc-lattice-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-vpc-lattice-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-vpc-lattice/llms/amazon-vpc-lattice-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-vpc-lattice-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-vpc-lattice/mcp/amazon-vpc-lattice-mcp.yml
+  title: ''
+  type: MCPServer
+  url: mcp/amazon-vpc-lattice-mcp.yml
+- group: auth
+  href: https://artifacts.apis.io/amazon-vpc-lattice/well-known/amazon-vpc-lattice-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-vpc-lattice-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-vpc-lattice/well-known/amazon-vpc-lattice-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-vpc-lattice-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpc-lattice/hosts/amazon-vpc-lattice-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-vpc-lattice-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpc-lattice/vendors/amazon-vpc-lattice-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-vpc-lattice-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-vpc-lattice/packages/amazon-vpc-lattice-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-vpc-lattice-packages.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-vpc-lattice/packages/amazon-vpc-lattice-packages.yml
+  title: ''
+  type: Packages
+  url: packages/amazon-vpc-lattice-packages.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: auth
+  href: https://artifacts.apis.io/amazon-vpc-lattice/authentication/amazon-vpc-lattice-authentication.yml
+  title: ''
+  type: Authentication
+  url: authentication/amazon-vpc-lattice-authentication.yml
 - group: operate
   href: https://artifacts.apis.io/amazon-vpc-lattice/rate-limits/amazon-vpc-lattice-rate-limits.yml
   title: ''
@@ -725,19 +852,36 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/aws
-- group: design
+- group: commercial
+  href: https://artifacts.apis.io/amazon-vpc-lattice/terms/amazon-vpc-lattice-terms-of-service.yml
   title: ''
-  type: SpectralRules
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-vpc-lattice/refs/heads/main/rules/amazon-vpc-lattice-spectral-rules.yml
-- group: design
+  type: UsageTerms
+  url: terms/amazon-vpc-lattice-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpc-lattice/privacy/amazon-vpc-lattice-privacy-policy.yml
   title: ''
-  type: Vocabulary
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-vpc-lattice/refs/heads/main/vocabulary/amazon-vpc-lattice-vocabulary.yaml
+  type: DataProcessing
+  url: privacy/amazon-vpc-lattice-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpc-lattice/compliance/amazon-vpc-lattice-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/amazon-vpc-lattice-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-vpc-lattice/eligibility/amazon-vpc-lattice-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/amazon-vpc-lattice-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/amazon-vpc-lattice/ai-preferences/amazon-vpc-lattice-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/amazon-vpc-lattice-ai-preferences.yml
 created: '2026-03-16'
 description: Amazon VPC Lattice is an application networking service that consistently connects, monitors, and secures communications between your services, helping you to improve productivity so that your developers can focus on building features that matter to your business. It simplifies service-to-service connectivity and security across VPCs and accounts.
 examples:
 - key_count: 2
-  name: Amazon Vpc Lattice Example
+  name: Amazon VPC Lattice Example
   slug: amazon-vpc-lattice-example
 features:
 - description: Automate operational tasks with Amazon VPC Lattice.
@@ -747,18 +891,461 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Amazon Vpc Lattice Finops
+  name: Amazon VPC Lattice Finops
   primary_unit: gb
   service_category: ''
   slug: amazon-vpc-lattice-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/amazon-vpc-lattice.png
+json_schemas:
+- name: BatchUpdateRuleRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-batch-update-rule-request
+- name: BatchUpdateRuleResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-batch-update-rule-response
+- name: CreateAccessLogSubscriptionRequest
+  property_count: 5
+  slug: amazon-vpc-lattice-create-access-log-subscription-request
+- name: CreateAccessLogSubscriptionResponse
+  property_count: 6
+  slug: amazon-vpc-lattice-create-access-log-subscription-response
+- name: CreateListenerRequest
+  property_count: 7
+  slug: amazon-vpc-lattice-create-listener-request
+- name: CreateListenerResponse
+  property_count: 8
+  slug: amazon-vpc-lattice-create-listener-response
+- name: CreateResourceConfigurationRequest
+  property_count: 13
+  slug: amazon-vpc-lattice-create-resource-configuration-request
+- name: CreateResourceConfigurationResponse
+  property_count: 17
+  slug: amazon-vpc-lattice-create-resource-configuration-response
+- name: CreateResourceGatewayRequest
+  property_count: 9
+  slug: amazon-vpc-lattice-create-resource-gateway-request
+- name: CreateResourceGatewayResponse
+  property_count: 10
+  slug: amazon-vpc-lattice-create-resource-gateway-response
+- name: CreateRuleRequest
+  property_count: 8
+  slug: amazon-vpc-lattice-create-rule-request
+- name: CreateRuleResponse
+  property_count: 6
+  slug: amazon-vpc-lattice-create-rule-response
+- name: CreateServiceNetworkRequest
+  property_count: 5
+  slug: amazon-vpc-lattice-create-service-network-request
+- name: CreateServiceNetworkResourceAssociationRequest
+  property_count: 5
+  slug: amazon-vpc-lattice-create-service-network-resource-association-request
+- name: CreateServiceNetworkResourceAssociationResponse
+  property_count: 5
+  slug: amazon-vpc-lattice-create-service-network-resource-association-response
+- name: CreateServiceNetworkResponse
+  property_count: 5
+  slug: amazon-vpc-lattice-create-service-network-response
+- name: CreateServiceNetworkServiceAssociationRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-create-service-network-service-association-request
+- name: CreateServiceNetworkServiceAssociationResponse
+  property_count: 6
+  slug: amazon-vpc-lattice-create-service-network-service-association-response
+- name: CreateServiceNetworkVpcAssociationRequest
+  property_count: 7
+  slug: amazon-vpc-lattice-create-service-network-vpc-association-request
+- name: CreateServiceNetworkVpcAssociationResponse
+  property_count: 7
+  slug: amazon-vpc-lattice-create-service-network-vpc-association-response
+- name: CreateServiceRequest
+  property_count: 7
+  slug: amazon-vpc-lattice-create-service-request
+- name: CreateServiceResponse
+  property_count: 9
+  slug: amazon-vpc-lattice-create-service-response
+- name: CreateTargetGroupRequest
+  property_count: 5
+  slug: amazon-vpc-lattice-create-target-group-request
+- name: CreateTargetGroupResponse
+  property_count: 6
+  slug: amazon-vpc-lattice-create-target-group-response
+- name: DeleteAccessLogSubscriptionRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-access-log-subscription-request
+- name: DeleteAccessLogSubscriptionResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-access-log-subscription-response
+- name: DeleteAuthPolicyRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-auth-policy-request
+- name: DeleteAuthPolicyResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-auth-policy-response
+- name: DeleteDomainVerificationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-domain-verification-request
+- name: DeleteDomainVerificationResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-domain-verification-response
+- name: DeleteListenerRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-delete-listener-request
+- name: DeleteListenerResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-listener-response
+- name: DeleteResourceConfigurationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-resource-configuration-request
+- name: DeleteResourceConfigurationResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-resource-configuration-response
+- name: DeleteResourceEndpointAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-resource-endpoint-association-request
+- name: DeleteResourceEndpointAssociationResponse
+  property_count: 5
+  slug: amazon-vpc-lattice-delete-resource-endpoint-association-response
+- name: DeleteResourceGatewayRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-resource-gateway-request
+- name: DeleteResourceGatewayResponse
+  property_count: 4
+  slug: amazon-vpc-lattice-delete-resource-gateway-response
+- name: DeleteResourcePolicyRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-resource-policy-request
+- name: DeleteResourcePolicyResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-resource-policy-response
+- name: DeleteRuleRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-delete-rule-request
+- name: DeleteRuleResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-rule-response
+- name: DeleteServiceNetworkRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-service-network-request
+- name: DeleteServiceNetworkResourceAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-service-network-resource-association-request
+- name: DeleteServiceNetworkResourceAssociationResponse
+  property_count: 3
+  slug: amazon-vpc-lattice-delete-service-network-resource-association-response
+- name: DeleteServiceNetworkResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-delete-service-network-response
+- name: DeleteServiceNetworkServiceAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-service-network-service-association-request
+- name: DeleteServiceNetworkServiceAssociationResponse
+  property_count: 3
+  slug: amazon-vpc-lattice-delete-service-network-service-association-response
+- name: DeleteServiceNetworkVpcAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-service-network-vpc-association-request
+- name: DeleteServiceNetworkVpcAssociationResponse
+  property_count: 3
+  slug: amazon-vpc-lattice-delete-service-network-vpc-association-response
+- name: DeleteServiceRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-service-request
+- name: DeleteServiceResponse
+  property_count: 4
+  slug: amazon-vpc-lattice-delete-service-response
+- name: DeleteTargetGroupRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-delete-target-group-request
+- name: DeleteTargetGroupResponse
+  property_count: 3
+  slug: amazon-vpc-lattice-delete-target-group-response
+- name: DeregisterTargetsRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-deregister-targets-request
+- name: DeregisterTargetsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-deregister-targets-response
+- name: GetAccessLogSubscriptionRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-access-log-subscription-request
+- name: GetAccessLogSubscriptionResponse
+  property_count: 8
+  slug: amazon-vpc-lattice-get-access-log-subscription-response
+- name: GetAuthPolicyRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-auth-policy-request
+- name: GetAuthPolicyResponse
+  property_count: 4
+  slug: amazon-vpc-lattice-get-auth-policy-response
+- name: GetDomainVerificationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-domain-verification-request
+- name: GetDomainVerificationResponse
+  property_count: 8
+  slug: amazon-vpc-lattice-get-domain-verification-response
+- name: GetListenerRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-get-listener-request
+- name: GetListenerResponse
+  property_count: 10
+  slug: amazon-vpc-lattice-get-listener-response
+- name: GetResourceConfigurationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-resource-configuration-request
+- name: GetResourceConfigurationResponse
+  property_count: 20
+  slug: amazon-vpc-lattice-get-resource-configuration-response
+- name: GetResourceGatewayRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-resource-gateway-request
+- name: GetResourceGatewayResponse
+  property_count: 14
+  slug: amazon-vpc-lattice-get-resource-gateway-response
+- name: GetResourcePolicyRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-resource-policy-request
+- name: GetResourcePolicyResponse
+  property_count: 1
+  slug: amazon-vpc-lattice-get-resource-policy-response
+- name: GetRuleRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-get-rule-request
+- name: GetRuleResponse
+  property_count: 9
+  slug: amazon-vpc-lattice-get-rule-response
+- name: GetServiceNetworkRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-service-network-request
+- name: GetServiceNetworkResourceAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-service-network-resource-association-request
+- name: GetServiceNetworkResourceAssociationResponse
+  property_count: 19
+  slug: amazon-vpc-lattice-get-service-network-resource-association-response
+- name: GetServiceNetworkResponse
+  property_count: 9
+  slug: amazon-vpc-lattice-get-service-network-response
+- name: GetServiceNetworkServiceAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-service-network-service-association-request
+- name: GetServiceNetworkServiceAssociationResponse
+  property_count: 15
+  slug: amazon-vpc-lattice-get-service-network-service-association-response
+- name: GetServiceNetworkVpcAssociationRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-service-network-vpc-association-request
+- name: GetServiceNetworkVpcAssociationResponse
+  property_count: 15
+  slug: amazon-vpc-lattice-get-service-network-vpc-association-response
+- name: GetServiceRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-service-request
+- name: GetServiceResponse
+  property_count: 13
+  slug: amazon-vpc-lattice-get-service-response
+- name: GetTargetGroupRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-get-target-group-request
+- name: GetTargetGroupResponse
+  property_count: 11
+  slug: amazon-vpc-lattice-get-target-group-response
+- name: ListAccessLogSubscriptionsRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-list-access-log-subscriptions-request
+- name: ListAccessLogSubscriptionsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-access-log-subscriptions-response
+- name: ListDomainVerificationsRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-list-domain-verifications-request
+- name: ListDomainVerificationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-domain-verifications-response
+- name: ListListenersRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-list-listeners-request
+- name: ListListenersResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-listeners-response
+- name: ListResourceConfigurationsRequest
+  property_count: 5
+  slug: amazon-vpc-lattice-list-resource-configurations-request
+- name: ListResourceConfigurationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-resource-configurations-response
+- name: ListResourceEndpointAssociationsRequest
+  property_count: 6
+  slug: amazon-vpc-lattice-list-resource-endpoint-associations-request
+- name: ListResourceEndpointAssociationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-resource-endpoint-associations-response
+- name: ListResourceGatewaysRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-list-resource-gateways-request
+- name: ListResourceGatewaysResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-resource-gateways-response
+- name: ListRulesRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-list-rules-request
+- name: ListRulesResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-rules-response
+- name: ListServiceNetworkResourceAssociationsRequest
+  property_count: 5
+  slug: amazon-vpc-lattice-list-service-network-resource-associations-request
+- name: ListServiceNetworkResourceAssociationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-service-network-resource-associations-response
+- name: ListServiceNetworkServiceAssociationsRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-list-service-network-service-associations-request
+- name: ListServiceNetworkServiceAssociationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-service-network-service-associations-response
+- name: ListServiceNetworkVpcAssociationsRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-list-service-network-vpc-associations-request
+- name: ListServiceNetworkVpcAssociationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-service-network-vpc-associations-response
+- name: ListServiceNetworkVpcEndpointAssociationsRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-list-service-network-vpc-endpoint-associations-request
+- name: ListServiceNetworkVpcEndpointAssociationsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-service-network-vpc-endpoint-associations-response
+- name: ListServiceNetworksRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-list-service-networks-request
+- name: ListServiceNetworksResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-service-networks-response
+- name: ListServicesRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-list-services-request
+- name: ListServicesResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-services-response
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-vpc-lattice-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-vpc-lattice-list-tags-for-resource-response
+- name: ListTargetGroupsRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-list-target-groups-request
+- name: ListTargetGroupsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-target-groups-response
+- name: ListTargetsRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-list-targets-request
+- name: ListTargetsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-list-targets-response
+- name: PutAuthPolicyRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-put-auth-policy-request
+- name: PutAuthPolicyResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-put-auth-policy-response
+- name: PutResourcePolicyRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-put-resource-policy-request
+- name: PutResourcePolicyResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-put-resource-policy-response
+- name: RegisterTargetsRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-register-targets-request
+- name: RegisterTargetsResponse
+  property_count: 2
+  slug: amazon-vpc-lattice-register-targets-response
+- name: StartDomainVerificationRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-start-domain-verification-request
+- name: StartDomainVerificationResponse
+  property_count: 5
+  slug: amazon-vpc-lattice-start-domain-verification-response
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-vpc-lattice-untag-resource-response
+- name: UpdateAccessLogSubscriptionRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-update-access-log-subscription-request
+- name: UpdateAccessLogSubscriptionResponse
+  property_count: 5
+  slug: amazon-vpc-lattice-update-access-log-subscription-response
+- name: UpdateListenerRequest
+  property_count: 3
+  slug: amazon-vpc-lattice-update-listener-request
+- name: UpdateListenerResponse
+  property_count: 8
+  slug: amazon-vpc-lattice-update-listener-response
+- name: UpdateResourceConfigurationRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-update-resource-configuration-request
+- name: UpdateResourceConfigurationResponse
+  property_count: 11
+  slug: amazon-vpc-lattice-update-resource-configuration-response
+- name: UpdateResourceGatewayRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-update-resource-gateway-request
+- name: UpdateResourceGatewayResponse
+  property_count: 8
+  slug: amazon-vpc-lattice-update-resource-gateway-response
+- name: UpdateRuleRequest
+  property_count: 6
+  slug: amazon-vpc-lattice-update-rule-request
+- name: UpdateRuleResponse
+  property_count: 7
+  slug: amazon-vpc-lattice-update-rule-response
+- name: UpdateServiceNetworkRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-update-service-network-request
+- name: UpdateServiceNetworkResponse
+  property_count: 4
+  slug: amazon-vpc-lattice-update-service-network-response
+- name: UpdateServiceNetworkVpcAssociationRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-update-service-network-vpc-association-request
+- name: UpdateServiceNetworkVpcAssociationResponse
+  property_count: 7
+  slug: amazon-vpc-lattice-update-service-network-vpc-association-response
+- name: UpdateServiceRequest
+  property_count: 4
+  slug: amazon-vpc-lattice-update-service-request
+- name: UpdateServiceResponse
+  property_count: 7
+  slug: amazon-vpc-lattice-update-service-response
+- name: UpdateTargetGroupRequest
+  property_count: 2
+  slug: amazon-vpc-lattice-update-target-group-request
+- name: UpdateTargetGroupResponse
+  property_count: 6
+  slug: amazon-vpc-lattice-update-target-group-response
 jsonld:
 - class_count: 0
   name: Amazon Vpc Lattice Context
   property_count: 0
   slug: amazon-vpc-lattice-context
 layout: provider
+mcp_servers:
+- description: MCP server; 2 tools listed.
+  name: Amazon VPC Lattice MCP
+  slug: amazon-vpc-lattice-mcp
 modified: '2026-05-19'
 name: Amazon VPC Lattice
 nav: Providers
@@ -766,23 +1353,35 @@ network: true
 overview: 'Amazon VPC Lattice is listed with 73 APIs on the [APIs.io](https://apis.io/) network, including BatchUpdateRule API, CreateAccessLogSubscription API, CreateListener API, and 70 more. Tagged areas include Amazon Web Services, Microservices, Service Mesh, and Service Networking.
 
 
-  The Amazon VPC Lattice catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon VPC Lattice catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Amazon VPC Lattice''s developer surface includes pricing, developer portal, documentation, developer console, support, signup flow, and 16 more developer resources.'
+  Amazon VPC Lattice''s developer surface includes CLI, changelog, getting-started guide, authentication, pricing, developer portal, documentation, and 43 more developer resources.'
 plans:
-- name: Amazon Vpc Lattice Plans Pricing
+- name: Amazon VPC Lattice Plans Pricing
   plan_count: 7
   slug: amazon-vpc-lattice-plans-pricing
-- name: Amazon Vpc Lattice Price Estimates
+- name: Amazon VPC Lattice Price Estimates
   plan_count: 0
   slug: amazon-vpc-lattice-price-estimates
-random_paper: 7
+random_paper: 13
 rate_limits:
-- limit_count: 5
-  name: Amazon Vpc Lattice Rate Limits
+- limit_count: 1
+  name: Amazon VPC Lattice Rate Limits
   slug: amazon-vpc-lattice-rate-limits
 rules:
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Amazon VPC Lattice API Rules
+  rule_count: 62
+  severity_counts:
+    error: 56
+    hint: 0
+    info: 1
+    warn: 5
+  slug: amazon-vpc-lattice-rules
 - authorship: generated
   effective_rule_count: 53
   extends:
@@ -796,55 +1395,78 @@ rules:
     warn: 8
   slug: amazon-vpc-lattice-spectral-rules
 score:
-  band: developing
-  composite: 52.3
+  band: exemplar
+  composite: 77.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 74.83
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 77.16
   coverage:
-    artifact_dirs: 18
-    catalog_earned: 66.3
-    catalog_earned_first_party: 12.0
-    catalog_gap: 48.8
+    artifact_dirs: 44
+    catalog_earned: 81.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 85.5
-    contract_governance: 25.0
-    contract_quality: 38.9
-    developer_ergonomics: 50.0
-    discoverability: 62.5
-    operational_transparency: 36.8
-  previous_composite: 52.3
+    access_clarity: 97.9
+    contract_governance: 31.8
+    contract_quality: 80.6
+    developer_ergonomics: 76.2
+    discoverability: 80.0
+    operational_transparency: 61.9
+  previous_composite: 77.2
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
-      callable: 0.0
+      callable: 98.6
       derived: 0
-      marker_coverage: 0.0
+      marker_coverage: 98.6
       total: 74
+    mcp: first-party
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/amazon-vpc-lattice/amazon-vpc-lattice-2026-06-20T171847.png
 security:
+- kind: authentication
+  name: Amazon VPC Lattice Authentication
+  slug: amazon-vpc-lattice-authentication
+  summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Amazon Vpc Lattice Domain Security
+  name: Amazon VPC Lattice Domain Security
   slug: amazon-vpc-lattice-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Amazon Vpc Lattice Vulnerability Disclosure
+  name: Amazon VPC Lattice Vulnerability Disclosure
   slug: amazon-vpc-lattice-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Amazon Vpc Lattice Trust Center
+  name: Amazon VPC Lattice Trust Center
   slug: amazon-vpc-lattice-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-vpc-lattice

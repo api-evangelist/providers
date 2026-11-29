@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'Open Archives Initiative Protocol for Metadata Harvesting 2.0 service for Aarhus University''s research record. Verified live on 2026-08-30: the Identify verb returns repositoryName "Aarhus University"'
@@ -157,13 +161,23 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/aarhus/privacy/aarhus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aarhus-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/aarhus/ai-preferences/aarhus-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aarhus-ai-preferences.yml
 created: '2026-06-03'
 description: 'Aarhus University (Aarhus Universitet) is a public research university in Aarhus, Denmark, founded in 1928, with roughly 38,000 students across five faculties. It operates no central developer portal, no public API program, and no general-purpose institutional API — api.au.dk, data.au.dk, developer.au.dk and opendata.au.dk do not resolve. Its one genuinely institution-operated, publicly readable machine-readable surface is the OAI-PMH metadata harvesting service at pure.au.dk/ws/oai, which is live and fully functional: it identifies itself as the Aarhus University repository, is administered from pure@au.dk, offers five metadata profiles including the Danish national research-database formats, and emits ORCID iDs for Aarhus researchers. Everything else in the university''s programmable footprint is a vendor''s product running under the institution''s name — the Elsevier Pure research information REST API at pure.au.dk/ws/api (gated, HTTP 401 without a key, and an Elsevier contract
   regardless of the host it is served from), the Semestry MyTimetable service at timetable.au.dk, and the ERDA/MiG research data archive at erda.au.dk. The kursuskatalog.au.dk course catalogue and the mitstudie.au.dk student self-service environment are web applications with no documented API. Aarhus is a member of WAYF, Denmark''s national identity federation, and operates a SAML identity provider scoped to au.dk behind it. Code activity lives in departmental GitHub organisations such as cs-au-dk rather than in any central engineering programme.'
 finops:
 - has_sources: true
   method: generated
-  name: Aarhus Finops
+  name: Aarhus University Finops
   primary_unit: ''
   service_category: Education
   slug: aarhus-finops
@@ -177,21 +191,32 @@ network: true
 overview: 'Aarhus University is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include University, Higher Education, Education, Research, and Research Repository.
 
 
-  Aarhus University''s developer surface includes documentation, GitHub presence, and 21 more developer resources.'
+  Aarhus University''s developer surface includes documentation, GitHub presence, and 23 more developer resources.'
 plans:
-- name: Aarhus Plans Pricing
+- name: Aarhus University Plans Pricing
   plan_count: 2
   slug: aarhus-plans-pricing
 random_paper: 20
 rate_limits:
 - limit_count: 1
-  name: Aarhus Rate Limits
+  name: Aarhus University Rate Limits
   slug: aarhus-rate-limits
 score:
   band: emerging
-  composite: 21.8
+  composite: 22.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.07
+      facet: regulatory
+      mean: 18.4
+      score: 25.5
+      weight: 0.15
+    base: 20.91
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 21.98
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 13
     catalog_earned: 39.0
     catalog_earned_first_party: 0.0
     catalog_gap: 76.0
@@ -199,12 +224,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 0.0
-    contract_quality: 4.4
+    contract_quality: 5.2
     developer_ergonomics: 21.4
     discoverability: 73.2
-    operational_transparency: 21.1
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -213,7 +238,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 21.8
+  previous_composite: 22.0
   provenance:
     conformance: first-party
   regulatory:
@@ -222,8 +247,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 25.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -232,11 +257,11 @@ score:
 screenshot: https://apis.io/screenshots/aarhus/aarhus-2026-06-20T163007.png
 security:
 - kind: domain-security
-  name: Aarhus Domain Security
+  name: Aarhus University Domain Security
   slug: aarhus-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Aarhus Vulnerability Disclosure
+  name: Aarhus University Vulnerability Disclosure
   slug: aarhus-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aarhus

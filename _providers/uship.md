@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 8
 apis:
 - description: 'The core uShip marketplace API — a RESTful, hypermedia-driven JSON API over the shipment lifecycle: searching active listings, creating and retrieving listings by commodity category, bids and bid acce'
@@ -182,6 +186,31 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/uship-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/uship/terms/uship-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/uship-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/uship/privacy/uship-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uship-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/uship/eligibility/uship-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/uship-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/uship/ai-preferences/uship-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/uship-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/uship/data-license/uship-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/uship-data-license.yml
 created: '2026-08-02'
 description: uShip is an online shipping marketplace, founded in 2004 and headquartered in Austin, Texas, that connects individuals and businesses with a network of professional transport service providers to move large, heavy, and oversized freight — cars and light trucks, motorcycles and powersports, boats, furniture and household goods, heavy equipment, livestock, and LTL freight. Shippers list a shipment for free and carriers compete with bids or bookable published rates, giving shippers pricing transparency and choice. uShip exposes the marketplace to partners, affiliates, brokers, carriers, and eCommerce platforms through the uShip API (v2), a RESTful, hypermedia-driven JSON API secured with OAuth 2.0 covering shipment search, listing creation by commodity category, bidding, published/LTL rate requests and rate acceptance, booking, tracking and transit statuses, lookups, and integrator user management. API access is partner-gated — the developer portal at developer.uship.com is invitation-only
   and access is granted by the uShip API team.
@@ -197,13 +226,24 @@ overview: 'uShip is listed with 8 APIs on the [APIs.io](https://apis.io/) networ
   The uShip catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  uShip''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 18 more developer resources.'
-random_paper: 1
+  uShip''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, pricing, and 23 more developer resources.'
+random_paper: 7
 score:
   band: thin
-  composite: 37.2
+  composite: 37.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 37.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.54
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 40.0
     catalog_earned_first_party: 0.0
     catalog_gap: 75.0
@@ -211,12 +251,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 26.2
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -224,7 +264,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 37.2
+  previous_composite: 37.5
   provenance:
     conformance: derived
   regulatory:
@@ -232,9 +272,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -243,11 +283,11 @@ score:
 screenshot: https://apis.io/screenshots/uship/uship-2026-08-17T082657.png
 security:
 - kind: authentication
-  name: Uship Authentication
+  name: uShip Authentication
   slug: uship-authentication
   summary_line: oauth2/apiKey · 2 schemes
 - kind: domain-security
-  name: Uship Domain Security
+  name: uShip Domain Security
   slug: uship-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: uship
@@ -257,12 +297,12 @@ tags:
 - Freight
 - Marketplace
 - Transportation
-- AutoTransport
-- ltl-freight
+- Auto Transport
+- Ltl Freight
 - Last Mile Delivery
 - Shipment Tracking
 - E-Commerce
 - Supply Chain
-- rate-quotes
+- Rate Quotes
 website: https://www.uship.com/
 ---

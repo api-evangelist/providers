@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 29.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: CAIS operates a remote Model Context Protocol server at https://mcp.caisgroup.com/mcp, announced 2026-05-19 as the first surface of the company's "Alts Engine" strategy and initially available to a se
@@ -159,6 +163,26 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/cais
+- group: commercial
+  href: https://artifacts.apis.io/cais/terms/cais-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cais-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cais/privacy/cais-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cais-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cais/eligibility/cais-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cais-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/cais/data-license/cais-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cais-data-license.yml
 created: '2026-08-01'
 description: CAIS (Capital Integration Systems LLC) is a New York-headquartered fintech company operating the leading alternative investment platform for independent wealth management. Founded in 2009 by Matt Brown, CAIS connects financial advisors with a curated menu of private equity, private credit, hedge fund, real estate, infrastructure, structured note and precious metals strategies from third-party asset managers and bank issuers, and pairs the marketplace with CAIS Solutions (a SaaS trade and post-trade operating layer for RIAs, aggregators and independent broker-dealers), CAIS IQ (advisor education), Compass (portfolio construction) and CAISey (an AI assistant). The platform serves 2,500+ wealth management firms and 65,000+ advisors overseeing roughly $8.5 trillion in end-client assets, with technology integrations into major custodians (Fidelity, BNY Pershing, Schwab Advisor Services, Goldman Sachs Custody Solutions), reporting providers (Addepar, Black Diamond, Envestnet, Orion,
   Tamarac) and 30+ fund administrators, plus DTCC AIP reporting. In May 2026 CAIS launched a remote Model Context Protocol (MCP) server as part of its "Alts Engine" strategy, exposing fund, holdings, education and identity data to AI agents over OAuth 2.1.
@@ -175,18 +199,29 @@ network: true
 overview: 'CAIS is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Alternative Investments, Wealth Management, Financial Services, and Fintech.
 
 
-  CAIS''s developer surface includes authentication, documentation, support, engineering blog, signup flow, and 21 more developer resources.'
-random_paper: 8
+  CAIS''s developer surface includes authentication, documentation, support, engineering blog, signup flow, and 25 more developer resources.'
+random_paper: 0
 scopes:
-- name: Cais Scopes
+- name: CAIS Scopes
   scope_count: 12
   slug: cais-scopes
   summary_line: 12 scopes · authorizationCode
 score:
   band: thin
-  composite: 26.7
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 25.55
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.25
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -194,11 +229,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 38.1
-    discoverability: 75.8
+    discoverability: 76.7
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -207,7 +242,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 26.7
+  previous_composite: 27.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -216,9 +251,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 31.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -227,11 +262,11 @@ score:
 screenshot: https://apis.io/screenshots/cais/cais-2026-08-07T162901.png
 security:
 - kind: authentication
-  name: Cais Authentication
+  name: CAIS Authentication
   slug: cais-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Cais Domain Security
+  name: CAIS Domain Security
   slug: cais-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cais

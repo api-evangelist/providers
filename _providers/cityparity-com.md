@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 18.9
-  scored_at: '2026-11-06'
+  score: 23.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cost‑of‑living and quality‑of‑life comparison endpoints (non‑MCP clients).
@@ -44,6 +48,7 @@ apis:
   slug: cityparity-rest-api
 - baseURL: https://mcp.cityparity.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Cost-of-living and quality-of-life comparison endpoints. Same compute as the MCP server at /mcp; this surface is for non-MCP clients (web apps, scripts, integrations). All responses are JSON with shap
   name: cityparity REST API API
   slug: cityparity-rest-api-api
@@ -142,6 +147,21 @@ common:
   title: ''
   type: TermsOfService
   url: https://cityparity.com/terms/
+- group: commercial
+  href: https://artifacts.apis.io/cityparity-com/terms/cityparity-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cityparity-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cityparity-com/privacy/cityparity-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cityparity-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cityparity-com/eligibility/cityparity-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cityparity-com-eligibility.yml
 created: '2026-11-03'
 description: cityparity provides a cost‑of‑living and quality‑of‑life comparison tool that includes taxes, childcare, healthcare, vacation, parental leave and the social safety net. It lets users compare real take‑home pay and expenses between cities worldwide, offering detailed breakdowns and data‑driven insights for expats, remote workers and families considering relocation.
 image: https://cityparity.com/og.png
@@ -169,14 +189,14 @@ modified: '2026-11-03'
 name: cityparity
 nav: Providers
 network: true
-overview: 'cityparity publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including REST API API, and 1 more. Tagged areas include Cost of Living, Comparison Tool, Data Visualization, Expatriate Resources, and Financial Planning.
+overview: 'cityparity publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including REST API API, and 1 more. Tagged areas include Cost of Living, Comparison Tool, Data Visualization, Expatriate Resources, and Financial Planning.
 
 
   The cityparity catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  cityparity''s developer surface includes changelog, documentation, engineering blog, and 17 more developer resources.'
-random_paper: 6
+  cityparity''s developer surface includes changelog, documentation, engineering blog, and 20 more developer resources.'
+random_paper: 14
 rules:
 - authorship: generated
   effective_rule_count: 84
@@ -192,21 +212,46 @@ rules:
   slug: cityparity-com-rules
 score:
   band: thin
-  composite: 29.3
+  composite: 36.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 37.96
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.89
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 24
     catalog_earned: 62.8
     catalog_earned_first_party: 0.0
     catalog_gap: 52.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 54.0
-    developer_ergonomics: 17.9
-    discoverability: 65.0
-    operational_transparency: 7.9
+    contract_quality: 58.8
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 36.9
   provenance:
     conformance: derived
     mcp: first-party
@@ -215,16 +260,16 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: domain-security
-  name: Cityparity Com Domain Security
+  name: cityparity Domain Security
   slug: cityparity-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: cityparity-com

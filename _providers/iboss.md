@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Authenticated REST administration and reporting surface for the iboss Zero Trust SASE/SSE cloud platform, served under the /ibcloud/web path on the iboss cloud gateway hosts. Probed anonymously it ans
@@ -177,6 +181,26 @@ common:
   title: ''
   type: TrustCenter
   url: security/iboss-trust-center.yml
+- group: commercial
+  href: https://artifacts.apis.io/iboss/terms/iboss-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/iboss-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/iboss/privacy/iboss-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/iboss-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/iboss/compliance/iboss-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/iboss-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/iboss/eligibility/iboss-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/iboss-eligibility.yml
 coverage:
   checked: '2026-08-22'
   detail: 'iboss runs a live platform API — api.ibosscloud.com/ibcloud/web answers HTTP 401 with XSRF-TOKEN and JSESSIONID cookies and a "Server: iboss cloud" header — but publishes no contract for it: docs.iboss.com 307-redirects to a sign-in-gated app.gitbook.com space rather than a published docs site, and the 344-URL sitemap contains no /api, /developer or /reference route.'
@@ -203,34 +227,45 @@ network: true
 overview: 'iboss is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Security, Cybersecurity, Zero Trust, and SASE.
 
 
-  iboss'' developer surface includes support, engineering blog, documentation, pricing, getting-started guide, authentication, and 23 more developer resources.'
+  iboss'' developer surface includes support, engineering blog, documentation, pricing, getting-started guide, authentication, and 27 more developer resources.'
 plans:
-- name: Iboss Plans Pricing
+- name: iboss Plans Pricing
   plan_count: 3
   slug: iboss-plans-pricing
-random_paper: 16
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Iboss Rate Limits
+  name: iboss Rate Limits
   slug: iboss-rate-limits
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 40.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    base: 39.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.33
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 22
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 8.6
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 89.4
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 29.8
-    discoverability: 74.1
-    operational_transparency: 26.3
+    developer_ergonomics: 40.5
+    discoverability: 75.0
+    operational_transparency: 26.2
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -238,7 +273,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 29.6
+  previous_composite: 40.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -247,10 +282,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 29.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -258,15 +293,15 @@ score:
 screenshot: https://apis.io/screenshots/iboss/iboss-2026-09-02T145820.png
 security:
 - kind: authentication
-  name: Iboss Authentication
+  name: iboss Authentication
   slug: iboss-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Iboss Domain Security
+  name: iboss Domain Security
   slug: iboss-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Iboss Trust Center
+  name: iboss Trust Center
   slug: iboss-trust-center
   summary_line: SOC 1 Type II, SOC 2 Type II, ISO 27001, ISO 9001, FedRAMP Authorized, StateRAMP Authorized, CJIS, CSA STAR Level 1, CSA STAR Level 2, Cyber Essentials, CMMC 2.0, FIPS 140-2, HIPAA, FERPA, GDPR
 slug: iboss

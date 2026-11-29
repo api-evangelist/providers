@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 34.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 55
   human_in_the_loop: 3
@@ -49,13 +53,13 @@ agentic_access:
   summary_line: 130 operations · 55 acting · 3 human-in-the-loop
 api_count: 3
 apis:
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Account API from Ondo Finance — 3 operation(s) for account.
   name: Ondo Finance Account API
   slug: ondo-finance-account-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The API Keys API from Ondo Finance — 3 operation(s) for api keys.
   name: Ondo Finance API Keys API
   slug: ondo-finance-api-keys-api
@@ -69,8 +73,8 @@ apis:
   description: Get Mint and Redeem Attestations
   name: Ondo Finance Attestations API
   slug: ondo-finance-attestations-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Auth API from Ondo Finance — 12 operation(s) for auth.
   name: Ondo Finance Auth API
   slug: ondo-finance-auth-api
@@ -89,13 +93,14 @@ apis:
   description: The Connection API from Ondo Finance — 2 operation(s) for connection.
   name: Ondo Finance Connection API
   slug: ondo-finance-connection-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Fills API from Ondo Finance — 3 operation(s) for fills.
   name: Ondo Finance Fills API
   slug: ondo-finance-fills-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
+  conformant_ops: 2
   description: The Funding Rate API from Ondo Finance — 4 operation(s) for funding rate.
   name: Ondo Finance Funding Rate API
   slug: ondo-finance-funding-rate-api
@@ -104,33 +109,35 @@ apis:
   description: Get Trading Limits
   name: Ondo Finance Limits API
   slug: ondo-finance-limits-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Margin Account API from Ondo Finance — 5 operation(s) for margin account.
   name: Ondo Finance Margin Account API
   slug: ondo-finance-margin-account-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
+  conformant_ops: 5
   description: The Market Data API from Ondo Finance — 9 operation(s) for market data.
   name: Ondo Finance Market Data API
   slug: ondo-finance-market-data-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
+  conformant_ops: 1
   description: The Markets API from Ondo Finance — 1 operation(s) for markets.
   name: Ondo Finance Markets API
   slug: ondo-finance-markets-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Orders API from Ondo Finance — 6 operation(s) for orders.
   name: Ondo Finance Orders API
   slug: ondo-finance-orders-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Portfolio API from Ondo Finance — 2 operation(s) for portfolio.
   name: Ondo Finance Portfolio API
   slug: ondo-finance-portfolio-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Positions API from Ondo Finance — 2 operation(s) for positions.
   name: Ondo Finance Positions API
   slug: ondo-finance-positions-api
@@ -144,8 +151,8 @@ apis:
   description: The Public Channels API from Ondo Finance — 7 operation(s) for public channels.
   name: Ondo Finance Public Channels API
   slug: ondo-finance-public-channels-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Sandbox API from Ondo Finance — 2 operation(s) for sandbox.
   name: Ondo Finance Sandbox API
   slug: ondo-finance-sandbox-api
@@ -154,8 +161,8 @@ apis:
   description: Get Market and Trading Statuses
   name: Ondo Finance Status API
   slug: ondo-finance-status-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Stop Orders API from Ondo Finance — 1 operation(s) for stop orders.
   name: Ondo Finance Stop Orders API
   slug: ondo-finance-stop-orders-api
@@ -164,18 +171,18 @@ apis:
   description: Get Ticker Information
   name: Ondo Finance Tickers API
   slug: ondo-finance-tickers-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Tool API from Ondo Finance — 4 operation(s) for tool.
   name: Ondo Finance Tool API
   slug: ondo-finance-tool-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The TWAP Orders API from Ondo Finance — 5 operation(s) for twap orders.
   name: Ondo Finance TWAP Orders API
   slug: ondo-finance-twap-orders-api
-- baseURL: https://api.gm.ondo.finance
-  baseurl_source: declared
+- baseURL: https://api.ondoperps.xyz
+  baseurl_source: contract
   description: The Wallet API from Ondo Finance — 12 operation(s) for wallet.
   name: Ondo Finance Wallet API
   slug: ondo-finance-wallet-api
@@ -412,6 +419,26 @@ common:
   title: ''
   type: Overlay
   url: overlays/ondo-finance-perps-ws-overlay.yaml
+- group: commercial
+  href: https://artifacts.apis.io/ondo-finance/terms/ondo-finance-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ondo-finance-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ondo-finance/privacy/ondo-finance-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ondo-finance-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ondo-finance/eligibility/ondo-finance-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ondo-finance-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ondo-finance/ai-preferences/ondo-finance-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ondo-finance-ai-preferences.yml
 created: '2026-07-17'
 description: 'Ondo Finance builds institutional-grade platforms and infrastructure to bring financial markets onchain, tokenizing real-world assets and equities. Its developer surface spans three APIs: the GM Backend API (Ondo Stocks / Global Markets) for tokenized-stock prices, market data, dividends, trading limits and mint/redeem attestations, exposed over REST plus a gRPC real-time streaming service; and the Ondo Perps REST and WebSocket APIs for perpetual-futures trading with SIWE (EIP-4361) and Web2 authentication, order management, positions, funding and live market data. Products include Ondo Stocks, USDY (yieldcoin) and OUSG (tokenized US Treasuries).'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ondo-finance.png
@@ -420,14 +447,14 @@ modified: '2026-07-20'
 name: Ondo Finance
 nav: Providers
 network: true
-overview: 'Ondo Finance publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Assets API, and 23 more. Tagged areas include Company, Cryptocurrency, Tokenization, Real World Assets, and DeFi.
+overview: 'Ondo Finance publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Account API, API Keys API, Assets API, and 23 more. Tagged areas include Company, Cryptocurrency, Tokenization, Real World Assets, and DeFi.
 
 
   The Ondo Finance catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Ondo Finance''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 26 more developer resources.'
-random_paper: 1
+  Ondo Finance''s developer surface includes documentation, API reference, getting-started guide, engineering blog, support, signup flow, authentication, and 30 more developer resources.'
+random_paper: 5
 rate_limits:
 - limit_count: 2
   name: Ondo Finance Rate Limits
@@ -447,23 +474,46 @@ rules:
   slug: ondo-finance-rules
 score:
   band: developing
-  composite: 51.6
+  composite: 52.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.21
+      facet: regulatory
+      mean: 20.6
+      score: 28.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 51.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.4
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 33
     catalog_earned: 52.5
     catalog_earned_first_party: 8.0
     catalog_gap: 62.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 49.9
+    contract_quality: 50.0
     developer_ergonomics: 66.1
     discoverability: 78.6
-    operational_transparency: 65.8
-  previous_composite: 51.3
+    operational_transparency: 61.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -480,8 +530,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 28.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

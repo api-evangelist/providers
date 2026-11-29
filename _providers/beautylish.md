@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -113,6 +117,31 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/beautylish_stock/
+- group: commercial
+  href: https://artifacts.apis.io/beautylish/terms/beautylish-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beautylish-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beautylish/privacy/beautylish-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beautylish-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beautylish/eligibility/beautylish-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beautylish-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beautylish/ai-preferences/beautylish-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beautylish-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/beautylish/data-license/beautylish-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/beautylish-data-license.yml
 coverage:
   checked: '2026-08-06'
   detail: 'Beautylish runs a first-party beauty storefront with no developer surface at all: developer.beautylish.com and developers.beautylish.com do not resolve, every /.well-known/ path and /llms.txt on www.beautylish.com return 404, and the only public JSON on the domain is /rest/interview-product/list, a static fixture of fake "Acme/Hooli" products served for their software-engineering hiring exercise rather than a product API.'
@@ -139,13 +168,24 @@ network: true
 overview: 'Beautylish is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, E-Commerce, Retail, Beauty, and Cosmetics.
 
 
-  Beautylish''s developer surface includes support, engineering blog, signup flow, and 14 more developer resources.'
-random_paper: 2
+  Beautylish''s developer surface includes support, engineering blog, signup flow, and 19 more developer resources.'
+random_paper: 16
 score:
   band: minimal
-  composite: 8.9
+  composite: 10.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.68
+      facet: regulatory
+      mean: 15.1
+      score: 3.9
+      weight: 0.15
+    base: 12.26
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.58
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 13
     catalog_earned: 25.0
     catalog_earned_first_party: 0.0
     catalog_gap: 90.0
@@ -153,21 +193,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 28.7
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 3.6
     discoverability: 51.8
-    operational_transparency: 2.6
-  previous_composite: 8.9
+    operational_transparency: 4.8
+  previous_composite: 10.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

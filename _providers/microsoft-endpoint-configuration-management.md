@@ -12,7 +12,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 25
   human_in_the_loop: 2
@@ -63,11 +67,6 @@ apis:
 - description: PowerShell module providing native cmdlet support for invoking the Microsoft Intune Graph API. Enables IT administrators to automate device management, app deployment, and compliance policy operations
   name: Intune PowerShell SDK
   slug: intune-powershell-sdk
-- baseURL: https://{siteserver}/AdminService
-  baseurl_source: declared
-  description: Manage Configuration Manager applications.
-  name: Microsoft Endpoint Configuration Management Applications API
-  slug: microsoft-endpoint-configuration-management-applications-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage device and user collections.
@@ -103,11 +102,6 @@ apis:
   description: Remote device actions such as wipe, retire, sync, and lock.
   name: Microsoft Endpoint Configuration Management Device Actions API
   slug: microsoft-endpoint-configuration-management-device-actions-api
-- baseURL: https://{siteserver}/AdminService
-  baseurl_source: declared
-  description: Query and manage device resources.
-  name: Microsoft Endpoint Configuration Management Devices API
-  slug: microsoft-endpoint-configuration-management-devices-api
 - baseURL: https://{siteserver}/AdminService
   baseurl_source: declared
   description: Manage asynchronous report export jobs. Create export jobs, poll for completion, and download exported report files.
@@ -163,6 +157,16 @@ apis:
   description: User dimension records.
   name: Microsoft Endpoint Configuration Management Users API
   slug: microsoft-endpoint-configuration-management-users-api
+- baseURL: https://{siteserver}/AdminService
+  baseurl_source: declared
+  description: Manage Configuration Manager applications.
+  name: Microsoft Endpoint Configuration Management Applications API
+  slug: microsoft-endpoint-configuration-management-applications-api
+- baseURL: https://{siteserver}/AdminService
+  baseurl_source: declared
+  description: Query and manage device resources.
+  name: Microsoft Endpoint Configuration Management Devices API
+  slug: microsoft-endpoint-configuration-management-devices-api
 arazzos:
 - description: Create a Configuration Manager application and confirm it within the application inventory.
   name: Microsoft Endpoint Configuration Management ConfigMgr Create Application
@@ -218,7 +222,7 @@ arazzos:
 - description: Correlate Data Warehouse policies with their device activity and the device population.
   name: Microsoft Endpoint Configuration Management Data Warehouse Policy Compliance Analytics
   slug: microsoft-endpoint-configuration-management-warehouse-policy-compliance-analytics-workflow
-artifact_total: 117
+artifact_total: 118
 collections:
 - collection_type: postman
   name: Microsoft Endpoint Configuration Management Configuration Manager REST API (AdminService)
@@ -305,6 +309,74 @@ collections:
   name: Microsoft Endpoint Configuration Management Configuration Manager REST API (AdminService) Applications Users API
   slug: open-microsoft-endpoint-configuration-management-users-api
 common:
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/rules/microsoft-endpoint-configuration-management-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-endpoint-configuration-management-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/rules/microsoft-endpoint-configuration-management-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/microsoft-endpoint-configuration-management-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/vocabulary/microsoft-endpoint-configuration-management-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/microsoft-endpoint-configuration-management-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/data-model/microsoft-endpoint-configuration-management-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/microsoft-endpoint-configuration-management-data-model.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://learn.microsoft.com/en-us/intune/configmgr/core/servers/manage/current-branch-versions-supported
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/lifecycle/microsoft-endpoint-configuration-management-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/microsoft-endpoint-configuration-management-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/errors/microsoft-endpoint-configuration-management-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/microsoft-endpoint-configuration-management-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/conformance/microsoft-endpoint-configuration-management-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/microsoft-endpoint-configuration-management-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/llms/microsoft-endpoint-configuration-management-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/microsoft-endpoint-configuration-management-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/well-known/microsoft-endpoint-configuration-management-www-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/microsoft-endpoint-configuration-management-www-security.txt
+- group: agent
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/well-known/microsoft-endpoint-configuration-management-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/microsoft-endpoint-configuration-management-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/hosts/microsoft-endpoint-configuration-management-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/microsoft-endpoint-configuration-management-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/vendors/microsoft-endpoint-configuration-management-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/microsoft-endpoint-configuration-management-vendors.yml
+- group: auth
+  title: ''
+  type: Security
+  url: https://www.microsoft.com/security
 - group: commercial
   href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/plans/microsoft-endpoint-configuration-management-plans-pricing.yml
   title: ''
@@ -470,10 +542,6 @@ common:
   url: https://techcommunity.microsoft.com/t5/microsoft-endpoint-manager-blog/bg-p/MicrosoftEndpointManagerBlog
 - group: operate
   title: ''
-  type: Support
-  url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/contact-assisted-support
-- group: operate
-  title: ''
   type: StatusPage
   url: https://status.azure.com/
 - group: operate
@@ -512,6 +580,11 @@ common:
   title: ''
   type: Website
   url: https://learn.microsoft.com/en-us/intune/configmgr/
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-endpoint-configuration-management/terms/microsoft-endpoint-configuration-management-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-endpoint-configuration-management-terms-of-service.yml
 created: '2024'
 description: Microsoft Endpoint Configuration Management (formerly System Center Configuration Manager) provides comprehensive management of devices and applications across an enterprise. It enables IT administrators to manage PCs, servers, and mobile devices, deploy software, manage compliance, and protect data.
 finops:
@@ -640,13 +713,13 @@ modified: '2026-09-16'
 name: Microsoft Endpoint Configuration Management
 nav: Providers
 network: true
-overview: 'Microsoft Endpoint Configuration Management publishes 25 API contracts indexed on the [APIs.io](https://apis.io/) network, including Applications API, Collections API, Compliance API, and 22 more. Tagged areas include Compliance, Configuration Management, Device Management, Endpoint Management, and Mobile Device Management.
+overview: 'Microsoft Endpoint Configuration Management publishes 4 API contracts, indexed on the [APIs.io](https://apis.io/) network as 25 APIs, including Collections API, Compliance API, Compliance Policies API, and 22 more. Tagged areas include Compliance, Configuration Management, Device Management, Endpoint Management, and Mobile Device Management.
 
 
-  The Microsoft Endpoint Configuration Management catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Microsoft Endpoint Configuration Management catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Microsoft Endpoint Configuration Management''s developer surface includes authentication, developer portal, developer console, documentation, getting-started guide, engineering blog, support, and 38 more developer resources.'
+  Microsoft Endpoint Configuration Management''s developer surface includes authentication, developer portal, developer console, documentation, getting-started guide, engineering blog, changelog, and 52 more developer resources.'
 plans:
 - name: Microsoft Endpoint Configuration Management Plans Pricing
   plan_count: 12
@@ -654,7 +727,7 @@ plans:
 - name: Microsoft Endpoint Configuration Management Price Estimates
   plan_count: 0
   slug: microsoft-endpoint-configuration-management-price-estimates
-random_paper: 19
+random_paper: 15
 rate_limits:
 - limit_count: 3
   name: Microsoft Endpoint Configuration Management Rate Limits
@@ -671,45 +744,76 @@ rules:
     info: 2
     warn: 4
   slug: microsoft-endpoint-configuration-management-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 108
+  extends:
+  - spectral:oas
+  name: Microsoft Endpoint Configuration Management API Rules
+  rule_count: 67
+  severity_counts:
+    error: 54
+    hint: 0
+    info: 4
+    warn: 9
+  slug: microsoft-endpoint-configuration-management-rules
 scopes:
 - name: Microsoft Endpoint Configuration Management Scopes
   scope_count: 7
   slug: microsoft-endpoint-configuration-management-scopes
   summary_line: 7 scopes · authorizationCode
 score:
-  band: strong
-  composite: 65.5
+  band: exemplar
+  composite: 69.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.36
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 70.3
+    artifact_dirs: 38
+    catalog_earned: 72.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 44.8
+    catalog_gap: 42.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
-    contract_governance: 9.8
-    contract_quality: 63.5
-    developer_ergonomics: 73.8
-    discoverability: 69.6
-    operational_transparency: 52.6
-  previous_composite: 65.5
+    access_clarity: 72.3
+    contract_governance: 35.6
+    contract_quality: 71.3
+    developer_ergonomics: 71.4
+    discoverability: 80.4
+    operational_transparency: 57.1
+  previous_composite: 69.4
   provenance:
     agentic_access: derived
+    conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 20
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

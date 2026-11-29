@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -123,6 +127,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/@getviktor_com
+- group: commercial
+  href: https://artifacts.apis.io/viktor/terms/viktor-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/viktor-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/viktor/privacy/viktor-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/viktor-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/viktor/compliance/viktor-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/viktor-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/viktor/eligibility/viktor-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/viktor-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/viktor/ai-preferences/viktor-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/viktor-ai-preferences.yml
 created: '2026-07-17'
 description: 'Viktor is an autonomous AI employee that lives inside Slack and Microsoft Teams, connects to 3,200+ business tools, and completes real work rather than just answering questions: pulling and reconciling data, generating reports and dashboards, running scheduled and proactive automations, writing code and managing pull requests, and operating CRM, ads, and analytics workflows. Integrations authenticate via managed OAuth (no API keys pasted into chat), sensitive actions can require human approval, and the product does not train on customer data. Built by Zeta Labs and used by 45,000+ teams, Viktor is backed by a $75M Series A led by Accel and holds SOC 2, ISO 27001, GDPR, CCPA, and CASA Tier 3 posture. Viktor is a product/company profile in the API Evangelist network; it publishes no formal public developer API or OpenAPI specification, so this record captures its developer-adjacent surface (llms.txt, changelog, security/compliance, domain security).'
 image: https://viktor.com/assets/brand/logos/viktor-logo-color.svg
@@ -134,17 +163,28 @@ network: true
 overview: 'Viktor is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, Artificial Intelligence, AI Agents, and Automation.
 
 
-  Viktor''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, changelog, and 12 more developer resources.'
+  Viktor''s developer surface includes documentation, getting-started guide, pricing, signup flow, engineering blog, support, changelog, and 17 more developer resources.'
 plans:
 - name: Viktor Plans Pricing
   plan_count: 3
   slug: viktor-plans-pricing
-random_paper: 23
+random_paper: 21
 score:
   band: thin
-  composite: 27.0
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.9
+      facet: regulatory
+      mean: 15.1
+      score: 9.1
+      weight: 0.15
+    base: 28.06
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.16
   coverage:
-    artifact_dirs: 10
+    artifact_dirs: 15
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -152,13 +192,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 63.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 28.6
     discoverability: 55.4
-    operational_transparency: 15.8
-  previous_composite: 27.0
+    operational_transparency: 14.3
+  previous_composite: 27.2
   provenance:
     conformance: first-party
   regulatory:
@@ -172,9 +212,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

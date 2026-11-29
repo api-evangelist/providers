@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 25.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 49
   human_in_the_loop: 2
-  name: Bugbug Io Agentic Access
+  name: BugBug Agentic Access
   operation_count: 96
   slug: bugbug-io-agentic-access
   summary_line: 96 operations · 49 acting · 2 human-in-the-loop
@@ -141,7 +145,7 @@ apis:
   description: Visual regression reference screenshots
   name: BugBug Visual regression API
   slug: bugbug-io-visual-regression-api
-artifact_total: 36
+artifact_total: 85
 common:
 - group: start
   title: ''
@@ -289,6 +293,26 @@ common:
   title: ''
   type: Blog
   url: https://bugbug.io/blog/
+- group: commercial
+  href: https://artifacts.apis.io/bugbug-io/terms/bugbug-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bugbug-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bugbug-io/privacy/bugbug-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bugbug-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bugbug-io/eligibility/bugbug-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bugbug-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bugbug-io/data-license/bugbug-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bugbug-io-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -300,26 +324,178 @@ coverage:
   state: gated
 created: '2026-11-03'
 description: BugBug is a low-code, no‑code end‑to‑end test automation platform for SaaS teams. It lets users record, edit and run regression tests without writing code, speeding delivery and reducing QA overhead. The service offers free, core and pro plans, integrates with CI pipelines, and provides a visual test recorder and MCP automation engine.
+finops:
+- has_sources: true
+  method: derived
+  name: BugBug Finops
+  primary_unit: seat
+  service_category: ''
+  slug: bugbug-io-finops
+  template: false
 image: https://bugbug-homepage.s3.eu-central-1.amazonaws.com/opengraph_image_76fdb81af4.png
 json_schemas:
+- name: ApiStatus
+  property_count: 2
+  slug: bugbug-io-api-status
+- name: APICreateVariable
+  property_count: 5
+  slug: bugbug-io-apicreate-variable
+- name: APICreatedVariable
+  property_count: 5
+  slug: bugbug-io-apicreated-variable
+- name: APIVariable
+  property_count: 4
+  slug: bugbug-io-apivariable
+- name: IPAddressList
+  property_count: 1
+  slug: bugbug-io-ipaddress-list
+- name: PaginatedV1RunProfileList
+  property_count: 4
+  slug: bugbug-io-paginated-v1-run-profile-list
+- name: PaginatedV2FolderList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-folder-list
+- name: PaginatedV2FolderTreeNodeList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-folder-tree-node-list
+- name: PaginatedV2GroupList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-group-list
+- name: PaginatedV2OrganizationList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-organization-list
+- name: PaginatedV2ProjectList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-project-list
+- name: PaginatedV2SuiteList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-suite-list
+- name: PaginatedV2TestList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-test-list
+- name: PaginatedV2VisualRegressionRefScreenshotList
+  property_count: 4
+  slug: bugbug-io-paginated-v2-visual-regression-ref-screenshot-list
+- name: PatchedAPIUpdateVariable
+  property_count: 4
+  slug: bugbug-io-patched-apiupdate-variable
 - name: PatchedStepResponse
   property_count: 0
   slug: bugbug-io-patched-step-response
+- name: PatchedV2FolderUpdate
+  property_count: 2
+  slug: bugbug-io-patched-v2-folder-update
+- name: PatchedV2GroupUpdate
+  property_count: 4
+  slug: bugbug-io-patched-v2-group-update
+- name: PatchedV2SuiteCreate
+  property_count: 12
+  slug: bugbug-io-patched-v2-suite-create
+- name: PatchedV2TagCreateUpdate
+  property_count: 2
+  slug: bugbug-io-patched-v2-tag-create-update
+- name: PatchedV2TestCreate
+  property_count: 6
+  slug: bugbug-io-patched-v2-test-create
+- name: PatchedV2VisualRegressionRefScreenshotUpdate
+  property_count: 1
+  slug: bugbug-io-patched-v2-visual-regression-ref-screenshot-update
+- name: ProjectBackupList
+  property_count: 5
+  slug: bugbug-io-project-backup-list
+- name: ProjectImportCheckResult
+  property_count: 2
+  slug: bugbug-io-project-import-check-result
+- name: ProjectImportRunResult
+  property_count: 2
+  slug: bugbug-io-project-import-run-result
+- name: ProjectImportValidateResult
+  property_count: 2
+  slug: bugbug-io-project-import-validate-result
 - name: StepResponse
   property_count: 0
   slug: bugbug-io-step-response
+- name: TestImportConflict
+  property_count: 3
+  slug: bugbug-io-test-import-conflict
+- name: TestImportCreated
+  property_count: 2
+  slug: bugbug-io-test-import-created
+- name: V1RunProfile
+  property_count: 3
+  slug: bugbug-io-v1-run-profile
+- name: V2ComponentCreate
+  property_count: 2
+  slug: bugbug-io-v2-component-create
+- name: V2FolderCreate
+  property_count: 3
+  slug: bugbug-io-v2-folder-create
+- name: V2Folder
+  property_count: 5
+  slug: bugbug-io-v2-folder
+- name: V2GroupCreate
+  property_count: 6
+  slug: bugbug-io-v2-group-create
+- name: V2Group
+  property_count: 6
+  slug: bugbug-io-v2-group
+- name: V2GroupUpdate
+  property_count: 4
+  slug: bugbug-io-v2-group-update
 - name: V2ProjectSettings
   property_count: 23
   slug: bugbug-io-v2-project-settings
+- name: V2ResolveVisualRegression
+  property_count: 3
+  slug: bugbug-io-v2-resolve-visual-regression
 - name: V2StepRunDetail
   property_count: 44
   slug: bugbug-io-v2-step-run-detail
+- name: V2SuiteCreate
+  property_count: 12
+  slug: bugbug-io-v2-suite-create
+- name: V2SuiteDetails
+  property_count: 14
+  slug: bugbug-io-v2-suite-details
 - name: V2SuiteRun
   property_count: 22
   slug: bugbug-io-v2-suite-run
+- name: V2TagAssignmentsUpdate
+  property_count: 2
+  slug: bugbug-io-v2-tag-assignments-update
+- name: V2TagCreateUpdate
+  property_count: 2
+  slug: bugbug-io-v2-tag-create-update
+- name: V2TagList
+  property_count: 5
+  slug: bugbug-io-v2-tag-list
+- name: V2Tag
+  property_count: 3
+  slug: bugbug-io-v2-tag
+- name: V2TestCreate
+  property_count: 6
+  slug: bugbug-io-v2-test-create
+- name: V2TestDetails
+  property_count: 8
+  slug: bugbug-io-v2-test-details
 - name: V2TestRun
   property_count: 30
   slug: bugbug-io-v2-test-run
+- name: V2Test
+  property_count: 4
+  slug: bugbug-io-v2-test
+- name: V2UpdateStepPosition
+  property_count: 4
+  slug: bugbug-io-v2-update-step-position
+- name: V2VisualRegressionRefScreenshotCreate
+  property_count: 7
+  slug: bugbug-io-v2-visual-regression-ref-screenshot-create
+- name: V2VisualRegressionRefScreenshot
+  property_count: 12
+  slug: bugbug-io-v2-visual-regression-ref-screenshot
+- name: V2VisualRegressionRefScreenshotUpdate
+  property_count: 1
+  slug: bugbug-io-v2-visual-regression-ref-screenshot-update
 jsonld:
 - class_count: 120
   name: Bugbug Io Context
@@ -330,18 +506,18 @@ modified: '2026-11-03'
 name: BugBug
 nav: Providers
 network: true
-overview: 'BugBug publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Components API, Config API, Folders API, and 15 more. Tagged areas include Company, Testing, Automation, Software-as-a-Service, and Low-Code.
+overview: 'BugBug publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Components API, Config API, Folders API, and 15 more. Tagged areas include Company, Testing, Automation, Software-as-a-Service, and Low-Code.
 
 
   The BugBug catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BugBug''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 25 more developer resources.'
+  BugBug''s developer surface includes getting-started guide, API reference, authentication, documentation, pricing, engineering blog, and 29 more developer resources.'
 plans:
-- name: Bugbug Io Plans Pricing
+- name: BugBug Plans Pricing
   plan_count: 4
   slug: bugbug-io-plans-pricing
-random_paper: 9
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 97
@@ -356,22 +532,41 @@ rules:
     warn: 11
   slug: bugbug-io-rules
 score:
-  band: developing
-  composite: 45.2
+  band: strong
+  composite: 58.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.16
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 74.8
+    artifact_dirs: 34
+    catalog_earned: 77.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 40.3
+    catalog_gap: 37.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 70.2
     contract_governance: 22.0
-    contract_quality: 60.6
-    developer_ergonomics: 36.3
-    discoverability: 66.1
-    operational_transparency: 18.4
+    contract_quality: 72.2
+    developer_ergonomics: 51.8
+    discoverability: 83.9
+    operational_transparency: 23.8
+  previous_composite: 56.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -387,24 +582,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 security:
 - kind: authentication
-  name: Bugbug Io Authentication
+  name: BugBug Authentication
   slug: bugbug-io-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Bugbug Io Domain Security
+  name: BugBug Domain Security
   slug: bugbug-io-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Bugbug Io Vulnerability Disclosure
+  name: BugBug Vulnerability Disclosure
   slug: bugbug-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

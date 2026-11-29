@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.7
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: U S Geological Survey Agentic Access
+  name: U.S. Geological Survey Agentic Access
   operation_count: 301
   slug: u-s-geological-survey-agentic-access
   summary_line: 301 operations
@@ -76,203 +80,213 @@ apis:
   description: Query and retrieve earthquake event data from the USGS earthquake catalog.
   name: U.S. Geological Survey Earthquakes API
   slug: u-s-geological-survey-earthquakes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: USGS stream gages, groundwater wells, and other water monitoring stations.
   name: U.S. Geological Survey Monitoring Locations API
   slug: u-s-geological-survey-monitoring-locations-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Reference code tables including agency codes, datum types, and aquifer data.
   name: U.S. Geological Survey Reference Data API
   slug: u-s-geological-survey-reference-data-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Continuous and daily value water data from USGS monitoring locations.
   name: U.S. Geological Survey Time Series Data API
   slug: u-s-geological-survey-time-series-data-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Code identifying the agency or organization used for site information, data sources, and permitting agencies. Agency codes are fixed values assigned by the National Water Information System (NWIS).
   name: U.S. Geological Survey Agency Codes API
   slug: u-s-geological-survey-agency-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: The recommended vertical datum is NAVD88 (North American Vertical Datum of 1988) where applicable as stated in Office of Information Technical Memo 2002.01. NGVD29 (National Geodetic Vertical Datum of
   name: U.S. Geological Survey Altitude Datums API
   slug: u-s-geological-survey-altitude-datums-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Local aquifers in USGS data are identified by an aquifer name and geohydrologic unit code (a three-digit number related to the age of the formation, followed by a 4 or 5 character abbreviation for the
   name: U.S. Geological Survey Aquifer Codes API
   slug: u-s-geological-survey-aquifer-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Groundwater occurs in aquifers under two different conditions. Where water only partly fills an aquifer, the upper surface is free to rise and decline. These aquifers are referred to as unconfined (or
   name: U.S. Geological Survey Aquifer Types API
   slug: u-s-geological-survey-aquifer-types-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Channel measurements taken as part of streamflow field measurements.
   name: U.S. Geological Survey Channel Measurements API
   slug: u-s-geological-survey-channel-measurements-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Citations associated with water measurement methods.
   name: U.S. Geological Survey Citations API
   slug: u-s-geological-survey-citations-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: This endpoint combines metadata from timeseries and field measurements collections by site.
   name: U.S. Geological Survey Combined Metadata API
   slug: u-s-geological-survey-combined-metadata-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Continuous data are collected via automated sensors installed at a monitoring location. They are collected at a high frequency and often at a fixed 15-minute interval. Depending on the specific monito
   name: U.S. Geological Survey Continuous API
   slug: u-s-geological-survey-continuous-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
+  conformant_ops: 0
   description: Appropriate code on the schedule to indicate the accuracy of the latitude-longitude values.
   name: U.S. Geological Survey Coordinate Accuracy Codes API
   slug: u-s-geological-survey-coordinate-accuracy-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Horizontal datum code for the latitude/longitude coordinates. There are currently more than 300 horizontal datums available for entry.
   name: U.S. Geological Survey Coordinate Datum Codes API
   slug: u-s-geological-survey-coordinate-datum-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Methods used to determine latitude-longitude values.
   name: U.S. Geological Survey Coordinate Method Codes API
   slug: u-s-geological-survey-coordinate-method-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: The name of the county or county equivalent (parish, borough, planning reagion, etc.) in which the site is located. List includes Census Bureau FIPS county codes, names and associated Country and Stat
   name: U.S. Geological Survey Counties API
   slug: u-s-geological-survey-counties-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: FIPS country codes and names.
   name: U.S. Geological Survey Countries API
   slug: u-s-geological-survey-countries-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Daily data provide one data value to represent water conditions for the day. Throughout much of the history of the USGS, the primary water data available was daily data collected manually at the monit
   name: U.S. Geological Survey Daily API
   slug: u-s-geological-survey-daily-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Field measurements are physically measured values collected during a visit to the monitoring location. Field measurements consist of measurements of gage height and discharge, and readings of groundwa
   name: U.S. Geological Survey Field Measurements API
   slug: u-s-geological-survey-field-measurements-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: This endpoint provides metadata about field measurement collections, including when the earliest and most recent observations for a parameter occurred at a monitoring location and its units.
   name: U.S. Geological Survey Field Measurements Metadata API
   slug: u-s-geological-survey-field-measurements-metadata-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: 'Hydrologic units are geographic areas representing part or all of a surface drainage basin or distinct hydrologic feature identified by a unique number (HUC), and a name. The United States is divided '
   name: U.S. Geological Survey Hydrologic Unit Codes API
   slug: u-s-geological-survey-hydrologic-unit-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: This endpoint provides the most recent observation for each time series of continuous data. Continuous data are collected via automated sensors installed at a monitoring location. They are collected a
   name: U.S. Geological Survey Latest Continuous API
   slug: u-s-geological-survey-latest-continuous-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Daily data provide one data value to represent water conditions for the day. Throughout much of the history of the USGS, the primary water data available was daily data collected manually at the monit
   name: U.S. Geological Survey Latest Daily API
   slug: u-s-geological-survey-latest-daily-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Field measurements are physically measured values collected during a visit to the monitoring location. Field measurements consist of measurements of gage height and discharge, and readings of groundwa
   name: U.S. Geological Survey Latest Field Measurements API
   slug: u-s-geological-survey-latest-field-measurements-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Medium refers to the specific environmental medium from which the sample was collected. Medium type differs from site type because one site type, such as surface water, could have data for several med
   name: U.S. Geological Survey Medium Codes API
   slug: u-s-geological-survey-medium-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Categorical standards for methods describing the associated data's appropriateness for an intended use.
   name: U.S. Geological Survey Method Categories API
   slug: u-s-geological-survey-method-categories-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Citation identifiers for water measurement methods.
   name: U.S. Geological Survey Method Citations API
   slug: u-s-geological-survey-method-citations-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Water measurement or water-quality analytical methods. Codes and descriptions defining a method for calculating or measuring the value of a water quality or quantity parameter. Method codes are associ
   name: U.S. Geological Survey Methods API
   slug: u-s-geological-survey-methods-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: National aquifers are the principal aquifers or aquifer systems in the United States, defined as regionally extensive aquifers or aquifer systems that have the potential to be used as a source of pota
   name: U.S. Geological Survey National Aquifer Codes API
   slug: u-s-geological-survey-national-aquifer-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Parameter codes are 5-digit codes and associated descriptions used to identify the constituent measured and the units of measure. Some parameter code definitions include information about the sampling
   name: U.S. Geological Survey Parameter Codes API
   slug: u-s-geological-survey-parameter-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Annual peak flow values are the maximum instantaneous streamflow values recorded at a particular site for the entire water year from October 1 to September 30. Note that the annual peak flow value may
   name: U.S. Geological Survey Peaks API
   slug: u-s-geological-survey-peaks-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Code indicating the reliability of the data available for the site.
   name: U.S. Geological Survey Reliability Codes API
   slug: u-s-geological-survey-reliability-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: The United States Geological Survey (USGS) collects water data at monitoring locations across the United States using both automated sensors and manual data collection. These APIs provide access to th
   name: U.S. Geological Survey Server API
   slug: u-s-geological-survey-server-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: The hydrologic cycle setting or a man-made feature thought to affect the hydrologic conditions measured at a site. Primary and secondary site types associated with data collection sites. All sites hav
   name: U.S. Geological Survey Site Types API
   slug: u-s-geological-survey-site-types-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: State name or territory. Includes U.S. states and foreign entities classified under FIPS as 'Principal Administrative Divisions'.
   name: U.S. Geological Survey States API
   slug: u-s-geological-survey-states-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Statistic codes.
   name: U.S. Geological Survey Statistic Codes API
   slug: u-s-geological-survey-statistic-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: 'Daily data and continuous measurements are grouped into time series, which represent a collection of observations of a single parameter, potentially aggregated using a standard statistic, at a single '
   name: U.S. Geological Survey Time Series Metadata API
   slug: u-s-geological-survey-time-series-metadata-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: Approved water data are considered published record, but on occasion changes or deletions (revisions) must be made to data after they are approved. Data revisions are rare because of USGS quality assu
   name: U.S. Geological Survey Time Series Revisions API
   slug: u-s-geological-survey-time-series-revisions-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: The ISO 8601 standard defines time zone offsets as a numerical value added to a local time to convert it to Coordinated Universal Time (UTC), either as +hh:mm or -hh:mm, or represented by the letter Z
   name: U.S. Geological Survey Time Zone Codes API
   slug: u-s-geological-survey-time-zone-codes-api
-- baseURL: https://earthquake.usgs.gov/fdsnws/event/1
-  baseurl_source: declared
+- baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
+  baseurl_source: contract
   description: The code that best describes the topographic setting in which the site is located. Topographic setting refers to the geomorphic features in the vicinity of the site.
   name: U.S. Geological Survey Topographic Codes API
   slug: u-s-geological-survey-topographic-codes-api
 - baseURL: https://api.waterdata.usgs.gov/ogcapi/v0
   baseurl_source: declared
+  conformant_ops: 2
   description: OGC API collections listing and metadata.
   name: U.S. Geological Survey Collections API
   slug: u-s-geological-survey-collections-api
@@ -433,7 +447,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: U S Geological Survey Finops
+  name: U.S. Geological Survey Finops
   primary_unit: ''
   service_category: Public Open Data
   slug: u-s-geological-survey-finops
@@ -572,7 +586,7 @@ modified: '2026-05-19'
 name: U.S. Geological Survey
 nav: Providers
 network: true
-overview: 'U.S. Geological Survey publishes 47 API contracts indexed on the [APIs.io](https://apis.io/) network, including Catalog API, Earthquakes API, Monitoring Locations API, and 44 more. Tagged areas include Federal Government, Geological, Earth Science, Natural Resources, and Earthquake.
+overview: 'U.S. Geological Survey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Catalog API, Earthquakes API, Monitoring Locations API, and 44 more. Tagged areas include Federal Government, Geological, Earth Science, Natural Resources, and Earthquake.
 
 
   The U.S. Geological Survey catalog on APIs.io includes 2 JSON-LD contexts and 3 Spectral governance rulesets.
@@ -580,13 +594,13 @@ overview: 'U.S. Geological Survey publishes 47 API contracts indexed on the [API
 
   U.S. Geological Survey''s developer surface includes authentication, documentation, engineering blog, and 11 more developer resources.'
 plans:
-- name: U S Geological Survey Plans Pricing
+- name: U.S. Geological Survey Plans Pricing
   plan_count: 1
   slug: u-s-geological-survey-plans-pricing
-random_paper: 11
+random_paper: 19
 rate_limits:
 - limit_count: 2
-  name: U S Geological Survey Rate Limits
+  name: U.S. Geological Survey Rate Limits
   slug: u-s-geological-survey-rate-limits
 rules:
 - authorship: generated
@@ -624,8 +638,19 @@ rules:
     warn: 14
   slug: usgs-spectral-rules
 score:
-  band: thin
-  composite: 38.6
+  band: developing
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    base: 40.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.1
   coverage:
     artifact_dirs: 21
     catalog_earned: 65.0
@@ -635,18 +660,24 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 4.3
     contract_governance: 45.5
-    contract_quality: 64.5
+    contract_quality: 76.3
     developer_ergonomics: 35.7
     discoverability: 57.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 38.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 42.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -661,24 +692,25 @@ score:
     regime: Government & Public Sector
     regime_id: government
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/u-s-geological-survey/u-s-geological-survey-2026-06-20T195914.png
 security:
 - kind: authentication
-  name: U S Geological Survey Authentication
+  name: U.S. Geological Survey Authentication
   slug: u-s-geological-survey-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: U S Geological Survey Domain Security
+  name: U.S. Geological Survey Domain Security
   slug: u-s-geological-survey-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: U S Geological Survey Vulnerability Disclosure
+  name: U.S. Geological Survey Vulnerability Disclosure
   slug: u-s-geological-survey-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: u-s-geological-survey

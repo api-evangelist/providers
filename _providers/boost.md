@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.1
-  scored_at: '2026-11-06'
+  score: 31.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -49,11 +53,13 @@ api_count: 1
 apis:
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Action API from Boost — 2 operation(s) for action.
   name: Boost Action API
   slug: boost-action-api
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Action Template API from Boost — 2 operation(s) for action template.
   name: Boost Action Template API
   slug: boost-action-template-api
@@ -64,26 +70,31 @@ apis:
   slug: boost-blocklist-api
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 3
   description: The Boost API from Boost — 9 operation(s) for boost.
   name: Boost API
   slug: boost-boost-api
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Budget API from Boost — 2 operation(s) for budget.
   name: Boost Budget API
   slug: boost-budget-api
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The Contract API from Boost — 2 operation(s) for contract.
   name: Boost Contract API
   slug: boost-contract-api
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The RewardKit API from Boost — 3 operation(s) for rewardkit.
   name: Boost RewardKit API
   slug: boost-rewardkit-api
 - baseURL: https://api-v2.boost.xyz
   baseurl_source: declared
+  conformant_ops: 1
   description: The RewardKitTrending API from Boost — 1 operation(s) for rewardkittrending.
   name: Boost RewardKitTrending API
   slug: boost-rewardkittrending-api
@@ -243,14 +254,14 @@ modified: '2026-09-16'
 name: Boost
 nav: Providers
 network: true
-overview: 'Boost publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including Action API, Action Template API, Blocklist API, and 5 more. Tagged areas include Company, Cryptocurrency, Web3, Incentives, and Rewards.
+overview: 'Boost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including Action API, Action Template API, Blocklist API, and 5 more. Tagged areas include Company, Cryptocurrency, Web3, Incentives, and Rewards.
 
 
   The Boost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
   Boost''s developer surface includes documentation, API reference, getting-started guide, support, signup flow, CLI, authentication, and 18 more developer resources.'
-random_paper: 23
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -266,23 +277,34 @@ rules:
   slug: boost-rules
 score:
   band: developing
-  composite: 40.1
+  composite: 40.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 41.33
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.69
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 28
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 13.2
+    access_clarity: 10.6
     contract_governance: 18.2
-    contract_quality: 53.6
+    contract_quality: 60.3
     developer_ergonomics: 70.8
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 38.8
+    operational_transparency: 4.8
+  previous_composite: 40.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -298,9 +320,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

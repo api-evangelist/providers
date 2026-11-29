@@ -1,15 +1,20 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
-  onboarding: unknown
-  pricing: unknown
+  confidence: high
+  gated: none
+  gated_source:
+  - onboarding
+  label: Freemium · Self-serve signup
+  onboarding: self-serve
+  pricing: freemium
   public: false
   source:
+  - plans
   - authentication
+  - rate-limits
   - security
   trial: false
-  try_now: false
+  try_now: true
 agent_readiness:
   band: agent-aware
   dimensions:
@@ -20,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 27.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 12
-  human_in_the_loop: 3
+- acting_count: 31
+  human_in_the_loop: 6
   name: Amazon Audit Manager Agentic Access
-  operation_count: 22
+  operation_count: 62
   slug: amazon-audit-manager-agentic-access
-  summary_line: 22 operations · 12 acting · 3 human-in-the-loop
-api_count: 1
+  summary_line: 62 operations · 31 acting · 6 human-in-the-loop
+api_count: 12
 apis:
 - baseURL: https://auditmanager.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -107,7 +116,7 @@ apis:
   description: The Audit Manager Tags API from Amazon Audit Manager — 1 operation(s) for audit manager tags.
   name: Amazon Audit Manager Audit Manager Tags API
   slug: amazon-audit-manager-tags-api
-artifact_total: 237
+artifact_total: 277
 collections:
 - collection_type: open
   name: Amazon Audit Manager Assessments API
@@ -128,6 +137,150 @@ collections:
   name: Amazon Audit Manager Assessments Settings API
   slug: open-amazon-audit-manager-settings-api
 common:
+- group: operate
+  href: https://artifacts.apis.io/amazon-audit-manager/rate-limits/amazon-audit-manager-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-audit-manager-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/amazon-audit-manager/plans/amazon-audit-manager-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/amazon-audit-manager-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/rules/amazon-audit-manager-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-audit-manager-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/rules/amazon-audit-manager-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-audit-manager-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/rules/amazon-audit-manager-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-audit-manager-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/json-ld/amazon-audit-manager-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-audit-manager-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/vocabulary/amazon-audit-manager-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-audit-manager-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/data-model/amazon-audit-manager-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-audit-manager-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-audit-manager/cli/amazon-audit-manager-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-audit-manager-cli.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/lifecycle/amazon-audit-manager-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/amazon-audit-manager-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/errors/amazon-audit-manager-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/amazon-audit-manager-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-audit-manager/conformance/amazon-audit-manager-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/amazon-audit-manager-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-audit-manager/llms/amazon-audit-manager-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-audit-manager-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-audit-manager/llms/amazon-audit-manager-api-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/amazon-audit-manager-api-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/amazon-audit-manager/well-known/amazon-audit-manager-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/amazon-audit-manager-security.txt
+- group: agent
+  href: https://artifacts.apis.io/amazon-audit-manager/well-known/amazon-audit-manager-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/amazon-audit-manager-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-audit-manager/hosts/amazon-audit-manager-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-audit-manager-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-audit-manager/vendors/amazon-audit-manager-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-audit-manager-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-audit-manager/packages/amazon-audit-manager-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-audit-manager-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-audit-manager/security/amazon-audit-manager-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-audit-manager-trust-center.yml
 - group: other
   href: https://artifacts.apis.io/amazon-audit-manager/capabilities/amazon-audit-manager-capability-edges.yml
   title: ''
@@ -137,6 +290,30 @@ common:
   title: ''
   type: Website
   url: https://aws.amazon.com/audit-manager/
+- group: commercial
+  title: ''
+  type: Pricing
+  url: https://aws.amazon.com/audit-manager/pricing/
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://docs.aws.amazon.com/audit-manager/latest/APIReference/Welcome.html
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/audit-manager/latest/userguide/getting-started.html
+- group: operate
+  title: ''
+  type: ChangeLog
+  url: https://docs.aws.amazon.com/audit-manager/latest/userguide/doc-history.html
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
 - group: agent
   href: https://artifacts.apis.io/amazon-audit-manager/mcp/amazon-audit-manager-mcp.yml
   title: ''
@@ -167,14 +344,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/amazon-audit-manager-authentication.yml
-- group: agent
-  title: ''
-  type: WellKnown
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-audit-manager/refs/heads/main/well-known/amazon-audit-manager-well-known.yml
-- group: auth
-  title: ''
-  type: SecurityTxt
-  url: https://raw.githubusercontent.com/api-evangelist/amazon-audit-manager/refs/heads/main/well-known/amazon-audit-manager-security.txt
 created: '2026-03-16'
 description: AWS Audit Manager helps you continuously audit your AWS usage to simplify how you assess risk and compliance with regulations and industry standards.
 examples:
@@ -388,6 +557,114 @@ integrations:
 - Amazon CloudWatch
 - AWS Systems Manager
 json_schemas:
+- name: BatchCreateDelegationByAssessmentRequest
+  property_count: 2
+  slug: amazon-audit-manager-batch-create-delegation-by-assessment-request
+- name: BatchCreateDelegationByAssessmentResponse
+  property_count: 2
+  slug: amazon-audit-manager-batch-create-delegation-by-assessment-response
+- name: BatchDeleteDelegationByAssessmentRequest
+  property_count: 2
+  slug: amazon-audit-manager-batch-delete-delegation-by-assessment-request
+- name: BatchDeleteDelegationByAssessmentResponse
+  property_count: 1
+  slug: amazon-audit-manager-batch-delete-delegation-by-assessment-response
+- name: DeleteAssessmentFrameworkShareRequest
+  property_count: 2
+  slug: amazon-audit-manager-delete-assessment-framework-share-request
+- name: DeleteAssessmentFrameworkShareResponse
+  property_count: 0
+  slug: amazon-audit-manager-delete-assessment-framework-share-response
+- name: GetAccountStatusResponse
+  property_count: 1
+  slug: amazon-audit-manager-get-account-status-response
+- name: GetChangeLogsRequest
+  property_count: 5
+  slug: amazon-audit-manager-get-change-logs-request
+- name: GetDelegationsRequest
+  property_count: 2
+  slug: amazon-audit-manager-get-delegations-request
+- name: GetDelegationsResponse
+  property_count: 2
+  slug: amazon-audit-manager-get-delegations-response
+- name: GetEvidenceFoldersByAssessmentControlRequest
+  property_count: 5
+  slug: amazon-audit-manager-get-evidence-folders-by-assessment-control-request
+- name: GetOrganizationAdminAccountResponse
+  property_count: 2
+  slug: amazon-audit-manager-get-organization-admin-account-response
+- name: ListAssessmentControlInsightsByControlDomainRequest
+  property_count: 4
+  slug: amazon-audit-manager-list-assessment-control-insights-by-control-domain-request
+- name: ListAssessmentControlInsightsByControlDomainResponse
+  property_count: 2
+  slug: amazon-audit-manager-list-assessment-control-insights-by-control-domain-response
+- name: ListAssessmentFrameworkShareRequestsRequest
+  property_count: 3
+  slug: amazon-audit-manager-list-assessment-framework-share-requests-request
+- name: ListAssessmentFrameworkShareRequestsResponse
+  property_count: 2
+  slug: amazon-audit-manager-list-assessment-framework-share-requests-response
+- name: ListControlDomainInsightsByAssessmentRequest
+  property_count: 3
+  slug: amazon-audit-manager-list-control-domain-insights-by-assessment-request
+- name: ListControlDomainInsightsByAssessmentResponse
+  property_count: 2
+  slug: amazon-audit-manager-list-control-domain-insights-by-assessment-response
+- name: ListControlInsightsByControlDomainRequest
+  property_count: 3
+  slug: amazon-audit-manager-list-control-insights-by-control-domain-request
+- name: ListControlInsightsByControlDomainResponse
+  property_count: 2
+  slug: amazon-audit-manager-list-control-insights-by-control-domain-response
+- name: ListKeywordsForDataSourceRequest
+  property_count: 3
+  slug: amazon-audit-manager-list-keywords-for-data-source-request
+- name: ListTagsForResourceRequest
+  property_count: 1
+  slug: amazon-audit-manager-list-tags-for-resource-request
+- name: ListTagsForResourceResponse
+  property_count: 1
+  slug: amazon-audit-manager-list-tags-for-resource-response
+- name: RegisterAccountRequest
+  property_count: 2
+  slug: amazon-audit-manager-register-account-request
+- name: RegisterAccountResponse
+  property_count: 1
+  slug: amazon-audit-manager-register-account-response
+- name: RegisterOrganizationAdminAccountRequest
+  property_count: 1
+  slug: amazon-audit-manager-register-organization-admin-account-request
+- name: RegisterOrganizationAdminAccountResponse
+  property_count: 2
+  slug: amazon-audit-manager-register-organization-admin-account-response
+- name: StartAssessmentFrameworkShareRequest
+  property_count: 4
+  slug: amazon-audit-manager-start-assessment-framework-share-request
+- name: TagResourceRequest
+  property_count: 2
+  slug: amazon-audit-manager-tag-resource-request
+- name: TagResourceResponse
+  property_count: 0
+  slug: amazon-audit-manager-tag-resource-response
+- name: UntagResourceRequest
+  property_count: 2
+  slug: amazon-audit-manager-untag-resource-request
+- name: UntagResourceResponse
+  property_count: 0
+  slug: amazon-audit-manager-untag-resource-response
+- name: UpdateAssessmentControlSetStatusRequest
+  property_count: 4
+  slug: amazon-audit-manager-update-assessment-control-set-status-request
+- name: UpdateAssessmentFrameworkShareRequest
+  property_count: 3
+  slug: amazon-audit-manager-update-assessment-framework-share-request
+- name: UpdateAssessmentFrameworkShareResponse
+  property_count: 1
+  slug: amazon-audit-manager-update-assessment-framework-share-response
+- name: ValidateAssessmentReportIntegrityResponse
+  property_count: 5
+  slug: amazon-audit-manager-validate-assessment-report-integrity-response
 - name: AssessmentControl
   property_count: 0
   slug: audit-manager-assessment-control
@@ -771,14 +1048,22 @@ modified: '2026-09-16'
 name: Amazon Audit Manager
 nav: Providers
 network: true
-overview: 'Amazon Audit Manager publishes 12 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assessments API, Controls API, Evidence API, and 9 more. Tagged areas include Amazon Audit Manager, Compliance, Audit, Risk Management, and Amazon Web Services.
+overview: 'Amazon Audit Manager is listed with 12 APIs on the [APIs.io](https://apis.io/) network, including Assessments API, Controls API, Evidence API, and 9 more. Tagged areas include Amazon Audit Manager, Compliance, Audit, Risk Management, and Amazon Web Services.
 
 
-  The Amazon Audit Manager catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Amazon Audit Manager catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Amazon Audit Manager''s developer surface includes authentication and 9 more developer resources.'
-random_paper: 10
+  Amazon Audit Manager''s developer surface includes CLI, support, signup flow, sandbox, pricing, documentation, API reference, and 38 more developer resources.'
+plans:
+- name: Amazon Audit Manager Plans Pricing
+  plan_count: 2
+  slug: amazon-audit-manager-plans-pricing
+random_paper: 0
+rate_limits:
+- limit_count: 6
+  name: Amazon Audit Manager Rate Limits
+  slug: amazon-audit-manager-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 4
@@ -792,6 +1077,18 @@ rules:
     warn: 3
   slug: amazon-audit-manager-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 101
+  extends:
+  - spectral:oas
+  name: Amazon Audit Manager API Rules
+  rule_count: 60
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-audit-manager-rules
+- authorship: generated
   effective_rule_count: 64
   extends:
   - spectral:oas
@@ -804,41 +1101,58 @@ rules:
     warn: 11
   slug: amazon-audit-manager-spectral-rules
 score:
-  band: thin
-  composite: 33.7
+  band: exemplar
+  composite: 73.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 71.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 73.46
   coverage:
-    artifact_dirs: 24
-    catalog_earned: 58.0
-    catalog_earned_first_party: 0.0
-    catalog_gap: 57.0
+    artifact_dirs: 33
+    catalog_earned: 81.0
+    catalog_earned_first_party: 20.0
+    catalog_gap: 34.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.6
+  delta: 0.0
   facets:
-    access_clarity: 0.0
+    access_clarity: 66.0
     contract_governance: 31.8
-    contract_quality: 72.8
-    developer_ergonomics: 11.9
-    discoverability: 75.0
-    operational_transparency: 10.5
-  previous_composite: 32.1
+    contract_quality: 86.1
+    developer_ergonomics: 76.2
+    discoverability: 71.4
+    operational_transparency: 78.6
+  previous_composite: 73.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 50.0
-      total: 12
+      marker_coverage: 92.3
+      total: 13
     mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -857,6 +1171,10 @@ security:
   name: Amazon Audit Manager Vulnerability Disclosure
   slug: amazon-audit-manager-vulnerability-disclosure
   summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon Audit Manager Trust Center
+  slug: amazon-audit-manager-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: amazon-audit-manager
 tags:
 - Amazon Audit Manager

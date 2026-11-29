@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -53,15 +57,26 @@ created: '2026-07-17'
 description: Aavenir is an AI-powered contract lifecycle management (CLM) and source-to-pay software company that delivers procurement, legal, and finance workflow automation applications built natively on the ServiceNow platform. Its product suite includes Contractflow (contract lifecycle management), Obligationflow (contract obligation and compliance management), Sourcingflow (RFx and strategic sourcing), and Invoiceflow (accounts-payable invoice automation), using natural language processing and machine learning to digitize contracts, invoices, and procurement processes. Surfaced as a portfolio company of Accel and added to the API Evangelist network for enrichment.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aavenir.png
 layout: provider
-modified: '2026-07-17T18:40:00Z'
+modified: '2026-07-17'
 name: Aavenir
 nav: Providers
 network: true
 overview: Aavenir is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Cloud Saas, Contract Lifecycle Management, Procurement, and Source-to-Pay.
-random_paper: 22
+random_paper: 14
 score:
   band: minimal
-  composite: 3.4
+  composite: 2.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.26
+      facet: regulatory
+      mean: 15.1
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.56
   coverage:
     artifact_dirs: 4
     catalog_earned: 27.0
@@ -77,15 +92,16 @@ score:
     developer_ergonomics: 0.0
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 3.4
+  previous_composite: 2.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 5.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

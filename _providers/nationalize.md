@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: three_quarters
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 45.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Nationalize Agentic Access
+  name: Nationalize.io Agentic Access
   operation_count: 1
   slug: nationalize-agentic-access
   summary_line: 1 operation
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://api.nationalize.io
   baseurl_source: declared
+  conformant_ops: 1
   description: Operations for predicting nationality from names
   name: Nationalize.io Nationality API
   slug: nationalize-nationality-api
@@ -125,6 +130,31 @@ common:
   title: ''
   type: Signup
   url: https://nationalize.io/register
+- group: commercial
+  href: https://artifacts.apis.io/nationalize/terms/nationalize-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nationalize-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nationalize/privacy/nationalize-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nationalize-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nationalize/eligibility/nationalize-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nationalize-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nationalize/ai-preferences/nationalize-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nationalize-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nationalize/data-license/nationalize-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nationalize-data-license.yml
 created: '2026-06-13'
 description: Free REST API that predicts the nationality of a person based on their first name using probabilistic models derived from a dataset of approximately one billion people spanning 250 countries and territories. Accepts single or batched names, handles diacritics and non-Latin alphabets, and returns ranked country probabilities as JSON. The same API key works across all three Demografix services (Genderize, Agify, Nationalize).
 examples:
@@ -140,7 +170,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Nationalize Finops
+  name: Nationalize.io Finops
   primary_unit: ''
   service_category: ''
   slug: nationalize-finops
@@ -170,15 +200,15 @@ overview: 'Nationalize.io publishes 1 API contract indexed on the [APIs.io](http
   The Nationalize.io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nationalize.io''s developer surface includes authentication, documentation, pricing, FAQ, signup flow, and 10 more developer resources.'
+  Nationalize.io''s developer surface includes authentication, documentation, pricing, FAQ, signup flow, and 15 more developer resources.'
 plans:
-- name: Nationalize Plans Pricing
+- name: Nationalize.io Plans Pricing
   plan_count: 4
   slug: nationalize-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
-  name: Nationalize Rate Limits
+  name: Nationalize.io Rate Limits
   slug: nationalize-rate-limits
 rules:
 - authorship: generated
@@ -193,10 +223,21 @@ rules:
     warn: 3
   slug: nationalize-jsonschema-spectral-rules
 score:
-  band: thin
-  composite: 37.6
+  band: developing
+  composite: 41.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 40.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.22
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -204,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
+    access_clarity: 57.4
     contract_governance: 9.8
-    contract_quality: 53.6
+    contract_quality: 60.4
     developer_ergonomics: 22.6
-    discoverability: 68.3
-    operational_transparency: 7.9
-  previous_composite: 37.6
+    discoverability: 75.0
+    operational_transparency: 7.1
+  previous_composite: 41.2
   provenance:
     agentic_access: derived
     contracts:
@@ -224,9 +265,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -235,11 +276,11 @@ score:
 screenshot: https://apis.io/screenshots/nationalize/nationalize-2026-06-20T190047.png
 security:
 - kind: authentication
-  name: Nationalize Authentication
+  name: Nationalize.io Authentication
   slug: nationalize-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Nationalize Domain Security
+  name: Nationalize.io Domain Security
   slug: nationalize-domain-security
   summary_line: TLSv1.2 · DNSSEC
 slug: nationalize

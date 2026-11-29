@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -36,17 +38,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 39.3
-  scored_at: '2026-11-06'
+  score: 38.5
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 50
-  human_in_the_loop: 0
+- acting_count: 66
+  human_in_the_loop: 2
   name: Archastro Agentic Access
-  operation_count: 89
+  operation_count: 129
   slug: archastro-agentic-access
-  summary_line: 89 operations · 50 acting
+  summary_line: 129 operations · 66 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://developers.archastro.ai
@@ -273,6 +276,21 @@ common:
   title: ''
   type: Website
   url: https://archastro.ai
+- group: commercial
+  href: https://artifacts.apis.io/archastro/terms/archastro-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/archastro-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/archastro/privacy/archastro-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/archastro-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/archastro/eligibility/archastro-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/archastro-eligibility.yml
 created: '2026-07-17'
 description: 'ArchAstro is a Seattle-area startup building a runtime for cross-company AI agents: privacy-aware agents deployed on both sides of a business relationship that collaborate on integrations, migrations, upgrades, onboarding, testing, and bug fixes, with shared test visibility and human approval gates. The ArchAstro Platform API is an agent-first developer control plane covering users, teams, agents, routines, threads, messages, knowledge, tools, installations, workflows, sandboxes, integrations, and inbound webhooks, with first-party TypeScript and Python SDKs and a CLI. Founded in 2026 by engineering veterans from Microsoft, Stripe, Statsig, and Meta; backed by a $6.2M pre-seed.'
 image: https://archastro.ai/og-image.png
@@ -281,14 +299,14 @@ modified: '2026-07-18'
 name: Archastro
 nav: Providers
 network: true
-overview: 'Archastro publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Activity Feed API, Agents API, Auth API, and 7 more. Tagged areas include Company, AI Agents, Developer Platform, Automation, and Integration.
+overview: 'Archastro publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Activity Feed API, Agents API, Auth API, and 7 more. Tagged areas include Company, AI Agents, Developer Platform, Automation, and Integration.
 
 
   The Archastro catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Archastro''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 22 more developer resources.'
-random_paper: 7
+  Archastro''s developer surface includes documentation, API reference, getting-started guide, authentication, CLI, sandbox, changelog, and 25 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 93
@@ -304,23 +322,40 @@ rules:
   slug: archastro-rules
 score:
   band: developing
-  composite: 54.2
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 46.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.08
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 34
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.6
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 54.3
+    contract_quality: 59.4
     developer_ergonomics: 63.7
     discoverability: 73.2
-    operational_transparency: 26.3
-  previous_composite: 53.6
+    operational_transparency: 26.2
+  previous_composite: 53.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -336,13 +371,13 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
-    score: 100.0
+    score: 72.2
 screenshot: https://apis.io/screenshots/archastro/archastro-2026-07-25T201021.png
 security:
 - kind: authentication

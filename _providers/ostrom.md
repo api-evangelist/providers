@@ -21,24 +21,28 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.5
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -52,36 +56,104 @@ apis:
   baseurl_source: declared
   description: Describe how to authenticate in the api
   name: Ostrom Auth API
+  phrasing_intents:
+  - id: createOAuth2Token
+    intent: Get an OAuth2 access token
+    question: How do I get an access token for the Ostrom platform?
+  phrasing_ops: 1
   slug: ostrom-auth-api
 - baseURL: https://production.ostrom-api.io
   baseurl_source: declared
   description: Describe how to fetch information related with contracts
   name: Ostrom Contracts API
+  phrasing_intents:
+  - id: getContracts
+    intent: List my energy contracts
+    question: Which energy contracts do I have?
+  - id: getContractEnergyConsumption
+    intent: Get smart meter consumption for a contract
+    question: How much energy did my contract use over a period?
+  - id: getContractsByExternalUserId
+    intent: List contracts for a partner user
+    question: Can a partner see all contracts for one of their users?
+  - id: getContractByExternalUserId
+    intent: Get one contract for a partner user
+    question: Can a partner look up a single contract by its ID?
+  - id: getContractEnergyConsumptionByExternalUserId
+    intent: Get smart meter data for a partner user's contract
+    question: Can a partner pull smart meter usage for one of their users?
+  phrasing_ops: 5
   slug: ostrom-contracts-api
 - baseURL: https://production.ostrom-api.io
   baseurl_source: declared
   description: Describe how to fetch information related with orders
   name: Ostrom Orders API
+  phrasing_intents:
+  - id: getOrdersByExternalUserId
+    intent: List a user's orders
+    question: Which orders have been placed by a partner user?
+  - id: getOrderByExternalUserId
+    intent: Get one user order
+    question: What is the status of a specific order for a partner user?
+  phrasing_ops: 2
   slug: ostrom-orders-api
 - baseURL: https://production.ostrom-api.io
   baseurl_source: declared
   description: Describe how to fetch information related with prices
   name: Ostrom Prices API
+  phrasing_intents:
+  - id: getSpotPrices
+    intent: Get day-ahead electricity spot prices
+    question: What is the electricity spot price for my zip code tomorrow?
+  phrasing_ops: 1
   slug: ostrom-prices-api
 - baseURL: https://production.ostrom-api.io
   baseurl_source: declared
   description: Describe how to fetch information related with products
   name: Ostrom Products API
+  phrasing_intents:
+  - id: getProductPrices
+    intent: Get smart energy product prices
+    question: What would a smart energy product cost for my household?
+  phrasing_ops: 1
   slug: ostrom-products-api
 - baseURL: https://production.ostrom-api.io
   baseurl_source: declared
   description: Describe how to fetch information related with users
   name: Ostrom Users API
+  phrasing_intents:
+  - id: getMe
+    intent: Get the signed-in user's profile
+    question: Which user am I signed in as on Ostrom?
+  - id: linkUser
+    intent: Link a partner user to Ostrom
+    question: How do I connect a partner user to Ostrom?
+  - id: disconnectUser
+    intent: Disconnect a partner user from Ostrom
+    question: How do I unlink a partner user from Ostrom?
+  phrasing_ops: 3
   slug: ostrom-users-api
 - baseURL: https://production.ostrom-api.io
   baseurl_source: declared
   description: Describe how to create webhooks and receive notifications from our system.
   name: Ostrom Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook
+    question: How do I register a URL to receive Ostrom events?
+  - id: getWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my account?
+  - id: getWebhook
+    intent: Get a webhook
+    question: What URL and secret does a specific webhook have?
+  - id: deleteWebhook
+    intent: Delete a webhook
+    question: How do I stop a webhook from receiving events?
+  - id: testWebhook
+    intent: Send a test event to a webhook
+    question: Can I send a test event to a webhook to check it works?
+  phrasing_ops: 5
   slug: ostrom-webhooks-api
 artifact_total: 22
 asyncapis:
@@ -239,6 +311,11 @@ common:
   title: ''
   type: Website
   url: https://ostrom.de
+- group: other
+  href: https://artifacts.apis.io/ostrom/privacy/ostrom-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ostrom-privacy-policy.yml
 created: '2026-07-17'
 description: 'Ostrom is a fully digital green-energy provider based in Berlin, Germany, offering variable, fixed, and dynamic electricity tariffs managed entirely through a mobile app, with smart-meter integration, device control, EV-charging optimization, and a NeoGrid virtual power plant. Its developer API lets Ostrom customers and partners integrate with the smart energy-management platform: OAuth2-secured REST endpoints for user data, orders, contracts, smart-meter energy consumption, day-ahead EEX spot prices, product pricing, and partner webhooks.'
 image: https://cdn.prod.website-files.com/60ec127477c1e52acb31ae8c/60ffd44f1211be9d43aa3bd7_favicon-256x256.png
@@ -247,14 +324,14 @@ modified: '2026-07-20'
 name: Ostrom
 nav: Providers
 network: true
-overview: 'Ostrom publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Contracts API, Orders API, and 4 more. Tagged areas include Company, Energy, Electricity, Renewable Energy, and Smart Meter.
+overview: 'Ostrom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Auth API, Contracts API, Orders API, and 4 more. Tagged areas include Company, Energy, Electricity, Renewable Energy, and Smart Meter.
 
 
   The Ostrom catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Ostrom''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 21 more developer resources.'
-random_paper: 4
+  Ostrom''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 22 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 107
@@ -270,22 +347,39 @@ rules:
   slug: ostrom-rules
 score:
   band: developing
-  composite: 47.7
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.98
+      facet: regulatory
+      mean: 13.2
+      score: 19.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.59
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.86
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.9
+  delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 40.4
     contract_governance: 18.2
-    contract_quality: 55.5
+    contract_quality: 59.7
     developer_ergonomics: 56.5
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 21.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -294,7 +388,7 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 46.8
+  previous_composite: 46.9
   provenance:
     agentic_access: derived
     conformance: derived
@@ -310,9 +404,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 24.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

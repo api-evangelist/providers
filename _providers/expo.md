@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: unknown
+    event_surface_described: documented
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 19.3
-  scored_at: '2026-11-06'
+  score: 17.6
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - description: Cloud compilation and code-signing service for Android and iOS React Native apps. Submits build jobs via eas-cli or programmatic token access, returns build artifacts, and fires BUILD webhooks on comp
@@ -133,6 +137,11 @@ common:
   title: ''
   type: FinOps
   url: finops/expo-finops.yml
+- group: other
+  href: https://artifacts.apis.io/expo/compliance/expo-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/expo-compliance.yml
 created: 2026-06-13
 description: Expo is a React Native development platform providing cloud infrastructure for building, submitting, updating, and managing mobile apps. Expo Application Services (EAS) delivers REST and CLI-driven APIs for EAS Build (cloud compilation and code signing for Android and iOS), EAS Submit (automated App Store and Google Play submissions), EAS Update (over-the-air JavaScript bundle delivery), EAS Workflows (CI/CD pipelines with cron and Slack integration), EAS Hosting (edge deployment of Expo Router and React Native web apps), EAS Insights (analytics), EAS Observe (performance monitoring), and a Push Notifications broker. All services are accessible programmatically via the eas-cli, Personal Access Tokens, or Robot User tokens, and support webhooks for build and submission events.
 finops:
@@ -154,7 +163,7 @@ mcp_servers:
 - description: Remote MCP server at mcp.expo.dev over HTTP.
   name: Expo MCP Server
   slug: expo
-modified: 2026-06-13
+modified: '2026-06-13'
 name: Expo
 nav: Providers
 network: true
@@ -164,21 +173,32 @@ overview: 'Expo is listed with 7 APIs on the [APIs.io](https://apis.io/) network
   The Expo catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Expo''s developer surface includes documentation, engineering blog, pricing, changelog, CLI, and 11 more developer resources.'
+  Expo''s developer surface includes documentation, engineering blog, pricing, changelog, CLI, and 12 more developer resources.'
 plans:
 - name: Expo Plans Pricing
   plan_count: 4
   slug: expo-plans-pricing
-random_paper: 12
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Expo Rate Limits
   slug: expo-rate-limits
 score:
   band: thin
-  composite: 31.4
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    base: 28.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.57
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 12
     catalog_earned: 54.0
     catalog_earned_first_party: 0.0
     catalog_gap: 61.0
@@ -186,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 0.0
     contract_quality: 14.3
     developer_ergonomics: 31.0
     discoverability: 73.3
-    operational_transparency: 55.3
-  previous_composite: 31.4
+    operational_transparency: 50.0
+  previous_composite: 30.6
   provenance:
     mcp: first-party
   regulatory:
@@ -201,8 +221,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

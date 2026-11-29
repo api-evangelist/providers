@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.8
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
@@ -79,16 +83,52 @@ apis:
   baseurl_source: declared
   description: The Activity API from Mapbox — 1 operation(s) for activity.
   name: Mapbox Activity API
+  phrasing_intents:
+  - id: getTilesetActivity
+    intent: List a user's tileset activity
+    question: What tileset activity has a user done recently?
+  phrasing_ops: 1
   slug: mapbox-activity-api
 - baseURL: https://api.mapbox.com
   baseurl_source: declared
   description: The Mapbox Tiling Service API API from Mapbox — 1 operation(s) for mapbox tiling service api.
   name: Mapbox Tiling Service API
+  phrasing_intents:
+  - id: getTilesetTileJson
+    intent: Get a tileset's TileJSON
+    question: Where do I get the TileJSON for a map tileset?
+  phrasing_ops: 1
   slug: mapbox-mapbox-tiling-service-api-api
 - baseURL: https://api.mapbox.com
   baseurl_source: declared
   description: The Tilesets API from Mapbox — 13 operation(s) for tilesets.
   name: Mapbox Tilesets API
+  phrasing_intents:
+  - id: createSource
+    intent: Create a tileset source
+    question: How do I create a new tileset source?
+  - id: getSource
+    intent: Get a tileset source
+    question: What is the status of a tileset source I created?
+  - id: replaceSource
+    intent: Replace a tileset source
+    question: How do I overwrite an existing tileset source?
+  - id: deleteSource
+    intent: Delete a tileset source
+    question: Can I delete a tileset source I no longer use?
+  - id: listSources
+    intent: List a user's tileset sources
+    question: Which tileset sources does a user have?
+  - id: createChangeset
+    intent: Create a changeset
+    question: How do I create a changeset for a tileset?
+  - id: replaceChangeset
+    intent: Replace a changeset
+    question: How do I overwrite an existing changeset?
+  - id: deleteChangeset
+    intent: Delete a changeset
+    question: Can I delete a changeset I no longer need?
+  phrasing_ops: 21
   slug: mapbox-tilesets-api
 artifact_total: 40
 collections:
@@ -227,6 +267,31 @@ common:
   title: ''
   type: Blog
   url: https://www.mapbox.com/blog
+- group: commercial
+  href: https://artifacts.apis.io/mapbox/terms/mapbox-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mapbox-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mapbox/privacy/mapbox-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mapbox-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mapbox/compliance/mapbox-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/mapbox-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/mapbox/eligibility/mapbox-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mapbox-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/mapbox/data-license/mapbox-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mapbox-data-license.yml
 created: '2023-11-22'
 description: Mapbox is a leading mapping and location data platform that provides tools and services to help developers and businesses create custom maps, visualize geospatial data, and build location-aware applications. Their platform offers a wide range of mapping technologies, from interactive maps and map design tools to geocoding and routing services.
 features:
@@ -269,7 +334,7 @@ overview: 'Mapbox is listed with 12 APIs on the [APIs.io](https://apis.io/) netw
   The Mapbox catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mapbox''s developer surface includes support, authentication, signup flow, privacy policy, getting-started guide, engineering blog, and 23 more developer resources.'
+  Mapbox''s developer surface includes support, authentication, signup flow, privacy policy, getting-started guide, engineering blog, and 28 more developer resources.'
 plans:
 - name: Mapbox Plans Pricing
   plan_count: 16
@@ -297,9 +362,26 @@ rules:
   slug: mapbox-rules
 score:
   band: developing
-  composite: 49.3
+  composite: 52.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.92
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 30
     catalog_earned: 62.5
     catalog_earned_first_party: 12.0
     catalog_gap: 52.5
@@ -307,13 +389,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 75.0
+    access_clarity: 83.0
     contract_governance: 13.6
-    contract_quality: 38.6
+    contract_quality: 47.3
     developer_ergonomics: 47.6
     discoverability: 80.0
-    operational_transparency: 36.8
-  previous_composite: 49.3
+    operational_transparency: 35.7
+  previous_composite: 52.9
   provenance:
     agentic_access: derived
     contracts:
@@ -328,8 +410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

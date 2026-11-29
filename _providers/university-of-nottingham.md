@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: Keyless, read-only HAL+JSON REST API of the university's self-hosted DSpace 8.2 / DSpace-CRIS (cris-2024.02.04) institutional repository, served from the university's own domain at repository.nottingh
@@ -159,13 +163,33 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-nottingham/terms/university-of-nottingham-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-nottingham-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-nottingham/privacy/university-of-nottingham-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-nottingham-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-nottingham/eligibility/university-of-nottingham-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/university-of-nottingham-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-nottingham/data-license/university-of-nottingham-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-nottingham-data-license.yml
 created: '2026-06-03'
 description: 'The University of Nottingham is a public research university in Nottingham, United Kingdom — a founding Russell Group member with campuses in the UK, Malaysia (UNM) and Ningbo, China (UNNC). It runs no public developer portal and publishes no OpenAPI, and this profile does not pretend otherwise. What it does operate, on its own nottingham.ac.uk hosts, is three genuinely institution-run machine surfaces: a self-hosted DSpace 8.2 / DSpace-CRIS repository at repository.nottingham.ac.uk exposing a keyless read-only HAL+JSON REST API and an OAI-PMH 2.0 provider (oai_dc, qdc, mets, rdf, dim, etdms, uketd_dc and RIOXX v3.0, plus an OpenAIRE CERIF 1.1 base URL), and a Shibboleth SAML 2.0 identity provider registered in the UK Access Management Federation for all three campuses. Its ORCID member integration and its DataCite prefix 10.17639 (1,609 DOIs resolving to its own repository) are verifiable from public endpoints. Alongside these it is a tenant on two vendor platforms — a Worktribe-hosted
   Repository@Nottingham OAI-PMH interface and Ex Libris Alma/Primo VE library discovery (NUsearch) — whose contracts belong to those vendors, not to Nottingham. Student records, timetabling, module enrolment and the VLE are behind SSO and are not publicly documented APIs. Notably, the repository''s human Angular UI is behind an AWS WAF human-verification challenge while its machine API is entirely open.'
 finops:
 - has_sources: true
   method: generated
-  name: University Of Nottingham Finops
+  name: University of Nottingham Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-nottingham-finops
@@ -187,21 +211,32 @@ overview: 'University of Nottingham is listed with 5 APIs on the [APIs.io](https
   The University of Nottingham catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Nottingham''s developer surface includes API reference, documentation, GitHub presence, support, and 20 more developer resources.'
+  University of Nottingham''s developer surface includes API reference, documentation, GitHub presence, support, and 24 more developer resources.'
 plans:
-- name: University Of Nottingham Plans Pricing
+- name: University of Nottingham Plans Pricing
   plan_count: 2
   slug: university-of-nottingham-plans-pricing
 random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: University Of Nottingham Rate Limits
+  name: University of Nottingham Rate Limits
   slug: university-of-nottingham-rate-limits
 score:
   band: emerging
-  composite: 23.8
+  composite: 25.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    base: 24.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.28
   coverage:
-    artifact_dirs: 11
+    artifact_dirs: 15
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -209,12 +244,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 21.4
     discoverability: 62.5
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -223,7 +258,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 23.8
+  previous_composite: 25.3
   provenance:
     conformance: first-party
   regulatory:
@@ -231,9 +266,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -242,7 +277,7 @@ score:
 screenshot: https://apis.io/screenshots/university-of-nottingham/university-of-nottingham-2026-06-20T200211.png
 security:
 - kind: domain-security
-  name: University Of Nottingham Domain Security
+  name: University of Nottingham Domain Security
   slug: university-of-nottingham-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: university-of-nottingham

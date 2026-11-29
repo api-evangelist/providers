@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -122,6 +126,31 @@ common:
   title: ''
   type: Website
   url: https://cloudian.com
+- group: commercial
+  href: https://artifacts.apis.io/cloudian/terms/cloudian-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cloudian-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cloudian/privacy/cloudian-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cloudian-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cloudian/eligibility/cloudian-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cloudian-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cloudian/ai-preferences/cloudian-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cloudian-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cloudian/data-license/cloudian-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cloudian-data-license.yml
 coverage:
   checked: 2026-10-09 'Cloudian provides an AI‑ready, exabyte‑scale object storage platform designed for enterprise workloads. Its software‑defined storage solution offers on‑premises security, S3 compatibility, and high performance for AI and data‑intensive applications. Founded to simplify data protection and enable modern cloud‑native architectures, Cloudian serves global customers across industries with robust, scalable storage infrastructure.'
   detail: Developer pages return a 404 page not found and the site is heavily JavaScript‑rendered, preventing machine‑readable spec discovery.
@@ -141,27 +170,38 @@ network: true
 overview: 'Cloudian is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Storage, Object Storage, Artificial Intelligence, and Enterprise.
 
 
-  Cloudian''s developer surface includes CLI, authentication, support, documentation, engineering blog, and 13 more developer resources.'
-random_paper: 7
+  Cloudian''s developer surface includes CLI, authentication, support, documentation, engineering blog, and 18 more developer resources.'
+random_paper: 15
 score:
   band: emerging
-  composite: 17.0
+  composite: 23.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.14
+      facet: regulatory
+      mean: 15.1
+      score: 22.7
+      weight: 0.15
+    base: 22.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.67
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 19
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.4
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 31.9
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 34.5
-    discoverability: 63.4
-    operational_transparency: 7.9
-  previous_composite: 22.4
+    developer_ergonomics: 42.9
+    discoverability: 57.1
+    operational_transparency: 14.3
+  previous_composite: 23.7
   provenance:
     conformance: first-party
     mcp: unknown
@@ -170,10 +210,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 19.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

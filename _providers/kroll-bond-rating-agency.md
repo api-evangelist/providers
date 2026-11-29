@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -122,6 +126,36 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/kroll-bond-rating-agency-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/kroll-bond-rating-agency/terms/kroll-bond-rating-agency-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kroll-bond-rating-agency-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kroll-bond-rating-agency/privacy/kroll-bond-rating-agency-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kroll-bond-rating-agency-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kroll-bond-rating-agency/compliance/kroll-bond-rating-agency-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kroll-bond-rating-agency-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kroll-bond-rating-agency/eligibility/kroll-bond-rating-agency-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kroll-bond-rating-agency-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kroll-bond-rating-agency/ai-preferences/kroll-bond-rating-agency-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kroll-bond-rating-agency-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kroll-bond-rating-agency/data-license/kroll-bond-rating-agency-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kroll-bond-rating-agency-data-license.yml
 created: '2026-07-17'
 description: Kroll Bond Rating Agency (KBRA) is a full-service credit rating agency founded in 2010 by Jules Kroll and headquartered in New York, with offices in Dresher PA, Frederick MD, Chicago, Dublin, London, and Tokyo. KBRA is registered with the U.S. SEC as a Nationally Recognized Statistical Rating Organization and with ESMA and the UK FCA through its Irish and UK entities. It has issued 96,000+ ratings covering $4.78 trillion of rated issuance across ABS, CMBS, RMBS, structured credit, corporates, financial institutions, funds, insurance, project finance, public finance, and sovereigns. KBRA distributes ratings and analytics commercially through the KBRA Analytics product family — Ratings Feed, Credit Intelligence, Direct Lending Deals, Premium, Credit Profile (KCP), and Financial Intelligence (KFI). KBRA publishes no public API or developer portal; machine access is contract-gated and delivered as bulk feeds over email/FTP/SFTP, through the Snowflake Marketplace, or via Bloomberg,
   Aladdin, and FactSet.
@@ -134,13 +168,24 @@ network: true
 overview: 'Kroll Bond Rating Agency is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Credit Ratings, Financial Services, Financial Data, and Structured Finance.
 
 
-  Kroll Bond Rating Agency''s developer surface includes documentation, support, engineering blog, signup flow, and 15 more developer resources.'
-random_paper: 2
+  Kroll Bond Rating Agency''s developer surface includes documentation, support, engineering blog, signup flow, and 21 more developer resources.'
+random_paper: 12
 score:
   band: emerging
-  composite: 17.6
+  composite: 19.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 20.6
+      score: 22.2
+      weight: 0.15
+    base: 19.69
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 19.93
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 13
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -148,11 +193,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 53.2
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
-    discoverability: 56.3
+    discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -161,7 +206,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 17.6
+  previous_composite: 19.9
   provenance:
     conformance: first-party
   regulatory:
@@ -170,8 +215,8 @@ score:
     regime: Securities & Market Data
     regime_id: securities_market_data
     score: 22.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

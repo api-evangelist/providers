@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 13.3
-  scored_at: '2026-11-06'
+  score: 13.0
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: 'The eAdaptor Inbound Service is a RESTful XML interface for pushing data into a CargoWise (CW1) instance and querying records. A single inbound endpoint accepts a Universal XML or Native XML payload; '
@@ -179,6 +183,21 @@ common:
   title: ''
   type: Company
   url: https://www.wisetechglobal.com/
+- group: commercial
+  href: https://artifacts.apis.io/cargowise/terms/cargowise-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cargowise-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cargowise/privacy/cargowise-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cargowise-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cargowise/data-license/cargowise-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cargowise-data-license.yml
 created: '2026-07-05'
 description: CargoWise is WiseTech Global's logistics execution platform - a single-database ERP for international freight forwarding, customs, warehousing, transport, and landside logistics. Its integration surface is delivered primarily through eAdaptor, which pairs a RESTful XML inbound service (push, query, add, and update records) with a SOAP-based outbound service (a webhook equivalent that emits messages on milestones). Payloads use CargoWise's Universal XML schemas - Universal Shipment (XUS), Universal Event (XUE), and Universal Transaction - or the legacy Native XML format. Newer REST integration (eAdaptor Next / xHub) adds OAuth 2.0 authorization-code access. The integration API is real but heavily gated - the eAdaptor Developers Guide and endpoint details are released only after a customer purchases the eAdaptor modules, and partner access runs through WiseTech accreditation and certification. Endpoints below are modeled from public developer references; the authoritative specification
   is not publicly published.
@@ -191,35 +210,46 @@ network: true
 overview: 'CargoWise is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Logistics, Freight Forwarding, Supply Chain, Customs, and Shipping.
 
 
-  CargoWise''s developer surface includes authentication, engineering blog, documentation, pricing, support, and 22 more developer resources.'
+  CargoWise''s developer surface includes authentication, engineering blog, documentation, pricing, support, and 25 more developer resources.'
 plans:
-- name: Cargowise Plans Pricing
+- name: CargoWise Plans Pricing
   plan_count: 25
   slug: cargowise-plans-pricing
-random_paper: 4
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Cargowise Rate Limits
+  name: CargoWise Rate Limits
   slug: cargowise-rate-limits
 score:
-  band: emerging
-  composite: 25.1
+  band: thin
+  composite: 31.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.56
+      facet: regulatory
+      mean: 15.1
+      score: 25.5
+      weight: 0.15
+    base: 29.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.1
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 18
     catalog_earned: 47.0
     catalog_earned_first_party: 12.0
     catalog_gap: 68.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 26.2
-    discoverability: 63.4
-    operational_transparency: 13.2
-  previous_composite: 31.0
+    developer_ergonomics: 28.6
+    discoverability: 75.0
+    operational_transparency: 14.3
+  previous_composite: 31.1
   provenance:
     mcp: derived
   regulatory:
@@ -227,10 +257,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 25.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -238,15 +268,15 @@ score:
 screenshot: https://apis.io/screenshots/cargowise/cargowise-2026-07-25T204615.png
 security:
 - kind: authentication
-  name: Cargowise Authentication
+  name: CargoWise Authentication
   slug: cargowise-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Cargowise Domain Security
+  name: CargoWise Domain Security
   slug: cargowise-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cargowise Vulnerability Disclosure
+  name: CargoWise Vulnerability Disclosure
   slug: cargowise-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: cargowise
@@ -256,7 +286,7 @@ tags:
 - Supply Chain
 - Customs
 - Shipping
-- eAdaptor
+- E Adaptor
 - Universal XML
 - EDI
 - WiseTech Global

@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 8.8
-  scored_at: '2026-11-06'
+  score: 8.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Center for Parent Information and Resources website at www.parentcenterhub.org: the route index of the site''s content management system, catalogued as on'
@@ -155,17 +159,28 @@ overview: 'Center for Parent Information and Resources publishes 1 API contract 
 
   Center for Parent Information and Resources'' developer surface includes engineering blog, support, authentication, and 18 more developer resources.'
 plans:
-- name: Center For Parent Information And Resources Plans Pricing
+- name: Center for Parent Information and Resources Plans Pricing
   plan_count: 0
   slug: center-for-parent-information-and-resources-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Center For Parent Information And Resources Rate Limits
+  name: Center for Parent Information and Resources Rate Limits
   slug: center-for-parent-information-and-resources-rate-limits
 score:
   band: emerging
-  composite: 14.1
+  composite: 15.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.14
+      facet: regulatory
+      mean: 18.4
+      score: 10.8
+      weight: 0.15
+    base: 16.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.95
   coverage:
     artifact_dirs: 19
     catalog_earned: 32.0
@@ -173,12 +188,12 @@ score:
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -0.9
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 25.6
+    developer_ergonomics: 30.4
     discoverability: 57.1
     operational_transparency: 0.0
   jurisdiction:
@@ -196,9 +211,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -207,11 +222,11 @@ score:
 screenshot: https://apis.io/screenshots/center-for-parent-information-and-resources/center-for-parent-information-and-resources-2026-06-20T174123.png
 security:
 - kind: authentication
-  name: Center For Parent Information And Resources Authentication
+  name: Center for Parent Information and Resources Authentication
   slug: center-for-parent-information-and-resources-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Center For Parent Information And Resources Domain Security
+  name: Center for Parent Information and Resources Domain Security
   slug: center-for-parent-information-and-resources-domain-security
   summary_line: TLSv1.3
 skill_count: 3

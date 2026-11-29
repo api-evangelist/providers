@@ -23,27 +23,31 @@ agent_readiness:
     agent_skills: derived
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.8
-  scored_at: '2026-11-06'
+  score: 58.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Hosted MCP server exposing thirds.ai tools (create_brand_kit, create_template, edit_template, publish_template, render, create_batch, get_status, and more) over Streamable HTTP with bearer-token auth.
@@ -96,6 +100,7 @@ apis:
   slug: thirds-ai-me-api
 - baseURL: https://thirds.ai/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The Openapi.json API from thirds.ai — 1 operation(s) for openapi.json.
   name: thirds.ai Openapi.json API
   slug: thirds-ai-openapi-json-api
@@ -106,6 +111,7 @@ apis:
   slug: thirds-ai-pdf-api
 - baseURL: https://thirds.ai/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: The Public Stats API from thirds.ai — 1 operation(s) for public stats.
   name: thirds.ai Public Stats API
   slug: thirds-ai-public-stats-api
@@ -261,12 +267,31 @@ common:
   title: ''
   type: Security
   url: security/thirds-ai-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/thirds-ai/terms/thirds-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/thirds-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/thirds-ai/privacy/thirds-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/thirds-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/thirds-ai/eligibility/thirds-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/thirds-ai-eligibility.yml
+- group: agent
+  title: ''
+  type: MCPServer
+  url: https://thirds.ai/mcp
 created: '2026-09-18'
 description: Turn one design into content at scale. thirds.ai makes editable templates from a text prompt, HTML, a picture, or gallery and renders PDFs and images via a web app, REST API, or hosted MCP server. Outputs are PDF, PNG, JPEG, and WebP.
 finops:
 - has_sources: true
   method: derived
-  name: Thirds Ai Finops
+  name: thirds.ai Finops
   primary_unit: credit
   service_category: ''
   slug: thirds-ai-finops
@@ -280,24 +305,24 @@ modified: '2026-10-06'
 name: thirds.ai
 nav: Providers
 network: true
-overview: 'thirds.ai publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batches API, Brand Kits API, Carousels API, and 14 more. Tagged areas include pdf-automation, image-automation, Document Generation, HTML to PDF, and HTML to Image.
+overview: 'thirds.ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Batches API, Brand Kits API, Carousels API, and 14 more. Tagged areas include PDF Automation, Image Automation, Document Generation, HTML to PDF, and HTML to Image.
 
 
   The thirds.ai catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  thirds.ai''s developer surface includes authentication, documentation, pricing, support, engineering blog, changelog, sandbox, and 20 more developer resources.'
+  thirds.ai''s developer surface includes authentication, documentation, pricing, support, engineering blog, changelog, sandbox, and 24 more developer resources.'
 plans:
-- name: Thirds Ai Plans Pricing
+- name: thirds.ai Plans Pricing
   plan_count: 9
   slug: thirds-ai-plans-pricing
-- name: Thirds Ai Price Estimates
+- name: thirds.ai Price Estimates
   plan_count: 0
   slug: thirds-ai-price-estimates
-random_paper: 13
+random_paper: 17
 rate_limits:
 - limit_count: 5
-  name: Thirds Ai Rate Limits
+  name: thirds.ai Rate Limits
   slug: thirds-ai-rate-limits
 rules:
 - authorship: generated
@@ -314,9 +339,26 @@ rules:
   slug: thirds-ai-rules
 score:
   band: strong
-  composite: 59.7
+  composite: 58.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 57.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.77
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 35
     catalog_earned: 66.5
     catalog_earned_first_party: 24.0
     catalog_gap: 48.5
@@ -324,13 +366,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 68.1
     contract_governance: 18.2
-    contract_quality: 58.9
+    contract_quality: 60.7
     developer_ergonomics: 56.5
     discoverability: 71.7
-    operational_transparency: 65.8
-  previous_composite: 59.7
+    operational_transparency: 59.5
+  previous_composite: 58.8
   provenance:
     conformance: derived
     contracts:
@@ -346,8 +388,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -355,15 +397,15 @@ score:
 screenshot: https://apis.io/screenshots/thirds-ai/thirds-ai-2026-10-11T130858.png
 security:
 - kind: authentication
-  name: Thirds Ai Authentication
+  name: thirds.ai Authentication
   slug: thirds-ai-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Thirds Ai Domain Security
+  name: thirds.ai Domain Security
   slug: thirds-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Thirds Ai Vulnerability Disclosure
+  name: thirds.ai Vulnerability Disclosure
   slug: thirds-ai-vulnerability-disclosure
   summary_line: contact published
 skill_count: 4
@@ -378,16 +420,16 @@ skills:
   slug: thirds-ai-template-with-data
 slug: thirds-ai
 tags:
-- pdf-automation
-- image-automation
+- PDF Automation
+- Image Automation
 - Document Generation
 - HTML to PDF
 - HTML to Image
-- template-rendering
+- Template Rendering
 - Branded Content
 - Developer Tools
 - MCP Server
 - Agent-Native
-- marketing-ops
+- Marketing Ops
 website: https://thirds.ai
 ---

@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.6
-  scored_at: '2026-11-06'
+  score: 23.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
@@ -55,36 +59,107 @@ apis:
   baseurl_source: declared
   description: The Addresses API from Easyship — 2 operation(s) for addresses.
   name: Easyship Addresses API
+  phrasing_intents:
+  - id: createAddress
+    intent: Save a shipping address
+    question: How do I save a new shipping address?
+  - id: listAddresses
+    intent: List saved addresses
+    question: Which addresses have I saved for shipping?
+  - id: getAddress
+    intent: Show a saved address
+    question: What details are saved for one address?
+  - id: updateAddress
+    intent: Update a saved address
+    question: Can I change the phone number on an existing address?
+  phrasing_ops: 4
   slug: easyship-addresses-api
 - baseURL: https://api.easyship.com
   baseurl_source: declared
   description: The Labels API from Easyship — 1 operation(s) for labels.
   name: Easyship Labels API
+  phrasing_intents:
+  - id: createLabels
+    intent: Create shipping labels for shipments
+    question: How do I print shipping labels for my shipments?
+  phrasing_ops: 1
   slug: easyship-labels-api
 - baseURL: https://api.easyship.com
   baseurl_source: declared
   description: The Pickups API from Easyship — 1 operation(s) for pickups.
   name: Easyship Pickups API
+  phrasing_intents:
+  - id: createPickup
+    intent: Schedule a pickup
+    question: How do I schedule a pickup for my shipments?
+  - id: listPickups
+    intent: List scheduled pickups
+    question: Which shipping pickups are scheduled for my account?
+  phrasing_ops: 2
   slug: easyship-pickups-api
 - baseURL: https://api.easyship.com
   baseurl_source: declared
   description: The Rates API from Easyship — 1 operation(s) for rates.
   name: Easyship Rates API
+  phrasing_intents:
+  - id: getRates
+    intent: Get shipping rate quotes
+    question: Which carriers and rates can I offer for a package?
+  phrasing_ops: 1
   slug: easyship-rates-api
 - baseURL: https://api.easyship.com
   baseurl_source: declared
   description: The Shipments API from Easyship — 3 operation(s) for shipments.
   name: Easyship Shipments API
+  phrasing_intents:
+  - id: createShipment
+    intent: Create a shipment
+    question: How do I create a new shipment?
+  - id: listShipments
+    intent: List my shipments
+    question: Which shipments have I created?
+  - id: getShipment
+    intent: Show a shipment
+    question: What are the details of one shipment?
+  - id: updateShipment
+    intent: Update a shipment
+    question: Can I change the details of an existing shipment?
+  - id: deleteShipment
+    intent: Delete a shipment
+    question: Can I delete a shipment I no longer need?
+  - id: cancelShipment
+    intent: Cancel a shipment
+    question: How do I cancel a shipment before it ships?
+  phrasing_ops: 6
   slug: easyship-shipments-api
 - baseURL: https://api.easyship.com
   baseurl_source: declared
   description: The Trackings API from Easyship — 2 operation(s) for trackings.
   name: Easyship Trackings API
+  phrasing_intents:
+  - id: createTracking
+    intent: Add a tracking number
+    question: How do I add a tracking number for a shipment?
+  - id: listTrackings
+    intent: List tracking numbers
+    question: Which tracking numbers have I added to Easyship?
+  - id: getTracking
+    intent: Look up a tracking number
+    question: Where is a specific tracking number?
+  phrasing_ops: 3
   slug: easyship-trackings-api
 - baseURL: https://api.easyship.com
   baseurl_source: declared
   description: The Webhooks API from Easyship — 1 operation(s) for webhooks.
   name: Easyship Webhooks API
+  phrasing_intents:
+  - id: createWebhook
+    intent: Register a webhook URL
+    question: How do I get Easyship to send shipping events to my own URL?
+  - id: listWebhooks
+    intent: List webhooks
+    question: Which webhooks are registered on my account?
+  phrasing_ops: 2
   slug: easyship-webhooks-api
 artifact_total: 33
 collections:
@@ -241,7 +316,7 @@ modified: '2026-05-25'
 name: Easyship
 nav: Providers
 network: true
-overview: 'Easyship publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Labels API, Pickups API, and 4 more. Tagged areas include Shipping, Logistics, E-Commerce, Fulfillment, and Cross-Border.
+overview: 'Easyship publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Addresses API, Labels API, Pickups API, and 4 more. Tagged areas include Shipping, Logistics, E-Commerce, Fulfillment, and Cross-Border.
 
 
   The Easyship catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -252,7 +327,7 @@ plans:
 - name: Easyship Plans Pricing
   plan_count: 3
   slug: easyship-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Easyship Rate Limits
@@ -283,28 +358,45 @@ rules:
   slug: easyship-rules
 score:
   band: developing
-  composite: 45.2
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.17
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 26
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 63.7
+    contract_quality: 71.4
     developer_ergonomics: 46.4
     discoverability: 73.2
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - greater-china
-  previous_composite: 44.1
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     contracts:
@@ -318,8 +410,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

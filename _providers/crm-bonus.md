@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,14 +37,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 27.5
-  scored_at: '2026-11-06'
+  score: 26.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Crm Bonus Agentic Access
+  name: CRM Bonus Agentic Access
   operation_count: 13
   slug: crm-bonus-agentic-access
   summary_line: 13 operations · 13 acting
@@ -262,13 +266,18 @@ common:
   title: ''
   type: X-MCPServerCandidate
   url: mcp/crm-bonus-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/crm-bonus/terms/crm-bonus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/crm-bonus-terms-of-service.yml
 created: '2026-07-17'
 description: CRM Bonus (CRMBonus) is a Brazilian retail technology platform for customer acquisition, conversion, and loyalty. Its products include Giftback cashback and rewards, the Vale Bonus consumer rewards app connecting brands to over five million shoppers, CRMBack WhatsApp-based e-commerce conversion, CRMAds retail media on WhatsApp, and Oto CRM — the physical-retail CRM platform CRMBonus acquired outright from WPP in June 2025 and now lists as a first-party retail solution. It integrates with 300+ ERP, point-of-sale, and e-commerce systems including VTEX, Shopify, Linx, TOTVS, Nuvemshop, Wake, and PagSeguro. The publicly documented machine-readable contract is the Oto Data API — an OpenAPI 3.1.0 upsert-ingestion API for customers, orders, order items, products, stores, sellers, cashback, NPS, and Oto Tags events — served at data-api.otocrm.com.br with a public ReDoc/Swagger reference. The Giftback and Vale Bonus APIs on api.crmbonus.com are partner-token gated with no public reference;
   that host answers HTTP 200 with an "OK!!" envelope for every path, including every /.well-known/* probe, so none of those 200s carry a real document.
 finops:
 - has_sources: true
   method: derived
-  name: Crm Bonus Finops
+  name: CRM Bonus Finops
   primary_unit: ''
   service_category: ''
   slug: crm-bonus-finops
@@ -279,21 +288,21 @@ modified: '2026-08-12'
 name: CRM Bonus
 nav: Providers
 network: true
-overview: 'CRM Bonus publishes 13 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Blocked API, Cashback API, and 10 more. Tagged areas include Company, Retail, Loyalty, Cashback, and CRM.
+overview: 'CRM Bonus publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 13 APIs, including Auth API, Blocked API, Cashback API, and 10 more. Tagged areas include Company, Retail, Loyalty, Cashback, and CRM.
 
 
   The CRM Bonus catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  CRM Bonus'' developer surface includes support, engineering blog, documentation, API reference, getting-started guide, authentication, sandbox, and 24 more developer resources.'
+  CRM Bonus'' developer surface includes support, engineering blog, documentation, API reference, getting-started guide, authentication, sandbox, and 25 more developer resources.'
 plans:
-- name: Crm Bonus Plans Pricing
+- name: CRM Bonus Plans Pricing
   plan_count: 0
   slug: crm-bonus-plans-pricing
-random_paper: 6
+random_paper: 8
 rate_limits:
 - limit_count: 2
-  name: Crm Bonus Rate Limits
+  name: CRM Bonus Rate Limits
   slug: crm-bonus-rate-limits
 rules:
 - authorship: generated
@@ -310,22 +319,39 @@ rules:
   slug: crm-bonus-rules
 score:
   band: developing
-  composite: 45.1
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 46.02
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.84
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.3
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 21.3
     contract_governance: 18.2
-    contract_quality: 54.1
+    contract_quality: 61.1
     developer_ergonomics: 63.7
     discoverability: 66.1
-    operational_transparency: 39.5
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -333,7 +359,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 43.8
+  previous_composite: 45.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -349,9 +375,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -359,11 +385,11 @@ score:
 screenshot: https://apis.io/screenshots/crm-bonus/crm-bonus-2026-07-25T210737.png
 security:
 - kind: authentication
-  name: Crm Bonus Authentication
+  name: CRM Bonus Authentication
   slug: crm-bonus-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Crm Bonus Domain Security
+  name: CRM Bonus Domain Security
   slug: crm-bonus-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

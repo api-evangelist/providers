@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: partial
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.2
-  scored_at: '2026-11-06'
+  score: 30.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 96
+- acting_count: 95
   human_in_the_loop: 1
-  name: University Of Chicago Agentic Access
+  name: University of Chicago Agentic Access
   operation_count: 173
   slug: university-of-chicago-agentic-access
-  summary_line: 173 operations · 96 acting · 1 human-in-the-loop
+  summary_line: 173 operations · 95 acting · 1 human-in-the-loop
 api_count: 5
 apis:
 - description: The University of Chicago's Shibboleth identity provider publishes its SAML 2.0 metadata document publicly. entityID urn:mace:incommon:uchicago.edu places the institution in the InCommon federation an
@@ -136,11 +140,13 @@ apis:
   slug: university-of-chicago-dictionary-api
 - baseURL: https://gen3.datacommons.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: Data Object Service Retrieval Endpoints
   name: University of Chicago Gen3 indexd — DOS API
   slug: university-of-chicago-dos-api
 - baseURL: https://gen3.datacommons.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: Data Repository Service Retrieval Endpoints
   name: University of Chicago Gen3 indexd — DRS API
   slug: university-of-chicago-drs-api
@@ -186,6 +192,7 @@ apis:
   slug: university-of-chicago-index-api
 - baseURL: https://gen3.datacommons.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: Get public keys used to validate JWTs issued by fence
   name: University of Chicago Gen3 Fence — keys API
   slug: university-of-chicago-keys-api
@@ -206,6 +213,7 @@ apis:
   slug: university-of-chicago-logout-api
 - baseURL: https://gen3.datacommons.io/
   baseurl_source: declared
+  conformant_ops: 0
   description: The OIDC API from University of Chicago — 1 operation(s) for oidc.
   name: University of Chicago Gen3 Fence — OIDC API
   slug: university-of-chicago-oidc-api
@@ -246,6 +254,7 @@ apis:
   slug: university-of-chicago-user-api
 - baseURL: https://shibboleth2.uchicago.edu/idp/shibboleth
   baseurl_source: declared
+  conformant_ops: 0
   description: Repository communities (collections).
   name: University of Chicago Communities API
   slug: university-of-chicago-communities-api
@@ -520,23 +529,28 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/university-of-chicago/privacy/university-of-chicago-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/university-of-chicago-privacy-policy.yml
 created: '2026-06-03'
 description: 'The University of Chicago is a private research university in Chicago, Illinois, founded in 1890. It operates no central developer portal and publishes no institution-wide API programme, and the one gated portal it does run — an Azure API Management front end for Azure OpenAI at ai-api-portal-dev.uchicago.edu — serves a certificate that does not match its own hostname and, with verification disabled, answers a bare Azure Application Gateway 404, so it is not a public surface. What it does operate is unusually real for a university, because UChicago is a genuine PRODUCER of open-source data infrastructure rather than only a buyer of it: the Center for Translational Data Science (CTDS, github.com/uc-cdis) authors the Gen3 data-commons platform and runs its own reference commons at gen3.datacommons.io, a domain registered to CDIS at the University. The OpenAPI documents in this repository are CTDS''s own contracts (info.contact cdis@uchicago.edu, termsOfService cdis.uchicago.edu),
   not a vendor''s running under the institution''s name. Alongside that the institution operates a Shibboleth identity provider whose InCommon SAML metadata is public (entityID urn:mace:incommon:uchicago.edu), Knowledge@UChicago on self-hosted InvenioRDM 13.1 with a live REST API and an OAI-PMH 2.0 responder advertising DataCite metadata, the OCHRE ancient-studies data service, and IIIF Presentation 3.0 and Image 2.0 endpoints for library digital collections. Course catalog and registrar data remain behind PeopleSoft authentication, the VuFind catalog API is deployed with its API permissions denied, and there is no open-data portal — data.uchicago.edu is the Office of Institutional Analysis''s reporting site, not a machine-readable catalog.'
 examples:
 - key_count: 2
-  name: University Of Chicago Fence Create Apikey Example
+  name: University of Chicago Fence Create Apikey Example
   slug: university-of-chicago-fence-create-apikey-example
 - key_count: 2
-  name: University Of Chicago Indexd Get Record Example
+  name: University of Chicago Indexd Get Record Example
   slug: university-of-chicago-indexd-get-record-example
 - key_count: 2
-  name: University Of Chicago Sheepdog Create Program Example
+  name: University of Chicago Sheepdog Create Program Example
   slug: university-of-chicago-sheepdog-create-program-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of Chicago Finops
+  name: University of Chicago Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-chicago-finops
@@ -557,10 +571,10 @@ json_schemas:
   property_count: 5
   slug: university-of-chicago-sheepdog-project
 json_structures:
-- name: University Of Chicago Indexd Record Structure
+- name: University of Chicago Indexd Record Structure
   property_count: 16
   slug: university-of-chicago-indexd-record-structure
-- name: University Of Chicago Sheepdog Program Structure
+- name: University of Chicago Sheepdog Program Structure
   property_count: 3
   slug: university-of-chicago-sheepdog-program-structure
 jsonld:
@@ -573,21 +587,21 @@ modified: '2026-09-16'
 name: University of Chicago
 nav: Providers
 network: true
-overview: 'University of Chicago publishes 45 API contracts indexed on the [APIs.io](https://apis.io/) network, including Gen3 Fence — admin/user API, Gen3 indexd — alias API, Gen3 indexd — bulk API, and 42 more. Tagged areas include University, Higher Education, Education, Private Research University, and United States.
+overview: 'University of Chicago publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 45 APIs, including Gen3 Fence — admin/user API, Gen3 indexd — alias API, Gen3 indexd — bulk API, and 42 more. Tagged areas include University, Higher Education, Education, Private Research University, and United States.
 
 
   The University of Chicago catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of Chicago''s developer surface includes engineering blog, GitHub presence, support, documentation, API reference, authentication, and 26 more developer resources.'
+  University of Chicago''s developer surface includes engineering blog, GitHub presence, support, documentation, API reference, authentication, and 27 more developer resources.'
 plans:
-- name: University Of Chicago Plans Pricing
+- name: University of Chicago Plans Pricing
   plan_count: 2
   slug: university-of-chicago-plans-pricing
-random_paper: 7
+random_paper: 11
 rate_limits:
 - limit_count: 1
-  name: University Of Chicago Rate Limits
+  name: University of Chicago Rate Limits
   slug: university-of-chicago-rate-limits
 rules:
 - authorship: generated
@@ -613,15 +627,32 @@ rules:
     warn: 2
   slug: university-of-chicago-rules
 scopes:
-- name: University Of Chicago Scopes
+- name: University of Chicago Scopes
   scope_count: 3
   slug: university-of-chicago-scopes
   summary_line: 3 scopes · authorizationCode
 score:
   band: thin
-  composite: 36.3
+  composite: 37.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 18.4
+      score: 20.6
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 35.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.44
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 26
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
@@ -629,12 +660,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 5.3
+    access_clarity: 8.5
     contract_governance: 23.5
-    contract_quality: 53.5
+    contract_quality: 58.4
     developer_ergonomics: 40.5
     discoverability: 71.4
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -642,7 +673,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 36.3
+  previous_composite: 37.4
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -656,9 +687,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -666,11 +697,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-chicago/university-of-chicago-2026-06-20T200146.png
 security:
 - kind: authentication
-  name: University Of Chicago Authentication
+  name: University of Chicago Authentication
   slug: university-of-chicago-authentication
   summary_line: apiKey/http/oauth2 · 3 schemes
 - kind: domain-security
-  name: University Of Chicago Domain Security
+  name: University of Chicago Domain Security
   slug: university-of-chicago-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: university-of-chicago

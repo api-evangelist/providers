@@ -27,13 +27,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -41,10 +44,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 14
 apis:
 - description: The authorization endpoints provide a token that will allow your service or application to call Kroger APIs.
@@ -224,6 +228,26 @@ common:
   title: ''
   type: Postman
   url: https://developer.kroger.com/documentation/public/getting-started/postman
+- group: commercial
+  href: https://artifacts.apis.io/kroger/terms/kroger-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kroger-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kroger/privacy/kroger-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kroger-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kroger/eligibility/kroger-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kroger-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kroger/ai-preferences/kroger-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kroger-ai-preferences.yml
 created: '2024-11-14'
 description: The Kroger Co. is the largest supermarket operator in the United States and runs a two-tier developer programme from developer.kroger.com. The Public tier is self-service after account and application registration and covers Products, Locations, Identity and Cart, each with a published daily call quota. The Partner tier — Carts, Catalog, Catalog V2, Identity, Locations, Products, Seamless Delivery and Locker Integration — is not self-service and requires a signed contractual agreement with Kroger. Every API is protected by OAuth 2.0 at api.kroger.com, with client-credentials access for catalogue and store data and authorization-code access, with explicit customer consent, for anything that touches a shopper's profile or cart. A separate certification environment runs at api-ce.kroger.com.
 finops:
@@ -243,7 +267,7 @@ network: true
 overview: 'Kroger is listed with 14 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Groceries, Grocery Retail, Retail, E-Commerce, and Product Catalog.
 
 
-  Kroger''s developer surface includes developer portal, authentication, sandbox, documentation, getting-started guide, API reference, support, and 22 more developer resources.'
+  Kroger''s developer surface includes developer portal, authentication, sandbox, documentation, getting-started guide, API reference, support, and 26 more developer resources.'
 plans:
 - name: Kroger Plans Pricing
   plan_count: 2
@@ -264,7 +288,7 @@ press:
 - date: ''
   title: Kroger and Instacart Announce Expanded Relationship ...
   url: https://ir.kroger.com/news/news-details/2025/Kroger-and-Instacart-Announce-Expanded-Relationship-Investing-in-AI-to-Simplify-Customer-Experience-Improve-Efficiency/default.aspx
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Kroger Rate Limits
@@ -276,9 +300,20 @@ scopes:
   summary_line: 6 scopes
 score:
   band: developing
-  composite: 41.4
+  composite: 42.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    base: 38.32
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.09
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 30
     catalog_earned: 60.0
     catalog_earned_first_party: 20.0
     catalog_gap: 55.0
@@ -286,13 +321,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 46.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 66.7
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 41.4
+    operational_transparency: 42.9
+  previous_composite: 42.1
   provenance:
     conformance: first-party
     mcp: derived
@@ -302,8 +337,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 21.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
-  name: Apache Openmeetings Agentic Access
+  name: Apache OpenMeetings Agentic Access
   operation_count: 56
   slug: apache-openmeetings-agentic-access
   summary_line: 56 operations · 23 acting
@@ -198,100 +202,100 @@ created: '2026-03-16'
 description: Apache OpenMeetings is a web conferencing and collaboration tool that provides video conferencing, instant messaging, white board, collaborative document editing, and other groupware tools. It offers integration APIs for LMS platforms.
 examples:
 - key_count: 13
-  name: Apache Openmeetings Address Example
+  name: Apache OpenMeetings Address Example
   slug: apache-openmeetings-address-example
 - key_count: 19
-  name: Apache Openmeetings Appointment Dto Example
+  name: Apache OpenMeetings Appointment Dto Example
   slug: apache-openmeetings-appointment-dto-example
 - key_count: 1
-  name: Apache Openmeetings Appointment Dto List Wrapper Example
+  name: Apache OpenMeetings Appointment Dto List Wrapper Example
   slug: apache-openmeetings-appointment-dto-list-wrapper-example
 - key_count: 1
-  name: Apache Openmeetings Appointment Dto Wrapper Example
+  name: Apache OpenMeetings Appointment Dto Wrapper Example
   slug: apache-openmeetings-appointment-dto-wrapper-example
 - key_count: 7
-  name: Apache Openmeetings External User Dto Example
+  name: Apache OpenMeetings External User Dto Example
   slug: apache-openmeetings-external-user-dto-example
 - key_count: 4
-  name: Apache Openmeetings File Explorer Object Example
+  name: Apache OpenMeetings File Explorer Object Example
   slug: apache-openmeetings-file-explorer-object-example
 - key_count: 1
-  name: Apache Openmeetings File Explorer Object Wrapper Example
+  name: Apache OpenMeetings File Explorer Object Wrapper Example
   slug: apache-openmeetings-file-explorer-object-wrapper-example
 - key_count: 13
-  name: Apache Openmeetings File Item Dto Example
+  name: Apache OpenMeetings File Item Dto Example
   slug: apache-openmeetings-file-item-dto-example
 - key_count: 1
-  name: Apache Openmeetings File Item Dto List Wrapper Example
+  name: Apache OpenMeetings File Item Dto List Wrapper Example
   slug: apache-openmeetings-file-item-dto-list-wrapper-example
 - key_count: 1
-  name: Apache Openmeetings File Item Dto Wrapper Example
+  name: Apache OpenMeetings File Item Dto Wrapper Example
   slug: apache-openmeetings-file-item-dto-wrapper-example
 - key_count: 3
-  name: Apache Openmeetings Group Dto Example
+  name: Apache OpenMeetings Group Dto Example
   slug: apache-openmeetings-group-dto-example
 - key_count: 1
-  name: Apache Openmeetings Group Dto List Wrapper Example
+  name: Apache OpenMeetings Group Dto List Wrapper Example
   slug: apache-openmeetings-group-dto-list-wrapper-example
 - key_count: 3
-  name: Apache Openmeetings Health Example
+  name: Apache OpenMeetings Health Example
   slug: apache-openmeetings-health-example
 - key_count: 1
-  name: Apache Openmeetings Health Wrapper Example
+  name: Apache OpenMeetings Health Wrapper Example
   slug: apache-openmeetings-health-wrapper-example
 - key_count: 3
-  name: Apache Openmeetings Info Example
+  name: Apache OpenMeetings Info Example
   slug: apache-openmeetings-info-example
 - key_count: 1
-  name: Apache Openmeetings Info Wrapper Example
+  name: Apache OpenMeetings Info Wrapper Example
   slug: apache-openmeetings-info-wrapper-example
 - key_count: 12
-  name: Apache Openmeetings Invitation Dto Example
+  name: Apache OpenMeetings Invitation Dto Example
   slug: apache-openmeetings-invitation-dto-example
 - key_count: 2
-  name: Apache Openmeetings Meeting Member Dto Example
+  name: Apache OpenMeetings Meeting Member Dto Example
   slug: apache-openmeetings-meeting-member-dto-example
 - key_count: 12
-  name: Apache Openmeetings Recording Dto Example
+  name: Apache OpenMeetings Recording Dto Example
   slug: apache-openmeetings-recording-dto-example
 - key_count: 1
-  name: Apache Openmeetings Recording Dto List Wrapper Example
+  name: Apache OpenMeetings Recording Dto List Wrapper Example
   slug: apache-openmeetings-recording-dto-list-wrapper-example
 - key_count: 23
-  name: Apache Openmeetings Room Dto Example
+  name: Apache OpenMeetings Room Dto Example
   slug: apache-openmeetings-room-dto-example
 - key_count: 1
-  name: Apache Openmeetings Room Dto List Wrapper Example
+  name: Apache OpenMeetings Room Dto List Wrapper Example
   slug: apache-openmeetings-room-dto-list-wrapper-example
 - key_count: 1
-  name: Apache Openmeetings Room Dto Wrapper Example
+  name: Apache OpenMeetings Room Dto Wrapper Example
   slug: apache-openmeetings-room-dto-wrapper-example
 - key_count: 3
-  name: Apache Openmeetings Room File Dto Example
+  name: Apache OpenMeetings Room File Dto Example
   slug: apache-openmeetings-room-file-dto-example
 - key_count: 8
-  name: Apache Openmeetings Room Options Dto Example
+  name: Apache OpenMeetings Room Options Dto Example
   slug: apache-openmeetings-room-options-dto-example
 - key_count: 2
-  name: Apache Openmeetings Service Result Example
+  name: Apache OpenMeetings Service Result Example
   slug: apache-openmeetings-service-result-example
 - key_count: 1
-  name: Apache Openmeetings Service Result Wrapper Example
+  name: Apache OpenMeetings Service Result Wrapper Example
   slug: apache-openmeetings-service-result-wrapper-example
 - key_count: 13
-  name: Apache Openmeetings User Dto Example
+  name: Apache OpenMeetings User Dto Example
   slug: apache-openmeetings-user-dto-example
 - key_count: 1
-  name: Apache Openmeetings User Dto List Wrapper Example
+  name: Apache OpenMeetings User Dto List Wrapper Example
   slug: apache-openmeetings-user-dto-list-wrapper-example
 - key_count: 1
-  name: Apache Openmeetings User Dto Wrapper Example
+  name: Apache OpenMeetings User Dto Wrapper Example
   slug: apache-openmeetings-user-dto-wrapper-example
 - key_count: 4
-  name: Apache Openmeetings User Search Result Example
+  name: Apache OpenMeetings User Search Result Example
   slug: apache-openmeetings-user-search-result-example
 - key_count: 1
-  name: Apache Openmeetings User Search Result Wrapper Example
+  name: Apache OpenMeetings User Search Result Wrapper Example
   slug: apache-openmeetings-user-search-result-wrapper-example
 features:
 - description: HTML5-based audio/video conferencing with multi-resolution camera support
@@ -313,7 +317,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Apache Openmeetings Finops
+  name: Apache OpenMeetings Finops
   primary_unit: request
   service_category: API
   slug: apache-openmeetings-finops
@@ -432,100 +436,100 @@ json_schemas:
   property_count: 1
   slug: apache-openmeetings-user-search-result-wrapper
 json_structures:
-- name: Apache Openmeetings Address Structure
+- name: Apache OpenMeetings Address Structure
   property_count: 13
   slug: apache-openmeetings-address-structure
-- name: Apache Openmeetings Appointment Dto List Wrapper Structure
+- name: Apache OpenMeetings Appointment Dto List Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-appointment-dto-list-wrapper-structure
-- name: Apache Openmeetings Appointment Dto Structure
+- name: Apache OpenMeetings Appointment Dto Structure
   property_count: 19
   slug: apache-openmeetings-appointment-dto-structure
-- name: Apache Openmeetings Appointment Dto Wrapper Structure
+- name: Apache OpenMeetings Appointment Dto Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-appointment-dto-wrapper-structure
-- name: Apache Openmeetings External User Dto Structure
+- name: Apache OpenMeetings External User Dto Structure
   property_count: 7
   slug: apache-openmeetings-external-user-dto-structure
-- name: Apache Openmeetings File Explorer Object Structure
+- name: Apache OpenMeetings File Explorer Object Structure
   property_count: 4
   slug: apache-openmeetings-file-explorer-object-structure
-- name: Apache Openmeetings File Explorer Object Wrapper Structure
+- name: Apache OpenMeetings File Explorer Object Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-file-explorer-object-wrapper-structure
-- name: Apache Openmeetings File Item Dto List Wrapper Structure
+- name: Apache OpenMeetings File Item Dto List Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-file-item-dto-list-wrapper-structure
-- name: Apache Openmeetings File Item Dto Structure
+- name: Apache OpenMeetings File Item Dto Structure
   property_count: 13
   slug: apache-openmeetings-file-item-dto-structure
-- name: Apache Openmeetings File Item Dto Wrapper Structure
+- name: Apache OpenMeetings File Item Dto Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-file-item-dto-wrapper-structure
-- name: Apache Openmeetings Group Dto List Wrapper Structure
+- name: Apache OpenMeetings Group Dto List Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-group-dto-list-wrapper-structure
-- name: Apache Openmeetings Group Dto Structure
+- name: Apache OpenMeetings Group Dto Structure
   property_count: 3
   slug: apache-openmeetings-group-dto-structure
-- name: Apache Openmeetings Health Structure
+- name: Apache OpenMeetings Health Structure
   property_count: 3
   slug: apache-openmeetings-health-structure
-- name: Apache Openmeetings Health Wrapper Structure
+- name: Apache OpenMeetings Health Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-health-wrapper-structure
-- name: Apache Openmeetings Info Structure
+- name: Apache OpenMeetings Info Structure
   property_count: 3
   slug: apache-openmeetings-info-structure
-- name: Apache Openmeetings Info Wrapper Structure
+- name: Apache OpenMeetings Info Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-info-wrapper-structure
-- name: Apache Openmeetings Invitation Dto Structure
+- name: Apache OpenMeetings Invitation Dto Structure
   property_count: 12
   slug: apache-openmeetings-invitation-dto-structure
-- name: Apache Openmeetings Meeting Member Dto Structure
+- name: Apache OpenMeetings Meeting Member Dto Structure
   property_count: 2
   slug: apache-openmeetings-meeting-member-dto-structure
-- name: Apache Openmeetings Recording Dto List Wrapper Structure
+- name: Apache OpenMeetings Recording Dto List Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-recording-dto-list-wrapper-structure
-- name: Apache Openmeetings Recording Dto Structure
+- name: Apache OpenMeetings Recording Dto Structure
   property_count: 12
   slug: apache-openmeetings-recording-dto-structure
-- name: Apache Openmeetings Room Dto List Wrapper Structure
+- name: Apache OpenMeetings Room Dto List Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-room-dto-list-wrapper-structure
-- name: Apache Openmeetings Room Dto Structure
+- name: Apache OpenMeetings Room Dto Structure
   property_count: 23
   slug: apache-openmeetings-room-dto-structure
-- name: Apache Openmeetings Room Dto Wrapper Structure
+- name: Apache OpenMeetings Room Dto Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-room-dto-wrapper-structure
-- name: Apache Openmeetings Room File Dto Structure
+- name: Apache OpenMeetings Room File Dto Structure
   property_count: 3
   slug: apache-openmeetings-room-file-dto-structure
-- name: Apache Openmeetings Room Options Dto Structure
+- name: Apache OpenMeetings Room Options Dto Structure
   property_count: 8
   slug: apache-openmeetings-room-options-dto-structure
-- name: Apache Openmeetings Service Result Structure
+- name: Apache OpenMeetings Service Result Structure
   property_count: 2
   slug: apache-openmeetings-service-result-structure
-- name: Apache Openmeetings Service Result Wrapper Structure
+- name: Apache OpenMeetings Service Result Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-service-result-wrapper-structure
-- name: Apache Openmeetings User Dto List Wrapper Structure
+- name: Apache OpenMeetings User Dto List Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-user-dto-list-wrapper-structure
-- name: Apache Openmeetings User Dto Structure
+- name: Apache OpenMeetings User Dto Structure
   property_count: 13
   slug: apache-openmeetings-user-dto-structure
-- name: Apache Openmeetings User Dto Wrapper Structure
+- name: Apache OpenMeetings User Dto Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-user-dto-wrapper-structure
-- name: Apache Openmeetings User Search Result Structure
+- name: Apache OpenMeetings User Search Result Structure
   property_count: 4
   slug: apache-openmeetings-user-search-result-structure
-- name: Apache Openmeetings User Search Result Wrapper Structure
+- name: Apache OpenMeetings User Search Result Wrapper Structure
   property_count: 1
   slug: apache-openmeetings-user-search-result-wrapper-structure
 jsonld:
@@ -538,7 +542,7 @@ modified: '2026-05-19'
 name: Apache OpenMeetings
 nav: Providers
 network: true
-overview: 'Apache OpenMeetings publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including CalendarService API, ErrorService API, FileService API, and 7 more. Tagged areas include Collaboration, Video Conferencing, Web Conferencing, Whiteboard, and Apache.
+overview: 'Apache OpenMeetings publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including CalendarService API, ErrorService API, FileService API, and 7 more. Tagged areas include Collaboration, Video Conferencing, Web Conferencing, Whiteboard, and Apache.
 
 
   The Apache OpenMeetings catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -546,13 +550,13 @@ overview: 'Apache OpenMeetings publishes 10 API contracts indexed on the [APIs.i
 
   Apache OpenMeetings'' developer surface includes documentation, getting-started guide, and 11 more developer resources.'
 plans:
-- name: Apache Openmeetings Plans Pricing
+- name: Apache OpenMeetings Plans Pricing
   plan_count: 3
   slug: apache-openmeetings-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Apache Openmeetings Rate Limits
+  name: Apache OpenMeetings Rate Limits
   slug: apache-openmeetings-rate-limits
 rules:
 - authorship: generated
@@ -580,7 +584,24 @@ rules:
   slug: apache-openmeetings-spectral-rules
 score:
   band: thin
-  composite: 32.0
+  composite: 33.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 31.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.37
   coverage:
     artifact_dirs: 17
     catalog_earned: 58.0
@@ -590,13 +611,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 27.3
-    contract_quality: 48.4
+    contract_quality: 54.9
     developer_ergonomics: 21.4
     discoverability: 57.1
-    operational_transparency: 21.1
-  previous_composite: 32.0
+    operational_transparency: 21.4
+  previous_composite: 33.4
   provenance:
     agentic_access: derived
     contracts:
@@ -610,8 +631,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -619,11 +640,11 @@ score:
 screenshot: https://apis.io/screenshots/apache-openmeetings/apache-openmeetings-2026-06-20T172128.png
 security:
 - kind: domain-security
-  name: Apache Openmeetings Domain Security
+  name: Apache OpenMeetings Domain Security
   slug: apache-openmeetings-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Apache Openmeetings Vulnerability Disclosure
+  name: Apache OpenMeetings Vulnerability Disclosure
   slug: apache-openmeetings-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: apache-openmeetings

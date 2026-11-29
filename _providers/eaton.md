@@ -18,19 +18,22 @@ agent_readiness:
   band: agent-aware
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.7
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
@@ -125,7 +129,7 @@ apis:
   description: Tenant organizations that own devices and users.
   name: Eaton Organizations API
   slug: eaton-organizations-api
-artifact_total: 48
+artifact_total: 61
 collections:
 - collection_type: open
   name: Eaton Smart Breaker Authorization API
@@ -155,6 +159,65 @@ collections:
   name: Eaton Smart Breaker API
   slug: open-smart-breaker
 common:
+- group: agent
+  href: https://artifacts.apis.io/eaton/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/eaton/rules/smart-breaker-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/smart-breaker-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eaton/rules/eaton-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eaton-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eaton/rules/eaton-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/eaton-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/eaton/data-model/eaton-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/eaton-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/eaton/errors/eaton-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/eaton-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/eaton/conformance/eaton-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/eaton-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/eaton/well-known/eaton-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/eaton-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/eaton/hosts/eaton-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/eaton-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/eaton/integrations/eaton-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/eaton-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/eaton/vendors/eaton-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/eaton-vendors.yml
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.eaton.com/setup-navigation
 - group: other
   href: https://artifacts.apis.io/eaton/capabilities/eaton-capability-edges.yml
   title: ''
@@ -179,11 +242,6 @@ common:
   title: ''
   type: Authentication
   url: authentication/eaton-authentication.yml
-- group: auth
-  href: https://artifacts.apis.io/eaton/scopes/eaton-scopes.yml
-  title: ''
-  type: OAuthScopes
-  url: scopes/eaton-scopes.yml
 - group: start
   title: ''
   type: Portal
@@ -200,10 +258,6 @@ common:
   title: ''
   type: APISpecificationCatalog
   url: https://www.eaton.com/us/en-us/digital/for-developer-partners/API_Specification_Catalog.html
-- group: other
-  title: ''
-  type: Marketplace
-  url: https://eaton.byappdirect.com/
 - group: other
   title: ''
   type: MarketplaceCatalog
@@ -248,10 +302,6 @@ common:
   title: ''
   type: NewsReleases
   url: https://www.eaton.com/us/en-us/company/news-insights/news-releases.html
-- group: learn
-  title: ''
-  type: YouTube
-  url: https://www.youtube.com/@eatonvideos
 - group: company
   title: ''
   type: LinkedIn
@@ -280,10 +330,6 @@ common:
   title: ''
   type: Branding
   url: https://www.eaton.com/us/en-us/company/about-us/our-brand.html
-- group: commercial
-  title: ''
-  type: Pricing
-  url: https://eaton.byappdirect.com/
 - group: commercial
   href: https://artifacts.apis.io/eaton/plans/eaton-plans-pricing.yml
   title: ''
@@ -341,6 +387,42 @@ finops:
   template: true
 image: https://www.eaton.com/etc.clientlibs/settings/wcm/designs/eaton/clientlibs/clientlib-base/resources/images/eaton-logo.svg
 json_schemas:
+- name: AccessToken
+  property_count: 3
+  slug: eaton-access-token
+- name: BatchCommandReceipt
+  property_count: 2
+  slug: eaton-batch-command-receipt
+- name: BatchDeviceCommand
+  property_count: 2
+  slug: eaton-batch-device-command
+- name: ChargingSession
+  property_count: 7
+  slug: eaton-charging-session
+- name: CommandReceipt
+  property_count: 3
+  slug: eaton-command-receipt
+- name: DeviceCommand
+  property_count: 2
+  slug: eaton-device-command
+- name: DeviceEvent
+  property_count: 6
+  slug: eaton-device-event
+- name: Device
+  property_count: 8
+  slug: eaton-device
+- name: DeviceState
+  property_count: 4
+  slug: eaton-device-state
+- name: EnergyReading
+  property_count: 6
+  slug: eaton-energy-reading
+- name: Location
+  property_count: 5
+  slug: eaton-location
+- name: Organization
+  property_count: 2
+  slug: eaton-organization
 - name: ChargingSession
   property_count: 7
   slug: smart-breaker-charging-session
@@ -370,15 +452,15 @@ network: true
 overview: 'Eaton publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Authorization API, Device Commands API, and Devices API. Tagged areas include Power Management, Electrical, Smart Breaker, EV Charging, and Demand Response.
 
 
-  The Eaton catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
+  The Eaton catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Eaton''s developer surface includes authentication, developer portal, signup flow, FAQ, engineering blog, release notes, YouTube channel, and 30 more developer resources.'
+  Eaton''s developer surface includes getting-started guide, authentication, developer portal, signup flow, FAQ, engineering blog, release notes, and 38 more developer resources.'
 plans:
 - name: Eaton Plans Pricing
   plan_count: 9
   slug: eaton-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 0
   name: Eaton Rate Limits
@@ -395,6 +477,18 @@ rules:
     info: 2
     warn: 3
   slug: eaton-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 103
+  extends:
+  - spectral:oas
+  name: Eaton API Rules
+  rule_count: 62
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 1
+    warn: 1
+  slug: eaton-rules
 - authorship: unmarked
   effective_rule_count: 47
   extends:
@@ -413,39 +507,59 @@ scopes:
   slug: eaton-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 43.8
+  band: thin
+  composite: 32.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.27
+      facet: regulatory
+      mean: 13.2
+      score: 28.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.55
   coverage:
-    artifact_dirs: 23
-    catalog_earned: 52.0
+    artifact_dirs: 36
+    catalog_earned: 61.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 63.0
+    catalog_gap: 54.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 46.1
-    contract_governance: 27.3
-    contract_quality: 48.3
-    developer_ergonomics: 40.5
+    access_clarity: 28.7
+    contract_governance: 31.8
+    contract_quality: 12.6
+    developer_ergonomics: 46.9
     discoverability: 64.3
-    operational_transparency: 18.4
-  previous_composite: 43.8
+    operational_transparency: 19.0
+  previous_composite: 32.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
       total: 8
+    mcp: derived
+    skills: unknown
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 33.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -459,7 +573,7 @@ security:
 - kind: domain-security
   name: Eaton Domain Security
   slug: eaton-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 slug: eaton
 tags:
 - Power Management

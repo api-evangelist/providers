@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   gated: none
   gated_source:
   - onboarding
@@ -11,6 +11,7 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: true
@@ -24,32 +25,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.5
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 38
-  human_in_the_loop: 3
-  name: Aws Codebuild Agentic Access
-  operation_count: 52
+- acting_count: 50
+  human_in_the_loop: 4
+  name: AWS CodeBuild Agentic Access
+  operation_count: 70
   slug: aws-codebuild-agentic-access
-  summary_line: 52 operations · 38 acting · 3 human-in-the-loop
-api_count: 48
+  summary_line: 70 operations · 50 acting · 4 human-in-the-loop
+api_count: 14
 apis:
 - baseURL: https://codebuild.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -121,7 +126,7 @@ apis:
   description: The Codebuild Sandboxe API from AWS CodeBuild — 3 operation(s) for codebuild sandboxe.
   name: AWS CodeBuild Codebuild Sandboxe API
   slug: aws-codebuild-sandboxe-api
-artifact_total: 24
+artifact_total: 75
 collections:
 - collection_type: open
   name: AWS CodeBuild AWS CodeBuild API API
@@ -130,6 +135,142 @@ collections:
   name: AWS CodeBuild API
   slug: open-aws-codebuild
 common:
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/conventions/aws-codebuild-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/aws-codebuild-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/conventions/aws-codebuild-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/aws-codebuild-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/lifecycle/aws-codebuild-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/aws-codebuild-lifecycle.yml
+- group: commercial
+  href: https://artifacts.apis.io/aws-codebuild/finops/aws-codebuild-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/aws-codebuild-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/aws-codebuild/rate-limits/aws-codebuild-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/aws-codebuild-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/rules/aws-codebuild-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-codebuild-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/json-ld/aws-codebuild-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/aws-codebuild-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/vocabulary/aws-codebuild-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aws-codebuild-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/data-model/aws-codebuild-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/aws-codebuild-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/aws-codebuild/cli/aws-codebuild-cli.yml
+  title: ''
+  type: CLI
+  url: cli/aws-codebuild-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/aws-codebuild/changelog/aws-codebuild-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/aws-codebuild-changelog.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/errors/aws-codebuild-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/aws-codebuild-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/aws-codebuild/conformance/aws-codebuild-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/aws-codebuild-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-codebuild/llms/aws-codebuild-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/aws-codebuild-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/aws-codebuild/well-known/aws-codebuild-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-codebuild-security.txt
+- group: auth
+  href: https://artifacts.apis.io/aws-codebuild/well-known/aws-codebuild-builder-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/aws-codebuild-builder-security.txt
+- group: agent
+  href: https://artifacts.apis.io/aws-codebuild/well-known/aws-codebuild-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/aws-codebuild-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/aws-codebuild/hosts/aws-codebuild-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aws-codebuild-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/aws-codebuild/vendors/aws-codebuild-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aws-codebuild-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/aws-codebuild/packages/aws-codebuild-packages.yml
+  title: ''
+  type: Packages
+  url: packages/aws-codebuild-packages.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developer.amazon.com/terms-and-agreements
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://aws.amazon.com/privacy/
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developer.amazon.com/
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
 - group: commercial
   href: https://artifacts.apis.io/aws-codebuild/plans/aws-codebuild-plans-pricing.yml
   title: ''
@@ -209,34 +350,196 @@ common:
   title: ''
   type: StatusPage
   url: https://health.aws.amazon.com/health/status
+- group: other
+  href: https://artifacts.apis.io/aws-codebuild/compliance/aws-codebuild-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aws-codebuild-compliance.yml
 created: '2026-05-11'
 description: AWS CodeBuild is a fully managed continuous integration build service that compiles source code, runs unit tests, and produces deployable artifacts. It eliminates the need to provision, manage, and scale build servers by providing prepackaged build environments for popular languages and tools, and scales automatically to meet peak build requests. The CodeBuild API uses AWS Signature Version 4 (SigV4) authentication and is accessed via SDKs, the AWS CLI, or direct HTTPS calls to regional service endpoints.
 finops:
 - has_sources: true
   method: derived
-  name: Aws Codebuild Finops
+  name: AWS CodeBuild Finops
   primary_unit: build minutes
   service_category: ''
   slug: aws-codebuild-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/aws-codebuild.png
+json_schemas:
+- name: BatchDeleteBuildsOutput
+  property_count: 2
+  slug: aws-codebuild-batch-delete-builds-output
+- name: BatchGetCommandExecutionsInput
+  property_count: 2
+  slug: aws-codebuild-batch-get-command-executions-input
+- name: BatchGetCommandExecutionsOutput
+  property_count: 2
+  slug: aws-codebuild-batch-get-command-executions-output
+- name: BatchGetFleetsInput
+  property_count: 1
+  slug: aws-codebuild-batch-get-fleets-input
+- name: BatchGetFleetsOutput
+  property_count: 2
+  slug: aws-codebuild-batch-get-fleets-output
+- name: BatchGetProjectsInput
+  property_count: 1
+  slug: aws-codebuild-batch-get-projects-input
+- name: BatchGetProjectsOutput
+  property_count: 2
+  slug: aws-codebuild-batch-get-projects-output
+- name: BatchGetSandboxesInput
+  property_count: 1
+  slug: aws-codebuild-batch-get-sandboxes-input
+- name: BatchGetSandboxesOutput
+  property_count: 2
+  slug: aws-codebuild-batch-get-sandboxes-output
+- name: CreateFleetInput
+  property_count: 12
+  slug: aws-codebuild-create-fleet-input
+- name: CreateProjectInput
+  property_count: 22
+  slug: aws-codebuild-create-project-input
+- name: CreateWebhookInput
+  property_count: 7
+  slug: aws-codebuild-create-webhook-input
+- name: DeleteReportInput
+  property_count: 1
+  slug: aws-codebuild-delete-report-input
+- name: DeleteReportOutput
+  property_count: 0
+  slug: aws-codebuild-delete-report-output
+- name: ImportSourceCredentialsInput
+  property_count: 5
+  slug: aws-codebuild-import-source-credentials-input
+- name: ListBuildsForProjectInput
+  property_count: 3
+  slug: aws-codebuild-list-builds-for-project-input
+- name: ListBuildsForProjectOutput
+  property_count: 2
+  slug: aws-codebuild-list-builds-for-project-output
+- name: ListBuildsInput
+  property_count: 2
+  slug: aws-codebuild-list-builds-input
+- name: ListBuildsOutput
+  property_count: 2
+  slug: aws-codebuild-list-builds-output
+- name: ListCommandExecutionsForSandboxInput
+  property_count: 4
+  slug: aws-codebuild-list-command-executions-for-sandbox-input
+- name: ListCommandExecutionsForSandboxOutput
+  property_count: 2
+  slug: aws-codebuild-list-command-executions-for-sandbox-output
+- name: ListFleetsInput
+  property_count: 4
+  slug: aws-codebuild-list-fleets-input
+- name: ListFleetsOutput
+  property_count: 2
+  slug: aws-codebuild-list-fleets-output
+- name: ListProjectsInput
+  property_count: 3
+  slug: aws-codebuild-list-projects-input
+- name: ListProjectsOutput
+  property_count: 2
+  slug: aws-codebuild-list-projects-output
+- name: ListReportsInput
+  property_count: 4
+  slug: aws-codebuild-list-reports-input
+- name: ListReportsOutput
+  property_count: 2
+  slug: aws-codebuild-list-reports-output
+- name: ListSandboxesForProjectInput
+  property_count: 4
+  slug: aws-codebuild-list-sandboxes-for-project-input
+- name: ListSandboxesForProjectOutput
+  property_count: 2
+  slug: aws-codebuild-list-sandboxes-for-project-output
+- name: ListSandboxesInput
+  property_count: 3
+  slug: aws-codebuild-list-sandboxes-input
+- name: ListSandboxesOutput
+  property_count: 2
+  slug: aws-codebuild-list-sandboxes-output
+- name: RetryBuildInput
+  property_count: 2
+  slug: aws-codebuild-retry-build-input
+- name: RetryBuildOutput
+  property_count: 1
+  slug: aws-codebuild-retry-build-output
+- name: StartBuildBatchInput
+  property_count: 31
+  slug: aws-codebuild-start-build-batch-input
+- name: StartBuildInput
+  property_count: 34
+  slug: aws-codebuild-start-build-input
+- name: StartBuildOutput
+  property_count: 1
+  slug: aws-codebuild-start-build-output
+- name: StartCommandExecutionInput
+  property_count: 3
+  slug: aws-codebuild-start-command-execution-input
+- name: StartCommandExecutionOutput
+  property_count: 1
+  slug: aws-codebuild-start-command-execution-output
+- name: StartSandboxConnectionInput
+  property_count: 1
+  slug: aws-codebuild-start-sandbox-connection-input
+- name: StartSandboxConnectionOutput
+  property_count: 1
+  slug: aws-codebuild-start-sandbox-connection-output
+- name: StartSandboxInput
+  property_count: 2
+  slug: aws-codebuild-start-sandbox-input
+- name: StartSandboxOutput
+  property_count: 1
+  slug: aws-codebuild-start-sandbox-output
+- name: StopBuildInput
+  property_count: 1
+  slug: aws-codebuild-stop-build-input
+- name: StopBuildOutput
+  property_count: 1
+  slug: aws-codebuild-stop-build-output
+- name: StopSandboxInput
+  property_count: 1
+  slug: aws-codebuild-stop-sandbox-input
+- name: StopSandboxOutput
+  property_count: 1
+  slug: aws-codebuild-stop-sandbox-output
+- name: UpdateFleetInput
+  property_count: 12
+  slug: aws-codebuild-update-fleet-input
+- name: UpdateProjectInput
+  property_count: 22
+  slug: aws-codebuild-update-project-input
+- name: UpdateWebhookInput
+  property_count: 6
+  slug: aws-codebuild-update-webhook-input
+jsonld:
+- class_count: 120
+  name: Aws Codebuild Context
+  property_count: 234
+  slug: aws-codebuild-context
 layout: provider
 modified: '2026-09-16'
 name: AWS CodeBuild
 nav: Providers
 network: true
-overview: 'AWS CodeBuild publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including AWS CodeBuild API, AWS CodeBuild #X Amz Target=CodeBuild 20161006.DeleteReport… API, AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListBuilds… API, and 11 more. Tagged areas include Amazon Web Services, Builds, CI/CD, Continuous Integration, and Developer Tools.
+overview: 'AWS CodeBuild is listed with 14 APIs on the [APIs.io](https://apis.io/) network, including AWS CodeBuild API, AWS CodeBuild #X Amz Target=CodeBuild 20161006.DeleteReport… API, AWS CodeBuild #X Amz Target=CodeBuild 20161006.ListBuilds… API, and 11 more. Tagged areas include Amazon Web Services, Builds, CI/CD, Continuous Integration, and Developer Tools.
 
 
-  The AWS CodeBuild catalog on APIs.io includes 1 Spectral governance ruleset.
+  The AWS CodeBuild catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AWS CodeBuild''s developer surface includes authentication, documentation, API reference, pricing, CLI, support, and 12 more developer resources.'
+  AWS CodeBuild''s developer surface includes CLI, changelog, signup flow, sandbox, getting-started guide, authentication, documentation, and 41 more developer resources.'
 plans:
-- name: Aws Codebuild Plans Pricing
+- name: AWS CodeBuild Plans Pricing
   plan_count: 4
   slug: aws-codebuild-plans-pricing
-random_paper: 19
+random_paper: 15
+rate_limits:
+- limit_count: 5
+  name: AWS CodeBuild Rate Limits
+  slug: aws-codebuild-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 106
@@ -251,39 +554,58 @@ rules:
     warn: 2
   slug: aws-codebuild-rules
 score:
-  band: developing
-  composite: 50.5
+  band: exemplar
+  composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.54
   coverage:
-    artifact_dirs: 16
-    catalog_earned: 59.5
-    catalog_earned_first_party: 12.0
-    catalog_gap: 55.5
+    artifact_dirs: 40
+    catalog_earned: 92.8
+    catalog_earned_first_party: 24.0
+    catalog_gap: 22.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.1
+  delta: 0.0
   facets:
-    access_clarity: 57.9
-    contract_governance: 13.6
-    contract_quality: 56.5
-    developer_ergonomics: 59.5
-    discoverability: 71.4
-    operational_transparency: 28.9
-  previous_composite: 50.4
+    access_clarity: 85.1
+    contract_governance: 22.0
+    contract_quality: 75.7
+    developer_ergonomics: 76.2
+    discoverability: 91.1
+    operational_transparency: 71.4
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 21.4
-      total: 14
+      marker_coverage: 22.6
+      total: 62
+    mcp: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 35.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -291,19 +613,19 @@ score:
 screenshot: https://apis.io/screenshots/aws-codebuild/aws-codebuild-2026-06-20T172754.png
 security:
 - kind: authentication
-  name: Aws Codebuild Authentication
+  name: AWS CodeBuild Authentication
   slug: aws-codebuild-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aws Codebuild Domain Security
+  name: AWS CodeBuild Domain Security
   slug: aws-codebuild-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aws Codebuild Vulnerability Disclosure
+  name: AWS CodeBuild Vulnerability Disclosure
   slug: aws-codebuild-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aws Codebuild Trust Center
+  name: AWS CodeBuild Trust Center
   slug: aws-codebuild-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
 slug: aws-codebuild

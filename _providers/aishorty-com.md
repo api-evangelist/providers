@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
-    mcp_server: documented
+    markdown_negotiation: na
+    mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 24.7
-  scored_at: '2026-11-06'
+  score: 21.1
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Shorty API provides endpoints for usage, articles, transcriptions, jobs, subtitles, summaries, and webhooks.
@@ -74,11 +78,6 @@ common:
   title: ''
   type: SecurityTxt
   url: well-known/aishorty-com-dev-security.txt
-- group: auth
-  href: https://artifacts.apis.io/aishorty-com/well-known/aishorty-com-chatgpt-security.txt
-  title: ''
-  type: SecurityTxt
-  url: well-known/aishorty-com-chatgpt-security.txt
 - group: agent
   href: https://artifacts.apis.io/aishorty-com/well-known/aishorty-com-well-known.yml
   title: ''
@@ -152,6 +151,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aishorty.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/aishorty-com/terms/aishorty-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aishorty-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aishorty-com/privacy/aishorty-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/aishorty-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/aishorty-com/eligibility/aishorty-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aishorty-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/aishorty-com/data-license/aishorty-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/aishorty-com-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -178,31 +197,48 @@ network: true
 overview: 'Shorty AI is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Artificial Intelligence, Summarization, Video, Transcription, and Subtitles.
 
 
-  Shorty AI''s developer surface includes support, changelog, getting-started guide, API reference, documentation, pricing, and 18 more developer resources.'
+  Shorty AI''s developer surface includes support, changelog, getting-started guide, API reference, documentation, pricing, and 21 more developer resources.'
 plans:
-- name: Aishorty Com Plans Pricing
+- name: Shorty AI Plans Pricing
   plan_count: 3
   slug: aishorty-com-plans-pricing
-random_paper: 23
+random_paper: 25
 score:
   band: thin
-  composite: 26.8
+  composite: 38.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.97
+      facet: regulatory
+      mean: 15.1
+      score: 28.2
+      weight: 0.15
+    base: 36.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.85
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 13
     catalog_earned: 49.0
     catalog_earned_first_party: 12.0
     catalog_gap: 66.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -11.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 37.9
+    developer_ergonomics: 40.5
+    discoverability: 83.9
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.8
   provenance:
     conformance: derived
     mcp: unknown
@@ -211,21 +247,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 28.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Aishorty Com Domain Security
+  name: Shorty AI Domain Security
   slug: aishorty-com-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aishorty Com Vulnerability Disclosure
+  name: Shorty AI Vulnerability Disclosure
   slug: aishorty-com-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: aishorty-com

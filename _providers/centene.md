@@ -28,13 +28,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -42,10 +45,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 47.7
-  scored_at: '2026-11-06'
+  score: 47.4
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - baseURL: https://iopc-pa.api.centene.com/iopc/pa
@@ -345,6 +349,11 @@ asyncapis:
   slug: centene-webhooks
 common:
 - group: other
+  href: https://artifacts.apis.io/centene/capabilities/centene-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/centene-capability-edges.yml
+- group: other
   href: https://artifacts.apis.io/centene/overlays/centene-fhir-patient-access-overlay.yaml
   title: ''
   type: Overlay
@@ -590,6 +599,31 @@ common:
   title: ''
   type: MCPServerCandidate
   url: mcp/centene-mcp.yml
+- group: commercial
+  href: https://artifacts.apis.io/centene/terms/centene-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/centene-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/centene/privacy/centene-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/centene-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/centene/compliance/centene-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/centene-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/centene/eligibility/centene-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/centene-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/centene/data-license/centene-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/centene-data-license.yml
 created: '2024-01-15'
 description: 'Centene Corporation is a Fortune 500 managed care organization delivering government-sponsored healthcare to roughly one in fifteen Americans through Medicaid, Medicare Advantage, TRICARE and Health Insurance Marketplace plans, operating under brands including Ambetter Health, Wellcare, Superior HealthPlan and Fidelis Care. Its public API surface exists to satisfy the 21st Century Cures Act and the CMS Interoperability and Patient Access Rule: HL7 FHIR R4 APIs for member record access (US Core 6.1.0, CARIN Blue Button 2.0.0, Da Vinci US Drug Formulary 2.0.1) and for provider directory (Da Vinci PDEX Plan Net 1.2.0), plus payer-to-payer PDEX exchange. Centene publishes twenty APIs through a partner portal at partners.centene.com, whose catalogue and OpenAPI documents are served anonymously; the FHIR Provider Directory is callable in production with no credential at all. Member data uses SMART on FHIR 2.0.0 standalone launch against a Ping Identity authorization server branded
   EntryKey ID; partner surfaces use OAuth client credentials with a per-API audience. Beyond the mandated interoperability estate Centene also publishes X12 / CAQH CORE EDI transaction, provider-search, product-mapping and care-management APIs.'
@@ -607,13 +641,13 @@ modified: '2026-09-07'
 name: Centene
 nav: Providers
 network: true
-overview: 'Centene publishes 58 API contracts indexed on the [APIs.io](https://apis.io/) network, including Batch Results Ack Submit Transaction API, Batch Results Retrieval Transaction API, Batch Submit Ack Retrieval Transaction API, and 55 more. Tagged areas include Healthcare, Insurance, Managed Care, FHIR, and HL7.
+overview: 'Centene publishes 12 API contracts, indexed on the [APIs.io](https://apis.io/) network as 58 APIs, including Batch Results Ack Submit Transaction API, Batch Results Retrieval Transaction API, Batch Submit Ack Retrieval Transaction API, and 55 more. Tagged areas include Healthcare, Insurance, Managed Care, FHIR, and HL7.
 
 
   The Centene catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Centene''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, support, and 45 more developer resources.'
+  Centene''s developer surface includes authentication, sandbox, documentation, API reference, getting-started guide, signup flow, support, and 51 more developer resources.'
 plans:
 - name: Centene Plans Pricing
   plan_count: 1
@@ -634,7 +668,7 @@ press:
 - date: ''
   title: Apixio Acquisition by Centene Corporation
   url: https://www.triple-tree.com/experience/apixio-centene-corporation/
-random_paper: 18
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: Centene Rate Limits
@@ -659,9 +693,26 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: developing
-  composite: 41.6
+  composite: 44.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.98
+      facet: regulatory
+      mean: 12.1
+      score: 45.3
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 44.06
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -669,13 +720,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 34.0
     contract_governance: 31.8
-    contract_quality: 54.8
+    contract_quality: 55.1
     developer_ergonomics: 30.4
     discoverability: 71.4
-    operational_transparency: 18.4
-  previous_composite: 41.6
+    operational_transparency: 16.7
+  previous_composite: 44.1
   provenance:
     conformance: first-party
     contracts:
@@ -691,8 +742,8 @@ score:
     regime: Health
     regime_id: health
     score: 45.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

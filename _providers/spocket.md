@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.4
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Hosted MCP server (Streamable HTTP) with ~20 tools for deploying and managing always-on apps. Uses OAuth 2.1 with PKCE and dynamic client registration; usable by any account holder from Claude Code, C
@@ -173,10 +177,10 @@ finops:
 - has_sources: true
   method: derived
   name: Spocket Finops
-  primary_unit: ''
+  primary_unit: app
   service_category: ''
   slug: spocket-finops
-  template: true
+  template: false
 image: https://www.spocket.dev/brand/spocket-wordmark.png
 layout: provider
 mcp_servers:
@@ -187,7 +191,7 @@ modified: '2026-08-09'
 name: Spocket
 nav: Providers
 network: true
-overview: 'Spocket is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Platform-as-a-Service, Application Hosting, bot-hosting, Developer Tools, and Agent Infrastructure.
+overview: 'Spocket is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Platform-as-a-Service, Application Hosting, Bot Hosting, Developer Tools, and Agent Infrastructure.
 
 
   Spocket''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 18 more developer resources.'
@@ -195,31 +199,42 @@ plans:
 - name: Spocket Plans Pricing
   plan_count: 4
   slug: spocket-plans-pricing
-random_paper: 17
+random_paper: 7
 scopes:
 - name: Spocket Scopes
   scope_count: 5
   slug: spocket-scopes
   summary_line: 5 scopes · authorizationCode/clientCredentials
 score:
-  band: developing
-  composite: 40.0
+  band: thin
+  composite: 37.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 35.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.29
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 49.0
+    artifact_dirs: 20
+    catalog_earned: 52.0
     catalog_earned_first_party: 12.0
-    catalog_gap: 66.0
+    catalog_gap: 63.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.0
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 68.1
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 58.9
     discoverability: 75.0
-    operational_transparency: 15.8
-  previous_composite: 40.0
+    operational_transparency: 14.3
+  previous_composite: 36.0
   provenance:
     conformance: derived
     mcp: first-party
@@ -229,9 +244,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -261,12 +276,12 @@ slug: spocket
 tags:
 - Platform-as-a-Service
 - Application Hosting
-- bot-hosting
+- Bot Hosting
 - Developer Tools
 - Agent Infrastructure
 - MCP
 - Deployment
 - Serverless
-- always-on
+- Always on
 website: https://www.spocket.dev
 ---

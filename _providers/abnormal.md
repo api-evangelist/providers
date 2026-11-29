@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.3
-  scored_at: '2026-11-06'
+  score: 40.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.abnormalplatform.com/v1
@@ -348,6 +352,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/abnormal/terms/abnormal-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/abnormal-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/abnormal/privacy/abnormal-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/abnormal-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/abnormal/eligibility/abnormal-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/abnormal-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/abnormal/ai-preferences/abnormal-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/abnormal-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/abnormal/data-license/abnormal-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/abnormal-data-license.yml
 created: '2026-08-02'
 description: 'Abnormal AI (formerly Abnormal Security) is a San Francisco based cloud email and human-behavior security company whose behavioral AI platform protects Microsoft 365 and Google Workspace against phishing, business email compromise, vendor fraud, account takeover and misdirected email. The platform is API-first: it integrates with Microsoft and Google over their APIs rather than by rewriting MX records, and every capability in the Abnormal Portal — threats, cases, AI Security Mailbox, employee and vendor insights, audit logs, RBAC roles and users, security posture management and dashboard aggregations — is also reachable through the Abnormal Security Client API, a bearer-token REST API published as OpenAPI 3.0.3 on SwaggerHub with separate US and EU production hosts. Abnormal also streams the same event data to SIEM and SOAR platforms over near-real-time webhooks.'
 image: https://www.abnormal.ai/og/home.png
@@ -356,14 +385,14 @@ modified: '2026-08-02'
 name: Abnormal AI
 nav: Providers
 network: true
-overview: 'Abnormal AI publishes 17 API contracts indexed on the [APIs.io](https://apis.io/) network, including AI Security Mailbox (formerly known as Abuse Mailbox) API, Audit Logs API, Cases API, and 14 more. Tagged areas include Company, Security, Email Security, Cybersecurity, and Threat Intelligence.
+overview: 'Abnormal AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including AI Security Mailbox (formerly known as Abuse Mailbox) API, Audit Logs API, Cases API, and 14 more. Tagged areas include Company, Security, Email Security, Cybersecurity, and Threat Intelligence.
 
 
   The Abnormal AI catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Abnormal AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
-random_paper: 4
+  Abnormal AI''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 34 more developer resources.'
+random_paper: 12
 rules:
 - authorship: generated
   effective_rule_count: 100
@@ -379,9 +408,26 @@ rules:
   slug: abnormal-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 55.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.67
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 35
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -389,13 +435,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
-    contract_quality: 57.8
+    contract_quality: 58.3
     developer_ergonomics: 57.7
     discoverability: 73.2
-    operational_transparency: 52.6
-  previous_composite: 54.8
+    operational_transparency: 50.0
+  previous_composite: 55.7
   provenance:
     conformance: derived
     contracts:
@@ -411,8 +457,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 36.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -420,19 +466,19 @@ score:
 screenshot: https://apis.io/screenshots/abnormal/abnormal-2026-08-07T160818.png
 security:
 - kind: authentication
-  name: Abnormal Authentication
+  name: Abnormal AI Authentication
   slug: abnormal-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Abnormal Domain Security
+  name: Abnormal AI Domain Security
   slug: abnormal-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Abnormal Vulnerability Disclosure
+  name: Abnormal AI Vulnerability Disclosure
   slug: abnormal-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Abnormal Trust Center
+  name: Abnormal AI Trust Center
   slug: abnormal-trust-center
   summary_line: SOC 2, ISO/IEC 27001, ISO/IEC 27701, ISO/IEC 42001:2023, CSA STAR, FedRAMP Moderate, GovRAMP, TX-RAMP, CMMC, Cyber Essentials Plus, CJIS, ITAR, VPAT
 skill_count: 5

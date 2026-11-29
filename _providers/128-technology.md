@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The northbound API of the Juniper Session Smart Router (SSR) and Session Smart Conductor. A YANG-modeled configuration and state tree is exposed over a REST API rooted at /api/v1, an equivalent GraphQ
@@ -151,6 +155,11 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/128-technology-llms.txt
+- group: other
+  href: https://artifacts.apis.io/128-technology/compliance/128-technology-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/128-technology-compliance.yml
 created: '2026-09-05'
 description: '128 Technology is the Burlington, Massachusetts networking company behind the Session Smart Networking platform — a 100% software-defined, session-aware IP routing and network services stack built on Secure Vector Routing (SVR), a tunnel-free routing protocol. The platform pairs the Session Smart Router (SSR) data/control plane with the Session Smart Conductor, a centralized management, policy and provisioning engine. Juniper Networks acquired 128 Technology in 2020 for $450M and the product line now ships as the Juniper Session Smart Router, but 128 Technology remains the operating identity of the developer surface: the product documentation is still served from docs.128technology.com and the open-source libraries are still published under the github.com/128technology organization and the @128technology npm scope. The SSR exposes a YANG-modeled configuration and state tree over a REST API (/api/v1), a GraphQL API, and NETCONF — all served by the customer''s own deployed router
   or conductor rather than from a vendor-hosted cloud endpoint.'
@@ -166,21 +175,32 @@ overview: '128 Technology is listed with 1 API on the [APIs.io](https://apis.io/
   The 128 Technology catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  128 Technology''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, CLI, and 15 more developer resources.'
+  128 Technology''s developer surface includes documentation, API reference, getting-started guide, support, changelog, authentication, CLI, and 16 more developer resources.'
 plans:
 - name: 128 Technology Plans Pricing
   plan_count: 0
   slug: 128-technology-plans-pricing
-random_paper: 12
+random_paper: 10
 rate_limits:
 - limit_count: 0
   name: 128 Technology Rate Limits
   slug: 128-technology-rate-limits
 score:
   band: thin
-  composite: 37.0
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.06
+      facet: regulatory
+      mean: 20.4
+      score: 13.3
+      weight: 0.15
+    base: 37.87
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.81
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -188,13 +208,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 10.6
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 69.0
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 37.0
+    operational_transparency: 26.2
+  previous_composite: 36.8
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +222,9 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 18.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 13.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

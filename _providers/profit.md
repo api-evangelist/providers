@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -96,6 +100,31 @@ common:
   title: ''
   type: Website
   url: https://profit.com/
+- group: commercial
+  href: https://artifacts.apis.io/profit/terms/profit-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/profit-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/profit/privacy/profit-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/profit-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/profit/eligibility/profit-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/profit-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/profit/ai-preferences/profit-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/profit-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/profit/data-license/profit-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/profit-data-license.yml
 created: '2026-10-21'
 description: Profit.com is a cloud‑based financial analytics platform that offers a suite of APIs enabling businesses to integrate real‑time profit‑and‑loss reporting, revenue forecasting, expense tracking, and KPI dashboards into their own applications. The service provides programmable access to transactional data, customizable reporting templates, and secure multi‑tenant architecture, helping companies automate financial insights and drive data‑driven decision making. Profit.com’s APIs are RESTful, support JSON payloads, and include comprehensive documentation for developers.
 image: https://cdn.profit.com/static/profit/open-graph/og-image-home.jpg
@@ -107,33 +136,44 @@ network: true
 overview: 'Profit.com is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Finance, Analytics, and Software-as-a-Service.
 
 
-  Profit.com''s developer surface includes support, sandbox, pricing, changelog, engineering blog, and 8 more developer resources.'
-random_paper: 12
+  Profit.com''s developer surface includes support, sandbox, pricing, changelog, engineering blog, and 13 more developer resources.'
+random_paper: 10
 score:
-  band: minimal
-  composite: 10.1
+  band: emerging
+  composite: 17.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.36
+      facet: regulatory
+      mean: 15.1
+      score: 12.7
+      weight: 0.15
+    base: 17.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 17.09
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 14
     catalog_earned: 22.0
     catalog_earned_first_party: 0.0
     catalog_gap: 93.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.2
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 40.4
     contract_governance: 4.5
     contract_quality: 0.0
-    developer_ergonomics: 7.1
-    discoverability: 40.2
-    operational_transparency: 7.9
+    developer_ergonomics: 14.3
+    discoverability: 41.1
+    operational_transparency: 14.3
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 17.3
+  previous_composite: 17.1
   provenance:
     conformance: derived
     mcp: derived
@@ -142,10 +182,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 12.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -153,7 +193,7 @@ score:
 screenshot: https://apis.io/screenshots/profit/profit-2026-11-03T141529.png
 security:
 - kind: domain-security
-  name: Profit Domain Security
+  name: Profit.com Domain Security
   slug: profit-domain-security
   summary_line: TLSv1.2 · DMARC
 slug: profit

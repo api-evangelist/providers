@@ -12,22 +12,25 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
-    delegated_identity: served
+    delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.5
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 69
   human_in_the_loop: 0
@@ -172,8 +176,13 @@ apis:
   description: The VoteTypes API from Granicus — 2 operation(s) for votetypes.
   name: Granicus Vote Types API
   slug: granicus-votetypes-api
-artifact_total: 48
+artifact_total: 67
 common:
+- group: other
+  href: https://artifacts.apis.io/granicus/capabilities/granicus-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/granicus-capability-edges.yml
 - group: auth
   href: https://artifacts.apis.io/granicus/well-known/granicus-status-security.txt
   title: ''
@@ -354,28 +363,115 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/Granicus
+- group: commercial
+  href: https://artifacts.apis.io/granicus/terms/granicus-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/granicus-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/granicus/privacy/granicus-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/granicus-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/granicus/compliance/granicus-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/granicus-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/granicus/eligibility/granicus-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/granicus-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/granicus/data-license/granicus-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/granicus-data-license.yml
 created: '2026-10-18'
 description: 'Granicus (Granicus, Inc.) describes itself as the Citizen Experience Platform for government: cloud software that, per its website, connects 330M people and 7,000+ government organizations. Its products, including the govDelivery digital communications platform, help public-sector agencies run websites, citizen engagement and notifications, meetings and agenda management, records and service delivery. Its public GitHub organization is github.com/granicus.'
+finops:
+- has_sources: true
+  method: derived
+  name: Granicus Finops
+  primary_unit: ''
+  service_category: ''
+  slug: granicus-finops
+  template: true
 image: https://granicus.com/wp-content/uploads/Yoast-Logo.png
 json_schemas:
+- name: GranicusAction
+  property_count: 7
+  slug: granicus-granicus-action
+- name: GranicusBody
+  property_count: 20
+  slug: granicus-granicus-body
+- name: GranicusBodyType
+  property_count: 5
+  slug: granicus-granicus-body-type
+- name: GranicusCodeSection
+  property_count: 8
+  slug: granicus-granicus-code-section
 - name: GranicusEventItem
   property_count: 35
   slug: granicus-granicus-event-item
 - name: GranicusEvent
   property_count: 23
   slug: granicus-granicus-event
+- name: GranicusIndex
+  property_count: 8
+  slug: granicus-granicus-index
+- name: GranicusKeyValue
+  property_count: 2
+  slug: granicus-granicus-key-value
+- name: GranicusMatterAttachment
+  property_count: 18
+  slug: granicus-granicus-matter-attachment
+- name: GranicusMatterCodeSection
+  property_count: 8
+  slug: granicus-granicus-matter-code-section
 - name: GranicusMatterHistory
   property_count: 31
   slug: granicus-granicus-matter-history
+- name: GranicusMatterIndex
+  property_count: 7
+  slug: granicus-granicus-matter-index
+- name: GranicusMatterRelation
+  property_count: 6
+  slug: granicus-granicus-matter-relation
+- name: GranicusMatterRequester
+  property_count: 1
+  slug: granicus-granicus-matter-requester
 - name: GranicusMatter
   property_count: 54
   slug: granicus-granicus-matter
+- name: GranicusMatterSponsor
+  property_count: 11
+  slug: granicus-granicus-matter-sponsor
+- name: GranicusMatterStatus
+  property_count: 10
+  slug: granicus-granicus-matter-status
+- name: GranicusMatterText
+  property_count: 8
+  slug: granicus-granicus-matter-text
+- name: GranicusMatterType
+  property_count: 9
+  slug: granicus-granicus-matter-type
 - name: GranicusOfficeRecord
   property_count: 22
   slug: granicus-granicus-office-record
 - name: GranicusPerson
   property_count: 26
   slug: granicus-granicus-person
+- name: GranicusRollCall
+  property_count: 11
+  slug: granicus-granicus-roll-call
+- name: GranicusVote
+  property_count: 11
+  slug: granicus-granicus-vote
+- name: GranicusVoteType
+  property_count: 9
+  slug: granicus-granicus-vote-type
 jsonld:
 - class_count: 25
   name: Granicus Context
@@ -386,18 +482,18 @@ modified: '2026-10-18'
 name: Granicus
 nav: Providers
 network: true
-overview: 'Granicus publishes 26 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actions API, Bodies API, Body Types API, and 23 more. Tagged areas include Company, Government, GovTech, Public Sector, and Citizen Engagement.
+overview: 'Granicus publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 26 APIs, including Actions API, Bodies API, Body Types API, and 23 more. Tagged areas include Company, Government, GovTech, Public Sector, and Citizen Engagement.
 
 
   The Granicus catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Granicus'' developer surface includes authentication, documentation, getting-started guide, support, engineering blog, changelog, YouTube channel, and 33 more developer resources.'
+  Granicus'' developer surface includes authentication, documentation, getting-started guide, support, engineering blog, changelog, YouTube channel, and 39 more developer resources.'
 plans:
 - name: Granicus Plans Pricing
   plan_count: 0
   slug: granicus-plans-pricing
-random_paper: 20
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Granicus Rate Limits
@@ -421,30 +517,47 @@ scopes:
   slug: granicus-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: developing
-  composite: 45.8
+  band: strong
+  composite: 60.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.07
+      facet: regulatory
+      mean: 13.3
+      score: 47.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 60.33
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 47
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.3
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 57.4
     contract_governance: 35.6
-    contract_quality: 55.1
-    developer_ergonomics: 44.6
-    discoverability: 66.1
-    operational_transparency: 23.7
+    contract_quality: 60.0
+    developer_ergonomics: 58.9
+    discoverability: 78.6
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 56.1
+  previous_composite: 60.3
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -464,10 +577,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 40.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 47.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

@@ -25,31 +25,35 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.0
-  scored_at: '2026-11-06'
+  score: 33.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 0
-  name: Dtn Agentic Access
-  operation_count: 232
+  name: DTN Agentic Access
+  operation_count: 233
   slug: dtn-agentic-access
-  summary_line: 232 operations · 14 acting
+  summary_line: 233 operations · 14 acting
 api_count: 38
 apis:
 - description: DTN Point Forecast API delivers high-quality weather forecasts for specified locations. Provides hourly and daily forecast data for agriculture, aviation, shipping, and utilities use cases. Uses the s
@@ -82,6 +86,7 @@ apis:
   slug: dtn-archive-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Atmospheric Soundings
   name: DTN Atmospheric Soundings API
   slug: dtn-atmospheric-soundings-api
@@ -152,6 +157,7 @@ apis:
   slug: dtn-event-predictions-api
 - baseURL: https://weather.api.dtn.com
   baseurl_source: declared
+  conformant_ops: 0
   description: Excessive Rainfall Outlook
   name: DTN Excessive Rainfall Outlook API
   slug: dtn-excessive-rainfall-outlook-api
@@ -844,12 +850,32 @@ common:
   title: ''
   type: APIReference
   url: https://devportal.dtn.com/catalog
+- group: commercial
+  href: https://artifacts.apis.io/dtn/terms/dtn-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/dtn-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/dtn/privacy/dtn-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dtn-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dtn/eligibility/dtn-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/dtn-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/dtn/data-license/dtn-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/dtn-data-license.yml
 created: '2026-05-01'
 description: DTN is an operational intelligence company delivering weather, agriculture, energy, and commodity market data through a catalog of 36 published APIs on its developer portal. Coverage spans current conditions, point and probabilistic forecasts, 30-year station observation history, lightning, radar and map tiles, tropical cyclones, marine weather, aviation weather (METARs, TAFs, NOTAMs, PIREPs, SIGMETs, flight hazards), soil conditions, renewables production forecasting, refined fuels, and Prophet X commodity market data. All APIs authenticate with OAuth2 client credentials via the DTN Auth and Identity Service, publish OpenAPI specs and Postman collections, and stream real-time data over WebSocket and HTTP streaming surfaces.
 finops:
 - has_sources: true
   method: generated
-  name: Dtn Finops
+  name: DTN Finops
   primary_unit: ''
   service_category: Weather & Industry Data
   slug: dtn-finops
@@ -869,21 +895,21 @@ modified: '2026-09-16'
 name: DTN
 nav: Providers
 network: true
-overview: 'DTN publishes 99 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Agency API, Alerts API, and 96 more. Tagged areas include Weather, Agriculture, Energy, Market Data, and Aviation.
+overview: 'DTN publishes 38 API contracts, indexed on the [APIs.io](https://apis.io/) network as 99 APIs, including Account API, Agency API, Alerts API, and 96 more. Tagged areas include Weather, Agriculture, Energy, Market Data, and Aviation.
 
 
   The DTN catalog on APIs.io includes 2 event-driven AsyncAPI specifications, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  DTN''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, sandbox, and 32 more developer resources.'
+  DTN''s developer surface includes authentication, developer portal, documentation, getting-started guide, engineering blog, changelog, sandbox, and 36 more developer resources.'
 plans:
-- name: Dtn Plans Pricing
+- name: DTN Plans Pricing
   plan_count: 2
   slug: dtn-plans-pricing
 random_paper: 14
 rate_limits:
 - limit_count: 1
-  name: Dtn Rate Limits
+  name: DTN Rate Limits
   slug: dtn-rate-limits
 rules:
 - authorship: generated
@@ -898,15 +924,32 @@ rules:
     warn: 4
   slug: dtn-jsonschema-spectral-rules
 scopes:
-- name: Dtn Scopes
+- name: DTN Scopes
   scope_count: 1
   slug: dtn-scopes
   summary_line: 1 scope · clientCredentials
 score:
   band: developing
-  composite: 50.9
+  composite: 51.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.45
+      facet: regulatory
+      mean: 13.2
+      score: 29.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.58
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 39
     catalog_earned: 55.3
     catalog_earned_first_party: 0.0
     catalog_gap: 59.8
@@ -914,13 +957,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 34.0
     contract_governance: 14.4
-    contract_quality: 60.5
+    contract_quality: 61.7
     developer_ergonomics: 68.5
     discoverability: 78.6
-    operational_transparency: 36.8
-  previous_composite: 50.9
+    operational_transparency: 33.3
+  previous_composite: 51.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -936,9 +979,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 34.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 29.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -946,11 +989,11 @@ score:
 screenshot: https://apis.io/screenshots/dtn/dtn-2026-06-20T180300.png
 security:
 - kind: authentication
-  name: Dtn Authentication
+  name: DTN Authentication
   slug: dtn-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Dtn Domain Security
+  name: DTN Domain Security
   slug: dtn-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

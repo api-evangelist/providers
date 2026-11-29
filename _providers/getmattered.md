@@ -25,60 +25,42 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: true
+    consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: false
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 56.1
-  scored_at: '2026-11-06'
+  score: 63.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 158
-  human_in_the_loop: 3
-  name: Getmattered Agentic Access
-  operation_count: 265
+- acting_count: 182
+  human_in_the_loop: 2
+  name: GetMattered Agentic Access
+  operation_count: 302
   slug: getmattered-agentic-access
-  summary_line: 265 operations · 158 acting · 3 human-in-the-loop
+  summary_line: 302 operations · 182 acting · 2 human-in-the-loop
 api_count: 1
 apis:
 - description: Hosted remote MCP server (streamable HTTP, with a legacy SSE endpoint; OAuth 2.1 with PKCE, dynamic client registration and Client ID Metadata Documents), version 1.8.0, exposing 17 tools, 4 prompts a
   name: GetMattered MCP Server
   slug: getmattered-mcp-server
-- baseURL: https://api.getmattered.com/api/v1
-  baseurl_source: declared
-  description: The account API from GetMattered — 3 operation(s) for account.
-  name: GetMattered Account API
-  phrasing_intents:
-  - id: getAccount
-    intent: Get my account details
-    question: What name and phone number are on my account?
-  - id: putAccount
-    intent: Update my account details
-    question: How do I change my name or phone number on my account?
-  - id: deleteAccount
-    intent: Delete my account permanently
-    question: Can I delete my account and all of its data while signed in?
-  - id: getAccountExport
-    intent: Download an export of my account data
-    question: Can I download a copy of all my data?
-  - id: postAccountAppleAuthorization
-    intent: Store an Apple sign-in authorization
-    question: What does the app store after I sign in with Apple?
-  phrasing_ops: 5
-  slug: getmattered-account-api
 - baseURL: https://api.getmattered.com/api/v1
   baseurl_source: declared
   description: The achievements API from GetMattered — 1 operation(s) for achievements.
@@ -258,6 +240,7 @@ apis:
   slug: getmattered-billing-api
 - baseURL: https://api.getmattered.com/api/v1
   baseurl_source: declared
+  conformant_ops: 0
   description: The blog API from GetMattered — 8 operation(s) for blog.
   name: GetMattered Blog API
   phrasing_intents:
@@ -942,8 +925,21 @@ apis:
     question: How does the Chrome extension import my LinkedIn profile page?
   phrasing_ops: 3
   slug: getmattered-linked-in-api
-artifact_total: 69
+artifact_total: 233
+asyncapis:
+- description: ''
+  name: Getmattered Webhooks
+  slug: getmattered-webhooks
 common:
+- group: design
+  href: https://artifacts.apis.io/getmattered/asyncapi/getmattered-webhooks.yml
+  title: ''
+  type: Webhooks
+  url: asyncapi/getmattered-webhooks.yml
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://getmattered.com/developers
 - group: commercial
   href: https://artifacts.apis.io/getmattered/finops/getmattered-finops.yml
   title: ''
@@ -1203,11 +1199,15 @@ common:
   type: SecurityPolicy
   url: https://getmattered.com/legal/security
 coverage:
-  checked: '2026-11-03'
-  detail: All attempted OpenAPI URLs returned 404, indicating no published spec despite existing documentation pages.
+  checked: '2026-11-25'
+  detail: Standard OpenAPI endpoints (openapi.json, openapi.yaml, swagger.json) on api.getmattered.com all returned 404, and no other contract formats were found.
   evidence:
   - status: 404
     url: https://api.getmattered.com/openapi.json
+  - status: 404
+    url: https://api.getmattered.com/openapi.yaml
+  - status: 404
+    url: https://api.getmattered.com/swagger.json
   reason: no-machine-readable-spec
   state: unreadable
 created: '2026-09-23'
@@ -1215,25 +1215,517 @@ description: 'GetMattered is a job-application automation platform for candidate
 finops:
 - has_sources: true
   method: derived
-  name: Getmattered Finops
-  primary_unit: subscription
+  name: GetMattered Finops
+  primary_unit: ''
   service_category: ''
   slug: getmattered-finops
-  template: false
+  template: true
 image: https://getmattered.com/static/images/logos/logo-round.png
 json_schemas:
+- name: AccountDeletedResponse
+  property_count: 3
+  slug: getmattered-account-deleted-response
+- name: AccountUpdatedResponse
+  property_count: 3
+  slug: getmattered-account-updated-response
+- name: AchievementsResponse
+  property_count: 3
+  slug: getmattered-achievements-response
+- name: ActivityFeedResponse
+  property_count: 3
+  slug: getmattered-activity-feed-response
+- name: ActivitySummaryResponse
+  property_count: 3
+  slug: getmattered-activity-summary-response
+- name: ActivityTimelineResponse
+  property_count: 3
+  slug: getmattered-activity-timeline-response
+- name: AiProcessingConsentRecordedResponse
+  property_count: 3
+  slug: getmattered-ai-processing-consent-recorded-response
+- name: AllPostsWithContentResponse
+  property_count: 3
+  slug: getmattered-all-posts-with-content-response
+- name: AnalyticsResponse
+  property_count: 3
+  slug: getmattered-analytics-response
+- name: AnonymousAtsScoreRequest
+  property_count: 2
+  slug: getmattered-anonymous-ats-score-request
+- name: AnonymousAtsScoreResponse
+  property_count: 3
+  slug: getmattered-anonymous-ats-score-response
+- name: AppleAuthorizationStoredResponse
+  property_count: 3
+  slug: getmattered-apple-authorization-stored-response
+- name: ApplicantAddressChoice
+  property_count: 0
+  slug: getmattered-applicant-address-choice
+- name: ApplicationQuotaResponse
+  property_count: 3
+  slug: getmattered-application-quota-response
+- name: ApplicationResultItemResponse
+  property_count: 3
+  slug: getmattered-application-result-item-response
+- name: ApplicationResultListResponse
+  property_count: 3
+  slug: getmattered-application-result-list-response
+- name: ApplicationsUsageResponse
+  property_count: 3
+  slug: getmattered-applications-usage-response
+- name: ApplyDocumentPatchRequest
+  property_count: 4
+  slug: getmattered-apply-document-patch-request
+- name: ApplyDocumentPatchResponse
+  property_count: 3
+  slug: getmattered-apply-document-patch-response
+- name: ApplyIntentResponse
+  property_count: 3
+  slug: getmattered-apply-intent-response
+- name: ApplyRecommendationRequest
+  property_count: 0
+  slug: getmattered-apply-recommendation-request
+- name: ApplyRecommendationResponse
+  property_count: 3
+  slug: getmattered-apply-recommendation-response
+- name: ArticleVoteCountsResponse
+  property_count: 3
+  slug: getmattered-article-vote-counts-response
+- name: AtsOptimizeTextResponse
+  property_count: 3
+  slug: getmattered-ats-optimize-text-response
+- name: AtsScoreTextResponse
+  property_count: 3
+  slug: getmattered-ats-score-text-response
+- name: AtsTextRequest
+  property_count: 2
+  slug: getmattered-ats-text-request
+- name: AuthCapabilitiesResponse
+  property_count: 3
+  slug: getmattered-auth-capabilities-response
+- name: AuthHealthResponse
+  property_count: 3
+  slug: getmattered-auth-health-response
 - name: AutoSetupRequest
   property_count: 23
   slug: getmattered-auto-setup-request
+- name: BlogAuthorWithPostsResponse
+  property_count: 3
+  slug: getmattered-blog-author-with-posts-response
+- name: BlogPostsListResponse
+  property_count: 3
+  slug: getmattered-blog-posts-list-response
+- name: CancelSubscriptionRequest
+  property_count: 4
+  slug: getmattered-cancel-subscription-request
+- name: CategoriesListResponse
+  property_count: 3
+  slug: getmattered-categories-list-response
+- name: CompIntelligenceResponse
+  property_count: 3
+  slug: getmattered-comp-intelligence-response
+- name: CompanyProfileResponse
+  property_count: 3
+  slug: getmattered-company-profile-response
+- name: CompetitorAlternativesResponse
+  property_count: 3
+  slug: getmattered-competitor-alternatives-response
+- name: CompetitorDetailResponse
+  property_count: 3
+  slug: getmattered-competitor-detail-response
+- name: CompetitorListResponse
+  property_count: 3
+  slug: getmattered-competitor-list-response
+- name: ConfigListResponse
+  property_count: 3
+  slug: getmattered-config-list-response
+- name: ConfirmCancellationResponse
+  property_count: 3
+  slug: getmattered-confirm-cancellation-response
+- name: ConfirmDeletionResponse
+  property_count: 3
+  slug: getmattered-confirm-deletion-response
+- name: ConvertReferralBody
+  property_count: 1
+  slug: getmattered-convert-referral-body
+- name: ConvertReferralResponse
+  property_count: 3
+  slug: getmattered-convert-referral-response
+- name: CreateCheckoutSessionRequest
+  property_count: 5
+  slug: getmattered-create-checkout-session-request
+- name: CreateProofPoint
+  property_count: 7
+  slug: getmattered-create-proof-point
+- name: CreateResumeBuildRequest
+  property_count: 15
+  slug: getmattered-create-resume-build-request
+- name: CreateSavedSearch
+  property_count: 3
+  slug: getmattered-create-saved-search
+- name: CreateStarStory
+  property_count: 8
+  slug: getmattered-create-star-story
+- name: CreateUserDocumentRequest
+  property_count: 3
+  slug: getmattered-create-user-document-request
+- name: CreatorLinkClaimResponse
+  property_count: 3
+  slug: getmattered-creator-link-claim-response
+- name: DashboardBootstrapResponse
+  property_count: 3
+  slug: getmattered-dashboard-bootstrap-response
+- name: DeletePushTokenRequest
+  property_count: 1
+  slug: getmattered-delete-push-token-request
+- name: DeleteWebPushSubscriptionRequest
+  property_count: 1
+  slug: getmattered-delete-web-push-subscription-request
+- name: DeriveCustomToneResponse
+  property_count: 3
+  slug: getmattered-derive-custom-tone-response
+- name: DraftStarStoryRequest
+  property_count: 2
+  slug: getmattered-draft-star-story-request
+- name: EmailPreferencesResponse
+  property_count: 3
+  slug: getmattered-email-preferences-response
+- name: EmailPreferencesUpdatedResponse
+  property_count: 3
+  slug: getmattered-email-preferences-updated-response
+- name: EnsureConfigResponse
+  property_count: 3
+  slug: getmattered-ensure-config-response
+- name: FollowUpHistoryResponse
+  property_count: 3
+  slug: getmattered-follow-up-history-response
+- name: FollowUpListResponse
+  property_count: 3
+  slug: getmattered-follow-up-list-response
+- name: GenerateCoverLetterRequest
+  property_count: 5
+  slug: getmattered-generate-cover-letter-request
+- name: GenerateStarStoriesFromResumeResponse
+  property_count: 3
+  slug: getmattered-generate-star-stories-from-resume-response
+- name: GetSubscriptionResponse
+  property_count: 3
+  slug: getmattered-get-subscription-response
+- name: GoogleDisconnectResponse
+  property_count: 3
+  slug: getmattered-google-disconnect-response
+- name: HealthResponse
+  property_count: 3
+  slug: getmattered-health-response
+- name: ImportFromDocumentRequest
+  property_count: 3
+  slug: getmattered-import-from-document-request
+- name: IndeedConnectBody
+  property_count: 2
+  slug: getmattered-indeed-connect-body
+- name: IndeedConnectionResponse
+  property_count: 7
+  slug: getmattered-indeed-connection-response
+- name: IntegrationsAccess
+  property_count: 3
+  slug: getmattered-integrations-access
+- name: LevelStrategyRequest
+  property_count: 4
+  slug: getmattered-level-strategy-request
+- name: LinkedinImportExportForm
+  property_count: 1
+  slug: getmattered-linkedin-import-export-form
+- name: LinkedinImportProfileHtmlRequest
+  property_count: 2
+  slug: getmattered-linkedin-import-profile-html-request
+- name: LinkedinImportResponse
+  property_count: 3
+  slug: getmattered-linkedin-import-response
+- name: LinkedinImportUrlRequest
+  property_count: 1
+  slug: getmattered-linkedin-import-url-request
+- name: LocationInitialSuggestionsResponse
+  property_count: 3
+  slug: getmattered-location-initial-suggestions-response
+- name: LocationSearchResponse
+  property_count: 3
+  slug: getmattered-location-search-response
+- name: MailConnectionsResponse
+  property_count: 5
+  slug: getmattered-mail-connections-response
+- name: MarkFollowUpSentBody
+  property_count: 4
+  slug: getmattered-mark-follow-up-sent-body
+- name: MarkFollowUpSentResponse
+  property_count: 3
+  slug: getmattered-mark-follow-up-sent-response
+- name: McpSessionBody
+  property_count: 3
+  slug: getmattered-mcp-session-body
+- name: McpSessionResponse
+  property_count: 3
+  slug: getmattered-mcp-session-response
+- name: NativeBillingVerifyRequest
+  property_count: 0
+  slug: getmattered-native-billing-verify-request
+- name: NativeStoreConsumableVerifyRequest
+  property_count: 0
+  slug: getmattered-native-store-consumable-verify-request
+- name: NotificationMutationResponse
+  property_count: 3
+  slug: getmattered-notification-mutation-response
+- name: OneClickUnsubscribeResponse
+  property_count: 3
+  slug: getmattered-one-click-unsubscribe-response
+- name: OutreachContactsResponse
+  property_count: 3
+  slug: getmattered-outreach-contacts-response
+- name: OutreachDraftBody
+  property_count: 1
+  slug: getmattered-outreach-draft-body
+- name: OutreachDraftResponse
+  property_count: 3
+  slug: getmattered-outreach-draft-response
+- name: OverviewResponse
+  property_count: 3
+  slug: getmattered-overview-response
+- name: OwnReviewResponse
+  property_count: 3
+  slug: getmattered-own-review-response
+- name: PaginatedBlogPostsListResponse
+  property_count: 3
+  slug: getmattered-paginated-blog-posts-list-response
 - name: PatchUserPreferences
   property_count: 3
   slug: getmattered-patch-user-preferences
+- name: PatternAnalysisResponse
+  property_count: 3
+  slug: getmattered-pattern-analysis-response
+- name: PopularCountriesResponse
+  property_count: 3
+  slug: getmattered-popular-countries-response
+- name: PopularLocationsResponse
+  property_count: 3
+  slug: getmattered-popular-locations-response
+- name: PricingResponse
+  property_count: 3
+  slug: getmattered-pricing-response
+- name: ProofPointDeletedResponse
+  property_count: 3
+  slug: getmattered-proof-point-deleted-response
+- name: ProofPointListResponse
+  property_count: 3
+  slug: getmattered-proof-point-list-response
+- name: ProofPointResponse
+  property_count: 3
+  slug: getmattered-proof-point-response
+- name: ProofPointSuggestionsResponse
+  property_count: 3
+  slug: getmattered-proof-point-suggestions-response
+- name: PublicReviewsResponse
+  property_count: 3
+  slug: getmattered-public-reviews-response
+- name: PushTokenResponse
+  property_count: 3
+  slug: getmattered-push-token-response
+- name: QualityCheckRequest
+  property_count: 2
+  slug: getmattered-quality-check-request
+- name: QualityCheckResponse
+  property_count: 3
+  slug: getmattered-quality-check-response
+- name: RecordArticleVote
+  property_count: 2
+  slug: getmattered-record-article-vote
+- name: RecordReviewPromptActionResponse
+  property_count: 3
+  slug: getmattered-record-review-prompt-action-response
+- name: RecordReviewPromptAction
+  property_count: 2
+  slug: getmattered-record-review-prompt-action
+- name: ReferralStatsResponse
+  property_count: 3
+  slug: getmattered-referral-stats-response
+- name: RegisterPushTokenRequest
+  property_count: 3
+  slug: getmattered-register-push-token-request
+- name: RegisterWebPushSubscriptionRequest
+  property_count: 3
+  slug: getmattered-register-web-push-subscription-request
+- name: RelatedPostsResponse
+  property_count: 3
+  slug: getmattered-related-posts-response
+- name: RelayBulkRequest
+  property_count: 2
+  slug: getmattered-relay-bulk-request
+- name: RelayCategoryUpdateRequest
+  property_count: 1
+  slug: getmattered-relay-category-update-request
+- name: RelayInboxListResponse
+  property_count: 3
+  slug: getmattered-relay-inbox-list-response
+- name: RelayInboxThreadResponse
+  property_count: 3
+  slug: getmattered-relay-inbox-thread-response
+- name: RelayReplyRequest
+  property_count: 3
+  slug: getmattered-relay-reply-request
+- name: RelayReplySuggestionsResponse
+  property_count: 3
+  slug: getmattered-relay-reply-suggestions-response
+- name: RequestCancellationResponse
+  property_count: 3
+  slug: getmattered-request-cancellation-response
+- name: RequestCancellation
+  property_count: 1
+  slug: getmattered-request-cancellation
+- name: RequestDeletionResponse
+  property_count: 3
+  slug: getmattered-request-deletion-response
+- name: RequestDeletion
+  property_count: 1
+  slug: getmattered-request-deletion
+- name: ResponseMetadata
+  property_count: 5
+  slug: getmattered-response-metadata
+- name: ResumeBuildArtifactResponse
+  property_count: 3
+  slug: getmattered-resume-build-artifact-response
+- name: ReviewPromptStatusResponse
+  property_count: 3
+  slug: getmattered-review-prompt-status-response
+- name: RunApplicationsResponse
+  property_count: 3
+  slug: getmattered-run-applications-response
+- name: SavedSearchDeletedResponse
+  property_count: 3
+  slug: getmattered-saved-search-deleted-response
+- name: SavedSearchListResponse
+  property_count: 3
+  slug: getmattered-saved-search-list-response
+- name: SavedSearchResponse
+  property_count: 3
+  slug: getmattered-saved-search-response
+- name: ScoringWeightsResponse
+  property_count: 3
+  slug: getmattered-scoring-weights-response
+- name: SearchDescribeFromResumeRequest
+  property_count: 1
+  slug: getmattered-search-describe-from-resume-request
+- name: SearchDescribeFromResumeResponse
+  property_count: 3
+  slug: getmattered-search-describe-from-resume-response
+- name: SearchDescribeRequest
+  property_count: 3
+  slug: getmattered-search-describe-request
+- name: SearchDescribeResponse
+  property_count: 3
+  slug: getmattered-search-describe-response
+- name: SendFollowUpGmailBody
+  property_count: 3
+  slug: getmattered-send-follow-up-gmail-body
+- name: SendFollowUpGmailResponse
+  property_count: 3
+  slug: getmattered-send-follow-up-gmail-response
+- name: SetBaseDocumentResponse
+  property_count: 3
+  slug: getmattered-set-base-document-response
+- name: StarStoryDeletedResponse
+  property_count: 3
+  slug: getmattered-star-story-deleted-response
+- name: StarStoryListResponse
+  property_count: 3
+  slug: getmattered-star-story-list-response
+- name: StoreAppleAuthorizationRequest
+  property_count: 2
+  slug: getmattered-store-apple-authorization-request
+- name: SubmitPublicContentReportResponse
+  property_count: 3
+  slug: getmattered-submit-public-content-report-response
+- name: SubmitPublicContentReport
+  property_count: 6
+  slug: getmattered-submit-public-content-report
+- name: SubmitSupportRequest
+  property_count: 9
+  slug: getmattered-submit-support-request
+- name: SubmitSupportResponse
+  property_count: 3
+  slug: getmattered-submit-support-response
+- name: SubscriptionPlansResponse
+  property_count: 3
+  slug: getmattered-subscription-plans-response
+- name: SuggestNarrativeResponse
+  property_count: 3
+  slug: getmattered-suggest-narrative-response
+- name: SuggestResumeSectionRequest
+  property_count: 2
+  slug: getmattered-suggest-resume-section-request
+- name: SuggestionsResponse
+  property_count: 3
+  slug: getmattered-suggestions-response
+- name: SwitchSubscriptionRequest
+  property_count: 2
+  slug: getmattered-switch-subscription-request
+- name: TestLoginBody
+  property_count: 1
+  slug: getmattered-test-login-body
+- name: TestLoginResponse
+  property_count: 3
+  slug: getmattered-test-login-response
+- name: TrackReferralBody
+  property_count: 1
+  slug: getmattered-track-referral-body
+- name: TrackReferralResponse
+  property_count: 3
+  slug: getmattered-track-referral-response
+- name: TranslateDocumentRequest
+  property_count: 2
+  slug: getmattered-translate-document-request
+- name: TranslateDocumentResponse
+  property_count: 3
+  slug: getmattered-translate-document-response
+- name: TranslatePreviewResponse
+  property_count: 3
+  slug: getmattered-translate-preview-response
+- name: UpdateAccountRequest
+  property_count: 5
+  slug: getmattered-update-account-request
+- name: UpdateContactEmail
+  property_count: 1
+  slug: getmattered-update-contact-email
+- name: UpdateEmailPreferences
+  property_count: 7
+  slug: getmattered-update-email-preferences
 - name: UpdatePreferencesRequest
   property_count: 19
   slug: getmattered-update-preferences-request
+- name: UpdateProofPoint
+  property_count: 7
+  slug: getmattered-update-proof-point
+- name: UpdateResumeBuildRequest
+  property_count: 16
+  slug: getmattered-update-resume-build-request
+- name: UpdateSavedSearch
+  property_count: 3
+  slug: getmattered-update-saved-search
+- name: UpdateScoringWeights
+  property_count: 1
+  slug: getmattered-update-scoring-weights
+- name: UpdateStarStory
+  property_count: 8
+  slug: getmattered-update-star-story
+- name: UpdateUserDocumentRequest
+  property_count: 3
+  slug: getmattered-update-user-document-request
+- name: UpsertAIPersona
+  property_count: 13
+  slug: getmattered-upsert-aipersona
 - name: UpsertApplicationProfile
   property_count: 34
   slug: getmattered-upsert-application-profile
+- name: UpsertOwnReview
+  property_count: 4
+  slug: getmattered-upsert-own-review
 jsonld:
 - class_count: 120
   name: Getmattered Context
@@ -1248,60 +1740,85 @@ modified: '2026-09-25'
 name: GetMattered
 nav: Providers
 network: true
-overview: 'GetMattered publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Achievements API, AI API, and 45 more. Tagged areas include Job Search, Recruiting, Resume, Applicant Tracking Systems, and Careers.
+overview: 'GetMattered publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 47 APIs, including Achievements API, AI API, AI Persona API, and 44 more. Tagged areas include Job Search, Recruiting, Resume, Applicant Tracking Systems, and Careers.
 
 
-  The GetMattered catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The GetMattered catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  GetMattered''s developer surface includes developer console, documentation, changelog, authentication, API reference, getting-started guide, pricing, and 49 more developer resources.'
+  GetMattered''s developer surface includes developer console, documentation, changelog, authentication, API reference, getting-started guide, pricing, and 51 more developer resources.'
 plans:
-- name: Getmattered Plans Pricing
+- name: GetMattered Plans Pricing
   plan_count: 3
   slug: getmattered-plans-pricing
-- name: Getmattered Price Estimates
+- name: GetMattered Price Estimates
   plan_count: 1
   slug: getmattered-price-estimates
-random_paper: 22
+random_paper: 4
 rate_limits:
 - limit_count: 6
-  name: Getmattered Rate Limits
+  name: GetMattered Rate Limits
   slug: getmattered-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 106
+  effective_rule_count: 111
   extends:
   - spectral:oas
   name: GetMattered API Rules
-  rule_count: 65
+  rule_count: 70
   severity_counts:
     error: 49
     hint: 0
-    info: 2
-    warn: 14
+    info: 3
+    warn: 18
   slug: getmattered-rules
 scopes:
-- name: Getmattered Scopes
+- name: GetMattered Scopes
   scope_count: 4
   slug: getmattered-scopes
   summary_line: 4 scopes
 score:
-  band: strong
-  composite: 59.2
+  band: exemplar
+  composite: 79.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 69.51
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 79.36
   coverage:
-    artifact_dirs: 33
-    catalog_earned: 89.8
+    artifact_dirs: 44
+    catalog_earned: 86.8
     catalog_earned_first_party: 24.0
-    catalog_gap: 25.3
+    catalog_gap: 28.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 3.6
   facets:
-    access_clarity: 61.8
+    access_clarity: 61.7
     contract_governance: 22.0
-    contract_quality: 66.6
-    developer_ergonomics: 44.0
-    discoverability: 88.3
-    operational_transparency: 55.3
+    contract_quality: 77.7
+    developer_ergonomics: 78.6
+    discoverability: 91.7
+    operational_transparency: 78.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 75.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1317,24 +1834,24 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 33.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 37.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 72.2
 security:
 - kind: authentication
-  name: Getmattered Authentication
+  name: GetMattered Authentication
   slug: getmattered-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Getmattered Domain Security
+  name: GetMattered Domain Security
   slug: getmattered-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Getmattered Vulnerability Disclosure
+  name: GetMattered Vulnerability Disclosure
   slug: getmattered-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 5

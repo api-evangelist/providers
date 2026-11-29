@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.0
-  scored_at: '2026-11-06'
+  score: 23.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Dataloop (Dell Data Orchestration Engine) platform REST API. Every part of the platform — projects, datasets, items, annotations, recipes and ontologies, tasks and assignments, packages, services,
@@ -194,6 +198,16 @@ common:
   title: ''
   type: Webhooks
   url: asyncapi/dataloop-platform-events.yml
+- group: other
+  href: https://artifacts.apis.io/dataloop/privacy/dataloop-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/dataloop-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/dataloop/compliance/dataloop-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/dataloop-compliance.yml
 created: '2026-08-04'
 description: 'Dataloop is an enterprise AI data platform for the full unstructured-data lifecycle — ingesting images, video, audio, text and LiDAR from cloud or on-premises storage, labeling and reviewing it through managed annotation tasks and recipes, orchestrating it with pipelines and serverless functions (FaaS), and turning it into governed, model-ready datasets. The platform is programmable end to end: a JWT-authenticated REST API at gate.dataloop.ai/api/v1, a first-party Python SDK and `dlp` CLI (dtlpy), a JavaScript SDK, and a Vue component library for building in-platform applications. Founded in Israel in 2017, Dataloop was acquired by Dell Technologies in December 2025 and the platform is now marketed as the Dell Data Orchestration Engine (DDOE).'
 image: https://dataloop.ai/wp-content/uploads/2024/02/dataloop-logo-main.svg
@@ -212,13 +226,24 @@ overview: 'DataLoop is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The DataLoop catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  DataLoop''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 25 more developer resources.'
-random_paper: 12
+  DataLoop''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, changelog, and 27 more developer resources.'
+random_paper: 20
 score:
   band: developing
-  composite: 50.8
+  composite: 50.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.22
+      facet: regulatory
+      mean: 17.9
+      score: 32.7
+      weight: 0.15
+    base: 48.47
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.69
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 24
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -226,13 +251,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 38.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 71.4
     discoverability: 71.7
-    operational_transparency: 60.5
-  previous_composite: 50.8
+    operational_transparency: 57.1
+  previous_composite: 50.7
   provenance:
     conformance: first-party
     mcp: first-party
@@ -246,8 +271,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 32.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -256,19 +281,19 @@ score:
 screenshot: https://apis.io/screenshots/dataloop/dataloop-2026-08-07T164125.png
 security:
 - kind: authentication
-  name: Dataloop Authentication
+  name: DataLoop Authentication
   slug: dataloop-authentication
   summary_line: http/oauth2/apiKey · 5 schemes
 - kind: domain-security
-  name: Dataloop Domain Security
+  name: DataLoop Domain Security
   slug: dataloop-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Dataloop Vulnerability Disclosure
+  name: DataLoop Vulnerability Disclosure
   slug: dataloop-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Dataloop Trust Center
+  name: DataLoop Trust Center
   slug: dataloop-trust-center
   summary_line: SOC 2 Type 2, ISO/IEC 27001:2022, ISO/IEC 27701, ISO/IEC 27017:2015, ISO/IEC 27018:2019, GDPR, AWS Qualified Software
 slug: dataloop

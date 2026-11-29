@@ -23,27 +23,31 @@ agent_readiness:
     agent_skills: true
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: true
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: na
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: na
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 45.7
-  scored_at: '2026-11-06'
+  score: 61.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Navattic's hosted, remote Model Context Protocol server — the company's primary machine-readable product surface. Agents authenticate with an OAuth 2.1 authorization-code flow (PKCE, dynamic client re
@@ -51,6 +55,7 @@ apis:
   slug: navattic-mcp-server
 - baseURL: https://api.navattic.com
   baseurl_source: declared
+  conformant_ops: 1
   description: The Health API from Navattic — 1 operation(s) for health.
   name: Navattic Health API
   slug: navattic-health-api
@@ -258,6 +263,31 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/Navattic
+- group: commercial
+  href: https://artifacts.apis.io/navattic/terms/navattic-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/navattic-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/navattic/privacy/navattic-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/navattic-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/navattic/compliance/navattic-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/navattic-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/navattic/eligibility/navattic-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/navattic-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/navattic/ai-preferences/navattic-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/navattic-ai-preferences.yml
 created: 2026-06-13
 description: Navattic is an interactive product demo platform that enables marketing and sales teams to create, manage, and embed no-code product demos without engineering involvement. The platform provides a REST API and webhook integration for automating demo workflows and syncing engagement data with CRM, marketing automation, and analytics tools. Navattic supports integrations with HubSpot, Salesforce, Marketo, Segment, Gong, and dozens of other go-to-market platforms. Teams use Navattic to accelerate sales cycles, improve lead qualification, and deliver personalized demo experiences across their entire funnel.
 finops:
@@ -279,22 +309,22 @@ mcp_servers:
 - description: Navattic ships a first-party, hosted remote MCP server. It is the company's primary machine-readable product surface — there is no public REST API reference — and it is reachable by any MCP client tha
   name: Navattic MCP Server
   slug: navattic
-modified: 2026-08-13
+modified: '2026-08-13'
 name: Navattic
 nav: Providers
 network: true
-overview: 'Navattic publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Health API, and 1 more. Tagged areas include Interactive Demos, Product Demo, Sales Enablement, Marketing, and No-Code.
+overview: 'Navattic publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Health API, and 1 more. Tagged areas include Interactive Demos, Product Demo, Sales Enablement, Marketing, and No-Code.
 
 
   The Navattic catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Navattic''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, getting-started guide, support, and 36 more developer resources.'
+  Navattic''s developer surface includes documentation, engineering blog, pricing, authentication, changelog, getting-started guide, support, and 41 more developer resources.'
 plans:
 - name: Navattic Plans Pricing
   plan_count: 5
   slug: navattic-plans-pricing
-random_paper: 18
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Navattic Rate Limits
@@ -319,23 +349,34 @@ scopes:
   summary_line: 11 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.5
+  composite: 62.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 58.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.89
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 41
     catalog_earned: 61.5
     catalog_earned_first_party: 12.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.1
+  delta: 0.0
   facets:
-    access_clarity: 85.5
+    access_clarity: 80.9
     contract_governance: 31.8
     contract_quality: 57.0
     developer_ergonomics: 47.6
     discoverability: 75.0
-    operational_transparency: 52.6
-  previous_composite: 62.4
+    operational_transparency: 54.8
+  previous_composite: 62.9
   provenance:
     conformance: first-party
     contracts:
@@ -351,8 +392,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.7
-  scored_at: '2026-11-06'
+  score: 30.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 8
   human_in_the_loop: 0
@@ -255,6 +259,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.coviu.com/en-au/privacy-policy
+- group: other
+  href: https://artifacts.apis.io/coviu/compliance/coviu-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/coviu-compliance.yml
+- group: commercial
+  href: https://artifacts.apis.io/coviu/terms/coviu-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/coviu-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/coviu/privacy/coviu-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/coviu-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/coviu/eligibility/coviu-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/coviu-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/coviu/data-license/coviu-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/coviu-data-license.yml
 created: '2026-07-24'
 description: Coviu is an Australian telehealth company, headquartered in Sydney and spun out of CSIRO's Data61, that provides a purpose-built video consultation platform for healthcare providers, allied health, and enterprise clinical networks. Its browser-based, WebRTC video calling supports virtual care workflows including waiting rooms, in-call clinical tools, screen and file sharing, medical device integrations, and payments. For developers, Coviu ships a secure OAuth2-protected REST API (base https://api.coviu.com) that lets applications create and manage video consultation Sessions and Participants, monitor Waiting Area queues in real time, retrieve Collections (submissions, files, and audio recordings), and receive event Webhooks, plus an in-call Plugin API and embedded iframe mode. Coviu is a telehealth video/interoperability layer rather than an EHR or FHIR data platform, so its documented public surface is REST + webhooks, not HL7 FHIR.
 finops:
@@ -271,13 +300,13 @@ modified: '2026-07-24'
 name: Coviu
 nav: Providers
 network: true
-overview: 'Coviu publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including Auth API, Collections API, Participants API, and 4 more. Tagged areas include Healthcare, Telehealth, Australia, Virtual Care, and Video.
+overview: 'Coviu publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including Auth API, Collections API, Participants API, and 4 more. Tagged areas include Healthcare, Telehealth, Australia, Virtual Care, and Video.
 
 
   The Coviu catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Coviu''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 29 more developer resources.'
+  Coviu''s developer surface includes authentication, documentation, API reference, getting-started guide, pricing, signup flow, engineering blog, and 34 more developer resources.'
 plans:
 - name: Coviu Plans Pricing
   plan_count: 9
@@ -285,7 +314,7 @@ plans:
 - name: Coviu Price Estimates
   plan_count: 0
   slug: coviu-price-estimates
-random_paper: 22
+random_paper: 4
 rules:
 - authorship: generated
   effective_rule_count: 81
@@ -306,22 +335,39 @@ scopes:
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: strong
-  composite: 61.9
+  composite: 62.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.99
+      facet: regulatory
+      mean: 12.1
+      score: 32.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 59.8
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 62.08
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 51.5
     catalog_earned_first_party: 12.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 4.4
+  delta: 0.0
   facets:
-    access_clarity: 100.0
+    access_clarity: 97.9
     contract_governance: 31.8
     contract_quality: 51.2
-    developer_ergonomics: 67.3
+    developer_ergonomics: 70.4
     discoverability: 64.3
-    operational_transparency: 18.4
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -329,7 +375,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - anz
-  previous_composite: 57.5
+  previous_composite: 62.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,9 +397,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 36.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

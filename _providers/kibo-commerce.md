@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +41,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 53.4
-  scored_at: '2026-11-06'
+  score: 52.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1098
-  human_in_the_loop: 15
+- acting_count: 989
+  human_in_the_loop: 12
   name: Kibo Commerce Agentic Access
-  operation_count: 1887
+  operation_count: 1704
   slug: kibo-commerce-agentic-access
-  summary_line: 1887 operations · 1098 acting · 15 human-in-the-loop
+  summary_line: 1704 operations · 989 acting · 12 human-in-the-loop
 api_count: 29
 apis:
 - baseURL: https://t1000000.sb.usc1.gcp.kibocommerce.com/api
@@ -1156,7 +1160,7 @@ apis:
   description: The Product Search API from Kibo Commerce — 8 operation(s) for product search.
   name: Kibo Commerce Product Search API
   slug: kibo-commerce-product-search-api
-artifact_total: 348
+artifact_total: 349
 common:
 - group: build
   href: https://artifacts.apis.io/kibo-commerce/integrations/kibo-commerce-integration-edges.yml
@@ -1389,8 +1393,41 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/c/kibocommerce
+- group: commercial
+  href: https://artifacts.apis.io/kibo-commerce/terms/kibo-commerce-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kibo-commerce-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kibo-commerce/privacy/kibo-commerce-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kibo-commerce-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kibo-commerce/compliance/kibo-commerce-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kibo-commerce-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kibo-commerce/eligibility/kibo-commerce-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kibo-commerce-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/kibo-commerce/data-license/kibo-commerce-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kibo-commerce-data-license.yml
 created: '2026-10-18'
 description: Kibo Commerce (KIBO) offers a unified, headless commerce and order management (OMS) platform for B2B and B2C ecommerce, with modular capabilities including AI-driven search, real-time inventory, order routing and fulfillment, subscriptions, pricing and promotions. Its Kibo Composable Commerce Platform is exposed through REST APIs (catalog, commerce, customer, fulfillment, inventory, location and more), API Extensions, SDKs and headless storefront starters documented at docs.kibocommerce.com.
+finops:
+- has_sources: true
+  method: derived
+  name: Kibo Commerce Finops
+  primary_unit: ''
+  service_category: ''
+  slug: kibo-commerce-finops
+  template: true
 image: https://kibocommerce.com/wp-content/uploads/2023/01/63d020a481e1f-e1679686366467.png
 json_schemas:
 - name: AbstractFilter
@@ -1764,18 +1801,18 @@ modified: '2026-10-18'
 name: Kibo Commerce
 nav: Providers
 network: true
-overview: 'Kibo Commerce publishes 221 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account Ranking Rule API, Address Validation API, Admin Auth Ticket API, and 218 more. Tagged areas include Company, Commerce, E-Commerce, Headless Commerce, and Order Management.
+overview: 'Kibo Commerce publishes 29 API contracts, indexed on the [APIs.io](https://apis.io/) network as 221 APIs, including Account Ranking Rule API, Address Validation API, Admin Auth Ticket API, and 218 more. Tagged areas include Company, Commerce, E-Commerce, Headless Commerce, and Order Management.
 
 
   The Kibo Commerce catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Kibo Commerce''s developer surface includes CLI, changelog, pricing, authentication, documentation, getting-started guide, engineering blog, and 44 more developer resources.'
+  Kibo Commerce''s developer surface includes CLI, changelog, pricing, authentication, documentation, getting-started guide, engineering blog, and 49 more developer resources.'
 plans:
 - name: Kibo Commerce Plans Pricing
   plan_count: 6
   slug: kibo-commerce-plans-pricing
-random_paper: 13
+random_paper: 9
 rate_limits:
 - limit_count: 9
   name: Kibo Commerce Rate Limits
@@ -1794,30 +1831,47 @@ rules:
     warn: 14
   slug: kibo-commerce-rules
 score:
-  band: strong
-  composite: 60.7
+  band: exemplar
+  composite: 69.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.26
+      facet: regulatory
+      mean: 15.1
+      score: 23.5
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 62.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 69.3
   coverage:
-    artifact_dirs: 35
+    artifact_dirs: 45
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 63.4
-    developer_ergonomics: 45.2
-    discoverability: 81.7
-    operational_transparency: 42.1
+    contract_quality: 69.2
+    developer_ergonomics: 64.3
+    discoverability: 83.3
+    operational_transparency: 47.6
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 67.3
+  previous_composite: 69.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -1832,10 +1886,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 25.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 23.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 61.1

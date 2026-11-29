@@ -23,48 +23,37 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: documented
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: false
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 25.9
-  scored_at: '2026-11-06'
+  score: 28.3
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 10
+- acting_count: 68
   human_in_the_loop: 0
   name: Microsoft To Do Agentic Access
-  operation_count: 18
+  operation_count: 134
   slug: microsoft-to-do-agentic-access
-  summary_line: 18 operations · 10 acting
-api_count: 1
+  summary_line: 134 operations · 68 acting
+api_count: 2
 apis:
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The LinkedResources API from Microsoft to Do — 1 operation(s) for linkedresources.
-  name: Microsoft to Do LinkedResources API
-  slug: microsoft-to-do-linkedresources-api
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The TaskLists API from Microsoft to Do — 2 operation(s) for tasklists.
-  name: Microsoft to Do TaskLists API
-  slug: microsoft-to-do-tasklists-api
-- baseURL: https://graph.microsoft.com/v1.0/
-  baseurl_source: declared
-  description: The Tasks API from Microsoft to Do — 3 operation(s) for tasks.
-  name: Microsoft to Do Tasks API
-  slug: microsoft-to-do-tasks-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: The me.todo API from Microsoft To Do — 30 operation(s) for me.todo.
@@ -75,12 +64,7 @@ apis:
   description: The users.todo API from Microsoft To Do — 30 operation(s) for users.todo.
   name: Microsoft To Do Users.todo API
   slug: microsoft-to-do-users-todo-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: The Checklist Items API from Microsoft To Do — 2 operation(s) for checklist items.
-  name: Microsoft To Do Checklist Items API
-  slug: microsoft-to-do-checklist-items-api
-artifact_total: 31
+artifact_total: 27
 collections:
 - collection_type: open
   name: Microsoft To Do API (Microsoft Graph) ChecklistItems API
@@ -98,14 +82,19 @@ collections:
   name: Microsoft To Do API (Microsoft Graph)
   slug: open-microsoft-to-do
 common:
+- group: other
+  href: https://artifacts.apis.io/microsoft-to-do/overlays/microsoft-to-do-me-todo-api-certification-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/microsoft-to-do-me-todo-api-certification-overlay.yaml
 - group: company
   title: ''
   type: Blog
-  url: https://techcommunity.microsoft.com/category/azure/blog/analyticsonazure
+  url: https://devblogs.microsoft.com/microsoft365dev/
 - group: start
   title: ''
   type: GettingStarted
-  url: https://learn.microsoft.com/en-us/adaptive-cards/sdk/rendering-cards/android/getting-started
+  url: https://learn.microsoft.com/en-us/graph/use-the-api
 - group: design
   href: https://artifacts.apis.io/microsoft-to-do/rules/microsoft-to-do-rules.yml
   title: ''
@@ -277,6 +266,31 @@ common:
   title: ''
   type: DeveloperPortal
   url: https://developer.microsoft.com/en-us/graph
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-to-do/terms/microsoft-to-do-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-to-do-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/microsoft-to-do/deprecation/microsoft-to-do-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/microsoft-to-do-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-to-do/eligibility/microsoft-to-do-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-to-do-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-to-do/ai-preferences/microsoft-to-do-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-to-do-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-to-do/data-license/microsoft-to-do-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-to-do-data-license.yml
 created: '2024-01-01'
 description: Microsoft To Do is Microsoft's task management application that helps users organize and manage their day across Windows, mobile and the web. Its data is exposed to developers through Microsoft Graph v1.0 (graph.microsoft.com), covering task lists, tasks, checklist items, linked resources, attachments and delta sync, secured with Microsoft identity platform OAuth and the Tasks.* permissions.
 finops:
@@ -323,33 +337,33 @@ modified: '2026-11-04'
 name: Microsoft To Do
 nav: Providers
 network: true
-overview: 'Microsoft To Do publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including LinkedResources API, TaskLists API, Tasks API, and 3 more. Tagged areas include Microsoft, Microsoft 365, Productivity, Task, and Task Management.
+overview: 'Microsoft To Do publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Me.todo API and Users.todo API. Tagged areas include Microsoft, Microsoft 365, Productivity, Task, and Task Management.
 
 
   The Microsoft To Do catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft To Do''s developer surface includes engineering blog, getting-started guide, authentication, developer portal, documentation, support, changelog, and 32 more developer resources.'
+  Microsoft To Do''s developer surface includes engineering blog, getting-started guide, authentication, developer portal, documentation, support, changelog, and 38 more developer resources.'
 plans:
 - name: Microsoft To Do Plans Pricing
   plan_count: 0
   slug: microsoft-to-do-plans-pricing
-random_paper: 22
+random_paper: 2
 rate_limits:
 - limit_count: 1
   name: Microsoft To Do Rate Limits
   slug: microsoft-to-do-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 94
+  effective_rule_count: 82
   extends:
   - spectral:oas
   name: Microsoft To Do API Rules
-  rule_count: 53
+  rule_count: 41
   severity_counts:
-    error: 41
+    error: 34
     hint: 0
-    info: 7
+    info: 2
     warn: 5
   slug: microsoft-to-do-rules
 scopes:
@@ -358,24 +372,41 @@ scopes:
   slug: microsoft-to-do-scopes
   summary_line: 6 scopes
 score:
-  band: developing
-  composite: 52.8
+  band: strong
+  composite: 59.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 53.78
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 59.62
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 39
     catalog_earned: 70.8
     catalog_earned_first_party: 8.0
     catalog_gap: 44.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 14.1
+  delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 27.7
     contract_governance: 22.0
-    contract_quality: 58.6
+    contract_quality: 64.3
     developer_ergonomics: 66.1
-    discoverability: 75.0
-    operational_transparency: 57.9
-  previous_composite: 38.7
+    discoverability: 85.7
+    operational_transparency: 59.5
+  previous_composite: 59.6
   provenance:
     agentic_access: derived
     conformance: derived
@@ -383,7 +414,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 7
+      total: 14
     mcp: derived
     skills: derived
   regulatory:
@@ -392,12 +423,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 0.0
+    score: 27.8
 screenshot: https://apis.io/screenshots/microsoft-to-do/microsoft-to-do-2026-06-20T185539.png
 security:
 - kind: authentication
@@ -407,7 +438,7 @@ security:
 - kind: domain-security
   name: Microsoft To Do Domain Security
   slug: microsoft-to-do-domain-security
-  summary_line: TLSv1.3 · HSTS · DMARC
+  summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
   name: Microsoft To Do Vulnerability Disclosure
   slug: microsoft-to-do-vulnerability-disclosure

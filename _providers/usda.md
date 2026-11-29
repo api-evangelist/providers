@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 22.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Usda Agentic Access
+  name: USDA Agentic Access
   operation_count: 9
   slug: usda-agentic-access
   summary_line: 9 operations · 3 acting
@@ -73,6 +77,32 @@ apis:
   baseurl_source: declared
   description: endpoints to retrieve nutrient data
   name: USDA FDC API
+  phrasing_intents:
+  - id: getFood
+    intent: Get one food item by FDC ID
+    question: How do I look up a single food item's details from its FDC ID?
+  - id: getFoods
+    intent: Get several foods by FDC IDs in a query
+    question: Can I fetch multiple food items by FDC ID in one GET request?
+  - id: postFoods
+    intent: Get several foods by FDC IDs in a POST body
+    question: Is there a POST endpoint that takes a list of FDC IDs in the request body?
+  - id: getFoodsList
+    intent: List foods page by page
+    question: How do I page through all the foods in FoodData Central?
+  - id: postFoodsList
+    intent: List foods with a POST body
+    question: Can I send the page size and sort order in a POST body to list foods?
+  - id: getFoodsSearch
+    intent: Search foods by keyword
+    question: How do I search for foods by name or brand?
+  - id: postFoodsSearch
+    intent: Search foods with a POST body
+    question: Is there a POST endpoint that takes a search query in the body?
+  - id: getJsonSpec
+    intent: Get the API spec as JSON
+    question: Where can I download the FoodData Central API specification as JSON?
+  phrasing_ops: 9
   slug: usda-fdc-api
 artifact_total: 19
 collections:
@@ -80,6 +110,11 @@ collections:
   name: Food Data Central FDC API
   slug: open-usda-fdc-api
 common:
+- group: other
+  href: https://artifacts.apis.io/usda/capabilities/usda-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/usda-capability-edges.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -154,15 +189,15 @@ created: '2026-06-13'
 description: The US Department of Agriculture provides a suite of free public REST APIs covering agricultural statistics, food and nutrition data, market news, food safety inspection records, crop and vegetation monitoring, and geospatial services. APIs are accessed through api.data.gov and agency-specific portals, all requiring a free API key.
 examples:
 - key_count: 3
-  name: Usda Fooddata Central Food Item Example
+  name: USDA Fooddata Central Food Item Example
   slug: usda-fooddata-central-food-item-example
 - key_count: 3
-  name: Usda Fooddata Central Food Search Example
+  name: USDA Fooddata Central Food Search Example
   slug: usda-fooddata-central-food-search-example
 finops:
 - has_sources: false
   method: generated
-  name: Usda Finops
+  name: USDA Finops
   primary_unit: ''
   service_category: ''
   slug: usda-finops
@@ -182,21 +217,21 @@ modified: '2026-06-13'
 name: USDA
 nav: Providers
 network: true
-overview: 'USDA publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including FDC API, and 6 more. Tagged areas include Agriculture, Food Safety, Nutrition, Statistics, and Geospatial.
+overview: 'USDA publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including FDC API, and 6 more. Tagged areas include Agriculture, Food Safety, Nutrition, Statistics, and Geospatial.
 
 
   The USDA catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  USDA''s developer surface includes authentication, documentation, engineering blog, pricing, and 12 more developer resources.'
+  USDA''s developer surface includes authentication, documentation, engineering blog, pricing, and 13 more developer resources.'
 plans:
-- name: Usda Plans Pricing
+- name: USDA Plans Pricing
   plan_count: 3
   slug: usda-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 0
-  name: Usda Rate Limits
+  name: USDA Rate Limits
   slug: usda-rate-limits
 rules:
 - authorship: generated
@@ -213,8 +248,25 @@ rules:
 score:
   band: thin
   composite: 32.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.38
+      facet: regulatory
+      mean: 13.3
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 33.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.37
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 21
     catalog_earned: 54.3
     catalog_earned_first_party: 0.0
     catalog_gap: 60.8
@@ -222,12 +274,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 14.9
     contract_governance: 9.8
-    contract_quality: 55.2
+    contract_quality: 61.6
     developer_ergonomics: 33.3
     discoverability: 66.1
-    operational_transparency: 5.3
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
@@ -246,9 +298,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -256,11 +308,11 @@ score:
 screenshot: https://apis.io/screenshots/usda/usda-2026-06-20T200646.png
 security:
 - kind: authentication
-  name: Usda Authentication
+  name: USDA Authentication
   slug: usda-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Usda Domain Security
+  name: USDA Domain Security
   slug: usda-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: usda

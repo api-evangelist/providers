@@ -16,6 +16,7 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,17 +42,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 32.9
-  scored_at: '2026-11-06'
+  score: 38.7
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 32
+- acting_count: 35
   human_in_the_loop: 0
   name: Mem0 Agentic Access
-  operation_count: 52
+  operation_count: 65
   slug: mem0-agentic-access
-  summary_line: 52 operations · 32 acting
+  summary_line: 65 operations · 35 acting
 api_count: 1
 apis:
 - description: The Mem0 Platform API provides hosted memory services for AI agents, exposing endpoints for adding, searching, retrieving, updating, and deleting memories, plus entities, events, organizations, projec
@@ -124,7 +129,17 @@ apis:
   description: The webhooks API from Mem0 — 2 operation(s) for webhooks.
   name: Mem0 Webhooks API
   slug: mem0-webhooks-api
-artifact_total: 38
+- baseURL: https://api.mem0.ai/
+  baseurl_source: declared
+  description: The dream API from Mem0 — 7 operation(s) for dream.
+  name: Mem0 Dream API
+  slug: mem0-dream-api
+- baseURL: https://api.mem0.ai/
+  baseurl_source: declared
+  description: The Profiles API from Mem0 — 4 operation(s) for profiles.
+  name: Mem0 Profiles API
+  slug: mem0-profiles-api
+artifact_total: 40
 collections:
 - collection_type: open
   name: Mem0 API Docs agents API
@@ -271,6 +286,31 @@ common:
   title: ''
   type: LlmsText
   url: https://docs.mem0.ai/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/mem0/terms/mem0-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/mem0-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/mem0/privacy/mem0-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/mem0-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/mem0/eligibility/mem0-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/mem0-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/mem0/ai-preferences/mem0-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/mem0-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/mem0/data-license/mem0-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/mem0-data-license.yml
 created: '2026-05-23'
 description: Mem0 is a memory infrastructure layer that gives AI agents and applications persistent context across sessions. The platform automatically condenses chat history into compact memories that reduce tokens and latency while preserving the right context for retrieval. Mem0 offers both a managed cloud platform and a permissively licensed open source project, with multi-tenant organizations, projects, users, and webhooks. It integrates with most popular agent frameworks including LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex, the OpenAI Agents SDK, and the Vercel AI SDK. Enterprise features cover SOC 2, HIPAA, BYOK, auditable logging, and observability for production agent deployments.
 finops:
@@ -291,18 +331,18 @@ modified: '2026-05-23'
 name: Mem0
 nav: Providers
 network: true
-overview: 'Mem0 publishes 15 API contracts indexed on the [APIs.io](https://apis.io/) network, including Agents API, Apps API, Entities API, and 12 more. Tagged areas include Memory, AI Agents, Agent Memory, Context, and LLM.
+overview: 'Mem0 publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 17 APIs, including Agents API, Apps API, Entities API, and 14 more. Tagged areas include Memory, AI Agents, Agent Memory, Context, and LLM.
 
 
   The Mem0 catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Mem0''s developer surface includes authentication, documentation, engineering blog, pricing, and 19 more developer resources.'
+  Mem0''s developer surface includes authentication, documentation, engineering blog, pricing, and 24 more developer resources.'
 plans:
 - name: Mem0 Plans Pricing
   plan_count: 2
   slug: mem0-plans-pricing
-random_paper: 7
+random_paper: 3
 rate_limits:
 - limit_count: 2
   name: Mem0 Rate Limits
@@ -322,32 +362,60 @@ rules:
   slug: mem0-rules
 score:
   band: strong
-  composite: 54.8
+  composite: 55.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    - against: base
+      contribution: 4.91
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 50.94
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 55.61
   coverage:
-    artifact_dirs: 19
+    artifact_dirs: 28
     catalog_earned: 51.5
     catalog_earned_first_party: 8.0
     catalog_gap: 63.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 13.6
-    contract_quality: 49.6
+    contract_quality: 51.6
     developer_ergonomics: 54.8
     discoverability: 75.0
-    operational_transparency: 34.2
+    operational_transparency: 33.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 54.3
+  previous_composite: 55.6
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 45.2
+      marker_coverage: 0.0
       total: 31
     mcp: first-party
   regulatory:
@@ -356,8 +424,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

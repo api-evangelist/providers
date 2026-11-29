@@ -22,15 +22,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.6
-  scored_at: '2026-11-06'
+  score: 25.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 10
   human_in_the_loop: 0
-  name: Warpstream Agentic Access
+  name: WarpStream Agentic Access
   operation_count: 15
   slug: warpstream-agentic-access
   summary_line: 15 operations · 10 acting
@@ -199,6 +203,11 @@ common:
   title: ''
   type: BlogRSS
   url: https://www.warpstream.com/blog/rss.xml
+- group: other
+  href: https://artifacts.apis.io/warpstream/compliance/warpstream-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/warpstream-compliance.yml
 created: 2026-06-13
 description: WarpStream is a diskless, Apache Kafka-compatible data streaming platform built directly on top of cloud object storage such as S3, GCP, and Azure. It eliminates the need for local disks, brokers to rebalance, and ZooKeeper, delivering Kafka compatibility through a single, stateless Go binary deployed as auto-scaling agents in customer VPCs. WarpStream offers a REST management API for programmatically controlling workspaces, virtual clusters, topics, ACLs, pipelines, agent pools, and BYOC deployments. The platform supports Exactly Once Semantics, transactions, a built-in Schema Registry, and Tableflow for streaming data into Iceberg tables, with pricing based purely on compute minutes and uncompressed data written and stored.
 examples:
@@ -211,7 +220,7 @@ examples:
 finops:
 - has_sources: false
   method: generated
-  name: Warpstream Finops
+  name: WarpStream Finops
   primary_unit: ''
   service_category: ''
   slug: warpstream-finops
@@ -233,25 +242,25 @@ jsonld:
   property_count: 51
   slug: warpstream-context
 layout: provider
-modified: 2026-06-13
+modified: '2026-06-13'
 name: WarpStream
 nav: Providers
 network: true
-overview: 'WarpStream publishes 8 API contracts indexed on the [APIs.io](https://apis.io/) network, including API Keys API, Monitoring API, Pipelines API, and 5 more. Tagged areas include Kafka, Streaming, Serverless, Object Storage, and BYOC.
+overview: 'WarpStream publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 8 APIs, including API Keys API, Monitoring API, Pipelines API, and 5 more. Tagged areas include Kafka, Streaming, Serverless, Object Storage, and BYOC.
 
 
   The WarpStream catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  WarpStream''s developer surface includes authentication, documentation, engineering blog, pricing, and 14 more developer resources.'
+  WarpStream''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
 plans:
-- name: Warpstream Plans Pricing
+- name: WarpStream Plans Pricing
   plan_count: 6
   slug: warpstream-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 5
-  name: Warpstream Rate Limits
+  name: WarpStream Rate Limits
   slug: warpstream-rate-limits
 rules:
 - authorship: generated
@@ -267,9 +276,26 @@ rules:
   slug: warpstream-jsonschema-spectral-rules
 score:
   band: thin
-  composite: 37.8
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.09
+      facet: regulatory
+      mean: 15.1
+      score: 15.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.39
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 21
     catalog_earned: 61.8
     catalog_earned_first_party: 0.0
     catalog_gap: 53.3
@@ -277,13 +303,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 25.5
     contract_governance: 23.5
-    contract_quality: 57.3
+    contract_quality: 62.4
     developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 28.9
-  previous_composite: 37.8
+    discoverability: 73.2
+    operational_transparency: 26.2
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -296,9 +322,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 15.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -306,15 +332,15 @@ score:
 screenshot: https://apis.io/screenshots/warpstream/warpstream-2026-06-20T201333.png
 security:
 - kind: authentication
-  name: Warpstream Authentication
+  name: WarpStream Authentication
   slug: warpstream-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Warpstream Domain Security
+  name: WarpStream Domain Security
   slug: warpstream-domain-security
   summary_line: TLSv1.3 · HSTS
 - kind: trust-center
-  name: Warpstream Trust Center
+  name: WarpStream Trust Center
   slug: warpstream-trust-center
   summary_line: SOC 2, ISO 27001, ISO 27017
 slug: warpstream

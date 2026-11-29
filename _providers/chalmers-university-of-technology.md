@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.9
-  scored_at: '2026-11-06'
+  score: 16.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 31
   human_in_the_loop: 0
-  name: Chalmers University Of Technology Agentic Access
+  name: Chalmers University of Technology Agentic Access
   operation_count: 48
   slug: chalmers-university-of-technology-agentic-access
   summary_line: 48 operations · 31 acting
@@ -154,6 +158,7 @@ apis:
   slug: chalmers-university-of-technology-projectsconnectedtoperson-api
 - baseURL: https://api.research.chalmers.se/
   baseurl_source: declared
+  conformant_ops: 0
   description: The ProjectSearch API from Chalmers University of Technology — 1 operation(s) for projectsearch.
   name: Chalmers University of Technology ProjectSearch API
   slug: chalmers-university-of-technology-projectsearch-api
@@ -191,7 +196,7 @@ apis:
 - description: Chalmers' timetable and room-booking layer is a TimeEdit tenancy, public at cloud.timeedit.net/chalmers/web/public/ and federated through SWAMID as service provider https://se.timeedit.net/chalmers-sp
   name: TimeEdit Scheduling Tenant
   slug: timeedit-scheduling-tenant
-artifact_total: 70
+artifact_total: 79
 collections:
 - collection_type: open
   name: ChalmersResearch ContractImport API
@@ -357,40 +362,72 @@ common:
   title: ''
   type: x-conformance
   url: conformance/chalmers-university-of-technology-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/chalmers-university-of-technology/privacy/chalmers-university-of-technology-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/chalmers-university-of-technology-privacy-policy.yml
 created: '2026-06-03'
 description: 'Chalmers University of Technology (Chalmers tekniska hogskola) is a private technical university in Gothenburg, Sweden, run by the Chalmers Foundation and ranked in the QS World University Rankings. Unlike most of the university cohort, Chalmers operates a genuinely institution-owned API: the Chalmers Research API at api.research.chalmers.se, a first-party CRIS interface over research projects, organizations and publications, described by a live Swagger 2.0 document and protected by HTTP Basic authentication (public reads return 401). Around it sit two institution-hosted OAI-PMH endpoints — Chalmers Research (records back to 1942) and the Chalmers Open Digital Repository, a self-hosted DSpace 8.3 whose REST API answers on odr.chalmers.se — plus a SAML 2.0 identity provider registered in SWAMID, the Swedish national federation. Chalmers is a DataCite consortium member with its own repository account, and its CRIS carries ORCID iDs. There is no consolidated, self-service developer
   portal, no public open-data portal and no public course-catalog API; the teaching, timetable and data-deposit layers run on vendor tenancies (Canvas, TimeEdit, SND) whose contracts belong to those vendors, not to Chalmers.'
 examples:
 - key_count: 13
-  name: Chalmers University Of Technology Get Organization Example
+  name: Chalmers University of Technology Get Organization Example
   slug: chalmers-university-of-technology-get-organization-example
 - key_count: 17
-  name: Chalmers University Of Technology Get Project Example
+  name: Chalmers University of Technology Get Project Example
   slug: chalmers-university-of-technology-get-project-example
 - key_count: 2
-  name: Chalmers University Of Technology Projectsearch Example
+  name: Chalmers University of Technology Projectsearch Example
   slug: chalmers-university-of-technology-projectsearch-example
 finops:
 - has_sources: true
   method: generated
-  name: Chalmers University Of Technology Finops
+  name: Chalmers University of Technology Finops
   primary_unit: ''
   service_category: Education
   slug: chalmers-university-of-technology-finops
   template: false
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/chalmers-university-of-technology.png
 json_schemas:
+- name: ContractImport
+  property_count: 25
+  slug: chalmers-university-of-technology-contract-import
+- name: ElectronicPublicationAgreementSignature
+  property_count: 15
+  slug: chalmers-university-of-technology-electronic-publication-agreement-signature
+- name: Object
+  property_count: 0
+  slug: chalmers-university-of-technology-object
+- name: OrganizationOrganization
+  property_count: 37
+  slug: chalmers-university-of-technology-organization-organization
 - name: Organization
   property_count: 16
   slug: chalmers-university-of-technology-organization
+- name: PersonPerson
+  property_count: 32
+  slug: chalmers-university-of-technology-person-person
+- name: ProjectOrganizationPerson
+  property_count: 11
+  slug: chalmers-university-of-technology-project-organization-person
 - name: Project
   property_count: 21
   slug: chalmers-university-of-technology-project
+- name: RecipientsOfVerificationMail
+  property_count: 3
+  slug: chalmers-university-of-technology-recipients-of-verification-mail
+- name: SimpleProjectMetadata
+  property_count: 10
+  slug: chalmers-university-of-technology-simple-project-metadata
+- name: SolrImportRequestModel
+  property_count: 4
+  slug: chalmers-university-of-technology-solr-import-request-model
 json_structures:
-- name: Chalmers University Of Technology Organization Structure
+- name: Chalmers University of Technology Organization Structure
   property_count: 16
   slug: chalmers-university-of-technology-organization-structure
-- name: Chalmers University Of Technology Project Structure
+- name: Chalmers University of Technology Project Structure
   property_count: 21
   slug: chalmers-university-of-technology-project-structure
 jsonld:
@@ -403,21 +440,21 @@ modified: '2026-09-01'
 name: Chalmers University of Technology
 nav: Providers
 network: true
-overview: 'Chalmers University of Technology publishes 32 API contracts indexed on the [APIs.io](https://apis.io/) network, including ContractImport API, DeltaImportCplPublication API, DeltaImportProjectOrganization API, and 29 more. Tagged areas include Education, Higher Education, University, Technical University, and Research.
+overview: 'Chalmers University of Technology publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 32 APIs, including ContractImport API, DeltaImportCplPublication API, DeltaImportProjectOrganization API, and 29 more. Tagged areas include Education, Higher Education, University, Technical University, and Research.
 
 
   The Chalmers University of Technology catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Chalmers University of Technology''s developer surface includes authentication, GitHub presence, API reference, and 19 more developer resources.'
+  Chalmers University of Technology''s developer surface includes authentication, GitHub presence, API reference, and 20 more developer resources.'
 plans:
-- name: Chalmers University Of Technology Plans Pricing
+- name: Chalmers University of Technology Plans Pricing
   plan_count: 2
   slug: chalmers-university-of-technology-plans-pricing
-random_paper: 17
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Chalmers University Of Technology Rate Limits
+  name: Chalmers University of Technology Rate Limits
   slug: chalmers-university-of-technology-rate-limits
 rules:
 - authorship: generated
@@ -445,9 +482,26 @@ rules:
   slug: chalmers-university-of-technology-rules
 score:
   band: thin
-  composite: 32.6
+  composite: 33.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.55
+      facet: regulatory
+      mean: 18.4
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 34.3
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.04
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 65.5
     catalog_earned_first_party: 0.0
     catalog_gap: 49.5
@@ -455,12 +509,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 17.0
     contract_governance: 13.6
-    contract_quality: 57.9
+    contract_quality: 62.8
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -469,7 +523,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 32.6
+  previous_composite: 33.0
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -483,9 +537,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -493,11 +547,11 @@ score:
 screenshot: https://apis.io/screenshots/chalmers-university-of-technology/chalmers-university-of-technology-2026-06-20T174208.png
 security:
 - kind: authentication
-  name: Chalmers University Of Technology Authentication
+  name: Chalmers University of Technology Authentication
   slug: chalmers-university-of-technology-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Chalmers University Of Technology Domain Security
+  name: Chalmers University of Technology Domain Security
   slug: chalmers-university-of-technology-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: chalmers-university-of-technology

@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.8
-  scored_at: '2026-11-06'
+  score: 10.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: NoRedInk's OAuth 2.0 authorization server with OpenID Connect on top, used for single sign-on and partner/classroom-rostering integrations. Advertises the authorization-code + refresh-token grants, an
@@ -137,6 +141,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/noredink-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/noredink/terms/noredink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/noredink-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/noredink/privacy/noredink-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/noredink-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/noredink/eligibility/noredink-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/noredink-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/noredink/ai-preferences/noredink-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/noredink-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/noredink/data-license/noredink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/noredink-data-license.yml
 created: '2026-07-17'
 description: NoRedInk is a K-12 English Language Arts platform used by millions of students and teachers to build stronger writers and critical thinkers. It combines adaptive grammar and writing practice, personalized high-interest content, authentic assessments, guided essays with self and peer review, actionable teacher data, and an AI-powered Grading Assistant. NoRedInk's public developer surface is a standards-based OAuth 2.0 / OpenID Connect authorization server (issuer https://www.noredink.com) that powers single sign-on and classroom rostering integrations with Clever, ClassLink, Canvas, and Google Classroom.
 image: https://noredink.com/wp-content/uploads/2025/09/GA-Essays-grayBG.gif
@@ -148,18 +177,29 @@ network: true
 overview: 'NoRedInk is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Education, EdTech, English Language Arts, and Grammar.
 
 
-  NoRedInk''s developer surface includes support, engineering blog, signup flow, authentication, and 16 more developer resources.'
-random_paper: 18
+  NoRedInk''s developer surface includes support, engineering blog, signup flow, authentication, and 21 more developer resources.'
+random_paper: 0
 scopes:
-- name: Noredink Scopes
+- name: NoRedInk Scopes
   scope_count: 1
   slug: noredink-scopes
   summary_line: 1 scope · authorizationCode
 score:
   band: thin
-  composite: 27.0
+  composite: 28.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.01
+      facet: regulatory
+      mean: 18.4
+      score: 45.1
+      weight: 0.15
+    base: 24.27
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 28.27
   coverage:
-    artifact_dirs: 12
+    artifact_dirs: 17
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
@@ -167,13 +207,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 48.9
     contract_governance: 4.5
     contract_quality: 0.0
     developer_ergonomics: 19.0
     discoverability: 64.3
-    operational_transparency: 28.9
-  previous_composite: 27.0
+    operational_transparency: 28.6
+  previous_composite: 28.3
   provenance:
     conformance: derived
   regulatory:
@@ -182,8 +222,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -192,19 +232,19 @@ score:
 screenshot: https://apis.io/screenshots/noredink/noredink-2026-08-07T185517.png
 security:
 - kind: authentication
-  name: Noredink Authentication
+  name: NoRedInk Authentication
   slug: noredink-authentication
   summary_line: oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Noredink Domain Security
+  name: NoRedInk Domain Security
   slug: noredink-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Noredink Vulnerability Disclosure
+  name: NoRedInk Vulnerability Disclosure
   slug: noredink-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Noredink Trust Center
+  name: NoRedInk Trust Center
   slug: noredink-trust-center
   summary_line: trust center published
 slug: noredink

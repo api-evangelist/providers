@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Cresta's production API host. https://api.cresta.com resolves and answers anonymously with a gRPC-JSON transcoding gateway error envelope ({"code":2,"httpStatus":500,"message":"the requested gRPC meth
@@ -232,6 +236,36 @@ common:
   title: ''
   type: Investors
   url: ''
+- group: commercial
+  href: https://artifacts.apis.io/cresta/terms/cresta-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cresta-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cresta/privacy/cresta-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cresta-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/cresta/compliance/cresta-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/cresta-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/cresta/eligibility/cresta-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/cresta-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/cresta/ai-preferences/cresta-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/cresta-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/cresta/data-license/cresta-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cresta-data-license.yml
 created: '2026-05-24'
 description: 'Cresta (legally Cresta Intelligence, Inc.) is a Palo Alto, California enterprise Customer Experience AI company spun out of the Stanford AI Lab and founded in 2017 by Zayd Enam, Tim Shi, and Sebastian Thrun, and led since 2023 by CEO Ping Wu, the former co-founder of Google Contact Center AI. The platform unifies human and AI agents for the enterprise contact center across voice, chat, email, and SMS, combining real-time agent assist, autonomous omnichannel AI agents, conversation intelligence, an AI analyst, a knowledge agent, coaching, a training simulator, and automated quality management, all orchestrated through Cresta Opera, a no-code AI orchestration layer, with Cresta Conductor as the developer facing agentic engine for building and optimizing AI agents. Cresta runs a multi-model architecture composed of 20+ large and small language models, fine-tuned on customer-specific transcripts and synthetic data, with enterprise guardrails, supervisory models, and automated pre-release
   AI agent testing. The AI Agent consumes external tools through API-based function calling and the Model Context Protocol; Cresta itself does not publish an MCP server. Voice integrations span Five9, Genesys (Cloud CX and Engage), NICE CXone, Amazon Connect, Twilio Flex, Talkdesk, 8x8, Vonage, Gladly, TCN, RingCX, Avaya Infinity, Cisco UCCE/PCCE/UCCX, and SIPREC across Oracle, Ribbon, Avaya SBC, and Cisco CUBE via SIP, PSTN transfer, CCaaS native streaming, WebSocket, gRPC, and raw RTP. Cresta is privately held at Series D with $280M+ raised from Greylock, Andreessen Horowitz, Sequoia, Tiger Global, Coatue, Greenoaks, Lightspeed, Porsche Ventures, World Innovation Lab, and the Qatar Investment Authority, plus strategic investors including Genesys, Five9, Accenture, Comcast, Qualcomm, JP Morgan, and Workday Ventures. It is the first Customer Experience AI provider to hold ISO/IEC 42001 certification, alongside SOC 2 Type II, ISO 27001, HIPAA, GDPR, TISAX, CCPA, and PCI DSS posture. A production
@@ -317,7 +351,7 @@ overview: 'Cresta is listed with 1 API on the [APIs.io](https://apis.io/) networ
   The Cresta catalog on APIs.io includes 1 JSON-LD context.
 
 
-  Cresta''s developer surface includes developer portal, documentation, engineering blog, legal docs, support, YouTube channel, and 37 more developer resources.'
+  Cresta''s developer surface includes developer portal, documentation, engineering blog, legal docs, support, YouTube channel, and 43 more developer resources.'
 plans:
 - name: Cresta Plans Pricing
   plan_count: 0
@@ -329,9 +363,20 @@ rate_limits:
   slug: cresta-rate-limits
 score:
   band: thin
-  composite: 31.4
+  composite: 36.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 17.9
+      score: 27.3
+      weight: 0.15
+    base: 34.81
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.22
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 23
     catalog_earned: 45.0
     catalog_earned_first_party: 0.0
     catalog_gap: 70.0
@@ -339,13 +384,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 59.6
     contract_governance: 18.2
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 26.2
-    discoverability: 74.1
-    operational_transparency: 28.9
-  previous_composite: 31.4
+    discoverability: 85.7
+    operational_transparency: 28.6
+  previous_composite: 36.2
   provenance:
     conformance: first-party
     mcp: derived
@@ -355,8 +400,8 @@ score:
     regime: AI & Biometrics
     regime_id: ai_biometrics
     score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

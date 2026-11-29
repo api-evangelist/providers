@@ -16,7 +16,6 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: false
@@ -25,24 +24,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: verified
+    protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 39.9
-  scored_at: '2026-11-06'
+  score: 35.6
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: SOAP/XML web service for ABN Lookup that searches the Australian Business Register by ABN, ACN/ASIC number, name, postcode, charity, ABN status and registration/update events. It is free to registered
@@ -187,6 +190,16 @@ common:
   title: ''
   type: About
   url: https://abr.business.gov.au/Home/About
+- group: commercial
+  href: https://artifacts.apis.io/australian-business-register/terms/australian-business-register-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/australian-business-register-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/australian-business-register/eligibility/australian-business-register-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/australian-business-register-eligibility.yml
 created: '2026-10-22'
 description: 'The Australian Business Register (ABR), administered within the Australian Taxation Office (ATO), holds the publicly available information businesses provide when they register for an Australian Business Number (ABN). It exposes that data through ABN Lookup (abr.business.gov.au), hosted by the Department of Industry, Science and Resources, including free ABN Lookup web services: a SOAP/XML service (ABRXMLSearch, with WSDL) and JSON services for searching by ABN, ACN, name and postcode, available to registered users who accept the Web Services Agreement and obtain a GUID.'
 image: https://abr.business.gov.au/Images/logo-abnl.png
@@ -198,34 +211,45 @@ network: true
 overview: 'Australian Business Register is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Government, Australia, Business Registry, and ABN.
 
 
-  Australian Business Register''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 22 more developer resources.'
+  Australian Business Register''s developer surface includes changelog, authentication, documentation, API reference, getting-started guide, signup flow, support, and 24 more developer resources.'
 plans:
 - name: Australian Business Register Plans Pricing
   plan_count: 1
   slug: australian-business-register-plans-pricing
-random_paper: 7
+random_paper: 25
 rate_limits:
 - limit_count: 0
   name: Australian Business Register Rate Limits
   slug: australian-business-register-rate-limits
 score:
-  band: thin
-  composite: 34.3
+  band: developing
+  composite: 45.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.56
+      facet: regulatory
+      mean: 13.3
+      score: 30.4
+      weight: 0.15
+    base: 42.75
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.32
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 20
     catalog_earned: 48.0
     catalog_earned_first_party: 8.0
     catalog_gap: 67.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 38.2
+    access_clarity: 51.1
     contract_governance: 18.2
-    contract_quality: 24.0
-    developer_ergonomics: 33.3
-    discoverability: 71.4
-    operational_transparency: 21.1
+    contract_quality: 28.6
+    developer_ergonomics: 54.8
+    discoverability: 82.1
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -239,7 +263,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 44.4
+  previous_composite: 45.3
   provenance:
     conformance: first-party
     mcp: derived
@@ -248,10 +272,10 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 30.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'

@@ -27,28 +27,32 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.5
-  scored_at: '2026-11-06'
+  score: 46.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Up Bank Agentic Access
+  name: Up Agentic Access
   operation_count: 39
   slug: up-bank-agentic-access
   summary_line: 39 operations · 6 acting
@@ -58,71 +62,216 @@ apis:
   baseurl_source: declared
   description: 'Accounts represent the underlying store used to track balances and the transactions that have occurred to modify those balances over time. Up currently has three types of account: `SAVER`—used to earn'
   name: Up Accounts API
+  phrasing_intents:
+  - id: getAccounts
+    intent: List my accounts
+    question: Which accounts do I have in Up?
+  - id: getAccountsById
+    intent: Get an account
+    question: How do I look up one account by ID?
+  phrasing_ops: 2
   slug: up-bank-accounts-api
 - baseURL: https://api.up.com.au/api/v1
   baseurl_source: declared
   description: Attachments represent uploaded files that are attached to transactions, these are commonly receipts.
   name: Up Attachments API
+  phrasing_intents:
+  - id: getAttachments
+    intent: List my account attachments
+    question: What documents have I attached to my account?
+  - id: getAttachmentsById
+    intent: Retrieve one attachment
+    question: How do I fetch a single document attachment by its ID?
+  phrasing_ops: 2
   slug: up-bank-attachments-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Account Balance endpoints
   name: Up Banking Account Balances API
+  phrasing_intents:
+  - id: listBankingBalancesBulk
+    intent: Get balances for many accounts
+    question: How do I get the current balances of several accounts at once?
+  - id: listBankingBalancesSpecificAccounts
+    intent: Get balances for a list of accounts
+    question: How do I look up balances for a specific set of accounts?
+  - id: getBankingBalance
+    intent: Get one account's balance
+    question: What is the current balance of a single account?
+  phrasing_ops: 3
   slug: up-bank-banking-account-balances-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Account Direct Debit endpoints
   name: Up Banking Account Direct Debits API
+  phrasing_intents:
+  - id: listDirectDebits
+    intent: List direct debit authorisations for one account
+    question: Which direct debit authorisations are set up on one of my accounts?
+  - id: listDirectDebitsBulk
+    intent: List direct debit authorisations across accounts
+    question: What direct debit authorisations exist across all my accounts?
+  - id: listDirectDebitsSpecificAccounts
+    intent: List direct debit authorisations for a list of accounts
+    question: Can I get direct debit authorisations for several specific accounts at once?
+  phrasing_ops: 3
   slug: up-bank-banking-account-direct-debits-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Account Scheduled Payment endpoints
   name: Up Banking Account Scheduled Payments API
+  phrasing_intents:
+  - id: listScheduledPayments
+    intent: List scheduled payments on one account
+    question: Which recurring payments are set up on one of my accounts?
+  - id: listScheduledPaymentsBulk
+    intent: List scheduled payments across several accounts
+    question: Can I get scheduled payments for all my accounts in one call?
+  - id: listScheduledPaymentsSpecificAccounts
+    intent: List scheduled payments for a list of accounts
+    question: Can I fetch scheduled payments for a specific set of accounts?
+  - id: listInstalmentPlans
+    intent: List instalment plans on one account
+    question: What instalment plans are set up on one of my accounts?
+  - id: listInstalmentPlansBulk
+    intent: List instalment plans across several accounts
+    question: Can I get instalment plans for all my accounts in one call?
+  phrasing_ops: 5
   slug: up-bank-banking-account-scheduled-payments-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Account Transaction endpoints
   name: Up Banking Account Transactions API
+  phrasing_intents:
+  - id: listBankingTransactions
+    intent: List transactions on an account
+    question: How do I see all the transactions on a bank account?
+  - id: getBankingTransactionDetail
+    intent: Get a transaction's details
+    question: What are the full details of one transaction on an account?
+  phrasing_ops: 2
   slug: up-bank-banking-account-transactions-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Account endpoints
   name: Up Banking Accounts API
+  phrasing_intents:
+  - id: listBankingAccounts
+    intent: List the user's bank accounts
+    question: Which bank accounts does the user have access to?
+  - id: getBankingAccountDetail
+    intent: Get a single bank account's details
+    question: What are the details of one specific bank account?
+  phrasing_ops: 2
   slug: up-bank-banking-accounts-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Payee endpoints
   name: Up Banking Payees API
+  phrasing_intents:
+  - id: listBankingPayees
+    intent: List my registered payees
+    question: Which payees have I registered for recurring payments?
+  - id: getBankingPayeeDetail
+    intent: Get a registered payee's details
+    question: What details are stored for one of my registered payees?
+  phrasing_ops: 2
   slug: up-bank-banking-payees-api
 - baseURL: https://api.up.com.au/cds-au/v1
   baseurl_source: declared
   description: Banking Product endpoints
   name: Up Banking Products API
+  phrasing_intents:
+  - id: listBankingProducts
+    intent: List products openly offered to the market
+    question: Which bank accounts and cards are currently on offer to consumers?
+  - id: getBankingProductDetail
+    intent: Get the details of one product
+    question: What are the features and fees of a specific product?
+  phrasing_ops: 2
   slug: up-bank-banking-products-api
 - baseURL: https://api.up.com.au/api/v1
   baseurl_source: declared
   description: Categories enable understanding where your money goes by driving powerful insights in Up. All categories in Up are pre-defined and are automatically assigned to new purchases in most cases. A parent-c
   name: Up Categories API
+  phrasing_intents:
+  - id: getCategories
+    intent: List transaction categories
+    question: What categories are available for my transactions?
+  - id: getCategoriesById
+    intent: Get a transaction category
+    question: How do I look up one category by its ID?
+  - id: patchTransactionsByTransactionIdRelationshipsCategory
+    intent: Categorize a transaction
+    question: How do I assign a category to a transaction?
+  phrasing_ops: 3
   slug: up-bank-categories-api
 - baseURL: https://api.up.com.au/api/v1
   baseurl_source: declared
   description: 'Tags are custom labels that can be associated with transactions on Up. Within the Up application, tags provide additional insight into spending. For example, you could have a "Take Away" tag that you '
   name: Up Tags API
+  phrasing_intents:
+  - id: getTags
+    intent: List transaction tags
+    question: What tags have I used on my transactions?
+  - id: postTransactionsByTransactionIdRelationshipsTags
+    intent: Tag a transaction
+    question: How do I tag a transaction with a category?
+  - id: deleteTransactionsByTransactionIdRelationshipsTags
+    intent: Untag a transaction
+    question: How do I remove a tag from a transaction?
+  phrasing_ops: 3
   slug: up-bank-tags-api
 - baseURL: https://api.up.com.au/api/v1
   baseurl_source: declared
   description: Transactions represent the movement of money into and out of an account. They have many characteristics that vary depending on the kind of transaction. Transactions may be temporarily `HELD` (pending)
   name: Up Transactions API
+  phrasing_intents:
+  - id: getTransactions
+    intent: List all my transactions
+    question: How do I see every transaction across all my accounts?
+  - id: getTransactionsById
+    intent: Retrieve one transaction
+    question: How do I look up a single transaction by its ID?
+  - id: getAccountsByAccountIdTransactions
+    intent: List transactions for one account
+    question: How do I see only the transactions on a particular account?
+  phrasing_ops: 3
   slug: up-bank-transactions-api
 - baseURL: https://api.up.com.au/api/v1
   baseurl_source: declared
   description: 'Some endpoints exist not to expose data, but to test the API itself. Currently there is only one endpoint in this group: ping!'
   name: Up Utility endpoints API
+  phrasing_intents:
+  - id: getUtilPing
+    intent: Ping the Up API to check auth
+    question: Is my API authentication working?
+  phrasing_ops: 1
   slug: up-bank-utility-endpoints-api
 - baseURL: https://api.up.com.au/api/v1
   baseurl_source: declared
   description: Webhooks provide a mechanism for a configured URL to receive events when transaction activity occurs on Up. You can think of webhooks as being like push notifications for your server-side application.
   name: Up Webhooks API
+  phrasing_intents:
+  - id: getWebhooks
+    intent: List configured webhooks
+    question: Which webhook URLs am I currently listening on?
+  - id: postWebhooks
+    intent: Create a webhook
+    question: How do I get transaction events sent to my URL in real time?
+  - id: getWebhooksById
+    intent: Retrieve a webhook
+    question: What URL and status does a specific webhook have?
+  - id: deleteWebhooksById
+    intent: Delete a webhook
+    question: How do I stop transaction events going to a URL?
+  - id: postWebhooksByWebhookIdPing
+    intent: Ping a webhook
+    question: Can I test my webhook URL receives events?
+  - id: getWebhooksByWebhookIdLogs
+    intent: List a webhook's delivery logs
+    question: Did my webhook receive the events I sent it?
+  phrasing_ops: 6
   slug: up-bank-webhooks-api
 artifact_total: 73
 asyncapis:
@@ -405,13 +554,33 @@ common:
   title: ''
   type: SecurityPolicy
   url: https://up.com.au/security/
+- group: commercial
+  href: https://artifacts.apis.io/up-bank/terms/up-bank-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/up-bank-terms-of-service.yml
+- group: operate
+  href: https://artifacts.apis.io/up-bank/deprecation/up-bank-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/up-bank-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/up-bank/eligibility/up-bank-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/up-bank-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/up-bank/data-license/up-bank-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/up-bank-data-license.yml
 created: '2026-07-20'
 description: Up is an Australian digital-only neobank founded in 2018 as a collaboration between Melbourne software company Ferocia and Bendigo and Adelaide Bank. Up is not a mutual and is not separately licensed; it operates as a brand of ASX-listed Bendigo and Adelaide Bank, which holds the Authorised Deposit-taking Institution (ADI) licence, provides the underlying deposit products, and acquired full ownership of Ferocia and Up in 2021. Marketed as Australia's first fully cloud-hosted bank, Up serves more than one million customers through a mobile-first app with no monthly account fees, high-interest savers, and rich transaction categorisation. Up has a strong public API posture for its size - it exposes both a documented personal-banking developer API (accounts, transactions, tags, webhooks) and, as required of every Australian data holder under the Consumer Data Right (CDR / Open Banking), a public, unauthenticated Product Reference Data (PRD) API conforming to the DSB Consumer Data
   Standards.
 finops:
 - has_sources: true
   method: derived
-  name: Up Bank Finops
+  name: Up Finops
   primary_unit: transaction
   service_category: ''
   slug: up-bank-finops
@@ -521,21 +690,21 @@ modified: '2026-10-21'
 name: Up
 nav: Providers
 network: true
-overview: 'Up publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Attachments API, Banking Account Balances API, and 11 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
+overview: 'Up publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Accounts API, Attachments API, Banking Account Balances API, and 11 more. Tagged areas include Finance, Banks, Open Banking, CDR, and Consumer Banking.
 
 
   The Up catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Up''s developer surface includes changelog, documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 44 more developer resources.'
+  Up''s developer surface includes changelog, documentation, getting-started guide, engineering blog, pricing, signup flow, support, and 48 more developer resources.'
 plans:
-- name: Up Bank Plans Pricing
+- name: Up Plans Pricing
   plan_count: 6
   slug: up-bank-plans-pricing
-random_paper: 14
+random_paper: 10
 rate_limits:
 - limit_count: 1
-  name: Up Bank Rate Limits
+  name: Up Rate Limits
   slug: up-bank-rate-limits
 rules:
 - authorship: generated
@@ -551,15 +720,37 @@ rules:
     warn: 1
   slug: up-bank-rules
 scopes:
-- name: Up Bank Scopes
+- name: Up Scopes
   scope_count: 10
   slug: up-bank-scopes
   summary_line: 10 scopes
 score:
   band: strong
-  composite: 61.5
+  composite: 61.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.21
+      facet: regulatory
+      mean: 20.4
+      score: 55.1
+      weight: 0.15
+    - against: base
+      contribution: -6.32
+      facet: open_source
+      score: 0.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 63.19
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 61.37
   coverage:
-    artifact_dirs: 36
+    artifact_dirs: 44
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
@@ -567,12 +758,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 22.0
-    contract_quality: 71.7
+    contract_quality: 71.4
     developer_ergonomics: 53.0
-    discoverability: 74.1
-    operational_transparency: 60.5
+    discoverability: 75.0
+    operational_transparency: 71.4
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -583,7 +774,7 @@ score:
   open_source:
     applies: true
     score: 0.0
-  previous_composite: 61.5
+  previous_composite: 61.4
   provenance:
     agentic_access: derived
     conformance: derived
@@ -604,8 +795,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 55.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -613,15 +804,15 @@ score:
 screenshot: https://apis.io/screenshots/up-bank/up-bank-2026-07-21T115740.png
 security:
 - kind: authentication
-  name: Up Bank Authentication
+  name: Up Authentication
   slug: up-bank-authentication
   summary_line: http/oauth2/openIdConnect · 2 schemes
 - kind: domain-security
-  name: Up Bank Domain Security
+  name: Up Domain Security
   slug: up-bank-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Up Bank Vulnerability Disclosure
+  name: Up Vulnerability Disclosure
   slug: up-bank-vulnerability-disclosure
   summary_line: Bugcrowd · security.txt · contact published
 skill_count: 3

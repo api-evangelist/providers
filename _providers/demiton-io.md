@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -40,10 +43,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 27.6
-  scored_at: '2026-11-06'
+  score: 24.2
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: The Demiton API is the platform's REST interface for programmatic access, exposing the same registers, workflow runs and reports visible in the app. It is available on the Baseline tier and authentica
@@ -55,7 +59,7 @@ apis:
 - description: Remote Model Context Protocol server that exposes a contractor's operational data and Civil Memory as tools to Claude, ChatGPT and IDE clients. It is available on every tier, and every call needs an a
   name: Ask Demiton MCP Server
   slug: ask-demiton-mcp
-artifact_total: 194
+artifact_total: 195
 common:
 - group: build
   href: https://artifacts.apis.io/demiton-io/integrations/demiton-io-integration-edges.yml
@@ -223,8 +227,36 @@ common:
   title: ''
   type: X
   url: https://x.com/DemitonApp
+- group: commercial
+  href: https://artifacts.apis.io/demiton-io/terms/demiton-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/demiton-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/demiton-io/privacy/demiton-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/demiton-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/demiton-io/eligibility/demiton-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/demiton-io-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/demiton-io/ai-preferences/demiton-io-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/demiton-io-ai-preferences.yml
 created: '2026-11-05'
 description: Demiton (Demiton Pty Ltd, ABN 40 687 279 330, Australia) is a margin-protection platform for civil contractors. It fills project registers from the systems a contractor already runs, in published, versioned JSON Schema register contracts, and catches the five 'diseases' of a civil job's margin - rework, baseline overrun, forfeited entitlements, disputes and non-compliance. Its Civil Memory record spans the public market (OCDS/OC4IDS) through award into delivery, and is queryable from Claude or ChatGPT over the Model Context Protocol (Ask Demiton), alongside Studio, Market, Memory and Agents surfaces and an API access offering.
+finops:
+- has_sources: true
+  method: derived
+  name: Demiton Finops
+  primary_unit: subscription
+  service_category: ''
+  slug: demiton-io-finops
+  template: false
 image: https://demiton.io/logos/vector/demiton-knot-navy.svg
 json_schemas:
 - name: allocation contract v1
@@ -791,38 +823,57 @@ network: true
 overview: 'Demiton is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Construction, Civil Engineering, Project Management, and Compliance.
 
 
-  Demiton''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, changelog, engineering blog, and 30 more developer resources.'
+  Demiton''s developer surface includes sandbox, authentication, documentation, API reference, getting-started guide, changelog, engineering blog, and 34 more developer resources.'
 plans:
-- name: Demiton Io Plans Pricing
+- name: Demiton Plans Pricing
   plan_count: 5
   slug: demiton-io-plans-pricing
-random_paper: 5
+random_paper: 25
 rate_limits:
 - limit_count: 0
-  name: Demiton Io Rate Limits
+  name: Demiton Rate Limits
   slug: demiton-io-rate-limits
 scopes:
-- name: Demiton Io Scopes
+- name: Demiton Scopes
   scope_count: 3
   slug: demiton-io-scopes
   summary_line: 3 scopes
 score:
   band: developing
-  composite: 47.6
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.33
+      facet: regulatory
+      mean: 15.1
+      score: 37.3
+      weight: 0.15
+    base: 46.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.47
   coverage:
-    artifact_dirs: 20
-    catalog_earned: 52.4
+    artifact_dirs: 29
+    catalog_earned: 55.4
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.6
+    catalog_gap: 59.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 1.3
   facets:
-    access_clarity: 76.3
+    access_clarity: 80.9
     contract_governance: 18.2
-    contract_quality: 7.2
+    contract_quality: 8.6
     developer_ergonomics: 54.8
-    discoverability: 68.3
-    operational_transparency: 55.3
+    discoverability: 81.7
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 48.2
   provenance:
     conformance: first-party
     mcp: first-party
@@ -832,23 +883,24 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 37.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: authentication
-  name: Demiton Io Authentication
+  name: Demiton Authentication
   slug: demiton-io-authentication
   summary_line: 2 schemes
 - kind: domain-security
-  name: Demiton Io Domain Security
+  name: Demiton Domain Security
   slug: demiton-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Demiton Io Vulnerability Disclosure
+  name: Demiton Vulnerability Disclosure
   slug: demiton-io-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: demiton-io

@@ -1,0 +1,270 @@
+---
+access_model:
+  confidence: low
+  label: Paid
+  onboarding: unknown
+  pricing: paid
+  public: false
+  source:
+  - plans
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: agent-native
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: derived
+    agentic_commerce: false
+    auth_clarity: served
+    consent_identity: false
+    delegated_identity: served
+    dns_aid_index: na
+    dry_run_mode: na
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: false
+    idempotency: na
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: verified
+    operation_distinctiveness: distinct
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: verified
+    reversibility_documented: na
+    spec_presence: true
+    unattended_agent_grants: na
+    well_known_catalog: true
+  schema_version: '0.2'
+  score: 59.9
+  scored_at: '2026-11-28'
+agentic_access:
+- acting_count: 0
+  human_in_the_loop: 0
+  name: Joe Che's AI Business Mastermind Agentic Access
+  operation_count: 2
+  slug: mastermindshq-business-agentic-access
+  summary_line: 2 operations
+api_count: 1
+apis:
+- baseURL: https://mastermindshq.business/api/v1
+  baseurl_source: declared
+  description: Programs, courses and services for sale, with governed prices.
+  name: Joe Che's AI Business Mastermind Offers API
+  slug: mastermindshq-business-offers-api
+artifact_total: 8
+common:
+- group: agent
+  href: https://artifacts.apis.io/mastermindshq-business/agentic-access/mastermindshq-business-agentic-access.yml
+  title: ''
+  type: AgenticAccess
+  url: agentic-access/mastermindshq-business-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/mastermindshq-business/plans/mastermindshq-business-plans-pricing.yml
+  title: ''
+  type: Plans
+  url: plans/mastermindshq-business-plans-pricing.yml
+- group: design
+  href: https://artifacts.apis.io/mastermindshq-business/rules/mastermindshq-business-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/mastermindshq-business-rules.yml
+- group: design
+  href: https://artifacts.apis.io/mastermindshq-business/json-ld/mastermindshq-business-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/mastermindshq-business-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/mastermindshq-business/vocabulary/mastermindshq-business-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/mastermindshq-business-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/mastermindshq-business/data-model/mastermindshq-business-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/mastermindshq-business-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/mastermindshq-business/errors/mastermindshq-business-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/mastermindshq-business-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/mastermindshq-business/conformance/mastermindshq-business-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/mastermindshq-business-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/mastermindshq-business/llms/mastermindshq-business-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/mastermindshq-business-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/mastermindshq-business/well-known/mastermindshq-business-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/mastermindshq-business-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/mastermindshq-business/hosts/mastermindshq-business-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/mastermindshq-business-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/mastermindshq-business/vendors/mastermindshq-business-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/mastermindshq-business-vendors.yml
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://mastermindshq.business/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://mastermindshq.business/privacy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://mastermindshq.business/developers
+- group: company
+  title: ''
+  type: Blog
+  url: https://mastermindshq.business/blog
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://mastermindshq.business/blog/ai-onboarding-buddy-sops-into-ai-agent
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://mastermindshq.business/docs
+- group: auth
+  href: https://artifacts.apis.io/mastermindshq-business/security/mastermindshq-business-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/mastermindshq-business-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://mastermindshq.business/
+created: '2026-11-18'
+description: Joe Che's AI Business Mastermind offers a 12‑week live program that helps conscious entrepreneurs build AI‑powered businesses without developer costs. Participants join a cohort to receive session guides, AI tools, community support, and access to a resource vault with financial models, pitch decks, and more. The platform provides public REST and MCP APIs for developers, pricing details, privacy policy, terms of service, and a blog. Operated by Iron Amethyst Holdings, LLC, the service targets coaches, healers, consultants, and creators seeking to automate and scale their offerings using AI agents.
+image: https://mastermindshq.business/images/joe/hero-joe-creation-banner.jpg
+json_schemas:
+- name: OfferList
+  property_count: 2
+  slug: mastermindshq-business-offer-list
+- name: OfferResponse
+  property_count: 4
+  slug: mastermindshq-business-offer-response
+jsonld:
+- class_count: 3
+  name: Mastermindshq Business Context
+  property_count: 10
+  slug: mastermindshq-business-context
+layout: provider
+modified: '2026-11-18'
+name: Joe Che's AI Business Mastermind
+nav: Providers
+network: true
+overview: 'Joe Che''s AI Business Mastermind publishes 1 API contract indexed on the [APIs.io](https://apis.io/) network: Offers API. Tagged areas include AI Business, Coaching, No-Code, Online Course, and Cohort Program.
+
+
+  The Joe Che''s AI Business Mastermind catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+
+
+  Joe Che''s AI Business Mastermind''s developer surface includes engineering blog, getting-started guide, API reference, and 17 more developer resources.'
+plans:
+- name: Joe Che's AI Business Mastermind Plans Pricing
+  plan_count: 6
+  slug: mastermindshq-business-plans-pricing
+random_paper: 15
+rules:
+- authorship: generated
+  effective_rule_count: 95
+  extends:
+  - spectral:oas
+  name: Joe Che's AI Business Mastermind API Rules
+  rule_count: 54
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 1
+    warn: 1
+  slug: mastermindshq-business-rules
+score:
+  band: developing
+  composite: 43.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 42.58
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.1
+  coverage:
+    artifact_dirs: 20
+    catalog_earned: 71.8
+    catalog_earned_first_party: 12.0
+    catalog_gap: 43.3
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 67.3
+    developer_ergonomics: 31.0
+    discoverability: 83.9
+    operational_transparency: 0.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 43.1
+  provenance:
+    agentic_access: derived
+    conformance: derived
+    contracts:
+      callable: 100.0
+      derived: 0
+      marker_coverage: 0.0
+      total: 1
+    mcp: derived
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
+security:
+- kind: domain-security
+  name: Joe Che's AI Business Mastermind Domain Security
+  slug: mastermindshq-business-domain-security
+  summary_line: TLSv1.3 · HSTS · DMARC
+slug: mastermindshq-business
+tags:
+- AI Business
+- Coaching
+- No-Code
+- Online Course
+- Cohort Program
+website: https://mastermindshq.business/
+---

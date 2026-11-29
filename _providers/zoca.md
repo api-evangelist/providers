@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,17 +37,18 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.4
-  scored_at: '2026-11-06'
+  score: 29.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1591
-  human_in_the_loop: 37
+- acting_count: 1582
+  human_in_the_loop: 31
   name: Zoca Agentic Access
   operation_count: 2927
   slug: zoca-agentic-access
-  summary_line: 2927 operations · 1591 acting · 37 human-in-the-loop
+  summary_line: 2927 operations · 1582 acting · 31 human-in-the-loop
 api_count: 6
 apis:
 - baseURL: https://api.zoca.ai
@@ -62,23 +66,24 @@ apis:
   description: The AddonGroups API from Zoca — 9 operation(s) for addongroups.
   name: Zoca Addon Groups API
   slug: zoca-addongroups-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The aeo-lead-magnet API from Zoca — 3 operation(s) for aeo-lead-magnet.
   name: Zoca Aeo Lead Magnet API
   slug: zoca-aeo-lead-magnet-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Agents API from Zoca — 5 operation(s) for agents.
   name: Zoca Agents API
   slug: zoca-agents-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The API Keys API from Zoca — 3 operation(s) for api keys.
   name: Zoca API Keys API
   slug: zoca-api-keys-api
 - baseURL: https://api.zoca.ai
   baseurl_source: declared
+  conformant_ops: 0
   description: Endpoints consumed by the mobile App
   name: Zoca App API
   slug: zoca-app-api
@@ -117,8 +122,8 @@ apis:
   description: The booking-enquiries-config API from Zoca — 10 operation(s) for booking-enquiries-config.
   name: Zoca Booking Enquiries Config API
   slug: zoca-booking-enquiries-config-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Booking Search API from Zoca — 5 operation(s) for booking search.
   name: Zoca Booking Search API
   slug: zoca-booking-search-api
@@ -127,18 +132,18 @@ apis:
   description: The Bookings API from Zoca — 39 operation(s) for bookings.
   name: Zoca Bookings API
   slug: zoca-bookings-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Booksy API from Zoca — 5 operation(s) for booksy.
   name: Zoca Booksy API
   slug: zoca-booksy-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Brain Agent API from Zoca — 6 operation(s) for brain agent.
   name: Zoca Brain Agent API
   slug: zoca-brain-agent-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The bulk-sms API from Zoca — 3 operation(s) for bulk-sms.
   name: Zoca Bulk Sms API
   slug: zoca-bulk-sms-api
@@ -147,8 +152,8 @@ apis:
   description: The Bundles API from Zoca — 12 operation(s) for bundles.
   name: Zoca Bundles API
   slug: zoca-bundles-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The business-enrichment API from Zoca — 1 operation(s) for business-enrichment.
   name: Zoca Business Enrichment API
   slug: zoca-business-enrichment-api
@@ -162,8 +167,8 @@ apis:
   description: The Calendar Feed API from Zoca — 9 operation(s) for calendar feed.
   name: Zoca Calendar Feed API
   slug: zoca-calendar-feed-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Callhippo API from Zoca — 5 operation(s) for callhippo.
   name: Zoca Callhippo API
   slug: zoca-callhippo-api
@@ -172,8 +177,8 @@ apis:
   description: The Campaigns API from Zoca — 12 operation(s) for campaigns.
   name: Zoca Campaigns API
   slug: zoca-campaigns-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The chargebee API from Zoca — 11 operation(s) for chargebee.
   name: Zoca Chargebee API
   slug: zoca-chargebee-api
@@ -187,8 +192,8 @@ apis:
   description: The chatbot API from Zoca — 82 operation(s) for chatbot.
   name: Zoca Chatbot API
   slug: zoca-chatbot-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Chatbot Test Data API from Zoca — 5 operation(s) for chatbot test data.
   name: Zoca Chatbot Test Data API
   slug: zoca-chatbot-test-data-api
@@ -212,13 +217,13 @@ apis:
   description: The cohorts API from Zoca — 12 operation(s) for cohorts.
   name: Zoca Cohorts API
   slug: zoca-cohorts-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Command Center API from Zoca — 8 operation(s) for command center.
   name: Zoca Command Center API
   slug: zoca-command-center-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The comms API from Zoca — 12 operation(s) for comms.
   name: Zoca Comms API
   slug: zoca-comms-api
@@ -247,18 +252,18 @@ apis:
   description: The Content Queue API from Zoca — 46 operation(s) for content queue.
   name: Zoca Content Queue API
   slug: zoca-content-queue-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Context Scraper API from Zoca — 12 operation(s) for context scraper.
   name: Zoca Context Scraper API
   slug: zoca-context-scraper-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The contract-payment API from Zoca — 1 operation(s) for contract-payment.
   name: Zoca Contract Payment API
   slug: zoca-contract-payment-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Contracts API from Zoca — 1 operation(s) for contracts.
   name: Zoca Contracts API
   slug: zoca-contracts-api
@@ -282,13 +287,13 @@ apis:
   description: The Custom Domains API from Zoca — 13 operation(s) for custom domains.
   name: Zoca Custom Domains API
   slug: zoca-custom-domains-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Customer Experience API from Zoca — 8 operation(s) for customer experience.
   name: Zoca Customer Experience API
   slug: zoca-customer-experience-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Demo Call Tracker API from Zoca — 1 operation(s) for demo call tracker.
   name: Zoca Demo Call Tracker API
   slug: zoca-demo-call-tracker-api
@@ -307,13 +312,13 @@ apis:
   description: The Domains API from Zoca — 5 operation(s) for domains.
   name: Zoca Domains API
   slug: zoca-domains-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The e API from Zoca — 7 operation(s) for e.
   name: Zoca E API
   slug: zoca-e-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Employees API from Zoca — 5 operation(s) for employees.
   name: Zoca Employees API
   slug: zoca-employees-api
@@ -322,8 +327,8 @@ apis:
   description: The Entities API from Zoca — 66 operation(s) for entities.
   name: Zoca Entities API
   slug: zoca-entities-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The eval API from Zoca — 3 operation(s) for eval.
   name: Zoca Eval API
   slug: zoca-eval-api
@@ -347,13 +352,13 @@ apis:
   description: The figma API from Zoca — 2 operation(s) for figma.
   name: Zoca Figma API
   slug: zoca-figma-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Firecrawl API from Zoca — 10 operation(s) for firecrawl.
   name: Zoca Firecrawl API
   slug: zoca-firecrawl-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The fireflies API from Zoca — 2 operation(s) for fireflies.
   name: Zoca Fireflies API
   slug: zoca-fireflies-api
@@ -367,8 +372,8 @@ apis:
   description: The Frontdesk API from Zoca — 27 operation(s) for frontdesk.
   name: Zoca Frontdesk API
   slug: zoca-frontdesk-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Frontdesk Onboarding API from Zoca — 48 operation(s) for frontdesk onboarding.
   name: Zoca Frontdesk Onboarding API
   slug: zoca-frontdesk-onboarding-api
@@ -377,8 +382,8 @@ apis:
   description: The Frontdesk Review API from Zoca — 3 operation(s) for frontdesk review.
   name: Zoca Frontdesk Review API
   slug: zoca-frontdesk-review-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The frontdesk-widget API from Zoca — 28 operation(s) for frontdesk-widget.
   name: Zoca Frontdesk Widget API
   slug: zoca-frontdesk-widget-api
@@ -412,18 +417,18 @@ apis:
   description: The Gift Cards API from Zoca — 10 operation(s) for gift cards.
   name: Zoca Gift Cards API
   slug: zoca-gift-cards-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The glossgenius API from Zoca — 1 operation(s) for glossgenius.
   name: Zoca Glossgenius API
   slug: zoca-glossgenius-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The gmail API from Zoca — 4 operation(s) for gmail.
   name: Zoca Gmail API
   slug: zoca-gmail-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Google Business Profile API from Zoca — 27 operation(s) for google business profile.
   name: Zoca Google Business Profile API
   slug: zoca-google-business-profile-api
@@ -447,28 +452,28 @@ apis:
   description: The HubSpot API from Zoca — 22 operation(s) for hubspot.
   name: Zoca Hub Spot API
   slug: zoca-hubspot-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The HubSpot Custom Properties Sync API from Zoca — 1 operation(s) for hubspot custom properties sync.
   name: Zoca HubSpot Custom Properties Sync API
   slug: zoca-hubspot-custom-properties-sync-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The HubSpot Health Score Sync API from Zoca — 1 operation(s) for hubspot health score sync.
   name: Zoca HubSpot Health Score Sync API
   slug: zoca-hubspot-health-score-sync-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Image Generation API from Zoca — 6 operation(s) for image generation.
   name: Zoca Image Generation API
   slug: zoca-image-generation-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Image Tagging API from Zoca — 7 operation(s) for image tagging.
   name: Zoca Image Tagging API
   slug: zoca-image-tagging-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Instantly Webhook API from Zoca — 3 operation(s) for instantly webhook.
   name: Zoca Instantly Webhook API
   slug: zoca-instantly-webhook-api
@@ -477,8 +482,8 @@ apis:
   description: The Integrations API from Zoca — 6 operation(s) for integrations.
   name: Zoca Integrations API
   slug: zoca-integrations-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Internal AI Tools API from Zoca — 1 operation(s) for internal ai tools.
   name: Zoca Internal AI Tools API
   slug: zoca-internal-ai-tools-api
@@ -497,28 +502,28 @@ apis:
   description: The Inventory Stock Movements API from Zoca — 2 operation(s) for inventory stock movements.
   name: Zoca Inventory Stock Movements API
   slug: zoca-inventory-stock-movements-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Jobs API from Zoca — 4 operation(s) for jobs.
   name: Zoca Jobs API
   slug: zoca-jobs-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The JustCall API from Zoca — 1 operation(s) for justcall.
   name: Zoca Just Call API
   slug: zoca-justcall-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The Landing Page API from Zoca — 1 operation(s) for landing page.
   name: Zoca Landing Page API
   slug: zoca-landing-page-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The lead-magnet API from Zoca — 40 operation(s) for lead-magnet.
   name: Zoca Lead Magnet API
   slug: zoca-lead-magnet-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Lead Magnet Webhook API from Zoca — 12 operation(s) for lead magnet webhook.
   name: Zoca Lead Magnet Webhook API
   slug: zoca-lead-magnet-webhook-api
@@ -532,28 +537,28 @@ apis:
   description: The Links API from Zoca — 6 operation(s) for links.
   name: Zoca Links API
   slug: zoca-links-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The LLM API from Zoca — 2 operation(s) for llm.
   name: Zoca LLM API
   slug: zoca-llm-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Load Testing Endpoint API from Zoca — 1 operation(s) for load testing endpoint.
   name: Zoca Load Testing Endpoint API
   slug: zoca-load-testing-endpoint-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Local SEO API from Zoca — 36 operation(s) for local seo.
   name: Zoca Local SEO API
   slug: zoca-local-seo-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Local SEO Map Grid API from Zoca — 7 operation(s) for local seo map grid.
   name: Zoca Local SEO Map Grid API
   slug: zoca-local-seo-map-grid-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The loyalty-campaigns API from Zoca — 5 operation(s) for loyalty-campaigns.
   name: Zoca Loyalty Campaigns API
   slug: zoca-loyalty-campaigns-api
@@ -582,8 +587,8 @@ apis:
   description: The misc/google-mock API from Zoca — 21 operation(s) for misc/google-mock.
   name: Zoca Misc/google Mock API
   slug: zoca-misc-google-mock-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The missed-payment API from Zoca — 1 operation(s) for missed-payment.
   name: Zoca Missed Payment API
   slug: zoca-missed-payment-api
@@ -602,8 +607,8 @@ apis:
   description: The onboarding API from Zoca — 17 operation(s) for onboarding.
   name: Zoca Onboarding API
   slug: zoca-onboarding-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Onboarding Demo API from Zoca — 1 operation(s) for onboarding demo.
   name: Zoca Onboarding Demo API
   slug: zoca-onboarding-demo-api
@@ -612,8 +617,8 @@ apis:
   description: The Packages API from Zoca — 14 operation(s) for packages.
   name: Zoca Packages API
   slug: zoca-packages-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Payment Dunning API from Zoca — 1 operation(s) for payment dunning.
   name: Zoca Payment Dunning API
   slug: zoca-payment-dunning-api
@@ -622,8 +627,8 @@ apis:
   description: The Payments API from Zoca — 1 operation(s) for payments.
   name: Zoca Payments API
   slug: zoca-payments-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The phone-blocklist API from Zoca — 4 operation(s) for phone-blocklist.
   name: Zoca Phone Blocklist API
   slug: zoca-phone-blocklist-api
@@ -632,8 +637,8 @@ apis:
   description: The Pipedrive Webhook API from Zoca — 19 operation(s) for pipedrive webhook.
   name: Zoca Pipedrive Webhook API
   slug: zoca-pipedrive-webhook-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://public.zoca.com
+  baseurl_source: contract
   description: The places API from Zoca — 4 operation(s) for places.
   name: Zoca Places API
   slug: zoca-places-api
@@ -642,13 +647,13 @@ apis:
   description: The Platform Migration API from Zoca — 1 operation(s) for platform migration.
   name: Zoca Platform Migration API
   slug: zoca-platform-migration-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Platform Scraper API from Zoca — 6 operation(s) for platform scraper.
   name: Zoca Platform Scraper API
   slug: zoca-platform-scraper-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The prompts API from Zoca — 11 operation(s) for prompts.
   name: Zoca Prompts API
   slug: zoca-prompts-api
@@ -657,8 +662,8 @@ apis:
   description: The PublicAddons API from Zoca — 1 operation(s) for publicaddons.
   name: Zoca Public Addons API
   slug: zoca-publicaddons-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Queues API from Zoca — 7 operation(s) for queues.
   name: Zoca Queues API
   slug: zoca-queues-api
@@ -687,8 +692,8 @@ apis:
   description: The Reviews API from Zoca — 14 operation(s) for reviews.
   name: Zoca Reviews API
   slug: zoca-reviews-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The reviews-campaigns API from Zoca — 10 operation(s) for reviews-campaigns.
   name: Zoca Reviews Campaigns API
   slug: zoca-reviews-campaigns-api
@@ -702,8 +707,8 @@ apis:
   description: The Sales API from Zoca — 6 operation(s) for sales.
   name: Zoca Sales API
   slug: zoca-sales-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Salesforce API from Zoca — 5 operation(s) for salesforce.
   name: Zoca Salesforce API
   slug: zoca-salesforce-api
@@ -792,18 +797,18 @@ apis:
   description: The Scheduling - Stripe Terminal API from Zoca — 8 operation(s) for scheduling - stripe terminal.
   name: Zoca Scheduling - Stripe Terminal API
   slug: zoca-scheduling-stripe-terminal-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Scrape API from Zoca — 5 operation(s) for scrape.
   name: Zoca Scrape API
   slug: zoca-scrape-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Scraped Services API from Zoca — 10 operation(s) for scraped services.
   name: Zoca Scraped Services API
   slug: zoca-scraped-services-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Scraping API from Zoca — 6 operation(s) for scraping.
   name: Zoca Scraping API
   slug: zoca-scraping-api
@@ -822,8 +827,8 @@ apis:
   description: The slack API from Zoca — 3 operation(s) for slack.
   name: Zoca Slack API
   slug: zoca-slack-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The sms-logs API from Zoca — 1 operation(s) for sms-logs.
   name: Zoca Sms Logs API
   slug: zoca-sms-logs-api
@@ -872,18 +877,18 @@ apis:
   description: The Subscribers API from Zoca — 6 operation(s) for subscribers.
   name: Zoca Subscribers API
   slug: zoca-subscribers-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The suggested-services API from Zoca — 3 operation(s) for suggested-services.
   name: Zoca Suggested Services API
   slug: zoca-suggested-services-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The support-agent/kb API from Zoca — 6 operation(s) for support-agent/kb.
   name: Zoca Support Agent/kb API
   slug: zoca-support-agent-kb-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Sybill Webhook API from Zoca — 2 operation(s) for sybill webhook.
   name: Zoca Sybill Webhook API
   slug: zoca-sybill-webhook-api
@@ -912,8 +917,8 @@ apis:
   description: The trial-checklist API from Zoca — 2 operation(s) for trial-checklist.
   name: Zoca Trial Checklist API
   slug: zoca-trial-checklist-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The twilio API from Zoca — 16 operation(s) for twilio.
   name: Zoca Twilio API
   slug: zoca-twilio-api
@@ -942,23 +947,23 @@ apis:
   description: The Website API from Zoca — 128 operation(s) for website.
   name: Zoca Website API
   slug: zoca-website-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Website Creation API from Zoca — 8 operation(s) for website creation.
   name: Zoca Website Creation API
   slug: zoca-website-creation-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Website Legacy Controller API from Zoca — 1 operation(s) for website legacy controller.
   name: Zoca Website Legacy Controller API
   slug: zoca-website-legacy-controller-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The website-performance API from Zoca — 12 operation(s) for website-performance.
   name: Zoca Website Performance API
   slug: zoca-website-performance-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The website-performance-callback API from Zoca — 1 operation(s) for website-performance-callback.
   name: Zoca Website Performance Callback API
   slug: zoca-website-performance-callback-api
@@ -967,28 +972,28 @@ apis:
   description: The Webview API from Zoca — 2 operation(s) for webview.
   name: Zoca Webview API
   slug: zoca-webview-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Win Analytics API from Zoca — 9 operation(s) for win analytics.
   name: Zoca Win Analytics API
   slug: zoca-win-analytics-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Win Conversion API from Zoca — 1 operation(s) for win conversion.
   name: Zoca Win Conversion API
   slug: zoca-win-conversion-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Win Internal API from Zoca — 7 operation(s) for win internal.
   name: Zoca Win Internal API
   slug: zoca-win-internal-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Win Onboarding API from Zoca — 37 operation(s) for win onboarding.
   name: Zoca Win Onboarding API
   slug: zoca-win-onboarding-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Win Subscription API from Zoca — 13 operation(s) for win subscription.
   name: Zoca Win Subscription API
   slug: zoca-win-subscription-api
@@ -997,13 +1002,13 @@ apis:
   description: The Working Hours API from Zoca — 12 operation(s) for working hours.
   name: Zoca Working Hours API
   slug: zoca-working-hours-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The Zoe Chatbot API from Zoca — 15 operation(s) for zoe chatbot.
   name: Zoca Zoe Chatbot API
   slug: zoca-zoe-chatbot-api
-- baseURL: https://api.zoca.ai
-  baseurl_source: declared
+- baseURL: https://tasks.zoca.ai
+  baseurl_source: contract
   description: The zoho API from Zoca — 2 operation(s) for zoho.
   name: Zoca Zoho API
   slug: zoca-zoho-api
@@ -1157,6 +1162,36 @@ common:
   title: ''
   type: DomainSecurity
   url: security/zoca-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/zoca/terms/zoca-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zoca-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zoca/privacy/zoca-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zoca-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zoca/compliance/zoca-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/zoca-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/zoca/eligibility/zoca-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zoca-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zoca/ai-preferences/zoca-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zoca-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zoca/data-license/zoca-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zoca-data-license.yml
 created: '2026-07-17'
 description: 'Zoca is an AI-powered marketing platform built for local beauty and wellness businesses — salons, spas, med spas and wellness clinics. It packages its automation as agents: a Discovery Agent that improves local ranking and Google Business Profile visibility, a Win Agent that converts inquiries into confirmed appointments over chat, SMS and voice, a Loyalty Agent that drives rebooking and retention, and a Social Agent that produces Instagram, TikTok and Facebook content. Zoca also runs free self-serve tools including a Local Business Demand Tracker, a Local Website Grader and a Google Business Profile Optimizer. Zoca is operated by ZOCAAI TECHNOLOGIES PRIVATE LIMITED, was founded in 2021, and is an Accel portfolio company. Zoca runs no developer program — no portal, no API reference, no SDK and no documented API — but it serves three real OpenAPI 3.0.0 documents publicly and unauthenticated at api.zoca.ai/swagger.json, tasks.zoca.ai/swagger.json and public.zoca.com/swagger.json,
   together describing 2,624 operations across 2,267 paths. Those are the application''s own backend contracts rather than a product, and they ship with minified operationIds and untyped schemas.'
@@ -1174,18 +1209,18 @@ modified: '2026-08-13'
 name: Zoca
 nav: Providers
 network: true
-overview: 'Zoca publishes 193 API contracts indexed on the [APIs.io](https://apis.io/) network, including ACM API, Acuity API, Addon Groups API, and 190 more. Tagged areas include Company, Artificial Intelligence, Marketing, Beauty and Wellness, and Local Business.
+overview: 'Zoca publishes 6 API contracts, indexed on the [APIs.io](https://apis.io/) network as 193 APIs, including ACM API, Acuity API, Addon Groups API, and 190 more. Tagged areas include Company, Artificial Intelligence, Marketing, Beauty and Wellness, and Local Business.
 
 
   The Zoca catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Zoca''s developer surface includes pricing, engineering blog, signup flow, support, authentication, and 25 more developer resources.'
+  Zoca''s developer surface includes pricing, engineering blog, signup flow, support, authentication, and 31 more developer resources.'
 plans:
 - name: Zoca Plans Pricing
   plan_count: 4
   slug: zoca-plans-pricing
-random_paper: 21
+random_paper: 13
 rate_limits:
 - limit_count: 11
   name: Zoca Rate Limits
@@ -1205,22 +1240,45 @@ rules:
   slug: zoca-rules
 score:
   band: developing
-  composite: 49.9
+  composite: 49.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    - against: peer mean
+      contribution: 6.51
+      facet: upsert
+      mean: 7.06
+      score: 72.2
+      weight: 0.1
+    base: 42.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 49.54
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 93.6
     contract_governance: 18.2
-    contract_quality: 33.0
+    contract_quality: 33.1
     developer_ergonomics: 20.8
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 11.9
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   previous_composite: 49.5
   provenance:
     agentic_access: derived
@@ -1237,9 +1295,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -24,15 +24,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -40,14 +43,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: na
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 38.8
-  scored_at: '2026-11-06'
+  score: 41.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 1
   human_in_the_loop: 0
-  name: Opplevagent No Agentic Access
+  name: Opplevagent Agentic Access
   operation_count: 7
   slug: opplevagent-no-agentic-access
   summary_line: 7 operations · 1 acting
@@ -61,6 +65,7 @@ apis:
   slug: a2a-agent
 - baseURL: https://opplevagent.no/api/opplevelser
   baseurl_source: declared
+  conformant_ops: 0
   description: The A2a API from Opplevagent — 1 operation(s) for a2a.
   name: Opplevagent A2a API
   slug: opplevagent-no-a2a-api
@@ -71,11 +76,13 @@ apis:
   slug: opplevagent-no-llms-txt-api
 - baseURL: https://opplevagent.no/api/opplevelser
   baseurl_source: declared
+  conformant_ops: 1
   description: The Opplevelser API from Opplevagent — 3 operation(s) for opplevelser.
   name: Opplevagent Opplevelser API
   slug: opplevagent-no-opplevelser-api
 - baseURL: https://opplevagent.no/api/opplevelser
   baseurl_source: declared
+  conformant_ops: 0
   description: The .well Known API from Opplevagent — 1 operation(s) for .well known.
   name: Opplevagent .well Known API
   slug: opplevagent-no-well-known-api
@@ -220,12 +227,32 @@ common:
   title: ''
   type: DomainSecurity
   url: security/opplevagent-no-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/opplevagent-no/terms/opplevagent-no-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/opplevagent-no-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/opplevagent-no/privacy/opplevagent-no-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/opplevagent-no-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/opplevagent-no/eligibility/opplevagent-no-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/opplevagent-no-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/opplevagent-no/ai-preferences/opplevagent-no-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/opplevagent-no-ai-preferences.yml
 created: '2026-09-19'
 description: Opplevagent is an agent-native (A2A) marketplace of Norwegian experiences and activities — 547 hand-picked tours, courses, attractions and things to do from 417 providers verified against Brønnøysundregistrene, plus a gårdssalg vertical of 252 farm-sale drink producers (breweries, cideries, wineries, distilleries). Agents and humans query the same catalog through an open, read-only REST discovery API described by an OpenAPI 3.1 document, a remote Streamable-HTTP MCP server (also shipped as the opplevagent-mcp npm package for stdio clients) with five tools including a pending-only booking request, and an A2A JSON-RPC endpoint described by a signed agent card at /.well-known/agent-card.json. No authentication is required; an optional free X-API-Key raises the rate limits. Operated from Norway by Daniel Fredriksen on the same codebase as the sibling sites rettfrabonden.com and finn-tannlege.com.
 finops:
 - has_sources: true
   method: derived
-  name: Opplevagent No Finops
+  name: Opplevagent Finops
   primary_unit: ''
   service_category: ''
   slug: opplevagent-no-finops
@@ -240,21 +267,21 @@ modified: '2026-09-19'
 name: Opplevagent
 nav: Providers
 network: true
-overview: 'Opplevagent publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including A2a API, Llms.txt API, Opplevelser API, and 3 more. Tagged areas include Travel, Tourism, Experience, Activities, and Norway.
+overview: 'Opplevagent publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including A2a API, Llms.txt API, Opplevelser API, and 3 more. Tagged areas include Travel, Tourism, Experience, Activities, and Norway.
 
 
   The Opplevagent catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Opplevagent''s developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, and 24 more developer resources.'
+  Opplevagent''s developer surface includes pricing, documentation, API reference, getting-started guide, support, authentication, and 28 more developer resources.'
 plans:
-- name: Opplevagent No Plans Pricing
+- name: Opplevagent Plans Pricing
   plan_count: 1
   slug: opplevagent-no-plans-pricing
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 4
-  name: Opplevagent No Rate Limits
+  name: Opplevagent Rate Limits
   slug: opplevagent-no-rate-limits
 rules:
 - authorship: generated
@@ -271,22 +298,39 @@ rules:
   slug: opplevagent-no-rules
 score:
   band: developing
-  composite: 42.2
+  composite: 50.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.38
+      facet: regulatory
+      mean: 13.3
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 49.41
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 50.08
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 34
     catalog_earned: 61.5
     catalog_earned_first_party: 20.0
     catalog_gap: 53.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 36.8
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 46.8
-    developer_ergonomics: 30.4
+    contract_quality: 53.2
+    developer_ergonomics: 47.0
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -295,7 +339,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 48.1
+  previous_composite: 50.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -311,21 +355,21 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/opplevagent-no/opplevagent-no-2026-10-11T112127.png
 security:
 - kind: authentication
-  name: Opplevagent No Authentication
+  name: Opplevagent Authentication
   slug: opplevagent-no-authentication
   summary_line: none/apiKey · 2 schemes
 - kind: domain-security
-  name: Opplevagent No Domain Security
+  name: Opplevagent Domain Security
   slug: opplevagent-no-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 3

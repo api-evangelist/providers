@@ -10,33 +10,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: human-only
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 18.3
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -75,6 +79,11 @@ common:
   title: ''
   type: WellKnown
   url: well-known/xenex-disinfection-services-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/xenex-disinfection-services/privacy/xenex-disinfection-services-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/xenex-disinfection-services-privacy-policy.yml
 created: '2026-07-17'
 description: Xenex Disinfection Services is a San Antonio, Texas-based medical technology company founded in 2008 by Johns Hopkins-trained epidemiologists Dr. Mark Stibich and Dr. Julie Stachowiak. Its LightStrike+ pulsed-xenon UV robot is the first FDA-authorized whole-room microbial reduction device, used by hospitals to destroy pathogens like C. difficile on surfaces; the portfolio also includes the LightStrike6 robot, the Deactivate handheld LED unit, and the TrackMate digital cleaning-event tracking system with a client portal at dms.xenex.com. Added to the API Evangelist network as a Battery Ventures portfolio company; enrichment probing found no public developer API, SDK, or developer portal, but the company does publish an llms.txt company profile on its website.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/xenex-disinfection-services.png
@@ -86,13 +95,24 @@ network: true
 overview: 'Xenex Disinfection Services is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, UV Disinfection, Medical Devices, Healthcare, and Infection Prevention.
 
 
-  Xenex Disinfection Services'' developer surface includes engineering blog, support, and 6 more developer resources.'
-random_paper: 5
+  Xenex Disinfection Services'' developer surface includes engineering blog, support, and 7 more developer resources.'
+random_paper: 7
 score:
   band: minimal
-  composite: 9.7
+  composite: 10.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.35
+      facet: regulatory
+      mean: 12.1
+      score: 3.1
+      weight: 0.15
+    base: 11.64
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.29
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 9
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -100,7 +120,7 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
@@ -113,15 +133,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 9.7
+  previous_composite: 10.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 7.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

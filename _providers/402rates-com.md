@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 9.9
-  scored_at: '2026-11-06'
+  score: 9.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Realised yields and USDC settlement cost data API.
@@ -122,6 +126,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://402rates.com/
+- group: commercial
+  href: https://artifacts.apis.io/402rates-com/terms/402rates-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/402rates-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/402rates-com/eligibility/402rates-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/402rates-com-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/402rates-com/ai-preferences/402rates-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/402rates-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/402rates-com/data-license/402rates-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/402rates-com-data-license.yml
 created: '2026-10-29'
 description: 402rates.com provides evidence‑backed tokenized treasury yields and measured cross‑chain USDC settlement costs. The platform aggregates and presents real‑time yield data, cost analyses, and methodological documentation, allowing developers and analysts to access transparent financial metrics. By publishing observations, sources, and methods, it aims to improve transparency in treasury finance and crypto settlement ecosystems.
 image: https://402rates.com/og.png
@@ -140,15 +164,15 @@ overview: '402rates-com publishes 1 API contract indexed on the [APIs.io](https:
   The 402rates-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  402rates-com''s developer surface includes API reference, getting-started guide, support, and 13 more developer resources.'
+  402rates-com''s developer surface includes API reference, getting-started guide, support, and 17 more developer resources.'
 plans:
-- name: 402Rates Com Plans Pricing
+- name: 402rates-com Plans Pricing
   plan_count: 0
   slug: 402rates-com-plans-pricing
-random_paper: 1
+random_paper: 17
 rate_limits:
 - limit_count: 0
-  name: 402Rates Com Rate Limits
+  name: 402rates-com Rate Limits
   slug: 402rates-com-rate-limits
 rules:
 - authorship: generated
@@ -164,26 +188,43 @@ rules:
     warn: 0
   slug: 402rates-com-rules
 scopes:
-- name: 402Rates Com Scopes
+- name: 402rates-com Scopes
   scope_count: 0
   slug: 402rates-com-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: emerging
-  composite: 18.2
+  composite: 23.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 23.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.77
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 31
     catalog_earned: 42.0
     catalog_earned_first_party: 0.0
     catalog_gap: 73.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.6
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 27.7
     contract_governance: 19.7
     contract_quality: 0.0
-    developer_ergonomics: 27.9
+    developer_ergonomics: 39.8
     discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
@@ -192,7 +233,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 24.8
+  previous_composite: 23.8
   provenance:
     conformance: derived
     mcp: first-party
@@ -202,21 +243,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/402rates-com/402rates-com-2026-11-03T120114.png
 security:
 - kind: authentication
-  name: 402Rates Com Authentication
+  name: 402rates-com Authentication
   slug: 402rates-com-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: 402Rates Com Domain Security
+  name: 402rates-com Domain Security
   slug: 402rates-com-domain-security
   summary_line: TLSv1.3
 skill_count: 1

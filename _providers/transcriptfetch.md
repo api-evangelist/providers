@@ -26,13 +26,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: documented
-    event_surface_described: true
+    dynamic_client_registration: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -40,14 +43,16 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
-    well_known_catalog: false
+    unattended_agent_grants: served
+    well_known_catalog: true
   schema_version: '0.2'
-  score: 56.9
-  scored_at: '2026-11-06'
+  score: 66.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - baseURL: https://transcriptfetch.com
   baseurl_source: spec
+  conformant_ops: 2
   description: Service health and metadata
   name: TranscriptFetch System API
   phrasing_intents:
@@ -102,6 +107,11 @@ asyncapis:
   name: Transcriptfetch Webhooks
   slug: transcriptfetch-webhooks
 common:
+- group: other
+  href: https://artifacts.apis.io/transcriptfetch/capabilities/transcriptfetch-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/transcriptfetch-capability-edges.yml
 - group: company
   title: ''
   type: BlogRSS
@@ -289,12 +299,32 @@ common:
   title: ''
   type: GettingStarted
   url: https://transcriptfetch.com/docs
+- group: commercial
+  href: https://artifacts.apis.io/transcriptfetch/terms/transcriptfetch-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/transcriptfetch-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/transcriptfetch/privacy/transcriptfetch-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/transcriptfetch-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/transcriptfetch/compliance/transcriptfetch-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/transcriptfetch-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/transcriptfetch/eligibility/transcriptfetch-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/transcriptfetch-eligibility.yml
 created: '2026-09-09'
 description: Social video & audio to text API for builders. Returns timestamped, structured JSON transcripts for YouTube, TikTok, Instagram, Spotify, Apple Podcasts, and direct media files — captions when available, AI audio transcription as fallback — plus YouTube channel/playlist/search discovery. Delivered via REST and a hosted MCP server for LLM pipelines, RAG, and agents.
 finops:
 - has_sources: true
   method: derived
-  name: Transcriptfetch Finops
+  name: TranscriptFetch Finops
   primary_unit: credits
   service_category: ''
   slug: transcriptfetch-finops
@@ -314,18 +344,18 @@ overview: 'TranscriptFetch publishes 2 API contracts indexed on the [APIs.io](ht
   The TranscriptFetch catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  TranscriptFetch''s developer surface includes authentication, changelog, pricing, engineering blog, support, signup flow, getting-started guide, and 34 more developer resources.'
+  TranscriptFetch''s developer surface includes authentication, changelog, pricing, engineering blog, support, signup flow, getting-started guide, and 39 more developer resources.'
 plans:
-- name: Transcriptfetch Plans Pricing
+- name: TranscriptFetch Plans Pricing
   plan_count: 6
   slug: transcriptfetch-plans-pricing
-- name: Transcriptfetch Price Estimates
+- name: TranscriptFetch Price Estimates
   plan_count: 0
   slug: transcriptfetch-price-estimates
-random_paper: 12
+random_paper: 8
 rate_limits:
 - limit_count: 5
-  name: Transcriptfetch Rate Limits
+  name: TranscriptFetch Rate Limits
   slug: transcriptfetch-rate-limits
 rules:
 - authorship: generated
@@ -341,15 +371,32 @@ rules:
     warn: 1
   slug: transcriptfetch-rules
 scopes:
-- name: Transcriptfetch Scopes
+- name: TranscriptFetch Scopes
   scope_count: 6
   slug: transcriptfetch-scopes
   summary_line: 6 scopes
 score:
   band: exemplar
-  composite: 70.9
+  composite: 70.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 66.86
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.65
   coverage:
-    artifact_dirs: 28
+    artifact_dirs: 38
     catalog_earned: 61.5
     catalog_earned_first_party: 24.0
     catalog_gap: 53.5
@@ -357,18 +404,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 92.1
+    access_clarity: 89.4
     contract_governance: 31.8
-    contract_quality: 60.6
+    contract_quality: 62.4
     developer_ergonomics: 58.9
     discoverability: 63.3
-    operational_transparency: 89.5
+    operational_transparency: 88.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.9
+  previous_composite: 70.7
   provenance:
     conformance: first-party
     contracts:
@@ -384,8 +431,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -393,19 +440,19 @@ score:
 screenshot: https://apis.io/screenshots/transcriptfetch/transcriptfetch-2026-10-11T131133.png
 security:
 - kind: authentication
-  name: Transcriptfetch Authentication
+  name: TranscriptFetch Authentication
   slug: transcriptfetch-authentication
   summary_line: http/oauth2 (MCP surface) · 2 schemes
 - kind: domain-security
-  name: Transcriptfetch Domain Security
+  name: TranscriptFetch Domain Security
   slug: transcriptfetch-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Transcriptfetch Vulnerability Disclosure
+  name: TranscriptFetch Vulnerability Disclosure
   slug: transcriptfetch-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Transcriptfetch Trust Center
+  name: TranscriptFetch Trust Center
   slug: transcriptfetch-trust-center
   summary_line: trust center published
 skill_count: 3
@@ -426,7 +473,7 @@ tags:
 - Instagram
 - Podcasts
 - MCP
-- Llms.txt
+- llms.txt
 - OpenAPI
 - Transcription
 - Video

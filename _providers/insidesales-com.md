@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.0
-  scored_at: '2026-11-06'
+  score: 4.9
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Access-key protected HTTP API that lets an organization or a third-party application download call recordings produced by Playbooks, and — with the second permission enabled — start and pause recordin
@@ -144,6 +148,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/insidesales-com-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/insidesales-com/terms/insidesales-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/insidesales-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/insidesales-com/privacy/insidesales-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/insidesales-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/insidesales-com/compliance/insidesales-com-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/insidesales-com-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/insidesales-com/eligibility/insidesales-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/insidesales-com-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/insidesales-com/data-license/insidesales-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/insidesales-com-data-license.yml
 created: '2026-08-23'
 description: 'InsideSales — branded XANT from 2019 until Aurea Software (ESW Capital) acquired the company in August 2021 and revived the original name — sells Playbooks, an AI-assisted sales engagement platform that layers cadence, automation, prioritization, scoring and call recording on top of a customer''s existing CRM (Salesforce, Microsoft Dynamics, SAP) rather than replacing it. Its only publicly documented programmable surface is the Playbooks Call Recording API, an access-key protected service for downloading call recordings by Call Detail Record (CDR) ID and for starting/pausing recording from third-party applications; the company also publishes a first-party React UI component library on npm and GitHub. The developer surface is materially decayed: the API reference host and the call-recording host named in the company''s own documentation no longer resolve in DNS, product release notes stop in July 2021, and the Atlassian status page is titled "Deprecated InsideSales".'
 image: https://www.insidesales.com/wp-content/uploads/2020/03/InsideSales_Logo_Web.png
@@ -155,21 +184,32 @@ network: true
 overview: 'InsideSales (XANT / InsideSales.com) is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Sales, Sales Engagement, Sales Automation, and CRM.
 
 
-  InsideSales (XANT / InsideSales.com)''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, changelog, authentication, and 15 more developer resources.'
+  InsideSales (XANT / InsideSales.com)''s developer surface includes documentation, getting-started guide, support, engineering blog, pricing, changelog, authentication, and 20 more developer resources.'
 plans:
-- name: Insidesales Com Plans Pricing
+- name: InsideSales (XANT / InsideSales.com) Plans Pricing
   plan_count: 0
   slug: insidesales-com-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 0
-  name: Insidesales Com Rate Limits
+  name: InsideSales (XANT / InsideSales.com) Rate Limits
   slug: insidesales-com-rate-limits
 score:
   band: thin
-  composite: 31.1
+  composite: 32.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 31.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.01
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -177,13 +217,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 48.9
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 66.1
-    operational_transparency: 34.2
-  previous_composite: 31.1
+    operational_transparency: 33.3
+  previous_composite: 32.0
   provenance:
     conformance: first-party
   regulatory:
@@ -195,9 +235,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 27.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -206,11 +246,11 @@ score:
 screenshot: https://apis.io/screenshots/insidesales-com/insidesales-com-2026-09-02T145900.png
 security:
 - kind: authentication
-  name: Insidesales Com Authentication
+  name: InsideSales (XANT / InsideSales.com) Authentication
   slug: insidesales-com-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Insidesales Com Domain Security
+  name: InsideSales (XANT / InsideSales.com) Domain Security
   slug: insidesales-com-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: insidesales-com

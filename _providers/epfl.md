@@ -21,28 +21,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.3
-  scored_at: '2026-11-06'
+  score: 28.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Epfl Agentic Access
+  name: EPFL Agentic Access
   operation_count: 30
   slug: epfl-agentic-access
   summary_line: 30 operations
@@ -76,8 +80,8 @@ apis:
 - description: EPFL's library discovery and resolution run on Ex Libris Primo VE with Alma behind it, delivered through SLSP (Swiss Library Service Platform). EPFL's holdings, EPFL's patrons, EPFL's branded entry po
   name: EPFL Library Discovery on swisscovery (Ex Libris, tenant)
   slug: swisscovery-library
-- baseURL: https://actu.epfl.ch/api/v1/
-  baseurl_source: declared
+- baseURL: https://getprime.epfl.ch
+  baseurl_source: contract
   description: The Primers API from EPFL — 1 operation(s) for primers.
   name: EPFL Primers API
   slug: epfl-primers-api
@@ -270,20 +274,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/epfl/privacy/epfl-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/epfl-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/epfl/ai-preferences/epfl-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/epfl-ai-preferences.yml
 created: '2026-06-03'
 description: 'EPFL (École polytechnique fédérale de Lausanne) is a Swiss federal institute of technology in Lausanne and one of the two federal technical universities in the ETH Domain. Measured on what it actually operates rather than what runs under its name, EPFL is unusual among research universities: it runs FOUR public, unauthenticated APIs on its own registrable domain. The Actu news API (actu.epfl.ch) and the Memento events API (memento.epfl.ch) are Django REST Framework services with live interactive CoreAPI documentation; Infoscience (infoscience.epfl.ch) is EPFL''s self-hosted DSpace-CRIS repository serving a HAL/HATEOAS REST API and a working OAI-PMH provider; and GETprime (getprime.epfl.ch), from the Gene Expression Core Facility, answers primer-design queries over HTTP. EPFL publishes no OpenAPI for any of them and operates no developer portal, no API gateway (api.epfl.ch resolves only to RFC 1918 space), no plans, no rate-limit documentation and no deprecation policy — every
   OpenAPI in this repo is derived by API Evangelist and marked as such. Its library discovery runs on Ex Libris Primo/Alma through the SLSP consortium and its identity provider endpoint is hosted by SWITCH edu-ID; both are recorded here as tenant relationships, not as EPFL engineering. There is no public course-catalog or timetable API.'
 examples:
 - key_count: 4
-  name: Epfl Listevents Example
+  name: EPFL Listevents Example
   slug: epfl-listEvents-example
 - key_count: 4
-  name: Epfl Listnews Example
+  name: EPFL Listnews Example
   slug: epfl-listNews-example
 finops:
 - has_sources: true
   method: generated
-  name: Epfl Finops
+  name: EPFL Finops
   primary_unit: ''
   service_category: Education
   slug: epfl-finops
@@ -297,10 +311,10 @@ json_schemas:
   property_count: 26
   slug: epfl-news
 json_structures:
-- name: Epfl Event Structure
+- name: EPFL Event Structure
   property_count: 25
   slug: epfl-event-structure
-- name: Epfl News Structure
+- name: EPFL News Structure
   property_count: 21
   slug: epfl-news-structure
 jsonld:
@@ -313,21 +327,21 @@ modified: '2026-08-19'
 name: EPFL
 nav: Providers
 network: true
-overview: 'EPFL publishes 9 API contracts indexed on the [APIs.io](https://apis.io/) network, including Actu News API, Memento Events API, Primers API, and 6 more. Tagged areas include University, Higher Education, Education, Technical University, and Research.
+overview: 'EPFL publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 9 APIs, including Actu News API, Memento Events API, Primers API, and 6 more. Tagged areas include University, Higher Education, Education, Technical University, and Research.
 
 
   The EPFL catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  EPFL''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 27 more developer resources.'
+  EPFL''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 29 more developer resources.'
 plans:
-- name: Epfl Plans Pricing
+- name: EPFL Plans Pricing
   plan_count: 2
   slug: epfl-plans-pricing
-random_paper: 15
+random_paper: 7
 rate_limits:
 - limit_count: 1
-  name: Epfl Rate Limits
+  name: EPFL Rate Limits
   slug: epfl-rate-limits
 rules:
 - authorship: generated
@@ -353,15 +367,26 @@ rules:
     warn: 3
   slug: epfl-rules
 scopes:
-- name: Epfl Scopes
+- name: EPFL Scopes
   scope_count: 0
   slug: epfl-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
   band: thin
-  composite: 37.4
+  composite: 38.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    base: 34.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.09
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 26
     catalog_earned: 62.0
     catalog_earned_first_party: 8.0
     catalog_gap: 53.0
@@ -369,12 +394,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 31.8
-    contract_quality: 24.6
+    contract_quality: 26.7
     developer_ergonomics: 35.7
     discoverability: 73.2
-    operational_transparency: 34.2
+    operational_transparency: 33.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -383,7 +408,13 @@ score:
     regions:
     - dach
     - europe
-  previous_composite: 37.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 38.1
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -398,8 +429,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -408,15 +439,15 @@ score:
 screenshot: https://apis.io/screenshots/epfl/epfl-2026-06-20T180750.png
 security:
 - kind: authentication
-  name: Epfl Authentication
+  name: EPFL Authentication
   slug: epfl-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Epfl Domain Security
+  name: EPFL Domain Security
   slug: epfl-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Epfl Vulnerability Disclosure
+  name: EPFL Vulnerability Disclosure
   slug: epfl-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: epfl

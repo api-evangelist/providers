@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.2
-  scored_at: '2026-11-06'
+  score: 16.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 14
   human_in_the_loop: 2
@@ -95,7 +99,7 @@ apis:
   description: The Task Managers API from Apache Flink — 6 operation(s) for task managers.
   name: Apache Flink Task Managers API
   slug: apache-flink-task-managers-api
-artifact_total: 445
+artifact_total: 465
 collections:
 - collection_type: open
   name: Flink JobManager REST Cluster API
@@ -213,6 +217,16 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/apache-flink-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/apache-flink/terms/apache-flink-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/apache-flink-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/apache-flink/data-license/apache-flink-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/apache-flink-data-license.yml
 created: '2024-01-01'
 description: Apache Flink is a framework and distributed processing engine for stateful computations over unbounded and bounded data streams. It provides a REST API for job management, cluster operations, metrics collection, and checkpoint management for real-time streaming and batch processing workloads.
 examples:
@@ -656,6 +670,66 @@ integrations:
 - description: Kinesis source and sink connectors for AWS-native streaming pipelines.
   name: Amazon Kinesis
 json_schemas:
+- name: AggregatedMetricsResponseBody
+  property_count: 0
+  slug: apache-flink-aggregated-metrics-response-body
+- name: AsynchronousOperationResult
+  property_count: 2
+  slug: apache-flink-asynchronous-operation-result
+- name: ClusterDataSetListResponseBody
+  property_count: 1
+  slug: apache-flink-cluster-data-set-list-response-body
+- name: ClusterOverviewWithVersion
+  property_count: 11
+  slug: apache-flink-cluster-overview-with-version
+- name: ConfigurationInfoEntry
+  property_count: 2
+  slug: apache-flink-configuration-info-entry
+- name: DashboardConfiguration
+  property_count: 6
+  slug: apache-flink-dashboard-configuration
+- name: EnvironmentInfo
+  property_count: 2
+  slug: apache-flink-environment-info
+- name: JarListInfo
+  property_count: 2
+  slug: apache-flink-jar-list-info
+- name: JarPlanRequestBody
+  property_count: 5
+  slug: apache-flink-jar-plan-request-body
+- name: JarRunRequestBody
+  property_count: 9
+  slug: apache-flink-jar-run-request-body
+- name: JarRunResponseBody
+  property_count: 1
+  slug: apache-flink-jar-run-response-body
+- name: JarUploadResponseBody
+  property_count: 2
+  slug: apache-flink-jar-upload-response-body
+- name: JobPlanInfo
+  property_count: 1
+  slug: apache-flink-job-plan-info
+- name: LogListInfo
+  property_count: 1
+  slug: apache-flink-log-list-info
+- name: MetricCollectionResponseBody
+  property_count: 1
+  slug: apache-flink-metric-collection-response-body
+- name: SavepointDisposalRequest
+  property_count: 1
+  slug: apache-flink-savepoint-disposal-request
+- name: TaskManagerDetailsInfo
+  property_count: 14
+  slug: apache-flink-task-manager-details-info
+- name: TaskManagersInfo
+  property_count: 1
+  slug: apache-flink-task-managers-info
+- name: ThreadDumpInfo
+  property_count: 1
+  slug: apache-flink-thread-dump-info
+- name: TriggerResponse
+  property_count: 1
+  slug: apache-flink-trigger-response
 - name: AggregatedMetricsResponseBody
   property_count: 0
   slug: flink-rest-aggregated-metrics-response-body
@@ -1459,18 +1533,18 @@ modified: '2026-05-19'
 name: Apache Flink
 nav: Providers
 network: true
-overview: 'Apache Flink publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Cluster API, Config API, Datasets API, and 7 more. Tagged areas include Apache Flink, Apache, Batch Processing, Big Data, and Open Source.
+overview: 'Apache Flink publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Cluster API, Config API, Datasets API, and 7 more. Tagged areas include Apache Flink, Apache, Batch Processing, Big Data, and Open Source.
 
 
   The Apache Flink catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Apache Flink''s developer surface includes getting-started guide, engineering blog, support, training material, Stack Overflow tag, and 15 more developer resources.'
+  Apache Flink''s developer surface includes getting-started guide, engineering blog, support, training material, Stack Overflow tag, and 17 more developer resources.'
 plans:
 - name: Apache Flink Plans Pricing
   plan_count: 3
   slug: apache-flink-plans-pricing
-random_paper: 11
+random_paper: 17
 rate_limits:
 - limit_count: 5
   name: Apache Flink Rate Limits
@@ -1501,26 +1575,48 @@ rules:
   slug: apache-flink-spectral-rules
 score:
   band: thin
-  composite: 29.4
+  composite: 31.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    - against: base
+      contribution: 0.85
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 31.54
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 31.92
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 63.4
+    artifact_dirs: 21
+    catalog_earned: 67.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 51.6
+    catalog_gap: 48.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 12.8
     contract_governance: 27.3
-    contract_quality: 48.5
+    contract_quality: 55.5
     developer_ergonomics: 16.7
     discoverability: 57.1
-    operational_transparency: 21.1
+    operational_transparency: 21.4
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 29.4
+  previous_composite: 31.9
   provenance:
     agentic_access: derived
     contracts:
@@ -1534,8 +1630,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

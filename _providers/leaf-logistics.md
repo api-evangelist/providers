@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The API behind the Leaf Logistics platform. api.leaflogistics.com runs Hasura GraphQL Engine v2.35.1 (community edition, pro-lite console) and exposes a GraphQL endpoint at /v1/graphql plus a Hasura R
@@ -130,6 +134,16 @@ common:
   title: ''
   type: Packages
   url: packages/leaf-logistics-packages.yml
+- group: commercial
+  href: https://artifacts.apis.io/leaf-logistics/terms/leaf-logistics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/leaf-logistics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/leaf-logistics/privacy/leaf-logistics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/leaf-logistics-privacy-policy.yml
 coverage:
   checked: '2026-08-25'
   detail: Leaf runs a real Hasura GraphQL Engine v2.35.1 at api.leaflogistics.com, but /v1/graphql refuses anonymous introspection with "Missing 'Authorization' or 'Cookie' header in JWT authentication mode" and there is no developer site of any kind — /developers/, /api/ and /pricing/ do not exist and docs.leaflogistics.com does not resolve — so a "Get Started" contact form is the only route to the contract.
@@ -156,21 +170,32 @@ network: true
 overview: 'Leaf Logistics is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Logistics, Freight, Transportation, Supply Chain, and Shipping.
 
 
-  Leaf Logistics'' developer surface includes engineering blog, support, signup flow, YouTube channel, and 15 more developer resources.'
+  Leaf Logistics'' developer surface includes engineering blog, support, signup flow, YouTube channel, and 17 more developer resources.'
 plans:
 - name: Leaf Logistics Plans Pricing
   plan_count: 0
   slug: leaf-logistics-plans-pricing
-random_paper: 14
+random_paper: 0
 rate_limits:
 - limit_count: 0
   name: Leaf Logistics Rate Limits
   slug: leaf-logistics-rate-limits
 score:
   band: emerging
-  composite: 20.9
+  composite: 20.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 20.01
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 20.54
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 17
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -178,11 +203,11 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 36.2
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 19.0
-    discoverability: 67.0
+    discoverability: 67.9
     operational_transparency: 0.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
@@ -191,7 +216,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 20.9
+  previous_composite: 20.5
   provenance:
     conformance: first-party
   regulatory:
@@ -199,9 +224,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

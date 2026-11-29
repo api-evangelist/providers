@@ -1,13 +1,12 @@
 ---
 access_model:
-  confidence: low
-  label: Unknown
+  confidence: medium
+  label: Free registration · gated terminology content
   onboarding: unknown
   pricing: unknown
   public: false
   source:
-  - authentication
-  - security
+  - review
   trial: false
   try_now: false
 agent_readiness:
@@ -20,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -34,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.5
-  scored_at: '2026-11-06'
+  score: 20.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -230,6 +233,11 @@ common:
   title: ''
   type: About
   url: https://www.infoway-inforoute.ca/en/about-us
+- group: other
+  href: https://artifacts.apis.io/canada-health-infoway/privacy/canada-health-infoway-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/canada-health-infoway-privacy-policy.yml
 created: '2026-07-24'
 description: Canada Health Infoway is an independent, federally funded not-for-profit organization that leads the adoption of digital health and pan-Canadian interoperability across Canada's province- and territory-fragmented healthcare system. Infoway stewards the pan-Canadian FHIR interoperability specifications - CA Core+ and the CA Baseline profiles developed with the Canadian Institute for Health Information (CIHI) - and operates the Canadian FHIR Registry, the Canadian URI Registry, and a national Terminology Gateway. Its developer-facing API surface, published through the Accelero developer portal, is a HAPI-FHIR R4 (4.0.1) Terminology Service exposing CodeSystem, ValueSet, and ConceptMap resources with $lookup, $expand, $translate, and $validate-code operations, alongside a companion RESTful Terminology API for browsing code systems, subsets, maps, and packages. Infoway is a standards steward and terminology infrastructure operator for the Canadian market rather than a commercial
   clinical-data platform; the terminology content APIs are gated behind free registration and a session/token login, while the FHIR CapabilityStatement is served anonymously.
@@ -239,14 +247,14 @@ modified: '2026-07-24'
 name: Canada Health Infoway
 nav: Providers
 network: true
-overview: 'Canada Health Infoway publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Code System API, Concept Map API, Maps API, and 8 more. Tagged areas include Healthcare, Canada, FHIR, HL7, and Interoperability.
+overview: 'Canada Health Infoway publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Code System API, Concept Map API, Maps API, and 8 more. Tagged areas include Healthcare, Canada, FHIR, HL7, and Interoperability.
 
 
   The Canada Health Infoway catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Canada Health Infoway''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, and 20 more developer resources.'
-random_paper: 21
+  Canada Health Infoway''s developer surface includes authentication, documentation, API reference, signup flow, engineering blog, and 21 more developer resources.'
+random_paper: 5
 rules:
 - authorship: generated
   effective_rule_count: 90
@@ -262,22 +270,39 @@ rules:
   slug: canada-health-infoway-rules
 score:
   band: developing
-  composite: 41.1
+  composite: 39.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 12.1
+      score: 19.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.45
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.85
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 29
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.3
+  delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 31.9
     contract_governance: 31.8
     contract_quality: 50.2
     developer_ergonomics: 42.3
     discoverability: 73.2
-    operational_transparency: 7.9
+    operational_transparency: 7.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -285,7 +310,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 40.8
+  previous_composite: 39.9
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -301,9 +326,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 19.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

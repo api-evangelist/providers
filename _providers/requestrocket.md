@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 31.7
-  scored_at: '2026-11-06'
+  score: 31.0
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for RequestRocket platform providing access control and security features.
@@ -168,6 +172,21 @@ common:
   title: ''
   type: Login
   url: https://app.requestrocket.com/login
+- group: commercial
+  href: https://artifacts.apis.io/requestrocket/terms/requestrocket-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/requestrocket-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/requestrocket/privacy/requestrocket-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/requestrocket-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/requestrocket/eligibility/requestrocket-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/requestrocket-eligibility.yml
 coverage:
   checked: '2026-10-18'
   detail: OpenAPI spec at https://api.requestrocket.com/openapi.json returns 401 Unauthorized, requiring authentication.
@@ -214,12 +233,12 @@ overview: 'RequestRocket is listed with 2 APIs on the [APIs.io](https://apis.io/
   The RequestRocket catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  RequestRocket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 19 more developer resources.'
+  RequestRocket''s developer surface includes authentication, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 22 more developer resources.'
 plans:
-- name: Requestrocket Plans Pricing
+- name: RequestRocket Plans Pricing
   plan_count: 6
   slug: requestrocket-plans-pricing
-random_paper: 9
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 88
@@ -234,24 +253,35 @@ rules:
     warn: 1
   slug: requestrocket-rules
 score:
-  band: thin
-  composite: 37.9
+  band: developing
+  composite: 46.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.01
+      facet: regulatory
+      mean: 15.1
+      score: 21.8
+      weight: 0.15
+    base: 45.88
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.89
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 25
     catalog_earned: 74.8
     catalog_earned_first_party: 12.0
     catalog_gap: 40.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 85.1
     contract_governance: 22.0
-    contract_quality: 26.3
-    developer_ergonomics: 29.8
+    contract_quality: 30.1
+    developer_ergonomics: 47.6
     discoverability: 73.2
-    operational_transparency: 15.8
-  previous_composite: 46.4
+    operational_transparency: 14.3
+  previous_composite: 46.9
   provenance:
     conformance: derived
     contracts:
@@ -265,27 +295,28 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 21.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 21.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/requestrocket/requestrocket-2026-11-03T142403.png
 security:
 - kind: authentication
-  name: Requestrocket Authentication
+  name: RequestRocket Authentication
   slug: requestrocket-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Requestrocket Domain Security
+  name: RequestRocket Domain Security
   slug: requestrocket-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Requestrocket Trust Center
+  name: RequestRocket Trust Center
   slug: requestrocket-trust-center
-  summary_line: SOC 2, ISO 27001, HIPAA, GDPR
+  summary_line: SOC 2, ISO 27001, GDPR
 slug: requestrocket
 tags:
 - Company

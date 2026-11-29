@@ -13,7 +13,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -22,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -36,14 +38,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.9
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 13
   human_in_the_loop: 0
-  name: Bigone Agentic Access
+  name: BigONE Agentic Access
   operation_count: 50
   slug: bigone-agentic-access
   summary_line: 50 operations · 13 acting
@@ -52,8 +55,8 @@ apis:
 - description: Real-time spot market data and private order/account streams at wss://api.big.one/ws/v2 (JSON or protobuf messages, defined in the published websocket.proto), plus contract streams at wss://api.big.on
   name: BigONE WebSocket API
   slug: bigone-websocket-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/api/contract/v2
+  baseurl_source: contract
   description: Account Balance
   name: BigONE Account API
   slug: bigone-account-api
@@ -62,8 +65,8 @@ apis:
   description: Wallet Assets
   name: BigONE Asset API
   slug: bigone-asset-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/sapi/v1/convert
+  baseurl_source: contract
   description: Asset information
   name: BigONE Assets API
   slug: bigone-assets-api
@@ -77,13 +80,13 @@ apis:
   description: Funding Account Balances
   name: BigONE Funding Account API
   slug: bigone-funding-account-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/api/contract/v2
+  baseurl_source: contract
   description: Public Market Data
   name: BigONE Market Data API
   slug: bigone-market-data-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/api/contract/v2
+  baseurl_source: contract
   description: Order Management
   name: BigONE Order API
   slug: bigone-order-api
@@ -92,28 +95,28 @@ apis:
   description: The Ping API from BigONE — 1 operation(s) for ping.
   name: BigONE Ping API
   slug: bigone-ping-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/api/contract/v2
+  baseurl_source: contract
   description: Position Management
   name: BigONE Position API
   slug: bigone-position-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/sapi/v1/convert
+  baseurl_source: contract
   description: Get quotes for conversion
   name: BigONE Quote API
   slug: bigone-quote-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/sapi/v1/convert
+  baseurl_source: contract
   description: Trading range limits
   name: BigONE Ranges API
   slug: bigone-ranges-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/api/contract/v2
+  baseurl_source: contract
   description: Trade History
   name: BigONE Trade API
   slug: bigone-trade-api
-- baseURL: https://api.big.one/api/v3
-  baseurl_source: declared
+- baseURL: https://api.big.one/sapi/v1/convert
+  baseurl_source: contract
   description: Execute and manage trades
   name: BigONE Trades API
   slug: bigone-trades-api
@@ -127,8 +130,13 @@ apis:
   description: Wallet Withdrawals
   name: BigONE Withdrawal API
   slug: bigone-withdrawal-api
-artifact_total: 46
+artifact_total: 47
 common:
+- group: other
+  href: https://artifacts.apis.io/bigone/capabilities/bigone-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/bigone-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/bigone/skills/_index.yml
   title: ''
@@ -332,6 +340,9 @@ json_schemas:
 - name: Position
   property_count: 30
   slug: bigone-position
+- name: SpotAccount
+  property_count: 3
+  slug: bigone-spot-account
 - name: Ticker
   property_count: 9
   slug: bigone-ticker
@@ -357,17 +368,17 @@ modified: '2026-10-13'
 name: BigONE
 nav: Providers
 network: true
-overview: 'BigONE publishes 16 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, Asset API, Assets API, and 13 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Derivatives.
+overview: 'BigONE publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 16 APIs, including Account API, Asset API, Assets API, and 13 more. Tagged areas include Company, Cryptocurrency, Exchange, Trading, and Derivatives.
 
 
   The BigONE catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  BigONE''s developer surface includes changelog, authentication, documentation, getting-started guide, support, YouTube channel, and 26 more developer resources.'
+  BigONE''s developer surface includes changelog, authentication, documentation, getting-started guide, support, YouTube channel, and 27 more developer resources.'
 random_paper: 4
 rate_limits:
 - limit_count: 2
-  name: Bigone Rate Limits
+  name: BigONE Rate Limits
   slug: bigone-rate-limits
 rules:
 - authorship: generated
@@ -383,24 +394,47 @@ rules:
     warn: 2
   slug: bigone-rules
 score:
-  band: thin
-  composite: 34.5
+  band: developing
+  composite: 40.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.56
+      facet: regulatory
+      mean: 20.6
+      score: 10.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.77
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 27
     catalog_earned: 73.8
     catalog_earned_first_party: 8.0
     catalog_gap: 41.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -6.2
+  delta: 0.0
   facets:
     access_clarity: 0.0
     contract_governance: 22.0
-    contract_quality: 62.2
-    developer_ergonomics: 32.7
+    contract_quality: 68.0
+    developer_ergonomics: 56.5
     discoverability: 71.4
-    operational_transparency: 31.6
-  previous_composite: 40.7
+    operational_transparency: 38.1
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 40.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -416,21 +450,21 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 15.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 10.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0
 screenshot: https://apis.io/screenshots/bigone/bigone-2026-11-03T121718.png
 security:
 - kind: authentication
-  name: Bigone Authentication
+  name: BigONE Authentication
   slug: bigone-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Bigone Domain Security
+  name: BigONE Domain Security
   slug: bigone-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 skill_count: 2

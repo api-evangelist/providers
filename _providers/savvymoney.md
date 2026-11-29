@@ -20,16 +20,19 @@ agent_readiness:
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: served
+    auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: true
+    dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 16.2
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: JWT-based Single Sign-On REST API that lets a partner's online or mobile banking platform transfer an authenticated member into SavvyMoney without a second set of credentials. Publicly documented oper
@@ -164,6 +168,31 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/savvymoney-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/savvymoney/terms/savvymoney-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/savvymoney-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/savvymoney/privacy/savvymoney-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/savvymoney-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/savvymoney/eligibility/savvymoney-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/savvymoney-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/savvymoney/ai-preferences/savvymoney-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/savvymoney-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/savvymoney/data-license/savvymoney-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/savvymoney-data-license.yml
 created: '2026-08-26'
 description: 'SavvyMoney is a Dublin, California based financial technology company that supplies credit score, credit monitoring, financial wellness, pre-qualified offer and digital account-opening software to banks and credit unions. Its platform is delivered embedded inside a financial institution''s existing online and mobile banking rather than as a standalone destination, and SavvyMoney states it is live across 70+ pre-built integrations spanning 40+ digital banking platforms including Alkami, Fiserv, Q2, Lumin and Candescent. The technical surface partners integrate against is a partner-scoped REST API on creditscore.savvymoney.com: a JWT-based Single Sign-On API (authenticate, sign-on, optional browser fingerprint, prolong, log off, and a RelayPost form endpoint) that hands a partner''s authenticated member into SavvyMoney without a second credential, plus an External Credit API that returns User Status and User Credit Score data so the partner can render score, score change and
   monitoring alerts in its own UI. Embeddable iFrame widgets (score widget, offer widget, desktop and mobile dashboards) are published alongside the API, and a documented beta environment runs at creditscoretest.savvymoney.com. Credentials, the full API document and the partner hub are gated behind a partner agreement; no OpenAPI, AsyncAPI, SDK, MCP server or agent card is published publicly.'
@@ -176,26 +205,37 @@ network: true
 overview: 'SavvyMoney is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Financial Services, Credit Score, Credit Monitoring, and Financial Wellness.
 
 
-  SavvyMoney''s developer surface includes documentation, support, engineering blog, signup flow, changelog, and 20 more developer resources.'
+  SavvyMoney''s developer surface includes documentation, support, engineering blog, signup flow, changelog, and 25 more developer resources.'
 plans:
-- name: Savvymoney Plans Pricing
+- name: SavvyMoney Plans Pricing
   plan_count: 0
   slug: savvymoney-plans-pricing
-random_paper: 17
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Savvymoney Rate Limits
+  name: SavvyMoney Rate Limits
   slug: savvymoney-rate-limits
 scopes:
-- name: Savvymoney Scopes
+- name: SavvyMoney Scopes
   scope_count: 36
   slug: savvymoney-scopes
   summary_line: 36 scopes
 score:
   band: thin
-  composite: 37.9
+  composite: 38.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.92
+      facet: regulatory
+      mean: 20.4
+      score: 46.5
+      weight: 0.15
+    base: 34.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.47
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -203,13 +243,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 50.0
+    access_clarity: 55.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 42.1
-  previous_composite: 37.9
+    operational_transparency: 38.1
+  previous_composite: 38.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -219,8 +259,8 @@ score:
     regime: Banking & Open Finance
     regime_id: banking_open_finance
     score: 46.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -229,19 +269,19 @@ score:
 screenshot: https://apis.io/screenshots/savvymoney/savvymoney-2026-09-02T154453.png
 security:
 - kind: authentication
-  name: Savvymoney Authentication
+  name: SavvyMoney Authentication
   slug: savvymoney-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Savvymoney Domain Security
+  name: SavvyMoney Domain Security
   slug: savvymoney-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Savvymoney Vulnerability Disclosure
+  name: SavvyMoney Vulnerability Disclosure
   slug: savvymoney-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Savvymoney Trust Center
+  name: SavvyMoney Trust Center
   slug: savvymoney-trust-center
   summary_line: SOC 2 Type 2, CSA STAR Level 1, CSA STAR Level 2, CSA Trusted Cloud Provider, TRUSTe
 slug: savvymoney

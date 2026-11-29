@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 2.5
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 5
 collections:
@@ -95,7 +99,7 @@ description: The Defense Finance and Accounting Service (DFAS) is the agency wit
 finops:
 - has_sources: false
   method: generated
-  name: Defense Finance Accounting Service Finops
+  name: Defense Finance and Accounting Service Finops
   primary_unit: ''
   service_category: API
   slug: defense-finance-accounting-service-finops
@@ -108,17 +112,28 @@ nav: Providers
 network: true
 overview: Defense Finance and Accounting Service is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Federal Government, Defense, Department of Defense, Finance, and Accounting.
 plans:
-- name: Defense Finance Accounting Service Plans Pricing
+- name: Defense Finance and Accounting Service Plans Pricing
   plan_count: 0
   slug: defense-finance-accounting-service-plans-pricing
-random_paper: 1
+random_paper: 3
 rate_limits:
 - limit_count: 0
-  name: Defense Finance Accounting Service Rate Limits
+  name: Defense Finance and Accounting Service Rate Limits
   slug: defense-finance-accounting-service-rate-limits
 score:
   band: minimal
-  composite: 3.7
+  composite: 2.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -2.0
+      facet: regulatory
+      mean: 13.3
+      score: 0.0
+      weight: 0.15
+    base: 4.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 2.83
   coverage:
     artifact_dirs: 9
     catalog_earned: 27.0
@@ -139,15 +154,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 3.7
+  previous_composite: 2.8
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 5.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 0.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -156,7 +172,7 @@ score:
 screenshot: https://apis.io/screenshots/defense-finance-accounting-service/defense-finance-accounting-service-2026-06-20T175832.png
 security:
 - kind: domain-security
-  name: Defense Finance Accounting Service Domain Security
+  name: Defense Finance and Accounting Service Domain Security
   slug: defense-finance-accounting-service-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: defense-finance-accounting-service

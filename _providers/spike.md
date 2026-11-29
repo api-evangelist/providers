@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -88,6 +92,26 @@ common:
   title: ''
   type: DomainSecurity
   url: security/spike-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/spike/terms/spike-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/spike-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/spike/privacy/spike-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/spike-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/spike/eligibility/spike-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/spike-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/spike/data-license/spike-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/spike-data-license.yml
 created: '2026-07-17'
 description: Spike is an AI-powered email and team collaboration platform that turns standard email accounts (Gmail, Outlook, IMAP) into a chat-like, conversational experience. Its consumer Email App reformats existing inboxes into threaded conversations, while Spike Teamspace is an end-to-end email and team-chat service with shared inboxes, channels, groups, collaborative docs, tasks, notes, and built-in video meetings. Spike layers AI features across the inbox for smart prioritization, thread summaries, and draft assistance. The company is a portfolio company of Insight Partners. As of this enrichment pass Spike ships consumer and team applications but publishes no public developer API, OpenAPI specification, or developer portal; the profile below captures its real product, security posture, and public link surface.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/spike.png
@@ -99,17 +123,28 @@ network: true
 overview: 'Spike is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Email, Collaboration, Team Chat, and Productivity.
 
 
-  Spike''s developer surface includes documentation, support, engineering blog, pricing, and 7 more developer resources.'
+  Spike''s developer surface includes documentation, support, engineering blog, pricing, and 11 more developer resources.'
 plans:
 - name: Spike Plans Pricing
   plan_count: 7
   slug: spike-plans-pricing
-random_paper: 12
+random_paper: 20
 score:
   band: emerging
   composite: 22.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.46
+      facet: regulatory
+      mean: 15.1
+      score: 18.2
+      weight: 0.15
+    base: 22.16
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 22.62
   coverage:
-    artifact_dirs: 6
+    artifact_dirs: 10
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -117,21 +152,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 63.8
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 16.7
     discoverability: 48.2
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   previous_composite: 22.6
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 18.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

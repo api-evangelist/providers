@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 20.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 5
   human_in_the_loop: 0
@@ -55,31 +59,97 @@ apis:
   baseurl_source: declared
   description: The Ecommerce API from Gelato — 4 operation(s) for ecommerce.
   name: Gelato Ecommerce API
+  phrasing_intents:
+  - id: listStoreProducts
+    intent: List a store's products
+    question: What products are in my connected store?
+  - id: getStoreProduct
+    intent: Get one product from a store
+    question: How do I look up a single product in my store?
+  - id: createProductFromTemplate
+    intent: Create a product from a template
+    question: How do I create a new product in my store from a template?
+  - id: getTemplate
+    intent: Get a product template
+    question: What does a product template contain?
+  phrasing_ops: 4
   slug: gelato-ecommerce-api
 - baseURL: https://order.gelatoapis.com
   baseurl_source: declared
   description: The Orders API from Gelato — 5 operation(s) for orders.
   name: Gelato Orders API
+  phrasing_intents:
+  - id: createOrder
+    intent: Place a print-on-demand order
+    question: How do I place a new order with Gelato for fulfillment?
+  - id: searchOrders
+    intent: Search orders by status, date or country
+    question: Which of my orders have not been fulfilled yet?
+  - id: quoteOrder
+    intent: Get a quote for products to a recipient
+    question: How much will it cost to ship these products to a recipient?
+  - id: getOrder
+    intent: Get an order's full details
+    question: What are the full details of a specific order?
+  - id: patchDraftOrder
+    intent: Convert a draft order into a regular order
+    question: How do I convert a draft order into a regular order?
+  - id: cancelOrder
+    intent: Cancel an order before production
+    question: Can I cancel an order that hasn't gone into production yet?
+  phrasing_ops: 6
   slug: gelato-orders-api
 - baseURL: https://order.gelatoapis.com
   baseurl_source: declared
   description: The Prices API from Gelato — 1 operation(s) for prices.
   name: Gelato Prices API
+  phrasing_intents:
+  - id: getProductPrices
+    intent: Get a product's prices
+    question: What does a product cost in a given country and currency?
+  phrasing_ops: 1
   slug: gelato-prices-api
 - baseURL: https://order.gelatoapis.com
   baseurl_source: declared
   description: The Product Catalog API from Gelato — 5 operation(s) for product catalog.
   name: Gelato Product Catalog API
+  phrasing_intents:
+  - id: listCatalogs
+    intent: List product catalogs
+    question: Which product catalogs are available to list products from?
+  - id: getCatalog
+    intent: Get a product catalog's attributes
+    question: What product attributes and their possible values does a catalog use?
+  - id: searchProducts
+    intent: Search products in a catalog
+    question: How do I find products in a catalog that match certain attribute values?
+  - id: getProduct
+    intent: Get a product's details
+    question: What are the details of a specific product?
+  - id: getCoverDimensions
+    intent: Get cover dimensions of a multi-page product
+    question: How big is the cover of a photo book with a given number of pages?
+  phrasing_ops: 5
   slug: gelato-product-catalog-api
 - baseURL: https://order.gelatoapis.com
   baseurl_source: declared
   description: The Shipment API from Gelato — 1 operation(s) for shipment.
   name: Gelato Shipment API
+  phrasing_intents:
+  - id: listShipmentMethods
+    intent: List available shipment methods
+    question: Which shipping methods does Gelato offer?
+  phrasing_ops: 1
   slug: gelato-shipment-api
 - baseURL: https://order.gelatoapis.com
   baseurl_source: declared
   description: The Stock API from Gelato — 1 operation(s) for stock.
   name: Gelato Stock API
+  phrasing_intents:
+  - id: getStockRegionAvailability
+    intent: Check stock availability across regions
+    question: Which production regions have stock for my products?
+  phrasing_ops: 1
   slug: gelato-stock-api
 artifact_total: 21
 collections:
@@ -177,7 +247,7 @@ modified: '2026-10-06'
 name: Gelato
 nav: Providers
 network: true
-overview: 'Gelato publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ecommerce API, Orders API, Prices API, and 3 more. Tagged areas include Print on Demand, E-Commerce, Fulfillment, Distributed Production, and Order.
+overview: 'Gelato publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Ecommerce API, Orders API, Prices API, and 3 more. Tagged areas include Print on Demand, E-Commerce, Fulfillment, Distributed Production, and Order.
 
 
   The Gelato catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -208,9 +278,26 @@ rules:
   slug: gelato-rules
 score:
   band: thin
-  composite: 30.1
+  composite: 30.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.38
+      facet: regulatory
+      mean: 15.1
+      score: 17.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 30.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.64
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -218,13 +305,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 13.6
-    contract_quality: 48.1
+    contract_quality: 52.3
     developer_ergonomics: 31.0
     discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 30.1
+    operational_transparency: 16.7
+  previous_composite: 30.6
   provenance:
     agentic_access: derived
     contracts:
@@ -238,8 +325,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 17.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

@@ -15,22 +15,25 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: negotiable
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: documented
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,35 +41,86 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.4
-  scored_at: '2026-11-06'
+  score: 34.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 2
+- acting_count: 21
   human_in_the_loop: 0
   name: Google Books Agentic Access
-  operation_count: 8
+  operation_count: 51
   slug: google-books-agentic-access
-  summary_line: 8 operations · 2 acting
-api_count: 1
+  summary_line: 51 operations · 21 acting
+api_count: 13
 apis:
-- baseURL: https://www.googleapis.com/books/v1
-  baseurl_source: declared
-  description: The Users API from Google Books — 3 operation(s) for users.
-  name: Google Books Users API
-  slug: google-books-users-api
 - baseURL: https://www.googleapis.com/books/v1
   baseurl_source: declared
   description: The Volumes API from Google Books — 2 operation(s) for volumes.
   name: Google Books Volumes API
   slug: google-books-volumes-api
-- baseURL: https://www.googleapis.com/books/v1
+- baseURL: https://books.googleapis.com
   baseurl_source: declared
-  description: The My Library API from Google Books — 3 operation(s) for my library.
-  name: Google Books My Library API
-  slug: google-books-my-library-api
-artifact_total: 18
+  description: The Bookshelves API from Google Books — 3 operation(s) for bookshelves.
+  name: Google Books Bookshelves API
+  slug: google-books-bookshelves-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Cloudloading API from Google Books — 3 operation(s) for cloudloading.
+  name: Google Books Cloudloading API
+  slug: google-books-cloudloading-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Dictionary API from Google Books — 1 operation(s) for dictionary.
+  name: Google Books Dictionary API
+  slug: google-books-dictionary-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Familysharing API from Google Books — 3 operation(s) for familysharing.
+  name: Google Books Familysharing API
+  slug: google-books-familysharing-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Layers API from Google Books — 6 operation(s) for layers.
+  name: Google Books Layers API
+  slug: google-books-layers-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Myconfig API from Google Books — 5 operation(s) for myconfig.
+  name: Google Books Myconfig API
+  slug: google-books-myconfig-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Notification API from Google Books — 1 operation(s) for notification.
+  name: Google Books Notification API
+  slug: google-books-notification-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Onboarding API from Google Books — 2 operation(s) for onboarding.
+  name: Google Books Onboarding API
+  slug: google-books-onboarding-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Personalizedstream API from Google Books — 1 operation(s) for personalizedstream.
+  name: Google Books Personalizedstream API
+  slug: google-books-personalizedstream-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Promooffer API from Google Books — 3 operation(s) for promooffer.
+  name: Google Books Promooffer API
+  slug: google-books-promooffer-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Series API from Google Books — 2 operation(s) for series.
+  name: Google Books Series API
+  slug: google-books-series-api
+- baseURL: https://books.googleapis.com
+  baseurl_source: declared
+  description: The Books Mylibrary API from Google Books — 12 operation(s) for books mylibrary.
+  name: Google Books Books Mylibrary API
+  slug: google-books-mylibrary-api
+artifact_total: 30
 collections:
 - collection_type: open
   name: Google Books API
@@ -81,6 +135,102 @@ collections:
   name: Google Books Mylibrary Volumes API
   slug: open-google-books-volumes-api
 common:
+- group: design
+  href: https://artifacts.apis.io/google-books/rules/google-books-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-books-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/rules/google-books-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/google-books-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/json-ld/google-books-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/google-books-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/google-books/vocabulary/google-books-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/google-books-vocabulary.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/data-model/google-books-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/google-books-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/conventions/google-books-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/google-books-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/lifecycle/google-books-lifecycle.yml
+  title: ''
+  type: Lifecycle
+  url: lifecycle/google-books-lifecycle.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/errors/google-books-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/google-books-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/google-books/conformance/google-books-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/google-books-conformance.yml
+- group: agent
+  href: https://artifacts.apis.io/google-books/llms/google-books-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/google-books-llms.txt
+- group: auth
+  href: https://artifacts.apis.io/google-books/well-known/google-books-security.txt
+  title: ''
+  type: SecurityTxt
+  url: well-known/google-books-security.txt
+- group: agent
+  href: https://artifacts.apis.io/google-books/well-known/google-books-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/google-books-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/google-books/hosts/google-books-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/google-books-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/google-books/integrations/google-books-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/google-books-integration-edges.yml
+- group: build
+  href: https://artifacts.apis.io/google-books/packages/google-books-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/google-books-packages.yml
+- group: build
+  href: https://artifacts.apis.io/google-books/packages/google-books-packages.yml
+  title: ''
+  type: Packages
+  url: packages/google-books-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://support.google.com/?utm_source=about&utm_medium=referral&utm_campaign=footer-link
+- group: auth
+  title: ''
+  type: Security
+  url: https://accounts.google.com/ServiceLogin?hl=en-US&continue=https://myaccount.google.com/intro/security
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://play.google.com/console/about/
+- group: start
+  title: ''
+  type: Login
+  url: https://accounts.google.com/v3/signin/identifier?continue=https://docs.google.com/&emr=1&followup=https://docs.google.com/&osid=1&passive=1209600&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S-1708942444:1794444122421735
 - group: commercial
   href: https://artifacts.apis.io/google-books/plans/google-books-plans-pricing.yml
   title: ''
@@ -138,6 +288,26 @@ common:
   title: ''
   type: JSONLD
   url: json-ld/books.jsonld
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developers.google.com/books/docs/overview
+- group: docs
+  title: ''
+  type: APIReference
+  url: https://developers.google.com/books/docs/v1/reference
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://developers.google.com/books/terms
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://policies.google.com/privacy
+- group: start
+  title: ''
+  type: DeveloperPortal
+  url: https://developers.google.com/books
 created: '2026-03-13'
 description: The Google Books API allows you to perform full-text searches and retrieve book information, viewability, and eBook availability. You can search for volumes, access detailed metadata including authors, publishers, and ISBNs, manage personal bookshelves, and determine content accessibility.
 finops:
@@ -158,23 +328,27 @@ jsonld:
   name: Books Context
   property_count: 1
   slug: books
+- class_count: 38
+  name: Google Books Context
+  property_count: 105
+  slug: google-books-context
 layout: provider
 modified: '2026-05-19'
 name: Google Books
 nav: Providers
 network: true
-overview: 'Google Books publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Users API, Volumes API, and My Library API. Tagged areas include Books, Ebooks, Google, Library, and Publishing.
+overview: 'Google Books is listed with 13 APIs on the [APIs.io](https://apis.io/) network, including Volumes API, Bookshelves API, Cloudloading API, and 10 more. Tagged areas include Books, Ebooks, Google, Library, and Publishing.
 
 
-  The Google Books catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Google Books catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Google Books'' developer surface includes authentication, getting-started guide, pricing, and 9 more developer resources.'
+  Google Books'' developer surface includes support, sandbox, authentication, getting-started guide, pricing, documentation, API reference, and 30 more developer resources.'
 plans:
 - name: Google Books Plans Pricing
   plan_count: 3
   slug: google-books-plans-pricing
-random_paper: 0
+random_paper: 2
 rate_limits:
 - limit_count: 5
   name: Google Books Rate Limits
@@ -191,45 +365,76 @@ rules:
     info: 2
     warn: 3
   slug: google-books-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: Google Books API Rules
+  rule_count: 65
+  severity_counts:
+    error: 52
+    hint: 0
+    info: 4
+    warn: 9
+  slug: google-books-rules
 scopes:
 - name: Google Books Scopes
   scope_count: 1
   slug: google-books-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: thin
-  composite: 34.1
+  band: strong
+  composite: 57.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.27
+      facet: regulatory
+      mean: 18.4
+      score: 40.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 54.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.45
   coverage:
-    artifact_dirs: 17
-    catalog_earned: 59.7
+    artifact_dirs: 32
+    catalog_earned: 68.2
     catalog_earned_first_party: 0.0
-    catalog_gap: 55.4
+    catalog_gap: 46.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 56.3
-    developer_ergonomics: 23.8
-    discoverability: 66.1
-    operational_transparency: 18.4
-  previous_composite: 34.1
+    access_clarity: 42.6
+    contract_governance: 22.0
+    contract_quality: 75.3
+    developer_ergonomics: 69.0
+    discoverability: 89.3
+    operational_transparency: 16.7
+  previous_composite: 57.5
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 3
+      marker_coverage: 81.3
+      total: 16
+    mcp: derived
   regulatory:
     applies: true
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 40.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

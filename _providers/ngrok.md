@@ -16,36 +16,41 @@ access_model:
   try_now: true
 agent_readiness:
   band: agent-ready
+  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: unknown
     agentic_access: derived
     agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
+    auth_clarity: served
+    consent_identity: signal
+    delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 50.2
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 79
   human_in_the_loop: 1
-  name: Ngrok Agentic Access
+  name: ngrok Agentic Access
   operation_count: 134
   slug: ngrok-agentic-access
   summary_line: 134 operations · 79 acting · 1 human-in-the-loop
@@ -462,12 +467,17 @@ common:
   title: ''
   type: LlmsText
   url: https://ngrok.com/llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/ngrok/data-license/ngrok-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ngrok-data-license.yml
 created: '2025-01-08'
 description: ngrok is a unified application delivery network for developers, providing secure tunnels, ingress-as-a-service, API gateway, and AI gateway capabilities. It enables developers to expose local services on the public internet, manage edge ingress, and route traffic to AI providers without redeploying applications. ngrok provides a unique URL for each tunnel, traffic policy controls, and a comprehensive REST API for programmatic management of all resources.
 finops:
 - has_sources: true
   method: derived
-  name: Ngrok Finops
+  name: ngrok Finops
   primary_unit: account
   service_category: ''
   slug: ngrok-finops
@@ -524,24 +534,24 @@ modified: '2026-05-30'
 name: ngrok
 nav: Providers
 network: true
-overview: 'ngrok publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Abuse Reports API, Agent Ingresses API, API Keys API, and 21 more. Tagged areas include AI Gateway, API Gateway, Compute, Developer Tools, and Gateways.
+overview: 'ngrok publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Abuse Reports API, Agent Ingresses API, API Keys API, and 21 more. Tagged areas include AI Gateway, API Gateway, Compute, Developer Tools, and Gateways.
 
 
   The ngrok catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  ngrok''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, changelog, pricing, and 26 more developer resources.'
+  ngrok''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, changelog, pricing, and 27 more developer resources.'
 plans:
-- name: Ngrok Plans Pricing
+- name: ngrok Plans Pricing
   plan_count: 4
   slug: ngrok-plans-pricing
-- name: Ngrok Price Estimates
+- name: ngrok Price Estimates
   plan_count: 0
   slug: ngrok-price-estimates
-random_paper: 17
+random_paper: 25
 rate_limits:
 - limit_count: 5
-  name: Ngrok Rate Limits
+  name: ngrok Rate Limits
   slug: ngrok-rate-limits
 rules:
 - authorship: generated
@@ -558,8 +568,30 @@ rules:
 score:
   band: developing
   composite: 52.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.86
+      facet: regulatory
+      mean: 15.1
+      score: 27.5
+      weight: 0.15
+    - against: base
+      contribution: -4.04
+      facet: open_source
+      score: 15.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.52
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 27
     catalog_earned: 75.3
     catalog_earned_first_party: 12.0
     catalog_gap: 39.8
@@ -567,12 +599,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 57.9
+    access_clarity: 48.9
     contract_governance: 9.8
-    contract_quality: 64.0
+    contract_quality: 71.7
     developer_ergonomics: 71.9
     discoverability: 75.0
-    operational_transparency: 36.8
+    operational_transparency: 35.7
   open_source:
     applies: true
     score: 15.0
@@ -591,8 +623,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 27.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -600,19 +632,19 @@ score:
 screenshot: https://apis.io/screenshots/ngrok/ngrok-2026-06-20T190307.png
 security:
 - kind: authentication
-  name: Ngrok Authentication
+  name: ngrok Authentication
   slug: ngrok-authentication
   summary_line: apiKey/http · 2 schemes
 - kind: domain-security
-  name: Ngrok Domain Security
+  name: ngrok Domain Security
   slug: ngrok-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Ngrok Vulnerability Disclosure
+  name: ngrok Vulnerability Disclosure
   slug: ngrok-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Ngrok Trust Center
+  name: ngrok Trust Center
   slug: ngrok-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 skill_count: 1

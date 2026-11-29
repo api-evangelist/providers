@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 37.1
-  scored_at: '2026-11-06'
+  score: 36.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
-  name: Voicegenie Agentic Access
+  name: VoiceGenie Agentic Access
   operation_count: 7
   slug: voicegenie-agentic-access
   summary_line: 7 operations · 6 acting
@@ -231,12 +235,22 @@ common:
   title: ''
   type: Sandbox
   url: sandbox/voicegenie-sandbox.yml
+- group: commercial
+  href: https://artifacts.apis.io/voicegenie/terms/voicegenie-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/voicegenie-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/voicegenie/privacy/voicegenie-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/voicegenie-privacy-policy.yml
 created: '2026-07-17'
 description: VoiceGenie (Ori Labs Ltd.) is a conversational voice AI platform for sales automation that lets teams deploy AI voice agents to run outbound and inbound phone calls end to end. Businesses build assistants (voice bots) with a chosen voice, language, script and knowledge base, attach a phone number (via Twilio or Plivo), upload contact lists, and launch campaigns that qualify leads, book meetings, send SMS, run surveys, chase payment reminders, and hand off to human agents when needed. VoiceGenie exposes a Public REST API on core-saas.voicegenie.ai for placing calls, adding calls to recurring campaigns, pausing/resuming campaigns, fetching call analysis and status, retrieving inbound-call updates, checking transfer status, and removing customers from campaigns, plus a post-call analysis webhook, so voice workflows can be automated from n8n, Zapier, Zoho Flow, HubSpot, HighLevel, Cal.com and custom applications.
 finops:
 - has_sources: true
   method: derived
-  name: Voicegenie Finops
+  name: VoiceGenie Finops
   primary_unit: minutes
   service_category: ''
   slug: voicegenie-finops
@@ -251,24 +265,24 @@ modified: '2026-08-14'
 name: VoiceGenie
 nav: Providers
 network: true
-overview: 'VoiceGenie publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Calls API and Campaigns API. Tagged areas include Company, Voice AI, Conversational AI, Sales Automation, and Voice Agents.
+overview: 'VoiceGenie publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Calls API and Campaigns API. Tagged areas include Company, Voice AI, Conversational AI, Sales Automation, and Voice Agents.
 
 
   The VoiceGenie catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  VoiceGenie''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 28 more developer resources.'
+  VoiceGenie''s developer surface includes documentation, API reference, getting-started guide, engineering blog, pricing, signup flow, support, and 30 more developer resources.'
 plans:
-- name: Voicegenie Plans Pricing
+- name: VoiceGenie Plans Pricing
   plan_count: 5
   slug: voicegenie-plans-pricing
-- name: Voicegenie Price Estimates
+- name: VoiceGenie Price Estimates
   plan_count: 0
   slug: voicegenie-price-estimates
-random_paper: 22
+random_paper: 14
 rate_limits:
 - limit_count: 0
-  name: Voicegenie Rate Limits
+  name: VoiceGenie Rate Limits
   slug: voicegenie-rate-limits
 rules:
 - authorship: generated
@@ -284,10 +298,27 @@ rules:
     warn: 1
   slug: voicegenie-rules
 score:
-  band: strong
-  composite: 55.3
+  band: developing
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.11
+      facet: regulatory
+      mean: 17.9
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 53.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.77
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 35
     catalog_earned: 56.5
     catalog_earned_first_party: 12.0
     catalog_gap: 58.5
@@ -295,13 +326,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 84.2
+    access_clarity: 76.6
     contract_governance: 18.2
     contract_quality: 57.6
     developer_ergonomics: 66.1
     discoverability: 73.2
-    operational_transparency: 7.9
-  previous_composite: 55.3
+    operational_transparency: 7.1
+  previous_composite: 52.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -317,9 +348,9 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -327,11 +358,11 @@ score:
 screenshot: https://apis.io/screenshots/voicegenie/voicegenie-2026-08-17T082816.png
 security:
 - kind: authentication
-  name: Voicegenie Authentication
+  name: VoiceGenie Authentication
   slug: voicegenie-authentication
   summary_line: apiKey · 3 schemes
 - kind: domain-security
-  name: Voicegenie Domain Security
+  name: VoiceGenie Domain Security
   slug: voicegenie-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 skill_count: 2

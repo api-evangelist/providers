@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.9
-  scored_at: '2026-11-06'
+  score: 30.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 17
   human_in_the_loop: 0
-  name: 123Formbuilder Agentic Access
+  name: 123FormBuilder Agentic Access
   operation_count: 26
   slug: 123formbuilder-agentic-access
   summary_line: 26 operations · 17 acting
@@ -275,29 +279,49 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/123formbuilder-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/123formbuilder/terms/123formbuilder-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/123formbuilder-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/123formbuilder/privacy/123formbuilder-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/123formbuilder-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/123formbuilder/compliance/123formbuilder-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/123formbuilder-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/123formbuilder/eligibility/123formbuilder-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/123formbuilder-eligibility.yml
 created: '2026-05-11'
 description: 123FormBuilder is an online form, survey, and workflow builder used to collect, route, and integrate submission data across websites, customer portals, and back-office systems with no-code design and HIPAA-ready configurations. The 123FormBuilder REST API v2 enables programmatic access to forms, fields, submissions, groups, users, and accounts. Clients authenticate by exchanging credentials at POST /token for a JWT and pass the token as a query parameter on subsequent requests. Separate US and EU regional base URLs are provided.
 examples:
 - key_count: 6
-  name: 123Formbuilder Rest Api V2 Account Example
+  name: 123FormBuilder Rest Api V2 Account Example
   slug: 123formbuilder-rest-api-v2-account-example
 - key_count: 8
-  name: 123Formbuilder Rest Api V2 Field Example
+  name: 123FormBuilder Rest Api V2 Field Example
   slug: 123formbuilder-rest-api-v2-field-example
 - key_count: 11
-  name: 123Formbuilder Rest Api V2 Form Example
+  name: 123FormBuilder Rest Api V2 Form Example
   slug: 123formbuilder-rest-api-v2-form-example
 - key_count: 6
-  name: 123Formbuilder Rest Api V2 Group Example
+  name: 123FormBuilder Rest Api V2 Group Example
   slug: 123formbuilder-rest-api-v2-group-example
 - key_count: 8
-  name: 123Formbuilder Rest Api V2 Submission Example
+  name: 123FormBuilder Rest Api V2 Submission Example
   slug: 123formbuilder-rest-api-v2-submission-example
 - key_count: 2
-  name: 123Formbuilder Rest Api V2 Token Example
+  name: 123FormBuilder Rest Api V2 Token Example
   slug: 123formbuilder-rest-api-v2-token-example
 - key_count: 10
-  name: 123Formbuilder Rest Api V2 User Example
+  name: 123FormBuilder Rest Api V2 User Example
   slug: 123formbuilder-rest-api-v2-user-example
 features:
 - description: Drag-and-drop builder with 25+ field types including signature, file upload, formula, and product fields.
@@ -327,7 +351,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: 123Formbuilder Finops
+  name: 123FormBuilder Finops
   primary_unit: ''
   service_category: SaaS / Online Forms
   slug: 123formbuilder-finops
@@ -402,22 +426,22 @@ json_schemas:
   property_count: 10
   slug: 123formbuilder-rest-api-v2-user
 json_structures:
-- name: 123Formbuilder Rest Api V2 Account Structure
+- name: 123FormBuilder Rest Api V2 Account Structure
   property_count: 6
   slug: 123formbuilder-rest-api-v2-account-structure
-- name: 123Formbuilder Rest Api V2 Field Structure
+- name: 123FormBuilder Rest Api V2 Field Structure
   property_count: 7
   slug: 123formbuilder-rest-api-v2-field-structure
-- name: 123Formbuilder Rest Api V2 Form Structure
+- name: 123FormBuilder Rest Api V2 Form Structure
   property_count: 11
   slug: 123formbuilder-rest-api-v2-form-structure
-- name: 123Formbuilder Rest Api V2 Group Structure
+- name: 123FormBuilder Rest Api V2 Group Structure
   property_count: 6
   slug: 123formbuilder-rest-api-v2-group-structure
-- name: 123Formbuilder Rest Api V2 Submission Structure
+- name: 123FormBuilder Rest Api V2 Submission Structure
   property_count: 8
   slug: 123formbuilder-rest-api-v2-submission-structure
-- name: 123Formbuilder Rest Api V2 User Structure
+- name: 123FormBuilder Rest Api V2 User Structure
   property_count: 10
   slug: 123formbuilder-rest-api-v2-user-structure
 jsonld:
@@ -430,21 +454,21 @@ modified: '2026-05-28'
 name: 123FormBuilder
 nav: Providers
 network: true
-overview: '123FormBuilder publishes 5 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Forms API, Groups API, and 2 more. Tagged areas include Online Forms, Form Builder, Surveys, Workflows, and Data Collection.
+overview: '123FormBuilder publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 5 APIs, including Accounts API, Forms API, Groups API, and 2 more. Tagged areas include Online Forms, Form Builder, Surveys, Workflows, and Data Collection.
 
 
   The 123FormBuilder catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  123FormBuilder''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 29 more developer resources.'
+  123FormBuilder''s developer surface includes authentication, documentation, signup flow, pricing, engineering blog, support, and 33 more developer resources.'
 plans:
-- name: 123Formbuilder Plans Pricing
+- name: 123FormBuilder Plans Pricing
   plan_count: 5
   slug: 123formbuilder-plans-pricing
-random_paper: 9
+random_paper: 3
 rate_limits:
 - limit_count: 7
-  name: 123Formbuilder Rate Limits
+  name: 123FormBuilder Rate Limits
   slug: 123formbuilder-rate-limits
 rules:
 - authorship: generated
@@ -470,24 +494,41 @@ rules:
     warn: 14
   slug: 123formbuilder-rules
 score:
-  band: developing
-  composite: 53.9
+  band: strong
+  composite: 57.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 56.37
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 57.56
   coverage:
-    artifact_dirs: 22
+    artifact_dirs: 29
     catalog_earned: 72.0
     catalog_earned_first_party: 0.0
     catalog_gap: 43.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 63.8
     contract_governance: 27.3
-    contract_quality: 74.3
+    contract_quality: 80.9
     developer_ergonomics: 53.6
     discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 52.5
+    operational_transparency: 21.4
+  previous_composite: 57.6
   provenance:
     agentic_access: derived
     contracts:
@@ -501,8 +542,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -510,15 +551,15 @@ score:
 screenshot: https://apis.io/screenshots/123formbuilder/123formbuilder-2026-06-20T162300.png
 security:
 - kind: authentication
-  name: 123Formbuilder Authentication
+  name: 123FormBuilder Authentication
   slug: 123formbuilder-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: 123Formbuilder Domain Security
+  name: 123FormBuilder Domain Security
   slug: 123formbuilder-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: 123Formbuilder Vulnerability Disclosure
+  name: 123FormBuilder Vulnerability Disclosure
   slug: 123formbuilder-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: 123formbuilder

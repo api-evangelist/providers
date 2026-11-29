@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 25.2
-  scored_at: '2026-11-06'
+  score: 24.6
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The Formality REST API exposes the workspace contract repository so external tools and AI agents can retrieve documents and the AI-extracted metadata layer. Every path is namespaced to a workspace — /
@@ -185,6 +189,16 @@ common:
   title: ''
   type: DomainSecurity
   url: security/formality-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/formality/privacy/formality-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/formality-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/formality/compliance/formality-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/formality-compliance.yml
 created: '2026-07-17'
 description: 'Formality is a Paris-based AI platform for end-to-end asset and contract intelligence, aimed at businesses that need to centralize, understand, and track their legal, administrative, and asset-related documents. The product covers the full contract lifecycle: AI-assisted creation and collaborative negotiation, electronic signature, then post-signature data extraction, deadline and obligation alerts, and natural-language analysis of the resulting document estate. Its AI is trained on corporate legal documents, works across multiple languages, and runs inside a secure perimeter with full auditability and no use of customer data for model training. Formality integrates with tools including Google Drive, SharePoint, DocuWare, Docusign, Universign, Yousign, HubSpot, Salesforce, Outlook, Teams, Slack, and Gmail, and runs on compliant hosting with ISO 27001 and SOC 2 Type II certifications and GDPR compliance. It was founded in 2023 and is backed by Partech, Serena, and Bpifrance.'
 finops:
@@ -207,21 +221,32 @@ overview: 'Formality is listed with 1 API on the [APIs.io](https://apis.io/) net
   The Formality catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Formality''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 25 more developer resources.'
+  Formality''s developer surface includes documentation, API reference, getting-started guide, support, authentication, and 27 more developer resources.'
 plans:
 - name: Formality Plans Pricing
   plan_count: 0
   slug: formality-plans-pricing
-random_paper: 23
+random_paper: 21
 rate_limits:
 - limit_count: 0
   name: Formality Rate Limits
   slug: formality-rate-limits
 score:
   band: developing
-  composite: 40.7
+  composite: 42.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.1
+      facet: regulatory
+      mean: 15.1
+      score: 29.1
+      weight: 0.15
+    base: 40.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 42.5
   coverage:
-    artifact_dirs: 18
+    artifact_dirs: 23
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -229,12 +254,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 32.9
+    access_clarity: 40.4
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 45.2
     discoverability: 73.2
-    operational_transparency: 28.9
+    operational_transparency: 31.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -243,7 +268,7 @@ score:
     regions:
     - europe
     - france-iberia
-  previous_composite: 40.7
+  previous_composite: 42.5
   provenance:
     conformance: first-party
     mcp: derived
@@ -257,8 +282,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 29.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

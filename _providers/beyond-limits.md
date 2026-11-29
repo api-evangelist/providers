@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -107,6 +111,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/beyond-limits-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/beyond-limits/terms/beyond-limits-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/beyond-limits-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-limits/privacy/beyond-limits-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/beyond-limits-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-limits/compliance/beyond-limits-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/beyond-limits-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/beyond-limits/eligibility/beyond-limits-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/beyond-limits-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/beyond-limits/ai-preferences/beyond-limits-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/beyond-limits-ai-preferences.yml
 created: '2026-07-31'
 description: Beyond Limits (trading as BeyondAI) is an enterprise and industrial artificial intelligence company founded in 2014 and headquartered in Glendale, California, built on cognitive and neuro-symbolic AI technology licensed from Caltech and NASA's Jet Propulsion Laboratory. Its Hybrid AI Platform combines machine learning, generative AI and rule-based symbolic reasoning so that industrial operators get explainable, auditable recommendations instead of black-box predictions. Products include the Hybrid AI Platform (with Data, ML Ops/PRE, KB Ops and a low-code API available under a development license), Operations Advisor, Beyond Search generative AI, AI in a Box on-premises infrastructure, and DocLink document process automation from its Altec subsidiary. The company sells into energy and LNG, oil and gas, refining, petrochemicals, utilities, mining, manufacturing, aerospace and critical infrastructure. Beyond Limits publishes no public developer portal, API reference or self-service
   sign-up; platform API access is granted to licensed customers, so there is no publicly discoverable machine-readable contract for this provider.
@@ -119,13 +148,24 @@ network: true
 overview: 'Beyond Limits is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, Industrial AI, Enterprise AI, and Neuro-Symbolic AI.
 
 
-  Beyond Limits'' developer surface includes engineering blog and 15 more developer resources.'
-random_paper: 0
+  Beyond Limits'' developer surface includes engineering blog and 20 more developer resources.'
+random_paper: 18
 score:
   band: emerging
-  composite: 12.3
+  composite: 14.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.48
+      facet: regulatory
+      mean: 13.2
+      score: 10.0
+      weight: 0.15
+    base: 14.72
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.24
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -133,12 +173,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 40.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 2.4
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -146,15 +186,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 12.3
+  previous_composite: 14.2
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 14.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 24.9
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: University Of The Witwatersrand Agentic Access
+  name: University of the Witwatersrand Agentic Access
   operation_count: 9
   slug: university-of-the-witwatersrand-agentic-access
   summary_line: 9 operations
@@ -54,11 +58,13 @@ apis:
   slug: university-of-the-witwatersrand-root-api
 - baseURL: https://wiredspace.wits.ac.za/server/api
   baseurl_source: declared
+  conformant_ops: 1
   description: Top-level and sub-community containers in WIReDSpace, aligned to Wits faculties, schools and research groupings. Anonymous read, paginated HAL collections.
   name: WIReDSpace DSpace REST Communities API
   slug: university-of-the-witwatersrand-communities-api
 - baseURL: https://wiredspace.wits.ac.za/server/api
   baseurl_source: declared
+  conformant_ops: 1
   description: 'Collections of items within WIReDSpace communities. Repaired on 2026-08-30: this contract had been welded to twenty-one Figshare /collections and /account/collections paths by a per-tag split across t'
   name: WIReDSpace DSpace REST Collections API
   slug: university-of-the-witwatersrand-collections-api
@@ -69,6 +75,7 @@ apis:
   slug: university-of-the-witwatersrand-items-api
 - baseURL: https://wiredspace.wits.ac.za/server/api
   baseurl_source: declared
+  conformant_ops: 2
   description: Browse indexes and the search/discovery endpoint over WIReDSpace holdings, plus an OpenSearch 1.1 description document at /server/opensearch/service.
   name: WIReDSpace DSpace REST Discovery API
   slug: university-of-the-witwatersrand-discovery-api
@@ -101,6 +108,11 @@ collections:
   name: WIReDSpace DSpace REST Root API
   slug: open-university-of-the-witwatersrand-root-api
 common:
+- group: other
+  href: https://artifacts.apis.io/university-of-the-witwatersrand/capabilities/university-of-the-witwatersrand-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/university-of-the-witwatersrand-capability-edges.yml
 - group: company
   title: ''
   type: Website
@@ -213,20 +225,30 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-the-witwatersrand/terms/university-of-the-witwatersrand-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-the-witwatersrand-terms-of-service.yml
+- group: docs
+  href: https://artifacts.apis.io/university-of-the-witwatersrand/ai-preferences/university-of-the-witwatersrand-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/university-of-the-witwatersrand-ai-preferences.yml
 created: '2026-06-03'
 description: 'The University of the Witwatersrand (Wits) is a public research university in Johannesburg, South Africa (ROR 03rp50x72). Wits operates no central developer portal and no student, timetable or registrar API. What it does operate, on its own domain and its own infrastructure, is WIReDSpace — the institutional repository running DSpace 9.2 — which exposes a HAL/JSON REST API and a complete OAI-PMH 2.0 harvesting interface advertising thirteen metadata formats, both answering anonymous callers. It also runs its own SAML 2.0 identity provider, registered in SAFIRE (the South African Identity Federation) and published to eduGAIN, which serves signed metadata as application/samlmetadata+xml — a genuine machine-readable institutional surface that is almost never catalogued as one. Its research data repository, the Wits Open Data Vault at opendata.wits.ac.za, is a Figshare tenant: the hostname is the university''s and the 214 DOIs under the Wits DataCite prefix 10.71796 are the university''s,
   but the API contract underneath is Figshare''s and is catalogued against Figshare, not against Wits. Everything else in the estate — library discovery, LibGuides, the LMS, student self-service — is vendor software behind authentication. This profile was corrected on 2026-08-30: it previously credited Wits with the generic Figshare v2 API and nine of its tag splits, which were the vendor''s engineering, not the university''s.'
 examples:
 - key_count: 8
-  name: University Of The Witwatersrand Getcommunity Example
+  name: University of the Witwatersrand Getcommunity Example
   slug: university-of-the-witwatersrand-getCommunity-example
 - key_count: 3
-  name: University Of The Witwatersrand Oai Identify Example
+  name: University of the Witwatersrand Oai Identify Example
   slug: university-of-the-witwatersrand-oai-identify-example
 finops:
 - has_sources: true
   method: generated
-  name: University Of The Witwatersrand Finops
+  name: University of the Witwatersrand Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-the-witwatersrand-finops
@@ -237,7 +259,7 @@ json_schemas:
   property_count: 8
   slug: university-of-the-witwatersrand-community
 json_structures:
-- name: University Of The Witwatersrand Community Structure
+- name: University of the Witwatersrand Community Structure
   property_count: 6
   slug: university-of-the-witwatersrand-community-structure
 jsonld:
@@ -250,21 +272,21 @@ modified: '2026-08-30'
 name: University of the Witwatersrand
 nav: Providers
 network: true
-overview: 'University of the Witwatersrand publishes 7 API contracts indexed on the [APIs.io](https://apis.io/) network, including WIReDSpace DSpace REST Root API, WIReDSpace DSpace REST Communities API, WIReDSpace DSpace REST Collections API, and 4 more. Tagged areas include University, Higher Education, Education, Research, and South Africa.
+overview: 'University of the Witwatersrand publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 7 APIs, including WIReDSpace DSpace REST Root API, WIReDSpace DSpace REST Communities API, WIReDSpace DSpace REST Collections API, and 4 more. Tagged areas include University, Higher Education, Education, Research, and South Africa.
 
 
   The University of the Witwatersrand catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  University of the Witwatersrand''s developer surface includes engineering blog, authentication, and 23 more developer resources.'
+  University of the Witwatersrand''s developer surface includes engineering blog, authentication, and 26 more developer resources.'
 plans:
-- name: University Of The Witwatersrand Plans Pricing
+- name: University of the Witwatersrand Plans Pricing
   plan_count: 2
   slug: university-of-the-witwatersrand-plans-pricing
-random_paper: 22
+random_paper: 16
 rate_limits:
 - limit_count: 1
-  name: University Of The Witwatersrand Rate Limits
+  name: University of the Witwatersrand Rate Limits
   slug: university-of-the-witwatersrand-rate-limits
 rules:
 - authorship: generated
@@ -291,9 +313,20 @@ rules:
   slug: university-of-the-witwatersrand-rules
 score:
   band: thin
-  composite: 34.6
+  composite: 35.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.03
+      facet: regulatory
+      mean: 18.4
+      score: 18.6
+      weight: 0.15
+    base: 35.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 35.52
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 23
     catalog_earned: 58.9
     catalog_earned_first_party: 0.0
     catalog_gap: 56.1
@@ -301,12 +334,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 13.6
-    contract_quality: 56.7
+    contract_quality: 61.9
     developer_ergonomics: 25.0
     discoverability: 66.1
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -314,7 +347,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - africa
-  previous_composite: 34.6
+  previous_composite: 35.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -328,9 +361,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -339,11 +372,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-the-witwatersrand/university-of-the-witwatersrand-2026-08-17T082627.png
 security:
 - kind: authentication
-  name: University Of The Witwatersrand Authentication
+  name: University of the Witwatersrand Authentication
   slug: university-of-the-witwatersrand-authentication
   summary_line: none/session · 2 schemes
 - kind: domain-security
-  name: University Of The Witwatersrand Domain Security
+  name: University of the Witwatersrand Domain Security
   slug: university-of-the-witwatersrand-domain-security
   summary_line: TLSv1.2 · HSTS · DMARC
 slug: university-of-the-witwatersrand

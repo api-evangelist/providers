@@ -20,15 +20,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: derived
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -36,14 +39,15 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: true
   schema_version: '0.2'
-  score: 43.0
-  scored_at: '2026-11-06'
+  score: 48.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
-  name: Allscreenshots Com Agentic Access
+  name: allscreenshots-com Agentic Access
   operation_count: 2
   slug: allscreenshots-com-agentic-access
   summary_line: 2 operations · 2 acting
@@ -57,7 +61,7 @@ apis:
   description: The Screenshots API from allscreenshots-com — 2 operation(s) for screenshots.
   name: allscreenshots-com Screenshots API
   slug: allscreenshots-com-screenshots-api
-artifact_total: 13
+artifact_total: 14
 asyncapis:
 - description: ''
   name: Allscreenshots Com Webhooks
@@ -192,8 +196,31 @@ common:
   title: ''
   type: Support
   url: https://allscreenshots.com/support
+- group: commercial
+  href: https://artifacts.apis.io/allscreenshots-com/terms/allscreenshots-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/allscreenshots-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/allscreenshots-com/privacy/allscreenshots-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/allscreenshots-com-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/allscreenshots-com/eligibility/allscreenshots-com-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/allscreenshots-com-eligibility.yml
 created: '2026-10-30'
 description: Allscreenshots provides a screenshot API that enables developers, marketers, and founders to capture website screenshots programmatically. With a single API call, users can obtain pixel‑perfect images of any web page, customize output formats, handle full‑page captures, and integrate blocking of unwanted elements. The service offers a free tier with 100 screenshots, global regions, high uptime, and no infrastructure to manage, making it ideal for automating visual testing, content generation, and social media assets.
+finops:
+- has_sources: true
+  method: derived
+  name: allscreenshots-com Finops
+  primary_unit: seat
+  service_category: ''
+  slug: allscreenshots-com-finops
+  template: false
 image: https://og.allscreenshots.com/?url=https%3A%2F%2Fallscreenshots.com%2F
 json_schemas:
 - name: ScreenshotRequest
@@ -212,15 +239,15 @@ modified: '2026-10-30'
 name: allscreenshots-com
 nav: Providers
 network: true
-overview: 'allscreenshots-com publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network, including Screenshots API, and 1 more. Tagged areas include Company, Screenshots, Automation, Marketing, and Developers.
+overview: 'allscreenshots-com publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs, including Screenshots API, and 1 more. Tagged areas include Company, Screenshots, Automation, Marketing, and Developers.
 
 
   The allscreenshots-com catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  allscreenshots-com''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, changelog, and 21 more developer resources.'
+  allscreenshots-com''s developer surface includes getting-started guide, authentication, documentation, API reference, pricing, engineering blog, changelog, and 24 more developer resources.'
 plans:
-- name: Allscreenshots Com Plans Pricing
+- name: allscreenshots-com Plans Pricing
   plan_count: 5
   slug: allscreenshots-com-plans-pricing
 random_paper: 6
@@ -239,23 +266,46 @@ rules:
   slug: allscreenshots-com-rules
 score:
   band: developing
-  composite: 43.7
+  composite: 53.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.41
+      facet: regulatory
+      mean: 15.1
+      score: 24.5
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 52.85
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.56
   coverage:
-    artifact_dirs: 26
-    catalog_earned: 62.8
+    artifact_dirs: 35
+    catalog_earned: 65.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 52.3
+    catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.6
+  delta: 1.3
   facets:
-    access_clarity: 47.4
+    access_clarity: 68.1
     contract_governance: 22.0
-    contract_quality: 61.7
-    developer_ergonomics: 29.8
-    discoverability: 66.1
-    operational_transparency: 21.1
-  previous_composite: 51.3
+    contract_quality: 63.6
+    developer_ergonomics: 47.6
+    discoverability: 83.9
+    operational_transparency: 21.4
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 52.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -271,22 +321,21 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 24.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/allscreenshots-com/allscreenshots-com-2026-11-03T120652.png
 security:
 - kind: authentication
-  name: Allscreenshots Com Authentication
+  name: allscreenshots-com Authentication
   slug: allscreenshots-com-authentication
   summary_line: apiKey/http · 3 schemes
 - kind: domain-security
-  name: Allscreenshots Com Domain Security
+  name: allscreenshots-com Domain Security
   slug: allscreenshots-com-domain-security
   summary_line: TLSv1.3 · DMARC
 skill_count: 2

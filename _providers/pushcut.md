@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: true
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.5
-  scored_at: '2026-11-06'
+  score: 33.6
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 6
   human_in_the_loop: 0
@@ -162,6 +166,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.pushcut.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/pushcut/terms/pushcut-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/pushcut-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/pushcut/privacy/pushcut-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/pushcut-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/pushcut/eligibility/pushcut-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/pushcut-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/pushcut/data-license/pushcut-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/pushcut-data-license.yml
 created: '2026-10-28'
 description: Pushcut provides a platform for iOS shortcut automation, enabling users to trigger shortcuts, notifications, and actions from various sources such as location, time, HomeKit, and webhooks. It integrates with services like IFTTT, Zapier, Flow, and Make, offering a webhook API for custom integrations and allowing smart notifications to be sent to devices without opening the app.
 image: https://pushcut.io/assets/pushcut-icon.png
@@ -170,14 +194,14 @@ modified: '2026-10-28'
 name: Pushcut
 nav: Providers
 network: true
-overview: 'Pushcut publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Automation Server API, Notifications API, and Subscriptions API. Tagged areas include Company, Automation, iOS, Shortcuts, and Webhook.
+overview: 'Pushcut publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Automation Server API, Notifications API, and Subscriptions API. Tagged areas include Company, Automation, iOS, Shortcuts, and Webhook.
 
 
   The Pushcut catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  Pushcut''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, engineering blog, and 14 more developer resources.'
-random_paper: 12
+  Pushcut''s developer surface includes authentication, changelog, API reference, documentation, getting-started guide, support, engineering blog, and 18 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 56
@@ -192,23 +216,40 @@ rules:
     warn: 1
   slug: pushcut-rules
 score:
-  band: thin
-  composite: 36.5
+  band: developing
+  composite: 45.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 45.99
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.81
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 42.8
     catalog_earned_first_party: 0.0
     catalog_gap: 72.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -9.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 22.0
-    contract_quality: 59.9
-    developer_ergonomics: 34.5
+    contract_quality: 59.5
+    developer_ergonomics: 57.1
     discoverability: 66.1
-    operational_transparency: 15.8
+    operational_transparency: 21.4
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
@@ -230,10 +271,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

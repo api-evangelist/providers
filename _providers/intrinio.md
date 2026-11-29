@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 46.8
-  scored_at: '2026-11-06'
+  score: 45.8
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Intrinio's REST API for financial data — stock prices, options, fundamentals, estimates, ETFs, indices, corporate actions, and ESG — with API-key authentication, next_page cursor pagination, and swagg
@@ -176,6 +180,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/intrinio-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/intrinio/terms/intrinio-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/intrinio-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/intrinio/privacy/intrinio-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/intrinio-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/intrinio/eligibility/intrinio-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/intrinio-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/intrinio/ai-preferences/intrinio-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/intrinio-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/intrinio/data-license/intrinio-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/intrinio-data-license.yml
 created: '2026-05-28'
 description: Intrinio is a financial data platform delivering real-time, delayed, and historical US stock prices, options data with Greeks and implied volatility, standardized and as-reported company fundamentals, analyst estimates, ETF and mutual fund holdings, indices, corporate actions, and ESG data through a REST API, WebSocket streaming feeds, bulk files, Snowflake and S3 delivery, and an official hosted MCP server that connects Claude, ChatGPT, Cursor, and other AI assistants directly to its data catalog.
 finops:
@@ -202,7 +231,7 @@ overview: 'Intrinio is listed with 1 API on the [APIs.io](https://apis.io/) netw
   The Intrinio catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Intrinio''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 21 more developer resources.'
+  Intrinio''s developer surface includes documentation, API reference, getting-started guide, support, pricing, signup flow, engineering blog, and 26 more developer resources.'
 plans:
 - name: Intrinio Plans
   plan_count: 3
@@ -210,7 +239,7 @@ plans:
 - name: Intrinio Price Estimates
   plan_count: 0
   slug: intrinio-price-estimates
-random_paper: 12
+random_paper: 18
 rate_limits:
 - limit_count: 4
   name: Intrinio Rate Limits
@@ -221,10 +250,21 @@ scopes:
   slug: intrinio-scopes
   summary_line: 1 scope · authorizationCode
 score:
-  band: strong
-  composite: 54.4
+  band: developing
+  composite: 52.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.77
+      facet: regulatory
+      mean: 20.6
+      score: 32.4
+      weight: 0.15
+    base: 51.04
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 52.81
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 28
     catalog_earned: 64.0
     catalog_earned_first_party: 24.0
     catalog_gap: 51.0
@@ -232,13 +272,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 71.1
+    access_clarity: 72.3
     contract_governance: 18.2
     contract_quality: 39.0
     developer_ergonomics: 54.8
-    discoverability: 81.7
-    operational_transparency: 50.0
-  previous_composite: 54.4
+    discoverability: 75.0
+    operational_transparency: 47.6
+  previous_composite: 52.8
   provenance:
     conformance: first-party
     mcp: first-party
@@ -247,9 +287,9 @@ score:
     matched_via: tags
     regime: Securities & Market Data
     regime_id: securities_market_data
-    score: 38.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 32.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

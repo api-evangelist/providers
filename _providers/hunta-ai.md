@@ -26,31 +26,35 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 43.3
-  scored_at: '2026-11-06'
+  score: 44.1
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 21
-  human_in_the_loop: 4
-  name: Hunta Ai Agentic Access
+  human_in_the_loop: 3
+  name: hunta-ai Agentic Access
   operation_count: 33
   slug: hunta-ai-agentic-access
-  summary_line: 33 operations · 21 acting · 4 human-in-the-loop
+  summary_line: 33 operations · 21 acting · 3 human-in-the-loop
 api_count: 1
 apis:
 - description: REST API for Hunta's Attestable Memory service, hosted at mcp.hunta.ai. Uses Bearer JWT authentication; the tenant is bound to the token.
@@ -106,7 +110,7 @@ apis:
   description: The Whoami API from hunta-ai — 1 operation(s) for whoami.
   name: hunta-ai Whoami API
   slug: hunta-ai-whoami-api
-artifact_total: 19
+artifact_total: 20
 common:
 - group: agent
   href: https://artifacts.apis.io/hunta-ai/agentic-access/hunta-ai-agentic-access.yml
@@ -245,6 +249,26 @@ common:
   title: ''
   type: Pricing
   url: https://hunta.ai/pricing
+- group: commercial
+  href: https://artifacts.apis.io/hunta-ai/terms/hunta-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/hunta-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/hunta-ai/privacy/hunta-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/hunta-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/hunta-ai/eligibility/hunta-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/hunta-ai-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/hunta-ai/ai-preferences/hunta-ai-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/hunta-ai-ai-preferences.yml
 coverage:
   checked: '2026-10-31'
   detail: The public API reference page describes the REST surface at mcp.hunta.ai but no OpenAPI or other machine‑readable specification is published.
@@ -255,27 +279,35 @@ coverage:
   state: unreadable
 created: '2026-10-30'
 description: Hunta provides an Attestable Memory API for AI agents, enabling per‑tenant isolated agent memory over the MCP (Memory Control Protocol). The Gather service records everything an agent takes in, while the Instinct service ensures data that must never be forgotten is retained. The platform offers a free tier, supports bi‑temporal records, and provides a secure, signed isolation attestation for each memory. Documentation, API reference, pricing, and a quick start guide are available on the website. Hunta’s API is designed for developers building AI agents that need provable, auditable memory.
+finops:
+- has_sources: true
+  method: derived
+  name: hunta-ai Finops
+  primary_unit: seat
+  service_category: ''
+  slug: hunta-ai-finops
+  template: false
 image: https://hunta.ai/og.png
 layout: provider
 modified: '2026-10-30'
 name: hunta-ai
 nav: Providers
 network: true
-overview: 'hunta-ai publishes 11 API contracts indexed on the [APIs.io](https://apis.io/) network, including Admin API, Candidates API, Errata API, and 8 more. Tagged areas include Company, Artificial Intelligence, Memory, MCP, and Attestable.
+overview: 'hunta-ai publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 11 APIs, including Admin API, Candidates API, Errata API, and 8 more. Tagged areas include Company, Artificial Intelligence, Memory, MCP, and Attestable.
 
 
   The hunta-ai catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  hunta-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 23 more developer resources.'
+  hunta-ai''s developer surface includes CLI, authentication, documentation, API reference, getting-started guide, support, engineering blog, and 27 more developer resources.'
 plans:
-- name: Hunta Ai Plans Pricing
+- name: hunta-ai Plans Pricing
   plan_count: 3
   slug: hunta-ai-plans-pricing
-random_paper: 23
+random_paper: 11
 rate_limits:
 - limit_count: 0
-  name: Hunta Ai Rate Limits
+  name: hunta-ai Rate Limits
   slug: hunta-ai-rate-limits
 rules:
 - authorship: generated
@@ -291,29 +323,52 @@ rules:
     warn: 0
   slug: hunta-ai-rules
 scopes:
-- name: Hunta Ai Scopes
+- name: hunta-ai Scopes
   scope_count: 4
   slug: hunta-ai-scopes
   summary_line: 4 scopes
 score:
-  band: developing
-  composite: 45.9
+  band: strong
+  composite: 58.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.19
+      facet: regulatory
+      mean: 15.1
+      score: 36.4
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 55.89
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 58.38
   coverage:
-    artifact_dirs: 30
-    catalog_earned: 52.8
+    artifact_dirs: 39
+    catalog_earned: 55.8
     catalog_earned_first_party: 12.0
-    catalog_gap: 62.3
+    catalog_gap: 59.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.4
+  delta: 1.3
   facets:
-    access_clarity: 59.2
+    access_clarity: 83.0
     contract_governance: 15.9
-    contract_quality: 44.6
-    developer_ergonomics: 55.2
-    discoverability: 66.1
-    operational_transparency: 7.9
-  previous_composite: 56.3
+    contract_quality: 50.5
+    developer_ergonomics: 77.9
+    discoverability: 73.2
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 57.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -329,28 +384,27 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 30.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 36.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
+    applies: true
+    score: 0.0
 screenshot: https://apis.io/screenshots/hunta-ai/hunta-ai-2026-11-03T133540.png
 security:
 - kind: authentication
-  name: Hunta Ai Authentication
+  name: hunta-ai Authentication
   slug: hunta-ai-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Hunta Ai Domain Security
+  name: hunta-ai Domain Security
   slug: hunta-ai-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Hunta Ai Trust Center
+  name: hunta-ai Trust Center
   slug: hunta-ai-trust-center
-  summary_line: SOC 2, ISO 27001
+  summary_line: trust center published
 slug: hunta-ai
 tags:
 - Company

@@ -18,15 +18,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 36.3
-  scored_at: '2026-11-06'
+  score: 36.6
+  scored_at: '2026-11-28'
 api_count: 4
 apis:
 - description: 'Enigma''s primary programmatic surface: a Relay-style GraphQL API over the business knowledge graph. Query Brand, LegalEntity, OperatingLocation, Address, Person, and Industry entities via connection-b'
@@ -223,6 +227,36 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/enigma-analytics/terms/enigma-analytics-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/enigma-analytics-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/enigma-analytics/privacy/enigma-analytics-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/enigma-analytics-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/enigma-analytics/compliance/enigma-analytics-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/enigma-analytics-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/enigma-analytics/eligibility/enigma-analytics-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/enigma-analytics-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/enigma-analytics/ai-preferences/enigma-analytics-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/enigma-analytics-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/enigma-analytics/data-license/enigma-analytics-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/enigma-analytics-data-license.yml
 created: '2026-07-17'
 description: Enigma Analytics (Enigma Technologies) operates a knowledge graph of every U.S. business — 100M+ business registrations and 2B+ relationships spanning brands, legal entities, operating locations, addresses, and the people behind them, enriched with 750M+ anonymized cards and 30B+ annual card transactions. Enigma exposes this business identity infrastructure through three developer surfaces — a Relay-style GraphQL API, a KYB REST API, and a sanctions Screen API — plus a hosted Console and an OAuth 2.1 remote MCP server, powering Know Your Business (KYB) onboarding, sanctions and watchlist screening, negative-news and government-archive checks, TIN and SSN verification, card-transaction analytics, and payment underwriting and go-to-market signals for banks, fintechs, and payments platforms. Pricing is published and self-serve, metered in credits at one cent each.
 finops:
@@ -246,7 +280,7 @@ network: true
 overview: 'Enigma Analytics is listed with 4 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Business Data, KYB, Identity Verification, and Compliance.
 
 
-  Enigma Analytics'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 30 more developer resources.'
+  Enigma Analytics'' developer surface includes documentation, API reference, getting-started guide, signup flow, pricing, engineering blog, support, and 36 more developer resources.'
 plans:
 - name: Enigma Analytics Plans Pricing
   plan_count: 4
@@ -254,7 +288,7 @@ plans:
 - name: Enigma Analytics Price Estimates
   plan_count: 0
   slug: enigma-analytics-price-estimates
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 12
   name: Enigma Analytics Rate Limits
@@ -266,9 +300,20 @@ scopes:
   summary_line: 1 scope · authorizationCode
 score:
   band: developing
-  composite: 53.5
+  composite: 53.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    base: 48.57
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 53.07
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 67.0
     catalog_earned_first_party: 24.0
     catalog_gap: 48.0
@@ -281,8 +326,8 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 54.8
     discoverability: 80.0
-    operational_transparency: 60.5
-  previous_composite: 53.5
+    operational_transparency: 57.1
+  previous_composite: 53.1
   provenance:
     conformance: first-party
     mcp: first-party
@@ -293,8 +338,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

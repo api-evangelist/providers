@@ -16,7 +16,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: unknown
@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.0
-  scored_at: '2026-11-06'
+  score: 28.5
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: Web scraping API with AI and stealth features.
@@ -164,6 +168,21 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://scrapingbot.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/scrapingbot-io/terms/scrapingbot-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/scrapingbot-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingbot-io/privacy/scrapingbot-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/scrapingbot-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/scrapingbot-io/eligibility/scrapingbot-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/scrapingbot-io-eligibility.yml
 coverage:
   checked: '2026-10-31'
   detail: MCP endpoint requires an API key and no OpenAPI spec is published.
@@ -214,15 +233,15 @@ overview: 'scrapingbot-io is listed with 2 APIs on the [APIs.io](https://apis.io
   The scrapingbot-io catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  scrapingbot-io''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 18 more developer resources.'
+  scrapingbot-io''s developer surface includes authentication, documentation, API reference, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
 plans:
-- name: Scrapingbot Io Plans Pricing
+- name: scrapingbot-io Plans Pricing
   plan_count: 6
   slug: scrapingbot-io-plans-pricing
-random_paper: 1
+random_paper: 11
 rate_limits:
 - limit_count: 6
-  name: Scrapingbot Io Rate Limits
+  name: scrapingbot-io Rate Limits
   slug: scrapingbot-io-rate-limits
 rules:
 - authorship: generated
@@ -238,29 +257,46 @@ rules:
     warn: 1
   slug: scrapingbot-io-rules
 scopes:
-- name: Scrapingbot Io Scopes
+- name: scrapingbot-io Scopes
   scope_count: 0
   slug: scrapingbot-io-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 45.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.69
+      facet: regulatory
+      mean: 15.1
+      score: 26.4
+      weight: 0.15
+    base: 43.53
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 45.22
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 34
     catalog_earned: 81.8
     catalog_earned_first_party: 24.0
     catalog_gap: 33.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.1
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 72.3
     contract_governance: 22.0
-    contract_quality: 25.1
-    developer_ergonomics: 33.8
-    discoverability: 56.7
-    operational_transparency: 31.6
-  previous_composite: 46.3
+    contract_quality: 27.4
+    developer_ergonomics: 49.3
+    discoverability: 60.0
+    operational_transparency: 28.6
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 45.2
   provenance:
     conformance: derived
     contracts:
@@ -275,10 +311,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -286,11 +322,11 @@ score:
 screenshot: https://apis.io/screenshots/scrapingbot-io/scrapingbot-io-2026-11-03T142834.png
 security:
 - kind: authentication
-  name: Scrapingbot Io Authentication
+  name: scrapingbot-io Authentication
   slug: scrapingbot-io-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Scrapingbot Io Domain Security
+  name: scrapingbot-io Domain Security
   slug: scrapingbot-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: scrapingbot-io

@@ -16,7 +16,6 @@ access_model:
   try_now: false
 agent_readiness:
   band: agent-ready
-  band_gated_from: agent-native
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -25,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,10 +41,11 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: na
     spec_presence: true
-    well_known_catalog: true
+    unattended_agent_grants: na
+    well_known_catalog: false
   schema_version: '0.2'
-  score: 39.6
-  scored_at: '2026-11-06'
+  score: 35.5
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - baseURL: https://api.bezerocarbonmarkets.com/v3
@@ -207,6 +210,31 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/bezero-carbon/terms/bezero-carbon-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/bezero-carbon-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/bezero-carbon/privacy/bezero-carbon-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/bezero-carbon-privacy-policy.yml
+- group: operate
+  href: https://artifacts.apis.io/bezero-carbon/deprecation/bezero-carbon-deprecation-policy.yml
+  title: ''
+  type: DeprecationSchedule
+  url: deprecation/bezero-carbon-deprecation-policy.yml
+- group: other
+  href: https://artifacts.apis.io/bezero-carbon/eligibility/bezero-carbon-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/bezero-carbon-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/bezero-carbon/data-license/bezero-carbon-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/bezero-carbon-data-license.yml
 created: '2026-08-07'
 description: BeZero Carbon is a global carbon ratings agency for the Voluntary Carbon Market, founded in London in 2020. It publishes an independent, eight-point BeZero Carbon Rating (AAA to D) expressing the likelihood that a given carbon credit achieves a tonne of CO2e avoided or removed, alongside risk factor scores, summary analysis, methodology assessments and reference data across forestry, blue carbon, soil and agriculture, cookstoves, engineered removals and superpollutant projects. The BeZero Ratings API (v3, OAuth 2.0 client credentials) lets exchanges, marketplaces, brokers, data providers and corporate buyers pull ratings, project reference data and premium risk factor scores directly into their own platforms, and its ratings are distributed through Bloomberg, ICE, CUSIP and LSEG.
 image: https://bezerocarbon.com/images/metadata-logo.jpg
@@ -215,17 +243,17 @@ modified: '2026-08-07'
 name: BeZero Carbon
 nav: Providers
 network: true
-overview: 'BeZero Carbon publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Projects API and Ratings API. Tagged areas include Company, Carbon Ratings, Carbon Markets, Climate, and Sustainability.
+overview: 'BeZero Carbon publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Projects API and Ratings API. Tagged areas include Company, Carbon Ratings, Carbon Markets, Climate, and Sustainability.
 
 
   The BeZero Carbon catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  BeZero Carbon''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 24 more developer resources.'
-random_paper: 1
+  BeZero Carbon''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, signup flow, authentication, and 29 more developer resources.'
+random_paper: 21
 rate_limits:
 - limit_count: 1
-  name: Bezero Carbon Rate Limits
+  name: BeZero Carbon Rate Limits
   slug: bezero-carbon-rate-limits
 rules:
 - authorship: generated
@@ -241,15 +269,26 @@ rules:
     warn: 1
   slug: bezero-carbon-rules
 scopes:
-- name: Bezero Carbon Scopes
+- name: BeZero Carbon Scopes
   scope_count: 4
   slug: bezero-carbon-scopes
   summary_line: 4 scopes · clientCredentials
 score:
   band: developing
-  composite: 44.4
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 44.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.97
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 33
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
@@ -257,13 +296,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
-    contract_quality: 55.0
+    contract_quality: 59.9
     developer_ergonomics: 53.0
     discoverability: 66.1
-    operational_transparency: 31.6
-  previous_composite: 44.4
+    operational_transparency: 35.7
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -278,9 +317,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -289,11 +328,11 @@ score:
 screenshot: https://apis.io/screenshots/bezero-carbon/bezero-carbon-2026-08-07T162353.png
 security:
 - kind: authentication
-  name: Bezero Carbon Authentication
+  name: BeZero Carbon Authentication
   slug: bezero-carbon-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Bezero Carbon Domain Security
+  name: BeZero Carbon Domain Security
   slug: bezero-carbon-domain-security
   summary_line: TLSv1.2 · HSTS · DNSSEC · DMARC
 skill_count: 2

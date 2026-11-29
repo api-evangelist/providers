@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: mostly
     pagination_ratio: partial
@@ -37,17 +40,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 44.7
-  scored_at: '2026-11-06'
+  score: 43.8
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 115
+- acting_count: 113
   human_in_the_loop: 0
-  name: Nationgraph Agentic Access
+  name: NationGraph Agentic Access
   operation_count: 253
   slug: nationgraph-agentic-access
-  summary_line: 253 operations · 115 acting
+  summary_line: 253 operations · 113 acting
 api_count: 1
 apis:
 - baseURL: https://api.nationgraph.com
@@ -628,12 +632,37 @@ common:
   title: ''
   type: RateLimits
   url: rate-limits/nationgraph-rate-limits.yml
+- group: commercial
+  href: https://artifacts.apis.io/nationgraph/terms/nationgraph-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nationgraph-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nationgraph/privacy/nationgraph-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nationgraph-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nationgraph/eligibility/nationgraph-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nationgraph-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/nationgraph/ai-preferences/nationgraph-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/nationgraph-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/nationgraph/data-license/nationgraph-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nationgraph-data-license.yml
 created: '2026-07-17'
 description: NationGraph is a public-sector sales intelligence platform that makes government buying legible to businesses selling into state, local, and education (SLED) markets. It indexes roughly 110,000 government institutions and ~4 million government webpages — council meeting minutes, budgets, purchase orders, contracts, capital improvement plans, and active RFPs — to surface predictive buying signals before a formal RFP is published. Its Signals product flags buying intent, Contacts matches verified government decision-makers with emails and phone numbers, and Public Record Automations run FOIA requests and structured document extraction into existing CRM and communications tools (Salesforce, HubSpot, Slack). Founded in 2024 (Miami, with Toronto and San Francisco offices), NationGraph has raised $22.5M, with a Series A led by Menlo Ventures.
 finops:
 - has_sources: true
   method: derived
-  name: Nationgraph Finops
+  name: NationGraph Finops
   primary_unit: ''
   service_category: ''
   slug: nationgraph-finops
@@ -644,21 +673,21 @@ modified: '2026-08-14'
 name: NationGraph
 nav: Providers
 network: true
-overview: 'NationGraph publishes 56 API contracts indexed on the [APIs.io](https://apis.io/) network, including Accounts API, Automations API, Budgets API, and 53 more. Tagged areas include Company, Sales Intelligence, Public Sector, Government, and SLED.
+overview: 'NationGraph publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 56 APIs, including Accounts API, Automations API, Budgets API, and 53 more. Tagged areas include Company, Sales Intelligence, Public Sector, Government, and SLED.
 
 
   The NationGraph catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  NationGraph''s developer surface includes authentication, documentation, support, engineering blog, and 23 more developer resources.'
+  NationGraph''s developer surface includes authentication, documentation, support, engineering blog, and 28 more developer resources.'
 plans:
-- name: Nationgraph Plans Pricing
+- name: NationGraph Plans Pricing
   plan_count: 0
   slug: nationgraph-plans-pricing
-random_paper: 3
+random_paper: 9
 rate_limits:
 - limit_count: 0
-  name: Nationgraph Rate Limits
+  name: NationGraph Rate Limits
   slug: nationgraph-rate-limits
 rules:
 - authorship: generated
@@ -674,15 +703,32 @@ rules:
     warn: 12
   slug: nationgraph-rules
 scopes:
-- name: Nationgraph Scopes
+- name: NationGraph Scopes
   scope_count: 5
   slug: nationgraph-scopes
   summary_line: 5 scopes
 score:
   band: developing
-  composite: 45.0
+  composite: 47.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.0
+      facet: regulatory
+      mean: 13.3
+      score: 33.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 39.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.55
   coverage:
-    artifact_dirs: 27
+    artifact_dirs: 37
     catalog_earned: 41.5
     catalog_earned_first_party: 0.0
     catalog_gap: 73.5
@@ -690,13 +736,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 35.5
+    access_clarity: 48.9
     contract_governance: 31.8
-    contract_quality: 44.3
+    contract_quality: 46.1
     developer_ergonomics: 30.4
     discoverability: 73.2
-    operational_transparency: 2.6
-  previous_composite: 45.0
+    operational_transparency: 4.8
+  previous_composite: 47.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -712,9 +758,9 @@ score:
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 39.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 33.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -722,15 +768,15 @@ score:
 screenshot: https://apis.io/screenshots/nationgraph/nationgraph-2026-08-07T184651.png
 security:
 - kind: authentication
-  name: Nationgraph Authentication
+  name: NationGraph Authentication
   slug: nationgraph-authentication
   summary_line: oauth2/openIdConnect/http · 3 schemes
 - kind: domain-security
-  name: Nationgraph Domain Security
+  name: NationGraph Domain Security
   slug: nationgraph-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Nationgraph Trust Center
+  name: NationGraph Trust Center
   slug: nationgraph-trust-center
   summary_line: trust center published
 skill_count: 2

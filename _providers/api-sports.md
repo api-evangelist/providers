@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: true
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,10 +42,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 10.1
-  scored_at: '2026-11-06'
+  score: 8.8
+  scored_at: '2026-11-28'
 api_count: 12
 apis:
 - description: API-Football provides real-time and historical football (soccer) data including fixtures, live scores, standings, player and team statistics, lineups, events, injuries, transfers, coaches, venues, odd
@@ -225,7 +229,7 @@ features:
 finops:
 - has_sources: false
   method: generated
-  name: Api Sports Finops
+  name: API-Sports Finops
   primary_unit: request
   service_category: API
   slug: api-sports-finops
@@ -241,17 +245,28 @@ overview: 'API-Sports is listed with 12 APIs on the [APIs.io](https://apis.io/) 
 
   API-Sports'' developer surface includes documentation, API reference, getting-started guide, sandbox, pricing, signup flow, engineering blog, and 20 more developer resources.'
 plans:
-- name: Api Sports Plans Pricing
+- name: API-Sports Plans Pricing
   plan_count: 3
   slug: api-sports-plans-pricing
-random_paper: 10
+random_paper: 2
 rate_limits:
 - limit_count: 2
-  name: Api Sports Rate Limits
+  name: API-Sports Rate Limits
   slug: api-sports-rate-limits
 score:
   band: thin
-  composite: 36.8
+  composite: 33.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 33.23
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 33.76
   coverage:
     artifact_dirs: 19
     catalog_earned: 51.0
@@ -261,13 +276,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 52.6
+    access_clarity: 42.6
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 59.5
     discoverability: 78.6
-    operational_transparency: 39.5
-  previous_composite: 36.8
+    operational_transparency: 38.1
+  previous_composite: 33.8
   provenance:
     conformance: first-party
     mcp: derived
@@ -276,9 +291,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -286,11 +301,11 @@ score:
     reason: no_specs
 security:
 - kind: authentication
-  name: Api Sports Authentication
+  name: API-Sports Authentication
   slug: api-sports-authentication
   summary_line: 3 schemes
 - kind: domain-security
-  name: Api Sports Domain Security
+  name: API-Sports Domain Security
   slug: api-sports-domain-security
   summary_line: TLSv1.3 · DMARC
 slug: api-sports

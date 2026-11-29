@@ -15,22 +15,25 @@ access_model:
   trial: true
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.1
-  scored_at: '2026-11-06'
+  score: 32.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 57
   human_in_the_loop: 0
-  name: Farmos Agentic Access
+  name: farmOS Agentic Access
   operation_count: 100
   slug: farmos-agentic-access
   summary_line: 100 operations · 57 acting
@@ -81,7 +85,7 @@ apis:
   description: Taxonomy term resources (categories, types, units)
   name: farmOS Taxonomy API
   slug: farmos-taxonomy-api
-artifact_total: 27
+artifact_total: 46
 collections:
 - collection_type: open
   name: 'farmOS JSON: Assets API'
@@ -102,6 +106,76 @@ collections:
   name: 'farmOS JSON: Assets Taxonomy API'
   slug: open-farmos-taxonomy-api
 common:
+- group: other
+  href: https://artifacts.apis.io/farmos/overlays/farmos-assets-api-overlay.yaml
+  title: ''
+  type: Overlay
+  url: overlays/farmos-assets-api-overlay.yaml
+- group: other
+  href: https://artifacts.apis.io/farmos/capabilities/farmos-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/farmos-capability-edges.yml
+- group: design
+  href: https://artifacts.apis.io/farmos/rules/farmos-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/farmos-rules.yml
+- group: design
+  href: https://artifacts.apis.io/farmos/rules/farmos-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/farmos-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/farmos/json-ld/farmos-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/farmos-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/farmos/vocabulary/farmos-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/farmos-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/farmos/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/farmos/data-model/farmos-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/farmos-data-model.yml
+- group: design
+  href: https://artifacts.apis.io/farmos/errors/farmos-problem-types.yml
+  title: ''
+  type: ErrorCatalog
+  url: errors/farmos-problem-types.yml
+- group: design
+  href: https://artifacts.apis.io/farmos/conformance/farmos-conformance.yml
+  title: ''
+  type: Conformance
+  url: conformance/farmos-conformance.yml
+- group: other
+  href: https://artifacts.apis.io/farmos/hosts/farmos-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/farmos-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/farmos/vendors/farmos-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/farmos-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/farmos/packages/farmos-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/farmos-packages.yml
+- group: build
+  href: https://artifacts.apis.io/farmos/packages/farmos-packages.yml
+  title: ''
+  type: Packages
+  url: packages/farmos-packages.yml
 - group: operate
   title: ''
   type: IssueTracker
@@ -197,37 +271,87 @@ common:
   title: ''
   type: FinOps
   url: finops/farmos-finops.yml
+coverage:
+  checked: '2026-11-17'
+  detail: farmOS provides API documentation but no machine‑readable OpenAPI/GraphQL/AsyncAPI contract was found.
+  evidence:
+  - status: 200
+    url: https://farmos.org/development/api/
+  reason: no-machine-readable-spec
+  state: unreadable
 created: '2026-06-13'
-description: Open-source farm management and record-keeping system with a JSON:API-based REST API for managing assets, logs, plans, and farm records. Supports self-hosted deployments and managed hosting via Farmier. Authentication uses OAuth2 with Authorization Code, Password Credentials, and Client Credentials grant types.
+description: farmOS is a web-based application for farm management, planning, and record keeping. Developed by a community of farmers, developers, researchers, and organizations, it provides a standard platform for agricultural data collection and management. Built on Drupal, it is modular, extensible, and secure, free and open source under the GNU GPL. The site offers hosting guides, contribution information, community forums, and a newsletter, reflecting its open‑source ethos and active community.
 examples:
 - key_count: 4
-  name: Farmos Create Animal Asset Example
+  name: farmOS Create Animal Asset Example
   slug: farmos-create-animal-asset-example
 - key_count: 4
-  name: Farmos Create Harvest Log Example
+  name: farmOS Create Harvest Log Example
   slug: farmos-create-harvest-log-example
 - key_count: 4
-  name: Farmos List Assets With Filter Example
+  name: farmOS List Assets With Filter Example
   slug: farmos-list-assets-with-filter-example
 finops:
 - has_sources: false
   method: generated
-  name: Farmos Finops
+  name: farmOS Finops
   primary_unit: ''
   service_category: ''
   slug: farmos-finops
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/farmos.png
 json_schemas:
+- name: AssetCollection
+  property_count: 4
+  slug: farmos-asset-collection
+- name: AssetRequest
+  property_count: 1
+  slug: farmos-asset-request
+- name: AssetResponse
+  property_count: 3
+  slug: farmos-asset-response
 - name: farmOS Asset
   property_count: 3
   slug: farmos-asset
+- name: LogCollection
+  property_count: 4
+  slug: farmos-log-collection
+- name: LogRequest
+  property_count: 1
+  slug: farmos-log-request
+- name: LogResponse
+  property_count: 3
+  slug: farmos-log-response
 - name: farmOS Log
   property_count: 3
   slug: farmos-log
+- name: PlanCollection
+  property_count: 3
+  slug: farmos-plan-collection
+- name: PlanRequest
+  property_count: 1
+  slug: farmos-plan-request
+- name: PlanResponse
+  property_count: 2
+  slug: farmos-plan-response
+- name: QuantityCollection
+  property_count: 3
+  slug: farmos-quantity-collection
+- name: QuantityRequest
+  property_count: 1
+  slug: farmos-quantity-request
+- name: QuantityResponse
+  property_count: 2
+  slug: farmos-quantity-response
 - name: farmOS Quantity
   property_count: 1
   slug: farmos-quantity
+- name: ServerInfo
+  property_count: 1
+  slug: farmos-server-info
+- name: TaxonomyCollection
+  property_count: 3
+  slug: farmos-taxonomy-collection
 jsonld:
 - class_count: 41
   name: Farmos Context
@@ -238,21 +362,21 @@ modified: '2026-06-13'
 name: farmOS
 nav: Providers
 network: true
-overview: 'farmOS publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Assets API, Logs API, Plans API, and 3 more. Tagged areas include Agriculture, Farm Management, Open Source, JSON:API, and Recordkeeping.
+overview: 'farmOS publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 6 APIs, including Assets API, Logs API, Plans API, and 3 more. Tagged areas include Agriculture, Farm Management, Open Source, JSON:API, and Recordkeeping.
 
 
-  The farmOS catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The farmOS catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  farmOS''s developer surface includes authentication, documentation, engineering blog, pricing, and 18 more developer resources.'
+  farmOS''s developer surface includes authentication, documentation, engineering blog, pricing, and 32 more developer resources.'
 plans:
-- name: Farmos Plans Pricing
+- name: farmOS Plans Pricing
   plan_count: 4
   slug: farmos-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
-- limit_count: 0
-  name: Farmos Rate Limits
+- limit_count: 2
+  name: farmOS Rate Limits
   slug: farmos-rate-limits
 rules:
 - authorship: generated
@@ -266,48 +390,85 @@ rules:
     info: 1
     warn: 5
   slug: farmos-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 106
+  extends:
+  - spectral:oas
+  name: farmOS API Rules
+  rule_count: 65
+  severity_counts:
+    error: 60
+    hint: 0
+    info: 2
+    warn: 3
+  slug: farmos-rules
 scopes:
-- name: Farmos Scopes
+- name: farmOS Scopes
   scope_count: 3
   slug: farmos-scopes
   summary_line: 3 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 38.2
+  band: developing
+  composite: 43.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.83
+      facet: regulatory
+      mean: 15.1
+      score: 20.6
+      weight: 0.15
+    - against: base
+      contribution: 2.4
+      facet: open_source
+      score: 65.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.05
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 43.56
   coverage:
-    artifact_dirs: 19
-    catalog_earned: 54.3
+    artifact_dirs: 32
+    catalog_earned: 71.0
     catalog_earned_first_party: 0.0
-    catalog_gap: 60.8
+    catalog_gap: 44.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
-    contract_governance: 9.8
-    contract_quality: 56.5
-    developer_ergonomics: 28.6
+    access_clarity: 14.9
+    contract_governance: 31.8
+    contract_quality: 68.2
+    developer_ergonomics: 37.5
     discoverability: 66.1
-    operational_transparency: 21.1
+    operational_transparency: 23.8
   open_source:
     applies: true
     score: 65.0
-  previous_composite: 38.2
+  previous_composite: 43.6
   provenance:
     agentic_access: derived
+    conformance: derived
     contracts:
       callable: 0.0
       derived: 0
       marker_coverage: 0.0
       total: 6
+    mcp: derived
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 26.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 20.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -315,13 +476,23 @@ score:
 screenshot: https://apis.io/screenshots/farmos/farmos-2026-06-20T181044.png
 security:
 - kind: authentication
-  name: Farmos Authentication
+  name: farmOS Authentication
   slug: farmos-authentication
   summary_line: oauth2 · 2 schemes
 - kind: domain-security
-  name: Farmos Domain Security
+  name: farmOS Domain Security
   slug: farmos-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
+skill_count: 4
+skills:
+- name: farmos-create-animal-asset
+  slug: farmos-create-animal-asset
+- name: farmos-log-activity-create-and-retrieve
+  slug: farmos-log-activity-create-and-retrieve
+- name: farmos-manage-standard-quantities
+  slug: farmos-manage-standard-quantities
+- name: farmos-plan-management
+  slug: farmos-plan-management
 slug: farmos
 tags:
 - Agriculture

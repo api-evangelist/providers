@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -35,14 +38,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.3
-  scored_at: '2026-11-06'
+  score: 26.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 36
   human_in_the_loop: 0
-  name: Recharge Payments Agentic Access
+  name: Recharge Agentic Access
   operation_count: 57
   slug: recharge-payments-agentic-access
   summary_line: 57 operations · 36 acting
@@ -52,51 +56,242 @@ apis:
   baseurl_source: declared
   description: Customer shipping addresses that group subscriptions and charges.
   name: Recharge Addresses API
+  phrasing_intents:
+  - id: listAddresses
+    intent: List saved addresses
+    question: Which addresses have I saved for shipping?
+  - id: createAddress
+    intent: Save a new address
+    question: How do I save a new shipping address?
+  - id: getAddress
+    intent: Retrieve a saved address
+    question: What are the details of one saved address?
+  - id: updateAddress
+    intent: Update a saved address
+    question: How do I correct a typo in a saved address?
+  - id: deleteAddress
+    intent: Delete a saved address
+    question: How do I remove an address I no longer ship to?
+  phrasing_ops: 5
   slug: recharge-payments-addresses-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Scheduled and processed charges against a customer's payment method.
   name: Recharge Charges API
+  phrasing_intents:
+  - id: listCharges
+    intent: List subscription charges
+    question: Which charges have been processed on my subscription?
+  - id: getCharge
+    intent: Retrieve a subscription charge
+    question: What was the amount and status of a specific charge?
+  - id: skipCharge
+    intent: Skip a scheduled charge
+    question: How do I skip a charge that hasn't been processed yet?
+  - id: unskipCharge
+    intent: Unskip a skipped charge
+    question: Can I undo skipping a charge?
+  - id: processCharge
+    intent: Process a queued charge now
+    question: Can I charge a customer right away instead of waiting for the schedule?
+  - id: refundCharge
+    intent: Refund a charge
+    question: How do I refund a charge to a customer?
+  - id: applyDiscountToCharge
+    intent: Apply a discount to a charge
+    question: Can I apply a discount to a single charge?
+  phrasing_ops: 7
   slug: recharge-payments-charges-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Customer records that own addresses, subscriptions, and payment methods.
   name: Recharge Customers API
+  phrasing_intents:
+  - id: listCustomers
+    intent: List customers
+    question: How do I list all customers in my Recharge store?
+  - id: createCustomer
+    intent: Create a customer
+    question: How do I add a new customer to my store?
+  - id: getCustomer
+    intent: Retrieve a customer
+    question: How do I look up one customer by ID?
+  - id: updateCustomer
+    intent: Update a customer
+    question: How do I change a customer's email or name?
+  - id: deleteCustomer
+    intent: Delete a customer
+    question: How do I remove a customer from my store?
+  - id: getCustomerDeliverySchedule
+    intent: Get a customer's delivery schedule
+    question: When are the next deliveries scheduled for a customer?
+  phrasing_ops: 6
   slug: recharge-payments-customers-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Discount codes applied to checkouts, addresses, and charges.
   name: Recharge Discounts API
+  phrasing_intents:
+  - id: listDiscounts
+    intent: List discounts
+    question: What discounts are set up on my store?
+  - id: createDiscount
+    intent: Create a discount
+    question: How do I create a new discount code for my store?
+  - id: getDiscount
+    intent: Retrieve a discount
+    question: How do I look up one discount by its ID?
+  - id: updateDiscount
+    intent: Update a discount
+    question: Can I change an existing discount code?
+  - id: deleteDiscount
+    intent: Delete a discount
+    question: How do I remove a discount code I no longer use?
+  phrasing_ops: 5
   slug: recharge-payments-discounts-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: One-time (non-recurring) products added to an upcoming charge.
   name: Recharge Onetimes API
+  phrasing_intents:
+  - id: listOnetimes
+    intent: List one-time charges
+    question: What one-time charges have been created?
+  - id: createOnetime
+    intent: Create a one-time charge
+    question: How do I bill a customer for a one-off item?
+  - id: getOnetime
+    intent: Retrieve a one-time charge
+    question: What is the status of a one-time charge?
+  - id: updateOnetime
+    intent: Update a one-time charge
+    question: Can I edit a one-time charge after creating it?
+  - id: deleteOnetime
+    intent: Delete a one-time charge
+    question: Can I delete a one-time charge?
+  phrasing_ops: 5
   slug: recharge-payments-onetimes-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Orders generated from charges, plus one-time and recurring order management.
   name: Recharge Orders API
+  phrasing_intents:
+  - id: listOrders
+    intent: List subscription orders
+    question: What orders have been placed on my subscription store?
+  - id: getOrder
+    intent: Retrieve an order
+    question: How do I look up one subscription order by ID?
+  - id: updateOrder
+    intent: Update an order
+    question: Can I change an order after it's placed?
+  - id: deleteOrder
+    intent: Delete an order
+    question: Can I delete an order I no longer need?
+  - id: cloneOrder
+    intent: Clone an order
+    question: How do I duplicate an order to reuse its line items?
+  - id: delayOrder
+    intent: Delay an order
+    question: Can I push back a customer's next order?
+  phrasing_ops: 6
   slug: recharge-payments-orders-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Tokenized payment methods used to process charges.
   name: Recharge Payment Methods API
+  phrasing_intents:
+  - id: listPaymentMethods
+    intent: List saved payment methods
+    question: Which credit cards and saved payment methods are on file for my customers?
+  - id: createPaymentMethod
+    intent: Save a new payment method
+    question: How do I save a new credit card or bank account for a customer?
+  - id: getPaymentMethod
+    intent: Retrieve a saved payment method
+    question: What card details are stored for a specific payment method?
+  - id: updatePaymentMethod
+    intent: Update a saved payment method
+    question: Can I change the card details on a saved payment method?
+  phrasing_ops: 4
   slug: recharge-payments-payment-methods-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Products and subscription rules exposed to the storefront.
   name: Recharge Products API
+  phrasing_intents:
+  - id: listProducts
+    intent: List products
+    question: Which products are available to sell?
+  - id: createProduct
+    intent: Create a product
+    question: How do I add a new product to my store?
+  - id: getProduct
+    intent: Retrieve a product
+    question: What are the details of one product?
+  - id: updateProduct
+    intent: Update a product
+    question: How do I change a product's details?
+  - id: deleteProduct
+    intent: Delete a product
+    question: How do I remove a product from my store?
+  phrasing_ops: 5
   slug: recharge-payments-products-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Recurring subscription lines that drive future charges and orders.
   name: Recharge Subscriptions API
+  phrasing_intents:
+  - id: listSubscriptions
+    intent: List subscriptions
+    question: Which subscriptions are active for a customer?
+  - id: createSubscription
+    intent: Create a subscription
+    question: How do I set up a recurring charge for a customer?
+  - id: getSubscription
+    intent: Get a subscription
+    question: What are the details of one subscription?
+  - id: updateSubscription
+    intent: Update a subscription
+    question: Can I change the quantity or price of an existing subscription?
+  - id: deleteSubscription
+    intent: Delete a subscription
+    question: How do I permanently remove a subscription?
+  - id: changeNextChargeDate
+    intent: Change a subscription's next charge date
+    question: Can I push a subscription's upcoming charge out to a later day?
+  - id: cancelSubscription
+    intent: Cancel a subscription
+    question: How do I cancel a customer's subscription?
+  - id: activateSubscription
+    intent: Reactivate a cancelled subscription
+    question: Can I turn a cancelled subscription back on?
+  phrasing_ops: 8
   slug: recharge-payments-subscriptions-api
 - baseURL: https://api.rechargeapps.com
   baseurl_source: declared
   description: Webhook endpoints that receive event notifications from Recharge.
   name: Recharge Webhooks API
+  phrasing_intents:
+  - id: listWebhooks
+    intent: List webhook endpoints
+    question: Which URLs are set up to receive my store's event notifications?
+  - id: createWebhook
+    intent: Register a webhook endpoint
+    question: How do I get a URL notified when a subscription is created?
+  - id: getWebhook
+    intent: Retrieve a webhook endpoint
+    question: What URL and topics does a specific webhook endpoint have?
+  - id: updateWebhook
+    intent: Update a webhook endpoint
+    question: Can I change the URL of an existing webhook?
+  - id: deleteWebhook
+    intent: Delete a webhook endpoint
+    question: How do I stop a webhook from receiving notifications?
+  - id: testWebhook
+    intent: Send a test notification to a webhook
+    question: Can I check that a webhook URL is receiving notifications?
+  phrasing_ops: 6
   slug: recharge-payments-webhooks-api
 artifact_total: 29
 collections:
@@ -199,7 +394,7 @@ description: Recharge (Recharge Payments) is a subscription and recurring-billin
 finops:
 - has_sources: true
   method: generated
-  name: Recharge Payments Finops
+  name: Recharge Finops
   primary_unit: ''
   service_category: E-commerce and Subscription Billing
   slug: recharge-payments-finops
@@ -210,7 +405,7 @@ modified: '2026-07-10'
 name: Recharge
 nav: Providers
 network: true
-overview: 'Recharge publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Addresses API, Charges API, Customers API, and 7 more. Tagged areas include Subscription, Recurring Billing, E-Commerce, Payments, and Shopify.
+overview: 'Recharge publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Addresses API, Charges API, Customers API, and 7 more. Tagged areas include Subscription, Recurring Billing, E-Commerce, Payments, and Shopify.
 
 
   The Recharge catalog on APIs.io includes 1 Spectral governance ruleset.
@@ -218,13 +413,13 @@ overview: 'Recharge publishes 10 API contracts indexed on the [APIs.io](https://
 
   Recharge''s developer surface includes authentication, documentation, engineering blog, and 10 more developer resources.'
 plans:
-- name: Recharge Payments Plans Pricing
+- name: Recharge Plans Pricing
   plan_count: 3
   slug: recharge-payments-plans-pricing
-random_paper: 7
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Recharge Payments Rate Limits
+  name: Recharge Rate Limits
   slug: recharge-payments-rate-limits
 rules:
 - authorship: generated
@@ -241,9 +436,26 @@ rules:
   slug: recharge-payments-rules
 score:
   band: thin
-  composite: 26.4
+  composite: 26.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.45
+      facet: regulatory
+      mean: 19.5
+      score: 9.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 29.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 26.92
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 47.5
     catalog_earned_first_party: 0.0
     catalog_gap: 67.5
@@ -251,13 +463,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 47.5
+    contract_quality: 51.7
     developer_ergonomics: 15.5
-    discoverability: 66.1
-    operational_transparency: 10.5
-  previous_composite: 26.4
+    discoverability: 73.2
+    operational_transparency: 11.9
+  previous_composite: 26.9
   provenance:
     agentic_access: derived
     contracts:
@@ -270,9 +482,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -280,15 +492,15 @@ score:
 screenshot: https://apis.io/screenshots/recharge-payments/recharge-payments-2026-09-02T153123.png
 security:
 - kind: authentication
-  name: Recharge Payments Authentication
+  name: Recharge Authentication
   slug: recharge-payments-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Recharge Payments Domain Security
+  name: Recharge Domain Security
   slug: recharge-payments-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: trust-center
-  name: Recharge Payments Trust Center
+  name: Recharge Trust Center
   slug: recharge-payments-trust-center
   summary_line: SOC 2, PCI DSS, GDPR
 slug: recharge-payments

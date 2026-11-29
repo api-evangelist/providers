@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 26.8
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
@@ -58,6 +62,7 @@ apis:
   slug: zephyr-cloud-content-api
 - baseURL: https://zephyr-cloud.io
   baseurl_source: declared
+  conformant_ops: 0
   description: Public discovery resources for crawlers, agents, and developer tooling.
   name: Zephyr Cloud Discovery API
   slug: zephyr-cloud-discovery-api
@@ -189,6 +194,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://zephyr-cloud.io/privacy
+- group: commercial
+  href: https://artifacts.apis.io/zephyr-cloud/terms/zephyr-cloud-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zephyr-cloud-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zephyr-cloud/privacy/zephyr-cloud-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zephyr-cloud-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zephyr-cloud/eligibility/zephyr-cloud-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zephyr-cloud-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zephyr-cloud/ai-preferences/zephyr-cloud-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zephyr-cloud-ai-preferences.yml
 created: '2026-10-29'
 description: Zephyr Cloud provides a developer‑focused cloud deployment platform that turns any build into a live, previewable URL instantly. By integrating with existing bundlers, it offers continuous deployment, controlled releases, instant rollbacks, and zero‑rebuild publishing. The service is built by the team behind Module Federation and targets modern web applications seeking seamless, automated cloud hosting. Zephyr Cloud emphasizes speed, reliability, and developer productivity, delivering production‑grade infrastructure without complex configuration.
 image: https://zephyr-cloud.io/static/svg/wordmark-light.67b7053753.svg
@@ -197,13 +222,13 @@ modified: '2026-10-29'
 name: Zephyr Cloud
 nav: Providers
 network: true
-overview: 'Zephyr Cloud publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Content API and Discovery API. Tagged areas include Company, Cloud, Deployment, DevOps, and Platform.
+overview: 'Zephyr Cloud publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Content API and Discovery API. Tagged areas include Company, Cloud, Deployment, DevOps, and Platform.
 
 
   The Zephyr Cloud catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Zephyr Cloud''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 21 more developer resources.'
+  Zephyr Cloud''s developer surface includes changelog, documentation, API reference, getting-started guide, support, engineering blog, pricing, and 25 more developer resources.'
 plans:
 - name: Zephyr Cloud Plans Pricing
   plan_count: 4
@@ -232,30 +257,41 @@ scopes:
   slug: zephyr-cloud-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 36.9
+  band: developing
+  composite: 47.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 46.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.73
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 36
     catalog_earned: 54.8
     catalog_earned_first_party: 12.0
     catalog_gap: 60.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 47.4
+    access_clarity: 63.8
     contract_governance: 22.0
-    contract_quality: 38.6
-    developer_ergonomics: 17.9
-    discoverability: 74.1
-    operational_transparency: 21.1
+    contract_quality: 44.0
+    developer_ergonomics: 35.7
+    discoverability: 75.0
+    operational_transparency: 42.9
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 47.0
+  previous_composite: 47.7
   provenance:
     agentic_access: derived
     conformance: derived
@@ -270,10 +306,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 22.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'

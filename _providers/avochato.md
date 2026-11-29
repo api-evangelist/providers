@@ -11,33 +11,37 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
     agentic_access: false
     agentic_commerce: false
-    auth_clarity: false
+    auth_clarity: served
     consent_identity: false
-    delegated_identity: false
+    delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: false
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
-    protected_resource_metadata: false
+    protected_resource_metadata: verified
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 23.2
-  scored_at: '2026-11-06'
+  score: 38.2
+  scored_at: '2026-11-28'
 api_count: 7
 apis:
 - baseURL: https://ww
@@ -75,7 +79,7 @@ apis:
   description: The Tickets API from Avochato — 2 operation(s) for tickets.
   name: Avochato Tickets API
   slug: avochato-tickets-api
-artifact_total: 20
+artifact_total: 23
 asyncapis:
 - description: ''
   name: Avochato Webhooks
@@ -194,6 +198,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.avochato.com/privacy
+- group: commercial
+  href: https://artifacts.apis.io/avochato/terms/avochato-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/avochato-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/avochato/privacy/avochato-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/avochato-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/avochato/eligibility/avochato-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/avochato-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/avochato/ai-preferences/avochato-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/avochato-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/avochato/data-license/avochato-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/avochato-data-license.yml
 coverage:
   checked: '2026-09-27'
   detail: API reference page returns HTML without a machine‑readable spec.
@@ -219,6 +248,9 @@ json_schemas:
 - name: GetV1Contacts2Jrbk681Pv2Cenl8Alj7NwResponse
   property_count: 1
   slug: avochato-get-v1-contacts2-jrbk681-pv2-cenl8-alj7-nw-response
+- name: GetV1LinksEnl8Alj7Nw2Cpxb9Nv9YoyResponse
+  property_count: 1
+  slug: avochato-get-v1-links-enl8-alj7-nw2-cpxb9-nv9-yoy-response
 - name: GetV1V1IdResponse
   property_count: 1
   slug: avochato-get-v1-v1-id-response
@@ -228,6 +260,12 @@ json_schemas:
 - name: PostV1BroadcastsXdjjbrjooeResponse
   property_count: 1
   slug: avochato-post-v1-broadcasts-xdjjbrjooe-response
+- name: PostV1CampaignsOneCancelRequest
+  property_count: 4
+  slug: avochato-post-v1-campaigns-one-cancel-request
+- name: PostV1TicketsQqr91D7BgeEventsRequest
+  property_count: 5
+  slug: avochato-post-v1-tickets-qqr91-d7-bge-events-request
 - name: PostV1V1IdResponse
   property_count: 1
   slug: avochato-post-v1-v1-id-response
@@ -247,7 +285,7 @@ overview: 'Avochato is listed with 7 APIs on the [APIs.io](https://apis.io/) net
   The Avochato catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
-  Avochato''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, support, and 19 more developer resources.'
+  Avochato''s developer surface includes getting-started guide, documentation, API reference, pricing, engineering blog, support, and 24 more developer resources.'
 plans:
 - name: Avochato Plans Pricing
   plan_count: 3
@@ -255,7 +293,7 @@ plans:
 - name: Avochato Price Estimates
   plan_count: 0
   slug: avochato-price-estimates
-random_paper: 13
+random_paper: 21
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -270,24 +308,41 @@ rules:
     warn: 1
   slug: avochato-rules
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 47.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.69
+      facet: regulatory
+      mean: 20.4
+      score: 15.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 48.76
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 47.37
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 78.8
     catalog_earned_first_party: 12.0
     catalog_gap: 36.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -10.1
+  delta: 0.0
   facets:
-    access_clarity: 61.8
+    access_clarity: 83.0
     contract_governance: 35.6
-    contract_quality: 31.6
-    developer_ergonomics: 17.9
-    discoverability: 75.0
-    operational_transparency: 22.4
-  previous_composite: 46.7
+    contract_quality: 32.6
+    developer_ergonomics: 35.7
+    discoverability: 85.7
+    operational_transparency: 31.0
+  previous_composite: 47.4
   provenance:
     conformance: first-party
     contracts:
@@ -305,10 +360,10 @@ score:
     matched_via: tags
     regime: Telecommunications
     regime_id: telecommunications
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 15.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

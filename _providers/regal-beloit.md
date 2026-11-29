@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,10 +104,21 @@ press:
 - date: ''
   title: Regal Introduces Tiered Offering for Its Connected ...
   url: https://www.prnewswire.com/news-releases/regal-introduces-tiered-offering-for-its-connected-products-and-services-powered-by-perceptiv-intelligence-301335036.html
-random_paper: 7
+random_paper: 11
 score:
   band: minimal
-  composite: 8.4
+  composite: 8.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.37
+      facet: regulatory
+      mean: 13.2
+      score: 4.1
+      weight: 0.15
+    base: 10.29
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 8.92
   coverage:
     artifact_dirs: 8
     catalog_earned: 36.5
@@ -115,19 +130,20 @@ score:
   facets:
     access_clarity: 0.0
     contract_governance: 13.6
-    contract_quality: 10.7
+    contract_quality: 12.7
     developer_ergonomics: 2.4
-    discoverability: 42.9
+    discoverability: 50.0
     operational_transparency: 0.0
-  previous_composite: 8.4
+  previous_composite: 8.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 9.0
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 4.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

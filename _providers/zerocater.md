@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 5.4
-  scored_at: '2026-11-06'
+  score: 5.3
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: The internal-but-anonymously-discoverable JSON API behind the Zerocater ordering application at app.zerocater.com. Built on Django REST Framework, it serves an RFC 6570 URI-template hypermedia index a
@@ -159,6 +163,31 @@ common:
   title: ''
   type: LinkedIn
   url: https://www.linkedin.com/company/zerocater
+- group: commercial
+  href: https://artifacts.apis.io/zerocater/terms/zerocater-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/zerocater-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/zerocater/privacy/zerocater-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/zerocater-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/zerocater/eligibility/zerocater-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/zerocater-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/zerocater/ai-preferences/zerocater-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/zerocater-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/zerocater/data-license/zerocater-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/zerocater-data-license.yml
 created: '2026-08-05'
 description: Zerocater is a San Francisco-founded corporate catering and workplace food company that builds and manages office food programs for businesses. It acts as an intermediary between employers and a curated network of local restaurants, caterers and chefs, covering daily corporate catering (buffet and individually boxed), chef-led on-site corporate cafeterias with snack and barista programs, and full-service event catering with on-site staffing. Its CaterAi product uses AI to recommend and assemble menus from a team's stated preferences, dietary restrictions and order history, and to book on-site staff and event decor. Zerocater states it serves 500+ companies across 12+ major U.S. metros including the SF Bay Area, New York, Austin, Boston, Los Angeles, Chicago, Washington DC, Seattle, Denver, Dallas, Atlanta, Philadelphia and Phoenix. It runs a customer-facing ordering web application at app.zerocater.com backed by an undocumented Django REST Framework token-authenticated JSON
   API (v3), whose hypermedia root index is served anonymously, and it publishes a first-party Python client library on PyPI.
@@ -171,13 +200,29 @@ network: true
 overview: 'Zerocater is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Food and Beverage, Catering, Corporate Services, and Workplace.
 
 
-  Zerocater''s developer surface includes engineering blog, support, FAQ, signup flow, authentication, and 21 more developer resources.'
-random_paper: 15
+  Zerocater''s developer surface includes engineering blog, support, FAQ, signup flow, authentication, and 26 more developer resources.'
+random_paper: 13
 score:
   band: emerging
-  composite: 25.2
+  composite: 26.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.33
+      facet: regulatory
+      mean: 15.1
+      score: 17.3
+      weight: 0.15
+    - against: base
+      contribution: -0.07
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    base: 25.73
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.99
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 22
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -185,16 +230,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 34.2
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 26.2
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 25.2
+  previous_composite: 26.0
   provenance:
     conformance: first-party
   regulatory:
@@ -202,9 +247,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 22.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 17.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

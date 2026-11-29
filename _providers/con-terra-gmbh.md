@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Geospatial API platform offering services for public administration and enterprises. Documentation is available at the developer portal.
@@ -117,6 +121,11 @@ common:
   title: ''
   type: Website
   url: http://www.conterra.de
+- group: other
+  href: https://artifacts.apis.io/con-terra-gmbh/compliance/con-terra-gmbh-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/con-terra-gmbh-compliance.yml
 coverage:
   checked: '2026-10-26'
   detail: The developer pages return 404 for common spec URLs and no OpenAPI, GraphQL, or AsyncAPI files are publicly available.
@@ -135,32 +144,43 @@ network: true
 overview: 'con terra GmbH is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, GeoIT, Data Integration, Digital Transformation, and Cloud.
 
 
-  con terra GmbH''s developer surface includes documentation and 15 more developer resources.'
-random_paper: 22
+  con terra GmbH''s developer surface includes documentation and 16 more developer resources.'
+random_paper: 14
 score:
   band: emerging
-  composite: 13.3
+  composite: 18.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.24
+      facet: regulatory
+      mean: 15.1
+      score: 16.7
+      weight: 0.15
+    base: 18.39
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.63
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 14
     catalog_earned: 30.0
     catalog_earned_first_party: 0.0
     catalog_gap: 85.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.2
+  delta: 0.0
   facets:
-    access_clarity: 11.8
+    access_clarity: 17.0
     contract_governance: 0.0
     contract_quality: 0.0
-    developer_ergonomics: 23.1
-    discoverability: 54.5
-    operational_transparency: 7.9
+    developer_ergonomics: 32.6
+    discoverability: 66.1
+    operational_transparency: 14.3
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - germany
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 17.5
+  previous_composite: 18.6
   provenance:
     mcp: derived
     skills: unknown
@@ -169,9 +189,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 16.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -180,15 +200,15 @@ score:
 screenshot: https://apis.io/screenshots/con-terra-gmbh/con-terra-gmbh-2026-11-03T125032.png
 security:
 - kind: domain-security
-  name: Con Terra Gmbh Domain Security
+  name: con terra GmbH Domain Security
   slug: con-terra-gmbh-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Con Terra Gmbh Vulnerability Disclosure
+  name: con terra GmbH Vulnerability Disclosure
   slug: con-terra-gmbh-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Con Terra Gmbh Trust Center
+  name: con terra GmbH Trust Center
   slug: con-terra-gmbh-trust-center
   summary_line: ISO 27001
 slug: con-terra-gmbh

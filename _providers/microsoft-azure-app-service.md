@@ -14,7 +14,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -23,32 +23,36 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: derived
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: verified
-    reversibility_documented: false
+    reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.0
-  scored_at: '2026-11-06'
+  score: 28.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
+- acting_count: 362
+  human_in_the_loop: 33
   name: Microsoft Azure App Service Agentic Access
-  operation_count: 7
+  operation_count: 728
   slug: microsoft-azure-app-service-agentic-access
-  summary_line: 7 operations · 3 acting
-api_count: 1
+  summary_line: 728 operations · 362 acting · 33 human-in-the-loop
+api_count: 2
 apis:
 - baseURL: https://management.azure.com/
   baseurl_source: declared
@@ -170,7 +174,7 @@ apis:
   description: The Workflow Versions API from Microsoft Azure App Service — 2 operation(s) for workflow versions.
   name: Microsoft Azure App Service Workflow Versions API
   slug: microsoft-azure-app-service-workflow-versions-api
-artifact_total: 44
+artifact_total: 64
 collections:
 - collection_type: open
   name: Azure App Service REST Operations API
@@ -182,6 +186,11 @@ collections:
   name: Azure App Service REST API
   slug: open-microsoft-azure-app-service
 common:
+- group: operate
+  href: https://artifacts.apis.io/microsoft-azure-app-service/changelog/microsoft-azure-app-service-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/microsoft-azure-app-service-changelog.yml
 - group: design
   href: https://artifacts.apis.io/microsoft-azure-app-service/rules/microsoft-azure-app-service-rules.yml
   title: ''
@@ -415,15 +424,75 @@ finops:
   template: true
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/microsoft-azure-app-service.png
 json_schemas:
+- name: JsonSchema
+  property_count: 2
+  slug: microsoft-azure-app-service-json-schema
 - name: OperationList
   property_count: 2
   slug: microsoft-azure-app-service-operation-list
+- name: Operation
+  property_count: 8
+  slug: microsoft-azure-app-service-operation
+- name: PrivateEndpointConnectionCollection
+  property_count: 2
+  slug: microsoft-azure-app-service-private-endpoint-connection-collection
+- name: RemotePrivateEndpointConnectionARMResource
+  property_count: 6
+  slug: microsoft-azure-app-service-remote-private-endpoint-connection-armresource
 - name: ResourceList
   property_count: 2
   slug: microsoft-azure-app-service-resource-list
 - name: Resource
   property_count: 6
   slug: microsoft-azure-app-service-resource
+- name: SiteAuthSettingsV2
+  property_count: 6
+  slug: microsoft-azure-app-service-site-auth-settings-v2
+- name: SiteCloneability
+  property_count: 4
+  slug: microsoft-azure-app-service-site-cloneability
+- name: SiteConfigResource
+  property_count: 6
+  slug: microsoft-azure-app-service-site-config-resource
+- name: Site
+  property_count: 10
+  slug: microsoft-azure-app-service-site
+- name: StaticSiteARMResource
+  property_count: 10
+  slug: microsoft-azure-app-service-static-site-armresource
+- name: StaticSiteBasicAuthPropertiesARMResource
+  property_count: 6
+  slug: microsoft-azure-app-service-static-site-basic-auth-properties-armresource
+- name: StaticSiteCustomDomainOverviewARMResource
+  property_count: 6
+  slug: microsoft-azure-app-service-static-site-custom-domain-overview-armresource
+- name: StaticSiteUserProvidedFunctionAppARMResource
+  property_count: 6
+  slug: microsoft-azure-app-service-static-site-user-provided-function-app-armresource
+- name: SwiftVirtualNetwork
+  property_count: 6
+  slug: microsoft-azure-app-service-swift-virtual-network
+- name: WorkflowRunListResult
+  property_count: 2
+  slug: microsoft-azure-app-service-workflow-run-list-result
+- name: WorkflowRun
+  property_count: 5
+  slug: microsoft-azure-app-service-workflow-run
+- name: WorkflowTriggerCallbackUrl
+  property_count: 6
+  slug: microsoft-azure-app-service-workflow-trigger-callback-url
+- name: WorkflowTriggerListResult
+  property_count: 2
+  slug: microsoft-azure-app-service-workflow-trigger-list-result
+- name: WorkflowTrigger
+  property_count: 5
+  slug: microsoft-azure-app-service-workflow-trigger
+- name: WorkflowVersionListResult
+  property_count: 2
+  slug: microsoft-azure-app-service-workflow-version-list-result
+- name: WorkflowVersion
+  property_count: 7
+  slug: microsoft-azure-app-service-workflow-version
 jsonld:
 - class_count: 5
   name: Microsoft Azure App Service Context
@@ -438,34 +507,34 @@ modified: '2026-11-05'
 name: Microsoft Azure App Service
 nav: Providers
 network: true
-overview: 'Microsoft Azure App Service publishes 24 API contracts indexed on the [APIs.io](https://apis.io/) network, including Operations API, AI Gateways API, App Service Environments API, and 21 more. Tagged areas include App Service, Hosting, Microsoft Azure, Platform-as-a-Service, and Web App.
+overview: 'Microsoft Azure App Service publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 24 APIs, including Operations API, AI Gateways API, App Service Environments API, and 21 more. Tagged areas include App Service, Hosting, Microsoft Azure, Platform-as-a-Service, and Web App.
 
 
   The Microsoft Azure App Service catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Microsoft Azure App Service''s developer surface includes CLI, changelog, getting-started guide, authentication, developer portal, documentation, pricing, and 41 more developer resources.'
+  Microsoft Azure App Service''s developer surface includes changelog, CLI, getting-started guide, authentication, developer portal, documentation, pricing, and 42 more developer resources.'
 plans:
 - name: Microsoft Azure App Service Plans Pricing
   plan_count: 0
   slug: microsoft-azure-app-service-plans-pricing
-random_paper: 6
+random_paper: 12
 rate_limits:
 - limit_count: 5
   name: Microsoft Azure App Service Rate Limits
   slug: microsoft-azure-app-service-rate-limits
 rules:
 - authorship: generated
-  effective_rule_count: 89
+  effective_rule_count: 98
   extends:
   - spectral:oas
   name: Microsoft Azure App Service API Rules
-  rule_count: 48
+  rule_count: 57
   severity_counts:
-    error: 35
+    error: 39
     hint: 0
-    info: 1
-    warn: 12
+    info: 3
+    warn: 15
   slug: microsoft-azure-app-service-rules
 scopes:
 - name: Microsoft Azure App Service Scopes
@@ -475,22 +544,39 @@ scopes:
 score:
   band: strong
   composite: 64.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.62
+      facet: upsert
+      mean: 7.06
+      score: 33.3
+      weight: 0.1
+    base: 57.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 64.34
   coverage:
-    artifact_dirs: 31
+    artifact_dirs: 38
     catalog_earned: 65.8
     catalog_earned_first_party: 0.0
     catalog_gap: 49.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 20.2
+  delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 48.9
     contract_governance: 22.0
-    contract_quality: 56.3
+    contract_quality: 61.3
     developer_ergonomics: 73.2
-    discoverability: 80.0
-    operational_transparency: 52.6
-  previous_composite: 44.1
+    discoverability: 83.3
+    operational_transparency: 50.0
+  previous_composite: 64.3
   provenance:
     agentic_access: derived
     conformance: derived
@@ -498,7 +584,7 @@ score:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 25
+      total: 51
     mcp: first-party
     skills: derived
   regulatory:
@@ -507,12 +593,12 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
-    score: 22.2
+    score: 33.3
 screenshot: https://apis.io/screenshots/microsoft-azure-app-service/microsoft-azure-app-service-2026-06-20T185356.png
 security:
 - kind: authentication

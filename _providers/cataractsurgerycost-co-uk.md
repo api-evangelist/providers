@@ -10,38 +10,10 @@ access_model:
   - security
   trial: false
   try_now: false
-agent_readiness:
-  band: agent-aware
-  dimensions:
-    agent_card: false
-    agent_skills: derived
-    agentic_access: derived
-    agentic_commerce: false
-    auth_clarity: bearer
-    consent_identity: false
-    delegated_identity: false
-    dry_run_mode: false
-    dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: false
-    idempotency: false
-    mcp_server: documented
-    mcp_tool_quality: na
-    openapi_examples: false
-    operation_distinctiveness: distinct
-    pagination_ratio: na
-    protected_resource_metadata: false
-    rate_limit_signal: false
-    reversibility_documented: false
-    spec_presence: true
-    well_known_catalog: true
-  schema_version: '0.2'
-  score: 24.3
-  scored_at: '2026-11-06'
 agentic_access:
 - acting_count: 4
   human_in_the_loop: 0
-  name: Cataractsurgerycost Co Uk Agentic Access
+  name: Cataract Surgery Cost Agentic Access
   operation_count: 5
   slug: cataractsurgerycost-co-uk-agentic-access
   summary_line: 5 operations · 4 acting
@@ -54,6 +26,7 @@ apis:
   slug: cataractsurgerycost-co-uk-enquiry-api
 - baseURL: https://cataractsurgerycost.co.uk
   baseurl_source: declared
+  conformant_ops: 0
   description: The mcp API from Cataract Surgery Cost — 1 operation(s) for mcp.
   name: Cataract Surgery Cost MCP API
   slug: cataractsurgerycost-co-uk-mcp-api
@@ -155,6 +128,21 @@ common:
   title: ''
   type: Website
   url: https://cataractsurgerycost.co.uk/
+- group: commercial
+  href: https://artifacts.apis.io/cataractsurgerycost-co-uk/terms/cataractsurgerycost-co-uk-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/cataractsurgerycost-co-uk-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/cataractsurgerycost-co-uk/privacy/cataractsurgerycost-co-uk-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/cataractsurgerycost-co-uk-privacy-policy.yml
+- group: commercial
+  href: https://artifacts.apis.io/cataractsurgerycost-co-uk/data-license/cataractsurgerycost-co-uk-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/cataractsurgerycost-co-uk-data-license.yml
 created: '2026-11-04'
 description: Cataract Surgery Cost provides up‑to‑date pricing information for cataract operations across the UK, aggregating data from NHS and private providers. The site publishes detailed price lists, lens options, and regional availability, helping patients compare costs and understand what is included in private cataract surgery packages.
 image: https://cataractsurgerycost.co.uk/og.png
@@ -163,18 +151,18 @@ mcp_servers:
 - description: Remote MCP server at cataractsurgerycost.co.uk.
   name: Cataract Surgery Cost MCP Server
   slug: cataractsurgerycost-co-uk-mcp-yml
-modified: '2026-11-04'
+modified: '2026-11-09'
 name: Cataract Surgery Cost
 nav: Providers
 network: true
-overview: 'Cataract Surgery Cost publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Enquiry API and MCP API. Tagged areas include Healthcare, United Kingdom, Surgery, Pricing, and Ophthalmology.
+overview: 'Cataract Surgery Cost publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 2 APIs: Enquiry API and MCP API. Tagged areas include Healthcare, United Kingdom, Surgery, Pricing, and Ophthalmology.
 
 
   The Cataract Surgery Cost catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Cataract Surgery Cost''s developer surface includes authentication and 19 more developer resources.'
-random_paper: 17
+  Cataract Surgery Cost''s developer surface includes authentication and 22 more developer resources.'
+random_paper: 11
 rules:
 - authorship: generated
   effective_rule_count: 89
@@ -188,64 +176,17 @@ rules:
     info: 4
     warn: 1
   slug: cataractsurgerycost-co-uk-rules
-score:
-  band: thin
-  composite: 27.9
-  coverage:
-    artifact_dirs: 17
-    catalog_earned: 42.8
-    catalog_earned_first_party: 0.0
-    catalog_gap: 72.3
-    catalog_max: 115.0
-    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  facets:
-    access_clarity: 10.5
-    contract_governance: 22.0
-    contract_quality: 47.4
-    developer_ergonomics: 13.7
-    discoverability: 65.0
-    operational_transparency: 5.3
-  jurisdiction:
-    basis: provider tags (build_countries.py / build_regions.py)
-    countries:
-    - united-kingdom
-    note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-    regions:
-    - europe
-    - united-kingdom-ireland
-  provenance:
-    agentic_access: derived
-    conformance: derived
-    contracts:
-      callable: 100.0
-      derived: 0
-      marker_coverage: 0.0
-      total: 2
-    mcp: derived
-    skills: derived
-  regulatory:
-    applies: true
-    matched_via: tags
-    regime: Health
-    regime_id: health
-    score: 21.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  upsert:
-    applies: false
-    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
-    reason: no_specs
 security:
 - kind: authentication
-  name: Cataractsurgerycost Co Uk Authentication
+  name: Cataract Surgery Cost Authentication
   slug: cataractsurgerycost-co-uk-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Cataractsurgerycost Co Uk Domain Security
+  name: Cataract Surgery Cost Domain Security
   slug: cataractsurgerycost-co-uk-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Cataractsurgerycost Co Uk Vulnerability Disclosure
+  name: Cataract Surgery Cost Vulnerability Disclosure
   slug: cataractsurgerycost-co-uk-vulnerability-disclosure
   summary_line: security.txt · contact published
 skill_count: 1

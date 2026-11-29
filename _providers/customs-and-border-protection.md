@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 5
 apis:
 - description: The Advance Passenger Information System (APIS) collects pre-arrival and pre-departure manifest data on all passengers and crew members flown or sailed into and out of the United States. The eAPIS web
@@ -129,12 +133,17 @@ common:
   title: ''
   type: Blog
   url: https://www.cbp.gov/rss.xml
+- group: other
+  href: https://artifacts.apis.io/customs-and-border-protection/privacy/customs-and-border-protection-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/customs-and-border-protection-privacy-policy.yml
 created: '2024-12-03'
 description: U.S. Customs and Border Protection (CBP) is the federal law enforcement agency within the Department of Homeland Security responsible for apprehending individuals attempting to enter the United States illegally, stemming the flow of illegal drugs and contraband, protecting agricultural and economic interests from harmful pests and diseases, protecting intellectual property, and regulating and facilitating international trade, collecting import duties, and enforcing U.S. trade laws. CBP's primary trade automation systems are the Automated Commercial Environment (ACE), the Automated Export System (AES), AESDirect, the Advance Passenger Information System (APIS / eAPIS), and the Air Cargo Advance Screening (ACAS) program. Trade integrations are predominantly delivered through Electronic Data Interchange (EDI) messaging via ACE, with a small set of CBP web services (e.g., the AESDirect WebLink Inquiry API) exposed for programmatic use.
 finops:
 - has_sources: false
   method: generated
-  name: Customs And Border Protection Finops
+  name: Customs and Border Protection Finops
   primary_unit: request
   service_category: API
   slug: customs-and-border-protection-finops
@@ -148,21 +157,32 @@ network: true
 overview: 'Customs and Border Protection is listed with 5 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include ACE, ACAS, AES, Borders, and Cargo.
 
 
-  Customs and Border Protection''s developer surface includes YouTube channel, engineering blog, and 15 more developer resources.'
+  Customs and Border Protection''s developer surface includes YouTube channel, engineering blog, and 16 more developer resources.'
 plans:
-- name: Customs And Border Protection Plans Pricing
+- name: Customs and Border Protection Plans Pricing
   plan_count: 3
   slug: customs-and-border-protection-plans-pricing
-random_paper: 5
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Customs And Border Protection Rate Limits
+  name: Customs and Border Protection Rate Limits
   slug: customs-and-border-protection-rate-limits
 score:
   band: emerging
-  composite: 19.5
+  composite: 18.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.41
+      facet: regulatory
+      mean: 13.3
+      score: 3.9
+      weight: 0.15
+    base: 20.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.9
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 9
     catalog_earned: 46.0
     catalog_earned_first_party: 0.0
     catalog_gap: 69.0
@@ -170,26 +190,27 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 18.4
+    access_clarity: 19.1
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 38.1
     discoverability: 73.2
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 19.5
+  previous_composite: 18.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Government & Public Sector
     regime_id: government
-    score: 9.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -198,7 +219,7 @@ score:
 screenshot: https://apis.io/screenshots/customs-and-border-protection/customs-and-border-protection-2026-06-20T175353.png
 security:
 - kind: domain-security
-  name: Customs And Border Protection Domain Security
+  name: Customs and Border Protection Domain Security
   slug: customs-and-border-protection-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: customs-and-border-protection

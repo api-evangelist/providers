@@ -24,31 +24,35 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: false
+    onboarding_descriptor: false
+    openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.6
-  scored_at: '2026-11-06'
+  score: 27.9
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 15
+- acting_count: 9
   human_in_the_loop: 0
   name: Cloverly Agentic Access
   operation_count: 22
   slug: cloverly-agentic-access
-  summary_line: 22 operations · 15 acting
+  summary_line: 22 operations · 9 acting
 api_count: 4
 apis:
 - baseURL: https://api.cloverly.com
@@ -281,7 +285,7 @@ plans:
 - name: Cloverly Plans Pricing
   plan_count: 3
   slug: cloverly-plans-pricing
-random_paper: 16
+random_paper: 22
 rate_limits:
 - limit_count: 2
   name: Cloverly Rate Limits
@@ -312,9 +316,26 @@ rules:
   slug: cloverly-rules
 score:
   band: developing
-  composite: 41.0
+  composite: 41.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.63
+      facet: regulatory
+      mean: 13.2
+      score: 9.0
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 43.09
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.76
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 24
     catalog_earned: 67.4
     catalog_earned_first_party: 0.0
     catalog_gap: 47.6
@@ -322,12 +343,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 23.4
     contract_governance: 27.3
-    contract_quality: 57.0
+    contract_quality: 68.0
     developer_ergonomics: 48.8
     discoverability: 71.4
-    operational_transparency: 10.5
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -335,7 +356,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 41.0
+  previous_composite: 41.8
   provenance:
     agentic_access: derived
     contracts:
@@ -348,9 +369,9 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 13.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 9.0
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

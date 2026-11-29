@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 58.4
-  scored_at: '2026-11-06'
+  score: 61.4
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 114
   human_in_the_loop: 0
@@ -293,7 +297,7 @@ apis:
   description: The Transferências API from Asaas — 3 operation(s) for transferências.
   name: Asaas Transferências API
   slug: asaas-transfer-ncias-api
-artifact_total: 94
+artifact_total: 154
 asyncapis:
 - description: ''
   name: Asaas Webhooks
@@ -520,6 +524,168 @@ integrations:
 - description: Community Zapier integrations bridge Asaas events to thousands of downstream apps.
   name: Zapier
 json_schemas:
+- name: AccountDocumentDeleteResponseDTO
+  property_count: 2
+  slug: asaas-account-document-delete-response-dto
+- name: AccountDocumentGetResponseDTO
+  property_count: 2
+  slug: asaas-account-document-get-response-dto
+- name: AccountDocumentSaveRequestDTO
+  property_count: 2
+  slug: asaas-account-document-save-request-dto
+- name: AccountDocumentShowResponseDTO
+  property_count: 2
+  slug: asaas-account-document-show-response-dto
+- name: AccountDocumentUpdateRequestDTO
+  property_count: 1
+  slug: asaas-account-document-update-request-dto
+- name: AccountInfoGetResponseDTO
+  property_count: 23
+  slug: asaas-account-info-get-response-dto
+- name: AccountInfoSaveRequestDTO
+  property_count: 16
+  slug: asaas-account-info-save-request-dto
+- name: AnticipationConfigurationGetResponseDTO
+  property_count: 1
+  slug: asaas-anticipation-configuration-get-response-dto
+- name: AnticipationConfigurationUpdateRequestDTO
+  property_count: 1
+  slug: asaas-anticipation-configuration-update-request-dto
+- name: AnticipationGetResponseDTO
+  property_count: 14
+  slug: asaas-anticipation-get-response-dto
+- name: AnticipationLimitsResponseDTO
+  property_count: 2
+  slug: asaas-anticipation-limits-response-dto
+- name: AnticipationListResponseDTO
+  property_count: 6
+  slug: asaas-anticipation-list-response-dto
+- name: AnticipationSaveRequestDTO
+  property_count: 3
+  slug: asaas-anticipation-save-request-dto
+- name: AnticipationSimulateRequestDTO
+  property_count: 2
+  slug: asaas-anticipation-simulate-request-dto
+- name: AnticipationSimulateResponseDTO
+  property_count: 10
+  slug: asaas-anticipation-simulate-response-dto
+- name: ChargebackListResponseDTO
+  property_count: 6
+  slug: asaas-chargeback-list-response-dto
+- name: ChargebackSaveDisputeRequestDTO
+  property_count: 1
+  slug: asaas-chargeback-save-dispute-request-dto
+- name: ChargebackSaveDisputeResponseDTO
+  property_count: 3
+  slug: asaas-chargeback-save-dispute-response-dto
+- name: CheckoutSessionCancelRequestDTO
+  property_count: 0
+  slug: asaas-checkout-session-cancel-request-dto
+- name: CheckoutSessionResponseDTO
+  property_count: 13
+  slug: asaas-checkout-session-response-dto
+- name: CheckoutSessionSaveRequestDTO
+  property_count: 10
+  slug: asaas-checkout-session-save-request-dto
+- name: CreditBureauReportGetResponseDTO
+  property_count: 6
+  slug: asaas-credit-bureau-report-get-response-dto
+- name: CreditBureauReportListResponseDTO
+  property_count: 6
+  slug: asaas-credit-bureau-report-list-response-dto
+- name: CreditBureauReportSaveRequestDTO
+  property_count: 2
+  slug: asaas-credit-bureau-report-save-request-dto
+- name: CreditCardPreAuthorizationConfigRequestDTO
+  property_count: 1
+  slug: asaas-credit-card-pre-authorization-config-request-dto
+- name: CreditCardPreAuthorizationConfigResponseDTO
+  property_count: 1
+  slug: asaas-credit-card-pre-authorization-config-response-dto
+- name: CreditCardTokenizeRequestDTO
+  property_count: 4
+  slug: asaas-credit-card-tokenize-request-dto
+- name: CreditCardTokenizeResponseDTO
+  property_count: 3
+  slug: asaas-credit-card-tokenize-response-dto
+- name: CustomerDeleteResponseDTO
+  property_count: 2
+  slug: asaas-customer-delete-response-dto
+- name: CustomerGetResponseDTO
+  property_count: 24
+  slug: asaas-customer-get-response-dto
+- name: CustomerListResponseDTO
+  property_count: 6
+  slug: asaas-customer-list-response-dto
+- name: CustomerSaveRequestDTO
+  property_count: 20
+  slug: asaas-customer-save-request-dto
+- name: CustomerUpdateRequestDTO
+  property_count: 20
+  slug: asaas-customer-update-request-dto
+- name: FinanceBalanceResponseDTO
+  property_count: 1
+  slug: asaas-finance-balance-response-dto
+- name: FinanceGetPaymentStatisticsResponseDTO
+  property_count: 3
+  slug: asaas-finance-get-payment-statistics-response-dto
+- name: FinanceGetSplitStatisticsResponseDTO
+  property_count: 2
+  slug: asaas-finance-get-split-statistics-response-dto
+- name: FinancialTransactionListResponseDTO
+  property_count: 6
+  slug: asaas-financial-transaction-list-response-dto
+- name: FiscalInfoGetResponseDTO
+  property_count: 18
+  slug: asaas-fiscal-info-get-response-dto
+- name: FiscalInfoListInvoiceNbsCodesResponseDTO
+  property_count: 6
+  slug: asaas-fiscal-info-list-invoice-nbs-codes-response-dto
+- name: FiscalInfoListMunicipalServicesResponseDTO
+  property_count: 6
+  slug: asaas-fiscal-info-list-municipal-services-response-dto
+- name: FiscalInfoMunicipalOptionsGetResponseDTO
+  property_count: 13
+  slug: asaas-fiscal-info-municipal-options-get-response-dto
+- name: FiscalInfoOperationIndicatorCodeListResponseDTO
+  property_count: 6
+  slug: asaas-fiscal-info-operation-indicator-code-list-response-dto
+- name: FiscalInfoSaveRequestDTO
+  property_count: 18
+  slug: asaas-fiscal-info-save-request-dto
+- name: MyAccountGetAccountFeesResponseDTO
+  property_count: 7
+  slug: asaas-my-account-get-account-fees-response-dto
+- name: NotificationListResponseDTO
+  property_count: 6
+  slug: asaas-notification-list-response-dto
+- name: PaymentBankSlipRefundResponseDTO
+  property_count: 1
+  slug: asaas-payment-bank-slip-refund-response-dto
+- name: PaymentChargebackResponseDTO
+  property_count: 12
+  slug: asaas-payment-chargeback-response-dto
+- name: PaymentCheckoutConfigGetResponseDTO
+  property_count: 8
+  slug: asaas-payment-checkout-config-get-response-dto
+- name: PaymentCheckoutConfigSaveRequestDTO
+  property_count: 5
+  slug: asaas-payment-checkout-config-save-request-dto
+- name: PaymentDocumentDeleteResponseDTO
+  property_count: 2
+  slug: asaas-payment-document-delete-response-dto
+- name: PaymentDocumentGetResponseDTO
+  property_count: 7
+  slug: asaas-payment-document-get-response-dto
+- name: PaymentDocumentListResponseDTO
+  property_count: 6
+  slug: asaas-payment-document-list-response-dto
+- name: PaymentDocumentSaveRequestDTO
+  property_count: 3
+  slug: asaas-payment-document-save-request-dto
+- name: PaymentDocumentUpdateRequestDTO
+  property_count: 2
+  slug: asaas-payment-document-update-request-dto
 - name: PaymentGetResponseDTO
   property_count: 45
   slug: asaas-payment-get-response-dto
@@ -529,9 +695,27 @@ json_schemas:
 - name: PaymentLeanSaveWithCreditCardResponseDTO
   property_count: 35
   slug: asaas-payment-lean-save-with-credit-card-response-dto
+- name: PaymentLinkGetResponseDTO
+  property_count: 17
+  slug: asaas-payment-link-get-response-dto
+- name: PaymentLinkSaveRequestDTO
+  property_count: 13
+  slug: asaas-payment-link-save-request-dto
+- name: PaymentLinkUpdateRequestDTO
+  property_count: 13
+  slug: asaas-payment-link-update-request-dto
+- name: PaymentPathIdRequestDTO
+  property_count: 0
+  slug: asaas-payment-path-id-request-dto
 - name: PaymentPixQrCodeResponseDTO
   property_count: 4
   slug: asaas-payment-pix-qr-code-response-dto
+- name: PaymentRefundListResponseDTO
+  property_count: 6
+  slug: asaas-payment-refund-list-response-dto
+- name: WalletShowResponseDTO
+  property_count: 6
+  slug: asaas-wallet-show-response-dto
 - name: WebhookConfigGetResponseDTO
   property_count: 11
   slug: asaas-webhook-config-get-response-dto
@@ -552,14 +736,14 @@ modified: '2026-05-25'
 name: Asaas
 nav: Providers
 network: true
-overview: 'Asaas publishes 57 API contracts indexed on the [APIs.io](https://apis.io/) network, including Ações em sandbox API, Antecipações API, Anticipation API, and 54 more. Tagged areas include Payments, Billing, Subscription, Pix, and Boleto.
+overview: 'Asaas publishes 2 API contracts, indexed on the [APIs.io](https://apis.io/) network as 57 APIs, including Ações em sandbox API, Antecipações API, Anticipation API, and 54 more. Tagged areas include Payments, Billing, Subscription, Pix, and Boleto.
 
 
   The Asaas catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
 
 
   Asaas'' developer surface includes authentication, signup flow, documentation, API reference, getting-started guide, sandbox, changelog, and 34 more developer resources.'
-random_paper: 17
+random_paper: 1
 rules:
 - authorship: generated
   effective_rule_count: 98
@@ -575,22 +759,39 @@ rules:
   slug: asaas-rules
 score:
   band: developing
-  composite: 44.9
+  composite: 46.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.65
+      facet: regulatory
+      mean: 19.5
+      score: 15.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 47.56
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.21
   coverage:
-    artifact_dirs: 25
+    artifact_dirs: 29
     catalog_earned: 59.8
     catalog_earned_first_party: 0.0
     catalog_gap: 55.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.7
+  delta: 0.0
   facets:
-    access_clarity: 6.6
+    access_clarity: 10.6
     contract_governance: 22.0
     contract_quality: 76.5
     developer_ergonomics: 53.6
-    discoverability: 70.0
-    operational_transparency: 42.1
+    discoverability: 80.0
+    operational_transparency: 38.1
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -598,7 +799,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - latin-america
-  previous_composite: 43.2
+  previous_composite: 46.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -614,8 +815,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 15.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

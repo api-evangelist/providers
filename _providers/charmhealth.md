@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,14 +41,15 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.4
-  scored_at: '2026-11-06'
+  score: 27.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Charmhealth Agentic Access
+  name: CharmHealth Agentic Access
   operation_count: 15
   slug: charmhealth-agentic-access
   summary_line: 15 operations
@@ -58,6 +62,7 @@ apis:
   slug: charmhealth-appointment-api
 - baseURL: https://ehr2.charmtracker.com/api/ehr/v2/fhir
   baseurl_source: declared
+  conformant_ops: 0
   description: Server capability statement
   name: CharmHealth Capability API
   slug: charmhealth-capability-api
@@ -343,12 +348,37 @@ common:
   title: ''
   type: JSONSchema
   url: json-schema/charmhealth-observation-schema.json
+- group: commercial
+  href: https://artifacts.apis.io/charmhealth/terms/charmhealth-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/charmhealth-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/charmhealth/privacy/charmhealth-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/charmhealth-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/charmhealth/eligibility/charmhealth-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/charmhealth-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/charmhealth/ai-preferences/charmhealth-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/charmhealth-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/charmhealth/data-license/charmhealth-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/charmhealth-data-license.yml
 created: '2025-02-21'
 description: CharmHealth is a healthcare technology platform offering Electronic Health Records (EHR), Practice Management, Revenue Cycle Management, Patient Engagement, and TeleHealth tooling. CharmHealth exposes an HL7 FHIR R4 API conformant to the US Core Implementation Guide that lets third-party applications query patient medical records, manage clinical resources, and integrate with the EHR using SMART on FHIR OAuth 2.0 authorization.
 finops:
 - has_sources: false
   method: generated
-  name: Charmhealth Finops
+  name: CharmHealth Finops
   primary_unit: request
   service_category: API
   slug: charmhealth-finops
@@ -371,21 +401,21 @@ modified: '2026-10-06'
 name: CharmHealth
 nav: Providers
 network: true
-overview: 'CharmHealth publishes 14 API contracts indexed on the [APIs.io](https://apis.io/) network, including Appointment API, Capability API, CareTeam API, and 11 more. Tagged areas include Electronic Health Records, FHIR, Healthcare, HL7, and Patient Engagement.
+overview: 'CharmHealth publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 14 APIs, including Appointment API, Capability API, CareTeam API, and 11 more. Tagged areas include Electronic Health Records, FHIR, Healthcare, HL7, and Patient Engagement.
 
 
   The CharmHealth catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  CharmHealth''s developer surface includes engineering blog, authentication, documentation, product news, pricing, support, and 24 more developer resources.'
+  CharmHealth''s developer surface includes engineering blog, authentication, documentation, product news, pricing, support, and 29 more developer resources.'
 plans:
-- name: Charmhealth Plans Pricing
+- name: CharmHealth Plans Pricing
   plan_count: 3
   slug: charmhealth-plans-pricing
-random_paper: 1
+random_paper: 9
 rate_limits:
 - limit_count: 5
-  name: Charmhealth Rate Limits
+  name: CharmHealth Rate Limits
   slug: charmhealth-rate-limits
 rules:
 - authorship: generated
@@ -400,15 +430,26 @@ rules:
     warn: 3
   slug: charmhealth-jsonschema-spectral-rules
 scopes:
-- name: Charmhealth Scopes
+- name: CharmHealth Scopes
   scope_count: 7
   slug: charmhealth-scopes
   summary_line: 7 scopes · authorizationCode/clientCredentials
 score:
-  band: thin
-  composite: 36.6
+  band: developing
+  composite: 39.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.81
+      facet: regulatory
+      mean: 12.1
+      score: 37.5
+      weight: 0.15
+    base: 36.0
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 39.81
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 51.3
     catalog_earned_first_party: 0.0
     catalog_gap: 63.8
@@ -416,13 +457,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 39.5
+    access_clarity: 46.8
     contract_governance: 9.8
-    contract_quality: 48.7
+    contract_quality: 55.0
     developer_ergonomics: 10.7
-    discoverability: 67.0
-    operational_transparency: 21.1
-  previous_composite: 36.6
+    discoverability: 67.9
+    operational_transparency: 21.4
+  previous_composite: 39.8
   provenance:
     agentic_access: derived
     contracts:
@@ -436,8 +477,8 @@ score:
     regime: Health
     regime_id: health
     score: 37.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -446,15 +487,15 @@ score:
 screenshot: https://apis.io/screenshots/charmhealth/charmhealth-2026-06-20T174227.png
 security:
 - kind: authentication
-  name: Charmhealth Authentication
+  name: CharmHealth Authentication
   slug: charmhealth-authentication
   summary_line: oauth2 · 1 scheme
 - kind: domain-security
-  name: Charmhealth Domain Security
+  name: CharmHealth Domain Security
   slug: charmhealth-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Charmhealth Vulnerability Disclosure
+  name: CharmHealth Vulnerability Disclosure
   slug: charmhealth-vulnerability-disclosure
   summary_line: no policy recorded
 slug: charmhealth

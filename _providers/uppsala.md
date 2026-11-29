@@ -25,13 +25,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -39,14 +42,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.4
-  scored_at: '2026-11-06'
+  score: 23.8
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Uppsala Agentic Access
+  name: Uppsala University Agentic Access
   operation_count: 7
   slug: uppsala-agentic-access
   summary_line: 7 operations
@@ -96,7 +100,7 @@ apis:
   description: The UcdpPrioConflict API from Uppsala University — 1 operation(s) for ucdpprioconflict.
   name: Uppsala University UcdpPrioConflict API
   slug: uppsala-ucdpprioconflict-api
-artifact_total: 35
+artifact_total: 40
 collections:
 - collection_type: open
   name: UCDP - The Public BattleDeaths API
@@ -221,20 +225,25 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: other
+  href: https://artifacts.apis.io/uppsala/privacy/uppsala-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/uppsala-privacy-policy.yml
 created: '2026-06-03'
 description: 'Uppsala University (Uppsala universitet) is Sweden''s oldest university, founded in 1477, and a public research university ranked #103 in the QS World University Rankings 2025. It operates no central developer portal and no institution-wide open-data portal — data.uu.se, opendata.uu.se and api.uu.se do not resolve — so its programmable footprint is decentralized, sitting inside individual research infrastructures, the university library, and IT services. Four surfaces were verified live as institution-operated: the Uppsala Conflict Data Program (UCDP) REST API at ucdpapi.pcr.uu.se, which is the university''s most substantial public API and requires a free token; the Norse World REST-API at norseworld.nordiska.uu.se, returning JSON, GeoJSON and JSON-LD; the DiVA OAI-PMH endpoint at uu.diva-portal.org, notable because Uppsala University Library builds and hosts the DiVA platform for the whole Swedish DiVA consortium rather than renting it from a vendor; and the university''s
   SWAMID-registered Shibboleth SAML 2.0 identity provider at weblogin.uu.se, which publishes machine-readable federation metadata. No Figshare, Elsevier Pure, Ex Libris or Dataverse contract is attributed to Uppsala in this profile.'
 examples:
 - key_count: 7
-  name: Uppsala Gedevents Example
+  name: Uppsala University Gedevents Example
   slug: uppsala-gedevents-example
 - key_count: 7
-  name: Uppsala Ucdpprioconflict Example
+  name: Uppsala University Ucdpprioconflict Example
   slug: uppsala-ucdpprioconflict-example
 finops:
 - has_sources: true
   method: derived
-  name: Uppsala Finops
+  name: Uppsala University Finops
   primary_unit: ''
   service_category: ''
   slug: uppsala-finops
@@ -244,9 +253,24 @@ json_schemas:
 - name: UcdpApiResponse
   property_count: 5
   slug: uppsala-apiresponse
+- name: BattleDeathsDbAPIResponse
+  property_count: 5
+  slug: uppsala-battle-deaths-db-apiresponse
+- name: DyadicDbAPIResponse
+  property_count: 5
+  slug: uppsala-dyadic-db-apiresponse
 - name: GedDb
   property_count: 49
   slug: uppsala-gedevent
+- name: NonStateDbAPIResponse
+  property_count: 5
+  slug: uppsala-non-state-db-apiresponse
+- name: OneSidedDbAPIResponse
+  property_count: 5
+  slug: uppsala-one-sided-db-apiresponse
+- name: OrganizedViolenceCYDbAPIResponse
+  property_count: 5
+  slug: uppsala-organized-violence-cydb-apiresponse
 - name: OrganizedViolenceCYDb
   property_count: 74
   slug: uppsala-organizedviolencecy
@@ -254,10 +278,10 @@ json_schemas:
   property_count: 28
   slug: uppsala-ucdpprioconflict
 json_structures:
-- name: Uppsala Gedevent Structure
+- name: Uppsala University Gedevent Structure
   property_count: 49
   slug: uppsala-gedevent-structure
-- name: Uppsala Ucdpprioconflict Structure
+- name: Uppsala University Ucdpprioconflict Structure
   property_count: 28
   slug: uppsala-ucdpprioconflict-structure
 jsonld:
@@ -270,21 +294,21 @@ modified: '2026-08-30'
 name: Uppsala University
 nav: Providers
 network: true
-overview: 'Uppsala University publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including BattleDeaths API, Dyadic API, GEDEvents API, and 7 more. Tagged areas include University, Higher Education, Education, Sweden, and Public Research University.
+overview: 'Uppsala University publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including BattleDeaths API, Dyadic API, GEDEvents API, and 7 more. Tagged areas include University, Higher Education, Education, Sweden, and Public Research University.
 
 
   The Uppsala University catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
 
 
-  Uppsala University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 17 more developer resources.'
+  Uppsala University''s developer surface includes documentation, API reference, support, engineering blog, GitHub presence, authentication, and 18 more developer resources.'
 plans:
-- name: Uppsala Plans Pricing
+- name: Uppsala University Plans Pricing
   plan_count: 3
   slug: uppsala-plans-pricing
-random_paper: 14
+random_paper: 4
 rate_limits:
 - limit_count: 3
-  name: Uppsala Rate Limits
+  name: Uppsala University Rate Limits
   slug: uppsala-rate-limits
 rules:
 - authorship: generated
@@ -312,22 +336,33 @@ rules:
   slug: uppsala-rules
 score:
   band: developing
-  composite: 50.4
+  composite: 51.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.39
+      facet: regulatory
+      mean: 18.4
+      score: 34.3
+      weight: 0.15
+    base: 49.07
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 51.45
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 26
     catalog_earned: 80.2
     catalog_earned_first_party: 24.0
     catalog_gap: 34.9
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 35.6
-    contract_quality: 63.0
+    contract_quality: 68.4
     developer_ergonomics: 35.7
-    discoverability: 66.1
-    operational_transparency: 44.7
+    discoverability: 73.2
+    operational_transparency: 42.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -336,7 +371,7 @@ score:
     regions:
     - europe
     - nordics
-  previous_composite: 49.2
+  previous_composite: 51.5
   provenance:
     agentic_access: derived
     conformance: first-party
@@ -351,8 +386,8 @@ score:
     regime: Education & Research
     regime_id: education
     score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -361,15 +396,15 @@ score:
 screenshot: https://apis.io/screenshots/uppsala/uppsala-2026-06-20T200453.png
 security:
 - kind: authentication
-  name: Uppsala Authentication
+  name: Uppsala University Authentication
   slug: uppsala-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Uppsala Domain Security
+  name: Uppsala University Domain Security
   slug: uppsala-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Uppsala Vulnerability Disclosure
+  name: Uppsala University Vulnerability Disclosure
   slug: uppsala-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: uppsala

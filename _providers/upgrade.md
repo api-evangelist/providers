@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-ready
+  band: agent-aware
   dimensions:
     agent_card: false
     agent_skills: derived
@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: negotiable
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
-    idempotency: verified
+    idempotency: derived
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -38,10 +41,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: documented
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 34.3
-  scored_at: '2026-11-06'
+  score: 28.1
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://partner.upgrade.com/api/flexpay
@@ -218,6 +222,31 @@ common:
   title: ''
   type: Login
   url: https://www.upgrade.com/portal/
+- group: commercial
+  href: https://artifacts.apis.io/upgrade/terms/upgrade-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/upgrade-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/upgrade/privacy/upgrade-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/upgrade-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/upgrade/eligibility/upgrade-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/upgrade-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/upgrade/ai-preferences/upgrade-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/upgrade-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/upgrade/data-license/upgrade-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/upgrade-data-license.yml
 created: '2026-07-17'
 description: 'Upgrade is a San Francisco-based consumer fintech offering personal loans, the Upgrade Card, Rewards Checking, savings accounts, and Flex Pay — the buy now, pay later platform formerly known as Uplift, serving travel and retail merchants in the US and Canada. Upgrade is a financial technology company, not a bank; products are offered through bank partners. Its developer surface is the Flex Pay partner platform: OAuth 2.0-secured Marketing Offers, Checkout Orders, and Transactions REST APIs, an embeddable up.js checkout with the up-from-pricing web component, and iOS/Android SDKs, documented at docs.uplift.com.'
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/upgrade.png
@@ -232,8 +261,8 @@ overview: 'Upgrade is listed with 3 APIs on the [APIs.io](https://apis.io/) netw
   The Upgrade catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Upgrade''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 26 more developer resources.'
-random_paper: 0
+  Upgrade''s developer surface includes documentation, API reference, getting-started guide, support, authentication, sandbox, and 31 more developer resources.'
+random_paper: 16
 rules:
 - authorship: generated
   effective_rule_count: 94
@@ -249,9 +278,26 @@ rules:
   slug: upgrade-rules
 score:
   band: developing
-  composite: 45.4
+  composite: 48.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.89
+      facet: regulatory
+      mean: 19.5
+      score: 32.1
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 44.18
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 48.14
   coverage:
-    artifact_dirs: 23
+    artifact_dirs: 32
     catalog_earned: 44.5
     catalog_earned_first_party: 0.0
     catalog_gap: 70.5
@@ -259,12 +305,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 55.3
     contract_governance: 31.8
-    contract_quality: 13.2
+    contract_quality: 15.8
     developer_ergonomics: 72.0
     discoverability: 78.6
-    operational_transparency: 26.3
+    operational_transparency: 23.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -272,7 +318,7 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 45.4
+  previous_composite: 48.1
   provenance:
     conformance: first-party
     contracts:
@@ -288,8 +334,8 @@ score:
     regime: Payments
     regime_id: payments
     score: 32.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

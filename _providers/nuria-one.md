@@ -1,0 +1,174 @@
+---
+access_model:
+  confidence: low
+  label: Unknown
+  onboarding: unknown
+  pricing: unknown
+  public: false
+  source:
+  - security
+  trial: false
+  try_now: false
+agent_readiness:
+  band: human-only
+  dimensions:
+    agent_card: false
+    agent_skills: false
+    agentic_access: false
+    agentic_commerce: false
+    auth_clarity: false
+    consent_identity: signal
+    delegated_identity: false
+    dns_aid_index: na
+    dry_run_mode: false
+    dynamic_client_registration: false
+    error_semantics: false
+    event_surface_described: false
+    idempotency: false
+    markdown_negotiation: na
+    mcp_server: false
+    mcp_tool_quality: na
+    onboarding_descriptor: false
+    openapi_examples: false
+    operation_distinctiveness: na
+    pagination_ratio: na
+    protected_resource_metadata: verified
+    rate_limit_signal: false
+    reversibility_documented: false
+    spec_presence: false
+    unattended_agent_grants: na
+    well_known_catalog: false
+  schema_version: '0.2'
+  score: 4.6
+  scored_at: '2026-11-28'
+api_count: 1
+apis:
+- description: Public API referenced in developer documentation (none found).
+  name: Nuria API
+  slug: nuria-api
+artifact_total: 2
+common:
+- group: agent
+  href: https://artifacts.apis.io/nuria-one/llms/nuria-one-llms.txt
+  title: ''
+  type: LLMsTxt
+  url: llms/nuria-one-llms.txt
+- group: agent
+  href: https://artifacts.apis.io/nuria-one/well-known/nuria-one-well-known.yml
+  title: ''
+  type: WellKnown
+  url: well-known/nuria-one-well-known.yml
+- group: other
+  href: https://artifacts.apis.io/nuria-one/hosts/nuria-one-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/nuria-one-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/nuria-one/vendors/nuria-one-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/nuria-one-vendors.yml
+- group: auth
+  href: https://artifacts.apis.io/nuria-one/security/nuria-one-domain-security.yml
+  title: ''
+  type: DomainSecurity
+  url: security/nuria-one-domain-security.yml
+- group: company
+  title: ''
+  type: Website
+  url: https://nuria.one/
+- group: company
+  title: ''
+  type: Blog
+  url: https://nuria.one/blog
+- group: operate
+  title: ''
+  type: Support
+  url: https://nuria.one/support
+- group: commercial
+  title: ''
+  type: PrivacyPolicy
+  url: https://nuria.one/privacy
+- group: commercial
+  title: ''
+  type: TermsOfService
+  url: https://nuria.one/terms
+coverage:
+  checked: '2026-11-19'
+  detail: OpenAPI endpoint returned 401 unauthorized, indicating no public spec is available.
+  evidence:
+  - status: 401
+    url: https://api.nuria.one/openapi.json
+  reason: no-machine-readable-spec
+  state: unreadable
+created: '2026-11-19'
+description: Nuria is a free Islamic companion app offering Quran, daily prayers, duas, reflections, and an AI assistant. It provides multi‑language Quran translations, prayer time notifications, digital tasbeeh, and a chat AI for Islamic queries, all with ads or ad‑free premium options.
+image: https://nuria.one/assets/Nuria%20Logo.png
+layout: provider
+modified: '2026-11-19'
+name: Nuria
+nav: Providers
+network: true
+overview: 'Nuria is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Islamic, Mobile App, Prayer Times, Quran, and Artificial Intelligence.
+
+
+  Nuria''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 0
+score:
+  band: minimal
+  composite: 10.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 11.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.08
+  coverage:
+    artifact_dirs: 8
+    catalog_earned: 32.0
+    catalog_earned_first_party: 0.0
+    catalog_gap: 83.0
+    catalog_max: 115.0
+    note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
+  delta: 0.0
+  facets:
+    access_clarity: 17.0
+    contract_governance: 0.0
+    contract_quality: 0.0
+    developer_ergonomics: 7.1
+    discoverability: 64.3
+    operational_transparency: 0.0
+  previous_composite: 10.1
+  provenance: null
+  regulatory:
+    applies: true
+    matched_via: fallback
+    regime: Horizontal (data, software, accessibility, platform)
+    regime_id: horizontal
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
+  upsert:
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
+security:
+- kind: domain-security
+  name: Nuria Domain Security
+  slug: nuria-one-domain-security
+  summary_line: TLSv1.3 · DMARC
+slug: nuria-one
+tags:
+- Islamic
+- Mobile App
+- Prayer Times
+- Quran
+- Artificial Intelligence
+website: https://nuria.one/
+---

@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: full
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: false
     pagination_ratio: na
@@ -39,17 +42,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 44.8
-  scored_at: '2026-11-06'
+  score: 45.2
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 49
+- acting_count: 47
   human_in_the_loop: 1
-  name: Fluentedi Agentic Access
+  name: FluentEDI Agentic Access
   operation_count: 99
   slug: fluentedi-agentic-access
-  summary_line: 99 operations · 49 acting · 1 human-in-the-loop
+  summary_line: 99 operations · 47 acting · 1 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://fluentedi.com
@@ -59,6 +63,7 @@ apis:
   slug: fluentedi-compute-api
 - baseURL: https://fluentedi.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Hashing, signatures, encoding and identifiers
   name: FluentEDI Crypto API
   slug: fluentedi-crypto-api
@@ -94,15 +99,17 @@ apis:
   slug: fluentedi-text-api
 - baseURL: https://fluentedi.com
   baseurl_source: spec
+  conformant_ops: 4
   description: Time, dates and windows
   name: FluentEDI Time API
   slug: fluentedi-time-api
 - baseURL: https://fluentedi.com
   baseurl_source: spec
+  conformant_ops: 1
   description: Web and network
   name: FluentEDI Web API
   slug: fluentedi-web-api
-artifact_total: 22
+artifact_total: 23
 common:
 - group: commercial
   title: ''
@@ -206,8 +213,21 @@ common:
   title: ''
   type: GitHub
   url: https://github.com/mastermanas805/fluentedi-mcp
+- group: other
+  href: https://artifacts.apis.io/fluentedi/privacy/fluentedi-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/fluentedi-privacy-policy.yml
 created: '2026-09-03'
 description: 45 deterministic tools for AI agents, free and with no API key, signup or rate limit. Every tool is a single stateless GET or POST returning JSON, read-only and idempotent. Coverage runs deepest in retail EDI -- X12 850/856/810/855/997 parsing, generating an 856 with correct HL parent pointers and a fixed-width 106-character ISA, envelope validation, decoding a 997 acknowledgment into plain language, and GS1 check digits -- alongside timezone and delivery-window arithmetic, cron, exact maths, JSON repair with line/column error localisation, JSONPath, RFC 8785 canonical JSON with CIDv1, Ed25519/ECDSA/RSA signature verification, secret and PII scanning, link-liveness checking with retraction detection, endpoint assertion, and text position conversion.
+finops:
+- has_sources: true
+  method: derived
+  name: FluentEDI Finops
+  primary_unit: ''
+  service_category: ''
+  slug: fluentedi-finops
+  template: true
 image: https://fluentedi.com/favicon.svg
 layout: provider
 mcp_servers:
@@ -218,21 +238,21 @@ modified: '2026-10-06'
 name: FluentEDI
 nav: Providers
 network: true
-overview: 'FluentEDI publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Compute API, Crypto API, Data API, and 7 more. Tagged areas include EDI, X12, Retail EDI, AI Agents, and MCP.
+overview: 'FluentEDI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Compute API, Crypto API, Data API, and 7 more. Tagged areas include EDI, X12, Retail EDI, AI Agents, and MCP.
 
 
   The FluentEDI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  FluentEDI''s developer surface includes pricing, authentication, GitHub presence, and 19 more developer resources.'
+  FluentEDI''s developer surface includes pricing, authentication, GitHub presence, and 20 more developer resources.'
 plans:
-- name: Fluentedi Plans Pricing
+- name: FluentEDI Plans Pricing
   plan_count: 1
   slug: fluentedi-plans-pricing
-random_paper: 0
+random_paper: 24
 rate_limits:
 - limit_count: 0
-  name: Fluentedi Rate Limits
+  name: FluentEDI Rate Limits
   slug: fluentedi-rate-limits
 rules:
 - authorship: generated
@@ -249,23 +269,40 @@ rules:
   slug: fluentedi-rules
 score:
   band: developing
-  composite: 41.4
+  composite: 41.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 15.1
+      score: 14.7
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 41.08
   coverage:
-    artifact_dirs: 26
+    artifact_dirs: 32
     catalog_earned: 41.5
     catalog_earned_first_party: 8.0
     catalog_gap: 73.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 42.1
+    access_clarity: 38.3
     contract_governance: 18.2
-    contract_quality: 55.1
+    contract_quality: 61.2
     developer_ergonomics: 39.9
     discoverability: 71.7
-    operational_transparency: 13.2
-  previous_composite: 40.0
+    operational_transparency: 11.9
+  previous_composite: 41.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -281,9 +318,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -291,11 +328,11 @@ score:
 screenshot: https://apis.io/screenshots/fluentedi/fluentedi-2026-10-11T104557.png
 security:
 - kind: authentication
-  name: Fluentedi Authentication
+  name: FluentEDI Authentication
   slug: fluentedi-authentication
   summary_line: 0 schemes
 - kind: domain-security
-  name: Fluentedi Domain Security
+  name: FluentEDI Domain Security
   slug: fluentedi-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC
 skill_count: 5

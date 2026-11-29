@@ -19,19 +19,22 @@ agent_readiness:
   band: agent-native
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: true
     dynamic_client_registration: false
     error_semantics: verified
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: verified
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -39,18 +42,19 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 45.6
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 23
-  human_in_the_loop: 0
-  name: Aws Lambda Agentic Access
-  operation_count: 38
+- acting_count: 53
+  human_in_the_loop: 1
+  name: AWS Lambda Agentic Access
+  operation_count: 93
   slug: aws-lambda-agentic-access
-  summary_line: 38 operations · 23 acting
-api_count: 2
+  summary_line: 93 operations · 53 acting · 1 human-in-the-loop
+api_count: 19
 apis:
 - description: The Lambda Extensions API enables you to create extensions that integrate with the Lambda execution environment lifecycle. Extensions can run as companion processes alongside your function, enabling u
   name: AWS Lambda Extensions API
@@ -69,66 +73,37 @@ apis:
   description: Create named pointers to function versions with routing configuration
   name: AWS Lambda Aliases API
   phrasing_intents:
-  - id: listAliases
-    intent: List a function's aliases
-    question: Which aliases exist for my Lambda function and which versions do they point to?
-  - id: createAlias
+  - id: CreateAlias
     intent: Create an alias pointing at a function version
     question: How do I give clients a stable name like prod that points at a function version?
-  - id: getAlias
-    intent: Get the details of one function alias
-    question: Which version does my prod alias currently invoke?
-  - id: updateAlias
-    intent: Repoint or reweight an existing alias
-    question: How do I move an existing alias to a newer function version?
-  - id: deleteAlias
-    intent: Delete a function alias
-    question: How do I remove an alias I no longer use from a function?
-  phrasing_ops: 5
+  - id: ListAliases
+    intent: List a function's aliases
+    question: Which aliases exist for my Lambda function and which versions do they point to?
+  phrasing_ops: 2
   slug: aws-lambda-aliases-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage reserved and provisioned concurrency settings for functions
   name: AWS Lambda Concurrency API
-  phrasing_intents:
-  - id: getReservedConcurrency
-    intent: Check a function's reserved concurrency
-    question: How much reserved concurrency does my function currently have?
-  - id: putFunctionConcurrency
-    intent: Reserve concurrency for a function
-    question: How do I cap the number of simultaneous executions of a Lambda function?
-  - id: deleteFunctionConcurrency
-    intent: Remove a function's reserved concurrency limit
-    question: How do I take the reserved concurrency limit off a function?
-  - id: getProvisionedConcurrencyConfig
-    intent: Check provisioned concurrency on an alias or version
-    question: How many pre-warmed execution environments does my function's alias have?
-  - id: putProvisionedConcurrencyConfig
-    intent: Pre-warm execution environments for an alias
-    question: How do I eliminate cold starts on my production alias?
-  - id: deleteProvisionedConcurrencyConfig
-    intent: Remove provisioned concurrency from an alias
-    question: How do I stop paying for pre-warmed environments on an alias I no longer need?
-  phrasing_ops: 6
   slug: aws-lambda-concurrency-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: Map event sources such as Amazon SQS, Kinesis, and DynamoDB Streams to Lambda functions for automatic invocation
   name: AWS Lambda Event Source Mappings API
   phrasing_intents:
-  - id: listEventSourceMappings
-    intent: List event source mappings
-    question: Which queues and streams are wired up to trigger my functions?
-  - id: createEventSourceMapping
+  - id: CreateEventSourceMapping
     intent: Connect a queue or stream to a function
     question: How do I make an SQS queue trigger my Lambda function?
-  - id: getEventSourceMapping
+  - id: ListEventSourceMappings
+    intent: List event source mappings
+    question: Which queues and streams are wired up to trigger my functions?
+  - id: GetEventSourceMapping
     intent: Get the details of one event source mapping
     question: What is the current state and batch size of a specific event source mapping?
-  - id: updateEventSourceMapping
+  - id: UpdateEventSourceMapping
     intent: Pause, resume or retune an event source mapping
     question: How do I pause a queue trigger and resume later from the same position?
-  - id: deleteEventSourceMapping
+  - id: DeleteEventSourceMapping
     intent: Delete an event source mapping
     question: How do I stop Lambda from polling a queue or stream for good?
   phrasing_ops: 5
@@ -138,18 +113,18 @@ apis:
   description: Configure dedicated HTTPS endpoints for Lambda functions that can be invoked directly via HTTP
   name: AWS Lambda Function URL API
   phrasing_intents:
-  - id: getFunctionUrlConfig
-    intent: Get a function URL and its settings
-    question: What is the HTTPS endpoint URL of my Lambda function?
-  - id: createFunctionUrlConfig
+  - id: CreateFunctionUrlConfig
     intent: Give a function a public HTTPS endpoint
     question: How do I expose a Lambda function over HTTPS without API Gateway?
-  - id: updateFunctionUrlConfig
-    intent: Change auth or CORS on a function URL
-    question: How do I require IAM auth on a function URL that is currently public?
-  - id: deleteFunctionUrlConfig
+  - id: DeleteFunctionUrlConfig
     intent: Delete a function URL
     question: How do I take down a function's public HTTPS endpoint?
+  - id: GetFunctionUrlConfig
+    intent: Get a function URL and its settings
+    question: What is the HTTPS endpoint URL of my Lambda function?
+  - id: UpdateFunctionUrlConfig
+    intent: Change auth or CORS on a function URL
+    question: How do I require IAM auth on a function URL that is currently public?
   phrasing_ops: 4
   slug: aws-lambda-function-url-api
 - baseURL: https://lambda.{region}.amazonaws.com
@@ -157,117 +132,220 @@ apis:
   description: Create, configure, invoke, and manage Lambda functions
   name: AWS Lambda Functions API
   phrasing_intents:
-  - id: CreateFunction
-    intent: Create a function via the unversioned /functions path
-    question: Can I create a Lambda function by posting to the short /functions path?
-  - id: ListFunctions
-    intent: List functions via the unversioned /functions path
-    question: Is there a short /functions path without the date prefix for listing Lambda functions?
-  - id: GetFunction
-    intent: Get a function via the unversioned /functions path
-    question: Can I look up a single function through the short undated /functions path?
   - id: DeleteFunction
-    intent: Delete a function via the unversioned /functions path
-    question: Can I delete a function through the short undated /functions path instead of the dated one?
-  - id: UpdateFunctionCode
-    intent: Update code via the unversioned /functions path
-    question: Is there a short /functions code path for pushing new function code?
-  - id: UpdateFunctionConfiguration
-    intent: Update settings via the unversioned /functions path
-    question: Can I modify a function's settings through the short /functions configuration path?
-  - id: InvokeFunction
-    intent: Invoke a function via the unversioned /functions path
-    question: Can I invoke a function by posting to the short /functions invocations path?
-  - id: listFunctions
+    intent: Delete a Lambda function or one of its versions
+    question: Does deleting a Lambda function also remove all its versions and aliases?
+  - id: GetFunction
+    intent: Get a function's details and code download link
+    question: How can I download the deployment package of an existing Lambda function?
+  - id: CreateFunction
+    intent: Create a Lambda function from a deployment package
+    question: 'What do I need to create a new Lambda function: code, execution role, runtime?'
+  - id: ListFunctions
     intent: List Lambda functions with their configuration
     question: What Lambda functions do I have in this AWS Region?
-  phrasing_ops: 15
+  - id: UpdateFunctionCode
+    intent: Deploy new code to a Lambda function
+    question: How do I deploy a new zip from S3 to my existing Lambda function?
+  - id: UpdateFunctionConfiguration
+    intent: Change a function's memory, timeout or environment
+    question: How do I raise the memory or timeout on an existing Lambda function?
+  - id: GetFunctionConfiguration
+    intent: Get a function's runtime and resource settings
+    question: What runtime, memory size and timeout is my function configured with?
+  - id: Invoke
+    intent: Run a Lambda function synchronously or async
+    question: How do I call a Lambda function and wait for its response?
+  phrasing_ops: 8
   slug: aws-lambda-functions-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: Manage Lambda layers that package libraries, custom runtimes, and other dependencies for sharing across functions
   name: AWS Lambda Layers API
-  phrasing_intents:
-  - id: listLayers
-    intent: List Lambda layers and their latest version
-    question: What Lambda layers are available in my account?
-  - id: listLayerVersions
-    intent: List the versions of one layer
-    question: Which versions of a shared layer have been published?
-  - id: publishLayerVersion
-    intent: Publish a new layer version from a ZIP
-    question: How do I package shared libraries as a Lambda layer?
-  - id: getLayerVersion
-    intent: Get a layer version and its download link
-    question: How do I download the archive behind a specific layer version?
-  - id: deleteLayerVersion
-    intent: Delete a layer version
-    question: How do I retire an old layer version so nobody can add it to new functions?
-  phrasing_ops: 5
   slug: aws-lambda-layers-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Tags API from AWS Lambda — 1 operation(s) for tags.
   name: AWS Lambda Tags API
-  phrasing_intents:
-  - id: listTags
-    intent: List the tags on a function
-    question: What tags are attached to my Lambda function?
-  - id: tagResource
-    intent: Add tags to a function
-    question: How do I tag a Lambda function for cost allocation?
-  - id: untagResource
-    intent: Remove tags from a function
-    question: How do I strip outdated tags off a Lambda function?
-  phrasing_ops: 3
   slug: aws-lambda-tags-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: Publish and manage immutable function versions
   name: AWS Lambda Versions API
   phrasing_intents:
-  - id: publishVersion
-    intent: Publish an immutable version of a function
-    question: How do I snapshot my function's current code and configuration as a version?
-  - id: listVersionsByFunction
+  - id: ListVersionsByFunction
     intent: List a function's published versions
     question: Which versions of my Lambda function have been published?
+  - id: PublishVersion
+    intent: Publish an immutable version of a function
+    question: How do I snapshot my function's current code and configuration as a version?
   phrasing_ops: 2
   slug: aws-lambda-versions-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Capacity Providers API from AWS Lambda — 2 operation(s) for lambda capacity providers.
   name: AWS Lambda Lambda Capacity Providers API
+  phrasing_intents:
+  - id: CreateCapacityProvider
+    intent: Create a capacity provider
+    question: How do I create a capacity provider that manages compute for Lambda Event Functions?
+  - id: ListCapacityProviders
+    intent: List capacity providers
+    question: Which capacity providers exist in my account?
+  - id: GetCapacityProvider
+    intent: Get a capacity provider
+    question: What state and configuration does a capacity provider have?
+  - id: UpdateCapacityProvider
+    intent: Update a capacity provider
+    question: Can I change the scaling configuration of an existing capacity provider?
+  - id: DeleteCapacityProvider
+    intent: Delete a capacity provider
+    question: How do I delete a capacity provider I no longer use?
+  phrasing_ops: 5
   slug: aws-lambda-capacity-providers-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Code Signing Config API from AWS Lambda — 1 operation(s) for lambda code signing config.
   name: AWS Lambda Lambda Code Signing Config API
+  phrasing_intents:
+  - id: DeleteCodeSigningConfig
+    intent: Delete a code signing configuration
+    question: Can I delete a code signing config that a function still uses?
+  - id: GetCodeSigningConfig
+    intent: Get a code signing configuration
+    question: What publishers and policies are configured in a code signing config?
+  - id: UpdateCodeSigningConfig
+    intent: Update a code signing configuration
+    question: How do I change the allowed publishers in a code signing config?
+  - id: CreateCodeSigningConfig
+    intent: Create a code signing configuration
+    question: How do I require that only trusted publishers can deploy to my functions?
+  - id: ListCodeSigningConfigs
+    intent: List code signing configurations
+    question: Which code signing configurations exist in my account?
+  - id: DeleteFunctionCodeSigningConfig
+    intent: Detach a code signing config from a function
+    question: Can I stop requiring signed code for a function?
+  - id: GetFunctionCodeSigningConfig
+    intent: Get a function's code signing config
+    question: Which code signing config is attached to my function?
+  - id: PutFunctionCodeSigningConfig
+    intent: Attach a code signing config to a function
+    question: How do I require signed code for a function?
+  phrasing_ops: 8
   slug: aws-lambda-code-signing-config-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Event Invoke Config API from AWS Lambda — 2 operation(s) for lambda event invoke config.
   name: AWS Lambda Lambda Event Invoke Config API
+  phrasing_intents:
+  - id: DeleteFunctionEventInvokeConfig
+    intent: Delete a function's async invoke config
+    question: How do I remove the async invoke configuration from a function version?
+  - id: GetFunctionEventInvokeConfig
+    intent: Get a function's async invoke config
+    question: What retry and age limits are set for async invocations of my function?
+  - id: PutFunctionEventInvokeConfig
+    intent: Set a function's async invoke config
+    question: How do I change how many times Lambda retries a failed async invocation?
+  - id: UpdateFunctionEventInvokeConfig
+    intent: Change a function's async invoke config
+    question: Can I change just the retry limit without touching the other async invoke settings?
+  - id: ListFunctionEventInvokeConfigs
+    intent: List a function's async invoke configs
+    question: Which versions and aliases of my function have async invoke configured?
+  phrasing_ops: 5
   slug: aws-lambda-event-invoke-config-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Operations API from AWS Lambda — 20 operation(s) for lambda operations.
   name: AWS Lambda Lambda Operations API
+  phrasing_intents:
+  - id: GetAccountSettings
+    intent: Get my Lambda account limits and usage
+    question: What are my Lambda account limits in this region?
+  - id: SendDurableExecutionCallbackFailure
+    intent: Fail a durable execution callback
+    question: How do I tell Lambda a callback in a durable execution failed?
+  - id: SendDurableExecutionCallbackHeartbeat
+    intent: Send a heartbeat for a durable callback
+    question: How do I keep a long-running durable callback from timing out?
+  - id: SendDurableExecutionCallbackSuccess
+    intent: Succeed a durable execution callback
+    question: How do I confirm a durable callback succeeded?
+  - id: ListFunctionVersionsByCapacityProvider
+    intent: List function versions using a capacity provider
+    question: Which function versions are configured to use a given capacity provider?
+  - id: CheckpointDurableExecution
+    intent: Checkpoint a durable execution
+    question: How do I save progress on a durable function execution?
+  - id: GetDurableExecutionHistory
+    intent: Get the history of a durable execution
+    question: What steps and callbacks happened during a durable execution?
+  - id: GetDurableExecutionState
+    intent: Get the replay state of a durable execution
+    question: What state does the durable functions SDK need to replay a durable execution?
+  phrasing_ops: 20
   slug: aws-lambda-operations-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Policy API from AWS Lambda — 4 operation(s) for lambda policy.
   name: AWS Lambda Lambda Policy API
+  phrasing_intents:
+  - id: GetPolicy
+    intent: Get a function's resource-based policy
+    question: What IAM policy is attached to my Lambda function?
+  - id: AddPermission
+    intent: Grant a principal permission to invoke a function
+    question: How do I let another account call my Lambda function?
+  - id: AddLayerVersionPermission
+    intent: Grant permission to use a layer version
+    question: How do I let other accounts use a version of my Lambda layer?
+  - id: GetLayerVersionPolicy
+    intent: Get a layer version's resource-based policy
+    question: What permissions are attached to a version of my Lambda layer?
+  - id: RemoveLayerVersionPermission
+    intent: Revoke a layer version permission
+    question: How do I stop an account from using a version of my layer?
+  - id: RemovePermission
+    intent: Revoke a function's permission
+    question: How do I stop an AWS service from invoking my function?
+  phrasing_ops: 6
   slug: aws-lambda-policy-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Provisioned Concurrency API from AWS Lambda — 1 operation(s) for lambda provisioned concurrency.
   name: AWS Lambda Lambda Provisioned Concurrency API
+  phrasing_intents:
+  - id: ListProvisionedConcurrencyConfigs
+    intent: List provisioned concurrency configs
+    question: Which provisioned concurrency configurations exist for my function?
+  - id: PutProvisionedConcurrencyConfig
+    intent: Reserve provisioned concurrency for an alias or version
+    question: How do I reserve a set number of concurrent executions for an alias or version?
+  - id: GetProvisionedConcurrencyConfig
+    intent: Get provisioned concurrency for an alias or version
+    question: How many provisioned concurrent executions does an alias or version of my function have?
+  - id: DeleteProvisionedConcurrencyConfig
+    intent: Remove provisioned concurrency from an alias or version
+    question: How do I stop reserving concurrent executions for an alias or version?
+  phrasing_ops: 4
   slug: aws-lambda-provisioned-concurrency-api
 - baseURL: https://lambda.{region}.amazonaws.com
   baseurl_source: declared
   description: The Lambda Resource Policy API from AWS Lambda — 1 operation(s) for lambda resource policy.
   name: AWS Lambda Lambda Resource Policy API
+  phrasing_intents:
+  - id: DeleteResourcePolicy
+    intent: Remove a Lambda resource policy
+    question: How do I revoke a resource-based policy from a Lambda function?
+  - id: GetResourcePolicy
+    intent: Get a Lambda resource policy
+    question: What permissions are attached to a Lambda function or alias?
+  - id: PutResourcePolicy
+    intent: Add a resource policy to a Lambda resource
+    question: How do I share a Lambda function with another AWS account?
+  phrasing_ops: 3
   slug: aws-lambda-resource-policy-api
 arazzos:
 - description: Publish a version, then either move an existing alias onto it or create the alias if this is the first release.
@@ -276,7 +354,7 @@ arazzos:
 - description: Read an alias, split its invocations between the current version and a canary version by weight, and read the routing back to confirm it took.
   name: AWS Lambda Shift Canary Traffic Across Two Versions
   slug: aws-lambda-canary-traffic-shift-workflow
-- description: Create a Lambda function from an S3 deployment package, wait for it to become Active, then invoke it once to prove it runs.
+- description: Create a Lambda function from an S3 deployment package, wait for it to become Active, then Invoke it once to prove it runs.
   name: AWS Lambda Deploy a Function and Verify It Runs
   slug: aws-lambda-deploy-function-workflow
 - description: Confirm the target function exists, create an event source mapping onto a queue or stream, and poll until Lambda actually starts polling it.
@@ -309,7 +387,7 @@ arazzos:
 - description: Upload new function code, wait for the update to settle, smoke-test $LATEST, and publish an immutable version guarded by the code hash.
   name: AWS Lambda Ship New Code and Cut an Immutable Version
   slug: aws-lambda-update-code-publish-version-workflow
-artifact_total: 194
+artifact_total: 238
 asyncapis:
 - description: AWS Lambda integrates with other AWS services to invoke functions in response to events. Lambda functions can be triggered by event sources including Amazon S3, Amazon DynamoDB Streams, Amazon Kinesis
   name: AWS Lambda Event Triggers
@@ -367,6 +445,92 @@ collections:
   name: AWS Lambda Aliases Versions API
   slug: open-aws-lambda-versions-api
 common:
+- group: design
+  href: https://artifacts.apis.io/aws-lambda/rules/aws-lambda-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-lambda-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-lambda/rules/aws-lambda-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-lambda-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-lambda/rules/aws-lambda-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-lambda-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-lambda/rules/aws-lambda-asyncapi-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/aws-lambda-asyncapi-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/aws-lambda/json-ld/amazon-lambda-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-lambda-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/aws-lambda/vocabulary/aws-lambda-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/aws-lambda-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/aws-lambda/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtime-support-policy
+- group: other
+  href: https://artifacts.apis.io/aws-lambda/hosts/aws-lambda-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/aws-lambda-hosts.yml
+- group: build
+  href: https://artifacts.apis.io/aws-lambda/integrations/aws-lambda-integration-edges.yml
+  title: ''
+  type: IntegrationEdges
+  url: integrations/aws-lambda-integration-edges.yml
+- group: other
+  href: https://artifacts.apis.io/aws-lambda/vendors/aws-lambda-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/aws-lambda-vendors.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://developer.amazon.com/frustration-free-setup
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
 - group: commercial
   href: https://artifacts.apis.io/aws-lambda/finops/aws-lambda-finops.yml
   title: ''
@@ -616,110 +780,130 @@ common:
   title: ''
   type: Website
   url: https://aws.amazon.com/lambda/
+- group: commercial
+  href: https://artifacts.apis.io/aws-lambda/terms/aws-lambda-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/aws-lambda-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/aws-lambda/compliance/aws-lambda-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/aws-lambda-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/aws-lambda/eligibility/aws-lambda-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/aws-lambda-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/aws-lambda/ai-preferences/aws-lambda-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/aws-lambda-ai-preferences.yml
 created: '2024-01-15'
 description: AWS Lambda is a serverless, event-driven compute service that lets you run code for virtually any type of application or backend service without provisioning or managing servers. Lambda runs your code on high-availability compute infrastructure and performs all of the administration of the compute resources, including server and operating system maintenance, capacity provisioning and automatic scaling, and logging.
 examples:
 - key_count: 5
-  name: Aws Lambda Alias Configuration Example
+  name: AWS Lambda Alias Configuration Example
   slug: aws-lambda-alias-configuration-example
 - key_count: 1
-  name: Aws Lambda Alias Routing Configuration Example
+  name: AWS Lambda Alias Routing Configuration Example
   slug: aws-lambda-alias-routing-configuration-example
 - key_count: 6
-  name: Aws Lambda Cors Example
+  name: AWS Lambda Cors Example
   slug: aws-lambda-cors-example
 - key_count: 3
-  name: Aws Lambda Create Alias Request Example
+  name: AWS Lambda Create Alias Request Example
   slug: aws-lambda-create-alias-request-example
 - key_count: 13
-  name: Aws Lambda Create Event Source Mapping Request Example
+  name: AWS Lambda Create Event Source Mapping Request Example
   slug: aws-lambda-create-event-source-mapping-request-example
 - key_count: 19
-  name: Aws Lambda Create Function Request Example
+  name: AWS Lambda Create Function Request Example
   slug: aws-lambda-create-function-request-example
 - key_count: 2
-  name: Aws Lambda Create Function Url Config Request Example
+  name: AWS Lambda Create Function Url Config Request Example
   slug: aws-lambda-create-function-url-config-request-example
 - key_count: 2
-  name: Aws Lambda Destination Config Example
+  name: AWS Lambda Destination Config Example
   slug: aws-lambda-destination-config-example
 - key_count: 3
-  name: Aws Lambda Error Response Example
+  name: AWS Lambda Error Response Example
   slug: aws-lambda-error-response-example
 - key_count: 17
-  name: Aws Lambda Event Source Mapping Configuration Example
+  name: AWS Lambda Event Source Mapping Configuration Example
   slug: aws-lambda-event-source-mapping-configuration-example
 - key_count: 1
-  name: Aws Lambda Filter Criteria Example
+  name: AWS Lambda Filter Criteria Example
   slug: aws-lambda-filter-criteria-example
 - key_count: 5
-  name: Aws Lambda Function Code Example
+  name: AWS Lambda Function Code Example
   slug: aws-lambda-function-code-example
 - key_count: 32
-  name: Aws Lambda Function Configuration Example
+  name: AWS Lambda Function Configuration Example
   slug: aws-lambda-function-configuration-example
 - key_count: 6
-  name: Aws Lambda Function Url Config Example
+  name: AWS Lambda Function Url Config Example
   slug: aws-lambda-function-url-config-example
 - key_count: 3
-  name: Aws Lambda Get Function Response Example
+  name: AWS Lambda Get Function Response Example
   slug: aws-lambda-get-function-response-example
 - key_count: 9
-  name: Aws Lambda Get Layer Version Response Example
+  name: AWS Lambda Get Layer Version Response Example
   slug: aws-lambda-get-layer-version-response-example
 - key_count: 4
-  name: Aws Lambda Layer Example
+  name: AWS Lambda Layer Example
   slug: aws-lambda-layer-example
 - key_count: 7
-  name: Aws Lambda Layer Version Summary Example
+  name: AWS Lambda Layer Version Summary Example
   slug: aws-lambda-layer-version-summary-example
 - key_count: 2
-  name: Aws Lambda List Aliases Response Example
+  name: AWS Lambda List Aliases Response Example
   slug: aws-lambda-list-aliases-response-example
 - key_count: 2
-  name: Aws Lambda List Event Source Mappings Response Example
+  name: AWS Lambda List Event Source Mappings Response Example
   slug: aws-lambda-list-event-source-mappings-response-example
 - key_count: 2
-  name: Aws Lambda List Functions Response Example
+  name: AWS Lambda List Functions Response Example
   slug: aws-lambda-list-functions-response-example
 - key_count: 2
-  name: Aws Lambda List Layer Versions Response Example
+  name: AWS Lambda List Layer Versions Response Example
   slug: aws-lambda-list-layer-versions-response-example
 - key_count: 2
-  name: Aws Lambda List Layers Response Example
+  name: AWS Lambda List Layers Response Example
   slug: aws-lambda-list-layers-response-example
 - key_count: 2
-  name: Aws Lambda List Versions Response Example
+  name: AWS Lambda List Versions Response Example
   slug: aws-lambda-list-versions-response-example
 - key_count: 6
-  name: Aws Lambda Provisioned Concurrency Config Example
+  name: AWS Lambda Provisioned Concurrency Config Example
   slug: aws-lambda-provisioned-concurrency-config-example
 - key_count: 5
-  name: Aws Lambda Publish Layer Version Request Example
+  name: AWS Lambda Publish Layer Version Request Example
   slug: aws-lambda-publish-layer-version-request-example
 - key_count: 9
-  name: Aws Lambda Publish Layer Version Response Example
+  name: AWS Lambda Publish Layer Version Response Example
   slug: aws-lambda-publish-layer-version-response-example
 - key_count: 3
-  name: Aws Lambda Update Alias Request Example
+  name: AWS Lambda Update Alias Request Example
   slug: aws-lambda-update-alias-request-example
 - key_count: 10
-  name: Aws Lambda Update Event Source Mapping Request Example
+  name: AWS Lambda Update Event Source Mapping Request Example
   slug: aws-lambda-update-event-source-mapping-request-example
 - key_count: 9
-  name: Aws Lambda Update Function Code Request Example
+  name: AWS Lambda Update Function Code Request Example
   slug: aws-lambda-update-function-code-request-example
 - key_count: 15
-  name: Aws Lambda Update Function Configuration Request Example
+  name: AWS Lambda Update Function Configuration Request Example
   slug: aws-lambda-update-function-configuration-request-example
 - key_count: 2
-  name: Aws Lambda Update Function Url Config Request Example
+  name: AWS Lambda Update Function Url Config Request Example
   slug: aws-lambda-update-function-url-config-request-example
 - key_count: 2
-  name: Aws Lambda Vpc Config Example
+  name: AWS Lambda Vpc Config Example
   slug: aws-lambda-vpc-config-example
 - key_count: 3
-  name: Aws Lambda Vpc Config Response Example
+  name: AWS Lambda Vpc Config Response Example
   slug: aws-lambda-vpc-config-response-example
 features:
 - description: Run code without provisioning or managing servers, paying only for the compute time consumed.
@@ -745,7 +929,7 @@ features:
 finops:
 - has_sources: true
   method: derived
-  name: Aws Lambda Finops
+  name: AWS Lambda Finops
   primary_unit: gb-second
   service_category: ''
   slug: aws-lambda-finops
@@ -775,6 +959,12 @@ json_schemas:
 - name: Function
   property_count: 12
   slug: amazon-lambda-function
+- name: AddLayerVersionPermissionRequest
+  property_count: 7
+  slug: aws-lambda-add-layer-version-permission-request
+- name: AddPermissionRequest
+  property_count: 12
+  slug: aws-lambda-add-permission-request
 - name: AliasConfiguration
   property_count: 5
   slug: aws-lambda-alias-configuration
@@ -787,6 +977,12 @@ json_schemas:
 - name: CreateAliasRequest
   property_count: 3
   slug: aws-lambda-create-alias-request
+- name: CreateCapacityProviderRequest
+  property_count: 9
+  slug: aws-lambda-create-capacity-provider-request
+- name: CreateCodeSigningConfigRequest
+  property_count: 4
+  slug: aws-lambda-create-code-signing-config-request
 - name: CreateEventSourceMappingRequest
   property_count: 13
   slug: aws-lambda-create-event-source-mapping-request
@@ -796,6 +992,24 @@ json_schemas:
 - name: CreateFunctionUrlConfigRequest
   property_count: 2
   slug: aws-lambda-create-function-url-config-request
+- name: DeleteCapacityProviderRequest
+  property_count: 1
+  slug: aws-lambda-delete-capacity-provider-request
+- name: DeleteCodeSigningConfigRequest
+  property_count: 1
+  slug: aws-lambda-delete-code-signing-config-request
+- name: DeleteFunctionCodeSigningConfigRequest
+  property_count: 1
+  slug: aws-lambda-delete-function-code-signing-config-request
+- name: DeleteFunctionEventInvokeConfigRequest
+  property_count: 2
+  slug: aws-lambda-delete-function-event-invoke-config-request
+- name: DeleteProvisionedConcurrencyConfigRequest
+  property_count: 2
+  slug: aws-lambda-delete-provisioned-concurrency-config-request
+- name: DeleteResourcePolicyRequest
+  property_count: 2
+  slug: aws-lambda-delete-resource-policy-request
 - name: DestinationConfig
   property_count: 2
   slug: aws-lambda-destination-config
@@ -814,18 +1028,60 @@ json_schemas:
 - name: FunctionConfiguration
   property_count: 32
   slug: aws-lambda-function-configuration
+- name: FunctionEventInvokeConfig
+  property_count: 5
+  slug: aws-lambda-function-event-invoke-config
 - name: AWS Lambda Function
   property_count: 33
   slug: aws-lambda-function
 - name: FunctionUrlConfig
   property_count: 6
   slug: aws-lambda-function-url-config
+- name: GetCapacityProviderRequest
+  property_count: 1
+  slug: aws-lambda-get-capacity-provider-request
+- name: GetCodeSigningConfigRequest
+  property_count: 1
+  slug: aws-lambda-get-code-signing-config-request
+- name: GetDurableExecutionResponse
+  property_count: 13
+  slug: aws-lambda-get-durable-execution-response
+- name: GetFunctionCodeSigningConfigResponse
+  property_count: 2
+  slug: aws-lambda-get-function-code-signing-config-response
+- name: GetFunctionEventInvokeConfigRequest
+  property_count: 2
+  slug: aws-lambda-get-function-event-invoke-config-request
 - name: GetFunctionResponse
   property_count: 3
   slug: aws-lambda-get-function-response
+- name: GetLayerVersionPolicyRequest
+  property_count: 2
+  slug: aws-lambda-get-layer-version-policy-request
 - name: GetLayerVersionResponse
   property_count: 9
   slug: aws-lambda-get-layer-version-response
+- name: GetPolicyRequest
+  property_count: 2
+  slug: aws-lambda-get-policy-request
+- name: GetProvisionedConcurrencyConfigRequest
+  property_count: 2
+  slug: aws-lambda-get-provisioned-concurrency-config-request
+- name: GetProvisionedConcurrencyConfigResponse
+  property_count: 6
+  slug: aws-lambda-get-provisioned-concurrency-config-response
+- name: GetResourcePolicyRequest
+  property_count: 1
+  slug: aws-lambda-get-resource-policy-request
+- name: GetResourcePolicyResponse
+  property_count: 2
+  slug: aws-lambda-get-resource-policy-response
+- name: InvocationRequest
+  property_count: 8
+  slug: aws-lambda-invocation-request
+- name: InvokeWithResponseStreamRequest
+  property_count: 7
+  slug: aws-lambda-invoke-with-response-stream-request
 - name: Layer
   property_count: 4
   slug: aws-lambda-layer
@@ -835,9 +1091,24 @@ json_schemas:
 - name: ListAliasesResponse
   property_count: 2
   slug: aws-lambda-list-aliases-response
+- name: ListCapacityProvidersRequest
+  property_count: 3
+  slug: aws-lambda-list-capacity-providers-request
+- name: ListCapacityProvidersResponse
+  property_count: 2
+  slug: aws-lambda-list-capacity-providers-response
+- name: ListCodeSigningConfigsRequest
+  property_count: 2
+  slug: aws-lambda-list-code-signing-configs-request
+- name: ListCodeSigningConfigsResponse
+  property_count: 2
+  slug: aws-lambda-list-code-signing-configs-response
 - name: ListEventSourceMappingsResponse
   property_count: 2
   slug: aws-lambda-list-event-source-mappings-response
+- name: ListFunctionEventInvokeConfigsRequest
+  property_count: 3
+  slug: aws-lambda-list-function-event-invoke-configs-request
 - name: ListFunctionsResponse
   property_count: 2
   slug: aws-lambda-list-functions-response
@@ -847,6 +1118,9 @@ json_schemas:
 - name: ListLayersResponse
   property_count: 2
   slug: aws-lambda-list-layers-response
+- name: ListProvisionedConcurrencyConfigsRequest
+  property_count: 3
+  slug: aws-lambda-list-provisioned-concurrency-configs-request
 - name: ListVersionsResponse
   property_count: 2
   slug: aws-lambda-list-versions-response
@@ -859,9 +1133,42 @@ json_schemas:
 - name: PublishLayerVersionResponse
   property_count: 9
   slug: aws-lambda-publish-layer-version-response
+- name: PutFunctionCodeSigningConfigRequest
+  property_count: 2
+  slug: aws-lambda-put-function-code-signing-config-request
+- name: PutFunctionCodeSigningConfigResponse
+  property_count: 2
+  slug: aws-lambda-put-function-code-signing-config-response
+- name: PutFunctionEventInvokeConfigRequest
+  property_count: 5
+  slug: aws-lambda-put-function-event-invoke-config-request
+- name: PutProvisionedConcurrencyConfigRequest
+  property_count: 3
+  slug: aws-lambda-put-provisioned-concurrency-config-request
+- name: PutProvisionedConcurrencyConfigResponse
+  property_count: 6
+  slug: aws-lambda-put-provisioned-concurrency-config-response
+- name: PutResourcePolicyRequest
+  property_count: 3
+  slug: aws-lambda-put-resource-policy-request
+- name: PutResourcePolicyResponse
+  property_count: 2
+  slug: aws-lambda-put-resource-policy-response
+- name: RemoveLayerVersionPermissionRequest
+  property_count: 4
+  slug: aws-lambda-remove-layer-version-permission-request
+- name: RemovePermissionRequest
+  property_count: 4
+  slug: aws-lambda-remove-permission-request
 - name: UpdateAliasRequest
   property_count: 3
   slug: aws-lambda-update-alias-request
+- name: UpdateCapacityProviderRequest
+  property_count: 4
+  slug: aws-lambda-update-capacity-provider-request
+- name: UpdateCodeSigningConfigRequest
+  property_count: 4
+  slug: aws-lambda-update-code-signing-config-request
 - name: UpdateEventSourceMappingRequest
   property_count: 10
   slug: aws-lambda-update-event-source-mapping-request
@@ -871,6 +1178,9 @@ json_schemas:
 - name: UpdateFunctionConfigurationRequest
   property_count: 15
   slug: aws-lambda-update-function-configuration-request
+- name: UpdateFunctionEventInvokeConfigRequest
+  property_count: 5
+  slug: aws-lambda-update-function-event-invoke-config-request
 - name: UpdateFunctionUrlConfigRequest
   property_count: 2
   slug: aws-lambda-update-function-url-config-request
@@ -881,106 +1191,106 @@ json_schemas:
   property_count: 2
   slug: aws-lambda-vpc-config
 json_structures:
-- name: Aws Lambda Alias Configuration Structure
+- name: AWS Lambda Alias Configuration Structure
   property_count: 5
   slug: aws-lambda-alias-configuration-structure
-- name: Aws Lambda Alias Routing Configuration Structure
+- name: AWS Lambda Alias Routing Configuration Structure
   property_count: 1
   slug: aws-lambda-alias-routing-configuration-structure
-- name: Aws Lambda Cors Structure
+- name: AWS Lambda Cors Structure
   property_count: 6
   slug: aws-lambda-cors-structure
-- name: Aws Lambda Create Alias Request Structure
+- name: AWS Lambda Create Alias Request Structure
   property_count: 3
   slug: aws-lambda-create-alias-request-structure
-- name: Aws Lambda Create Event Source Mapping Request Structure
+- name: AWS Lambda Create Event Source Mapping Request Structure
   property_count: 13
   slug: aws-lambda-create-event-source-mapping-request-structure
-- name: Aws Lambda Create Function Request Structure
+- name: AWS Lambda Create Function Request Structure
   property_count: 19
   slug: aws-lambda-create-function-request-structure
-- name: Aws Lambda Create Function Url Config Request Structure
+- name: AWS Lambda Create Function Url Config Request Structure
   property_count: 2
   slug: aws-lambda-create-function-url-config-request-structure
-- name: Aws Lambda Destination Config Structure
+- name: AWS Lambda Destination Config Structure
   property_count: 2
   slug: aws-lambda-destination-config-structure
-- name: Aws Lambda Error Response Structure
+- name: AWS Lambda Error Response Structure
   property_count: 3
   slug: aws-lambda-error-response-structure
-- name: Aws Lambda Event Source Mapping Configuration Structure
+- name: AWS Lambda Event Source Mapping Configuration Structure
   property_count: 17
   slug: aws-lambda-event-source-mapping-configuration-structure
-- name: Aws Lambda Filter Criteria Structure
+- name: AWS Lambda Filter Criteria Structure
   property_count: 1
   slug: aws-lambda-filter-criteria-structure
-- name: Aws Lambda Function Code Structure
+- name: AWS Lambda Function Code Structure
   property_count: 5
   slug: aws-lambda-function-code-structure
-- name: Aws Lambda Function Configuration Structure
+- name: AWS Lambda Function Configuration Structure
   property_count: 32
   slug: aws-lambda-function-configuration-structure
-- name: Aws Lambda Function Url Config Structure
+- name: AWS Lambda Function Url Config Structure
   property_count: 6
   slug: aws-lambda-function-url-config-structure
-- name: Aws Lambda Get Function Response Structure
+- name: AWS Lambda Get Function Response Structure
   property_count: 3
   slug: aws-lambda-get-function-response-structure
-- name: Aws Lambda Get Layer Version Response Structure
+- name: AWS Lambda Get Layer Version Response Structure
   property_count: 9
   slug: aws-lambda-get-layer-version-response-structure
-- name: Aws Lambda Layer Structure
+- name: AWS Lambda Layer Structure
   property_count: 4
   slug: aws-lambda-layer-structure
-- name: Aws Lambda Layer Version Summary Structure
+- name: AWS Lambda Layer Version Summary Structure
   property_count: 7
   slug: aws-lambda-layer-version-summary-structure
-- name: Aws Lambda List Aliases Response Structure
+- name: AWS Lambda List Aliases Response Structure
   property_count: 2
   slug: aws-lambda-list-aliases-response-structure
-- name: Aws Lambda List Event Source Mappings Response Structure
+- name: AWS Lambda List Event Source Mappings Response Structure
   property_count: 2
   slug: aws-lambda-list-event-source-mappings-response-structure
-- name: Aws Lambda List Functions Response Structure
+- name: AWS Lambda List Functions Response Structure
   property_count: 2
   slug: aws-lambda-list-functions-response-structure
-- name: Aws Lambda List Layer Versions Response Structure
+- name: AWS Lambda List Layer Versions Response Structure
   property_count: 2
   slug: aws-lambda-list-layer-versions-response-structure
-- name: Aws Lambda List Layers Response Structure
+- name: AWS Lambda List Layers Response Structure
   property_count: 2
   slug: aws-lambda-list-layers-response-structure
-- name: Aws Lambda List Versions Response Structure
+- name: AWS Lambda List Versions Response Structure
   property_count: 2
   slug: aws-lambda-list-versions-response-structure
-- name: Aws Lambda Provisioned Concurrency Config Structure
+- name: AWS Lambda Provisioned Concurrency Config Structure
   property_count: 6
   slug: aws-lambda-provisioned-concurrency-config-structure
-- name: Aws Lambda Publish Layer Version Request Structure
+- name: AWS Lambda Publish Layer Version Request Structure
   property_count: 5
   slug: aws-lambda-publish-layer-version-request-structure
-- name: Aws Lambda Publish Layer Version Response Structure
+- name: AWS Lambda Publish Layer Version Response Structure
   property_count: 9
   slug: aws-lambda-publish-layer-version-response-structure
-- name: Aws Lambda Update Alias Request Structure
+- name: AWS Lambda Update Alias Request Structure
   property_count: 3
   slug: aws-lambda-update-alias-request-structure
-- name: Aws Lambda Update Event Source Mapping Request Structure
+- name: AWS Lambda Update Event Source Mapping Request Structure
   property_count: 10
   slug: aws-lambda-update-event-source-mapping-request-structure
-- name: Aws Lambda Update Function Code Request Structure
+- name: AWS Lambda Update Function Code Request Structure
   property_count: 9
   slug: aws-lambda-update-function-code-request-structure
-- name: Aws Lambda Update Function Configuration Request Structure
+- name: AWS Lambda Update Function Configuration Request Structure
   property_count: 15
   slug: aws-lambda-update-function-configuration-request-structure
-- name: Aws Lambda Update Function Url Config Request Structure
+- name: AWS Lambda Update Function Url Config Request Structure
   property_count: 2
   slug: aws-lambda-update-function-url-config-request-structure
-- name: Aws Lambda Vpc Config Response Structure
+- name: AWS Lambda Vpc Config Response Structure
   property_count: 3
   slug: aws-lambda-vpc-config-response-structure
-- name: Aws Lambda Vpc Config Structure
+- name: AWS Lambda Vpc Config Structure
   property_count: 2
   slug: aws-lambda-vpc-config-structure
 jsonld:
@@ -1001,24 +1311,24 @@ modified: '2026-09-16'
 name: AWS Lambda
 nav: Providers
 network: true
-overview: 'AWS Lambda publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Aliases API, Concurrency API, Event Source Mappings API, and 16 more. Tagged areas include Serverless, Monitoring, Observability, Logging, and Telemetry.
+overview: 'AWS Lambda is listed with 19 APIs on the [APIs.io](https://apis.io/) network, including Aliases API, Concurrency API, Event Source Mappings API, and 16 more. Tagged areas include Serverless, Monitoring, Observability, Logging, and Telemetry.
 
 
-  The AWS Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 3 Spectral governance rulesets.
+  The AWS Lambda catalog on APIs.io includes 1 event-driven AsyncAPI specification, 2 JSON-LD contexts, and 4 Spectral governance rulesets.
 
 
-  AWS Lambda''s developer surface includes pricing, changelog, CLI, authentication, engineering blog, FAQ, and 47 more developer resources.'
+  AWS Lambda''s developer surface includes support, signup flow, sandbox, getting-started guide, documentation, pricing, changelog, and 69 more developer resources.'
 plans:
-- name: Aws Lambda Plans Pricing
+- name: AWS Lambda Plans Pricing
   plan_count: 14
   slug: aws-lambda-plans-pricing
-- name: Aws Lambda Price Estimates
+- name: AWS Lambda Price Estimates
   plan_count: 0
   slug: aws-lambda-price-estimates
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 25
-  name: Aws Lambda Rate Limits
+  name: AWS Lambda Rate Limits
   slug: aws-lambda-rate-limits
 rules:
 - authorship: generated
@@ -1045,6 +1355,18 @@ rules:
     warn: 5
   slug: aws-lambda-jsonschema-spectral-rules
 - authorship: generated
+  effective_rule_count: 100
+  extends:
+  - spectral:oas
+  name: AWS Lambda API Rules
+  rule_count: 59
+  severity_counts:
+    error: 55
+    hint: 0
+    info: 1
+    warn: 3
+  slug: aws-lambda-rules
+- authorship: generated
   effective_rule_count: 58
   extends:
   - spectral:oas
@@ -1058,22 +1380,44 @@ rules:
   slug: aws-lambda-spectral-rules
 score:
   band: exemplar
-  composite: 71.4
+  composite: 75.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: base
+      contribution: -3.61
+      facet: open_source
+      score: 40.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 76.11
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 75.93
   coverage:
-    artifact_dirs: 36
-    catalog_earned: 83.4
+    artifact_dirs: 49
+    catalog_earned: 90.0
     catalog_earned_first_party: 24.0
-    catalog_gap: 31.6
+    catalog_gap: 25.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 0.4
+  delta: 0.0
   facets:
-    access_clarity: 86.8
+    access_clarity: 93.6
     contract_governance: 31.8
-    contract_quality: 80.3
-    developer_ergonomics: 65.5
-    discoverability: 65.0
-    operational_transparency: 78.9
+    contract_quality: 84.5
+    developer_ergonomics: 72.0
+    discoverability: 78.3
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1082,24 +1426,25 @@ score:
   open_source:
     applies: true
     score: 40.0
-  previous_composite: 71.0
+  previous_composite: 75.9
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 46.7
-      total: 15
+      marker_coverage: 88.2
+      total: 17
     mcp: first-party
+    skills: derived
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1107,21 +1452,25 @@ score:
 screenshot: https://apis.io/screenshots/aws-lambda/aws-lambda-2026-06-20T172758.png
 security:
 - kind: authentication
-  name: Aws Lambda Authentication
+  name: AWS Lambda Authentication
   slug: aws-lambda-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Aws Lambda Domain Security
+  name: AWS Lambda Domain Security
   slug: aws-lambda-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Aws Lambda Vulnerability Disclosure
+  name: AWS Lambda Vulnerability Disclosure
   slug: aws-lambda-vulnerability-disclosure
   summary_line: security.txt · contact published
 - kind: trust-center
-  name: Aws Lambda Trust Center
+  name: AWS Lambda Trust Center
   slug: aws-lambda-trust-center
   summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 1
+skills:
+- name: deploy-function-version
+  slug: aws-lambda-deploy-function-version
 slug: aws-lambda
 tags:
 - Serverless

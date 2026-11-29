@@ -24,26 +24,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 49.9
-  scored_at: '2026-11-06'
+  score: 45.0
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.nereo.io
@@ -184,6 +188,26 @@ common:
   title: ''
   type: Pricing
   url: https://www.nereo.io/pricing
+- group: commercial
+  href: https://artifacts.apis.io/nereo/terms/nereo-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/nereo-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/nereo/privacy/nereo-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/nereo-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/nereo/eligibility/nereo-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/nereo-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/nereo/data-license/nereo-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/nereo-data-license.yml
 coverage:
   detail: the company serves an API surface but requires credentials before any description of it can be read
   evidence:
@@ -256,12 +280,12 @@ overview: 'Nereo is listed with 3 APIs on the [APIs.io](https://apis.io/) networ
   The Nereo catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  Nereo''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, and 21 more developer resources.'
+  Nereo''s developer surface includes authentication, documentation, getting-started guide, engineering blog, pricing, and 25 more developer resources.'
 plans:
 - name: Nereo Plans Pricing
   plan_count: 4
   slug: nereo-plans-pricing
-random_paper: 9
+random_paper: 17
 rate_limits:
 - limit_count: 1
   name: Nereo Rate Limits
@@ -285,30 +309,41 @@ scopes:
   slug: nereo-scopes
   summary_line: OAuth 2.0 · no documented scopes
 score:
-  band: thin
-  composite: 38.3
+  band: developing
+  composite: 47.0
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.28
+      facet: regulatory
+      mean: 17.9
+      score: 26.4
+      weight: 0.15
+    base: 45.71
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 46.99
   coverage:
-    artifact_dirs: 32
+    artifact_dirs: 37
     catalog_earned: 85.8
     catalog_earned_first_party: 20.0
     catalog_gap: 29.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -8.5
+  delta: 0.0
   facets:
-    access_clarity: 53.9
+    access_clarity: 74.5
     contract_governance: 22.0
-    contract_quality: 25.1
-    developer_ergonomics: 30.2
+    contract_quality: 27.2
+    developer_ergonomics: 42.1
     discoverability: 80.0
-    operational_transparency: 28.9
+    operational_transparency: 38.1
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
     owner: catalog
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 46.8
+  previous_composite: 47.0
   provenance:
     conformance: derived
     contracts:
@@ -323,13 +358,14 @@ score:
     matched_via: residual_tags
     regime: AI & Biometrics
     regime_id: ai_biometrics
-    score: 28.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 26.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
+    reason: no_specs
 screenshot: https://apis.io/screenshots/nereo/nereo-2026-11-03T140103.png
 security:
 - kind: authentication

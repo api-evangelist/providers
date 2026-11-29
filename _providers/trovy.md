@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 1
 common:
@@ -98,6 +102,26 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/trovy-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/trovy/terms/trovy-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/trovy-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/trovy/privacy/trovy-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/trovy-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/trovy/eligibility/trovy-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/trovy-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/trovy/data-license/trovy-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/trovy-data-license.yml
 created: '2026-07-17'
 description: Trovy (Trovy Technologies, Inc.) is a Kleiner Perkins-backed fintech building "the homeowner platform" -- consumer credit products that turn home equity into a flexible financial tool. Its flagship Trovy HELOC Card is a credit card powered by home equity with variable APRs as low as 5.99%, alongside the Trovy 1Loan home-equity loan, with preapproval in minutes and rewards, balance-transfer, and payment-calculator features. Trovy is a consumer product and publishes no public developer API, docs, or SDK surface as of July 2026.
 image: https://trovy.com/favicon.svg
@@ -109,13 +133,24 @@ network: true
 overview: 'Trovy is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Fintech, HELOC, Home Equity, and Credit Cards.
 
 
-  Trovy''s developer surface includes support, FAQ, engineering blog, pricing, signup flow, and 9 more developer resources.'
-random_paper: 4
+  Trovy''s developer surface includes support, FAQ, engineering blog, pricing, signup flow, and 13 more developer resources.'
+random_paper: 8
 score:
   band: emerging
   composite: 14.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.86
+      facet: regulatory
+      mean: 19.5
+      score: 7.1
+      weight: 0.15
+    base: 16.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 14.88
   coverage:
-    artifact_dirs: 8
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -123,21 +158,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
     operational_transparency: 0.0
   previous_composite: 14.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 12.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

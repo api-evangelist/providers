@@ -13,7 +13,7 @@ access_model:
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: true
@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
-    dynamic_client_registration: false
+    dynamic_client_registration: true
     error_semantics: documented
     event_surface_described: false
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: platform
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -36,10 +39,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 27.2
-  scored_at: '2026-11-06'
+  score: 30.8
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - description: Anonymous Model Context Protocol server served from the Feastables origin. Answers initialize and tools/list with no credential (probed 2026-08-01, HTTP 200) and returns five tools with full JSON Sche
@@ -155,6 +159,26 @@ common:
   title: ''
   type: SecondaryMarket
   url: https://forgeglobal.com/feastables_stock/
+- group: commercial
+  href: https://artifacts.apis.io/feastables/terms/feastables-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/feastables-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/feastables/privacy/feastables-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/feastables-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/feastables/eligibility/feastables-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/feastables-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/feastables/data-license/feastables-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/feastables-data-license.yml
 created: '2026-08-01'
 description: 'Feastables is the consumer snack brand founded by Jimmy Donaldson (MrBeast), selling chocolate bars, peanut butter cups, sour gummies, milk and variety boxes direct at feastables.com and across roughly 30,000 retail locations in the US, Canada and Mexico. Its stated mission is to eradicate child labor in the chocolate industry. Feastables ships no developer API and no OpenAPI, but its Shopify-hosted storefront exposes a substantial agentic-commerce surface on its own origin: an /agents.md and mirrored /llms.txt declaring how AI agents should transact, a dedicated agentic-discovery sitemap, a Universal Commerce Protocol merchant profile at /.well-known/ucp, OAuth 2.0 and OpenID Connect discovery documents for customer accounts, an anonymous Storefront MCP server at /api/mcp answering tools/list with five real tools, and a gated UCP Shopping MCP server at /api/ucp/mcp carrying the cart, checkout, fulfillment and discount capabilities.'
 image: https://feastables.com/cdn/shop/files/Feastables_Logo_2024.png
@@ -170,8 +194,8 @@ network: true
 overview: 'Feastables is listed with 3 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Consumer Packaged Goods, Food and Beverage, Chocolate, and E-Commerce.
 
 
-  Feastables'' developer surface includes documentation, authentication, support, and 19 more developer resources.'
-random_paper: 18
+  Feastables'' developer surface includes documentation, authentication, support, and 23 more developer resources.'
+random_paper: 10
 scopes:
 - name: Feastables Scopes
   scope_count: 4
@@ -179,9 +203,20 @@ scopes:
   summary_line: 4 scopes · authorizationCode
 score:
   band: emerging
-  composite: 23.5
+  composite: 24.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.99
+      facet: regulatory
+      mean: 15.1
+      score: 28.4
+      weight: 0.15
+    base: 22.6
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.59
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 19
     catalog_earned: 35.0
     catalog_earned_first_party: 0.0
     catalog_gap: 80.0
@@ -189,13 +224,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 21.1
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 33.3
     discoverability: 71.7
-    operational_transparency: 2.6
-  previous_composite: 23.5
+    operational_transparency: 4.8
+  previous_composite: 24.6
   provenance:
     conformance: first-party
     mcp: platform-generated
@@ -205,9 +240,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 34.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.4
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

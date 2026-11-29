@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
-    dry_run_mode: false
+    dns_aid_index: na
+    dry_run_mode: na
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
-    reversibility_documented: false
+    reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 30.2
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Entso E Agentic Access
+  name: ENTSO-E Agentic Access
   operation_count: 2
   slug: entso-e-agentic-access
   summary_line: 2 operations
@@ -55,6 +59,14 @@ apis:
   baseurl_source: declared
   description: Single query endpoint for every Transparency Platform data item. The documentType, processType, and domain parameters select the dataset.
   name: ENTSO-E Market Data Query API
+  phrasing_intents:
+  - id: queryMarketDocument
+    intent: Download Transparency Platform data as XML
+    question: How do I download day-ahead prices for a bidding zone?
+  - id: queryMarketDocumentPost
+    intent: Query transparency platform data in a POST body
+    question: Can I send a transparency platform query as an XML request body instead of query parameters?
+  phrasing_ops: 2
   slug: entso-e-market-data-query-api
 artifact_total: 13
 collections:
@@ -156,7 +168,7 @@ description: ENTSO-E, the European Network of Transmission System Operators for 
 finops:
 - has_sources: true
   method: generated
-  name: Entso E Finops
+  name: ENTSO-E Finops
   primary_unit: ''
   service_category: Analytics and Data
   slug: entso-e-finops
@@ -182,16 +194,16 @@ overview: 'ENTSO-E publishes 1 API contract indexed on the [APIs.io](https://api
 
   ENTSO-E''s developer surface includes authentication, developer portal, documentation, engineering blog, and 16 more developer resources.'
 plans:
-- name: Entso E Plans Pricing
+- name: ENTSO-E Plans Pricing
   plan_count: 1
   slug: entso-e-plans-pricing
 - name: Plans
   plan_count: 1
   slug: plans
-random_paper: 3
+random_paper: 23
 rate_limits:
 - limit_count: 5
-  name: Entso E Rate Limits
+  name: ENTSO-E Rate Limits
   slug: entso-e-rate-limits
 - limit_count: 1
   name: Rate Limits
@@ -211,9 +223,20 @@ rules:
   slug: entso-e-rules
 score:
   band: thin
-  composite: 34.1
+  composite: 34.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.99
+      facet: regulatory
+      mean: 13.2
+      score: 6.6
+      weight: 0.15
+    base: 35.77
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.78
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 18
     catalog_earned: 46.5
     catalog_earned_first_party: 0.0
     catalog_gap: 68.5
@@ -221,18 +244,18 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 23.7
+    access_clarity: 19.1
     contract_governance: 13.6
-    contract_quality: 49.6
+    contract_quality: 55.3
     developer_ergonomics: 41.7
     discoverability: 66.1
-    operational_transparency: 10.5
+    operational_transparency: 11.9
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - europe
-  previous_composite: 34.1
+  previous_composite: 34.8
   provenance:
     agentic_access: derived
     contracts:
@@ -245,21 +268,22 @@ score:
     matched_via: tags
     regime: Energy & Utilities
     regime_id: energy_utilities
-    score: 11.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 6.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
-    applies: true
-    score: 0.0
+    applies: false
+    note: 'Not scored: this provider''s published contracts declare no write operations, and a read-only API cannot create-or-update. Excluded from the denominator, not zeroed.'
+    reason: read_only
 screenshot: https://apis.io/screenshots/entso-e/entso-e-2026-07-25T213441.png
 security:
 - kind: authentication
-  name: Entso E Authentication
+  name: ENTSO-E Authentication
   slug: entso-e-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Entso E Domain Security
+  name: ENTSO-E Domain Security
   slug: entso-e-domain-security
   summary_line: TLSv1.3 · HSTS · DNSSEC · DMARC
 slug: entso-e

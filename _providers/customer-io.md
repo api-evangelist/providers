@@ -23,15 +23,18 @@ agent_readiness:
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: served
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: served
+    dns_aid_index: true
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: verified
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
@@ -39,21 +42,22 @@ agent_readiness:
     rate_limit_signal: verified
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: true
   schema_version: '0.2'
-  score: 69.9
-  scored_at: '2026-11-06'
+  score: 70.1
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 89
+- acting_count: 103
   human_in_the_loop: 0
-  name: Customer Io Agentic Access
-  operation_count: 191
+  name: Customer.io Agentic Access
+  operation_count: 220
   slug: customer-io-agentic-access
-  summary_line: 191 operations · 89 acting
+  summary_line: 220 operations · 103 acting
 api_count: 5
 apis:
-- baseURL: https://track.customer.io
-  baseurl_source: declared
+- baseURL: https://cdp.customer.io/v1
+  baseurl_source: contract
   description: The Customer.io Track API allows developers to send behavioral data and customer profile information into Customer.io. It provides endpoints for identifying customers, tracking events, managing device
   name: Customer.io Track API
   phrasing_intents:
@@ -82,8 +86,8 @@ apis:
     question: How do I link an anonymous visitor's old ID to their new user ID for destinations like Mixpanel?
   phrasing_ops: 1
   slug: customer-io-alias-api
-- baseURL: https://track.customer.io
-  baseurl_source: declared
+- baseURL: https://cdp.customer.io/v1
+  baseurl_source: contract
   description: Send multiple API calls in a single request for improved performance.
   name: Customer.io Batch API
   phrasing_intents:
@@ -751,11 +755,54 @@ apis:
   baseurl_source: declared
   description: An automation, sometimes referred to as a campaign, is a workflow that people in your audience trigger and traverse. The items that happen within the workflow—messages, attribute changes, webhooks, et
   name: Customer.io Automations API
+  phrasing_intents:
+  - id: listCampaigns
+    intent: List my automations
+    question: Which automations are set up in my account?
+  - id: getCampaigns
+    intent: Get an automation
+    question: What metadata is stored for one automation?
+  - id: campaignMetrics
+    intent: Get an automation's overall metrics
+    question: How many people triggered my automation overall?
+  - id: campaignLinkMetrics
+    intent: Get link click metrics for an automation
+    question: How many times were links in my automation clicked?
+  - id: listCampaignActions
+    intent: List the actions in an automation
+    question: What actions make up my automation workflow?
+  - id: getCampaignMessages
+    intent: Get deliveries from an automation
+    question: Which people received messages from my automation?
+  - id: getCampaignAction
+    intent: Get one action in an automation
+    question: What does a specific action in my automation contain?
+  - id: updateCampaignAction
+    intent: Update an action in an automation
+    question: How do I change the message body in an automation action?
+  phrasing_ops: 13
   slug: customer-io-automations-api
 - baseURL: https://track.customer.io
   baseurl_source: declared
   description: Custom components are reusable blocks of content that you build once and reference from any email. Use these endpoints to list, create, update, and delete custom components. Updating a component throu
   name: Customer.io Components API
+  phrasing_intents:
+  - id: listComponents
+    intent: List reusable components and folders
+    question: What reusable components are in my Design Studio?
+  - id: createComponent
+    intent: Create a reusable component
+    question: How do I create a reusable component for my emails?
+  - id: getComponent
+    intent: Get a reusable component's content
+    question: What HTML is inside a reusable component?
+  - id: updateComponent
+    intent: Update a reusable component
+    question: How do I change the HTML of an existing component?
+  - id: deleteComponent
+    intent: Delete a reusable component
+    question: What happens to emails that use a component I delete?
+  phrasing_ops: 5
   slug: customer-io-components-api
 - baseURL: https://track.customer.io
   baseurl_source: declared
@@ -766,6 +813,20 @@ apis:
   baseurl_source: declared
   description: A Design Studio email doesn't send anything on its own. You [link](/integrations/api/design-studio/tag/email-email-link-and-publish/linkEmail/) it to a single workflow, like an email action in an auto
   name: Customer.io Email link and publish API
+  phrasing_intents:
+  - id: linkEmail
+    intent: Link a Design Studio email to a workflow
+    question: How do I attach a Design Studio email to a transactional message or automation?
+  - id: publishEmail
+    intent: Publish a linked Design Studio email
+    question: How do I push a Design Studio email's content live to its workflow?
+  - id: getPublishStatus
+    intent: Check a pending multi-language email publish
+    question: Has my multi-language email publish finished yet?
+  - id: checkUnpublishedChanges
+    intent: Check a Design Studio email for unpublished changes
+    question: Has a linked Design Studio email been changed since its last publish?
+  phrasing_ops: 4
   slug: customer-io-email-link-and-publish-api
 - baseURL: https://track.customer.io
   baseurl_source: declared
@@ -776,23 +837,91 @@ apis:
   baseurl_source: declared
   description: Create and manage the emails you build in Design Studio, along with their translations and versions. - **Emails** hold the content, envelope details, and transformers for the default language. - **Tra
   name: Customer.io Emails API
+  phrasing_intents:
+  - id: listEmails
+    intent: List emails and folders in Design Studio
+    question: Which emails and folders are in my Design Studio?
+  - id: createEmail
+    intent: Create an email
+    question: How do I create a new email in Design Studio?
+  - id: getEmail
+    intent: Get an email's content and envelope
+    question: What content and envelope does a Design Studio email have?
+  - id: updateEmail
+    intent: Update an email's name, folder or content
+    question: How do I rename an email or move it to another folder?
+  - id: deleteEmail
+    intent: Delete an email
+    question: Can I delete an email that's linked to a workflow?
+  - id: listEmailTranslations
+    intent: List an email's language translations
+    question: What language translations exist for an email?
+  - id: createEmailTranslation
+    intent: Translate an email into another language
+    question: How do I add a Spanish translation of an email?
+  - id: getEmailTranslation
+    intent: Get one language translation of an email
+    question: What does a specific language translation of an email contain?
+  phrasing_ops: 15
   slug: customer-io-emails-api
 - baseURL: https://track.customer.io
   baseurl_source: declared
   description: Folders organize your Design Studio files. Use these endpoints to list, create, rename, move, and delete folders. Folders hold emails, SMS, and components, but these endpoints return folders only; lis
   name: Customer.io Folders API
+  phrasing_intents:
+  - id: listFolders
+    intent: List folders in the design studio
+    question: Which folders exist in my design studio?
+  - id: createFolder
+    intent: Create a folder
+    question: How do I create a new folder in the design studio?
+  - id: getFolder
+    intent: Get a folder
+    question: What is the name and parent of a given folder?
+  - id: updateFolder
+    intent: Rename or move a folder
+    question: How do I rename a folder?
+  - id: deleteFolder
+    intent: Delete a folder and its contents
+    question: How do I delete a folder along with everything inside it?
+  phrasing_ops: 5
   slug: customer-io-folders-api
 - baseURL: https://track.customer.io
   baseurl_source: declared
   description: Create and manage the SMS messages you write in Design Studio. These endpoints only work if your workspace writes SMS in Design Studio. Workspaces that set up SMS on or after July 30, 2026 do. If your
   name: Customer.io SMS API
+  phrasing_intents:
+  - id: listSms
+    intent: List SMS messages
+    question: Which SMS messages have I created in Design Studio?
+  - id: createSms
+    intent: Create an SMS message
+    question: How do I create an SMS message in Design Studio?
+  - id: getSms
+    intent: Get an SMS message
+    question: What content and sender does a particular SMS have?
+  - id: updateSms
+    intent: Update an SMS message
+    question: Can I change the content of an SMS I already created?
+  - id: deleteSms
+    intent: Delete an SMS message
+    question: Can I delete an SMS that's linked to a workflow?
+  phrasing_ops: 5
   slug: customer-io-sms-api
 - baseURL: https://track.customer.io
   baseurl_source: declared
   description: A Design Studio SMS doesn't send anything on its own. After you [create](/integrations/api/design-studio/tag/sms/createSms/) an SMS, you [link](/integrations/api/design-studio/tag/sms-link-and-publish
   name: Customer.io SMS link and publish API
+  phrasing_intents:
+  - id: linkSms
+    intent: Link an SMS to a workflow
+    question: How do I send an SMS through a transactional workflow?
+  - id: publishSms
+    intent: Publish an SMS so workflows send it
+    question: How do I send the latest version of an SMS to my audience?
+  phrasing_ops: 2
   slug: customer-io-sms-link-and-publish-api
-artifact_total: 136
+artifact_total: 182
 asyncapis:
 - description: Customer.io Reporting Webhooks send real-time message activity events as JSON payloads via HTTP POST to a configured endpoint. These events include message sends, deliveries, opens, clicks, bounces, u
   name: Customer.io Reporting Webhooks
@@ -1185,12 +1314,37 @@ common:
   title: ''
   type: Contact
   url: mailto:press@customer.io
+- group: commercial
+  href: https://artifacts.apis.io/customer-io/terms/customer-io-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/customer-io-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/customer-io/privacy/customer-io-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/customer-io-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/customer-io/compliance/customer-io-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/customer-io-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/customer-io/eligibility/customer-io-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/customer-io-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/customer-io/data-license/customer-io-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/customer-io-data-license.yml
 created: '2024-01-01'
 description: Customer.io is a customer engagement platform that combines a customer data platform, marketing automation, and messaging delivery to send behavior-triggered email, push, SMS, and in-app messages. Its API surface includes the Track API for sending behavioral data and customer profile updates, the App API for managing workspace resources and sending transactional and broadcast messages, the Pipelines API which is a Segment-spec data ingestion interface, and outbound reporting webhooks that deliver message lifecycle events.
 finops:
 - has_sources: true
   method: derived
-  name: Customer Io Finops
+  name: Customer.io Finops
   primary_unit: subscription
   service_category: ''
   slug: customer-io-finops
@@ -1209,9 +1363,27 @@ json_schemas:
 - name: anonymous_id
   property_count: 0
   slug: customer-io-anonymous-id
+- name: archivedMessageObject
+  property_count: 14
+  slug: customer-io-archived-message-object
+- name: AssetFile
+  property_count: 7
+  slug: customer-io-asset-file
+- name: Audience Filter
+  property_count: 0
+  slug: customer-io-audience-filter
 - name: batch
   property_count: 3
   slug: customer-io-batch
+- name: broadcastActionObject
+  property_count: 0
+  slug: customer-io-broadcast-action-object
+- name: broadcastObject
+  property_count: 12
+  slug: customer-io-broadcast-object
+- name: broadcastTriggerObject
+  property_count: 7
+  slug: customer-io-broadcast-trigger-object
 - name: campaignObject
   property_count: 0
   slug: customer-io-campaign-object
@@ -1221,6 +1393,15 @@ json_schemas:
 - name: cio_id
   property_count: 0
   slug: customer-io-cio-id
+- name: collectionResponse
+  property_count: 7
+  slug: customer-io-collection-response
+- name: Countdown timer
+  property_count: 1
+  slug: customer-io-countdown-timer-attributes
+- name: Countdown timer
+  property_count: 3
+  slug: customer-io-countdown-timer-content-state
 - name: Email
   property_count: 16
   slug: customer-io-create-email-newsletter
@@ -1239,9 +1420,15 @@ json_schemas:
 - name: Webhook
   property_count: 12
   slug: customer-io-create-webhook-newsletter
+- name: customerAttributesObject
+  property_count: 1
+  slug: customer-io-customer-attributes-object
 - name: customer_id
   property_count: 0
   slug: customer-io-customer-id
+- name: customer_identifiers
+  property_count: 3
+  slug: customer-io-customer-identifiers
 - name: Customer.io Customer
   property_count: 8
   slug: customer-io-customer
@@ -1254,12 +1441,27 @@ json_schemas:
 - name: email_address
   property_count: 0
   slug: customer-io-email-address
+- name: esp_suppression
+  property_count: 2
+  slug: customer-io-esp-suppression
 - name: Customer.io Event
   property_count: 7
   slug: customer-io-event
 - name: eventsRequest
   property_count: 0
   slug: customer-io-events-request
+- name: exportObject
+  property_count: 12
+  slug: customer-io-export-object
+- name: exportSharedProps
+  property_count: 6
+  slug: customer-io-export-shared-props
+- name: Folders
+  property_count: 5
+  slug: customer-io-folders
+- name: getTransactionalActionObject
+  property_count: 20
+  slug: customer-io-get-transactional-action-object
 - name: group
   property_count: 0
   slug: customer-io-group
@@ -1269,18 +1471,60 @@ json_schemas:
 - name: identify
   property_count: 0
   slug: customer-io-identify
+- name: import_object
+  property_count: 14
+  slug: customer-io-import-object
+- name: import_request
+  property_count: 0
+  slug: customer-io-import-request
+- name: linkMetrics
+  property_count: 2
+  slug: customer-io-link-metrics
+- name: List-Meta
+  property_count: 2
+  slug: customer-io-list-meta
+- name: Free-form (iOS or Android custom type)
+  property_count: 0
+  slug: customer-io-live-notification-free-form-attributes
+- name: Free-form (iOS or Android custom type)
+  property_count: 0
+  slug: customer-io-live-notification-free-form-content-state
+- name: messageObject
+  property_count: 20
+  slug: customer-io-message-object
+- name: newsletterMessageObject
+  property_count: 20
+  slug: customer-io-newsletter-message-object
+- name: newsletterMessageType
+  property_count: 0
+  slug: customer-io-newsletter-message-type
 - name: newsletterObject
   property_count: 18
   slug: customer-io-newsletter-object
+- name: next
+  property_count: 0
+  slug: customer-io-next
 - name: not_nullable_customer_id
   property_count: 0
   slug: customer-io-not-nullable-customer-id
 - name: not_nullable_email_address
   property_count: 0
   slug: customer-io-not-nullable-email-address
+- name: Object Filter
+  property_count: 0
+  slug: customer-io-object-filter
+- name: object_type_id
+  property_count: 0
+  slug: customer-io-object-type-id
+- name: optoutChannels
+  property_count: 0
+  slug: customer-io-optout-channels
 - name: page
   property_count: 0
   slug: customer-io-page
+- name: periodMessageMetrics
+  property_count: 26
+  slug: customer-io-period-message-metrics
 - name: 'Person: Event'
   property_count: 7
   slug: customer-io-person-event
@@ -1293,15 +1537,57 @@ json_schemas:
 - name: 'Person: Screen view'
   property_count: 7
   slug: customer-io-person-screen
+- name: reportingWebhook
+  property_count: 8
+  slug: customer-io-reporting-webhook
 - name: screen
   property_count: 0
   slug: customer-io-screen
+- name: segment_description
+  property_count: 0
+  slug: customer-io-segment-description
+- name: segment_id
+  property_count: 0
+  slug: customer-io-segment-id
+- name: segmentResponseObject
+  property_count: 11
+  slug: customer-io-segment-response-object
+- name: Multi-step tracker
+  property_count: 1
+  slug: customer-io-segments-attributes
+- name: Multi-step tracker
+  property_count: 5
+  slug: customer-io-segments-content-state
+- name: sendemail
+  property_count: 24
+  slug: customer-io-sendemail
+- name: senderIdentityObject
+  property_count: 9
+  slug: customer-io-sender-identity-object
+- name: sendinapp
+  property_count: 7
+  slug: customer-io-sendinapp
+- name: sendinbox
+  property_count: 8
+  slug: customer-io-sendinbox
+- name: sendsms
+  property_count: 12
+  slug: customer-io-sendsms
+- name: snippetRequest
+  property_count: 2
+  slug: customer-io-snippet-request
+- name: snippet
+  property_count: 3
+  slug: customer-io-snippet
 - name: track-metrics
   property_count: 2
   slug: customer-io-track-metrics
 - name: track
   property_count: 0
   slug: customer-io-track
+- name: transactionalObject
+  property_count: 10
+  slug: customer-io-transactional-object
 - name: Transformers
   property_count: 8
   slug: customer-io-transformers
@@ -1317,6 +1603,9 @@ json_schemas:
 - name: SMS
   property_count: 3
   slug: customer-io-update-sms-content
+- name: updateTransactionalActionObject
+  property_count: 20
+  slug: customer-io-update-transactional-action-object
 - name: Webhook
   property_count: 4
   slug: customer-io-update-webhook-content
@@ -1326,6 +1615,9 @@ json_schemas:
 - name: Customer.io Reporting Webhook Payload
   property_count: 4
   slug: customer-io-webhook-payload
+- name: workspace
+  property_count: 7
+  slug: customer-io-workspace
 jsonld:
 - class_count: 0
   name: Customer Io Context
@@ -1340,24 +1632,24 @@ modified: '2026-09-16'
 name: Customer.io
 nav: Providers
 network: true
-overview: 'Customer.io publishes 48 API contracts indexed on the [APIs.io](https://apis.io/) network, including Track API, Activities API, Alias API, and 45 more. Tagged areas include Behavioral Data, Broadcast, Campaigns, CDP, and Customer Data.
+overview: 'Customer.io publishes 5 API contracts, indexed on the [APIs.io](https://apis.io/) network as 48 APIs, including Track API, Activities API, Alias API, and 45 more. Tagged areas include Behavioral Data, Broadcast, Campaigns, CDP, and Customer Data.
 
 
   The Customer.io catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 3 Spectral governance rulesets.
 
 
-  Customer.io''s developer surface includes authentication, documentation, CLI, changelog, sandbox, API reference, getting-started guide, and 59 more developer resources.'
+  Customer.io''s developer surface includes authentication, documentation, CLI, changelog, sandbox, API reference, getting-started guide, and 64 more developer resources.'
 plans:
-- name: Customer Io Plans Pricing
+- name: Customer.io Plans Pricing
   plan_count: 3
   slug: customer-io-plans-pricing
-- name: Customer Io Price Estimates
+- name: Customer.io Price Estimates
   plan_count: 0
   slug: customer-io-price-estimates
-random_paper: 15
+random_paper: 25
 rate_limits:
 - limit_count: 4
-  name: Customer Io Rate Limits
+  name: Customer.io Rate Limits
   slug: customer-io-rate-limits
 rules:
 - authorship: generated
@@ -1396,36 +1688,59 @@ rules:
     warn: 3
   slug: customer-io-rules
 scopes:
-- name: Customer Io Scopes
+- name: Customer.io Scopes
   scope_count: 5
   slug: customer-io-scopes
   summary_line: 5 scopes
 score:
   band: exemplar
-  composite: 86.9
+  composite: 85.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.57
+      facet: regulatory
+      mean: 20.4
+      score: 44.2
+      weight: 0.15
+    - against: peer mean
+      contribution: 5.4
+      facet: upsert
+      mean: 7.06
+      score: 61.1
+      weight: 0.1
+    base: 76.66
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 85.63
   coverage:
-    artifact_dirs: 39
+    artifact_dirs: 48
     catalog_earned: 89.8
     catalog_earned_first_party: 24.0
     catalog_gap: 25.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.2
+  delta: 0.0
   facets:
-    access_clarity: 93.4
+    access_clarity: 87.2
     contract_governance: 35.6
-    contract_quality: 75.8
+    contract_quality: 74.9
     developer_ergonomics: 80.4
-    discoverability: 80.0
-    operational_transparency: 92.1
-  previous_composite: 85.7
+    discoverability: 90.0
+    operational_transparency: 85.7
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 85.6
   provenance:
     agentic_access: derived
     conformance: first-party
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 88.2
+      marker_coverage: 25.5
       total: 51
     mcp: first-party
     skills: derived
@@ -1435,8 +1750,8 @@ score:
     regime: Telecommunications
     regime_id: telecommunications
     score: 44.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -1444,19 +1759,19 @@ score:
 screenshot: https://apis.io/screenshots/customer-io/customer-io-2026-06-20T175348.png
 security:
 - kind: authentication
-  name: Customer Io Authentication
+  name: Customer.io Authentication
   slug: customer-io-authentication
   summary_line: http/oauth2 · 5 schemes
 - kind: domain-security
-  name: Customer Io Domain Security
+  name: Customer.io Domain Security
   slug: customer-io-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Customer Io Vulnerability Disclosure
+  name: Customer.io Vulnerability Disclosure
   slug: customer-io-vulnerability-disclosure
   summary_line: no policy recorded
 - kind: trust-center
-  name: Customer Io Trust Center
+  name: Customer.io Trust Center
   slug: customer-io-trust-center
   summary_line: SOC 2, ISO 27001, HIPAA, GDPR
 skill_count: 4

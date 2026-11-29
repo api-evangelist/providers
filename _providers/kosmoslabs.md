@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 7.9
-  scored_at: '2026-11-06'
+  score: 7.7
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: OpenTelemetry Protocol (OTLP) ingest endpoint for sending traces, metrics and logs into the Kosmos operational intelligence platform. Accepts OTLP over HTTP (primary) and gRPC (alternative), authentic
@@ -158,6 +162,36 @@ common:
   title: ''
   type: VulnerabilityDisclosure
   url: security/kosmoslabs-vulnerability-disclosure.yml
+- group: commercial
+  href: https://artifacts.apis.io/kosmoslabs/terms/kosmoslabs-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/kosmoslabs-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/kosmoslabs/privacy/kosmoslabs-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/kosmoslabs-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/kosmoslabs/compliance/kosmoslabs-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/kosmoslabs-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/kosmoslabs/eligibility/kosmoslabs-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/kosmoslabs-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/kosmoslabs/ai-preferences/kosmoslabs-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/kosmoslabs-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/kosmoslabs/data-license/kosmoslabs-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/kosmoslabs-data-license.yml
 created: '2026-07-17'
 description: 'Kosmos AI Labs builds an operational intelligence platform that correlates signals across fragmented enterprise systems — Jira, Salesforce Service Cloud, GitHub, ServiceNow, Zendesk, Linear, Bitbucket, Azure DevOps, Pylon and OpenTelemetry — to surface Risk Events with ranked causes and supporting evidence for customer-impacting incidents. The platform operates on a "machines propose, humans confirm" trust model: it proposes root-cause analysis in under sixty seconds and a human confirms, building organizational memory that keeps incidents from recurring. Its public developer surface is an OpenTelemetry (OTLP) ingest API at ingest.kosmoslabs.ai accepting traces, metrics and logs over HTTP and gRPC, authenticated with a kos_-prefixed API key; every other system is connected through read-only OAuth integration scopes rather than a public REST API.'
 image: https://kosmoslabs.ai/wp-content/themes/kosmoslabs/assets/images/logo.svg
@@ -169,17 +203,28 @@ network: true
 overview: 'Kosmos AI Labs is listed with 1 API on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Operational Intelligence, Observability, OpenTelemetry, and Incident Management.
 
 
-  Kosmos AI Labs'' developer surface includes documentation, getting-started guide, engineering blog, signup flow, support, authentication, and 19 more developer resources.'
-random_paper: 6
+  Kosmos AI Labs'' developer surface includes documentation, getting-started guide, engineering blog, signup flow, support, authentication, and 25 more developer resources.'
+random_paper: 20
 rate_limits:
 - limit_count: 0
-  name: Kosmoslabs Rate Limits
+  name: Kosmos AI Labs Rate Limits
   slug: kosmoslabs-rate-limits
 score:
   band: thin
-  composite: 30.7
+  composite: 32.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    base: 29.7
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 32.73
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 20
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -187,13 +232,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 54.3
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 40.5
     discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 30.7
+    operational_transparency: 9.5
+  previous_composite: 32.7
   provenance:
     conformance: first-party
   regulatory:
@@ -202,8 +247,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -212,19 +257,19 @@ score:
 screenshot: https://apis.io/screenshots/kosmoslabs/kosmoslabs-2026-07-25T224239.png
 security:
 - kind: authentication
-  name: Kosmoslabs Authentication
+  name: Kosmos AI Labs Authentication
   slug: kosmoslabs-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Kosmoslabs Domain Security
+  name: Kosmos AI Labs Domain Security
   slug: kosmoslabs-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: vulnerability-disclosure
-  name: Kosmoslabs Vulnerability Disclosure
+  name: Kosmos AI Labs Vulnerability Disclosure
   slug: kosmoslabs-vulnerability-disclosure
   summary_line: Hackerone · contact published
 - kind: trust-center
-  name: Kosmoslabs Trust Center
+  name: Kosmos AI Labs Trust Center
   slug: kosmoslabs-trust-center
   summary_line: trust center published
 slug: kosmoslabs

@@ -25,122 +25,396 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
-    event_surface_described: derived
+    error_semantics: verified
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: false
     protected_resource_metadata: verified
     rate_limit_signal: verified
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 41.8
-  scored_at: '2026-11-06'
+  score: 48.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 29
+- acting_count: 44
   human_in_the_loop: 0
-  name: Axiom Co Agentic Access
-  operation_count: 56
+  name: Axiom Agentic Access
+  operation_count: 78
   slug: axiom-co-agentic-access
-  summary_line: 56 operations · 29 acting
+  summary_line: 78 operations · 44 acting
 api_count: 1
 apis:
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Mark deployments, incidents, and events on charts.
   name: Axiom Annotations API
+  phrasing_intents:
+  - id: getAnnotations
+    intent: List annotations
+    question: How do I list annotations on my datasets?
+  - id: createAnnotation
+    intent: Create an annotation
+    question: How do I annotate a time range on a dataset?
+  - id: getAnnotation
+    intent: Get an annotation
+    question: How do I read one annotation by ID?
+  - id: updateAnnotation
+    intent: Update an annotation
+    question: How do I change an existing annotation?
+  - id: deleteAnnotation
+    intent: Delete an annotation
+    question: How do I remove an annotation?
+  phrasing_ops: 5
   slug: axiom-co-annotations-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Collections of charts and visualizations.
   name: Axiom Dashboards API
+  phrasing_intents:
+  - id: getDashboards
+    intent: List dashboards
+    question: Which dashboards do I have access to?
+  - id: createDashboard
+    intent: Create a dashboard
+    question: How do I create a new dashboard with charts?
+  - id: getDashboard
+    intent: Get a dashboard
+    question: What charts and layout does a specific dashboard have?
+  - id: updateDashboard
+    intent: Update a dashboard
+    question: How do I change the charts on an existing dashboard?
+  - id: deleteDashboard
+    intent: Delete a dashboard
+    question: How do I delete a dashboard I no longer use?
+  phrasing_ops: 5
   slug: axiom-co-dashboards-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Manage the datasets that store ingested event data.
   name: Axiom Datasets API
+  phrasing_intents:
+  - id: getDatasets
+    intent: List datasets
+    question: Which datasets exist in my Axiom organization?
+  - id: createDataset
+    intent: Create a dataset for events
+    question: How do I create a new dataset to store ingested events?
+  - id: getDataset
+    intent: Get a dataset by ID or name
+    question: How do I look up one dataset by its name?
+  - id: updateDataset
+    intent: Update a dataset's description
+    question: Can I change the description of an existing dataset?
+  - id: deleteDataset
+    intent: Delete a dataset and its data
+    question: How do I permanently delete a dataset with all its data?
+  - id: trimDataset
+    intent: Delete old data from a dataset
+    question: How do I keep only the most recent data in a dataset?
+  phrasing_ops: 6
   slug: axiom-co-datasets-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Inspect and annotate dataset fields.
   name: Axiom Fields API
+  phrasing_intents:
+  - id: getFieldsForDataset
+    intent: List a dataset's discovered fields
+    question: What fields has Axiom discovered in my dataset?
+  - id: getFieldForDataset
+    intent: Get metadata for one dataset field
+    question: What type and unit does a specific field in my dataset have?
+  - id: updateFieldForDataset
+    intent: Update a dataset field's metadata
+    question: How do I change the unit or description of a column in a dataset?
+  phrasing_ops: 3
   slug: axiom-co-fields-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Send logs, traces, and events into a dataset.
   name: Axiom Ingest API
+  phrasing_intents:
+  - id: ingestIntoDataset
+    intent: Send events into a dataset
+    question: How do I send log events into an Axiom dataset?
+  phrasing_ops: 1
   slug: axiom-co-ingest-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: APL-backed alert monitors.
   name: Axiom Monitors API
+  phrasing_intents:
+  - id: getMonitors
+    intent: List configured monitors
+    question: Which thresholds and match monitors are configured in Axiom?
+  - id: createMonitor
+    intent: Create a threshold or match monitor
+    question: How do I create a monitor that alerts when a log pattern matches?
+  - id: getMonitor
+    intent: Get a monitor
+    question: What query and threshold does a specific monitor use?
+  - id: updateMonitor
+    intent: Update a monitor
+    question: How do I change the query of an existing monitor?
+  - id: deleteMonitor
+    intent: Delete a monitor
+    question: How do I delete a monitor I no longer need?
+  - id: getMonitorHistory
+    intent: Get a monitor's run history
+    question: Did my monitor fire in the last run?
+  phrasing_ops: 6
   slug: axiom-co-monitors-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Notification channels monitors dispatch through.
   name: Axiom Notifiers API
+  phrasing_intents:
+  - id: getNotifiers
+    intent: List configured notifiers
+    question: Which alert notifiers are configured in Axiom?
+  - id: createNotifier
+    intent: Create a notifier
+    question: How do I set up a new email or Slack alert notifier?
+  - id: getNotifier
+    intent: Get a notifier
+    question: What type and properties does one of my notifiers have?
+  - id: updateNotifier
+    intent: Update a notifier
+    question: How do I change the email address on an existing notifier?
+  - id: deleteNotifier
+    intent: Delete a notifier
+    question: How do I remove an alert notifier I no longer use?
+  phrasing_ops: 5
   slug: axiom-co-notifiers-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Organization-level settings.
   name: Axiom Organizations API
+  phrasing_intents:
+  - id: getOrgs
+    intent: List organizations I belong to
+    question: Which Axiom organizations does my API key belong to?
+  - id: getOrg
+    intent: Get an organization
+    question: What are the details of a specific organization?
+  - id: updateOrg
+    intent: Update an organization's configuration
+    question: How do I change the plan or name of an organization?
+  phrasing_ops: 3
   slug: axiom-co-organizations-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Run APL queries across datasets.
   name: Axiom Query API
+  phrasing_intents:
+  - id: queryDataset
+    intent: Run a legacy structured query on a dataset
+    question: How do I run a structured query against one Axiom dataset?
+  - id: queryApl
+    intent: Run an APL query across datasets
+    question: How do I run an Axiom Processing Language query across several datasets?
+  phrasing_ops: 2
   slug: axiom-co-query-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Saved, shareable APL queries.
   name: Axiom Starred Queries API
+  phrasing_intents:
+  - id: getStarredQueries
+    intent: List my starred queries
+    question: Which APL queries have I starred?
+  - id: createStarredQuery
+    intent: Star an APL query
+    question: How do I save a query so I can find it again later?
+  - id: getStarredQuery
+    intent: Get a starred query
+    question: What does a particular starred query contain?
+  - id: updateStarredQuery
+    intent: Rename or edit a starred query
+    question: Can I change the name or query text of a saved query?
+  - id: deleteStarredQuery
+    intent: Unstar a query
+    question: How do I remove a query from my starred list?
+  phrasing_ops: 5
   slug: axiom-co-starred-queries-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Scoped API tokens used to authenticate requests.
   name: Axiom Tokens API
+  phrasing_intents:
+  - id: getTokens
+    intent: List API tokens
+    question: Which API tokens exist in my organization?
+  - id: createToken
+    intent: Create an API token
+    question: How do I create a scoped ingest-only API token?
+  - id: getToken
+    intent: Get an API token
+    question: What scopes does a particular API token have?
+  - id: deleteToken
+    intent: Delete an API token
+    question: How do I revoke an API token we no longer use?
+  - id: regenerateToken
+    intent: Regenerate an API token's secret
+    question: How do I rotate the secret of an existing API token?
+  phrasing_ops: 5
   slug: axiom-co-tokens-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Current user and organization members.
   name: Axiom Users API
+  phrasing_intents:
+  - id: getCurrentUserV1
+    intent: Get the current user (v1)
+    question: Which user does my API key belong to, v1?
+  - id: getCurrentUser
+    intent: Get the current user
+    question: Who am I logged in as on the v2 API?
+  - id: getUsers
+    intent: List organization members
+    question: Who are the other members of my organization?
+  - id: getUser
+    intent: Get an organization member
+    question: How do I look up one user by ID?
+  - id: removeUserFromOrg
+    intent: Remove a member from the organization
+    question: How do I remove someone from my organization?
+  phrasing_ops: 5
   slug: axiom-co-users-api
 - baseURL: https://api.axiom.co/v1
   baseurl_source: declared
   description: Derived fields computed from an APL expression at query time.
   name: Axiom Virtual Fields API
+  phrasing_intents:
+  - id: getVirtualFields
+    intent: List a dataset's virtual fields
+    question: What virtual fields are defined on a dataset?
+  - id: createVirtualField
+    intent: Create a virtual field
+    question: How do I create a computed field from an APL expression?
+  - id: getVirtualField
+    intent: Get a virtual field
+    question: What expression does a particular virtual field use?
+  - id: updateVirtualField
+    intent: Update a virtual field
+    question: Can I change the expression of an existing virtual field?
+  - id: deleteVirtualField
+    intent: Delete a virtual field
+    question: How do I remove a computed field I no longer need?
+  phrasing_ops: 5
   slug: axiom-co-virtual-fields-api
 - baseURL: https://api.axiom.co
   baseurl_source: declared
   description: The Edge API from Axiom — 3 operation(s) for edge.
   name: Axiom Edge API
+  phrasing_intents:
+  - id: postV1EdgeQuery
+    intent: Run an APL query on the edge deployment
+    question: How do I run an APL query against my edge deployment?
+  - id: postV1EdgeQueryBatch
+    intent: Run a batch of edge queries
+    question: Can I send several APL queries to the edge in one request?
+  - id: postV1EdgeMetrics
+    intent: Run an MPL query on the edge deployment
+    question: How do I run an MPL query against the edge deployment?
+  phrasing_ops: 3
   slug: axiom-co-edge-api
 - baseURL: https://api.axiom.co
   baseurl_source: declared
   description: The Groups API from Axiom — 2 operation(s) for groups.
   name: Axiom Groups API
+  phrasing_intents:
+  - id: getGroups
+    intent: List log groups
+    question: Which log groups exist in my account?
+  - id: postGroups
+    intent: Create a log group
+    question: How do I create a new log group?
+  - id: getGroupsById
+    intent: Retrieve a log group
+    question: What are the details of one log group?
+  - id: putGroupsById
+    intent: Update a log group
+    question: How do I rename or edit a log group?
+  - id: deleteGroupsById
+    intent: Delete a log group
+    question: How do I delete a log group?
+  phrasing_ops: 5
   slug: axiom-co-groups-api
 - baseURL: https://api.axiom.co
   baseurl_source: declared
   description: The Mapfields API from Axiom — 1 operation(s) for mapfields.
   name: Axiom Mapfields API
+  phrasing_intents:
+  - id: getMapfields
+    intent: List map fields
+    question: Which map fields are defined for my datasets?
+  - id: postMapfields
+    intent: Create a map field
+    question: How do I add a new map field for my logs?
+  - id: putMapfields
+    intent: Replace the map fields list
+    question: How do I overwrite the entire list of map fields?
+  - id: deleteMapfields
+    intent: Delete map fields
+    question: How do I remove map fields I no longer need?
+  phrasing_ops: 4
   slug: axiom-co-mapfields-api
 - baseURL: https://api.axiom.co
   baseurl_source: declared
   description: The Roles API from Axiom — 2 operation(s) for roles.
   name: Axiom Roles API
+  phrasing_intents:
+  - id: getRoles
+    intent: List all roles
+    question: What roles exist in my Axiom account?
+  - id: postRoles
+    intent: Create a role
+    question: How do I create a new role for my team?
+  - id: getRolesById
+    intent: Retrieve a role
+    question: How do I look up one role by ID?
+  - id: putRolesById
+    intent: Update a role
+    question: How do I change the permissions of an existing role?
+  - id: deleteRolesById
+    intent: Delete a role
+    question: How do I delete a role I no longer need?
+  phrasing_ops: 5
   slug: axiom-co-roles-api
 - baseURL: https://api.axiom.co
   baseurl_source: declared
   description: The Views API from Axiom — 2 operation(s) for views.
   name: Axiom Views API
+  phrasing_intents:
+  - id: getViews
+    intent: List saved views
+    question: Which saved views do I have in Axiom?
+  - id: postViews
+    intent: Create a saved view
+    question: How do I save a query as a view?
+  - id: getViewsById
+    intent: Retrieve a saved view
+    question: How do I open one saved view?
+  - id: putViewsById
+    intent: Update a saved view
+    question: Can I edit a saved view?
+  - id: deleteViewsById
+    intent: Delete a saved view
+    question: How do I delete a saved view?
+  phrasing_ops: 5
   slug: axiom-co-views-api
 - description: Axiom's hosted remote Model Context Protocol server (HTTP transport) at mcp.axiom.co, OAuth-protected per RFC 9728, for querying datasets with APL from agents.
   name: Axiom MCP Server
@@ -298,7 +572,7 @@ description: Axiom is a log management, event data, and observability platform t
 finops:
 - has_sources: true
   method: generated
-  name: Axiom Co Finops
+  name: Axiom Finops
   primary_unit: ''
   service_category: Observability and Log Management
   slug: axiom-co-finops
@@ -373,7 +647,7 @@ modified: '2026-07-02'
 name: Axiom
 nav: Providers
 network: true
-overview: 'Axiom publishes 19 API contracts indexed on the [APIs.io](https://apis.io/) network, including Annotations API, Dashboards API, Datasets API, and 16 more. Tagged areas include Observability, Log Management, Event Data, Logs, and Tracing.
+overview: 'Axiom publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 19 APIs, including Annotations API, Dashboards API, Datasets API, and 16 more. Tagged areas include Observability, Log Management, Event Data, Logs, and Tracing.
 
 
   The Axiom catalog on APIs.io includes 1 event-driven AsyncAPI specification, 1 JSON-LD context, and 1 Spectral governance ruleset.
@@ -381,13 +655,13 @@ overview: 'Axiom publishes 19 API contracts indexed on the [APIs.io](https://api
 
   Axiom''s developer surface includes authentication, documentation, engineering blog, and 18 more developer resources.'
 plans:
-- name: Axiom Co Plans Pricing
+- name: Axiom Plans Pricing
   plan_count: 3
   slug: axiom-co-plans-pricing
-random_paper: 5
+random_paper: 17
 rate_limits:
 - limit_count: 4
-  name: Axiom Co Rate Limits
+  name: Axiom Rate Limits
   slug: axiom-co-rate-limits
 rules:
 - authorship: generated
@@ -405,8 +679,25 @@ rules:
 score:
   band: thin
   composite: 37.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 39.08
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.73
   coverage:
-    artifact_dirs: 24
+    artifact_dirs: 25
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
@@ -414,12 +705,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 7.9
+    access_clarity: 6.4
     contract_governance: 19.7
-    contract_quality: 69.3
+    contract_quality: 71.0
     developer_ergonomics: 38.6
-    discoverability: 68.3
-    operational_transparency: 18.4
+    discoverability: 75.0
+    operational_transparency: 19.0
   previous_composite: 37.7
   provenance:
     agentic_access: derived
@@ -435,9 +726,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -445,11 +736,11 @@ score:
 screenshot: https://apis.io/screenshots/axiom-co/axiom-co-2026-10-11T181759.png
 security:
 - kind: authentication
-  name: Axiom Co Authentication
+  name: Axiom Authentication
   slug: axiom-co-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Axiom Co Domain Security
+  name: Axiom Domain Security
   slug: axiom-co-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: axiom-co

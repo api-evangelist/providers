@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 17.6
-  scored_at: '2026-11-06'
+  score: 18.4
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 7
 common:
@@ -158,6 +162,26 @@ common:
   title: ''
   type: Conventions
   url: conventions/sparrow-conventions.yml
+- group: commercial
+  href: https://artifacts.apis.io/sparrow/terms/sparrow-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/sparrow-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/sparrow/privacy/sparrow-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/sparrow-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/sparrow/eligibility/sparrow-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/sparrow-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/sparrow/data-license/sparrow-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/sparrow-data-license.yml
 coverage:
   checked: '2026-08-28'
   detail: 'Sparrow ships leave management only as an end-user web application: its own FAQ answers the integration question with "Sparrow can integrate with your HRIS via file feed", there is no developer portal, and the backend its SPA calls (api.trysparrow.com, named in the app.trysparrow.com Content-Security-Policy) returns a bare 404 to every anonymous path including /openapi.json and every /.well-known/ location.'
@@ -183,12 +207,12 @@ network: true
 overview: 'Sparrow is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Leave Management, Human Resources, Payroll, and Compliance.
 
 
-  Sparrow''s developer surface includes engineering blog, FAQ, signup flow, authentication, and 21 more developer resources.'
+  Sparrow''s developer surface includes engineering blog, FAQ, signup flow, authentication, and 25 more developer resources.'
 plans:
 - name: Sparrow Plans Pricing
   plan_count: 0
   slug: sparrow-plans-pricing
-random_paper: 14
+random_paper: 2
 rate_limits:
 - limit_count: 0
   name: Sparrow Rate Limits
@@ -200,9 +224,20 @@ scopes:
   summary_line: 14 scopes
 score:
   band: thin
-  composite: 27.4
+  composite: 27.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 5.11
+      facet: regulatory
+      mean: 18.8
+      score: 52.9
+      weight: 0.15
+    base: 22.1
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.22
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 18
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -210,13 +245,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 43.4
+    access_clarity: 42.6
     contract_governance: 18.2
     contract_quality: 0.0
     developer_ergonomics: 14.3
     discoverability: 48.2
-    operational_transparency: 28.9
-  previous_composite: 27.4
+    operational_transparency: 28.6
+  previous_composite: 27.2
   provenance:
     conformance: first-party
   regulatory:
@@ -233,8 +268,8 @@ score:
     regime: Employment & Payroll
     regime_id: employment_payroll
     score: 52.9
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

@@ -20,28 +20,32 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: paginated
     protected_resource_metadata: false
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 29.6
-  scored_at: '2026-11-06'
+  score: 31.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 9
   human_in_the_loop: 0
-  name: Superrare Agentic Access
+  name: SuperRare Agentic Access
   operation_count: 17
   slug: superrare-agentic-access
   summary_line: 17 operations · 9 acting
@@ -61,6 +65,7 @@ apis:
   slug: superrare-smart-contracts-assets-erc-721
 - baseURL: https://api.superrare.com
   baseurl_source: declared
+  conformant_ops: 1
   description: List, retrieve, and import NFT collections
   name: SuperRare Collections API
   slug: superrare-collections-api
@@ -86,6 +91,7 @@ apis:
   slug: superrare-users-api
 - baseURL: https://beta.rare.xyz
   baseurl_source: declared
+  conformant_ops: 3
   description: Search, retrieve, and manage NFT tokens and metadata
   name: SuperRare NF Ts API
   slug: superrare-nfts-api
@@ -220,7 +226,7 @@ modified: '2026-06-13'
 name: SuperRare
 nav: Providers
 network: true
-overview: 'SuperRare publishes 10 API contracts indexed on the [APIs.io](https://apis.io/) network, including Collections API, Media API, Merkle Roots API, and 7 more. Tagged areas include NFT, Digital Art, Marketplace, Ethereum, and Blockchain.
+overview: 'SuperRare publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 10 APIs, including Collections API, Media API, Merkle Roots API, and 7 more. Tagged areas include NFT, Digital Art, Marketplace, Ethereum, and Blockchain.
 
 
   The SuperRare catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
@@ -231,7 +237,7 @@ plans:
 - name: Plans
   plan_count: 2
   slug: plans
-random_paper: 1
+random_paper: 23
 rate_limits:
 - limit_count: 0
   name: Rate Limits
@@ -251,7 +257,29 @@ rules:
   slug: superrare-rules
 score:
   band: thin
-  composite: 33.5
+  composite: 34.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.94
+      facet: regulatory
+      mean: 15.1
+      score: 8.8
+      weight: 0.15
+    - against: base
+      contribution: -1.2
+      facet: open_source
+      score: 25.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 36.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 34.11
   coverage:
     artifact_dirs: 15
     catalog_earned: 48.5
@@ -261,16 +289,16 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 12.8
     contract_governance: 13.6
-    contract_quality: 51.5
+    contract_quality: 60.4
     developer_ergonomics: 42.9
     discoverability: 66.1
-    operational_transparency: 18.4
+    operational_transparency: 19.0
   open_source:
     applies: true
     score: 25.0
-  previous_composite: 33.5
+  previous_composite: 34.1
   provenance:
     agentic_access: derived
     contracts:
@@ -283,9 +311,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 14.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 8.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -293,7 +321,7 @@ score:
 screenshot: https://apis.io/screenshots/superrare/superrare-2026-06-20T194728.png
 security:
 - kind: domain-security
-  name: Superrare Domain Security
+  name: SuperRare Domain Security
   slug: superrare-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 slug: superrare

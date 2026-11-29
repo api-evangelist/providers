@@ -1,6 +1,6 @@
 ---
 access_model:
-  confidence: medium
+  confidence: high
   label: Paid
   onboarding: unknown
   pricing: paid
@@ -8,37 +8,42 @@ access_model:
   source:
   - plans
   - authentication
+  - rate-limits
   - security
   trial: false
   try_now: false
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
-    agent_skills: false
+    agent_skills: derived
     agentic_access: derived
     agentic_commerce: false
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
-    error_semantics: derived
+    error_semantics: verified
     event_surface_described: false
-    idempotency: false
+    idempotency: derived
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
-    rate_limit_signal: false
+    rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 21.0
-  scored_at: '2026-11-06'
+  score: 33.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 20
   human_in_the_loop: 0
@@ -46,7 +51,7 @@ agentic_access:
   operation_count: 30
   slug: amazon-b2b-data-interchange-agentic-access
   summary_line: 30 operations · 20 acting
-api_count: 1
+api_count: 6
 apis:
 - baseURL: https://b2bi.us-east-1.amazonaws.com
   baseurl_source: declared
@@ -78,7 +83,7 @@ apis:
   description: Manage EDI transformers for document conversion
   name: Amazon B2B Data Interchange Transformers API
   slug: amazon-b2b-data-interchange-transformers-api
-artifact_total: 29
+artifact_total: 35
 collections:
 - collection_type: open
   name: AWS B2B Data Interchange Capabilities API
@@ -99,6 +104,130 @@ collections:
   name: AWS B2B Data Interchange Capabilities Transformers API
   slug: open-amazon-b2b-data-interchange-transformers-api
 common:
+- group: commercial
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/finops/amazon-b2b-data-interchange-finops.yml
+  title: ''
+  type: FinOps
+  url: finops/amazon-b2b-data-interchange-finops.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/rate-limits/amazon-b2b-data-interchange-rate-limits.yml
+  title: ''
+  type: RateLimits
+  url: rate-limits/amazon-b2b-data-interchange-rate-limits.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/rules/amazon-b2b-data-interchange-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-b2b-data-interchange-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/rules/amazon-b2b-data-interchange-jsonschema-spectral-rules.yml
+  title: ''
+  type: Spectral
+  url: rules/amazon-b2b-data-interchange-jsonschema-spectral-rules.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/json-ld/amazon-b2b-data-interchange-context.jsonld
+  title: ''
+  type: JSONLD
+  url: json-ld/amazon-b2b-data-interchange-context.jsonld
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/vocabulary/amazon-b2b-data-interchange-vocabulary.yml
+  title: ''
+  type: Vocabulary
+  url: vocabulary/amazon-b2b-data-interchange-vocabulary.yml
+- group: agent
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/skills/_index.yml
+  title: ''
+  type: AgentSkill
+  url: skills/_index.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/data-model/amazon-b2b-data-interchange-data-model.yml
+  title: ''
+  type: DataModel
+  url: data-model/amazon-b2b-data-interchange-data-model.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/cli/amazon-b2b-data-interchange-cli.yml
+  title: ''
+  type: CLI
+  url: cli/amazon-b2b-data-interchange-cli.yml
+- group: operate
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/changelog/amazon-b2b-data-interchange-changelog.yml
+  title: ''
+  type: ChangeLog
+  url: changelog/amazon-b2b-data-interchange-changelog.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/conventions/amazon-b2b-data-interchange-conventions.yml
+  title: ''
+  type: Idempotency
+  url: conventions/amazon-b2b-data-interchange-conventions.yml
+- group: design
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/conventions/amazon-b2b-data-interchange-conventions.yml
+  title: ''
+  type: Conventions
+  url: conventions/amazon-b2b-data-interchange-conventions.yml
+- group: auth
+  title: ''
+  type: Compliance
+  url: https://aws.amazon.com/compliance/
+- group: operate
+  title: ''
+  type: Deprecation
+  url: https://docs.aws.amazon.com/sdkref/latest/guide/overview.html
+- group: operate
+  title: ''
+  type: StatusPage
+  url: https://health.aws.amazon.com/health/status
+- group: other
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/hosts/amazon-b2b-data-interchange-hosts.yml
+  title: ''
+  type: Hosts
+  url: hosts/amazon-b2b-data-interchange-hosts.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/vendors/amazon-b2b-data-interchange-vendors.yml
+  title: ''
+  type: Vendors
+  url: vendors/amazon-b2b-data-interchange-vendors.yml
+- group: build
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/packages/amazon-b2b-data-interchange-packages.yml
+  title: ''
+  type: SDKs
+  url: packages/amazon-b2b-data-interchange-packages.yml
+- group: operate
+  title: ''
+  type: Support
+  url: https://console.aws.amazon.com/support/home/?nc1=f_dr
+- group: start
+  title: ''
+  type: SignUp
+  url: https://signin.aws.amazon.com/signup?request_type=builderId
+- group: auth
+  title: ''
+  type: Security
+  url: https://aws.amazon.com/security/?nc2=h_dsc_aa_sec
+- group: start
+  title: ''
+  type: Sandbox
+  url: https://console.aws.amazon.com/console/home/?nc2=h_si&src=header-signin
+- group: company
+  title: ''
+  type: Newsroom
+  url: https://aws.amazon.com/media/?nc2=h_sol_ind_med
+- group: start
+  title: ''
+  type: GettingStarted
+  url: https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/what-is-rds
+- group: docs
+  title: ''
+  type: Documentation
+  url: https://developer.amazon.com/
+- group: build
+  title: ''
+  type: GitHubOrganization
+  url: https://github.com/aws
+- group: auth
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/security/amazon-b2b-data-interchange-trust-center.yml
+  title: ''
+  type: TrustCenter
+  url: security/amazon-b2b-data-interchange-trust-center.yml
 - group: commercial
   href: https://artifacts.apis.io/amazon-b2b-data-interchange/plans/amazon-b2b-data-interchange-plans-pricing.yml
   title: ''
@@ -189,6 +318,16 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://aws.amazon.com/privacy/
+- group: commercial
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/terms/amazon-b2b-data-interchange-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/amazon-b2b-data-interchange-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/amazon-b2b-data-interchange/privacy/amazon-b2b-data-interchange-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/amazon-b2b-data-interchange-privacy-policy.yml
 created: '2026-03-16'
 description: AWS B2B Data Interchange is a fully managed service that automates the transformation and exchange of electronic data interchange (EDI) documents at cloud scale. It enables businesses to onboard trading partners, transform X12 EDI documents to and from JSON or XML, and manage capabilities, profiles, and partnerships with pay-as-you-go pricing. The service supports supply chain, healthcare, and financial services workflows and leverages Amazon Bedrock for AI-assisted mapping generation.
 examples:
@@ -231,6 +370,10 @@ json_structures:
   property_count: 0
   slug: b2bi-resource-structure
 jsonld:
+- class_count: 103
+  name: Amazon B2B Data Interchange Context
+  property_count: 135
+  slug: amazon-b2b-data-interchange-context
 - class_count: 36
   name: context Context
   property_count: 2
@@ -240,18 +383,22 @@ modified: '2026-09-16'
 name: Amazon B2B Data Interchange
 nav: Providers
 network: true
-overview: 'Amazon B2B Data Interchange publishes 6 API contracts indexed on the [APIs.io](https://apis.io/) network, including Capabilities API, Partnerships API, Profiles API, and 3 more. Tagged areas include EDI, B2B, Data Interchange, Supply Chain, and Healthcare.
+overview: 'Amazon B2B Data Interchange is listed with 6 APIs on the [APIs.io](https://apis.io/) network, including Capabilities API, Partnerships API, Profiles API, and 3 more. Tagged areas include EDI, B2B, Data Interchange, Supply Chain, and Healthcare.
 
 
-  The Amazon B2B Data Interchange catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
+  The Amazon B2B Data Interchange catalog on APIs.io includes 2 JSON-LD contexts and 2 Spectral governance rulesets.
 
 
-  Amazon B2B Data Interchange''s developer surface includes authentication, CLI, SDKs, code examples, pricing, and 15 more developer resources.'
+  Amazon B2B Data Interchange''s developer surface includes CLI, changelog, support, signup flow, sandbox, getting-started guide, documentation, and 42 more developer resources.'
 plans:
 - name: Amazon B2B Data Interchange Plans Pricing
   plan_count: 2
   slug: amazon-b2b-data-interchange-plans-pricing
-random_paper: 5
+random_paper: 23
+rate_limits:
+- limit_count: 6
+  name: Amazon B2B Data Interchange Rate Limits
+  slug: amazon-b2b-data-interchange-rate-limits
 rules:
 - authorship: generated
   effective_rule_count: 5
@@ -264,34 +411,64 @@ rules:
     info: 2
     warn: 3
   slug: amazon-b2b-data-interchange-jsonschema-spectral-rules
+- authorship: generated
+  effective_rule_count: 109
+  extends:
+  - spectral:oas
+  name: Amazon B2B Data Interchange API Rules
+  rule_count: 68
+  severity_counts:
+    error: 63
+    hint: 0
+    info: 1
+    warn: 4
+  slug: amazon-b2b-data-interchange-rules
 score:
-  band: developing
-  composite: 52.1
+  band: exemplar
+  composite: 74.5
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.4
+      facet: regulatory
+      mean: 12.1
+      score: 28.1
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 72.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 74.53
   coverage:
-    artifact_dirs: 27
-    catalog_earned: 72.8
-    catalog_earned_first_party: 8.0
-    catalog_gap: 42.3
+    artifact_dirs: 43
+    catalog_earned: 88.8
+    catalog_earned_first_party: 20.0
+    catalog_gap: 26.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
-    contract_governance: 28.0
-    contract_quality: 71.3
-    developer_ergonomics: 45.2
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 52.1
+    access_clarity: 80.9
+    contract_governance: 22.0
+    contract_quality: 86.4
+    developer_ergonomics: 70.8
+    discoverability: 80.4
+    operational_transparency: 78.6
+  previous_composite: 74.5
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 6
+      marker_coverage: 85.7
+      total: 7
     mcp: derived
+    skills: derived
   regulatory:
     applies: true
     jurisdictions:
@@ -301,9 +478,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 24.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 28.1
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -321,7 +498,17 @@ security:
 - kind: vulnerability-disclosure
   name: Amazon B2B Data Interchange Vulnerability Disclosure
   slug: amazon-b2b-data-interchange-vulnerability-disclosure
-  summary_line: Hackerone · security.txt · contact published
+  summary_line: security.txt · contact published
+- kind: trust-center
+  name: Amazon B2B Data Interchange Trust Center
+  slug: amazon-b2b-data-interchange-trust-center
+  summary_line: PCI DSS, HIPAA, FedRAMP, GDPR, FIPS 140
+skill_count: 2
+skills:
+- name: onboard-trading-partner
+  slug: amazon-b2b-data-interchange-onboard-trading-partner
+- name: transform-edi
+  slug: amazon-b2b-data-interchange-transform-edi
 slug: amazon-b2b-data-interchange
 tags:
 - EDI

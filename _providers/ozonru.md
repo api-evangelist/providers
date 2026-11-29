@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.2
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: RPC-over-HTTP JSON API for OZON marketplace sellers to manage products, prices, stock, warehouses, orders (FBO/FBS), returns, analytics, and finances. POST-only endpoints under a per-operation version
@@ -109,10 +113,21 @@ overview: 'OZON.ru is listed with 1 API on the [APIs.io](https://apis.io/) netwo
 
 
   OZON.ru''s developer surface includes documentation and 10 more developer resources.'
-random_paper: 13
+random_paper: 9
 score:
   band: emerging
-  composite: 15.6
+  composite: 15.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.11
+      facet: regulatory
+      mean: 15.1
+      score: 22.5
+      weight: 0.15
+    base: 14.31
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 15.42
   coverage:
     artifact_dirs: 11
     catalog_earned: 37.0
@@ -127,7 +142,7 @@ score:
     contract_quality: 0.0
     developer_ergonomics: 21.4
     discoverability: 73.2
-    operational_transparency: 18.4
+    operational_transparency: 16.7
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -136,7 +151,7 @@ score:
     regions:
     - cee
     - europe
-  previous_composite: 15.6
+  previous_composite: 15.4
   provenance:
     conformance: derived
   regulatory:
@@ -145,8 +160,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 22.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -155,15 +170,15 @@ score:
 screenshot: https://apis.io/screenshots/ozonru/ozonru-2026-10-11T192112.png
 security:
 - kind: authentication
-  name: Ozonru Authentication
+  name: OZON.ru Authentication
   slug: ozonru-authentication
   summary_line: 1 scheme
 - kind: domain-security
-  name: Ozonru Domain Security
+  name: OZON.ru Domain Security
   slug: ozonru-domain-security
   summary_line: TLSv1.3 · DMARC
 - kind: vulnerability-disclosure
-  name: Ozonru Vulnerability Disclosure
+  name: OZON.ru Vulnerability Disclosure
   slug: ozonru-vulnerability-disclosure
   summary_line: security.txt · contact published
 slug: ozonru

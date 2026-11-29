@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 12.2
-  scored_at: '2026-11-06'
+  score: 12.6
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -78,6 +82,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/auquan-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/auquan/privacy/auquan-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/auquan-privacy-policy.yml
 created: '2026-07-17'
 description: Auquan builds production-grade, autonomous AI agents for institutional finance — agentic systems that convert messy, global, unstructured data (earnings calls, ESG disclosures, filings, news across 2M+ sources in 76 languages) into auditable, decision-ready intelligence and fully-formed deliverables such as credit memos, IC memos, portfolio-monitoring alerts, sustainability reports and LP reporting. Its RAG-powered agents cover 550,000+ companies and entities and complete end-to-end workflows autonomously for banks, asset managers, private credit, insurers and other institutional clients. Founded by Chandini Jain (CEO) and Shub Jain (CTO) with offices in New York and London, Auquan is used by 40% of the top 50 financial institutions (MetLife, T. Rowe Price, BC Partners) and was named a Gartner 2025 Cool Vendor in Agentic AI. The platform is demo/sales-gated and publishes no public self-service API or developer portal.
 image: https://framerusercontent.com/assets/HFFhpbc5fK7uMKW6lVQTF7HuyGg.png
@@ -93,13 +102,24 @@ network: true
 overview: 'Auquan is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Artificial Intelligence, AI Agents, Financial Services, and Fintech.
 
 
-  Auquan''s developer surface includes engineering blog, support, and 7 more developer resources.'
-random_paper: 3
+  Auquan''s developer surface includes engineering blog, support, and 8 more developer resources.'
+random_paper: 1
 score:
   band: minimal
-  composite: 9.8
+  composite: 10.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.73
+      facet: regulatory
+      mean: 15.1
+      score: 3.6
+      weight: 0.15
+    base: 11.93
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 10.21
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -107,13 +127,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 17.1
+    access_clarity: 23.4
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 58.3
     operational_transparency: 0.0
-  previous_composite: 9.8
+  previous_composite: 10.2
   provenance:
     mcp: first-party
   regulatory:
@@ -121,9 +141,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 9.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 3.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

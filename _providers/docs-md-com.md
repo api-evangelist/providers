@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,14 +40,15 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 11.7
-  scored_at: '2026-11-06'
+  score: 11.5
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 3
   human_in_the_loop: 0
-  name: Docs Md Com Agentic Access
+  name: docs-md-com Agentic Access
   operation_count: 4
   slug: docs-md-com-agentic-access
   summary_line: 4 operations · 3 acting
@@ -143,6 +147,26 @@ common:
   title: ''
   type: GitHubOrganization
   url: https://github.com/invisible-hand/docs-md.com
+- group: commercial
+  href: https://artifacts.apis.io/docs-md-com/terms/docs-md-com-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/docs-md-com-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/docs-md-com/privacy/docs-md-com-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/docs-md-com-privacy-policy.yml
+- group: docs
+  href: https://artifacts.apis.io/docs-md-com/ai-preferences/docs-md-com-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/docs-md-com-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/docs-md-com/data-license/docs-md-com-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/docs-md-com-data-license.yml
 created: '2026-10-30'
 description: Docs MD provides a free markdown sharing service tailored for AI‑powered workflows. Users can paste a Markdown file and receive a rendered link that supports Mermaid diagrams, syntax‑highlighted code, and configurable expiry periods (day, week, month, or permanent). The platform also offers an MCP server enabling AI agents like Cursor and Claude Code to programmatically create shares via a REST API, plus a suite of free markdown tools. No signup is required.
 image: https://docs-md.com/logo.svg
@@ -161,11 +185,11 @@ overview: 'docs-md-com is listed with 1 API on the [APIs.io](https://apis.io/) n
   The docs-md-com catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  docs-md-com''s developer surface includes documentation, API reference, getting-started guide, and 16 more developer resources.'
-random_paper: 11
+  docs-md-com''s developer surface includes documentation, API reference, getting-started guide, and 20 more developer resources.'
+random_paper: 3
 rate_limits:
 - limit_count: 2
-  name: Docs Md Com Rate Limits
+  name: docs-md-com Rate Limits
   slug: docs-md-com-rate-limits
 rules:
 - authorship: generated
@@ -182,23 +206,40 @@ rules:
   slug: docs-md-com-rules
 score:
   band: emerging
-  composite: 17.8
+  composite: 25.2
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.74
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 25.24
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 21
     catalog_earned: 49.5
     catalog_earned_first_party: 8.0
     catalog_gap: 65.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -5.9
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 29.8
     contract_governance: 18.2
     contract_quality: 0.0
-    developer_ergonomics: 20.7
-    discoverability: 65.0
-    operational_transparency: 23.7
-  previous_composite: 23.7
+    developer_ergonomics: 35.0
+    discoverability: 75.0
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 25.2
   provenance:
     agentic_access: derived
     conformance: derived
@@ -209,10 +250,10 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 13.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
@@ -220,7 +261,7 @@ score:
 screenshot: https://apis.io/screenshots/docs-md-com/docs-md-com-2026-11-03T130845.png
 security:
 - kind: domain-security
-  name: Docs Md Com Domain Security
+  name: docs-md-com Domain Security
   slug: docs-md-com-domain-security
   summary_line: TLSv1.3 · HSTS
 skill_count: 4

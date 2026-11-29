@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 3.1
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 10
 apis:
 - description: api.exeter.ac.uk is an institution-operated AWS API Gateway deployment in eu-west-2 that serves the MyExeter student app (the Flutter PWA at m.exeter.ac.uk and the iOS and Android builds). Routes evid
@@ -193,6 +197,16 @@ common:
   title: ''
   type: Review
   url: review.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-exeter/terms/university-of-exeter-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/university-of-exeter-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/university-of-exeter/data-license/university-of-exeter-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/university-of-exeter-data-license.yml
 coverage:
   checked: '2026-09-01'
   detail: Exeter operates a real institution-owned API - api.exeter.ac.uk, an AWS API Gateway deployment in eu-west-2 behind the MyExeter app - but every one of its routes is OAuth2/Cognito gated and returns 401, no documentation, registration path or specification is published anywhere on exeter.ac.uk, and there is no developer portal (developer.exeter.ac.uk and developers.exeter.ac.uk do not resolve). Its identity federation, Moodle web services and news WordPress REST API are readable but are upstream contracts (Shibboleth, Moodle, WordPress) rather than Exeter-authored ones, so no OpenAPI is saved under this institution. Its research repository ore.exeter.ac.uk is a Figshare tenancy sitting behind an AWS WAF challenge that returns 202 with a zero-length body to every client, so it is unreadable as well as vendor-contracted. No specification, no self-service credential, no public contract - the footprint is real but entirely credentialed.
@@ -229,7 +243,7 @@ description: 'The University of Exeter is a public research university in Devon,
 finops:
 - has_sources: true
   method: derived
-  name: University Of Exeter Finops
+  name: University of Exeter Finops
   primary_unit: ''
   service_category: Education
   slug: university-of-exeter-finops
@@ -251,21 +265,32 @@ overview: 'University of Exeter is listed with 8 APIs on the [APIs.io](https://a
   The University of Exeter catalog on APIs.io includes 1 JSON-LD context.
 
 
-  University of Exeter''s developer surface includes GitHub presence, engineering blog, support, authentication, and 24 more developer resources.'
+  University of Exeter''s developer surface includes GitHub presence, engineering blog, support, authentication, and 26 more developer resources.'
 plans:
-- name: University Of Exeter Plans Pricing
+- name: University of Exeter Plans Pricing
   plan_count: 2
   slug: university-of-exeter-plans-pricing
-random_paper: 14
+random_paper: 24
 rate_limits:
 - limit_count: 1
-  name: University Of Exeter Rate Limits
+  name: University of Exeter Rate Limits
   slug: university-of-exeter-rate-limits
 score:
   band: thin
-  composite: 26.8
+  composite: 27.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 1.22
+      facet: regulatory
+      mean: 18.4
+      score: 26.5
+      weight: 0.15
+    base: 25.84
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 27.05
   coverage:
-    artifact_dirs: 13
+    artifact_dirs: 15
     catalog_earned: 47.0
     catalog_earned_first_party: 0.0
     catalog_gap: 68.0
@@ -273,12 +298,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 26.3
+    access_clarity: 27.7
     contract_governance: 18.2
-    contract_quality: 14.3
+    contract_quality: 16.8
     developer_ergonomics: 28.6
     discoverability: 69.6
-    operational_transparency: 7.9
+    operational_transparency: 9.5
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -287,7 +312,7 @@ score:
     regions:
     - europe
     - united-kingdom-ireland
-  previous_composite: 26.8
+  previous_composite: 27.1
   provenance:
     conformance: first-party
   regulatory:
@@ -295,9 +320,9 @@ score:
     matched_via: tags
     regime: Education & Research
     regime_id: education
-    score: 32.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 26.5
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -306,11 +331,11 @@ score:
 screenshot: https://apis.io/screenshots/university-of-exeter/university-of-exeter-2026-06-20T200146.png
 security:
 - kind: authentication
-  name: University Of Exeter Authentication
+  name: University of Exeter Authentication
   slug: university-of-exeter-authentication
   summary_line: oauth2/openIdConnect/saml2/token · 5 schemes
 - kind: domain-security
-  name: University Of Exeter Domain Security
+  name: University of Exeter Domain Security
   slug: university-of-exeter-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: university-of-exeter

@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: documented
-    event_surface_described: true
+    event_surface_described: verified
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 22.7
-  scored_at: '2026-11-06'
+  score: 22.2
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: Builder Prime's REST "Open API" — the tenant-scoped integration surface used to create leads and clients, and to read clients, employees, projects, appointments, appointment types and appointment resu
@@ -138,6 +142,31 @@ common:
   title: ''
   type: LLMsTxt
   url: llms/builder-prime-llms.txt
+- group: commercial
+  href: https://artifacts.apis.io/builder-prime/terms/builder-prime-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/builder-prime-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/builder-prime/privacy/builder-prime-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/builder-prime-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/builder-prime/eligibility/builder-prime-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/builder-prime-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/builder-prime/ai-preferences/builder-prime-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/builder-prime-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/builder-prime/data-license/builder-prime-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/builder-prime-data-license.yml
 created: '2026-08-08'
 description: Builder Prime is an all-in-one CRM and business management platform built for home improvement contractors and remodelers. It combines lead and client management, appointment setting, estimating and price books, proposals and e-signature contracts, project and production scheduling, invoicing and payments, SMS and email communication, marketing automation, and sales reporting in a single multi-tenant web and mobile application. Each customer works from its own subdomain, and Builder Prime exposes a REST "Open API" plus webhooks and a Zapier app so contractors can push leads and pull client, employee, project and appointment data between Builder Prime and lead aggregators, call centers, financing partners, measurement tools and accounting systems.
 image: https://cdn.prod.website-files.com/66dacc76fb28939d860bf57c/671740708dbd70842afe1db7_builder-prime-logo.webp
@@ -152,13 +181,24 @@ overview: 'Builder Prime is listed with 1 API on the [APIs.io](https://apis.io/)
   The Builder Prime catalog on APIs.io includes 1 event-driven AsyncAPI specification.
 
 
-  Builder Prime''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 14 more developer resources.'
-random_paper: 9
+  Builder Prime''s developer surface includes documentation, support, engineering blog, pricing, signup flow, authentication, and 19 more developer resources.'
+random_paper: 3
 score:
   band: thin
-  composite: 36.4
+  composite: 36.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 36.25
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 36.77
   coverage:
-    artifact_dirs: 14
+    artifact_dirs: 19
     catalog_earned: 37.0
     catalog_earned_first_party: 0.0
     catalog_gap: 78.0
@@ -166,13 +206,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 44.7
+    access_clarity: 51.1
     contract_governance: 4.5
     contract_quality: 39.0
     developer_ergonomics: 28.6
     discoverability: 66.1
-    operational_transparency: 26.3
-  previous_composite: 36.4
+    operational_transparency: 26.2
+  previous_composite: 36.8
   provenance:
     conformance: derived
   regulatory:
@@ -180,9 +220,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 24.5
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

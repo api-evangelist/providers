@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: false
     pagination_ratio: false
@@ -33,17 +36,18 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.4
-  scored_at: '2026-11-06'
+  score: 20.0
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 1344
-  human_in_the_loop: 15
-  name: Financekey Agentic Access
-  operation_count: 2246
+- acting_count: 2688
+  human_in_the_loop: 30
+  name: FinanceKey Agentic Access
+  operation_count: 4492
   slug: financekey-agentic-access
-  summary_line: 2246 operations · 1344 acting · 15 human-in-the-loop
+  summary_line: 4492 operations · 2688 acting · 30 human-in-the-loop
 api_count: 1
 apis:
 - baseURL: https://app.financekey.com
@@ -261,8 +265,13 @@ apis:
   description: The Cash Flows API from FinanceKey — 39 operation(s) for cash flows.
   name: FinanceKey Cash Flows API
   slug: financekey-cash-flows-api
-artifact_total: 53
+artifact_total: 113
 common:
+- group: other
+  href: https://artifacts.apis.io/financekey/capabilities/financekey-capability-edges.yml
+  title: ''
+  type: CapabilityMap
+  url: capabilities/financekey-capability-edges.yml
 - group: agent
   href: https://artifacts.apis.io/financekey/agentic-access/financekey-agentic-access.yml
   title: ''
@@ -351,6 +360,26 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://financekey.com/privacy-policy/
+- group: commercial
+  href: https://artifacts.apis.io/financekey/terms/financekey-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/financekey-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/financekey/privacy/financekey-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/financekey-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/financekey/eligibility/financekey-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/financekey-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/financekey/data-license/financekey-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/financekey-data-license.yml
 created: '2026-10-20'
 description: FinanceKey provides an adaptable, real-time treasury platform powered by AI, offering modules such as cash visibility, payment hub, bank account management, beneficiary validation, cash flow forecasting, and bank fee analysis. Targeted at CFOs, treasury, payment, and IT teams, the solution enables automated cash flow tagging, real-time bank balances, bulk payments, and cash sweeps. The company emphasizes AI-driven insights and integrates with existing financial systems to enhance cash management and forecasting capabilities.
 image: https://financekey.com/wp-content/uploads/2024/01/fk-social-2024.png
@@ -370,6 +399,186 @@ json_schemas:
 - name: FinanceKey.Entity.AccountPkg.v_CurrencyPrevMonthTimeSeries
   property_count: 75
   slug: financekey-finance-key-entity-account-pkg-v-currency-prev-month-time-series
+- name: FinanceKey.Entity.AIPkg.AILog
+  property_count: 13
+  slug: financekey-finance-key-entity-aipkg-ailog
+- name: FinanceKey.Entity.AIPkg.v_AILog
+  property_count: 15
+  slug: financekey-finance-key-entity-aipkg-v-ailog
+- name: FinanceKey.Entity.ApprovalPkg.ApprovalRequest
+  property_count: 20
+  slug: financekey-finance-key-entity-approval-pkg-approval-request
+- name: FinanceKey.Entity.ApprovalPkg.ApprovalRequestState
+  property_count: 17
+  slug: financekey-finance-key-entity-approval-pkg-approval-request-state
+- name: FinanceKey.Entity.ApprovalPkg.ApprovalTemplate
+  property_count: 14
+  slug: financekey-finance-key-entity-approval-pkg-approval-template
+- name: FinanceKey.Entity.ApprovalPkg.v_ApprovalFlow
+  property_count: 21
+  slug: financekey-finance-key-entity-approval-pkg-v-approval-flow
+- name: FinanceKey.Entity.ApprovalPkg.v_ApprovalRequest
+  property_count: 23
+  slug: financekey-finance-key-entity-approval-pkg-v-approval-request
+- name: FinanceKey.Entity.ApprovalPkg.v_ApprovalRequestState
+  property_count: 17
+  slug: financekey-finance-key-entity-approval-pkg-v-approval-request-state
+- name: FinanceKey.Entity.AuditPkg.ActivityLog
+  property_count: 15
+  slug: financekey-finance-key-entity-audit-pkg-activity-log
+- name: FinanceKey.Entity.AuditPkg.Activity
+  property_count: 17
+  slug: financekey-finance-key-entity-audit-pkg-activity
+- name: FinanceKey.Entity.AuditPkg.AuditOperation
+  property_count: 12
+  slug: financekey-finance-key-entity-audit-pkg-audit-operation
+- name: FinanceKey.Entity.AuditPkg.v_ActivityLog
+  property_count: 17
+  slug: financekey-finance-key-entity-audit-pkg-v-activity-log
+- name: FinanceKey.Entity.AuditPkg.v_Activity
+  property_count: 20
+  slug: financekey-finance-key-entity-audit-pkg-v-activity
+- name: FinanceKey.Entity.AuditPkg.v_AuditOperation
+  property_count: 12
+  slug: financekey-finance-key-entity-audit-pkg-v-audit-operation
+- name: FinanceKey.Entity.BusinessPartnerPkg.v_BusinessPartnerBusinessPartnerRole
+  property_count: 15
+  slug: financekey-finance-key-entity-business-partner-pkg-v-business-partner-business-partner-role
+- name: FinanceKey.Entity.BusinessPartnerPkg.v_BusinessPartnerBusinessUnit
+  property_count: 15
+  slug: financekey-finance-key-entity-business-partner-pkg-v-business-partner-business-unit
+- name: FinanceKey.Entity.BusinessPartnerPkg.v_BusinessPartnerContact
+  property_count: 19
+  slug: financekey-finance-key-entity-business-partner-pkg-v-business-partner-contact
+- name: FinanceKey.Entity.BusinessPartnerPkg.v_BusinessPartnerDocument
+  property_count: 16
+  slug: financekey-finance-key-entity-business-partner-pkg-v-business-partner-document
+- name: FinanceKey.Entity.BusinessPartnerPkg.v_BusinessPartnerExposure
+  property_count: 18
+  slug: financekey-finance-key-entity-business-partner-pkg-v-business-partner-exposure
+- name: FinanceKey.Entity.BusinessPartnerPkg.v_BusinessPartner
+  property_count: 35
+  slug: financekey-finance-key-entity-business-partner-pkg-v-business-partner
+- name: FinanceKey.Entity.CalendarPkg.CalendarEvent
+  property_count: 14
+  slug: financekey-finance-key-entity-calendar-pkg-calendar-event
+- name: FinanceKey.Entity.CalendarPkg.Calendar
+  property_count: 19
+  slug: financekey-finance-key-entity-calendar-pkg-calendar
+- name: FinanceKey.Entity.CalendarPkg.v_CalendarEvent
+  property_count: 17
+  slug: financekey-finance-key-entity-calendar-pkg-v-calendar-event
+- name: FinanceKey.Entity.CalendarPkg.v_CalendarEventWidget
+  property_count: 19
+  slug: financekey-finance-key-entity-calendar-pkg-v-calendar-event-widget
+- name: FinanceKey.Entity.CalendarPkg.v_Calendar
+  property_count: 19
+  slug: financekey-finance-key-entity-calendar-pkg-v-calendar
+- name: FinanceKey.Entity.CalendarPkg.v_Event
+  property_count: 26
+  slug: financekey-finance-key-entity-calendar-pkg-v-event
+- name: FinanceKey.Entity.CloudPkg.CloudResource
+  property_count: 14
+  slug: financekey-finance-key-entity-cloud-pkg-cloud-resource
+- name: FinanceKey.Entity.CloudPkg.CloudResourceType
+  property_count: 13
+  slug: financekey-finance-key-entity-cloud-pkg-cloud-resource-type
+- name: FinanceKey.Entity.CloudPkg.v_CloudResource
+  property_count: 14
+  slug: financekey-finance-key-entity-cloud-pkg-v-cloud-resource
+- name: FinanceKey.Entity.CloudPkg.v_CloudResourceType
+  property_count: 13
+  slug: financekey-finance-key-entity-cloud-pkg-v-cloud-resource-type
+- name: FinanceKey.Entity.ConsentPkg.ClientIntegrationStatus
+  property_count: 21
+  slug: financekey-finance-key-entity-consent-pkg-client-integration-status
+- name: FinanceKey.Entity.ConsentPkg.ClientIntegrationTimetable
+  property_count: 19
+  slug: financekey-finance-key-entity-consent-pkg-client-integration-timetable
+- name: FinanceKey.Entity.ConsentPkg.v_ClientIntegration
+  property_count: 27
+  slug: financekey-finance-key-entity-consent-pkg-v-client-integration
+- name: FinanceKey.Entity.ConsentPkg.v_ClientIntegrationStatusAll
+  property_count: 19
+  slug: financekey-finance-key-entity-consent-pkg-v-client-integration-status-all
+- name: FinanceKey.Entity.ConsentPkg.v_ClientIntegrationStatus
+  property_count: 25
+  slug: financekey-finance-key-entity-consent-pkg-v-client-integration-status
+- name: FinanceKey.Entity.ConsentPkg.v_ClientIntegrationTimetable
+  property_count: 21
+  slug: financekey-finance-key-entity-consent-pkg-v-client-integration-timetable
+- name: FinanceKey.Entity.ContactPkg.ContactRole
+  property_count: 14
+  slug: financekey-finance-key-entity-contact-pkg-contact-role
+- name: FinanceKey.Entity.ContactPkg.Contact
+  property_count: 14
+  slug: financekey-finance-key-entity-contact-pkg-contact
+- name: FinanceKey.Entity.ContactPkg.Hyperlink
+  property_count: 16
+  slug: financekey-finance-key-entity-contact-pkg-hyperlink
+- name: FinanceKey.Entity.ContactPkg.v_ContactRole
+  property_count: 14
+  slug: financekey-finance-key-entity-contact-pkg-v-contact-role
+- name: FinanceKey.Entity.ContactPkg.v_Contact
+  property_count: 19
+  slug: financekey-finance-key-entity-contact-pkg-v-contact
+- name: FinanceKey.Entity.ContactPkg.v_Hyperlink
+  property_count: 18
+  slug: financekey-finance-key-entity-contact-pkg-v-hyperlink
+- name: FinanceKey.Entity.CorePkg.EndpointMethodLog
+  property_count: 22
+  slug: financekey-finance-key-entity-core-pkg-endpoint-method-log
+- name: FinanceKey.Entity.CorePkg.v_Action
+  property_count: 31
+  slug: financekey-finance-key-entity-core-pkg-v-action
+- name: FinanceKey.Entity.CorePkg.v_ClientEnvironment
+  property_count: 30
+  slug: financekey-finance-key-entity-core-pkg-v-client-environment
+- name: FinanceKey.Entity.CorePkg.v_EndpointMethodLog
+  property_count: 29
+  slug: financekey-finance-key-entity-core-pkg-v-endpoint-method-log
+- name: FinanceKey.Entity.CorePkg.v_IntegrationQueueJob
+  property_count: 19
+  slug: financekey-finance-key-entity-core-pkg-v-integration-queue-job
+- name: FinanceKey.Entity.CorePkg.v_Integration
+  property_count: 34
+  slug: financekey-finance-key-entity-core-pkg-v-integration
+- name: FinanceKey.Entity.CreditFacilityPkg.CreditFacility
+  property_count: 23
+  slug: financekey-finance-key-entity-credit-facility-pkg-credit-facility
+- name: FinanceKey.Entity.CreditFacilityPkg.CreditFacilityUsage
+  property_count: 19
+  slug: financekey-finance-key-entity-credit-facility-pkg-credit-facility-usage
+- name: FinanceKey.Entity.CreditFacilityPkg.v_CreditFacilityDocument
+  property_count: 16
+  slug: financekey-finance-key-entity-credit-facility-pkg-v-credit-facility-document
+- name: FinanceKey.Entity.CreditFacilityPkg.v_CreditFacility
+  property_count: 25
+  slug: financekey-finance-key-entity-credit-facility-pkg-v-credit-facility
+- name: FinanceKey.Entity.CreditFacilityPkg.v_CreditFacilityUsage
+  property_count: 34
+  slug: financekey-finance-key-entity-credit-facility-pkg-v-credit-facility-usage
+- name: FinanceKey.Entity.CreditFacilityPkg.v_OverdraftExposure
+  property_count: 17
+  slug: financekey-finance-key-entity-credit-facility-pkg-v-overdraft-exposure
+- name: FinanceKey.Entity.CreditRatingPkg.RatingEvaluation
+  property_count: 18
+  slug: financekey-finance-key-entity-credit-rating-pkg-rating-evaluation
+- name: FinanceKey.Entity.CreditRatingPkg.RatingOutlook
+  property_count: 12
+  slug: financekey-finance-key-entity-credit-rating-pkg-rating-outlook
+- name: FinanceKey.Entity.CreditRatingPkg.Rating
+  property_count: 16
+  slug: financekey-finance-key-entity-credit-rating-pkg-rating
+- name: FinanceKey.Entity.CreditRatingPkg.v_RatingEvaluation
+  property_count: 21
+  slug: financekey-finance-key-entity-credit-rating-pkg-v-rating-evaluation
+- name: FinanceKey.Entity.CreditRatingPkg.v_RatingOutlook
+  property_count: 12
+  slug: financekey-finance-key-entity-credit-rating-pkg-v-rating-outlook
+- name: FinanceKey.Entity.CreditRatingPkg.v_Rating
+  property_count: 16
+  slug: financekey-finance-key-entity-credit-rating-pkg-v-rating
 - name: FinanceKey.Entity.PaylinkPkg.v_Paylink
   property_count: 55
   slug: financekey-finance-key-entity-paylink-pkg-v-paylink
@@ -383,14 +592,14 @@ modified: '2026-10-20'
 name: FinanceKey
 nav: Providers
 network: true
-overview: 'FinanceKey publishes 43 API contracts indexed on the [APIs.io](https://apis.io/) network, including A I API, Accounts API, Approvals API, and 40 more. Tagged areas include Finance, Treasury, Artificial Intelligence, Payments, and Cash Management.
+overview: 'FinanceKey publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 43 APIs, including A I API, Accounts API, Approvals API, and 40 more. Tagged areas include Finance, Treasury, Artificial Intelligence, Payments, and Cash Management.
 
 
   The FinanceKey catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  FinanceKey''s developer surface includes API reference, pricing, and 17 more developer resources.'
-random_paper: 21
+  FinanceKey''s developer surface includes API reference, pricing, and 22 more developer resources.'
+random_paper: 13
 rules:
 - authorship: generated
   effective_rule_count: 50
@@ -406,21 +615,38 @@ rules:
   slug: financekey-rules
 score:
   band: thin
-  composite: 29.8
+  composite: 37.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.8
+      facet: regulatory
+      mean: 19.5
+      score: 14.2
+      weight: 0.15
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 38.62
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 37.12
   coverage:
-    artifact_dirs: 20
+    artifact_dirs: 26
     catalog_earned: 62.0
     catalog_earned_first_party: 0.0
     catalog_gap: 53.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -4.3
+  delta: 0.0
   facets:
-    access_clarity: 15.8
+    access_clarity: 38.3
     contract_governance: 19.7
-    contract_quality: 60.5
-    developer_ergonomics: 14.8
-    discoverability: 74.1
+    contract_quality: 65.9
+    developer_ergonomics: 23.1
+    discoverability: 75.0
     operational_transparency: 0.0
   needs_work:
     note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
@@ -428,7 +654,7 @@ score:
     reasons:
     - owner: catalog
       reason: not_a_repo
-  previous_composite: 34.1
+  previous_composite: 37.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -444,9 +670,9 @@ score:
     matched_via: tags
     regime: Payments
     regime_id: payments
-    score: 15.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 14.2
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -454,7 +680,7 @@ score:
 screenshot: https://apis.io/screenshots/financekey/financekey-2026-11-03T132019.png
 security:
 - kind: domain-security
-  name: Financekey Domain Security
+  name: FinanceKey Domain Security
   slug: financekey-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: financekey

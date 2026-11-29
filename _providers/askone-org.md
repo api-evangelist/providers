@@ -19,13 +19,16 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: true
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: distinct
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 33.1
-  scored_at: '2026-11-06'
+  score: 33.3
+  scored_at: '2026-11-28'
 api_count: 2
 apis:
 - description: API for AskOne moderation platform, documented at https://askone.org/docs
@@ -128,6 +132,31 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://askone.org/privacy
+- group: commercial
+  href: https://artifacts.apis.io/askone-org/terms/askone-org-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/askone-org-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/askone-org/privacy/askone-org-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/askone-org-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/askone-org/eligibility/askone-org-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/askone-org-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/askone-org/ai-preferences/askone-org-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/askone-org-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/askone-org/data-license/askone-org-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/askone-org-data-license.yml
 coverage:
   checked: '2026-11-02'
   detail: Documentation pages are rendered via JavaScript and no machine‑readable spec was found.
@@ -168,14 +197,14 @@ modified: '2026-11-01'
 name: AskOne
 nav: Providers
 network: true
-overview: 'AskOne is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Moderation, LiveQ&A, Audience Engagement, WebinarTools, and FreePlatform.
+overview: 'AskOne is listed with 2 APIs on the [APIs.io](https://apis.io/) network. Tagged areas include Moderation, LiveQ&A, Audience Engagement, Webinar Tools, and Free Platform.
 
 
   The AskOne catalog on APIs.io includes 1 JSON-LD context and 1 Spectral governance ruleset.
 
 
-  AskOne''s developer surface includes documentation, pricing, signup flow, support, and 14 more developer resources.'
-random_paper: 6
+  AskOne''s developer surface includes documentation, pricing, signup flow, support, and 19 more developer resources.'
+random_paper: 0
 rules:
 - authorship: generated
   effective_rule_count: 85
@@ -190,24 +219,41 @@ rules:
     warn: 1
   slug: askone-org-rules
 score:
-  band: emerging
-  composite: 22.3
+  band: thin
+  composite: 30.7
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 0.53
+      facet: regulatory
+      mean: 15.1
+      score: 18.6
+      weight: 0.15
+    base: 30.14
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 30.66
   coverage:
-    artifact_dirs: 15
+    artifact_dirs: 21
     catalog_earned: 57.8
     catalog_earned_first_party: 0.0
     catalog_gap: 57.3
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -7.5
+  delta: 0.0
   facets:
-    access_clarity: 22.4
+    access_clarity: 51.1
     contract_governance: 22.0
-    contract_quality: 24.7
-    developer_ergonomics: 7.1
+    contract_quality: 27.4
+    developer_ergonomics: 14.3
     discoverability: 57.1
-    operational_transparency: 7.9
-  previous_composite: 29.8
+    operational_transparency: 14.3
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 30.7
   provenance:
     conformance: derived
     contracts:
@@ -221,17 +267,17 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 20.6
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: falling
+    score: 18.6
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: false
     note: 'Not scored: no parseable contract to read. Never-measured is not the same fact as measured-empty, so this is absent rather than zero.'
     reason: no_specs
 security:
 - kind: domain-security
-  name: Askone Org Domain Security
+  name: AskOne Domain Security
   slug: askone-org-domain-security
   summary_line: TLSv1.3 · HSTS
 slug: askone-org
@@ -239,7 +285,7 @@ tags:
 - Moderation
 - LiveQ&A
 - Audience Engagement
-- WebinarTools
-- FreePlatform
+- Webinar Tools
+- Free Platform
 website: https://askone.org/
 ---

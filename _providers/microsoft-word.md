@@ -27,24 +27,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: documented
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: verified
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: verified
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 40.8
-  scored_at: '2026-11-06'
+  score: 42.7
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 23
   human_in_the_loop: 0
@@ -57,11 +61,6 @@ apis:
 - description: Server-side document conversion and automation service for SharePoint. Supports batch conversion of Word documents to PDF, XPS, and other formats without user interaction.
   name: Word Automation Services (SharePoint)
   slug: word-automation-services-sharepoint
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations on the document body content
-  name: Microsoft Word Body API
-  slug: microsoft-word-body-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for checking in and out files
@@ -84,11 +83,6 @@ apis:
   slug: microsoft-word-content-controls-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for creating, opening, and managing Word documents
-  name: Microsoft Word Documents API
-  slug: microsoft-word-documents-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
   description: Operations for managing files and folders in OneDrive and SharePoint
   name: Microsoft Word Drive Items API
   slug: microsoft-word-drive-items-api
@@ -104,19 +98,9 @@ apis:
   slug: microsoft-word-images-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
-  description: Operations for managing paragraphs in documents
-  name: Microsoft Word Paragraphs API
-  slug: microsoft-word-paragraphs-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
   description: Operations for managing sharing and permissions on drive items
   name: Microsoft Word Permissions API
   slug: microsoft-word-permissions-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing document properties
-  name: Microsoft Word Properties API
-  slug: microsoft-word-properties-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for searching files and folders
@@ -127,16 +111,6 @@ apis:
   description: Operations for managing document sections
   name: Microsoft Word Sections API
   slug: microsoft-word-sections-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for managing document styles
-  name: Microsoft Word Styles API
-  slug: microsoft-word-styles-api
-- baseURL: https://graph.microsoft.com/v1.0
-  baseurl_source: declared
-  description: Operations for creating and managing tables
-  name: Microsoft Word Tables API
-  slug: microsoft-word-tables-api
 - baseURL: https://graph.microsoft.com/v1.0
   baseurl_source: declared
   description: Operations for retrieving file thumbnails
@@ -153,6 +127,36 @@ apis:
 - description: .NET SDK for programmatically creating and manipulating Word documents using Open XML format.
   name: Office Open XML SDK
   slug: office-open-xml-sdk
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations on the document body content
+  name: Microsoft Word Body API
+  slug: microsoft-word-body-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for creating, opening, and managing Word documents
+  name: Microsoft Word Documents API
+  slug: microsoft-word-documents-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for managing paragraphs in documents
+  name: Microsoft Word Paragraphs API
+  slug: microsoft-word-paragraphs-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for managing document properties
+  name: Microsoft Word Properties API
+  slug: microsoft-word-properties-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for managing document styles
+  name: Microsoft Word Styles API
+  slug: microsoft-word-styles-api
+- baseURL: https://word.officeapps.live.com/api/v1
+  baseurl_source: declared
+  description: Operations for creating and managing tables
+  name: Microsoft Word Tables API
+  slug: microsoft-word-tables-api
 arazzos:
 - description: Create a blank Word document, insert HTML content into its body, and save it.
   name: Microsoft Word Author Document from HTML
@@ -601,6 +605,31 @@ common:
   title: ''
   type: Vocabulary
   url: vocabulary/microsoft-word-vocabulary.yaml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-word/terms/microsoft-word-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/microsoft-word-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-word/privacy/microsoft-word-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/microsoft-word-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/microsoft-word/eligibility/microsoft-word-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/microsoft-word-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/microsoft-word/ai-preferences/microsoft-word-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/microsoft-word-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/microsoft-word/data-license/microsoft-word-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/microsoft-word-data-license.yml
 created: '2024'
 description: APIs for Microsoft Word document creation, manipulation, and automation across Microsoft 365 cloud services, Office Add-ins, SharePoint, and Open XML document processing.
 examples:
@@ -734,18 +763,18 @@ modified: '2026-06-20'
 name: Microsoft Word
 nav: Providers
 network: true
-overview: 'Microsoft Word is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Body API, Checkout API, Comments API, and 18 more. Tagged areas include Documents, Microsoft 365, Office, Productivity, and Word Processing.
+overview: 'Microsoft Word is listed with 21 APIs on the [APIs.io](https://apis.io/) network, including Checkout API, Comments API, Content API, and 18 more. Tagged areas include Documents, Microsoft 365, Office, Productivity, and Word Processing.
 
 
   The Microsoft Word catalog on APIs.io includes 4 JSON-LD contexts and 3 Spectral governance rulesets.
 
 
-  Microsoft Word''s developer surface includes getting-started guide, documentation, authentication, sandbox, changelog, CLI, developer portal, and 68 more developer resources.'
+  Microsoft Word''s developer surface includes getting-started guide, documentation, authentication, sandbox, changelog, CLI, developer portal, and 73 more developer resources.'
 plans:
 - name: Microsoft Word Plans Pricing
   plan_count: 7
   slug: microsoft-word-plans-pricing
-random_paper: 7
+random_paper: 15
 rate_limits:
 - limit_count: 4
   name: Microsoft Word Rate Limits
@@ -792,27 +821,55 @@ scopes:
   slug: microsoft-word-scopes
   summary_line: 8 scopes · authorizationCode
 score:
-  band: strong
-  composite: 65.7
+  band: exemplar
+  composite: 67.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 4.5
+      facet: regulatory
+      mean: 15.1
+      score: 45.1
+      weight: 0.15
+    - against: base
+      contribution: 4.21
+      facet: open_source
+      score: 100.0
+      weight: 0.1
+    - against: peer mean
+      contribution: 0.4
+      facet: upsert
+      mean: 7.06
+      score: 11.1
+      weight: 0.1
+    base: 57.95
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 67.06
   coverage:
-    artifact_dirs: 38
+    artifact_dirs: 45
     catalog_earned: 68.0
     catalog_earned_first_party: 0.0
     catalog_gap: 47.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 2.5
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 33.2
+    contract_quality: 38.6
     developer_ergonomics: 89.3
     discoverability: 65.0
-    operational_transparency: 52.6
+    operational_transparency: 50.0
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 100.0
-  previous_composite: 63.2
+  previous_composite: 67.1
   provenance:
     agentic_access: derived
     conformance: derived
@@ -828,8 +885,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 45.1
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

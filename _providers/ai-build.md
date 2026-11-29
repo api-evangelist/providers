@@ -23,13 +23,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -37,10 +40,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -102,6 +106,31 @@ common:
   title: ''
   type: YouTube
   url: https://www.youtube.com/channel/UCDPXj-ulWvZnVwQNVVfq2_Q
+- group: commercial
+  href: https://artifacts.apis.io/ai-build/terms/ai-build-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/ai-build-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/ai-build/privacy/ai-build-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ai-build-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/ai-build/eligibility/ai-build-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/ai-build-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/ai-build/ai-preferences/ai-build-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/ai-build-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/ai-build/data-license/ai-build-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/ai-build-data-license.yml
 created: '2026-07-17'
 description: AI Build (Aibuild) is a London and Silicon Valley based software company, founded in 2015, that is transforming additive manufacturing with agentic AI. Its flagship Aibuild OS is an autonomous engineering platform whose computer-use AI operates CAD, CAE, and CAM software the way a human engineer would, carrying work from design intent through to manufacturing-ready output. Aibuild CAM provides toolpathing for large-format and robotic 3D printing, CNC machining, mould design, and analysis, while Aibuild FETS delivers finite element thermomechanical simulation. The company is a portfolio company of Seedcamp and SuperSeed and appears in the API Evangelist network as a company profile; it currently publishes no public API or developer platform.
 image: https://kinlane-images.s3.amazonaws.com/shared/apis-json/icons/ai-build.png
@@ -113,17 +142,28 @@ network: true
 overview: 'AI Build is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, 3D Printing, Artificial Intelligence, Manufacturing, and Robotics.
 
 
-  AI Build''s developer surface includes engineering blog, pricing, support, YouTube channel, and 10 more developer resources.'
+  AI Build''s developer surface includes engineering blog, pricing, support, YouTube channel, and 15 more developer resources.'
 plans:
-- name: Ai Build Plans Pricing
+- name: AI Build Plans Pricing
   plan_count: 5
   slug: ai-build-plans-pricing
-random_paper: 7
+random_paper: 21
 score:
   band: emerging
-  composite: 18.5
+  composite: 18.3
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.17
+      facet: regulatory
+      mean: 15.1
+      score: 7.3
+      weight: 0.15
+    base: 19.44
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 18.27
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 39.0
     catalog_earned_first_party: 12.0
     catalog_gap: 76.0
@@ -131,21 +171,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 63.2
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 48.2
     operational_transparency: 0.0
-  previous_composite: 18.5
+  previous_composite: 18.3
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 12.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 7.3
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -154,7 +195,7 @@ score:
 screenshot: https://apis.io/screenshots/ai-build/ai-build-2026-07-25T195336.png
 security:
 - kind: domain-security
-  name: Ai Build Domain Security
+  name: AI Build Domain Security
   slug: ai-build-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: ai-build

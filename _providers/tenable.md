@@ -22,13 +22,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: documented
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: verified
     operation_distinctiveness: mostly
     pagination_ratio: false
@@ -36,17 +39,18 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: verified
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 38.1
-  scored_at: '2026-11-06'
+  score: 37.4
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 250
-  human_in_the_loop: 29
+- acting_count: 249
+  human_in_the_loop: 28
   name: Tenable Agentic Access
   operation_count: 553
   slug: tenable-agentic-access
-  summary_line: 553 operations · 250 acting · 29 human-in-the-loop
+  summary_line: 553 operations · 249 acting · 28 human-in-the-loop
 api_count: 8
 apis:
 - baseURL: https://cloud.tenable.com
@@ -948,8 +952,8 @@ apis:
     question: How do I get the verification code needed to add a domain to a container?
   phrasing_ops: 5
   slug: tenable-domains-api
-- baseURL: https://cloud.tenable.com
-  baseurl_source: declared
+- baseURL: https://www.tenable.com/downloads/api/v2
+  baseurl_source: contract
   description: The Downloads API enables customers to access and download installation and update files for available Tenable products. You can use the API endpoints to list product pages, list downloads available f
   name: Tenable Downloads API
   phrasing_intents:
@@ -2789,6 +2793,36 @@ common:
   title: ''
   type: AgenticAccess
   url: agentic-access/tenable-agentic-access.yml
+- group: commercial
+  href: https://artifacts.apis.io/tenable/terms/tenable-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/tenable-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/tenable/privacy/tenable-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/tenable-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/tenable/compliance/tenable-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/tenable-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/tenable/eligibility/tenable-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/tenable-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/tenable/ai-preferences/tenable-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/tenable-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/tenable/data-license/tenable-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/tenable-data-license.yml
 created: '2026-07-17'
 description: Tenable is a cybersecurity and exposure-management company, maker of Nessus and the Tenable One platform, providing vulnerability management, web application scanning, cloud security, identity exposure, attack surface management and OT security. Its developer platform (developer.tenable.com) exposes eight OpenAPI 3 REST APIs on cloud.tenable.com covering Vulnerability Management, Web App Scanning, Exposure Management, Platform & Settings, PCI ASV, MSSP, Identity Exposure and Downloads, all authenticated with X-ApiKeys access/secret keys, plus the official pyTenable SDK and a Tenable-hosted Hexa AI MCP server.
 finops:
@@ -2809,13 +2843,13 @@ modified: '2026-07-21'
 name: Tenable
 nav: Providers
 network: true
-overview: 'Tenable publishes 107 API contracts indexed on the [APIs.io](https://apis.io/) network, including About API, Access Control (API) API, Access Control (Groups) API, and 104 more. Tagged areas include Company, Enterprise, Cybersecurity, Vulnerability Management, and Exposure Management.
+overview: 'Tenable publishes 8 API contracts, indexed on the [APIs.io](https://apis.io/) network as 107 APIs, including About API, Access Control (API) API, Access Control (Groups) API, and 104 more. Tagged areas include Company, Enterprise, Cybersecurity, Vulnerability Management, and Exposure Management.
 
 
   The Tenable catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Tenable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 31 more developer resources.'
+  Tenable''s developer surface includes documentation, API reference, getting-started guide, support, engineering blog, pricing, signup flow, and 37 more developer resources.'
 plans:
 - name: Tenable Plans Pricing
   plan_count: 15
@@ -2823,7 +2857,7 @@ plans:
 - name: Tenable Price Estimates
   plan_count: 0
   slug: tenable-price-estimates
-random_paper: 11
+random_paper: 3
 rate_limits:
 - limit_count: 8
   name: Tenable Rate Limits
@@ -2843,28 +2877,51 @@ rules:
   slug: tenable-rules
 score:
   band: exemplar
-  composite: 72.3
+  composite: 72.8
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.03
+      facet: regulatory
+      mean: 15.1
+      score: 35.3
+      weight: 0.15
+    - against: peer mean
+      contribution: 1.51
+      facet: upsert
+      mean: 7.06
+      score: 22.2
+      weight: 0.1
+    base: 68.22
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 72.77
   coverage:
-    artifact_dirs: 29
+    artifact_dirs: 39
     catalog_earned: 71.5
     catalog_earned_first_party: 24.0
     catalog_gap: 43.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.5
+  delta: 0.0
   facets:
     access_clarity: 100.0
     contract_governance: 18.2
-    contract_quality: 53.6
+    contract_quality: 58.4
     developer_ergonomics: 66.1
     discoverability: 80.0
-    operational_transparency: 84.2
+    operational_transparency: 78.6
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
     - united-states
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
-  previous_composite: 70.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
+  previous_composite: 72.8
   provenance:
     agentic_access: derived
     conformance: derived
@@ -2885,8 +2942,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 35.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true

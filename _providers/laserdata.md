@@ -23,26 +23,30 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: bearer
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
-    event_surface_described: derived
+    event_surface_described: verified
     idempotency: documented
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: partial
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: partial
     protected_resource_metadata: false
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 28.9
-  scored_at: '2026-11-06'
+  score: 31.7
+  scored_at: '2026-11-28'
 api_count: 3
 apis:
 - baseURL: https://api.laserdata.cloud
@@ -62,6 +66,7 @@ apis:
   slug: laserdata-audit-api
 - baseURL: https://api.laserdata.cloud
   baseurl_source: declared
+  conformant_ops: 0
   description: Pricing, billing reports, invoices
   name: LaserData Billing API
   slug: laserdata-billing-api
@@ -362,12 +367,37 @@ common:
   title: ''
   type: AgentSkill
   url: skills/_index.yml
+- group: commercial
+  href: https://artifacts.apis.io/laserdata/terms/laserdata-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/laserdata-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/laserdata/privacy/laserdata-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/laserdata-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/laserdata/eligibility/laserdata-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/laserdata-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/laserdata/ai-preferences/laserdata-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/laserdata-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/laserdata/data-license/laserdata-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/laserdata-data-license.yml
 created: '2026-07-17'
 description: LaserData is a hyper-efficient data streaming platform built in Rust for AI-native, real-time, and latency-sensitive workloads. Founded by the creators of Apache Iggy, LaserData packages the Iggy message-streaming engine — io_uring, thread-per-core, zero-copy deserialization, no garbage collection — as a managed cloud, BYOC, and on-premise product with sub-millisecond p99 latency and millions of messages per second per node. LaserData Cloud exposes a public REST control plane across three OpenAPI 3.1 services (Core, Audit, Notifier) covering tenants, divisions, environments, deployments, connectors, networking, API keys, roles and permissions, billing, notifications, and an immutable audit log, plus a per-deployment Supervisor API for configs, metrics, logs, diagnostic snapshots, and backups. The platform ships a first-party Rust SDK, a single-binary CLI with an interactive TUI, and an official Claude Code Agent Skill pack.
 finops:
 - has_sources: true
   method: derived
-  name: Laserdata Finops
+  name: LaserData Finops
   primary_unit: shared infrastructure deployment
   service_category: ''
   slug: laserdata-finops
@@ -378,15 +408,15 @@ modified: '2026-07-19'
 name: LaserData
 nav: Providers
 network: true
-overview: 'LaserData publishes 18 API contracts indexed on the [APIs.io](https://apis.io/) network, including Account API, API Keys API, Audit API, and 15 more. Tagged areas include Streaming, Message Streaming, Event Streaming, Data Infrastructure, and Real-Time.
+overview: 'LaserData publishes 3 API contracts, indexed on the [APIs.io](https://apis.io/) network as 18 APIs, including Account API, API Keys API, Audit API, and 15 more. Tagged areas include Streaming, Message Streaming, Event Streaming, Data Infrastructure, and Real-Time.
 
 
   The LaserData catalog on APIs.io includes 1 event-driven AsyncAPI specification and 1 Spectral governance ruleset.
 
 
-  LaserData''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, CLI, and 29 more developer resources.'
+  LaserData''s developer surface includes documentation, API reference, getting-started guide, signup flow, support, engineering blog, CLI, and 34 more developer resources.'
 plans:
-- name: Laserdata Plans Pricing
+- name: LaserData Plans Pricing
   plan_count: 5
   slug: laserdata-plans-pricing
 random_paper: 9
@@ -405,23 +435,40 @@ rules:
   slug: laserdata-rules
 score:
   band: exemplar
-  composite: 69.3
+  composite: 70.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 2.3
+      facet: regulatory
+      mean: 15.1
+      score: 30.4
+      weight: 0.15
+    - against: peer mean
+      contribution: 2.07
+      facet: upsert
+      mean: 7.06
+      score: 27.8
+      weight: 0.1
+    base: 66.49
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 70.86
   coverage:
-    artifact_dirs: 30
+    artifact_dirs: 40
     catalog_earned: 59.5
     catalog_earned_first_party: 12.0
     catalog_gap: 55.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 1.4
+  delta: 0.0
   facets:
-    access_clarity: 73.7
+    access_clarity: 74.5
     contract_governance: 18.2
-    contract_quality: 68.0
+    contract_quality: 71.9
     developer_ergonomics: 86.9
     discoverability: 78.6
-    operational_transparency: 44.7
-  previous_composite: 67.9
+    operational_transparency: 47.6
+  previous_composite: 70.9
   provenance:
     conformance: derived
     contracts:
@@ -437,8 +484,8 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 30.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -446,15 +493,15 @@ score:
 screenshot: https://apis.io/screenshots/laserdata/laserdata-2026-07-25T224540.png
 security:
 - kind: authentication
-  name: Laserdata Authentication
+  name: LaserData Authentication
   slug: laserdata-authentication
   summary_line: apiKey · 2 schemes
 - kind: domain-security
-  name: Laserdata Domain Security
+  name: LaserData Domain Security
   slug: laserdata-domain-security
   summary_line: TLSv1.3 · DNSSEC · DMARC
 - kind: vulnerability-disclosure
-  name: Laserdata Vulnerability Disclosure
+  name: LaserData Vulnerability Disclosure
   slug: laserdata-vulnerability-disclosure
   summary_line: Hackerone · contact published
 skill_count: 14

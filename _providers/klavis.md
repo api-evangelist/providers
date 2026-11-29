@@ -24,13 +24,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: partial
     operation_distinctiveness: mostly
     pagination_ratio: na
@@ -38,42 +41,28 @@ agent_readiness:
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 26.7
-  scored_at: '2026-11-06'
+  score: 26.6
+  scored_at: '2026-11-28'
 agentic_access:
-- acting_count: 3
-  human_in_the_loop: 0
-  name: Klavis Agentic Access
-  operation_count: 5
+- acting_count: 38
+  human_in_the_loop: 1
+  name: Klavis AI Agentic Access
+  operation_count: 127
   slug: klavis-agentic-access
-  summary_line: 5 operations · 3 acting
-api_count: 2
+  summary_line: 127 operations · 38 acting · 1 human-in-the-loop
+api_count: 1
 apis:
 - description: The Klavis API manages hosted MCP servers, OAuth flows for 50+ integrated services, Strata multi-tool servers, and live sandbox environments. Endpoints cover MCP server CRUD and tool invocation, sandb
   name: Klavis MCP Platform API
   slug: mcp-platform
 - baseURL: https://api.klavis.ai
   baseurl_source: declared
-  description: Create and manage hosted MCP server instances
-  name: Klavis AI MCP Servers API
-  slug: klavis-mcp-servers-api
-- baseURL: https://api.klavis.ai
-  baseurl_source: declared
   description: Acquire and manage isolated sandbox VMs
   name: Klavis AI Sandbox API
   slug: klavis-sandbox-api
-- baseURL: https://api.klavis.ai
-  baseurl_source: declared
-  description: List and invoke MCP server tools
-  name: Klavis AI Tools API
-  slug: klavis-tools-api
-- baseURL: https://api.klavis.ai
-  baseurl_source: declared
-  description: End-user metadata for agent integrations
-  name: Klavis AI Users API
-  slug: klavis-users-api
 - baseURL: https://api.klavis.ai
   baseurl_source: declared
   description: The airtable-oauth API from Klavis AI — 1 operation(s) for airtable-oauth.
@@ -409,7 +398,7 @@ apis:
   description: The zoom-oauth API from Klavis AI — 1 operation(s) for zoom-oauth.
   name: Klavis AI Zoom OAUTH API
   slug: klavis-zoom-oauth-api
-artifact_total: 84
+artifact_total: 81
 collections:
 - collection_type: open
   name: Klavis AI MCP Platform MCP Servers API
@@ -509,12 +498,22 @@ common:
   title: ''
   type: PrivacyPolicy
   url: https://www.klavis.ai/privacy
+- group: commercial
+  href: https://artifacts.apis.io/klavis/terms/klavis-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/klavis-terms-of-service.yml
+- group: commercial
+  href: https://artifacts.apis.io/klavis/data-license/klavis-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/klavis-data-license.yml
 created: '2026-05-23'
 description: Klavis AI is an open-source MCP integration platform that lets AI agents reliably use external tools at production scale. The product line is organized around Strata (intelligent connectors that compress and route tool context), 100+ prebuilt MCP integrations with OAuth, and an MCP Sandbox for live agent training and evaluation. Target customers are AI agent companies, RL teams, and enterprises that need long-horizon multi-app environments with seeded state, resets, and verifiable outcomes, plus SOC 2 Type II and GDPR posture. SDKs are available for Python and TypeScript/JavaScript, integrations cover Claude, OpenAI, Gemini, Cohere, Mistral, LangChain/LangGraph, LlamaIndex, CrewAI, Mastra, Agno, Fireworks, Together, and Google ADK, and the project is Apache-2.0 on GitHub.
 finops:
 - has_sources: false
   method: generated
-  name: Klavis Finops
+  name: Klavis AI Finops
   primary_unit: ''
   service_category: API
   slug: klavis-finops
@@ -525,21 +524,21 @@ modified: '2026-05-23'
 name: Klavis AI
 nav: Providers
 network: true
-overview: 'Klavis AI publishes 72 API contracts indexed on the [APIs.io](https://apis.io/) network, including MCP Servers API, Sandbox API, Tools API, and 69 more. Tagged areas include MCP, MCP Server, MCP Hosting, Connectors, and OAuth.
+overview: 'Klavis AI publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 69 APIs, including Sandbox API, Airtable OAUTH API, Amplitude OAUTH API, and 66 more. Tagged areas include MCP, MCP Server, MCP Hosting, Connectors, and OAuth.
 
 
   The Klavis AI catalog on APIs.io includes 1 Spectral governance ruleset.
 
 
-  Klavis AI''s developer surface includes authentication, documentation, engineering blog, pricing, and 15 more developer resources.'
+  Klavis AI''s developer surface includes authentication, documentation, engineering blog, pricing, and 17 more developer resources.'
 plans:
-- name: Klavis Plans Pricing
+- name: Klavis AI Plans Pricing
   plan_count: 1
   slug: klavis-plans-pricing
-random_paper: 2
+random_paper: 0
 rate_limits:
 - limit_count: 2
-  name: Klavis Rate Limits
+  name: Klavis AI Rate Limits
   slug: klavis-rate-limits
 rules:
 - authorship: generated
@@ -556,41 +555,69 @@ rules:
   slug: klavis-rules
 score:
   band: developing
-  composite: 39.4
+  composite: 40.1
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -1.38
+      facet: regulatory
+      mean: 15.1
+      score: 5.9
+      weight: 0.15
+    - against: base
+      contribution: 0.87
+      facet: open_source
+      score: 50.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 41.28
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 40.07
   coverage:
-    artifact_dirs: 17
+    artifact_dirs: 22
     catalog_earned: 45.5
     catalog_earned_first_party: 0.0
     catalog_gap: 69.5
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 28.9
+    access_clarity: 29.8
     contract_governance: 13.6
-    contract_quality: 46.9
+    contract_quality: 53.1
     developer_ergonomics: 50.0
     discoverability: 73.2
-    operational_transparency: 23.7
+    operational_transparency: 23.8
+  needs_work:
+    note: Recorded so this provider's gaps can be attributed. Does not affect the composite above.
+    owner: catalog
+    reasons:
+    - owner: catalog
+      reason: not_a_repo
   open_source:
     applies: true
     score: 50.0
-  previous_composite: 40.4
+  previous_composite: 40.1
   provenance:
     agentic_access: derived
     contracts:
       callable: 100.0
       derived: 0
       marker_coverage: 0.0
-      total: 76
+      total: 73
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 11.8
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: true
@@ -598,11 +625,11 @@ score:
 screenshot: https://apis.io/screenshots/klavis/klavis-2026-06-20T184058.png
 security:
 - kind: authentication
-  name: Klavis Authentication
+  name: Klavis AI Authentication
   slug: klavis-authentication
   summary_line: http · 1 scheme
 - kind: domain-security
-  name: Klavis Domain Security
+  name: Klavis AI Domain Security
   slug: klavis-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 slug: klavis

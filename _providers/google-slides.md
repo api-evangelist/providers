@@ -25,24 +25,28 @@ agent_readiness:
     auth_clarity: served
     consent_identity: false
     delegated_identity: served
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: verified
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: documented
     mcp_tool_quality: na
-    openapi_examples: verified
+    onboarding_descriptor: false
+    openapi_examples: documented
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: served
     well_known_catalog: false
   schema_version: '0.2'
-  score: 42.6
-  scored_at: '2026-11-06'
+  score: 39.3
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 2
   human_in_the_loop: 0
@@ -54,15 +58,10 @@ api_count: 1
 apis:
 - baseURL: https://slides.googleapis.com
   baseurl_source: declared
-  description: Operations on pages within presentations
-  name: Google Slides Pages API
-  slug: google-slides-pages-api
-- baseURL: https://slides.googleapis.com
-  baseurl_source: declared
   description: Operations on Google Slides presentations
   name: Google Slides Presentations API
   slug: google-slides-presentations-api
-artifact_total: 447
+artifact_total: 446
 collections:
 - collection_type: postman
   name: Google Slides Pages API
@@ -303,6 +302,31 @@ common:
   title: ''
   type: SpectralRules
   url: rules/google-slides-spectral-rules.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-slides/terms/google-slides-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/google-slides-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/google-slides/privacy/google-slides-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/google-slides-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/google-slides/eligibility/google-slides-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/google-slides-eligibility.yml
+- group: docs
+  href: https://artifacts.apis.io/google-slides/ai-preferences/google-slides-ai-preferences.yml
+  title: ''
+  type: AIPreferences
+  url: ai-preferences/google-slides-ai-preferences.yml
+- group: commercial
+  href: https://artifacts.apis.io/google-slides/data-license/google-slides-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/google-slides-data-license.yml
 created: '2024-01-01'
 description: An API for creating, reading, and editing Google Slides presentations.
 examples:
@@ -1588,18 +1612,18 @@ modified: '2026-05-19'
 name: Google Slides
 nav: Providers
 network: true
-overview: 'Google Slides publishes 2 API contracts indexed on the [APIs.io](https://apis.io/) network: Pages API and Presentations API. Tagged areas include Collaboration, Google Workspace, Presentations, Productivity, and Slides.
+overview: 'Google Slides is listed with 1 API on the [APIs.io](https://apis.io/) network: Presentations API. Tagged areas include Collaboration, Google Workspace, Presentations, Productivity, and Slides.
 
 
   The Google Slides catalog on APIs.io includes 1 JSON-LD context and 3 Spectral governance rulesets.
 
 
-  Google Slides'' developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, support, release notes, and 42 more developer resources.'
+  Google Slides'' developer surface includes sandbox, authentication, developer portal, getting-started guide, documentation, support, release notes, and 47 more developer resources.'
 plans:
 - name: Google Slides Plans Pricing
   plan_count: 1
   slug: google-slides-plans-pricing
-random_paper: 6
+random_paper: 0
 rate_limits:
 - limit_count: 5
   name: Google Slides Rate Limits
@@ -1617,15 +1641,15 @@ rules:
     warn: 3
   slug: google-slides-jsonschema-spectral-rules
 - authorship: generated
-  effective_rule_count: 111
+  effective_rule_count: 105
   extends:
   - spectral:oas
   name: Google Slides API Rules
-  rule_count: 70
+  rule_count: 64
   severity_counts:
-    error: 67
+    error: 60
     hint: 0
-    info: 2
+    info: 3
     warn: 1
   slug: google-slides-rules
 - authorship: generated
@@ -1647,22 +1671,44 @@ scopes:
   summary_line: 7 scopes · authorizationCode
 score:
   band: strong
-  composite: 63.4
+  composite: 65.6
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: 3.77
+      facet: regulatory
+      mean: 15.1
+      score: 40.2
+      weight: 0.15
+    - against: base
+      contribution: -0.28
+      facet: open_source
+      score: 60.0
+      weight: 0.1
+    - against: peer mean
+      contribution: -0.71
+      facet: upsert
+      mean: 7.06
+      score: 0.0
+      weight: 0.1
+    base: 62.82
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 65.59
   coverage:
-    artifact_dirs: 37
+    artifact_dirs: 47
     catalog_earned: 62.4
     catalog_earned_first_party: 8.0
     catalog_gap: 52.6
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: 5.9
+  delta: 0.0
   facets:
-    access_clarity: 65.8
+    access_clarity: 68.1
     contract_governance: 31.8
-    contract_quality: 65.5
+    contract_quality: 75.0
     developer_ergonomics: 67.3
-    discoverability: 63.3
-    operational_transparency: 55.3
+    discoverability: 66.7
+    operational_transparency: 50.0
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -1671,15 +1717,15 @@ score:
   open_source:
     applies: true
     score: 60.0
-  previous_composite: 57.5
+  previous_composite: 65.6
   provenance:
     agentic_access: derived
     conformance: derived
     contracts:
       callable: 100.0
       derived: 0
-      marker_coverage: 0.0
-      total: 2
+      marker_coverage: 33.3
+      total: 3
     mcp: first-party
     skills: derived
   regulatory:
@@ -1688,9 +1734,9 @@ score:
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
     score: 40.2
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
-  trend: rising
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
+  trend: flat
   upsert:
     applies: true
     score: 0.0

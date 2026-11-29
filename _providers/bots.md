@@ -4,6 +4,6 @@ layout: provider
 name: bots
 nav: Providers
 network: true
-random_paper: 8
+random_paper: 24
 slug: bots
 ---

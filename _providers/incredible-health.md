@@ -20,13 +20,16 @@ agent_readiness:
     auth_clarity: false
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -34,10 +37,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
   score: 0.0
-  scored_at: '2026-11-06'
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 2
 common:
@@ -100,6 +104,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/incredible-health-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/incredible-health/privacy/incredible-health-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/incredible-health-privacy-policy.yml
 created: '2026-07-17'
 description: 'Incredible Health is an AI-native healthcare career marketplace that connects registered nurses, technicians, and technologists with permanent jobs at top hospitals and health systems. It flips traditional recruiting by having employers apply to pre-screened, verified professionals rather than the reverse. The platform serves 1.5 million+ U.S. healthcare workers and 1,500+ employers, including a majority of the nation''s top-ranked hospital systems, cutting time-to-hire from a national average of roughly 86 days to under 20. Two purpose-built AI agents power the marketplace: Gale, a career partner for professionals (resume wizard, interview practice), and Lyn, a voice interview agent for employers that integrates with applicant-tracking systems. Founded by Iman Abuzeid, MD, and headquartered in San Francisco, the company is venture-backed by Andreessen Horowitz, Obvious Ventures, and NFX.'
 image: https://www.incrediblehealth.com/wp-content/uploads/2025/11/IncredibleHealth_Meta_Lyn-1.png
@@ -111,17 +120,28 @@ network: true
 overview: 'Incredible Health is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Healthcare, Hiring, Nursing, and Recruiting.
 
 
-  Incredible Health''s developer surface includes engineering blog, pricing, support, and 11 more developer resources.'
+  Incredible Health''s developer surface includes engineering blog, pricing, support, and 12 more developer resources.'
 plans:
 - name: Incredible Health Plans Pricing
   plan_count: 1
   slug: incredible-health-plans-pricing
-random_paper: 12
+random_paper: 0
 score:
   band: emerging
-  composite: 18.9
+  composite: 16.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.93
+      facet: regulatory
+      mean: 12.1
+      score: 5.9
+      weight: 0.15
+    base: 17.36
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 16.43
   coverage:
-    artifact_dirs: 9
+    artifact_dirs: 10
     catalog_earned: 35.0
     catalog_earned_first_party: 8.0
     catalog_gap: 80.0
@@ -129,12 +149,12 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 59.2
+    access_clarity: 48.9
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 7.1
     discoverability: 55.4
-    operational_transparency: 2.6
+    operational_transparency: 4.8
   jurisdiction:
     basis: provider tags (build_countries.py / build_regions.py)
     countries:
@@ -142,15 +162,16 @@ score:
     note: A first approximation of where this provider operates, derived from the tags on its profile. NOT a legal determination of domicile or regulatory scope, and it does not yet decide which regimes the regulatory facet evaluates (roadmap#85).
     regions:
     - north-america
-  previous_composite: 18.9
+  previous_composite: 16.4
+  provenance: null
   regulatory:
     applies: true
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 10.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 5.9
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false

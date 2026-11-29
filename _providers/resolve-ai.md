@@ -17,15 +17,18 @@ agent_readiness:
     agentic_access: false
     agentic_commerce: false
     auth_clarity: false
-    consent_identity: false
+    consent_identity: signal
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: false
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: true
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: false
     operation_distinctiveness: na
     pagination_ratio: na
@@ -33,10 +36,11 @@ agent_readiness:
     rate_limit_signal: false
     reversibility_documented: false
     spec_presence: false
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 0.0
-  scored_at: '2026-11-06'
+  score: 1.7
+  scored_at: '2026-11-28'
 api_count: 0
 artifact_total: 3
 common:
@@ -99,6 +103,31 @@ common:
   title: ''
   type: DomainSecurity
   url: security/resolve-ai-domain-security.yml
+- group: commercial
+  href: https://artifacts.apis.io/resolve-ai/terms/resolve-ai-terms-of-service.yml
+  title: ''
+  type: UsageTerms
+  url: terms/resolve-ai-terms-of-service.yml
+- group: other
+  href: https://artifacts.apis.io/resolve-ai/privacy/resolve-ai-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/resolve-ai-privacy-policy.yml
+- group: other
+  href: https://artifacts.apis.io/resolve-ai/compliance/resolve-ai-compliance.yml
+  title: ''
+  type: Attestations
+  url: compliance/resolve-ai-compliance.yml
+- group: other
+  href: https://artifacts.apis.io/resolve-ai/eligibility/resolve-ai-eligibility.yml
+  title: ''
+  type: Eligibility
+  url: eligibility/resolve-ai-eligibility.yml
+- group: commercial
+  href: https://artifacts.apis.io/resolve-ai/data-license/resolve-ai-data-license.yml
+  title: ''
+  type: DataLicense
+  url: data-license/resolve-ai-data-license.yml
 created: '2026-07-17'
 description: Resolve AI builds AI agents (an "AI SRE") that run production software for enterprise engineering teams. Its agents automatically triage and investigate alerts, perform root-cause analysis, and troubleshoot incidents within minutes, handling on-call rotations, incident response, and scheduled operational tasks so engineers can focus on building. The platform connects read-only to a team's observability stack (logs, metrics, traces, dashboards), code repositories, and infrastructure, and lets teams embed tribal knowledge and build custom agents via MCP, APIs, and a Skills framework. It ships a secure gateway (the Resolve satellite), SAML SSO, RBAC, and enterprise controls, and is used by teams at Coinbase, DoorDash, Expedia, Snowflake, and MongoDB. Backed by Greylock and Lightspeed Venture Partners.
 image: https://media.website-prod.resolve.ai/Big_Resolve_AI_c60042174a.jpg
@@ -110,17 +139,28 @@ network: true
 overview: 'Resolve AI is profiled on the [APIs.io](https://apis.io/) network. Tagged areas include Company, Infrastructure, Artificial Intelligence, Site Reliability Engineering, and Observability.
 
 
-  Resolve AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, and 9 more developer resources.'
+  Resolve AI''s developer surface includes documentation, getting-started guide, engineering blog, pricing, signup flow, and 14 more developer resources.'
 plans:
-- name: Resolve Ai Plans Pricing
+- name: Resolve AI Plans Pricing
   plan_count: 0
   slug: resolve-ai-plans-pricing
-random_paper: 7
+random_paper: 1
 score:
   band: emerging
-  composite: 23.9
+  composite: 24.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.49
+      facet: regulatory
+      mean: 15.1
+      score: 11.8
+      weight: 0.15
+    base: 25.4
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 24.9
   coverage:
-    artifact_dirs: 7
+    artifact_dirs: 12
     catalog_earned: 27.0
     catalog_earned_first_party: 0.0
     catalog_gap: 88.0
@@ -128,21 +168,22 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 60.5
+    access_clarity: 66.0
     contract_governance: 0.0
     contract_quality: 0.0
     developer_ergonomics: 33.3
-    discoverability: 48.2
+    discoverability: 55.4
     operational_transparency: 0.0
-  previous_composite: 23.9
+  previous_composite: 24.9
+  provenance: null
   regulatory:
     applies: true
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 17.3
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -151,11 +192,11 @@ score:
 screenshot: https://apis.io/screenshots/resolve-ai/resolve-ai-2026-09-02T153542.png
 security:
 - kind: domain-security
-  name: Resolve Ai Domain Security
+  name: Resolve AI Domain Security
   slug: resolve-ai-domain-security
   summary_line: TLSv1.3 · HSTS · DMARC
 - kind: trust-center
-  name: Resolve Ai Trust Center
+  name: Resolve AI Trust Center
   slug: resolve-ai-trust-center
   summary_line: SOC 2, HIPAA, GDPR
 slug: resolve-ai

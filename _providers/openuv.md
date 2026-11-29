@@ -15,7 +15,7 @@ access_model:
   trial: false
   try_now: true
 agent_readiness:
-  band: agent-aware
+  band: agent-ready
   dimensions:
     agent_card: false
     agent_skills: false
@@ -24,28 +24,32 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: na
     dynamic_client_registration: false
-    error_semantics: false
+    error_semantics: verified
     event_surface_described: false
     idempotency: na
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
-    openapi_examples: documented
+    onboarding_descriptor: false
+    openapi_examples: verified
     operation_distinctiveness: distinct
     pagination_ratio: na
     protected_resource_metadata: false
     rate_limit_signal: derived
     reversibility_documented: na
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 24.1
-  scored_at: '2026-11-06'
+  score: 34.0
+  scored_at: '2026-11-28'
 agentic_access:
 - acting_count: 0
   human_in_the_loop: 0
-  name: Openuv Agentic Access
+  name: OpenUV Agentic Access
   operation_count: 5
   slug: openuv-agentic-access
   summary_line: 5 operations
@@ -53,6 +57,7 @@ api_count: 1
 apis:
 - baseURL: https://api.openuv.io/api/v1
   baseurl_source: declared
+  conformant_ops: 1
   description: API status and per-key usage statistics
   name: OpenUV Account API
   slug: openuv-account-api
@@ -199,19 +204,19 @@ created: '2026-05-28'
 description: OpenUV provides a global real-time UV index API. The service combines meteorological inputs (ozone, cloud cover, area reflection) with NASA satellite sources to return current UV index, daily maximum UV, ozone level, safe sun-exposure times per Fitzpatrick skin type, and a recommended sun protection window for any geographic coordinate.
 examples:
 - key_count: 1
-  name: Openuv Api Statistics Example
+  name: OpenUV Api Statistics Example
   slug: openuv-api-statistics-example
 - key_count: 1
-  name: Openuv Api Status Example
+  name: OpenUV Api Status Example
   slug: openuv-api-status-example
 - key_count: 1
-  name: Openuv Protection Window Example
+  name: OpenUV Protection Window Example
   slug: openuv-protection-window-example
 - key_count: 1
-  name: Openuv Uv Forecast Example
+  name: OpenUV Uv Forecast Example
   slug: openuv-uv-forecast-example
 - key_count: 1
-  name: Openuv Uv Index Example
+  name: OpenUV Uv Index Example
   slug: openuv-uv-index-example
 features:
 - description: Current UV index for any latitude/longitude with ozone-adjusted and cloud-adjusted calculations.
@@ -235,7 +240,7 @@ features:
 finops:
 - has_sources: true
   method: generated
-  name: Openuv Finops
+  name: OpenUV Finops
   primary_unit: ''
   service_category: Data & Analytics
   slug: openuv-finops
@@ -268,16 +273,16 @@ json_schemas:
   property_count: 1
   slug: openuv-uv-index
 json_structures:
-- name: Openuv Protection Window Structure
+- name: OpenUV Protection Window Structure
   property_count: 4
   slug: openuv-protection-window-structure
-- name: Openuv Structure
+- name: OpenUV Structure
   property_count: 0
   slug: openuv-structure
-- name: Openuv Uv Forecast Structure
+- name: OpenUV Uv Forecast Structure
   property_count: 0
   slug: openuv-uv-forecast-structure
-- name: Openuv Uv Index Structure
+- name: OpenUV Uv Index Structure
   property_count: 8
   slug: openuv-uv-index-structure
 jsonld:
@@ -290,7 +295,7 @@ modified: '2026-05-29'
 name: OpenUV
 nav: Providers
 network: true
-overview: 'OpenUV publishes 3 API contracts indexed on the [APIs.io](https://apis.io/) network: Account API, Protection API, and UV Index API. Tagged areas include Weather, UV Index, Sun, Solar, and Geolocation.
+overview: 'OpenUV publishes 1 API contract, indexed on the [APIs.io](https://apis.io/) network as 3 APIs: Account API, Protection API, and UV Index API. Tagged areas include Weather, UV Index, Sun, Solar, and Geolocation.
 
 
   The OpenUV catalog on APIs.io includes 1 JSON-LD context and 2 Spectral governance rulesets.
@@ -298,13 +303,13 @@ overview: 'OpenUV publishes 3 API contracts indexed on the [APIs.io](https://api
 
   OpenUV''s developer surface includes authentication, developer portal, developer console, signup flow, pricing, support, engineering blog, and 17 more developer resources.'
 plans:
-- name: Openuv Plans Pricing
+- name: OpenUV Plans Pricing
   plan_count: 5
   slug: openuv-plans-pricing
-random_paper: 21
+random_paper: 19
 rate_limits:
 - limit_count: 5
-  name: Openuv Rate Limits
+  name: OpenUV Rate Limits
   slug: openuv-rate-limits
 rules:
 - authorship: generated
@@ -332,7 +337,18 @@ rules:
   slug: openuv-rules
 score:
   band: thin
-  composite: 36.9
+  composite: 38.4
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.64
+      facet: regulatory
+      mean: 15.1
+      score: 10.8
+      weight: 0.15
+    base: 39.03
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 38.38
   coverage:
     artifact_dirs: 20
     catalog_earned: 72.0
@@ -342,13 +358,13 @@ score:
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
   delta: 0.0
   facets:
-    access_clarity: 14.5
+    access_clarity: 17.0
     contract_governance: 27.3
-    contract_quality: 69.0
+    contract_quality: 78.7
     developer_ergonomics: 22.6
-    discoverability: 73.2
-    operational_transparency: 10.5
-  previous_composite: 36.9
+    discoverability: 66.1
+    operational_transparency: 11.9
+  previous_composite: 38.4
   provenance:
     agentic_access: derived
     contracts:
@@ -361,9 +377,9 @@ score:
     matched_via: fallback
     regime: Horizontal (data, software, accessibility, platform)
     regime_id: horizontal
-    score: 16.7
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 10.8
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
@@ -372,11 +388,11 @@ score:
 screenshot: https://apis.io/screenshots/openuv/openuv-2026-06-20T191048.png
 security:
 - kind: authentication
-  name: Openuv Authentication
+  name: OpenUV Authentication
   slug: openuv-authentication
   summary_line: apiKey · 1 scheme
 - kind: domain-security
-  name: Openuv Domain Security
+  name: OpenUV Domain Security
   slug: openuv-domain-security
   summary_line: TLSv1.3
 slug: openuv

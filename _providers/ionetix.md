@@ -21,13 +21,16 @@ agent_readiness:
     auth_clarity: bearer
     consent_identity: false
     delegated_identity: false
+    dns_aid_index: na
     dry_run_mode: false
     dynamic_client_registration: false
     error_semantics: derived
     event_surface_described: false
     idempotency: false
+    markdown_negotiation: na
     mcp_server: false
     mcp_tool_quality: na
+    onboarding_descriptor: false
     openapi_examples: documented
     operation_distinctiveness: na
     pagination_ratio: na
@@ -35,10 +38,11 @@ agent_readiness:
     rate_limit_signal: documented
     reversibility_documented: false
     spec_presence: true
+    unattended_agent_grants: na
     well_known_catalog: false
   schema_version: '0.2'
-  score: 20.9
-  scored_at: '2026-11-06'
+  score: 20.4
+  scored_at: '2026-11-28'
 api_count: 1
 apis:
 - description: 'The public WordPress REST API (wp-json) of the Ionetix website at ionetix.com: the route index of the site''s content management system, catalogued as one site surface rather than as separate APIs.'
@@ -139,6 +143,11 @@ common:
   title: ''
   type: DomainSecurity
   url: security/ionetix-domain-security.yml
+- group: other
+  href: https://artifacts.apis.io/ionetix/privacy/ionetix-privacy-policy.yml
+  title: ''
+  type: DataProcessing
+  url: privacy/ionetix-privacy-policy.yml
 created: '2026-08-23'
 description: Ionetix (IONETIX Corporation) is a Lansing, Michigan radiopharmaceutical and cyclotron company founded in 2009 out of technology developed at the MIT Plasma Science and Fusion Center. It built the first commercial compact superconducting cyclotron, the ION-12SC, and operates a distributed network of those cyclotrons installed on or near the campuses of hospital PET programs to produce N-13 Ammonia, a short-half-life PET tracer used for cardiac perfusion imaging and the detection of coronary artery disease, sold to providers on a pay-by-the-dose basis. Alongside the cardiac PET network the company runs an alpha isotope manufacturing facility in Lansing built around a 30 MeV cyclotron for commercial-scale production of Actinium-225 and Astatine-211 for targeted alpha therapy, has an approved ANDA for Gallium Ga-68 Gozetotide (PSMA-11), and supply and development partnerships with AlfaRim Medical and Cellectar Biosciences. Ionetix completed a $30M+ financing and go-public transaction
   in April 2026. Ionetix publishes no developer platform, no API documentation, no SDK and no developer portal; the only machine-readable surface on ionetix.com is the WordPress REST API at /wp-json/, whose wp/v2 namespace is anonymously readable and serves the company newsroom, careers postings, conference and case-study archives, product pages, leadership profiles, the media library (including the ION-12SC cyclotron data sheet PDFs) and a site-wide search endpoint as JSON. The WordPress Abilities API namespace (wp-abilities/v1) is registered on the site but returns HTTP 401 to anonymous callers, and no MCP namespace is registered.
@@ -151,35 +160,46 @@ network: true
 overview: 'Ionetix is listed with 1 API on the [APIs.io](https://apis.io/) network: Website (WordPress REST). Tagged areas include Company, Healthcare, Life Sciences, Radiopharmaceuticals, and Nuclear Medicine.
 
 
-  Ionetix''s developer surface includes engineering blog, support, authentication, code examples, and 16 more developer resources.'
+  Ionetix''s developer surface includes engineering blog, support, authentication, code examples, and 17 more developer resources.'
 plans:
 - name: Ionetix Plans Pricing
   plan_count: 0
   slug: ionetix-plans-pricing
-random_paper: 0
+random_paper: 14
 rate_limits:
 - limit_count: 0
   name: Ionetix Rate Limits
   slug: ionetix-rate-limits
 score:
   band: emerging
-  composite: 21.7
+  composite: 23.9
+  composite_breakdown:
+    adjustments:
+    - against: peer mean
+      contribution: -0.06
+      facet: regulatory
+      mean: 12.1
+      score: 11.7
+      weight: 0.15
+    base: 23.97
+    formula: base + sum(contribution), clamped to 0-100
+    uncapped: 23.91
   coverage:
-    artifact_dirs: 21
+    artifact_dirs: 22
     catalog_earned: 32.0
     catalog_earned_first_party: 0.0
     catalog_gap: 83.0
     catalog_max: 115.0
     note: 'Disclosure, not a penalty. catalog_gap is rubric points API Evangelist could add with no action by this provider, and it is NOT subtracted from the composite above. It is our backlog EXCEPT where this provider already did the work: catalog_earned is how much of the class was satisfied at all, and catalog_earned_first_party how much of that came from artifacts the provider published rather than ones we generated (roadmap#221). catalog_earned_first_party is a FLOOR, not the whole share: only ~40 of the rubric''s 113 checks carry a provenance class at all, so a check we cannot attribute counts toward neither side. Read it as "at least this much was theirs", never as "the rest was ours".'
-  delta: -1.0
+  delta: 0.0
   facets:
-    access_clarity: 10.5
+    access_clarity: 12.8
     contract_governance: 4.5
-    contract_quality: 30.5
-    developer_ergonomics: 25.6
+    contract_quality: 36.3
+    developer_ergonomics: 30.4
     discoverability: 57.1
     operational_transparency: 0.0
-  previous_composite: 22.7
+  previous_composite: 23.9
   provenance:
     conformance: derived
     mcp: derived
@@ -189,9 +209,9 @@ score:
     matched_via: tags
     regime: Health
     regime_id: health
-    score: 16.4
-  schema_version: 0.27.0
-  scored_at: '2026-11-06'
+    score: 11.7
+  schema_version: 0.30.0
+  scored_at: '2026-11-28'
   trend: flat
   upsert:
     applies: false
